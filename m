@@ -1,55 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795872414;
-	b=r7W+TjEosWCuBS8IcX83JdE6GJrVMWHkBrhvoxIP/Ps4yR4fzHCbnwqY7gXSOf/UG5BT
-	 5HkJQWVN3ABp01E7E+7W/DD+pm1Vg3PsodUHPGf3IrM+u1DYnE+ch1k6Ojhv281U9V89c
-	 pTncy8Gtyq7oTflvhv1TAasP4jj/maonTTqWSmKA1KB17alw0p39HWjrK+6eT6Ldzpf0H
-	 fhjaUm0XWjV+AcYAdg7M418XeDOsAgDl/SLPGkojtY2rzWHvrhWpfqdS8xrJ7LyRLXDdX
-	 CcBqBehy+pvJSykddku2Ko3TuTazoXwWMkK3rWNhnJDFxJMuorfp4gDi5T6rkneaR3g==
+	t=1795904128;
+	b=TCwmDA3XB2ZcFTUGugRnFFBQc2t64Td8bjlz9aVvekX1kfRR5HKKf43w/3lkVeq6QG6k
+	 x56cPljNxrXQ/UFUWBwoRgxIXbYMopzl38b7GNOE1No6dpm4slsstumupR3c3uC7j2n1M
+	 d3h+jk11tVOejnkLQsUFI44Ih0azHUa6/QyThTzV5sbuwKih5qH0gReFFjVK4BuM1IL6d
+	 lewuhF78rCfGmeUiFjEDKqScxNR7yFzeucnB3GeSHduxtDezTaRwGK8TSVtjcxh15LkpD
+	 XnWV9qv0zZxJFbmGNFWBsTtfUvK2FwOVdMswpta7vQJVbF40xhWiDNstncaRr9obN6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795872414;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=wfaWQobGHukPmudlS+Ue1iNmccKvbMVcf8Hzy0R2bRc=;
-	b=Mp4yryZBiDJnRkwyWUxu/6MaYvJOPFPq7vqW4W7mYgCnFMHMc1rKEsICAKty1Erp/D1p
-	 5vPLU3WkxRp5pQtiRtlaTfut8eY1imRR0f69IHHGGW4dTdvVEbERvT69e/i2MhEl1ofLN
-	 NAfRjlhSPOM8JHX8segKu8p8Wy0/3+LNCnKgi3KZwQgF6Icnuzz1W/y7oay1H1nQC3meL
-	 +KHtUm3+eXrTnWmDNQWnAy1MkQAGvMc1megyXA+QttyfLBd47FgPseXO01KxBgNQ1VuM/
-	 yjIQftFJ1JGTPy99VFHLgmZw7B32FG33P+dLWGgMzYVDLlLEoQKjfB1k4C+ilE9197w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795904128;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=lMbAnya0GKnhX0Sm1A8a/Fvkjw4LC5DoZ0NYB1EM2Dc=;
+	b=UswYzzy/ub/zan2GHJADBtVc3g/sXsqG6ZZgpgz9ihBtiLle43LjqbW9rXBYWLNRu9DA
+	 snzLFY97kmiaHCplxlH0pabodBEr8tInfP5Kx7mOg29sC0Zc9EhjylxieTuGtXNnUEF8H
+	 boVl988BRAqPO2gukRLxiWSqB5uBnKsTQSogRwxjl3kFAiZs2ifoweo8HDbWb66tpRYtJ
+	 bWtpfMlqcdV17GDb8wqnlfkGBVx3l8KfKDADHKGnXQjAOMhAOO+LlEDopBdFbekYWL2hR
+	 Or+aWDcPyAMQ+lC6aPQ6cwtLdJ3j9yKsOVU0T6Jo1+h0swe8kLCPIVhMXLIUa4zy96A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ayw6O8wR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBoVwgjk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 418AD606A31F
-	for <linux-perf-users@vger.kernel.org>; Sat, 28 Nov 2026 13:26:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10039606A323;
+	Sat, 28 Nov 2026 22:15:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ayw6O8wR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADD981F000C1;
-	Sat, 28 Nov 2026 13:26:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBoVwgjk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827201F00893;
+	Sat, 28 Nov 2026 22:15:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795872413;
-	bh=wfaWQobGHukPmudlS+Ue1iNmccKvbMVcf8Hzy0R2bRc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ayw6O8wR3OI04trNKt2AZsDu1OYGMyn04RThPZA7bAl8yj4HNBz3VCL/geYWe39DL
-	 z6E99rj3YyGAmXYSqS2m/FSHr7ayW2rXwX9bV7ddAeU0NiV47iWl23zPCGPNsFbmCh
-	 K2a/zo7IZobOTQexgBDdBcCI5BC5VHmh6JTnmkF9zkioMXrSzlhgcUZbSt3o5bdfac
-	 ksoNMex90ZZ6MxxvtaIozohwjKkm0mB/ll6ev1ve2xF9nzjlMqrazYkgr5/W0CH5m6
-	 +LrmgrxxhdaqZ9iIrFIzN5EbQftKWTLEy6VcN1bJGmUL6tP6WK+hnXAz+r/vqvVUks
-	 PwJYXz6yANzHg==
-Message-ID: <sashiko-outbox-238723@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] perf: tegra410: Fix C2C PMU init error cleanup
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiangtian Feng" <jiangtianfeng@linux.alibaba.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261128132359.2246185-1-jiangtianfeng@linux.alibaba.com>
-References: <20261128132359.2246185-1-jiangtianfeng@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 28 Nov 2026 13:26:53 +0000
+	s=k20260515; t=1795904127;
+	bh=lMbAnya0GKnhX0Sm1A8a/Fvkjw4LC5DoZ0NYB1EM2Dc=;
+	h=From:Subject:Date:To:Cc;
+	b=nBoVwgjksAZ+Gp1a2rvF2qJK4kaUS4YsFrDxQW2nwdY3Vfu27u7vB/I1/U5XIHtPX
+	 ij48gyjji/0oYcMfHvwyinJRGzSz1MA9ICAuizJbjeMdNUSeZFGg2YfQLJOtE9O0L4
+	 A8RBCz+SPOIaWcVQhkhE7r2UnYjYp3Xii/M/G8YCAV5bS1USaj6L9c8BLmCChH/5mE
+	 BmrBIhmrDPHyit2dOojnJKiOJJUZumeLoHx+0jacgVJzWrk4Yr20xn4N4f4eV7phHg
+	 CJ8wSpvMwYJMezKv1MB8gu29BV73iY9p3TfgFiMNxZgmNT1dL1uznkLMUiSZQp2DBw
+	 V/evNCds4siqA==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: [PATCH 0/2] mm: don't leak PFNs of CoW PFNMAP mappings to user
+ space
+Date: Sat, 28 Nov 2026 23:15:09 +0100
+Message-Id: <20261128-cow_pfnmap_pgoff-v1-0-ad3733299f24@kernel.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -58,20 +53,90 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQrCMBAF0KuEv26gyaLUXEWktJOZOoJJSNQKp
+ XcXdfk2b0fjqtwQzI7KL22aE4JxnQFd57Sy1Yhg4Hs/OOdHS3mbiqT7XKayZhHrowwnGp3EntA
+ ZlMqi7195vvzdnsuN6fF9cBwfnJ5ixXQAAAA=
+X-Change-ID: 20261128-cow_pfnmap_pgoff-2df69c81fd0c
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, 
+ James Clark <james.clark@linaro.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+ Andrii Nakryiko <andrii@kernel.org>, Nicolas Pitre <nico@fluxnic.net>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Jan Kara <jack@suse.cz>, 
+ Stephen Smalley <stephen.smalley.work@gmail.com>, 
+ Paul Moore <paul@paul-moore.com>
+Cc: Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
+ linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+ linux-mm@kvack.org, selinux@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2132; i=david@kernel.org;
+ h=from:subject:message-id; bh=sZW1omnoKF7vHXNlE8OaGNe3otxgj95d0SwpMdc/6lM=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5gwrrE846fbq+5ZjHZL7tjTsnzvzuuW/21XjFQ39KU
+ g+JOtjs6ihlYRDjYJAVU2QJCr5v8PLlutpqNz5mmDmsTCBDGLg4BWAiVcmMDAtYbVNWbWvcYM23
+ 21u2NKbvD8cHj4mmR6aW/zjJULJROIyR4aP8tzO6GbFT2e4aVHRt1rqReGzV9Tc7Z2c2Nmy3Dv3
+ xkw0A
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-> If platform_driver_register() fails after cpuhp_setup_state_multi()
-> succeeds, the dynamically allocated CPU hotplug state remains registered.
->=20
-> Remove the state before returning the registration error.
->=20
-> Qoder, an AI coding assistant, helped analyze the issue, develop the fix,
-> and draft this description.
->=20
-> Fixes: 2f89b7f78c50 ("perf: add NVIDIA Tegra410 C2C PMU")
-> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+remap_pfn_range() stores the first PFN of CoW mappings in vm_pgoff, which
+is exposed to user space as the file offset, for example through
+/proc/pid/maps. Ever since commit 8be71e1ba093 ("selinux: mark status and
+policy inodes as immutable, drop status mmap write checks"), this exposes
+the PFN of the selinux status page to any process. Let's store it in the
+anon page offset instead.
 
-Sashiko has reviewed this patch and found no issues.
+In patch #1, we teach uprobes to skip any mappings not managed by core
+mm. So far, uprobes only skipped CoW PFNMAP mappings by accident,
+because the lookup by file offset did not find them. This also fixes
+existing issues with VM_MIXEDMAP mappings, such as cramfs XIP files.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128132359.2246=
-185-1-jiangtianfeng@linux.alibaba.com?part=3D1
+In patch #2, we then stop storing the PFN of CoW PFNMAP mappings in
+vm_pgoff and instead store it in the anon page offset that Lorenzo
+introduced recently. In contrast to vm_pgoff, the anon page offset is
+never exposed to user space.
+
+As a side effect, such mappings are now found in the i_mmap tree by
+their file offset, and cramfs direct mappings no longer report the
+physical address in /proc/pid/maps.
+
+In ran targeted tests (PFN leak, CoW behavior, fork, mremap) on x86-64 and
+32bit arm (without LPAE -> no pte_special() support) and selftests on
+x86-64.
+
+To avoid conflicts with Lorenzo's vm_flag conversions in uprobe, this
+should ideally go through Andrew's tree.
+
+---
+David Hildenbrand (Arm) (2):
+      uprobes: skip mappings not managed by core mm
+      mm/memory: store the PFN of CoW PFNMAP mappings in the anon page offset
+
+ fs/cramfs/inode.c               |  7 +-----
+ include/linux/mm.h              | 10 +++++---
+ kernel/events/uprobes.c         | 30 ++++++++++++++--------
+ mm/memory.c                     | 55 ++++++++++++++++++++---------------------
+ mm/vma.c                        |  6 ++---
+ mm/vma.h                        |  3 +--
+ tools/testing/vma/include/dup.h |  3 ++-
+ 7 files changed, 61 insertions(+), 53 deletions(-)
+---
+base-commit: c5941b1abeffba401f7f9cbc8c4f0c5da75dcba5
+change-id: 20261128-cow_pfnmap_pgoff-2df69c81fd0c
+
+Best regards,
+--  
+David Hildenbrand (Arm) <david@kernel.org>
+
