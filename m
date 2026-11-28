@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795872403;
-	b=joJuIP6fCBJG5sTkYrwZ6isjoI0dafyiR+J9JncDM+jIY92RWwJ7uY3UQCr3Idneh6DM
-	 hWY2mxZOBc4Ff1xKhYM0haWknzovHbV9AySOYjR4oVLHY5xzpw3qoX1K6kwTLWzAPgtYG
-	 XSnU8EGKjmJmb8aP/eFTuXsolL/uflbUCppWoC2oSxHXO93gRET2JsLpnl4byuYNXaweX
-	 IbbJ9YIKbDBnPQKNOLvu5mhSUP19JC1aq3biUzu6EsqU30Eedpag6jgGGiT4ZEaZbmwNW
-	 DwzAkWxuQqGgdHc8URxo84WqVIOEIJd62drWgCYb1iK+MX/YwN+o1TK6f1Pb147DUEg==
+	t=1795872414;
+	b=r7W+TjEosWCuBS8IcX83JdE6GJrVMWHkBrhvoxIP/Ps4yR4fzHCbnwqY7gXSOf/UG5BT
+	 5HkJQWVN3ABp01E7E+7W/DD+pm1Vg3PsodUHPGf3IrM+u1DYnE+ch1k6Ojhv281U9V89c
+	 pTncy8Gtyq7oTflvhv1TAasP4jj/maonTTqWSmKA1KB17alw0p39HWjrK+6eT6Ldzpf0H
+	 fhjaUm0XWjV+AcYAdg7M418XeDOsAgDl/SLPGkojtY2rzWHvrhWpfqdS8xrJ7LyRLXDdX
+	 CcBqBehy+pvJSykddku2Ko3TuTazoXwWMkK3rWNhnJDFxJMuorfp4gDi5T6rkneaR3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795872403;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795872414;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=s4z1l+pd+/8BNDQ5x/6Aj80tpF9EfGrOosQuiiJCN/Y=;
-	b=Bh09wg1LE2oNj8DUnMmA3jeNQFYNxBd7quZvgRgHbGpMCpcAWDGzhCn1wKwg+tngSnpK
-	 M6ne0/kzajqgmFch5qRauPtHS2Gt9qppaeDxm7hoziPxg5HOwcd4tLp+iLtxNThy7sao3
-	 jL7huI+La8JxiadZ+1P1EnPyOGrWWL/8WSh+nJiuGE1aqiSzQbjVEzed9bXIvhrHK3NJh
-	 Nhw8JKR3sd4Dc43fUVOiJlGcV02aHXJZ8EY3BOQc6TLkyMruleqxuTQnI8jMxnY6vRc7o
-	 XxTUpbjSAud//ERnVKAfaf4lb05amIptz6+vpYouHzbj4qkcLh30sBWqq5ukyMXuZxg==
+	bh=wfaWQobGHukPmudlS+Ue1iNmccKvbMVcf8Hzy0R2bRc=;
+	b=Mp4yryZBiDJnRkwyWUxu/6MaYvJOPFPq7vqW4W7mYgCnFMHMc1rKEsICAKty1Erp/D1p
+	 5vPLU3WkxRp5pQtiRtlaTfut8eY1imRR0f69IHHGGW4dTdvVEbERvT69e/i2MhEl1ofLN
+	 NAfRjlhSPOM8JHX8segKu8p8Wy0/3+LNCnKgi3KZwQgF6Icnuzz1W/y7oay1H1nQC3meL
+	 +KHtUm3+eXrTnWmDNQWnAy1MkQAGvMc1megyXA+QttyfLBd47FgPseXO01KxBgNQ1VuM/
+	 yjIQftFJ1JGTPy99VFHLgmZw7B32FG33P+dLWGgMzYVDLlLEoQKjfB1k4C+ilE9197w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dVP8UpTL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ayw6O8wR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A26CF606A31C
-	for <linux-perf-users@vger.kernel.org>; Sat, 28 Nov 2026 13:26:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 418AD606A31F
+	for <linux-perf-users@vger.kernel.org>; Sat, 28 Nov 2026 13:26:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dVP8UpTL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 212011F00893;
-	Sat, 28 Nov 2026 13:26:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ayw6O8wR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADD981F000C1;
+	Sat, 28 Nov 2026 13:26:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795872403;
-	bh=s4z1l+pd+/8BNDQ5x/6Aj80tpF9EfGrOosQuiiJCN/Y=;
+	s=k20260515; t=1795872413;
+	bh=wfaWQobGHukPmudlS+Ue1iNmccKvbMVcf8Hzy0R2bRc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dVP8UpTLeD87wBoB/MgeRVfZH2q14V+8cdEwq/WlevW7a+LXnVb8x7i+ee53SOJf1
-	 jBAPwtK2QiNkziefOHCN0yDbYxSc1NydJ8CRkaVwSaAtWHDkK4RcvBBlPHBYCAB1qO
-	 4j8MqBT75fod5LwUfJU1vSo12hPnVso02KBqmP2HbTLACuRQEzckluPmwd3KsYXf3T
-	 fZgDBi79FDyttbkn//RI85VvGNbW2f1oat2/NbEmPH9pI+t9tq9T76/CpV64geAGuK
-	 0LhC05xElEAWaGyERKFpvtqEkPtaonu1k6VkGK/toCOx02wvOozLmkhb0idZR7/aBs
-	 xQyiOu8UGHbkA==
-Message-ID: <sashiko-outbox-238722@kernel.org>
+	b=Ayw6O8wR3OI04trNKt2AZsDu1OYGMyn04RThPZA7bAl8yj4HNBz3VCL/geYWe39DL
+	 z6E99rj3YyGAmXYSqS2m/FSHr7ayW2rXwX9bV7ddAeU0NiV47iWl23zPCGPNsFbmCh
+	 K2a/zo7IZobOTQexgBDdBcCI5BC5VHmh6JTnmkF9zkioMXrSzlhgcUZbSt3o5bdfac
+	 ksoNMex90ZZ6MxxvtaIozohwjKkm0mB/ll6ev1ve2xF9nzjlMqrazYkgr5/W0CH5m6
+	 +LrmgrxxhdaqZ9iIrFIzN5EbQftKWTLEy6VcN1bJGmUL6tP6WK+hnXAz+r/vqvVUks
+	 PwJYXz6yANzHg==
+Message-ID: <sashiko-outbox-238723@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] perf: tegra410: Fix CMEM PMU init error cleanup
+Subject: Re: [PATCH] perf: tegra410: Fix C2C PMU init error cleanup
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiangtian Feng" <jiangtianfeng@linux.alibaba.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261128132334.2245174-1-jiangtianfeng@linux.alibaba.com>
-References: <20261128132334.2245174-1-jiangtianfeng@linux.alibaba.com>
+In-Reply-To: <20261128132359.2246185-1-jiangtianfeng@linux.alibaba.com>
+References: <20261128132359.2246185-1-jiangtianfeng@linux.alibaba.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 28 Nov 2026 13:26:42 +0000
+Date: Sat, 28 Nov 2026 13:26:53 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -67,11 +67,11 @@ Precedence: list
 > Qoder, an AI coding assistant, helped analyze the issue, develop the fix,
 > and draft this description.
 >=20
-> Fixes: 429b7638b2df ("perf: add NVIDIA Tegra410 CPU Memory Latency PMU")
+> Fixes: 2f89b7f78c50 ("perf: add NVIDIA Tegra410 C2C PMU")
 > Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128132334.2245=
-174-1-jiangtianfeng@linux.alibaba.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128132359.2246=
+185-1-jiangtianfeng@linux.alibaba.com?part=3D1
