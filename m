@@ -1,102 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.22
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795944705;
-	b=ozwV9wJ0FEjR2ur8wxHaPdphpyO2V0ZQbXLPuyHm89qwCjCDdHqfJMLFwIiOPyNQbYq/
-	 7PlnLcAWKJLr61tdetfoK0Sq+WzItJY1bUeuBYvNorpn1syj1O2pA7/ATvxbrnzskH9rP
-	 3OzC6mcD4wjHni0kULXxela2JLACWPJmp8WmJZBz8OS3WUnGmaMqpkYU5DyplQ8qB/fFI
-	 4qF29t2dhhpl4HMO4U06sCFomPveBCpa0HZtGPXktV8DgXfROT+EWLtxgKBWU1SsizW3E
-	 0sKtLfJ4ei/OuZ3xWrLjCsp2NlenTdI40ngIdnm4I7P6G+Iv9W7xCx1Rvjo1PyFeMiw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795944705;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Cxs/sPmJfiiCYHWX7Y2MWAL4KCI6qIgvBm7e7lYqjho=;
-	b=sTjqmpxRF1IZIFywMbIFPZEVOa4M5xUDXhriwKb/0j9AztHPBvhR4B8Sv3RAw7rl1pZv
-	 zq5mznSWMyxruIgb2jlmY7vWZSAMMvMXp6bRLj0lTt/KM0RJLNzgfGuvJGr/9AwBpinH9
-	 iey830pLwlrAizotVEYDlZIRsihsDxXsgkfqbuP1rh7e950D79Q5PHxhgu2vio9qnIyEc
-	 aFP74MTPQfdc5w/AkwWXTsXLwU3a/LQDY0ANbnTz6akDTxkyx6aYPT2IdF4dUbMwS/U3T
-	 jk9xm2Q/E8eowWKPKNllbnqARLHG0rhDyXgC7y9wSksn2ylSMi4QJQ8v/q1WDRXMAHw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Zkmj4qtK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.22
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011022.outbound.protection.outlook.com [40.93.194.22])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795950215;
+	b=4hw8YKJzCLaKnwLXcRwmVdaFmsHLSlThfndbDn//NROcO3ZYB0caTDX73w5uh7PTVNmG
+	 k4Y5nTMhd+5WPibQMj7qAFKH5IBm/iuwLUb/GSWiamAWgJYZ3+YejLSV93vQO7bNQumSh
+	 ZZ2P23OVi/gesYe2C2d9b3qo3pTUNKEkP8KTmIhoOA1ftpU719Dxx9hjbwdUgaaI6ieiv
+	 VYM3k/4vU0URC5SrYXMXG5p2s5f2XFlrqW94z5daXT4MFMv8/7TB9V5WuzafLRM9VUEcj
+	 ZiY4giayUs9D8im0cRX2rhqzvnvH1kDvaFbfMtGcWRcl0vygDjyCkpa45IFzrLYOBYA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795950215;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Content-Type:Mime-Version:Subject:
+	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
+	 References:To:X-Mailer:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ZXQcYMgDn157m37RZl3xnREnstChVXLjFUsQCnz8eG4=;
+	b=pUsxuF9AH2z5Ji1XvSbx8mr5odwvshVrCV8BrPnXRznAiP3dSsQMa81ua4spEG1tqKzc
+	 eYWAu/eV0UfmnNP/JU10KQAxSGCmBF656IWg4o14wvya75pfDJMOxaEDm4CSLkfkwmY3q
+	 WO9JjJH4YaHR0Og82G+BOHLR1HCQLjUnYBxepQNRgehXqlntIGgd7kLIB+v8Y4cfGyl0I
+	 W0f/KGS5846Vvb7B+7bNF4c//c7B/LhAvk/RJuASsnVgUJ16zE6kBaCV9cBIg3M+Nl4T2
+	 4OkzOzYDin7LZtVpLsLQgC2O9lMuvPDvfvGlyHPYfkLPkPCqYkQBA+3xYnCbr4xzuzg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hFk3f4Zi;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE915606A31C;
-	Sun, 29 Nov 2026 09:31:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE915606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4F00606A31C;
+	Sun, 29 Nov 2026 11:03:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4F00606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Zkmj4qtK
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tz2a9y3PGv7EuRqu3Xqr4aBN7nci3d2m1LUfOY1sIZl9dW09UhtfFnRv73O4hLeKtUkZdETWINrFhVJ91zg+4Gvj7XNHK3TJt/AF+wulM1SiEIP8ayHCUSdBRCjWZJ3PSaOFBsgK/+Jok+LJa9McoG+pZMgElYKP1YZT6BEU98Ye08CvU0UEQJaOPHd59eTX0wkXIN/Se5mLxDewOA7bPUq36PLv6f3InnGli16mjDchQ5UIB//4CeF3UaCCBT+tDKDPc7Afb4yLUUI4P1iBdSrd2blLch1mG8tKl9hf1CvvOVslIxp1Qede6C/syx/25KAMRucH/WilexeoBLOFvw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Cxs/sPmJfiiCYHWX7Y2MWAL4KCI6qIgvBm7e7lYqjho=;
- b=aPOe58OtT43BsOOSp1vF7RCKef5KwtN5410CY09RDghj0udf00WLvD1oaWR0fQMYtkcjWRMMBEx9auBBEttnm2JX68lSsEWW69mp40Qi3MB2uqh1rZiG8kZVnO2KaRnvSCNedormbVH5nrz8XJKwVjkogVO29XliOgOaSF8awwWTWZbAhanXqlzxMaeryT57fnmAOF56f/ziTp5gXUXgm3MboSMVZ7IcDJn52jn56Bcw+EqV1Pt2L1RoqBXhgsQxn+nm3aCAjwXmlFADJ1OiB1G/BHCLunQ9ShmzQxpycebmxO4Pqazx9FE8bwbBrR05OWT/G8N2mn4uMd6YUMiWZQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Cxs/sPmJfiiCYHWX7Y2MWAL4KCI6qIgvBm7e7lYqjho=;
- b=Zkmj4qtKHWe5X57Z2GuRhGD7/L/FabyaKLzQ0DpneoB3cC8bsN87jDmkBdC6Xy/MFHieufDkeD5JrQ6c0kaQVtJWkP6ZaP0okjZctXhbHs1fCXB9jeIkAGgaYl0y5F+Dit9Ifhwhsq7/0mUPfUcZNFhTPULKy1b8RiKET3pf1kLrqF2BqrFDGEm0lKaIJhwuNofA7r7n4HafYBplB/w1MUaXMPaoGNFeVWFrFq+qUmq5y5sF6R3f4sNScIrPQ3l5OwrFNv8cPqpAHDo7XmvaSuy2HcdcVtWv/ALKiSVCsHx4QMAtYXkql/ZS+S4G9Y/FeN6kkc78K1eQlsZTvFGSYA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL1PR12MB5126.namprd12.prod.outlook.com (2603:10b6:208:312::8)
- by DSVPR12MB999262.namprd12.prod.outlook.com (2603:10b6:8:422::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
- 2026 09:29:40 +0000
-Received: from BL1PR12MB5126.namprd12.prod.outlook.com
- ([fe80::c3e7:1bc5:2b91:1cfe]) by BL1PR12MB5126.namprd12.prod.outlook.com
- ([fe80::c3e7:1bc5:2b91:1cfe%3]) with mapi id 15.21.0662.004; Sun, 29 Nov 2026
- 09:29:40 +0000
-From: Jan Bernloehr <jbernloehr@nvidia.com>
-To: James Clark <james.clark@linaro.org>
-Cc: Leo Yan <leo.yan@linux.dev>,
-	Will Deacon <will@kernel.org>,
-	Mike Leach <mike.leach@arm.com>,
-	John Garry <john.garry@linux.dev>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Matt Ochs <mochs@nvidia.com>,
-	linux-perf-users@vger.kernel.org
-Subject: Re: [PATCH] perf arm-spe: Honor --time ranges when synthesizing samples
-Date: Sun, 29 Nov 2026 10:29:36 +0100
-Message-ID: <20261129092936.44711-1-jbernloehr@nvidia.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <f1cd9130-76d3-4828-9cd0-aebb43e51de2@linaro.org>
-References: <f1cd9130-76d3-4828-9cd0-aebb43e51de2@linaro.org>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: FR0P281CA0120.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:a8::10) To BL1PR12MB5126.namprd12.prod.outlook.com
- (2603:10b6:208:312::8)
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hFk3f4Zi
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATAZ2oR083755;
+	Sun, 29 Nov 2026 11:02:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=ZXQcYM
+	gDn157m37RZl3xnREnstChVXLjFUsQCnz8eG4=; b=hFk3f4ZiCxWtLiSlXui5yK
+	0ulDD8fMBZtbVBFQadnbuounCBVRtakJg8THpW8Qw0JY+STuL4IqzQsyIBCCHEcD
+	C6bBpcDylieGPD/fF4Ypq/cqi898DIDTpd8bXHPuEPhY7HkIROx6iexqaOU/944e
+	m+S7mA+GGwTfhWCR0uDT6eB7lH6LRnaiGAAGlHlfgnPt+wzjsljSM3ZAlQKhDo2U
+	ILUdiBtrdvul/iRBeb3Zec7OxjtpYwlq911JngMbLrRRZLhxRubhiZ/Nyx2siupS
+	V1RIkDro1sUadgXklAFacksc58/U8uM1GpSIOlGODjO60kvfvXgF8kSYcoSiBQ5Q
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7mck42r9-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sun, 29 Nov 2026 11:02:52 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATALc1x2477180;
+	Sun, 29 Nov 2026 11:02:52 GMT
+Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j899s1aw6-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sun, 29 Nov 2026 11:02:51 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6ATB2o3M41615618
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Sun, 29 Nov 2026 11:02:50 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 072012004F;
+	Sun, 29 Nov 2026 11:02:50 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 134A120043;
+	Sun, 29 Nov 2026 11:02:47 +0000 (GMT)
+Received: from smtpclient.apple (unknown [9.124.209.15])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Sun, 29 Nov 2026 11:02:46 +0000 (GMT)
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -105,86 +85,524 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5126:EE_|DSVPR12MB999262:EE_
-X-MS-Office365-Filtering-Correlation-Id: e36b0d26-addc-45a8-2eb6-08df4dfb4abc
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|10067099003|56012099006|261026121527099003|261021121427099003|261022075727099003|261102123227099003|22082099003|18002099003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	NNuBg04cwNx3gnwcOiq8tDmTWs9EoVvrfYVwyxqSWHmxKPNoRD3GsWhi/zvRbpq860FYjkNfuqND21h/vP5TWtx0LXuyE308fd2cC2rYqYhn1HOD7GCvHr5/OW7URu9dPvrqHDlDD/yzv60H2M5mvikwDkC3GZSJP292mRKbNfPcqYe0T+Jdjyh3u7+UCesHuWgF+4FNchlNTHbWGA81u0U/osRk/H41JaiKA8a/1KPfGSqF9Onq1DF6Acd3UYNi8IV/caAaCybSJwoj8SUO2fVPbKqKddEhw6QpKlb2c7nK6fSPTnqOpG04Gfr5Z1G+ZYTI8QgieJrntbyq+bPaoseh9ijrkNJEiN0UB/7JhA1T4O91MZrijpQQ2LpgwpugW03dHIgvJzjdeU3tSon8/GRu6Fo/InK6z3C7qmrr6BJpmS3EJNTsp3LRIZIuhvOgNN0woz2ed7u2N4ThLQsi2RHjvd1M6vYrVCYljxddigYttYBxzL7SLddliVs4iRtr10iiQn8SWY4eBLEEE6l8KDWCue1zdvC9RmApsFI2g1Op1afW++v0MmBqJ7FE0ogDvXjhpaN2N1+3EAd/qpWnQnJtsjwh8XsKrogoctshpTRS4haT8nrkBFoZLvGHNtRhSjIRpndF/4rD9uwNwSZeBENLrF5XkpVdaXGI4st2ej4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5126.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(10067099003)(56012099006)(261026121527099003)(261021121427099003)(261022075727099003)(261102123227099003)(22082099003)(18002099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?PPDnMtTa6TlclRjlqPBkCd94X5iODKIb/ENmprQxjZX54cqKslXUTPWFUEJ9?=
- =?us-ascii?Q?n4k13ORa0+GOaF+bdCPCCS4fTb7zngugr2AOmAOMWdTmoZ7KYqzr7WTo71vr?=
- =?us-ascii?Q?UqF9hD8GGpKO7HvOsersXFMaFKzukdEH2LQbWNwbAi2oMma3MAqagU8+lslx?=
- =?us-ascii?Q?51r4cLhGC24xaZ0b1/k8ek5/Gv6oBuBdUgfL2xDmrYRzy7ca2tfA/CP6WI+y?=
- =?us-ascii?Q?kTlGOrbFMWuyQ6Ozjjs3CTDctN7wN8geyr80q398S4eobyvHenZZ0fZEQakc?=
- =?us-ascii?Q?gF5rrsHtvUZU+PemFzxxJ613h8yZ5ktVC4fTuAlJDRWls4p30CSJVuWGg0Bt?=
- =?us-ascii?Q?7H86ziw4f8yG3dqOsoElIBMf+YTGTHh7mV8Vhj+2AMok0Qr+uHb7eKJoD1JS?=
- =?us-ascii?Q?Hy8m30/LkCNgqCEFaROf4QRRqwwj+Jctbr4ILsVdbbSzlkiWFBkOtF3vK9NA?=
- =?us-ascii?Q?1Vfjttn3siCDJon19MR1pVBXYgNgErW6JSjfXqgjk3MdHFdAOJjYIe16KA7p?=
- =?us-ascii?Q?o3GY1EWTjv5mCZBoT48Zjd+jDjYbSDUr7N1WPnHRpbDdJY61wBq3LULwQMv/?=
- =?us-ascii?Q?LyVuFeKpQYy3o79aCDbwK0sD6AEw3j7Li21E9SqtePalcau1G+FjdqKMDDe+?=
- =?us-ascii?Q?+Igf2t4ODHjuyBgpB/kIYgmmegL0cPuZspFPHgG/G4pWoSHBPGesA/inYcBl?=
- =?us-ascii?Q?9eD+jDtVIYz/82aIpi6SpvdzZ2JzlWMqqTG3wMvc1+m540FoiTrhksGI+lsh?=
- =?us-ascii?Q?RM77D7g4+Fz5PedEdkVNPhoqt5IRxSnryn6eaKRJZB93kYuuJViCkIP04N44?=
- =?us-ascii?Q?5Xj4BzgVgXVw4pjJL+ohtIDKrHlfAH106u/5yh0nGnuOM+XEuCPYboG1OHzl?=
- =?us-ascii?Q?U6S1oQvC5idPlpMnUVg7gSFVKy341eEAH6nyh+GmJQphYIAfm2m2dQ2SJvpw?=
- =?us-ascii?Q?LWG5qCMCVO1iD3JBF6liAx/1fIo7dseBkr8pEsMvpkPRj1tuIyRSBcrq6Dnv?=
- =?us-ascii?Q?z27e1vomoqGFit1YH/uqnskqeJ1SAnwsMSg8Iij9XZ1oTjtGS1UYMRc3oT27?=
- =?us-ascii?Q?12CjK4urtM5RwOQ5HXa+iPifqL7FLoEjrBmyoBpWZuwQMkq55UVrazWXvbBx?=
- =?us-ascii?Q?EmcyM7J5HNGzJVOTkOpv4UisoTnyxaGYh4Bu9EmFMExt8HN4zeUXybZG2a90?=
- =?us-ascii?Q?biW/vGxY+H02XXevQV/lBgB6ryvi+CBEy8ttQxAB+u1ewm22Z/5qbYSok+7V?=
- =?us-ascii?Q?OZruQaBDngj32kqJzvEGUrmRHtYFkBX8ja3ppLdQJixpPwifFAjYTd9vkL4H?=
- =?us-ascii?Q?i0eTxXTpUZxeVSucpcBW6dGYwbisfdsusy8lokonhZvgD4O/6Hm5j3xKIbfp?=
- =?us-ascii?Q?VM7rkg/nZHFnnkxVQ1icaDeFE2XH6VZJoyuOhywvqxviRyFwEWXDsBaJS+kv?=
- =?us-ascii?Q?3RqUR9L0i1IYYk+KJdAEsIOEXzMu7yLO1yh6HnmrKK/I7bTtPqcbRnZCreBt?=
- =?us-ascii?Q?GSN9VN7iZ4Xz8Gvlz8TPsPWgrzSMBRRZejVRBmzLugZ38edQKN34sEGssNc3?=
- =?us-ascii?Q?+Daaap6rCn4n8Bgjq1Y4l9zWiUwwP4PDFd43V7v4P4+9CPZY1YITyJXv62GU?=
- =?us-ascii?Q?rfZfMbYu+SjGye9PG3mr7DBwHqBZ5KPfGokxUTj0M3X5eB/TcvvYEd/izLG0?=
- =?us-ascii?Q?O0f7LIcnhB7H6u73trsmBCz6ef5YYoOD7PUC/OiifXD//LvZkrA38N0retKL?=
- =?us-ascii?Q?11g0ni4dzA=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e36b0d26-addc-45a8-2eb6-08df4dfb4abc
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5126.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 09:29:39.8883
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: BcpZmwl2J6uOtvT455Mq6CVrEVqc1d0L8NmDWkomCfSB2m1+l7u3DQJVPIOgbW/mT8fANlzPcDFaq+nOK8n7pg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSVPR12MB999262
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.300.41.1.7\))
+Subject: Re: [PATCH v13 00/19] perf coverage: A harness for perf, and the
+ fixes it found
+From: Athira Rajeev <atrajeev@linux.ibm.com>
+In-Reply-To: <20261125192312.34134-1-acme@kernel.org>
+Date: Sun, 29 Nov 2026 16:32:33 +0530
+Cc: Namhyung Kim <namhyung@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+        Thomas Gleixner <tglx@linutronix.de>,
+        James Clark <james.clark@linaro.org>, Jiri Olsa <jolsa@kernel.org>,
+        Ian Rogers <irogers@google.com>,
+        Adrian Hunter <adrian.hunter@intel.com>,
+        Clark Williams <williams@redhat.com>, linux-kernel@vger.kernel.org,
+        linux-perf-users@vger.kernel.org,
+        Arnaldo Carvalho de Melo <acme@redhat.com>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <66F9D915-DB49-4567-B42E-9721EFFE03E7@linux.ibm.com>
+References: <20261125192312.34134-1-acme@kernel.org>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>
+X-Mailer: Apple Mail (2.3864.300.41.1.7)
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA0MiBTYWx0ZWRfXwJROZDAU0yMh
+ s/kDY0hICKM1kj0MUb6axf3zAvqhJCajwLmnPiRmcPelgtM6Z4YErK8xxv1yQKVMu4vaOL3ymf+
+ u8sHMDSPtGOGrxDex5Dqb4HFyP4EKMU=
+X-Authority-Analysis: v=2.4 cv=MtfHeGae c=1 sm=1 tr=0 ts=6b0c065d cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
+ a=20KFwNOVAAAA:8 a=VnNF1IyMAAAA:8 a=UJ1a9JDP9z05ETqp_GwA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA0MiBTYWx0ZWRfX+dyRZyu+JjxK
+ qzrE+OIb+m0pa6e5WJng8UGiBjzhC1lxlRcm1rDkzwMptIbqLPE7qgEIIVwpzsnXgCgZcNmCEoR
+ J7FQe1lWdHsKHVcmNyYR8LG9jEublrij0fY48HVMj0r9+M6dO+C3FvoVhqAK/j0Dn76dL7+uqJl
+ 6YKBxc4e/M71CX2mLr8fVMCVXk0wcD2oz8Do4FL/cZ2IEyoeLBZS+PguYj8ZXQJYpQkBJuYfU3r
+ ipuY4/xfFgciU9WTLyVki+fnCkMKaQ8wZC97ZkgsgNqkVJJqug/xy51Ih+v2lR1V28RRjqcOtaQ
+ Av9dZEKwCFbzKlmIUD2VXD/T7PqMHBMFJwSGjeZPbdX3pgojB1nN4HlgBwOOseuLXH0kvRMvKbN
+ 2YJMxhpXsjS7YvmKNX6UEUB/uA4k3CkaxKdxE5Sb8IXhg+YhH1oekhvasRVQLOtPRNew3gJQo2Q
+ zZQYYoo7OOGAJ3Ee3gg==
+X-Proofpoint-GUID: OXi81ZOl3ud6u-xjOl3SRdsMpCH3-OQ-
+X-Proofpoint-ORIG-GUID: 5tHcLZewp43ZbVjI7HD6Do1VPwUKWvfY
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-29_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
+ clxscore=1011 priorityscore=1501 lowpriorityscore=0 suspectscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611290042
 
-On 27/11/2026 13:07, James Clark wrote:
-> Do you care that timestamps don't always increase? Seems like it would
-> be acceptable to stop after the first timestamp that you see outside of
-> the range, even if there are some edge cases where there may be an
-> earlier one later.
->
-> Also can you elaborate why they don't always increase? I would have
-> thought that they would always generally increase in SPE data, if not
-> for some allowance for instruction re-ordering or something like that.
-> But that would be tiny and not really relevant for this feature.
 
-Hi James,
 
-Thanks for the review. You're right, real timestamps do increase, and
-the commit message is wrong there.
+> On 26 Nov 2026, at 12:52=E2=80=AFAM, Arnaldo Carvalho de Melo =
+<acme@kernel.org> wrote:
+>=20
+> From: Arnaldo Carvalho de Melo <acme@redhat.com>
+>=20
+> Hi,
+>=20
+> Nothing measured how much of perf the test suite reaches.  Patches =
+18-19
+> add coverage.sh, which builds perf with clang source based coverage, =
+runs
+> the full test suite and reports line and function coverage, and
+> coverage-table.sh, which renders the biggest uncovered gaps over the
+> whole tree, not only the files the tests already touch.
+>=20
+> Patches 1-7 are the fixes the first runs found, 8-17 their tests and =
+the
+> test fixes.  1 is a build fix for the GTK UI, which the coverage build
+> needs; 5 and 6 are parser changes, not regression fixes.
+>=20
+>  - The GTK UI was not linked with EXTRA_CFLAGS, so the coverage build
+>    never saw its counters (1).
+>  - Absolute addressing was missing from the data type resolver (2);
+>    movabs was not parsed (6).
+>  - --insn-stat was printed before the samples were accounted (3).
+>  - FEATURE-DUMP did not record features checked outside FEATURE_TESTS
+>    (4).
+>  - The flexible array member row showed 0.00% while the member said
+>    100.00% (7).
+>=20
+>  - Tests cover the x86 operand parser (8), DW_OP_addrx globals (9, =
+test
+>    only: fixed upstream by c3991e42f58a3650), the flexible array path
+>    (10), a struct pointer kept in a register at -O2 (11) and annotate
+>    stats (12).
+>  - Intel PT virtual LBR, dlfilter zeroed IP and LBR inline unwinding
+>    test fixes (13-15).
+>=20
+> The full root run used for this series, with clang DWARF 4 on this AMD
+> host, measured 112185 of 236044 lines (47.53%), 86374 of 174097 in
+> tools/perf/ (49.61%), 170 passed, 160 subtests, 27 skipped and one
+> failure (21.2, the known Tracepoint event kernel regression).  The =
+total
+> includes libbpf and the dlfilters; the Rust workload is built and run =
+but
+> is not instrumented.
+>=20
+> That one failure makes the coverage target exit 1 after writing the
+> report and the baseline; the data above is from that completed run.
+>=20
+> On aarch64 (Raspberry Pi 4, Cortex-A72, clang 19), the full suite as
+> root, run sequentially, measured 101119 of 232961 lines (43.41%), =
+75800
+> of 171070 in tools/perf/ (44.31%), 142 passed, 133 subtests, 47 =
+skipped,
+> two timed out and one failed (130, the stat test; 17 now selects an
+> absent CPU instead of an online one).  The parallel test mode starts
+> every test at once and times out on the four cores, hence --sequential
+> and --timeout (18).
+>=20
+> The harness, the tests and the review fixes were developed with an AI
+> coding assistant (OpenCode): it drafted the scripts and tests, ran the
+> coverage probes, and proposed the fixes for the review findings.  This
+> round's edits were built and re-run with the annotate and data type
+> tests; the coverage table was regenerated from a test suite run.
+>=20
+> What changed from v12:
+>=20
+>  - 2, 5, 8: take a bare hex operand for an absolute address only in
+>    AT&T disassembly, where an immediate carries $; Intel syntax prints
+>    both bare (Namhyung).  The operand parser test now covers it.
+>  - 3, 12: print the stats before the annotations in stdio without
+>    --code-with-type, where they are final after the resort, and after
+>    them where they are still counted during the output (Namhyung).
+>  - 19: one executed/total count and one coverage bar per metric, lines
+>    and funcs in the same format (Namhyung).  Ship the script =
+executable
+>    so the Make target and coverage.sh can run it; skip zero-line files
+>    in -f so they take the missing-data error path.
+>=20
+> What changed from v11:
+>=20
+>  - 12: skip the archs without operand extraction, whose insn-stat
+>    totals are zero by design; compare the bad counters numerically.
+>  - 18: keep the built python extension so a second root run passes
+>    the python tests, purging only its setuptools object cache.
+>=20
+> Best regards,
+>=20
+> - Arnaldo
+Hi Arnaldo,
 
-What I actually hit: on some CPUs the first SPE record in the trace
-carries a stale timestamp from before the session started (0, or days
-old). tsc_to_perf_time() wraps it, so the sample lands about 2^61 ns
-in the future. With the early stop, that one record ended the CPU's
-whole queue, which cut a fifth of the in-range samples on one trace.
+Thanks for adding coverage support to perf. I tried this on powerpc and =
+it
+helps to see where the coverage gaps are.
 
-For v2 I'd bring the early stop back, skip records timestamped before
-time_cycles, and fix the commit message. Does that sound OK?
+Steps and adding just snippet:
 
-Thanks,
-Jan
+$ make -C tools/perf coverage-prep
+$ make -C tools/perf coverage
+$ make -C tools/perf coverage-table COVERAGE_ARGS=3D"--all"
+
+Output of 'make -C tools/perf coverage':
+
+warning: some tests failed, coverage is still collected
+=3D=3D> Merging 1930 profile files (3.7G)
+=3D=3D> Generating report
+warning: 2 functions have mismatched data
+
+Total: 93762 of 212725 lines covered (44.08%)
+perf: 72088 of 152293 lines covered (47.34%)
+
+Baseline saved: /root/perf-tools-next/tools/perf/cov/baseline.txt
+
+tools/perf (no tests/ or bench/), 100+ executable lines:
+the 20 biggest uncovered gaps, start here when adding coverage tests.
+--all for every file: make -C tools/perf coverage-table =
+COVERAGE_ARGS=3D"=E2=80=94all=E2=80=9D
+
+=
+=E2=94=8C=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=90
+=E2=94=82 File                                     =E2=94=82         =
+Lines =E2=94=82         Coverage          =E2=94=82         Funcs =E2=94=82=
+         Coverage          =E2=94=82
+=
+=E2=94=9C=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=A4
+=E2=94=82 util/intel-pt.c                          =E2=94=82        =
+0/3244 =E2=94=82 =E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91=E2=96=91=E2=96=91   0.0% =E2=94=82         0/143 =E2=94=82 =
+=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91   0.0% =E2=94=82
+=E2=94=82 util/intel-pt-decoder/intel-pt-decoder.c =E2=94=82        =
+0/3208 =E2=94=82 =E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91=E2=96=91=E2=96=91   0.0% =E2=94=82         0/119 =E2=94=82 =
+=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91   0.0% =E2=94=82
+=E2=94=82 builtin-script.c                         =E2=94=82      =
+988/3221 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  30.7% =E2=94=82        40/124 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  32.3% =E2=94=82
+=E2=94=82 builtin-sched.c                          =E2=94=82     =
+1539/3737 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  41.2% =E2=94=82        61/141 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  43.3% =E2=94=82
+=E2=94=82 util/auxtrace.c                          =E2=94=82       =
+90/2035 =E2=94=82 =E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91=E2=96=91=E2=96=91   4.4% =E2=94=82        14/128 =E2=94=82 =
+=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  10.9% =E2=94=82
+=E2=94=82 util/annotate.c                          =E2=94=82      =
+592/2348 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  25.2% =E2=94=82        49/125 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  39.2% =E2=94=82
+=E2=94=82 builtin-trace.c                          =E2=94=82     =
+1942/3659 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  53.1% =E2=94=82       135/198 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  68.2% =E2=94=82
+=E2=94=82 util/sort.c                              =E2=94=82      =
+749/2427 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  30.9% =E2=94=82        70/246 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  28.5% =E2=94=82
+=E2=94=82 util/session.c                           =E2=94=82     =
+1038/2690 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  38.6% =E2=94=82        60/125 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  48.0% =E2=94=82
+=E2=94=82 util/header.c                            =E2=94=82     =
+2467/3941 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  62.6% =E2=94=82       150/180 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  83.3% =E2=94=82
+
+For coverage =E2=80=9Call=E2=80=9D
+
+make -C tools/perf coverage-table COVERAGE_ARGS=3D"--all"
+make: Entering directory '/root/perf-tools-next/tools/perf'
+every tools/perf file, tests and benches included, most covered first.
+
+=
+=E2=94=8C=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=AC=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=AC=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=90
+=E2=94=82 File                                          =E2=94=82        =
+ Lines =E2=94=82         Coverage          =E2=94=82         Funcs =E2=94=82=
+         Coverage          =E2=94=82
+=
+=E2=94=9C=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=BC=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=BC=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=A4
+=E2=94=82 builtin-version.c                             =E2=94=82        =
+ 12/12 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           2/2 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+=E2=94=82 tests/bitmap.c                                =E2=94=82        =
+ 33/33 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           3/3 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+=E2=94=82 tests/event_update.c                          =E2=94=82        =
+ 63/63 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           5/5 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+=E2=94=82 tests/kmod-path.c                             =E2=94=82       =
+112/112 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           3/3 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+=E2=94=82 tests/mem.c                                   =E2=94=82        =
+ 34/34 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           2/2 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+=E2=94=82 tests/pe-file-parsing.c                       =E2=94=82        =
+   4/4 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           1/1 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+=E2=94=82 tests/pfm.c                                   =E2=94=82        =
+   6/6 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           2/2 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+=E2=94=82 tests/sdt.c                                   =E2=94=82        =
+   4/4 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           1/1 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+=E2=94=82 tests/subcmd-help.c                           =E2=94=82        =
+ 79/79 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           4/4 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+=E2=94=82 tests/thread-map.c                            =E2=94=82        =
+ 86/86 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           4/4 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+=E2=94=82 tests/thread-maps-share.c                     =E2=94=82        =
+ 47/47 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           1/1 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+=E2=94=82 tests/util.c                                  =E2=94=82        =
+ 49/49 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           4/4 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+=E2=94=82 tests/workloads/datasym.c                     =E2=94=82        =
+ 19/19 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           2/2 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+=E2=94=82 tests/workloads/inlineloop.c                  =E2=94=82        =
+ 26/26 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           5/5 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+=E2=94=82 trace/beauty/fs_at_flags.c                    =E2=94=82        =
+ 22/22 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           4/4 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+
+
+Notes:
+- The default table is ordered by uncovered lines, so on powerpc the
+x86/arm-only files (intel-pt*, arm-spe, kvm) rank first at 0%. They
+can't be exercised on this arch, so the useful targets here are
+builtin-script.c, builtin-sched.c, util/annotate.c and util/sort.c.
+- --all sorts the other way (most covered first) and includes tests/
+and bench/.
+
+Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
+
+Thanks
+Athira
+
+>=20
+> Arnaldo Carvalho de Melo (19):
+>  perf build: Link the GTK UI with EXTRA_CFLAGS
+>  perf annotate: Handle absolute addressing in data type profiling
+>  perf annotate: Print the stats where the counters are final
+>  perf build: Record the features checked outside FEATURE_TESTS
+>  perf annotate-x86: Record immediates in a 64-bit field
+>  perf annotate-x86: Parse movabs like a mov
+>  perf annotate-data: Count flexible array accesses for the whole =
+struct
+>  perf test: Exercise the x86 operand parser
+>  perf test: Exercise DW_OP_addrx global variables
+>  perf test: Exercise the flexible array member path
+>  perf test: Exercise data type resolution from a register
+>  perf test: Exercise the annotate stats output
+>  perf test: Fix the Intel PT virtual LBR check
+>  perf test: Drop samples without an IP in the dlfilter test
+>  perf test: Skip the LBR inline unwinding check when unsupported
+>  perf test: Skip the trace summary BPF tests without kernel BTF
+>  perf test: Avoid online CPUs in the offline stat test
+>  perf scripts: Add a coverage harness for perf
+>  perf scripts: Add a coverage table
+>=20
+> tools/perf/.gitignore                         |   1 +
+> tools/perf/Documentation/perf-annotate.txt    |   2 +-
+> tools/perf/Makefile                           |  15 +-
+> tools/perf/Makefile.config                    |   8 +
+> tools/perf/Makefile.perf                      |  12 +-
+> tools/perf/builtin-annotate.c                 |  68 ++-
+> tools/perf/scripts/coverage-table.sh          | 339 ++++++++++++
+> tools/perf/scripts/coverage.sh                | 494 ++++++++++++++++++
+> tools/perf/tests/Build                        |   1 +
+> tools/perf/tests/annotate-ops.c               | 184 +++++++
+> tools/perf/tests/builtin-test.c               |   4 +
+> tools/perf/tests/shell/addr2line_inlines.sh   |  19 +-
+> tools/perf/tests/shell/annotate_stats.sh      | 186 +++++++
+> .../perf/tests/shell/data_type_flex_array.sh  | 135 +++++
+> tools/perf/tests/shell/data_type_global.sh    |  73 +++
+> tools/perf/tests/shell/data_type_register.sh  |  86 +++
+> tools/perf/tests/shell/script_dlfilter.sh     |   2 +-
+> tools/perf/tests/shell/stat.sh                |  21 +-
+> tools/perf/tests/shell/test_intel_pt.sh       |  10 +-
+> tools/perf/tests/shell/trace_summary.sh       |   9 +
+> tools/perf/tests/tests.h                      |   4 +
+> tools/perf/tests/workloads/Build              |   6 +
+> tools/perf/tests/workloads/flex_array.c       |  71 +++
+> tools/perf/tests/workloads/global_data.c      |  57 ++
+> tools/perf/tests/workloads/regptr.c           |  60 +++
+> tools/perf/ui/browsers/annotate-data.c        |   7 +-
+> tools/perf/util/annotate-arch/annotate-x86.c  |  58 +-
+> tools/perf/util/annotate-data.c               |  27 +-
+> tools/perf/util/annotate-data.h               |   8 +
+> tools/perf/util/annotate.c                    |  31 +-
+> tools/perf/util/annotate.h                    |  13 +-
+> 31 files changed, 1954 insertions(+), 57 deletions(-)
+> create mode 100755 tools/perf/scripts/coverage-table.sh
+> create mode 100755 tools/perf/scripts/coverage.sh
+> create mode 100644 tools/perf/tests/annotate-ops.c
+> create mode 100755 tools/perf/tests/shell/annotate_stats.sh
+> create mode 100755 tools/perf/tests/shell/data_type_flex_array.sh
+> create mode 100755 tools/perf/tests/shell/data_type_global.sh
+> create mode 100755 tools/perf/tests/shell/data_type_register.sh
+> create mode 100644 tools/perf/tests/workloads/flex_array.c
+> create mode 100644 tools/perf/tests/workloads/global_data.c
+> create mode 100644 tools/perf/tests/workloads/regptr.c
+>=20
+> --=20
+> 2.56.0
+>=20
+>=20
+
