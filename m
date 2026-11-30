@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043375;
-	b=2wLJJJTSsp/s0X7SzJNqgQ8MnPgzYHY7j9K7LvK6C1KlOkjZKzQLykdJgBFT0b+c8Z0T
-	 Otx7qI+YoKU7ZJdvoeR0gmtOuFHanpSpkqweQTbz8Xyc9sZolx19JIuCsbVj/eHHOc1X+
-	 bPsTj+Hur0NHbZT4CsfMfeTWnjc7GWgg1HBLEayw3PW/JzcnBv4zppE8hdBBk7KnjmVsy
-	 XHTMBoxoBugzHZKEE/RS67D9/ejlmrBHzqkzT8c2a++9f3GHY2+o8elkE6asTyKUAg2Zz
-	 TIigdkogWfAHSRzRWBMoBf/uTxCGGOUh2sxGZuEd7ULeiHBctu4fN74nMs9fVb1FbJw==
+	t=1796043377;
+	b=FsgPKsdqKlxcZHloHOOAJlbESsWdK/sfCckRVn5GlxLQaPvchckjPmdtHoccZbEPdkx1
+	 WbIxWB7EunT7Cfl66ngzqXQ9qPIUJ80X15rHOzIFrb2zj3F5OGto9QZDo45h2DjgjPyar
+	 f5U30gz5Fvyy0Q00u1cECp8XkVxbXGRIPLNLMTHHlrIaxHsrPVW3vN3vsXtXJi/ZbNhCl
+	 wjQ9e6Evmj+U7m0mXjuyAMEr2zOhIbXkYBHTGzDfHzNyGA9nxCr0hS/Igj39nUuu89GRD
+	 99ttHB1bKqI3SFgtwUj731aL+9gg0S4Nvz6GYhpVuw0dcFSBj8ktMBu39e2FBYdcfbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043375;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043377;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=xOAETBgVrRDg3VFgJrXCa76VJyT69uIwrU6aIPxjWeI=;
-	b=JUrzIFHa3dYHthht9SUPUIhd5pVeK1cNPxgMx8XZCMcoR3DaNDetnajN3oqLd8GWlf6W
-	 iZnNH4MuW7pxoD997pJTW8k0ge3Jugyp1GfVyOg2viD9PTmRt5nMaRrhMGvmNZ8DOUcdN
-	 wGSqLkAKfQXHvPkebmD40ZXISGuHgHXfh9Wd2b7o1n1m6drZcRF73ZQWfGvz7cZI91RUD
-	 US6rQEDZQNI9ovJvR4czzAw+pqiRfrhpVmkgFgDgroLE6KBoZJERwM+rI9PRHEwBIoeFT
-	 i3VLnb91BuKhHvrGeuSXSUNMwyxj1d5rtqXMJQ3KvM6EgfFeDbrGCQaZKKBwwVg/g0w==
+	bh=a68BKKMglH5TP8+wBNHRgJpynwPwheEsP6Bdfvk9QC8=;
+	b=ZBb8/YEM+hRRAdtq7yKk8U0yuGwgSKWF7Hbd5DCBEYzuS62u3x1SinQCTlzdSTZh800f
+	 tB/UEEAR59s2b+SNvMpJBfEDfc1WJwpivMYa+/A3e3Ib85tZu0YrsBk87s2+ovGGkIbS7
+	 yNvOJLNL1KhnwCumy9EDRDiuCMGYAzfC1rBAYi9KziFg8qL8jdoFqHK3oolZxfsqDozJ8
+	 7BFfjhv5E+GBoLnFuA6y2L47L1ClJrUbKOSmM+ypBzTVjHs8tZMysmZsjO4X04S88oRLs
+	 3FlJhm5P+hASd5PJNu8VxF8dJkLwSmGx778ond0zwW/o+kyZPNKJKleLS7QT00jl53g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bvB5UM7I;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=if5VcS7w;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA98606A32E
-	for <linux-perf-users@vger.kernel.org>; Mon, 30 Nov 2026 12:56:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DA98606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFADC606A6BE
+	for <linux-perf-users@vger.kernel.org>; Mon, 30 Nov 2026 12:56:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFADC606A6BE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bvB5UM7I
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4ac95761c85so80891795e9.2
-        for <linux-perf-users@vger.kernel.org>; Mon, 30 Nov 2026 04:56:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=if5VcS7w
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so99531435e9.1
+        for <linux-perf-users@vger.kernel.org>; Mon, 30 Nov 2026 04:56:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796043374; x=1796648174; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796043375; x=1796648175; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xOAETBgVrRDg3VFgJrXCa76VJyT69uIwrU6aIPxjWeI=;
-        b=bvB5UM7ICQ0uYIT8FzZt51WqSzBdxUqpg0QfyiNniaPYidhSz34kmJOvU7btjci3XU
-         Tu9sBgNoSuqcq9wp4ruK/2hrTXZXpn8+ZcMPaNmHSBu1PJUQLclA7+YI7DVbcIMQ3RXm
-         +3Pe3BQdIwNxMlnh6OfnWKJMx2ZStOdeFJmn1iIyUQiZO2Owfm6Nk/gO1uF8fe0nc7xS
-         KOoBqazJtq+uZ90CwY58rFqY0IZuVGa4YTOfDAuzFPme/YR7YdZGbesjzbVp4/h0QWYD
-         FWHFsyftugAXluM+xs2jc3MxuDyrpU0Y7Sd2oS0kzZog0CWg9M/Rwy3cpIiIMxzwO+we
-         0RGg==
+        bh=a68BKKMglH5TP8+wBNHRgJpynwPwheEsP6Bdfvk9QC8=;
+        b=if5VcS7wWaESXcBtna057/Po7gyN4wC5MwEwcOp/uPPHkO6vlSWg1zf8CMhyqssYlb
+         7Rzciq07IAtvi1WRqoC9EF+lzeAPSxMdL89raflwAIFXbb6MWi47C0FGhbAPfXSaZHeZ
+         Nrk05XlH0D6wdMtiYRn2180jtP35RYMBVd8DhdltCRQpKYwvfuPZF6JlKPHeGrNvgkfI
+         t6sOXgIsKOvVFBzqU1/GAAtXavD4U+QA97GDJSDTQjUVeHcxQDfG/9f/snj1RQwo43bi
+         xEDTpyDnSDlb+zcMlmu3adOd1cuqGZJTf5t5PVa2NK3G620AYUWGirlKo929PgRYXjbY
+         uKNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043374; x=1796648174;
+        d=1e100.net; s=20260707; t=1796043375; x=1796648175;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xOAETBgVrRDg3VFgJrXCa76VJyT69uIwrU6aIPxjWeI=;
-        b=lsPKMsRgWAgJTssdDJG7r+7Xg+QnvuHMK43zoS19umvMfoJz8ncklBOn/TtZcOpGni
-         +PQlcdqa54VZ/I44coqpWbrj5CrBtZZz5E1LzAxuNErtfUAiuSsgvPsyJ88HlYJ/ZqpA
-         xfCGoZxLv91Nd/PStTHJvklUOm5YFxlg/oLtoTVcAK+PRZ0AvUyKkrv5mAZlS+A+Do7q
-         yGET0vaQk26FuHAAUt64yw2pKUIBvHVLRZX/DEQyGtl6i0oUtlfOFOyh6v6Uypiw9atR
-         XVpUDOgswaOv8LUHaqhnE3evTveEkejABcDTq2Td5LShsCvE9RP423L7egzqaxzraFJ3
-         xHyA==
-X-Forwarded-Encrypted: i=1; AL+hErEsholkUSzsLTMHnCXV5Lbt2Xnh+GTO5+7a86vC1geWvuwJ4NNQsc3wRbyXGkRgCLRV8QbYq/aMYovLEQ/fODMQ@vger.kernel.org
-X-Gm-Message-State: APuU4Z/T/1QHD1eQ95YOuPjIkUm5SRWwfC5dmb1LH+ii8rURp2LVBd55
-	gUgAY+WQY/qShzqVpdekXigLtcMpUIj2nc1KvrgO+WAxRlWZhiI4FI5PZ1xlj26X30Q=
-X-Gm-Gg: AZFdTZelcdIoufi7Jy68aMMu4r8aSEXcA691gd6TTIuieGywuf/kJntkpb/7X84JpLS
-	3RNvJZ4ZjwO1Usbhihz6/vXMQpArKP5akt0uHhi7/HDLJAPU9vmHSoPTlAkM5lAif9QWqecYlUI
-	DSnkG4mQevV9IuoJQ0Nev6OBCwjcHK26q2rzc+mt6Q7dM/SJraijxua1GEyR6hk0WvFh38bDFh8
-	n+ENQDGgSJd8vea7W3mMOqJFsRpC5UyEKuHNwa5kYKIT3X4ndBfAv4y6+esS+LK7DiYggKqqjUR
-	gonCpfUpKgk2khKJHT5miKPXNVbYtCVtp0MfdF0MGZPxMg3jANxR1rCtDwJFYXyJdkiQB95zC+I
-	Qh1c+AtA5/fShRBK0fHNSmX9EFGueEAAhCZZtJfR4Vm60FcT+R1PF1ou6gqt60r4uzwQc+gtbm8
-	ylkeF3P7GiItI4rpFO5T/QA4iEhSGyQZeFX6W9mMfqutwqR0vtW30/FZOw3vyrN2lpnrR0Xr8pd
-	/sVot9A9LRG+nywVHSa8bKjzCd3ifBxPUE29eE79uCVH2gW80hkFivZyMfwFrYUIrrLEdinydpy
-	BnbHW04PhLfS3FhyO5HH4MSNoZ1nB56C
-X-Received: by 2002:a05:600c:c4a2:b0:4a3:59c9:a744 with SMTP id 5b1f17b1804b1-4bb88807d87mr681423275e9.7.1796043373836;
-        Mon, 30 Nov 2026 04:56:13 -0800 (PST)
+        bh=a68BKKMglH5TP8+wBNHRgJpynwPwheEsP6Bdfvk9QC8=;
+        b=vUs8o/z3/ybNQCQViclSGhlcAHRfE12sJWkEzGsi/ytrh4dhgbfryfUBcmvHadfV+j
+         vnGzFKfmd5z2p6ES5l+keKvoFd4o6jj2gG+DjOxS2xqbCIQC+UUIM7QfXx27LFUWUH72
+         J5UZ8wRreZFwQ5TbUPbrYOXb65iVowNhEjyLPNBv1keAe/4TtKU3uV8PSZM3R4QUpu2B
+         gDJhLPt+f2DBDUFXjxW6OhRp/DZcj2j5YDtdoxiBZ6btBFFlo+n4DVUEvjGh9oFxRdjT
+         N99qkhJmquibrajjh4EURX60VGdPFjhZuNg6GGUNI+FfIGidJi43+oSIlwjJH8UG0Y7J
+         ihkA==
+X-Forwarded-Encrypted: i=1; AL+hErFQbh82YU1i2hUsaaAyUAVbyC4LcUWomNgLaRxTPI847KxgCvmZV+DZGIQYBzn7JoKJoSqqfn7FjM5PMmGjwrOn@vger.kernel.org
+X-Gm-Message-State: APuU4Z/3c3Jo2YC7toXZHTx1e+dCUoIkCmy31yD7o1RYSYZwQwXxSreE
+	dFFIlxxBm1XuSD2XRM+iIGzrEgMpiLr7a1LUEXcpS/MGOMWIPrnB5FxBXVBDxtHRXfI=
+X-Gm-Gg: AZFdTZf6PRnv1pRvvDqS/QETsENYj1hd0WC1fzxNYNRHV08Bkj6yXvwsfHQLzAQpooI
+	kiBonXQEjXMoJK75BvxjwbnyUExHdNzKEDQ0GthW8n8TzyHMwgUkYz5xadxTEgmGKc+fcDE0Poj
+	jpsjtyRVhvFo3cPV3CnDDA4e9WGxmqsWvj5ivkS3rdNFFJURrfpiulegcr9o3afkj3kgJbPHf2O
+	b2oBP9s488zBArqGH87gkzymv0ZkOx+NFQKWAo4piQ+qnP0243Hj0hznxrEHq6DeEWKDY8aqIcr
+	PF2UM+iPZ5jLXv4usbI0UEa5uNU64mDdPxlVfbmD9JvSqxRxpWnAPsDVgcVz9UNpNsce4bywslj
+	5BkPzO7X+8bC9T6Ke1TSx9wJnNIXD5hcqYFsGrL1bIMcfkkhn8LI0UmlWtlq98ZA9QkRvYuf4e8
+	0qYj02AF76cyXraoiLBVUz4mNPavRYuyTTyTdumRraW69YhVYHvl9hfZ0O5AZ0PiIEicfL9VEpU
+	/zMzUAnJcOODLqEy2EDj6KOSCaiMLgkHmlu56ZOPozTX3IJecP8jeHoT4W2exnZBZ/eQiqryCgf
+	XjK06xoO4qQCxJ158YpFJszU82lyUq92
+X-Received: by 2002:a05:600c:8b83:b0:4bb:60da:56af with SMTP id 5b1f17b1804b1-4bb8893053dmr603673155e9.25.1796043375096;
+        Mon, 30 Nov 2026 04:56:15 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1458014745e9.14.2026.11.30.04.56.12
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1458014745e9.14.2026.11.30.04.56.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 04:56:13 -0800 (PST)
+        Mon, 30 Nov 2026 04:56:14 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Mon, 30 Nov 2026 12:55:24 +0000
-Subject: [PATCH v5 12/19] perf auxtrace: intel-pt: Use common snapshot
- pointer fixup
+Date: Mon, 30 Nov 2026 12:55:25 +0000
+Subject: [PATCH v5 13/19] perf cs-etm: Queue partial AUX records
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -94,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-james-cs-unformatted-per-thread-fix-v5-12-f1bcc4d18c9b@linaro.org>
+Message-Id: <20261130-james-cs-unformatted-per-thread-fix-v5-13-f1bcc4d18c9b@linaro.org>
 References: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
 In-Reply-To: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
 To: Leo Yan <leo.yan@linux.dev>, Adrian Hunter <adrian.hunter@intel.com>
@@ -114,51 +113,134 @@ Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
  James Clark <james.clark@linaro.org>, John Garry <john.garry@linux.dev>
 X-Mailer: b4 0.16.0
 
-Intel PT has its own wrap search but the same pointer fixup logic as the
-generic auxtrace_record__default_find_snapshot(). Replace the duplicate
-code with auxtrace_record__snapshot_fixup().
+In snapshot mode AUX records may straddle the boundary of multiple trace
+buffers. Currently we only queue AUX records whose range is contained
+wholly within a single buffer.
 
-No functional changes intended.
+Fix it by queuing any partial AUX range that overlaps any buffer.
 
+Reviewed-by: Leo Yan <leo.yan@arm.com>
 Tested-by: Leo Yan <leo.yan@arm.com>
-Reviewed-by: Adrian Hunter <adrian.hunter@intel.com>
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/arch/x86/util/intel-pt.c | 21 +--------------------
- 1 file changed, 1 insertion(+), 20 deletions(-)
+ tools/perf/util/cs-etm.c | 54 +++++++++++++++++++++++++++---------------------
+ 1 file changed, 30 insertions(+), 24 deletions(-)
 
-diff --git a/tools/perf/arch/x86/util/intel-pt.c b/tools/perf/arch/x86/util/intel-pt.c
-index 4c183ccf4e5b..654da508993e 100644
---- a/tools/perf/arch/x86/util/intel-pt.c
-+++ b/tools/perf/arch/x86/util/intel-pt.c
-@@ -1151,26 +1151,7 @@ static int intel_pt_find_snapshot(struct auxtrace_record *itr, int idx,
+diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
+index 1045960cb126..66a2dbc856ac 100644
+--- a/tools/perf/util/cs-etm.c
++++ b/tools/perf/util/cs-etm.c
+@@ -3257,7 +3257,8 @@ static int cs_etm__queue_aux_fragment(struct perf_session *session, off_t file_o
+ 	union perf_event *auxtrace_event_union;
+ 	struct perf_record_auxtrace *auxtrace_event;
+ 	union perf_event auxtrace_fragment;
+-	__u64 aux_offset, aux_size;
++	__u64 aux_start, aux_end, auxtrace_start, auxtrace_end;
++	__u64 frag_start, frag_end, frag_size;
+ 	enum cs_etm_format format;
+ 
+ 	struct cs_etm_auxtrace *etm = container_of(session->auxtrace,
+@@ -3305,25 +3306,23 @@ static int cs_etm__queue_aux_fragment(struct perf_session *session, off_t file_o
+ 	}
+ 
+ 	if (aux_event->flags & PERF_AUX_FLAG_OVERWRITE) {
+-		/*
+-		 * Clamp size in snapshot mode. The buffer size is clamped in
+-		 * __auxtrace_mmap__read() for snapshots, so the aux record size doesn't reflect
+-		 * the buffer size.
+-		 */
+-		aux_size = min(aux_event->aux_size, auxtrace_event->size);
+-
+ 		/*
+ 		 * In this mode, the head also points to the end of the buffer so aux_offset
+ 		 * needs to have the size subtracted so it points to the beginning as in normal mode
+ 		 */
+-		aux_offset = aux_event->aux_offset - aux_size;
++		aux_start = aux_event->aux_offset - aux_event->aux_size;
++		aux_end = aux_event->aux_offset;
+ 	} else {
+-		aux_size = aux_event->aux_size;
+-		aux_offset = aux_event->aux_offset;
++		aux_start = aux_event->aux_offset;
++		aux_end = aux_event->aux_offset + aux_event->aux_size;
+ 	}
+ 
+-	if (aux_offset >= auxtrace_event->offset &&
+-	    aux_offset + aux_size <= auxtrace_event->offset + auxtrace_event->size) {
++	auxtrace_start = auxtrace_event->offset;
++	auxtrace_end = auxtrace_start + auxtrace_event->size;
++	frag_start = max(aux_start, auxtrace_start);
++	frag_end = min(aux_end, auxtrace_end);
++
++	if (frag_start < frag_end) {
+ 		/* Old per-thread files have no CPU (before v6.4) */
+ 		int queue_idx = sample->cpu == (u32)-1 ? 0 : sample->cpu;
+ 		struct cs_etm_queue *etmq = cs_etm__get_queue(etm, queue_idx);
+@@ -3332,18 +3331,19 @@ static int cs_etm__queue_aux_fragment(struct perf_session *session, off_t file_o
+ 			return -EINVAL;
+ 
+ 		/*
+-		 * If this AUX event was inside this buffer somewhere, create a new auxtrace event
+-		 * based on the sizes of the aux event, and queue that fragment.
++		 * If this AUX event overlaps this buffer, create a new auxtrace event
++		 * for the overlapping range and queue that fragment.
+ 		 */
++		frag_size = frag_end - frag_start;
+ 		auxtrace_fragment.auxtrace = *auxtrace_event;
+-		auxtrace_fragment.auxtrace.size = aux_size;
+-		auxtrace_fragment.auxtrace.offset = aux_offset;
++		auxtrace_fragment.auxtrace.size = frag_size;
++		auxtrace_fragment.auxtrace.offset = frag_start;
+ 		auxtrace_fragment.auxtrace.idx = etmq->queue_nr;
+ 		auxtrace_fragment.auxtrace.cpu = etmq->queue_nr;
+-		file_offset += aux_offset - auxtrace_event->offset + auxtrace_event->header.size;
++		file_offset += frag_start - auxtrace_start + auxtrace_event->header.size;
+ 
+ 		pr_debug3("CS ETM: Queue buffer size: %#"PRI_lx64" offset: %#"PRI_lx64
+-			  " tid: %d cpu: %d\n", aux_size, aux_offset, sample->tid, sample->cpu);
++			  " tid: %d cpu: %d\n", frag_size, frag_start, sample->tid, sample->cpu);
+ 		err = auxtrace_queues__add_event(&etm->queues, session, &auxtrace_fragment,
+ 						 file_offset, NULL);
+ 		if (err)
+@@ -3383,6 +3383,7 @@ static int cs_etm__queue_aux_records_cb(struct perf_session *session, union perf
+ 	struct auxtrace_index *auxtrace_index;
+ 	struct evsel *evsel;
+ 	size_t i;
++	bool found = false;
+ 
+ 	/* Don't care about any other events, we're only queuing buffers for AUX events */
+ 	if (event->header.type != PERF_RECORD_AUX)
+@@ -3416,11 +3417,14 @@ static int cs_etm__queue_aux_records_cb(struct perf_session *session, union perf
+ 			ret = cs_etm__queue_aux_fragment(session, ent->file_offset,
+ 							 ent->sz, &event->aux, &sample);
+ 			/*
+-			 * Stop search on error or successful values. Continue search on
+-			 * 1 ('not found')
++			 * Stop search on error values. Continue search on
++			 * 1 ('not found') or 0 ('queued')
+ 			 */
+-			if (ret != 1)
++			if (ret < 0)
+ 				goto out;
++
++			if (!ret)
++				found = true;
  		}
  	}
  
--	/*
--	 * In full trace mode 'head' continually increases.  However in snapshot
--	 * mode 'head' is an offset within the buffer.  Here 'old' and 'head'
--	 * are adjusted to match the full trace case which expects that 'old' is
--	 * always less than 'head'.
--	 */
--	if (wrapped) {
--		*old = *head;
--		*head += mm->len;
--	} else {
--		if (mm->mask)
--			*old &= mm->mask;
--		else
--			*old %= mm->len;
--		if (*old > *head)
--			*head += mm->len;
--	}
--
--	pr_debug3("%s: wrap-around %sdetected, adjusted old head %zu adjusted new head %zu\n",
--		  __func__, wrapped ? "" : "not ", (size_t)*old, (size_t)*head);
-+	auxtrace_record__snapshot_fixup(mm, wrapped, head, old);
- 
- 	return 0;
- 
+@@ -3428,8 +3432,10 @@ static int cs_etm__queue_aux_records_cb(struct perf_session *session, union perf
+ 	 * Couldn't find the buffer corresponding to this aux record, something went wrong. Warn but
+ 	 * don't exit with an error because it will still be possible to decode other aux records.
+ 	 */
+-	pr_err("CS ETM: Couldn't find auxtrace buffer for aux_offset: %#"PRI_lx64
+-	       " tid: %d cpu: %d\n", event->aux.aux_offset, sample.tid, sample.cpu);
++	if (!found) {
++		pr_err("CS ETM: Couldn't find auxtrace buffer for aux_offset: %#"PRI_lx64
++		       " tid: %d cpu: %d\n", event->aux.aux_offset, sample.tid, sample.cpu);
++	}
+ 	ret = 0;
+ out:
+ 	perf_sample__exit(&sample);
 
 -- 
 2.43.0
