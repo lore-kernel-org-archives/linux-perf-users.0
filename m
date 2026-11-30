@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043365;
-	b=bYL/qpIQ3aGoZODjuZCTJbXu6OuLUNlUcXx7fjzTKwSN+yRJA3plryNA4yrgceR4fhXf
-	 bbXlmjcSGhvHUlyL3ALLebay42gGxR/ujysFFS6Q5ZcYIqLdujC0i+HhsRkD4x4K5pz93
-	 YsBdK7grYiuo3he3hr9LhdE2SwtpFeUDVviHFQdmZzgNiKKGztb9p4cnZuvUmoMQLNxru
-	 jr8EgPGNrMaJqBaiuODxGMYrbU0Ib7UlHq85rbAePqDIBhddGQW1R2CLrFhuEjA+/WTZ1
-	 5KfeWJLXnG3xhqUgsHWSuG0MXodD2zXyr9bfk4k7clyp9/KNNnuUr5i/2nch4aCQIQw==
+	t=1796043367;
+	b=FENK+wQxPrZzgfaQKHQ7K59Zsuuitwr09L8gJvtMC02xuPCBKwBX4M0qL8bKEsEYuolv
+	 4BY9ldz/NUJhjvf2yEt71rAtvdKt51r0H2VdVAXJ5T0SuS5DNgE6mloTRQ6KMsN1kfeeg
+	 CdcBCoMtUnBK/k+brqwVSKZlEtUiobFBwMEON8CBVSeAu31VfWLw2k604MK/uyZVr792i
+	 WtLGG6/gmbu5uoinI/15nydM0C8cTMZExIMgRCvnYocm2Tp83Deuwo7m9oE3UacCy1Onn
+	 /rgrUaeFeXlorpmr/1F2X6SxifflJezk5IYAwoHGuoFwpW+fWqD7UCz+WVCQXI6JTsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043367;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=mxHV54FaepsT0awIaKF0UBCSCGNTd9UkndG6bdXB1r0=;
-	b=lyJnvCIcS57qJqm/UJRxUOeSD4OiAOxhE3WxeOU/mMQDcmO1u1Q4roGhlfntSA5UzRHo
-	 YLXie7dZVQ38gJfqyDPw/GrrdRjq3gSvqgZeSDpCAr8sUTgDJQ2jaj3A6MepbzN30USY4
-	 iw0rpx41R8HgVN3OV/ogo5tvMAI636OZFerr7NRqMApuaATvcmqowwG6FdR+wLyCT2xza
-	 a8rJIFZEZmRPPOtPS0O6bFo8198u9y1IpootwfPvxHkO40zh9fN39TC47NeQ0ZvLmhTKb
-	 PItH0lJztA2qNbaQQdjX2z2QP30G3KaKkY14LBTN++6FXWqsaFW4mHzECFnZ02TKXIw==
+	bh=SBB4E1cdIK6ypRojxJrVPdhDpxyA24gDAz038IMcsCE=;
+	b=oX6mX4E7xrPae50dWzWNhDlsrCdVbdWsncJekhp5xF7+sNwTIHiMSANjvfqLNJzPpe/T
+	 gn3NxGwD62Gh+sic9B9hYdxOWQay4z2hgzkaI3yiOb7OAwuwsyWhqi+EKsJwifAVJfR8b
+	 xZFCkRwlwDi8AHNEt4pX6qLPQYz8YeSEdrbfxYPnOrjxB1QfspYyZJQwXK6KBAaZ0L5AO
+	 Tqo5q8BNOXHKkEzusmC++cf+HZ8ffeZIRE/7hynJaxz4r4yiyE3uX5IccnFmZUAxXElbD
+	 1rdB0u7KNG1KLI3tvIE4g2Iu+zIf7lS70aRbkU0iCbaGHaFsCVuz92g6iqPP2wJt8tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Tv7bbTO2;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=h226QoWE;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 493C5606A33C
-	for <linux-perf-users@vger.kernel.org>; Mon, 30 Nov 2026 12:56:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 493C5606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E930606A333
+	for <linux-perf-users@vger.kernel.org>; Mon, 30 Nov 2026 12:56:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E930606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Tv7bbTO2
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so6643922f8f.2
-        for <linux-perf-users@vger.kernel.org>; Mon, 30 Nov 2026 04:56:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=h226QoWE
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb61185057so66105685e9.1
+        for <linux-perf-users@vger.kernel.org>; Mon, 30 Nov 2026 04:56:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796043364; x=1796648164; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796043365; x=1796648165; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mxHV54FaepsT0awIaKF0UBCSCGNTd9UkndG6bdXB1r0=;
-        b=Tv7bbTO2yGvQgCrE91Dl56pk2C9TM2cPisF6Dnnj4RcB4sd7uxsrCPj/U1DoVy5yNR
-         Jnuui+LxXiGsSGuv4i32vRONqs5tTpsv+uQOL1Z5XZ34FIP3azRmOO2+9AnxOPwbHEMI
-         1VnZRSc9G1iofuu1bz1cknQRW2Bwi0oUWQXLcBocQeUMqGIowKMQHj2hvCDP1SfT0Nhx
-         gC/7taPjiuerEaCAHI7CaUlZyQHU5hRn0OGdd2g2ejyav3xvWGBmXBBKPh3HNJa3AB95
-         yST+d5dG1/j63ah7BStLaBlJmluYuoyIbXhiBjet63P09NB7tsULquoq4sipNZ/rAYB/
-         2lUQ==
+        bh=SBB4E1cdIK6ypRojxJrVPdhDpxyA24gDAz038IMcsCE=;
+        b=h226QoWEvYfwuwVSSjoZPJkWjH2YX3JjHhKzmDn9FejalxeMLWbtFZJQczAWpW31fh
+         5rxW8Pb6ovGoPUD1jpInXomLlABj7HeDqJj/YUr3BqBtsJoysT+8VWdKYdo1+txCLVIr
+         gagEdqPhDbmbEUjLAD3fdmVw7oOqFK9dBwhoxgqCzCO6BJm0uvI3KNfzYQuJjlh52OV3
+         Et9lJBhLVkxVMl1lbilYrReln7DYPGPghkKeM5HdrjguVQHHdlinG2wmE0+akDFo7FaE
+         aUT/01ONKmm9gCDSLLvlHepUCtxhMc+MCxJBx9gTPbQwuZn6n7FMcz1qHbxB96mfIAfE
+         VIyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043364; x=1796648164;
+        d=1e100.net; s=20260707; t=1796043365; x=1796648165;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mxHV54FaepsT0awIaKF0UBCSCGNTd9UkndG6bdXB1r0=;
-        b=rUW+Pt+nqBZclcDQmESvGRO5JLcun57mFgWCBYX90VNWSV6QWIM1diZc785R6WS5UL
-         6RQ42Zw0eF/z7M13JErWilhXwpwabpevv8xXEiLT+X5gtGtAsMl25sGfPv6xC973BJbk
-         XcIUepkw7ggDTFlNyfDfB3HS8Zmd7mlIdmeFADlQxtDI4bQfrpiWkT62V0Dma2YKlkvW
-         e16heowJbQA556Ly4wf9gVcAgt6oik6yei1uYlgigLVAoItInZVkisCuoAo5JwuX0JDj
-         4+Dmsel9IFJ5j4NrqvYiXxzEoVahfVaSZ2pIFQvLPPpBEEvSvJ2Oohtaw++XUxLA/Zem
-         mvOg==
-X-Forwarded-Encrypted: i=1; AL+hErHB6nc6k5s1YHrIItqFP5sTH40o26Cv7d2jn1aRcjOwNJdtQUmikmPOnxE7ayyoquiQClXQiE9tEuu2+q+KI4pe@vger.kernel.org
-X-Gm-Message-State: APuU4Z8FY2mTwWWnkGkjy1vj8uo0BCeiUCcevMsQD+h0g3eTPgdcfGcc
-	Nzwc3gTDcjbv4St/sIDOIwIUvkSD+3K+hESuEcnZnLhCjFn9CIMyNwA6KOK9/kjt6R4=
-X-Gm-Gg: AZFdTZdA3FOgb7J2c6S84qeJb6qt6UeYcolcF65JYKXwKJ8FmHgoaTvZ16heEvpD0W8
-	wH8J+BpSZGl9ZR7cMinEjH3AoqRraYaufiNfBuXHTJxxqarQDP76Pu6NK8pwh/y1hdwdiF+K2AN
-	eJfjrIxvb+QlcA1BgHr1YlgBjwQ8gSyIzGiPRckGUYuwpc3qu6P3UWn+5RbcPylHSUHZvlx+Pz6
-	/3IIV40vea9R/UJbxw2YEoHRqpKxKUV2d5T4BGkcrYj2sAH0e8aZ1fC4ZeNTU5Bf91heAOvJeGk
-	1g4j4sppc4MDBeJ+ICWFQz6aJAzelZ1APqf8Ov1Pwyqsn1jHh6x/SbbYVOEleFDbGy8kXxOWc8k
-	VdvUMs309aXS8TXVm0c9Mauh7OFt9uV8g3FggxgGp7XdFKxkKWIEoz10Yq3pHpYFrwrxgYOn8+7
-	2wnpyaQNya8QXUl/aCy+EGQyt9Mjf7D8Eq6SdsGgMg9Wly2DfmrVIBTOYDudpVnGp4Bk3TVYkui
-	Vh9DOTbRsGvbIx62ZrdNPQbjbUcsedr+jzaXLQxR2msh0h4g8Y8VqtBFwdDpPH2mSG6kUtJ7sR+
-	B9ZwimXZNlanIVFRjm9fMtk9Z2DB5du4rJuO7oIjPxfm/CCE9fHYrA==
-X-Received: by 2002:a05:600d:18:b0:4bb:9001:1aa with SMTP id 5b1f17b1804b1-4bb900102b8mr501863055e9.10.1796043363707;
-        Mon, 30 Nov 2026 04:56:03 -0800 (PST)
+        bh=SBB4E1cdIK6ypRojxJrVPdhDpxyA24gDAz038IMcsCE=;
+        b=TbapjdoM7FxBVcAnz+H1lLkvB+vBTgjo1VnzhVbMgRmFa7E1pTSzYv9ubjZQ+/HJ4L
+         qko7ngavKua5LaMdvngnJcybIQ2vpx8471DbEoRyEk6NjEaKjvvUF6QF291mjde9Lzsb
+         rXATV0HgmJt418s2JpOaXzjys41UiqV5PznZQ2r7GZn9CrQfiCr10QK7qLwdXTyD4ZZ+
+         L6GmIb54EcYCiWioyJ6LK8v/jLmisavfHqPREHxw5BLnvTsvCtZpeopf8h/N+2gb5Hcn
+         UuPUEstHh0wv3wttQeRI0A3izuFA5gF+APUegyM7aU3ssf5SZ0fj/8eU3AfGwM1QQtPV
+         brrw==
+X-Forwarded-Encrypted: i=1; AL+hErHIKUYVWCb3iYK68mgWuR/NOukzC/sHOQ/FKuctguhHi7MHbUqopYlmTMoLHC7It5PHswed1OZ8fqXVJsPA3duR@vger.kernel.org
+X-Gm-Message-State: APuU4Z8LmaemLGpSOwcurqTvDWwt+oChhVHmt2w6+zhGVfubUzZ4BxmX
+	MGN0Z+uuQpPnQa1WmsojwYTU1WI7YbmYjMsF9EQ5kPa7GD3cDP/q7YHcQyd+6/+TRdw=
+X-Gm-Gg: AZFdTZfWAegKDr3UjrKaQk7MgFyvM/f63nicgh0l5duiXzsMt+0cDZM6w/5A5YWFmsR
+	Gdef7WQwMKTB74tXssheLew68/V77GC3tq2UDPHv8oVAzZAnfC4A1YLaI179uiKakhsLoVZMrnV
+	6JfLRx/ksXSSmgdUEqa6uwPcDhB0Kwx/lkdtbH1sittuPljzOZESelLeUnkueKz1TNKPaeu3Ow4
+	UzS4iPhHxm28x/XJCEOFvOk1weX28nZqliZy6Tam9J+2z/lSw/QDU0ygIL/mlnesWD10Y6GxR6z
+	ufaqgSjYKEaCtdCSNHhaYjYOvdbTCQA3O28KKFcufyr58eLfRNp0EnvYL+8f2jzER0eVaor1QGc
+	6qolktDrlH6nxVa94ZTJ/L1cfDjf3l9e8j/8wIFfC7+RO8I6RoU+Bszu8K1YkHi6yO+YZDUVTtR
+	yekPxaH53lLzVQQL2d6aEFN1S4kk22bq7icD+8MKiptE4DzbypuOCdIa4pmiyiiepRLl8Tn66lh
+	20noVX76ESUT+k0aOtk5J4gqClp6nwloo0BuuVtBcGgFKcUomMPna2E+AjmCc1qkO/9W4f8bJ79
+	rX3FSRn7VMTWS/3ykQd35LhOR/NPwJU0
+X-Received: by 2002:a05:600c:848a:b0:4bb:6626:5a25 with SMTP id 5b1f17b1804b1-4bb88813462mr564769215e9.20.1796043365044;
+        Mon, 30 Nov 2026 04:56:05 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1458014745e9.14.2026.11.30.04.56.02
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1458014745e9.14.2026.11.30.04.56.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 04:56:03 -0800 (PST)
+        Mon, 30 Nov 2026 04:56:04 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Mon, 30 Nov 2026 12:55:16 +0000
-Subject: [PATCH v5 04/19] perf cs-etm: Use per-CPU queues for per-thread
- mode
+Date: Mon, 30 Nov 2026 12:55:17 +0000
+Subject: [PATCH v5 05/19] perf test: cs-etm: Increase window size in
+ disassembly test
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-james-cs-unformatted-per-thread-fix-v5-4-f1bcc4d18c9b@linaro.org>
+Message-Id: <20261130-james-cs-unformatted-per-thread-fix-v5-5-f1bcc4d18c9b@linaro.org>
 References: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
 In-Reply-To: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
 To: Leo Yan <leo.yan@linux.dev>, Adrian Hunter <adrian.hunter@intel.com>
@@ -114,115 +114,46 @@ Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
  James Clark <james.clark@linaro.org>, John Garry <john.garry@linux.dev>
 X-Mailer: b4 0.16.0
 
-This makes it easier to support multiple threads without creating a
-decode tree for every CPU for every thread. It also fixes the CPU field
-of synthesised samples being incorrect when the CPU can't be retrieved
-using the trace ID in unformatted mode.
+When we increase the default timestamp interval in a later commit, less
+trace will be recorded. At the moment the amount of trace overflows the
+64K buffer, so the exit snapshot trace is what happened at the end of
+the process rather than the beginning. With the new default interval,
+the entire execution will be contained in one buffer and the first few
+samples are always various instruction and data faults. These go to the
+kernel so don't result in ranges that can be disassembled.
 
-It also simplifies by removing a special case in the decode path for
-per-thread mode. Per-thread mode is now decoded in exactly the same way
-as per-CPU (apart from pre-initialising the context).
+Increase the window to 6 samples to ensure something with a branch can
+be disassembled even with the fault samples.
 
 Reviewed-by: Leo Yan <leo.yan@arm.com>
 Tested-by: Leo Yan <leo.yan@arm.com>
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/util/cs-etm.c | 40 ++++++++++++++++++++++++++++++----------
- 1 file changed, 30 insertions(+), 10 deletions(-)
+ tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
-index 6f981ea53ca2..1045960cb126 100644
---- a/tools/perf/util/cs-etm.c
-+++ b/tools/perf/util/cs-etm.c
-@@ -296,9 +296,6 @@ static int cs_etm__map_trace_id(struct cs_etm_queue *etmq, u8 trace_chan_id,
+diff --git a/tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh b/tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh
+index d298b18154b2..236c4160e480 100755
+--- a/tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh
++++ b/tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh
+@@ -50,7 +50,7 @@ if [ "$(id -u)" == 0 ] && [ -e /proc/kcore ]; then
+ 	echo "Testing kernel disassembly"
+ 	perf record -o ${perfdata} -e cs_etm//k --kcore -Se -m,64K -- touch $file > /dev/null 2>&1
+ 	perf script -i ${perfdata} arm-cs-trace-disasm -- \
+-		-d --stop-sample=2 -k ${perfdata}/kcore_dir/kcore 2> /dev/null > ${file}
++		-d --stop-sample=6 -k ${perfdata}/kcore_dir/kcore 2> /dev/null > ${file}
+ 	grep -q -E ${branch_search} ${file}
+ 	echo "Found kernel branches"
+ else
+@@ -62,7 +62,7 @@ fi
+ echo "Testing userspace disassembly"
+ perf record -o ${perfdata} -e cs_etm//u -Se -m,64K -- touch $file > /dev/null 2>&1
+ perf script -i ${perfdata} arm-cs-trace-disasm -- \
+-	-d --stop-sample=2 2> /dev/null > ${file}
++	-d --stop-sample=6 2> /dev/null > ${file}
+ grep -q -E ${branch_search} ${file}
+ echo "Found userspace branches"
  
- static struct cs_etm_queue *cs_etm__get_queue(struct cs_etm_auxtrace *etm, int cpu)
- {
--	if (etm->per_thread_decoding)
--		return etm->queues.queue_array[0].priv;
--
- 	if (cpu < 0 || cpu >= (int)etm->queues.nr_queues)
- 		return NULL;
- 
-@@ -436,11 +433,7 @@ static int cs_etm__map_unformatted_trace_ids(struct cs_etm_auxtrace *etm)
- 			return -EINVAL;
- 		}
- 
--		if (etm->per_thread_decoding)
--			cpu_data = etm->metadata[0];
--		else
--			cpu_data = get_cpu_data(etm, queue->cpu);
--
-+		cpu_data = get_cpu_data(etm, queue->cpu);
- 		if (!cpu_data) {
- 			pr_err("CS_ETM: Unformatted queue missing CPU metadata\n");
- 			return -EINVAL;
-@@ -1304,7 +1297,7 @@ static int cs_etm__setup_queue(struct cs_etm_auxtrace *etm,
- 	queue->priv = etmq;
- 	etmq->etm = etm;
- 	etmq->queue_nr = queue_nr;
--	queue->cpu = queue_nr; /* Placeholder, may be reset to -1 in per-thread mode */
-+	queue->cpu = queue_nr;
- 	etmq->offset = 0;
- 	etmq->sink_id = SINK_UNSET;
- 
-@@ -2197,6 +2190,7 @@ static void cs_etm__flush_all_stack(struct cs_etm_queue *etmq)
-  */
- static int cs_etm__get_data_block(struct cs_etm_queue *etmq)
- {
-+	struct cs_etm_auxtrace *etm = etmq->etm;
- 	int ret;
- 
- 	/* The current block is not finished */
-@@ -2225,6 +2219,29 @@ static int cs_etm__get_data_block(struct cs_etm_queue *etmq)
- 	 */
- 	cs_etm__flush_all_stack(etmq);
- 
-+	/*
-+	 * Per-thread mode still uses a queue for each CPU, but that CPU can run
-+	 * different threads. When the TID from the AUX record on a CPU changes,
-+	 * re-initialize the thread using the AUX record/buffer fragment TID so
-+	 * we can start decoding even if the context ID packet was cropped or
-+	 * they're disabled.
-+	 */
-+	if (etm->per_thread_decoding) {
-+		struct cs_etm_traceid_queue *tidq = cs_etm__etmq_get_traceid_queue(etmq,
-+							CS_ETM_PER_THREAD_TRACEID);
-+
-+		if (thread__tid(tidq->decode_thread) != etmq->buffer->tid) {
-+			thread__zput(tidq->frontend_thread);
-+			thread__zput(tidq->decode_thread);
-+			tidq->frontend_thread = machine__findnew_thread(
-+				&etm->session->machines.host, -1,
-+				etmq->buffer->tid);
-+			tidq->decode_thread = machine__findnew_thread(
-+				&etm->session->machines.host, -1,
-+				etmq->buffer->tid);
-+		}
-+	}
-+
- 	return 1;
- }
- 
-@@ -3307,7 +3324,9 @@ static int cs_etm__queue_aux_fragment(struct perf_session *session, off_t file_o
- 
- 	if (aux_offset >= auxtrace_event->offset &&
- 	    aux_offset + aux_size <= auxtrace_event->offset + auxtrace_event->size) {
--		struct cs_etm_queue *etmq = cs_etm__get_queue(etm, auxtrace_event->cpu);
-+		/* Old per-thread files have no CPU (before v6.4) */
-+		int queue_idx = sample->cpu == (u32)-1 ? 0 : sample->cpu;
-+		struct cs_etm_queue *etmq = cs_etm__get_queue(etm, queue_idx);
- 
- 		if (!etmq)
- 			return -EINVAL;
-@@ -3320,6 +3339,7 @@ static int cs_etm__queue_aux_fragment(struct perf_session *session, off_t file_o
- 		auxtrace_fragment.auxtrace.size = aux_size;
- 		auxtrace_fragment.auxtrace.offset = aux_offset;
- 		auxtrace_fragment.auxtrace.idx = etmq->queue_nr;
-+		auxtrace_fragment.auxtrace.cpu = etmq->queue_nr;
- 		file_offset += aux_offset - auxtrace_event->offset + auxtrace_event->header.size;
- 
- 		pr_debug3("CS ETM: Queue buffer size: %#"PRI_lx64" offset: %#"PRI_lx64
 
 -- 
 2.43.0
