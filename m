@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795998049;
-	b=G/qAwtLYA2BeTjzeqKUZbUCSdzVVqbJUvXWFBPuO/JBjtaOllKBJ7OAcSlGHhn6D0mLK
-	 Cw+i3VvVDBkjipRN+snCMWc8q+rVPv7tPbPRGCGwUY2Mn72TmEGhVAv9XdgXxaAoG58vY
-	 1mftN1NM0EDJzTkTgH8ZbowfRNL0NaRKpBPuNcb4Kd+wA5hSQhlSk676F/E6JmANqiKta
-	 hut5yxexv1e3tOFuQRN1E3NzqRW8FKAcyr5j1sazbT+aB652vY93/tWvxhCH2ywW903+D
-	 ABpR3/r8VbLWZXBJUoZj38VAB3yQq/xM6nXAgC6ROEsLTW50doR/79dXpuARVIyxHhw==
+	t=1795998056;
+	b=0obE5fppQn1AJF5SH36DnmnUPGRvH2Zbk6Yx/GBr4YLdDDFi5U1MP5y68E9U1THMbq5z
+	 wKp3Z2W2Xh+C1tX9dHYJAfwP7IciVFa0Dmod75IVUP+2IfbJy7s/8w9hwVNrd81o2d4Nv
+	 qEa1slSlJFNk5rZHFA3prFTsqWkZF0B9OJjFEfwSgdLB9IHJ02kM3j0y4g02/KgRVC2Jx
+	 mNu8XQHgF8xNY1aiQvUXHi/LJFTJiySZ6OWtXu+QttiuqKksAfY3y8bjuq2Wn0rjH+myl
+	 e0bEiokEtETDS9uU+VQf/WFeeJTHAaEwWkNHSEpiaTmOqgak/LmrrL/Am8Z72357eyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795998049;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795998056;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=NCLSU1paIl1GNFx9/QVEDYq8AXqlvV16HW4RERBdgaw=;
-	b=Bn9J+PHiUIkx3dkmdGbbxEWOXdbY75Rxd+X9VDr2SGEU8iWom1/G1nSo+gi5It9hHZ8i
-	 a/Tq9gLxnvtn1hYr8SCgluehcHBGuEempdbcD9/OqAL+8RMtV4MF5htNw95YwqymrE0PS
-	 tMlR7wxi7DkehhKfrw2tcaZT7vn99cCNM+mImQPHc0lcnfy0oZdvioHkP3l44rn+fdpKg
-	 H7eGNBscuEC33r8CMaBCj4Z7WUGRzF+twDiHZ3aQzLvMO8YACVpMkucUr1oIwLOEOZ72X
-	 aUREegFWJjYvs04L7xMe1/9NDK5/WlKapzzNqY8Jv/jW4pm5NsSPXq3N9XsznyoVx9g==
+	bh=SacocxhH1NA4ju9K02TRZUPALCI1rrerBglytO5vgY0=;
+	b=JAsBOLmqz+1Jju6tQNDqY5SnpO86eKknuEHoN7A+niu3nquRhjYbMxYc3ZGu6ArCt3y9
+	 m9HjgaxXwUtz2iqvlw5MCIr1TMH/79mveCLESiXkqnX61S0+SxEAhtdWz0kytUDYKDEgm
+	 qzmGdiPsxpZuPBl/XjOLzNgAx5R3W2MrvOXgZ5OJ7ypSznHRy/8jmRcZs91ghxkjH8N6H
+	 UmKs/jnLB0dX/aAlujL5o8KpHjpqtS+pMlMIoJ1n/s368YPAggCxJPCxJqVKkQIJmfFV1
+	 AbB4BC06JYp13aa7B8kcJGor/poOKhL95thxCbuTeN10A27PsVti8C0qgr9g7nzCOTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JKNY/c6k";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViHeuAwm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA63F606A335;
-	Mon, 30 Nov 2026 00:20:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4447B606A68E;
+	Mon, 30 Nov 2026 00:20:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JKNY/c6k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 391D01F00919;
-	Mon, 30 Nov 2026 00:20:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViHeuAwm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB0B21F00A20;
+	Mon, 30 Nov 2026 00:20:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795998049;
-	bh=NCLSU1paIl1GNFx9/QVEDYq8AXqlvV16HW4RERBdgaw=;
+	s=k20260515; t=1795998056;
+	bh=SacocxhH1NA4ju9K02TRZUPALCI1rrerBglytO5vgY0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JKNY/c6kdyOkzXu3/c26m77i2g7h8hFtZyC2+ZGQuUmmxFRbtUS+dnl/L1FDlJrHi
-	 xSF/1yCBqwUHP6jjsKgm5CJ0AoQBWJilvftq71BAA5QBiLkRi6CbGdNlHdXiwfKQ6k
-	 zFOvm9vqxtrOsZ1H4ItKxtPD/+cfgUqlfd6FtSxHmKFPvJvzLRrjkJ29Czn9DQOIsb
-	 MCbA2b01lHJci7NxAxTD1Y3b3Wq9jIKrOErIIk5iEZDQ823KYWPFMpZg/KVV7ksKCB
-	 M63vBMV2zABEQ03rJzKEJaZyq7F6En+Eq0Vd04gwd4sXyEYYjirBtfi/hbOrrwWBGG
-	 orBZ2d7vKInmg==
+	b=ViHeuAwmRQcudGdImBifuyje+6+LHBRXOO0xssVBEtCRb8QogGYkXWKWbmVLSphl8
+	 BTUWj41glQBwwr5b/mAv3YLUU7/OJaAWezlYVriypIvzGfqgoyjqOHMmhQ9W01fG+N
+	 9F1nnnDkZVviFMLD4vA1OoGyo3af4FgLMJFnip5egTR5PI3vCEzUMFE+fNLoenaeGz
+	 JtOs5JkadKYNFtTaXG76w5oL36seWoMIgZN0O1zxlvmD1NGAqmRUHI3KAga1f61yHN
+	 NeXAm1MMFeqTCK24KSm2MbTiyfElbjWWnExGHWZXsahv0qlIBiF3z7OKm/PWmYKghs
+	 xzNUNrHvsmhsw==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Athira Rajeev <atrajeev@linux.ibm.com>
-Subject: [PATCH v5 01/11] perf tools: Add HEADER_BOOT_ID feature
-Date: Sun, 29 Nov 2026 16:20:35 -0800
-Message-ID: <20261130002045.1964237-2-namhyung@kernel.org>
+Subject: [PATCH v5 08/11] perf tools: Export filename__read_build_id_ns()
+Date: Sun, 29 Nov 2026 16:20:42 -0800
+Message-ID: <20261130002045.1964237-9-namhyung@kernel.org>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
 In-Reply-To: <20261130002045.1964237-1-namhyung@kernel.org>
 References: <20261130002045.1964237-1-namhyung@kernel.org>
@@ -67,231 +67,151 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Save /proc/sys/kernel/random/boot_id in the perf.data header and
-struct perf_env so post-processing tools can identify if it's the
-same kernel boot on which the data was recorded.
+Export filename__read_build_id_ns(), including a chroot fallback guarded
+by !nsinfo__need_setns() && nsinfo__check_proc(), and use it in the dsos
+callback and perf-inject's dso__read_build_id() instead of open-coding
+nsinfo__mountns_enter() and dso__filename_with_chroot() fallbacks.
 
 Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
 ---
- .../Documentation/perf.data-file-format.txt   |  5 +++
- tools/perf/builtin-inject.c                   |  1 +
- tools/perf/util/env.c                         | 44 +++++++++++++++++++
- tools/perf/util/env.h                         |  3 ++
- tools/perf/util/header.c                      | 28 ++++++++++++
- tools/perf/util/header.h                      |  1 +
- tools/perf/util/session.c                     |  1 +
- 7 files changed, 83 insertions(+)
+ tools/perf/builtin-inject.c | 12 +-----------
+ tools/perf/util/build-id.c  | 15 ++++++++++++---
+ tools/perf/util/dsos.c      | 17 +++--------------
+ tools/perf/util/symbol.h    |  3 +++
+ 4 files changed, 19 insertions(+), 28 deletions(-)
 
-diff --git a/tools/perf/Documentation/perf.data-file-format.txt b/tools/perf/Documentation/perf.data-file-format.txt
-index 1f8e7d8e9ae21d73..359d6ef0c80aac26 100644
---- a/tools/perf/Documentation/perf.data-file-format.txt
-+++ b/tools/perf/Documentation/perf.data-file-format.txt
-@@ -491,6 +491,11 @@ struct memory_range {
- 	u8 remote_region_id;
- }; [nr_memory_ranges]
- 
-+	HEADER_BOOT_ID = 36,
-+
-+	A perf_header_string with the kernel boot ID read from
-+	/proc/sys/kernel/random/boot_id.
-+
- 	other bits are reserved and should be ignored for now
- 	HEADER_FEAT_BITS	= 256,
- 
 diff --git a/tools/perf/builtin-inject.c b/tools/perf/builtin-inject.c
-index 3f3108fd39811017..0e01b14fa51676ab 100644
+index de3a74d2bab9220f..31e23169e25a5af1 100644
 --- a/tools/perf/builtin-inject.c
 +++ b/tools/perf/builtin-inject.c
-@@ -2307,6 +2307,7 @@ static bool keep_feat(struct perf_inject *inject, int feat)
- 	case HEADER_CPU_DOMAIN_INFO:
- 	case HEADER_CLN_SIZE:
- 	case HEADER_MEMORY_RANGES:
-+	case HEADER_BOOT_ID:
- 		return true;
- 	/* Information that can be updated */
- 	case HEADER_BUILD_ID:
-diff --git a/tools/perf/util/env.c b/tools/perf/util/env.c
-index 9e8e5d1d822a55a6..f624ba98e23c6a77 100644
---- a/tools/perf/util/env.c
-+++ b/tools/perf/util/env.c
-@@ -12,6 +12,7 @@
- #include <linux/string.h>
- #include <linux/zalloc.h>
- #include "cgroup.h"
-+#include <api/fs/fs.h>
+@@ -906,24 +906,14 @@ static int perf_event__repipe_tracing_data(const struct perf_tool *tool,
+ 
+ static int dso__read_build_id(struct dso *dso)
+ {
+-	struct nscookie nsc;
+ 	struct build_id bid = { .size = 0, };
+ 
+ 	if (dso__has_build_id(dso))
+ 		return 0;
+ 
+ 	mutex_lock(dso__lock(dso));
+-	nsinfo__mountns_enter(dso__nsinfo(dso), &nsc);
+-	if (filename__read_build_id(dso__long_name(dso), &bid) > 0)
++	if (filename__read_build_id_ns(dso__long_name(dso), &bid, dso__nsinfo(dso)) > 0)
+ 		dso__set_build_id(dso, &bid);
+-	else if (dso__nsinfo(dso)) {
+-		char *new_name = dso__filename_with_chroot(dso, dso__long_name(dso));
+-
+-		if (new_name && filename__read_build_id(new_name, &bid) > 0)
+-			dso__set_build_id(dso, &bid);
+-		free(new_name);
+-	}
+-	nsinfo__mountns_exit(&nsc);
+ 	mutex_unlock(dso__lock(dso));
+ 
+ 	return dso__has_build_id(dso) ? 0 : -1;
+diff --git a/tools/perf/util/build-id.c b/tools/perf/util/build-id.c
+index c792448cc3442db9..395fc5b7bf2818e3 100644
+--- a/tools/perf/util/build-id.c
++++ b/tools/perf/util/build-id.c
+@@ -850,15 +850,24 @@ int build_id_cache__remove_s(const char *sbuild_id)
+ 	return err;
+ }
+ 
+-static int filename__read_build_id_ns(const char *filename,
+-				      struct build_id *bid,
+-				      struct nsinfo *nsi)
++int filename__read_build_id_ns(const char *filename,
++			       struct build_id *bid,
++			       struct nsinfo *nsi)
+ {
+ 	struct nscookie nsc;
+ 	int ret;
+ 
+ 	nsinfo__mountns_enter(nsi, &nsc);
+ 	ret = filename__read_build_id(filename, bid);
++	if (ret < 0 && errno == ENOENT && !nsinfo__need_setns(nsi) &&
++	    nsinfo__check_proc(nsi)) {
++		char *new_name = filename_with_chroot(nsinfo__pid(nsi), filename);
++
++		if (new_name) {
++			ret = filename__read_build_id(new_name, bid);
++			free(new_name);
++		}
++	}
+ 	nsinfo__mountns_exit(&nsc);
+ 
+ 	return ret;
+diff --git a/tools/perf/util/dsos.c b/tools/perf/util/dsos.c
+index 7a56577f4ec86a18..9ae27ee934135c48 100644
+--- a/tools/perf/util/dsos.c
++++ b/tools/perf/util/dsos.c
+@@ -4,11 +4,11 @@
+ #include "dso.h"
+ #include "util.h"
+ #include "vdso.h"
+-#include "namespaces.h"
  #include <errno.h>
- #include <sys/utsname.h>
++#include <linux/perf_event.h>
  #include <stdlib.h>
-@@ -258,6 +259,7 @@ void perf_env__exit(struct perf_env *env)
- 	zfree(&env->os_release);
- 	zfree(&env->version);
- 	zfree(&env->arch);
-+	zfree(&env->boot_id);
- 	zfree(&env->cpu_desc);
- 	zfree(&env->cpuid);
- 	zfree(&env->cmdline);
-@@ -401,6 +403,48 @@ const char *perf_env__os_release(struct perf_env *env)
- 	return release;
+ #include <string.h>
+-#include <symbol.h> // filename__read_build_id
++#include <symbol.h> // filename__read_build_id_ns
+ #include <unistd.h>
+ 
+ void dsos__init(struct dsos *dsos)
+@@ -72,7 +72,6 @@ struct dsos__read_build_ids_cb_args {
+ static int dsos__read_build_ids_cb(struct dso *dso, void *data)
+ {
+ 	struct dsos__read_build_ids_cb_args *args = data;
+-	struct nscookie nsc;
+ 	struct build_id bid = { .size = 0, };
+ 
+ 	if (args->with_hits && !dso__hit(dso) && !dso__is_vdso(dso))
+@@ -81,20 +80,10 @@ static int dsos__read_build_ids_cb(struct dso *dso, void *data)
+ 		args->have_build_id = true;
+ 		return 0;
+ 	}
+-	nsinfo__mountns_enter(dso__nsinfo(dso), &nsc);
+-	if (filename__read_build_id(dso__long_name(dso), &bid) > 0) {
++	if (filename__read_build_id_ns(dso__long_name(dso), &bid, dso__nsinfo(dso)) > 0) {
+ 		dso__set_build_id(dso, &bid);
+ 		args->have_build_id = true;
+-	} else if (errno == ENOENT && dso__nsinfo(dso)) {
+-		char *new_name = dso__filename_with_chroot(dso, dso__long_name(dso));
+-
+-		if (new_name && filename__read_build_id(new_name, &bid) > 0) {
+-			dso__set_build_id(dso, &bid);
+-			args->have_build_id = true;
+-		}
+-		free(new_name);
+ 	}
+-	nsinfo__mountns_exit(&nsc);
+ 	return 0;
  }
  
-+static char *read_host_boot_id(void)
-+{
-+	char *buf = NULL;
-+	size_t sz;
-+
-+	if (procfs__read_str("sys/kernel/random/boot_id", &buf, &sz) < 0)
-+		return NULL;
-+
-+	strim(buf);
-+	return buf;
-+}
-+
-+const char *perf_env__boot_id(struct perf_env *env)
-+{
-+	const char *boot_id;
-+
-+	if (!env)
-+		return NULL;
-+
-+	mutex_lock(&env->lock);
-+	if (env->boot_id) {
-+		boot_id = env->boot_id;
-+		goto out;
-+	}
-+
-+	/*
-+	 * If this is an offline target environment (set by perf_session on
-+	 * read or via HEADER_ARCH / HEADER_HOSTNAME), do not fall back to the
-+	 * host's boot_id when boot_id is not populated in the file.
-+	 */
-+	if (env->offline || env->arch || env->hostname) {
-+		boot_id = NULL;
-+		goto out;
-+	}
-+
-+	env->boot_id = read_host_boot_id();
-+	boot_id = env->boot_id;
-+out:
-+	mutex_unlock(&env->lock);
-+	return boot_id;
-+}
-+
- int perf_env__set_cmdline(struct perf_env *env, int argc, const char *argv[])
- {
- 	int i;
-diff --git a/tools/perf/util/env.h b/tools/perf/util/env.h
-index 6b2083e3640c375e..4180380f4533790a 100644
---- a/tools/perf/util/env.h
-+++ b/tools/perf/util/env.h
-@@ -81,6 +81,7 @@ struct perf_env {
- 	char			*os_release;
- 	char			*version;
- 	char			*arch;
-+	char			*boot_id;
- 	/* e_machine expanded from 16 to 32-bits for alignment. */
- 	u32			e_machine;
- 	u32			e_flags;
-@@ -154,6 +155,7 @@ struct perf_env {
- 	/* For fast cpu to numa node lookup via perf_env__numa_node */
- 	int			*numa_map;
- 	int			 nr_numa_map;
-+	bool			 offline;
+diff --git a/tools/perf/util/symbol.h b/tools/perf/util/symbol.h
+index 64fdf402d21913a3..a6bc187fae28029a 100644
+--- a/tools/perf/util/symbol.h
++++ b/tools/perf/util/symbol.h
+@@ -29,6 +29,7 @@
+ struct dso;
+ struct map;
+ struct maps;
++struct nsinfo;
+ struct option;
+ struct build_id;
+ struct perf_env;
+@@ -257,6 +258,8 @@ struct symbol *dso__find_symbol_by_name(struct dso *dso, const char *name, size_
+ enum dso_type dso__type_fd(int fd);
  
- 	/* For real clock time reference. */
- 	struct {
-@@ -187,6 +189,7 @@ void perf_env__exit(struct perf_env *env);
- int perf_env__kernel_is_64_bit(struct perf_env *env);
- bool perf_arch_is_big_endian(const char *arch);
- const char *perf_env__os_release(struct perf_env *env);
-+const char *perf_env__boot_id(struct perf_env *env);
- 
- int perf_env__set_cmdline(struct perf_env *env, int argc, const char *argv[]);
- 
-diff --git a/tools/perf/util/header.c b/tools/perf/util/header.c
-index 9eec6deee190ff21..80fa9a896933a6ed 100644
---- a/tools/perf/util/header.c
-+++ b/tools/perf/util/header.c
-@@ -494,6 +494,27 @@ static int write_version(struct feat_fd *ff,
- 	return do_write_string(ff, perf_version_string);
- }
- 
-+static int write_boot_id(struct feat_fd *ff, struct evlist *evlist)
-+{
-+	const char *boot_id = NULL;
-+	char *buf = NULL;
-+	size_t sz;
-+	int ret;
-+
-+	if (evlist && evlist__session(evlist))
-+		boot_id = perf_env__boot_id(perf_session__env(evlist__session(evlist)));
-+
-+	if (!boot_id) {
-+		if (procfs__read_str("sys/kernel/random/boot_id", &buf, &sz) < 0)
-+			return -1;
-+		boot_id = strim(buf);
-+	}
-+
-+	ret = do_write_string(ff, boot_id);
-+	free(buf);
-+	return ret;
-+}
-+
- static int __write_cpudesc(struct feat_fd *ff, const char *cpuinfo_proc)
- {
- 	FILE *file;
-@@ -2079,6 +2100,11 @@ static void print_version(struct feat_fd *ff, FILE *fp)
- 	fprintf(fp, "# perf version : %s\n", ff->ph->env.version);
- }
- 
-+static void print_boot_id(struct feat_fd *ff, FILE *fp)
-+{
-+	fprintf(fp, "# boot id : %s\n", ff->ph->env.boot_id);
-+}
-+
- static void print_cmdline(struct feat_fd *ff, FILE *fp)
- {
- 	int nr, i;
-@@ -3022,6 +3048,7 @@ FEAT_PROCESS_STR_FUN(osrelease, os_release);
- FEAT_PROCESS_STR_FUN(version, version);
- FEAT_PROCESS_STR_FUN(cpudesc, cpu_desc);
- FEAT_PROCESS_STR_FUN(cpuid, cpuid);
-+FEAT_PROCESS_STR_FUN(boot_id, boot_id);
- 
- static int process_arch(struct feat_fd *ff, void *data __maybe_unused)
- {
-@@ -4496,6 +4523,7 @@ const struct perf_header_feature_ops feat_ops[HEADER_LAST_FEATURE] = {
- 	FEAT_OPR(E_MACHINE,	e_machine,	false),
- 	FEAT_OPR(CLN_SIZE,	cln_size,	false),
- 	FEAT_OPR(MEMORY_RANGES,	memory_ranges,	false),
-+	FEAT_OPR(BOOT_ID,	boot_id,	false),
- };
- 
- struct header_print_data {
-diff --git a/tools/perf/util/header.h b/tools/perf/util/header.h
-index 765037762758ca11..5bbf16342b4d26d8 100644
---- a/tools/perf/util/header.h
-+++ b/tools/perf/util/header.h
-@@ -57,6 +57,7 @@ enum {
- 	HEADER_E_MACHINE,
- 	HEADER_CLN_SIZE,
- 	HEADER_MEMORY_RANGES,
-+	HEADER_BOOT_ID,
- 	HEADER_LAST_FEATURE,
- 	HEADER_FEAT_BITS	= 256,
- };
-diff --git a/tools/perf/util/session.c b/tools/perf/util/session.c
-index 4e11eabbbe6fde1b..4d9450ef5df8e9ce 100644
---- a/tools/perf/util/session.c
-+++ b/tools/perf/util/session.c
-@@ -179,6 +179,7 @@ struct perf_session *__perf_session__new(struct perf_data *data,
- 		session->data = data;
- 
- 		if (perf_data__is_read(data)) {
-+			session->header.env.offline = true;
- 			ret = perf_session__open(session);
- 			if (ret < 0)
- 				goto out_delete;
+ int filename__read_build_id(const char *filename, struct build_id *id);
++int filename__read_build_id_ns(const char *filename, struct build_id *bid,
++			       struct nsinfo *nsi);
+ int sysfs__read_build_id(const char *filename, struct build_id *bid);
+ int modules__parse(const char *filename, void *arg,
+ 		   int (*process_module)(void *arg, const char *name,
 -- 
 2.56.1.839.g22a8290db9-goog
 
