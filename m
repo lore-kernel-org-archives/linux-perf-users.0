@@ -1,75 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796077229;
-	b=YkxZ5dNMMSjMX8CJYBSpYe8DZzBpaT6/8fMVB4umNE/4DjI83f6mNy/XF0EhzCCJZu2v
-	 OBOcuZEhzeT52ybrncWjkdQBIy9cttwcAriGuoaG2xksGl7r3abHhyapXnIXkQuEzgzOj
-	 lOFXCO4IxP1QhhoJ+zA7wwOJAzoHBNJFf83UKCs+bvpM8+CoUOPMcGnsdASRdeRDvkfEz
-	 FKfRBfJWXPVF+Y22qbh6PiIHOxxMhWAFxqQ0c3dXgo6WzZkpEa0ly+//bmnXun5+V+RkU
-	 JNHzwaSIo+bOsWhtIs5eCPjGTx1ciEAUdn3vXHLxngEf6ENBorOe1SslGaOL/hVOTwQ==
+	t=1796077232;
+	b=PrzKTV6QoXV04CUKzksohO2u4s2Ghq6RtwT6yG4tgI29Mj7Xq35LkVvHiaXXPfeGVVMe
+	 KQh8QbmQQ/s26ouXP9wKtkFvsD1YOIHnH3x6CnEJY9Mc2bORDn+PTMCsqVwtx0vtjplTm
+	 lt8WnyJNisTbjxRUhr0EzYvCcyQdi9JLvhNh3lJeGuSQzRbuPPXJAuOkPahCm2lmCXIZg
+	 EaAVlc4plXJ43yfulxVROp/nCbc5iXJOOTEjSijNoj4uwinoRVBVMgv6YB1Xt6eREiMUb
+	 KmQuHJr1MbRBeRBT7IjnGKBjaxzzPhrsPA95ZJUVjTB0QZWQOCvUFk1CDWdH89mBXKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796077229;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796077232;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=QdrkWtB0UbaZmhH1ywltiBFFb6MGChQxL+T0wH3EH5M=;
-	b=4dDVcYw02Zb0TOSap+OwAn66UDRRCnuaWQV0oFcAQ4UjS0fBUbLHsmrLhiI5QCdynWFH
-	 C3hnAFET1UEtjkjWp+NhO5bz+5wWEJzFgUY4Arw2NVK7+C4PjTiGNTQrMRdeyGpsyQbN0
-	 4bXh1/jMz26mbhJRhqnw3DX37K8FrQXAXflFog+xcAY84OqsOxUOBgAhrlFQX3TLRLo8J
-	 uGwJNV8BskJW4H3KlVALHywp/nag1kJnIBeqUFXvvrgKDDILgyg+W9tulGVSSP57G9t6b
-	 yMuld7vRPLIk7AScoJo3e/3amPw8ZvDkXj8xCq1CumraoBjuwszzt7EBakfCxKQ+S0Q==
+	 Content-Type;
+	bh=E4CTCiyr45O826PY3/LCobpw9bzaVNIlnAjdnwm5esc=;
+	b=T63i9UAvD269m8l2TXgfXwJ5ym0TeYF3Bv81naclDVmop45ZL15uBMhdLViGWEqfbZiO
+	 3vpQHNHYXuFABDuf5jRb9BnosbFTfFih95if3n8id1qPwX09Jp9hXFmPx8hUyWsqbqWox
+	 zmLulP5CQakIYHBaN/h3PySCSn/ODtjAInvxh6fr3bsYuhUZ2ULh6l3LXq68x1taaG/UZ
+	 i7udUHenuuIyA6wVqwDknxLruYAGVPGumVfJwN/A0vB8sj/h4w+Hg8UfZEcPn1tb3QlIM
+	 MegCc5e6QsoHhtyH71mvsnS5mAzQkja48nq8wukihZSggWrHglSc4Zk6O7ta79SaG5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KyMAwEYr;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kG0IbbOt;
+	arc=none smtp.remote-ip=209.85.160.69
+Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com [209.85.160.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A775A606A33D
-	for <linux-perf-users@vger.kernel.org>; Mon, 30 Nov 2026 22:20:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A775A606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AEF6606A334
+	for <linux-perf-users@vger.kernel.org>; Mon, 30 Nov 2026 22:20:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AEF6606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KyMAwEYr
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386c3309469so8337043eec.0
-        for <linux-perf-users@vger.kernel.org>; Mon, 30 Nov 2026 14:20:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kG0IbbOt
+Received: by mail-oa1-f69.google.com with SMTP id 586e51a60fabf-4ad5e0ddc90so8875297fac.2
+        for <linux-perf-users@vger.kernel.org>; Mon, 30 Nov 2026 14:20:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796077228; x=1796682028; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=QdrkWtB0UbaZmhH1ywltiBFFb6MGChQxL+T0wH3EH5M=;
-        b=KyMAwEYr4UJFrGTyzDW7yXr72huCTYLxVmhQsZv1klU/NQZNs/zE4TivHgpDmloF7m
-         WPKbX8QleDeybEqcGsznSJb1sFEI+uqFaLCtmxe61a8g7PTWiqjS5u2BBjO2GlubuhlD
-         xJP2Vx+0qsdo/ROcSDFROpBNbDSeJyL2e+M7pnAQFdRpQHr6jsYzM4mrXRrmaBSivYE2
-         qpUFK3j9k9l4xlyO8/cdw8v6F+hSEFRXPnRAXoh8ux8oRXHlMueEzSxP8YKYfr/hBd0D
-         1N1svKhZo0LvgG6lO/uRRbw2o3P4l9GGL8BYV5gtGBTcxnZEKdJC0WRWWjxO3xv7Vome
-         qNww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796077228; x=1796682028;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796077230; x=1796682030; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QdrkWtB0UbaZmhH1ywltiBFFb6MGChQxL+T0wH3EH5M=;
-        b=CxZgCHik9kdhVn4PnhnWp7CdRzOjDUJU2w3HUZLj+BDkzkA0qNKrgYspneTsSQr4Ff
-         81Pel9KYGnIm8/mK1g6PvfGqjQT39ZL9xsDMGLK+HQXWrPBeqqXZnfSOcZW7w4LTxDGR
-         GUDk7JqdbMwKS4Ep9jCIn/Bn85g3Q6VxfF5106OYqi/OyPF1lhW0+rHJFM1h93D5e8yu
-         KLzWufB5f/ksx0OjcabMzCQiZ2/puMZM1IUf9u0MrCB3xfPskWeQFcTFLACra+9IURXw
-         DXg1m9oapMEMHmQs7bz/yP2mc360go3fEE/NJSaWuzHe9wkX0Hl48BQlXmxuGWKbg/Dy
-         uclA==
-X-Forwarded-Encrypted: i=1; AL+hErGf3mdUhgpHmW2FQqy0EXW6UDyYjOc7o0BKzOmqZEeBqiMzXAGpXjK//S2Shv5E3g2g3eeKXuGjALOv54t2s+IV@vger.kernel.org
-X-Gm-Message-State: APuU4Z/HI1r18Id0n9KJfCPgFu99/03z/kAg1tzuag+aRlrPm3z8vy65
-	PBo1b0G9owR5lMlrxu05IsU4DpnMSuqFupEbXmZx4hdBsh+cR0v7uhBIv6+w0F2munyh3EmXHLO
-	VjxzkEMF5IQ==
-X-Received: from dyhd10.prod.google.com ([2002:a05:7300:828a:b0:386:95bc:ec27])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:46a3:b0:369:faa2:1fb2
- with SMTP id 5a478bee46e88-3856f65ada3mr35121402eec.8.1796077227110; Mon, 30
- Nov 2026 14:20:27 -0800 (PST)
-Date: Mon, 30 Nov 2026 14:20:01 -0800
+        bh=E4CTCiyr45O826PY3/LCobpw9bzaVNIlnAjdnwm5esc=;
+        b=kG0IbbOtzhzhl70r+voaVj0Fp5ro3cc3z+lBBTgjikVCLraK7pc2r8SpckYO1u1Guh
+         S49KIn5jKNM1ALZHEj638WF8W2XhMkefrVymXgWd6PigRmWcWWwxqXmc/uCWiCk6k5gu
+         0Zi6143uVXeXINf8UCV9GrHFyzlr+zeyZa6rZltgptTXOMC4Iyni3NsZ4qfhdWCVxccI
+         UwclIup3Hd6T3NoOXc7P66jRcFWwAWcTj/dv5NxnJDI4Nlm3Y0cCdKu4WpQnsaAe0eqL
+         WB5dio5SFwU4m33VVsc7X+OLUOTRaRaUDfLedDviZpgu8sUB0+WjxZ+8Sl/WE7vRClrW
+         hTVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796077230; x=1796682030;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=E4CTCiyr45O826PY3/LCobpw9bzaVNIlnAjdnwm5esc=;
+        b=MgzVdmsdhva9Z5n1Eg9jHxnG7PZo+7KEbvgsHEXf2SROEJ4p5sPo5BtNdLnAGpT2ud
+         kq9AHtuXcta++ZwVP3ubwahG4arkLSuq0zRTIaqhfb/Rvwc1BF0RiaDixDQfhB4i8KJ9
+         jWelZAyzywLEKaut6jh55I3QUlpsRrcc+QegZwX/3sngh0MncMMO0KVq7Z8KqAX2vSvF
+         bBrgtaue5ApssWRlE86zjoXVWMtlQU1/Kf+lN0N0Sa9jCTQ6QomxktxtFS2YqjZPAEvk
+         6EIyTd5Uo00mxCdL2x1Dd8sQTdbjbHCJnyfhcM9vKNEL50vyj4EEco7j1Def3G8tMruy
+         3LIw==
+X-Forwarded-Encrypted: i=1; AL+hErFZ/L4KyPjBUug2/mRAGEUgh/UtAdheBTjDEywK73HmkdOpM3oJviAtPdXIaF6P0nBqHzfZfsMRwg+ZTQLT5vXt@vger.kernel.org
+X-Gm-Message-State: APuU4Z9/QNWvBWl8ISCgZUS7o2PEfFinjIa4BsqTXIBcXnYW9x3bnhOi
+	1JXqRh9u8jJy6QnDzeYqYh+03HVgBXOyGQLsHu2pJZhWBPZ0eSbs/fl2yxTCF13cFNPR67KQyon
+	OTFJBGbu9xQ==
+X-Received: from oabni12.prod.google.com ([2002:a05:6871:468c:b0:4b0:a9:7101])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6871:5d09:b0:4a7:d2ee:7eb7
+ with SMTP id 586e51a60fabf-4bc84145ec9mr30161176fac.39.1796077229789; Mon, 30
+ Nov 2026 14:20:29 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:20:02 -0800
 In-Reply-To: <20261130222008.4189072-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -82,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261130222008.4189072-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130222008.4189072-5-irogers@google.com>
-Subject: [PATCH v3 04/11] perf jevents: Encapsulate big_c_string lookups
- behind pmu_events__get_string()
+Message-ID: <20261130222008.4189072-6-irogers@google.com>
+Subject: [PATCH v3 05/11] perf jevents: Add block-indexed string packing and --compress=zlib
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -93,309 +91,607 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Replace direct &big_c_string[offset] indexing in decompress_event(),
-decompress_metric(), and describe_metricgroup() with calls to
-pmu_events__get_string(uint32_t offset), and change compact_pmu_event
-and metricgroups offsets to uint32_t.
+Compressing big_c_string (~6.9 MiB on x86) as a single monolithic stream
+would force perf to allocate and decompress megabytes of unused CPU
+models' strings on startup just to look up a single event or metric,
+whereas compressing each short string individually suffers from poor
+compression ratios and per-string framing overhead.
 
-When generating a single file (such as empty-pmu-events.c), emit
-pmu_events__get_string() as a static inline helper indexing
-static const char big_c_string[]. When generating separate pmu-events.c
-and pmu-events-string.c files, keep big_c_string static to
-pmu-events-string.c and expose pmu_events__get_string() across the two
-generated translation units. Also add explicit POSIX standard header
-inclusions to the generated C files.
+Introduce "block-indexed string compression" via a --compress=<formats>
+option to jevents.py (defaulting to 'none'):
+- Sorted, non-folded BigCString byte records are packed sequentially
+  into ~8 KiB blocks without splitting any multi-field event or metric
+  record across a block boundary (with suffix-folded strings inheriting
+  their parent record's block and intra-block offset plus suffix delta).
+- Each block is compressed independently into big_c_string_blob[],
+  indexed by big_c_string_block_offsets[] and big_c_string_raw_lens[],
+  while sharing a common dictionary across blocks so ~8 KiB blocks
+  retain high compression ratios.
+- Each uint32_t string offset in pmu-events.c is encoded as
+  (block_id << 16) | sub_offset (supporting up to 65,536 blocks of up to
+  64 KiB each).
+- At runtime, pmu_events__get_string(offset) splits offset into block_id
+  and sub_offset and uses a lock-free atomic per-block pointer cache
+  (big_c_string_cache[], freed at exit via a destructor) to decompress
+  only the touched ~8 KiB blocks on demand. Untouched CPU models' blocks
+  remain compressed in .rodata at zero heap or CPU cost.
 
-This cleanly isolates the string storage representation inside
-pmu-events-string.c so subsequent patches can replace flat byte offsets
-into big_c_string[] with block-indexed string compression (where each
-uint32_t offset encodes (block_id << 16) | sub_offset into independently
-compressed ~8 KiB blocks decompressed on demand) without changing
-pmu-events.c.
+Why ~8 KiB was chosen as the target block size:
+- Smaller blocks (1-4 KiB) pay heavily for per-block entropy/frame
+  headers and the 14 B/block index and pointer-cache tables (+22% to
+  +128% larger .rodata across all architectures, and up to ~9,000 cache
+  slots at 1 KiB vs ~1,000 at 8 KiB).
+- Larger blocks (16-64 KiB) sit past the knee of the compression curve
+  (<15% incremental .rodata savings with a shared dictionary), while
+  forcing each O(log N) binary-search probe in find_event/find_metric to
+  decompress and fault 2-8x more bytes and anonymous heap pages just to
+  inspect a single ~150 B record.
+- Targeting 8 KiB (~2 pages per decompressed block) also leaves ample
+  headroom below the 64 KiB 16-bit sub_offset ceiling so single
+  multi-KiB descriptions and metric expressions (up to ~2.4 KiB today)
+  never need to be split across blocks.
+
+Keep compression imports completely lazy via importlib.import_module()
+so jevents.py retains zero top-level compression library dependencies,
+and leave single-file generation (such as empty-pmu-events.c)
+uncompressed.
+
+Implement the initial 'zlib' compression backend using raw Deflate
+(wbits=-MAX_WBITS) paired with an automatically constructed <= 32 KiB
+preset dictionary of frequent field and phrase substrings. On x86,
+--compress=zlib shrinks pmu-events-string.o from ~6.90 MB to ~716 KB
+(~9.6x reduction) while only decompressing touched 8 KiB blocks on
+demand.
 
 Reviewed-by: James Clark <james.clark@linaro.org>
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/pmu-events/empty-pmu-events.c | 52 +++++++++++----
- tools/perf/pmu-events/jevents.py         | 81 ++++++++++++++++++------
- 2 files changed, 104 insertions(+), 29 deletions(-)
+ tools/perf/pmu-events/empty-pmu-events.c |   5 +
+ tools/perf/pmu-events/jevents.py         | 441 ++++++++++++++++++++---
+ 2 files changed, 402 insertions(+), 44 deletions(-)
 
-diff --git a/tools/perf/pmu-events/empty-pmu-events.c b/tools/perf/pmu-even=
-ts/empty-pmu-events.c
-index 6121ef3d2a98..c40fa30d7235 100644
+diff --git a/tools/perf/pmu-events/empty-pmu-events.c b/tools/perf/pmu-events/empty-pmu-events.c
+index c40fa30d7235..46a32a4cb9d6 100644
 --- a/tools/perf/pmu-events/empty-pmu-events.c
 +++ b/tools/perf/pmu-events/empty-pmu-events.c
-@@ -4,11 +4,15 @@
- #include <pmu-events/pmu-events.h>
- #include "util/header.h"
- #include "util/pmu.h"
--#include <string.h>
-+#include <stdbool.h>
- #include <stddef.h>
-+#include <stdint.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <strings.h>
-=20
+@@ -11,6 +11,11 @@
+ #include <string.h>
+ #include <strings.h>
+ 
++/*
++ * Offset passed to pmu_events__get_string(): a flat byte offset into
++ * big_c_string[] when uncompressed, or (block_id << 16) | sub_offset into
++ * ~8 KiB compressed blocks when built with block-indexed string compression.
++ */
  struct compact_pmu_event {
--	int offset;
-+	uint32_t offset;
+ 	uint32_t offset;
  };
-=20
- struct pmu_table_entry {
-@@ -18,7 +22,7 @@ struct pmu_table_entry {
- };
-=20
- /* clang-format off */
--static const char *const big_c_string =3D
-+static const char big_c_string[] =3D
- /* offset=3D0 */
- "alignment-faults\000software\000Number of kernel handled memory alignment=
- faults\000config=3D7\000\00000\000\000\000\000\000"
- /* offset=3D92 */
-@@ -2635,6 +2639,11 @@ static const char *const big_c_string =3D
- "stalled_cycles_per_instruction\000Default\000(max(stalled\\-cycles\\-fron=
-tend, stalled\\-cycles\\-backend) / instructions if has_event(stalled\\-cyc=
-les\\-frontend) & has_event(stalled\\-cycles\\-backend) else (stalled\\-cyc=
-les\\-frontend / instructions if has_event(stalled\\-cycles\\-frontend) els=
-e (stalled\\-cycles\\-backend / instructions if has_event(stalled\\-cycles\=
-\-backend) else 0)))\000\000Max front or backend stalls per instruction\000=
-\000\000\000\000\000001"
- ;
-=20
-+static inline const char *pmu_events__get_string(uint32_t offset)
-+{
-+	return &big_c_string[offset];
-+}
-+
- static const struct compact_pmu_event pmu_events__common_default_core[] =
-=3D {
- 	/* bpc\000legacy cache\000Branch prediction unit read accesses\000legacy-=
-cache-conf... */
- 	{ 216 },
-@@ -5460,9 +5469,17 @@ static const struct pmu_sys_events pmu_sys_event_tab=
-les[] =3D {
- 	},
- };
-=20
--static void decompress_event(int offset, struct pmu_event *pe)
-+static void decompress_event(uint32_t offset, struct pmu_event *pe)
- {
--	const char *p =3D &big_c_string[offset];
-+	const char *p =3D pmu_events__get_string(offset);
-+
-+	if (!p) {
-+		const char *pmu =3D pe->pmu;
-+
-+		memset(pe, 0, sizeof(*pe));
-+		pe->pmu =3D pmu;
-+		return;
-+	}
-=20
- 	pe->name =3D (*p =3D=3D '\0' ? NULL : p);
- 	while (*p++);
-@@ -5489,9 +5506,17 @@ static void decompress_event(int offset, struct pmu_=
-event *pe)
- 	pe->long_desc =3D (*p =3D=3D '\0' ? NULL : p);
- }
-=20
--static void decompress_metric(int offset, struct pmu_metric *pm)
-+static void decompress_metric(uint32_t offset, struct pmu_metric *pm)
- {
--	const char *p =3D &big_c_string[offset];
-+	const char *p =3D pmu_events__get_string(offset);
-+
-+	if (!p) {
-+		const char *pmu =3D pm->pmu;
-+
-+		memset(pm, 0, sizeof(*pm));
-+		pm->pmu =3D pmu;
-+		return;
-+	}
-=20
- 	pm->metric_name =3D (*p =3D=3D '\0' ? NULL : p);
- 	while (*p++);
-@@ -6003,7 +6028,7 @@ int pmu_metrics_table__iterate_tables(pmu_metrics_tab=
-le_iter_t fn, void *data)
- 	return 0;
- }
-=20
--static const int metricgroups[][2] =3D {
-+static const uint32_t metricgroups[][2] =3D {
-=20
- };
-=20
-@@ -6013,11 +6038,16 @@ const char *describe_metricgroup(const char *group)
-=20
- 	while (low <=3D high) {
- 		int mid =3D (low + high) / 2;
--		const char *mgroup =3D &big_c_string[metricgroups[mid][0]];
--		int cmp =3D strcmp(mgroup, group);
-+		const char *mgroup =3D pmu_events__get_string(metricgroups[mid][0]);
-+		int cmp;
-+
-+		if (!mgroup)
-+			return NULL;
-+
-+		cmp =3D strcmp(mgroup, group);
-=20
- 		if (cmp =3D=3D 0)
--			return &big_c_string[metricgroups[mid][1]];
-+			return pmu_events__get_string(metricgroups[mid][1]);
- 		else if (cmp < 0)
- 			low =3D mid + 1;
- 		else
-diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jeven=
-ts.py
-index 983b4252cbae..6da4ea60b828 100755
+diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jevents.py
+index 6da4ea60b828..86c3263ed750 100755
 --- a/tools/perf/pmu-events/jevents.py
 +++ b/tools/perf/pmu-events/jevents.py
-@@ -923,9 +923,17 @@ static const struct pmu_sys_events pmu_sys_event_table=
-s[] =3D {
- \t},
- };
-=20
--static void decompress_event(int offset, struct pmu_event *pe)
-+static void decompress_event(uint32_t offset, struct pmu_event *pe)
- {
--\tconst char *p =3D &big_c_string[offset];
-+\tconst char *p =3D pmu_events__get_string(offset);
+@@ -2,13 +2,15 @@
+ # SPDX-License-Identifier: (LGPL-2.1 OR BSD-2-Clause)
+ """Convert directories of JSON events to C code."""
+ import argparse
++import collections
+ import csv
++import importlib
+ import json
+ import metric
+ import os
+ import sys
+-from typing import (Callable, Dict, Optional, Sequence, Set, Tuple)
+-import collections
++from typing import (Callable, Dict, NamedTuple, Optional, Sequence, Set, TextIO,
++                    Tuple)
+ 
+ # Global command line arguments.
+ _args: Optional[argparse.Namespace] = None
+@@ -106,26 +108,325 @@ _C_ESCAPE_TABLE = str.maketrans({
+ })
+ 
+ 
++_BYTE_TO_C_OCTAL = tuple(
++    chr(b) if 32 <= b <= 126 and b not in (0x22, 0x3f, 0x5c) else f'\\{b:03o}'
++    for b in range(256)
++)
 +
-+\tif (!p) {
-+\t\tconst char *pmu =3D pe->pmu;
++# Block-indexed string compression splits BigCString into ~8 KiB record-aligned
++# blocks compressed independently (often with a shared preset/trained
++# dictionary) so pmu_events__get_string() only decompresses touched blocks on
++# demand rather than decompressing all architectures/models upfront.
++# Each uint32_t offset is encoded as (block_id << 16) | sub_offset:
++# - low 16 bits hold the intra-block byte offset (0..65535)
++# - high 16 bits hold the block index (0..65535)
++_BIG_C_STRING_BLOCK_SHIFT = 16
++# 8 KiB sits at the knee of the compression vs. random-access curve: smaller
++# blocks (1-4 KiB) pay 22-128% more .rodata for per-block entropy headers and
++# index entries, while larger blocks (16-64 KiB) yield diminishing compression
++# gains (<15%) at 2-8x higher decompression CPU and heap page-fault cost per
++# O(log N) binary-search probe, and 8 KiB leaves ample headroom below 64 KiB
++# so multi-KiB records never need splitting across blocks.
++_BIG_C_STRING_TARGET_BLOCK_SIZE = 8192
 +
-+\t\tmemset(pe, 0, sizeof(*pe));
-+\t\tpe->pmu =3D pmu;
-+\t\treturn;
++
+ def bytes_to_c_literal(b: bytes) -> str:
+   """Convert UTF-8 bytes (with NUL terminators) to a C string literal body."""
+   return b.decode('utf-8').translate(_C_ESCAPE_TABLE)
+ 
+ 
++def write_c_octal_array(out_file: TextIO, name: str, data: bytes) -> None:
++  """Emit a static const unsigned char array initialized as octal string literals."""
++  out_file.write(f'static const unsigned char {name}[] =\n')
++  if not data:
++    out_file.write('\t"";\n')
++    return
++  for i in range(0, len(data), 64):
++    chunk = data[i:i + 64]
++    escaped = ''.join(_BYTE_TO_C_OCTAL[b] for b in chunk)
++    out_file.write(f'\t"{escaped}"\n')
++  out_file.write(';\n')
++
++
++class CompressedStringOutput(NamedTuple):
++  """Artifacts produced by a block compression backend for pmu-events-string.c."""
++  name: str
++  c_headers: Sequence[str]
++  compressed_blocks: Sequence[bytes]
++  extra_c_decls: str
++  decompress_c_fn: str
++  cleanup_c_stmt: str = ''
++
++
++def _build_zlib_dict(blocks: Sequence[bytes], max_dict_bytes: int = 32768) -> bytes:
++  """Build up to a 32 KiB preset Deflate dictionary from frequent substrings."""
++  counts: Dict[bytes, int] = collections.Counter()
++  for block in blocks:
++    for field in block.split(b'\x00'):
++      if not field:
++        continue
++      item = field + b'\x00'
++      if 4 <= len(item) <= 128:
++        counts[item] += 1
++      if len(field) > 24:
++        words = field.split(b' ')
++        for i in range(len(words) - 2):
++          phrase = b' '.join(words[i:i + 3]) + b' '
++          if 8 <= len(phrase) <= 96:
++            counts[phrase] += 1
++
++  scored = [
++      ((cnt - 1) * len(tok), tok)
++      for tok, cnt in counts.items()
++      if cnt >= 3
++  ]
++  scored.sort(reverse=True)
++
++  selected: list[bytes] = []
++  selected_blob = bytearray()
++  for _, tok in scored:
++    if len(selected_blob) + len(tok) > max_dict_bytes:
++      continue
++    if tok in selected_blob:
++      continue
++    selected.append(tok)
++    selected_blob.extend(tok)
++    if len(selected_blob) >= max_dict_bytes:
++      break
++
++  # Deflate assigns shorter distance codes to matches near the end of zdict.
++  selected.reverse()
++  return b''.join(selected)
++
++
++def _compress_blocks_zlib(blocks: Sequence[bytes]) -> Optional[CompressedStringOutput]:
++  """Compress blocks using stdlib zlib raw Deflate with a preset dictionary."""
++  try:
++    zlib_mod = importlib.import_module('zlib')
++  except ImportError:
++    return None
++
++  zdict = _build_zlib_dict(blocks)
++  compressed_blocks: list[bytes] = []
++  for block in blocks:
++    cobj = zlib_mod.compressobj(level=9, wbits=-zlib_mod.MAX_WBITS, zdict=zdict)
++    compressed_blocks.append(cobj.compress(block) + cobj.flush())
++
++  dict_lines = [f'#define BIG_C_STRING_ZDICT_LEN {len(zdict)}U\n']
++  if zdict:
++    dict_lines.append('/* clang-format off */\n')
++    dict_lines.append('static const unsigned char big_c_string_zdict[] =\n')
++    for i in range(0, len(zdict), 64):
++      chunk = zdict[i:i + 64]
++      escaped = ''.join(_BYTE_TO_C_OCTAL[b] for b in chunk)
++      dict_lines.append(f'\t"{escaped}"\n')
++    dict_lines.append(';\n/* clang-format on */\n')
++  else:
++    dict_lines.append('static const unsigned char big_c_string_zdict[] = "";\n')
++
++  decompress_fn = """static bool decompress_block(const unsigned char *src, uint32_t src_len,
++\t\t\t     char *dst, uint32_t dst_len)
++{
++\tz_stream zs = {
++\t\t.next_in = (Bytef *)(uintptr_t)src,
++\t\t.avail_in = src_len,
++\t\t.next_out = (Bytef *)dst,
++\t\t.avail_out = dst_len,
++\t};
++\tint ret;
++
++\tif (inflateInit2(&zs, -MAX_WBITS) != Z_OK)
++\t\treturn false;
++
++\tif (BIG_C_STRING_ZDICT_LEN > 0 &&
++\t    inflateSetDictionary(&zs, big_c_string_zdict,
++\t\t\t\t BIG_C_STRING_ZDICT_LEN) != Z_OK) {
++\t\tinflateEnd(&zs);
++\t\treturn false;
 +\t}
- """)
-   for attr in _json_event_attributes:
-     _args.output_file.write(f'\n\tpe->{attr} =3D ')
-@@ -941,9 +949,17 @@ static void decompress_event(int offset, struct pmu_ev=
-ent *pe)
-       _args.output_file.write('\twhile (*p++);')
-   _args.output_file.write("""}
-=20
--static void decompress_metric(int offset, struct pmu_metric *pm)
-+static void decompress_metric(uint32_t offset, struct pmu_metric *pm)
- {
--\tconst char *p =3D &big_c_string[offset];
-+\tconst char *p =3D pmu_events__get_string(offset);
 +
-+\tif (!p) {
-+\t\tconst char *pmu =3D pm->pmu;
++\tret = inflate(&zs, Z_FINISH);
++\tinflateEnd(&zs);
++\treturn ret == Z_STREAM_END && zs.avail_out == 0;
++}
++"""
++  return CompressedStringOutput(
++      name='zlib',
++      c_headers=['<zlib.h>'],
++      compressed_blocks=compressed_blocks,
++      extra_c_decls=''.join(dict_lines),
++      decompress_c_fn=decompress_fn,
++  )
 +
-+\t\tmemset(pm, 0, sizeof(*pm));
-+\t\tpm->pmu =3D pmu;
-+\t\treturn;
-+\t}
- """)
-   for attr in _json_metric_attributes:
-     _args.output_file.write(f'\n\tpm->{attr} =3D ')
-@@ -1406,7 +1422,7 @@ int pmu_for_each_sys_metric(pmu_metric_iter_fn fn, vo=
-id *data)
- def print_metricgroups() -> None:
-   assert _args is not None
-   _args.output_file.write("""
--static const int metricgroups[][2] =3D {
-+static const uint32_t metricgroups[][2] =3D {
- """)
-   for mgroup in sorted(_metricgroups):
-     description =3D _metricgroups[mgroup]
-@@ -1424,11 +1440,16 @@ const char *describe_metricgroup(const char *group)
-=20
- \twhile (low <=3D high) {
- \t\tint mid =3D (low + high) / 2;
--\t\tconst char *mgroup =3D &big_c_string[metricgroups[mid][0]];
--\t\tint cmp =3D strcmp(mgroup, group);
-+\t\tconst char *mgroup =3D pmu_events__get_string(metricgroups[mid][0]);
-+\t\tint cmp;
 +
-+\t\tif (!mgroup)
++_COMPRESS_BACKENDS: Dict[
++    str, Optional[Callable[[Sequence[bytes]], Optional[CompressedStringOutput]]]
++] = {
++    'none': None,
++    'zlib': _compress_blocks_zlib,
++}
++
++
++def _parse_compress_candidates(spec: str) -> Sequence[str]:
++  """Validate and split a comma-separated --compress preference list."""
++  candidates = [c.strip() for c in spec.split(',') if c.strip()]
++  if not candidates:
++    raise argparse.ArgumentTypeError('--compress must not be empty')
++  for name in candidates:
++    if name not in _COMPRESS_BACKENDS:
++      known = ', '.join(sorted(_COMPRESS_BACKENDS))
++      raise argparse.ArgumentTypeError(
++          f"Unknown compression format '{name}' (expected one of: {known})")
++  return candidates
++
++
++def _select_compressor(
++    candidates: Sequence[str], blocks: Sequence[bytes]
++) -> Optional[CompressedStringOutput]:
++  """Run the first available compressor in candidates, or None for 'none'."""
++  if not blocks:
++    return None
++  for name in candidates:
++    if name == 'none':
++      return None
++    backend = _COMPRESS_BACKENDS[name]
++    assert backend is not None
++    result = backend(blocks)
++    if result is not None:
++      return result
++  raise RuntimeError(
++      f"None of the requested compression formats ({', '.join(candidates)}) are available"
++  )
++
++
++def write_compressed_string_file(out_file: TextIO, blocks: Sequence[bytes],
++                                 comp: CompressedStringOutput) -> None:
++  """Emit pmu-events-string.c with compressed blocks and a lock-free block cache."""
++  num_blocks = len(blocks)
++  assert len(comp.compressed_blocks) == num_blocks
++  out_file.write('/* SPDX-License-Identifier: GPL-2.0 */\n')
++  out_file.write(f'/* Autogenerated by jevents.py (compress={comp.name}) */\n')
++  out_file.write("""/*
++ * Block-indexed string compression:
++ * Instead of a single monolithic compressed blob (which would force
++ * decompressing megabytes of unused CPU models' strings on startup) or
++ * per-string compression (which degrades compression ratios), event and metric
++ * records are packed into ~8 KiB blocks without splitting records across block
++ * boundaries and each block is compressed independently into big_c_string_blob.
++ *
++ * Every uint32_t string offset passed to pmu_events__get_string() encodes
++ * (block_id << 16) | sub_offset. On lookup, only the referenced block is
++ * decompressed on demand and memoized in the lock-free big_c_string_cache[]
++ * array; untouched blocks remain compressed in .rodata.
++ */
++""")
++  headers = ['<stdbool.h>', '<stddef.h>', '<stdint.h>', '<stdlib.h>'] + list(comp.c_headers)
++  for hdr in headers:
++    out_file.write(f'#include {hdr}\n')
++  out_file.write('\nconst char *pmu_events__get_string(uint32_t offset);\n\n')
++  out_file.write(f'#define BIG_C_STRING_NUM_BLOCKS {num_blocks}U\n')
++  out_file.write(f'#define BIG_C_STRING_BLOCK_SHIFT {_BIG_C_STRING_BLOCK_SHIFT}U\n')
++  out_file.write('#define BIG_C_STRING_SUB_MASK ((1U << BIG_C_STRING_BLOCK_SHIFT) - 1U)\n\n')
++  if comp.extra_c_decls:
++    out_file.write(comp.extra_c_decls)
++    out_file.write('\n')
++
++  blob = b''.join(comp.compressed_blocks)
++  out_file.write('/* clang-format off */\n')
++  write_c_octal_array(out_file, 'big_c_string_blob', blob)
++  out_file.write('\nstatic const uint32_t big_c_string_block_offsets[BIG_C_STRING_NUM_BLOCKS + 1] = {\n')
++  pos = 0
++  offset_strs = ['0U']
++  for cblock in comp.compressed_blocks:
++    pos += len(cblock)
++    offset_strs.append(f'{pos}U')
++  for i in range(0, len(offset_strs), 12):
++    out_file.write('\t' + ', '.join(offset_strs[i:i + 12]) + ',\n')
++  out_file.write('};\n\n')
++
++  out_file.write('static const uint16_t big_c_string_raw_lens[BIG_C_STRING_NUM_BLOCKS] = {\n')
++  len_strs = [f'{len(b)}U' for b in blocks]
++  for i in range(0, len(len_strs), 12):
++    out_file.write('\t' + ', '.join(len_strs[i:i + 12]) + ',\n')
++  out_file.write('};\n')
++  out_file.write('/* clang-format on */\n\n')
++
++  out_file.write('static char *big_c_string_cache[BIG_C_STRING_NUM_BLOCKS];\n\n')
++  out_file.write(comp.decompress_c_fn)
++  out_file.write('\n__attribute__((destructor)) static void big_c_string_cache_free(void)\n{\n')
++  out_file.write('\tfor (size_t i = 0; i < BIG_C_STRING_NUM_BLOCKS; i++) {\n')
++  out_file.write('\t\tfree(big_c_string_cache[i]);\n')
++  out_file.write('\t\tbig_c_string_cache[i] = NULL;\n')
++  out_file.write('\t}\n')
++  if comp.cleanup_c_stmt:
++    out_file.write(comp.cleanup_c_stmt)
++  out_file.write('}\n\n')
++
++  out_file.write("""const char *pmu_events__get_string(uint32_t offset)
++{
++\tuint32_t block_id = offset >> BIG_C_STRING_BLOCK_SHIFT;
++\tuint32_t sub_offset = offset & BIG_C_STRING_SUB_MASK;
++\tchar *block;
++
++\tif (block_id >= BIG_C_STRING_NUM_BLOCKS)
++\t\treturn NULL;
++
++\tblock = __atomic_load_n(&big_c_string_cache[block_id], __ATOMIC_ACQUIRE);
++\tif (!block) {
++\t\tuint32_t comp_off = big_c_string_block_offsets[block_id];
++\t\tuint32_t comp_len = big_c_string_block_offsets[block_id + 1] - comp_off;
++\t\tuint32_t raw_len = big_c_string_raw_lens[block_id];
++\t\tchar *expected = NULL;
++
++\t\tif (sub_offset >= raw_len)
 +\t\t\treturn NULL;
 +
-+\t\tcmp =3D strcmp(mgroup, group);
-=20
- \t\tif (cmp =3D=3D 0)
--\t\t\treturn &big_c_string[metricgroups[mid][1]];
-+\t\t\treturn pmu_events__get_string(metricgroups[mid][1]);
- \t\telse if (cmp < 0)
- \t\t\tlow =3D mid + 1;
- \t\telse
-@@ -1510,11 +1531,15 @@ such as "arm/cortex-a34".''',
- #include <pmu-events/pmu-events.h>
- #include "util/header.h"
- #include "util/pmu.h"
--#include <string.h>
-+#include <stdbool.h>
- #include <stddef.h>
-+#include <stdint.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <strings.h>
-=20
++\t\tblock = malloc(raw_len);
++\t\tif (!block)
++\t\t\treturn NULL;
++
++\t\tif (!decompress_block(&big_c_string_blob[comp_off], comp_len,
++\t\t\t\t      block, raw_len)) {
++\t\t\tfree(block);
++\t\t\treturn NULL;
++\t\t}
++
++\t\tif (!__atomic_compare_exchange_n(&big_c_string_cache[block_id],
++\t\t\t\t\t\t &expected, block, false,
++\t\t\t\t\t\t __ATOMIC_RELEASE,
++\t\t\t\t\t\t __ATOMIC_ACQUIRE)) {
++\t\t\tfree(block);
++\t\t\tblock = expected;
++\t\t}
++\t} else if (sub_offset >= big_c_string_raw_lens[block_id]) {
++\t\treturn NULL;
++\t}
++
++\treturn &block[sub_offset];
++}
++""")
++
++
+ class BigCString:
+-  """A class to hold many byte strings concatenated together.
++  """A class to hold many byte strings concatenated or packed into blocks.
+ 
+   Generating a large number of stand-alone C strings creates a large
+   number of relocations in position independent code. The BigCString
+-  is a helper for this case. It builds a single string which within it
+-  are all the other C strings (to avoid memory issues the string
+-  itself is held as a list of strings). The offsets within the big
+-  string are recorded and when stored to disk these don't need
+-  relocation. To reduce the size of the string further, identical
+-  strings are merged. If a longer string ends-with the same value as a
+-  shorter string, these entries are also merged.
++  is a helper for this case. In uncompressed mode (blocked=False), it
++  builds a single string containing all C strings and records flat byte
++  offsets that require no relocations. To reduce size further, identical
++  strings are merged and shorter strings that match the suffix of a
++  longer string are suffix-folded into the longer entry.
++
++  In block-indexed compression mode (blocked=True), non-folded byte
++  records are packed sequentially into ~8 KiB blocks without splitting a
++  record across block boundaries, and each offset is encoded as
++  (block_id << 16) | sub_offset so individual blocks can be compressed
++  independently and decompressed on demand at runtime.
+   """
+   strings: Set[bytes]
+   big_string: Sequence[str]
++  blocks: Sequence[bytes]
+   offsets: Dict[bytes, int]
+   metrics: Set[bytes]
+ 
+@@ -140,7 +441,7 @@ class BigCString:
+       if is_metric:
+         self.metrics.add(b)
+ 
+-  def compute(self) -> None:
++  def compute(self, blocked: bool = False) -> None:
+     """Called once all strings are added to compute the string and offsets."""
+ 
+     folded_strings: Dict[bytes, bytes] = {}
+@@ -170,31 +471,57 @@ class BigCString:
+       if key != val:
+         fold_into_strings[val].add(key)
+ 
+-    # big_string_offset is the current byte location within the C string
+-    # being appended to - comments, etc. don't count. big_string is
+-    # the C string literal contents represented as a list.
+-    big_string_offset = 0
+     self.big_string = []
++    self.blocks = []
+     self.offsets = {}
+ 
+     def string_cmp_key(b: bytes) -> Tuple[bool, bytes]:
+       return (b in self.metrics, b)
+ 
+-    # Emit all strings that aren't folded in a sorted manner.
+-    for b in sorted(self.strings, key=string_cmp_key):
+-      if b not in folded_strings:
+-        self.offsets[b] = big_string_offset
+-        self.big_string.append(f'/* offset={big_string_offset} */\n"')
+-        self.big_string.append(bytes_to_c_literal(b))
+-        self.big_string.append('"')
+-        if b in fold_into_strings:
+-          also = [bytes_to_c_literal(x).replace('*/', r'\*\/')
+-                  for x in sorted(fold_into_strings[b])]
+-          self.big_string.append(' /* also: ' + ', '.join(also) + ' */')
+-        self.big_string.append('\n')
+-        big_string_offset += len(b)
+-
+-    # Compute the offsets of the folded strings.
++    if blocked:
++      blocks: list[bytes] = []
++      cur_parts: list[bytes] = []
++      cur_len = 0
++      max_sub_len = 1 << _BIG_C_STRING_BLOCK_SHIFT
++      for b in sorted(self.strings, key=string_cmp_key):
++        if b in folded_strings:
++          continue
++        assert len(b) <= max_sub_len, f'Oversized string ({len(b)} bytes)'
++        if cur_len > 0 and cur_len + len(b) > _BIG_C_STRING_TARGET_BLOCK_SIZE:
++          blocks.append(b''.join(cur_parts))
++          cur_parts = []
++          cur_len = 0
++        block_id = len(blocks)
++        self.offsets[b] = (block_id << _BIG_C_STRING_BLOCK_SHIFT) | cur_len
++        cur_parts.append(b)
++        cur_len += len(b)
++      if cur_parts:
++        blocks.append(b''.join(cur_parts))
++      assert len(blocks) <= max_sub_len, f'Too many blocks ({len(blocks)})'
++      self.blocks = blocks
++    else:
++      # big_string_offset is the current byte location within the C string
++      # being appended to - comments, etc. don't count. big_string is
++      # the C string literal contents represented as a list.
++      big_string_offset = 0
++      # Emit all strings that aren't folded in a sorted manner.
++      for b in sorted(self.strings, key=string_cmp_key):
++        if b not in folded_strings:
++          self.offsets[b] = big_string_offset
++          self.big_string.append(f'/* offset={big_string_offset} */\n"')
++          self.big_string.append(bytes_to_c_literal(b))
++          self.big_string.append('"')
++          if b in fold_into_strings:
++            also = [bytes_to_c_literal(x).replace('*/', r'\*\/')
++                    for x in sorted(fold_into_strings[b])]
++            self.big_string.append(' /* also: ' + ', '.join(also) + ' */')
++          self.big_string.append('\n')
++          big_string_offset += len(b)
++
++    # Compute the offsets of the folded strings. In blocked=True mode, folded_b
++    # resides wholly within a single <= 64 KiB block, so adding the non-negative
++    # delta (len(folded_b) - len(b)) advances the low 16-bit sub_offset without
++    # overflowing into block_id.
+     for b, folded_b in folded_strings.items():
+       assert b not in self.offsets
+       self.offsets[b] = self.offsets[folded_b] + len(folded_b) - len(b)
+@@ -1503,6 +1830,16 @@ def main() -> None:
+         ftw(item.path, list(parents) + [item.name], action)
+ 
+   ap = argparse.ArgumentParser()
++  ap.add_argument(
++      '--compress',
++      default='none',
++      type=_parse_compress_candidates,
++      help=(
++          'Comma-separated preference list for block-indexed string '
++          'compression, packing strings into independently compressed ~8 KiB '
++          'blocks indexed by (block_id << 16) | sub_offset (e.g. zlib,none)'
++      ),
++  )
+   ap.add_argument('arch', help='Architecture name like x86')
+   ap.add_argument('model', help='''Select a model such as skylake to
+ reduce the code size.  Normally set to "all". For architectures like
+@@ -1538,6 +1875,11 @@ such as "arm/cortex-a34".''',
+ #include <string.h>
+ #include <strings.h>
+ 
++/*
++ * Offset passed to pmu_events__get_string(): a flat byte offset into
++ * big_c_string[] when uncompressed, or (block_id << 16) | sub_offset into
++ * ~8 KiB compressed blocks when built with block-indexed string compression.
++ */
  struct compact_pmu_event {
--\tint offset;
-+\tuint32_t offset;
+ \tuint32_t offset;
  };
-=20
- struct pmu_table_entry {
-@@ -1562,19 +1587,39 @@ struct pmu_table_entry {
-   _bcs.compute()
+@@ -1584,7 +1926,15 @@ struct pmu_table_entry {
+     ftw(arch_path, [], preprocess_one_file)
+ 
+   assert _bcs is not None
+-  _bcs.compute()
++  use_blocks = bool(_args.output_string_file) and _args.compress[0] != 'none'
++  comp_output: Optional[CompressedStringOutput] = None
++  if use_blocks:
++    _bcs.compute(blocked=True)
++    comp_output = _select_compressor(_args.compress, _bcs.blocks)
++    if comp_output is None:
++      _bcs.compute(blocked=False)
++  else:
++    _bcs.compute(blocked=False)
    _args.output_file.write('/* clang-format off */\n')
    if not _args.output_string_file:
--    _args.output_file.write('static const char *const big_c_string =3D\n')
--    for s in _bcs.big_string:
--      _args.output_file.write(s)
-+    _args.output_file.write('static const char big_c_string[] =3D\n')
-+    if _bcs.big_string:
-+      for s in _bcs.big_string:
-+        _args.output_file.write(s)
-+    else:
-+      _args.output_file.write('""\n')
-     _args.output_file.write(';\n\n')
-+    _args.output_file.write("""static inline const char *pmu_events__get_s=
-tring(uint32_t offset)
-+{
-+\treturn &big_c_string[offset];
-+}
-+
-+""")
+     _args.output_file.write('static const char big_c_string[] =\n')
+@@ -1601,20 +1951,23 @@ struct pmu_table_entry {
+ 
+ """)
    else:
-     _args.output_string_file.write('/* SPDX-License-Identifier: GPL-2.0 */=
-\n')
-     _args.output_string_file.write('/* Autogenerated by jevents.py */\n')
--    _args.output_string_file.write('extern const char big_c_string[];\n')
--    _args.output_string_file.write('const char big_c_string[] =3D\n')
--    for s in _bcs.big_string:
--      _args.output_string_file.write(s)
-+    _args.output_string_file.write('#include <stdint.h>\n\n')
-+    _args.output_string_file.write('const char *pmu_events__get_string(uin=
-t32_t offset);\n\n')
-+    _args.output_string_file.write('/* clang-format off */\n')
-+    _args.output_string_file.write('static const char big_c_string[] =3D\n=
-')
-+    if _bcs.big_string:
-+      for s in _bcs.big_string:
-+        _args.output_string_file.write(s)
-+    else:
-+      _args.output_string_file.write('""\n')
-     _args.output_string_file.write(';\n')
--    _args.output_file.write('extern const char big_c_string[];\n\n')
-+    _args.output_string_file.write('/* clang-format on */\n\n')
-+    _args.output_string_file.write("""const char *pmu_events__get_string(u=
-int32_t offset)
-+{
-+\treturn &big_c_string[offset];
-+}
-+""")
-+    _args.output_file.write('const char *pmu_events__get_string(uint32_t o=
-ffset);\n\n')
-   for arch in archs:
-     arch_path =3D f'{_args.starting_dir}/{arch}'
-     ftw(arch_path, [], process_one_file)
---=20
+-    _args.output_string_file.write('/* SPDX-License-Identifier: GPL-2.0 */\n')
+-    _args.output_string_file.write('/* Autogenerated by jevents.py */\n')
+-    _args.output_string_file.write('#include <stdint.h>\n\n')
+-    _args.output_string_file.write('const char *pmu_events__get_string(uint32_t offset);\n\n')
+-    _args.output_string_file.write('/* clang-format off */\n')
+-    _args.output_string_file.write('static const char big_c_string[] =\n')
+-    if _bcs.big_string:
+-      for s in _bcs.big_string:
+-        _args.output_string_file.write(s)
++    if comp_output is not None:
++      write_compressed_string_file(_args.output_string_file, _bcs.blocks, comp_output)
+     else:
+-      _args.output_string_file.write('""\n')
+-    _args.output_string_file.write(';\n')
+-    _args.output_string_file.write('/* clang-format on */\n\n')
+-    _args.output_string_file.write("""const char *pmu_events__get_string(uint32_t offset)
++      _args.output_string_file.write('/* SPDX-License-Identifier: GPL-2.0 */\n')
++      _args.output_string_file.write('/* Autogenerated by jevents.py */\n')
++      _args.output_string_file.write('#include <stdint.h>\n\n')
++      _args.output_string_file.write('const char *pmu_events__get_string(uint32_t offset);\n\n')
++      _args.output_string_file.write('/* clang-format off */\n')
++      _args.output_string_file.write('static const char big_c_string[] =\n')
++      if _bcs.big_string:
++        for s in _bcs.big_string:
++          _args.output_string_file.write(s)
++      else:
++        _args.output_string_file.write('""\n')
++      _args.output_string_file.write(';\n')
++      _args.output_string_file.write('/* clang-format on */\n\n')
++      _args.output_string_file.write("""const char *pmu_events__get_string(uint32_t offset)
+ {
+ \treturn &big_c_string[offset];
+ }
+-- 
 2.56.1.839.g22a8290db9-goog
 
