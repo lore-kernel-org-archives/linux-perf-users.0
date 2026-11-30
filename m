@@ -1,74 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796077240;
-	b=x1Wvm2zhqtDDuDuH4cVZLtAjO1caMAwK5rtb8gKfvDEmR/KYvJ2qTE/Tzcdc0VYMq6MB
-	 /qx/XRPHCcQ+Ew7keeDGluTbRb0ANfe0ogFzighR36oTeJFEhh5kFIbyz6Xa0+Qj0KkF/
-	 cU5ArqB4gl4mX0WLUnw3wOnacXGeP6rmRRAjQJEPdg/l46tr2lPA1OJafw/xWKvNLRkXB
-	 dS7IyymQBDcfEwfYmcf6+ByPcofOi6JPLQSKyhMzeADQ+axx5pc9bNumHhzcv31ynXCGU
-	 zbGWfCP39z9QJJ05BVt6wDLKfsjzN/IwxAHXElNNWkN1T6WhYZjo47Ht4WECvnZ/TYg==
+	t=1796077242;
+	b=ErYlGbbiEIHHUVgTj9ScJ03IotMZSIn6TQtUFeQW68sLX05InFz9tgE7GEFgHCzcg+ew
+	 UkQVZXRU5sKMXo+IrNPeDk+8Vb/+t/mTeXDueeyFsydV4VfWcFRS0L1x8XpeV10t6XoQd
+	 0/39ZxSEjtD5oj6LGFuexUFVNkf9mqzK6N0xnIcOvzS4Hrkh/9mMHsRVYMEgepRBj3KTe
+	 me0iKeLpFfIDSh21Bjl4CTXETW1EkcpRS6jHL8H2hI59Fb4CIZ2leNx3XxhJOCGYhXQoM
+	 CLfiE3u9QrAq23ygSkneRB+BfmxdjHtBvBYq04htKihUKR2KQ7vYvzA5JuzNHAouxJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796077240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796077242;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=AQTId/LJdMJZDaFTdjoigSgfCYfOH5Rk507UYt18G84=;
-	b=AE3Isv+nGxUNNKl+Q+fX7MjTuC+izLEIe8e7M61NRcnYghiVQd4OAZHx8NVEi1OVZCAi
-	 FiTW9O6GdD6qeH3xGhzhJ/ePqwGCxZATEF+2qEc54+rKm1/u8WzwciKr6VJ5oXhzxaoYf
-	 BnxgetZJGIIaHFdNkfB4vx4QMlfjN87vXX+z3XaahbAyTJIEOoyUjhVuvBDQ5LXZ33DZm
-	 6XhNVgHQa8Os9RjMrAtOd1smqRMtL0Z/DtmWoLr9qQj0KX5aumqgxKJKCVVorfNVRmo4m
-	 FpBfiDuYHqJnrA9wCjZvp3pfJ5F6gjcKSxUzqkxtxvESpcR3bAa8lISRWVI1pp4uqlg==
+	 Content-Type:Content-Transfer-Encoding;
+	bh=opNvJbCgjd/6w4Jx88ANWoE4XaUuTBnIAj09fKkLR6Y=;
+	b=xfi3GJdK2N1jrUBA1fcssg0D93klCGJkRyyOgr+k0e+wpvmL3mpa5BzhMTPVuZF28z36
+	 p2JkXx/XhhCzBgCBEfgUzvvRYMPAR1/LNA2ppwPHvv0V9nOvBl3y/GxkkkK2RWs6c0KYr
+	 D2chbgQ7OCcTKtzqr9XsmHdtfWx3MBrXZN7EPfy7AdKyVZGFnqX6bmyGxbgfPZ65LlMNA
+	 sazKH6rENkmmUB5CMOD7wD0nfdSLcenBC5c+UcDlD+yD3hnEN63oHlQKaA30ErruUIcwy
+	 AYbcQm/hy4cfvbiOnqlvpdYvrGRuETptDIaCEuo5NidEXEsbtTXP+8N4yyLrs5vkQNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eHtnQKqY;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FP7tPsyd;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F19F60A2601
-	for <linux-perf-users@vger.kernel.org>; Mon, 30 Nov 2026 22:20:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F19F60A2601
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B163C606A69A
+	for <linux-perf-users@vger.kernel.org>; Mon, 30 Nov 2026 22:20:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B163C606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eHtnQKqY
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386a0f79047so12132324eec.1
-        for <linux-perf-users@vger.kernel.org>; Mon, 30 Nov 2026 14:20:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FP7tPsyd
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-383ec96a7deso12746630eec.1
+        for <linux-perf-users@vger.kernel.org>; Mon, 30 Nov 2026 14:20:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796077238; x=1796682038; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AQTId/LJdMJZDaFTdjoigSgfCYfOH5Rk507UYt18G84=;
-        b=eHtnQKqYl2jpL3kchmrJwmHNgV3votLEoqFCPtuJB+79Ao4jJ31SjEqDQ0w3O14xES
-         Quhpw6gVzixiYntYKsj91nsY2GrPV0r5nYE+2znhXRfVpNVuVSqiKC+RjAlBKajGjYl2
-         7r7huZSECPGldTi4tkdn5hS6lVx2MB8LMUIWoNTgmDQ9vAdS7VsclYvYvGVwuRGRgsVH
-         Z3pRMzsWRhePHNQdLX8WGJPekHs+0uaFaxtApwX3Dzw0t8wSpGkJPAYhQVVDv3pFWhwg
-         D5CAbkAjoUZR4ajn8QU+etlKR52L6PKqe5qcql1SHThNHrFIpVCJx4G+RqEV1pl5+wUO
-         pZkQ==
+        d=google.com; s=20260707; t=1796077241; x=1796682041; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=opNvJbCgjd/6w4Jx88ANWoE4XaUuTBnIAj09fKkLR6Y=;
+        b=FP7tPsydqlnppgd3x/emG40/8xw2ux70Un4K+iewwG8GtRXp6PqNhlJwcl4XQ3rSCk
+         p3NIEZr+Hg3EHcFnOAxYJcwrr5t2x6ndHUw/UTIiFV6P6uEr9PfLerLYZslfDyweEjb3
+         yTfaM2Ib4Reki7A8Vw+qy592rbGwlwujeyVCfh4MJkjMTucbhZbJ0ZT84gTyn4cZtf5/
+         Q57qKLorZOALm6W2ICwg4HL/vUJjwVtwlLOCO7UL9a5rtioo2QMPmA6cN4KDZjozVzq4
+         QiFhC4t1ArrCDu6y29Wnvj17HwcwI9mAcUQI6wMlBqLgfh89vksuOL7e/s4koxdLI/l7
+         DY3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796077238; x=1796682038;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AQTId/LJdMJZDaFTdjoigSgfCYfOH5Rk507UYt18G84=;
-        b=UipBUCTPqbCdzb1b+XsoLAUYMh7BbOkEUElFBznVZaf8AMqcBvxPiFRMYO10WY51zA
-         k4Pt0zwDgw6bnVe4DpgyTr9hN4cNhr8nhR05JlxS39j4z/PX+vGf0CQhKW8GP8kPJ6JW
-         IBqpqRG1Yv0HRk8S0ysEyBNIdRGM4NyC17alJWaqTkZ2t6kI3zy6x7cIa+fB2bw3ng/M
-         6vY+lQTRcGXZCtp2O/XfpsWc+ETy9JcpYstgfRBHRQt/oEdHBtNPgUsyje3xBYd+Q5rp
-         +F+9UZIfX7P6BAhByYL2S7gtqvgegGUJv4bqHyZ6eT3mA7lM39MtgiHvinvB02DeTFJR
-         xqOw==
-X-Forwarded-Encrypted: i=1; AL+hErHHxnvnCXX3KK57HUV8bCnUIRK9OMzq7X2TGubNhfhDAyvO7Eb7c04iXQvr8szRtigv+dCEX/4cp3Psw6e/0Vxl@vger.kernel.org
-X-Gm-Message-State: APuU4Z/IUxPo7MO83FHsxfwnLLH0fK23+1J0rmIRjHSKlmnDT0klMlat
-	zUOri5b10VHczrhAqjfM2z2yNUYIM7MrHwcsVLoWgcSu5YmG7R3Ui6UtOzdvmpSfuoahQNiKWyg
-	jaTYDx56pXw==
-X-Received: from dycpp14.prod.google.com ([2002:a05:7301:dd8e:b0:385:7971:db60])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:f68e:b0:36d:4560:dd38
- with SMTP id 5a478bee46e88-38571807cecmr31525082eec.37.1796077237968; Mon, 30
- Nov 2026 14:20:37 -0800 (PST)
-Date: Mon, 30 Nov 2026 14:20:06 -0800
+        d=1e100.net; s=20260707; t=1796077241; x=1796682041;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=opNvJbCgjd/6w4Jx88ANWoE4XaUuTBnIAj09fKkLR6Y=;
+        b=O1+2iIzJEqx0KgRnscmyowFWxcQj/wTenzDmbNfe/cJv6D6Gba1qw+miNViKlQIjQB
+         qaY+J0Ffp19S/D7UPqy0i/XvBC3uBflH/35ho3ACNIFtzm4vLYF35WuVOUb7GQyc6LOy
+         kJz5pjQpG8zgsIzABgePQ+zniHIy3su1K3JXg6qEfli61t5WDy411wiwEME190YoZYdO
+         meoJlByBUg4UH/a638i6R7T71EydgtVo6y9anghbgcS/DWSQ/jqXguQMPqkx5FKeJpLt
+         ncpySmgEinkbhafM38thivQ9zeLAc10BRw8wiXv4CoWuAPZk3oq6nZHuaY0LKnXfSESl
+         C+Hw==
+X-Forwarded-Encrypted: i=1; AL+hErEADY+e8Sl8uOGZlI29VJ8ncS4eET+eum55hhxN0wDIQ89ATz+RUxjOEBYycIKAqv8pKJw4jSc69hCSny0h/4Fq@vger.kernel.org
+X-Gm-Message-State: APuU4Z9nj+lSpv044znHJFMhRdo2or3eMbIOwsZEgl2LwPJfJTmgio4t
+	be+4GLYGYSaNE0TEuDx19Mt4h6+0/qZxxbfZHxwzHgnGZ4Aki43z2PcV07Lht7ayLzilLIkAQXN
+	8RcR/L2yMWg==
+X-Received: from dlea17-n1.prod.google.com ([2002:a05:701b:4211:10b0:1a7:6a69:e56b])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:c84:b0:15d:fb47:4268
+ with SMTP id a92af1059eb24-1b5568c9b56mr32514927c88.21.1796077240302; Mon, 30
+ Nov 2026 14:20:40 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:20:07 -0800
 In-Reply-To: <20261130222008.4189072-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -81,9 +82,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261130222008.4189072-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130222008.4189072-10-irogers@google.com>
-Subject: [PATCH v3 09/11] perf jevents: Scope metricgroup descriptions to
- struct pmu_metrics_table
+Message-ID: <20261130222008.4189072-11-irogers@google.com>
+Subject: [PATCH v3 10/11] perf tests pmu-events: Test metricgroup descriptions
+ and concurrent lookups
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -92,439 +93,613 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Currently jevents.py merges all *metricgroups.json files across every
-processed architecture and CPU model into a single global
-metricgroups[][2] array searched by describe_metricgroup(). That has
-two bugs when multiple models or architectures are compiled in (as with
-JEVENTS_ARCH=all):
+Add metricgroups.json to arch/test/test_soc/cpu/ with prefix-overlapping
+keys ("group1" and "group1A"), regenerate empty-pmu-events.c, and add a
+"metricgroups" subtest to "PMU JSON event tests".
 
-1. Cross-architecture leakage: a metricgroup on one architecture with
-   no description of its own inherits an unrelated architecture's
-   description. For example, on PowerPC, nest_metrics.json defines
-   Memory_BW without a description, so building with JEVENTS_ARCH=all
-   caused 'perf list' on PowerPC to display x86's "Grouping from
-   Top-down Microarchitecture Analysis Metrics spreadsheet" description.
-2. Cross-model clobbering within an architecture: AMD Zen and Intel
-   models define different descriptions for the same metricgroup name
-   (for example, lpm_cpu_power is "Processor socket power consumption
-   estimates" on AMD Zen vs "Running Average Power Limit (RAPL) power
-   consumption estimates" on Intel), so whichever file was processed
-   last overwrote the other.
+The new subtest verifies exact and prefix-overlapping per-table
+metricgroup binary searches via
+pmu_metrics_table__describe_metricgroup(), verifies cross-architecture
+and cross-model description isolation (ensuring test_soc_cpu and PowerPC
+power10 do not inherit x86's Memory_BW description and Intel skylake vs
+AMD amdzen4 retain distinct lpm_cpu_power descriptions), validates
+metricgroup descriptions across all core and system metrics, and
+launches 8 concurrent worker threads scanning core/sys events and
+metrics to stress-test lock-free block decompression and shared
+dictionary initialization.
 
-Track metricgroup descriptions per metric table in jevents.py, emit
-deduplicated static struct pmu_metricgroup_entry arrays, and attach
-.metricgroups and .num_metricgroups to each struct pmu_metrics_table
-(covering core, common, test, and sys metric tables). Expose
-pmu_metrics_table__describe_metricgroup(table, group) in pmu-events.h
-and implement describe_metricgroup(group) by querying the host's
-pmu_metrics_table__find() followed by pmu_metrics_table__default().
-
-Regenerate empty-pmu-events.c accordingly.
-
-Fixes: 66c6e0c10027 ("perf jevents: Add support for metricgroup descriptions")
-Reported-by: Athira Rajeev <atrajeev@linux.ibm.com>
-Closes: https://lore.kernel.org/linux-perf-users/A5B66C3D-C42E-4C9F-9C57-B71941F55A40@linux.ibm.com/
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/pmu-events/empty-pmu-events.c |  45 +++++--
- tools/perf/pmu-events/jevents.py         | 153 ++++++++++++++++-------
- tools/perf/pmu-events/pmu-events.h       |   2 +
- 3 files changed, 147 insertions(+), 53 deletions(-)
+ .../arch/test/test_soc/cpu/metricgroups.json  |   4 +
+ tools/perf/pmu-events/empty-pmu-events.c      |  91 +++---
+ tools/perf/tests/pmu-events.c                 | 284 +++++++++++++++++-
+ 3 files changed, 339 insertions(+), 40 deletions(-)
+ create mode 100644 tools/perf/pmu-events/arch/test/test_soc/cpu/metricgrou=
+ps.json
 
-diff --git a/tools/perf/pmu-events/empty-pmu-events.c b/tools/perf/pmu-events/empty-pmu-events.c
-index 46a32a4cb9d6..397e9ccb495a 100644
+diff --git a/tools/perf/pmu-events/arch/test/test_soc/cpu/metricgroups.json=
+ b/tools/perf/pmu-events/arch/test/test_soc/cpu/metricgroups.json
+new file mode 100644
+index 000000000000..2bf7e4fbff3c
+--- /dev/null
++++ b/tools/perf/pmu-events/arch/test/test_soc/cpu/metricgroups.json
+@@ -0,0 +1,4 @@
++{
++    "group1": "Test metricgroup 1",
++    "group1A": "Test metricgroup 1A"
++}
+diff --git a/tools/perf/pmu-events/empty-pmu-events.c b/tools/perf/pmu-even=
+ts/empty-pmu-events.c
+index 397e9ccb495a..5a4f4dede1f9 100644
 --- a/tools/perf/pmu-events/empty-pmu-events.c
 +++ b/tools/perf/pmu-events/empty-pmu-events.c
-@@ -5387,6 +5387,11 @@ static const struct pmu_table_entry pmu_events__test_soc_sys[] = {
+@@ -2605,42 +2605,50 @@ static const char big_c_string[] =3D
+ /* offset=3D128790 */
+ "M3\000\0001 / M3\000\000\000\000\000\000\000\000000"
+ /* offset=3D128811 */
++"Test metricgroup 1\000"
++/* offset=3D128830 */
++"Test metricgroup 1A\000"
++/* offset=3D128850 */
+ "backend_cycles_idle\000Default\000(stalled\\-cycles\\-backend / cpu\\-cyc=
+les if has_event(stalled\\-cycles\\-backend) else 0)\000backend_cycles_idle=
+ > 0.2\000Backend stalls per cycle\000\000\000\000\000\000001"
+-/* offset=3D128985 */
++/* offset=3D129024 */
+ "branch_frequency\000Default\000branches / (software@cpu\\-clock\\,name\\=
+=3Dcpu\\-clock@ if #target_cpu else software@task\\-clock\\,name\\=3Dtask\\=
+-clock@)\000\000Branches per CPU second\000\0001000M/sec\000\000\000\000011=
+"
+-/* offset=3D129165 */
++/* offset=3D129204 */
+ "branch_miss_rate\000Default\000branch\\-misses / branches\000branch_miss_=
+rate > 0.05\000Branch miss rate\000\000100%\000\000\000\000001"
+-/* offset=3D129269 */
++/* offset=3D129308 */
+ "cache_miss_cycles\000group1\000dcache_miss_cpi + icache_miss_cycles\000\0=
+00\000\000\000\000\000\000000"
+-/* offset=3D129341 */
++/* offset=3D129380 */
+ "cs_per_second\000Default\000software@context\\-switches\\,name\\=3Dcontex=
+t\\-switches@ * 1e9 / (software@cpu\\-clock\\,name\\=3Dcpu\\-clock@ if #tar=
+get_cpu else software@task\\-clock\\,name\\=3Dtask\\-clock@)\000\000Context=
+ switches per CPU second\000\0001cs/sec\000\000\000\000011"
+-/* offset=3D129574 */
++/* offset=3D129613 */
+ "cycles_frequency\000Default\000cpu\\-cycles / (software@cpu\\-clock\\,nam=
+e\\=3Dcpu\\-clock@ if #target_cpu else software@task\\-clock\\,name\\=3Dtas=
+k\\-clock@)\000\000Cycles per CPU second\000\0001GHz\000\000\000\000011"
+-/* offset=3D129750 */
++/* offset=3D129789 */
+ "dcache_miss_cpi\000\000l1d\\-loads\\-misses / inst_retired.any\000\000\00=
+0\000\000\000\000\000000"
+-/* offset=3D129815 */
++/* offset=3D129854 */
+ "dtlb_miss_rate\000Default3\000dTLB\\-load\\-misses / dTLB\\-loads\000dtlb=
+_miss_rate > 0.05\000dTLB miss rate\000\000100%\000\000\000\000001"
+-/* offset=3D129921 */
++/* offset=3D129960 */
+ "frontend_cycles_idle\000Default\000(stalled\\-cycles\\-frontend / cpu\\-c=
+ycles if has_event(stalled\\-cycles\\-frontend) else 0)\000frontend_cycles_=
+idle > 0.1\000Frontend stalls per cycle\000\000\000\000\000\000001"
+-/* offset=3D130100 */
++/* offset=3D130139 */
++"group1\000"
++/* offset=3D130146 */
++"group1A\000"
++/* offset=3D130154 */
+ "icache_miss_cycles\000\000l1i\\-loads\\-misses / inst_retired.any\000\000=
+\000\000\000\000\000\000000"
+-/* offset=3D130168 */
++/* offset=3D130222 */
+ "insn_per_cycle\000Default\000instructions / cpu\\-cycles\000insn_per_cycl=
+e < 1\000Instructions Per Cycle\000\0001instructions\000\000\000\000001"
+-/* offset=3D130281 */
++/* offset=3D130335 */
+ "itlb_miss_rate\000Default3\000iTLB\\-load\\-misses / iTLB\\-loads\000itlb=
+_miss_rate > 0.05\000iTLB miss rate\000\000100%\000\000\000\000001"
+-/* offset=3D130387 */
++/* offset=3D130441 */
+ "l1_prefetch_miss_rate\000Default4\000L1\\-dcache\\-prefetch\\-misses / L1=
+\\-dcache\\-prefetches\000l1_prefetch_miss_rate > 0.05\000L1 prefetch miss =
+rate\000\000100%\000\000\000\000001"
+-/* offset=3D130535 */
++/* offset=3D130589 */
+ "l1d_miss_rate\000Default2\000L1\\-dcache\\-load\\-misses / L1\\-dcache\\-=
+loads\000l1d_miss_rate > 0.05\000L1D  miss rate\000\000100%\000\000\000\000=
+001"
+-/* offset=3D130651 */
++/* offset=3D130705 */
+ "l1i_miss_rate\000Default3\000L1\\-icache\\-load\\-misses / L1\\-icache\\-=
+loads\000l1i_miss_rate > 0.05\000L1I miss rate\000\000100%\000\000\000\0000=
+01"
+-/* offset=3D130766 */
++/* offset=3D130820 */
+ "llc_miss_rate\000Default2\000LLC\\-load\\-misses / LLC\\-loads\000llc_mis=
+s_rate > 0.05\000LLC miss rate\000\000100%\000\000\000\000001"
+-/* offset=3D130867 */
++/* offset=3D130921 */
+ "migrations_per_second\000Default\000software@cpu\\-migrations\\,name\\=3D=
+cpu\\-migrations@ * 1e9 / (software@cpu\\-clock\\,name\\=3Dcpu\\-clock@ if =
+#target_cpu else software@task\\-clock\\,name\\=3Dtask\\-clock@)\000\000Pro=
+cess migrations to a new CPU per CPU second\000\0001migrations/sec\000\000\=
+000\000011"
+-/* offset=3D131127 */
++/* offset=3D131181 */
+ "page_faults_per_second\000Default\000software@page\\-faults\\,name\\=3Dpa=
+ge\\-faults@ * 1e9 / (software@cpu\\-clock\\,name\\=3Dcpu\\-clock@ if #targ=
+et_cpu else software@task\\-clock\\,name\\=3Dtask\\-clock@)\000\000Page fau=
+lts per CPU second\000\0001faults/sec\000\000\000\000011"
+-/* offset=3D131358 */
++/* offset=3D131412 */
+ "stalled_cycles_per_instruction\000Default\000(max(stalled\\-cycles\\-fron=
+tend, stalled\\-cycles\\-backend) / instructions if has_event(stalled\\-cyc=
+les\\-frontend) & has_event(stalled\\-cycles\\-backend) else (stalled\\-cyc=
+les\\-frontend / instructions if has_event(stalled\\-cycles\\-frontend) els=
+e (stalled\\-cycles\\-backend / instructions if has_event(stalled\\-cycles\=
+\-backend) else 0)))\000\000Max front or backend stalls per instruction\000=
+\000\000\000\000\000001"
+ ;
+=20
+@@ -5197,37 +5205,37 @@ static const struct compact_pmu_event pmu_metrics__=
+common_default_core[] =3D {
+ 	/* CPUs_utilized\000Default\000(software@cpu\\-clock\\,name\\=3Dcpu\\-clo=
+ck@ if #targ... */
+ 	{ 127820 },
+ 	/* backend_cycles_idle\000Default\000(stalled\\-cycles\\-backend / cpu\\-=
+cycles if ... */
+-	{ 128811 },
++	{ 128850 },
+ 	/* branch_frequency\000Default\000branches / (software@cpu\\-clock\\,name=
+\\=3Dcpu\\-c... */
+-	{ 128985 },
++	{ 129024 },
+ 	/* branch_miss_rate\000Default\000branch\\-misses / branches\000branch_mi=
+ss_rate > ... */
+-	{ 129165 },
++	{ 129204 },
+ 	/* cs_per_second\000Default\000software@context\\-switches\\,name\\=3Dcon=
+text\\-switc... */
+-	{ 129341 },
++	{ 129380 },
+ 	/* cycles_frequency\000Default\000cpu\\-cycles / (software@cpu\\-clock\\,=
+name\\=3Dcpu... */
+-	{ 129574 },
++	{ 129613 },
+ 	/* dtlb_miss_rate\000Default3\000dTLB\\-load\\-misses / dTLB\\-loads\000d=
+tlb_miss_r... */
+-	{ 129815 },
++	{ 129854 },
+ 	/* frontend_cycles_idle\000Default\000(stalled\\-cycles\\-frontend / cpu\=
+\-cycles i... */
+-	{ 129921 },
++	{ 129960 },
+ 	/* insn_per_cycle\000Default\000instructions / cpu\\-cycles\000insn_per_c=
+ycle < 1\0... */
+-	{ 130168 },
++	{ 130222 },
+ 	/* itlb_miss_rate\000Default3\000iTLB\\-load\\-misses / iTLB\\-loads\000i=
+tlb_miss_r... */
+-	{ 130281 },
++	{ 130335 },
+ 	/* l1_prefetch_miss_rate\000Default4\000L1\\-dcache\\-prefetch\\-misses /=
+ L1\\-dcac... */
+-	{ 130387 },
++	{ 130441 },
+ 	/* l1d_miss_rate\000Default2\000L1\\-dcache\\-load\\-misses / L1\\-dcache=
+\\-loads\0... */
+-	{ 130535 },
++	{ 130589 },
+ 	/* l1i_miss_rate\000Default3\000L1\\-icache\\-load\\-misses / L1\\-icache=
+\\-loads\0... */
+-	{ 130651 },
++	{ 130705 },
+ 	/* llc_miss_rate\000Default2\000LLC\\-load\\-misses / LLC\\-loads\000llc_=
+miss_rate ... */
+-	{ 130766 },
++	{ 130820 },
+ 	/* migrations_per_second\000Default\000software@cpu\\-migrations\\,name\\=
+=3Dcpu\\-mig... */
+-	{ 130867 },
++	{ 130921 },
+ 	/* page_faults_per_second\000Default\000software@page\\-faults\\,name\\=
+=3Dpage\\-faul... */
+-	{ 131127 },
++	{ 131181 },
+ 	/* stalled_cycles_per_instruction\000Default\000(max(stalled\\-cycles\\-f=
+rontend, s... */
+-	{ 131358 },
++	{ 131412 },
+=20
  };
- 
- 
-+struct pmu_metricgroup_entry {
-+	uint32_t name_offset;
-+	uint32_t desc_offset;
+=20
+@@ -5338,11 +5346,11 @@ static const struct compact_pmu_event pmu_metrics__=
+test_soc_cpu_default_core[] =3D
+ 	/* M3\000\0001 / M3\000\000\000\000\000\000\000\000000 */
+ 	{ 128790 },
+ 	/* cache_miss_cycles\000group1\000dcache_miss_cpi + icache_miss_cycles\00=
+0\000\000\... */
+-	{ 129269 },
++	{ 129308 },
+ 	/* dcache_miss_cpi\000\000l1d\\-loads\\-misses / inst_retired.any\000\000=
+\000\000\0... */
+-	{ 129750 },
++	{ 129789 },
+ 	/* icache_miss_cycles\000\000l1i\\-loads\\-misses / inst_retired.any\000\=
+000\000\00... */
+-	{ 130100 },
++	{ 130154 },
+=20
+ };
+=20
+@@ -5392,6 +5400,11 @@ struct pmu_metricgroup_entry {
+ 	uint32_t desc_offset;
+ };
+=20
++static const struct pmu_metricgroup_entry pmu_metricgroups__test_soc_cpu[]=
+ =3D {
++	{ 130139, 128811 }, /* group1\000 =3D> Test metricgroup 1\000 */
++	{ 130146, 128830 }, /* group1A\000 =3D> Test metricgroup 1A\000 */
 +};
 +
- /* Struct used to make the PMU event table implementation opaque to callers. */
+ /* Struct used to make the PMU event table implementation opaque to caller=
+s. */
  struct pmu_events_table {
  	const struct pmu_table_entry *pmus;
-@@ -5398,6 +5403,8 @@ struct pmu_metrics_table {
- 	const char *name;
- 	const struct pmu_table_entry *pmus;
- 	uint32_t num_pmus;
-+	const struct pmu_metricgroup_entry *metricgroups;
-+	uint32_t num_metricgroups;
- };
- 
- /*
-@@ -5431,6 +5438,8 @@ static const struct pmu_events_map pmu_events_map[] = {
- 		.name = "common",
- 		.pmus = pmu_metrics__common,
- 		.num_pmus = ARRAY_SIZE(pmu_metrics__common),
-+		.metricgroups = NULL,
-+		.num_metricgroups = 0,
- 	},
- },
- {
-@@ -5444,6 +5453,8 @@ static const struct pmu_events_map pmu_events_map[] = {
- 		.name = "test_soc_cpu",
- 		.pmus = pmu_metrics__test_soc_cpu,
- 		.num_pmus = ARRAY_SIZE(pmu_metrics__test_soc_cpu),
-+		.metricgroups = NULL,
-+		.num_metricgroups = 0,
+@@ -5453,8 +5466,8 @@ static const struct pmu_events_map pmu_events_map[] =
+=3D {
+ 		.name =3D "test_soc_cpu",
+ 		.pmus =3D pmu_metrics__test_soc_cpu,
+ 		.num_pmus =3D ARRAY_SIZE(pmu_metrics__test_soc_cpu),
+-		.metricgroups =3D NULL,
+-		.num_metricgroups =3D 0,
++		.metricgroups =3D pmu_metricgroups__test_soc_cpu,
++		.num_metricgroups =3D ARRAY_SIZE(pmu_metricgroups__test_soc_cpu),
  	}
  },
  {
-@@ -6033,17 +6044,18 @@ int pmu_metrics_table__iterate_tables(pmu_metrics_table_iter_t fn, void *data)
- 	return 0;
+diff --git a/tools/perf/tests/pmu-events.c b/tools/perf/tests/pmu-events.c
+index e6e4f4cf1fa2..c986ac0f5982 100644
+--- a/tools/perf/tests/pmu-events.c
++++ b/tools/perf/tests/pmu-events.c
+@@ -5,7 +5,12 @@
+ #include "pmus.h"
+ #include "tests.h"
+ #include <errno.h>
++#include <pthread.h>
++#include <stdbool.h>
++#include <stddef.h>
+ #include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
+ #include <linux/kernel.h>
+ #include <linux/zalloc.h>
+ #include "debug.h"
+@@ -1094,6 +1099,277 @@ static int test__parsing_threshold(struct test_suit=
+e *test __maybe_unused,
+ 	return pmu_for_each_sys_metric(test__parsing_threshold_callback, NULL);
  }
- 
--static const uint32_t metricgroups[][2] = {
--
--};
--
--const char *describe_metricgroup(const char *group)
-+const char *pmu_metrics_table__describe_metricgroup(const struct pmu_metrics_table *table,
-+						    const char *group)
- {
--	int low = 0, high = (int)ARRAY_SIZE(metricgroups) - 1;
-+	size_t low = 0, high;
- 
--	while (low <= high) {
--		int mid = (low + high) / 2;
--		const char *mgroup = pmu_events__get_string(metricgroups[mid][0]);
-+	if (!table || !table->metricgroups || !group)
-+		return NULL;
-+
-+	high = table->num_metricgroups;
-+	while (low < high) {
-+		size_t mid = low + (high - low) / 2;
-+		const char *mgroup = pmu_events__get_string(table->metricgroups[mid].name_offset);
- 		int cmp;
- 
- 		if (!mgroup)
-@@ -6052,11 +6064,22 @@ const char *describe_metricgroup(const char *group)
- 		cmp = strcmp(mgroup, group);
- 
- 		if (cmp == 0)
--			return pmu_events__get_string(metricgroups[mid][1]);
-+			return pmu_events__get_string(table->metricgroups[mid].desc_offset);
- 		else if (cmp < 0)
- 			low = mid + 1;
- 		else
--			high = mid - 1;
-+			high = mid;
- 	}
- 	return NULL;
- }
-+
-+const char *describe_metricgroup(const char *group)
+=20
++static int check_event_strings_cb(const struct pmu_event *pe,
++				  const struct pmu_events_table *table __maybe_unused,
++				  void *data __maybe_unused)
 +{
-+	const char *desc = pmu_metrics_table__describe_metricgroup(pmu_metrics_table__find(),
-+								   group);
-+
-+	if (desc)
-+		return desc;
-+
-+	return pmu_metrics_table__describe_metricgroup(pmu_metrics_table__default(), group);
++	if (!pe->pmu || !pe->name || (!pe->event && !pe->desc))
++		return TEST_FAIL;
++	return 0;
 +}
-diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jevents.py
-index 0027d5718dae..50bfce7d07d4 100755
---- a/tools/perf/pmu-events/jevents.py
-+++ b/tools/perf/pmu-events/jevents.py
-@@ -38,8 +38,12 @@ _pending_metrics: list["JsonEvent"] = []
- _pending_metrics_tblname: Optional[str] = None
- # Global BigCString shared by all structures.
- _bcs: "BigCString"
--# Map from the name of a metric group to a description of the group.
--_metricgroups: Dict[bytes, bytes] = {}
-+# Map from metric table name (e.g. 'pmu_metrics__skylake') to its
-+# metric group name -> description map.
-+_metricgroups: Dict[str, Dict[bytes, bytes]] = collections.defaultdict(dict)
-+# Map from metric table name to the emitted C symbol name of its
-+# deduplicated metricgroup array.
-+_metricgroup_tables: Dict[str, str] = {}
- # Order specific JsonEvent attributes will be visited.
- _json_event_attributes = [
-     # cmp_sevent related attributes.
-@@ -1291,6 +1295,7 @@ def preprocess_one_file(parents: Sequence[str], item: os.DirEntry) -> None:
- 
-   assert _bcs is not None
-   if item.name.endswith('metricgroups.json'):
-+    metric_tblname = file_name_to_table_name('pmu_metrics_', parents[:-1], parents[-1])
-     with open(item.path, encoding='utf-8') as f:
-       metricgroup_descriptions = json.load(f)
-     for mgroup in metricgroup_descriptions:
-@@ -1299,7 +1304,7 @@ def preprocess_one_file(parents: Sequence[str], item: os.DirEntry) -> None:
-       mgroup_bytes = (mgroup + '\0').encode('utf-8')
-       _bcs.add(mgroup_bytes, is_metric=True)
-       _bcs.add(description, is_metric=True)
--      _metricgroups[mgroup_bytes] = description
-+      _metricgroups[metric_tblname][mgroup_bytes] = description
-     return
- 
-   topic = get_topic(item.name)
-@@ -1347,6 +1352,47 @@ def process_one_file(parents: Sequence[str], item: os.DirEntry) -> None:
-   add_events_table_entries(item, get_topic(item.name))
- 
- 
-+def _metricgroup_table_fields(metric_tblname: str) -> Tuple[str, str]:
-+  """Return (symbol, size_expr) for a metric table's metricgroup descriptions."""
-+  sym = _metricgroup_tables.get(metric_tblname)
-+  if sym:
-+    return sym, f'ARRAY_SIZE({sym})'
-+  return 'NULL', '0'
 +
++static int check_find_btb_cb(const struct pmu_event *pe,
++			     const struct pmu_events_table *table __maybe_unused,
++			     void *data)
++{
++	int *matched =3D data;
 +
-+def print_metricgroup_tables() -> None:
-+  """Emit deduplicated per-table metricgroup description arrays."""
-+  assert _args is not None
-+  _args.output_file.write("""
-+struct pmu_metricgroup_entry {
-+\tuint32_t name_offset;
-+\tuint32_t desc_offset;
++	if (!pe->event || strcmp(pe->event, "event=3D0x8a"))
++		return TEST_FAIL;
++	(*matched)++;
++	return 0;
++}
++
++static int check_find_ipc_cb(const struct pmu_metric *pm,
++			     const struct pmu_metrics_table *table __maybe_unused,
++			     void *data)
++{
++	int *matched =3D data;
++
++	if (!pm->metric_group || strcmp(pm->metric_group, "group1"))
++		return TEST_FAIL;
++	(*matched)++;
++	return 0;
++}
++
++static int check_metricgroup_strings_cb(const struct pmu_metric *pm,
++					const struct pmu_metrics_table *table,
++					void *data __maybe_unused)
++{
++	const char *tname =3D pmu_metrics_table__name(table);
++	char *dup, *group, *saveptr =3D NULL;
++
++	if (!pm->pmu || !pm->metric_expr)
++		return TEST_FAIL;
++	if (!pm->metric_group)
++		return 0;
++
++	dup =3D strdup(pm->metric_group);
++	if (!dup)
++		return -ENOMEM;
++
++	for (group =3D strtok_r(dup, ";", &saveptr); group;
++	     group =3D strtok_r(NULL, ";", &saveptr)) {
++		const char *desc =3D pmu_metrics_table__describe_metricgroup(table, grou=
+p);
++
++		if (desc && desc[0] =3D=3D '\0') {
++			free(dup);
++			return TEST_FAIL;
++		}
++		if (tname && !strcmp(tname, "test_soc_cpu") &&
++		    !strcmp(group, "group1") &&
++		    (!desc || strcmp(desc, "Test metricgroup 1"))) {
++			free(dup);
++			return TEST_FAIL;
++		}
++	}
++	free(dup);
++	return 0;
++}
++
++struct find_table_by_name_ctx {
++	const char *name;
++	const struct pmu_metrics_table *table;
 +};
-+""")
-+  seen_tables: Dict[Tuple[Tuple[bytes, bytes], ...], str] = {}
-+  for metric_tblname in sorted(_metricgroups):
-+    mgroups = _metricgroups[metric_tblname]
-+    if not mgroups:
-+      continue
-+    entries = tuple(sorted(mgroups.items()))
-+    if entries in seen_tables:
-+      _metricgroup_tables[metric_tblname] = seen_tables[entries]
-+      continue
-+    sym_name = metric_tblname.replace('pmu_metrics__', 'pmu_metricgroups__', 1)
-+    seen_tables[entries] = sym_name
-+    _metricgroup_tables[metric_tblname] = sym_name
-+    _args.output_file.write(f"""
-+static const struct pmu_metricgroup_entry {sym_name}[] = {{
-+""")
-+    for mgroup, description in entries:
-+      mgroup_comment = bytes_to_c_literal(mgroup).replace('*/', r'\*\/')
-+      desc_comment = bytes_to_c_literal(description).replace('*/', r'\*\/')
-+      _args.output_file.write(
-+          f'\t{{ {_bcs.offsets[mgroup]}, {_bcs.offsets[description]} }}, /* {mgroup_comment} => {desc_comment} */\n'
-+      )
-+    _args.output_file.write('};\n')
 +
-+
- def print_mapping_table(archs: Sequence[str]) -> None:
-   """Read the mapfile and generate the struct from cpuid string to event table."""
-   assert _args is not None
-@@ -1362,6 +1408,8 @@ struct pmu_metrics_table {
- \tconst char *name;
- \tconst struct pmu_table_entry *pmus;
- \tuint32_t num_pmus;
-+\tconst struct pmu_metricgroup_entry *metricgroups;
-+\tuint32_t num_metricgroups;
- };
- 
- /*
-@@ -1387,34 +1435,40 @@ static const struct pmu_events_map pmu_events_map[] = {
- """)
-   for arch in archs:
-     if arch == 'test':
--      _args.output_file.write("""{
-+      mg_tblname, mg_size = _metricgroup_table_fields('pmu_metrics__test_soc_cpu')
-+      _args.output_file.write(f"""{{
- \t.arch = "testarch",
- \t.cpuid = "testcpu",
--\t.event_table = {
-+\t.event_table = {{
- \t\t.pmus = pmu_events__test_soc_cpu,
- \t\t.num_pmus = ARRAY_SIZE(pmu_events__test_soc_cpu),
--\t},
--\t.metric_table = {
-+\t}},
-+\t.metric_table = {{
- \t\t.name = "test_soc_cpu",
- \t\t.pmus = pmu_metrics__test_soc_cpu,
- \t\t.num_pmus = ARRAY_SIZE(pmu_metrics__test_soc_cpu),
--\t}
--},
-+\t\t.metricgroups = {mg_tblname},
-+\t\t.num_metricgroups = {mg_size},
-+\t}}
-+}},
- """)
-     elif arch == 'common':
--      _args.output_file.write("""{
-+      mg_tblname, mg_size = _metricgroup_table_fields('pmu_metrics__common')
-+      _args.output_file.write(f"""{{
- \t.arch = "common",
- \t.cpuid = "common",
--\t.event_table = {
-+\t.event_table = {{
- \t\t.pmus = pmu_events__common,
- \t\t.num_pmus = ARRAY_SIZE(pmu_events__common),
--\t},
--\t.metric_table = {
-+\t}},
-+\t.metric_table = {{
- \t\t.name = "common",
- \t\t.pmus = pmu_metrics__common,
- \t\t.num_pmus = ARRAY_SIZE(pmu_metrics__common),
--\t},
--},
-+\t\t.metricgroups = {mg_tblname},
-+\t\t.num_metricgroups = {mg_size},
-+\t}},
-+}},
- """)
-     else:
-       with open(f'{_args.starting_dir}/{arch}/mapfile.csv', encoding='utf-8') as csvfile:
-@@ -1429,15 +1483,17 @@ static const struct pmu_events_map pmu_events_map[] = {
-             else:
-               event_tblname = 'NULL'
-               event_size = '0'
--            metric_tblname = file_name_to_table_name('pmu_metrics_', [], row[2].replace('/', '_'))
--            if metric_tblname in _metric_tables:
--              metric_name = f'"{metric_tblname.replace("pmu_metrics__", "")}"'
--              metric_size = f'ARRAY_SIZE({metric_tblname})'
-+            metric_tblname_raw = file_name_to_table_name('pmu_metrics_', [], row[2].replace('/', '_'))
-+            mg_tblname, mg_size = _metricgroup_table_fields(metric_tblname_raw)
-+            if metric_tblname_raw in _metric_tables:
-+              metric_name = f'"{metric_tblname_raw.replace("pmu_metrics__", "")}"'
-+              metric_tblname = metric_tblname_raw
-+              metric_size = f'ARRAY_SIZE({metric_tblname_raw})'
-             else:
-               metric_name = 'NULL'
-               metric_tblname = 'NULL'
-               metric_size = '0'
--            if event_size == '0' and metric_size == '0':
-+            if event_size == '0' and metric_size == '0' and mg_size == '0':
-               continue
-             cpuid = row[0].replace('\\', '\\\\')
-             _args.output_file.write(f"""{{
-@@ -1450,7 +1506,9 @@ static const struct pmu_events_map pmu_events_map[] = {
- \t.metric_table = {{
- \t\t.name = {metric_name},
- \t\t.pmus = {metric_tblname},
--\t\t.num_pmus = {metric_size}
-+\t\t.num_pmus = {metric_size},
-+\t\t.metricgroups = {mg_tblname},
-+\t\t.num_metricgroups = {mg_size},
- \t}}
- }},
- """)
-@@ -1531,11 +1589,14 @@ static const struct pmu_sys_events pmu_sys_event_tables[] = {
- \t\t}},""")
-     metric_tblname = _sys_event_table_to_metric_table_mapping[tblname]
-     if metric_tblname in _sys_metric_tables:
-+      mg_tblname, mg_size = _metricgroup_table_fields(metric_tblname)
-       _args.output_file.write(f"""
- \t\t.metric_table = {{
- \t\t\t.name = "{metric_tblname.replace('pmu_metrics__', '')}",
- \t\t\t.pmus = {metric_tblname},
--\t\t\t.num_pmus = ARRAY_SIZE({metric_tblname})
-+\t\t\t.num_pmus = ARRAY_SIZE({metric_tblname}),
-+\t\t\t.metricgroups = {mg_tblname},
-+\t\t\t.num_metricgroups = {mg_size},
- \t\t}},""")
-       printed_metric_tables.append(metric_tblname)
-     _args.output_file.write(f"""
-@@ -1545,11 +1606,14 @@ static const struct pmu_sys_events pmu_sys_event_tables[] = {
-   for tblname in _sys_metric_tables:
-     if tblname in printed_metric_tables:
-       continue
-+    mg_tblname, mg_size = _metricgroup_table_fields(tblname)
-     _args.output_file.write(f"""\t{{
- \t\t.metric_table = {{
- \t\t\t.name = "{tblname.replace('pmu_metrics__', '')}",
- \t\t\t.pmus = {tblname},
--\t\t\t.num_pmus = ARRAY_SIZE({tblname})
-+\t\t\t.num_pmus = ARRAY_SIZE({tblname}),
-+\t\t\t.metricgroups = {mg_tblname},
-+\t\t\t.num_metricgroups = {mg_size},
- \t\t}},
- \t\t.name = \"{tblname}\",
- \t}},
-@@ -2059,25 +2123,18 @@ int pmu_for_each_sys_metric(pmu_metric_iter_fn fn, void *data)
- def print_metricgroups() -> None:
-   assert _args is not None
-   _args.output_file.write("""
--static const uint32_t metricgroups[][2] = {
--""")
--  for mgroup in sorted(_metricgroups):
--    description = _metricgroups[mgroup]
--    mgroup_comment = bytes_to_c_literal(mgroup).replace('*/', r'\*\/')
--    desc_comment = bytes_to_c_literal(description).replace('*/', r'\*\/')
--    _args.output_file.write(
--        f'\t{{ {_bcs.offsets[mgroup]}, {_bcs.offsets[description]} }}, /* {mgroup_comment} => {desc_comment} */\n'
--    )
--  _args.output_file.write("""
--};
--
--const char *describe_metricgroup(const char *group)
-+const char *pmu_metrics_table__describe_metricgroup(const struct pmu_metrics_table *table,
-+\t\t\t\t\t\t    const char *group)
- {
--\tint low = 0, high = (int)ARRAY_SIZE(metricgroups) - 1;
-+\tsize_t low = 0, high;
- 
--\twhile (low <= high) {
--\t\tint mid = (low + high) / 2;
--\t\tconst char *mgroup = pmu_events__get_string(metricgroups[mid][0]);
-+\tif (!table || !table->metricgroups || !group)
-+\t\treturn NULL;
-+
-+\thigh = table->num_metricgroups;
-+\twhile (low < high) {
-+\t\tsize_t mid = low + (high - low) / 2;
-+\t\tconst char *mgroup = pmu_events__get_string(table->metricgroups[mid].name_offset);
- \t\tint cmp;
- 
- \t\tif (!mgroup)
-@@ -2086,14 +2143,25 @@ const char *describe_metricgroup(const char *group)
- \t\tcmp = strcmp(mgroup, group);
- 
- \t\tif (cmp == 0)
--\t\t\treturn pmu_events__get_string(metricgroups[mid][1]);
-+\t\t\treturn pmu_events__get_string(table->metricgroups[mid].desc_offset);
- \t\telse if (cmp < 0)
- \t\t\tlow = mid + 1;
- \t\telse
--\t\t\thigh = mid - 1;
-+\t\t\thigh = mid;
- \t}
- \treturn NULL;
- }
-+
-+const char *describe_metricgroup(const char *group)
++static int find_metrics_table_by_name_cb(const struct pmu_metrics_table *t=
+able,
++					 void *data)
 +{
-+\tconst char *desc = pmu_metrics_table__describe_metricgroup(pmu_metrics_table__find(),
-+\t\t\t\t\t\t\t\t   group);
++	struct find_table_by_name_ctx *ctx =3D data;
++	const char *tname =3D pmu_metrics_table__name(table);
 +
-+\tif (desc)
-+\t\treturn desc;
-+
-+\treturn pmu_metrics_table__describe_metricgroup(pmu_metrics_table__default(), group);
++	if (tname && !strcmp(tname, ctx->name)) {
++		ctx->table =3D table;
++		return 1;
++	}
++	return 0;
 +}
- """)
- 
- # Upper bound on the number of workers reading JSON files in parallel.
-@@ -2289,6 +2357,7 @@ struct pmu_table_entry {
-     print_pending_events()
-     print_pending_metrics()
- 
-+  print_metricgroup_tables()
-   print_mapping_table(archs)
-   print_system_mapping_table()
-   _args.output_file.write('/* clang-format on */\n')
-diff --git a/tools/perf/pmu-events/pmu-events.h b/tools/perf/pmu-events/pmu-events.h
-index cb55c9fbca43..3d1b2090f67f 100644
---- a/tools/perf/pmu-events/pmu-events.h
-+++ b/tools/perf/pmu-events/pmu-events.h
-@@ -129,6 +129,8 @@ int pmu_metrics_table__find_metric(const struct pmu_metrics_table *table,
- 				   const char *metric,
- 				   pmu_metric_iter_fn fn,
- 				   void *data);
-+const char *pmu_metrics_table__describe_metricgroup(const struct pmu_metrics_table *table,
-+						    const char *group);
- 
- const struct pmu_events_table *perf_pmu__find_events_table(struct perf_pmu *pmu);
- const struct pmu_events_table *perf_pmu__default_core_events_table(void);
--- 
++
++static const struct pmu_metrics_table *find_metrics_table_by_name(const ch=
+ar *name)
++{
++	struct find_table_by_name_ctx ctx =3D { .name =3D name };
++
++	pmu_metrics_table__iterate_tables(find_metrics_table_by_name_cb, &ctx);
++	return ctx.table;
++}
++
++struct concurrent_lookup_gate {
++	pthread_mutex_t mutex;
++	pthread_cond_t cond;
++	bool start;
++};
++
++struct concurrent_lookup_worker {
++	struct concurrent_lookup_gate *gate;
++	int err;
++};
++
++static int run_lookup_checks(void)
++{
++	const struct pmu_events_table *etest;
++	const struct pmu_metrics_table *mtest, *mcommon, *mskl, *mzen4, *mppc;
++	const char *desc;
++	int matched, err;
++
++	etest =3D find_core_events_table("testarch", "testcpu");
++	mtest =3D find_core_metrics_table("testarch", "testcpu");
++	if (!etest || !mtest)
++		return TEST_FAIL;
++
++	desc =3D pmu_metrics_table__describe_metricgroup(mtest, "group1");
++	if (!desc || strcmp(desc, "Test metricgroup 1")) {
++		pr_err("Unexpected group1 description: %s\n", desc ?: "(null)");
++		return TEST_FAIL;
++	}
++
++	desc =3D pmu_metrics_table__describe_metricgroup(mtest, "group1A");
++	if (!desc || strcmp(desc, "Test metricgroup 1A")) {
++		pr_err("Unexpected group1A description: %s\n", desc ?: "(null)");
++		return TEST_FAIL;
++	}
++
++	if (pmu_metrics_table__describe_metricgroup(mtest, "group1_nonexistent") =
+||
++	    pmu_metrics_table__describe_metricgroup(mtest, "")) {
++		pr_err("Unexpected match for nonexistent metricgroup\n");
++		return TEST_FAIL;
++	}
++
++	if (pmu_metrics_table__describe_metricgroup(mtest, "Memory_BW")) {
++		pr_err("Test metrics table unexpectedly inherited Memory_BW description\=
+n");
++		return TEST_FAIL;
++	}
++
++	mcommon =3D pmu_metrics_table__default();
++	if (mcommon && pmu_metrics_table__describe_metricgroup(mcommon, "group1")=
+) {
++		pr_err("Common metrics table unexpectedly inherited test group1 descript=
+ion\n");
++		return TEST_FAIL;
++	}
++
++	mskl =3D find_metrics_table_by_name("skylake");
++	if (mskl) {
++		if (pmu_metrics_table__describe_metricgroup(mskl, "BadSpec") &&
++		    !pmu_metrics_table__describe_metricgroup(mskl, "Bad")) {
++			pr_err("Prefix metricgroup 'Bad' missing when 'BadSpec' is present\n");
++			return TEST_FAIL;
++		}
++		if (!pmu_metrics_table__describe_metricgroup(mskl, "Memory_BW")) {
++			pr_err("Skylake missing Memory_BW metricgroup description\n");
++			return TEST_FAIL;
++		}
++		desc =3D pmu_metrics_table__describe_metricgroup(mskl, "lpm_cpu_power");
++		if (!desc || !strstr(desc, "RAPL")) {
++			pr_err("Unexpected skylake lpm_cpu_power description: %s\n",
++			       desc ?: "(null)");
++			return TEST_FAIL;
++		}
++	}
++
++	mzen4 =3D find_metrics_table_by_name("amdzen4");
++	if (mzen4) {
++		desc =3D pmu_metrics_table__describe_metricgroup(mzen4, "lpm_cpu_power")=
+;
++		if (!desc || strstr(desc, "RAPL") ||
++		    strcmp(desc, "Processor socket power consumption estimates")) {
++			pr_err("Unexpected amdzen4 lpm_cpu_power description: %s\n",
++			       desc ?: "(null)");
++			return TEST_FAIL;
++		}
++	}
++
++	mppc =3D find_metrics_table_by_name("power10");
++	if (mppc) {
++		desc =3D pmu_metrics_table__describe_metricgroup(mppc, "Memory_BW");
++		if (desc) {
++			pr_err("PowerPC power10 unexpectedly inherited Memory_BW description: %=
+s\n",
++			       desc);
++			return TEST_FAIL;
++		}
++	}
++
++	matched =3D 0;
++	err =3D pmu_events_table__find_event(etest, NULL, "bp_l1_btb_correct",
++					   check_find_btb_cb, &matched);
++	if (err || matched !=3D 1)
++		return TEST_FAIL;
++
++	matched =3D 0;
++	err =3D pmu_metrics_table__find_metric(mtest, NULL, "IPC",
++					     check_find_ipc_cb, &matched);
++	if (err || matched !=3D 1)
++		return TEST_FAIL;
++
++	err =3D pmu_for_each_core_event(check_event_strings_cb, NULL);
++	if (err)
++		return err;
++
++	err =3D pmu_for_each_sys_event(check_event_strings_cb, NULL);
++	if (err)
++		return err;
++
++	err =3D pmu_for_each_core_metric(check_metricgroup_strings_cb, NULL);
++	if (err)
++		return err;
++
++	return pmu_for_each_sys_metric(check_metricgroup_strings_cb, NULL);
++}
++
++static void *concurrent_lookup_thread(void *arg)
++{
++	struct concurrent_lookup_worker *worker =3D arg;
++
++	pthread_mutex_lock(&worker->gate->mutex);
++	while (!worker->gate->start)
++		pthread_cond_wait(&worker->gate->cond, &worker->gate->mutex);
++	pthread_mutex_unlock(&worker->gate->mutex);
++
++	worker->err =3D run_lookup_checks();
++	return NULL;
++}
++
++/*
++ * Verify metricgroup binary search and release 8 worker threads simultane=
+ously
++ * to stress-test lock-free on-demand decompression of ~8 KiB string block=
+s in
++ * pmu_events__get_string() (big_c_string_cache[]) and shared dictionary s=
+etup.
++ */
++static int test__metricgroups(struct test_suite *test __maybe_unused,
++			      int subtest __maybe_unused)
++{
++	struct concurrent_lookup_gate gate =3D {
++		.mutex =3D PTHREAD_MUTEX_INITIALIZER,
++		.cond =3D PTHREAD_COND_INITIALIZER,
++		.start =3D false,
++	};
++	struct concurrent_lookup_worker workers[8];
++	pthread_t threads[ARRAY_SIZE(workers)];
++	size_t created =3D 0;
++	int ret =3D TEST_OK;
++
++	for (size_t i =3D 0; i < ARRAY_SIZE(workers); i++) {
++		workers[i].gate =3D &gate;
++		workers[i].err =3D 0;
++		if (pthread_create(&threads[i], NULL, concurrent_lookup_thread,
++				   &workers[i]) !=3D 0) {
++			ret =3D TEST_FAIL;
++			break;
++		}
++		created++;
++	}
++
++	pthread_mutex_lock(&gate.mutex);
++	gate.start =3D true;
++	pthread_cond_broadcast(&gate.cond);
++	pthread_mutex_unlock(&gate.mutex);
++
++	for (size_t i =3D 0; i < created; i++) {
++		pthread_join(threads[i], NULL);
++		if (workers[i].err && ret =3D=3D TEST_OK)
++			ret =3D workers[i].err;
++	}
++
++	pthread_cond_destroy(&gate.cond);
++	pthread_mutex_destroy(&gate.mutex);
++	return ret;
++}
++
+ struct populate_cb_data {
+ 	struct test_case *test_cases;
+ 	size_t curr;
+@@ -1145,7 +1421,7 @@ static struct test_case pmu_events_tests[];
+ static int setup_pmu_events_suite(struct test_suite *suite)
+ {
+ 	size_t num_tables =3D 0;
+-	size_t num_fixed_tests =3D 4;
++	size_t num_fixed_tests =3D 5;
+ 	size_t tests_per_table =3D 2;
+ 	size_t total_tests;
+ 	struct test_case *test_cases;
+@@ -1171,6 +1447,11 @@ static int setup_pmu_events_suite(struct test_suite =
+*suite)
+ 		.desc =3D "PMU event table sanity",
+ 		.run_case =3D test__pmu_event_table,
+ 	};
++	test_cases[curr++] =3D (struct test_case){
++		.name =3D "metricgroups",
++		.desc =3D "PMU metricgroup descriptions and concurrent lookups",
++		.run_case =3D test__metricgroups,
++	};
+ 	test_cases[curr++] =3D (struct test_case){
+ 		.name =3D "aliases",
+ 		.desc =3D "PMU event map aliases",
+@@ -1208,6 +1489,7 @@ static int setup_pmu_events_suite(struct test_suite *=
+suite)
+=20
+ static struct test_case pmu_events_tests[] =3D {
+ 	TEST_CASE("PMU event table sanity", pmu_event_table),
++	TEST_CASE("PMU metricgroup descriptions and concurrent lookups", metricgr=
+oups),
+ 	TEST_CASE("PMU event map aliases", aliases),
+ 	TEST_CASE_REASON("Parsing of PMU event table metrics", parsing,
+ 			 "some metrics failed"),
+--=20
 2.56.1.839.g22a8290db9-goog
 
