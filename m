@@ -1,99 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044675;
-	b=I+Vpku7Npca43JIxjyWVWm8/QMmnL4n/kAoOTjPH2OZ2Z0G3LMHd4pNlo8vFNcddyQIS
-	 Ix8n1MHosS0p65JF5vklQllRjf/i9RWxvxzk9IYJVYQ0COutM2OE5xW7yTiGXm+WfmynW
-	 GLBRxA8C/V0eVIhvl7anz1kYBdGQcdNbQZwbSghgnLlf3EDDXjoVN+Nxo8R0j1wqyv0QP
-	 OXrI+kxZeisi2G5SNhRXYibxpJdqCG+yiu6KLEZU8XYlKdHE+InLrJguU0uhzzFzMIW5O
-	 7A4raizcURwj69DWYW7D/q5a0cAuCFlOuJ+dBTRmBi3J/X0XXScwPaOItN1ZtJII6Pw==
+	t=1796044812;
+	b=mTcJLZKjNthBp3IdgEdQfwujNjU+uC0UeYi9sjbrywpKdHvAuh6Sw2tvJsfQX0Qtu5g0
+	 higpduoValpUX+OqAaLbKPqleI3DoX/3UHQ8plL0LPsIffJh+5ssBSfPOkVA5YHXrY/in
+	 5/gsheVSfCY7FQtG75X1mmPTmFRjkp5OjNz/QKtJdoG9x0Qux3fZk7Od9oEoqYVKBg4XS
+	 ooo2f1WbtOPsiZjwW2Magw8BrP8WZgdYcQQ52grOMz0qD+KYHRC0BcPXruo4YACqQCD5t
+	 e4SWtqYgC1A8PH5mCD6kIAIuPAtSxEsliy6vKcY1aCEbqEniwRkucWLv9B3VMxxXMNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044675;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=XgGnDQl5Oxy5GXjm+XdGlci66/50Rko95zK0QviHLWg=;
-	b=GBGw1Zuifk2CYaBx3Xf/QKVYIUkr+aW8HHRC88GdprOMTFGONSYyBxVIjH0WlfCwcS6J
-	 jmYIA9bmO7PB9qF2aV2B4E6fK45QHk9udzS2wPoB1mNwaKhEYT4QcyL+UU4OWkdV7crMj
-	 qo6OubJpVmoS+ALCUfX4pIopZl2SvIDIHCkHRdsCoTfL5qOM3AyLXcMDwR0tJ27QS6Z1Z
-	 YZl07JSsy1MlxwgdmJCBMxu+yKLfLpnbhkzBA0d2GGbwm2EwRLZUTWc2iuN2wtrdBCt7Y
-	 l0hNsT7lIk4enGzbkNC9kzeeDpNjp6UKF+2MlwFHNZhbl3Ux7bj5RXoVvISs1Nb33MA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044812;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ODrbeFO1sImGmuHNc24jjYjhz99Bqr+q7y3tv4P1HyQ=;
+	b=d3Wsh+npwtmXPK42+xRoayoGrDqCrqdFGgATpzreTkABGlRuTRMiG5UlBsICL6997ZfN
+	 MJextaAgGg/q43h9HfCoPlZHJI4BJTXbN8zuEouOB7iCcYvlSZMcuyewHZJnqJyIwrbfy
+	 ZwaFxtwT5+rijTzzYpQPh3pcDXcj3eXmddJrVwScTOwZUnGDTRk8niYo780Dug8QUnUxn
+	 vzT+qxHOBN7TfEX7Cq39sHHKejzX7Wy11X6Hqsi0wSThSK/Pj6yYfLBEqY+epglrWUILD
+	 aT6u2hrCCt17LQ6Z219aZRi8dHqzVua85fOyGcwkQawMhHl8ZygA06+D3rKk/mnj0ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rAELcss3;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WA+7b1EU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83B17606A320
-	for <linux-perf-users@vger.kernel.org>; Mon, 30 Nov 2026 13:17:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83B17606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91DFE606A31C
+	for <linux-perf-users@vger.kernel.org>; Mon, 30 Nov 2026 13:20:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rAELcss3
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f02f04a426so81494235ad.1
-        for <linux-perf-users@vger.kernel.org>; Mon, 30 Nov 2026 05:17:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796044675; x=1796649475; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XgGnDQl5Oxy5GXjm+XdGlci66/50Rko95zK0QviHLWg=;
-        b=rAELcss35OP5ST/ZKS1etByPyb6dDkl63Q0UbiKeEGciPmBgkmyPCixpKrymV4IHrS
-         7osOJsuDwIXAE93IXwF+342FqUGVgxyoC8zkGjiwQWChehzi5CcVd1GaCajpAiBA2mpK
-         1R4pOqxzAt+aT9qenQFK+snytUefKeUwohbt3LQqRhPFhqwBgWWTeF3Rma5uD4kkmJtD
-         i+UHycy0M1nVeTbw42YTpZyrkpUxME70i28uglUG5dRy3uPEy6mHU/UncopNLzrKytzY
-         rw87awBH+Vh6VINC9WxV+ZIoxNLvfHXndAg//D5nVdMviDmLVlxVr7jWglAVztKF06G0
-         72kQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796044675; x=1796649475;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XgGnDQl5Oxy5GXjm+XdGlci66/50Rko95zK0QviHLWg=;
-        b=HRWypIxfGDXiFoW56VWpkH5BSjh18Qoi0eQlqqbUjmmu1O4x7jz9zirFhinh5odlsU
-         OpM+oeqc4FYF3yrLKnwkcZf6itz24ipo93YKggBC5LAhyRBbu8HXhb3ONIc1u8kUZeUJ
-         1jWs1nbsd6gqgk0c73gaCrmTOyyPk7GO33UPb1EFfPqkylOkLAaX1HPV9LAZInu9e66W
-         zkhammZPxedHHq/y+iyGFTbeu/aGX5lCk+hE70lQWv9itWuaTYCUlNHhe8HySeUJqh8+
-         1D5P6xpey5BDWjHtgFplgLwE3Y1P40j6JL2OKdBZSy2YjKX3bVp5UHHojzUJ8FmgqPME
-         BxgA==
-X-Forwarded-Encrypted: i=1; AL+hErHs1kmhXxthiai7wUcbaDFojX7y0zHMKDaZf8Mu+dJkEKOp0bYQmVd6y5JU0UhsEbI5O/ueFuoj89xqWSdzqiAT@vger.kernel.org
-X-Gm-Message-State: APuU4Z83zV9XsFoECDWB54KbsMogEqON7XkceYPv8Y2Lsa2w0HKIPMU/
-	MJnDEPfCKlSkdifdSFe3t891Rwu9EH2aw/LqCt/CQuvsrDbaJhwpcjNz
-X-Gm-Gg: AZFdTZenIVPV4en2OUf+zOPWU4Uo/BN/i/VZAB3SL56ab093zGc+rJwi3/bXC/JV93+
-	OnRqlmoCRXsgozlC6bios8l9XAZUejjwewuQ/lbV8jQMrTapehT3oo8mE7qDklzlZ4Kzst7ej+O
-	jjlabblsph88bK/HMjqjAtHTPlkcXeCW7PftMP9y9v1GYnNJ1T1haJ6NehbIZhpzkcOtTNBTr7b
-	3Kl0RFuL7q/V1++Z7EZaV2RQGqjMIEIPqaw8KFMmpc+T11Z4eIStvk438BGN4truSPIuYQbHqjV
-	Yd22LV8rpjbtPFvm8m6/+sRThmcL5vipCokddptDexd2tImU1vFn7HTKiKeR3fRES2ZMF8xuc8w
-	8lUkozb6NBKgUcEaWGBTm0gKsSGo4vILU6vlsV1JjWf97RU6UCvhYGJgsELdDg58LIf/vMsj8SQ
-	honvJ/2+y2WpDYpBRQkGRvSeAjHHYlYouDR5MfYDKVkTeV2Pw6LijZ203Rg6nwNtAX41mGwnOpX
-	fOKLsU+3Yd+SrX3sZutpQ3wkGz/39cGYry5GdT6Yr9QsGBeYkPtk4RT/5I0wO709Lzx0hsINNYu
-	r45LISCgJY6TNqYIMhSQ3y83lYFVZf+aSxY=
-X-Received: by 2002:a17:902:ef4c:b0:2d9:4358:73ab with SMTP id d9443c01a7336-2f03f1cfb63mr338669775ad.19.1796044674786;
-        Mon, 30 Nov 2026 05:17:54 -0800 (PST)
-Received: from server225.. ([39.170.101.209])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f06c02a92esm146486645ad.40.2026.11.30.05.17.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:17:54 -0800 (PST)
-From: Ping Li <leeonion.muyu@gmail.com>
-To: leo.yan@arm.com
-Cc: leeonion.muyu@gmail.com,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	robh@kernel.org,
-	james.clark@linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] perf: arm_spe: Validate the data source filter per-bit
-Date: Mon, 30 Nov 2026 21:17:48 +0800
-Message-Id: <20261130131748.1487948-1-leeonion.muyu@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <"20261130104035.GJ861809@e132581.arm.com">
-References: <"20261130104035.GJ861809@e132581.arm.com">
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WA+7b1EU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B3491F0089B;
+	Mon, 30 Nov 2026 13:20:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796044812;
+	bh=ODrbeFO1sImGmuHNc24jjYjhz99Bqr+q7y3tv4P1HyQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WA+7b1EUiqOrebGQyUqE0ac+1sL5FLsfS9hlBic62HbEfdKB2pcybhmKTN9Vga2p3
+	 /HwjWXMr4Qr/A7ViPA3VSXSRGYOIwp6H4dbAIhvAVKLymOG6W7Ux7Kmuo5v7qQiwhH
+	 mA6T13q6aEe8DUKcKCsSHkuPnuTiWICNM+3/yivKKUsexVA+GDTgWGh8CuCvLzsEiN
+	 6sVUBgPnl870yq6M7j/7pMQJM1f/J1PjmkxWXSyX07coPw5kPP6w9FOvZ3iy0HImTX
+	 NZBEv4U95rFKTAbfIBNjI1J4u22/ve4Hn97+BLkm+KhGi9GXQbw96Bu9cySa/X/eY/
+	 Y/GS5pmBv7Yxw==
+Message-ID: <sashiko-outbox-241206@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 04/19] perf cs-etm: Use per-CPU queues for per-thread
+ mode
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "James Clark" <james.clark@linaro.org>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261130-james-cs-unformatted-per-thread-fix-v5-4-f1bcc4d18c9b@linaro.org>
+References: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
+ <20261130-james-cs-unformatted-per-thread-fix-v5-4-f1bcc4d18c9b@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 13:20:11 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -102,64 +60,171 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: leeonion.muyu@gmail.com
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] perf cs-etm: cs_etm__get_data_block() overwrites
+  frontend_thread before flush
+- [Medium] perf cs-etm: per-CPU queues break
+  cs_etm__process_timeless_queues() TID logic
+- [Medium] perf cs-etm: missing NULL checks in cs_etm__get_data_block()
+--
 
-Hi Leo,
+commit c9e5913d3c9d785e48bfa191f1dbc992958445ec
+Author: James Clark <james.clark@linaro.org>
 
-Thanks for looking at this. I actually spent quite a while on the
-direction when Sashiko first flagged it, so let me lay out my
-reasoning with a concrete config - happy to reshape if I have
-something wrong.
+perf cs-etm: Use per-CPU queues for per-thread mode
 
-Assume an implementation where PMSDSFR_EL1 implements bits 0-7 and
-bits 8-63 are RAZ/WI. Probing gives:
+This commit switches per-thread CoreSight ETM decoding from a single queue
+to per-CPU queues indexed by the sample CPU, updating the trace ID queue's
+threads when the buffer TID changes on a CPU.
 
-    write 0xffffffffffffffff, read back 0x00000000000000ff
-    pmsdsfr_res0 = 0xffffffffffffff00
+> diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
+> index 6f981ea53ca22..1045960cb1264 100644
+> --- a/tools/perf/util/cs-etm.c
+> +++ b/tools/perf/util/cs-etm.c
 
-so bits 8-63 ignore writes and always read 0. Per DDI 0487 D17.5.4,
-a sampled load with data source DS is "recorded only if
-PMSDSFR_EL1[UInt(DS[5:0])] is 1", so while the filter is enabled,
-sources 8-63 are never recorded.
+[ ... ]
 
-Example: inv_data_src_filter=0x8 (exclude source 3, keep the rest)
+> @@ -2225,6 +2219,29 @@ static int cs_etm__get_data_block(struct cs_etm_qu=
+eue *etmq)
+>  	 */
+>  	cs_etm__flush_all_stack(etmq);
+> =20
+> +	/*
+> +	 * Per-thread mode still uses a queue for each CPU, but that CPU can run
+> +	 * different threads. When the TID from the AUX record on a CPU changes,
+> +	 * re-initialize the thread using the AUX record/buffer fragment TID so
+> +	 * we can start decoding even if the context ID packet was cropped or
+> +	 * they're disabled.
+> +	 */
+> +	if (etm->per_thread_decoding) {
+> +		struct cs_etm_traceid_queue *tidq =3D cs_etm__etmq_get_traceid_queue(e=
+tmq,
+> +							CS_ETM_PER_THREAD_TRACEID);
+> +
+> +		if (thread__tid(tidq->decode_thread) !=3D etmq->buffer->tid) {
+> +			thread__zput(tidq->frontend_thread);
+> +			thread__zput(tidq->decode_thread);
+> +			tidq->frontend_thread =3D machine__findnew_thread(
+> +				&etm->session->machines.host, -1,
+> +				etmq->buffer->tid);
+> +			tidq->decode_thread =3D machine__findnew_thread(
+> +				&etm->session->machines.host, -1,
+> +				etmq->buffer->tid);
+> +		}
+> +	}
+> +
+>  	return 1;
+>  }
 
-    config4                = 0x0000000000000008
-    written to PMSDSFR_EL1 = ~config4 = 0xfffffffffffffff7
+[Severity: Medium]
+Does replacing tidq->frontend_thread here corrupt the flush of the previous
+buffer's trailing packet and branch stack when a CPU switches between two
+traced threads?
 
-    reg  & pmsdsfr_res0 = 0xfffffffffffffff7 & 0xffffffffffffff00
-                        = 0xffffffffffffff00 != 0
-        -> current check rejects: perf_event_open() fails with
-           -EOPNOTSUPP
+At the end of an AUX buffer for thread A, its last range or exception
+packet remains in tidq->prev_packet awaiting the next packet or a
+discontinuity, and in per-thread mode (CS_ETM_PIDFMT_NONE)
+cs_etm__flush_all_stack() above is a no-op.  When cs_etm__get_data_block()
+fetches the next buffer on the same CPU for thread B, it overwrites
+tidq->frontend_thread with thread B before cs_etm__process_traceid_queue()
+processes the CS_ETM_DISCONTINUITY packet via cs_etm__flush():
 
-    ~reg & pmsdsfr_res0 = 0x0000000000000008 & 0xffffffffffffff00
-                        = 0x0000000000000000 == 0
-        -> proposed check passes: the session runs, source 3 is
-           excluded as requested, but sources 8-63 are silently
-           missing although the config asked to include them
+tools/perf/util/cs-etm.c:cs_etm__flush() {
+	...
+	err =3D cs_etm__synth_last_instruction_sample(etmq, tidq);
+	if (err)
+		return err;
 
-The crux is the bits the user never explicitly set: with the
-inverted ABI, a cleared bit asks for the source to be included, so
-inv_data_src_filter=0x8 also asks for sources 8-63 to be included,
-and their bits are not implemented. That is what reg & pmsdsfr_res0
-rejects, so the user knows up front instead of finding those
-sources missing afterwards. (A set bit is always honoured for free,
-and on a full implementation both checks are vacuous.)
+	err =3D cs_etm__synth_branch_sample(etmq, tidq);
+	if (err)
+		return err;
 
-What do you think about exposing ~pmsdsfr_res0 as a caps entry, as
-you did for the event filter with caps/event_filter? The rejected
-config then becomes actionable:
+swap_packet:
+	cs_etm__packet_swap(etm, tidq);
 
-    cat caps/data_src_filter    # 0x00000000000000ff
-    perf record -e arm_spe_0/inv_data_src_filter=0xffffffffffffff08/
+	/* Reset last branches after flush the trace */
+	if (etm->use_thread_stack)
+		thread_stack__flush(tidq->frontend_thread);
+	...
+}
 
-with 0xffffffffffffff08 = 0x8 | ~0xff - excluding source 3 and the
-unfilterable sources, so it passes the check.
+As a result, thread A's trailing instruction and TRACE_END branch samples
+are synthesized with thread B's PID/TID and decoded against thread B's
+address space, while thread_stack__flush() flushes thread B's stack and
+leaves thread A's thread_stack unflushed.
 
-Happy to go with your preference if you see it differently.
+[Severity: Medium]
+Can this cause a NULL pointer dereference if cs_etm__etmq_get_traceid_queue=
+()
+or machine__findnew_thread() fails?
 
-Thanks,
-Ping
+In timestamped per-thread mode, cs_etm__queue_first_cs_timestamp() calls
+cs_etm__get_data_block() before any trace ID queue exists for etmq, so
+cs_etm__etmq_get_traceid_queue() performs the initial allocation and can
+return NULL, which thread__tid(tidq->decode_thread) immediately
+dereferences.  Likewise, the machine__findnew_thread() calls below are not
+checked for NULL (unlike in cs_etm__init_traceid_queue()), leaving
+frontend_thread or decode_thread NULL while returning success.
+
+> @@ -3307,7 +3324,9 @@ static int cs_etm__queue_aux_fragment(struct perf_s=
+ession *session, off_t file_o
+> =20
+>  	if (aux_offset >=3D auxtrace_event->offset &&
+>  	    aux_offset + aux_size <=3D auxtrace_event->offset + auxtrace_event-=
+>size) {
+> -		struct cs_etm_queue *etmq =3D cs_etm__get_queue(etm, auxtrace_event->c=
+pu);
+> +		/* Old per-thread files have no CPU (before v6.4) */
+> +		int queue_idx =3D sample->cpu =3D=3D (u32)-1 ? 0 : sample->cpu;
+> +		struct cs_etm_queue *etmq =3D cs_etm__get_queue(etm, queue_idx);
+> =20
+>  		if (!etmq)
+>  			return -EINVAL;
+> @@ -3320,6 +3339,7 @@ static int cs_etm__queue_aux_fragment(struct perf_s=
+ession *session, off_t file_o
+>  		auxtrace_fragment.auxtrace.size =3D aux_size;
+>  		auxtrace_fragment.auxtrace.offset =3D aux_offset;
+>  		auxtrace_fragment.auxtrace.idx =3D etmq->queue_nr;
+> +		auxtrace_fragment.auxtrace.cpu =3D etmq->queue_nr;
+>  		file_offset +=3D aux_offset - auxtrace_event->offset + auxtrace_event-=
+>header.size;
+> =20
+>  		pr_debug3("CS ETM: Queue buffer size: %#"PRI_lx64" offset: %#"PRI_lx64
+
+[Severity: Medium]
+Does queueing per-thread AUX fragments into per-CPU queues break
+PERF_RECORD_EXIT handling in timeless decoding mode?
+
+In timeless per-thread mode, cs_etm__process_event() calls
+cs_etm__process_timeless_queues(etm, event->fork.tid) when a thread exits:
+
+tools/perf/util/cs-etm.c:cs_etm__process_timeless_queues() {
+	...
+		if (etm->per_thread_decoding) {
+			tidq =3D cs_etm__etmq_get_traceid_queue(
+				etmq, CS_ETM_PER_THREAD_TRACEID);
+
+			if (!tidq)
+				continue;
+
+			if (tid =3D=3D -1 || thread__tid(tidq->frontend_thread) =3D=3D tid)
+				cs_etm__run_per_thread_timeless_decoder(etmq);
+		} else
+	...
+}
+
+Because auxtrace_queues__queue_buffer() sets queue->tid only from the first
+buffer queued on each CPU, a per-CPU queue holding buffers from multiple
+threads will either drain and decode every queued buffer on that CPU
+(including buffers for other still-running threads whose MMAP2/COMM/FORK
+events have not been processed yet) when the first thread exits, or skip
+the exiting thread's buffers on CPUs where another thread ran first.
+In addition, for every CPU queue that received no AUX buffers, queue->tid
+remains 0 while etmq is pre-allocated, so cs_etm__etmq_get_traceid_queue()
+creates a bogus TID 0 thread in machines.host.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-james-cs-u=
+nformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org?part=3D4
