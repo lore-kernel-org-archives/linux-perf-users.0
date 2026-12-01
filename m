@@ -1,51 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.88.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135609;
-	b=csbhxMJT3C2vRlFa0WVkQ0452LGFPQjRmOt4FBlTRCqyX8bXow1iY//rzyY50QYnyeP5
-	 CatP/oHeelTeRyg1GwHidG0gshGyhzYSjQ+y4NZ3l9uYtKrIzd7YIcanqPLZarL4gZH7K
-	 I99UvVYJDgrUZ1B1CdjFX3enxNfTxiyxLL+BTcIzSqP8yTNIu5t59MRZMpHaFPcTtCW8C
-	 ES/sBt0GnLhtkpgA6C3IYDJ3cOZ/ZO+YfAdd6htcJPs+HA8lm9sNU4apylSVjeKqIWk9r
-	 Mbs2VMbfE+8Gr0FgFIF90BoQKZoXwvjrNST2eFuGxILgv6WJS0wZeTI0+D5pShwHLWQ==
+	t=1796142546;
+	b=GY16n4mvceopUtdkMZHmDx8vYytt99gvPyuJ0ZPWT2daS+cmWOGeYkLX+jhwIQHvzl79
+	 h0aC37J1ArpqtDQ2KMkhLMYk47ZDch2QXfAuPTLryaH4PazN0M/vZvSm/glJoxw/G3+Pc
+	 lh/6DMlZe6bml9z9OpuuuSeP7WiZwc1ga9qTKGXjozUN77ttQcgkj+VhKFZ3cyCgKAX/V
+	 tnf9dU8LQicBLPeXJgVWX7kIZ8Pz0L1GuREFMok7rW/ty5kglAmoF/VwUlVRywheJ1UFU
+	 L8HYnaxPLwt1mUptOnI+ZybAOnzpBtkWD9ChThl+YFW8KoNbC8i4lyYcSrrikO4d4Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135609;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:
-	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Date:Subject:
-	 Message-Id:Cc:To:X-Mailer:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Authority-Info-Out:X-JNJ;
-	bh=NUHyrLPrbvvim4OShgQSTQ0bafW9y5jN66mvweUyCFA=;
-	b=Ju342jSkc0yTSyUo0BZ8d7NaVHVn7O8Dp5/H0+iuxVSfZrOAABQkyaWsaPrH4Jv2Ulj/
-	 49DoXhqCXgn3+96jW+6TEuw03VLeUowOPBL7HM192CFt9vGyUtYY3er4qlhmcquLbV2Gg
-	 Lr+Jx6kOkQ6xcR4kyEEAEVGhBntkmzTbXhuLOsRD5bDLCi4xiKQvwcaTyih8ElQmeaKyP
-	 gTBNVBG+X9ttFlvAxQeDOQg+UEJQkN8vszlOYGav3SwTl4xatDePLe5oAWeBUoSA1L/x0
-	 7SPzTWaPzaPveuSiWSHHRTrGuOAthvWUerhdjWAqoBgmTrnzlw4dUdNy7LCmpHSv4Yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142546;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=WFWn1cdqdc8CnYmap0M9lMJ8pX+nn4Kz90vmTsjYxAY=;
+	b=AAucmbH+c++WViWxEusOj1MBuKwVOQ/wV0mwOGcsi6VnGQSdVGKq5Pvp6QmYnz/0blzT
+	 GMKnuJ0noN9lIeOvXlWb/u2hUcKNLpodCsVsryaj62+lO8EiD372NY0BI5UV8lHpYwAJX
+	 RH3d44TRlz2oNTk/mBy5kWf7LOnDzafnVjD5J+iZhZHl1FF1V6FmcPx3+nFsLxrre8wYJ
+	 FuV2OM17m2y40N+4qOwFXPUgS1Rtd8521AGREDC9kcGtaAzIWuUOCE1dVO/AaZ/BBOhRh
+	 bYWj/vXf25TIpI7GtNSBeDnI+rFHyUvG+tCPbKBa/bzLCa3350BdbzCgRpLQ061mkKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=bVhlx4Jx;
-	arc=none smtp.remote-ip=57.103.88.155
-Received: from outbound.ci.icloud.com (ci-2002c-snip4-4.eps.apple.com [57.103.88.155])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="kx6m/PvK";
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74E04606A322
-	for <linux-perf-users@vger.kernel.org>; Tue,  1 Dec 2026 14:33:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74E04606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E00606A32A;
+	Tue,  1 Dec 2026 16:29:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21E00606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=bVhlx4Jx
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-100-percent-0 (Postfix) with ESMTPS id 572EB1800324;
-	Tue, 01 Dec 2026 14:33:27 +0000 (UTC)
-X-ICL-RepId: 01a23206-5c26-74a9-aa79-838df0352f44
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1796135608; x=1827671608; bh=NUHyrLPrbvvim4OShgQSTQ0bafW9y5jN66mvweUyCFA=; h=Content-Type:From:Mime-Version:Date:Subject:Message-Id:To:x-icloud-hme; b=bVhlx4Jx910onRJO5s2wKT9jKXsH4p+ViRPAK8Zocqa/y32Q17EL5cQG0iVmGRxKhGgtoxqVSNBQz8eAHdqRJ+dT5eF2j+FSVd0x4qE5/4YcUpLZd+zQ7nfYMH1iek3t0rVlg50U8cPNtvkOS9GIzPcbmq+qsHDsBG2KGH7oJhvpW8h2+1rqt2pQ1W80YqYCGeMFRM+1L7EtfNgPLmUgto1tjcvNbSUh5ZQ5rU4JEbBjJ3EXKF75AUPN2ZkvQNyrEpxkHu+/ZI7PFaqAKzuiT8olkTa/47QtDMyQjlLnT/Qzuqvv6BTThnH4iMLUCLmmP3C8Zkb14ufWSVp9kts2gg==
-Received: from smtpclient.apple (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-100-percent-0 (Postfix) with ESMTPSA id D7D0E1800846;
-	Tue, 01 Dec 2026 14:33:26 +0000 (UTC)
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: fiizemanperez02@icloud.com
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=kx6m/PvK
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jf5tk1wzCzMlLH;
+	Tue, 01 Dec 2026 17:29:02 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796142542;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WFWn1cdqdc8CnYmap0M9lMJ8pX+nn4Kz90vmTsjYxAY=;
+	b=kx6m/PvK8WVSK7fqw25B7+hMwnW0chdvm3cJcf2ZQnH0JkU3oHCoSUtauMDG4Ahi32EhbX
+	copOQTMGpXc3/vLqjUQ6iagvtfONdRmrOKHlSdats2PZVlAfKTcRvB0NxMahlcht07jtRr
+	YqrPIHyqqGOxvNQIgOcsN30x0UfuoOy1UacxDg1ZHtoph47h2G9oSMyxD7CttDgZU5NakA
+	kPt/bRgumNB4y6yX8eJGRWGvx34NWSAESu4BhUntZsN3Jv+g5V/jqAvGLFat1+4zVzWpVc
+	klLif3p7dVN2tXsCDv41LcJh5MG+zmUpox0qE24PZE3uxTpCMfq9t4zdGww5HA==
+From: Oancea Catalin <john3@mailbox.org>
+To: Ravi Bangoria <ravi.bangoria@amd.com>
+Cc: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Kan Liang <kan.liang@linux.intel.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>
+Subject: Re: [PATCH] perf/x86/amd/core: Handle overflows of counters stopped by a throttle
+Date: Tue,  1 Dec 2026 18:28:58 +0200
+Message-ID: <20261201162858.43478-1-john3@mailbox.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <dc8cf79a-18c5-42c4-9075-895253e47032@amd.com>
+References: <20261124211146.61378-1-john3@mailbox.org> <dc8cf79a-18c5-42c4-9075-895253e47032@amd.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -54,58 +86,73 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Date: Tue, 1 Dec 2026 08:33:14 -0600
-Subject: Re: [PATCH v21 06/11] selftests: tracing: Add a basic testcase for wprobe
-Message-Id: <AE8DF501-3E68-423A-98FB-D6A9E957E53F@icloud.com>
-Cc: alexander.shishkin@linux.intel.com, bp@alien8.de,
- dave.hansen@linux.intel.com, hpa@zytor.com, irogers@google.com,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- mathieu.desnoyers@efficios.com, mingo@kernel.org, peterz@infradead.org,
- rostedt@goodmis.org, tglx@linutronix.de, wangjinchao600@gmail.com,
- x86@kernel.org
-To: mhiramat@kernel.org
-X-Mailer: iPhone Mail (24B156)
-X-Proofpoint-ORIG-GUID: 870drAl2waRkd18-NSAgAIHCsjCp_5fm
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1NyBTYWx0ZWRfX/vhZPioWSsm/
- 7XNYRnF5ODZyCsGXpSzFkK0DM0tKfo8fR/9OOEpGs/8fb+3zS06uTofI2svdfY6/Ui5o7ufDIUH
- +/Ffsv9R7goMzca1vWp7HK0DsvqdEx0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1NyBTYWx0ZWRfX8FRPDjRxThW1
- z0H52l0hypmOB+qFgKEp5plpWJgZdOhwlyIMbb95qrOr/RP73R58Ja6ZbJyLkpuKuvPvSjvNvcI
- 9Hngai8AANnXuJy366FvCOu0AFAdjOZYxvdEF4gArTDZ8EqAmsECrczZefSgwY8uHAamUqnZ5Vo
- 9dbekD5YM1grYX/Pcm7fHJA63mvAgetAl3UFE+lWV5SgMfXg0WKtHPPlNo/Ep0w9PCKFG+GFzT9
- Fg2p2IjiRdgHrnbFtIpEVOZ3OIQH8dOaocxxxzKUxdIWcz5A9/b7fyWASiCKqk1yTqCJdxkB078
- Sivf1ITD7Z41IipO+6zIJbsjtNknHeY0tryPOREAP3DFhap1uHmrmnBSgZrI/s=
-X-Proofpoint-GUID: 870drAl2waRkd18-NSAgAIHCsjCp_5fm
-X-Authority-Info-Out: v=2.4 cv=PsgG/AM3 c=1 sm=1 tr=0 ts=6b0edab7
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=x7bEGLp0ZPQA:10 a=USEUNg7xlNMA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=HxOO8S7qDNDRVQTpMkN7:22 a=6uOZW5gG_GFTgJ11RZm6:22 a=-vFg26Cn2G0S7XMoHJcA:9
- a=QEXdDO2ut3YA:10
-X-JNJ: AAAAAAABKLxalMzbhN/siCaxB8iFu3FmymKGUdS9NZuRq7InaMdhbCyMYdUiDYa9DQMfN9
- xPkPKYUGFbTFFKL1nI2Uun8mRM+/IlKOYZmeBeaqjfo8AGoaAbnE0xni/tgSnRW/E2la7P
- u2u2EzQDOHTbsG3TW5aT2GyiHmbLMmrSdNeWOysliOXyPRGVI54jEDjXqWNmMDO1q7+3yW
- 2ULTCkP05Kwg7wD/VxGiydGrQE49DnIOqARlO8vleWbW0XbeNc3bDptPkyd5G3qUwnibcj
- XsoAh9CDEFNLMWjJdj0UPIq6iilX35w1wGME2v02C5t2jrkEZ4Uei/mpeTGVTlyZGnR0V+
- DzxVZMguOwXp89PMDfBLAxAdDF53L1N92V2JcRAILrwfLhRSXmvK36gXGY0q3nEj5IPqa4
- 0gc7JSzZ6/gi20l+cfPj3JeC81G7zx1BvtodstGfQ9sKaavYha5WAiDJBxXqoQU8z7CZAy
- JS0HV5M49ljqPwzkONFXmXnFthgXDJHu/r72hV65fuMqTHIU+9msRI1acOngul/wMH1muf
- DsuUuifGEhIkU6Y4cSdck1Y+HBbQ7AufHerlCRpnLexTOdRbJwpxZr3plZSoLaDau3G+/Q
- YXSe9Yo0XIzljAIf61jG9fBbDvrRBOzo/5w7bihvKck4mkXyc5+Ky1CowXF/Ib1YP4HPx3
- Dz1FxOZqKbYbXeBumc9umi298AMzRWv3W1+hJg0Lw2pcMSKnaWCyZ6AMK1DDVRDVchJlIz
- jUiQu2CL6v2Lu7DuMW5e65ypzbkFcPruR64hp74L/WxNXwX3nNUv79TvMZ9mQ4fnE7sfI3
- +mnYxM9kLIc+rnf0m2YjMcizztYrsutqMrNM3apGgwToBrS7ex8bYpDzw/wzDh3S83DIku
- 30RuvBajAY5jMiU8u1RFToROmUp+2sx5kPnt0qDSmcCuztvE/ZEIGDZSflqS+Rh0TyedY1
- dZ3g4ckrP+8xysVwkktJ8zlDHRKZiddOVxABZCqhB2mVnHLj+2uNPIhyo8nNjiXIgICWFX
- jbGNmQzywNQLyDr7C4H/T1EUavoOZo2vjco9u8Kb8mOq3Zv67+XhNH6D8XKHb39xg8B88p
- ISm4WcG8yATcV8I0YAzwlywRWRu7H++vbFETY3leK4AKD1+rOk2OY3YgMd38ryHXSK0Sa5
- XL6Vm/AF+L4a083wHo9QdHklqE19gNJFqK0q8n2X3uDKHY1F7ogSuqZnqNbBXdXkBGlSAN
- JEOf0MaSF8K9Mf+o9zhDI3gOO4o0ju9VtYiZDiH+5fzP4qMtUxpyIPWlkqZdzZCUzJK5r2
- HaEKs2NNlYkt8SsR32tJcEuvxWLAzcpfA6LbcAaFPEmxDaO291VI8Az+Qsz4tsRB+86PUT
- QV79GeUzK/LndkZBQMdeQJdKtOK2w5MSxH6LnJwsDekszlKJ7u3ieUP2H8q8cmkCfy+pFI
- BEvFcW3D1SuSiFjIjYpNgRkkETp9WL
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: 4adced60238a0971883
+X-MBO-RS-META: oet7h1y97kw1yt67iuitsdfno78m9qqd
 
-Gobierno de M=C3=A9xico AULA=20
-Enviado desde mi iPhone=
+Hi Ravi,
+
+thanks for the review.
+
+On Tue, 1 Dec 2026 16:26:09 +0530, Ravi Bangoria wrote:
+>> The overflow of the sibling is not handled. Its period is not set up
+>> again and its status bit stays set, because only the handled bits are
+>> acknowledged.
+>
+> I assume Intel's PMI handler as well as generic x86_pmu_handle_irq()
+> are also affected?
+
+Yes, both. I have tested them now.
+
+For the generic handler I booted the same KVM guest with
+clearcpuid=perfmon_v2, so that amd_pmu_handle_irq() is used, on
+v7.4-rc5-25-g19cc08c1a6a6. It has no status register to compare with,
+so nothing warns, but the overflow of the sibling is skipped in the
+same way. In an MSR trace of 8 seconds there are 493 NMIs which reload
+counter 0, disable both event selects and do not touch counter 1, and
+the next read of counter 1, with the counter still disabled, shows that
+it had overflowed. With a debug print in the handler I counted 3574 and
+1977 such counters in two runs of 8 seconds.
+
+About half of them are picked up by a later NMI after the group is
+unthrottled, since that handler goes by the counter values and the
+counter still reads as overflowed. That sample is late and covers more
+than one period. The other half are still pending when the task is
+scheduled out.
+
+The Intel handler I tested on an i7-14700T (bare metal, P-cores), same
+commit plus a debug print in handle_pmi_common(). It skips the stopped
+sibling too, and there it is worse: the status has already been acked,
+so no later PMI finds the counter again. The unthrottle restarts it
+with its old value and it does not sample until the event is scheduled
+out and in again.
+
+On bare metal the two periods of my reproducer (20000 and 20011) hardly
+ever overflow in the same PMI: 0 skips in about 11000 throttles. With
+both periods at 20000 it was 6575 skips in 8 seconds. But a few are
+enough. A single task with a 20000/20011 group, pinned to one P-core,
+run as uid 65534, got 16 skips in 3 seconds, and after each of them the
+sibling delivered no samples for 13 to 605 ms. In three such runs the
+sibling delivered 23%, 42% and 55% of the samples of the leader. Opened
+as two independent events, both deliver the same number. The counts
+stay right in all cases, it is the samples which are missing.
+
+This patch only changes amd_pmu_v2_handle_irq(), where the warning is.
+I can send patches for x86_pmu_handle_irq() and handle_pmi_common()
+with the same approach, if that is how you want it fixed.
+
+>> +		/* Stopped by a group throttle in an earlier iteration */
+>
+> Nit: Can this comment be more explicit:
+>
+> 		/*
+> 		 * Group was throttled in an earlier iteration; re-arm the
+> 		 * counter without delivering the sample.
+> 		 */
+
+Sure, I will use that in v2.
+
+Thanks,
+Catalin
