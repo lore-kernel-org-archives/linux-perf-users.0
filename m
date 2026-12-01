@@ -1,68 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147331;
-	b=mIqCZkwzYtB06+rA5uHf0fmPKvcVg53zobvKqa1PAebWHYQECQBVW7eF2WYMAeq+yE2f
-	 bbyW0YATu1JHcB34WFeFDLTehauGnImLOXzRdQRfupSHlZNR+dUo4v4PfgPLfiNrZZMwV
-	 Bdo8Hi7ydrB86f3yvhuM3cVARLHvYHn/pvbiXTwCm1ONgQIvxXMG7S3XwtO7s5JUxV1HE
-	 DD53LP/JP7U39s+pulOtmpwjvCA9ke4PdJc4ETIkYu/nFsMxxxI22YSdioO8nAlqMEYJ1
-	 A+fMo6CGTFKVBdeHhbHDbB+rPDK7FukadNYcnZG5ldI/1Nrn4eJGy3hoa9kyfgm858g==
+	t=1796147332;
+	b=1dXUafQOHtGgYbzAWA4NRwV3lcfo44D/xFg/igDiMmrIMXvdX8JbX1j884MWFxsbPJwk
+	 oK3lrHy4mw68wBpXToqDx/HT3gBsXJMbpzM8ng8op/IXSP0S0lO5Gt4Jvl6z0wiq1D+5p
+	 m9au/AofZ2N0EfpHp6gRXe577Q4se07W5w9B0gCTECsepahjX4Z3Xs+SccuQ3UYODesHJ
+	 cad4xIsTaL4XE+T2Wx+6QWEaCwrRpaY0LADI0jQSyS4hVZzPXu9SHL2BLIKQNM6Kw2FVi
+	 j0j7e3rY5QTR15TcHX1CFlh1LGPVsO5eNeYbptNkZjRd9UBOLfmMvfBZBFSIR6/7qhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147331;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147332;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=eDffM7AB8QcbBQRiLRfc4+Yzm/AzafgwVKAHag3lBfw=;
-	b=UAWlmcQS1yCX4ts4Vkls8VB3gP64qMYCMbKDdREx9QmFAs5C/JN2hrto7Q+IamVEYkqQ
-	 13iuaGSrE7+iMIl04IpjiF3+S044F4Tlg9SZ6vFkRYzS9NPah+uf9ltNb4IV83KR3X5CL
-	 W804gsPX4ebS6cTKf1kI176JP98yIdd9rdAvC1bgW5K89TeOc38dSB8t+8zEcnKDXoveT
-	 nflvnf5HWjRaopIDDj6ZQxb9cbJcIDJGx88SRhNSnihtdf6dXF/W/GXT8ji43c1Ldsl/z
-	 fOkBM0TCk0uEzEzvVxzG/wWbBaIbko6wS67MkXgOeL9LlySya9dzMWUYvJ7ZJLos5sA==
+	bh=Paznvnw62DUcrxvLHI+l7gbmieiWaSlBjkXqvu+pWa4=;
+	b=q6g5SxNpFR83SkrgRmdBHrVjubyh2ev+FZCmPvqzoa6fS2bRSmEZv/0aRmyMO+4DBtf0
+	 neLtx+nUH9LqNyORk8ljAESI2iQEiPjFnwoXHLOWJRGgJo/kJzpUkA6ioORW6uXLQynnU
+	 wbvlO2HyWV5BoKrDwDQ+RklnhyzUpwChUF5VSAO9W9kEY5D11G70xNC3lGPbiMgPM4nH4
+	 3nr0ESWNbosDDGYf1tzm88c2ft9e3IRHxHQecLoFll5kbEtSPDulysmKI/zVJhe6stkxW
+	 OyScItz6HSW4ngfGuBNA6kBVPeysQJXTaqSb+/8yNWrK6wimbU0T8vf7xOA8PjT64MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O3eZBNY4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VKDWMCkC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2E87606A320;
-	Tue,  1 Dec 2026 17:48:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41F3B606A330
+	for <linux-perf-users@vger.kernel.org>; Tue,  1 Dec 2026 17:48:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O3eZBNY4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BC351F0089C;
-	Tue,  1 Dec 2026 17:48:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VKDWMCkC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B5B21F0089F;
+	Tue,  1 Dec 2026 17:48:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796147331;
-	bh=eDffM7AB8QcbBQRiLRfc4+Yzm/AzafgwVKAHag3lBfw=;
+	bh=Paznvnw62DUcrxvLHI+l7gbmieiWaSlBjkXqvu+pWa4=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=O3eZBNY41J/kEgvgvqI39/ilcbG6MyLGWleRT/98+QDEUqurhHStVzy3izHfXZHJ3
-	 WO8QWsbgYvGZu1FlYaKJ5LjIgbtuygknQcMQobZBWRZO18vEm07KxOQM/EvnTYOd7l
-	 7Nn4FLMhLGHL9aHxUSBQvy6rJ7lcMH+EgZfED5QxsQ8GvyslTy2Revo9rL2ztSF2qa
-	 Ps3yfFeimSwQ5zPU70yMP5036wacgF6P8UcjQAtufk5mT6+gh8/VnpudhOOgDpLsKD
-	 eDvu9+IkKmgHfe4cne5jQxtvhjNZsz8+RyKQMbBh2Do+idUa/EthRGpwZFrsaFc236
-	 nAuZNiJuqvUdw==
+	b=VKDWMCkCaz4GWC0hfoJoEx9DUHJ66RMQ1IukRYcVu7jCbn5EioT84MuoZDMd4klVj
+	 EajJx9OFWXJvypcyYkYda+aveF3iCuP62q7RPgz0lRm6q/+fdYf04STBwokGOKCPNu
+	 JpnKDM6bKT5hA3F3c0SAJw4gQmbrKEhFk6cC1ejSd+FIIog4MlxlPPdQaIhf+81CfQ
+	 T91QnGaG7BqV51EGhn7YwnfI9t76lzwnQEnh3hSBrq4LCi/+r+OVw/WNJSqvVLJrtL
+	 Utz7JIhHwvm2N5qo2nECsU3xLHwzi7Qhg6b7PLRUlUiax7pJcrS9zsJOgaZhCXO6fM
+	 SlYL1OkrlfuSQ==
 From: Namhyung Kim <namhyung@kernel.org>
-To: Leo Yan <leo.yan@linux.dev>, Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>
-Cc: Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Mike Leach <mike.leach@arm.com>, Leo Yan <leo.yan@arm.com>, 
- Will Deacon <will@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+To: Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: Ingo Molnar <mingo@kernel.org>, James Clark <james.clark@linaro.org>, 
  Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Mathieu Poirier <mathieu.poirier@linaro.org>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Suyash Mahar <smahar@meta.com>, Amir Ayupov <aaupov@fb.com>, 
- linux-arm-kernel@lists.infradead.org, coresight@lists.linaro.org, 
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Arnaldo Carvalho de Melo <acme@redhat.com>, linux-doc@vger.kernel.org, 
- John Garry <john.garry@linux.dev>
-In-Reply-To: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
-References: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
-Subject: Re: [PATCH v5 00/19] perf cs-etm: Per-thread mode fixes and
- snapshot wrap support
-Message-Id: <179614733058.2217980.8529843858213459433.b4-ty@b4>
-Date: Tue, 01 Dec 2026 09:48:50 -0800
+ Adrian Hunter <adrian.hunter@intel.com>, 
+ Clark Williams <williams@redhat.com>, linux-perf-users@vger.kernel.org, 
+ Hang Zhengyang <hang.zhengyang1010@gmail.com>, 
+ Arnaldo Carvalho de Melo <acme@redhat.com>, 
+ Thomas Gleixner <tglx@kernel.org>
+In-Reply-To: <20261128013144.16600-1-acme@kernel.org>
+References: <20261128013144.16600-1-acme@kernel.org>
+Subject: Re: [PATCH] perf bpf_counter: Fix the 32-bit build
+Message-Id: <179614733153.2217980.3516967569964460856.b4-ty@b4>
+Date: Tue, 01 Dec 2026 09:48:51 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -76,23 +67,14 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Mon, 30 Nov 2026 12:55:12 +0000, James Clark wrote:
-> Fix a few issues with per-thread mode:
->   - On nVHE, everything looks like guest trace instead of host
->   - Tracing multiple threads didn't really work
+On Fri, 27 Nov 2026 22:31:44 -0300, Arnaldo Carvalho de Melo wrote:
+> The bpffs hint added for the perf_event_attr map compares st.f_type with
+> BPF_FS_MAGIC.  On 32-bit glibc __fsword_t is int while BPF_FS_MAGIC is
+> unsigned int, so the comparison is a sign-compare warning:
 > 
-> After adding a tests for those, it turns out there were some snapshot
-> bugs not picked up by the other snapshot tests. That showed that the
-> different snapshot searches for Intel BTS and Arm SPE were inconsistent
-> and I think all tracers can benefit from using the same pointer fixup
-> logic, so that gets refactored into the common auxtrace.c. Then SPE can
-> just share the Intel BTS search as it was obviously copied from it
-> originally. IntelPT keeps the more advanced duplicate data search, but
-> in the future that could probably be made the common one and all tracers
-> would benefit from using it (except maybe BTS if it always has a very
-> small buffer, but I doubt the overhead of the duplicate search would be
-> an issue). For now this is more of a refactor rather than behavioral
-> change so don't do that yet.
+>   util/bpf_counter.c:394:43: error: comparison of integer expressions of
+>   different signedness: '__fsword_t' {aka 'int'} and 'unsigned int'
+>   [-Werror=sign-compare]
 > 
 > [...]
 
