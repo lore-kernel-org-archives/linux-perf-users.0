@@ -1,68 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796102542;
-	b=BUQJvYSVW5Y0k2F1+Xl3YefIwyaxB8/Pi7MT9SuqRHAM1ITaPVAQAapZHpA4V8zm/3ZQ
-	 O8f3Ho2Fd47QzAcUsrK+cEu8VqlJs1w1vy6Rrs0nHQ9vEqtkMH+JP9+K6Ode1O35n7Nt+
-	 A8JobCSMXygNODOL3QnxZIwGcuGWVRAXs7j04YdAJzidQ26HdiaCL0wpuxZ7oKNplq2Tk
-	 vZAMm33oBAyRpZ9sXw13dgthnjwHoCbgbzMdPAUE4aj6+7tksiaUllgP8WmxO0G1ZjsTX
-	 Lf72xxEPYLE4ByLD/l6zY4L2ZCC82t6FCJ7s65moi/reKaKWFXNcvWtCTu3Hgc1Satw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796102542;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=XxDNlB203UavRtlcKdm6NjzM9i183tWyDMk6ebdl2iw=;
-	b=d0rbVRDA8IadCxzns/+XpcAmg7sYZcQpc8MjsTuCGq5BWrBnvMjVeS/YOoUfoFq+q1Ds
-	 g5840vQyodRqAFX6fohtpME3jGM6T9EAsD+NMgNL3dtGBHwFneW+Rh/rZ4CxTsMK9Whh/
-	 CC7qyalunyJoSU7XYLJvbEgQTiDRYb3z4n3wvf3IJzUUnu8AdyywxmpwYCHRU3bQF3ruj
-	 p8EkEPs/LgstOLxwC24vKmsbNUbfCRWwiR32Add99wt+eun3k5M+bQ6Pq5P4f7ST4+cj5
-	 JJPkFU0d/mBjiAmIYYqNl62XxH9NcYbVOiY3s/qgOtfK6mfbsODxvQmZ4xVCq3elJag==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lSOuXvWD;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796104947;
+	b=qQG7G1kfbaIhXDnbVgCpRwYlS2fat5AMARU7Oy+XDQebjp4sF5sQGqnuqigvY4UheBkp
+	 dC8bhTxra+PES1e4Wy66m561OCGx0CXbNw9XbK/6n0PRVKWzj+MigoA6Bswq2p05HT61k
+	 GLpKeuOQtWzTGo8r+KFUpQ+hC0jvCwcr4MfUB8d6pY7x69+u6FTZQEC1Kc6qRGiQpjk8p
+	 QxARJpHx+bKl9F44uiDBE97YtVbqNh2vozKUDS2tyLyonRwgVJcsSGcakxgS1w+Aw2Neg
+	 Gcstr4f2EMD1Di8MZGlfEoSE1EsD/jkcQ/+x6Kc3JRXipg5KeyV4Rzgaid2dmZLFztA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796104947;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=4y6dq2ktUT0heC95bNIh1g121lnFb9KQx4Uw84/0tz8=;
+	b=K1ZklVlnJMBBuOS7YlR1lWfn/yBdhB1+2XQeasgSbCEp49AAtAYUTNsI1XSi/gnULZSn
+	 Ya4qZDllOKf7rkVpuLOc+3dj4T2VXgQNadOUo345byateC5K1XXjGuU8vy2XywtnwJcJr
+	 KjngqQ2X5MWfdj0uW7gxqxYtN6HUDT4e60Mj+SMTeAG8N7O0TmwrgsSYHNF6C21UuQULE
+	 nc+VO5/Y5qEEg7UZT9kdMfNu9uqMSWGRjl2pE4FyewBGWDVY/LV60lDpQvJ9Y9cFUcLDd
+	 qBWibFob472SZhDu4EkMzBxlkvO+lbIgM0zY1Gv+YTl5P0sGZh2ciRVOVN0d3oxDHFg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=d1LtBcPQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.70
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011070.outbound.protection.outlook.com [52.101.70.70])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2CBD606A325
-	for <linux-perf-users@vger.kernel.org>; Tue,  1 Dec 2026 05:22:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2CBD606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69087606A320
+	for <linux-perf-users@vger.kernel.org>; Tue,  1 Dec 2026 06:02:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69087606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lSOuXvWD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796102542; x=1827638542;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=XxDNlB203UavRtlcKdm6NjzM9i183tWyDMk6ebdl2iw=;
-  b=lSOuXvWD7BUalBUS/0ri8e1C0dg2JxFcCCyXGm82p/6Om70aF59I8Hfg
-   98/v4Yvbo6SVftx/AnrWrSpkgHKjEzCtaBF4Ipwd7j9N+9LfR64NrrKvP
-   q2YrZnhkRzsVdZ3i0c5ULxI8QZwX5L0FD4Z3MH4/tSdcYoPmUKApUrWMk
-   cFH4BHELxUwr8wIN9WPDc11f+k2LmFg9QRErgCIA9e4smc9Ydz5wYH59p
-   bmNrJBodh19lKlWbncL0JINh8wYvNE73r0Adr3ksYDD5oYKfrKuXATt/2
-   aODA5TV1yYUT9WjmhxdGh4rsfUuEg+5KgM5wjn9Sifa5OZqUExpr8U/l6
-   A==;
-X-CSE-ConnectionGUID: YOUc9m2FSLqr6CB18qz6Ww==
-X-CSE-MsgGUID: ZXYPzV1ySLSyllbR0x8TRg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="5027912"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="5027912"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 21:22:22 -0800
-X-CSE-ConnectionGUID: KAfPeqHOQj+0uAwhYyqcXg==
-X-CSE-MsgGUID: /Dgdt7b6TImKMhu01t2SXQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13447790"
-Received: from unknown (HELO [10.238.2.182]) ([10.238.2.182])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 21:22:19 -0800
-Message-ID: <756915ef-0bf3-4142-8add-cc89d0b4c9b7@linux.intel.com>
-Date: Tue, 1 Dec 2026 13:22:17 +0800
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=d1LtBcPQ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KT9zBaBdCXU/Z6TJCrkEf4Prlg+QlPtoKdyqVIJLigrVHs7NSjw3VltGi+XVg6AoUzOnAnDqNPpW5D2XRRinCVuNjpK8eZKbnor8q71IKMVQuqhz4ZTT8uMgO8lrV11VI1BfSl4Pvy+BVJ1bslTNxWLctzCYVQPG6q+2znMSO+nvyXuaD2BH8adxD2qFu3d2hI66qRPdeOg/B5rvw7FUgjyM1ic8YwPNgza6rIgLLBFLfO1FKktI36T628jYGVh6gw+bjl5qEsYP3gKHDUiPE1s2U8JRC4HpEDRtFFL77yustefuqBTrxa32/fpD+e1GX0m8RDUG2FieSe55l4EcFA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4y6dq2ktUT0heC95bNIh1g121lnFb9KQx4Uw84/0tz8=;
+ b=NGRdhc2cn7MNXTqywfReys/GrJqBlBLP2r1LNVdTaet6WCjRLki6qzvdYad+XzDUay4fQS0bVeINoJ6xlggDpBRsVbudDN7kRQSf1/HbUSvZYjavjGy+/mP4dKcWYzqzH7Raz2gV8TW9ehs/tsOSU0WCUOabsLat4/VuYk1HYI3EsgVkg7li8JZmhYeaJrPAV/zcYzQhkuWFXU670FynjKKpl6ir+zhTOQBr8X/whAQFsBxn9hoFtlcuwzY0/67l0d5HIUuaeOZfoKE7UgAzL/lo8bx5iHjqQdGGevI8wRsNpPAUEwPenEgyn8dlj9b+HCAezt9aYs/LeSsosMtpZA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4y6dq2ktUT0heC95bNIh1g121lnFb9KQx4Uw84/0tz8=;
+ b=d1LtBcPQAB3omKcat2809BNr9t4K3Z3a+t3A3qJKTK/19KnDju0iBG/NnYJCImOodVlpKXGUYS5wsZKErkrHscs5RdlBDkJbTCm9GW5Q9XFik+bHemo3ezXpS1UF+8UJn5MFsQScs0xxNyYJRU749UfGaUOEF6ku1H+jTexGSkfggE3XGNjvEIhdVs9bcNsu0/qBu8M9ceNyqq/dP3rVCA9VjN3l0YTRHXHJ1h/tDxIai28upNeBd3gpipWwPyZUIN0saSmB0PtLGOGBstwrQ2CqclykyNuY3+vnhqaKrwi7FeyOttEO6ZjcSFlT0QU5V9GBL2vdy4uCPO7+7ptTmA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from PAXPR04MB9422.eurprd04.prod.outlook.com (2603:10a6:102:2b4::21)
+ by MI9PR04MB524225.eurprd04.prod.outlook.com (2603:10a6:290:c0::24) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 06:02:23 +0000
+Received: from PAXPR04MB9422.eurprd04.prod.outlook.com
+ ([fe80::54e:28bf:aa85:d25d]) by PAXPR04MB9422.eurprd04.prod.outlook.com
+ ([fe80::54e:28bf:aa85:d25d%3]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
+ 06:02:22 +0000
+From: Xu Yang <xu.yang_2@oss.nxp.com>
+To: Frank.li@nxp.com,
+	will@kernel.org,
+	mark.rutland@arm.com
+Cc: s.hauer@pengutronix.de,
+	kernel@pengutronix.de,
+	festevam@gmail.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	imx@lists.linux.dev
+Subject: [PATCH] perf: imx9_perf: correct event IDs for counters 9 and 10
+Date: Tue,  1 Dec 2026 14:07:23 +0800
+Message-Id: <20261201060723.1610435-1-xu.yang_2@oss.nxp.com>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI2PR02CA0016.apcprd02.prod.outlook.com
+ (2603:1096:4:194::9) To PAXPR04MB9422.eurprd04.prod.outlook.com
+ (2603:10a6:102:2b4::21)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -72,162 +100,101 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: perf_event: avoiding gpf on rdpmc for top-down-events on hybrid
-To: Ian Rogers <irogers@google.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, x86@kernel.org,
- Vince Weaver <vincent.weaver@maine.edu>,
- "Liang, Kan" <kan.liang@linux.intel.com>, linux-perf-users@vger.kernel.org,
- Stephane Eranian <eranian@google.com>
-References: <b0b0ae91-785e-64f6-348a-ca6edd448b74@maine.edu>
- <CAP-5=fVivxz-TPVap6-+6U=ueU9W9fdZSH3w5F7e-h=uN--8kA@mail.gmail.com>
- <CAP-5=fVa14Y+0a=nrxo85uEOHfiEJRbQXt6fOV7E3dQJDf4fdQ@mail.gmail.com>
- <2c759cfb-41b2-6f50-e893-1545a965d106@maine.edu>
- <CAP-5=fXHgzhp6=xrVi1GK6gO_dtVAAStK__eKKoaAvvge4oNow@mail.gmail.com>
- <CAP-5=fWYfMe8y-xcZkkEnppA11+H0r33Xnn0Mn2d4_y3dortmQ@mail.gmail.com>
- <20250617181738.GD1613376@noisy.programming.kicks-ass.net>
- <CAP-5=fUbEuwHKOAJhvgHbbfg_f=KcED=9a94ra++cPbNLJP5BQ@mail.gmail.com>
- <20250618084522.GE1613376@noisy.programming.kicks-ass.net>
- <569b3882-5862-4f6f-96b7-302910e2cf4e@linux.intel.com>
- <CAP-5=fUq_t1Rp11gsxZVvxRh0jKFk8gKtZC92uGWBECDSaHgzA@mail.gmail.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <CAP-5=fUq_t1Rp11gsxZVvxRh0jKFk8gKtZC92uGWBECDSaHgzA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PAXPR04MB9422:EE_|MI9PR04MB524225:EE_
+X-MS-Office365-Filtering-Correlation-Id: 31bf1f89-e174-499f-abbf-08df4f70aa4f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|19092799006|376014|10067099003|56012099006|261026140227099003|261028144727099003|261021121427099003|261021123027099003|261022105027099003|261102123227099003|261009223027099003|18002099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	P3ZIYZFIznn12to5ZfpbFNn6iXLiMEgc7ETXekyfjcwTwgxjEg22xBqdDbJtpNnBUS7jkiYT/aeDBKU3+zufgsqB27MmhMcdAz2LCZhTqf4KyTsIxdu63fv96QzMUPA9Hd/bUwcoya6v+Jf9dAkTlePZtYjDc/3pAtpWBl9xAlGPKh/+4QKC9Rz9418FUXX2R/FVyZJ/auHvJN4mN2u8F/IFriLxct1A/wBMvzQmXRijG67wi9Xditz3S5nhJEVnX1oCDKH55UtOMPcVCPcAB6cfBhV6C4BbVr41vmJgT4mCPo9RsSx3YcnNfXejLpAd99QwgMEd4uLoHgN38LTYoy2JpMJGPvmwpqqvildVQd/eWzdHnqbn86D4o1M9PybF6w/49iYC9YM5O0iTyHiggYM6soPXQY1Ex6x3NS7ohzMZPLHYPBHlKMEPgtxrpFxEvlcCV4fMZd3DKQljbwPHkblins54WfWKZ8yC0cG1b0hTtwBYqSigiB0+HEIM6PfeM606lSqPtEL5ZkEcJh/t7808/iwA+iyLZ8lKcC21dlKj2aLwCESjI2O7qCHuoO2NDWLOB2YI3hZNn1GFjziQ3a5EOToKGLnpdsoZzNm7CT23urCSxVMnTvaf/s13rzi4ryOivg2l6z6MZ0XxCkt9Bw7Vd4XfWXyacN0la+FzpUs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PAXPR04MB9422.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(19092799006)(376014)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261021121427099003)(261021123027099003)(261022105027099003)(261102123227099003)(261009223027099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?jBkqo3USfu4IoYmDJMdzno3VTgbj/Zhbr5OZ9bT7lCGP7EtRljOX7BccFQrL?=
+ =?us-ascii?Q?eIvqqXyP111+QBbr+Kv9ZA4/Uh2mgHBSyGc4fDctU3OxbggIVO7bv04QQ0R4?=
+ =?us-ascii?Q?J8ZButO3fgtkVR9V8okgfCh5NaCYiLNcabHBZPtjpqIB5/DntgA4IF88AQna?=
+ =?us-ascii?Q?PSMz5MIJllw4K1xDnDdePfxxYWWRhuIO4O5GGOxwcvMN+MS9O6gJU9KjVbLa?=
+ =?us-ascii?Q?YYE+Sb1ZpPvtfR2ZRVIblhN160jKOG3x5DAFGGxX6uCOF2iCuxMTfQJ8fntM?=
+ =?us-ascii?Q?XakJDeZWQYRVrfjJ1MniisCoZqKGiXNKmHuJZOkaQ9hSSy0Rhdu4pV/h2Drj?=
+ =?us-ascii?Q?+Fh7Je0NdlWsVL9uKmNPi8xBwj0/tl3LEN9KnwDe58SMRgZ8NykynqFUCU+r?=
+ =?us-ascii?Q?WjWFCjl6Hl27OBg8b31GKq5qm16O99Ny2ZinfbN1QJK0R+HWy5kaQjhaaxDV?=
+ =?us-ascii?Q?spFEIZlhU6M/DtfslJOuVLzgxriihFDkArcrTXpuAbAenWYU/oBkCUcjncI5?=
+ =?us-ascii?Q?8bLuRJenyawJyIUpezIsJmk+hTPvd93FtZxZDgU71npBIuQo9U2m5voVcB64?=
+ =?us-ascii?Q?c+giH2B8L20gSWrW5TJpaL/GZG0CIUxBqNBjMj6cry/vGdY5/NBIYVu8IWFp?=
+ =?us-ascii?Q?zs6ZV8NIpyKZ/8E2hTylolwzRXisUkQfj/FaJPQ3BQ+ERjsEFJ437k+Jj/Fk?=
+ =?us-ascii?Q?hgAfMt3A4oCJrunICFco5n6Wq+u6H1DmKCTeTNdkejJWj38xycTqBa12t/Xv?=
+ =?us-ascii?Q?mSa5UKgifV2FCQ8RzXpBbn0GyTdIAmH/zc6j1URWGO9Dau9est4ytB2MfrZf?=
+ =?us-ascii?Q?ftUZwjDwiP+Vqpw/B8ZiKNzq1TjTP+gJ+j44rzIr3iGy9jMysLwWqHZ8T+YK?=
+ =?us-ascii?Q?ZBpTetNzGbelKWNP9i0rRoR94tr4BYm2/fROp2tMmskje1O4+ZKFvjCATdzt?=
+ =?us-ascii?Q?5N+htV4TZ6965zOyScbNFCKr9nb0VT8yQZCujIt4QDx3RbnPP+K8SZf0lc6z?=
+ =?us-ascii?Q?psxtaISSUg0A6B3PT9RZbScEyvWprlH20eqrAaSSqplaIFbudeyXIDDIY3jL?=
+ =?us-ascii?Q?bkaet0iDh26dSpyCTzZrStT1YdAkke1s7TJy1cxcifp1ey9pRGs16wj+nrjo?=
+ =?us-ascii?Q?oXu2V9lvl8OyitCpxnVNa59PhKaV0Ds6H3SZoKvpkT9FMoM+q+xTCBDvGRVD?=
+ =?us-ascii?Q?zoCf/yVvIeoUfJuVqSZSsFwx/pzn5ok9vGCg+rdQeLx99AmQyHEYnLcTdIM4?=
+ =?us-ascii?Q?S3IHKGRPuBXGKk/6u1pDdFzz21dJq30nzYHpDWeXye28OuKjRJnbKfge/qrG?=
+ =?us-ascii?Q?xkxlnNMNGOBJm3v1CnfLB0u9Ie3Adl5wZtwAx5pxfI/1WcJRaFVZLWTYNfds?=
+ =?us-ascii?Q?njEL5dgKZKhf4+LfuoPj/EdAuxARmdiOiyy3/mNM63l9/nNQtrtjPKsnN0tQ?=
+ =?us-ascii?Q?xqz6sec6eczHy5LNqVCivchcx5EmM6iorRuWxsa4uvE53SCu1zV5bLaQfdCG?=
+ =?us-ascii?Q?EUs3za86hI3pBORaalaEfAzSBqWxI3d6/QD9xWz4ogzd9OHYhoGRXxG4nZEy?=
+ =?us-ascii?Q?ZxUV/EFdiZivHp/W5BfbRY/p/hCCAUP1M2/jXfSQKamEvfjOZWl11um4CQ5A?=
+ =?us-ascii?Q?Jxyb5ohUbDb/exujIprmf8bg/9XUqCpad/9fhtGCH+ZrnVTt66Mx9oKAwxc0?=
+ =?us-ascii?Q?lCMuZ1aXMKSrHmQ2RutdbHsu0PQm50eV9yfZGV0LpKe/YU2Vdw4g9K+zmRdp?=
+ =?us-ascii?Q?J6zMpP0tk3wK7Dt+asHuDTinQ1V5CgoNNmV8VRbPUbFF/byPq+1J?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 31bf1f89-e174-499f-abbf-08df4f70aa4f
+X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9422.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 06:02:22.7816
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: H4y1IYSY6vEz+ogY8uRJqgs7JUJK2zG4zNIq6rKAyl8RBWFmwCagy/6cYm6Jkn2EQLPS8XcL/Zx6f9OJY3xLmvxNOO124arzcLZ10HVgBCKR3ruo7K/HcVNXqF5JuFEd
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI9PR04MB524225
 
+From: Xu Yang <xu.yang_2@nxp.com>
 
-On 12/1/2026 2:39 AM, Ian Rogers wrote:
-> On Wed, Nov 4, 2026 at 10:17 PM Mi, Dapeng <dapeng1.mi@linux.intel.com> wrote:
->>
->> On 6/18/2025 4:45 PM, Peter Zijlstra wrote:
->>> On Tue, Jun 17, 2025 at 01:36:40PM -0700, Ian Rogers wrote:
->>>
->>>> Thanks Peter, out of curiosity, how does the RDPMC fail? If an event
->>>> were rescheduled (even with RSEQ assuming the CPU the thread is
->>>> running on doesn't change) could the RDPMC with the incorrect index
->>>> also fail?
->>> So the problem with RDPMC is that it will #GP when used with an invalid
->>> index.
->>>
->>> Normally, when counting using fixed or general purpose events, this is
->>> not a problem, because every CPU in the machine has those. So while the
->>> index might not be the event you were after, the instruction doesn't
->>> trap, we observe the sequence changed and retry the loop. No harm done.
->>>
->>> But for the top-down thingies, the P-cores will have a RDPMC idx that
->>> the E-cores do not support. Using this index on an E-core will #GP.
->>>
->>> So the following situation:
->>>
->>>       CPU-P                           CPU-E
->>>
->>>       do {
->>>         seq = pc->lock;
->>>         barrier();
->>>
->>>         index = pc->index;
->>>         count = pc->count;
->>>         if (index) {
->>>           width = pm->pmc_width;
->>>
->>>                       <migrate task to CPU-E>
->>>
->>>                                           rdpmc(index - 1); <-- #GP
->>>                                         }
->>>
->>>                                         barrier();
->>>                                       } while (pc->lock != seq);
->>>
->>> Where the task is migrated from a P to an E core after reading the
->>> index but before doing RDPMC, turns fatal.
->>>
->>> When we use RSEQ, the migration will abort the sequence and the RDPMC
->>> will not be executed.
->>>
->>>
->>> Aand... while writing this I wondered why we don't simply fix up the
->>> fault in kernel space. Something like so...
->> If we silently drop the #GP for invalid rdpmc index, it would make the
->> kernel's behavior inconsistent with what SDM describes, "Specifying an
->> unsupported PMC encoding will cause a general protection exception #GP(0)."
->> It may break users' default assumption and cause some issues.
-> It could, and users could catch the signal and deal with the issue
-> themselves. That would be very messy and inherently racy. Since there
-> are no known users of the exception can we add the cleaner fix for
-> userspace?
+The event IDs of several events for counters 9 and 10 were derived from
+an earlier RM revision that contained incorrect values.
 
-The difficulty is that kernel has no way to know if the invalid rdpmc index
-is intentionally set by user or not. Some test cases may intentionally set
-an invalid index and validate if kernel returns a #GP.
+Update the driver to use the corrected event IDs from the latest RM.
 
-I don't see there is a good way to fix or work around the issue from kernel
-space. We could still have to fix the issue from user space. An way to fix
-this issue (what AI suggests) could be to register an rseq critical section
-around the index load and the rdpmc instruction, then if migration happens
-in the critical section, then rdpmc index would be retrieved from the new cpu.
+ - eddrtq_pmon_ld_wrq1
+ - eddrtq_pmon_3_4_full
+ - eddrtq_pmon_misc_mrk
+ - eddrtq_pmon_ld_rdq0
 
+Fixes: 55691f99d417 ("drivers/perf: imx_ddr: Add support for NXP i.MX9 SoC DDRC PMU driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xu Yang <xu.yang_2@nxp.com>
+---
+ drivers/perf/fsl_imx9_ddr_perf.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
->
-> Thanks,
-> Ian
->
->>> ---
->>> diff --git a/arch/x86/kernel/traps.c b/arch/x86/kernel/traps.c
->>> index 9f88b8a78e50..90391526acf7 100644
->>> --- a/arch/x86/kernel/traps.c
->>> +++ b/arch/x86/kernel/traps.c
->>> @@ -677,6 +677,43 @@ static enum kernel_gp_hint get_kernel_gp_address(struct pt_regs *regs,
->>>
->>>  #define GPFSTR "general protection fault"
->>>
->>> +static bool fixup_rdpmc_exception(struct pt_regs *regs)
->>> +{
->>> +     struct mm_struct *mm = current->mm;
->>> +     u8 buf[MAX_INSN_SIZE];
->>> +     struct insn insn;
->>> +     int len;
->>> +
->>> +     len = insn_fetch_from_user(regs, buf);
->>> +     if (len <= 0)
->>> +             return false;
->>> +
->>> +     if (!insn_decode_from_regs(&insn, regs, buf, len))
->>> +             return false;
->>> +
->>> +     /* RDPMC */
->>> +     if (insn.opcode.bytes[0] != 0x0f || insn.opcode.bytes[1] != 0x33)
->>> +             return false;
->>> +
->>> +     if (!atomic_read(&mm->context.perf_rdpmc_allowed))
->>> +             return false;
->>> +
->>> +     /*
->>> +      * So userspace RDPMC is allowed and took #GP.
->>> +      *
->>> +      * This means they got the index wrong. But per the ABI described in
->>> +      * struct perf_event_mmap_page; this means they'll also fail the
->>> +      * sequence lock and will retry the operation after re-reading the
->>> +      * index.
->>> +      *
->>> +      * Fake out the RDPMC by returning all zeros and continue.
->>> +      */
->>> +     regs->ax = 0;
->>> +     regs->dx = 0;
->>> +     regs->ip += insn.length;
->>> +     return true;
->>> +}
->>> +
->>>  static bool fixup_iopl_exception(struct pt_regs *regs)
->>>  {
->>>       struct thread_struct *t = &current->thread;
->>> @@ -812,6 +849,9 @@ DEFINE_IDTENTRY_ERRORCODE(exc_general_protection)
->>>       }
->>>
->>>       if (user_mode(regs)) {
->>> +             if (fixup_rdpmc_exception(regs))
->>> +                     goto exit;
->>> +
->>>               if (fixup_iopl_exception(regs))
->>>                       goto exit;
->>>
+diff --git a/drivers/perf/fsl_imx9_ddr_perf.c b/drivers/perf/fsl_imx9_ddr_perf.c
+index a3d9287fc774..fae0e5ca24fa 100644
+--- a/drivers/perf/fsl_imx9_ddr_perf.c
++++ b/drivers/perf/fsl_imx9_ddr_perf.c
+@@ -313,12 +313,12 @@ static struct attribute *ddr_perf_events_attrs[] = {
+ 	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_1_4_full, ID(8, 65)),
+ 
+ 	/* counter9 specific events */
+-	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_ld_wrq1, ID(9, 65)),
+-	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_3_4_full, ID(9, 66)),
++	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_ld_wrq1, ID(9, 64)),
++	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_3_4_full, ID(9, 65)),
+ 
+ 	/* counter10 specific events */
+-	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_misc_mrk, ID(10, 65)),
+-	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_ld_rdq0, ID(10, 66)),
++	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_misc_mrk, ID(10, 64)),
++	IMX9_DDR_PMU_EVENT_ATTR(eddrtq_pmon_ld_rdq0, ID(10, 65)),
+ 	NULL,
+ };
+ 
+-- 
+2.34.1
+
