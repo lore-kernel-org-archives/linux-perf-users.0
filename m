@@ -1,55 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796085729;
-	b=4Clae/P4YpY4pg9KPFN3N0dd8aO9O+iCc+uQ3K7/nM6SdMUsvsenOrVaQ6MOaQ3AbFwX
-	 sVN7JthPzLo34RgO6XASYapPeTtPmLGvhhJOEcfGpInJ+7uL2K1HkkGi3PblkDzJ0SzT+
-	 lvsEOV555MzzdR0ldM3lYQydyH/sz+pYzPCDGToOHy/gd51HjgUZfulpVzmvY3fP762jE
-	 8mJqpQWKMokrNpfcDrciEIf+5KE0wj2+HBb+cdKOphtf8mrOprrFx/bXW9MhO0JrNFaW9
-	 FfgAzKF06DzrB7qGxJskY0UMRBkc52/ZEoylW3AZNVSJ/r75/EG0NBMqb1qGcQD6vWA==
+	t=1796085914;
+	b=iZIHm8YgcR6hpPVxNZflqyb+if1+sH26Ab6QNIqcFLtRpuG9O6dagonjv6iQ7lJgOu9O
+	 UpyZUSEVNe8RLtXBx0Z/No20LjwmUAH0bAc+7qvD71Y7NPdx5iCzEFtXp3JvVqTFuCuzI
+	 OqJ+GVVePkenKOQuhKN1laSVlXffIKOjuGOAJODMZuhTLZxiZrf3AUoevVSxE7QVVcCjP
+	 +1jh+kb6lMQaR4IiZivVyDfZwoaiIMeDuMzkbHsZcFKjjpZHsmCjsdg6D+Pdi6WCo9cyj
+	 uY2b9xicjBAuquv/phA8cJRhiW63CRKWPJSwIzyIYnhN8GuAPK8D40zkAZJWL6i0ZJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796085729;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sVFffHcJ/C/+vDOd81scXJDAzJQ48hFuvTQHBNL8Hho=;
-	b=stxBr8lB9+E2yPjOdr+SvjaqNA4SXuvR3qOyUn/DDVC+nbr2cudCM8oIRf/4DpiHfmbx
-	 4PPmrBNP+kSjPpmwdwfD4ZYuCijJi6V3iaYhTlw+eEQgwcw4rHTZ8ab0BG5OlbubvxDEW
-	 6t9XkmPkwyZh8fIwZ+Of+spq2rWoKC6URwnuUQ2HefwTmmeUCvC+dXpEINMphu8pLmomU
-	 jLChsGHV3/qZ1fzHWpYOGsMrYdUaolpsmcqQ3p+eFPh13iXQmcv/NXMVVHPr8nWdomc1y
-	 RdvjvFdmHFFjJyCcF0bs5mUVpsHUYk/XsckWEZBEV+7dJFRn4h+yo8prI3HwvHFyEnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796085914;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=AAUDXVFIWm4OucFHHagSl9cUqSeaxRZ8XoNa0JtJ+Vg=;
+	b=K1d7aicaf5i0Bhh1SwMTMDWNKuO2X6LjyOAOX4AvEdZTcShv39ExTfkKY3PEKo5AAbsM
+	 S5oxe4GLey1gt1XcYmqXw2ijgVjwiddZ2VxfhNZdIDXBCR3xZsR5PE3zokmgCthSJOGTQ
+	 IlFPp/6+v/3J8W34mjusslGXbY6R2nWMONVr6KgQVrHV90V2kVUNLGzCQWXP7obPoXUI1
+	 APZMeJ3yrcBtptDKzsMP/UNc1NVecZbXBRP16deKiWCRQq9Au+eCx3/tsTwa6mY8KTmNg
+	 bQ+qhje4R+SYT/qviFLfw+UO4loNdcyVJ4uC2xONcqu1JOMQkiotQhYhjBDx6/YV/qA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dDDXT8Y+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NAy4k2HY;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 822FB606A334;
-	Tue,  1 Dec 2026 00:42:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCAC606A31A;
+	Tue,  1 Dec 2026 00:45:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FCAC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dDDXT8Y+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E9061F00893;
-	Tue,  1 Dec 2026 00:42:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796085729;
-	bh=sVFffHcJ/C/+vDOd81scXJDAzJQ48hFuvTQHBNL8Hho=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dDDXT8Y+jsBgiFET2WP7aBPdHpQzhnrqgkEMvNIasIdpLuvQncBMLg9NKBbWAAH/E
-	 bYMNsqoKivjgpJ1Ksu3j2KI6Z145U3hAZvigmwB7KYHKcz8+t7Ulk+nJfh5i35XMZG
-	 XROdLxnGRayktJ+R/Kp+rPEqp3pAwuvioJkP2DJlqh9glUBEE57zt7im4OQC5sSph9
-	 13LR7Grw6FrR5SCtLuPzGfrWRNBEXfmiGXNMBSDhEOLjUQRMtjx4t5q9Poe0cz96iv
-	 b1RJpSsgv1jpTPv1HJO0jKwpU0YfSsQyt17fD9DVZYrNkkxdudmAeCl8ccYIQKeEa9
-	 pNCb/IeJSd6fQ==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, Oleg Nesterov <oleg@redhat.com>, Andrii Nakryiko <andrii@kernel.org>, Nicolas Pitre <nico@fluxnic.net>, "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, Jan Kara <jack@suse.cz>, Stephen Smalley <stephen.smalley.work@gmail.com>, Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>, 
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, linux-mm@kvack.org, selinux@vger.kernel.org
-Subject: Re: [PATCH 1/2] uprobes: skip mappings not managed by core mm
-Date: Tue, 01 Dec 2026 09:42:00 +0900
-Message-ID: <undine-1796085720443049537-a738eade6c72ea69@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261128-cow_pfnmap_pgoff-v1-1-ad3733299f24@kernel.org>
-References: <20261128-cow_pfnmap_pgoff-v1-0-ad3733299f24@kernel.org> <20261128-cow_pfnmap_pgoff-v1-1-ad3733299f24@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NAy4k2HY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796085914; x=1827621914;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=AAUDXVFIWm4OucFHHagSl9cUqSeaxRZ8XoNa0JtJ+Vg=;
+  b=NAy4k2HY8C+4x1jN8bXiJZxiwbTAwNhOU+GmHBUiQFnrFqqnBjp3IUON
+   yYfwzmkH0++xgBe1VTqb2iC4Ft02ihBKbdi4iIkeFOjHBxqYkJ4WL1cp+
+   bOsn5HXOaayFrs/tPqJEoEZOdFz7UzJX7+5wN37zuEpocZV4eC/U3WgtJ
+   kfEK2j3DqeSKfuRlsOC1bVIBREoxZRkpRAp7Quxp4NeaWtWcPxQD1MbTX
+   KFFGlLKG2f9rUoEjvndw1XObl6KgOzjgCtFrdtNoCkqEMoTUBCx3WtFzB
+   QhOSx+BFf/9CV//xzzuUWqTE+iBaVfZs6vIeE5+tUM2xgeuZa6ydGNr9R
+   Q==;
+X-CSE-ConnectionGUID: bBQUAkyiSiuJe9lRwRkNmA==
+X-CSE-MsgGUID: v4uG8Qk7TyediOQfWCLDTQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4845868"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4845868"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 16:45:14 -0800
+X-CSE-ConnectionGUID: CcCMXRsGTTGQzD9wH8W3jg==
+X-CSE-MsgGUID: ZtKuds/FR0WUP48riTHhlw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="13678307"
+Received: from spr.sh.intel.com ([10.112.229.196])
+  by fmviesa010.fm.intel.com with ESMTP; 30 Nov 2026 16:45:07 -0800
+From: Dapeng Mi <dapeng1.mi@linux.intel.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Andi Kleen <ak@linux.intel.com>,
+	Eranian Stephane <eranian@google.com>
+Cc: linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	Dapeng Mi <dapeng1.mi@intel.com>,
+	Zide Chen <zide.chen@intel.com>,
+	Falcon Thomas <thomas.falcon@intel.com>,
+	Xudong Hao <xudong.hao@intel.com>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>
+Subject: [Patch v2 00/16] perf/x86/intel: Fix multiple sampling and PEBS bugs (Part I) 
+Date: Tue,  1 Dec 2026 08:36:52 +0800
+Message-Id: <20261201003708.1806748-1-dapeng1.mi@linux.intel.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -59,144 +90,104 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On Sat, 28 Nov 2026 23:15:10 +0100, David Hildenbrand (Arm) <david@kernel.org> wrote:
-> Uprobe writes breakpoints and updates the reference counters of SDT
-> markers through GUP, which refuses VM_IO and VM_PFNMAP mappings, and which
-> cannot access the parts of VM_MIXEDMAP mappings that are not backed by
-> "struct page".
-> 
-> However, valid_vma() and valid_ref_ctr_vma() never excluded such
-> mappings. For example, cramfs XIP file mappings use either
-> remap_pfn_range() or VM_MIXEDMAP mappings. For such file mappings,
-> enabling a uprobe fails with -EFAULT, and disabling a uprobe that was
-> enabled before such a mapping appeared fails with -EFAULT as well,
-> leaking the uprobe.
-> 
-> Further, since commit 83e3dc9a5d4d ("uprobes: simplify
-> find_active_uprobe_rcu() VMA checks"), the uprobe lookups no longer check
-> the VMA flags, assuming that a trap instruction in a VMA implies that we
-> installed a breakpoint there. But we never install breakpoints into
-> some VMAs, such as MAP_SHARED mappings. If the file itself contains a
-> trap instruction at the offset of a uprobe, executing it in such a VMA
-> will find the uprobe, and instead of delivering SIGTRAP, we let the task
-> loop on that trap instruction forever.
-> 
-> Let's fix it by only considering VMAs managed by core mm, using
-> vma_is_mm_managed().
-> 
-> Move the existing VMA flag checks in valid_vma() into a new helper
-> valid_vma_flags(), and call vma_is_mm_managed() from there.
-> 
-> Then, check valid_vma() also in find_active_uprobe_rcu(), and
-> valid_vma_flags() in find_active_uprobe_speculative(), essentially
-> reverting 83e3dc9a5d4d.
-> 
-> In valid_ref_ctr_vma(), only call vma_is_mm_managed(): using
-> valid_vma_flags() would be wrong as we don't need exec permissions.
-> 
-> vma_is_mm_managed() refuses VM_PFNMAP and VM_MIXEDMAP mappings, which
-> covers VM_IO mappings as well for anything we would probe. For example,
-> remap_pfn_range() sets VM_IO together with VM_PFNMAP.
-> 
-> This has low urgency and is likely not stable-worthy.
-> 
-> Fixes: 2b1444983508 ("uprobes, mm, x86: Add the ability to install and remove uprobes breakpoints")
-> Fixes: 83e3dc9a5d4d ("uprobes: simplify find_active_uprobe_rcu() VMA checks")
-> Cc: Andrii Nakryiko <andrii@kernel.org>
-> Cc: Oleg Nesterov <oleg@redhat.com>
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+This series resolves several recently discovered sampling issues,
+alongside a few potential bugs highlighted during the Sashiko review.
+- Missing validation for 'bts_active' prior to handling BTS events, which
+  could lead to kernel crashes.
+- A lockdep warning regarding a missing 'ctx->mutex' hold during LBR
+  counter event initialization.
+- PEBS sampling failures following CPU offline/online transitions on both
+  legacy PEBS and arch-PEBS.
+- Missing calls to x86_pmu_update_perf_regs() on multiple PEBS/IRQ error
+  paths,  presenting a risk of out-of-bounds memory accesses during SIMD
+  register sampling.
+- Stale or incorrect counts reported by PEBS events on platforms lacking
+  counter snapshot support.
+- Incorrect count and sample period calculations for non-auto-reload PEBS
+  events (typically used in sample frequency mode) on arch-PEBS.
 
-Looks good to me.
 
-Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Patch Layout:
+- Patches 01-02: Ensure 'bts_active' is verified before processing BTS
+  events to prevent potential kernel crashes.
+- Patch 03: Address the lockdep warning triggered by
+  for_each_sibling_event() while iterating LBR counter events.
+- Patches 04-06: Fix PEBS sampling failures following CPU offline/online
+  transitions on both legacy PEBS and arch-PEBS.
+- Patches 07-08: Correct two incorrect iteration boundaries in the PEBS
+  buffer drain helpers.
+- Patches 09-10: Ensure x86_pmu_update_perf_regs() is invoked on all
+  necessary error paths to eliminate the risk of out-of-bounds memory
+  accesses.
+- Patch 11: Fix stale counts reported by PEBS events without counter
+  snapshot support.
+- Patch 12: Ensure sample records are output to user space for
+  non-auto-reload events only when the full sample period has elapsed.
+- Patch 13: Initialize 'arch_pebs_index' to 0 prior to writing the MSR,
+  preventing a potential #GP due to uninitialized reserved bits.
+- Patch 14: Restrict programming of the ACR reload value to events with
+  non-zero 'config2' fields, avoiding invalid reload values from being
+  written to the matching MSR.
+- Patches 15-16: Resolve incorrect event count and sample period
+  calculations for non-auto-reload PEBS events on arch-PEBS.
 
-Since this is a part of mm patch, I think it is better to be picked via -mm
-tree.
 
-Thanks,
+Changes:
+v1 -> v2:
+- Split the complete patch series into two parts to keep the size of each
+  submission manageable, following the discovery of several additional
+  issues since v1. This series represents Part I (focusing on
+  simpler/foundational fixes).
+- Addressed newly identified BTS issues. (patches 01-02)
+- Added missing calls to x86_pmu_update_perf_regs() on multiple error
+  paths to prevent potential out-of-bounds memory accesses.
+  (patches 09-10)
+- Fixed event count and sample period calculation bugs for non-auto-reload
+  events on arch-PEBS. (patches 15-16)
+- Applied miscellaneous cleanups to address findings from Sashiko reviews.
+- Rebased the series onto the latest perf/core branch (targeting 7.4).
 
-> ---
->  kernel/events/uprobes.c | 30 ++++++++++++++++++++----------
->  1 file changed, 20 insertions(+), 10 deletions(-)
-> 
-> diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
-> index 6015289fd92c6..a6c178f99ea11 100644
-> --- a/kernel/events/uprobes.c
-> +++ b/kernel/events/uprobes.c
-> @@ -124,6 +124,22 @@ static void uprobe_warn(struct task_struct *t, const char *msg)
->  	pr_warn("uprobe: %s:%d failed to %s\n", t->comm, t->pid, msg);
->  }
->  
-> +static bool valid_vma_flags(struct vm_area_struct *vma, bool is_register)
-> +{
-> +	vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
-> +					     VMA_MAYSHARE_BIT);
-> +
-> +	/* We can only write breakpoints to mappings managed by core mm. */
-> +	if (!vma_is_mm_managed(vma))
-> +		return false;
-> +
-> +	if (is_register)
-> +		vma_flags_set(&forbidden, VMA_WRITE_BIT);
-> +
-> +	return vma_test(vma, VMA_MAYEXEC_BIT) &&
-> +	       !vma_test_any_mask(vma, forbidden);
-> +}
-> +
->  /*
->   * valid_vma: Verify if the specified vma is an executable vma
->   * Relax restrictions while unregistering: vm_flags might have
-> @@ -134,14 +150,7 @@ static void uprobe_warn(struct task_struct *t, const char *msg)
->   */
->  static bool valid_vma(struct vm_area_struct *vma, bool is_register)
->  {
-> -	vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
-> -					     VMA_MAYSHARE_BIT);
-> -
-> -	if (is_register)
-> -		vma_flags_set(&forbidden, VMA_WRITE_BIT);
-> -
-> -	return vma->vm_file && vma_test(vma, VMA_MAYEXEC_BIT) &&
-> -		!vma_test_any_mask(vma, forbidden);
-> +	return vma->vm_file && valid_vma_flags(vma, is_register);
->  }
->  
->  static unsigned long offset_to_vaddr(struct vm_area_struct *vma, loff_t offset)
-> @@ -287,6 +296,7 @@ static bool valid_ref_ctr_vma(struct uprobe *uprobe,
->  
->  	return uprobe->ref_ctr_offset &&
->  		vma->vm_file &&
-> +		vma_is_mm_managed(vma) &&
->  		file_inode(vma->vm_file) == uprobe->inode &&
->  		vma_test(vma, VMA_WRITE_BIT) && !vma_test(vma, VMA_SHARED_BIT) &&
->  		vma->vm_start <= vaddr &&
-> @@ -2449,7 +2459,7 @@ static struct uprobe *find_active_uprobe_speculative(unsigned long bp_vaddr)
->  	 * that whatever we speculatively found is correct
->  	 */
->  	vm_file = READ_ONCE(vma->vm_file);
-> -	if (!vm_file)
-> +	if (!vm_file || !valid_vma_flags(vma, false))
->  		return NULL;
->  
->  	offset = (loff_t)(vma_start_pgoff(vma) << PAGE_SHIFT) +
-> @@ -2479,7 +2489,7 @@ static struct uprobe *find_active_uprobe_rcu(unsigned long bp_vaddr, int *is_swb
->  	mmap_read_lock(mm);
->  	vma = vma_lookup(mm, bp_vaddr);
->  	if (vma) {
-> -		if (vma->vm_file) {
-> +		if (valid_vma(vma, false)) {
->  			struct inode *inode = file_inode(vma->vm_file);
->  			loff_t offset = vaddr_to_offset(vma, bp_vaddr);
->  
-> 
-> -- 
-> 2.56.1
-> 
->
 
+Tests:
+- Run perf stats/recording/LBR recording tests on SPR/DMR/NVL platforms,
+  no issue is found.
+
+
+History:
+v1: https://lore.kernel.org/all/20260928074309.898043-1-dapeng1.mi@linux.intel.com/
+
+
+Dapeng Mi (16):
+  perf/x86/intel: Reject BTS events when BTS is not active
+  perf/x86/intel: Check if BTS is active before handling BTS interrupt
+  perf/x86/intel: Guard leader sibling walk on nr_siblings
+  perf/x86/intel: Reset active_fixed_ctrl_val on CPU teardown
+  perf/x86/intel: Reset active_pebs_data_cfg on CPU teardown
+  perf/x86/intel: Reset cached acr_cfg_b[] and cfg_c_val[] on CPU
+    teardown
+  perf/x86/intel: Pass correct PEBS counter mask to no-drain update path
+  perf/x86/intel: Limit PEBS counter iteration to valid array bounds
+  perf/x86/intel: Avoid calling perf_get_regs_user() for SIMD sampling
+  perf/x86/intel: Don't inject fake PEBS overflow for non-guest PEBS
+    event
+  perf/x86/intel: Fix stale PEBS count without counter-group support
+  perf/x86/intel: Check period setting return value for PEBS events
+  perf/x86/intel: Initialize arch_pebs_index to 0 before writing MSR
+  perf/x86/intel: Only program ACR reload value for events with config2
+  perf/x86/intel: Reject ACR/arch-PEBS events with sample_period > 2^32
+  perf/x86/intel: Fix incorrect count calculation for arch-PEBS events
+
+ arch/x86/events/core.c       |  28 +++++-
+ arch/x86/events/intel/bts.c  |   7 +-
+ arch/x86/events/intel/core.c | 174 ++++++++++++++++++++++++++++++++---
+ arch/x86/events/intel/ds.c   |  77 ++++++++++------
+ arch/x86/events/perf_event.h |   3 +
+ 5 files changed, 241 insertions(+), 48 deletions(-)
+
+
+base-commit: 86a52e8d105ff74d5fa8c1694df53aa026f7dd62
 -- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+2.34.1
+
