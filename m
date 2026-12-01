@@ -1,100 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796145065;
-	b=l6NjeFyMayqrHCMMpTfRB+PFpdxo4Kb+dQebXE8HxCCdMueVolddbnStysQbfzl6hCuL
-	 mFbIoz60Mvld3TC8NBI0yzM48zDEuc+J77qZdsxNQodVW6wfW48Ktp0W3f+cRBgL8lFho
-	 QhZ0qW7uN8ptdq13axV6PwWFrPx6PltH1emYCRfLXUnVjEVFjXI63xmsZ+rFmwEpyr5Qy
-	 u5nowlrEb2OnO9jHrJ+3+FbWfn7qi5kwXvfZhnKRRx8Cg+Ox8QL7pXshbaNYEIeUyjXKw
-	 S00QRKWgLT6va3HL9Sv49rqOMVoStQTEebRhbg5+adc7R+Hk56/RV5ufPkrynw8sf0g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145065;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=QWdsnBVYoyJDl1XJ6K6hFn+wbvV3N1lhHJgwmbiy7gw=;
-	b=EIJGuMDDkepne27CQRShbbLOJ9OBGFQYrNoeOJgTZreD7b2BXAFzY9f1y1tTbPH5jjgl
-	 Wsp0jgWBVtZTEzcam8MAYi83Z6df5Ho+JC6tXjg9nAA9XFD2Fz6iKJuDmYSavG8x4qUoE
-	 PsVPWghZWdo0pmR8sppHCjMqSGRDpls4YXWzjvTvQq0jzuOUpd/h96/iFFyB5HX8t1RYL
-	 H4fp18On6tkyl8mcL3n7SbtJcWq8A5YV0VGe2q8jWE+dJFYM3OEz+yXDyQt7/ItUQkbVA
-	 OFlRVXEn44uoKWKiUEKdiYRGwBqNdewgDIvuGbPsHMebKn6i43MTMAoXWOFBnk7Vugg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ivQp527h;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796145205;
+	b=eBUBl1P/cGvJCnM0dQgD2CGwOjy4Zw7Fh/ySnno6sV3BV3gd5YT5XQt3rNfZ3yKmvEFA
+	 ZWg/cqVMF1W2/MWehsfLsMD5q+YDP2bEznZ6nNAlyVNVu0ltS5yaGU6Ie7+6vJyhrxaih
+	 yVOsR1A9AnW3TfVjvGyxXtK13p0rUOamC9eDljltzrnVfU4RG4YuZPYD4UNvixR1MHbkO
+	 7FR3AxmP5Xqrx76WKfP41U33A+lmGcdYqusdr9cMraDcCd7/hOZg1LzZogoUiIPRw+2AW
+	 +2VHcUooU2kxM7PtVxLoea/XiDTi2AAhAbepM2CxGijtFzNHVXpdgmc1IeUBiutlXJg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145205;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Content-Type:Mime-Version:Subject:
+	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
+	 References:To:X-Mailer:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=a85yKW4tAPigWuIPX08/BaQ1v5f74OGkNXk+BLO+ke8=;
+	b=uRVnaPIaEwSCgsuHDAHeeJNxABBFRo/ssBhGdqwWvqUOudsSKMKykoIDgeyo3JolTNm/
+	 inDyHjPpeUUJDeAMEHMRTt8SUPuTlalpC3Ce50gZs9j1ijntNnPkENydzxnMaCzl5qptw
+	 /U2j/eu4czhPuevNI9DpTmNv9LfcCtbf5vyr1m5Hd5XJ+wwDgM/W36U19ebMSP4W/rYP+
+	 giwwg22jCfbiVse75BGOyvSDoTqL9wubX8hBFUooFaeEJF4ZUk/ZrMNDNWto3Bs8Qe1kh
+	 6ai35i3O9K5NuqeCH/KY9w5pVK1y/H7uGerCmbD2y8NzMDNljxovkCSOaS8eHtJllHA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=dipyQLom;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99A2C606A327
-	for <linux-perf-users@vger.kernel.org>; Tue,  1 Dec 2026 17:11:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99A2C606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95300606A31A;
+	Tue,  1 Dec 2026 17:13:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95300606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ivQp527h
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-55df91cf1e0so583981cf.0
-        for <linux-perf-users@vger.kernel.org>; Tue, 01 Dec 2026 09:11:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796145064; cv=none;
-        d=google.com; s=arc-20260327;
-        b=L3Q0SZrTzxBhNKSW/PZ7ZUlPcWzXXRgZfzD4uQBHzAqUqGOG8a6kV68i6IMOCKBkJo
-         vtUx0zrvvRyCXokIXRSGcVtq/DK/QQCEvP7E18lqTSGbt0TR2ldkBLRELCisGs0jRua/
-         44fw6Lx2iXoGRXzgxCRm9To0FPHMcXWWS/mxSlRCXcVY8B7UbrpITnH9PhR6/xq4cXzs
-         swUf14GM79tjxdBC6yzngQrPrh/2GVlFCL1XcK+EeW46eIrLVMnBvv3GPaGLSA7Gnlfz
-         Hh7uiCicIMT9NpJm3VnW/E91sMzB2Co2DSlZ/A90B4vmrxoiv0JjRmGKuR1BQIfuewrk
-         vl4w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=QWdsnBVYoyJDl1XJ6K6hFn+wbvV3N1lhHJgwmbiy7gw=;
-        fh=eGV994Hccv+3SDGuIRx4UVsEgGsO66OlkluuM9nnuhg=;
-        b=Lhw8y26fyyfY3VXTMkZEOqSqM44MEphfU8A9OdECitotOWGVB+xannMOCAhw2YrNQk
-         pJ+fdomIASBqu9gKi8uUp9IJnhQT4/MGV7ZWOtiouFgL1NqUhtY+PnGBc0xL8yU8MI4w
-         O0GzKh/+91+UNI2/0bYwdtRceqScuGbYZOMAgNuDDXuawsc02ScT1pNiDP4IiZn/PJ60
-         4VUH8YOJ0yqUqXXWZ3UUDKuhYpLZSzJ3dyqZGRrmDY/xB4r1sHabubaKbivCcHoh8bWT
-         NVzGaJTKTDiMtEFGdxRxnWkwAU66n54fvhUofs8uuz2FRw3n3SJPY7WqJ7jaIi73SyGP
-         +3mA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796145064; x=1796749864; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QWdsnBVYoyJDl1XJ6K6hFn+wbvV3N1lhHJgwmbiy7gw=;
-        b=ivQp527hael12Kcvr+x4SfIxyPyw2wArt06Cv2Lak1Ou2t4BGxezH/jATTTbNFZgTH
-         ni1Jtc3/TUpjeI3tSwNs1VwI/SokdQy5IfaE8gpGWDBg66Vna3oLP2nFxJoqwod+LswH
-         5x/WQXBkzTaLz3OKihh0kgH7uZ2NCW7rlSpXBgfkcM4PDq7fhYtH7vECMZ/+6crv7j+O
-         nNhxEpMdUwHYtL2ofpbUtKN0QOPefl/hBSWtKy2+ejo/oodAKTQblOA9AbNOHIJG4eaL
-         HPkEwy4fvG2deQbEw8wmSTZiu/6FMSLC0SLgabjJ6fcuk72a7VIBClIEdw/klo/XgJ8G
-         5ycw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796145064; x=1796749864;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QWdsnBVYoyJDl1XJ6K6hFn+wbvV3N1lhHJgwmbiy7gw=;
-        b=vbpLswIF9vU1Re7KvtW979mG4kHrx+dvh3wDVVGKQXoA59h064mdE8E9pw703S4otY
-         WnPN01AFuDUdrstNlW4VEir0wno2A9aoerU+sTokSaiPsjFIYJyCU7H+6jnUXHqmDtPx
-         TW16c1cLe6CM5WZ4mt7k3gZVFCwSClPi379AapauP/e2HaVQjEfOfA5dW3o+53PAkvmV
-         aDv8B2/SqMLNKhlLZJMAOsF1PmIhTJOwCDA35DItfx+0OwR3ak6is5EkJ4dfqE/UB4EO
-         D5LsQKG6tBVBJqHLv8RXCXyYm/nVkznfYb/kDUFp8wG9vAvursonRiXOgcA+CvfmlAfw
-         q9oQ==
-X-Forwarded-Encrypted: i=1; AL+hErFpe4YBY5KbhGYadA4SCFz8TculsGsVKvuaJwflS41pLqg6c2cXr48iOsi1IAK24RMH6TB/O02C1l40HrfB70Bd@vger.kernel.org
-X-Gm-Message-State: APuU4Z+twCYMxBUAjL82bV+wiRRaIMlYkhs08XNFu4hNVfuB+4VllQL4
-	sBMiTQyswxw9909nfDNvza1n0OBG/U3Exees65BPR12/k7aYd5wFGwmSM2+HBOago9ZfDehSK69
-	2P/5F7GmgHcHamz/YzO0fnP2LXIMTLBYkqvRftLzC
-X-Gm-Gg: AZFdTZfhCgq9QQ0lx+xYNx1UjdQJ4UTNQPeN/sa4KwrCiC7tAwZz7953QdFkZpWNXT7
-	lVweo0KK1ZVVGGsmp55ImtrelPwF5sdcxxfdhLaU0kRaNPXO/a1d/CCezmL8NvxK6k8aNoYCjih
-	zV+MocnLrCrFbx0VC9ikFOndZ4Z8/Hp7VeSx4r0yyrb95P+SD7DpplAKVgWJvn4Nm8IrCI+v/Lf
-	9qf/gkzpm9vRsY/39yx+4GXx1ImkMQDwzdJsobqiO9zH2z4z4C8wbPVgyFK+LVRBvjX6pdhFFk3
-	45ZJpOxTzd897Ht5oOPpcePENBAlV+Xl1XFDUpMbZv9OAgN3NbdAPc1bQOcUPQM7mnFCko2VEf7
-	+BsxD7fd7EZ63nIfj1Qf7/fAkFfJ7BSaxrGRFXFNNoN3PP+yblBTPKV/Iy6Xd9SdRC8A=
-X-Received: by 2002:a05:622a:2598:b0:533:9731:f0f1 with SMTP id
- d75a77b69052e-55d890363cbmr4337491cf.10.1796145062531; Tue, 01 Dec 2026
- 09:11:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=dipyQLom
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F6DKQ2083572;
+	Tue, 1 Dec 2026 17:13:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=a85yKW
+	4tAPigWuIPX08/BaQ1v5f74OGkNXk+BLO+ke8=; b=dipyQLomqunz5P09oGKQ9y
+	GYBPtm6wMYybWqeWRxO8hbTfsH5qcCadbxwXFL57WAm/6JMeoCv7FVgb86dRb/1i
+	90GzTkdc4JyEKwIUkhPuVXThca1RF3uHn+VqF7/DP+eIc/dXbIUaYihFk4ApKzEi
+	j6YaMgqa4ifc4cd3RltIDcabDeQbEfNDV1kC/UpeKjKrjYB/q9Egd8NQErVee2lz
+	09bUW5eRxHfr9QEP20IYQL1NjeevuokznuKfXgCxbBNuvoGK/ZTbXOO8ar8FggkW
+	BKmP+meKMPnGROWx0W8bxnQfxYzLIT28e+kvKVH72i2HVomlXF36MvsYDA7DpL2w
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7mckdg7a-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 17:13:02 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F95XC1019481;
+	Tue, 1 Dec 2026 17:13:02 GMT
+Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nvj6mc-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 17:13:01 +0000 (GMT)
+Received: from smtpav07.fra02v.mail.ibm.com (smtpav07.fra02v.mail.ibm.com [10.20.54.106])
+	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B1HCx6C48234954
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 1 Dec 2026 17:13:00 GMT
+Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D009A20043;
+	Tue,  1 Dec 2026 17:12:59 +0000 (GMT)
+Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id ADE8920040;
+	Tue,  1 Dec 2026 17:12:56 +0000 (GMT)
+Received: from smtpclient.apple (unknown [9.39.18.191])
+	by smtpav07.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Tue,  1 Dec 2026 17:12:56 +0000 (GMT)
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -103,130 +85,110 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261125005108.1020003-1-irogers@google.com> <20261125005108.1020003-4-irogers@google.com>
- <20261125132512.GB2668804@noisy.programming.kicks-ass.net>
- <awdW_Al_OhIVCimV@google.com> <20261130193846.3582553-1-irogers@google.com> <20261201081435.GD2883950@noisy.programming.kicks-ass.net>
-In-Reply-To: <20261201081435.GD2883950@noisy.programming.kicks-ass.net>
-From: Ian Rogers <irogers@google.com>
-Date: Tue, 1 Dec 2026 09:10:49 -0800
-X-Gm-Features: Aa3M54qMzzFWqJ4GjuQNfgwGEfGcDAiivj0v7UZvKcoXnOkw0uMeApiehCtpGzo
-Message-ID: <CAP-5=fUoXm-5=8-Oy4ri=v44+5LZF7Yrbj37QS_VE-By6-PApQ@mail.gmail.com>
-Subject: Re: [PATCH v4 03/19] perf/uapi: Add BUILD_ID_OFFSET sample types to UAPI
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Namhyung Kim <namhyung@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Athira Rajeev <atrajeev@linux.ibm.com>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Leo Yan <leo.yan@linux.dev>, Dmitry Vyukov <dvyukov@google.com>, 
-	"Steinar H . Gunderson" <sesse@google.com>, Stephen Brennan <stephen.s.brennan@oracle.com>, 
-	Thomas Falcon <thomas.falcon@intel.com>, linux-perf-users@vger.kernel.org, 
-	bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.300.41.1.7\))
+Subject: Re: [PATCH v13 00/19] perf coverage: A harness for perf, and the
+ fixes it found
+From: Athira Rajeev <atrajeev@linux.ibm.com>
+In-Reply-To: <aw3qYofgRgW9Pezk@phoenix2>
+Date: Tue, 1 Dec 2026 22:42:44 +0530
+Cc: Namhyung Kim <namhyung@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+        Thomas Gleixner <tglx@linutronix.de>,
+        James Clark <james.clark@linaro.org>, Jiri Olsa <jolsa@kernel.org>,
+        Ian Rogers <irogers@google.com>,
+        Adrian Hunter <adrian.hunter@intel.com>,
+        Clark Williams <williams@redhat.com>, linux-kernel@vger.kernel.org,
+        linux-perf-users@vger.kernel.org,
+        Arnaldo Carvalho de Melo <acme@redhat.com>
 Content-Transfer-Encoding: quoted-printable
+Message-Id: <0FE8095F-D20B-4C41-8266-A76AC659CEBF@linux.ibm.com>
+References: <20261125192312.34134-1-acme@kernel.org>
+ <66F9D915-DB49-4567-B42E-9721EFFE03E7@linux.ibm.com>
+ <awxey0an0NZxalnu@phoenix2>
+ <89EB6A5F-10E5-4F7C-8932-3125063480D8@linux.ibm.com>
+ <aw3qYofgRgW9Pezk@phoenix2>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>
+X-Mailer: Apple Mail (2.3864.300.41.1.7)
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA2OCBTYWx0ZWRfX8Pd+eRfVwYV8
+ Lx/vOQo/fODmPJLAWVldvXYxBOyHS9Bz2GAcqoE1YM6x5BJdZ4iylId1hl4yU8Xu/E4rKi+Bjh2
+ d5x2Tmdjf7aiT08IZQhPRHhnD+MXOtY=
+X-Authority-Analysis: v=2.4 cv=MtfHeGae c=1 sm=1 tr=0 ts=6b0f001f cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=PEzHFSOcQmOLwW6u7-sA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA2OCBTYWx0ZWRfX//87cpB9oM2i
+ N8Y+aGPc+HwjtgnCbS5dJ2fu4tLo4mKEUZJRYBZDxGqKoz7Gtcegz/Ont/aHVPYlcRbnDVftLlT
+ uUZK5TUuPIdXvqEuVABoXHJnGOxhGjaU2d8UmUoni6bipzsQV+E6KcoI3QdRSxmS7puEhNHky82
+ h3whQU5QbfJlgi6og51MP3j4zziWM4o/wPw6ymAL/clBMPh6ZWYXzp85vx2b870nMX9HX522+bX
+ rG5PEq2KWM2ZWHnTvE8UTUnQVWqsw4nNzJtTiwClOftTUgi1Mteh2cTevYUJpJuEC/06Hpk1b39
+ gFkxQxquBTfMaCqQPAc5Q/VOBIpHNV38j/gBnuOg6HUU6ZyE6E/tlo8udPVjhiCiJq3d4+kAbkz
+ JemQ4ysVORoK6Y+XjeHhsR/ORn4tOr1UQUruuFG3c+oOCkYL1fYbZLhSZasBYb3mmORQ+BmNNTf
+ zWfbVXEUdOwoaUVUXVg==
+X-Proofpoint-GUID: aDyLn1EHfR6-tnpz6zxOoPA3hQJftWbr
+X-Proofpoint-ORIG-GUID: azZssh-Srk9w0gZbPTDLuhrTBS6zzu5F
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
+ clxscore=1015 priorityscore=1501 lowpriorityscore=0 suspectscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010068
 
-On Tue, Dec 1, 2026 at 12:14=E2=80=AFAM Peter Zijlstra <peterz@infradead.or=
-g> wrote:
->
-> On Mon, Nov 30, 2026 at 11:38:46AM -0800, Ian Rogers wrote:
-> > On Wed, Nov 25, 2026 at 01:45:32PM -0800, Namhyung Kim wrote:
-> > > On Wed, Nov 25, 2026 at 02:25:12PM +0100, Peter Zijlstra wrote:
-> > > > > 64-bit offsets whose top 8 bits encode the 1-based build ID index=
- (or
-> > > > > 0x00 for unresolved user addresses and 0xff for kernel/context en=
-tries).
-> > > > > In common cases where multiple callchain frames belong to the sam=
-e
-> > > > > binary, each unique build ID is encoded only once.
-> > > >
-> > > > Why ?!? This is insane
-> > >
-> > > This is basically to save space for callchains.  When multiple entrie=
-s
-> > > fall into the same binary, it can have a table of binaries/build-ids
-> > > and use indices instead of repeating full build-id for each entry.
-> > >
-> > > It'd be great if it could have a global (or per-session) table.  This=
- is
-> > > a per-sample table.  Please let us know if you have a better idea.
-> >
-> > For context on how we arrived here: in v1/v2 each callchain frame was
-> > simply a fixed 32-byte { struct perf_build_id bid; u64 offset; } entry
-> > (4x larger than raw u64 IPs, ~4 KiB for a 127-frame stack). The
-> > per-sample table + 8-bit index in v3/v4 was an attempt to cut that size
-> > overhead while keeping each sample self-contained.
-> >
-> > Fair enough if the bit-packing / per-sample table complexity is too
-> > ugly for UAPI. Before spinning v5, what direction would you prefer?
->
-> Personally, I would much prefer buildid to cease existing ;-) It is an
-> abomination.
->
-> > Some alternatives:
-> >
-> > 1. Simple fixed-size entries per frame (no table, no bit-packing):
-> >    back to { struct perf_build_id bid; u64 offset; } per entry, trading
-> >    extra ring-buffer bytes for a trivial UAPI and kernel path.
-> >
-> > 2. Per-sample table without bit-packing into offsets: e.g. fixed
-> >    struct perf_build_id build_ids[nr_build_ids] plus explicit
-> >    { u64 offset; u32 bid_idx; u32 reserved; } (or separate u8/u16
-> >    index array) so 64-bit offsets/addresses stay untouched.
-> >
-> > 3. A session/ring-buffer sideband record (e.g. assigning a monotonic
-> >    ID per build ID when first encountered, or emitting a build-ID table
-> >    record) so samples only carry { id, offset } instead of repeating
-> >    20-byte build IDs across samples.
-> >
-> > Which aspect is the main objection here -- the 8-bit/56-bit packing,
-> > the per-sample deduplication in the kernel, or repeating build IDs per
-> > sample instead of a sideband mapping?
->
-> Like I just replied; I don't see why we need it at all; we already have
-> buildid in the mmap sideband data. That is sufficient to reconstruct at
-> post processing.
 
-The point of having build ID + offset in samples is to avoid needing
-MMAP2 sideband and /proc synthesis altogether -- with a symbol server /
-debuginfod, samples carry everything needed to symbolize without
-tracking every process's address space.
 
-Relying on MMAP2 sideband only gives new mappings; for system-wide
-profiling, perf still has to crawl /proc/<pid>/maps for every existing
-task at startup and record every subsequent mmap/fork across the
-machine, even for processes that are never sampled. On large
-consolidated servers that overhead is substantial:
+> On 1 Dec 2026, at 2:58=E2=80=AFAM, Arnaldo Carvalho de Melo =
+<acme@kernel.org> wrote:
+>=20
+> On Mon, Nov 30, 2026 at 06:34:28PM +0530, Athira Rajeev wrote:
+>>> On 29 Nov 2026, at 10:50=E2=80=AFPM, Arnaldo Carvalho de Melo =
+<acme@kernel.org> wrote:
+>>> On Sun, Nov 29, 2026 at 04:32:33PM +0530, Athira Rajeev wrote:
+>>>> Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
+>=20
+>>> Thanks a lot!
+>=20
+>>> there's another series posted that add more perf test tests, new =
+ones
+>>> and additions to existing ones eggs will most likely bump the code
+>>> that's tested/covered in ppc64.
+>=20
+>> Sure Arnaldo, I am trying this series next "perf tests: Add coverage =
+for the untested perf subcommands=E2=80=9D, and will share the feedback =
+soon
+>=20
+> Thanks a lot for testing, really appreciated.
+>=20
+> We need to have good coverage in these days where implementing new
+> features that end up changing existing infrastructure may instabilize
+> the codebase, better allow for experimentation by having a good safety
+> net in the form of regression tests and coverage analysis.
 
-- For infrequent system-wide events (e.g. bus lock), synthesizing and
-  recording all system-wide mmaps dwarfs the cost and size of the
-  actual samples.
-- Even for high-frequency events like cycles, on a large server with
-  lots of consolidated work we see over half of perf.data consisting of
-  mmap events, and that share keeps growing as more work (including
-  guest VMs / containers) is consolidated onto larger machines.
-- On a loaded machine, just allocating the procfs inodes to scan
-  /proc/<pid>/maps at perf startup can trigger memory reclaim and
-  latency spikes -- worst when you are profiling a machine because it
-  is already under stress.
+Hi Arnaldo,
 
-So build ID + offset samples make sense today for infrequent
-system-wide events (like bus lock) and for profiling machines under
-stress without an upfront synthesis storm (reusing the kernel's
-existing stack_map_get_build_id_offset() helper via defer_callchain).
+Completely agree =E2=80=94 having solid regression tests and coverage =
+definitely helps.
+I tested the series on powerpc and have replied with my Reviewed-by and
+Tested-by on the series thread.
 
-Longer term, for general profiling this also lets us optimize sideband
-overhead by running two events -- one with build ID + offset and one
-with raw virtual addresses -- starting with build-ID samples while
-lazily synthesizing mappings in the background, then switching over to
-compact virtual-address samples once mappings are ready.
+Thanks
+Athira
 
-Given those use cases, is your objection specifically to the packed
-table encoding in v4 (where a simpler UAPI layout could work), or to
-having build-ID + offset samples in perf at all?
+>=20
+> Working with this I found and fixed several patches, I'm trying to =
+ease
+> review by having fixes first, tests and then some changes in
+> infrastructure that helps further testing.
+>=20
+> Reviewing is hard, we need to facilitate it as much as we can, =
+otherwise
+> things gets to a standstill and progress stalls.
+>=20
+> I'm working now in more regression tests that are independent of these
+> two series that are, as well, independend of each other.
+>=20
+> - Arnaldo
 
-Thanks,
-Ian
