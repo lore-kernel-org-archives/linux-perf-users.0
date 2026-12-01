@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796085926;
-	b=s0Ibtt+o3Ggh0V9GFQ6P7RvvRhA5e/GUCWw9OZNq2UPgeHCp1dNFkeDYCHYYQu7yTvkS
-	 vWsFkjwOghKTg4NMvuXOaUPaxbOtt4pXVuZ7o2atXJun6NVsAVhql3Gyfp0C+cXbXLz6W
-	 DeGPRQG+Uev18vaMl/lf9yxrzbO59RAF4KixtNAkX40w6Vw0go+ezMt6+qXk5w1p87V3m
-	 aMqip+xWz+kOgObf0zhneaESMdGqer5Bj1qAHU6YcojTadghdX512cjfdHIiFD1kYMBFc
-	 ic4VnjEcjqjSCP5rWuz0WoOXFStGOZnAB7ptXrIgDQBGinR5JfXq9Woybhn07LeAP/A==
+	t=1796085932;
+	b=oA3Wj/w0H8Zk89Bv9Hkn0c4canWGqIbotM/vmzMezHG5QnRLAQJKxCnrhQ+xDyPSTQZI
+	 zNxiycWqOJkmydIMAnfiQ/nd9AX0OEVwjCwurxrOfZrM3MFwEsZ9t7hfmwukw/NNqAHGV
+	 hM4M4N1FaK7WZavK7qx1TrrJALDofHeWm8vLF/9yuZA8H6gEFHU5cdiQxY55K0e/hoYsk
+	 noPCgqbAHB2ntMKLpaIRrbB/09OdKhzdOXf5M22+2KK0TUKBDrrZHyjLso7sOXSZwtc/S
+	 SUUZZdGa48B2wXe91gY5Ucx5kiLtzM5kZsBK7gkxiGsBBQ6T4NBNAEw4Wc41wi5V/6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796085926;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796085932;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=VetWvXg28VmMFKyHjN1xX7QL/lR4KxenkQO8Ah0f8qA=;
-	b=yhmsWdLRF9OH2FPSL9IfmuIxvAhiiNIBcjVnbxw3gpyGdhBZyUMwrXevFQ3OJ1BaYO2C
-	 gDR66e42fYv6gbEENQQri2uSPiEv5AVIpr7SsO5i6fJuccR18k11h7mHO/qPO4ZFI0q9r
-	 HuVxClKe2WY/814E3iaGwKRgEl0WsXBv5ynMKyGBE6F5xzT9JEsiPvALLNIS7zyV8P8QG
-	 cXOkT5FwSERPDYaMUx2qhchQGpL5t2EyVU4iJypMb8OW5Gtfv3skJtPY4oCXNfeuYi44+
-	 N05pGuBtVpwfF6QOkHysjl+6UPjiVbI6rifGke5nEqQRtgfSlaGuMTIL33VupXfH7Nw==
+	bh=WtkS7OtFvmOUuZgUTxW0R8cUG1B6DF9WZ3KhxYlZUdg=;
+	b=rFSlOZlAS93hAa4e+PzJHv3/O7a/Fyf6UfU0H1UxFHr1TkbP92V0IoBzOsQeA+8iu2tC
+	 yZjGNFzh55nL1P8YjMo+/OzhfJvBZ8JcA3hz4skqDH3qb0K3UcGe3PuqC3MVR+S+YtGqF
+	 /WCyB40UjPqlJ7+OKhsjQmpdT50OUMTrXAHNUeLqLJxd31guubr5QEiiwDZMCXDggObA5
+	 JrjgiQb/YQ3HEILHcoBdcvrI9afQWS+PHLJCFvXxWNelm+XCBAwrwZ+Z6XVA2gpXleHiM
+	 ezAZCjkDED/rahd5Pae23JBOrWqzOl6t2cU8H8nbum0MI1M6EVHP8L99ZOw8Swq2odw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=evfnp19E;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kIj4E77Y;
 	arc=none smtp.remote-ip=198.175.65.9
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E40606A320;
-	Tue,  1 Dec 2026 00:45:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2E40606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEFA2606A329;
+	Tue,  1 Dec 2026 00:45:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEFA2606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=evfnp19E
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kIj4E77Y
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796085926; x=1827621926;
+  t=1796085932; x=1827621932;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=VetWvXg28VmMFKyHjN1xX7QL/lR4KxenkQO8Ah0f8qA=;
-  b=evfnp19Ek+YxFxKOOjs7OyBARCzPvpzwQlcZoPoi2cYDgRhTpJrjn/V/
-   nKPPUnXgAk0hkf7zuxqV+gC1xfUe+CjlYuyMrWy54ipSROiUXmS8oVcaj
-   YwlJVnM/pf4u+dvRrzaj+zaG+EieX6INPS4lKykFXdl7pwoN/6TCW9P5Z
-   5CQ9puKrk7XWQKf3x6e2g6v++9Isv88+Pt1leMl6ZB6FWf1NUMDop9Pdl
-   yAjNA7rrv2fuizMSsLye/7IviW1AE4VaybrFMgWv1HO+6HgLp3FLfCx0m
-   OgYCVD+OIqjT2/1MFNMuz0boofa38X8hErCHB8SRwoEqBZyn/QFNtnkoA
-   Q==;
-X-CSE-ConnectionGUID: Kk5c6G9LS2yBPr5hl2Zd/A==
-X-CSE-MsgGUID: mtMI1CzCQ8iIaDvVrT69pw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4845900"
+  bh=WtkS7OtFvmOUuZgUTxW0R8cUG1B6DF9WZ3KhxYlZUdg=;
+  b=kIj4E77Y4VcMBVvOh1UMPnvZ5ihVw7PQp/BOAPjHGMUoQ8d0CFydoLxo
+   WSo0zCiC0atvvDxlI1TV9AltsG6S9Vfvkd9MnYDJzWiauZcTIgMr+SxPm
+   mP0FBIa7KNSSKHwIc9kBOcGDk8c3VK4NntxLI4g1OoTEKxJhHfNIdnpVP
+   oU7rmyLTSivBp7cuC2Nttd8JmzzTXvs2ltQvdqrqKHl7Qoaeeloqfga7o
+   YtFPBrwUB/re0Ni6AQwM1YvZt+fdp4SszKji5LZIfn7mIcEh3VKEUTalR
+   BdlvjNc/k9pimD3dlkIS5cJQzvglMY2SjOeavD5qZ5Q/vwLkX/fvquWH4
+   A==;
+X-CSE-ConnectionGUID: u6Uosg9iT5aEYWbzKfeqTA==
+X-CSE-MsgGUID: LOYn5KVQSzKBeFZqvtqElA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4845914"
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4845900"
+   d="scan'208";a="4845914"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 16:45:26 -0800
-X-CSE-ConnectionGUID: E+WJsRLqT4+SXnBRqzVkUw==
-X-CSE-MsgGUID: SgloW+UkRpSGk5V3Ch0ufw==
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 16:45:32 -0800
+X-CSE-ConnectionGUID: d5Sio3HNRjqEbKIdTs/z7w==
+X-CSE-MsgGUID: +a1mBRwAQHqnbkZcDbZ0/Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13678398"
+   d="scan'208";a="13678426"
 Received: from spr.sh.intel.com ([10.112.229.196])
-  by fmviesa010.fm.intel.com with ESMTP; 30 Nov 2026 16:45:19 -0800
+  by fmviesa010.fm.intel.com with ESMTP; 30 Nov 2026 16:45:25 -0800
 From: Dapeng Mi <dapeng1.mi@linux.intel.com>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -77,11 +77,10 @@ Cc: linux-kernel@vger.kernel.org,
 	Zide Chen <zide.chen@intel.com>,
 	Falcon Thomas <thomas.falcon@intel.com>,
 	Xudong Hao <xudong.hao@intel.com>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [Patch v2 02/16] perf/x86/intel: Check if BTS is active before handling BTS interrupt
-Date: Tue,  1 Dec 2026 08:36:54 +0800
-Message-Id: <20261201003708.1806748-3-dapeng1.mi@linux.intel.com>
+	Dapeng Mi <dapeng1.mi@linux.intel.com>
+Subject: [Patch v2 03/16] perf/x86/intel: Guard leader sibling walk on nr_siblings
+Date: Tue,  1 Dec 2026 08:36:55 +0800
+Message-Id: <20261201003708.1806748-4-dapeng1.mi@linux.intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261201003708.1806748-1-dapeng1.mi@linux.intel.com>
 References: <20261201003708.1806748-1-dapeng1.mi@linux.intel.com>
@@ -96,39 +95,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-alloc_bts_buffer() may fail while the PEBS buffer allocation succeeds.
-In that case cpu_hw_events.ds is non-NULL, but the BTS fields in the DS
-area, e.g. bts_interrupt_threshold, are left zero-initialized.
+The leader event's ctx mutex is only held before calling
+pmu->event_init() for sibling events, not for a newly-created group
+leader.
 
-With bts_interrupt_threshold being 0, intel_bts_interrupt() wrongly
-treats the BTS buffer as ready to drain and returns 1 on every PMI even
-though BTS is not in use. The PMI handler thus always reports one more
-"handled" event, which defeats the NMI back-to-back detection in
-default_do_nmi() and can swallow genuine unknown NMIs.
+The branch counters walk in intel_pmu_hw_config() calls
+for_each_sibling_event() on the leader itself. At that point,
+leader->ctx is not yet initialized, so the lockdep assertion in
+for_each_sibling_event() can trigger WARN_ON_ONCE(), and the access to
+leader->ctx is unsafe.
 
-Fix it by checking bts_active before handling the BTS interrupt.
+This loop is unnecessary when the event is the group leader, because the
+leader has no siblings yet. Guard the iteration with leader->nr_siblings
+before calling for_each_sibling_event().
 
-Fixes: 4d4c47412464 ("perf/x86/intel/bts: Fix BTS PMI detection")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-c2fdfad5-341c-48c0-87ab-af4d31d19aee
+Fixes: 33744916196b ("perf/x86/intel: Support branch counters logging")
 Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 ---
- arch/x86/events/intel/bts.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/x86/events/intel/core.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/arch/x86/events/intel/bts.c b/arch/x86/events/intel/bts.c
-index d871799e4f79..4bc54614978f 100644
---- a/arch/x86/events/intel/bts.c
-+++ b/arch/x86/events/intel/bts.c
-@@ -464,7 +464,7 @@ int intel_bts_interrupt(void)
- 	s64 old_head;
- 	int err = -ENOSPC, handled = 0;
+diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
+index e91b5fea5708..9fae7d83a6b4 100644
+--- a/arch/x86/events/intel/core.c
++++ b/arch/x86/events/intel/core.c
+@@ -5048,9 +5048,11 @@ static int intel_pmu_hw_config(struct perf_event *event)
+ 			return -EINVAL;
+ 		leader->hw.flags |= PERF_X86_EVENT_BRANCH_COUNTERS;
  
--	if (!bts_ctx)
-+	if (!bts_ctx || !x86_pmu.bts_active)
- 		return 0;
+-		for_each_sibling_event(sibling, leader) {
+-			if (intel_set_branch_counter_constr(sibling, &num))
+-				return -EINVAL;
++		if (leader->nr_siblings) {
++			for_each_sibling_event(sibling, leader) {
++				if (intel_set_branch_counter_constr(sibling, &num))
++					return -EINVAL;
++			}
+ 		}
  
- 	bts = this_cpu_ptr(bts_ctx);
+ 		/* event isn't installed as a sibling yet. */
 -- 
 2.34.1
 
