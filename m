@@ -1,76 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127160;
-	b=O4opi4aWCyKb5E5aeLPxHSxeGIn5Q57uJcs6CXbn6n9GsTvSN58WZJf+Jr8MZ3hn8M2m
-	 aXwXUNv1u73sThC4ZW1vZa/6G+XmGF7jtZCj1CTBNYkI1czvcIfwRJqi89TKt2ZDk0uKB
-	 2+VoA1CGPs2bPnbrfUo9+U0vZ/24c6c1f0MOExL7Q0s0F3J968LK6MEmuXcE0KOJWBBI+
-	 aITBAf6heAtiOipl24hmBVEjLMlVICf4rmCGCQ03ihmqYwGwtno1+09Gnh1kvP7Qk7uFw
-	 uTnYWcCnncYYPIV1eaP9IRNA33jhHlrOWL1uIY6H7DXy7q5KxoYz58FNtIZJC4pwymA==
+	t=1796127683;
+	b=QibszHwQlMo3wuMyCXD0NKsHcGHQNxCCShHl4NM89IUKGwN1pmUlO+xEwwQ1cPjMn3Xw
+	 9CnMUNwjIuZ2XbxfVIvCQZMMMkHYkcCcr0ob37/ZlKZHmTXsJo3ui7II/QHgJXsXPvrCK
+	 G7N8bI0S88Xgo9Wo3uZjWjgMTJdAU8566Bc6gLZIGXMq9bBrb5Dhka9IPJo29PQ8PyVTZ
+	 mMNf3HJpkwpEpH3j6bA7KeHvmhW3lv5wfK1fv7LhA3ihMbof/sE/MPoAQ/ic+STT37AaN
+	 Kk0TFYcrw+/uyebTVDa9HcFAW648rZmS0IUda6MWnmd9iS0fOjK5kBg2XYDKI56hZgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127160;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127683;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-B4-Tracking:X-Change-Id:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=+I9c9zLqLG1RWzaX2uoW+dRlYIdSgxzQvhXMSOW9nnw=;
-	b=hHtfbR4yEKli/41s6SeeD0p319spEnXiT/HnxIn1faCk6ly9qulNnEjVXaUn0zdvDDUO
-	 fWv5CLA9sdlJdMrhc1tJtz9Xrp6szaLRzI3ZA5hjMLZuhvpQuyDx9a3e+7GZiQwd1LYZl
-	 JQg+FxqGm/pgF8znvuGgAj7Y66IaqjgD5NVm0ax1urNqv+GH2pURfNCc8SIb5TIMlZrM1
-	 dQcsFUPOR59ysOy0sTfcz8dXqnBCGeFheC0CcaP8P2rAjWkelQqNIL57+6ytou8ykr1OT
-	 +65u9thjDJVb4YZqOQcnnqrACtkncF+qf6Kxqv+qIfUJtzHV+Y5WW7w2XlXSSfme9Kg==
+	bh=Y385tNTX4+gSJNjKBOCNyipBFdUBVkhcy0YVO6G58t4=;
+	b=nxU9dwYaQd12Vje57Payr5MkNKfgjQ3E1jg2nu0PRDgcXunAJPvkXh4vQvs0Wgn6AzKa
+	 Kt/tFs3NLRR3Zrj9b5OUuDippy0E7W7Ut15BygvxPGS4YJpzU4LbpLAsXXzCXuWPl48Mw
+	 8BUtrL6A+NVnHqhTCTFN0El8dl1gIvTpTlFSrVpMiAPnuMXLjspWO2SjbYlJEnanlM371
+	 zuBmwF/8AnIbWZlVLLwbnEWdTQBeacnM3v85M3xUkRZNF5ssE8eiZqiucaJAnZFp1qTr1
+	 SQHn6t64zs7UJkC3SkVC5o5yNI1vwrCEYJ0abqUsqRWWnMtipeaMSwj78AMH4gsc2uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UeOTTHmr;
-	arc=none smtp.remote-ip=209.85.218.70
-Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com [209.85.218.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JjLFw+7I;
+	arc=none smtp.remote-ip=209.85.218.71
+Received: from mail-ej1-f71.google.com (mail-ej1-f71.google.com [209.85.218.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD742606A32E
-	for <linux-perf-users@vger.kernel.org>; Tue,  1 Dec 2026 12:12:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD742606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 076C7606A320
+	for <linux-perf-users@vger.kernel.org>; Tue,  1 Dec 2026 12:21:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 076C7606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UeOTTHmr
-Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c49df8fe86eso830017266b.2
-        for <linux-perf-users@vger.kernel.org>; Tue, 01 Dec 2026 04:12:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JjLFw+7I
+Received: by mail-ej1-f71.google.com with SMTP id a640c23a62f3a-c505ee610feso946392266b.2
+        for <linux-perf-users@vger.kernel.org>; Tue, 01 Dec 2026 04:21:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796127158; x=1796731958; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796127681; x=1796732481; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=+I9c9zLqLG1RWzaX2uoW+dRlYIdSgxzQvhXMSOW9nnw=;
-        b=UeOTTHmrMH/AkV0G6ZIkM5bsFuvUiltDv3YW2S0jOXBNqHxNdiWlUSBr+JpARbFs8j
-         jcXsm6/lGNKGJTYunH2ITJjj23QBMskNU9HOTCAaMMOhycwoTC65c6H73I+Rpxlza6xd
-         e5xvftz+lpCOgHl6TpIrYqUvoHYbOeV57lB+r89XfBRfxupB0n7Hf3y8IsUmDevOElst
-         PrT74lNpKmGBJG4j9j+GG8CoksdTc6mqZyPoAPA23Z4rhKgjkXF+Kyy5OGW+oWetfqb2
-         nVhFH00Q9swJxqMwBHVeqKTbYZSvxC3FbXC7VbQWhXhPXkYO9nlD9IjoVjvRpZqu3Y4S
-         Rn+Q==
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Y385tNTX4+gSJNjKBOCNyipBFdUBVkhcy0YVO6G58t4=;
+        b=JjLFw+7INzkSB0qxN+wGLJQaR/q4+WQpw5AUZH54ltfm/42ApFTFZ3ifL5rWF48GwH
+         R8mntkhJkGLmGSUTDJqsPPjNpcUSzBTiLTKYapt5hY+E6VaoiWTSpjX430YJ+liKJOue
+         vx7FsI8BEnCgU7MFhhTGwZ48bUFQNpSnYHN4+CKuK4HXHXNbeK0OQd8rxZMk2wH0qoLN
+         A9D7lCE3NsrUMSiSFyUTqkzipF668DHTlfF6JJsHbqv+3sXskkvzC8hEfJmf7Un+asum
+         /WjuklxMs2W/jS2/EHf4V2IPbVBKfh5ew9H+yzV3l3UNOqGTX4eAy17pGSxnhHuVqDGT
+         fCug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796127158; x=1796731958;
+        d=1e100.net; s=20260707; t=1796127681; x=1796732481;
         h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+I9c9zLqLG1RWzaX2uoW+dRlYIdSgxzQvhXMSOW9nnw=;
-        b=Ol5ljFIDACxarkrTFcLl8lotyEQpNQHxW4JlHo8HdUFQ4AP1tJOoSCkVd4+E2aSYFE
-         Nvatek9bHBnsQLCGA41sM3seXNsrWkOU2bTJe4EMOltfL27vCxZtRSSbEE9+coRmGONL
-         scJcshqT4HrE5iTig4/kzEzJxmhSZu+7LJ70J9uE6zyCy6Iwk9q1r61LBdKr+85mwLwb
-         f6Q5DZVzlcvvSuHhSs1UHQO1UFzpRYSuwyW10XsIeLWOwPKHPz2olyxjP58bhaihlWd3
-         v88kZ8rn6yY8gaqi/CzrrF/yaXVn9Lsi5Y7FeLw+hH9jLnoxS25oQtaSIL+6A6rYJG+b
-         KgjQ==
-X-Forwarded-Encrypted: i=1; AL+hErHDMpc0gfkfQevCvSwZ373zR+2qnIRwRxU3HdLCps8nyq8TU8Gh1V9IHGK/KOFkBPEvAhrsp93UJpJl/RnxI0fH@vger.kernel.org
-X-Gm-Message-State: APuU4Z80r2TZhtZeLolzSia1LHEkB56tPVLKTAgJxSFNQdn9ti3OrOY3
-	Ac6J+mLEPAuc5fq7cpNgo0+N2P56ZjKcp6ggtgSMLXi51iAVkJwE0Tcvnh8aXD/88ymGpIaJmm0
-	9nw==
-X-Received: from edcns3-n2.prod.google.com ([2002:a05:6402:c6c3:20b0:6b8:9a3c:9b74])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:608c:b0:c2e:6a4f:a88b
- with SMTP id a640c23a62f3a-c513a1f5c8cmr2939511566b.0.1796127157970; Tue, 01
- Dec 2026 04:12:37 -0800 (PST)
-Date: Tue, 01 Dec 2026 13:11:53 +0100
-In-Reply-To: <20261201-perf-prot-mte-v1-0-4dc4e1da7460@google.com>
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Y385tNTX4+gSJNjKBOCNyipBFdUBVkhcy0YVO6G58t4=;
+        b=1drIWg2liKqbCtmEEQTPDuYmoNSwwkMNO9x1saUeF7qU+YXu2dn3gOVGZcNmwXWQQt
+         tYg5+2hwRW3GzDSnmnbbTqMK10g64kzKYdlNsULtxK83OfJMAz0cUMMl1gmPVWs7YSrP
+         uFX1jpMNAoxMSYLJW0GZk3+ZJDThox+su3XHNWxcj3TbuQemOhw6GiAA9GjxeSciNy/F
+         56Zlyb+MzDgO0cUkXWUSx3B/g7ny4Zn5/em5fm0gFwF9yd6sU3GK4kLavYoCdWRQfzzB
+         6KIg84GRdQwFasIoz2RZm6wZlywzNaEBJs7P7OEDWL7Ow+hzR4CXCZSwVzhJ5ZWiSAV/
+         hZ5Q==
+X-Forwarded-Encrypted: i=1; AL+hErGOCC+/ZaF4KUXa8pUQUCy2ZKl14WuOOqGmirkoeG9JeRhONZBHgqVurpRJc8g50F5+3OUHboeTB7IneyNzEXF+@vger.kernel.org
+X-Gm-Message-State: APuU4Z/TfYIm5NOJTWr1YMZj1WiT1cw1k0u9aWG8yBX+02uoh9htyGk5
+	ugE7xLHAuiYVXpggfAD2CP9/9mvErJmpAeUamn6HtxINPe6YlQ+t4V7f3uWS83l7YSvoqqau8ZF
+	Ybw==
+X-Received: from ejcxk7.prod.google.com ([2002:a17:907:d807:b0:c50:acd2:1dde])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:940a:b0:c29:5d41:dfe8
+ with SMTP id a640c23a62f3a-c513acbb4a8mr2968344466b.43.1796127681213; Tue, 01
+ Dec 2026 04:21:21 -0800 (PST)
+Date: Tue, 01 Dec 2026 13:20:54 +0100
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -80,96 +78,110 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261201-perf-prot-mte-v1-0-4dc4e1da7460@google.com>
+X-B4-Tracking: v=1; b=H4sIAKa7DmsC/13MTQ7CIBhF0a0QxpLwY6VlK6YDoB9K0hYE2mia7
+ l20AxOH9yXvbDhD8pCxQhtOsPrsw1yDnRC2dz3fgPihNuaUXxinjERIjsQQl1EXIGEeX6ThhnM
+ hWGPbAddjTOD884te+6MTPJZql2P80Qr9wSkUMlWYOmdcZyx3UquVfVijMxAbpskXhc5aUto6K TotcL/vbwr3JMPJAAAA
+X-Change-Id: 20261201-perf-populate-only-52b223315c8d
 X-Mailer: b4 0.14.3
-Message-ID: <20261201-perf-prot-mte-v1-4-4dc4e1da7460@google.com>
-Subject: [PATCH 4/4] perf bench mem: Support PROT_MTE on arm64
+Message-ID: <20261201-perf-populate-only-v1-1-5053b83e645c@google.com>
+Subject: [PATCH] perf bench mem: Add a populate-only mmap function
 From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
 	Ian Rogers <irogers@google.com>, James Clark <james.clark@linaro.org>
 Cc: Ankur Arora <ankur.a.arora@oracle.com>, linux-perf-users@vger.kernel.org, 
 	linux-kernel@vger.kernel.org, 
-	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Ryan Roberts <ryan.roberts@arm.com>, linux-arm-kernel@lists.infradead.org
+	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-Add support for '--prot mte,...' to benchmark PROT_MTE mappings.
+Currently, 'populate' instructs the kernel to MAP_POPULATE the buffer.
+However, it then executes the fault-in loop of 'demand'. With HugeTLB
+(the initial motivation for introducing 'populate'), these accesses were
+likely negligible but with 4KB pages over larger ranges (e.g. THP), they
+stop being and add unnecessary noise to the timing.
 
-Cc: Catalin Marinas <catalin.marinas@arm.com>
-Cc: Ryan Roberts <ryan.roberts@arm.com>
-Cc: linux-arm-kernel@lists.infradead.org
+Instead of changing 'populate', which would alter results of invocations
+across perf upgrades, introduce a separate function behaving exactly
+like 'populate' except that it skips the accesses.
+
 Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 ---
- tools/perf/Documentation/perf-bench.txt |  7 +++++--
- tools/perf/bench/mem-functions.c        | 11 ++++++++++-
- 2 files changed, 15 insertions(+), 3 deletions(-)
+(Based on my previous refactors for PROT_MTE support [1])
+
+[1]: https://lore.kernel.org/linux-perf-users/20261201-perf-prot-mte-v1-0-4=
+dc4e1da7460@google.com
+---
+ tools/perf/Documentation/perf-bench.txt | 7 ++++---
+ tools/perf/bench/mem-functions.c        | 9 +++++++--
+ 2 files changed, 11 insertions(+), 5 deletions(-)
 
 diff --git a/tools/perf/Documentation/perf-bench.txt b/tools/perf/Documenta=
 tion/perf-bench.txt
-index 0a3ad2284f19..fd09f3fc206b 100644
+index fd09f3fc206b..d4cb6f01acb3 100644
 --- a/tools/perf/Documentation/perf-bench.txt
 +++ b/tools/perf/Documentation/perf-bench.txt
-@@ -291,13 +291,16 @@ Create multiple threads to call mmap/munmap concurren=
-tly.
+@@ -273,9 +273,10 @@ Specify seed to randomize page access offset (default:=
+ 0, or not randomized).
+ -f::
+ --function::
+ Specify function to set (default: all).
+-Available functions are 'demand' and 'populate', with the first
+-demand faulting pages in the region and the second using an eager
+-mapping.
++Available functions are 'demand', 'populate' and 'populate-only', with
++the first demand faulting pages in the region, the second using an eager
++mapping, and the third using an eager mapping without accessing it, to
++only time mmap() and the population.
 =20
- --prot=3D<PROT>::
- Specify memory protection for mapping memory buffers (default:
--read,write). Available values are none, read, write and exec, as a
--comma-separated list.
-+read,write). Available values are none, read, write, exec and, on
-+arm64, mte (PROT_MTE), as a comma-separated list.
- The benchmark loads from each page of a readable mapping and stores to
- each page of a writable one: 'read' maps the zero page, 'write' takes a
- single write fault per page, and 'read,write' maps the zero page before
- breaking copy-on-write. Mappings that are neither readable nor writable
- are not accessed.
-+With mte, the kernel initialises the allocation tags of each page when
-+it first maps it, unless the CPU doesn't support MTE, in which case
-+mmap() ignores PROT_MTE.
-=20
- SUITES FOR 'numa'
- ~~~~~~~~~~~~~~~~~
+ -l::
+ --nr_loops::
 diff --git a/tools/perf/bench/mem-functions.c b/tools/perf/bench/mem-functi=
 ons.c
-index 84247f83da59..722aa4189737 100644
+index 722aa4189737..c31fd786684b 100644
 --- a/tools/perf/bench/mem-functions.c
 +++ b/tools/perf/bench/mem-functions.c
-@@ -29,6 +29,11 @@
- #include <linux/log2.h>
- #include <pthread.h>
+@@ -601,7 +601,8 @@ static void *do_mmap_thread(void *arg)
+ 		if (!dst)
+ 			goto out;
 =20
-+/* arm64 only (asm/mman.h), but missing from older C libraries. */
-+#if defined(__aarch64__) && !defined(PROT_MTE)
-+#define PROT_MTE	0x20
-+#endif
+-		fn(dst, p);
++		if (fn)
++			fn(dst, p);
+ 		clock_get(&end);
+ 		diff =3D clock_diff(&start, &end);
+ 		clock_accum(&data->result, &diff);
+@@ -628,7 +629,8 @@ static int do_mmap(const struct function *r, struct ben=
+ch_params *p,
+ 		return -1;
+ 	}
+=20
+-	p->populate =3D !strcmp(r->name, "populate");
++	p->populate =3D !strcmp(r->name, "populate") ||
++		      !strcmp(r->name, "populate-only");
+=20
+ 	for (unsigned int i =3D 0; i < nr_threads; i++) {
+ 		data[i].func =3D r;
+@@ -674,6 +676,9 @@ static const struct function mmap_functions[] =3D {
+ 	  .desc		=3D "Eagerly populated mmap()",
+ 	  .fn.mmap_op	=3D mmap_page_touch },
+=20
++	{ .name		=3D "populate-only",
++	  .desc		=3D "Eagerly populated mmap(), without accesses" },
 +
- #define K 1024
-=20
- #define PAGE_SHIFT_4KB		12
-@@ -65,7 +70,7 @@ static const struct option bench_common_options[] =3D {
- 		    "Use a cycles event instead of gettimeofday() to measure performance=
-"),
-=20
- 	OPT_STRING(0, "prot", &prot_str, "read,write",
--		   "Memory protection: none, read, write, exec (comma-separated)"),
-+		   "Memory protection: none, read, write, exec, mte (arm64) (comma-separ=
-ated)"),
-=20
- 	OPT_END()
+ 	{ .name =3D NULL, }
  };
-@@ -285,6 +290,10 @@ static int parse_arg_prot(const char *str)
- 			prot |=3D PROT_WRITE;
- 		else if (len =3D=3D strlen("exec") && !strncmp(str, "exec", len))
- 			prot |=3D PROT_EXEC;
-+#ifdef PROT_MTE
-+		else if (len =3D=3D strlen("mte") && !strncmp(str, "mte", len))
-+			prot |=3D PROT_MTE;
-+#endif
- 		else
- 			return -1;
 =20
 
+---
+base-commit: 4a7008f739a30ee4c22d9f21af362a5128f2628d
+change-id: 20261201-perf-populate-only-52b223315c8d
+prerequisite-change-id: 20261201-perf-prot-mte-0ffbf9bc2f7a:v1
+prerequisite-patch-id: 062745cca4f3a319ae8ebacfa8a641d5cf02c472
+prerequisite-patch-id: 301a5edcf22df58fc4fa9466a288bd0710660fea
+prerequisite-patch-id: b986231ed3b59095b20a6659d9d2bf844c292a61
+prerequisite-patch-id: 4c3a06d6ad0e71f658452d31d38dd5df4bbf417e
+
+Best regards,
 --=20
-2.56.1.839.g22a8290db9-goog
+Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 
