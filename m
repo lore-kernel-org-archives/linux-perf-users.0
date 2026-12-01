@@ -1,93 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.21
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796143579;
-	b=XrL662EfbNTO7szojbFpvymou8Qep4CNTloIUVG7kN0M1pic+EGejR/UeotiQo17GKrl
-	 x3FueWCLKK50Yfjl7TMl5coe7IvPMmp0LC/1ME6FXQAWF9Xo3ZUZmpZ8fCQhgKoM5ySYx
-	 jJ4+ZKIcXvj9Y7izDB/RSs/ifDyTj3O2sQ00yja5uIUkaE8V/U2krWtundWl9hLo194HZ
-	 jjH26a1NmrDNRtzKQWBlter8kFWXFGD1NIDS35XtCY0Ez0fMYpSTMj+itNIy44+1ejzc3
-	 Jc6K815fpEMTdeH024jo83wAxCBvohteWSRHso5QpZgLnv4zRjY+xFy06/GsESKgO8g==
+	t=1796143689;
+	b=EZHv1e0SlsUl5GkhibtZ7YtDT5eNSoXdvVMRZhRYmz1ZUlFWHhZ1vmMpPoWE/bnPaUpp
+	 cGOETHEJElpDPCDVYSyKE3aL26C/u4MoAPc19wdV3ZSEIdZYr+p5OBRgyCtDblvCQGoSc
+	 rZbGJaLDyqjExLbfcDLWU3cQEuKkpANSGbspOihk3YLAnLDqWA3xYkW6Kf/I5x6n95r4N
+	 BBrdneN+xoe6pSqjvOG434u74ZZN1qbxTtZwvVUbrBO6NzvdNI2pAZaiU5hrHVD9WJ/hl
+	 4V8G9M4efkrimri/8AQ/80MXvuZLY6xgYtjeoLwqccAp3ukFIrdqW5gBxa6Y4vn7Hkg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143579;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=UFA+KUcXJHCx7P4FVmEe6sZ/bYBxwzNnX0Xd+nsoHwc=;
-	b=oz5gknETooE3ZQCY5rNQJ+qP0aCGL8t4hqZQ1sc++YgEu48HYGWYr1nkX6kEWFL0SIxq
-	 8GmKuD26ofAmhfqgMvQAgOnICZbnR/kA76zU5nG6B+XjH6pZPFR5eq75PgnXeQEA3+OXx
-	 ooqsbeDbFqiP5mqwKeMGV4EcfD7yArAGzRRcQjvh+cgCg2XvYDgipMgE1emFYpeyGBjJU
-	 C/k9TJc+Zf9XDp3hacNb9ZCcX5AIFf5h3/BB09QSGgMq/QKNxgJG2c5m4qcc29pVRq/Ih
-	 w3HBEkMA3Gq6QLcy88wIBIwF/J15bGiotkxr8U5VFPd+gXvrBZeuNWu+/2oDAHX1CxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143689;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=9731d9S18flPFHFQ9tq7uXN7HxcoBqbsS+uwVkFyrTo=;
+	b=p9b4Em9/QMurAwG8CzNMX6Ngc0EPCOsuXgdXzEEGFLHVUHXtJzbeKrrXFvPomhJo4f+Z
+	 P8aq0Glb3QOAmUSwgvuXJuRJdbSIB96KjcsdE0KaeaBekNo8MFg9S0f9ztToLVvsk96SH
+	 2fSzJzv+/PeSvYUDIRpjZFxSguV5QYSjKPxZCnijWhDyAWrKucXYUwFfxg1POOTmZkL6M
+	 rcj2CF8POyOh4uyGIeMFHVXocCTdVVn590gse4QQ7X38xOHmX8MdUqj87QeQxTVxqieoJ
+	 8RQTxuKHSPn6ng7fgxv+MnQZS8/gMlvNTmtjCdy7xvOp8G//z/oCUiJjZCHwNZDOb7Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=RhXhJkun;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.21
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013021.outbound.protection.outlook.com [52.101.72.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GwjBAZsp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81971606A31A
-	for <linux-perf-users@vger.kernel.org>; Tue,  1 Dec 2026 16:46:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81971606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 540AA606A322
+	for <linux-perf-users@vger.kernel.org>; Tue,  1 Dec 2026 16:48:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 540AA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=RhXhJkun
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=E/Y7IU6Bv8KzDqOtKy2v+W5DHxa1KYV5VVxkqc4GudMDuN1IVH7fsvikwmawfae/lORrWz7U6fz5PrxdV3GvroSzHzkj6ic6FvqXr79nkrb5EuVxsW7dlUaSoFfS9UTsMjVAJb2UFvqylXc2ACtY1fsT9F9/tY/5sbVUZpEy9bUOX+k/SOXAgjCQXUQO6ehow19ja8kEvaYQsy4Hkb+vBO/zmKlSYRkxQ3aZl840XnMIFlrUWL6ZmcMxl/mWXSj3zh+kWpJwjgn2MU4EwasuxTRapdeDeWXTbBXiUCFy4qdNCjNA/+QSTGT2/cRjP5fbcZxAb8mMCG7vMEq86F7/SQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=UFA+KUcXJHCx7P4FVmEe6sZ/bYBxwzNnX0Xd+nsoHwc=;
- b=vPvB0zjvivHRoTl6olTi436ixwmlALvP7drq9AslzMRq7yk8YYdEuLabTmCkoX6z39MUWTT3xvYEQGfrq3FK8J8TUwTa9GLD3hRl1CoEDj89ugPbDu1CfUO4S2VHgKv81O/5iIBtqKiJLl5mHZ0Xdy1dDwO6WcQExBLOciGqk5HAVEAiZL7UK6ICZ23Q5acgZIyAaQDfXqZcpCLNH/oIiuYlj1O0ivAO3Tx9YfQ6MnQhjkgWE2hk5EFJNB/BH9OP9G6Zs60r6e1s+QcShkrJDeJN6eiNa+s80LLccOwOfxZsc5KJDmzP8CbGuU7EcbBgh7e9b3QJ+eeyH2GZpALoUA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=UFA+KUcXJHCx7P4FVmEe6sZ/bYBxwzNnX0Xd+nsoHwc=;
- b=RhXhJkuntZ/t8tL2ncXrjJIv3ydKNOX5VNiFIK3WaZDxLq/gZG3YZXpSfPmbuuNYZpw3Pn3Z4XE0A7+gHD0F8uPDQQ4lgsO9QB1E5AVloRpbzeybwebVExmHtHSXZBoLsOWXUQo93jnpyfVuajn9jkrVIPd00RkLEFKnjEsIP0Eprxq+Y/XRs5I7ArLPdyKBgKyZQqHuotQxbC0mhhbxrD8MrM7xYY0j4S3+D0mwWE/3anoxWy/AyiQeTz2TD+wjaZccWLIhWCVYWCG0Pfzgi2qHGGKqtIJnYOrJR1drIZDBNAeX2jpjC9hWwpBfduTmXyUfowmZ3kEvLTqep32okA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by ZR6PR04MB681538.eurprd04.prod.outlook.com (2603:10a6:910:dc::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
- 2026 16:46:15 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 16:46:15 +0000
-Date: Tue, 1 Dec 2026 10:46:06 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Xu Yang <xu.yang_2@oss.nxp.com>
-Cc: Frank.li@nxp.com, will@kernel.org, mark.rutland@arm.com,
-	s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org, imx@lists.linux.dev
-Subject: Re: [PATCH] perf: imx9_perf: correct event IDs for counters 9 and 10
-Message-ID: <aw75zlHfkrw75uW1@SMW015318>
-References: <20261201060723.1610435-1-xu.yang_2@oss.nxp.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201060723.1610435-1-xu.yang_2@oss.nxp.com>
-X-ClientProxiedBy: PH7PR10CA0021.namprd10.prod.outlook.com
- (2603:10b6:510:23d::20) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GwjBAZsp
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-55c7445cf85so2693091cf.1
+        for <linux-perf-users@vger.kernel.org>; Tue, 01 Dec 2026 08:48:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796143687; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Ko8cKW+/8n9kSlVcUVuds3Z8GHSkWHeCCvVVdi2ZQ4dmV0QHJ33bk/bARr10hJ4AGW
+         9HVcieYIfwAgSLx9Z2vq26dRZlzpQRB2G7Joe6Qfo1zEcsusVFH/3Oy2rkQSyB+7wuWU
+         qWZn41KlPL+7tm3GyJD2dNzLfuTr70E2n0JNmH9FnllpsM/9SbBtbqN4T3uetZCR0uTu
+         joOMLAwGRfLJm/RbQZuQG/CuMcVJ0JnG3tCYWZGvW/2qs8ujdrgco3PDLN+PlTwJNi/r
+         d0Iv462HcAvfMek3cdlFFiu4Fg09Clv+irX1WnfsFwR7h5ILlyvcnKHgytsj4yTwOcCG
+         hIxw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=9731d9S18flPFHFQ9tq7uXN7HxcoBqbsS+uwVkFyrTo=;
+        fh=6jP5sxkYQEwa8MVLlV8GcNvSVmx+gJhnayQlpEGWpi8=;
+        b=liqRj2eZ+NM50L8iMnhTkVLQ6XF7U7wz3YZvk2leMSDxA2uoLTWoEJTXp4ms5elDju
+         JpBAK5RhXYcrVtJsI7Z0qZYjp83Uszr702FtmeB+0iC5nmh15Jnl7lyIfuVdfUk6b1g9
+         +9CpTiUJv4/YkgN2iEDxWZ0HypuK+wkqfuC2Xgq3a2gR43oXMg44agttVhT/TyMxtZNt
+         DO577GgS55GKhmU5fN4pReUKdgbCe9HngcaDwKnGJrgWospWBUBroNS48Hi3VdKatstT
+         AmjNiTH5g+hnaEU/Ayz6DfFpXjLpMdyWer/gzAm3HST47EKY1GURwLVFiZapdbKeD5Xi
+         oMxg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796143687; x=1796748487; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9731d9S18flPFHFQ9tq7uXN7HxcoBqbsS+uwVkFyrTo=;
+        b=GwjBAZsphS8KBiyx62+qYirA/2IP+VIM+BmaX+H4xOEdaTAFLEAFJ2MUSY388OGvZz
+         LNIBXT6+YDcA3ZQpqS+7XC8LwFrXzXejFY+JE/M42f+WdsjFli4IwMWit2frBZE7XLU0
+         hz96rxOj3y17aOX+wnVC3y7kvBHvlOvSkmVbVP4GeqOW9Ey0eQJJ3ufEPDYO2UcEob79
+         wvzf5RBIrzrky42SZGLsI7/Db+jb15qv64+fJyFujY9Dj7xl6lHsoOKj3oEXZICpvy76
+         EZid4W2LWKd7e1dRkuw5yAtNoWx63moTLmu9KwxPVYjozTSss2If5KKHgMmwafBfG1K8
+         McJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796143687; x=1796748487;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9731d9S18flPFHFQ9tq7uXN7HxcoBqbsS+uwVkFyrTo=;
+        b=0c+0pT+nKlcmVEoYlu3gak1d/zKVJ9kkbu96/rJMxEHED/Qs7CH6jgyuyCB9Kw9dpG
+         6GoLZ8DyGeftL0RVtU36m6oDaTOCi6pt6ntvWu3TkpgTs7YmVfJ+EVxY/z7tu9843mWN
+         awKWdHUL9TIxXyBrClYdsHg+SzLZaNFO85s99oO3W5VGRhGlZYaHx6N6rEVFCbCKupGq
+         nFoIixOR1LDfBHK+YRDbi8qzl/YyDpUBfiKKsWxiMFxVPuaRDIzj1c7VdsQG945D/ja+
+         e+Ra8c3ilE71ud7bhu/UQCyG9leU5NSwhBS3Ycp99jn/tKZIlIJh1pZ5nKIrQtL2a/Qz
+         gnCA==
+X-Forwarded-Encrypted: i=1; AL+hErHmlH8VLUuxgYxc2SZqulNn7VaBJbwiT/8Bs21r7D9g2EidGEuudQ8EQ91lXL7actntrUI6g16KORBojiPNcokB@vger.kernel.org
+X-Gm-Message-State: APuU4Z9gXUSpGixknXOJ4OnROs8f7VviBsfASHIdqGfF0XKM/TUdEDVw
+	0xNsQuLcLWDP29Y/SLvib/9a3ikOiQcHtfQOMGmKytDVhCiHyjcRAvqLNgyyCQMBr8HttIZnbBi
+	0YjPiNNtn22s2pnxLmXCf5lZson65VQ1ChJQmIWtg
+X-Gm-Gg: AZFdTZcTsqQ2Ufu1bxGQHkMMoeL+oOjtnGt6d9HODI9Nsd1jedL7jGsoYPmCNa4g0TP
+	wTbebdDUOq898LxOmGHhcJh4ZHXH3lvC+Ve4MtTNyo2+bClzmhr5iYgL222CWVGiXOs+/dhj/Q7
+	yWTAVgG8pSFQUXxmgaOcgMvZWPONtMFWJDCuD8x+1+1xNdApcznQIsCTncEDs3ZGhpZC0NHKnax
+	+Qqds91MxeM/l8tWMLSfTyuHyMh+k6YntrIfy3gLsL59Jn9ogsXMfUnYLKKXDVnsbBj8Fy3TcaR
+	pVYyE6KqAJiVrn6pxLF1WbqrU07kkSyTO0sNkyxih9ZUAt4FJGoXMlAS8cQVfQ6n4HyH5uhV11t
+	vCYRPJj0wZBHjICGyeWFnN7mWkNoCJ3wi+whNjr4cnPFVoqr4KLIy9H4vSv5O6pRuVHg=
+X-Received: by 2002:a05:622a:4d0a:b0:535:9aa3:5ebb with SMTP id
+ d75a77b69052e-55d88ff9c22mr94369591cf.8.1796143686301; Tue, 01 Dec 2026
+ 08:48:06 -0800 (PST)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -97,69 +104,133 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|ZR6PR04MB681538:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2d6d2f13-a58e-43f7-e542-08df4fca9d8c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|376014|366016|1800799024|23010399003|11063799006|18002099003|22082099003|56012099006|261028144727099003|261102123227099003|261021121427099003|261026140227099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	j6DYfu6hgQDRvr2Z5YYLAyR9VIqAvbQeN+0Xa3wHpGnoVuQH+6rHhYz8Z8BXpkXTqIGwe69Br+0b48vh1vAxulKCKK7+wv4T9cddzpsnNcWGHvkAT0h5tA5oUxOW2tLclPRou1elpqHP3ceFOVuuZD6NEcGxBCUQ+alj08MNQhsiejeXIDbAIDZsIJDbdA4jmtdyAVoKSaxqqEoc/eQh1J+esA8KXtvn1FH8xtt7xGhpQuzrORffTTQ0dqOyN+0tNUaYV23Nd1pENHOZ3gAtg0+beinZQW/Z5TlkYeD6vcvS2i18bxwVpfZFS3ud7Nm39POt7tYOF7vXuu6+vZ5q9IkKnfwHz8xolvsfkqqBc027et+jH0KaEti6e80mS9XKZaaurmDZlB1+tqgpxXWi4OHzKD2lMmmsMrQplYhuAUyf4iRWqdxjEtVPYWNZwqy1cO7lBiVuod9vEVhENjFQMEjjV63z4ZQoKLYyHRcwYEXcAxBlLkqeb1snKo2AokbVFf9myN/gKViTcmqfPLgwSIqsY74r0XsxIx8T6hPo2QEUmbXGi9vl+0VvYb7B2yHEyW7evqpexxPjA8rSgCPH92NXYFK9/8250iSCsjOIDuYUGbAe9638kjUvEhtnTRyLW/gyMX8QeTEQklT6EA3h/HLTks/CEQpcwsdKBW15a4I=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(366016)(1800799024)(23010399003)(11063799006)(18002099003)(22082099003)(56012099006)(261028144727099003)(261102123227099003)(261021121427099003)(261026140227099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?VQWLUpkLU3QYg8KfQwR8PZ+wDAUflYeGrqhrE2GAAbNCVX3mrt5kA3CiAlNj?=
- =?us-ascii?Q?4otTIpZ0R0QPChzK/MuId792LUwMzNTHJnxqm8Mb7le3ApGZ/KZXztnvW70z?=
- =?us-ascii?Q?4iGHgAODQ8RbkjtIUTBI4vi7Hb0EKcBihAF8adUdDC+9DzVdvUxxLSafMA+7?=
- =?us-ascii?Q?dpIcsjFz4wTMctaPTzrbofVbShg+8fgEcaMh6k1EuclMYjw1IE7ptDrnu1YJ?=
- =?us-ascii?Q?WWoDTy3BrS0c7p008YZW7wCd4Gd98vzJnBYY3n3Lw3lt0T5Qw2NGxNdQfBtQ?=
- =?us-ascii?Q?qGLoI6EA2me99e+VHU/desxm1yl0hrGEGeOYEvFXZPvmEacKoYIjEE/7oKCS?=
- =?us-ascii?Q?Gm2aPDLRRdIa/YOeE99gF6JAAlvqIcUkwoPz4W5UBYxrZi7TQeITuGxIPzmC?=
- =?us-ascii?Q?xZMpw96JVXv8DUJc7JQ50muhBPZo2JpzOA4BTSMrUvuaksD4TwkFR4O6XK9z?=
- =?us-ascii?Q?JLQ8sqZx+xA+6AO++x6BXYgc/kNuV0/fnqWN2ov5iM4WUxncX0VkAzb9MdIP?=
- =?us-ascii?Q?awKtWDk2DwDM4dpIvn33efmn8mwn/UMug2nVzMW+1emDtKY/1g/dnbmcE8gh?=
- =?us-ascii?Q?eGlNwyi+USSgslOYiBJSGgdbitrXl7ktsaN1NBqbpgDJBlWsEbyHykrdbiUs?=
- =?us-ascii?Q?rFmXWuDT8yfTk0JARck4rkRdW+wDRrIQx+T+L4WQqLDxKxRo72uL1eBU6cjd?=
- =?us-ascii?Q?8BpOsPI4QOkLVG+vAps8VAXTjGNXnauZVGh5lOgmD16cdZXszFmWNLL6TeA8?=
- =?us-ascii?Q?8vQ6qluCwVQ9UK9W70pnAccoWZPzErdN95Ig1hNdJ8BCMfYrT0CxFnyJ14xj?=
- =?us-ascii?Q?UPwoLJJxfVWh5UHlD5E7FAat9M/nbxqWQGzSvbbeSiMV3j84f8APymefLMED?=
- =?us-ascii?Q?CYQ1QUtsaX4mlMZC4astUo9ToG/zX8hBCdEOc67FTBhcaERWM8BpexLkqCUm?=
- =?us-ascii?Q?kqz/1oszVAzIuYoNp9IjuraL0/Rha6CY6DWeBgfEyjAeiUYy1B2URKYwSCin?=
- =?us-ascii?Q?KuSZ+nFTExNZYplTS2bTqmcdgD4kBHf+nA+BY98bKwrcGxlJpmSg/rV2GrKz?=
- =?us-ascii?Q?W/+XupWlxx3tJwY6zobirnW8vyMwlCoaudx+IZT6oYRPzW2wLFoapJblvKUo?=
- =?us-ascii?Q?+KgaX1J7uK9KMpwfKJ+gQYMl+ezen+u7sGQqRZm8G88IxsIKGu7D7Q+GZDRs?=
- =?us-ascii?Q?um43VVUfIECntRArtCVKFETbjLRMFNvZSEEl+Cz73bwaTr1qfRekAXbKgIci?=
- =?us-ascii?Q?me+Y3hSXjdS4JD7ALuNIDR6MNp8IKfOjEfvfHqHNy5/753I5Q1eDb7eFQHv3?=
- =?us-ascii?Q?lZ6bsHSXPTeXwmGdzOfyuLHPn0E5M24WE9MIYz2TRJmFAaN0bICgW6EFsaTb?=
- =?us-ascii?Q?Lqkukvnxa9jWhsVLwOhfhV/fv3W3uINRxaB5E6278Y/qjHdfVpTDwR7iVQtT?=
- =?us-ascii?Q?sFNgZuaigsFVy6ZvUweVUyKjqazq8zpcAszbYohw3+5hbXjSGCNAh13B3nBY?=
- =?us-ascii?Q?RfdVSj2bARrv1QAMK5195I0LUri+zj0Uq8vmITRQ0gk8V0ZqpmNh7eiWuBHp?=
- =?us-ascii?Q?qSHd2wB7iOE0ZmbMMVrN3wNMnPxQ9FlWkYqy93xFq3P+VMtjfnqaOlxa962t?=
- =?us-ascii?Q?qLcXgcVjm/i0ZOS9gCVjEVvJqqzvTVjxfyKRXjtDA9uNVeNRwNBzgde+GCfc?=
- =?us-ascii?Q?nL1HcXJPmt6v64T260JD7C9bamgfjosN1P1e+iPzR4dS3/+znq6dja/2qD3j?=
- =?us-ascii?Q?I/9S+VFPXeotwYvQzAY9ST0wtojQ5AlQ2ZzIK1/hITe73++P0OrU?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2d6d2f13-a58e-43f7-e542-08df4fca9d8c
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 16:46:15.6155
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: HE97RvzK66T5fNb0IkuuWdQ4tBabRupidmUz4egltEaKRyHykgK6TcvxExro3oyCr88NU5bNFi/M8Pz6ZAeeiHO2RupYX5GP5EJLwAuM+Z5skTKDvILDPZ8lXrt4zA9I
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZR6PR04MB681538
+References: <80d983c5713537f5743b69e9b35ced1177e4732e.1795589380.git.irogers@google.com>
+ <20261125123712.GP1813469@noisy.programming.kicks-ass.net>
+ <20261125130233.GO2669272@noisy.programming.kicks-ass.net>
+ <CAP-5=fVySYQe860+JMpTGm2RE=MPZQB_eKAoJrC-75mb+KY+GQ@mail.gmail.com> <20261201091858.GE2883950@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261201091858.GE2883950@noisy.programming.kicks-ass.net>
+From: Ian Rogers <irogers@google.com>
+Date: Tue, 1 Dec 2026 08:47:55 -0800
+X-Gm-Features: Aa3M54pN_LXvd-gLI85ADiIHFqwd607PMV_Mwz6luQKNGWSE064_-b97gvTraGI
+Message-ID: <CAP-5=fWpyX6DKxRV_8o8XeCM00_3MhUNuLfyzHhfZBH9UMocXQ@mail.gmail.com>
+Subject: Re: [PATCH v3 1/2] perf/core: Add PERF_EVENT_STATE_ON to fix filtered
+ event enabled time
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Ingo Molnar <mingo@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Andi Kleen <ak@linux.intel.com>, Dapeng Mi <dapeng1.mi@linux.intel.com>, 
+	Kan Liang <kan.liang@linux.intel.com>, Thomas Falcon <thomas.falcon@intel.com>, 
+	Stephane Eranian <eranian@google.com>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 01, 2026 at 02:07:23PM +0800, Xu Yang wrote:
-> From: Xu Yang <xu.yang_2@nxp.com>
+On Tue, Dec 1, 2026 at 1:19=E2=80=AFAM Peter Zijlstra <peterz@infradead.org=
+> wrote:
 >
-> The event IDs of several events for counters 9 and 10 were derived from
-> an earlier RM revision that contained incorrect values.
+> On Mon, Nov 30, 2026 at 10:42:55AM -0800, Ian Rogers wrote:
+> > On Wed, Nov 25, 2026 at 5:02=E2=80=AFAM Peter Zijlstra <peterz@infradea=
+d.org> wrote:
+> > >
+> > > On Wed, Nov 25, 2026 at 01:37:12PM +0100, Peter Zijlstra wrote:
+> > > > On Tue, Nov 24, 2026 at 10:52:28PM -0800, Ian Rogers wrote:
+> > > > > @@ -4134,6 +4154,21 @@ struct merge_sched_data {
+> > > > >     enum event_type_t event_type;
+> > > > >  };
+> > > > >
+> > > > > +static void group_set_inactive(struct perf_event *group_event)
+> > > > > +{
+> > > > > +   struct perf_event *sibling;
+> > > > > +
+> > > > > +   perf_event_set_state(group_event, PERF_EVENT_STATE_INACTIVE);
+> > > > > +
+> > > > > +   for_each_sibling_event(sibling, group_event) {
+> > > > > +           if (sibling->state =3D=3D PERF_EVENT_STATE_ON)
+> > > > > +                   perf_event_set_state(sibling, PERF_EVENT_STAT=
+E_INACTIVE);
+> > > > > +   }
+> > > > > +
+> > > > > +   list_add_tail(&group_event->active_list,
+> > > > > +                 &group_event->pmu_ctx->flexible_inactive);
+> > > > > +}
+> > >
+> > > This whole thing looks dodgy as well. This feels like
+> > > __perf_effective_state() needs an update or something.
+> >
+> >
+> > Thanks for the review, Peter! I've sent v4 addressing all of these:
+> > https://lore.kernel.org/linux-perf-users/8b61be11e09ae7f663253cde769eff=
+5456ebc263.1796063587.git.irogers@google.com/
+> >
+> > - Took your state diagram and comment cleanup in perf_event.h.
+> > - Updated __perf_effective_state() and perf_event_set_state() so enable=
+d
+> >   (ON) siblings inherit INACTIVE from their group leader, removing
+> >   group_set_inactive() (while promoting ON siblings to INACTIVE on
+> >   flexible_inactive if an INACTIVE leader is detached).
+> > - De-duplicated the pending_disable path in event_sched_out().
+> > - Updated merge_sched_in() to branch directly on group_can_go_on() and
+> >   group_sched_in() rather than testing event->state =3D=3D ON. In
+> >   event_sched_in(), reverting the speculative ACTIVE back to ON keeps
+> >   siblings in ON and matches group_error: rollback so merge_sched_in()
+> >   remains the single place transitioning ON -> {ERROR, INACTIVE}.
+> >
 >
-> Update the driver to use the corrected event IDs from the latest RM.
+> I've got to ask; are you vibing this? There seem to be random changes in
+> the patch not listed above that make review harder than it wants to be.
+>
+> Eg. there is now a shortcut in group_sched_out() that avoids iterating
+> the siblings when !active. This then leads to other weirdness.
 
-Please provide version number for latest RM.
 
-Frank
+Fair criticism - I used an AI assistant to help iterate and test
+between v3 and v4, and I didn't keep the v3->v4 diff tight enough or
+list all of the resulting churn in my reply. Sorry for wasting your
+review time.
+
+Specifically, the unlisted changes in v4 were:
+
+1. group_sched_out() / group_update_userpage() move:
+   Once siblings stayed in ON (inheriting INACTIVE via
+   __perf_effective_state()), group_sched_out() iterating siblings would
+   hit `event->state < INACTIVE` and skip updating sibling userpages.
+   That led to moving event_update_userpage()/group_update_userpage() up
+   in core.c, calling group_update_userpage() from event_sched_out(),
+   and adding the `if (!active) return;` shortcut in group_sched_out().
+   Looking at it again, calling group_update_userpage() inside
+   event_sched_out() and moving those helpers 1,600 lines up is ugly and
+   unnecessary =E2=80=94 if group_sched_out() itself handles the !active ca=
+se
+   (or updates userpages there instead of in event_sched_out()), none of
+   that weirdness is needed.
+
+2. READ_ONCE() in __perf_effective_state():
+   Was added so `leader->state` isn't loaded twice in the two checks
+   from lockless calc_timer_values() callers.
+
+3. `if (event->state <=3D PERF_EVENT_STATE_OFF)` in merge_sched_in():
+   Previously implicit in `if (event->state =3D=3D PERF_EVENT_STATE_ON)` to
+   avoid overwriting OFF if group_sched_in()'s rollback consumed
+   pending_disable.
+
+4. `bool inactive` passed to perf_group_detach() /
+   perf_promote_sibling_to_leader():
+   Because siblings now stay ON, __event_disable() clears the leader's
+   INACTIVE state before perf_group_detach() runs, so without recording
+   that the detached leader was INACTIVE, promoted siblings would stay
+   ON and stop accruing enabled time.
+
+Before I send a cleaner v5, I'd appreciate a quick sanity check on two
+things:
+- Is the `__perf_effective_state()` + `perf_event_set_state()` direction
+  for INACTIVE siblings what you had in mind (with the group_sched_out /
+  userpage weirdness cleaned up)?
+- For event_sched_in() / merge_sched_in(), do you prefer keeping
+  event_sched_in() reverting its speculative ACTIVE back to ON (with
+  merge_sched_in() doing ON -> {ERROR,INACTIVE}), or would you rather
+  see the state transition structured differently?
+
+Thanks,
+Ian
