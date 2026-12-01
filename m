@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796109431;
-	b=MRdlz9hNpU73VhSe24qETwGS9fCLS7tCU5me+2vF+9J3z8HIQElaDAMWO/Ph5/dbNBXB
-	 Fn2DIlQChDgfxXFtUT8jttgbg0dciWMk9CO03i2CxlCYC4oGQB8symRXlFIsxUYMksbC6
-	 MlThcFSXdoy9PFMn/2ansceNgnIaJEKJa7S98F0OBS+JWa/SneDveIy0MqHlMep9SpyCO
-	 QUDWIvyghC0I0XUIFf+iyPxw6vicNOYEZlkK+0jKKMto3mgOyr4ZNvqdWjUwp0rjikv4j
-	 cbOXwcucplo4tdcJtgWfeaCesxrC445skTBephNv8QON/QG95Yw6t4wHLwb7UCwBMng==
+	t=1796109432;
+	b=RghIlQs2IoVhTB/Cqtr9EGxIdsdosg2ehydsrfbTR5TuUDSXUfpS2JhrmNRfBsWoWnuq
+	 jHUS1FXDItppuWUQKd+PFZpoMklk/w8UIl/WZjQT2LTP9TfVtKoJZRwU5YEQKSRQo/CE1
+	 Mhxs7JfOc6pZwPQ31Prf+ZOh03PMbTnABI2i/raqiMcz78LbAeLp3XGy/cSi/g/pBY1FA
+	 EsdDFD8+JpqFqHJq3BiVbm7Vo15S8QglTP/JcZyflvO0hsDNcEuSjkuRppWpXccnM3x+U
+	 pi6X6fyPUEbHmUGil003HgaQ1cn3IyUNpJkP/xxpYBnprxfnW6MSWA4LGnK18Uoz3ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796109431;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796109432;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=C8+9WqPrLLXpgBOk7biKM7LuDMFjILO5nrrUoQY2AV4=;
-	b=dViLG2vjZhRgH5JHbZP7ITzIwl4+qpKbuxywuOIyDzJ6TGp1hW8QZHIN0BUphXMGRLFK
-	 fSF2vvLWbogY3g6Kh/Isyecb4g2OgacIp6fD5J7xzf85jlcFNCZpLgUPbgykK4Urj6xGI
-	 80nc9pZOGgY21+2xRkYtc2KjPv8CkgWq6K+JPDjiRmEyp88RnaW4oaFHYmc0DMxZN2Tfq
-	 uPSZmoBs1FTAYQyZ5/RkLdT+/s8jJ72SbEWVB39Fiim/W0aXuO2pAHdYaSIGV1vY/Rogw
-	 A0y9AIv7oUnb4F4KBCQLowR24xuWqc487M68mVm722Pr+u4gbdWurPfKhgBGUG8amZA==
+	bh=Z/NI8A/rwON/0UGvNQNHyxQrtaaMYqsr3vfEx6HqZOs=;
+	b=yQu4oM2F+nKs+NzdfrsLbbiaNFd4Oj5bVUL4ZY+4K+XIa2yoaV3yNfzIhrN4fVo0fx85
+	 04aFW09GYz/gN9PZoptEh/gUUO+4obnIoFc7kj3Gev9qpujLzQjvlk9LZc7F8zWHwuGUr
+	 awdfqyNSbcz0z+9JzCK3TXnzHab7vWifZYXQyISNySXofO+sDDuYTAGHRhmEvDLJ/AbbE
+	 jsuee2CyBpBTM/8dlkbAagZrSjCjyuEvFOYUfjKxjzs5rIaiNRW7kcavnpn9wHoafLXMb
+	 eClashbFWpsMNO8XgkQrmW1Us1kGN44gWqSIiuTZz9AWhmJF33376QzbsqORo6D6kpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=L7HAm4j6;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X04sPA6v;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B461606A334
-	for <linux-perf-users@vger.kernel.org>; Tue,  1 Dec 2026 07:17:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B461606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13FCC606A6B4
+	for <linux-perf-users@vger.kernel.org>; Tue,  1 Dec 2026 07:17:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13FCC606A6B4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=L7HAm4j6
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-375bac6bd21so10887662eec.0
-        for <linux-perf-users@vger.kernel.org>; Mon, 30 Nov 2026 23:17:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X04sPA6v
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38531c1a566so11263197eec.1
+        for <linux-perf-users@vger.kernel.org>; Mon, 30 Nov 2026 23:17:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796109425; x=1796714225; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796109423; x=1796714223; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=C8+9WqPrLLXpgBOk7biKM7LuDMFjILO5nrrUoQY2AV4=;
-        b=L7HAm4j65URR5er0LdWVndiGYShnurnBOgY6AFwr2BeZo415gY7/TOVzUaEaqM5ZYr
-         EvwyTpVvKYoP/pUAhq4HV8lCy9zehErav6y2n37wlJLLkm4LzGP/v8Idf7/RnL6I7f+f
-         S2Ycs+4GsPSQy3X09KQkMWSu5H/VUtgUJ0jjQ3tJWfm5eFSzKnlzTn1u40+2E2gfUctB
-         bst/sWTWXsTmxGrZdCXF5TD6HT3jhDYX/Fn3jn4Muxyc/tvyCO+mgGMLWTDAjPHvW9jL
-         9si0rpIMBW9222g493qcEBSRxUhZL0DDeEeJCzszrVHxUDXrrfRk/RFzHERvEDB/gCDQ
-         fjnA==
+        bh=Z/NI8A/rwON/0UGvNQNHyxQrtaaMYqsr3vfEx6HqZOs=;
+        b=X04sPA6v3A01M8TGUdR2CvcuhIlrdp9Hc9TjVAwdXmILvg9bMNf21gvPyA65Xm5ZIf
+         KhI1JdxsgrrLmdONJya8kmqj5DDZe4dAoEIHkxm148E0P5R1v4fzitsdyTJQeSIpP1OU
+         wxa88upyOZQpYFPPeTO1t5OAB+VzGsmz4eDf0nNatCA9np+RzSIBlxz9OjSrSQA+MrW5
+         pmyDC+69xYRflL/2qbT6FJfvHdTZ4wIChZ1PM9HESsJzLFL635ed7AFyAxDhyhfbFEPG
+         p3M0TAavvSmodCraGj3VE65pM9BIjc+ClN5KnrsYVg5PaYfkoafLdJGH7x0O8SkszAoC
+         g7pQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796109425; x=1796714225;
+        d=1e100.net; s=20260707; t=1796109423; x=1796714223;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=C8+9WqPrLLXpgBOk7biKM7LuDMFjILO5nrrUoQY2AV4=;
-        b=hZ3vOGKY2gMEyqJuQLxRr+CDLZaxQr3EnpvTIj4bzZ/kWD4kJ1WsaaSANhm4n6OoQp
-         8cparJfgm8xcvFRHZo8WWeFciCDjpeTUGY+KPu3toLcmyWtzXUmO72KpSv0JbYcACioa
-         lSoqyCZRXHiaJsasUnioLwKvZt9FmeQXFipThmYYUkRauGu7xcRZAvAfmCk1P0Xbl24V
-         YTpoA9rV5iA9LkNOcKJWvEaOWeWM9nAltGTfhNSkp2wN4AWbzzQzlkYwfZLiVmArYbhn
-         tsokUVj8Cqx3JBpNF0h5MlPmQcHuAIE1/USxoXoTVNMAhXshvoYPgO6wzvxInJF8v4o9
-         gv0w==
-X-Forwarded-Encrypted: i=1; AL+hErFCIz51NA60N7DPsMkI7VJRWsCkcZJ0fnWqdKr6HVwkR14T2DwYdXyeWviUEwKA0HcEJPvTp3stElcsk5/CPnD5@vger.kernel.org
-X-Gm-Message-State: APuU4Z+UDkrm/TyCDZkolet3EzdlPMfmm362Hc6barHDPJiQvrxCzGjL
-	TzqMH0xNyQVmHEzznyBuSUoo8YmnqW7cIA6sE9gCYKgPTheazQ9mjiT4wt/KS0Sxrn6fmQg/dZu
-	FgIkZj7eDDw==
-X-Received: from dycph1.prod.google.com ([2002:a05:7300:dd41:b0:36a:ead:4dcc])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:a228:b0:386:6685:1492
- with SMTP id 5a478bee46e88-386668523cfmr34438317eec.12.1796109424916; Mon, 30
- Nov 2026 23:17:04 -0800 (PST)
-Date: Mon, 30 Nov 2026 23:16:53 -0800
+        bh=Z/NI8A/rwON/0UGvNQNHyxQrtaaMYqsr3vfEx6HqZOs=;
+        b=EA+JNAilNcJfd+zLdba6UxknWUjjpkEwx+g4HDFYDDFRWceNdAAQSSnrIdHk88RkOJ
+         XelidjoHfFcvyaWOFkN8xh+Fw1iGuqjo9jj+SFkHSaXSUYUEcCFvYFKf+sVEqSRp48Qr
+         pxDv269mXqmHcsWgpAqACS/3j5Y4/BjgX6vXyxCXEmj292CRVvAE3oX1Lj+SSqlnhTwL
+         Ob67WHEivPsyAUkdZVGC+R78kBUp7l41xkiBsTez+df7g3We/RsPXogc00IsSxklLn2+
+         pOev8KFFEySQrBySkgFv2eKm+Sk64e5Vf56EhSd8mRgVmU1qWo7brCUti7YsbLOCHP4Z
+         dn9A==
+X-Forwarded-Encrypted: i=1; AL+hErH2wVKNlV8zWUNd14FAC0fU+EQ2ICoWCuObFOmvWbxrhf3iXXmZ7XAaao3KvZ/fP21KDq27t9fYDi5t1BxZu1PL@vger.kernel.org
+X-Gm-Message-State: APuU4Z/3/LDu4HohRsLa80s17zARxvHpw1p1U/J2/h/gFG2XqGr5lXJa
+	3LHG9SgNQ1sjrcu9Qyly9sUNV9wqRZkdtaIfpXpMUSFyCN26hcMhJnqdJ/vmbYkuie+OvDR4E9Y
+	7dVHO7tnKzg==
+X-Received: from dycnb22.prod.google.com ([2002:a05:7301:b16:b0:386:af9c:96b6])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:f68e:b0:369:f291:49da
+ with SMTP id 5a478bee46e88-38571814b1dmr35332612eec.40.1796109422718; Mon, 30
+ Nov 2026 23:17:02 -0800 (PST)
+Date: Mon, 30 Nov 2026 23:16:52 -0800
 In-Reply-To: <20261201071653.827828-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261201071653.827828-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261201071653.827828-3-irogers@google.com>
-Subject: [PATCH v1 2/2] perf/bpf: Fix racy event->prog dereference in __perf_event_overflow()
+Message-ID: <20261201071653.827828-2-irogers@google.com>
+Subject: [PATCH v1 1/2] perf/bpf: Fix BPF program inheritance races, cookie,
+ and leak in perf_event_alloc()
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -97,87 +98,186 @@ Cc: Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-__perf_event_overflow() checks event->prog and dereferences
-event->prog->type using plain loads outside an RCU read-side critical
-section before calling bpf_overflow_handler(). When a BPF perf link
-attached to an active sampling event is released concurrently via
-bpf_perf_link_release() -> perf_event_free_bpf_handler(), event->prog
-can be cleared and freed on another CPU between the check and the
-dereference (causing a NULL dereference or use-after-free in IRQ/NMI
-context), or cleared just before bpf_overflow_handler() reads it (causing
-bpf_overflow_handler() to return 0 and silently drop the sample).
+Fix four issues in how perf_event_alloc() inherits parent_event->prog
+and how non-tracing BPF handlers are installed and released:
 
-Guard the fast path in __perf_event_overflow() with
-!perf_event_is_tracing(event) && READ_ONCE(event->prog) without
-dereferencing event->prog outside RCU, and move the
-prog->type == BPF_PROG_TYPE_PERF_EVENT check inside
-bpf_overflow_handler() under rcu_read_lock() using smp_load_acquire().
-If event->prog was cleared before bpf_overflow_handler() reads it, return
-1 so normal overflow sample delivery is not suppressed.
+1. Tracing events (tracepoints, kprobes, uprobes) attach BPF programs to
+   the shared tp_event->prog_array rather than invoking event->prog via
+   bpf_overflow_handler(). Commit f11f10bfa1ca ("perf/bpf: Call BPF
+   handler directly, not through overflow machinery") replaced the
+   overflow_handler == bpf_overflow_handler check in perf_event_alloc()
+   with an unconditional parent_event->prog check, causing inherited
+   tracing children to copy parent_event->prog without attaching to
+   tp_event->prog_array. When such a child exits, _free_event() calls
+   perf_event_free_bpf_prog() -> perf_event_detach_bpf_prog(), removing
+   the parent's BPF program from the shared tp_event->prog_array and
+   disabling BPF execution for the still-live parent event. Skip
+   inheritance when perf_event_is_tracing(parent_event) is true.
 
-Fixes: 100bff23818e ("perf/bpf: Don't call bpf_overflow_handler() for tracing events")
+2. For non-tracing events, perf_event_alloc() reads parent_event->prog
+   and calls bpf_prog_inc() locklessly, which races with concurrent
+   bpf_perf_link_release() -> perf_event_free_bpf_handler() clearing
+   event->prog and dropping its last reference, leading to a potential
+   NULL dereference or use-after-free. Protect the lockless read and
+   bpf_prog_inc_not_zero() with both rcu_tasks_trace and rcu read-side
+   critical sections, paired with smp_store_release() in
+   perf_event_set_bpf_handler() and xchg() (plus synchronize_rcu() when
+   bpf_prog_runs_sleepable() is true) in perf_event_free_bpf_handler().
+
+3. Copy parent_event->bpf_cookie alongside parent_event->prog using
+   smp_load_acquire() / READ_ONCE() paired with WRITE_ONCE() /
+   smp_store_release() in perf_event_set_bpf_handler(), so inherited
+   child events preserve the configured BPF cookie for
+   bpf_get_attach_cookie_pe().
+
+4. If any fallible initialization step in perf_event_alloc() fails after
+   acquiring the inherited BPF program reference, __free(__free_event)
+   does not call perf_event_free_bpf_prog(), leaking the bpf_prog
+   reference. Move perf_event_free_bpf_prog() from _free_event() into
+   __free_event() (before event->destroy()), matching
+   security_perf_event_free().
+
+Fixes: aa6a5f3cb2b2 ("perf, bpf: add perf events core support for BPF_PROG_TYPE_PERF_EVENT programs")
+Fixes: 82e6b1eee6a8 ("bpf: Allow to specify user-provided bpf_cookie for BPF perf links")
+Fixes: f11f10bfa1ca ("perf/bpf: Call BPF handler directly, not through overflow machinery")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- kernel/events/core.c | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ kernel/events/core.c | 64 +++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 49 insertions(+), 15 deletions(-)
 
 diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 369595d95b97..526c486d1647 100644
+index 4ab3919ac78e..369595d95b97 100644
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -10836,13 +10836,16 @@ static int bpf_overflow_handler(struct perf_event *event,
- 	if (unlikely(__this_cpu_inc_return(bpf_prog_active) != 1))
- 		goto out;
- 	rcu_read_lock();
--	prog = READ_ONCE(event->prog);
--	if (prog) {
-+	/* Pairs with smp_store_release() in perf_event_set_bpf_handler() */
-+	prog = smp_load_acquire(&event->prog);
-+	if (prog && prog->type == BPF_PROG_TYPE_PERF_EVENT) {
- 		perf_prepare_sample(data, event, regs);
- 		/* bpf_perf_event_data::addr is readable without PERF_SAMPLE_ADDR */
- 		if (!(data->sample_flags & PERF_SAMPLE_ADDR))
- 			data->addr = 0;
- 		ret = bpf_prog_run(prog, &ctx);
-+	} else {
-+		ret = 1;
- 	}
- 	rcu_read_unlock();
- out:
-@@ -10919,6 +10922,15 @@ static inline void perf_event_free_bpf_handler(struct perf_event *event)
- }
- #endif
+@@ -30,6 +30,7 @@
+ #include <linux/hardirq.h>
+ #include <linux/hugetlb.h>
+ #include <linux/rculist.h>
++#include <linux/rcupdate_trace.h>
+ #include <linux/uaccess.h>
+ #include <linux/syscalls.h>
+ #include <linux/anon_inodes.h>
+@@ -5790,6 +5791,7 @@ static void __free_event(struct perf_event *event)
+ {
+ 	struct pmu *pmu = event->pmu;
  
-+#ifdef CONFIG_EVENT_TRACING
-+static bool perf_event_is_tracing(struct perf_event *event);
-+#else
-+static inline bool perf_event_is_tracing(struct perf_event *event)
++	perf_event_free_bpf_prog(event);
+ 	security_perf_event_free(event);
+ 
+ 	if (event->attach_state & PERF_ATTACH_CALLCHAIN)
+@@ -5868,7 +5870,6 @@ static void _free_event(struct perf_event *event)
+ 		mutex_unlock(&event->mmap_mutex);
+ 	}
+ 
+-	perf_event_free_bpf_prog(event);
+ 	perf_free_addr_filters(event);
+ 
+ 	__free_event(event);
+@@ -10858,7 +10859,7 @@ static inline int perf_event_set_bpf_handler(struct perf_event *event,
+ 		/* hw breakpoint or kernel counter */
+ 		return -EINVAL;
+ 
+-	if (event->prog)
++	if (READ_ONCE(event->prog))
+ 		return -EEXIST;
+ 
+ 	if (prog->type != BPF_PROG_TYPE_PERF_EVENT)
+@@ -10881,19 +10882,21 @@ static inline int perf_event_set_bpf_handler(struct perf_event *event,
+ 		return -EPROTO;
+ 	}
+ 
+-	event->prog = prog;
+-	event->bpf_cookie = bpf_cookie;
++	WRITE_ONCE(event->bpf_cookie, bpf_cookie);
++	/* Pairs with smp_load_acquire() in perf_event_inherit_bpf_prog() */
++	smp_store_release(&event->prog, prog);
+ 	return 0;
+ }
+ 
+ static inline void perf_event_free_bpf_handler(struct perf_event *event)
+ {
+-	struct bpf_prog *prog = event->prog;
++	struct bpf_prog *prog = xchg(&event->prog, NULL);
+ 
+ 	if (!prog)
+ 		return;
+ 
+-	event->prog = NULL;
++	if (bpf_prog_runs_sleepable(prog))
++		synchronize_rcu();
+ 	bpf_prog_put(prog);
+ }
+ #else
+@@ -11938,7 +11941,7 @@ int perf_event_set_bpf_prog(struct perf_event *event,
+ 
+ void perf_event_free_bpf_prog(struct perf_event *event)
+ {
+-	if (!event->prog)
++	if (!READ_ONCE(event->prog))
+ 		return;
+ 
+ 	if (!perf_event_is_tracing(event)) {
+@@ -13517,6 +13520,44 @@ static void account_event(struct perf_event *event)
+ 	account_pmu_sb_event(event);
+ }
+ 
++#if defined(CONFIG_BPF_SYSCALL) && defined(CONFIG_EVENT_TRACING)
++static void perf_event_inherit_bpf_prog(struct perf_event *event,
++					struct perf_event *parent_event)
 +{
-+	return false;
++	struct bpf_prog *prog;
++	u64 bpf_cookie;
++
++	/*
++	 * Only non-tracing events invoke event->prog directly. Tracing events
++	 * attach to the shared tp_event->prog_array, so copying
++	 * parent_event->prog without attaching would cause child teardown to
++	 * detach the parent's program.
++	 */
++	if (perf_event_is_tracing(parent_event))
++		return;
++
++	guard(rcu_tasks_trace)();
++	guard(rcu)();
++	/* Pairs with smp_store_release() in perf_event_set_bpf_handler() */
++	prog = smp_load_acquire(&parent_event->prog);
++	if (!prog)
++		return;
++
++	bpf_cookie = READ_ONCE(parent_event->bpf_cookie);
++	prog = bpf_prog_inc_not_zero(prog);
++	if (IS_ERR(prog))
++		return;
++
++	event->bpf_cookie = bpf_cookie;
++	event->prog = prog;
++}
++#else
++static inline void perf_event_inherit_bpf_prog(struct perf_event *event,
++					       struct perf_event *parent_event)
++{
 +}
 +#endif
 +
  /*
-  * Generic event overflow handling, sampling.
+  * Allocate and initialize an event structure
   */
-@@ -10942,7 +10954,7 @@ static int __perf_event_overflow(struct perf_event *event,
- 	if (event->attr.aux_pause)
- 		perf_event_aux_pause(event->aux_event, true);
+@@ -13611,14 +13652,7 @@ perf_event_alloc(struct perf_event_attr *attr, int cpu,
+ 	if (!overflow_handler && parent_event) {
+ 		overflow_handler = parent_event->overflow_handler;
+ 		context = parent_event->overflow_handler_context;
+-#if defined(CONFIG_BPF_SYSCALL) && defined(CONFIG_EVENT_TRACING)
+-		if (parent_event->prog) {
+-			struct bpf_prog *prog = parent_event->prog;
+-
+-			bpf_prog_inc(prog);
+-			event->prog = prog;
+-		}
+-#endif
++		perf_event_inherit_bpf_prog(event, parent_event);
+ 	}
  
--	if (event->prog && event->prog->type == BPF_PROG_TYPE_PERF_EVENT &&
-+	if (!perf_event_is_tracing(event) && READ_ONCE(event->prog) &&
- 	    !bpf_overflow_handler(event, data, regs))
- 		goto out;
- 
-@@ -11854,7 +11866,7 @@ static void perf_event_free_filter(struct perf_event *event)
-  * returns true if the event is a tracepoint, or a kprobe/upprobe created
-  * with perf_event_open()
-  */
--static inline bool perf_event_is_tracing(struct perf_event *event)
-+static bool perf_event_is_tracing(struct perf_event *event)
- {
- 	if (event->pmu == &perf_tracepoint)
- 		return true;
+ 	if (overflow_handler) {
 -- 
 2.56.1.839.g22a8290db9-goog
 
