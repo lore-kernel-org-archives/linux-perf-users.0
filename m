@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167300;
-	b=ohpKdSRQMw/IZDBvOYHPzxpC4Tfft8itNGHpy5rMrFKFuSDucPsFaAb8nzRjJclrpztZ
-	 qo+5Fsi4L04MOn+HP76ELKAUwmbDZIw38UWdWgKK0nFN27ROHX3W49nq0Nc9BmLM1jwh8
-	 D7IbXq6O1IJkDxnkpPe2biM7sciv1JqSj7+DACZ7KX6weKxdsmlg8V125X+0b93jikdzz
-	 fTgbD4xazkpK945sftOVpbMMZMqDEvXUE/pia4enPUAiqxISEsiQ346YdXnCKQoSWM/rM
-	 a6HHLgpTpyr9dsF4RcNMsDaRNzNlLF5J2+WfeOihbxrUhEIkbABY8TenxuyqoNbj1Xw==
+	t=1796167302;
+	b=VS9ymLPatUT2S7iNARajTVdGlm7sUk8mkuyIjVkpmo/zUvu8Ibm4GnHLz6FOcSmnKZfl
+	 Wsu8ZSZwGX2+7mLGk59VFRnCNJDCdnTABhR5so8PR/bpCpTiP7ynAU497BC3K6cOyBXuC
+	 FsUiQoiFFGd+tYO2mnXpdjTOJU+3woIqUiXk7hrb/0Bpbp6ozGaBTN6/FhAbwI81BbP79
+	 lNEwJK/p8/CkyllybFx6RsSzAGEPKvHY10Afyemg46oo3a/Md6dRr7FwYKd1opomCO+zP
+	 qkVNBt/P2rFpRiUCx5S/F8wlhfI2e8QdUrCbyohyQZlJ07AcDMgabgpZ/rxJ22zBJ0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167300;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167302;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=WtM++zYSZT1hT3MFWlB2Vh0S33xzmFUifAXUDcaCQko=;
-	b=ofc6pEKh1bTAWhn9d89CPaLtktg3DmW7H2IR1TwYer9FiFnJjpAONUp5w77T5G0K+ZCo
-	 CIL49Qzj0JtoUFTfKTTI2Hz3cVOjCL7IOED6kbvkTKlJBsB5tQPgbsY7qYY+3kQ6Cv3kp
-	 72bRdNRk61WPQoTdvsoirlWknFoAYPkjwMNaoPhjIKe+32WA8y4uYNmoF9wg70uGtXwDC
-	 NPDYshtcTg7KZVBQVdi47vmP6UldLcd26g6DgaLKSzthy/skhgBE89gFfEGU4wqvGjKE+
-	 l77W62fLp//OsPKPnXk2Krn5nm2Wm+vh9tavl9wbSTncDgslWyJmBCkWVel7LFghd7w==
+	bh=VhePagwECsXRh8eSuofvXdHYvkKoxqASOlWaWDRD2TU=;
+	b=1vWhG02WGZ9TrXSHnsdycZty2HCJTj3XbPYw1jblADXz9bJkbgAAs/mQkXY4fy5wUd4E
+	 qieHZanOOTa87V84dtg6TzHYT+D+DWZlt0Hm7Ke3Qd2wgusRszdoBgUcA5Gpk+NyvmTma
+	 7zGs9Izd/vL2D0XKtge293myc3PPeYo1PFCtajh/60BBRA6rKeFBHnDGCXgTKdVvDWMut
+	 iKEd8Cf/4l0GCz7+ooUhQHDgV6mT8B8u22iQYcIBhxy9B5gSL8lU36wy+CMuyPMRQKkhg
+	 vtXfqKSwdYeIEVuXo2znzQb//abn0yd97wGQWtZ1VkUBlCeCI+MWjU8TaoF5bwnzXAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hYul5+sN;
-	arc=none smtp.remote-ip=74.125.82.72
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RN4MxgUz;
+	arc=none smtp.remote-ip=74.125.82.71
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8F39606A692
-	for <linux-perf-users@vger.kernel.org>; Tue,  1 Dec 2026 23:21:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8F39606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E8C660A263D
+	for <linux-perf-users@vger.kernel.org>; Tue,  1 Dec 2026 23:21:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E8C660A263D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hYul5+sN
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5bbce6a34so1476482c88.1
-        for <linux-perf-users@vger.kernel.org>; Tue, 01 Dec 2026 15:21:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RN4MxgUz
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b511ad8a2eso3354511c88.1
+        for <linux-perf-users@vger.kernel.org>; Tue, 01 Dec 2026 15:21:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796167299; x=1796772099; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796167301; x=1796772101; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WtM++zYSZT1hT3MFWlB2Vh0S33xzmFUifAXUDcaCQko=;
-        b=hYul5+sNzjxdv3J3V+LoGRoqQctxSHupPSj8hbB6xN9JzcpQZhMuJW9hBGE6EkG4P6
-         S7NwPNcPzxTRarxc4j5dk3CyVDydvZ74duLj/895/IrOHw6AVV1zwy57qmHzPRBmdhsf
-         /r1+kUW2dM2z5sv1EkIq+L0xNgZ+Ag+PzGAHWFjEH6T1qXky2ivf9dzyUQ0RW3KXxK//
-         Dmqeq9+EL3JPrpk4w/hxJQCXUIV9SLvc4Ze+gofFTOPqP/u/3tr59KkQGJa8kOHFcie1
-         g0c2ng70xu5bBxsEMtL67GdPVT+jslph4Rrxdohz9+nERqsCRzch5tMNorIfkwi1A45B
-         07Bw==
+        bh=VhePagwECsXRh8eSuofvXdHYvkKoxqASOlWaWDRD2TU=;
+        b=RN4MxgUznYgD6ulEhCqcscI+B/sKQVZos4gKTCOmg4uZZV/DTTzQ0QSo+hI9luOuLW
+         I8089xejDDe5EcUC5Imu/t40TswM+i1jKYpZIKa+FTPf++/VcDWKVxpJl/jh25PaP3ci
+         mHxONaZJFxwPoGeIo7nmG3Pvwqh0tGi6e9QjwetNLZ8HIemYh5+oNf6ScGNUMF7V9InA
+         DKgjYy0eqbQvHJA7J/oY0Ln4S91fU4sv9x7b+U/8i/+15EIwEbOpUV4Yd+S2qyUZGPBc
+         E2mK5QaQDnGsJsmVJFb5prJjs2Q3LRUn35qMecqVOrlZ3gnCmm2PmccAaZtSMQ7q+igJ
+         7gag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796167299; x=1796772099;
+        d=1e100.net; s=20260707; t=1796167301; x=1796772101;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WtM++zYSZT1hT3MFWlB2Vh0S33xzmFUifAXUDcaCQko=;
-        b=FtQnJ49v/CB7va1o2kVm7L6tpA0/hHj8fi/HF4iuB3r36xtLSDhObRtj3NaN0F0ZWb
-         Cc2Uwg/o3iU9VoapO9cQh89BzH/MkB5oMzsllkzolfcFXpNTPEd5PkZ4S1xqY3Rog4EK
-         PABlQMz10EVReLXEgbvnJVuSsNqG7qrtKKiCAXCgWH9HPzDt2g1IXGUdnfcfS71B4PB5
-         Q4oO0u9a3DFXaWJ1HvPa3GfP1Q/Hcoi4KsxvjLB3GCof2rMEDF33bipgMWfn9W3mPq5D
-         UK1rP5Wn9MMjsr3RRU7009aj6K9c25UjF/3l89oZIi0ZOipx6UVZ+uKUzVzBQoHGFAsi
-         jKlQ==
-X-Forwarded-Encrypted: i=1; AL+hErFt2R6VuzBiP2qVF1L+iLIo8aIdVdzAtv0sMTSh/+AoJuDWnDY9MHraVyUX5/agrbVN0+557mOZzirkqpl/8n7s@vger.kernel.org
-X-Gm-Message-State: APuU4Z/A4DGNE/ADFGWj3zzfSuOhIwF08q7jE+o2pEcmGQnOnzLtauB/
-	G0DA2ZiQhuY563aBSexSEXuT5lquGPLL1S8kGQcutP6n1GXyP2VtmvxHMRnxjQoq9puNgl/dSTT
-	yBccEe8njAA==
-X-Received: from dlah1.prod.google.com ([2002:a05:701b:2601:b0:1b5:1d0c:b35a])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:3c0c:b0:149:1b5b:1f25
- with SMTP id a92af1059eb24-1b55688bbeemr30761873c88.15.1796167298560; Tue, 01
- Dec 2026 15:21:38 -0800 (PST)
-Date: Tue,  1 Dec 2026 15:21:05 -0800
+        bh=VhePagwECsXRh8eSuofvXdHYvkKoxqASOlWaWDRD2TU=;
+        b=0ZRJKVeD9DQQ5bIcJl5vER0vTEC9/132MRuOxZCGmX3w7Om6CKhLOvOKFuaow0qtlV
+         SqlLYRpOgzu8L5IgmXbZQNCyqMnMwMCAlU/B8RKYg/BKxtNW+eennPZsEqFUW1FPXA7k
+         Vw2J3JLtUeU62hQ8+jiqNdt6z0jBueBCQd3umuxm59nWQErB8AKqdbQWqmk4Sazp+HZ0
+         DjPs+gsX9KoetwC36s5I4ROTQiHF5fpKWlmkhbkdlFbcrwgtNWe2ndf/lKWGEyNhzh3a
+         sDOgh7kZ4u9hCy+KBKaUl8zOxOF5ZR0RmX03yhe4+DOw4h5Gq46JM6YTRD+8YYpuCLQO
+         5VMA==
+X-Forwarded-Encrypted: i=1; AL+hErH8C98QwDrgEZXVuP2EXcJ2QtWWrH7Z6ghItI1wSZea+S0y8Jbj60fmiOmACx3Tb7jnWBLluQW4w2RScuzUMtVq@vger.kernel.org
+X-Gm-Message-State: APuU4Z+3Z1yyi9GnDIUdNNBpOumPIhPNLwbJ33e1roLkXjJx93ANu0ZQ
+	6pNF5iOI0q8dbyksjkO+86cW0gdblroWXgmKCSqfXhTvcqEfEnsqOopuHt6MofLJwcA+e9jCb+h
+	x4I1/xTWEUQ==
+X-Received: from dlbrj23.prod.google.com ([2002:a05:7022:f417:b0:18c:3061:3bca])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:2706:b0:192:a481:361
+ with SMTP id a92af1059eb24-1b5568c12e0mr37503790c88.7.1796167300986; Tue, 01
+ Dec 2026 15:21:40 -0800 (PST)
+Date: Tue,  1 Dec 2026 15:21:06 -0800
 In-Reply-To: <20261201232116.1988791-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261201232116.1988791-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261201232116.1988791-6-irogers@google.com>
-Subject: [RFC PATCH 05/16] KVM: arm64: Implement kvm_arch_vcpu_get_ip_gpa()
+Message-ID: <20261201232116.1988791-7-irogers@google.com>
+Subject: [RFC PATCH 06/16] KVM: riscv: Implement kvm_arch_vcpu_get_ip_gpa()
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -92,158 +92,145 @@ Cc: Marc Zyngier <maz@kernel.org>, Alexei Starovoitov <ast@kernel.org>, linux-pe
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Implement kvm_arch_vcpu_get_ip_gpa() on arm64 so PERF_SAMPLE_HOST_IP
+Implement kvm_arch_vcpu_get_ip_gpa() on RISC-V so PERF_SAMPLE_HOST_IP
 translates the guest PC to a guest physical address using non-faulting
 guest memory reads.
 
-Parameterize the Stage-1 translation walk in at.c with a non-faulting
-guest read mode backed by kvm_vcpu_read_guest_nofault() and use
-__kvm_translate_va() to translate the guest PC with execute permission
-checks (including LPA2, contiguous mappings, S1PIE, and S1POE),
-returning INVALID_GPA under pKVM or nested Stage-2.
+Read live CSR_VSATP when the vCPU is loaded on the current CPU (via NACL
+shmem or hardware CSR, falling back to saved guest_csr.vsatp otherwise)
+and walk Sv32, Sv39, Sv48, or Sv57 guest page tables (including Svnapot
+64KB pages) with execute and U/S privilege checks using
+kvm_vcpu_read_guest_nofault().
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- arch/arm64/include/asm/kvm_nested.h |  2 ++
- arch/arm64/kvm/arm.c                | 38 ++++++++++++++++++++++++++++
- arch/arm64/kvm/at.c                 | 39 ++++++++++++++++++-----------
- 3 files changed, 65 insertions(+), 14 deletions(-)
+ arch/riscv/kvm/vcpu.c | 103 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 103 insertions(+)
 
-diff --git a/arch/arm64/include/asm/kvm_nested.h b/arch/arm64/include/asm/kvm_nested.h
-index 27ec73da02c6..4e94b57d21e3 100644
---- a/arch/arm64/include/asm/kvm_nested.h
-+++ b/arch/arm64/include/asm/kvm_nested.h
-@@ -396,6 +396,8 @@ struct s1_walk_info {
- 	bool	     		s2;
- 	bool			pa52bit;
- 	bool			ha;
-+	bool			nofault;
-+	bool			insn_fetch;
- };
+diff --git a/arch/riscv/kvm/vcpu.c b/arch/riscv/kvm/vcpu.c
+index 570b6864e94c..fe9ceec6a7c1 100644
+--- a/arch/riscv/kvm/vcpu.c
++++ b/arch/riscv/kvm/vcpu.c
+@@ -17,9 +17,11 @@
+ #include <linux/fs.h>
+ #include <linux/kvm_host.h>
+ #include <asm/cacheflush.h>
++#include <asm/csr.h>
+ #include <asm/kvm_mmu.h>
+ #include <asm/kvm_nacl.h>
+ #include <asm/kvm_vcpu_vector.h>
++#include <asm/pgtable.h>
  
- struct s1_walk_result {
-diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index a148e80d0aef..98563c3bbec3 100644
---- a/arch/arm64/kvm/arm.c
-+++ b/arch/arm64/kvm/arm.c
-@@ -983,6 +983,44 @@ unsigned long kvm_arch_vcpu_get_ip(struct kvm_vcpu *vcpu)
+ #define CREATE_TRACE_POINTS
+ #include "trace.h"
+@@ -249,6 +251,107 @@ unsigned long kvm_arch_vcpu_get_ip(struct kvm_vcpu *vcpu)
  {
- 	return *vcpu_pc(vcpu);
+ 	return vcpu->arch.guest_context.sepc;
  }
 +
 +gpa_t kvm_arch_vcpu_get_ip_gpa(struct kvm_vcpu *vcpu)
 +{
-+	struct s1_walk_result wr = {};
-+	struct s1_walk_info wi = {
-+		.nofault = true,
-+		.insn_fetch = true,
-+	};
-+	u64 va = *vcpu_pc(vcpu);
++	unsigned long gva = vcpu->arch.guest_context.sepc;
++	unsigned long vsatp, mode, ppn, pte;
++	unsigned int levels, vpn_bits;
++	int level;
 +
-+	if (kvm_vm_is_protected(vcpu->kvm))
-+		return INVALID_GPA;
-+
-+	if (vcpu_mode_is_32bit(vcpu)) {
-+		if (vcpu_has_nv(vcpu) &&
-+		    (__vcpu_sys_reg(vcpu, HCR_EL2) &
-+		     (HCR_EL2_VM | HCR_EL2_DC | HCR_EL2_TGE)))
-+			return INVALID_GPA;
-+		if (vcpu_read_sys_reg(vcpu, SCTLR_EL1) & SCTLR_ELx_M)
-+			return INVALID_GPA;
-+		return va & GENMASK_ULL(31, 0);
++	if (vcpu->cpu == raw_smp_processor_id()) {
++		if (kvm_riscv_nacl_available())
++			vsatp = nacl_csr_read(nacl_shmem(), CSR_VSATP);
++		else
++			vsatp = csr_read(CSR_VSATP);
++	} else {
++		vsatp = vcpu->arch.guest_csr.vsatp;
 +	}
 +
-+	if (is_hyp_ctxt(vcpu))
-+		wi.regime = vcpu_el2_e2h_is_set(vcpu) ? TR_EL20 : TR_EL2;
-+	else
-+		wi.regime = TR_EL10;
-+	wi.as_el0 = !vcpu_mode_priv(vcpu);
++	mode = vsatp >> SATP_MODE_SHIFT;
++	if (mode == 0)
++		return (gpa_t)gva;
 +
-+	if (__kvm_translate_va(vcpu, &wi, &wr, va))
++#ifdef CONFIG_64BIT
++	switch (vsatp & (0xfUL << SATP_MODE_SHIFT)) {
++	case SATP_MODE_39:
++		levels = 3;
++		if ((unsigned long)sign_extend64(gva, 38) != gva)
++			return INVALID_GPA;
++		break;
++	case SATP_MODE_48:
++		levels = 4;
++		if ((unsigned long)sign_extend64(gva, 47) != gva)
++			return INVALID_GPA;
++		break;
++	case SATP_MODE_57:
++		levels = 5;
++		if ((unsigned long)sign_extend64(gva, 56) != gva)
++			return INVALID_GPA;
++		break;
++	default:
 +		return INVALID_GPA;
-+	if (wi.s2)
++	}
++	vpn_bits = 9;
++#else
++	if ((vsatp & SATP_MODE_32) == 0)
 +		return INVALID_GPA;
-+	if (wi.as_el0 ? !wr.ux : !wr.px)
-+		return INVALID_GPA;
++	levels = 2;
++	vpn_bits = 10;
++#endif
 +
-+	return wr.pa;
++	ppn = vsatp & SATP_PPN;
++	for (level = levels - 1; level >= 0; level--) {
++		unsigned int shift = PAGE_SHIFT + level * vpn_bits;
++		unsigned long vpn = (gva >> shift) & ((1UL << vpn_bits) - 1);
++		gpa_t pte_gpa = ((gpa_t)ppn << PAGE_SHIFT) +
++				vpn * sizeof(unsigned long);
++
++		if (kvm_vcpu_read_guest_nofault(vcpu, pte_gpa, &pte, sizeof(pte)))
++			return INVALID_GPA;
++
++		if (!(pte & _PAGE_PRESENT))
++			return INVALID_GPA;
++		if ((pte & (_PAGE_READ | _PAGE_WRITE)) == _PAGE_WRITE)
++			return INVALID_GPA;
++
++#ifdef CONFIG_64BIT
++		ppn = (pte & GENMASK_ULL(53, 10)) >> _PAGE_PFN_SHIFT;
++#else
++		ppn = pte >> _PAGE_PFN_SHIFT;
++#endif
++
++		if (pte & (_PAGE_READ | _PAGE_WRITE | _PAGE_EXEC)) {
++			if (!(pte & _PAGE_EXEC))
++				return INVALID_GPA;
++			if (kvm_arch_vcpu_in_kernel(vcpu) ?
++			    (pte & _PAGE_USER) : !(pte & _PAGE_USER))
++				return INVALID_GPA;
++			if (level > 0 && (ppn & ((1UL << (level * vpn_bits)) - 1)))
++				return INVALID_GPA;
++#ifdef CONFIG_64BIT
++			if (pte & _PAGE_NAPOT) {
++				if (!riscv_isa_extension_available(vcpu->arch.isa, SVNAPOT) ||
++				    level != 0 ||
++				    (ppn & ((1UL << NAPOT_CONT64KB_ORDER) - 1)) !=
++				    BIT(NAPOT_CONT64KB_ORDER - 1))
++					return INVALID_GPA;
++				ppn &= ~((1UL << NAPOT_CONT64KB_ORDER) - 1);
++				return ((gpa_t)ppn << PAGE_SHIFT) |
++				       (gva & (napot_cont_size(NAPOT_CONT64KB_ORDER) - 1));
++			}
++#endif
++			return ((gpa_t)ppn << PAGE_SHIFT) |
++			       (gva & ((1ULL << shift) - 1));
++		}
++#ifdef CONFIG_64BIT
++		if (pte & _PAGE_NAPOT)
++			return INVALID_GPA;
++#endif
++	}
++
++	return INVALID_GPA;
 +}
  #endif
  
- static void kvm_init_mpidr_data(struct kvm *kvm)
-diff --git a/arch/arm64/kvm/at.c b/arch/arm64/kvm/at.c
-index 30d8f062b2c2..f7cfa1793b16 100644
---- a/arch/arm64/kvm/at.c
-+++ b/arch/arm64/kvm/at.c
-@@ -274,10 +274,13 @@ static int setup_s1_walk(struct kvm_vcpu *vcpu, struct s1_walk_info *wi,
- 		goto addrsz;
- 
- 	tbi = (wi->regime == TR_EL2 ?
--	       FIELD_GET(TCR_EL2_TBI, tcr) :
-+	       (FIELD_GET(TCR_EL2_TBI, tcr) &&
-+		(!wi->insn_fetch || !FIELD_GET(TCR_EL2_TBID, tcr))) :
- 	       (va55 ?
--		FIELD_GET(TCR_TBI1, tcr) :
--		FIELD_GET(TCR_TBI0, tcr)));
-+		(FIELD_GET(TCR_TBI1, tcr) &&
-+		 (!wi->insn_fetch || !(tcr & TCR_TBID1))) :
-+		(FIELD_GET(TCR_TBI0, tcr) &&
-+		 (!wi->insn_fetch || !(tcr & TCR_TBID0)))));
- 
- 	if (!tbi && (u64)sign_extend64(va, 55) != va)
- 		goto addrsz;
-@@ -433,7 +436,10 @@ static int kvm_read_s1_desc(struct kvm_vcpu *vcpu, u64 pa, u64 *desc,
- 	u64 val;
- 	int r;
- 
--	r = kvm_read_guest(vcpu->kvm, pa, &val, sizeof(val));
-+	if (wi->nofault)
-+		r = kvm_vcpu_read_guest_nofault(vcpu, pa, &val, sizeof(val));
-+	else
-+		r = kvm_read_guest(vcpu->kvm, pa, &val, sizeof(val));
- 	if (r)
- 		return r;
- 
-@@ -481,6 +487,9 @@ static int walk_s1(struct kvm_vcpu *vcpu, struct s1_walk_info *wi,
- 		ipa = baddr | index;
- 
- 		if (wi->s2) {
-+			if (wi->nofault)
-+				return -EOPNOTSUPP;
-+
- 			ret = kvm_walk_nested_s2(vcpu, ipa, &s2_trans);
- 			if (ret == -EAGAIN)
- 				return ret;
-@@ -580,17 +589,19 @@ static int walk_s1(struct kvm_vcpu *vcpu, struct s1_walk_info *wi,
- 		new_desc |= PTE_AF;
- 
- 	if (new_desc != desc) {
--		if (wi->s2 && !kvm_s2_trans_writable(&s2_trans)) {
--			fail_s1_walk(wr, ESR_ELx_FSC_PERM_L(level), true);
--			return -EPERM;
--		}
-+		if (!wi->nofault) {
-+			if (wi->s2 && !kvm_s2_trans_writable(&s2_trans)) {
-+				fail_s1_walk(wr, ESR_ELx_FSC_PERM_L(level), true);
-+				return -EPERM;
-+			}
- 
--		ret = kvm_swap_s1_desc(vcpu, ipa, desc, new_desc, wi);
--		if (ret == -EAGAIN)
--			return ret;
--		if (ret) {
--			fail_s1_walk(wr, ESR_ELx_FSC_SEA_TTW(level), false);
--			return ret;
-+			ret = kvm_swap_s1_desc(vcpu, ipa, desc, new_desc, wi);
-+			if (ret == -EAGAIN)
-+				return ret;
-+			if (ret) {
-+				fail_s1_walk(wr, ESR_ELx_FSC_SEA_TTW(level), false);
-+				return ret;
-+			}
- 		}
- 
- 		desc = new_desc;
+ vm_fault_t kvm_arch_vcpu_fault(struct kvm_vcpu *vcpu, struct vm_fault *vmf)
 -- 
 2.56.1.915.g69d5ec7298-goog
 
