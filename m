@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167290;
-	b=XjVVF3do4iGFTZnquRZs7JlhgAbFLWsvUYbhcgGo10Myva5Vt8i01bWD8Ox/dzQXDfoI
-	 kqJgcoY9KQp/B3hLsaxJHxMPxVrIOxii8Cra7IBLArdGyYXSKSnvU/FlcVOlhIcncF+ot
-	 oFwdAJcYO7rQq4SzSLqNBhnmn/Sxc17DPQITCHsQ4nSRwD4PUBU6CFolvCTe0th7zWUcA
-	 NYpDlFYM4j/Rn22PlGuuWFpzIQ060ppmWLH7OUCuhqh4uwZsPlB1dS1gJzbTe4E0Obmtl
-	 R6sMKplevzvxh5FxE1MuQUGx+It1f5H61/o9TeDTx5wcMdgDp7b2fAwNEPVNZSX4weQ==
+	t=1796167292;
+	b=fESnsYDOrNbZTwJIBzSHg0NtSTk0IdW9QXMTKlSaC8sbYReu8/Ka7czLnPWDAvzB7Lh/
+	 nkj3sGeSbuhek4WhwB2g32RhfDYG4wnoaYC9ZwIWXuogGCa2xphznaNjvpjlRhB3Jm83D
+	 lPvDOqB7vBS2vrDMqEeEYxRHHd5PewVPed/m52A6/gefRwl07ED7HRLkIRHQ6N3cxwg//
+	 lvsZAYv9ovjaAvnQpy6sq7b6Yx9nnwTgC40jwKzNOKYhVZh4ltR0poaLsNyheUtIqTgTH
+	 +F/9+TMFUBunj6PgWFiqcK8UqTsHSTuSeAKU7/O379P1CvA8zbDpvDzIywdPRJE2vLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167290;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167292;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Nxu0lmrx/WkSzf+rVvyQdTPNS8N3lr0mwF8RgzipvZ8=;
-	b=4Uofqxv2tontJo0DtoqUSE9P3K3B8dEyepkzUuGcdkclp+182LTVQ3w7V/2GYYy7q8zP
-	 hmwV0RZnY/Ca9mJ/dYS4vXq/oOrBzvvOym85N/haSius8XPuoA5BgYaRQ3JXm27BIduyP
-	 AY1Zt+RoqbO9fUdJq6fLUWEaK3+PiXEK++nMFNZ3O55byi9N4mByuzkR8O1ALkUrc4SK4
-	 hN4tQowe7SLZQX/JF1OGHqE4MeIxaiqyXr4yQuU/WdWcqeODZ2PHvKTnC6aqFVg5hCAIy
-	 5shYsUXoDKHVL3Jb+g3bJm8XXBTpr8u66yPJRT+h5N7Xjq48F4qIhZ/LpmuMWjHLBOg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=tLzo1+/lHSbRGMPAu0xFWHgomdgE5Zx5vsljkZVSL+c=;
+	b=BCe4LCKSNmesgdhFK1kaV+8HFAw89+466kvf00I4eyXIzSptDSraT55rP5C5z0IiRlxT
+	 +ZkebDAgzHUkKHioVj3CazyN8tMgEQHbMaMnPqSPWHaTwHIL3KMCi+ocB47+hSmLRsqAh
+	 hEReK1r3RqnOWeUVHQhJcZagKlb6QjZIZWkIaVNpNZTcwE6j/5zpUlxXCXxr3BVx9KXLg
+	 WCAZpGHJZkrDR98N32k2vJRRw/Bbx22rBZr5c3+SBdNqe+4jBWBLUxfJH+JSAcCUkBDOy
+	 ktpMcTgJCyF9WIIM1jG8qevCYWv9WZcvh2iGzDAuLNz3hKiWZqH0YxXKCevfPcJhnDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N397jMQ8;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iSDNAJRG;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3658F606A322
-	for <linux-perf-users@vger.kernel.org>; Tue,  1 Dec 2026 23:21:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3658F606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC6A8606A33D
+	for <linux-perf-users@vger.kernel.org>; Tue,  1 Dec 2026 23:21:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC6A8606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N397jMQ8
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38531c1a566so13009378eec.1
-        for <linux-perf-users@vger.kernel.org>; Tue, 01 Dec 2026 15:21:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iSDNAJRG
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-3425098ae4bso11961333eec.0
+        for <linux-perf-users@vger.kernel.org>; Tue, 01 Dec 2026 15:21:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796167289; x=1796772089; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Nxu0lmrx/WkSzf+rVvyQdTPNS8N3lr0mwF8RgzipvZ8=;
-        b=N397jMQ8K1B5NF+xrylLhigeVgZ6zSAjSLoJAD+yAZHmCIR/smZAVi+8A7iphTi85u
-         GPclgO/dYqErMRYuhJ64+aozXJPd1jPKqLci4uCvkw7w6K7b2a6B9oNZAywUmCT4d067
-         zHXqhMADbPzG7A4JX7xFY5d9DaR8R+tAQ6rIIJCCQD9JbyB+wb7MWr4hSE5urpkwlhn4
-         Jxl2FcNAzIfgMB0CV+FT4knIsY914lJ+io1tvJawCeuK7lqgJSzti8rLA3IUla9t/mUD
-         xmcDC6MH04zyGicmhSe0AKCHz1jtiTP3ilBqI1cxhkIYnd5PcswfwvmKN0pOhx/OGBmp
-         dbwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796167289; x=1796772089;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796167291; x=1796772091; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Nxu0lmrx/WkSzf+rVvyQdTPNS8N3lr0mwF8RgzipvZ8=;
-        b=tO3L7M5G/vkI2sDmWOe20nsdkVz8ZAaLKp3MVwTAGAE4d9s8V7jTfg3cXWS+AHoXVl
-         fJiBcG+Zwux7dKO3mYAuajMHNYPNdfaMEJ7xp1Ys1nqjHcQh5Tx9vXy6pKsamOmhAaP2
-         Ua/agdmGvTv489ywwZUdrvNXuOtpeHk29Xv4t1opU4azNq7T0DVgGy7vIeoOnOPqYz1Z
-         JMnzG1fXwmqNl6clf7EIkeSd5gZ9blp7PCVyQ/LToJxdrtX5FLi+yqZ1bow/wVJuOn1C
-         XVNoNOpfrZc0UZzAW+GVHPj2GV2J1siEv/UZc0z2hLPCGYpGwntqvFCD8s94rAXiDanH
-         lE3w==
-X-Forwarded-Encrypted: i=1; AL+hErHgHigZzIXr7F2j9It2pkp23XfXDg2Xs8Hg/2tPROGG87tamxhmF7pbHwRkZekAZY1C1FJ1IgxfanS6iK/kBfsU@vger.kernel.org
-X-Gm-Message-State: APuU4Z+wDfdZKE6pg3o8zbhChEDWVlodaM3wr2Co2YB5oRzVnfyKxDI7
-	inqb81XQWt0JMmjHAw1nswm9CKdFrRKsRFWb8AYtkvbQgNP5SP5NQLQDk03YgQVrLhH4mbIUtp6
-	py5XzOpbDyQ==
-X-Received: from dyw11.prod.google.com ([2002:a05:7300:880b:b0:36a:de0:d28a])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:2e32:b0:387:11c7:1ff0
- with SMTP id 5a478bee46e88-38711c72693mr6018890eec.15.1796167288829; Tue, 01
- Dec 2026 15:21:28 -0800 (PST)
-Date: Tue,  1 Dec 2026 15:21:00 -0800
+        bh=tLzo1+/lHSbRGMPAu0xFWHgomdgE5Zx5vsljkZVSL+c=;
+        b=iSDNAJRGgM7cylDuoXDbK4m3YNmeQsaa0a4OMSHbiudS6/T7T0FdLdaY5ywhIgCta1
+         hKh5DWEudF1HOKx8QooDp50KFwc4eyLTEED+StB0exOuo8Ke75CLx9/KFroen6cQVOgg
+         UYwnaG6Bsi5HY9mBwekkRm9ns0jf6U1L5vLnXQpaSDFwAKp/3CsUD0Aqo8avECQ3SBER
+         WbX6XK1YOafhfr7zmXaQ31DHN4AgqCIznGiH+dIV4ByCyY3jPatuCA4Zw3SpkYM8LgxO
+         D0d9A1evAaaM11z/pZmk6WZTLE6o2gGHnyr6fpbd4XiqSgzRVyr5uDtRxLy3BuoYQI5F
+         +umA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796167291; x=1796772091;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tLzo1+/lHSbRGMPAu0xFWHgomdgE5Zx5vsljkZVSL+c=;
+        b=kX5I+i3KulB2pk0dBtKpfe+Rj7tDL4u7TGGrMxPPnad8kwOmSvA6Ve84jF8zSTq0Zk
+         sMVhgTWeGsuQPXGJhIhBOfmeE+ULFsSWiFX4ezsHM0LjvsQxmc39Q0/2XuQGHWs+aTm2
+         Z8kQG21tUL4PVIdMuMDWyR/H4+zc7A1kZEYxgVJ1rrgX2+RCjz1xr9MRA+d7Hj322jSB
+         bXK8ZwRmths2YFbyTbQOpEgQ15wkMvgPQ/jp8UeK4mYt+5HtbuIYsuZTqbzG39qg/n/B
+         vB53mowVfLSsYiDCBpkv+A+6WBJXT3NjNW0W87gg6DiBZJGDK97aJQMS4whHSadqAMUL
+         SniQ==
+X-Forwarded-Encrypted: i=1; AL+hErGQONRL/FqPJs6+/6lxf2v/nUXls66VZq2rN9SPZsZ5JUNae4+ZV/zpK6DgqXrhPhjKy5lgLnA1ePnEmu3E4Wor@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ow0EqyDleEKpcPYULnUyJjHASGblG3s7Nvf4sLqvieiRL3Rji
+	x0mbfTOLzBvvZAgNfv+oDVYjttivQzkU1cg16g+QSyMiliYSth30Ggi09JPmrZN2mDb8OeGAKso
+	Q5wd8RQG35Q==
+X-Received: from dlbrl22.prod.google.com ([2002:a05:7022:f516:b0:195:8b4e:20b7])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:8459:20b0:1ab:90a8:87a2
+ with SMTP id a92af1059eb24-1b5524b0f73mr35291960c88.11.1796167290739; Tue, 01
+ Dec 2026 15:21:30 -0800 (PST)
+Date: Tue,  1 Dec 2026 15:21:01 -0800
+In-Reply-To: <20261201232116.1988791-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -76,10 +79,10 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261201232116.1988791-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261201232116.1988791-1-irogers@google.com>
-Subject: [RFC PATCH 00/16] perf, kvm: Add PERF_SAMPLE_HOST_IP for host-side
- guest symbolization
+Message-ID: <20261201232116.1988791-2-irogers@google.com>
+Subject: [RFC PATCH 01/16] perf/core: Add PERF_SAMPLE_HOST_IP sample format
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -89,246 +92,171 @@ Cc: Marc Zyngier <maz@kernel.org>, Alexei Starovoitov <ast@kernel.org>, linux-pe
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-This RFC proposes PERF_SAMPLE_HOST_IP along with BPF-filtered mmap_data
-recording so host-side perf can symbolize KVM guest code directly from
-host file-backed / DAX mappings without needing guest symbol state.
+Add PERF_SAMPLE_HOST_IP (1U << 25) to enum perf_event_sample_format so
+that samples can record a host virtual instruction pointer alongside
+PERF_SAMPLE_IP.
 
-Note: This work is incomplete (for example, guest callchain / stack
-trace support is missing, as described below). It is being posted early
-as an RFC because combining host-translated guest IPs with DAX /
-host-mapped guest binaries is a novel approach, and I would like
-feedback on the overall idea, UAPI, and kernel/KVM/BPF design before
-investing further.
+When sampling a guest (should_sample_guest()), PERF_SAMPLE_HOST_IP
+invokes an optional ->get_host_ip() callback on
+perf_guest_info_callbacks to translate the guest instruction pointer
+into the corresponding host virtual address in the hypervisor process,
+allowing host-side file-backed/DAX mappings to symbolize guest code
+without guest symbol state. When not in guest context and
+!attr.exclude_host, it records perf_instruction_pointer().
 
-Motivation: Host IPs + DAX / file-backed guest mappings
-=======================================================
+Ensure __perf_event_header_size() accounts for sizeof(data->host_ip),
+respect exclude_kernel on skidded guest-kernel samples and exclude_host
+on skidded host samples, and keep ->get_host_ip() optional so
+hypervisors such as Xen default safely to returning 0.
 
-Profiling KVM guests from the host currently records guest virtual IPs
-(PERF_SAMPLE_IP), which can only be symbolized if the host copies
-/proc/kallsyms, /proc/modules, and userspace maps/binaries out of each
-guest. That is difficult or impossible for opaque, ephemeral, or
-multi-tenant VMs.
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+ include/linux/perf_event.h      |  9 +++++++++
+ include/uapi/linux/perf_event.h |  4 +++-
+ kernel/events/core.c            | 24 ++++++++++++++++++++++++
+ 3 files changed, 36 insertions(+), 1 deletion(-)
 
-When guest executables, shared libraries, or kernel/rootfs images are
-backed by host files mapped into the hypervisor address space (for
-example via DAX / virtio-pmem or direct file-backed guest memory), the
-host already knows which backing file and offset correspond to each
-guest page. By translating the guest instruction pointer (GVA -> GPA ->
-HVA in the hypervisor process) at PMI time into PERF_SAMPLE_HOST_IP and
-recording the hypervisor's non-executable file-backed mappings, host
-perf report/script can resolve guest samples to host DSOs, symbols, and
-build-IDs with no guest cooperation.
-
-Known gaps & open questions for discussion
-==========================================
-
-1. Missing guest callchain support:
-   Perf currently bails out of perf_callchain_{kernel,user}() when
-   perf_guest_state() is active on all architectures, so this RFC only
-   translates the single sampled guest IP. Supporting host-IP
-   translation for guest stack traces (where a per-sample on-stack page
-   translation cache could amortize walks across frames in the same
-   page) is left as future work.
-
-2. No cross-PMI translation caching:
-   Each PMI walks guest page tables fresh. Under hardware TDP
-   (EPT/NPT/Stage-2), guest page-table updates, INVLPG/TLBI, and CR3
-   loads do not trap to KVM, so caching GVA -> HVA across PMIs risks
-   stale symbol attribution on guest remaps or THP splits.
-
-3. UAPI for host IP sampling (Patch 1):
-   Is PERF_SAMPLE_HOST_IP alongside PERF_SAMPLE_IP (placed before
-   PERF_SAMPLE_AUX so AUX remains last in PERF_RECORD_SAMPLE) the right
-   UAPI, or would maintainers prefer a different representation?
-
-4. Filtering non-executable hypervisor mappings via attr.mmap_bpf
-   (Patch 2):
-   Hypervisors map guest memory without PROT_EXEC, so PERF_RECORD_MMAP
-   misses DAX/file-backed guest images, while enabling attr.mmap_data
-   system-wide floods the ring buffer with anonymous data mappings from
-   every process. Patch 2 adds attr.mmap_bpf to run an attached
-   BPF_PROG_TYPE_PERF_EVENT program (with access to the target
-   vm_area_struct) as a per-event filter in perf_event_mmap_match().
-   Because it attaches to a non-tracing event's own event->prog and is
-   evaluated per sideband perf_event in perf_iterate_sb(), separate
-   perf commands do not filter each other's mmap records. However,
-   setting attr.mmap_data still incurs system-wide d_path() preparation
-   in perf_event_mmap_event() before per-event filtering, and reusing
-   event->prog means a single perf_event cannot carry both an overflow
-   BPF filter and an mmap_bpf filter (perf record puts mmap_bpf on a
-   dedicated dummy tracking event). Is BPF filtering of mmap_data the
-   right mechanism here?
-
-5. NMI-safe KVM guest-to-host IP translation (Patches 3-7):
-   Patch 3 pairs synchronize_srcu_expedited(&kvm->srcu) with
-   synchronize_rcu_expedited() in kvm_swap_active_memslots() for
-   lockless NMI-safe memslot lookup and adds
-   kvm_vcpu_read_guest_nofault() using copy_from_user_nofault().
-   Patches 4-7 implement kvm_arch_vcpu_get_ip_gpa() for x86 (including
-   nested EPT/NPT), arm64, riscv, and loongarch. Feedback on the KVM
-   locking/RCU tradeoffs and per-arch walkers is especially welcome.
-
-Series overview
-===============
-
-- Patch 01: Add PERF_SAMPLE_HOST_IP and optional ->get_host_ip() on
-  perf_guest_info_callbacks.
-- Patch 02: Add attr.mmap_bpf to allow BPF filtering of non-executable
-  mmap_data events.
-- Patch 03: Add common NMI-safe KVM guest-to-host IP translation
-  infrastructure (kvm_vcpu_read_guest_nofault(), kvm_guest_get_host_ip()).
-- Patch 04: Implement kvm_arch_vcpu_get_ip_gpa() on x86.
-- Patch 05: Implement kvm_arch_vcpu_get_ip_gpa() on arm64.
-- Patch 06: Implement kvm_arch_vcpu_get_ip_gpa() on riscv.
-- Patch 07: Implement kvm_arch_vcpu_get_ip_gpa() on loongarch.
-- Patch 08: Sync tools/include/uapi/linux/perf_event.h.
-- Patch 09: Add PERF_SAMPLE_HOST_IP parsing, synthesis, build-id hit
-  marking, perf record --host-ip, and sample-parsing test updates.
-- Patch 10: Resolve sample->host_ip against machines->host and fall
-  back to host symbolization for unresolved guest samples.
-- Patch 11: Add host_ip, host_dso, and host_sym sort keys in perf
-  report and output fields in perf script.
-- Patch 12: Discover hypervisor processes via /proc and synthesize
-  existing non-executable file-backed data mappings for --host-ip.
-- Patch 13: Add the kvm_mmap_filter BPF skeleton to filter runtime
-  non-executable hypervisor mappings via attr.mmap_bpf.
-- Patch 14: Support host_ip in BPF sample filters (--filter) and test.
-- Patch 15: Anonymize sampled host_ip values in aslr_tool.
-- Patch 16: Add the host-ip-sym C unit test suite for fallback
-  symbolization, sorting, and ASLR anonymization.
-
-Prerequisites
-=============
-
-This series is based on torvalds/master (19cc08c1a6a6) plus two small
-pre-existing fix series posted separately:
-- perf/bpf: Fix BPF program inheritance and overflow races
-  https://lore.kernel.org/linux-perf-users/20261201071653.827828-1-irogers@google.com/
-- perf evsel: Add missing bounds checks in __evsel__parse_sample()
-  https://lore.kernel.org/linux-perf-users/20261201071435.824674-1-irogers@google.com/
-
-Development & testing notes
-===========================
-
-This prototype, tests, and changelogs were developed with an AI coding
-assistant and reviewed with Sashiko.
-
-Tested:
-- Build-tested kernel/events/core.o and KVM across x86_64, arm64,
-  riscv, loongarch, CONFIG_BPF_SYSCALL=n, and CONFIG_BPF_EVENTS=n.
-- Build-tested tools/perf across intermediate split commits and at HEAD
-  with BUILD_BPF_SKEL=1 EXTRA_CFLAGS=-DREFCNT_CHECKING=1 and
-  BUILD_BPF_SKEL=0 NO_LIBBPF=1, passing
-  'perf test "Sample parsing" "PERF_SAMPLE_HOST_IP"'.
-- Runtime-tested in x86_64 QEMU/KVM (CONFIG_PROVE_LOCKING=y,
-  CONFIG_PROVE_RCU=y): verified 2MB huge-page (797/797) and 4KB 4-level
-  (800/800) guest IP-to-HVA translations, plus end-to-end
-  'perf record --host-ip' + kvm_mmap_filter capturing a non-executable
-  PROT_READ file-backed guest image and symbolizing guest execution in
-  perf report/script with zero lockdep/RCU splats.
-- Runtime-tested in arm64 QEMU/KVM (VHE EL2, CONFIG_PROVE_LOCKING=y,
-  CONFIG_PROVE_RCU=y): verified MMU-off (154/154) and non-identity
-  Stage-1 MMU-on (391/391) guest IP-to-HVA translations.
-
-Not runtime-tested:
-- riscv and loongarch KVM guest IP translation (compile-tested only).
-- x86 nested EPT/NPT guest IP translation (compile-tested only).
-
-Ian Rogers (16):
-  perf/core: Add PERF_SAMPLE_HOST_IP sample format
-  perf/core, bpf: Support BPF filtering of mmap_data events
-  KVM: Add NMI-safe guest-to-host IP translation infrastructure
-  KVM: x86: Implement kvm_arch_vcpu_get_ip_gpa()
-  KVM: arm64: Implement kvm_arch_vcpu_get_ip_gpa()
-  KVM: riscv: Implement kvm_arch_vcpu_get_ip_gpa()
-  KVM: loongarch: Implement kvm_arch_vcpu_get_ip_gpa()
-  tools headers UAPI: Sync linux/perf_event.h with the kernel sources
-  perf tools: Add PERF_SAMPLE_HOST_IP parsing, synthesis, and record
-    --host-ip
-  perf symbol: Support host IP resolution and guest fallback
-    symbolization
-  perf report, script: Add host_ip, host_dso, and host_sym fields
-  perf record: Synthesize hypervisor file-backed data mappings for
-    --host-ip
-  perf record: Filter runtime hypervisor data mmaps with BPF for
-    --host-ip
-  perf bpf-filter: Support host_ip in BPF sample filters
-  perf aslr: Anonymize sampled host_ip values
-  perf test: Add PERF_SAMPLE_HOST_IP symbolization, sorting, and ASLR
-    tests
-
- arch/arm64/include/asm/kvm_nested.h           |   2 +
- arch/arm64/kvm/arm.c                          |  38 +
- arch/arm64/kvm/at.c                           |  39 +-
- arch/loongarch/kvm/vcpu.c                     | 104 +++
- arch/riscv/kvm/vcpu.c                         | 103 +++
- arch/x86/include/asm/kvm-x86-ops.h            |   1 +
- arch/x86/include/asm/kvm_host.h               |   7 +-
- arch/x86/kvm/mmu.h                            |  14 +-
- arch/x86/kvm/mmu/mmu.c                        |  53 +-
- arch/x86/kvm/mmu/paging_tmpl.h                |  86 +++
- arch/x86/kvm/svm/nested.c                     |  17 +-
- arch/x86/kvm/vmx/main.c                       |   9 +
- arch/x86/kvm/vmx/nested.c                     |   5 +-
- arch/x86/kvm/vmx/vmx.c                        |  16 +
- arch/x86/kvm/vmx/x86_ops.h                    |   1 +
- arch/x86/kvm/x86.c                            |  38 +
- include/linux/kvm_host.h                      |   3 +
- include/linux/perf_event.h                    |  12 +
- include/uapi/linux/perf_event.h               |   7 +-
- kernel/events/core.c                          | 111 ++-
- tools/include/uapi/linux/perf_event.h         |   7 +-
- tools/perf/Documentation/perf-record.txt      |   7 +
- tools/perf/Documentation/perf-report.txt      |   3 +
- tools/perf/Documentation/perf-script.txt      |   4 +
- tools/perf/builtin-record.c                   |  25 +-
- tools/perf/builtin-script.c                   |  48 ++
- tools/perf/tests/Build                        |   1 +
- tools/perf/tests/builtin-test.c               |   1 +
- tools/perf/tests/host-ip-sym.c                | 691 ++++++++++++++++++
- tools/perf/tests/sample-parsing.c             |   7 +-
- tools/perf/tests/shell/record_bpf_filter.sh   |   8 +
- tools/perf/tests/tests.h                      |   1 +
- tools/perf/util/Build                         |   3 +
- tools/perf/util/addr_location.c               |   7 +
- tools/perf/util/addr_location.h               |   4 +
- tools/perf/util/aslr.c                        |  32 +
- tools/perf/util/aslr.h                        |   3 +-
- tools/perf/util/bpf-filter.c                  |   3 +-
- tools/perf/util/bpf-filter.l                  |   1 +
- tools/perf/util/bpf_kvm_mmap.c                | 120 +++
- .../perf/util/bpf_skel/kvm_mmap_filter.bpf.c  |  79 ++
- tools/perf/util/bpf_skel/sample-filter.h      |   3 +-
- tools/perf/util/bpf_skel/sample_filter.bpf.c  |   9 +-
- tools/perf/util/bpf_skel/vmlinux/vmlinux.h    |  25 +
- tools/perf/util/build-id.c                    |  27 +
- tools/perf/util/event.c                       |  58 +-
- tools/perf/util/evsel.c                       |  22 +
- tools/perf/util/evsel.h                       |   1 +
- tools/perf/util/hist.c                        |  48 ++
- tools/perf/util/hist.h                        |   6 +
- tools/perf/util/kvm-mmap-filter.c             | 210 ++++++
- tools/perf/util/kvm-mmap-filter.h             |  46 ++
- tools/perf/util/perf_event_attr_fprintf.c     |   3 +-
- tools/perf/util/record.h                      |   1 +
- tools/perf/util/sample.h                      |   2 +
- tools/perf/util/session.c                     |   3 +
- tools/perf/util/sort.c                        | 114 +++
- tools/perf/util/sort.h                        |   4 +
- tools/perf/util/synthetic-events.c            |   8 +
- virt/kvm/kvm_main.c                           |  64 ++
- 60 files changed, 2336 insertions(+), 39 deletions(-)
- create mode 100644 tools/perf/tests/host-ip-sym.c
- create mode 100644 tools/perf/util/bpf_kvm_mmap.c
- create mode 100644 tools/perf/util/bpf_skel/kvm_mmap_filter.bpf.c
- create mode 100644 tools/perf/util/kvm-mmap-filter.c
- create mode 100644 tools/perf/util/kvm-mmap-filter.h
-
-
-base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
-prerequisite-patch-id: 9d5da60cadbe4821cfe47b4ec47d6e2f11d635f1
-prerequisite-patch-id: 974971a9ccbd0a396dcab1c1f587d8b807ef4abb
-prerequisite-patch-id: 2b50af50ad0619ae3324a7a8932a68561ed55129
+diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
+index b52348eca6ef..8ce5383e4b0a 100644
+--- a/include/linux/perf_event.h
++++ b/include/linux/perf_event.h
+@@ -1329,6 +1329,7 @@ struct perf_sample_data {
+ 	 * perf_{prepare,output}_sample().
+ 	 */
+ 	u64				ip;
++	u64				host_ip;
+ 	struct perf_callchain_entry	*callchain;
+ 	struct perf_raw_record		*raw;
+ 	struct perf_branch_stack	*br_stack;
+@@ -1683,6 +1684,7 @@ extern void perf_event_bpf_event(struct bpf_prog *prog,
+ struct perf_guest_info_callbacks {
+ 	unsigned int			(*state)(void);
+ 	unsigned long			(*get_ip)(void);
++	unsigned long			(*get_host_ip)(void);
+ 	unsigned int			(*handle_intel_pt_intr)(void);
+ 
+ 	void				(*handle_mediated_pmi)(void);
+@@ -1694,6 +1696,7 @@ extern struct perf_guest_info_callbacks __rcu *perf_guest_cbs;
+ 
+ DECLARE_STATIC_CALL(__perf_guest_state, *perf_guest_cbs->state);
+ DECLARE_STATIC_CALL(__perf_guest_get_ip, *perf_guest_cbs->get_ip);
++DECLARE_STATIC_CALL(__perf_guest_get_host_ip, *perf_guest_cbs->get_host_ip);
+ DECLARE_STATIC_CALL(__perf_guest_handle_intel_pt_intr, *perf_guest_cbs->handle_intel_pt_intr);
+ DECLARE_STATIC_CALL(__perf_guest_handle_mediated_pmi, *perf_guest_cbs->handle_mediated_pmi);
+ 
+@@ -1707,6 +1710,11 @@ static inline unsigned long perf_guest_get_ip(void)
+ 	return static_call(__perf_guest_get_ip)();
+ }
+ 
++static inline unsigned long perf_guest_get_host_ip(void)
++{
++	return static_call(__perf_guest_get_host_ip)();
++}
++
+ static inline unsigned int perf_guest_handle_intel_pt_intr(void)
+ {
+ 	return static_call(__perf_guest_handle_intel_pt_intr)();
+@@ -1724,6 +1732,7 @@ extern void perf_unregister_guest_info_callbacks(struct perf_guest_info_callback
+ 
+ static inline unsigned int perf_guest_state(void)		 { return 0; }
+ static inline unsigned long perf_guest_get_ip(void)		 { return 0; }
++static inline unsigned long perf_guest_get_host_ip(void)	 { return 0; }
+ static inline unsigned int perf_guest_handle_intel_pt_intr(void) { return 0; }
+ 
+ #endif /* !CONFIG_GUEST_PERF_EVENTS */
+diff --git a/include/uapi/linux/perf_event.h b/include/uapi/linux/perf_event.h
+index c49fc76292f7..75ed8e968d30 100644
+--- a/include/uapi/linux/perf_event.h
++++ b/include/uapi/linux/perf_event.h
+@@ -165,8 +165,9 @@ enum perf_event_sample_format {
+ 	PERF_SAMPLE_DATA_PAGE_SIZE		= 1U << 22,
+ 	PERF_SAMPLE_CODE_PAGE_SIZE		= 1U << 23,
+ 	PERF_SAMPLE_WEIGHT_STRUCT		= 1U << 24,
++	PERF_SAMPLE_HOST_IP			= 1U << 25,
+ 
+-	PERF_SAMPLE_MAX = 1U << 25,		/* non-ABI */
++	PERF_SAMPLE_MAX = 1U << 26,		/* non-ABI */
+ };
+ 
+ #define PERF_SAMPLE_WEIGHT_TYPE	(PERF_SAMPLE_WEIGHT | PERF_SAMPLE_WEIGHT_STRUCT)
+@@ -1093,6 +1094,7 @@ enum perf_event_type {
+ 	 *	{ u64			cgroup;} && PERF_SAMPLE_CGROUP
+ 	 *	{ u64			data_page_size;} && PERF_SAMPLE_DATA_PAGE_SIZE
+ 	 *	{ u64			code_page_size;} && PERF_SAMPLE_CODE_PAGE_SIZE
++	 *	{ u64			host_ip;} && PERF_SAMPLE_HOST_IP
+ 	 *	{ u64			size;
+ 	 *	  char			data[size]; } && PERF_SAMPLE_AUX
+ 	 * };
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 526c486d1647..6da956ceead0 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -2103,6 +2103,9 @@ static void __perf_event_header_size(struct perf_event *event, u64 sample_type)
+ 	if (sample_type & PERF_SAMPLE_CODE_PAGE_SIZE)
+ 		size += sizeof(data->code_page_size);
+ 
++	if (sample_type & PERF_SAMPLE_HOST_IP)
++		size += sizeof(data->host_ip);
++
+ 	event->header_size = size;
+ }
+ 
+@@ -7804,6 +7807,7 @@ struct perf_guest_info_callbacks __rcu *perf_guest_cbs;
+ 
+ DEFINE_STATIC_CALL_RET0(__perf_guest_state, *perf_guest_cbs->state);
+ DEFINE_STATIC_CALL_RET0(__perf_guest_get_ip, *perf_guest_cbs->get_ip);
++DEFINE_STATIC_CALL_RET0(__perf_guest_get_host_ip, *perf_guest_cbs->get_host_ip);
+ DEFINE_STATIC_CALL_RET0(__perf_guest_handle_intel_pt_intr, *perf_guest_cbs->handle_intel_pt_intr);
+ DEFINE_STATIC_CALL_RET0(__perf_guest_handle_mediated_pmi, *perf_guest_cbs->handle_mediated_pmi);
+ 
+@@ -7816,6 +7820,10 @@ void perf_register_guest_info_callbacks(struct perf_guest_info_callbacks *cbs)
+ 	static_call_update(__perf_guest_state, cbs->state);
+ 	static_call_update(__perf_guest_get_ip, cbs->get_ip);
+ 
++	/* Implementing ->get_host_ip is optional. */
++	if (cbs->get_host_ip)
++		static_call_update(__perf_guest_get_host_ip, cbs->get_host_ip);
++
+ 	/* Implementing ->handle_intel_pt_intr is optional. */
+ 	if (cbs->handle_intel_pt_intr)
+ 		static_call_update(__perf_guest_handle_intel_pt_intr,
+@@ -7835,6 +7843,7 @@ void perf_unregister_guest_info_callbacks(struct perf_guest_info_callbacks *cbs)
+ 	rcu_assign_pointer(perf_guest_cbs, NULL);
+ 	static_call_update(__perf_guest_state, (void *)&__static_call_return0);
+ 	static_call_update(__perf_guest_get_ip, (void *)&__static_call_return0);
++	static_call_update(__perf_guest_get_host_ip, (void *)&__static_call_return0);
+ 	static_call_update(__perf_guest_handle_intel_pt_intr, (void *)&__static_call_return0);
+ 	static_call_update(__perf_guest_handle_mediated_pmi, (void *)&__static_call_return0);
+ 	synchronize_rcu();
+@@ -8595,6 +8604,9 @@ void perf_output_sample(struct perf_output_handle *handle,
+ 	if (sample_type & PERF_SAMPLE_CODE_PAGE_SIZE)
+ 		perf_output_put(handle, data->code_page_size);
+ 
++	if (sample_type & PERF_SAMPLE_HOST_IP)
++		perf_output_put(handle, data->host_ip);
++
+ 	if (sample_type & PERF_SAMPLE_AUX) {
+ 		perf_output_put(handle, data->aux_size);
+ 
+@@ -8838,6 +8850,18 @@ void perf_prepare_sample(struct perf_sample_data *data,
+ 		data->sample_flags |= PERF_SAMPLE_IP;
+ 	}
+ 
++	if (filtered_sample_type & PERF_SAMPLE_HOST_IP) {
++		data->host_ip = 0;
++		if (should_sample_guest(event)) {
++			if (!event->attr.exclude_kernel ||
++			    (perf_guest_state() & PERF_GUEST_USER))
++				data->host_ip = perf_guest_get_host_ip();
++		} else if (!event->attr.exclude_host) {
++			data->host_ip = perf_instruction_pointer(event, regs);
++		}
++		data->sample_flags |= PERF_SAMPLE_HOST_IP;
++	}
++
+ 	if (filtered_sample_type & PERF_SAMPLE_CALLCHAIN)
+ 		perf_sample_save_callchain(data, event, regs);
+ 
 -- 
 2.56.1.915.g69d5ec7298-goog
 
