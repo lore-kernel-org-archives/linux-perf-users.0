@@ -1,104 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796089986;
-	b=QpuUbCDX6WtKBmVFkxv8jLNgci1m7C4YTaYBd4wg7IL6alDhGAJr44spseLGeJxUcgbo
-	 YBAskxs6UHOh+4hrNQDLqvcxSPTbhLT4dsRS6H/oGDqWRdTsqRZuYfaxISwVtHenAkdon
-	 Z1XqFywX7erjF2yAeJYHtmQANk0LwHnyn0fdb32B5s19jEGhSyrvF1xhTBNImlcHnG88a
-	 cVEgs26Ih5UBdAjDILHLFMM2lemQTDe5BBUaCGUN/mZAqfUaTE7dPdukTi0xi+zetYrvg
-	 8EhuX33PXNZOZ3AU92jcof/UNNX99CkwQTFvW/tkxw/Ki8rlyVr1lK8IoKfNC79LXNg==
+	t=1796090710;
+	b=CoGZ8FNk5u4QAP+74F7jaKY79OJ+qRdyhYis2HDbhxSWckqTi8FWbZNh9GfOMu1Leqd7
+	 TiFi3SidvqXm1yWuszueV12Gn2Ge7Pn7sTZ5YgcfIdyrc++9Tga03B2N3cBsiNmcPOFi9
+	 2e5RlnbjS2l57i2FWwBP+lG35kmmkATnVazTJLgM6a7HmMsIkP/eWx3CjwnfaOAN9Z5Cl
+	 y2pZarAQT4fuAWHyHlkbLtAz9zUX9jm3zGcJ8deufcs9LHUOx9s5Szbjkudosap5C/zzQ
+	 /acc2z9+bp/1e47/vbgsHOnWD3fCbtsSSCROHaCQFoLzukLuFGBmNKpf4B5RetrYvJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796089986;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9vI8ls9jrvEFnixI6xW6OZY7nDIy3o2C/43v7WOmz38=;
-	b=LvX0F5j6tR4kspSh3ZfzcYlneJhQ6ERTExmfPJF2Fdc7rn5ItHSJZBC5ZDJVHL9e8pGW
-	 ocay3nj4H6uTnS+Lm8Qnw8/D9KUuiAODXdOppXI9slimKc/rpJyqkHHz5SGU5PB3bsWyC
-	 KPTpyNtCA3NqH5tH0NJc1gGTU5kfSKHWzXjYqc76wIlbgQmGe3GcieL9xXVF33vFDGeSw
-	 N9cQRDqf69zw+8Gw3bAeTMeQT0kmc9ayzFoTvDwT5JKeL1R5EAnU/DKKRsJYpWKVW5SkU
-	 E4f2ho6KOy43A0EMRKwoSY39JFIDgcf0MHge4kBYkMuMO0k6tMytOCLIA4chxxcXQKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796090710;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2X/XZcV9/gAJd43hhwgoQCZBB03QKQ2FJpwuiE9hpnA=;
+	b=RzuNEgJxruw6234AjqahW7PifR8+jG/Zgnaky2FO8AdIMCLMRflYrrhOP2mT8XC4S6kv
+	 vFEJzMrnlbqriLOby4iUrX9tgCIXwDvBj/JsxJ1meIbuertBoUWbfuugHwCr8bLHCRow2
+	 NQfNI6c/aQYRb2RC9vzvdxJmu+JvD4H+FJ5+zJIh5RWLWa+AkgUKYDlyjE75lxsHy8hMT
+	 cr1cg3FbRQgSzM5XEZ9S5eXuJxEEx3WW+9VNTfGDyXKyoHfa7Ki0onfpLBZc+0Nx2iMfp
+	 Q2sPQ50E9n/pcZSOqSZYkwapy5Cjyj94xkL8Cz8sBewU4sArzM/LbHFaZIaZ1tNqnow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DdkMYV5m;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDJMC78G;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DAB5606A31A
-	for <linux-perf-users@vger.kernel.org>; Tue,  1 Dec 2026 01:53:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DAB5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE153606A320;
+	Tue,  1 Dec 2026 02:05:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DdkMYV5m
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so87150065e9.2
-        for <linux-perf-users@vger.kernel.org>; Mon, 30 Nov 2026 17:53:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796089985; x=1796694785; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9vI8ls9jrvEFnixI6xW6OZY7nDIy3o2C/43v7WOmz38=;
-        b=DdkMYV5m40UJozcN0aM40Qrujc+YUAH4IOmPmQ9uQl3WdhWcFXIYfC4xIHvRGN5rA3
-         3vVlhzD7OrrnorjQ2h54iQYPRFa3oYd29jUwGWblsPfnSN2KWnsp1LfEXAERYP3GOLH8
-         qdcqUCK5KceK4xBSbnhbCabl81euN5VStR4IUXaHQdBjdGssizYtH8yaO4V/2Q2MBp58
-         nyPjrXYKz9RKiPvJGbrMT9oZC1PV4D/o5gkxvSWj3x+5ab8syDvZ7HN4BCz5PNQrYVvn
-         TfssdFDzVv+xLGCKnuoIOF1u3pDCqRnSLwB9+Ms1lriFq8wfqc4Bi0MW+0tVh8fSXVO+
-         yDyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796089985; x=1796694785;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9vI8ls9jrvEFnixI6xW6OZY7nDIy3o2C/43v7WOmz38=;
-        b=JjQFnEExRrdAVG9zmL5d2raQOqWziMr+MHTXFEAc0L+WU1QJtFlzCkkpSFwDw+aj+2
-         Tw6isIOc631JQEVaGylmNRPJg7qaBs+Et9dJEIOZzeZbwgQXv9QqolzYUfiRyp8kDUpf
-         IqvaNrWpn+u1nbfvU2Y3bFN0B3scnRmf4qrKuwM7JrCvTr386IV+dfgVi39BhpxETVqQ
-         wV0wslhGyBpt6j4NvxvffU5VjLBEb7OqageYMgGIfCsaCWwaQwsIsVEM10A0OZ13Elvm
-         tcNhVqF7uUt2CcKPgUyV281p3FbxP7ZsnmVzsqOsSEw1z3qqGhdD5tP6/80MBJT7RO2Q
-         tZJQ==
-X-Forwarded-Encrypted: i=1; AL+hErFngYPEP8UOdvtbgJFZd1WgufrHiBMmxMe9eYzPuuY7EiDlo965OqTihufdWQoqeQwlC0O0cHT8U3e9MbiQW61O@vger.kernel.org
-X-Gm-Message-State: APuU4Z9lBeugS3PtdKgiRSqEoPC2KIZr5F3I0XMVk7jPAWTPr3l3J7jr
-	XPLrpMcG360sPVqLlcSghqcCN1j7dX6VLdjguiNn5eQtbLU2z+AlwIk2
-X-Gm-Gg: AZFdTZfIG6uncE3Yk8e0MSKGlVFwRxcNLMMSEWmeWVY770HqZl2f9Yrgt0CIYsTU9Vi
-	kdEALVF8kJ9lBfA9j9/QZ36XFg0sBq37pGiPa+QTApuhgdfleAMeAxTEGG0zNJDM87yhASvyhX4
-	o9l5U8GWOytds6WQRHa40QjtVH3FAg1vqYZQEJzxh7S/FNpt8AW/PQ812wpQxZlL+z8+/yXDhL3
-	zhtI+FyV9k1KFhTnDBbQSWfyEY8WDquojQhf8lgyCIBb0k6u7sCS36XLztAphNCJC6q6GsJFdfV
-	U21+68WgcYDKLN3yuJL6PgxjiRD5PWPk7DMHfJXyQKj9TZowHQYQ/k0iwjBiiC3Is2Q+1GmyYYw
-	1aABds5IfcmrHQYNPdBqAeC80ChaQqHc/+RKNbhHluUEOE2tdHZeWsAdurbSrzLXcN1WBPDZOtq
-	X/rXirZ2isXH69udfMfwcZjWtxKlY2/NUlSvTbrs+YhE+rUA+LV0RyaUPUL77PSmMcu4VlhNGsS
-	rOo9+YfW2lJFMVpxgnkc5SPck+IEeTq2i66ZJM+ETZI23SVpmSSlDJe9AMBIIAbXxHvFNU8wM4A
-	skYQHf/2eyelj5Ht6pD32MSCjynUu4B0nxr9XA==
-X-Received: by 2002:a05:600c:6290:b0:4a3:59c9:a743 with SMTP id 5b1f17b1804b1-4bb8882a21amr663445765e9.27.1796089984732;
-        Mon, 30 Nov 2026 17:53:04 -0800 (PST)
-Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.53.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 17:53:04 -0800 (PST)
-From: Eric Curtin <ericcurtin17@gmail.com>
-To: linux-arm-kernel@lists.infradead.org
-Cc: Ryan Roberts <ryan.roberts@arm.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v2 11/43] perf/core: Handle a boot-time PAGE_SIZE in format attrs and mlock
-Date: Tue,  1 Dec 2026 01:51:43 +0000
-Message-ID: <20261201015240.1017259-12-ericcurtin17@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201015240.1017259-1-ericcurtin17@gmail.com>
-References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDJMC78G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C58A51F000C1;
+	Tue,  1 Dec 2026 02:05:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796090709;
+	bh=2X/XZcV9/gAJd43hhwgoQCZBB03QKQ2FJpwuiE9hpnA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bDJMC78GZGQNY8SyY+2JRHVaqDJL3x+dXn628i/eDd2fpj5b5qO9fpCB4gMOO/wmY
+	 hRt/0Va+cMWxXZt2Emw7YZXobz5LtjG/p605MqKpK9IA8XwwnT+UBcEoGHZDegRKcK
+	 l6YANxuNgzG+QRa2y9D/6/FxNbEVoDNlR2dau9sp8IThJu6GUsabBr0io3S92XhdLF
+	 KGxPhNaMfQz+seAVGvX4aH3pNoS8dX1PzMiCqdBQ65fo3TM26mgHWBGK2Gd9MUCvMX
+	 C2apjtKQG/paLrWTdpOPsczRZnJSNcqxZj4EenfqyzGqeQzRa89e1uff5A6dh1uBe3
+	 fNavRRyzVRGPA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: sashiko-bot@kernel.org
+Cc: linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH v20 08/11] tracing/wprobe: Add set_wprobe and clear_wprobe event triggers
+Date: Tue, 01 Dec 2026 11:05:06 +0900
+Message-ID: <undine-1796090706632803241-75fdf202e07fa99b@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <sashiko-outbox-216266@kernel.org>
+References: <179480675130.38065.3086970856119381693.stgit@devnote2> <179480684514.38065.14028970872476288842.stgit@devnote2> <sashiko-outbox-216266@kernel.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -108,55 +58,95 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-From: Ryan Roberts <ryan.roberts@arm.com>
+Hi,
 
-With boot-time page size selection PAGE_SIZE is not a compile-time
-constant.
+> [Severity: Medium]
+> Does cancelling tw->work in __unregister_trace_wprobe() leave
+> tw->work_pending stuck at 1?
 
-In the PMU_FORMAT_ATTR() show function, compare sizeof(_format) against
-PAGE_SIZE_MIN in BUILD_BUG_ON(). The format string does not depend on
-the page size, so checking it fits the smallest page is sufficient.
+Yes. I'll make __unregister_trace_wprobe() resetting
+atomic_set(&tw->work_pending, 0) immediately after
+cancel_work_sync(&tw->work).
 
-Define sysctl_perf_event_mlock, whose default is derived from PAGE_SIZE,
-with DEFINE_GLOBAL_PAGE_SIZE_VAR_ATTR() so that it is initialised at
-boot for boot-time page size builds.
+> [Severity: Low]
+> Can trace_wprobe_show() print the raw address of
+> wprobe_trigger_clear_target instead of -1?
+>
+> [Severity: Medium]
+> Does overwriting tw->addr without restoring it on trigger teardown break
+> trace_wprobe_show() and dynamic_events deletion?
 
-No functional change for compile-time page sizes.
+OK, let trace_wprobe has an immutable tw->orig_addr. Both
+trace_wprobe_show() and trace_wprobe_match_command_head() always read
+tw->orig_addr (fixing the unlocked double-read race and keeping
+dynamic_events display and '!' removal consistent with the original
+definition), and __unregister_trace_wprobe() restores tw->addr to
+tw->orig_addr when the wprobe is disabled.
 
-Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
-Signed-off-by: Eric Curtin <eric.curtin@docker.com>
-(cherry picked from commit 6e83c7d00396aa8d86ae2a50b6f7ce156c01d7cc)
----
- include/linux/perf_event.h | 2 +-
- kernel/events/core.c       | 3 ++-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+> [Severity: Medium]
+> Can trace_wprobe_is_valid_addr() allow a set_wprobe trigger to install a
+> user-space watchpoint address when a 32-bit compat task is running?
 
-diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-index b52348eca6ef..e09498c9379e 100644
---- a/include/linux/perf_event.h
-+++ b/include/linux/perf_event.h
-@@ -2098,7 +2098,7 @@ _name##_show(struct device *dev,					\
- 			       struct device_attribute *attr,		\
- 			       char *page)				\
- {									\
--	BUILD_BUG_ON(sizeof(_format) >= PAGE_SIZE);			\
-+	BUILD_BUG_ON(sizeof(_format) >= PAGE_SIZE_MIN);			\
- 	return sprintf(page, _format "\n");				\
- }									\
- 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 4ab3919ac78e..41c372980e0c 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -496,7 +496,8 @@ static __always_inline bool is_guest_mediated_pmu_loaded(void)
- int sysctl_perf_event_paranoid __read_mostly = 2;
- 
- /* Minimum for 512 kiB + 1 user control page. 'free' kiB per user. */
--static int sysctl_perf_event_mlock __read_mostly = 512 + (PAGE_SIZE / 1024);
-+static DEFINE_GLOBAL_PAGE_SIZE_VAR_ATTR(int, sysctl_perf_event_mlock, __read_mostly,
-+					512 + (PAGE_SIZE / 1024));
- 
- /*
-  * max perf event sample rate
+This will be fixed in [04/11] by checking TASK_SIZE_MAX instead of
+TASK_SIZE in trace_wprobe_is_valid_addr().
+
+> [Severity: Medium]
+> Can wprobe_trigger() self-deadlock on tw->lock if a nested event fires
+> while tw->lock is held?
+
+Oops, thanks. Let me update wprobe_trigger() and wprobe_count_func() to
+use a per-CPU wprobe_trigger_busy reentrancy guard under local_irq_save()
+(counting nested invocations in tw->missed and returning immediately), and
+irq_work_queue(&tw->irq_work) is moved outside tw->lock (at this point
+tw->work_pending is already 1 and wprobe_trigger_busy remains set).
+
+> [Severity: Medium]
+> Can a stale breakpoint hit on a remote CPU fire unconditional triggers
+> attached to the wprobe event after clear_wprobe or set_wprobe updates
+> tw->addr?
+
+Yeah, this will be fixed in [04/11]) so that the READ_ONCE(tw->addr) != addr
+check is moved to the top of wprobe_perf_handler() before calling
+wprobe_trace_handler() and trace_trigger_soft_disabled().
+
+> [Severity: Medium]
+> Can wprobe_trigger_free() unregister and free tw->bp_event while an
+> in-flight wprobe_trigger() is still using it?
+...
+> Conversely, when a user removes a trigger via wprobe_unregister_trigger(),
+> tracepoint_synchronize_unregister() has already completed, but deferring
+> trace_event_put_ref() to release_private_wprobe_trigger_data() on
+> trigger_kthread means an immediate dynamic_events removal of the wprobe can
+> race with the kthread and fail with -EBUSY.
+
+Good catch! OK I will track attached triggers per wprobe via
+tw->trigger_ref and hold a single dynamic event reference while triggers
+are attached:
+- Intermediate trigger removals (--tw->trigger_ref > 0) keep
+  tw->bp_event alive and batch-free only trigger_data/wprobe_data via
+  trigger_data_free() (without touching tw or file, avoiding per-trigger
+  synchronization overhead).
+- The final trigger removal (--tw->trigger_ref == 0) runs
+  tracepoint_synchronize_unregister() once (reusing set_filter()'s sync
+  if a filter was attached) before calling trace_event_enable_disable()
+  and releasing the dynamic event reference synchronously.
+
+> [Severity: Low]
+> Does mutating param_and_filter in place truncate the command string logged
+> by wprobe_trigger_log_err()?
+
+OK, let me save the original command string for wprobe_trigger_log_err().
+
+> [Severity: Medium]
+> Does checking trace_probe_is_enabled(&tw->tp) here conflate manual enabling
+> with trigger soft-enabling?
+
+Yeah, good catch. Let's track per-wprobe trigger ownership via
+tw->trigger_ref and tw->trigger_file:
+
+Thank you,
+
+
