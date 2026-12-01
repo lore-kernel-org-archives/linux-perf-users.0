@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796167920;
-	b=y3NmRUw5e79u5jvk6tS+ipwNeLzlTQ/C6SP17hySdHN+KOAk5MNv6FW1P+8JZjpn2qxM
-	 HeoS6ClQ3KCellYUAaA5kb25PqCur2JhNsrDZx8uoKp7DfAQe5RniGPIuj4kWKdXni7rp
-	 8cMVndMgBkgUKPc1k50H10OwT3UQWwW+j3TzcXv4N33oGKnFPQGoMzwRElv10zw2DsikE
-	 HKGQXZ7+0pPkmX/HUyxWx9hjLBztIOcYxUu9zZdmn6EOhnZ7ZIKTFfoZiP8mAxS1iSNYh
-	 3+w9NY/JKQ1aWK7ewvlwiTj6kig62a9XH4ORBmmhCl1trrw2wx+SqqI1CmGNmqfUayg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167920;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=W32vISjXzvtYhZTDuRg0iYOlKkxxCdJtqnMjKoevn0s=;
-	b=tKvCyJv/g1/2PDCikIvNKTe0DF05JrspUPQb1BcWWBXtFoOqtXBQ8cMhNVklTKlS3L/t
-	 U9tuKMH/4sHQBw++LgJxPk9bywr7rdzfIPcdibKCapj44mIM0RbaNIdC1TTBYt+mJ0+sw
-	 ZuLClb+TZN3dDE7Jgh+yxl0L+mCh/hurQ64G83iCSGOR8U0VuK42PdznnjKhYTCxqumeC
-	 Bw3qinZRvzlPRVgJ94agpnd5VEZpsbBTso7aKk7Pdx5HjKYBkGoGWRe+M629XPLxqXKKg
-	 f40Rlh3Pwhw3stPeHgceqcFUolSyLgMJ2P38Jyl7iAK5lynii2RCGY498F8lPEYGXpA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F4uPyywn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796168171;
+	b=ALon8lkym2uTqMZbeTpYDwvtqKQJ5teYU6uhrKuL30cFHHIYY6rCkKefoPc3m4Asyc5R
+	 mUkFrVZJMIq6V4JsnJQXw3GbRR/Y2VXDNCSrIpqyncfSGfWfAWSFz7l4otF/t8PIrc80R
+	 JtDkRAXdMd5FQqFcNsEsbBqMTyhuBfHi4pkUwvdNaUvNFSKwFeocFeTbj0jvmAa36bcRH
+	 ENX8380wMZwu9ycKAfm7QsG9FfZCtLyi80bP0zSD0beEPLNAy8gUdBEv2G7kmGxY55HLS
+	 3QpDBgSsxEM2esZwxvBcM1zwOePVcLjO23fyy9RrZqICy0pCYroV3Qgv95UeX89zxsA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796168171;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=utF4cO5pI0CR6EL0r7McCw6mgZk3pkn6jZatKV12oX8=;
+	b=Q6ar/EA9d4O6dUXkUeExdEpchhCnGg4CX752VfgvV8fhQtxoXk9ouH8VRWsLQvmLfGOp
+	 ZMEsf8O8wLM5OpY11cxv2b1t+iNHRanQmL8FaK5+dWzSMi9TB5EYqujY44VkPwpsQAD2e
+	 PbXU/bFl+yPzdQ2xPMuv9il1ZeBcAOe41iMp0n3DbEddMYBWammghARhAwM4ucUPGmEkB
+	 4iNLwL6t0y2YReIckolwzSguc7oHbia3x9zG6E+dP4wAo8wzP0qDdLNhM2UHDeftFsBv9
+	 ilZfxIj2RX7zz45gt0wGj8mscvWaLrN7qEdc4AmC1CBVW2gFM5eT8olfnm06SDnWc6g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2X0RUuc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E93606A32C
-	for <linux-perf-users@vger.kernel.org>; Tue,  1 Dec 2026 23:31:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04E93606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37FE9606A31A;
+	Tue,  1 Dec 2026 23:36:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F4uPyywn
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-55df91cf1e0so52291cf.0
-        for <linux-perf-users@vger.kernel.org>; Tue, 01 Dec 2026 15:31:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796167919; cv=none;
-        d=google.com; s=arc-20260327;
-        b=d5F90Fc1rX8MuBXYoVZRQ5ZUGf//dYNekoQwCR42m+1XEs7GlgGBQzbL4jNb9OZPuf
-         VmdcghvrTpH2s2zT+1Vof7pmfld9SSqcl+RNgwKlNESWW7IFwrrjVDkZrqxbmE1WHfZ5
-         HSeM3bx2MsUqyerQBBH8JrucUMZems9kGK0UMh04ucZgRXYmYc/hlCH35C3KZOrXvHsI
-         d1I0726tUDWpyLolbHE/goAI66/0AraK/OVfYXatETBkbpGQP7duM/IjCGLxuudQbKxv
-         ZrB3hf5MjMSG+JTw6QvTGg6C0Un7u1Rv+/NAMLt8Lb93jyZl2uDsrN1HAc8QLK8h/LnR
-         wVog==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=W32vISjXzvtYhZTDuRg0iYOlKkxxCdJtqnMjKoevn0s=;
-        fh=RPSGx0TDtGUh8eP7di95iNJjW7Ts3baoPy9LidjUkR0=;
-        b=Wj9X41azwnJ20c/2yMjW5WH7RpqstuUdAmM+Hs3Gtnk5NLsKKbE6bEMnrC5lTWPyhx
-         FjCcOYutjI3Wpd/jQTQfOLO8K9RkGSmSQqqwLdYIVDnzlqbOHyDdUKglXmS137st64Ar
-         50jRQNhK0ccG6jkdPekMtsOAR9EjqHdjF4WTj3jBQdv2qJKCjISSKAD1S4PKUVzu/k17
-         7rR/5aprWjLq0DR6125Ibx5m+EZIdiBSrT0au84Skmb9xYcknKuy2nlJ6h00gjalkqPh
-         McSsKs5BLfiKm+CmCDb1/B6C5cjvYrO+AW2XkE5L3Fbz4wrwbkKw6gjB3Uov/QbGBIJn
-         c6qw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796167919; x=1796772719; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=W32vISjXzvtYhZTDuRg0iYOlKkxxCdJtqnMjKoevn0s=;
-        b=F4uPyywnEvfp4ea35AaSb6qS3QWUmNkG9gBm24ef4b9KpC5AoIR6qtA9yE3jhdfReo
-         EjZAaxNX+5XH5OKuaI/FyO6l6bXHL7BOhOWKfD0/DVkw7dlQnlrrRAjek0KaX7LjutAh
-         LXDLz1z9E1hL6wKlus/0qau44wRiHwoWzrSOnBIBdil65fC/EtgjVloYM0dFqVPBbuqw
-         go8MRWZmmW1RchJ/7UgUqprBL0ZUOXTHHomPoFS1fA9CR6yqalA+8WkS67gHqzibN27z
-         1BpwuHDAkJBEPeI61pS260Vq8B4pPJJQMbn2Ec3XJniIE68F7buDBj7l/pOSirQKh9Ff
-         Ly2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796167919; x=1796772719;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=W32vISjXzvtYhZTDuRg0iYOlKkxxCdJtqnMjKoevn0s=;
-        b=cPQ4u0MZTQxEwZUD0Yqk4kIY9VxBZP40Sy0gHnxsK0KKoMo3ZYhzcPCBm/z3Bkj+Qx
-         uH0zVwveLtgxBFH44mTCYWmmHF9L2SkLKtGGertbHXQGYtInjSiedep5T+wDJ9EX39hR
-         KtmCKQiQAGdE8SLA2iSIKcFVf/XDQZ9klpPKN2ViRe23S6uITKYM8bCxzpS82FMKUa1m
-         8bsukORhJzFn/IKj5SDCPiM4JirQ7xSx5UyJ6pkKTl53szBvwIhzBkKp8/7PevbFB+KC
-         lJ8eANM3l4jataN3mZzDtJp7/5L1fJoAVVorA+79nkG5k62xxflMp4CSo4NS9jl/cbaa
-         aLvQ==
-X-Forwarded-Encrypted: i=1; AL+hErHrcwYVxuCXmzE3nXi+eh56BrxzdU0RFEGXCrAdmCKT0bKpCY2n7XFM6+O78bTndst9iF1Hsm/bvfvmFhSLBnge@vger.kernel.org
-X-Gm-Message-State: APuU4Z/OHFUxYOVHR7kVfefcP2ijIhOG5LiV6G8lxkrI8KY4b0+1no30
-	vmJwyH3lCM+tkOvCcUSwS6BW27UdEvceu6x2Hdi6BTT5qjqxfd5+F/3HixgpewETlTcvpsoorVb
-	BPOGSWTK4RadnI9WD3p7BOwKbiS2dn9OwZ+BPjNGH
-X-Gm-Gg: AZFdTZeLnDkrGiribNPlOn05HXE8RNKn6tjC8JgGVdx3lcuTMFVqkEW4nTtZZnBtjiq
-	cYe38aD83sZGQdqakBad6LnTNDFbr2Kmw/DtPp5rXC7w0uMjEJqixU0s4Wz9z3SJbgwM6cXs+NS
-	EeeupNrbVbIozif8wcdsvq93p9mgJrELRnYiZGn9rmPEzFGif2VcYxRx7C3arMzCQhBzILabC7V
-	+AhRMC7dfyIK5M4UB7T3RxRfppS9vEHfNsnIenQOOaJQEyAtXwS7768npPAR/+1Veldsta+Cnqz
-	Bz39fxCtZXDDyrX2PEfF6BPd214Klx9u2B/WUs7E+j1JEfHnMaQzZ2rQq0tQrmtsdqmxjFB1sBO
-	VLgfIwDFCTJbq/9S2qkk2w4htmLrVFmn17kkTkmvxRppEfy7pJztGwPMCGgJrg2HoGDE=
-X-Received: by 2002:a05:622a:1247:b0:534:b7b2:634f with SMTP id
- d75a77b69052e-55e1aebf22cmr616111cf.8.1796167918363; Tue, 01 Dec 2026
- 15:31:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2X0RUuc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA02C1F000C1;
+	Tue,  1 Dec 2026 23:36:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796168170;
+	bh=utF4cO5pI0CR6EL0r7McCw6mgZk3pkn6jZatKV12oX8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=D2X0RUucQOir68olyvrXspbDsOGuxxXWHqXpIfq9o/21Ym0pavIpv7175Tf3iut9T
+	 kwvYdat59dX70E2Cb1TxDIoBl0dx//oC4XCBtn6qMXreb6gmvYqogpiwJ3nmIc4CPK
+	 OUjlaQdj6madPqsvEGCPoYiIO3YRBwjU66VPj6/W/CX+ca2+XhxGbqhdFYcPrCAEoZ
+	 N5CbnNJFPY/xDR0Ddh74erACQGk+iLcKoVqqtTGCL/dHRmsMs6YJBaclGy7c/WiR5t
+	 vA0J8+e3vCIzOR8LoAHrvWhAM7FGWxCUtHbXe6I8kKQodTY9ljtDY+Pav8MVEJDjU2
+	 ON4HInmNzk0Ow==
+Message-ID: <sashiko-outbox-244415@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 09/16] perf tools: Add PERF_SAMPLE_HOST_IP parsing,
+ synthesis, and record --host-ip
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ian Rogers" <irogers@google.com>
+Cc: linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, bpf@vger.kernel.org
+In-Reply-To: <20261201232116.1988791-10-irogers@google.com>
+References: <20261201232116.1988791-1-irogers@google.com>
+ <20261201232116.1988791-10-irogers@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 23:36:10 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -103,111 +60,87 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <xm26se1ihlqb.fsf@google.com>
-In-Reply-To: <xm26se1ihlqb.fsf@google.com>
-From: Ian Rogers <irogers@google.com>
-Date: Tue, 1 Dec 2026 15:31:45 -0800
-X-Gm-Features: Aa3M54oa3DsZ-OnCGWcblhtuDXBpEMh-5HSOS_Zqexe0eG6DS-4VJDl0DNGL9FM
-Message-ID: <CAP-5=fXX1mzDdWNBfYb42NT7aKQrcV2xO_trj=ro5zidjgE4hQ@mail.gmail.com>
-Subject: Re: [PATCH] perf: fix racy update of cpc->hrtimer_interval
-To: Benjamin Segall <bsegall@google.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 2, 2026 at 3:12=E2=80=AFPM Benjamin Segall <bsegall@google.com>=
- wrote:
->
-> Updates to cpc->hrtimer_interval can race with reads either in the
-> hrtimer itself, or other calls to perf_mux_hrtimer_restart. This is not
-> exactly expected to be a common config change, but it's easy enough to
-> fix.
->
-> Since there's already an IPI to each cpu to restart the timer, and all
-> reads are with irqs disabled, just move the update onto the target cpu.
->
-> Fixes: 62b856397927 ("perf: Add sysfs entry to adjust multiplexing interv=
-al per PMU")
-> Signed-off-by: Ben Segall <bsegall@google.com>
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Link: https://sashiko.dev/#/patchset/xm265wykhyrv.fsf%40google.com
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] perf build-id: redundant host_ip resolution work in
+  build_id__mark_dso_hit()
+--
 
-Reviewed-by: Ian Rogers <irogers@google.com>
+commit f48af508d6ae21b2cf368f9f3892365b8960eca5
+Author: Ian Rogers <irogers@google.com>
 
-Thanks,
-Ian
+perf tools: Add PERF_SAMPLE_HOST_IP parsing, synthesis, and record --host-ip
 
-> ---
->  kernel/events/core.c | 24 ++++++++++++------------
->  1 file changed, 12 insertions(+), 12 deletions(-)
->
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index 457d75ea71420..3415e4e3c26db 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
-> @@ -1330,20 +1330,25 @@ static int perf_mux_hrtimer_restart(struct perf_c=
-pu_pmu_context *cpc)
->         raw_spin_unlock_irqrestore(&cpc->hrtimer_lock, flags);
->
->         return 0;
->  }
->
-> -static int perf_mux_hrtimer_restart_ipi(void *arg)
-> -{
-> -       return perf_mux_hrtimer_restart(arg);
-> -}
-> -
->  static __always_inline struct perf_cpu_pmu_context *this_cpc(struct pmu =
-*pmu)
->  {
->         return *this_cpu_ptr(pmu->cpu_pmu_context);
->  }
->
-> +static int perf_mux_hrtimer_interval_ipi(void *arg)
-> +{
-> +       struct pmu *pmu =3D arg;
-> +       struct perf_cpu_pmu_context *cpc =3D this_cpc(pmu);
-> +       int ms =3D pmu->hrtimer_interval_ms;
+This commit adds userspace support for PERF_SAMPLE_HOST_IP, including sample
+parsing, synthesis, build-id hit tracking, and a --host-ip option in perf
+record.
+
+> diff --git a/tools/perf/util/build-id.c b/tools/perf/util/build-id.c
+> index 02233ef0eafff..cc5ce39ddacd4 100644
+> --- a/tools/perf/util/build-id.c
+> +++ b/tools/perf/util/build-id.c
+> @@ -74,6 +74,33 @@ int build_id__mark_dso_hit(const struct perf_tool *too=
+l __maybe_unused,
+> =20
+>  	addr_location__exit(&al);
+> =20
+> +	if (sample->host_ip) {
+> +		struct machine *host_machine =3D machine__is_host(machine) ?
+> +			machine : (machine->machines ? &machine->machines->host : NULL);
 > +
-> +       cpc->hrtimer_interval =3D ns_to_ktime(NSEC_PER_MSEC * ms);
-> +       return perf_mux_hrtimer_restart(cpc);
-> +}
+> +		if (host_machine) {
+> +			struct thread *host_thread =3D machine__findnew_thread(host_machine,
+> +									     sample->pid,
+> +									     sample->tid);
+> +			struct maps *host_maps =3D NULL;
 > +
->  void perf_pmu_disable(struct pmu *pmu)
->  {
->         int *count =3D &this_cpc(pmu)->pmu_disable_count;
->         if (!(*count)++)
->                 pmu->pmu_disable(pmu);
-> @@ -12763,17 +12768,12 @@ perf_event_mux_interval_ms_store(struct device =
-*dev,
->         mutex_lock(&mux_interval_mutex);
->         pmu->hrtimer_interval_ms =3D timer;
->
->         /* update all cpuctx for this PMU */
->         cpus_read_lock();
-> -       for_each_online_cpu(cpu) {
-> -               struct perf_cpu_pmu_context *cpc;
-> -               cpc =3D *per_cpu_ptr(pmu->cpu_pmu_context, cpu);
-> -               cpc->hrtimer_interval =3D ns_to_ktime(NSEC_PER_MSEC * tim=
-er);
-> -
-> -               cpu_function_call(cpu, perf_mux_hrtimer_restart_ipi, cpc)=
-;
-> -       }
-> +       for_each_online_cpu(cpu)
-> +               cpu_function_call(cpu, perf_mux_hrtimer_interval_ipi, pmu=
-);
->         cpus_read_unlock();
->         mutex_unlock(&mux_interval_mutex);
->
->         return count;
->  }
-> --
-> 2.56.0.385.gac671c819a-goog
->
+> +			if (machine__kernel_ip(host_machine, sample->host_ip))
+> +				host_maps =3D machine__kernel_maps(host_machine);
+> +			else if (host_thread)
+> +				host_maps =3D thread__maps(host_thread);
+> +
+> +			if (host_maps) {
+> +				struct map *host_map =3D maps__find(host_maps, sample->host_ip);
+> +
+> +				if (host_map) {
+> +					dso__set_hit(map__dso(host_map));
+> +					map__put(host_map);
+> +				}
+> +			}
+> +			thread__put(host_thread);
+> +		}
+> +	}
+
+[Severity: Low]
+Does calling machine__kernel_ip() on every non-zero sample->host_ip force an
+eager load of the host kernel symbol table even for pure user-space samples?
+
+machine__kernel_ip() calls machine__get_kernel_start(), which invokes
+map__load() on the host vmlinux map on the first sample, bypassing
+symbol_conf.lazy_load_kernel_maps in cmd_record():
+
+tools/perf/util/machine.c:machine__get_kernel_start() {
+	...
+	if (map) {
+		err =3D map__load(map);
+		/*
+		 * On x86_64, PTI entry trampolines are less than the
+		 * start of kernel text, but still above 2^63. So leave
+		 * kernel_start =3D 1ULL << 63 for x86_64.
+		 */
+		if (!err && !machine__is(machine, EM_X86_64))
+			machine->kernel_start =3D map__start(map);
+	}
+	...
+}
+
+In addition, when host_machine =3D=3D machine and sample->host_ip =3D=3D sa=
+mple->ip,
+this repeats machine__findnew_thread() (even before checking whether
+host_thread is needed for a user-space address) and repeats the map lookup
+already done by thread__find_map() above.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201232116.1988=
+791-1-irogers@google.com?part=3D9
