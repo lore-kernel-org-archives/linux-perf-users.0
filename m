@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796088161;
-	b=zCnQTOSAprEeJdBYIS40Wr2r9BxEBxfD0cgHUSALrroZdS+pFCrgEK/4P5K6xMWN5nOw
-	 SeXFcSxeQvBWR/5GN67WojeebZFgSeffiibC22HH+xv05Iba8vuPGEehkm6Ix6nVNkLqR
-	 dKPLKQrUEJS1qxOf50uuMbmj0j13A5Pm2lEqlppIjsMxISPPZiBiR9YR6xQHMEingn6Xk
-	 kfeEHt+Xi/Y/67uY3op82OgS18BG9G68zw3f1idtQZdFx6oIudtjKFgBs52UUuI72YAmy
-	 j1xDfelZ/1/QUaKvJBSaij7nrQtYAPlq/fzIabipZDMQUQPSacDEec6nycDHNv0+raQ==
+	t=1796089794;
+	b=dvlYmcgM1JPCMUg4CHiX8pm6xJTxZzL5dNk/2qrU6OywyO84sSNPAYOpzkh58AqGqmPj
+	 AvvgoePh3ZwmU/tVPUvhhO1Lts4TJcd1A8C6efqQSyFnPKJdNsN6L9qbDbCl5WDCIVRMB
+	 c4oc9LE0heXAWVlWrlMhe9kW+Qtv0XIa5VZvstGPGYZaV63RiURQQi9VervtjlmNcIAqy
+	 qnBunnj+tMDdBLtLeRrvxQcyi06ppx0lXmWVdAb4zJQV+jvydLjyVbxp80CP1EJejyZJx
+	 3XELdrZRQo4EEEkP+N7H5nLGREkaL+bbP57yrHQrrZoXy7qui3I3Nz0UVXM9VyaoMZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796088161;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=WSMvLAFoCYwsWxHgN7BpPaPekHhwMAzJNmGsWrmeCtM=;
-	b=jvxCkFtIGUlLp1FZbq2TsDlBQI3ZEsGGxIf8MKhI6Wan0JJz/oKf97g7CLvLbIelfs4h
-	 7WVlseAUlRyRTt/6n0o4lZ9673FuNBP5jl7ikdmhfzReA+mFKI1+D4/X0yAAkcr2HWYBO
-	 JEPydnWKufAAmTbA6/xgJSjncbLd/WIcKy2q8kVkzjAHYdx962Te9RBuKKWtdPSncGMip
-	 VI+BG6hd78uZbTCqsFIRZSxoSaYWSIt1g4mNLr2oQffw4L0EouxWFoUtvxcW7bitnjf7H
-	 ZX+Ry213rxSO0C9lN3FIX5Z8K4nPE06+YFtsUYstbU6hincpUQFDwaPpY+8V7z6CJiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796089794;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=q9aopq+zbd37HcoMoxZXtMtFDAOe8oT/rveFV7EzVeE=;
+	b=ic8/s44WjJgdGxn2dLVXtmtpFiah/vJQ5ZaagnfXRfsjiH/l5vT+WvBOO+cDoiATwm1s
+	 +2dRvwfFw4ozzd8KHz53V/+xoDllHN5CloT7VTbczO5y/AB8rpqeoltnkYIh3bB2FRIQw
+	 R7H/7GnOwFAiE/wVUeBzJyycqXVl0GKxt4gZxBix1dJnKQw1iPOvPF30vOcXNt/fkkMuo
+	 E/VJjweEaIPvSs+TzSt4tuVaM1JywxNhmfdztONnvB6jE1QM+RcOLJ1BP9ziXpoO6FZoW
+	 ZLZbG+zK5AgUo5dFJ+Dvpw6mlPZ3y+/j0nlfcrI7h0xbLW2AQXThaCz98PDwGJHR0BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCrJ3bB5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WR3Y18Y3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FFE3606A31A
-	for <linux-perf-users@vger.kernel.org>; Tue,  1 Dec 2026 01:22:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2A82606A327;
+	Tue,  1 Dec 2026 01:49:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCrJ3bB5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA6BC1F00893;
-	Tue,  1 Dec 2026 01:22:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WR3Y18Y3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F6661F00897;
+	Tue,  1 Dec 2026 01:49:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796088161;
-	bh=WSMvLAFoCYwsWxHgN7BpPaPekHhwMAzJNmGsWrmeCtM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NCrJ3bB5HG7cnAfoJvrOlRtmbz9Uc9/wJMMOJDl3xCgFqZVsE/16qNodoMwjoePJb
-	 f2maC8LqcbagYGHtAOLf8MArVNO6KMmIzcJ1JVfB8faRkqMcIOLpHX0iYqPLKhRkQm
-	 3UkHH17qxGLxnLgoF9GPIC2EF5g9qWdQ33wYPlCvY+n91fbkcbvH9Suhe+Wy2TpxN0
-	 uPrwa6odNI8l/LEn7RSFq8rhiJpj2mV7No9KYClikINvX9Qgr0nP/cRG7goZk5PS0g
-	 fUjUTcGnjIl5+7h39s2yv4MMJI7vV+E8xSAXy+rIVAcJETer6/Lxg0N0sTEVMaXlTE
-	 +SHElAK88gf4w==
-Message-ID: <sashiko-outbox-242325@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [Patch v2 00/16] perf/x86/intel: Fix multiple sampling and PEBS
- bugs (Part I)
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dapeng Mi" <dapeng1.mi@linux.intel.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261201003708.1806748-1-dapeng1.mi@linux.intel.com>
-References: <20261201003708.1806748-1-dapeng1.mi@linux.intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 01:22:37 +0000
+	s=k20260515; t=1796089793;
+	bh=q9aopq+zbd37HcoMoxZXtMtFDAOe8oT/rveFV7EzVeE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=WR3Y18Y3a5naIe27G7S8cP+tmctnpa8XaWcDJFp/YvHvFvGJd8XyB2MsXCbDd3tAE
+	 /jhDLhWTov324Sj8tJw7u3Ui9bfxktyMuzxanMSsip8OxsrUTkZ+rQnvcBjALZGuiX
+	 nLik3C1ThDeRfZfrtKY+vUlwgJYPUEA8MTVfARd4Aimpsn+TMfzef+fPX7iYpVpoHN
+	 qR5LKDOX0QbV0F+aNlHOHzoYFmjeOBMtsof0w6Y7J+cVl3gtMvanqjwcCzD3i87qzM
+	 /jFY051yNrNIWDMaZ4RB2vTimNWpkexab7Gr4eQJ76nhSLtMwCzGeT2OVw1LImeZHX
+	 Y0ZE9rGgBK5Og==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: sashiko-bot@kernel.org
+Cc: linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH v20 04/11] tracing/wprobe: Add wprobe (watchpoint probe) trace event support
+Date: Tue, 01 Dec 2026 10:49:50 +0900
+Message-ID: <undine-1796089790860732475-641475f6dcee7fd5@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <sashiko-outbox-216236@kernel.org>
+References: <179480675130.38065.3086970856119381693.stgit@devnote2> <179480679855.38065.12988926948228161902.stgit@devnote2> <sashiko-outbox-216236@kernel.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -59,9 +57,51 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Sashiko has reviewed this 16-patch series and found no issues.
+Hi,
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201003708.1806=
-748-1-dapeng1.mi@linux.intel.com
+Thanks for the review!
+
+> [Severity: Medium]
+> Can calling parse_address_spec() from trace_wprobe_match_command_head()
+> trigger a lockdep warning and race on trace_probe_log?
+...
+> In addition, parse_address_spec() requires kallsyms_lookup_name() to succeed
+> even when matching a symbol-based wprobe where only tw->symbol and tw->offset
+> are compared.
+
+Indeed. OK, I will update `parse_address_spec()` by splitting it and
+introducing an internal function with the `__parse_address_spec(..., bool
+is_match)`.
+
+When called from trace_wprobe_match_command_head() (is_match == true),
+it parses the specification syntactically without calling
+trace_probe_log_err(), kallsyms_lookup_name(), or
+trace_wprobe_is_valid_addr(). This avoids accessing trace_probe_log without
+dyn_event_ops_mutex and allows removing symbol-based wprobes by full
+specification even after the target module has been unloaded.
+
+> [Severity: Medium]
+> Does calling trace_event_buffer_reserve() without disabling preemption
+> underflow trace_ctx when CONFIG_PREEMPTION is enabled?
+
+Good catch! Actually this was visible as "..Zff" in the wprobetrace.rst
+example output.
+
+I will make wprobe_perf_handler() acquiring guard(preempt_notrace)()
+before invoking wprobe_trace_handler().
+
+> [Severity: Medium]
+> Should trace_wprobe_is_valid_addr() check TASK_SIZE_MAX (or
+> arch_check_bp_in_kernelspace()) instead of TASK_SIZE?
+
+Ah OK. Use TASK_SIZE_MAX instead of TASK_SIZE so 64-bit user-space
+addresses cannot bypass kernel-address validation when invoked from a
+32-bit compat task.
+
+Thank you,
+
+
