@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796085975;
-	b=nSTJzN2c7kPLTRb7hVM6T5NW7gLVIfVAj7mHLDmLePKKgTjde1zvowXXaH07/yg/GMaf
-	 4ODM6hmmdV93wnYzIncHoU+5ZyYSCL+HIsXbeb5Sp29vLdloS/5ZNaxZgrWo3isK3+dPF
-	 QWq/eR+ewYKO/RsKOFqqPDC0r9W6Ey6TrGRrpb7mujbiusFJFtoSPX7XUHZwP4mpMcIC6
-	 mt6ZDWpAhrHTKMQc7MqIlH9KuNfgvRStKFXpbNMyhti8F9xkjVTcuR23oWQ580IYayhCO
-	 igHdhy6n4mI5TF3DFwz5IGCFgGl5p1zR58G9mVfMVYHFK8/rVhfeh4ZDLx4mwh90UQw==
+	t=1796085981;
+	b=jxna7DgcfQuZy9mMbBBvjR6CUr3XUK+ksPoYxJB+ol903nDCiLzerDu7wm5saW+KR1JC
+	 WQDXBzbvNeYLKIq2B51hHQGyfHkll85WILt74cFvn5mbEYHdNn0oVhXndup6iwTTPIG3w
+	 fkKqISQxYyIRKQFX3R/5Pp9oEB9kTxBF0nDiCChHxftNw5A1OPBjXSpEoNRRZA67r7BOd
+	 rfQ64Ux+bzZnB+kV1BacpFrbdt6o756w3Mnqs6aM0/RafGvissHtwQz71Ljoa/YD1e5h2
+	 d8uSAaRZ/lDY3h8K/9j3uI44jcf9SlYvKUElA3/DW97UhdvzzkgPqONLHFoOwXH7rVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796085975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796085981;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=nhmyTttMwH1VUhy3SefWUWymWzlKy7j4LYt2v6ViVCg=;
-	b=YOgZuJZKsTtAsfuu9wNStj6uy5C8EUoStAe3ejnD5dOO8dNBXXLsX5tgXDCuFZrq626X
-	 eyFbu403BEHRKQKe5dGbAU3dKnxu+ld4Y5g3UzMad/MT4imp+ZX2xKcwlGBZqh/MU+Jil
-	 9UxWWLka2wpV9XU3xGtYBBFWV/4Wohh5CabPqsuVmVObGi1tLnQvymXt95phz9OPKdIOQ
-	 qgXwgpDJf0LFuvqJpCdiQa/RtReW7xfU378HVM/m5ar7sIeHQ7tcPwN55PHe3kSS9MnAf
-	 gJo9O0pIjDJS/I3cqy0rZt0Ur8jvQgGPlf4HveemkYJEw9WNRtxjIzu5s3/zFUGq7sQ==
+	bh=8IHn/9Hdk3ZjU6oKYcm9edy3POiTOVeO64Bt+txQ5fQ=;
+	b=2tBFy+tnglDGwMpCGUPoH/gPcx9G+5DLXAv9/jeTPL6PuTHOAsmNYObkEuKvROIER8SA
+	 DgdDEbbRukONLJ6FHfUQ5u7CWHlOD0rI8MS8gvYyBNfW1tEMl1e6JRwhfXD0Q6boCuHr8
+	 b7qEdS21iNsZBBrd2WpYqdktVZpHaV9jx6piZ/ZBlPLNaRUf4GKgyqs1XCR3IMtggo8pa
+	 Th7mFvsAa4MFCuKDSRxPoINNLJeXK8woHJ38VGXY74xR8KV0JbLr636fhnMMdjjsav0Zr
+	 udbN000WqBFkFPH7cYwQtb1fayp6EnhrzxkMNy+krHmKRXSP6DDbkpBTReS7TkNv63g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AY0dPIxU;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IWbez+8J;
 	arc=none smtp.remote-ip=198.175.65.9
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93288606A320;
-	Tue,  1 Dec 2026 00:46:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93288606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A9DE606A320;
+	Tue,  1 Dec 2026 00:46:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A9DE606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AY0dPIxU
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IWbez+8J
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796085975; x=1827621975;
+  t=1796085982; x=1827621982;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=nhmyTttMwH1VUhy3SefWUWymWzlKy7j4LYt2v6ViVCg=;
-  b=AY0dPIxUioTzelPXJXcwALoRVKpz5cziQi/C+wy9lNtUQupgK5qQoExY
-   l4xEYDI5pdyxu+uwTnewbY/+gHGml4HzgqsooWocYdmFiaIANIS6VpDdt
-   vyp2AqNKXn40vy9E8OHataGnBLtufxwbAX7CDmxtYaeIUBq1/R0wgiF2S
-   KN87meebE7Vy2TuS++Q1gPf8L7dLdkEJ5e5kvldcINOM5K/N0qNgn/ift
-   5IgYtjEfvXufrJuEsqU+Mz2rR0cebIJlJyHKt7aoJ0brFDdom1GgoLzXU
-   3CHgtklvr2lbLehXY6Jsb7DUwLmlc9ACDj5v/wjwgzdOWoh8WMorJQr66
-   w==;
-X-CSE-ConnectionGUID: N4ygENsDTbyrGAjviNXpxw==
-X-CSE-MsgGUID: rV7F+r4nRp2/K9/SqiGO1w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4845998"
+  bh=8IHn/9Hdk3ZjU6oKYcm9edy3POiTOVeO64Bt+txQ5fQ=;
+  b=IWbez+8J2hnrTRIY8NLSlyP0q5HXQDy4lQWN5DoYGI4H01E4SJqY1gzB
+   rSD0WuTw09cvXtjB5mm1aqU7z70IeZoE0vd/toB3vx4/6NT/sraEe/oKa
+   giBsS/CYboX0Ho91RLclP00QZ3rHSSTmWUWa7tKfJofd1xRpmF+lUuQXt
+   20d/jl1AH5RAmCoYBzhiNynxtCtiq1WxZhqvt0mv+Pv+eVm4xQF3Ncirx
+   rXCeuUgjQ5w1vNDehKgd+9stC0XrWCqsGS1DzSdGh8Qd+/e18RJTqnREy
+   tij/7jsI+NkkITsKHXDJfET5ODJI7U1PNET/l9wdoGpc3Gv3ELY5G6JJi
+   g==;
+X-CSE-ConnectionGUID: kHnPkcgRR5GRotF2bLwSfQ==
+X-CSE-MsgGUID: 9HvPJw/nRD6TxLC8KXLoSw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4846021"
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4845998"
+   d="scan'208";a="4846021"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 16:46:15 -0800
-X-CSE-ConnectionGUID: 4ldOJicpQIez7SAs7wEn7A==
-X-CSE-MsgGUID: 9gpMFHQETyyF8pMtfXHqTw==
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 16:46:21 -0800
+X-CSE-ConnectionGUID: ldprJTZwQaCoxSD4Me+bJw==
+X-CSE-MsgGUID: Mfi2W8bCSOui5i1e1tuPjw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13678694"
+   d="scan'208";a="13678784"
 Received: from spr.sh.intel.com ([10.112.229.196])
-  by fmviesa010.fm.intel.com with ESMTP; 30 Nov 2026 16:46:07 -0800
+  by fmviesa010.fm.intel.com with ESMTP; 30 Nov 2026 16:46:14 -0800
 From: Dapeng Mi <dapeng1.mi@linux.intel.com>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -79,9 +79,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Xudong Hao <xudong.hao@intel.com>,
 	Dapeng Mi <dapeng1.mi@linux.intel.com>,
 	Sashiko <sashiko-bot@kernel.org>
-Subject: [Patch v2 09/16] perf/x86/intel: Avoid calling perf_get_regs_user() for SIMD sampling
-Date: Tue,  1 Dec 2026 08:37:01 +0800
-Message-Id: <20261201003708.1806748-10-dapeng1.mi@linux.intel.com>
+Subject: [Patch v2 10/16] perf/x86/intel: Don't inject fake PEBS overflow for non-guest PEBS event
+Date: Tue,  1 Dec 2026 08:37:02 +0800
+Message-Id: <20261201003708.1806748-11-dapeng1.mi@linux.intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261201003708.1806748-1-dapeng1.mi@linux.intel.com>
 References: <20261201003708.1806748-1-dapeng1.mi@linux.intel.com>
@@ -96,105 +96,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The perf_get_regs_user() function should never be invoked for events
-requiring SIMD register sampling. Doing so sets data->regs_user.regs to
-either nmi_user_regs or task_pt_regs(current). Neither structure is
-embedded within 'struct x86_perf_regs'. As a result, when container_of()
-is subsequently invoked in perf_reg_value() and perf_simd_reg_value(), it
-dereferences invalid register pointers, triggering out-of-bounds memory
-accesses.
+The x86_pmu_handle_guest_pebs() function injects a fake overflow event
+to notify KVM of guest PEBS overflows. However, the existing check to
+determine if an event belongs to a KVM guest PEBS counter is insufficient.
+If a host PEBS event with 'exclude_guest == 0' is active when a PMI
+arrives while perf_guest_state() is active, it can be mistaken for a
+guest PEBS event.
 
-While most execution paths already call x86_pmu_update_perf_regs() to
-bypass perf_get_regs_user() for SIMD register sampling, a few locations
-in the PEBS error handling path fail to do so. Specifically, the
-corrupted record case in __intel_pmu_pebs_last_event(), and the early
-returns for a record without a basic group or with a zero size in the
-PEBS sample setup helpers, do not call it.
+If such a host event samples extended or SIMD registers with
+PERF_SAMPLE_REGS_USER, perf_prepare_sample() falls back to
+perf_get_regs_user(). This points data->regs_user.regs at the per-CPU
+nmi_user_regs, which is a bare 'struct pt_regs' and not embedded inside
+a 'struct x86_perf_regs'. Subsequent calls to perf_reg_value() and
+perf_simd_reg_value() apply container_of() to it, reading past the end
+of nmi_user_regs and resulting in an out-of-bounds memory access.
 
-Additionally, inside a guest VM configured with Architectural PerfMon v1
-on an XSAVES-capable host, PERF_PMU_CAP_EXTENDED_REGS and
-PERF_PMU_CAP_SIMD_REGS can be set, but x86_pmu_handle_irq() fails to
-call x86_pmu_update_perf_regs().
+Enhance the guest PEBS check by ensuring that the fake overflow injection
+is skipped if the event's overflow handler is the default handler, or if
+the event samples registers (via PERF_SAMPLE_REGS_USER or
+PERF_SAMPLE_REGS_INTR). A genuine guest PEBS event uses a custom overflow
+handler and never configures these register sample types.
 
-Fix this by adding x86_pmu_update_perf_regs() to these overlooked paths,
-preventing the risk of out-of-bounds memory accesses.
+Additionally, refine the logic for retrieving the guest PEBS indices and
+introduce a NULL pointer check prior to accessing the guest PEBS event.
+This excludes non-PEBS indices (such as PEBS_OUTPUT_PT) and guarantees
+that only valid guest PEBS events are iterated.
 
 Fixes: edd9aec51213 ("perf/x86: Enable XMM register sampling for REGS_USER case")
-Fixes: 68aca309e49c ("perf/x86/intel: Add sanity check for PEBS record/fragment size")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-4c1692d7-7f30-48a3-a8d6-481928159d11
 Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 ---
- arch/x86/events/core.c     |  2 ++
- arch/x86/events/intel/ds.c | 20 ++++++++++++++------
- 2 files changed, 16 insertions(+), 6 deletions(-)
+ arch/x86/events/intel/core.c | 24 ++++++++++++++++++++++--
+ 1 file changed, 22 insertions(+), 2 deletions(-)
 
-diff --git a/arch/x86/events/core.c b/arch/x86/events/core.c
-index c3d6b1c60bb2..eb51d69396b0 100644
---- a/arch/x86/events/core.c
-+++ b/arch/x86/events/core.c
-@@ -2195,7 +2195,9 @@ int x86_pmu_handle_irq(struct pt_regs *regs)
- 		if (!static_call(x86_pmu_set_period)(event))
+diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
+index ee7ace7be3c6..3762f4a7ca2f 100644
+--- a/arch/x86/events/intel/core.c
++++ b/arch/x86/events/intel/core.c
+@@ -3788,20 +3788,40 @@ static int x86_pmu_handle_guest_pebs(struct pt_regs *regs,
+ 				     struct perf_sample_data *data)
+ {
+ 	struct cpu_hw_events *cpuc = this_cpu_ptr(&cpu_hw_events);
+-	u64 guest_pebs_idxs = cpuc->pebs_enabled & ~cpuc->intel_ctrl_exclude_guest_mask;
+ 	struct perf_event *event = NULL;
++	u64 pebs_idxs, guest_pebs_idxs;
+ 	int bit;
+ 
+ 	if (!unlikely(perf_guest_state()))
+ 		return 0;
+ 
++	pebs_idxs = hybrid(cpuc->pmu, intel_ctrl) &
++		    cpuc->pebs_enabled & x86_pmu.pebs_capable;
++	guest_pebs_idxs = pebs_idxs &
++			  ~cpuc->intel_ctrl_exclude_guest_mask &
++			  cpuc->intel_ctrl_exclude_host_mask;
++
+ 	if (!x86_pmu.pebs_ept || !x86_pmu.pebs_active ||
+ 	    !guest_pebs_idxs)
+ 		return 0;
+ 
+ 	for_each_set_bit(bit, (unsigned long *)&guest_pebs_idxs, X86_PMC_IDX_MAX) {
+ 		event = cpuc->events[bit];
+-		if (!event->attr.precise_ip)
++		if (!event || !event->attr.precise_ip)
++			continue;
++
++		if (is_default_overflow_handler(event))
++			continue;
++
++		/*
++		 * Guest PEBS events never sample registers.  However, a
++		 * host PEBS event may be mistaken for a guest PEBS event
++		 * here if its PMI arrives while perf_guest_state() is set.
++		 *
++		 * Skip the event if it samples registers.
++		 */
++		if (event->attr.sample_type &
++		    (PERF_SAMPLE_REGS_USER | PERF_SAMPLE_REGS_INTR))
  			continue;
  
-+		x86_pmu_clear_perf_regs(regs);
- 		perf_sample_data_init(&data, 0, last_period);
-+		x86_pmu_update_perf_regs(event, &data, regs, false);
- 
- 		perf_sample_save_brstack(&data, event, &cpuc->lbr_stack, NULL);
- 
-diff --git a/arch/x86/events/intel/ds.c b/arch/x86/events/intel/ds.c
-index aa799a022966..8e13a322a922 100644
---- a/arch/x86/events/intel/ds.c
-+++ b/arch/x86/events/intel/ds.c
-@@ -2534,18 +2534,21 @@ static void setup_pebs_adaptive_sample_data(struct perf_event *event,
- 	u64 format_group;
- 	u16 retire;
- 
--	if (basic == NULL)
--		return;
--
- 	perf_regs = container_of(regs, struct x86_perf_regs, regs);
- 	x86_pmu_clear_perf_regs(regs);
- 
--	format_group = basic->format_group;
--
- 	__setup_perf_sample_data(event, iregs, data);
- 
- 	*regs = *iregs;
- 
-+	if (basic == NULL) {
-+		/* Bypass perf_get_regs_user(). */
-+		x86_pmu_update_perf_regs(event, data, regs, true);
-+		return;
-+	}
-+
-+	format_group = basic->format_group;
-+
- 	/* basic group */
- 	retire = x86_pmu.flags & PMU_FL_RETIRE_LATENCY ?
- 			basic->retire_latency : 0;
-@@ -2665,8 +2668,11 @@ static void setup_arch_pebs_sample_data(struct perf_event *event,
- 
- again:
- 	header = at;
--	if (!header->size)
-+	if (!header->size) {
-+		/* Bypass perf_get_regs_user(). */
-+		x86_pmu_update_perf_regs(event, data, regs, true);
- 		return;
-+	}
- 
- 	next_record = at + sizeof(struct arch_pebs_header);
- 	if (header->basic) {
-@@ -2952,6 +2958,8 @@ __intel_pmu_pebs_last_event(struct perf_event *event,
- 		memset(regs, 0, sizeof(*regs));
- 		x86_pmu_clear_perf_regs(regs);
  		perf_sample_data_init(data, 0, event->hw.last_period);
-+		/* Bypass perf_get_regs_user(). */
-+		x86_pmu_update_perf_regs(event, data, regs, true);
- 	} else {
- 		setup_sample(event, iregs, at, data, regs);
- 	}
 -- 
 2.34.1
 
