@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796168471;
-	b=UtQIocrXKV0VA67XOdKZ7kg0aeTHbxs2X0rTnx0zcZh+VUaAyDTab8gjueUie05kvOTG
-	 huUw5XqLFNH3W+Os2iNprjhlNiEDOoP66kzlzpAzhO5gYqttENnu4D1o+Vy8OvMGMtEtq
-	 LTGUA0rLg16kK4Su6FVExTiQBZ+PZjfAoc7keVlGJs5LuGe5O4u3/lQer/lZsCb/EltM+
-	 5eA4iT5ClpcfpNkX34AnDwo51bI4qtq4afWKEGvNmXV3uHeab+CWp0RqaoV9uW7IozwrB
-	 rvXcMc2KDfslWOsKGLZ5ri0JyBT/Hq/+yKYFiD0mISD2NJlytmxFUvc6R+SAWPi4xbA==
+	t=1796168486;
+	b=wpZH9uT6Z0ks+jSNVroh8CPMced0e6sF2XmMfmS+9ar+0wCRmi8nVv837GiWq6xbtymb
+	 eI4vGRFyQzJYu3fGSZLo8Obk+DoDm9L1JPhpqDGk+8MUHbfHHkjIU7GogQAk82R5d689I
+	 KZLcKHxp/JEsyUu9wsuMYhQVE89sqk1Otg9aZDuwtudxM3xis+zYrHFGfnd4U5QBAlyHj
+	 GZotYz7SLelIBuxiu6AuoDBOU32+qM03Z2kLDDgsSeYAEaTka/vgzi9iLnHVmAf0EVYQY
+	 OQQPVsSlPZ/sZRvSO7X0AMWKV8s0C1eciIue3GnGoyaDkQq7TuLZU1w+4Z77xWaa2zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796168471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796168486;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Fl/F6Ov8WM2CV88EYv81GP0Wky0dU4rcM3O6EoI8R0I=;
-	b=BvAUvTcKizCBKNwTc3iqAgnYODms56cHH7ctJytv/bFX06Xet3AlfkL2FCARmAsJYQbq
-	 z81VFJjM3ORW+B/4WlYEFwjbSNqdaX+gLKZzvEB9IjATvrdeHYPb+It1kf+fnPyjmj4X3
-	 phiEcDxYNI3fe1FW3kixfyJA8SeXpij1UdNTZe1bFJoElaJOEDwP1ZgjgEA5b9Qjfa9Z6
-	 NsDJfw/D9L1rc9igSaQGkBK8V7BCXNu7lLAwAYtk//yO/hXwMN3JhYRWfNhgseUK9fD1z
-	 OX3mJ39yCeoCs2mIemwSQ9XeF3QHY+kkPVkYK8+QFyowbbs3mjSGNUYd8Qt/j14MIiw==
+	bh=fW9QQJMGeL4z7P6+9rsyK7JEGxDbL2d2kXpPyFaF3dA=;
+	b=hCPJHUx4DGJyry0x5ITJ49ZHf+Dl9ukhtmFgsuyJije3GtGo5RY8o83HZWw8RRpyc/rZ
+	 QeHDe6LMdqUpUuZg5mIUk8RxgEOtZ0iFuwqqdY9keOVKyrUd/iJbE9bVZfyrUXLX1a8Kj
+	 QBieIJHjLyosjnGeUOLKVpUp/ks99PiTxWYIIB13QY4kgpPu9BQSdm9LL1ZpmfKNQLdY0
+	 pYRlRL+qPqyJsEs2Ch2jf4Y5VhyhrAq87og7ML8UWXIAsOUoRmLdpT3xQWGpfuiLmDYKE
+	 TR+28Ij/cu+sDipPRdWq/VCdSlLXcvW3xJ6PJ0pkRLerLlJ3rwY5Vjnf2RX1d7g5MpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LtnPVFad;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hsfl7k+/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C8B6606A320;
-	Tue,  1 Dec 2026 23:41:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA23A606A31A;
+	Tue,  1 Dec 2026 23:41:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LtnPVFad
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1163A1F00897;
-	Tue,  1 Dec 2026 23:41:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsfl7k+/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97FD61F00893;
+	Tue,  1 Dec 2026 23:41:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796168471;
-	bh=Fl/F6Ov8WM2CV88EYv81GP0Wky0dU4rcM3O6EoI8R0I=;
+	s=k20260515; t=1796168486;
+	bh=fW9QQJMGeL4z7P6+9rsyK7JEGxDbL2d2kXpPyFaF3dA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LtnPVFad7X+UBrqhz+q6TIHLlEcnJTLU1vQ0qJiu1NAviIduwBLGDRj1k5jOa023m
-	 Cf5+XqG4jTPOM8AuBYu/gOSqYOxOXIHHPDKKwzhKgoo7d9zqITCZTANEYK3vh18/S9
-	 6hfU3BlBKCuoKPCJHhbJrd5KTINaLl4bnVl7BjqvZ2e8Z3ZJO3yenx2n/OCvAa24I0
-	 s6zc/lKPj7wjQUj5t1pvUU64MDcap3mY3sTu0XCWQxGM+8/b9mX7MyBA3M3JyMgWuy
-	 zvHuRyI/pLjfEYOIbaYdOnduNw6jmuUgbSCLyazPpHbhLFAAcmY4dxKZmAKE7u6GU5
-	 d/ebyXKKkRWrQ==
-Message-ID: <sashiko-outbox-244427@kernel.org>
+	b=hsfl7k+/fg2dt13nD1VGbAjLK5ljTv2GlyXMvDLphP+dfAms0uRF5muwOAmg6v+8s
+	 mjVlY3VuY244gIs2/GVF4YvbtD2s/FAuch8aCYpr8H0b5blTRfn59SKY0p1tKtzkv+
+	 MlK6utHBwDQtWGmZngt9hFfqJkwyHB9YE68fYTXiMpUup5pm++8Zkb2O88/vQtWYQE
+	 yH+fqts1we2eX0W1r5e9SlfajXQSQgfEr1jove6TwDv3mT3/QUUEDgC4wzFTP9fVl5
+	 HWNP+paufpFztbhdXxVFohUubZpSxkQSUck9wVKl9EScg7sCP9+yDXhb0KVj0DzUzQ
+	 +WAw5SDiIQkrQ==
+Message-ID: <sashiko-outbox-244428@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 05/16] KVM: arm64: Implement
- kvm_arch_vcpu_get_ip_gpa()
+Subject: Re: [RFC PATCH 11/16] perf report, script: Add host_ip, host_dso,
+ and host_sym fields
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>
 Cc: linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, bpf@vger.kernel.org
-In-Reply-To: <20261201232116.1988791-6-irogers@google.com>
+In-Reply-To: <20261201232116.1988791-12-irogers@google.com>
 References: <20261201232116.1988791-1-irogers@google.com>
- <20261201232116.1988791-6-irogers@google.com>
+ <20261201232116.1988791-12-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 23:41:10 +0000
+Date: Tue, 01 Dec 2026 23:41:26 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,143 +61,177 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] KVM: arm64: S1POE bitwise-AND on bool clears execute perms in
-  at.c
-- [Medium] KVM: arm64: vcpu_mode_is_32bit() check breaks 32-bit EL0 IP
-  translation
-- [Medium] KVM: arm64: kvm_vm_is_protected() misses non-protected pKVM
-  guests
+- [Medium] perf sort: double unmapping of host_ip in
+  hist_entry__host_sym_snprintf()
+- [Medium] perf sort: strict weak ordering violation in
+  sort__host_sym_cmp()
+- [Low] perf script: symoff and dsoff validation ignores host_sym and
+  host_dso
+- [Low] perf hist: missing verbose width for unresolved
+  HISTC_HOST_SYMBOL
 --
 
-commit 3cc4c3ee57836b5df873d0dbeffedcd751a7a24c
+commit 976f06507181de924b5188635a7f011b6d5746e0
 Author: Ian Rogers <irogers@google.com>
 
-KVM: arm64: Implement kvm_arch_vcpu_get_ip_gpa()
+perf report, script: Add host_ip, host_dso, and host_sym fields
 
-This commit implements kvm_arch_vcpu_get_ip_gpa() on arm64 by extending
-the Stage-1 translation walk in at.c with a non-faulting guest memory
-read mode and using __kvm_translate_va() to translate the guest PC.
+This commit records resolved host map, symbol, and address fields on
+struct hist_entry and adds host_ip, host_dso, and host_sym sort keys and
+output fields to perf report and perf script.
 
-> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-> index a148e80d0aef7..98563c3bbec3f 100644
-> --- a/arch/arm64/kvm/arm.c
-> +++ b/arch/arm64/kvm/arm.c
-> @@ -983,6 +983,44 @@ unsigned long kvm_arch_vcpu_get_ip(struct kvm_vcpu *=
-vcpu)
->  {
->  	return *vcpu_pc(vcpu);
->  }
+> diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
+> index b6691ebb1b4ef..f1f0e388d713e 100644
+> --- a/tools/perf/builtin-script.c
+> +++ b/tools/perf/builtin-script.c
+[ ... ]
+> @@ -2745,6 +2763,36 @@ static void process_event(struct perf_script *scri=
+pt,
+>  				    symbol_conf.bt_stop_list, fp);
+>  	}
+> =20
+> +	if (PRINT_FIELD(HOST_IP) || PRINT_FIELD(HOST_SYM) || PRINT_FIELD(HOST_D=
+SO)) {
+> +		struct perf_sample host_sample =3D *sample;
+> +		struct addr_location host_al;
+> +		unsigned int host_opts =3D 0;
 > +
-> +gpa_t kvm_arch_vcpu_get_ip_gpa(struct kvm_vcpu *vcpu)
-> +{
-> +	struct s1_walk_result wr =3D {};
-> +	struct s1_walk_info wi =3D {
-> +		.nofault =3D true,
-> +		.insn_fetch =3D true,
-> +	};
-> +	u64 va =3D *vcpu_pc(vcpu);
-> +
-> +	if (kvm_vm_is_protected(vcpu->kvm))
-> +		return INVALID_GPA;
+> +		if (PRINT_FIELD(HOST_IP))
+> +			host_opts |=3D EVSEL__PRINT_IP;
+> +		if (PRINT_FIELD(HOST_SYM))
+> +			host_opts |=3D EVSEL__PRINT_SYM;
+> +		if (PRINT_FIELD(HOST_DSO))
+> +			host_opts |=3D EVSEL__PRINT_DSO;
+> +		if (PRINT_FIELD(DSOFF))
+> +			host_opts |=3D EVSEL__PRINT_DSOFF;
+> +		if (PRINT_FIELD(SYMOFFSET))
+> +			host_opts |=3D EVSEL__PRINT_SYMOFFSET;
 
-[Severity: Medium]
-Should this check is_protected_kvm_enabled() (or
-kvm_vm_hyp_is_distrusting(vcpu->kvm)) instead of
-kvm_vm_is_protected(vcpu->kvm)?
+[Severity: Low]
+Should evsel__check_attr() and perf_session__check_output_opt() also account
+for HOST_SYM and HOST_DSO when validating SYMOFFSET and DSOFF?
 
-kvm_vm_is_protected() only matches protected VMs (VM_PROTECTED_PKVM) and
-is false for normal non-protected guests running under pKVM (VM_PKVM).
-For VM_PKVM guests, EL2 owns the live system registers and does not sync
-them to host_vcpu->arch.ctxt.sys_regs on IRQ exits:
+evsel__check_attr() rejects PRINT_FIELD(SYMOFFSET) when !PRINT_FIELD(SYM), =
+so
+running perf script with -F -sym,+host_sym or -F host_sym,symoff fails with
+-EINVAL.  Likewise, perf_session__check_output_opt() unconditionally sets
+PERF_OUTPUT_DSO whenever PERF_OUTPUT_DSOFF is requested, even if only
+host_dso was selected.
 
-arch/arm64/kvm/hyp/nvhe/hyp-main.c:sync_hyp_vcpu() {
-	...
-	} else {
-		/* Non-protected: the host gets the full fault. */
-		host_vcpu->arch.fault =3D hyp_vcpu->vcpu.arch.fault;
-		host_vcpu->arch.iflags =3D hyp_vcpu->vcpu.arch.iflags;
-		...
-		host_vcpu->arch.ctxt.regs.pc =3D hyp_vcpu->vcpu.arch.ctxt.regs.pc;
-		host_vcpu->arch.ctxt.regs.pstate =3D hyp_vcpu->vcpu.arch.ctxt.regs.pstate;
-	}
-}
-
-On a PMU interrupt exit for a non-protected pKVM guest,
-__kvm_translate_va() will walk the guest Stage-1 page tables using stale
-host-side SCTLR_EL1, TCR_EL1, and TTBRx_EL1 values instead of returning
-INVALID_GPA as described in the commit message.
-
-> +
-> +	if (vcpu_mode_is_32bit(vcpu)) {
-> +		if (vcpu_has_nv(vcpu) &&
-> +		    (__vcpu_sys_reg(vcpu, HCR_EL2) &
-> +		     (HCR_EL2_VM | HCR_EL2_DC | HCR_EL2_TGE)))
-> +			return INVALID_GPA;
-> +		if (vcpu_read_sys_reg(vcpu, SCTLR_EL1) & SCTLR_ELx_M)
-> +			return INVALID_GPA;
-> +		return va & GENMASK_ULL(31, 0);
+> diff --git a/tools/perf/util/hist.c b/tools/perf/util/hist.c
+> index 364754e9d12aa..50ecb65a354ad 100644
+> --- a/tools/perf/util/hist.c
+> +++ b/tools/perf/util/hist.c
+> @@ -119,6 +119,24 @@ void hists__calc_col_len(struct hists *hists, struct=
+ hist_entry *h)
+>  		hists__new_col_len(hists, HISTC_DSO, len);
+>  	}
+> =20
+> +	if (h->host_ms.sym) {
+> +		symlen =3D h->host_ms.sym->namelen + 4;
+> +		if (verbose > 0)
+> +			symlen +=3D BITS_PER_LONG / 4 + 2 + 3;
+> +		hists__new_col_len(hists, HISTC_HOST_SYMBOL, symlen);
+> +	} else {
+> +		symlen =3D unresolved_col_width + 4 + 2;
+> +		hists__new_col_len(hists, HISTC_HOST_SYMBOL, symlen);
+> +		hists__set_unres_dso_col_len(hists, HISTC_HOST_DSO);
 > +	}
 
-[Severity: Medium]
-Does checking vcpu_mode_is_32bit(vcpu) here break IP translation for
-32-bit compat EL0 tasks running under a 64-bit guest kernel?
+[Severity: Low]
+Does the unresolved branch here and hists__sort_list_width() in
+tools/perf/ui/hist.c miss the verbose address-and-origin prefix width for
+HISTC_HOST_SYMBOL?
 
-vcpu_mode_is_32bit() checks PSR_MODE32_BIT in PSTATE, which is also set
-when a 64-bit EL1 kernel (!vcpu_el1_is_32bit(vcpu)) runs a 32-bit EL0
-userspace task with SCTLR_EL1.M enabled.  In that case the EL1&0 regime
-still uses standard AArch64 Stage-1 page tables, so masking va to 32 bits
-and translating it through __kvm_translate_va() works, whereas rejecting
-SCTLR_ELx_M here causes every 32-bit compat EL0 sample to return
-INVALID_GPA.  Also, for nested virtualization vCPUs (or when
-!kvm_supports_32bit_el0()), any 32-bit mode is illegal
-(vcpu_mode_is_bad_32bit()), yet this block returns va & GENMASK_ULL(31, 0)
-when HCR_EL2.{VM,DC,TGE} and SCTLR_EL1.M are clear.
+_hist_entry__sym_snprintf() prints the verbose prefix even when ms->sym is
+NULL, and hists__sort_list_width() only checks hists__has(hists, sym) before
+adding 3 + BITS_PER_LONG / 4.  When running perf report -v sorted by
+host_sym without sym, unresolved host symbols can overflow the calculated
+column width and truncate the output line in hists__fprintf().
 
+> diff --git a/tools/perf/util/sort.c b/tools/perf/util/sort.c
+> index 58638ec9ae0ed..229b836479c45 100644
+> --- a/tools/perf/util/sort.c
+> +++ b/tools/perf/util/sort.c
+[ ... ]
+> +/* --sort host_sym */
 > +
-> +	if (is_hyp_ctxt(vcpu))
-> +		wi.regime =3D vcpu_el2_e2h_is_set(vcpu) ? TR_EL20 : TR_EL2;
-> +	else
-> +		wi.regime =3D TR_EL10;
-> +	wi.as_el0 =3D !vcpu_mode_priv(vcpu);
+> +static int64_t
+> +sort__host_sym_cmp(struct hist_entry *left, struct hist_entry *right)
+> +{
+> +	int64_t ret;
 > +
-> +	if (__kvm_translate_va(vcpu, &wi, &wr, va))
-> +		return INVALID_GPA;
-> +	if (wi.s2)
-> +		return INVALID_GPA;
-> +	if (wi.as_el0 ? !wr.ux : !wr.px)
-> +		return INVALID_GPA;
+> +	if (!left->host_ms.sym && !right->host_ms.sym)
+> +		return sort__host_ip_cmp(left, right);
+> +
+> +	ret =3D sort__host_dso_cmp(left, right);
+> +	if (ret !=3D 0)
+> +		return ret;
+> +
+> +	return _sort__sym_cmp(left->host_ms.sym, right->host_ms.sym);
+> +}
 
 [Severity: Medium]
-Will this execute permission check always fail and return INVALID_GPA
-whenever the guest has S1POE enabled?
+Does comparing sort__host_ip_cmp() before sort__host_dso_cmp() when both
+symbols are NULL break comparator transitivity for the hists RB-tree?
 
-In struct s1_walk_result, wr.px, wr.ux, wr.pw, and wr.uw are bool fields
-(0 or 1), while POE_X is UL(0x2) and POE_W is UL(0x4).  In
-compute_s1_overlay_permissions(), the compound bitwise-ANDs do not
-normalize the bitmask tests to booleans:
+When one entry has a symbol and the other does not, sort__host_sym_cmp()
+orders them by host DSO first, whereas two unresolved entries are ordered by
+unmapped host_ip across different DSOs.  Three entries across DSOs liba.so
+(sym =3D=3D NULL, host_ip =3D 0x3000), libb.so (sym !=3D NULL), and libc.so
+(sym =3D=3D NULL, host_ip =3D 0x1000) can then form a cycle A > B > C > A,
+corrupting RB-tree lookups under --sort host_sym.  In addition, if two
+unresolved entries with different host_ms.map pointers share the same
+unmapped host_ip, sort__host_sym_cmp() returns 0 and hists__findnew_entry()
+overwrites he->host_ms.map in place without rebalancing the RB-tree.
 
-arch/arm64/kvm/at.c:compute_s1_overlay_permissions() {
-	...
-	if (wr->pov) {
-		...
-		wr->pr &=3D pov_perms & POE_R;
-		wr->pw &=3D pov_perms & POE_W;
-		wr->px &=3D pov_perms & POE_X;
-	}
+> +static int64_t
+> +sort__host_sym_sort(struct hist_entry *left, struct hist_entry *right)
+> +{
+> +	if (!left->host_ms.sym || !right->host_ms.sym)
+> +		return cmp_null(left->host_ms.sym, right->host_ms.sym);
+> +
+> +	return strcmp(right->host_ms.sym->name, left->host_ms.sym->name);
+> +}
+> +
+> +static int hist_entry__host_sym_snprintf(struct hist_entry *he, char *bf,
+> +					 size_t size, unsigned int width)
+> +{
+> +	struct dso *dso =3D he->host_ms.map ? map__dso(he->host_ms.map) : NULL;
+> +	char level =3D (dso && dso__kernel(dso)) ? 'k' : '.';
+> +	u64 ip =3D he->host_ip;
+> +
+> +	if (!he->host_ms.sym && he->host_ms.map)
+> +		ip =3D map__unmap_ip(he->host_ms.map, ip);
+> +
+> +	return _hist_entry__sym_snprintf(&he->host_ms, ip, level, bf, size, wid=
+th);
+> +}
 
-	if (wr->uov) {
-		...
-		wr->ur &=3D uov_perms & POE_R;
-		wr->uw &=3D uov_perms & POE_W;
-		wr->ux &=3D uov_perms & POE_X;
-	}
+[Severity: Medium]
+Doesn't calling map__unmap_ip() here cause _hist_entry__sym_snprintf() to
+unmap ip a second time in verbose mode?
+
+tools/perf/util/sort.c:_hist_entry__sym_snprintf() {
+    ...
+	if (verbose > 0) {
+		struct dso *dso =3D map ? map__dso(map) : NULL;
+		char o =3D map ? dso__symtab_origin(dso) : '!';
+		u64 rip =3D ip;
+
+		if (dso && dso__kernel(dso) && dso__adjust_symbols(dso))
+			rip =3D map__unmap_ip(map, ip);
+    ...
 }
 
-Because 1UL & 2UL is 0, wr->px and wr->ux (as well as wr->pw and wr->uw)
-are unconditionally cleared to false whenever S1POE is active.
+Because he->host_ip already holds al->host_addr when he->host_ms.map is
+present (matching how he->ip holds al->addr in hist_entry__sym_snprintf()),
+pre-unmapping ip when !he->host_ms.sym && he->host_ms.map causes adjusted
+kernel and module DSOs to be unmapped twice under perf report -v, printing a
+bogus address.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201232116.1988=
-791-1-irogers@google.com?part=3D5
+791-1-irogers@google.com?part=3D11
