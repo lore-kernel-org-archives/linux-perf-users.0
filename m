@@ -1,67 +1,167 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796149551;
-	b=krCYl0mLeKeQPyvp/+bDFyVpCO6EloePXn/7dHPBwbaKp1+K944ywvD05dxaRUY3ovZa
-	 dzUO3m3NRxPqWjWvc891PDSGaFtx1d6NUug1UYjZCFCy0KKdVHalIGQNNPSVDUbXdbsto
-	 OlbtWHe9wOisGDbtTrLx+XL3Ce3CfWp4k/rzQMpoHTiaollv5KkKEXH0mPYdbA+b8dpwn
-	 Yz5PddgdN8xDTiizlRpRaZgrMlaH9eaVERfMmiUBdfEMJwn60qNV8bS4kByP3stkKYNZ0
-	 U/ScIilS7b9yBRnPRoW53runWEleelDioKNrVhQqcy3Ytv4hHNioZxhLDh6pzc51urQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796149551;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HK4Gzst5vjWdqciHcXGHAyIIAmfdmSVxCLX7BATSAa4=;
-	b=4WnEtfrCCXeo8MgMa3amTjRuLt0PT1Q0E0/xAvJhDyZzxT6kxVmkuBmLUcLxkumlhRsG
-	 6bhXc8m8+LHV1X9ETyjm5Jz9ihLYMfgqUNve5yhY8gcxTv7xqIsYpmB++00OAsElAduQI
-	 KEvMN8vNCy30CxirLryn2Ztc+T9/H0l60veSkNwYiMAYIOs7+4qfIP5woh5uefQ1lRSAL
-	 bVVrf6BXQ6XaSaROdcNEl0uHEl/qe7Lo4GzED8in2CHYFlPxYvZnrlNGIaJ8iNugTBt0Y
-	 Q4tUTzwLXXG36sI28YDX1snfOYciMkpUUcVMqRREayxfdGtL3N8jvto45UwyQ6fqlXQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cgx5xdQe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.35.192.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796150257;
+	b=yYJdcSHirBhJVE7+/nzFH3B923quon/PIpdhXC3b0CjNHeD74kiJ1HlKDTxEziY7En3u
+	 W1bBCR46x9t/Cm8uQGKku6Ldg81QQ17Iapb5rslD9QUvda4mXCdtoqI4sD0b0VO4JxKDW
+	 Nyt19SOwnHHTDjM5cVJkZRfJ8cwwWCfJp46Dxuz8gW9NmBDJrTwp++DNdkViuJKS/nD92
+	 Z2n/OgmX8/l1c/L51oRg9iGvplWw2tLRaCmStaj2gz3EMIDdXKiHqNtvnb0mR40mYoqIJ
+	 DF0lj8IBxNgPL7qXTdcu0xO0po7EuhpNIxmhfUV83DdGyhlIkVJwlqbrSEl0c58e8jA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796150257;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Subject:Thread-Topic:Received:Received:
+	 X-Farcaster-Flow-ID:Received:Received:Received:Received:From:To:CC:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=Jaa5ZfUEBqzw+hHdFFPs+IrlVuz8Q6U1rpnYs/ZIgtQ=;
+	b=n8OYzN5fOaWX3uB7fcfhB95y00/5jNZdVkR0mpnfxoJG9M5fZ/FwL399xIrhWQnWC3QH
+	 1IJAYxJU9y6Ac6kqR8RZL1UHWdSXVkLILVc7DvFFe+yYH6ZzhdtbFaNChGVKU7+hcfFGJ
+	 ZgFUTmdzwZEgIIwtkmRnJN9v25d+wAyBNGQr1EmNZxcVdFT4Fn3/8uM7cXedGG3HegibK
+	 KBWIZReuAd74aYbWYs73LoPVdpAZvO6p8QXwheT001QZWxblimb+fNiy91f1I6IJghePR
+	 d1IFqFdgSpeb4moMAghxFpMBy4MGvCP/UncDJJIjw+X+SKBUD/IoaJ/FbiBVkeVDsdg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=M5tGa1Fr;
+	arc=fail smtp.remote-ip=52.35.192.45
+Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06760606A320;
-	Tue,  1 Dec 2026 18:25:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39841606A31A;
+	Tue,  1 Dec 2026 18:37:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39841606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cgx5xdQe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F182F1F000C1;
-	Tue,  1 Dec 2026 18:25:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796149550;
-	bh=HK4Gzst5vjWdqciHcXGHAyIIAmfdmSVxCLX7BATSAa4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cgx5xdQeX+uJNnVyGe5FcfBiPwiJ9CjH0JHsrq1+WAOR0NDmu7AjqTpK9pPVINQ5t
-	 7jik7NXu/eE9hSfq69otXn88Gyi7wJ9lWKg6iKvgUOW2iG1RDFFR/biVDLqfAZfj2O
-	 kiQ0Q7kb62hlIMWthXP8A5asKZf5m7rOv7c+PmrBCmZeYgaTIJ0Ci5inn2h1X/YfkJ
-	 1dlzdeTNxvBERlTKRihXdD2PHwxQdnGvCc7x4yceSUqfFNlTBg5YnpyUL5vz6dBMdI
-	 yuwnfwL6UplchLtMwcml2qJNujKtHZL1a93F8wp9FSfdXjarxJhoZ7Q/ArFzcNs4ty
-	 VJp2AV/uD6rlg==
-Date: Tue, 1 Dec 2026 18:25:40 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Andrii Nakryiko <andrii@kernel.org>, Nicolas Pitre <nico@fluxnic.net>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Jan Kara <jack@suse.cz>, Stephen Smalley <stephen.smalley.work@gmail.com>, 
-	Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, linux-mm@kvack.org, 
-	selinux@vger.kernel.org
-Subject: Re: [PATCH 2/2] mm/memory: store the PFN of CoW PFNMAP mappings in
- the anon page offset
-Message-ID: <aw77YIEHrFcxsS7Z@gremlin>
-References: <20261128-cow_pfnmap_pgoff-v1-0-ad3733299f24@kernel.org>
- <20261128-cow_pfnmap_pgoff-v1-2-ad3733299f24@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=M5tGa1Fr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1796150257; x=1827686257;
+  h=from:to:cc:date:message-id:references:in-reply-to:
+   content-transfer-encoding:mime-version:subject;
+  bh=Jaa5ZfUEBqzw+hHdFFPs+IrlVuz8Q6U1rpnYs/ZIgtQ=;
+  b=M5tGa1FrVtLZ5Rhgx2qqqI4ubeRXLKobXmo5xoXJjwOqvfRV4mLzq+Du
+   mt7W5qfXIRDu/UdGG/kRuR/HQE/f+wvEofc2HitFI+m8Eokr4aRuGRB7s
+   a/jUO98C4oEcLyhZg2sgLxoJH8LbHGSCa/CI1lAaCbFZ1DBPPdz7PzQH7
+   2oSpU+xmiIV6im0jv/GZqGXRav2LQ45V4pSQ1NNmzSR/U5ki349qJPAZU
+   x555yThHg4DQ2JIsmzVemMuK+ofO58JHVlMj4rZJ04k2JfbArqwoBiwTq
+   IbbJNrx/5cZ4jlV4DUWu4u2M5QUZprmy79p7+DIqzpxwiY87nUMVtc6SB
+   A==;
+X-CSE-ConnectionGUID: 1qBbRFSNSvWeK5ShNmdneg==
+X-CSE-MsgGUID: qtGftgwbT7qZTKK7GCMsHQ==
+X-IronPort-AV: E=Sophos;i="6.27,245,1787011200"; 
+   d="scan'208";a="35354068"
+Subject: Re: [PATCH v2 0/2] perf/arm-cmn: Allow userspace to select the PMU's CPU
+Thread-Topic: [PATCH v2 0/2] perf/arm-cmn: Allow userspace to select the PMU's CPU
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 18:37:36 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:12099]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.11.100:2525] with esmtp (Farcaster)
+ id 29905a34-e0f0-436c-bd46-5e849944c9fc; Tue, 1 Dec 2026 18:37:36 +0000 (UTC)
+X-Farcaster-Flow-ID: 29905a34-e0f0-436c-bd46-5e849944c9fc
+Received: from EX19EXOUWC002.ant.amazon.com (10.250.64.172) by
+ EX19MTAUWA001.ant.amazon.com (10.250.64.218) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 1 Dec 2026 18:37:36 +0000
+Received: from CO1PR08CU001.outbound.protection.outlook.com (10.250.64.238) by
+ EX19EXOUWC002.ant.amazon.com (10.250.64.172) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57
+ via Frontend Transport; Tue, 1 Dec 2026 18:37:36 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=s0fhDwesF8DxmiS+lB4YSCPtvJxtJ879d/IDrWPUC/MO0EkgkYghQmfKmuYW6BWLRnFZHGZ2pMtbKhqLY0E7pFHbxQiibM6mNrthNv8yOCqpanvMbeuWMc0xVHIe4EpjEPSHoCF6ncSzzEaRJMZVCRM+kkOL5b90SOcsW8r/d83Uudw6FeY4I+uMTorJg+LXmFHfKglVxm17e2qiFFCOsHBR99Jtf12o6NQxBH29OItxm36WjDvWKD3yGyLrmpLRwrfVMFTTZc510hwnOS3oRVV0Ztrdq2dELM/cE1r6pdZoVQT8ZmTkEMZTMflJEyqLfS+MRWo7KecLuGp69xwFsg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Jaa5ZfUEBqzw+hHdFFPs+IrlVuz8Q6U1rpnYs/ZIgtQ=;
+ b=DpJ90WNjZRgO3UTgx7GMUu8KAgu+fuSF3To5lITyrDeo4EO/zSf+UVo0+agz6iV1kl8a4Oe4N+77NM4fnHJDevODVQLMqESFtpc1Ai357nldnNQPqRXqxo//f/GNh79IfNPByS/74FIFQtyYUkFkbzVTO94lizezkRQ+rRsO/2ERxTHSmvrBwM2UMqpcSahTn+VOWkgi1CWg4QPrMb0CfmrJLWKH6wxw6m6tLe3THGd2VKUQ2xUtN/zzww28uJKNcXLUFyvOkOnQjwvbVvGRWnUqigRdVWSPTw5eANgJwF7OdaMGjA/lNwYwcDEYQOghejdskIHReaDuu9caT2oo8A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amazon.com; dmarc=pass action=none header.from=amazon.com;
+ dkim=pass header.d=amazon.com; arc=none
+Received: from MN7PR18MB660231.namprd18.prod.outlook.com
+ (2603:10b6:208:5f3::23) by SA1PR18MB4789.namprd18.prod.outlook.com
+ (2603:10b6:806:1dc::7) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 18:37:32 +0000
+Received: from MN7PR18MB660231.namprd18.prod.outlook.com
+ ([fe80::97fe:4c12:b98c:3b70]) by MN7PR18MB660231.namprd18.prod.outlook.com
+ ([fe80::97fe:4c12:b98c:3b70%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 18:37:32 +0000
+From: "Okanovic, Haris" <harisokn@amazon.com>
+To: Will Deacon <will@kernel.org>
+CC: "robin.murphy@arm.com" <robin.murphy@arm.com>, "mark.rutland@arm.com"
+	<mark.rutland@arm.com>, "linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-perf-users@vger.kernel.org"
+	<linux-perf-users@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "peterz@infradead.org" <peterz@infradead.org>
+Thread-Index: AQHdUTEVgsqzrOXga0msh6rai21BfLdCm7MAgAZH2S4=
+Date: Tue, 1 Dec 2026 18:37:32 +0000
+Message-ID: <MN7PR18MB66023112FD6652D29B9C53E90FA84D2@MN7PR18MB660231.namprd18.prod.outlook.com>
+References: <20260930231127.3094040-1-harisokn@amazon.com>
+ <awnPEAxJyvdRmBFA@willie-the-truck>
+In-Reply-To: <awnPEAxJyvdRmBFA@willie-the-truck>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amazon.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: MN7PR18MB660231:EE_|SA1PR18MB4789:EE_
+x-ms-office365-filtering-correlation-id: aa0eefe6-cb61-446a-0aeb-08df4fda2940
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|11063799006|4143699003|18002099003|22082099003|56012099006|10067099003|261026121527099003|38070700021;
+x-microsoft-antispam-message-info: xRDVHApX7KJsNvh709G9Zd+QTCGRO4k4Desz6l3oqyGdwy6jNT1Y9c6BxJ0k3rqTA6aK30/EPxyp9vivVPsbt2gilzKKiT0es9iX+giCWTZHVL86S31OjfzXiWWZNENfU0mtEmRPRMQ9AOSEBWI4GcMhPDuYwxkKv7rykozCRlBLiyk2U8uYhNl3nAYgaA5npDlUYenSWtpy5MVg3zgBtuAm9Ft0oxZfzOJw3VTwY0NoppKnA0UQ7wZN53w5Nn0r8ecym47w0vEsfTuEJbcIPshaydXYzJofP0i5X6+8YjcnR44HHCK8jfoEuKrQPg4riuwhpt8L91expvDRruvFnXJcIS7VVXNX/UG4ZkJLlqnivDA1RYmp3hNxjsISffQhO7Z1HT7m4mqSciFdkSWOjk3Y1/hDbcGFnQM7mxo/yxzyh3yC0U33xm9yo7SgK+UNN53wqt6H/jtG/wfOWJxISNnX7zFocEEfkoi2qJbtRjdiqaRNycR2rXrUNxwB/QCyQj5KH22A7Bn0ToUAM4F1mAG5ETtim6Iyivf/x4hhKi39AoeszQXesh3VVWwISHHoxw/0YMZIuS4LgICVUeTpl7VrLA6ydZ9DdSR/y2nN8Wf6smdy9f7AwtI+6r0Zm01jmN+9MyKTasW2M07x5zPUBwd9MBJEGAHrTQIldOPOrxc=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MN7PR18MB660231.namprd18.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(4143699003)(18002099003)(22082099003)(56012099006)(10067099003)(261026121527099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?vFg7eW2dBtha8LVfiNpeMWcZo1M0eal0OGfQ4tOfoUgO0HZ64/Rc/XAZMb?=
+ =?iso-8859-1?Q?RAfyPw8bHOy7SKmtjmXQyXPvVJn7IGgKyjIaL266vyTktw4tIV2P0tu5cL?=
+ =?iso-8859-1?Q?qbxlhvaZvAHs3trgE2AomS2AR8TYLuViJ/+64Wh4s/vDf98ChNQdPPfAhk?=
+ =?iso-8859-1?Q?9vrO+hF3NWAE134iUqNZKqhDLbVHCqY4g4d6SMdOl6AMfTEocAPCqudk2h?=
+ =?iso-8859-1?Q?vD0iZyGIQeOJHL1M4Tt/0tnoJDtcjs2o91Nh4p8+XHnnJJXOl6WBicsJZJ?=
+ =?iso-8859-1?Q?qlOFgzb+qrx3d4yAvj2K32dxKRLBQLxosjNn10YSx8Rw+/aDJNlGNfsZad?=
+ =?iso-8859-1?Q?UuOeWsLe5ve0Z+CZiZBjQ0gVq9bM53bl9ApWpQydPTnBnl0ylDDT2NqREy?=
+ =?iso-8859-1?Q?qnPesN9K0xE5sxe2jAliRCoEuGCQeI6EmYq1jAeYjio2yFLj7N/MszBXJ9?=
+ =?iso-8859-1?Q?aDgnT+F5YsSDruglUBz54Db1ThEWDoeYjKqaGFC35z53FaBSucaweFCB3I?=
+ =?iso-8859-1?Q?f+7xLVesYluum/8Iip07p6hZDyTRwl4HwDIUnPzWXjocGFnGf7rAkDQQA4?=
+ =?iso-8859-1?Q?lcSGMIb/5pBoe9EvD6AdX45o69vYucJOSFAzIhJ+vxXMn2bgFlziaqk3K2?=
+ =?iso-8859-1?Q?7CCKF4RQBF31KzgZMn0ndfun1k01P7sdFd3FrkIloN9gzOfaR7IAnWgOcv?=
+ =?iso-8859-1?Q?pP0EK0wwTo4py9OGnZkJpLy+iXlobU/JT+1LkeAGFnO3Imux3b/YtoOh5K?=
+ =?iso-8859-1?Q?nHD0POZ7Ct7QVXOmYKOLBrobsmwmak8BXVCGHk+DUJvEx7rk9LQMyPg136?=
+ =?iso-8859-1?Q?YpID2TaO9vOxJ4GRAbFaKOKcFdbz7zy2JnLWfk3bdELeqw2wYwmJ8iG/Fu?=
+ =?iso-8859-1?Q?fNIQ1fV6bjhxe8IS/mEFqw5Jt7oDnx7OHuzgDVBHpioMhOH6if5OtqgPm3?=
+ =?iso-8859-1?Q?VrKmh7yCQzATKJqsi/lbJLySNFTSN7L6AANjSuHG6uW7gpgH8e5pz3Wf5W?=
+ =?iso-8859-1?Q?yOj1L53O/kOwmmm8ycwepoAwvc8V6C8TJrQ0hcPnkyCN9gHV9jbte/Jra5?=
+ =?iso-8859-1?Q?zwpGrX5mcjU429HNyltbX8p4XBgFyxhZJlbKJqCMOqUD9ngzeZtP1RP2Ic?=
+ =?iso-8859-1?Q?Yic/YEc96Uh7KQQjIIsZc/hXvBLmLOmjd70lbzRxbpkA0Pa1AwnfIZIXXR?=
+ =?iso-8859-1?Q?YGQjFY299O+JmtKU0FnBP2rtonkbcwnIZu9wCs7N0YiwjppBrhGAr8Itw9?=
+ =?iso-8859-1?Q?7VTHXc92kpOQDzeqDWn6wXWgF+GWRPnp5izAuZlGI4DJ7DqxF2sTjgiy7C?=
+ =?iso-8859-1?Q?zxmnVlTSpg5Dlg0gjDyRfI7OhDbl/qn1DJFuGh0+Pk6g4ZUS5pyBtFEEJj?=
+ =?iso-8859-1?Q?F77u3ywiLYwWNjMLDZ+5zoNAXRqWaynUSz7v+WlaGlA/r8oRTcvm1UDfcI?=
+ =?iso-8859-1?Q?mH0pZZfKZoCvzutIlYQu4HUGwCuT8fYrXSERbN6g+rFhrgmcZ2AcTqFrLt?=
+ =?iso-8859-1?Q?GHEWU+k21IG0FxTFBtTkLTKI4A76xzQR1kZmLcqHZUjKcxgilJmuIw+RXA?=
+ =?iso-8859-1?Q?BGuwg7Cmi84XhtGOwUCrszBuYWyL8s2H2a8ZTk4KXfZGzcwMgGHfto7tV3?=
+ =?iso-8859-1?Q?hN7Q9HQJbSQpFNSCZ4fdNk8/6+MMbQXzGftKvR3FFBtPP0zvf59zz9l/PL?=
+ =?iso-8859-1?Q?eKUcGKyTiP94ufKErdl/DTJ1kMN6+HMYwiGxQ1JXNpEFh1OCQEI8b3+vi6?=
+ =?iso-8859-1?Q?GoVvKW+piHv7/O10jAJNPakvj4L6k2OcEwaHfEpwZ07/f6?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -71,322 +171,31 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128-cow_pfnmap_pgoff-v1-2-ad3733299f24@kernel.org>
+X-Exchange-RoutingPolicyChecked: kbN3xRgAAT+hrbaxKf279acDROhC4+p725/y6Caz/fcieKXYEFbYAIS3FRQVvNRCcsxed2NcPNN0sIzdkictgBNVKdiEKu3Z+K+/yKGyUTdJu1b3HqgNvSw84CSbiNglEUBOBoTbvEvSKGlLSaVO6y++QYElB4GXVsbasG+xmAzKoY7qPDwZfJ9b8TdO8eSJjNCXjhxt5Z9/DNwMQ3BJ4qZwJwTzMHCoVjExZJfNZqcMEXlLw/D2IUiSoj0FJ/AEDfzNkbgtmnx11HaA3twOEeKgmJIsBwSEVvxdXtAS6iZ82nizINcZiVr/1R8/5e+bMdxs+lbiTnKVkZwDTDrITQ==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: MN7PR18MB660231.namprd18.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: aa0eefe6-cb61-446a-0aeb-08df4fda2940
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 18:37:32.3280
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 5280104a-472d-4538-9ccf-1e1d0efe8b1b
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: DUElob0TVnMYF8x2VOzGDwMIKyUI3e+VY7XVe+F3w9yPHp2yFvCu4pNOppPbncgwyy9Gj12ZkPewISLjERgkEw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR18MB4789
+X-OriginatorOrg: amazon.com
 
-On Sat, Nov 28, 2026 at 11:15:11PM +0100, David Hildenbrand (Arm) wrote:
-> remap_pfn_range() and its mmap_prepare variant overwrite vm_pgoff with the
-> first PFN of the range in CoW mappings, such that __vm_normal_page() can
-> reliably identify CoW'ed anon folios without arch support for pte_special.
->
-> However, vm_pgoff is also exposed to user space as the file offset,
-> through /proc/pid/maps, /proc/pid/smaps, PROCMAP_QUERY, PERF_RECORD_MMAP
-> and the NT_FILE note of core dumps, whereas /proc/pid/pagemap only
-> reports PFNs to CAP_SYS_ADMIN.
->
-> Consequently, such mappings can leak physical addresses to user space. In
-> particular, since commit 8be71e1ba093 ("selinux: mark status and policy
-> inodes as immutable, drop status mmap write checks"), a MAP_PRIVATE
-> mapping of /sys/fs/selinux/status can leak PFNs that way.
->
-> We don't want to expose the PFNs of mapped pages to user space.
->
-> Now that we have the anon page offset per VMA, let's fix it by storing
-> the PFN in there instead. That value is never exported to user space.
->
-> We already handle the anon page offset properly during VMA splits etc.
-> Only copy_vma() must be taught to not reset it for unmergeable VMAs,
-> which includes any PFNMAP mappings.
-
-Hmm, I think unmergeable is not the right criteria here, and is in any case a
-really confusing predicate to use, this has nothing to do with VMA merging.
-
-vma_is_mm_managed() I think would be better to use? It means mixed maps won't
-get their anon offset updated but it's meaningless for those anyway.
-
->
-> This has medium urgency. Do not CC stable, as backports would be tricky
-> either way and not worth it.
->
-> Fixes: 8be71e1ba093 ("selinux: mark status and policy inodes as immutable, drop status mmap write checks")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-
-Oh David :)) what hast thou done to my baby?
-
-> ---
->  fs/cramfs/inode.c               |  7 +-----
->  include/linux/mm.h              | 10 +++++---
->  mm/memory.c                     | 55 ++++++++++++++++++++---------------------
->  mm/vma.c                        |  6 ++---
->  mm/vma.h                        |  3 +--
->  tools/testing/vma/include/dup.h |  3 ++-
->  6 files changed, 41 insertions(+), 43 deletions(-)
->
-> diff --git a/fs/cramfs/inode.c b/fs/cramfs/inode.c
-> index d4cd03f4f60d5..9b05250b2198c 100644
-> --- a/fs/cramfs/inode.c
-> +++ b/fs/cramfs/inode.c
-> @@ -402,12 +402,7 @@ static int cramfs_physmem_mmap(struct file *file, struct vm_area_struct *vma)
->  	}
->
->  	if (pages == vma_pages(vma)) {
-> -		/*
-> -		 * The entire vma is mappable. remap_pfn_range() will
-> -		 * make it distinguishable from a non-direct mapping
-> -		 * in /proc/<pid>/maps by substituting the file offset
-> -		 * with the actual physical address.
-> -		 */
-> +		/* The entire vma is mappable. */
->  		ret = remap_pfn_range(vma, vma->vm_start, address >> PAGE_SHIFT,
->  				      pages * PAGE_SIZE, vma->vm_page_prot);
->  	} else {
-> diff --git a/include/linux/mm.h b/include/linux/mm.h
-> index abd427c136409..00abd4d250a99 100644
-> --- a/include/linux/mm.h
-> +++ b/include/linux/mm.h
-> @@ -1766,7 +1766,8 @@ static inline bool vma_flags_can_merge(const vma_flags_t *flags)
->  	 * mapping not embodied in any attribute of the VMA.
->  	 *
->  	 * Additionally, private (CoW) PFN maps encode the source PFN of the
-> -	 * range in vma->vm_pgoff, which may otherwise cause spurious merges.
-> +	 * range in the anonymous page offset, which may otherwise cause
-> +	 * spurious merges.
->  	 */
->  	if (!vma_flags_is_mm_backed(flags))
->  		return false;
-> @@ -4625,8 +4626,7 @@ static inline unsigned long vma_pages(const struct vm_area_struct *vma)
->   * If @vma is a MAP_PRIVATE file-backed mapping, then this returns the
->   * page offset within the file.
->   *
-> - * Edge cases: nommu does not abide by these and CoW MAP_PRIVATE-pfnmap regions
-> - * have their page offset set to the first PFN in the range.
-> + * Edge cases: nommu does not abide by these.
->   *
->   * Returns: The page offset of the start of @vma.
->   */
-> @@ -4680,6 +4680,10 @@ static inline pgoff_t vma_last_pgoff(const struct vm_area_struct *vma)
->   * This value is used for tracking MAP_PRIVATE file-backed mappings by their
->   * anonymous page offset.
->   *
-> + * Edge cases: unmergeable VMAs keep their anonymous page offset when moved
-> + * while unfaulted, and CoW MAP_PRIVATE-pfnmap regions have it set to the
-> + * first PFN in the range.
-
-unmergeable -> non-mm-managed. But it feels like a bit overwrought to talk about
-it there.
-
-I mean faulted VMAs of other kinds do not change them and that's not listed as
-an 'edge case' really.
-
-So I'd prefer to just drop that bit.
-
-> + *
->   * Returns: The anonymous page offset of the start of @vma.
->   */
->  static inline pgoff_t vma_start_anon_pgoff(const struct vm_area_struct *vma)
-> diff --git a/mm/memory.c b/mm/memory.c
-> index 90fc7c3951247..82e1ec8e44e74 100644
-> --- a/mm/memory.c
-> +++ b/mm/memory.c
-> @@ -687,10 +687,11 @@ static void print_bad_pte(struct vm_area_struct *vma, unsigned long addr,
->   *
->   * The way we recognize COWed pages within VM_PFNMAP mappings is through the
->   * rules set up by "remap_pfn_range()": the vma will have the VM_PFNMAP bit
-> - * set, and the vm_pgoff will point to the first PFN mapped: thus every special
-> - * mapping will always honor the rule
-> + * set, and the anonymous page offset will point to the first PFN mapped: thus
-> + * every special mapping will always honor the rule
->   *
-> - *	pfn_of_page == vma->vm_pgoff + ((addr - vma->vm_start) >> PAGE_SHIFT)
-> + *	pfn_of_page == vma_start_anon_pgoff(vma) +
-> + *		       ((addr - vma->vm_start) >> PAGE_SHIFT)
->   *
->   * And for normal mappings this is false.
->   *
-> @@ -745,13 +746,11 @@ static inline struct page *__vm_normal_page(struct vm_area_struct *vma,
->  				if (!pfn_valid(pfn))
->  					return NULL;
->  			} else {
-> -				const pgoff_t index = linear_page_index(vma, addr);
-> -
->  				/* Only CoW'ed anon folios are "normal". */
-> -				if (pfn == index)
-> -					return NULL;
->  				if (!vma_is_cow_mapping(vma))
->  					return NULL;
-> +				if (pfn == linear_anon_page_index(vma, addr))
-> +					return NULL;
-
-My word :))
-
-Not sure if it'd be better as a helper at this point actually? Like:
-
-static bool vma_is_cowed_pfnmap(const struct vm_area_struct *vma,
-		unsigned long pfn, unsigned long addr)
-{
-	VM_WARN_ON_ONCE(!vma_test(vma, VMA_PFNMAP_BIT));
-
-	if (!vma_is_cow_mapping(vma))
-		return false;
-	/* See vma_set_cowed_pfnmap(). */
-	return pfn == linear_anon_page_index(vma, addr);
-}
-
->  			}
->  		}
->
-> @@ -3217,22 +3216,17 @@ static inline int remap_p4d_range(struct mm_struct *mm, pgd_t *pgd,
->  	return 0;
->  }
->
-> -static int get_remap_pgoff(bool is_cow, unsigned long addr,
-> -		unsigned long end, unsigned long vm_start, unsigned long vm_end,
-> -		unsigned long pfn, pgoff_t *vm_pgoff_p)
-> +static int check_cow_pfnmap_range(unsigned long addr, unsigned long end,
-> +		unsigned long vm_start, unsigned long vm_end)
->  {
->  	/*
->  	 * There's a horrible special case to handle copy-on-write
->  	 * behaviour that some programs depend on. We mark the "original"
-> -	 * un-COW'ed pages by matching them up with "vma->vm_pgoff".
-> -	 * See vm_normal_page() for details.
-> +	 * un-COW'ed pages by matching them up with the anonymous page
-> +	 * offset. See vm_normal_page() for details.
->  	 */
-> -	if (is_cow) {
-> -		if (addr != vm_start || end != vm_end)
-> -			return -EINVAL;
-> -		*vm_pgoff_p = pfn;
-> -	}
-> -
-> +	if (addr != vm_start || end != vm_end)
-> +		return -EINVAL;
->  	return 0;
->  }
->
-> @@ -3370,17 +3364,18 @@ int remap_pfn_range_prepare(struct vm_area_desc *desc)
->  	const struct mmap_action *action = &desc->action;
->  	const unsigned long start = action->remap.start;
->  	const unsigned long end = start + action->remap.size;
-> -	const unsigned long pfn = action->remap.start_pfn;
->  	const bool is_cow = vma_desc_is_cow_mapping(desc);
->  	int err;
->
->  	if (!range_in_vma_desc(desc, start, end))
->  		return -EFAULT;
->
-> -	err = get_remap_pgoff(is_cow, start, end, desc->start, desc->end, pfn,
-> -			      &desc->pgoff);
-> -	if (err)
-> -		return err;
-> +	if (is_cow) {
-> +		err = check_cow_pfnmap_range(start, end, desc->start,
-> +					     desc->end);
-> +		if (err)
-> +			return err;
-> +	}
->
->  	vma_desc_set_flags_mask(desc, VMA_REMAP_FLAGS);
->  	return 0;
-> @@ -3394,11 +3389,13 @@ static int remap_pfn_range_prepare_vma(struct vm_area_struct *vma,
->  	const bool is_cow = vma_is_cow_mapping(vma);
->  	int err;
->
-> -	err = get_remap_pgoff(is_cow, addr, end, vma->vm_start, vma->vm_end,
-> -			      pfn, &vma->vm_pgoff);
-> -	if (err)
-> -		return err;
-> -
-> +	if (is_cow) {
-> +		err = check_cow_pfnmap_range(addr, end, vma->vm_start,
-> +					     vma->vm_end);
-> +		if (err)
-> +			return err;
-> +		vma_set_anon_pgoff(vma, pfn);
-
-I think it would be nice to abstract this rather than to open-code the
-implementation like:
-
-static void vma_set_cowed_pfnmap(struct vm_area_struct *vma, unsigned long pfn)
-{
-	VM_WARN_ON_ONCE(!vma_test(vma, VMA_PFNMAP_BIT));
-	VM_WARN_ON_ONCE(!vma_is_cow_mapping(vma));
-
-	/* we stuff this in the anon pgoff which a PFN map doesn't use. */
-	vma_set_anon_pgoff(vma, pfn);
-}
-
-> +	}
->  	vma_set_flags_mask(vma, VMA_REMAP_FLAGS);
->  	return 0;
->  }
-> @@ -3436,6 +3433,8 @@ int remap_pfn_range_complete(struct vm_area_struct *vma,
->  	const unsigned long size = action->remap.size;
->  	const pgprot_t prot = action->remap.pgprot;
->
-> +	if (vma_is_cow_mapping(vma))
-> +		vma_set_anon_pgoff(vma, pfn);
-
-Obviously similar abstraction comment to above.
-
->  	return do_remap_pfn_range(vma, start, pfn, size, prot);
->  }
->
-> diff --git a/mm/vma.c b/mm/vma.c
-> index c82e9306b11ac..2536862ff093a 100644
-> --- a/mm/vma.c
-> +++ b/mm/vma.c
-> @@ -2006,10 +2006,10 @@ struct vm_area_struct *copy_vma(struct vm_area_struct **vmap,
->  	VMG_VMA_STATE(vmg, &vmi, NULL, vma, addr, addr + len);
->
->  	/*
-> -	 * If a vma has not yet been faulted, update its anonymous pgoff to
-> -	 * match the new location to increase its chance of merging.
-> +	 * If a vma has not yet been faulted and can merge, update its anonymous
-> +	 * pgoff to match the new location to increase its chance of merging.
->  	 */
-> -	if (!vma_has_anon_rmap(vma)) {
-> +	if (!vma_has_anon_rmap(vma) && vma_can_merge(vma)) {
-
-Again vma_is_mm_managed() please.
-
->  		anon_pgoff = addr >> PAGE_SHIFT;
->
->  		if (vma_is_anonymous(vma)) {
-> diff --git a/mm/vma.h b/mm/vma.h
-> index a74143bd22746..8e506f5d15a79 100644
-> --- a/mm/vma.h
-> +++ b/mm/vma.h
-> @@ -290,8 +290,7 @@ static inline void assert_sane_pgoff(struct vm_area_struct *vma, pgoff_t pgoff)
->  		return;
->  	/*
->  	 * File-backed VMAs have arbitrary page offset (either page offset into
-> -	 * file or for pfnmap the PFN of the start of the range or drivers may
-> -	 * set arbitrary page offset).
-> +	 * file or drivers may set arbitrary page offset).
->  	 */
->  	if (!vma_is_anonymous(vma))
->  		return;
-> diff --git a/tools/testing/vma/include/dup.h b/tools/testing/vma/include/dup.h
-> index f9bafe4e20158..9e72d5f06e10e 100644
-> --- a/tools/testing/vma/include/dup.h
-> +++ b/tools/testing/vma/include/dup.h
-> @@ -1741,7 +1741,8 @@ static inline bool vma_flags_can_merge(const vma_flags_t *flags)
->  	 * mapping not embodied in any attribute of the VMA.
->  	 *
->  	 * Additionally, private (CoW) PFN maps encode the source PFN of the
-> -	 * range in vma->vm_pgoff, which may otherwise cause spurious merges.
-> +	 * range in the anonymous page offset, which may otherwise cause
-> +	 * spurious merges.
->  	 */
->  	if (!vma_flags_is_mm_backed(flags))
->  		return false;
->
-> --
-> 2.56.1
->
-
---
-Cheers, Lorenzo
+On Fri, 2026-11-27 at 18:42 +0000, Will Deacon wrote:=0A=
+> Aha, you did that over at:=0A=
+>=0A=
+> https://lore.kernel.org/r/20261013185603.1347265-1-harisokn@amazon.com=0A=
+>=0A=
+> do you plan to respin that?=0A=
+=0A=
+Yes, I'll respin shortly. That series supersedes this one; it lifts the=0A=
+CPU selection into perf core. Please let me know if you have any concerns=
+=0A=
+in the meantime.=0A=
+=0A=
+-- =0A=
+Haris Okanovic=0A=
+AWS Graviton=0A=
