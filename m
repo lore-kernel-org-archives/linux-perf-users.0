@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796085968;
-	b=DzeBNlU0ZJAJw+UKVaOb7bdaqv3GYSo7ByksSVBVvYlR7eWx4dgJuFlebrS8XG3Caxri
-	 pi4aIegMtOrzgsEzg9lyCmHiPJJdY0HvwKnsI05E2jSU1GgVJ+Eui6Idbn0H28a41SK4f
-	 wITN1iQpkGPMhypv9DczJiBnGiCp39LVXRoyGKDNxIj8f1zGMdVxl2wUWXnt03VpfO3D7
-	 ALHf4OgWU+j77kv1wYD5NaQ1UbdGtwxgY8z8jU7tXhcC3lMinI/j7dtQ4UazSBvnO4xAM
-	 TsiHAX2zJFkaVqjnXRKYihb8s46deyyOyX30cEjwWc+v7mEBvN0cFmqVs/A6nIBPEZw==
+	t=1796085975;
+	b=nSTJzN2c7kPLTRb7hVM6T5NW7gLVIfVAj7mHLDmLePKKgTjde1zvowXXaH07/yg/GMaf
+	 4ODM6hmmdV93wnYzIncHoU+5ZyYSCL+HIsXbeb5Sp29vLdloS/5ZNaxZgrWo3isK3+dPF
+	 QWq/eR+ewYKO/RsKOFqqPDC0r9W6Ey6TrGRrpb7mujbiusFJFtoSPX7XUHZwP4mpMcIC6
+	 mt6ZDWpAhrHTKMQc7MqIlH9KuNfgvRStKFXpbNMyhti8F9xkjVTcuR23oWQ580IYayhCO
+	 igHdhy6n4mI5TF3DFwz5IGCFgGl5p1zR58G9mVfMVYHFK8/rVhfeh4ZDLx4mwh90UQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796085968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796085975;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=FKq9WEGnbpURaveAkyuFl3WexN+QrnkFzjz+UFcdgoA=;
-	b=358aHMUCJk5VtCvPqHBi/rboM1Z+3faW4Zbe5oId04RzZ1eDgfx1kk8DUiKQHiRIvIaC
-	 XCihjo922gZTYHKM2UxFGSbfGa5LdV3b6bN4jfSh8sm41uaLKNMhsrtYWQCDCe8gOcKjL
-	 /9/brD6HvCSf2dyAMVsONC9bl+/lDIHipcg66jcq/IWQOdHLhrSzaas6fL0/yl1oZQX4Z
-	 IVAoC5VRfzkhmjLAOvookQ+2gs27yV+W3tuIWVWEpm98NoqUXSEKkdrmInYAWKMF2S+DE
-	 JRdLG+7mhoV5/qj3aHhPBCE8nVEjVdok/FqRhkBN6Fzvj6Syek5eyZ8hxGgvRIwpXTw==
+	bh=nhmyTttMwH1VUhy3SefWUWymWzlKy7j4LYt2v6ViVCg=;
+	b=YOgZuJZKsTtAsfuu9wNStj6uy5C8EUoStAe3ejnD5dOO8dNBXXLsX5tgXDCuFZrq626X
+	 eyFbu403BEHRKQKe5dGbAU3dKnxu+ld4Y5g3UzMad/MT4imp+ZX2xKcwlGBZqh/MU+Jil
+	 9UxWWLka2wpV9XU3xGtYBBFWV/4Wohh5CabPqsuVmVObGi1tLnQvymXt95phz9OPKdIOQ
+	 qgXwgpDJf0LFuvqJpCdiQa/RtReW7xfU378HVM/m5ar7sIeHQ7tcPwN55PHe3kSS9MnAf
+	 gJo9O0pIjDJS/I3cqy0rZt0Ur8jvQgGPlf4HveemkYJEw9WNRtxjIzu5s3/zFUGq7sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DtjBAKIZ;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AY0dPIxU;
 	arc=none smtp.remote-ip=198.175.65.9
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D78C606A31A;
-	Tue,  1 Dec 2026 00:46:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D78C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93288606A320;
+	Tue,  1 Dec 2026 00:46:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93288606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DtjBAKIZ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AY0dPIxU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796085968; x=1827621968;
+  t=1796085975; x=1827621975;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=FKq9WEGnbpURaveAkyuFl3WexN+QrnkFzjz+UFcdgoA=;
-  b=DtjBAKIZEwyPF4UJePwvWFTTVH9nFnUwF6mlS2okfUhDUeHvLxZp2K2l
-   3qyOzv6pi4HYi3VRh5W12JXSAywW4WILnpmn8JYYjT1ZY3mCxKCGr089E
-   Hhg6gLpZLleFkaErGg3+JZb93UJ1JLUpfKsBs3MU2O1wZAtj5o0IRQ/cN
-   MwHL00zVFo5clQhNWLXKnERszSZlI+BBN0P3ZsGP3DjASwXWnrsF76e/Q
-   SbJtxJfmadWPEg1r/NHIVRt23QIxLdcvnWQ3+VyGnoWIqlAmEURwfbFse
-   gv9bZkeVyT7PTcHaNoLKaEy7or+VrBqlM4Atp46l2kD+vASooCfyfD9FC
-   g==;
-X-CSE-ConnectionGUID: eK60Scz8RciZqqSTBYq8/g==
-X-CSE-MsgGUID: j76AH4JyRzaxJVQEFV7fgg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4845984"
+  bh=nhmyTttMwH1VUhy3SefWUWymWzlKy7j4LYt2v6ViVCg=;
+  b=AY0dPIxUioTzelPXJXcwALoRVKpz5cziQi/C+wy9lNtUQupgK5qQoExY
+   l4xEYDI5pdyxu+uwTnewbY/+gHGml4HzgqsooWocYdmFiaIANIS6VpDdt
+   vyp2AqNKXn40vy9E8OHataGnBLtufxwbAX7CDmxtYaeIUBq1/R0wgiF2S
+   KN87meebE7Vy2TuS++Q1gPf8L7dLdkEJ5e5kvldcINOM5K/N0qNgn/ift
+   5IgYtjEfvXufrJuEsqU+Mz2rR0cebIJlJyHKt7aoJ0brFDdom1GgoLzXU
+   3CHgtklvr2lbLehXY6Jsb7DUwLmlc9ACDj5v/wjwgzdOWoh8WMorJQr66
+   w==;
+X-CSE-ConnectionGUID: N4ygENsDTbyrGAjviNXpxw==
+X-CSE-MsgGUID: rV7F+r4nRp2/K9/SqiGO1w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4845998"
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4845984"
+   d="scan'208";a="4845998"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 16:46:08 -0800
-X-CSE-ConnectionGUID: 3qwxLAUiRLC0szbgyos27A==
-X-CSE-MsgGUID: Ov7G/LZEQoax8paCrxmdkw==
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 16:46:15 -0800
+X-CSE-ConnectionGUID: 4ldOJicpQIez7SAs7wEn7A==
+X-CSE-MsgGUID: 9gpMFHQETyyF8pMtfXHqTw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13678665"
+   d="scan'208";a="13678694"
 Received: from spr.sh.intel.com ([10.112.229.196])
-  by fmviesa010.fm.intel.com with ESMTP; 30 Nov 2026 16:46:01 -0800
+  by fmviesa010.fm.intel.com with ESMTP; 30 Nov 2026 16:46:07 -0800
 From: Dapeng Mi <dapeng1.mi@linux.intel.com>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -77,10 +77,11 @@ Cc: linux-kernel@vger.kernel.org,
 	Zide Chen <zide.chen@intel.com>,
 	Falcon Thomas <thomas.falcon@intel.com>,
 	Xudong Hao <xudong.hao@intel.com>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>
-Subject: [Patch v2 08/16] perf/x86/intel: Limit PEBS counter iteration to valid array bounds
-Date: Tue,  1 Dec 2026 08:37:00 +0800
-Message-Id: <20261201003708.1806748-9-dapeng1.mi@linux.intel.com>
+	Dapeng Mi <dapeng1.mi@linux.intel.com>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [Patch v2 09/16] perf/x86/intel: Avoid calling perf_get_regs_user() for SIMD sampling
+Date: Tue,  1 Dec 2026 08:37:01 +0800
+Message-Id: <20261201003708.1806748-10-dapeng1.mi@linux.intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261201003708.1806748-1-dapeng1.mi@linux.intel.com>
 References: <20261201003708.1806748-1-dapeng1.mi@linux.intel.com>
@@ -95,46 +96,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__intel_pmu_handle_{,last_}pebs_record() iterate counter indexes up to
-X86_PMC_IDX_MAX (64), while counts[] and *last[] are sized only for
-INTEL_PMC_IDX_FIXED + MAX_FIXED_PEBS_EVENTS (48) entries.
+The perf_get_regs_user() function should never be invoked for events
+requiring SIMD register sampling. Doing so sets data->regs_user.regs to
+either nmi_user_regs or task_pt_regs(current). Neither structure is
+embedded within 'struct x86_perf_regs'. As a result, when container_of()
+is subsequently invoked in perf_reg_value() and perf_simd_reg_value(), it
+dereferences invalid register pointers, triggering out-of-bounds memory
+accesses.
 
-If pebs_status were ever to contain bits above the highest valid PEBS
-counter index, the loop could access those arrays out of bounds.
-Although that should not happen in practice, limit the iteration bound
-to INTEL_PMC_IDX_FIXED + MAX_FIXED_PEBS_EVENTS to match the array
-sizes and keep the code consistent.
+While most execution paths already call x86_pmu_update_perf_regs() to
+bypass perf_get_regs_user() for SIMD register sampling, a few locations
+in the PEBS error handling path fail to do so. Specifically, the
+corrupted record case in __intel_pmu_pebs_last_event(), and the early
+returns for a record without a basic group or with a zero size in the
+PEBS sample setup helpers, do not call it.
 
-Fixes: 722e42e45c2f ("perf/x86: Support counter mask")
+Additionally, inside a guest VM configured with Architectural PerfMon v1
+on an XSAVES-capable host, PERF_PMU_CAP_EXTENDED_REGS and
+PERF_PMU_CAP_SIMD_REGS can be set, but x86_pmu_handle_irq() fails to
+call x86_pmu_update_perf_regs().
+
+Fix this by adding x86_pmu_update_perf_regs() to these overlooked paths,
+preventing the risk of out-of-bounds memory accesses.
+
+Fixes: edd9aec51213 ("perf/x86: Enable XMM register sampling for REGS_USER case")
+Fixes: 68aca309e49c ("perf/x86/intel: Add sanity check for PEBS record/fragment size")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
 Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 ---
- arch/x86/events/intel/ds.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ arch/x86/events/core.c     |  2 ++
+ arch/x86/events/intel/ds.c | 20 ++++++++++++++------
+ 2 files changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/arch/x86/events/intel/ds.c b/arch/x86/events/intel/ds.c
-index bc9a4ad7ec80..aa799a022966 100644
---- a/arch/x86/events/intel/ds.c
-+++ b/arch/x86/events/intel/ds.c
-@@ -3239,7 +3239,8 @@ __intel_pmu_handle_pebs_record(struct pt_regs *iregs,
- 	struct perf_event *event;
- 	int bit;
- 
--	for_each_set_bit(bit, (unsigned long *)&pebs_status, X86_PMC_IDX_MAX) {
-+	for_each_set_bit(bit, (unsigned long *)&pebs_status,
-+			 INTEL_PMC_IDX_FIXED + MAX_FIXED_PEBS_EVENTS) {
- 		event = cpuc->events[bit];
- 
- 		if (WARN_ON_ONCE(!event) ||
-@@ -3268,7 +3269,8 @@ __intel_pmu_handle_last_pebs_record(struct pt_regs *iregs,
- 	bool handled = false;
- 	int bit;
- 
--	for_each_set_bit(bit, (unsigned long *)&mask, X86_PMC_IDX_MAX) {
-+	for_each_set_bit(bit, (unsigned long *)&mask,
-+			 INTEL_PMC_IDX_FIXED + MAX_FIXED_PEBS_EVENTS) {
- 		if (!counts[bit])
+diff --git a/arch/x86/events/core.c b/arch/x86/events/core.c
+index c3d6b1c60bb2..eb51d69396b0 100644
+--- a/arch/x86/events/core.c
++++ b/arch/x86/events/core.c
+@@ -2195,7 +2195,9 @@ int x86_pmu_handle_irq(struct pt_regs *regs)
+ 		if (!static_call(x86_pmu_set_period)(event))
  			continue;
  
++		x86_pmu_clear_perf_regs(regs);
+ 		perf_sample_data_init(&data, 0, last_period);
++		x86_pmu_update_perf_regs(event, &data, regs, false);
+ 
+ 		perf_sample_save_brstack(&data, event, &cpuc->lbr_stack, NULL);
+ 
+diff --git a/arch/x86/events/intel/ds.c b/arch/x86/events/intel/ds.c
+index aa799a022966..8e13a322a922 100644
+--- a/arch/x86/events/intel/ds.c
++++ b/arch/x86/events/intel/ds.c
+@@ -2534,18 +2534,21 @@ static void setup_pebs_adaptive_sample_data(struct perf_event *event,
+ 	u64 format_group;
+ 	u16 retire;
+ 
+-	if (basic == NULL)
+-		return;
+-
+ 	perf_regs = container_of(regs, struct x86_perf_regs, regs);
+ 	x86_pmu_clear_perf_regs(regs);
+ 
+-	format_group = basic->format_group;
+-
+ 	__setup_perf_sample_data(event, iregs, data);
+ 
+ 	*regs = *iregs;
+ 
++	if (basic == NULL) {
++		/* Bypass perf_get_regs_user(). */
++		x86_pmu_update_perf_regs(event, data, regs, true);
++		return;
++	}
++
++	format_group = basic->format_group;
++
+ 	/* basic group */
+ 	retire = x86_pmu.flags & PMU_FL_RETIRE_LATENCY ?
+ 			basic->retire_latency : 0;
+@@ -2665,8 +2668,11 @@ static void setup_arch_pebs_sample_data(struct perf_event *event,
+ 
+ again:
+ 	header = at;
+-	if (!header->size)
++	if (!header->size) {
++		/* Bypass perf_get_regs_user(). */
++		x86_pmu_update_perf_regs(event, data, regs, true);
+ 		return;
++	}
+ 
+ 	next_record = at + sizeof(struct arch_pebs_header);
+ 	if (header->basic) {
+@@ -2952,6 +2958,8 @@ __intel_pmu_pebs_last_event(struct perf_event *event,
+ 		memset(regs, 0, sizeof(*regs));
+ 		x86_pmu_clear_perf_regs(regs);
+ 		perf_sample_data_init(data, 0, event->hw.last_period);
++		/* Bypass perf_get_regs_user(). */
++		x86_pmu_update_perf_regs(event, data, regs, true);
+ 	} else {
+ 		setup_sample(event, iregs, at, data, regs);
+ 	}
 -- 
 2.34.1
 
