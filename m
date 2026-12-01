@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796085993;
-	b=N71Y02I0O7lgdeuXleo5w46DKm20MVzj47dU+g+FzQwkjhp2uoFiyZKkQluCnrouoojO
-	 u0rBShNPy7i7RucJgPV+QryP78Czw5T9kUtMNOIRdbOZUnER39TZjI8LuSL9wVLkG1siv
-	 DrgKUrOMFCrmxTBBKFSUz18xAgaeRyzSJ6tTpbs0rYTZJ2q1QNG/UKF3QZbWR6wg2K2mb
-	 W6PnuagSaO3MhX0v31YgcSXj7mUWiWs2bQ9AHLkBCqKXX0yb9HZBQSHihoI/hQzNSYIJ6
-	 XIK3AedTllArQldK+qkXqK9oh4FvOJcWgD3wShRoJXk1ERw2n5Z8lRet36STI1B1+fw==
+	t=1796085999;
+	b=g2+cw8Pc/vuL17RnMYtw0+JHBDcV/DqKPiuYsnoE0QU+e+LXRMN/rZlO1S5YBI/I8qPu
+	 H8lOWpmeVlXUMnVBL5xzTr+K6suK7uFgrimeLxbhIE5EIsyP73V0n1lynLhiItQWnX/O3
+	 sVPmKiGcbz0h8304HXdXI3ewLFQvNw3mxaXNocv+Y/OfCgIj+7EfQAFpq3UxG/Lid8V2s
+	 yYtjVVsIU8yUFTdoBdTAFtA0WdmKTDCZRbDYeoPCLJ0f19Vg0yVY9xdEH5lyYzoxsJyKq
+	 nQQk1ANkQUA7nghg3iDooKHZCfKzpX3FKS15/ly5mvwnR1EW/oVardY67mpgyX8LjDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796085993;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796085999;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=vv98VZ7W6+zAse3GY3P3hbVkaDUD4STg54v8dqPIcfQ=;
-	b=ag/MgPbag0wZFzhnGUNBnetLn+VU6PCmi3RPS3U62h/X5ZAgRgSN9JbssXsS0lQ3z3q2
-	 rg3R4CVS/2RokY7P8Vy0VRfcOHIAVLUGAoXRY1JagAgjtulpe6D5bbwuN3d2NXuj69BmT
-	 xwu4D6Q9z4ZL3X8/T+ei1c4L6quC4PJ40rTxPtheAZCXD7NNjYCTCtYiKlRQQsoL3o6BR
-	 qx6V9s5PYW+IM/t7o7oryRN+3OevxLw1CXpcU9IFgMftM1N0dTQF8XTDlk/Gla4QjLoNN
-	 4/gAeDokxhJsHO9gLY5X6xF2P9bz1SKZwuWUw2IYvUpOmADvVmKbg+8kPQ8zr8zkdHg==
+	bh=Z2QD0CZXhVdFpMKssiwIF7gZ4NMM/u/5aV7d6MkeHIE=;
+	b=xgFnr0lLDu97OIwDsKbPbs1Sj/IJnqHBtA0iVhkuybfxtwnWbXtRZuuIdOhTRgxbcGrT
+	 u7MP9xGnEoH9HK2L+FRn40nO/yaQdXDixqfHoOB6VfLuML5ArcsZ1BfQN2ftxygThrEEF
+	 aqDDHozL69fREoRFWFm9n3O/vFty7KE2TDtT8bv6/levbVyOtPSxj+ZEeKbthDTXJf6UF
+	 L4gofRf9jNjU/epWLJkFsqI/KMcGTF+oLcyCgda2UQ1Tspz5REGPJ4pX7XIF33AYrmsR4
+	 Ro50sE9zn6ety00d9PCH3CWdJEbmiy1o+chI0oCL39qfvMzuL30RV//VhZEU2vOBGEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lM1D5l7g;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ku4bZM1H;
 	arc=none smtp.remote-ip=198.175.65.9
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 609AC606A31A;
-	Tue,  1 Dec 2026 00:46:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 609AC606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73BCC606A32A;
+	Tue,  1 Dec 2026 00:46:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73BCC606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lM1D5l7g
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ku4bZM1H
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796085994; x=1827621994;
+  t=1796086000; x=1827622000;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=vv98VZ7W6+zAse3GY3P3hbVkaDUD4STg54v8dqPIcfQ=;
-  b=lM1D5l7gtqYP6K6q3B4MMMuVgblPk0bKhDeLvz385CByZU+whT2Ne6ch
-   LRc2YfILV6z8nDr/olbuoQ4p1rSfJDxw47AytuwtV51IKthhc9Thf1zrn
-   aAZ5MOURve0YAntcYNiLmywMBdEMatS+txmWomoySvrK4lzWRCGoLo2m2
-   CcA61L7vmOfvKYaw7++rSk6/LUCKyg2DNLblGXe2ZJUOLBiOAlgXUP7xV
-   AdITvWNomQl2Cz+f5H0A0lmId7rIbeEdR+JHtioOoi2SiLg7+beZOa2to
-   iwy9y/023QT+kn1hetFI7NXjXmi9Ey5JqJd2GcQBQUm+KIw/NmdVDBUAa
-   A==;
-X-CSE-ConnectionGUID: 3d2IDClgQmOPtFFhCJYKWA==
-X-CSE-MsgGUID: zTf1kbNlSMmAdv3avVwBaw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4846043"
+  bh=Z2QD0CZXhVdFpMKssiwIF7gZ4NMM/u/5aV7d6MkeHIE=;
+  b=Ku4bZM1HZA7bPs3EFogLtKYM0O2qIzsVNgMouxMFdRtbjtK/paVjBbgS
+   OjEjNJtnUZMzz2m4CRso+s7NXEON39EEFbU1sV9b6xXubKApMVZeKkyGM
+   BQ8cfuZYBmLjgHxTVyLSQDmGpHRAPzq0ai8Ta/Nx5g4pJJjabMq4G2rQ9
+   USONcn+OfBa9WRKud//uYTonqUctAaLRqI1paYCHa96twlwUNkUXVZVai
+   ekcHI2PWjcogWv6jHx7Bgyf+Y3fnTvUUL9hSgNB4Xx03s27zvqlqFvHwt
+   dkS4ZUbSXp129OMrtKDkW+4bUbaE6vj1epb74cds/a2ZXnCvBuBIE44OJ
+   g==;
+X-CSE-ConnectionGUID: kOMi7so8QVytcY3n+NVGZA==
+X-CSE-MsgGUID: MgUe0aYVTYCz0Rt73QVAWQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4846059"
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4846043"
+   d="scan'208";a="4846059"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 16:46:33 -0800
-X-CSE-ConnectionGUID: RdaiLM6nTLSurocLyFM1Rw==
-X-CSE-MsgGUID: Su/Hf9IqTYuP88YhgOpMmw==
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 16:46:39 -0800
+X-CSE-ConnectionGUID: 5HtuPYhIQW6OEny+IgZEkA==
+X-CSE-MsgGUID: Z4I/uHI+TrScDhwcxuoWlw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13678853"
+   d="scan'208";a="13678862"
 Received: from spr.sh.intel.com ([10.112.229.196])
-  by fmviesa010.fm.intel.com with ESMTP; 30 Nov 2026 16:46:27 -0800
+  by fmviesa010.fm.intel.com with ESMTP; 30 Nov 2026 16:46:33 -0800
 From: Dapeng Mi <dapeng1.mi@linux.intel.com>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -77,11 +77,10 @@ Cc: linux-kernel@vger.kernel.org,
 	Zide Chen <zide.chen@intel.com>,
 	Falcon Thomas <thomas.falcon@intel.com>,
 	Xudong Hao <xudong.hao@intel.com>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [Patch v2 12/16] perf/x86/intel: Check period setting return value for PEBS events
-Date: Tue,  1 Dec 2026 08:37:04 +0800
-Message-Id: <20261201003708.1806748-13-dapeng1.mi@linux.intel.com>
+	Dapeng Mi <dapeng1.mi@linux.intel.com>
+Subject: [Patch v2 13/16] perf/x86/intel: Initialize arch_pebs_index to 0 before writing MSR
+Date: Tue,  1 Dec 2026 08:37:05 +0800
+Message-Id: <20261201003708.1806748-14-dapeng1.mi@linux.intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261201003708.1806748-1-dapeng1.mi@linux.intel.com>
 References: <20261201003708.1806748-1-dapeng1.mi@linux.intel.com>
@@ -96,68 +95,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For a non-auto-reload PEBS event (typically used in sample frequency
-mode), perf/core may calculate a target sample period that is much larger
-than the maximum sample period supported by the PEBS counter.
-Consequently, a PEBS counter overflow does not necessarily mean that the
-overall sample period calculated by perf/core has fully elapsed.
+Only the individual fields of the local arch_pebs_index 'new' are set
+before it is written to the IA32_PEBS_INDEX MSR, so its reserved bits
+are left uninitialized. Writing non-zero reserved bits to the MSR
+triggers a #GP.
 
-Fix this by checking the return value of x86_perf_event_set_period() (or
-intel_pmu_save_and_restart()). Only invoke perf_event_output() or
-perf_event_overflow() when the returned value is 1, which indicates that
-the full sample period has indeed elapsed, matching the logic already
-used in handle_pmi_common().
+Initialize 'new' to 0 before filling in its fields.
 
-Fixes: 3c00ed344cef ("perf/x86/intel/ds: Factor out functions for PEBS records processing")
-Fixes: 7da9960b59fb ("perf/x86/intel/ds: Fix counter backwards of non-precise events counters-snapshotting")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
+Fixes: 52448a0a7390 ("perf/x86/intel: Setup PEBS data configuration and enable legacy groups")
 Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 ---
- arch/x86/events/intel/ds.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ arch/x86/events/intel/core.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/x86/events/intel/ds.c b/arch/x86/events/intel/ds.c
-index 98825d333ccb..bc44f507f872 100644
---- a/arch/x86/events/intel/ds.c
-+++ b/arch/x86/events/intel/ds.c
-@@ -2951,6 +2951,7 @@ __intel_pmu_pebs_last_event(struct perf_event *event,
- 			    setup_fn setup_sample)
- {
- 	struct hw_perf_event *hwc = &event->hw;
-+	int ret = 0;
- 
- 	/* Skip parsing corrupted PEBS record. */
- 	if (corrupted) {
-@@ -2984,6 +2985,7 @@ __intel_pmu_pebs_last_event(struct perf_event *event,
- 			 */
- 			intel_pmu_save_and_restart_reload(event, count);
+diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
+index 3762f4a7ca2f..6d1038186197 100644
+--- a/arch/x86/events/intel/core.c
++++ b/arch/x86/events/intel/core.c
+@@ -3528,6 +3528,7 @@ static void intel_pmu_enable_event_ext(struct perf_event *event)
+ 				ext |= ARCH_PEBS_CNTR_METRICS & cap.caps;
  		}
-+		ret = 1;
- 	} else {
- 		/*
- 		 * For a non-precise event, it's possible the
-@@ -2997,13 +2999,19 @@ __intel_pmu_pebs_last_event(struct perf_event *event,
- 		 * Since the event value has been updated when processing the
- 		 * counters-snapshotting record, only needs to set the new
- 		 * period for the counter.
-+		 *
-+		 * A return value of 1 indicates the full sample period has
-+		 * indeed elapsed and the overflow handler should be invoked.
- 		 */
- 		if (is_pebs_counter_event_group(event) && !corrupted)
--			static_call(x86_pmu_set_period)(event);
-+			ret = static_call(x86_pmu_set_period)(event);
- 		else
--			intel_pmu_save_and_restart(event);
-+			ret = intel_pmu_save_and_restart(event);
- 	}
  
-+	if (!ret)
-+		return;
-+
- 	if (iregs == &dummy_iregs) {
- 		/*
- 		 * The PEBS records may be drained in the non-overflow context,
++		new.whole = 0;
+ 		if (cpuc->n_pebs == cpuc->n_large_pebs)
+ 			new.thresh = ARCH_PEBS_THRESH_MULTI;
+ 		else
 -- 
 2.34.1
 
