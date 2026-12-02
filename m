@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199767;
-	b=KE0rOdYwBjmxaQkPx3y/6TVg/4oUhMAO1JRaYFrHNZ6tFJUCY+UPhMt8+DdHMsfZmoNn
-	 3lVW6dgKT3j91RO77wYHg3kOo555ItDv2f5F3FQ0jy1WVLnN6f7aaW735JpXm1vWebSsr
-	 10G5R7QSpwDs++rt8bJOANKYgZdlmDtUOwTfTFWdC0cEfkLhrxImRMHvTZfbWMI0bM3ZH
-	 +gA6+JC2P2F+j3ge1pADgQt3gN3gtQw05lsTojfDXAx9kaadriyo6YhF1o+86k5Z2QHdd
-	 OKv+m+godXN6t1QUclaCmEr3brgtXT2u8FRDC/vH0mtRv3ALDoQIxdEr8pkipjskgbQ==
+	t=1796199769;
+	b=y7gNfPQZigRB5WCvT4Db6NMrLQQWbYPdri3m1wpciKxNLVPIe4q85yPHZPaCzdzhiXn+
+	 2m46dmoDgqFxvLi9Kiwnb2Xfo1jApudh5eLdpHwoLOwhXwZPFKVz3D0eyVhW/VfzjySQM
+	 CqjtEuq+X1xapuzamYMpFjbagBnJHWNnZPG9n+8axSnIxVYQ8TJ3DX0+Pwd1lhFJOQR7w
+	 uIICo7uPJv3+gvTRlmVFYi1UcHa33XH+enk63gwYA7izTU/KZ+XPNhnTylooVMp1z/GGF
+	 PWOCQWaWKhUY0LJ1kkntbcYrvOC49FDDusfKhvoyyNnoNpOdnidX0LrpB5lm15u+9Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199767;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796199769;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=RtbTyJwOiC2ICMmnlRHptQD1VO34AmqIsMvVQH0ERV4=;
-	b=QPB7OYQ9KBgzM6BcsOoDvj4ONs+L7v4EuzxiuxHLEAvH0Ig2Y22TJF/ZMbREig/h3ln9
-	 dzWtT8qldhvl7Og4vbjn3pYzABgie6v6Z9ESrBLIm2oJgNKm6nKRXxZCsvAmLt0nv/wny
-	 wzZ/u6SLmbCpJKwCv91Fxjmlu1CXajX+T6TFj9mhMuOdmEPK+NWJ6S2HyxxAcsuHEUbD7
-	 ridQta69smbFykim2BwNns7l9NB9h1kuuXATjT84U3/6DGUvZJdqwgeqdaop4D4MxHRfz
-	 ard3WBvgVVl7d69tFAFfTUgRtoVxnIGcXoJP6S+OW7Rl/scfsIuKM82hlfyZRh4SWSA==
+	bh=8eKZ+U3PmSSR4KYOlyYJJWm0OqeV4K5ITXYx/WIcl20=;
+	b=AD5x1fhNJB05cEKIoES4cc/WMqAxKwJp4EseNlhCmMr49LwfM0Bh7Ciu2q1E6VftUEMv
+	 re0YOuxsIySKyFPICCSDtUtCWsKniilKvXRWskkP3ynBI6xmYHbZu2fitcu3M7EWNdM7u
+	 4+lkeVoYQ1eejDDMOslffRDorxWX08GA5Nujzt4LPUt6E4YYZX/+MJqUmv0eOLwMGkzWr
+	 DdW2cC/9jewgCRplq1MXN5Wqk8lsJ+qtG9MACCz7XPI06VpHDq9X+DcXBPfbZquRU72k0
+	 XStC17SknW07KPgCzZeCCp2tTbF2QBXPJ+OZO+PLc41WXxGhWZlaF/WgmQUamiSnhSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mBCn+xTl;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z+MDosLb;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E453606A69D
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 08:22:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E453606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EDB160A261F
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 08:22:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EDB160A261F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mBCn+xTl
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-383ec96a7deso15200618eec.1
-        for <linux-perf-users@vger.kernel.org>; Wed, 02 Dec 2026 00:22:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z+MDosLb
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-341eff9e381so18882528eec.1
+        for <linux-perf-users@vger.kernel.org>; Wed, 02 Dec 2026 00:22:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796199765; x=1796804565; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796199767; x=1796804567; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=RtbTyJwOiC2ICMmnlRHptQD1VO34AmqIsMvVQH0ERV4=;
-        b=mBCn+xTl3OnMyQze0ddkL+E2ounZAj+kqQAXXjdR86P208H+h/wBXT8h71avNus0K8
-         jdtYKL4teeP5GHScCj8k1ohyJI0Qfpjc5rUr00XQF7iZH6ZMtETtIyJZIRAQv1N/YCyH
-         4dXb6mAjeDicFGy1AGVCnLjfb7QIz/YQQwEvMIFAhpMar/QFDQLgZMjrAl5Uiqkcd8+I
-         0ZbzltZVbEiYv4DDT75yWsY3D7bj7AbVWZTmqnzlLKZT+haU87qQDHnEiwOdApHE2GZg
-         T8KJbWCbZMQ4W05GIX5E3k2wZnqYeNk2tQ5Fk4Z1ZLn83ffI59ElWA2ahUJNHZyMRy9H
-         L/gw==
+        bh=8eKZ+U3PmSSR4KYOlyYJJWm0OqeV4K5ITXYx/WIcl20=;
+        b=Z+MDosLbZUn23/ycdtdgt9BvIN3OhLn5K5a5enay2DFEWVx/McxWWB+ZCmfQMnfFJm
+         xXxmLKJ/gIkqQezHUEb6d4D2PYDdzGNnR5vLDQabgwYKkpstkY2C8R0PMXzDU0Q2pGM2
+         pPfTyYUy/XpEya79lXGLGY7IUFxYsBEsUjnWrXNYOEafzkzvnXfLeWeJrfBDA2Z+A6TR
+         LRe1gn5o9WiDAP3GVkXwztWS3vbTqYQZBvYZ1j57y0iq7IEzR0b8/Bd3Oif5RcAqIWRy
+         JV88cS/oHA77PhnrVqbA0/luZOjpsDIS2Q0AP6EGUR6nutx2lOmV/VGU0op5HeYYnmyk
+         gN2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796199765; x=1796804565;
+        d=1e100.net; s=20260707; t=1796199767; x=1796804567;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RtbTyJwOiC2ICMmnlRHptQD1VO34AmqIsMvVQH0ERV4=;
-        b=T7lAFIJQBrteCOnIWHmyxaJqjSVXEKN02UGwSXfNuqdHFeNtdrSTgXv/IZ2rS0ajwx
-         G6Jp/kGYBzu8cwX0UzRxfSED8zOOn2v686yYMzkiBd9DzRJ/uWpfHXj7yShJgcof6fPz
-         GuZ/U28wP6CJjMdUppb+/RhSD1ojPbz00QNhT77fs+hQ7Ur4cxnozAZGXcy6IwgAyuGE
-         TobVY+KDRutcKQaJU4aLFJ5R46/8YbGjHMJrSHYe+gM59Y6DNHS6vee2NJ0xGxoxkauW
-         ii2G8mpfzb4Gk7yFZaNIFULfjOrzxZRjp93YULz6Q+RSg+KfHUfF6jheMmG7Zde/bTmX
-         KOrg==
-X-Forwarded-Encrypted: i=1; AL+hErGG6vG21rF0qEhH3ibPkrnprJi46aWXMmHNbBd8GeucT7vyassXvGFiTWN72QmdDpe4zg2kfjBuX1lrhDr1a08K@vger.kernel.org
-X-Gm-Message-State: APuU4Z9gfF4bU8A+fJuBpZBTh0xCIXjk9PxheVPA3Ps53w74h8nnm8Pk
-	C8MXwevPSP0dGHmT0gEntfm0elS46DRNwAi88peD4e8mLF903mJZgjdL7GmhytgqlehMPbHPFdN
-	22sG7ZhwVwQ==
-X-Received: from dybme45.prod.google.com ([2002:a05:7301:18ad:b0:386:b4f1:dab3])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:5093:b0:36a:31b2:8643
- with SMTP id 5a478bee46e88-386992b3f3bmr35263804eec.38.1796199764954; Wed, 02
- Dec 2026 00:22:44 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:21:24 -0800
+        bh=8eKZ+U3PmSSR4KYOlyYJJWm0OqeV4K5ITXYx/WIcl20=;
+        b=NxXfsHxdiPlo/v9FHtxn0MldXC7NLkr204lM1OmWHSopGASHH1u4ic2W215BoNgqYE
+         +Aso42+ei8ErTlYkU8U1Y5Ka7ct3wr4KB5fbsM6tQ0k8/k39pMfaZMKO1lWEFQDRJ694
+         wjsSnlG3rH5NwHWLjLMJXJECxOjQFa3awH0jFtCkqPclHo7uaBfTJrNiaA9NckvyLTS7
+         MFm9mrZfC/LE1okxr4Z8VYWQetseEH2lGHxKJsEDMu2q/JUvzHUsi0W9B/8HmidVL7aH
+         LKX32jw6E//fbvsjr7vB99lfEuvQoBRPrEYfNmmAhnduGgu7CK7+SsMBlml1i3qBQQsk
+         NCjw==
+X-Forwarded-Encrypted: i=1; AL+hErHEzH/Tv46RunJ+LP5YSyfqow92zEDlhNr26X8IDWS5CRFJLszvq/oVm7LMRFQ6WRlhYGahgJX/0JMV0kmjeKUt@vger.kernel.org
+X-Gm-Message-State: APuU4Z8SaGrIVy85p2+4Pjpq8xBlGAdznbpNRavumWYALhTyL/OtLhjw
+	mb+MHavqyG0tPonWN5yExAJlqlw3KOxRVxe5Uemw5FPRMx23pJHaK7iNAQvcIpGL0DBy4p9f3rF
+	rrS/EelNuuw==
+X-Received: from dyee6.prod.google.com ([2002:a05:693c:6286:b0:36a:209:2e4])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:87d5:20b0:36d:9900:bb92
+ with SMTP id 5a478bee46e88-386a0ab6830mr31546365eec.10.1796199766668; Wed, 02
+ Dec 2026 00:22:46 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:21:25 -0800
 In-Reply-To: <cover.1796199085.git.irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -82,9 +82,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <cover.1796199085.git.irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <ae911c19d0d153d88ce130df42e1e874ee91d0f7.1796199085.git.irogers@google.com>
-Subject: [PATCH 33/36] perf vendor events intel: Update skylake events and TMA
- metrics to 5.32
+Message-ID: <361c3a284dace885f80d12d57650377ee330b80d.1796199085.git.irogers@google.com>
+Subject: [PATCH 34/36] perf vendor events intel: Update skylakex events and
+ TMA metrics to 5.32
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -107,48 +107,35 @@ fb5375f
   https://github.com/intel/perfmon/commit/e4e1b41d06c3bf197bd8e60484b43e02f=
 bc20b67
 
-Re-generate skylake events and metrics with create_perf_json.py:
+Re-generate skylakex events and metrics with create_perf_json.py:
 
-- Fix counter count initialization in counter.json.
+- Recover mixed-case UPI_DATA_BANDWIDTH uncore events from CSV mapping.
+- Drop zero-valued PortMask/FCMask fields from uncore events.
 - Filter TMA Related metrics and Sample-with references to available
   events/metrics.
 - Prune unused metric groups from metricgroups.json.
+- Refresh uncore CHA descriptions from CSV mapping.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- .../pmu-events/arch/x86/skylake/counter.json  |  2 +-
- .../arch/x86/skylake/metricgroups.json        |  7 ---
- .../arch/x86/skylake/skl-metrics.json         | 54 +++++++++----------
- 3 files changed, 27 insertions(+), 36 deletions(-)
+ .../arch/x86/skylakex/metricgroups.json       |  4 --
+ .../arch/x86/skylakex/skx-metrics.json        | 58 ++++++++++---------
+ .../arch/x86/skylakex/uncore-cache.json       | 24 ++++----
+ .../x86/skylakex/uncore-interconnect.json     | 11 ++++
+ .../arch/x86/skylakex/uncore-io.json          |  2 -
+ 5 files changed, 54 insertions(+), 45 deletions(-)
 
-diff --git a/tools/perf/pmu-events/arch/x86/skylake/counter.json b/tools/pe=
-rf/pmu-events/arch/x86/skylake/counter.json
-index 1be6522e2bbc..84c6046266a6 100644
---- a/tools/perf/pmu-events/arch/x86/skylake/counter.json
-+++ b/tools/perf/pmu-events/arch/x86/skylake/counter.json
-@@ -16,7 +16,7 @@
-     },
-     {
-         "Unit": "cbox_0",
--        "CountersNumFixed": 1,
-+        "CountersNumFixed": "1",
-         "CountersNumGeneric": "0"
-     }
- ]
-\ No newline at end of file
-diff --git a/tools/perf/pmu-events/arch/x86/skylake/metricgroups.json b/too=
-ls/perf/pmu-events/arch/x86/skylake/metricgroups.json
-index 8f829fa7f854..09e67764c793 100644
---- a/tools/perf/pmu-events/arch/x86/skylake/metricgroups.json
-+++ b/tools/perf/pmu-events/arch/x86/skylake/metricgroups.json
-@@ -35,8 +35,6 @@
-     "HPC": "Grouping from Top-down Microarchitecture Analysis Metrics spre=
-adsheet",
-     "IcMiss": "Grouping from Top-down Microarchitecture Analysis Metrics s=
-preadsheet",
+diff --git a/tools/perf/pmu-events/arch/x86/skylakex/metricgroups.json b/to=
+ols/perf/pmu-events/arch/x86/skylakex/metricgroups.json
+index 63323add9db4..4da49bb6c3da 100644
+--- a/tools/perf/pmu-events/arch/x86/skylakex/metricgroups.json
++++ b/tools/perf/pmu-events/arch/x86/skylakex/metricgroups.json
+@@ -37,7 +37,6 @@
      "InsType": "Grouping from Top-down Microarchitecture Analysis Metrics =
 spreadsheet",
--    "L2Evicts": "Grouping from Top-down Microarchitecture Analysis Metrics=
+     "IoBW": "Grouping from Top-down Microarchitecture Analysis Metrics spr=
+eadsheet",
+     "L2Evicts": "Grouping from Top-down Microarchitecture Analysis Metrics=
  spreadsheet",
 -    "LSD": "Grouping from Top-down Microarchitecture Analysis Metrics spre=
 adsheet",
@@ -158,22 +145,7 @@ adsheet",
 trics spreadsheet",
      "Machine_Clears": "Grouping from Top-down Microarchitecture Analysis M=
 etrics spreadsheet",
-@@ -59,7 +57,6 @@
-     "Ret": "Grouping from Top-down Microarchitecture Analysis Metrics spre=
-adsheet",
-     "Retire": "Grouping from Top-down Microarchitecture Analysis Metrics s=
-preadsheet",
-     "SMT": "Grouping from Top-down Microarchitecture Analysis Metrics spre=
-adsheet",
--    "Server": "Grouping from Top-down Microarchitecture Analysis Metrics s=
-preadsheet",
-     "Snoop": "Grouping from Top-down Microarchitecture Analysis Metrics sp=
-readsheet",
-     "SoC": "Grouping from Top-down Microarchitecture Analysis Metrics spre=
-adsheet",
-     "Summary": "Grouping from Top-down Microarchitecture Analysis Metrics =
-spreadsheet",
-@@ -86,7 +83,6 @@
+@@ -87,7 +86,6 @@
      "tma_branch_resteers_group": "Metrics contributing to tma_branch_reste=
 ers category",
      "tma_code_stlb_miss_group": "Metrics contributing to tma_code_stlb_mis=
@@ -187,7 +159,7 @@ ry",
 ry",
      "tma_fetch_bandwidth_group": "Metrics contributing to tma_fetch_bandwi=
 dth category",
-@@ -95,7 +91,6 @@
+@@ -96,7 +94,6 @@
      "tma_fp_vector_group": "Metrics contributing to tma_fp_vector category=
 ",
      "tma_frontend_bound_group": "Metrics contributing to tma_frontend_boun=
@@ -199,21 +171,7 @@ category",
      "tma_issue2P": "Metrics related by the issue $issue2P",
      "tma_issueBM": "Metrics related by the issue $issueBM",
      "tma_issueBW": "Metrics related by the issue $issueBW",
-@@ -124,7 +119,6 @@
-     "tma_load_op_utilization_group": "Metrics contributing to tma_load_op_=
-utilization category",
-     "tma_load_stlb_miss_group": "Metrics contributing to tma_load_stlb_mis=
-s category",
-     "tma_machine_clears_group": "Metrics contributing to tma_machine_clear=
-s category",
--    "tma_mem_latency_group": "Metrics contributing to tma_mem_latency cate=
-gory",
-     "tma_memory_bound_group": "Metrics contributing to tma_memory_bound ca=
-tegory",
-     "tma_microcode_sequencer_group": "Metrics contributing to tma_microcod=
-e_sequencer category",
-     "tma_mite_group": "Metrics contributing to tma_mite category",
-@@ -133,7 +127,6 @@
+@@ -134,7 +131,6 @@
      "tma_ports_utilized_0_group": "Metrics contributing to tma_ports_utili=
 zed_0 category",
      "tma_ports_utilized_3m_group": "Metrics contributing to tma_ports_util=
@@ -227,12 +185,12 @@ gory",
 p_utilization category",
      "tma_store_stlb_miss_group": "Metrics contributing to tma_store_stlb_m=
 iss category"
-diff --git a/tools/perf/pmu-events/arch/x86/skylake/skl-metrics.json b/tool=
-s/perf/pmu-events/arch/x86/skylake/skl-metrics.json
-index 647a839ff20f..49e1794dd197 100644
---- a/tools/perf/pmu-events/arch/x86/skylake/skl-metrics.json
-+++ b/tools/perf/pmu-events/arch/x86/skylake/skl-metrics.json
-@@ -139,7 +139,7 @@
+diff --git a/tools/perf/pmu-events/arch/x86/skylakex/skx-metrics.json b/too=
+ls/perf/pmu-events/arch/x86/skylakex/skx-metrics.json
+index 1927752aa5df..7b1089bb1853 100644
+--- a/tools/perf/pmu-events/arch/x86/skylakex/skx-metrics.json
++++ b/tools/perf/pmu-events/arch/x86/skylakex/skx-metrics.json
+@@ -360,7 +360,7 @@
          "MetricGroup": "BvCB;Cor;tma_issueComp",
          "MetricName": "tma_bottleneck_compute_bound_est",
          "MetricThreshold": "tma_bottleneck_compute_bound_est > 20",
@@ -246,7 +204,7 @@ n long-latency execution units are busy."
      {
          "BriefDescription": "Total pipeline cost of external Memory- or Ca=
 che-Bandwidth related bottlenecks",
-@@ -148,7 +148,7 @@
+@@ -369,7 +369,7 @@
          "MetricGroup": "BvMB;Mem;MemoryBW;Offcore;tma_issueBW",
          "MetricName": "tma_bottleneck_data_cache_memory_bandwidth",
          "MetricThreshold": "tma_bottleneck_data_cache_memory_bandwidth > 2=
@@ -261,23 +219,7 @@ system_dram_bw_use, tma_mem_bandwidth, tma_sq_full"
      {
          "BriefDescription": "Total pipeline cost of external Memory- or Ca=
 che-Latency related bottlenecks",
-@@ -192,7 +192,7 @@
-         "MetricGroup": "BvMS;LockCont;Mem;Offcore;tma_issueSyncxn",
-         "MetricName": "tma_bottleneck_memory_synchronization",
-         "MetricThreshold": "tma_bottleneck_memory_synchronization > 10",
--        "PublicDescription": "Total pipeline cost of Memory Synchronizatio=
-n related bottlenecks (data transfers and coherency updates across processo=
-rs). Related metrics: tma_contested_accesses, tma_data_sharing, tma_false_s=
-haring, tma_machine_clears, tma_remote_cache"
-+        "PublicDescription": "Total pipeline cost of Memory Synchronizatio=
-n related bottlenecks (data transfers and coherency updates across processo=
-rs). Related metrics: tma_contested_accesses, tma_data_sharing, tma_false_s=
-haring, tma_machine_clears"
-     },
-     {
-         "BriefDescription": "Total pipeline cost of Branch Misprediction r=
-elated bottlenecks",
-@@ -228,7 +228,7 @@
+@@ -449,7 +449,7 @@
          "MetricName": "tma_branch_mispredicts",
          "MetricThreshold": "tma_branch_mispredicts > 0.1 & tma_bad_specula=
 tion > 0.15",
@@ -299,7 +241,7 @@ ost, tma_mispredicts_resteers",
          "ScaleUnit": "100%"
      },
      {
-@@ -298,7 +298,7 @@
+@@ -519,7 +519,7 @@
          "MetricGroup": "BvMS;DataSharing;LockCont;Offcore;Snoop;TopdownL4;=
 tma_L4_group;tma_issueSyncxn;tma_l3_bound_group",
          "MetricName": "tma_contested_accesses",
@@ -322,11 +264,11 @@ re read by another Logical Processor on a different Physical Core. Examples=
 aring such as modified locked variables; and false sharing. Sample with: ME=
 M_LOAD_L3_HIT_RETIRED.XSNP_HITM_PS;MEM_LOAD_L3_HIT_RETIRED.XSNP_MISS_PS. Re=
 lated metrics: tma_bottleneck_memory_synchronization, tma_data_sharing, tma=
-_false_sharing, tma_machine_clears",
+_false_sharing, tma_machine_clears, tma_remote_cache",
          "ScaleUnit": "100%"
      },
      {
-@@ -319,7 +319,7 @@
+@@ -540,7 +540,7 @@
          "MetricGroup": "BvMS;Offcore;Snoop;TopdownL4;tma_L4_group;tma_issu=
 eSyncxn;tma_l3_bound_group",
          "MetricName": "tma_data_sharing",
@@ -347,11 +289,11 @@ ed) may cause increased access latency due to cache coherency. Excessive da=
 ta sharing can drastically harm multithreaded performance. Sample with: MEM=
 _LOAD_L3_HIT_RETIRED.XSNP_HIT_PS. Related metrics: tma_bottleneck_memory_sy=
 nchronization, tma_contested_accesses, tma_false_sharing, tma_machine_clear=
-s",
+s, tma_remote_cache",
          "ScaleUnit": "100%"
      },
      {
-@@ -384,7 +384,7 @@
+@@ -605,7 +605,7 @@
          "MetricGroup": "BvMS;DataSharing;LockCont;Offcore;Snoop;TopdownL4;=
 tma_L4_group;tma_issueSyncxn;tma_store_bound_group",
          "MetricName": "tma_false_sharing",
@@ -368,13 +310,13 @@ he",
 was handling synchronizations due to False Sharing. False Sharing is a mult=
 ithreading hiccup; where multiple Logical Processors contend on different d=
 ata-elements mapped into the same cache line. Sample with: MEM_LOAD_L3_HIT_=
-RETIRED.XSNP_HITM_PS;OFFCORE_RESPONSE.DEMAND_RFO.L3_HIT.SNOOP_HITM. Related=
- metrics: tma_bottleneck_memory_synchronization, tma_contested_accesses, tm=
-a_data_sharing, tma_machine_clears",
+RETIRED.XSNP_HITM_PS;OFFCORE_RESPONSE.DEMAND_RFO.L3_HIT.HITM_OTHER_CORE. Re=
+lated metrics: tma_bottleneck_memory_synchronization, tma_contested_accesse=
+s, tma_data_sharing, tma_machine_clears, tma_remote_cache",
          "ScaleUnit": "100%"
      },
      {
-@@ -394,7 +394,7 @@
+@@ -615,7 +615,7 @@
          "MetricGroup": "BvMB;MemoryBW;TopdownL4;tma_L4_group;tma_issueBW;t=
 ma_issueSL;tma_issueSmSt;tma_l1_bound_group",
          "MetricName": "tma_fb_full",
@@ -398,7 +340,7 @@ _latency",
          "ScaleUnit": "100%"
      },
      {
-@@ -434,7 +434,7 @@
+@@ -655,7 +655,7 @@
          "MetricGroup": "HPC;TopdownL3;tma_L3_group;tma_light_operations_gr=
 oup",
          "MetricName": "tma_fp_arith",
@@ -415,7 +357,7 @@ n and FMA double-counting prior to NVL.",
          "ScaleUnit": "100%"
      },
      {
-@@ -452,7 +452,7 @@
+@@ -673,7 +673,7 @@
          "MetricGroup": "Compute;Flops;TopdownL4;tma_L4_group;tma_fp_arith_=
 group;tma_issue2P",
          "MetricName": "tma_fp_scalar",
@@ -429,12 +371,12 @@ ma_port_6, tma_ports_utilized_2",
 +        "PublicDescription": "This metric approximates arithmetic floating=
 -point (FP) scalar uops fraction the CPU has retired. May overcount due to =
 FMA double counting prior to NVL. Related metrics: tma_fp_vector, tma_fp_ve=
-ctor_128b, tma_fp_vector_256b, tma_port_0, tma_port_1, tma_port_5, tma_port=
-_6, tma_ports_utilized_2",
+ctor_128b, tma_fp_vector_256b, tma_fp_vector_512b, tma_port_0, tma_port_1, =
+tma_port_5, tma_port_6, tma_ports_utilized_2",
          "ScaleUnit": "100%"
      },
      {
-@@ -461,7 +461,7 @@
+@@ -682,7 +682,7 @@
          "MetricGroup": "Compute;Flops;TopdownL4;tma_L4_group;tma_fp_arith_=
 group;tma_issue2P",
          "MetricName": "tma_fp_vector",
@@ -448,12 +390,13 @@ ma_port_0, tma_port_1, tma_port_5, tma_port_6, tma_ports_utilized_2",
 +        "PublicDescription": "This metric approximates arithmetic floating=
 -point (FP) vector uops fraction the CPU has retired aggregated across all =
 vector widths. May overcount due to FMA double counting prior to NVL. Relat=
-ed metrics: tma_fp_scalar, tma_fp_vector_128b, tma_fp_vector_256b, tma_port=
-_0, tma_port_1, tma_port_5, tma_port_6, tma_ports_utilized_2",
+ed metrics: tma_fp_scalar, tma_fp_vector_128b, tma_fp_vector_256b, tma_fp_v=
+ector_512b, tma_port_0, tma_port_1, tma_port_5, tma_port_6, tma_ports_utili=
+zed_2",
          "ScaleUnit": "100%"
      },
      {
-@@ -470,7 +470,7 @@
+@@ -691,7 +691,7 @@
          "MetricGroup": "Compute;Flops;TopdownL5;tma_L5_group;tma_fp_vector=
 _group;tma_issue2P",
          "MetricName": "tma_fp_vector_128b",
@@ -467,12 +410,12 @@ ma_fp_vector, tma_fp_vector_256b, tma_fp_vector_512b, tma_port_0, tma_port_=
 +        "PublicDescription": "This metric approximates arithmetic FP vecto=
 r uops fraction the CPU has retired for 128-bit wide vectors. May overcount=
  due to FMA double counting prior to NVL. Related metrics: tma_fp_scalar, t=
-ma_fp_vector, tma_fp_vector_256b, tma_port_0, tma_port_1, tma_port_5, tma_p=
-ort_6, tma_ports_utilized_2",
+ma_fp_vector, tma_fp_vector_256b, tma_fp_vector_512b, tma_port_0, tma_port_=
+1, tma_port_5, tma_port_6, tma_ports_utilized_2",
          "ScaleUnit": "100%"
      },
      {
-@@ -479,7 +479,7 @@
+@@ -700,7 +700,7 @@
          "MetricGroup": "Compute;Flops;TopdownL5;tma_L5_group;tma_fp_vector=
 _group;tma_issue2P",
          "MetricName": "tma_fp_vector_256b",
@@ -486,12 +429,31 @@ ma_fp_vector, tma_fp_vector_128b, tma_fp_vector_512b, tma_port_0, tma_port_=
 +        "PublicDescription": "This metric approximates arithmetic FP vecto=
 r uops fraction the CPU has retired for 256-bit wide vectors. May overcount=
  due to FMA double counting prior to NVL. Related metrics: tma_fp_scalar, t=
-ma_fp_vector, tma_fp_vector_128b, tma_port_0, tma_port_1, tma_port_5, tma_p=
-ort_6, tma_ports_utilized_2",
+ma_fp_vector, tma_fp_vector_128b, tma_fp_vector_512b, tma_port_0, tma_port_=
+1, tma_port_5, tma_port_6, tma_ports_utilized_2",
          "ScaleUnit": "100%"
      },
      {
-@@ -575,13 +575,12 @@
+@@ -709,7 +709,7 @@
+         "MetricGroup": "Compute;Flops;TopdownL5;tma_L5_group;tma_fp_vector=
+_group;tma_issue2P",
+         "MetricName": "tma_fp_vector_512b",
+         "MetricThreshold": "tma_fp_vector_512b > 0.1 & (tma_fp_vector > 0.=
+1 & (tma_fp_arith > 0.2 & tma_light_operations > 0.6))",
+-        "PublicDescription": "This metric approximates arithmetic FP vecto=
+r uops fraction the CPU has retired for 512-bit wide vectors. May overcount=
+ due to FMA double counting. Related metrics: tma_fp_scalar, tma_fp_vector,=
+ tma_fp_vector_128b, tma_fp_vector_256b, tma_port_0, tma_port_1, tma_port_5=
+, tma_port_6, tma_ports_utilized_2",
++        "PublicDescription": "This metric approximates arithmetic FP vecto=
+r uops fraction the CPU has retired for 512-bit wide vectors. May overcount=
+ due to FMA double counting prior to NVL. Related metrics: tma_fp_scalar, t=
+ma_fp_vector, tma_fp_vector_128b, tma_fp_vector_256b, tma_port_0, tma_port_=
+1, tma_port_5, tma_port_6, tma_ports_utilized_2",
+         "ScaleUnit": "100%"
+     },
+     {
+@@ -805,13 +805,12 @@
          "PublicDescription": "Total pipeline cost of DSB (uop cache) misse=
 s - subset of the Instruction_Fetch_BW Bottleneck. Related metrics: tma_dsb=
 _switches, tma_fetch_bandwidth, tma_info_botlnk_l2_dsb_bandwidth, tma_info_=
@@ -515,9 +477,9 @@ ses - subset of the Big_Code Bottleneck. Related metrics: "
      },
      {
          "BriefDescription": "Fraction of branches that are CALL or RET",
-@@ -1039,7 +1038,7 @@
-         "MetricExpr": "64 * (UNC_ARB_TRK_REQUESTS.ALL + UNC_ARB_COH_TRK_RE=
-QUESTS.ALL) / 1e6 / tma_info_system_time / 1e3",
+@@ -1289,7 +1288,7 @@
+         "MetricExpr": "64 * (UNC_M_CAS_COUNT.RD + UNC_M_CAS_COUNT.WR) / 1e=
+9 / tma_info_system_time",
          "MetricGroup": "HPC;MemOffcore;MemoryBW;SoC;tma_issueBW",
          "MetricName": "tma_info_system_dram_bw_use",
 -        "PublicDescription": "Average external Memory Bandwidth Use for re=
@@ -529,7 +491,23 @@ y_bandwidth, tma_fb_full, tma_mem_bandwidth, tma_sq_full"
      },
      {
          "BriefDescription": "Giga Floating Point Operations Per Second",
-@@ -1266,7 +1265,6 @@
+@@ -1392,6 +1391,12 @@
+         "MetricGroup": "Power",
+         "MetricName": "tma_info_system_turbo_utilization"
+     },
++    {
++        "BriefDescription": "Measured Average Uncore Frequency for the SoC=
+ [GHz] - CBB frequency",
++        "MetricExpr": "tma_info_system_socket_clks / 1e9 / tma_info_system=
+_time",
++        "MetricGroup": "SoC",
++        "MetricName": "tma_info_system_uncore_frequency"
++    },
+     {
+         "BriefDescription": "Per-Logical Processor actual clocks when the =
+Logical Processor is active.",
+         "MetricExpr": "CPU_CLK_UNHALTED.THREAD",
+@@ -1537,7 +1542,6 @@
          "MetricGroup": "TopdownL5;tma_L5_group;tma_ports_utilized_3m_group=
 ",
          "MetricName": "tma_load_op_utilization",
@@ -540,33 +518,25 @@ UOPS_DISPATCHED.PORT_2_3",
          "ScaleUnit": "100%"
      },
      {
-@@ -1331,7 +1329,7 @@
-         "MetricName": "tma_machine_clears",
-         "MetricThreshold": "tma_machine_clears > 0.1 & tma_bad_speculation=
- > 0.15",
-         "MetricgroupNoGroup": "TopdownL2",
--        "PublicDescription": "This metric represents fraction of slots the=
- CPU has wasted due to Machine Clears.  These slots are either wasted by uo=
-ps fetched prior to the clear; or stalls the out-of-order portion of the ma=
-chine needs to recover its state after the clear. For example; this can hap=
-pen due to memory ordering Nukes (e.g. Memory Disambiguation) or Self-Modif=
-ying-Code (SMC) nukes. Sample with: MACHINE_CLEARS.COUNT. Related metrics: =
-tma_bottleneck_memory_synchronization, tma_clears_resteers, tma_contested_a=
-ccesses, tma_data_sharing, tma_false_sharing, tma_l1_bound, tma_microcode_s=
-equencer, tma_ms_switches, tma_remote_cache",
-+        "PublicDescription": "This metric represents fraction of slots the=
- CPU has wasted due to Machine Clears.  These slots are either wasted by uo=
-ps fetched prior to the clear; or stalls the out-of-order portion of the ma=
-chine needs to recover its state after the clear. For example; this can hap=
-pen due to memory ordering Nukes (e.g. Memory Disambiguation) or Self-Modif=
-ying-Code (SMC) nukes. Sample with: MACHINE_CLEARS.COUNT. Related metrics: =
-tma_bottleneck_memory_synchronization, tma_clears_resteers, tma_contested_a=
-ccesses, tma_data_sharing, tma_false_sharing, tma_l1_bound, tma_microcode_s=
-equencer, tma_ms_switches",
-         "ScaleUnit": "100%"
-     },
+@@ -1587,7 +1591,7 @@
      {
-@@ -1340,7 +1338,7 @@
+         "BriefDescription": "This metric estimates fraction of cycles whil=
+e the memory subsystem was handling loads from local memory",
+         "MetricExpr": "59.5 * tma_info_system_core_frequency * MEM_LOAD_L3=
+_MISS_RETIRED.LOCAL_DRAM * (1 + MEM_LOAD_RETIRED.FB_HIT / MEM_LOAD_RETIRED.=
+L1_MISS / 2) / tma_info_thread_clks",
+-        "MetricGroup": "Server;TopdownL5;tma_L5_group;tma_mem_latency_grou=
+p",
++        "MetricGroup": "TopdownL5;tma_L5_group;tma_mem_latency_group",
+         "MetricName": "tma_local_mem",
+         "MetricThreshold": "tma_local_mem > 0.1 & (tma_mem_latency > 0.1 &=
+ (tma_l3_miss_bound > 0.1 & (tma_memory_bound > 0.2 & tma_backend_bound > 0=
+.2)))",
+         "PublicDescription": "This metric estimates fraction of cycles whi=
+le the memory subsystem was handling loads from local memory. Caching will =
+improve the latency and increase performance. Sample with: MEM_LOAD_L3_MISS=
+_RETIRED.LOCAL_DRAM",
+@@ -1620,7 +1624,7 @@
          "MetricGroup": "BvMB;MemoryBW;Offcore;TopdownL4;tma_L4_group;tma_i=
 ssueBW;tma_l3_miss_bound_group",
          "MetricName": "tma_mem_bandwidth",
@@ -595,7 +565,7 @@ idth, tma_fb_full, tma_info_system_dram_bw_use, tma_sq_full",
          "ScaleUnit": "100%"
      },
      {
-@@ -1405,7 +1403,7 @@
+@@ -1685,7 +1689,7 @@
          "MetricGroup": "TopdownL5;tma_L5_group;tma_issueMV;tma_ports_utili=
 zed_0_group",
          "MetricName": "tma_mixing_vectors",
@@ -613,7 +583,7 @@ elated metrics: tma_ms_switches",
          "ScaleUnit": "100%"
      },
      {
-@@ -1414,7 +1412,7 @@
+@@ -1694,7 +1698,7 @@
          "MetricGroup": "FetchLat;MicroSeq;TopdownL3;tma_L3_group;tma_fetch=
 _latency_group;tma_issueMC;tma_issueMS;tma_issueMV;tma_issueSO",
          "MetricName": "tma_ms_switches",
@@ -647,7 +617,7 @@ s, tma_microcode_sequencer, tma_mixing_vectors, tma_serializing_operation",
          "ScaleUnit": "100%"
      },
      {
-@@ -1469,7 +1467,7 @@
+@@ -1749,7 +1753,7 @@
          "MetricGroup": "Compute;TopdownL6;tma_L6_group;tma_alu_op_utilizat=
 ion_group;tma_issue2P",
          "MetricName": "tma_port_0",
@@ -660,12 +630,12 @@ b, tma_port_1, tma_port_5, tma_port_6, tma_ports_utilized_2",
 +        "PublicDescription": "This metric represents Core fraction of cycl=
 es CPU dispatched uops on execution port 0 ([SNB+] ALU; [HSW+] ALU and 2nd =
 branch). Sample with: UOPS_DISPATCHED_PORT.PORT_0. Related metrics: tma_fp_=
-scalar, tma_fp_vector, tma_fp_vector_128b, tma_fp_vector_256b, tma_port_1, =
-tma_port_5, tma_port_6, tma_ports_utilized_2",
+scalar, tma_fp_vector, tma_fp_vector_128b, tma_fp_vector_256b, tma_fp_vecto=
+r_512b, tma_port_1, tma_port_5, tma_port_6, tma_ports_utilized_2",
          "ScaleUnit": "100%"
      },
      {
-@@ -1478,7 +1476,7 @@
+@@ -1758,7 +1762,7 @@
          "MetricGroup": "TopdownL6;tma_L6_group;tma_alu_op_utilization_grou=
 p;tma_issue2P",
          "MetricName": "tma_port_1",
@@ -678,12 +648,12 @@ t_6, tma_ports_utilized_2",
 +        "PublicDescription": "This metric represents Core fraction of cycl=
 es CPU dispatched uops on execution port 1 (ALU). Sample with: UOPS_DISPATC=
 HED_PORT.PORT_1. Related metrics: tma_fp_scalar, tma_fp_vector, tma_fp_vect=
-or_128b, tma_fp_vector_256b, tma_port_0, tma_port_5, tma_port_6, tma_ports_=
-utilized_2",
+or_128b, tma_fp_vector_256b, tma_fp_vector_512b, tma_port_0, tma_port_5, tm=
+a_port_6, tma_ports_utilized_2",
          "ScaleUnit": "100%"
      },
      {
-@@ -1514,7 +1512,7 @@
+@@ -1794,7 +1798,7 @@
          "MetricGroup": "TopdownL6;tma_L6_group;tma_alu_op_utilization_grou=
 p;tma_issue2P",
          "MetricName": "tma_port_5",
@@ -696,12 +666,12 @@ es CPU dispatched uops on execution port 5 ([SNB+] Branches and ALU; [HSW+]=
 +        "PublicDescription": "This metric represents Core fraction of cycl=
 es CPU dispatched uops on execution port 5 ([SNB+] Branches and ALU; [HSW+]=
  ALU). Sample with: UOPS_DISPATCHED_PORT.PORT_5. Related metrics: tma_fp_sc=
-alar, tma_fp_vector, tma_fp_vector_128b, tma_fp_vector_256b, tma_port_0, tm=
-a_port_1, tma_port_6, tma_ports_utilized_2",
+alar, tma_fp_vector, tma_fp_vector_128b, tma_fp_vector_256b, tma_fp_vector_=
+512b, tma_port_0, tma_port_1, tma_port_6, tma_ports_utilized_2",
          "ScaleUnit": "100%"
      },
      {
-@@ -1523,7 +1521,7 @@
+@@ -1803,7 +1807,7 @@
          "MetricGroup": "TopdownL6;tma_L6_group;tma_alu_op_utilization_grou=
 p;tma_issue2P",
          "MetricName": "tma_port_6",
@@ -714,36 +684,12 @@ e ALU). Sample with: UOPS_DISPATCHED.PORT_1. Related metrics: tma_fp_scalar=
 +        "PublicDescription": "This metric represents Core fraction of cycl=
 es CPU dispatched uops on execution port 6 ([HSW+] Primary Branch and simpl=
 e ALU). Sample with: UOPS_DISPATCHED_PORT.PORT_1. Related metrics: tma_fp_s=
-calar, tma_fp_vector, tma_fp_vector_128b, tma_fp_vector_256b, tma_port_0, t=
-ma_port_1, tma_port_5, tma_ports_utilized_2",
+calar, tma_fp_vector, tma_fp_vector_128b, tma_fp_vector_256b, tma_fp_vector=
+_512b, tma_port_0, tma_port_1, tma_port_5, tma_ports_utilized_2",
          "ScaleUnit": "100%"
      },
      {
-@@ -1569,7 +1567,7 @@
-         "MetricGroup": "PortsUtil;TopdownL4;tma_L4_group;tma_issue2P;tma_p=
-orts_utilization_group",
-         "MetricName": "tma_ports_utilized_2",
-         "MetricThreshold": "tma_ports_utilized_2 > 0.15 & (tma_ports_utili=
-zation > 0.15 & (tma_core_bound > 0.1 & tma_backend_bound > 0.2))",
--        "PublicDescription": "This metric represents fraction of cycles CP=
-U executed total of 2 uops per cycle on all execution ports (Logical Proces=
-sor cycles since ICL, Physical Core cycles otherwise).  Loop Vectorization =
--most compilers feature auto-Vectorization options today- reduces pressure =
-on the execution ports as multiple elements are calculated with same uop. R=
-elated metrics: tma_fp_scalar, tma_fp_vector, tma_fp_vector_128b, tma_fp_ve=
-ctor_256b, tma_fp_vector_512b, tma_port_0, tma_port_1, tma_port_5, tma_port=
-_6",
-+        "PublicDescription": "This metric represents fraction of cycles CP=
-U executed total of 2 uops per cycle on all execution ports (Logical Proces=
-sor cycles since ICL, Physical Core cycles otherwise).  Loop Vectorization =
--most compilers feature auto-Vectorization options today- reduces pressure =
-on the execution ports as multiple elements are calculated with same uop. R=
-elated metrics: tma_fp_scalar, tma_fp_vector, tma_fp_vector_128b, tma_fp_ve=
-ctor_256b, tma_port_0, tma_port_1, tma_port_5, tma_port_6",
-         "ScaleUnit": "100%"
-     },
-     {
-@@ -1624,7 +1622,7 @@
+@@ -1923,7 +1927,7 @@
          "MetricGroup": "BvMB;MemoryBW;Offcore;TopdownL4;tma_L4_group;tma_i=
 ssueBW;tma_l3_bound_group",
          "MetricName": "tma_sq_full",
@@ -762,6 +708,188 @@ tma_mem_bandwidth",
          "ScaleUnit": "100%"
      },
      {
+diff --git a/tools/perf/pmu-events/arch/x86/skylakex/uncore-cache.json b/to=
+ols/perf/pmu-events/arch/x86/skylakex/uncore-cache.json
+index da46a3aeb58c..9225eb5196ad 100644
+--- a/tools/perf/pmu-events/arch/x86/skylakex/uncore-cache.json
++++ b/tools/perf/pmu-events/arch/x86/skylakex/uncore-cache.json
+@@ -1746,7 +1746,7 @@
+         "Unit": "CHA"
+     },
+     {
+-        "BriefDescription": "Read requests",
++        "BriefDescription": "read requests from home agent",
+         "Counter": "0,1,2,3",
+         "EventCode": "0x50",
+         "EventName": "UNC_CHA_REQUESTS.READS",
+@@ -1756,7 +1756,7 @@
+         "Unit": "CHA"
+     },
+     {
+-        "BriefDescription": "Read requests from a unit on this socket",
++        "BriefDescription": "read requests from local home agent",
+         "Counter": "0,1,2,3",
+         "EventCode": "0x50",
+         "EventName": "UNC_CHA_REQUESTS.READS_LOCAL",
+@@ -1766,7 +1766,7 @@
+         "Unit": "CHA"
+     },
+     {
+-        "BriefDescription": "Read requests from a remote socket",
++        "BriefDescription": "read requests from remote home agent",
+         "Counter": "0,1,2,3",
+         "EventCode": "0x50",
+         "EventName": "UNC_CHA_REQUESTS.READS_REMOTE",
+@@ -1776,7 +1776,7 @@
+         "Unit": "CHA"
+     },
+     {
+-        "BriefDescription": "Write requests",
++        "BriefDescription": "write requests from home agent",
+         "Counter": "0,1,2,3",
+         "EventCode": "0x50",
+         "EventName": "UNC_CHA_REQUESTS.WRITES",
+@@ -1786,7 +1786,7 @@
+         "Unit": "CHA"
+     },
+     {
+-        "BriefDescription": "Write Requests from a unit on this socket",
++        "BriefDescription": "write requests from local home agent",
+         "Counter": "0,1,2,3",
+         "EventCode": "0x50",
+         "EventName": "UNC_CHA_REQUESTS.WRITES_LOCAL",
+@@ -1796,7 +1796,7 @@
+         "Unit": "CHA"
+     },
+     {
+-        "BriefDescription": "Read and Write Requests; Writes Remote",
++        "BriefDescription": "write requests from remote home agent",
+         "Counter": "0,1,2,3",
+         "EventCode": "0x50",
+         "EventName": "UNC_CHA_REQUESTS.WRITES_REMOTE",
+@@ -8873,7 +8873,7 @@
+         "Unit": "CHA"
+     },
+     {
+-        "BriefDescription": "read requests from home agent",
++        "BriefDescription": "This event is deprecated. Refer to new event =
+UNC_CHA_REQUESTS.READS",
+         "Counter": "0,1,2,3",
+         "Deprecated": "1",
+         "EventCode": "0x50",
+@@ -8883,7 +8883,7 @@
+         "Unit": "CHA"
+     },
+     {
+-        "BriefDescription": "read requests from local home agent",
++        "BriefDescription": "This event is deprecated. Refer to new event =
+UNC_CHA_REQUESTS.READS_LOCAL",
+         "Counter": "0,1,2,3",
+         "Deprecated": "1",
+         "EventCode": "0x50",
+@@ -8893,7 +8893,7 @@
+         "Unit": "CHA"
+     },
+     {
+-        "BriefDescription": "read requests from remote home agent",
++        "BriefDescription": "This event is deprecated. Refer to new event =
+UNC_CHA_REQUESTS.READS_REMOTE",
+         "Counter": "0,1,2,3",
+         "Deprecated": "1",
+         "EventCode": "0x50",
+@@ -8904,7 +8904,7 @@
+         "Unit": "CHA"
+     },
+     {
+-        "BriefDescription": "write requests from home agent",
++        "BriefDescription": "This event is deprecated. Refer to new event =
+UNC_CHA_REQUESTS.WRITES",
+         "Counter": "0,1,2,3",
+         "Deprecated": "1",
+         "EventCode": "0x50",
+@@ -8914,7 +8914,7 @@
+         "Unit": "CHA"
+     },
+     {
+-        "BriefDescription": "write requests from local home agent",
++        "BriefDescription": "This event is deprecated. Refer to new event =
+UNC_CHA_REQUESTS.WRITES_LOCAL",
+         "Counter": "0,1,2,3",
+         "Deprecated": "1",
+         "EventCode": "0x50",
+@@ -8924,7 +8924,7 @@
+         "Unit": "CHA"
+     },
+     {
+-        "BriefDescription": "write requests from remote home agent",
++        "BriefDescription": "This event is deprecated. Refer to new event =
+UNC_CHA_REQUESTS.WRITES_REMOTE",
+         "Counter": "0,1,2,3",
+         "Deprecated": "1",
+         "EventCode": "0x50",
+diff --git a/tools/perf/pmu-events/arch/x86/skylakex/uncore-interconnect.js=
+on b/tools/perf/pmu-events/arch/x86/skylakex/uncore-interconnect.json
+index 08311bdb2b20..59fdd7fa7ba0 100644
+--- a/tools/perf/pmu-events/arch/x86/skylakex/uncore-interconnect.json
++++ b/tools/perf/pmu-events/arch/x86/skylakex/uncore-interconnect.json
+@@ -13760,5 +13760,16 @@
+         "PerPkg": "1",
+         "PublicDescription": "Number outstanding register requests within =
+message channel tracker",
+         "Unit": "UBOX"
++    },
++    {
++        "BriefDescription": "UPI interconnect send bandwidth for payload. =
+Derived from unc_upi_txl_flits.all_data",
++        "Counter": "0,1,2,3",
++        "EventCode": "0x2",
++        "EventName": "UPI_DATA_BANDWIDTH_TX",
++        "PerPkg": "1",
++        "PublicDescription": "Counts valid data FLITs (80 bit FLow control=
+ unITs: 64bits of data) transmitted (TxL) via any of the 3 Intel(R) Ultra P=
+ath Interconnect (UPI) slots on this UPI unit.",
++        "ScaleUnit": "7.11E-06Bytes",
++        "UMask": "0xf",
++        "Unit": "UPI"
+     }
+ ]
+diff --git a/tools/perf/pmu-events/arch/x86/skylakex/uncore-io.json b/tools=
+/perf/pmu-events/arch/x86/skylakex/uncore-io.json
+index bce46dd4f395..75b0b58630b5 100644
+--- a/tools/perf/pmu-events/arch/x86/skylakex/uncore-io.json
++++ b/tools/perf/pmu-events/arch/x86/skylakex/uncore-io.json
+@@ -9,7 +9,6 @@
+         "MetricExpr": "UNC_IIO_DATA_REQ_OF_CPU.MEM_READ.PART0 + UNC_IIO_DA=
+TA_REQ_OF_CPU.MEM_READ.PART1 + UNC_IIO_DATA_REQ_OF_CPU.MEM_READ.PART2 + UNC=
+_IIO_DATA_REQ_OF_CPU.MEM_READ.PART3",
+         "MetricName": "LLC_MISSES.PCIE_READ",
+         "PerPkg": "1",
+-        "PortMask": "0x01",
+         "PublicDescription": "Counts every read request for 4 bytes of dat=
+a made by IIO Part0 to a unit on the main die (generally memory). In the ge=
+neral case, Part0 refers to a standard PCIe card of any size (x16,x8,x4) th=
+at is plugged directly into one of the PCIe slots. Part0 could also refer t=
+o any device plugged into the first slot of a PCIe riser card or to a devic=
+e attached to the IIO unit which starts its use of the bus using lane 0 of =
+the 16 lanes supported by the bus.",
+         "ScaleUnit": "4Bytes",
+         "UMask": "0x4",
+@@ -25,7 +24,6 @@
+         "MetricExpr": "UNC_IIO_DATA_REQ_OF_CPU.MEM_WRITE.PART0 + UNC_IIO_D=
+ATA_REQ_OF_CPU.MEM_WRITE.PART1 + UNC_IIO_DATA_REQ_OF_CPU.MEM_WRITE.PART2 + =
+UNC_IIO_DATA_REQ_OF_CPU.MEM_WRITE.PART3",
+         "MetricName": "LLC_MISSES.PCIE_WRITE",
+         "PerPkg": "1",
+-        "PortMask": "0x01",
+         "PublicDescription": "Counts every write request of 4 bytes of dat=
+a made by IIO Part0 to a unit on the main die (generally memory). In the ge=
+neral case, Part0 refers to a standard PCIe card of any size (x16,x8,x4) th=
+at is plugged directly into one of the PCIe slots. Part0 could also refer t=
+o any device plugged into the first slot of a PCIe riser card or to a devic=
+e attached to the IIO unit which starts its use of the bus using lane 0 of =
+the 16 lanes supported by the bus.",
+         "ScaleUnit": "4Bytes",
+         "UMask": "0x1",
 --=20
 2.56.1.915.g69d5ec7298-goog
 
