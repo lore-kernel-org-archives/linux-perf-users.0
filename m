@@ -1,104 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796182505;
-	b=aWvSHlLRTqvSgXn4Aki1nUMgCK7QTtLdzvGuPqQdEMAgrZQj3OhHi9xYP85jARsXm0w+
-	 HXnACw3bxuaZYT3KkWUS4x0mHcbRe+yvFJzl/Sd7NBNDfZ1PaWlYfOUxmMC06ndovmMcV
-	 eQabEijKQPWN3oEx72jXjATIWlWucArkSy9TrhNUzwprSWaraEXqOROCCc7aivVsJUnli
-	 Iae09fy57YsyQILqWRjk/zi6zhfamLNrRF31BMEaUz3R5A251NLcLeXVRP98nXaGWYW9z
-	 RC2bq0MVuhW9rv/SahDr2RV3fOIod6P66sTEOR25xkQYRgoLmZJWtXF88V4GYQEOZPg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796182505;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:Mime-Version:References:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=jrrb6jRg+5Zynk3jdCbcwPMVfjicfYja0XXA0Qox9Ro=;
-	b=uhcn0kidF0Usl+vljLYKnTkOleMJlrqer3ZcCnpkcKtrhKBhmzGCySnSPLhqsFAR7to4
-	 J17aT6Z04qE8RYOVKYzRXapW52WLivgf070X45i7CgMWUS+sqC+m6lJFoJdVXR7UT1Gcs
-	 2ctt2mZbYwBhkLMtqwfRQmftmszUs6Kt10UQb3nfgxTWzQPzZMCZ/bk29RNthioT5fezE
-	 1nIpp8J58ncnlR3YsGsxZQ11VkCuXijm5O5qxKH2VJ751LRS6D4tIUR+74VjhAPbS89jO
-	 CQcIXFC7wRtqbZSyj08853n7xlfP+PPa2revxRzNek/5W7XQeFF/d86cBISpdtV28Ug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b="b/avgfeV";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
-Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796182784;
+	b=OMj1nsKvGQBizo9HJooukNTgsDqzBIsvpBzHrtI13CSGSKFJnRSVc80uMfuRciVaEj5A
+	 H41FejN3P+Rg/VzCkkQYnGiKHaj9uUJTHX+9G9C94RiAq/3jGf1v0++HYyVbJhG7CYhIn
+	 d2jYEdIFiIF4a+zokrvSV75+n3zd/x43gp1ajLQQeoI9o4EM3LH+kA2jez28mQqan9O8V
+	 CFeA1kZhMErDZB75A1quGe6hEQUjfB4oAJbBX28hw+V1N7fxICDd8JZ8Ch0Tjm0lubFqL
+	 Ihc8vgYfpfd3EErH0NgUeoFn0wdDLVzi8AS1Owuw7B47PNFGHw8EpslPJ65NyoxRJaQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796182784;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=1Xr4dKzDSU/sFYWxEoQ/Atxncw/5fe4liXFeZe3eSP0=;
+	b=VClKVBNAbpenZcU0SKp9h0GKqniDf6FzZv/S+OzlE8dW6DCZxNvloW0vE44Oby5TIhIZ
+	 qTkCZU/Mr+lVPoZInAI2aPBQjnPKw4FqaBhKgB963M+hLcHyqxyn6SDlYdQqd29lEL3V2
+	 ZJTvsCL8QJ4PlUs+uT+QNHxSk8NictUbAJ1g0Riwa8LMJyTIjFH3pv+1nth86JyixaZui
+	 dPMMzvQL9gCI+i81BES7Zi3yBTasPSrOOhlNzootPGNG1R3iWwXyOwGir0+5bobp2VTjL
+	 x8Sq2f0+SAA1ncQeruYfGVMDtMi+TBHSoO9ZLOVnuIpPGZmZww+IIVor+SyuL0jJ8ow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R0srHgaR;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43FD7606A32C
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 03:35:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43FD7606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC266606A31A;
+	Wed,  2 Dec 2026 03:39:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC266606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=b/avgfeV
-Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-67c6a0abc2eso13476732d50.0
-        for <linux-perf-users@vger.kernel.org>; Tue, 01 Dec 2026 19:35:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796182504; cv=none;
-        d=google.com; s=arc-20260327;
-        b=L7jECb5unzVo7UoCvqeqNDYZtp9JNYIxi6FRwiD2HsH4pWRqGVDGJ85cD5HKuq/bfg
-         b50ENsJdX2pdpJqX6DtD1TmptgkLeKiGg8mqnH2eWV1k8EUDSY8se28QpRO6UfZWudkI
-         IAycxfLtpdpLIjXgejDE+C3iN8BkFFjT1Lp76FrdRKILt/Y32c84+eRMMrMic0LkBMv1
-         D0ee6+RGtZaDjNofFbUohmCvsWn9rBTNe57HagfmpNy8lWscHdQARjHsgSz6e+rCfhBS
-         9jbgCOMPgh6Xwtq52d+tpk3XdL2LociGyGGr6sjZZ4CcRdfBJ+Nw83f6lN9gB2wvmi00
-         Jufw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:references
-         :mime-version:in-reply-to:from:dkim-signature;
-        bh=jrrb6jRg+5Zynk3jdCbcwPMVfjicfYja0XXA0Qox9Ro=;
-        fh=YgZkjfsgk93oEMHBPld4nLYcBNcCUALhWI5PLfsC1YU=;
-        b=ZBSvs6loIgQGrzHkfcm4dLQooo+tPF0BR/tY8ijTxAiiCmhmIUoAaPI+e0XqtXG9up
-         qVMG4tO0BDKv3JDiSzWvwV+2rWQa4OGoyYKu4UZTF9F50+m+4sHai7UvorvbKnNX1qju
-         WdfZZjYnzRqIqp3xJtQ0qcDLgGTZZVE/2PALVuhz7RasQ7jeSUIG1F6u3zGcVgOtheRF
-         6t0gB8N1hBT+lxfeH/64zzwv5OvwnKkgLX0+rOfHPXcNGrbqLS0lk4TXnEfs1TmKKJXG
-         zOU5JAEJG5EotKFm5myTrnSFnory2BBaafjbrFtMy845L5fR9DYxGKpXYvdwUBg4sShV
-         3clA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R0srHgaR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796182504; x=1796787304; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:references:mime-version:in-reply-to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jrrb6jRg+5Zynk3jdCbcwPMVfjicfYja0XXA0Qox9Ro=;
-        b=b/avgfeVSnsOLIN78Jrk1jpc3Jcw3YpjIJVaR8GgiMIQcoiW4E0jBO3WK8aYn8BKNv
-         Dnt5/H0OPgoMIOBmcllZ8UK32yzwTl0vpiUp1JnF7JppnWiRM+HKlH3K4AHPQjnOb6uI
-         UB2Hc/RUl1kja0Wjqu9VBQWYOo9U7kAcitM8J1Tdi7gTJtBCNa/t/5xZgz0js4sAV5UV
-         C0gTSInO+Mggd8hhaKRXoG9kdiNJ9RxTH56ZyJudm21y3SBbSteJ+5Nsia9cKiwJdZMt
-         AZlU8FeuNHVnlk4rrEXp1dEgUSS/hxfnMaI0m1dIs2fBx/FkyVd3FexVeY2X5M2eIHfI
-         XHxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796182504; x=1796787304;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:references:mime-version:in-reply-to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jrrb6jRg+5Zynk3jdCbcwPMVfjicfYja0XXA0Qox9Ro=;
-        b=wjEAip3uKZuinWhbYyHAzCWc1MMnExj6sF0BfRvB/xwYEGCMl0QM7w6mhjPcLmuZJZ
-         U5J5fRXw4ZV31TOYCw5Cad+5O3W7XJI17QcxxtHvSnTjRH6x4wnUzJ+rF5cOB0I8etBS
-         vC5Hm/jgtiSvElvoCAc79vuU6tLL3zaEIIUxTK1pmmyVfNWXWgFguYWLOKH9yq0Wx38/
-         3vF0DhwrQ4XZRt5dPVyX8FxfH0svkGLju7yq5UA82v6EVhT66FI9/BctxA13UFvf9Lcr
-         86hC0dbwFF5f6T7q9CsYZ5OG2TtXyEQUbkp5vs8+ymE+sTFHMouDb77SeBxB3m+8pNb8
-         4BCQ==
-X-Forwarded-Encrypted: i=1; AL+hErHcKZHFBTlQ1G91cjxG0h4jgYTsOEKGI2diPfF0mWC4GTqk/qWNZfDVlxaYZpnQ9yarwRAAm0UB0dwriFIzMozD@vger.kernel.org
-X-Gm-Message-State: APuU4Z83gwZCdxa551Fmmm43q0Bit+uc084Gd8S9HJeuyH3NcpKWkLBX
-	ql3pQjyxX3jtuegAGGoyDAp2+MKKDXT5QfgkN6Dvx+Aagac+k8V9UVmFdIOqgDnAJqqsfmsX9QV
-	OP6TEd2SO51vtMVcKWG1Qxz0fmGZLKDeoB6gRxun83Q==
-X-Gm-Gg: AZFdTZcvc4rm7EaQQdLMXVLbUS7NPjLJW1efsBMMlZ5K5/XkhKTC9p0i/oJuTw3fbM9
-	VNb3JRJh7gmjOSjn/MtaEQlXt6/hKWpfU35oR50Ql5LpVu3WwzXQeFnzqcYNMQDHLFJs1MNdYnZ
-	ntVbzikRt//JnX+xTkF/XZVIoVmi5+Ft/4l7Cxc/7OxQpvPLxfU5nPy9E4mbik34LRtrzeQPDlT
-	JRQlzjH0h6J7YuHuwUJNc0CLOtBU+SYIvvXcduwjzvMDS0Dw8F2ISD823Xe6UMbdsRQ8vKndFMK
-	dXWQR9LItU6X534CdLUl190visfc98yFQ77bkA38stzGYGMkl0YPkfvO91OsyskTPSiMadwZow9
-	G+4BGkcEXfAWOT1kRgMsXhFBmJ+ZKHvQhs5g=
-X-Received: by 2002:a05:690c:e3f3:b0:8b5:633a:d5ac with SMTP id
- 00721157ae682-8b5633ad6b9mr96961567b3.94.1796182504195; Tue, 01 Dec 2026
- 19:35:04 -0800 (PST)
-Received: from 44278815321 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 1 Dec 2026 21:35:03 -0600
-From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
-In-Reply-To: <69a099c3-082e-43b8-82f5-122d32df5eff@linux.dev>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796182784; x=1827718784;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=1Xr4dKzDSU/sFYWxEoQ/Atxncw/5fe4liXFeZe3eSP0=;
+  b=R0srHgaRExUJEegXEKwjYYosyfxLlIMxoQpztYkJYrZKyLThSOLHhOM0
+   AvsLGwsKnIvCOeVFHpUjXldcTJQNCadt8F+664gNdKmyM13XTkGX0Z4oB
+   tbK8tf9SuUeenzmuoUGHQH6ZGbYvor+6F3TvVXkR5I3WrCVEaZYdA1rhg
+   bfgD3HxwJGIsK9hmqJUqB2IxKsTRZdnjYixbMEyvlDJmrFGZeS0Slf22x
+   5Q2DYFrrWS3ZCzOsU/U/fexh609XiSIXLFKLkp1xcUbCgKAL70Z0iMInr
+   T737conpMuLdShUs5nC4rpfBrkBJIjhYrgsMxDNeukMT3MPZt1tFIMogd
+   A==;
+X-CSE-ConnectionGUID: BNEOyosgQga40Em4RJi+WQ==
+X-CSE-MsgGUID: N+L7Fix5RK+dJE/gSly1ZA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4995510"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="4995510"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 19:39:43 -0800
+X-CSE-ConnectionGUID: C6m+dz+LR/CVT/Vtuq15Lg==
+X-CSE-MsgGUID: T9O7nuLTQTubXpsjGyYSiw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="13282374"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 19:39:38 -0800
+Message-ID: <73acc0fd-a6e1-4ff4-9c0b-65bb3c757e63@linux.intel.com>
+Date: Wed, 2 Dec 2026 11:39:35 +0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -107,39 +71,63 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261119120824.13969-13-zhangzhanpeng.jasper@bytedance.com>
- <20261119120824.13969-19-zhangzhanpeng.jasper@bytedance.com> <69a099c3-082e-43b8-82f5-122d32df5eff@linux.dev>
-Date: Tue, 1 Dec 2026 21:35:03 -0600
-X-Gm-Features: Aa3M54pQLKVOwp4EmEnJcuz13pWfpfTDtqJBCvIyW2mYBcDRiuqmFzhBgJjKt6M
-Message-ID: <CACnXVnfdFzyqsMCkrAMvuQmMPMFP6LuAwoRBREg6SKpnyBhBOA@mail.gmail.com>
-Subject: Re: [PATCH v13 06/11] riscv: enable NMI-safe lockdep irqflags tracking
-To: Clement Leger <clement.leger@linux.dev>
-Cc: pjw <pjw@kernel.org>, palmer <palmer@dabbelt.com>, aou <aou@eecs.berkeley.edu>, 
-	alex <alex@ghiti.fr>, "himanshu.chauhan" <himanshu.chauhan@oss.qualcomm.com>, 
-	conor <conor@kernel.org>, "anup.patel" <anup.patel@oss.qualcomm.com>, cuiyunhui@bytedance.com, 
-	"atish.patra" <atish.patra@linux.dev>, peterz <peterz@infradead.org>, mingo <mingo@redhat.com>, 
-	acme <acme@kernel.org>, namhyung <namhyung@kernel.org>, 
-	"mark.rutland" <mark.rutland@arm.com>, 
-	"alexander.shishkin" <alexander.shishkin@linux.intel.com>, jolsa <jolsa@kernel.org>, 
-	irogers <irogers@google.com>, "adrian.hunter" <adrian.hunter@intel.com>, 
-	"james.clark" <james.clark@linaro.org>, will <will@kernel.org>, tglx <tglx@kernel.org>, 
-	corbet <corbet@lwn.net>, rdunlap <rdunlap@infradead.org>, shuah <shuah@kernel.org>, 
-	yuanzhu@bytedance.com, "yang.susheng" <yang.susheng@zte.com.cn>, 
-	linux-riscv <linux-riscv@lists.infradead.org>, 
-	linux-kernel <linux-kernel@vger.kernel.org>, 
-	linux-perf-users <linux-perf-users@vger.kernel.org>, linux-doc <linux-doc@vger.kernel.org>, 
-	linux-kselftest <linux-kselftest@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] KVM: x86/pmu: Clear PERF_GLOBAL_CTRL after switching
+ to guest LVTPC
+To: Sean Christopherson <seanjc@google.com>, Yosry Ahmed <yosry@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark
+ <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>,
+ x86@kernel.org, Mingwei Zhang <mizhang@google.com>,
+ linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261201171413.2289887-1-yosry@kernel.org>
+ <20261201171413.2289887-3-yosry@kernel.org>
+ <aw9dKX9zu91u2VQ3@seanjc-mac.roam.internal>
+ <CAO9r8zOQjcGmkFPNMJJUBcjqCXYCcu9wZRzS503_=a7jGLbJbQ@mail.gmail.com>
+ <aw9w9k2viyG573Km@seanjc-mac.roam.internal>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <aw9w9k2viyG573Km@seanjc-mac.roam.internal>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Cl=C3=A9ment,
 
-> Not sure if it was already suggested but I would fold that in the commit
-> adding SSE itself.
+On 12/2/2026 9:14 AM, Sean Christopherson wrote:
+> On Tue, Dec 01, 2026, Yosry Ahmed wrote:
+>> On Tue, Dec 1, 2026 at 3:50 PM Sean Christopherson <seanjc@google.com> wrote:
+>>> On Tue, Dec 01, 2026, Yosry Ahmed wrote:
+>>>> When loading the guest PMU context, clear PERF_GLOBAL_CTRL after
+>>>> switching to guest LVTPC. Otherwise, the host perf NMI handler may set
+>>>> bits in PERF_GLOBAL_CTRL after KVM clears it (specifically on Intel,
+>>>> through __intel_pmu_enable_all()).
+>>> But disabling PERF_GLOBAL_CTRL should prevent taking any perf NMIs, no?
+>> If I am reading the code correctly, perf_event_nmi_handler() ->
+>> intel_pmu_handle_irq() -> __intel_pmu_enable_all() will be executed on
+>> an NMI even if it wasn't a perf NMI (__intel_pmu_enable_all() is
+>> called in the done label even if status is clear), but I might be
+>> mistaken.
+> That feels like a perf bug?  I would expect perf_load_guest_context() to prevent
+> trying to enable perf events.
 
-Agreed. I've folded this into patch 2 for v14, so the SSE entry uses
-NMI-safe irqflags tracking from the start.
+perf_load_guest_context() schedule out all host events, and
+perf_event_nmi_handler() should early return and don't touch any PMU MSRs
+if active_events is 0. While the issue is that active_events currently
+doesn't really track the active events as what it intends. Instead, it
+seems to track the created events regardless of it's active. This is a perf
+bug.
 
-Thanks,
-Zhanpeng
+It's intended to clear GLOBAL_CTRL MSR before calling
+perf_load_guest_lvtpc(), it prevents triggering PMI from hit into
+perf_load_guest_lvtpc().
+
+It looks the better way to fix this issue is to make active_events really
+track the active events (increase/decrease active_events in
+x86_pmu_add()/x86_pmu_del()). 
+
+
