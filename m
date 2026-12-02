@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796196323;
-	b=i1QJiWDTdq1K3xUWM8qvjJrjmJxAMcS4xhfR6oNnKBrF7RZZN0bStT7+wTnkFMTnSpXF
-	 /yjZXWszEJHx+9nAl58IKOEm9WY1qCrgEBcgLioxQv3mVD6Gkrmt3juJyLF69ouUYK/Dq
-	 C5U8XBmWWjx/ysVMrzzdhKNw4/45flDAB6j4kIW4ZUkqNwe1zyNcMzZRHkGtuGNmc8Omf
-	 5BcSB0JJEo3+PylezjipDYvzwRNgYgulW6ZkLSJPpW6a4Dt84yZvBAzJHBcLqFAGEHgo3
-	 c5IPa849x+ZiC+FsJf/iGz3D9nB3SQyEYFHFldwm7ghnAbt6aM8QhtCJnETIH34GXRg==
+	t=1796196369;
+	b=ZS40ag2EPmscD8UOlk7Kv85rcfTwJkx9ohP26HdfRngznzwollmF3hhAcewC3ZRIuryT
+	 N8JiCrQ0RaBcuPm3U0x1yUlXlUIlfRRs4tdJ3UfrlQj0WAJmDBMz2GJSyHQWH9s46y8aD
+	 6CeQbXpCenndl4JMofJ2WcjZR9v6UZDyZp4RK7ZUXfGO/4ecOe6utNwfcZsrgm3UCrgA/
+	 spYyG/rylqHud8jmIMtSg7v+vko9wln70cQvpWIcf+HM/BndRidvnNaZWcEapq0pdCKK7
+	 g1Ser6zug0GgfRiNKND6L05fNDOkrymRNJ0RftHDo68bx6COgm/FFVGibMmtn7CQxcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796196323;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796196369;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=WplzPlVduUNQJ5s1uhawlCQjcqbVnB7WKU5vC1OwuAw=;
-	b=2Yb0De6kyf1sZ5xP+p5SKOGCYMHI4aDgJXUZ2/boIEv1+l5VPvr6uZRz7GjDwBbZyfRx
-	 +aTnVtftXhbBdhPclenSXP/tHAMty+GzTtiS3l0WXrxnHP6IKCVMMq10QviDTqv/ZWpbr
-	 QwUbwdVu3YnEpirbyXgy4/n4RJa4yCMra/a+krhiF6PiFUtPD3BDZcKeipmbWHezCGUaJ
-	 qKKbpY+5v+9X5Xf1rXqHjKTNNJoJ680aSH8C/hAXu10cjB6B/dz9YYE2QiIUAhp0kdwQV
-	 kRxNIv8NkM1drZqL28nIQnKZ0wu7SgXM/rZGtRgmExhySry47A8L76VWMYmexhS4wEA==
+	bh=qjixhEbJsWmpkNPApbFHSeZdtJlwbgk/q7UGZDsI0U4=;
+	b=sXyiNM5e2iEyEwTgX6OfBIfjJR1YZELO29ZfkvhCsx5LiYkAH/HTLX/KgNZOOPLUyUqG
+	 kyn35/iCkidMxhiTevK5pep0kpW05jBTRLlK5ucxcPX0qzAwdS3qO8z5nDuOhzPnlYWbA
+	 ef7flf37PFd/+PH1BmokkLNnyKnTgfd8aWuee96F20gNm5ZpPOa0F0ewJOJEh7KT5JXJ6
+	 s+xHGssKOeH8w9oeFVC6dKlxUw9WoWdU9EP8V+icmMJ2uOB8DRJ95HOhldODuu786CQh8
+	 xQyNEE6CUQusCaSnWb6+y+R2Z0rdzK42bJZmVzTa0FPJ0CKGSjomhhYJ6PF0JpgkOow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I/qNk3tM";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T5izjZEp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C23CD606A31A
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 07:25:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0903606A31A
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 07:26:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I/qNk3tM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9D451F000C1;
-	Wed,  2 Dec 2026 07:25:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T5izjZEp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 236C01F000C1;
+	Wed,  2 Dec 2026 07:26:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796196323;
-	bh=WplzPlVduUNQJ5s1uhawlCQjcqbVnB7WKU5vC1OwuAw=;
+	s=k20260515; t=1796196369;
+	bh=qjixhEbJsWmpkNPApbFHSeZdtJlwbgk/q7UGZDsI0U4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I/qNk3tMnjuIgNbCrgaI9f0tCt3r6IAV3j6QCfuw1ou4Ktpa7mj3ZVcI28gQgTBH1
-	 eEXKYCMCFcxDMstdrKIRxcTViLA6oEFTv3HlJ8SFtFNML8ilW38zCB9Ennmi9vlKT+
-	 QBQUyQgNb7OCWjX4ZTsYX8TZfJ2LW6ceqIncNDTqNORtwr/j86uB9wHdyJIb5xoo9K
-	 2fGdOoEZMkk0Zl/RAd7Fi0UvzGsuXkCPb96gOFSIKo54fkjy2w7maZNLk2Cn/P1elO
-	 Ogtdmgw74THpGQe7VsDjRTdC73nbluWZZpJluYDsHxOiIev0r/6t6T2qiVPW6Cikw4
-	 2MocRpBeOf4lg==
-Message-ID: <sashiko-outbox-245062@kernel.org>
+	b=T5izjZEpLH+QPPILxQvrkLWiCBNO/4S8ru88gKbWi9+ARE46bwfQnmk+fLWSHYjLc
+	 SqWWqyqvSHWOD1fdvdLfYMbCgTV86U6LgvXSlA0Eigy00jcS7NM0ztBwfOKhkXtvQL
+	 jd1iOUQRVecRZ2k7OXtccs/UWo1RKGlmmyzrMoTgh8dRDRrp5A5Geo6FYrGC+Q6/6f
+	 dXTKMzCK5UWwa6O0h1zI+x/eGMb6e0c9ixrXPkU31y6s/0EqGCVKF4yMHDHFrf7WWA
+	 V/mjk4RNFd3xPvTq6keqj7xoMNL4VQv/89C0Y0PIt2r/y9ZL1R581NPWTPd/zVKRr3
+	 /UHPaJgUpd33A==
+Message-ID: <sashiko-outbox-245063@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 04/10] drivers: firmware: add riscv SSE support
+Subject: Re: [PATCH v14 09/10] selftests/riscv: add SSE test module
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Zhanpeng Zhang" <zhangzhanpeng.jasper@bytedance.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261202070003.42491-16-zhangzhanpeng.jasper@bytedance.com>
+In-Reply-To: <20261202070003.42491-21-zhangzhanpeng.jasper@bytedance.com>
 References: <20261202070003.42491-12-zhangzhanpeng.jasper@bytedance.com>
- <20261202070003.42491-16-zhangzhanpeng.jasper@bytedance.com>
+ <20261202070003.42491-21-zhangzhanpeng.jasper@bytedance.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 07:25:22 +0000
+Date: Wed, 02 Dec 2026 07:26:08 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,597 +60,493 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 9 potential
 issues to consider:
-- [High] firmware: riscv_sbi_sse: sse_event_cleanup() leaks retained SSE
-  events
-- [High] firmware: riscv_sbi_sse: sse_cpu_teardown() mishandles CPU-up
-  rollback
-- [High] firmware: riscv_sbi_sse: sse_pm_notifier() unmasks SSE on
-  unready/dying CPUs
-- [High] firmware: riscv_sbi_sse: missing IRQ/teardown sync in
-  sse_event_*_local()
-- [Medium] firmware: riscv_sbi_sse: broken rollback in
-  sse_event_set_target_cpu_nolock()
-- [Medium] firmware: riscv_sbi_sse: sse_reboot_notifier() races with CPU
-  hotplug
-- [Medium] firmware: riscv_sbi_sse: missing hart and CPU bounds check in
-  sse_event_register()
-- [Medium] firmware: riscv_sbi_sse: sse_event_setup_all_cpus() can
-  return -EOPNOTSUPP with enabled state
+- [Medium] selftests/riscv: sse module Makefile defaults KDIR to host
+  /lib/modules
+- [Medium] selftests/riscv: sse: deadlock between migrate_disable() and
+  cpus_read_lock()
+- [Medium] selftests/riscv: sse: fast test ignores errors and races on
+  1-jiffy timeout
+- [Medium] selftests/riscv: sse: unlogged errors in
+  sse_test_wait_not_running_on_cpu()
+- [Medium] selftests/riscv: sse: stress test treats -EEXIST as failure
+  instead of skip
+- [Low] selftests/riscv: sse: swapped log args in sse_test_handler() and
+  dead field
+- [Low] selftests/riscv: sse: deprecated system_wq and pinned module on
+  cleanup
+- [Low] selftests/riscv: sse: stale pointers left in priority_test_arg
+  on teardown
+- [Low] selftests/riscv: run_sse_test.sh added with non-executable mode
+  0644
 --
 
-commit 21297c4ce7a4baabbefef62919213248bc5ce15c
+commit d18167796bde0fdeb57c3e749d237794731e6df4
 Author: Cl=C3=A9ment L=C3=A9ger <cleger@rivosinc.com>
 
-drivers: firmware: add riscv SSE support
+selftests/riscv: add SSE test module
 
-This commit adds a firmware driver interface for RISC-V Supervisor Software
-Events (SSE), allowing kernel clients to register, enable, disable, migrate,
-and unregister global and per-CPU SSE events across CPU hotplug, power
-management, and reboot transitions.
+This commit adds a RISC-V SSE kselftest kernel module and runner script
+that exercise fast event injection, priority ordering, and stress modes.
 
-> diff --git a/drivers/firmware/riscv/riscv_sbi_sse.c b/drivers/firmware/ri=
-scv/riscv_sbi_sse.c
+> diff --git a/tools/testing/selftests/riscv/sse/module/Makefile b/tools/te=
+sting/selftests/riscv/sse/module/Makefile
 > new file mode 100644
-> index 0000000000000..0cb738bab6c39
+> index 0000000000000..eac4b1c6228bb
 > --- /dev/null
-> +++ b/drivers/firmware/riscv/riscv_sbi_sse.c
-[ ... ]
-> +static int sse_sbi_event_func(struct sse_event *event, unsigned long fun=
-c)
-> +{
-> +	struct sbiret ret;
-> +	u32 evt =3D event->evt_id;
-> +	struct sse_registered_event *reg_evt =3D sse_get_reg_evt(event);
+> +++ b/tools/testing/selftests/riscv/sse/module/Makefile
+> @@ -0,0 +1,22 @@
+> +ifneq ($(CONFIG_RISCV_SBI_SSE),)
+> +obj-m +=3D riscv_sse_test.o
+> +endif
 > +
-> +	ret =3D sbi_ecall(SBI_EXT_SSE, func, evt, 0, 0, 0, 0, 0);
-> +	if (ret.error) {
-> +		pr_warn("Failed to execute func %lx, event %x, error %ld\n",
-> +			func, evt, ret.error);
-> +		return sse_err_map_linux_errno(ret.error);
-> +	}
+> +ifndef KERNELRELEASE
 > +
-> +	if (func =3D=3D SBI_SSE_EVENT_DISABLE)
-> +		reg_evt->is_enabled =3D false;
-> +	else if (func =3D=3D SBI_SSE_EVENT_ENABLE)
-> +		reg_evt->is_enabled =3D true;
+> +TESTMODS_DIR :=3D $(realpath $(dir $(abspath $(lastword $(MAKEFILE_LIST)=
+))))
+> +KDIR ?=3D /lib/modules/$(shell uname -r)/build
 > +
-> +	return 0;
-> +}
-> +
-> +int sse_event_disable_local(struct sse_event *event)
-> +{
-> +	if (!sse_event_is_global(event->evt_id))
-> +		lockdep_assert_preemption_disabled();
-> +
-> +	if (!sse_get_reg_evt(event)->is_enabled)
-> +		return 0;
-> +
-> +	return sse_sbi_event_func(event, SBI_SSE_EVENT_DISABLE);
-> +}
-> +EXPORT_SYMBOL_GPL(sse_event_disable_local);
-> +
-> +int sse_event_enable_local(struct sse_event *event)
-> +{
-> +	struct sse_registered_event *reg_evt =3D sse_get_reg_evt(event);
-> +	int ret;
-> +
-> +	if (!sse_event_is_global(event->evt_id))
-> +		lockdep_assert_preemption_disabled();
-> +
-> +	rcu_read_lock();
-> +	if (READ_ONCE(sse_shutting_down)) {
-> +		ret =3D -ESHUTDOWN;
-> +		goto out;
-> +	}
-> +
-> +	if (!reg_evt->is_registered) {
-> +		ret =3D -EINVAL;
-> +		goto out;
-> +	}
-> +
-> +	if (reg_evt->is_enabled) {
-> +		ret =3D 0;
-> +		goto out;
-> +	}
-> +
-> +	ret =3D sse_sbi_event_func(event, SBI_SSE_EVENT_ENABLE);
-> +out:
-> +	rcu_read_unlock();
-> +
-> +	return ret;
-> +}
-> +EXPORT_SYMBOL_GPL(sse_event_enable_local);
-
-[Severity: High]
-Can an interrupt calling sse_event_disable_local() or
-sse_event_enable_local() race with an in-progress local operation or
-sse_teardown_event() and trigger SBI_ERR_INVALID_STATE (-EINVAL)?
-
-sse_event_disable_local(), sse_event_enable_local(), and
-sse_cpu_teardown() only disable preemption, not local interrupts, and
-sse_sbi_event_func() updates reg_evt->is_enabled after sbi_ecall()
-returns:
-
-sse_cpu_teardown()
-  sse_teardown_event()
-    sse_event_disable_local()
-      sse_sbi_event_func(..., SBI_SSE_EVENT_DISABLE)
-        sbi_ecall(..., SBI_SSE_EVENT_DISABLE, ...)
-        <hardirq: perf_mux_hrtimer_handler() -> pmu_sbi_sse_disable()>
-          sse_event_disable_local()
-            if (!reg_evt->is_enabled)  /* still true */
-            sbi_ecall(..., SBI_SSE_EVENT_DISABLE, ...)  <-- returns -EINVAL
-
-During reboot or kexec, sse_reboot_nb runs before perf is torn down, so a
-perf timer interrupt can race with sse_teardown_event() and cause
-SBI_SSE_EVENT_DISABLE to fail with -EINVAL, aborting teardown before
-sse_sbi_unregister_event(), setting sse_teardown_failed, and panicking on
-kexec.
-
-Similarly, during normal CPU offline (when sse_shutting_down is false) or
-global event migration in sse_event_set_target_cpu_nolock(), an interrupt
-firing after sse_event_disable_local() while reg_evt->is_registered is
-still true can re-enable the event via sse_event_enable_local() before
-SBI_SSE_EVENT_UNREGISTER or SBI_SSE_EVENT_ATTR_WRITE runs, causing
-firmware to reject the unregister or attribute write with -EINVAL.
-
-Also, in sse_event_enable_local(), sse_get_reg_evt(event) calls
-smp_processor_id() before lockdep_assert_preemption_disabled(), and in
-sse_restore_local_events(), an aborted CPU offline restores per-CPU enable
-state from event->enable_requested rather than the per-CPU state that was
-active before sse_cpu_teardown() disabled it.
-
-[ ... ]
-> +static int sse_event_set_target_cpu_nolock(struct sse_event *event,
-> +					   unsigned int cpu)
-> +{
-[ ... ]
-> +	was_enabled =3D reg_evt->is_enabled;
-> +	if (was_enabled) {
-> +		ret =3D sse_event_disable_local(event);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	ret =3D sse_event_attr_set_nolock(reg_evt, SBI_SSE_ATTR_PREFERRED_HART,
-> +					hart_id);
-> +	if (ret =3D=3D 0)
-> +		sse_global_event_update_cpu(event, cpu);
-> +
-> +	if (was_enabled) {
-> +		int enable_ret;
-> +
-> +		enable_ret =3D sse_event_enable_local(event);
-> +		if (enable_ret) {
-> +			int rollback_ret;
-> +
-> +			/*
-> +			 * The preferred hart was already changed. Restore both the
-> +			 * firmware attribute and Linux's cached target before reporting
-> +			 * the failed migration.
-> +			 */
-> +			rollback_ret =3D sse_event_attr_set_nolock(reg_evt,
-> +								 SBI_SSE_ATTR_PREFERRED_HART,
-> +								 old_hart_id);
-> +			if (!rollback_ret) {
-> +				sse_global_event_update_cpu(event, old_cpu);
-> +				rollback_ret =3D sse_event_enable_local(event);
-> +			}
-> +			if (!rollback_ret)
-> +				return enable_ret;
-> +
-> +			pr_warn("Failed to restore global event %x to CPU %u: %d\n",
-> +				evt, old_cpu, rollback_ret);
-> +			event->enable_requested =3D false;
-> +			return enable_ret;
-> +		}
-> +	}
-> +
-> +	return ret;
-> +}
+> +# Ensure that KDIR exists, otherwise skip the compilation
+> +modules:
+> +ifneq ("$(wildcard $(KDIR))", "")
+> +	$(Q)$(MAKE) -C $(KDIR) modules KBUILD_EXTMOD=3D$(TESTMODS_DIR)
+> +endif
 
 [Severity: Medium]
-In sse_event_set_target_cpu_nolock(), does the if (enable_ret) rollback
-path run even when sse_event_attr_set_nolock() failed (ret !=3D 0) and the
-preferred hart was never changed?
+Does defaulting KDIR to /lib/modules/$(shell uname -r)/build break
+cross-compilation and out-of-tree (O=3D) builds?
 
-When ret !=3D 0 and re-enabling the event on the original hart also fails,
-this path redundantly writes old_hart_id back to
-SBI_SSE_ATTR_PREFERRED_HART, retries sse_event_enable_local(), and returns
-enable_ret instead of the initial attribute-write error ret.
+When cross-building RISC-V selftests with ARCH=3Driscv on a non-RISC-V host
+that has /lib/modules/$(uname -r)/build installed, Kbuild runs against the
+host kernel build tree with ARCH=3Driscv and fails.  On an out-of-tree O=3D
+build, tools/testing/selftests/Makefile exports O=3D$(abs_objtree) in
+MAKEFLAGS while -C enters /lib/modules/$(uname -r)/build, so the top-level
+Makefile finds CURDIR !=3D $(objtree), clears output, and tries to write
+artifacts into /lib/modules/$(uname -r)/build instead of $(TESTMODS_DIR).
+In container or CI builds without /lib/modules/$(uname -r)/build, the
+module build is silently skipped instead of using the kernel tree under
+test.
 
-Conversely, when ret =3D=3D 0 (so sse_global_event_update_cpu() has already
-updated event->cpu to cpu) and both sse_event_enable_local() and the
-rollback sse_event_attr_set_nolock() fail, the function returns enable_ret
-with event->cpu left set to the new cpu, causing sse_cpu_teardown() to
-abort CPU offline even though the event was already moved to next_cpu and
-disabled.
+Other kselftest modules such as tools/testing/selftests/mm/page_frag/Makefi=
+le
+use:
 
+  KDIR ?=3D $(if $(O),$(O),$(realpath ../../../../..))
+
+> diff --git a/tools/testing/selftests/riscv/sse/module/riscv_sse_test.c b/=
+tools/testing/selftests/riscv/sse/module/riscv_sse_test.c
+> new file mode 100644
+> index 0000000000000..cc5c2e46f2fdb
+> --- /dev/null
+> +++ b/tools/testing/selftests/riscv/sse/module/riscv_sse_test.c
 [ ... ]
-> +void sse_event_cleanup(struct sse_event *event)
+> +static void sse_test_queue_cleanup(struct sse_event *event)
 > +{
-> +	guard(mutex)(&sse_mutex);
-> +	guard(cpus_read_lock)();
+> +	int i, free_slot =3D -1;
 > +
-> +	if (event->cleanup_pending)
-> +		return;
-> +
-> +	/*
-> +	 * Firmware may still enter the old callback after disable or unregister
-> +	 * fails. Publish a core-owned callback, then wait before the client fr=
-ees
-> +	 * its callback data.
-> +	 */
-> +	event->cleanup_pending =3D true;
-> +	rcu_assign_pointer(event->handler, sse_cleanup_event_handler);
-> +	synchronize_rcu();
-> +}
-> +EXPORT_SYMBOL_GPL(sse_event_cleanup);
-> +
-> +static void sse_release_cleanup_event(struct sse_event *event)
-> +{
-> +	if (!event->cleanup_pending || sse_event_is_registered(event))
-> +		return;
-> +
-> +	list_del(&event->list);
-> +	sse_event_free(event);
-> +}
-
-[Severity: High]
-Does sse_event_cleanup() leak struct sse_event and leave its evt_id
-permanently blocked on the global events list when all instances are
-already unregistered or when called after a disable failure?
-
-Per include/linux/riscv_sbi_sse.h, sse_event_cleanup() transfers a
-retained event to the SSE core so the caller never accesses it again.
-However, sse_event_cleanup() never calls sse_release_cleanup_event(event).
-If the event is already unregistered when sse_event_cleanup() acquires
-sse_mutex (for example, when sse_reboot_notifier() has already run
-cpuhp_remove_state() and the client's teardown then hits -ESHUTDOWN in
-sse_event_unregister(), or when the last registered CPU goes offline
-between a failed sse_event_unregister() and sse_event_cleanup()),
-sse_cpu_teardown() ran while event->cleanup_pending was still false, and
-sse_event_cleanup() sets event->cleanup_pending =3D true without freeing the
-event.
-
-In addition, if a client calls sse_event_cleanup() after
-sse_event_disable() fails without calling sse_event_unregister(),
-sse_event_cleanup() does not clear event->enable_requested or tear down
-the online instances that can still be disabled and unregistered.  Those
-instances remain registered in firmware, keeping the event allocated and
-causing future sse_event_register() calls for that evt_id to fail with
--EEXIST.
-
-> +static int sse_event_setup_all_cpus(struct sse_event *event,
-> +				    unsigned long func,
-> +				    unsigned long rollback_func)
-> +{
-> +	struct sse_per_cpu_evt cpu_evt;
-> +	int rollback_ret;
-> +	int ret;
-> +
-> +	cpu_evt.event =3D event;
-> +	atomic_set(&cpu_evt.first_error, 0);
-> +	atomic_set(&cpu_evt.nonfallback_error, 0);
-> +	cpumask_clear(&cpu_evt.changed);
-> +	cpu_evt.func =3D func;
-> +	on_each_cpu(sse_event_per_cpu_func, &cpu_evt, 1);
-> +	/* IRQ fallback is safe only if every failing CPU reports unsupported. =
-*/
-> +	ret =3D atomic_read(&cpu_evt.nonfallback_error);
-> +	if (!ret)
-> +		ret =3D atomic_read(&cpu_evt.first_error);
-> +	/*
-> +	 * A previous attempt may already have changed some CPUs. Roll back only
-> +	 * instances changed by this invocation.
-> +	 */
-> +	if (ret) {
-> +		cpu_evt.func =3D rollback_func;
-> +		atomic_set(&cpu_evt.first_error, 0);
-> +		atomic_set(&cpu_evt.nonfallback_error, 0);
-> +		on_each_cpu_mask(&cpu_evt.changed, sse_event_per_cpu_func, &cpu_evt, 1=
-);
-> +
-> +		rollback_ret =3D atomic_read(&cpu_evt.nonfallback_error);
-> +		if (!rollback_ret)
-> +			rollback_ret =3D atomic_read(&cpu_evt.first_error);
-> +
-> +		/* A rollback failure leaves the firmware state uncertain. */
-> +		return rollback_ret ?: ret;
+> +	mutex_lock(&sse_test_cleanup_lock);
+> +	for (i =3D 0; i < ARRAY_SIZE(sse_test_cleanup_events); i++) {
+> +		if (sse_test_cleanup_events[i] =3D=3D event)
+> +			goto out_schedule;
+> +		if (!sse_test_cleanup_events[i] && free_slot < 0)
+> +			free_slot =3D i;
 > +	}
 > +
-> +	return 0;
+> +	if (WARN_ON_ONCE(free_slot < 0))
+> +		goto out_unlock;
+> +
+> +	sse_test_cleanup_events[free_slot] =3D event;
+> +
+> +out_schedule:
+> +	mod_delayed_work(system_wq, &sse_test_cleanup_work,
+> +			 msecs_to_jiffies(100));
+> +out_unlock:
+> +	mutex_unlock(&sse_test_cleanup_lock);
 > +}
+
+[Severity: Low]
+Does queuing sse_test_cleanup_work on system_wq trigger the
+__WQ_DEPRECATED warning in __queue_work() (and likewise in
+sse_test_cleanup_workfn())?  system_percpu_wq or system_dfl_wq should be
+used instead.
+
+Also, when sse_test_queue_cleanup() is invoked during sse_test_init(),
+THIS_MODULE remains pinned by __module_get(THIS_MODULE) for at least
+100 ms after init returns 0, causing the immediate rmmod in
+run_sse_test.sh to fail before it parses the run log.
+
 [ ... ]
-> +int sse_event_enable(struct sse_event *event)
+
+> +static int sse_test_wait_not_running_on_cpu(u32 evt, unsigned int cpu)
 > +{
+> +	struct sse_test_wait_status wait =3D { .evt =3D evt };
+> +	unsigned long timeout;
 > +	int ret =3D 0;
 > +
-> +	scoped_guard(mutex, &sse_mutex) {
-> +		if (READ_ONCE(sse_shutting_down))
-> +			return -ESHUTDOWN;
+> +	if (sse_event_is_global(evt))
+> +		return sse_test_wait_not_running(evt);
 > +
-> +		scoped_guard(cpus_read_lock) {
-> +			if (sse_event_is_global(event->evt_id)) {
-> +				ret =3D sse_event_enable_local(event);
-> +			} else {
-> +				ret =3D sse_event_setup_all_cpus(event,
-> +							       SBI_SSE_EVENT_ENABLE,
-> +							       SBI_SSE_EVENT_DISABLE);
-> +			}
-> +			event->enable_requested =3D !ret;
+> +	wait.attr_buf =3D kmalloc_obj(*wait.attr_buf, GFP_KERNEL);
+> +	if (!wait.attr_buf)
+> +		return -ENOMEM;
+> +
+> +	timeout =3D jiffies + HZ;
+> +	do {
+> +		ret =3D smp_call_function_single(cpu, sse_test_read_status_local,
+> +					       &wait, true);
+> +		if (ret || wait.ret) {
+> +			ret =3D ret ?: wait.ret;
+> +			break;
 > +		}
+> +		if (wait.status !=3D SBI_SSE_STATE_RUNNING)
+> +			break;
+> +		usleep_range(100, 200);
+> +	} while (time_before(jiffies, timeout));
+> +
+> +	if (!ret && wait.status =3D=3D SBI_SSE_STATE_RUNNING) {
+> +		sse_err("Timed out waiting for event %x on CPU %u\n", evt, cpu);
+> +		ret =3D -ETIMEDOUT;
 > +	}
+> +
+> +	kfree(wait.attr_buf);
 > +
 > +	return ret;
 > +}
-> +EXPORT_SYMBOL_GPL(sse_event_enable);
 
 [Severity: Medium]
-Can sse_event_setup_all_cpus() and sse_event_enable() return -EOPNOTSUPP
-while local event instances remain enabled in firmware?
+Can non-timeout failures in sse_test_wait_not_running_on_cpu() go
+unreported during the fast injection test?
 
-If the forward pass in sse_event_setup_all_cpus() enables the event on one
-CPU and fails on another (even with a non-fallback error such as -EINVAL),
-and the rollback SBI_SSE_EVENT_DISABLE call then fails with
-SBI_ERR_NOT_SUPPORTED (-EOPNOTSUPP), returning rollback_ret ?: ret
-overwrites ret with -EOPNOTSUPP.  Similarly, if any CPU was already
-enabled before sse_event_enable() was called (so it was not added to
-cpu_evt.changed) and another CPU fails with -EOPNOTSUPP,
-sse_event_enable() returns -EOPNOTSUPP without checking
-sse_event_is_enabled(event), telling clients that IRQ fallback is safe
-while firmware still has the SSE event enabled on at least one hart.
+Unlike sse_test_wait_not_running(), this function only logs sse_err() on
+-ETIMEDOUT.  If kmalloc_obj(), smp_call_function_single(), or
+sse_event_attr_read() fails when called from sse_run_fast_test_cpu(),
+sse_run_fast_test() returns without emitting a FAILED: line to dmesg, so
+run_sse_test.sh can report a false pass.
 
 [ ... ]
-> +struct sse_event *sse_event_register(u32 evt, u32 priority,
-> +				     sse_event_handler_fn *handler, void *arg)
+
+> +static int sse_test_handler(u32 evt, void *arg, struct pt_regs *regs)
 > +{
-[ ... ]
-> +	if (sse_event_is_global(evt)) {
-> +		unsigned long preferred_hart;
+> +	int ret =3D 0;
+> +	struct fast_test_arg *targ =3D arg;
+> +	u32 test_evt;
+> +	int cpu;
 > +
-> +		ret =3D sse_event_attr_get_no_lock(event->global,
-> +						 SBI_SSE_ATTR_PREFERRED_HART,
-> +						 &preferred_hart);
-> +		if (ret)
-> +			return sse_register_failed(event, ret);
+> +	atomic_inc(&sse_test_handler_count);
 > +
-> +		cpu =3D riscv_hartid_to_cpuid(preferred_hart);
-> +		if (cpu < 0 || !cpu_online(cpu)) {
-> +			cpu =3D cpumask_first(cpu_online_mask);
-
-[Severity: Medium]
-Can cpu_online(cpu) read past nr_cpu_ids when firmware reports
-preferred_hart =3D=3D INVALID_HARTID or a hart ID mapped at an index >=3D
-nr_cpu_ids?
-
-In arch/riscv/kernel/smp.c, __cpuid_to_hartid_map[NR_CPUS] initializes all
-NR_CPUS slots to INVALID_HARTID and riscv_hartid_to_cpuid() scans all
-NR_CPUS entries:
-
-arch/riscv/kernel/smp.c:riscv_hartid_to_cpuid() {
-	for (i =3D 0; i < NR_CPUS; i++)
-		if (cpuid_to_hartid_map(i) =3D=3D hartid)
-			return i;
-
-	return -ENOENT;
-}
-
-When nr_cpu_ids < NR_CPUS, unpopulated slots at index >=3D nr_cpu_ids still
-contain INVALID_HARTID, so riscv_hartid_to_cpuid(INVALID_HARTID) returns
-an index >=3D nr_cpu_ids rather than -ENOENT.  Passing cpu >=3D nr_cpu_ids =
-to
-cpu_online(cpu) triggers WARN_ON_ONCE(cpu >=3D small_cpumask_bits) in
-cpumask_check() (under CONFIG_DEBUG_PER_CPU_MAPS) and accesses
-cpu_online_mask out of bounds; checking cpu >=3D nr_cpu_ids before
-cpu_online(cpu) (as sse_event_set_target_cpu_nolock() does) avoids this.
-
-[ ... ]
-> +static int sse_cpu_teardown(unsigned int cpu)
-> +{
-> +	/* Only a regular CPU-offline callback may abort the CPUHP operation. */
-> +	bool regular_offline =3D READ_ONCE(sse_available) &&
-> +			       !READ_ONCE(sse_shutting_down);
-> +	unsigned int next_cpu;
-> +	struct sse_event *event, *tmp;
-> +	int first_error =3D 0;
-> +	int ret;
-> +
-> +	/* Do not dismantle CPU state while firmware can still deliver SSE. */
-> +	ret =3D sse_events_mask();
-> +	if (ret) {
-> +		pr_warn("Failed to mask SSE on CPU %u during teardown: %d\n",
-> +			cpu, ret);
-> +		if (READ_ONCE(sse_shutting_down))
-> +			atomic_set(&sse_teardown_failed, 1);
-> +		/* CPUHP installation rollback and state removal cannot fail. */
-> +		return regular_offline ? ret : 0;
+> +	/* Pairs with the argument publication in sse_run_fast_test_cpu(). */
+> +	if (!smp_load_acquire(&targ->args_ready)) {
+> +		sse_err("Received SSE event %x before its test arguments were publishe=
+d\n",
+> +			evt);
+> +		ret =3D -EINVAL;
+> +		goto complete;
 > +	}
 > +
-> +	list_for_each_entry_safe(event, tmp, &events, list) {
-> +		if (sse_event_is_global(event->evt_id))
+> +	test_evt =3D READ_ONCE(targ->evt);
+> +	cpu =3D READ_ONCE(targ->cpu);
+> +
+> +	if (evt !=3D test_evt) {
+> +		sse_err("Received SSE event id %x instead of %x\n", test_evt, evt);
+> +		ret =3D -EINVAL;
+> +	}
+
+[Severity: Low]
+Are test_evt and evt swapped in this sse_err() format string?  evt is the
+received event ID and test_evt is the expected ID.
+
+> +
+> +	if (!sse_event_is_global(evt) && cpu !=3D smp_processor_id()) {
+> +		sse_err("Received SSE event %d on CPU %d instead of %d\n", evt, smp_pr=
+ocessor_id(),
+> +			cpu);
+> +		ret =3D -EINVAL;
+> +	}
+> +
+> +complete:
+> +	WRITE_ONCE(targ->args_ready, false);
+> +	/* Publish handler-side checks before waking the waiting CPU. */
+> +	smp_store_release(&targ->completion, true);
+> +
+> +	return ret;
+> +}
+> +
+> +static int sse_run_fast_test_cpu(struct fast_test_arg *test_arg,
+> +				 struct sse_event *event, u32 evt, int cpu)
+> +{
+> +	unsigned long timeout;
+> +	int ret;
+> +
+> +	WRITE_ONCE(test_arg->completion, false);
+> +	WRITE_ONCE(test_arg->args_ready, false);
+> +	WRITE_ONCE(test_arg->evt, evt);
+> +	WRITE_ONCE(test_arg->cpu, cpu);
+> +	/* Publish all arguments before firmware can inject on another hart. */
+> +	smp_store_release(&test_arg->args_ready, true);
+> +
+> +	ret =3D sse_test_inject_event(event, evt, cpu);
+> +	if (ret) {
+> +		sse_err("event %s injection failed, err %d\n",
+> +			sse_evt_name(evt), ret);
+> +		return ret;
+> +	}
+> +
+> +	timeout =3D jiffies + HZ / 100;
+> +	/* We can not use <linux/completion.h> since they are not NMI safe */
+> +	/* Pairs with the handler's completion publication. */
+> +	while (!smp_load_acquire(&test_arg->completion) &&
+> +	       time_before(jiffies, timeout))
+> +		cpu_relax();
+> +	/* Acquire the handler's checks even if the loop observed a timeout. */
+> +	if (!smp_load_acquire(&test_arg->completion)) {
+> +		sse_err("Failed to wait for event %s completion on CPU %d\n",
+> +			sse_evt_name(evt), cpu);
+> +		return -ETIMEDOUT;
+> +	}
+> +
+> +	return sse_test_wait_not_running_on_cpu(evt, cpu);
+> +}
+> +
+> +static void sse_run_fast_test(struct fast_test_arg *test_arg,
+> +			      struct sse_event *event, u32 evt)
+> +{
+> +	int cpu;
+> +
+> +	if (sse_event_is_global(evt)) {
+> +		/* Keep the selected target online through injection and completion. */
+> +		cpu_hotplug_disable();
+> +		for_each_online_cpu(cpu) {
+> +			if (sse_run_fast_test_cpu(test_arg, event, evt, cpu))
+> +				break;
+> +		}
+> +		cpu_hotplug_enable();
+> +		return;
+> +	}
+> +
+> +	guard(cpus_read_lock)();
+> +	for_each_online_cpu(cpu) {
+> +		if (sse_run_fast_test_cpu(test_arg, event, evt, cpu))
+> +			return;
+> +	}
+> +}
+> +
+> +static void sse_test_injection_fast(void)
+> +{
+[ ... ]
+> +		for (j =3D 0; j < RUN_LOOP_COUNT; j++)
+> +			sse_run_fast_test(&fast_test_arg, event, evt);
+> +		pr_info("Finished testing event %s\n", sse_evt_name(evt));
+
+[Severity: Medium]
+Can a timeout or error in sse_run_fast_test_cpu() race with an in-flight
+handler across the remaining RUN_LOOP_COUNT iterations?
+
+In sse_run_fast_test_cpu(), jiffies + HZ / 100 is only 1 jiffy when
+CONFIG_HZ_100=3Dy, which can expire on the next timer tick in near-zero
+elapsed time, and the timeout return path skips
+sse_test_wait_not_running_on_cpu().  Because sse_run_fast_test() returns
+void and drops the error, sse_test_injection_fast() continues all 1,000
+iterations, immediately overwriting the shared static fast_test_arg while
+the delayed SSE handler on the timed-out CPU may still be executing and
+reading or writing fast_test_arg.  Repeating a 1-second timeout across
+1,000 iterations can also stall module load for up to 1,000 seconds.
+
+[ ... ]
+
+> +struct priority_test_arg {
+> +	unsigned long evt;
+> +	struct sse_event *event;
+> +	bool called;
+> +	bool enable_attempted;
+> +	u32 prio;
+> +	struct priority_test_arg *next_evt_arg;
+> +	void (*check_func)(struct priority_test_arg *arg);
+> +};
+
+[Severity: Low]
+This isn't a bug, but check_func in struct priority_test_arg is never
+used.
+
+[ ... ]
+
+> +static void sse_test_injection_priority_arg(struct priority_test_arg *ar=
+gs, unsigned int args_size,
+> +					    sse_event_handler_fn handler, const char *test_name)
+> +{
+> +	unsigned int i;
+> +	unsigned long timeout;
+> +	int ret;
+> +	int target_cpu;
+> +	struct sse_event *event;
+> +	struct priority_test_arg *arg, *first_arg =3D NULL, *prev_arg =3D NULL;
+> +
+> +	pr_info("Starting SSE priority test (%s)\n", test_name);
+> +	/* Keep the complete priority chain on one CPU. */
+> +	migrate_disable();
+> +	target_cpu =3D smp_processor_id();
+> +
+> +	for (i =3D 0; i < args_size; i++) {
+> +		arg =3D &args[i];
+> +
+> +		if (!sse_test_can_inject_event(arg->evt))
 > +			continue;
 > +
-> +		scoped_guard(preempt)
-> +			ret =3D sse_teardown_event(event, cpu);
-> +		if (ret && !first_error)
-> +			first_error =3D ret;
-> +		sse_release_cleanup_event(event);
-> +		if (ret && regular_offline)
-> +			goto restore_cpu;
-> +	}
-[ ... ]
-> +	if (first_error) {
-> +		/* An offline CPU is not revisited when this CPUHP state is removed. */
-> +		atomic_set(&sse_teardown_failed, 1);
-> +	}
+> +		WRITE_ONCE(arg->called, false);
+> +		WRITE_ONCE(arg->next_evt_arg, NULL);
+> +		WRITE_ONCE(arg->event, NULL);
+> +		WRITE_ONCE(arg->enable_attempted, false);
 > +
-> +	return 0;
-> +
-> +restore_cpu:
-> +	/*
-> +	 * CPUHP leaves this CPU online when teardown returns an error. Restore
-> +	 * every client-owned local event before making SSE delivery visible ag=
-ain.
-> +	 */
-> +	ret =3D sse_restore_local_events(cpu);
-> +	if (!ret)
-> +		ret =3D sse_events_unmask();
-> +	if (ret) {
-> +		atomic_set(&sse_teardown_failed, 1);
-> +		pr_warn("Failed to restore SSE after aborting CPU %u offline: %d\n",
-> +			cpu, ret);
-> +	} else {
-> +		pr_warn("Aborted CPU %u offline after SSE teardown failed: %d\n",
-> +			cpu, first_error);
-> +	}
-> +
-> +	return first_error;
-> +}
-
-[Severity: High]
-What happens in sse_cpu_teardown() when a post-boot _cpu_up() fails at a
-hotplug state after CPUHP_AP_RISCV_SSE_ONLINE and rolls back?
-
-After sse_init() sets sse_available =3D true, regular_offline is true during
-a post-boot CPU-up rollback.  If a teardown call fails in
-sse_cpu_teardown() during that rollback, jumping to restore_cpu
-re-registers and re-enables local events, unmasks SSE on the hart, leaves
-sse_teardown_failed unset if restore_cpu succeeds, and returns non-zero
-first_error.  In kernel/cpu.c, returning an error from a teardown callback
-during rollback triggers WARN_ON_ONCE(st->rollback) in cpuhp_thread_fun()
-and stops remaining AP teardown callbacks, while cpuhp_up_callbacks()
-proceeds to take the CPU down via takedown_cpu() with SSE unmasked and
-events still registered in firmware.  Similarly, if sse_events_mask()
-fails during a post-boot rollback, sse_cpu_teardown() returns ret without
-setting sse_teardown_failed.
-
-> +static int sse_pm_notifier(struct notifier_block *nb, unsigned long acti=
-on,
-> +			   void *data)
-> +{
-> +	int ret;
-> +
-> +	WARN_ON_ONCE(preemptible());
-> +
-> +	switch (action) {
-> +	case CPU_PM_ENTER:
-> +		ret =3D sse_events_mask();
-> +		break;
-> +	case CPU_PM_EXIT:
-> +	case CPU_PM_ENTER_FAILED:
-> +		if (READ_ONCE(sse_shutting_down))
-> +			return NOTIFY_OK;
-> +		ret =3D sse_events_unmask();
-> +		break;
-> +	default:
-> +		return NOTIFY_DONE;
-> +	}
-> +
-> +	if (ret)
-> +		return notifier_from_errno(ret);
-> +
-> +	return NOTIFY_OK;
-> +}
-
-[Severity: High]
-Does sse_pm_notifier() unmask SSE on a CPU before sse_cpu_online() has
-initialized it or after sse_cpu_teardown() has already masked it?
-
-sse_pm_notifier() unconditionally calls sse_events_unmask() on CPU_PM_EXIT
-and CPU_PM_ENTER_FAILED whenever sse_shutting_down is false, without
-checking whether SSE is currently active on this CPU:
-
-_cpu_down()
-  /* CPUHP_AP_RISCV_SSE_ONLINE */
-  sse_cpu_teardown()
-    sse_events_mask()
-    /* tears down local events, migrates global events */
-  /* cpuhp/%u parks at CPUHP_AP_ONLINE_IDLE; idle task runs until
-   * takedown_cpu() at CPUHP_TEARDOWN_CPU (above CPUHP_AP_CPU_PM_STARTING)
-   */
-  do_idle()
-    cpuidle_idle_call()
-      cpu_pm_enter()
-      cpu_pm_exit()
-        sse_pm_notifier(..., CPU_PM_EXIT, ...)
-          sse_events_unmask()  <-- unmasks SSE after teardown
-
-The same premature unmasking can happen on CPU_PM_EXIT before
-sse_cpu_online() runs (between cpu_pm_register_notifier() and
-cpuhp_setup_state() in sse_init(), or on a newly onlined CPU idling at
-CPUHP_AP_ONLINE_IDLE before cpuhp/%u reaches CPUHP_AP_RISCV_SSE_ONLINE,
-before arch_sse_init_cpu() has set __sbi_sse_entry_task), or after an
-aborted CPU offline where sse_restore_local_events() failed and
-intentionally left the hart masked.
-
-[ ... ]
-> +/*
-> + * Mask all CPUs and unregister all events on reboot or kexec.
-> + */
-> +static int sse_reboot_notifier(struct notifier_block *nb, unsigned long =
-action,
-> +			       void *data)
-> +{
-> +	int ret;
-> +
-> +	scoped_guard(mutex, &sse_mutex) {
-> +		if (!sse_shutting_down) {
-> +			WRITE_ONCE(sse_shutting_down, true);
-> +			ret =3D cpu_pm_unregister_notifier(&sse_pm_nb);
-> +			if (ret) {
-> +				pr_warn("Failed to unregister CPU PM notifier: %d\n",
-> +					ret);
-> +				atomic_set(&sse_teardown_failed, 1);
-> +			}
-> +			/* Drain CPU PM callbacks and client enables before teardown. */
-> +			synchronize_rcu();
-> +			cpuhp_remove_state(CPUHP_AP_RISCV_SSE_ONLINE);
-> +		}
-> +	}
-> +
-> +	/* Normal kexec preserves firmware state but discards old kernel memory=
-. */
-> +	if (kexec_in_progress && atomic_read(&sse_teardown_failed))
-> +		panic("SSE teardown failed; refusing unsafe kexec");
-> +
-> +	return NOTIFY_OK;
-> +}
+> +		event =3D sse_test_event_register(arg->evt, arg->prio, handler,
+> +						(void *)arg);
 
 [Severity: Medium]
-Can setting sse_shutting_down in sse_reboot_notifier() without holding
-cpus_read_lock() race with an in-progress sse_cpu_teardown() or
-sse_cpu_online() and trigger a kexec panic?
+Can calling sse_test_event_register() (and the subsequent SSE APIs) inside
+migrate_disable() without first disabling CPU hotplug cause an ABBA
+deadlock with CPU hotplug teardown?
 
-Normal CPU hotplug callbacks hold cpus_write_lock() but not sse_mutex, and
-reboot notifiers run before migrate_to_reboot_cpu() disables CPU hotplug:
+CPU0 (target_cpu)                 CPU1
+-----------------                 ----
+migrate_disable()
+                                  _cpu_down(target_cpu)
+                                    cpus_write_lock()
+                                    ...
+                                    sched_cpu_wait_empty()
+                                      balance_hotplug_wait()
+                                        /* waits for !rq_has_pinned_tasks(r=
+q) */
+sse_test_event_register()
+  sse_event_register()
+    mutex_lock(&sse_mutex)
+    cpus_read_lock()
 
-CPU0 (sse_cpu_teardown)           CPU1 (sse_reboot_notifier)
-regular_offline =3D true;
-...
-                                  mutex_lock(&sse_mutex);
-                                  WRITE_ONCE(sse_shutting_down, true);
-sse_event_set_target_cpu_nolock()
-  sse_event_enable_local()
-    /* returns -ESHUTDOWN */
-goto restore_cpu;
-sse_restore_local_events()
-  sse_event_enable_local()
-    /* returns -ESHUTDOWN */
-atomic_set(&sse_teardown_failed, 1);
-                                  cpuhp_remove_state(...);
-                                  if (kexec_in_progress &&
-                                      atomic_read(&sse_teardown_failed))
-                                    panic(...);  <-- panics on kexec
+ *** DEADLOCK ***
 
-Even when no firmware call fails, sse_shutting_down flipping to true in
-the middle of sse_cpu_teardown() causes sse_event_enable_local() to fail
-with -ESHUTDOWN during global event migration and restore_cpu rollback,
-leaving SSE masked on the CPU, setting sse_teardown_failed, and panicking
-if kexec_in_progress is set.
+sse_event_register(), sse_event_set_target_cpu(), sse_event_enable(),
+sse_event_disable(), and sse_event_unregister() each acquire sse_mutex and
+cpus_read_lock() and release them on return.  Because migrate_disable()
+pins the task to target_cpu without blocking CPU hotplug, _cpu_down() can
+acquire cpus_write_lock() between any two SSE calls, run
+sse_cpu_teardown() on target_cpu mid-test, and then block in
+balance_hotplug_wait() waiting for the pinned task to call
+migrate_enable(), while CPU0 blocks in cpus_read_lock() holding sse_mutex.
+
+Calling cpu_hotplug_disable() before migrate_disable() (and
+cpu_hotplug_enable() after migrate_enable()) avoids this lock inversion.
+
+[ ... ]
+
+> +release_events:
+> +
+> +	for (i =3D 0; i < args_size; i++) {
+> +		arg =3D &args[i];
+> +		event =3D arg->event;
+> +		if (!event)
+> +			continue;
+> +
+> +		ret =3D sse_test_wait_not_running_on_cpu(arg->evt, target_cpu);
+> +		if (ret)
+> +			sse_err("Event %s did not complete, err %d\n",
+> +				sse_evt_name(arg->evt), ret);
+> +
+> +		if (arg->enable_attempted) {
+> +			ret =3D sse_event_disable(event);
+> +			if (ret) {
+> +				sse_err("Failed to disable event %s, err %d\n",
+> +					sse_evt_name(arg->evt), ret);
+> +				sse_test_queue_cleanup(event);
+> +				WRITE_ONCE(arg->event, NULL);
+> +				WRITE_ONCE(arg->enable_attempted, false);
+> +				continue;
+> +			}
+> +		}
+> +
+> +		ret =3D sse_test_event_unregister(event);
+> +		if (ret) {
+> +			sse_err("Failed to unregister event %s, err %d\n",
+> +				sse_evt_name(arg->evt), ret);
+> +			continue;
+> +		}
+> +
+> +		WRITE_ONCE(arg->event, NULL);
+> +		WRITE_ONCE(arg->enable_attempted, false);
+> +	}
+
+[Severity: Low]
+Does the release_events loop leave stale pointers in priority_test_arg
+when disable or unregister fails?
+
+When sse_test_event_unregister() fails, it queues event for deferred
+destruction via sse_test_queue_cleanup(), but the error branch executes
+continue before clearing arg->event and arg->enable_attempted.  In
+addition, teardown never clears arg->next_evt_arg, so if an event fails to
+disable or unregister while later events in the chain are unregistered, a
+late handler invocation on the retained event will still see a non-NULL
+targ->next_evt_arg and inject next->evt after that successor has been
+unregistered.
+
+[ ... ]
+
+> +static int sse_stress_test_layer(int layer)
+> +{
+> +	struct sse_event *event;
+> +	int inject_count, handler_count;
+> +	int ret, target_cpu, unregister_ret;
+> +
+> +	if (layer < 0 || layer >=3D ARRAY_SIZE(stress_handlers))
+> +		return -EINVAL;
+> +
+> +	pr_info("Starting SSE stress layer %d (%s)\n",
+> +		layer, stress_layer_names[layer]);
+> +
+> +	memset(&stress_ctx, 0, sizeof(stress_ctx));
+> +	stress_ctx.evt_id =3D SBI_SSE_EVENT_LOCAL_SOFTWARE_INJECTED;
+> +	stress_ctx.layer =3D layer;
+> +	WRITE_ONCE(stress_ctx.running, true);
+> +	atomic_set(&stress_ctx.inject_count, 0);
+> +	atomic_set(&stress_ctx.handler_count, 0);
+> +	atomic_set(&stress_ctx.handler_errors, 0);
+> +	init_waitqueue_head(&stress_ctx.wait_q);
+> +
+> +	event =3D sse_test_event_register(stress_ctx.evt_id, 0,
+> +					stress_handlers[layer], &stress_ctx);
+> +	if (IS_ERR(event)) {
+> +		sse_err("Failed to register stress event, err %ld\n",
+> +			PTR_ERR(event));
+> +		return PTR_ERR(event);
+> +	}
+
+[Severity: Medium]
+Should sse_stress_test_layer() skip rather than fail when
+sse_test_event_register() returns -EEXIST?
+
+Unlike sse_test_injection_fast() and sse_test_injection_priority_arg(),
+which skip events that are already registered (-EEXIST),
+sse_stress_test_layer() and sse_stress_test_all_layers() log FAILED: via
+sse_err() on -EEXIST.  Because run_sse_test.sh checks for FAILED: before
+SKIP:, stress=3D1 or stress=3D2 exits with failure (1) instead of SKIP (4)
+when SBI_SSE_EVENT_LOCAL_SOFTWARE_INJECTED is already registered by
+another user.
+
+> diff --git a/tools/testing/selftests/riscv/sse/run_sse_test.sh b/tools/te=
+sting/selftests/riscv/sse/run_sse_test.sh
+> new file mode 100644
+> index 0000000000000..e70a2fd14b05e
+> --- /dev/null
+> +++ b/tools/testing/selftests/riscv/sse/run_sse_test.sh
+> @@ -0,0 +1,59 @@
+> +#!/bin/bash
+> +# SPDX-License-Identifier: GPL-2.0
+
+[Severity: Low]
+Should run_sse_test.sh be committed with mode 100755 instead of 100644?
+
+Because run_sse_test.sh is listed in TEST_PROGS without executable
+permissions, direct invocation (such as ./run_sse_test.sh stress=3D1) fails
+with permission denied, and tools/testing/selftests/kselftest/runner.sh
+emits "Warning: file run_sse_test.sh is not executable" and takes a
+fallback path that omits $kselftest_cmd_args.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202070003.4249=
-1-12-zhangzhanpeng.jasper@bytedance.com?part=3D4
+1-12-zhangzhanpeng.jasper@bytedance.com?part=3D9
