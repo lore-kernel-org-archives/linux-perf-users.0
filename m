@@ -1,68 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796176386;
-	b=t2u2OW3npD24pGIfglTlC5VsFo/B9uVz/s0YTH3Z8e9vg99uULk+QrLoxcmsBtVLVlft
-	 FsXKfWeoCcmRCqXuDjL+L1mwbwZGEeU55e+/69qKc4itkNCWR4IGCOIf/DZwLr1UMU1e6
-	 91fEZLD2D11DMmf6QVfb+P60fnDcxY7gfb655TDblYxHSvTjwKF5Ahhy6e2l6flTjN9g1
-	 y+4LSouUJgJqnXX8umjvjHsDV8CySUdsfGCjQxn/3V72dSmMev0fJMbvESq/2Hu3Y2ldv
-	 paGGvpuwWbYehd+gVYrZcUiK/4ex1tZWaZlBGzvd7ASzvfgrw/giA+VsXZPDphIEtqg==
+	t=1796179166;
+	b=IzX9tKmfxYURc8qWLKTMZ22lBUH0E3cZjyauuPmRThe7irLG+QtpcsCBndxcQMmxXCxf
+	 9oKqHcbId7a6nPwv4lzE3VZM5NVzP69XRlOiEulRnKDW78ElxeYQQAWyeZ97XklBxE6lC
+	 jMTr5GI5lXVsvPkmOCbz+0aVzvsqDZVxR6bK650l/b6Typ273/t8xmPtkh9xJ2ACF7Ifn
+	 vp4SJZaGlWwHY2EAEVwfnXunmA/rboGZxMTrkq4bhje2zwDomJu58heQaRiAFAkdCLKrw
+	 0QzMk8nqF3oujhsbRCWS1lN4Pw9eof2oCpUfwj+uiJBk4tVTUh91HYV6tMYyzKRpXKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796176386;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=HovSXyhpCXHNQrRQasodPPXWKuYBeADfJUNITBB03qQ=;
-	b=giGnlwnD/jOL3ibJgevQ8eyv4curLpm1+ti2hj5WJYt9ixKdVpqYfPbau+OXZCIetuC/
-	 teK4obAG6qznhp4jLQrlOYm26G5MDj6+Zdrk8DW/nonZbs+MYIY0oj4JND1S/IFKcYbcC
-	 UwDQQcNJjK8hWdvIK0z/lF4b47EmD1WsC7vdeI0z8v2j89u9yOUd3U0/vBretWBuI1R+U
-	 GGmSpqs0D5V+gXayVdGuGlLhxUpXm8higQ9qNbW6KauOJFULDX5XuOtnhcYiwBSVPTgy2
-	 QOJKMBsqH7tDNhYMXNKCebzJlDGcWy1cYEsHQOYruTcw5+eYlDm3YJKG/xAyixVH56w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179166;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=7538wh6lHdPxkv7SFvxWaBwBgEWsRXn/rkng1lbJ71E=;
+	b=ka+CYkUdq7WJetO7I+uYdiGL+nkaTv0R78nxw6v/dUzPw4A+SwjfVSh+O41DLh4dQ4Xh
+	 1QuayQuxnqLHTWOvavU4wHBFYrzNSA9wGEOC1zLjR2oyYDcRKE/xemJWcy3oD7IoF8riN
+	 zGm5JadGPAP45u8tuHBW20wP0AqYH9JidZYR6aFuAu1wY2iaw31RUibJp4sK6eKzNcXWi
+	 OoyjYdtxuhnxg2Y0Goo/3uCURdUgWRh0TBPNtE2kTRlIE02R6mWOETCSu80KmqFVvHNpj
+	 9QfxTHjroSrppjeHYL4Yjb1EqgwhXkFwHgZ3u/c/Oty7ot6aEZltehxOdP/q0tjiHKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dINxgqr+;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hZVJ40F8;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A27D606A31A;
-	Wed,  2 Dec 2026 01:53:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A27D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E646606A32E
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 02:39:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E646606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dINxgqr+
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hZVJ40F8
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f04561ee04so72630965ad.1
+        for <linux-perf-users@vger.kernel.org>; Tue, 01 Dec 2026 18:39:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796176387; x=1827712387;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=HovSXyhpCXHNQrRQasodPPXWKuYBeADfJUNITBB03qQ=;
-  b=dINxgqr+GDF5htB9thpLO4F/MEopg2uhZV8W+MraCHCz+tFnErbLFzoP
-   2GwsQqBFaCadj0CWU9zACVr798bqxAeQKPciDappZbZ6/Bt9RsJGFMIkX
-   pQ7Pmy6t01c0lEwY4ZnEp2O7HQJ8EiED+jI3zO75KjhNbRRGFQ266du6m
-   5Gf3V6suPelQFHerWgvRIEzqVfjwmaDbyFGnwfLcab0YX4EyBbDMn94GV
-   7ciaxWkyDeGJYcFnOzb1iMqBJKwtJfv/arX7hZYwGn5jfyGQ64doZ4lRV
-   Lsr/dJVf+Qss3flzN4YwhM+lpGUKqnIyiiwbALgygcWUBfOQNau/zxjFL
-   A==;
-X-CSE-ConnectionGUID: Uftk6Cp3S2eCY0N5gGU9AQ==
-X-CSE-MsgGUID: Nr+x3hDpRkqvtY9mTtCP6A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4985201"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4985201"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 17:53:06 -0800
-X-CSE-ConnectionGUID: oO11bRS7RWWj+/dV+e6tOg==
-X-CSE-MsgGUID: wSaj19JJTDG2uFbFim1jwg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4844641"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 17:53:00 -0800
-Message-ID: <392a079e-3148-4154-973b-7b1f319c8fb5@linux.intel.com>
-Date: Wed, 2 Dec 2026 09:52:57 +0800
+        d=google.com; s=20260707; t=1796179164; x=1796783964; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7538wh6lHdPxkv7SFvxWaBwBgEWsRXn/rkng1lbJ71E=;
+        b=hZVJ40F88L0AADgAmdTgwrBQ9J+zHRt0dmZ1dmvPAKWBLmVLbTUJbawFaaJt4tFa9x
+         v/TTvCnUR25v1parAkCyjXaUSHUF/fwdla4NybLwZENacKAmRjWE5qzA/Q9W/3rHCpfR
+         qbZsJfu8s78zfTVkc4PHQ/VRmgWv7HjWj2GvEvmxetm80kBNlpm7oSvbx0ov9j157fpW
+         ZgoKYdrzfSS40CO1Gc5TjgYcStxpbT4LwBf2hik04N+HeuR2Xtdu7pi9KflakdiXcets
+         J37o2Q7wzIHEuz8G+OySMcMIs8vsE37JUWAvK4eJgGlguPnGz0bJTWY9E5d5G1bC2Obr
+         UMcg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796179164; x=1796783964;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7538wh6lHdPxkv7SFvxWaBwBgEWsRXn/rkng1lbJ71E=;
+        b=S18b/V/mKHhsp+Biz+VQpRLxPYI/NeW2GTPIt6WyWwGaGpMOMqPlJUx/LF2yWHPjRD
+         kNTOLQYyiq64t1RDkwgPuwpqPDb2vs3g0L6Q4VfUeHi6ZZXtC0UJC/EphxKjfWpGNl46
+         qlWm9MOjpnpdrWl48K70B+32LJlOfEhVVOkVh470OQMdPTiqyXob8TQ8oIMQvrqQrlSU
+         8ap7PqoK5xs//I92vi+GcHx1StBThe36qzca5C3Yetisrxdxjj3sRnuhfsiL713zT5xp
+         NjbChom6Xfo2nTXBBjEVmOCsHSqez+knbblMHbN4vV/R6GUgxlcVZ2lW2Y6XunjujNx8
+         DpDw==
+X-Forwarded-Encrypted: i=1; AL+hErG04IxDS0nZW+sg8dCuHqsp1nyhuPizJIhyomcXLlE1jig56FOAYjKEO6IV8CBEenp8f/4opfy+HcAlidp5VBfz@vger.kernel.org
+X-Gm-Message-State: APuU4Z96V0iueGfRn/eukbsuDu9uLQ0xPM0F3leiF7UKXOOhZmx6SKcZ
+	xR4OnLNld4HZV+7UcwL5Lz+GurnScPEhrD0mbM17UPUgbBhnEWlqsTOVGVMp2+gcRGTBHtJyVP3
+	brbskW0fO3H7IJGg+dpB3Kw==
+X-Received: from plfn18.prod.google.com ([2002:a17:902:e552:b0:2f0:424a:82c6])
+ (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:903:19cb:b0:2ed:2afa:9221 with SMTP id d9443c01a7336-2f03f1707f5mr410930735ad.27.1796179163990;
+ Tue, 01 Dec 2026 18:39:23 -0800 (PST)
+Date: Wed,  2 Dec 2026 02:39:07 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -71,273 +75,317 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] perf/x86/amd/core: Handle overflows of counters
- stopped by a throttle
-To: Oancea Catalin <john3@mailbox.org>, Peter Zijlstra
- <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>
-Cc: Kan Liang <kan.liang@linux.intel.com>, Mark Rutland
- <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Thomas Gleixner <tglx@kernel.org>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- Ravi Bangoria <ravi.bangoria@amd.com>
-References: <20261201163432.44692-1-john3@mailbox.org>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261201163432.44692-1-john3@mailbox.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202023920.595207-1-jthoughton@google.com>
+Subject: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
+ current->mm is NULL
+From: James Houghton <jthoughton@google.com>
+To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Arnd Bergmann <arnd@arndb.de>
+Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	David Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>, 
+	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
+	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
+	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
+	linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
+	kvm@vger.kernel.org, io-uring@vger.kernel.org, 
+	James Houghton <jthoughton@google.com>
+Content-Type: text/plain; charset="UTF-8"
+
+Hi everyone,
+
+This series comes out of a set of bugs that were found in KVM where the
+kernel can sometimes write to a random process's user memory[1]. Sean's
+KVM fixes for those have since been merged, e.g. commit 2520694e6048
+("KVM: Reject user accesses to guest memory if current->mm != kvm->mm").
+They are still required with this series, as they also handle the case
+where the VM is destroyed from another process, which this series can't
+detect.
+
+We hit one of the KVM bugs in production, and it was challenging to
+debug. This series makes such bugs, where the kernel is doing uaccess
+without an mm, much more obvious.
+
+The beginning of this series includes fixes for similar bugs found
+through static analysis with Claude Opus 5.5.
+
+The main change in v2 is where the new check lives. Following Arnd's
+suggestion[2], it is now in access_ok() itself, plus the masked user
+access paths and the unchecked __copy_{from,to}_user{,_inatomic}()
+accessors, instead of in each generic copy helper. This covers more
+(e.g. get_user(), put_user() and clear_user() on most architectures),
+and makes most new user access code get the check automatically. See
+"Changes in v2" below for the full list.
+
+I've also taken the liberty of dropping the "RFC" label from this
+series. :)
+
+The Cc list is wide because the fixes at the start of the series touch
+several subsystems: xtensa/nios2 (patch 1), btrfs (patch 2), BPF
+(patches 3 and 6), tracing (patches 4 and 7), perf (patch 5) and
+powerpc (patch 8). They're included because the new warning in patches
+10-12 would otherwise fire on those paths. The core uaccess change is in
+patches 9-12.
+
+== Introduction ==
+
+Accessing user memory from a task that has no mm is always a bug. This
+can happen from a kernel thread that is not using kthread_use_mm(), or
+from a task that has already gone through exit_mm(), e.g. when the last
+reference to a file is dropped at exit and its release handler runs
+from exit_task_work(). For example, KVM's nVMX code could write to guest
+memory while a vCPU was being freed during VM destruction[1], and other
+drivers may have similar bugs.
+
+Such an access does not reliably fail. The user portion of the address
+space belongs to whatever mm happens to be lazily loaded, if any. If
+the access faults, the fault handler refuses to handle it and the copy
+fails, but if the page is already mapped, the access silently reads or
+writes another task's memory.
+
+== Fixes ==
+
+Patches 1-8 fix or prepare places that would access user memory without
+an mm, or that would otherwise trigger the new warning:
+
+ - Patch 1 makes xtensa and nios2 implement 8-byte __get_user() and
+   __put_user() with raw_copy_{from,to}_user(), so that the generic
+   kernel nofault accessors, which use them on kernel addresses, don't
+   hit the new check.
+
+ - Patch 2 fixes btrfs's io_uring encoded read completion, which copies
+   to the submitter's user memory even when io_uring runs it canceled
+   from a kworker, e.g. after the submitter exited. (The equivalent
+   scsi_bsg fix from v1 has been merged.)
+
+ - Patch 3 makes the sleepable BPF user copy helpers fail when
+   current->mm is NULL, e.g. for bpf_wq callbacks or lsm.s programs
+   running from kernel threads or exiting tasks.
+
+ - Patches 4 and 5 make stack_trace_save_user() (ftrace's
+   userstacktrace option) and get_perf_callchain() (bpf_get_task_stack()
+   on the current task) use is_user_task(), so that they don't unwind
+   the user stack of PID 1 before exec, usermode helpers before exec,
+   or tasks that have gone through exit_mm().
+
+ - Patches 6-8 make the users of the user nofault helpers that run in
+   whatever context they're attached to (BPF tracing helpers, probe
+   events, event filters, synthetic events and powerpc's BHRB decoding)
+   check for an mm themselves. A missing mm there isn't a kernel bug, so
+   these must not trigger the new warning. Patch 9 documents that
+   requirement in the nofault helpers; their other users run in process
+   context, where a missing mm would be a bug, and now get the warning.
+
+== The New WARN ==
+
+The rest of the series makes user accesses WARN_ON_ONCE() and refuse the
+access when current->mm is NULL:
+
+ - Patch 10 adds the check to access_ok(): the generic version, and the
+   arm64 and riscv ones. __access_ok() stays a plain range check, for
+   callers like copy_from_user_nofault() that handle a missing mm
+   themselves. This covers copy_{to,from}_user() where masked user
+   access isn't used, user_access_begin() and everything built on it,
+   and get_user(), put_user() and clear_user() on the architectures that
+   use access_ok() for them.
+
+ - Patch 11 adds the check to the callers of mask_user_address() and
+   masked_user_*_access_begin() (x86-64 and powerpc), which don't call
+   access_ok(). There are about a dozen of them.
+
+ - Patch 12 adds the check to the unchecked accessors,
+   __copy_{from,to}_user() and __copy_{from,to}_user_inatomic(), which
+   rely on an access_ok() done beforehand, possibly from a different
+   context. This is the path KVM's guest memory accessors took. I'm
+   preparing a separate series that removes these accessors, as Arnd
+   suggested, after which these checks can go away. I've uploaded a
+   draft here[3].
+
+With defconfig + KVM, patches 10-12 grow vmlinux by +11,702 B (+0.027%)
+on x86_64 and +65,428 B (+0.15%) on arm64. v1's last patch, which moved
+the warning out of line, is dropped: it would save ~25 KB of __bug_table
+on arm64 (but add ~4 KB of text, and ~3 KB overall on x86_64), at the
+cost of warning only once system-wide, and of fuzzers like syzkaller
+reporting every such bug as a warning in the same helper, instead of
+in its caller.
+
+What's still not covered: x86's get_user()/put_user(), which do their
+own range check in assembly, a few architecture-specific paths that call
+__access_ok() directly (e.g. on alpha and sparc32), and arch code that
+calls __get_user()/__put_user() without access_ok(), mostly trap
+handlers for user-mode faults. I haven't found any of those that can run
+without an mm.
+
+The check also cannot catch a valid mm that isn't the one the caller
+expects, e.g. when a file's release or ioctl handlers run in a
+different process than the one that created it. Code that keeps user
+addresses belonging to a specific mm still has to compare current->mm
+against that mm itself, as KVM now does[1].
+
+== Performance ==
+
+I measured the overhead of the new check with syscall microbenchmarks
+on a two-socket Haswell server (Xeon E5-2696 v3, PTI enabled). I
+compared v7.4-rc5 with and without this series. Each benchmark runs in
+a tight loop pinned to one CPU, 10 times. The numbers are the median
+kernel-mode cycles and instructions per operation, from
+perf stat -e cycles:k,instructions:k:
+
+                                  v7.4-rc5        + this series
+  benchmark                     cycles  insns    cycles    insns
+  getppid() (no user access)      1293    266     -0.9%       +0
+  read(/dev/zero, 1B)             1434    501     -1.0%       +5
+  read(/dev/zero, 64B)            1442    509     -1.4%       +5
+  pipe write + read, 8B           3165   1627     -1.2%       +8
+  fstat()                         1547    705     +1.7%       +3
+  uname()                         1439    484     +0.6%       +3
+  getrusage()                     1928   1283     -0.5%       +3
+  rt_sigaction()                  1348    492     +0.7%       +7
+  poll(), 64 fds                  6816   8000     +1.1%      +11
+  readv(/dev/zero), 16 x 8B       1913   1921     +1.7%     +100
+  signal delivery + sigreturn     7038   4329     -0.2%      +21
+  pipe ping-pong, 2 tasks/CPU    14634  12985     -0.2%      +19
+
+The check adds about 3-5 instructions per user access (loading
+current->mm, testing it and a branch that isn't taken), so the
+readv() case, which makes 16+ small user accesses, adds about 100. I
+couldn't measure any change in cycles: the deltas range from -1.4% to
++1.7%, with no consistent sign, and are within the run-to-run spread
+(0.3-5%). Wall time didn't change measurably either.
+
+For comparison, I also measured making the x86 lazy TLB mode eager,
+i.e. making enter_lazy_tlb() switch to init_mm, so that a task without
+an mm couldn't reach any user mapping at all. I tested it with and
+without an exception for the idle task, and counted system-wide so
+that work done in the idle task and in kernel threads is included:
+
+                                  v7.4-rc5        eager       eager,
+  benchmark                     cycles  insns                idle lazy
+  pipe ping-pong, 2 CPUs         28814  18794    +5.8%/+408   0.0%/+26
+  1us nanosleep() loop           13775   8616   +10.0%/+244   +3.5%/+51
+
+Each time a CPU goes idle and wakes up, the eager switch costs about
+200 instructions and 900-1400 cycles, even though with PTI the CR3
+write on kernel entry is already paid. Keeping the idle task lazy
+recovers almost all of that. Switching to and from a kworker costs a
+similar amount per switch, but that was too small to resolve with a
+schedule_on_each_cpu() benchmark (under 1% of the ~180k cycles per
+operation). Without PTI, the eager switch would cost relatively more.
+
+== Testing ==
+
+Build-tested on x86_64 (defconfig + KVM, defconfig without
+IA32_EMULATION, and allnoconfig), i386 (defconfig), arm64 (defconfig and
+allnoconfig), riscv (defconfig), powerpc (ppc64_defconfig with KVM HV),
+arm (multi_v7_defconfig), s390 (defconfig) and loongarch (defconfig).
+
+As in v1, I have a reproducer only for the bug that patch 3 fixes: a
+bpf_wq callback calling bpf_copy_from_user(), which triggers the new
+warning without the patch, and fails with -EFAULT with it. I ran it on
+v1; the code in patch 3 hasn't changed since. The other fixes are only
+build-tested. Let me know if you'd like to see reproducers for them.
+
+I've been fuzzing this version with syzkaller on x86_64 (syzbot's
+upstream KASAN config, nested VMX enabled) for about four days in
+total, before and after rebasing onto v7.4-rc5 (over 35 million
+programs). syzkaller hasn't triggered the new warning, i.e. it hasn't
+found any other path that accesses user memory without an mm, despite
+the check now being in access_ok().
+
+== Changes in v2 ==
+
+ - Move the check into access_ok(), the masked user access paths and the
+   unchecked accessors, instead of the generic copy helpers, which also
+   covers user_access_begin() without a separate check (Arnd).
+ - Instead of making the user nofault helpers fail quietly without an
+   mm, check for it in their callers that can run in any context (BPF,
+   tracing, powerpc BHRB decoding), and document the requirement, so
+   the remaining process-context users still warn (Arnd).
+ - Drop the scsi_bsg fix, which has been merged as
+   commit 2b2bb55990cf ("scsi: bsg: Don't copy sense data to user memory
+   when canceled").
+ - Add Jens's Reviewed-by to "btrfs: Don't copy encoded read data to
+   user memory when canceled".
+ - Add "xtensa, nios2: Don't use __copy_{from,to}_user() in
+   __{get,put}_user()" (reported by the BPF CI AI review[4]).
+ - Fix the examples in the changelog of "bpf: Fail sleepable user copy
+   helpers when current->mm is NULL" (BPF CI AI review).
+ - Fix the Fixes: tag of "stacktrace: Don't unwind the user stack
+   without an mm".
+ - Clarify the changelog of "perf/core: Don't unwind the user stack
+   without an mm" (Peter).
+ - Drop "uaccess: Move the NULL mm warning out of line", which mostly
+   saved __bug_table space on arm64, so that each offending call site
+   warns, and is reported, separately.
+ - Rebase onto v7.4-rc5.
+
+v1: https://lore.kernel.org/all/20261026215226.3713941-1-jthoughton@google.com/
+
+Please let me know what you think. Thank you!
+
+[1] https://lore.kernel.org/kvm/20261001202234.3794060-1-seanjc@google.com
+[2] https://lore.kernel.org/lkml/32fad21b-5bad-4640-97df-ef0f638cd9e9@app.fastmail.com/
+[3] https://github.com/48ca/linux/tree/no-unchecked-uaccess
+[4] https://lore.kernel.org/lkml/b9959bd7711dee7a83a07b012b5967980d178c95eae90adeebebcb6040fc526f@mail.kernel.org/
+
+James Houghton (12):
+  xtensa, nios2: Don't use __copy_{from,to}_user() in __{get,put}_user()
+  btrfs: Don't copy encoded read data to user memory when canceled
+  bpf: Fail sleepable user copy helpers when current->mm is NULL
+  stacktrace: Don't unwind the user stack without an mm
+  perf/core: Don't unwind the user stack without an mm
+  bpf: Don't read user memory without an mm in tracing helpers
+  tracing: Don't read user memory without an mm
+  powerpc/perf: Don't read user memory without an mm in BHRB decoding
+  uaccess: Document that the user nofault helpers need an mm
+  uaccess: Refuse and warn in access_ok() when current->mm is NULL
+  uaccess: Refuse and warn on masked user accesses without an mm
+  uaccess: Refuse and warn on unchecked user accesses without an mm
+
+ arch/arm64/include/asm/uaccess.h   |  7 ++++++
+ arch/nios2/include/asm/uaccess.h   |  2 +-
+ arch/powerpc/include/asm/futex.h   |  4 ++++
+ arch/powerpc/lib/pmem.c            |  2 ++
+ arch/powerpc/perf/core-book3s.c    |  7 ++++++
+ arch/riscv/include/asm/uaccess.h   |  3 ++-
+ arch/x86/include/asm/uaccess_64.h  |  6 ++++++
+ arch/x86/lib/usercopy_64.c         |  2 ++
+ arch/xtensa/include/asm/uaccess.h  |  4 ++--
+ fs/btrfs/ioctl.c                   | 10 +++++++++
+ include/asm-generic/access_ok.h    | 10 ++++++++-
+ include/linux/uaccess.h            | 34 ++++++++++++++++++++++++------
+ include/linux/uaccess_mm.h         | 33 +++++++++++++++++++++++++++++
+ kernel/bpf/helpers.c               | 28 ++++++++++++++++++++----
+ kernel/events/callchain.c          | 12 +++++++----
+ kernel/stacktrace.c                |  8 +++++--
+ kernel/trace/bpf_trace.c           | 28 +++++++++++++++++++++---
+ kernel/trace/trace_events_filter.c |  8 +++++++
+ kernel/trace/trace_events_synth.c  | 15 ++++++++++---
+ kernel/trace/trace_probe_kernel.h  | 16 +++++++++++++-
+ lib/iov_iter.c                     |  3 +++
+ lib/strncpy_from_user.c            |  3 +++
+ lib/strnlen_user.c                 |  3 +++
+ mm/maccess.c                       | 16 ++++++++++++++
+ 24 files changed, 235 insertions(+), 29 deletions(-)
+ create mode 100644 include/linux/uaccess_mm.h
 
 
-On 12/2/2026 12:34 AM, Oancea Catalin wrote:
-> amd_pmu_v2_handle_irq() reads PerfCntrGlobalStatus once, handles the
-> overflows of the counters which are set in cpuc->active_mask and warns
-> about every status bit which is left over:
->
->   New overflows for inactive PMCs: 2
->   WARNING: arch/x86/events/amd/core.c:1031 at amd_pmu_v2_handle_irq+0x86e/0x9a0
->   Call Trace:
->    perf_event_nmi_handler
->    nmi_handle
->    default_do_nmi
->    exc_nmi
->
-> Throttling stops the whole event group, so perf_event_overflow() can
-> stop counters which the loop has not reached yet. When both events of a
-> group overflow in the same NMI and the first one is throttled:
->
->   amd_pmu_v2_handle_irq()
->     status = 0x3
->     counter 0: x86_perf_event_set_period()
->                perf_event_overflow()
->                  perf_event_throttle_group()
->                    x86_pmu_stop(leader)    clears active_mask bit 0
->                    x86_pmu_stop(sibling)   clears active_mask bit 1
->     counter 1: not in active_mask, skipped
->     status = 0x2                           warning
->
-> The overflow of the sibling is not handled. Its period is not set up
-> again and its status bit stays set, because only the handled bits are
-> acknowledged.
->
-> An unprivileged task can trigger this with perf_event_paranoid at its
-> default of 2: open a group of two sampling events with short periods
-> (raw event 0x76, exclude_kernel, sample_period 20000 and 20011) on the
-> task itself and spin in user space. With six such tasks the warning
-> shows up within seconds.
->
-> Take a copy of active_mask before the loop and walk the counters which
-> were active on entry. For a counter which was stopped in the meantime,
-> update the count, clear the status bit and set up the next period as
-> before, but do not deliver a sample, as the event is throttled.
->
-> x86_pmu_handle_irq() and the Intel handler skip such a counter in the
-> same way. They do not warn, and they are not changed here.
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.56.1.911.g883d8bcb20-goog
 
-Could you please fix the same issue on Intel platforms with a separate
-patch? We need to avoid the deviation on AMD and Intel platforms. 
-
-
->
-> Observed on v7.4-rc5-25-g19cc08c1a6a6 in a KVM guest (virtual
-> PerfMonV2 PMU, KASAN and lockdep enabled), not on bare metal. An MSR
-> trace of the guest shows the sequence above: status 0x3, a write to
-> counter 0, both event selects disabled, no write to counter 1. With
-> this change the trace shows counter 1 being written in the same NMI
-> after the two disables, and the warning did not trigger in five runs
-> from fresh boots.
->
-> The problem was found with syzkaller. An AI coding assistant (Claude
-> Code) was used in the analysis and in writing the reproducer and the
-> patch.
->
-> Fixes: 9734e25fbf5a ("perf: Fix the throttle logic for a group")
-> Signed-off-by: Oancea Catalin <john3@mailbox.org>
-> Cc: stable@vger.kernel.org
-> ---
-> v2:
->  - Reworded the comment at the second active_mask test as suggested by
->    Ravi Bangoria. No change to the code.
->  - Changelog: say that x86_pmu_handle_irq() and the Intel handler have
->    the same gap and are not changed here (Ravi asked about them), and
->    name the commit and the runs of the new test.
->  - Tested again on v7.4-rc5-25-g19cc08c1a6a6.
->
-> v1: https://lore.kernel.org/all/20261124211146.61378-1-john3@mailbox.org/
->
-> Notes for reviewers, not for the changelog:
->
-> Testing was done only in a KVM guest (-cpu host on a Ryzen 9 7945HX host
-> running 6.12.107, so KVM's virtual PMU), with KASAN, lockdep and HZ=1000.
-> I have not run this on bare metal or on a non-debug kernel, where the NMI
-> is much faster and throttling harder to reach.
->
-> On 19cc08c1a6a6 without the patch the reproducer below triggered the
-> warning in 3 of 3 runs from fresh boots (2 as root, 1 as uid 65534), 27
-> seconds each. With the patch: 0 of 5 (3 as root, 2 as uid 65534), no
-> other warning. The last 5 seconds of every run were traced (MSR events).
-> In the patched runs a counter which was stopped while a lower one was
-> handled and which had an overflow pending was reloaded in the same NMI
-> each time, 25603 times in total, and never left for later.
->
-> A caveat for anybody who tries this in a KVM guest: the highest guest
-> counter in use sometimes did not count at all here, also for a plain
-> counting event. A run in which that happens cannot warn. The numbers
-> above are from runs whose trace shows both counters overflowing.
->
-> Not verified: that the counts of the sibling are exact after it is
-> unthrottled. I did not compare them with expected values.
->
-> x86_pmu_handle_irq(): tested on the same commit with clearcpuid=perfmon_v2
-> (so amd_pmu_handle_irq() is used). The sibling's overflow is skipped
-> there too, without a warning; a later NMI picks it up, or it is still
-> pending when the task is scheduled out.
->
-> Intel handle_pmi_common(): tested on an i7-14700T (bare metal, P-cores)
-> with the same commit and a debug print. The stopped sibling is skipped
-> there too. Its status bit is already acked, so no later PMI handles it,
-> and it does not sample again until the event is rescheduled. Details of
-> both tests are in my reply in the v1 thread.
->
-> This applies to mainline and to tip perf/urgent (67b34211a9eb). In tip
-> perf/core the first hunk's context differs: 86a52e8d105f ("perf/x86: Mark
-> perf_sample_data __uninitialized") changed the declaration next to the
-> one added here.
->
-> The Fixes: commit was checked by test: with the same config and
-> reproducer, 9734e25fbf5a warns (2 of 2 fresh boots) and its parent
-> ca559503b89c does not (0 of 3, 90 seconds each). 9734e25fbf5a is in v6.16
-> and later. I did not test the stable trees.
->
-> The kernel .config is the syzkaller one I fuzz with; I can send it.
->
-> ---- repro.c ----
-> // Reproducer for "WARNING in amd_pmu_v2_handle_irq" (New overflows for inactive PMCs).
-> // Reduced from a program found by syzkaller.
-> //
-> // Each worker opens a group of two hardware sampling events on its own task,
-> // both with a short fixed period, enables them and burns CPU in user space
-> // for a moment, then exits. NPROC workers do this in a loop.
-> //
-> // Build: gcc -O2 -static -o repro repro.c        Run: ./repro   (stop with ^C)
-> #define _GNU_SOURCE
-> #include <linux/perf_event.h>
-> #include <string.h>
-> #include <sys/prctl.h>
-> #include <sys/syscall.h>
-> #include <sys/wait.h>
-> #include <unistd.h>
->
-> #define NPROC 6
->
-> static int ev(unsigned long long config, unsigned long long period, int group)
-> {
-> 	struct perf_event_attr a;
->
-> 	memset(&a, 0, sizeof(a));
-> 	a.type = PERF_TYPE_RAW;		/* CPU hardware counter */
-> 	a.size = sizeof(a);
-> 	a.config = config;
-> 	a.sample_period = period;	/* short fixed period: many interrupts per tick */
-> 	a.sample_type = PERF_SAMPLE_IP;
-> 	a.disabled = 1;
-> 	a.exclude_kernel = 1;		/* what an unprivileged user may ask for */
-> 	return syscall(SYS_perf_event_open, &a, 0 /* this task */, -1 /* any CPU */, group, 0);
-> }
->
-> static void once(void)
-> {
-> 	volatile unsigned long n;
-> 	int leader = ev(0x76, 20000, -1);	/* 0x76: CPU cycles */
->
-> 	ev(0x76, 20011, leader);
-> 	prctl(PR_TASK_PERF_EVENTS_ENABLE, 0, 0, 0, 0);
-> 	for (n = 0; n < 30000000; n++)
-> 		;
-> }
->
-> int main(void)
-> {
-> 	int i;
->
-> 	for (i = 0; i < NPROC; i++) {
-> 		if (fork())
-> 			continue;
-> 		for (;;) {
-> 			pid_t p = fork();
->
-> 			if (p == 0) {
-> 				once();
-> 				_exit(0);
-> 			}
-> 			waitpid(p, NULL, 0);
-> 		}
-> 	}
-> 	pause();
-> 	return 0;
-> }
-> ---- end of repro.c ----
->
->  arch/x86/events/amd/core.c | 17 ++++++++++++++++-
->  1 file changed, 16 insertions(+), 1 deletion(-)
->
-> diff --git a/arch/x86/events/amd/core.c b/arch/x86/events/amd/core.c
-> index 49b6b8fce566..3efcdff2f47b 100644
-> --- a/arch/x86/events/amd/core.c
-> +++ b/arch/x86/events/amd/core.c
-> @@ -958,6 +958,7 @@ static int amd_pmu_v2_handle_irq(struct pt_regs *regs)
->  	struct cpu_hw_events *cpuc = this_cpu_ptr(&cpu_hw_events);
->  	static atomic64_t status_warned = ATOMIC64_INIT(0);
->  	u64 reserved, status, mask, new_bits, prev_bits;
-> +	DECLARE_BITMAP(active, X86_PMC_IDX_MAX);
->  	struct perf_sample_data data;
->  	struct hw_perf_event *hwc;
->  	struct perf_event *event;
-> @@ -994,8 +995,15 @@ static int amd_pmu_v2_handle_irq(struct pt_regs *regs)
->  	/* Clear any reserved bits set by buggy microcode */
->  	status &= amd_pmu_global_cntr_mask;
->  
-> +	/*
-> +	 * perf_event_overflow() can throttle and thereby stop the whole group.
-> +	 * Walk the counters which are active now, so that a pending overflow
-> +	 * of a sibling stopped that way is still consumed.
-> +	 */
-> +	bitmap_copy(active, cpuc->active_mask, X86_PMC_IDX_MAX);
-> +
->  	for_each_set_bit(idx, x86_pmu.cntr_mask, X86_PMC_IDX_MAX) {
-> -		if (!test_bit(idx, cpuc->active_mask))
-> +		if (!test_bit(idx, active))
->  			continue;
->  
->  		event = cpuc->events[idx];
-> @@ -1014,6 +1022,13 @@ static int amd_pmu_v2_handle_irq(struct pt_regs *regs)
->  		if (!x86_perf_event_set_period(event))
->  			continue;
->  
-> +		/*
-> +		 * Group was throttled in an earlier iteration; re-arm the
-> +		 * counter without delivering the sample.
-> +		 */
-> +		if (!test_bit(idx, cpuc->active_mask))
-> +			continue;
-
-Did I miss something? Why to skip the sample delivery for the overflowed
-siblings? 
-
-Thanks.
-
-
-> +
->  		perf_sample_save_brstack(&data, event, &cpuc->lbr_stack, NULL);
->  
->  		perf_event_overflow(event, &data, regs);
->
-> base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
