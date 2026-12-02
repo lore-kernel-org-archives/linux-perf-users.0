@@ -1,111 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796216585;
-	b=hwemiSMpew/4fBSxbKI8I/VAnoK/KOD3P+JR9GNlyTEgV0awGaQOh0VHmGcYBDsg8KbP
-	 Zo4PwLzOluDxHCtMuOlXhZ8xItiEyUMsLoXXLdOF0hOWkG2Tcqe2U48sCcT4BanSre6Iw
-	 5iDf0zY5+EVUAiv/vh12+/gRB1QW2p0DCeyxpV1Ze7eizLTbJG1I7wlfcW3iHOytvcFHj
-	 tvlo7R7Jx4fLiFFnNrxBS3DtkGITmNkNgA5TKTUVv1XH12cYVKXaaUCIBC2k5ERfhgrO5
-	 5erItkInreIE6E7/eZohg/UjM4sYxt+iAqJJ5TwXwVMEfuQ/QCwVpj4Lg6w9DjJHeiQ==
+	t=1796217956;
+	b=IHFHEcySyIkoC/HhotevQN/ZFXLamDAJaNc8VA2PIvT0S+FFVER4Oj84VKbPg7fc5aRB
+	 q584ndLYRTi6k5Wi066Y7oJ2P1x0o1efbQOV2cVMzvA5HzNRl+phsAL+O0e1ZBiHCKjND
+	 37VFxmeOQUyjshoc4eIGbtreXkk0jkejsnwvQJamM38KQRivyNdm9/0ckFG+9GJzQz2da
+	 i8Grlsc/74Xgd6XVqCoZzwiT56U95uydnixa/8iK4G0WB8GlIKdBS89+LsJEzFQBPDgSw
+	 cv5hXsC2EpBid7loRQ2ulCuQorJHmBAqACp3oDPXNxxcm5nhFqL4+pSRxXvjd2D503Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796216585;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=9/IJK9IQi2sMfSUf13p3tXoXfvY7TZQPpcMg/xNGjpI=;
-	b=UBBSAl4RZfTxEKbfxtDKaBC2tIHw9swGyDC16QBTYQkVXXI8dH4hARnKjbbWqrn+q6pX
-	 vRYC7fdEAqJdwATIa1om7GXaHxn2T9gjSpLc00g7bwdet1UBjceeMsL+vRdc2R7R876Ta
-	 +Uc4q/QakNIyQCz/Rucgu4KeKiPGn9lp5IDCYHZPt9If0Pl+dJWXtY+Vu1+EtaGd6P19j
-	 2qSrNINz3Dfd6Jvrjlc85bk6X9/mne3mSRRykH5Q+Je9ZTz/Goegq0MW9ULHjo1rpTYMx
-	 GqlC9oxEXgN2+Hfm26AdmbA4c0zCFZ9aw79Ve0DMInM4JI2WR2aFcIiG4CmUZhICo+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217956;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LGDokg0asZMYS6Q6oSOB7Sks+iTE8ZtIw2tIFz/4hMU=;
+	b=HuVUTfXFk0lJxGsCSW4GbAssnWOFuliO9rAGCx9lFBLtH25BUkyaLQF2hleCBevCQPyP
+	 7cJr3S4zwuQPhF/f/YkAaLton/tu/zfT5XDzNMC+NWOc5t//1ntwVARiLXI7219tLL5y0
+	 Pw4Qqj5iqLpmFlYe5zD4V9LPAV/UmauTsIP4AGuSFTU0ONrfV5FcUuKme0itEqsPN1cwE
+	 LFgCTjz6+yrmtMi1w1WeC9Z7bK+RLl44ojXyk73M0Xt4WqNWjlHdu2LG1b9xE8KILRapj
+	 rOkQ6Nqf+jNEeUIgFGra6k4/Q1i1U7zPofsTAOozBo2b4sgfj6v6X9sdwbtwRctcE6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=DrxqxdiZ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=v+AKyt3R;
-	arc=none smtp.remote-ip=103.168.172.142
-Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Es9Suq+x;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3FE5606A334
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 13:03:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3FE5606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 665B1606A31A;
+	Wed,  2 Dec 2026 13:25:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=DrxqxdiZ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=v+AKyt3R
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id F213C1380038
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 08:03:03 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 08:03:04 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796216560;
-	 x=1796223760; bh=9/IJK9IQi2sMfSUf13p3tXoXfvY7TZQPpcMg/xNGjpI=; b=
-	DrxqxdiZnilK1FP0mAQBHZGKlgYgweqhQn6Ra/EefmZxyRdArW4QkTEbamBg6VKD
-	UtKUn32ryP2c8JW8aZtEYv/VdjV0SZ2X7ysG8XbFnwyIOSUg1CQ/w/fvqIXvlKDG
-	SxNmS50JoRWOmTc/X//xoevjUB0s+nlmsMd8EBVUS1BRh7DksT34MRR+sR8KhFAB
-	OjcHs8qgMA8THVpwe5nY+o96LvV9z32NI2onpe+/CCozsXlIrzH5zGisnPtDFwCh
-	eH3mQBlE//9h6m0q/tnaGtMJ/m69FOmFjaRWjBd3BRaIFACoegSO0SDTggG8o9H/
-	8IHZE6xUDIFy7Gsj94HQvg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796216560; x=
-	1796223760; bh=9/IJK9IQi2sMfSUf13p3tXoXfvY7TZQPpcMg/xNGjpI=; b=v
-	+AKyt3RqZPc+f+5l2d4pjV+aiH5hBMHhgmPLtvu231uKIOHg4slOcTNeTkH9FIu8
-	b+SM3tmSZnpKt3Ep4BCRxeOoODYdKOL/tz9dfxdAtWB5+Vf1bX7l/CiLvUfNXpjn
-	6CVnIUNoMF6OiDEBT8e+6roCpXtg5hzfzUhlRQSN/239TXxOPcpk1f1v0951Vq5Y
-	/1KyFZOfUXRjmLvjWYgFnXaN1zupWJJaGu6wBScy79FUMbr9VBooh3uS6rWDbXvE
-	4il1mf+aAX8Y4mYXBZyGZj6GsafK+5rw104ilcXA11vszsgm95fz3l4s1tZH/r72
-	8gNC/6AOUKArre/K/t3OQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796216560; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LXBlcmYtdXNlcnNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:JRSM0tYtKR1d/IK1jPK4uJJHJIwV8qmPS4ehufpMh+kX4aY
-	+5HC1d7m/dQjyKGpQpEEohs8KY0Jy81fBPTix4fGRpbkmygvrRTdDClAC/nb7nhw
-	L28rvjGF2DXwKRKl4OdJn1P6Q8lX1HF5ZTfibg4Z+UtTvadGyXQZ2QRYxpSrKMg0
-	kXjTuPa9m3f4HFtH/9ZVd/Ufw4lXRn+UImYQoo9lePt8bPBbRAVAOS8aYUS7IZ3+
-	cfXIZe2NGlbcH7J0jSlD6GuiEjJ1DIDFfdcsdW5b6bulcKJKDN5f2m+1YWUx12J9
-	y5+9MBJT+Q9s5hT1lZBT9IiLiNSGR7gG+/n734g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:jCLoQLoV5MS6Nd4eYahFuc7OtU+ezT8n0HGoIeKAnIw=:m9RlZYhnmQfg6KfBh7/KkP96RGAP/CmkWNXlaOZ6EjA=;
-X-ME-Sender: <xms:4xYQayNbckU3AVmBOglDa_82Eq22SZBgsMIktwfVXxPK-32hd8-X2A>
-    <xme:4xYQa7wTZYniiV4ke37p6zgE9rzCCsZQhwJR-jE2N8Mo_DIEn1XjPc8dWVPonR0p1
-    DKJpRT-JOWxCnU-QvmcqeYpuh2wdLrbsOtnD33U0XYG2F4NEZTPxsQH>
-X-ME-Proxy-Cause: dmFkZTE6rcEl3VN3Sh7oFHz0l8U3C7nldpd1EAl+fQ3vs0OZn7tKs5ADtsxPCtsJrlFXh/
-    uu4YQR2I3vxboxosuASTQ5Sug04uc+2lxedqCMkivctIYEPbBQaP26vEeqyM3Tic5/XG0t
-    ouS5XAsMwdK/36nUgnpCVKwcfmNhcBndwdjFB/9WDLI04KjTn1C5fo/m/I9u921w2phGpv
-    4IYJcttnPR6X27UrGVFlwU9gyhiAAy0bjZZhwNdydjt3Dt/NuP5r23oTuTxVEPUP4yo/Y0
-    EMUKs1HTGxa4ucSaOoliX52Bn2+q/+1j9X4wSO/slHZZAcIuDbBI1qf3Mn43KrbFZvL+BS
-    AuYKT1xYeDoFrMDVNnRqvSLu8z420/g+DCcKHTWtqeJ8vJqmJdGZrD8D9Q94KYIJLnJEYN
-    N9J2CaSsqygg6dqBCzk66T+Y9dmV2J6iGuuoICYDKvJvxho0VCw+Z2hcfV835Icm0iHH7Q
-    bmXRbPcd11OhX0HoNR8Res4r37BCLXX0Xx8cDNjskSu6iR1afQp0Gdz3zZZZMKH+PgAdzE
-    gvrOxzVydVfhPtEPeYV/z22CVU7DwvQzJ0a4DZr5OqRGh6VuEkyrKMboOb6B15Y4HKPQno
-    EstLGJbYQf/WDvXdj6WHU+tvcfaejaoC+SLCWs7nBeB0vE32kiqXBn88An8A
-X-ME-Proxy: <xmx:6RYQa74YB1TC9NXATHassoP3YYdLIqfwjnqCQUWulOX8aqlvAiBpiA>
-    <xmx:6RYQa_Js3JFpdskpGlRWBgeXH81_r1oa7gL2hmpo8j2WwyHOrsKQEg>
-    <xmx:6RYQa7nGnA65yvnoVQ3P8TCoEsDNJvXNrhaF9wuNXEGCM6MxnU89tA>
-    <xmx:6RYQa9X8a0EtcfSq7_zzHC3ypStKPYXixrH2xoqvLRDeq7K2os4mvg>
-    <xmx:8BYQa4pLYL7V_axr4ux7uPhIWYaPTYAOpHt51ncqIaerSt0lLAYxmYQc>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id E664732A0099; Wed,  2 Dec 2026 08:02:26 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Es9Suq+x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1F9D1F00896;
+	Wed,  2 Dec 2026 13:25:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796217956;
+	bh=LGDokg0asZMYS6Q6oSOB7Sks+iTE8ZtIw2tIFz/4hMU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Es9Suq+xxr4pc/dRIAdlbnEigELk1BaoXKDWB5QYXAsY0S51WKkeYRIplmNyyuPiZ
+	 ia144sC8jdFkUrnJ49cuWxLgkSuWqhgKvHQMdrB/LxOmuuT8NjOj0+CkKevEKlispb
+	 i2HDkh2CXd2gYG0BD4FieLZFOJiHs+hAhXGp8URGUtg55S/ZM/uCU1HeothgEG7VYs
+	 EQu7uwSY1Vcs/iVvvY7A1C+uXANBvUnkEMDsKm47QIuWFgm7Tplp+e3qZMuQ6ImgZu
+	 QyFoqBXjcpZiaWXpNFBGZ4Dt9PzsgAtbeBLp2enJ5ry8ZBEWnwR0+nigfuQbZ7P5eg
+	 o4H1c8+hGqK+A==
+Date: Wed, 2 Dec 2026 14:25:49 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: linux-perf-users@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+	Jann Horn <jannh@google.com>, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	adrian.hunter@intel.com, alexander.shishkin@linux.intel.com, dapeng1.mi@linux.intel.com
+Subject: Re: [PATCH 1/2] perf: look up address filter files without
+ ctx->mutex held
+Message-ID: <20261202-halstuch-zwischen-besten-79ca1ec092c9@brauner>
+References: <20261126-work-exec-update_lock-leftovers-v1-0-1024b26792bc@kernel.org>
+ <20261126-work-exec-update_lock-leftovers-v1-1-1024b26792bc@kernel.org>
+ <20261126152414.GH49833@noisy.programming.kicks-ass.net>
+ <20261126-gedruckt-gastarbeiter-vorsorgen-5fea7cea1877@brauner>
+ <20261126-erlogen-bedrucken-dementieren-5de5e5460481@brauner>
+ <20261127081303.GN49833@noisy.programming.kicks-ass.net>
+ <20261127091852.GD83911@noisy.programming.kicks-ass.net>
+ <20261127-tonlage-pilze-demolieren-5948f82f401c@brauner>
+ <20261127115745.GA2883950@noisy.programming.kicks-ass.net>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -115,72 +67,27 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Aosl1Dtb0UaR
-Date: Wed, 02 Dec 2026 14:01:46 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>,
- "James Houghton" <jthoughton@google.com>,
- "Andrew Morton" <akpm@linux-foundation.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>
-Cc: "Sean Christopherson" <seanjc@google.com>,
- "Paolo Bonzini" <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>,
- "Jens Axboe" <axboe@kernel.dk>,
- "David Hildenbrand (Red Hat)" <david@kernel.org>,
- "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Borislav Petkov" <bp@alien8.de>,
- "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
- "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>,
- "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
- "Albert Ou" <aou@eecs.berkeley.edu>,
- "Madhavan Srinivasan" <maddy@linux.ibm.com>,
- "Chris Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>,
- "Dinh Nguyen" <dinguyen@kernel.org>,
- "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
- "David Sterba" <dsterba@suse.com>, "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>,
- "Eduard Zingerman" <eddyz87@gmail.com>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>,
- "Peter Zijlstra" <peterz@infradead.org>,
- "Arnaldo Carvalho de Melo" <acme@kernel.org>,
- "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
- "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org,
- Linux-Arch <linux-arch@vger.kernel.org>, linux-fsdevel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
- bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-Message-Id: <a611a1a5-e20f-4ff1-aeb1-520a307e6d30@app.fastmail.com>
-In-Reply-To: <DN9Y8L5AIGLD.W827PTR0U1KG@gmail.com>
-References: <20261202023920.595207-1-jthoughton@google.com>
- <20261202023920.595207-7-jthoughton@google.com>
- <DN9Y8L5AIGLD.W827PTR0U1KG@gmail.com>
-Subject: Re: [PATCH v2 06/12] bpf: Don't read user memory without an mm in tracing
- helpers
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261127115745.GA2883950@noisy.programming.kicks-ass.net>
 
-On Wed, Dec 2, 2026, at 05:07, Alexei Starovoitov wrote:
-> On Tue, Dec 01, 2026 at 06:39 PM James Houghton <jthoughton@google.com> wrote:
->> +	/*
->> +	 * Tracing programs may run in any context, including kernel threads
->> +	 * and exiting tasks, which have no user memory to read. That's not a
->> +	 * kernel bug, so fail before the user copy helpers warn about it.
->> +	 */
->> +	if (unlikely(!current->mm))
->> +		ret = -EFAULT;
->> +	else
->> +		ret = copy_from_user_nofault(dst, unsafe_ptr, size);
->
-> The nofault helpers exist for callers that run in any context.
-> v1 had the check inside the helpers. That was the right place.
-> Nack to v2.
+On Fri, Nov 27, 2026 at 12:57:45PM +0100, Peter Zijlstra wrote:
+> > I think we should do an O_PATH open of the target file and then you
+> > call:
+> > 
+> > file = filp_open(filename, O_PATH | O_REGULAR, 0)
+> > 
+> > if (file_check_backing(file, FMODE_PATH, 0))
+> > 	return -EINVAL;
+> 
+> We must close file, or does it have __free(file) on or something?
 
-Looking through it all again, I agree with this now, as it simplifies
-the rules. If {copy_from,strncpy_from,strnlen}_user_nofault()
-silently fail on !current->mm, a couple of patches in this series
-are no longer needed, and James has checked the remaining users
-for correctness.
+Yes, there's a cleanup class for this.
 
-     Arnd
+> > We had a whole bug class where various subsystems that used backing
+> > files just allowed arbitrary files to be used.
+> 
+> This seems fine to me and can go in independent of this locking stuff.
+
+Ok, I haven't heard anything from Adrian. I'll wait a little and then go
+ahead.
