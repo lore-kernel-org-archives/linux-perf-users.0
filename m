@@ -1,55 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245504;
-	b=zka2jlPii2XyiRmuUtjW2Vch4ubEc4EGJzF70loP75nWWieSgUjM5YkPSM/IMeMbhFgS
-	 P1McgAvDqk9E6vWscH39ydGZdAfk1Tvig0tAakPZ1REATqkCPNj8LmNSUFxP/fpKjPhA2
-	 3mB/LYvo+y+B93H4Xu7TKDlMhiDp/JtjOEaiHBPRBbe2telcGaZLBDcbaJ2I9yTzdhhox
-	 7OqiUo/TsjWMjTqQl2NUkflPoaeDP5ovjRo9QrYQVJcZc2jmluKSgrnrlAj2Hpl9SZC3Q
-	 rb8++Aovms01jdblDGTlIpdyMNuVyh3DqVkRc4kkgeCsdVrli4EkSXe4A6WPKAZKNQw==
+	t=1796247646;
+	b=YbImeUZSOlyOpJNpWnNHxB997DeFnrkecWtYK8UjZuei3ONpjHFeSspi3YB8xrQx3aqt
+	 EsiQkz2SAJYm5fU08ZaHYBmrB5ksJToSAXFte56pE1Kh1pcwj8C6hBtA91F7MwjW68YgO
+	 Yhj5OHizVP1hXMX6ExBbN0VMcIt/Qhi60EPJBc19N0PRYHIkTARJCWHE+2iRnRUQ/FFt4
+	 RkubhPDVVzp6YIHxuohKUO2+ErWT3TnjTcAvKj+bRZz+rkQ8dwoMaXojgcpevmFrthRAL
+	 dZfRDya0zgicYUXqUdxIc2ZxBGVU0+1FJ7Wzos5VpcbBDfrtgQ8pGJq6dlmF7R8RjKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245504;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=LW1TqoeCarVX9uCQrN0mG57jmGlAR8/3xXRCWOabwIo=;
-	b=eLPlvd7IRVROnXtHQJKx3uF/Ah8ew2CgkHrtXYa/sa0rCjwqF1Hmsv/bQwihWTgN0Uaz
-	 5/bBtaBWfaTM5XbflV4UKJpEKVTa6QapoLBXpzz2AoIHzTjaI3ANhMuqhPCePmGdQpyUM
-	 MxnfrYL7rdKdTY6cZFmwOe1hUkopuIEST+3pwrkqUW19bQOFfTE2Py4jJvpijPSZKwf1e
-	 ALGzMB8FAopoC6qd0ZAPa/V7kR21SjEJbK3RdEW9gU1x0UdaDGQF1yFx53W10BZuRZHGK
-	 SQhBFq/RzWrFGmOXJFiXQdDt3OEfeeFAaE2UHjwEbfF8IJNYd7OFddeB0izMQGalQ7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796247646;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=oUyg4GI+sfTc3YE7ZI0wL1iMEcNb6xkpkZMAEkaTvZ8=;
+	b=xotWflQ1vfkatnZFX/gCKH6mvMjucZX6z0GSNejm/93/8s/ELvFgiJ2fPJQDlZEmoRvu
+	 mxrH+zd3HPTsl152YzLulerCYVFCx8MhkPxVf291jIUby8TQ89ODLBRq4B/C94nMBF50C
+	 dhx6oP0OLfo3Pt1vlWedFxkQ2bMcSVDIFc6mjZwrz61guQEGUSVkDRiYfN+2jigNGW2PR
+	 bPO8HNpKe56E9FIz4nkKb7Bz1iEq+mNLB/tuBhfyL2hkhM27mLfo+B2ddWiTaTQcinJ/W
+	 HhyRz8+z1EHvhW/RjSF4Bc+CLH7Oz3ZQs/9tCbgUKK5M6mUfCsHwX27O7ge0JI1nQ+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jNTX/OOX";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bIvakCaq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61FB6606A32F
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 21:05:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8F55606A32C;
+	Wed,  2 Dec 2026 21:40:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jNTX/OOX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65CA81F00ADC
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 21:05:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bIvakCaq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1A761F000C1;
+	Wed,  2 Dec 2026 21:40:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796245503;
-	bh=LW1TqoeCarVX9uCQrN0mG57jmGlAR8/3xXRCWOabwIo=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=jNTX/OOXisq3KS5jtLEwLvy/CFJf6r2bi2x3hBSYgCxvkgWXhQcR9aFthXJbX3LtA
-	 43culXqioOnHWHIJZt/iWhhT63rFEVFXm90reZ0YtGgXFnyc/Y8FiLx0pYl+BbXHLv
-	 yB1mkYO35Ft9E7a9EFFlxcFwu+RkCu5GT55Q7OP3l5JvePG9gkTm2WguEu9X5UK2xu
-	 k4oCyhacRMrp2kk/+bWJ45DzU70Oe99d0pe4j83oSob0Uk91GYoGxyLr9+69Yr72F4
-	 fISy3ktzKlV1xOL9zOxLMiwbbjqNo9DdKRnOhZGeItJTVEz88Kt1bjmV5H8+/NPNqL
-	 AlTq/zFb+g3DQ==
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c4203bbb1e9so2314992566b.3
-        for <linux-perf-users@vger.kernel.org>; Wed, 02 Dec 2026 13:05:03 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGv5hY0OvSxSuKwJsW/o2K+qdDFBz8urx7epP82HXbkVI/Tu/WYRLqNAsggPRfda/2AETyH1auHU5uffLb83d93@vger.kernel.org
-X-Gm-Message-State: APuU4Z89vjnc0KyVt2NWfRDqN9KpgRLAI0ELTb6CRdktlYqEZfddCwRp
-	8wc0TyCyslTw3rz1irJ6TwbEoKYblDdhkd/LTKl9piQIy8ndryZ4Jr2sRXJvVTM8T4FZLzo2YLX
-	hXSy+4h8TpFrsK+nYqMXRaXfrt5KnfEE=
-X-Received: by 2002:a17:907:3f9c:b0:c51:9c30:e2ef with SMTP id
- a640c23a62f3a-c519c30fca8mr2667826466b.36.1796245502239; Wed, 02 Dec 2026
- 13:05:02 -0800 (PST)
+	s=k20260515; t=1796247646;
+	bh=oUyg4GI+sfTc3YE7ZI0wL1iMEcNb6xkpkZMAEkaTvZ8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=bIvakCaq1vCfcykiDi3Xc4d9drDiqRRLe2h67BOSIPPM1RrfsgJLTAtqfYkzIiBfI
+	 nfo9NV2m6gW7XrTJH+1Lj5NdxRM4Y2D0pFPT2vTuIIQ7OtU5hyakDZxoCd046HpE+X
+	 I3poWdkvZ0emDW2JXqHFQ6oG/8DFJgJ5NY5++bV7U30sq6oIK3tpqs08MJmCSOJeGO
+	 KfANhJ0PGAAlLeVX4RuB3CSpQHGjZ0pg/a/svfxERmsMpTpKG54lBUtk2yZ6ECzYlN
+	 ElGOkLjE2qgBFmQjvd+OSYo61r0nTgKHWsZxeg08CJntWgZ8q/fVrwpMVcyFdncHud
+	 Jz+53CYTc56qg==
+Message-ID: <8b68fa6b-cc3f-44d9-8920-c79252bf4c6e@kernel.org>
+Date: Wed, 2 Dec 2026 22:40:33 +0100
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -59,74 +51,96 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124002303.1785363-1-yosry@kernel.org> <20261124002303.1785363-23-yosry@kernel.org>
- <996526e8-97e3-4161-8e83-f10af12b9530@linux.intel.com>
-In-Reply-To: <996526e8-97e3-4161-8e83-f10af12b9530@linux.intel.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 2 Dec 2026 13:04:50 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zOeqNw-ihCVPxj+JwRYmZ1MBBSVCVC1JLPWOr9PEbwWmg@mail.gmail.com>
-X-Gm-Features: Aa3M54r1H1iuVPhOAeKb6Ai1f27NfeYKs-lyFb-wiNh9HMTiEqdJVki9xeEKTZg
-Message-ID: <CAO9r8zOeqNw-ihCVPxj+JwRYmZ1MBBSVCVC1JLPWOr9PEbwWmg@mail.gmail.com>
-Subject: Re: [RFC PATCH 22/26] KVM: x86/pmu: Put the mediated PMU context
- lazily on slowpath VM-Exits
-To: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-Cc: Sean Christopherson <seanjc@google.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Paolo Bonzini <pbonzini@redhat.com>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Kan Liang <kan.liang@linux.intel.com>, 
-	Mingwei Zhang <mizhang@google.com>, Jim Mattson <jmattson@google.com>, 
-	Zide Chen <zide.chen@intel.com>, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] mm/memory: store the PFN of CoW PFNMAP mappings in
+ the anon page offset
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark
+ <james.clark@linaro.org>, Masami Hiramatsu <mhiramat@kernel.org>,
+ Oleg Nesterov <oleg@redhat.com>, Andrii Nakryiko <andrii@kernel.org>,
+ Nicolas Pitre <nico@fluxnic.net>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Jan Kara <jack@suse.cz>,
+ Stephen Smalley <stephen.smalley.work@gmail.com>,
+ Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-mm@kvack.org, selinux@vger.kernel.org
+References: <20261128-cow_pfnmap_pgoff-v1-0-ad3733299f24@kernel.org>
+ <20261128-cow_pfnmap_pgoff-v1-2-ad3733299f24@kernel.org>
+ <aw77YIEHrFcxsS7Z@gremlin> <51d348b4-fa35-404a-842e-4e1c34e63a2f@kernel.org>
+ <axCFJKIR6Ff-AvFw@gremlin>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <axCFJKIR6Ff-AvFw@gremlin>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 2, 2026 at 1:32=E2=80=AFAM Mi, Dapeng <dapeng1.mi@linux.intel.c=
-om> wrote:
->
->
-> On 11/24/2026 8:22 AM, Yosry Ahmed wrote:
-> > Instead of putting the guest's mediated PMU context on every slowpath
-> > VM-Exit, only put it on slowpath VM-Exits if perf has events conflictin=
-g
-> > with the mediated PMU, i.e. events on mediated-capable PMUs or on PMUs
-> > that deliver interrupts like guest PMIs.  Otherwise, leave the guest
-> > context loaded while handling slowpath VM-Exits, and put it when the
-> > vCPU is put (including when the vCPU task is scheduled out), or when
-> > perf reclaims the mediated PMU before accessing it for the host.
-> >
-> > Saving and restoring the guest's PMU state on every slowpath VM-Exit is
-> > expensive.  Below is the throughput (median of 10 x 5s runs) of a CPUID
-> > loop in a guest and of netperf TCP_RR between two guests, on AMD Turin
-> > and Intel Granite Rapids, with a mediated PMU before (eager) and after
-> > (lazy) this change, and without a vPMU.  The rows are without perf
-> > events (idle), and with perf events in the guest, in the host, or both:
-> >
-> >                           Turin                   Granite Rapids
-> >                  eager     lazy   no vPMU     eager     lazy   no vPMU
-> >   CPUID/s:
-> >     idle        547.8K  1688.6K  1816.5K     687.9K  1386.2K  1352.5K
-> >     guest perf  483.2K  1484.8K        -     631.6K  1266.7K        -
-> >     host perf   342.1K   352.5K        -     418.4K   411.4K        -
-> >     both        339.9K   338.4K        -     403.4K   396.2K        -
-> >   TCP_RR/s:
-> >     idle         43.4K    49.9K    50.4K      12.1K    13.7K    13.8K
-> >     guest perf   42.5K    50.0K        -      12.0K    13.7K        -
-> >     host perf    39.5K    40.1K        -      11.8K    12.0K        -
-> >     both         39.7K    40.0K        -      11.8K    12.0K        -
->
-> The improvement looks promising. The perfmon v6 introduces more PMU MSRs,
-> the lazy PMU context switch would contribute more improvement if v6 is
-> supported.
+>> And we are setting the first pfn. Hm ...
+>>
+>> vma_set_cow_pfnmap_pfn ? (vma_set_remap_pfn is too generic IMHO)
+> 
+> And there we are, much better thanks :)
+> 
+>>
+>> Thanks for the review!
+> 
+> NP. Now I should rest probably, lol.
 
-Thank you!
+Appreciated :) I'll send v2 tomorrow!
 
-> BTW, is there some performance data for some typical user workloads besid=
-es
-> these micro benchmarks? Thanks.
+-- 
+Cheers,
 
-Did you have something specific in mind? I used netperf and CPUID
-benchmark mostly because I know they generate a lot of VM-Exits, but I
-am happy to (try to) run other workloads as well.
+David
