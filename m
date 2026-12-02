@@ -1,102 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796183347;
-	b=K/jTdv1B11i5hm1GW2Q9tqw8j8IkM8KhTFbDxscxKbWymniC1k3/8HY4g5rH0v3Pn5gZ
-	 jNk1jlNX5Ijo40P5oRE4UKYIkt1gUqw/pmHstUaLmeurHOcYccwMA9fdNm51a6PuyWyXh
-	 E3HNEeovrvB8ekMEev7uJkR/ppEx3b3F4w2jtKHeeBCQjzxto/JGGCTpIN8O7WAjNwoPv
-	 YVAYqPF3/rBDyydUxL7ylB1spamCEeWX85YacYOiLzsjJvJyHR9f8t8hOVi2Gs2KgWnr3
-	 4v6IguxAtU21WpRWXj6t1igRSP7vt8Av3sFHhnqOpbdloirD+u33vb5vVmzU3/yrucg==
+	t=1796183371;
+	b=qhwvQWgOme+yhw7eA1ax5XtzlvUDNaRX5pRA84n03QExzbjszCPadXIXU81KbrzR0Jr6
+	 a3TVhfca9D3X9kKvxSeul3GW+c/l4EBH0ozs+mrNoREkw7VtCniEGW+kUeDXYvWDMq/Uf
+	 1EmEkaVif7OV20sXbDfvrAlt0+gCOYzw2/lkIcoXqB5ZYvr7wVsLgtWGz6FBOsTtaY3Iq
+	 otsnsqesy9x3wm66QbmJSZ3F0RLqfynXXBk2VHcNNh7bDanL4JOxBc/Nt1vv+cwT2/o37
+	 errpXEPTe7eaGxr77c6NpKtxrhVyW+cPoNAffwRPA2cnUtKoThKtISVraFJHsJKyC7g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183347;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183371;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:User-Agent:X-Original-From:In-Reply-To:Mime-Version:References:
-	 Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=Yv7vuCNVjJfwZvjd8TCCfAI+iwXnGHf5gRJgCY0U6oc=;
-	b=ZcmCaTruQaZ82zRVeZXr8VVi0kMkBMalzytE+SCc9eb5tcQePcweMmCDEHMFWMThOstV
-	 fhzCFMoS7TD87iziyFEVV9ALgIiTVt/BzNLxxD2Rk5Omeot1duZnaXIYC4FoR3Z2HQswz
-	 srn34Ryua4ZcWMBuM0TI3yByfqecbr8qPK05yvPXy+E+uRUJ194YUYs8ZP8Hrbd0poIZp
-	 xPHpf/DuGQ57IQygsx5FowMVCLQfvF8VaUGrDoLZvvUwmalvb4KpunubxcBb6Lk+CzUlo
-	 Ien/wuGkV2Nw+oGbwFrY+IDZZj1uw4M42tBUkarZfozcabw7mTQ9+FqyGSTgA5VQvkA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=5ZS9emfQaqfzQsXhNBLzEfZOdQa0mHpQNugXwWtvFf0=;
+	b=iaGgOSZICE7PXikCOmgoQkSvvWIJ5iU+BDR+3h+DQtlbHUVErYMrGLyiz2/v8OF65pGR
+	 l+qyjRUIjcR8C775Bgrm5LLYgHusv3vbABaVetn2ATBnrPVKn43DUA3Gz8I41tXYjwEJE
+	 73r7VFRQGpTAgLGM/hi9dPhGD3KnU42ED09qhCcUuhvhtkunZrgcfFWYjb3cMaPNppD4N
+	 /v7WQ8UqTqpFubZ0SmaU4JDAjnrImVo/E7lepA0Mtr8RfbeOdkX9bsVtI7DhTWZhD3TmS
+	 nyCvOtS+41U0lmoGCNLgOW3Dv32HK0MsVlsZmDEckafz+HowqMp9p0nWJOZYar4zyEw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=Kbti9Ie1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68519606A322
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 03:49:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68519606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b3402105b9so90984907b3.0
-        for <linux-perf-users@vger.kernel.org>; Tue, 01 Dec 2026 19:49:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796183341; cv=none;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8855D606A327
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 03:49:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8855D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=Kbti9Ie1
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b4a93d0814so5015597a91.1
+        for <linux-perf-users@vger.kernel.org>; Tue, 01 Dec 2026 19:49:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796183370; cv=none;
         d=google.com; s=arc-20260327;
-        b=FsF8QQyo7IIYrvbbOb8TEbIpLd5Q52s3ZZ4+XUfOx6Ve6NorGpLgLgyDJ+WRHdaQF7
-         Afes6pnikRU4Q1moAAzpXtxErHrFEGIsbYaJq22htWEqk3FF10KdB16bM2IBLUhKiqMD
-         PVy3TTudBo71njUUVOLHnAA7xgXNRGbB83W1Ks7wRdUfr9FLJwmiNQgWAWbYhMYnlfl6
-         8E+3Vwim04yPhU2vHfkdYoqnHmS/Hg6VokSElnjpgVs9KQk8cOiawz4oNjd9vV638W7S
-         D7oaF/pgJsCCZf9LudwBkJspd4z9loQjNTJqnKbAY/UQNV7xfgCxtNXQkI5AlMWHN4ig
-         UKgA==
+        b=WjvVWuMOQxRBGaoZ0YQcdqG0J6CbyT4PcAvFcOI8Tx+y8ILhO+gE2t/+VOSigcmx+M
+         meAovpQNZypCJnZrUypi+Fpf53ej9I4otTowngBk8hiePS2rrS8nTAiujBsRPTe/jCss
+         2J8WelwVJfJIlBezp/eUE0wuZLFjJS2PWvISY6lJFbpOmlF5NCNZaV3JSREi7rWCYPFl
+         x/0xukxBdL2acJ8lzhgsm3bDkQBsM8DAlFbK+CF1EEm0pxJN+xzQKC4X8oI//F9vpRSx
+         mMQPBZi64tKMTSdy2JJgFDm/t0GitCCHnL8Nkiys6+5WR1gorW5cHRThsKgr7Gktb3ED
+         OE9Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:references:mime-version:in-reply-to
-         :user-agent:from:dkim-signature;
-        bh=Yv7vuCNVjJfwZvjd8TCCfAI+iwXnGHf5gRJgCY0U6oc=;
-        fh=Q+seiSg78WFTxLgG4DGXmqc7XNVY3jFGce4DbdS1O+o=;
-        b=fRFxum400m6mqGRBF4sKhdyOzOdppiVNAB2z+XUyGzFSft1f8f8QH/eSrjMHNuumQd
-         d0FNUqdYHGshelmZMlEEqrg6ooEyYBNc3bOWIR/JCOAJxLl0B/geS1FPQCyeyOCQ4Jzh
-         juzYdLCH6b5eQQDfeAkVXZo+g/RDuEdw3OUe+jBgK0lZC4XkwNv0RaVQa9V9CoLja2Y6
-         2F1w1Go3Iu76XeSthUdlfBYHh+dBumlBdAs1y+kPcHzBo/CfmAk4jkU3mY8+5aqJSwT6
-         qtRzw42fGGjc6dVCbGpIQv147rsUvHkKtHI1lMYMfVHIMEkDb1YTIq+iZzFw+vUaeJRi
-         glNg==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=5ZS9emfQaqfzQsXhNBLzEfZOdQa0mHpQNugXwWtvFf0=;
+        fh=/aYUasCtc7xu0x007akSQwlirrJVilajRlJzaAUt5h0=;
+        b=c4Uqlg8UrLWzWACn2MjU/yyPRCkb9cqGT9/h3JkdH2GrSPvBaoZxbcyqsMBASBPhtY
+         8TwKFzfIjbV/GilV9RCC/ESiz9NkOPL3+UvZCXFfJHr6FuD7QGKKVIoEl9Q0DmbNaHbf
+         /kGAoQZlDzWf1zfVYv6Aq+QEOOay0bl/DspWe1ekytrwmlEk7uBLZRtmXzQo7HOFKsmd
+         42040XyAnyZy5GXT/O4tNI64CWM2heVosfn1HbY7+Gjn6UCTZU7te6FI4+JNQvSgwLgc
+         bhwBTJ/TpUP0Tj2WIciJXnDlh9fgOkItzshL0sbv21BPjeY/YDker0mO9Znxw71cPn1G
+         XApw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796183341; x=1796788141; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:references:mime-version
-         :in-reply-to:user-agent:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Yv7vuCNVjJfwZvjd8TCCfAI+iwXnGHf5gRJgCY0U6oc=;
-        b=D+25LlHQSl+a/8F/1Yz9m5v+Ek9rWbhs/juc+urKiwmkYlTdS3MBRva12CdnXvXXtV
-         KWYBw2LgAfEDJpiQL1ctQRU3ln4QIz2RFck1cbYPkqExyaUyRbn2z3yFXWhxcgpqXsih
-         rUVQ4dIrYI6DHRpO3UiF4I55oRlTQdaE3eQCBAr9BfI/HjyQqLighJtMBgx6vNHcufrH
-         OqE8WBnURRaH++RLLiwe/ZMcQPlt+VLyr3FZq8naDMJsgv8B6nDSipFX66vLFqDw+Hez
-         2r483gyx01aJNI+ZRSEHqLkK9gC8G9syh8la678Zzos/rGMHFm5HTqYK4ZdHfYgozYw+
-         gKLQ==
+        d=paul-moore.com; s=google; t=1796183370; x=1796788170; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5ZS9emfQaqfzQsXhNBLzEfZOdQa0mHpQNugXwWtvFf0=;
+        b=Kbti9Ie1utI7+hkLwTmrtVdTNwjYnznrPdTe669C01pYyyvJwoZldN1C+1D+vn4dOo
+         5TKl/DEAK7Z9Y8YRG3nDInD7ZJKhZhAaPy/5bN8tCSNW3gAHlL9NLbHfNykY2qbK1yiM
+         kuOXo+VE7T3t1o+mkaGY3zyBKefP8/C6IixI8UsrF4UFE1+DOgKLIqGgugRI7RsRflHS
+         XCcefFeTop80zuJ7K6nep3r8ek4APAY9QN8A2YUwQno/xWb9ggx6C0M4aXPJc9NLQORs
+         PxY1JX24wJwblaGO42nSedFr8pH9ygd0rmvBqat86A0gtW4RLfpzOsyvhM4UaD1q+K6P
+         Ob+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796183341; x=1796788141;
-        h=content-type:cc:to:subject:message-id:date:references:mime-version
-         :in-reply-to:user-agent:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Yv7vuCNVjJfwZvjd8TCCfAI+iwXnGHf5gRJgCY0U6oc=;
-        b=wyFN8r+xv3TDVuMGmZZSB+wvNs97hNF6XMJFf9B92a45MosmfQWL187VjzIxQfOhNG
-         wXp/M+qGTXN8j7tXN9U+ng+fGNlfzC72pLY1zAjfv8mOy5U2MF53tDvSoGoX6NUy5pCL
-         zY5oRKY3kLuI8YUbWGaOZmgZKY+x5BjWatunpdGW8ILT5v5nduBuA3KNJLtkKLgNYMi4
-         0NNUbw1p9s7gPqnYCxAXtyP2khb3P4c2y28OkDXS/LjQNkFmnI31hHi3UohAWM6W43Vg
-         jYWGMNHpo+btnfZgSHT7h/J9Qrpi5eeQqDb6JFVJvrACxLnSknANwqXdNdsqj1/4gqIO
-         JFEQ==
-X-Forwarded-Encrypted: i=1; AL+hErH4dBTjilr9zVDWOaf75AaHwwHWSn0j8FnZ8Vb6WfICnJ3A0YzqJrKgxI2IGbQFkMHU2dkoGIYElw9/v139m63F@vger.kernel.org
-X-Gm-Message-State: APuU4Z9GZYnFJhZO8/EyuMtRX/9AweaaUAKNfv6g/2uLvDdskJoI6xT5
-	78Qmi9KNIgbahwIo6YtWfD3bUgBhPMr2cRq+TdF2K35vjbqz/pIUtlaoIRYcEV1siL/bGrlW2SV
-	ehEbjWjy8v31fTiO9Z8okgucjtnpSfRpnmdTit+nO6Q==
-X-Gm-Gg: AZFdTZc3+ibviMtT43TzEkh39Ta+70v2FN4XgjLsdUcvCCiCDHcptN4xtgK3FbTZ8Nq
-	0XEbY5DkmyP3tvb53XGzlzSY5iA4TmDGR4gn8CYCKJX7C5jOrK8mA83KivNFk3yRHr3FqQ983+Q
-	o/EpDIWoyFy0EmB/z1cSMLYrI1VcNS6UBr5WxsCGH/eknJsf3A+4bVg3Rb6fIrS3XzcGNVQf1PE
-	nWvasyNxhCQXEPbnVre4bVqyaBf00i986YxKTpOQXQONS6BMVSUA6l2Fi/DstJhiUJFAKMbMNPl
-	w0xY9BRXsRzWKNBLNbJdp8L0F9/HcCFm0my4lKw19k7X/8SWYnShDewykpIqJDqbXqc78qPwjWo
-	h7sKgW0Pt7cxOyT8CsNhVzPE5Dx+YjtIMSVw=
-X-Received: by 2002:a05:690c:9a8f:b0:8b5:942b:135d with SMTP id
- 00721157ae682-8b5942b15cemr76722667b3.58.1796183341268; Tue, 01 Dec 2026
- 19:49:01 -0800 (PST)
-Received: from 44278815321 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 1 Dec 2026 21:49:00 -0600
-From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
-User-Agent: Mozilla Thunderbird
-X-Original-From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
-In-Reply-To: <20261119120824.13969-13-zhangzhanpeng.jasper@bytedance.com>
+        d=1e100.net; s=20260707; t=1796183370; x=1796788170;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5ZS9emfQaqfzQsXhNBLzEfZOdQa0mHpQNugXwWtvFf0=;
+        b=d+CQKhKNHpxHZpGUMIIgMu+gHdsNvj20O1ygtwwRplfEDQDNIdu0oduylwkGLKqZeW
+         MrbCkSg8KhEuwrGrpQVKZeWP9tRyd0xjkRy/duSnbcd4bDdHvZJkYUE6Ayp7YDbYedO1
+         OJfCzHf2CL8VIJ9JKbG4Y5y9aLbr6HClis16EIkZZTiG1W6CuUGJzkJHhWlbi8Ie3FdV
+         T/6pid/SbiE88uytiPDm4thQQ3nuk7ndMZun1MWxITkzWBnzl7C9wtTq3EzM4PtITahU
+         FQX2doqiP65QX+AOBOIxKVSpVgKUe1rulSZf18/vKqPAvAPgYrE+t5lMvcSl402CnaQq
+         VGBw==
+X-Forwarded-Encrypted: i=1; AL+hErH23VOWOi1cqJmajtGJQg8gYt+iYnYfbmE8qQ2VdFsoxXOk75fJti43qN1eMrptq7SPexjRNTLihWAIm9wN2jp4@vger.kernel.org
+X-Gm-Message-State: APuU4Z86cJby56Pq9Lkrns7CmrjielM3J45RsOZiUOm9DE/W9W2USwMr
+	uQX2QOfmagXBS/HzgFnA5BmW7lK/7gPoa52vsFq14liOOKlSv0Q3QyMIhsi4vCatmfQGMAEjMjo
+	sZOLEsaGyGnGY+2MYFr1tfcqjhrjvtVfgDivY8Nsd
+X-Gm-Gg: AZFdTZdHK1aZV7bWbe7my1tJYrjrmhGztQkUdkuiGP/93bsAqFWBm4XdmybCWiK6R19
+	fka+lsGQXwlMnK0CXO0DiLxtuzMm2IqQ3f6qrldHXZ6yQH3pJx/6UzSHeUABeJ//p/KC4ax1Uac
+	DR02UUB/zKa1LBsnFmOvkFF/VorxB5F4vat5uoY8AtpLqradRfyyO+9NYE0TjNT/nr799ZhnsiB
+	n1Jm3ZWmsbtlCUY9I2nLqeMb8iiBIJvlNedVIo5oHtBeZ7q0MNbQ95NtzNLSQvFeIPfohDjNl5F
+	CTXGsEP1cLs8BDifNvjLPZhqnB3HrosA+bS3qi8ceioUs/fSHGvr9OrWCoWSLJEk0e+N5wrjhhj
+	/AE+3BwUL74htejAx93V6kLKc+E3h2yg6etKPAyXlnAZFZlxzNEmi7vJ9TYM77Zw2M7aM
+X-Received: by 2002:a17:90b:1801:b0:3b0:9984:18c9 with SMTP id
+ 98e67ed59e1d1-3b41c8e16efmr37426913a91.11.1796183369704; Tue, 01 Dec 2026
+ 19:49:29 -0800 (PST)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -105,42 +103,76 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261119120824.13969-13-zhangzhanpeng.jasper@bytedance.com>
-Date: Tue, 1 Dec 2026 21:48:59 -0600
-X-Gm-Features: Aa3M54o_WTgpanL-dLuISYpJN9bpyu8qbiQw_ZanTdHMLyGH7DTKrMHf2mkfilc
-Message-ID: <CACnXVneq7iv-apbzhTsUotqqOFq9R7Paj4KCYpabJ2fUfvpJMA@mail.gmail.com>
-Subject: Re: [PATCH v13 00/11] riscv: add SBI Supervisor Software Events support
-To: pjw@kernel.org, himanshu.chauhan@oss.qualcomm.com, 
-	Clement Leger <clement.leger@linux.dev>
-Cc: cuiyunhui@bytedance.com, atish.patra@linux.dev, peterz@infradead.org, 
-	mingo@redhat.com, acme@kernel.org, namhyung@kernel.org, mark.rutland@arm.com, 
-	alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com, 
-	adrian.hunter@intel.com, james.clark@linaro.org, will@kernel.org, 
-	tglx@kernel.org, corbet@lwn.net, rdunlap@infradead.org, shuah@kernel.org, 
-	yuanzhu@bytedance.com, yang.susheng@zte.com.cn, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, 
-	alex@ghiti.fr, conor@kernel.org, anup.patel@oss.qualcomm.com
+MIME-Version: 1.0
+References: <20261124-late-2026-vma-flags-v2-0-bf3fade93064@kernel.org> <20261124-late-2026-vma-flags-v2-8-bf3fade93064@kernel.org>
+In-Reply-To: <20261124-late-2026-vma-flags-v2-8-bf3fade93064@kernel.org>
+From: Paul Moore <paul@paul-moore.com>
+Date: Tue, 1 Dec 2026 22:49:16 -0500
+X-Gm-Features: Aa3M54rT2qnYy7emnbXES_ZTDWJYVOtMkgXZQVmc4-TDaeotIlxuH4o_hlxcR7w
+Message-ID: <CAHC9VhRdwy2jBUMhBirO9PocVdD2Xm0d7fwUphxn1be4k5ESkw@mail.gmail.com>
+Subject: Re: [PATCH v2 08/11] selinux: convert VMA flag tests to use vma_flags_t
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, Rik van Riel <riel@surriel.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+	Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Nico Pache <nico.pache@linux.dev>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Shrikanth Hegde <sshegde@linux.ibm.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Leon Romanovsky <leon@kernel.org>, 
+	SJ Park <sj@kernel.org>, Rakie Kim <rakie.kim@sk.com>, David Rientjes <rientjes@google.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Oleg Nesterov <oleg@redhat.com>, John Johansen <john.johansen@canonical.com>, 
+	Georgia Garcia <georgia.garcia@canonical.com>, James Morris <jmorris@namei.org>, 
+	"Serge E. Hallyn" <serge@hallyn.com>, Mimi Zohar <zohar@linux.ibm.com>, 
+	Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, 
+	Eric Snowberg <eric.snowberg@oracle.com>, Fan Wu <wufan@kernel.org>, 
+	Stephen Smalley <stephen.smalley.work@gmail.com>, =?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+	kvm@vger.kernel.org, damon@lists.linux.dev, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	apparmor@lists.ubuntu.com, linux-security-module@vger.kernel.org, 
+	linux-integrity@vger.kernel.org, selinux@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi all,
+On Tue, Nov 24, 2026 at 12:11=E2=80=AFPM Lorenzo Stoakes (ARM) <ljs@kernel.=
+org> wrote:
+>
+> Replace use of the legacy vm_flags_t flags with vma_flags_t values in the
+> SELinux mmap backing file and mprotect LSM hooks.
+>
+> No functional change intended.
+>
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Acked-by: Paul Moore <paul@paul-moore.com>
+> Reviewed-by: Lance Yang <lance.yang@linux.dev>
+> ---
+>  security/selinux/hooks.c | 14 +++++++-------
+>  1 file changed, 7 insertions(+), 7 deletions(-)
 
-I went through the Sashiko reports for v13. Most appear to be false
-positives after checking the relevant code paths. I've addressed the
-following findings in v14:
+As it doesn't appear this has been picked up yet (?), I've gone ahead
+and merged this patch into selinux/dev.  If you would prefer this to
+go up via some other means let me know so I can drop it.
 
-- v13 02/11: Keep a valid task pointer available during nested SSE
-   entry [1].
-- v13 07/11: Validate the starting kernel frame, fix function graph
-   unwinding, and share the user address-space checks between FP
-   callchains and DWARF stack copies [2].
-
-Thanks,
-Zhanpeng
-
-[1]
-https://sashiko.dev/#/patchset/20261119120824.13969-13-zhangzhanpeng.jasper%40bytedance.com?part=2
-[2]
-https://sashiko.dev/#/patchset/20261119120824.13969-13-zhangzhanpeng.jasper%40bytedance.com?part=7
+--=20
+paul-moore.com
