@@ -1,68 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796195933;
-	b=IsojgBoAN6ZCyg7/aNfNHR8f3kBiIIi/0Kc4jsDf0hOl5BkeO4eWkyuE7fDsvBZkJuDv
-	 2wNHQwZrQ2ri8Uo0HSOBkxYkEjulKE4L9ZQKvXRPhPxEYJLUSFX+F/1/08xPRnYwFSpY1
-	 DHewjj1jje91xnC5MOvaqv2sAeaKqfNo5gvTfbkogCvm1pcUo6Tkgo4h9zEbZtMI8m4Uf
-	 XapOPBDebM+e5zh6IEeUIyE0nfcYenYImIMTGObCWiOF3ISnaC800QoGLzxh4e9k9B67x
-	 iIzvnaIawQplon0U417LbJ5EZLTxroP1AIVn7ts5HxRwMEFbIc30X1uHtqvDpokryIQ==
+	t=1796196118;
+	b=wIWZkwY2Ja7KNcFkN8bNRddKNBCmi6TgEohngCKbsOEoERq9jaYv4WsB7jGsgCNHKMzc
+	 KurDVmHd6LqXwE4t1u76uWlub7JgE2fC979Lq4PJKhpj/3sfupg5XSrE+Q/Ke5X+z04mO
+	 foEgUDdzlo2VIkk4Zr8jZRke9hwT0wSaLoJKWIOEPMPbrkeAHb1zFpPeybDahoCRcVGOW
+	 10ra+y3phlRfUfAQO9E7y1iygnPzsIsDqvG93dDk0C5RkvPTR36IkhptYFy6E1vHtXpRJ
+	 vPfBlcp/WfPB9Sglyx147vclRve5r8upyoUQSVvZ2DqJyhatnqqp5NHCFYzFT97/A/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796195933;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=2g2o8Qst0ZbOhY/x3a0pZxfHmdNF2DgG8Ae9i/joPlo=;
-	b=1NSIH1TpOa6VYEBJClZ4E1/Q/PwF5+1OMol4YK9yX0ysGxV3IDosioC0lZLhUY4rLdR2
-	 YTwsTxd8TgphOsdDLYEH+jWmmEd5O+9F9iF720+mfK84GTCzEfuzT72zMSVv2y1zPN0wm
-	 6Ki4YOiwrEQEblArNR5D5T9RLLnKsRUYeSMskLiZ3sT+S1nhNNmCSoqqdovTZ2OHqoVTG
-	 TA48qNcKQx91vAVqF+H6014ZHpQnXgvuGasq2gZnKQtL553af3BlPOewZhony/nmyMNoh
-	 cqt0ood4v1hZuteYn8yaLI6PiRzgpk38lvwB6/E+2GKJvM3N/cGiC1K1FBhVBfLisBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796196118;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=21bx26yWs66NU2id26w2nwdU9CTdw3AU8Aimdiviw0c=;
+	b=1hmnEslD7D7XawRmRDfzWnJ505YW1DCoiW5KtLLuglvUggVLcXGYTndqxJF2H5dETtyk
+	 M3xMrBEG9gkvS55eW+F/mJv8AfWX+6gzhHzKYF7yFr8EBXza8P/AFGMeKReeRsv8fnVvv
+	 vf7daSNvwyPEG6fQzn+Qaa7/eMRn9/3bXcNuy4Xq6mTxj4Kn4DhgVLWn3TCdVXOZz3x0X
+	 Rm6LlJXoOmarysWg0IN7H0bg3v2QbG25RJQVwI4WB4txah4O8rwS/1Onw7sPaCQGEJwRB
+	 27lLdhvrt9qFJQTutRx01Q60ihafzK0LsSWCMqJI/+54Unm53w94n809goR1ABPut2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QKgTdjAM;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hD2jPgf+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80AB9606A327;
-	Wed,  2 Dec 2026 07:18:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80AB9606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A80C5606A329
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 07:21:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QKgTdjAM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796195933; x=1827731933;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=2g2o8Qst0ZbOhY/x3a0pZxfHmdNF2DgG8Ae9i/joPlo=;
-  b=QKgTdjAMZ81Wpk7dsJPn+Y45namCxu7zum5tAWjztdJXu895pObUoc+3
-   K8Fd6cgYRNx4hPDAhSrFNvzrQ28H+TSpA/r5CfSCLnmZGUKKe//6ysbHq
-   vGy0R7P44HRqVYVY57t1iMSAwKMdQrnJIJanx94LDxNAZr68cXTcjfAee
-   HqpeIhIulQd364YY8SA8uZ074QNWUnDjjOZAQv6WlZdCGketK/LJ2xyRj
-   j3ch4MJH+S+3/a6ZndCDFNrFAvRi9+ymZkFu2alLr9Fce7qgBaV/cS3B+
-   VA0M5z1DarLopPywlOWj5mXnMsnxnSPg88/njHr7KfoGp3rJoUdkFXWd9
-   A==;
-X-CSE-ConnectionGUID: dHeG/tDYS/qJhOUB8fwyRQ==
-X-CSE-MsgGUID: 9ZosC7iqQZ29o8rZqimE1w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4949286"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="4949286"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 23:18:52 -0800
-X-CSE-ConnectionGUID: Gba5vq/gQNaaq779CBmnfA==
-X-CSE-MsgGUID: k99lY9pvTXuB8/Yj2+tFaA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13235485"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 23:18:46 -0800
-Message-ID: <a46e2a28-74ef-4cde-bbd9-24b35e328d07@linux.intel.com>
-Date: Wed, 2 Dec 2026 15:18:43 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hD2jPgf+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2131C1F00896;
+	Wed,  2 Dec 2026 07:21:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796196118;
+	bh=21bx26yWs66NU2id26w2nwdU9CTdw3AU8Aimdiviw0c=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hD2jPgf+a1wBQBMA0ghY0o9i4H9S+/5CGFAARlDMnflbm6yz/R4h4bzBH4Xa2KJ0/
+	 zOhzFKLZLeP5OFj6vLL7GExcylQBYJG/MAG4oIyPVhVawzB3I/2KDeBiZtAHDxW9bq
+	 UFt1jWBAHTMZZpSEVt1jjFPLvN7fGZT6wiIyf9obCpMON/2eR6eVvdCdHz5aXJqdIR
+	 46D1uWc4K2ltAXtnJW1OdZRxDFWMlpdn5xP01O9iRu8XxKIHHtnVku/QAMnI206qQw
+	 WDSyvAh9DaOkh14cRP8HfSH/Jeo5xvPdXxh9sXCnOwoFq2FVRH65b1VITLSzMAv6fh
+	 LqOJ5nF1DzWew==
+Message-ID: <sashiko-outbox-245057@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v14 02/10] riscv: add support for SBI Supervisor
+ Software Events extension
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Zhanpeng Zhang" <zhangzhanpeng.jasper@bytedance.com>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261202070003.42491-14-zhangzhanpeng.jasper@bytedance.com>
+References: <20261202070003.42491-12-zhangzhanpeng.jasper@bytedance.com>
+ <20261202070003.42491-14-zhangzhanpeng.jasper@bytedance.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 07:21:57 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -71,125 +60,92 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] KVM: x86/pmu: Clear PERF_GLOBAL_CTRL after switching
- to guest LVTPC
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Sean Christopherson <seanjc@google.com>,
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>,
- x86@kernel.org, Mingwei Zhang <mizhang@google.com>,
- linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261201171413.2289887-1-yosry@kernel.org>
- <20261201171413.2289887-3-yosry@kernel.org>
- <aw9dKX9zu91u2VQ3@seanjc-mac.roam.internal>
- <CAO9r8zOQjcGmkFPNMJJUBcjqCXYCcu9wZRzS503_=a7jGLbJbQ@mail.gmail.com>
- <aw9w9k2viyG573Km@seanjc-mac.roam.internal>
- <73acc0fd-a6e1-4ff4-9c0b-65bb3c757e63@linux.intel.com>
- <CAO9r8zOTTTYBLWsn_GzQNd0DtZRMm-EiZ4FTMoossuzce7Oe8A@mail.gmail.com>
- <0f15903d-8354-496e-8d03-3ea3e15e38df@linux.intel.com>
- <CAO9r8zNZ4fQA9bkTXFwjo4QD1KO5QeVCqU1irTjCYRttg2nb7Q@mail.gmail.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <CAO9r8zNZ4fQA9bkTXFwjo4QD1KO5QeVCqU1irTjCYRttg2nb7Q@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] riscv: sbi_sse: field-spanning memcpy() on regs->a6 in do_sse()
+--
 
-On 12/2/2026 1:48 PM, Yosry Ahmed wrote:
-> On Tue, Dec 1, 2026 at 9:26 PM Mi, Dapeng <dapeng1.mi@linux.intel.com> wrote:
->>
->> On 12/2/2026 12:32 PM, Yosry Ahmed wrote:
->>> On Tue, Dec 1, 2026 at 7:39 PM Mi, Dapeng <dapeng1.mi@linux.intel.com> wrote:
->>>> On 12/2/2026 9:14 AM, Sean Christopherson wrote:
->>>>> On Tue, Dec 01, 2026, Yosry Ahmed wrote:
->>>>>> On Tue, Dec 1, 2026 at 3:50 PM Sean Christopherson <seanjc@google.com> wrote:
->>>>>>> On Tue, Dec 01, 2026, Yosry Ahmed wrote:
->>>>>>>> When loading the guest PMU context, clear PERF_GLOBAL_CTRL after
->>>>>>>> switching to guest LVTPC. Otherwise, the host perf NMI handler may set
->>>>>>>> bits in PERF_GLOBAL_CTRL after KVM clears it (specifically on Intel,
->>>>>>>> through __intel_pmu_enable_all()).
->>>>>>> But disabling PERF_GLOBAL_CTRL should prevent taking any perf NMIs, no?
->>>>>> If I am reading the code correctly, perf_event_nmi_handler() ->
->>>>>> intel_pmu_handle_irq() -> __intel_pmu_enable_all() will be executed on
->>>>>> an NMI even if it wasn't a perf NMI (__intel_pmu_enable_all() is
->>>>>> called in the done label even if status is clear), but I might be
->>>>>> mistaken.
->>>>> That feels like a perf bug?  I would expect perf_load_guest_context() to prevent
->>>>> trying to enable perf events.
->>> IIUC, perf not clearing PERF_GLOBAL_CTRL after
->>> perf_load_guest_context() is the reason KVM clears PERF_GLOBAL_CTRL
->>> here to begin with:
->>> https://lore.kernel.org/all/aR43LoV1ti5-2WRD@google.com/.
->>>
->>>> perf_load_guest_context() schedule out all host events, and
->>>> perf_event_nmi_handler() should early return and don't touch any PMU MSRs
->>>> if active_events is 0. While the issue is that active_events currently
->>>> doesn't really track the active events as what it intends. Instead, it
->>>> seems to track the created events regardless of it's active. This is a perf
->>>> bug.
->>>>
->>>> It's intended to clear GLOBAL_CTRL MSR before calling
->>>> perf_load_guest_lvtpc(), it prevents triggering PMI from hit into
->>>> perf_load_guest_lvtpc().
->>>>
->>>> It looks the better way to fix this issue is to make active_events really
->>>> track the active events (increase/decrease active_events in
->>>> x86_pmu_add()/x86_pmu_del()).
->>> If active_events is always 0 while the guest LVTPC is loaded, then we
->>> can probably drop guest_lvtpc_loaded, right?
->> I think so.
->>
->>
->>> Having perf clear GLOBAL_CTRL when no events are active (e.g. in
->>> perf_load_guest_context() and in the NMI handler) would also let KVM
->>> drop the MSR write completely. It seems like that's what Peter and
->>> Sean initially expected based on the discussion linked above
->> Currently GLOBAL_CTRL keeps enabled for all counters by default even though
->> there is no active event. Whether a single event is enabled depends on its
->> EVENTSEL "enable" field. GLOBAL_CTRL is usually used to ensure all counters
->> are enabled or disabled simultaneously.
->>
->> In theory, it can work by making perf_load_guest_context() clear
->> GLOBAL_CTRL, but it won't be a simple change and could break current x86
->> perf convention. It may cause some corner issues.
->>
->> IMO, making active_events really track active events could be the simplest
->> and straightforward way to fix this issue.
-> Taking a closer look, I don't think this is viable:
-> - active_events is global, not per-CPU.
+commit cbcd8754d3b4e96f78b91cc198faaeb7455da29b
+Author: Cl=C3=A9ment L=C3=A9ger <cleger@rivosinc.com>
 
-Yes, but we can extend the active_events to per-cpu, PMI is per-cpu, right?
+riscv: add support for SBI Supervisor Software Events extension
 
+This commit adds architectural support for the RISC-V SBI Supervisor
+Software Events (SSE) extension, including dedicated per-event stacks,
+low-level entry and exit assembly, and event lifecycle helpers.
 
-> - If active_events tracks currently scheduled events (which is what we
-> need here AFAICT), bailing in the NMI handler can miss a PMI if a PMI
-> was in-flight or delayed when the event is scheduled out.
+Link: https://lore.kernel.org/r/as79MHtNYd-VbUug@hu-himchau-blr.qualcomm.co=
+m/
+Link: https://lore.kernel.org/r/69a099c3-082e-43b8-82f5-122d32df5eff@linux.=
+dev/
+Link: https://sashiko.dev/#/patchset/20261119120824.13969-13-zhangzhanpeng.=
+jasper%40bytedance.com?part=3D2
 
-Generally the GLOBAL_CTRL is cleared in the entire schedule_in or
-schedule_out process until the scheduling finishes, this would prevent the
-PMI is triggered again in the event scheduling in theory. 
+> diff --git a/arch/riscv/kernel/sbi_sse.c b/arch/riscv/kernel/sbi_sse.c
+> new file mode 100644
+> index 0000000000000..59e47a39589d0
+> --- /dev/null
+> +++ b/arch/riscv/kernel/sbi_sse.c
+> @@ -0,0 +1,252 @@
 
+[ ... ]
 
-> - active_events is not necessarily 0 while the guest mediated PMU
-> context is loaded. Other PMUs like Intel PT/BTS could have active
-> events AFAICT.
+> +void noinstr do_sse(struct sse_event_arch_data *arch_evt,
+> +		    struct pt_regs *regs, unsigned long hstatus)
+> +{
+> +	struct riscv_sse_interrupted_context context =3D { regs, hstatus };
+> +	struct riscv_sse_interrupted_context *previous;
+> +	irqentry_state_t state;
+> +	struct sbiret sret;
+> +
+> +	state =3D irqentry_nmi_enter(regs);
+> +	instrumentation_begin();
+> +
+> +	/* Retrieve missing GPRs from SBI */
+> +	sret =3D sbi_ecall(SBI_EXT_SSE, SBI_SSE_EVENT_ATTR_READ, arch_evt->evt_=
+id,
+> +			 SBI_SSE_ATTR_INTERRUPTED_A6,
+> +			 (SBI_SSE_ATTR_INTERRUPTED_A7 -
+> +			  SBI_SSE_ATTR_INTERRUPTED_A6) + 1,
+> +			 (unsigned long)arch_evt->interrupted_phys, 0, 0);
+> +	if (sret.error) {
+> +		pr_warn("Failed to read interrupted registers for event %x: %ld\n",
+> +			arch_evt->evt_id, sret.error);
+> +		/* Let the client quiesce its source without using incomplete regs. */
+> +		sse_handle_event(arch_evt, NULL);
+> +		goto out;
+> +	}
+> +
+> +	memcpy(&regs->a6, arch_evt->interrupted,
+> +	       sizeof(*arch_evt->interrupted));
+> +
+> +	/* Make the interrupted frame visible while clients handle this event. =
+*/
+> +	previous =3D this_cpu_read(riscv_sse_interrupted_context);
+> +	this_cpu_write(riscv_sse_interrupted_context, &context);
+> +	sse_handle_event(arch_evt, regs);
+> +	this_cpu_write(riscv_sse_interrupted_context, previous);
+> +
+> +	if (memcmp(&regs->a6, arch_evt->interrupted,
+> +		   sizeof(*arch_evt->interrupted))) {
+> +		memcpy(arch_evt->interrupted, &regs->a6,
+> +		       sizeof(*arch_evt->interrupted));
 
-Yes, Intel PT is an issue. The simplest way to fix the issue is to disallow
-PT and mediated vPMU to work in coexistence.
+[Severity: High]
+Does copying sizeof(*arch_evt->interrupted) bytes to and from &regs->a6
+trip CONFIG_FORTIFY_SOURCE?
 
-An alternative way is to move perf_load_guest_lvtpc() into
-perf_load_guest_context(), call perf_load_guest_context() between the
-disabling perf contexts and enabling perf contexts. Actually it goes back
-our previous implementation.
+In struct pt_regs, a6 and a7 are separate unsigned long fields, so the
+member size of &regs->a6 is sizeof(unsigned long) while
+sizeof(*arch_evt->interrupted) is 2 * sizeof(unsigned long).  With
+CONFIG_FORTIFY_SOURCE=3Dy, fortify_memcpy_chk() flags this at compile time
+with __write_overflow_field() (and __read_overflow2_field() under W=3D1),
+breaking builds with CONFIG_WERROR=3Dy, and triggers a fortify WARN_ONCE()
+at runtime inside the NMI-like SSE handler.  Assigning and comparing
+regs->a6 and regs->a7 directly avoids the field-spanning memcpy() and
+memcmp() calls.
 
-I'm fine with either way. 
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202070003.4249=
+1-12-zhangzhanpeng.jasper@bytedance.com?part=3D2
