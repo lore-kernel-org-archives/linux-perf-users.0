@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213763;
-	b=mpvnaK7UuagvI4PSooMdFFkFZjXA2IdUy4H1uUAkkbSFsv1JDiuYFgqx/SiJ+YDWtlsV
-	 qrlldDK2AVdi8OjGmoA5OIhoAEAorMWVgDtWGsmadCIw1xUjxpVdypam5xr+4yXYgJx38
-	 hMNqZKwQR2Lu5GMJD3B2lNvl/1Zyvy4yFfoVbP/9LNxzJavn+J0E4GWun12TlQTMYoO+N
-	 vWeX4a+L4nJDU3JdSZXlILIAT14MIrvnvsnyoeiD8eks5pZv1NtfQbslnCI0BRO7MSn2t
-	 EUfP/8xlqmX8hbdylSsbU4Oq41f1fOlnbyKEfhY+CyoGIc3PTtPuTtwNdnLnmK69Bpw==
+	t=1796213784;
+	b=mqVEySzrGC93QAPLSJ8dDj7i63waH1S+298yVIpgb8UjhgemSg6QTWiDTLAKkLpjY50t
+	 eU3MDdjqzzkBPRg2LZ4Mpa3MVzLSC/Tm02F6tKN8Op3Kq9MUhCQcx/a8tdXs7FVEogDUH
+	 OSQvBFqBuCiY/AuK/e2F75K1a2dNcBX1sxfhbGTsrlm1YOuqzn4EDqOrfj/eArQ+2Xb0U
+	 +EIjOwde52ulPvIVSSUxXlqadh8i9YSvc/Jo6WYt193bm5P6VSAbB5pMmuPa3mzSwPsVt
+	 TEQesk8kYPa70HztaE+48gY+8LMoR4E4wFyV8IpvA1OSo8NI1WhrkKVhWWOIVYk+zHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213763;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=FkwxnI8ZMXsAHvxi4qKCC0h9V9vm/fPc0g6LLMFF7xI=;
-	b=3VTgMblg2AdRbrzw4POW0EoD3eUHQyzcP5YSx07H9MQ29rCbjL3vg/nBOsJduqPH5xsl
-	 rqY5z04QoNN1AejHWeq/1vhomO4gFRKqBAHr8kIUpBc78soq1Cbzngc/s/t4wsmxV7GZu
-	 f+f7oqU+c2gDvV/NslMbwrAyEeuejNvhxcgcCsISz+pORwfWsChKcMSY0yaZOsK+sV8W8
-	 frPQvC6kA+j+vxPKwp+6OEcRZ7MOOj3oB4XKZHwKQyQBrbRxq3jO2Tps9rHCP6tlDzRp1
-	 sicp2LrUcFnnJa2QoCmEm2pUkCapRqQ8GAJvLoHmySmaZQllI8pwUsNsonEw0EK1sqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213784;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=intNxUL3Gwq2NsX6mqr2pz68oHCVgFNRAg3wQkZz9ig=;
+	b=cqTDGiBK0Jx4ITCduSH4yY3P1QEn3QXzP1UbCb53QVHqB+SNQKOzO+vqEsT9sCZ++9tS
+	 a7unz4lINdwCr7PJH+S4pf3m+JXyxrzDScB5YC9MoASnvP6nYIIeyuCYjG5bW8f4dF6rn
+	 buBe9IR/W4Q7ZpxLDsc+gRaAaOeDtMTvtEu7yRBZyLjSLi8IN58YQPCHXKWAi00R6LYog
+	 nPm0pgBEwesqA7f7hZr3L+7g8+cYP3nCyGQGR8IzQ9FqAI3fEttcpx+NEtrb9Wylpltun
+	 CXG212hoCXJ5NtZwXgp0xt5pHgsX8SuNqUasN09ogNr9PXoYDrqhx+G4KjXI46h0Ebg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nv7p3RcU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="If3/cbD7";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A11606A322
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 12:16:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E396F606A323
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 12:16:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nv7p3RcU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1760D1F0089C;
-	Wed,  2 Dec 2026 12:15:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=If3/cbD7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1001F0089C;
+	Wed,  2 Dec 2026 12:16:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796213762;
-	bh=FkwxnI8ZMXsAHvxi4qKCC0h9V9vm/fPc0g6LLMFF7xI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Nv7p3RcUaCWjH5ayEEZ6vFn/nDWILOfFMd7TbJWJNiXUf0vdB7z4ITCJZBTT8jXiR
-	 JGphZ6GQ/LWgNfiCLxA/1lqxQwXsueUvXD+vCJjdq1MDho0eToyv2ZTNUpYjJ02YRZ
-	 ZTkMVm0fyEcUZy8DA0UfXmYWOiH2SjY71Lex5R7zpiDyfSaKJFS/TcgnN4beR2Hx2s
-	 jXcgvqxReI+nx4+Dz9VooTWI2I1QyleAOLDjhM7ynAMUIr5TVnNfItZofk7JMbH/e6
-	 jMVD9ogwF6Xuod89oSDe4fWi5cG9v1FtFkCKzkRzxQHzMOnlZVxEYeM7vUoPKl//y2
-	 045+D+wLq7uug==
-From: Arnaldo Carvalho de Melo <acme@kernel.org>
-To: Namhyung Kim <namhyung@kernel.org>
-Cc: Ingo Molnar <mingo@kernel.org>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	James Clark <james.clark@linaro.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Clark Williams <williams@redhat.com>,
-	linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
-	Athira Rajeev <atrajeev@linux.ibm.com>
-Subject: [PATCH v3 18/18] perf tests report: Exercise the TUI browsers
-Date: Wed,  2 Dec 2026 09:14:34 -0300
-Message-ID: <20261202121434.2224-19-acme@kernel.org>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261202121434.2224-1-acme@kernel.org>
-References: <20261202121434.2224-1-acme@kernel.org>
+	s=k20260515; t=1796213783;
+	bh=intNxUL3Gwq2NsX6mqr2pz68oHCVgFNRAg3wQkZz9ig=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=If3/cbD7yrbwoI9DWYDJRwecyw2wYfntzoJ5EKSA76459/epgTA1JTltjlT3Ychlf
+	 mBuEHw5Bs0hmlPpIqVrYQ4FiBBtoiafNrbxwGVOWFXW6A0KrK3E/pPvNuz/2zPxuxI
+	 g4xFjmBmyTFWFYO1SZ07WOx9VN4CxdKxwnEmmZaOO7STf1zbVydLOh6Vnf1JUFa7Vx
+	 8zgyiMpsep1aBQWcfdZ+/7AqW6nRn1kkZ/88ToJfoICBUisOzj6SMFXPY+ERWRvbVe
+	 wfunabTdaPTrngbq7z87iHoIXSnx4Ch/aGcSgdiAV33t+N89Q4u6zUSo8oUAq7wlwU
+	 TSWp5PJy70IdA==
+Message-ID: <sashiko-outbox-245682@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/2] perf/core: Don't report a kernel IP for
+ exclude_kernel events
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "JunYoung Lee" <ljyoung04@gmail.com>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261202115902.586760-2-ljyoung04@gmail.com>
+References: <20261202115902.586760-1-ljyoung04@gmail.com>
+ <20261202115902.586760-2-ljyoung04@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 12:16:22 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -65,149 +60,70 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Arnaldo Carvalho de Melo <acme@redhat.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] perf/core: perf_instruction_pointer() leaks kernel page size
+  via guest IP
+--
 
-Run report and annotate on a pty and press the help, zoom and source
-keys, then check that the screens were drawn.  Needs python and
-libslang.
+commit a820ba38e41084effb8fa61a40e0099cbe14de3a
+Author: JunYoung Lee <ljyoung04@gmail.com>
 
-Reviewed-by: Athira Rajeev <atrajeev@linux.ibm.com>
-Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
----
- tools/perf/tests/shell/report_tui.sh | 120 +++++++++++++++++++++++++++
- 1 file changed, 120 insertions(+)
- create mode 100755 tools/perf/tests/shell/report_tui.sh
+perf/core: Don't report a kernel IP for exclude_kernel events
 
-diff --git a/tools/perf/tests/shell/report_tui.sh b/tools/perf/tests/shell/report_tui.sh
-new file mode 100755
-index 0000000000000000..bc96e1452ee93b97
---- /dev/null
-+++ b/tools/perf/tests/shell/report_tui.sh
-@@ -0,0 +1,120 @@
-+#!/bin/bash
-+# perf report and annotate TUI tests
-+# SPDX-License-Identifier: GPL-2.0
-+
-+set -e
-+
-+# shellcheck source=lib/setup_python.sh
-+. "$(dirname "$0")/lib/setup_python.sh"
-+
-+if ! perf check feature -q libslang; then
-+	echo "[Skip] No libslang support"
-+	exit 2
-+fi
-+
-+err=0
-+tmpdir=$(mktemp -d /tmp/__perf_test_tui.XXXXXX)
-+perfdata="${tmpdir}/perf.data"
-+tui_keys="${tmpdir}/tui_keys.py"
-+
-+cleanup() {
-+	rm -rf "${tmpdir}"
-+
-+	trap - EXIT TERM INT
-+}
-+
-+trap_cleanup() {
-+	echo "Unexpected signal in ${FUNCNAME[1]}"
-+	cleanup
-+	exit 1
-+}
-+trap trap_cleanup EXIT TERM INT
-+
-+# The TUI needs a terminal, so run it on a pty and feed it the keys a
-+# user would press.
-+cat > "${tui_keys}" <<'PY'
-+import fcntl, os, pty, select, struct, sys, termios, time
-+
-+outfile = sys.argv[1]
-+keys = sys.argv[2].encode()
-+cmd = sys.argv[3:]
-+
-+pid, fd = pty.fork()
-+if pid == 0:
-+	os.environ["TERM"] = "xterm"
-+	os.execvp(cmd[0], cmd)
-+
-+fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
-+
-+start = time.time()
-+next_key = start + 1.5
-+deadline = start + 20
-+with open(outfile, "wb") as out:
-+	while True:
-+		now = time.time()
-+		if now > deadline:
-+			os.kill(pid, 9)
-+			sys.exit(2)
-+		if keys and now >= next_key:
-+			# The browser may exit before all keys are consumed,
-+			# which closes the pty and makes os.write() raise EIO.
-+			try:
-+				os.write(fd, keys[:1])
-+			except OSError:
-+				break
-+			keys = keys[1:]
-+			next_key = now + 0.7
-+		r, _, _ = select.select([fd], [], [], 0.1)
-+		if r:
-+			try:
-+				chunk = os.read(fd, 65536)
-+			except OSError:
-+				break
-+			if not chunk:
-+				break
-+			out.write(chunk)
-+			out.flush()
-+
-+_, status = os.waitpid(pid, 0)
-+sys.exit(os.waitstatus_to_exitcode(status))
-+PY
-+
-+run_tui() {
-+	local desc="$1" keys="$2" expect="$3"
-+
-+	shift 3
-+	echo "TUI ${desc}"
-+	if ! "${PYTHON}" "${tui_keys}" "${tmpdir}/${desc}.out" "${keys}" "$@"; then
-+		echo "TUI ${desc} [Failed: TUI exited with an error]"
-+		err=1
-+		return
-+	fi
-+	if ! grep -qa "${expect}" "${tmpdir}/${desc}.out"; then
-+		echo "TUI ${desc} [Failed: missing '${expect}']"
-+		err=1
-+		return
-+	fi
-+	echo "TUI ${desc} [Success]"
-+}
-+
-+echo "TUI record"
-+# One user-space event keeps perf.data from opening the multi-event
-+# selection menu on hybrid systems; -q on report suppresses startup
-+# dialogs such as the kptr_restrict warning that would eat a key.
-+if ! perf record -q -e cpu-clock:u -o "${perfdata}" -- perf test -w noploop 1; then
-+	echo "TUI record [Failed: perf record failed]"
-+	cleanup
-+	exit 1
-+fi
-+
-+run_tui "report" "q" "Overhead" perf report -q --tui -i "${perfdata}"
-+run_tui "report help" "?qq" "Help" perf report -q --tui -i "${perfdata}"
-+run_tui "report dso zoom" "dq" "Overhead" perf report -q --tui -i "${perfdata}"
-+run_tui "report thread zoom" "tq" "Overhead" perf report -q --tui -i "${perfdata}"
-+run_tui "annotate" "q" "Percent" perf annotate --tui -i "${perfdata}"
-+# noploop is built without debug info, so 's' opens the "no source code"
-+# warning and the first 'q' only dismisses it; the second one quits.
-+run_tui "annotate source" "sqq" "Percent" perf annotate --tui -i "${perfdata}"
-+
-+cleanup
-+exit $err
--- 
-2.56.0
+This commit returns 0 from perf_instruction_pointer() on exclude_kernel
+events when the sampled IP is >=3D TASK_SIZE_MAX, preventing a user mode
+trap frame with a kernel IP from exposing kernel code page sizes via
+PERF_SAMPLE_CODE_PAGE_SIZE.
 
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> index 4ab3919ac78e9..4c7f173d716a3 100644
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
+> @@ -7858,6 +7858,8 @@ unsigned long perf_misc_flags(struct perf_event *ev=
+ent,
+>  unsigned long perf_instruction_pointer(struct perf_event *event,
+>  				       struct pt_regs *regs)
+>  {
+> +	unsigned long ip;
+> +
+>  	/*
+>  	 * Hardware skid can lead to a scenario where a PMI is
+>  	 * delivered after the CPU has already entered kernel mode.
+> @@ -7870,8 +7872,18 @@ unsigned long perf_instruction_pointer(struct perf=
+_event *event,
+>  			0 : perf_guest_get_ip();
+>  	}
+> =20
+> -	return event->attr.exclude_kernel && !user_mode(regs) ?
+> -		0 : perf_arch_instruction_pointer(regs);
+> +	ip =3D perf_arch_instruction_pointer(regs);
+> +
+> +	/*
+> +	 * A user mode frame can still carry a kernel IP, for example when a
+> +	 * debug trap is taken right after a jump to a kernel address, before
+> +	 * the instruction fetch faults.
+> +	 */
+> +	if (event->attr.exclude_kernel &&
+> +	    (!user_mode(regs) || ip >=3D TASK_SIZE_MAX))
+> +		return 0;
+> +
+> +	return ip;
+>  }
+
+[Severity: Medium]
+Can the should_sample_guest() branch still return a kernel address >=3D
+TASK_SIZE_MAX on an exclude_kernel event?
+
+An unprivileged user can open a PERF_SAMPLE_CODE_PAGE_SIZE event with
+exclude_kernel=3D1 and exclude_guest=3D0, and run a KVM vCPU in guest user
+mode (PERF_GUEST_USER) with a guest IP >=3D TASK_SIZE_MAX.
+perf_instruction_pointer() then returns perf_guest_get_ip() without the
+ip >=3D TASK_SIZE_MAX check, and perf_prepare_sample() passes data->ip to
+perf_get_page_size(), which walks current->mm on the host and reports the
+host kernel mapping's page size.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202115902.5867=
+60-1-ljyoung04@gmail.com?part=3D1
