@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796190500;
-	b=G7igysaQmLhxI3GhvCn3viOlFQ8qSMaKoJ3mYiQHVv70YFfMi0MynuKLdSyrCg0U/kS/
-	 jXAAuJxb9zOnXqr8BszCRLbQvyJWl9gGEE+pbrzF9LS2duqeEC04y18pcOipgq3jvJA7T
-	 NrOrSfqyYluPoVpjf6EZRDBRRiO7DUhNSoNdkHeJ7LbkRLrt6WBALkY5370W0/9kUdNsx
-	 wU3yQ1t9gKdHq4z2gxyDo4z9LniEENZYRQv1Iwu3BLJ+5eqnexoS9EnbC/tAmqBO8JAMe
-	 xcsLPiTOpEpZIKuETmwZFgRbgu1hh/AZdYGAcqJt02mTzA/9oV6i1l8QBna4LvqXUeA==
+	t=1796190507;
+	b=PciCgdYD/cGmbufn6lXadFuSStOAm77ngKh9coGgz18YkqLkhCkn3EtB6lNAEQR/Pm7F
+	 uJYmFqlOqvYs5ZQi3GCZ2Pqo4mvwjhCZlc7OLNdvL4mXwIaT5G1F498GjYGwu/lE763If
+	 lzfpqXuDEJh7bQ4BAfgFh9ziOYZ7N0LIrWStpqXkcuCTuiDqTe83meyK9PnPYxttX4x3N
+	 rxzzh5D7GhRSc3NO0LNoTdmc5K+Y6E2qUbRsw8CzniY+CHXd9tnRk968m0ktNtT+VWt1a
+	 YXdv6CnMigxqL1+K2unBC/TvllGi+knsgkR9+vA0YWdNpGqwDXah6TS9U1HOVjxaoVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796190500;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=o9rZuXTzb50BkehyDTGKHH/mbuoMzPUAqs1Uvf47ZkM=;
-	b=0JSuPRrwF/fyhY8USA4jVNAkh14l0Axoi2LY8zmZfhncUnl0Rca/LovSSSWM45X0glra
-	 xvFVbc4GrOxIMFlJFaASMYPu9rFf9mdxMOOtQ9b5/AYcEI3iUPYDsWEMvZwmS69ssQxtu
-	 WORnURgBMKDDeB+uI6+NoUQ6jXTC6rtNF62JlbF4EOPeEwICMMy4QQAp9dz7GorIEbUuc
-	 bknx7aVGLWrmo2ZB4JhCIlIU9PW4tq1iGJWGO222YleSV6b9cbpkthSlN5b5K7pcBuW73
-	 fERepR482kSMjRlYVQUUuAeFpofwFztueVeqnBSVe0ukdnsXSma7vk3q1N4VDpJgt8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796190507;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ixze2lbpnQjrjCBAtYXbmEmO2vCO8j+TUhKw1PGf1OM=;
+	b=i2UG4aFDKBdbhpIHx8fLvonGToLPItY8vuzn2n8QbN9CJeq9McoGc+/1qHaVd/2njnzb
+	 1rcgoIF3fNtNyDsyQNEgW3fq/W1htnjmNWVkZXQcuxN+Xv8pf0Rt9pdewKXwWHbc23aiy
+	 O7xme2ZFUJ78kU0NoseqNjU8izZAto/biEZin0S2kvBIwWClHH5YDmvJEqJkIKyRa+VGZ
+	 BMpEkTZgutd5xfNt5NjSCiPF5Lira7OoyEcDGknaW5STPcVWdpBkpUVDg5yqIoGFHSXtP
+	 bLqu9+V6P5ZG7/dme6HBroFVFWk6OKUUFISslsPVE1x5JbG3NQLb3zq+2XYGMxO6FzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O1dlIZzQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhhiES1w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C08E606A32E
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 05:48:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40756606A33C
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 05:48:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O1dlIZzQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C6C41F0092B
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 05:48:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhhiES1w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF5271F000C1;
+	Wed,  2 Dec 2026 05:48:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796190500;
-	bh=o9rZuXTzb50BkehyDTGKHH/mbuoMzPUAqs1Uvf47ZkM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=O1dlIZzQ/HsqBh/0bWgX0nTcnkm2+MN/XgyXw/AhHUjaKHgqx4rAmcPo+JPxixeIc
-	 KFi43ZQXGODKBrJYzOOROPgKorX0CK/xeyZYLaeAvCh4WG3fQniuIjqsEXTQAq529i
-	 zEazqvQzrz0wYbnx5kN+Soai6Hq3ccj1EHRRtutiCdMWfayAdDWS/UhI7ARZEtFE3L
-	 bZIgNg3h5C/ZhazjDEMupb9wawBfi7cZmKhG/y7Ro84pd3jBmwY2oWOgRnthJjvyrm
-	 qemdSs80ltf1bV2xZFiat71iSJQs4sWwau7966FGMunTvZCPX4MCJa0xZs3p+ADjk9
-	 GmXnMlCJId3Mw==
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c51bf011392so908491866b.3
-        for <linux-perf-users@vger.kernel.org>; Tue, 01 Dec 2026 21:48:20 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEKVRAyCxq3Ru3nowa+BH9GDMLclV0RUmYNSoCInOqzlIyQPGcsrKKc38sbkn7UwACg/kwqR6CFVQucgDLy26Ai@vger.kernel.org
-X-Gm-Message-State: APuU4Z8/tEKJYMwqJTDTs1PvSz0xRA00/wGynbLamzMozik/5eXCn1rF
-	4HK2xD0Ovm3pQ7Wfq4ZbjnXlpwH0+WHYPavTfN12nSt3RM4yzV/1/SVcfLVXGVjXfPtlHLbhCMK
-	4qZOIQPEL15KE5FMwIIDcF5lyc67XlIM=
-X-Received: by 2002:a17:907:3e1c:b0:c51:53bb:8d70 with SMTP id
- a640c23a62f3a-c5153bb8ed8mr2809340266b.16.1796190499108; Tue, 01 Dec 2026
- 21:48:19 -0800 (PST)
+	s=k20260515; t=1796190506;
+	bh=ixze2lbpnQjrjCBAtYXbmEmO2vCO8j+TUhKw1PGf1OM=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=OhhiES1wJ+HIKsZz0dpSZ0gaZCp8CSZyFL18y/EjhC77+RXSHnhCQQT+R5TtPMafE
+	 SmgGjXLLEEXQGxO1B6En9b0f0XGbc3Addu1urr9FPerORSxQ+1YUCAvxHT2KTdGNZz
+	 1kvqH5b1E9IOFiMgg+rr8NWzgJIIMPaYUyfMEcEhhrlrTBCCsC+6wqO3fvxbKsVmoz
+	 gtRVigza0YlOSSkH7irBIAfQYoZHctFS26c8XPG5cHpkCMfHzoPMcwUQr8Ci8VqYwV
+	 3xqrM/Eou50iNoPosvEgFOXEpbWimeMqcNRo3kk9m/PD602Ck6b3NTmrXORDDxYzkh
+	 lKNWe9HUw/vJg==
+Message-ID: <sashiko-outbox-244926@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v12] perf stat: Refuse a group mixing tool and kernel
+ events
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "TAKANO Mitsuhiro" <takano32@gmail.com>, linux-perf-users@vger.kernel.org
+In-Reply-To: <20261202053312.2695722-1-takano32@gmail.com>
+References: <20261201235504.2534857-1-takano32@gmail.com>
+ <20261202053312.2695722-1-takano32@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 05:48:26 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -58,116 +59,74 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261201171413.2289887-1-yosry@kernel.org> <20261201171413.2289887-3-yosry@kernel.org>
- <aw9dKX9zu91u2VQ3@seanjc-mac.roam.internal> <CAO9r8zOQjcGmkFPNMJJUBcjqCXYCcu9wZRzS503_=a7jGLbJbQ@mail.gmail.com>
- <aw9w9k2viyG573Km@seanjc-mac.roam.internal> <73acc0fd-a6e1-4ff4-9c0b-65bb3c757e63@linux.intel.com>
- <CAO9r8zOTTTYBLWsn_GzQNd0DtZRMm-EiZ4FTMoossuzce7Oe8A@mail.gmail.com> <0f15903d-8354-496e-8d03-3ea3e15e38df@linux.intel.com>
-In-Reply-To: <0f15903d-8354-496e-8d03-3ea3e15e38df@linux.intel.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Tue, 1 Dec 2026 21:48:06 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zNZ4fQA9bkTXFwjo4QD1KO5QeVCqU1irTjCYRttg2nb7Q@mail.gmail.com>
-X-Gm-Features: Aa3M54pVVEHSG3GZBcNsPGW8MwuSo3YCoR-Lh8EPOPgAozW1C5uAsey_dvglBNU
-Message-ID: <CAO9r8zNZ4fQA9bkTXFwjo4QD1KO5QeVCqU1irTjCYRttg2nb7Q@mail.gmail.com>
-Subject: Re: [PATCH 2/2] KVM: x86/pmu: Clear PERF_GLOBAL_CTRL after switching
- to guest LVTPC
-To: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-Cc: Sean Christopherson <seanjc@google.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>, x86@kernel.org, 
-	Mingwei Zhang <mizhang@google.com>, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 1, 2026 at 9:26=E2=80=AFPM Mi, Dapeng <dapeng1.mi@linux.intel.c=
-om> wrote:
->
->
-> On 12/2/2026 12:32 PM, Yosry Ahmed wrote:
-> > On Tue, Dec 1, 2026 at 7:39=E2=80=AFPM Mi, Dapeng <dapeng1.mi@linux.int=
-el.com> wrote:
-> >>
-> >> On 12/2/2026 9:14 AM, Sean Christopherson wrote:
-> >>> On Tue, Dec 01, 2026, Yosry Ahmed wrote:
-> >>>> On Tue, Dec 1, 2026 at 3:50=E2=80=AFPM Sean Christopherson <seanjc@g=
-oogle.com> wrote:
-> >>>>> On Tue, Dec 01, 2026, Yosry Ahmed wrote:
-> >>>>>> When loading the guest PMU context, clear PERF_GLOBAL_CTRL after
-> >>>>>> switching to guest LVTPC. Otherwise, the host perf NMI handler may=
- set
-> >>>>>> bits in PERF_GLOBAL_CTRL after KVM clears it (specifically on Inte=
-l,
-> >>>>>> through __intel_pmu_enable_all()).
-> >>>>> But disabling PERF_GLOBAL_CTRL should prevent taking any perf NMIs,=
- no?
-> >>>> If I am reading the code correctly, perf_event_nmi_handler() ->
-> >>>> intel_pmu_handle_irq() -> __intel_pmu_enable_all() will be executed =
-on
-> >>>> an NMI even if it wasn't a perf NMI (__intel_pmu_enable_all() is
-> >>>> called in the done label even if status is clear), but I might be
-> >>>> mistaken.
-> >>> That feels like a perf bug?  I would expect perf_load_guest_context()=
- to prevent
-> >>> trying to enable perf events.
-> > IIUC, perf not clearing PERF_GLOBAL_CTRL after
-> > perf_load_guest_context() is the reason KVM clears PERF_GLOBAL_CTRL
-> > here to begin with:
-> > https://lore.kernel.org/all/aR43LoV1ti5-2WRD@google.com/.
-> >
-> >> perf_load_guest_context() schedule out all host events, and
-> >> perf_event_nmi_handler() should early return and don't touch any PMU M=
-SRs
-> >> if active_events is 0. While the issue is that active_events currently
-> >> doesn't really track the active events as what it intends. Instead, it
-> >> seems to track the created events regardless of it's active. This is a=
- perf
-> >> bug.
-> >>
-> >> It's intended to clear GLOBAL_CTRL MSR before calling
-> >> perf_load_guest_lvtpc(), it prevents triggering PMI from hit into
-> >> perf_load_guest_lvtpc().
-> >>
-> >> It looks the better way to fix this issue is to make active_events rea=
-lly
-> >> track the active events (increase/decrease active_events in
-> >> x86_pmu_add()/x86_pmu_del()).
-> > If active_events is always 0 while the guest LVTPC is loaded, then we
-> > can probably drop guest_lvtpc_loaded, right?
->
-> I think so.
->
->
-> >
-> > Having perf clear GLOBAL_CTRL when no events are active (e.g. in
-> > perf_load_guest_context() and in the NMI handler) would also let KVM
-> > drop the MSR write completely. It seems like that's what Peter and
-> > Sean initially expected based on the discussion linked above
->
-> Currently GLOBAL_CTRL keeps enabled for all counters by default even thou=
-gh
-> there is no active event. Whether a single event is enabled depends on it=
-s
-> EVENTSEL "enable" field. GLOBAL_CTRL is usually used to ensure all counte=
-rs
-> are enabled or disabled simultaneously.
->
-> In theory, it can work by making perf_load_guest_context() clear
-> GLOBAL_CTRL, but it won't be a simple change and could break current x86
-> perf convention. It may cause some corner issues.
->
-> IMO, making active_events really track active events could be the simples=
-t
-> and straightforward way to fix this issue.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] perf test stat+tool_group.sh: broken CPU 0 online regex and
+  hybrid -C 0 check
+--
 
-Taking a closer look, I don't think this is viable:
-- active_events is global, not per-CPU.
-- If active_events tracks currently scheduled events (which is what we
-need here AFAICT), bailing in the NMI handler can miss a PMI if a PMI
-was in-flight or delayed when the event is scheduled out.
-- active_events is not necessarily 0 while the guest mediated PMU
-context is loaded. Other PMUs like Intel PT/BTS could have active
-events AFAICT.
+commit dbb64e30a3f97e6dcaad829ae91a667bf57836b8
+Author: TAKANO Mitsuhiro <takano32@gmail.com>
+
+perf stat: Refuse a group mixing tool and kernel events
+
+This commit makes perf stat reject event groups that mix non-perf_event_open
+events (such as tool, hwmon, or drm events) with kernel events, updates
+get_group_fd() and evsel enable/disable paths to handle members without file
+descriptors, and adds a shell test covering tool event groups.
+
+Link: https://lore.kernel.org/all/sashiko-outbox-227849@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-231330@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-232396@kernel.org/
+Link: https://lore.kernel.org/all/20261111-tool-pmu-leader-v2-1-3faa0fb98c5=
+1@gmail.com/
+Link: https://lore.kernel.org/all/awC_aZXD5FBGu4mO@google.com/
+Link: https://lore.kernel.org/all/awTXdgY38s2bijW5@google.com/
+Link: https://lore.kernel.org/all/20261123071913.653315-7-irogers@google.co=
+m/
+
+> diff --git a/tools/perf/tests/shell/stat+tool_group.sh b/tools/perf/tests=
+/shell/stat+tool_group.sh
+> new file mode 100755
+> index 0000000000000..4a2aae62321c0
+> --- /dev/null
+> +++ b/tools/perf/tests/shell/stat+tool_group.sh
+> @@ -0,0 +1,386 @@
+
+[ ... ]
+
+> +# -C keeps the CPU map the user asked for.  With one CPU both the tool e=
+vent
+> +# and the kernel event sit on it, so evlist__check_cpu_maps() has nothin=
+g to
+> +# split and the group reaches the check.  A CPU that is offline, or that=
+ the
+> +# PMU does not cover, makes perf stat warn and split the group instead.
+> +if grep -qE '(^|,)0(,|$)' /sys/devices/system/cpu/online 2>/dev/null; th=
+en
+> +  refused '{cycles,duration_time}' duration_time -C 0
+> +else
+> +  echo "CPU 0 is not online, cannot test -C  [Skipped]"
+> +  skipped=3D$((skipped + 1))
+> +fi
+
+[Severity: Medium]
+Does this regex ever match when CPUs 0 and 1 are both online?
+
+/sys/devices/system/cpu/online formats contiguous online CPUs as hyphenated
+ranges such as 0-7, so '(^|,)0(,|$)' fails to match the hyphen after 0 and
+skips the -C 0 test on any multi-CPU system where CPU 1 is also online
+(matching '(^|,)0([,-]|$)' or checking /sys/devices/system/cpu/cpu0/online
+would catch range output).
+
+Also, on hybrid systems where the first sorted core PMU does not cover CPU 0
+(for example, cpu_atom on CPUs 8-15 sorted before cpu_core on CPUs 0-7),
+duration_time in '{cycles,duration_time}' is grouped with cpu_atom/cycles/
+by the parser, and under -C 0 evlist__check_cpu_maps() splits the group
+because cpu_atom does not cover CPU 0, causing perf stat to exit 0 instead
+of 22.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202053312.2695=
+722-1-takano32@gmail.com?part=3D1
