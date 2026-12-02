@@ -1,102 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796235287;
-	b=Mfm1o78me0zCvsJVkSwqAhyBB3FYFDm9N0ndUQyUtOuURc9P90etqfzWhj1P8mzrOoX/
-	 0xo/vtsZOgXIcHY1YWpydAqNhBs1WP9flvJbjFOTx4jQVULttsWT4tw3tpTXQwzcziase
-	 ihTwN2lFMAUzxpS5wB6hVil6NxyChBk3aqySepkzPtwYzAGoXMLFa2sLH4qP3+fSADS/O
-	 VT3P6ij9h4OQteX/+HtK7LnY2bk7w/h3+9iUVEE3jicnsveITJckG4J7kOO4OkmS8qoMz
-	 wPfLavkb8ccSmk3JjvAxdn/oAwja8iXFm4786dcnfTNE4Laprh4GeRXKxsCzF8mN+wQ==
+	t=1796235879;
+	b=fCtG1a+SpzJfwp071ka7u4vy0pZEXWAAFZoy8XW/5U8TqwRrz3tq/nxYW/o4FG6OUCVN
+	 Xy0pLoZDtVixeET05admr5JCeBvBPljEDmlXDNYUrbaEJdF/TZLaQeRV5t4uaMkwKD6bu
+	 m923gghpsEPBOuNXxCt/ysDVna5l1CM2ZYmxSKhqAOxYWqyxPFJL0/duFUwBnEzZexbCJ
+	 Rld1eLHJioXT7dWHcbHTAiaOOCAB90qRj9lGoWzfQC7uJYGyfdV3WoA0ugWzF2iQZzw3L
+	 VH4xmfvlJo7xFpHuUIMQYz2smoPigUkvFU8DSyYQAhOZ3eB/6mb8pMOl0omjGQLTCxA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796235287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796235879;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=pNS8Z0OybPFgQM1mPvoFjuYUcEKrLqjJcRzyKEJnaZ8=;
-	b=ol6ab2MS205ykQUDtvxs4A01M8BY2CmXiXZxVaFiCQy86e+K8rpLSRC29fcVk85F2Bss
-	 Z28AORzGtEq+XxhiqQsMYVSe5+UNxQplj54iTT5+pAbIMmnDv0NrOy+r0ByvCHrfflWbv
-	 7a+BRtNMlDKy/bJh5oIG14OfwqHvd2UfS4Ky6WlItYH8NciOv1SuJUMJ2kA703nW4SEXG
-	 k0o1BZYCurgvwkLRezMd/eCGSK+bo72smfpwkTeRzoA2NPJFNGBCEfpWHEWvjvtSN4Hzj
-	 ctx01jTlwtJbHlyThScVKJVJ/Hgpz+q/WQUt2wTKmgz9xjtUktG7/TgigKJmqjqPtRg==
+	bh=tVuMgifrZftgiXksAkYoJqn6wMEcpr4mZSTyhPeIiV8=;
+	b=aTFDQoYzSx4mgGYMK18DBEnyTFubT0nVX2SEvMHbhv55Rk36GEJGDlQiokTpwNgZQ2rQ
+	 Atquoi5QI6jQrZXeIr7zo3s3cxoVE9CZKYfWA/i63gQ4hluoH2xMEtVBXblkmDd41E+/v
+	 Ia2nUyyIP/+/VVdHSLB1zm2hc92JdHjORgEZ+nGTMtQbFrKwRdaLfQaoZOHGOQJAKAaZf
+	 kQxl599FIOARwd0Mqxl/17fIsC5svTVjGS3+izbBKt57pIQLzx5rAx1eFMetO5usLImNg
+	 sR+POI8kBxLDpXufNb5k0SYALmhit1JjVog4pPq+kM7wecRc4/xzNW15A4jlfyBIczw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HwNg62a8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ooOVZbw+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BCB6606A335
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 18:14:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BCB6606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53A94606A32D
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 18:24:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53A94606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HwNg62a8
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c51c294cef6so740037666b.3
-        for <linux-perf-users@vger.kernel.org>; Wed, 02 Dec 2026 10:14:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796235285; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ooOVZbw+
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55be673e029so9941cf.1
+        for <linux-perf-users@vger.kernel.org>; Wed, 02 Dec 2026 10:24:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796235878; cv=none;
         d=google.com; s=arc-20260327;
-        b=kNgDJjYSijgCSz3WUEeAmfYX5/eFbGecvZxdZd0ivJa0MCtwOJlOh4/DSSpFpOZ0Go
-         5ifvjFpKPDDQTfWf1dZzu0QVVE1nLAizySmTUDAHoMpuK/6ckXa5eka9F8uQxXaRvzsa
-         46pzkliZjtdX4ZOBmf6atfg/Knj8yQM4rOxk0Rr9syhGsWZI/xfJjqm3MWxo0UQEdkO+
-         +gFXzCyEYtTEfRgYS4QPCLQgNVi7NDyNY3WlxlEETyuiuk9eqV+z8/rdEwAP6HTLS5Hw
-         JMihk65+9SLt56iNNh67M5m2GLqM7a7WJp4wSdt4n8EyVQ5NXvc6g5+FDfx/OnEovQZd
-         He8Q==
+        b=dHS6Cuf6lUXdWoPiMKHzmnnPA8LOeBfi+bZNZyAmrtWQsYyuMJTs1tZ7dIIxqS+I0/
+         cmFthUhvK7Q2EpDG1M3dJnFhYh/Q2YFIaOrlgScTdHeee6wtOkpfuK9QT7/FL32w3SrS
+         8yO0uxFlSflGrRpC8L1uEquacJj7oLJcgOknmonDXx3GZHckz6YSGFxNiovMx0IS877s
+         iQv+zczOo2ulSN4vofTNrOnljCI5r63r0MRdiixX1/4JpauJ7jWm39eN7l+toI/D7uqb
+         rw7J8pYVW+9lmlmMJFxntRteNg9rKhGSUteHG8n4nHtE5UNOG14ITuA2DxyBVCmqv9vS
+         XaoA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=pNS8Z0OybPFgQM1mPvoFjuYUcEKrLqjJcRzyKEJnaZ8=;
-        fh=OY5AnN/SMKbOn8EDq0bZ+c7/W4t8JHI/eBgrdwUZlkc=;
-        b=YcxT6xC02YuLbHi2XuPuRdq048LERLS0f2XMvu24qHDja2+Jc310Hv9UARG2yJCwQ+
-         uySKGn00Ujl7q5ZQvWMJInKBkKyX9loX6PF4O6UNVWVoVJzlsy6M6G9QZaakU0oiAJ/J
-         pg/8ddIYMiu6GokY/zBDtLzIfCapuVpAH0skId4bjsj1HkAmVyMApcp1OJKT9Vr7SL7T
-         EjRmcYvp/lcpTsERHxgJBGYL1K4emqxl7qsJXHjMpvZZzu75Izdxuzi8blXxGYqWtDnH
-         bUJt8tdTmZoWw0DCODfwHOTP8qWZSMsqAC7p9s8b1kN4wTnj+uEBt2CwGnPCYMSEa6Te
-         x17w==;
+        bh=tVuMgifrZftgiXksAkYoJqn6wMEcpr4mZSTyhPeIiV8=;
+        fh=28id77+pOUL/MYp+a46ydwO6Lz2jtkUBLd+YYWp04aQ=;
+        b=h8AACG2wGxP6DwBwe03oM4O1EUy+93F4WzKbxUwJOmQyQHWsMVINnfLOFJe9lrwMtl
+         BLuPleHQOGg6kryTlhTFBoZeN0WUFCuCZL7YtFQ/adAuV2W7ZycNNrfPnhWCL8L8YFUX
+         lihiHqO6Q0x4o7HZl2B1DNzFH8k7Lf3R9Rb9oL6ETE3isSNReEMTomsM6AqPOZM3etNO
+         aUthQM8qgAjRANwl86v9sPybu6n0VNzRRTsYsQ4Oaw8/HfSPKj8YQ5bNMe2BSTwC8AMc
+         EeqVSBOpHwaBCkqtWOm2KdyA6l0DclbCAPjMjtCJnSS+XOeefdUlG6vg45wnU/A/NBez
+         if/A==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796235285; x=1796840085; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796235878; x=1796840678; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=pNS8Z0OybPFgQM1mPvoFjuYUcEKrLqjJcRzyKEJnaZ8=;
-        b=HwNg62a8TZof+xIkHUpS3c9POLexjOwTiwkYtnu4RnJq/DkELuLiHZ1r9d8NrRdHll
-         p2+LFkY/ZdcaX1+TkXhoPxXmbXVx4rb7QpZMeV44nsK9ftmh0AV1c2/QYCZNwmVJ+E93
-         DV4wqNqkusiL400pr5t+FYedLV3+/8ycyKWTxXjIPiaAGRUIdFW2gNwi53rR+r+otbrP
-         3QTIpTZ2Vpp1MejnFzaQsTl9Yilz2QYkG2sEdPsm9Dg/VZJYtFqF4ns4OWehrxDmTdIj
-         RjtMiS6LFusXMuMlxH439JtgS1oQv6Qm8lsL4pXS9RBqAZ97imAJAYcAZTDZLvkZisKb
-         cOPA==
+        bh=tVuMgifrZftgiXksAkYoJqn6wMEcpr4mZSTyhPeIiV8=;
+        b=ooOVZbw+F0/Y3aascPgWexQukDMg1dyhg9BWpd0tyWt2ZjCM8QP3yQ+9NC9NToXp0R
+         g4LTMQjaybM3casJYii4um9HWdk+bn4PzmbO3YpYbD0RXu9fn24WX02QJn6xCPa4vAQN
+         ccoksKN3L18h/kUVVMqChXhBDCoy9WTUAPh6pv+7uViEJBPGqjzmUTDrhQDMfvi7SXfL
+         VW5pCg3vTnU5/RO0zhlDY0Z2qLjfAA7SpoRlT/AfLmet/jnXTJ8I+BL6BnDjvPOUzCfp
+         1Syt+gxq0h4Uzchzz6ApfedAiVUYvmK8LXkMY7OOs5VRTx99d3IOnVwnmbmdc1jaufQp
+         7IdA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796235285; x=1796840085;
+        d=1e100.net; s=20260707; t=1796235878; x=1796840678;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pNS8Z0OybPFgQM1mPvoFjuYUcEKrLqjJcRzyKEJnaZ8=;
-        b=gbRw0a5h/tVczVJ6f+Nz8z/She8GGh6Kkfm3ivgaQ0/XDb7DS+ZGB1mxb3NCvA6+FF
-         EleUgRTWARFxPAjcQri46w78oH0Lv6B256SkVGwvFmOileU4LuAHOMqtN7+/+Y4FKm3S
-         9hLMf6NPWH72JZzTuKZbHE5fmeuClpQA/kWe1TphXakQ+E4qrtVLrDiJIWVH0sEnq/GU
-         1nIZk9srRSuLj6qOw0npOC/8ItwZVDetL48YqzOSXq48LYFYyXXhFrDgnKYp4vb6MNFz
-         C6c0FLt4xbaiAQ7QhHdA47WmvMj8YuUzMf6nYZLh81ybBKxbR0taG/KWX/IFjXfaQf8j
-         tczw==
-X-Forwarded-Encrypted: i=1; AL+hErH1L0RfA+e92qFKXdkSpk+TTyvf2hS9r6+NdP4Ic7doXY4uaYVNCUp7TphjSji3gIku6oKyfokjRs5JWTm4vcSB@vger.kernel.org
-X-Gm-Message-State: APuU4Z9k0Tkzgi1p7GcuJU49PwpZiWvctVOxqgnQB1qYF68LejTsfYc4
-	1KsI0TcVLdciLiA0OrmiUz2u+uzdNaML6RizQXHI4XfqxssP4uQOORYwsJG/WYnG+AEhW7vNOUM
-	9bdbA4MOtNTJySOt8EPKDHAltNUg5CUG/EcB9BcOV
-X-Gm-Gg: AZFdTZetIqyhWnOQkKCcgKs/mjBPGQtf0Z1q7F+NlJaRiewLwtejabSW6LSaJ+uGxqc
-	W+4fIpKdKEGtv5KAm1lp2KzGSs+MyMVpWxGZWE3rHrrJRO91bOA99OZavSjP0LKPbpu/zE3lzSB
-	U3n9GbqMXGZOOZl8Y5JVsElfOwzAYWJ+Hcc1gqtsSvqTKUfNcCDFRKLvX7qetaH0soW+MiZN4LA
-	TtSmP81xCLudylPlPKR6eBxUOvE6OR22sxwfGTCTWoaJ9V68KcnT4Mat0H+bQkWMCUIFnJ3qT9s
-	P2CniL1iuDoTsLu777ck751ciyUoxnLhJflZRxMlyBeuGontzlLZTLj6eRhjSJ1B+MNuqUwWsol
-	jIVzuIk+IqdaKyAlyRAUhgQ7XkoZNNCrkfkhRsSne5M4PpuNvFeysbRsxFB/7OmGJbVvSfWWCmz
-	2dN2K63n8zNbK21e8C94xo2LY3mAXOGF2H/JnLIvpfD5G3Nu/BFsofLOlqjCQ01swsxEZVeJcLl
-	fLiVfba
-X-Received: by 2002:a17:907:b02d:b0:c34:1ed:54d9 with SMTP id
- a640c23a62f3a-c513a52b544mr2508514266b.4.1796235284467; Wed, 02 Dec 2026
- 10:14:44 -0800 (PST)
+        bh=tVuMgifrZftgiXksAkYoJqn6wMEcpr4mZSTyhPeIiV8=;
+        b=BZdRJWRIwINLCn/M34jJ89euPtCtC4FHXJnY8R7LJEPwRIBx1Ac/zVqj3UOeQQcojt
+         XAapHg6iEyputB7YhynVBFzEIRq/8KwPFlky60eGltgYFoyouVpBslB5AGmBI5zKpAuk
+         fzTSk/i300f/goM8wHFbIxoMZD96HlwEj8OmTr40+q3xGdOrvrfMj4D4+vdxyOzHbmBd
+         3aF+Eo//i2JERd7du7bmwXJ1bIJb9Zl7J7A62Ll3DE5/gGTeI1MBfDMYOo9wpEgA2J9l
+         ZPIK5ksfafjYA9NDoAwPl/33T4ZfEXavYKikE5xB87vpiHtNZVD/ta6JLv2607KyNb53
+         LQsg==
+X-Forwarded-Encrypted: i=1; AL+hErE0Mt5CBxYVphZjgIy8aRjOnWNDDkqPhPqzaDlQYm/Tp0iM6lQvNuDLDIlbtOPiB8Zt8KRe4ZUkxppnQpVxGoDc@vger.kernel.org
+X-Gm-Message-State: APuU4Z/eoGrQAqlznorUPPh9AaL+TOMQ19kH/20w4/NlnpHs3yvUUY3q
+	L8krszqJqX9D0b/KnbNpuA+0OFt1hFkKUY+dNfQTyBU7RUbObEro2+NzMtce2g4Qeg30R8Wu/7X
+	IyfX1MDJI8WdmY/xkkBCLDMRA4jjFqDUBTl3lP+j1
+X-Gm-Gg: AZFdTZd7o6Kz8dlcCDWxrmoaB6drnuxS6OuuH3MCFOHOyAwhGJ6121vO2G9M4Ee8UfZ
+	bgvCQ5/MG5w7DFELGtDYMBXLcYh4KD/cKJzqudns6V8Yw/m+r/YPrZ7shV7gpx6g01J2p+3GJ7q
+	uoxwKeLJLCOsu/+Crw0xSAcsQcQTBZ560/mfSZ0YPp+I9hi8JF1J7Ej4qwxnRolQBn6z/mY+S3/
+	vMQBf/qI7e8KxIbY+QJi0MnEIhyqycrWmm8a9MW5lYOnTXeZM1loNvD4BWc1PacPDFye1QDpb7q
+	zxaSxgGbAwwm7/zPyR5gLgSnKWC5gtrpxQfK5FYYRTSty+ZuRGIASbFaBxi/BKeuqM/5ASNoJ0U
+	/FCm7BsvD7OrXSImFWZJOhDzX5s1ohKwOjUEZdOSwJ3dIwTDWTjY/IzD/TlELhk/ysgo=
+X-Received: by 2002:a05:622a:a888:b0:532:eff8:3491 with SMTP id
+ d75a77b69052e-55e1af2ffc9mr19472141cf.14.1796235877283; Wed, 02 Dec 2026
+ 10:24:37 -0800 (PST)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -106,126 +104,132 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202023920.595207-1-jthoughton@google.com>
- <20261202023920.595207-8-jthoughton@google.com> <20261202083259.6a20484c@gandalf.local.home>
- <20261202172852.4b1c5227@pumpkin>
-In-Reply-To: <20261202172852.4b1c5227@pumpkin>
-From: James Houghton <jthoughton@google.com>
-Date: Wed, 2 Dec 2026 13:14:07 -0500
-X-Gm-Features: Aa3M54ot2Ih7nxEZ0NaI3Qfp4Bn7LLBJFj9ZXNpQYlJJAUUH6qtATeaKzDS7tuQ
-Message-ID: <CADrL8HW=uxtCcFzOH3PV0L9tExP9iHLTkv8Zg7BUwRFpW+_gNQ@mail.gmail.com>
-Subject: Re: [PATCH v2 07/12] tracing: Don't read user memory without an mm
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>, 
-	Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	David Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>, 
-	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
-	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, linux-arch@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
-	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
-	kvm@vger.kernel.org, io-uring@vger.kernel.org
+References: <80d983c5713537f5743b69e9b35ced1177e4732e.1795589380.git.irogers@google.com>
+ <20261125123712.GP1813469@noisy.programming.kicks-ass.net>
+ <20261125130233.GO2669272@noisy.programming.kicks-ass.net>
+ <CAP-5=fVySYQe860+JMpTGm2RE=MPZQB_eKAoJrC-75mb+KY+GQ@mail.gmail.com>
+ <20261201091858.GE2883950@noisy.programming.kicks-ass.net>
+ <CAP-5=fWpyX6DKxRV_8o8XeCM00_3MhUNuLfyzHhfZBH9UMocXQ@mail.gmail.com>
+ <20261202101737.GF2883950@noisy.programming.kicks-ass.net> <20261202142639.GE83911@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261202142639.GE83911@noisy.programming.kicks-ass.net>
+From: Ian Rogers <irogers@google.com>
+Date: Wed, 2 Dec 2026 10:24:26 -0800
+X-Gm-Features: Aa3M54pa3qq9rRZKatm6sWvGqOgmgwMaSl1hdd18ekv34BvcADF2TuYbiNwr_WU
+Message-ID: <CAP-5=fXDz_Nrw0FmY+Dt6dnUkCeoZXTQbFL9PrzTJN_woK55VA@mail.gmail.com>
+Subject: Re: [PATCH v3 1/2] perf/core: Add PERF_EVENT_STATE_ON to fix filtered
+ event enabled time
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Ingo Molnar <mingo@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Andi Kleen <ak@linux.intel.com>, Dapeng Mi <dapeng1.mi@linux.intel.com>, 
+	Kan Liang <kan.liang@linux.intel.com>, Thomas Falcon <thomas.falcon@intel.com>, 
+	Stephane Eranian <eranian@google.com>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 2, 2026 at 12:29=E2=80=AFPM David Laight
-<david.laight.linux@gmail.com> wrote:
+On Wed, Dec 2, 2026 at 6:26 AM Peter Zijlstra <peterz@infradead.org> wrote:
 >
-> On Wed, 2 Dec 2026 08:32:59 -0500
-> Steven Rostedt <rostedt@goodmis.org> wrote:
+> I'm not sure I got the purpose of that flexible_inactive list; things
+> seems to work fine by throwing everything on the flexible_active list.
 >
-> > On Wed,  2 Dec 2026 02:39:14 +0000
-> > James Houghton <jthoughton@google.com> wrote:
-> >
-> > >  #ifdef CONFIG_ARCH_HAS_NON_OVERLAPPING_ADDRESS_SPACE
-> > > -           if ((unsigned long)str_val < TASK_SIZE)
-> > > -                   ret =3D strncpy_from_user_nofault(str_field, (con=
-st void __user *)str_val, STR_VAR_LEN_MAX);
-> > > -           else
-> > > +           if ((unsigned long)str_val < TASK_SIZE) {
-> > > +                   /*
-> > > +                    * Synthetic events may fire in any context, incl=
-uding
-> > > +                    * kernel threads, which have no user memory to r=
-ead.
-> > > +                    */
-> > > +                   if (unlikely(!current->mm))
-> > > +                           ret =3D -EFAULT;
-> > > +                   else
-> > > +                           ret =3D strncpy_from_user_nofault(str_fie=
-ld,
-> > > +                                           (const void __user *)str_=
-val,
-> > > +                                           STR_VAR_LEN_MAX);
-> > > +           } else
-> > >  #endif
-> >
-> > Instead of adding all these crazy checks, and then we need to play
-> > whack-a-mole when we add a new one that triggers the warning, can't you=
- add
-> > a helper function for this?
-> >
-> >       strncpy_from_user_trace_nofault()?
-> >
-> > Where it can be used by places that do not care if there's an current->=
-mm or not.
-> >
-> > If you are reading user space for tracing purposes, it may be done from=
- a
-> > kernel thread too, and that's not a bug. It should simply return -EFAUL=
-T.
+> The actual active events are first on the list -- per construction, so
+> the rotation stuff should 'just work'. And the frequency thing already
+> filters on '=3D=3D ACTIVE'. And I don't think there are other users of th=
+at
+> list.
+
+Putting them on flexible_active is much cleaner =E2=80=94 it drops the extr=
+a
+list from perf_event_pmu_context, removes the second loop in
+__pmu_ctx_sched_out(), and turns perf_promote_sibling_to_leader() into a
+one-line check.
+
+One tiny ordering edge case to watch with sharing flexible_active: if an
+ACTIVE flexible group leader is detached (DETACH_GROUP) while INACTIVE
+events are already on flexible_active, perf_promote_sibling_to_leader()
+using list_add_tail() would place the promoted ACTIVE sibling *after*
+the INACTIVE entries, so ctx_event_to_rotate() would then rotate an
+INACTIVE event instead of the ACTIVE sibling. Using list_add() for
+ACTIVE (and list_add_tail() for INACTIVE) in
+perf_promote_sibling_to_leader() preserves the active-before-inactive
+ordering.
+
+> All this does mean the 'enabled' time changes meaning, but I could not
+> convince myself that matters for anybody.
+
+Right =E2=80=94 for filtered-out events (hybrid PMUs, task+CPU, cgroups),
+enabled time now tracks time the event was actually eligible to run
+rather than time while filtered out, which aligns with tools assuming
+enabled > running implies multiplexing and scaling by enabled / running.
+
+> Is the Fixes tag actually correct; did I really break it? The enabled
+> time has always been about >STATE_OFF.
+
+Good catch - you didn't break it and I agree we should drop the Fixes
+tag. Enabled time has accrued whenever state > PERF_EVENT_STATE_OFF
+since the original OFF/INACTIVE/ACTIVE state machine, so task+CPU and
+cgroup filtered events behaved this way even before 0d3d73aac2ff or
+PMU-level filtering for ARM big.LITTLE (66eb579e66ec) and Intel hybrid
+(f83d2f91d259). Hybrid/big.LITTLE just made the problem much more
+visible in practice because unpinned per-task core PMU events routinely
+migrate across core types and get scaled as if multiplexed. Dropping the
+Fixes tag also avoids pulling a change in total_time_enabled semantics
+into stable kernels via autosel.
+
+> > - For event_sched_in() / merge_sched_in(), do you prefer keeping
+> >   event_sched_in() reverting its speculative ACTIVE back to ON (with
+> >   merge_sched_in() doing ON -> {ERROR,INACTIVE}), or would you rather
+> >   see the state transition structured differently?
 >
-> Is there anywhere where it is valid to call strncpy_from_user_nofault()
-> when current->mm is NULL?
+> I got rid of that speculative 'ON' thing, but I'm not convinced of the
+> result, see below.
 
-Yes, tracing is one such case. BPF is another, see the previous patch[1].
+Replacing event_update_userpage()/group_update_userpage() in-place with
+event_set_inactive()/group_set_inactive() looks much cleaner than the v4
+detour. A few bugs I spotted in the draft patch above:
 
-> So the check could be moved inside.
+1. In group_sched_in()'s partial_tail loop:
+   - `if (partial_tail) perf_event_set_state(event, PERF_EVENT_STATE_INACTI=
+VE);`
+     is missing `if (event->state <=3D PERF_EVENT_STATE_OFF) continue;`,
+     so it will transition disabled (OFF) siblings in the tail to
+     INACTIVE.
+   - For a *pinned* group that fails on a sibling or commit_txn(),
+     group_error: moves all siblings to PERF_EVENT_STATE_INACTIVE while
+     merge_sched_in() only sets the leader to ERROR, leaving the
+     siblings stuck in INACTIVE (so if the leader is later re-enabled on
+     a filtered CPU or detached, those siblings remain INACTIVE).
+   - Similarly, if __event_sched_out(group_event, ...) in group_error:
+     consumes pending_disable and moves the leader to OFF, siblings
+     already transitioned to INACTIVE earlier in the loop remain stuck
+     in INACTIVE when merge_sched_in() exits at `state <=3D OFF`.
 
-It can be moved inside; I'll do that in v3 (same as v1). In this case,
-it will reject the uaccess, but it *won't* WARN_ON_ONCE() given the
-legitimate callers.
+   Since merge_sched_in() already calls group_set_inactive(event) for
+   flexible groups (and sets ERROR for pinned groups), having
+   event_sched_in() and group_error: simply roll back to ON (no
+   __event_sched_out() or partial_tail) avoids all three cases and keeps
+   the single ON -> {ERROR, INACTIVE} transition in merge_sched_in().
 
-> Unlike access_ok() (and friends) this is a slow function and no one will
-> notice the extra check.
+2. In __perf_event_enable(), without __perf_effective_state(), enabling
+   a disabled sibling while its group leader is INACTIVE needs to match
+   the leader's state:
 
-Indeed.
+       if (leader !=3D event && leader->state !=3D PERF_EVENT_STATE_ACTIVE)=
+ {
+           if (leader->state =3D=3D PERF_EVENT_STATE_INACTIVE)
+               event_set_inactive(event); /* or set_state + userpage */
+           return;
+       }
 
-> Thinks more...
->
-> I'd also have thought that kernel threads won't have anything mapped for
-> user addresses, so the access will fault, the fault handler will see the
-> flag that 'nofault' sets (or itself check current->mm) and return -EFAULT
-> instead of trying to fault-in the missing page.
-> So the extra check only affects threads that have mapped user addresses b=
-ut
-> don't have current->mm.
+   Otherwise the newly enabled sibling stays ON and accrues 0 enabled
+   time while the leader is INACTIVE (until the next rotation, or
+   indefinitely if counters are held by pinned events).
 
-With lazy TLB, kernel threads *do* have valid user page tables. The
-user page tables that are present are those of the last process that
-ran on the core. We can't really get rid of lazy TLB (evaluated
-somewhat in the cover letter[2]), so we have to deal with the fact
-that these accesses are not guaranteed to fault.
+Happy to fold those into your version and re-test (including hybrid +
+pinned-blocked/rollback tests) if this direction looks good to you.
 
-[1] https://lore.kernel.org/kvm/20261202023920.595207-7-jthoughton@google.c=
-om/
-[2] https://lore.kernel.org/linux-mm/20261202023920.595207-1-jthoughton@goo=
-gle.com/
-Please see the "For comparison, I also measured making the x86 lazy
-TLB mode eager" bit
-
-Thanks for all your feedback, David!
+Thanks,
+Ian
