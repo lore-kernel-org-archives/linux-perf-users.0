@@ -1,111 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206491;
-	b=L/pKHc6whHe+cNNuiib015ukKefu87R1hC8y2zfMeC9MvnQ7YzU3zNX+WMFBhvFUoWcp
-	 JhtHtE9eeyeq7FmrwiXP4LsDxGmqfJM9p/4EO6Y8UJq/hU1kooBuWjLsRNvCod7mZEHtt
-	 xLp1Ih+FFfVbiyXgM9jf0292eU09LN9+jL67qV8X75w+QTG7c0g+SGp7nMGizCBQtX2rd
-	 9YWK4OV1iipFqMFhEOzvWfaJIRdW8x5kJ441Cx/5JBGWDD3jQLRzRLMKQXORr1abNz3rY
-	 FAHelgageCDtdfcxw26fQCMlWvnKHZ/mx89/eNnvaJVbW6n2hpbhlt+Y5+Y5V2yGA/A==
+	t=1796206669;
+	b=v2TzjDKDxY8QqBb1lULVXVxXSQTBOE/QAcNA9usuguuYeQcUi1F4j0Mlg3rFuUYw87E3
+	 Wbcy/RFmunPmDJm254v7UK74xT1eFQD32UBTzhL1eWmH1K2211QA2wbmGS41i5LG+MWdW
+	 +qqeS4YacyYgLwAJ0emzerCa+ZvMecieOWrbtjZITmV5djl2UiHGIpW6VB1DylyIoYNN0
+	 mtkRA9IHz4UiFPFYDHLbL0uKHLdy0L4nc+aprYuUCry1NuhGTxx8GrvYTzkYAS1wuF8Bv
+	 izCK8WOQNop4d7oAx2jV8vzryGUycbz2JeQiEyTZmU1ZrvEF7Wj73XjVdD9lHNS7mzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206491;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=6/HZZ71ItkKa4usOtwtj0wexN2+YafoXuu+gkEeM69U=;
-	b=pY/yUi5w+EMYKnD/u7so0cYihOdezuUhJZYb+p8WgeDwV5dEqYrA2wYymUcTgbE0HPAu
-	 F69Y/R3lLSlJUaGzA1czz2k1KXZt8PQnfvWmr7doODvWiKMVrNGomDfDA6Vk+fNmfWPb5
-	 Wt7GxbTE5/ROwLvcST3NmufAEqjFXBt3mcZ/iH6Z3ziHihUFYbulsx4ulEVhjlK2zPc78
-	 O/itztEEfH6awyCidL0WFvaX6TfK7j1f4r5F9thCF3O5wqTQEwJjwH8weEBtYxDZh2BVw
-	 x09WZDxuapOHEhjacXhBPdZDdBi7LcVGXWvhDNd+ViDTHB+beZ1AkwO8AXWMsajuENQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206669;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=HKxV/piv8WB5LSuru6GGiVJT+Hgp4vYvVxbkZXGDaA4=;
+	b=lEJX8ua8Di7TE1QCBtsu99cOCshLnTWWxDY8dEQEO0iA191+GoLrZaGLJ+8j9l0/AwQw
+	 52ETkg3XjzNUQ6ZHdKy3AyZmetQy3uvuWeHt3ZPnWjLX2+K0HPBGGPGVz8G9D5MlisTRJ
+	 qE9A0DAzOhtCSUgKxCblfDD1QDlLfD4eEjU/ZtG77nGJCMvkKTHRZICF/L2I6nEIIGQbh
+	 dZwfFphwcq2kySksncAuS924AtkfmCB91439NE9DvrSPl1fSa4AbccIFFvkofHyTsZTEk
+	 x+di0NVRPyrgOcNadd7Tbubw7JaqW5a5gcwsRnACv+4KYZ59ef71FlG1uucPBmnLgjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=k2XFz0c0;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=bZgOWKPd;
-	arc=none smtp.remote-ip=202.12.124.139
-Received: from flow-b4-smtp.messagingengine.com (flow-b4-smtp.messagingengine.com [202.12.124.139])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=PiV8wtDa;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F09DD606A32F
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 10:14:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F09DD606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBAB8606A32C;
+	Wed,  2 Dec 2026 10:17:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBAB8606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=k2XFz0c0;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=bZgOWKPd
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id 480AD13002DE
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 05:14:50 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 05:14:50 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796206461;
-	 x=1796213661; bh=6/HZZ71ItkKa4usOtwtj0wexN2+YafoXuu+gkEeM69U=; b=
-	k2XFz0c0Y9yPb4Nb97PKIIUj/QJqqZb9+gtRz5ypPd9C4w6ahQpfNGKMyqJ1AcHN
-	MJow+97sruxEl5h9o5VJ1Qd3ONUiQhFVLSolxcA3ZpivWVUMhcgLHzXhCouj8l7/
-	OOuar4b4J9gaEOYntuVxMc5//vXtwduYCw9Vtm6IctYXTjVYVWzAIExavIEJn0rl
-	O+U6LD3XQNVjWqjL8DmKooBJZTRXvY+ysjgmms/k6tH37QePMghJzWjSMf6JJ7QY
-	gi5FEaTWWZFg0ZH5MbyHtFDjLnVb8u2C2sopek0EQo7cNo2KqAMrCsW8Y/26w6HK
-	BySZqlUSuyzWUxk+PHVCGw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796206461; x=
-	1796213661; bh=6/HZZ71ItkKa4usOtwtj0wexN2+YafoXuu+gkEeM69U=; b=b
-	ZgOWKPdmEBR6FUX3s6yxiMgsCywL/vyp2VZ9ZfwME87mEgo+y5G0aVXhbp52Hfl1
-	3dH8Ca21ZF10GyUqZ+iXHsbVhk13H07WUZG/CiHPV2vtP/oApaoNbrAmGXy63IQN
-	uQOl/RXgSBMyigvbNHQiALbX7uu2aP1Mzj1lLLhtUIYhIDu3YT47Qvp36mMmNxTc
-	i8CmQRDCKPHD5v3k4A20POFOReBlkqXFhZk9QMX6JmnsSDNdQw9B7pP9ORJX8QZB
-	8pXEr2hCLqVXvpeRaKUIIWYBWl9vycdJTiJ4RS7OaoFhWL/inXXBLxqO5GjJ/zo8
-	bOplNeLyXI9jknHWa7ZFg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796206461; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LXBlcmYtdXNlcnNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:glVw2XexKyDOzbLzmDgyhLLAsQZeNIHT0BvGxCqIJ1lpxe3
-	6CEeXVpQ0Tr1iXSWqicCXRlCfPitxrjA7yecHDInqJxLZF3MxOaM3gzjycSHuz5y
-	Jp0FrQb9nbJJFk3Tj1aY1aKYYIy2HWtwk/efKxG70DXrXkJOWAQIStk5GB3tSgj9
-	QNb6EDOlcLdSeyiDp1KGM5TR95kzxPFYcY9phyLjbrWhSA0gwGOHwG6S2I1TGSGP
-	ELRBxK/bmRgo2SwVrWiMR+3xHTL3xq86GgTugrH18guuIdGUIbMWarixoyt1YXRE
-	R3UGLk13yNNiPRhwhNg6ofHBMA9jHRL7Ju97p1A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:4KpaSy2/iodt+y/d7EMvOEEDqySHIY+J58iMjnsg8Nc=:vS+Z7fIpqmfOj4TA66pIPFcvS1yf26/lGiDxD7RKgJ8=;
-X-ME-Sender: <xms:cO8Pa_ozdqXopgN44zaUxqfOtJmBLVs_JsRJDjefuz09tcd2LidNJQ>
-    <xme:cO8Pa0eRDTh_DTQXL8-MEr91zSfQBZbPkvarIi-Lw9Yx9kZ9B233WSybUI9Wejm9A
-    5K3s883BozxxkR6Ep0LFlsZk3caWCRZNcRmEL7q7cHuHtKIfjNYFngM>
-X-ME-Proxy-Cause: dmFkZTERGTMJQGctYk8j+JN/q13HAUX55r4Owc3e4+4QjHv44jV9X8JDSgLzRfohX/Nz4+
-    dn9c+XFNjOPnFzygunxlsfAPEm8OTkRxBJAUx64WQ2rQzxG71VuWLHDpjxKXTsPOCqQ4ra
-    yRbQZuafKYUu5GXB/xuz9QC77n6J/Xrm35Ut+BiyzgdW69kItJOzhRsWih7A9spVmJEVbm
-    IL9OPs3qVdYUQ4eak5Gp87P7Ktp8Q9wEgLZJXjOP4Z2H8SAQ5rssnmazKTh+fhel5qCzUD
-    e/I+VAw5s+qU6FKiKBR/yYkCQ9iG/1lxeIOxqbrWW7A1jTafdYXqD6J1cZVNnjpVOYVVV/
-    STArJUfEg3yyw/9znAFdPYgZOPl9hU3z6rcjUhaPuob9wUqUpAk65AvalP1KSh0rGtGwfb
-    HIe3uoM7nN2nmXgi6Vvv389GF/3DtPLFOylQrdOkxtc3aLvhZbI8Bt0WnHu/6Ix7ujrj6a
-    3xOfQT2wmC5v8saHY6Um3UybiDzSLB/ALCEeqGOtvwhqhZ7JIPr8SB7zU8cOe2jg77aapx
-    tDXtcaFqWo28j4orQOASmkxWr5dICFi6QcRQAgdkkA6AZPCCtluEf0Q3QCbLQuX56KvotO
-    LA1Jcvv7muJSAX+4Z/8r9Rs45QYezCOqoW+gRRd1F2NNOnVIU2xauvRzA70g
-X-ME-Proxy: <xmx:eO8Pa617vs35Lug0fYU6LItF9XOAS3tUe8gKdAVSYCC2DUKYVUmRAg>
-    <xmx:eO8Pa7VGKJ47zl9dFmDBMYfdJXkWtt-99swi_RoBY1cvoxmEb7sj6A>
-    <xmx:eO8Pa8CwUUpJWDg6abPmPI70fmvnF_OAl4G_fnU-W6AHTilh8VweAw>
-    <xmx:eO8Pa9DrKQiBWNChWtLdN4LUXw0CXL0M-Ckg58kM2fkKmOZXOwc6Ew>
-    <xmx:fe8Pa2nhW9lmTgytIhyOtTHGkWjzv_JAvyerMADVxpgvcLNfrlH4xW9p>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id B94E832A0099; Wed,  2 Dec 2026 05:14:08 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=PiV8wtDa
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Sender:Reply-To:Content-ID:Content-Description;
+	bh=HKxV/piv8WB5LSuru6GGiVJT+Hgp4vYvVxbkZXGDaA4=; b=PiV8wtDaNZvjr8RtaNuenuyGqu
+	Bma8rpZzlRkCyqJhPPUhyQk0zx7stVIiUAB5AQL5r8GAd6HprVo8SKN49G//4pJ6ilTcyajNijgM5
+	zIpuQi8moTkXDs+DWlr7Cy4ERXyZs7mQRikcGVloY6XRLesC0avpwbgoBYrzhQOq2zsHT/DamtMYz
+	N5tw372ayLkkQEHyUZOEb/dbCsrSpwmA6SBPJUvYt9OliqCLPTz8gej/gItjmbwkGq5Sp8X+t8v6t
+	4UM9UDx5G32HpFkeDYKisLQ1KVt0b1G0PzU6l+6cUfI7Jl1/i9adw7xkrQDMIX64cSF66X52YD8nr
+	P0R/INKQ==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYhP8-0000000C9RB-3j0O;
+	Wed, 02 Dec 2026 10:17:39 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 4101B30045A; Wed, 02 Dec 2026 11:17:37 +0100 (CET)
+Date: Wed, 2 Dec 2026 11:17:37 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Ingo Molnar <mingo@kernel.org>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Andi Kleen <ak@linux.intel.com>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>,
+	Kan Liang <kan.liang@linux.intel.com>,
+	Thomas Falcon <thomas.falcon@intel.com>,
+	Stephane Eranian <eranian@google.com>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] perf/core: Add PERF_EVENT_STATE_ON to fix
+ filtered event enabled time
+Message-ID: <20261202101737.GF2883950@noisy.programming.kicks-ass.net>
+References: <80d983c5713537f5743b69e9b35ced1177e4732e.1795589380.git.irogers@google.com>
+ <20261125123712.GP1813469@noisy.programming.kicks-ass.net>
+ <20261125130233.GO2669272@noisy.programming.kicks-ass.net>
+ <CAP-5=fVySYQe860+JMpTGm2RE=MPZQB_eKAoJrC-75mb+KY+GQ@mail.gmail.com>
+ <20261201091858.GE2883950@noisy.programming.kicks-ass.net>
+ <CAP-5=fWpyX6DKxRV_8o8XeCM00_3MhUNuLfyzHhfZBH9UMocXQ@mail.gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -115,86 +84,58 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Ar1eZHMG_OgJ
-Date: Wed, 02 Dec 2026 11:13:27 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "James Houghton" <jthoughton@google.com>,
- "Andrew Morton" <akpm@linux-foundation.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>
-Cc: "Sean Christopherson" <seanjc@google.com>,
- "Paolo Bonzini" <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>,
- "Jens Axboe" <axboe@kernel.dk>,
- "David Hildenbrand (Red Hat)" <david@kernel.org>,
- "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Borislav Petkov" <bp@alien8.de>,
- "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
- "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>,
- "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
- "Albert Ou" <aou@eecs.berkeley.edu>,
- "Madhavan Srinivasan" <maddy@linux.ibm.com>,
- "Chris Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>,
- "Dinh Nguyen" <dinguyen@kernel.org>,
- "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
- "David Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>,
- "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>,
- "Eduard Zingerman" <eddyz87@gmail.com>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>,
- "Peter Zijlstra" <peterz@infradead.org>,
- "Arnaldo Carvalho de Melo" <acme@kernel.org>,
- "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
- "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org,
- Linux-Arch <linux-arch@vger.kernel.org>, linux-fsdevel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
- bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-Message-Id: <9bde8682-9327-4ef4-9824-9264bdf95d9a@app.fastmail.com>
-In-Reply-To: <20261202023920.595207-8-jthoughton@google.com>
-References: <20261202023920.595207-1-jthoughton@google.com>
- <20261202023920.595207-8-jthoughton@google.com>
-Subject: Re: [PATCH v2 07/12] tracing: Don't read user memory without an mm
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAP-5=fWpyX6DKxRV_8o8XeCM00_3MhUNuLfyzHhfZBH9UMocXQ@mail.gmail.com>
 
-On Wed, Dec 2, 2026, at 03:39, James Houghton wrote:
-> Probe events (kprobe, eprobe and fprobe events) fetching user memory,
-> event filters on user space strings (filter_pred_pchar_user()) and
-> synthetic events with user space string fields can fire in any context,
-> including kernel threads and tasks that have already gone through
-> exit_mm(). There is no user memory to access there, so these accesses
-> should simply fail.
->
-> They currently call the user nofault helpers regardless. Without an mm,
-> those don't reliably fail: the user half of the address space belongs
-> to whatever mm happens to be lazily loaded, if any, so the event may
-> record another task's memory.
->
-> Check for a NULL current->mm before these accesses, and fail as if the
-> access had faulted.
->
-> A NULL mm here isn't a kernel bug, as these events don't choose the
-> context they fire in, so this also keeps them from triggering the
-> warning that a later patch in this series adds to the uaccess helpers.
->
-> Each of these has read user memory without checking for an mm since it
-> was added: user memory fetches in probe events in commit e65f7ae7f4da
-> ("tracing/probe: Support user-space dereference") and commit
-> 88903c464321 ("tracing/probe: Add ustring type for user-space string"),
-> user space strings in event filters in commit 77360f9bbc7e ("tracing:
-> Add test for user space strings when filtering on string pointers"),
-> and user space strings in synthetic events in commit 0934ae9977c2
-> ("tracing: Fix reading strings from synthetic events").
->
-> Fixes: e65f7ae7f4da ("tracing/probe: Support user-space dereference")
-> Fixes: 88903c464321 ("tracing/probe: Add ustring type for user-space 
-> string")
-> Fixes: 77360f9bbc7e ("tracing: Add test for user space strings when 
-> filtering on string pointers")
-> Fixes: 0934ae9977c2 ("tracing: Fix reading strings from synthetic 
-> events")
-> Signed-off-by: James Houghton <jthoughton@google.com>
+On Tue, Dec 01, 2026 at 08:47:55AM -0800, Ian Rogers wrote:
 
-Reviewed-by: Arnd Bergmann <arnd@arndb.de>
+> Fair criticism - I used an AI assistant to help iterate and test
+> between v3 and v4, and I didn't keep the v3->v4 diff tight enough or
+> list all of the resulting churn in my reply. Sorry for wasting your
+> review time.
+> 
+> Specifically, the unlisted changes in v4 were:
+> 
+> 1. group_sched_out() / group_update_userpage() move:
+>    Once siblings stayed in ON (inheriting INACTIVE via
+>    __perf_effective_state()), group_sched_out() iterating siblings would
+>    hit `event->state < INACTIVE` and skip updating sibling userpages.
+>    That led to moving event_update_userpage()/group_update_userpage() up
+>    in core.c, calling group_update_userpage() from event_sched_out(),
+>    and adding the `if (!active) return;` shortcut in group_sched_out().
+>    Looking at it again, calling group_update_userpage() inside
+>    event_sched_out() and moving those helpers 1,600 lines up is ugly and
+>    unnecessary — if group_sched_out() itself handles the !active case
+>    (or updates userpages there instead of in event_sched_out()), none of
+>    that weirdness is needed.
+> 
+> 2. READ_ONCE() in __perf_effective_state():
+>    Was added so `leader->state` isn't loaded twice in the two checks
+>    from lockless calc_timer_values() callers.
+> 
+> 3. `if (event->state <= PERF_EVENT_STATE_OFF)` in merge_sched_in():
+>    Previously implicit in `if (event->state == PERF_EVENT_STATE_ON)` to
+>    avoid overwriting OFF if group_sched_in()'s rollback consumed
+>    pending_disable.
+> 
+> 4. `bool inactive` passed to perf_group_detach() /
+>    perf_promote_sibling_to_leader():
+>    Because siblings now stay ON, __event_disable() clears the leader's
+>    INACTIVE state before perf_group_detach() runs, so without recording
+>    that the detached leader was INACTIVE, promoted siblings would stay
+>    ON and stop accruing enabled time.
+> 
+> Before I send a cleaner v5, I'd appreciate a quick sanity check on two
+> things:
+> - Is the `__perf_effective_state()` + `perf_event_set_state()` direction
+>   for INACTIVE siblings what you had in mind (with the group_sched_out /
+>   userpage weirdness cleaned up)?
+> - For event_sched_in() / merge_sched_in(), do you prefer keeping
+>   event_sched_in() reverting its speculative ACTIVE back to ON (with
+>   merge_sched_in() doing ON -> {ERROR,INACTIVE}), or would you rather
+>   see the state transition structured differently?
+
+Hold off on the v5. I can't seem to make up my mind on what I want here.
+I'll poke at the thing a little.
