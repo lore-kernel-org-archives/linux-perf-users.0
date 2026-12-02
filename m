@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796216396;
-	b=j3b8Xr6oPFxZ+dFzdLxot/+0l4871oS+Y64FwB1ydFGQ1w06HiHZ1flq3Xbvj2KZpOQ1
-	 QXkPSaXRinTarkfNdrv19tXfDX+Z95cp0BmsYxHV+96a/R7JPGy0aWKFEBBaYWoRAvPZl
-	 acrphBBsoNtTayZ0gcfTqzVFWOn2MWpDmEQDKkeXnG7ifPetdMQR8KTLxeVY/yDLDntzm
-	 GfPR8Onx8Zv3PKEsfgXsXFQ8ikr0uh3v87noz2wrkgvx+OewC+UYt/VWJl8Ekt511aABy
-	 c8duU6C4RnDS5h34tgdlmJpQzLKJjbt9l1dQnAD1nVwuM9Qyz8p2Q3AUzOHGS1qZirA==
+	t=1796216585;
+	b=hwemiSMpew/4fBSxbKI8I/VAnoK/KOD3P+JR9GNlyTEgV0awGaQOh0VHmGcYBDsg8KbP
+	 Zo4PwLzOluDxHCtMuOlXhZ8xItiEyUMsLoXXLdOF0hOWkG2Tcqe2U48sCcT4BanSre6Iw
+	 5iDf0zY5+EVUAiv/vh12+/gRB1QW2p0DCeyxpV1Ze7eizLTbJG1I7wlfcW3iHOytvcFHj
+	 tvlo7R7Jx4fLiFFnNrxBS3DtkGITmNkNgA5TKTUVv1XH12cYVKXaaUCIBC2k5ERfhgrO5
+	 5erItkInreIE6E7/eZohg/UjM4sYxt+iAqJJ5TwXwVMEfuQ/QCwVpj4Lg6w9DjJHeiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796216396;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=a2dYxD1pJq8NTXdXCs1QYg4pkWVpm30xojbzsp2X5Xo=;
-	b=Z5f26iPSCVUg4V/nVZqw4zrCzmCVVGosN1ko4NMa/ET1q21VovJti+UJJTAs5bWPbpaf
-	 xXgG4IfrB5Z4u37PsCkpSwsSofiIw5hQuA37jxX4bmiBT6b76u+1qx+TAIuJvGJmjNsMx
-	 Od8Qya7Pu9YCmZBIFNWjmRB4BsNpIO1DCpv94zVD/k53xnejCqNQm3Jz30rfwY37u+Vnh
-	 HY433a+T5fl1gKXps5T1oPn0eW0QdpJplrOG/+qoVfn1SKe/Db48RCNCdJXgADQIOcxyK
-	 vaNV+ay87OCiHZthElSS7P+qYCg6d7kulYYN7bj1S/Rzhnl2dB3TYNvTwc57DZeNSqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796216585;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=9/IJK9IQi2sMfSUf13p3tXoXfvY7TZQPpcMg/xNGjpI=;
+	b=UBBSAl4RZfTxEKbfxtDKaBC2tIHw9swGyDC16QBTYQkVXXI8dH4hARnKjbbWqrn+q6pX
+	 vRYC7fdEAqJdwATIa1om7GXaHxn2T9gjSpLc00g7bwdet1UBjceeMsL+vRdc2R7R876Ta
+	 +Uc4q/QakNIyQCz/Rucgu4KeKiPGn9lp5IDCYHZPt9If0Pl+dJWXtY+Vu1+EtaGd6P19j
+	 2qSrNINz3Dfd6Jvrjlc85bk6X9/mne3mSRRykH5Q+Je9ZTz/Goegq0MW9ULHjo1rpTYMx
+	 GqlC9oxEXgN2+Hfm26AdmbA4c0zCFZ9aw79Ve0DMInM4JI2WR2aFcIiG4CmUZhICo+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7SiKrYf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=DrxqxdiZ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=v+AKyt3R;
+	arc=none smtp.remote-ip=103.168.172.142
+Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D190606A31A
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 12:59:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3FE5606A334
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 13:03:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3FE5606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7SiKrYf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4C1A1F000C1;
-	Wed,  2 Dec 2026 12:59:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796216396;
-	bh=a2dYxD1pJq8NTXdXCs1QYg4pkWVpm30xojbzsp2X5Xo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H7SiKrYfjtoYu/21jm0L96IGVkvZ7Fu/97Pp5c2duA+sYo8+NgQ5nRNytXRNkhTpg
-	 AJVxCB8HWvpaPx9IJn0MzfcFXza+KA1FOLSAmdK2ZE3Ka7rqKSsvNNPZW4Fwzi5KgU
-	 osHUkP6SkJjadRVGOw4mNXo3aFg5mdqmRt8ZKRInFctH+HWrE8+dSyx3WfD0y+GzMF
-	 XHad7kBxsZcqc7/O7yH37ioSO3I3/gPabdlBwoFXBW1Gc9W/WPBI9W8ihzH++THUPw
-	 objWenV+yWHqll0WCk6wWxcZwlfH9cIeGDfM7IdzxdOVPXULG5bR+OcDJUnkkDUi3D
-	 CxkZ3sBKVpWmQ==
-Message-ID: <sashiko-outbox-245830@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH V2 2/2] perf disasm powerpc: handle Power10 prefixed
- instruction continuation lines
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Athira Rajeev" <atrajeev@linux.ibm.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261202124337.10434-2-atrajeev@linux.ibm.com>
-References: <20261202124337.10434-1-atrajeev@linux.ibm.com>
- <20261202124337.10434-2-atrajeev@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 12:59:55 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=DrxqxdiZ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=v+AKyt3R
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id F213C1380038
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 08:03:03 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 08:03:04 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796216560;
+	 x=1796223760; bh=9/IJK9IQi2sMfSUf13p3tXoXfvY7TZQPpcMg/xNGjpI=; b=
+	DrxqxdiZnilK1FP0mAQBHZGKlgYgweqhQn6Ra/EefmZxyRdArW4QkTEbamBg6VKD
+	UtKUn32ryP2c8JW8aZtEYv/VdjV0SZ2X7ysG8XbFnwyIOSUg1CQ/w/fvqIXvlKDG
+	SxNmS50JoRWOmTc/X//xoevjUB0s+nlmsMd8EBVUS1BRh7DksT34MRR+sR8KhFAB
+	OjcHs8qgMA8THVpwe5nY+o96LvV9z32NI2onpe+/CCozsXlIrzH5zGisnPtDFwCh
+	eH3mQBlE//9h6m0q/tnaGtMJ/m69FOmFjaRWjBd3BRaIFACoegSO0SDTggG8o9H/
+	8IHZE6xUDIFy7Gsj94HQvg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796216560; x=
+	1796223760; bh=9/IJK9IQi2sMfSUf13p3tXoXfvY7TZQPpcMg/xNGjpI=; b=v
+	+AKyt3RqZPc+f+5l2d4pjV+aiH5hBMHhgmPLtvu231uKIOHg4slOcTNeTkH9FIu8
+	b+SM3tmSZnpKt3Ep4BCRxeOoODYdKOL/tz9dfxdAtWB5+Vf1bX7l/CiLvUfNXpjn
+	6CVnIUNoMF6OiDEBT8e+6roCpXtg5hzfzUhlRQSN/239TXxOPcpk1f1v0951Vq5Y
+	/1KyFZOfUXRjmLvjWYgFnXaN1zupWJJaGu6wBScy79FUMbr9VBooh3uS6rWDbXvE
+	4il1mf+aAX8Y4mYXBZyGZj6GsafK+5rw104ilcXA11vszsgm95fz3l4s1tZH/r72
+	8gNC/6AOUKArre/K/t3OQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796216560; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LXBlcmYtdXNlcnNAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm3:rsa-sha256:JRSM0tYtKR1d/IK1jPK4uJJHJIwV8qmPS4ehufpMh+kX4aY
+	+5HC1d7m/dQjyKGpQpEEohs8KY0Jy81fBPTix4fGRpbkmygvrRTdDClAC/nb7nhw
+	L28rvjGF2DXwKRKl4OdJn1P6Q8lX1HF5ZTfibg4Z+UtTvadGyXQZ2QRYxpSrKMg0
+	kXjTuPa9m3f4HFtH/9ZVd/Ufw4lXRn+UImYQoo9lePt8bPBbRAVAOS8aYUS7IZ3+
+	cfXIZe2NGlbcH7J0jSlD6GuiEjJ1DIDFfdcsdW5b6bulcKJKDN5f2m+1YWUx12J9
+	y5+9MBJT+Q9s5hT1lZBT9IiLiNSGR7gG+/n734g==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:jCLoQLoV5MS6Nd4eYahFuc7OtU+ezT8n0HGoIeKAnIw=:m9RlZYhnmQfg6KfBh7/KkP96RGAP/CmkWNXlaOZ6EjA=;
+X-ME-Sender: <xms:4xYQayNbckU3AVmBOglDa_82Eq22SZBgsMIktwfVXxPK-32hd8-X2A>
+    <xme:4xYQa7wTZYniiV4ke37p6zgE9rzCCsZQhwJR-jE2N8Mo_DIEn1XjPc8dWVPonR0p1
+    DKJpRT-JOWxCnU-QvmcqeYpuh2wdLrbsOtnD33U0XYG2F4NEZTPxsQH>
+X-ME-Proxy-Cause: dmFkZTE6rcEl3VN3Sh7oFHz0l8U3C7nldpd1EAl+fQ3vs0OZn7tKs5ADtsxPCtsJrlFXh/
+    uu4YQR2I3vxboxosuASTQ5Sug04uc+2lxedqCMkivctIYEPbBQaP26vEeqyM3Tic5/XG0t
+    ouS5XAsMwdK/36nUgnpCVKwcfmNhcBndwdjFB/9WDLI04KjTn1C5fo/m/I9u921w2phGpv
+    4IYJcttnPR6X27UrGVFlwU9gyhiAAy0bjZZhwNdydjt3Dt/NuP5r23oTuTxVEPUP4yo/Y0
+    EMUKs1HTGxa4ucSaOoliX52Bn2+q/+1j9X4wSO/slHZZAcIuDbBI1qf3Mn43KrbFZvL+BS
+    AuYKT1xYeDoFrMDVNnRqvSLu8z420/g+DCcKHTWtqeJ8vJqmJdGZrD8D9Q94KYIJLnJEYN
+    N9J2CaSsqygg6dqBCzk66T+Y9dmV2J6iGuuoICYDKvJvxho0VCw+Z2hcfV835Icm0iHH7Q
+    bmXRbPcd11OhX0HoNR8Res4r37BCLXX0Xx8cDNjskSu6iR1afQp0Gdz3zZZZMKH+PgAdzE
+    gvrOxzVydVfhPtEPeYV/z22CVU7DwvQzJ0a4DZr5OqRGh6VuEkyrKMboOb6B15Y4HKPQno
+    EstLGJbYQf/WDvXdj6WHU+tvcfaejaoC+SLCWs7nBeB0vE32kiqXBn88An8A
+X-ME-Proxy: <xmx:6RYQa74YB1TC9NXATHassoP3YYdLIqfwjnqCQUWulOX8aqlvAiBpiA>
+    <xmx:6RYQa_Js3JFpdskpGlRWBgeXH81_r1oa7gL2hmpo8j2WwyHOrsKQEg>
+    <xmx:6RYQa7nGnA65yvnoVQ3P8TCoEsDNJvXNrhaF9wuNXEGCM6MxnU89tA>
+    <xmx:6RYQa9X8a0EtcfSq7_zzHC3ypStKPYXixrH2xoqvLRDeq7K2os4mvg>
+    <xmx:8BYQa4pLYL7V_axr4ux7uPhIWYaPTYAOpHt51ncqIaerSt0lLAYxmYQc>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id E664732A0099; Wed,  2 Dec 2026 08:02:26 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,188 +114,73 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-ThreadId: Aosl1Dtb0UaR
+Date: Wed, 02 Dec 2026 14:01:46 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>,
+ "James Houghton" <jthoughton@google.com>,
+ "Andrew Morton" <akpm@linux-foundation.org>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>
+Cc: "Sean Christopherson" <seanjc@google.com>,
+ "Paolo Bonzini" <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>,
+ "Jens Axboe" <axboe@kernel.dk>,
+ "David Hildenbrand (Red Hat)" <david@kernel.org>,
+ "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Borislav Petkov" <bp@alien8.de>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>,
+ "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
+ "Albert Ou" <aou@eecs.berkeley.edu>,
+ "Madhavan Srinivasan" <maddy@linux.ibm.com>,
+ "Chris Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>,
+ "Dinh Nguyen" <dinguyen@kernel.org>,
+ "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
+ "David Sterba" <dsterba@suse.com>, "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Andrii Nakryiko" <andrii@kernel.org>,
+ "Eduard Zingerman" <eddyz87@gmail.com>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
+ "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>,
+ "Peter Zijlstra" <peterz@infradead.org>,
+ "Arnaldo Carvalho de Melo" <acme@kernel.org>,
+ "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
+ "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org,
+ Linux-Arch <linux-arch@vger.kernel.org>, linux-fsdevel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
+ bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+Message-Id: <a611a1a5-e20f-4ff1-aeb1-520a307e6d30@app.fastmail.com>
+In-Reply-To: <DN9Y8L5AIGLD.W827PTR0U1KG@gmail.com>
+References: <20261202023920.595207-1-jthoughton@google.com>
+ <20261202023920.595207-7-jthoughton@google.com>
+ <DN9Y8L5AIGLD.W827PTR0U1KG@gmail.com>
+Subject: Re: [PATCH v2 06/12] bpf: Don't read user memory without an mm in tracing
+ helpers
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] perf disasm powerpc: out-of-bounds read in
-  disasm_line__parse_powerpc()
-- [Medium] perf annotate powerpc: check_ppc_insn() misclassifies Power10
-  continuation lines
-- [Low] perf annotate powerpc: missing stdlib.h for free() and unchecked
-  strdup() in check_ppc_insn()
-- [Low] perf disasm powerpc: missing Fixes: trailer on bug-fix commit
---
-
-commit 71958fae4473f320e48604fe9bb71c4d558f1d24
-Author: Athira Rajeev <atrajeev@linux.ibm.com>
-
-> perf disasm powerpc: handle Power10 prefixed instruction continuation lin=
-es
+On Wed, Dec 2, 2026, at 05:07, Alexei Starovoitov wrote:
+> On Tue, Dec 01, 2026 at 06:39 PM James Houghton <jthoughton@google.com> wrote:
+>> +	/*
+>> +	 * Tracing programs may run in any context, including kernel threads
+>> +	 * and exiting tasks, which have no user memory to read. That's not a
+>> +	 * kernel bug, so fail before the user copy helpers warn about it.
+>> +	 */
+>> +	if (unlikely(!current->mm))
+>> +		ret = -EFAULT;
+>> +	else
+>> +		ret = copy_from_user_nofault(dst, unsafe_ptr, size);
 >
-> Power10 introduces prefixed instructions that are 8 bytes wide.  objdump
-> emits these as two lines: the first carries both the raw bytes and the
-> mnemonic, while the second carries only the raw bytes of the second word
-> with no mnemonic:
->
->   1020900c:  0b 00 10 06  pla  r31,757280  # 102c1e2c <func>
->   10209010:  20 8e e0 3b
->
-> disasm_line__parse_powerpc() calls disasm_line__parse() on the mnemonic
-> portion of the line.  disasm_line__parse() returns -1 when the name
-> string is empty, which causes disasm_line__new() to return NULL, which
-> causes symbol__parse_objdump_line() to return -1, which immediately
-> breaks the objdump output parsing loop in symbol__disassemble_objdump().
->
-> The result is that annotation of any function containing a prefixed
-> instruction stops at the continuation word and all subsequent
-> instructions in the function are lost.
->
-> Fix this by treating an empty mnemonic as a valid case in
-> disasm_line__parse_powerpc(): skip the call to disasm_line__parse() and
-> set the instruction name to an empty heap-allocated string instead,
-> allowing parsing to continue to the next line.
->
-> Also point the operands at the (empty) end of the line, since
-> disasm_line__parse() is what normally sets them and the instruction
-> printing callbacks print them with "%s".
->
-> check_ppc_insn() names raw instructions from their opcode when the name
-> is empty, and so replaces the empty string allocated above.  Free it
-> first, to not leak it.
->
-> Reported-by: Narendra Nalli <narnalli@in.ibm.com>
-> Reported-by: Vijay Puliyala <vpuliyal@in.ibm.com>
-> Signed-off-by: Athira Rajeev <atrajeev@linux.ibm.com>
+> The nofault helpers exist for callers that run in any context.
+> v1 had the check inside the helpers. That was the right place.
+> Nack to v2.
 
-[Severity: Low]
-Should this bug fix include a Fixes: trailer for the commit that started
-propagating the disasm_line__parse() error on empty continuation lines:
+Looking through it all again, I agree with this now, as it simplifies
+the rules. If {copy_from,strncpy_from,strnlen}_user_nofault()
+silently fail on !current->mm, a couple of patches in this series
+are no longer needed, and James has checked the remaining users
+for correctness.
 
-  Fixes: 4c3f09e35ca9 ("perf annotate: Return errors from disasm_line__pars=
-e_powerpc()")
-
-> diff --git a/tools/perf/util/annotate-arch/annotate-powerpc.c b/tools/per=
-f/util/annotate-arch/annotate-powerpc.c
-> index 00b93296fc945..896c74a349f06 100644
-> --- a/tools/perf/util/annotate-arch/annotate-powerpc.c
-> +++ b/tools/perf/util/annotate-arch/annotate-powerpc.c
-> @@ -300,6 +300,7 @@ const struct ins_ops *check_ppc_insn(struct disasm_li=
-ne *dl)
->  		 */
->  		if (!strlen(dl->ins.name)) {
->  			sprintf(name_insn, "%d", opcode);
-> +			free((void *)dl->ins.name);
->  			dl->ins.name =3D strdup(name_insn);
->  		}
->  		return &load_store_ops;
-> @@ -307,8 +308,10 @@ const struct ins_ops *check_ppc_insn(struct disasm_l=
-ine *dl)
->  		/* Check for memory instructions with opcode 31 */
->  		ret =3D bsearch(&mem_insns_31_opcode, ins_array, ARRAY_SIZE(ins_array)=
-, sizeof(ins_array[0]), cmp_offset);
->  		if (ret) {
-> -			if (!strlen(dl->ins.name))
-> +			if (!strlen(dl->ins.name)) {
-> +				free((void *)dl->ins.name);
->  				dl->ins.name =3D strdup(ret->name);
-> +			}
->  			return &load_store_ops;
->  		} else {
->  			mem_insns_31_opcode.value =3D PPC_22_30(raw_insn);
-
-[Severity: Medium]
-Does check_ppc_insn() misclassify Power10 prefixed continuation lines as
-standalone instructions and overwrite their empty dl->ins.name?
-
-After disasm_line__parse_powerpc() sets dl->ins.name =3D strdup("") and par=
-ses
-the 32-bit suffix word into dl->raw.raw_insn, disasm_line__new() calls
-disasm_line__init_ins() -> check_ppc_insn(dl).  Because check_ppc_insn()
-cannot tell an objdump continuation line apart from a raw binary instruction
-in symbol__disassemble_raw(), any suffix word whose primary opcode is 32..63
-(such as pld or pstd) has its empty dl->ins.name replaced with the decimal
-opcode string and gets load_store_ops attached.  Suffix words matching
-opcode 31 or arithmetic_two_ops (such as the pla example in the commit
-message, whose suffix word 0x3be08e20 has primary opcode 14 for addi) also
-get load_store_ops or arithmetic_ops attached, which corrupts both the
-rendered annotation output and update_insn_state_powerpc() register trackin=
-g.
-
-[Severity: Low]
-Does annotate-powerpc.c need to include <stdlib.h> for free() and check the
-strdup() return values here?
-
-Perf builds against both glibc and musl, and annotate-powerpc.c only includ=
-es
-<string.h> at the top of the file without <stdlib.h>.  Also, if strdup()
-returns NULL after dl->ins.name is freed, later callers such as
-annotation__max_ins_name() and annotate_data_stat() pass dl->ins.name to
-strlen() or strcmp() without a NULL check.
-
-> diff --git a/tools/perf/util/disasm.c b/tools/perf/util/disasm.c
-> index ac69ce93b0486..233683513699e 100644
-> --- a/tools/perf/util/disasm.c
-> +++ b/tools/perf/util/disasm.c
-> @@ -901,16 +901,28 @@ static int disasm_line__parse_powerpc(struct disasm=
-_line *dl, struct annotate_ar
->  	if (name_raw_insn[0] =3D=3D '\0')
->  		return -1;
-> =20
-> -	if (disasm) {
-> +	if (disasm && name[0] !=3D '\0') {
->  		ret =3D disasm_line__parse(name, namep, rawp);
->  	} else {
->  		/*
->  		 * The name is freed in disasm_line__free() and may be replaced
->  		 * by check_ppc_insn(), so it must be heap allocated.
-> +		 *
-> +		 * Power10 prefixed instructions are 8 bytes and objdump emits
-> +		 * the second word on its own line with raw bytes but no
-> +		 * mnemonic, e.g.:
-> +		 *   1020900c:  0b 00 10 06  pla  r31,757280
-> +		 *   10209010:  20 8e e0 3b
-> +		 *
-> +		 * Treat a missing mnemonic as an empty instruction name with
-> +		 * empty operands rather than a parse failure, so that parsing
-> +		 * continues past it.
->  		 */
->  		*namep =3D strdup("");
->  		if (*namep =3D=3D NULL)
->  			return -1;
-> +		if (disasm)
-> +			*rawp =3D name;	/* the '\0' at the end of dl->al.line */
->  	}
-> =20
->  	tmp_raw_insn =3D strndup(name_raw_insn, 11);
-
-[Severity: Medium]
-Can evaluating name[0] and storing *rawp =3D name read and point past the e=
-nd
-of dl->al.line when the input line is shorter than RAW_BYTES (11)?
-
-At the top of disasm_line__parse_powerpc():
-
-tools/perf/util/disasm.c:disasm_line__parse_powerpc() {
-	char *tmp_raw_insn, *name_raw_insn =3D skip_spaces(line);
-	char *name =3D skip_spaces(name_raw_insn + RAW_BYTES);
-
-dl->al.line is allocated with strdup(args->line).  In
-symbol__disassemble_raw() and symbol__disassemble_capstone_powerpc()
-(disasm =3D=3D 0), args->line is formatted with sprintf(args->line, "%x",
-line[i]), which is at most 8 hex characters, so skip_spaces(name_raw_insn +
-RAW_BYTES) reads past the heap buffer on every instruction.
-
-When disasm =3D=3D 1, symbol__disassemble() tries LLVM and Capstone before
-objdump, and neither emits an 11-byte raw hex prefix in args->line.  For a
-short instruction line such as "blr" where strlen(name_raw_insn) < RAW_BYTE=
-S,
-name_raw_insn + RAW_BYTES points past the end of dl->al.line, and if that
-out-of-bounds byte happens to be '\0' (or for an 11-character line where
-name[0] =3D=3D '\0'), this new else branch accepts the line as a continuati=
-on
-line instead of failing and falling back to objdump, and stores the
-out-of-bounds pointer in *rawp.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202124337.1043=
-4-1-atrajeev@linux.ibm.com?part=3D2
+     Arnd
