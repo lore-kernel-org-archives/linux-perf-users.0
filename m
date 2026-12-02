@@ -1,71 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796174007;
-	b=jBSKwdrO+FcuA0sLmXl5R9Iqjwb0ylMoWStB8jizcGCI/K/9ZPRurfaBPRTjryKR1FTQ
-	 aW7i4DQFxSxIt9Mrf2xxbxhN+GEVWLMwvNcJ6WMJv76FTBD5R6h/UT4vlNcFyLjBenJFa
-	 4I6d/4GzArFhDU0XyzjM8bjA9QNEV2CPOlfi/N1i+isXX7epPuQqn8WjYZ67h/a6ErFVt
-	 TlM+8JjZxnrBP3l5HGX61SMqz+g0nQ4sK5PMdw0yOYsB/0ae1UXj+guJ82BgumNILljpJ
-	 gRnHAmIszSOz+MM0UG+3hDN6VKkKoXqlDROmV1x6CtaHOHHPzyGFaMppWDA45vlfSig==
+	t=1796174073;
+	b=GmNOKG3jtikQgsBpwTkeSlCijeWkiB/xRCZ7t6LV2vUDGG/RW+0gVUze8pdA6ysdz2Dv
+	 laV2kc5m4m4044XDlTWCbPaECaKlLbaZd1dZg6Un/d2J40aMDBqILKrqwlRHCwcfJU+jX
+	 qMG2z1GrZ/4b/McijyzJFap/0lcWu4mKfaSxjDipkc/yD2ymhP/qg5Uy0lOW20kqcpD9z
+	 D7RKYJHlQY/kZi3ta4cGCh+mytXtqRTfPx1B2tTIiWjPrCFQHciLY9/tXIhRvmCiTN0EY
+	 lt5aI2O/DuGLqlpIxdqj0oMhUORaZ7mJtjEMldyUKWtCmzBQ0OJgWtMzmLeGeRYTemw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796174007;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fOlvshP/YcFsjcW7SJ5A5bn4Yu0bR1Gj+VKTnVrOK5I=;
-	b=RYRTd/3s/LTRwVgffbihIJgNx5dVyTb/Iqc79tuSiniAM3WcM9lT1h3wuPRPGQTBK+hO
-	 Jw4SrYgVjXteZqf67plHn6Ex6NxLwB+uu7jt9CcWEUT+CosXS08TG84NCUMoWXPODLv62
-	 3NGLFVafU1ae2Sb/tYXkrST7t0/Bhf64ta3F4m0N+Z1yLbpjXOIa+KTCqANxDAJufXALE
-	 kzVovtHoGnNCOe3Z+AcNG4blmFn4YxL+L9Upel+m4cvPmaO43gKZk80sL0JmqLvjRwp1g
-	 8ikfdd68X18Q1yuxNa4OqdmIZYSYWrFRGa4It7X5p/rh3RCzC/xVS3issQIKi4GdgpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796174073;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=XMYyFrYu6yMHnR8NiN8qNQlOvaBPnfJLQt9xY2jpfCs=;
+	b=OKvSloZUVfSKJitrY/J5qTK+XOMejVryDibZL+12ckTJ7e+pMcdAWN2PaMAcNSvbRndu
+	 Od8eKKK7sWCl/HHaJkQKXVB8eXrWvmXFI1nD3VvEpTKxtonf7T22LYa9AS+7dLmMbpQjV
+	 hy4OU8t3ridekLH8KPJQDsVKZ1IFrFooSiTfoIjQhj8L18z1OyyQmpHRF/ZgmXmlFCJIu
+	 Cs6KL4Z7bSeucVCc5R2mYrMFtdsBq/z9DwAtwRejl0pEvHJG7jsThiuBI9tn5gLLABQxq
+	 M1VNA/PQ1gpq0sWuJf/ach3C0Ba/i7CW/nobFpDcPXxOX3bOX/G1dUNpo4ulQti3thg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BLrK0rZO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pEXGnl1y;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FFB9606A323;
-	Wed,  2 Dec 2026 01:13:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF852606A329
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 01:14:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF852606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BLrK0rZO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5504E1F00893;
-	Wed,  2 Dec 2026 01:13:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796174006;
-	bh=fOlvshP/YcFsjcW7SJ5A5bn4Yu0bR1Gj+VKTnVrOK5I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BLrK0rZONvzZ6ckaO6HJrKlaFW8GqdcgzN3qZHbZJQgWs+9YZBb0pHy6ddxUNIDOw
-	 0Q33Ultuf7PYcLpUz2dK25cAdse7mGKvbvEYsFm7eTrC5LRsb5ZiV8s2/yjkcfkafO
-	 mY6WXyo6PEGcuCR70bBUoPr9dek7hqT3zCI9of1RKbzuSNVJV1mLudRM32WnPh6kSj
-	 w4RYkdeRw80ONuKVA92/vRsEtKAV4FUvlnSYFqYTS5VFGuTivb1DF/CkcLzT+FvxX+
-	 J2zP6WlwYw8EfRhfHjG2vHblYfSfonxtcB8K3YGI0zFSnGcmaJ1ZEd7Pozk8MgLQSl
-	 cmzI8fneb00kA==
-Date: Tue, 1 Dec 2026 17:13:25 -0800
-From: Oliver Upton <oupton@kernel.org>
-To: Colton Lewis <coltonlewis@google.com>
-Cc: Marc Zyngier <maz@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	James Clark <james.clark@linaro.org>,
-	Alexandru Elisei <alexandru.elisei@arm.com>,
-	Mingwei Zhang <mizhang@google.com>,
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
-	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org, linux-perf-users@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v10 15/33] KVM: arm64: Construct mdcr_el2 in a local
- variable in kvm_arm_setup_mdcr_el2()
-Message-ID: <aw9wtWT-fnfK8UDP@kernel.org>
-References: <20261119185215.632334-1-coltonlewis@google.com>
- <20261119185215.632334-16-coltonlewis@google.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pEXGnl1y
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b58410c467so3099809a91.1
+        for <linux-perf-users@vger.kernel.org>; Tue, 01 Dec 2026 17:14:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796174072; x=1796778872; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=XMYyFrYu6yMHnR8NiN8qNQlOvaBPnfJLQt9xY2jpfCs=;
+        b=pEXGnl1yH78g5ciqIGThLHR9SSlzCmIKwaJJr8H1hPvrNkLn1zuF5xXXDzYjHdn35P
+         WxQg0/hafG/o4X6Ckxs+suqFEf2RdZrqstw8JtpBnuyrxk2/5L9B3dzbIUwQenO+aX1j
+         1ztjNkOEL9H7DhSVUzNGU/mFImsKjrSuHPUv+lXYmYtFYGOmM+nfBLj5cALiCI4URJfi
+         hxOSBFjl+POy6RA09DdLvPoLyna9/qNkZ5FiQ7rtQQeqeDxP3qPidq5QQUgwak1xuq4L
+         FnBcuYVWQXeFs7mA5tcPFqPi/DcuFClPy6wIdS6vpr+FvijQXsCPDoMkEAsfDPm4sJMe
+         4fBg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796174072; x=1796778872;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XMYyFrYu6yMHnR8NiN8qNQlOvaBPnfJLQt9xY2jpfCs=;
+        b=WAFYieSaQOPMO2gGdytUPlb1CeV7VecMDD3ZKVuR+XohD8a2CSHiUwTAlhY4xkRVfC
+         3Pc3gA/IBsWRUo30NG5abGLowU6ppgEnjiHvCSUG+UumhfWYq0BlgCgwiSqbwGzPvz9g
+         BJlQpFOFr6wlRwIR1JPV32IFHd0OaR8IJ/i4dok0kvCgSeUuYMxJMgf0xFO/GXiikXpy
+         i9oRPlHONAA7Imrw0FPABJ7dUUleqCoixfwzAbVxneHCxZ8EJ1lGGktmiE1YnBekRgHB
+         uyoHvFWnpqxNwUYUUA3QKiJZzWm1lj1uxHstOVXxWvEw4AF5oOgmE3uyWh6lioPzjfYf
+         nlPA==
+X-Forwarded-Encrypted: i=1; AL+hErHSxgnnVNsvgSpRWarWjnb7kTMvleqotRMFCJdhbtjILtuJN/ii+16egpINjNFLsx2yHvfCz8oAiThVDNE1hu6x@vger.kernel.org
+X-Gm-Message-State: APuU4Z8P5AClx/GQbHBE1Zusnx7HDeajSJhGXvihrbfPlbGHZgSn9PXM
+	1x4AyQnXCI4xW7UpMQP5j3wKL+lPxbLBM9HxZALLvZnc2JdvUfSP8MZ5+EdneiZ5yXly9SBOo96
+	LiQ7IKg==
+X-Received: from pgni19-n2.prod.google.com ([2002:a05:6a02:6a53:20b0:cd6:aee6:763e])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4483:b0:3b4:1877:8d30
+ with SMTP id 98e67ed59e1d1-3b41cb4fd23mr37734185a91.62.1796174071700; Tue, 01
+ Dec 2026 17:14:31 -0800 (PST)
+Date: Tue, 1 Dec 2026 17:14:30 -0800
+In-Reply-To: <CAO9r8zOQjcGmkFPNMJJUBcjqCXYCcu9wZRzS503_=a7jGLbJbQ@mail.gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -74,128 +79,45 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261119185215.632334-16-coltonlewis@google.com>
+Mime-Version: 1.0
+References: <20261201171413.2289887-1-yosry@kernel.org> <20261201171413.2289887-3-yosry@kernel.org>
+ <aw9dKX9zu91u2VQ3@seanjc-mac.roam.internal> <CAO9r8zOQjcGmkFPNMJJUBcjqCXYCcu9wZRzS503_=a7jGLbJbQ@mail.gmail.com>
+Message-ID: <aw9w9k2viyG573Km@seanjc-mac.roam.internal>
+Subject: Re: [PATCH 2/2] KVM: x86/pmu: Clear PERF_GLOBAL_CTRL after switching
+ to guest LVTPC
+From: Sean Christopherson <seanjc@google.com>
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>, x86@kernel.org, 
+	Dapeng Mi <dapeng1.mi@linux.intel.com>, Mingwei Zhang <mizhang@google.com>, 
+	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 19, 2026 at 06:51:57PM +0000, Colton Lewis wrote:
-> Construct the new MDCR_EL2 value in a local variable before writing it
-> once to vcpu->arch.mdcr_el2. This avoids exposing intermediate states in
-> vcpu->arch.mdcr_el2 to interrupt or NMI handlers that may inspect it,
-> and simplifies upcoming Partitioned PMU modifications to MDCR_EL2.
-> 
-> Signed-off-by: Colton Lewis <coltonlewis@google.com>
+On Tue, Dec 01, 2026, Yosry Ahmed wrote:
+> On Tue, Dec 1, 2026 at 3:50=E2=80=AFPM Sean Christopherson <seanjc@google=
+.com> wrote:
+> >
+> > On Tue, Dec 01, 2026, Yosry Ahmed wrote:
+> > > When loading the guest PMU context, clear PERF_GLOBAL_CTRL after
+> > > switching to guest LVTPC. Otherwise, the host perf NMI handler may se=
+t
+> > > bits in PERF_GLOBAL_CTRL after KVM clears it (specifically on Intel,
+> > > through __intel_pmu_enable_all()).
+> >
+> > But disabling PERF_GLOBAL_CTRL should prevent taking any perf NMIs, no?
+>=20
+> If I am reading the code correctly, perf_event_nmi_handler() ->
+> intel_pmu_handle_irq() -> __intel_pmu_enable_all() will be executed on
+> an NMI even if it wasn't a perf NMI (__intel_pmu_enable_all() is
+> called in the done label even if status is clear), but I might be
+> mistaken.
 
-Is this actually necessary? The number of PMCs is fixed for the lifetime
-of the VM.
-
-Thanks,
-Oliver
-
-> ---
->  arch/arm64/include/asm/kvm_nested.h |  2 +-
->  arch/arm64/kvm/debug.c              | 27 +++++++++++++++------------
->  arch/arm64/kvm/nested.c             |  6 +++---
->  3 files changed, 19 insertions(+), 16 deletions(-)
-> 
-> diff --git a/arch/arm64/include/asm/kvm_nested.h b/arch/arm64/include/asm/kvm_nested.h
-> index 0f899addafa8b..a1ad046428a2d 100644
-> --- a/arch/arm64/include/asm/kvm_nested.h
-> +++ b/arch/arm64/include/asm/kvm_nested.h
-> @@ -90,7 +90,7 @@ extern void check_nested_vcpu_requests(struct kvm_vcpu *vcpu);
->  extern void kvm_nested_flush_hwstate(struct kvm_vcpu *vcpu);
->  extern void kvm_nested_sync_hwstate(struct kvm_vcpu *vcpu);
->  
-> -extern void kvm_nested_setup_mdcr_el2(struct kvm_vcpu *vcpu);
-> +void kvm_nested_setup_mdcr_el2(struct kvm_vcpu *vcpu, u64 *mdcr);
->  
->  struct kvm_s2_trans {
->  	phys_addr_t output;
-> diff --git a/arch/arm64/kvm/debug.c b/arch/arm64/kvm/debug.c
-> index f4d7b12045e8f..89c9fb0cfeee2 100644
-> --- a/arch/arm64/kvm/debug.c
-> +++ b/arch/arm64/kvm/debug.c
-> @@ -37,38 +37,41 @@ static int cpu_has_spe(u64 dfr0)
->   */
->  static void kvm_arm_setup_mdcr_el2(struct kvm_vcpu *vcpu)
->  {
-> +	u64 mdcr;
-> +
->  	preempt_disable();
->  
->  	/*
->  	 * This also clears MDCR_EL2_E2PB_MASK and MDCR_EL2_E2TB_MASK
->  	 * to disable guest access to the profiling and trace buffers
->  	 */
-> -	vcpu->arch.mdcr_el2 = FIELD_PREP(MDCR_EL2_HPMN,
-> -					 *host_data_ptr(nr_event_counters));
-> -	vcpu->arch.mdcr_el2 |= (MDCR_EL2_TPM |
-> -				MDCR_EL2_TPMS |
-> -				MDCR_EL2_TTRF |
-> -				MDCR_EL2_TPMCR |
-> -				MDCR_EL2_TDRA |
-> -				MDCR_EL2_TDOSA);
-> +	mdcr = FIELD_PREP(MDCR_EL2_HPMN, *host_data_ptr(nr_event_counters));
-> +	mdcr |= (MDCR_EL2_TPM |
-> +		 MDCR_EL2_TPMS |
-> +		 MDCR_EL2_TTRF |
-> +		 MDCR_EL2_TPMCR |
-> +		 MDCR_EL2_TDRA |
-> +		 MDCR_EL2_TDOSA);
->  
->  	/* Is the VM being debugged by userspace? */
->  	if (vcpu->guest_debug)
->  		/* Route all software debug exceptions to EL2 */
-> -		vcpu->arch.mdcr_el2 |= MDCR_EL2_TDE;
-> +		mdcr |= MDCR_EL2_TDE;
->  
->  	/*
->  	 * Trap debug registers if the guest doesn't have ownership of them.
->  	 */
->  	if (!kvm_guest_owns_debug_regs(vcpu))
-> -		vcpu->arch.mdcr_el2 |= MDCR_EL2_TDA;
-> +		mdcr |= MDCR_EL2_TDA;
->  
->  	if (vcpu_has_nv(vcpu))
-> -		kvm_nested_setup_mdcr_el2(vcpu);
-> +		kvm_nested_setup_mdcr_el2(vcpu, &mdcr);
-> +
-> +	WRITE_ONCE(vcpu->arch.mdcr_el2, mdcr);
->  
->  	/* Write MDCR_EL2 directly if we're already at EL2 */
->  	if (has_vhe())
-> -		write_sysreg(vcpu->arch.mdcr_el2, mdcr_el2);
-> +		write_sysreg(mdcr, mdcr_el2);
->  
->  	preempt_enable();
->  }
-> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> index 4d83281a7a28b..b80d90ede9004 100644
-> --- a/arch/arm64/kvm/nested.c
-> +++ b/arch/arm64/kvm/nested.c
-> @@ -2237,12 +2237,12 @@ void kvm_nested_sync_hwstate(struct kvm_vcpu *vcpu)
->  				 MDCR_EL2_TDCC	|	\
->  				 MDCR_EL2_TDOSA)
->  
-> -void kvm_nested_setup_mdcr_el2(struct kvm_vcpu *vcpu)
-> +void kvm_nested_setup_mdcr_el2(struct kvm_vcpu *vcpu, u64 *mdcr)
->  {
->  	u64 guest_mdcr = __vcpu_sys_reg(vcpu, MDCR_EL2);
->  
->  	if (is_nested_ctxt(vcpu))
-> -		vcpu->arch.mdcr_el2 |= (guest_mdcr & NV_MDCR_GUEST_INCLUDE);
-> +		*mdcr |= (guest_mdcr & NV_MDCR_GUEST_INCLUDE);
->  	/*
->  	 * In yet another example where FEAT_NV2 is fscking broken, accesses
->  	 * to MDSCR_EL1 are redirected to the VNCR despite having an effect
-> @@ -2252,5 +2252,5 @@ void kvm_nested_setup_mdcr_el2(struct kvm_vcpu *vcpu)
->  	 * trap MDSCR_EL1.
->  	 */
->  	else if (!cpus_have_final_cap(ARM64_HAS_FGT))
-> -		vcpu->arch.mdcr_el2 |= MDCR_EL2_TDA;
-> +		*mdcr |= MDCR_EL2_TDA;
->  }
-> -- 
-> 2.56.1.708.g77570a6a1d-goog
-> 
+That feels like a perf bug?  I would expect perf_load_guest_context() to pr=
+event
+trying to enable perf events.
