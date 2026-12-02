@@ -1,71 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170323;
-	b=u0vXKfAvqCayO9KLvA7eWrmwix5/ZpiHivgCGz1rcKpss8Ct9uptxJv3UXfchOKtdel0
-	 g82m4JJr9AwgeidXf6PN2/OEOvnslfsMV+TTvcO+juNgWKBrJtE8VS41ZwFHF/CEUP2wW
-	 /17PvQ6zkCje+iSKvyGqaPyV9doqu+3QAxm/PVYR9lGiosQo/Esy5vgVNtl49BTcVOZtr
-	 HgzkL1JYoRGjmVwYhe1/UDDOmXyrCmkDFVK5FKvevrar+GtPYZvR4gPW6UpImKisGXnE6
-	 oCa6fG5hdQT3QurDj0N3VJe7AcMspYjx4E8LPfn5KO0H0KzvY+fg4e4p6WJrdrYIZMg==
+	t=1796171973;
+	b=p2SPJnHwyCodaIsG9VT4TQbwEWQK/jFO4R6R+k2ZElc4NmyN20x3A13dRLbzeyNtAhZk
+	 UU+oXUj3wlYO5z/v1FMgaCd7yU8TMjFMEs9mtyQEuTFxwrookdsg5eMInoa70Ui8JC7Ub
+	 nZf0MDFLV9cv69Cit+rX6JEz6dZ5jfcbKnf1VBNKXMocDeOkaXM36TIIy2rYfzfDYqSkP
+	 WNXqO2VRWK4s2S3D2l9NHJac3kSP4HyGYv5biggbbEmZoE52IEIvrhT2zIWcVuP8YUg5C
+	 U7AhhqNvJ4lEwZjhdyAxLdavS3qE8l48ZJ78YaZVoNGCjlCwBD9Hmeu61gAGazBv3qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170323;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=akLFcGgGWNqTjizj/J1w9UY3KA3+jv7PmERtebTwBoM=;
-	b=5tu/tVA6LVKkkphKAQgu++nsmqsi6qlyYpnrwOVm7P2EyGg5Uarcrq2StmR7+q8R55+0
-	 8Z/v/KieB4u6Tq3ZeLXZS/80i3qLWDK39Z/yjkhhWJ2+L5mo9Q3nmhforMeI2qaFkwcs+
-	 IozBWjxWuAS/VafRquDlB28eznt/3z2fU1jQrRRS01HzYCgqzicxVVLo/MyWQngt9DdSn
-	 k/vjBmmbv9by1xqByVv7WGzqqNK0161DbPCxxa0RXoZrTd857P7M+K+sKo37UgHy8sPt3
-	 kMAxixnbmlJAzpfA0dk/28N2yz10UDmUZBaLJohNsNuDLlXUG0GD6OJrk1P7lxvyGvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171973;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=723IRzbwLwGQ5Dr29KTHLlPdY86RpZsyGfKPB2xA4tE=;
+	b=e9AObZO/FTcCOG3r4kIfKKE6x5nWjGzvCZdk8YMP9hL30Cexo0qkXSiUOFm+5ILbTr6Q
+	 O/nWLJA28rz0n/hysofJ35AE05hrViNy6mzQPTqNncHyqa3sqOMPuWvmQzwcT7DIZ76Kv
+	 ZI5rdfmhdg5W0k1enN9RV1P10sBs/svwX1oI465fp73XkNkj+ZO67TI8OMOibW9vHdGzl
+	 vtMM66pPl0Tb8cSdPe5TUat+rmJ+Wm9EYDC8TjO1NbIf3aLg7uZ5Hm58kGYn82B/RnglF
+	 hstrqB1YIuIUDcDwCi2pE5INf2AE0foWZ4IRdeKHxUqlAB8U+ymnV+AGSZ2Z6kIZTbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ytmus4DL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="We/SOKYP";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71931606A31A;
-	Wed,  2 Dec 2026 00:12:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D736606A325
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 00:39:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ytmus4DL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A998A1F00896;
-	Wed,  2 Dec 2026 00:12:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=We/SOKYP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 514171F00899
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 00:39:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796170323;
-	bh=akLFcGgGWNqTjizj/J1w9UY3KA3+jv7PmERtebTwBoM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ytmus4DL+LvxzpyYXPfPLaU3us6fOLTx6EOjQBzrwIuQzNoitGXAhc34gnwIrvhIV
-	 1q3pyYbQPPiwZt36GXAxzVHWySikLZLBslDqSFdkzv99ro1Yfn/X4B/bFKjZczoLVf
-	 hjbuj52CAacLNERdXRovVvtzFJZQopQKisuyZXaxf4ve1QmZ4D35i9oi17RVSGlimX
-	 Bt8wNU5LkFam0EeUcJ3OXyHCinSUlxI6KUtV53686bvPbexwfqXNNL2y7s52WaO63o
-	 WxNLl5XMj0Jdr+wz0QEuPY7amZFlDVC5jNQJWyBRS8VjrEwhlgQibF1qPMnERPcM0H
-	 HcMZLm/scHGYw==
-Date: Tue, 1 Dec 2026 16:12:01 -0800
-From: Oliver Upton <oupton@kernel.org>
-To: Colton Lewis <coltonlewis@google.com>
-Cc: Marc Zyngier <maz@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	James Clark <james.clark@linaro.org>,
-	Alexandru Elisei <alexandru.elisei@arm.com>,
-	Mingwei Zhang <mizhang@google.com>,
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
-	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org, linux-perf-users@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v10 04/33] KVM: arm64: Use nr_pmu_counters in
- kvm_pmu_implemented_counter_mask()
-Message-ID: <aw9iUehGO1w7zQ1J@kernel.org>
-References: <20261119185215.632334-1-coltonlewis@google.com>
- <20261119185215.632334-5-coltonlewis@google.com>
+	s=k20260515; t=1796171973;
+	bh=723IRzbwLwGQ5Dr29KTHLlPdY86RpZsyGfKPB2xA4tE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=We/SOKYPwxAPvyf9pixCyySgGkHufQ1JTSWtC21wPlpzDTF6ip5G3sbbsJcz1uHBa
+	 9DIfkHp/8VpoHgC1ViqKpRGFR2fY1zgdQNb5mhXAPzvC8qipSJp20cwy67EJh42gWO
+	 b2gaybg8B1bwTO4ffaFxwPB3b6Fsli68FviRUWiAFxVK1XLbhP0URhL9JFKZz59vby
+	 8Vitn0kkuxhDYh18x4N+udVfwrgFneq4NcM9ocpIFz4xyrMOZ4WF7AkzXQpJRa341J
+	 Zs6xqj53LtiCnptPho/3vK73Zuksj7mvqgsyRYCEL3qXr/T5NeKfgROm41WcdTjd1z
+	 O8/gRX7ZW4t7Q==
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so2192818666b.2
+        for <linux-perf-users@vger.kernel.org>; Tue, 01 Dec 2026 16:39:33 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGv+gZlHnFgyEzk8UQ/CpEZ+lyF+kJo4dJNJX2d0YX0quFKQIGhzcd2j+XJHxco/r2aapGT8bqnF1sYoIODQVzs@vger.kernel.org
+X-Gm-Message-State: APuU4Z+XYlLuSiJ6a2W6n6bYNL5Op9YZ/fU/N5ixFDKj0YT8VxNJZCt5
+	P71jSxZ7NfCfhsVcUk4n2gVq8Q9kZ1k8daBhcVHHckU9ez0qVNkY1KCp6RgY749EnXxqI3FfeVv
+	R3ta4qytbSYpweMt/2sm+c5urIj0YMIc=
+X-Received: by 2002:a17:907:b053:20b0:c49:8fa2:4a22 with SMTP id
+ a640c23a62f3a-c513acaefdfmr2167646666b.41.1796171972224; Tue, 01 Dec 2026
+ 16:39:32 -0800 (PST)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -75,120 +59,106 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261119185215.632334-5-coltonlewis@google.com>
+References: <20261201171413.2289887-1-yosry@kernel.org> <20261201171413.2289887-2-yosry@kernel.org>
+ <aw9eywBC7BaplLV0@seanjc-mac.roam.internal>
+In-Reply-To: <aw9eywBC7BaplLV0@seanjc-mac.roam.internal>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Tue, 1 Dec 2026 16:39:20 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zOViigS986ZwYKFgurRxTBNbYw3CAFuasm=bQaFOGiggA@mail.gmail.com>
+X-Gm-Features: Aa3M54o7ntMkmJpsFnMOo_2nfv6mZrcSTXysJfY82himzin3xsF5yjnLzzgz_mE
+Message-ID: <CAO9r8zOViigS986ZwYKFgurRxTBNbYw3CAFuasm=bQaFOGiggA@mail.gmail.com>
+Subject: Re: [PATCH 1/2] perf/x86: Prevent races between NMIs and switching LVTPC
+To: Sean Christopherson <seanjc@google.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>, x86@kernel.org, 
+	Dapeng Mi <dapeng1.mi@linux.intel.com>, Mingwei Zhang <mizhang@google.com>, 
+	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Colton,
+On Tue, Dec 1, 2026 at 3:57=E2=80=AFPM Sean Christopherson <seanjc@google.c=
+om> wrote:
+>
+> On Tue, Dec 01, 2026, Yosry Ahmed wrote:
+> > perf_event_nmi_handler() checks guest_lvtpc_loaded to skip handling NMI=
+s
+> > and unmasking LVTPC on Intel (as it is automasked by hardware on PMI).
+> > However, when loading the guest LVTPC, perf_load_guest_lvtpc() updates
+> > APIC_LVTPC before setting guest_lvtpc_loaded. If an NMI arrives in
+> > between, perf_event_nmi_handler() will observe !guest_lvtpc_loaded and
+> > proceed.
+> >
+> > On Intel, the NMI handler will unconditionally write APIC_LVTPC to
+>
+> Unconditionally writing APIC_LVTCP is fine.  The issue is specifically th=
+at
+> it does a straight write, not a read-modify-write operation.  That's kind=
+a
+> sorta mentioned below, but it really should be the focus of the changelog=
+.
 
-On Thu, Nov 19, 2026 at 06:51:46PM +0000, Colton Lewis wrote:
-> kvm_pmu_implemented_counter_mask() returns the bitmask of all counters
-> implemented by the VM (0..N-1 and PMCCNTR_EL0). Previously it extracted
-> N from kvm_vcpu_read_pmcr(vcpu), which commit 600f6fa5c90c ("KVM: arm64:
-> Let kvm_vcpu_read_pmcr() return an EL-dependent value for PMCR_EL0.N")
-> changed to substitute MDCR_EL2.HPMN for PMCR_EL0.N whenever
-> vcpu_has_nv(vcpu) && !vcpu_is_el2(vcpu).
-> 
-> As a result, when kvm_vcpu_reload_pmu() services KVM_REQ_RELOAD_PMU
-> while the vCPU is at vEL1 or vEL0 (for example, when entering a nested
+Ack, will clarify in the next version.
 
-vEL1 and vEL0 aren't real things. The only virtual EL that we have is
-vEL2, i.e. running software at EL1 under the impression that it actually
-EL2.
+>
+> > unmask PMIs, overwriting it to APIC_DM_NMI and clobbering the guest PMI
+> > vector. The first guest PMI is delivered as an unknown host NMI (which
+> > results in a panic if unknown_nmi_panic/panic_on_unrecovered_nmi is
+> > set). Subsequent guest PMIs will be completely lost because
+> > perf_event_nmi_handler() will observe guest_lvtpc_loaded and bail
+> > without unmasking LVTPC. Recovery only happens when
+> > perf_put_guest_lvtpc() restores unmasked host NMIs in APIC_LVTPC.
+> >
+> > Set guest_lvtpc_loaded before writing APIC_LVTPC in
+> > perf_load_guest_lvtpc() to prevent a racing NMI from clobbering LVTPC.
+> > The current ordering of perf_put_guest_lvtpc() is correct,
+> > guest_lvtpc_loaded should be cleared before writing APIC_LVTPC to ensur=
+e
+> > that NMIs immediately start unmasking APIC_LVTPC as needed.  Document i=
+t
+> > as such.
+> >
+> > Fixes: 560ac136f25d ("perf/x86/core: Add APIs to switch to/from mediate=
+d PMI vector (for KVM)")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+> > ---
+> >  arch/x86/events/core.c | 13 ++++++++++++-
+> >  1 file changed, 12 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/arch/x86/events/core.c b/arch/x86/events/core.c
+> > index 4e344fb1ae3ed..c6608ada06ebd 100644
+> > --- a/arch/x86/events/core.c
+> > +++ b/arch/x86/events/core.c
+> > @@ -2224,15 +2224,26 @@ void perf_load_guest_lvtpc(u32 guest_lvtpc)
+> >  {
+> >       u32 masked =3D guest_lvtpc & APIC_LVT_MASKED;
+> >
+> > +     /*
+> > +      * Set guest_lvtpc_loaded before writing APIC_LVTPC, otherwise an=
+ NMI
+> > +      * arriving in between will unconditionally write APIC_DM_NMI to
+> > +      * APIC_LVTPC on Intel, clobbering the guest's mediated PMI vecto=
+r.
+> > +      */
+> > +     this_cpu_write(guest_lvtpc_loaded, true);
+> > +     barrier();
+>
+> I doubt the barrier() is necessary, though it doesn't harm anything eithe=
+r.  WRMSR
+> (for x2APIC) and MMIO accesses (xAPIC) are both volatile asm().
 
-The patch otherwise looks fine.
+I was on the fence, so I thought I'd include it and see what others
+think. I am fine either way.
 
-Thanks,
-Oliver
-
-> guest after an L1 MDCR_EL2 update), kvm_pmu_implemented_counter_mask()
-> omits HPMN..N-1 and kvm_vcpu_reload_pmu() wipes L1's hypervisor counter
-> bits in PMOVSSET_EL0, PMINTENSET_EL1, and PMCNTENSET_EL0.
-> 
-> Fix this in three parts:
-> - Read vcpu->kvm->arch.nr_pmu_counters directly in
->   kvm_pmu_implemented_counter_mask() so the VM-wide implemented mask is
->   independent of the vCPU's current exception level.
-> - Use kvm_pmu_accessible_counter_mask(vcpu) & ~BIT(ARMV8_PMU_CYCLE_IDX)
->   for PMCR_EL0.P event counter resets instead of open-coding the
->   subtraction of kvm_pmu_hyp_counter_mask(vcpu) below EL2.
-> - Mask trapped reads in access_pmcnten(), access_pminten(), and
->   access_pmovs() with kvm_pmu_accessible_counter_mask(vcpu) (matching
->   existing write masking) so retained hypervisor counter bits in
->   HPMN..N-1 read as zero at EL1 and EL0.
-> 
-> Fixes: 600f6fa5c90c ("KVM: arm64: Let kvm_vcpu_read_pmcr() return an EL-dependent value for PMCR_EL0.N")
-> Fixes: 9a1c58cfefb0 ("KVM: arm64: nv: Adjust range of accessible PMCs according to HPMN")
-> Signed-off-by: Colton Lewis <coltonlewis@google.com>
-> ---
->  arch/arm64/kvm/pmu-emul.c | 5 +----
->  arch/arm64/kvm/pmu.c      | 2 +-
->  arch/arm64/kvm/sys_regs.c | 6 +++---
->  3 files changed, 5 insertions(+), 8 deletions(-)
-> 
-> diff --git a/arch/arm64/kvm/pmu-emul.c b/arch/arm64/kvm/pmu-emul.c
-> index ea5908df42890..9eff208547746 100644
-> --- a/arch/arm64/kvm/pmu-emul.c
-> +++ b/arch/arm64/kvm/pmu-emul.c
-> @@ -446,12 +446,9 @@ void kvm_pmu_handle_pmcr(struct kvm_vcpu *vcpu, u64 val)
->  		kvm_pmu_set_counter_value(vcpu, ARMV8_PMU_CYCLE_IDX, 0);
->  
->  	if (val & ARMV8_PMU_PMCR_P) {
-> -		unsigned long mask = kvm_pmu_implemented_counter_mask(vcpu) &
-> +		unsigned long mask = kvm_pmu_accessible_counter_mask(vcpu) &
->  				     ~BIT(ARMV8_PMU_CYCLE_IDX);
->  
-> -		if (!vcpu_is_el2(vcpu))
-> -			mask &= ~kvm_pmu_hyp_counter_mask(vcpu);
-> -
->  		for_each_set_bit(i, &mask, 32)
->  			kvm_pmu_set_pmc_value(kvm_vcpu_idx_to_pmc(vcpu, i), 0, true);
->  	}
-> diff --git a/arch/arm64/kvm/pmu.c b/arch/arm64/kvm/pmu.c
-> index 567de460205a0..dbbe219ac874f 100644
-> --- a/arch/arm64/kvm/pmu.c
-> +++ b/arch/arm64/kvm/pmu.c
-> @@ -852,7 +852,7 @@ u8 kvm_arm_pmu_get_pmuver_limit(void)
->  
->  u64 kvm_pmu_implemented_counter_mask(struct kvm_vcpu *vcpu)
->  {
-> -	u64 val = FIELD_GET(ARMV8_PMU_PMCR_N, kvm_vcpu_read_pmcr(vcpu));
-> +	u64 val = vcpu->kvm->arch.nr_pmu_counters;
->  
->  	if (val == 0)
->  		return BIT(ARMV8_PMU_CYCLE_IDX);
-> diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-> index 04947bfbd0ee5..6e8bc4618870d 100644
-> --- a/arch/arm64/kvm/sys_regs.c
-> +++ b/arch/arm64/kvm/sys_regs.c
-> @@ -1359,7 +1359,7 @@ static bool access_pmcnten(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
->  
->  		kvm_pmu_reprogram_counter_mask(vcpu, val);
->  	} else {
-> -		p->regval = __vcpu_sys_reg(vcpu, PMCNTENSET_EL0);
-> +		p->regval = __vcpu_sys_reg(vcpu, PMCNTENSET_EL0) & mask;
->  	}
->  
->  	return true;
-> @@ -1383,7 +1383,7 @@ static bool access_pminten(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
->  			/* accessing PMINTENCLR_EL1 */
->  			__vcpu_rmw_sys_reg(vcpu, PMINTENSET_EL1, &=, ~val);
->  	} else {
-> -		p->regval = __vcpu_sys_reg(vcpu, PMINTENSET_EL1);
-> +		p->regval = __vcpu_sys_reg(vcpu, PMINTENSET_EL1) & mask;
->  	}
->  
->  	return true;
-> @@ -1463,7 +1463,7 @@ static bool access_pmovs(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
->  			/* accessing PMOVSCLR_EL0 */
->  			__vcpu_rmw_sys_reg(vcpu, PMOVSSET_EL0, &=, ~(p->regval & mask));
->  	} else {
-> -		p->regval = __vcpu_sys_reg(vcpu, PMOVSSET_EL0);
-> +		p->regval = __vcpu_sys_reg(vcpu, PMOVSSET_EL0) & mask;
->  	}
->  
->  	return true;
-> -- 
-> 2.56.1.708.g77570a6a1d-goog
-> 
-> 
+>
+> >       apic_write(APIC_LVTPC,
+> >                  APIC_DM_FIXED | PERF_GUEST_MEDIATED_PMI_VECTOR | maske=
+d);
+> > -     this_cpu_write(guest_lvtpc_loaded, true);
+> >  }
+> >  EXPORT_SYMBOL_FOR_KVM(perf_load_guest_lvtpc);
