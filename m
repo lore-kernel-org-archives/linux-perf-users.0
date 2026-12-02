@@ -1,75 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179180;
-	b=Hqus1pdcOaOgiWRM3MN14A8Kgtl95Q6aGwm4iX5gNbDBgPY3uU2vmPCGT+H/mH2Lf5hM
-	 63J1juPmval3xfQxKA1UVhLwIrhjYLBG/tnNeN9TrTiPVHtZqeoouyY3vwj/ojIEUznVG
-	 JPskRsYa1Gqo2rxhUH7LB/tA+0oUJDcWdRO1hpj/PRpWtWwapevsali/QeJNRKWy0H+fa
-	 I6SmkIu68qESp5gJGL6wudmNv4YbKL9qLM4TiNBJz7NzMDjU/HT3z3rW16xD+7ktcRlwV
-	 Gfr3tlUlQbZ//cGL1Gnudq7+h2UTge1m0zEqCb1bGDv65N/XsI362e47KK0hbHXgGtQ==
+	t=1796179473;
+	b=L4dmDewZM/XgfnbSwU1rHaM+aKz63x8BgOT84Ijgpt6UjXUx/7DP1P9/gxCogei90QCL
+	 BHteeXL7GQWl2QOBYqNcVYWwJ7O8QetzRstVXYTmRcoLrlBUeFqrij4xVOcTavhYwuL4R
+	 y1hi5xw6HaR9mtlqTiJdrbsR+PvgcmWvZ4oBC4KN6WNgMfBSc+g+vA4uG2Ka8Y1eeIzfs
+	 +OmUWDlCk0Aygtx2KjUO1aS7R12b3YZbgfNPFYw1JAKTe0Iqc+8m94j5cs6FfbnEBUbEM
+	 9Pxkzi6ukDDRAq0nnxVQswVfkuAfRIbXgbnLFjgMTukNS+p/47cq53Y6OJawBrTf/QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179180;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=noHP8aN68sunvxfqocXFOD0nEi7082hmsuoyid6KhcI=;
-	b=JA0lYy4sDPGQbyfU/lSebCvPXH4/rlLnIdv5glSk0D/fVGdD0ZPOHqiJnbFW+mdLfmUb
-	 5+s6LRCAFI82pX87Rv6UzqAPGsLXfUQpYhdE7PfyAfsOMcFLr1OKGR7CU65GIrWZdXDhk
-	 7q9rDMaJou7M8SPibxU0KwLxjUYcGI3WBad2QdVhkix7cex8mJBTlfxijMHqxh69htlmt
-	 hIkf2uPeLARh1hE3fQ29ZRxqkX2/6qe2TsnI9/rsp7I3gJbsSpbiaouPuzqbOUmahxVOf
-	 TVKSLUItSHm8Wkkl/d2ygejqJKYq1a15c2/seF5pv3wwDSdE8I97nmqFbvliVfu8YCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179473;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Nwh4ReyEEw8IsdmEFOh8wX35rzORv4HrEhsGRXK/TzM=;
+	b=5HuDmvNIkJH+rWoSTL3SXGdqxMZ17UgKbyI0vmOf7oENcNDRss4O5MY0sWY22YeOqjP6
+	 pbSjK66s2vOONE77XjP4Pk5oY02C/986aUHyeeHtcWEZzzL6d1XHSj92U7VoPFJVqhOQO
+	 pa6imeFoy8oURLKmrcu9ryShruXlcM3nY2UIBxU+YHnKDfS8ZEHB/suelE3yOeDLvEN4P
+	 PDWMRt2HbtP/cO8JO7DTRAYKTeCzqn2vuF5cRB351hlGpSmqgdKThpycOlz/b40KG5Jog
+	 Bc2BExY0fIh3h45ImJfVF2VegC819w8SCH0S0u7ZFEOSuz9OoUjdqeE7acOTs+AfVbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=agM3AiMd;
-	arc=none smtp.remote-ip=209.85.214.197
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ebv56frj;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9173260A6F6B
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 02:39:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9173260A6F6B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C46B606A323;
+	Wed,  2 Dec 2026 02:44:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C46B606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=agM3AiMd
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f040056fd0so69147965ad.1
-        for <linux-perf-users@vger.kernel.org>; Tue, 01 Dec 2026 18:39:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ebv56frj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796179179; x=1796783979; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=noHP8aN68sunvxfqocXFOD0nEi7082hmsuoyid6KhcI=;
-        b=agM3AiMdY1xd9Gc4U4h+mk9bEkaCW42K6Y9/n7WmenYxTewin3TwFblRNIB6yRKNCI
-         6TGX/Ko6JGHqT5wt4F4pVpX1uGBzVjG5GFkc2NFK5HefTqoChNYo808iCddbnLKCu4FF
-         lATACToi+wy9B5Q13FKNjCn9/EJnQX5YiZa4qFpfXDY/YrD1l/qSHgl8e5Kk5dy0QIrZ
-         IGfv0R5l/cYJcrP4pKrZzt2DYTXVBOS7eG9HhsX2lef+T/n1u/DjCs3jSggdlr3KwLsU
-         HSrtPjKKjXjtvuwgX579e7o5SJ2J4UbV2hzrP4fh09FID9LSgNuBsLRFcLIV+wFjnt0c
-         0UVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179179; x=1796783979;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=noHP8aN68sunvxfqocXFOD0nEi7082hmsuoyid6KhcI=;
-        b=1GlonZUyw7Hmfnz3ycpoo+OAmIsM+DRLx2U65Y0uO9VExuHY1WZZA8bHIlyQAyPggM
-         45C0YK/0KUS1ZNHEbA32StdqT3115lQa2YBjitA52BZ22Gxsi/EfxRMLRVOUbt8LpI8Y
-         Ook7mMRr2WgU/F5/g93f62guC9juf+mKIJDoJmYxYis3rUlBN0ILA+lbasy7QnYr8XJy
-         39Oc7kGiZZ5j0MXO/uJ+JWYBsVsYV1cKnR/wpoE3o6biOANkv6EN55zmsFN+uY92z0yg
-         BJakLU4Ol02LEkE2+oZOJwJwK0N1L3UPnAC2jkOP9q70yOboa6DY9iRVT00gytp3FnfT
-         Lbhg==
-X-Forwarded-Encrypted: i=1; AL+hErEwy2z6lzw9s4xQCmPjvZqy8qYRQwT+SsmVvITQgrM6zrjCxmJmQW0muyBiffI9SM0IkTc511Y9pbIi250bhU5c@vger.kernel.org
-X-Gm-Message-State: APuU4Z8BxTFQaKL1Hc1TK2P6aGGOAQCSx5yxEU9sR/LWTniUZjm8ZmfD
-	NXsnL/rfU1tXd3PaETaMZyCMv+O6Navnf2AsnRJ7mqjyJxXuJ17lWnkcqKW+zREclZddSPO3XyW
-	aiwPRG3gQdkUoIm4sC5yorQ==
-X-Received: from plco2.prod.google.com ([2002:a17:902:e282:b0:2f1:6daa:948f])
- (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:e5c5:b0:2e9:528c:b9ea with SMTP id d9443c01a7336-2f03f18ed69mr305109975ad.11.1796179178435;
- Tue, 01 Dec 2026 18:39:38 -0800 (PST)
-Date: Wed,  2 Dec 2026 02:39:16 +0000
-In-Reply-To: <20261202023920.595207-1-jthoughton@google.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796179473; x=1827715473;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=Nwh4ReyEEw8IsdmEFOh8wX35rzORv4HrEhsGRXK/TzM=;
+  b=Ebv56frj2nro4Dmu6rmyTkYAYXqYcUbnkU1cobe3WG+/d3ckDve1xpE8
+   m8gxuCto4SnqmFirc1MYH07csIn0+LhRmzZNdRhvUfrG0LJA0tKAbcgdW
+   g/ugsXVnvu8QpgZlAOAX5ZNMPnpHYvzZNGvpuxugHq/yehwxdf3UJlX0c
+   25TEt9V8juaoes7X0JWcCDj2t7f7zvf+luCuMzGE1ESsvEmCrLgJjD+ja
+   DiH0W3aefZmK2crUbYQ0mFVQQF7SIKPldddaPLiegg9tUrcMVYLQiA4Fk
+   juZPLMdyl2EUIwuiPgVwWMWcR3v4JhNNIyFUy6pLISHgZjlxdervAZhCt
+   w==;
+X-CSE-ConnectionGUID: e/vlORU4QpuYWexRwE6fAg==
+X-CSE-MsgGUID: XbaZjRnJRFSz7Ml6NicWCA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4928044"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="4928044"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 18:44:32 -0800
+X-CSE-ConnectionGUID: uahm68EOSVWwsb70PRK3DA==
+X-CSE-MsgGUID: LS5i2yxOQTWClNDOuECdzg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="13566488"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 18:44:28 -0800
+Message-ID: <916096cc-1b9b-404f-b342-f585bb46f05e@linux.intel.com>
+Date: Wed, 2 Dec 2026 10:44:25 +0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -78,113 +71,96 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202023920.595207-1-jthoughton@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202023920.595207-10-jthoughton@google.com>
-Subject: [PATCH v2 09/12] uaccess: Document that the user nofault helpers need
- an mm
-From: James Houghton <jthoughton@google.com>
-To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Arnd Bergmann <arnd@arndb.de>
-Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	David Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>, 
-	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
-	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
-	linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
-	kvm@vger.kernel.org, io-uring@vger.kernel.org, 
-	James Houghton <jthoughton@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] perf/x86: Prevent races between NMIs and switching
+ LVTPC
+To: Yosry Ahmed <yosry@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Sean Christopherson <seanjc@google.com>
+Cc: Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo
+ <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark
+ <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>,
+ x86@kernel.org, Mingwei Zhang <mizhang@google.com>,
+ linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261201171413.2289887-1-yosry@kernel.org>
+ <20261201171413.2289887-2-yosry@kernel.org>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261201171413.2289887-2-yosry@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-The callers of the user nofault helpers (copy_{from,to}_user_nofault(),
-strncpy_from_user_nofault() and strnlen_user_nofault()) that may run in
-any context now check for a NULL current->mm themselves (see the
-previous patches). Document that requirement, so that new callers do
-too.
 
-The remaining callers don't need to, as a NULL mm would be a bug there.
-The next patch makes the uaccess helpers warn in that case.
+On 12/2/2026 1:14 AM, Yosry Ahmed wrote:
+> perf_event_nmi_handler() checks guest_lvtpc_loaded to skip handling NMIs
+> and unmasking LVTPC on Intel (as it is automasked by hardware on PMI).
+> However, when loading the guest LVTPC, perf_load_guest_lvtpc() updates
+> APIC_LVTPC before setting guest_lvtpc_loaded. If an NMI arrives in
+> between, perf_event_nmi_handler() will observe !guest_lvtpc_loaded and
+> proceed.
+>
+> On Intel, the NMI handler will unconditionally write APIC_LVTPC to
+> unmask PMIs, overwriting it to APIC_DM_NMI and clobbering the guest PMI
+> vector. The first guest PMI is delivered as an unknown host NMI (which
+> results in a panic if unknown_nmi_panic/panic_on_unrecovered_nmi is
+> set). Subsequent guest PMIs will be completely lost because
+> perf_event_nmi_handler() will observe guest_lvtpc_loaded and bail
+> without unmasking LVTPC. Recovery only happens when
+> perf_put_guest_lvtpc() restores unmasked host NMIs in APIC_LVTPC.
+>
+> Set guest_lvtpc_loaded before writing APIC_LVTPC in
+> perf_load_guest_lvtpc() to prevent a racing NMI from clobbering LVTPC.
+> The current ordering of perf_put_guest_lvtpc() is correct,
+> guest_lvtpc_loaded should be cleared before writing APIC_LVTPC to ensure
+> that NMIs immediately start unmasking APIC_LVTPC as needed.  Document it
+> as such.
+>
+> Fixes: 560ac136f25d ("perf/x86/core: Add APIs to switch to/from mediated PMI vector (for KVM)")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+> ---
+>  arch/x86/events/core.c | 13 ++++++++++++-
+>  1 file changed, 12 insertions(+), 1 deletion(-)
+>
+> diff --git a/arch/x86/events/core.c b/arch/x86/events/core.c
+> index 4e344fb1ae3ed..c6608ada06ebd 100644
+> --- a/arch/x86/events/core.c
+> +++ b/arch/x86/events/core.c
+> @@ -2224,15 +2224,26 @@ void perf_load_guest_lvtpc(u32 guest_lvtpc)
+>  {
+>  	u32 masked = guest_lvtpc & APIC_LVT_MASKED;
+>  
+> +	/*
+> +	 * Set guest_lvtpc_loaded before writing APIC_LVTPC, otherwise an NMI
 
- - btrfs's tree search ioctl, and vread_iter() through
-   copy_page_to_iter_nofault(), run in process context. They use the
-   nofault helpers only because they can't take page faults there.
- - KVM's steal time update already returns early when current->mm is
-   not the VM's mm.
- - riscv's and powerpc's dumping of user instructions on faults, and the
-   Freescale PCI machine check handler, only access user memory when
-   the faulting context is in user mode.
- - The architectures' perf_callchain_user(), e.g. powerpc's, which is
-   only called by get_perf_callchain(), and only for a user task with
-   an mm.
+I suppose "an NMI" here is a non-PMI NMI, right? If so, we'd better
+emphasize it in the comments. 
 
-Signed-off-by: James Houghton <jthoughton@google.com>
----
- mm/maccess.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
 
-diff --git a/mm/maccess.c b/mm/maccess.c
-index 486559d68858..b99a1e465b1c 100644
---- a/mm/maccess.c
-+++ b/mm/maccess.c
-@@ -116,6 +116,10 @@ long strncpy_from_kernel_nofault(char *dst, const void *unsafe_addr, long count)
-  *
-  * Safely read from user address @src to the buffer at @dst. If a kernel fault
-  * happens, handle that and return -EFAULT.
-+ *
-+ * The current task must have an mm. Callers that may run without one, e.g.
-+ * tracing helpers that can run in kernel threads, must check current->mm
-+ * themselves first.
-  */
- long copy_from_user_nofault(void *dst, const void __user *src, size_t size)
- {
-@@ -145,6 +149,10 @@ EXPORT_SYMBOL_GPL(copy_from_user_nofault);
-  *
-  * Safely write to address @dst from the buffer at @src.  If a kernel fault
-  * happens, handle that and return -EFAULT.
-+ *
-+ * The current task must have an mm. Callers that may run without one, e.g.
-+ * tracing helpers that can run in kernel threads, must check current->mm
-+ * themselves first.
-  */
- long copy_to_user_nofault(void __user *dst, const void *src, size_t size)
- {
-@@ -179,6 +187,10 @@ EXPORT_SYMBOL_GPL(copy_to_user_nofault);
-  *
-  * If @count is smaller than the length of the string, copies @count-1 bytes,
-  * sets the last byte of @dst buffer to NUL and returns @count.
-+ *
-+ * The current task must have an mm. Callers that may run without one, e.g.
-+ * tracing helpers that can run in kernel threads, must check current->mm
-+ * themselves first.
-  */
- long strncpy_from_user_nofault(char *dst, const void __user *unsafe_addr,
- 			      long count)
-@@ -217,6 +229,10 @@ long strncpy_from_user_nofault(char *dst, const void __user *unsafe_addr,
-  *
-  * Unlike strnlen_user, this can be used from IRQ handler etc. because
-  * it disables pagefaults.
-+ *
-+ * The current task must have an mm. Callers that may run without one, e.g.
-+ * tracing helpers that can run in kernel threads, must check current->mm
-+ * themselves first.
-  */
- long strnlen_user_nofault(const void __user *unsafe_addr, long count)
- {
--- 
-2.56.1.911.g883d8bcb20-goog
-
+> +	 * arriving in between will unconditionally write APIC_DM_NMI to
+> +	 * APIC_LVTPC on Intel, clobbering the guest's mediated PMI vector.
+> +	 */
+> +	this_cpu_write(guest_lvtpc_loaded, true);
+> +	barrier();
+>  	apic_write(APIC_LVTPC,
+>  		   APIC_DM_FIXED | PERF_GUEST_MEDIATED_PMI_VECTOR | masked);
+> -	this_cpu_write(guest_lvtpc_loaded, true);
+>  }
+>  EXPORT_SYMBOL_FOR_KVM(perf_load_guest_lvtpc);
+>  
+>  void perf_put_guest_lvtpc(void)
+>  {
+> +	/*
+> +	 * Clear guest_lvtpc_loaded before writing APIC_LVTPC, otherwise an NMI
+> +	 * arriving in between will skip unmasking APIC_LVTPC on Intel.
+> +	 */
+>  	this_cpu_write(guest_lvtpc_loaded, false);
+> +	barrier();
+>  	apic_write(APIC_LVTPC, APIC_DM_NMI);
+>  }
+>  EXPORT_SYMBOL_FOR_KVM(perf_put_guest_lvtpc);
