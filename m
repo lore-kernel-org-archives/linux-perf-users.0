@@ -1,102 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796228627;
-	b=Aw4T9+S3YbarAKhYeG5ookqCGhee7ds6y5O3+sDbclATJFo0lUpanK+OJYRuYKyFhjs6
-	 op4DzDV8einqm+mwqtU34F/CY416yJx4EZg3z5mrb0nWm1Byp9UxYrgY1VgpAa4Mxwou+
-	 N6+oH72zJdb2RRPjrv56P15LZIm7XTQ+WJE0MOxIw+xX7PTrkGmLETdfUckvHwQCYgTM0
-	 COAvWXEm9hU+tun4AuwKXUszmaKkp+96qZ2uFXBzn0VjRGFHLcyTuXxpHyLbCgMe429LX
-	 BUwkHPeCJm+nBBYRD19qH1Qs6O/J0Bd3vIXqX21U8UdJtqPop94GWdFQrK98VlJpuDw==
+	t=1796228775;
+	b=M2ZGYJnknV5TFot47vM4zzf2umeU8P69zmpKrkN2zYmkzjlxP1Qa5+yi8OmxP2BaUDXV
+	 XM+QbzZvVJnait0jR/GK4eTWb8Xmbh9hwzvpzEKtZ9YRq8b7q8xNjwRQ0jfFMWc6KZ4V3
+	 sownrdWXZ2QEabnKoUoEydmdJCSgfgOZUYxOscLELicmXwT/U8GS0zqoX4yDMYcBIn+1c
+	 jCOrslxu6z4VrcPAzqysoEDU1t+czaedx1C7EXogV/QvSl7CtIfYE5cSuvBXBWiBY7CAy
+	 f0JoVTySnTgmDECoW2pKMVRsi5nFFMG8TSYqfdtOXJRCMX0QsmwLIZwfy7neD4Rddag==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228775;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Nvtj0v7+Gzq55mWQPTinxInJ5tOMlCEXKhf1us/IlCM=;
-	b=lO/JnF78WwRRRNh+aPuTI0M1K9JZBcLh9Vc+UZ13eKbJk+Q2t34sfSHWsA6WFszAkG+S
-	 5t5CzcTuEh56+mJSZxuyK7ai3/1XwC/t7sI/0DKCkn5gClJ4OeOl0U1x39Jq95wgZgWaP
-	 mbHu0igjIeG381yf8Lx/Ynwd8ngSKkPbquhOFU/HUVMvp/YxOl5pEJju6rtySW6t6yYgp
-	 ge4p1/JgVUX9iGfPRiQe4SMCIF2G97xdB4XhSXyCCSPrToZRO8vWiyj0Jhk+ujjYNV2YM
-	 Ol3hAYc362zNO4fYi0ixKUT64yINqpcX7Cd4QaqpzCyVWJZ7o/sByzAxlMXlTsF5XPQ==
+	bh=kKW+YzScrJerHwcG1NpqslaYbQpCRzbLtk91Z29lq8E=;
+	b=MSQ4VyzWFiLRlnbk8vywJjrQdJIMqvpZ95cwsFooyrk8RirHgW/oJJH0Z5pQbEkAekAW
+	 Ds3jGoRQT/9oRx6QMbRzaoVeyvGvqoHIZEY2gae4XhOWmS4axW3dcur5E+v07OgFomjst
+	 MupZDS6RDKvvyL16ubpGlqs4Zcw0U4k+oIUPgZIAvggDfoqE9Rxzpsiu8FsPct360siIm
+	 4gFfm2CL6wdgujJZucQdz2sVtN49VKEOEITHlG/L5snkIhv+0RqQpM16piSytVWLil9lU
+	 tZFe/4xD2aNBc1MpNZzJkkL2eaZrJK0+Vwe5LRC8rvwqVTexC4bajkngEB9t7ocS/Rg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eZQyUo9G;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sdu9rfI0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA20C606A332
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 16:23:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA20C606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F59A606A31A
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 16:26:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F59A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eZQyUo9G
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c523e545e45so111366866b.2
-        for <linux-perf-users@vger.kernel.org>; Wed, 02 Dec 2026 08:23:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796228625; cv=none;
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sdu9rfI0
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55c7445cf85so269771cf.1
+        for <linux-perf-users@vger.kernel.org>; Wed, 02 Dec 2026 08:26:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796228774; cv=none;
         d=google.com; s=arc-20260327;
-        b=LeUiD2myx5GFV+SfuTZnKIav1NAep28HBxDhoRolfwgPx1kJkNo23GuApWUh+M623I
-         mxTYI8m2iMx/jLEvAdjgfVrF6/2aGFS/z4H18dA/gq3Du2adcCmiu2W1VEhgrEvUwO7Y
-         q14Mu7r9Mf4mq6FWfq+fUZ90JwwL8QTdu7fYcdM4pBqEwulyYMPBEyvKRU5aOErStIA2
-         k72X5tgsDqbHd8PJ7Ad30o1DWYH0/P51X4aYHrDNfKqJgbAM3Y3bkB/0JHHTayuFVK36
-         82W57tk5haK1mrgLaUlNypJrX3tBt8y+Pg7hNN/ZciNAnNx4TfBx5f9s3cLYnbMp3Elx
-         ypdg==
+        b=WO/SGMGRuYqidpLYdDTNmASVGeEfxMpYEKlzLh7Z6OuUleN4L9rfhhu9QiH3dVeJ9L
+         TQrHhzL4ROY/ViYHZtG4ildwcRrevi1KdvZX501WkO9Z+2ssqQDr/n+5KnMC032AJFAg
+         3JMhPLKCrHD9ZNjm+KQaM49W5G1ymkhlGlFc5MT9xzfm81jzHF6WLiGeqrMe20IZwg+O
+         /TOK5WufKi/ZVKN4Sl97WZqbSUQg+qYu8AXrRDCtJMxVgr32ZyL/smqP6/qFe/k2yR3V
+         ubcd+ShkuHErlc5O5B0JBl+656HE7L+l80JqsUeWveyYSVlkVfevmj/p4rkbVWl3Kpgl
+         DPYw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=Nvtj0v7+Gzq55mWQPTinxInJ5tOMlCEXKhf1us/IlCM=;
-        fh=782E6fSM2TmcBFOEztaEubQ2s2DA/L8et3orj3rZw0I=;
-        b=N9MK1TVd1SN3V+slrZHGNG2Le4rNUuJat2rMFKgILxs+uYbM/c020Mvenu2f+TfuoY
-         jOxWLn1VkQTJR4qw+7IPtaj1hCSPB5Awn5VXrHbltFX0zDMzHzCMMafw+ifeUu4ee+t+
-         GCVKXuH25xnSn0xsOREUgA4OIestPnZSNdIVQ8XONm4R/lM3ZIfyxjTaa4tlatjSJFdv
-         UcAP3uwqm3joNaGmbe9TQGlEAuLoy5sD/JqSHdnL56NDbbEBhnf+VrXrvFsB0b/hfVle
-         ekww8GaMeicNXaqIfqo8PxmNBrkzuTWYrxO2A6mkOX7ja3gtbmEg0wfrVD6dgGxB5vsU
-         iFmw==;
+        bh=kKW+YzScrJerHwcG1NpqslaYbQpCRzbLtk91Z29lq8E=;
+        fh=Q1f8iGORdcVynJFTtCuiN8hgzPgPyyre6n+5itcH5PM=;
+        b=U4mXLAhIhp4H+Ls4kJpc97eiAu2eYJOgxwntwcstQI+TTeF78TB5ELiJvvkTD4WJCE
+         eywQTgdC8KVnhGr+lvunNMLktWBO6RPqBSpyiQZIRna8Vkd2XEtggAUMVyLinLZsn8MF
+         yKSLDbQwJd1v3pwN5jEm2dak62EnYTaQ/eExk54iON/ZgY6snnZYQ3+Q9mC3mqUu5ap4
+         oIhLMTfh7Z47lHboew4zNhYMWyIlfbKy23ujig0/h9vtPswha0HfHsNOy3tCPVIMlLtl
+         xMrByr21nB4sxm/6mJ/2OhGWtI5qnuXojiYpWijpZgPu1axzI26cW/lraPl6FmlEXDDJ
+         R9/g==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796228625; x=1796833425; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796228774; x=1796833574; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Nvtj0v7+Gzq55mWQPTinxInJ5tOMlCEXKhf1us/IlCM=;
-        b=eZQyUo9GfF5u/laLG7Sv+uLvbNMgAs+Jy2cSyTDc07Gt0/tb/XTKFocTht3Oi2Jeod
-         RVV4i86qcOm39YPHT00Wu7atP1niklcp7UGN651LFE2z9AMzx4mT4NYoTVxhdg+xEEbn
-         BDxC+FUnbOOKrbZrhB7IO+RMbouA+qAIZvXuVEaLgA0m4I8cbzVz5BRaVdME5pkiTTUI
-         jztlG8XtqK2V0eMYnrOMiJzQnvlKL8+IyzKoVtpog97VkfSMh1gLbbdqmPr0Tn/XSGxZ
-         2li16DyZCoQSsmdmKbHDvpip82y1T4JNKUfTDpVhLpLRnvoqYmAZFNvh1Lujh6EOuO3O
-         JElg==
+        bh=kKW+YzScrJerHwcG1NpqslaYbQpCRzbLtk91Z29lq8E=;
+        b=Sdu9rfI0qYaeqxT7J28dIyBNFOmyhka0+mZ39wvmee2xdwNK8W7xkp4bfOYWJBQht3
+         HDt0E0jKqMbC2MTzFXTyPGQQoprceuIMeETSfUU/SrNEYZhj5gjAABs5srAvKmYSPDN4
+         QT0szOfiF1No0xkip1KzK4IrCP//SxNnWatUSLQIrX0NUrw7kxzRlgcx8DCnvIyWxjm0
+         Iw/RJIngEedok17OuS0HwCbqrDx/3S/1IybUFFTS6DUQw+TZ78semvBZkNCsKknt5/GE
+         fRDlXrW7ndWomkPgq8R5HKf6ByMg1pxUjSaULQkbV2UR9geHsVSH/GA+Z1hbHgt3vC9x
+         Ry4A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796228625; x=1796833425;
+        d=1e100.net; s=20260707; t=1796228774; x=1796833574;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Nvtj0v7+Gzq55mWQPTinxInJ5tOMlCEXKhf1us/IlCM=;
-        b=vwC8bO8MlYWTBP9VOd24O9isY9ZoVUC+wOavur7K/FVoavh08VGLQcOvZGRzaoZcDm
-         NuuL4pawBZUNmotTH+JLAepUWVZIFpeE+hMFlEjN51SYZmQtx0QIbf6+zpUbZllfvoKh
-         9ASLwLw4cumbnbtLUvUAD7RtGpII4npIhxDLT5qE74cH9Bm0r+sDL06/FXrnHRY0diDG
-         rH4D1XZ4Wlu/3oIiPwJXkhWAic8rGcdqMY308pfdn3VSVDeJFsS0LOeRI45NeQ+4lOyl
-         W8DYkmVtSF+G6xbuNHH+UZ2iUrFtJR26eXIzLnXOnOeXOwi0wEY/sIHdcT27P9YqVMlM
-         39Fw==
-X-Forwarded-Encrypted: i=1; AL+hErGQljLUTYBCwn0A6xdSxydgakDF7PHRlWm0ZjvBvMp+Ou86huPe6scpuvQqWwyl/gtZr6774zRcU3MovJA45unV@vger.kernel.org
-X-Gm-Message-State: APuU4Z/lSTUgi/z3yLJ9J26espbE4bCDxPn+mO0Mnv0gW3b0e5AbGAI4
-	kBBBaDldL+n8HXeZPIzS0Z+JIDW0Pa2Pr2qYg5LaErzlRXdoatVPE/drrfSLyatA7YSzGIITpyV
-	mf+Mk5t+WEJa7+19gWuUVM0gp9w+zazE2QVARavg3
-X-Gm-Gg: AZFdTZe3xbpo1+FyVS/7BIG+2zG68xOHqm7LzBvGnGqUNXRRaT04llzhUeUVhLAcS6l
-	6Ii3vb0IU3ZX/3jlI1xgQAkwQ8TQdQgLsHk4yj9RLRmeet7AJT5i1tOj7ZMedt6QuiRcjJIi/XZ
-	h6FDbK5mzQzuijWNPKoTA/2/L1P9OEiwIYhory4jkTSbGHRxoHZ5+X/zebkqe7IzsI6+e1JulBB
-	TmpzJxmhknvbnrhdKeqKXU5pkcow54Z/ZRU7/66oTvTQMj8w/h/u+R9kwXye+XK0D6ID7YHZtLF
-	dlpg6sFjckeICegh6Gx+G9pVCAoQhDaiWmklH5mWUmjbb5MvYfzwE7AQzIYIgQQDVYYnibzHffT
-	yZH8Gb/VYuAUisy4Kgp0MsUcCf2oSZwaRla9yZfIQ9dSgiLbkn+HkLxEhAxG9JhsLigA2FjPCXW
-	RIN6Bp0jMVJ4L7LvtRng9RvftdFHrvFzPqRGzZVc5BAK3znhO5ZmWXb2QqjnyPmjiB/xIroBWH3
-	OELW8fi
-X-Received: by 2002:a17:906:1d47:b0:c46:8063:220c with SMTP id
- a640c23a62f3a-c513a84df53mr1996816966b.11.1796228624521; Wed, 02 Dec 2026
- 08:23:44 -0800 (PST)
+        bh=kKW+YzScrJerHwcG1NpqslaYbQpCRzbLtk91Z29lq8E=;
+        b=cuWIwYU90BHNvc72EO0B+HLFmn66qAyyBhPteuZ2ejVsHbn3S1oBJaXB8jaUckdi0Z
+         q9RczIp4UU7gdl8MRLxnZxcL+33EALQVixTbNAAkucdGMNve+ftj0Gt0noQ5KwK4B9da
+         L94WcDOdvOGRa+aNdXglJbps9ePtfADjHoQuzoHCqMg+KiZlaLpSuLy2h2fNQA+FBa9A
+         sVTFc0UgzUDpPXDuLyn86CUksITnqzaxDuOTNKb3C7HK5hCcDmt3dWGtKl7A5v3iXAlU
+         C6l24zhwTQayqz/LNNIDK78e0WEApvEvKyly2fMJGyGJKy2Hrt7Il59P7CuJh2eFpHaO
+         Avgw==
+X-Forwarded-Encrypted: i=1; AL+hErGw7FN06+IG0HtkUOPGAVFmYUDGhoIasPswhYKDrVrnCbl3m9U3rRE5Rsl8jO2+YpWQBLOmeIll+300C3cKuRkj@vger.kernel.org
+X-Gm-Message-State: APuU4Z9bGobLil/u7aufiRlthP0R8RZN1RS9quudh/l96VRFaL+f424J
+	qBP7HXCRprGcD9AV/8oNeRPLBXaMvaM2NIo3nWxeKB4ulvk88bPXMHek3/wA10NOvaP5G8VKHgG
+	dsoRKGClfXEvtkLMr0cGIDp44IVRyvYOcx0CznExb
+X-Gm-Gg: AZFdTZcYDmA0q0CmDIxQjSnrFGyJZ1f89RyJjPJ+UP+QYfpO/ifQSmzVhGCJbwmqoHj
+	pmga6wDyPTTSowqPTdPWrSnVUt1Sb32woe4YY6xssTVsiblK76E7so+Si4YV9uGtGm3GQas8oE3
+	HNzQ4aN1lirIUpjx60bB/OXYPsd5DP5D4Klljv9IC00tfHGVfACSz+J101aYrYOAN/SyhpkFLkv
+	GB6MYKQyG0H76tuCO4Ka9SvJbKaYN/YbI3TIAaewvz5TWnbxPN7sN85KlxBqqbhe3dMs6ucuH6p
+	+PHiZyOQ+EXVJRJxToYKD+4a9zFEWSAGxcyub9G7lNR7mJiYJUirnpl9qs5Un9Nr3I9Faurke+V
+	6SPQD4GQiQtokICv6dmzW51k7adalw3vhOuWjt6FCTZg1rpI29l3zvBcS7bK6yF2rsyM=
+X-Received: by 2002:a05:622a:2590:b0:535:9aa3:5ebb with SMTP id
+ d75a77b69052e-55e1aed86abmr17083051cf.8.1796228773692; Wed, 02 Dec 2026
+ 08:26:13 -0800 (PST)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -106,120 +104,210 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202023920.595207-1-jthoughton@google.com>
- <ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org> <b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
- <a62ed9dd-743f-46e7-a7f5-05ba1ddc23b5@kernel.org>
-In-Reply-To: <a62ed9dd-743f-46e7-a7f5-05ba1ddc23b5@kernel.org>
-From: James Houghton <jthoughton@google.com>
-Date: Wed, 2 Dec 2026 11:23:07 -0500
-X-Gm-Features: Aa3M54rEzvucN-exrgwhQS48oEb8NB6TYWHteVRBx0lM_B4ZxbNrnUKuFgGcF1w
-Message-ID: <CADrL8HWVE7Zj+kFEZbrf16nmmdOONWpobZ7L0KBiD4-AcysFkw@mail.gmail.com>
-Subject: Re: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
- current->mm is NULL
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: Dave Hansen <dave.hansen@intel.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>, 
-	Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	David Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>, 
-	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
-	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
+References: <20261013194005.96615-1-zide.chen@intel.com>
+In-Reply-To: <20261013194005.96615-1-zide.chen@intel.com>
+From: Ian Rogers <irogers@google.com>
+Date: Wed, 2 Dec 2026 08:26:01 -0800
+X-Gm-Features: Aa3M54pRUJOKKad4w267HcdmYigZyJeS8uNeHh0f6hLgmIZXlIUonu_OhkStaOw
+Message-ID: <CAP-5=fX3vSBuB9K=hDcHUKQkVuJhzD=COY1sW_BaRAiQifASbQ@mail.gmail.com>
+Subject: Re: [PATCH] perf/x86/intel/uncore: Add Granite Rapids CMS PMU support
+To: Zide Chen <zide.chen@intel.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
-	linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
-	kvm@vger.kernel.org, io-uring@vger.kernel.org
+	Adrian Hunter <adrian.hunter@intel.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Andi Kleen <ak@linux.intel.com>, 
+	Eranian Stephane <eranian@google.com>, linux-kernel@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, stable@vger.kernel.org, 
+	Dapeng Mi <dapeng1.mi@linux.intel.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 2, 2026 at 11:06=E2=80=AFAM Christophe Leroy (CS GROUP)
-<chleroy@kernel.org> wrote:
-> Le 02/12/2026 =C3=A0 16:24, Dave Hansen a =C3=A9crit :
-> > On 12/2/26 07:04, Christophe Leroy (CS GROUP) wrote:
-> >> Also about the masked user access path, the principle of that path is =
-to
-> >> be branch-less, the whole purpose was the remove the test/branch from
-> >> access_ok(). With your new check it is not anymore branch-less
-> >
-> > Branches themselves are OK. The problem branches are around access
-> > checks because they potentially allow transient execution paths to skip
-> > the checking.
-> >
-> > In this case, the new check forces a return before any accesses happen
-> > or any bounds checks are done. If the new check was incorrectly
-> > speculated, we'd just have transient execution doing what the
-> > *architectural* path is allowed to do today.
-> >
-> > I _think_ that's OK, at least from a spectre v1 perspective. But it
-> > could definitely use some more eyeballs on it.
+On Tue, Oct 13, 2026 at 12:50=E2=80=AFPM Zide Chen <zide.chen@intel.com> wr=
+ote:
 >
-> Thanks for the explanation.
-
-Hi Christophe, Dave,
-
-Thanks for taking a look! (I didn't know that the masked access
-functions were intended to avoid spectre issues... interesting.)
-
-I am happy to go back to how v1 was doing it, putting the checks in
-the routines that actually do copying (and already have branches). v1
-also added the check in __scoped_user_access_begin(); I won't add that
-one back.
-
-I could put the uaccess_ok() check behind a Kconfig (that perhaps
-depends on CONFIG_DEBUG_VM?). What do you think?
-
-> >
-> > I do agree with you about the code size concerns.
-> >
+> Add support for the CMS (Common Mesh Stop) uncore PMON unit, shared by
+> GNR, SRF, GRR, and CWF. One CMS box exists per CHA box, at a fixed MSR
+> address: 0x3400 + 0x10 * unit_no + <reg offset>.
 >
-> Behind the code size, my worry is that for a simple get_user() with is
-> more or less a simple memory read, we end up with 3 memory reads because
-> we first need to read paca->__current, then paca->__current->mm
+> CMS is not enumerated in the discovery table, so it is added as an
+> extra MSR uncore type instead of going through the normal gnr_uncores[]
+> array. Since the CMS unit numbering matches the CHA unit numbering,
+> build the CMS box rb-tree by mirroring the discovered CHA (die, id)
+> pairs, ensuring CMS boxes only appear where a corresponding CHA exists.
+>
+> Make generic_uncore_msr_ops global so the CMS type can reuse it.
+> Opportunistically add the intel_ prefix to match the naming convention.
+>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Zide Chen <zide.chen@intel.com>
 
-For what it's worth, I did some text size measurements. :) From the
-(quite long) cover letter:
+Reviewed-by: Ian Rogers <irogers@google.com>
 
-   With defconfig + KVM, patches 10-12 grow vmlinux by +11,702 B (+0.027%)
-   on x86_64 and +65,428 B (+0.15%) on arm64. v1's last patch, which moved
-   he warning out of line, is dropped: it would save ~25 KB of __bug_table
-   on arm64 (but add ~4 KB of text, and ~3 KB overall on x86_64), at the
-   cost of warning only once system-wide, and of fuzzers like syzkaller
-   reporting every such bug as a warning in the same helper, instead of
-   in its caller.
+Thanks,
+Ian
 
-I did some measurements of v1[1] as well.
-
-                        inline WARN_ON_ONCE()    out-of-line warning
-    x86_64 total       +5,884 B (+0.014%)       +9,714 B (+0.023%)
-    arm64  total      +40,948 B (+0.10%)       +24,609 B (+0.06%)
-
-I was quite surprised that v2's text size increase wasn't *that* much
-more than v1's. I'm probably going to go back to v1's approach given
-the feedback I've received so far, so if v1's measurements are also
-concerning, let me know.
-
-> Other point, is current->mm =3D=3D NULL the only problematic situation ? =
-No
-> risk to have ->mm not NULL yet not the right one ? Isn't it this that
-> had to be fixed by commit 2520694e6048 ("KVM: Reject user accesses to
-> guest memory if current->mm !=3D kvm->mm") ?
-
-That's right, current->mm =3D=3D NULL not the only problematic situation;
-current->mm can just be wrong. I don't think there's a good way to
-check that generically. In the KVM case, the current->mm =3D=3D NULL check
-would have found the bug, even though it was *also* possible that
-current->mm could be non-NULL and wrong.
-
-[1] https://lore.kernel.org/all/20261026215226.3713941-11-jthoughton@google=
-.com/
+> ---
+>  arch/x86/events/intel/uncore_discovery.c |  4 +-
+>  arch/x86/events/intel/uncore_discovery.h |  1 +
+>  arch/x86/events/intel/uncore_snbep.c     | 81 +++++++++++++++++++++++-
+>  3 files changed, 82 insertions(+), 4 deletions(-)
+>
+> diff --git a/arch/x86/events/intel/uncore_discovery.c b/arch/x86/events/i=
+ntel/uncore_discovery.c
+> index 0a22edf4d509..170f299385a0 100644
+> --- a/arch/x86/events/intel/uncore_discovery.c
+> +++ b/arch/x86/events/intel/uncore_discovery.c
+> @@ -532,7 +532,7 @@ static void intel_generic_uncore_msr_disable_event(st=
+ruct intel_uncore_box *box,
+>         wrmsrq(hwc->config_base, 0);
+>  }
+>
+> -static struct intel_uncore_ops generic_uncore_msr_ops =3D {
+> +struct intel_uncore_ops intel_generic_uncore_msr_ops =3D {
+>         .init_box               =3D intel_generic_uncore_msr_init_box,
+>         .disable_box            =3D intel_generic_uncore_msr_disable_box,
+>         .enable_box             =3D intel_generic_uncore_msr_enable_box,
+> @@ -743,7 +743,7 @@ static bool uncore_update_uncore_type(enum uncore_acc=
+ess_type type_id,
+>
+>         switch (type_id) {
+>         case UNCORE_ACCESS_MSR:
+> -               uncore->ops =3D &generic_uncore_msr_ops;
+> +               uncore->ops =3D &intel_generic_uncore_msr_ops;
+>                 break;
+>         case UNCORE_ACCESS_PCI:
+>                 uncore->ops =3D &generic_uncore_pci_ops;
+> diff --git a/arch/x86/events/intel/uncore_discovery.h b/arch/x86/events/i=
+ntel/uncore_discovery.h
+> index 142e1b56cfc2..cececf6ecdc5 100644
+> --- a/arch/x86/events/intel/uncore_discovery.h
+> +++ b/arch/x86/events/intel/uncore_discovery.h
+> @@ -151,6 +151,7 @@ void intel_uncore_generic_uncore_mmio_init(void);
+>  int intel_generic_uncore_msr_init_box(struct intel_uncore_box *box);
+>  void intel_generic_uncore_msr_disable_box(struct intel_uncore_box *box);
+>  void intel_generic_uncore_msr_enable_box(struct intel_uncore_box *box);
+> +extern struct intel_uncore_ops intel_generic_uncore_msr_ops;
+>
+>  int intel_generic_uncore_mmio_init_box(struct intel_uncore_box *box);
+>  void intel_generic_uncore_mmio_disable_box(struct intel_uncore_box *box)=
+;
+> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel=
+/uncore_snbep.c
+> index a97cd029db36..3abbc1bbf577 100644
+> --- a/arch/x86/events/intel/uncore_snbep.c
+> +++ b/arch/x86/events/intel/uncore_snbep.c
+> @@ -6492,6 +6492,32 @@ int gnr_uncore_units_ignore[] =3D {
+>         UNCORE_IGNORE_END
+>  };
+>
+> +/*
+> + * One CMS box exists per CHA box, at a fixed MSR address:
+> + * 0x3400 + 0x10 * unit_no + <reg offset>.
+> + */
+> +#define GNR_CMS_MSR_PMON_BOX_CTL       0x3400
+> +#define GNR_CMS_MSR_PMON_CTL0          0x02
+> +#define GNR_CMS_MSR_PMON_CTR0          0x08
+> +#define GNR_CMS_MSR_OFFSET             0x10
+> +/* Type ID for CMS */
+> +#define UNCORE_GNR_CMS                 50
+> +
+> +static struct intel_uncore_type gnr_uncore_cms =3D {
+> +       /* Keep the PMU name aligned with the published CHACMS event list=
+. */
+> +       .name                   =3D "chacms",
+> +       .type_id                =3D UNCORE_GNR_CMS,
+> +       .event_mask             =3D SNBEP_PMON_RAW_EVENT_MASK,
+> +       .num_counters           =3D 4,
+> +       .perf_ctr_bits          =3D 48,
+> +       .event_ctl              =3D GNR_CMS_MSR_PMON_CTL0,
+> +       .perf_ctr               =3D GNR_CMS_MSR_PMON_CTR0,
+> +       .ops                    =3D &intel_generic_uncore_msr_ops,
+> +       .format_group           =3D &snbep_uncore_format_group,
+> +       .attr_update            =3D uncore_alias_groups,
+> +       .cleanup_extra_boxes    =3D spr_extra_boxes_cleanup,
+> +};
+> +
+>  static struct intel_uncore_type gnr_uncore_ubox =3D {
+>         .name                   =3D "ubox",
+>         .attr_update            =3D uncore_alias_groups,
+> @@ -6595,15 +6621,66 @@ static struct freerunning_counters gnr_iio_freeru=
+nning[] =3D {
+>         [SPR_IIO_MSR_BW_OUT]    =3D { 0x2e0e, 0x10, 0x80, 8, 48 },
+>  };
+>
+> +/*
+> + * Neither the free-running IIO counters nor CMS are covered by the
+> + * discovery table, so both are added as "extra" MSR uncore types, in
+> + * addition to the ones enumerated in gnr_uncores[].
+> + */
+> +#define UNCORE_GNR_MSR_EXTRA_UNCORES   2
+> +
+> +static struct intel_uncore_type *gnr_msr_uncores[UNCORE_GNR_MSR_EXTRA_UN=
+CORES] =3D {
+> +       &spr_uncore_iio_free_running,
+> +       &gnr_uncore_cms,
+> +};
+> +
+> +/* Build the CMS boxes rb-tree by mirroring CHA's discovered boxes. */
+> +static void gnr_uncore_cms_init_boxes(struct intel_uncore_type **uncores=
+)
+> +{
+> +       struct intel_uncore_discovery_unit *cha_unit, *cms_unit;
+> +       struct intel_uncore_type *cha;
+> +       struct rb_root *root;
+> +       struct rb_node *node;
+> +       u16 num_units =3D 0;
+> +
+> +       cha =3D uncore_find_type_by_id(uncores, UNCORE_SPR_CHA);
+> +       if (!cha || !cha->boxes)
+> +               return;
+> +
+> +       root =3D kzalloc_obj(*root);
+> +       if (!root)
+> +               return;
+> +       *root =3D RB_ROOT;
+> +
+> +       for (node =3D rb_first(cha->boxes); node; node =3D rb_next(node))=
+ {
+> +               cha_unit =3D rb_entry(node, struct intel_uncore_discovery=
+_unit, node);
+> +
+> +               cms_unit =3D kzalloc_obj(*cms_unit);
+> +               if (!cms_unit)
+> +                       break;
+> +
+> +               cms_unit->id   =3D cha_unit->id;
+> +               cms_unit->die  =3D cha_unit->die;
+> +               cms_unit->addr =3D GNR_CMS_MSR_PMON_BOX_CTL +
+> +                                cha_unit->id * GNR_CMS_MSR_OFFSET;
+> +
+> +               uncore_find_add_unit(cms_unit, root, &num_units);
+> +       }
+> +
+> +       gnr_uncore_cms.boxes =3D root;
+> +       gnr_uncore_cms.num_boxes =3D num_units;
+> +}
+> +
+>  void gnr_uncore_cpu_init(void)
+>  {
+>         uncore_msr_uncores =3D uncore_get_uncores(UNCORE_ACCESS_MSR,
+> -                                               UNCORE_SPR_MSR_EXTRA_UNCO=
+RES,
+> -                                               spr_msr_uncores,
+> +                                               UNCORE_GNR_MSR_EXTRA_UNCO=
+RES,
+> +                                               gnr_msr_uncores,
+>                                                 UNCORE_GNR_NUM_UNCORE_TYP=
+ES,
+>                                                 gnr_uncores);
+>         spr_uncore_iio_free_running.num_boxes =3D uncore_type_max_boxes(u=
+ncore_msr_uncores, UNCORE_SPR_IIO);
+>         spr_uncore_iio_free_running.freerunning =3D gnr_iio_freerunning;
+> +
+> +       gnr_uncore_cms_init_boxes(uncore_msr_uncores);
+>  }
+>
+>  int gnr_uncore_pci_init(void)
+> --
+> 2.55.0
+>
