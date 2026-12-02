@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213731;
-	b=fHFzNFrFkFR157FzzSsT3bi40bPHbM/BjUlAUfuJd+dSPnvTnTw8M8kXAe8c4zONRPLQ
-	 JKv5fsmuNYkU9LotkdvhnCWXi8r5jbc3JYh2osuDSynOb21rYfINGCOVW3EitjzUAapYp
-	 4oZFyxR/IZAXEp1+X8o3jc1iopKnwr7vWs8HZf2ZJwVTNLJ6El5H+gbLgWoR8O6+8/NEo
-	 ULXjr1ud82QOqJTWQjI7+R36raTaxnxvVUxA2/UWlYoH7vWcA2pjYbxN7PaolxNGShnOt
-	 lCOdhIUJNyXimic7kAQuQARYyqLopKYQHYj01pLL1/GPIh9xoQc3BOB+DDRQ4OkKtQg==
+	t=1796213735;
+	b=nkDk34PHIAsY0cKobmQM3u21qfGlqgMup7LmRoBfublUCllh0eb8+GIm7M3xHI0vOp+e
+	 Gw/vLbTSBrYw7jLA/85NRpraBgSWLnWjSxkykOxJ4OnZTSIUCV0ps3mui3pBmKpbcCaNb
+	 7Toljxygc2gbE1OYDWOX4tLPTJyFHE2w3HnTpcBLgi7tSD0CCzLq9vxb3LKs+WO8qF+yd
+	 a6iGeyH8b6EhtukQgJLIeXEL6EhnHFouwrsDCDAewOw7CxZqN919Y0uyhfSBzcLRqWqyb
+	 BxCl0UP1N6S7wWeSg9IAqD+FDm/PZQjZ3xvLFtgyLD6eYNrONcSYOcPbZAeCmpva3ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213731;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213735;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=VFy2SikHC2MFc47eUZRwRWPPL4iS2KbE1gKkbMJfZkc=;
-	b=ThZiz1ZBm4xuYXIvfiY98muuPFdmoBhUcXIN2BmFk/OdxC1jz6ka0EixHggyfGLOj5cf
-	 BCWBC53kcd5aSzfzYW1BYFaVbfeA6tGKs64MTzPxHOWFkDGwb3G52mHni2KVGN7vb6DZJ
-	 MtFruu1oasxJhHWfTBNSKaEFb3LjnDvE/0PPW3lw+4JPdSk7m+YKbX44JNwEYexd7+AzP
-	 GvhUMibWoK06Rp2rs4OIV12QBbMIy1M+JH7VrmL3PMijNio4aBazDzqgKNLT3qOdux7Qq
-	 MjAmwRYXkcOIBtXh5Z4P3cO5Diq+EhfSMPe4PJqZU4dSpJI5KBfF6XqpNQ17gjqjsgg==
+	bh=AfT2Sj50EXihbYp+aY5ziYrds1tr9L5Q3n96AvEwX6o=;
+	b=f6tiIVpg7TMt6NNHhjctxHAeMyCNjwCW8UawryYRIQX/NyrWRSAzQeUEacrtWVVPY+oW
+	 rsJOyDOvZ1V/DDUwck0fbcFvJdAJu5lcynnVq9x0uawqbyMEormSM2RnYJHshI5w6RMmf
+	 XmbmGkLpIcZzkVLM0yYlt9xDQb3hSPxZJ7pGtqD7FpuJCsh4/JihVHPvGhHBKs8B5/6AN
+	 Xeg1RivjcXrbNcosDPR16SyB9aNlIvLxT9YQ8wztfePyiYvggpuZnKlaFW2uF0PxdrG/A
+	 LXg4+1cz8o4TIOGeS4lyEAGnjletsjPMzy2MFjV19CYz4JLo/UCvHi30inZSn88eKRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCCYADSb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBW0bHTv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FAA6606A31A
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 12:15:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D3AC606A31A
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 12:15:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCCYADSb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 307181F00897;
-	Wed,  2 Dec 2026 12:15:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBW0bHTv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D4661F0089A;
+	Wed,  2 Dec 2026 12:15:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796213730;
-	bh=VFy2SikHC2MFc47eUZRwRWPPL4iS2KbE1gKkbMJfZkc=;
+	s=k20260515; t=1796213735;
+	bh=AfT2Sj50EXihbYp+aY5ziYrds1tr9L5Q3n96AvEwX6o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jCCYADSb6AYpHgiUZquKWO/65gxgHHC1wqmDfEyPzQMjO+vFGT2Yutr3oFOoul4rx
-	 xYSCDtt1YqK/L/kdV+p6vIPS6yf/5UiL0ll9czMrcYyITT+JPRpVDVehXPlgxz3K1z
-	 Nov1+PxwAMe4xfHeEMdTs4lDAKvkGZRGetHCninSlEYh43ogflmx3GVjaswZJZHN6l
-	 mmn5aEHNXX/6exHZh7dv37+LiKdqDeXSlEZYKcJj8yIL1MOopt+in0qtUtScwmFU4w
-	 jz3MckLkOUcWIv19uQkTU0hs+ax+N/H0IQxbZ6O512KE8cOCUIiWPZs3CotlzH/jqU
-	 2ID45vq8Hcuhw==
+	b=aBW0bHTvC7wjkO++ExCyuA/IXMaSljmf2fdY5oaR9xUg5BjhfadRQZeKi8SDmKf8A
+	 p3cL2qvZ37B0x+XyBtHVqUrePWCSqW5H9j+557V2qDwORp1Ay8ecn8fy3Nv/ehsV6R
+	 Z+4FP+Q7Gs5FhTi3X9r1tBF0sZl85/8wyPhCGcLaX2mqD8l9WnusXzXOzFl+jfRdrX
+	 XuknVKDfpA3F9EGF8D3SxQvIaIt9WwljJrauUfbFbgYI6C2pGUYhyu+FSta45BfNg3
+	 YFrV1YhCwLyMI/PDwqrck2SgNdXTNZmEaD8gYVOZ/l5e/6hRS+MfEINBC6jr9rdBKO
+	 X9lYWa9NK9qIA==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
 To: Namhyung Kim <namhyung@kernel.org>
 Cc: Ingo Molnar <mingo@kernel.org>,
@@ -51,9 +51,9 @@ Cc: Ingo Molnar <mingo@kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Athira Rajeev <atrajeev@linux.ibm.com>
-Subject: [PATCH v3 11/18] perf tests record: Exercise more record options
-Date: Wed,  2 Dec 2026 09:14:27 -0300
-Message-ID: <20261202121434.2224-12-acme@kernel.org>
+Subject: [PATCH v3 12/18] perf tests trace: Exercise the tracing options
+Date: Wed,  2 Dec 2026 09:14:28 -0300
+Message-ID: <20261202121434.2224-13-acme@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261202121434.2224-1-acme@kernel.org>
 References: <20261202121434.2224-1-acme@kernel.org>
@@ -70,44 +70,45 @@ Content-Transfer-Encoding: 8bit
 
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-Add the dry-run, no samples, buildid, synthesis, sampling, buffering,
-aio, affinity, delay, overwrite, callchain, mmap pages, switch output
-and clockid variants.
+Cover page faults, scheduler stats, syscall and failure summaries,
+event limits, callchains, target filters and the remaining tracing
+options.  Like the summary test it needs root.
 
 Reviewed-by: Athira Rajeev <atrajeev@linux.ibm.com>
 Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 ---
- tools/perf/tests/shell/record_options.sh | 218 +++++++++++++++++++++++
- 1 file changed, 218 insertions(+)
- create mode 100755 tools/perf/tests/shell/record_options.sh
+ tools/perf/tests/shell/trace_options.sh | 103 ++++++++++++++++++++++++
+ 1 file changed, 103 insertions(+)
+ create mode 100755 tools/perf/tests/shell/trace_options.sh
 
-diff --git a/tools/perf/tests/shell/record_options.sh b/tools/perf/tests/shell/record_options.sh
+diff --git a/tools/perf/tests/shell/trace_options.sh b/tools/perf/tests/shell/trace_options.sh
 new file mode 100755
-index 0000000000000000..dea7fb50580dbd27
+index 0000000000000000..5935f9ced6effa03
 --- /dev/null
-+++ b/tools/perf/tests/shell/record_options.sh
-@@ -0,0 +1,218 @@
++++ b/tools/perf/tests/shell/trace_options.sh
+@@ -0,0 +1,103 @@
 +#!/bin/bash
-+# perf record option tests
++# perf trace option tests
 +# SPDX-License-Identifier: GPL-2.0
 +
 +set -e
 +
-+temp_dir=$(mktemp -d /tmp/__perf_test_record_opts.XXXXXX)
-+err=0
++. "$(dirname $0)"/lib/probe.sh
 +
-+# Parallel streaming opens per-CPU data files and pipes; raise the soft
-+# fd limit the way record.sh does.
-+default_fd_limit=$(ulimit -Sn)
-+min_fd_limit=$(($(getconf _NPROCESSORS_ONLN) * 16))
-+if [ "${default_fd_limit}" != unlimited ] &&
-+   [ "${default_fd_limit}" -lt "${min_fd_limit}" ]; then
-+	ulimit -Sn "${min_fd_limit}"
++skip_if_no_perf_trace || exit 2
++
++# The syscall tracepoints need root to open.
++if [ "$(id -u)" != 0 ]; then
++	echo "[Skip] No root permission"
++	exit 2
 +fi
 +
++err=0
++out=$(mktemp /tmp/__perf_test_trace_opts.out.XXXXX)
++
 +cleanup() {
-+	rm -rf "${temp_dir}"
++	rm -f "${out}"
 +
 +	trap - EXIT TERM INT
 +}
@@ -119,190 +120,74 @@ index 0000000000000000..dea7fb50580dbd27
 +}
 +trap trap_cleanup EXIT TERM INT
 +
-+test_record() {
-+	local desc="$1" out="$2"
++run_trace() {
++	local desc="$1" expect="$2"
 +
 +	shift 2
-+	echo "Record ${desc}"
-+	if ! perf record -q -e cpu-clock -c 1 "$@" -o "${temp_dir}/${out}" -- sleep 0.1
-+	then
-+		echo "Record ${desc} [Failed: perf record failed]"
++	echo "Trace ${desc}"
++	if ! perf trace "$@" > "${out}" 2>&1; then
++		echo "Trace ${desc} [Failed: perf trace failed]"
++		cat "${out}"
 +		err=1
 +		return
 +	fi
-+	if ! perf report -i "${temp_dir}/${out}" -q 2> /dev/null | grep -q sleep
-+	then
-+		echo "Record ${desc} [Failed: no samples]"
++	if [ -n "${expect}" ] && ! grep -qE "${expect}" "${out}"; then
++		echo "Trace ${desc} [Failed: missing '${expect}']"
++		cat "${out}"
 +		err=1
 +		return
 +	fi
-+	echo "Record ${desc} [Success]"
++	echo "Trace ${desc} [Success]"
 +}
 +
-+test_timestamp_filename() {
-+	echo "Record timestamp filename"
-+	if ! perf record -q -e cpu-clock -c 1 --timestamp-filename \
-+			-o "${temp_dir}/tsfn" -- sleep 0.1
-+	then
-+		echo "Record timestamp filename [Failed: perf record failed]"
-+		err=1
-+		return
-+	fi
-+	if ! ls "${temp_dir}/tsfn".* > /dev/null 2>&1
-+	then
-+		echo "Record timestamp filename [Failed: no timestamped file]"
-+		err=1
-+		return
-+	fi
-+	echo "Record timestamp filename [Success]"
-+}
++# Page faults are software events, not syscalls, and exercise the
++# separate page fault printing path.
++run_trace "pagefaults" "fault \[" -F all -- perf test -w noploop 1
++run_trace "minor pagefaults" "fault \[" -F min -- perf test -w noploop 1
++run_trace "major pagefaults" "" -F maj -- sleep 0.1
 +
-+test_switch_output() {
-+	echo "Record switch output"
-+	# noploop keeps the workload on-CPU for a second, so the 4K
-+	# threshold is crossed during the run and does not depend on the
-+	# size of the synthesized startup events.
-+	if ! perf record -q -e cpu-clock -c 1000 --switch-output=4K \
-+			-o "${temp_dir}/sw" -- perf test -w noploop 1
-+	then
-+		echo "Record switch output [Failed: perf record failed]"
-+		err=1
-+		return
-+	fi
-+	# --switch-output also timestamps the file at exit, so checking for
-+	# a sw.<timestamp> file is not enough, there has to be more than one.
-+	if [ "$(find "${temp_dir}" -maxdepth 1 -name 'sw.*' | wc -l)" -lt 2 ]
-+	then
-+		echo "Record switch output [Failed: no switch happened]"
-+		err=1
-+		return
-+	fi
-+	echo "Record switch output [Success]"
-+}
++# sched_stat_runtime feeds the "sched" summary counters.
++run_trace "sched" "" --sched -s -- sleep 0.1
 +
-+test_clockid() {
-+	echo "Record clockid"
-+	if ! perf record -q -e cpu-clock -c 1 -k CLOCK_MONOTONIC \
-+			-o "${temp_dir}/clock" -- sleep 0.1
-+	then
-+		echo "Record clockid [Failed: perf record failed]"
-+		err=1
-+		return
-+	fi
-+	if ! perf script -i "${temp_dir}/clock" -F tod 2> /dev/null | \
-+			grep -qE '^[0-9]{4}-[0-9]{2}-[0-9]{2}'
-+	then
-+		echo "Record clockid [Failed: no wall clock timestamps]"
-+		err=1
-+		return
-+	fi
-+	echo "Record clockid [Success]"
-+}
-+
-+test_record_option() {
-+	local desc="$1"
-+
-+	shift 1
-+	echo "Record option ${desc}"
-+	rm -f "${temp_dir}/${desc}.data"
-+	if ! perf record -q -e cpu-clock -c 1 "$@" -o "${temp_dir}/${desc}.data" -- sleep 0.1
-+	then
-+		echo "Record option ${desc} [Failed: perf record failed]"
-+		err=1
-+		return
-+	fi
-+	if [ ! -s "${temp_dir}/${desc}.data" ]
-+	then
-+		echo "Record option ${desc} [Failed: no data recorded]"
-+		err=1
-+		return
-+	fi
-+	echo "Record option ${desc} [Success]"
-+}
-+
-+test_dry_run() {
-+	echo "Record option dry run"
-+	if ! perf record -q -e cpu-clock -c 1 --dry-run \
-+			-o "${temp_dir}/dry-run.data" -- sleep 0.1
-+	then
-+		echo "Record option dry run [Failed: perf record failed]"
-+		err=1
-+		return
-+	fi
-+	if [ -e "${temp_dir}/dry-run.data" ]
-+	then
-+		echo "Record option dry run [Failed: recorded data]"
-+		err=1
-+		return
-+	fi
-+	echo "Record option dry run [Success]"
-+}
-+
-+# perf record --threads=numa needs every online NUMA node to have CPUs,
-+# a memory-only node (empty cpulist) makes the NUMA topology setup fail,
-+# so only run the test when that is the case.
-+threads_numa_supported() {
-+	local range lo hi n
-+
-+	[ -r /sys/devices/system/node/online ] || return 1
-+
-+	local IFS=,
-+	for range in $(cat /sys/devices/system/node/online); do
-+		lo=${range%%-*}
-+		hi=${range##*-}
-+		for ((n = lo; n <= hi; n++)); do
-+			[ -n "$(cat "/sys/devices/system/node/node${n}/cpulist")" ] || return 1
-+		done
-+	done
-+	return 0
-+}
-+
-+if perf check feature -q aio; then
-+	test_record "aio" "aio" --aio=2
++run_trace "syscalls" "" --syscalls -- true
++# -e is a callback that replaces ev_qualifier, so the syscall list must
++# be a single comma-separated argument rather than three -e flags.
++run_trace "events" "openat" -e openat,read,write -- cat /dev/null
++run_trace "failure" "" --failure -- false
++run_trace "errno summary" "" --errno-summary -s -- cat /dev/null
++run_trace "summary" "" -S --summary-mode=total -- cat /dev/null
++run_trace "summary thread" "" -s --summary-mode=thread -- cat /dev/null
++run_trace "duration filter" "" --duration 0.01 -- cat /dev/null
++run_trace "max events" "" --max-events 5 -e write -- seq 1 100
++run_trace "sort events" "" --sort-events -e write -- echo hello
++run_trace "call graph" "" --call-graph fp --max-stack 5 --min-stack 1 \
++	-e write -- echo hello
++run_trace "kernel syscall graph" "" --kernel-syscall-graph \
++	--call-graph fp -e write -- echo hello
++run_trace "libtraceevent print" "" --libtraceevent_print \
++	-e kmem:kmalloc -- true
++run_trace "filter pids" "" --filter-pids 1 -- cat /dev/null
++run_trace "proc map timeout" "" --proc-map-timeout 100 -- cat /dev/null
++run_trace "mmap pages" "" -m 8 -- sleep 0.1
++run_trace "delay" "" -D 10 -- sleep 0.1
++run_trace "no inherit" "" --no-inherit -- sleep 0.1
++if perf check feature -q bpf_skeletons; then
++	run_trace "uid" "" -u "$(id -un)" -- true
 +else
-+	echo "Record aio [Skipped: no aio support]"
++	echo "Trace uid [Skipped: no BPF skeleton support]"
 +fi
-+test_record "threads core" "threads-core" --threads=core
-+test_record "threads package" "threads-package" --threads=package
-+if threads_numa_supported; then
-+	test_record "threads numa" "threads-numa" --threads=numa
-+else
-+	echo "Record threads numa [Skipped: no NUMA topology with CPUs]"
++run_trace "cpu" "" -C 0 -- sleep 0.1
++run_trace "pid" "" -p $$ -- sleep 0.1
++run_trace "tid" "" -t $$ -- sleep 0.1
++run_trace "verbose" "" -v -e write -- echo hello
++run_trace "bitmask list" "" --bitmask-list -e openat -- cat /dev/null
++run_trace "print sample" "" --print-sample -e write -- echo hello
++
++echo "Trace invalid pagefault type"
++if perf trace -F bogus -- true > "${out}" 2>&1; then
++	echo "Trace invalid pagefault type [Failed: accepted invalid value]"
++	err=1
 +fi
-+test_record "affinity" "affinity" --affinity=cpu
-+test_record "mmap flush" "mmap-flush" --mmap-flush=1
-+test_record "max size" "max-size" --max-size=1M
-+test_record "timestamp boundary" "ts-boundary" --timestamp-boundary
-+test_record "user callchains" "callchains" --user-callchains --call-graph fp
-+test_timestamp_filename
-+test_switch_output
-+test_clockid
-+test_dry_run
-+test_record_option no-samples -n
-+test_record_option buildid-all --buildid-all
-+test_record_option buildid-mmap --buildid-mmap
-+test_record_option synth-no --synth no
-+test_record_option synth-task --synth task
-+test_record_option synth-mmap --synth mmap
-+test_record_option sample-cpu --sample-cpu
-+test_record_option weight -W
-+test_record_option raw-samples -R
-+test_record_option no-buffering --no-buffering
-+test_record_option no-bpf-event --no-bpf-event
-+test_record_option proc-map-timeout --proc-map-timeout 100
-+test_record_option num-thread-synthesize --num-thread-synthesize 1
-+if perf check feature -q aio; then
-+	test_record_option aio-one --aio=1
-+else
-+	echo "Record option aio-one [Skipped: no aio support]"
-+fi
-+test_record_option affinity-node --affinity=node
-+test_record_option delay -D 10
-+test_record_option tail-synthesize --tail-synthesize
-+test_record_option overwrite --overwrite
-+test_record_option data -d
-+test_record_option mmap-pages -m 4,8
-+test_record_option clockid-monotonic-raw -k CLOCK_MONOTONIC_RAW
 +
 +cleanup
 +exit $err
