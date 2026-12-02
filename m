@@ -1,81 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200245;
-	b=3NaunH/Nlnl3ayKB0bsFhBzK1FrEYjf0MlpNEfF2wIQlSLKEXlPU1Khusr+9oOK5TH9F
-	 olcRPdMZDv5+OmIPTv9leKbPjTbyt1H64hN4XgvmKbpZSAZuuEYs617blY3gS03QA5lHW
-	 E1Ve8rpRqwKyc2PbMtheQnF6aOg6p5s9WhiAujmDxG++6mrLcWI68IcnAXd1oJAYUMz3m
-	 EtUCHg+KGJEGrXsUyre/ZFhV2Nusq3KuGYe5jXMfYYgZi+3UrK45cgSpRTfuNtGmCLl/k
-	 1MKCgUJpoY+HuXz1R/WawivwY9WmJ022I7MlAS3b8lNvJu97o74X1DbqcOJ9bheXogw==
+	t=1796200254;
+	b=JU6mPbZuAP0wRniP+cCF2/CTlLYidFn+vJgW7UuuDZI7JeLRWa/lR2HgsKTGWzuBUtZx
+	 +cJT01xtva/n20lArnfE2+ONc6XWpRJKCOS2jgLIMQHSlV10ipeYD1kDT1k1fSRmOgBxh
+	 9nR7gBrZaipLvF6GF3CVQFlAiTv9MI+9g9zaE6uquYV0LeY42KH6IaL5A3Dh6x1fpK/wl
+	 y8P6WN9JLhpbxOijK30Wyp4hng4BWiwBdnRV3SYDvtwihyaeCoLSt40nE4Jk7vbe6aa0P
+	 Dsxb5FD9U/Q6Vfol2IuuAxfOCK/o9dNuDDbyKpgUl+ywPtWtFrP6EOW3W+h/0XyzUfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200245;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=iQP4hboi9JuFD+Cs3A0sf3/lt+wBjRg34BGU9/ZGS8U=;
-	b=y/z2uX2X1CHDg1EI+CNoOpjvhn0VqzvxnzqimkN/tA6qemc3L6sxoE5ZI4J4Uj1GzSJZ
-	 ur8wdnSVkEHwHWrgYRyEhhvlcD4MX6tse/4KYDHne7fcIiiP5R4aQA8i6ShmCS9WdiWWF
-	 Sp1gSvK/DNti0O/sBYYif4sIz2iLBSvvzgOV7GaaAF3JpqTcrSjNHYDw90S8PT49CSZKy
-	 aymRJnbfQECBuhVJe3Jghi/KtBf4RH87aON++wUz4KPTFS8ITgKw2Kkiw/jHdowCkXDDG
-	 LFSP4HZOnd2I/26X6E7/SkQBhyWReUWgjGrFb3EcxUy5TzbZ3NZujavtR/ZgHipt1Mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200254;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sLQPdo0iq6FSHAmXfBl4VsMLwxnjqBI0BZBbWtuIu28=;
+	b=GdMT4eyoMVG96y/rqS1JJ0Fy+RYM/mSLFHSxnFihCgpP0AW4wOsD5aY8Y9lVca9prrXa
+	 sCncnp0s/pNWAyGvYmdYArAn90DB6S44t9uhLZU+hAWR28XG2sVJ4GIV0Dnh5+ZiYIf/0
+	 bRAyFaRK4vufTXRWyvyclTI92byFFqD9wtpB924D2rZkkxFsGcb2X35TJ9hUjhHERpUZ2
+	 Nt03Nj6mKgAgLOjJwBMRRAtSkIN4BA0vGEVlyupzhXE8v5mlhF58qDY9tMWBa5f95v2MH
+	 V4K/OkU5PnYktcfVySOHvvWiofx8uOtSPht6I1XrRwT4HVf7dr60jk45cfDYRWoOHJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PDgn+suD;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yAIJSkkp;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4871B606A31A;
-	Wed,  2 Dec 2026 08:30:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4871B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78438606A329
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 08:30:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78438606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PDgn+suD
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B274W2o4176884;
-	Wed, 2 Dec 2026 08:29:52 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=iQP4hb
-	oi9JuFD+Cs3A0sf3/lt+wBjRg34BGU9/ZGS8U=; b=PDgn+suDYzdE7c5w5Z/N3Z
-	g2YgffMUg2ImfSWXp6HuHh95s5dSUHClYFX8CyCoBppZIwJjMulcccjn6DbjluYz
-	p03OodV7LoYhiO2IRL69Fd6iyw0JyI2bcb+76J6WhSyepW2ieRTOom06QQotKUVD
-	Tejv7c2SKdYf5xIwtV2dvI8pnk76bIvQGcZxXogdbx+k++wr8Q9+xFDu6WJog4zG
-	9zWZNfEWcyi5/8EjM0hIz1x/Gl5Kks1RTRmggel6KkxmYGrTzVePD2UGKdz7hh8H
-	KhN9ChmJnp6NbDoooujzJMXI5fqd6H5UiPK4drp/vdb/DWs7/Bwg/xB9Bp363hTw
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf40uhg-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 08:29:51 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26nFu52046194;
-	Wed, 2 Dec 2026 08:29:50 GMT
-Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jaajs8ye3-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 08:29:50 +0000 (GMT)
-Received: from smtpav07.fra02v.mail.ibm.com (smtpav07.fra02v.mail.ibm.com [10.20.54.106])
-	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B28TmRR31785682
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 08:29:48 GMT
-Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 35B4920040;
-	Wed,  2 Dec 2026 08:29:48 +0000 (GMT)
-Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D47FB20043;
-	Wed,  2 Dec 2026 08:29:47 +0000 (GMT)
-Received: from [9.68.16.159] (unknown [9.68.16.159])
-	by smtpav07.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 08:29:47 +0000 (GMT)
-Message-ID: <68e364c8-9a07-4bef-bc09-559ed1ae1a1c@linux.ibm.com>
-Date: Wed, 2 Dec 2026 09:29:47 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yAIJSkkp
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cdab938dc83so5022651a12.3
+        for <linux-perf-users@vger.kernel.org>; Wed, 02 Dec 2026 00:30:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796200254; x=1796805054; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sLQPdo0iq6FSHAmXfBl4VsMLwxnjqBI0BZBbWtuIu28=;
+        b=yAIJSkkpx+AD3/9Ya7BoA7nziuT9xMHBy0OTxYDGSwbfqLSLYwzYKe6mEyFUi5nClO
+         LJfgC/+lQm543iQAw4CBNwR0ciy5TgFJkUnvzuvE9dcEYo/UrfbdDOfGKr1pNlh2HBJS
+         U5nvkW3qvDd29l5NuHnuIZbbTwas/t/mgqtvve24Wit/UHAfs+hVynzIVdRpyEjsjTe0
+         bxpS3hILE4zVlu4Ljmijy2VGULqZiLcMb+aaTwbTS3pkMzy0b8AGa6hBKcX6F4VRlI59
+         lfthWtfKrUZgmQjOAVXmiXixZiIH7Mtz9vD/Eb8bfd+GATmBUYOjWM3urb2hGW6miMTg
+         beww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796200254; x=1796805054;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sLQPdo0iq6FSHAmXfBl4VsMLwxnjqBI0BZBbWtuIu28=;
+        b=Ao+WgPK4A2GVl8ERoMSapCGeDVR3Q9FWIh0k6rxipVRKSfLUYUUjXI1x7SLpAOoP+w
+         8emf4PVOuuWkPJq2J9FIQ9fsaMR6xh7W/LmYUwBTma491W8IrwooExyitb3PnMmtH/+v
+         hi3krRTMCW3MmSRo43VSths/IuWvcW4rZdHHtQpBEMNxKQn8+RkOWChpOkZ+YKC+15Eh
+         sHQaY4ziZT3ubuSMvwtXYWKtKeQn+g+7f/S35vQ843T5mdUSh7Hn54KhI/3vrrgJ8BHg
+         ie0/nxI1TOryKJLp872LnU2w1v3J1Hx1Ezxn0EmFqD9S9S7T70XNlsM7HQxupLw58USd
+         5wsQ==
+X-Forwarded-Encrypted: i=1; AL+hErHSg4J+2o7nwdf7m64PJz1mDhJnXiyGlpJghCl0RV8B8ljz7vDKpGqQiYAyHrZvFxDDTlPrDkwk2D0fjEBPUk+N@vger.kernel.org
+X-Gm-Message-State: APuU4Z+SFENHhOdYjDqZw0Xv1O3ap0Lw5DwUyfqgz+xkRV+JEUsghUXJ
+	3OHuhkgoeq6H+nOkwGwSZhrF3vSKBYUMr28Xqdb95dyofx+LJlXisTvK
+X-Gm-Gg: AZFdTZfw1AJ1RyYLC53hj522a/zJPqQ9Li7V2krlkD2rugaT63RuBJSJl63lapwZ4Li
+	eZss6eh9fhxw3edOOWTBoDKCvP40z9ekHX+QLCeHDkOLUYdYr2uMq9hdLs0nFdk0VXCZQdi6qqG
+	nhts99kLOcifaccqECVKVhP+AL5Pids+rowsEbdjQG2wRiY1a7oKBsdEEA/8NeQrRkMQoYsnbhY
+	YEbGcR0iiLIyEEHCaCFHfBREe7leY0azCbtnFyQzFtw4zP3BbHQFf6u86vRuETVIyUywFQ5tjPa
+	aC3eZkTjJqK5gkcIoFsFlsiLrA4dD4OG7cNc2Ci2pQsguSoM8QOZxL7gTjelpJ2/3WmgGbsINhA
+	e1wwsd6RLbVWgZfDJRNZnaKvpQElQBMRfJnsLDLjq+y7s05vzmZJEobpBEtg2o8lnv5UB4iLuV4
+	vGSlMzR0uaa2HbBDiLkcgtYlq4B5/tt1yyqWAvPrMt5t9yBtnXMw+/gwiVAC26vME/dBDjZtdXK
+	AigFuCc3fTcNakgVazfkj1eU5qIRiYS89WuRKbslshZEobYaat3h5Nzj6Xio8Bi7AX6AfEA5Op8
+	wWplZS6zZK21Z3PXaRnTY6Qv1meeKa0TngzyMQ==
+X-Received: by 2002:a17:90b:4ec4:b0:3b1:7329:a127 with SMTP id 98e67ed59e1d1-3b41c8fe148mr34965482a91.20.1796200253607;
+        Wed, 02 Dec 2026 00:30:53 -0800 (PST)
+Received: from m3pro ([36.110.14.169])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5b59f520bsm2296822a91.15.2026.12.02.00.30.49
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 02 Dec 2026 00:30:53 -0800 (PST)
+From: Harry Bit <idleassetsd@gmail.com>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Harry Bit <idleassetsd@gmail.com>
+Subject: [PATCH v2 0/3] Add Phytium vendor prefix and FTC310/FTC664 CPU/PMU support
+Date: Wed,  2 Dec 2026 16:30:43 +0800
+Message-ID: <20261202083046.13304-1-idleassetsd@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -85,120 +103,44 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 03/16] KVM: Add NMI-safe guest-to-host IP translation
- infrastructure
-To: Ian Rogers <irogers@google.com>, Peter Zijlstra <peterz@infradead.org>,
-        Ingo Molnar <mingo@redhat.com>,
-        Arnaldo Carvalho de Melo <acme@kernel.org>,
-        Namhyung Kim <namhyung@kernel.org>,
-        Sean Christopherson <seanjc@google.com>,
-        Paolo Bonzini <pbonzini@redhat.com>
-Cc: Marc Zyngier <maz@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
-        linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
-        bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Hendrik Brueckner <brueckner@linux.ibm.com>
-References: <20261201232116.1988791-1-irogers@google.com>
- <20261201232116.1988791-4-irogers@google.com>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <20261201232116.1988791-4-irogers@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzMiBTYWx0ZWRfX4K0jtKAAYG5C
- EH8O8DJpKL30CwF2IRoPsTA4zsiuaup5aUdCVHNQQotsFzV82fZSxDvlhY7qtCJg2GceqOlHPll
- PlAstxe8NDIR01h9CJSAQmB/kB0LLO8=
-X-Proofpoint-ORIG-GUID: iRJKATsqWsq6twXtFdgLUv7g2yOFIIq0
-X-Proofpoint-GUID: rE189l7ITxXLWFnYlQ6SP0s8kZdc5etL
-X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b0fd700 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=1XWaLZrsAAAA:8
- a=Q38cYjeQcSIVbElLLHMA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzMiBTYWx0ZWRfX0AzQhh1bszK1
- p8YVkKtdlhhbhLy5TmGVctasWYGGBmx59ovbCmPC/awsE1caM4fEfgnujsiB0tH5A+yjatq5PdW
- cgh7BUKGWfcKB1QUWAp3F2buZ2P0RP0D8WBrPwRQdzYX5verTz5Kx3QBBMpxfoXsrUnbXeSNREM
- NLHebaSiKRztaJExu/vebRd1w28T5lI0M3qm96HIgOAFHSAiXQuDP9ir0swu2upMpcmQuJhhwQX
- V5mrHwzVyu6/eu2iKZma4dNQfucCazwBuOIDskCuoZ+1l6viiBrgZr9dP+afzEbuGYimmGQwHm1
- o+6T6D4yp9eEVD1JMOG5/1rC+lMndsUqGV3oJ5IdnFLgy0m6i4TvXCWLQAvGx22iGFOJOSpmyDt
- CmFHFUk1lpX8kYeL5V6F6wm6F7E1tC2gJ72+ZlubOI1hNiFlZFZz/Mj51seAB/BFS619f9A9uAL
- nVeRIU/42mDsnU8146A==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
- phishscore=0 suspectscore=0 malwarescore=0 clxscore=1011 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020032
+Content-Transfer-Encoding: 8bit
 
+This series adds the Device Tree vendor prefix for Phytium Technology
+Co., Ltd., documents the FTC310 (MIDR 0x700f3034) and FTC664 (MIDR
+0x701f6643) ARMv8 CPU and PMU compatible strings used in Phytium PE220x
+SoCs, and enables ARM PMUv3 driver matching for both cores.
 
+Patch 1 adds the "phytium" vendor prefix.
+Patch 2 documents the phytium,ftc310 and phytium,ftc664 CPU and PMU
+compatible strings.
+Patch 3 registers the FTC310 and FTC664 PMUv3 entries in arm_pmuv3.
 
-Am 02.12.26 um 00:21 schrieb Ian Rogers:
-> Wire up kvm_guest_get_host_ip() in common KVM code and provide the
-> NMI-safe primitives architectures need to implement
-> kvm_arch_vcpu_get_ip_gpa() for PERF_SAMPLE_HOST_IP.
-> 
-> Because perf PMIs run in NMI or hardirq-disabled context and cannot
-> sleep or mix SRCU flavors on kvm->srcu:
-> 
-> - Pair synchronize_srcu_expedited(&kvm->srcu) with
->    synchronize_rcu_expedited() in kvm_swap_active_memslots() and add an
->    RCU-protected, read-only memslot lookup helper
->    (kvm_vcpu_gfn_to_hva_nofault()) so NMI callers never touch kvm->srcu
->    or last_used_slot caches.
-> - Add kvm_vcpu_read_guest_nofault() using copy_from_user_nofault() so
->    arch guest page-table reads are non-faulting, NMI-safe, and support
->    KVM_MEM_READONLY memslots.
-> - Add a __weak kvm_arch_vcpu_get_ip_gpa() default returning INVALID_GPA
->    and wire kvm_guest_get_host_ip() into kvm_guest_cbs.get_host_ip.
-> 
-> Signed-off-by: Ian Rogers <irogers@google.com>
-> ---
->   include/linux/kvm_host.h |  3 ++
->   virt/kvm/kvm_main.c      | 64 ++++++++++++++++++++++++++++++++++++++++
->   2 files changed, 67 insertions(+)
-> 
-> diff --git a/include/linux/kvm_host.h b/include/linux/kvm_host.h
-> index fe300a22ab0f..c3e5366d01ea 100644
-> --- a/include/linux/kvm_host.h
-> +++ b/include/linux/kvm_host.h
-> @@ -1468,6 +1468,8 @@ DEFINE_VCPU_MAP_CLASS(_readonly);
->   
->   unsigned long kvm_vcpu_gfn_to_hva(struct kvm_vcpu *vcpu, gfn_t gfn);
->   unsigned long kvm_vcpu_gfn_to_hva_prot(struct kvm_vcpu *vcpu, gfn_t gfn, bool *writable);
-> +int kvm_vcpu_read_guest_nofault(struct kvm_vcpu *vcpu, gpa_t gpa, void *data,
-> +				unsigned long len);
->   int kvm_vcpu_read_guest_page(struct kvm_vcpu *vcpu, gfn_t gfn, void *data, int offset,
->   			     int len);
->   int kvm_vcpu_read_guest_atomic(struct kvm_vcpu *vcpu, gpa_t gpa, void *data,
-> @@ -1821,6 +1823,7 @@ static inline bool kvm_arch_intc_initialized(struct kvm *kvm)
->   
->   #ifdef CONFIG_GUEST_PERF_EVENTS
->   unsigned long kvm_arch_vcpu_get_ip(struct kvm_vcpu *vcpu);
-> +gpa_t kvm_arch_vcpu_get_ip_gpa(struct kvm_vcpu *vcpu);
->   
->   void __kvm_register_perf_callbacks(unsigned int (*pt_intr_handler)(void),
->   				   void (*mediated_pmi_handler)(void));
-> diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-> index 83e727bf6452..7935d4a346a3 100644
-> --- a/virt/kvm/kvm_main.c
-> +++ b/virt/kvm/kvm_main.c
-> @@ -1658,6 +1658,7 @@ static void kvm_swap_active_memslots(struct kvm *kvm, int as_id)
->   	mutex_unlock(&kvm->slots_arch_lock);
->   
->   	synchronize_srcu_expedited(&kvm->srcu);
-> +	synchronize_rcu_expedited();
+Tested on Phytium Pi V2.1 (PE2204, 2x FTC664 + 2x FTC310), where both
+armv8_phytium_ftc310 and armv8_phytium_ftc664 PMUs probe and count
+standard PMUv3 events with perf stat.
 
-Probably not critical but maybe limit that to architectures that implement CONFIG_GUEST_PERF_EVENTS.
+This series is the first step in upstreaming Phytium PE2204 (E2000Q)
+SoC and Phytium Pi board support. Follow-up series will introduce:
+1. Core platform support (ARCH_PHYTIUM, cputype/errata, reset, pinctrl,
+   mailbox, GPIO, and base PE2204 / Phytium Pi Device Trees).
+2. Peripheral drivers per subsystem (I2C/SPI/QSPI, DW-MSHC MMC, Cadence
+   GEM Ethernet, USB, CAN-FD, audio, and display).
 
+Changes in v2:
+- Add this cover letter.
+- Fix DCO attribution: use submitter From/Signed-off-by only and credit
+  the vendor reference in commit descriptions.
+- Link to v1: https://lore.kernel.org/r/20261128035504.760778-1-idleassetsd@gmail.com
 
+Harry Bit (3):
+  dt-bindings: vendor-prefixes: add phytium
+  dt-bindings: arm: cpus: add Phytium FTC310 and FTC664
+  perf: arm_pmuv3: add Phytium FTC310 and FTC664 PMU support
 
-cc Hendrik. We might want to look at GUEST_PERF_EVENTSfor s390 in general. Right now this
-perf_arch_instruction_pointer() returns the _guest_ PSW address when the interrupt hit (or via hw sample)
-If we decide to change that, we could re-use the existing gaccess DAT walker to also implement
-this here for s390.
-
-This might also be relevant for our arm on s390.
+ Documentation/devicetree/bindings/arm/cpus.yaml        | 2 ++
+ Documentation/devicetree/bindings/arm/pmu.yaml         | 2 ++
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ drivers/perf/arm_pmuv3.c                               | 5 +++++
+ 4 files changed, 11 insertions(+)
+-- 
+2.54.0
