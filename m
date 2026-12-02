@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213698;
-	b=vrpPntclA29Dj9hlQSfDs3Ty/iCi1267cIooadPPt0vn01MmT/xMTgBr1/0HeRTImRZi
-	 +JRKswMC9BBr8HRbqUA4dbuOsFROV57ERNqd4zeh+PS7rQgTBkPxMAN+ojW2BA1BzKSWR
-	 7PsqPlqVrQzhZEUoWMQetMwPXJOdjPgwe7KctuEw9Afyz5AN7w9VoDin6/scTy1z60cvz
-	 PXm/05VLsM0EJRVYrGEmXAzDtkVWYt9WGjs0qEzxLX5Q2Xn/gErJBXv7t6xQOXq6+85Oh
-	 NxeYCjHmtxkkrsYehB6DOt/6+hcDIJjpjh01nERYbbAAyrFeg2HuYDOKVz0QnOf7/PA==
+	t=1796213702;
+	b=oQDK5W8HDrl4e7htGFkdejcskMuq3cptp5fdsmv7zjrolG7T3HFvY127/a/KZvY3XlHO
+	 0gHDJVl0OxNWlHop96wK8PoMTSBEYvhz1WXTbqLZ8XmgGe+oMBGfUe0sHbr1SyS3WclnU
+	 g79py7tX1zyP/bj3LNOWiwXgnxcCiIMjxqdujoHwLNE6Y1bYpdDGko6tmuzId5Fg9swhL
+	 K7G6URE1SGh5QTrMGCkbGh/gJmG3e93unAZR680h73IhlUuXT97ZAAOwNZ5O5qaOee+m4
+	 HeyAArv09koK7hmg5ZkMPedmQoFBvOnx+JM3Hs/ljJr5gBqdYAqNq4/uKZa08bzzjKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213702;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=60FI0n+WLLuLhNf9HZDgHIM40Bu90HVJhUdueioM/4w=;
-	b=EKDtgEOQ4ytKh0aWJ+QFW8RHma0212wDhdJ/ZIADUQ5qx5WSTkZrI3v2HItDiLuzDBFe
-	 JAgumr8Nspj1e9Zz1PNUgkijkoP9BCEgDFYoCnmIWBVgV9QXQEdNd2JXfpNCRbKlSfuCK
-	 2w131h7X1idjSmK+mafXvC+hI1xMyD/BVY72c+DWGpRqlveaUbxPkGwXVFlSnO/Uckd6B
-	 PN3OwiLvFO88dD6aDbQlxU95Ld0ashx6EuklsrBlRBN+b9AsBqXQrHhkS7oSREG/1vH+j
-	 6nWrfz2dyUCL/LD2ZAl9eOoBMs6xZGidFqqw8BdMFJh2BccvigjmqTqnthBK//qMQTQ==
+	bh=WIWqd/BNT2N/v/BMCA6uGhTOMIa8Bc1N4tHAIa/Ml6A=;
+	b=XGPc1fH24U8sLQ1R8kdcHmCvlNzNCT38b1k/ZuVgRNAQOxwbC0U1jL8vAFzRPT/AOkJ4
+	 QNOz4XrFRG6KDxAm2pMx5JufjNc6X7jq1nGHHLTzFhvLqZTSi00SDJ4SjMjdct5MjzWD+
+	 /SdpaG7JLyD6pAAtaHNQa2T81LhOrd9e3fQDyfD3+wU9Xj/LL6uvGHCsqEyOyCl73MkhS
+	 6P6K7y6EqtvbmIsoOd4lyyVnzcMTC2xk0ZSzjRZmRju7z1WZv1jr4CeegCqG1Tr24d6TH
+	 ysWvGX019v3zjRZB/NAmNXWiRyllf1UIV5Af6iKLD1lorfnFH7k00sbfh4YrgUZfPrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gu46E5J9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWS4J0zk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F28C4606A31A
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 12:14:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7693F606A31A
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 12:15:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gu46E5J9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8C8F1F00897;
-	Wed,  2 Dec 2026 12:14:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWS4J0zk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A0321F0089C;
+	Wed,  2 Dec 2026 12:14:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796213697;
-	bh=60FI0n+WLLuLhNf9HZDgHIM40Bu90HVJhUdueioM/4w=;
+	s=k20260515; t=1796213701;
+	bh=WIWqd/BNT2N/v/BMCA6uGhTOMIa8Bc1N4tHAIa/Ml6A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Gu46E5J9je7FlbflR6nQ+jmz7r6o+0jAxV9rmANtIicf3GGSW3Ws7DivzPBhI8ryp
-	 uxi13O9ZqPHjMnY4ChsbCKBSgK2OCKq2tLGdkOz219NIbserG7iBCeZQX2D/u6sZzi
-	 Ix5J5z81BauXqTKm2KJ+T5rSTRnSBqo0dLOYcwp7EvdqTuI67H9dTqwKV+9oXnZ4FY
-	 QHPAe9da6VQuaJWcVE/3cAt3I9NOUDeHEOXzELUDsCU+FD6ncZxk+m5m9ruvyypOIv
-	 MKO/HuCThyilrOkglJln/jYlniaiVEJq5TeGeCgGZr+yyU+471hLEcVuNUSklWId7y
-	 Gr9nhGsTO259w==
+	b=nWS4J0zkBNmrLmQ5GwSG2yuT0vZCqPaWksW/a86sGOy5xFkerzDDEfISwmIUcNB4C
+	 KgqArL2Gzk6JaFZffBO6MMuQS3yGFFlp8JIhxlhuOnd2m0C7IMZyNw/cNenHrCam65
+	 ulZemt3uy0Qb2GKKGON1kzAhiL3mSA3NTB4n+1Rbhka6Az4EhpqnkgYKpzEvD0hE9Q
+	 VgFmqd6fUiMbsJ9+/2286OmTutpKSSTylV/lXF7CEOpQlxkstxAqt91UnEzTe1ZqKF
+	 UsaReGvwPlNuETNgFh6Q+QAcSreX8px8tBARBup1p5g4nrlsSZ8Tfh5XTmRua19GAf
+	 QlYOYMZqtOkkw==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
 To: Namhyung Kim <namhyung@kernel.org>
 Cc: Ingo Molnar <mingo@kernel.org>,
@@ -51,9 +51,9 @@ Cc: Ingo Molnar <mingo@kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Athira Rajeev <atrajeev@linux.ibm.com>
-Subject: [PATCH v3 03/18] perf tests sched: Exercise the sched views and options
-Date: Wed,  2 Dec 2026 09:14:19 -0300
-Message-ID: <20261202121434.2224-4-acme@kernel.org>
+Subject: [PATCH v3 04/18] perf tests help: Add a basic perf help test
+Date: Wed,  2 Dec 2026 09:14:20 -0300
+Message-ID: <20261202121434.2224-5-acme@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261202121434.2224-1-acme@kernel.org>
 References: <20261202121434.2224-1-acme@kernel.org>
@@ -70,252 +70,103 @@ Content-Transfer-Encoding: 8bit
 
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-The test pipes the map, latency and timehist output to grep, which
-stops reading at the first match, so the command is killed by
-SIGPIPE before it produces the rest of its output.  It also passes
---no-inherit, a no-op since perf sched record always records CPU
-wide and inherit is cleared for CPU wide targets.
-
-Capture the output first, drop --no-inherit and add the map,
-latency and timehist options along with schedstat record, report and
-diff coverage.
+perf help and its -a option were not exercised by the suite.  Check the
+common command list and the command directory listing.
 
 Reviewed-by: Athira Rajeev <atrajeev@linux.ibm.com>
 Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 ---
- tools/perf/tests/shell/sched.sh | 164 +++++++++++++++++++++++---------
- 1 file changed, 121 insertions(+), 43 deletions(-)
+ tools/perf/tests/shell/help.sh | 80 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 80 insertions(+)
+ create mode 100755 tools/perf/tests/shell/help.sh
 
-diff --git a/tools/perf/tests/shell/sched.sh b/tools/perf/tests/shell/sched.sh
-index 113df962a51c878f..cc7b4d1191877771 100755
---- a/tools/perf/tests/shell/sched.sh
-+++ b/tools/perf/tests/shell/sched.sh
-@@ -11,12 +11,17 @@ fi
- 
- err=0
- perfdata=$(mktemp /tmp/__perf_test_sched.perf.data.XXXXX)
-+statsdata=$(mktemp /tmp/__perf_test_sched.stats.XXXXX)
-+schedout=$(mktemp /tmp/__perf_test_sched.out.XXXXX)
- PID1=0
- PID2=0
- 
- cleanup() {
-   rm -f "${perfdata}"
-   rm -f "${perfdata}".old
-+  rm -f "${statsdata}"
-+  rm -f "${statsdata}".old
-+  rm -f "${schedout}"
- 
-   trap - EXIT TERM INT
- }
-@@ -56,90 +61,163 @@ cleanup_noploops() {
-   kill "$PID1" "$PID2" || true
- }
- 
-+run_sched() {
-+  local desc="$1" expect="$2"
+diff --git a/tools/perf/tests/shell/help.sh b/tools/perf/tests/shell/help.sh
+new file mode 100755
+index 0000000000000000..b7279a97a5615193
+--- /dev/null
++++ b/tools/perf/tests/shell/help.sh
+@@ -0,0 +1,80 @@
++#!/bin/bash
++# perf help tests
++# SPDX-License-Identifier: GPL-2.0
 +
-+  shift 2
-+  echo "Sched ${desc}"
-+  if ! perf sched "$@" > "${schedout}" 2>&1
-+  then
-+    echo "Sched ${desc} [Failed: perf sched failed]"
-+    cat "${schedout}"
-+    err=1
-+    return
-+  fi
-+  if [ -n "${expect}" ] && ! grep -q "${expect}" "${schedout}"
-+  then
-+    echo "Sched ${desc} [Failed: missing '${expect}']"
-+    cat "${schedout}"
-+    err=1
-+    return
-+  fi
-+  echo "Sched ${desc} [Success]"
++set -e
++
++err=0
++out=$(mktemp /tmp/__perf_test_help.out.XXXXX)
++exec_path=
++
++cleanup() {
++	rm -f "${out}"
++	[ -z "${exec_path}" ] || rm -rf "${exec_path}"
++
++	trap - EXIT TERM INT
 +}
 +
- test_sched_record() {
-   echo "Sched record"
- 
-   start_noploops
- 
--  perf sched record --no-inherit -o "${perfdata}" sleep 1
-+  if ! perf sched record -o "${perfdata}" sleep 1
-+  then
-+    echo "Sched record [Failed: perf sched record failed]"
-+    err=1
-+  fi
- 
-   cleanup_noploops
- }
- 
- test_sched_latency() {
--  echo "Sched latency"
--
--  if ! perf sched latency -i "${perfdata}" | grep -q perf-noploop
--  then
--    echo "Sched latency [Failed missing output]"
--    err=1
--  fi
-+  run_sched "latency" "perf-noploop" latency -i "${perfdata}"
- }
- 
- test_sched_latency_histogram() {
--  echo "Sched latency histogram"
-+  run_sched "latency histogram" "Latency Distribution Histogram" \
-+    latency -H -i "${perfdata}"
-+  run_sched "latency linear histogram" "Latency Distribution Histogram" \
-+    latency --histogram --hist-mode linear -i "${perfdata}"
++trap_cleanup() {
++	echo "Unexpected signal in ${FUNCNAME[1]}"
++	cleanup
++	exit 1
 +}
- 
--  if ! perf sched latency -H -i "${perfdata}" | grep -q "Latency Distribution Histogram"
--  then
--    echo "Sched latency histogram [Failed missing log histogram]"
--    err=1
--  fi
-+test_sched_latency_options() {
-+  run_sched "latency sort" "perf-noploop" latency -s max -i "${perfdata}"
-+  run_sched "latency per pid" "perf-noploop" latency -p -i "${perfdata}"
-+  run_sched "latency cpu filter" "" latency -C 0 -i "${perfdata}"
-+  run_sched "latency time filter" "perf-noploop" latency --time 0, -i "${perfdata}"
-+}
- 
--  if ! perf sched latency --histogram --hist-mode linear -i "${perfdata}" | grep -q "Latency Distribution Histogram"
--  then
--    echo "Sched latency histogram [Failed missing linear histogram]"
--    err=1
--  fi
-+test_sched_script() {
-+  run_sched "script" "perf-noploop" script -i "${perfdata}"
- }
- 
--test_sched_latency_time() {
--  echo "Sched latency time filter"
-+test_sched_map() {
-+  run_sched "map" "perf-noploop" map -i "${perfdata}"
-+}
- 
--  if ! perf sched latency --time 0, -i "${perfdata}" | grep -q perf-noploop
--  then
--    echo "Sched latency time filter [Failed missing output]"
--    err=1
--  fi
-+test_sched_map_options() {
-+  run_sched "map compact" "" map --compact -i "${perfdata}"
-+  run_sched "map color" "" map --color-pids "${PID1}" --color-cpus 0 \
-+    --cpus 0 -i "${perfdata}"
-+  run_sched "map task name" "" map --task-name perf-noploop -i "${perfdata}"
-+  run_sched "map fuzzy name" "" map --task-name noploop --fuzzy-name \
-+    -i "${perfdata}"
- }
- 
--test_sched_script() {
--  echo "Sched script"
-+test_sched_timehist() {
-+  run_sched "timehist" "perf-noploop" timehist -i "${perfdata}"
++trap trap_cleanup EXIT TERM INT
++
++test_help_commands() {
++	echo "perf help commands test"
++	if ! perf help > "${out}" 2>&1; then
++		echo "perf help commands test [Failed: perf help failed]"
++		cat "${out}"
++		err=1
++		return
++	fi
++	if ! grep -q "The most commonly used perf commands are" "${out}"; then
++		echo "perf help commands test [Failed missing command list]"
++		cat "${out}"
++		err=1
++		return
++	fi
++	if ! grep -q "See 'perf help COMMAND'" "${out}"; then
++		echo "perf help commands test [Failed missing help hint]"
++		err=1
++		return
++	fi
++	echo "perf help commands test [Success]"
 +}
 +
-+test_sched_timehist_options() {
-+  run_sched "timehist summary" "Runtime summary" timehist --summary -i "${perfdata}"
-+  run_sched "timehist wakeups" "awakened:" timehist -w -i "${perfdata}"
-+  # Both noploop workloads are pinned to CPU 0, so no migration event
-+  # is guaranteed to be recorded; just check that -M runs.
-+  run_sched "timehist migrations" "" timehist -M -i "${perfdata}"
-+  run_sched "timehist idle" "Idle-time summary" timehist -I --summary -i "${perfdata}"
-+  run_sched "timehist state" "sch delay" \
-+    timehist --state --show-prio -V -P -i "${perfdata}"
-+  run_sched "timehist call graph" "" timehist -g --max-stack 3 -i "${perfdata}"
-+  run_sched "timehist pid filter" "" timehist -p "${PID1}" -i "${perfdata}"
-+  run_sched "timehist prio filter" "" timehist --show-prio --prio 0 -i "${perfdata}"
-+  run_sched "timehist with summary" "perf-noploop" timehist -S -i "${perfdata}"
-+}
- 
--  if ! perf sched script -i "${perfdata}" | grep -q perf-noploop
-+test_sched_stats_live() {
-+  echo "Sched stats live"
-+
-+  ret=0
-+  timeout -s INT -k 5 3 perf sched stats > "${schedout}" 2>&1 || ret=$?
-+  if [ "${ret}" != 0 ] && [ "${ret}" != 124 ]
-   then
--    echo "Sched script [Failed missing output]"
-+    echo "Sched stats live [Failed: perf sched stats failed]"
-+    cat "${schedout}"
-     err=1
-+    return
-   fi
--}
- 
--test_sched_map() {
--  echo "Sched map"
--
--  if ! perf sched map -i "${perfdata}" | grep -q perf-noploop
-+  if ! grep -q "Description" "${schedout}"
-   then
--    echo "Sched map [Failed missing output]"
-+    echo "Sched stats live [Failed missing output]"
-     err=1
-+    return
-   fi
-+  echo "Sched stats live [Success]"
- }
- 
--test_sched_timehist() {
--  echo "Sched timehist"
--
--  if ! perf sched timehist -i "${perfdata}" | grep -q perf-noploop
-+test_sched_stats_record() {
-+  if ! perf sched stats record -o "${statsdata}" sleep 1
-+  then
-+    echo "Sched stats record [Failed: perf sched stats record failed]"
-+    err=1
-+    return
-+  fi
-+  if [ ! -s "${statsdata}" ]
-   then
--    echo "Sched timehist [Failed missing output]"
-+    echo "Sched stats record [Failed: no data file]"
-     err=1
-+    return
-   fi
-+  echo "Sched stats record [Success]"
++test_help_all() {
++	echo "perf help -a test"
++	# "available perf commands in" is printed only when the exec path holds
++	# perf-* commands, which a build tree does not have. Give help -a a
++	# temporary exec path with a dummy command to look for.
++	exec_path=$(mktemp -d /tmp/__perf_test_help_exec.XXXXXX)
++	printf '#!/bin/sh\n' > "${exec_path}/perf-dummy"
++	chmod +x "${exec_path}/perf-dummy"
++	if ! PERF_EXEC_PATH="${exec_path}" perf help -a > "${out}" 2>&1; then
++		echo "perf help -a test [Failed: perf help -a failed]"
++		cat "${out}"
++		err=1
++		return
++	fi
++	if ! grep -q "available perf commands in" "${out}"; then
++		echo "perf help -a test [Failed missing command directory]"
++		cat "${out}"
++		err=1
++		return
++	fi
++	if ! grep -q "  dummy" "${out}"; then
++		echo "perf help -a test [Failed missing command from exec path]"
++		cat "${out}"
++		err=1
++		return
++	fi
++	echo "perf help -a test [Success]"
 +}
 +
-+test_sched_stats_report() {
-+  run_sched "stats report" "Description" stats report -i "${statsdata}" -C 0 -v
-+}
++test_help_commands
++test_help_all
 +
-+test_sched_stats_diff() {
-+  run_sched "stats diff" "" stats diff "${statsdata}" "${statsdata}"
- }
- 
- test_sched_record
- test_sched_latency
- test_sched_latency_histogram
--test_sched_latency_time
-+test_sched_latency_options
- test_sched_script
- test_sched_map
-+test_sched_map_options
- test_sched_timehist
-+test_sched_timehist_options
-+
-+# perf sched stats needs /proc/schedstat, which CONFIG_SCHEDSTATS=n
-+# kernels do not expose; the record path checks for it but the stats
-+# commands do not.
-+if [ -r /proc/schedstat ]; then
-+  test_sched_stats_live
-+  test_sched_stats_record
-+  test_sched_stats_report
-+  test_sched_stats_diff
-+else
-+  echo "Sched stats [Skipped: no /proc/schedstat]"
-+fi
- 
- cleanup
- exit $err
--
++cleanup
++exit $err
 -- 
 2.56.0
 
