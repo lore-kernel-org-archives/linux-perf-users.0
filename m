@@ -1,90 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796218258;
-	b=0lQnrYN8/5tCWQbAQ6qGLveB/r2fTv99Kdj8QXyijkoCQ7o+Q0A72Mhvz1ZMwKLYhD29
-	 OfFlB6mcmMy4N824hZU1WUXHkH1kqgzD3kg/TNpFAGoypQG2aiJM9fvtywHGBwRaYuqdr
-	 jNli5aHJnMQcMi5efUHK4IxH6BHXWAbncGUDCP3qKyInX1PyIVM34J4oSi9JabAbjsBrV
-	 uu40+tM/fHXi07lhag7BLdZ6hxx3hTLy+7kU0LM9+44bugyQnQGnZbfrK5v2SjU52VsLq
-	 loSmhenlA7o5lAZ95ZCcw3ygHVgLvwvpX50H2rt196C6M2rVBDh+0B1baNRneywz6rg==
+	t=1796218400;
+	b=kiJa1g8o5hDb/60QXyQzSBqMTUMGuWBs7mUuMUT+rDu8jgKQNm/lGv0gj1vYUh6GveDV
+	 hILOI4C1yHgeyVzXprrnHNgZycuV+hM4zqD8wcFCnvaNYTjtnrvMwWsJ+jKzjEzSeLSiw
+	 u6GFacwW++LAbnsV3Cij/dyvhde5eeG3lTt4yLzQTh3BV3LJe+SWD+nNl39HgGMSmzW48
+	 UxdMExuCEvKRQYZwyeGJ/CMRRmmfGpMK72oRSAnSvn0e2Odk/W7U3H4DIhmOtl/POTonh
+	 aVPxMqKkejrKvtpKdSGk80mTSfTrFUyuMy0PaJnXHB3Ncc7TIf8wmhB3q38pj2dzFbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796218258;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=UtEd2CrJgJmu4q8RrFinVAuztUYFtp8TbPz98ZYl3JQ=;
-	b=mhQbJTuk+S11fbzska2LEHHjoMkNJGl2cfuOnB74HyWKLHJMlEpK23wBPDSpOGJ+AKzL
-	 oLn8D/ScRcJtTXvlqxzOASgZc1AuO5wPlY3WvcMX2maKicZeSzRPKG9S1xBlF+9UOD3p0
-	 0UxdaSVa/u74WUcJYYMtybnd1E7lLHkzb30VnEBm1+4f6hHvvOYJiV9BXgwXg9RNMSwne
-	 7/OCxzLQ1+Aw2xB0GHA9wLmWxx0KQAj55aWpfAmiNz6gdyWxhY9zVbwHTJlwNOg61FUcZ
-	 ZGsbFu9x0uScDVmzNyp5VFQPtYj/TFAp209pQ70oQ0pAjb+nkNVhYis/kOCWS9b8+dA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796218400;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=WeM1VafyU081F26uQua432FKgi3xVR7OO1ip5I2sLf4=;
+	b=uFnBLWBLo1+Dq16vpa8hwneGTGaBcO15mHBqc2mod7RQva9Z43fK+ZpukihUNNjBFMh6
+	 1XS+QuaFtfF4Vcd5Mx/9mGe36k4omLIUdH6POzk8cGNOPAO4bpvu01lmdJmxL8junYhVO
+	 /GAKdz0aOUyJYWIHiYua2t1B4gIF1NNmaw63LLGBjDRQOCQafmer0exVTEYz0+ngxDS5V
+	 fnTysDmW2x643+ATGQyuL0Kp5W8BgUJphBSbMmuL1Oa5LdXwY3KzBKrEGnEZPMNEtyqxb
+	 BJCCoFIXbEVp/XNZXEK8fVsMJvH/gSZ0vPkWPjsFvV5GVFRZ7qwDECohnQqBsSeHF5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HONSmpaD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=s9+loznD;
+	arc=none smtp.remote-ip=216.40.44.11
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DC32606A31A;
-	Wed,  2 Dec 2026 13:30:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D17E606A31A;
+	Wed,  2 Dec 2026 13:33:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D17E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HONSmpaD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02EE81F00897;
-	Wed,  2 Dec 2026 13:30:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796218258;
-	bh=UtEd2CrJgJmu4q8RrFinVAuztUYFtp8TbPz98ZYl3JQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=HONSmpaDCW1Kv9WV9bFP+NKBj+/DAxyS09EZbkNU5nqeC2IaiElB8ZCNGpQkx/6Xc
-	 eapPE46lqm1U2hE5Z7kY7vw9DK7aNEAoitePWbFI+18kK+bucpPNSZv1f1UT7LSWmp
-	 UtIDUF9cf9LEE3QyLyZAT9aJRknfLrc40y1RR3JEoSIWIlyD44icx0NntFVNDPYhxE
-	 pySQQ9SyX6ClnrGVMrokMG+lEyjhVYulnFZFl77fjSue01KA75NILKgs3r9e+gM1Kt
-	 oDfJFzHM809cKKFTOscm1VSVVqC/B4MK8aeYNe4sOj/pAoTrslK21tbydLKtPU9rqm
-	 VfTg1/Zc6aC4Q==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xYkQB-000000067ta-1Xc1;
-	Wed, 02 Dec 2026 13:30:55 +0000
-Date: Wed, 02 Dec 2026 13:30:54 +0000
-Message-ID: <86cxrjyfld.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Oliver Upton <oupton@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Neal Gompa <neal@gompa.dev>,
-	Radu Rendec <radu@rendec.net>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	asahi@lists.linux.dev,
-	linux-perf-users@vger.kernel.org
-Subject: Re: [PATCH 1/4] KVM: arm64: Track IRQ and FIQ exceptions separately
-In-Reply-To: <20261201204502.1813335-2-oupton@kernel.org>
-References: <20261201204502.1813335-1-oupton@kernel.org>
-	<20261201204502.1813335-2-oupton@kernel.org>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=s9+loznD
+Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 0CD5D12032B;
+	Wed,  2 Dec 2026 13:33:14 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf05.hostedemail.com (Postfix) with ESMTPA id 744D620011;
+	Wed,  2 Dec 2026 13:33:00 +0000 (UTC)
+Date: Wed, 2 Dec 2026 08:32:59 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: James Houghton <jthoughton@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro
+ <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>, Sean
+ Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
+ Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, David
+ Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo
+ Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+ <dave.hansen@linux.intel.com>, x86@kernel.org, Catalin Marinas
+ <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Paul Walmsley
+ <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
+ <aou@eecs.berkeley.edu>, Madhavan Srinivasan <maddy@linux.ibm.com>, Chris
+ Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen
+ <dinguyen@kernel.org>, Simon Schuster <schuster.simon@siemens-energy.com>,
+ David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko
+ <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya
+ Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, Matt Bobrowski
+ <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, Arnaldo
+ Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org,
+ linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
+ bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+Subject: Re: [PATCH v2 07/12] tracing: Don't read user memory without an mm
+Message-ID: <20261202083259.6a20484c@gandalf.local.home>
+In-Reply-To: <20261202023920.595207-8-jthoughton@google.com>
+References: <20261202023920.595207-1-jthoughton@google.com>
+	<20261202023920.595207-8-jthoughton@google.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -93,48 +82,48 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: oupton@kernel.org, catalin.marinas@arm.com, will@kernel.org, sven@kernel.org, j@jannau.net, tglx@kernel.org, peterz@infradead.org, mingo@redhat.com, acme@kernel.org, namhyung@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, mark.rutland@arm.com, neal@gompa.dev, radu@rendec.net, alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com, adrian.hunter@intel.com, james.clark@linaro.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, asahi@lists.linux.dev, linux-perf-users@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 744D620011
+X-Stat-Signature: wzugs7xuad5kfzjkauh7wfc94fk64ioe
+X-Rspamd-Server: rspamout03
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX19MRORN6/8+1a4i4bqG8fwkcD3Xf0wZPEw=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=WeM1VafyU081F26uQua432FKgi3xVR7OO1ip5I2sLf4=; b=s9+loznDyGSJ9jaNFlatjjsk4X99OuMMP6j4/NUNAqYSoYAvLTmTbjavJu/QbqaLTmiKz5dXbyVBM+WcK1qEpOy8SYcQmdCeRwYG2CnQRGs6CknrmIzpb6VgMp2qm9NKVMKQZGPdmrNW+2/pdTlEwMF5RaEAOsB5yA13TSXSuMs=
+X-HE-Tag: 1796218380-486511
+X-HE-Meta: U2FsdGVkX1+mbVAGsuSbuB06S6ngxVQulKjCKCWIPlVBs0cDG38L9kzvXJaw12Qa5x+nqtumE00qPr35US20Xi9Fm72HsobkBMSUudPBic2t5cMrDBDDNr1X2nJb26PFtEvREJtZD5f5lYZEnRmlZ9JtVsOHNHjt2HQ9f0U9wSmHjxNhuVEqLSXMrwS1ckMYno/8VIs8JIMDk4wdL/sLx9Y8N/wdXy54q8UpAkcrtcsqR19uSJ2wEgIuu+NeJJucGMkZT1b3TFIo99qsKKE+cThxwmNJ/m8h1YFqmHbltlywUlhafVRQZz7UkMkrF+nDOZA/JeA84DOIsWAtJTFkVP2ON4YuN42y
 
-On Tue, 01 Dec 2026 20:44:59 +0000,
-Oliver Upton <oupton@kernel.org> wrote:
+On Wed,  2 Dec 2026 02:39:14 +0000
+James Houghton <jthoughton@google.com> wrote:
 
-[...]
+>  #ifdef CONFIG_ARCH_HAS_NON_OVERLAPPING_ADDRESS_SPACE
+> -		if ((unsigned long)str_val < TASK_SIZE)
+> -			ret = strncpy_from_user_nofault(str_field, (const void __user *)str_val, STR_VAR_LEN_MAX);
+> -		else
+> +		if ((unsigned long)str_val < TASK_SIZE) {
+> +			/*
+> +			 * Synthetic events may fire in any context, including
+> +			 * kernel threads, which have no user memory to read.
+> +			 */
+> +			if (unlikely(!current->mm))
+> +				ret = -EFAULT;
+> +			else
+> +				ret = strncpy_from_user_nofault(str_field,
+> +						(const void __user *)str_val,
+> +						STR_VAR_LEN_MAX);
+> +		} else
+>  #endif
 
-> diff --git a/arch/arm64/kvm/hyp/entry.S b/arch/arm64/kvm/hyp/entry.S
-> index 9709905f21b5..7d38bae49d31 100644
-> --- a/arch/arm64/kvm/hyp/entry.S
-> +++ b/arch/arm64/kvm/hyp/entry.S
-> @@ -48,7 +48,13 @@ alternative_else_nop_endif
->  	// synchronization event so that callers don't need ISBs for anything
->  	// that would usually be synchronized by the ERET.
->  	isb
-> +
-> +	// Both a FIQ and IRQ could be pending. Arbitrarily give precedence
-> +	// to reporting a pending FIQ.
->  	mov	x0, #ARM_EXCEPTION_IRQ
-> +	mov	x2, #ARM_EXCEPTION_FIQ
-> +	tst	x1, #ISR_EL1_F
-> +	csel	x0, x2, x0, ne
+Instead of adding all these crazy checks, and then we need to play
+whack-a-mole when we add a new one that triggers the warning, can't you add
+a helper function for this?
 
-I think this has the potential of going wrong on an NMI capable
-platform.  Not that we support that yet, but it is around the corner.
-I also wonder if we should simply re-encode the exception types to
-better align with ISR_EL1. In any case, something like:
+	strncpy_from_user_trace_nofault()?
 
-	orr	x1, x1, x1, lsr #(ISR_EL1_FS_SHIFT - ISR_EL1_F_SHIFT)
-	tst	x1, #ISR_EL1_F
-	csel	x0, x2, x0, ne
+Where it can be used by places that do not care if there's an current->mm or not.
 
-should do the trick.
+If you are reading user space for tracing purposes, it may be done from a
+kernel thread too, and that's not a bug. It should simply return -EFAULT.
 
-Thanks,
-
-	M.
-
--- 
-Without deviation from the norm, progress is not possible.
+-- Steve
