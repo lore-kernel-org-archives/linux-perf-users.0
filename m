@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215440;
-	b=t6IFFwnFeZR1Eutgyrd4/6l+iwx9w7AvJRecctF3/LsJm2LTmkSLgzlAor+q7R4rneM/
-	 bcIoXcg51K4OASYGACpWxwLlcP+859J0itqye/vVy7jbR2pvWwu6xpEHmVBWVpgm/GYjZ
-	 RnfJAEDLAUu+R7KTlX8fvaOsNwYR4y4nsc4il1E0SYrepDgN4bqnPFsYi+4GKG2Yp3oHe
-	 wjOvgGqclZFd5LiQ32TyWb8wd+PnaCWS5EhgNpnXNs8fAuWCN1OVAWg10eKNzJGgIKHJ1
-	 SPILWVS0bVR7wSPHOvjZZuCxDD3RVxlDVBmY4RlS+h+7zA3d3egpRrVsUOjDMrIvcJw==
+	t=1796215451;
+	b=W5V4Z4WsX+KHYukdHtPrqSYA0JDVD5OjVdy0Z7Q3XOQUryR+uo9L2TX7q4ljsKhT8PVw
+	 5pdEjkcu/lTBy44+6nPwh3sjLRz/rhBE9ssijlPX4HoaVHjh1SimX9TKWzj3ibCElMoOT
+	 O46lU0bb6/sLMq9T9qvHIP4VeXgN0qPck77DpUfQoAaJUD/vo+hPoLkT+Rv6QkcSE3LD+
+	 wttchtjBiqRN4ErQhOOShOh181izD2NjokTiLTFF3JA9vlOiobRYE8KteG2M/+Twq/zjh
+	 JdsBh+ZD+gfE4JRaKT0H0JWPq+b8ietwDu/LKIQ4vcBAWhfWo/OVeU49r2J8dE4F9Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215440;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=PbgD/zN5Eia+EFC+Uw+tRcrNa0qV7IVtmjvjpr7cAjs=;
-	b=uP1G21uzUVH3ywB2ZrNfpgrl6gZ8MZc4c9nq/dzINPKMiX/ozlZBFPNZYiwZCjVOJULc
-	 T1th+lNwMt/qYTV3xJaZ2udznlqVI9vH6oiEWQ/fT14N8MUB5DvuDfAg5bKHQslef5QP2
-	 bnkUTmglrqSRq/lD4htgMty9f4yXEV5+Vxng2KZX8dSqN2EYumaN0ys3iQ5ggN5KT9CDz
-	 2XgDO+JutkH7Ln50G4uoqtsjbPYYlHxfiBWRKco+bpPO5bSXVqtoxXCWPrlWxVrugvs3D
-	 R0wulA6EBdxhSxisRMLiWepHpqR6VfzzpNjMsPTW18TwGrsh92wgxtNQ4OKcV0/nXbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215451;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=8HsqVQZMAe2fTDJpOY6r5gAKuv1P4tcUYUijV5jPsFc=;
+	b=SVkRbn2creGKLc8Il3/4Ny/md7Vc2eajzLzp7zYhs0uuw61bX+qQfX6xhU4ROe8XVS+z
+	 nWpGzrdHIVmEWdYTddrVd0goJim0f/GIHn7pAMplTKGX0oKi5hJXtsYA/euDf3aAmev5t
+	 QIVPXcyLxR06kE8aWGn0NXs0eFRN+uH2WAZLHUigoF5shWMO1kDo1SuyJLWBSC2qfPFFZ
+	 7VOdiqMWPi6zeERnI9fn9YQHTCdoffG4q0jKOgWYHI/LFiknAhjFKW2Mc3VY+9BMf2zZB
+	 WAIf+O3yY9O/BOHagNJHLR2iydeMPmn5gobJzcZl553KIM8rmI+0msWE+eLaYUCg+1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=ej30GLpS;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=P4vkMUQa;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8339606A31A;
-	Wed,  2 Dec 2026 12:43:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8339606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED5D6606A32C
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 12:44:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED5D6606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=ej30GLpS
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=PbgD/zN5Eia+EFC+Uw+tRcrNa0qV7IVtmjvjpr7cAjs=; b=ej30GLpSoUwMoOirS1lLvDzvOP
-	HzLRMVH8LMA9GvBHsKVno1T9Q09IBTsUn8t8LABY2gFT87eEo4WQlquUOQ8zklLbbV8XMBEU0H4mX
-	68HpmsUBEERjqFpPTSwsXAN1glTfRDNKhrGXopWPLPSsjuScI3nsBXhimyc+iUOb2cAPTCn0tp3tC
-	Bk/JZljeqVNJ8r+df8euN16pNAzGHrPSsRZQwJRftScbO9hFBiAzHLoADo4jQEWSU0ZrPwIQAhdJ5
-	cewXfnzLLVylMO6h9JH/RnVgiUg1PxwXgx0y+FYHWlEuV11YsCAu771S0rU56Fk+cELzt8b7KaAL6
-	iY7ugYCw==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYjgU-0000000E8EF-3T9e;
-	Wed, 02 Dec 2026 12:43:42 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 9ADE3300428; Wed, 02 Dec 2026 13:43:41 +0100 (CET)
-Date: Wed, 2 Dec 2026 13:43:41 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Namhyung Kim <namhyung@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Athira Rajeev <atrajeev@linux.ibm.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Leo Yan <leo.yan@linux.dev>, Dmitry Vyukov <dvyukov@google.com>,
-	"Steinar H . Gunderson" <sesse@google.com>,
-	Stephen Brennan <stephen.s.brennan@oracle.com>,
-	Thomas Falcon <thomas.falcon@intel.com>,
-	linux-perf-users@vger.kernel.org, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 03/19] perf/uapi: Add BUILD_ID_OFFSET sample types to
- UAPI
-Message-ID: <20261202124341.GA677025@noisy.programming.kicks-ass.net>
-References: <20261125005108.1020003-1-irogers@google.com>
- <20261125005108.1020003-4-irogers@google.com>
- <20261125132512.GB2668804@noisy.programming.kicks-ass.net>
- <awdW_Al_OhIVCimV@google.com>
- <20261130193846.3582553-1-irogers@google.com>
- <20261201081435.GD2883950@noisy.programming.kicks-ass.net>
- <CAP-5=fUoXm-5=8-Oy4ri=v44+5LZF7Yrbj37QS_VE-By6-PApQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=P4vkMUQa
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AM8oC233491;
+	Wed, 2 Dec 2026 12:43:51 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=8HsqVQZMAe2fTDJpOY6r5gAKuv1P4tcUYUijV5jPs
+	Fc=; b=P4vkMUQaj437oCEdckR9jLHt1CNnWl2/Ap6OvpfswUe83UBUig/9i4Hpt
+	X/g9F4lnu4YmFhhk9nhXUoe8SHvoDkJ0BA5MI+qL1V2PK2bILtWwy2HnDYHP7zVp
+	zpT43xTF6EFl+Aw19XhwjYPZxXwMQPDccSJ98txbwutCZc6T2+lb01R3VFnz2ekO
+	kpAlg3hMGPBvWioCE/usc71Mp5Q8H3ETPmXGe6Ppf9tZqdZaoapMR70FYuYV9FVG
+	Lrc3+GpZMGKpdwWmlkPVlwBqXtIsx1LHkJ9SbUYiUg+RBVVYG9whdOJdzm13qT0g
+	1mDOPNU+b7QlT9P0cto57sZ7LiHEQ==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pku9jxd-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 12:43:50 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BXDus3858151;
+	Wed, 2 Dec 2026 12:43:50 GMT
+Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv3fvm-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 12:43:50 +0000 (GMT)
+Received: from smtpav06.fra02v.mail.ibm.com (smtpav06.fra02v.mail.ibm.com [10.20.54.105])
+	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2ChkbA54067588
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 2 Dec 2026 12:43:46 GMT
+Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id F0F2C2004B;
+	Wed,  2 Dec 2026 12:43:45 +0000 (GMT)
+Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5A77520040;
+	Wed,  2 Dec 2026 12:43:42 +0000 (GMT)
+Received: from localhost.localdomain (unknown [9.39.21.253])
+	by smtpav06.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  2 Dec 2026 12:43:42 +0000 (GMT)
+From: Athira Rajeev <atrajeev@linux.ibm.com>
+To: acme@kernel.org, jolsa@kernel.org, adrian.hunter@intel.com,
+        james.clark@linaro.org, tmricht@linux.ibm.com, maddy@linux.ibm.com,
+        irogers@google.com, namhyung@kernel.org, bradley.morgan@linux.dev
+Cc: linux-perf-users@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+        atrajeev@linux.ibm.com, hbathini@linux.vnet.ibm.com,
+        tejas05@linux.ibm.com, tshah@linux.ibm.com, sashiko-bot@kernel.org
+Subject: [PATCH V2 1/2] perf disasm powerpc: Don't use a string literal as the instruction name
+Date: Wed,  2 Dec 2026 18:13:36 +0530
+Message-Id: <20261202124337.10434-1-atrajeev@linux.ibm.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -92,46 +93,90 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAP-5=fUoXm-5=8-Oy4ri=v44+5LZF7Yrbj37QS_VE-By6-PApQ@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b101287 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=f4IBbExLPEGgho8q:21 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=ACtSHrE6y_D2awW9wAIA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1MCBTYWx0ZWRfX/2R3iwtPb5ic
+ yCp5UqxFTICEHo4Kh6vO9QLyJNvm+0kRGahvQKGtpSYoXrCavQlvwwWc9GYDb9DXIKOJ+pDrzck
+ T6XaTQN3E2FDQbX6LHcLCdlHyd14XRzCIJLTy7h9TIwFSFLpw6Sk+I4t7AH5X/Xb+Qpfrf6GEjA
+ 6/fOfGJsXWhL0CXSZkhDdW4SwQujT5ojK2ebtONz7ceCQzST1ZWhD/yuc6s24yyizXKLEb/0rNR
+ /rgj12Y9n0PaB8Es+PQ+gETn406+MXZrwFJajXaUmSkOMnJQapNpagCJxBoZIRZzTSHd7Ca302L
+ N+bbmFzYWnxGC428SW5nVH8oo/0YZAbw/ywq4qTpSxLUUTeSn1VUOPCXZMqXt+U6JFFM/X41tIW
+ cGnqYbvftuvAHwmYaJVYD8X9cIgYa5rLEsXQGp+nRzAvNeKe0RUGC9D8o3Y9NbE1cNJJmizMjjK
+ OJrmXuRP+PXGJXcx+tg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1MCBTYWx0ZWRfXzgXbDIJEblaz
+ HyTwYAw4J3RESMX90rPOu9ygMy//uP8pdYawQyLycIJE3hnai5UOvno61/GWSod945IL86JHwJC
+ 3H7xkKejw5gWuzkmHX3kv2ZU+idzyB4=
+X-Proofpoint-ORIG-GUID: tHuIjREKkNhzOknjKejcjgooBDrymcgF
+X-Proofpoint-GUID: myWq1S9Ya-WDoSJm19du-RTJtfnE9slb
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
+ suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1011
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612020050
 
-On Tue, Dec 01, 2026 at 09:10:49AM -0800, Ian Rogers wrote:
+When the disassembler isn't used, disasm_line__parse_powerpc() sets the
+instruction name to the string literal "".  That name is owned by the
+disasm_line. disasm_line__free() does zfree(&dl->ins.name), and
+check_ppc_insn() replaces it with a strdup()ed name when the raw
+instruction is a memory or arithmetic one.
 
-> Relying on MMAP2 sideband only gives new mappings; for system-wide
-> profiling, perf still has to crawl /proc/<pid>/maps for every existing
-> task at startup and record every subsequent mmap/fork across the
-> machine, even for processes that are never sampled. On large
-> consolidated servers that overhead is substantial:
-> 
-> - For infrequent system-wide events (e.g. bus lock), synthesizing and
->   recording all system-wide mmaps dwarfs the cost and size of the
->   actual samples.
+For instructions that check_ppc_insn() doesn't name, the literal is
+passed to free(), which will make glibc abort with "free(): invalid
+pointer".
 
-Just make them fatal :-)
+Use a heap allocated empty string instead, so the name is always
+something that can be freed.  This also allows check_ppc_insn() to free
+the previous name before replacing it, which is done in a follow up
+patch to avoid leaking it.
 
-> - Even for high-frequency events like cycles, on a large server with
->   lots of consolidated work we see over half of perf.data consisting of
->   mmap events, and that share keeps growing as more work (including
->   guest VMs / containers) is consolidated onto larger machines.
+Fixes: 06dd4c5a561c ("perf annotate: Add disasm_line__parse() to parse raw instruction for powerpc")
+Reported-by: sashiko-bot@kernel.org
+Signed-off-by: Athira Rajeev <atrajeev@linux.ibm.com>
+---
+Changelog:
+V2 : This is a new update in V2 to address issue
+reported by Sashiko during review. disasm_line__parse_powerpc()
+sets the instruction name to string literal "" which could trigger
+invalid free() at later point
 
-> - On a loaded machine, just allocating the procfs inodes to scan
->   /proc/<pid>/maps at perf startup can trigger memory reclaim and
->   latency spikes -- worst when you are profiling a machine because it
->   is already under stress.
+ tools/perf/util/disasm.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-It seems perf doesn't even use procmap_query. But that would also
-suggest maybe extending procmap_query to query multiple/other pids. This
-would then immediately avoid having to allocate all those inodes.
+diff --git a/tools/perf/util/disasm.c b/tools/perf/util/disasm.c
+index 5b9bc94be55e..a1787a9c4bfd 100644
+--- a/tools/perf/util/disasm.c
++++ b/tools/perf/util/disasm.c
+@@ -908,10 +908,17 @@ static int disasm_line__parse_powerpc(struct disasm_line *dl, struct annotate_ar
+ 	if (name_raw_insn[0] == '\0')
+ 		return -1;
+ 
+-	if (disasm)
++	if (disasm) {
+ 		ret = disasm_line__parse(name, namep, rawp);
+-	else
+-		*namep = "";
++	} else {
++		/*
++		 * The name is freed in disasm_line__free() and may be replaced
++		 * by check_ppc_insn(), so it must be heap allocated.
++		 */
++		*namep = strdup("");
++		if (*namep == NULL)
++			return -1;
++	}
+ 
+ 	tmp_raw_insn = strndup(name_raw_insn, 11);
+ 	if (tmp_raw_insn == NULL)
+-- 
+2.52.0
 
-It also helps with latencies, since procmap_query doesn't lean quite so
-hard an mmap_lock, instead relying more on vma_lock (iiuc).
-
-I'm not sure there's something to be done about the volume of data
-though. Limiting scope and perhaps a better on-disk format might help --
-that is, do a string table for perf.data and have build_id[] and
-filename[] deduplicated or something. Also, sample_id contains redundant
-information, that could easily be 'fixed'.
-
-I hear this AI thing is good at finding patterns, perhaps you can use it
-to develop an efficient online compressor for this crud.
