@@ -1,71 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796208312;
-	b=z+0NzQaabrsdqX2eyq4gem+VnGC8IHj7TE1HsTWFPFYJIt5+mcfe2anfo7sx5BywOSqM
-	 yPSMb/InxFHFjYqx2mYOO8PV0ImQOwa+oExTcxElkFiBEb8TRWrfshBOQJVK21yxYNpKL
-	 Na+eYcsUYJKO8gfyCZtVEDUeO6e4dqxncKBQgjegBd4c6HCKYxSe7mrT1ONmNmnXYbuTq
-	 lEMkfVGFxRBOa0JkrMdj3Sc4QiWT1bFVwhSiFTGF4TROaRXY8KIltjJS8UG6yG0KQqIgi
-	 vrUI8bQXveS/2w/qg2863zVKijjXZdTIAb8Lac4bnzFHiUWlZcutsCmMUqjB1DaOXHA==
+	t=1796209334;
+	b=LfvHxm0MTGSz5ATAzqcmDFQK9g5rgaPgGHHRCBFCMN+Ce1QaQDk3I72kmkEkjFNz52bD
+	 J/L6vYuV0hloeh+OZsGm+u1JNR24LZcQpZi2yhHaTHRTEqi0e8A0gYc+9Vl+LHTYj/5A3
+	 wLR6bW5QCDNqzuKEgFI6zlsltsrXUbYUAFRsG5v7FTMRS7XwCAowSdt5ejV3PYu6FM48H
+	 msrci3Sq1VIwYyAZH3Lmq0V/48p4zq7J55iIgRtYBGnEAE8JNni0q2SKzwkdh45jkmuBF
+	 oDgpaPkew5sJjntId/q1UMu1u+mY9DYaGSL5NUw9ybcMcazjjRDShfR+c8hqqrKyg8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796208312;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=1pehrSATNGGUSGh/y4BX70Nq5r07orLVICKjEcGjeSU=;
-	b=KuabSUGq6f4NqPlYOGhXPjq6qO/5ec/ELeQDLpNXk1/Qo0KAmyGeMMJef8Zs7qkmwvqN
-	 uQ9MWDVx3CzEwtCZmi5filCIG0HdHdkxZwr53xNIaTLhHiLYf4WjUPUMeBjcDtJL0j2dg
-	 Jn8RefQafyl1D5ENJdEwk4Tk/ZqtLqj+/pw1B5AbpY1lsIMWYFE8s1WeJRHMlkqAVoWq+
-	 aMhlBDcqEOoa2z4ogQMdY/sAYCY2rv8IUkjfzGcpT5b3nE8wEQFu8ka8JdHBWuIm2+Frk
-	 jQmm0/FEZM19FKXwC++FyHYvEHTkfGCXai/my50EY2QRbBEiXj2TVOkb427yjAYzFbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209334;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GNSYAG4HEO7Q2psFLIEXatrPMJUzIwLtgewq1lI3x6Q=;
+	b=KH8VwG2krAQKWNggE5D8edF6sbV2nJ5gLVeGiNZ8NdphNGcbHPnINd2/7pX0L1JiqUMY
+	 7Bsg43TgIPVxpuodCAIoHpiOMKwC0Esa/tRJhNWShO1IVBUv0ZZUH5I2IOo0kGRo9WONa
+	 IOQuCtH12fg6jx837DK5/QHJYtS4kHi3aJuosXjS9hvgQRHXOR7ro0TH81HOKNc5a8Rdp
+	 xdzttZm2xh50BiuHSyom0vWxYEAwkdue0JuYUmF6jMe6iOPAxPffk1/26ig+WljkUnV7q
+	 DzhVmUsZfC1kda2c3Ain3mp7YOjH9kP1bnFbByN0d8NCgZknuTzq5w/F9oCQOkBxG9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=l5ri2Zrh;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oK+Bhps8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11D3A606A33F;
-	Wed,  2 Dec 2026 10:45:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11D3A606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451FC606A31A;
+	Wed,  2 Dec 2026 11:02:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=l5ri2Zrh
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=1pehrSATNGGUSGh/y4BX70Nq5r07orLVICKjEcGjeSU=; b=l5ri2ZrhLlCTEiNss65KeNOZkL
-	T8Oe0gmh0LgaR2zVuPDPmWQaIeFSi/3TBobesisf1qHReIkB/YBqTCR7BRczjk/EOSrAR/Cxn2kIc
-	poEaxDNnWIl3KcsBjuG/zL22zfk++sn43L3Gfsw3lGu0sYNXJiJc4kvE8eskMjNEv+Q7KtO2gXYlD
-	8t6UpfQGak2ndBp1qGxZ/o02fVyqJRdTE7TZnCMSRfr2iPveyv9gJ3/FDHmjceXD4wmT+tfQReXA0
-	5zWmuH97gNeD6/unjOb2Ka5fQHDJB0HNsJJwdj5NJJgGKV+1wKeHw7WcqulDG+jSYwmAQrTH4XbIa
-	n8gsoOwQ==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhpc-00000008ZGO-2lz8;
-	Wed, 02 Dec 2026 10:45:00 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id A6B0B300428; Wed, 02 Dec 2026 11:44:56 +0100 (CET)
-Date: Wed, 2 Dec 2026 11:44:56 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: JunYoung Lee <ljyoung04@gmail.com>
-Cc: Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] perf/core: Don't expose kernel page sizes to
- exclude_kernel events
-Message-ID: <20261202104456.GH2883950@noisy.programming.kicks-ass.net>
-References: <20261202063433.279947-1-ljyoung04@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oK+Bhps8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D26F71F00919;
+	Wed,  2 Dec 2026 11:01:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796209333;
+	bh=GNSYAG4HEO7Q2psFLIEXatrPMJUzIwLtgewq1lI3x6Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oK+Bhps8N28HY3+9/kzZ6tIwXLbtyJIX9fQFobK/9IE4PVslFk5WaLBJqjVMGkrmn
+	 jJP6xoWAq0WTCyVrq98buSDEKiaeeWo6Q5rhHtoIWW0ak0elBZYu11bJt/b+QLOfHA
+	 QnJBx2X0xamRnSWNCyIYacaDAe2i4lZM73Wk1y3+VEx6HhTwoOwt38bUz+Xx2EanPE
+	 OsrYmvb1cMC9D72LaeSKiakMLcch3ICyfkJC3HGRgTUvqYY8qJTKqHKCnyKKuQR6wf
+	 X+DYPnzJJeTbSVqep7syBdHgX8JqYN8VCvVJ4z+BgZs9TzF+avQ9G43NI2+PmV0yy0
+	 aUsxO3wnJ3mMw==
+Date: Wed, 2 Dec 2026 12:01:52 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, Rik van Riel <riel@surriel.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, 
+	Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Usama Arif <usama.arif@linux.dev>, 
+	Kiryl Shutsemau <kas@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Shrikanth Hegde <sshegde@linux.ibm.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Leon Romanovsky <leon@kernel.org>, SJ Park <sj@kernel.org>, 
+	Rakie Kim <rakie.kim@sk.com>, David Rientjes <rientjes@google.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	John Johansen <john.johansen@canonical.com>, Georgia Garcia <georgia.garcia@canonical.com>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	"Serge E. Hallyn" <serge@hallyn.com>, Mimi Zohar <zohar@linux.ibm.com>, 
+	Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, 
+	Eric Snowberg <eric.snowberg@oracle.com>, Fan Wu <wufan@kernel.org>, 
+	Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, 
+	damon@lists.linux.dev, linux-trace-kernel@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, apparmor@lists.ubuntu.com, linux-security-module@vger.kernel.org, 
+	linux-integrity@vger.kernel.org, selinux@vger.kernel.org
+Subject: Re: [PATCH v2 05/11] fs/coredump: convert vma_dump_size() to use
+ vma_flags_t
+Message-ID: <20261202-buche-abtropfen-uhrwerk-c21869630581@brauner>
+References: <20261124-late-2026-vma-flags-v2-0-bf3fade93064@kernel.org>
+ <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -75,128 +95,21 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261202063433.279947-1-ljyoung04@gmail.com>
+In-Reply-To: <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
 
-On Wed, Dec 02, 2026 at 03:34:33PM +0900, JunYoung Lee wrote:
-> PERF_SAMPLE_CODE_PAGE_SIZE and PERF_SAMPLE_DATA_PAGE_SIZE make
-> perf_prepare_sample() call perf_get_page_size() on data->ip and
-> data->addr. perf_get_page_size() walks the page tables of the current mm
-> (or init_mm) and returns the leaf size (0, 4K, 2M or 1G) of the mapping.
-> The address comes from the sample and is not range checked.
+On Tue, Nov 24, 2026 at 05:07:57PM +0000, Lorenzo Stoakes (ARM) wrote:
+> Replace use of the legacy vm_flags_t flags with vma_flags_t values when
+> determining how much of a VMA to dump.
 > 
-> With the default perf_event_paranoid=2, a user without CAP_PERFMON has
-> to set exclude_kernel, because perf_event_open() calls
-> perf_allow_kernel() whenever exclude_kernel is clear. The overflow path
-> then drops a sample only if exclude_kernel is set and user_mode(regs) is
-> false, so it checks the mode of the sampled frame, not the sampled
-> address. A user-mode frame can still carry a kernel address: a hardware
-> data breakpoint on the memory operand of an indirect "jmp *mem" traps
-> after the jump, so the user-mode trap frame already holds the kernel
-> jump target in RIP. data->ip is then a kernel address and its page size
-> is written into the sample.
+> The flags copied into struct core_vma_metadata remain legacy flags as they
+> are consumed by the binfmt handlers.
 > 
-> Reading back the leaf size of chosen kernel addresses is a KASLR oracle.
-> As an unprivileged user (uid 65534, no capabilities,
-> perf_event_paranoid=2) this located the kernel image base and the bases
-> of the direct map, the vmalloc area and vmemmap in about one second,
-> matching the values root can read. Reproduced on v6.12.118 and on a
-> v7.2-rc5 based kernel.
+> No functional change intended.
 > 
-> The same unchecked address can also hang a CPU on x86-64. The espfix
-> PMD entries are not writable, so pmd_bad() is true for them. For an
-> address in the espfix area pte_offset_map() rejects the pmd, prints
-> "bad pmd" and returns NULL, and perf_get_pgtable_size() retries. The
-> entry never changes, so the retry never ends, and it runs with
-> interrupts disabled. With the same unprivileged setup this flooded the
-> console with "bad pmd" messages and produced soft lockup and RCU stall
-> reports with the CPU stuck in this loop.
-> 
-> Make perf_get_page_size() return 0 for an address at or above
-> TASK_SIZE_MAX when the event has exclude_kernel set. Such an event is
-> not allowed to profile the kernel. Events with exclude_kernel cleared
-> passed perf_allow_kernel() at open time and still get kernel page sizes,
-> and user addresses are not affected.
-> 
-> Also make perf_get_pgtable_size() return 0 for a bad pmd instead of
-> retrying. pte_offset_map() rejects a bad pmd every time, so the retry
-> cannot make progress, also for events that may profile the kernel.
-> 
-> The problem was found, and this patch drafted, with the help of an AI
-> coding assistant (Claude).
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Reviewed-by: Lance Yang <lance.yang@linux.dev>
+> ---
 
-This is a cumbersome long Changelog for what is essentially a simple
-patch.
-
-
->  kernel/events/core.c | 23 ++++++++++++++++++++---
->  1 file changed, 20 insertions(+), 3 deletions(-)
-> 
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index 4ab3919ac..8c93d4bac 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
-> @@ -8698,6 +8698,14 @@ static u64 perf_get_pgtable_size(struct mm_struct *mm, unsigned long addr)
->  	if (pmd_leaf(pmd))
->  		return pmd_leaf_size(pmd);
->  
-> +	/*
-> +	 * pte_offset_map() rejects a bad pmd (for example an espfix entry)
-> +	 * every time, so the retry below would loop forever with interrupts
-> +	 * disabled.  Report size 0 instead.
-> +	 */
-> +	if (pmd_bad(pmd))
-> +		return 0;
-> +
->  	ptep = pte_offset_map(&pmd, addr);
->  	if (!ptep)
->  		goto again;
-
-This is a separate issue and should therefore be a separate patch.
-
-> @@ -8711,7 +8719,7 @@ static u64 perf_get_pgtable_size(struct mm_struct *mm, unsigned long addr)
->  	return size;
->  }
->  
-> -static u64 perf_get_page_size(unsigned long addr)
-> +static u64 perf_get_page_size(struct perf_event *event, unsigned long addr)
->  {
->  	struct mm_struct *mm;
->  	unsigned long flags;
-> @@ -8720,6 +8728,15 @@ static u64 perf_get_page_size(unsigned long addr)
->  	if (!addr)
->  		return 0;
->  
-> +	/*
-> +	 * Do not reveal kernel mappings to an event that may not profile the
-> +	 * kernel.  The overflow path checks user_mode(regs), not the sampled
-> +	 * value, and a user-mode frame can still carry a kernel address, for
-> +	 * example after a data breakpoint trap on an indirect jump.
-> +	 */
-> +	if (event->attr.exclude_kernel && addr >= TASK_SIZE_MAX)
-> +		return 0;
-> +
->  	/*
->  	 * Software page-table walkers must disable IRQs,
->  	 * which prevents any tear down of the page tables.
-> @@ -8968,12 +8985,12 @@ void perf_prepare_sample(struct perf_sample_data *data,
->  	 * but the value will not dump to the userspace.
->  	 */
->  	if (filtered_sample_type & PERF_SAMPLE_DATA_PAGE_SIZE) {
-> -		data->data_page_size = perf_get_page_size(data->addr);
-> +		data->data_page_size = perf_get_page_size(event, data->addr);
->  		data->sample_flags |= PERF_SAMPLE_DATA_PAGE_SIZE;
->  	}
->  
->  	if (filtered_sample_type & PERF_SAMPLE_CODE_PAGE_SIZE) {
-> -		data->code_page_size = perf_get_page_size(data->ip);
-> +		data->code_page_size = perf_get_page_size(event, data->ip);
->  		data->sample_flags |= PERF_SAMPLE_CODE_PAGE_SIZE;
->  	}
-
-I'm thinking this is doing things at the wrong level. If exclude_kernel
-then neither data->addr nor data->ip should be kernel to begin with.
-You're now randomly fixing up one consumer of that data.
-
-
+Reviewed-by: Christian Brauner <brauner@kernel.org>
