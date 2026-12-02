@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213702;
-	b=oQDK5W8HDrl4e7htGFkdejcskMuq3cptp5fdsmv7zjrolG7T3HFvY127/a/KZvY3XlHO
-	 0gHDJVl0OxNWlHop96wK8PoMTSBEYvhz1WXTbqLZ8XmgGe+oMBGfUe0sHbr1SyS3WclnU
-	 g79py7tX1zyP/bj3LNOWiwXgnxcCiIMjxqdujoHwLNE6Y1bYpdDGko6tmuzId5Fg9swhL
-	 K7G6URE1SGh5QTrMGCkbGh/gJmG3e93unAZR680h73IhlUuXT97ZAAOwNZ5O5qaOee+m4
-	 HeyAArv09koK7hmg5ZkMPedmQoFBvOnx+JM3Hs/ljJr5gBqdYAqNq4/uKZa08bzzjKw==
+	t=1796213706;
+	b=P06kRjVALMuvOMbpW/Wn0DFEd7X4jnc3wIsYyf6FBImD0p2Wo0TheBRnZTCkUEsLhty2
+	 8ztV0OhUHPWnzmtrOWdYwxBDY0dUP6mKOY9f67mrq588EYuOO0vOxoQdSSGtyW6H0ryd5
+	 JAWwRomdKx+8CICR3wdMkWwZAR6VGXZtwOmmenrekoh3rL39ZC0dX1kDnlR/V298HDYUD
+	 fyIftVYdyEWzXTJdfzgTBvnjJWbqH8VSsTvO3JTJaCdqs/civVjSoxs+OqyvaSMpCfVZ9
+	 a6oMcJxFosfDQs6NJwVn1iW3/zwEKc5vpYpvIY4jnXsGiKml2W8LFeH+AJCWVselROA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213702;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213706;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WIWqd/BNT2N/v/BMCA6uGhTOMIa8Bc1N4tHAIa/Ml6A=;
-	b=XGPc1fH24U8sLQ1R8kdcHmCvlNzNCT38b1k/ZuVgRNAQOxwbC0U1jL8vAFzRPT/AOkJ4
-	 QNOz4XrFRG6KDxAm2pMx5JufjNc6X7jq1nGHHLTzFhvLqZTSi00SDJ4SjMjdct5MjzWD+
-	 /SdpaG7JLyD6pAAtaHNQa2T81LhOrd9e3fQDyfD3+wU9Xj/LL6uvGHCsqEyOyCl73MkhS
-	 6P6K7y6EqtvbmIsoOd4lyyVnzcMTC2xk0ZSzjRZmRju7z1WZv1jr4CeegCqG1Tr24d6TH
-	 ysWvGX019v3zjRZB/NAmNXWiRyllf1UIV5Af6iKLD1lorfnFH7k00sbfh4YrgUZfPrA==
+	bh=BUHIPgchgtghdzQa8PzESd3SL8VDxPhhlVBbRLur6Hs=;
+	b=wQ97Z+sNNLGIoswao7T6mqcy1Ka2XmGd/484++MyBLmIJsV1+Gh78q7ATe1BUC/la9OW
+	 P0uwXc2mNHgGUwH0yHqK9pLXGr7Fo5zQ8DKDbT80wC7PvGL7a9g6DNao65HED82D85pB8
+	 dgmgGnawxETYB8GbCC6odEEGyOkANIeDOkqgxnH517Xd54qT8byGCs7vQWal7O4fqgJM7
+	 KLrZWc9b+1lIDH51y8bSgm/MugjD3VkfSrOszk/88RI0DRs9kqTW4GMuNnEM95qpHC0Id
+	 VrkwLnymknPurHPJPb5MLH+puBx6WiJdkov+Jmxqd8637/l2dhKKztjLhsT5Rf37IWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWS4J0zk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lw64djsV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7693F606A31A
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 12:15:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0783606A329
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 12:15:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWS4J0zk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A0321F0089C;
-	Wed,  2 Dec 2026 12:14:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lw64djsV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E08F21F00896;
+	Wed,  2 Dec 2026 12:15:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796213701;
-	bh=WIWqd/BNT2N/v/BMCA6uGhTOMIa8Bc1N4tHAIa/Ml6A=;
+	s=k20260515; t=1796213706;
+	bh=BUHIPgchgtghdzQa8PzESd3SL8VDxPhhlVBbRLur6Hs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nWS4J0zkBNmrLmQ5GwSG2yuT0vZCqPaWksW/a86sGOy5xFkerzDDEfISwmIUcNB4C
-	 KgqArL2Gzk6JaFZffBO6MMuQS3yGFFlp8JIhxlhuOnd2m0C7IMZyNw/cNenHrCam65
-	 ulZemt3uy0Qb2GKKGON1kzAhiL3mSA3NTB4n+1Rbhka6Az4EhpqnkgYKpzEvD0hE9Q
-	 VgFmqd6fUiMbsJ9+/2286OmTutpKSSTylV/lXF7CEOpQlxkstxAqt91UnEzTe1ZqKF
-	 UsaReGvwPlNuETNgFh6Q+QAcSreX8px8tBARBup1p5g4nrlsSZ8Tfh5XTmRua19GAf
-	 QlYOYMZqtOkkw==
+	b=lw64djsVPt8i+v6J11yr31pO85w7AOwg0BDLBVBOPY5n6WQY5mRJ9fM1yfYexPOuM
+	 +/H/wt6hD/MpbOy/x64CDDqkVgNiRbh78n20zQKcuawMxc6SWfED6YFQSnN9oTIG33
+	 rl2rXxrClJcSyqQOpJoIemZlPXbczhMHzRdnjDwYFaArlGRs4slj1l8aGhiNMa0FqK
+	 PFefRDTUAjsTz9zhVDvhP8zq1tuT9RVAfuJ2wp+9aCEqouQDNRjGIqnGMt6pmlACQ+
+	 o6G5d6xDMw3RH0hOyeVK6d9dJJvOMVYAW4mLZO6wA9dN9vah9FfcPNrPbOC+WFb0d3
+	 rg/Kbbp1cgArw==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
 To: Namhyung Kim <namhyung@kernel.org>
 Cc: Ingo Molnar <mingo@kernel.org>,
@@ -51,9 +51,9 @@ Cc: Ingo Molnar <mingo@kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Athira Rajeev <atrajeev@linux.ibm.com>
-Subject: [PATCH v3 04/18] perf tests help: Add a basic perf help test
-Date: Wed,  2 Dec 2026 09:14:20 -0300
-Message-ID: <20261202121434.2224-5-acme@kernel.org>
+Subject: [PATCH v3 05/18] perf tests config: Exercise the config file and list options
+Date: Wed,  2 Dec 2026 09:14:21 -0300
+Message-ID: <20261202121434.2224-6-acme@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261202121434.2224-1-acme@kernel.org>
 References: <20261202121434.2224-1-acme@kernel.org>
@@ -70,36 +70,42 @@ Content-Transfer-Encoding: 8bit
 
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-perf help and its -a option were not exercised by the suite.  Check the
-common command list and the command directory listing.
+Set, read back, update and list two variables under a private HOME,
+and check the --user/--system conflict and the invalid key errors.
+perf test exports PERF_CONFIG=/dev/null to the shell tests, unset it
+so perf config uses the private file.
 
 Reviewed-by: Athira Rajeev <atrajeev@linux.ibm.com>
 Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 ---
- tools/perf/tests/shell/help.sh | 80 ++++++++++++++++++++++++++++++++++
- 1 file changed, 80 insertions(+)
- create mode 100755 tools/perf/tests/shell/help.sh
+ tools/perf/tests/shell/config.sh | 134 +++++++++++++++++++++++++++++++
+ 1 file changed, 134 insertions(+)
+ create mode 100755 tools/perf/tests/shell/config.sh
 
-diff --git a/tools/perf/tests/shell/help.sh b/tools/perf/tests/shell/help.sh
+diff --git a/tools/perf/tests/shell/config.sh b/tools/perf/tests/shell/config.sh
 new file mode 100755
-index 0000000000000000..b7279a97a5615193
+index 0000000000000000..fc035bbec2e2ea18
 --- /dev/null
-+++ b/tools/perf/tests/shell/help.sh
-@@ -0,0 +1,80 @@
++++ b/tools/perf/tests/shell/config.sh
+@@ -0,0 +1,134 @@
 +#!/bin/bash
-+# perf help tests
++# perf config tests
 +# SPDX-License-Identifier: GPL-2.0
 +
 +set -e
 +
 +err=0
-+out=$(mktemp /tmp/__perf_test_help.out.XXXXX)
-+exec_path=
++tmpdir=$(mktemp -d /tmp/__perf_test_config.XXXXXX)
++out="${tmpdir}/out"
++
++# perf test exports PERF_CONFIG=/dev/null to the shell tests, use a
++# private HOME instead so the file written here is the one being read.
++unset PERF_CONFIG
++export HOME="${tmpdir}"
 +
 +cleanup() {
-+	rm -f "${out}"
-+	[ -z "${exec_path}" ] || rm -rf "${exec_path}"
++	rm -rf "${tmpdir}"
 +
 +	trap - EXIT TERM INT
 +}
@@ -111,59 +117,109 @@ index 0000000000000000..b7279a97a5615193
 +}
 +trap trap_cleanup EXIT TERM INT
 +
-+test_help_commands() {
-+	echo "perf help commands test"
-+	if ! perf help > "${out}" 2>&1; then
-+		echo "perf help commands test [Failed: perf help failed]"
++test_config_empty() {
++	echo "Empty config test"
++	if ! perf config --user --list > "${out}" 2>&1; then
++		echo "Empty config [Failed: perf config --user --list failed]"
 +		cat "${out}"
 +		err=1
 +		return
 +	fi
-+	if ! grep -q "The most commonly used perf commands are" "${out}"; then
-+		echo "perf help commands test [Failed missing command list]"
++	if [ -s "${out}" ]; then
++		echo "Empty config [Failed: unexpected output]"
 +		cat "${out}"
 +		err=1
 +		return
 +	fi
-+	if ! grep -q "See 'perf help COMMAND'" "${out}"; then
-+		echo "perf help commands test [Failed missing help hint]"
-+		err=1
-+		return
-+	fi
-+	echo "perf help commands test [Success]"
++	echo "Empty config [Success]"
 +}
 +
-+test_help_all() {
-+	echo "perf help -a test"
-+	# "available perf commands in" is printed only when the exec path holds
-+	# perf-* commands, which a build tree does not have. Give help -a a
-+	# temporary exec path with a dummy command to look for.
-+	exec_path=$(mktemp -d /tmp/__perf_test_help_exec.XXXXXX)
-+	printf '#!/bin/sh\n' > "${exec_path}/perf-dummy"
-+	chmod +x "${exec_path}/perf-dummy"
-+	if ! PERF_EXEC_PATH="${exec_path}" perf help -a > "${out}" 2>&1; then
-+		echo "perf help -a test [Failed: perf help -a failed]"
++test_config_set_get() {
++	echo "Config set and get test"
++	if ! perf config report.show-nr-samples=true call-graph.print-limit=5; then
++		echo "Config set [Failed: perf config failed]"
++		err=1
++		return
++	fi
++	if [ ! -s "${HOME}/.perfconfig" ]; then
++		echo "Config set [Failed: no config file]"
++		err=1
++		return
++	fi
++
++	if ! perf config --user report.show-nr-samples | grep -qx "report.show-nr-samples=true"; then
++		echo "Config get [Failed: wrong report.show-nr-samples]"
++		err=1
++		return
++	fi
++	if ! perf config --user call-graph.print-limit | grep -qx "call-graph.print-limit=5"; then
++		echo "Config get [Failed: wrong call-graph.print-limit]"
++		err=1
++		return
++	fi
++
++	if ! perf config --user --list > "${out}" 2>&1 ||
++	   ! grep -qx "report.show-nr-samples=true" "${out}" ||
++	   ! grep -qx "call-graph.print-limit=5" "${out}"; then
++		echo "Config list [Failed: missing variables]"
 +		cat "${out}"
 +		err=1
 +		return
 +	fi
-+	if ! grep -q "available perf commands in" "${out}"; then
-+		echo "perf help -a test [Failed missing command directory]"
++	if ! perf config --list > "${out}" 2>&1 ||
++	   ! grep -qx "report.show-nr-samples=true" "${out}"; then
++		echo "Config list [Failed: missing user variable in the merged view]"
 +		cat "${out}"
 +		err=1
 +		return
 +	fi
-+	if ! grep -q "  dummy" "${out}"; then
-+		echo "perf help -a test [Failed missing command from exec path]"
-+		cat "${out}"
++
++	if ! perf config report.show-nr-samples=false; then
++		echo "Config update [Failed: perf config failed]"
 +		err=1
 +		return
 +	fi
-+	echo "perf help -a test [Success]"
++	if ! perf config report.show-nr-samples | grep -qx "report.show-nr-samples=false"; then
++		echo "Config update [Failed: value not updated]"
++		err=1
++		return
++	fi
++	echo "Config set and get test [Success]"
 +}
 +
-+test_help_commands
-+test_help_all
++test_config_errors() {
++	echo "Config error test"
++	if perf config --user --system --list > "${out}" 2>&1; then
++		echo "Config error [Failed: --user --system succeeded]"
++		cat "${out}"
++		err=1
++		return
++	fi
++	if ! grep -q "only one config file at a time" "${out}"; then
++		echo "Config error [Failed: missing file option error]"
++		cat "${out}"
++		err=1
++		return
++	fi
++
++	if perf config nosection > "${out}" 2>&1; then
++		echo "Config error [Failed: invalid variable succeeded]"
++		cat "${out}"
++		err=1
++		return
++	fi
++	if ! grep -q "does not contain a section name" "${out}"; then
++		echo "Config error [Failed: missing invalid variable error]"
++		cat "${out}"
++		err=1
++		return
++	fi
++	echo "Config error test [Success]"
++}
++
++test_config_empty
++test_config_set_get
++test_config_errors
 +
 +cleanup
 +exit $err
