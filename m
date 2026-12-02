@@ -1,51 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226322;
-	b=JiohTLlilYnYlERfHqfTmnjJm9vkQdmLHwRaGjV/eH/haiI1Niv6Drnz0fQr/FILlDh1
-	 Shup8IRM71rZ1XDXDxUM+EGoe2amF3p+35RiZRZ4bqzpZg9fis67XpFw1/kS4GBarH3Pr
-	 PlXunJ5CafxEWiCC2LT2cTFLI6lpkMDCOfycCOQCyHQjosKy3osahCmB8EUf9Fo9epcAT
-	 HNvStonCPL4OpzsMmBZByrHVjahZRkYdRnU/wjYTarP/F9Ai4EfYaQTms2QKHSjNpNACH
-	 7wbHSAJmzmDk/KrhpJbJCxk25SeWh+T/4AGTJYeA/AJAwpSFZAdEWKzy81vLMPxEdsA==
+	t=1796226506;
+	b=Xo4VfDlDaMj4PQU6ctewcyRqM2Tbh7PSEqUWqcAmphdufEd/J9z8gZlXO7VYAYpspDJx
+	 IsjgNyLIN5teOfBYVEuA7+R8G6ocMdO1ZguU81w+mj+d3xemPP/oaWQLXSig3xYFetGu9
+	 a0Q5MW0WEO9NxcqFEbvWiEeBdLYbRw1NCCbAisYK/b6F+ctPbu9ZuoQgaJOP/nPpbGAbx
+	 g0FQmgUIPsUtVLAHzai6xTIAp0MTMtFYG24imh14IgNkaMqlsKj4JpBiQ9AyOynlIdmol
+	 PLVEXexPpztrj7n9YHQnlROCZHOOWbryaxtCo9nSu/G9nGK34XiNfpDCIKpdnlJrvLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226322;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=2OTwgWKdI2rAQDeBtWbwELzE3a36A/rofvaa7n8r7Uk=;
-	b=cYwd9rv//sFoX+kLRsVoxHHwDU0PJYy0ptFapCved76TC/yo8ZOMZsPrpJxpR1hLub53
-	 67Ba25T/RdnP4tBI3Elny7HmJ2mocSmcZARu4/WuNQihdt+jti2b4tva6XPwVez0bALGw
-	 O0YXorBiOi3HobwQE3hQhMoCppV00rDggdmAciNNmimHA+mmsmJQ8d3eOvqpakzZqjstR
-	 bZs7tMLtniiCmiKCbCmOWRivTUv1sSG4XaUiF1wENwJ6m8VxuJuLQnRG9S3sIo1Hi+EbV
-	 p5X0wBptRVT37l4m/uSCspid/YpnU6UyAS8oxd0P4JxSVjNgR3EUmd50fsZ1DDn8s2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226506;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Io8tejX8mgYpIxsoFgyDvVRPG36Z+fEmVdNVgQKHsgc=;
+	b=ujHScWiLIQT5ySoKwCVB96rLAwzk495H1pi+xtBC5NYobv03/9gnjEoPGJNlBC2pf2Vm
+	 oQp2cGtrVN7gvh8JJv+jG5txnssMeQX1EhLn0F2ROGyMTkQOC7i9WoN7RhdMokwi/87i1
+	 SMQy4JfkjUz/X309rGwtIaW1qmGpndWqtzA/aDpsOI8XrqGWM9cxOymp2KtsRr0G9q4pe
+	 bwAep/sWmj411YeeuYRF9ku/m+MDaN6pUX+H4Qlb5oXuMzPlk2TNSuWjcd78R3V30hfuW
+	 eORxWvgr32DzhE1UkehUoGctpCrFeO6CFJHfwR0OtHbXIrCmpplXDbDrb11diesY3Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=omipRH1I;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 07300606A325;
-	Wed,  2 Dec 2026 15:45:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07300606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dWWt/uD1";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CDC5606A327
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 15:48:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=omipRH1I
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0F3FF1570;
-	Wed,  2 Dec 2026 07:45:18 -0800 (PST)
-Received: from e132581.arm.com (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9CD843F7D8;
-	Wed,  2 Dec 2026 07:45:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796226320; bh=HSAk5H23jr/DoA9YTnYInp71iZO62HadZyoK29KcKGw=;
-	h=From:Date:Subject:To:Cc:From;
-	b=omipRH1I8Q46tfpo6zzk47ZA9rT2CgXnS/zBzf2p7K4VOxL1COy0Chlnb6etrvszR
-	 Jpy2lPEyPbxqqP7NnLEDp8UqYFvDZuQ//0f2+IHldbFmv84dmRGM1H4552iXwZFYld
-	 XA+ZVTA8T+X+7YQEoT3zRNk3ttJLwX8HsB+yRnHE=
-From: Leo Yan <leo.yan@arm.com>
-Date: Wed, 02 Dec 2026 15:45:11 +0000
-Subject: [PATCH] perf/aux: Order padding stores before publishing aux_head
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWWt/uD1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F0401F0089A;
+	Wed,  2 Dec 2026 15:48:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796226505;
+	bh=Io8tejX8mgYpIxsoFgyDvVRPG36Z+fEmVdNVgQKHsgc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dWWt/uD1+czOuY5DayJr5wGpruRnJdaJxc+uLYub5iHlk/h559f1d2xGRUAJq5UZq
+	 OpvX4AV1p2pN+9YEW60hJL5Qugl+arshk0IF0lhAV6kkPKUvojFEu32NwW3Hpmdix9
+	 73vlhMpJERa9XvlzN4KsMkSFofyT1U0rYHQv5J3rvIg6wUeMPYcein+i6Wnj8zR4hR
+	 dygEA9cPPh3zFjHx60m214QZZcoCw59BMelVIZOTlLt9hjMFsUCrTwFU514SaQM8VC
+	 4Lst914ZA3AEZsbOxZnIXGNIyZhNgwo8UwJ7ESD9/W86MhBdXMCzvpGzoGsJMrRQzT
+	 kPv3TXHWFuf7Q==
+Message-ID: <sashiko-outbox-246148@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next 0/4] bpf: Add log support for perf link_create
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Leon Hwang" <leon.hwang@linux.dev>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261202153739.57959-1-leon.hwang@linux.dev>
+References: <20261202153739.57959-1-leon.hwang@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 15:48:25 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -54,67 +58,9 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-perf-aux-padding-order-v1-1-7c69fb8b43f7@arm.com>
-X-B4-Tracking: v=1; b=H4sIAAY9EGsC/x2MOwqAMBAFryJbu+AHU3gVsVjNi24TwwZFEO9us
- BmYYuahDFNkGquHDJdmPWKRtq5o3SVuYPXFqWs61xZwggWW8+Yk3mvc+DAP4wE9xAVpFjdQiZM
- h6P2Pp/l9P103j3NoAAAA
-X-Change-ID: 20261202-perf-aux-padding-order-5e3ea6fa0b65
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Will Deacon <will@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
- Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Ingo Molnar <mingo@kernel.org>, Leo Yan <leo.yan@arm.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796226318; l=1432;
- i=leo.yan@arm.com; s=20250604; h=from:subject:message-id;
- bh=HSAk5H23jr/DoA9YTnYInp71iZO62HadZyoK29KcKGw=;
- b=3QvF+2Fe9tXG5fXgynvmtxmVpagqb8vxsIcBPeYyhzHDvsCXH+WF+Nd/5apUM9+frk5NgpXlP
- xWmi6JWztgnDa1bZ0450q6kNjgu3vgTRUsQItMv81s254KlhhM5qK1t
-X-Developer-Key: i=leo.yan@arm.com; a=ed25519;
- pk=k4BaDbvkCXzBFA7Nw184KHGP5thju8lKqJYIrOWxDhI=
 
-Drivers commonly fill alignment gaps with CPU stores before calling
-perf_aux_output_skip(). Put smp_wmb() in the helper so all callers
-order their padding stores before publishing aux_head. This pairs with
-the reader's smp_rmb() after loading aux_head.
+Sashiko has reviewed this 4-patch series and found no issues.
 
-Fixes: 1a5941312414 ("perf: Add wakeup watermark control to the AUX area")
-Signed-off-by: Leo Yan <leo.yan@arm.com>
----
-Intel BTS, Arm SPE and CoreSight TRBE all use perf_aux_output_skip()
-after writing padding. Ordering those stores in the helper covers all
-three callers. Each PMU driver still handles its trace hardware's
-synchronization requirements.
----
- kernel/events/ring_buffer.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/kernel/events/ring_buffer.c b/kernel/events/ring_buffer.c
-index 95f4fbdfd2764de5b72d901d778c46302f525fad..b564abb7f1e8f798997683b753ced73fadafdcd3 100644
---- a/kernel/events/ring_buffer.c
-+++ b/kernel/events/ring_buffer.c
-@@ -558,6 +558,8 @@ int perf_aux_output_skip(struct perf_output_handle *handle, unsigned long size)
- 
- 	rb->aux_head += size;
- 
-+	/* Order any padding stores before publishing aux_head */
-+	smp_wmb();
- 	WRITE_ONCE(rb->user_page->aux_head, rb->aux_head);
- 	if (rb_need_aux_wakeup(rb)) {
- 		perf_output_wakeup(handle);
-
----
-base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
-change-id: 20261202-perf-aux-padding-order-5e3ea6fa0b65
-
-Best regards,
--- 
-Leo Yan <leo.yan@arm.com>
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202153739.5795=
+9-1-leon.hwang@linux.dev
