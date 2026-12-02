@@ -1,68 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179473;
-	b=L4dmDewZM/XgfnbSwU1rHaM+aKz63x8BgOT84Ijgpt6UjXUx/7DP1P9/gxCogei90QCL
-	 BHteeXL7GQWl2QOBYqNcVYWwJ7O8QetzRstVXYTmRcoLrlBUeFqrij4xVOcTavhYwuL4R
-	 y1hi5xw6HaR9mtlqTiJdrbsR+PvgcmWvZ4oBC4KN6WNgMfBSc+g+vA4uG2Ka8Y1eeIzfs
-	 +OmUWDlCk0Aygtx2KjUO1aS7R12b3YZbgfNPFYw1JAKTe0Iqc+8m94j5cs6FfbnEBUbEM
-	 9Pxkzi6ukDDRAq0nnxVQswVfkuAfRIbXgbnLFjgMTukNS+p/47cq53Y6OJawBrTf/QQ==
+	t=1796179999;
+	b=S/tJ29v0nbaQDRgCFsR9wDkCTIo+KM/gMIi5CUrU3IEVbwqjS+ffRerjLVkQyufk44Dy
+	 7G/6sGY+992YODoG9WN0VyMbkYqKN/yxrfpKWeFathG8RmezatQNBeI41CWuh7hgZ3QB1
+	 zqAR0FEgvQe/wgWsCfpI+wzYH4o8vz00iv2DeRqXD1yh9RxrBKm5TaoOo4DXX5lCjCTPk
+	 CiOiAmSy0MT961a1BkFsIh8YkO6QiDJIxi+3dFEiHhmaNe9elRlo0mRbTXjJVrX0j0vmA
+	 oSin2Lf4thC4CwJo8Q7JAd4zOQEQp8jcNtc3MAOhPGzx8cRTlOsMKw7kBmkrHchyyJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179473;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Nwh4ReyEEw8IsdmEFOh8wX35rzORv4HrEhsGRXK/TzM=;
-	b=5HuDmvNIkJH+rWoSTL3SXGdqxMZ17UgKbyI0vmOf7oENcNDRss4O5MY0sWY22YeOqjP6
-	 pbSjK66s2vOONE77XjP4Pk5oY02C/986aUHyeeHtcWEZzzL6d1XHSj92U7VoPFJVqhOQO
-	 pa6imeFoy8oURLKmrcu9ryShruXlcM3nY2UIBxU+YHnKDfS8ZEHB/suelE3yOeDLvEN4P
-	 PDWMRt2HbtP/cO8JO7DTRAYKTeCzqn2vuF5cRB351hlGpSmqgdKThpycOlz/b40KG5Jog
-	 Bc2BExY0fIh3h45ImJfVF2VegC819w8SCH0S0u7ZFEOSuz9OoUjdqeE7acOTs+AfVbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179999;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=T3RdDELmj3dHIv1GotMlOf9EDV5GFRy5zD5wuWQAj3w=;
+	b=jTpGOOhksMjm1oXcoPIRdiyC7U2xP/IspNgZ9TDYGriDZ6pbQQ6SAlsj/BElTzvRgEPb
+	 CmkGwLS946+YYEBsI3b1olxgzGTElHvVuVS7FCsOAJR8mQFmjMQS9hcp4q/TJaPzVIlAW
+	 PwsMfMt1DrG/3DHGA1gYcwQPYKUSqidkaLgbgy8t3fGJBbzlX/wWXVP7UtOsK9hUiBQnh
+	 +mnNKPUHJI5vASaFJ6vgnuSDpFcAa6I3cl4w5+GhbWlLBfKB5tegqDRRIQOUlHKKHX1aB
+	 dMIyKyoSQ2OM9CUYblL/zpKZwlId+4MV4FAP6EwogixK0bX/mJYmXwa102fCPcVk6zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ebv56frj;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JA/2MOfn";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C46B606A323;
-	Wed,  2 Dec 2026 02:44:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C46B606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B939606A31A;
+	Wed,  2 Dec 2026 02:53:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ebv56frj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796179473; x=1827715473;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=Nwh4ReyEEw8IsdmEFOh8wX35rzORv4HrEhsGRXK/TzM=;
-  b=Ebv56frj2nro4Dmu6rmyTkYAYXqYcUbnkU1cobe3WG+/d3ckDve1xpE8
-   m8gxuCto4SnqmFirc1MYH07csIn0+LhRmzZNdRhvUfrG0LJA0tKAbcgdW
-   g/ugsXVnvu8QpgZlAOAX5ZNMPnpHYvzZNGvpuxugHq/yehwxdf3UJlX0c
-   25TEt9V8juaoes7X0JWcCDj2t7f7zvf+luCuMzGE1ESsvEmCrLgJjD+ja
-   DiH0W3aefZmK2crUbYQ0mFVQQF7SIKPldddaPLiegg9tUrcMVYLQiA4Fk
-   juZPLMdyl2EUIwuiPgVwWMWcR3v4JhNNIyFUy6pLISHgZjlxdervAZhCt
-   w==;
-X-CSE-ConnectionGUID: e/vlORU4QpuYWexRwE6fAg==
-X-CSE-MsgGUID: XbaZjRnJRFSz7Ml6NicWCA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4928044"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4928044"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 18:44:32 -0800
-X-CSE-ConnectionGUID: uahm68EOSVWwsb70PRK3DA==
-X-CSE-MsgGUID: LS5i2yxOQTWClNDOuECdzg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13566488"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 18:44:28 -0800
-Message-ID: <916096cc-1b9b-404f-b342-f585bb46f05e@linux.intel.com>
-Date: Wed, 2 Dec 2026 10:44:25 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JA/2MOfn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56C081F000C1;
+	Wed,  2 Dec 2026 02:53:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796179999;
+	bh=T3RdDELmj3dHIv1GotMlOf9EDV5GFRy5zD5wuWQAj3w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JA/2MOfnOqdRy+1Xh0P7WsjCR+Q/Z49Hg7Tlg7YyehSgItZ9WKEwmZo/Sw/fVcQOr
+	 KzqbjyzLqL5bUwxtT+Ft4r0tjqVA10njRFci801mIjh0sRCeya2MJKGqdJ3k4IqMfu
+	 O/bsG/STxmdLrM1vB2mVpycyayKB+NKWI8lf8yjOyNPrx7iB8EoaLe7yWaYDn5kaUK
+	 kLhAFVXAarzmRiq+j/sA+QSvNUa6zuoKZkBbesOeNQK2VspMf4GRkrjz3vtb0/8XcH
+	 F9YA6bt+qzLNSM5GK4onS66x01ahdx6eSwQRSwRwdiCh4tWO3kYIe+KaIn3Re9zMf2
+	 jOHWWuoju6HLQ==
+Message-ID: <sashiko-outbox-244732@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 10/12] uaccess: Refuse and warn in access_ok() when
+ current->mm is NULL
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "James Houghton" <jthoughton@google.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, "Arnd Bergmann" <arnd@arndb.de>
+Cc: "Sean Christopherson" <seanjc@google.com>, "Paolo Bonzini" <pbonzini@redhat.com>, "Jim
+ Mattson" <jmattson@google.com>, "Jens Axboe" <axboe@kernel.dk>, "David
+ Hildenbrand" <david@kernel.org>, "Thomas Gleixner" <tglx@kernel.org>, "Ingo
+ Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "Catalin
+ Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>, "Paul
+ Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert
+ Ou" <aou@eecs.berkeley.edu>, "Madhavan Srinivasan" <maddy@linux.ibm.com>, "Chris
+ Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>, "Dinh
+ Nguyen" <dinguyen@kernel.org>, "Simon Schuster" <schuster.simon@siemens-energy.com>, "David
+ Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
+ Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "KP
+ Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Arnaldo Carvalho de Melo" <acme@kernel.org>, "Namhyung
+ Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
+ Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org, bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, dsterba@suse.cz
+In-Reply-To: <20261202023920.595207-11-jthoughton@google.com>
+References: <20261202023920.595207-1-jthoughton@google.com>
+ <20261202023920.595207-11-jthoughton@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 02:53:16 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -71,96 +76,76 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] perf/x86: Prevent races between NMIs and switching
- LVTPC
-To: Yosry Ahmed <yosry@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Sean Christopherson <seanjc@google.com>
-Cc: Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo
- <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>,
- x86@kernel.org, Mingwei Zhang <mizhang@google.com>,
- linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261201171413.2289887-1-yosry@kernel.org>
- <20261201171413.2289887-2-yosry@kernel.org>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261201171413.2289887-2-yosry@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] perf: arm_brbe: false WARN and broken filtering in
+  filter_branch_privilege()
+--
 
-On 12/2/2026 1:14 AM, Yosry Ahmed wrote:
-> perf_event_nmi_handler() checks guest_lvtpc_loaded to skip handling NMIs
-> and unmasking LVTPC on Intel (as it is automasked by hardware on PMI).
-> However, when loading the guest LVTPC, perf_load_guest_lvtpc() updates
-> APIC_LVTPC before setting guest_lvtpc_loaded. If an NMI arrives in
-> between, perf_event_nmi_handler() will observe !guest_lvtpc_loaded and
-> proceed.
->
-> On Intel, the NMI handler will unconditionally write APIC_LVTPC to
-> unmask PMIs, overwriting it to APIC_DM_NMI and clobbering the guest PMI
-> vector. The first guest PMI is delivered as an unknown host NMI (which
-> results in a panic if unknown_nmi_panic/panic_on_unrecovered_nmi is
-> set). Subsequent guest PMIs will be completely lost because
-> perf_event_nmi_handler() will observe guest_lvtpc_loaded and bail
-> without unmasking LVTPC. Recovery only happens when
-> perf_put_guest_lvtpc() restores unmasked host NMIs in APIC_LVTPC.
->
-> Set guest_lvtpc_loaded before writing APIC_LVTPC in
-> perf_load_guest_lvtpc() to prevent a racing NMI from clobbering LVTPC.
-> The current ordering of perf_put_guest_lvtpc() is correct,
-> guest_lvtpc_loaded should be cleared before writing APIC_LVTPC to ensure
-> that NMIs immediately start unmasking APIC_LVTPC as needed.  Document it
-> as such.
->
-> Fixes: 560ac136f25d ("perf/x86/core: Add APIs to switch to/from mediated PMI vector (for KVM)")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yosry Ahmed <yosry@kernel.org>
-> ---
->  arch/x86/events/core.c | 13 ++++++++++++-
->  1 file changed, 12 insertions(+), 1 deletion(-)
->
-> diff --git a/arch/x86/events/core.c b/arch/x86/events/core.c
-> index 4e344fb1ae3ed..c6608ada06ebd 100644
-> --- a/arch/x86/events/core.c
-> +++ b/arch/x86/events/core.c
-> @@ -2224,15 +2224,26 @@ void perf_load_guest_lvtpc(u32 guest_lvtpc)
+commit c51cfe7734b475135fde7076d5f8a8f55775551a
+Author: James Houghton <jthoughton@google.com>
+
+uaccess: Refuse and warn in access_ok() when current->mm is NULL
+
+This commit adds uaccess_without_mm() and updates access_ok() (and x86's
+clear_user()) to warn and fail when current->mm is NULL.
+
+> diff --git a/arch/arm64/include/asm/uaccess.h b/arch/arm64/include/asm/ua=
+ccess.h
+> index 9f5bd9c69c249..6ce7d0fe3bf9c 100644
+> --- a/arch/arm64/include/asm/uaccess.h
+> +++ b/arch/arm64/include/asm/uaccess.h
+> @@ -17,6 +17,7 @@
+>  #include <linux/bitops.h>
+>  #include <linux/kasan-checks.h>
+>  #include <linux/string.h>
+> +#include <linux/uaccess_mm.h>
+> =20
+>  #include <asm/asm-extable.h>
+>  #include <asm/cpufeature.h>
+> @@ -37,6 +38,9 @@ static inline int __access_ok(const void __user *ptr, u=
+nsigned long size);
+>   */
+>  static inline int access_ok(const void __user *addr, unsigned long size)
 >  {
->  	u32 masked = guest_lvtpc & APIC_LVT_MASKED;
->  
-> +	/*
-> +	 * Set guest_lvtpc_loaded before writing APIC_LVTPC, otherwise an NMI
+> +	if (uaccess_without_mm())
+> +		return 0;
 
-I suppose "an NMI" here is a non-PMI NMI, right? If so, we'd better
-emphasize it in the comments. 
+[Severity: Medium]
+Does this cause a false WARN_ON_ONCE(!current->mm) and break branch
+privilege filtering in arm_brbe's filter_branch_privilege() when a PMU
+interrupt fires while current->mm is NULL?
 
+From the PMU hardirq handler (armv8pmu_handle_irq() ->
+read_branch_records() -> brbe_read_filtered_entries() ->
+filter_branch_record()), filter_branch_privilege() uses access_ok() purely
+to classify branch record addresses without accessing user memory:
 
-> +	 * arriving in between will unconditionally write APIC_DM_NMI to
-> +	 * APIC_LVTPC on Intel, clobbering the guest's mediated PMI vector.
-> +	 */
-> +	this_cpu_write(guest_lvtpc_loaded, true);
-> +	barrier();
->  	apic_write(APIC_LVTPC,
->  		   APIC_DM_FIXED | PERF_GUEST_MEDIATED_PMI_VECTOR | masked);
-> -	this_cpu_write(guest_lvtpc_loaded, true);
->  }
->  EXPORT_SYMBOL_FOR_KVM(perf_load_guest_lvtpc);
->  
->  void perf_put_guest_lvtpc(void)
->  {
-> +	/*
-> +	 * Clear guest_lvtpc_loaded before writing APIC_LVTPC, otherwise an NMI
-> +	 * arriving in between will skip unmasking APIC_LVTPC on Intel.
-> +	 */
->  	this_cpu_write(guest_lvtpc_loaded, false);
-> +	barrier();
->  	apic_write(APIC_LVTPC, APIC_DM_NMI);
->  }
->  EXPORT_SYMBOL_FOR_KVM(perf_put_guest_lvtpc);
+drivers/perf/arm_brbe.c:filter_branch_privilege() {
+	bool from_user =3D access_ok((void __user *)(unsigned long)entry->from, 4);
+	bool to_user =3D access_ok((void __user *)(unsigned long)entry->to, 4);
+	...
+	if (from_user =3D=3D to_user)
+		return ((entry->priv =3D=3D PERF_BR_PRIV_KERNEL) && !exclude_kernel) ||
+			((entry->priv =3D=3D PERF_BR_PRIV_USER) &&
+			 (branch_sample_type & PERF_SAMPLE_BRANCH_USER));
+	...
+	if (exclude_kernel) {
+		if (!from_user)
+			entry->from =3D 0;
+		if (!to_user)
+			entry->to =3D 0;
+	}
+}
+
+When a PMU overflow interrupt hits the idle task or a kernel thread during
+CPU-wide branch-stack profiling, current->mm is NULL.  Both access_ok()
+calls warn and return 0, so from_user =3D=3D to_user evaluates to true even=
+ for
+cross-EL branch records, skipping the address zeroing of excluded user or
+kernel addresses.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202023920.5952=
+07-1-jthoughton@google.com?part=3D10
