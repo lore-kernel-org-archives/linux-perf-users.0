@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796184995;
-	b=T2AeQ+/75TifMZTrSlnyxB9LPICh+UySwi9xCMIdf0RPkerUbBtPfSZUXUdsmOJfl0Kp
-	 sfjGEd8tLUKmhIcNMndc8f9Pm4Ma7qZE2ewo5RRjHUzv1o56UUSb5sQuo3S7971CCL+mK
-	 tYWCHkvo6GxohnnGnlyTxGR1MOCDK1I4d6BbAfIj3x9rBLX2vbs3C/iE8iDAXXp75Sowo
-	 dCR8rCsYGP/C9mCXolE47E1p3kEH3i46vHTjrFS9UHUtFYMYjcxEqQeqON0Awouh6+/lh
-	 3VOJXkR2Zeg8xTGwSkcsbS4WuLKl7iJAMjhOlyU41p2hhOxs5EWghJ1eXlyK7a7UIFg==
+	t=1796185133;
+	b=AFVSuT0w1z4OnxwQlforYdmJkXPpVLz1uq+cyFr0mix8RD647nGIpZmCKYasrMyDHPtE
+	 Rd8ENqrNr/Q/apYxCAyrxr9CnxUPkdlvrbkATfN1hrUPce3WwOKobf0xyl2drpz88r8bi
+	 Bh+0Kuy1mKWtaL0gzafPl+bojWfudP7tuWg5y80jEnqGhhImPCHzus1jwHH04UK1Ykv82
+	 qSHqXCDprD0HSmQr6waF7khyPXDdEiE3+OSkgVCopiAYsUCeD8UTPhzW7QgC7pN2N5YvS
+	 o3N1Io0YyN3mCIv9ASDygNMGxhRy5IHxpO/0qjXu8JLaCRZX3O5cmUCkeGGKgEvV0HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796184995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796185133;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=oB79/m/n0kV+//g0OOj5hsQ4vl1eefOEYs5Wahhb7mw=;
-	b=RCMLoosigb9Z5Rxz22NBIuhKyn6znilkSPasIfy0CHk+ARB28X29pPYmlGGUjBd30DLe
-	 Q/V1yByWjx0nbT+7Ld7CmSbIrakWWxTIttCtemYMiug8cvVHlZLEEfB1sOkV5ZMyMACL2
-	 c5vz+9uUA8DotFtBSbUwyMhmrNU98WdKXx5jliUe3onxwicgfXnqhBH5sBGFfpgv3QktY
-	 NzREAxSaQANhWrJ3eNHdbBnzJK3c1qfSVqsOOAwJoWwvQfF+B8H+XRhwcIN2ZpK8HmYzf
-	 TtCHGNgz1XJBY8AQ/lOdu2TZ7Qx/BeGQ0DbM2fuowuFZMh2v7AcHXNGMLX5s2oAotCg==
+	bh=sc5xdFK29o6dqROdhP9fSFS4gLByx4ygmfcsw6xjklo=;
+	b=x+18Y0urGI4mA11JpdBmgp5KUIims2Aop91JlSKSLfMl3RYNTuDdrbBO8cY9wYad54Ik
+	 89WVHi4+NXXiw6HbZSd3p1X+NhKAo6hf4yWYRXtE5ilcXOkc4HRmY/BrTFjhY2arF9zHm
+	 JOj/IiXRob787zbpH/uO2W/MBW4f2DTAORpFfmEWhS+1tZFy3wFbnx+FA9ShfCv8GxE9w
+	 Ni2lGkjauo7KKD9jAINCOWBg9+SiJZ+buD326djYzjp9O6MMYDPuodYo+wkLI9eLI5vE8
+	 3gMgR5Lkg1OhylJOQ5DaVBDWTa5SrCwG4gYX1bksIevC2MRnLhSHnA41xrykOMuw7PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzcUkNfP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nAN2j3NE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8884A606A31A
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 04:16:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4487A606A323
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 04:18:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzcUkNfP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12B431F0089C
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 04:16:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nAN2j3NE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21C381F0089F
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 04:18:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796184995;
-	bh=oB79/m/n0kV+//g0OOj5hsQ4vl1eefOEYs5Wahhb7mw=;
+	s=k20260515; t=1796185133;
+	bh=sc5xdFK29o6dqROdhP9fSFS4gLByx4ygmfcsw6xjklo=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=YzcUkNfPgVr7obOA0MKTsCk3sGwIHsmLQNgQMeLw0hulihPvPC5z/wGjzMVVuEq9o
-	 Aa0z3wyqoB1nwvHXWr62MGr6yNgZfFUWQ5FkNWyC/L+K97Fdf2rtNpYTjHPTh5DhQO
-	 f6jQSx4op4p/c0MzupFlX34Qe5zLyR+k4VBV3GXTbA8A9b2V182qUCTh6vg59qz3fR
-	 prZUfqVJd/Rkui1NYx9C8FzsEX+HRofrAWJwQFJ59jEDLLoykw9oDfQ+a74Gvt6Raz
-	 +DJt3P1U+0TZqZftst/93Nyf2tfk5YvZZGxK0XC4HKD7kYPNZCWO9ig7blJX0mvUmP
-	 7OVEch0yb9cCw==
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c521de65d01so74044266b.1
-        for <linux-perf-users@vger.kernel.org>; Tue, 01 Dec 2026 20:16:35 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGSdlzkNVkNLf9D5/VBBaRivKI92HrPOnRsvnQHO0uxElfwVCmrlU06lgMR0i4hmVbA94flrn1sjhOomtJSULDk@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Qz0R1pP2ZCe2iHMZBDzfiM01c5zuvhBz0/1rD3nZgkHLbSGIu
-	CfN2hBmGh11uHnW0O6Z6lyE34Tq6+n2yld83+F5fGim3G0+uPTwYe+5bbaRoQ4+lnhwlqvh7K3k
-	+oKDsFQQ43mtaXs0njcnXTcran3CS6AU=
-X-Received: by 2002:a17:906:9c84:b0:c44:16ad:c31d with SMTP id
- a640c23a62f3a-c513a3a720fmr3344393766b.4.1796184993950; Tue, 01 Dec 2026
- 20:16:33 -0800 (PST)
+	b=nAN2j3NEtdEyC2hA23rNpinmO/dh0pg3OzcxiwwlEigPEb8A+mFnh5rdQxtNBZtcF
+	 fLdo9Lq0liJenxbT0kfOWZUx0SxYM6JKjZ5zkracbUz+/IknM9A/LpKl7HImtd+lIc
+	 Qj7qTDoVR3wfNAgRgPaECcs0tFYOHL5KbOX+N1jb9JD6Tn8+sn+EoVPAJhZHqV22Zd
+	 sk8XCZkhNxDZTxrHUDgQA0SBBsvTBd7KC7rp3QmMO2TDrWaHhVCWY/so/ThQFKO/JW
+	 m6ZSY6xRgkO5PGh3Lu58LHDrFR0hFV58X9AbSc8Za82bN7izHjrgH2nJ+vL94GRrs6
+	 DPNgJzo+1dVTQ==
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b167ffd132so19568304a12.1
+        for <linux-perf-users@vger.kernel.org>; Tue, 01 Dec 2026 20:18:53 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH/zEsdWGQAGAwE7GfMZrECBAr1JXmtTSj//fbbCaFQShLNLWm56FL1ps9J31gC+La35szHdgy1KeNmjGARq5gD@vger.kernel.org
+X-Gm-Message-State: APuU4Z9xf7l2kR7Rnn0HIimRIrWXPvM0NyoO6CuUeGRvqwY3yvvF5f0W
+	DDeo0XO8vw9E/sWP5ZJjZUzitbJw8O/Flq4w0o5Ti2J7VqV5AF/PazuMA8f1dJUBYe/LBIjTRbb
+	Zgf8nZRCxQy4gzsWTDFykyXyWVTEOtUg=
+X-Received: by 2002:a05:6402:2350:b0:6bb:2049:ca9b with SMTP id
+ 4fb4d7f45d1cf-6bb2049cd60mr16140351a12.45.1796185131905; Tue, 01 Dec 2026
+ 20:18:51 -0800 (PST)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -59,97 +59,109 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20231107183605.409588-1-seanjc@google.com> <20231117103236.GI3818@noisy.programming.kicks-ass.net>
- <ZWaU3HZURCjms5DM@google.com> <20231129112019.GG30650@noisy.programming.kicks-ass.net>
- <awdnFkLVRkAglrXv@google.com> <aw91ptT1Pqk-61Sm@seanjc-mac.roam.internal>
-In-Reply-To: <aw91ptT1Pqk-61Sm@seanjc-mac.roam.internal>
+References: <20261201171413.2289887-1-yosry@kernel.org> <20261201171413.2289887-2-yosry@kernel.org>
+ <916096cc-1b9b-404f-b342-f585bb46f05e@linux.intel.com>
+In-Reply-To: <916096cc-1b9b-404f-b342-f585bb46f05e@linux.intel.com>
 From: Yosry Ahmed <yosry@kernel.org>
-Date: Tue, 1 Dec 2026 20:16:22 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zPbQbD5A1tg0SRwBnmHL5U9O4-EUqRXfmGSfQt4t0bPgQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pkOZUSD4rr1jYjs7vHxK6l_QVPM6WSM6OKOeG8a3TjpkS6IiGOd8F2pMU
-Message-ID: <CAO9r8zPbQbD5A1tg0SRwBnmHL5U9O4-EUqRXfmGSfQt4t0bPgQ@mail.gmail.com>
-Subject: Re: [PATCH] perf/x86: Don't enforce minimum period for KVM guest-only events
-To: Sean Christopherson <seanjc@google.com>, Peter Zijlstra <peterz@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
-	Thomas Gleixner <tglx@linutronix.de>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Like Xu <likexu@tencent.com>, Jim Mattson <jmattson@google.com>, 
-	Mingwei Zhang <mizhang@google.com>
+Date: Tue, 1 Dec 2026 20:18:38 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zMnST=aUJMehH7KsbA6yPf6AsKdmRqOOPUZL4=i0=0Xjg@mail.gmail.com>
+X-Gm-Features: Aa3M54pSd8NVUKOdGPy3ohrMkb-QAVLAfca2hWGEP4LgfJwYf8g0JXww9wbSYEE
+Message-ID: <CAO9r8zMnST=aUJMehH7KsbA6yPf6AsKdmRqOOPUZL4=i0=0Xjg@mail.gmail.com>
+Subject: Re: [PATCH 1/2] perf/x86: Prevent races between NMIs and switching LVTPC
+To: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Sean Christopherson <seanjc@google.com>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>, x86@kernel.org, 
+	Mingwei Zhang <mizhang@google.com>, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 1, 2026 at 5:34=E2=80=AFPM Sean Christopherson <seanjc@google.c=
+On Tue, Dec 1, 2026 at 6:44=E2=80=AFPM Mi, Dapeng <dapeng1.mi@linux.intel.c=
 om> wrote:
 >
-> On Wed, Nov 25, 2026, Yosry Ahmed wrote:
-> > On Wed, Nov 29, 2023 at 12:20:19PM +0100, Peter Zijlstra wrote:
-> > > On Tue, Nov 28, 2023 at 05:33:16PM -0800, Sean Christopherson wrote:
-> > >
-> > > > If programming a "period" of 1 puts the host at risk in some way, t=
-hen I agree
-> > > > that this is unsafe and we need a different solution.
-> > >
-> > > IIRC if you put in -1 on a Nehalem, you end up with an NMI-storm whic=
-h
-> > > wasn't trivial to recover from if at all (it's too long ago and I don=
-'t
-> > > have ancient hardware like that anymore :/)
-> > >
-> > > > But if the worst case
-> > > > scenario is non-determinstic or odd behavior from the guest's persp=
-ective, then
-> > > > that's the guest's problem (with the caveat that the guest might no=
-t have accurate
-> > > > Family/Model/Stepping data to make informed decisions).
-> > >
-> > > Things like bdm_limit_period() will cause odd behaviour IIRC, it does
-> > > daft things like generate extra PEBS records on overflow and gives
-> > > otherwise daft results for PDIR.
-> > >
-> > > glc_limit_period() lacks a useful comment :/
-> >
-> > Sorry for thread necromancy, but it seems like the discussion stopped
-> > here and I'd like to get this fixed as I am observing the same failures
-> > that Sean did.
-> >
-> > Basically, if KVM needs to program period=3D1 (guest counter is -1), pe=
-rf
-> > overwrites it to 2. After 1 event, the guest counter should overflow,
-> > but the hardware counter doesn't, so there is no PMI. On the other hand=
-,
-> > KVM relies on the hardware PMIs to signal overflows while perf events
-> > are counting.
-> >
-> > The overflow is then lost: when KVM pauses the event (e.g. to account
-> > for an emulated instruction), it folds the perf count into its software
-> > counter and restarts the event with a new period, so the late hardware
-> > overflow never comes, and KVM only checks for wraps on its own emulated
-> > counts.
-> >
-> > Sean's fix makes the problem go away on all CPU platforms, and Peter's
-> > makes it go away on Skylake+ on Intel (with updated microcode) and all
-> > AMD platforms. So I am mostly happy with both. It's worth noting that
-> > the blast radius is smaller with Sean's fix as it only affects guest
-> > events.
-> >
-> > A middle ground would be skipping the left < 2 clamp on exclude_host
-> > events, but not the x86_pmu_limit_period() callback, which makes the
-> > problem go away on slightly more CPUs than Peter's patch (I think
-> > Sandy/Ivy Bridge, and Skylake on older microcode versions). This keeps
-> > the *_limit_period() subtleties in place.
-> >
-> > All three versions seem to make the problem go away on AMD Turin.
-> >
-> > WDYT?
 >
-> If Peter's fix works, go with that.  I'm largely at the "I don't care" st=
-age when
-> it comes to the emulated vPMU.  The only reason I sent this patch is beca=
-use of
-> KVM's testcase for this exact edgecase.  In practice, the emulated vPMU c=
-an't get
-> anywhere near perfect, we can only make it suck less.
+> On 12/2/2026 1:14 AM, Yosry Ahmed wrote:
+> > perf_event_nmi_handler() checks guest_lvtpc_loaded to skip handling NMI=
+s
+> > and unmasking LVTPC on Intel (as it is automasked by hardware on PMI).
+> > However, when loading the guest LVTPC, perf_load_guest_lvtpc() updates
+> > APIC_LVTPC before setting guest_lvtpc_loaded. If an NMI arrives in
+> > between, perf_event_nmi_handler() will observe !guest_lvtpc_loaded and
+> > proceed.
+> >
+> > On Intel, the NMI handler will unconditionally write APIC_LVTPC to
+> > unmask PMIs, overwriting it to APIC_DM_NMI and clobbering the guest PMI
+> > vector. The first guest PMI is delivered as an unknown host NMI (which
+> > results in a panic if unknown_nmi_panic/panic_on_unrecovered_nmi is
+> > set). Subsequent guest PMIs will be completely lost because
+> > perf_event_nmi_handler() will observe guest_lvtpc_loaded and bail
+> > without unmasking LVTPC. Recovery only happens when
+> > perf_put_guest_lvtpc() restores unmasked host NMIs in APIC_LVTPC.
+> >
+> > Set guest_lvtpc_loaded before writing APIC_LVTPC in
+> > perf_load_guest_lvtpc() to prevent a racing NMI from clobbering LVTPC.
+> > The current ordering of perf_put_guest_lvtpc() is correct,
+> > guest_lvtpc_loaded should be cleared before writing APIC_LVTPC to ensur=
+e
+> > that NMIs immediately start unmasking APIC_LVTPC as needed.  Document i=
+t
+> > as such.
+> >
+> > Fixes: 560ac136f25d ("perf/x86/core: Add APIs to switch to/from mediate=
+d PMI vector (for KVM)")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+> > ---
+> >  arch/x86/events/core.c | 13 ++++++++++++-
+> >  1 file changed, 12 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/arch/x86/events/core.c b/arch/x86/events/core.c
+> > index 4e344fb1ae3ed..c6608ada06ebd 100644
+> > --- a/arch/x86/events/core.c
+> > +++ b/arch/x86/events/core.c
+> > @@ -2224,15 +2224,26 @@ void perf_load_guest_lvtpc(u32 guest_lvtpc)
+> >  {
+> >       u32 masked =3D guest_lvtpc & APIC_LVT_MASKED;
+> >
+> > +     /*
+> > +      * Set guest_lvtpc_loaded before writing APIC_LVTPC, otherwise an=
+ NMI
+>
+> I suppose "an NMI" here is a non-PMI NMI, right? If so, we'd better
+> emphasize it in the comments.
 
-It works for most modern CPUs so I am happy with it. Peter, any preferences=
-?
+If everything works correctly, yes, it should be a non-perf NMI. I can
+emphasize that, maybe something like "otherwise a (non-PMI) NMI
+arriving .."?
+
+>
+>
+> > +      * arriving in between will unconditionally write APIC_DM_NMI to
+> > +      * APIC_LVTPC on Intel, clobbering the guest's mediated PMI vecto=
+r.
+> > +      */
+> > +     this_cpu_write(guest_lvtpc_loaded, true);
+> > +     barrier();
+> >       apic_write(APIC_LVTPC,
+> >                  APIC_DM_FIXED | PERF_GUEST_MEDIATED_PMI_VECTOR | maske=
+d);
+> > -     this_cpu_write(guest_lvtpc_loaded, true);
+> >  }
+> >  EXPORT_SYMBOL_FOR_KVM(perf_load_guest_lvtpc);
+> >
+> >  void perf_put_guest_lvtpc(void)
+> >  {
+> > +     /*
+> > +      * Clear guest_lvtpc_loaded before writing APIC_LVTPC, otherwise =
+an NMI
+> > +      * arriving in between will skip unmasking APIC_LVTPC on Intel.
+> > +      */
+> >       this_cpu_write(guest_lvtpc_loaded, false);
+> > +     barrier();
+> >       apic_write(APIC_LVTPC, APIC_DM_NMI);
+> >  }
+> >  EXPORT_SYMBOL_FOR_KVM(perf_put_guest_lvtpc);
