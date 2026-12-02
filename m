@@ -1,80 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206669;
-	b=v2TzjDKDxY8QqBb1lULVXVxXSQTBOE/QAcNA9usuguuYeQcUi1F4j0Mlg3rFuUYw87E3
-	 Wbcy/RFmunPmDJm254v7UK74xT1eFQD32UBTzhL1eWmH1K2211QA2wbmGS41i5LG+MWdW
-	 +qqeS4YacyYgLwAJ0emzerCa+ZvMecieOWrbtjZITmV5djl2UiHGIpW6VB1DylyIoYNN0
-	 mtkRA9IHz4UiFPFYDHLbL0uKHLdy0L4nc+aprYuUCry1NuhGTxx8GrvYTzkYAS1wuF8Bv
-	 izCK8WOQNop4d7oAx2jV8vzryGUycbz2JeQiEyTZmU1ZrvEF7Wj73XjVdD9lHNS7mzw==
+	t=1796207621;
+	b=S3VlBFRmhyrrDVpJZhaRUEVeBr7vK598Zt1rRnUj0xyn86CrgajvKHddowO7KTeiVe3X
+	 B7KsOBecc4hsgJxaneDQOnQ5xgWQA/pcRlBnkRLEdj5ani7bOQyOqRyGu6JFk34e9JqOV
+	 WG/YMslILjf2FaZ/lvIf6xTedhBpmyeXmy6m220jPpqfLvMHkNTHBWX5hP1VQpZGtQK/B
+	 R5+f4avfPdcxuiJhpdmrbC9oVm1Ele8hDgiuIqsnwPPYFrd//LsttNAWfOphcDY9MRIok
+	 OxRI7o32n0a4EJxJspHgy4bkGmXice21FR8L26fX0BdbYfU+4QlCFbuV8lhd/Kggqdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206669;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207621;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=HKxV/piv8WB5LSuru6GGiVJT+Hgp4vYvVxbkZXGDaA4=;
-	b=lEJX8ua8Di7TE1QCBtsu99cOCshLnTWWxDY8dEQEO0iA191+GoLrZaGLJ+8j9l0/AwQw
-	 52ETkg3XjzNUQ6ZHdKy3AyZmetQy3uvuWeHt3ZPnWjLX2+K0HPBGGPGVz8G9D5MlisTRJ
-	 qE9A0DAzOhtCSUgKxCblfDD1QDlLfD4eEjU/ZtG77nGJCMvkKTHRZICF/L2I6nEIIGQbh
-	 dZwfFphwcq2kySksncAuS924AtkfmCB91439NE9DvrSPl1fSa4AbccIFFvkofHyTsZTEk
-	 x+di0NVRPyrgOcNadd7Tbubw7JaqW5a5gcwsRnACv+4KYZ59ef71FlG1uucPBmnLgjQ==
+	 Content-Disposition:In-Reply-To;
+	bh=6sN+wBudeHMhp7jJZe0WGf6Wl2yCN5YefxBoIxTs7JA=;
+	b=ftVMUkcT8yo5K/d1HYi1lJBmtQ3wp3As2NoOQkBT2mjPVlnOxuqZfpnIJpHrpieF2lcr
+	 ISq7ZA/V9g7tweXOKHs/be8I8G288HxfsxWj0psgNga6wPXoA4NzE3MmwuYFw8dFU89+j
+	 VpmkS/g6JtxFlcwAKUnDvR1UXkFGgjrhe72HDiYj6mG9fOehyynbhp+LbDPokrqA1nZ8p
+	 +KCQyrq/qcj1nNmy5GBiLX7/qqfSo/8QzSqlOqeTyqKJwer7ijNgDDhCTvRKjKvsAyVMz
+	 cSSSxx5GlTw+5JcwrbRguDFMCmx3lqEpdzhwEVwGrL+gb5UaEgakpI0z/6Q3P/M/5/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=PiV8wtDa;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=njv0LoG5;
 	arc=none smtp.remote-ip=90.155.92.199
 Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBAB8606A32C;
-	Wed,  2 Dec 2026 10:17:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBAB8606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 244D5606A31A;
+	Wed,  2 Dec 2026 10:33:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 244D5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=PiV8wtDa
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=njv0LoG5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Sender:Reply-To:Content-ID:Content-Description;
-	bh=HKxV/piv8WB5LSuru6GGiVJT+Hgp4vYvVxbkZXGDaA4=; b=PiV8wtDaNZvjr8RtaNuenuyGqu
-	Bma8rpZzlRkCyqJhPPUhyQk0zx7stVIiUAB5AQL5r8GAd6HprVo8SKN49G//4pJ6ilTcyajNijgM5
-	zIpuQi8moTkXDs+DWlr7Cy4ERXyZs7mQRikcGVloY6XRLesC0avpwbgoBYrzhQOq2zsHT/DamtMYz
-	N5tw372ayLkkQEHyUZOEb/dbCsrSpwmA6SBPJUvYt9OliqCLPTz8gej/gItjmbwkGq5Sp8X+t8v6t
-	4UM9UDx5G32HpFkeDYKisLQ1KVt0b1G0PzU6l+6cUfI7Jl1/i9adw7xkrQDMIX64cSF66X52YD8nr
-	P0R/INKQ==;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=6sN+wBudeHMhp7jJZe0WGf6Wl2yCN5YefxBoIxTs7JA=; b=njv0LoG5WV1Oob1SIV1BXB+Sq1
+	opo8Rc2Yw5FlI777MG9PtIVdwsmfHhijFpFqcCGrtlTVexOyteVuZyIerREbQ9Gl6eAr/S8dEWqD0
+	HAcGx5LNiGwqxkhtOXycNY6qiRiPiFQTWYEgabD/KVomgxvfj4YkGEiDnG3WpGVhuoaG/jFPlreKQ
+	U0xxLMVSjl8Fv8quVj7FyRTUwJ9EIeAOEATmAU+o/W/Jj0+NTOv9mL+nXL429i0rex6/5JUnWnZZs
+	5CgAukK0RU4TsCamoRYBXtbs/341y+cBi1ackqVvuAVvY0g/6oo+t3iK3mHlkCT3bn/HEr6+Bx9Nr
+	g9JXW6yw==;
 Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
 	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhP8-0000000C9RB-3j0O;
-	Wed, 02 Dec 2026 10:17:39 +0000
+	id 1xYheS-0000000CATB-3Ylp;
+	Wed, 02 Dec 2026 10:33:29 +0000
 Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 4101B30045A; Wed, 02 Dec 2026 11:17:37 +0100 (CET)
-Date: Wed, 2 Dec 2026 11:17:37 +0100
+	id 7C460300428; Wed, 02 Dec 2026 11:33:27 +0100 (CET)
+Date: Wed, 2 Dec 2026 11:33:27 +0100
 From: Peter Zijlstra <peterz@infradead.org>
 To: Ian Rogers <irogers@google.com>
-Cc: Ingo Molnar <mingo@kernel.org>,
+Cc: Namhyung Kim <namhyung@kernel.org>, Ingo Molnar <mingo@redhat.com>,
 	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
 	Mark Rutland <mark.rutland@arm.com>,
 	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
 	Jiri Olsa <jolsa@kernel.org>,
 	Adrian Hunter <adrian.hunter@intel.com>,
 	James Clark <james.clark@linaro.org>,
-	Andi Kleen <ak@linux.intel.com>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>,
-	Kan Liang <kan.liang@linux.intel.com>,
+	Athira Rajeev <atrajeev@linux.ibm.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Leo Yan <leo.yan@linux.dev>, Dmitry Vyukov <dvyukov@google.com>,
+	"Steinar H . Gunderson" <sesse@google.com>,
+	Stephen Brennan <stephen.s.brennan@oracle.com>,
 	Thomas Falcon <thomas.falcon@intel.com>,
-	Stephane Eranian <eranian@google.com>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] perf/core: Add PERF_EVENT_STATE_ON to fix
- filtered event enabled time
-Message-ID: <20261202101737.GF2883950@noisy.programming.kicks-ass.net>
-References: <80d983c5713537f5743b69e9b35ced1177e4732e.1795589380.git.irogers@google.com>
- <20261125123712.GP1813469@noisy.programming.kicks-ass.net>
- <20261125130233.GO2669272@noisy.programming.kicks-ass.net>
- <CAP-5=fVySYQe860+JMpTGm2RE=MPZQB_eKAoJrC-75mb+KY+GQ@mail.gmail.com>
- <20261201091858.GE2883950@noisy.programming.kicks-ass.net>
- <CAP-5=fWpyX6DKxRV_8o8XeCM00_3MhUNuLfyzHhfZBH9UMocXQ@mail.gmail.com>
+	linux-perf-users@vger.kernel.org, bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 03/19] perf/uapi: Add BUILD_ID_OFFSET sample types to
+ UAPI
+Message-ID: <20261202103327.GG2883950@noisy.programming.kicks-ass.net>
+References: <20261125005108.1020003-1-irogers@google.com>
+ <20261125005108.1020003-4-irogers@google.com>
+ <20261125132512.GB2668804@noisy.programming.kicks-ass.net>
+ <awdW_Al_OhIVCimV@google.com>
+ <20261130193846.3582553-1-irogers@google.com>
+ <20261201081435.GD2883950@noisy.programming.kicks-ass.net>
+ <CAP-5=fUoXm-5=8-Oy4ri=v44+5LZF7Yrbj37QS_VE-By6-PApQ@mail.gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -84,58 +92,68 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAP-5=fWpyX6DKxRV_8o8XeCM00_3MhUNuLfyzHhfZBH9UMocXQ@mail.gmail.com>
+In-Reply-To: <CAP-5=fUoXm-5=8-Oy4ri=v44+5LZF7Yrbj37QS_VE-By6-PApQ@mail.gmail.com>
 
-On Tue, Dec 01, 2026 at 08:47:55AM -0800, Ian Rogers wrote:
+On Tue, Dec 01, 2026 at 09:10:49AM -0800, Ian Rogers wrote:
 
-> Fair criticism - I used an AI assistant to help iterate and test
-> between v3 and v4, and I didn't keep the v3->v4 diff tight enough or
-> list all of the resulting churn in my reply. Sorry for wasting your
-> review time.
+> > > Which aspect is the main objection here -- the 8-bit/56-bit packing,
+> > > the per-sample deduplication in the kernel, or repeating build IDs per
+> > > sample instead of a sideband mapping?
+> >
+> > Like I just replied; I don't see why we need it at all; we already have
+> > buildid in the mmap sideband data. That is sufficient to reconstruct at
+> > post processing.
 > 
-> Specifically, the unlisted changes in v4 were:
+> The point of having build ID + offset in samples is to avoid needing
+> MMAP2 sideband and /proc synthesis altogether -- with a symbol server /
+> debuginfod, samples carry everything needed to symbolize without
+> tracking every process's address space.
 > 
-> 1. group_sched_out() / group_update_userpage() move:
->    Once siblings stayed in ON (inheriting INACTIVE via
->    __perf_effective_state()), group_sched_out() iterating siblings would
->    hit `event->state < INACTIVE` and skip updating sibling userpages.
->    That led to moving event_update_userpage()/group_update_userpage() up
->    in core.c, calling group_update_userpage() from event_sched_out(),
->    and adding the `if (!active) return;` shortcut in group_sched_out().
->    Looking at it again, calling group_update_userpage() inside
->    event_sched_out() and moving those helpers 1,600 lines up is ugly and
->    unnecessary — if group_sched_out() itself handles the !active case
->    (or updates userpages there instead of in event_sched_out()), none of
->    that weirdness is needed.
+> Relying on MMAP2 sideband only gives new mappings; for system-wide
+> profiling, perf still has to crawl /proc/<pid>/maps for every existing
+> task at startup and record every subsequent mmap/fork across the
+> machine, even for processes that are never sampled. On large
+> consolidated servers that overhead is substantial:
 > 
-> 2. READ_ONCE() in __perf_effective_state():
->    Was added so `leader->state` isn't loaded twice in the two checks
->    from lockless calc_timer_values() callers.
+> - For infrequent system-wide events (e.g. bus lock), synthesizing and
+>   recording all system-wide mmaps dwarfs the cost and size of the
+>   actual samples.
+> - Even for high-frequency events like cycles, on a large server with
+>   lots of consolidated work we see over half of perf.data consisting of
+>   mmap events, and that share keeps growing as more work (including
+>   guest VMs / containers) is consolidated onto larger machines.
+> - On a loaded machine, just allocating the procfs inodes to scan
+>   /proc/<pid>/maps at perf startup can trigger memory reclaim and
+>   latency spikes -- worst when you are profiling a machine because it
+>   is already under stress.
 > 
-> 3. `if (event->state <= PERF_EVENT_STATE_OFF)` in merge_sched_in():
->    Previously implicit in `if (event->state == PERF_EVENT_STATE_ON)` to
->    avoid overwriting OFF if group_sched_in()'s rollback consumed
->    pending_disable.
+> So build ID + offset samples make sense today for infrequent
+> system-wide events (like bus lock) and for profiling machines under
+> stress without an upfront synthesis storm (reusing the kernel's
+> existing stack_map_get_build_id_offset() helper via defer_callchain).
 > 
-> 4. `bool inactive` passed to perf_group_detach() /
->    perf_promote_sibling_to_leader():
->    Because siblings now stay ON, __event_disable() clears the leader's
->    INACTIVE state before perf_group_detach() runs, so without recording
->    that the detached leader was INACTIVE, promoted siblings would stay
->    ON and stop accruing enabled time.
+> Longer term, for general profiling this also lets us optimize sideband
+> overhead by running two events -- one with build ID + offset and one
+> with raw virtual addresses -- starting with build-ID samples while
+> lazily synthesizing mappings in the background, then switching over to
+> compact virtual-address samples once mappings are ready.
 > 
-> Before I send a cleaner v5, I'd appreciate a quick sanity check on two
-> things:
-> - Is the `__perf_effective_state()` + `perf_event_set_state()` direction
->   for INACTIVE siblings what you had in mind (with the group_sched_out /
->   userpage weirdness cleaned up)?
-> - For event_sched_in() / merge_sched_in(), do you prefer keeping
->   event_sched_in() reverting its speculative ACTIVE back to ON (with
->   merge_sched_in() doing ON -> {ERROR,INACTIVE}), or would you rather
->   see the state transition structured differently?
+> Given those use cases, is your objection specifically to the packed
+> table encoding in v4 (where a simpler UAPI layout could work), or to
+> having build-ID + offset samples in perf at all?
 
-Hold off on the v5. I can't seem to make up my mind on what I want here.
-I'll poke at the thing a little.
+Bah. So realistically buildid *never* changes vs the frequency of
+samples. Adding buildid into samples is utterly insane from that
+perspective.
+
+Additionally, the whole buildid thing is an utter shitshow when trying
+to do it from sample context.
+
+So I really don't want buildid from sample context. It doesn't make
+sense on so many levels.
+
+I would much rather invest in better means of doing that initial setup.
+Eg. would it help to have UNMAP events for executable mappings (that
+contain the buildid of what was)?
