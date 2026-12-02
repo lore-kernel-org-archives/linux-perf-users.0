@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796236868;
-	b=Vo6jgklwUr6Ndl3nxvU4OeZwXIKt/xV5srr3eFOHC++l8wmRC0KDJtz36CO/wOF2BXKx
-	 /UYsgabSm71cyWN4ZH4Z+qB2HyZA8Y70mai5zqPn5UO3HbteSU6KZXdZkLw4jS9tTwgK8
-	 zwOssqisyU2KtKHR+PIwZvyTon8bozkx/yBIkQjScuf9+4lxN6wQxuDYXBIVXWYpLlxGe
-	 6wvM/95Ixqjs6kQxtrIEtbebla9BKEHykwjK28yo5MYyuDDRZ/Jxb2cb19cJvrMvUotM9
-	 qp9h8vHRXdJIgO5ferwZMeMZ2euiW80VkeE6Ng/S+bVLU7PdQI0R4+DR1qcRF7gODFA==
+	t=1796236869;
+	b=uIVyIZxhNYTbC7a6e/OZqSu3m3RLSLL9Fyosq7mqMNnGiAutxfiddt8NW9489FVrftbr
+	 TkzUw9/MYe/EOkH4czcUcz3XCz6mjK4WaXvUU3DaQ6beNLvg0XeOEFmg7jF5bbmlscE45
+	 mJvYIY6gkgGyPhI9XOCs82OuhwkSeavBf7fpjurYRG2soh0QSf4Rd/vPx3eDxgVmPzoTC
+	 +0TXCwg/MiefiwiXA7Al1yspT7XFbpkIcZcPCEZhw108AlHNpzHOOm8C8eK8/cytzEG7Z
+	 x7Ss8ivZFrijPf0Hl7oEHE/umRDfor7dOtCDYaLdQSXFh5HcOgCHFW4kyJnayPa3MDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236868;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236869;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=AW7773epap669uAF5KCP1lLadkgtYBARhKjHYVrpCek=;
-	b=cupvEDNsljM2GC47+vpDzS4B45W8QK/YO+MItZApw2qGJymtzGYsJ7r/CCAAhSyU77Vp
-	 U+LNHsT2OHPqU6b2c7efAIiWYV4xYw6zTHCKRM/ZCLt7yHG8ikN9lSQP7aXs8hFFmmXFj
-	 TZDxoymWVStOzPgEYOCzcd51TnoudnvJrmYHyp/qsXl1PEOnxXaTjzijsM9y6iTMW4GvY
-	 8PTy9MyXId1hdGK2t0XZwCd0ZRNrF0KXlPEYBghUdq/J6t67O71P+Uq94ZYnOnj0tkbPQ
-	 tyf3Y4OdtHkaV0Z1BJiSafg1c/OhrrmdgMhTSLKu8yj8qCbYbHi6fkydZCBMkOrkP4g==
+	bh=rgD1de6YikcMBi2tWKHUKob0s6dt3xjSDV9wFlK7rlo=;
+	b=qLt24kj9FN6RvvDZ36pdv7tTiBn4bXAJTMN+UIa/CbzjaaSP7sp+5GVlXIvbhc7f1uy2
+	 g2sU+3CpFWCkN/lylIMMRDUadB67BEO5kQURv4HfmArhXQRFs+U5u8ywwKWWbE9eMQazU
+	 vYcOuZvf85Kkwh8Y1c6pmJy0zgpXlKJe2uOe/wNnyyCnQfyCuKztoPK9h7i9vPS7MGzdd
+	 1OF2Kdcw+j7yA8Ds0veFeR6JVGJYzpI5mdIb18l1DLvR0mMOAgGpXMjwooQ7+VYemA0Sm
+	 k1QXQ4wEAJl6lH0cN89DAlcukhErze5GX/ii/0KnHhGib+1DCvnfDsOVrowTCL6xwQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JxxgVd81;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kMszDnTM;
 	arc=none smtp.remote-ip=74.125.82.197
 Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D3D460A261B
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 18:41:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D3D460A261B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA98606A6A1
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 18:41:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AA98606A6A1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JxxgVd81
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38531c1a566so15376530eec.1
-        for <linux-perf-users@vger.kernel.org>; Wed, 02 Dec 2026 10:41:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kMszDnTM
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386ad819860so11448026eec.0
+        for <linux-perf-users@vger.kernel.org>; Wed, 02 Dec 2026 10:41:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796236862; x=1796841662; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796236864; x=1796841664; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=AW7773epap669uAF5KCP1lLadkgtYBARhKjHYVrpCek=;
-        b=JxxgVd81riJE7+nuliea3PFmasWjXnVIBitn0AkvlffkqOUKMVZA+ZJtQGc3EWH1WI
-         CFDip+5PdqFGyx8I5QrZZiJjXPc2zUNAcCfiEY18y5rTaByhS53OJuSnSmpXj/DY8BU5
-         +08vB3nsboiYwolZjCSeajis5ekgX7iUKyMrFZFvm6dfxjb0R6azK7WC+YyvryEbkYs/
-         OidotmPPCJEDYSN7Ys7rW1vOK8MBSs6HsvNvYPqpTb4bYWmDlZKzjzKVeQuGkdxgNOoM
-         AALeK6+siW2DuGESjIUVknUMTA2YrKcPHht+9bOugqKhzcptsuTC4lRpk91Pep4cTMAf
-         CUfQ==
+        bh=rgD1de6YikcMBi2tWKHUKob0s6dt3xjSDV9wFlK7rlo=;
+        b=kMszDnTMV4e5JE9/e48y0RwWrDEcb80gpagfAMad9cbJ9/qT9bi1q+UJk9g519ueTF
+         y1VFRyaKed07SETm9x8qw8QPti5dO07lAvSVbVF4kW4vsyyUjLxabGJVXHl5/Ge4rRKU
+         Q6xBTqCsjnx/80nQOEMoH1++bJzMBWp2EPADapM9r6rsBR7fmRr/EWu7r4+u6pq2NKqG
+         epRC056sfHgQcx7Ld4IMY2NrHK92aF6G8Z/kgrt6taRaOliUnuIKi5L3tGD4CU0JnYDq
+         Sc1w0HPFofC2fGdARdsL7Zm3e/oO+WG8z7jIaJQ58QHbW0vtY407ZYSC3KGUCzM09ORc
+         L4PA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796236862; x=1796841662;
+        d=1e100.net; s=20260707; t=1796236864; x=1796841664;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=AW7773epap669uAF5KCP1lLadkgtYBARhKjHYVrpCek=;
-        b=Dg9yEozyn0EPDLFwoosAC0mHQOAL6Sk5qUd/0WnOhfjxxfcasT/qXzEw5IyC+LaPiS
-         Qwsybk2U+aSYyuPJP2ORjR6WrmHOMwYb6WSno7xP0+m/xH7xSRQNwcChVqMAvC17ufRy
-         PXMHdfkKTa5A4xvDda8zhSOoZUrELId08E6KBoRWpbhVfioIsR1vSO6yjNOU3YtCTE8/
-         v3/iQiIoDDDQ1NxseQdQMd2ew9RafqnsnaKFBwIPFVRz1ULQPjKfSWzC7kNcafNZn5Q5
-         GAs1BSMbsJd4clgk2C1YIZl85UFJ7WBYrkiYzYfqeoX57ZVAyP22c9pW8ph6an7LvbEE
-         UzKA==
-X-Forwarded-Encrypted: i=1; AL+hErHkrHz4HMSmA4RxH53rBy9cHLXAtrkegKfkDHlCXOK6MPnqaeHK/0LvbrLD1rcTWKGvdL+0ooY+2vTRb6shQiTW@vger.kernel.org
-X-Gm-Message-State: APuU4Z+JIbHsKWRPZnLeJnDdSUdULoft4aINfQHgHhZyXHEvcfSg0Ic7
-	YQ+Y1J+pmSqab6rf82z6XJQBhNQudecV0ip2aF3nbr3JOusfwCT16L/oo0Rd+2RlCHLzP24KcBA
-	Wo5tupqJn0Q==
-X-Received: from dyjk39.prod.google.com ([2002:a05:7300:2727:b0:386:f19c:18bb])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:60d4:b0:360:5f7e:2eb9
- with SMTP id 5a478bee46e88-3857111f65amr44757510eec.32.1796236861045; Wed, 02
- Dec 2026 10:41:01 -0800 (PST)
-Date: Wed,  2 Dec 2026 10:40:10 -0800
+        bh=rgD1de6YikcMBi2tWKHUKob0s6dt3xjSDV9wFlK7rlo=;
+        b=XLMHgeiIrenboZpaur/5ZmXARLGcwnZ8cTuisbdWEuHrYnxoYQ0BtGVkWRenY712eV
+         8hZ7xr52jq4dblHHrrkduDvBzn4lyabk2j2vZ60taH1oL06LBp4wBBu0I7jHJvkqQSWw
+         i2Kd35sckwuhZrvdT5H/85swiihzihSwKC7RIK73nh3D6Ns8fRFvMUGvgyAnxRGaz9bF
+         GiG8zFPYKv7sKoQFVcVl8ofBnS63g2UtiFagUPHY6DSHQ79j99dE8WeDCljg3Bi+WKZ9
+         jZC7iPNq+Nt5zyVoFMAbLG+ozqmKz678KJRZ2fnXGmXYaiZGNn2Z1n5i25wQhkvprCzV
+         /bEg==
+X-Forwarded-Encrypted: i=1; AL+hErEd+ibUoOh5uM9Hle0niMt0LE3s9nDkZI7AjRYX354fnhsKkcMfuf+KqYa+sRlpGuCxRsYl/dF70i5EB0rN6jfl@vger.kernel.org
+X-Gm-Message-State: APuU4Z/DX/YmiQLq3uG6VfIPTV7XDxM1TKSmZvq9ITXoP7gAL9ZRHPYU
+	9ZRP+476O4uhYy57LZH/UkW2lUr4a25JwX7QIjn2H9j8+RaOwoLcTiAlDyGqHcnavjT/CGsRCeB
+	eA9ufURyRNQ==
+X-Received: from dlbpv6.prod.google.com ([2002:a05:7023:906:b0:195:d59a:94bc])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cc90:20b0:1b5:888a:a1a7
+ with SMTP id a92af1059eb24-1b5888aa2d6mr25153029c88.19.1796236863062; Wed, 02
+ Dec 2026 10:41:03 -0800 (PST)
+Date: Wed,  2 Dec 2026 10:40:11 -0800
 In-Reply-To: <cover.1796231664.git.irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -82,9 +82,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <cover.1796231664.git.irogers@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <df328d81986bac118ef30bf69e61e566e59a5869.1796231665.git.irogers@google.com>
-Subject: [PATCH v2 05/36] perf vendor events intel: Update alderlaken events
- and metrics
+Message-ID: <21568b3f40a58500cb3fde0eee3fea8c1c53a160.1796231665.git.irogers@google.com>
+Subject: [PATCH v2 06/36] perf vendor events intel: Update arrowlake events
+ and TMA metrics to 5.32
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -98,365 +98,904 @@ Cc: Dapeng Mi <dapeng1.mi@linux.intel.com>, Zide Chen <zide.chen@intel.com>,
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Re-generate alderlaken events and metrics with create_perf_json.py:
+The updated TMA 5.32 metrics (TMA_Metrics-full.csv v5.3-full / 5.320-full)
+were published in:
 
+  https://github.com/intel/perfmon/commit/3f0091830d5ec3c1cac94f8c576594a3e=
+fb5375f
+  https://github.com/intel/perfmon/commit/e4e1b41d06c3bf197bd8e60484b43e02f=
+bc20b67
+
+Re-generate arrowlake events and metrics with create_perf_json.py:
+
+- Fix uncore HAC_CBO unit name to "HAC_CBOX" matching
+  mtl_uncore_hac_cbox.
 - Drop bogus Available PDIST counters text from non-precise events.
+- Escape '=3D' in hybrid msr@tsc\,cpu\=3D<unit>@ metric expressions.
+- Filter TMA Related metrics and Sample-with references to available
+  events/metrics.
 - Prune unused metric groups from metricgroups.json.
 
+Fixes: ba56a910635a ("perf vendor events: Add Arrowlake events/metrics")
+Fixes: 3f7f743ec489 ("perf vendor events: Update arrowlake events/metrics")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- .../pmu-events/arch/x86/alderlaken/cache.json | 21 -------------------
- .../arch/x86/alderlaken/memory.json           | 10 ---------
- .../arch/x86/alderlaken/metricgroups.json     |  1 -
- .../pmu-events/arch/x86/alderlaken/other.json |  3 ---
- 4 files changed, 35 deletions(-)
+ .../arch/x86/arrowlake/arl-metrics.json       | 80 +++++++++++--------
+ .../pmu-events/arch/x86/arrowlake/cache.json  |  8 --
+ .../pmu-events/arch/x86/arrowlake/memory.json |  3 -
+ .../arch/x86/arrowlake/metricgroups.json      |  8 --
+ .../pmu-events/arch/x86/arrowlake/other.json  |  4 -
+ .../arch/x86/arrowlake/uncore-cache.json      |  4 +-
+ 6 files changed, 48 insertions(+), 59 deletions(-)
 
-diff --git a/tools/perf/pmu-events/arch/x86/alderlaken/cache.json b/tools/p=
-erf/pmu-events/arch/x86/alderlaken/cache.json
-index 38851c1580c1..fe93e20b8961 100644
---- a/tools/perf/pmu-events/arch/x86/alderlaken/cache.json
-+++ b/tools/perf/pmu-events/arch/x86/alderlaken/cache.json
-@@ -476,7 +476,6 @@
-         "EventName": "OCR.COREWB_M.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10008",
--        "PublicDescription": "Counts modified writebacks from L1 cache and=
- L2 cache that have any type of response. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+diff --git a/tools/perf/pmu-events/arch/x86/arrowlake/arl-metrics.json b/to=
+ols/perf/pmu-events/arch/x86/arrowlake/arl-metrics.json
+index 52db2caafc0a..062e581330e8 100644
+--- a/tools/perf/pmu-events/arch/x86/arrowlake/arl-metrics.json
++++ b/tools/perf/pmu-events/arch/x86/arrowlake/arl-metrics.json
+@@ -567,7 +567,7 @@
      },
-@@ -487,7 +486,6 @@
-         "EventName": "OCR.DEMAND_CODE_RD.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10004",
--        "PublicDescription": "Counts demand instruction fetches and L1 ins=
-truction cache prefetches that have any type of response. Available PDIST c=
-ounters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+     {
+         "BriefDescription": "Average CPU Utilization",
+-        "MetricExpr": "cpu_atom@CPU_CLK_UNHALTED.REF_TSC@ / msr@tsc\\,cpu=
+=3Dcpu_atom@",
++        "MetricExpr": "cpu_atom@CPU_CLK_UNHALTED.REF_TSC@ / msr@tsc\\,cpu\=
+\=3Dcpu_atom@",
+         "MetricName": "tma_info_system_cpu_utilization",
+         "Unit": "cpu_atom"
      },
-@@ -498,7 +496,6 @@
-         "EventName": "OCR.DEMAND_CODE_RD.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1F803C0004",
--        "PublicDescription": "Counts demand instruction fetches and L1 ins=
-truction cache prefetches that were supplied by the L3 cache. Available PDI=
-ST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+@@ -818,7 +818,7 @@
+         "MetricGroup": "BvCB;Cor;tma_issueComp",
+         "MetricName": "tma_bottleneck_compute_bound_est",
+         "MetricThreshold": "tma_bottleneck_compute_bound_est > 20",
+-        "PublicDescription": "Total pipeline cost when the execution is co=
+mpute-bound - an estimation. Covers Core Bound when High ILP as well as whe=
+n long-latency execution units are busy. Related metrics: ",
++        "PublicDescription": "Total pipeline cost when the execution is co=
+mpute-bound - an estimation. Covers Core Bound when High ILP as well as whe=
+n long-latency execution units are busy.",
+         "Unit": "cpu_core"
      },
-@@ -509,7 +506,6 @@
-         "EventName": "OCR.DEMAND_CODE_RD.L3_HIT.SNOOP_HITM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10003C0004",
--        "PublicDescription": "Counts demand instruction fetches and L1 ins=
-truction cache prefetches that were supplied by the L3 cache where a snoop =
-was sent, the snoop hit, and modified data was forwarded. Available PDIST c=
-ounters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+     {
+@@ -871,7 +871,7 @@
+         "MetricGroup": "BvMS;LockCont;Mem;Offcore;tma_issueSyncxn",
+         "MetricName": "tma_bottleneck_memory_synchronization",
+         "MetricThreshold": "tma_bottleneck_memory_synchronization > 10",
+-        "PublicDescription": "Total pipeline cost of Memory Synchronizatio=
+n related bottlenecks (data transfers and coherency updates across processo=
+rs). Related metrics: tma_contested_accesses, tma_data_sharing, tma_false_s=
+haring, tma_machine_clears, tma_remote_cache",
++        "PublicDescription": "Total pipeline cost of Memory Synchronizatio=
+n related bottlenecks (data transfers and coherency updates across processo=
+rs). Related metrics: tma_contested_accesses, tma_data_sharing, tma_false_s=
+haring, tma_machine_clears",
+         "Unit": "cpu_core"
      },
-@@ -520,7 +516,6 @@
-         "EventName": "OCR.DEMAND_CODE_RD.L3_HIT.SNOOP_HIT_NO_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x4003C0004",
--        "PublicDescription": "Counts demand instruction fetches and L1 ins=
-truction cache prefetches that were supplied by the L3 cache where a snoop =
-was sent, the snoop hit, but no data was forwarded. Available PDIST counter=
-s: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+     {
+@@ -1046,7 +1046,7 @@
+         "MetricGroup": "BvMS;DataSharing;LockCont;Offcore;Snoop;TopdownL4;=
+tma_L4_group;tma_issueSyncxn;tma_l3_bound_group",
+         "MetricName": "tma_contested_accesses",
+         "MetricThreshold": "tma_contested_accesses > 0.05 & (tma_l3_bound =
+> 0.05 & (tma_memory_bound > 0.2 & tma_backend_bound > 0.2))",
+-        "PublicDescription": "This metric estimates fraction of cycles whi=
+le the memory subsystem was handling synchronizations due to contested acce=
+sses. Contested accesses occur when data written by one Logical Processor a=
+re read by another Logical Processor on a different Physical Core. Examples=
+ of contested accesses include synchronizations such as locks; true data sh=
+aring such as modified locked variables; and false sharing. Sample with: ME=
+M_LOAD_L2_MISS_RETIRED.L3.SAME_CBB.HIT_ESF.SNP_MISS;MEM_LOAD_L2_MISS_RETIRE=
+D.OTHER_MODULE_L2.SAME_CBB.HIT_M.SNP_FWD. Related metrics: tma_bottleneck_m=
+emory_synchronization, tma_data_sharing, tma_false_sharing, tma_machine_cle=
+ars, tma_remote_cache",
++        "PublicDescription": "This metric estimates fraction of cycles whi=
+le the memory subsystem was handling synchronizations due to contested acce=
+sses. Contested accesses occur when data written by one Logical Processor a=
+re read by another Logical Processor on a different Physical Core. Examples=
+ of contested accesses include synchronizations such as locks; true data sh=
+aring such as modified locked variables; and false sharing. Sample with: ME=
+M_LOAD_L3_HIT_RETIRED.XSNP_FWD;MEM_LOAD_L3_HIT_RETIRED.XSNP_MISS. Related m=
+etrics: tma_bottleneck_memory_synchronization, tma_data_sharing, tma_false_=
+sharing, tma_machine_clears",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
      },
-@@ -531,7 +526,6 @@
-         "EventName": "OCR.DEMAND_CODE_RD.L3_HIT.SNOOP_HIT_WITH_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x8003C0004",
--        "PublicDescription": "Counts demand instruction fetches and L1 ins=
-truction cache prefetches that were supplied by the L3 cache where a snoop =
-was sent, the snoop hit, and non-modified data was forwarded. Available PDI=
-ST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+@@ -1068,7 +1068,7 @@
+         "MetricGroup": "BvMS;Offcore;Snoop;TopdownL4;tma_L4_group;tma_issu=
+eSyncxn;tma_l3_bound_group",
+         "MetricName": "tma_data_sharing",
+         "MetricThreshold": "tma_data_sharing > 0.05 & (tma_l3_bound > 0.05=
+ & (tma_memory_bound > 0.2 & tma_backend_bound > 0.2))",
+-        "PublicDescription": "This metric estimates fraction of cycles whi=
+le the memory subsystem was handling synchronizations due to L3 data-sharin=
+g accesses. Data shared by multiple Logical Processors (even just read shar=
+ed) may cause increased access latency due to cache coherency. Excessive da=
+ta sharing can drastically harm multithreaded performance. Sample with: MEM=
+_LOAD_L2_MISS_RETIRED.L3.SAME_CBB.HIT_ESF.SNP_HIT_NO_FWD. Related metrics: =
+tma_bottleneck_memory_synchronization, tma_contested_accesses, tma_false_sh=
+aring, tma_machine_clears, tma_remote_cache",
++        "PublicDescription": "This metric estimates fraction of cycles whi=
+le the memory subsystem was handling synchronizations due to L3 data-sharin=
+g accesses. Data shared by multiple Logical Processors (even just read shar=
+ed) may cause increased access latency due to cache coherency. Excessive da=
+ta sharing can drastically harm multithreaded performance. Sample with: MEM=
+_LOAD_L3_HIT_RETIRED.XSNP_NO_FWD. Related metrics: tma_bottleneck_memory_sy=
+nchronization, tma_contested_accesses, tma_false_sharing, tma_machine_clear=
+s",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
      },
-@@ -542,7 +536,6 @@
+@@ -1084,7 +1084,7 @@
+     },
+     {
+         "BriefDescription": "This metric represents Core fraction of cycle=
+s in which CPU was likely limited due to DSB (decoded uop cache) fetch pipe=
+line",
+-        "MetricExpr": "(cpu_core@IDQ.DSB_UOPS\\,cmask\\=3D0x8\\,inv\\=3D0x=
+1@ * max(0, 8 - tma_info_pipeline_fetch_dsb) / 8 + cpu_core@IDQ.DSB_UOPS@ /=
+ (cpu_core@IDQ.DSB_UOPS@ + cpu_core@IDQ.MITE_UOPS@) * (cpu_core@IDQ_BUBBLES=
+.STARVATION_CYCLES@ - cpu_core@IDQ_BUBBLES.FETCH_LATENCY@)) / tma_info_thre=
+ad_clks",
++        "MetricExpr": "(cpu_core@IDQ.DSB_UOPS\\,cmask\\=3D0x8\\,inv\\=3D0x=
+1\\,eq\\=3D0x1@ * max(0, 8 - tma_info_pipeline_fetch_dsb) / 8 + cpu_core@ID=
+Q.DSB_UOPS@ / (cpu_core@IDQ.DSB_UOPS@ + cpu_core@IDQ.MITE_UOPS@) * (cpu_cor=
+e@IDQ_BUBBLES.STARVATION_CYCLES@ - cpu_core@IDQ_BUBBLES.FETCH_LATENCY@)) / =
+tma_info_thread_clks",
+         "MetricGroup": "DSB;FetchBW;TopdownL3;tma_L3_group;tma_fetch_bandw=
+idth_group",
+         "MetricName": "tma_dsb",
+         "MetricThreshold": "tma_dsb > 0.15 & tma_fetch_bandwidth > 0.2",
+@@ -1128,7 +1128,7 @@
+         "MetricGroup": "BvMS;DataSharing;LockCont;Offcore;Snoop;TopdownL4;=
+tma_L4_group;tma_issueSyncxn;tma_store_bound_group",
+         "MetricName": "tma_false_sharing",
+         "MetricThreshold": "tma_false_sharing > 0.05 & (tma_store_bound > =
+0.2 & (tma_memory_bound > 0.2 & tma_backend_bound > 0.2))",
+-        "PublicDescription": "This metric roughly estimates how often CPU =
+was handling synchronizations due to False Sharing. False Sharing is a mult=
+ithreading hiccup; where multiple Logical Processors contend on different d=
+ata-elements mapped into the same cache line. Sample with: L2_REQUEST.RFO_H=
+IT_XSNP_HIT_FWD. Related metrics: tma_bottleneck_memory_synchronization, tm=
+a_contested_accesses, tma_data_sharing, tma_machine_clears, tma_remote_cach=
+e",
++        "PublicDescription": "This metric roughly estimates how often CPU =
+was handling synchronizations due to False Sharing. False Sharing is a mult=
+ithreading hiccup; where multiple Logical Processors contend on different d=
+ata-elements mapped into the same cache line. Sample with: OCR.DEMAND_RFO.L=
+3_HIT.SNOOP_HITM. Related metrics: tma_bottleneck_memory_synchronization, t=
+ma_contested_accesses, tma_data_sharing, tma_machine_clears",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
+     },
+@@ -1149,7 +1149,7 @@
+         "MetricName": "tma_fetch_bandwidth",
+         "MetricThreshold": "tma_fetch_bandwidth > 0.2",
+         "MetricgroupNoGroup": "TopdownL2",
+-        "PublicDescription": "This metric represents fraction of slots the=
+ CPU was stalled due to Frontend bandwidth issues.  For example; inefficien=
+cies at the instruction decoders; or restrictions for caching in the DSB (d=
+ecoded uops cache) are categorized under Fetch Bandwidth. In such cases; th=
+e Frontend typically delivers suboptimal amount of uops to the Backend. Sam=
+ple with: FRONTEND_RETIRED.LATENCY_GE_2_BUBBLES_GE_1;FRONTEND_RETIRED.LATEN=
+CY_GE_1;FRONTEND_RETIRED.LATENCY_GE_2. Related metrics: tma_dsb_switches, t=
+ma_info_botlnk_l2_dsb_bandwidth, tma_info_botlnk_l2_dsb_misses, tma_info_fr=
+ontend_dsb_coverage, tma_info_inst_mix_iptb, tma_lcp",
++        "PublicDescription": "This metric represents fraction of slots the=
+ CPU was stalled due to Frontend bandwidth issues.  For example; inefficien=
+cies at the instruction decoders; or restrictions for caching in the DSB (d=
+ecoded uops cache) are categorized under Fetch Bandwidth. In such cases; th=
+e Frontend typically delivers suboptimal amount of uops to the Backend. Rel=
+ated metrics: tma_dsb_switches, tma_info_botlnk_l2_dsb_bandwidth, tma_info_=
+botlnk_l2_dsb_misses, tma_info_frontend_dsb_coverage, tma_info_inst_mix_ipt=
+b, tma_lcp",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
+     },
+@@ -1170,7 +1170,7 @@
+         "MetricGroup": "TopdownL3;tma_L3_group;tma_heavy_operations_group;=
+tma_issueD0",
+         "MetricName": "tma_few_uops_instructions",
+         "MetricThreshold": "tma_few_uops_instructions > 0.05 & tma_heavy_o=
+perations > 0.1",
+-        "PublicDescription": "This metric represents fraction of slots whe=
+re the CPU was retiring instructions that that are decoder into two or more=
+ uops. This highly-correlates with the number of uops in such instructions.=
+ Related metrics: tma_decoder0_alone",
++        "PublicDescription": "This metric represents fraction of slots whe=
+re the CPU was retiring instructions that that are decoder into two or more=
+ uops. This highly-correlates with the number of uops in such instructions.=
+",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
+     },
+@@ -1180,7 +1180,7 @@
+         "MetricGroup": "HPC;TopdownL3;tma_L3_group;tma_light_operations_gr=
+oup",
+         "MetricName": "tma_fp_arith",
+         "MetricThreshold": "tma_fp_arith > 0.2 & tma_light_operations > 0.=
+6",
+-        "PublicDescription": "This metric represents overall arithmetic fl=
+oating-point (FP) operations fraction the CPU has executed (retired). Note =
+this metric's value may exceed its parent due to use of \"Uops\" CountDomai=
+n and FMA double-counting.",
++        "PublicDescription": "This metric represents overall arithmetic fl=
+oating-point (FP) operations fraction the CPU has executed (retired). Note =
+this metric's value may exceed its parent due to use of \"Uops\" CountDomai=
+n and FMA double-counting prior to NVL.",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
+     },
+@@ -1209,7 +1209,7 @@
+         "MetricGroup": "Compute;Flops;TopdownL4;tma_L4_group;tma_fp_arith_=
+group;tma_issue2P",
+         "MetricName": "tma_fp_scalar",
+         "MetricThreshold": "tma_fp_scalar > 0.1 & (tma_fp_arith > 0.2 & tm=
+a_light_operations > 0.6)",
+-        "PublicDescription": "This metric approximates arithmetic floating=
+-point (FP) scalar uops fraction the CPU has retired. May overcount due to =
+FMA double counting. Related metrics: tma_fp_vector, tma_fp_vector_128b, tm=
+a_fp_vector_256b, tma_fp_vector_512b, tma_int_vector_128b, tma_int_vector_2=
+56b, tma_port_0, tma_port_1, tma_port_5, tma_port_6, tma_ports_utilized_2",
++        "PublicDescription": "This metric approximates arithmetic floating=
+-point (FP) scalar uops fraction the CPU has retired. May overcount due to =
+FMA double counting prior to NVL. Related metrics: tma_fp_vector, tma_fp_ve=
+ctor_128b, tma_fp_vector_256b, tma_int_vector_128b, tma_int_vector_256b, tm=
+a_ports_utilized_2",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
+     },
+@@ -1219,7 +1219,7 @@
+         "MetricGroup": "Compute;Flops;TopdownL4;tma_L4_group;tma_fp_arith_=
+group;tma_issue2P",
+         "MetricName": "tma_fp_vector",
+         "MetricThreshold": "tma_fp_vector > 0.1 & (tma_fp_arith > 0.2 & tm=
+a_light_operations > 0.6)",
+-        "PublicDescription": "This metric approximates arithmetic floating=
+-point (FP) vector uops fraction the CPU has retired aggregated across all =
+vector widths. May overcount due to FMA double counting. Related metrics: t=
+ma_fp_scalar, tma_fp_vector_128b, tma_fp_vector_256b, tma_fp_vector_512b, t=
+ma_int_vector_128b, tma_int_vector_256b, tma_port_0, tma_port_1, tma_port_5=
+, tma_port_6, tma_ports_utilized_2",
++        "PublicDescription": "This metric approximates arithmetic floating=
+-point (FP) vector uops fraction the CPU has retired aggregated across all =
+vector widths. May overcount due to FMA double counting prior to NVL. Relat=
+ed metrics: tma_fp_scalar, tma_fp_vector_128b, tma_fp_vector_256b, tma_int_=
+vector_128b, tma_int_vector_256b, tma_ports_utilized_2",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
+     },
+@@ -1229,7 +1229,7 @@
+         "MetricGroup": "Compute;Flops;TopdownL5;tma_L5_group;tma_fp_vector=
+_group;tma_issue2P",
+         "MetricName": "tma_fp_vector_128b",
+         "MetricThreshold": "tma_fp_vector_128b > 0.1 & (tma_fp_vector > 0.=
+1 & (tma_fp_arith > 0.2 & tma_light_operations > 0.6))",
+-        "PublicDescription": "This metric approximates arithmetic FP vecto=
+r uops fraction the CPU has retired for 128-bit wide vectors. May overcount=
+ due to FMA double counting prior to LNL. Related metrics: tma_fp_scalar, t=
+ma_fp_vector, tma_fp_vector_256b, tma_fp_vector_512b, tma_int_vector_128b, =
+tma_int_vector_256b, tma_port_0, tma_port_1, tma_port_5, tma_port_6, tma_po=
+rts_utilized_2",
++        "PublicDescription": "This metric approximates arithmetic FP vecto=
+r uops fraction the CPU has retired for 128-bit wide vectors. May overcount=
+ due to FMA double counting prior to NVL. Related metrics: tma_fp_scalar, t=
+ma_fp_vector, tma_fp_vector_256b, tma_int_vector_128b, tma_int_vector_256b,=
+ tma_ports_utilized_2",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
+     },
+@@ -1239,7 +1239,7 @@
+         "MetricGroup": "Compute;Flops;TopdownL5;tma_L5_group;tma_fp_vector=
+_group;tma_issue2P",
+         "MetricName": "tma_fp_vector_256b",
+         "MetricThreshold": "tma_fp_vector_256b > 0.1 & (tma_fp_vector > 0.=
+1 & (tma_fp_arith > 0.2 & tma_light_operations > 0.6))",
+-        "PublicDescription": "This metric approximates arithmetic FP vecto=
+r uops fraction the CPU has retired for 256-bit wide vectors. May overcount=
+ due to FMA double counting prior to LNL. Related metrics: tma_fp_scalar, t=
+ma_fp_vector, tma_fp_vector_128b, tma_fp_vector_512b, tma_int_vector_128b, =
+tma_int_vector_256b, tma_port_0, tma_port_1, tma_port_5, tma_port_6, tma_po=
+rts_utilized_2",
++        "PublicDescription": "This metric approximates arithmetic FP vecto=
+r uops fraction the CPU has retired for 256-bit wide vectors. May overcount=
+ due to FMA double counting prior to NVL. Related metrics: tma_fp_scalar, t=
+ma_fp_vector, tma_fp_vector_128b, tma_int_vector_128b, tma_int_vector_256b,=
+ tma_ports_utilized_2",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
+     },
+@@ -1251,7 +1251,7 @@
+         "MetricName": "tma_frontend_bound",
+         "MetricThreshold": "tma_frontend_bound > 0.15",
+         "MetricgroupNoGroup": "TopdownL1;Default",
+-        "PublicDescription": "This category represents fraction of slots w=
+here the processor's Frontend undersupplies its Backend. Frontend denotes t=
+he first part of the processor core responsible to fetch operations that ar=
+e executed later on by the Backend part. Within the Frontend; a branch pred=
+ictor predicts the next address to fetch; cache-lines are fetched from the =
+memory subsystem; parsed into instructions; and lastly decoded into micro-o=
+perations (uops). Ideally the Frontend can issue Pipeline_Width uops every =
+cycle to the Backend. Frontend Bound denotes unutilized issue-slots when th=
+ere is no Backend stall; i.e. bubbles where Frontend delivered no uops whil=
+e Backend could have accepted them. For example; stalls due to instruction-=
+cache misses would be categorized under Frontend Bound. Sample with: FRONTE=
+ND_RETIRED.LATENCY_GE_4_PS",
++        "PublicDescription": "This category represents fraction of slots w=
+here the processor's Frontend undersupplies its Backend. Frontend denotes t=
+he first part of the processor core responsible to fetch operations that ar=
+e executed later on by the Backend part. Within the Frontend; a branch pred=
+ictor predicts the next address to fetch; cache-lines are fetched from the =
+memory subsystem; parsed into instructions; and lastly decoded into micro-o=
+perations (uops). Ideally the Frontend can issue Pipeline_Width uops every =
+cycle to the Backend. Frontend Bound denotes unutilized issue-slots when th=
+ere is no Backend stall; i.e. bubbles where Frontend delivered no uops whil=
+e Backend could have accepted them. For example; stalls due to instruction-=
+cache misses would be categorized under Frontend Bound.",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
+     },
+@@ -1384,12 +1384,11 @@
+         "Unit": "cpu_core"
+     },
+     {
+-        "BriefDescription": "Total pipeline cost of Instruction Cache miss=
+es - subset of the Big_Code Bottleneck",
++        "BriefDescription": "Total pipeline cost of Instruction Cache miss=
+es - subset of the Big_Code Bottleneck.",
+         "MetricExpr": "100 * (tma_fetch_latency * tma_icache_misses / (tma=
+_branch_resteers + tma_dsb_switches + tma_icache_misses + tma_itlb_misses +=
+ tma_lcp + tma_ms_switches))",
+         "MetricGroup": "Fed;FetchLat;IcMiss;tma_issueFL",
+         "MetricName": "tma_info_botlnk_l2_ic_misses",
+         "MetricThreshold": "tma_info_botlnk_l2_ic_misses > 5",
+-        "PublicDescription": "Total pipeline cost of Instruction Cache mis=
+ses - subset of the Big_Code Bottleneck. Related metrics: ",
+         "Unit": "cpu_core"
+     },
+     {
+@@ -1407,7 +1406,7 @@
+         "Unit": "cpu_core"
+     },
+     {
+-        "BriefDescription": "Fraction of branches that are forward taken c=
+onditionals",
++        "BriefDescription": "Fraction of branches that are backward taken =
+conditionals",
+         "MetricExpr": "cpu_core@BR_INST_RETIRED.COND_TAKEN_BWD@ / cpu_core=
+@BR_INST_RETIRED.ALL_BRANCHES@",
+         "MetricGroup": "Bad;Branches;CodeGen;PGO",
+         "MetricName": "tma_info_branches_cond_tk_bwd",
+@@ -1576,6 +1575,12 @@
+         "MetricName": "tma_info_inst_mix_bptkbranch",
+         "Unit": "cpu_core"
+     },
++    {
++        "BriefDescription": "FP vector instructions per total FP instructi=
+ons",
++        "MetricExpr": "cpu_core@FP_ARITH_OPS_RETIRED.VECTOR@ / (cpu_core@F=
+P_ARITH_OPS_RETIRED.SCALAR@ + cpu_core@FP_ARITH_OPS_RETIRED.VECTOR@)",
++        "MetricName": "tma_info_inst_mix_fp_vectorization",
++        "Unit": "cpu_core"
++    },
+     {
+         "BriefDescription": "Total number of retired Instructions",
+         "MetricExpr": "cpu_core@INST_RETIRED.ANY@",
+@@ -1993,7 +1998,7 @@
+     },
+     {
+         "BriefDescription": "Measured Average Core Frequency for unhalted =
+processors [GHz]",
+-        "MetricExpr": "tma_info_system_turbo_utilization * msr@tsc\\,cpu=
+=3Dcpu_core@ / 1e9 / tma_info_system_time",
++        "MetricExpr": "tma_info_system_turbo_utilization * msr@tsc\\,cpu\\=
+=3Dcpu_core@ / 1e9 / tma_info_system_time",
+         "MetricGroup": "Power;Summary",
+         "MetricName": "tma_info_system_core_frequency",
+         "Unit": "cpu_core"
+@@ -2007,7 +2012,7 @@
+     },
+     {
+         "BriefDescription": "Average number of utilized CPUs",
+-        "MetricExpr": "cpu_core@CPU_CLK_UNHALTED.REF_TSC@ / msr@tsc\\,cpu=
+=3Dcpu_core@",
++        "MetricExpr": "cpu_core@CPU_CLK_UNHALTED.REF_TSC@ / msr@tsc\\,cpu\=
+\=3Dcpu_core@",
+         "MetricGroup": "Summary",
+         "MetricName": "tma_info_system_cpus_utilized",
+         "Unit": "cpu_core"
+@@ -2088,6 +2093,13 @@
+         "MetricName": "tma_info_system_turbo_utilization",
+         "Unit": "cpu_core"
+     },
++    {
++        "BriefDescription": "Measured Average Uncore Frequency for the SoC=
+ [GHz] - CBB frequency",
++        "MetricExpr": "tma_info_system_socket_clks / 1e9 / tma_info_system=
+_time",
++        "MetricGroup": "SoC",
++        "MetricName": "tma_info_system_uncore_frequency",
++        "Unit": "cpu_core"
++    },
+     {
+         "BriefDescription": "Per-Logical Processor actual clocks when the =
+Logical Processor is active.",
+         "MetricExpr": "cpu_core@CPU_CLK_UNHALTED.THREAD@",
+@@ -2165,7 +2177,7 @@
+         "MetricGroup": "Compute;IntVector;Pipeline;TopdownL4;tma_L4_group;=
+tma_int_operations_group;tma_issue2P",
+         "MetricName": "tma_int_vector_128b",
+         "MetricThreshold": "tma_int_vector_128b > 0.1 & (tma_int_operation=
+s > 0.1 & tma_light_operations > 0.6)",
+-        "PublicDescription": "This metric represents 128-bit vector Intege=
+r ADD/SUB/SAD or VNNI (Vector Neural Network Instructions) uops fraction th=
+e CPU has retired. Related metrics: tma_fp_scalar, tma_fp_vector, tma_fp_ve=
+ctor_128b, tma_fp_vector_256b, tma_fp_vector_512b, tma_int_vector_256b, tma=
+_port_0, tma_port_1, tma_port_5, tma_port_6, tma_ports_utilized_2",
++        "PublicDescription": "This metric represents 128-bit vector Intege=
+r ADD/SUB/SAD or VNNI (Vector Neural Network Instructions) uops fraction th=
+e CPU has retired. Related metrics: tma_fp_scalar, tma_fp_vector, tma_fp_ve=
+ctor_128b, tma_fp_vector_256b, tma_int_vector_256b, tma_ports_utilized_2",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
+     },
+@@ -2175,7 +2187,7 @@
+         "MetricGroup": "Compute;IntVector;Pipeline;TopdownL4;tma_L4_group;=
+tma_int_operations_group;tma_issue2P",
+         "MetricName": "tma_int_vector_256b",
+         "MetricThreshold": "tma_int_vector_256b > 0.1 & (tma_int_operation=
+s > 0.1 & tma_light_operations > 0.6)",
+-        "PublicDescription": "This metric represents 256-bit vector Intege=
+r ADD/SUB/SAD/MUL or VNNI (Vector Neural Network Instructions) uops fractio=
+n the CPU has retired. Related metrics: tma_fp_scalar, tma_fp_vector, tma_f=
+p_vector_128b, tma_fp_vector_256b, tma_fp_vector_512b, tma_int_vector_128b,=
+ tma_port_0, tma_port_1, tma_port_5, tma_port_6, tma_ports_utilized_2",
++        "PublicDescription": "This metric represents 256-bit vector Intege=
+r ADD/SUB/SAD/MUL or VNNI (Vector Neural Network Instructions) uops fractio=
+n the CPU has retired. Related metrics: tma_fp_scalar, tma_fp_vector, tma_f=
+p_vector_128b, tma_fp_vector_256b, tma_int_vector_128b, tma_ports_utilized_=
+2",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
+     },
+@@ -2243,7 +2255,7 @@
+         "MetricGroup": "CacheHits;MemoryBound;TmaL3mem;TopdownL3;tma_L3_gr=
+oup;tma_memory_bound_group",
+         "MetricName": "tma_l3_bound",
+         "MetricThreshold": "tma_l3_bound > 0.05 & (tma_memory_bound > 0.2 =
+& tma_backend_bound > 0.2)",
+-        "PublicDescription": "This metric estimates how often the CPU was =
+stalled due to loads accesses to L3 cache or contended with a sibling Core.=
+  Avoiding cache misses (i.e. L2 misses/L3 hits) can improve the latency an=
+d increase performance. Sample with: MEM_LOAD_L2_MISS_RETIRED.L3_HIT_SAME_C=
+BB",
++        "PublicDescription": "This metric estimates how often the CPU was =
+stalled due to loads accesses to L3 cache or contended with a sibling Core.=
+  Avoiding cache misses (i.e. L2 misses/L3 hits) can improve the latency an=
+d increase performance. Sample with: MEM_LOAD_RETIRED.L3_HIT_PS",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
+     },
+@@ -2253,7 +2265,7 @@
+         "MetricGroup": "BvML;MemoryLat;TopdownL4;tma_L4_group;tma_issueLat=
+;tma_l3_bound_group",
+         "MetricName": "tma_l3_hit_latency",
+         "MetricThreshold": "tma_l3_hit_latency > 0.1 & (tma_l3_bound > 0.0=
+5 & (tma_memory_bound > 0.2 & tma_backend_bound > 0.2))",
+-        "PublicDescription": "This metric estimates fraction of cycles wit=
+h demand load accesses that hit the L3 cache under unloaded scenarios (poss=
+ibly L3 latency limited).  Avoiding private cache misses (i.e. L2 misses/L3=
+ hits) will improve the latency; reduce contention with sibling physical co=
+res and increase performance.  Note the value of this node may overlap with=
+ its siblings. Sample with: MEM_LOAD_L2_MISS_RETIRED.L3_HIT_SAME_CBB. Relat=
+ed metrics: tma_bottleneck_data_cache_memory_latency, tma_mem_latency",
++        "PublicDescription": "This metric estimates fraction of cycles wit=
+h demand load accesses that hit the L3 cache under unloaded scenarios (poss=
+ibly L3 latency limited).  Avoiding private cache misses (i.e. L2 misses/L3=
+ hits) will improve the latency; reduce contention with sibling physical co=
+res and increase performance.  Note the value of this node may overlap with=
+ its siblings. Sample with: MEM_LOAD_RETIRED.L3_HIT_PS. Related metrics: tm=
+a_bottleneck_data_cache_memory_latency, tma_mem_latency",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
+     },
+@@ -2263,7 +2275,7 @@
+         "MetricGroup": "MemoryBound;Offcore;TmaL3mem;TopdownL3;tma_L3_grou=
+p;tma_memory_bound_group",
+         "MetricName": "tma_l3_miss_bound",
+         "MetricThreshold": "tma_l3_miss_bound > 0.1 & (tma_memory_bound > =
+0.2 & tma_backend_bound > 0.2)",
+-        "PublicDescription": "This metric estimates how often the CPU was =
+stalled on accesses to external memory (DRAM) by loads. Better caching can =
+improve the latency and increase performance. Sample with: MEM_LOAD_L2_MISS=
+_RETIRED.L3_MISS",
++        "PublicDescription": "This metric estimates how often the CPU was =
+stalled on accesses to external memory (DRAM) by loads. Better caching can =
+improve the latency and increase performance. Sample with: MEM_LOAD_RETIRED=
+.L3_MISS",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
+     },
+@@ -2294,7 +2306,7 @@
+         "MetricGroup": "TopdownL5;tma_L5_group;tma_ports_utilized_3m_group=
+",
+         "MetricName": "tma_load_op_utilization",
+         "MetricThreshold": "tma_load_op_utilization > 0.6",
+-        "PublicDescription": "This metric represents Core fraction of cycl=
+es CPU dispatched uops on execution port for Load operations. Sample with: =
+UOPS_DISPATCHED.PORT_2_3_10",
++        "PublicDescription": "This metric represents Core fraction of cycl=
+es CPU dispatched uops on execution port for Load operations. Sample with: =
+UOPS_DISPATCHED.LOAD",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
+     },
+@@ -2356,7 +2368,7 @@
+     },
+     {
+         "BriefDescription": "This metric represents Core fraction of cycle=
+s in which CPU was likely limited due to LSD (Loop Stream Detector) unit",
+-        "MetricExpr": "cpu_core@LSD.UOPS\\,cmask\\=3D0x8\\,inv\\=3D0x1@ * =
+max(0, 8 - tma_info_pipeline_fetch_lsd) / 8 / tma_info_thread_clks",
++        "MetricExpr": "cpu_core@LSD.UOPS\\,cmask\\=3D0x8\\,inv\\=3D0x1\\,e=
+q\\=3D0x1@ * max(0, 8 - tma_info_pipeline_fetch_lsd) / 8 / tma_info_thread_=
+clks",
+         "MetricGroup": "FetchBW;LSD;TopdownL3;tma_L3_group;tma_fetch_bandw=
+idth_group",
+         "MetricName": "tma_lsd",
+         "MetricThreshold": "tma_lsd > 0.15 & tma_fetch_bandwidth > 0.2",
+@@ -2371,7 +2383,7 @@
+         "MetricName": "tma_machine_clears",
+         "MetricThreshold": "tma_machine_clears > 0.1 & tma_bad_speculation=
+ > 0.15",
+         "MetricgroupNoGroup": "TopdownL2",
+-        "PublicDescription": "This metric represents fraction of slots the=
+ CPU has wasted due to Machine Clears.  These slots are either wasted by uo=
+ps fetched prior to the clear; or stalls the out-of-order portion of the ma=
+chine needs to recover its state after the clear. For example; this can hap=
+pen due to memory ordering Nukes (e.g. Memory Disambiguation) or Self-Modif=
+ying-Code (SMC) nukes. Sample with: MACHINE_CLEARS.COUNT. Related metrics: =
+tma_bottleneck_memory_synchronization, tma_clears_resteers, tma_contested_a=
+ccesses, tma_data_sharing, tma_false_sharing, tma_l1_bound, tma_microcode_s=
+equencer, tma_ms_switches, tma_remote_cache",
++        "PublicDescription": "This metric represents fraction of slots the=
+ CPU has wasted due to Machine Clears.  These slots are either wasted by uo=
+ps fetched prior to the clear; or stalls the out-of-order portion of the ma=
+chine needs to recover its state after the clear. For example; this can hap=
+pen due to memory ordering Nukes (e.g. Memory Disambiguation) or Self-Modif=
+ying-Code (SMC) nukes. Sample with: MACHINE_CLEARS.COUNT. Related metrics: =
+tma_bottleneck_memory_synchronization, tma_clears_resteers, tma_contested_a=
+ccesses, tma_data_sharing, tma_false_sharing, tma_l1_bound, tma_microcode_s=
+equencer, tma_ms_switches",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
+     },
+@@ -2446,7 +2458,7 @@
+     },
+     {
+         "BriefDescription": "This metric represents Core fraction of cycle=
+s in which CPU was likely limited due to the MITE pipeline (the legacy deco=
+de pipeline)",
+-        "MetricExpr": "(cpu_core@IDQ.MITE_UOPS\\,cmask\\=3D0x8\\,inv\\=3D0=
+x1@ * max(0, 8 - tma_info_pipeline_fetch_mite) / 8 + cpu_core@IDQ.MITE_UOPS=
+@ / (cpu_core@IDQ.DSB_UOPS@ + cpu_core@IDQ.MITE_UOPS@) * (cpu_core@IDQ_BUBB=
+LES.STARVATION_CYCLES@ - cpu_core@IDQ_BUBBLES.FETCH_LATENCY@)) / tma_info_t=
+hread_clks",
++        "MetricExpr": "(cpu_core@IDQ.MITE_UOPS\\,cmask\\=3D0x8\\,inv\\=3D0=
+x1\\,eq\\=3D0x1@ * max(0, 8 - tma_info_pipeline_fetch_mite) / 8 + cpu_core@=
+IDQ.MITE_UOPS@ / (cpu_core@IDQ.DSB_UOPS@ + cpu_core@IDQ.MITE_UOPS@) * (cpu_=
+core@IDQ_BUBBLES.STARVATION_CYCLES@ - cpu_core@IDQ_BUBBLES.FETCH_LATENCY@))=
+ / tma_info_thread_clks",
+         "MetricGroup": "DSBmiss;FetchBW;TopdownL3;tma_L3_group;tma_fetch_b=
+andwidth_group",
+         "MetricName": "tma_mite",
+         "MetricThreshold": "tma_mite > 0.1 & tma_fetch_bandwidth > 0.2",
+@@ -2581,7 +2593,7 @@
+         "MetricGroup": "PortsUtil;TopdownL4;tma_L4_group;tma_issue2P;tma_p=
+orts_utilization_group",
+         "MetricName": "tma_ports_utilized_2",
+         "MetricThreshold": "tma_ports_utilized_2 > 0.15 & (tma_ports_utili=
+zation > 0.15 & (tma_core_bound > 0.1 & tma_backend_bound > 0.2))",
+-        "PublicDescription": "This metric represents fraction of cycles CP=
+U executed total of 2 uops per cycle on all execution ports (Logical Proces=
+sor cycles since ICL, Physical Core cycles otherwise).  Loop Vectorization =
+-most compilers feature auto-Vectorization options today- reduces pressure =
+on the execution ports as multiple elements are calculated with same uop. S=
+ample with: EXE_ACTIVITY.2_PORTS_UTIL. Related metrics: tma_fp_scalar, tma_=
+fp_vector, tma_fp_vector_128b, tma_fp_vector_256b, tma_fp_vector_512b, tma_=
+int_vector_128b, tma_int_vector_256b, tma_port_0, tma_port_1, tma_port_5, t=
+ma_port_6",
++        "PublicDescription": "This metric represents fraction of cycles CP=
+U executed total of 2 uops per cycle on all execution ports (Logical Proces=
+sor cycles since ICL, Physical Core cycles otherwise).  Loop Vectorization =
+-most compilers feature auto-Vectorization options today- reduces pressure =
+on the execution ports as multiple elements are calculated with same uop. S=
+ample with: EXE_ACTIVITY.2_PORTS_UTIL. Related metrics: tma_fp_scalar, tma_=
+fp_vector, tma_fp_vector_128b, tma_fp_vector_256b, tma_int_vector_128b, tma=
+_int_vector_256b",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
+     },
+@@ -2622,7 +2634,7 @@
+         "MetricGroup": "BvIO;PortsUtil;TopdownL3;tma_L3_group;tma_core_bou=
+nd_group;tma_issueSO",
+         "MetricName": "tma_serializing_operation",
+         "MetricThreshold": "tma_serializing_operation > 0.1 & (tma_core_bo=
+und > 0.1 & tma_backend_bound > 0.2)",
+-        "PublicDescription": "This metric represents fraction of cycles th=
+e CPU issue-pipeline was stalled due to serializing operations. Instruction=
+s like CPUID; WRMSR or LFENCE serialize the out-of-order execution which ma=
+y limit performance. Sample with: PARTIAL_RAT_STALLS.SCOREBOARD. Related me=
+trics: tma_ms_switches",
++        "PublicDescription": "This metric represents fraction of cycles th=
+e CPU issue-pipeline was stalled due to serializing operations. Instruction=
+s like CPUID; WRMSR or LFENCE serialize the out-of-order execution which ma=
+y limit performance. Sample with: BE_STALLS.SCOREBOARD. Related metrics: tm=
+a_ms_switches",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
+     },
+@@ -2662,7 +2674,7 @@
+         "MetricGroup": "TopdownL4;tma_L4_group;tma_issueSpSt;tma_store_bou=
+nd_group",
+         "MetricName": "tma_split_stores",
+         "MetricThreshold": "tma_split_stores > 0.2 & (tma_store_bound > 0.=
+2 & (tma_memory_bound > 0.2 & tma_backend_bound > 0.2))",
+-        "PublicDescription": "This metric represents rate of split store a=
+ccesses.  Consider aligning your data to the 64-byte cache line granularity=
+. Sample with: MEM_INST_RETIRED.SPLIT_STORES_PS. Related metrics: tma_port_=
+4",
++        "PublicDescription": "This metric represents rate of split store a=
+ccesses.  Consider aligning your data to the 64-byte cache line granularity=
+. Sample with: MEM_INST_RETIRED.SPLIT_STORES_PS",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
+     },
+@@ -2721,7 +2733,7 @@
+         "MetricGroup": "TopdownL5;tma_L5_group;tma_ports_utilized_3m_group=
+",
+         "MetricName": "tma_store_op_utilization",
+         "MetricThreshold": "tma_store_op_utilization > 0.6",
+-        "PublicDescription": "This metric represents Core fraction of cycl=
+es CPU dispatched uops on execution port for Store operations. Sample with:=
+ UOPS_DISPATCHED.PORT_7_8",
++        "PublicDescription": "This metric represents Core fraction of cycl=
+es CPU dispatched uops on execution port for Store operations. Sample with:=
+ UOPS_DISPATCHED.STD;UOPS_DISPATCHED.STA",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
+     },
+@@ -2776,7 +2788,7 @@
+         "MetricGroup": "MemoryBW;Offcore;TopdownL4;tma_L4_group;tma_issueS=
+mSt;tma_store_bound_group",
+         "MetricName": "tma_streaming_stores",
+         "MetricThreshold": "tma_streaming_stores > 0.2 & (tma_store_bound =
+> 0.2 & (tma_memory_bound > 0.2 & tma_backend_bound > 0.2))",
+-        "PublicDescription": "This metric estimates how often CPU was stal=
+led  due to Streaming store memory accesses; Streaming store optimize out a=
+ read request required by RFO stores. Even though store accesses do not typ=
+ically stall out-of-order CPUs; there are few cases where stores can lead t=
+o actual stalls. This metric will be flagged should Streaming stores be a b=
+ottleneck. Sample with: OMR.STREAMING_WR.ANY_RESPONSE. Related metrics: tma=
+_fb_full",
++        "PublicDescription": "This metric estimates how often CPU was stal=
+led  due to Streaming store memory accesses; Streaming store optimize out a=
+ read request required by RFO stores. Even though store accesses do not typ=
+ically stall out-of-order CPUs; there are few cases where stores can lead t=
+o actual stalls. This metric will be flagged should Streaming stores be a b=
+ottleneck. Sample with: OCR.STREAMING_WR.ANY_RESPONSE. Related metrics: tma=
+_fb_full",
+         "ScaleUnit": "100%",
+         "Unit": "cpu_core"
+     },
+diff --git a/tools/perf/pmu-events/arch/x86/arrowlake/cache.json b/tools/pe=
+rf/pmu-events/arch/x86/arrowlake/cache.json
+index 7fc4d136706d..f3970fac461d 100644
+--- a/tools/perf/pmu-events/arch/x86/arrowlake/cache.json
++++ b/tools/perf/pmu-events/arch/x86/arrowlake/cache.json
+@@ -1888,7 +1888,6 @@
+         "EventName": "OCR.COREWB_M.L3_HIT",
+         "MSRIndex": "0x1a6,0x1a7",
+         "MSRValue": "0x7E001E00008",
+-        "PublicDescription": "Counts writebacks of modified cachelines tha=
+t hit in the L3 or were snooped from another core's caches. Available PDIST=
+ counters: 0",
+         "SampleAfterValue": "100003",
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+@@ -1900,7 +1899,6 @@
+         "EventName": "OCR.COREWB_NONM.L3_HIT",
+         "MSRIndex": "0x1a6,0x1a7",
+         "MSRValue": "0x7E001E01000",
+-        "PublicDescription": "Counts writebacks of non-modified cachelines=
+ that hit in the L3 or were snooped from another core's caches. Available P=
+DIST counters: 0",
+         "SampleAfterValue": "100003",
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+@@ -1912,7 +1910,6 @@
          "EventName": "OCR.DEMAND_DATA_RD.ANY_RESPONSE",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x10001",
 -        "PublicDescription": "Counts demand data reads that have any type =
 of response. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -553,7 +546,6 @@
-         "EventName": "OCR.DEMAND_DATA_RD.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1F803C0001",
--        "PublicDescription": "Counts demand data reads that were supplied =
-by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -564,7 +556,6 @@
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+@@ -1924,7 +1921,6 @@
          "EventName": "OCR.DEMAND_DATA_RD.L3_HIT.SNOOP_HITM",
          "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10003C0001",
+         "MSRValue": "0x40001E00001",
 -        "PublicDescription": "Counts demand data reads that were supplied =
-by the L3 cache where a snoop was sent, the snoop hit, and modified data wa=
-s forwarded. Available PDIST counters: 0",
+by the L3 cache where a snoop hit in another cores caches, data forwarding =
+is required as the data is modified. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -575,7 +566,6 @@
-         "EventName": "OCR.DEMAND_DATA_RD.L3_HIT.SNOOP_HIT_NO_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x4003C0001",
--        "PublicDescription": "Counts demand data reads that were supplied =
-by the L3 cache where a snoop was sent, the snoop hit, but no data was forw=
-arded. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -586,7 +576,6 @@
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+@@ -1936,7 +1932,6 @@
          "EventName": "OCR.DEMAND_DATA_RD.L3_HIT.SNOOP_HIT_WITH_FWD",
          "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x8003C0001",
+         "MSRValue": "0x20001E00001",
 -        "PublicDescription": "Counts demand data reads that were supplied =
-by the L3 cache where a snoop was sent, the snoop hit, and non-modified dat=
-a was forwarded. Available PDIST counters: 0",
+by the L3 cache where a snoop hit in another cores caches which forwarded t=
+he unmodified data to the requesting core. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -597,7 +586,6 @@
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+@@ -1948,7 +1943,6 @@
          "EventName": "OCR.DEMAND_RFO.ANY_RESPONSE",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x10002",
--        "PublicDescription": "Counts demand reads for ownership (RFO) and =
-software prefetches for exclusive ownership (PREFETCHW) that have any type =
-of response. Available PDIST counters: 0",
+-        "PublicDescription": "Counts demand read for ownership (RFO) reque=
+sts and software prefetches for exclusive ownership (PREFETCHW) that have a=
+ny type of response. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -608,7 +596,6 @@
-         "EventName": "OCR.DEMAND_RFO.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1F803C0002",
--        "PublicDescription": "Counts demand reads for ownership (RFO) and =
-software prefetches for exclusive ownership (PREFETCHW) that were supplied =
-by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -619,7 +606,6 @@
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+@@ -1960,7 +1954,6 @@
          "EventName": "OCR.DEMAND_RFO.L3_HIT.SNOOP_HITM",
          "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10003C0002",
--        "PublicDescription": "Counts demand reads for ownership (RFO) and =
-software prefetches for exclusive ownership (PREFETCHW) that were supplied =
-by the L3 cache where a snoop was sent, the snoop hit, and modified data wa=
-s forwarded. Available PDIST counters: 0",
+         "MSRValue": "0x40001E00002",
+-        "PublicDescription": "Counts demand read for ownership (RFO) reque=
+sts and software prefetches for exclusive ownership (PREFETCHW) that were s=
+upplied by the L3 cache where a snoop hit in another cores caches, data for=
+warding is required as the data is modified. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -630,7 +616,6 @@
-         "EventName": "OCR.DEMAND_RFO.L3_HIT.SNOOP_HIT_NO_FWD",
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+@@ -1972,7 +1965,6 @@
+         "EventName": "OCR.READS_TO_CORE.L3_HIT",
          "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x4003C0002",
--        "PublicDescription": "Counts demand reads for ownership (RFO) and =
-software prefetches for exclusive ownership (PREFETCHW) that were supplied =
-by the L3 cache where a snoop was sent, the snoop hit, but no data was forw=
-arded. Available PDIST counters: 0",
+         "MSRValue": "0x7E001E04477",
+-        "PublicDescription": "Counts all data read, code read, RFO and ITO=
+M requests including demands and prefetches to the core caches (L1 or L2) t=
+hat hit in the L3 or were snooped from another core's caches. Available PDI=
+ST counters: 0",
          "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -641,7 +626,6 @@
-         "EventName": "OCR.DEMAND_RFO.L3_HIT.SNOOP_HIT_WITH_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x8003C0002",
--        "PublicDescription": "Counts demand reads for ownership (RFO) and =
-software prefetches for exclusive ownership (PREFETCHW) that were supplied =
-by the L3 cache where a snoop was sent, the snoop hit, and non-modified dat=
-a was forwarded. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -652,7 +636,6 @@
-         "EventName": "OCR.SWPF_RD.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x14000",
--        "PublicDescription": "Counts L1 data cache software prefetches whi=
-ch include T0/T1/T2 and NTA (except PREFETCHW) that have any type of respon=
-se. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -663,7 +646,6 @@
-         "EventName": "OCR.SWPF_RD.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1F803C4000",
--        "PublicDescription": "Counts L1 data cache software prefetches whi=
-ch include T0/T1/T2 and NTA (except PREFETCHW) that were supplied by the L3=
- cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -674,7 +656,6 @@
-         "EventName": "OCR.SWPF_RD.L3_HIT.SNOOP_HITM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10003C4000",
--        "PublicDescription": "Counts L1 data cache software prefetches whi=
-ch include T0/T1/T2 and NTA (except PREFETCHW) that were supplied by the L3=
- cache where a snoop was sent, the snoop hit, and modified data was forward=
-ed. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -685,7 +666,6 @@
-         "EventName": "OCR.SWPF_RD.L3_HIT.SNOOP_HIT_NO_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x4003C4000",
--        "PublicDescription": "Counts L1 data cache software prefetches whi=
-ch include T0/T1/T2 and NTA (except PREFETCHW) that were supplied by the L3=
- cache where a snoop was sent, the snoop hit, but no data was forwarded. Av=
-ailable PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -696,7 +676,6 @@
-         "EventName": "OCR.SWPF_RD.L3_HIT.SNOOP_HIT_WITH_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x8003C4000",
--        "PublicDescription": "Counts L1 data cache software prefetches whi=
-ch include T0/T1/T2 and NTA (except PREFETCHW) that were supplied by the L3=
- cache where a snoop was sent, the snoop hit, and non-modified data was for=
-warded. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-diff --git a/tools/perf/pmu-events/arch/x86/alderlaken/memory.json b/tools/=
-perf/pmu-events/arch/x86/alderlaken/memory.json
-index a0dd82ddd58a..3584aa29425f 100644
---- a/tools/perf/pmu-events/arch/x86/alderlaken/memory.json
-+++ b/tools/perf/pmu-events/arch/x86/alderlaken/memory.json
-@@ -120,7 +120,6 @@
-         "EventName": "OCR.DEMAND_CODE_RD.DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x784000004",
--        "PublicDescription": "Counts demand instruction fetches and L1 ins=
-truction cache prefetches that were supplied by DRAM. Available PDIST count=
-ers: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -131,7 +130,6 @@
-         "EventName": "OCR.DEMAND_CODE_RD.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x3F84400004",
--        "PublicDescription": "Counts demand instruction fetches and L1 ins=
-truction cache prefetches that were not supplied by the L3 cache. Available=
- PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -142,7 +140,6 @@
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+diff --git a/tools/perf/pmu-events/arch/x86/arrowlake/memory.json b/tools/p=
+erf/pmu-events/arch/x86/arrowlake/memory.json
+index 44922186c2b0..aa426277dd23 100644
+--- a/tools/perf/pmu-events/arch/x86/arrowlake/memory.json
++++ b/tools/perf/pmu-events/arch/x86/arrowlake/memory.json
+@@ -421,7 +421,6 @@
          "EventName": "OCR.DEMAND_DATA_RD.DRAM",
          "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x784000001",
+         "MSRValue": "0x1E780000001",
 -        "PublicDescription": "Counts demand data reads that were supplied =
 by DRAM. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -153,7 +150,6 @@
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+@@ -433,7 +432,6 @@
          "EventName": "OCR.DEMAND_DATA_RD.L3_MISS",
          "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x3F84400001",
+         "MSRValue": "0xFE7F8000001",
 -        "PublicDescription": "Counts demand data reads that were not suppl=
 ied by the L3 cache. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -164,7 +160,6 @@
-         "EventName": "OCR.DEMAND_DATA_RD.L3_MISS_LOCAL",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x3F84400001",
--        "PublicDescription": "Counts demand data reads that were not suppl=
-ied by the L3 cache. [L3_MISS_LOCAL is alias to L3_MISS] Available PDIST co=
-unters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -175,7 +170,6 @@
-         "EventName": "OCR.DEMAND_RFO.DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x784000002",
--        "PublicDescription": "Counts demand reads for ownership (RFO) and =
-software prefetches for exclusive ownership (PREFETCHW) that were supplied =
-by DRAM. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -186,7 +180,6 @@
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+@@ -445,7 +443,6 @@
          "EventName": "OCR.DEMAND_RFO.L3_MISS",
          "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x3F84400002",
--        "PublicDescription": "Counts demand reads for ownership (RFO) and =
-software prefetches for exclusive ownership (PREFETCHW) that were not suppl=
-ied by the L3 cache. Available PDIST counters: 0",
+         "MSRValue": "0xFE7F8000002",
+-        "PublicDescription": "Counts demand read for ownership (RFO) reque=
+sts and software prefetches for exclusive ownership (PREFETCHW) that were n=
+ot supplied by the L3 cache. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -197,7 +190,6 @@
-         "EventName": "OCR.DEMAND_RFO.L3_MISS_LOCAL",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x3F84400002",
--        "PublicDescription": "Counts demand reads for ownership (RFO) and =
-software prefetches for exclusive ownership (PREFETCHW) that were not suppl=
-ied by the L3 cache. [L3_MISS_LOCAL is alias to L3_MISS] Available PDIST co=
-unters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -208,7 +200,6 @@
-         "EventName": "OCR.SWPF_RD.DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x784004000",
--        "PublicDescription": "Counts L1 data cache software prefetches whi=
-ch include T0/T1/T2 and NTA (except PREFETCHW) that were supplied by DRAM. =
-Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -219,7 +210,6 @@
-         "EventName": "OCR.SWPF_RD.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x3F84404000",
--        "PublicDescription": "Counts L1 data cache software prefetches whi=
-ch include T0/T1/T2 and NTA (except PREFETCHW) that were not supplied by th=
-e L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     }
-diff --git a/tools/perf/pmu-events/arch/x86/alderlaken/metricgroups.json b/=
-tools/perf/pmu-events/arch/x86/alderlaken/metricgroups.json
-index 40984c23a6c9..6c9320c2ee28 100644
---- a/tools/perf/pmu-events/arch/x86/alderlaken/metricgroups.json
-+++ b/tools/perf/pmu-events/arch/x86/alderlaken/metricgroups.json
-@@ -1,5 +1,4 @@
- {
--    "Flops": "Grouping from Top-down Microarchitecture Analysis Metrics sp=
-readsheet",
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+diff --git a/tools/perf/pmu-events/arch/x86/arrowlake/metricgroups.json b/t=
+ools/perf/pmu-events/arch/x86/arrowlake/metricgroups.json
+index 9acbda612c25..33d235115111 100644
+--- a/tools/perf/pmu-events/arch/x86/arrowlake/metricgroups.json
++++ b/tools/perf/pmu-events/arch/x86/arrowlake/metricgroups.json
+@@ -38,7 +38,6 @@
      "Ifetch": "Grouping from Top-down Microarchitecture Analysis Metrics s=
 preadsheet",
+     "InsType": "Grouping from Top-down Microarchitecture Analysis Metrics =
+spreadsheet",
+     "IntVector": "Grouping from Top-down Microarchitecture Analysis Metric=
+s spreadsheet",
+-    "L2Evicts": "Grouping from Top-down Microarchitecture Analysis Metrics=
+ spreadsheet",
+     "LSD": "Grouping from Top-down Microarchitecture Analysis Metrics spre=
+adsheet",
      "Load_Store_Miss": "Grouping from Top-down Microarchitecture Analysis =
 Metrics spreadsheet",
-     "Mem_Exec": "Grouping from Top-down Microarchitecture Analysis Metrics=
+     "LockCont": "Grouping from Top-down Microarchitecture Analysis Metrics=
  spreadsheet",
-diff --git a/tools/perf/pmu-events/arch/x86/alderlaken/other.json b/tools/p=
-erf/pmu-events/arch/x86/alderlaken/other.json
-index 144d7b06f240..0ebcb3e20e1d 100644
---- a/tools/perf/pmu-events/arch/x86/alderlaken/other.json
-+++ b/tools/perf/pmu-events/arch/x86/alderlaken/other.json
-@@ -15,7 +15,6 @@
+@@ -63,8 +62,6 @@
+     "Prefetches": "Grouping from Top-down Microarchitecture Analysis Metri=
+cs spreadsheet",
+     "Ret": "Grouping from Top-down Microarchitecture Analysis Metrics spre=
+adsheet",
+     "Retire": "Grouping from Top-down Microarchitecture Analysis Metrics s=
+preadsheet",
+-    "SMT": "Grouping from Top-down Microarchitecture Analysis Metrics spre=
+adsheet",
+-    "Server": "Grouping from Top-down Microarchitecture Analysis Metrics s=
+preadsheet",
+     "Snoop": "Grouping from Top-down Microarchitecture Analysis Metrics sp=
+readsheet",
+     "SoC": "Grouping from Top-down Microarchitecture Analysis Metrics spre=
+adsheet",
+     "Summary": "Grouping from Top-down Microarchitecture Analysis Metrics =
+spreadsheet",
+@@ -84,7 +81,6 @@
+     "tma_L4_group": "Metrics for top-down breakdown at level 4",
+     "tma_L5_group": "Metrics for top-down breakdown at level 5",
+     "tma_L6_group": "Metrics for top-down breakdown at level 6",
+-    "tma_alu_op_utilization_group": "Metrics contributing to tma_alu_op_ut=
+ilization category",
+     "tma_assists_group": "Metrics contributing to tma_assists category",
+     "tma_backend_bound_group": "Metrics contributing to tma_backend_bound =
+category",
+     "tma_bad_speculation_group": "Metrics contributing to tma_bad_speculat=
+ion category",
+@@ -130,13 +126,10 @@
+     "tma_l3_bound_group": "Metrics contributing to tma_l3_bound category",
+     "tma_l3_miss_bound_group": "Metrics contributing to tma_l3_miss_bound =
+category",
+     "tma_light_operations_group": "Metrics contributing to tma_light_opera=
+tions category",
+-    "tma_load_op_utilization_group": "Metrics contributing to tma_load_op_=
+utilization category",
+     "tma_load_stlb_miss_group": "Metrics contributing to tma_load_stlb_mis=
+s category",
+     "tma_machine_clears_group": "Metrics contributing to tma_machine_clear=
+s category",
+-    "tma_mem_latency_group": "Metrics contributing to tma_mem_latency cate=
+gory",
+     "tma_memory_bound_group": "Metrics contributing to tma_memory_bound ca=
+tegory",
+     "tma_microcode_sequencer_group": "Metrics contributing to tma_microcod=
+e_sequencer category",
+-    "tma_mite_group": "Metrics contributing to tma_mite category",
+     "tma_other_light_ops_group": "Metrics contributing to tma_other_light_=
+ops category",
+     "tma_ports_utilization_group": "Metrics contributing to tma_ports_util=
+ization category",
+     "tma_ports_utilized_0_group": "Metrics contributing to tma_ports_utili=
+zed_0 category",
+@@ -145,6 +138,5 @@
+     "tma_retiring_group": "Metrics contributing to tma_retiring category",
+     "tma_serializing_operation_group": "Metrics contributing to tma_serial=
+izing_operation category",
+     "tma_store_bound_group": "Metrics contributing to tma_store_bound cate=
+gory",
+-    "tma_store_op_utilization_group": "Metrics contributing to tma_store_o=
+p_utilization category",
+     "tma_store_stlb_miss_group": "Metrics contributing to tma_store_stlb_m=
+iss category"
+ }
+diff --git a/tools/perf/pmu-events/arch/x86/arrowlake/other.json b/tools/pe=
+rf/pmu-events/arch/x86/arrowlake/other.json
+index 96086e257a6a..b78cfb3f7644 100644
+--- a/tools/perf/pmu-events/arch/x86/arrowlake/other.json
++++ b/tools/perf/pmu-events/arch/x86/arrowlake/other.json
+@@ -137,7 +137,6 @@
          "EventName": "OCR.FULL_STREAMING_WR.ANY_RESPONSE",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x800000010000",
@@ -464,9 +1003,9 @@ index 144d7b06f240..0ebcb3e20e1d 100644
 64 byte cacheline that have any type of response. Available PDIST counters:=
  0",
          "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -26,7 +25,6 @@
+         "UMask": "0x1",
+         "Unit": "cpu_atom"
+@@ -149,7 +148,6 @@
          "EventName": "OCR.PARTIAL_STREAMING_WR.ANY_RESPONSE",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x400000010000",
@@ -474,17 +1013,49 @@ index 144d7b06f240..0ebcb3e20e1d 100644
 rt of a 64 byte cacheline that have any type of response. Available PDIST c=
 ounters: 0",
          "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -37,7 +35,6 @@
+         "UMask": "0x1",
+         "Unit": "cpu_atom"
+@@ -161,7 +159,6 @@
          "EventName": "OCR.STREAMING_WR.ANY_RESPONSE",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x10800",
 -        "PublicDescription": "Counts streaming stores that have any type o=
 f response. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
-         "UMask": "0x1"
+         "UMask": "0x1",
+         "Unit": "cpu_atom"
+@@ -173,7 +170,6 @@
+         "EventName": "OCR.STREAMING_WR.ANY_RESPONSE",
+         "MSRIndex": "0x1a6,0x1a7",
+         "MSRValue": "0x10800",
+-        "PublicDescription": "Counts streaming stores that have any type o=
+f response. Available PDIST counters: 0",
+         "SampleAfterValue": "100003",
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+diff --git a/tools/perf/pmu-events/arch/x86/arrowlake/uncore-cache.json b/t=
+ools/perf/pmu-events/arch/x86/arrowlake/uncore-cache.json
+index f294852dfbe6..9fdba9c7d76a 100644
+--- a/tools/perf/pmu-events/arch/x86/arrowlake/uncore-cache.json
++++ b/tools/perf/pmu-events/arch/x86/arrowlake/uncore-cache.json
+@@ -6,7 +6,7 @@
+         "EventName": "UNC_HAC_CBO_TOR_ALLOCATION.ALL",
+         "PerPkg": "1",
+         "UMask": "0x8",
+-        "Unit": "HAC_CBO"
++        "Unit": "HAC_CBOX"
+     },
+     {
+         "BriefDescription": "Asserted on coherent DRD + DRdPref  allocatio=
+ns into the queue. Cacheable only",
+@@ -15,6 +15,6 @@
+         "EventName": "UNC_HAC_CBO_TOR_ALLOCATION.DRD",
+         "PerPkg": "1",
+         "UMask": "0x1",
+-        "Unit": "HAC_CBO"
++        "Unit": "HAC_CBOX"
      }
+ ]
 --=20
 2.56.1.915.g69d5ec7298-goog
 
