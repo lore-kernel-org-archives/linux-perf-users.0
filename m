@@ -1,81 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796233701;
-	b=Iwf/LL64XfWIfbFCa9Ep7Fo3abB4czZDriVJXjGWt6H/tbOfot6alSt+m2IfwnR4rWIB
-	 cfxDX8cajWaOPBJzUU5CbaarprD8AOaEKmAt9IOcCGkPtkm5IwKHRTn5TWCoFEZRN5FMP
-	 Gd5q+C9Z9//WXU4nDrZKNgXEKR81MUnIJ5ABDr3OJyrpQ4Z+sm9OJSf7O2NakHF+hc4Dz
-	 CN6BHYDOMWo2iLEb/60+/zNC2hfPZPy07kEcfRG890boPUzZseULhz13w7CHvjcJDhUur
-	 Ty9XV57NjX0e8xu1zSDcj0smmgkG5KOkt4MDJhi1m4PmPQJhYaN1I4QW6oQKLzH4KLA==
+	t=1796234125;
+	b=agNnlYxXq91DgPnfCb+ueP6OM05kKFNnMQZHconuFYjwpqumFLto0WGTCJpWn4l9qdJt
+	 sF3eHtav7hCNl6taYzp2cyT3F8bzg6bx/r2E1O4s1EjdgAqNdTQmCjeSYvp6Gdu/6MVF6
+	 nFVIarq8r9LerVDKMfkibSChu5WWnqYJOM9eXRmLhnXUMDTeeuFvf+CQvQQRPVJzj2OUM
+	 04AKb0GVPxK853pp4ur7rsLi1JXRhyfbSnyMje7I6gCZYggBHNPtT6PL4gXYH/3aiGyIg
+	 Q23KYQkuZ7YnZ7v3XIkSL7baZSzTHdv5P4YtvCkVNwaJoBrMiYYrDM/jvpOgwRmsPUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233701;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Content-Type:Mime-Version:Subject:
-	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=IYj0vjOsvrmyQ+fxYJsDGHnakLg6hVw6FjkGc+bcmX4=;
-	b=QeDFHzkU1ah4dDTSS1YQWUuoun4Ck3Th/r89tkWgWbZAFDJnNuFxLKO+S9l51pUhOWI0
-	 150DuuwpdsBV5oJKeAN6740Ue/C2mEcQPPd9jefSNE3V3M56DhefH5JIHSHK9T3TuPmjH
-	 5Nz3lmHnM/MagQncn5Ug+YXhu04x46JTz+zBWkibtu2V6khkrCNVysBHLREq36X201icn
-	 sms3uWECjpm7Tpf94HCUHlw1dDSmgkPeDDRvPEL1ofMi7eRr/9SpM+dRN6T+HZgxwN5Vc
-	 rw4uLgTP1PNIW9T88gbpzxqHWCsHq2Ag4CoV5sBlJn2fnhBKlcayRCKQxSMiPwxzhPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234125;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=er6n8NTqcmG9S7zEzjfKVFOQqevfIQ63FthjCWjVPtM=;
+	b=qGAZtIRPwsnq4iFw3H4NpJZz9uAArRNypNv3CXKyRmwdFwVyBIyX75fr4VIjuDmFN0Zk
+	 RIyGUDmoQc/WN5pGnJHi5LBvT2B7Yq3aY62/s56D5Igs/oIBqm5NHzW3YY2EbU6I0UOaw
+	 s48WFNxMklAK6WSIKkNy0nejX2tF5Ks2o2mXMlyLpTlk9XAmHC3DvdrOnfDRYS2OkRhdQ
+	 FMgs5av+9LkLa10I0g5aj6FxsnSI1zRVAN8h8qL3iuvuMgjzGQnlJJnx65ReRgcHBCxlU
+	 LSkk4kDU4zvKUabu288YQ/4g+PtkXc48uKcYEPzW/Mo5stn/9UnVRDzJfeOT1IwSkNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hIACVNdX;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G7XbM4F8;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA9BB606A322
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 17:48:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA9BB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4987E606A33C
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 17:55:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4987E606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hIACVNdX
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2HYavq1271826;
-	Wed, 2 Dec 2026 17:48:13 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=IYj0vj
-	OsvrmyQ+fxYJsDGHnakLg6hVw6FjkGc+bcmX4=; b=hIACVNdXwMsN67PvHbem4Y
-	i34ROP3Q6amWjkH52Et12a6U2mZQEd93hXlGB3LqMhaziJKhdMBcDYM9085gwW06
-	H3YvktdxeUj16CSgbqAzwi3Rb4CQm+KCtyCC/iFQ7IZ2MimwHicbUiX3mjap+mYm
-	NWN0Z+uxlXowFJg6h9XRBOCcg9lI+JqOQYM5cb2Ue+L1Jl7h8BHFAQ6ma2sCFC2h
-	GLmyIDrso+erQ3Y1t8xGN6wv+bISQTGB15fa2nRvaOabErJIbQUh96dZImCFE3qr
-	7w8zcJOO8ZVkjV8lGfVRiQ0UE9JOPUEBuFIq5z5lUm+dVpjdZvcQUL/DlkSyzzvQ
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf438h3-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 17:48:12 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2HYVRJ3515133;
-	Wed, 2 Dec 2026 17:48:11 GMT
-Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j9v5w63af-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 17:48:11 +0000 (GMT)
-Received: from smtpav06.fra02v.mail.ibm.com (smtpav06.fra02v.mail.ibm.com [10.20.54.105])
-	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2Hm5up46530966
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 17:48:05 GMT
-Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 32C102004D;
-	Wed,  2 Dec 2026 17:48:05 +0000 (GMT)
-Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 0880E2004B;
-	Wed,  2 Dec 2026 17:48:02 +0000 (GMT)
-Received: from smtpclient.apple (unknown [9.39.21.253])
-	by smtpav06.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Wed,  2 Dec 2026 17:48:01 +0000 (GMT)
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G7XbM4F8
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso5979078f8f.2
+        for <linux-perf-users@vger.kernel.org>; Wed, 02 Dec 2026 09:55:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796234124; x=1796838924; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=er6n8NTqcmG9S7zEzjfKVFOQqevfIQ63FthjCWjVPtM=;
+        b=G7XbM4F8xKXbcBBqy/J/V3uMAjl48/fAW3swAoflcS8O55Xy8ya5eg7+fYE3m6rOd7
+         4atpByzLv7DmrjhVdrmRHXaT/0eLGkdFfUqq3dK6ubkaJrqRsAWtEXi7lCZwAsYSIfcb
+         x1FpQU/JqeqCYpkk8HNai3MZlgyCQLD+vBDgvvrn4HuNexD1GEu1joS3HwRoP7g7c1lW
+         Mgl5Utpb3EgFLYxwZ5MXg9TI8jh2zXIqAsmPb7mCzb+5QoNKuvd01Bkhstr0LI/AOBKp
+         iQ77tYUWgA0fhLgekO7zY3WMFiPRUhxVpUdpGWo08tKNWqkj4/83V26PPgH/bEkP+V6A
+         mpWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796234124; x=1796838924;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=er6n8NTqcmG9S7zEzjfKVFOQqevfIQ63FthjCWjVPtM=;
+        b=yplT9Z2i2kfwVvCa6lNtklmNrCg9DMbD0svVamPZLOsySeYt/US7xJnsie8XA9Umgn
+         X6rh7Brum/0jXYKb6c178xLne5FdtetGXb+zlz49B7752mcmHIn01zJTj2rrXI/8nRwE
+         TBM1+aTnTfVgiCtmahSqMT2dGYL8t+5GDhClyc0/oRMQUSltBPfLTViqxzabmXIN/tcs
+         3p4N27ZZBE7kZrxgf8gsD/qbAepzpWRWSIO5cI14EVlM3+3A/yQn4txIML9MJ7UgAhLk
+         B/lolbLMuiqLH5iF9tqL3sMYFG8iHSX4QqGgJuttM0EMXnWHlOyFaSEm6+h+rDJBjcJ4
+         lNCA==
+X-Forwarded-Encrypted: i=1; AL+hErGZKEgCZrSh9v82ihL24uvV/2o/OEqUetvGgaU5Ntqerv755JtyQj/nL7p7kaaE8eOUCYr4mpWyLFt8eWXB8mqT@vger.kernel.org
+X-Gm-Message-State: APuU4Z8K540UM3WJQjmE3zimkg553XcjOEyZj+sAX1o6+vHwPSpiJjZM
+	XZFPdbNzhO9brMFv5qjlj/0sYNc9/zogU6qsHJgvKb9DY1QnnJ+0t96d
+X-Gm-Gg: AZFdTZdtnusMYYRZY3E3r58knreu4qU4K5FliD1AHeR1fgz+yiup+mnR0rijoz5LfpL
+	QbnUS0wNDXNjIEKRaHBTPEwh18D+MGr6euxb5BCDtSNcYdG8h1OjSqkigUGYtjTvHKse4fRuzbc
+	UmoTFESqvurcVSk09foNMPl42yLf74IiBzGqakVVkrvwIxb1ikOUJf6SrccDMgRh8C+0v367xKm
+	4QM8Uj9Ty+fyZzKNQbBavV/3RhYiWcbu7kocVvgGmr4zVYWPUoasfM7S3CjZ7WShYwjl/i+wt4e
+	CsJmv9Gv820cE5LmCrMOsQMzAqFAH9YppIsKA6EjMmQHN9AowfcFytUC4vPpK43eqqWx7F20Xn7
+	9SS/R5QCn9yl+GSFhaciEUDm5eJAXcluCQJEjq+zdabWLlrPGy4emfpTYPDVxyyXMouH7jAewrv
+	B6FdEA7EHyucKTkQGLrIEfr7nui2V1grp+EON54HwVxdp0yv1H5IpW82Uak7ttg9UzTbkLD2QBB
+	rYMAkvUQSFFE+Op4Il2qNaS2WRb+R+8qDYnQiEuGN/l3U5NKDDALtwb0ErH71BWxEDBDWDsUkuT
+	KeEFBFR9yyE41uR2qPkpkulerVWukrripkdpapYtG8Bdx8YrflCfbyyXEnOoZ0nhIkJGdUvXreg
+	Wr6FYmDRC0A==
+X-Received: by 2002:a5d:5887:0:b0:4ac:84c:70df with SMTP id ffacd0b85a97d-4ac085bb48dmr76337620f8f.45.1796234123552;
+        Wed, 02 Dec 2026 09:55:23 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cedd6e042asm137461f8f.41.2026.12.02.09.55.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 09:55:23 -0800 (PST)
+Date: Wed, 2 Dec 2026 17:55:21 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: James Houghton <jthoughton@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro
+ <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>, Sean
+ Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
+ Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, David
+ Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo
+ Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+ <dave.hansen@linux.intel.com>, x86@kernel.org, Catalin Marinas
+ <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Paul Walmsley
+ <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
+ <aou@eecs.berkeley.edu>, Madhavan Srinivasan <maddy@linux.ibm.com>, Chris
+ Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen
+ <dinguyen@kernel.org>, Simon Schuster <schuster.simon@siemens-energy.com>,
+ David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko
+ <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya
+ Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, Matt Bobrowski
+ <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, Arnaldo
+ Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, linux-mm@kvack.org, linux-arch@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
+ linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org,
+ linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+ kvm@vger.kernel.org, io-uring@vger.kernel.org
+Subject: Re: [PATCH v2 11/12] uaccess: Refuse and warn on masked user
+ accesses without an mm
+Message-ID: <20261202175521.7e07b477@pumpkin>
+In-Reply-To: <CADrL8HV6W3Tfhd7Ghf4TtQPVioYws7zKfBBws8wQZZOZgi2Qig@mail.gmail.com>
+References: <20261202023920.595207-1-jthoughton@google.com>
+	<20261202023920.595207-12-jthoughton@google.com>
+	<20261202123552.32c99eef@pumpkin>
+	<CADrL8HV6W3Tfhd7Ghf4TtQPVioYws7zKfBBws8wQZZOZgi2Qig@mail.gmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -84,140 +126,57 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.300.41.1.7\))
-Subject: Re: [PATCH] perf disasm powerpc: handle Power10 prefixed instruction
- continuation lines
-From: Athira Rajeev <atrajeev@linux.ibm.com>
-In-Reply-To: <A431A683-936B-47FB-8760-A3A00662239F@linux.ibm.com>
-Date: Wed, 2 Dec 2026 23:17:49 +0530
-Cc: Bradley Morgan <bradley.morgan@linux.dev>, acme@kernel.org,
-        adrian.hunter@intel.com, hbathini@linux.vnet.ibm.com,
-        irogers@google.com, jolsa@kernel.org, linux-perf-users@vger.kernel.org,
-        linuxppc-dev@lists.ozlabs.org, maddy@linux.ibm.com,
-        narnalli@in.ibm.com, tejas05@linux.ibm.com, tshah@linux.ibm.com,
-        venkat88@linux.ibm.com, vpuliyal@in.ibm.com
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <7E45973E-71BC-42F5-80D7-20771AFDD1B4@linux.ibm.com>
-References: <20260907051429.29080-1-atrajeev@linux.ibm.com>
- <A6D85F06-F669-4788-A450-01B8DD686197@linux.dev>
- <awyzZTtnXuqGJut1@google.com>
- <A431A683-936B-47FB-8760-A3A00662239F@linux.ibm.com>
-To: Namhyung Kim <namhyung@kernel.org>,
-        Bradley Morgan <bradley.morgan@linux.dev>,
-        tejas05 <tejas05@linux.ibm.com>
-X-Mailer: Apple Mail (2.3864.300.41.1.7)
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3MCBTYWx0ZWRfX7mPnJSOHch87
- gWCv8GbeOLwqoRYTRQQweQ4f+34y9qf1ZrOLlVWlL6ay77LkWyVi4tM4/vV07FPUSMBCheUR+TZ
- fMoilQGchNXBhS+c6HMBwk2Kbbc/0vo=
-X-Proofpoint-ORIG-GUID: Sn2Y-oY3lNJNWD6SUnIQuStehAn9Ktjz
-X-Proofpoint-GUID: LPav6vN5fQUHiSL8l7q0V8xEjr32O6QL
-X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b1059dc cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=H4YyE9tOtEaB3WfqefcA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3MCBTYWx0ZWRfXw9UQc86rnbEr
- wh43v2mBw4diDaOHyhXd89ox2R23KkS5eZ5pPHDoCoFyQg3lebxSVZpy8QjVKMlBI21WwtBA/lH
- LLbN8Y9nPGXP9uDSwxk4NMInAxIePpc6KdLUf3MVLaL/2lUuM+bnlAwMXQlLJGcmCjSm+q9HXCW
- Qzm6NexJTDzrYDZcziqYoPg6nwmnapbxZ9ZJ/bLYt8Gs4eIuFSgPh1sSZBs2ZAdbiS5MZMaZKLo
- x3R4k+ex21Ix+mK/WpPScuX1g1/ucWa/OjJ/3KilZsoOfRb5ErzyI9MndEqsSPS4drGqNvW3276
- SsUz2fjmbBpAMQOeaho8RPOSxywas3zOK8Mt8g7ukbmxpB2AwdnudIwJ8zfIVJ4ip//S5CBl4fn
- els7EogYGqaNo1XNY4fJVj3sSzxephIOfJFjgacv8wvwJOqe3rlaqF8gPaFvhiBxeL0yBKdA5U9
- c0bbdc5HFHEOcNgrU8Q==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_04,2026-12-02_05,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
- phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020070
 
+On Wed, 2 Dec 2026 11:53:43 -0500
+James Houghton <jthoughton@google.com> wrote:
 
-
-> On 2 Dec 2026, at 11:38=E2=80=AFAM, Athira Rajeev =
-<atrajeev@linux.ibm.com> wrote:
+> On Wed, Dec 2, 2026 at 7:36=E2=80=AFAM David Laight
+> <david.laight.linux@gmail.com> wrote:
+> >
+> > On Wed,  2 Dec 2026 02:39:18 +0000
+> > James Houghton <jthoughton@google.com> wrote:
+> > =20
+> > > With masked user access (x86-64 and powerpc), mask_user_address() and
+> > > masked_user_*_access_begin() take the place of access_ok(), so the
+> > > NULL current->mm check that the previous patch added to access_ok()
+> > > doesn't cover these paths. =20
+> >
+> > Ugg...
+> > This adds a conditional branch to hot code paths that are pretty much
+> > carefully arranged to not contain one.
+> >
+> > The WARN_ON_ONCE() also add inline bloat (more so on some architectures
+> > than others).
+> > (The same is true for the previous patch.)
+> >
+> > Adding tests to the unusual call paths is one thing, but not to the
+> > normal paths which always run in the context of a system call for a
+> > normal user process. =20
 >=20
+> Thanks David, yeah I think I'll put the checks back into the copying
+> routines and leave them out of access_ok() and the masking routines.
+> Christophe and Dave had similar concerns[1].
 >=20
+> The WARN_ON_ONCE() bloat is real but doesn't seem that high; I
+> measured it[2]. Let me know if those results concern you.
+
+Try one of the architectures where it ends up being a real call.
+IIRC x86 manages to use an undefined instruction and then do all
+the work out of line in the trap handler.
+The issue with a real call is that it reduces the number of registers
+the compiler has for the enclosing function.
+
+David
+
+=20
 >=20
->> On 30 Nov 2026, at 4:51=E2=80=AFAM, Namhyung Kim =
-<namhyung@kernel.org> wrote:
->>=20
->> On Sat, Nov 28, 2026 at 12:42:52PM +0000, Bradley Morgan wrote:
->>> On 7 September 2026 06:14:29 BST, Athira Rajeev =
-<atrajeev@linux.ibm.com>
->>> wrote:
->>>> Power10 introduces prefixed instructions that are 8 bytes wide.  =
-objdump
->>>> emits these as two lines: the first carries both the raw bytes and =
-the
->>>> mnemonic, while the second carries only the raw bytes of the second =
-word
->>>> with no mnemonic:
->>>>=20
->>>> 1020900c:  0b 00 10 06  pla  r31,757280  # 102c1e2c =
-<cctki_vi_ML_CCZ4>
->>>> 10209010:  20 8e e0 3b
->>>>=20
->>>> disasm_line__parse_powerpc() calls disasm_line__parse() on the =
-mnemonic
->>>> portion of the line.  disasm_line__parse() returns -1 when the name
->>>> string is empty, which causes disasm_line__new() to return NULL, =
-which
->>>> causes symbol__parse_objdump_line() to return -1, which immediately
->>>> breaks the objdump output parsing loop in =
-symbol__disassemble_objdump().
->>>>=20
->>>> The result is that annotation of any function containing a prefixed
->>>> instruction stops at the continuation word and all subsequent
->>>> instructions in the function are lost.
->>>>=20
->>>> Fix this by treating an empty mnemonic as a valid case in
->>>> disasm_line__parse_powerpc(): skip the call to disasm_line__parse() =
-and
->>>> set the instruction name to an empty heap-allocated string instead,
->>>> allowing parsing to continue to the next line.
->>>>=20
->>>> Reported-by: Narendra Nalli <narnalli@in.ibm.com>
->>>> Reported-by: Vijay Puliyala <vpuliyal@in.ibm.com>
->>>=20
->>> yes, thanks
->>>=20
->>> Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
->>>=20
->>>=20
->>> Tested-by: Bradley Morgan <bradley.morgan@linux.dev> # Power10
->>=20
->> Thanks!
->>=20
->> Athira, I assume we would send v2 with the new tags as well as fixes =
-for
->> issues found by Sashiko.
+> Thanks for the feedback!
 >=20
-> Yes Namhyung,
-> I will be sending a V2 addressing the issues found by Sashiko.
->=20
-> Thanks Bradley and Tejas for checking the patch.
-
-Hi All,
-
-Latest version is posted here : =
-https://lore.kernel.org/linux-perf-users/20261202172048.99786-1-atrajeev@l=
-inux.ibm.com/T/#t
-Since there is code change and patches are split as 2, I didn=E2=80=99t =
-carry the tested by tags from Bradley and Tejas for V3
-
-Bradley, Tejas
-Please help to check and test the V3=20
-
-Thanks
-Athira
->=20
-> Athira
->>=20
->> Thanks,
->> Namhyung
-
+> [1] https://lore.kernel.org/kvm/b7a920dc-a150-468b-bee1-1c2c22dd75c5@inte=
+l.com/
+> [2] https://lore.kernel.org/kvm/CADrL8HWVE7Zj+kFEZbrf16nmmdOONWpobZ7L0KBi=
+D4-AcysFkw@mail.gmail.com/
 
