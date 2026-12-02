@@ -1,56 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213789;
-	b=uLjt9eZ2COmHy47Q5l4PuczfzJlpJ3DGy5Y3gllpS83+r8pAsAajtWC4gbiVEjPE+H0Z
-	 uT6Fqpj4ewiRRRstbwtN7DJWt6Y4MnSgfdxwvYAzAGUz+VENmnO/XqxPgXrxEAcfqppNl
-	 Q5Nf3b+cCoQmF0GDso9wN7yXKxXi/h2IOr+oirzeutbIDgd3uRvBGeYrDVbWo0VLm3UaU
-	 i49Hy9lo2lre2DA9Vz+7odXClBbS5MOyoXMg7Hyh3HPnRYZuHWgY9NSPBjw8mfgdL33D9
-	 m+OtpzTkBHIf5fB/xyWzXMEdXapw9RnJlIYJKroNJOgz07CpgLjvA/f7698Mgz3gvng==
+	t=1796213794;
+	b=mvZp7XPR74xudEhtvXYfaMh9ESMe2OG55FWWYyR2pCDw7YksdgpaVUD9jrBaCImskzBv
+	 bLaj5fJwIT3aD0qiLlTHKS0jghQTngxrLp6Gc9qmRvkyBCn4NSDEKCRLfk/xCRl7+Q43F
+	 3FLB8CrEAfjgdU0mjgD+zqE8PHowipKoehCHajKC/4iVJ1hkSjqHegasDQn3adhMMYWk9
+	 Srf61g31w/rG/w4u5L1g467u0wvLA0prOZK6yAUX0nIqD/YjNyjnBymf8AvD2mzV80PpG
+	 JOGsdYboMyT8gcylOCB6wFOaoJKgIUAztBqMJ9DNhnwO9h56iXPjWDfGNmDr55d3cxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213789;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=4DoLLCyo5B+dQPLRBWzj7ozR4Y4vJJhyLlvttOQL8aQ=;
-	b=k+Xt28FJeoZVoXEPEjuUGc0WxoINLmn/I6MJD2f+mhbuvAtX55O+MQdowNs4yOUBbqk1
-	 S7WyxtMGFshSG4t/uSjQd19W1ZWVDz0Led9GCYcgQGlQhH3KIVw3aEtKNREpNHRLb6nht
-	 Kcv56KtfAHNfEB7roZEPJYo3g3qaMkUuFUWXesP6xqgwZb7kOT1eqw604Z1UBXefHlkMe
-	 JjzJlfdS8IghwBT9I4ZZe7AACb65z9n5X4snNMfuzPjBl98wdqfIz63mW/LLQJHdRSuTR
-	 Vuc4dq8pP/LS9t7t1To9ioRkrpFsqa2712Ll9NLvASA7VDsg+uCL0nPfwfw5MW2uY5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213794;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=jEXGLe2wqMKgdHLJfQtrNzUwhL//G9Pk7IlAxBGh9i0=;
+	b=j/oP6oB5R3wPchsWWNxB51Qe0G8m0vNykxEB529En15IWfjcAlCCCZYkYIcRQlBWQ+fw
+	 VhVv815Wb+NRA2SvK0wifPpkrEfBufu/6lZWD0Gx0rdsLrO2nYmYeShh3GnV9HynXm86Q
+	 J+azSfIk5q+Zx9oNwNfYQYOiz06Zf9CJjonNPlcmLDLRZrNIFUa1dUEfYxF5rwTs8W+tB
+	 VnMWg8v+dMJnKJtygfdlsmTEXXaQIGC1D1BGQLvcz+6Q/hNlaBMynUv+Pr+dKL55xbHqj
+	 +gj9ljDAFcHAZLVJyOYaKDGQ+VYpBlIZXHRf2CUI+aYbHMMVQE4LhwEuO2zJfphaHlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mrFx4r+Y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M8QF+8mz;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D16606A32E
-	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 12:16:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A06A2606A682
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 12:16:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A06A2606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mrFx4r+Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F02091F00A1F;
-	Wed,  2 Dec 2026 12:16:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796213789;
-	bh=4DoLLCyo5B+dQPLRBWzj7ozR4Y4vJJhyLlvttOQL8aQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mrFx4r+YMUUMuywKKa/cjXPxvlNapQO85KCApgpqDhhr1Twu5bAPSOv0tCuVJglKH
-	 PSw8Rd7I7COg5oQBF/KyEirwCvAdsYshOmuMSNxM/ipLnUzfUc71oH7imgWpc9OlYw
-	 ADQOHoTBFftOcnVVu3Wp3BkSY5Yc+yVnEHkO6pk6bBeqSqLR619kbd+RYVsIku9Z97
-	 C21Un1rR7LAlHjzoTCwP5COYnBI0f2aNFY1oDYC8X6cmpn9yBJdnzC1JyNIa2aT6Gn
-	 i3xWsds1dz5SsFr73gsUjNK+LCcO7gvkDn+Otjtftih4SqWCb1VSN7RV2g6qewoP+Y
-	 CkfWSb7Jo5z/Q==
-Message-ID: <sashiko-outbox-245683@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 0/2] perf/core: Fix kernel page size leak and espfix
- hang
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "JunYoung Lee" <ljyoung04@gmail.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261202115902.586760-1-ljyoung04@gmail.com>
-References: <20261202115902.586760-1-ljyoung04@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 12:16:28 +0000
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M8QF+8mz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796213793;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=jEXGLe2wqMKgdHLJfQtrNzUwhL//G9Pk7IlAxBGh9i0=;
+	b=M8QF+8mzlTCFrH2LBTQikMz8qSspcdBEn3J9Jesv/N6/n7vzgOQ3Hb1oOKnwZOZnT7TdjU
+	+lCIfoEa/eavswhQ7kWDzFdKQ231whRvkbUnO7b+A181EbixL4qa6x8goT0zgINhJgOVCM
+	MGcDaq+rPzUDUZqC58CeZvi2wvNI0Sk=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-655-sd8TqrzDPr69ss7cvAvxYg-1; Wed,
+ 2 Dec 2026 12:16:28 +0000
+X-MC-Unique: sd8TqrzDPr69ss7cvAvxYg-1
+X-Mimecast-MFC-AGG-ID: sd8TqrzDPr69ss7cvAvxYg_1796213787
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 3CBCD192E26F;
+	Wed,  2 Dec 2026 12:16:27 +0000 (UTC)
+Received: from mpazur-thinkpadt14gen6.redhat.corp (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 0CB841801422;
+	Wed,  2 Dec 2026 12:16:24 +0000 (UTC)
+From: Marek Pazur <mpazur@redhat.com>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+Cc: Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Howard Chu <howardchu95@gmail.com>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] perf trace: Improve augmented buf output formatting, fix test output
+Date: Wed,  2 Dec 2026 13:16:20 +0100
+Message-ID: <20261202121622.30071-1-mpazur@redhat.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -59,15 +78,35 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-Sashiko has finished reviewing this 2-patch series:
+Currently, perf trace prints augmented buf arguments without delimiters
+or backslash escaping. When buffer payloads contain commas, quotes,
+or escape-like sequences, the output becomes ambiguous to parse
+reliably in automated tests. Additionally, the buffer augmentation
+shell test passes captured perf trace output directly into printf's
+format string, causing non-printable decimal escapes (such as "\10")
+to be misinterpreted and corrupt failure logs.
 
-- Patch 2: no issues found.
-- Patch 1 ("perf/core: Don't report a kernel IP for exclude_kern..."): 1
-  potential issue (1 Medium)
+This series addresses both issues:
 
-A detailed review has been sent as a separate reply to patch 1.
+- Patch 1 fixes printf format-string expansion in the buffer
+  augmentation shell test by passing trace output via "%s".
+- Patch 2 encloses augmented buf output in double quotes and escapes
+  '"' and '\' and updates the buffer augmentation shell tests
+  accordingly.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202115902.5867=
-60-1-ljyoung04@gmail.com
+Marek Pazur (2):
+  perf test trace_btf_general: Use %s format specifier when printing
+    test output
+  perf trace: Quote and escape augmented buffer contents
+
+ tools/perf/builtin-trace.c                  | 14 ++++++++++++--
+ tools/perf/tests/shell/trace_btf_general.sh |  8 ++++----
+ 2 files changed, 16 insertions(+), 6 deletions(-)
+
+-- 
+2.55.0
+
