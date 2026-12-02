@@ -1,71 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796184673;
-	b=fPUJcVt3s/4yIICmfSSBXtnGpgIfXI8S3iZt8FDOdHIBFSv/4WiUEDFtg7Z+nV/jC8ob
-	 iNZ2bM/ilDEjnKlfTIs3qUUZ4o8YybR6yazJe2PMlAs3SBJfTsoj7FfMRVv36ws4DuVNV
-	 Th+wo9465DdQd84gbSneIX37kxFTPmp/6LS5iF3Da5KaHMghmY3PKoCZC5J8L/xGcb1LZ
-	 hzl98EB7v1f3NXRckyD7drmuMiqfGV0sznZtAh7l5kklIDLdzxwM5g6UiPQQ9ufVCUuHM
-	 TX443fjfFPkdobm+v8IJdQSkx85xS63g3vnLtL4Un2tvEAEKdZIj7jBW5BGJvvIye/g==
+	t=1796184995;
+	b=T2AeQ+/75TifMZTrSlnyxB9LPICh+UySwi9xCMIdf0RPkerUbBtPfSZUXUdsmOJfl0Kp
+	 sfjGEd8tLUKmhIcNMndc8f9Pm4Ma7qZE2ewo5RRjHUzv1o56UUSb5sQuo3S7971CCL+mK
+	 tYWCHkvo6GxohnnGnlyTxGR1MOCDK1I4d6BbAfIj3x9rBLX2vbs3C/iE8iDAXXp75Sowo
+	 dCR8rCsYGP/C9mCXolE47E1p3kEH3i46vHTjrFS9UHUtFYMYjcxEqQeqON0Awouh6+/lh
+	 3VOJXkR2Zeg8xTGwSkcsbS4WuLKl7iJAMjhOlyU41p2hhOxs5EWghJ1eXlyK7a7UIFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796184673;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PVXxp8IQ58k6y4+nlwVsYfTXtItdkNQ/r8Jl0h0VwO0=;
-	b=NyKcNzve3enm6LHdkoFy8aJ3/nnINYiZ/SBWkBiNX5PKlkU8Q6C5rXdLfFkeZ640N0A6
-	 Q63sATZiQKgBp/4M6AjsoNOJpq3hFlfOWW6HoxAv++4SPAOEhHbYfoDOyAWwcSixHWl9L
-	 pRmIMrOEjnk7TofRDkRTvAzWrllymdOueH/ezG81p7noqIgdWLuiyLQZAIT89dbUIGq5J
-	 wbeIEHhYmV0DunshhnfeBGBNI1FHuOn61YQGf7DbpA0hFRJ+LKPHtjPX/24tfKBsuWb7y
-	 rSG0JurAQS9UxOks4wTq2SYaAfW9yiigah1cTJ0fdBtC6SWBdKersxNOLRloaGY/p+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796184995;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=oB79/m/n0kV+//g0OOj5hsQ4vl1eefOEYs5Wahhb7mw=;
+	b=RCMLoosigb9Z5Rxz22NBIuhKyn6znilkSPasIfy0CHk+ARB28X29pPYmlGGUjBd30DLe
+	 Q/V1yByWjx0nbT+7Ld7CmSbIrakWWxTIttCtemYMiug8cvVHlZLEEfB1sOkV5ZMyMACL2
+	 c5vz+9uUA8DotFtBSbUwyMhmrNU98WdKXx5jliUe3onxwicgfXnqhBH5sBGFfpgv3QktY
+	 NzREAxSaQANhWrJ3eNHdbBnzJK3c1qfSVqsOOAwJoWwvQfF+B8H+XRhwcIN2ZpK8HmYzf
+	 TtCHGNgz1XJBY8AQ/lOdu2TZ7Qx/BeGQ0DbM2fuowuFZMh2v7AcHXNGMLX5s2oAotCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQP3VuqP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzcUkNfP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A830606A31A;
-	Wed,  2 Dec 2026 04:11:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8884A606A31A
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 04:16:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQP3VuqP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50E351F000C1;
-	Wed,  2 Dec 2026 04:11:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzcUkNfP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12B431F0089C
+	for <linux-perf-users@vger.kernel.org>; Wed,  2 Dec 2026 04:16:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796184672;
-	bh=PVXxp8IQ58k6y4+nlwVsYfTXtItdkNQ/r8Jl0h0VwO0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eQP3VuqPuTjUN5XRfTnF4YsGZB7jPcPCxqBZ9cgq0+eeKvWCcTyhNHu8mvZdA3qbv
-	 hpmTJVyyE4XYJo72oIUgQnMtMpzbk2R60WiDKzVFC2mkpkafoz5KmEKYr4y9Sg0t/D
-	 ly8C5Zt+8lW0CJx3jLgBghaSPz6THJ0BgYdiQbBh/6k9mzHJL5iqLB0d3rVvddaZXx
-	 YN8AwHDNk22XnZeNyueB647IhnbcILUFANEHSGCRZRio5wHLgd6CqW0QhGOmMNqZPl
-	 VcpLUDj05Db18MOuVoytu2NMSfZnJsvnj62zP762fTxhyiH5jwwaAFlEPzsKyIWFTg
-	 p5IWVKLl/vpAA==
-Date: Tue, 1 Dec 2026 20:11:11 -0800
-From: Oliver Upton <oupton@kernel.org>
-To: Colton Lewis <coltonlewis@google.com>
-Cc: Marc Zyngier <maz@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	James Clark <james.clark@linaro.org>,
-	Alexandru Elisei <alexandru.elisei@arm.com>,
-	Mingwei Zhang <mizhang@google.com>,
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
-	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org, linux-perf-users@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v10 18/33] KVM: arm64: Enforce PMU event filter at
- vcpu_load()
-Message-ID: <aw-aXyxQlurQrbuM@kernel.org>
-References: <20261119185215.632334-1-coltonlewis@google.com>
- <20261119185215.632334-19-coltonlewis@google.com>
+	s=k20260515; t=1796184995;
+	bh=oB79/m/n0kV+//g0OOj5hsQ4vl1eefOEYs5Wahhb7mw=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=YzcUkNfPgVr7obOA0MKTsCk3sGwIHsmLQNgQMeLw0hulihPvPC5z/wGjzMVVuEq9o
+	 Aa0z3wyqoB1nwvHXWr62MGr6yNgZfFUWQ5FkNWyC/L+K97Fdf2rtNpYTjHPTh5DhQO
+	 f6jQSx4op4p/c0MzupFlX34Qe5zLyR+k4VBV3GXTbA8A9b2V182qUCTh6vg59qz3fR
+	 prZUfqVJd/Rkui1NYx9C8FzsEX+HRofrAWJwQFJ59jEDLLoykw9oDfQ+a74Gvt6Raz
+	 +DJt3P1U+0TZqZftst/93Nyf2tfk5YvZZGxK0XC4HKD7kYPNZCWO9ig7blJX0mvUmP
+	 7OVEch0yb9cCw==
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c521de65d01so74044266b.1
+        for <linux-perf-users@vger.kernel.org>; Tue, 01 Dec 2026 20:16:35 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGSdlzkNVkNLf9D5/VBBaRivKI92HrPOnRsvnQHO0uxElfwVCmrlU06lgMR0i4hmVbA94flrn1sjhOomtJSULDk@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Qz0R1pP2ZCe2iHMZBDzfiM01c5zuvhBz0/1rD3nZgkHLbSGIu
+	CfN2hBmGh11uHnW0O6Z6lyE34Tq6+n2yld83+F5fGim3G0+uPTwYe+5bbaRoQ4+lnhwlqvh7K3k
+	+oKDsFQQ43mtaXs0njcnXTcran3CS6AU=
+X-Received: by 2002:a17:906:9c84:b0:c44:16ad:c31d with SMTP id
+ a640c23a62f3a-c513a3a720fmr3344393766b.4.1796184993950; Tue, 01 Dec 2026
+ 20:16:33 -0800 (PST)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -75,78 +59,97 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261119185215.632334-19-coltonlewis@google.com>
+References: <20231107183605.409588-1-seanjc@google.com> <20231117103236.GI3818@noisy.programming.kicks-ass.net>
+ <ZWaU3HZURCjms5DM@google.com> <20231129112019.GG30650@noisy.programming.kicks-ass.net>
+ <awdnFkLVRkAglrXv@google.com> <aw91ptT1Pqk-61Sm@seanjc-mac.roam.internal>
+In-Reply-To: <aw91ptT1Pqk-61Sm@seanjc-mac.roam.internal>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Tue, 1 Dec 2026 20:16:22 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zPbQbD5A1tg0SRwBnmHL5U9O4-EUqRXfmGSfQt4t0bPgQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pkOZUSD4rr1jYjs7vHxK6l_QVPM6WSM6OKOeG8a3TjpkS6IiGOd8F2pMU
+Message-ID: <CAO9r8zPbQbD5A1tg0SRwBnmHL5U9O4-EUqRXfmGSfQt4t0bPgQ@mail.gmail.com>
+Subject: Re: [PATCH] perf/x86: Don't enforce minimum period for KVM guest-only events
+To: Sean Christopherson <seanjc@google.com>, Peter Zijlstra <peterz@infradead.org>
+Cc: Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+	Thomas Gleixner <tglx@linutronix.de>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Like Xu <likexu@tencent.com>, Jim Mattson <jmattson@google.com>, 
+	Mingwei Zhang <mizhang@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 19, 2026 at 06:52:00PM +0000, Colton Lewis wrote:
-> The KVM PMU event filter uAPI requires disallowed events not to count.
-> Because userspace can install or update the event filter independently
-> of guest register writes, re-apply the filter on every vCPU load as well
-> as on trapped PMEVTYPER<n>_EL0 and PMCCFILTR_EL0 writes, excluding all
-> exception levels in hardware whenever the selected event is blocked.
-> 
-> When running in a nested hypervisor context (is_hyp_ctxt(vcpu)), L1
-> vEL2 executes at physical NS-EL1: remap guest ARMV8_PMU_INCLUDE_EL2 onto
-> physical EL1 (clearing ARMV8_PMU_EXCLUDE_NS_EL1 so P == NSK) and honor
-> guest MDCR_EL2.HPMD for event counters 0..HPMN-1 and MDCR_EL2.HCCD for
-> PMCCNTR_EL0.
-> 
-> Signed-off-by: Colton Lewis <coltonlewis@google.com>
-> ---
->  arch/arm64/kvm/pmu-direct.c | 78 +++++++++++++++++++++++++++++++++++++
->  1 file changed, 78 insertions(+)
-> 
-> diff --git a/arch/arm64/kvm/pmu-direct.c b/arch/arm64/kvm/pmu-direct.c
-> index 5c8a8c42e353d..ace3e8e781538 100644
-> --- a/arch/arm64/kvm/pmu-direct.c
-> +++ b/arch/arm64/kvm/pmu-direct.c
-> @@ -242,6 +242,67 @@ u64 kvm_pmu_direct_reg_read(struct kvm_vcpu *vcpu, unsigned int reg)
->  	}
->  }
->  
-> +static void kvm_pmu_apply_single_event_filter(struct kvm_vcpu *vcpu, u8 idx)
-> +{
-> +	u64 guest_counters;
-> +	u64 evtyper_set = ARMV8_PMU_EXCLUDE_EL0 |
-> +		ARMV8_PMU_EXCLUDE_EL1;
-> +	u64 evtyper_clr = ARMV8_PMU_INCLUDE_EL2;
-> +	bool guest_include_el2;
-> +	u64 val;
-> +	u64 evsel;
-> +
-> +	guard(preempt)();
-> +
-> +	if (!kvm_pmu_part_on_cpu(vcpu))
-> +		return;
-> +
-> +	guest_counters = kvm_vcpu_pmu_guest_counter_mask(vcpu);
-> +	if (!test_bit(idx, (unsigned long *)&guest_counters))
-> +		return;
+On Tue, Dec 1, 2026 at 5:34=E2=80=AFPM Sean Christopherson <seanjc@google.c=
+om> wrote:
+>
+> On Wed, Nov 25, 2026, Yosry Ahmed wrote:
+> > On Wed, Nov 29, 2023 at 12:20:19PM +0100, Peter Zijlstra wrote:
+> > > On Tue, Nov 28, 2023 at 05:33:16PM -0800, Sean Christopherson wrote:
+> > >
+> > > > If programming a "period" of 1 puts the host at risk in some way, t=
+hen I agree
+> > > > that this is unsafe and we need a different solution.
+> > >
+> > > IIRC if you put in -1 on a Nehalem, you end up with an NMI-storm whic=
+h
+> > > wasn't trivial to recover from if at all (it's too long ago and I don=
+'t
+> > > have ancient hardware like that anymore :/)
+> > >
+> > > > But if the worst case
+> > > > scenario is non-determinstic or odd behavior from the guest's persp=
+ective, then
+> > > > that's the guest's problem (with the caveat that the guest might no=
+t have accurate
+> > > > Family/Model/Stepping data to make informed decisions).
+> > >
+> > > Things like bdm_limit_period() will cause odd behaviour IIRC, it does
+> > > daft things like generate extra PEBS records on overflow and gives
+> > > otherwise daft results for PDIR.
+> > >
+> > > glc_limit_period() lacks a useful comment :/
+> >
+> > Sorry for thread necromancy, but it seems like the discussion stopped
+> > here and I'd like to get this fixed as I am observing the same failures
+> > that Sean did.
+> >
+> > Basically, if KVM needs to program period=3D1 (guest counter is -1), pe=
+rf
+> > overwrites it to 2. After 1 event, the guest counter should overflow,
+> > but the hardware counter doesn't, so there is no PMI. On the other hand=
+,
+> > KVM relies on the hardware PMIs to signal overflows while perf events
+> > are counting.
+> >
+> > The overflow is then lost: when KVM pauses the event (e.g. to account
+> > for an emulated instruction), it folds the perf count into its software
+> > counter and restarts the event with a new period, so the late hardware
+> > overflow never comes, and KVM only checks for wraps on its own emulated
+> > counts.
+> >
+> > Sean's fix makes the problem go away on all CPU platforms, and Peter's
+> > makes it go away on Skylake+ on Intel (with updated microcode) and all
+> > AMD platforms. So I am mostly happy with both. It's worth noting that
+> > the blast radius is smaller with Sean's fix as it only affects guest
+> > events.
+> >
+> > A middle ground would be skipping the left < 2 clamp on exclude_host
+> > events, but not the x86_pmu_limit_period() callback, which makes the
+> > problem go away on slightly more CPUs than Peter's patch (I think
+> > Sandy/Ivy Bridge, and Skylake on older microcode versions). This keeps
+> > the *_limit_period() subtleties in place.
+> >
+> > All three versions seem to make the problem go away on AMD Turin.
+> >
+> > WDYT?
+>
+> If Peter's fix works, go with that.  I'm largely at the "I don't care" st=
+age when
+> it comes to the emulated vPMU.  The only reason I sent this patch is beca=
+use of
+> KVM's testcase for this exact edgecase.  In practice, the emulated vPMU c=
+an't get
+> anywhere near perfect, we can only make it suck less.
 
-That's a KVM bug.
-
-> +	if (idx == ARMV8_PMU_CYCLE_IDX) {
-> +		val = __vcpu_sys_reg(vcpu, PMCCFILTR_EL0);
-> +		val &= kvm_pmu_evtyper_mask(vcpu->kvm) &
-> +		       ~kvm_pmu_event_mask(vcpu->kvm);
-> +		evsel = ARMV8_PMUV3_PERFCTR_CPU_CYCLES;
-> +	} else {
-> +		val = __vcpu_sys_reg(vcpu, PMEVTYPER0_EL0 + idx);
-> +		val &= kvm_pmu_evtyper_mask(vcpu->kvm);
-> +		evsel = val & kvm_pmu_event_mask(vcpu->kvm);
-> +	}
-> +
-> +	guest_include_el2 = (val & ARMV8_PMU_INCLUDE_EL2);
-
-We have the "kvm_pmc_counts_at_elX()" helpers, those seem like they'd be
-useful here.
-
-> +	val &= ~evtyper_clr;
-> +
-> +	if (unlikely(is_hyp_ctxt(vcpu))) {
-
-We can do without the unlikely() here.
-
-Thanks,
-Oliver
+It works for most modern CPUs so I am happy with it. Peter, any preferences=
+?
