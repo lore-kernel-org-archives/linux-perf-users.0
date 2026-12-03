@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796334776;
-	b=1nxfkJquvMnQ1VdCw+N2mvUGxxebLmalQOKYItgErkB0SsJ4hTmAuZ914/C1avwZfLlx
-	 d5tOt9UbiJASHrfnLdBqZ04THtbIVfS4IMgYozP0P+RlW15BBUbGQYrhf3G1GcO+gZOyj
-	 Y92evzzx5HR4dzRG+ZEMcpHYbU7QArFBGwbYr4D2EKOUUdW6gDskkIGSe6vntK2424l3a
-	 7KELb11vqr25kU/YyBlstHg7YM5C6pQiif/OYH48hy8xHpOO22sMQn5BEJbBOXuT20rfZ
-	 sccv5iLTpQXZf8ajPT9yxelZaaGQQYJ11xUd3zkyvG0hrFbELhWXS/aO3s7Cy/T6Hqw==
+	t=1796334778;
+	b=dg0it5bn2+uNO+Z/v+OVlSwsZeuw+wFwFQ6JINmqKNT9PfWKqC79auSkPO3c02RyR57L
+	 PgvXYCq+OxpCHuRv3o72EjOMthkIhBRZKeZFuhiBJRj/9A5FAldhGXpPEBko9L1CFP/OD
+	 cjNLpJPu+Z/Y60fN+ID7pOeBrXuxH4BdwBID0JY9kYWRVCu1qfI+JupstVSKJUgKjJWNN
+	 0rTaGaRg21ayplAknl9HkKo9QgJ3HxVDMs3nv3iQgEwZxNJjvtipLHiNNLqZudjxB+AnN
+	 iCUTeRn0I9vJk+rc68gngwkLhs0UB+hUUYCru/ttLcqvSYLcwd5oXLHHWK3UTx98W0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796334776;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796334778;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=Fs5hPWSupobSbJRcabyTcoLHrxGyVYjVsVOpmKjL7DI=;
-	b=DmMHsCqsPwUQ47AT/u9sTukfBkWBGhV3DSLAQoVH0DxVInJrqWfuw0NmclaebC3oOPR3
-	 YGhAfyEwg1ooZkw+TxG2qsXyaxTF+J1QMjLXl80EQMt9rcThmDsjf5FryA9blAVE/PZXf
-	 Me4/igmNgPJzuaZnUrp0ZGL8iTQM4iTXTJlahOBnK9GfnyC+Jf95ZedGuJvf1ep83dJKn
-	 2hjZyl1wBe0gN/cOkCYI+8btfW4BKXj3yde4If+nrbofKdw1OKKt/VZovqb+Yy6NSFQrO
-	 ZFuebHpPIoveMbyj9V6+RVwaAqHF3k6nxEot9dJ0T0IvgAMHCXfRelPk3izitr8QLAQ==
+	bh=egPkp7+ghnzHYszr77vLtXgVIzi5hak3vMscFgumA7A=;
+	b=DS1izi80KiwOPZ0YFeBOcdT7jthkrxsMfhQU0vLtKf+MkJsgo7SMbZlK145kNnvSLDnQ
+	 b41X2HbtgceHXR3CEgHZLFSjrssKs9mGmkA+SdjU9BQZt9Qm9u+E/LY3LRYpQ58fYJ+sT
+	 y1goLOkrVy16fNCAzU7w+M1UAxs3o4TdWHeoHb7AxXM6Ps0fwPs5OHcQQBVM4dLPszFpd
+	 4a+2kf3fsH4s6pyNL9vGM/8L5wZNXLszdyscGQCu1CyKqHWEPetrwN9t4Yq9jBY+tZPc5
+	 LZN5Xnjt5CUJY8+KFbjg7X5jpR1ptn2NQgZOtzXl+0YfapICAY863YKSmQs5ClGTN2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QMTk9sEM;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="eB/TdSME";
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C295606A6B4
-	for <linux-perf-users@vger.kernel.org>; Thu,  3 Dec 2026 21:52:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C295606A6B4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD7F7606A6B8
+	for <linux-perf-users@vger.kernel.org>; Thu,  3 Dec 2026 21:52:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD7F7606A6B8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QMTk9sEM
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-383ec96a7deso331449eec.1
-        for <linux-perf-users@vger.kernel.org>; Thu, 03 Dec 2026 13:52:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eB/TdSME
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-341eff9e381so456136eec.1
+        for <linux-perf-users@vger.kernel.org>; Thu, 03 Dec 2026 13:52:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796334775; x=1796939575; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796334777; x=1796939577; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Fs5hPWSupobSbJRcabyTcoLHrxGyVYjVsVOpmKjL7DI=;
-        b=QMTk9sEMpw8VSkIHF5GkFOfDTaricDl/ZgDKC+AjA25Y+JaB/rmPtDP/GLoraSQAD3
-         3BI6IWzEsNMPtemS+wLLCv7EmEiLtQrOJm5YsvZUhAaRpCdaBEXVlXRbarX8WKbi90j7
-         BVoVTgjY65UdcxJBE4aVJsZgX7BB0PpCTkMrxocRZuMIHe8qcAGYxkGEIspCsm3+4fzc
-         9ftcuCgKTkYntXrXx5CvnBXshZWRWpJ4hlqx1bvdxmq/ilr9UwUbL2OsxmMk8HhH5O4u
-         Rudk8EofHGa/sVWac3UZyl7vHoWQOasV2oXhOIAa1BMB2Ox5gLcUE+9KAiAPxKXplyTp
-         kVHw==
+        bh=egPkp7+ghnzHYszr77vLtXgVIzi5hak3vMscFgumA7A=;
+        b=eB/TdSME0a5Oohsf1iBmoU2/dI+SfEIDans3OopqUPqixvcOEW+nSsFrR4oVK1DBXs
+         rS0Oi/YsyOtEK2chGc1lLFYY1ttMs80Z/HJxA2ViRNNJ8ZxZ9F+C6TiT/BEh1t92DVtv
+         S/RdRKDVW03QZggXJBTvg62VGoS17hMxaxPETNkJNwRiUp47FUuq9YumXfhbrYQwtpEw
+         xXStLjwBbkfbou7tIxqPyRuZoM9hIhb9IX4pN/Mh355pasIhLPqI3zpC/rMI5yvJoLKs
+         q1YUYKtx1EyaQIYpe2TCbVdWxQZqV3umVy5FLsrXtaRvT1zWZ+7DiKRbXFMFfQNWt6Th
+         U3ng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796334775; x=1796939575;
+        d=1e100.net; s=20260707; t=1796334777; x=1796939577;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Fs5hPWSupobSbJRcabyTcoLHrxGyVYjVsVOpmKjL7DI=;
-        b=uomG2JTmEJU1gR0y19yw7Uk6UxlYC4JgPz999HmK9P72ueuT6Y88wvU6BIS5Mc7x+z
-         r1Sy041iYnb35iMxrB2DJvB+4+AOHvj0c9bBgxak4vnNGgIXz4eWKAynJynIoSfBYYLk
-         AHK8AsRMH0C318CH4Y75eScL1nZ3+xEZxsu1WeyT88JUH+tOKzIQK9fQ3PP+GKRg74b3
-         CFql0nXh1J1YTwlu5rpBtxUOIvWumlntJvoaYQd3aY+WlvX9kLAsl7utHG09Jrq/4d0W
-         7r5qkhByfeqY7HHZKxW0jTj7N++Q3gIUps5HvQbFD3RxXudSmT3LLnDt57dNQIM2cKG/
-         oNqA==
-X-Forwarded-Encrypted: i=1; AL+hErHSYZa6kVWWElqKO/1re5Z85KEWqO1qunBTWdO0224nviPcXbP0veyIY/muObMyR2jophUMSZV2PBbyp4rdGh91@vger.kernel.org
-X-Gm-Message-State: APuU4Z8lrU1A4eqWXSp0uaetRiLKLw+EoywxGBlKrL3y8MbJvpBhMkC+
-	YxXAhj2D/2hLMVkDoXkTSTo2bIwLvLl7b+c7f3klXhBNSdda0NYQf2Ku6IddIVFB+icdmwzYHmL
-	NIQEWsWFpgQ==
-X-Received: from dyt5.prod.google.com ([2002:a05:693c:8085:b0:386:9ad3:91d])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:da01:b0:387:4034:c9b6
- with SMTP id 5a478bee46e88-3875213a5a4mr98491eec.28.1796334774531; Thu, 03
- Dec 2026 13:52:54 -0800 (PST)
-Date: Thu,  3 Dec 2026 13:52:21 -0800
+        bh=egPkp7+ghnzHYszr77vLtXgVIzi5hak3vMscFgumA7A=;
+        b=uCgftze1/OjYwSTUCDr2A9bop86le/Lme89OQjR7OkXUy3KQBPL1BrdtkyTyd6Utdi
+         y4yz63GMO6y3IZkNE5Z/MrMvfPVAI7uC2jpJZI6zsk6hdCFo3xS1vjLKUQTX36RyBRgR
+         ma3KJiwrSAFewtxEKLUHyDSx3qVewwPKWXDchlJQdalzzNnojnnOkSgGSQOBirxDT4Zk
+         /8p62U+0WGy49qRepg/Lg+rfyQ8x6r1+DdjbtGVPiA3l003H+qLfQ5az5trgEf0X+DWg
+         Y7TR3pxWQN/QeDh1vOi+E2aTE5bS2vtIz+NW+KnqcAFgRrSwajFYWJlns4jwOD0frSop
+         oWWA==
+X-Forwarded-Encrypted: i=1; AL+hErFAyI4/HR5jbcODZGsyI2f0qvXtHMFiGwzW2xIj1fIw7OCC0I243LGSJznnv6bgVzOGy1Yyo7r86qUSzXmAjWSf@vger.kernel.org
+X-Gm-Message-State: APuU4Z/eiLqnIhrw1HrW17uL2FDOhLFEdNsDbtEq7lqKRi+lzAJDImHR
+	oPTRPIDbJPeAESAfzl6X2wIT7J5DPcuknjpPBsQHTnfHPC5EUNswIV8O5Uv8UGa9fxjpVmDGnJB
+	4gg00eJSToA==
+X-Received: from dli5-n2.prod.google.com ([2002:a05:7022:285:20b0:197:f679:f62d])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:7f0e:b0:1b5:6441:a323
+ with SMTP id a92af1059eb24-1b5d70cea74mr184673c88.9.1796334776517; Thu, 03
+ Dec 2026 13:52:56 -0800 (PST)
+Date: Thu,  3 Dec 2026 13:52:22 -0800
 In-Reply-To: <20261203215222.1392035-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261203215222.1392035-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203215222.1392035-13-irogers@google.com>
-Subject: [PATCH v2 12/13] perf bpf-filter: Support BPF sample filters on
- tracepoint events
+Message-ID: <20261203215222.1392035-14-irogers@google.com>
+Subject: [PATCH v2 13/13] perf parse-events: Route non-field tracepoint filter
+ terms to BPF filter
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -96,449 +96,425 @@ Cc: Athira Rajeev <atrajeev@linux.ibm.com>, TAKANO Mitsuhiro <takano32@gmail.com
 Content-Type: text/plain; charset="UTF-8"
 
 Commit 466db4275edd ("perf parse-events: Add parse_uid_filter helper")
-updated set_filter() to route non-tracepoint filter terms (such as uid
-and gid) on PERF_TYPE_TRACEPOINT events to evsel->bpf_filters instead
-of the ftrace tracepoint predicate filter.
+only checked strstr(str, "uid") when routing tracepoint --filter strings
+to evsel->bpf_filters, missing gid/tid/pid/time/cgroup BPF terms,
+matching "uid" inside quoted strings or tracepoint field names, and
+silently mis-evaluating tracepoint fields named "pid" when mixed with a
+BPF term.
 
-However, in the kernel's __perf_event_set_bpf_prog()
-(kernel/events/core.c), attaching a BPF program to a perf_event fd
-branches on perf_event_is_tracing(event):
-- Non-tracing events (hardware PMU, software events, breakpoints) call
-  perf_event_set_bpf_handler(), which requires BPF_PROG_TYPE_PERF_EVENT
-  (SEC("perf_event")).
-- Tracepoint events (event->pmu == &perf_tracepoint) reject
-  BPF_PROG_TYPE_PERF_EVENT with -EINVAL and instead require
-  BPF_PROG_TYPE_TRACEPOINT (SEC("tracepoint")), which is attached to
-  event->tp_event->prog_array and executed in
-  perf_trace_run_bpf_submit() before perf_tp_event(), dropping the
-  sample if the BPF program returns 0. Furthermore, the
-  bpf_cast_to_kern_ctx() kfunc is only permitted in
-  BPF_PROG_TYPE_PERF_EVENT programs.
+Route a tracepoint --filter to the BPF filter when it references one of
+the BPF tracepoint filter terms (uid, gid, tid, pid, time, cgroup) that
+is not a field of the tracepoint, looking up fields with evsel__field()
+or, when built without libtraceevent, from the tracefs format file via
+tp_pmu__has_field() (retaining evsel->tp_sys and evsel->tp_name
+regardless of HAVE_LIBTRACEEVENT). Ignore words inside quoted string
+literals, keep "cpu" as a generic ftrace field filter when used alone,
+and reject filters that mix BPF terms with tracepoint fields of the same
+name.
 
-Add SEC("tracepoint") int perf_tp_sample_filter(void *ctx) in
-sample_filter.bpf.c to evaluate context-independent filter terms (uid,
-gid, tid, cpu, time, cgroup) using BPF helpers without calling
-bpf_cast_to_kern_ctx(), guarding bpf_get_current_cgroup_id() with CO-RE
-for !CONFIG_CGROUPS kernels. When preparing a BPF filter on a
-PERF_TYPE_TRACEPOINT evsel, autoload perf_tp_sample_filter instead of
-perf_sample_filter and attach it once to the shared trace_event_call.
-Check CAP_SYS_ADMIN || (CAP_BPF && CAP_PERFMON) when deciding whether
-the caller can load BPF filter programs directly.
+Before:
+  # perf record -e kmem:mm_page_alloc --filter 'uid == 0' -- true
+  libbpf: prog 'perf_sample_filter': failed to attach to perf_event FD 3: Invalid argument
+  Failed to attach perf sample-filter program
+  failed to set filter "BPF" on event kmem:mm_page_alloc with 22 (Invalid argument)
 
-Because perf_bpf_filter__pin() and perf_bpf_filter__unpin() only load
-perf_sample_filter and disable autoload on perf_tp_sample_filter,
-introduce pin_filter_object() and unpin_filter_object() to pin/unpin the
-maps and only the loaded perf_sample_filter program.
+After:
+  # perf record -e kmem:mm_page_alloc --filter 'uid == 0' -- true
+  [ perf record: Woken up 1 times to write data ]
+  [ perf record: Captured and wrote 0.024 MB perf.data (42 samples) ]
 
 Fixes: 466db4275edd ("perf parse-events: Add parse_uid_filter helper")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/bpf-filter.c                 | 158 ++++++++++++++++---
- tools/perf/util/bpf_skel/sample_filter.bpf.c | 101 ++++++++++++
- 2 files changed, 238 insertions(+), 21 deletions(-)
+ tools/perf/Documentation/perf-record.txt |  14 +-
+ tools/perf/util/evsel.c                  |   8 +-
+ tools/perf/util/evsel.h                  |   2 +-
+ tools/perf/util/parse-events.c           | 155 +++++++++++++++++++++--
+ tools/perf/util/tp_pmu.c                 |  55 ++++++++
+ tools/perf/util/tp_pmu.h                 |   1 +
+ 6 files changed, 216 insertions(+), 19 deletions(-)
 
-diff --git a/tools/perf/util/bpf-filter.c b/tools/perf/util/bpf-filter.c
-index affb75e7ff85..0a07429642be 100644
---- a/tools/perf/util/bpf-filter.c
-+++ b/tools/perf/util/bpf-filter.c
-@@ -41,8 +41,10 @@
-  * it will be reported as lost samples.
-  */
- #include <errno.h>
-+#include <stdio.h>
- #include <stdlib.h>
- #include <fcntl.h>
-+#include <unistd.h>
+diff --git a/tools/perf/Documentation/perf-record.txt b/tools/perf/Documentation/perf-record.txt
+index 2351f7b4f5fc..e92672f45494 100644
+--- a/tools/perf/Documentation/perf-record.txt
++++ b/tools/perf/Documentation/perf-record.txt
+@@ -173,7 +173,19 @@ OPTIONS
+ 
+ 	A BPF filter can access the sample data and make a decision based on the
+ 	data.  Users need to set an appropriate sample type to use the BPF
+-	filter.  BPF filters need root privilege.
++	filter.  BPF filters need CAP_BPF and CAP_PERFMON (or CAP_SYS_ADMIN, or
++	a pinned BPF filter for non-tracepoint events).  On tracepoint events,
++	BPF filters support context-independent terms ('uid', 'gid', 'tid',
++	'pid', 'cpu', 'time', 'cgroup') by attaching a
++	'BPF_PROG_TYPE_TRACEPOINT' program to the tracepoint's shared
++	'trace_event_call->prog_array', which filters the tracepoint before
++	'perf_tp_event()' runs across concurrent perf_event listeners on that
++	tracepoint.  A tracepoint filter is only treated as a BPF filter when
++	it uses one of these terms that is not a field of the tracepoint (a
++	filter only using 'cpu' remains an ftrace filter on the generic 'cpu'
++	field).  Filters mixing such BPF terms with tracepoint fields of the
++	same name (e.g. 'pid' on sched:sched_wakeup) are rejected; use separate
++	--filter options instead.
+ 
+ 	The sample data field can be specified in lower case letter.  Multiple
+ 	filters can be separated with comma.  For example,
+diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
+index bba42fad5117..269b951065cf 100644
+--- a/tools/perf/util/evsel.c
++++ b/tools/perf/util/evsel.c
+@@ -589,7 +589,6 @@ struct evsel *evsel__clone(struct evsel *orig)
+ 			goto out_err;
+ 	}
+ 	evsel->cgrp = cgroup__get(orig->cgrp);
+-#ifdef HAVE_LIBTRACEEVENT
+ 	if (orig->tp_sys) {
+ 		evsel->tp_sys = strdup(orig->tp_sys);
+ 		if (evsel->tp_sys == NULL)
+@@ -600,6 +599,7 @@ struct evsel *evsel__clone(struct evsel *orig)
+ 		if (evsel->tp_name == NULL)
+ 			goto out_err;
+ 	}
++#ifdef HAVE_LIBTRACEEVENT
+ 	evsel->tp_format = orig->tp_format;
+ #endif
+ 	evsel->handler = orig->handler;
+@@ -670,7 +670,6 @@ struct evsel *evsel__newtp_idx(const char *sys, const char *name, int idx, bool
+ 	if (asprintf(&evsel->name, "%s:%s", sys, name) < 0)
+ 		goto out_free;
+ 
+-#ifdef HAVE_LIBTRACEEVENT
+ 	evsel->tp_sys = strdup(sys);
+ 	if (!evsel->tp_sys)
+ 		goto out_free;
+@@ -678,7 +677,6 @@ struct evsel *evsel__newtp_idx(const char *sys, const char *name, int idx, bool
+ 	evsel->tp_name = strdup(name);
+ 	if (!evsel->tp_name)
+ 		goto out_free;
+-#endif
+ 
+ 	event_attr_init(&attr);
+ 
+@@ -696,10 +694,8 @@ struct evsel *evsel__newtp_idx(const char *sys, const char *name, int idx, bool
+ 
+ out_free:
+ 	zfree(&evsel->name);
+-#ifdef HAVE_LIBTRACEEVENT
+ 	zfree(&evsel->tp_sys);
+ 	zfree(&evsel->tp_name);
+-#endif
+ 	free(evsel);
+ out_err:
+ 	return ERR_PTR(err);
+@@ -2186,10 +2182,8 @@ static void evsel__exit(struct evsel *evsel)
+ 	perf_evsel__exit(&evsel->core);
+ 	zfree(&evsel->group_name);
+ 	zfree(&evsel->name);
+-#ifdef HAVE_LIBTRACEEVENT
+ 	zfree(&evsel->tp_sys);
+ 	zfree(&evsel->tp_name);
+-#endif
+ 	zfree(&evsel->filter);
+ 	zfree(&evsel->group_pmu_name);
+ 	zfree(&evsel->unit);
+diff --git a/tools/perf/util/evsel.h b/tools/perf/util/evsel.h
+index 53f3641b66e1..87b9373e7a51 100644
+--- a/tools/perf/util/evsel.h
++++ b/tools/perf/util/evsel.h
+@@ -64,9 +64,9 @@ struct evsel {
+ 		char			*name;
+ 		char			*group_name;
+ 		const char		*group_pmu_name;
+-#ifdef HAVE_LIBTRACEEVENT
+ 		char			*tp_sys;
+ 		char			*tp_name;
++#ifdef HAVE_LIBTRACEEVENT
+ 		struct tep_event	*tp_format;
+ #endif
+ 		char			*filter;
+diff --git a/tools/perf/util/parse-events.c b/tools/perf/util/parse-events.c
+index aada1ca55b45..5c8794fe5fd2 100644
+--- a/tools/perf/util/parse-events.c
++++ b/tools/perf/util/parse-events.c
+@@ -4,7 +4,9 @@
+ #include <linux/err.h>
+ #include <linux/list_sort.h>
+ #include <linux/zalloc.h>
++#include <ctype.h>
+ #include <dirent.h>
++#include <string.h>
  #include <sys/ioctl.h>
- #include <sys/stat.h>
- 
-@@ -120,19 +122,36 @@ static const struct perf_sample_info *get_sample_info(enum perf_bpf_filter_term
- 	return NULL;
+ #include <sys/param.h>
+ #include "cpumap.h"
+@@ -2620,10 +2622,131 @@ foreach_evsel_in_last_glob(struct evlist *evlist,
+ 	return 0;
  }
  
-+static bool can_load_bpf_filter(void)
-+{
-+	return perf_cap__capable(CAP_SYS_ADMIN) ||
-+	       (perf_cap__capable(CAP_BPF) && perf_cap__capable(CAP_PERFMON));
+-/* Will a tracepoint filter work for str or should a BPF filter be used? */
+-static bool is_possible_tp_filter(const char *str)
++static bool is_filter_word_char(char c)
+ {
+-	return strstr(str, "uid") == NULL;
++	return isalnum((unsigned char)c) || c == '_';
 +}
 +
- static int check_sample_flags(struct evsel *evsel, struct perf_bpf_filter_expr *expr)
- {
- 	const struct perf_sample_info *info;
- 
--	if (expr->term >= PBF_TERM_SAMPLE_START && expr->term <= PBF_TERM_SAMPLE_END &&
--	    (evsel->core.attr.sample_type & (1 << (expr->term - PBF_TERM_SAMPLE_START))))
--		return 0;
--
- 	if (expr->term == PBF_TERM_UID || expr->term == PBF_TERM_GID) {
- 		/* Not dependent on the sample_type as computed from a BPF helper. */
- 		return 0;
- 	}
- 
-+	if (evsel->core.attr.type == PERF_TYPE_TRACEPOINT) {
-+		if (expr->term == PBF_TERM_TID || expr->term == PBF_TERM_CPU ||
-+		    expr->term == PBF_TERM_TIME || expr->term == PBF_TERM_CGROUP)
-+			return 0;
-+		if (expr->op != PBF_OP_GROUP_BEGIN) {
-+			pr_err("Error: %s tracepoint event does not support BPF sample term %d\n",
-+			       evsel__name(evsel), expr->term);
-+			return -1;
++/*
++ * Does str contain the identifier word, ignoring occurrences inside quoted
++ * string literals (e.g. prev_comm == "cpu"), cgroup path operands, and
++ * predicate argument lists?
++ */
++static bool has_filter_word(const char *str, const char *word)
++{
++	size_t len = strlen(word);
++	const char *p = str;
++
++	while (*p) {
++		const char *start, *q;
++		size_t tok_len;
++
++		if (*p == '"' || *p == '\'') {
++			char quote = *p++;
++
++			while (*p && *p != quote) {
++				if (*p == '\\' && p[1])
++					p++;
++				p++;
++			}
++			if (*p)
++				p++;
++			continue;
 +		}
-+	}
-+
-+	if (expr->term >= PBF_TERM_SAMPLE_START && expr->term <= PBF_TERM_SAMPLE_END &&
-+	    (evsel->core.attr.sample_type & (1 << (expr->term - PBF_TERM_SAMPLE_START))))
-+		return 0;
-+
- 	if (expr->op == PBF_OP_GROUP_BEGIN) {
- 		struct perf_bpf_filter_expr *group;
- 
-@@ -426,6 +445,11 @@ int perf_bpf_filter__prepare(struct evsel *evsel, struct target *target)
- 	struct sample_filter_bpf *skel = NULL;
- 	struct perf_bpf_filter_entry *entry;
- 	bool needs_idx_hash = !target__has_cpu(target);
-+	bool is_tracepoint = (evsel->core.attr.type == PERF_TYPE_TRACEPOINT);
-+	bool can_load = can_load_bpf_filter();
-+
-+	if (evsel->bpf_skel)
-+		return 0;
- 
- 	entry = calloc(MAX_FILTERS, sizeof(*entry));
- 	if (entry == NULL)
-@@ -437,7 +461,13 @@ int perf_bpf_filter__prepare(struct evsel *evsel, struct target *target)
- 		goto err;
- 	}
- 
--	if (needs_idx_hash && geteuid() != 0) {
-+	if (is_tracepoint && !can_load) {
-+		pr_err("Error: Tracepoint BPF filter requires CAP_BPF and CAP_PERFMON (or CAP_SYS_ADMIN)\n");
-+		ret = -EPERM;
-+		goto err;
-+	}
-+
-+	if (needs_idx_hash && !can_load) {
- 		int zero = 0;
- 
- 		/* The filters map is shared among other processes */
-@@ -477,8 +507,17 @@ int perf_bpf_filter__prepare(struct evsel *evsel, struct target *target)
- 		return 0;
- 	}
- 
--	skel = sample_filter_bpf__open_and_load();
-+	skel = sample_filter_bpf__open();
- 	if (!skel) {
-+		ret = -errno;
-+		pr_err("Failed to open perf sample-filter BPF skeleton\n");
-+		goto err;
-+	}
-+
-+	bpf_program__set_autoload(skel->progs.perf_sample_filter, !is_tracepoint);
-+	bpf_program__set_autoload(skel->progs.perf_tp_sample_filter, is_tracepoint);
-+
-+	if (sample_filter_bpf__load(skel) < 0) {
- 		ret = -errno;
- 		pr_err("Failed to load perf sample-filter BPF skeleton\n");
- 		goto err;
-@@ -494,14 +533,32 @@ int perf_bpf_filter__prepare(struct evsel *evsel, struct target *target)
- 		goto err;
- 	}
- 
--	fd = bpf_program__fd(skel->progs.perf_sample_filter);
--	for (x = 0; x < xyarray__max_x(evsel->core.fd); x++) {
--		for (y = 0; y < xyarray__max_y(evsel->core.fd); y++) {
--			ret = ioctl(FD(evsel, x, y), PERF_EVENT_IOC_SET_BPF, fd);
--			if (ret < 0) {
--				ret = -errno;
--				pr_err("Failed to attach perf sample-filter program\n");
--				goto err;
-+	if (is_tracepoint) {
-+		/*
-+		 * For PERF_TYPE_TRACEPOINT, PERF_EVENT_IOC_SET_BPF attaches the
-+		 * BPF program to event->tp_event->prog_array on the shared
-+		 * trace_event_call, which perf_trace_run_bpf_submit() executes
-+		 * for all CPUs and tasks before iterating the per-CPU perf
-+		 * events. Attach once on the first FD so tp_event->prog_array
-+		 * does not get duplicate copies for each per-CPU FD.
-+		 */
-+		fd = bpf_program__fd(skel->progs.perf_tp_sample_filter);
-+		ret = ioctl(FD(evsel, 0, 0), PERF_EVENT_IOC_SET_BPF, fd);
-+		if (ret < 0) {
-+			ret = -errno;
-+			pr_err("Failed to attach perf tracepoint sample-filter program\n");
-+			goto err;
++		if (!is_filter_word_char(*p)) {
++			p++;
++			continue;
 +		}
-+	} else {
-+		fd = bpf_program__fd(skel->progs.perf_sample_filter);
-+		for (x = 0; x < xyarray__max_x(evsel->core.fd); x++) {
-+			for (y = 0; y < xyarray__max_y(evsel->core.fd); y++) {
-+				ret = ioctl(FD(evsel, x, y), PERF_EVENT_IOC_SET_BPF, fd);
-+				if (ret < 0) {
-+					ret = -errno;
-+					pr_err("Failed to attach perf sample-filter program\n");
-+					goto err;
++		start = p;
++		while (is_filter_word_char(*p))
++			p++;
++		tok_len = (size_t)(p - start);
++		if (tok_len == len && !strncmp(start, word, len))
++			return true;
++
++		/* Skip unquoted cgroup path operands (e.g. cgroup == /test-pid). */
++		if (tok_len == 6 && !strncmp(start, "cgroup", 6)) {
++			q = p;
++			while (*q == ' ' || *q == '\t')
++				q++;
++			if (!strncmp(q, "==", 2) || !strncmp(q, "!=", 2)) {
++				q += 2;
++				while (*q == ' ' || *q == '\t')
++					q++;
++				if (*q && *q != '"' && *q != '\'') {
++					while (*q && !strchr(" \t\n,()!=>&|<", *q))
++						q++;
++					p = q;
 +				}
- 			}
- 		}
- 	}
-@@ -649,7 +706,7 @@ static bool check_bpf_filter_capable(void)
- {
- 	int fd;
- 
--	if (perf_cap__capable(CAP_BPF))
-+	if (can_load_bpf_filter())
- 		return true;
- 
- 	/* Check if root already pinned the filter programs and maps */
-@@ -659,7 +716,7 @@ static bool check_bpf_filter_capable(void)
- 		return true;
- 	}
- 
--	pr_err("Error: BPF filter only works for users with the CAP_BPF capability!\n"
-+	pr_err("Error: BPF filter requires CAP_BPF and CAP_PERFMON (or CAP_SYS_ADMIN)!\n"
- 	       "\tPlease run 'perf record --setup-filter pin' as root first.\n");
- 
- 	return false;
-@@ -684,6 +741,55 @@ int perf_bpf_filter__parse(struct list_head *expr_head, const char *str)
- 	return ret;
- }
- 
-+/*
-+ * perf_bpf_filter__pin() and perf_bpf_filter__unpin() only load
-+ * perf_sample_filter and disable autoload on other programs in the skeleton
-+ * (such as perf_tp_sample_filter). While libbpf's bpf_object__pin_maps() skips
-+ * maps that were not created, bpf_object__pin_programs() and
-+ * bpf_object__unpin_programs() iterate over every program in skel->obj without
-+ * checking whether autoload was enabled and fail with -EINVAL when a program
-+ * was not loaded. Pin and unpin the maps and the loaded perf_sample_filter
-+ * program explicitly instead of calling bpf_object__pin() / bpf_object__unpin().
-+ */
-+static int pin_filter_object(struct sample_filter_bpf *skel, const char *path)
-+{
-+	char *prog_path = NULL;
-+	int ret;
++			}
++			continue;
++		}
 +
-+	ret = bpf_object__pin_maps(skel->obj, path);
-+	if (ret < 0)
-+		return ret;
-+
-+	if (asprintf(&prog_path, "%s/perf_sample_filter", path) < 0) {
-+		bpf_object__unpin_maps(skel->obj, path);
-+		return -ENOMEM;
-+	}
-+
-+	ret = bpf_program__pin(skel->progs.perf_sample_filter, prog_path);
-+	if (ret < 0)
-+		bpf_object__unpin_maps(skel->obj, path);
-+
-+	free(prog_path);
-+	return ret;
-+}
-+
-+static int unpin_filter_object(struct sample_filter_bpf *skel, const char *path)
-+{
-+	char *prog_path = NULL;
-+	int ret, map_ret;
-+
-+	if (asprintf(&prog_path, "%s/perf_sample_filter", path) < 0) {
-+		bpf_object__unpin_maps(skel->obj, path);
-+		return -ENOMEM;
-+	}
-+
-+	ret = bpf_program__unpin(skel->progs.perf_sample_filter, prog_path);
-+	free(prog_path);
-+
-+	map_ret = bpf_object__unpin_maps(skel->obj, path);
-+	return ret < 0 ? ret : map_ret;
-+}
-+
- int perf_bpf_filter__pin(void)
- {
- 	struct sample_filter_bpf *skel;
-@@ -698,6 +804,7 @@ int perf_bpf_filter__pin(void)
- 	}
- 
- 	/* pinned program will use pid-hash */
-+	bpf_program__set_autoload(skel->progs.perf_tp_sample_filter, false);
- 	bpf_map__set_max_entries(skel->maps.filters, MAX_FILTERS);
- 	bpf_map__set_max_entries(skel->maps.event_hash, MAX_EVT_HASH);
- 	bpf_map__set_max_entries(skel->maps.idx_hash, MAX_IDX_HASH);
-@@ -717,7 +824,7 @@ int perf_bpf_filter__pin(void)
- 		goto err;
- 	}
- 
--	ret = bpf_object__pin(skel->obj, path);
-+	ret = pin_filter_object(skel, path);
- 	if (ret < 0) {
- 		pr_err("Failed to pin BPF filter objects\n");
- 		goto err;
-@@ -726,8 +833,8 @@ int perf_bpf_filter__pin(void)
- 	/* setup access permissions for the pinned objects */
- 	dir_fd = open(path, O_PATH);
- 	if (dir_fd < 0) {
--		bpf_object__unpin(skel->obj, path);
--		ret = dir_fd;
-+		ret = -errno;
-+		unpin_filter_object(skel, path);
- 		goto err;
- 	}
- 
-@@ -770,6 +877,8 @@ int perf_bpf_filter__pin(void)
- 
- err_close:
- 	close(dir_fd);
-+	if (ret < 0)
-+		unpin_filter_object(skel, path);
- 
- err:
- 	free(path);
-@@ -783,13 +892,20 @@ int perf_bpf_filter__unpin(void)
- 	char *path = NULL;
- 	int ret = -1;
- 
--	skel = sample_filter_bpf__open_and_load();
-+	skel = sample_filter_bpf__open();
- 	if (!skel) {
- 		ret = -errno;
- 		pr_err("Failed to open perf sample-filter BPF skeleton\n");
- 		goto err;
- 	}
- 
-+	bpf_program__set_autoload(skel->progs.perf_tp_sample_filter, false);
-+	if (sample_filter_bpf__load(skel) < 0) {
-+		ret = -errno;
-+		pr_err("Failed to load perf sample-filter BPF skeleton\n");
-+		goto err;
-+	}
-+
- 	if (asprintf(&path, "%s/fs/bpf/%s", sysfs__mountpoint(),
- 		     PERF_BPF_FILTER_PIN_PATH) < 0) {
- 		ret = -errno;
-@@ -797,7 +913,7 @@ int perf_bpf_filter__unpin(void)
- 		goto err;
- 	}
- 
--	ret = bpf_object__unpin(skel->obj, path);
-+	ret = unpin_filter_object(skel, path);
- 
- err:
- 	free(path);
-diff --git a/tools/perf/util/bpf_skel/sample_filter.bpf.c b/tools/perf/util/bpf_skel/sample_filter.bpf.c
-index 9ddac8e5cd78..ac6309728e14 100644
---- a/tools/perf/util/bpf_skel/sample_filter.bpf.c
-+++ b/tools/perf/util/bpf_skel/sample_filter.bpf.c
-@@ -206,6 +206,30 @@ static inline __u64 perf_get_sample(struct bpf_perf_event_data_kern *kctx,
- 	return 0;
- }
- 
-+static __always_inline __u64 perf_get_common_sample(struct perf_bpf_filter_entry *entry)
-+{
-+	switch (entry->term) {
-+	case PBF_TERM_TID:
-+		if (entry->part)
-+			return bpf_get_current_pid_tgid() >> 32;
-+		return (__u32)bpf_get_current_pid_tgid();
-+	case PBF_TERM_CPU:
-+		return bpf_get_smp_processor_id();
-+	case PBF_TERM_TIME:
-+		return bpf_ktime_get_ns();
-+	case PBF_TERM_CGROUP:
-+		if (bpf_core_field_exists(struct task_struct, cgroups))
-+			return bpf_get_current_cgroup_id();
-+		return 0;
-+	case PBF_TERM_UID:
-+		return bpf_get_current_uid_gid() & 0xFFFFFFFF;
-+	case PBF_TERM_GID:
-+		return bpf_get_current_uid_gid() >> 32;
-+	default:
-+		return 0;
-+	}
-+}
-+
- #define CHECK_RESULT(data, op, val)			\
- 	if (!(data op val)) {				\
- 		if (!in_group)				\
-@@ -309,4 +333,81 @@ int perf_sample_filter(void *ctx)
- 	return 0;
- }
- 
-+/*
-+ * BPF program to be called for tracepoint perf events.
-+ *
-+ * For PERF_TYPE_TRACEPOINT events, the kernel's __perf_event_set_bpf_prog()
-+ * rejects BPF_PROG_TYPE_PERF_EVENT and only accepts BPF_PROG_TYPE_TRACEPOINT,
-+ * attaching the program to the shared trace_event_call->prog_array executed
-+ * by perf_trace_run_bpf_submit() prior to perf_tp_event(). Because returning 0
-+ * filters the event at trace_event_call->prog_array (affecting the
-+ * trace_event_call globally while attached), tracepoint BPF filters are never
-+ * pinned for unprivileged use and require CAP_BPF + CAP_PERFMON or
-+ * CAP_SYS_ADMIN.
-+ */
-+SEC("tracepoint")
-+int perf_tp_sample_filter(void *ctx)
-+{
-+	struct perf_bpf_filter_entry *entry;
-+	__u64 sample_data;
-+	int in_group = 0;
-+	int group_result = 0;
-+	int i, k = 0;
-+	int *losts;
-+
-+	(void)ctx;
-+	entry = bpf_map_lookup_elem(&filters, &k);
-+	if (entry == NULL)
-+		goto drop;
-+
-+	for (i = 0; i < MAX_FILTERS; i++) {
-+		sample_data = perf_get_common_sample(&entry[i]);
-+
-+		switch (entry[i].op) {
-+		case PBF_OP_EQ:
-+			CHECK_RESULT(sample_data, ==, entry[i].value)
-+			break;
-+		case PBF_OP_NEQ:
-+			CHECK_RESULT(sample_data, !=, entry[i].value)
-+			break;
-+		case PBF_OP_GT:
-+			CHECK_RESULT(sample_data, >, entry[i].value)
-+			break;
-+		case PBF_OP_GE:
-+			CHECK_RESULT(sample_data, >=, entry[i].value)
-+			break;
-+		case PBF_OP_LT:
-+			CHECK_RESULT(sample_data, <, entry[i].value)
-+			break;
-+		case PBF_OP_LE:
-+			CHECK_RESULT(sample_data, <=, entry[i].value)
-+			break;
-+		case PBF_OP_AND:
-+			CHECK_RESULT(sample_data, &, entry[i].value)
-+			break;
-+		case PBF_OP_GROUP_BEGIN:
-+			in_group = 1;
-+			group_result = 0;
-+			break;
-+		case PBF_OP_GROUP_END:
-+			if (group_result == 0)
-+				goto drop;
-+			in_group = 0;
-+			break;
-+		case PBF_OP_DONE:
-+			return 1;
-+		default:
-+			break;
++		/* Skip predicate argument lists (e.g. lock_held(pid)). */
++		q = p;
++		while (*q == ' ' || *q == '\t')
++			q++;
++		if (*q == '(') {
++			p = q + 1;
++			while (*p && *p != ')')
++				p++;
++			if (*p == ')')
++				p++;
 +		}
 +	}
-+	return 1;
-+
-+drop:
-+	losts = bpf_map_lookup_elem(&dropped, &k);
-+	if (losts != NULL)
-+		__sync_fetch_and_add(losts, 1);
-+
-+	return 0;
++	return false;
 +}
 +
- char LICENSE[] SEC("license") = "Dual BSD/GPL";
++static bool tp_evsel_has_field(struct evsel *evsel, const char *name)
++{
++#ifdef HAVE_LIBTRACEEVENT
++	if (evsel__field(evsel, name))
++		return true;
++#endif
++	if (evsel->tp_sys && evsel->tp_name)
++		return tp_pmu__has_field(evsel->tp_sys, evsel->tp_name, name);
++	return false;
++}
++
++/*
++ * Will a tracepoint filter work for str or should a BPF filter be used?
++ * Returns 1 for a tracepoint (ftrace) filter, 0 for a BPF filter, or a
++ * negative error when str mixes BPF-only terms with tracepoint fields that
++ * share a BPF term name (such as "pid" on sched:sched_wakeup), which a BPF
++ * filter would otherwise silently evaluate against the current task.
++ */
++static int is_possible_tp_filter(struct evsel *evsel, const char *str)
++{
++	/*
++	 * BPF terms evaluated by perf_tp_sample_filter. "cpu" is omitted as
++	 * ftrace provides a generic "cpu" field for all tracepoints (see
++	 * trace_define_generic_fields()).
++	 */
++	static const char *const bpf_tp_terms[] = {
++		"uid", "gid", "tid", "pid", "time", "cgroup",
++	};
++	const char *bpf_term = NULL, *tp_field = NULL;
++
++	for (size_t i = 0; i < ARRAY_SIZE(bpf_tp_terms); i++) {
++		if (!has_filter_word(str, bpf_tp_terms[i]))
++			continue;
++		if (tp_evsel_has_field(evsel, bpf_tp_terms[i]))
++			tp_field = bpf_tp_terms[i];
++		else if (!bpf_term)
++			bpf_term = bpf_tp_terms[i];
++	}
++	if (!bpf_term)
++		return 1;
++	if (!tp_field && has_filter_word(str, "cpu") &&
++	    tp_evsel_has_field(evsel, "cpu"))
++		tp_field = "cpu";
++	if (tp_field) {
++		pr_err("Error: filter '%s' on %s mixes BPF term '%s' with tracepoint field '%s'.\n"
++		       "Hint: use separate --filter options for tracepoint fields and BPF terms.\n",
++		       str, evsel__name(evsel), bpf_term, tp_field);
++		return -EINVAL;
++	}
++	return 0;
+ }
+ 
+ static int set_filter(struct evsel *evsel, const void *arg)
+@@ -2631,6 +2754,7 @@ static int set_filter(struct evsel *evsel, const void *arg)
+ 	const char *str = arg;
+ 	int nr_addr_filters = 0;
+ 	struct perf_pmu *pmu;
++	int tp_filter = 0;
+ 
+ 	if (evsel == NULL) {
+ 		fprintf(stderr,
+@@ -2638,7 +2762,12 @@ static int set_filter(struct evsel *evsel, const void *arg)
+ 		return -1;
+ 	}
+ 
+-	if (evsel->core.attr.type == PERF_TYPE_TRACEPOINT && is_possible_tp_filter(str)) {
++	if (evsel->core.attr.type == PERF_TYPE_TRACEPOINT) {
++		tp_filter = is_possible_tp_filter(evsel, str);
++		if (tp_filter < 0)
++			return -1;
++	}
++	if (tp_filter) {
+ 		if (evsel__append_tp_filter(evsel, str) < 0) {
+ 			fprintf(stderr,
+ 				"not enough memory to hold filter string\n");
+@@ -2676,14 +2805,20 @@ int parse_filter(const struct option *opt, const char *str,
+ 
+ int parse_uid_filter(struct evlist *evlist, uid_t uid)
+ {
+-	struct option opt = {
+-		.value = &evlist,
+-	};
++	struct evsel *evsel;
+ 	char buf[128];
+-	int ret;
++	int ret = 0;
+ 
+-	snprintf(buf, sizeof(buf), "uid == %d", uid);
+-	ret = parse_filter(&opt, buf, /*unset=*/0);
++	if (!evlist || evlist__nr_entries(evlist) == 0) {
++		ret = -EINVAL;
++	} else {
++		snprintf(buf, sizeof(buf), "uid == %d", uid);
++		evlist__for_each_entry(evlist, evsel) {
++			ret = perf_bpf_filter__parse(&evsel->bpf_filters, buf);
++			if (ret)
++				break;
++		}
++	}
+ 	if (ret) {
+ 		if (use_browser >= 1) {
+ 			/*
+diff --git a/tools/perf/util/tp_pmu.c b/tools/perf/util/tp_pmu.c
+index 5ac732e06841..fb3ff9435fa0 100644
+--- a/tools/perf/util/tp_pmu.c
++++ b/tools/perf/util/tp_pmu.c
+@@ -6,6 +6,7 @@
+ #include <api/io_dir.h>
+ #include <linux/kernel.h>
+ #include <errno.h>
++#include <stdlib.h>
+ #include <string.h>
+ 
+ int tp_pmu__id(const char *sys, const char *name)
+@@ -26,6 +27,60 @@ int tp_pmu__id(const char *sys, const char *name)
+ 	return id;
+ }
+ 
++/*
++ * Does the tracefs format file of tracepoint sys:name declare a field called
++ * field? Format lines are of the form "\tfield:<type> <name>[<len>];\t...".
++ * Works without libtraceevent.
++ */
++bool tp_pmu__has_field(const char *sys, const char *name, const char *field)
++{
++	char *tp_dir = get_events_file(sys);
++	char path[PATH_MAX];
++	char *format = NULL, *line, *saveptr = NULL;
++	size_t format_size, field_len = strlen(field);
++	bool found = false;
++
++	if (!tp_dir)
++		return false;
++
++	scnprintf(path, sizeof(path), "%s/%s/format", tp_dir, name);
++	put_events_file(tp_dir);
++	if (filename__read_str(path, &format, &format_size))
++		return false;
++
++	for (line = strtok_r(format, "\n", &saveptr); line && !found;
++	     line = strtok_r(NULL, "\n", &saveptr)) {
++		char *decl = strstr(line, "field:"), *end;
++
++		if (!decl)
++			continue;
++		decl += strlen("field:");
++		end = strchr(decl, ';');
++		if (!end)
++			continue;
++		/*
++		 * Drop a trailing array suffix, e.g. "char prev_comm[16]", but
++		 * not the "[]" in the type of "__data_loc char[] name".
++		 */
++		while (end > decl && end[-1] == ' ')
++			end--;
++		if (end > decl && end[-1] == ']') {
++			while (end > decl && *end != '[')
++				end--;
++		}
++		/* The field name is the last token of the declaration. */
++		while (end > decl && end[-1] == ' ')
++			end--;
++		if ((size_t)(end - decl) >= field_len &&
++		    !strncmp(end - field_len, field, field_len) &&
++		    (end - field_len == decl || *(end - field_len - 1) == ' ' ||
++		     *(end - field_len - 1) == '*'))
++			found = true;
++	}
++	free(format);
++	return found;
++}
++
+ 
+ int tp_pmu__for_each_tp_event(const char *sys, void *state, tp_event_callback cb)
+ {
+diff --git a/tools/perf/util/tp_pmu.h b/tools/perf/util/tp_pmu.h
+index 30456bd6943d..a60ec0e8a176 100644
+--- a/tools/perf/util/tp_pmu.h
++++ b/tools/perf/util/tp_pmu.h
+@@ -8,6 +8,7 @@ typedef int (*tp_sys_callback)(void *state, const char *sys_name);
+ typedef int (*tp_event_callback)(void *state, const char *sys_name, const char *evt_name);
+ 
+ int tp_pmu__id(const char *sys, const char *name);
++bool tp_pmu__has_field(const char *sys, const char *name, const char *field);
+ int tp_pmu__for_each_tp_event(const char *sys, void *state, tp_event_callback cb);
+ int tp_pmu__for_each_tp_sys(void *state, tp_sys_callback cb);
+ 
 -- 
 2.56.1.915.g69d5ec7298-goog
 
