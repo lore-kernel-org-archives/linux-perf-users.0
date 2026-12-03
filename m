@@ -1,85 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796262061;
-	b=yTYetUQyJqHSVanQ15OANaVZ/Tb4x12PI8kbKbW36sH+W15r8lcmlb3wQ+f7aaNuDYRx
-	 F90PF8brxskFw7fSAK23kXPt4/gDWhrBMSdi9iRDxkd6rhLE58qHNGayx83Tj+QO4CjXZ
-	 8mLNTwCYRFt/jiFZl7OqL8xEauWYVvnS4m38c/2apkjKs56tEk58EPwv5PQsS9Cjz3vh3
-	 yi3j8rc73ToSsgrkTkCHr4R4Q2FwWh7LEXYFhKAaPCafKVtilAqtiOgQ1EkPJIVljuZC8
-	 DAoSJTOpatkdY/AbtRY/c1a0y7DlfX0hvPSjIaqFCumRBED0uuBpny6CM0oZvrPDWNw==
+	t=1796262261;
+	b=DR4dSChlWtJUS8bPIDZ/SbGZgkuGkmGYDIdEW3T0MQq9Ili0lQMAdcdeK8YB7yKH64YE
+	 0CtJCVbh0sgK7zC8iwGq6AEvbSsvlUzjjueICNCcQVYV+77Ts4wnEsDXn4R99jubROj1m
+	 k24dkipZuCfwgpEteZKNI5FZSF10iwkd3dU9bREHLMpY/BHfk8GPwsuAFScvC7Zt+A7Ob
+	 +qmIfRJym5RTlS3DpRjLeB6X8OMz7GtZqg+lctikh1fLuT3jOwIt7izbdoHHYqNE2IXOs
+	 c+0OqTxeBmFNOwvrSbU6I1jAM32ADfxbDODu8rh0/Vp/YtjK+7OkdRFkFHTnV6cKLPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796262061;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=m8s+zto1FDw+JsETmFdAQeaB1KR87QNNtuRLNurlD+w=;
-	b=uaMhMs8KwkEteiihlkf9IdW0J/DZHSeGsFJRipXzuknR2dZ00vbloL3h8+4HidhcFlWp
-	 6/Girhpw6IXPIvn78nhH9uG62/rSBgrolmtoSf1JekjQ1FtyTrDQpeflJS5MbbtNKRfFE
-	 VK3sFIvtvOJ2766xYQL/02/vK/1k1wtqBhmRYFUUEPyRHfdr/chWraT25Jq32+Hipdv4N
-	 mgzjdSlQM4SSwGlwaG6CeKcHk682jdZEbEjy03A1novyerMSo4WiqmxxH1Dy9qaYkXed4
-	 wXQsjnKGns6Abp4TQeOpfWsbsWu8fi+TsiLj4R9XiPDQJIFw3vSSlUtWwKwBKNrIjCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796262261;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=lpaebEJo98QRxpaY05PwV4d/COCqV5CbfFrN/qqSSu0=;
+	b=hDXwS5t1iGvAbbe/cy/NjAhIPn3+suoqOUwJ/Xm1d/ccqDf7H88tVu3iEw5/k4O4/AlF
+	 NmDhnrEf7mYUIWvIaEy/eI1El9Bs3IkJ2B3BEkW9yC/oP4BXQdIECriERA3ccWG8rglYa
+	 AyQg19ZPMh9WyWnQlsi3BsaqTxeB0F1vAvKiUA+keHLl7ByrJ5eP+MHmFJ99q20XdXBxV
+	 vwWFHGlhU6qxGs7Whl1sIZV0HSIzgZKJLcKT/hUFlC4jp/nU7i7MOtOrzOXvJnHFp9vSY
+	 1DoD30VZA9Ll8ejdcvB4etbFbX0UpUza6gB8kF1WHpJOvjx3BjSH7k15heHp2y3Npiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nifqs2QL;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3OFVqna;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBBFD606A335
-	for <linux-perf-users@vger.kernel.org>; Thu,  3 Dec 2026 01:41:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBBFD606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B43606A32D
+	for <linux-perf-users@vger.kernel.org>; Thu,  3 Dec 2026 01:44:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nifqs2QL
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8b5a6f2f27fso5335307b3a.3
-        for <linux-perf-users@vger.kernel.org>; Wed, 02 Dec 2026 17:41:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796262060; x=1796866860; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=m8s+zto1FDw+JsETmFdAQeaB1KR87QNNtuRLNurlD+w=;
-        b=nifqs2QLEQ2MS6ESehbTcCpWWa3VQ2bzCQ9K+YvCvwVJWTpDAskcpJUdrCXkh1hUk8
-         29EHsVmYGz4fty+MJU3Ml99Kkfsl4h8Wy+C8TTRAPY1zBF9ldi/u6ZWwyD46Dj3VftGf
-         1PvODOzENZemsOSox61ldhKkEnv0LrJTI4LFFVo0xPPechMN2VeGIh3tLhJzrcNUsnwx
-         uuoNhgVyq3IZp77TqTyW0zZNSdDGT+RO9wzjb0ssUO0lDLLOZ+3FUqSBh3S1+jXG+ddr
-         gZLLsR+fV0URKxqvcuYb+DBT4tvcWMAoRNsgE56O+13S9Dgf4atC17pM6Owu5zQy+c/u
-         EgNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796262060; x=1796866860;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=m8s+zto1FDw+JsETmFdAQeaB1KR87QNNtuRLNurlD+w=;
-        b=yeNPQ+ynA3dCeJG8GgT+Pm+auQFnQO1rPFEqiDEP7Ku8W/aUVi4FGhz0/KU/l1qbnU
-         nCNnCkusrUCxOCrhKlR2J6vqsTPBt16NCggbHFVjpBE16BgK9VctUd0vfXNfZ5gutW5K
-         QCpX1Gh370sEkqvX3vl0kxUQ3J4wX/nXZ06m2DhIlCZjgQ6cJpSvRY7EvT2JtFHsnYEq
-         EAqtFFP19rvmIrz1JJ89SJrfplYVK/x+La1/A1IiaGcLUFJntG3r0vG3ike+TaAPaDoZ
-         c45gbYQtCWKWmeK93NuFxDx7UOFVrW16Z/+jLzFKkH7CNpdvbKxAHrLVndhw3e4MUio9
-         V9Dg==
-X-Forwarded-Encrypted: i=1; AL+hErGVkdcVgJv6y/GLAfy9eY33raKz58N0AsvS7uHWd24nH1ZPVbrbk2v9TrSj62TrZZ9TiAs9rieNenDLoOd2buei@vger.kernel.org
-X-Gm-Message-State: APuU4Z86/kU1saLsSyfbcRg6TjlQFZyHMN/rFTfsSaWHuDqlqSr3PUL1
-	0xwrSXqf3qQtLyTv4vFzR5DRdOZql0aKtAhKiHGlKwK3SFBBR1lmczYn
-X-Gm-Gg: AZFdTZea2QNKtZURsQsGYLm1mDHCduht1S/D8E9pS6zjWu9rkiZdXrHCw9HKvwuDe2M
-	+7nf8jxN3uGIsG9YgdVnINFZLtukFmnqH/or00ejSj8yeKqFsoFI8WXaxv8Dypcjv912OYdpWbI
-	jqPV9JHCqt89ZunTRHXbKCkJoocqPC8PEKb6ybIyk/L3Z1h105jWCw9RFHhMc2oL/Ig6Ddr3EDD
-	0R91fWP4oQ+vK0VJJ+Tk7h00Ps9DN+6RolQPeqqs3uw0pu2e+W2iW6LjOuEv2TMCBnHmJrgJkwG
-	XoBaJY6PtJkHbvF3W1UjeS8pdztULF0cZ9svsytAFAC2XWAXyUHD+XWnYTrzrbr78ZeDUlp7Yhv
-	AjKgN9YEGLHe4DanORaCih1Fqp94/80bKOFIbTgfNEtdv1uHOkAhMrFHt7fMNWFqZdtp7ooV2g+
-	6guTrsBoD5GUfRJbV4Qg+N/iOAgaoeZYSiubwOvVM1E9EoO5FEfCCB7NAy6u29rUzJZ3ALTpKwZ
-	sAA4HqDX6gpkf9ulJv+4HN35hObqI6GvLvAMK9e/vJh56PQhUiPftjp104s3k1fMNO6bROiIm/c
-	q0F86kEYN3xJTTib0m5/z0ij40ice0MYHXGKkiMYk0BeWU9cgs8yvsE1AoW3OxQtoYYtJfFxQoT
-	MY2PMOUYkoRSDeJI6RFYGD7PhlN7WAV8O0Ai3pZ573/jB35upBj7ze5M=
-X-Received: by 2002:a17:90b:3f0e:b0:3ab:1481:69e5 with SMTP id 98e67ed59e1d1-3b41c8ffb06mr44436895a91.11.1796262059785;
-        Wed, 02 Dec 2026 17:40:59 -0800 (PST)
-Received: from localhost ([153.61.198.253])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10dadsm1613981a91.5.2026.12.02.17.40.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 17:40:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3OFVqna
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89A1D1F0092A
+	for <linux-perf-users@vger.kernel.org>; Thu,  3 Dec 2026 01:44:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796262261;
+	bh=lpaebEJo98QRxpaY05PwV4d/COCqV5CbfFrN/qqSSu0=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Y3OFVqnahCKFIAnyiVeuIM0CNzAK3fneQ3fY57Lt6VJI1zBHbztYGHlnaM8JQg9Ko
+	 Xny1KycEqBNtW+2oApVxk/mhDO0kFXPy+HAufXBRCgFHs9xVi6NH6PO87idwq+6gbE
+	 DtmkQWBxOohdZG23Ti4793oqXb1a2IZKoINOk9abVPhjiM6ro43OTtpYVBh2qT5WCH
+	 zVSFKZPHcxETYP0fxETztZ0IADwDBU3iU/r0GBbcsxxu5TDnsf2pQzb3vEALwzeLsv
+	 TBFh2MsNzCzO95cAI0G4rN9aKeIfICEKhHWBdSCCXnZMUhxYAe9G6ZomIZ2xPYZlwx
+	 uKSiAuD3+oBjQ==
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c4203bbb1e9so2353749766b.3
+        for <linux-perf-users@vger.kernel.org>; Wed, 02 Dec 2026 17:44:21 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE+NPdqx/n0jeoyE/gPwBC6EenrHNde+2xRLeVLYYTu+TfyHSEGxOSGryVDaS72+mlvs0z5s4ZcXx72RvjNumBz@vger.kernel.org
+X-Gm-Message-State: APuU4Z8nGFo/lU8BgaN/X18gEh3pCIFcKcOr2zXVG/mOFqWnjoG8Cq1v
+	gi3Zpvnv0kzVAbGEW234HiZn/Gtkj0SYduT+YHcA+wEh3BNaHHa1ARKVSUsOoCscpTAqsuQ2AE2
+	MeTHoWMq9GEYmPEUfG9ZyWaAYt5/g/Yw=
+X-Received: by 2002:a17:907:940a:b0:c50:94be:22ab with SMTP id
+ a640c23a62f3a-c513a805245mr3840804366b.18.1796262260397; Wed, 02 Dec 2026
+ 17:44:20 -0800 (PST)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -88,97 +58,180 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+References: <20261201171413.2289887-1-yosry@kernel.org> <20261201171413.2289887-3-yosry@kernel.org>
+ <aw9dKX9zu91u2VQ3@seanjc-mac.roam.internal> <CAO9r8zOQjcGmkFPNMJJUBcjqCXYCcu9wZRzS503_=a7jGLbJbQ@mail.gmail.com>
+ <aw9w9k2viyG573Km@seanjc-mac.roam.internal> <73acc0fd-a6e1-4ff4-9c0b-65bb3c757e63@linux.intel.com>
+ <CAO9r8zOTTTYBLWsn_GzQNd0DtZRMm-EiZ4FTMoossuzce7Oe8A@mail.gmail.com>
+ <0f15903d-8354-496e-8d03-3ea3e15e38df@linux.intel.com> <CAO9r8zNZ4fQA9bkTXFwjo4QD1KO5QeVCqU1irTjCYRttg2nb7Q@mail.gmail.com>
+ <a46e2a28-74ef-4cde-bbd9-24b35e328d07@linux.intel.com> <CAO9r8zMnKaxY3LMfC6J13HBRFOvyf6p8t-yuC6j6K=sV+vc9tw@mail.gmail.com>
+ <57f648a3-3b15-4c6f-bb7f-9a219c41ad9a@linux.intel.com>
+In-Reply-To: <57f648a3-3b15-4c6f-bb7f-9a219c41ad9a@linux.intel.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Wed, 2 Dec 2026 17:44:09 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zNC7+6jcBZDTVfM91-HLb0q=7t2a7whLOYB4WmTTtPCKA@mail.gmail.com>
+X-Gm-Features: Aa3M54rY1ScRzEaGs2v-wlQjdFbh5PcnoL0LhBI-SxsGOqiEmbK0gU_9HGmDuy4
+Message-ID: <CAO9r8zNC7+6jcBZDTVfM91-HLb0q=7t2a7whLOYB4WmTTtPCKA@mail.gmail.com>
+Subject: Re: [PATCH 2/2] KVM: x86/pmu: Clear PERF_GLOBAL_CTRL after switching
+ to guest LVTPC
+To: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+Cc: Sean Christopherson <seanjc@google.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>, x86@kernel.org, 
+	Mingwei Zhang <mizhang@google.com>, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 01:40:58 +0000
-Message-Id: <DNAPR9T09HR2.20H2H7CUY4ME0@gmail.com>
-Cc: "Alexei Starovoitov" <ast@kernel.org>, "Daniel Borkmann"
- <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
- Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
- <memxor@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu"
- <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa"
- <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "John Fastabend"
- <john.fastabend@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, "Peter Zijlstra" <peterz@infradead.org>,
- "Ingo Molnar" <mingo@redhat.com>, "Arnaldo Carvalho de Melo"
- <acme@kernel.org>, "Namhyung Kim" <namhyung@kernel.org>, "Mark Rutland"
- <mark.rutland@arm.com>, "Alexander Shishkin"
- <alexander.shishkin@linux.intel.com>, "Ian Rogers" <irogers@google.com>,
- "Adrian Hunter" <adrian.hunter@intel.com>, "James Clark"
- <james.clark@linaro.org>, "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski"
- <matt@bobrowski.net>, "Shuah Khan" <shuah@kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-trace-kernel@vger.kernel.org>,
- <linux-perf-users@vger.kernel.org>, <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH bpf-next 1/4] bpf: Add log support for perf link_create
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Leon Hwang" <leon.hwang@linux.dev>, <bpf@vger.kernel.org>
-X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
-References: <20261202153739.57959-1-leon.hwang@linux.dev>
- <20261202153739.57959-2-leon.hwang@linux.dev>
-In-Reply-To: <20261202153739.57959-2-leon.hwang@linux.dev>
 
-On Wed Dec 2, 2026 at 3:37 PM UTC, Leon Hwang wrote:
-> BPF_LINK_CREATE returns -EINVAL for several perf event attach failures.
-> It also returns -EEXIST when the perf event already has a program or
-> when the same program is attached to the trace event through another
-> perf event.
+On Wed, Dec 2, 2026 at 5:09=E2=80=AFPM Mi, Dapeng <dapeng1.mi@linux.intel.c=
+om> wrote:
 >
-> Pass the link log through the perf event attach path so callers can
-> tell which check failed. Keep PERF_EVENT_IOC_SET_BPF on the same path
-> without a log. Provide a bpf_log() stub for builds without
-> CONFIG_BPF_SYSCALL.
 >
-> Signed-off-by: Leon Hwang <leon.hwang@linux.dev>
-> ---
->  include/linux/bpf_verifier.h |  7 ++++
->  include/linux/trace_events.h |  9 ++--
->  kernel/bpf/syscall.c         | 20 +++++----
->  kernel/events/core.c         | 79 ++++++++++++++++++++++++------------
->  kernel/trace/bpf_trace.c     | 15 +++++--
->  5 files changed, 91 insertions(+), 39 deletions(-)
+> On 12/3/2026 5:04 AM, Yosry Ahmed wrote:
+> >>>> IMO, making active_events really track active events could be the si=
+mplest
+> >>>> and straightforward way to fix this issue.
+> >>> Taking a closer look, I don't think this is viable:
+> >>> - active_events is global, not per-CPU.
+> >> Yes, but we can extend the active_events to per-cpu, PMI is per-cpu, r=
+ight?
+> > Maybe? I didn't take a closer look to check how straightforward it migh=
+t be.
+> >
+> >>> - If active_events tracks currently scheduled events (which is what w=
+e
+> >>> need here AFAICT), bailing in the NMI handler can miss a PMI if a PMI
+> >>> was in-flight or delayed when the event is scheduled out.
+> >> Generally the GLOBAL_CTRL is cleared in the entire schedule_in or
+> >> schedule_out process until the scheduling finishes, this would prevent=
+ the
+> >> PMI is triggered again in the event scheduling in theory.
+> > Hmm yeah if we always disable the PMU first (and account for NMI delays=
+).
+> >
+> >>> - active_events is not necessarily 0 while the guest mediated PMU
+> >>> context is loaded. Other PMUs like Intel PT/BTS could have active
+> >>> events AFAICT.
+> >> Yes, Intel PT is an issue. The simplest way to fix the issue is to dis=
+allow
+> >> PT and mediated vPMU to work in coexistence.
+> > That was also a sticking point in the dynamic PMU context switching
+> > RFC, Intel PT and BTS use the same PMI vector but are not mediated (so
+> > are not scheduled out).
 >
-> diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-> index 50b3f8ab9720..a27f66a25618 100644
-> --- a/include/linux/bpf_verifier.h
-> +++ b/include/linux/bpf_verifier.h
-> @@ -1607,8 +1607,15 @@ __printf(2, 0) void bpf_verifier_vlog(struct bpf_v=
-erifier_log *log,
->  				      const char *fmt, va_list args);
->  __printf(2, 3) void bpf_verifier_log_write(struct bpf_verifier_env *env,
->  					   const char *fmt, ...);
-> +#ifdef CONFIG_BPF_SYSCALL
->  __printf(2, 3) void bpf_log(struct bpf_verifier_log *log,
->  			    const char *fmt, ...);
-> +#else
-> +static inline __printf(2, 3) void bpf_log(struct bpf_verifier_log *log,
-> +					  const char *fmt, ...)
-> +{
-> +}
-> +#endif
->  int bpf_vlog_init(struct bpf_verifier_log *log, u32 log_level,
->  		  char __user *log_buf, u32 log_size);
->  void bpf_vlog_reset(struct bpf_verifier_log *log, u64 new_pos);
-> diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
-> index dff8a209875c..0fe900813581 100644
-> --- a/include/linux/trace_events.h
-> +++ b/include/linux/trace_events.h
-> @@ -781,7 +781,8 @@ trace_trigger_soft_disabled(struct trace_event_file *=
-file)
->  #ifdef CONFIG_BPF_EVENTS
->  unsigned int trace_call_bpf(struct trace_event_call *call, void *ctx);
->  unsigned int trace_call_bpf_faultable(struct trace_event_call *call, voi=
-d *ctx);
-> -int perf_event_attach_bpf_prog(struct perf_event *event, struct bpf_prog=
- *prog, u64 bpf_cookie);
-> +int perf_event_attach_bpf_prog(struct perf_event *event, struct bpf_prog=
- *prog, u64 bpf_cookie,
-> +			       struct bpf_verifier_log *log);
+> Yes, that's what I'm concerning. PT and BTS shares same PMI with PMU, whi=
+le
+> currently we only disable the PMU instead of all including PT and BTS. If
+> PT and BTS are not disabled, is it safe enough to switch the PMI vector?
 
-This is not landable.
-Don't you remember how netdev folks objected to such thing?
-Same story here.
+I am not sure, but I think that's a separate issue. In the dynamic PMU
+context switching series, I flag Intel PT and BTS as USES_MEDIATED_PMI
+PMUs, and put the guest vPMU context on slowpath VM-Exit if any events
+in those PMUs are active, to keep the status quo (which is probably
+broken). If we can make Intel PT/BTS mutually exclusive with guest
+vPMU contexts that would simplify things, but I think that's a
+different issue to be tackled separately.
 
-pw-bot: cr
+> > I think changing the semantics of active_events or adding mutual
+> > exclusion between Intel PT/BTS and the mediated vPMU is a larger lift
+> > that can be explored separately.
+>
+> I agree. The fix for active_events can be done as a separate patchset, it=
+'s
+> more complicated than I initially thought.
+>
+>
+> >
+> >> An alternative way is to move perf_load_guest_lvtpc() into
+> >> perf_load_guest_context(), call perf_load_guest_context() between the
+> >> disabling perf contexts and enabling perf contexts. Actually it goes b=
+ack
+> >> our previous implementation.
+> > I think this works as an alternative to this patch, although it still
+> > doesn't guarantee PERF_GLOBAL_CTRL being 0 when LVTPC is switched
+> > AFAICT. I think perf_ctx_disable() may not clear PERF_GLOBAL_CTRL if
+> > there are no core PMU events being scheduled out. Also,
+> > perf_ctx_enable() will re-enable PERF_GLOBAL_CTRL before returning
+> > anyway, so KVM still needs to clear it afterwards. So it doesn't buy
+> > us much compared to this patch, does it?
+>
+> Did I miss something? perf_ctx_disable() would always call
+> x86_pmu_disable() to disable the whole PMU if it's not skipped, it doesn'=
+t
+> check if there are active events.
+
+for_each_epc() only iterates PMUs in ctx->pmu_ctx_list. If no CPU-wide
+core PMU event was ever created on this CPU and the vCPU task has no
+task-bound core events, the core PMU won't be in pmu_ctx_list, so
+perf_ctx_disable() won't call x86_pmu_disable() even if a previous
+task-bound event left PERF_GLOBAL_CTRL non-zero, right?
+
+> From my point of view,  the inside of perf_load_guest_context() may be th=
+e
+> best place to call perf_load_guest_lvtpc() to switch the PMI vector,
+> especially considering if we also need to disable PT and BTS PMU before
+> switching the PMI vector.
+
+If we disable PT/BTS before switching the PMI vector I imagine we will
+schedule them out like core PMU events, so it shouldn't matter if we
+switch the PMI vector within perf_load_guest_context() or after it.
+
+> But as you mentioned, Peter didn't like it. perf_load_guest_context() is
+> perf/core scope function which shared by all architectures, while
+> perf_load_guest_lvtpc() is a x86 specific function. It makes sense that
+> Peter doesn't want they are mixed together.
+>
+>
+> >
+> > Additionally, we'd need to restore the arch hook which I think Peter
+> > didn't like in previous implementations:
+> > https://lore.kernel.org/all/20250815113951.GC4067720@noisy.programming.=
+kicks-ass.net/
+> >
+> >> I'm fine with either way.
+> > I think out of all the options I prefer this patch because it's a much
+> > smaller change and is more stable-friendly. I am also fine with moving
+> > perf_load_guest_lvtpc() into perf_load_guest_context() if others are
+> > okay with it.
+>
+> The reason that I don't like current implementation is that the PMU is no=
+t
+> fully disabled before switching the PMI vector. Although all host events
+> are scheduled out, it doesn't mean all PMU functionalities are disabled,
+> like the PERF_METRICS. PERF_METRICS has no an extra independent MSR to
+> manage the enabling, which is different with other counters. If
+> PERF_METRICS is not disabled in the GLOBAL_CTRL, a PERF_METRICS overflow
+> PMI could be triggered during the PMI vector switching, it could be unsaf=
+e.
+
+Can PERF_METRICS PMIs be triggered if fixed counter 3 is disabled?
+IIUC fixed counter 3 should be disabled when host events are scheduled
+out in perf_load_guest_context().
+
+> As the change log says, we could move the clearing of GLOBAL_CTRL into
+> perf_load_guest_context() and put it before the vector switching, which
+> looks better than current implementation.
+
+The changelog suggested moving clearing PERF_GLOBAL_CTRL into
+perf_load_guest_lvtpc(), which semantically isn't a great spot, but it
+should work. It would be more intrusive as perf has no vendor callback
+to just clear PERF_GLOBAL_CTRL, and x86_pmu_disable_all() might be too
+big of a hammer.
+
+Moving it into perf_load_guest_context() would be more tricky because
+it's arch-neutral. I guess if we go back to adding an arch hook in
+perf_load_guest_context(), then we can move both
+perf_load_guest_lvtpc() and clearing GLOBAL_CTRL there (with vendor
+hooks to clear the MSR). That may be more fitting semantically, but
+would also be a heavier lift.
+
+> If we want to ensure the 100% safe, we may also need to disable PT and BT=
+S
+> along with the PMU before the vector switching.
+
+As I mentioned above, this should be a separate problem to tackle.
+
+Thanks for the feedback!
