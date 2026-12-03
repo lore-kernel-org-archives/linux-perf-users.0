@@ -1,54 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796278844;
-	b=Lb8hnHIiTNzltFkBb/d70cyoU0OTCWwyTJzNVQpbBNanDdeBc6NmPetxDJNsf5v2OCms
-	 nF+M4eRKYF35jIZVvdv2E+MgFsd9btjmPuybUBACABLiFphJvhIQTY+GqaKdFrLiWeg7j
-	 CDRokVae4hgGlAwaOfcxN6ZuNbdqnzt+uw3FAGA5mW/E5pBLG/hCYARkszJH2817s7zwY
-	 AEd7vF7lLi21yv0l+LjGDZsaHZ5XMm2DgHmMLV5evn5c6J2vCdocA2wStLMBt+Vjaun4Z
-	 zlDlkoDnbomKABxjNo4ti2a/UHxjozHC/KsXoZfxdfvtJHDlgIdWJ2IwMBzK8ucBB3Q==
+	t=1796279231;
+	b=4oOEDm24JEJ2rOt+ij743C21VAd2JjrKNzeYy8joSHx3uCa3C9D1R7J5cTIcJdKoHMV1
+	 /0jH5AKiwZPCs2mMn0ssJD77f3ME1gkXGJ6QJPYhWLyumC+gh+sKA6FjtQm0SQU4U8jln
+	 i1BibDY1KmGLB3KgkjAgUPds9LXUT/IEtxzDk5LNizTcCwb/MUFkid8v9djEpelzhiefS
+	 kiH8a0zUWQB0sV5wkBFaWsJ6aErKB8H6dlG07zYl4QL2NBKZWPsVgbj2fSRjTRAORs2x2
+	 jEwWZBnId5MtpLb0uM589BMymP3FEDVb1JspjO8vrtPWPPUbhL2Q55hdEN/bGrACigw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796278844;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=4wM4SClIHtRioKm8aRF/rpvJgqupcVShASdGT30ym5I=;
-	b=ArstaeruqPuCFYBaprCVxpgVZWwPlsfll6xZVydKt7zwxZBMrzq/8YZr6zJQ3GkwVRYn
-	 gIKD1TAScRkQJBYZwezpe9G9kuCxVOk283xLv5GeNYbCeD6fmEPR96kzYaxPAoPJD40+a
-	 QB+08hZFDx1yDg8rbPyWIOvtI39dopZ1l2w32mOz1scDKWngNd8+IjntxPGybn8MOktNL
-	 FTi4IiI4GzSAabJxGoh2QpS9He6UYwaK1BLAc6IlVBLkUEDr4/YydGobQg+KiePbPp16A
-	 Q7HGgMxj3ZwdWrnkVD1CIQk+hBRIJ2NjCAPysEPy3ToynM783FmGa5IL7tFscYporpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796279231;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-MBO-RS-META:X-MBO-RS-ID;
+	bh=SYVxOYZdaH+OBu2Us5pLIxWKfEd+U2ls/T3JPyPr0Yw=;
+	b=OLB+89ljUkqBZ+5qIJDe6F+Z6opEpAaU/vgf94g94cj294QchwTjmDAAJItKoPtxds4p
+	 AJN7Vho3DbGa6WfrLfO+al2QmYo16Msbt22Z0TBlfo1y1coOmSdB/V4GisBm3/TfmcPyA
+	 YSPUrTdzYNo7n38Ol56jZ1IBIpRfFW7YJ93Kb1CglALSt0nzhRXIqY/5byLy1VijmFkPs
+	 8Ly4hRxMujl5mRKRplXV466mFLYdUQG0YHSYfVxLa+QbkfUkDdt3us0ZDWI7CZY7BD+lX
+	 Q7QstnkoCgNrJmnFNA+Km38sB2rZ4T8B/z3S8cBxUA+yVzUGd4AKeKJciAwXsnTLpxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KfyMsDmB;
-	arc=none smtp.remote-ip=91.218.175.180
-Received: from mta0.migadu.com (out-180.mta0.migadu.com [91.218.175.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=abajdwNv;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A74F606A32F
-	for <linux-perf-users@vger.kernel.org>; Thu,  3 Dec 2026 06:20:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A74F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A880606A322;
+	Thu,  3 Dec 2026 06:27:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A880606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KfyMsDmB
-X-Envelope-To: linux-perf-users@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Rld9UQfaFJS2TJYnzqybubmeKX+fAVWxWk56tCokxCY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796278841; v=1; x=1796883641;
- b=KfyMsDmBmvc2XCInzegKDw2c2mXXDrcJO2Y3K91Gyh6PTn/2Eqgt4r9G0CkFGZ4RwDrFgBeD
- rsUlxzMY1XL/F1JDx7z4R5aQJ5EBxzBzc9vahAenQfxkxwYNJJHzADo++jHMsaf8dijD424ZtPg
- STbcPCDw8EEPvqtFlGYO4wM0=
-X-Envelope-To: linux-perf-users@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a837095c53da95cd;
-	Thu, 03 Dec 2026 06:20:33 +0000
-X-Mizu-Trace-ID: a837095c53da95cd
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <ff1ab41f-f6ec-49bb-90a1-5cfb9277f52b@linux.dev>
-Date: Thu, 3 Dec 2026 14:20:22 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=abajdwNv
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jg4RF6ZTCzKnDJ;
+	Thu, 03 Dec 2026 07:27:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796279225;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=SYVxOYZdaH+OBu2Us5pLIxWKfEd+U2ls/T3JPyPr0Yw=;
+	b=abajdwNviCPnTmH2+P4jYJyt3hbxt1pVqlyFH++bSPXFzXtRSNXqQ0orrDOSwF9bLRoqfx
+	CiTt9CK07ASTFmgfBb60hTngNCxNc0eVL2n58rONmMbFbZlxgeY2YMxOfMpS4KDFxocL++
+	TbhOy8Hs24KE9KLNRNDKaqzZEr4eb8sUgIlW8PxPRPqH4vc3OLioOARGetQoCkd82p1RZ0
+	pI6UTvrHDochUpVc5jhZdk170oyB1Lc860B2oiLolJbghMUUoxv9eEI/VDXoofXKtd+V18
+	phukgR8D6lu/JshGkfU+Ld8SL3psxkir3qrlLfk0frXpz3kVg6G4iV0frPyi+g==
+From: Oancea Catalin <john3@mailbox.org>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+Cc: Kan Liang <kan.liang@linux.intel.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ravi Bangoria <ravi.bangoria@amd.com>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>
+Subject: [PATCH v3 0/4] perf/x86: Handle overflows of counters stopped by a throttle
+Date: Thu,  3 Dec 2026 08:26:59 +0200
+Message-ID: <20261203062703.15346-1-john3@mailbox.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -58,64 +84,79 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 1/4] bpf: Add log support for perf link_create
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>,
- John Fastabend <john.fastabend@gmail.com>,
- Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>,
- James Clark <james.clark@linaro.org>, KP Singh <kpsingh@kernel.org>,
- Matt Bobrowski <matt@bobrowski.net>, Shuah Khan <shuah@kernel.org>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261202153739.57959-1-leon.hwang@linux.dev>
- <20261202153739.57959-2-leon.hwang@linux.dev>
- <DNAPR9T09HR2.20H2H7CUY4ME0@gmail.com>
-Content-Language: en-US
-From: Leon Hwang <leon.hwang@linux.dev>
-In-Reply-To: <DNAPR9T09HR2.20H2H7CUY4ME0@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-META: xwryrgzrpsmrfu8a3ozfdohtokbbwea1
+X-MBO-RS-ID: ba2bcd3d6a6603805ef
 
-On 3/12/26 09:40, Alexei Starovoitov wrote:
-> On Wed Dec 2, 2026 at 3:37 PM UTC, Leon Hwang wrote:
-[...]
->> diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
->> index dff8a209875c..0fe900813581 100644
->> --- a/include/linux/trace_events.h
->> +++ b/include/linux/trace_events.h
->> @@ -781,7 +781,8 @@ trace_trigger_soft_disabled(struct trace_event_file *file)
->>  #ifdef CONFIG_BPF_EVENTS
->>  unsigned int trace_call_bpf(struct trace_event_call *call, void *ctx);
->>  unsigned int trace_call_bpf_faultable(struct trace_event_call *call, void *ctx);
->> -int perf_event_attach_bpf_prog(struct perf_event *event, struct bpf_prog *prog, u64 bpf_cookie);
->> +int perf_event_attach_bpf_prog(struct perf_event *event, struct bpf_prog *prog, u64 bpf_cookie,
->> +			       struct bpf_verifier_log *log);
-> 
-> This is not landable.
-> Don't you remember how netdev folks objected to such thing?
-> Same story here.
-> 
-Got it.
+Since 9734e25fbf5a ("perf: Fix the throttle logic for a group") a
+throttle stops the whole group, from inside the PMU interrupt handler.
+The x86 handlers test cpuc->active_mask while they walk the counters,
+so they skip a group member which was just stopped, also when its
+overflow is pending in the same interrupt:
 
-Perf has no equivalent of netlink extack. I'd like to pass a 'const char
-**errmsg' to the perf attach helper, so it can return a static error
-msg. On failure, BPF_LINK_CREATE can write the msg to the log buffer if
-errmsg was set.
+ - amd_pmu_v2_handle_irq() warns "New overflows for inactive PMCs";
+ - x86_pmu_handle_irq() notices the overflow in a later NMI, or never;
+ - handle_pmi_common() does not set the period up again, and the event
+   stops sampling until it is scheduled in again.
 
-Thanks,
-Leon
+Patches 2 to 4 make the three handlers walk the counters which were
+active on entry, so that such an overflow is handled like any other.
+Patch 1 is needed for that: the overflow of an event which is already
+throttled must not go through the throttle accounting again.
+
+v3:
+ - The stopped counter gets its sample now. Dapeng Mi asked why it did
+   not: the sample made the group leader lose its throttled mark.
+   Patch 1 (new) takes care of that.
+ - Patches 3 and 4 are new. Dapeng asked for the Intel handler to be
+   fixed in the same way, and the generic handler has the same loop.
+ - Patch 2 is the v2 patch without the second active_mask test, with
+   a shorter changelog.
+ - Tested again, on 3f963696da44.
+
+v2: https://lore.kernel.org/all/20261201163432.44692-1-john3@mailbox.org/
+v1: https://lore.kernel.org/all/20261124211146.61378-1-john3@mailbox.org/
+
+Tested on 3f963696da44 with perf_event_paranoid at 2:
+
+ - AMD Ryzen 9 7945HX, bare metal, as uid 65534: without the series
+   the PerfMonV2 handler warns 3 and 14 seconds into the reproducer
+   (two boots); with it there is no warning in two boots. perf record
+   of two grouped cycles events gives 355996/355991 samples without
+   and 393090/393090 with the series.
+ - The same CPU as a KVM host, guest with KASAN and lockdep, as root
+   and as uid 65534. PerfMonV2 handler: the warning shows in 3 of 3
+   boots without the series and in 0 of 6 with it. An MSR trace shows
+   the stopped counter being handled in the same NMI in all 29122
+   cases, and in all 25120 with the generic handler (booted with
+   clearcpuid=perfmon_v2); without the series in none of 3887.
+ - Intel, on a Core i7-14700T, as an unprivileged user. Samples of two
+   grouped events with period 20000 in 4 seconds, without and with the
+   series:
+     cycles, P-core                  349634 /  60173   337035 / 337035
+     cycles, E-core                  387674 / 112846   388066 / 388066
+     instructions (leader on a
+     fixed counter), P-core          133650 / 383265   389577 / 389577
+   Also tested: PEBS events in the group and frequency mode. "perf test"
+   gives the same failures with and without the series.
+
+knc_pmu_handle_irq(), p4_pmu_handle_irq() and zhaoxin_pmu_handle_irq()
+have the same loop. I have no such hardware and did not change them.
+
+Oancea Catalin (4):
+  perf/core: Do not account overflows of a throttled event
+  perf/x86/amd/core: Handle overflows of counters stopped by a throttle
+  perf/x86: Handle overflows of counters stopped by a throttle
+  perf/x86/intel: Handle overflows of counters stopped by a throttle
+
+ arch/x86/events/amd/core.c   | 10 +++++++++-
+ arch/x86/events/core.c       | 10 +++++++++-
+ arch/x86/events/intel/core.c | 11 ++++++++++-
+ kernel/events/core.c         |  9 +++++++++
+ 4 files changed, 37 insertions(+), 3 deletions(-)
+
+
+base-commit: 3f963696da4447986959d4a25c2ed69433ca3665
+-- 
+2.56.1
 
