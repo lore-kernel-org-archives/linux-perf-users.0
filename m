@@ -1,113 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796332879;
-	b=exNZXk6SqcVnm/AO2nDEy82WU59Y+I9cvlV1sLfEyhQGMOgSowAmId4w/2AoQKzbPL90
-	 c5wXQVSJS9OfMSjvIVuU12DoNnwU0S1K/o85arVttmQKXwSi0WvuvzIv48Q1Z04aN2dHK
-	 DcE/noQSboT5GtxmZJraDgQbRJFiQC7rH1Ai440g3x7Yu++Up7HXpcj8OxZZt0WMOe3DM
-	 Er25LDVhTIAdbS64gXhGO4XsoEC9SeM7dAaX0e0fLr9hOarSVo7JHS3LkCur0ZEdgtZHk
-	 X8VRNlEiQHVPGouiPMbewIvjw6glWYXDPDMkdAXkC75D7RvGBtL678iBM2xyIXyDqzg==
+	t=1796333731;
+	b=rvDqZXM6M4UwRk0nJsl53PKg6TCffkaOtqyN50mkIj7SZ969+BVbbwpJxVE3Cyd6/+LM
+	 S9mwsw9K8iAM+7c/j8vIo3BBjm6X3zz2qI6FSfOKrwFvXWCk+JR/PwMGwfm2v8SuzvvZB
+	 Kurvli+FgioOuGhT+/Dt8e6PUbF/qiwcLnoYOsam4As03A146PbznOvK0Yfs2vZUI+YGR
+	 hU7ez5Ha5Krv9qFAMN/dOHaMM5MEwZkMtSc8jSLijzhpMR0aR4VFmySVTeWLnrC1Btktw
+	 UDsiyoaVyfLirg+27MlGJFjQKNpcQYYSHzGoY8yBWiLcwAjCVuhRMltjxd35pKwHk6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796332879;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=qN4tCiJahs4KDw4yaCEmaU7ocjCmQGQZ4KORP0ohgfM=;
-	b=SlipZOEuAKRTq8q0kptcLa5AwyTorENMc3pp/6Z67lsMR9JvVrasMtpHfHZloeQkZ9gD
-	 XMdhJgrTmDRdbpkAPGm3qivOYQyMIq/KEgFJ097hXbIO3cYoeaZ918AQZmuXNSWBwWc5S
-	 nHJsUZwM00TdXmv1fS6sS2I3YC4FmjhR3uaGYrb8bdyUvk1A1cqNiwnVP96Qfbh7UA8+v
-	 3td4i6dHgLK3sbyf24OdvG9T038pKm5F/l7nvcHX2EVdCuDL+2jEJ1Al5/fGUTCeRZh0U
-	 n5diqLPiu8WKjKJ/1t3vOzv+PkKq1mGRikYxHm0iq1hOO0W638Uzk/at3+xeisOzakA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796333731;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=1GdFaybE+mWJztt5kk0enGfYjPq1bIJhi+tGxKUstzU=;
+	b=fAp0f9C04zbtmFm7SlloEZO/YrW6pA/yA9OEz7HjXZibcMQWMyB1GhI38Y3pnnlGPMIK
+	 Mx8r9Sv9iH+zwh7vNoFc9kraVgFuI1+qzTcDFJMHP7csIlH6/Dg5n3Jyfc7s8IboFOaPr
+	 JvJinL41HgZiRmK+l62e7QUl2alFGtG0oLqSrUW9PwAY0/l+F11sru9zgLB8YRfXMd7BX
+	 0PvjAHlSxJlTjO+gulTVzAJykzzgirbP7mvqIQLkF8lbf2lJ8hFAMW3TELPY2VJhTQwvR
+	 43PRlhzHrvx5JHCoXNK33fMTdIsSuIx45mW3YhNpb8TH6TFiKN5S0Uf4bCiQ+IjRRkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=q3xlPRvM;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FfFl7sqo;
+	arc=none smtp.remote-ip=209.85.210.72
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D84606A330;
-	Thu,  3 Dec 2026 21:21:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2D84606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D154E606A32C
+	for <linux-perf-users@vger.kernel.org>; Thu,  3 Dec 2026 21:35:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D154E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=q3xlPRvM
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 787271A1926;
-	Thu,  3 Dec 2026 21:21:15 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2FAAA60767;
-	Thu,  3 Dec 2026 21:21:15 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 045DE11EA18E7;
-	Thu, 03 Dec 2026 22:20:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796332866; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=qN4tCiJahs4KDw4yaCEmaU7ocjCmQGQZ4KORP0ohgfM=;
-	b=q3xlPRvM4Fz2wVO9C7Mcvu7oJF9ymjNjHsy4qMEBJkM8NSvOM7a+nrv0tz+IaB+8rqiv2C
-	sjsdMrfd3RQxxMqESG01pstraqlac7IzufUURLioevwM6tjTsjtZkYFd5G//dCsLb54IQQ
-	zEVSuNgelKsQRpG4plIQw+fUjr0kFv+zFCuogk3e896ka4PNDtscUc3Oy3QjOfQJdk8Zzb
-	0wn6YePEm3BilLlnKq80hdiRc/0QZS+BS9+7ilKU0K5GOaA6je18ekBtQpFgHY+JBlKS8P
-	+02ko48axBbPVzsVE56BW3kKdnA+xihnrz4Zj41OK51nPrUSdPWN1qGiGl9CUg==
-Date: Thu, 3 Dec 2026 22:20:27 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek
- <michal.simek@amd.com>, Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay
- Shah <tanmay.shah@amd.com>, Tejas Patel <tejas.patel@xilinx.com>, Rajan
- Vaja <rajan.vaja@xilinx.com>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, Abhyuday Godhasara
- <abhyuday.godhasara@xilinx.com>, Paul Walmsley <pjw@kernel.org>, Palmer
- Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre
- Ghiti <alex@ghiti.fr>, Heinrich Schuchardt
- <heinrich.schuchardt@canonical.com>, Anup Patel <apatel@ventanamicro.com>,
- Conor Dooley <conor.dooley@microchip.com>, Caleb James DeLisle
- <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
- <tglx@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre
- Torgue <alexandre.torgue@foss.st.com>, Chris Packham
- <chris.packham@alliedtelesis.co.nz>, Markus Stockhausen
- <markus.stockhausen@gmx.de>, Sander Vanheule <sander@svanheule.net>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>, Sudeep Holla
- <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, "Rafael J.
- Wysocki" <rafael@kernel.org>, Christian Loehle <christian.loehle@arm.com>,
- Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>, Suzuki
- K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, James
- Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, Alexander
- Shishkin <alexander.shishkin@linux.intel.com>, Yeoreum Yun
- <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>, =?UTF-8?B?QmrDtnJu?=
- =?UTF-8?B?IFTDtnBlbA==?= <bjorn@rivosinc.com>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
- Sumit Garg <sumit.garg@kernel.org>, Etienne Carriere
- <etienne.carriere@linaro.org>, Andrew Morton <akpm@linux-foundation.org>,
- Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian
- Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, Mao Han
- <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
- <agordeev@linux.ibm.com>, Christian Borntraeger
- <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Palmer
- Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
- linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
- coresight@lists.linaro.org, linux-leds@vger.kernel.org,
- op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
- linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, Prasanna Kumar T S
- M <ptsm@linux.microsoft.com>, Saurabh Sengar <ssengar@linux.microsoft.com>,
- Thara Gopinath <tgopinath@linux.microsoft.com>
-Subject: Re: [PATCH 04/14] clocksource/drivers, hotplug: Update name &
- callbacks to match their hotplug states
-Message-ID: <20261203222027.2f964fe6@bootlin.com>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-4-32e62361ce1d@csail.mit.edu>
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
-	<20261204-fix-cpuhp-state-names-v1-4-32e62361ce1d@csail.mit.edu>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FfFl7sqo
+Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-863475627f7so416936a34.0
+        for <linux-perf-users@vger.kernel.org>; Thu, 03 Dec 2026 13:35:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796333730; x=1796938530; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1GdFaybE+mWJztt5kk0enGfYjPq1bIJhi+tGxKUstzU=;
+        b=FfFl7sqoExbrKdT7WB4EdZi86TObVbkVM7GIYdsRzphUNupLIbeF9pxNrdwvYWEX4M
+         B16UeuFgCaSQ2pUjTwlwWm+scOsaMz4E3PKMVFCmvAwswlXxbBLYLAWw/SnVG8dVoZ7r
+         IEz8cpUm0zqp8Hwxw83+kcJJxwLaGhLNeh1+c6frpEJJ/AuNkjuWA7uxn6pmWhpORheO
+         AgsJqFT04CTO8JutSfFCZtSKTmv4C3SumNUV9ugikMGXzDQaVloVnQw+oRCxhcN9L36v
+         KoD55sYJqwUWz/oThMK3TMP9ZOfjvnyZRdwwxuCuBODrsU3RqhAwui/C/1Udu6g5J5Uu
+         NW3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796333730; x=1796938530;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1GdFaybE+mWJztt5kk0enGfYjPq1bIJhi+tGxKUstzU=;
+        b=ifhGyBUHY4xh5R4FBTg9kncJOf8e+fxmzYKRiEltc/ohnF5x/KlCEUIKEyr04MMhZu
+         /VElHD0nKDFadphzC3Y2TaW9AcNSJWs9JZZ8u8PmZ4PAwWmWw0h7sWmz7fsTANhI3mND
+         oz/sUHyjUgpSnReXLbwSAeyZNDjV/P5TB6JTQshJw1p1nuqd5so9gFvPGfJ+q2z+YGfb
+         cqQAR3WfRsaHhI+kKRwwtprU/63wuHfNPxpTO+aQ99v+hBOYd/oLZL05jTKpc1ImyFH2
+         ZaEg9grq0LdHuVzd/LrkSoTadK80phFeY0eO82NiS9rSzH7JRd12xqUeZxMeWA+rzZa4
+         ehog==
+X-Forwarded-Encrypted: i=1; AL+hErGXVn235y/tTMLynOqGEEiiCFSkjKMFZZV0TU9I+C1R2H+qZpPZ5uwf6eyaCzpkdT7LqHeFwV9WkL0Xgm2uw/Xs@vger.kernel.org
+X-Gm-Message-State: APuU4Z9M0EZxyprj20A4L8z5x2vHlndhCzFTrTJcdqcRr1P7/ysleSUW
+	xIT0sdptdjOkrUo0rjcSUr/gh4xNVys176rG5f6/dqXg0aCDiK/jxgMiXBryFEJKmZROH/+YV86
+	4+R0GJrCz17NnGrACBkt1fdEd7Q==
+X-Received: from iobcg20.prod.google.com ([2002:a05:6602:2554:b0:9ea:224b:fb62])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:c44b:10b0:71a:f900:5348 with SMTP id 006d021491bc7-71b394816ddmr25826974eaf.32.1796333729661;
+ Thu, 03 Dec 2026 13:35:29 -0800 (PST)
+Date: Thu,  3 Dec 2026 21:35:29 +0000
+In-Reply-To: <aw-VeT2KvcuBsjHG@kernel.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -116,50 +78,109 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Mime-Version: 1.0
+References: <20261119185215.632334-1-coltonlewis@google.com>
+ <20261119185215.632334-17-coltonlewis@google.com> <aw-VeT2KvcuBsjHG@kernel.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261203213529.2655236-1-coltonlewis@google.com>
+Subject: Re: [PATCH v10 16/33] KVM: arm64: Set up MDCR_EL2 to handle a
+ Partitioned PMU
+From: Colton Lewis <coltonlewis@google.com>
+To: Oliver Upton <oupton@kernel.org>
+Cc: Colton Lewis <coltonlewis@google.com>, Marc Zyngier <maz@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Russell King <linux@armlinux.org.uk>, Jonathan Corbet <corbet@lwn.net>, 
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Srivatsa,
+Oliver Upton <oupton@kernel.org> writes:
 
-On Fri, 04 Dec 2026 00:46:36 +0530
-"Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu> wrote:
+> On Thu, Nov 19, 2026 at 06:51:58PM +0000, Colton Lewis wrote:
+>> +		if (cpumask_test_cpu(smp_processor_id(),
+>> +				     vcpu->kvm->arch.supported_cpus) &&
+>> +		    nr_guest_cntr < nr_host_cntr &&
+>> +		    (cpus_have_final_cap(ARM64_HAS_HPMN0) || nr_guest_cntr > 0)) {
+>
+> nr_pmu_counters <= *host_data_ptr(nr_event_counters) should be a
+> precondition of running on a supported CPU... IOW, the number of guest
+> counters must already be supported by the selected PMU implementation.
 
-> The EcoNet, NXP PIT, NXP STM and Renesas RZ/N1 timer drivers register
-> CPUHP_AP_ONLINE_DYN states but name them using the ':starting' suffix.
-> Conversely, the Realtek Otto timer labels
-> CPUHP_AP_REALTEK_TIMER_STARTING with an ':online' suffix.
-> 
-> Use ':online' for the ONLINE states and ':starting' for the STARTING
-> state, as documented in Documentation/core-api/cpu_hotplug.rst. This
-> makes the hotplug state names describe the actual callback execution
-> sections.
-> 
-> Also, rename the registered CPU hotplug startup and teardown callbacks
-> to match the states that they are associated with.
-> 
-> No functional change intended, except for the update to the name string,
-> which gets reflected in sysfs output and instrumentation.
-> 
-> Fixes: 3b4c33ac87d0 ("clocksource/drivers: Add EcoNet Timer HPT driver")
-> Fixes: bee33f22d7c3 ("clocksource/drivers/nxp-pit: Add NXP Automotive s32g2 / s32g3 support")
-> Fixes: cec32ac75827 ("clocksource/drivers/nxp-timer: Add the System Timer Module for the s32gx platforms")
-> Fixes: 4bdc3eaa102b ("clocksource/drivers/realtek: Add timer driver for rtl-otto platforms")
-> Fixes: 435167b4f301 ("clocksource/drivers: Add support for the Renesas RZ/N1 timers")
-> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
-> ---
->  drivers/clocksource/timer-econet-en751221.c |  6 +++---
->  drivers/clocksource/timer-nxp-pit.c         |  6 +++---
->  drivers/clocksource/timer-nxp-stm.c         |  6 +++---
->  drivers/clocksource/timer-rtl-otto.c        |  2 +-
->  drivers/clocksource/timer-rzn1.c            | 10 +++++-----
->  5 files changed, 15 insertions(+), 15 deletions(-)
-> 
+Ack, KVM_ARM_VCPU_PMU_V3_ENABLE_PARTITION and kvm_arm_pmu_v3_init()
+already enforce that guest HPMN is strictly less than nr_event_counters
+on supported_cpus, so I'll turn that into a KVM_BUG_ON() in v11 instead
+of silently falling back.
 
-Mainly for timer-rz1 but also for others:
+>> +			u64 hpmn = FIELD_GET(MDCR_EL2_HPMN, read_sysreg(mdcr_el2));
+>> +			bool hpme;
+>> +
+>> +			if (hpmn < nr_host_cntr)
+>> +				hpme = !!(read_sysreg(mdcr_el2) & MDCR_EL2_HPME);
+>> +			else
+>> +				hpme = !!(read_sysreg(pmcr_el0) & ARMV8_PMU_PMCR_E);
+>
+> This bit is extremely confusing. MDCR_EL2.HPME needs to always follow
+> the host enable/disable of the PMU. We already have the PMU driver
+> publish information into KVM for percpu state, this might be another
+> example of where that makes sense.
+>
+> It shouldn't ever be the case that on vcpu_load() the canonical bit for
+> the host PMU is MDCR_EL2.HPME.
 
-Reviewed-by: Herve Codina <herve.codina@bootlin.com>
+Agreed.
 
-Best regards,
-Hervé
+>> +			mdcr |= (MDCR_EL2_HPMD | MDCR_EL2_HCCD);
+>> +			if (is_pmuv3p5(read_pmuver()))
+>
+> read_pmuver() reads the ID register for every invocation which will be a
+> trap to the L0 hypervisor every time under nested. If you need this sort
+> of percpu state, set it up in kvm_init_host_debug_data().
+
+Good catch. kvm_init_host_debug_data() already extracts pmuver from
+ID_AA64DFR0_EL1, so I'll record a host_data flag there.
+
+>> +	if (is_nested_ctxt(vcpu)) {
+>>  		*mdcr |= (guest_mdcr & NV_MDCR_GUEST_INCLUDE);
+>> +		if (kvm_pmu_is_partitioned(vcpu->kvm) &&
+>> +		    kvm_pmu_hyp_counter_mask(vcpu))
+>> +			*mdcr |= MDCR_EL2_TPM | MDCR_EL2_TPMCR;
+>
+> This could use a comment, because there's a rather load bearing detail
+> here: you're emulating the effects of HPMN because the architecture
+> doesn't nest.
+
+Will add a comment in v11.
+
+>> +		if (kvm_pmu_is_partitioned(vcpu->kvm) &&
+>> +		    (__vcpu_sys_reg(vcpu, PMUSERENR_EL0) &
+>> +		     ARMV8_PMU_USERENR_MASK)) {
+>> +			*mdcr |= guest_mdcr & (MDCR_EL2_TPM | MDCR_EL2_TPMCR);
+>> +			if (kvm_pmu_hyp_counter_mask(vcpu))
+>> +				*mdcr |= MDCR_EL2_TPM | MDCR_EL2_TPMCR;
+>
+> Why do we need to do this in a hyp context?
+
+is_hyp_ctxt() covers L1's userspace (EL0 with HCR_EL2.TGE=1) as well as
+vEL2, and L1 can switch between them without re-running
+kvm_arm_setup_mdcr_el2() (via kvm_hyp_handle_eret() or FEAT_NV3 on ERET,
+and natively on SVC).
+
+MDCR_EL2.{TPM,TPMCR,HPMN} still apply to L1's userspace
+(BEHAVE_FORWARD_IN_HOST_EL0). Emulated PMU leaves physical TPM and TPMCR
+set unconditionally, while Partitioned PMU clears them on FEAT_FGT. If
+L1 leaves PMUSERENR_EL0 zero, hardware traps EL0 PMU accesses directly
+to L1 vEL2 so physical TPM/TPMCR can stay clear. Once L1 enables EL0
+access in PMUSERENR_EL0, L0 needs to re-enable physical TPM/TPMCR when
+L1 sets virtual TPM/TPMCR or sub-partitions HPMN, otherwise L1's
+userspace would bypass L1's traps and access counters >= L1's HPMN
+directly.
+
+I'll add a comment explaining this.
