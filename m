@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324027;
-	b=X0A8Jk9YCBIlR4F8q3cIhgOqos+ahxQ+8xIG/8xyEdsSfoEJoimUtPYWAf1yZ6+dYcDM
-	 ePhRZslc+TxDTR3t4wtNbKSOq6z3tVXsJx0CxfXo41WDlCDwOS4en7LZ7qPfOXvsB9jiT
-	 VjKtU5nBwA2lIscckdkq7WXRjl0M+NkO1Cnq5VabkXvpbjZOrxTpVShQ9WcEnRG6LCxSG
-	 TRdgT6yDARpPcjrlfrQi0OLKVLowpMWYaCS3M6zRnOOuucF7pxiirj6LiW2qqiQEy4HzW
-	 +cFPEoHcqrINXhjZyNW2NGOuXwzbMQ+8LcpxgT6LoZYAVQhyTvALBf/JjNLUHP99g4w==
+	t=1796324029;
+	b=Rja7bpaFzuoIAGuBuPFpbq6LXmkSDQmFUY29zR78g8asMsnEI6bWPHsbK7wPpARh4X1s
+	 W1i/Gt9eS2cnQQ3ykT8mfe6qux1bx6O56SuxgfXL8aYnYllW1uo4VRVbBTaj1gJESrUb+
+	 gW/Ba5oOP9QY11kOhDICED/rfAIiFU+3ReC468j8mbzNCyoRnSj6c2aeEUAzwQh1oDfIN
+	 6XLwOBuCVg1WShh6JwvYF4ulSKrgPxNLeriSjmPeizra/5PF0Q7m9oIXAqBcaJ7WcPgf+
+	 wjTQm9n3HcXVUzFZvL5kVuMS/QwFBKfsZAHnNuNMIbh4zncMnOcW+VLI4boJDCS61VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324029;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=6WJT2yhCIu4XdbNsnzyP8mkvtD5moA177ovGZlzhtUI=;
-	b=QydEBeucTmJE9I23FYGs+jEtAJEW6E/cpTX3D/dijxclUsDKKtndomeyMZyL0eIxdCkf
-	 XBK/bmxNx0EXuI/fgMfsu0bt52DhSDlIdWsl+M0tFbXzfCxvz2LgtW++6vifw9/PJ0e2m
-	 9pJuElSaDHZAj4Rouu2PUQhRZKqwH0W6AbKgEw+FC1uRZ/VwuTb7MjqcQsr3qtlxmdbZe
-	 jdEhyCc1Edgchm3BnSiAyP25te8GOQCwU8PFsQ5NGhfKhzIdjy+YTvBkGkzTQhFjWBlox
-	 7qPM98xOw/XkBz0ECVKSp/iy3i/nrxHYorFDSqeWepuvQ2IgVZdabOyDj8xJTbfDE0A==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=rhse5CVCwkyFUAWqZnCKo411NAans2gZI9s6rbK28WU=;
+	b=odq4SnvMiOJ11OAZAUjHR8MyCKwdV79YtC7MxgpiNjLgHGNVHPEOdzBH6tn56xGt1NFp
+	 WX2QBmIEejCmgflXflxsnWLn4NB52ylojlGkqNN2aaLrwJX2nGzeL28vmQOJv9RXy4I+y
+	 mjJ6bio2kBJVDHPNOKmVBvngEdbPLKcXTGBrcBR457EoN/PpO6/ZqGSkgOudvcbCjctqj
+	 5x0cDcB7RBrvRgQbVPgf7WwiqCRUdu7RFOPAeI/xAvktgTuBsriKu6wEl5y0RjielP5sB
+	 suAOMjJ7fr7EFZXXGJkAiQB2Vm3xIzM1mLDNVEG6UVw3euSupjUqJf+fD0Bemim1xgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="WTjL+UB/";
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WDFPqkjY;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39B90606A32D
-	for <linux-perf-users@vger.kernel.org>; Thu,  3 Dec 2026 18:53:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39B90606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10346606A33D
+	for <linux-perf-users@vger.kernel.org>; Thu,  3 Dec 2026 18:53:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10346606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WTjL+UB/
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-57eac2a0602so147869b6e.2
-        for <linux-perf-users@vger.kernel.org>; Thu, 03 Dec 2026 10:53:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WDFPqkjY
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-30bcb065bfdso83097eec.0
+        for <linux-perf-users@vger.kernel.org>; Thu, 03 Dec 2026 10:53:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796324025; x=1796928825; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6WJT2yhCIu4XdbNsnzyP8mkvtD5moA177ovGZlzhtUI=;
-        b=WTjL+UB/FbStDvKi3W8TC0VyYrLqPoFMzRmnzJ81woPBt6LLCVW7E5RPTVE6CiAWNw
-         TlHfRPhTSqJXsKIUSlyZIzht7ZjSUn3BcVNmZygpNwFRAxXyCcGrhjOPt+9aSpE9am9j
-         T/n0609dz3oCqvmERiDJpFrjerIkcVbjQEvF5GoUQCgQuRx8Mhxv/geDO9vrnqsObMCw
-         uCXcW3FWCdijt1qKN7+qpyF7c+0sEAbG3bc4ozaptNrPcoVyMsvHPDiOftshz1qCc40K
-         mruwsdRPVUYqSzZp4436TnDqEH/mVMp+rn0jkfBQKdjKOUwLfWV1IPXF6EcsRaz/1qY2
-         4KeA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796324025; x=1796928825;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796324027; x=1796928827; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6WJT2yhCIu4XdbNsnzyP8mkvtD5moA177ovGZlzhtUI=;
-        b=nLmW9GOGtl7nb2APPiClP4Z7v6HIBqIjkkLkUAs3jAlQx+tgRdcmERqzkpNHosLv0X
-         lDjKYK3YatedL0ULAv8H5/tUuWPkgyLvItXk4BDlJRJ61mtP+wAIOMbW3W3hMle4F9s9
-         GIq82XB+sB3ZfUKKRmRgeqI9FDNs8PAJ8eLS5bVQXyM/TJVKngVm+tJOlmohm9s1IIzu
-         +rFpMbWefzMooCI7VtrPUfidVRFisaE+YJF5qPETszyUdXw+rJQUmrdBt44E5jMqHqgq
-         3V0c7BHwEt1o47Z/OIsWXOQ6oJUgxXiO2W3Gt10KGnz9ZA9EnYoTAxjvCU29M8liPBGR
-         atLw==
-X-Forwarded-Encrypted: i=1; AL+hErGof4I5JnkXr9V2XuiP15Cxs8RHsMZ8KOld7E6iWvuxHZXoUpFRGAmy3nRLZzQnspO6IX7AaLSmxrmGv8J4Ap89@vger.kernel.org
-X-Gm-Message-State: APuU4Z8RalTEiS6V6eoAYP/hdYO6qbIFCAyADR7qQCuS3Hnc2IZkHgiS
-	+TTWphR8I6pe1PG/Gfm5VIlbid1Rf+tAHAKoqCGhE8EtwWMYAmc6WZPnzdg91ETfYiimbdrmuTg
-	IbCAXVepBIQ==
-X-Received: from oahs23-n2.prod.google.com ([2002:a05:6871:8897:20b0:49f:2b22:bea])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:3026:b0:567:e716:dd53
- with SMTP id 5614622812f47-57a0be9ac42mr44670358b6e.46.1796324024847; Thu, 03
- Dec 2026 10:53:44 -0800 (PST)
-Date: Thu,  3 Dec 2026 10:53:39 -0800
+        bh=rhse5CVCwkyFUAWqZnCKo411NAans2gZI9s6rbK28WU=;
+        b=WDFPqkjY+f/UG6N4BNEGi5EqJHfiN0027EqQXnAK9AcGF2ljoigh1yEV/AqDkRHslR
+         PSWuxRS/n4UOSz3B4avVZZeFJ39pWfw2HZcvBDpQDDsTDwpl7gl6MhmVSw89PlQdB2UM
+         JkoswuU4JdexWaQ5tj64ARaZ8Q8Jy3b5aEpeMxmifVWeVKrduJ3SDaG2lfJ2XQAv+5Rb
+         wP93Z+bbSae1LtnHjQfhLx3wdZ8eDy86zJWl1QYzvY0Tymi01kYeBiZt3+vPcApcfI+G
+         jUcALY/s0U3fFvCJtpWw1ty0vgiMHcLPYGlM//dritrjomOGaVqHhm/FtTe2ZXLxRsCr
+         95HA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796324027; x=1796928827;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rhse5CVCwkyFUAWqZnCKo411NAans2gZI9s6rbK28WU=;
+        b=Gj5Cd27WiGU5qIAiYuxXBtvzAspsiZtFHVfzMyOo5nG8wQ9GQVeaELmlpA1NhX9EoQ
+         0JW6bCbofzKCkue8JG/IGLoQHGiGSYAw5neZJZ64O+4NgI1ilw3YvKeBFwivGTLAYiPQ
+         5xxtXiZgI344wveGmlQlHKInRipgwmA7daG6Ocr3uk3dFm9n8zNcZHPQWTrZSIiJ2RlM
+         47Cy0GpKSY3/ZomG5qlLGngzdZawipfBPW0SvcHmQJ6ddGuStJeaP76qUDUvAOZuwVSw
+         jEviuZYQqdYH0gOROrONySduU8lOlZtZ9wVZE+O93XrnSrwYRW9E1DMN2RJfkRi3Gb3T
+         z07w==
+X-Forwarded-Encrypted: i=1; AL+hErHK7dHeyXgJEbryzeeKcuENDq6cIx+Wp6s9EhW4iXyTtzH6aZqHcjrDnHIAXt5bjgAK3ozPc7lKIgOcv4qDqQ9E@vger.kernel.org
+X-Gm-Message-State: APuU4Z+pFRzp72qW4oJuAFPyoLBbt+/HmZaoeXtav3g/RPp0PhhpGfcH
+	8R0gSuWitU5yjlvk1uNX9ptR/zac0MWfTAgI+0nQ0EXHncISxV9gZQ0A/fDEdJ5KZVoZS11eeaj
+	gMk52CQZnsg==
+X-Received: from dyaw1-n2.prod.google.com ([2002:a05:693c:4141:20b0:36a:209:32b])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:880e:20b0:386:b54a:7f6e
+ with SMTP id 5a478bee46e88-386b54a8032mr34324607eec.6.1796324026740; Thu, 03
+ Dec 2026 10:53:46 -0800 (PST)
+Date: Thu,  3 Dec 2026 10:53:40 -0800
+In-Reply-To: <6e0c4ab555fda856605bd818854a6ef8ced4fcbd.1796323635.git.irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -76,10 +79,10 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <6e0c4ab555fda856605bd818854a6ef8ced4fcbd.1796323635.git.irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <6e0c4ab555fda856605bd818854a6ef8ced4fcbd.1796323635.git.irogers@google.com>
-Subject: [PATCH v5 1/2] perf/core: Add PERF_EVENT_STATE_ON to fix filtered
- event enabled time
+Message-ID: <77db7c446d31285aef889a726055489f8f1f2c10.1796323635.git.irogers@google.com>
+Subject: [PATCH v5 2/2] perf test: Add filtered event enabled time tests to event-times
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -90,545 +93,1143 @@ Cc: Mark Rutland <mark.rutland@arm.com>,
 	bpf@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Perf events that are filtered out during sched_in (via pmu->filter() on
-hybrid/heterogeneous systems, or event_filter_match() for task+CPU and
-cgroup events) remain unscheduled while the context is active. Because
-enabled events previously rested in PERF_EVENT_STATE_INACTIVE, context
-time accrued into total_time_enabled even when the event could not be
-scheduled on the current CPU or PMU, while total_time_running did not
-increase. Tools assume total_time_enabled > total_time_running implies
-counter multiplexing and scale counts by enabled / running, producing
-severely inaccurate counts:
-https://lore.kernel.org/lkml/20250627192417.1157736-13-irogers@google.com/
+Extend the "Event times" test suite (tools/perf/tests/event-times.c)
+with subtests verifying that filtered-out events stay in
+PERF_EVENT_STATE_ON and do not accrue bogus total_time_enabled:
 
-For example:
-- A task+CPU event opened on 1 CPU of a 128-CPU system accrues enabled
-  time whenever the task runs on the other 127 CPUs, potentially scaling
-  the count 128x.
-- On hybrid systems, unpinned task events accrue enabled time while the
-  task runs on a different core type, causing bogus multiplexing scaling
-  (such as the 28.05% / 96.79% scaling on cpu_atom and cpu_core seen in
-  commit d9db9c8db56c ("perf test: Fix perf stat --bpf-counters on
-  hybrid machines"), which caused count mismatches until
-  commit b02027776ac5 ("perf tests: Fix flakiness in BPF counters test
-  on hybrid systems") pinned the workload to a single CPU) and
-  preventing perf stat from accurately merging common hybrid events
-  across core types.
+- Task and CPU filtered event times: open a cpu-clock event targeting
+  both the current thread and one CPU, verifying zero enabled/running
+  time when enabled on a non-matching CPU (including the mmap userpage),
+  matching enabled and running times on the target CPU, zero time
+  accrued after migrating away, and matching times across fork()
+  inheritance.
+- Hybrid PMU filtered event times: on systems with multiple core PMUs
+  (including >2 core types), iterate all core PMUs and verify per-task
+  core PMU events accrue zero enabled time while running on CPUs
+  belonging to any other core PMU.
+- Multiplexed and group filtered event times: iterate core PMUs and
+  verify flexible events and groups in PERF_EVENT_STATE_INACTIVE
+  (including siblings promoted to group leader on leader close)
+  transition back to PERF_EVENT_STATE_ON on context switch and accrue
+  zero enabled time after migrating to a filtered-out CPU.
+- Pinned-blocked and group rollback event times: iterate core PMUs and
+  verify that enabling a disabled sibling while a pinned exclusive
+  event keeps its group leader INACTIVE makes the sibling accrue
+  enabled (but not running) time with the group, and that partial
+  group_sched_in() rollback of an oversized pinned group leaves the
+  rolled-back siblings ON and a disabled tail sibling OFF, including
+  after re-enabling the leader on a filtered-out CPU and detaching it.
 
-Enabled time has accrued for any state > PERF_EVENT_STATE_OFF since the
-original event state machine, so this isn't a regression from a
-particular commit; hybrid and big.LITTLE PMU support just made the
-problem far more visible in practice.
+Reuse struct affinity from tools/perf/util/affinity.{c,h}, hardening
+affinity__setup() to retry on EINVAL for large kernel cpumasks, adding
+affinity__has_cpu(), and returning an error status from affinity__set().
 
-Introduce PERF_EVENT_STATE_ON (0) for events that are enabled and not
-scheduled, reserving PERF_EVENT_STATE_INACTIVE (1) for flexible events
-that matched filters during merge_sched_in() but failed to go onto the
-PMU due to insufficient counters or exclusivity constraints:
-
-- total_time_enabled only accrues in PERF_EVENT_STATE_INACTIVE and
-  PERF_EVENT_STATE_ACTIVE; filtered-out events stay in
-  PERF_EVENT_STATE_ON and accrue neither enabled nor running time.
-- During sched_in, merge_sched_in() is the only place moving events from
-  ON to {ERROR, INACTIVE}: pinned groups that fail to schedule enter ERROR,
-  while flexible groups that fail move (with their enabled siblings) to
-  INACTIVE via group_set_inactive(), which replaces
-  group_update_userpage(), and are placed on epc->flexible_active
-  behind the ACTIVE groups. event_sched_in() and partial group rollback
-  in group_sched_in() return events to ON.
-- event_sched_out() and group_sched_out() handle INACTIVE events by
-  moving them back to ON without calling pmu->del() or adjusting
-  active_oncpu/nr_freq, so context switch and rotation reset INACTIVE
-  groups via the existing flexible_active walk.
-- Enabling a sibling whose group leader is INACTIVE moves it straight to
-  INACTIVE in __perf_event_enable() so it accrues enabled time with the
-  group.
-- perf_promote_sibling_to_leader() adds promoted ACTIVE siblings to the
-  head and INACTIVE siblings to the tail of flexible_active so
-  ctx_event_to_rotate() keeps picking an ACTIVE group first.
-- perf_event_read() serializes on ctx->lock for both ON and INACTIVE
-  events.
-
-Suggested-by: Peter Zijlstra <peterz@infradead.org>
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
-v5: Rework following Peter Zijlstra's simplified version and review on
-    v3/v4:
-    https://lore.kernel.org/all/20261202142639.GE83911@noisy.programming.kicks-ass.net/
-    https://lore.kernel.org/all/20261203121520.GN2883950@noisy.programming.kicks-ass.net/
-  - Drop epc->flexible_inactive and put INACTIVE flexible groups on
-    epc->flexible_active after the ACTIVE ones.
-  - Drop the __perf_effective_state()/perf_event_set_state() sibling
-    inheritance from v4 and instead set siblings INACTIVE directly in
-    group_set_inactive() (replacing event_update_userpage() and
-    group_update_userpage() in place).
-  - Roll back to ON in event_sched_in() and group_sched_in() so
-    merge_sched_in() does the only sched_in ON -> {ERROR, INACTIVE}
-    transition, avoiding siblings stuck in INACTIVE after pinned ERROR or
-    pending_disable rollback, and avoiding enabling OFF siblings.
-  - Match an INACTIVE leader when enabling a sibling in
-    __perf_event_enable(), and document this transition in perf_event.h.
-  - Use list_add() for promoted ACTIVE siblings and list_add_tail() for
-    INACTIVE siblings in perf_promote_sibling_to_leader().
-  - Drop the Fixes: tag, as enabled time has always accrued for states
-    > PERF_EVENT_STATE_OFF.
+v5:
+  - Add the "Pinned-blocked and group rollback event times" subtest
+    covering the cases found reviewing Peter Zijlstra's v5 draft.
+  - Factor out pick_pmu_and_other_cpu() and open_core_pmu_event_opts().
+  - Update the comment for INACTIVE groups now living on
+    epc->flexible_active.
+  - Tested on non-hybrid as well as hybrid PMU configurations. The task
+    and CPU subtest only needs a software event and 2 CPUs, so it
+    covers any machine; the multiplexed/group and pinned-blocked
+    subtests use a task+CPU filter on a single core PMU when not
+    hybrid. Against an unpatched kernel with a single (non-hybrid)
+    4-counter core PMU, the task and CPU, multiplexed/group and
+    pinned-blocked subtests fail (e.g. "filtered CPU 1:
+    ena=45214232 run=0"), while all pass with patch 1 applied.
 
-v4: Address review feedback from Peter Zijlstra on v3:
-    https://lore.kernel.org/all/20261125123712.GP1813469@noisy.programming.kicks-ass.net/
-    https://lore.kernel.org/all/20261125130233.GO2669272@noisy.programming.kicks-ass.net/
-  - Update the state diagram and comments in perf_event.h as suggested.
-  - Extend __perf_effective_state() and perf_event_set_state() so enabled
-    (ON) siblings inherit INACTIVE from their group leader.
-  - De-duplicate pending_disable handling in event_sched_out().
-  - Make merge_sched_in() branch directly on group_can_go_on() and
-    group_sched_in().
-
-v3: No changes.
-
-v2: Make the untested RFC v1 functional, tested, and handle all state
-    transitions:
-    https://lore.kernel.org/lkml/20250716223924.825772-1-irogers@google.com/
+v3:
+  - Try PERF_TYPE_HARDWARE with PERF_COUNT_HW_CPU_CYCLES first on
+    non-hybrid systems (perf_pmus__num_core_pmus() <= 1) in
+    open_core_pmu_event() before falling back to raw PMU configs, as
+    spotted by Sashiko on v2:
+    https://lore.kernel.org/linux-perf-users/c41f98313862f6545863598dcde871cfb80aba59.1795582691.git.irogers@google.com/
+  - Loop over candidate configs in open_core_pmu_event() and iterate all
+    core PMUs via perf_pmus__scan_core() in the hybrid and multiplexing
+    subtests to support hybrid machines with >2 CPU types.
 ---
- include/linux/perf_event.h |  63 ++++++++++-----
- kernel/events/core.c       | 161 ++++++++++++++++++++++---------------
- 2 files changed, 136 insertions(+), 88 deletions(-)
+ tools/perf/tests/event-times.c | 853 ++++++++++++++++++++++++++++++++-
+ tools/perf/util/affinity.c     | 100 ++--
+ tools/perf/util/affinity.h     |   5 +-
+ 3 files changed, 923 insertions(+), 35 deletions(-)
 
-diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-index e1e11500df09..a8094f02edb8 100644
---- a/include/linux/perf_event.h
-+++ b/include/linux/perf_event.h
-@@ -639,28 +639,48 @@ struct perf_addr_filter_range {
+diff --git a/tools/perf/tests/event-times.c b/tools/perf/tests/event-times.c
+index 56dd37ca760e..7068be72e347 100644
+--- a/tools/perf/tests/event-times.c
++++ b/tools/perf/tests/event-times.c
+@@ -1,18 +1,31 @@
+ // SPDX-License-Identifier: GPL-2.0
++#include <linux/bitmap.h>
+ #include <linux/compiler.h>
++#include <linux/perf_event.h>
+ #include <linux/string.h>
+ #include <errno.h>
+ #include <inttypes.h>
++#include <stdlib.h>
+ #include <string.h>
++#include <sys/ioctl.h>
++#include <sys/mman.h>
+ #include <sys/wait.h>
++#include <time.h>
++#include <unistd.h>
++#include <internal/lib.h>
+ #include <perf/cpumap.h>
++#include "cloexec.h"
+ #include "tests.h"
+ #include "evlist.h"
+ #include "evsel.h"
+ #include "debug.h"
+ #include "parse-events.h"
++#include "pmu.h"
++#include "pmus.h"
+ #include "thread_map.h"
+ #include "target.h"
++#include "util/affinity.h"
++#include "../perf-sys.h"
+ 
+ static int attach__enable_on_exec(struct evlist *evlist)
+ {
+@@ -239,4 +252,842 @@ static int test__event_times(struct test_suite *test __maybe_unused, int subtest
+ 	return ret;
+ }
+ 
+-DEFINE_SUITE("Event times", event_times);
++static int find_two_allowed_cpus(const struct affinity *aff, int *cpu0, int *cpu1)
++{
++	unsigned long c0, c1;
++
++	c0 = find_first_bit(aff->orig_cpus, aff->cpu_set_bits);
++	if (c0 >= aff->cpu_set_bits)
++		return -1;
++
++	c1 = find_next_bit(aff->orig_cpus, aff->cpu_set_bits, c0 + 1);
++	if (c1 >= aff->cpu_set_bits)
++		return -1;
++
++	*cpu0 = (int)c0;
++	*cpu1 = (int)c1;
++	return 0;
++}
++
++static int first_allowed_pmu_cpu(const struct affinity *aff,
++				 const struct perf_pmu *pmu)
++{
++	struct perf_cpu cpu;
++	unsigned int idx;
++
++	if (!pmu || !pmu->cpus || perf_cpu_map__is_empty(pmu->cpus)) {
++		unsigned long c = find_first_bit(aff->orig_cpus, aff->cpu_set_bits);
++
++		return c < aff->cpu_set_bits ? (int)c : -1;
++	}
++
++	perf_cpu_map__for_each_cpu(cpu, idx, pmu->cpus) {
++		if (affinity__has_cpu(aff, cpu.cpu))
++			return cpu.cpu;
++	}
++	return -1;
++}
++
++static uint64_t mono_ns(void)
++{
++	struct timespec ts;
++
++	clock_gettime(CLOCK_MONOTONIC, &ts);
++	return (uint64_t)ts.tv_sec * 1000000000ULL + (uint64_t)ts.tv_nsec;
++}
++
++static void burn_user_ms(unsigned int ms)
++{
++	uint64_t end = mono_ns() + (uint64_t)ms * 1000000ULL;
++
++	while (mono_ns() < end) {
++		for (int i = 0; i < 10000; i++)
++			asm volatile("" : "+r"(i) :: "memory");
++	}
++}
++
++struct read_times {
++	uint64_t val;
++	uint64_t ena;
++	uint64_t run;
++};
++
++static int read_times(int fd, struct read_times *rt)
++{
++	return read(fd, rt, sizeof(*rt)) == (ssize_t)sizeof(*rt) ? 0 : -1;
++}
++
++static int open_core_pmu_event_opts(const struct perf_pmu *pmu, pid_t pid,
++				    int cpu, int group_fd, bool disabled,
++				    bool pinned, bool exclusive)
++{
++	struct {
++		__u32 type;
++		__u64 config;
++	} candidates[3];
++	unsigned long flags = perf_event_open_cloexec_flag();
++	int nr_candidates = 0;
++
++	if (perf_pmus__num_core_pmus() <= 1) {
++		candidates[nr_candidates].type = PERF_TYPE_HARDWARE;
++		candidates[nr_candidates].config = PERF_COUNT_HW_CPU_CYCLES;
++		nr_candidates++;
++	} else if (perf_pmus__supports_extended_type()) {
++		candidates[nr_candidates].type = PERF_TYPE_HARDWARE;
++		candidates[nr_candidates].config =
++			((__u64)pmu->type << PERF_PMU_TYPE_SHIFT) |
++			PERF_COUNT_HW_CPU_CYCLES;
++		nr_candidates++;
++	}
++	candidates[nr_candidates].type = pmu->type;
++	candidates[nr_candidates].config = 0x3c;
++	nr_candidates++;
++	candidates[nr_candidates].type = pmu->type;
++	candidates[nr_candidates].config = 0;
++	nr_candidates++;
++
++	for (int i = 0; i < nr_candidates; i++) {
++		struct perf_event_attr attr = {
++			.type = candidates[i].type,
++			.size = sizeof(attr),
++			.config = candidates[i].config,
++			.read_format = PERF_FORMAT_TOTAL_TIME_ENABLED |
++				       PERF_FORMAT_TOTAL_TIME_RUNNING,
++			.disabled = disabled ? 1 : 0,
++			.pinned = pinned ? 1 : 0,
++			.exclusive = exclusive ? 1 : 0,
++			.exclude_kernel = 1,
++			.exclude_hv = 1,
++		};
++		int fd = sys_perf_event_open(&attr, pid, cpu, group_fd, flags);
++
++		if (fd >= 0)
++			return fd;
++	}
++	return -1;
++}
++
++static int open_core_pmu_event(const struct perf_pmu *pmu, pid_t pid, int cpu,
++			       int group_fd, bool disabled)
++{
++	return open_core_pmu_event_opts(pmu, pid, cpu, group_fd, disabled,
++					false, false);
++}
++
++/*
++ * Verify that an event opened on both a task and a specific CPU remains in
++ * PERF_EVENT_STATE_ON (accruing neither enabled nor running time) when enabled
++ * or scheduled on other CPUs, including across fork() inheritance.
++ */
++static int test__event_times_task_and_cpu(struct test_suite *test __maybe_unused,
++					  int subtest __maybe_unused)
++{
++	struct perf_event_attr attr = {
++		.type = PERF_TYPE_SOFTWARE,
++		.size = sizeof(attr),
++		.config = PERF_COUNT_SW_CPU_CLOCK,
++		.read_format = PERF_FORMAT_TOTAL_TIME_ENABLED |
++			       PERF_FORMAT_TOTAL_TIME_RUNNING,
++		.disabled = 1,
++		.inherit = 1,
++		.exclude_kernel = 1,
++		.exclude_hv = 1,
++	};
++	struct perf_event_mmap_page *up = MAP_FAILED;
++	struct read_times rt0, rt_before, rt_after, rt_child;
++	struct affinity aff = {};
++	int cpu0, cpu1, fd = -1, status = 0;
++	int ret = TEST_FAIL;
++	pid_t pid;
++
++	if (affinity__setup(&aff) < 0)
++		return TEST_SKIP;
++
++	if (find_two_allowed_cpus(&aff, &cpu0, &cpu1) < 0 ||
++	    affinity__set(&aff, cpu1) < 0) {
++		ret = TEST_SKIP;
++		goto out;
++	}
++
++	fd = sys_perf_event_open(&attr, 0, cpu0, -1, perf_event_open_cloexec_flag());
++	if (fd < 0) {
++		ret = (errno == EACCES || errno == EPERM) ? TEST_SKIP : TEST_FAIL;
++		goto out;
++	}
++
++	up = mmap(NULL, page_size, PROT_READ, MAP_SHARED, fd, 0);
++
++	/* Enable while running on non-matching cpu1: must stay in ON state. */
++	if (ioctl(fd, PERF_EVENT_IOC_ENABLE, 0) < 0)
++		goto out;
++
++	burn_user_ms(25);
++	if (read_times(fd, &rt0) < 0)
++		goto out;
++	if (rt0.ena != 0 || rt0.run != 0) {
++		pr_debug("FAILED: filtered CPU %d: ena=%" PRIu64 " run=%" PRIu64 "\n",
++			 cpu1, rt0.ena, rt0.run);
++		goto out;
++	}
++	if (up != MAP_FAILED && (up->time_enabled != 0 || up->time_running != 0)) {
++		pr_debug("FAILED: userpage accrued time while ON: ena=%llu run=%llu\n",
++			 (unsigned long long)up->time_enabled,
++			 (unsigned long long)up->time_running);
++		goto out;
++	}
++
++	/* Run on matching cpu0: enabled and running time must match. */
++	if (affinity__set(&aff, cpu0) < 0)
++		goto out;
++	burn_user_ms(25);
++	if (read_times(fd, &rt0) < 0 || rt0.run == 0 || rt0.ena != rt0.run) {
++		pr_debug("FAILED: mismatch on matching CPU %d: ena=%" PRIu64 " run=%" PRIu64 "\n",
++			 cpu0, rt0.ena, rt0.run);
++		goto out;
++	}
++
++	/* Migrate back to cpu1: neither enabled nor running time may advance. */
++	if (affinity__set(&aff, cpu1) < 0 || read_times(fd, &rt_before) < 0)
++		goto out;
++	burn_user_ms(25);
++	if (read_times(fd, &rt_after) < 0)
++		goto out;
++	if (rt_after.ena != rt_before.ena || rt_after.run != rt_before.run ||
++	    rt_after.ena != rt_after.run) {
++		pr_debug("FAILED: CPU %d: %" PRIu64 "/%" PRIu64 " -> %" PRIu64 "/%" PRIu64 "\n",
++			 cpu1, rt_before.ena, rt_before.run, rt_after.ena, rt_after.run);
++		goto out;
++	}
++
++	/* Verify inherited child event also stays in ON state on cpu1. */
++	pid = fork();
++	if (pid < 0)
++		goto out;
++	if (pid == 0) {
++		if (affinity__set(&aff, cpu0) < 0)
++			_exit(1);
++		burn_user_ms(20);
++		if (affinity__set(&aff, cpu1) < 0)
++			_exit(1);
++		burn_user_ms(20);
++		_exit(0);
++	}
++	if (waitpid(pid, &status, 0) != pid || !WIFEXITED(status) || WEXITSTATUS(status) != 0)
++		goto out;
++
++	if (read_times(fd, &rt_child) < 0 ||
++	    rt_child.run <= rt_after.run || rt_child.ena != rt_child.run) {
++		pr_debug("FAILED: inherited task+CPU mismatch: ena=%" PRIu64 " run=%" PRIu64 "\n",
++			 rt_child.ena, rt_child.run);
++		goto out;
++	}
++
++	ret = TEST_OK;
++out:
++	if (up != MAP_FAILED)
++		munmap(up, page_size);
++	if (fd >= 0)
++		close(fd);
++	affinity__cleanup(&aff);
++	return ret;
++}
++
++/*
++ * On hybrid / heterogeneous systems (>1 core PMU, including >2 CPU types),
++ * iterate all core PMUs and verify per-task events on each core PMU do not
++ * accrue enabled time while the task executes on CPUs belonging to any other
++ * core PMU.
++ */
++static int test__event_times_hybrid(struct test_suite *test __maybe_unused,
++				    int subtest __maybe_unused)
++{
++	struct hybrid_pmu_entry {
++		const struct perf_pmu *pmu;
++		int cpu;
++		int fd;
++	} *entries = NULL;
++	struct read_times *before = NULL, *after = NULL;
++	struct perf_pmu *pmu = NULL;
++	struct affinity aff = {};
++	int max_pmus = perf_pmus__num_core_pmus();
++	int nr_pmus = 0, checked_pairs = 0;
++	int ret = TEST_FAIL;
++
++	if (max_pmus <= 1)
++		return TEST_SKIP;
++
++	if (affinity__setup(&aff) < 0)
++		return TEST_SKIP;
++
++	entries = calloc(max_pmus, sizeof(*entries));
++	if (entries) {
++		for (int i = 0; i < max_pmus; i++)
++			entries[i].fd = -1;
++	}
++	before = calloc(max_pmus, sizeof(*before));
++	after = calloc(max_pmus, sizeof(*after));
++	if (!entries || !before || !after)
++		goto out;
++
++	while ((pmu = perf_pmus__scan_core(pmu)) != NULL && nr_pmus < max_pmus) {
++		int c;
++
++		if (!pmu->cpus || perf_cpu_map__is_empty(pmu->cpus))
++			continue;
++		c = first_allowed_pmu_cpu(&aff, pmu);
++		if (c < 0)
++			continue;
++		entries[nr_pmus].pmu = pmu;
++		entries[nr_pmus].cpu = c;
++		nr_pmus++;
++	}
++
++	if (nr_pmus < 2 || affinity__set(&aff, entries[0].cpu) < 0) {
++		ret = TEST_SKIP;
++		goto out;
++	}
++
++	for (int i = 0; i < nr_pmus; i++) {
++		entries[i].fd = open_core_pmu_event(entries[i].pmu, 0, -1, -1, true);
++		if (entries[i].fd < 0) {
++			ret = TEST_SKIP;
++			goto out;
++		}
++	}
++
++	for (int i = 0; i < nr_pmus; i++) {
++		if (ioctl(entries[i].fd, PERF_EVENT_IOC_ENABLE, 0) < 0)
++			goto out;
++	}
++
++	for (int i = 0; i < nr_pmus; i++) {
++		struct perf_cpu pc = { .cpu = entries[i].cpu };
++
++		if (affinity__set(&aff, entries[i].cpu) < 0)
++			goto out;
++
++		for (int j = 0; j < nr_pmus; j++) {
++			if (read_times(entries[j].fd, &before[j]) < 0)
++				goto out;
++		}
++
++		if (i == 0) {
++			for (int j = 1; j < nr_pmus; j++) {
++				if (!perf_cpu_map__has(entries[j].pmu->cpus, pc) &&
++				    (before[j].ena != 0 || before[j].run != 0)) {
++					pr_debug("FAILED: %s accrued time before running\n",
++						 entries[j].pmu->name);
++					goto out;
++				}
++			}
++		}
++
++		burn_user_ms(25);
++
++		for (int j = 0; j < nr_pmus; j++) {
++			if (read_times(entries[j].fd, &after[j]) < 0)
++				goto out;
++		}
++
++		if (after[i].ena <= before[i].ena) {
++			pr_debug("FAILED: %s accrued 0 time on CPU %d\n",
++				 entries[i].pmu->name, entries[i].cpu);
++			goto out;
++		}
++
++		for (int j = 0; j < nr_pmus; j++) {
++			if (j == i || perf_cpu_map__has(entries[j].pmu->cpus, pc))
++				continue;
++			checked_pairs++;
++			if (after[j].ena != before[j].ena ||
++			    after[j].run != before[j].run) {
++				pr_debug("FAILED: on %s CPU %d, %s ena %" PRIu64 "->%" PRIu64 "\n",
++					 entries[i].pmu->name, entries[i].cpu,
++					 entries[j].pmu->name, before[j].ena, after[j].ena);
++				goto out;
++			}
++		}
++	}
++
++	ret = checked_pairs > 0 ? TEST_OK : TEST_SKIP;
++out:
++	if (entries) {
++		for (int i = 0; i < nr_pmus; i++) {
++			if (entries[i].fd >= 0)
++				close(entries[i].fd);
++		}
++		free(entries);
++	}
++	free(before);
++	free(after);
++	affinity__cleanup(&aff);
++	return ret;
++}
++
++static int pick_pmu_and_other_cpu(const struct perf_pmu *pmu,
++				  const struct affinity *aff,
++				  int *cpu0, int *cpu1, int *ev_cpu)
++{
++	unsigned long c;
++
++	*cpu0 = first_allowed_pmu_cpu(aff, pmu);
++	*cpu1 = -1;
++	if (*cpu0 < 0)
++		return -1;
++
++	if (perf_pmus__num_core_pmus() > 1 && pmu->cpus &&
++	    !perf_cpu_map__is_empty(pmu->cpus)) {
++		for_each_set_bit(c, aff->orig_cpus, aff->cpu_set_bits) {
++			struct perf_cpu pc = { .cpu = (int)c };
++
++			if (!perf_cpu_map__has(pmu->cpus, pc)) {
++				*cpu1 = (int)c;
++				break;
++			}
++		}
++		*ev_cpu = -1;
++	} else {
++		for_each_set_bit(c, aff->orig_cpus, aff->cpu_set_bits) {
++			if ((int)c != *cpu0) {
++				*cpu1 = (int)c;
++				break;
++			}
++		}
++		*ev_cpu = *cpu0;
++	}
++
++	return *cpu1 >= 0 ? 0 : -1;
++}
++
++static int test_one_pmu_mux_migration(const struct perf_pmu *pmu,
++				      struct affinity *aff)
++{
++	enum { NR_FLEX = 12, NR_CHECK = 14 };
++	struct read_times before[NR_CHECK], after[NR_CHECK];
++	int flex_fds[NR_FLEX];
++	int leader_fd = -1, sib_fd = -1, dis_sib_fd = -1;
++	int cpu0 = -1, cpu1 = -1, ev_cpu = -1;
++	int ret = TEST_FAIL;
++
++	for (int i = 0; i < NR_FLEX; i++)
++		flex_fds[i] = -1;
++
++	if (pick_pmu_and_other_cpu(pmu, aff, &cpu0, &cpu1, &ev_cpu) < 0 ||
++	    affinity__set(aff, cpu0) < 0)
++		return TEST_SKIP;
++
++	for (int i = 0; i < NR_FLEX; i++) {
++		flex_fds[i] = open_core_pmu_event(pmu, 0, ev_cpu, -1, false);
++		if (flex_fds[i] < 0) {
++			ret = TEST_SKIP;
++			goto out;
++		}
++	}
++
++	leader_fd = open_core_pmu_event(pmu, 0, ev_cpu, -1, false);
++	if (leader_fd < 0) {
++		ret = TEST_SKIP;
++		goto out;
++	}
++	sib_fd = open_core_pmu_event(pmu, 0, ev_cpu, leader_fd, false);
++	dis_sib_fd = open_core_pmu_event(pmu, 0, ev_cpu, leader_fd, true);
++	if (sib_fd < 0 || dis_sib_fd < 0) {
++		ret = TEST_SKIP;
++		goto out;
++	}
++
++	if (ioctl(dis_sib_fd, PERF_EVENT_IOC_ENABLE, 0) < 0)
++		goto out;
++
++	burn_user_ms(30);
++
++	/* Detach leader while group may be INACTIVE to exercise sibling promotion. */
++	close(leader_fd);
++	leader_fd = -1;
++	burn_user_ms(10);
++
++	if (affinity__set(aff, cpu1) < 0)
++		goto out;
++
++	for (int i = 0; i < NR_FLEX; i++) {
++		if (read_times(flex_fds[i], &before[i]) < 0)
++			goto out;
++	}
++	if (read_times(sib_fd, &before[NR_FLEX]) < 0 ||
++	    read_times(dis_sib_fd, &before[NR_FLEX + 1]) < 0)
++		goto out;
++
++	burn_user_ms(20);
++
++	for (int i = 0; i < NR_FLEX; i++) {
++		if (read_times(flex_fds[i], &after[i]) < 0)
++			goto out;
++	}
++	if (read_times(sib_fd, &after[NR_FLEX]) < 0 ||
++	    read_times(dis_sib_fd, &after[NR_FLEX + 1]) < 0)
++		goto out;
++
++	for (int i = 0; i < NR_CHECK; i++) {
++		if (before[i].ena == 0) {
++			pr_debug("FAILED: %s event %d accrued 0 enabled time on CPU %d\n",
++				 pmu->name, i, cpu0);
++			goto out;
++		}
++		if (after[i].ena != before[i].ena || after[i].run != before[i].run) {
++			pr_debug("FAILED: %s event %d CPU %d: %" PRIu64 " -> %" PRIu64 "\n",
++				 pmu->name, i, cpu1, before[i].ena, after[i].ena);
++			goto out;
++		}
++	}
++
++	ret = TEST_OK;
++out:
++	for (int i = 0; i < NR_FLEX; i++) {
++		if (flex_fds[i] >= 0)
++			close(flex_fds[i]);
++	}
++	if (leader_fd >= 0)
++		close(leader_fd);
++	if (sib_fd >= 0)
++		close(sib_fd);
++	if (dis_sib_fd >= 0)
++		close(dis_sib_fd);
++	return ret;
++}
++
++/*
++ * Verify that flexible events and groups in PERF_EVENT_STATE_INACTIVE (on
++ * epc->flexible_active), including promoted group siblings after leader
++ * close, transition back to PERF_EVENT_STATE_ON on sched_out and do not accrue
++ * enabled time after migrating to a filtered-out CPU across all core PMUs.
++ */
++static int test__event_times_mux_migration(struct test_suite *test __maybe_unused,
++					   int subtest __maybe_unused)
++{
++	struct perf_pmu *pmu = NULL;
++	struct affinity aff = {};
++	int tested = 0;
++	int ret = TEST_SKIP;
++
++	if (affinity__setup(&aff) < 0)
++		return TEST_SKIP;
++
++	while ((pmu = perf_pmus__scan_core(pmu)) != NULL) {
++		int err = test_one_pmu_mux_migration(pmu, &aff);
++
++		if (err == TEST_FAIL) {
++			ret = TEST_FAIL;
++			goto out;
++		}
++		if (err == TEST_OK)
++			tested++;
++	}
++
++	if (tested > 0)
++		ret = TEST_OK;
++out:
++	affinity__cleanup(&aff);
++	return ret;
++}
++
++static int test_one_pmu_pinned_blocked_and_rollback(const struct perf_pmu *pmu,
++						    struct affinity *aff)
++{
++	enum { NR_PIN_SIBS = 20, NR_BLOCKERS = 2 };
++	struct read_times rt, before_l, after_l, before_s, after_s;
++	int pin_fd = -1, flex_leader = -1, flex_dis_sib = -1;
++	int pin_leader = -1, pin_dis_sib = -1;
++	int pin_sibs[NR_PIN_SIBS], blockers[NR_BLOCKERS];
++	int cpu0 = -1, cpu1 = -1, ev_cpu = -1, nr_sibs = 0;
++	bool leader_error = false, rollback_checked = false;
++	int ret = TEST_FAIL;
++	ssize_t n;
++
++	for (int i = 0; i < NR_PIN_SIBS; i++)
++		pin_sibs[i] = -1;
++	for (int i = 0; i < NR_BLOCKERS; i++)
++		blockers[i] = -1;
++
++	if (pick_pmu_and_other_cpu(pmu, aff, &cpu0, &cpu1, &ev_cpu) < 0 ||
++	    affinity__set(aff, cpu0) < 0)
++		return TEST_SKIP;
++
++	/*
++	 * Part 1: Hold the PMU with a pinned exclusive event so a flexible
++	 * group stays in PERF_EVENT_STATE_INACTIVE, then enable a disabled
++	 * sibling and verify it matches the INACTIVE leader and stops accruing
++	 * enabled time after migrating to a filtered-out CPU.
++	 */
++	pin_fd = open_core_pmu_event_opts(pmu, 0, ev_cpu, -1, false, true, true);
++	if (pin_fd < 0) {
++		ret = TEST_SKIP;
++		goto out;
++	}
++	burn_user_ms(10);
++	if (read_times(pin_fd, &rt) < 0 || rt.run == 0) {
++		ret = TEST_SKIP;
++		goto out;
++	}
++
++	flex_leader = open_core_pmu_event(pmu, 0, ev_cpu, -1, false);
++	if (flex_leader < 0) {
++		ret = TEST_SKIP;
++		goto out;
++	}
++	flex_dis_sib = open_core_pmu_event(pmu, 0, ev_cpu, flex_leader, true);
++	if (flex_dis_sib < 0) {
++		ret = TEST_SKIP;
++		goto out;
++	}
++
++	burn_user_ms(15);
++	if (read_times(flex_leader, &before_l) < 0 ||
++	    read_times(flex_dis_sib, &before_s) < 0)
++		goto out;
++	if (before_l.ena == 0 || before_l.run != 0 ||
++	    before_s.ena != 0 || before_s.run != 0) {
++		pr_debug("FAILED: %s pre-enable: %" PRIu64 "/%" PRIu64 " %" PRIu64 "/%" PRIu64 "\n",
++			 pmu->name, before_l.ena, before_l.run,
++			 before_s.ena, before_s.run);
++		goto out;
++	}
++
++	if (ioctl(flex_dis_sib, PERF_EVENT_IOC_ENABLE, 0) < 0)
++		goto out;
++	burn_user_ms(20);
++	if (read_times(flex_dis_sib, &after_s) < 0)
++		goto out;
++	if (after_s.ena == 0 || after_s.run != 0) {
++		pr_debug("FAILED: %s INACTIVE sibling enable: ena=%" PRIu64 " run=%" PRIu64 "\n",
++			 pmu->name, after_s.ena, after_s.run);
++		goto out;
++	}
++
++	if (affinity__set(aff, cpu1) < 0 ||
++	    read_times(flex_leader, &before_l) < 0 ||
++	    read_times(flex_dis_sib, &before_s) < 0)
++		goto out;
++	burn_user_ms(20);
++	if (read_times(flex_leader, &after_l) < 0 ||
++	    read_times(flex_dis_sib, &after_s) < 0)
++		goto out;
++	if (after_l.ena != before_l.ena || after_l.run != before_l.run ||
++	    after_s.ena != before_s.ena || after_s.run != before_s.run) {
++		pr_debug("FAILED: %s pinned-blocked filtered CPU %d advanced\n",
++			 pmu->name, cpu1);
++		goto out;
++	}
++
++	close(flex_dis_sib);
++	flex_dis_sib = -1;
++	close(flex_leader);
++	flex_leader = -1;
++	close(pin_fd);
++	pin_fd = -1;
++
++	/*
++	 * Part 2: Trigger group_sched_in() rollback of a pinned group
++	 * (including a disabled tail sibling). Verify rolled-back siblings stay
++	 * ON (not INACTIVE) and the disabled sibling stays OFF after
++	 * re-enabling the leader on a filtered CPU and after detaching the
++	 * leader.
++	 *
++	 * PMUs validate group size at perf_event_open() time, so grow the
++	 * group until another sibling is rejected (or a cap is hit), keeping
++	 * room for the disabled tail sibling. Earlier pinned blocker events
++	 * hold counters so the group passes validation but cannot be
++	 * scheduled. Part 2 is optional: if it can't be set up, the Part 1
++	 * result stands.
++	 */
++	if (affinity__set(aff, cpu0) < 0)
++		goto out;
++
++	for (int i = 0; i < NR_BLOCKERS; i++) {
++		blockers[i] = open_core_pmu_event_opts(pmu, 0, ev_cpu, -1, false, true, false);
++		if (blockers[i] < 0)
++			goto done;
++	}
++	pin_leader = open_core_pmu_event_opts(pmu, 0, ev_cpu, -1, true, true, false);
++	if (pin_leader < 0)
++		goto done;
++	for (; nr_sibs < NR_PIN_SIBS; nr_sibs++) {
++		int fd = open_core_pmu_event(pmu, 0, ev_cpu, pin_leader, false);
++
++		if (fd < 0)
++			break;
++		pin_sibs[nr_sibs] = fd;
++	}
++	if (nr_sibs < NR_PIN_SIBS && nr_sibs > 0) {
++		/* Make room for the disabled tail sibling. */
++		nr_sibs--;
++		close(pin_sibs[nr_sibs]);
++		pin_sibs[nr_sibs] = -1;
++	}
++	if (nr_sibs == 0)
++		goto done;
++	pin_dis_sib = open_core_pmu_event(pmu, 0, ev_cpu, pin_leader, true);
++	if (pin_dis_sib < 0)
++		goto done;
++
++	if (ioctl(pin_leader, PERF_EVENT_IOC_ENABLE, 0) < 0)
++		goto out;
++	burn_user_ms(15);
++
++	/* read() returns 0 (EOF) for an event in PERF_EVENT_STATE_ERROR. */
++	n = read(pin_leader, &rt, sizeof(rt));
++	if (n == 0) {
++		leader_error = true;
++		rt.ena = rt.run = 0;
++	} else if (n != (ssize_t)sizeof(rt)) {
++		goto out;
++	}
++	if (leader_error || rt.run == 0) {
++		if (rt.ena != 0) {
++			pr_debug("FAILED: %s pinned ERROR leader accrued ena=%" PRIu64 "\n",
++				 pmu->name, rt.ena);
++			goto out;
++		}
++		for (int i = 0; i < nr_sibs; i++) {
++			if (read_times(pin_sibs[i], &rt) < 0)
++				goto out;
++			if (rt.ena != 0 || rt.run != 0) {
++				pr_debug("FAILED: %s rollback sib %d: %" PRIu64 "/%" PRIu64 "\n",
++					 pmu->name, i, rt.ena, rt.run);
++				goto out;
++			}
++		}
++		if (read_times(pin_dis_sib, &rt) < 0 || rt.ena != 0 || rt.run != 0) {
++			pr_debug("FAILED: %s rollback dis sib: ena=%" PRIu64 " run=%" PRIu64 "\n",
++				 pmu->name, rt.ena, rt.run);
++			goto out;
++		}
++
++		/*
++		 * Re-enable leader while filtered out on cpu1: moves leader
++		 * ERROR -> ON; siblings must remain ON/OFF and accrue 0 time.
++		 */
++		if (affinity__set(aff, cpu1) < 0 ||
++		    ioctl(pin_leader, PERF_EVENT_IOC_ENABLE, 0) < 0)
++			goto out;
++		burn_user_ms(20);
++
++		for (int i = 0; i < nr_sibs; i++) {
++			if (read_times(pin_sibs[i], &rt) < 0)
++				goto out;
++			if (rt.ena != 0 || rt.run != 0) {
++				pr_debug("FAILED: %s filtered CPU %d sib %d: ena=%" PRIu64 "\n",
++					 pmu->name, cpu1, i, rt.ena);
++				goto out;
++			}
++		}
++		if (read_times(pin_dis_sib, &rt) < 0 || rt.ena != 0 || rt.run != 0) {
++			pr_debug("FAILED: %s filtered CPU %d dis sib: ena=%" PRIu64 "\n",
++				 pmu->name, cpu1, rt.ena);
++			goto out;
++		}
++
++		/*
++		 * Detach leader on cpu1, then return to cpu0: disabled tail
++		 * sibling must still be OFF and accrue 0 enabled/running time.
++		 */
++		close(pin_leader);
++		pin_leader = -1;
++		burn_user_ms(15);
++		if (read_times(pin_sibs[0], &rt) < 0 || rt.ena != 0 || rt.run != 0) {
++			pr_debug("FAILED: %s promoted sib CPU %d: ena=%" PRIu64 "\n",
++				 pmu->name, cpu1, rt.ena);
++			goto out;
++		}
++
++		if (affinity__set(aff, cpu0) < 0)
++			goto out;
++		burn_user_ms(15);
++		if (read_times(pin_dis_sib, &rt) < 0 || rt.ena != 0 || rt.run != 0) {
++			pr_debug("FAILED: %s tail sib enabled: ena=%" PRIu64 " run=%" PRIu64 "\n",
++				 pmu->name, rt.ena, rt.run);
++			goto out;
++		}
++		rollback_checked = true;
++	}
++
++done:
++	if (!rollback_checked)
++		pr_debug("%s: pinned group rollback not triggered, checks skipped\n", pmu->name);
++	ret = TEST_OK;
++out:
++	if (flex_dis_sib >= 0)
++		close(flex_dis_sib);
++	if (flex_leader >= 0)
++		close(flex_leader);
++	if (pin_fd >= 0)
++		close(pin_fd);
++	if (pin_dis_sib >= 0)
++		close(pin_dis_sib);
++	for (int i = 0; i < NR_PIN_SIBS; i++) {
++		if (pin_sibs[i] >= 0)
++			close(pin_sibs[i]);
++	}
++	if (pin_leader >= 0)
++		close(pin_leader);
++	for (int i = 0; i < NR_BLOCKERS; i++) {
++		if (blockers[i] >= 0)
++			close(blockers[i]);
++	}
++	return ret;
++}
++
++/*
++ * Verify enabling a disabled sibling while its group leader is INACTIVE
++ * (blocked by a pinned exclusive event) and partial group_sched_in() rollback
++ * of an oversized pinned group across all core PMUs.
++ */
++static int test__event_times_pinned_rollback(struct test_suite *test __maybe_unused,
++					     int subtest __maybe_unused)
++{
++	struct perf_pmu *pmu = NULL;
++	struct affinity aff = {};
++	int tested = 0;
++	int ret = TEST_SKIP;
++
++	if (affinity__setup(&aff) < 0)
++		return TEST_SKIP;
++
++	while ((pmu = perf_pmus__scan_core(pmu)) != NULL) {
++		int err = test_one_pmu_pinned_blocked_and_rollback(pmu, &aff);
++
++		if (err == TEST_FAIL) {
++			ret = TEST_FAIL;
++			goto out;
++		}
++		if (err == TEST_OK)
++			tested++;
++	}
++
++	if (tested > 0)
++		ret = TEST_OK;
++out:
++	affinity__cleanup(&aff);
++	return ret;
++}
++
++static struct test_case tests__event_times[] = {
++	TEST_CASE("Basic event times", event_times),
++	TEST_CASE_REASON("Task and CPU filtered event times",
++			 event_times_task_and_cpu,
++			 "permissions or <2 allowed CPUs"),
++	TEST_CASE_REASON("Hybrid PMU filtered event times",
++			 event_times_hybrid,
++			 "not hybrid or permissions"),
++	TEST_CASE_REASON("Multiplexed and group filtered event times",
++			 event_times_mux_migration,
++			 "no hardware PMU or <2 allowed CPUs"),
++	TEST_CASE_REASON("Pinned-blocked and group rollback event times",
++			 event_times_pinned_rollback,
++			 "no hardware PMU or <2 allowed CPUs"),
++	{	.name = NULL, }
++};
++
++struct test_suite suite__event_times = {
++	.desc = "Event times",
++	.test_cases = tests__event_times,
++};
+diff --git a/tools/perf/util/affinity.c b/tools/perf/util/affinity.c
+index 6c64b5f69a4e..e610eb959347 100644
+--- a/tools/perf/util/affinity.c
++++ b/tools/perf/util/affinity.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /* Manage affinity to optimize IPIs inside the kernel perf API. */
+ #define _GNU_SOURCE 1
++#include <errno.h>
+ #include <sched.h>
+ #include <stdlib.h>
+ #include <linux/bitmap.h>
+@@ -10,73 +11,98 @@
+ #include "cpumap.h"
+ #include "affinity.h"
+ 
+-static int get_cpu_set_size(void)
++static size_t get_cpu_set_bits(void)
+ {
+-	int sz = cpu__max_cpu().cpu + 8 - 1;
++	int max_cpu = cpu__max_cpu().cpu;
++	size_t bits = max_cpu > 0 ? (size_t)max_cpu : 0;
++
+ 	/*
+ 	 * sched_getaffinity doesn't like masks smaller than the kernel.
+-	 * Hopefully that's big enough.
++	 * Start at >= 4096 bits, aligned to BITS_PER_LONG so bitmap_zalloc()
++	 * matches the exact byte size passed to sched_{get,set}affinity().
+ 	 */
+-	if (sz < 4096)
+-		sz = 4096;
+-	return sz / 8;
++	if (bits < 4096)
++		bits = 4096;
++	return BITS_TO_LONGS(bits) * BITS_PER_LONG;
+ }
+ 
+ int affinity__setup(struct affinity *a)
+ {
+-	int cpu_set_size = get_cpu_set_size();
++	size_t bits = get_cpu_set_bits();
+ 
+-	a->orig_cpus = bitmap_zalloc(cpu_set_size * 8);
+-	if (!a->orig_cpus)
+-		return -1;
+-	sched_getaffinity(0, cpu_set_size, (cpu_set_t *)a->orig_cpus);
+-	a->sched_cpus = bitmap_zalloc(cpu_set_size * 8);
++	*a = (struct affinity){};
++	for (;;) {
++		unsigned long *orig = bitmap_zalloc(bits);
++
++		if (!orig)
++			return -1;
++		if (sched_getaffinity(0, bits / 8, (cpu_set_t *)orig) == 0) {
++			a->orig_cpus = orig;
++			break;
++		}
++		zfree(&orig);
++		if (errno != EINVAL || bits >= (1U << 20))
++			return -1;
++		bits <<= 1;
++	}
++
++	a->sched_cpus = bitmap_zalloc(bits);
+ 	if (!a->sched_cpus) {
+ 		zfree(&a->orig_cpus);
+ 		return -1;
+ 	}
+-	bitmap_zero((unsigned long *)a->sched_cpus, cpu_set_size);
+-	a->changed = false;
++	a->cpu_set_bits = bits;
+ 	return 0;
+ }
+ 
++bool affinity__has_cpu(const struct affinity *a, int cpu)
++{
++	return a && a->orig_cpus && cpu >= 0 &&
++	       (size_t)cpu < a->cpu_set_bits && test_bit(cpu, a->orig_cpus);
++}
++
  /*
-  * The normal states are:
-  *
-- *            ACTIVE    --.
-- *               ^        |
-- *               |        |
-- *       sched_{in,out}() |
-- *               |        |
-- *               v        |
-- *      ,---> INACTIVE  --+ <-.
-- *      |                 |   |
-- *      |                {dis,en}able()
-- *   sched_in()           |   |
-- *      |       OFF    <--' --+
-- *      |                     |
-- *      `--->  ERROR    ------'
-+ *                 OFF <----disable()---.
-+ *                  |         |         |
-+ *    .----------enable()     |         |
-+ *    |             |  .------'         |
-+ *    |             v /                 |
-+ *  ERROR           ON <----------.     |
-+ *    ^             |             |     |
-+ *    |         sched_in()  sched_out() |
-+ *    |             |             |     |
-+ *    +-(no space)--+             |     |
-+ *    |             |             |     |
-+ *    v             v             |     |
-+ *  INACTIVE      ACTIVE          |     |
-+ *    |             |             |     |
-+ *    '-------------+-------------+-----'
-  *
-  * That is:
-  *
-- * sched_in:       INACTIVE          -> {ACTIVE,ERROR}
-- * sched_out:      ACTIVE            -> INACTIVE
-- * disable:        {ACTIVE,INACTIVE} -> OFF
-- * enable:         {OFF,ERROR}       -> INACTIVE
-+ * sched_in:       ON                   -> {ERROR,INACTIVE,ACTIVE}
-+ * sched_out:      {INACTIVE,ACTIVE}    -> ON
-+ * disable:        {ON,INACTIVE,ACTIVE} -> OFF
-+ * enable:         {OFF,ERROR}          -> ON
-  *
-- * Where {OFF,ERROR} are disabled states.
-+ * Where {ON,INACTIVE,ACTIVE} are enabled states and {OFF,ERROR} are disabled
-+ * states.
-+ *
-+ * ON differs from INACTIVE as enabled time only increases for INACTIVE and
-+ * ACTIVE events, running time only increases for ACTIVE events. A filter,
-+ * such as the task, cgroup, CPU, or PMU an event should be scheduled on, can
-+ * cause an event during sched_in to remain in the ON state, while lack of
-+ * counters or exclusivity constraints move pinned events to ERROR and
-+ * flexible events to INACTIVE.
-+ *
-+ * Additional special-case transitions not shown above:
-+ *
-+ *  - sched_out() with pending_disable moves {INACTIVE,ACTIVE} directly to OFF;
-+ *
-+ *  - enable() of a group sibling whose leader is INACTIVE moves it directly
-+ *    to INACTIVE;
-+ *
-+ *  - detaching a group sibling that requires a group leader (such as
-+ *    aux_output or PERF_EV_CAP_SIBLING) disables it into ERROR.
-  *
-  * Then we have the {EXIT,REVOKED,DEAD} states which are various shades of
-  * defunct events:
-@@ -682,9 +702,10 @@ enum perf_event_state {
- 	PERF_EVENT_STATE_REVOKED	= -4, /* pmu gone, must not touch */
- 	PERF_EVENT_STATE_EXIT		= -3, /* task died, still inherit */
- 	PERF_EVENT_STATE_ERROR		= -2, /* scheduling error, can enable */
--	PERF_EVENT_STATE_OFF		= -1,
--	PERF_EVENT_STATE_INACTIVE	=  0,
--	PERF_EVENT_STATE_ACTIVE		=  1,
-+	PERF_EVENT_STATE_OFF		= -1, /* regular disabled event */
-+	PERF_EVENT_STATE_ON		=  0, /* enabled but not scheduled */
-+	PERF_EVENT_STATE_INACTIVE	=  1, /* not scheduled due to lack of counters */
-+	PERF_EVENT_STATE_ACTIVE		=  2, /* scheduled and counting */
+  * perf_event_open does an IPI internally to the target CPU.
+  * It is more efficient to change perf's affinity to the target
+  * CPU and then set up all events on that CPU, so we amortize
+  * CPU communication.
+  */
+-void affinity__set(struct affinity *a, int cpu)
++int affinity__set(struct affinity *a, int cpu)
+ {
+-	int cpu_set_size = get_cpu_set_size();
++	int err;
+ 
+ 	/*
+ 	 * Return:
+-	 * - if cpu is -1
++	 * - if cpu is < 0 (e.g. -1)
+ 	 * - restrict out of bound access to sched_cpus
+ 	 */
+-	if (cpu == -1 || ((cpu >= (cpu_set_size * 8))))
+-		return;
++	if (!a || !a->sched_cpus || cpu < 0 || (size_t)cpu >= a->cpu_set_bits)
++		return -1;
+ 
+-	a->changed = true;
+ 	__set_bit(cpu, a->sched_cpus);
+ 	/*
+-	 * We ignore errors because affinity is just an optimization.
+-	 * This could happen for example with isolated CPUs or cpusets.
+-	 * In this case the IPIs inside the kernel's perf API still work.
++	 * Callers such as evlist ignore errors because affinity is just an
++	 * optimization (for example with isolated CPUs or cpusets, where IPIs
++	 * inside the kernel's perf API still work), while tests may check the
++	 * return value.
+ 	 */
+-	sched_setaffinity(0, cpu_set_size, (cpu_set_t *)a->sched_cpus);
++	err = sched_setaffinity(0, a->cpu_set_bits / 8, (cpu_set_t *)a->sched_cpus);
+ 	__clear_bit(cpu, a->sched_cpus);
++	if (err)
++		return -1;
++
++	a->changed = true;
++	return 0;
+ }
+ 
+ static void __affinity__cleanup(struct affinity *a)
+ {
+-	int cpu_set_size = get_cpu_set_size();
+-
+-	if (a->changed)
+-		sched_setaffinity(0, cpu_set_size, (cpu_set_t *)a->orig_cpus);
++	if (a->changed && a->orig_cpus)
++		sched_setaffinity(0, a->cpu_set_bits / 8, (cpu_set_t *)a->orig_cpus);
+ 	zfree(&a->sched_cpus);
+ 	zfree(&a->orig_cpus);
++	a->cpu_set_bits = 0;
++	a->changed = false;
+ }
+ 
+ void affinity__cleanup(struct affinity *a)
+@@ -87,17 +113,25 @@ void affinity__cleanup(struct affinity *a)
+ 
+ void cpu_map__set_affinity(const struct perf_cpu_map *cpumap)
+ {
+-	int cpu_set_size = get_cpu_set_size();
+-	unsigned long *cpuset = bitmap_zalloc(cpu_set_size * 8);
++	size_t bits = get_cpu_set_bits();
++	unsigned long *cpuset;
+ 	struct perf_cpu cpu;
+ 	unsigned int idx;
+ 
++	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpumap) {
++		if (cpu.cpu >= 0 && (size_t)cpu.cpu >= bits)
++			bits = BITS_TO_LONGS((size_t)cpu.cpu + 1) * BITS_PER_LONG;
++	}
++
++	cpuset = bitmap_zalloc(bits);
+ 	if (!cpuset)
+ 		return;
+ 
+-	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpumap)
+-		__set_bit(cpu.cpu, cpuset);
++	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpumap) {
++		if (cpu.cpu >= 0)
++			__set_bit(cpu.cpu, cpuset);
++	}
+ 
+-	sched_setaffinity(0, cpu_set_size, (cpu_set_t *)cpuset);
++	sched_setaffinity(0, bits / 8, (cpu_set_t *)cpuset);
+ 	zfree(&cpuset);
+ }
+diff --git a/tools/perf/util/affinity.h b/tools/perf/util/affinity.h
+index 7341194b2298..d21028e2465f 100644
+--- a/tools/perf/util/affinity.h
++++ b/tools/perf/util/affinity.h
+@@ -3,16 +3,19 @@
+ #define PERF_AFFINITY_H 1
+ 
+ #include <stdbool.h>
++#include <stddef.h>
+ 
+ struct perf_cpu_map;
+ struct affinity {
+ 	unsigned long *orig_cpus;
+ 	unsigned long *sched_cpus;
++	size_t cpu_set_bits;
+ 	bool changed;
  };
  
- struct file;
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 366fca000ff0..c67d346206a4 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -2023,7 +2023,7 @@ list_add_event(struct perf_event *event, struct perf_event_context *ctx)
- static inline void perf_event__state_init(struct perf_event *event)
- {
- 	event->state = event->attr.disabled ? PERF_EVENT_STATE_OFF :
--					      PERF_EVENT_STATE_INACTIVE;
-+					      PERF_EVENT_STATE_ON;
- }
- 
- static int __perf_event_read_size(u64 read_format, int nr_siblings)
-@@ -2373,6 +2373,8 @@ static void perf_promote_sibling_to_leader(struct perf_event *sibling,
- 		add_event_to_groups(sibling, ctx);
- 
- 		if (sibling->state == PERF_EVENT_STATE_ACTIVE)
-+			list_add(&sibling->active_list, get_event_list(sibling));
-+		else if (sibling->state == PERF_EVENT_STATE_INACTIVE)
- 			list_add_tail(&sibling->active_list, get_event_list(sibling));
- 	}
- 
-@@ -2473,14 +2475,15 @@ event_sched_out(struct perf_event *event, struct perf_event_context *ctx)
- {
- 	struct perf_event_pmu_context *epc = event->pmu_ctx;
- 	struct perf_cpu_pmu_context *cpc = this_cpc(epc->pmu);
--	enum perf_event_state state = PERF_EVENT_STATE_INACTIVE;
-+	enum perf_event_state state = PERF_EVENT_STATE_ON;
-+	bool active = (event->state == PERF_EVENT_STATE_ACTIVE);
- 
- 	// XXX cpc serialization, probably per-cpu IRQ disabled
- 
- 	WARN_ON_ONCE(event->ctx != ctx);
- 	lockdep_assert_held(&ctx->lock);
- 
--	if (event->state != PERF_EVENT_STATE_ACTIVE)
-+	if (event->state < PERF_EVENT_STATE_INACTIVE)
- 		return;
- 
- 	/*
-@@ -2490,10 +2493,11 @@ event_sched_out(struct perf_event *event, struct perf_event_context *ctx)
- 	 */
- 	list_del_init(&event->active_list);
- 
--	perf_pmu_disable(event->pmu);
--
--	event->pmu->del(event, 0);
--	event->oncpu = -1;
-+	if (active) {
-+		perf_pmu_disable(event->pmu);
-+		event->pmu->del(event, 0);
-+		event->oncpu = -1;
-+	}
- 
- 	if (event->pending_disable) {
- 		event->pending_disable = 0;
-@@ -2503,16 +2507,23 @@ event_sched_out(struct perf_event *event, struct perf_event_context *ctx)
- 
- 	perf_event_set_state(event, state);
- 
--	if (!is_software_event(event))
--		cpc->active_oncpu--;
--	if (is_event_in_freq_mode(event)) {
--		ctx->nr_freq--;
--		epc->nr_freq--;
--	}
--	if (event->attr.exclusive || !cpc->active_oncpu)
--		cpc->exclusive = 0;
-+	if (active) {
-+		if (!is_software_event(event))
-+			cpc->active_oncpu--;
-+		if (is_event_in_freq_mode(event)) {
-+			ctx->nr_freq--;
-+			epc->nr_freq--;
-+		}
-+		if (event->attr.exclusive || !cpc->active_oncpu)
-+			cpc->exclusive = 0;
- 
--	perf_pmu_enable(event->pmu);
-+		perf_pmu_enable(event->pmu);
-+	} else {
-+		/*
-+		 * active events get this through ->del().
-+		 */
-+		perf_event_update_userpage(event);
-+	}
- }
- 
- static void
-@@ -2520,7 +2531,7 @@ group_sched_out(struct perf_event *group_event, struct perf_event_context *ctx)
- {
- 	struct perf_event *event;
- 
--	if (group_event->state != PERF_EVENT_STATE_ACTIVE)
-+	if (group_event->state < PERF_EVENT_STATE_INACTIVE)
- 		return;
- 
- 	perf_assert_pmu_disabled(group_event->pmu_ctx->pmu);
-@@ -2702,7 +2713,7 @@ static void __perf_event_disable(struct perf_event *event,
- 				 struct perf_event_context *ctx,
- 				 void *info)
- {
--	if (event->state < PERF_EVENT_STATE_INACTIVE)
-+	if (event->state < PERF_EVENT_STATE_ON)
- 		return;
- 
- 	perf_pmu_disable(event->pmu_ctx->pmu);
-@@ -2716,8 +2727,7 @@ static void __perf_event_disable(struct perf_event *event,
- 		group_sched_out(event, ctx);
- 
- 	/*
--	 * But only mark the leader OFF; the siblings will remain
--	 * INACTIVE.
-+	 * But only mark the leader OFF; the siblings will remain ON.
- 	 */
- 	__event_disable(event, ctx, PERF_EVENT_STATE_OFF);
- 
-@@ -2859,7 +2869,7 @@ event_sched_in(struct perf_event *event, struct perf_event_context *ctx)
- 	perf_log_itrace_start(event);
- 
- 	if (event->pmu->add(event, PERF_EF_START)) {
--		perf_event_set_state(event, PERF_EVENT_STATE_INACTIVE);
-+		perf_event_set_state(event, PERF_EVENT_STATE_ON);
- 		event->oncpu = -1;
- 		ret = -EAGAIN;
- 		goto out;
-@@ -2886,7 +2896,7 @@ group_sched_in(struct perf_event *group_event, struct perf_event_context *ctx)
- 	struct perf_event *event, *partial_group = NULL;
- 	struct pmu *pmu = group_event->pmu_ctx->pmu;
- 
--	if (group_event->state == PERF_EVENT_STATE_OFF)
-+	if (group_event->state <= PERF_EVENT_STATE_OFF)
- 		return 0;
- 
- 	pmu->start_txn(pmu, PERF_PMU_TXN_ADD);
-@@ -3261,13 +3271,13 @@ static void __perf_event_enable(struct perf_event *event,
- 	struct perf_event *leader = event->group_leader;
- 	struct perf_event_context *task_ctx;
- 
--	if (event->state >= PERF_EVENT_STATE_INACTIVE ||
-+	if (event->state >= PERF_EVENT_STATE_ON ||
- 	    event->state <= PERF_EVENT_STATE_ERROR)
- 		return;
- 
- 	ctx_time_freeze(cpuctx, ctx);
- 
--	perf_event_set_state(event, PERF_EVENT_STATE_INACTIVE);
-+	perf_event_set_state(event, PERF_EVENT_STATE_ON);
- 	perf_cgroup_event_enable(event, ctx);
- 
- 	if (!ctx->is_active)
-@@ -3278,10 +3288,17 @@ static void __perf_event_enable(struct perf_event *event,
- 
- 	/*
- 	 * If the event is in a group and isn't the group leader,
--	 * then don't put it on unless the group is on.
--	 */
--	if (leader != event && leader->state != PERF_EVENT_STATE_ACTIVE)
-+	 * then don't put it on unless the group is on. If the leader
-+	 * is INACTIVE (waiting for counters), match its state so the
-+	 * sibling accrues enabled time with the group.
-+	 */
-+	if (leader != event && leader->state != PERF_EVENT_STATE_ACTIVE) {
-+		if (leader->state == PERF_EVENT_STATE_INACTIVE) {
-+			perf_event_set_state(event, PERF_EVENT_STATE_INACTIVE);
-+			perf_event_update_userpage(event);
-+		}
- 		return;
-+	}
- 
- 	task_ctx = cpuctx->task_ctx;
- 	if (ctx->task)
-@@ -3304,7 +3321,7 @@ static void _perf_event_enable(struct perf_event *event)
- 	struct perf_event_context *ctx = event->ctx;
- 
- 	raw_spin_lock_irq(&ctx->lock);
--	if (event->state >= PERF_EVENT_STATE_INACTIVE ||
-+	if (event->state >= PERF_EVENT_STATE_ON ||
- 	    event->state <  PERF_EVENT_STATE_ERROR) {
- out:
- 		raw_spin_unlock_irq(&ctx->lock);
-@@ -4107,26 +4124,27 @@ static noinline int visit_groups_merge(struct perf_event_context *ctx,
-  *
-  * IOW, we must not miss EVENT_TIME edges.
-  */
--static inline bool event_update_userpage(struct perf_event *event)
-+static inline void event_set_inactive(struct perf_event *event)
- {
-+	perf_event_set_state(event, PERF_EVENT_STATE_INACTIVE);
-+
- 	if (likely(!refcount_read(&event->mmap_count)))
--		return false;
-+		return;
- 
--	perf_event_update_time(event);
- 	perf_event_update_userpage(event);
--
--	return true;
- }
- 
--static inline void group_update_userpage(struct perf_event *group_event)
-+static inline void group_set_inactive(struct perf_event *group_event)
- {
- 	struct perf_event *event;
- 
--	if (!event_update_userpage(group_event))
--		return;
-+	event_set_inactive(group_event);
-+	for_each_sibling_event(event, group_event) {
-+		if (event->state <= PERF_EVENT_STATE_OFF)
-+			continue;
- 
--	for_each_sibling_event(event, group_event)
--		event_update_userpage(event);
-+		event_set_inactive(event);
-+	}
- }
- 
- struct merge_sched_data {
-@@ -4154,29 +4172,38 @@ static int merge_sched_in(struct perf_event *event, void *data)
- 	    !(msd->event_type & EVENT_GUEST))
- 		return 0;
- 
--	if (group_can_go_on(event, msd->can_add_hw)) {
--		if (!group_sched_in(event, ctx))
--			list_add_tail(&event->active_list, get_event_list(event));
-+	if (group_can_go_on(event, msd->can_add_hw) &&
-+	    !group_sched_in(event, ctx)) {
-+		list_add_tail(&event->active_list, get_event_list(event));
-+		return 0;
- 	}
- 
--	if (event->state == PERF_EVENT_STATE_INACTIVE) {
--		msd->can_add_hw = 0;
--		if (event->attr.pinned) {
--			perf_cgroup_event_disable(event, ctx);
--			perf_event_set_state(event, PERF_EVENT_STATE_ERROR);
-+	/*
-+	 * Partial group rollback in group_sched_in() may have consumed
-+	 * pending_disable and moved the event to OFF.
-+	 */
-+	if (event->state <= PERF_EVENT_STATE_OFF)
-+		return 0;
- 
--			if (*perf_event_fasync(event))
--				event->pending_kill = POLL_ERR;
-+	msd->can_add_hw = 0;
-+	if (event->attr.pinned) {
-+		perf_cgroup_event_disable(event, ctx);
-+		perf_event_set_state(event, PERF_EVENT_STATE_ERROR);
- 
--			event->pending_wakeup = 1;
--			irq_work_queue(&event->pending_irq);
--		} else {
--			struct perf_cpu_pmu_context *cpc = this_cpc(event->pmu_ctx->pmu);
-+		if (*perf_event_fasync(event))
-+			event->pending_kill = POLL_ERR;
- 
--			event->pmu_ctx->rotate_necessary = 1;
--			perf_mux_hrtimer_restart(cpc);
--			group_update_userpage(event);
--		}
-+		event->pending_wakeup = 1;
-+		irq_work_queue(&event->pending_irq);
-+	} else {
-+		struct perf_cpu_pmu_context *cpc = this_cpc(event->pmu_ctx->pmu);
-+
-+		event->pmu_ctx->rotate_necessary = 1;
-+		perf_mux_hrtimer_restart(cpc);
-+
-+		group_set_inactive(event);
-+		list_add_tail(&event->active_list,
-+			      &event->pmu_ctx->flexible_active);
- 	}
- 
- 	return 0;
-@@ -4702,10 +4729,10 @@ static int event_enable_on_exec(struct perf_event *event,
- 		return 0;
- 
- 	event->attr.enable_on_exec = 0;
--	if (event->state >= PERF_EVENT_STATE_INACTIVE)
-+	if (event->state >= PERF_EVENT_STATE_ON)
- 		return 0;
- 
--	perf_event_set_state(event, PERF_EVENT_STATE_INACTIVE);
-+	perf_event_set_state(event, PERF_EVENT_STATE_ON);
- 
- 	return 1;
- }
-@@ -5032,13 +5059,13 @@ static int perf_event_read(struct perf_event *event, bool group)
- 		preempt_enable();
- 		ret = data.ret;
- 
--	} else if (state == PERF_EVENT_STATE_INACTIVE) {
-+	} else if (state >= PERF_EVENT_STATE_ON) {
- 		struct perf_event_context *ctx = event->ctx;
- 		unsigned long flags;
- 
- 		raw_spin_lock_irqsave(&ctx->lock, flags);
--		state = event->state;
--		if (state != PERF_EVENT_STATE_INACTIVE) {
-+		if (event->state != state) {
-+			state = event->state;
- 			raw_spin_unlock_irqrestore(&ctx->lock, flags);
- 			goto again;
- 		}
-@@ -9155,7 +9182,7 @@ perf_iterate_ctx(struct perf_event_context *ctx,
- 
- 	list_for_each_entry_rcu(event, &ctx->event_list, event_entry) {
- 		if (!all) {
--			if (event->state < PERF_EVENT_STATE_INACTIVE)
-+			if (event->state < PERF_EVENT_STATE_ON)
- 				continue;
- 			if (!event_filter_match(event))
- 				continue;
-@@ -9179,7 +9206,7 @@ static void perf_iterate_sb_cpu(perf_iterate_f output, void *data)
- 		if (!smp_load_acquire(&event->ctx))
- 			continue;
- 
--		if (event->state < PERF_EVENT_STATE_INACTIVE)
-+		if (event->state < PERF_EVENT_STATE_ON)
- 			continue;
- 		if (!event_filter_match(event))
- 			continue;
-@@ -13554,7 +13581,7 @@ perf_event_alloc(struct perf_event_attr *attr, int cpu,
- 	event->ns		= get_pid_ns(task_active_pid_ns(current));
- 	event->id		= atomic64_inc_return(&perf_event_id);
- 
--	event->state		= PERF_EVENT_STATE_INACTIVE;
-+	event->state		= PERF_EVENT_STATE_ON;
- 
- 	if (parent_event)
- 		event->event_caps = parent_event->event_caps;
-@@ -14600,7 +14627,7 @@ static void __perf_pmu_install_event(struct pmu *pmu,
- 	event->pmu_ctx = epc;
- 
- 	if (event->state >= PERF_EVENT_STATE_OFF)
--		event->state = PERF_EVENT_STATE_INACTIVE;
-+		event->state = PERF_EVENT_STATE_ON;
- 	perf_install_in_context(ctx, event, cpu);
- 
- 	/*
-@@ -15038,8 +15065,8 @@ inherit_event(struct perf_event *parent_event,
- 	 * not its attr.disabled bit.  We hold the parent's mutex,
- 	 * so we won't race with perf_event_{en, dis}able_family.
- 	 */
--	if (parent_state >= PERF_EVENT_STATE_INACTIVE)
--		child_event->state = PERF_EVENT_STATE_INACTIVE;
-+	if (parent_state >= PERF_EVENT_STATE_ON)
-+		child_event->state = PERF_EVENT_STATE_ON;
- 	else
- 		child_event->state = PERF_EVENT_STATE_OFF;
+ void affinity__cleanup(struct affinity *a);
+-void affinity__set(struct affinity *a, int cpu);
++bool affinity__has_cpu(const struct affinity *a, int cpu);
++int affinity__set(struct affinity *a, int cpu);
+ int affinity__setup(struct affinity *a);
+ void cpu_map__set_affinity(const struct perf_cpu_map *cpumap);
  
 -- 
 2.56.1.915.g69d5ec7298-goog
