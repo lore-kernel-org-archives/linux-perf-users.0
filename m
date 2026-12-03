@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288900;
-	b=RmnpN2CTTT0fVX3/CayHZvuZ1cnzo491QcV5TtBt3yJjtQXmXOMj6dHSTlQcbNgW63Pc
-	 IXBj168Zao5LY4Im8Xh8mpnHL5pcfRG7kYMpyr1n7njEc7K0Bga0LaFbN3IKWFNfyly3f
-	 plqts9/I6YfFwrLYX51aVHsbcugPRjO62Me1uzJWDAlz+2xUs3JnHJwZNLqSw2Wxsp4Wu
-	 qb+COI4pcmLAvd458hxwKrcFzuFCo1aKFYWpzOjU/nDhQIbT3xiZnbShNgXg3r4iTomut
-	 d9tj8DiDztd+YNu6EfzDxkwhxPfWx59PDfCiNsQqPjVfx9Cm3Syyd9qIf8AKFfieM1A==
+	t=1796289228;
+	b=bomyuajbN3uWUWAWnIF3iwYlYHeItiABmI8Q4aqb9oQDKCeV9zuj0LylimmUW4vgihVE
+	 PexiF1KDUKo/+7YZmrbB+K2fg/CEC/37V+iPbUu+ZAcKt1xv/76cot9Qm5Hi4a6b7IVDy
+	 9Ok3J2WQio4RaOlfGzdZe/Hn4JvWKkO5olw0WWQ0vZQUItd0TWe5uxOdRYvnH72QKyHUE
+	 sB4P1r3kLELlWHkWsEVxSKibIMtXt78hp0x2JcS601jwApnJL23T1mnDCom0TOxZziGSk
+	 F2EJebObK12AKcLY+k/X850eQvrwJhwtjxLvBf/XaVECtDW1m2Dz8yD0gGF+Zw4+esQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289228;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=C9nZ+frO3WnGNYg8csgESuqiRYAS7EtFlaafYahIOFc=;
-	b=yK0ogoWrvGkDtGjTXrMkjmCBH6ybhxEZThaxDitGoE/ltTpsWkwRcBX0/0ex2HCeVXwj
-	 XItGIKZutb7tQB5NqYLR1wSNMg/VzQ3yFobajxkW961HZTr9SwcLh7rjbxN8vp2jIqSCV
-	 /iez7ZC6sY5O+q8oqV/gfMqytkSvW8bx1kdU+gGtgUcmDXkxB/jdGwWi3/8bholW5Zi1R
-	 raWFX5JCgogl20woLmw1t7S8dGfVwU3csvd3/BFY2h9Wyi16RWz1m5MYO8YrjMffXqBBP
-	 B7Xv/JGKdGbCY3w1G2OnYeqTUhad3rsM/eRxMu7l2TVzshR5BvO+LGxJlCzqED9tbtw==
+	bh=v8rgdqAFwY3bkJ+2O/YiyiBbZC6LIPeQ0rNhky+C6ug=;
+	b=1koScHSrWc3PqeTC7uJyGsrHX+wrDUiU0BdmfpaTRmsJO83jglTQl8HZT1cLdjD4Ikgi
+	 qdaqhTYWCEBikBcx5IPiY2MRSBvGL6Rrm3+uIi6snoGga1eni09QU8b94nryy5syFinyb
+	 vVFn4xVUYaoG+C/6AcrrGuZtDn9r0tNsdD1henX14bNnNakcZBv5DXwcc8UEoiMpmvw02
+	 B4mQvtEnOqt/eXDI4i1rrf8pbjwatHmAh0XojCPbzUh77zT1vSub541AfGpl818MIvjeH
+	 Ioi9WHk2I74Ug+3HvjhGkHdH1mbldbJwEykF83tMOHT/8Le2iatm7kBWjUj5DQwV+dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Y0ah8t4s;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ikGSrovh;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCD81606A322;
-	Thu,  3 Dec 2026 09:08:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCD81606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AAC8606A68B;
+	Thu,  3 Dec 2026 09:13:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AAC8606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Y0ah8t4s
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ikGSrovh
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796288900; x=1827824900;
+  t=1796289227; x=1827825227;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=C9nZ+frO3WnGNYg8csgESuqiRYAS7EtFlaafYahIOFc=;
-  b=Y0ah8t4svTcvlTdTE8W0EPj22OSCqqqyOGn/Lun0FzGAtVxtbtE7P5n7
-   pNDG5AxQC1sjqlC4XTLhkJNG1+t+cJD2VIybHxBY5Bxq+IB6DHT6/wXGI
-   E5A0trVHdjKPV4Z1tNr7Nmivlyfc3cZ3NM9imPolWddMpkiAN6zYrhVBO
-   Q3wy1LgORnF8wic9kgs5tkBvhMGvmBc5ndz5MFbEDrPnQMbIDDz9z4azF
-   yobabVPT2Tvv5+Hq/1m6wQJbKsXwOK78mRLhAleBRdAhm7qg/UPFWuwc/
-   rjX8Ogs2hTwE3ci5HaocSK3r8A1WRg2lz2UAqyxVV2KTVx2eXT61suRs7
-   g==;
-X-CSE-ConnectionGUID: sCJHG1M1RUKT7K9GPsIuXg==
-X-CSE-MsgGUID: gWc3ElVYQcaj3OEBBGvBuA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5236506"
+  bh=v8rgdqAFwY3bkJ+2O/YiyiBbZC6LIPeQ0rNhky+C6ug=;
+  b=ikGSrovhHjNYY8Ryq7zutMJnMaEuCHSX2NPE1zeOLNPeeVPm/I/LsJ3r
+   gruKsz2LZZVy8YtRLcvEWlgKbzFX4KU5Y+GzFlG3t0p+ZZLRy1vYju+Yh
+   jaFI2rgpU+GQE1lzei4jZdJIBpgRQN7K1LWcX52p2DFAlZ55MJ6UiAm6q
+   g327wQeCGy2lyT9e3XMQ7PE8rBSwxCkb8Sg2zpuzeD1WcROf6iRV1rYDm
+   eyRdfkDDQ9ucbx/lc5o1ef9iy/YNYUBaZUh5nk2u8LJqxAzFw/GrB9o63
+   IQCq1KIHbtru1xOKDQnmh755+fQn638YrFZMtiDwnKBNV7jlTDgiRl+oW
+   w==;
+X-CSE-ConnectionGUID: zGIUl5PeSsa13MAFNJ1ljQ==
+X-CSE-MsgGUID: l/AO5iBGS5WNzJCk5iaUrQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5256824"
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5236506"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 01:08:19 -0800
-X-CSE-ConnectionGUID: K8+vsKQWSFGwAODCgkw42Q==
-X-CSE-MsgGUID: S+o4tSOOTcGafjf/5rGL4A==
+   d="scan'208";a="5256824"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 01:13:46 -0800
+X-CSE-ConnectionGUID: KFsURk2iS+2LbPvx9VPtZw==
+X-CSE-MsgGUID: 1sfPiFJ1RuGe+kgshZcJkg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13793720"
+   d="scan'208";a="14317792"
 Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 01:08:13 -0800
-Message-ID: <c613bc80-6a25-4237-998c-d6d4aec5e90f@linux.intel.com>
-Date: Thu, 3 Dec 2026 17:08:10 +0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 01:13:42 -0800
+Message-ID: <6d20dd25-a59c-4734-a52a-afcce8a9fd6d@linux.intel.com>
+Date: Thu, 3 Dec 2026 17:13:39 +0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -73,127 +73,83 @@ List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/4] perf/x86/intel: Handle overflows of counters
- stopped by a throttle
-To: Oancea Catalin <john3@mailbox.org>, Peter Zijlstra
- <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>
-Cc: Kan Liang <kan.liang@linux.intel.com>, Mark Rutland
- <mark.rutland@arm.com>,
+Subject: Re: [PATCH] perf/core: Check for a NULL cpc before cancelling its
+ hrtimer
+To: Hang Zhengyang <hang.zhengyang1010@gmail.com>,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
  Alexander Shishkin <alexander.shishkin@linux.intel.com>,
  Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
  Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Thomas Gleixner <tglx@kernel.org>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
+ <james.clark@linaro.org>, Hanxiang Xu <xuhx@hust.edu.cn>,
  linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- Ravi Bangoria <ravi.bangoria@amd.com>
-References: <20261203062703.15346-1-john3@mailbox.org>
- <20261203062703.15346-5-john3@mailbox.org>
+ stable@vger.kernel.org
+References: <20261203073728.2470032-1-hang.zhengyang1010@gmail.com>
 Content-Language: en-US
 From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261203062703.15346-5-john3@mailbox.org>
+In-Reply-To: <20261203073728.2470032-1-hang.zhengyang1010@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+It's a known issue, there is already a fixing patch for this issue. Thanks.
 
-Thanks.
+https://lore.kernel.org/all/20261102005905.2017784-2-dapeng1.mi@linux.intel.com/
 
 
-On 12/3/2026 2:27 PM, Oancea Catalin wrote:
-> handle_pmi_common() tests cpuc->active_mask while it walks the status
-> bits. When perf_event_overflow() throttles a group, in the loop or in
-> the PEBS drain before it, the other events of the group are stopped
-> and the loop skips them, also when they have overflowed in the same
-> PMI.
+On 12/3/2026 3:37 PM, Hang Zhengyang wrote:
+> perf_pmu_register() allocates the per-CPU contexts one CPU at a time.
+> When one of these allocations fails, it returns -ENOMEM and
+> perf_pmu_free() runs with NULL entries for the CPUs that are not
+> allocated yet. The loop in perf_pmu_free() skips those entries, but
+> commit 35fbc5a85891 ("perf/core: Cancel hrtimer on
+> perf_pmu_unregister()") put the hrtimer_cancel() before the NULL check.
+> Such a failure then oopses instead of returning -ENOMEM:
 >
-> The status bit of such a counter is acked, but its period is not set
-> up again, and the counter is restarted as it is when the group is
-> unthrottled. The event then delivers no samples until it is scheduled
-> in again. Two identical events in one group, on a Core i7-14700T:
+>   KASAN: null-ptr-deref in range [0x0000000000000108-0x000000000000010f]
+>   RIP: 0010:hrtimer_active+0xc1/0x350
+>   Call Trace:
+>    hrtimer_cancel+0x15/0x40
+>    perf_pmu_free+0x1cd/0x320
+>    perf_pmu_register+0x4e1/0xb40
 >
->   $ perf record -c 20000 -e '{cpu_core/cycles/u,cpu_core/cycles/u}' \
->         -- taskset -c 4 ./spin
+> The allocations are small GFP_KERNEL ones, so this needs fault injection
+> or a registering task that the OOM killer has picked. Found with failslab
+> fault injection on the allocations in perf_pmu_register().
 >
->   cpu_core/cycles/u  349634 samples
->   cpu_core/cycles/u   60173 samples
+> Cancel the hrtimer after the NULL check.
 >
-> Take a copy of active_mask on entry, before the PEBS drain, and walk
-> the counters which were active then, as in the AMD and the generic
-> handler.
->
-> With the change both events deliver 337035 samples.
->
-> An AI coding assistant (Claude Code) was used in the analysis and in
-> writing the patch.
->
-> Fixes: 9734e25fbf5a ("perf: Fix the throttle logic for a group")
-> Signed-off-by: Oancea Catalin <john3@mailbox.org>
-> Cc: stable@vger.kernel.org # needs adjustments for <= 7.1
+> Fixes: 35fbc5a85891 ("perf/core: Cancel hrtimer on perf_pmu_unregister()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
 > ---
-> ./spin is a loop in user space. Debug prints in the handler (not part
-> of this patch) show what happens to a skipped counter without the
-> change: it is started again without a reload at every unthrottle and
-> only gets a new period when the event is scheduled in again, up to 0.9
-> seconds later.
 >
-> The PEBS case: group of cycles (period 20000) and a PEBS instructions
-> event which interrupts for every record. The PEBS drain throttles the
-> group and the cycles event's pending overflow is skipped. It delivered
-> 6257 to 13360 samples per second without the change and 25836 to 26002
-> with it, which is what its counter says.
+> Notes:
+>     Tested with a module that sets current->fail_nth before each
+>     perf_pmu_register() call, in a KVM guest with 4 CPUs, KASAN and failslab,
+>     on tip/perf/urgent 67b34211a9eb: the oops above without the patch; with
+>     it, fail_nth 1-4 return -ENOMEM and fail_nth 5 registers the PMU.
+>     
+>     I used Claude Code to find the issue, write the patch and run the test.
+>     I reviewed the patch.
 >
-> The second hunk sits right above the drain_pebs call in the loop, which
-> Dapeng's pending "perf/x86/intel: Fix draining of un-overflowed PEBS
-> buffer in PMI handler" changes. I can rebase on whatever goes in first.
+>  kernel/events/core.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 >
-> On the Fixes: tag: the skip needs the group stop which 9734e25fbf5a
-> added. The sample numbers were not better before it, though. On its
-> parent the sibling delivers about 2000 samples per second in the same
-> test, as far as I can read because a throttled sibling was only
-> unthrottled when it was scheduled in.
->
-> On stable: 7.2 and later take the series as it is. In 6.18.y the first
-> hunk of this patch has a different context line. I ran the series with
-> that one change on 6.18.66 on the same machine (same tests, same
-> result) and will send the backport once this is in mainline.
->
->  arch/x86/events/intel/core.c | 11 ++++++++++-
->  1 file changed, 10 insertions(+), 1 deletion(-)
->
-> diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
-> index 88a60d3e4eeb..ea109b262a21 100644
-> --- a/arch/x86/events/intel/core.c
-> +++ b/arch/x86/events/intel/core.c
-> @@ -3821,11 +3821,20 @@ static int handle_pmi_common(struct pt_regs *regs, u64 status)
->  {
->  	struct perf_sample_data data;
->  	struct cpu_hw_events *cpuc = this_cpu_ptr(&cpu_hw_events);
-> +	DECLARE_BITMAP(active, X86_PMC_IDX_MAX);
->  	int bit;
->  	int handled = 0;
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> index 4ab3919ac78e..726ed5538397 100644
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
+> @@ -12999,9 +12999,9 @@ static void perf_pmu_free(struct pmu *pmu)
+>  			struct perf_cpu_pmu_context *cpc;
 >  
->  	inc_perf_irq_stat();
->  
-> +	/*
-> +	 * perf_event_overflow() can throttle and thereby stop the whole group,
-> +	 * from the PEBS drain as well as from the loop below. Remember which
-> +	 * counters are active now, so that a pending overflow of a sibling
-> +	 * stopped that way is still handled.
-> +	 */
-> +	bitmap_copy(active, cpuc->active_mask, X86_PMC_IDX_MAX);
-> +
->  	/*
->  	 * Ignore a range of extra bits in status that do not indicate
->  	 * overflow by themselves.
-> @@ -3936,7 +3945,7 @@ static int handle_pmi_common(struct pt_regs *regs, u64 status)
->  
->  		handled++;
->  
-> -		if (!test_bit(bit, cpuc->active_mask))
-> +		if (!test_bit(bit, active))
->  			continue;
->  		/* Event may have already been cleared: */
->  		if (!event)
+>  			cpc = *per_cpu_ptr(pmu->cpu_pmu_context, cpu);
+> -			hrtimer_cancel(&cpc->hrtimer);
+>  			if (!cpc)
+>  				continue;
+> +			hrtimer_cancel(&cpc->hrtimer);
+>  			if (cpc->epc.embedded) {
+>  				/* refcount managed */
+>  				put_pmu_ctx(&cpc->epc);
+>
+> base-commit: 67b34211a9eb103aba474bc179fab3dd2912f07e
