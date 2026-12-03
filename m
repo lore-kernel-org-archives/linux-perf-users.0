@@ -1,65 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324812;
-	b=UPph4oTVCDyf/wVJvHrUxItXqy46FmXKKsnd+NcW2IAxT4wnWCL3kN6R081i6SvpoqMy
-	 oWct2Els4rPvctFIPdS0LdRDZdZIbhF0CvU3B/w17RhK0KzdzC9Vvs5qVXTqCa3qpRV40
-	 7+Osut9NlNSlQpB2oYCScKm1Uy9nI8+PeGcUhRkN9NudZoJgTp69XxkhJatKG9RIBFDXu
-	 cNu67qi2FYkaxv9IqbwEKnsWWRAHmdbqcom2Gz4tWBy5mJj6FBt741jRT0nNFhA7kFOIY
-	 JYgJyjKNVWViDRWfPkZfQBMcmdlYg1PtDsu1MYHTxuSsPzSSNBnRPaZH6ydN4V0oTPA==
+	t=1796325182;
+	b=Ch7HfCeRCac7o1hGOb34UQEWvR3Rz/9YQ1AiuBWQ6fFMJ1jktdqvtPU531JBfNAoRZ55
+	 2BU8E0Y50p3B6s3GqaNzkbWIKhnIpjcADW+/lQveafhgymo2t0txk2/HedCbM+n+EJwFs
+	 +SYmIXzlYDEBjsbCz5/X9ZiDGq+7ycWjtqTDBPtj0zEN7GshW6C0/ipzbSffYwQqAXNL3
+	 rn05e762+qCwrKZ7Iul91rNey3VQrtWXfdBXy4y+6Ls6/bmaiIgiyzfGzRkbdCYLnZDXn
+	 EF+Z51wPVADmTrTIo6JC0ByALR3Y8Haw4qJcccEJQfoDwUbkwsm9ySWHpBPkJRKg0Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324812;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=/o1wHAQ1SZAVcOFdlUQ3RrWyVzYJkMYF6SIWm3tQEaQ=;
-	b=xF/jCP2WwcG6OZHSGYiyFXDW/Tfp48CNhNUn5Q8CdRnwmkWZaEITLoy3Fj9TA8C442Lk
-	 2yYl/OyzngJRkkxF0qMCztp9yIuP+39ggkMQOu/qTuAVhVNeKV5n63IIzpqocbXlygtE7
-	 s8bnhrSRkW4DH3sH61CvcD8yLjllgEfjs9XNFviprpq6bRX3aLDLzKKBr44rq3YQrQGkZ
-	 TcEu5ITA5y+A0/B/RsYZtkgcDYcqzJTlNVlZY8Bb6JzcgzMnA9biRuGrWcXCMKG2PhFMn
-	 W0UfTsKD6B8Umnz3pEZUJj59f/Lf04Xc06AjLPu2FftP+zu38PQ5YaNPYuabfdbqRQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325182;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=i2EQog5sPZ6g9oNWZvlHBsTV6LY5BF0gV3A/lAVIiMo=;
+	b=rxMNZ2f0yjg8zPmrFNC8k/lNEVnwtx5nXV8CCEKs9uxBPhKc7eChcRMrzyQUv03ybEwR
+	 husmxlAfQ0KBXlqww4NCCEpvfyyZUDZz0dAJ94jUh6801+WrezD5CyVFpB1EAV2U28MBU
+	 KrTl3m8sXuahNHyKcj74jWFDjSKQA4Hm/r4L6GpQ5FEuTmBK8j4A8ARDszwxRHGU6YX6+
+	 lGM98ScV8+Zo3eQe/vUv2bxcJhVfXuRSYwn0XY8D3N0nnqG5ihJH+kjZ/urm0rNTKIZDS
+	 TRMlMQpw5o6/du9kNpjEAw3eE+QEsjCRznNJXJZVQqM/ZcL+v2joeE0FYyLTJPjBbiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrmdgCtp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XD85l2+I;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB9C8606A330;
-	Thu,  3 Dec 2026 19:06:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FA2860A2614
+	for <linux-perf-users@vger.kernel.org>; Thu,  3 Dec 2026 19:13:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FA2860A2614
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrmdgCtp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7E511F000CE;
-	Thu,  3 Dec 2026 19:06:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796324812;
-	bh=/o1wHAQ1SZAVcOFdlUQ3RrWyVzYJkMYF6SIWm3tQEaQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FrmdgCtpQSZi/TNb0GJ9S6pBdr5TsxWiyjMMSVk/j9xp+AyrBQ1IGmQj6TlrYZEts
-	 IjgwuKuOujugqH1BB/mYHZ1OKLOsLx5mb2QTIDHbNDByp/qeNA3fBojsYcKB4XBMk3
-	 Uv/5Ef+46i3POqiEdjN7WHCe9Axu+265vhkmbHGkFK8cXbHh52Ty4YDcVVuYIWG7Jj
-	 mQjAbgPyebV28b7hABAs/J2ciSK1Cwpqnvel4ZHR75kb25F7Qdgu2HiakqDEVorqcW
-	 TrDbgnuGbBU29hjgmwGm0RylVTjrequ5PBfw+AAZSowxgnbXqSo5JhOIZ+WPRtVQo6
-	 GX5r16i3wzH9w==
-Date: Thu, 3 Dec 2026 19:06:50 +0000
-From: Yosry Ahmed <yosry@kernel.org>
-To: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-Cc: Sean Christopherson <seanjc@google.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Kan Liang <kan.liang@linux.intel.com>, Mingwei Zhang <mizhang@google.com>, 
-	Jim Mattson <jmattson@google.com>, Zide Chen <zide.chen@intel.com>, 
-	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 22/26] KVM: x86/pmu: Put the mediated PMU context
- lazily on slowpath VM-Exits
-Message-ID: <axG7vJnIkmtUWlDv@google.com>
-References: <20261124002303.1785363-1-yosry@kernel.org>
- <20261124002303.1785363-23-yosry@kernel.org>
- <996526e8-97e3-4161-8e83-f10af12b9530@linux.intel.com>
- <CAO9r8zOeqNw-ihCVPxj+JwRYmZ1MBBSVCVC1JLPWOr9PEbwWmg@mail.gmail.com>
- <286d72f3-941f-4f39-a9ab-6903fa2762f9@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XD85l2+I
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4cc89e86e4dso183162b6e.2
+        for <linux-perf-users@vger.kernel.org>; Thu, 03 Dec 2026 11:13:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796325181; x=1796929981; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=i2EQog5sPZ6g9oNWZvlHBsTV6LY5BF0gV3A/lAVIiMo=;
+        b=XD85l2+IuevETWJaBS/cQ912KhT2GjDyWehMb0nglPH49FC2Y0DXMwaKtmLLanqP/c
+         qp/A/7BJyIlUTwCiPrVEP1+nw3QUgezvchbaGK5tIjlUrVmQunS/oEQVC1zaGs4DVips
+         T1nBZtZv6kGHWEeofbC1Q2mPZca8Y1jmN/r33HtIgiy/n9+qMI1EZx64gVO8vMdpnhUs
+         Iy57JQP7ErrzH4cXy/FVCmLIu58UMV2lFp+WHpKZdSZqOX9zo8q0TZZSXAzq2kGZ+ovf
+         4XvgRUssIJSAnSrEcHLr0xC4z1xCf87jdQqxxGa/5noP6NfDJz5saLI5K5/C1mPQNG2r
+         QMXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796325181; x=1796929981;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=i2EQog5sPZ6g9oNWZvlHBsTV6LY5BF0gV3A/lAVIiMo=;
+        b=nxYokDQXFD/3Cuf+a0o4DK6x6b3/X53JSikrkqEiiQ2xcgb764z1X7QU+2zFIBC9WY
+         79HZrOiOqlBP+rGFpjfjqZHemPMWkPRWJAi2Gldg6YI6Ydi9xVoKEvA7ST4vnCaMWhJ4
+         cUyIP2SUEEdGagfsXn6Xi1q8mGk1NKzhTjwd1d6SQhzmD3GVouNyxLm3GxEfD6+txnbe
+         Liq1mOO+RN+2x37QW7fI2YUOeyj0lSl5hciqXgxfHss/KvzFCQmRUJPhNNEQKNSe1MEn
+         RlmT7AowJ0jMq78XwyGwYvQgvvusDx2ChRPd055Nl5erkCSRMeQaKZJdYpZue94uEGMV
+         IQ7w==
+X-Forwarded-Encrypted: i=1; AL+hErHqX9Zu5nOyCellflTL7wMhhAMJjVIvqe8YvPsqazVNyPf5wJzQvjw31BuNGc5Fm7OzXv7iw2v0QcywnK+3C74O@vger.kernel.org
+X-Gm-Message-State: APuU4Z/m4bHLTA88avLUhq8vbMdQy8wStdiuW7WThTVQyleX6oxD8JMx
+	/PCgnESpQSIMZUGfslFTTloT4PC35yak679vAR8g6lDfeNOyUgXgS6Mbc4agowWj0LVIc7qFr2s
+	8vwDT6hJsgh2ok0RVWRn0FQPz+w==
+X-Received: from ilbdx21-n2.prod.google.com ([2002:a05:6e02:4215:20b0:53a:fdcd:cad6])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:250c:b0:6cd:3fdc:5ff9 with SMTP id 006d021491bc7-71b395c5a83mr31735502eaf.74.1796325181179;
+ Thu, 03 Dec 2026 11:13:01 -0800 (PST)
+Date: Thu,  3 Dec 2026 19:13:00 +0000
+In-Reply-To: <aw9wtWT-fnfK8UDP@kernel.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -68,99 +78,40 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <286d72f3-941f-4f39-a9ab-6903fa2762f9@linux.intel.com>
+Mime-Version: 1.0
+References: <20261119185215.632334-1-coltonlewis@google.com>
+ <20261119185215.632334-16-coltonlewis@google.com> <aw9wtWT-fnfK8UDP@kernel.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261203191300.2262975-1-coltonlewis@google.com>
+Subject: Re: [PATCH v10 15/33] KVM: arm64: Construct mdcr_el2 in a local
+ variable in kvm_arm_setup_mdcr_el2()
+From: Colton Lewis <coltonlewis@google.com>
+To: Oliver Upton <oupton@kernel.org>
+Cc: Colton Lewis <coltonlewis@google.com>, Marc Zyngier <maz@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Russell King <linux@armlinux.org.uk>, Jonathan Corbet <corbet@lwn.net>, 
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Dec 03, 2026 at 09:44:21AM +0800, Mi, Dapeng wrote:
-> 
-> On 12/3/2026 5:04 AM, Yosry Ahmed wrote:
-> > On Wed, Dec 2, 2026 at 1:32 AM Mi, Dapeng <dapeng1.mi@linux.intel.com> wrote:
-> >>
-> >> On 11/24/2026 8:22 AM, Yosry Ahmed wrote:
-> >>> Instead of putting the guest's mediated PMU context on every slowpath
-> >>> VM-Exit, only put it on slowpath VM-Exits if perf has events conflicting
-> >>> with the mediated PMU, i.e. events on mediated-capable PMUs or on PMUs
-> >>> that deliver interrupts like guest PMIs.  Otherwise, leave the guest
-> >>> context loaded while handling slowpath VM-Exits, and put it when the
-> >>> vCPU is put (including when the vCPU task is scheduled out), or when
-> >>> perf reclaims the mediated PMU before accessing it for the host.
-> >>>
-> >>> Saving and restoring the guest's PMU state on every slowpath VM-Exit is
-> >>> expensive.  Below is the throughput (median of 10 x 5s runs) of a CPUID
-> >>> loop in a guest and of netperf TCP_RR between two guests, on AMD Turin
-> >>> and Intel Granite Rapids, with a mediated PMU before (eager) and after
-> >>> (lazy) this change, and without a vPMU.  The rows are without perf
-> >>> events (idle), and with perf events in the guest, in the host, or both:
-> >>>
-> >>>                           Turin                   Granite Rapids
-> >>>                  eager     lazy   no vPMU     eager     lazy   no vPMU
-> >>>   CPUID/s:
-> >>>     idle        547.8K  1688.6K  1816.5K     687.9K  1386.2K  1352.5K
-> >>>     guest perf  483.2K  1484.8K        -     631.6K  1266.7K        -
-> >>>     host perf   342.1K   352.5K        -     418.4K   411.4K        -
-> >>>     both        339.9K   338.4K        -     403.4K   396.2K        -
-> >>>   TCP_RR/s:
-> >>>     idle         43.4K    49.9K    50.4K      12.1K    13.7K    13.8K
-> >>>     guest perf   42.5K    50.0K        -      12.0K    13.7K        -
-> >>>     host perf    39.5K    40.1K        -      11.8K    12.0K        -
-> >>>     both         39.7K    40.0K        -      11.8K    12.0K        -
-> >> The improvement looks promising. The perfmon v6 introduces more PMU MSRs,
-> >> the lazy PMU context switch would contribute more improvement if v6 is
-> >> supported.
-> > Thank you!
-> >
-> >> BTW, is there some performance data for some typical user workloads besides
-> >> these micro benchmarks? Thanks.
-> > Did you have something specific in mind? I used netperf and CPUID
-> > benchmark mostly because I know they generate a lot of VM-Exits, but I
-> > am happy to (try to) run other workloads as well.
-> 
-> We usually run some CPU intensive benchmarks, like Geekbench, or heavier
-> SPEC CPU (which are closer to the real CPU workloads) , to measure the CPU
-> performance. According what I know, most of workloads won't generate so
-> much VM-EXITs as these micro-benchmarks do, so the improvement may not be
-> so significant on real workloads.
+Oliver Upton <oupton@kernel.org> writes:
 
-I tried running Geekbench and a SPEC CPU subset, they both don't show a
-material difference, which is expected because they are CPU-bound and do
-not generate a lot of (slowpath) VM-Exits. In my runs, the rate of
-slowpath VM-Exits was <1.5K/s/vCPU.
+> On Thu, Nov 19, 2026 at 06:51:57PM +0000, Colton Lewis wrote:
+>> Construct the new MDCR_EL2 value in a local variable before writing it
+>> once to vcpu->arch.mdcr_el2. This avoids exposing intermediate states in
+>> vcpu->arch.mdcr_el2 to interrupt or NMI handlers that may inspect it,
+>> and simplifies upcoming Partitioned PMU modifications to MDCR_EL2.
+>
+> Is this actually necessary? The number of PMCs is fixed for the lifetime
+> of the VM.
 
-I also ran some DB workloads, which should generate more VM-Exits. In my
-setup (or rather, the LLM's :P), two 16-vCPU VMs use virtio-net and act
-as a server and a client. I ran Postgres pgbench and Redis memtier. The
-slowpath VM-Exit rate was between 3K/s/vCPU and 17K/s/vCPU.
-
-The configurations are as follows:
-- pgbench read-only (-S -c 16 -j 8, scale 10)
-- memtier_benchmark (1:10 SET:GET, --pipeline=1, -t 4 -c 4)
-
-I got the following results (median of 5 x 15s runs, higher is better):
-
-		       Turin                          Granite Rapids
-    	        eager   lazy    diff  no vPMU   eager   lazy    diff   no vPMU
-pgbench -S (TPS):
-  idle          204.5K 213.7K  +4.5%   211.0K   133.8K 152.9K  +14.3%   153.0K
-  guest perf    203.2K 218.1K  +7.3%        -   136.4K 143.2K   +5.0%        -
-  host perf     197.6K 199.9K  +1.1%        -   130.6K 127.6K   -2.4%        -
-  both          195.9K 199.1K  +1.7%        -   126.5K 128.1K   +1.3%        -
-Redis (ops/s):
-  idle          205.1K 213.2K  +4.0%   215.2K   119.0K 161.6K +35.8%*   129.0K
-  guest perf    199.9K 212.0K  +6.0%        -   128.8K 143.5K +11.4%*        -
-  host perf     185.0K 209.3K +13.2%        -   129.6K 127.4K   -1.7%        -
-  both          192.0K 198.9K  +3.6%        -   137.5K 135.8K   -1.2%        -
-
-(* Granite Rapids Redis runs were bimodal between ~120K and ~163K ops/s;
-    mean throughput still improved by +8.6% idle and +8.8% guest perf.)
-
-For these workloads the current eager mediated vPMU switching shows a
-more significant regression, which is almost fully mitigated by dynamic
-switching (as long as host perf is not active).
-
-Of course, the exact benefit depends on the VM configuration (e.g.
-emulated/paravirtualized I/O vs. device passthrough) and exit rate, and
-as you noted, it will grow further with more PMU MSRs in future
-architectures.
+It's not necessary. Sashiko suggested it initially but it's not needed
+since patch 16 changed to local_daif_save() anyway.
