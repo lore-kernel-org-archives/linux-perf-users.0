@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299309;
-	b=sjt/2e48INVTMihth8eukqYUPuCF3/OGpEEwzDTdUHpBEeIOk5mTQOQz+aahktXxYhJh
-	 PsR3GRdCcXRjgTr+BeAEcBTVbUocTS4T+FJynkM07m9yDlbLDqlu1IqTaa+L/NI9qSSt9
-	 7YlJqFeZp+oEajata2oFXL9+wD4+5ZHZRuFtVYAJziQlg0cmGX6ydTnl21vylTlGiumMU
-	 VO3fluTUYGCuoQ4uMk+Gbe231VK+fXHh4VRk1YmJLStC3teNQSS5dh/U5ME8wcgfTvn7b
-	 KZ1hveYV87M8+iZMuWat6Sd0BIx6ETMPha631bZNQnOGTb2DBs+Ff24aava7WlEp9yg==
+	t=1796299614;
+	b=0mgsEGQ0oSbQlD7q5QffJiXyM7whphSyqwI9sOImjZRQtHsBAIRnsO+eATO2cO23lx01
+	 wNEKzDcKGeGT8lhPlRMb0p8k2XnA0YJSObPtuAwuE1t4KtARZA7udZRz7ShFEvR7k3TcJ
+	 Rvt+GbUqod+Mmb6O3ny/8k7+ORI8dTsYodBH8FqleIpA7goTmfdbIzJ04HNHHzCnJU065
+	 G8to2X/dtgIZkeNlHz/AoVv+wz1kLmYTyjFNtAZ0mssRT+/pen3r6R7LTxOWNLm6kDuF8
+	 pUD7qiUbabPuSWjlX7917yP1Bdlg/Dan7zIXEBC4obRX7pa0/3vBzVSQ2G22mFVpqpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299614;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=rzdOTriQCru9J9K67pGopGGNYBjZWgAGG1+itedP26w=;
-	b=b3CYoBIjThi8TIjuLvlQCeh0p2jX2ruZ/mNjx/fUnwJjKpi/WnQ8fa9ZAtABYP+9LhKg
-	 7HBp8czhofRqvLz31qBl0SgWU39Q9gt26DTM0VQCQO5m15XC8allHNTK5OjpQzoLYCadJ
-	 7h8GSPnJ/co48zn5XLxzSWjjAyb2JVMOhfdxi/t0gDoLEA3ukW2m5hQEkOSvrOsPgG/pL
-	 BdYRQrHYGSZsoftEH14fEl9/IpZna+GUp8AeMYHNucfAZiQjMqGdYbvLI1wSnLlwNxqP+
-	 869CLfkMQPCJPDn0bhCzR5fXvFZaCujvH7vUiSb6VYJZteFEYAdPhVvDsmN47TtKV+A==
+	bh=uCanEs+eTvNbdBdctzbfgHcb3Gug4mD4XE7jLrvEjcQ=;
+	b=E1/FVVq9o4ko5mAqvKWLAKprVmpiH8hSBAK1pA42nTjHk2asjmyBdYuDwnl2aQHNxWTg
+	 sVtUWi3Xm1FDvSUADzluFuVdo75TIkSIYZwgumPq4HrZBANpNPmvyEQMADX0GtOE03K11
+	 6wrO9CxhZFpnP+jomXWxbmhBJteBvzKfNh5VbKpuIgMWJ3xrsnYQembS62peKQTVTN72z
+	 ozRMn58ctMZseEVE+8v8P7dMz2JnFoiohMS7ef1NsmvJFvLekaxzEeeEHg4NIE+CQVh2u
+	 e97Pj3PAUWPOXuYELhMP7oIKxoHzuXx4mt9O0Mo2G/V7sT8KV0WnGC+jGa4+JWbxrpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AUkgXepf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCR0ZepB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9839D606A322
-	for <linux-perf-users@vger.kernel.org>; Thu,  3 Dec 2026 12:01:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08CCC606A334
+	for <linux-perf-users@vger.kernel.org>; Thu,  3 Dec 2026 12:06:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AUkgXepf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 253FB1F000C1;
-	Thu,  3 Dec 2026 12:01:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCR0ZepB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6DAC1F000C1;
+	Thu,  3 Dec 2026 12:06:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299309;
-	bh=rzdOTriQCru9J9K67pGopGGNYBjZWgAGG1+itedP26w=;
+	s=k20260515; t=1796299613;
+	bh=uCanEs+eTvNbdBdctzbfgHcb3Gug4mD4XE7jLrvEjcQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AUkgXepfjDWlH84evlmuLapKc9oP2mDljFhP8q4pUj1kG2lGDwRBV8KRXRHiTCirj
-	 6vR4zb89SGslut8BoJv/BEXpQTlJSwRkWM9Y0xV2L+28uDcp0rXJs9HqEcX9UMm/Hi
-	 Ni5LfzhKiSpPriD5OitKMM4pH+jEs6tJu8gLG8bR0GFiyc3QOQlkfJsrZpRxv+Ze7d
-	 xPIsixu4qN/VXM21cQ/VL3tGr7MV/jOtwUhy+SmvLz1vi2IG81Ez8v8/fS4u3Vj7/y
-	 +WFIoSi6xVB3MQ2EjYX4sR8fowauGf670wzaWJsIrPPjDA/G1dhyeTQ0B9jW67x99Q
-	 sRmRYvCmnzMaQ==
-Message-ID: <sashiko-outbox-247691@kernel.org>
+	b=LCR0ZepBxtkwaw63fO5V96MYkRd6Mr6hI0Pcc0O0uFS6n2kN+Bxcl0J+H9AeKIk5B
+	 y34rwfDhCVP3jcbPdvpEUVY9QPiz3V5AqhKrGG0PZKRQVPBI/KGsPqE8b6mxLNpSuk
+	 WqUrAFbXN9EjVc6J8rn3FY7VPLYWVMBNy8rGhH66Qen11VsyIWxBBzwuduBK5l3nMQ
+	 nkDsNV9lqYduPouzCbedgu4+8606wi4I8VwDCMrpE25PkogoIiaB7JzyMeW6IySgGN
+	 CnctMyV578Z1MabYfgspX/Y9DX2SIqY4nZZWbnYxNwsyhg/pIW+J7siaRrPGL1j8p4
+	 jLVn1CzSC7JpQ==
+Message-ID: <sashiko-outbox-247696@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/4] perf/core: Do not account overflows of a
- throttled event
+Subject: Re: [PATCH v4 0/4] perf/x86: Handle overflows of counters stopped
+ by a throttle
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Oancea Catalin" <john3@mailbox.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261203113922.77972-2-john3@mailbox.org>
+In-Reply-To: <20261203113922.77972-1-john3@mailbox.org>
 References: <20261203113922.77972-1-john3@mailbox.org>
- <20261203113922.77972-2-john3@mailbox.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 12:01:48 +0000
+Date: Thu, 03 Dec 2026 12:06:53 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,94 +60,14 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] perf/core: NMI TOCTOU in __perf_event_account_interrupt()
-  clobbers throttle
-- [Medium] perf/core: 32-bit torn u64 hwc->interrupts store in
-  perf_event_throttle()
---
+Sashiko has finished reviewing this 4-patch series:
 
-commit 6a3f8cdc41d352bcd4c6bff16e1484d89e2f36cd
-Author: Oancea Catalin <john3@mailbox.org>
+- Patches 2-4: no issues found.
+- Patch 1 ("perf/core: Do not account overflows of a throttled e..."): 2
+  potential issues (2 Medium)
 
-perf/core: Do not account overflows of a throttled event
-
-This commit returns 1 early from __perf_event_account_interrupt() when
-hwc->interrupts is already MAX_INTERRUPTS, so overflows on a throttled
-event do not overwrite the throttle mark.
-
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index 4ab3919ac78e9..4b47883e82af7 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
-> @@ -10773,6 +10773,15 @@ __perf_event_account_interrupt(struct perf_event=
- *event, int throttle,
->  	int ret =3D 0;
->  	u64 seq;
-> =20
-> +	/*
-> +	 * A throttled event can still report an overflow: from an NMI before
-> +	 * perf_event_throttle() has stopped it, or one that was pending when
-> +	 * it was stopped. Do not account it, that would overwrite the mark
-> +	 * which the tick needs on the group leader to unthrottle the group.
-> +	 */
-> +	if (unlikely(hwc->interrupts =3D=3D MAX_INTERRUPTS))
-> +		return 1;
-> +
->  	seq =3D __this_cpu_read(perf_throttled_seq);
->  	if (seq !=3D hwc->interrupts_seq) {
->  		hwc->interrupts_seq =3D seq;
-
-[Severity: Medium]
-Can an NMI still clobber MAX_INTERRUPTS between this check and the
-subsequent write to hwc->interrupts?
-
-In a mixed group with a software event as group_leader and a hardware
-sibling (supported by __do_sys_perf_event_open()), the software leader
-runs __perf_event_account_interrupt() with NMIs enabled:
-
-__perf_event_account_interrupt(sw_leader)
-  if (hwc->interrupts =3D=3D MAX_INTERRUPTS)  /* false */
-  <NMI: hw sibling overflow>
-    perf_event_throttle_group(hw_sibling)
-      perf_event_throttle(sw_leader)
-        sw_leader->hw.interrupts =3D MAX_INTERRUPTS
-        sw_leader->pmu->stop(sw_leader, 0)
-  hwc->interrupts++  <-- clobbers MAX_INTERRUPTS
-
-On NMI return, hwc->interrupts is overwritten (with 1 if seq changed, or
-wrapped on increment), so perf_adjust_freq_unthr_events() never sees
-MAX_INTERRUPTS on the leader and the stopped group stays silent.
-
-Updating hwc->interrupts with local_t or local64_t try_cmpxchg() would
-abort the update and return 1 if an NMI sets MAX_INTERRUPTS in between.
-
-[Severity: Medium]
-On 32-bit architectures, will a torn 64-bit store of MAX_INTERRUPTS in
-perf_event_throttle() bypass this check?
-
-hwc->interrupts is a plain u64 and MAX_INTERRUPTS is ~0ULL, so the store
-in perf_event_throttle() compiles to two 32-bit writes on 32-bit kernels
-such as x86-32.  If the hardware leader's NMI arrives between them:
-
-perf_event_throttle(hw_leader)
-  write low 32 bits of hw.interrupts =3D 0xffffffff
-  <NMI: hw_leader overflow>
-    __perf_event_account_interrupt(hw_leader)
-      hwc->interrupts =3D=3D MAX_INTERRUPTS  /* false, torn value */
-      hwc->interrupts =3D 1
-  write high 32 bits of hw.interrupts =3D 0xffffffff  <-- 0xffffffff00000001
-  hw_leader->pmu->stop(hw_leader, 0)
-
-The NMI misses the MAX_INTERRUPTS check and resets hwc->interrupts, and
-the second store leaves leader->hw.interrupts corrupted so the tick never
-unthrottles the group.  If seq matches, the torn count exceeds
-max_samples_per_tick and re-enters perf_event_throttle_group() from NMI.
-
-Since max_samples_per_tick is an int, using a word-sized local_t (or
-local64_t) for hwc->interrupts would prevent 32-bit tearing across NMIs.
+A detailed review has been sent as a separate reply to patch 1.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203113922.7797=
-2-1-john3@mailbox.org?part=3D1
+2-1-john3@mailbox.org
