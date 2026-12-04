@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387491;
-	b=4udH/DS3jROjPnctYZRVfAQb98KsPU2hVs98FnWSJZSv9/dXmW/4h/yVahRuPDdP3oCS
-	 LSIszmx0H/6k+Sl2pCJsZM5dUYbbdJQjMNg7uSMwEtfQwWJjDuejZUbjDXJKcrjRJ6Fo1
-	 ePlvxY9D7rVOC3MsXBg/P4COYZY82H5kbrU1g0DQxK39anM369ymCw0QC+elSytE9Hlbd
-	 ll6ZaG53Sto1yDU7KIHhkViYRNXbIbtamfh/cIgXw+mGmSjh5kDuf0BIomvzdQ5gdGs6f
-	 C5dvyN+e5Z04C+AvBpUrQ5o3Vkdn88ggdNXcvxyPF8PbFDdlFIAfdKf69b7FI7RbBfw==
+	t=1796387636;
+	b=x8ZfCAU+54BzTbIFinzwpWhZ+BodXwaJUz8LxqxWbz+mkgsOBfSYOZW09OjcUmLIdxKP
+	 /cn5WjYv4T6JSvK6bOUL2M5kgsjzO+Jt1s0rlh8XXtzEutRgFI1N2ZlebN6gd9CIFGkvJ
+	 ZbgKWbeYxRV6gK+hK7Jiig55upPiQMmxpqR81XiQ8i0h/eR01R2ikiL2n2wZUuMjpDRvG
+	 fBiKjHhxJcb5d4RA9+8ZyA23fBwwqE1QTFgWTpxe5y/wujT5Kr5QHrBeKF86q0LYtu64z
+	 Rs37lORDDrKrKdnWqO0OpDyVZ4D60wPwdq3xbkjL+22ppD74/rhYkKfYZMEFiXVhUVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387491;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=c1UeXRTLPlZiA77cdxrRU/mN0E0qsmbaIUErTwF8Oj8=;
-	b=3kooQzbE4OoXWmxSSXbBcFWf1DC5f08rX5AmtrPJYzEwoFshpsqNkInwQYErEJa2YsQj
-	 3gdVdlyM35i9+8jzJ6/syirMW7iErpISXCQbPWC5caPqnfl098fH6ZUkimHpiFpTyGGE6
-	 WGEdeNbX9af6R+QaSh2Afl4QisHSyVprScgdvm/muw+D7K3lu+dGO6ExvnRvybp411KFF
-	 Irfty4ZK9N8D/zEZ4pfTN0Le6q+rl5ngXgklKMbTE0aRDQV3SG8dXGCScmLIUtGAzWgME
-	 C+tJRo35Ic71czof5ql9VAt0hlKSYGlscFnD2I85Q35Oi9isWruk14BU/fm+Q8Rq51g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387636;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=AsAZC0GDo55ZW3Zoc7S6HO84M7bhTbch/PI2SS44cVA=;
+	b=V+CYC53nP7b5rO7jjR3mE1ZLm7tng8PfDI1DqDwKQaVjDTB8KNuL0Nq3VAH3KhB4hvG5
+	 cQY5/f+ph7qdgNX7pxagDaaLLCHeNCBYbUW0sqGstJemwVUjcgO2yDeSVe72I7Y1O0oxy
+	 6D5yWmI7rH6FJqMIB1mJPfhPHcwvKLagvkUmSBfY+S+ccRihp42oU4c8/6pG/mriunKgq
+	 YEZWSsgVg6E+MegnY+D5lIC+3GLbgOYZURT7wKNsc/++JiOYhyLtBZ8g0HiNYtaE62mzG
+	 VqwIUMn8d6P+3xgLIqrZDYsV86xeC0kL03EmVZMvwZDk3xgoGzG8zIRX8MI+SM+1Z4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CvoEIWTg;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A040A606A335
-	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 12:31:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A040A606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XRCFOP01;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45693606A322;
+	Fri,  4 Dec 2026 12:33:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CvoEIWTg
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4568C1477;
-	Fri,  4 Dec 2026 04:31:27 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A33373F86F;
-	Fri,  4 Dec 2026 04:31:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796387490; bh=QcupTOdYi+8332jenW68q/a/xuEEk/EOp6ymoVYSDYk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=CvoEIWTg4Da9jYhH/8H7JemAL3v9Nq22vI2VL5XFy2IHbhhqOjQlRO7lq+VMUK9S8
-	 dtZJ7qL/R9vFCR9kTIpqiLDKEufBR8SjZguU0UD9kht5AVXG8B5FJNOgWo1MDXy96s
-	 0Qd12bdjjiefDcukhiEuD76kt6LFgfA6LTZijLIw=
-Date: Fri, 4 Dec 2026 12:31:27 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-perf-users@vger.kernel.org
-Subject: Re: [PATCH v2 4/7] perf synthetic-events: Split oversized thread
- maps into records
-Message-ID: <20261204123127.GB3159023@e132581.arm.com>
-References: <20261204-perf_fix_large_threads-v2-0-a6c077f3037d@arm.com>
- <20261204-perf_fix_large_threads-v2-4-a6c077f3037d@arm.com>
- <sashiko-outbox-249772@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XRCFOP01
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5D061F000C2;
+	Fri,  4 Dec 2026 12:33:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796387636;
+	bh=AsAZC0GDo55ZW3Zoc7S6HO84M7bhTbch/PI2SS44cVA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XRCFOP01e7nyO9wQm4o+zFuR++haAcuHUHj7IjDMT7Bhpp+1rwcgiyzTHAMYUrS04
+	 bmL1htXszdDAE3fRvoE2GMXjXqmNnnJ2RgV+Bktlg0c9xsHIrluHM3+tBr+vznEMxU
+	 dheeoPkdQZFEZozMbhT38z2tgVdEcHyjCbPEaLpZGcmYonIVBwL7vO36jHxuskW+Lx
+	 0w/WgEfilJ3/ImsWuzBV0maH3I+CzdzAUvlzrGBvU6weglLd5m9qCbeqM1v/QeGN4o
+	 J/3VNjHk0295AySnbmdr+jVaym3yJuVvjQxTlV/Tzkjbc74JsKCvzk15XbMBZ6881m
+	 8ZRQXecIAlJYw==
+Message-ID: <sashiko-outbox-249804@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 09/10] KVM: s390: arm64: Enable mcck forwarding
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andreas Grapentin" <gra@linux.ibm.com>
+Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org, linux-perf-users@vger.kernel.org, "Heiko
+ Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261204-host-irq-v1-9-a8387ee8a380@linux.ibm.com>
+References: <20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com>
+ <20261204-host-irq-v1-9-a8387ee8a380@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 12:33:55 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,25 +61,92 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-249772@kernel.org>
 
-On Fri, Dec 04, 2026 at 12:15:08PM +0000, sashiko-bot@kernel.org wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] KVM: s390: arm64: fatal SError injected for non-fatal s390
+  machine checks
+- [Low] KVM: s390: arm64: mci_to_esr() encodes AET_UEU instead of AET_UC
+--
 
-[...]
+commit ed3b42734c8b960c56a23fa774b7d0e1c9dc90bc
+Author: Steffen Eiden <seiden@linux.ibm.com>
 
-> > +/*
-> > + * PERF_RECORD_MISC_THREAD_MAP_MORE means another THREAD_MAP record follows
-> > + * for the same map. A clear bit marks the final record.
-> > + * Each nr counts only that record's entries; concatenate records in order.
-> > + * A map fitting in one record has the bit clear.
-> > + */
-> > +#define PERF_RECORD_MISC_THREAD_MAP_MORE (1U << 0)
-> 
-> [Severity: Low]
-> Does defining PERF_RECORD_MISC_THREAD_MAP_MORE as (1U << 0) collide with
-> PERF_RECORD_MISC_CPUMODE_MASK?
+KVM: s390: arm64: Enable mcck forwarding
 
-Makes sense. Will respin.
+This commit registers the KVM machine check backup callback for arm64
+guests on s390 and reinjects saved machine checks as virtual SError
+exceptions before resuming the guest.
+
+> diff --git a/arch/s390/kvm/arm64/arm.c b/arch/s390/kvm/arm64/arm.c
+> index 49e2ffcfdf22f..22ed1109f7b8f 100644
+> --- a/arch/s390/kvm/arm64/arm.c
+> +++ b/arch/s390/kvm/arm64/arm.c
+
+[ ... ]
+
+> @@ -433,6 +436,42 @@ static noinstr void kvm_sae_exit_handler(unsigned lo=
+ng v)
+
+[ ... ]
+
+> +static u64 mci_to_esr(union mci mci)
+> +{
+> +	/* for now, as a reasonable approximation, consider any host
+> +	 * machine check during arm64 guest execution a fatal uncontainable
+> +	 * event for the arm64 guest.
+> +	 */
+> +	return ESR_ELx_AET_UEU | ESR_ELx_FSC_SERROR;
+> +}
+
+[Severity: Low]
+Should this return ESR_ELx_AET_UC instead of ESR_ELx_AET_UEU?
+
+The comment describes an uncontainable event, and forwarded machine checks
+can leave guest state corrupted without verifying containment, but
+ESR_ELx_AET_UEU encodes a contained Unrecoverable error while
+ESR_ELx_AET_UC encodes Uncontainable.
+
+Linux arm64 guests currently panic on both, but a RAS-compliant guest OS
+or firmware that distinguishes the two could assume the error was
+contained.
+
+> +
+> +static void reinject_mcck(struct kvm_vcpu *vcpu)
+> +{
+> +	struct mcck_volatile_info *mcck;
+> +	union mci mci;
+> +	u64 esr;
+> +
+> +	mcck =3D &vcpu->arch.mcck_info;
+> +	mci.val =3D mcck->mcic;
+> +
+> +	if (!mcck->mcic)
+> +		return;
+> +
+> +	esr =3D mci_to_esr(mci);
+> +
+> +	memset(mcck, 0, sizeof(*mcck));
+> +
+> +	kvm_inject_serror_esr(vcpu, esr);
+> +}
+
+[Severity: Medium]
+Can this inject a fatal SError into a healthy arm64 guest on a non-fatal
+s390 machine check?
+
+machine_check_init() enables recovery (mci.sr, mci.sc, mci.ds) and
+warning (mci.w) subclasses in CR14, and s390_do_machine_check() backs up
+every subclass outside MCCK_CODE_NO_GUEST via sae_backup_mci().
+
+When an ECC-corrected storage error or power/thermal warning fires during
+sae(), reinject_mcck() sees a non-zero mcic and injects a fatal SError
+via mci_to_esr().  An arm64 Linux guest treats that SError as fatal in
+arm64_is_fatal_ras_serror() and panics via arm64_serror_panic().
+
+Should reinject_mcck() filter out host warnings and already-corrected or
+hardware-recovered conditions before injecting an SError?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-host-irq-v=
+1-0-a8387ee8a380@linux.ibm.com?part=3D9
