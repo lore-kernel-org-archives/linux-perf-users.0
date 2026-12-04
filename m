@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796348191;
-	b=HAPx5YLNPNy3MfkO72c14qXmKcEwVYOJG4rMyRXutfDzH6r93YGPpiJ43zGJpwzmGuN/
-	 9IgdTF/xaAeGEJrTi6hTVFa83eT11k2JVz/c/swp0CoqqTQK8IHSgG2eujbEEIR8KL/0I
-	 vDYLq6Ebb6r3V58FgC+GIyNdeEMaNJwe28Y071iC4odk0AQA5xvrsGGxgbLS/dB5e52gh
-	 O41GhB/TWhR+eBchRu5PyLpyHs2ogGey/sTXvBk89Gmd4aWaljA7+GxOatMTyzGfiOJVJ
-	 L1LWwwgZJ5NUDO0j5hhRBaUHyyLWWYNTWjDMv1vcaJRKhVcfUFFHFQ/8xdk+etH74vQ==
+	t=1796348306;
+	b=roZRGMYvJdh6H6laeDkLVNZn1KHAcWgBg6RyJu8MmB5wIJYwSnpqfmzUaoSF7iggmACR
+	 15STodWzyyN/EQlm7wAWbva04swL9VrHOFOi/XVF3b0w7nqINivRkoc4qstteTZ8wthTr
+	 djA56G/53r8gdzm04zMRpdGOl5bnFhONpv8//voqdufugAF6vY0qXaEkxckAv1Tholunm
+	 sMrC9KdSlkv+6zcU3JD7uEYSiGaCKx7tJo5pIs4zmSqMKn5yJh5WYhefc4Zdz8Jl+5ONm
+	 0ccXBfzuErByrc/Lnkm0bENHE4Ukj//aRroZPuqH8a2rsYBy7TedmLkoy6pnC0hpEKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796348191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796348306;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=YwTRvi+OE1OPdqolr8r/uJDBk/ezIKKKGUTLTO7OFCg=;
-	b=jhpYROGU3XM6by+JbrQZep9FtdrEX7wxWF37UprQoibbrhI/EyhJYtE5gz8ef8RL9EAb
-	 cHNINz+qj0FWMMnqSSnMfCRSmqiYbbKNnL2FktUt40b9NYOmUOXQCJUwBLSe3hVvhEEGI
-	 bt5Ho/M1Z8nQUpHxs/O4kTo0+00r1iqwIwEVfFw3ew8k2QHlUvX9ozuwKhI3672aukC2e
-	 8Qnh71kmG2SRb9ppZJoe1KpFNhnyJsNxH6PKHJFqZlNzeEEtRrSXena+1AU0arw5ZGvLh
-	 JStncGQgBc7WVI8Ge9PklWGOjMt1PcFtBtuRAfKU1Du33UEluZPBR/WX56tYW1xh9UQ==
+	bh=JFlG1Z2I9HA/2WbrEJ4KMukLG3bHYtNB008yBb7dLrw=;
+	b=So4iu1EtzSeCIKNwSqtlPmZKOaAA+g6/RCllBL/oy2mMfuMMbYT0od7xwMq2ZBQk0JEu
+	 fFRsCUdpCCCChvSsQdkZTIqDYwXQ6Zm6v/SIICcOItfQ+TSD0h4vJVLMKKSNgxhQlOM/3
+	 fh2kWiWHkIXS4OOyWQGRvEuGkLn9AjslOcD3XGqwzPTTJ7ImEiD0XH//aRwiUfHzyfbwD
+	 oHHbv7GN9gyLl0YyxpXLD5pbfGyku2Z8Yl1AH2UdABNwqNBAikL4bEvf4BLAmPHS9T4/F
+	 VpLJEH9pTBJ/Pa7g7/YXblNjsfLnjeLWCVP9nNcFXCQ3aiVfSYuLrQHG7wbWK9yTXFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wwnrz1jB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CrUEehec;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B518606A322
-	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 01:36:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 448D3606A322
+	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 01:38:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wwnrz1jB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C9331F000C2;
-	Fri,  4 Dec 2026 01:36:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CrUEehec
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE0BE1F000C2;
+	Fri,  4 Dec 2026 01:38:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796348191;
-	bh=YwTRvi+OE1OPdqolr8r/uJDBk/ezIKKKGUTLTO7OFCg=;
+	s=k20260515; t=1796348305;
+	bh=JFlG1Z2I9HA/2WbrEJ4KMukLG3bHYtNB008yBb7dLrw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Wwnrz1jBEhs2wpP7KWfX16AQKhZTcLIzx6zx6rOmjed4CMnP6IRLJRWSo5btQLxXa
-	 HvQNdw+cfqVmGSF7s3ozVgAIyDZO9rZbIuBkbhOIlF45cu4z3K7LqtJOxFyy1lgfcY
-	 pAbRoEXCAq89omxfKzJhaXOG3ROueCAEwyykCHKJZRnNHzDC6IBmQTbKVaBEJoZFHq
-	 hsHxqKCq6OZN2m4L/Mu8kjLqSIGbUJyOP17B8as7ge4N4mU4oJVOa9uiyJr7tW4FvH
-	 +KlVf6Clc17O8QZ6l31+uBJoY4PQpj047Yb9SV4bYYyvVBABsxeUiuHSxAhCtd2h0v
-	 JZNbwpi/mwZqw==
-Message-ID: <sashiko-outbox-248901@kernel.org>
+	b=CrUEehecbHGnamqxiUsMuLN9oPufhac0SGaOp+cBp1s4tcHUYX6aoeWa/k7wIHA8K
+	 aUn9s1O5yIKEMrg/6TEszEeq+EC4ACgf+ZYddMxwqTCYbb40LdJZ0UFpSvEVMnhpAh
+	 8qfyXNR/JhmzQoTSl78kKOZ5WpXZDwLFT5W+jDNYiUaqEOz6Ceygpr6WAIJ0qJisdW
+	 0KpdwaMYWxn3kmpl0iqfPPIHjl1XnN60hBz99NfSMHs1Yo4g6u7iPdbGkT40pzR5RC
+	 MpQHQEWpVRdMgfAQ69JS53c/HJnK9w4iiL4Q1spHumxOiizstQ8bVu9M6Xz72WRHKs
+	 O4IUaPDyQo8rA==
+Message-ID: <sashiko-outbox-248904@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 08/11] perf list, jevents: Add --export-dir and
- --output-dir sysfs-style exporters
+Subject: Re: [PATCH v3 06/11] perf pmu: Switch alias resolution and
+ enumeration to layered PMU stack
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261204011029.1946921-9-irogers@google.com>
+In-Reply-To: <20261204011029.1946921-7-irogers@google.com>
 References: <20261204011029.1946921-1-irogers@google.com>
- <20261204011029.1946921-9-irogers@google.com>
+ <20261204011029.1946921-7-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 01:36:30 +0000
+Date: Fri, 04 Dec 2026 01:38:25 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,303 +61,171 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 9 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] perf jevents: broken RISC-V SiFive mimpid expansion in
-  _expand_cpuid_pattern()
-- [Medium] perf jevents: regex Compat skipped in _is_literal_compat(),
-  breaking ARM CMN
-- [Low] perf jevents: default starting_dir in main() omits
-  build-generated JSON files
-- [Low] perf list: missing explicit assert.h include for new assert()
-  calls
-- [Low] perf list: unchecked strlist__new() and strdup() in cmd_list()
-  --export-dir
-- [Low] perf pmu-layer: errno clobber and zero-write loop in
-  export_write_str_at()
-- [Low] perf pmu-layer: export_constraint_str() drops GROUP_EVENTS
-  overrides
-- [Low] perf list: O((E+M)*P) PMU rescans and missing DRM/HWMON early
-  exit
-- [Low] perf jevents: truthiness check in _export_event_files() drops 0
-  latencies
+- [Medium] perf pmu: ignored pmu_layer__load_events() errors leave
+  unresolved aliases
+- [Medium] perf: repeated full linear sys event scans on lookup misses
+  in pmu_layer__find_event()
+- [Medium] perf pmu: perf_pmu__have_event() amplifies pmu-events.dir
+  syscalls per PMU
+- [Low] perf pmu: dead load=3Dfalse branch in perf_pmu__find_alias() and
+  unused param
 --
 
-commit b8344fa746e0c1d020b1e268db8e70477584fd3d
+commit 4fcc943d510650551034017b72721eec84e21272
 Author: Ian Rogers <irogers@google.com>
 
-perf list, jevents: Add --export-dir and --output-dir sysfs-style exporters
+perf pmu: Switch alias resolution and enumeration to layered PMU stack
 
-This commit adds two sysfs-style directory exporters for pmu-events.dir
-layering: perf list --export-dir to materialize active host PMU events,
-metrics, and metricgroups on disk, and jevents.py --output-dir to export
-architecture JSON trees with CPUID and sysfs compat symlinks.
+This commit switches PMU alias lookup, existence checks, and event
+enumeration in tools/perf/util/pmu.c over to pmu_layer__find_event() and
+pmu_layer__load_events(), removing the old sysfs and JSON alias loading
+helpers.
 
-> diff --git a/tools/perf/builtin-list.c b/tools/perf/builtin-list.c
-> index 53e1834233c87..85de0bd73e324 100644
-> --- a/tools/perf/builtin-list.c
-> +++ b/tools/perf/builtin-list.c
-> @@ -25,9 +26,11 @@
->  #include <linux/zalloc.h>
->  #include <ctype.h>
->  #include <errno.h>
-> +#include <limits.h>
->  #include <stdarg.h>
->  #include <stdio.h>
->  #include <stdlib.h>
-> +#include <string.h>
-
-[Severity: Low]
-Should <assert.h> be included explicitly here for the new assert() calls in
-cmd_list()?  Relying on transitive inclusion can break builds across glibc
-and musl if an indirect header stops pulling it in.
+> diff --git a/tools/perf/util/pmu.c b/tools/perf/util/pmu.c
+> index 9cb6fcb8b5f24..3c1c24f1804b9 100644
+> --- a/tools/perf/util/pmu.c
+> +++ b/tools/perf/util/pmu.c
 
 [ ... ]
 
-> +		export_ps.visited_groups =3D strlist__new(NULL, NULL);
-> +		assert(export_ps.visited_groups);
-> +		ps->visited_metrics =3D strlist__new(NULL, NULL);
-> +		assert(ps->visited_metrics);
-> +		if (unit_name)
-> +			ps->pmu_glob =3D strdup(unit_name);
-> +		else if (cputype) {
-> +			const struct perf_pmu *pmu =3D perf_pmus__pmu_for_pmu_filter(cputype);
-> +
-> +			if (!pmu) {
-> +				pr_err("ERROR: cputype is not supported!\n");
-> +				ret =3D -1;
-> +				goto out;
-> +			}
-> +			ps->pmu_glob =3D strdup(pmu->name);
-> +		}
-
-[Severity: Low]
-What happens if strlist__new() or strdup() fails here?  Under -DNDEBUG, the
-assert() calls compile out and a NULL strlist reaches
-export_dir_print_metric(), causing a NULL pointer dereference in
-strlist__has_entry() or strlist__add().
-
-Similarly, an unchecked strdup() leaves ps->pmu_glob NULL on allocation
-failure, which silently disables the --unit or --cputype filter and exports
-all PMUs instead of returning an error.
-
-> diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jev=
-ents.py
-> index fdd984c420874..ed9b2f90535a1 100755
-> --- a/tools/perf/pmu-events/jevents.py
-> +++ b/tools/perf/pmu-events/jevents.py
+> @@ -536,393 +403,22 @@ static void perf_pmu__del_metricgroups(struct perf=
+_pmu *pmu)
 
 [ ... ]
 
-> +  if event.retirement_latency_mean:
-> +    _write_text_file(base + '.retire-lat-mean', str(event.retirement_lat=
-ency_mean))
-> +  if event.retirement_latency_min:
-> +    _write_text_file(base + '.retire-lat-min', str(event.retirement_late=
-ncy_min))
-> +  if event.retirement_latency_max:
-> +    _write_text_file(base + '.retire-lat-max', str(event.retirement_late=
-ncy_max))
-
-[Severity: Low]
-Can these truthiness checks drop valid zero retirement latency values?
-JsonEvent.__init__() stores numeric JSON values directly, so a value of 0
-(such as RetirementLatencyMin on 24 Intel Granite Rapids events) evaluates
-as false and omits the .retire-lat-* file.
-
-Unlike pmu_layer__export_event(), which writes the sidecar whenever
-has_retire_lat_min is set, omitting the file leaves the attribute missing on
-disk and lets a non-zero value from a lower pmu-events.dir layer leak
-through.  Checking "is not None" would preserve explicit zeros.
+>  static struct perf_pmu_alias *perf_pmu__find_alias(struct perf_pmu *pmu,
+>  						   const char *name,
+>  						   bool load)
+>  {
+>  	struct perf_pmu_alias *alias =3D NULL;
 
 [ ... ]
 
-> +def _expand_cpuid_pattern(arch: str, pattern: str) -> Sequence[str]:
-> +  """Expand a mapfile.csv CPUID pattern into literal directory names."""
-> +  if arch =3D=3D 's390':
-> +    m =3D re.match(r'^\^IBM\.([^.*]+)\.\*.*$', pattern)
-> +    if m:
-> +      return ['IBM,' + x for x in _expand_regex_fragment(m.group(1))]
-> +    return []
-> +
-> +  if arch =3D=3D 'powerpc':
-> +    return _expand_regex_fragment(pattern.replace('[[:xdigit:]]{4}', '00=
-00'))
-> +
-> +  xdigit_cls =3D '[0-9A-F]' if arch =3D=3D 'x86' else '[0-9a-f]'
-> +  pat =3D pattern
-> +  if pat.endswith('-[[:xdigit:]]+'):
-> +    pat =3D pat[:-len('-[[:xdigit:]]+')]
-> +  elif pat.endswith('-0x[[:xdigit:]]+'):
-> +    pat =3D pat[:-len('-0x[[:xdigit:]]+')]
-> +  elif pat.endswith('[[:xdigit:]]+'):
-> +    pat =3D pat[:-len('[[:xdigit:]]+')] + f'({xdigit_cls}|)'
-> +  pat =3D pat.replace('[[:xdigit:]]', xdigit_cls)
-> +  return [c for c in _expand_regex_fragment(pat) if '/' not in c]
+> +	if (!pmu || !name)
+>  		return NULL;
+> =20
+> +	if (!load) {
+> +		if (hashmap__find(pmu->aliases, name, &alias))
+> +			return alias->terms ? alias : NULL;
+>  		return NULL;
+>  	}
+
+[ ... ]
+
+> +	return pmu_layer__find_event(pmu, name);
+>  }
+
+[Severity: Low]
+Can perf_pmu__find_alias() be dropped in favor of calling
+pmu_layer__find_event() directly?  Its only two remaining callers,
+pmu_find_alias() and perf_pmu__have_event(), unconditionally pass
+load=3Dtrue, leaving the load parameter and the if (!load) branch dead code.
+
+Similarly, static check_info_data() has only one caller in
+perf_pmu__check_alias(), so its unused pmu parameter can be removed
+instead of marked __maybe_unused.
+
+[ ... ]
+
+> @@ -1475,21 +911,12 @@ struct perf_pmu *perf_pmu__lookup(struct list_head=
+ *pmus, int dirfd, const char
+>  	pmu->alias_name =3D pmu_find_alias_name(pmu, dirfd);
+>  	pmu->events_table =3D perf_pmu__find_events_table(pmu);
+>  	pmu->metrics_table =3D perf_pmu__lookup_metrics_table(pmu);
+> -	/*
+> -	 * Load the sys json events/aliases when loading the PMU as each event
+> -	 * may have a different compat regular expression. We therefore can't
+> -	 * know the number of sys json events/aliases without computing the
+> -	 * regular expressions for them all.
+> -	 */
+> -	pmu_add_sys_aliases(pmu);
+>  	list_add_tail(&pmu->list, pmus);
 
 [Severity: Medium]
-Does replacing a trailing [[:xdigit:]]+ with ({xdigit_cls}|) break RISC-V
-SiFive CPUID resolution?  In tools/perf/pmu-events/arch/riscv/mapfile.csv,
-entries like sifive/bullet-07 use patterns with a fixed leading nibble
-followed by [[:xdigit:]]+ (such as
-0x489-0x8000000000000[1-9a-e]07-0x[78ac][[:xdigit:]]+).
+Does removing pmu_add_sys_aliases() here introduce a lookup scaling
+regression on systems with uncore PMU identifier files?
 
-Because [[:xdigit:]]+ requires one or more hex digits, replacing it with
-zero or one digit emits invalid 1-hex-digit mimpid symlinks (such as -0x7)
-and only covers 1- and 2-digit mimpids.  Real SiFive cores report
-multi-nibble 32-bit mimpid values, and build_cpuid_candidates() in
-pmu-layer.c only probes the full mvendorid-marchid-mimpid string and the
-mvendorid-marchid prefix, so none of those symlinks will match at runtime.
+Because pmu_layer__find_event() does not cache negative lookups, every
+miss on a PMU with pmu->id enters builtin_cpu_find_event() and runs
+pmu_for_each_sys_event(), linearly scanning and decompressing all
+compiled-in system event tables (and recompiling compat regexes on
+name/PMU matches).  When parse_events_multi_pmu_add() probes
+perf_pmu__have_event() across every PMU for each bare event name, that
+full scan repeats per (event, PMU) miss instead of once per PMU at
+lookup time.
 
-> +def _is_literal_compat(compat: str) -> bool:
-> +  """Return True if compat is a plain PMU identifier without regex opera=
-tors."""
-> +  return bool(compat) and '/' not in compat and not any(
-> +      ch in compat for ch in '*+?[]()|^$\\'
-> +  )
+[ ... ]
+
+> @@ -2320,20 +1730,13 @@ bool perf_pmu__have_event(struct perf_pmu *pmu, c=
+onst char *name)
+>  		return hwmon_pmu__have_event(pmu, name);
+>  	if (perf_pmu__is_drm(pmu))
+>  		return drm_pmu__have_event(pmu, name);
+> -	if (perf_pmu__find_alias(pmu, name, /*load=3D*/ true) !=3D NULL)
+> -		return true;
+> -	if (pmu->cpu_aliases_added || (!pmu->events_table && !pmu->is_core))
+> -		return false;
+> -	if (pmu_events_table__find_event(pmu->events_table, pmu, name, NULL, NU=
+LL) =3D=3D 0)
+> -		return true;
+> -	return pmu->is_core &&
+> -		pmu_events_table__find_event(perf_pmu__default_core_events_table(),
+> -					     pmu, name, NULL, NULL) =3D=3D 0;
+> +	return perf_pmu__find_alias(pmu, name, /*load=3D*/true) !=3D NULL;
+>  }
 
 [Severity: Medium]
-Will skipping regex Compat strings make exported ARM CMN definitions
-unreachable at runtime?  In
-tools/perf/pmu-events/arch/arm64/arm/cmn/sys/cmn.json, Compat is
-"(434|436|43c|43a).*", which _is_literal_compat() rejects, so no sys/
-symlink is created for the exported arm_cmn files.
+Can routing perf_pmu__have_event() through pmu_layer__find_event() cause
+heavy openat() and getdents64() syscall amplification when pmu-events.dir
+is configured?
 
-Since dir_for_each_scope() in pmu-layer.c only does a literal openat() under
-sys/ for pmu->id, those exported ARM CMN events and metrics can never be
-loaded.  This also contradicts the commit message example showing
-sys/43401 -> ../models/arm64/arm/cmn (and for literal sys Compat entries,
-target_root includes the trailing /sys component).
+parse_events_multi_pmu_add() calls perf_pmu__have_event() across every
+PMU for each bare event name, and pmu_layer__find_event() does not cache
+misses.  On every miss, dir_for_each_pmu_subdir() unconditionally calls
+dup() and io_dir__readdir() on each matched scope directory for every
+uncore PMU, and dir_probe_user_event_base() probes all 15 event and
+sidecar suffixes across 2 to 3 case variants (30 to 45 openat() calls per
+matching PMU subdir and scope) even though aliases without alias->terms
+are discarded.
 
-[ ... ]
-
-> +  default_arch_dir =3D os.path.join(
-> +      os.path.dirname(os.path.abspath(__file__)), 'arch'
-> +  )
-
-[Severity: Low]
-Does defaulting starting_dir to the clean source arch/ directory silently
-omit build-generated JSON definitions?  tools/perf/pmu-events/Build
-generates legacy-cache.json and the Intel, AMD Zen, and ARM64
-extra-metrics.json and extra-metricgroups.json files under
-$(OUTPUT)pmu-events/arch/ rather than the source tree.
-
-Running the documented command "jevents.py --output-dir /opt/pmu-events x86
-all" without a pre-built starting_dir therefore produces an overlay tree
-missing all Python-generated metrics, metricgroup descriptions, and legacy
-cache events.
-
-> diff --git a/tools/perf/util/pmu-layer.c b/tools/perf/util/pmu-layer.c
-> index 7ab72c8adf9cc..5e28002b0bb49 100644
-> --- a/tools/perf/util/pmu-layer.c
-> +++ b/tools/perf/util/pmu-layer.c
+On servers with 100+ PMUs and a metric group of 20 to 30 bare events,
+this produces over 100,000 syscalls per invocation, which is especially
+noticeable if pmu-events.dir resides on a network or FUSE filesystem.
 
 [ ... ]
 
-> +	while (off < len) {
-> +		ssize_t n =3D write(fd, content + off, len - off);
-> +
-> +		if (n < 0) {
-> +			if (errno =3D=3D EINTR)
-> +				continue;
-> +			close(fd);
-> +			return -errno;
-> +		}
-> +		off +=3D (size_t)n;
-> +	}
-> +	for (;;) {
-> +		ssize_t n =3D write(fd, "\n", 1);
-> +
-> +		if (n < 0 && errno =3D=3D EINTR)
-> +			continue;
-> +		if (n !=3D 1) {
-> +			int err =3D errno ? -errno : -EIO;
-> +
-> +			close(fd);
-> +			return err;
-> +		}
-> +		break;
-> +	}
+> @@ -2478,12 +1873,13 @@ int perf_pmu__for_each_event(struct perf_pmu *pmu=
+, bool skip_duplicate_pmus,
+>  	if (perf_pmu__is_drm(pmu))
+>  		return drm_pmu__for_each_event(pmu, state, cb);
+> =20
+> -	pmu_aliases_parse(pmu);
+> -	pmu_add_cpu_aliases(pmu);
+> +	pmu_layer__load_events(pmu);
+>  	hashmap__for_each_entry(pmu->aliases, entry, bkt) {
 
-[Severity: Low]
-Can close(fd) clobber errno before returning -errno on a failed write()?
-Saving errno into a local variable before close(fd), as done in the loop
-below, would preserve the original write() error.
+[Severity: Medium]
+Should perf_pmu__for_each_event() (as well as perf_pmu__num_events(),
+perf_pmu__name_from_config(), and perf_pmu__lookup()) handle errors
+returned by pmu_layer__load_events() and pmu_layer__load_events_at()?
 
-Also, the first loop spins indefinitely if write() returns 0 while
-off < len, and the trailing newline loop consults errno even when n =3D=3D =
-0,
-which can return a stale errno (such as EEXIST from pmu_layer__mkdir_p())
-instead of -EIO.
+If a lower layer fails (for example -ENOMEM or -EMFILE from dup() in
+dir_scan_events_fd()), pmu_layer__load_events_at() calls
+pmu_layer_finalize_aliases(pmu, false) and returns the error with
+pmu->aliases_loaded and pmu->eager_sysfs_loaded still false.  That leaves
+higher-layer entries with alias->terms !=3D NULL and alias->resolved =3D=3D
+false cached in pmu->aliases.
 
-[ ... ]
-
-> +static struct perf_pmu_alias *export_find_pmu_and_alias(const char *pmu_=
-name,
-> +							const char *event_name,
-> +							struct perf_pmu **out_pmu)
-> +{
-> +	struct perf_pmu *pmu =3D perf_pmus__find(pmu_name);
-> +	struct perf_pmu *fallback_pmu =3D NULL;
-> +	struct perf_pmu_alias *fallback_alias =3D NULL;
-> +	struct perf_pmu_alias *alias;
-> +
-> +	if (pmu) {
-> +		enum pmu_kind kind =3D perf_pmu__kind(pmu);
-> +
-> +		if (kind !=3D PERF_PMU_KIND_DRM && kind !=3D PERF_PMU_KIND_HWMON) {
-
-[ ... ]
-
-> +		}
-> +		pmu =3D NULL;
-> +	}
-> +
-> +	while ((pmu =3D perf_pmus__scan(pmu)) !=3D NULL) {
-
-[Severity: Low]
-Can this cause O((E + M) * P) PMU rescans during perf list --export-dir on
-servers with many uncore, hwmon, and DRM PMUs?  For JSON uncore events where
-pmu_name is the generic unit name (e.g., uncore_cha), perf_pmus__find()
-misses and falls through to a full perf_pmus__scan() on every event;
-likewise, when perf_pmus__find() hits a DRM or HWMON PMU, it falls through
-to perf_pmus__scan() instead of returning NULL.
-
-export_find_pmu_metric() and export_pmu_glob_matches_metric() similarly scan
-all PMUs per metric, and pmu_layer__export_event() and
-pmu_layer__export_metric() repeat pmu_layer__mkdir_p() and open()/close() on
-the same target directory for every individual event and metric.
-
-[ ... ]
-
-> +static const char *export_constraint_str(enum metric_event_groups groupi=
-ng)
-> +{
-> +	switch (grouping) {
-> +	case MetricNoGroupEvents:
-> +		return "NO_GROUP_EVENTS";
-> +	case MetricNoGroupEventsNmi:
-> +		return "NO_GROUP_EVENTS_NMI";
-> +	case MetricNoGroupEventsSmt:
-> +		return "NO_GROUP_EVENTS_SMT";
-> +	case MetricNoGroupEventsThresholdAndNmi:
-> +		return "NO_THRESHOLD_AND_NMI";
-> +	case MetricGroupEvents:
-> +	default:
-> +		return NULL;
-> +	}
-> +}
-
-[Severity: Low]
-Does returning NULL for MetricGroupEvents drop explicit GROUP_EVENTS
-overrides on export?  parse_constraint_str() accepts GROUP_EVENTS (or 0) to
-set has_event_grouping =3D true with MetricGroupEvents, and
-pmu_layer__export_metric() only calls export_constraint_str() when
-has_event_grouping is true.
-
-Omitting the .constraint sidecar here means a lower layer's NO_GROUP_EVENTS*
-constraint will take effect again when the exported directory is re-layered.
+Ignoring the error lets perf_pmu__for_each_event() silently return a
+truncated event list, and later pmu_layer__find_event() calls return
+those cached entries without checking alias->resolved, permanently
+omitting sysfs sidecars and builtin_common legacy_terms.  In
+perf_pmu__lookup() with eager_load, it also leaves eager_sysfs_loaded
+false after the caller closes dirfd, allowing later lookups on a test PMU
+to probe host sysfs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204011029.1946=
-921-1-irogers@google.com?part=3D8
+921-1-irogers@google.com?part=3D6
