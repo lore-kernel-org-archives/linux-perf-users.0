@@ -1,103 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796369539;
-	b=MJ7YtmNW6XeUX1DF9n7kbFQ3qWltSzLgY1NFM1judYzKhWS5MRhOFfNUWVhnaEMa1w3K
-	 TTmGly0BRs+MPqRj2RrClbiWt+XtdqZgrV8ZWf6DmRRMafaWFKEOkYnnmrXR0pqZsUGuZ
-	 DLB6824ZAurn9XC+fM0gch20Syg6vnIfV47RKTLmlTTleh8/0KNOYxb2A7VhcRBNMJ/EU
-	 ALSIYI8KGCARO4ndvUSjwgaProLpGYfGMoUpz9sDG9zGQr7/eVKJSWg3FMDnc50faHgU0
-	 etr0lRRU96+odcSqKvQSxH893EralK1UmeuqgRKkKWh4y/HyLiLy30QKe34AGC+JVgw==
+	t=1796371125;
+	b=ZwbhbYf9U3SQjjeqv+tbCNOoXOqqyZwprys6fD9I6foaWMGfRAtn+lgGvfF8PGQbgI5F
+	 limhLU095wHyLi8KYtaaaEjENDqTb7hwUni0F8wFQ7LQ3glZajmEb2vgDamAOZF8gYSTe
+	 H9Zde8f4PB7EVn+LvZBOEXY8yewJy4XojrHd7HybViMt6MZPYKtWQjJV4Ytg0Uv82TPAS
+	 y0QPDPp9XwK4jzjgC0NcKwVBwP4caJfCAFRLNJlrkfdQ+sjzyV3Oz0TKJpV9lWI5Uu5KR
+	 ToNVzEEEBxFN0PnLHvW4klT9HtjhtL9In5K+FvfZ+jjcEdkAGAn9SgHBoxVzS2/BEmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369539;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vSSXetiA/k3HTaDnGmvXSkfjQhvxU2DZfvx1goE13Do=;
-	b=PKHOml4NrzmvX2W5nmVuClSFEJcBTTpZVuOSsIgBogdkoRcbwnELgbJZFVS15r6JLVgL
-	 IKkeX43hMYckCslwKSX7nl6rVc1fxqWPdG1IEBRtlaxlDMu38aEj8IhMlWoCThN++QDsK
-	 597ecz6w8cIov/UoO56d50tFn4UMzkGvuYveiMnnFt+VtwXM2HIE3cmy9a8KFXLxlZsIC
-	 ZMoBncr+5WP1REQcIPE1f2XJruu/PyOH07Snk/CS1E2TxnbNQxbCM90s6n/SJz77dL1wl
-	 DGIabbmjMTehRZCcxTjH50RkeuQIHpbNlgdwUmR1fSoPkFHuqMEppzwS9ZWm8trMP3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796371125;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=MDJV8PV5S5cVLVIKqT+zMVcjsX0fKDTYGkw5QyysMMk=;
+	b=Z16OrwZFK0VudN6xqu3KfUWr34rGVR/7j5vuAx8Fnzhno2i6jQSQcrSYmlmSWZi44A3n
+	 yelo8IB95DgT6xEdCAn4DkuIpjVJvWS4HPpUR1CGYAMoeUL/hpCC+8uvFp3djeinncSQ7
+	 uqJeGIQe1AgwtOSUOcXZLptsDtDY6ZIkq3mZXYJICgYlAf6Gm7C1qLIIMpDlQWx0F9XuE
+	 GaqJlHdfxGsGay/36/mdmPI+DBC0RpDI1330u9JRt+ASolQk7vVnMdFPtuTZ4dhfZZTLu
+	 e/YQmInWVCTbGmdjrrXitvsiv4mDIJXeVfNg2DxnlmamtubKRjTt1WbCh5Uy9OAs2bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="O/S3yJZn";
-	arc=none smtp.remote-ip=74.125.227.139
-Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1V8e7Lh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 666C8606A682
-	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 07:32:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 666C8606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5D2B606A322
+	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 07:58:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O/S3yJZn
-Received: by mail-pj2-f11.google.com with SMTP id d9443c01a7336-2f19728fa01so4129955ad.0
-        for <linux-perf-users@vger.kernel.org>; Thu, 03 Dec 2026 23:32:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796369539; x=1796974339; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vSSXetiA/k3HTaDnGmvXSkfjQhvxU2DZfvx1goE13Do=;
-        b=O/S3yJZnVM2FUSrOnzPffnOPvTZsAigACsX/Y13M8tXocZSLX6qBjCGNrFCvH/LHnz
-         +O2G/au8/wV+qa8EdDU3THV7HvxtZ469vJw2Z/tkWcmzQwojZLG5fUDfMMRtYwGTwDrD
-         FzmR75amD7kQ3hg5Nsbmq9Ls6+LI1dmdDBm3RfhI+usauOx/QpSbb79jxzHiLK5Rvjgq
-         ryM+fZ9HBPEBf44T+iwbrcR1GI9hBVHPT1p4IuyohuVOHrhtnsFVx8Xx+ClSxXdQ0uoY
-         BfZbNKC+GN51u1/1OnRwTV0kB8OTLCbqkug2C1MEMQ0FYkiRjP8eliRAALjMbwtGsLhY
-         R1qg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796369539; x=1796974339;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vSSXetiA/k3HTaDnGmvXSkfjQhvxU2DZfvx1goE13Do=;
-        b=dffl/Rp6UKJzufPTNG4JFB6I/CIczt1ssWFLnaFvLMSLVx5ZywYvR6vXavNFTsPJK1
-         GgburEghd1wpxiKtJz2c6YVc8t+RX7sJ4YQr9B1AcRtKjISsBJPEq20P47o0Z42CZ0us
-         G+wJcSWO2CLnrDxH+o/zCNDIaKFGgoKQl5kbRsDwwX/otbZbhz/AEfqkhovLwDARp6WG
-         UPd6sGvlC/pLcxSjvvvDiiu2SMVNuIS/O2q730X2SiZphVxYKOy0EN7CFDb+Mm6PcZXS
-         mfo1CkV5SDjFW1T71DhWN3UlkgRwvUxLkBOAVOXaHvyTPYqXiKhwv7X5dTohmw3JxOhe
-         RBrA==
-X-Forwarded-Encrypted: i=1; AL+hErEHcobSyY5WP2bo9SU4fwVYXFx5R7lg+ZZSL/1jEslNfQA8YKwyIC0pGdXrX3F9g9nx9z/hW1bassGpFEDYYSI+@vger.kernel.org
-X-Gm-Message-State: APuU4Z9vml1rQa9O8MM9eUqhTttt9mZBNPOFWOAfSIH/V76uQvN3+wKQ
-	0YGWeylOc43MKSeji1ZwXrh7N3+WYgwJyXuNgc7kiX1WnnmqigSDwsdL
-X-Gm-Gg: AZFdTZcjFqEtH+6Vqmmo3vIoJVHr4+lvz5DqZqQo0bJzvQylacXhibweZUV4DyWvID8
-	JfGBxq6S94Wv2NeruspkipNt7uQ2wL6t3NiEloC5TWeK6TVRbwDmq2L5grPXHHPPQZm4iiuqrhJ
-	mhj7sh9L6KeUviGsug1C0l4raA40HewQYObBAvdXgVwin9SFxZ5qssQmR8YIgmG3fXIqm/WwquF
-	XVXNp9dvInfuRGERQtoAh9SNQN4rj0NuQkIMI7DO9ct715Mjynr2kvmunqR3XCbiXQYHnFmj8NE
-	CBxBpFrKHCCHIW+mwz5bgv7v/NB02YVGoTplneNpsvIg7fmw/n+S5mWLc9zyKGDy3i5QJhRfflU
-	jBn3jq3MO1A+gUlv6UOwqJhKxmwHj7jjL09giG2jkqrawhEDgTxFhN341Hp7dZL421Hk27BpIbL
-	kULlBVvavSaC1jcjbrtI/KYDMyUcZ6zwIDJBFjy8Zk/T1sfeiu1P3WTPcyixbWMZ9pAOTff/RIf
-	01OnJLi+wOqiLwue6xhEFzbgtE8/DqZuqfrBp81xht+fRoHtkqdC06iRPTAFECGg329eV3Hx8cE
-	kbFyrO5LKvbn6OxIsZiJHd5meG4y6V4D59Xmf/NjH5v6wNw2oRZ45yiD
-X-Received: by 2002:a17:90b:4485:b0:3b0:b556:ba9b with SMTP id 98e67ed59e1d1-3b5e0653e51mr940107a91.23.1796369538506;
-        Thu, 03 Dec 2026 23:32:18 -0800 (PST)
-Received: from lima-ubuntu.hz.ali.com ([47.246.98.212])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddabfda4sm2606200a91.0.2026.12.03.23.32.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 23:32:17 -0800 (PST)
-From: Qing Wang <wangqing7171@gmail.com>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>
-Cc: Sean Christopherson <seanjc@google.com>,
-	Kan Liang <kan.liang@linux.intel.com>,
-	Mingwei Zhang <mizhang@google.com>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	wangqing <wangqing7171@gmail.com>
-Subject: [PATCH] perf/core: Subtract accumulated guest time after guest exit
-Date: Fri,  4 Dec 2026 15:32:06 +0800
-Message-Id: <20261204073206.3395313-1-wangqing7171@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1V8e7Lh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7622D1F000CE;
+	Fri,  4 Dec 2026 07:58:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796371124;
+	bh=MDJV8PV5S5cVLVIKqT+zMVcjsX0fKDTYGkw5QyysMMk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=S1V8e7LhDZooSlTNzGjgQVWfOr4rY0NSYj4DrdAiyU6n9PMMoq41gnjUG4jvgsvo9
+	 Wr86TB19HaQ+0eIkiGL39gJcyNBb8ha0Wxr0CTmjc2ruXfh46JZ2XBTGWSfIej66pH
+	 INiM6qrSKZ8m09x7kBkE5iiAuGTKsJu895PRoQmshaDLmavtHUqSDD0PJYkHhF96TO
+	 Vck1ubmEq3zE1liFGFPlnmsZ5eS1gBUUcUK5uMMgde27F9FBnjlegB09OVLLEhJRS6
+	 5VeKJ/sCYbdvSTh4rgOuhQEZG80Fum0ukE6qBIPlDLcJOak3jVXIOkwBBH7oVX/L28
+	 Pi4mqV3MWACQw==
+Message-ID: <sashiko-outbox-249352@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] perf/core: Subtract accumulated guest time after guest
+ exit
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Qing Wang" <wangqing7171@gmail.com>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261204073206.3395313-1-wangqing7171@gmail.com>
+References: <20261204073206.3395313-1-wangqing7171@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 07:58:44 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -106,50 +59,84 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: wangqing <wangqing7171@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] perf/core: data race and u64 underflow in
+  __perf_event_time_ctx_now()
+--
 
-After perf_put_guest_context(), is_guest_mediated_pmu_loaded() returns
-false. As a result, __perf_event_time_ctx_now() does not subtract
-accumulated guest time even when exclude_guest is set.
+commit d1ce4efe3703c30bcd75dbb7b1c31f8b0e5ad234
+Author: wangqing <wangqing7171@gmail.com>
 
-Fix this by subtracting accumulated guest time from the total context
-time when exclude_guest is set.
+perf/core: Subtract accumulated guest time after guest exit
 
-Fixes: 4593b4b6e218 ("perf: Add a EVENT_GUEST flag")
-Signed-off-by: wangqing <wangqing7171@gmail.com>
----
- kernel/events/core.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+This commit updates __perf_event_time_ctx_now() to subtract
+times[T_GUEST].time for exclude_guest events when
+is_guest_mediated_pmu_loaded() is false.
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index e870f12c3ad8..0b5127b10786 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -887,6 +887,8 @@ static inline u64 __perf_event_time_ctx_now(struct perf_event *event,
- 					    struct perf_time_ctx *times,
- 					    u64 now)
- {
-+	u64 time;
-+
- 	if (is_guest_mediated_pmu_loaded() && event->attr.exclude_guest) {
- 		/*
- 		 * (now + times[total].offset) - (now + times[guest].offset) :=
-@@ -895,7 +897,11 @@ static inline u64 __perf_event_time_ctx_now(struct perf_event *event,
- 		return READ_ONCE(times[T_TOTAL].offset) - READ_ONCE(times[T_GUEST].offset);
- 	}
- 
--	return now + READ_ONCE(times[T_TOTAL].offset);
-+	time = now + READ_ONCE(times[T_TOTAL].offset);
-+	if (event->attr.exclude_guest)
-+		time -= READ_ONCE(times[T_GUEST].time);
-+
-+	return time;
- }
- 
- #ifdef CONFIG_CGROUP_PERF
--- 
-2.34.1
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> index 602b56b884e71..ba35ffa62f346 100644
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
+> @@ -887,6 +887,8 @@ static inline u64 __perf_event_time_ctx_now(struct pe=
+rf_event *event,
+>  					    struct perf_time_ctx *times,
+>  					    u64 now)
+>  {
+> +	u64 time;
+> +
+>  	if (is_guest_mediated_pmu_loaded() && event->attr.exclude_guest) {
+>  		/*
+>  		 * (now + times[total].offset) - (now + times[guest].offset) :=3D
+> @@ -895,7 +897,11 @@ static inline u64 __perf_event_time_ctx_now(struct p=
+erf_event *event,
+>  		return READ_ONCE(times[T_TOTAL].offset) - READ_ONCE(times[T_GUEST].off=
+set);
+>  	}
+> =20
+> -	return now + READ_ONCE(times[T_TOTAL].offset);
+> +	time =3D now + READ_ONCE(times[T_TOTAL].offset);
+> +	if (event->attr.exclude_guest)
+> +		time -=3D READ_ONCE(times[T_GUEST].time);
+> +
+> +	return time;
+>  }
 
+[Severity: Medium]
+Can this cross-CPU read of times[T_GUEST].time race with
+update_perf_time_ctx() and underflow event time accounting?
+
+is_guest_mediated_pmu_loaded() only checks the local CPU's
+guest_ctx_loaded flag, so another CPU can reach
+__perf_event_time_ctx_now() without ctx->lock (for example via
+perf_mmap_rb() -> perf_event_update_userpage()) while a guest runs:
+
+CPU0                                    CPU1 (in guest)
+perf_mmap()
+  perf_mmap_rb()
+    perf_event_update_userpage()
+      calc_timer_values()
+        now =3D perf_clock()
+                                        perf_put_guest_context()
+                                          ...
+                                          update_perf_time_ctx()
+                                            time->time +=3D ...
+        __perf_event_time_ctx_now()
+          READ_ONCE(times[T_GUEST].time)  <-- data race / newer guest time
+        __perf_update_times()
+          delta =3D now - event->tstamp     <-- u64 underflow
+
+Because CPU1 exits the guest and advances times[T_GUEST].time after CPU0
+sampled perf_clock(), CPU0 subtracts guest time past its own now value.
+__perf_event_time_ctx_now() then returns a time earlier than
+event->tstamp, underflowing delta and corrupting userpage times.
+
+In addition, update_perf_time_ctx() updates time->time with a plain
+read-modify-write rather than WRITE_ONCE(), so the lockless
+READ_ONCE(times[T_GUEST].time) also causes a data race (and potential
+64-bit tearing on 32-bit x86).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204073206.3395=
+313-1-wangqing7171@gmail.com?part=3D1
