@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796348306;
-	b=roZRGMYvJdh6H6laeDkLVNZn1KHAcWgBg6RyJu8MmB5wIJYwSnpqfmzUaoSF7iggmACR
-	 15STodWzyyN/EQlm7wAWbva04swL9VrHOFOi/XVF3b0w7nqINivRkoc4qstteTZ8wthTr
-	 djA56G/53r8gdzm04zMRpdGOl5bnFhONpv8//voqdufugAF6vY0qXaEkxckAv1Tholunm
-	 sMrC9KdSlkv+6zcU3JD7uEYSiGaCKx7tJo5pIs4zmSqMKn5yJh5WYhefc4Zdz8Jl+5ONm
-	 0ccXBfzuErByrc/Lnkm0bENHE4Ukj//aRroZPuqH8a2rsYBy7TedmLkoy6pnC0hpEKg==
+	t=1796348439;
+	b=ebD7BC+4HMwwgZ1ho1/CU/zsblWjBHcRTCH0lPsNIGQaODAqEn0khdZK27Kv1p8hw0f/
+	 5rHXkPp5BGghlznZasIstkenrQQO+soRbkhJP4DuF7dXuje/cXFkeKJ7Io/R6duFvBlhf
+	 t5XDPZQl4ldsIUv88IS/P15Cf7dLzGOYtqFtdTos3dqpknVbYq8oNm17Vdm7Y1VP7HzYG
+	 uegB4PLqgIquytrxFNLneeF0OdPo3smoUCSWI0GwCIewUcYPUtI+gBUybPEM64uVDK9K4
+	 ADafIDQDh9aGLGg8LKXwL2qIWYoTbqTNplP8QPTN16HyPgnmiKWzdQH1mUl2mIlLFKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796348306;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796348439;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=JFlG1Z2I9HA/2WbrEJ4KMukLG3bHYtNB008yBb7dLrw=;
-	b=So4iu1EtzSeCIKNwSqtlPmZKOaAA+g6/RCllBL/oy2mMfuMMbYT0od7xwMq2ZBQk0JEu
-	 fFRsCUdpCCCChvSsQdkZTIqDYwXQ6Zm6v/SIICcOItfQ+TSD0h4vJVLMKKSNgxhQlOM/3
-	 fh2kWiWHkIXS4OOyWQGRvEuGkLn9AjslOcD3XGqwzPTTJ7ImEiD0XH//aRwiUfHzyfbwD
-	 oHHbv7GN9gyLl0YyxpXLD5pbfGyku2Z8Yl1AH2UdABNwqNBAikL4bEvf4BLAmPHS9T4/F
-	 VpLJEH9pTBJ/Pa7g7/YXblNjsfLnjeLWCVP9nNcFXCQ3aiVfSYuLrQHG7wbWK9yTXFg==
+	bh=7IvJ57165tw3sFanmmT+/GgtXrIYIrWinwSX++5p3Dw=;
+	b=BQwCOOOfIa7UD8TgNww+KbZRi+J3B1/s1m9Ram0rge+dB/SKbJ2xjgdNfkFgm+uriQto
+	 Nq+Zvhg/r9GgxaOVmT07qnoa7GwVt8YhSkUEx9o5+Jmn0Esu+2MxqMDmk3jdgkrxjpRHS
+	 u5vjyKtmoECPmu2hjyPs+9NAtuLKOtx8BbisRF1FFNK4oVIiOgpAPpeklgcI0631vf0NV
+	 jl2icudy6++MnZ5BmOEs41efaXTXOcTtk37+fwiRUvTCpG5JJ0KNakxSDFC8DBzBAQi6v
+	 sb4LoYyPjBNyzo7vR33rKfmumHUHJx6oMq88xzSpFpay+8jhEUau1Ybl40k6xLQEJZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CrUEehec;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9ktUj91;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 448D3606A322
-	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 01:38:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B65DE606A322
+	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 01:40:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CrUEehec
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE0BE1F000C2;
-	Fri,  4 Dec 2026 01:38:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9ktUj91
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E7511F000CE;
+	Fri,  4 Dec 2026 01:40:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796348305;
-	bh=JFlG1Z2I9HA/2WbrEJ4KMukLG3bHYtNB008yBb7dLrw=;
+	s=k20260515; t=1796348439;
+	bh=7IvJ57165tw3sFanmmT+/GgtXrIYIrWinwSX++5p3Dw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CrUEehecbHGnamqxiUsMuLN9oPufhac0SGaOp+cBp1s4tcHUYX6aoeWa/k7wIHA8K
-	 aUn9s1O5yIKEMrg/6TEszEeq+EC4ACgf+ZYddMxwqTCYbb40LdJZ0UFpSvEVMnhpAh
-	 8qfyXNR/JhmzQoTSl78kKOZ5WpXZDwLFT5W+jDNYiUaqEOz6Ceygpr6WAIJ0qJisdW
-	 0KpdwaMYWxn3kmpl0iqfPPIHjl1XnN60hBz99NfSMHs1Yo4g6u7iPdbGkT40pzR5RC
-	 MpQHQEWpVRdMgfAQ69JS53c/HJnK9w4iiL4Q1spHumxOiizstQ8bVu9M6Xz72WRHKs
-	 O4IUaPDyQo8rA==
-Message-ID: <sashiko-outbox-248904@kernel.org>
+	b=P9ktUj91/Gt8tJ4OpG9mrHnYUOpYWD+3AuDOKP1RxgbKfmbnBcSF0S525OFP1Cm6b
+	 lzQDVhmC/qnYN4zwhGl9Ye3BQOZV9aIOtjL3QNt3Axz4HzAHHINawzH/6j4il0DEz7
+	 3bSDeNQX0B3LFBE1/L5VAPa9v3YgGPmVh4jbOdP1RBxIwQNsmUs1/nJyYKSikh8s+n
+	 PJwPFgqb6HZZDimxnAjJ5zD/zwoQS4ggsqC7j1jkDD8UQYd7vHKFU8ddpxhv3X0lT/
+	 KGddtCFcWr+ZBLccUJn2ArmkC9jf9GtKGH9Tkv79CQUV9JuRaenyNQTFfr89rPrejc
+	 waIZk2JWtThsQ==
+Message-ID: <sashiko-outbox-248907@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 06/11] perf pmu: Switch alias resolution and
- enumeration to layered PMU stack
+Subject: Re: [PATCH v3 07/11] perf metricgroup: Route metric and metricgroup
+ lookups through struct perf_pmu
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261204011029.1946921-7-irogers@google.com>
+In-Reply-To: <20261204011029.1946921-8-irogers@google.com>
 References: <20261204011029.1946921-1-irogers@google.com>
- <20261204011029.1946921-7-irogers@google.com>
+ <20261204011029.1946921-8-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 01:38:25 +0000
+Date: Fri, 04 Dec 2026 01:40:38 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,171 +61,364 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 9 potential
 issues to consider:
-- [Medium] perf pmu: ignored pmu_layer__load_events() errors leave
-  unresolved aliases
-- [Medium] perf: repeated full linear sys event scans on lookup misses
-  in pmu_layer__find_event()
-- [Medium] perf pmu: perf_pmu__have_event() amplifies pmu-events.dir
-  syscalls per PMU
-- [Low] perf pmu: dead load=3Dfalse branch in perf_pmu__find_alias() and
-  unused param
+- [Medium] perf metricgroup: metric__same_definition() omits metric
+  metadata fields
+- [Medium] perf pmus: pmus_metric_iter_adapter_cb() omits metric_group
+  in dedup key
+- [Medium] perf metricgroup: user threshold file triggers assert() in
+  __add_metric()
+- [Medium] perf: O(N) uncore PMU fan-out in
+  perf_pmus__scan_for_metrics()
+- [Medium] perf: O(G * N_pmu) metricgroup lookup amplification across
+  all PMUs
+- [Medium] perf: other_pmus re-sorted in place during
+  perf_pmus__scan_for_metrics()
+- [Low] perf metricgroup: repeated failed perf_pmus__find() lookups for
+  uncore PMUs
+- [Low] perf pmu: perf_pmu__is_core_at() probes host sysfs via
+  is_pmu_core()
+- [Low] perf: perf_pmus__describe_metricgroup() drops builtin_desc
+  without core PMU
 --
 
-commit 4fcc943d510650551034017b72721eec84e21272
+commit 8ba4237c22785cc46bdf1cdc1a19fe92c9141e4f
 Author: Ian Rogers <irogers@google.com>
 
-perf pmu: Switch alias resolution and enumeration to layered PMU stack
+perf metricgroup: Route metric and metricgroup lookups through struct perf_=
+pmu
 
-This commit switches PMU alias lookup, existence checks, and event
-enumeration in tools/perf/util/pmu.c over to pmu_layer__find_event() and
-pmu_layer__load_events(), removing the old sysfs and JSON alias loading
-helpers.
+This commit routes live metric and metricgroup lookups through struct
+perf_pmu and perf_pmus helpers backed by the layered PMU stack instead of
+querying compiled-in tables directly.  It updates callers across
+metricgroup.c, print-events.c, builtin-list.c, builtin-script.c, and
+util/python.c while keeping explicit table overrides for unit tests.
+
+> diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
+> index 88aaf9cfd132a..384f3abb1eb4d 100644
+> --- a/tools/perf/builtin-script.c
+> +++ b/tools/perf/builtin-script.c
+> @@ -2546,7 +2546,7 @@ static void perf_sample__fprint_metric(struct threa=
+d *thread,
+>  						  /*needs_sort=3D*/false);
+>  		}
+> =20
+> -		metricgroup__for_each_metric(pmu_metrics_table__find(), script_find_me=
+trics, &args);
+> +		metricgroup__for_each_metric(/*table=3D*/NULL, script_find_metrics, &a=
+rgs);
+>  		init_metrics =3D true;
+>  	}
+
+[Severity: Medium]
+Can this callback re-sort other_pmus in place while
+perf_pmus__scan_for_metrics() is iterating it?
+
+perf_pmus__scan_for_metrics() leaves hwmon and drm PMUs unread and walks
+other_pmus with list_for_each_entry_continue().  Inside the callback,
+script_find_metrics() calls metricgroup__parse_groups(), which triggers
+hwmon or drm PMU discovery when an event name matches a hwmon prefix such
+as cpu_cycles:
+
+perf_pmus__for_each_pmu_metric()
+  perf_pmus__scan_for_metrics()   /* cursor on other_pmus */
+    script_find_metrics()
+      metricgroup__parse_groups()
+        ...
+          pmu_read_sysfs(hwmon/drm)
+            list_sort(NULL, &other_pmus, pmus_cmp)  <-- reorders cursor
+
+Because pmu_name_cmp() returns 0 whenever one base PMU name is a prefix of
+another (such as uncore_imc_1 and uncore_imc_free_running_0), it is not a
+strict weak ordering and re-sorting can move pre-existing PMUs across the
+active cursor.  That silently skips or revisits PMU metrics during perf
+script, and inconsistently visits newly appended hwmon or drm PMUs.
+
+> diff --git a/tools/perf/util/metricgroup.c b/tools/perf/util/metricgroup.c
+> index 779fe56fe8d0c..ebe9873d273f4 100644
+> --- a/tools/perf/util/metricgroup.c
+> +++ b/tools/perf/util/metricgroup.c
+
+[ ... ]
+
+> @@ -281,6 +285,16 @@ static bool contains_metric_id(struct evsel **metric=
+_events, int num_events,
+>  	return false;
+>  }
+> =20
+> +static bool is_core_pmu_name(const char *pmu)
+> +{
+> +	struct perf_pmu *perf_pmu;
+> +
+> +	if (is_pmu_core(pmu))
+> +		return true;
+> +	perf_pmu =3D perf_pmus__find(pmu);
+> +	return perf_pmu && perf_pmu->is_core;
+> +}
+
+[Severity: Low]
+Does is_core_pmu_name() trigger repeated failed sysfs lookups for uncore
+metrics with suffixless PMU prefixes such as uncore_imc or arm_cmn?
+
+Because perf_pmus__scan_for_metrics() leaves hwmon and drm masks unset in
+read_pmu_types, perf_pmus__find() does not hit the all-types fast path on
+a miss.  Each call re-opens sysfs, allocates a temporary perf_pmu with
+three hashmaps, fails to open the type file, and tears it all down again.
+
+metric__needs_per_pmu_evlist(), parse_groups(), and setup_metric_events()
+call is_core_pmu_name() multiple times per metric even when m->source_pmu
+is already known, and perf_pmus__find_metric_pmu() hits the same failed
+lookup before falling back to wildcard matching.  Checking
+m->source_pmu->is_core when available and scanning core_pmus directly
+avoids these failed lookups.
+
+[ ... ]
+
+> +static bool metric__same_definition(const struct metric *a, const struct=
+ metric *b)
+> +{
+> +	size_t na, nb;
+> +
+> +	if (strcmp(a->metric_name ?: "", b->metric_name ?: "") ||
+> +	    strcmp(a->modifier ?: "", b->modifier ?: "") ||
+> +	    strcmp(a->metric_expr ?: "", b->metric_expr ?: "") ||
+> +	    strcmp(a->metric_threshold ?: "", b->metric_threshold ?: "") ||
+> +	    a->pctx->sctx.runtime !=3D b->pctx->sctx.runtime)
+> +		return false;
+
+[Severity: Medium]
+Should metric__same_definition() also compare metric_unit, group_events,
+default_show_events, and default_metricgroup_name?
+
+On a heterogeneous system or with per-CPUID overlays, two core PMUs can
+expose a default_core metric with the same formula and threshold but a
+different scale unit, grouping constraint, or default display flag.
+Omitting those fields causes metricgroup__dedup_and_pin_metrics() to treat
+both entries as uniform and free the second PMU's definition instead of
+pinning each one to source_pmu->name.
+
+[ ... ]
+
+> @@ -1589,14 +1840,12 @@ int metricgroup__parse_groups(struct evlist *perf=
+_evlist,
+>  			      bool system_wide,
+>  			      bool hardware_aware_grouping)
+>  {
+> -	const struct pmu_metrics_table *table =3D pmu_metrics_table__find();
+> -
+>  	if (hardware_aware_grouping)
+>  		pr_debug("Use hardware aware grouping instead of traditional metric gr=
+ouping method\n");
+> =20
+>  	return parse_groups(perf_evlist, pmu, cputype_filter, str, metric_no_gr=
+oup, metric_no_merge,
+>  			    metric_no_threshold, user_requested_cpu_list, system_wide,
+> -			    /*fake_pmu=3D*/false, table);
+> +			    /*fake_pmu=3D*/false, /*table=3D*/NULL);
+>  }
+
+[Severity: Medium]
+Can a user-supplied .threshold overlay file now trigger an assertion abort
+in __add_metric()?
+
+Routing live metric parsing through the layered PMU stack exposes
+__add_metric() to user pmu-events.dir files, where dir_apply_metric_file()
+stores .threshold contents without checking that metric_name appears in
+the expression:
+
+tools/perf/util/metricgroup.c:__add_metric() {
+	...
+	assert(strstr(pm->metric_threshold, pm->metric_name));
+	expr =3D metric_no_threshold ? pm->metric_name : pm->metric_threshold;
+	...
+}
+
+A malformed or empty .threshold file aborts debug builds, and in non-debug
+builds causes __add_metric() to parse only pm->metric_threshold and drop
+pm->metric_expr.  Validating the threshold expression or returning an
+error instead of asserting would handle invalid user files safely.
 
 > diff --git a/tools/perf/util/pmu.c b/tools/perf/util/pmu.c
-> index 9cb6fcb8b5f24..3c1c24f1804b9 100644
+> index 3c1c24f1804b9..1b8fcd84d61b4 100644
 > --- a/tools/perf/util/pmu.c
 > +++ b/tools/perf/util/pmu.c
 
 [ ... ]
 
-> @@ -536,393 +403,22 @@ static void perf_pmu__del_metricgroups(struct perf=
-_pmu *pmu)
-
-[ ... ]
-
->  static struct perf_pmu_alias *perf_pmu__find_alias(struct perf_pmu *pmu,
->  						   const char *name,
->  						   bool load)
->  {
->  	struct perf_pmu_alias *alias =3D NULL;
-
-[ ... ]
-
-> +	if (!pmu || !name)
->  		return NULL;
-> =20
-> +	if (!load) {
-> +		if (hashmap__find(pmu->aliases, name, &alias))
-> +			return alias->terms ? alias : NULL;
->  		return NULL;
->  	}
-
-[ ... ]
-
-> +	return pmu_layer__find_event(pmu, name);
+> @@ -864,6 +911,22 @@ static __u32 wellknown_pmu_type(const char *pmu_name)
+>  	return PERF_TYPE_MAX;
 >  }
+> =20
+> +bool perf_pmu__is_core_at(int dirfd, const char *name)
+> +{
+> +	int fd;
+> +
+> +	if (is_pmu_core(name))
+> +		return true;
+> +	if (dirfd < 0)
+> +		return false;
+> +
+> +	fd =3D perf_pmu__pathname_fd(dirfd, name, "cpus", O_RDONLY);
+> +	if (fd < 0)
+> +		return false;
+> +	close(fd);
+> +	return true;
+> +}
 
 [Severity: Low]
-Can perf_pmu__find_alias() be dropped in favor of calling
-pmu_layer__find_event() directly?  Its only two remaining callers,
-pmu_find_alias() and perf_pmu__have_event(), unconditionally pass
-load=3Dtrue, leaving the load parameter and the if (!load) branch dead code.
+Should perf_pmu__is_core_at() avoid calling is_pmu_core(name) before
+checking dirfd?
 
-Similarly, static check_info_data() has only one caller in
-perf_pmu__check_alias(), so its unused pmu parameter can be removed
-instead of marked __maybe_unused.
+is_pmu_core() calls is_sysfs_pmu_core(), which unconditionally probes host
+sysfs for <name>/cpus.  That bypasses the dirfd < 0 guard and causes
+perf_pmus__add_test_pmu() to misclassify a synthetic non-core test PMU as
+a core PMU whenever the host has a core PMU with the same name.
 
-[ ... ]
+It also makes perf_pmu__lookup() probe <name>/cpus twice (access() then
+openat()) for every non-core PMU during sysfs discovery.  Checking only
+the static core names (cpu, cpum_cf, default_core) before probing dirfd
+fixes both issues.
 
-> @@ -1475,21 +911,12 @@ struct perf_pmu *perf_pmu__lookup(struct list_head=
- *pmus, int dirfd, const char
->  	pmu->alias_name =3D pmu_find_alias_name(pmu, dirfd);
->  	pmu->events_table =3D perf_pmu__find_events_table(pmu);
->  	pmu->metrics_table =3D perf_pmu__lookup_metrics_table(pmu);
-> -	/*
-> -	 * Load the sys json events/aliases when loading the PMU as each event
-> -	 * may have a different compat regular expression. We therefore can't
-> -	 * know the number of sys json events/aliases without computing the
-> -	 * regular expressions for them all.
-> -	 */
-> -	pmu_add_sys_aliases(pmu);
->  	list_add_tail(&pmu->list, pmus);
-
-[Severity: Medium]
-Does removing pmu_add_sys_aliases() here introduce a lookup scaling
-regression on systems with uncore PMU identifier files?
-
-Because pmu_layer__find_event() does not cache negative lookups, every
-miss on a PMU with pmu->id enters builtin_cpu_find_event() and runs
-pmu_for_each_sys_event(), linearly scanning and decompressing all
-compiled-in system event tables (and recompiling compat regexes on
-name/PMU matches).  When parse_events_multi_pmu_add() probes
-perf_pmu__have_event() across every PMU for each bare event name, that
-full scan repeats per (event, PMU) miss instead of once per PMU at
-lookup time.
+> diff --git a/tools/perf/util/pmus.c b/tools/perf/util/pmus.c
+> index 5c21b28e420dd..d56057df3826e 100644
+> --- a/tools/perf/util/pmus.c
+> +++ b/tools/perf/util/pmus.c
 
 [ ... ]
 
-> @@ -2320,20 +1730,13 @@ bool perf_pmu__have_event(struct perf_pmu *pmu, c=
-onst char *name)
->  		return hwmon_pmu__have_event(pmu, name);
->  	if (perf_pmu__is_drm(pmu))
->  		return drm_pmu__have_event(pmu, name);
-> -	if (perf_pmu__find_alias(pmu, name, /*load=3D*/ true) !=3D NULL)
-> -		return true;
-> -	if (pmu->cpu_aliases_added || (!pmu->events_table && !pmu->is_core))
-> -		return false;
-> -	if (pmu_events_table__find_event(pmu->events_table, pmu, name, NULL, NU=
-LL) =3D=3D 0)
-> -		return true;
-> -	return pmu->is_core &&
-> -		pmu_events_table__find_event(perf_pmu__default_core_events_table(),
-> -					     pmu, name, NULL, NULL) =3D=3D 0;
-> +	return perf_pmu__find_alias(pmu, name, /*load=3D*/true) !=3D NULL;
+> @@ -514,6 +520,31 @@ static struct perf_pmu *perf_pmus__scan_skip_duplica=
+tes(struct perf_pmu *pmu)
+>  	return NULL;
 >  }
+> =20
+> +struct perf_pmu *perf_pmus__scan_for_metrics(struct perf_pmu *pmu)
+> +{
+> +	bool use_core_pmus =3D !pmu || pmu->is_core;
+> +
+> +	if (!pmu) {
+> +		const unsigned int to_read_pmus =3D
+> +			PERF_TOOL_PMU_TYPE_PE_CORE_MASK |
+> +			PERF_TOOL_PMU_TYPE_PE_OTHER_MASK |
+> +			PERF_TOOL_PMU_TYPE_TOOL_MASK;
+> +
+> +		pmu_read_sysfs(to_read_pmus);
+> +		pmu =3D list_prepare_entry(pmu, &core_pmus, list);
+> +	}
+> +	if (use_core_pmus) {
+> +		list_for_each_entry_continue(pmu, &core_pmus, list)
+> +			return pmu;
+> +
+> +		pmu =3D NULL;
+> +		pmu =3D list_prepare_entry(pmu, &other_pmus, list);
+> +	}
+> +	list_for_each_entry_continue(pmu, &other_pmus, list)
+> +		return pmu;
+> +	return NULL;
+> +}
 
 [Severity: Medium]
-Can routing perf_pmu__have_event() through pmu_layer__find_event() cause
-heavy openat() and getdents64() syscall amplification when pmu-events.dir
-is configured?
+Does iterating every uncollapsed uncore PMU instance here cause O(N)
+startup latency and memory amplification on multi-socket servers?
 
-parse_events_multi_pmu_add() calls perf_pmu__have_event() across every
-PMU for each bare event name, and pmu_layer__find_event() does not cache
-misses.  On every miss, dir_for_each_pmu_subdir() unconditionally calls
-dup() and io_dir__readdir() on each matched scope directory for every
-uncore PMU, and dir_probe_user_event_base() probes all 15 event and
-sidecar suffixes across 2 to 3 case variants (30 to 45 openat() calls per
-matching PMU subdir and scope) even though aliases without alias->terms
-are discarded.
+Because perf_pmus__for_each_pmu_metric() calls pmu_layer__load_metrics()
+on every PMU returned by perf_pmus__scan_for_metrics(), systems with
+hundreds of identical uncore instances (such as uncore_cha_0..119)
+heap-clone the same metrics into each instance's hashmap and re-run
+pmu_for_each_sys_metric() regex matching on every instance with pmu->id.
+perf_pmus__for_each_metric() then allocates deduplication keys only to
+discard those duplicates.
 
-On servers with 100+ PMUs and a metric group of 20 to 30 bare events,
-this produces over 100,000 syscalls per invocation, which is especially
-noticeable if pmu-events.dir resides on a network or FUSE filesystem.
+This also affects metricgroups__topdown_max_level(), which previously
+scanned only the compiled-in CPU table in memory and now forces full
+uncore sysfs discovery and per-PMU metric loading.
 
 [ ... ]
 
-> @@ -2478,12 +1873,13 @@ int perf_pmu__for_each_event(struct perf_pmu *pmu=
-, bool skip_duplicate_pmus,
->  	if (perf_pmu__is_drm(pmu))
->  		return drm_pmu__for_each_event(pmu, state, cb);
-> =20
-> -	pmu_aliases_parse(pmu);
-> -	pmu_add_cpu_aliases(pmu);
-> +	pmu_layer__load_events(pmu);
->  	hashmap__for_each_entry(pmu->aliases, entry, bkt) {
+> +static int pmus_metric_iter_adapter_cb(struct perf_pmu *pmu __maybe_unus=
+ed,
+> +				       const struct pmu_metric *pm,
+> +				       const struct pmu_metrics_table *table,
+> +				       void *vdata)
+> +{
+> +	struct pmus_metric_iter_adapter_ctx *ctx =3D vdata;
+> +	char *key =3D NULL;
+> +	int ret;
+> +
+> +	if (asprintf(&key, "%s\x1f%s\x1f%s\x1f%s",
+> +		     (pm->pmu && pm->pmu[0]) ? pm->pmu : "default_core",
+> +		     pm->metric_name ?: "",
+> +		     pm->metric_expr ?: "",
+> +		     pm->metric_threshold ?: "") < 0)
+> +		return -ENOMEM;
 
 [Severity: Medium]
-Should perf_pmu__for_each_event() (as well as perf_pmu__num_events(),
-perf_pmu__name_from_config(), and perf_pmu__lookup()) handle errors
-returned by pmu_layer__load_events() and pmu_layer__load_events_at()?
+Can this deduplication key drop distinct metrics that differ in
+metric_group or other metadata?
 
-If a lower layer fails (for example -ENOMEM or -EMFILE from dup() in
-dir_scan_events_fd()), pmu_layer__load_events_at() calls
-pmu_layer_finalize_aliases(pmu, false) and returns the error with
-pmu->aliases_loaded and pmu->eager_sysfs_loaded still false.  That leaves
-higher-layer entries with alias->terms !=3D NULL and alias->resolved =3D=3D
-false cached in pmu->aliases.
+The key only includes pmu, metric_name, metric_expr, and
+metric_threshold, omitting metric_group, unit, desc, long_desc, compat,
+aggr_mode, event_grouping, and default_show_events.  When two PMUs expose
+a metric with the same formula and threshold under default_core but
+different metric_group or unit metadata, perf_pmus__for_each_metric()
+suppresses the second entry, causing perf list and
+metricgroups__topdown_max_level() to miss it.
 
-Ignoring the error lets perf_pmu__for_each_event() silently return a
-truncated event list, and later pmu_layer__find_event() calls return
-those cached entries without checking alias->resolved, permanently
-omitting sysfs sidecars and builtin_common legacy_terms.  In
-perf_pmu__lookup() with eager_load, it also leaves eager_sysfs_loaded
-false after the caller closes dirfd, allowing later lookups on a test PMU
-to probe host sysfs.
+[ ... ]
+
+> +const char *perf_pmus__describe_metricgroup(const char *group)
+> +{
+> +	struct perf_pmu *pmu =3D NULL;
+> +	const char *builtin_desc =3D NULL;
+> +	bool saw_core_pmu =3D false;
+> +
+> +	if (!group || !group[0])
+> +		return NULL;
+> +
+> +	while ((pmu =3D perf_pmus__scan_for_metrics(pmu)) !=3D NULL) {
+> +		const char *desc =3D perf_pmu__describe_metricgroup(pmu, group);
+> +		struct perf_pmu_metricgroup *mg =3D NULL;
+> +
+> +		if (pmu->is_core)
+> +			saw_core_pmu =3D true;
+> +		if (!desc)
+> +			continue;
+> +		if (pmu->metricgroups)
+> +			hashmap__find(pmu->metricgroups, group, &mg);
+> +		if (mg && !mg->from_builtin)
+> +			return desc;
+> +		if (!builtin_desc)
+> +			builtin_desc =3D desc;
+> +	}
+
+[Severity: Medium]
+Does this loop turn perf list metricgroup description lookups into an
+O(G * N_pmu) scan across all uncollapsed PMUs?
+
+When no user overlay layer is configured, mg->from_builtin is always true,
+so the loop never stops early on builtin_desc and probes every PMU for
+every printed metricgroup.  For each (group, pmu) pair,
+pmu_layer__describe_metricgroup() allocates and caches a
+perf_pmu_metricgroup entry, runs a redundant second hashmap__find() here,
+and scans system metric tables with regex matching when pmu->id is set.
+
+Stopping early when no user overlay layer is active would avoid scanning
+every uncore PMU for every metricgroup.
+
+> +	if (saw_core_pmu)
+> +		return builtin_desc;
+> +	return describe_metricgroup(group);
+> +}
+
+[Severity: Low]
+Does this discard builtin_desc when no core PMU was scanned?
+
+If an uncore or system PMU already populated builtin_desc while
+saw_core_pmu is false, falling back to describe_metricgroup(group) drops
+that description because describe_metricgroup() does not search system
+PMU metric tables.  Returning builtin_desc whenever it is non-NULL
+preserves the resolved description.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204011029.1946=
-921-1-irogers@google.com?part=3D6
+921-1-irogers@google.com?part=3D7
