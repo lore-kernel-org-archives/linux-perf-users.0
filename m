@@ -1,72 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796347132;
-	b=n3BICmFOjDvswGC3QUUPVsFtohEZk92wZ29U7A8w2GbSzhWQWQBhY0Zm4fR7ObvW0Uvx
-	 zPeiZmwA+NCo6Wkkfoqhe7r0LurowdegAnpbHk5Lvjvcploa/fEZjXBMhWVH/ZN6xusRG
-	 gOqXcip/cB5RsemKh8fsXEzSvB9aa7DEcAlDy4a7xApIGILZMLw1OSdiJhBUwBeYEYCZp
-	 9qiB0uXxOkGiyXBkKhZVvZPYN2SSEzoWv+o2AtgrSNJ/5EXgqb5quQKYzB7GOe/rXFr9n
-	 OjdBg/Yjy1cjvEcSWs1l6CzSzkxhoiJpQQeY4KmECVI/uLabKkjR9Nr67TPB6helA/Q==
+	t=1796347536;
+	b=ZSDWNoo+hJfmL6gjNE0cUwwyqSQEvuRbZ8BIjYCNrWsk7X/sWstgS1E9PX5uhyDPSZdG
+	 yQSZJozAanZ8Yp0/VyfQUmK/r/IknXIfVJ4DQKQ7/0uEtCknk8r+r71i+QgmsoNUtNSzs
+	 /uYgzO9uRgblR2PkuUR0TvgHzV2JdbIIL9KyU6nD0+4B7zl8g1Mc2arq6TBoEDDmgf/Pm
+	 3G2VdXsLdOmYLvp2rqLuVvO1Qf+Di93JX95DNJSUtVnOMygVQaLWPOWZnsG0xNprrAIoJ
+	 hH94q6HqILWsFJA83F6oo3YelLbxYi+WeZqjeVfi5RN/i98LOnRhId9FDWvRtRHK3Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796347132;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=LeKqksVHUuQhefkTi0zY8GYocI5WRH7qctWQbXP6NnE=;
-	b=nyLalLd0Uh5tq8mmj4Z3aXJJBw6lZC/9ngBPXYr4SncK4G4xpizD/b+jETBiSd5+gaDA
-	 laqBpaL20GfsrhwZip2iUWqeRxrY/dcZwuwuaPI36maYCftd9hEuNkezJVEMQTdlxtNh4
-	 ObLAz4Cy9zXcc/AKJq6HM0LYqWIYJbrtqcakwZ5E1vTAT/kpzn0E5b6kXESHoJw0bXdf+
-	 ZyMPLrzml/AnAdsJcxpFb4T573Ctkk2fUJWI/n6FQebcFrKYr/mlz6zoEmCr9gMATUpU0
-	 Plpz3o+tkp146niY2Ol0xCQyE86gF7h5rHf9aI8qG+3A/55+eFCNuO6rzvAX/aXHb0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796347536;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=wbbIvdJZ53mI44eunUYxsUM64o1T1ocQqFUNF0rY6q8=;
+	b=MAn6JXqciVtO+HeqpjkLJ5kWsgMgWMMC1mpPOOpo6zEGLKNowTDY+vophRTuEH17aX31
+	 lvnDEVDObjvO8noslkAgvFQePaRwBqocKJOEM/Ve2PtDyqRLI2KtplKAgrwbkDg4G6l/X
+	 DuC+/us6tmEmZUDqDrkXaSVkc29tJRvWQimJIixtlh0b9DDn73INYrHRrBiVF4CmgQUtE
+	 Aby7LGvd6MjY8j3pHehfvWYV9jhL7R5JzqcEidlT3JtEorBDKHyWdbC777pYLRg+igQvN
+	 oGpAwZ4ZPKFg0jVBhyQ4qdzxRaG8lW+bWuuSg5xsh/uEIH8e6WfhRbIUT10FU1YYGVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k9Ue4d+L;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cvx6HyCY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F92606A32C
-	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 01:18:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91F92606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12662606A322
+	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 01:25:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k9Ue4d+L
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386a0f79047so658543eec.1
-        for <linux-perf-users@vger.kernel.org>; Thu, 03 Dec 2026 17:18:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796347132; x=1796951932; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LeKqksVHUuQhefkTi0zY8GYocI5WRH7qctWQbXP6NnE=;
-        b=k9Ue4d+LpJ/GbdFlXOn35cGLp56gig1XzhyXYLg68AaKTNlUojnH8XZLxwjO497i3p
-         kknGPQYnjtOCkyX+oeXtXP3cqWamkKk7De1LNp2pyOFTyfQ/LsAytGBqr/p1B/APMO8u
-         v6lplx2KSadWn3mAiBVrIQ63OCuPJo40+ewzDpl9K1c74nEtC8Fn2rGXrIqFhA3bNtfY
-         mrvP/bw1il5MljvSuYyko15DfHDTZKsZDpAK1dyup8joNotxN8ePJtqH45r+Qro8KpJR
-         J2CwvU8kPUrqxNq9R019uRgwv+qmpfKQd1iran6g/sEtGKQPlD0RlHc+OQmpVFB6mOYB
-         Ti5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796347132; x=1796951932;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LeKqksVHUuQhefkTi0zY8GYocI5WRH7qctWQbXP6NnE=;
-        b=E3cgB7PEDzAP1YfnAiM+ESGOQSGwSpL7m+IdhtPv07DoPZ7nJzjyQHvp7poN16PCg0
-         a47vJObSqbJZ9p/+Yz1Sp+q5kf0eMeA7hE2AvnRNuaXQqUHaOEi+jDFdA+i3pXZ/4z5Z
-         Co3RG9Jhu8z2LGy4VSVn9n3WuAI3+JvUNDCPm+bGYVQwfEgAb6LP7TU+YDZb0C8EWJ/8
-         NANYxW1tVfwAJh1tk9FGKqkWx21+iUHiCyd2BHLwrBIfpthxDerUTXDmavHJk6dCSQM4
-         H1KLK3fuHOHIJ1krjBCPziOnj8rpVJRScM8EpD62lacqt8OWX/ZCqzb6tZXvRTYlnYZi
-         EhhA==
-X-Forwarded-Encrypted: i=1; AL+hErH7NT0oKWT/4xZ3OEnSOWLyBaTMICcXfwY3dKMwAP9KtxUFoZslO5jS2Aszs+1ORzv6ETYIVKltUn5E20L8zWBS@vger.kernel.org
-X-Gm-Message-State: APuU4Z9jJUOFNahREZ7gnbsNLdA1KB5DugKicMQbaYJkq1jN9Gbr1QfN
-	mAAo2XD07aVqbmy0VWg3mxq+xw6vjy0Cp1xQr7/6gWS+WlkAx4wnGulJLv1bjm3Jg6hwQmVrm60
-	R95mndlRFhw==
-X-Received: from dyah4-n1.prod.google.com ([2002:a05:693c:83c4:10b0:386:9be5:2d95])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:599f:b0:368:7c2d:a612
- with SMTP id 5a478bee46e88-387521552e5mr553055eec.10.1796347131337; Thu, 03
- Dec 2026 17:18:51 -0800 (PST)
-Date: Thu,  3 Dec 2026 17:18:46 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cvx6HyCY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9789F1F000CE;
+	Fri,  4 Dec 2026 01:25:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796347535;
+	bh=wbbIvdJZ53mI44eunUYxsUM64o1T1ocQqFUNF0rY6q8=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=Cvx6HyCYuvM+BIY+jQd+Q+6/W6ZENzHBOw5VgIuBsVrWylfF4QhbBCyRSxRTkoij2
+	 eyQbqNGafvm8YMl+SaLcQc8yU3j8KknbzJdUu+IQV7DBBp1kWYwvxsIXY68IWURVBm
+	 1h+jbAPigW4WOCuj8TG4iW6Hve+cvdB5f0uql+t2gunIP+IkVwCguoK7qXppFwv1rT
+	 AsonRBkmDmwaYCmL7Zvfu1VlTVhwcAIIqJUqyr3TmTsy+YQpOckfSFUTskeV9Fd8T5
+	 ie4GFvAE+VpFnCtAE0UB/MstIdgH6YSgCOu09oo5dNTlpjxani7gUQtJ9bTzBy7gr/
+	 /32LKot2cIUsw==
+Message-ID: <sashiko-outbox-248885@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/6] perf synthetic-events: Use PROCMAP_QUERY to
+ synthesize mmap events
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ian Rogers" <irogers@google.com>, linux-perf-users@vger.kernel.org
+In-Reply-To: <20261204010452.1937224-5-irogers@google.com>
+References: <20261204010452.1937224-1-irogers@google.com>
+ <20261204010452.1937224-5-irogers@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 01:25:35 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -75,248 +59,139 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204011846.1959123-1-irogers@google.com>
-Subject: [PATCH] perf evlist: Reparent first_wildcard_match when evsels are removed
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
-Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
 
-When a wildcard event expands across multiple PMUs (such as hybrid core
-PMUs cpu_atom/cpu_core or multiple uncore PMU instances), the later
-evsels point their first_wildcard_match field to the first matched
-evsel. During stat aggregation and display, evsel__merge_aliases() merges
-aliases into their first_wildcard_match and print_counter_aggrdata()
-skips any evsel with a non-NULL first_wildcard_match (for uncore events
-and hybrid events under --hybrid-merge).
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] perf: PROCMAP_QUERY requests build IDs for non-regular device
+  VMAs
+- [Medium] perf: backwards addr on retry in
+  synth_mmap2_state__procmap_query_pass()
+- [Low] perf: synth_mmap2_state__procmap_query_pass() skips timeout
+  check
+--
 
-If that first matched evsel is subsequently removed from the evlist --
-either by perf_evlist__set_maps() / __perf_evlist__propagate_maps() when
-its CPU map intersection with -C is empty, or via evlist__remove() when
-opening fails -- the remaining aliases keep a stale first_wildcard_match
-pointing to the removed evsel. As a result, they are neither merged nor
-displayed. For example, on a hybrid x86 machine (cpu_core on CPUs 0-15,
-cpu_atom on CPUs 16-27):
+commit b2c1ada3a9050c0e1eaf2b8ff80a88664c6a6487
+Author: Ian Rogers <irogers@google.com>
 
-  $ perf stat --hybrid-merge -C 0 -e 'cycles,duration_time' -- true
+perf synthetic-events: Use PROCMAP_QUERY to synthesize mmap events
 
-cpu_atom/cycles/ is removed due to an empty CPU intersection with -C 0,
-while cpu_core/cycles/ keeps first_wildcard_match pointing to the
-removed cpu_atom/cycles/ and is silently omitted from the output.
+This commit switches MMAP2 event synthesis to use the PROCMAP_QUERY ioctl
+on /proc/<pid>/task/<pid>/maps when supported, keeping the text parser as
+a fallback.  It also asks the kernel for build IDs on DSO cache misses to
+avoid opening ELF files from userspace.
 
-Add evlist__reparent_wildcard_match() to promote the first remaining
-alias in the evlist to be the new primary (first_wildcard_match = NULL)
-and reparent any subsequent aliases to it without dereferencing the
-removed evsel pointer. Call it from evlist__remove() and via
-evlist__fix_removed_wildcard_matches() (checking live list membership by
-pointer equality via evlist__contains()) after perf_evlist__set_maps() in
-evlist__create_maps() and evlist__create_syswide_maps().
+Link: https://lore.kernel.org/lkml/20261202124341.GA677025@noisy.programmin=
+g.kicks-ass.net/
 
-Add unit tests in tools/perf/tests/hybrid-merge.c covering both direct
-evlist__remove() and empty-CPU map propagation via evlist__create_maps().
+> diff --git a/tools/perf/util/synthetic-events.c b/tools/perf/util/synthet=
+ic-events.c
+> index 445199d7bbd46..3ad482f9115a9 100644
+> --- a/tools/perf/util/synthetic-events.c
+> +++ b/tools/perf/util/synthetic-events.c
 
-Fixes: 137359b7895f ("perf parse-events: Use wildcard processing to set an event to merge into")
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- tools/perf/tests/hybrid-merge.c | 96 +++++++++++++++++++++++++++++++++
- tools/perf/util/evlist.c        | 40 ++++++++++++++
- 2 files changed, 136 insertions(+)
+[ ... ]
 
-diff --git a/tools/perf/tests/hybrid-merge.c b/tools/perf/tests/hybrid-merge.c
-index 426b1d09618e..7a25eb8f34ee 100644
---- a/tools/perf/tests/hybrid-merge.c
-+++ b/tools/perf/tests/hybrid-merge.c
-@@ -2,10 +2,12 @@
- #include <stdlib.h>
- #include <string.h>
- #include <linux/perf_event.h>
-+#include <perf/cpumap.h>
- #include "debug.h"
- #include "env.h"
- #include "evlist.h"
- #include "evsel.h"
-+#include "target.h"
- #include "tests.h"
- 
- /* A hybrid machine with 2 core PMUs, as read from a perf.data file. */
-@@ -193,10 +195,104 @@ static int test__hybrid_merge_unmergeable(struct test_suite *test __maybe_unused
- 	return ret;
- }
- 
-+static int check_reparent_wildcard_remove(struct evlist *evlist)
-+{
-+	struct evsel *atom_cycles, *core_cycles, *lowpower_cycles;
-+
-+	atom_cycles = test_evsel__new(evlist, "cpu_atom/cycles/");
-+	core_cycles = test_evsel__new(evlist, "cpu_core/cycles/");
-+	lowpower_cycles = test_evsel__new(evlist, "cpu_lowpower/cycles/");
-+	TEST_ASSERT_VAL("failed to allocate evsels",
-+			atom_cycles && core_cycles && lowpower_cycles);
-+
-+	core_cycles->first_wildcard_match = atom_cycles;
-+	lowpower_cycles->first_wildcard_match = atom_cycles;
-+
-+	evlist__remove(evlist, atom_cycles);
-+	evsel__put(atom_cycles);
-+	TEST_ASSERT_VAL("second PMU not promoted to first wildcard match",
-+			!core_cycles->first_wildcard_match);
-+	TEST_ASSERT_VAL("third PMU not reparented to second PMU",
-+			lowpower_cycles->first_wildcard_match == core_cycles);
-+
-+	evlist__remove(evlist, core_cycles);
-+	evsel__put(core_cycles);
-+	TEST_ASSERT_VAL("third PMU not promoted after second removal",
-+			!lowpower_cycles->first_wildcard_match);
-+
-+	return TEST_OK;
-+}
-+
-+static int check_reparent_wildcard_create_maps(struct evlist *evlist)
-+{
-+	struct evsel *atom_cycles, *core_cycles, *lowpower_cycles;
-+	struct target target = {
-+		.cpu_list = "0",
-+	};
-+
-+	atom_cycles = test_evsel__new(evlist, "cpu_atom/cycles/");
-+	core_cycles = test_evsel__new(evlist, "cpu_core/cycles/");
-+	lowpower_cycles = test_evsel__new(evlist, "cpu_lowpower/cycles/");
-+	TEST_ASSERT_VAL("failed to allocate evsels",
-+			atom_cycles && core_cycles && lowpower_cycles);
-+
-+	perf_cpu_map__put(atom_cycles->core.pmu_cpus);
-+	perf_cpu_map__put(core_cycles->core.pmu_cpus);
-+	perf_cpu_map__put(lowpower_cycles->core.pmu_cpus);
-+	atom_cycles->core.pmu_cpus = perf_cpu_map__new("1");
-+	core_cycles->core.pmu_cpus = perf_cpu_map__new("0");
-+	lowpower_cycles->core.pmu_cpus = perf_cpu_map__new("0");
-+	TEST_ASSERT_VAL("failed to allocate cpu maps",
-+			atom_cycles->core.pmu_cpus &&
-+			core_cycles->core.pmu_cpus &&
-+			lowpower_cycles->core.pmu_cpus);
-+
-+	core_cycles->first_wildcard_match = atom_cycles;
-+	lowpower_cycles->first_wildcard_match = atom_cycles;
-+
-+	TEST_ASSERT_VAL("evlist__create_maps failed",
-+			evlist__create_maps(evlist, &target) == 0);
-+	TEST_ASSERT_VAL("empty-CPU evsel not removed",
-+			evlist__nr_entries(evlist) == 2 &&
-+			list_empty(&atom_cycles->core.node));
-+	evlist__put(atom_cycles->evlist);
-+	atom_cycles->evlist = NULL;
-+	evsel__put(atom_cycles);
-+
-+	TEST_ASSERT_VAL("second PMU not promoted after map propagation",
-+			!core_cycles->first_wildcard_match);
-+	TEST_ASSERT_VAL("third PMU not reparented after map propagation",
-+			lowpower_cycles->first_wildcard_match == core_cycles);
-+	return TEST_OK;
-+}
-+
-+static int test__hybrid_merge_reparent_removed(struct test_suite *test __maybe_unused,
-+					       int subtest __maybe_unused)
-+{
-+	struct evlist *evlist = evlist__new();
-+	int ret;
-+
-+	TEST_ASSERT_VAL("failed to allocate evlist", evlist);
-+
-+	ret = check_reparent_wildcard_remove(evlist);
-+	evlist__put(evlist);
-+	if (ret != TEST_OK)
-+		return ret;
-+
-+	evlist = evlist__new();
-+	TEST_ASSERT_VAL("failed to allocate evlist", evlist);
-+
-+	ret = check_reparent_wildcard_create_maps(evlist);
-+	evlist__put(evlist);
-+	return ret;
-+}
-+
- static struct test_case tests__hybrid_merge[] = {
- 	TEST_CASE("Merge events of 2 core PMUs", hybrid_merge_events),
- 	TEST_CASE("Merge events of 3 core PMUs", hybrid_merge_3_core_pmus),
- 	TEST_CASE("Events that shouldn't merge", hybrid_merge_unmergeable),
-+	TEST_CASE("Reparent first_wildcard_match on evsel removal",
-+		  hybrid_merge_reparent_removed),
- 	{	.name = NULL, }
- };
- 
-diff --git a/tools/perf/util/evlist.c b/tools/perf/util/evlist.c
-index c2402e4791b6..4b8cba6410c4 100644
---- a/tools/perf/util/evlist.c
-+++ b/tools/perf/util/evlist.c
-@@ -458,9 +458,47 @@ void evlist__add(struct evlist *evlist, struct evsel *entry)
- 		evlist__set_id_pos(evlist);
- }
- 
-+static bool evlist__contains(struct evlist *evlist, const struct evsel *evsel)
-+{
-+	struct evsel *pos;
-+
-+	evlist__for_each_entry(evlist, pos) {
-+		if (pos == evsel)
-+			return true;
-+	}
-+	return false;
-+}
-+
-+static void evlist__reparent_wildcard_match(struct evlist *evlist,
-+					    const struct evsel *removed)
-+{
-+	struct evsel *pos, *new_first = NULL;
-+
-+	evlist__for_each_entry(evlist, pos) {
-+		if (pos->first_wildcard_match == removed) {
-+			pos->first_wildcard_match = new_first;
-+			if (!new_first)
-+				new_first = pos;
-+		}
-+	}
-+}
-+
-+static void evlist__fix_removed_wildcard_matches(struct evlist *evlist)
-+{
-+	struct evsel *pos;
-+
-+	evlist__for_each_entry(evlist, pos) {
-+		if (pos->first_wildcard_match &&
-+		    !evlist__contains(evlist, pos->first_wildcard_match))
-+			evlist__reparent_wildcard_match(evlist, pos->first_wildcard_match);
-+	}
-+}
-+
- void evlist__remove(struct evlist *evlist, struct evsel *evsel)
- {
- 	perf_evlist__remove(evlist__core(evlist), &evsel->core);
-+	evlist__reparent_wildcard_match(evlist, evsel);
-+	evsel->first_wildcard_match = NULL;
- 	evlist__put(evsel->evlist);
- 	evsel->evlist = NULL;
- }
-@@ -1383,6 +1421,7 @@ int evlist__create_maps(struct evlist *evlist, struct target *target)
- 	evlist__core(evlist)->has_user_cpus = !!target->cpu_list;
- 
- 	perf_evlist__set_maps(evlist__core(evlist), cpus, threads);
-+	evlist__fix_removed_wildcard_matches(evlist);
- 
- 	/* as evlist now has references, put count here */
- 	perf_cpu_map__put(cpus);
-@@ -1731,6 +1770,7 @@ static int evlist__create_syswide_maps(struct evlist *evlist)
- 	}
- 
- 	perf_evlist__set_maps(evlist__core(evlist), cpus, threads);
-+	evlist__fix_removed_wildcard_matches(evlist);
- 	perf_thread_map__put(threads);
- 	perf_cpu_map__put(cpus);
- 	return 0;
--- 
-2.56.1.915.g69d5ec7298-goog
+> +static int synth_mmap2_state__procmap_query_pass(struct synth_mmap2_stat=
+e *state, int fd,
+> +						 __u64 query_flags, bool skip_readable,
+> +						 bool *first)
+> +{
+> +	union perf_event *event =3D state->event;
+> +	char *name =3D event->mmap2.filename;
+> +	const u32 name_size =3D sizeof(event->mmap2.filename) - state->machine-=
+>id_hdr_size;
+> +	__u64 addr =3D 0;
+> +
+> +	while (true) {
+> +		struct synth_mmap2_vma vma =3D { .bid =3D { .size =3D 0, }, };
+> +		struct procmap_query q;
+> +		bool want_name =3D !skip_readable;
+> +		bool name_too_long =3D false;
+> +		int ret;
+> +retry:
 
+[ ... ]
+
+> +		if (skip_readable && (q.vma_flags & PROCMAP_QUERY_VMA_READABLE)) {
+> +			addr =3D q.vma_end;
+> +			continue;
+> +		}
+
+[Severity: Low]
+Does skipping readable VMAs here bypass the --proc-map-timeout check?
+
+The only check against state->timeout is inside
+synth_mmap2_state__process_vma(), which this continue skips.  On a process
+with many readable executable VMAs during data mmap synthesis, the second
+pass can keep issuing PROCMAP_QUERY ioctls past the timeout without warning
+or setting PERF_RECORD_MISC_PROC_MAP_PARSE_TIMEOUT.
+
+> +		if (!want_name) {
+> +			/* A wanted VMA, query it again to get its name. */
+> +			want_name =3D true;
+> +			addr =3D q.vma_start;
+> +			goto retry;
+> +		}
+
+[Severity: Medium]
+Can moving addr backwards to q.vma_start here trap perf in an infinite loop
+when a target process concurrently modifies its VMAs?
+
+PROCMAP_QUERY_COVERING_OR_NEXT_VMA returns a covering VMA even when
+vma_start is below addr.  If an unprivileged target process alternates
+mprotect() on the prefix [base, mid) of a contiguous region [base, end)
+between PROT_READ|PROT_EXEC and PROT_EXEC while perf is in Pass 2:
+
+perf (Pass 2, addr =3D mid)                 target process
+ioctl(PROCMAP_QUERY, mid)
+  -> covering VMA [base, end), --x
+want_name =3D true
+addr =3D q.vma_start (base)
+goto retry
+                                          mprotect([base, mid), r-x)
+ioctl(PROCMAP_QUERY, base)
+  -> VMA [base, mid), r-x
+skip_readable matches:
+  addr =3D q.vma_end (mid)
+  continue (resets want_name =3D false)  <-- repeats forever
+                                          mprotect([base, mid), --x)
+
+Because neither goto retry nor the skip_readable continue checks
+state->timeout, perf can spin indefinitely and bypass --proc-map-timeout
+during system-wide data mmap recording.  Retrying at the original addr (or
+ensuring addr never moves backwards) would preserve forward progress.
+
+[ ... ]
+
+> +		/*
+> +		 * Get the build ID of wanted file backed VMAs. Other VMAs
+> +		 * have no build ID, or are unwanted and skipped.
+> +		 */
+> +		if (!symbol_conf.no_buildid_mmap2 && q.inode && name[0] =3D=3D '/' &&
+> +		    ((vma.prot & PROT_EXEC) || (state->mmap_data && (vma.prot & PROT_R=
+EAD))) &&
+> +		    (!state->hugetlbfs_mnt_len ||
+> +		     strncmp(name, state->hugetlbfs_mnt, state->hugetlbfs_mnt_len)))
+> +			synth_mmap2_state__vma_build_id(state, fd, &q, name, &vma);
+
+[Severity: Medium]
+Can this request build IDs from the kernel for non-regular files such as
+mapped character devices?
+
+Previously, filename__read_build_id() checked is_regular_file() before
+opening a mapped path, skipping device files.  With mmap_data enabled,
+readable mappings like /dev/dri/renderD128 satisfy the check above, miss
+the DSO build ID cache, and cause synth_mmap2_state__vma_build_id() to
+issue PROCMAP_QUERY with build_id_size set.
+
+In the kernel, do_procmap_query() passes vma->vm_file straight to
+build_id_parse_file() -> __kernel_read(), triggering ratelimited "kernel
+read not supported" warnings in dmesg for device files without read_iter
+(or with both read and read_iter).  On 6.11-6.18 kernels lacking commit
+777a8560fd29 ("lib/buildid: use __kernel_read() for sleepable context"),
+querying build IDs on mapped device files without read_folio causes a
+kernel NULL pointer dereference in filemap_read_folio().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204010452.1937=
+224-1-irogers@google.com?part=3D4
