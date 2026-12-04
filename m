@@ -1,49 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366762;
-	b=kCEDbNQRQ+GYKr/Y0/KLBc1meQTm5mvpC+YeOYHg7T7vCiy1A87ZP0jRxo9rEJM+AZcz
-	 SoR6OAb85a3WfYbfSBzyZibcPqWnR5v0k+oUzy+dXnp2RGyli/5iAI5TTo0KNwSYYpLbQ
-	 owWM3WRq5lJEnoQK/0skjWkhufsyGf/bLxXRykS/Zi1xG+JVYnZC/sJiq47XA57ZtFxp8
-	 0n38aMQV55otGlOrjk2qJaipIvi7sSyETCyZU8TuEPjLOx9lYi8azpp8RoVGqj9virgfv
-	 AjMZlHhD++owGEd4tC3THW/fPWoVMXedAhQLh6pZKu7X9C3ZayvJN4KF95Qkm5p3kVQ==
+	t=1796366798;
+	b=J4guIVkmscAZ/IQC8SERe2RiOLNrLgQLzSTpAfmuZWqvRM9CYhgn9orTtr1RW8Ii4cre
+	 1YoMoD4r4lBAvFpGTqZSbQCUGuzkTRVCHQRJRrHXW08c6vjJomtJoYiJewD/BO9Syc3Tg
+	 N5BNGZScDupL9TmOWnSUlbncyP1FDgWwufu0SZywNBssPDL2OJOsrH14cVJYV+kkLkt+Y
+	 ur+kcnlX4xOxQER27sdMaBLk3PjYzwHOvf0i5wAi5hGrr327FkuP3bDC2K+F7W2usZXff
+	 sjVbu6QeDi6EW4Skw71T4CDUCnOw8/fJLmB8FL9+NJ4VDgo1+/hgPa7ark5iVP1JWGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366762;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=LPlR0wz5719Z3rE5LgTY0KN/eQwdQY0iBBA+T6EFwcA=;
-	b=wcrVk9Lp0I8W0fHNeYNUUVFPwwe32+X1/8DifELrRl+WqQOKJCpVmmx//rY4IOAnB9gW
-	 w2Z3sdYBjcz3fJvwm/upa5abr2s6vyyGj6h4BHkGZiOunCGy15rdz9NSNMfD3s+PhY3fK
-	 riAOqWfs7I6VVKocY5MprqBoa+rIbTNwCl4Fozqpr0XiFkGf+r9iPFvt4ucTUbrHgifSv
-	 WovfYli95OM30aqaxmzxY1x+jGTrZSVc0AfnWwnrSGPmSwCsVnwoj9+qctCpOP9vt5Q4O
-	 +gXlacr6PGES9RtM47UMhea0cZ7D8fJc0IFM694bOk0DvT3m2T8/riKtrPYpvW2or/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366798;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ZX8VCeBqoPMHiTZmcaoixY9SvxWf5Dsv1g6m1c6R6h4=;
+	b=C1N+KKlbOKSOWJa9k4a2EOdZPIE0Jrj/VxNeZOe+aB8XXBFt281MrBLW8sm5ytDZptz7
+	 Sq5MGrASI+eRGBz0DZd13JwoqKfFlLeeo5NHI3GT2Yj+C1ps9wsvigpszU+E5bl019KF5
+	 qJpOUDGUPS+0fl3T71/wc0gpFINhXR5LaaSiPWZ2k5ILkOvTl+Kvno9ROO4BkXkJQhflR
+	 stheNXrYpr2UgUqPmQlyOU28Heay4qGx+Ni6HTKBBR/Sn/Ni+wdlEY6L/OTl5RY+YVC+1
+	 nzwg3CemL4NBIaxb+thBatP41Y7p9FqPPKICTdtbGu0rUWLKV90M6OSFZ2f/a63lrpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=g4fjAu24;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 29AAB606A69D;
-	Fri,  4 Dec 2026 06:46:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29AAB606A69D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TB0XhehY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D587B606A32C
+	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 06:46:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=g4fjAu24
-Received: from [10.94.176.68] (unknown [52.172.102.222])
-	by linux.microsoft.com (Postfix) with ESMTPSA id CD86720B716A;
-	Thu,  3 Dec 2026 22:45:40 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com CD86720B716A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796366760;
-	bh=LPlR0wz5719Z3rE5LgTY0KN/eQwdQY0iBBA+T6EFwcA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=g4fjAu24tA0eMu/4+T/hcQEclfVyB2Brm/zt8ctWQ2fN9Z94mF+uEXQQokb8teHP3
-	 wsAaS0VpiifzIN7P2Ufmy2NtCka+dF5huyxBLxIvp+Lj4Fghazoc6V5O6WYU2Y4JGF
-	 okwWjq+Psf8o0gGwQpYXisn1bRA66FwCY7rKn9fU=
-Message-ID: <7abbbe32-3c89-4a59-964a-a18cde767996@linux.microsoft.com>
-Date: Fri, 4 Dec 2026 12:15:38 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TB0XhehY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 555381F000C2;
+	Fri,  4 Dec 2026 06:46:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796366798;
+	bh=ZX8VCeBqoPMHiTZmcaoixY9SvxWf5Dsv1g6m1c6R6h4=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=TB0XhehYDUxbf3sNsTOHLedKAPHCuXhE6BA+i11yjxEBuMi+lf3JIJUKFCWwAgno2
+	 e9woZ2juwmm20uI+0vxIyvtR0w14V00njzO4XqFiK1xUKijO+RNuPJhNm6waeeZkJ/
+	 w+cPhmT64S8ebjVjPN9YcKKRsx9yyXeGfHS5rCV5xs5qxG2um1UR9W6DX8N22jMFiJ
+	 TIlM3bB964lOluNgeTdVXD/Bgwj3p53nw2scCcrPRRfCnCKRFszRUm2pai4d70t7Hm
+	 vIiSzKTuMVM865ixdhH0VAWLZNx1a0cYsqUBeEaRZ6XiDmuCD3GGJTPHbgeoI8yWSF
+	 tWDf3jtHmk/Uw==
+Message-ID: <sashiko-outbox-249245@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 5/7] perf synthetic-events: Use PROCMAP_QUERY to
+ synthesize mmap events
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ian Rogers" <irogers@google.com>, linux-perf-users@vger.kernel.org
+In-Reply-To: <20261204062328.2508164-6-irogers@google.com>
+References: <20261204062328.2508164-1-irogers@google.com>
+ <20261204062328.2508164-6-irogers@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 06:46:37 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -52,169 +59,62 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 05/14] cpuidle, cpu/hotplug: Update name & callbacks to
- match their hotplug states
-To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
- Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
- Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
- Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
- Anup Patel <apatel@ventanamicro.com>,
- Conor Dooley <conor.dooley@microchip.com>, Caleb James DeLisle
- <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Herve Codina <herve.codina@bootlin.com>,
- Chris Packham <chris.packham@alliedtelesis.co.nz>,
- Markus Stockhausen <markus.stockhausen@gmx.de>,
- Sander Vanheule <sander@svanheule.net>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Christian Loehle <christian.loehle@arm.com>, Anup Patel
- <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
- James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
- =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
- Sumit Garg <sumit.garg@kernel.org>,
- Etienne Carriere <etienne.carriere@linaro.org>,
- Andrew Morton <akpm@linux-foundation.org>, Zqiang
- <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>,
- Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
- linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
- coresight@lists.linaro.org, linux-leds@vger.kernel.org,
- op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
- linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
- Saurabh Sengar <ssengar@linux.microsoft.com>,
- Thara Gopinath <tgopinath@linux.microsoft.com>
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-5-32e62361ce1d@csail.mit.edu>
-Content-Language: en-US
-From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-5-32e62361ce1d@csail.mit.edu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] perf: PROCMAP_QUERY enabled on 6.11-6.18 without build ID or
+  VMA locks
+--
 
+commit 22c6077b6804349c8a83a045b52a96cac3269331
+Author: Ian Rogers <irogers@google.com>
 
-On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
-> The PSCI and RISC-V SBI idle drivers register their hotplug callbacks at
-> CPUHP_AP_CPU_PM_STARTING, but both state names end in ':online'.
-> This state belongs to the STARTING section, whose callbacks run with
-> interrupts disabled, not to the ONLINE section.
-> 
-> Change both suffixes to ':starting', following the naming convention
-> documented in Documentation/core-api/cpu_hotplug.rst.
-> 
-> Also, rename the registered CPU hotplug startup and teardown callbacks
-> to match the states that they are associated with.
-> 
-> No functional change intended, except for the update to the name string,
-> which gets reflected in sysfs output and instrumentation.
-> 
-> Fixes: 9c6ceecb6541 ("cpuidle: psci: Support CPU hotplug for the hierarchical model")
-> Fixes: 6abf32f1d9c5 ("cpuidle: Add RISC-V SBI CPU idle driver")
-> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
-> ---
->   drivers/cpuidle/cpuidle-psci.c      | 10 +++++-----
->   drivers/cpuidle/cpuidle-riscv-sbi.c | 10 +++++-----
->   2 files changed, 10 insertions(+), 10 deletions(-)
-> 
-> diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psci.c
-> index 3c48876aef85..fbb349a53591 100644
-> --- a/drivers/cpuidle/cpuidle-psci.c
-> +++ b/drivers/cpuidle/cpuidle-psci.c
-> @@ -119,7 +119,7 @@ static int psci_enter_s2idle_domain_idle_state(struct cpuidle_device *dev,
->   	return __psci_enter_domain_idle_state(dev, drv, idx, true);
->   }
->   
-> -static int psci_idle_cpuhp_up(unsigned int cpu)
-> +static int psci_idle_cpu_starting(unsigned int cpu)
->   {
->   	struct device *pd_dev = __this_cpu_read(psci_cpuidle_data.dev);
->   
-> @@ -133,7 +133,7 @@ static int psci_idle_cpuhp_up(unsigned int cpu)
->   	return 0;
->   }
->   
-> -static int psci_idle_cpuhp_down(unsigned int cpu)
-> +static int psci_idle_cpu_dying(unsigned int cpu)
->   {
->   	struct device *pd_dev = __this_cpu_read(psci_cpuidle_data.dev);
->   
-> @@ -208,9 +208,9 @@ static void psci_idle_init_cpuhp(void)
->   	int err;
->   
->   	err = cpuhp_setup_state_nocalls(CPUHP_AP_CPU_PM_STARTING,
-> -					"cpuidle/psci:online",
-> -					psci_idle_cpuhp_up,
-> -					psci_idle_cpuhp_down);
-> +					"cpuidle/psci:starting",
-> +					psci_idle_cpu_starting,
-> +					psci_idle_cpu_dying);
->   	if (err)
->   		pr_warn("Failed %d while setup cpuhp state\n", err);
->   }
-> diff --git a/drivers/cpuidle/cpuidle-riscv-sbi.c b/drivers/cpuidle/cpuidle-riscv-sbi.c
-> index eacffd4c02fe..94e9c54ebdd6 100644
-> --- a/drivers/cpuidle/cpuidle-riscv-sbi.c
-> +++ b/drivers/cpuidle/cpuidle-riscv-sbi.c
-> @@ -144,7 +144,7 @@ static int sbi_enter_s2idle_domain_idle_state(struct cpuidle_device *dev,
->   	return __sbi_enter_domain_idle_state(dev, drv, idx, true);
->   }
->   
-> -static int sbi_cpuidle_cpuhp_up(unsigned int cpu)
-> +static int sbi_cpuidle_cpu_starting(unsigned int cpu)
->   {
->   	struct device *pd_dev = __this_cpu_read(sbi_cpuidle_data.dev);
->   
-> @@ -154,7 +154,7 @@ static int sbi_cpuidle_cpuhp_up(unsigned int cpu)
->   	return 0;
->   }
->   
-> -static int sbi_cpuidle_cpuhp_down(unsigned int cpu)
-> +static int sbi_cpuidle_cpu_dying(unsigned int cpu)
->   {
->   	struct device *pd_dev = __this_cpu_read(sbi_cpuidle_data.dev);
->   
-> @@ -175,9 +175,9 @@ static void sbi_idle_init_cpuhp(void)
->   		return;
->   
->   	err = cpuhp_setup_state_nocalls(CPUHP_AP_CPU_PM_STARTING,
-> -					"cpuidle/sbi:online",
-> -					sbi_cpuidle_cpuhp_up,
-> -					sbi_cpuidle_cpuhp_down);
-> +					"cpuidle/sbi:starting",
-> +					sbi_cpuidle_cpu_starting,
-> +					sbi_cpuidle_cpu_dying);
->   	if (err)
->   		pr_warn("Failed %d while setup cpuhp state\n", err);
->   }
-> 
+perf synthetic-events: Use PROCMAP_QUERY to synthesize mmap events
 
-Looks good to me.
+This commit uses the PROCMAP_QUERY ioctl on /proc/<pid>/task/<pid>/maps
+to synthesize MMAP2 events and fetch kernel-provided build IDs on Linux
+6.19+, falling back to reading the maps file as text when PROCMAP_QUERY
+is unavailable.
 
-Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+Link: https://lore.kernel.org/lkml/20261202124341.GA677025@noisy.programmin=
+g.kicks-ass.net/
+
+> diff --git a/tools/perf/util/synthetic-events.c b/tools/perf/util/synthet=
+ic-events.c
+> index 445199d7bbd46..fe2c36962d1d0 100644
+> --- a/tools/perf/util/synthetic-events.c
+> +++ b/tools/perf/util/synthetic-events.c
+> @@ -498,134 +524,506 @@ static void perf_record_mmap2__read_build_id(stru=
+ct perf_record_mmap2 *event,
+[ ... ]
+> +	if (procmap_query__supported())
+> +		rc =3D synth_mmap2_state__procmap_query(&state, fd);
+> +
+> +	if (rc > 0)
+> +		rc =3D synth_mmap2_state__read_maps_text(&state, fd, bf, sizeof(bf));
+
+[Severity: Medium]
+Should synth_mmap2_state__procmap_query() be skipped when mmap_data is
+true on Linux 6.11-6.18?
+
+On those kernels, procmap_query__probe() leaves
+procmap_query_build_id_supported false, so data-mmap synthesis (such as
+perf record --call-graph dwarf) pays the per-VMA ioctl and two-pass scan
+cost with no build-ID speedup, regressing both warm and cold DSO caches.
+
+On Linux 6.17, PROCMAP_QUERY also regresses target mm->mmap_lock
+contention for both exec-only and data-mmap synthesis.
+
+Text /proc/<pid>/maps uses per-VMA locks since 5631da56c9a8
+("fs/proc/task_mmu: read proc/pid/maps under per-vma lock"), whereas
+PROCMAP_QUERY gained them in 6.18 via d9d1c2d81797 ("fs/proc/task_mmu:
+execute PROCMAP_QUERY ioctl under per-vma locks").
+
+Falling back to synth_mmap2_state__read_maps_text() when mmap_data is
+true without procmap_query_build_id_supported (and on Linux 6.17) would
+avoid these regressions while keeping the exec-only speedup on 6.11-6.16
+and 6.18.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204062328.2508=
+164-1-irogers@google.com?part=3D5
