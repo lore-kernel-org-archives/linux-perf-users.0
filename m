@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402875;
-	b=13zJRMF/hNXPEaVCbKbOM+r955KVTGFHEejuzh19TY6ywGdtbK6P8k90LBFU2aoJ7hD2
-	 ufCge/R1/Z68CtGHB9tXY0gtR/49Pj1fDtRYbvzsLPRzUJ7TysEzAZMFN+tqE3ahuoyHo
-	 KlXMImuosdWVsUs8SrpKPmOEkUOfQxEuuSchlY8uufyQ/oB2dfp7GsZnLbNKVbLF/IIcA
-	 wMzVc6aNGxlYZkZsCV0WE50fYDpSi+09CkRvgbmjKvbMz1oBOW2kylgInGQWrF7G3eyJf
-	 lN4KoFxwfx1Ue3Jce1xh65yfFWtV/gWR9rgv0ctjhgTBABuE6WEXqvJqTNzNFzsXRSA==
+	t=1796403541;
+	b=uYKsYH0Zp278G1xWnPEH8IAU2WbJvjqlIWohno+8vwtuE1LWczFhIubyywnzLIYsLpoK
+	 TGf50m8JRyzffCGv41+Z1UZvhddOEoVwXvHuDBttSaJatyP0w/aaA563+0K4vNjU29xyY
+	 hYHWGxtZ40X5gReq7Kv4WkeM3EdUIrxGaNWAw95QHasSXhHV+s2xBrh1Sb2sDzN+4/dJl
+	 BK9fAjvXA1pzVFd90LYhWjm0hmt4TZnNQu/jAQq5a4YE7i8k0aQFatxVDQm6lIfCxPeuX
+	 8Wm4q03VQKTjzVKL4HnD1qDtGguUqJ7q/QEd4nazIngjKoX2ZLCbwAV73+stWzKbhjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402875;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=S3K1gqRvncCEX0W3L36VqfNWnAkyAgo2eJOJMmHQvBQ=;
-	b=ACU+CKnAKA5/DXhEW/c5GrEgckT81K0CtnSDc1XnkZBhRpMU4bHaAurFowpb6k4LwiYf
-	 Ufw7cX/uG2lmBxELFSTmIGeARKEJ+QWcZeFH788ejQ1hycgi4x1Rg5vEE9eOwoIeEq6fg
-	 P67On2eb+N3MTf/o8GsLY7S24/YQp2bjYqiZW+3RvuIQJelCP5eX0K5Nq1V4kpvHcdKW7
-	 IuLnXG4Rpih8do1eK1z2SgeVZGIYNJB1nAU2eEjQ2FtwCB3dd5bMlfTxwjo/m7kfxjuQa
-	 orFG07GIOd5Pqnl8R45/m6dyzQXAEMBuxEa/ausjRsEx0i0zWDWFCChwjbg/CFUeBcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403541;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=/3J1Mh1CxOb5TI/0u7J4EPXke28y7ZbVmegnicdS4zY=;
+	b=Wpw1d0126f3AOfqcrTNmvYQNqegwqvq/8UhE97CHV7Sk5U9rltYSxxaJh6zk+8Monzcn
+	 hkyNC6cL2m/BLzl+KLm+77nTQRPqFGugcgNVlEL2C/H4ls5zQHId17HFXtkUoOVwKs9cI
+	 g4rYCcq1+VeC4N6J4uEYUsbBPRO9IU5Txvp8F5/vc3GS/A/l68aoIOLDC3uznQX4HCjdN
+	 V5VibqGF/ZLsKt5GJrxpWQmGWQRKbMNBGwM+IREzmXT3wWgnjLUuCcoJwe3XV7N4Dymxr
+	 qMH2PW3aLqfRJWePrR5brIQrv553dn5VfdNPCyS1vpfqcTM8xe4G6kRTWA4O1HlhQHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=naA7PElc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bBDqacqH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 992B2606A32C;
-	Fri,  4 Dec 2026 16:47:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9812606A322
+	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 16:59:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=naA7PElc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0F601F00897;
-	Fri,  4 Dec 2026 16:47:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bBDqacqH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79FE51F000C2;
+	Fri,  4 Dec 2026 16:59:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796402875;
-	bh=S3K1gqRvncCEX0W3L36VqfNWnAkyAgo2eJOJMmHQvBQ=;
-	h=From:To:Cc:Subject:Date;
-	b=naA7PElcg6WB9AZTknSu5N54kKGu+rnvYIDggqg9ozJ5zKD0dGZNiy+pPhsGkiSXQ
-	 /wq9mZS6HsmQ2UNkhGPn+1Fn9iGTfDo8U/1g1kHkoeJvAL1Sdg//H/FX2DRYE2AKv9
-	 VyDnfSA9RZ106obP7jeiWYw5IHR7fMXwdM5zA3C9S4ABSTw0iZipXpzgdQNWx3UANL
-	 0boXzcQakTPmbk0iYZxNI0zevBYP4zNvl2u2Dfb8QvhxkU8Cp1c1rCJyVCaH9RVPMq
-	 pBSyhw2SS7LOcxqwvfuGus0/wDeRI0Q4Ouy1HZU3h/vcdmNn1e2kvWdV36dumGF4WW
-	 ZNyRSGfud2sAw==
-From: Sasha Levin <sashal@kernel.org>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Ian Rogers <irogers@google.com>
-Cc: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: [PATCH] perf build: Do not use the mypy cache
-Date: Fri,  4 Dec 2026 11:47:52 -0500
-Message-ID: <20261204164752.853673-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1796403540;
+	bh=/3J1Mh1CxOb5TI/0u7J4EPXke28y7ZbVmegnicdS4zY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bBDqacqHbvDshAovdCiSm+w9GEXQNT0Y3J4HD78JVhin4LJ2zid92NS47omhi9271
+	 b+sHvxYQxLSVqWaADNI3+RBnntsRVhtIen3FylbNe6tKgcf8ryQOqILzTrqW8dGON6
+	 DtbTiBsXTisvbbi7ytvtmlmF+QDrsITGqaa3RYmKlN1qUI3p58AIFhH7Tbs/vX/Xo3
+	 1DuW0ElD0VpXrLxZNG/b4ofpW21TO/vyXha7UXZu8FxmKC2WmQ7g2ZDKaa2JdW/HvA
+	 kTo2HJ8uYfG+Q5DVrItRX57G3z3gHfit59nG2qWdAqd3bwHSTT4kFwRlvXE4CVzf6u
+	 LHzr3d36P2uZQ==
+Message-ID: <sashiko-outbox-250251@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/5] perf python: Export inlined symbol flag in DB
+ export scripts
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jens Remus" <jremus@linux.ibm.com>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261204162426.4171717-9-jremus@linux.ibm.com>
+References: <20261204162426.4171717-7-jremus@linux.ibm.com>
+ <20261204162426.4171717-9-jremus@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 16:59:00 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -65,77 +60,47 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The build runs one mypy process per Python file, in parallel, and since
-commit b3e9c396d0ac ("perf build: Make mypy build test opt-out
-(NO_MYPY=1)") it does so whenever mypy is installed. All of them use
-the default cache, .mypy_cache in tools/perf of the source tree.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] perf python: symbols_view omits newly added inlined column
+--
 
-Since mypy 1.20 that cache is an SQLite database by default. mypy 2.4.1
-sets the journal mode of the database every time it opens it, and that
-fails if another process has the database locked at that moment:
+commit 94f2850728745d05c20b93e627431b793fdf46a6
+Author: Jens Remus <jremus@linux.ibm.com>
 
-  sqlite3.OperationalError: database is locked
+perf python: Export inlined symbol flag in DB export scripts
 
-mypy reports this as an internal error and the build fails:
+This commit adds an inlined boolean column to the symbols table in
+export-to-postgresql.py and export-to-sqlite.py, populated from
+perf.callchain_node.inlined and included in the symbol deduplication key.
 
-  error: INTERNAL ERROR -- Please try using mypy master on GitHub:
-  [...]
-  make[3]: *** [util/Build:426:
-    /tmp/kci/kernel_build/util/setup.py.mypy_log] Error 1
+> diff --git a/tools/perf/python/export-to-postgresql.py b/tools/perf/pytho=
+n/export-to-postgresql.py
+> index 9cac64dee3612..4f303d2394408 100755
+> --- a/tools/perf/python/export-to-postgresql.py
+> +++ b/tools/perf/python/export-to-postgresql.py
 
-Which files fail changes from build to build. KernelCI's arm64 perf
-build of mainline, with mypy 2.4.1, has failed this way in 17 of 22
-builds since November 26.
+[ ... ]
 
-Pass --cache-dir=/dev/null so that mypy uses no cache. The build also no
-longer writes .mypy_cache into the source tree.
+> @@ -372,6 +372,7 @@ class PostgresExporter:
+>                      sym_start       bigint,
+>                      sym_end         bigint,
+>                      binding         integer,
+> +                    inlined         boolean,
+>                      name            varchar(2048))
+>          """)
+>          self.do_query("""
 
-mypy does not start worker processes without a cache and exits with
-"Cache must be enabled in parallel mode" when MYPY_NUM_WORKERS or
-num_workers in a mypy configuration file asks for them, so set
-MYPY_NUM_WORKERS=0 for these runs. Each run checks a single file, so
-workers would not help.
+[Severity: Low]
+Should symbols_view also include the new inlined column?
 
-Fixes: b3e9c396d0ac ("perf build: Make mypy build test opt-out (NO_MYPY=1)")
-Reported-by: kernelci.org bot <bot@kernelci.org>
-Closes: https://lore.kernel.org/all/179589234320.273234.15340882774679334017@kernelci.org/
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+Both PostgresExporter.finalize() and DatabaseExporter.create_tables() in
+tools/perf/python/export-to-sqlite.py project every other column of symbols
+in symbols_view while omitting inlined.  Because inlined and regular frames
+sharing a name and DSO now get separate rows, they look identical in the vi=
+ew.
 
- tools/perf/Makefile.perf | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
-index 4cc5bb3011da4..142237fc626f4 100644
---- a/tools/perf/Makefile.perf
-+++ b/tools/perf/Makefile.perf
-@@ -269,6 +269,11 @@ endif
- # (substituting escaped spaces so multi-word overrides like MYPY="mypy --strict"
- # are removed as a single token) so child Makefile.build sub-makes inherit the
- # MYPYPATH-wrapped export MYPY environment variable.
-+# One mypy process runs per file and they run in parallel. mypy's cache cannot
-+# be shared by concurrent runs (opening its SQLite database fails with
-+# "database is locked"), so turn it off. mypy does not start worker processes
-+# without a cache, so set MYPY_NUM_WORKERS=0, which also overrides num_workers
-+# in a mypy configuration file.
- ifneq ($(force_fixdep),1)
-   MAKEOVERRIDES := $(subst __SPACE__,\ ,$(filter-out MYPY=%,$(subst \ ,__SPACE__,$(MAKEOVERRIDES))))
-   ifeq ($(NO_MYPY),1)
-@@ -278,7 +283,8 @@ ifneq ($(force_fixdep),1)
-   endif
- 
-   ifneq ($(MYPY),)
--    override MYPY := MYPYPATH=$(srctree)/tools/perf/python $(MYPY) --ignore-missing-imports
-+    override MYPY := MYPYPATH=$(srctree)/tools/perf/python MYPY_NUM_WORKERS=0 $(MYPY) \
-+      --ignore-missing-imports --cache-dir=/dev/null
-   endif
- endif
- 
-
-base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
--- 
-2.53.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204162426.4171=
+717-7-jremus@linux.ibm.com?part=3D2
