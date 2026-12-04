@@ -1,73 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796346657;
-	b=Vyx/1VhvwgSKIl+C9JKSZfq/3IbKwYWLW1CYjxpqEgTKkRRQCy2VdoNqXK40aVKTE+hA
-	 eV9SleGimcEsHADwHHLpTJjAC4UDeIVXNuncK/PrMgfxw/0rplDovBqgIhzttcaukfXp0
-	 iCq2x4MUVOVUY7XVo610wktUyUwwvj6QlI5TzUUbTA2xlurGTzzJki8DnQY98Felwz9kB
-	 KQVlpTI6iWJyI6SfVmZIq2SrHAxxcHO/rPIHQ4XHX34kfr/DCTAZ/SFRYAzNcIDw5+PRU
-	 F/JSLsUt/y8vb+UcVnEI04UxlNcUAC7GEI78cSFoM0hxt0F7Oaw6l7Kc5qEoIi2We3A==
+	t=1796346984;
+	b=EbMS5xBJQamEFSQf8ZzzMexRWFtqOvBYuBygROyb2xCjkK5LRVlm89Zwp9Ex/8ErOHPJ
+	 fF7XoF3mN5fEyv4PgavyDxpoHIsrsrugswOnNhxsyd26w/3pdGnAnurz1PFxm/eGtnQs7
+	 EdA0ndkfxtBDhkMS4ApM0f61YxjGn0umuApp9yTNvSf39BsGMMx/MPdkwGZQnEWEFMmZK
+	 VbOUXVWyttD5zYDkudM3wrIaMF3i7Rlsa/C+6fldW48XeDmKTVvSvgWd8Sf3zcC2CWnG1
+	 vSw6Qn0nnTg/yS06eQSovZj/Ck0mlbhGuzQg3fIJOtfIeOIJrYOcVVAW4B3G9mhOgXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796346657;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796346984;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=ve9TneMCcq9SE5jyuHjVGfGlwR25Edxp1bWQVeQvrrw=;
-	b=k20QggHTDGSqgFQk89pFq/R8TBNMv4ZcBV4ODOBXQ8IbAeQRsYqqfzZ+htR+ymkvYclU
-	 Cbk3F925VE1/+GNtCQh+OiM1ps0bDxfYcRmq1Jn/3hJv6vcISZr/7h1k6eNHOXzLZTbF9
-	 6+Q9ncjMQa74hTDLXaIuxDv0X1dSeaVrQYiUSJxYPXXCv88a30DLtb6F0vnxkg8va/yhu
-	 T7ZxG3YgfSo+VGmv7E7TE5dwKDWzHz2PGwjpzG7lNJPDspRgMXAkzXRPtJ04eG+1GA4Cu
-	 MT+mPwoo2pQsgsdtnQg28NqqnE2262fa9vluNsIlFNNJsfQ3Mnf0MDC+GAKqEdonQtQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=yh2/JiWW00CrPe9jdJAwDroG7D70d8D17h2lNhGjbbc=;
+	b=le3Aoo77c1Mflj3VK2zbJGjWcfws229O4xTbuXtg7mVTAWzZGRBHBoc2HBPYzfXaxwpK
+	 S5GkAEkmZnrNFLwsCnOTru6RHbUaabJGFj/dLx4vY5e6H40GHanOplTpnjKZfgSGAyFTT
+	 Es1ySE9+TpXSLgXIsoT8NdQIIPmyVWW2jS10RtCSypcOx9HgO0N9+xPHV3wd4sMnOMt80
+	 YjlhHbl7uTfUYfQJfGts8tJMCybGZ+G++L4AeX1qaVbmr+LYi/kWGc1weVIcTwj2Zz/Oq
+	 dDUSyQimSxDNsgATmrhJF+wIFPo24IMvzzFQj7tr1JOvtlLKtK+B1TJ4PiS4R2e1SUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FrT4vzUR;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SckKdxMP;
+	arc=none smtp.remote-ip=209.85.210.71
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59F45606A6B1
-	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 01:10:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59F45606A6B1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A74CE606A322
+	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 01:16:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A74CE606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FrT4vzUR
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38355b03cb8so597594eec.0
-        for <linux-perf-users@vger.kernel.org>; Thu, 03 Dec 2026 17:10:56 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SckKdxMP
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-851f720d7afso377173a34.3
+        for <linux-perf-users@vger.kernel.org>; Thu, 03 Dec 2026 17:16:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796346655; x=1796951455; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ve9TneMCcq9SE5jyuHjVGfGlwR25Edxp1bWQVeQvrrw=;
-        b=FrT4vzURLkCM8KPxlGSyB0ud6g6SVDU4TSZjb/Dh1lpHJhzjwfGG5780av4thCCVyY
-         2jNu9DM1xYqj2G4NqNc5UQQraLU/COBnZq2j5xP7m6eMpEEHFOYqIDxV4bVE1A3eKnDW
-         OXfdZR5FXt8RTUASM1whpilT787pEEcgQRSayOnOQJX9Ziz1VNxQydGKjd73c9IscBJT
-         pnwEpMBnwDx4voE6twrsch9qSRSN2LtWUUpGEqq4wTYIj85jcrSCJ0EJu45C0pGBNWxs
-         2y4n90ivqzZwbatYpYC7G7r2qSL+rteXhN2PifE109DUEr44g6fjCQDkJTXqy3kRyr02
-         kHtQ==
+        d=google.com; s=20260707; t=1796346983; x=1796951783; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yh2/JiWW00CrPe9jdJAwDroG7D70d8D17h2lNhGjbbc=;
+        b=SckKdxMPyHKI8b/qj89FNAFtolnw3Ftf3c+8fkrmIkGLpvBGXMmNrLp+aFHrQCFTKU
+         dVXOwOvuEtff1FHB3yLjaBKcHm8F44WKC+l5RPW+o22KLiv0Q2Atfyb7BqlmirBZs5cf
+         arjYH9Tc2Q9cyI3c6/XAxCBYZ5z9IKvV44aRzWtmMuWxg9dVa+hgiX277IrwPsXuceti
+         A0agFSx8m3wbdDgnjEHCZ1uside5arpwQkH3VyBgcRwHJzsnnXuzNX79ww0B5bILlsuo
+         DliJV1BkwD5w6Av3k256s+f/AbaW9KxsRFS1DHfDKM7Nr1L4W2nRt3v55m3F00i76ZPJ
+         PBWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796346655; x=1796951455;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ve9TneMCcq9SE5jyuHjVGfGlwR25Edxp1bWQVeQvrrw=;
-        b=AigMIJV4mgZ0z3qgKBz2AVrNw6dWWcx4LNckg7NjK43HVoOIAs6YD7g+2GKaYKf+Lu
-         38EvSiRTvlqFqA4QhRbX1sOwtd5GkTTQ1On34yzo8CpqALEoikyrRN2fbXT8C/hixsU1
-         5mnDkAgBEpNJGG9mSlDvp67vukxMv9FM5He3GzN3IBOTFJ/N8tZ9l5WL+AqGSHV10Uge
-         ZraZz6/0LxWavRkfkGMbJXA/oWdEVLxTA3r7CkfMsm/FXSeRuraKEmCGRgefd9lxerlY
-         M93zOhRewWSiUtBZlqe88Jl01E433DTBwNUrC6J4sBeQEUIqOav6PunHj7/k3jb8mUsH
-         C25g==
-X-Gm-Message-State: APuU4Z+1NldzQXlIXJfqVtcq52+F2RdABLSs+aaYBuUMQSznAihXJ7sK
-	6V9t/81Z9VQGG7Rw5BdwmB7n9moBjCuBPdiVX3CwBGC/cmEmd9p3Rk9uJuHWLUWu22oupB8Ni7K
-	oFk6/0kSU7Q==
-X-Received: from dybtb12.prod.google.com ([2002:a05:7301:6f8c:b0:383:2afa:b742])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:4892:b0:386:a8de:2bfc
- with SMTP id 5a478bee46e88-38752139e71mr492397eec.6.1796346654897; Thu, 03
- Dec 2026 17:10:54 -0800 (PST)
-Date: Thu,  3 Dec 2026 17:10:28 -0800
-In-Reply-To: <20261204011029.1946921-1-irogers@google.com>
+        d=1e100.net; s=20260707; t=1796346983; x=1796951783;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yh2/JiWW00CrPe9jdJAwDroG7D70d8D17h2lNhGjbbc=;
+        b=naTR52zHwI7+fBaQF0nvr6zr2i7TncOuOLqfBlX9iDIPgOxBhLdR5iuf9bbfOUO9VG
+         iKS94Gg75Jfp27DBASJHMnZ+Giw9IUblzBffDANOJcg+o+EkbxXTBbUhKNmCr3ASjsFd
+         2dblsNCuLB+Scm+CixazhI8yJzIt61pOzkGR+z1xQJhj6B+H/lMgfxFxEQ+JtfJC3Spi
+         g278DCKlx8AIw6mGQPg187oXzswoHKVdLN7E0uM21HKG2HnDpMCequt5P1iRi58vcgFt
+         Gm1yeHqDixjLlrdweM9vF80mnjfnQ1BwXwOLWppFtZporwRdoLSx/3nI3THqfWt0Rj6q
+         W/vw==
+X-Forwarded-Encrypted: i=1; AL+hErFP/ZPBzdqgkUODGR161gIeny7CHCfHKwQPOzQBNlWZzlfz2/xKmneh4n9k6kfeUPN19U0gA0qX0GB8oVLwfYLJ@vger.kernel.org
+X-Gm-Message-State: APuU4Z9qRSefkdZ7xw35u52MWNMZs5n9XKiuSBRUcDETUqYPjDq9D5l+
+	ccdZ/ySSU/HVztQZQfmXM2ZhvnBvr9T31SD0kjXFUTTBv/RnF8Dka4Jrr7EsF9N/eBqtV4p6g7x
+	t3QZWukEvqA==
+X-Received: from otif2.prod.google.com ([2002:a9d:5f02:0:b0:822:27c6:efa8])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6830:25c2:b0:814:8259:781e
+ with SMTP id 46e09a7af769-863f8911438mr579408a34.1.1796346982441; Thu, 03 Dec
+ 2026 17:16:22 -0800 (PST)
+Date: Thu,  3 Dec 2026 17:16:19 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -77,1288 +76,245 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261204011029.1946921-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204011029.1946921-12-irogers@google.com>
-Subject: [PATCH v3 11/11] perf tests: Add round-trip export, CPUID symlink,
- and pmu-events.dir overlay tests
+Message-ID: <20261204011619.1955782-1-irogers@google.com>
+Subject: [PATCH v2] perf build: Fix bpf-gcc skeleton codegen and CO-RE relocations
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>
-Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	bpf@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Add C unit and CLI shell tests exercising the layered PMU directory VFS
-stack and sysfs-style export tools through public pmu, pmus, and
-parse-events APIs (keeping struct perf_pmu_alias and struct
-perf_pmu_metric encapsulated):
+When building perf with CC=gcc and bpf-gcc installed, commit
+63bdd143c589 ("perf build: Support building BPF skeletons with bpf-gcc")
+selects bpf-gcc -O2 by default for tools/perf BPF skeletons. Several
+BPF skeletons compile with bpf-gcc -O2 yet fail at runtime during
+libbpf relocation or kernel BPF verification:
 
-- In tools/perf/tests/pmu.c (Layered PMU directory overlays):
-  Test colon-separated pmu-events.dir overlays via perfconfig, base
-  (cpus/GenuineIntel-6-99 -> ../models/x86/mock_arch) and
-  stepping-specific (cpus/GenuineIntel-6-99-4 ->
-  ../models/x86/mock_arch_step4) CPUID POSIX symlinks via PERF_CPUID
-  without mapfile.csv, single-file attribute overrides preserving
-  lower-layer sysfs event terms, multi-directory priority overrides
-  across events, metrics, and metricgroups, extended event and metric
-  sidecars, %2F filename encoding, and heterogeneous multi-instance PMU
-  sub-metric resolution.
+1. -fivopts strength-reduces bounded array loops over BPF map values
+   (such as bperf_cgroup.bpf.c) into PTR_TO_MAP_VALUE != PTR_TO_MAP_VALUE
+   end-pointer comparisons. In kernel/bpf/verifier.c, is_branch_taken()
+   returns unknown for non-packet pointer comparisons, causing the
+   verifier to explore one iteration past the map value end and reject
+   the program with -EACCES. Pass -fno-ivopts so bpf-gcc preserves
+   scalar loop induction variables.
 
-- In tools/perf/tests/shell/pmu_events_dir.sh:
-  Test lossless perf list --export-dir JSON round-tripping via
-  PERF_CONFIG, custom user overlay events and metrics executed with perf
-  stat -e / -M, file removal restoring lower-layer defaults,
-  perf list --export-cpuid (architecture, model, and stepping CPUID
-  export, metric filtering, and error handling), and jevents.py
-  --output-dir literal CPUID and uncore symlink generation.
+2. -fipa-sra and -fpartial-inlining outline cold tails of static BPF
+   functions into .isra/.part subprogram clones (such as
+   task_traced.part.0 in augmented_raw_syscalls.bpf.c and do_exit.part.0
+   in syscall_summary.bpf.c) without .BTF.ext func_info entries, causing
+   libbpf call relocation to fail with -ENOENT. Pass -fno-ipa-sra and
+   -fno-partial-inlining.
 
+3. -ftree-loop-im and -fmove-loop-invariants treat CO-RE LDIMM64
+   relocation builtins as pure loop-invariant constants and hoist them
+   out of bpf_core_field_exists() conditional blocks into enclosing loop
+   preheaders (such as cgrp_old->ancestor_ids in bperf_cgroup.bpf.c).
+   When the guarded field is absent on the running kernel, libbpf
+   poisons the hoisted LDIMM64 with call 195896080 on an unconditionally
+   reachable path. Pass -fno-tree-loop-im and -fno-move-loop-invariants.
+
+4. In sample_filter.bpf.c, accessing members inside the anonymous inner
+   structs of union perf_sample_weight and union perf_mem_data_src
+   through preserve_access_index kctx->data causes bpf-gcc to emit CO-RE
+   relocations rooted at anonymous struct types, which libbpf rejects
+   with -EINVAL. Read the named union words (.full and .val) into local
+   union variables before extracting the subfields, and drop the
+   redundant __builtin_preserve_field_info(data->mem_hops,
+   BPF_FIELD_EXISTS) check (mem_hops landed in v5.16, whereas
+   perf_sample_filter() already requires data->sample_flags from v6.1
+   and bpf_cast_to_kern_ctx() from v6.2).
+
+5. In lock_contention.bpf.c, collect_zone_lock() and collect_lock_syms()
+   use C offsetof() on preserve_access_index structs (pglist_data, zone,
+   rq___new, and rq___old), which bpf-gcc evaluates to compile-time
+   offsets without emitting CO-RE field offset relocations (computing
+   offset 0 for struct rq___new.__lock). Use the 1-argument
+   bpf_core_field_offset(ptr->field) and bpf_core_field_exists(ptr->field)
+   forms via typed NULL pointers so bpf-gcc emits BTF CO-RE relocations.
+
+6. -fif-conversion, -fif-conversion2, -fssa-phiopt, -fschedule-insns,
+   and -fschedule-insns2 convert pointer NULL checks into branchless
+   (-ptr | ptr) >> 63 pointer ALU (rejected with "pointer |= pointer
+   prohibited") or schedule non-trapping pointer offsets (such as
+   rq + lock_off in collect_lock_syms) ahead of their NULL or bounds
+   checks (rejected with "pointer arithmetic on ptr_or_null_
+   prohibited"). Disable those passes for bpf-gcc builds.
+
+Fixes: 63bdd143c589 ("perf build: Support building BPF skeletons with bpf-gcc")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/tests/pmu.c                   | 959 +++++++++++++++++++++++
- tools/perf/tests/shell/pmu_events_dir.sh | 236 ++++++
- 2 files changed, 1195 insertions(+)
- create mode 100755 tools/perf/tests/shell/pmu_events_dir.sh
+Changes in v2:
+- Drop the redundant __builtin_preserve_field_info(data->mem_hops,
+  BPF_FIELD_EXISTS) check for both compilers instead of guarding it with
+  #ifdef __clang__, and document why in the commit message (Sashiko).
+- Drop the redundant barrier_var(rq) in collect_lock_syms(), already
+  handled by -fno-schedule-insns{,2} (Sashiko).
+- v1: https://lore.kernel.org/linux-perf-users/20261203221459.1567050-1-irogers@google.com/
 
-diff --git a/tools/perf/tests/pmu.c b/tools/perf/tests/pmu.c
-index f208932590df..fc2a92dbb2b3 100644
---- a/tools/perf/tests/pmu.c
-+++ b/tools/perf/tests/pmu.c
-@@ -1,9 +1,13 @@
- // SPDX-License-Identifier: GPL-2.0
-+#include "builtin.h"
-+#include "config.h"
- #include "evlist.h"
- #include "evsel.h"
-+#include "metricgroup.h"
- #include "parse-events.h"
- #include "pmu.h"
- #include "pmus.h"
-+#include "pmu-events/pmu-events.h"
- #include "tests.h"
- #include "debug.h"
- #include "fncache.h"
-@@ -12,8 +16,10 @@
- #include <dirent.h>
- #include <errno.h>
- #include <fcntl.h>
-+#include <limits.h>
- #include <stdio.h>
- #include <stdlib.h>
-+#include <string.h>
- #include <unistd.h>
- #include <sys/stat.h>
- #include <sys/types.h>
-@@ -628,6 +634,958 @@ static int test__pmu_match(struct test_suite *test __maybe_unused, int subtest _
- 	return TEST_OK;
- }
+ tools/perf/bpf_skel.mak                       | 19 ++++++-
+ .../perf/util/bpf_skel/lock_contention.bpf.c  | 14 ++++--
+ tools/perf/util/bpf_skel/sample_filter.bpf.c  | 49 +++++++++++--------
+ 3 files changed, 56 insertions(+), 26 deletions(-)
+
+diff --git a/tools/perf/bpf_skel.mak b/tools/perf/bpf_skel.mak
+index 7b7edf506509..400e84c4fd34 100644
+--- a/tools/perf/bpf_skel.mak
++++ b/tools/perf/bpf_skel.mak
+@@ -32,7 +32,24 @@ ifeq ($(CONFIG_PERF_BPF_SKEL_BPF_GCC),y)
+   QUIET_BPF_CC = $(QUIET_BPF_GCC)
+   IS_LITTLE_ENDIAN := $(shell $(CC) -dM -E - </dev/null | \
+ 			grep 'define __BYTE_ORDER__ __ORDER_LITTLE_ENDIAN__')
+-  BPF_OPTIONS = -Wall -mcpu=v3 -fno-ident -DBPF_NO_PRESERVE_ACCESS_INDEX -Wno-attributes \
++  # Disable GCC passes that emit BPF code rejected by libbpf or the verifier:
++  # - -fno-ivopts: keep scalar loop counters instead of PTR_TO_MAP_VALUE
++  #   pointer-equality latches that is_branch_taken() cannot bound.
++  # - -fno-ipa-sra -fno-partial-inlining: avoid .isra/.part subprogram clones
++  #   that omit .BTF.ext func_info records.
++  # - -fno-tree-loop-im -fno-move-loop-invariants: keep CO-RE relocations
++  #   inside bpf_core_field_exists() guards instead of hoisting them into loop
++  #   preheaders where libbpf poisons missing-field relocations.
++  # - -fno-if-conversion -fno-if-conversion2 -fno-ssa-phiopt
++  #   -fno-schedule-insns -fno-schedule-insns2: prevent converting pointer
++  #   NULL checks into branchless (-ptr | ptr) >> 63 pointer ALU or hoisting
++  #   pointer arithmetic above NULL / bounds checks.
++  BPF_OPTIONS = -Wall -mcpu=v3 -fno-ident \
++		-fno-ivopts -fno-ipa-sra -fno-partial-inlining \
++		-fno-tree-loop-im -fno-move-loop-invariants \
++		-fno-if-conversion -fno-if-conversion2 -fno-ssa-phiopt \
++		-fno-schedule-insns -fno-schedule-insns2 \
++		-DBPF_NO_PRESERVE_ACCESS_INDEX -Wno-attributes \
+ 		-D__TARGET_ARCH_$(SRCARCH) $(if $(IS_LITTLE_ENDIAN),-mlittle-endian,-mbig-endian)
+   BPF_SYS_INCLUDES = $(call get_sys_includes,$(CC),)
+ else
+diff --git a/tools/perf/util/bpf_skel/lock_contention.bpf.c b/tools/perf/util/bpf_skel/lock_contention.bpf.c
+index 0d9c6f55050e..03456e292f31 100644
+--- a/tools/perf/util/bpf_skel/lock_contention.bpf.c
++++ b/tools/perf/util/bpf_skel/lock_contention.bpf.c
+@@ -925,12 +925,14 @@ struct rq___new {
  
-+static int overlay_mkdir_p(const char *path)
-+{
-+	char tmp[PATH_MAX];
-+	size_t len = strlen(path);
-+
-+	if (len == 0 || len >= sizeof(tmp))
-+		return -ENAMETOOLONG;
-+
-+	memcpy(tmp, path, len + 1);
-+	for (char *p = tmp + 1; *p; p++) {
-+		if (*p != '/')
-+			continue;
-+		*p = '\0';
-+		if (mkdir(tmp, 0755) < 0 && errno != EEXIST)
-+			return -errno;
-+		*p = '/';
-+	}
-+	if (mkdir(tmp, 0755) < 0 && errno != EEXIST)
-+		return -errno;
-+	return 0;
-+}
-+
-+static int overlay_write_file(const char *root, const char *relpath,
-+			      const char *content)
-+{
-+	char full[PATH_MAX];
-+	char *slash;
-+	size_t len = strlen(content);
-+	int fd;
-+
-+	if (snprintf(full, sizeof(full), "%s/%s", root, relpath) >= (int)sizeof(full))
-+		return -ENAMETOOLONG;
-+
-+	slash = strrchr(full, '/');
-+	if (slash) {
-+		*slash = '\0';
-+		if (overlay_mkdir_p(full) < 0)
-+			return -errno;
-+		*slash = '/';
-+	}
-+
-+	fd = open(full, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-+	if (fd < 0)
-+		return -errno;
-+
-+	if (len > 0 && write(fd, content, len) != (ssize_t)len) {
-+		int err = errno ? -errno : -EIO;
-+
-+		close(fd);
-+		return err;
-+	}
-+	close(fd);
-+	return 0;
-+}
-+
-+static int overlay_symlink(const char *root, const char *relpath,
-+			   const char *target)
-+{
-+	char full[PATH_MAX];
-+	char *slash;
-+
-+	if (snprintf(full, sizeof(full), "%s/%s", root, relpath) >= (int)sizeof(full))
-+		return -ENAMETOOLONG;
-+
-+	slash = strrchr(full, '/');
-+	if (slash) {
-+		*slash = '\0';
-+		if (overlay_mkdir_p(full) < 0)
-+			return -errno;
-+		*slash = '/';
-+	}
-+	if (symlink(target, full) < 0)
-+		return -errno;
-+	return 0;
-+}
-+
-+static void overlay_rm_rf_at(int parent_fd, const char *name)
-+{
-+	struct stat st;
-+
-+	if (fstatat(parent_fd, name, &st, AT_SYMLINK_NOFOLLOW) < 0)
-+		return;
-+
-+	if (S_ISDIR(st.st_mode)) {
-+		int fd = openat(parent_fd, name,
-+				O_RDONLY | O_DIRECTORY | O_NOFOLLOW);
-+
-+		if (fd >= 0) {
-+			DIR *dir = fdopendir(fd);
-+
-+			if (dir) {
-+				struct dirent *dent;
-+
-+				while ((dent = readdir(dir)) != NULL) {
-+					if (!strcmp(dent->d_name, ".") ||
-+					    !strcmp(dent->d_name, ".."))
-+						continue;
-+					overlay_rm_rf_at(fd, dent->d_name);
-+				}
-+				closedir(dir);
-+			} else {
-+				close(fd);
-+			}
-+		}
-+		unlinkat(parent_fd, name, AT_REMOVEDIR);
-+		return;
-+	}
-+
-+	unlinkat(parent_fd, name, 0);
-+}
-+
-+static bool overlay_expect_file(const char *root, const char *relpath,
-+				const char *expected)
-+{
-+	char full[PATH_MAX];
-+	char buf[256];
-+	ssize_t n;
-+	int fd;
-+
-+	if (snprintf(full, sizeof(full), "%s/%s", root, relpath) >= (int)sizeof(full))
-+		return false;
-+
-+	fd = open(full, O_RDONLY);
-+	if (fd < 0)
-+		return false;
-+
-+	n = read(fd, buf, sizeof(buf) - 1);
-+	close(fd);
-+	if (n < 0)
-+		return false;
-+
-+	buf[n] = '\0';
-+	return strcmp(buf, expected) == 0;
-+}
-+
-+struct overlay_event_snapshot {
-+	const char *target;
-+	bool found;
-+	char str[128];
-+	char desc[128];
-+	char topic[64];
-+	char pmu_name[64];
-+};
-+
-+static int snapshot_event_cb(void *state, struct pmu_event_info *info)
-+{
-+	struct overlay_event_snapshot *snap = state;
-+	bool match = info->name && !strcmp(info->name, snap->target);
-+
-+	if (!match && info->name) {
-+		const char *slash = strchr(info->name, '/');
-+		const char *end = slash ? strrchr(slash + 1, '/') : NULL;
-+		size_t tlen = strlen(snap->target);
-+
-+		if (slash && end && (size_t)(end - (slash + 1)) == tlen &&
-+		    !strncmp(slash + 1, snap->target, tlen))
-+			match = true;
-+	}
-+	if (!match)
-+		return 0;
-+
-+	snap->found = true;
-+	snprintf(snap->str, sizeof(snap->str), "%s", info->str ?: "");
-+	snprintf(snap->desc, sizeof(snap->desc), "%s", info->desc ?: "");
-+	snprintf(snap->topic, sizeof(snap->topic), "%s", info->topic ?: "");
-+	snprintf(snap->pmu_name, sizeof(snap->pmu_name), "%s", info->pmu_name ?: "");
-+	return 0;
-+}
-+
-+static bool overlay_find_event(struct perf_pmu *pmu, const char *event,
-+			       struct overlay_event_snapshot *snap)
-+{
-+	memset(snap, 0, sizeof(*snap));
-+	snap->target = event;
-+	if (perf_pmu__for_each_event(pmu, /*skip_duplicate_pmus=*/false,
-+				     snap, snapshot_event_cb))
-+		return false;
-+	return snap->found;
-+}
-+
-+static int count_metrics_cb(const struct pmu_metric *pm __maybe_unused,
-+			    const struct pmu_metrics_table *table __maybe_unused,
-+			    void *data)
-+{
-+	int *cnt = data;
-+
-+	(*cnt)++;
-+	return 0;
-+}
-+
-+static int run_pmu_layer_overlay_checks(const char *overlay_root,
-+					char *config_path, size_t config_path_sz,
-+					char *sysfs_dir, size_t sysfs_dir_sz,
-+					struct perf_pmu **pmu_out)
-+{
-+	char config_body[PATH_MAX * 2];
-+	struct perf_pmu *pmu;
-+	struct overlay_event_snapshot ev_snap;
-+	struct pmu_metric metric;
-+	struct evlist *evlist;
-+	struct evsel *first_ev;
-+	struct parse_events_error err;
-+	const char *mg_desc;
-+	double parsed_scale = 0.0, parsed_retire_lat = 0.0;
-+	char parsed_unit[32] = "";
-+	int parse_ret, metric_cnt = 0;
-+	u64 parsed_config;
-+
-+	/*
-+	 * Populate dir2 (lower-priority overlay) using a canonical model tree
-+	 * linked via a base-CPUID POSIX symlink (no mapfile.csv or regexes).
-+	 */
-+	TEST_ASSERT_VAL("write base-cpuid-event",
-+		overlay_write_file(overlay_root,
-+			"dir2/models/testmodel/perf-pmu-test/events/base-cpuid-event",
-+			"krava01=1\n") == 0);
-+	TEST_ASSERT_VAL("write base-cpuid-event.desc",
-+		overlay_write_file(overlay_root,
-+			"dir2/models/testmodel/perf-pmu-test/events/base-cpuid-event.desc",
-+			"From base CPUID model\n") == 0);
-+	TEST_ASSERT_VAL("write base-cpuid-event.topic",
-+		overlay_write_file(overlay_root,
-+			"dir2/models/testmodel/perf-pmu-test/events/base-cpuid-event.topic",
-+			"custom\n") == 0);
-+	TEST_ASSERT_VAL("write base-cpuid-event.scale-unit",
-+		overlay_write_file(overlay_root,
-+			"dir2/models/testmodel/perf-pmu-test/events/base-cpuid-event.scale-unit",
-+			"64Bytes\n") == 0);
-+	TEST_ASSERT_VAL("write base-cpuid-event.retire-lat-mean",
-+		overlay_write_file(overlay_root,
-+			"dir2/models/testmodel/perf-pmu-test/events/base-cpuid-event.retire-lat-mean",
-+			"12.5\n") == 0);
-+	TEST_ASSERT_VAL("write dir2 overridden-event",
-+		overlay_write_file(overlay_root,
-+			"dir2/models/testmodel/perf-pmu-test/events/overridden-event",
-+			"krava01=2\n") == 0);
-+	TEST_ASSERT_VAL("write slash%2Fevent",
-+		overlay_write_file(overlay_root,
-+			"dir2/models/testmodel/perf-pmu-test/events/slash%2Fevent",
-+			"krava01=3\n") == 0);
-+	TEST_ASSERT_VAL("write slash%2Fevent.desc",
-+		overlay_write_file(overlay_root,
-+			"dir2/models/testmodel/perf-pmu-test/events/slash%2Fevent.desc",
-+			"Encoded slash event\n") == 0);
-+
-+	TEST_ASSERT_VAL("write base_metric",
-+		overlay_write_file(overlay_root,
-+			"dir2/models/testmodel/perf-pmu-test/metrics/base_metric",
-+			"test-event * 2\n") == 0);
-+	TEST_ASSERT_VAL("write base_metric.scale-unit",
-+		overlay_write_file(overlay_root,
-+			"dir2/models/testmodel/perf-pmu-test/metrics/base_metric.scale-unit",
-+			"100%\n") == 0);
-+	TEST_ASSERT_VAL("write base_metric.desc",
-+		overlay_write_file(overlay_root,
-+			"dir2/models/testmodel/perf-pmu-test/metrics/base_metric.desc",
-+			"Base metric desc\n") == 0);
-+	TEST_ASSERT_VAL("write base_metric.group",
-+		overlay_write_file(overlay_root,
-+			"dir2/models/testmodel/perf-pmu-test/metrics/base_metric.group",
-+			"TestOverlayGroup\n") == 0);
-+	TEST_ASSERT_VAL("write base_metric.aggr-mode",
-+		overlay_write_file(overlay_root,
-+			"dir2/models/testmodel/perf-pmu-test/metrics/base_metric.aggr-mode",
-+			"PerCore\n") == 0);
-+	TEST_ASSERT_VAL("write base_metric.constraint",
-+		overlay_write_file(overlay_root,
-+			"dir2/models/testmodel/perf-pmu-test/metrics/base_metric.constraint",
-+			"NO_GROUP_EVENTS\n") == 0);
-+	TEST_ASSERT_VAL("write dir2 overridden_metric",
-+		overlay_write_file(overlay_root,
-+			"dir2/models/testmodel/perf-pmu-test/metrics/overridden_metric",
-+			"test-event + 1\n") == 0);
-+
-+	TEST_ASSERT_VAL("write dir2 TestOverlayGroup.desc",
-+		overlay_write_file(overlay_root,
-+			"dir2/models/testmodel/metricgroups/TestOverlayGroup.desc",
-+			"Dir2 group description\n") == 0);
-+
-+	TEST_ASSERT_VAL("symlink base CPUID",
-+		overlay_symlink(overlay_root,
-+			"dir2/cpus/GenuineTest-6-AA",
-+			"../models/testmodel") == 0);
-+
-+	/*
-+	 * Populate dir1 (higher-priority overlay) with base and single-attribute
-+	 * overrides.
-+	 */
-+	TEST_ASSERT_VAL("write dir1 test-event.desc override",
-+		overlay_write_file(overlay_root,
-+			"dir1/perf-pmu-test/events/test-event.desc",
-+			"Overridden sysfs description\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 test-event.legacy-terms fallback",
-+		overlay_write_file(overlay_root,
-+			"dir1/perf-pmu-test/events/test-event.legacy-terms",
-+			"krava01=9\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 legacy-only-event.legacy-terms",
-+		overlay_write_file(overlay_root,
-+			"dir1/perf-pmu-test/events/legacy-only-event.legacy-terms",
-+			"krava01=7\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 malformed per-pkg boolean sidecar",
-+		overlay_write_file(overlay_root,
-+			"dir1/perf-pmu-test/events/base-cpuid-event.per-pkg",
-+			"garbage\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 default_core bpu-refs.legacy-terms override",
-+		overlay_write_file(overlay_root,
-+			"dir1/default_core/events/bpu-refs.legacy-terms",
-+			"legacy-cache-config=1\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 .hidden dotfile",
-+		overlay_write_file(overlay_root,
-+			"dir1/perf-pmu-test/events/.hidden",
-+			"krava01=6\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 overridden-event over dir2",
-+		overlay_write_file(overlay_root,
-+			"dir1/perf-pmu-test/events/overridden-event",
-+			"krava01=5\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 base_metric.threshold override",
-+		overlay_write_file(overlay_root,
-+			"dir1/perf-pmu-test/metrics/base_metric.threshold",
-+			"base_metric > 10\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 malformed show-events boolean sidecar",
-+		overlay_write_file(overlay_root,
-+			"dir1/perf-pmu-test/metrics/base_metric.show-events",
-+			"garbage\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 overridden_metric over dir2",
-+		overlay_write_file(overlay_root,
-+			"dir1/perf-pmu-test/metrics/overridden_metric",
-+			"test-event * 4\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 TestOverlayGroup.desc override",
-+		overlay_write_file(overlay_root,
-+			"dir1/metricgroups/TestOverlayGroup.desc",
-+			"Dir1 winning group description\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 tool TopdownL1.desc override",
-+		overlay_write_file(overlay_root,
-+			"dir1/tool/metricgroups/TopdownL1.desc",
-+			"Overridden TopdownL1 on tool PMU\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 soc_v1 het_sub",
-+		overlay_write_file(overlay_root,
-+			"dir1/sys/soc_v1/het_pmu/metrics/het_sub",
-+			"duration_time\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 soc_v1 het_parent",
-+		overlay_write_file(overlay_root,
-+			"dir1/sys/soc_v1/het_pmu/metrics/het_parent",
-+			"het_sub + 1\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 soc_v2 het_sub",
-+		overlay_write_file(overlay_root,
-+			"dir1/sys/soc_v2/het_pmu/metrics/het_sub",
-+			"user_time\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 soc_v2 het_parent",
-+		overlay_write_file(overlay_root,
-+			"dir1/sys/soc_v2/het_pmu/metrics/het_parent",
-+			"het_sub + 1\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 soc_v2 het_soc2_only",
-+		overlay_write_file(overlay_root,
-+			"dir1/sys/soc_v2/het_pmu/metrics/het_soc2_only",
-+			"user_time + 2\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 soc_v1 het_filt_m",
-+		overlay_write_file(overlay_root,
-+			"dir1/sys/soc_v1/het_pmu/metrics/het_filt_m",
-+			"het_pmu@het_ev_0@ + 1\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 soc_v2 het_filt_m",
-+		overlay_write_file(overlay_root,
-+			"dir1/sys/soc_v2/het_pmu/metrics/het_filt_m",
-+			"het_pmu@het_ev_1@ + 1\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 het_pmu_0 het_coexist_m",
-+		overlay_write_file(overlay_root,
-+			"dir1/het_pmu_0/metrics/het_coexist_m",
-+			"duration_time + 10\n") == 0);
-+	TEST_ASSERT_VAL("write dir2 het_pmu het_coexist_m",
-+		overlay_write_file(overlay_root,
-+			"dir2/het_pmu/metrics/het_coexist_m",
-+			"duration_time + 20\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 het_pmu_0 het_coexist_ev",
-+		overlay_write_file(overlay_root,
-+			"dir1/het_pmu_0/events/het_coexist_ev",
-+			"config=0x31\n") == 0);
-+	TEST_ASSERT_VAL("write dir2 het_pmu het_coexist_ev",
-+		overlay_write_file(overlay_root,
-+			"dir2/het_pmu/events/het_coexist_ev",
-+			"config=0x32\n") == 0);
-+	TEST_ASSERT_VAL("write het_pmu_0 type",
-+		overlay_write_file(overlay_root,
-+			"het_sysfs/het_pmu_0/type", "9997\n") == 0);
-+	TEST_ASSERT_VAL("write het_pmu_0 cpumask",
-+		overlay_write_file(overlay_root,
-+			"het_sysfs/het_pmu_0/cpumask", "0\n") == 0);
-+	TEST_ASSERT_VAL("write het_pmu_0 format config",
-+		overlay_write_file(overlay_root,
-+			"het_sysfs/het_pmu_0/format/config", "config:0-63\n") == 0);
-+	TEST_ASSERT_VAL("write het_pmu_0 het_ev_0",
-+		overlay_write_file(overlay_root,
-+			"het_sysfs/het_pmu_0/events/het_ev_0", "config=0x1\n") == 0);
-+	TEST_ASSERT_VAL("write het_pmu_1 type",
-+		overlay_write_file(overlay_root,
-+			"het_sysfs/het_pmu_1/type", "9998\n") == 0);
-+	TEST_ASSERT_VAL("write het_pmu_1 cpumask",
-+		overlay_write_file(overlay_root,
-+			"het_sysfs/het_pmu_1/cpumask", "0\n") == 0);
-+	TEST_ASSERT_VAL("write het_pmu_1 format config",
-+		overlay_write_file(overlay_root,
-+			"het_sysfs/het_pmu_1/format/config", "config:0-63\n") == 0);
-+	TEST_ASSERT_VAL("write het_pmu_1 het_ev_1",
-+		overlay_write_file(overlay_root,
-+			"het_sysfs/het_pmu_1/events/het_ev_1", "config=0x2\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 aa_het_core_0 het_coexist_m",
-+		overlay_write_file(overlay_root,
-+			"dir1/aa_het_core_0/metrics/het_coexist_m",
-+			"duration_time + 30\n") == 0);
-+	TEST_ASSERT_VAL("write dir2 default_core het_coexist_m",
-+		overlay_write_file(overlay_root,
-+			"dir2/default_core/metrics/het_coexist_m",
-+			"duration_time + 40\n") == 0);
-+	TEST_ASSERT_VAL("write aa_het_core_0 type",
-+		overlay_write_file(overlay_root,
-+			"het_sysfs/aa_het_core_0/type", "9994\n") == 0);
-+	TEST_ASSERT_VAL("write aa_het_core_0 cpus",
-+		overlay_write_file(overlay_root,
-+			"het_sysfs/aa_het_core_0/cpus", "0\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 default_core het_core_m.desc",
-+		overlay_write_file(overlay_root,
-+			"dir1/default_core/metrics/het_core_m.desc",
-+			"Heterogeneous core metric\n") == 0);
-+	TEST_ASSERT_VAL("write dir2 het_core_0 het_core_m",
-+		overlay_write_file(overlay_root,
-+			"dir2/het_core_0/metrics/het_core_m",
-+			"het_core_ev + 1\n") == 0);
-+	TEST_ASSERT_VAL("write dir2 het_core_1 het_core_m",
-+		overlay_write_file(overlay_root,
-+			"dir2/het_core_1/metrics/het_core_m",
-+			"het_core_ev + 2\n") == 0);
-+	TEST_ASSERT_VAL("write dir1 default_core het_core0_only_m.desc",
-+		overlay_write_file(overlay_root,
-+			"dir1/default_core/metrics/het_core0_only_m.desc",
-+			"Single core PMU metric\n") == 0);
-+	TEST_ASSERT_VAL("write dir2 het_core_0 het_core0_only_m",
-+		overlay_write_file(overlay_root,
-+			"dir2/het_core_0/metrics/het_core0_only_m",
-+			"het_core_ev + 3\n") == 0);
-+	TEST_ASSERT_VAL("write het_core_0 type",
-+		overlay_write_file(overlay_root,
-+			"het_sysfs/het_core_0/type", "9995\n") == 0);
-+	TEST_ASSERT_VAL("write het_core_0 cpus",
-+		overlay_write_file(overlay_root,
-+			"het_sysfs/het_core_0/cpus", "0\n") == 0);
-+	TEST_ASSERT_VAL("write het_core_0 het_core_ev",
-+		overlay_write_file(overlay_root,
-+			"het_sysfs/het_core_0/events/het_core_ev", "config=0x11\n") == 0);
-+	TEST_ASSERT_VAL("write het_core_1 type",
-+		overlay_write_file(overlay_root,
-+			"het_sysfs/het_core_1/type", "9996\n") == 0);
-+	TEST_ASSERT_VAL("write het_core_1 cpus",
-+		overlay_write_file(overlay_root,
-+			"het_sysfs/het_core_1/cpus", "0\n") == 0);
-+	TEST_ASSERT_VAL("write het_core_1 het_core_ev",
-+		overlay_write_file(overlay_root,
-+			"het_sysfs/het_core_1/events/het_core_ev", "config=0x22\n") == 0);
-+
-+	TEST_ASSERT_VAL("format perfconfig",
-+		snprintf(config_body, sizeof(config_body),
-+			 "[pmu-events]\n\tdir = %s/dir1:%s/dir2\n",
-+			 overlay_root, overlay_root) < (int)sizeof(config_body));
-+	TEST_ASSERT_VAL("write perfconfig",
-+		overlay_write_file(overlay_root, "perfconfig", config_body) == 0);
-+	TEST_ASSERT_VAL("format config_path",
-+		snprintf(config_path, config_path_sz, "%s/perfconfig",
-+			 overlay_root) < (int)config_path_sz);
-+
-+	config_exclusive_filename = config_path;
-+	TEST_ASSERT_VAL("setenv PERF_CONFIG",
-+		setenv("PERF_CONFIG", config_path, 1) == 0);
-+	TEST_ASSERT_VAL("setenv PERF_CPUID",
-+		setenv("PERF_CPUID", "GenuineTest-6-AA-1", 1) == 0);
-+	perf_config__exit();
-+	perf_pmus__destroy();
-+
-+	pmu = test_pmu_get(sysfs_dir, sysfs_dir_sz);
-+	*pmu_out = pmu;
-+	TEST_ASSERT_VAL("test_pmu_get", pmu != NULL);
-+
-+	/*
-+	 * 1-3. Exercise lazy single-event lookup (before perf_pmu__for_each_event()
-+	 * enumerates all events), then verify full enumeration metadata.
-+	 */
-+	TEST_ASSERT_VAL("reject lowercase event sidecar lookup",
-+		!perf_pmu__have_event(pmu, "test-event.desc"));
-+	TEST_ASSERT_VAL("reject uppercase event sidecar lookup",
-+		!perf_pmu__have_event(pmu, "TEST-EVENT.DESC"));
-+	TEST_ASSERT_VAL("reject dotfile event lookup",
-+		!perf_pmu__have_event(pmu, ".hidden"));
-+	TEST_ASSERT_VAL("have test-event lazily",
-+		perf_pmu__have_event(pmu, "test-event"));
-+
-+	evlist = evlist__new();
-+	TEST_ASSERT_VAL("evlist__new", evlist != NULL);
-+	parse_events_error__init(&err);
-+	parse_ret = parse_events(evlist, "perf-pmu-test/test-event/", &err);
-+	parse_events_error__exit(&err);
-+	parsed_config = parse_ret == 0 ? evlist__first(evlist)->core.attr.config : 0;
-+	evlist__put(evlist);
-+	TEST_ASSERT_EQUAL("parse test-event", parse_ret, 0);
-+	TEST_ASSERT_VAL("test-event sysfs config preserved",
-+		parsed_config == 0xc00000000002a823);
-+
-+	/* 2. Base CPUID symlink + extended sidecars + %2F decoding. */
-+	evlist = evlist__new();
-+	TEST_ASSERT_VAL("evlist__new base-cpuid-event", evlist != NULL);
-+	parse_events_error__init(&err);
-+	parse_ret = parse_events(evlist, "perf-pmu-test/base-cpuid-event/", &err);
-+	parse_events_error__exit(&err);
-+	if (parse_ret == 0) {
-+		first_ev = evlist__first(evlist);
-+		parsed_config = first_ev->core.attr.config;
-+		parsed_scale = first_ev->scale;
-+		snprintf(parsed_unit, sizeof(parsed_unit), "%s", first_ev->unit ?: "");
-+		parsed_retire_lat = first_ev->retirement_latency.mean;
-+	}
-+	evlist__put(evlist);
-+	TEST_ASSERT_EQUAL("parse base-cpuid-event via base CPUID symlink", parse_ret, 0);
-+	TEST_ASSERT_VAL("base-cpuid-event config", parsed_config == 1);
-+	TEST_ASSERT_VAL("base-cpuid-event scale", parsed_scale == 64.0);
-+	TEST_ASSERT_VAL("base-cpuid-event unit", !strcmp(parsed_unit, "Bytes"));
-+	TEST_ASSERT_VAL("base-cpuid-event retire_lat_mean", parsed_retire_lat == 12.5);
-+
-+	TEST_ASSERT_VAL("have %2F-encoded slash/event lazily",
-+		perf_pmu__have_event(pmu, "slash/event"));
-+
-+	/* 3. Multi-directory priority overrides, legacy promotion, and full scan. */
-+	evlist = evlist__new();
-+	TEST_ASSERT_VAL("evlist__new overridden-event", evlist != NULL);
-+	parse_events_error__init(&err);
-+	parse_ret = parse_events(evlist, "perf-pmu-test/overridden-event/", &err);
-+	parse_events_error__exit(&err);
-+	parsed_config = parse_ret == 0 ? evlist__first(evlist)->core.attr.config : 0;
-+	evlist__put(evlist);
-+	TEST_ASSERT_EQUAL("parse overridden-event", parse_ret, 0);
-+	TEST_ASSERT_VAL("dir1 event beats dir2 event",
-+		parsed_config == ((1ULL << 62) | 1ULL));
-+
-+	evlist = evlist__new();
-+	TEST_ASSERT_VAL("evlist__new legacy-only-event", evlist != NULL);
-+	parse_events_error__init(&err);
-+	parse_ret = parse_events(evlist, "perf-pmu-test/legacy-only-event/", &err);
-+	parse_events_error__exit(&err);
-+	parsed_config = parse_ret == 0 ? evlist__first(evlist)->core.attr.config : 0;
-+	evlist__put(evlist);
-+	TEST_ASSERT_EQUAL("parse legacy-only-event", parse_ret, 0);
-+	TEST_ASSERT_VAL("legacy-terms promoted when no base event exists",
-+		parsed_config == ((1ULL << 62) | 3ULL));
-+
-+	TEST_ASSERT_VAL("full event scan succeeds despite malformed boolean sidecar",
-+		perf_pmu__num_events(pmu) >= 4);
-+
-+	TEST_ASSERT_VAL("find test-event info",
-+		overlay_find_event(pmu, "test-event", &ev_snap) &&
-+		!strcmp(ev_snap.desc, "Overridden sysfs description"));
-+	TEST_ASSERT_VAL("find base-cpuid-event info",
-+		overlay_find_event(pmu, "base-cpuid-event", &ev_snap) &&
-+		!strcmp(ev_snap.str, "krava01=1") &&
-+		!strcmp(ev_snap.desc, "From base CPUID model") &&
-+		!strcmp(ev_snap.topic, "custom"));
-+	TEST_ASSERT_VAL("find slash/event info",
-+		overlay_find_event(pmu, "slash/event", &ev_snap) &&
-+		!strcmp(ev_snap.str, "krava01=3") &&
-+		!strcmp(ev_snap.desc, "Encoded slash event"));
-+	TEST_ASSERT_VAL("find overridden-event info",
-+		overlay_find_event(pmu, "overridden-event", &ev_snap) &&
-+		!strcmp(ev_snap.str, "krava01=5"));
-+	TEST_ASSERT_VAL("legacy-only-event str preserved after load_events",
-+		overlay_find_event(pmu, "legacy-only-event", &ev_snap) &&
-+		!strcmp(ev_snap.str, "krava01=7"));
-+
-+	if (perf_pmus__scan_core(NULL) != NULL) {
-+		struct perf_pmu *core_pmu = perf_pmus__scan_core(NULL);
-+		u32 bpu_type = 0;
-+
-+		TEST_ASSERT_VAL("have core bpu-refs lazily",
-+			perf_pmu__have_event(core_pmu, "bpu-refs"));
-+		(void)perf_pmu__num_events(core_pmu);
-+		evlist = evlist__new();
-+		TEST_ASSERT_VAL("evlist__new bpu-refs", evlist != NULL);
-+		parse_events_error__init(&err);
-+		parse_ret = parse_events(evlist, "bpu-refs", &err);
-+		parse_events_error__exit(&err);
-+		if (parse_ret == 0) {
-+			first_ev = evlist__first(evlist);
-+			bpu_type = first_ev->core.attr.type;
-+			parsed_config = first_ev->core.attr.config & 0xffffffULL;
-+		}
-+		evlist__put(evlist);
-+		TEST_ASSERT_EQUAL("parse overridden bpu-refs after load_events",
-+				  parse_ret, 0);
-+		TEST_ASSERT_VAL("user .legacy-terms beats builtin common table",
-+			bpu_type == PERF_TYPE_HW_CACHE && parsed_config == 1);
-+	}
-+
-+	/* 4. Metric merge and priority across dir1 + dir2. */
-+	memset(&metric, 0, sizeof(metric));
-+	TEST_ASSERT_VAL("find base_metric",
-+		perf_pmu__find_metric(pmu, "base_metric", &metric));
-+	TEST_ASSERT_VAL("base_metric expr",
-+		metric.metric_expr && !strcmp(metric.metric_expr, "test-event * 2"));
-+	TEST_ASSERT_VAL("base_metric threshold from dir1",
-+		metric.metric_threshold &&
-+		!strcmp(metric.metric_threshold, "base_metric > 10"));
-+	TEST_ASSERT_VAL("base_metric scale-unit",
-+		metric.unit && !strcmp(metric.unit, "100%"));
-+	TEST_ASSERT_VAL("base_metric desc",
-+		metric.desc && !strcmp(metric.desc, "Base metric desc"));
-+	TEST_ASSERT_VAL("base_metric group",
-+		metric.metric_group && !strcmp(metric.metric_group, "TestOverlayGroup"));
-+	TEST_ASSERT_VAL("base_metric aggr_mode", metric.aggr_mode == PerCore);
-+	TEST_ASSERT_VAL("base_metric constraint",
-+		metric.event_grouping == MetricNoGroupEvents);
-+	TEST_ASSERT_VAL("perf_pmus__find_metric base_metric",
-+		perf_pmus__find_metric("base_metric", &metric));
-+	TEST_ASSERT_VAL("default_core metric lookup does not match non-core PMU",
-+		!perf_pmus__find_metric_pmu("default_core", "base_metric", NULL));
-+	TEST_ASSERT_VAL("full metric scan succeeds despite malformed boolean sidecar",
-+		perf_pmu__for_each_metric(pmu, count_metrics_cb, &metric_cnt) == 0 &&
-+		metric_cnt == 2);
-+	memset(&metric, 0, sizeof(metric));
-+	TEST_ASSERT_VAL("dir1 metric beats dir2 metric",
-+		perf_pmu__find_metric(pmu, "overridden_metric", &metric) &&
-+		metric.metric_expr && !strcmp(metric.metric_expr, "test-event * 4"));
-+	TEST_ASSERT_VAL("reject lowercase metric sidecar lookup",
-+		!perf_pmu__find_metric(pmu, "base_metric.desc", &metric));
-+	TEST_ASSERT_VAL("reject uppercase metric sidecar lookup",
-+		!perf_pmu__find_metric(pmu, "base_metric.DESC", &metric));
-+
-+	/* 5. Metricgroup description precedence. */
-+	mg_desc = perf_pmu__describe_metricgroup(pmu, "TestOverlayGroup");
-+	TEST_ASSERT_VAL("TestOverlayGroup dir1 precedence",
-+		mg_desc && !strcmp(mg_desc, "Dir1 winning group description"));
-+	mg_desc = perf_pmus__describe_metricgroup("TestOverlayGroup");
-+	TEST_ASSERT_VAL("perf_pmus__describe_metricgroup TestOverlayGroup",
-+		mg_desc && !strcmp(mg_desc, "Dir1 winning group description"));
-+	mg_desc = perf_pmus__describe_metricgroup("TopdownL1");
-+	TEST_ASSERT_VAL("per-PMU user TopdownL1.desc beats compiled-in",
-+		mg_desc && !strcmp(mg_desc, "Overridden TopdownL1 on tool PMU"));
-+
-+	/*
-+	 * 5b. Sub-metric resolution on heterogeneous/multi-instance PMUs sharing
-+	 * the same pm->pmu prefix resolves against each originating struct perf_pmu.
-+	 */
-+	{
-+		char het_sysfs_path[PATH_MAX];
-+		char export_coexist_dir[PATH_MAX];
-+		const char *export_argv[5];
-+		struct perf_pmu *het0 = NULL, *het1 = NULL;
-+		struct perf_pmu *aa_c0 = NULL, *het_c0 = NULL, *het_c1 = NULL;
-+		struct pmu_metric found_m;
-+		struct evsel *pos;
-+		bool saw_duration = false, saw_user = false;
-+		bool filt_ev0 = false, filt_ev1 = false;
-+		bool saw_core0_expr = false, saw_core1_expr = false;
-+		int nr_core0 = 0, nr_core1 = 0;
-+		int only_core0 = 0, only_core1 = 0;
-+		int het_fd;
-+
-+		TEST_ASSERT_VAL("perf_pmu__is_core_at matches cpu name without dirfd",
-+			perf_pmu__is_core_at(-1, "cpu") &&
-+			!perf_pmu__is_core_at(-1, "het_pmu_0"));
-+		TEST_ASSERT_VAL("format het_sysfs_path",
-+			snprintf(het_sysfs_path, sizeof(het_sysfs_path),
-+				 "%s/het_sysfs", overlay_root) < (int)sizeof(het_sysfs_path));
-+		het_fd = open(het_sysfs_path, O_RDONLY | O_DIRECTORY);
-+		TEST_ASSERT_VAL("open het_sysfs", het_fd >= 0);
-+		het0 = perf_pmus__add_test_pmu(het_fd, "het_pmu_0");
-+		het1 = perf_pmus__add_test_pmu(het_fd, "het_pmu_1");
-+		aa_c0 = perf_pmus__add_test_pmu(het_fd, "aa_het_core_0");
-+		het_c0 = perf_pmus__add_test_pmu(het_fd, "het_core_0");
-+		het_c1 = perf_pmus__add_test_pmu(het_fd, "het_core_1");
-+		close(het_fd);
-+		TEST_ASSERT_VAL("add het_pmu_0 and het_pmu_1", het0 && het1);
-+		TEST_ASSERT_VAL("add aa_het_core_0, het_core_0 and het_core_1",
-+				aa_c0 && het_c0 && het_c1 &&
-+				aa_c0->is_core && het_c0->is_core && het_c1->is_core);
-+		het0->is_uncore = true;
-+		free((char *)het0->id);
-+		het0->id = strdup("soc_v1");
-+		het1->is_uncore = true;
-+		free((char *)het1->id);
-+		het1->id = strdup("soc_v2");
-+		TEST_ASSERT_VAL("set het_pmu ids", het0->id && het1->id);
-+
-+		evlist = evlist__new();
-+		TEST_ASSERT_VAL("evlist__new het_parent", evlist != NULL);
-+		parse_ret = metricgroup__parse_groups(evlist, "all",
-+						      /*cputype_filter=*/false,
-+						      "het_parent",
-+						      /*metric_no_group=*/true,
-+						      /*metric_no_merge=*/false,
-+						      /*metric_no_threshold=*/false,
-+						      /*user_requested_cpu_list=*/NULL,
-+						      /*system_wide=*/false,
-+						      /*hardware_aware_grouping=*/false);
-+		evlist__for_each_entry(evlist, pos) {
-+			const char *ev_name = evsel__name(pos);
-+
-+			if (ev_name && strstr(ev_name, "duration_time"))
-+				saw_duration = true;
-+			if (ev_name && strstr(ev_name, "user_time"))
-+				saw_user = true;
-+		}
-+		evlist__put(evlist);
-+		TEST_ASSERT_EQUAL("parse het_parent across het_pmu_0 and het_pmu_1",
-+				  parse_ret, 0);
-+		TEST_ASSERT_VAL("het_parent resolved sub-metrics per originating PMU",
-+				saw_duration && saw_user);
-+
-+		TEST_ASSERT_VAL("uncore has_metric_or_groups filters by originating PMU",
-+			metricgroup__has_metric_or_groups("het_pmu_1",
-+							  "het_soc2_only") &&
-+			!metricgroup__has_metric_or_groups("het_pmu_0",
-+							   "het_soc2_only") &&
-+			!metricgroup__has_metric_or_groups("het_core_0",
-+							   "het_soc2_only"));
-+		evlist = evlist__new();
-+		TEST_ASSERT_VAL("evlist__new filtered het_filt_m", evlist != NULL);
-+		parse_ret = metricgroup__parse_groups(evlist, "het_pmu_0",
-+						      /*cputype_filter=*/false,
-+						      "het_filt_m",
-+						      /*metric_no_group=*/true,
-+						      /*metric_no_merge=*/false,
-+						      /*metric_no_threshold=*/false,
-+						      /*user_requested_cpu_list=*/NULL,
-+						      /*system_wide=*/false,
-+						      /*hardware_aware_grouping=*/false);
-+		evlist__for_each_entry(evlist, pos) {
-+			if (!pos->pmu)
-+				continue;
-+			if (!strcmp(pos->pmu->name, "het_pmu_0"))
-+				filt_ev0 = true;
-+			if (!strcmp(pos->pmu->name, "het_pmu_1"))
-+				filt_ev1 = true;
-+		}
-+		evlist__put(evlist);
-+		TEST_ASSERT_EQUAL("parse het_filt_m filtered to het_pmu_0",
-+				  parse_ret, 0);
-+		TEST_ASSERT_VAL("het_filt_m filter excludes het_pmu_1 metric",
-+				filt_ev0 && !filt_ev1);
-+
-+		evlist = evlist__new();
-+		TEST_ASSERT_VAL("evlist__new het_core_m", evlist != NULL);
-+		parse_ret = metricgroup__parse_groups(evlist, "all",
-+						      /*cputype_filter=*/false,
-+						      "het_core_m",
-+						      /*metric_no_group=*/true,
-+						      /*metric_no_merge=*/false,
-+						      /*metric_no_threshold=*/false,
-+						      /*user_requested_cpu_list=*/NULL,
-+						      /*system_wide=*/false,
-+						      /*hardware_aware_grouping=*/false);
-+		evlist__for_each_entry(evlist, pos) {
-+			struct metric_event *me;
-+			struct metric_expr *mexp;
-+
-+			if (!pos->pmu)
-+				continue;
-+			if (!strcmp(pos->pmu->name, "het_core_0"))
-+				nr_core0++;
-+			if (!strcmp(pos->pmu->name, "het_core_1"))
-+				nr_core1++;
-+			me = metricgroup__lookup(evlist__metric_events(evlist),
-+						 pos, /*create=*/false);
-+			if (!me)
-+				continue;
-+			list_for_each_entry(mexp, &me->head, nd) {
-+				if (!strcmp(pos->pmu->name, "het_core_0") &&
-+				    mexp->metric_expr &&
-+				    !strcmp(mexp->metric_expr, "het_core_ev + 1") &&
-+				    mexp->metric_events[0] == pos)
-+					saw_core0_expr = true;
-+				if (!strcmp(pos->pmu->name, "het_core_1") &&
-+				    mexp->metric_expr &&
-+				    !strcmp(mexp->metric_expr, "het_core_ev + 2") &&
-+				    mexp->metric_events[0] == pos)
-+					saw_core1_expr = true;
-+			}
-+		}
-+		evlist__put(evlist);
-+		TEST_ASSERT_EQUAL("parse het_core_m across het_core_0 and het_core_1",
-+				  parse_ret, 0);
-+		TEST_ASSERT_VAL("het_core_m bound default_core metrics per core PMU",
-+				saw_core0_expr && saw_core1_expr &&
-+				nr_core0 == 1 && nr_core1 == 1);
-+
-+		TEST_ASSERT_VAL("has_metric_or_groups matches het_core_0 only",
-+			metricgroup__has_metric_or_groups("het_core_0",
-+							  "het_core0_only_m") &&
-+			!metricgroup__has_metric_or_groups("het_core_1",
-+							   "het_core0_only_m"));
-+		evlist = evlist__new();
-+		TEST_ASSERT_VAL("evlist__new het_core0_only_m", evlist != NULL);
-+		parse_ret = metricgroup__parse_groups(evlist, "all",
-+						      /*cputype_filter=*/false,
-+						      "het_core0_only_m",
-+						      /*metric_no_group=*/true,
-+						      /*metric_no_merge=*/false,
-+						      /*metric_no_threshold=*/false,
-+						      /*user_requested_cpu_list=*/NULL,
-+						      /*system_wide=*/false,
-+						      /*hardware_aware_grouping=*/false);
-+		evlist__for_each_entry(evlist, pos) {
-+			if (!pos->pmu)
-+				continue;
-+			if (!strcmp(pos->pmu->name, "het_core_0"))
-+				only_core0++;
-+			if (!strcmp(pos->pmu->name, "het_core_1"))
-+				only_core1++;
-+		}
-+		evlist__put(evlist);
-+		TEST_ASSERT_EQUAL("parse het_core0_only_m", parse_ret, 0);
-+		TEST_ASSERT_VAL("het_core0_only_m does not expand onto het_core_1",
-+				only_core0 == 1 && only_core1 == 0);
-+
-+		TEST_ASSERT_VAL("find_metric_pmu default_core skips per-PMU override",
-+			perf_pmus__find_metric_pmu("default_core", "het_coexist_m", &found_m) &&
-+			found_m.metric_expr &&
-+			!strcmp(found_m.metric_expr, "duration_time + 40"));
-+		TEST_ASSERT_VAL("find_metric_pmu wildcard skips per-instance override",
-+			perf_pmus__find_metric_pmu("het_pmu", "het_coexist_m", &found_m) &&
-+			found_m.metric_expr &&
-+			!strcmp(found_m.metric_expr, "duration_time + 20"));
-+
-+		TEST_ASSERT_VAL("het0 override event preserves pmu_name across layers",
-+			overlay_find_event(het0, "het_coexist_ev", &ev_snap) &&
-+			!strcmp(ev_snap.str, "config=0x31") &&
-+			!strcmp(ev_snap.pmu_name, "het_pmu_0"));
-+		TEST_ASSERT_VAL("het1 wildcard event keeps shared pmu_name",
-+			overlay_find_event(het1, "het_coexist_ev", &ev_snap) &&
-+			!strcmp(ev_snap.str, "config=0x32") &&
-+			!strcmp(ev_snap.pmu_name, "het_pmu"));
-+
-+		TEST_ASSERT_VAL("format export_coexist_dir",
-+			snprintf(export_coexist_dir, sizeof(export_coexist_dir),
-+				 "%s/export_coexist", overlay_root) <
-+			(int)sizeof(export_coexist_dir));
-+		export_argv[0] = "list";
-+		export_argv[1] = "--export-dir";
-+		export_argv[2] = export_coexist_dir;
-+		export_argv[3] = "metric";
-+		export_argv[4] = NULL;
-+		TEST_ASSERT_EQUAL("cmd_list --export-dir metric",
-+				  cmd_list(4, export_argv), 0);
-+		TEST_ASSERT_VAL("exported aa_het_core_0 override metric",
-+			overlay_expect_file(overlay_root,
-+				"export_coexist/aa_het_core_0/metrics/het_coexist_m",
-+				"duration_time + 30\n"));
-+		TEST_ASSERT_VAL("exported shared default_core metric",
-+			overlay_expect_file(overlay_root,
-+				"export_coexist/default_core/metrics/het_coexist_m",
-+				"duration_time + 40\n"));
-+		TEST_ASSERT_VAL("exported het_pmu_0 override metric",
-+			overlay_expect_file(overlay_root,
-+				"export_coexist/het_pmu_0/metrics/het_coexist_m",
-+				"duration_time + 10\n"));
-+		TEST_ASSERT_VAL("exported shared het_pmu wildcard metric",
-+			overlay_expect_file(overlay_root,
-+				"export_coexist/het_pmu/metrics/het_coexist_m",
-+				"duration_time + 20\n"));
-+	}
-+
-+	test_pmu_put(sysfs_dir, pmu);
-+	*pmu_out = NULL;
-+	sysfs_dir[0] = '\0';
-+
-+	/*
-+	 * 6. Stepping-specific full CPUID symlink takes precedence over base
-+	 * CPUID in the same layer without merging the coarser model tree.
-+	 */
-+	TEST_ASSERT_VAL("write stepping-event",
-+		overlay_write_file(overlay_root,
-+			"dir2/models/stepping1/perf-pmu-test/events/stepping-event",
-+			"krava01=2\n") == 0);
-+	TEST_ASSERT_VAL("symlink exact stepping CPUID",
-+		overlay_symlink(overlay_root,
-+			"dir2/cpus/GenuineTest-6-AA-1",
-+			"../models/stepping1") == 0);
-+
-+	perf_config__exit();
-+	perf_pmus__destroy();
-+
-+	pmu = test_pmu_get(sysfs_dir, sysfs_dir_sz);
-+	*pmu_out = pmu;
-+	TEST_ASSERT_VAL("test_pmu_get stepping", pmu != NULL);
-+	TEST_ASSERT_VAL("stepping-event present",
-+		perf_pmu__have_event(pmu, "stepping-event"));
-+	TEST_ASSERT_VAL("base-cpuid-event not merged when exact stepping matched",
-+		!perf_pmu__have_event(pmu, "base-cpuid-event"));
-+
-+	return TEST_OK;
-+}
-+
-+static int test__pmu_layer_overlay(struct test_suite *test __maybe_unused,
-+				   int subtest __maybe_unused)
-+{
-+	char overlay_root[PATH_MAX] = "/tmp/perf-pmu-layer-XXXXXX";
-+	char config_path[PATH_MAX] = "";
-+	char sysfs_dir[PATH_MAX] = "";
-+	char *orig_config = NULL, *orig_cpuid = NULL;
-+	const char *orig_exclusive = config_exclusive_filename;
-+	const char *env_val;
-+	struct perf_pmu *pmu = NULL;
-+	int ret = TEST_FAIL;
-+
-+	env_val = getenv("PERF_CONFIG");
-+	if (env_val) {
-+		orig_config = strdup(env_val);
-+		if (!orig_config)
-+			return TEST_FAIL;
-+	}
-+	env_val = getenv("PERF_CPUID");
-+	if (env_val) {
-+		orig_cpuid = strdup(env_val);
-+		if (!orig_cpuid) {
-+			free(orig_config);
-+			return TEST_FAIL;
-+		}
-+	}
-+
-+	if (mkdtemp(overlay_root)) {
-+		ret = run_pmu_layer_overlay_checks(overlay_root,
-+						   config_path, sizeof(config_path),
-+						   sysfs_dir, sizeof(sysfs_dir),
-+						   &pmu);
-+	} else {
-+		overlay_root[0] = '\0';
-+	}
-+
-+	if (pmu) {
-+		test_pmu_put(sysfs_dir, pmu);
-+		pmu = NULL;
-+	}
-+	config_exclusive_filename = orig_exclusive;
-+	if (orig_config)
-+		setenv("PERF_CONFIG", orig_config, 1);
-+	else
-+		unsetenv("PERF_CONFIG");
-+	if (orig_cpuid)
-+		setenv("PERF_CPUID", orig_cpuid, 1);
-+	else
-+		unsetenv("PERF_CPUID");
-+	free(orig_config);
-+	free(orig_cpuid);
-+	perf_config__exit();
-+	perf_pmus__destroy();
-+	if (overlay_root[0])
-+		overlay_rm_rf_at(AT_FDCWD, overlay_root);
-+	return ret;
-+}
-+
- static struct test_case tests__pmu[] = {
- 	TEST_CASE("Parsing with PMU format directory", pmu_format),
- 	TEST_CASE("Parsing with PMU event", pmu_events),
-@@ -636,6 +1594,7 @@ static struct test_case tests__pmu[] = {
- 	TEST_CASE("PMU name comparison", name_cmp),
- 	TEST_CASE("PMU cmdline match", pmu_match),
- 	TEST_CASE("PMU config helpers", pmu_config_helpers),
-+	TEST_CASE("Layered PMU directory overlays", pmu_layer_overlay),
- 	{	.name = NULL, }
- };
+ static void collect_zone_lock(void)
+ {
++	struct pglist_data *pgd_null = NULL;
++	struct zone *zone_null = NULL;
+ 	__u64 nr_zones, zone_off;
+ 	__u64 lock_addr, lock_off;
+ 	__u32 lock_flag = LOCK_CLASS_ZONE_LOCK;
  
-diff --git a/tools/perf/tests/shell/pmu_events_dir.sh b/tools/perf/tests/shell/pmu_events_dir.sh
-new file mode 100755
-index 000000000000..ffca18e674fb
---- /dev/null
-+++ b/tools/perf/tests/shell/pmu_events_dir.sh
-@@ -0,0 +1,236 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# pmu-events.dir overlay and export tests (no_mlock)
+-	zone_off = offsetof(struct pglist_data, node_zones);
+-	lock_off = offsetof(struct zone, lock);
++	zone_off = bpf_core_field_offset(pgd_null->node_zones);
++	lock_off = bpf_core_field_offset(zone_null->lock);
+ 
+ 	if (contig_page_data_addr) {
+ 		struct pglist_data *contig_page_data;
+@@ -979,13 +981,15 @@ static void collect_zone_lock(void)
+ SEC("raw_tp/bpf_test_finish")
+ int BPF_PROG(collect_lock_syms)
+ {
++	struct rq___new *rq_new = NULL;
++	struct rq___old *rq_old = NULL;
+ 	__u64 lock_addr, lock_off;
+ 	__u32 lock_flag;
+ 
+-	if (bpf_core_field_exists(struct rq___new, __lock))
+-		lock_off = offsetof(struct rq___new, __lock);
++	if (bpf_core_field_exists(rq_new->__lock))
++		lock_off = bpf_core_field_offset(rq_new->__lock);
+ 	else
+-		lock_off = offsetof(struct rq___old, lock);
++		lock_off = bpf_core_field_offset(rq_old->lock);
+ 
+ 	for (int i = 0; i < MAX_CPUS; i++) {
+ 		struct rq *rq = bpf_per_cpu_ptr(&runqueues, i);
+diff --git a/tools/perf/util/bpf_skel/sample_filter.bpf.c b/tools/perf/util/bpf_skel/sample_filter.bpf.c
+index e5666d4c1722..cc77eb20503e 100644
+--- a/tools/perf/util/bpf_skel/sample_filter.bpf.c
++++ b/tools/perf/util/bpf_skel/sample_filter.bpf.c
+@@ -124,14 +124,19 @@ static inline __u64 perf_get_sample(struct bpf_perf_event_data_kern *kctx,
+ 		return kctx->data->period;
+ 	case PBF_TERM_TRANSACTION:
+ 		return kctx->data->txn;
+-	case PBF_TERM_WEIGHT_STRUCT:
++	case PBF_TERM_WEIGHT_STRUCT: {
++		union perf_sample_weight weight = {
++			.full = kctx->data->weight.full,
++		};
 +
-+set -e
+ 		if (entry->part == 1)
+-			return kctx->data->weight.var1_dw;
++			return weight.var1_dw;
+ 		if (entry->part == 2)
+-			return kctx->data->weight.var2_w;
++			return weight.var2_w;
+ 		if (entry->part == 3)
+-			return kctx->data->weight.var3_w;
+-		/* fall through */
++			return weight.var3_w;
++		return weight.full;
++	}
+ 	case PBF_TERM_WEIGHT:
+ 		return kctx->data->weight.full;
+ 	case PBF_TERM_PHYS_ADDR:
+@@ -142,35 +147,39 @@ static inline __u64 perf_get_sample(struct bpf_perf_event_data_kern *kctx,
+ 		return kctx->data->code_page_size;
+ 	case PBF_TERM_DATA_PAGE_SIZE:
+ 		return kctx->data->data_page_size;
+-	case PBF_TERM_DATA_SRC:
++	case PBF_TERM_DATA_SRC: {
++		union perf_mem_data_src src = {
++			.val = kctx->data->data_src.val,
++		};
 +
-+shelldir=$(dirname "$0")
-+tmpdir=$(mktemp -d /tmp/__perf_test.pmu_events_dir.XXXXX)
-+
-+cleanup() {
-+  rm -rf "${tmpdir}"
-+  trap - EXIT TERM INT
-+}
-+
-+trap_cleanup() {
-+  cleanup
-+  exit 1
-+}
-+trap trap_cleanup EXIT TERM INT
-+
-+test_export_roundtrip() {
-+  echo "perf list --export-dir round-trip test"
-+  perf list -j -o "${tmpdir}/baseline.json" sw metric metricgroup
-+  perf list --export-dir "${tmpdir}/export" sw metric metricgroup
-+  [ -d "${tmpdir}/export" ]
-+
-+  cat > "${tmpdir}/export_config" <<EOF
-+[pmu-events]
-+	dir = ${tmpdir}/export
-+EOF
-+
-+  PERF_CONFIG="${tmpdir}/export_config" \
-+    perf list -j -o "${tmpdir}/roundtrip.json" sw metric metricgroup
-+  diff -u "${tmpdir}/baseline.json" "${tmpdir}/roundtrip.json"
-+
-+  perf list --export-dir "${tmpdir}/tp_export" tracepoint
-+  [ -d "${tmpdir}/tp_export" ]
-+  [ -z "$(ls -A "${tmpdir}/tp_export")" ]
-+  echo "perf list --export-dir round-trip test [Success]"
-+}
-+
-+test_user_overlay() {
-+  echo "pmu-events.dir user overlay test"
-+  ov_ev="${tmpdir}/overlay/tool/events"
-+  ov_met="${tmpdir}/overlay/default_core/metrics"
-+  ov_mg="${tmpdir}/overlay/metricgroups"
-+  mkdir -p "${ov_ev}" "${ov_met}" "${ov_mg}"
-+
-+  printf 'config=0x1\n' > "${ov_ev}/overlay_duration"
-+  printf 'Overlay custom duration event\n' > "${ov_ev}/overlay_duration.desc"
-+  printf 'Overridden duration_time description\n' > "${ov_ev}/duration_time.desc"
-+
-+  printf 'duration_time * 2\n' > "${ov_met}/overlay_double_duration"
-+  printf '1ns\n' > "${ov_met}/overlay_double_duration.scale-unit"
-+  printf 'Custom doubled duration metric\n' > "${ov_met}/overlay_double_duration.desc"
-+  printf 'OverlayTestGroup\n' > "${ov_met}/overlay_double_duration.group"
-+
-+  printf 'Custom overlay metric group\n' > "${ov_mg}/OverlayTestGroup.desc"
-+
-+  cat > "${tmpdir}/overlay_config" <<EOF
-+[pmu-events]
-+	dir = ${tmpdir}/overlay
-+EOF
-+
-+  PERF_CONFIG="${tmpdir}/overlay_config" perf list > "${tmpdir}/list_all.txt"
-+  grep -q "overlay_duration" "${tmpdir}/list_all.txt"
-+  grep -q "Overlay custom duration event" "${tmpdir}/list_all.txt"
-+  grep -q "Overridden duration_time description" "${tmpdir}/list_all.txt"
-+
-+  PERF_CONFIG="${tmpdir}/overlay_config" perf list metric > "${tmpdir}/list_metric.txt"
-+  grep -q "overlay_double_duration" "${tmpdir}/list_metric.txt"
-+  grep -q "Custom doubled duration metric" "${tmpdir}/list_metric.txt"
-+
-+  PERF_CONFIG="${tmpdir}/overlay_config" perf list metricgroup > "${tmpdir}/list_mg.txt"
-+  grep -q "OverlayTestGroup" "${tmpdir}/list_mg.txt"
-+  grep -q "Custom overlay metric group" "${tmpdir}/list_mg.txt"
-+
-+  PERF_CONFIG="${tmpdir}/overlay_config" perf stat -e overlay_duration true >/dev/null 2>&1
-+  PERF_CONFIG="${tmpdir}/overlay_config" perf stat -M overlay_double_duration true >/dev/null 2>&1
-+
-+  rm -f "${ov_ev}/duration_time.desc" \
-+        "${ov_ev}/overlay_duration" "${ov_ev}/overlay_duration.desc" \
-+        "${ov_met}/overlay_double_duration" "${ov_met}/overlay_double_duration.scale-unit" \
-+        "${ov_met}/overlay_double_duration.desc" "${ov_met}/overlay_double_duration.group" \
-+        "${ov_mg}/OverlayTestGroup.desc"
-+
-+  PERF_CONFIG="${tmpdir}/overlay_config" perf list > "${tmpdir}/list_after_rm.txt"
-+  if grep -q "overlay_duration" "${tmpdir}/list_after_rm.txt"; then
-+    echo "Deleting overlay_duration failed to remove custom event"
-+    exit 1
-+  fi
-+  if grep -q "Overridden duration_time description" "${tmpdir}/list_after_rm.txt"; then
-+    echo "Deleting duration_time.desc failed to restore default description"
-+    exit 1
-+  fi
-+  grep -q "duration_time" "${tmpdir}/list_after_rm.txt"
-+  echo "pmu-events.dir user overlay test [Success]"
-+}
-+
-+test_jevents_output_dir() {
-+  jevents="${shelldir}/../../pmu-events/jevents.py"
-+  archdir="${shelldir}/../../pmu-events/arch"
-+  if [ ! -f "${jevents}" ] || [ ! -d "${archdir}" ]; then
-+    echo "jevents.py --output-dir test [Skipped: source tree not present]"
-+    return 0
-+  fi
-+
-+  py="${PYTHON:-}"
-+  if [ -z "${py}" ]; then
-+    python3 --version >/dev/null 2>&1 && py=python3
-+  fi
-+  if [ -z "${py}" ]; then
-+    python --version >/dev/null 2>&1 && py=python
-+  fi
-+  if [ -z "${py}" ]; then
-+    echo "jevents.py --output-dir test [Skipped: python not found]"
-+    return 0
-+  fi
-+
-+  echo "jevents.py --output-dir CPUID symlink test"
-+  "${py}" "${jevents}" --output-dir "${tmpdir}/jevents-test" test all "${archdir}"
-+  [ -L "${tmpdir}/jevents-test/cpus/testcpu" ]
-+  [ -L "${tmpdir}/jevents-test/sys/v8" ]
-+  [ -z "$(find "${tmpdir}/jevents-test" -name 'mapfile.csv')" ]
-+
-+  cat > "${tmpdir}/jevents_config" <<EOF
-+[pmu-events]
-+	dir = ${tmpdir}/jevents-test
-+EOF
-+
-+  PERF_CPUID=testcpu PERF_CONFIG="${tmpdir}/jevents_config" \
-+    perf list > "${tmpdir}/jevents_list.txt" 2>/dev/null
-+  grep -q "bp_l1_btb_correct" "${tmpdir}/jevents_list.txt"
-+  grep -q "dcache_miss_cpi" "${tmpdir}/jevents_list.txt"
-+
-+  "${py}" "${jevents}" --output-dir "${tmpdir}/jevents-common" common all "${archdir}"
-+  [ -f "${tmpdir}/jevents-common/default_core/events/cycles.legacy-terms" ]
-+  [ ! -e "${tmpdir}/jevents-common/default_core/events/cycles" ]
-+
-+  synth_soc="${tmpdir}/synth_arch/arm64/vendor/soc"
-+  mkdir -p "${synth_soc}/sys"
-+  cat > "${tmpdir}/synth_arch/arm64/mapfile.csv" <<'EOF'
-+Family-model,Version,Filename,EventType
-+0x00000000480fd010,v1,vendor/soc,core
-+EOF
-+  cat > "${synth_soc}/branch.json" <<'EOF'
-+[
-+  {
-+    "EventName": "before_sys_ev",
-+    "EventCode": "0x11",
-+    "BriefDescription": "Event sorting before sys/"
-+  }
-+]
-+EOF
-+  cat > "${synth_soc}/sys/uncore.json" <<'EOF'
-+[
-+  {
-+    "Unit": "hisi_sccl,ddrc",
-+    "EventName": "sys_uncore_ev",
-+    "EventCode": "0x22",
-+    "Compat": "0x00000030",
-+    "BriefDescription": "System PMU event inside sys/"
-+  }
-+]
-+EOF
-+  cat > "${synth_soc}/virtual-memory.json" <<'EOF'
-+[
-+  {
-+    "EventName": "after_sys_ev",
-+    "EventCode": "0x33",
-+    "BriefDescription": "Event sorting after sys/"
-+  }
-+]
-+EOF
-+
-+  "${py}" "${jevents}" --output-dir "${tmpdir}/jevents-synth" arm64 all "${tmpdir}/synth_arch"
-+  [ -f "${tmpdir}/jevents-synth/models/arm64/vendor/soc/default_core/events/before_sys_ev" ]
-+  [ -f "${tmpdir}/jevents-synth/models/arm64/vendor/soc/default_core/events/after_sys_ev" ]
-+  [ ! -e "${tmpdir}/jevents-synth/models/arm64/vendor/soc/sys/default_core/events/after_sys_ev" ]
-+  [ -f "${tmpdir}/jevents-synth/models/arm64/vendor/soc/sys/hisi_sccl,ddrc/events/sys_uncore_ev" ]
-+  [ -L "${tmpdir}/jevents-synth/cpus/0x00000000480fd010" ]
-+  [ -L "${tmpdir}/jevents-synth/sys/0x00000030" ]
-+  echo "jevents.py --output-dir CPUID symlink test [Success]"
-+}
-+
-+test_export_cpuid() {
-+  echo "perf list --export-cpuid test"
-+  if perf list --export-cpuid testcpu >/dev/null 2>&1; then
-+    echo "--export-cpuid without --export-dir unexpectedly succeeded"
-+    exit 1
-+  fi
-+  if perf list --export-dir "${tmpdir}/bad_cpuid" \
-+       --export-cpuid no_such_cpuid_xyz >/dev/null 2>&1; then
-+    echo "--export-cpuid with unknown CPUID unexpectedly succeeded"
-+    exit 1
-+  fi
-+
-+  perf list --export-dir "${tmpdir}/cpuid_test" --export-cpuid testarch
-+  [ -L "${tmpdir}/cpuid_test/cpus/testcpu" ]
-+  [ -L "${tmpdir}/cpuid_test/sys/v8" ]
-+  [ -f "${tmpdir}/cpuid_test/models/testarch/test_soc/cpu/default_core/events/bp_l1_btb_correct" ]
-+  [ -f "${tmpdir}/cpuid_test/models/testarch/test_soc/cpu/default_core/metrics/dcache_miss_cpi" ]
-+
-+  printf 'Migrated testcpu metric description\n' \
-+    > "${tmpdir}/cpuid_test/models/testarch/test_soc/cpu/default_core/metrics/dcache_miss_cpi.desc"
-+  cat > "${tmpdir}/cpuid_test_config" <<EOF
-+[pmu-events]
-+	dir = ${tmpdir}/cpuid_test
-+EOF
-+  PERF_CPUID=testcpu PERF_CONFIG="${tmpdir}/cpuid_test_config" \
-+    perf list metric > "${tmpdir}/cpuid_test_metric.txt" 2>/dev/null
-+  grep -q "Migrated testcpu metric description" "${tmpdir}/cpuid_test_metric.txt"
-+
-+  perf list --export-dir "${tmpdir}/cpuid_common" --export-cpuid common
-+  [ -f "${tmpdir}/cpuid_common/default_core/events/cycles.legacy-terms" ]
-+
-+  if perf list --export-dir "${tmpdir}/cpuid_n2" \
-+       --export-cpuid 0x00000000411fd493 metric metricgroup >/dev/null 2>&1; then
-+    [ -L "${tmpdir}/cpuid_n2/cpus/0x00000000410fd490" ]
-+    [ -d "${tmpdir}/cpuid_n2/models/arm64/arm/neoverse-n2-v2/default_core/metrics" ]
-+    [ ! -d "${tmpdir}/cpuid_n2/models/arm64/arm/neoverse-n2-v2/default_core/events" ]
-+  fi
-+  if perf list --export-dir "${tmpdir}/cpuid_skl" \
-+       --export-cpuid x86/skylake metric >/dev/null 2>&1; then
-+    [ -L "${tmpdir}/cpuid_skl/cpus/GenuineIntel-6-4E" ]
-+    [ -L "${tmpdir}/cpuid_skl/cpus/GenuineIntel-6-5E" ]
-+  fi
-+  echo "perf list --export-cpuid test [Success]"
-+}
-+
-+test_export_roundtrip
-+test_user_overlay
-+test_jevents_output_dir
-+test_export_cpuid
-+cleanup
-+exit 0
+ 		if (entry->part == 1)
+-			return kctx->data->data_src.mem_op;
++			return src.mem_op;
+ 		if (entry->part == 2)
+-			return kctx->data->data_src.mem_lvl_num;
++			return src.mem_lvl_num;
+ 		if (entry->part == 3) {
+-			__u32 snoop = kctx->data->data_src.mem_snoop;
+-			__u32 snoopx = kctx->data->data_src.mem_snoopx;
++			__u32 snoop = src.mem_snoop;
++			__u32 snoopx = src.mem_snoopx;
+ 
+ 			return (snoopx << 5) | snoop;
+ 		}
+ 		if (entry->part == 4)
+-			return kctx->data->data_src.mem_remote;
++			return src.mem_remote;
+ 		if (entry->part == 5)
+-			return kctx->data->data_src.mem_lock;
++			return src.mem_lock;
+ 		if (entry->part == 6)
+-			return kctx->data->data_src.mem_dtlb;
++			return src.mem_dtlb;
+ 		if (entry->part == 7)
+-			return kctx->data->data_src.mem_blk;
++			return src.mem_blk;
+ 		if (entry->part == 8) {
+-			union perf_mem_data_src___new *data = (void *)&kctx->data->data_src;
+-
+-			if (__builtin_preserve_field_info(data->mem_hops, BPF_FIELD_EXISTS))
+-				return data->mem_hops;
++			union perf_mem_data_src___new src_new = {
++				.val = src.val,
++			};
+ 
+-			return 0;
++			return src_new.mem_hops;
+ 		}
+ 		/* return the whole word */
+-		return kctx->data->data_src.val;
++		return src.val;
++	}
+ 	case PBF_TERM_UID:
+ 		return bpf_get_current_uid_gid() & 0xFFFFFFFF;
+ 	case PBF_TERM_GID:
 -- 
 2.56.1.915.g69d5ec7298-goog
 
