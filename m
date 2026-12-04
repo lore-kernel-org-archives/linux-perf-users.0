@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358511;
-	b=St1upYE3hJ96ltBZb18LC08XSzZfeSQKJoPUpW5Cr8BzrNgZ56VOOtsLEqgjZ/bZlrNs
-	 In7oZxKD7/POd3ecPLUEr5oaZ0bz1rP8PAt6zOla2cgCw1WkkUmwKwCdJlskvU/VGTkRZ
-	 2dioX8SdbQluRuEn7dORr2dE1AnKmkQAf1mMgVaQeYfw9Pg6AzO5yXhOcyAAQmbIWGMVj
-	 dUhDgxI8WBi5xfBHysz+U6FzjrdwyqVSMcSsiS+4WRN5cfh7TK+pBE3gZnH8pSp/ZATZZ
-	 lRwy4K8CjHZDvDoMhl+YGHPHo+GsLNl4+rCZk3WRMqtCjcZ+psaCTyQCj268n23VAiQ==
+	t=1796358996;
+	b=2xFzxuaFGiQMsly6gjjedVIvKMCL/y5si2ZaXFYEhd+zup4JkJv2OWXorZ10r/cwr396
+	 R05aPg6jezp2QTVqGRk/yR/pU0/eAHoyQIBOj3FTKWEDCw50tK23DS++GpcEiHSpB7Bp0
+	 WByQr5Av5/2JsCVl1JWeSprNG1a8az8W5hv2d2LzbKsML5PTnQP5j/ujprcn2EJCTMyqg
+	 sFy9H1p7rpavBk0YulqfMajui9M75J/DmTzWW48Xx10qLpOLQeRSZvdnyt3+MhAzbVy/M
+	 1PcrHFFGKIg1MXGTrL/DCvk8gv0vqHy+xzHzM520aTJUKTuzQf9KHiXFcF3mSjLTfBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358996;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=L6tUEMJqOJsUU14DvYP4tQzmsXfzyczEXcw/B9IArtQ=;
-	b=MU9dbcl6qLYsXmFRrurQ7Eor1QibPj2DtxoYey/Eh5A1f8RxkuNggi+bZpb9ej5B+k8o
-	 UXiHGOfKyN/Arl+GTyd7qms8YhQsGNWiGhRMvoQib8oLsPiC0g7GYUbwNi/d8RA5AFk10
-	 WSsPm43kqJlxCI4dG3KHzP53QMYdiI7f7iBrsRkfNQ6TFzpccpoTTZSsQU1xHXvapmAwL
-	 3rvFFQC9jEfKLa9VABWj9YJgeWPwJFmQmJkwvhx+Ayi8WQ8YHJpP8ZXp2t4xwoCFi+Kqi
-	 1kXbhzfyL5KHoBD06AwkGjBfkiP1oyUv3LA3VufViPDN9fsSxWSrD/2GD2/8g7HFQCg==
+	bh=ljMKI5TuzEtCz7bHUbzQFT/nmvQ0RmLavVKrFAigiIY=;
+	b=iKjEbjb3/qZClhP75zr2HcGi8IU+diNRj11gDpG136k+4QMUacoAOOE8tLLO3La4B7Sv
+	 aHJAHwnElt21YLdb4Z1HSLhpOhdRoFAajtiG5eUnxS2sSKuKMU41gvNmvBduSCuQVWATY
+	 nBjxns0fgteAl5ivnb3hsCYXfUp1Le+yE/ZRFWYS5jUjC/oaCDnRuvngCClg8Isf6jtJC
+	 mp4gjZZb2S7A3q5L5jHCT1Ekv0uNX4BxAl/ZNt06DCxBPTGyotUMUkDegj8jvflKjIDpJ
+	 dJ4deNi3wl9cUsRuZq7iLt+1k1/0FOVs2Z0JweJ9ox8EWr9qjFY+w9v6gWvc2DuqXWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NaaAkLlP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoTNmHKe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E8AF606A68A
-	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 04:28:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F989606A322
+	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 04:36:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NaaAkLlP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDFAA1F000CE;
-	Fri,  4 Dec 2026 04:28:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoTNmHKe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BF881F000CE;
+	Fri,  4 Dec 2026 04:36:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796358510;
-	bh=L6tUEMJqOJsUU14DvYP4tQzmsXfzyczEXcw/B9IArtQ=;
+	s=k20260515; t=1796358995;
+	bh=ljMKI5TuzEtCz7bHUbzQFT/nmvQ0RmLavVKrFAigiIY=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=NaaAkLlPALjVrK22f5ps23PokebKfpYgTTR0r/Ln+MVmhUrrqCvKsxOp/waivCWBa
-	 y1y0lr5wCZyHVhcHJg/zRdNVZ9WczZ776q2+CuWcU5E2V22WJmiGdddXmUYYnapptN
-	 H6ab4wpYVX+1KCWpHzniQGdxI2ngkK9vcd3rWdAAkza7C0CpTN3WwkQjp3Jx/2hzeI
-	 AhDoEv6EL2e0z3aDpqv2N+INHVoEX32vVTsiLb4uBiPXb7iDh3pOhNeqPMLymyIlYf
-	 +AhlDYeYwO/m4fVmmb3uOp8DAtNu7A8G2q/GUPYkrO59k9m4u11wKcdmP5GJpxLTbg
-	 d7YVkMTw3loOw==
-Message-ID: <sashiko-outbox-249088@kernel.org>
+	b=RoTNmHKeGvtjFwG4t6c6Z+Ra0DVS8aoLED2Q8Jy0Apo7c4N6exfn1UD52/hmdGxQ6
+	 xMa8Sroix8XJDr09Jw+sWGqpbENQUXUzID51uGj3gblJHiIyZzkY6zEuhCl4kUBPPW
+	 +kHiIR/MixpVRgiibZJdOWHdsMyBxOQMCMMO1i0LSUKl8en1Rm7Fd3hWKtZAlxOax2
+	 u7msT7pbmUHwfGHRq36Fv6xw3AAlrEQjyJmFnV2rTVHPMmiztlc+aR9Iuu1gOa7DF3
+	 hLnIudu12IwHkLY1S2k9siwRexqrCULOLirJOYGoqp/RHsZZakjOnmdyrcDbxBFui1
+	 Wqp728ab4nWLA==
+Message-ID: <sashiko-outbox-249097@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 2/2] perf stat: Fix hybrid test failure and respect
- $PERF in stat+tool_group.sh
+Subject: Re: [PATCH v13 1/2] perf stat: Refuse a group mixing tool and
+ kernel events
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "TAKANO Mitsuhiro" <takano32@gmail.com>, linux-perf-users@vger.kernel.org
-In-Reply-To: <20261204041444.1078407-2-takano32@gmail.com>
+In-Reply-To: <20261204041444.1078407-1-takano32@gmail.com>
 References: <20261202053312.2695722-1-takano32@gmail.com>
  <20261204041444.1078407-1-takano32@gmail.com>
- <20261204041444.1078407-2-takano32@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 04:28:30 +0000
+Date: Fri, 04 Dec 2026 04:36:35 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,180 +60,214 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] perf: hardcoded local PERF fallback path breaks
-  stat+tool_group.sh
-- [Medium] perf: -C hybrid test still selects CPU 0 instead of a core
-  PMU CPU
-- [Medium] perf: hybrid_core_types() masks uncounted events via
-  any-match logic
-- [Low] perf: hybrid_core_types() omits percentage stripping on counted
-  lines
-- [Low] perf: refused_either() ignores pattern and weakens stderr
-  assertion
-- [Low] perf: unused orig_path variable left in stat+tool_group.sh
+- [Medium] perf: get_group_fd() EINVAL causes infinite retry loop in
+  record__open()
+- [Medium] perf test: hybrid_core_types() does not strip running
+  percentages
+- [Medium] perf test: stat+tool_group.sh -C picks CPU 0 without matching
+  core PMU
+- [Low] perf stat: quadratic evlist scan in check_unopened_in_group()
 --
 
-commit f4bf103458da72ae9c4983ff105e9599ecdb3196
+commit 5aa05b6d313e575c95aee1475611bfc35b8273a1
 Author: TAKANO Mitsuhiro <takano32@gmail.com>
 
-perf stat: Fix hybrid test failure and respect $PERF in stat+tool_group.sh
+perf stat: Refuse a group mixing tool and kernel events
 
-This commit updates stat+tool_group.sh to strip percentage suffixes in
-hybrid_core_types(), select an online CPU dynamically for the -C test,
-and use a configurable PERF binary path.
+This commit rejects event groups in perf stat that mix kernel events with
+events perf does not open via perf_event_open(), updates get_group_fd() and
+evsel enable/disable paths to handle leaders and members without kernel
+descriptors, and adds a shell test covering tool event groups.
+
+Link: https://lore.kernel.org/all/sashiko-outbox-227849@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-231330@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-232396@kernel.org/
+Link: https://lore.kernel.org/all/20261111-tool-pmu-leader-v2-1-3faa0fb98c5=
+1@gmail.com/
+Link: https://lore.kernel.org/all/awC_aZXD5FBGu4mO@google.com/
+Link: https://lore.kernel.org/all/awTXdgY38s2bijW5@google.com/
+Link: https://lore.kernel.org/all/20261123071913.653315-7-irogers@google.co=
+m/
+
+[ ... ]
+
+> diff --git a/tools/perf/builtin-stat.c b/tools/perf/builtin-stat.c
+> index 37752d6bfef45..4fa3958c4cf33 100644
+> --- a/tools/perf/builtin-stat.c
+> +++ b/tools/perf/builtin-stat.c
+> @@ -2469,6 +2469,77 @@ static int parse_tpebs_mode(const struct option *o=
+pt, const char *str,
+>  }
+>  #endif // HAVE_ARCH_X86_64_SUPPORT
+
+[ ... ]
+
+> +static int check_unopened_in_group(struct evlist *evlist)
+> +{
+> +	struct evsel *leader, *evsel;
+> +
+> +	evlist__for_each_entry(evlist, leader) {
+> +		struct evsel *unopened =3D NULL;
+> +		bool has_kernel =3D false, weak =3D false;
+> +
+> +		if (!evsel__is_group_leader(leader) || leader->core.nr_members < 2)
+> +			continue;
+> +
+> +		/*
+> +		 * The members of a group are not necessarily adjacent in the
+> +		 * evlist: evlist__check_cpu_maps() makes a removed member a
+> +		 * leader of its own without moving it.
+> +		 */
+> +		evlist__for_each_entry(evlist, evsel) {
+> +			if (!evsel__has_leader(evsel, leader))
+> +				continue;
+
+[Severity: Low]
+Can this nested evlist scan cause noticeable startup overhead on large
+grouped workloads?
+
+cmd_stat() calls check_unopened_in_group() after evlist__expand_cgroup(),
+which multiplies both the evlist length and the number of group leaders by
+the number of cgroups.  Scanning the full evlist for every multi-member
+leader makes startup O(C^2) even when no tool, hwmon, or drm events are
+present.
+
+A linear pre-check for any evsel__is_non_perf_event_open_pmu() event in a
+multi-member group (or stopping the inner loop once leader->core.nr_members
+entries are visited) would avoid the quadratic scan in the common case.
+
+[ ... ]
 
 > diff --git a/tools/perf/tests/shell/stat+tool_group.sh b/tools/perf/tests=
 /shell/stat+tool_group.sh
-> index 4a2aae62321c0..19457fec395d4 100755
-> --- a/tools/perf/tests/shell/stat+tool_group.sh
+> new file mode 100755
+> index 0000000000000..4a2aae62321c0
+> --- /dev/null
 > +++ b/tools/perf/tests/shell/stat+tool_group.sh
-> @@ -26,6 +26,8 @@ trap trap_cleanup EXIT TERM INT
->  out=3D$(mktemp /tmp/__perf_test.stat_tool_group.XXXXXX)
->  stderr=3D$(mktemp /tmp/__perf_test.stat_tool_group.XXXXXX)
-> =20
-> +[ -n "${PERF:-}" ] || PERF=3D"/home/takano32/zerozari00/.home/.hermes/ca=
-che/scratch/perfbuild12/perf"
-> +
+
+[ ... ]
+
+> +hybrid_core_types() {
+> +  awk 'function bare(name) {
+> +         gsub(/\/$/, "", name)
+> +         sub(/^[^\/]*\//, "", name)
+> +         return name
+> +       }
+> +       FNR =3D=3D NR {
+> +         sub(/#.*/, "")
+> +         if ($1 ~ /^[0-9][0-9,.]*$/)
+> +           counted[bare($(NF))] =3D 1
+> +         next
+> +       }
+> +       /<not counted>/ {
+> +         sub(/#.*/, "")
+> +         if (bare($(NF)) in counted)
+> +           found =3D 1
+> +       }
+> +       END { exit !found }' "${out}" "${out}"
+> +}
 
 [Severity: Medium]
-Should the fallback PERF path default to "perf" instead of a local build
-directory?
+Does hybrid_core_types() fail to extract the event name when
+print_running_std() appends a running percentage?
 
-perf test runs shell scripts via shell_test__run() without setting PERF,
-relying on setup_path() putting the perf binary on PATH.  This hardcoded
-path makes every perf stat call fail with status 127 on other machines,
-and risks running an untrusted binary on multi-user hosts.
-
-[ ... ]
-
-> @@ -45,7 +47,8 @@ fi
->  # CPU-wide events need root or perf_event_paranoid <=3D 0, so -a can fai=
-l even
->  # when a per-thread event works.
->  syswide=3D1
-> -if ! perf stat -a -e cycles -o /dev/null -- true 2> /dev/null; then
-> +orig_path=3D"${PATH}"
-> +if ! "${PERF}" stat -a -e cycles -o /dev/null -- true 2> /dev/null; then
->    syswide=3D0
->  fi
-
-[Severity: Low]
-Is orig_path leftover debugging code?  It is never referenced anywhere in
-stat+tool_group.sh.
-
-[ ... ]
-
-> @@ -89,7 +92,7 @@ refused_either() {
->    pattern=3D"${pattern} with kernel events: (user_time|cycles:R)\$"
-> =20
->    echo "Testing that perf stat refuses ${group}"
-> -  perf stat -e "${group}" -o "${out}" -- true 2> "${stderr}" || rc=3D$?
-> +  "${PERF}" stat -e "${group}" -o "${out}" -- true 2> "${stderr}" || rc=
-=3D$?
-> =20
->    if [ "${rc}" !=3D 22 ]; then
->      echo "perf stat did not refuse ${group} with 22 (${rc})  [Failed]"
-> @@ -97,7 +100,7 @@ refused_either() {
->      err=3D1
->      return
->    fi
-> -  if ! grep -qE "${pattern}" "${stderr}"; then
-> +  if ! grep -qE "cannot be grouped with kernel events" "${stderr}"; then
->      echo "perf stat refused ${group} without naming an event perf does n=
-ot open  [Failed]"
->      cat "${stderr}"
->      err=3D1
-
-[Severity: Low]
-Was dropping ${pattern} here intentional?  This leaves pattern unused and
-stops verifying the error prefix and named event, contradicting the failure
-message below it and going unmentioned in the commit message.
-
-If hybrid PMU prefixes on cycles:R broke the match, allowing an optional
-PMU prefix in pattern would preserve the check.
-
-[ ... ]
-
-> @@ -132,6 +136,7 @@ hybrid_core_types() {
->         }
->         /<not counted>/ {
->           sub(/#.*/, "")
-> +         sub(/\([0-9.]*%\)/, "")
-
-[Severity: Low]
-Should percentage suffixes also be stripped in the FNR =3D=3D NR pass above?
-
-print_running_std() appends (%.2f%%) whenever run !=3D ena on counted lines
-too.  When a counted hybrid event is multiplexed without a # metric
-comment, $(NF) becomes the percentage token instead of the event name, so
-hybrid_core_types() fails to match the <not counted> line.
-
->           if (bare($(NF)) in counted)
->             found =3D 1
->         }
-
-[Severity: Medium]
-Can hybrid_core_types() mask an uncounted event in multi-event groups?
-
-Setting found =3D 1 on any matching <not counted> line lets the awk script
-succeed even if another <not counted> line has no counted counterpart.  If
-cycles is hybrid-split while instructions is <not counted> on all core
-types, accepted() marks the test skipped instead of failed.
-
-[ ... ]
-
-> @@ -231,12 +236,18 @@ refused '{user_time,cycles}' user_time -p $$
-> =20
->  # -C keeps the CPU map the user asked for.  With one CPU both the tool e=
-vent
->  # and the kernel event sit on it, so evlist__check_cpu_maps() has nothin=
-g to
-> -# split and the group reaches the check.  A CPU that is offline, or that=
- the
-> -# PMU does not cover, makes perf stat warn and split the group instead.
-> -if grep -qE '(^|,)0(,|$)' /sys/devices/system/cpu/online 2>/dev/null; th=
-en
-> -  refused '{cycles,duration_time}' duration_time -C 0
-> +# split and the group reaches the check.  Passing a CPU not covered by t=
+When run !=3D ena, print_running_std() prints a trailing "(XX.XX%)" after t=
 he
-> +# PMU, or an offline CPU, makes perf stat split the group or hit an inte=
-rnal
-> +# libperf map bug on hybrid machines, so pick an online CPU from a core =
-PMU
-> +# that actually covers it (e.g. CPU 0 if online, or the first online CPU=
-).
-> +online_cpu=3D""
-> +if [ -r /sys/devices/system/cpu/online ]; then
-> +  online_cpu=3D$(awk -F'[-,]' '{print $1; exit}' /sys/devices/system/cpu=
-/online 2>/dev/null)
+event name, so $(NF) evaluates to "(0.00%)" on an unexecuted hybrid core
+PMU line like "<not counted> cpu_atom/cycles/  (0.00%)" and accepted()
+fails.
+
+Follow-up commit "perf stat: Fix hybrid test failure and respect $PERF in
+stat+tool_group.sh" strips the percentage in the /<not counted>/ block, but
+omits the same strip from the FNR =3D=3D NR block, where a multiplexed coun=
+ted
+event without a "#" metric comment still records counted["(XX.XX%)"].
+Stripping the trailing percentage in both passes would handle both cases.
+
+[ ... ]
+
+> +if grep -qE '(^|,)0(,|$)' /sys/devices/system/cpu/online 2>/dev/null; th=
+en
+> +  refused '{cycles,duration_time}' duration_time -C 0
+> +else
+> +  echo "CPU 0 is not online, cannot test -C  [Skipped]"
+> +  skipped=3D$((skipped + 1))
 > +fi
-> +if [ -n "${online_cpu}" ]; then
-> +  refused '{cycles,duration_time}' duration_time -C "${online_cpu}"
->  else
-> -  echo "CPU 0 is not online, cannot test -C  [Skipped]"
-> +  echo "No online CPU found, cannot test -C  [Skipped]"
->    skipped=3D$((skipped + 1))
->  fi
 
 [Severity: Medium]
-Does this still pass -C 0 on hybrid Intel machines and fail the test?
+Will this -C 0 test silently skip on SMP systems and hang perf stat on
+hybrid systems?
 
-The awk command only reads /sys/devices/system/cpu/online without checking
-any PMU cpus mask, so online_cpu is still 0 on systems with ranges like
-0-23.  Unlike the previous grep, which skipped range syntax, this now
-actively runs -C 0.
+The regex '(^|,)0(,|$)' does not match standard cpulist range notation such
+as "0-7", so multi-CPU systems skip the check.  Follow-up commit "perf
+stat: Fix hybrid test failure and respect $PERF in stat+tool_group.sh"
+fixes the range parsing, but still picks CPU 0 without checking which core
+PMU covers it.
 
-pmu_read_sysfs() sorts core_pmus alphabetically, so {cycles,duration_time}
-groups {cpu_atom/cycles/, duration_time}.  When CPU 0 belongs to cpu_core,
-__perf_evlist__propagate_maps() intersects cpu_atom's CPUs with {0} to an
-empty map and removes the leader.
+On a hybrid Intel machine where CPU 0 belongs to cpu_core and cpu_atom
+(sorted first in core_pmus) covers higher CPUs, '{cycles,duration_time}'
+makes cpu_atom/cycles/ the group leader.  __perf_evlist__propagate_maps()
+then unlinks it via list_del_init() while duration_time still points to it.
 
-evlist__check_cpu_maps() then detaches duration_time before
-check_unopened_in_group() runs, so perf stat exits 0 instead of 22 and
-refused() fails.
+evlist__check_cpu_maps() -> evsel__group_desc() -> for_each_group_evsel()
+then loops forever on the self-linked leader, hanging perf stat.  Picking
+an online CPU from a core PMU's cpus file and qualifying cycles with that
+PMU would avoid this.
+
+[ ... ]
+
+> diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
+> index d060fca8090f6..ff8e8e3228588 100644
+> --- a/tools/perf/util/evsel.c
+> +++ b/tools/perf/util/evsel.c
+
+[ ... ]
+
+> @@ -2371,23 +2418,59 @@ static int get_group_fd(struct evsel *evsel, int =
+cpu_map_idx, int thread)
+
+[ ... ]
+
+> +	if (fd =3D=3D -1) {
+> +		/*
+> +		 * A weak group is split on EINVAL, but a strong group must
+> +		 * keep the leader's errno: an unprivileged open that failed
+> +		 * with EACCES has to keep reporting the perf_event_paranoid
+> +		 * diagnostic rather than turn into "Invalid argument".
+> +		 */
+> +		if (evsel->weak_group)
+> +			errno =3D EINVAL;
+> +		return -2;
+> +	}
+
+[Severity: Medium]
+Can overwriting errno with EINVAL here cause an infinite retry loop in
+record__open()?
+
+If an unprivileged user runs perf record -e '{slots,topdown-retiring}:W'
+on an x86 Intel CPU under perf_event_paranoid restrictions, slots fails
+evsel__open() with EACCES (leaving fd =3D=3D -1) and is marked skippable.
+Opening topdown-retiring then hits get_group_fd(), which now overwrites
+errno to EINVAL and returns -2.
+
+tools/perf/builtin-record.c:record__open() {
+	...
+			if ((errno =3D=3D EINVAL || errno =3D=3D EBADF) &&
+			    pos->core.leader !=3D &pos->core &&
+			    pos->weak_group) {
+				pos =3D evlist__reset_weak_group(evlist, pos, true);
+				goto try_again;
+			}
+	...
+}
+
+Because arch_evsel__must_be_in_group() is true for topdown-retiring,
+evsel__remove_from_group() refuses to ungroup it and leaves pos->weak_group
+intact.  evlist__reset_weak_group() rewinds pos back to slots, so
+record__open() retries indefinitely and floods stderr.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204041444.1078=
-407-1-takano32@gmail.com?part=3D2
+407-1-takano32@gmail.com?part=3D1
