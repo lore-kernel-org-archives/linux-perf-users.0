@@ -1,56 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404415;
-	b=ZC9bo5bsGAWLjqYRFlM2rIDz3qaZhnwGjQ/eslVroQMFnQ4s3k2YTZJgEQ1WAJ1Ili9S
-	 QP54jTw50mheN5hsq+Caek97HJT2Wj8ZzXs+g7PqHPu0S3NLFLcTfiMxeyn4KzwRmeojE
-	 Ol2abPKcxb8lOlMYMKY1wgRMqEN++0iKA/qJwu/+FBi4XhDe3O4f33VVJ2QEdpw1Vcw9v
-	 VqdPQHFCJIm32fO0iza3muYS/fePvdIBD2BOb0EyK1y8Smtl4/UGPg77jyrQbb24gbuKG
-	 N1/0fIiOm/xhCPz/FGRPbnhnWHSymzGyyTWirf6nhft8OEURcGTsE22QcaAQVxcfVNQ==
+	t=1796404480;
+	b=E92xZ0LT9VQLLYBp92gue4oIn4CY3RipPKbylesfW05UyItA4hS0qAUMtiRvk99z41uW
+	 shDm66c1ukNtAPkqGHLHIbjr4TYsvOWgiDd/Z6akJ1ew9bGIpToghvodukqF5h3cOc+8V
+	 zD0AcwKJn+MI5exp+0N0GKtxgdTF6Gmt8WaZ66LmGnB2sS+lZFoySa1xByHD51bmmNotQ
+	 esiiWL1A0WrymSR2Xmd0Lodrv7dShvTE+VxAwKTYvqrWKcN8OllbjFLGQb1+WX+a3tbUi
+	 VGzZ13uMz0nRJKFsAJp+KAJnGU+NCNZ9rcj8+O0Yp4Twzwrev/CmUMZ2d+GVvkQrW6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404415;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=uuzMoB/cjKSspQOyvZ/3v4bzRbkWWp0jeBVkK1h7++w=;
-	b=hTADrsX8MmHW+GvPAOVjeLOD8nTfcnXfXozxoUnGwWuEbMa17v5iyXYB2AGmj3pShAgK
-	 fY2O6hbjxXW3UyaXkOWqoYaBfr5iw1COjWuGmdi9eeAUn5cOOsGYmW3VhOOjDvedZee0s
-	 JXboy60owIxdm6ghEQNY3BhOhvSu+UPWUSMzwuy9aNr7MYaYCpDBkbFfde5ozY7aLJSI/
-	 HysiYome27sbmJMxKwLXSn0bucQMvFJcQtxoEghMExFT9aA5Oclw2BGba++w16qVrl5ye
-	 +BYXVlbQkoiMs7TzRoYRnhes7jJB7frz1qlM0uZkyZZpUlNb80/39AERnGcooiwyZ0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404480;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=QvRYsWibacLLFQiE4Xz/XFEFMHDXKVPaJ4cxZ+qhCKI=;
+	b=cYYWru2InzDWBGUExqhSKFgXwRTAsmAuLVEd+YFHNc3vS9vakDo1pAioOORkBLF+NiJJ
+	 4F402oJytIeVl5XCUX3MtuKCXqfOEw1vj6QrA/nPPF739eM2rgt+/Y6D71hZPOc5h+Jn1
+	 VEs7nCrCQqsN5DW6hDmd8LnIoTasDOMm58Lpllls4D7ayh58PJa7E/ynPl88IKeXNUdAi
+	 6YQU3YxZfLpf1JiacTf1fQaUu0kRRBZm7TZJmpKdG3GaEdIeHXukK+NFbhRn4OQEBN1wN
+	 ubkwFS1DgCKILdzEVnH7ou0+BYhEWgxOdOf4ia3ZyVjMcFUHgQ2SEYxsmUYZBLnL45w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cB0Decwr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=GKw7Bn4X;
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9FEC606A32C
-	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 17:13:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4D74606A32D;
+	Fri,  4 Dec 2026 17:14:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4D74606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cB0Decwr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B47FE1F00A15;
-	Fri,  4 Dec 2026 17:13:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796404414;
-	bh=uuzMoB/cjKSspQOyvZ/3v4bzRbkWWp0jeBVkK1h7++w=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cB0DecwrP9Uf0Ih1NI8pOHAeUoWO7+RmfvtrzZpq4HZxAFR/lrc/UiKic/E+w2Elr
-	 qJ+FPPcf+tAJ5ab6dOoYwKMIstxlol71nlC93BKaKEHvrl3z3+1SJoFtYe1EuO0vJo
-	 mnjT3YsQEtA3x9q0XX+qNFmiWa+kKYArMeoFLj7OR35CJ1shv5SLHE/WMEjUPyWrzh
-	 A9mYKm5KvkRi5fokwEUNdR4gEZrVUvTD6hG0F137xtRrjzwLHjTTPvx3XeL85MKakP
-	 GJ5xWWAQGl2De/sqmO6+e4uHWkt7W8HK7eHpanJrIDHBYP7aPBgKhBM+i0+dp3Cio+
-	 gZeW/y2Y5ckBA==
-Message-ID: <sashiko-outbox-250280@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/5] perf python: Honor perf script --show-kernel-path
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jens Remus" <jremus@linux.ibm.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261204162426.4171717-10-jremus@linux.ibm.com>
-References: <20261204162426.4171717-7-jremus@linux.ibm.com>
- <20261204162426.4171717-10-jremus@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 17:13:34 +0000
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=GKw7Bn4X
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Sender:Reply-To:Content-ID:Content-Description;
+	bh=QvRYsWibacLLFQiE4Xz/XFEFMHDXKVPaJ4cxZ+qhCKI=; b=GKw7Bn4XJcqmDOvnycxgRyuMl8
+	hu4CrOxNRGS1bNTWSQgAkgU/1NFO07S1rIGzEhEHNWXpXBhc8IC+qXLYXfUAQXVMv+4/+qNgZZUOV
+	xHUaOCpGTHmepwXtiLaKRhD1tLh507udkGveA1vx+ksftBdvg0HV03dDCvMZS4psjRSL1ivKnkMwx
+	mlypwpx3yhphN6TXrRUvrP1UuS056TtLMhrfyLtQ9rmq2BA41XQQYTQ6QgGjv7Cs4N6D3kP7R+J22
+	ht7BVW1Xsd9USIMKdXpRq7o7LYoHXKGafBgOYh20agF6h524hsKHyWlYo/h+LlQGI5Xik69FRcJLa
+	7r/hbwgw==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZWrk-0000000CMmf-1Ive;
+	Fri, 04 Dec 2026 17:14:36 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 6FE8A300673; Fri, 04 Dec 2026 18:14:35 +0100 (CET)
+Date: Fri, 4 Dec 2026 18:14:35 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Ian Rogers <irogers@google.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-perf-users@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: Re: [PATCH v6 1/2] perf/core: Add PERF_EVENT_STATE_ON to fix
+ filtered event enabled time
+Message-ID: <20261204171435.GX2668804@noisy.programming.kicks-ass.net>
+References: <ed76be2c2d97d398770d742df8028634925da3e4.1796365469.git.irogers@google.com>
+ <sashiko-outbox-249279@kernel.org>
+ <CAP-5=fWpeLP4Cm3NKi_NKjhvE+6bmhd2XChTd=cj_6iud+n9fw@mail.gmail.com>
+ <CAP-5=fWU=Mhm6ntqGCW=qKa0N2gCpv4Qa1qmY94EvmSguFDJ_A@mail.gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -59,105 +69,90 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAP-5=fWU=Mhm6ntqGCW=qKa0N2gCpv4Qa1qmY94EvmSguFDJ_A@mail.gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] perf python: pyrf_callchain_node__get_dso() reads global
-  show_kernel_path lazily
-- [Low] perf python: default show_kernel_path=3D0 breaks gecko.py kmod
-  classification
---
+On Fri, Dec 04, 2026 at 08:39:14AM -0800, Ian Rogers wrote:
+> On Fri, Dec 4, 2026 at 8:38 AM Ian Rogers <irogers@google.com> wrote:
+> >
+> > On Thu, Dec 3, 2026 at 11:00 PM <sashiko-bot@kernel.org> wrote:
+> > >
+> > > Thank you for your contribution! Sashiko AI review found 2 potential
+> > > issues to consider:
+> > > - [Medium] perf/core: O(N) INACTIVE scan per tick in
+> > >   perf_adjust_freq_unthr_context()
+> > > - [Medium] perf/core: O(N*S) sched mutations and double userpage updates
+> > >   on rotation
+> > > --
+> > >
+> > > commit 7f7c05c1a50554767d36de028fe90262549caf18
+> > > Author: Ian Rogers <irogers@google.com>
+> > >
+> > > perf/core: Add PERF_EVENT_STATE_ON to fix filtered event enabled time
+> > >
+> > > This commit introduces PERF_EVENT_STATE_ON for enabled events that are
+> > > filtered out during sched_in and reserves PERF_EVENT_STATE_INACTIVE for
+> > > flexible groups that cannot be scheduled due to counter or exclusivity
+> > > constraints, linking them onto epc->flexible_active after the active groups.
+> > >
+> > > > diff --git a/kernel/events/core.c b/kernel/events/core.c
+> > > > index 614f9f0e65005..fc312d3e309fd 100644
+> > > > --- a/kernel/events/core.c
+> > > > +++ b/kernel/events/core.c
+> > >
+> > > [ ... ]
+> > >
+> > > > @@ -2505,16 +2509,23 @@ event_sched_out(struct perf_event *event, struct perf_event_context *ctx)
+> > > >
+> > > >       perf_event_set_state(event, state);
+> > > >
+> > > > -     if (!is_software_event(event))
+> > > > -             cpc->active_oncpu--;
+> > > > -     if (is_event_in_freq_mode(event)) {
+> > > > -             ctx->nr_freq--;
+> > > > -             epc->nr_freq--;
+> > > > -     }
+> > > > -     if (event->attr.exclusive || !cpc->active_oncpu)
+> > > > -             cpc->exclusive = 0;
+> > > > +     if (active) {
+> > > > +             if (!is_software_event(event))
+> > > > +                     cpc->active_oncpu--;
+> > > > +             if (is_event_in_freq_mode(event)) {
+> > > > +                     ctx->nr_freq--;
+> > > > +                     epc->nr_freq--;
+> > > > +             }
+> > > > +             if (event->attr.exclusive || !cpc->active_oncpu)
+> > > > +                     cpc->exclusive = 0;
+> > > >
+> > > > -     perf_pmu_enable(event->pmu);
+> > > > +             perf_pmu_enable(event->pmu);
+> > > > +     } else if (refcount_read(&event->mmap_count)) {
+> > > > +             /*
+> > > > +              * active events get this through ->del().
+> > > > +              */
+> > > > +             perf_event_update_userpage(event);
+> > > > +     }
+> > > >  }
+> > >
+> > > [Severity: Medium]
+> > > Does transitioning every inactive flexible group and its siblings through
+> > > event_sched_out() and group_set_inactive() regress multiplexing rotation
+> > > latency and double userpage updates?
+> > >
+> > > In perf_rotate_context() (every 4ms in hardirq context), __pmu_ctx_sched_out()
+> > > now walks all groups on flexible_active, including unscheduled inactive groups
+> > > and all enabled siblings, moving them to PERF_EVENT_STATE_ON and updating
+> > > mmapped userpages here.
+> > >
+> > > __pmu_ctx_sched_in() -> merge_sched_in() then calls group_set_inactive() on
+> > > those same unscheduled groups and siblings, mutating them back to
+> > > PERF_EVENT_STATE_INACTIVE and updating mmapped userpages a second time under
+> > > ctx->lock with IRQs and the PMU disabled, even though neither the CPU, task,
+> > > cgroup, nor EVENT_TIME changed between the two calls.
+> 
+> +Peter Zijlstra
 
-commit 8453e475e7deb47d13e09c143ec3ea8957b9e428
-Author: Jens Remus <jremus@linux.ibm.com>
-
-perf python: Honor perf script --show-kernel-path
-
-This patch adds a show_kernel_path keyword argument to perf.session,
-defaulting to the PERF_SYMBOL_SHOW_KERNEL_PATH environment variable set
-by perf script from --show-kernel-path, or true otherwise.
-
-> diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
-> index 2ab6b17f638e0..ccf7e3fe89349 100644
-> --- a/tools/perf/builtin-script.c
-> +++ b/tools/perf/builtin-script.c
-> @@ -4538,6 +4538,8 @@ int cmd_script(int argc, const char **argv)
->  			if (script_itrace_opts)
->  				setenv("PERF_ITRACE", script_itrace_opts, 1);
->  			setenv("PERF_SYMBOL_INLINE", symbol_conf.inline_name ? "1" : "0", 1);
-> +			setenv("PERF_SYMBOL_SHOW_KERNEL_PATH",
-> +			       symbol_conf.show_kernel_path ? "1" : "0", 1);
-> =20
->  			execvp(__argv[0], (char **)__argv);
->  			{
-
-[Severity: Low]
-Does exporting PERF_SYMBOL_SHOW_KERNEL_PATH=3D0 by default break kernel
-module classification in tools/perf/python/gecko.py?
-
-When perf script gecko runs without --show-kernel-path, gecko.py opens
-perf.session without passing show_kernel_path, so
-symbol_conf.show_kernel_path becomes false.  For kernel modules,
-pyrf_callchain_node__get_dso() then returns dso__name(dso) ([modname])
-instead of dso__long_name(dso) (the .ko path):
-
-tools/perf/python/gecko.py:Thread._intern_frame():
-        if (frame_str.find('kallsyms') !=3D -1 or
-                frame_str.find('/vmlinux') !=3D -1 or
-                frame_str.endswith('.ko)')):
-            category =3D self.kernel_category
-
-Uncompressed kernel module callchain frames now format as
-"symbol (in [modname])" rather than ending in ".ko)", so they fall
-through to user_category instead of kernel_category in Firefox Profiler
-output.
-
-[ ... ]
-
-> diff --git a/tools/perf/util/python.c b/tools/perf/util/python.c
-> index b5426dfaee01f..18a8468c0eb28 100644
-> --- a/tools/perf/util/python.c
-> +++ b/tools/perf/util/python.c
-
-[ ... ]
-
-> @@ -5147,8 +5151,8 @@ static PyObject *pyrf_session__new(PyTypeObject *ty=
-pe, PyObject *args, PyObject
->  	symbol_conf.kallsyms_name =3D psession->kallsyms_name;
->  	symbol_conf.symfs =3D psession->symfs ?: "";
->  	symbol_conf.use_callchain =3D true;
-> -	symbol_conf.show_kernel_path =3D true;
->  	symbol_conf.inline_name =3D psession->inline_name;
-> +	symbol_conf.show_kernel_path =3D psession->show_kernel_path;
-> =20
->  	/* Reading the header of a pipe may block, let other python threads run=
-. */
->  	pyrf_session__active =3D psession;
-> @@ -5220,6 +5224,7 @@ static PyObject *pyrf_session__find_thread_events(s=
-truct pyrf_session *psession)
->  	symbol_conf.kallsyms_name =3D psession->kallsyms_name;
->  	symbol_conf.symfs =3D psession->symfs ?: "";
->  	symbol_conf.inline_name =3D psession->inline_name;
-> +	symbol_conf.show_kernel_path =3D psession->show_kernel_path;
-
-[Severity: Low]
-Can overwriting the process-global symbol_conf.show_kernel_path
-retroactively alter callchain_node.dso on retained objects from an
-earlier session?
-
-Unlike the other symbol_conf fields, symbol_conf.show_kernel_path is read
-lazily in pyrf_callchain_node__get_dso() when Python accesses node.dso.
-Because pyrf_event__copy() and pyrf_call_return__new() allow resolved
-callchains to outlive a callback or process_events(), creating or
-processing a second perf.session with a different show_kernel_path value
-silently switches the DSO names reported by retained callchain_node
-objects from the first session.
-
-Capturing show_kernel_path on struct pyrf_callchain in
-pyrf_sample_event__resolve_callchain() and pyrf_call_path__to_callchain()
-and propagating it to struct pyrf_callchain_node would keep node.dso
-bound to its originating session.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204162426.4171=
-717-7-jremus@linux.ibm.com?part=3D3
+Just ignore the thing if its wrong?
