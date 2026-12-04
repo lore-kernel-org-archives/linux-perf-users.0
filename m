@@ -1,59 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387472;
-	b=4sbEdU+NMFytZioEkJ45szKc/gA5qAjx70lOSho65nwiyqxMsrHNVmuhoTSaXuJ9yOQB
-	 MHU+qwWGi91BBJYs1z/kT+Ie43XfdfL2FoaeThTPk6dsAOhBS/Fswf3SYRued3gTVs0Wt
-	 TylLqYdzpUtvzL5pJ5MxNJR2Wzd7Jj/Kfum1/iXr4enNMODOSpsEg78Fzb3cCYLVJk3dR
-	 nFXBreR/8S7rxK0xx6yr8Bs7053hCMHdT5ufOn7M559vnkOOiOWN/ETPW/ADEkJjsE/n6
-	 LHWhOd7uKn8BZb+/n2zDdu0G5AMzPktKJO/Z1H9TOc3fahFX1hH48WXH28dS2BbUjzQ==
+	t=1796387491;
+	b=4udH/DS3jROjPnctYZRVfAQb98KsPU2hVs98FnWSJZSv9/dXmW/4h/yVahRuPDdP3oCS
+	 LSIszmx0H/6k+Sl2pCJsZM5dUYbbdJQjMNg7uSMwEtfQwWJjDuejZUbjDXJKcrjRJ6Fo1
+	 ePlvxY9D7rVOC3MsXBg/P4COYZY82H5kbrU1g0DQxK39anM369ymCw0QC+elSytE9Hlbd
+	 ll6ZaG53Sto1yDU7KIHhkViYRNXbIbtamfh/cIgXw+mGmSjh5kDuf0BIomvzdQ5gdGs6f
+	 C5dvyN+e5Z04C+AvBpUrQ5o3Vkdn88ggdNXcvxyPF8PbFDdlFIAfdKf69b7FI7RbBfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387472;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=/uFj0azX3RKycUTQwGW2Z/FnakWgwPddH38vY82j0So=;
-	b=4x2mJK7NNovZEGZ6H7nQ0fSZ//EgejHZqKzPydW5lMVtFEUwS9W8lmjtZAWQMDZ7snqO
-	 XVXrF0w9uOWE8VvIq3P269vtZkzUdTnGfCBTVbM2x3VDcj/WXu3DAMZcD8jqviAZt59Za
-	 zcdqib7/L0ChaiyVfJazFx4cqyiecMRxlZ4CAaxXXX7tGJOBGOQ/H/iBdaK2NlI8K80z4
-	 W8wwmlGQml+vvVgQdxdoYTBnrmdiaegnSpOGfD/xSUVtNZpreZZ40aqsG+trLmQisZUTQ
-	 5kkFLnYkVphSo/gVatSoSJhBhYynMv3Qd5qyEdKkQTJzjkKf2AF8dcpIsjih3sKZynQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387491;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=c1UeXRTLPlZiA77cdxrRU/mN0E0qsmbaIUErTwF8Oj8=;
+	b=3kooQzbE4OoXWmxSSXbBcFWf1DC5f08rX5AmtrPJYzEwoFshpsqNkInwQYErEJa2YsQj
+	 3gdVdlyM35i9+8jzJ6/syirMW7iErpISXCQbPWC5caPqnfl098fH6ZUkimHpiFpTyGGE6
+	 WGEdeNbX9af6R+QaSh2Afl4QisHSyVprScgdvm/muw+D7K3lu+dGO6ExvnRvybp411KFF
+	 Irfty4ZK9N8D/zEZ4pfTN0Le6q+rl5ngXgklKMbTE0aRDQV3SG8dXGCScmLIUtGAzWgME
+	 C+tJRo35Ic71czof5ql9VAt0hlKSYGlscFnD2I85Q35Oi9isWruk14BU/fm+Q8Rq51g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=meJJhBw7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91202606A32F;
-	Fri,  4 Dec 2026 12:31:12 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CvoEIWTg;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A040A606A335
+	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 12:31:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A040A606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=meJJhBw7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 097D81F000CE;
-	Fri,  4 Dec 2026 12:31:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796387472;
-	bh=/uFj0azX3RKycUTQwGW2Z/FnakWgwPddH38vY82j0So=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=meJJhBw7d5Cq4iYujla4ICu/upRM2ZmZJmPu0PvHyeqG+LoZ7M+dQd09WTDiBOmir
-	 8DiTZslrYqLJpVYXyuJhG038E+t+WPTlg5QlfpLNncXM1NzvbbIQOca7r0n8wgy9JW
-	 wkiKiW2voiU2pzscV4BEugNEzyEiBBXtVU/0x4IGw8eU2IlhDbVqp99hNiyt5npeBp
-	 gDXirUD7nvXV6NTAULrrEsUZET2RtKeETFbnLiRT94ylgzFcs4ciRWtCxlJKK3AqZo
-	 FKMngqHKFrGjB8zPplXoGPvpCWeFUNoIiTHOgoMqNhL2tAPyi3pQxHK8LnmOogZXmg
-	 v4Z0qNAN8/osQ==
-Message-ID: <sashiko-outbox-249798@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 01/10] s390/sae: Prepare handling host interrupts during
- SAE execution
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andreas Grapentin" <gra@linux.ibm.com>
-Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org, linux-perf-users@vger.kernel.org, "Heiko
- Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261204-host-irq-v1-1-a8387ee8a380@linux.ibm.com>
-References: <20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com>
- <20261204-host-irq-v1-1-a8387ee8a380@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 12:31:11 +0000
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CvoEIWTg
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4568C1477;
+	Fri,  4 Dec 2026 04:31:27 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A33373F86F;
+	Fri,  4 Dec 2026 04:31:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796387490; bh=QcupTOdYi+8332jenW68q/a/xuEEk/EOp6ymoVYSDYk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=CvoEIWTg4Da9jYhH/8H7JemAL3v9Nq22vI2VL5XFy2IHbhhqOjQlRO7lq+VMUK9S8
+	 dtZJ7qL/R9vFCR9kTIpqiLDKEufBR8SjZguU0UD9kht5AVXG8B5FJNOgWo1MDXy96s
+	 0Qd12bdjjiefDcukhiEuD76kt6LFgfA6LTZijLIw=
+Date: Fri, 4 Dec 2026 12:31:27 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH v2 4/7] perf synthetic-events: Split oversized thread
+ maps into records
+Message-ID: <20261204123127.GB3159023@e132581.arm.com>
+References: <20261204-perf_fix_large_threads-v2-0-a6c077f3037d@arm.com>
+ <20261204-perf_fix_large_threads-v2-4-a6c077f3037d@arm.com>
+ <sashiko-outbox-249772@kernel.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -62,73 +60,25 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-249772@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] KVM: s390: arm64: virt_to_phys() called in noinstr
-  arm_vcpu_enter_exit()
---
+On Fri, Dec 04, 2026 at 12:15:08PM +0000, sashiko-bot@kernel.org wrote:
 
-commit fb3ea3faefcae4e47369e4eafbb03a10f1609380
-Author: Steffen Eiden <seiden@linux.ibm.com>
+[...]
 
-s390/sae: Prepare handling host interrupts during SAE execution
+> > +/*
+> > + * PERF_RECORD_MISC_THREAD_MAP_MORE means another THREAD_MAP record follows
+> > + * for the same map. A clear bit marks the final record.
+> > + * Each nr counts only that record's entries; concatenate records in order.
+> > + * A map fitting in one record has the bit clear.
+> > + */
+> > +#define PERF_RECORD_MISC_THREAD_MAP_MORE (1U << 0)
+> 
+> [Severity: Low]
+> Does defining PERF_RECORD_MISC_THREAD_MAP_MORE as (1U << 0) collide with
+> PERF_RECORD_MISC_CPUMODE_MASK?
 
-This commit moves host interrupt enable/disable handling around SAE
-execution into entry.S and extends the SAE stack frame and sae() calling
-convention to carry the SAE control block, vCPU pointer, and IRQ state.
-
-> diff --git a/arch/s390/kvm/arm64/arm.c b/arch/s390/kvm/arm64/arm.c
-> index cd59a382a70ca..547f77be7e3cb 100644
-> --- a/arch/s390/kvm/arm64/arm.c
-> +++ b/arch/s390/kvm/arm64/arm.c
-> @@ -425,23 +425,13 @@ int kvm_vm_ioctl_irq_line(struct kvm *kvm, struct k=
-vm_irq_level *irq_level,
->  	return -EINVAL;
->  }
-> =20
-> -static noinstr void arm_vcpu_enter_exit(phys_addr_t sae_block)
-> +static noinstr void arm_vcpu_enter_exit(struct kvm_sae_block *sae_block,
-> +					struct kvm_vcpu *vcpu)
->  {
->  	guest_timing_enter_irqoff();
->  	guest_state_enter_irqoff();
-> =20
-> -	/*
-> -	 * External interrupts may occur while the SAE instruction is executing
-> -	 * and must preempt guest execution to maintain responsiveness of the
-> -	 * host.
-> -	 *
-> -	 * As a temporary workaround, run SAE with interrupts enabled so that a=
-ny
-> -	 * interrupt is taken via the normal host interrupt path rather than
-> -	 * being subsumed inside the SAE window.
-> -	 */
-> -	raw_local_irq_enable();
-> -	sae(sae_block);
-> -	raw_local_irq_disable();
-> +	sae(virt_to_phys(sae_block), sae_block, vcpu);
-> =20
->  	guest_state_exit_irqoff();
->  	guest_timing_exit_irqoff();
-
-[Severity: Medium]
-Is it safe to call virt_to_phys() inside the noinstr arm_vcpu_enter_exit()
-window?
-
-With CONFIG_DEBUG_VIRTUAL enabled, virt_to_phys() expands via __pa() to the
-out-of-line __phys_addr() and is_vmalloc_or_module_addr(), neither of which
-is noinstr.  At this point guest_state_enter_irqoff() has already marked
-lockdep hardirqs enabled while hardware IRQs remain disabled until sae().
-
-If a tracer or kprobe on __phys_addr() or is_vmalloc_or_module_addr() takes
-a lockdep-tracked lock, check_flags() hits
-DEBUG_LOCKS_WARN_ON(lockdep_hardirqs_enabled()) and disables lockdep.
-
-Computing virt_to_phys(&vcpu->arch.sae_block) in kvm_arch_vcpu_ioctl_run()
-before calling arm_vcpu_enter_exit() would keep this window
-non-instrumentable.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-host-irq-v=
-1-0-a8387ee8a380@linux.ibm.com?part=3D1
+Makes sense. Will respin.
