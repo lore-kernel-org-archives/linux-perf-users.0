@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796345974;
-	b=NhiCLAa2AJ8vYbK9dd7iMHED/lWvS8NCAH8EHmf3nDJO7eFBNAPtQv/fzQYFmq1Gr4yf
-	 N1lTc4CyuM2Ydqa8qpa/mgtNiEcDkPXQ2Cd5ZZaAKn9NNe0oWW91HSQQBi9jHtNCNM3gC
-	 swNMGlyn10dlJDS+F8PbFdUWX6O8h3IJ4+NVzDvpdfxveRpuFD7a2WM5ryEu2g+exGwXJ
-	 Z5qbyCuaCXmVAz6nKnwbPzDYQ1oZEQuLIojwAFmzTO4Inlkp31miI6MlqylLQke1KHaoE
-	 xDXuRwDSFSosw1oV2qauQ2B0Y+DNNgJ9rNWoqtQ6f7aSuwBSji1zIXBmu4KbK15npPg==
+	t=1796345987;
+	b=L7IofFcxxNWCDtU9Bqa8rHWRNQ5QXpxnu3/b2zTWwqY84ZUGEL/HiG1VJ+9LGLyarhZX
+	 ev+qyJT6+uLdE5lh5qlWPsVjN2Rv30ru3BM6CXFdhr9VeWZWIWMGGBcOY6V3F9s10wpTZ
+	 WBBp2Yd+O5vJhbcwFKzvWiGC17bPenFGaL1b4UObStvVVf/ZrnuSih1wtaGMIV2TApacz
+	 ESnA5NHP+fiY+bzewueU4+ENui30ZMgKj6MnMly7hbieN4GXPAB1bd4CxThDDnG4D/Hyo
+	 Wgbnp5iSfYhVKphHXpA44Fz2XQoRa2tYMh5H2fxPGpkw5Mak6DSXReuUdw1bg/345+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796345974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796345987;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zBaBdM6otHFU8R+sE6UUlmgdRGjtbGsfF7RqHn8OssE=;
-	b=SM1UemCA+DDjsun/Q7fwwSeg8IuzAhR+/81y38H8f1wBdlP5b946KSfKIa3Zbx+x9yBh
-	 2gXG10uPsBpT4fc0xrn15Uw1mH4BxOmynTgi0c6+5duKGg6WZrlwYF0NuaCGCVQdhTcMh
-	 bC5gUeXWVS0gOkmCsLoekty3EuR4EkCJt8g2blTbSjWcHCn9J/Tk71VxA7YKGMnzwkQrj
-	 urx4lQ+/4gyluDctLZsVGA5wyPwqQfNyxfb26Re63Bs6y0eaVeE8ibBg12RxYccofnu2T
-	 tre+AB/6pH46bb9CjXpQAYdkstMLF4QCFzNjmfcnXdXjYtjx8rXhDuHtHjC1NBAPqog==
+	bh=jCvfM6nPYuU4Q28fIRg0sTmV/szyS3vJZwAuo4DMT7M=;
+	b=b4cTKkVFaYIf1kuIQM7Fh4Z9RVFE+3FjnwERsHUFSCnwO+mrQTvrewdYKnL3Oy6fSXT8
+	 zbg8ztaa5LzkTJBK/bNWfr3veJ9/6rSvqYoeJDKyZmqxdHd6volHtgWQFX/5cUU+NeaZT
+	 0MnCwXt9EjYly89rM2fgQTMc/KuMfERz6Rbk2CojF2oufLPl4XFztwzFgLAA5S/+t4PZp
+	 /XK0xjrN6bqRECQRUp7BZP3dA8AzAfDUQE0DZo7KhTdyHfR6sCByGH5oE0W30ytQS9tlb
+	 aEpbtooCRS6xkyLqe4ofJ69YoxlaGFWwEukWIdMCWPHzHgDikCPQZswUFucmju7TT2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iCli3Fo6;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iPp0Qk8S;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74C5B606A33D
-	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 00:59:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74C5B606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25CE2606A33B
+	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 00:59:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25CE2606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iCli3Fo6
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so304741a91.1
-        for <linux-perf-users@vger.kernel.org>; Thu, 03 Dec 2026 16:59:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iPp0Qk8S
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cdebab6fdb3so210918a12.2
+        for <linux-perf-users@vger.kernel.org>; Thu, 03 Dec 2026 16:59:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796345974; x=1796950774; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796345985; x=1796950785; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zBaBdM6otHFU8R+sE6UUlmgdRGjtbGsfF7RqHn8OssE=;
-        b=iCli3Fo6J7RQnRYFDzo0mI4z8LsUKA7ooVrVMMKld+z6mBgvsEfKm3IKtt+glNj9dt
-         6hL3+ldiK2sWHQkNdFPsRMAa245XBh6JIJL1lUHUYhlZKFAEqw1GmDsPFIqLkgEdvv70
-         0QBkrZOT/r3B1k97jtqE4HjXVLljtI4yJbsRWAnM+hlcoOD6OiG87aZkm2HKVP25v2M5
-         wzzAxUkMXIC+o9NAX32hz6Ucd0JdNiU5VjLUsL4iatCOS6X1RzhcpPPVngxbIon++pbL
-         kCEbAmBeeh5BdalJ5imVDnsjjeAvoghdqwBYQ9WhCbpaIW82cTjrcKCRmf8PxZaG9GFi
-         k//w==
+        bh=jCvfM6nPYuU4Q28fIRg0sTmV/szyS3vJZwAuo4DMT7M=;
+        b=iPp0Qk8SjqU56dsUZEqX4OZVyOoY2rbXb7pzAEbyjwwEKf1pm6h1JrI6LL4P2Xf2OK
+         229VnNH0EHXKeM0bH6MpAcR0pKe7/64HDKe6TKe9bkJaRCoAcTHSC0hGhZ+gGpek1bV7
+         96dGpHj+yLmgyHGpUOoF3iAjkaM0B6m47tJE+kk3N8qCBk0JqKnySFTthEO309JjY6Ek
+         jSdA2iMZfosJ51uZY6N6BBSmEz5Sw+il9xIomHsyw77ErhNv5v8wLNdhT1UaAj6ZkOaM
+         AG9wLh7upLoszfkSIiRAZFDNyOQCpNM2YpJ+2KtVs8luD79NN6t/Dbj00nmCana5O3wm
+         iMDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796345974; x=1796950774;
+        d=1e100.net; s=20260707; t=1796345985; x=1796950785;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zBaBdM6otHFU8R+sE6UUlmgdRGjtbGsfF7RqHn8OssE=;
-        b=Xem9dzoMgvXSQz0xq6auvgnVnjJjjf5SloRED1tMi8Js2vCDleUUgU8vtyoKn2Y8v9
-         2oMe5KaEHnD6r9ePTR7vjlq6szovQ/Ac/yWHyMHSLdqCgaUYe3QdSdUkQ7G83aQCkRsO
-         C7umd2VJOHDdArPjwZ9wBbUCYrgUjqKzQDNAYT3Tp+x0n0BJwxcSM5kVPV95XDvFYAuM
-         KQ/6txADxXydx4lvBfkOGnRhiWzDNyl+2YzSLQ/iFMsCCTfdZJXApZqQI55CRqqG8iVt
-         QiP/rrw3XfyXr66+Rp8XeYY0zbOEFh+yeNKNGL+/sK/UuVN3wNpWkzf5EwVwlRiUVfWC
-         5HOg==
-X-Forwarded-Encrypted: i=1; AL+hErFZ4DrWEl0XclzEz0hl04yA/QYy8IVa7cRvKHV4OEMkmdrXaVO1+YIYHlK22XSXU/22rbSNVqfd5W16OqLPgzzl@vger.kernel.org
-X-Gm-Message-State: APuU4Z9+73CBOLgKH+hu8dkCkqMGdEXZUb7PeA6tfZuLE5f1Iz5dgw3K
-	6XnrfBArqYkYN4ZZfclYS3YJQXCu/SLsAQQN7hdX07az9tzXmTud48xN
-X-Gm-Gg: AZFdTZfzaxCQIre8h5lbdXtbiEUyFG9aSyUenhwlfPJ3fS1nUdZinpdMsN255F/j/iW
-	HKzt5C11jn7WF1TpDaoQLMyp8MCsDvxQfMQ8cbhsxnMlHn1IhZov9itG3v8NIc2R86NGM/MN+/q
-	WJGtVLhEqDYFFK6b0a7HAAz6JOJZ3hslGd4C9e8wpaU4zyYcG9QT5RUIFadLE5jy5qmLebUazLI
-	S0Na+2rlfpjaTbxZQ049CZ1zfSmmPV+9gvv/fDcbqFHY8Qva1eORHBAyJYGh//Q6UwQxJz1Wxpi
-	1R5NLFvZa3xTIOTPkJY11Qoq9BZ5JGH2sX75jK+cnSCaal09hcAUZBP8cTWS1sbls5yZnDcwkq7
-	Dg3gJI9gfYulf1TZPfaYrTWAEstRwzN31MHYQX7MWbhINbre5+uRWDPtX2HifFVzJNovUzLvJ+V
-	dDAg7R2xLufywlg8t7eg6gtny3AAA6KoePAw92k5BQJMsxzEHQ427Nl2OdBdCC4tb5LjLKQHl2O
-	xDNcFLIZnEdOaH3Fx3T4T2H9QV0D7HzvOdOowAVNohuD/7PAhghfE1cSghC0uktBzqXfh86kCxR
-	h+LQPvZ3FooRvaGXc9W/TEsjjjC1AwUXIgA/ZQ==
-X-Received: by 2002:a17:90b:4cd2:b0:3ac:a6a5:5757 with SMTP id 98e67ed59e1d1-3b5e0619676mr162376a91.11.1796345973728;
-        Thu, 03 Dec 2026 16:59:33 -0800 (PST)
+        bh=jCvfM6nPYuU4Q28fIRg0sTmV/szyS3vJZwAuo4DMT7M=;
+        b=QeWrycAzP2Nv39vwN3FvbX/pwTWLrR9yhC5cSxVieobfqwcrDO5hM0wfv9+RsJ6E8A
+         DJDaE6BBVCP0dZ2cWJVlVpcc/qDpZ3RYorV2YbJ+VSx0WbEwFjeh/Px4BOH7fKjS/8/x
+         9yM2x37VKQ4njxWoTQBaWYGFugDQqCVp6zSqlMLnQpk8QQ8DojFOnYiiWYC8w8aF/cIl
+         OqOtqjh/4WOkP5VhYMSUa6hCZZHl4NN1ckSZ4xDCnA4LhhkIK2NbxlAY6LvEEv9ESoP0
+         isEBTQuSeCclV5fxaK2YyyYBqSaq34uqMMqj/aF4rr+bItBbkKIlgSSYDpW5zYDbzyoO
+         Xqiw==
+X-Forwarded-Encrypted: i=1; AL+hErEz1vPKRhmeROaBIB8fSI65cQ5cVcrY1i2RPiJ7QeZVewqFmWsJBw1/kDO/ApsfIqleUqZPoXaQEI/tmDrAMjiY@vger.kernel.org
+X-Gm-Message-State: APuU4Z+O9QLIgbZRVohZgM8m2A7YYZ1jMaPuXILsD4zZ+Ul33HLZ2Gmx
+	Cdhu3CNVb9nWB6hkbPy9Hn5DF04R/5Xv+LXPnyTscQ6ITohxPCVn5pTg
+X-Gm-Gg: AZFdTZesygHnDdIZzvmTjCi6hI/kiC2sDkExlW6zc87CorIbqsXD6w2SkGVjE/BxDrt
+	u+OaQC1LvY6ufwRnx4QhzaPv3jpZxZk6/IsGTT4OwW6yqgawiEhdin5tGt8P4svANtm4Vm/IALs
+	szPpXk/Kd7x4ZSumDVMNN07WGehI5/z9XaA2tBDrPtWnirXNvbvrUb9I6k131Yqw5vMeIJuG/8n
+	g/9v9HnKJIpRiMlxH95lF+RsiLKznq9e0nIV9BSG5Y/tz0Fnc3e6ci8xOmYDKpV2SW2kPNoOHfc
+	pCPlATCMHn5K3KThNt/PJxFJstHuK/J3CeGJqCam1hjzF4rHGW60jPbaDYwz3KpVDytKrx75Ct6
+	GzGvdJw6zwA+HDbpW6frG3OJS04AlEVwyB0m7rTfwpwdiLhmDNh507hef4rb49c+R5pnJaYjoBA
+	7rS130598eMpwsXow06XS+3DuiillgN77fH41broBpl7zlWYQ3Oawo4mOtnoJiXhl5iIvpf2Aiv
+	+O2jBaGu4eocQzXqZYar6tV5pdeF0a9zbuqJtZChah9zkvAyPKY5IqoX5FRtR1IZUA7+ZWu80ML
+	f3T7DZbDrfiqldU3AsOzzTWUhEJLn0kubffAmA==
+X-Received: by 2002:a17:903:2a8b:b0:2f1:9d4e:15ec with SMTP id d9443c01a7336-2f1ba139cddmr2751035ad.41.1796345985381;
+        Thu, 03 Dec 2026 16:59:45 -0800 (PST)
 Received: from m3pro ([36.110.14.169])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7940772sm2148285ad.48.2026.12.03.16.59.28
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7940772sm2148285ad.48.2026.12.03.16.59.34
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 16:59:33 -0800 (PST)
+        Thu, 03 Dec 2026 16:59:44 -0800 (PST)
 From: Harry Bit <idleassetsd@gmail.com>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -96,9 +96,9 @@ Cc: Drew Fustini <fustini@kernel.org>,
 	soc@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Harry Bit <idleassetsd@gmail.com>
-Subject: [PATCH v3 3/9] dt-bindings: arm: pmu: add Phytium FTC310 and FTC664
-Date: Fri,  4 Dec 2026 08:58:59 +0800
-Message-ID: <20261204005905.29740-4-idleassetsd@gmail.com>
+Subject: [PATCH v3 4/9] dt-bindings: arm: add Phytium PE2204 platforms
+Date: Fri,  4 Dec 2026 08:59:00 +0800
+Message-ID: <20261204005905.29740-5-idleassetsd@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261204005905.29740-1-idleassetsd@gmail.com>
 References: <20261204005905.29740-1-idleassetsd@gmail.com>
@@ -113,29 +113,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Document the PMU compatible strings for Phytium FTC310 and FTC664 ARMv8
-cores integrated in PE220x SoCs.
-
-Based on original work by Chen Baozi <chenbaozi@phytium.com.cn>.
+Document the top-level board and SoC compatible strings for Phytium
+PE2204 platforms, starting with the Phytium Pi V2.1 (4 GiB) single-board
+computer.
 
 Signed-off-by: Harry Bit <idleassetsd@gmail.com>
 ---
- Documentation/devicetree/bindings/arm/pmu.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ .../devicetree/bindings/arm/phytium.yaml      | 24 +++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/arm/phytium.yaml
 
-diff --git a/Documentation/devicetree/bindings/arm/pmu.yaml b/Documentation/devicetree/bindings/arm/pmu.yaml
-index f47baaefcd..49976c889f 100644
---- a/Documentation/devicetree/bindings/arm/pmu.yaml
-+++ b/Documentation/devicetree/bindings/arm/pmu.yaml
-@@ -79,6 +79,8 @@ properties:
-           - cavium,thunder-pmu
-           - nvidia,denver-pmu
-           - nvidia,carmel-pmu
-+          - phytium,ftc310-pmu
-+          - phytium,ftc664-pmu
-           - qcom,krait-pmu
-           - qcom,scorpion-pmu
-           - qcom,scorpion-mp-pmu
+diff --git a/Documentation/devicetree/bindings/arm/phytium.yaml b/Documentation/devicetree/bindings/arm/phytium.yaml
+new file mode 100644
+index 0000000000..a66b9b52c5
+--- /dev/null
++++ b/Documentation/devicetree/bindings/arm/phytium.yaml
+@@ -0,0 +1,24 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/arm/phytium.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Phytium Platforms
++
++maintainers:
++  - Harry Bit <idleassetsd@gmail.com>
++
++properties:
++  $nodename:
++    const: "/"
++  compatible:
++    oneOf:
++      - description: Phytium PE2204 based boards
++        items:
++          - enum:
++              - phytium,pe2204-phytiumpi-v2
++          - const: phytium,pe2204
++
++additionalProperties: true
++...
 -- 
 2.47.3
 
