@@ -1,65 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382715;
-	b=VW+PFOAiJyy6BksSNsAsoxRY/pUYVoG+5oPz70r0be1o008+eneR+Xr7S4Q/0VQTLxIP
-	 zPYsAMj3pi4BRxVoIygsQMLBP39dKFHu7aEz3m8FBduhcN8NJTjYASHZXh/3KQaXIGHmX
-	 lBz9SPfIzlfstymajafTaf4IFi3ugZMb7eZFeeLIk7QhAP7DHlvAwqr14gqsHYv2UFWGF
-	 EqBqu0uqQPalhizvGe/vYqMoq9GOtRCgfZ0RXtk8bcQQBZQcBD6JyETRr2YosTXtLTqyX
-	 Chq5l1VBtA+Yznv3jReJXJr5G8s9T7Xs+UAo0uxP8KZBDIs5ebnaedZDTYr/FkYx2bg==
+	t=1796383422;
+	b=nZnmVuIF55S9delnb0fRTqj6xpny9k01FhTebfAl7MVA4bjwdUNMgkU59H9CwrhP+Alx
+	 qO9QabX8ob/d0vFojqX/TidsQqiG1tVOKtp+nzcKU0O289TCwq36KpeidtsR72jnkCK74
+	 UPs9zuq8kf+JsCX4wJIr86/xxA5xfSMqkMdSvgTvOxyGIazVTR55IR0uqkGDN6f/L5GS2
+	 tiZaVEXmpG/a575YlhFZjrHdA7Jhhhyvpa+oy4Y1Kf8MVYQID//uhEuJwqkdwmazO8MU+
+	 sUg1ERBuTfFMjV6/IxdVCEi5/rXsLpEVLFFLc+T/p14QgKPVojPtLl9ugBJZDIse2vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382715;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=cw38MBAQPjXP1C5jzbt6vYuMF6V9fLIv8xmfG8QospE=;
-	b=L7rw6bqLAWU6plYZcglmWRezbm6dQLRg5Oi5R4dcl2ynZ1Ie9UjlHnZIFZSWojmlq4HX
-	 2ThEk9h+Ehx5zIN/P5sl4DSqfQam/2OiklI7cIeYZ58A4xzd/w0wL+KahKbaVteQ48heL
-	 tOBKv9ivrCsUyasm78i9/WEkb8x4sTg/7flmqQrOyVzai63KH4m6X3vACWlLMjv0u4oxf
-	 KSXT7hTdI+zlNJ/NaQqWHPKVcDc+6d8tADfsNFXxhht3BdxJFcETX0aQK9ZBuur9e5Pfr
-	 XQnwIzVzv99oWEUhLqHrEDcWcyIq1ZmQwbdMI/O6Vkzz/Eh2bFqfmWXXV1WugtgBu+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383422;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=PVNrrkB97huiPYYkD3737cSw9WsBWqIs/N6LZXL/8bc=;
+	b=s3igCh4rc0o0tGzyBhHzX0DOxsQ5UD/i0SCTxfo2OYjUs8fy2qw3WsMGMGVtA/MNqUzE
+	 uvMnPAE6VnIZ+G+pr/YK2iqnMQoclthuz71X6Z9vPKREAbBHPbZhTAvKDkgb/3bKxrYqr
+	 iPoccRFTecxC9ACQu/9k+F32t+ssr1vr5Azf0fWpVor0YMiKwdEeBQGPJ4xot9gGxXlbR
+	 Grgx+h7J+Ek33Fw1VBj1AyKscW2UlWYy3JdDrl58fa7SkyZFMZssGnMUvuS4XgIlyo3vH
+	 rUtTo4wSd0jtx5ieM/KJqiAKhe0OcbmyreCIXeUBZLgb2QWSSGRvkVeVu2pt7gE/yQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=e3LRyx+h;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75722606A32F;
-	Fri,  4 Dec 2026 11:11:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75722606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qBslkUT6;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8CB8C606A32F;
+	Fri,  4 Dec 2026 11:23:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CB8C606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=e3LRyx+h
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=cw38MBAQPjXP1C5jzbt6vYuMF6V9fLIv8xmfG8QospE=; b=e3LRyx+hzrCvzX9TgbuKhNYvzL
-	nO4HaM8L0GI+bV8oQhUuAgD+O5ow+HgHWWvNZG7+onIt0Wbxg3bWLBNKacmrQi+X0br7dZ3vh5r6+
-	fyS0WAEYGyJGkvB54LzOiIBigoRPZoMGCiiESFWdzaWspSfeYnptwg+zuHHJqp5zgcUGH5oMsCLjI
-	0RBsBxm4DgyDxE7LyMIK91gtpjc6rEKQguss2mdykbmzVtLx6X93CCsKuGNUOuYYtZ61YXo7Dnsdp
-	mHCilsDbr9cLv14/Gcyf5rCDVgAOtajO6zDckqTScL5Sl9/8SL+tHqyD8u8d/+1KU0bH8ahI0BGLG
-	JsuRu9aA==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRCh-0000000EJAE-3NSm;
-	Fri, 04 Dec 2026 11:11:51 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id BBC54301519; Fri, 04 Dec 2026 12:11:50 +0100 (CET)
-Date: Fri, 4 Dec 2026 12:11:50 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Ian Rogers <irogers@google.com>
-Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
-	mingo@redhat.com, acme@kernel.org, namhyung@kernel.org,
-	jolsa@kernel.org, adrian.hunter@intel.com, james.clark@linaro.org,
-	dsahern@gmail.com, andrii@kernel.org
-Subject: Re: [PATCH v3 0/7] perf synthetic-events: Use PROCMAP_QUERY for mmap
- synthesis
-Message-ID: <20261204111150.GH2668564@noisy.programming.kicks-ass.net>
-References: <20261204062328.2508164-1-irogers@google.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qBslkUT6
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 01B7614BF;
+	Fri,  4 Dec 2026 03:23:38 -0800 (PST)
+Received: from e132581.arm.com (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7BCAF3F632;
+	Fri,  4 Dec 2026 03:23:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796383420; bh=p/7RYHZDxA2PVGqUsU4az7JpOoY53ujkh0CByhL6z0o=;
+	h=From:Subject:Date:To:Cc:From;
+	b=qBslkUT6PlfkAHFUxh+ezvEDUWrqY8PhNUSheYuyUloAytFvQnXUIBsuSjzrITo0x
+	 jF5Fe1i3MTyBiQZ9YbL0Mutu/lnLyX3vSc2UyJ+PPxHQHmjPd8hsqf6+gXmFDtOlzc
+	 X/DF72H2P4iMDpu5H9vOFDMh3gBAm3iyqdefCFFs=
+From: Leo Yan <leo.yan@arm.com>
+Subject: [PATCH v2 0/7] perf: Support thread maps larger than one record
+Date: Fri, 04 Dec 2026 11:23:22 +0000
+Message-Id: <20261204-perf_fix_large_threads-v2-0-a6c077f3037d@arm.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -69,29 +56,72 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204062328.2508164-1-irogers@google.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAKqiEmsC/3WNzQqDMBCEX0X23BQ3kJD01PcoEqKuJlB/2EhoE
+ d+9qT33+A0z3+yQiCMluFU7MOWY4jIXkJcKuuDnkUTsC4OspcYarViJBzfEl3t6Hsltgcn3SQw
+ GlTLeSmsMlPHKVEqn+NEUDjFtC7/Pn4zf9KdEVP+UGUUttO1sa3RrPam75+naLRM0x3F8AMNua
+ T66AAAA
+X-Change-ID: 20261019-perf_fix_large_threads-f81558a92988
+To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+ Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+ James Clark <james.clark@linaro.org>, Suyash Mahar <smahar@meta.com>, 
+ Amir Ayupov <aaupov@fb.com>
+Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Leo Yan <leo.yan@arm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796383419; l=2001;
+ i=leo.yan@arm.com; s=20250604; h=from:subject:message-id;
+ bh=p/7RYHZDxA2PVGqUsU4az7JpOoY53ujkh0CByhL6z0o=;
+ b=GykfwapLOhlvzrOdE/KyU5g1KcH9M8gOqKDiinPbVxDqUR0By0wMl2tAhU1NZcLaxnD40EjQm
+ UUgZbiITfFcBpqsXA2pHWp1NAscYgwrWnPM1RLKsvUvX5FAnYvY/9WN
+X-Developer-Key: i=leo.yan@arm.com; a=ed25519;
+ pk=k4BaDbvkCXzBFA7Nw184KHGP5thju8lKqJYIrOWxDhI=
 
-On Thu, Dec 03, 2026 at 10:23:21PM -0800, Ian Rogers wrote:
+PERF_RECORD_THREAD_MAP has a 16-bit size field and can hold at most
+2,729 entries. Larger maps overflow the size field, producing records
+that readers reject.
 
-> Patch 5 adds the PROCMAP_QUERY path. Without data mmaps the kernel
-> returns only executable VMAs. With data mmaps (readable or executable
-> VMAs are wanted) a first pass gets readable VMAs, skipping guard pages,
-> and a second pass gets executable VMAs that aren't readable, such as
-> execute-only memory. The DSO cache is consulted first (keyed by
-> device/inode as before), and only on a miss is the VMA queried again
-> for the kernel to read the build ID, so each file's build ID is read
-> once. If the kernel can't give a build ID, the file is read as before,
-> with the existing nsinfo handling; no nsinfo or mount namespace work
-> is done when the kernel or DSO cache provides the build ID. The text
-> parser remains as a fallback when the ioctl isn't supported (probed
-> once with pthread_once()) or the first query fails. Shared code is in
-> a helper so both paths emit identical events.
+This series splits large maps into records with a continuation flag and
+updates perf script and perf stat report to assemble the complete map
+before allocating per-thread counters. It also adds boundary tests and
+documents the format.
 
+Maps that fit in one record keep their existing encoding. Split maps
+require updated readers.
 
-> The 3 thread PROCMAP_QUERY median is skewed by two noisy runs; by the
-> minimum it is 43% faster.
+Signed-off-by: Leo Yan <leo.yan@arm.com>
+---
+Changes in v2:
+- Fixed leak issues (Sashiko).
+- Published maps until the last map record is handled (Sashiko).
+- Link to v1: https://lore.kernel.org/r/20261115-perf_fix_large_threads-v1-0-69c9b86b9ae5@arm.com
 
-Nice :-)
+---
+Leo Yan (7):
+      perf stat: Release aggregation maps on report exit
+      perf stat: Drop CPU and thread map references on report exit
+      perf stat: Release the initial evlist before opening the session
+      perf synthetic-events: Split oversized thread maps into records
+      perf: Assemble split thread maps in script and stat report
+      perf test: Cover multi-record thread map synthesis
+      perf docs: Describe multi-record thread maps
+
+ tools/lib/perf/include/perf/event.h                |   8 ++
+ tools/perf/Documentation/perf.data-file-format.txt |  24 +++++
+ tools/perf/builtin-script.c                        |  46 +++++++--
+ tools/perf/builtin-stat.c                          |  67 +++++++++++--
+ tools/perf/tests/thread-map.c                      | 111 +++++++++++++++++++++
+ tools/perf/util/synthetic-events.c                 |  46 +++++++--
+ tools/perf/util/thread_map.c                       |  51 ++++++++--
+ tools/perf/util/thread_map.h                       |   2 +
+ 8 files changed, 318 insertions(+), 37 deletions(-)
+---
+base-commit: 316fdb2d4ed172316923794f91dc9cd2b44bebfd
+change-id: 20261019-perf_fix_large_threads-f81558a92988
+
+Best regards,
+-- 
+Leo Yan <leo.yan@arm.com>
 
