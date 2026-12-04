@@ -1,60 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.1.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408525;
-	b=aU+98/8rW7KVqgAMSVnBWCijpdEtVF72NyO5e3oA3+5+kPaqUsaYmBourKnDncbVamwl
-	 MiJ0MpXXVVTwzKfIKu+VMLy4wlGmHZD8X/IxWOjanWqZsQa9dgd6E2Bm0r75CEjTvS7Fc
-	 sW7+RwqIfX652ExL4AfDukQ27tNIfxLH9lneFB4F/fzdWwWat0c6C3iPwEyXVC5G9GVZo
-	 DVQjOGWz1NiE8D5ceY9rgGiDXK6CN4d8XX0PsJ2aCj9LFI/7QQF6ywrmu5KvsP/MrvUNo
-	 mIJNZXgjaRJJEWQz9Zqa7AKwKvBJ52nXjmzsRPddkBusBZdqqNiUkzuLHVHKrkknQjw==
+	t=1796409022;
+	b=jLf73ocS4s6Vfteh0qc+v5hRjWtLWYVKZenXQYSWVtqgPZtAhRd2X+OAxCCjjtJukx+u
+	 XEselb5Bmi7nsE7JzXEvLvGA/PNVi92oXKzbViZaMv8hES1maghwtNOweAHEFfKtgCN/v
+	 KnvXzqoHJ2ZKT5cjSDYX+TBGNkI4Sbi5wtdLgNB4VcVlkc+EzrejAsUrxvZ8hASEAneN0
+	 NIuJZug+iQxoZdOfXjrfif+Qu1kaMGV5GXiBs2zw/12DKWry/JljySFKvBngvPnbfdcaQ
+	 4IRXwDPSEuuzy7RJBJZ0BXg95CqO6A3SAR4AuvYvGAPRyVu6h645o7F3SK5+9kT72zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408525;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6zqEjATheBaCNLwp07YOAGgEwfDX8+Ej3PfgJ7qih+Y=;
-	b=qUjfPccmI+NBEX0wSCDlcb9l6nCjL3iePEpnBUtzy8RWE2N8qMfn3/qTcIvV0pdgyZh6
-	 RXj0Zsttgah9woPSMz1YLWAil1L6Fw/hwJZfo65z8NZyhc0/EgjqJQ97u+WrOJsfwPYy4
-	 e4hm1IyAEfhGCqjv/iIwuloTXxMf/TFy4ZbbmqvwWh9GcJ7rZ5kdl77VR82ktvdkQoZUG
-	 FS6lS0h39sP+cQa4xg0kWGPhFUefZtzVzIQYX3HShRCps/4P6m/C6FMX063dBeCW/j0Md
-	 3k4Mxjy7Uq91yuH9bq+hfTmPQq0fmyHpUdwV4Mx35TYbAalazYAd2CYX8mrmoHfM9Zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409022;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=Duh7PPCxkm+3wMWKfcnOR7WjfiaND3y1zDKilurEhFc=;
+	b=C93hs3Qdim7bzG8fd5SIHVtwE/mYHHhmIM6K3fmLDnBokxoYX2alPpR6dSCA/t6pOhhK
+	 xMfZYzHOnp9DV4VZA5KU0C7X0PYS1dxuHfo/ZAqktxZ4PZOqHXv7wKIsPonVK2vGSS6ka
+	 PyYIJC9npYIDcZxFb7x/T+YXFr9NFhgWqrRQ5svmbK/zWJInq+T4SssudiCdTUd52NRQ+
+	 eZcHbS62a8mBnyEOa5aoddkuegY3XtsVYwV9JMAilY/mZiJoDGKAvOfMbnUU5EsT6u1DZ
+	 VkBVyj151cFIh3OLrwwgy0jmXYH/9SVfodXKVHXgrRfB+aW8T6hVrMipxoZn/hEGGcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmQCsLaI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.de;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=KBYG5zei;
+	arc=none smtp.remote-ip=44.246.1.125
+Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.1.125])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F3FC606A6A3;
-	Fri,  4 Dec 2026 18:22:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C966B606A334;
+	Fri,  4 Dec 2026 18:30:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C966B606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmQCsLaI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D79401F01815;
-	Fri,  4 Dec 2026 18:22:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796408524;
-	bh=6zqEjATheBaCNLwp07YOAGgEwfDX8+Ej3PfgJ7qih+Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mmQCsLaINFCGBaY5vtJwfZSun526aCPGQ/7oPdM4xG7ju4BvABgoNPVIQdEZ5Bp0s
-	 vKY889MsnfzkUiKD71hJhZ17PpAMwRcD4PFed0w93kZMKmhpjc2lfMuT4OqqfeVTO5
-	 pk/3E6iBF995elDmFJQHYDqClNNM81oGQygP25H2iTIelMCoGg/1AFprKvjj0lbNZZ
-	 pzeerv6RoKfv6KgukRM1OXbAhLAPh0C/y75CdZUVL+zBZOBN8KdxM44pkERab72rqK
-	 /8ko1K8S839Fhzgcvd40J23X33ljWzOERfhCVh4agTEUS7B5xIT75udDtQWhizTmjJ
-	 XzE1BUpFn33zw==
-Date: Fri, 4 Dec 2026 18:21:58 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Alexandru Elisei <alexandru.elisei@arm.com>
-Cc: maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, 
-	joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, 
-	yuzenghui@huawei.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
-	will@kernel.org, mark.rutland@arm.com, linux-perf-users@vger.kernel.org, 
-	catalin.marinas@arm.com, james.clark@linaro.org
-Subject: Re: [RFC PATCH v7 13/28] KVM: arm64: Add SPE VCPU device attribute
- to set the SPE device
-Message-ID: <axMEnOIWvuq3gUF_@pazuzu>
-References: <20260903160623.315525-1-alexandru.elisei@arm.com>
- <20260903160623.315525-14-alexandru.elisei@arm.com>
- <auHUUHYtQXg0imDt@gremlin>
- <awmdZLXCSa8fBtJw@raptor>
- <aw8FhaUjUWKcfvzP@raptor>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=KBYG5zei
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1796409021; x=1827945021;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=Duh7PPCxkm+3wMWKfcnOR7WjfiaND3y1zDKilurEhFc=;
+  b=KBYG5zeilCHCD1vf7c27/I1TOSFPqCPUQxNQ/GuEzcvBmoAb24orqXG+
+   9bewkRlLFTfYhro1Pk1j1ZNQxnZns01IA3ceX9lJNPi1rSKXWT2hs01V+
+   APicdFekGArX8JAYjo7fqNy0VEomPPxMq1sKLP/PKH4Z6Vf+8xIubC4cd
+   v2ctpPGn82c6ig7CZkxn/toH33COdI7hIMPIZVU9FA0kgPxY1Ne0LH1uL
+   jcWBE/PknJbdo+KXwuosckhFKNk5pmESveRocnvizmjULfbs8GN7Q380T
+   +FT9iPN2myYZGH1ouMOnK6VNv6EeF9+0F4KLprr7e4LPADTOpb3fKdHuZ
+   Q==;
+X-CSE-ConnectionGUID: 0EeDyAlkQm+UrwknnBVsGA==
+X-CSE-MsgGUID: lXExDD7QRl216TuTA45x1Q==
+X-IronPort-AV: E=Sophos;i="6.29,78,1794873600"; 
+   d="scan'208";a="35924080"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:30:18 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:20368]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.11.100:2525] with esmtp (Farcaster)
+ id a2e3095b-5f26-45f6-a23d-1f981deeed65; Fri, 4 Dec 2026 18:30:18 +0000 (UTC)
+X-Farcaster-Flow-ID: a2e3095b-5f26-45f6-a23d-1f981deeed65
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Fri, 4 Dec 2026 18:30:17 +0000
+Received: from dev-dsk-ayubjon-1b-10c4b89e.eu-west-1.amazon.com
+ (10.253.64.208) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Fri, 4 Dec 2026
+ 18:30:16 +0000
+From: Ayubjon Qosimov <ayubjon@amazon.de>
+To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>
+CC: <linux-arm-kernel@lists.infradead.org>,
+	<linux-perf-users@vger.kernel.org>, <nh-open-source@amazon.com>,
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH] arm64: hw_breakpoint: Reset the debug registers on all CPUs at once
+Date: Fri, 4 Dec 2026 18:30:14 +0000
+Message-ID: <20261204183014.79514-1-ayubjon@amazon.de>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -64,101 +85,81 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw8FhaUjUWKcfvzP@raptor>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Ack and thanks on the below, I trimmed those bits out when replying to the
-parent mail as obviously addressed here :)
+arch_hw_breakpoint_init() runs after SMP bringup, so cpuhp_setup_state()
+invokes hw_breakpoint_reset() on each online CPU in turn: it kicks that
+CPU's hotplug thread and waits for it to finish before moving on to the
+next one. The time grows linearly with the number of CPUs, and most of
+it is spent where accesses to the debug registers trap to a hypervisor:
+in a 96-vCPU KVM guest the initcall takes about 1.0 ms, around 10 us
+per CPU.
 
-On Tue, Dec 01, 2026 at 05:36:05PM +0000, Alexandru Elisei wrote:
-> Hi,
->
-> While I was refactoring the patch, I reconsidered some things, below.
->
-> On Fri, Nov 27, 2026 at 03:10:28PM +0000, Alexandru Elisei wrote:
-> > Hi Lorenzo,
-> >
-> > On Wed, Oct 28, 2026 at 01:11:54PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > > On Thu, Sep 03, 2026 at 05:06:08PM +0100, Alexandru Elisei wrote:
-> > > > [..]
-> > > > diff --git a/arch/arm64/include/asm/kvm_spe.h b/arch/arm64/include/asm/kvm_spe.h
-> > > > index 8ded2d821bff..b8afb419c851 100644
-> > > > --- a/arch/arm64/include/asm/kvm_spe.h
-> > > > +++ b/arch/arm64/include/asm/kvm_spe.h
-> > > > @@ -11,6 +11,11 @@ struct kvm_vcpu;
-> > > >  struct kvm_device_attr;
-> > > >
-> > > >  #ifdef CONFIG_KVM_ARM_SPE
-> > > > +struct arm_spe_pmu;
-> > > > +struct kvm_spe {
-> > > > +	struct arm_spe_pmu *spe_pmu;
-> > >
-> > > I feel like 'spe_pmu' as a name is pretty confusing as there is PMU as
-> > > regards the perf driver thing, which SPE is implemented as, and also the
-> > > general PMUv3 architecture :)
-> > >
-> > > Maybe the _pmu suffix makes sense then on the type (which has to be a
-> > > performance monitoring unit driver), but could we replace '_pmu' with
-> > > '_instance' in the field, etc. names?
-> >
-> > The driver that KVM depends on calls it a spe_pmu, and this comes directly from
-> > the driver. I think the name is appropriate.
->
-> I have settled on calling it spe_dev and started replacing all references to SPE
-> 'instance' with 'device': that's what it is from the kernel's point of view, and
-> the device lives under /sys/devices, where userspace interacts with it.
->
-> > > > [..]
-> > > > diff --git a/arch/arm64/kvm/spe.c b/arch/arm64/kvm/spe.c
-> > > > index dd5f80318ba4..87fcdbbcbd67 100644
-> > > > --- a/arch/arm64/kvm/spe.c
-> > > > +++ b/arch/arm64/kvm/spe.c
-> > > > +static int kvm_spe_set_spe_id(struct kvm_vcpu *vcpu, int spe_id)
-> > > > +{
-> > > > +	struct kvm *kvm = vcpu->kvm;
-> > > > +	struct kvm_spe *kvm_spe = &kvm->arch.kvm_spe;
-> > > > +	struct arm_spe_pmu *existing_spe_pmu, *spe_pmu = NULL;
-> > > > +	struct spe_pmu_entry *entry;
-> > > > +
-> > > > +	if (kvm_vm_has_ran_once(kvm))
-> > > > +		return -EBUSY;
-> > > > +
-> > > > +	guard(mutex)(&spe_pmus_lock);
-> > > > +
-> > > > +	list_for_each_entry(entry, &spe_pmus, link) {
-> > > > +		if (entry->spe_pmu->pmu.type == spe_id) {
-> > > > +			spe_pmu = entry->spe_pmu;
-> > > > +			break;
-> > > > +		}
-> > > > +	}
-> > > > +
-> > > > +	if (!spe_pmu)
-> > > > +		return -ENXIO;
-> > > > +
-> > > > +	existing_spe_pmu = kvm_spe->spe_pmu;
-> > > > +	if (existing_spe_pmu) {
-> > > > +		if (existing_spe_pmu != spe_pmu)
-> > > > +			return -EINVAL;
-> > > > +		return 0;
-> > > > +	}
-> > > > +
-> > > > +	if (!try_module_get(spe_pmu->pmu.module))
-> > > > +		return -ENXIO;
-> > > > +
-> > > > +	if (kvm_spe_update_supported_cpus(kvm, &spe_pmu->supported_cpus)) {
-> > >
-> > > You're ignoring the error here, better to do:
-> >
-> > I'm not ignoring the error, I am deliberately choosing to return -EINVAL to
-> > userspace, as per the documentation, instead of propagating the error code from
-> > the internal function.
->
-> I reconsidered this, and documented -ENOMEM as a possible return return code for
-> the ioctl.
->
-> Thanks,
-> Alex
+This is on the boot path of a kernel started by kexec with Kexec
+HandOver for a live update (Documentation/core-api/liveupdate.rst),
+where the preserved workloads stay paused until the new kernel is up.
 
---
-Cheers, Lorenzo
+Reset the online CPUs with a single on_each_cpu() call instead, so that
+they all run the reset at the same time, with interrupts disabled as in
+the STARTING callback, and register the callback for CPUs that come up
+later with cpuhp_setup_state_nocalls_cpuslocked(). With the hotplug
+lock held across both, no CPU can come up in between and every online
+CPU is past the STARTING states, so the same CPUs are reset as before.
+
+In the 96-vCPU KVM guest on a Graviton4 host, arch_hw_breakpoint_init()
+goes from about 1.0 ms to 0.085 ms (13 boots each).
+
+Signed-off-by: Ayubjon Qosimov <ayubjon@amazon.de>
+---
+The same could be done for every STARTING state in the CPU hotplug core,
+since STARTING callbacks cannot fail. I kept the change local to this
+file, but can look at kernel/cpu.c instead if that is preferred.
+---
+ arch/arm64/kernel/hw_breakpoint.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/arch/arm64/kernel/hw_breakpoint.c b/arch/arm64/kernel/hw_breakpoint.c
+index 32b38967433e..7d54e2f35cf7 100644
+--- a/arch/arm64/kernel/hw_breakpoint.c
++++ b/arch/arm64/kernel/hw_breakpoint.c
+@@ -1003,6 +1003,11 @@ static int hw_breakpoint_reset(unsigned int cpu)
+ 	return 0;
+ }
+ 
++static void __init hw_breakpoint_reset_ipi(void *unused)
++{
++	hw_breakpoint_reset(smp_processor_id());
++}
++
+ /*
+  * One-time initialisation.
+  */
+@@ -1019,10 +1024,17 @@ static int __init arch_hw_breakpoint_init(void)
+ 	/*
+ 	 * Reset the breakpoint resources. We assume that a halting
+ 	 * debugger will leave the world in a nice state for us.
++	 *
++	 * The online CPUs are reset here, the ones that come up later by the
++	 * hotplug callback. Holding the hotplug lock keeps a CPU from coming
++	 * up in between.
+ 	 */
+-	ret = cpuhp_setup_state(CPUHP_AP_PERF_ARM_HW_BREAKPOINT_STARTING,
+-			  "perf/arm64/hw_breakpoint:starting",
+-			  hw_breakpoint_reset, NULL);
++	cpus_read_lock();
++	on_each_cpu(hw_breakpoint_reset_ipi, NULL, 1);
++	ret = cpuhp_setup_state_nocalls_cpuslocked(CPUHP_AP_PERF_ARM_HW_BREAKPOINT_STARTING,
++						   "perf/arm64/hw_breakpoint:starting",
++						   hw_breakpoint_reset, NULL);
++	cpus_read_unlock();
+ 	if (ret)
+ 		pr_err("failed to register CPU hotplug notifier: %d\n", ret);
+ 
+
+base-commit: f46be4da2cbb17574b5369517a9a1e1b414063b4
+-- 
+2.47.3
+
