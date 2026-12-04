@@ -1,68 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796347029;
-	b=FT7rUCr1IyLNeYf6u1RiNfd7f5La+wV2oDRaYx6FfohRHlO3s8mBzSoT9/xsXZaLLx2V
-	 Gwa1Z5fXbGJWyNY0amNN4uUvDXIo9IR//bvyHz6VcYfVezZQLNO5KfdfGgciORtfLM0RR
-	 zqwybPRLoli4Qa67yQN2ePZTMA4Utk3MObBU7VGJM8y07dZ8C7zha3qFEg3yRDygqDsg4
-	 CMgxZzmy2bW1vumkBles4uoH1jyjXa/c/q/SlQ44eOCymOATnewaquo9fbL+G/58PqO9c
-	 5uyVJOCJsDrcHq+YqsVFVV/IBYKjXo3qHznHsN0kuHEIBmIACPpPTBqAjcFD/MZcZOw==
+	t=1796347038;
+	b=mUN/LuKGt6xJ/3tHiRqAiLDne+C05nRyLnOM2w+nlnY31TuKEjZooL3fEjVFYsl6D8Pt
+	 hgWCi6PZ2Y4DYsiTSVF0eIs3n8SKI34Q13Lf61B8Rclh5DxZQEOPp/vSpIjI7E4VYaDKO
+	 c2j6dbC+4b+TdDs2ybVtZO2KsgNn0rMBAP9Fpct1jugJkfSe3+CB+zDNrIg+qikw2RbYU
+	 xE78ubOrihOMyeh+3qzs+n6M3tojb1+FXwDudQvI4keR6UiKJttBGL1ZhnSbj5H2Afh3K
+	 AYGyDbeMrR/OAmS0qkgpqg2vXMculQ8ZTcIxQPExk8qdgaYaMZw4XD86BJNWXGt3KPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796347029;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Dp+4GWpaJmBC4AC7UUhvxGvWiMgfq4qUow5tEm9R3ok=;
-	b=2Ar8NRCqEWMmeZLuIg8EFbS/vAIycH8p61fIsavfTVhCxyqjtMT7Rgv/jBuonk+5qz8Z
-	 RlAo5bByqM7IYuhonSudDRZp6CXPlru6x/2ZPUAtqdQ8t6YC2DbO6COjNYotAdukwu06e
-	 p5QnCUZqUEsxcifIPEAT6ELF6ztwdVSIodB53p+5idaB8UvQrRA0vrhCVMruSljJTGx+F
-	 l373RpU6N0qbmWpc7UZ5PfOcw8G1bo5ThOTq+wxtUgb8etY598OH0cH5flSP9eGwjWNaR
-	 GOe7vy1eqN2cr9CoRXP7GrL31cU9a+2wVVeuHEiREOBLIGGNUBbnIt8u6t2qJ5yTyKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796347038;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=af1kaO80YfHd46lClZ8d6uDGEaMU5toGDsbi17R56nk=;
+	b=Xbgv5elq2VYIB3ar2/TGKIzmdQzoYQYbC3Cvf1PETJrJ9QPL1piusl/dGludEQX3Q7I4
+	 rjNblwgviRtOBPkzFpdVPQvWc/sVPgUwk3IEAK3TbUT303fzsIDRi2GRqgA5ZkLmsq3Ha
+	 AaWZk57IVY/t547iIcEg+iBqPQpPwJoxaaub3CRX7iPngQypNuXFiUyx9hMBqyaTK6qlA
+	 wPWY5xwl6xkNHa2/mJ5aO7t+J4SAw+yCl2F5zve39Ophrjmgek6QeY+bYn59sfXfCfWG1
+	 ixLqAAVH/c16qEoyzOe7RdHTliR0CoM82rpNmEZtMXxjmZfHV5wDQdVb5XCf8LCDsbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OwaiQd+D;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lf9qHSyB;
+	arc=none smtp.remote-ip=74.125.82.69
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD365606A322;
-	Fri,  4 Dec 2026 01:17:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD365606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7BD4606A337
+	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 01:17:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7BD4606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OwaiQd+D
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lf9qHSyB
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5b37993ecso1882085c88.0
+        for <linux-perf-users@vger.kernel.org>; Thu, 03 Dec 2026 17:17:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796347029; x=1827883029;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=Dp+4GWpaJmBC4AC7UUhvxGvWiMgfq4qUow5tEm9R3ok=;
-  b=OwaiQd+DxRyaDXW+X5agP++FQk5cEus7yhWbC2uqKgTJwCSTjDzObZWp
-   nj6jvrtsiLpPj5lvzUh4Ir6GTh5d+wWgBuqDlThURwSkpYo+RqyhLg8e7
-   M/Olwp++fntTlK11mOli4lziO4XV3uM0pFwSWY+y93p6PCVo7AIXhwj4u
-   K9PPDavkN9Os9IX/APURFZ9S82vWif8MCkbXGUxhnVkbXDjBWWNMJ3H6x
-   xw4x7IDBpNqdsJyZ0poDV+DdHZCcdtbbuDO8d69ccto0Oa2/jSwnUHeG7
-   BKI0F4aoGuNo5eCvROZDX4IXg7NUqbVJLI1eTkoX5NMCMgd7+3CkED6uq
-   Q==;
-X-CSE-ConnectionGUID: w9ex0r1dR4GT2kdrjRgb1g==
-X-CSE-MsgGUID: lrg2xxIsSteqJRG7YLOM5w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5204809"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5204809"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 17:17:08 -0800
-X-CSE-ConnectionGUID: CXmxy2pAQqC0dmE0NfHHTA==
-X-CSE-MsgGUID: ZzI/A/4ZTJiiAqmeKVEQWw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14234164"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 17:17:03 -0800
-Message-ID: <276b5943-18c7-4ab1-8498-a50974c4843d@linux.intel.com>
-Date: Fri, 4 Dec 2026 09:17:00 +0800
+        d=google.com; s=20260707; t=1796347037; x=1796951837; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=af1kaO80YfHd46lClZ8d6uDGEaMU5toGDsbi17R56nk=;
+        b=lf9qHSyB50cPWwTUfb3wBIj4PmN7DKFkoNhvAcsvt6dH8ppf/9sC/5ak6LwFL6tbMu
+         ZomsxCLjSKBlldM+5QZCqfRhPubv+rYu1qAZc/C8rRqBkE6P0OAqSrF0vps/p9TVvX/L
+         APSTsELJmgt9pqo7QcwxxX5z94MUAU0od+4yvLQwe4GV1IUMNre+Rc4FPiNVmcB3BeON
+         W/ODlpOqjuTFCvtqRZPZFgtEXPilD83v8k4EDOIjHWKLVdIvqArAX7UmogYxuiSGAA4I
+         dFULeNHFIb3UhYyttE8SEDWvWY76vEjLbm82fOotBfkS/5gLUiVBz6mjKpsC9MuxQlK3
+         8MUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796347037; x=1796951837;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=af1kaO80YfHd46lClZ8d6uDGEaMU5toGDsbi17R56nk=;
+        b=rXM2PLVxuT/rfA8gxj+QORcydk1SuiallEVDqLBLONpgnwLDnAkJLBHJwu62eVP3Yz
+         BZaaQMYM8oQYY+6F+irH4qF3oWVNigvfeu6+U3Dnjr89SfdjBwJn6ooG2j9CJm0/uoNd
+         Fl1GNZIj7slmQ7WHyrVA2SC9/D57bS0Zx2GUdEXQGSI477fMq7JkvzFk1bc0HLrWi/dm
+         bRi8QFU8e7xLLzqyUFi/b3YWOuzdIxYX2mpf0kRg+f5c84YeDXy0fgmss9+Hpuh4TmCB
+         +HhujuYtIsql/aC8f7HPVN8Go9prOfds40JqwgbHLNuLatYDQhwjGu/ma6ckN8a8a0RR
+         5RrQ==
+X-Forwarded-Encrypted: i=1; AL+hErH7J2hn/RWjdsFL7jSwu9wxD5mSRDNT/a6iI4JKASu5wrP5alfMQb2xyuXydtBsZHEmUwjCkJFcl6tne/unGDgm@vger.kernel.org
+X-Gm-Message-State: APuU4Z9v4Q9Rfx6lCi17YlfYgw+3x1z678V8ETKszi1lXBf8clUNwWym
+	SNNSatogYoqKoUesiOKaf3udbbNry/H29dowYzgYC/hSZ6lrUDFl6+bFbqoOei8FbmWrQLSTQAW
+	+NOav4cot2A==
+X-Received: from dlbur21-n1.prod.google.com ([2002:a05:7022:ea55:10b0:1b5:ce69:6bfd])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:451b:20b0:1ae:e0f5:2cdd
+ with SMTP id a92af1059eb24-1b5d70fbfaamr598697c88.28.1796347036636; Thu, 03
+ Dec 2026 17:17:16 -0800 (PST)
+Date: Thu,  3 Dec 2026 17:17:14 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -71,123 +75,243 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 22/26] KVM: x86/pmu: Put the mediated PMU context
- lazily on slowpath VM-Exits
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Sean Christopherson <seanjc@google.com>,
- Peter Zijlstra <peterz@infradead.org>, Paolo Bonzini <pbonzini@redhat.com>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Kan Liang <kan.liang@linux.intel.com>,
- Mingwei Zhang <mizhang@google.com>, Jim Mattson <jmattson@google.com>,
- Zide Chen <zide.chen@intel.com>, linux-perf-users@vger.kernel.org,
- kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261124002303.1785363-1-yosry@kernel.org>
- <20261124002303.1785363-23-yosry@kernel.org>
- <996526e8-97e3-4161-8e83-f10af12b9530@linux.intel.com>
- <CAO9r8zOeqNw-ihCVPxj+JwRYmZ1MBBSVCVC1JLPWOr9PEbwWmg@mail.gmail.com>
- <286d72f3-941f-4f39-a9ab-6903fa2762f9@linux.intel.com>
- <axG7vJnIkmtUWlDv@google.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <axG7vJnIkmtUWlDv@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261204011714.1956940-1-irogers@google.com>
+Subject: [PATCH v2] libperf evlist: Update group leader and nr_members in perf_evlist__remove()
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
+perf_evlist__remove() deletes the evsel from evlist->entries via
+list_del_init() without updating group leadership or member counts:
 
-On 12/4/2026 3:06 AM, Yosry Ahmed wrote:
-> On Thu, Dec 03, 2026 at 09:44:21AM +0800, Mi, Dapeng wrote:
->> On 12/3/2026 5:04 AM, Yosry Ahmed wrote:
->>> On Wed, Dec 2, 2026 at 1:32 AM Mi, Dapeng <dapeng1.mi@linux.intel.com> wrote:
->>>> On 11/24/2026 8:22 AM, Yosry Ahmed wrote:
->>>>> Instead of putting the guest's mediated PMU context on every slowpath
->>>>> VM-Exit, only put it on slowpath VM-Exits if perf has events conflicting
->>>>> with the mediated PMU, i.e. events on mediated-capable PMUs or on PMUs
->>>>> that deliver interrupts like guest PMIs.  Otherwise, leave the guest
->>>>> context loaded while handling slowpath VM-Exits, and put it when the
->>>>> vCPU is put (including when the vCPU task is scheduled out), or when
->>>>> perf reclaims the mediated PMU before accessing it for the host.
->>>>>
->>>>> Saving and restoring the guest's PMU state on every slowpath VM-Exit is
->>>>> expensive.  Below is the throughput (median of 10 x 5s runs) of a CPUID
->>>>> loop in a guest and of netperf TCP_RR between two guests, on AMD Turin
->>>>> and Intel Granite Rapids, with a mediated PMU before (eager) and after
->>>>> (lazy) this change, and without a vPMU.  The rows are without perf
->>>>> events (idle), and with perf events in the guest, in the host, or both:
->>>>>
->>>>>                           Turin                   Granite Rapids
->>>>>                  eager     lazy   no vPMU     eager     lazy   no vPMU
->>>>>   CPUID/s:
->>>>>     idle        547.8K  1688.6K  1816.5K     687.9K  1386.2K  1352.5K
->>>>>     guest perf  483.2K  1484.8K        -     631.6K  1266.7K        -
->>>>>     host perf   342.1K   352.5K        -     418.4K   411.4K        -
->>>>>     both        339.9K   338.4K        -     403.4K   396.2K        -
->>>>>   TCP_RR/s:
->>>>>     idle         43.4K    49.9K    50.4K      12.1K    13.7K    13.8K
->>>>>     guest perf   42.5K    50.0K        -      12.0K    13.7K        -
->>>>>     host perf    39.5K    40.1K        -      11.8K    12.0K        -
->>>>>     both         39.7K    40.0K        -      11.8K    12.0K        -
->>>> The improvement looks promising. The perfmon v6 introduces more PMU MSRs,
->>>> the lazy PMU context switch would contribute more improvement if v6 is
->>>> supported.
->>> Thank you!
->>>
->>>> BTW, is there some performance data for some typical user workloads besides
->>>> these micro benchmarks? Thanks.
->>> Did you have something specific in mind? I used netperf and CPUID
->>> benchmark mostly because I know they generate a lot of VM-Exits, but I
->>> am happy to (try to) run other workloads as well.
->> We usually run some CPU intensive benchmarks, like Geekbench, or heavier
->> SPEC CPU (which are closer to the real CPU workloads) , to measure the CPU
->> performance. According what I know, most of workloads won't generate so
->> much VM-EXITs as these micro-benchmarks do, so the improvement may not be
->> so significant on real workloads.
-> I tried running Geekbench and a SPEC CPU subset, they both don't show a
-> material difference, which is expected because they are CPU-bound and do
-> not generate a lot of (slowpath) VM-Exits. In my runs, the rate of
-> slowpath VM-Exits was <1.5K/s/vCPU.
->
-> I also ran some DB workloads, which should generate more VM-Exits. In my
-> setup (or rather, the LLM's :P), two 16-vCPU VMs use virtio-net and act
-> as a server and a client. I ran Postgres pgbench and Redis memtier. The
-> slowpath VM-Exit rate was between 3K/s/vCPU and 17K/s/vCPU.
->
-> The configurations are as follows:
-> - pgbench read-only (-S -c 16 -j 8, scale 10)
-> - memtier_benchmark (1:10 SET:GET, --pipeline=1, -t 4 -c 4)
->
-> I got the following results (median of 5 x 15s runs, higher is better):
->
-> 		       Turin                          Granite Rapids
->     	        eager   lazy    diff  no vPMU   eager   lazy    diff   no vPMU
-> pgbench -S (TPS):
->   idle          204.5K 213.7K  +4.5%   211.0K   133.8K 152.9K  +14.3%   153.0K
->   guest perf    203.2K 218.1K  +7.3%        -   136.4K 143.2K   +5.0%        -
->   host perf     197.6K 199.9K  +1.1%        -   130.6K 127.6K   -2.4%        -
->   both          195.9K 199.1K  +1.7%        -   126.5K 128.1K   +1.3%        -
-> Redis (ops/s):
->   idle          205.1K 213.2K  +4.0%   215.2K   119.0K 161.6K +35.8%*   129.0K
->   guest perf    199.9K 212.0K  +6.0%        -   128.8K 143.5K +11.4%*        -
->   host perf     185.0K 209.3K +13.2%        -   129.6K 127.4K   -1.7%        -
->   both          192.0K 198.9K  +3.6%        -   137.5K 135.8K   -1.2%        -
->
-> (* Granite Rapids Redis runs were bimodal between ~120K and ~163K ops/s;
->     mean throughput still improved by +8.6% idle and +8.8% guest perf.)
+1. If the removed evsel is a group leader, remaining members in the
+   evlist keep a dangling leader pointer to the detached evsel whose
+   list_head now points to itself. Subsequent group walks such as
+   for_each_group_evsel() in evsel__group_desc() then spin in an
+   infinite loop.
 
-The improvement data is impressive and convincing. Thanks. 
+   This can be triggered directly on hybrid x86 systems (for example,
+   with cpu_core on CPUs 0-15 and cpu_atom on CPUs 16-27):
 
+     $ perf stat -C 0 -e '{cycles,duration_time}' -- true
 
->
-> For these workloads the current eager mediated vPMU switching shows a
-> more significant regression, which is almost fully mitigated by dynamic
-> switching (as long as host perf is not active).
->
-> Of course, the exact benefit depends on the VM configuration (e.g.
-> emulated/paravirtualized I/O vs. device passthrough) and exit rate, and
-> as you noted, it will grow further with more PMU MSRs in future
-> architectures.
+   The parser regroups this into '{cpu_atom/cycles/,duration_time},
+   cpu_core/cycles/', __perf_evlist__propagate_maps() removes
+   cpu_atom/cycles/ because its CPU intersection with -C 0 is empty,
+   leaving duration_time->core.leader pointing to the removed
+   cpu_atom/cycles/, and evlist__check_cpu_maps() hangs forever in
+   evsel__group_desc().
+
+2. If the removed evsel is a non-leader group member, its leader's
+   nr_members is never decremented, leaving stale group sizes.
+
+Update perf_evlist__remove() to dissolve the group (making each
+remaining member its own leader with nr_members = 0) when removing a
+group leader, decrement leader->nr_members when removing a non-leader
+member, and reset the removed evsel's leader and nr_members. Dissolving
+rather than promoting a remaining member avoids promoting a
+non-perf_event_open PMU event (such as duration_time or user_time in
+'{cycles,duration_time,task-clock}') to be the leader of kernel or
+software events, and avoids losing leader-only metadata such as
+group_name.
+
+Add unit tests in tools/lib/perf/tests/test-evlist.c covering direct
+removal and empty-CPU map propagation removal for both group leaders and
+group members.
+
+Fixes: f7e36d02d771 ("libperf: evlist: Fix --cpu argument on hybrid platform")
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+Changes in v2:
+- Dissolve the group (setting each remaining member's leader = self and
+  nr_members = 0) instead of promoting the first remaining member to
+  leader, avoiding promotion of non-perf_event_open tool PMU events to
+  leader of kernel/software events and avoiding lost group_name metadata
+  (Sashiko).
+- Update Fixes: tag to f7e36d02d771 ("libperf: evlist: Fix --cpu
+  argument on hybrid platform") (Sashiko).
+- v1: https://lore.kernel.org/linux-perf-users/20261203221656.1581722-1-irogers@google.com/
+
+ tools/lib/perf/evlist.c            |  16 ++++
+ tools/lib/perf/tests/test-evlist.c | 114 +++++++++++++++++++++++++++++
+ 2 files changed, 130 insertions(+)
+
+diff --git a/tools/lib/perf/evlist.c b/tools/lib/perf/evlist.c
+index c1c5b0684eed..1baa6691d7b6 100644
+--- a/tools/lib/perf/evlist.c
++++ b/tools/lib/perf/evlist.c
+@@ -188,8 +188,24 @@ void perf_evlist__add(struct perf_evlist *evlist,
+ void perf_evlist__remove(struct perf_evlist *evlist,
+ 			 struct perf_evsel *evsel)
+ {
++	struct perf_evsel *pos;
++
+ 	list_del_init(&evsel->node);
+ 	evlist->nr_entries -= 1;
++
++	if (evsel->leader == evsel) {
++		perf_evlist__for_each_evsel(evlist, pos) {
++			if (pos->leader == evsel) {
++				pos->leader = pos;
++				pos->nr_members = 0;
++			}
++		}
++	} else if (evsel->leader) {
++		if (evsel->leader->nr_members > 0)
++			evsel->leader->nr_members--;
++	}
++	evsel->leader = evsel;
++	evsel->nr_members = 0;
+ }
+ 
+ struct perf_evlist *perf_evlist__new(void)
+diff --git a/tools/lib/perf/tests/test-evlist.c b/tools/lib/perf/tests/test-evlist.c
+index 10f70cb41ff1..1403e04ae212 100644
+--- a/tools/lib/perf/tests/test-evlist.c
++++ b/tools/lib/perf/tests/test-evlist.c
+@@ -20,6 +20,7 @@
+ #include <internal/tests.h>
+ #include <api/fs/fs.h>
+ #include "tests.h"
++#include <internal/evlist.h>
+ #include <internal/evsel.h>
+ 
+ #define EVENT_NUM 15
+@@ -571,6 +572,118 @@ static int test_stat_multiplexing(void)
+ 	return 0;
+ }
+ 
++static int test_remove_group_leader(void)
++{
++	struct perf_cpu_map *cpus;
++	struct perf_evlist *evlist;
++	struct perf_evsel *e1, *e2, *e3, *evsel;
++	struct perf_event_attr attr = {
++		.type	= PERF_TYPE_SOFTWARE,
++		.config	= PERF_COUNT_SW_TASK_CLOCK,
++	};
++	int count;
++
++	/* 1. Direct removal of a member and then the leader. */
++	evlist = perf_evlist__new();
++	__T("failed to create evlist", evlist);
++
++	e1 = perf_evsel__new(&attr);
++	e2 = perf_evsel__new(&attr);
++	e3 = perf_evsel__new(&attr);
++	__T("failed to create evsels", e1 && e2 && e3);
++
++	perf_evlist__add(evlist, e1);
++	perf_evlist__add(evlist, e2);
++	perf_evlist__add(evlist, e3);
++	perf_evlist__set_leader(evlist);
++	__T("wrong initial group size", e1->nr_members == 3);
++
++	perf_evlist__remove(evlist, e2);
++	__T("removed member leader not reset", e2->leader == e2 && e2->nr_members == 0);
++	__T("leader nr_members not decremented", e1->leader == e1 && e1->nr_members == 2);
++	__T("remaining member leader changed", e3->leader == e1);
++	perf_evsel__delete(e2);
++
++	perf_evlist__remove(evlist, e1);
++	__T("removed leader not reset", e1->leader == e1 && e1->nr_members == 0);
++	__T("remaining member not dissolved", e3->leader == e3 && e3->nr_members == 0);
++	perf_evsel__delete(e1);
++
++	perf_evlist__delete(evlist);
++
++	/* 2. Leader removal via empty CPU map intersection in propagate_maps. */
++	evlist = perf_evlist__new();
++	__T("failed to create evlist", evlist);
++
++	e1 = perf_evsel__new(&attr);
++	e2 = perf_evsel__new(&attr);
++	e3 = perf_evsel__new(&attr);
++	__T("failed to create evsels", e1 && e2 && e3);
++
++	e1->pmu_cpus = perf_cpu_map__new("1");
++	e2->pmu_cpus = perf_cpu_map__new("0");
++	e3->pmu_cpus = perf_cpu_map__new("0");
++	cpus = perf_cpu_map__new("0");
++	__T("failed to create cpu maps", e1->pmu_cpus && e2->pmu_cpus && e3->pmu_cpus && cpus);
++
++	perf_evlist__add(evlist, e1);
++	perf_evlist__add(evlist, e2);
++	perf_evlist__add(evlist, e3);
++	perf_evlist__set_leader(evlist);
++
++	evlist->has_user_cpus = true;
++	perf_evlist__set_maps(evlist, cpus, NULL);
++
++	count = 0;
++	perf_evlist__for_each_evsel(evlist, evsel) {
++		__T("dangling leader pointer", evsel->leader != e1);
++		count++;
++	}
++	__T("wrong evlist entry count", count == 2);
++	__T("removed leader not reset", e1->leader == e1 && e1->nr_members == 0);
++	__T("first remaining member not dissolved",
++	    e2->leader == e2 && e2->nr_members == 0 && e2->idx == 0);
++	__T("second remaining member not dissolved",
++	    e3->leader == e3 && e3->nr_members == 0 && e3->idx == 1);
++
++	perf_evsel__delete(e1);
++	perf_evlist__delete(evlist);
++	perf_cpu_map__put(cpus);
++
++	/* 3. Member removal via empty CPU map intersection in propagate_maps. */
++	evlist = perf_evlist__new();
++	__T("failed to create evlist", evlist);
++
++	e1 = perf_evsel__new(&attr);
++	e2 = perf_evsel__new(&attr);
++	__T("failed to create evsels", e1 && e2);
++
++	e1->pmu_cpus = perf_cpu_map__new("0");
++	e2->pmu_cpus = perf_cpu_map__new("1");
++	cpus = perf_cpu_map__new("0");
++	__T("failed to create cpu maps", e1->pmu_cpus && e2->pmu_cpus && cpus);
++
++	perf_evlist__add(evlist, e1);
++	perf_evlist__add(evlist, e2);
++	perf_evlist__set_leader(evlist);
++
++	evlist->has_user_cpus = true;
++	perf_evlist__set_maps(evlist, cpus, NULL);
++
++	count = 0;
++	perf_evlist__for_each_evsel(evlist, evsel)
++		count++;
++	__T("wrong evlist entry count", count == 1);
++	__T("leader nr_members not decremented", e1->leader == e1 && e1->nr_members == 1);
++	__T("removed member not reset", e2->leader == e2 && e2->nr_members == 0);
++
++	perf_evsel__delete(e2);
++	perf_evlist__delete(evlist);
++	perf_cpu_map__put(cpus);
++
++	return 0;
++}
++
+ int test_evlist(int argc, char **argv)
+ {
+ 	__T_START;
+@@ -583,6 +696,7 @@ int test_evlist(int argc, char **argv)
+ 	test_mmap_thread();
+ 	test_mmap_cpus();
+ 	test_stat_multiplexing();
++	test_remove_group_leader();
+ 
+ 	__T_END;
+ 	return tests_failed == 0 ? 0 : -1;
+-- 
+2.56.1.915.g69d5ec7298-goog
+
