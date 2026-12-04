@@ -1,131 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407836;
-	b=yfjQD//iQP5zvLvBDYAVyZ2lYiNzyJDhoG5BtXW49OZsIs9shi61bF9/PkZQwYKasJZd
-	 HhCPNTyHplM9e19pkP0lRhTG1a+BF7iKpwVH8W+wb8eypHuXTEhCKatvOfBz6AyeZn+Wz
-	 LpfAVAPYXoXj/qN9klyvEhMEwyFoU9nXhmcSl3tENDHziRxnB/K44ZSdJ6qvqA4WgTeNL
-	 qnYUCcs6+SeqyhDZbLp1gOSjhOT1OUE7JHvtrjzUilBvx4MvIfQDYOiMBFV50Mq7IcWte
-	 S39ZaY1Ir5NkR+RQ2Zlz4eqKMu5VhWSOrIV3HssEGa7FX2E53ihM5uslnel5JLXCWIA==
+	t=1796408088;
+	b=UMXi1tb82Y4BQ/gFz6zawXGgso0Zt3V1KoOXw8ySconIsfltLRXecupi2LXnLoQqhn+j
+	 EKTNUDgU89wd56cHM/WqSLcSDQJPbyGZjrLbZIsUJd84rG4jBWZtiQAQJxlS3ErVJT6C8
+	 CfiB5zU79yCcAB3eQiK8/UZrakEBPuu7gHsr5FHJPFmdN097cHxdw+EtSZlwUbo+tart+
+	 69mrob9NsvHE7nutwpRFrP3oVqvVzRA4TVaRBaBaHCquiztCYYlqRBp0QLRkl07x2OE1O
+	 ae6/1DbpYVnvnfUA0dKvNL3dEuBvIVfBhuA0TwdMBwkrU1mey3hmXGv+VrKfZmvnqyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407836;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=6scetMIt3ZjRO4iMKtRt/heGSVR+7qLXOjVwUfgWtDI=;
-	b=DvT0vtuigqHG1lDazRJQURC2PHg5O+qV8xDUfEXTvud0QcFb+M86eXPstyqFzUd1vydU
-	 NOryCXSVVGiLNXp+6Znbf77JAku74uj6p2OxiJCx2RHu9zhn4CPMRRpDd0r202AZ+ufG/
-	 4pm7S4owKWXPALS3Ft1LKrmSq4OH0PRkJ2+G+mNHAPWiG5fmI/zX7TxgF6dC+uurJTblj
-	 hEnGhMl8gZshtKLvgw8AoUYBNIgN4F09cJ8AxR4LGViUWQeNPImdQIUXPj8ubgOu9Hk+h
-	 LNqMr256BtQnCbpGbBYLYJS+pVUPYrZ14Ubqx5Ovy+OkuGsydd/FgyLFwHaZkR31/lA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408088;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=U2Cgv9Y/OK5Kx0Yn8KGZgTgMq29CCv6oUf9KpUopeZU=;
+	b=iL32a2sJirSAPT93pdwpZA0JgXUk6LUcVM5qQLXWc7cot6YQbFhuiqUI+2gATMVz3QoK
+	 nhhnplnv1s0wp2AYB/Gr/R9MGVOZbHDLKo2+gNYC44yTcMYadVkoPinFpIyQerP+Uzkb9
+	 aZeGmZnaG0Z+Or1jAlx/zeVBCeNXaowlXIciAOOItOBd7kexHsz/tNPxFVdRLOrLxkUiq
+	 tx93E9MzJwwMrU5enI2zm04FDcIKe14CwTTaSMtGk7qssPI9SZko/f+ftHMWUZuQqmuh1
+	 GCvSxPVdp0uAcDyvR4KsjpmyxUcUDF4hOCNejLK1BNQNcJ4AcDoQOyg/FZniIJ370/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=csail.mit.edu;
-	spf=pass smtp.mailfrom=csail.mit.edu;
-	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=RZbjOyCe;
-	arc=none smtp.remote-ip=128.30.2.78
-Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kYDJY9yt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A18EF606A691;
-	Fri,  4 Dec 2026 18:10:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A18EF606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2335606A681;
+	Fri,  4 Dec 2026 18:14:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=RZbjOyCe
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=outgoing.csail.mit.edu; s=test20231205; h=In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
-	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=6scetMIt3ZjRO4iMKtRt/heGSVR+7qLXOjVwUfgWtDI=; t=1796407835; x=1797271835; 
-	b=RZbjOyCenY4fKD/vA83sjTG0T/mdrZxbo6VN9/D1n5jbxbpK6i3Eg0F71mdkjqrVxGyXs2o49Xw
-	AU7FDOzpSNhIT63be0jGFG/8rlKmAc6K6MzDdz0VA+O2K4bCULwoVgI13lIbBgqBopq9fxLhDUVvb
-	caupNQ31WMrlHiarzDQ9QbEdUzT3U8VmsfYMAMByKY0keNnwKm9S1bO/r+SDKjQXp9nC7HVziQqDO
-	igdIGKFCMxMswi52AVo4bJmnugz0U52jclX8mfI62q85ptG87oTp8DexYkqBBduuQbB2Lk4hltZYv
-	d5kJXJ2KiJBGP5TpPXyk43P9eWeBUzCn7SIw==;
-Received: from [49.207.236.45] (helo=csail.mit.edu)
-	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.95)
-	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xZXjJ-006fLB-GH;
-	Fri, 04 Dec 2026 13:09:57 -0500
-Date: Fri, 4 Dec 2026 23:39:36 +0530
-From: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
-To: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>,
-	Michal Simek <michal.simek@amd.com>,
-	Saeed Nowshadi <saeed.nowshadi@amd.com>,
-	Tanmay Shah <tanmay.shah@amd.com>,
-	Tejas Patel <tejas.patel@xilinx.com>,
-	Rajan Vaja <rajan.vaja@xilinx.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
-	Anup Patel <apatel@ventanamicro.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Caleb James DeLisle <cjd@cjdns.fr>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Herve Codina <herve.codina@bootlin.com>,
-	Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Markus Stockhausen <markus.stockhausen@gmx.de>,
-	Sander Vanheule <sander@svanheule.net>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Christian Loehle <christian.loehle@arm.com>,
-	Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Mike Leach <mike.leach@arm.com>,
-	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
-	=?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
-	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Jens Wiklander <jenswi@kernel.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Etienne Carriere <etienne.carriere@linaro.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Zqiang <qiang.zhang@windriver.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>,
-	Mete Durlu <meted@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Palmer Dabbelt <palmer@rivosinc.com>,
-	linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
-	coresight@lists.linaro.org, linux-leds@vger.kernel.org,
-	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
-	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
-	Saurabh Sengar <ssengar@linux.microsoft.com>,
-	Thara Gopinath <tgopinath@linux.microsoft.com>
-Subject: Re: [PATCH 01/14] mailbox/zynqmp, cpu/hotplug: Update name &
- callbacks to match their hotplug states
-Message-ID: <axMB4AifGmzm7tpG@csail.mit.edu>
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-1-32e62361ce1d@csail.mit.edu>
- <8e395964-db20-464e-92e9-6e350a702202@linux.microsoft.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kYDJY9yt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0B5E1F00A1C;
+	Fri,  4 Dec 2026 18:14:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796408088;
+	bh=U2Cgv9Y/OK5Kx0Yn8KGZgTgMq29CCv6oUf9KpUopeZU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kYDJY9ytSrdza3cxQ2GXgRQr/W7rwjzn4Pq5RNntv7+fF1tONF/6VgsmSME/yzT1f
+	 ZOkTATgjMI5lTp3UKMMXHZW9rwBToZayCkKA0wT3lz+xE1HMnbCKshstvXsyyyRVEg
+	 cIMsiylA+vBWCR4nfR0SXd6zTZP3FWLXilfipuCq9F5+KMJ9oFGqs4laJcSXGiewmh
+	 WTwah/oL//rfoyi55+334YwSznsapW7WDT/f6sCw6bvXzgEWp/aQzYoeDhW2ZOJc/E
+	 XvWj8MACUb9RBLzoU3MF/R7wBqK9qdSll/lBxstmgAWv2PRrai029bMMXTC5n++vqE
+	 4LjJLbNjA3LkA==
+Date: Fri, 4 Dec 2026 18:14:40 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Alexandru Elisei <alexandru.elisei@arm.com>
+Cc: maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, 
+	joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, 
+	yuzenghui@huawei.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+	will@kernel.org, mark.rutland@arm.com, linux-perf-users@vger.kernel.org, 
+	catalin.marinas@arm.com, james.clark@linaro.org
+Subject: Re: [RFC PATCH v7 13/28] KVM: arm64: Add SPE VCPU device attribute
+ to set the SPE device
+Message-ID: <axL4rayGF54n9Wpf@pazuzu>
+References: <20260903160623.315525-1-alexandru.elisei@arm.com>
+ <20260903160623.315525-14-alexandru.elisei@arm.com>
+ <auHUUHYtQXg0imDt@gremlin>
+ <awmdZLXCSa8fBtJw@raptor>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -137,36 +65,472 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <8e395964-db20-464e-92e9-6e350a702202@linux.microsoft.com>
+In-Reply-To: <awmdZLXCSa8fBtJw@raptor>
 
-On Fri, Dec 04, 2026 at 11:24:45AM +0530, Prasanna Kumar T S M wrote:
-> 
-> 
-> On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
-> > The SGI setup registers its CPU hotplug callbacks at
-> > CPUHP_AP_ONLINE_DYN, but names the state "mailbox/sgi:starting".
-> > This is misleading because the 'starting' suffix denotes the earlier,
-> > interrupts-disabled STARTING section, and not the ONLINE section.
-> > 
-> > Rename it to "mailbox/sgi:online", following the naming convention
-> > documented in Documentation/core-api/cpu_hotplug.rst.
-> > 
-> > Also, rename the registered CPU hotplug startup and teardown callbacks
-> > to match the states that they are associated with.
-> > 
-> > No functional change intended, except for the update to the name string,
-> > which gets reflected in sysfs output and instrumentation.
-> > 
-> > Fixes: 6ffb1635341b ("mailbox: zynqmp: handle SGI for shared IPI")
-> 
-> This change doesn't introduce any functional change and doesn't fix a bug.
-> Why "Fixes: " is added here, is it intentional? I have same question for all
-> changes in this series.
-> 
+On Fri, Nov 27, 2026 at 03:10:28PM +0000, Alexandru Elisei wrote:
+> Hi Lorenzo,
+>
+> On Wed, Oct 28, 2026 at 01:11:54PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > On Thu, Sep 03, 2026 at 05:06:08PM +0100, Alexandru Elisei wrote:
+> > > To support systems where there is more than one SPE instance, or where not
+> > > all the PEs have SPE, add KVM_ARM_VCPU_SPE_CTRL(KVM_ARM_VCPU_SPE_ID) for
+> > > userspace to set the SPE instance it wants the virtual machine to use.
+> > > Similar to the PMU, it is entirely up to userspace to make sure the VCPUs
+> > > are run only on the physical CPUs which share this SPE instance.
+> >
+> > OK but this is enforced by KVM right? So while it's up to userspace to
+> > ensure affinity, this is checked for and if the user gets it wrong KVM will
+> > bail AFAICT?
+>
+> Yes.
+>
+> >
+> > So I'd probably add something here about what happens if you don't do this
+> > - i.e. 'this is checked on vCPU load via kvm_arch_vcpu_load(), and if the
+> > CPU does not share the SPE instance specified, KVM will eventually error
+> > out to userspace.'
+>
+> Ok.
+>
+> >
+> > >
+> > > If the ioctl is called for multiple VCPUs, userspace must use the same
+> > > SPE identifier for each of the VCPUs.
+> > >
+> > > Signed-off-by: Alexandru Elisei <alexandru.elisei@arm.com>
+> > > ---
+> > >  Documentation/virt/kvm/devices/vcpu.rst | 32 +++++++++
+> > >  arch/arm64/include/asm/kvm_host.h       |  4 ++
+> > >  arch/arm64/include/asm/kvm_spe.h        | 19 ++++++
+> > >  arch/arm64/include/uapi/asm/kvm.h       |  1 +
+> > >  arch/arm64/kvm/arm.c                    | 43 ++++++++++++
+> > >  arch/arm64/kvm/pmu-emul.c               | 11 ++-
+> > >  arch/arm64/kvm/spe.c                    | 90 +++++++++++++++++++++++++
+> > >  7 files changed, 198 insertions(+), 2 deletions(-)
+> > >
+> > > diff --git a/Documentation/virt/kvm/devices/vcpu.rst b/Documentation/virt/kvm/devices/vcpu.rst
+> > > index d30b2f7fec9a..d60dd1daa67f 100644
+> > > --- a/Documentation/virt/kvm/devices/vcpu.rst
+> > > +++ b/Documentation/virt/kvm/devices/vcpu.rst
+> > > @@ -329,3 +329,35 @@ Specifies the Profiling Buffer management interrupt number. The interrupt number
+> > >  must be a PPI and the interrupt number must be the same for each VCPU. Arm
+> > >  recommends 21 as the interrupt number. SPE virtualization requires an in-kernel
+> > >  vGIC implementation.
+> > > +
+> > > +5.2 ATTRIBUTE: KVM_ARM_VCPU_SPE_ID
+> > > +------------------------------------------
+> > > +
+> > > +:Parameters: in kvm_device_attr.addr the address to an int representing the SPE
+> > > +             identifier.
+> > > +
+> > > +:Returns:
+> >
+> > Hmm this is a nit obviously but this is inconsistent from the previous doc
+> > edit which uses 'Returns:' so I think better to choose one and stick with
+> > it :)
+>
+> I have chosen 'Returns:'.
+>
+> >
+> > > +
+> > > +	 =======  =========================================================
+> > > +	 -EBUSY   Virtual machine has already run
+> > > +	 -EFAULT  Error accessing the SPE identifier
+> > > +	 -EINVAL  A different SPE instance already assigned, or no physical
+> > > +                  CPUs found
+> >
+> > With the introduction of kvm_update_supported_cpus() and PMU also using
+> > that, I think you need to add an -EINVAL line to the PMU doc entry too.
+>
+> Will do.
 
-I agree, Fixes tag is not needed for this series; I'll drop it in v2.
+Thanks for all the above!
 
-Thank you!
+>
+> >
+> > > +	 -ENXIO   SPE not supported or not properly configured, or the SPE
+> > > +                  module not loaded
+> > > +	 -ENODEV  KVM_ARM_VCPU_HAS_SPE VCPU feature not set
+> >
+> > Should be KVM_ARM_VCPU_SPE? Looking back I think you also typo'd this in
+> > the previous commit? Very easily done obviously :P
+>
+> Yeah, I kept going back and forth on the names.
 
-Regards,
-Srivatsa
+Thanks, yeah it's very understandable! :)
+
+>
+> >
+> > > +	 =======  =========================================================
+> > > +
+> > > +Required.
+> > > +
+> > > +Request that the VCPU uses the specified SPE instance. The SPE identifier can be
+> > > +read from the 'type' file for the desired SPE instance under /sys/devices (or,
+> > > +equivalent, /sys/bus/event_source). Must be set for at least one VCPU, in which
+> > > +case all the other VCPUs will use the same SPE instance. Once a SPE instance has
+> > > +been set, attempting to set a different one will result in an error.
+> > > +
+> >
+> > I think you need a paragraph here to explain that you must ensure that
+> > physical CPUs assigned to vCPUs must share the same SPE instance, and
+> > failing to do so will result in KVM returning an error when the vCPU is
+> > attempted to be run.
+>
+> Ok.
+>
+> >
+> > > +Similar to KVM_ARM_VCPU_PMU_V3_CTRL(KVM_ARM_VCPU_PMU_SET_PMU), userspace is
+> > > +responsible for making sure that the VCPU is run only on physical CPUs which
+> > > +share the specified SPE instance. If the VCPU has a PMU assigned, and there are
+> >
+> > I think the 'userspace is responsible for making sure that the VCPU is run
+> > only on physical CPUs which share the specified SPE instance' bit can be
+> > hoisted into the suggested paragraph above, leaving this one to focus on
+> > SPE/PMU interactions.
+> >
+> > And I think the SPE-specific bit shouldn't mention a similarity to PMU, I
+> > think that's confusing in itself.
+>
+> Ok.
+>
+> >
+> > > +no physical CPUs which share the same SPE and PMU instance, an error is
+> > > +returned.
+> >
+> > This is overall unclear I think. It starts with 'similar to PMU' then
+> > mentions an actual interaction between PMU/SPE. So, as above, I suggest
+> > separating these two out.
+> >
+> > And here I think you should be a lot clearer about that PMU/SPE
+> > interaction, something like:
+> >
+> > "Both SPE and PMU restrict supported physical CPUs to the subset which
+> > share the selected SPE or PMU instance.
+> >
+> > If both are selected, the subsets must overlap, otherwise there would be no
+> > physical CPU on which the vCPUs could run.
+> >
+> > If this happens, whichever of KVM_ARM_VCPU_SPE_ID or
+> > KVM_ARM_VCPU_PMU_V3_SET_PMU specified it returns -EINVAL.
+> >
+> > Note that the default PMU selected by KVM is not taken into account by this
+> > check, it only applies when a specific PMU instance has been selected via
+> > KVM_ARM_VCPU_PMU_V3_SET_PMU."
+>
+> Ok.
+
+Thanks for this + the above!
+
+>
+> >
+> > > diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+> > > index e7332bd82bf3..10fa223bdbda 100644
+> > > --- a/arch/arm64/include/asm/kvm_host.h
+> > > +++ b/arch/arm64/include/asm/kvm_host.h
+> > > @@ -382,6 +382,7 @@ struct kvm_arch {
+> > >  	 */
+> > >  	unsigned long *pmu_filter;
+> > >  	struct arm_pmu *arm_pmu;
+> > > +	struct kvm_spe kvm_spe;
+> >
+> > I think we can do away with the kvm_ prefix on the value name?
+>
+> I don't see a reason to change it.
+
+It's a nit really, kvm->arch.kvm_spe.spe_dev seems like a mouthful.
+
+>
+> This is an **RFC**, and I would rather we focus on the general approach and on
+> correctness, and leave variable name changes that propagate to almost all
+> remaining patches for when the series stabilizes.
+
+The intent of me reviewing this thoroughly is to get it into non-RFC shape as
+per the cover letter thread :)
+
+I am hoping to save you work in reiterations by dedicating a lot of time to at
+least one really pedantic run-through.
+
+But as above, that's a nit and not the most important thing in the world :)
+
+
+>
+> >
+> > > +};
+> >
+> > This looks a little silly as a one field struct, but presumably because you
+> > add more later. I think worth saying so in the commit message?
+>
+> I don't think it's worth it.
+
+OK!
+
+>
+> >
+> > > +
+> > >  struct kvm_vcpu_spe {
+> > >  	int irq_num;		/* Buffer management interrupt number */
+> > >  };
+> > > @@ -20,10 +25,17 @@ bool kvm_supports_spe(void);
+> > >  #define vcpu_has_spe(vcpu)					\
+> > >  	(vcpu_has_feature(vcpu, KVM_ARM_VCPU_SPE))
+> > >
+> > > +void kvm_spe_destroy_vm(struct kvm *kvm);
+> >
+> > This naming feels weird, reads to me like 'spe, destroy the vm' which is
+> > probably not the intent :P
+>
+> I see your point.
+>
+> >
+> > Maybe just kvm_spe_destroy()?
+>
+> I have changed it to kvm_destroy_vm_spe(kvm).
+
+Thanks!
+
+> > > diff --git a/arch/arm64/include/uapi/asm/kvm.h b/arch/arm64/include/uapi/asm/kvm.h
+> > > index b9e5019181eb..8ffa3e89d38c 100644
+> > > --- a/arch/arm64/include/uapi/asm/kvm.h
+> > > +++ b/arch/arm64/include/uapi/asm/kvm.h
+> > > @@ -448,6 +448,7 @@ enum {
+> > >  #define   KVM_ARM_VCPU_PVTIME_IPA	0
+> > >  #define KVM_ARM_VCPU_SPE_CTRL		3
+> > >  #define   KVM_ARM_VCPU_SPE_IRQ		0
+> > > +#define   KVM_ARM_VCPU_SPE_ID		1
+> > >
+> > >  /* KVM_IRQ_LINE irq field index values */
+> > >  #define KVM_ARM_IRQ_VCPU2_SHIFT		28
+> > > diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+> > > index 763b102dc51f..132df44c3088 100644
+> > > --- a/arch/arm64/kvm/arm.c
+> > > +++ b/arch/arm64/kvm/arm.c
+> > > @@ -336,6 +336,8 @@ void kvm_arch_destroy_vm(struct kvm *kvm)
+> > >  	kfree(kvm->arch.sysreg_masks);
+> > >  	kvm_destroy_vcpus(kvm);
+> > >
+> > > +	kvm_spe_destroy_vm(kvm);
+> > > +
+> > >  	kvm_unshare_hyp(kvm, kvm + 1);
+> > >
+> > >  	kvm_arm_teardown_hypercalls(kvm);
+> > > @@ -612,6 +614,47 @@ void kvm_arch_vcpu_unblocking(struct kvm_vcpu *vcpu)
+> > >
+> > >  }
+> > >
+> > > +int kvm_update_supported_cpus(struct kvm *kvm, cpumask_t *pmu_cpus,
+> > > +			      cpumask_t *spe_cpus)
+> >
+> > This interface is really awkward - it's unclear whether you need to pass
+> > one + other NULL, or both, and what happens in each situation.
+>
+> Yeah, it's not great, I'll try to make it better.
+
+Thanks!
+
+>
+> >
+> > And it turns out that actually you should only specify one of them with the
+> > other NULL as it stands.
+> >
+> > It seems to me SPE vs. PMU is just immaterial here, and you should simply
+> > have:
+> >
+> > int kvm_restrict_supported_cpus(struct kvm *kvm, const cpumask_t *mask)
+> > {
+> > 	lockdep_assert_held(&kvm->arch.config_lock);
+> >
+> > 	if (!cpumask_intersects(kvm->arch.supported_cpus, mask))
+> > 		return -EINVAL;
+> >
+> > 	cpumask_and(kvm->arch.supported_cpus, kvm->arch.supported_cpus, mask);
+> > 	return 0;
+> > }
+> >
+> > Then all the complexity goes away.
+> >
+> > I think it's then simplest to simply disallow re-selection for both SPE and
+> > PMU, returning -EBUSY if they're already selected.
+> >
+> > That way it's very clear-cut - you set these once and only once.
+>
+> I don't think it's a good idea to introduce a potentially userspace breaking
+> change because you don't like the code.
+
+Ack on the uAPI bit, perhaps not worth fiddling about with something that
+might be relied upon.
+
+>
+> If you feel strongly about it, you can send a patch right now to forbid
+> userspace from changing the PMU.
+
+:)))
+
+But I think we can still do better than an allocation/goto/etc. etc.
+
+So adapting the above something like:
+
+int kvm_set_supported_cpus(struct kvm *kvm, const struct cpumask *cpus,
+                           const struct cpumask *other)
+{
+	lockdep_assert_held(&kvm->arch.config_lock);
+
+	if (!other) {
+		cpumask_copy(kvm->arch.supported_cpus, cpus);
+		return 0;
+	}
+
+	if (!cpumask_intersects(cpus, other))
+		return -EINVAL;
+
+	cpumask_and(kvm->arch.supported_cpus, cpus, other);
+	return 0;
+}
+
+...
+
+/* PMU: recompute, so selecting a new PMU keeps working */
+ret = kvm_set_supported_cpus(kvm, &arm_pmu->supported_cpus,
+		kvm_spe_cpus(kvm));	/* NULL if no SPE device */
+
+...
+
+/* SPE: set once so subset whatever is there */
+ret = kvm_set_supported_cpus(kvm, &spe_pmu->supported_cpus,
+		kvm->arch.supported_cpus);
+
+Which I think should cover everything off?
+
+And also it means there's no longer an -ENOMEM to worry about or document
+here which is nice :) and I think the sashiko cpumask_var_t issue is
+resolved by it too.
+
+>
+> [..]
+> >
+> > > +
+> > >  static int kvm_arm_pmu_v3_set_pmu(struct kvm_vcpu *vcpu, int pmu_id)
+> > >  {
+> > >  	struct kvm *kvm = vcpu->kvm;
+> > > @@ -1104,8 +1109,11 @@ static int kvm_arm_pmu_v3_set_pmu(struct kvm_vcpu *vcpu, int pmu_id)
+> > >  				break;
+> > >  			}
+> > >
+> > > +			ret = kvm_pmu_update_supported_cpus(kvm, &arm_pmu->supported_cpus);
+> > > +			if (ret)
+> > > +				break;
+> > >  			kvm_arm_set_pmu(kvm, arm_pmu);
+> > > -			cpumask_copy(kvm->arch.supported_cpus, &arm_pmu->supported_cpus);
+> > > +
+> >
+> > Looks like a stray extra line here?
+>
+> Fixed.
+>
+> >
+> > >
+> > >  			/*
+> > >  			 * Since a specific PMU is explicitly selected,
+> > > @@ -1117,7 +1125,6 @@ static int kvm_arm_pmu_v3_set_pmu(struct kvm_vcpu *vcpu, int pmu_id)
+> > >  				kvm->arch.pmmir_slots =
+> > >  					FIELD_GET(ARMV8_PMU_SLOTS,
+> > >  						  arm_pmu->reg_pmmir);
+> > > -			ret = 0;
+> >
+> > I guess because you assign ret above (and if non-zero bail) you don't need
+> > to reset here, but probably worth keeping just to be really clear as to
+> > intent?
+>
+> Ok.
+
+Thanks for above bits! :)
+
+> > > +{
+> > > +	struct arm_spe_pmu *spe_pmu;
+> > > +
+> > > +	guard(mutex)(&spe_pmus_lock);
+> > > +
+> > > +	spe_pmu = kvm->arch.kvm_spe.spe_pmu;
+> > > +	if (!spe_pmu)
+> > > +		return;
+> > > +
+> > > +	module_put(spe_pmu->pmu.module);
+> >
+> > Does spe_pmus_lock (hopefully spe_instances_lock in future :P) need to be
+> > held over module_put()? Seems unnecessary.
+>
+> Looks alright to me.
+
+What is the lock protecting over module_put()? I thought only the spe_pmus list
+which isn't touched there is it?
+
+>
+> >
+> > > +}
+> > > +
+> > > +bool kvm_spe_pmu_set(struct kvm *kvm)
+> >
+> > See comments above re: naming.
+> >
+> > > +{
+> > > +	return !!kvm->arch.kvm_spe.spe_pmu;
+> >
+> > This !! is unnecessary. The conversion to bool handles it for you.
+>
+> Ok.
+
+Thanks!
+
+> > > +	struct spe_pmu_entry *entry;
+> > > +
+> > > +	if (kvm_vm_has_ran_once(kvm))
+> > > +		return -EBUSY;
+> > > +
+> > > +	guard(mutex)(&spe_pmus_lock);
+> > > +
+> > > +	list_for_each_entry(entry, &spe_pmus, link) {
+> > > +		if (entry->spe_pmu->pmu.type == spe_id) {
+> > > +			spe_pmu = entry->spe_pmu;
+> > > +			break;
+> > > +		}
+> > > +	}
+> > > +
+> > > +	if (!spe_pmu)
+> > > +		return -ENXIO;
+> > > +
+> > > +	existing_spe_pmu = kvm_spe->spe_pmu;
+> > > +	if (existing_spe_pmu) {
+> > > +		if (existing_spe_pmu != spe_pmu)
+> > > +			return -EINVAL;
+> >
+> > This really should be -EBUSY for consistency I think.
+>
+> Consistency with what?
+
+With how 'already configured, can't change it' errors are reported
+elsewhere. SET_PMU returns -EBUSY when a filter has been set for a
+different PMU, and this attribute itself returns -EBUSY once the VM has
+run, so this is inconsistent.
+
+It also matters for userspace to differentiate between failure states -
+EINVAL means both 'a different SPE device is already assigned' and 'no
+physical CPUs in common', returning -EBUSY for the first one solves that.
+
+> >
+> > Assuming you are on board with the suggested rework, I feel like this patch
+> > needs splitting up into:
+>
+> I'm not going to risk breaking userspace, and without that I don't see the need
+> to create a separate patch to introduce a one line helper.
+
+The suggested helper is >1 line and eliminates a bunch of code including
+allocation and a goto.
+
+With the suggested code above adapted to your uAPI comment it reduces ~48
+lines down to 16 and also eliminates an unnecessary allocation, and tricky
+failure paths as a result.
+
+Sorry if I didn't make it clear that this was the point of that!
+
+--
+Cheers, Lorenzo
