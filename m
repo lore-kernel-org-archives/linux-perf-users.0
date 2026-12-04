@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387992;
-	b=jH2+AOaQckO7AbYO+oVpKbDlL1xYuh89LVUJvH8ay3C4bIsa278X9X8ypB3fxcg3Qcz3
-	 Wb8G7kEQwHGqJLlPN/oaQ2CA8WcVIrVMX3gRfCX0/1lQqea1NZqf7MG2xpZD8tawTFwgI
-	 bthSLmR4gcW82bTOVOOpDRk0jPitBYGfwBdTGoa8qx+xl5JKw5Kz79y504W9lEQ7dtwl3
-	 jKu45YGS1V38zquye3C/iBFkm/+qSxlkm3QLXPdRjO3Bp/eFNYAO4CzKMIdS/+SgsRGsB
-	 mJoKaM64uKObrXjue6MpzFDq+B6J+9brmPygqosbcMz3nV10scNAR7tzZrmAhvAbd7g==
+	t=1796387995;
+	b=ZFcN3cz7bOkQSxa8dZuxMgu2tfn/CcwBTSFb73hWSEN4oD9UFduDseEoUNCN+8P5y9Et
+	 fhIVGfnJdpd2U/nhreE6iEUIcKIDczYXyPfbicthT3uesFLzR0XLwb6V94mU5958RPUZY
+	 0tnax0p+BC/5K9erJl59R0gDWj7zU0TVMa6rwyhuv4ryhKRz99O/kHARFyLcptV8f73/e
+	 c4wda0HVVAy+HUg1cf5e7KbL+1D9qAQ9Z9y5Sp/RAPDPEjxSKZ587E11RAdyhO4ew2d99
+	 on8a0P51s/z/gulrkxDcbeIXmTVSO7LN9vCzYxOaMhTLqJyDkmK2jAEr+6FH2Bq9Z+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387992;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=HgOCQj9kSdOQDTMlzKjL67uLwi71j0Z320lPd6OlGBE=;
-	b=vmqDAckIDvuKWLbtTeCvD6QpUD4OkotaZgVsFcCNu5z3I63ThA3B9fivEK3Yt7cfunLB
-	 +iejvdIA/Y4HlntvOH1mHjBfZBea5MKX0RWAvSHZWfeByZDK8d2SMViupHwLXR8dn1OuL
-	 CHCk4G3p7NI5qT5f+a6oocVgLiiChO9euslYnyBDNSGGuL724mE8SE1CBOq2RnvHgBDsq
-	 DsEM68zD1iIOtWx9kp0zbIcj1Mqmquap9/a4LPkvkIFcpzhGlEgMg653ekJb+ekJ19E1R
-	 gZx7BPq07RoQUjVtfxXLSYwCfHwZ3Uf9KOjojh4JS+20bEllMaILFdeny8aOYsCCA0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387995;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=im0hMIkpTEYMcpZ8VGz4ik5jluaiuyHnHe44m7tXjg8=;
+	b=n5oN1cHqyF4N8FngcaIXFBj1DuBpNnDrD7CMXDEavnecnAoPI4oHJCeJOfgeSGHG5z/y
+	 XtBZoiWYrP9KKF9q1kTbb1gRROCo7ganVn2QzQcizhxe35yQXzro4iKZ6Cb4u4RISlbNa
+	 ffAUoUceBq8Y3t2Cp7sO8cvMGHm4/lJSPz1jsFb2Tx745C5sVxOoF767dow63uYPzxVH3
+	 CWuZp0QjdsP1rdoL2HxU5WMYpqpNib7WymNCa0gJZDB8LOjFhqnzC/XVuwdpZIYJ2Y+j4
+	 wc4EgOsTX/W+Yu1SfcyddeoAlCPaybO1iUjeNJtWBqLd9nx7Mn8UqCdaKSU1zEUcLoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b3ESE5jy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oL2N+iJX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5FF8606A332
-	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 12:39:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5757606A33F
+	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 12:39:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b3ESE5jy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 527FF1F000C2;
-	Fri,  4 Dec 2026 12:39:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oL2N+iJX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A116C1F00A0E
+	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 12:39:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796387992;
-	bh=HgOCQj9kSdOQDTMlzKjL67uLwi71j0Z320lPd6OlGBE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=b3ESE5jy8H3Z7vqpfwUuYobdXbxgswHtTaJhdzhC+ashIq+1v3BUr5aVqATyIcqsB
-	 XjdMicBHc2kShLAx8ms6aEAxq57iHPr3QfwpQ785h9N/KY/oIBItpEj+0aM53k5nAT
-	 A2mwvJ5D9tA8ffMpfGk1644sP2z+vThzPCyoUmrIr27xCT64bwJio+DGRLd1A33pNI
-	 8swS3bGmOUWqoKgY2lAD/dqZAOT71qirdUfR489IZdZP0//baQkXRk+i9L3mkDaGAz
-	 z1bV33ZHbZ7zlsnm+Zz7g0XNEPeE//7xd3fY58+dKbhOPuxrlA1slVeGvzGTc0zVzo
-	 DyOHzEdd/0/qw==
-Message-ID: <sashiko-outbox-249819@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 5/7] perf: Assemble split thread maps in script and
- stat report
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Leo Yan" <leo.yan@arm.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261204-perf_fix_large_threads-v2-5-a6c077f3037d@arm.com>
-References: <20261204-perf_fix_large_threads-v2-0-a6c077f3037d@arm.com>
- <20261204-perf_fix_large_threads-v2-5-a6c077f3037d@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 12:39:51 +0000
+	s=k20260515; t=1796387995;
+	bh=im0hMIkpTEYMcpZ8VGz4ik5jluaiuyHnHe44m7tXjg8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=oL2N+iJX1aj1XeWYwZ7chJXRMh8Y5+fOT3VcN9MTHZJW0a/XePoDaPHeuGEBOtI8N
+	 KrpKPxQ5TrJcNmGOnpHqjeqma7nzdy2SvwrTWfKCMm5fHuz+bSRpCJRfzJvE59dL7V
+	 pU8fZPxjQ0kdTZ2WvJxgyo9Xm8shCxYek5X3+FCGw0KsRq8Jm7oLPTFH1I1sKjcXE7
+	 UhEyrewx7/UApCcC7AsnE9ckVqIcOws9YsbdM/CR7OmrKxM3Mo39SFIwM5TttUCQeX
+	 617mAu6iRVkx/PQjDLzVN5bd5VW4ntRDx/JanJPI2KkUxMAnmxAA0gBx2q+4BSJQwj
+	 XHpnPXpDIzB0A==
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3adfcafaabbso5338241fa.3
+        for <linux-perf-users@vger.kernel.org>; Fri, 04 Dec 2026 04:39:55 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH6npjz7e2Al7leQwhNSNBlzgH/uSRNwerVYnd7ytR2hrQSEOrKeq9cnqMD4K1VtOErwpr6VI+37P+aBOxZgVax@vger.kernel.org
+X-Gm-Message-State: APuU4Z+NdA87JdNW3snjZLivu+rzZpmNMYxCE7HTS2cw73oxjOddy+Ne
+	cWx7DX2sLGg+pmMFa9JBhYzIUB/LYhhA/norLa9AdNR8QAbNlMJhge7x6shMD5V9nAfC2tlXypf
+	tpgyvRXCvZFIeVFp70eLtk3rxz8OEea0=
+X-Received: by 2002:a05:6512:3c92:b0:5c1:4974:c15e with SMTP id
+ 2adb3069b0e04-5c3861c9e26mr561455e87.52.1796387992758; Fri, 04 Dec 2026
+ 04:39:52 -0800 (PST)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,85 +58,166 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu> <20261204-fix-cpuhp-state-names-v1-5-32e62361ce1d@csail.mit.edu>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-5-32e62361ce1d@csail.mit.edu>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 4 Dec 2026 13:39:39 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0hSV4Pu8oopww_pvrfXLtBVmZvG1NS6+cTdXfgE76RgQw@mail.gmail.com>
+X-Gm-Features: Aa3M54rIIP06jYka1nodIcMnd9jQiS99LO3HOgJF5Y_Q686NBBlf4SHoHehmnIk
+Message-ID: <CAJZ5v0hSV4Pu8oopww_pvrfXLtBVmZvG1NS6+cTdXfgE76RgQw@mail.gmail.com>
+Subject: Re: [PATCH 05/14] cpuidle, cpu/hotplug: Update name & callbacks to
+ match their hotplug states
+To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>, 
+	Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
+	Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
+	Anup Patel <apatel@ventanamicro.com>, Conor Dooley <conor.dooley@microchip.com>, 
+	Caleb James DeLisle <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Herve Codina <herve.codina@bootlin.com>, 
+	Chris Packham <chris.packham@alliedtelesis.co.nz>, 
+	Markus Stockhausen <markus.stockhausen@gmx.de>, Sander Vanheule <sander@svanheule.net>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Sudeep Holla <sudeep.holla@kernel.org>, 
+	Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Christian Loehle <christian.loehle@arm.com>, Anup Patel <anup@brainfault.org>, 
+	Atish Patra <atishp@rivosinc.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Mike Leach <mike.leach@arm.com>, James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Yeoreum Yun <yeoreum.yun@arm.com>, 
+	Radu Rendec <radu@rendec.net>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>, 
+	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+	Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba <lukasz.luba@arm.com>, 
+	Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
+	Etienne Carriere <etienne.carriere@linaro.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>, 
+	Mete Durlu <meted@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
+	linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
+	coresight@lists.linaro.org, linux-leds@vger.kernel.org, 
+	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, 
+	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, 
+	Prasanna Kumar T S M <ptsm@linux.microsoft.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, 
+	Thara Gopinath <tgopinath@linux.microsoft.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] perf: integer overflow in xyarray__new() with split thread
-  maps
---
+On Thu, Dec 3, 2026 at 8:18=E2=80=AFPM Srivatsa S. Bhat (Microsoft)
+<srivatsa@csail.mit.edu> wrote:
+>
+> The PSCI and RISC-V SBI idle drivers register their hotplug callbacks at
+> CPUHP_AP_CPU_PM_STARTING, but both state names end in ':online'.
+> This state belongs to the STARTING section, whose callbacks run with
+> interrupts disabled, not to the ONLINE section.
+>
+> Change both suffixes to ':starting', following the naming convention
+> documented in Documentation/core-api/cpu_hotplug.rst.
+>
+> Also, rename the registered CPU hotplug startup and teardown callbacks
+> to match the states that they are associated with.
+>
+> No functional change intended, except for the update to the name string,
+> which gets reflected in sysfs output and instrumentation.
+>
+> Fixes: 9c6ceecb6541 ("cpuidle: psci: Support CPU hotplug for the hierarch=
+ical model")
+> Fixes: 6abf32f1d9c5 ("cpuidle: Add RISC-V SBI CPU idle driver")
 
-commit 5da116763d7a7d4ff839c7c950a57030bfbeb322
-Author: Leo Yan <leo.yan@arm.com>
+These two drivers are maintained by different people, so it would be
+good to send separate patches for them unless you want the series to
+be routed together.
 
-perf: Assemble split thread maps in script and stat report
-
-This commit adds thread_map__append_event() to assemble split thread map
-records in perf script and perf stat report, keeping the thread map
-private until the final record arrives before publishing it to the evlist
-and allocating counter stats.
-
-> diff --git a/tools/perf/util/thread_map.c b/tools/perf/util/thread_map.c
-> index 918ab31802320..4b3e0cd022fb7 100644
-> --- a/tools/perf/util/thread_map.c
-> +++ b/tools/perf/util/thread_map.c
-> @@ -336,28 +336,57 @@ void thread_map__read_comms(struct perf_thread_map =
-*threads)
->  		comm_init(threads, i);
+> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+> ---
+>  drivers/cpuidle/cpuidle-psci.c      | 10 +++++-----
+>  drivers/cpuidle/cpuidle-riscv-sbi.c | 10 +++++-----
+>  2 files changed, 10 insertions(+), 10 deletions(-)
+>
+> diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psc=
+i.c
+> index 3c48876aef85..fbb349a53591 100644
+> --- a/drivers/cpuidle/cpuidle-psci.c
+> +++ b/drivers/cpuidle/cpuidle-psci.c
+> @@ -119,7 +119,7 @@ static int psci_enter_s2idle_domain_idle_state(struct=
+ cpuidle_device *dev,
+>         return __psci_enter_domain_idle_state(dev, drv, idx, true);
 >  }
-> =20
-> -static void thread_map__copy_event(struct perf_thread_map *threads,
-> -				   struct perf_record_thread_map *event)
-> +int thread_map__append_event(struct perf_thread_map **map,
-> +			    const struct perf_record_thread_map *event)
+>
+> -static int psci_idle_cpuhp_up(unsigned int cpu)
+> +static int psci_idle_cpu_starting(unsigned int cpu)
 >  {
-> -	unsigned i;
-> +	struct perf_thread_map *threads =3D *map;
-> +	bool new_map =3D !threads;
-> +	u64 old_nr =3D threads ? threads->nr : 0, nr, i;
-> =20
-> -	threads->nr =3D (int) event->nr;
-> +	/*
-> +	 * Trust event->nr to describe chunks of a valid thread map, whose total
-> +	 * count and allocation size are representable without overflow.
-> +	 */
-> +	nr =3D old_nr + event->nr;
-
-[Severity: Medium]
-Can unbounded thread counts across split PERF_RECORD_THREAD_MAP records
-overflow the allocation size in xyarray__new()?
-
-Before this patch, a single PERF_RECORD_THREAD_MAP record held at most
-2,729 threads, keeping xyarray__new() below 2^32 bytes even at 32,768
-CPUs.  Split records remove that ceiling, so set_maps() ->
-evlist__alloc_stats() -> perf_counts__new() -> xyarray__new() can overflow:
-
-tools/lib/perf/xyarray.c:xyarray__new() {
-	size_t row_size =3D ylen * entry_size;
-	struct xyarray *xy =3D zalloc(sizeof(*xy) + xlen * row_size);
-
-	if (xy !=3D NULL) {
-		xy->entry_size =3D entry_size;
-		xy->row_size   =3D row_size;
-		xy->entries    =3D xlen * ylen;
-		xy->max_x      =3D xlen;
-		xy->max_y      =3D ylen;
-	}
-}
-
-On 32-bit builds, xlen * row_size wraps size_t at 3,277 threads across
-two records (with 32,768 CPUs and 40-byte struct perf_counts_values),
-producing an undersized buffer while max_x and max_y stay large.
-
-Subsequent PERF_RECORD_STAT events then pass xyarray__entry() bounds
-checks in perf_event__process_stat_event() and write out of bounds on
-the heap.
-
-On 64-bit builds, xlen * ylen overflows signed 32-bit int at 65,536
-threads (with 32,768 CPUs), sign-extending xy->entries to a huge size_t
-in xyarray__reset().
-
-Adding overflow checks in xyarray__new() would protect both paths.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-perf_fix_l=
-arge_threads-v2-0-a6c077f3037d@arm.com?part=3D5
+>         struct device *pd_dev =3D __this_cpu_read(psci_cpuidle_data.dev);
+>
+> @@ -133,7 +133,7 @@ static int psci_idle_cpuhp_up(unsigned int cpu)
+>         return 0;
+>  }
+>
+> -static int psci_idle_cpuhp_down(unsigned int cpu)
+> +static int psci_idle_cpu_dying(unsigned int cpu)
+>  {
+>         struct device *pd_dev =3D __this_cpu_read(psci_cpuidle_data.dev);
+>
+> @@ -208,9 +208,9 @@ static void psci_idle_init_cpuhp(void)
+>         int err;
+>
+>         err =3D cpuhp_setup_state_nocalls(CPUHP_AP_CPU_PM_STARTING,
+> -                                       "cpuidle/psci:online",
+> -                                       psci_idle_cpuhp_up,
+> -                                       psci_idle_cpuhp_down);
+> +                                       "cpuidle/psci:starting",
+> +                                       psci_idle_cpu_starting,
+> +                                       psci_idle_cpu_dying);
+>         if (err)
+>                 pr_warn("Failed %d while setup cpuhp state\n", err);
+>  }
+> diff --git a/drivers/cpuidle/cpuidle-riscv-sbi.c b/drivers/cpuidle/cpuidl=
+e-riscv-sbi.c
+> index eacffd4c02fe..94e9c54ebdd6 100644
+> --- a/drivers/cpuidle/cpuidle-riscv-sbi.c
+> +++ b/drivers/cpuidle/cpuidle-riscv-sbi.c
+> @@ -144,7 +144,7 @@ static int sbi_enter_s2idle_domain_idle_state(struct =
+cpuidle_device *dev,
+>         return __sbi_enter_domain_idle_state(dev, drv, idx, true);
+>  }
+>
+> -static int sbi_cpuidle_cpuhp_up(unsigned int cpu)
+> +static int sbi_cpuidle_cpu_starting(unsigned int cpu)
+>  {
+>         struct device *pd_dev =3D __this_cpu_read(sbi_cpuidle_data.dev);
+>
+> @@ -154,7 +154,7 @@ static int sbi_cpuidle_cpuhp_up(unsigned int cpu)
+>         return 0;
+>  }
+>
+> -static int sbi_cpuidle_cpuhp_down(unsigned int cpu)
+> +static int sbi_cpuidle_cpu_dying(unsigned int cpu)
+>  {
+>         struct device *pd_dev =3D __this_cpu_read(sbi_cpuidle_data.dev);
+>
+> @@ -175,9 +175,9 @@ static void sbi_idle_init_cpuhp(void)
+>                 return;
+>
+>         err =3D cpuhp_setup_state_nocalls(CPUHP_AP_CPU_PM_STARTING,
+> -                                       "cpuidle/sbi:online",
+> -                                       sbi_cpuidle_cpuhp_up,
+> -                                       sbi_cpuidle_cpuhp_down);
+> +                                       "cpuidle/sbi:starting",
+> +                                       sbi_cpuidle_cpu_starting,
+> +                                       sbi_cpuidle_cpu_dying);
+>         if (err)
+>                 pr_warn("Failed %d while setup cpuhp state\n", err);
+>  }
+>
+> --
+> 2.43.0
+>
