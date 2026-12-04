@@ -1,81 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.1.125
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409022;
-	b=jLf73ocS4s6Vfteh0qc+v5hRjWtLWYVKZenXQYSWVtqgPZtAhRd2X+OAxCCjjtJukx+u
-	 XEselb5Bmi7nsE7JzXEvLvGA/PNVi92oXKzbViZaMv8hES1maghwtNOweAHEFfKtgCN/v
-	 KnvXzqoHJ2ZKT5cjSDYX+TBGNkI4Sbi5wtdLgNB4VcVlkc+EzrejAsUrxvZ8hASEAneN0
-	 NIuJZug+iQxoZdOfXjrfif+Qu1kaMGV5GXiBs2zw/12DKWry/JljySFKvBngvPnbfdcaQ
-	 4IRXwDPSEuuzy7RJBJZ0BXg95CqO6A3SAR4AuvYvGAPRyVu6h645o7F3SK5+9kT72zQ==
+	t=1796409189;
+	b=M1tMlzyLe2VUALj8M0wH4xbRSdT0D3pAWgHd1YJJuZZnJ8JkndYucg8S5MnPIBiITCO6
+	 gQjds2I3AvwSnf86o7F+Zf9cnyWuFjzI23qDb2qvs0v3kaQwQ+OTXP10qWT6g4A1FTBV1
+	 RjyF2NMvK7M9CxpK4nv0XnJ3Fl499rDJrV3NuU7L/AAXWxofAtZNF9rgPYr++lpsnK1vZ
+	 YFeUQt6us/mvAO9Sz0JRogcqRXcp9Oa7THn5vE6s5Pwvva6bHVZeJF7Yc/iiJI1lVhdKk
+	 KBcGJsgxJksxyUafXeToNngCP0w2tRje+eZ0+rdAj0O08eLxVJWH/wBUk8Jl1yk7Htg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409022;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=Duh7PPCxkm+3wMWKfcnOR7WjfiaND3y1zDKilurEhFc=;
-	b=C93hs3Qdim7bzG8fd5SIHVtwE/mYHHhmIM6K3fmLDnBokxoYX2alPpR6dSCA/t6pOhhK
-	 xMfZYzHOnp9DV4VZA5KU0C7X0PYS1dxuHfo/ZAqktxZ4PZOqHXv7wKIsPonVK2vGSS6ka
-	 PyYIJC9npYIDcZxFb7x/T+YXFr9NFhgWqrRQ5svmbK/zWJInq+T4SssudiCdTUd52NRQ+
-	 eZcHbS62a8mBnyEOa5aoddkuegY3XtsVYwV9JMAilY/mZiJoDGKAvOfMbnUU5EsT6u1DZ
-	 VkBVyj151cFIh3OLrwwgy0jmXYH/9SVfodXKVHXgrRfB+aW8T6hVrMipxoZn/hEGGcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409189;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xT/h5Yq0zii0HdRG5cpM3Njd9fgaRdLBIdEzafr54UA=;
+	b=X+9x6bVJru/5eemYNV+21kGeeTMsnoI4g+rzV/EW0QuKnVNCa8GED1/i2o71xiZ3D6dE
+	 WZuiFtgSq73DPNqiHEIcGWk23K7Ega4rhRssHUL28S6vR+W6YI2UrZyXkPgYLRWqepdfP
+	 7ldPQaCyKNuVWX67SAkQX4c4PRFmFvzxH+HokxDclCjx69PmnEBvjI5+UfURFHRNTE8a5
+	 t7uj9OWW/q8giAQyOo1kZw43MSq2mNqdgOCPXbfuwEv0adwGlzA/rlDOY0BGreyYdZJqk
+	 Qcd2hyNenNmhr7C7AissImUUb6JNz2ockHV7xR2u92v9SJQGGu2bQeVOqNyOfo7vx2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.de;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=KBYG5zei;
-	arc=none smtp.remote-ip=44.246.1.125
-Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.1.125])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bp1a1/Nf";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C966B606A334;
-	Fri,  4 Dec 2026 18:30:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C966B606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3006606A322;
+	Fri,  4 Dec 2026 18:33:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=KBYG5zei
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1796409021; x=1827945021;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=Duh7PPCxkm+3wMWKfcnOR7WjfiaND3y1zDKilurEhFc=;
-  b=KBYG5zeilCHCD1vf7c27/I1TOSFPqCPUQxNQ/GuEzcvBmoAb24orqXG+
-   9bewkRlLFTfYhro1Pk1j1ZNQxnZns01IA3ceX9lJNPi1rSKXWT2hs01V+
-   APicdFekGArX8JAYjo7fqNy0VEomPPxMq1sKLP/PKH4Z6Vf+8xIubC4cd
-   v2ctpPGn82c6ig7CZkxn/toH33COdI7hIMPIZVU9FA0kgPxY1Ne0LH1uL
-   jcWBE/PknJbdo+KXwuosckhFKNk5pmESveRocnvizmjULfbs8GN7Q380T
-   +FT9iPN2myYZGH1ouMOnK6VNv6EeF9+0F4KLprr7e4LPADTOpb3fKdHuZ
-   Q==;
-X-CSE-ConnectionGUID: 0EeDyAlkQm+UrwknnBVsGA==
-X-CSE-MsgGUID: lXExDD7QRl216TuTA45x1Q==
-X-IronPort-AV: E=Sophos;i="6.29,78,1794873600"; 
-   d="scan'208";a="35924080"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:30:18 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:20368]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.11.100:2525] with esmtp (Farcaster)
- id a2e3095b-5f26-45f6-a23d-1f981deeed65; Fri, 4 Dec 2026 18:30:18 +0000 (UTC)
-X-Farcaster-Flow-ID: a2e3095b-5f26-45f6-a23d-1f981deeed65
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Fri, 4 Dec 2026 18:30:17 +0000
-Received: from dev-dsk-ayubjon-1b-10c4b89e.eu-west-1.amazon.com
- (10.253.64.208) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Fri, 4 Dec 2026
- 18:30:16 +0000
-From: Ayubjon Qosimov <ayubjon@amazon.de>
-To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>
-CC: <linux-arm-kernel@lists.infradead.org>,
-	<linux-perf-users@vger.kernel.org>, <nh-open-source@amazon.com>,
-	<linux-kernel@vger.kernel.org>
-Subject: [PATCH] arm64: hw_breakpoint: Reset the debug registers on all CPUs at once
-Date: Fri, 4 Dec 2026 18:30:14 +0000
-Message-ID: <20261204183014.79514-1-ayubjon@amazon.de>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bp1a1/Nf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02D341F00A07;
+	Fri,  4 Dec 2026 18:33:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796409189;
+	bh=xT/h5Yq0zii0HdRG5cpM3Njd9fgaRdLBIdEzafr54UA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bp1a1/NfcT/w9QNMsqBEFDejSGQrxFfDxSc1KJfmhxff+yp1TDlPADXOcbqIgcOIJ
+	 zPqjZxtTYLk4zGHCk9YrusQTl7ZTn97CLhvfzt4EiPln/olJf+Aopko070xtuG8c6i
+	 Ysl8PNTMfh23kzs0caCXT3QrgWAGwCtnjg4+RWtmfqAJgOsSkrbtOMSZNBO0AFbI82
+	 QlL2j4MU4xLN1JplnUz71/izdVO3fzyyikPcs7m0H7bPVeaypoMC6C93sldjWUUBee
+	 gyK9723v8v+bFGrW9zlIUboHzSbQm0Gy1Cx9O41Noj62QT5lZI9VlWMnZbm+iIk1Ir
+	 FXYMz9VYD9s/A==
+Date: Fri, 4 Dec 2026 18:33:02 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Alexandru Elisei <alexandru.elisei@arm.com>
+Cc: maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, 
+	joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, 
+	yuzenghui@huawei.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+	will@kernel.org, mark.rutland@arm.com, linux-perf-users@vger.kernel.org, 
+	catalin.marinas@arm.com, james.clark@linaro.org, Sudeep Holla <sudeep.holla@arm.com>
+Subject: Re: [RFC PATCH v7 12/28] KVM: arm64: Add SPE VCPU device attribute
+ to set the interrupt number
+Message-ID: <axME_7VTdoPpdNlH@pazuzu>
+References: <20260903160623.315525-1-alexandru.elisei@arm.com>
+ <20260903160623.315525-13-alexandru.elisei@arm.com>
+ <ateEKZC3pjL6Sjrq@gremlin>
+ <awmchdW0FRpDWA7R@raptor>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -85,81 +63,131 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awmchdW0FRpDWA7R@raptor>
 
-arch_hw_breakpoint_init() runs after SMP bringup, so cpuhp_setup_state()
-invokes hw_breakpoint_reset() on each online CPU in turn: it kicks that
-CPU's hotplug thread and waits for it to finish before moving on to the
-next one. The time grows linearly with the number of CPUs, and most of
-it is spent where accesses to the debug registers trap to a hypervisor:
-in a 96-vCPU KVM guest the initcall takes about 1.0 ms, around 10 us
-per CPU.
+On Fri, Nov 27, 2026 at 03:06:45PM +0000, Alexandru Elisei wrote:
 
-This is on the boot path of a kernel started by kexec with Kexec
-HandOver for a live update (Documentation/core-api/liveupdate.rst),
-where the preserved workloads stay paused until the new kernel is up.
+(Thanks for all the above, trimming mail to make it easy to parse :)
 
-Reset the online CPUs with a single on_each_cpu() call instead, so that
-they all run the reset at the same time, with interrupts disabled as in
-the STARTING callback, and register the callback for CPUs that come up
-later with cpuhp_setup_state_nocalls_cpuslocked(). With the hotplug
-lock held across both, no CPU can come up in between and every online
-CPU is past the STARTING states, so the same CPUs are reset as before.
+> > > diff --git a/arch/arm64/kvm/spe.c b/arch/arm64/kvm/spe.c
+> > > index fe45ad4c703a..dd5f80318ba4 100644
+> > > --- a/arch/arm64/kvm/spe.c
+> > > +++ b/arch/arm64/kvm/spe.c
+> > > @@ -59,17 +59,99 @@ bool kvm_supports_spe(void)
+> > >  	return !list_empty(&spe_pmus);
+> > >  }
+> > >
+> > > +static bool kvm_spe_irq_is_valid(struct kvm *kvm, int irq)
+> > > +{
+> > > +	struct kvm_vcpu *vcpu;
+> > > +	struct kvm_vcpu_spe *vcpu_spe;
+> > > +	unsigned long i;
+> > > +
+> >
+> > Maybe worth a small comment:
+> >
+> > 	/* Every vCPU must have either the same or no IRQ set. */
+>
+> I think that's misleading, because someone reading that might get the idea
+> that it is allowed for a VCPU not to have an interrupt number set. I think
+> the documentation is enough.
 
-In the 96-vCPU KVM guest on a Graviton4 host, arch_hw_breakpoint_init()
-goes from about 1.0 ms to 0.085 ms (13 boots each).
+Fair point! :)
 
-Signed-off-by: Ayubjon Qosimov <ayubjon@amazon.de>
----
-The same could be done for every STARTING state in the CPU hotplug core,
-since STARTING callbacks cannot fail. I kept the change local to this
-file, but can look at kernel/cpu.c instead if that is preferred.
----
- arch/arm64/kernel/hw_breakpoint.c | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+> > >  int kvm_spe_set_attr(struct kvm_vcpu *vcpu, struct kvm_device_attr *attr)
+> > >  {
+> > > +	struct kvm_vcpu_spe *vcpu_spe = &vcpu->arch.vcpu_spe;
+> > > +	struct kvm *kvm = vcpu->kvm;
+> > > +
+> > > +	lockdep_assert_held(&kvm->arch.config_lock);
+> > > +
+> > > +	if (!vcpu_has_spe(vcpu))
+> > > +		return -ENODEV;
+> > > +
+> > > +	switch (attr->attr) {
+> > > +	case KVM_ARM_VCPU_SPE_IRQ: {
+> > > +		int __user *uaddr = (int __user *)(long)attr->addr;
+> > > +		int irq;
+> > > +
+> > > +		if (!irqchip_in_kernel(kvm))
+> > > +			return -EINVAL;
+> > > +
+> > > +		if (get_user(irq, uaddr))
+> > > +			return -EFAULT;
+> > > +
+> > > +		if (!irq_is_ppi(kvm, irq))
+> > > +			return -EINVAL;
+> > > +
+> > > +		if (!kvm_spe_irq_is_valid(kvm, irq))
+> > > +			return -EINVAL;
+> >
+> > What about changing the IRQ for vcpu? kvm_spe_irq_is_valid() will abort
+> > even if only the current vCPU has an IRQ set.
+>
+> kvm_spe_irq_is_valid() aborts if userspace attempts to set a different
+> interrupt number than the number that has already been set on a VCPU,
+> including the one on which the ioctl is executing. In particular, if no
+> VCPU has an SPE interrupt number set, kvm_spe_irq_is_valid() returns true
+> (success).
 
-diff --git a/arch/arm64/kernel/hw_breakpoint.c b/arch/arm64/kernel/hw_breakpoint.c
-index 32b38967433e..7d54e2f35cf7 100644
---- a/arch/arm64/kernel/hw_breakpoint.c
-+++ b/arch/arm64/kernel/hw_breakpoint.c
-@@ -1003,6 +1003,11 @@ static int hw_breakpoint_reset(unsigned int cpu)
- 	return 0;
- }
- 
-+static void __init hw_breakpoint_reset_ipi(void *unused)
-+{
-+	hw_breakpoint_reset(smp_processor_id());
-+}
-+
- /*
-  * One-time initialisation.
-  */
-@@ -1019,10 +1024,17 @@ static int __init arch_hw_breakpoint_init(void)
- 	/*
- 	 * Reset the breakpoint resources. We assume that a halting
- 	 * debugger will leave the world in a nice state for us.
-+	 *
-+	 * The online CPUs are reset here, the ones that come up later by the
-+	 * hotplug callback. Holding the hotplug lock keeps a CPU from coming
-+	 * up in between.
- 	 */
--	ret = cpuhp_setup_state(CPUHP_AP_PERF_ARM_HW_BREAKPOINT_STARTING,
--			  "perf/arm64/hw_breakpoint:starting",
--			  hw_breakpoint_reset, NULL);
-+	cpus_read_lock();
-+	on_each_cpu(hw_breakpoint_reset_ipi, NULL, 1);
-+	ret = cpuhp_setup_state_nocalls_cpuslocked(CPUHP_AP_PERF_ARM_HW_BREAKPOINT_STARTING,
-+						   "perf/arm64/hw_breakpoint:starting",
-+						   hw_breakpoint_reset, NULL);
-+	cpus_read_unlock();
- 	if (ret)
- 		pr_err("failed to register CPU hotplug notifier: %d\n", ret);
- 
+Right.
 
-base-commit: f46be4da2cbb17574b5369517a9a1e1b414063b4
--- 
-2.47.3
+>
+> The requirement is that all VCPUs have the same interrupt number configured
+> because (I would assume that) KVM doesn't want to have to deal with
+> heterogenous systems.
 
+Yeah, makes sense.
+
+>
+> As for why it cannot be changed to a different value once set: I am not
+> aware of any reason for userspace to do that - I assume that if there was
+> one, it would also apply to the PMU, and the PMU has a similar behaviour of
+> rejecting reassignment.
+
+Yeah, it doesn't seem sensible to want to change that!
+
+>
+> >
+> > Also what about the case of setting the current vCPU's IRQ to the same
+> > value? Should that be -EBUSY?
+> >
+> > PMU seems to do something like that, so maybe worth doing that for
+> > consistency? Not exactly a huge thing, that though!
+>
+> Good point. To be on the safe side, I'll just replicate it. I'll also move
+> irq_is_ppi() into kvm_spe_irq_is_valid(), because being a PPI is a
+> requirement for a valid interrupt number.
+
+Thanks!
+
+>
+> >
+> > Also looking at PMU there's:
+> >
+> > 	/* On GICv5, the PMUIRQ is architecturally mandated to be PPI 23 */
+> > 	if (vgic_is_v5(kvm) && irq != KVM_ARMV8_PMU_GICV5_IRQ)
+> > 		return false;
+> >
+> > Is that something you have to worry about for SPE?
+>
+> Thanks for pointing it out, didn't know that GICv5 mandates interrupt
+> number assignments. It's 21 for PMBIRQ, will update accordingly.
+
+Thanks!
+
+Though I think there's a gotcha here as the GICv5 value seems to encode the IRQ
+number rather than just having the raw number, e.g. for the PMU value above:
+
+/* PPI #23 - architecturally specified for GICv5 */
+#define KVM_ARMV8_PMU_GICV5_IRQ         0x20000017
+
+Which is GICV5_HWIRQ_TYPE_PPI in GICV5_HWIRQ_TYPE (bits 31:29) +
+GICV5_ARCH_PPI_PMUIRQ.
+
+So SPE will need the equivalent for GICV5_ARCH_PPI_PMBIRQ (0x15).
+
+--
+Cheers, Lorenzo
