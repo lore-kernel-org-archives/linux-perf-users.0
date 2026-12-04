@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796346641;
-	b=A/+slsoZoDN95PEO1xKEiPeMKqx579NxibSpTXD27IOjXRJ2laE55/KZneE6+EGb8VcY
-	 RwIGd7TpRbX6tqoec2yYxw9/ss6+DhVvvvW6SgBY8z+P0aMtrlqSmmVf+gGLJidv8/Rb5
-	 G73mJmUhrzEwzRyOL922GVosrx2Ps6j+QE9VtdSXTCTvIQWii6IbA1DbbN3sKSt7uG9co
-	 sfj3Xa1XK/Oh2fdepUIjll0XYFCGjlTRy5P206hofKoT5V46jM9s2pn2NKXosSWuaDGHX
-	 DawD5361Bu98upa0yCx14o16l0tsefIU+KsYjqF9wUmxVWr7aWJZKUhdRAeMjlNNzZg==
+	t=1796346644;
+	b=miQATZg2N05h5BaeqQ08+Im+BRaZYSWnknauUmS14o+wv3KLeY1BtepBLVa66KMzwSrm
+	 UJVi7FktiodIBLrpiMNcAlRe+/UnDEenGULdcZVze748C7bos7p4D3uTN7jW03G/ydEv6
+	 xP8dkzVsxRns+gUVxcy0hWd/c2YYFtWtVoivzeAwgTYVft9cgPi6MCDsPxYe1+g94l5Rl
+	 /0oyQAZPdq+GjNSZw8hvvHwNnZ3eBoVMDPEGfJ74cwjoSm25AQrvYlQGW6JHvroqIeNor
+	 UbzU1PbrB4v3oUHRfz7EUUNJRT+z3TN5HraAkoR5zPFx7nXnA4IghJZZ4T9/xFAYu/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796346641;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796346644;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=+ZQgIcuxyJ86TEG+m3lO3s1V4NtmTi8p3vc4M47kv0k=;
-	b=Qa+GbmCwzWkQz9DI0RW5seG/+89SVER30laZnZ+uvigK0vYsk8j17uN3Mix9COA+EFxN
-	 ebSC73NW9RF7rjEnuBF2wms4z3P5uXsJnm2jipyqNBecqveRpJnP5GbIqXRCB6z59sBO1
-	 Zb7+hjxQGnu42gMuKmD3ZZfQkyz+sVto91/1sI20TtVPKByQgn86BcjyLLJ0rJZVMcpX2
-	 kM8VvX3bLV2jkKSnQMTZ2aXkxR5jz9CQZuURjozvXrjU9e79AWk98+44JEKyoJ9r2zufN
-	 7ifHM8VK2wZhOQN0esQ80G4OMqISw9u7ic65q8FNg+u0blxCURLaqiJLMnQ7qHtTiXg==
+	bh=bQ0/7XvWwf4uyeEr5dtY0oaYjPj3wudAE1veHl2aqTw=;
+	b=2ViqsFYkbORpBhZ9XkyJrHk/+gzFEHHBZNUIkZpNjkmKvyV06YnhVl4Qe7/MJG0QGZss
+	 9FIXRhYCI+mMJT/XNIbP8mgFt1nJs5rniQip0ZJtSyBG/DjbRAqu5fPQgOcwcBFbe+EXM
+	 jvRS8Uk1y7J1NPvtVpFGUORDUxItJ+7LqWHhb96cg3DXLZUvrfbOij7d1hf/v+faelJn7
+	 giWM9iRi87Q5cnrZwZ4lSGQg7ID3JOYKIjp7uzNxZkcFbBd1QK4P5CaFiw23b8SGOnzTM
+	 0kTHhBi0aelBxdprFoxwZo/ojgeRWZamzejHds1WDyIBVz5ZL/AsnsRcFkReJzAjHLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FrRMGh5n;
-	arc=none smtp.remote-ip=74.125.82.72
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ufz++XQP;
+	arc=none smtp.remote-ip=209.85.161.71
+Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18909606A32D
-	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 01:10:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18909606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6BDF606A688
+	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 01:10:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6BDF606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FrRMGh5n
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5cd84292dso455017c88.0
-        for <linux-perf-users@vger.kernel.org>; Thu, 03 Dec 2026 17:10:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ufz++XQP
+Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-6f8edf0c859so1556844eaf.0
+        for <linux-perf-users@vger.kernel.org>; Thu, 03 Dec 2026 17:10:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796346639; x=1796951439; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796346641; x=1796951441; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+ZQgIcuxyJ86TEG+m3lO3s1V4NtmTi8p3vc4M47kv0k=;
-        b=FrRMGh5nY3PBCHHlvFYiPUs5XDnRl9GxbHojQHSBeV/lX5d0BL4a/YLD3kzwo3OdlG
-         LmxbbH450BXrnK8T4N2LCzEjErAoqLMc3iFSm4Hj1bFU5RyiwPsVehPhdOFMzF4yLAJk
-         gPTnMbU1ttYq2OurEeKUDsXundC/004WC40Phd1nDw9BnxZddz8rKRHhCxzBbK5l7V6Y
-         J6az2wbzDZID+iT8mYZTnz7F3kPKDvGTzFSlJmHXe5Yz/ogG+Plmzjh7M9QlntAUZScK
-         2CbrJBryIgtp6TLIER/VSFURqlu9l+Q7OwR9j7k3FfnrQmu10EUulHVIlAVlVqcsfyw5
-         0PTA==
+        bh=bQ0/7XvWwf4uyeEr5dtY0oaYjPj3wudAE1veHl2aqTw=;
+        b=Ufz++XQPE9FnKQqhvDMDNSlJ1nJfl92lyak7HGxfCvo+Tl/vIMg1m2jIHkKceGofER
+         SvD8/qzqAVsMeFFV+8gu6Oo458mvsfqzJjf5RORYOWxe3Lkqxxklx78snBhCTxusUv7T
+         HC5ITXmQUGYcSQLGsf5IKRFhe6qh3Kem1qe+bKtL+dHF/D+Ac3jxJrP0YHR4pVXFlp/P
+         avzG8lEiBb4Pi5H8W8jV/Nlik1dWgCb8pD7VbzQt/inxDde5SZ1MFzGoiAnWBncGmxym
+         ZaGdMmt6C5NjZkIJQh21c6QOeYr+xox7okNC7+HdHqDdr1YXgm2yacxtv+V28g/We7xm
+         YJFg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796346639; x=1796951439;
+        d=1e100.net; s=20260707; t=1796346641; x=1796951441;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+ZQgIcuxyJ86TEG+m3lO3s1V4NtmTi8p3vc4M47kv0k=;
-        b=VV8deN5vnHdFQIr1nFPNvCh04BOFcY+NHRSjzJmqPKx9tZ/VsBSOBdLUcU3pdkqtq2
-         izjflrnbCiGAzuUBMcyvfWqIjzOaoK7qHtSQpivrrqJApmSHKfAJgPnIVjLCYvxr37qE
-         VDVDUSfQv5pXXygIK2pCqwg60aOgsvamDSNxZe/A+Vg2zTEg/3Belh7DcfJ8F1satYmK
-         41nYhv54N7lIZRgyLefMbedQ54bmSTXJaV6zelA/J5BAVeNFjLL+S1IrQ3rsBKg17ffI
-         gncjdpcES5toD+OaJBN4lkQLgaV658Fjsr2OitnAg3YSElaNHpVGvOpE82ouqasz2yus
-         0wzQ==
-X-Gm-Message-State: APuU4Z9U0YUl64qVXb39Gb++2OVgZ8pUCzDDGewG6Arp9l0sWJzly5hc
-	JiyoI+57kMObgaHmURHBb9i9kxCHi1K5fBEFbUjCKCgPfqf4WcW8GEt32bOO6gbsDW1F+JIxNnz
-	wfdxNzDydTg==
-X-Received: from dlea12-n1.prod.google.com ([2002:a05:701b:420c:10b0:1a2:fac5:d706])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:286:10b0:1b2:42db:8a5d
- with SMTP id a92af1059eb24-1b5d70c728amr481784c88.3.1796346638723; Thu, 03
- Dec 2026 17:10:38 -0800 (PST)
-Date: Thu,  3 Dec 2026 17:10:20 -0800
+        bh=bQ0/7XvWwf4uyeEr5dtY0oaYjPj3wudAE1veHl2aqTw=;
+        b=1j2qSW4reDatIW/uFrfIamOw8b5C5FQkSxA3effcLIbV7ZkWeRK/YmcrQJzHkJ4k33
+         v+ebbKCnUCUMTdRNQQ2xVzqfWq3fbUsMIwYeHrTbOZGaFZP7EGDrcCoo5O5cH7WzXJXF
+         T+MwbQ7eIU2ACBBXFD9EgTcHnIWSU7TpDgCLjZjytPL4tYzrdJ99Liu9Itn7Bp+pII/p
+         77QwnmZqpGkbXfABXtiHKJRKbzn2m4VUPvd5i5w1tRQyyYonAzyhwYAtt1jPrVxZuJhb
+         tH0E71MonzBTcImlbUTihxEcSBnQ2abZFLnH/DHxzofLLKOa2YLOXRoOuByi4QHu5meu
+         XHDw==
+X-Gm-Message-State: APuU4Z99CyEX1eY/9gf0oAUZ7/i5uW2DtSSsxOTgLvUHU20ceXnZCmjr
+	oDjRqQ9pilC17gAIZNKdrlwGbol0dfQDSXIRO86EqShcXVNYQtVTAoJNsYkQipWsebIQUfdnvX2
+	ahfr56CGvUQ==
+X-Received: from jagk20.prod.google.com ([2002:a05:6638:af54:b0:622:c8fe:5dad])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:188b:b0:71a:ed44:18b
+ with SMTP id 006d021491bc7-71bdf4e5283mr3161724eaf.1.1796346641131; Thu, 03
+ Dec 2026 17:10:41 -0800 (PST)
+Date: Thu,  3 Dec 2026 17:10:21 -0800
 In-Reply-To: <20261204011029.1946921-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -79,9 +79,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261204011029.1946921-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204011029.1946921-4-irogers@google.com>
-Subject: [PATCH v3 03/11] perf pmu-layer: Introduce stateless struct pmu_layer
- abstraction and builtin adapter
+Message-ID: <20261204011029.1946921-5-irogers@google.com>
+Subject: [PATCH v3 04/11] perf pmu-layer: Add openat-based directory layer
+ with literal CPUID/symlink lookup
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -90,1200 +90,1661 @@ To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Introduce tools/perf/util/pmu-layer.[ch] defining a stateless VTable
-abstraction (struct pmu_layer_ops) for resolving and enumerating PMU
-events, metrics, and metricgroup descriptions top-down into struct
-perf_pmu's owned aliases, metrics, and metricgroups hashmaps, sharing
-struct perf_pmu_alias, struct perf_pmu_metric, and struct
-perf_pmu_metricgroup privately between pmu.c and pmu-layer.c via
-pmu-layer.h rather than exposing them in pmu.h.
+Add the filesystem-backed PMU layer backends (user_dir_layer_ops and
+sysfs_layer_ops) in util/pmu-layer.c using openat() and io_dir.
 
-Implement the compiled-in block-compressed adapters
-(PMU_LAYER_BUILTIN_CPU and PMU_LAYER_BUILTIN_COMMON) wrapping
-pmu_events_table, pmu_metrics_table, uncore/system PMU compat tables,
-and describe_metricgroup() with "first non-empty attribute wins"
-merging semantics.
+A user or system overlay directory <root> supports both portable
+multi-CPU trees (keyed by CPUID or uncore identifier) and host-direct
+PMU overrides without requiring a runtime mapfile.csv or regex engine:
+
+  <root>/
+  |-- cpus/
+  |   |-- GenuineIntel-6-4E -> ../models/x86/skylake
+  |   |-- GenuineIntel-6-5E -> ../models/x86/skylake
+  |   |-- GenuineIntel-6-8F -> ../models/x86/sapphirerapids
+  |   |-- GenuineIntel-6-8F-8/          # stepping-specific override
+  |   |   `-- cpu/events/inst_retired.any.desc
+  |   `-- 0x00000000410fd490 -> ../models/arm64/arm/neoverse-n2
+  |-- sys/
+  |   `-- 43401 -> ../models/arm64/arm/cmn
+  |-- models/
+  |   |-- x86/skylake/
+  |   |   |-- cpu/{events,metrics}/...
+  |   |   `-- uncore_imc/{events,metrics}/...
+  |   `-- arm64/arm/neoverse-n2/
+  |       `-- armv8_pmuv3/{events,metrics}/...
+  |-- default_core/                     # cross-CPU or host-local core
+  |   `-- metrics/my_ipc{,.desc}
+  |-- <pmu>/{events,metrics}/...        # host-direct PMU overrides
+  `-- metricgroups/<group>.desc
+
+Within each <root>, dir_for_each_scope() probes three scopes in order:
+
+1. CPUID scope (<root>/cpus/<cpuid>/):
+   Queries the PMU's CPUID via get_cpuid_allow_env_override() (using
+   perf_cpu_map__min(pmu->cpus) so heterogeneous core PMUs such as
+   cpu_core and cpu_atom resolve against their own CPU's CPUID, and
+   honoring PERF_CPUID). build_cpuid_candidates() probes the exact
+   CPUID first, followed by deterministic base CPUIDs stripped of
+   stepping or revision fields:
+   - '-' or ',' delimited CPUIDs (x86, s390, RISC-V): strips trailing
+     fields down to two components, e.g.:
+       x86:    GenuineIntel-6-8F-8 -> GenuineIntel-6-8F
+       s390:   IBM,8561,703        -> IBM,8561
+       RISC-V: 0x489-0x8000000000000007-0x1 -> 0x489-0x8000000000000007
+   - ARM64 64-bit hex MIDR (0x + 16 hex digits): masks Variant[23:20]
+     and Revision[3:0] to zero, e.g.:
+       0x00000000411fd493 -> 0x00000000410fd490
+   - PowerPC 32-bit hex PVR (0x + 8 hex digits): masks Revision[15:0]
+     to zero, e.g.:
+       0x00800200 -> 0x00800000
+
+   Each <root> stops at the first matching cpus/<candidate> directory
+   so a stepping directory (such as cpus/GenuineIntel-6-8F-8/) does
+   not merge coarser model events from cpus/GenuineIntel-6-8F/ in the
+   same <root>, while unset sidecars and unoverridden events still fall
+   through to subsequent directories in pmu-events.dir, inbuilt JSON,
+   and sysfs. Because openat() traverses POSIX symlinks in the kernel
+   VFS, multiple CPUIDs sharing a microarchitecture can symlink to a
+   single canonical models/<arch>/<model>/ directory.
+
+2. System/uncore identifier scope (<root>/sys/<id>/):
+   Probes pmu->id read from /sys/bus/event_source/devices/<pmu>/identifier
+   (supporting literal directories or POSIX symlinks).
+
+3. Host-direct scope (<root>/):
+   Probes PMU subdirectories directly under <root>/ plus
+   <root>/metricgroups/<group>.desc.
+
+Within each matched scope, dir_for_each_pmu_subdir() checks the exact
+PMU name (e.g. cpu, cpu_core, uncore_imc_0), pmu->alias_name,
+default_core for core PMUs, and suffix-stripped uncore prefixes (e.g.
+uncore_imc matching uncore_imc_0).
+
+Also parse extended event sidecars (.unit, .scale, .scale-unit,
+.per-pkg, .snapshot, .desc, .long-desc, .topic, .compat, .deprecated,
+.legacy-terms, and .retire-lat-{mean,min,max}), metric sidecars
+(<pmu>/metrics/*), and metricgroup descriptions with %2F escaping for
+'/' in names, and register PMU_LAYER_SYSFS between
+PMU_LAYER_BUILTIN_CPU and PMU_LAYER_BUILTIN_COMMON so single-event
+sysfs lookups resolve lazily via openat() without readdir().
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/pmu-events/empty-pmu-events.c |   21 +-
- tools/perf/pmu-events/jevents.py         |   21 +-
- tools/perf/pmu-events/pmu-events.h       |   14 +
- tools/perf/util/Build                    |    1 +
- tools/perf/util/pmu-layer.c              | 1176 ++++++++++++++++++++++
- tools/perf/util/pmu-layer.h              |  402 ++++++++
- tools/perf/util/pmu.c                    |  234 +----
- 7 files changed, 1635 insertions(+), 234 deletions(-)
- create mode 100644 tools/perf/util/pmu-layer.c
- create mode 100644 tools/perf/util/pmu-layer.h
+ tools/perf/util/pmu-layer.c | 1480 ++++++++++++++++++++++++++++++++++-
+ tools/perf/util/pmu-layer.h |   40 +
+ tools/perf/util/pmu.c       |    1 +
+ tools/perf/util/pmu.h       |    6 +
+ 4 files changed, 1520 insertions(+), 7 deletions(-)
 
-diff --git a/tools/perf/pmu-events/empty-pmu-events.c b/tools/perf/pmu-events/empty-pmu-events.c
-index 5a4f4dede1f9..e5c39117286e 100644
---- a/tools/perf/pmu-events/empty-pmu-events.c
-+++ b/tools/perf/pmu-events/empty-pmu-events.c
-@@ -5760,21 +5760,34 @@ static int pmu_metrics_table__find_metric_pmu(const struct pmu_metrics_table *ta
- 	return PMU_METRICS__NOT_FOUND;
- }
- 
--int pmu_metrics_table__for_each_metric(const struct pmu_metrics_table *table,
--				     pmu_metric_iter_fn fn,
--				     void *data)
-+int pmu_metrics_table__for_each_pmu_metric(const struct pmu_metrics_table *table,
-+					   struct perf_pmu *pmu,
-+					   pmu_metric_iter_fn fn,
-+					   void *data)
- {
- 	if (!table)
- 		return 0;
- 	for (size_t i = 0; i < table->num_pmus; i++) {
--		int ret = pmu_metrics_table__for_each_metric_pmu(table, &table->pmus[i], fn, data);
-+		const struct pmu_table_entry *table_pmu = &table->pmus[i];
-+		int ret;
-+
-+		if (pmu && !perf_pmu__name_wildcard_match(pmu, table_pmu->pmu_name))
-+			continue;
- 
-+		ret = pmu_metrics_table__for_each_metric_pmu(table, table_pmu, fn, data);
- 		if (ret)
- 			return ret;
- 	}
- 	return 0;
- }
- 
-+int pmu_metrics_table__for_each_metric(const struct pmu_metrics_table *table,
-+				     pmu_metric_iter_fn fn,
-+				     void *data)
-+{
-+	return pmu_metrics_table__for_each_pmu_metric(table, /*pmu=*/NULL, fn, data);
-+}
-+
- int pmu_metrics_table__find_metric(const struct pmu_metrics_table *table,
- 				 struct perf_pmu *pmu,
- 				 const char *metric,
-diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jevents.py
-index 50bfce7d07d4..fdd984c42087 100755
---- a/tools/perf/pmu-events/jevents.py
-+++ b/tools/perf/pmu-events/jevents.py
-@@ -1862,21 +1862,34 @@ static int pmu_metrics_table__find_metric_pmu(const struct pmu_metrics_table *ta
- \treturn PMU_METRICS__NOT_FOUND;
- }
- 
--int pmu_metrics_table__for_each_metric(const struct pmu_metrics_table *table,
--\t\t\t\t     pmu_metric_iter_fn fn,
--\t\t\t\t     void *data)
-+int pmu_metrics_table__for_each_pmu_metric(const struct pmu_metrics_table *table,
-+\t\t\t\t\t   struct perf_pmu *pmu,
-+\t\t\t\t\t   pmu_metric_iter_fn fn,
-+\t\t\t\t\t   void *data)
- {
- \tif (!table)
- \t\treturn 0;
- \tfor (size_t i = 0; i < table->num_pmus; i++) {
--\t\tint ret = pmu_metrics_table__for_each_metric_pmu(table, &table->pmus[i], fn, data);
-+\t\tconst struct pmu_table_entry *table_pmu = &table->pmus[i];
-+\t\tint ret;
-+
-+\t\tif (pmu && !perf_pmu__name_wildcard_match(pmu, table_pmu->pmu_name))
-+\t\t\tcontinue;
- 
-+\t\tret = pmu_metrics_table__for_each_metric_pmu(table, table_pmu, fn, data);
- \t\tif (ret)
- \t\t\treturn ret;
- \t}
- \treturn 0;
- }
- 
-+int pmu_metrics_table__for_each_metric(const struct pmu_metrics_table *table,
-+\t\t\t\t     pmu_metric_iter_fn fn,
-+\t\t\t\t     void *data)
-+{
-+\treturn pmu_metrics_table__for_each_pmu_metric(table, /*pmu=*/NULL, fn, data);
-+}
-+
- int pmu_metrics_table__find_metric(const struct pmu_metrics_table *table,
- \t\t\t\t struct perf_pmu *pmu,
- \t\t\t\t const char *metric,
-diff --git a/tools/perf/pmu-events/pmu-events.h b/tools/perf/pmu-events/pmu-events.h
-index 3d1b2090f67f..73fb114e94d0 100644
---- a/tools/perf/pmu-events/pmu-events.h
-+++ b/tools/perf/pmu-events/pmu-events.h
-@@ -113,6 +113,20 @@ int pmu_events_table__find_event(const struct pmu_events_table *table,
- size_t pmu_events_table__num_events(const struct pmu_events_table *table,
- 				    struct perf_pmu *pmu);
- 
-+/**
-+ * pmu_metrics_table__for_each_pmu_metric - Iterate metrics matching @pmu in @table.
-+ * @table: Compiled-in metrics table to scan (NULL-safe).
-+ * @pmu: Optional PMU filter matched via perf_pmu__name_wildcard_match() before
-+ *       decompressing metric entries (NULL iterates all PMU buckets in @table).
-+ * @fn: Callback invoked for each matching metric.
-+ * @data: Opaque caller context passed to @fn.
-+ *
-+ * Return: 0 on completion, or the first non-zero return value from @fn.
-+ */
-+int pmu_metrics_table__for_each_pmu_metric(const struct pmu_metrics_table *table,
-+					   struct perf_pmu *pmu,
-+					   pmu_metric_iter_fn fn,
-+					   void *data);
- int pmu_metrics_table__for_each_metric(const struct pmu_metrics_table *table, pmu_metric_iter_fn fn,
- 				     void *data);
- const char *pmu_metrics_table__name(const struct pmu_metrics_table *table);
-diff --git a/tools/perf/util/Build b/tools/perf/util/Build
-index 2c1f880c4c47..ae681b863ea7 100644
---- a/tools/perf/util/Build
-+++ b/tools/perf/util/Build
-@@ -86,6 +86,7 @@ perf-util-y += thread_map.o
- perf-util-y += parse-events-flex.o
- perf-util-y += parse-events-bison.o
- perf-util-y += pmu.o
-+perf-util-y += pmu-layer.o
- perf-util-y += pmus.o
- perf-util-y += pmu-flex.o
- perf-util-y += pmu-bison.o
 diff --git a/tools/perf/util/pmu-layer.c b/tools/perf/util/pmu-layer.c
-new file mode 100644
-index 000000000000..8552291f899a
---- /dev/null
+index 8552291f899a..d4fb8c64f617 100644
+--- a/tools/perf/util/pmu-layer.c
 +++ b/tools/perf/util/pmu-layer.c
-@@ -0,0 +1,1176 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <errno.h>
-+#include <stdbool.h>
-+#include <stddef.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <strings.h>
-+#include <linux/compiler.h>
-+#include <linux/err.h>
-+#include <linux/zalloc.h>
-+#include "debug.h"
-+#include "hashmap.h"
-+#include "pmu.h"
-+#include "pmu-layer.h"
-+#include "pmu-events/pmu-events.h"
-+
-+static struct pmu_layer *pmu_layers;
-+static size_t nr_pmu_layers;
-+static bool pmu_layers_initialized;
-+
-+static struct perf_pmu_alias *pmu_layer_alloc_alias(const char *name)
+@@ -1,23 +1,39 @@
+ // SPDX-License-Identifier: GPL-2.0
++#include <ctype.h>
++#include <dirent.h>
+ #include <errno.h>
++#include <fcntl.h>
++#include <limits.h>
+ #include <stdbool.h>
+ #include <stddef.h>
++#include <stdint.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+ #include <strings.h>
++#include <sys/stat.h>
++#include <sys/types.h>
++#include <unistd.h>
++#include <api/fs/fs.h>
++#include <api/io.h>
++#include <api/io_dir.h>
+ #include <linux/compiler.h>
+ #include <linux/err.h>
++#include <linux/string.h>
+ #include <linux/zalloc.h>
++#include "cpumap.h"
+ #include "debug.h"
+ #include "hashmap.h"
++#include "header.h"
+ #include "pmu.h"
++#include "pmus.h"
+ #include "pmu-layer.h"
+ #include "pmu-events/pmu-events.h"
+ 
+ static struct pmu_layer *pmu_layers;
+ static size_t nr_pmu_layers;
+ static bool pmu_layers_initialized;
++static int active_sysfs_override_fd = -1;
+ 
+ static struct perf_pmu_alias *pmu_layer_alloc_alias(const char *name)
+ {
+@@ -265,12 +281,40 @@ struct builtin_find_event_ctx {
+ 	bool is_common;
+ };
+ 
++static bool pmu_layer_alias_is_empty(const struct perf_pmu_alias *alias)
 +{
-+	struct perf_pmu_alias *alias = zalloc(sizeof(*alias));
-+
-+	if (!alias)
-+		return NULL;
-+
-+	alias->name = strdup(name);
-+	if (!alias->name) {
-+		free(alias);
-+		return NULL;
-+	}
-+	alias->scale = 1.0;
-+	alias->unit[0] = '\0';
-+	return alias;
++	return !alias->terms && !alias->legacy_terms &&
++	       !alias->desc && !alias->long_desc && !alias->topic &&
++	       !alias->pmu_name && !alias->compat && !alias->has_scale &&
++	       !alias->has_unit && !alias->has_per_pkg &&
++	       !alias->has_snapshot && !alias->has_deprecated &&
++	       !alias->has_retire_lat_mean && !alias->has_retire_lat_min &&
++	       !alias->has_retire_lat_max;
 +}
 +
-+static struct perf_pmu_alias *pmu_layer_get_or_create_alias(struct perf_pmu *pmu,
-+							    const char *name)
++static void pmu_layer_canon_alias_name(struct perf_pmu_alias *alias,
++				       const char *canon)
 +{
-+	struct perf_pmu_alias *alias = NULL, *old_alias = NULL;
++	char *dup_name;
 +
-+	if (hashmap__find(pmu->aliases, name, &alias))
-+		return alias;
++	if (!canon || !canon[0] || !pmu_layer_alias_is_empty(alias) ||
++	    !strcmp(alias->name, canon))
++		return;
 +
-+	alias = pmu_layer_alloc_alias(name);
-+	if (!alias)
-+		return NULL;
-+
-+	if (hashmap__set(pmu->aliases, alias->name, alias,
-+			 /*old_key=*/NULL, &old_alias)) {
-+		perf_pmu_free_alias(alias);
-+		return NULL;
++	dup_name = strdup(canon);
++	if (dup_name) {
++		free(alias->name);
++		alias->name = dup_name;
 +	}
-+	perf_pmu_free_alias(old_alias);
-+	return alias;
 +}
 +
-+static struct perf_pmu_metric *pmu_layer_alloc_metric(const char *name)
+ static int builtin_find_event_cb(const struct pmu_event *pe,
+ 				 const struct pmu_events_table *table __maybe_unused,
+ 				 void *vdata)
+ {
+ 	struct builtin_find_event_ctx *ctx = vdata;
+ 
++	pmu_layer_canon_alias_name(ctx->alias, pe->name);
+ 	return pmu_layer_merge_pe(ctx->alias, pe, ctx->is_common);
+ }
+ 
+@@ -289,6 +333,7 @@ static int builtin_find_sys_event_cb(const struct pmu_event *pe,
+ 		return 0;
+ 	if (!pmu_uncore_identifier_match(pe->compat, ctx->pmu->id))
+ 		return 0;
++	pmu_layer_canon_alias_name(ctx->alias, pe->name);
+ 	ret = pmu_layer_merge_pe(ctx->alias, pe, /*is_common=*/false);
+ 	return ret ? ret : 1;
+ }
+@@ -852,6 +897,1391 @@ static const struct pmu_layer_ops builtin_common_layer_ops = {
+ 	.load_metricgroup = builtin_common_load_metricgroup,
+ };
+ 
++int pmu_layer__encode_filename(const char *name, char *buf, size_t size)
 +{
-+	struct perf_pmu_metric *metric = zalloc(sizeof(*metric));
++	size_t out = 0;
 +
-+	if (!metric)
-+		return NULL;
++	if (!name || size == 0)
++		return -EINVAL;
 +
-+	metric->metric_name = strdup(name);
-+	if (!metric->metric_name) {
-+		free(metric);
-+		return NULL;
++	for (size_t i = 0; name[i] != '\0'; i++) {
++		if (name[i] == '/') {
++			if (out + 3 >= size)
++				return -ENAMETOOLONG;
++			buf[out++] = '%';
++			buf[out++] = '2';
++			buf[out++] = 'F';
++		} else {
++			if (out + 1 >= size)
++				return -ENAMETOOLONG;
++			buf[out++] = name[i];
++		}
 +	}
-+	return metric;
++	buf[out] = '\0';
++	return 0;
 +}
 +
-+static struct perf_pmu_metric *pmu_layer_get_or_create_metric(struct perf_pmu *pmu,
-+							      const char *name)
++int pmu_layer__decode_filename(const char *encoded, size_t len,
++			       char *buf, size_t size)
 +{
-+	struct perf_pmu_metric *metric = NULL, *old_metric = NULL;
++	size_t out = 0;
 +
-+	if (hashmap__find(pmu->metrics, name, &metric))
-+		return metric;
++	if (!encoded || size == 0)
++		return -EINVAL;
 +
-+	metric = pmu_layer_alloc_metric(name);
-+	if (!metric)
-+		return NULL;
-+
-+	if (hashmap__set(pmu->metrics, metric->metric_name, metric,
-+			 /*old_key=*/NULL, &old_metric)) {
-+		perf_pmu_free_metric(metric);
-+		return NULL;
++	for (size_t i = 0; i < len; i++) {
++		if (i + 2 < len && encoded[i] == '%' && encoded[i + 1] == '2' &&
++		    (encoded[i + 2] == 'F' || encoded[i + 2] == 'f')) {
++			if (out + 1 >= size)
++				return -ENAMETOOLONG;
++			buf[out++] = '/';
++			i += 2;
++		} else {
++			if (out + 1 >= size)
++				return -ENAMETOOLONG;
++			buf[out++] = encoded[i];
++		}
 +	}
-+	perf_pmu_free_metric(old_metric);
-+	return metric;
++	buf[out] = '\0';
++	return 0;
 +}
 +
-+static int pmu_layer_merge_pe(struct perf_pmu_alias *alias,
-+			      const struct pmu_event *pe,
-+			      bool is_common)
++static int dir_read_fd(int fd, bool single_read, char **out_str)
 +{
++	char stack_buf[4096];
++	char *buf = NULL;
++	size_t cap, len = 0;
++	ssize_t n;
 +	int ret = 0;
 +
-+	if (pe->event) {
-+		if (is_common) {
-+			if (!alias->legacy_terms) {
-+				alias->legacy_terms = strdup(pe->event);
-+				if (!alias->legacy_terms)
-+					return -ENOMEM;
++	do {
++		n = read(fd, stack_buf, sizeof(stack_buf));
++	} while (n < 0 && errno == EINTR);
++
++	if (n < 0) {
++		ret = -errno;
++		close(fd);
++		return ret;
++	}
++
++	len = (size_t)n;
++	if (n == 0 || (single_read && len < sizeof(stack_buf))) {
++		close(fd);
++		if (len > 0 && stack_buf[len - 1] == '\n') {
++			len--;
++			if (len > 0 && stack_buf[len - 1] == '\r')
++				len--;
++		}
++		buf = malloc(len + 1);
++		if (!buf)
++			return -ENOMEM;
++		if (len > 0)
++			memcpy(buf, stack_buf, len);
++		buf[len] = '\0';
++		*out_str = buf;
++		return 0;
++	}
++
++	cap = len < sizeof(stack_buf) ? len + 256 : sizeof(stack_buf) * 2;
++	buf = malloc(cap);
++	if (!buf) {
++		close(fd);
++		return -ENOMEM;
++	}
++	memcpy(buf, stack_buf, len);
++
++	for (;;) {
++		if (len + 1 >= cap) {
++			char *next;
++
++			cap *= 2;
++			next = realloc(buf, cap);
++			if (!next) {
++				free(buf);
++				close(fd);
++				return -ENOMEM;
 +			}
-+		} else if (!alias->terms) {
-+			alias->terms = strdup(pe->event);
-+			if (!alias->terms)
++			buf = next;
++		}
++		n = read(fd, buf + len, cap - len - 1);
++		if (n < 0) {
++			if (errno == EINTR)
++				continue;
++			ret = -errno;
++			free(buf);
++			close(fd);
++			return ret;
++		}
++		if (n == 0)
++			break;
++		len += (size_t)n;
++	}
++	close(fd);
++
++	if (len > 0 && buf[len - 1] == '\n') {
++		len--;
++		if (len > 0 && buf[len - 1] == '\r')
++			len--;
++	}
++	buf[len] = '\0';
++	*out_str = buf;
++	return 0;
++}
++
++static int dir_read_file_at_mode(int dirfd, const char *filename,
++				 bool single_read, char **out_str)
++{
++	int fd = openat(dirfd, filename, O_RDONLY);
++
++	if (fd < 0)
++		return -errno;
++	return dir_read_fd(fd, single_read, out_str);
++}
++
++static int dir_read_file_at(int dirfd, const char *filename, char **out_str)
++{
++	return dir_read_file_at_mode(dirfd, filename, /*single_read=*/false, out_str);
++}
++
++static int parse_bool_str(char *str, bool *out_val)
++{
++	size_t len = strlen(str);
++
++	while (len > 0 && isspace((unsigned char)str[len - 1]))
++		str[--len] = '\0';
++
++	if (!strcmp(str, "1") || !strcasecmp(str, "true") || !strcasecmp(str, "yes")) {
++		*out_val = true;
++		return 0;
++	}
++	if (!strcmp(str, "0") || !strcasecmp(str, "false") || !strcasecmp(str, "no")) {
++		*out_val = false;
++		return 0;
++	}
++	return -EINVAL;
++}
++
++static int dir_apply_event_file(int events_fd, const char *filename,
++				enum pmu_event_file_kind kind,
++				const char *pmu_dir_name,
++				bool is_sysfs,
++				struct perf_pmu_alias *alias,
++				bool *matched)
++{
++	char *val = NULL;
++	bool bval;
++	int r = -ENOENT;
++
++	switch (kind) {
++	case PMU_EVENT_FILE_BASE:
++		if (!alias->terms) {
++			r = dir_read_file_at_mode(events_fd, filename, is_sysfs, &val);
++			if (r == 0) {
++				alias->terms = val;
++				if (is_sysfs) {
++					alias->from_sysfs = true;
++					alias->info_loaded = true;
++				}
++			}
++		}
++		break;
++	case PMU_EVENT_FILE_LEGACY_TERMS:
++		if (!alias->legacy_terms) {
++			r = dir_read_file_at(events_fd, filename, &val);
++			if (r == 0)
++				alias->legacy_terms = val;
++		}
++		break;
++	case PMU_EVENT_FILE_UNIT:
++		if (!alias->has_unit) {
++			r = dir_read_file_at_mode(events_fd, filename, is_sysfs, &val);
++			if (r == 0) {
++				snprintf(alias->unit, sizeof(alias->unit), "%s", val);
++				alias->has_unit = true;
++				free(val);
++			}
++		}
++		break;
++	case PMU_EVENT_FILE_SCALE:
++		if (!alias->has_scale) {
++			r = dir_read_file_at_mode(events_fd, filename, is_sysfs, &val);
++			if (r == 0) {
++				if (perf_pmu__convert_scale(val, NULL, &alias->scale) == 0)
++					alias->has_scale = true;
++				free(val);
++			}
++		}
++		break;
++	case PMU_EVENT_FILE_SCALE_UNIT:
++		if (!alias->has_scale || !alias->has_unit) {
++			r = dir_read_file_at(events_fd, filename, &val);
++			if (r == 0) {
++				char *unit_str = NULL;
++				double sval = 1.0;
++
++				if (perf_pmu__convert_scale(val, &unit_str, &sval) == 0) {
++					if (!alias->has_scale) {
++						alias->scale = sval;
++						alias->has_scale = true;
++					}
++					if (!alias->has_unit && unit_str) {
++						snprintf(alias->unit, sizeof(alias->unit),
++							 "%s", unit_str);
++						alias->has_unit = true;
++					}
++				}
++				free(val);
++			}
++		}
++		break;
++	case PMU_EVENT_FILE_PER_PKG:
++		if (!alias->has_per_pkg) {
++			r = dir_read_file_at_mode(events_fd, filename, is_sysfs, &val);
++			if (r == 0) {
++				if (parse_bool_str(val, &bval) == 0) {
++					alias->per_pkg = bval;
++					alias->has_per_pkg = true;
++				}
++				free(val);
++			}
++		}
++		break;
++	case PMU_EVENT_FILE_SNAPSHOT:
++		if (!alias->has_snapshot) {
++			r = dir_read_file_at_mode(events_fd, filename, is_sysfs, &val);
++			if (r == 0) {
++				if (parse_bool_str(val, &bval) == 0) {
++					alias->snapshot = bval;
++					alias->has_snapshot = true;
++				}
++				free(val);
++			}
++		}
++		break;
++	case PMU_EVENT_FILE_DEPRECATED:
++		if (!alias->has_deprecated) {
++			r = dir_read_file_at(events_fd, filename, &val);
++			if (r == 0) {
++				if (parse_bool_str(val, &bval) == 0) {
++					alias->deprecated = bval;
++					alias->has_deprecated = true;
++				}
++				free(val);
++			}
++		}
++		break;
++	case PMU_EVENT_FILE_DESC:
++		if (!alias->desc) {
++			r = dir_read_file_at(events_fd, filename, &val);
++			if (r == 0)
++				alias->desc = val;
++		}
++		break;
++	case PMU_EVENT_FILE_LONG_DESC:
++		if (!alias->long_desc) {
++			r = dir_read_file_at(events_fd, filename, &val);
++			if (r == 0)
++				alias->long_desc = val;
++		}
++		break;
++	case PMU_EVENT_FILE_TOPIC:
++		if (!alias->topic) {
++			r = dir_read_file_at(events_fd, filename, &val);
++			if (r == 0)
++				alias->topic = val;
++		}
++		break;
++	case PMU_EVENT_FILE_COMPAT:
++		if (!alias->compat) {
++			r = dir_read_file_at(events_fd, filename, &val);
++			if (r == 0)
++				alias->compat = val;
++		}
++		break;
++	case PMU_EVENT_FILE_RETIRE_LAT_MEAN:
++		if (!alias->has_retire_lat_mean) {
++			r = dir_read_file_at(events_fd, filename, &val);
++			if (r == 0) {
++				if (perf_pmu__convert_scale(val, NULL,
++							    &alias->retirement_latency_mean) == 0)
++					alias->has_retire_lat_mean = true;
++				free(val);
++			}
++		}
++		break;
++	case PMU_EVENT_FILE_RETIRE_LAT_MIN:
++		if (!alias->has_retire_lat_min) {
++			r = dir_read_file_at(events_fd, filename, &val);
++			if (r == 0) {
++				if (perf_pmu__convert_scale(val, NULL,
++							    &alias->retirement_latency_min) == 0)
++					alias->has_retire_lat_min = true;
++				free(val);
++			}
++		}
++		break;
++	case PMU_EVENT_FILE_RETIRE_LAT_MAX:
++		if (!alias->has_retire_lat_max) {
++			r = dir_read_file_at(events_fd, filename, &val);
++			if (r == 0) {
++				if (perf_pmu__convert_scale(val, NULL,
++							    &alias->retirement_latency_max) == 0)
++					alias->has_retire_lat_max = true;
++				free(val);
++			}
++		}
++		break;
++	default:
++		break;
++	}
++
++	if (r == 0) {
++		if (matched)
++			*matched = true;
++		if (!is_sysfs && !alias->pmu_name && pmu_dir_name &&
++		    strcmp(pmu_dir_name, "default_core") != 0) {
++			alias->pmu_name = strdup(pmu_dir_name);
++			if (!alias->pmu_name)
 +				return -ENOMEM;
 +		}
 +	}
-+
-+	if (!alias->desc && pe->desc) {
-+		alias->desc = strdup(pe->desc);
-+		if (!alias->desc)
-+			return -ENOMEM;
-+	}
-+	if (!alias->long_desc && pe->long_desc) {
-+		alias->long_desc = strdup(pe->long_desc);
-+		if (!alias->long_desc)
-+			return -ENOMEM;
-+	}
-+	if (!alias->topic && pe->topic) {
-+		alias->topic = strdup(pe->topic);
-+		if (!alias->topic)
-+			return -ENOMEM;
-+	}
-+	if (!alias->pmu_name && pe->pmu && strcmp(pe->pmu, "default_core")) {
-+		alias->pmu_name = strdup(pe->pmu);
-+		if (!alias->pmu_name)
-+			return -ENOMEM;
-+	}
-+	if (!alias->compat && pe->compat) {
-+		alias->compat = strdup(pe->compat);
-+		if (!alias->compat)
-+			return -ENOMEM;
-+	}
-+
-+	if (!alias->has_per_pkg && pe->perpkg) {
-+		alias->per_pkg = true;
-+		alias->has_per_pkg = true;
-+	}
-+	if (!alias->has_deprecated && pe->deprecated) {
-+		alias->deprecated = true;
-+		alias->has_deprecated = true;
-+	}
-+
-+	if (pe->unit && (!alias->has_scale || !alias->has_unit)) {
-+		char *unit_str = NULL;
-+		double sval = 1.0;
-+
-+		ret = perf_pmu__convert_scale(pe->unit, &unit_str, &sval);
-+		if (ret)
-+			return ret;
-+		if (!alias->has_scale) {
-+			alias->scale = sval;
-+			alias->has_scale = true;
-+		}
-+		if (!alias->has_unit && unit_str) {
-+			snprintf(alias->unit, sizeof(alias->unit), "%s", unit_str);
-+			alias->has_unit = true;
-+		}
-+	}
-+
-+	if (!alias->has_retire_lat_mean && pe->retirement_latency_mean) {
-+		ret = perf_pmu__convert_scale(pe->retirement_latency_mean, NULL,
-+					      &alias->retirement_latency_mean);
-+		if (ret)
-+			return ret;
-+		alias->has_retire_lat_mean = true;
-+	}
-+	if (!alias->has_retire_lat_min && pe->retirement_latency_min) {
-+		ret = perf_pmu__convert_scale(pe->retirement_latency_min, NULL,
-+					      &alias->retirement_latency_min);
-+		if (ret)
-+			return ret;
-+		alias->has_retire_lat_min = true;
-+	}
-+	if (!alias->has_retire_lat_max && pe->retirement_latency_max) {
-+		ret = perf_pmu__convert_scale(pe->retirement_latency_max, NULL,
-+					      &alias->retirement_latency_max);
-+		if (ret)
-+			return ret;
-+		alias->has_retire_lat_max = true;
-+	}
-+
-+	return 0;
++	return r == -ENOMEM ? -ENOMEM : 0;
 +}
 +
-+static int pmu_layer_merge_pm(struct perf_pmu_metric *metric,
-+			      const struct pmu_metric *pm)
++static int parse_aggr_mode_str(const char *str, enum aggr_mode_class *out)
 +{
-+	if (!metric->pmu && pm->pmu) {
-+		metric->pmu = strdup(pm->pmu);
-+		if (!metric->pmu)
-+			return -ENOMEM;
++	if (!strcasecmp(str, "PerChip") || !strcmp(str, "1")) {
++		*out = PerChip;
++		return 0;
 +	}
-+	if (!metric->metric_expr && pm->metric_expr) {
-+		metric->metric_expr = strdup(pm->metric_expr);
-+		if (!metric->metric_expr)
-+			return -ENOMEM;
++	if (!strcasecmp(str, "PerCore") || !strcmp(str, "2")) {
++		*out = PerCore;
++		return 0;
 +	}
-+	if (!metric->metric_group && pm->metric_group) {
-+		metric->metric_group = strdup(pm->metric_group);
-+		if (!metric->metric_group)
-+			return -ENOMEM;
-+	}
-+	if (!metric->metric_threshold && pm->metric_threshold) {
-+		metric->metric_threshold = strdup(pm->metric_threshold);
-+		if (!metric->metric_threshold)
-+			return -ENOMEM;
-+	}
-+	if (!metric->unit && pm->unit) {
-+		metric->unit = strdup(pm->unit);
-+		if (!metric->unit)
-+			return -ENOMEM;
-+	}
-+	if (!metric->compat && pm->compat) {
-+		metric->compat = strdup(pm->compat);
-+		if (!metric->compat)
-+			return -ENOMEM;
-+	}
-+	if (!metric->desc && pm->desc) {
-+		metric->desc = strdup(pm->desc);
-+		if (!metric->desc)
-+			return -ENOMEM;
-+	}
-+	if (!metric->long_desc && pm->long_desc) {
-+		metric->long_desc = strdup(pm->long_desc);
-+		if (!metric->long_desc)
-+			return -ENOMEM;
-+	}
-+	if (!metric->metricgroup_no_group && pm->metricgroup_no_group) {
-+		metric->metricgroup_no_group = strdup(pm->metricgroup_no_group);
-+		if (!metric->metricgroup_no_group)
-+			return -ENOMEM;
-+	}
-+	if (!metric->default_metricgroup_name && pm->default_metricgroup_name) {
-+		metric->default_metricgroup_name = strdup(pm->default_metricgroup_name);
-+		if (!metric->default_metricgroup_name)
-+			return -ENOMEM;
-+	}
-+	if (!metric->has_aggr_mode && pm->aggr_mode) {
-+		metric->aggr_mode = pm->aggr_mode;
-+		metric->has_aggr_mode = true;
-+	}
-+	if (!metric->has_event_grouping && pm->event_grouping != MetricGroupEvents) {
-+		metric->event_grouping = pm->event_grouping;
-+		metric->has_event_grouping = true;
-+	}
-+	if (!metric->has_default_show_events && pm->default_show_events) {
-+		metric->default_show_events = true;
-+		metric->has_default_show_events = true;
-+	}
-+	return 0;
++	return -EINVAL;
 +}
 +
-+struct builtin_find_event_ctx {
-+	struct perf_pmu *pmu;
-+	const char *name;
-+	struct perf_pmu_alias *alias;
-+	bool is_common;
-+};
-+
-+static int builtin_find_event_cb(const struct pmu_event *pe,
-+				 const struct pmu_events_table *table __maybe_unused,
-+				 void *vdata)
++static int parse_constraint_str(const char *str, enum metric_event_groups *out)
 +{
-+	struct builtin_find_event_ctx *ctx = vdata;
-+
-+	return pmu_layer_merge_pe(ctx->alias, pe, ctx->is_common);
++	if (!strcasecmp(str, "GROUP_EVENTS") || !strcmp(str, "0")) {
++		*out = MetricGroupEvents;
++		return 0;
++	}
++	if (!strcasecmp(str, "NO_GROUP_EVENTS") || !strcmp(str, "1")) {
++		*out = MetricNoGroupEvents;
++		return 0;
++	}
++	if (!strcasecmp(str, "NO_GROUP_EVENTS_NMI") ||
++	    !strcasecmp(str, "NO_NMI_WATCHDOG") || !strcmp(str, "2")) {
++		*out = MetricNoGroupEventsNmi;
++		return 0;
++	}
++	if (!strcasecmp(str, "NO_GROUP_EVENTS_SMT") || !strcmp(str, "3")) {
++		*out = MetricNoGroupEventsSmt;
++		return 0;
++	}
++	if (!strcasecmp(str, "NO_THRESHOLD_AND_NMI") || !strcmp(str, "4")) {
++		*out = MetricNoGroupEventsThresholdAndNmi;
++		return 0;
++	}
++	return -EINVAL;
 +}
 +
-+static int builtin_find_sys_event_cb(const struct pmu_event *pe,
-+				     const struct pmu_events_table *table __maybe_unused,
-+				     void *vdata)
++static int dir_apply_metric_file(int metrics_fd, const char *filename,
++				 enum pmu_metric_file_kind kind,
++				 const char *pmu_dir_name,
++				 struct perf_pmu_metric *metric,
++				 bool *matched)
 +{
-+	struct builtin_find_event_ctx *ctx = vdata;
-+	int ret;
++	char *val = NULL;
++	bool bval;
++	int r = -ENOENT;
 +
-+	if (!pe->name || !pe->compat || !pe->pmu)
-+		return 0;
-+	if (strcasecmp(pe->name, ctx->name) != 0)
-+		return 0;
-+	if (!perf_pmu__name_wildcard_match(ctx->pmu, pe->pmu))
-+		return 0;
-+	if (!pmu_uncore_identifier_match(pe->compat, ctx->pmu->id))
-+		return 0;
-+	ret = pmu_layer_merge_pe(ctx->alias, pe, /*is_common=*/false);
-+	return ret ? ret : 1;
++	switch (kind) {
++	case PMU_METRIC_FILE_BASE:
++		if (!metric->metric_expr) {
++			r = dir_read_file_at(metrics_fd, filename, &val);
++			if (r == 0)
++				metric->metric_expr = val;
++		} else if (faccessat(metrics_fd, filename, F_OK, 0) == 0) {
++			r = 0;
++		}
++		break;
++	case PMU_METRIC_FILE_SCALE_UNIT:
++		if (!metric->unit) {
++			r = dir_read_file_at(metrics_fd, filename, &val);
++			if (r == 0)
++				metric->unit = val;
++		}
++		break;
++	case PMU_METRIC_FILE_DESC:
++		if (!metric->desc) {
++			r = dir_read_file_at(metrics_fd, filename, &val);
++			if (r == 0)
++				metric->desc = val;
++		}
++		break;
++	case PMU_METRIC_FILE_LONG_DESC:
++		if (!metric->long_desc) {
++			r = dir_read_file_at(metrics_fd, filename, &val);
++			if (r == 0)
++				metric->long_desc = val;
++		}
++		break;
++	case PMU_METRIC_FILE_GROUP:
++		if (!metric->metric_group) {
++			r = dir_read_file_at(metrics_fd, filename, &val);
++			if (r == 0)
++				metric->metric_group = val;
++		}
++		break;
++	case PMU_METRIC_FILE_NO_GROUP:
++		if (!metric->metricgroup_no_group) {
++			r = dir_read_file_at(metrics_fd, filename, &val);
++			if (r == 0)
++				metric->metricgroup_no_group = val;
++		}
++		break;
++	case PMU_METRIC_FILE_DEFAULT_GROUP:
++		if (!metric->default_metricgroup_name) {
++			r = dir_read_file_at(metrics_fd, filename, &val);
++			if (r == 0)
++				metric->default_metricgroup_name = val;
++		}
++		break;
++	case PMU_METRIC_FILE_THRESHOLD:
++		if (!metric->metric_threshold) {
++			r = dir_read_file_at(metrics_fd, filename, &val);
++			if (r == 0)
++				metric->metric_threshold = val;
++		}
++		break;
++	case PMU_METRIC_FILE_COMPAT:
++		if (!metric->compat) {
++			r = dir_read_file_at(metrics_fd, filename, &val);
++			if (r == 0)
++				metric->compat = val;
++		}
++		break;
++	case PMU_METRIC_FILE_AGGR_MODE:
++		if (!metric->has_aggr_mode) {
++			r = dir_read_file_at(metrics_fd, filename, &val);
++			if (r == 0) {
++				if (parse_aggr_mode_str(val, &metric->aggr_mode) == 0)
++					metric->has_aggr_mode = true;
++				free(val);
++			}
++		}
++		break;
++	case PMU_METRIC_FILE_CONSTRAINT:
++		if (!metric->has_event_grouping) {
++			r = dir_read_file_at(metrics_fd, filename, &val);
++			if (r == 0) {
++				if (parse_constraint_str(val, &metric->event_grouping) == 0)
++					metric->has_event_grouping = true;
++				free(val);
++			}
++		}
++		break;
++	case PMU_METRIC_FILE_SHOW_EVENTS:
++		if (!metric->has_default_show_events) {
++			r = dir_read_file_at(metrics_fd, filename, &val);
++			if (r == 0) {
++				if (parse_bool_str(val, &bval) == 0) {
++					metric->default_show_events = bval;
++					metric->has_default_show_events = true;
++				}
++				free(val);
++			}
++		}
++		break;
++	default:
++		break;
++	}
++
++	if (r == 0) {
++		if (matched)
++			*matched = true;
++		if (!metric->pmu && pmu_dir_name) {
++			metric->pmu = strdup(pmu_dir_name);
++			if (!metric->pmu)
++				return -ENOMEM;
++		}
++	}
++	return r == -ENOMEM ? -ENOMEM : 0;
 +}
 +
-+struct builtin_iter_event_ctx {
-+	struct perf_pmu *pmu;
-+	bool is_common;
-+	bool override_existing;
-+};
-+
-+static int pmu_layer_override_pe(struct perf_pmu_alias *alias,
-+				 const struct pmu_event *pe)
++static size_t build_cpuid_candidates(const char *cpuid,
++				     char candidates[][128],
++				     size_t max_candidates)
 +{
-+	char *new_terms = NULL, *new_desc = NULL, *new_long_desc = NULL;
-+	char *new_topic = NULL, *new_pmu_name = NULL, *new_compat = NULL;
-+	char *unit_str = NULL;
-+	double new_scale = 1.0, new_rl_mean = 0, new_rl_min = 0, new_rl_max = 0;
-+	int ret = 0;
++	size_t n = 0, len;
 +
-+	if (pe->event) {
-+		new_terms = strdup(pe->event);
-+		if (!new_terms)
-+			return -ENOMEM;
-+	}
-+	if (pe->desc) {
-+		new_desc = strdup(pe->desc);
-+		if (!new_desc) {
-+			ret = -ENOMEM;
-+			goto out_err;
++	if (!cpuid || !cpuid[0] || max_candidates == 0)
++		return 0;
++
++	len = strlen(cpuid);
++	if (len >= sizeof(candidates[0]))
++		return 0;
++
++	snprintf(candidates[n++], sizeof(candidates[0]), "%s", cpuid);
++
++	if (strchr(cpuid, '-') || strchr(cpuid, ',')) {
++		char sep = strchr(cpuid, '-') ? '-' : ',';
++		char work[128];
++
++		snprintf(work, sizeof(work), "%s", cpuid);
++		while (n < max_candidates) {
++			char *last = strrchr(work, sep);
++
++			if (!last || last == work || !strchr(work, sep) ||
++			    strchr(work, sep) == last)
++				break;
++			*last = '\0';
++			snprintf(candidates[n++], sizeof(candidates[0]), "%s", work);
++		}
++	} else if (!strncmp(cpuid, "0x", 2) || !strncmp(cpuid, "0X", 2)) {
++		char *end = NULL;
++		unsigned long long val = strtoull(cpuid, &end, 16);
++
++		if (end && *end == '\0' && n < max_candidates) {
++			if (len == 18) {
++				/* ARM64 MIDR: zero Variant[23:20] and Revision[3:0]. */
++				unsigned long long masked = val & ~0x00f0000fULL;
++
++				if (masked != val)
++					snprintf(candidates[n++], sizeof(candidates[0]),
++						 "0x%016llx", masked);
++			} else if (len == 10) {
++				/* PowerPC PVR: zero Revision[15:0]. */
++				unsigned long long masked = val & ~0xffffULL;
++
++				if (masked != val)
++					snprintf(candidates[n++], sizeof(candidates[0]),
++						 "0x%08llx", masked);
++			}
 +		}
 +	}
-+	if (pe->long_desc) {
-+		new_long_desc = strdup(pe->long_desc);
-+		if (!new_long_desc) {
-+			ret = -ENOMEM;
-+			goto out_err;
-+		}
-+	}
-+	if (pe->topic) {
-+		new_topic = strdup(pe->topic);
-+		if (!new_topic) {
-+			ret = -ENOMEM;
-+			goto out_err;
-+		}
-+	}
-+	if (pe->pmu && strcmp(pe->pmu, "default_core")) {
-+		new_pmu_name = strdup(pe->pmu);
-+		if (!new_pmu_name) {
-+			ret = -ENOMEM;
-+			goto out_err;
-+		}
-+	}
-+	if (pe->compat) {
-+		new_compat = strdup(pe->compat);
-+		if (!new_compat) {
-+			ret = -ENOMEM;
-+			goto out_err;
-+		}
-+	}
-+	if (pe->unit) {
-+		ret = perf_pmu__convert_scale(pe->unit, &unit_str, &new_scale);
-+		if (ret)
-+			goto out_err;
-+	}
-+	if (pe->retirement_latency_mean) {
-+		ret = perf_pmu__convert_scale(pe->retirement_latency_mean, NULL,
-+					      &new_rl_mean);
-+		if (ret)
-+			goto out_err;
-+	}
-+	if (pe->retirement_latency_min) {
-+		ret = perf_pmu__convert_scale(pe->retirement_latency_min, NULL,
-+					      &new_rl_min);
-+		if (ret)
-+			goto out_err;
-+	}
-+	if (pe->retirement_latency_max) {
-+		ret = perf_pmu__convert_scale(pe->retirement_latency_max, NULL,
-+					      &new_rl_max);
-+		if (ret)
-+			goto out_err;
++	return n;
++}
++
++static const char *pmu_layer_get_cpuid(struct perf_pmu *pmu, char **owned_out)
++{
++	const char *env_cpuid = getenv("PERF_CPUID");
++
++	*owned_out = NULL;
++	if (env_cpuid && env_cpuid[0])
++		return env_cpuid;
++
++	if (!pmu) {
++		*owned_out = get_cpuid_str((struct perf_cpu){ -1 });
++		return *owned_out;
 +	}
 +
-+	if (new_terms) {
-+		if (alias->terms_from_legacy && !alias->legacy_terms) {
-+			alias->legacy_terms = alias->terms;
-+			alias->terms = NULL;
-+			alias->terms_from_legacy = false;
-+		} else {
-+			free(alias->terms);
-+		}
-+		alias->terms = new_terms;
-+	}
-+	if (new_desc) {
-+		free(alias->desc);
-+		alias->desc = new_desc;
-+	}
-+	if (new_long_desc) {
-+		free(alias->long_desc);
-+		alias->long_desc = new_long_desc;
-+	}
-+	if (new_topic) {
-+		free(alias->topic);
-+		alias->topic = new_topic;
-+	}
-+	if (new_pmu_name) {
-+		free(alias->pmu_name);
-+		alias->pmu_name = new_pmu_name;
-+	}
-+	if (new_compat) {
-+		free(alias->compat);
-+		alias->compat = new_compat;
-+	}
-+	if (pe->perpkg) {
-+		alias->per_pkg = true;
-+		alias->has_per_pkg = true;
-+	}
-+	if (pe->deprecated) {
-+		alias->deprecated = true;
-+		alias->has_deprecated = true;
-+	}
-+	if (pe->unit) {
-+		alias->scale = new_scale;
-+		alias->has_scale = true;
-+		if (unit_str) {
-+			snprintf(alias->unit, sizeof(alias->unit), "%s", unit_str);
-+			alias->has_unit = true;
-+		}
-+	}
-+	if (pe->retirement_latency_mean) {
-+		alias->retirement_latency_mean = new_rl_mean;
-+		alias->has_retire_lat_mean = true;
-+	}
-+	if (pe->retirement_latency_min) {
-+		alias->retirement_latency_min = new_rl_min;
-+		alias->has_retire_lat_min = true;
-+	}
-+	if (pe->retirement_latency_max) {
-+		alias->retirement_latency_max = new_rl_max;
-+		alias->has_retire_lat_max = true;
-+	}
-+	return 0;
++	if (!pmu->cpuid_loaded) {
++		struct perf_cpu cpu = perf_cpu_map__min(pmu->cpus);
 +
-+out_err:
-+	free(new_terms);
-+	free(new_desc);
-+	free(new_long_desc);
-+	free(new_topic);
-+	free(new_pmu_name);
-+	free(new_compat);
++		pmu->cpuid = get_cpuid_str(cpu);
++		if (!pmu->cpuid)
++			pmu->cpuid = get_cpuid_str((struct perf_cpu){ -1 });
++		pmu->cpuid_loaded = true;
++	}
++	return pmu->cpuid;
++}
++
++typedef int (*dir_scope_cb)(int scope_fd, struct perf_pmu *pmu, void *ctx);
++
++static int dir_for_each_scope(const struct pmu_layer *layer,
++			      struct perf_pmu *pmu,
++			      dir_scope_cb cb, void *ctx)
++{
++	int root_fd, cpus_fd, ret = 0;
++
++	if (!layer->root_path || !layer->root_path[0])
++		return 0;
++
++	root_fd = open(layer->root_path, O_RDONLY | O_DIRECTORY);
++	if (root_fd < 0)
++		return 0;
++
++	/* 1. Exact and deterministic base CPUID scopes under <root>/cpus/. */
++	cpus_fd = openat(root_fd, "cpus", O_RDONLY | O_DIRECTORY);
++	if (cpus_fd >= 0) {
++		char *owned_cpuid = NULL;
++		const char *cpuid = pmu_layer_get_cpuid(pmu, &owned_cpuid);
++
++		if (cpuid) {
++			char cands[6][128];
++			size_t nr_cands = build_cpuid_candidates(cpuid, cands,
++								 ARRAY_SIZE(cands));
++
++			for (size_t i = 0; i < nr_cands; i++) {
++				int scope_fd = openat(cpus_fd, cands[i],
++						      O_RDONLY | O_DIRECTORY);
++
++				if (scope_fd < 0)
++					continue;
++				ret = cb(scope_fd, pmu, ctx);
++				close(scope_fd);
++				break;
++			}
++		}
++		free(owned_cpuid);
++		close(cpus_fd);
++		if (ret) {
++			close(root_fd);
++			return ret;
++		}
++	}
++
++	/* 2. Uncore/system PMU identifier scope under <root>/sys/<pmu->id>/. */
++	if (pmu && pmu->id && pmu->id[0]) {
++		int sys_fd = openat(root_fd, "sys", O_RDONLY | O_DIRECTORY);
++
++		if (sys_fd >= 0) {
++			int scope_fd = openat(sys_fd, pmu->id, O_RDONLY | O_DIRECTORY);
++
++			if (scope_fd >= 0) {
++				ret = cb(scope_fd, pmu, ctx);
++				close(scope_fd);
++			}
++			close(sys_fd);
++			if (ret) {
++				close(root_fd);
++				return ret;
++			}
++		}
++	}
++
++	/* 3. Host-direct layout directly under <root>/. */
++	ret = cb(root_fd, pmu, ctx);
++	close(root_fd);
 +	return ret;
 +}
 +
-+static int builtin_for_each_event_cb(const struct pmu_event *pe,
-+				     const struct pmu_events_table *table __maybe_unused,
-+				     void *vdata)
++typedef int (*dir_pmu_cb)(int pmu_fd, const char *pmu_dir_name,
++			  struct perf_pmu *pmu, void *ctx);
++
++static bool seen_pmu_dir(const char *seen[], size_t nr_seen, const char *name)
 +{
-+	struct builtin_iter_event_ctx *ctx = vdata;
-+	struct perf_pmu_alias *alias;
-+
-+	if (!pe->name)
-+		return 0;
-+
-+	alias = pmu_layer_get_or_create_alias(ctx->pmu, pe->name);
-+	if (!alias)
-+		return -ENOMEM;
-+	if (ctx->override_existing)
-+		return pmu_layer_override_pe(alias, pe);
-+	if (alias->resolved)
-+		return 0;
-+
-+	return pmu_layer_merge_pe(alias, pe, ctx->is_common);
++	for (size_t i = 0; i < nr_seen; i++) {
++		if (!strcmp(seen[i], name))
++			return true;
++	}
++	return false;
 +}
 +
-+static int builtin_for_each_sys_event_cb(const struct pmu_event *pe,
-+					 const struct pmu_events_table *table __maybe_unused,
-+					 void *vdata)
++static int dir_for_each_pmu_subdir(int scope_fd, struct perf_pmu *pmu,
++				   dir_pmu_cb cb, void *ctx)
 +{
-+	struct builtin_iter_event_ctx *ctx = vdata;
-+	struct perf_pmu_alias *alias;
++	const char *cands[4];
++	char no_suffix[MAX_PMU_NAME_LEN];
++	size_t nr_cands = 0;
++	int ret = 0;
 +
-+	if (!pe->name || !pe->compat || !pe->pmu)
-+		return 0;
-+	if (!perf_pmu__name_wildcard_match(ctx->pmu, pe->pmu))
-+		return 0;
-+	if (!pmu_uncore_identifier_match(pe->compat, ctx->pmu->id))
-+		return 0;
++	if (pmu->name && pmu->name[0])
++		cands[nr_cands++] = pmu->name;
 +
-+	alias = pmu_layer_get_or_create_alias(ctx->pmu, pe->name);
-+	if (!alias)
-+		return -ENOMEM;
-+	if (ctx->override_existing)
-+		return pmu_layer_override_pe(alias, pe);
-+	if (alias->resolved)
-+		return 0;
++	if (pmu->alias_name && pmu->alias_name[0] &&
++	    !seen_pmu_dir(cands, nr_cands, pmu->alias_name))
++		cands[nr_cands++] = pmu->alias_name;
 +
-+	return pmu_layer_merge_pe(alias, pe, /*is_common=*/false);
++	if (pmu->is_core && !seen_pmu_dir(cands, nr_cands, "default_core"))
++		cands[nr_cands++] = "default_core";
++
++	if (pmu->is_uncore && pmu->name) {
++		size_t base_len = pmu_name_len_no_suffix(pmu->name);
++
++		if (base_len > 0 && base_len < sizeof(no_suffix) &&
++		    base_len != strlen(pmu->name)) {
++			memcpy(no_suffix, pmu->name, base_len);
++			no_suffix[base_len] = '\0';
++			if (!seen_pmu_dir(cands, nr_cands, no_suffix))
++				cands[nr_cands++] = no_suffix;
++		}
++	}
++
++	for (size_t i = 0; i < nr_cands; i++) {
++		int pmu_fd = openat(scope_fd, cands[i], O_RDONLY | O_DIRECTORY);
++
++		if (pmu_fd < 0)
++			continue;
++		ret = cb(pmu_fd, cands[i], pmu, ctx);
++		close(pmu_fd);
++		if (ret)
++			return ret;
++	}
++
++	if (pmu->is_uncore) {
++		int dup_fd = dup(scope_fd);
++
++		if (dup_fd >= 0) {
++			struct io_dir dir;
++			struct io_dirent64 *dent;
++
++			io_dir__init(&dir, dup_fd);
++			while ((dent = io_dir__readdir(&dir)) != NULL) {
++				int pmu_fd;
++
++				if (dent->d_name[0] == '.' ||
++				    seen_pmu_dir(cands, nr_cands, dent->d_name) ||
++				    !strcmp(dent->d_name, "cpus") ||
++				    !strcmp(dent->d_name, "sys") ||
++				    !strcmp(dent->d_name, "models") ||
++				    !strcmp(dent->d_name, "metricgroups"))
++					continue;
++				if (!perf_pmu__name_wildcard_match(pmu, dent->d_name))
++					continue;
++				pmu_fd = openat(scope_fd, dent->d_name,
++						O_RDONLY | O_DIRECTORY);
++				if (pmu_fd < 0)
++					continue;
++				ret = cb(pmu_fd, dent->d_name, pmu, ctx);
++				close(pmu_fd);
++				if (ret)
++					break;
++			}
++			close(dup_fd);
++		}
++	}
++
++	return ret;
 +}
 +
-+struct builtin_find_metric_ctx {
-+	struct perf_pmu *pmu;
++static int dir_scan_events_fd(int events_fd, const char *pmu_dir_name,
++			      bool is_sysfs, struct perf_pmu *pmu)
++{
++	int dup_fd = dup(events_fd);
++	struct io_dir dir;
++	struct io_dirent64 *dent;
++	int ret = 0;
++
++	if (dup_fd < 0)
++		return -errno;
++
++	io_dir__init(&dir, dup_fd);
++	while ((dent = io_dir__readdir(&dir)) != NULL) {
++		size_t base_len = 0;
++		enum pmu_event_file_kind kind;
++		char decoded[NAME_MAX];
++		struct perf_pmu_alias *alias;
++
++		if (dent->d_name[0] == '.')
++			continue;
++
++		kind = pmu_event_file_kind(dent->d_name, &base_len);
++		if (base_len == 0 ||
++		    pmu_layer__decode_filename(dent->d_name, base_len,
++					       decoded, sizeof(decoded)) != 0)
++			continue;
++
++		alias = pmu_layer_get_or_create_alias(pmu, decoded);
++		if (!alias) {
++			ret = -ENOMEM;
++			break;
++		}
++		if (alias->resolved && active_sysfs_override_fd < 0)
++			continue;
++
++		ret = dir_apply_event_file(events_fd, dent->d_name, kind,
++					   pmu_dir_name, is_sysfs, alias, NULL);
++		if (ret)
++			break;
++	}
++	close(dup_fd);
++	return ret;
++}
++
++static int dir_scan_metrics_fd(int metrics_fd, const char *pmu_dir_name,
++			       struct perf_pmu *pmu)
++{
++	int dup_fd = dup(metrics_fd);
++	struct io_dir dir;
++	struct io_dirent64 *dent;
++	int ret = 0;
++
++	if (dup_fd < 0)
++		return -errno;
++
++	io_dir__init(&dir, dup_fd);
++	while ((dent = io_dir__readdir(&dir)) != NULL) {
++		size_t base_len = 0;
++		enum pmu_metric_file_kind kind;
++		char decoded[NAME_MAX];
++		struct perf_pmu_metric *metric;
++
++		if (dent->d_name[0] == '.')
++			continue;
++
++		kind = pmu_metric_file_kind(dent->d_name, &base_len);
++		if (base_len == 0 ||
++		    pmu_layer__decode_filename(dent->d_name, base_len,
++					       decoded, sizeof(decoded)) != 0)
++			continue;
++
++		metric = pmu_layer_get_or_create_metric(pmu, decoded);
++		if (!metric) {
++			ret = -ENOMEM;
++			break;
++		}
++
++		ret = dir_apply_metric_file(metrics_fd, dent->d_name, kind,
++					    pmu_dir_name, metric, NULL);
++		if (ret)
++			break;
++	}
++	close(dup_fd);
++	return ret;
++}
++
++struct dir_find_event_ctx {
++	const char *name;
++	struct perf_pmu_alias *alias;
++};
++
++static int dir_probe_user_event_base(int events_fd, const char *enc_base,
++				     const char *canon_name,
++				     const char *pmu_dir_name,
++				     struct perf_pmu_alias *alias,
++				     bool *matched_out)
++{
++	static const struct {
++		const char *suffix;
++		enum pmu_event_file_kind kind;
++	} probes[] = {
++		{ "",			PMU_EVENT_FILE_BASE },
++		{ ".legacy-terms",	PMU_EVENT_FILE_LEGACY_TERMS },
++		{ ".unit",		PMU_EVENT_FILE_UNIT },
++		{ ".scale",		PMU_EVENT_FILE_SCALE },
++		{ ".scale-unit",	PMU_EVENT_FILE_SCALE_UNIT },
++		{ ".per-pkg",		PMU_EVENT_FILE_PER_PKG },
++		{ ".snapshot",		PMU_EVENT_FILE_SNAPSHOT },
++		{ ".desc",		PMU_EVENT_FILE_DESC },
++		{ ".long-desc",		PMU_EVENT_FILE_LONG_DESC },
++		{ ".topic",		PMU_EVENT_FILE_TOPIC },
++		{ ".compat",		PMU_EVENT_FILE_COMPAT },
++		{ ".deprecated",	PMU_EVENT_FILE_DEPRECATED },
++		{ ".retire-lat-mean",	PMU_EVENT_FILE_RETIRE_LAT_MEAN },
++		{ ".retire-lat-min",	PMU_EVENT_FILE_RETIRE_LAT_MIN },
++		{ ".retire-lat-max",	PMU_EVENT_FILE_RETIRE_LAT_MAX },
++	};
++	char filename[NAME_MAX + 32];
++	bool was_empty = pmu_layer_alias_is_empty(alias);
++	bool matched_any = false;
++
++	for (size_t i = 0; i < ARRAY_SIZE(probes); i++) {
++		bool matched = false;
++		int ret;
++
++		snprintf(filename, sizeof(filename), "%s%s", enc_base, probes[i].suffix);
++		ret = dir_apply_event_file(events_fd, filename, probes[i].kind,
++					   pmu_dir_name, /*is_sysfs=*/false,
++					   alias, &matched);
++		if (ret)
++			return ret;
++		if (matched)
++			matched_any = true;
++	}
++
++	if (was_empty && matched_any && canon_name && strcmp(alias->name, canon_name) != 0) {
++		char *dup_name = strdup(canon_name);
++
++		if (!dup_name)
++			return -ENOMEM;
++		free(alias->name);
++		alias->name = dup_name;
++	}
++	if (matched_out)
++		*matched_out = matched_any;
++	return 0;
++}
++
++static int user_dir_find_event_pmu_cb(int pmu_fd, const char *pmu_dir_name,
++				      struct perf_pmu *pmu __maybe_unused,
++				      void *vctx)
++{
++	struct dir_find_event_ctx *ctx = vctx;
++	char lower[NAME_MAX], upper[NAME_MAX];
++	char enc_exact[NAME_MAX], enc_lower[NAME_MAX], enc_upper[NAME_MAX];
++	const char *enc_cands[3], *raw_cands[3];
++	size_t nr_cands = 0, len = strlen(ctx->name);
++	const char *pmu_label;
++	int events_fd;
++
++	if (len == 0 || len >= NAME_MAX || ctx->name[0] == '.' ||
++	    pmu_event_file_kind(ctx->name, NULL) != PMU_EVENT_FILE_BASE)
++		return 0;
++
++	events_fd = openat(pmu_fd, "events", O_RDONLY | O_DIRECTORY);
++	if (events_fd < 0)
++		return 0;
++
++	for (size_t i = 0; i < len; i++) {
++		lower[i] = tolower((unsigned char)ctx->name[i]);
++		upper[i] = toupper((unsigned char)ctx->name[i]);
++	}
++	lower[len] = '\0';
++	upper[len] = '\0';
++
++	if (pmu_layer__encode_filename(ctx->name, enc_exact, sizeof(enc_exact)) == 0) {
++		enc_cands[nr_cands] = enc_exact;
++		raw_cands[nr_cands++] = ctx->name;
++	}
++	if (strcmp(lower, ctx->name) != 0 &&
++	    pmu_layer__encode_filename(lower, enc_lower, sizeof(enc_lower)) == 0) {
++		enc_cands[nr_cands] = enc_lower;
++		raw_cands[nr_cands++] = lower;
++	}
++	if (strcmp(upper, ctx->name) != 0 && strcmp(upper, lower) != 0 &&
++	    pmu_layer__encode_filename(upper, enc_upper, sizeof(enc_upper)) == 0) {
++		enc_cands[nr_cands] = enc_upper;
++		raw_cands[nr_cands++] = upper;
++	}
++
++	pmu_label = !strcmp(pmu_dir_name, "default_core") ? NULL : pmu_dir_name;
++
++	for (size_t i = 0; i < nr_cands; i++) {
++		bool matched = false;
++		int ret = dir_probe_user_event_base(events_fd, enc_cands[i], raw_cands[i],
++						    pmu_label, ctx->alias, &matched);
++		if (ret) {
++			close(events_fd);
++			return ret;
++		}
++		if (matched)
++			break;
++	}
++
++	close(events_fd);
++	return 0;
++}
++
++static int user_dir_find_event_scope_cb(int scope_fd, struct perf_pmu *pmu, void *vctx)
++{
++	return dir_for_each_pmu_subdir(scope_fd, pmu, user_dir_find_event_pmu_cb, vctx);
++}
++
++static int user_dir_find_event(const struct pmu_layer *layer,
++			       struct perf_pmu *pmu, const char *name,
++			       struct perf_pmu_alias *alias)
++{
++	struct dir_find_event_ctx ctx = {
++		.name = name,
++		.alias = alias,
++	};
++	int ret = dir_for_each_scope(layer, pmu, user_dir_find_event_scope_cb, &ctx);
++
++	return ret < 0 ? ret : 0;
++}
++
++static int user_dir_for_each_event_pmu_cb(int pmu_fd, const char *pmu_dir_name,
++					  struct perf_pmu *pmu, void *vctx __maybe_unused)
++{
++	const char *pmu_label;
++	int events_fd, ret;
++
++	events_fd = openat(pmu_fd, "events", O_RDONLY | O_DIRECTORY);
++	if (events_fd < 0)
++		return 0;
++
++	pmu_label = !strcmp(pmu_dir_name, "default_core") ? NULL : pmu_dir_name;
++	ret = dir_scan_events_fd(events_fd, pmu_label, /*is_sysfs=*/false, pmu);
++	close(events_fd);
++	return ret;
++}
++
++static int user_dir_for_each_event_scope_cb(int scope_fd, struct perf_pmu *pmu, void *vctx)
++{
++	return dir_for_each_pmu_subdir(scope_fd, pmu, user_dir_for_each_event_pmu_cb, vctx);
++}
++
++static int user_dir_for_each_event(const struct pmu_layer *layer,
++				   struct perf_pmu *pmu)
++{
++	return dir_for_each_scope(layer, pmu, user_dir_for_each_event_scope_cb, NULL);
++}
++
++struct dir_find_metric_ctx {
 +	const char *name;
 +	struct perf_pmu_metric *metric;
 +};
 +
-+static int builtin_find_metric_cb(const struct pmu_metric *pm,
-+				  const struct pmu_metrics_table *table __maybe_unused,
-+				  void *vdata)
++static int user_dir_find_metric_pmu_cb(int pmu_fd, const char *pmu_dir_name,
++				       struct perf_pmu *pmu __maybe_unused,
++				       void *vctx)
 +{
-+	struct builtin_find_metric_ctx *ctx = vdata;
-+
-+	return pmu_layer_merge_pm(ctx->metric, pm);
-+}
-+
-+static int builtin_find_sys_metric_cb(const struct pmu_metric *pm,
-+				      const struct pmu_metrics_table *table __maybe_unused,
-+				      void *vdata)
-+{
-+	struct builtin_find_metric_ctx *ctx = vdata;
-+	int ret;
-+
-+	if (!pm->metric_name || !pm->compat || !pm->pmu)
-+		return 0;
-+	if (strcmp(pm->metric_name, ctx->name) != 0)
-+		return 0;
-+	if (!perf_pmu__name_wildcard_match(ctx->pmu, pm->pmu))
-+		return 0;
-+	if (!pmu_uncore_identifier_match(pm->compat, ctx->pmu->id))
-+		return 0;
-+	ret = pmu_layer_merge_pm(ctx->metric, pm);
-+	return ret ? ret : 1;
-+}
-+
-+static int builtin_for_each_metric_cb(const struct pmu_metric *pm,
-+				      const struct pmu_metrics_table *table __maybe_unused,
-+				      void *vdata)
-+{
-+	struct perf_pmu *pmu = vdata;
-+	struct perf_pmu_metric *metric;
-+
-+	if (!pm->metric_name)
-+		return 0;
-+	if (pm->pmu && !perf_pmu__name_wildcard_match(pmu, pm->pmu))
-+		return 0;
-+
-+	metric = pmu_layer_get_or_create_metric(pmu, pm->metric_name);
-+	if (!metric)
-+		return -ENOMEM;
-+
-+	return pmu_layer_merge_pm(metric, pm);
-+}
-+
-+static int builtin_for_each_sys_metric_cb(const struct pmu_metric *pm,
-+					  const struct pmu_metrics_table *table __maybe_unused,
-+					  void *vdata)
-+{
-+	struct perf_pmu *pmu = vdata;
-+	struct perf_pmu_metric *metric;
-+
-+	if (!pm->metric_name || !pm->compat || !pm->pmu)
-+		return 0;
-+	if (!perf_pmu__name_wildcard_match(pmu, pm->pmu))
-+		return 0;
-+	if (!pmu_uncore_identifier_match(pm->compat, pmu->id))
-+		return 0;
-+
-+	metric = pmu_layer_get_or_create_metric(pmu, pm->metric_name);
-+	if (!metric)
-+		return -ENOMEM;
-+
-+	return pmu_layer_merge_pm(metric, pm);
-+}
-+
-+static int builtin_cpu_find_event(const struct pmu_layer *layer __maybe_unused,
-+				  struct perf_pmu *pmu, const char *name,
-+				  struct perf_pmu_alias *alias)
-+{
-+	struct builtin_find_event_ctx ctx = {
-+		.pmu = pmu,
-+		.name = name,
-+		.alias = alias,
-+		.is_common = false,
++	static const struct {
++		const char *suffix;
++		enum pmu_metric_file_kind kind;
++	} probes[] = {
++		{ "",			PMU_METRIC_FILE_BASE },
++		{ ".scale-unit",	PMU_METRIC_FILE_SCALE_UNIT },
++		{ ".desc",		PMU_METRIC_FILE_DESC },
++		{ ".long-desc",		PMU_METRIC_FILE_LONG_DESC },
++		{ ".group",		PMU_METRIC_FILE_GROUP },
++		{ ".no-group",		PMU_METRIC_FILE_NO_GROUP },
++		{ ".default-group",	PMU_METRIC_FILE_DEFAULT_GROUP },
++		{ ".threshold",		PMU_METRIC_FILE_THRESHOLD },
++		{ ".compat",		PMU_METRIC_FILE_COMPAT },
++		{ ".aggr-mode",		PMU_METRIC_FILE_AGGR_MODE },
++		{ ".constraint",	PMU_METRIC_FILE_CONSTRAINT },
++		{ ".show-events",	PMU_METRIC_FILE_SHOW_EVENTS },
 +	};
-+	bool found = false;
-+	int ret;
++	struct dir_find_metric_ctx *ctx = vctx;
++	char enc_name[NAME_MAX];
++	char filename[NAME_MAX + 32];
++	int metrics_fd;
 +
-+	if (pmu->events_table) {
-+		ret = pmu_events_table__find_event(pmu->events_table, pmu, name,
-+						   builtin_find_event_cb, &ctx);
-+		if (ret == 0)
-+			found = true;
-+		else if (ret != PMU_EVENTS__NOT_FOUND)
++	if (!ctx->name[0] || ctx->name[0] == '.' ||
++	    pmu_metric_file_kind(ctx->name, NULL) != PMU_METRIC_FILE_BASE ||
++	    pmu_layer__encode_filename(ctx->name, enc_name, sizeof(enc_name)) != 0)
++		return 0;
++
++	metrics_fd = openat(pmu_fd, "metrics", O_RDONLY | O_DIRECTORY);
++	if (metrics_fd < 0)
++		return 0;
++
++	for (size_t i = 0; i < ARRAY_SIZE(probes); i++) {
++		int ret;
++
++		snprintf(filename, sizeof(filename), "%s%s", enc_name, probes[i].suffix);
++		ret = dir_apply_metric_file(metrics_fd, filename, probes[i].kind,
++					    pmu_dir_name, ctx->metric, NULL);
++		if (ret) {
++			close(metrics_fd);
 +			return ret;
++		}
 +	}
-+	if (!found && pmu->id) {
-+		ret = pmu_for_each_sys_event(builtin_find_sys_event_cb, &ctx);
-+		if (ret < 0)
-+			return ret;
-+	}
++
++	close(metrics_fd);
 +	return 0;
 +}
 +
-+static int builtin_cpu_for_each_event(const struct pmu_layer *layer __maybe_unused,
-+				      struct perf_pmu *pmu)
++static int user_dir_find_metric_scope_cb(int scope_fd, struct perf_pmu *pmu, void *vctx)
 +{
-+	struct builtin_iter_event_ctx ctx = {
-+		.pmu = pmu,
-+		.is_common = false,
-+	};
-+	int ret;
-+
-+	if (pmu->events_table) {
-+		ret = pmu_events_table__for_each_event(pmu->events_table, pmu,
-+						       builtin_for_each_event_cb, &ctx);
-+		if (ret)
-+			return ret;
-+	}
-+	if (pmu->id) {
-+		ret = pmu_for_each_sys_event(builtin_for_each_sys_event_cb, &ctx);
-+		if (ret)
-+			return ret;
-+	}
-+	return 0;
++	return dir_for_each_pmu_subdir(scope_fd, pmu, user_dir_find_metric_pmu_cb, vctx);
 +}
 +
-+static int builtin_cpu_find_metric(const struct pmu_layer *layer __maybe_unused,
-+				   struct perf_pmu *pmu, const char *name,
-+				   struct perf_pmu_metric *metric)
++static int user_dir_find_metric(const struct pmu_layer *layer,
++				struct perf_pmu *pmu, const char *name,
++				struct perf_pmu_metric *metric)
 +{
-+	struct builtin_find_metric_ctx ctx = {
-+		.pmu = pmu,
++	struct dir_find_metric_ctx ctx = {
 +		.name = name,
 +		.metric = metric,
 +	};
-+	bool found = false;
-+	int ret;
++	int ret = dir_for_each_scope(layer, pmu, user_dir_find_metric_scope_cb, &ctx);
 +
-+	if (pmu->metrics_table) {
-+		ret = pmu_metrics_table__find_metric(pmu->metrics_table, pmu, name,
-+						     builtin_find_metric_cb, &ctx);
-+		if (ret == 0)
-+			found = true;
-+		else if (ret != PMU_METRICS__NOT_FOUND)
-+			return ret;
-+	}
-+	if (!found && pmu->id) {
-+		ret = pmu_for_each_sys_metric(builtin_find_sys_metric_cb, &ctx);
-+		if (ret < 0)
-+			return ret;
-+	}
-+	return 0;
++	return ret < 0 ? ret : 0;
 +}
 +
-+static int builtin_cpu_for_each_metric(const struct pmu_layer *layer __maybe_unused,
-+				       struct perf_pmu *pmu)
++static int user_dir_for_each_metric_pmu_cb(int pmu_fd, const char *pmu_dir_name,
++					   struct perf_pmu *pmu,
++					   void *vctx __maybe_unused)
 +{
-+	int ret;
++	int metrics_fd, ret;
 +
-+	if (pmu->metrics_table) {
-+		ret = pmu_metrics_table__for_each_pmu_metric(pmu->metrics_table, pmu,
-+							     builtin_for_each_metric_cb, pmu);
-+		if (ret)
-+			return ret;
-+	}
-+	if (pmu->id) {
-+		ret = pmu_for_each_sys_metric(builtin_for_each_sys_metric_cb, pmu);
-+		if (ret)
-+			return ret;
-+	}
-+	return 0;
++	metrics_fd = openat(pmu_fd, "metrics", O_RDONLY | O_DIRECTORY);
++	if (metrics_fd < 0)
++		return 0;
++
++	ret = dir_scan_metrics_fd(metrics_fd, pmu_dir_name, pmu);
++	close(metrics_fd);
++	return ret;
 +}
 +
-+struct builtin_sys_mg_ctx {
-+	struct perf_pmu *pmu;
++static int user_dir_for_each_metric_scope_cb(int scope_fd, struct perf_pmu *pmu, void *vctx)
++{
++	return dir_for_each_pmu_subdir(scope_fd, pmu, user_dir_for_each_metric_pmu_cb, vctx);
++}
++
++static int user_dir_for_each_metric(const struct pmu_layer *layer,
++				    struct perf_pmu *pmu)
++{
++	return dir_for_each_scope(layer, pmu, user_dir_for_each_metric_scope_cb, NULL);
++}
++
++struct dir_metricgroup_ctx {
 +	const char *group;
-+	const char *desc;
-+	const struct pmu_metrics_table *last_table;
++	struct perf_pmu_metricgroup *mg;
 +};
 +
-+static int builtin_sys_metricgroup_cb(const struct pmu_metric *pm,
-+				      const struct pmu_metrics_table *table,
-+				      void *vdata)
++static int dir_probe_metricgroups_fd(int mg_fd, const char *enc_group,
++				     struct perf_pmu_metricgroup *mg)
 +{
-+	struct builtin_sys_mg_ctx *ctx = vdata;
-+	const char *desc;
++	char filename[NAME_MAX + 16];
++	char *val = NULL;
 +
-+	if (table == ctx->last_table)
-+		return 0;
-+	desc = pmu_metrics_table__describe_metricgroup(table, ctx->group);
-+	if (!desc) {
-+		ctx->last_table = table;
-+		return 0;
++	snprintf(filename, sizeof(filename), "%s.desc", enc_group);
++	if (dir_read_file_at(mg_fd, filename, &val) == 0) {
++		mg->desc = val;
++		return 1;
 +	}
-+	if (!pm->compat || !pm->pmu)
-+		return 0;
-+	if (!perf_pmu__name_wildcard_match(ctx->pmu, pm->pmu))
-+		return 0;
-+	if (!pmu_uncore_identifier_match(pm->compat, ctx->pmu->id))
-+		return 0;
-+
-+	ctx->desc = desc;
-+	return 1;
++	return 0;
 +}
 +
-+static int builtin_cpu_load_metricgroup(const struct pmu_layer *layer __maybe_unused,
-+					struct perf_pmu *pmu,
-+					const char *group,
-+					struct perf_pmu_metricgroup *mg)
++static int user_dir_metricgroup_pmu_cb(int pmu_fd, const char *pmu_dir_name __maybe_unused,
++				       struct perf_pmu *pmu __maybe_unused, void *vctx)
 +{
-+	const char *desc = NULL;
++	struct dir_metricgroup_ctx *ctx = vctx;
++	char enc_group[NAME_MAX];
++	int mg_fd, ret = 0;
++
++	if (pmu_layer__encode_filename(ctx->group, enc_group, sizeof(enc_group)) != 0)
++		return 0;
++
++	mg_fd = openat(pmu_fd, "metricgroups", O_RDONLY | O_DIRECTORY);
++	if (mg_fd < 0)
++		return 0;
++
++	ret = dir_probe_metricgroups_fd(mg_fd, enc_group, ctx->mg);
++	close(mg_fd);
++	return ret;
++}
++
++static int user_dir_metricgroup_scope_cb(int scope_fd, struct perf_pmu *pmu, void *vctx)
++{
++	struct dir_metricgroup_ctx *ctx = vctx;
++	char enc_group[NAME_MAX];
++	int mg_fd, ret = 0;
++
++	if (pmu_layer__encode_filename(ctx->group, enc_group, sizeof(enc_group)) != 0)
++		return 0;
++
++	mg_fd = openat(scope_fd, "metricgroups", O_RDONLY | O_DIRECTORY);
++	if (mg_fd >= 0) {
++		ret = dir_probe_metricgroups_fd(mg_fd, enc_group, ctx->mg);
++		close(mg_fd);
++		if (ret)
++			return ret;
++	}
++	if (pmu)
++		return dir_for_each_pmu_subdir(scope_fd, pmu,
++					       user_dir_metricgroup_pmu_cb, vctx);
++	return 0;
++}
++
++static int user_dir_load_metricgroup(const struct pmu_layer *layer,
++				     struct perf_pmu *pmu,
++				     const char *group,
++				     struct perf_pmu_metricgroup *mg)
++{
++	struct dir_metricgroup_ctx ctx = {
++		.group = group,
++		.mg = mg,
++	};
++	int ret;
 +
 +	if (mg->desc)
 +		return 0;
 +
-+	if (pmu->metrics_table)
-+		desc = pmu_metrics_table__describe_metricgroup(pmu->metrics_table,
-+							       group);
-+	if (!desc && pmu->id) {
-+		struct builtin_sys_mg_ctx ctx = {
-+			.pmu = pmu,
-+			.group = group,
-+		};
-+
-+		pmu_for_each_sys_metric(builtin_sys_metricgroup_cb, &ctx);
-+		desc = ctx.desc;
-+	}
-+	if (!desc)
-+		return 0;
-+
-+	mg->desc = strdup(desc);
-+	if (!mg->desc)
-+		return -ENOMEM;
-+	mg->from_builtin = true;
-+	return 0;
++	ret = dir_for_each_scope(layer, pmu, user_dir_metricgroup_scope_cb, &ctx);
++	return ret < 0 ? ret : 0;
 +}
 +
-+static const struct pmu_layer_ops builtin_cpu_layer_ops = {
-+	.find_event = builtin_cpu_find_event,
-+	.for_each_event = builtin_cpu_for_each_event,
-+	.find_metric = builtin_cpu_find_metric,
-+	.for_each_metric = builtin_cpu_for_each_metric,
-+	.load_metricgroup = builtin_cpu_load_metricgroup,
++static const struct pmu_layer_ops __maybe_unused user_dir_layer_ops = {
++	.find_event = user_dir_find_event,
++	.for_each_event = user_dir_for_each_event,
++	.find_metric = user_dir_find_metric,
++	.for_each_metric = user_dir_for_each_metric,
++	.load_metricgroup = user_dir_load_metricgroup,
 +};
 +
-+static int builtin_common_find_event(const struct pmu_layer *layer __maybe_unused,
-+				     struct perf_pmu *pmu, const char *name,
-+				     struct perf_pmu_alias *alias)
++static int sysfs_open_events_dir(struct perf_pmu *pmu)
 +{
-+	const struct pmu_events_table *table;
-+	struct builtin_find_event_ctx ctx = {
-+		.pmu = pmu,
-+		.name = name,
-+		.alias = alias,
-+		.is_common = true,
++	char path[PATH_MAX];
++	size_t len;
++
++	if (active_sysfs_override_fd >= 0) {
++		scnprintf(path, sizeof(path), "%s/events", pmu->name);
++		return openat(active_sysfs_override_fd, path, O_RDONLY | O_DIRECTORY);
++	}
++
++	if (pmu->sysfs_aliases_loaded)
++		return -1;
++
++	len = perf_pmu__event_source_devices_scnprintf(path, sizeof(path));
++	if (!len)
++		return -1;
++	scnprintf(path + len, sizeof(path) - len, "%s/events", pmu->name);
++	return open(path, O_RDONLY | O_DIRECTORY);
++}
++
++static int sysfs_apply_found_event(int fd, int dirfd,
++				   const char *base_path,
++				   const char *cand,
++				   struct perf_pmu_alias *alias)
++{
++	static const struct {
++		const char *suffix;
++		enum pmu_event_file_kind kind;
++	} sysfs_sidecars[] = {
++		{ ".unit",	PMU_EVENT_FILE_UNIT },
++		{ ".scale",	PMU_EVENT_FILE_SCALE },
++		{ ".per-pkg",	PMU_EVENT_FILE_PER_PKG },
++		{ ".snapshot",	PMU_EVENT_FILE_SNAPSHOT },
 +	};
++	char filename[PATH_MAX];
++	char *val = NULL;
 +	int ret;
-+
-+	if (!pmu->is_core)
-+		return 0;
-+
-+	table = perf_pmu__default_core_events_table();
-+	if (!table)
-+		return 0;
-+
-+	ret = pmu_events_table__find_event(table, pmu, name,
-+					   builtin_find_event_cb, &ctx);
-+	if (ret == PMU_EVENTS__NOT_FOUND)
-+		return 0;
-+	return ret;
-+}
-+
-+static int builtin_common_for_each_event(const struct pmu_layer *layer __maybe_unused,
-+					 struct perf_pmu *pmu)
-+{
-+	const struct pmu_events_table *table;
-+	struct builtin_iter_event_ctx ctx = {
-+		.pmu = pmu,
-+		.is_common = true,
-+	};
-+
-+	if (!pmu->is_core)
-+		return 0;
-+
-+	table = perf_pmu__default_core_events_table();
-+	if (!table)
-+		return 0;
-+
-+	return pmu_events_table__for_each_event(table, pmu,
-+						builtin_for_each_event_cb, &ctx);
-+}
-+
-+static int builtin_common_find_metric(const struct pmu_layer *layer __maybe_unused,
-+				      struct perf_pmu *pmu, const char *name,
-+				      struct perf_pmu_metric *metric)
-+{
-+	const struct pmu_metrics_table *table;
-+	struct builtin_find_metric_ctx ctx = {
-+		.pmu = pmu,
-+		.name = name,
-+		.metric = metric,
-+	};
-+	int ret;
-+
-+	if (!pmu->is_core)
-+		return 0;
-+
-+	table = pmu_metrics_table__default();
-+	if (!table)
-+		return 0;
-+
-+	ret = pmu_metrics_table__find_metric(table, pmu, name,
-+					     builtin_find_metric_cb, &ctx);
-+	if (ret == PMU_METRICS__NOT_FOUND)
-+		return 0;
-+	return ret;
-+}
-+
-+static int builtin_common_for_each_metric(const struct pmu_layer *layer __maybe_unused,
-+					  struct perf_pmu *pmu)
-+{
-+	const struct pmu_metrics_table *table;
-+
-+	if (!pmu->is_core)
-+		return 0;
-+
-+	table = pmu_metrics_table__default();
-+	if (!table)
-+		return 0;
-+
-+	return pmu_metrics_table__for_each_pmu_metric(table, pmu,
-+						      builtin_for_each_metric_cb, pmu);
-+}
-+
-+static int builtin_common_load_metricgroup(const struct pmu_layer *layer __maybe_unused,
-+					   struct perf_pmu *pmu,
-+					   const char *group,
-+					   struct perf_pmu_metricgroup *mg)
-+{
-+	const char *desc;
-+
-+	if (!pmu->is_core || mg->desc)
-+		return 0;
-+
-+	desc = pmu_metrics_table__describe_metricgroup(pmu_metrics_table__default(),
-+						       group);
-+	if (!desc)
-+		return 0;
-+
-+	mg->desc = strdup(desc);
-+	if (!mg->desc)
-+		return -ENOMEM;
-+	mg->from_builtin = true;
-+	return 0;
-+}
-+
-+static const struct pmu_layer_ops builtin_common_layer_ops = {
-+	.find_event = builtin_common_find_event,
-+	.for_each_event = builtin_common_for_each_event,
-+	.find_metric = builtin_common_find_metric,
-+	.for_each_metric = builtin_common_for_each_metric,
-+	.load_metricgroup = builtin_common_load_metricgroup,
-+};
-+
-+static int pmu_layers_append(enum pmu_layer_kind kind,
-+			     const struct pmu_layer_ops *ops,
-+			     const char *root_path)
-+{
-+	struct pmu_layer *next;
-+	char *dup_path = NULL;
-+
-+	if (root_path) {
-+		dup_path = strdup(root_path);
-+		if (!dup_path)
-+			return -ENOMEM;
-+	}
-+
-+	next = realloc(pmu_layers, (nr_pmu_layers + 1) * sizeof(*pmu_layers));
-+	if (!next) {
-+		free(dup_path);
-+		return -ENOMEM;
-+	}
-+	pmu_layers = next;
-+	pmu_layers[nr_pmu_layers++] = (struct pmu_layer){
-+		.kind = kind,
-+		.ops = ops,
-+		.root_path = dup_path,
-+	};
-+	return 0;
-+}
-+
-+void pmu_layers__exit(void)
-+{
-+	for (size_t i = 0; i < nr_pmu_layers; i++)
-+		zfree(&pmu_layers[i].root_path);
-+	zfree(&pmu_layers);
-+	nr_pmu_layers = 0;
-+	pmu_layers_initialized = false;
-+}
-+
-+static int pmu_layers_ensure_init(void)
-+{
-+	int ret;
-+
-+	if (pmu_layers_initialized)
-+		return 0;
-+
-+	ret = pmu_layers_append(PMU_LAYER_BUILTIN_CPU, &builtin_cpu_layer_ops, NULL);
-+	if (ret)
-+		goto err;
-+
-+	ret = pmu_layers_append(PMU_LAYER_BUILTIN_COMMON, &builtin_common_layer_ops, NULL);
-+	if (ret)
-+		goto err;
-+
-+	pmu_layers_initialized = true;
-+	return 0;
-+
-+err:
-+	pmu_layers__exit();
-+	return ret;
-+}
-+
-+static void pmu_layer_finalize_aliases(struct perf_pmu *pmu, bool promote_legacy)
-+{
-+	struct hashmap_entry *cur, *tmp;
-+	size_t bkt;
-+
-+	hashmap__for_each_entry_safe(pmu->aliases, cur, tmp, bkt) {
-+		struct perf_pmu_alias *alias = cur->pvalue;
-+
-+		if (promote_legacy && !alias->terms && alias->legacy_terms) {
-+			alias->terms = alias->legacy_terms;
-+			alias->legacy_terms = NULL;
-+			alias->terms_from_legacy = true;
-+		}
-+		if (!alias->terms) {
-+			hashmap__delete(pmu->aliases, cur->pkey, NULL, NULL);
-+			perf_pmu_free_alias(alias);
-+		} else if (promote_legacy) {
-+			alias->resolved = true;
-+		}
-+	}
-+}
-+
-+static void pmu_layer_prune_incomplete_metrics(struct perf_pmu *pmu)
-+{
-+	struct hashmap_entry *cur, *tmp;
-+	size_t bkt;
-+
-+	hashmap__for_each_entry_safe(pmu->metrics, cur, tmp, bkt) {
-+		struct perf_pmu_metric *metric = cur->pvalue;
-+
-+		if (!metric->metric_expr) {
-+			hashmap__delete(pmu->metrics, cur->pkey, NULL, NULL);
-+			perf_pmu_free_metric(metric);
-+		}
-+	}
-+}
-+
-+struct perf_pmu_alias *pmu_layer__find_event(struct perf_pmu *pmu,
-+					     const char *name)
-+{
-+	struct perf_pmu_alias *alias = NULL, *old_alias = NULL;
-+
-+	if (!pmu || !name || !name[0] || name[0] == '.' ||
-+	    pmu_event_file_kind(name, NULL) != PMU_EVENT_FILE_BASE)
-+		return NULL;
-+
-+	if (hashmap__find(pmu->aliases, name, &alias))
-+		return alias->terms ? alias : NULL;
-+
-+	if (pmu->aliases_loaded)
-+		return NULL;
-+
-+	if (pmu_layers_ensure_init())
-+		return NULL;
-+
-+	alias = pmu_layer_alloc_alias(name);
-+	if (!alias)
-+		return NULL;
-+
-+	for (size_t i = 0; i < nr_pmu_layers; i++) {
-+		const struct pmu_layer *layer = &pmu_layers[i];
-+
-+		if (!layer->ops->find_event)
-+			continue;
-+		if (layer->ops->find_event(layer, pmu, name, alias) < 0) {
-+			perf_pmu_free_alias(alias);
-+			return NULL;
-+		}
-+	}
-+
-+	if (!alias->terms && alias->legacy_terms) {
-+		alias->terms = alias->legacy_terms;
-+		alias->legacy_terms = NULL;
-+		alias->terms_from_legacy = true;
-+	}
 +
 +	if (!alias->terms) {
-+		perf_pmu_free_alias(alias);
-+		return NULL;
-+	}
++		ret = dir_read_fd(fd, /*single_read=*/true, &val);
++		if (ret == -EISDIR)
++			return -EISDIR;
++		if (ret == -ENOMEM)
++			return -ENOMEM;
++		if (ret)
++			return 0;
++	} else {
++		struct stat st;
 +
-+	alias->resolved = true;
-+	if (hashmap__set(pmu->aliases, alias->name, alias,
-+			 /*old_key=*/NULL, &old_alias)) {
-+		perf_pmu_free_alias(alias);
-+		return NULL;
-+	}
-+	perf_pmu_free_alias(old_alias);
-+	return alias;
-+}
-+
-+int pmu_layer__load_events(struct perf_pmu *pmu)
-+{
-+	int ret;
-+
-+	if (!pmu || pmu->aliases_loaded)
-+		return 0;
-+
-+	ret = pmu_layers_ensure_init();
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * Any single-event entries cached before full enumeration remain in
-+	 * pmu->aliases; top-down iteration fills any missing events cleanly.
-+	 */
-+	for (size_t i = 0; i < nr_pmu_layers; i++) {
-+		const struct pmu_layer *layer = &pmu_layers[i];
-+
-+		if (!layer->ops->for_each_event)
-+			continue;
-+		ret = layer->ops->for_each_event(layer, pmu);
-+		if (ret) {
-+			pmu_layer_finalize_aliases(pmu, /*promote_legacy=*/false);
-+			return ret;
++		if (fstat(fd, &st) < 0 || S_ISDIR(st.st_mode)) {
++			close(fd);
++			return -EISDIR;
 +		}
++		close(fd);
 +	}
 +
-+	pmu_layer_finalize_aliases(pmu, /*promote_legacy=*/true);
-+	pmu->aliases_loaded = true;
++	pmu_layer_canon_alias_name(alias, cand);
++	if (val)
++		alias->terms = val;
++	alias->from_sysfs = true;
++	alias->info_loaded = true;
++
++	for (size_t j = 0; j < ARRAY_SIZE(sysfs_sidecars); j++) {
++		int n = snprintf(filename, sizeof(filename), "%s%s",
++				 base_path, sysfs_sidecars[j].suffix);
++
++		if (n < 0 || (size_t)n >= sizeof(filename))
++			continue;
++		ret = dir_apply_event_file(dirfd, filename,
++					   sysfs_sidecars[j].kind, NULL,
++					   /*is_sysfs=*/true, alias, NULL);
++		if (ret)
++			return ret;
++	}
 +	return 0;
 +}
 +
-+int pmu_layer__merge_event_table(struct perf_pmu *pmu,
-+				 const struct pmu_events_table *table)
++static int sysfs_layer_find_event(const struct pmu_layer *layer __maybe_unused,
++				  struct perf_pmu *pmu, const char *name,
++				  struct perf_pmu_alias *alias)
++{
++	char lower[NAME_MAX], upper[NAME_MAX];
++	char dir_path[PATH_MAX], event_path[PATH_MAX];
++	const char *cands[3];
++	size_t nr_cands = 0, len = strlen(name), dir_len;
++
++	if (active_sysfs_override_fd < 0 &&
++	    (pmu->sysfs_aliases_loaded || pmu->eager_sysfs_loaded))
++		return 0;
++
++	if (len == 0 || len >= NAME_MAX || name[0] == '.' || strchr(name, '/') ||
++	    pmu_event_file_kind(name, NULL) != PMU_EVENT_FILE_BASE)
++		return 0;
++
++	cands[nr_cands++] = name;
++	for (size_t i = 0; i < len; i++) {
++		lower[i] = tolower((unsigned char)name[i]);
++		upper[i] = toupper((unsigned char)name[i]);
++	}
++	lower[len] = '\0';
++	upper[len] = '\0';
++
++	if (strcmp(lower, name) != 0)
++		cands[nr_cands++] = lower;
++	if (strcmp(upper, name) != 0 && strcmp(upper, lower) != 0)
++		cands[nr_cands++] = upper;
++
++	if (active_sysfs_override_fd >= 0) {
++		int events_fd = sysfs_open_events_dir(pmu);
++		int ret = 0;
++
++		if (events_fd < 0)
++			return 0;
++
++		for (size_t i = 0; i < nr_cands; i++) {
++			int fd = openat(events_fd, cands[i], O_RDONLY);
++
++			if (fd < 0)
++				continue;
++			ret = sysfs_apply_found_event(fd, events_fd, cands[i],
++						      cands[i], alias);
++			if (ret == -EISDIR) {
++				ret = 0;
++				continue;
++			}
++			break;
++		}
++
++		close(events_fd);
++		return ret;
++	}
++
++	dir_len = perf_pmu__event_source_devices_scnprintf(dir_path, sizeof(dir_path));
++	if (!dir_len)
++		return 0;
++	scnprintf(dir_path + dir_len, sizeof(dir_path) - dir_len, "%s/events", pmu->name);
++
++	for (size_t i = 0; i < nr_cands; i++) {
++		int n = snprintf(event_path, sizeof(event_path), "%s/%s",
++				 dir_path, cands[i]);
++		int fd, ret;
++
++		if (n < 0 || (size_t)n >= sizeof(event_path))
++			continue;
++
++		fd = open(event_path, O_RDONLY);
++		if (fd < 0) {
++			if ((errno == ENOENT || errno == ENOTDIR) &&
++			    !pmu->sysfs_events_dir_checked) {
++				pmu->sysfs_events_dir_checked = true;
++				if (access(dir_path, F_OK) < 0) {
++					if (errno == ENOENT || errno == ENOTDIR)
++						pmu->sysfs_aliases_loaded = true;
++					return 0;
++				}
++			}
++			continue;
++		}
++		pmu->sysfs_events_dir_checked = true;
++		ret = sysfs_apply_found_event(fd, AT_FDCWD, event_path,
++					      cands[i], alias);
++		if (ret == -EISDIR)
++			continue;
++		return ret;
++	}
++
++	return 0;
++}
++
++static int sysfs_layer_for_each_event(const struct pmu_layer *layer __maybe_unused,
++				      struct perf_pmu *pmu)
++{
++	int events_fd, ret;
++
++	if (pmu->eager_sysfs_loaded && active_sysfs_override_fd < 0)
++		return 0;
++
++	events_fd = sysfs_open_events_dir(pmu);
++	if (events_fd < 0) {
++		pmu->sysfs_aliases_loaded = true;
++		return 0;
++	}
++
++	ret = dir_scan_events_fd(events_fd, NULL, /*is_sysfs=*/true, pmu);
++	close(events_fd);
++	if (!ret)
++		pmu->sysfs_aliases_loaded = true;
++	return ret;
++}
++
++static const struct pmu_layer_ops sysfs_layer_ops = {
++	.find_event = sysfs_layer_find_event,
++	.for_each_event = sysfs_layer_for_each_event,
++};
++
+ static int pmu_layers_append(enum pmu_layer_kind kind,
+ 			     const struct pmu_layer_ops *ops,
+ 			     const char *root_path)
+@@ -899,6 +2329,10 @@ static int pmu_layers_ensure_init(void)
+ 	if (ret)
+ 		goto err;
+ 
++	ret = pmu_layers_append(PMU_LAYER_SYSFS, &sysfs_layer_ops, NULL);
++	if (ret)
++		goto err;
++
+ 	ret = pmu_layers_append(PMU_LAYER_BUILTIN_COMMON, &builtin_common_layer_ops, NULL);
+ 	if (ret)
+ 		goto err;
+@@ -960,7 +2394,8 @@ struct perf_pmu_alias *pmu_layer__find_event(struct perf_pmu *pmu,
+ 	if (hashmap__find(pmu->aliases, name, &alias))
+ 		return alias->terms ? alias : NULL;
+ 
+-	if (pmu->aliases_loaded)
++	if (pmu->aliases_loaded ||
++	    (pmu->cpu_aliases_added && pmu->sysfs_aliases_loaded))
+ 		return NULL;
+ 
+ 	if (pmu_layers_ensure_init())
+@@ -1002,17 +2437,21 @@ struct perf_pmu_alias *pmu_layer__find_event(struct perf_pmu *pmu,
+ 	return alias;
+ }
+ 
+-int pmu_layer__load_events(struct perf_pmu *pmu)
++int pmu_layer__load_events_at(struct perf_pmu *pmu, int sysfs_fd)
+ {
+ 	int ret;
+ 
+-	if (!pmu || pmu->aliases_loaded)
++	if (!pmu || pmu->aliases_loaded ||
++	    (pmu->cpu_aliases_added && pmu->sysfs_aliases_loaded))
+ 		return 0;
+ 
+ 	ret = pmu_layers_ensure_init();
+ 	if (ret)
+ 		return ret;
+ 
++	if (sysfs_fd >= 0)
++		active_sysfs_override_fd = sysfs_fd;
++
+ 	/*
+ 	 * Any single-event entries cached before full enumeration remain in
+ 	 * pmu->aliases; top-down iteration fills any missing events cleanly.
+@@ -1023,17 +2462,28 @@ int pmu_layer__load_events(struct perf_pmu *pmu)
+ 		if (!layer->ops->for_each_event)
+ 			continue;
+ 		ret = layer->ops->for_each_event(layer, pmu);
+-		if (ret) {
+-			pmu_layer_finalize_aliases(pmu, /*promote_legacy=*/false);
+-			return ret;
+-		}
++		if (ret)
++			break;
++	}
++
++	active_sysfs_override_fd = -1;
++	if (ret) {
++		pmu_layer_finalize_aliases(pmu, /*promote_legacy=*/false);
++		return ret;
+ 	}
+ 
+ 	pmu_layer_finalize_aliases(pmu, /*promote_legacy=*/true);
++	if (sysfs_fd >= 0)
++		pmu->eager_sysfs_loaded = true;
+ 	pmu->aliases_loaded = true;
+ 	return 0;
+ }
+ 
++int pmu_layer__load_events(struct perf_pmu *pmu)
++{
++	return pmu_layer__load_events_at(pmu, -1);
++}
++
+ int pmu_layer__merge_event_table(struct perf_pmu *pmu,
+ 				 const struct pmu_events_table *table)
+ {
+@@ -1053,6 +2503,22 @@ int pmu_layer__merge_event_table(struct perf_pmu *pmu,
+ 	return ret;
+ }
+ 
++int pmu_layer__merge_sys_events(struct perf_pmu *pmu)
 +{
 +	struct builtin_iter_event_ctx ctx = {
 +		.pmu = pmu,
@@ -1292,845 +1753,119 @@ index 000000000000..8552291f899a
 +	};
 +	int ret;
 +
-+	if (!pmu || !table)
++	if (!pmu || !pmu->id)
 +		return 0;
 +
-+	ret = pmu_events_table__for_each_event(table, pmu,
-+					       builtin_for_each_event_cb, &ctx);
++	ret = pmu_for_each_sys_event(builtin_for_each_sys_event_cb, &ctx);
 +	pmu_layer_finalize_aliases(pmu, /*promote_legacy=*/false);
 +	return ret;
 +}
-+
-+
-+struct perf_pmu_metric *pmu_layer__find_metric(struct perf_pmu *pmu,
-+					       const char *name)
-+{
-+	struct perf_pmu_metric *metric = NULL, *old_metric = NULL;
-+
-+	if (!pmu || !name || !name[0] || name[0] == '.' ||
-+	    pmu_metric_file_kind(name, NULL) != PMU_METRIC_FILE_BASE)
-+		return NULL;
-+
-+	if (hashmap__find(pmu->metrics, name, &metric))
-+		return metric->metric_expr ? metric : NULL;
-+
-+	if (pmu->metrics_loaded)
-+		return NULL;
-+
-+	if (pmu_layers_ensure_init())
-+		return NULL;
-+
-+	metric = pmu_layer_alloc_metric(name);
-+	if (!metric)
-+		return NULL;
-+
-+	for (size_t i = 0; i < nr_pmu_layers; i++) {
-+		const struct pmu_layer *layer = &pmu_layers[i];
-+
-+		if (!layer->ops->find_metric)
-+			continue;
-+		if (layer->ops->find_metric(layer, pmu, name, metric) < 0) {
-+			perf_pmu_free_metric(metric);
-+			return NULL;
-+		}
-+	}
-+
-+	if (!metric->metric_expr) {
-+		perf_pmu_free_metric(metric);
-+		return NULL;
-+	}
-+
-+	if (hashmap__set(pmu->metrics, metric->metric_name, metric,
-+			 /*old_key=*/NULL, &old_metric)) {
-+		perf_pmu_free_metric(metric);
-+		return NULL;
-+	}
-+	perf_pmu_free_metric(old_metric);
-+	return metric;
-+}
-+
-+int pmu_layer__load_metrics(struct perf_pmu *pmu)
-+{
-+	int ret;
-+
-+	if (!pmu || pmu->metrics_loaded)
-+		return 0;
-+
-+	ret = pmu_layers_ensure_init();
-+	if (ret)
-+		return ret;
-+
-+	for (size_t i = 0; i < nr_pmu_layers; i++) {
-+		const struct pmu_layer *layer = &pmu_layers[i];
-+
-+		if (!layer->ops->for_each_metric)
-+			continue;
-+		ret = layer->ops->for_each_metric(layer, pmu);
-+		if (ret) {
-+			pmu_layer_prune_incomplete_metrics(pmu);
-+			return ret;
-+		}
-+	}
-+
-+	pmu_layer_prune_incomplete_metrics(pmu);
-+	pmu->metrics_loaded = true;
-+	return 0;
-+}
-+
-+const char *pmu_layer__describe_metricgroup(struct perf_pmu *pmu,
-+					    const char *group)
-+{
-+	struct perf_pmu_metricgroup *mg = NULL, *old_mg = NULL;
-+
-+	if (!pmu || !group || !group[0] || group[0] == '.')
-+		return NULL;
-+
-+	if (hashmap__find(pmu->metricgroups, group, &mg))
-+		return mg->desc;
-+
-+	if (pmu_layers_ensure_init())
-+		return NULL;
-+
-+	mg = zalloc(sizeof(*mg));
-+	if (!mg)
-+		return NULL;
-+
-+	mg->name = strdup(group);
-+	if (!mg->name) {
-+		free(mg);
-+		return NULL;
-+	}
-+
-+	for (size_t i = 0; i < nr_pmu_layers; i++) {
-+		const struct pmu_layer *layer = &pmu_layers[i];
-+
-+		if (!layer->ops->load_metricgroup)
-+			continue;
-+		if (layer->ops->load_metricgroup(layer, pmu, group, mg) < 0) {
-+			perf_pmu_free_metricgroup(mg);
-+			return NULL;
-+		}
-+		if (mg->desc)
-+			break;
-+	}
-+
-+	if (hashmap__set(pmu->metricgroups, mg->name, mg,
-+			 /*old_key=*/NULL, &old_mg)) {
-+		perf_pmu_free_metricgroup(mg);
-+		return NULL;
-+	}
-+	perf_pmu_free_metricgroup(old_mg);
-+	return mg->desc;
-+}
+ 
+ struct perf_pmu_metric *pmu_layer__find_metric(struct perf_pmu *pmu,
+ 					       const char *name)
 diff --git a/tools/perf/util/pmu-layer.h b/tools/perf/util/pmu-layer.h
-new file mode 100644
-index 000000000000..7d88fceeede4
---- /dev/null
+index 7d88fceeede4..954436e3fb0f 100644
+--- a/tools/perf/util/pmu-layer.h
 +++ b/tools/perf/util/pmu-layer.h
-@@ -0,0 +1,402 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef __PMU_LAYER_H
-+#define __PMU_LAYER_H
-+
-+#include <stdbool.h>
-+#include <stddef.h>
-+#include "pmu-events/pmu-events.h"
-+
-+#define UNIT_MAX_LEN 31 /* max length for event unit name */
-+
-+struct perf_pmu;
-+struct pmu_layer;
-+
+@@ -337,6 +337,28 @@ void perf_pmu_free_metricgroup(struct perf_pmu_metricgroup *mg);
+ void perf_pmu_metric__to_pmu_metric(const struct perf_pmu_metric *src,
+ 				    struct pmu_metric *dst);
+ 
 +/**
-+ * enum pmu_event_file_kind - Kind of file found in a PMU events/ directory.
-+ * @PMU_EVENT_FILE_BASE: Base event file containing event config terms.
-+ * @PMU_EVENT_FILE_UNIT: Kernel sysfs ".unit" sidecar with unit string.
-+ * @PMU_EVENT_FILE_SCALE: Kernel sysfs ".scale" sidecar with scale factor.
-+ * @PMU_EVENT_FILE_PER_PKG: Boolean ".per-pkg" sidecar (0/1).
-+ * @PMU_EVENT_FILE_SNAPSHOT: Boolean ".snapshot" sidecar (0/1).
-+ * @PMU_EVENT_FILE_SCALE_UNIT: Combined ".scale-unit" sidecar (e.g. "1e-6Joules").
-+ * @PMU_EVENT_FILE_DESC: Brief event description (".desc").
-+ * @PMU_EVENT_FILE_LONG_DESC: Extended event description (".long-desc").
-+ * @PMU_EVENT_FILE_TOPIC: Event topic grouping (".topic").
-+ * @PMU_EVENT_FILE_COMPAT: Uncore/system PMU identifier match pattern (".compat").
-+ * @PMU_EVENT_FILE_DEPRECATED: Boolean deprecation flag (".deprecated").
-+ * @PMU_EVENT_FILE_LEGACY_TERMS: Fallback legacy encoding terms (".legacy-terms").
-+ * @PMU_EVENT_FILE_RETIRE_LAT_MEAN: Mean retirement latency sidecar (".retire-lat-mean").
-+ * @PMU_EVENT_FILE_RETIRE_LAT_MIN: Minimum retirement latency sidecar (".retire-lat-min").
-+ * @PMU_EVENT_FILE_RETIRE_LAT_MAX: Maximum retirement latency sidecar (".retire-lat-max").
-+ */
-+enum pmu_event_file_kind {
-+	PMU_EVENT_FILE_BASE,
-+	PMU_EVENT_FILE_UNIT,
-+	PMU_EVENT_FILE_SCALE,
-+	PMU_EVENT_FILE_PER_PKG,
-+	PMU_EVENT_FILE_SNAPSHOT,
-+	PMU_EVENT_FILE_SCALE_UNIT,
-+	PMU_EVENT_FILE_DESC,
-+	PMU_EVENT_FILE_LONG_DESC,
-+	PMU_EVENT_FILE_TOPIC,
-+	PMU_EVENT_FILE_COMPAT,
-+	PMU_EVENT_FILE_DEPRECATED,
-+	PMU_EVENT_FILE_LEGACY_TERMS,
-+	PMU_EVENT_FILE_RETIRE_LAT_MEAN,
-+	PMU_EVENT_FILE_RETIRE_LAT_MIN,
-+	PMU_EVENT_FILE_RETIRE_LAT_MAX,
-+};
-+
-+/**
-+ * struct perf_pmu_alias - Internal resolved PMU event alias entry.
++ * pmu_layer__encode_filename - Escape '/' as "%2F" for overlay filenames.
++ * @name: Logical event, metric, or metricgroup name.
++ * @buf: Destination buffer for the NUL-terminated encoded filename.
++ * @size: Size of @buf in bytes.
 + *
-+ * Cached on &struct perf_pmu->aliases and populated top-down across the
-+ * layered PMU stack with "first non-empty attribute wins" merge semantics.
-+ * Shared privately between util/pmu.c and util/pmu-layer.c.
++ * Return: 0 on success, or -EINVAL / -ENAMETOOLONG on invalid or overly long input.
 + */
-+struct perf_pmu_alias {
-+	/** @name: Canonical name of the event (e.g. "mem-loads"). */
-+	char *name;
-+	/** @desc: Optional short description of the event. */
-+	char *desc;
-+	/** @long_desc: Optional longer description of the event. */
-+	char *long_desc;
-+	/** @topic: Optional topic category used by 'perf list'. */
-+	char *topic;
-+	/** @terms: Event encoding terms parsed by parse-events (e.g. "event=0x3c"). */
-+	char *terms;
-+	/**
-+	 * @legacy_terms: Optional fallback legacy encoding terms from common
-+	 * JSON or a ".legacy-terms" sidecar.
-+	 */
-+	char *legacy_terms;
-+	/**
-+	 * @pmu_name: Source PMU name recorded with the event, which may omit
-+	 * numeric instance suffixes (e.g. "uncore_imc" for "uncore_imc_0").
-+	 */
-+	char *pmu_name;
-+	/** @compat: Optional uncore/system PMU identifier match pattern. */
-+	char *compat;
-+	/** @unit: Units string for scaling counter values (e.g. "Joules"). */
-+	char unit[UNIT_MAX_LEN + 1];
-+	/** @scale: Multiplicative scale factor applied to raw counter values. */
-+	double scale;
-+	/** @retirement_latency_mean: Unsampled mean retirement latency, if set. */
-+	double retirement_latency_mean;
-+	/** @retirement_latency_min: Unsampled minimum retirement latency, if set. */
-+	double retirement_latency_min;
-+	/** @retirement_latency_max: Unsampled maximum retirement latency, if set. */
-+	double retirement_latency_max;
-+	/** @per_pkg: True if the event counts per-package rather than per-CPU. */
-+	bool per_pkg;
-+	/** @snapshot: True if the event is a point-in-time snapshot counter. */
-+	bool snapshot;
-+	/** @deprecated: True if the event is marked deprecated. */
-+	bool deprecated;
-+	/**
-+	 * @legacy_deprecated_checked: True once legacy event availability has
-+	 * been probed against the kernel PMU.
-+	 */
-+	bool legacy_deprecated_checked;
-+	/** @from_sysfs: True if a kernel sysfs event file contributed to this alias. */
-+	bool from_sysfs;
-+	/** @info_loaded: True once sysfs sidecars (unit/scale/per-pkg/snapshot) were read. */
-+	bool info_loaded;
-+	/** @resolved: True once all PMU layers have been merged into this alias. */
-+	bool resolved;
-+	/** @terms_from_legacy: True if @terms was promoted from @legacy_terms. */
-+	bool terms_from_legacy;
-+	/** @has_scale: True if @scale was explicitly populated by a layer. */
-+	bool has_scale;
-+	/** @has_unit: True if @unit was explicitly populated by a layer. */
-+	bool has_unit;
-+	/** @has_per_pkg: True if @per_pkg was explicitly populated by a layer. */
-+	bool has_per_pkg;
-+	/** @has_snapshot: True if @snapshot was explicitly populated by a layer. */
-+	bool has_snapshot;
-+	/** @has_deprecated: True if @deprecated was explicitly populated by a layer. */
-+	bool has_deprecated;
-+	/** @has_retire_lat_mean: True if @retirement_latency_mean was set by a layer. */
-+	bool has_retire_lat_mean;
-+	/** @has_retire_lat_min: True if @retirement_latency_min was set by a layer. */
-+	bool has_retire_lat_min;
-+	/** @has_retire_lat_max: True if @retirement_latency_max was set by a layer. */
-+	bool has_retire_lat_max;
-+};
++int pmu_layer__encode_filename(const char *name, char *buf, size_t size);
 +
 +/**
-+ * enum pmu_metric_file_kind - Kind of file found in a PMU metrics/ directory.
-+ * @PMU_METRIC_FILE_BASE: Base metric file containing the metric expression.
-+ * @PMU_METRIC_FILE_SCALE_UNIT: Scale and unit string (".scale-unit").
-+ * @PMU_METRIC_FILE_DESC: Brief metric description (".desc").
-+ * @PMU_METRIC_FILE_LONG_DESC: Extended metric description (".long-desc").
-+ * @PMU_METRIC_FILE_GROUP: Semicolon-separated metricgroup names (".group").
-+ * @PMU_METRIC_FILE_NO_GROUP: Metricgroups that disable event grouping (".no-group").
-+ * @PMU_METRIC_FILE_DEFAULT_GROUP: Default metricgroup display name (".default-group").
-+ * @PMU_METRIC_FILE_THRESHOLD: Threshold expression (".threshold").
-+ * @PMU_METRIC_FILE_COMPAT: Uncore/system PMU identifier match pattern (".compat").
-+ * @PMU_METRIC_FILE_AGGR_MODE: Aggregation mode class (".aggr-mode").
-+ * @PMU_METRIC_FILE_CONSTRAINT: Event grouping constraint (".constraint").
-+ * @PMU_METRIC_FILE_SHOW_EVENTS: Boolean default-show-events flag (".show-events").
-+ */
-+enum pmu_metric_file_kind {
-+	PMU_METRIC_FILE_BASE,
-+	PMU_METRIC_FILE_SCALE_UNIT,
-+	PMU_METRIC_FILE_DESC,
-+	PMU_METRIC_FILE_LONG_DESC,
-+	PMU_METRIC_FILE_GROUP,
-+	PMU_METRIC_FILE_NO_GROUP,
-+	PMU_METRIC_FILE_DEFAULT_GROUP,
-+	PMU_METRIC_FILE_THRESHOLD,
-+	PMU_METRIC_FILE_COMPAT,
-+	PMU_METRIC_FILE_AGGR_MODE,
-+	PMU_METRIC_FILE_CONSTRAINT,
-+	PMU_METRIC_FILE_SHOW_EVENTS,
-+};
-+
-+/**
-+ * struct perf_pmu_metric - Internal resolved PMU metric entry.
++ * pmu_layer__decode_filename - Decode "%2F" escapes back to '/' in a filename.
++ * @encoded: Encoded filename buffer (need not be NUL-terminated).
++ * @len: Number of bytes to decode from @encoded.
++ * @buf: Destination buffer for the NUL-terminated decoded name.
++ * @size: Size of @buf in bytes.
 + *
-+ * Cached on &struct perf_pmu->metrics and populated top-down across the
-+ * layered PMU stack. Exported to callers outside pmu.c/pmu-layer.c via
-+ * perf_pmu_metric__to_pmu_metric() into &struct pmu_metric.
++ * Return: 0 on success, or -EINVAL / -ENAMETOOLONG on error.
 + */
-+struct perf_pmu_metric {
-+	/** @pmu: Target PMU name for the metric (or NULL / "default_core"). */
-+	char *pmu;
-+	/** @metric_name: Canonical metric name. */
-+	char *metric_name;
-+	/** @metric_group: Optional semicolon-separated metricgroup list. */
-+	char *metric_group;
-+	/** @metric_expr: Metric formula expression string. */
-+	char *metric_expr;
-+	/** @metric_threshold: Optional threshold formula expression string. */
-+	char *metric_threshold;
-+	/** @unit: Optional scale and unit string (e.g. "100%"). */
-+	char *unit;
-+	/** @compat: Optional uncore/system PMU identifier match pattern. */
-+	char *compat;
-+	/** @desc: Optional brief description of the metric. */
-+	char *desc;
-+	/** @long_desc: Optional longer description of the metric. */
-+	char *long_desc;
-+	/** @metricgroup_no_group: Metricgroups where events should not be grouped. */
-+	char *metricgroup_no_group;
-+	/** @default_metricgroup_name: Display name when printed as a default group. */
-+	char *default_metricgroup_name;
-+	/** @aggr_mode: Aggregation mode class (PerChip / PerCore). */
-+	enum aggr_mode_class aggr_mode;
-+	/** @event_grouping: Event grouping constraint for this metric. */
-+	enum metric_event_groups event_grouping;
-+	/** @default_show_events: True if constituent events are printed by default. */
-+	bool default_show_events;
-+	/** @has_aggr_mode: True if @aggr_mode was explicitly set by a layer. */
-+	bool has_aggr_mode;
-+	/** @has_event_grouping: True if @event_grouping was explicitly set by a layer. */
-+	bool has_event_grouping;
-+	/** @has_default_show_events: True if @default_show_events was set by a layer. */
-+	bool has_default_show_events;
-+};
++int pmu_layer__decode_filename(const char *encoded, size_t len,
++			       char *buf, size_t size);
 +
+ /**
+  * pmu_layer__find_event - Resolve a single event lazily across all PMU layers.
+  * @pmu: Target PMU whose @aliases cache is consulted and updated.
+@@ -360,6 +382,16 @@ struct perf_pmu_alias *pmu_layer__find_event(struct perf_pmu *pmu,
+  */
+ int pmu_layer__load_events(struct perf_pmu *pmu);
+ 
 +/**
-+ * struct perf_pmu_metricgroup - Internal cached metricgroup description.
-+ *
-+ * Stored in &struct perf_pmu->metricgroups. Entries with @desc == NULL
-+ * act as negative cache entries to avoid rescanning layers on repeated lookups.
-+ */
-+struct perf_pmu_metricgroup {
-+	/** @name: Metricgroup name. */
-+	char *name;
-+	/** @desc: Resolved description string, or NULL if undescribed. */
-+	char *desc;
-+	/** @from_builtin: True if @desc came from compiled-in jevents tables. */
-+	bool from_builtin;
-+};
-+
-+/**
-+ * enum pmu_layer_kind - Priority tier of a PMU metadata layer.
-+ * @PMU_LAYER_USER_DIR: User directory from colon-separated pmu-events.dir (highest).
-+ * @PMU_LAYER_BUILTIN_CPU: Compiled-in CPUID- and sys-matched jevents tables.
-+ * @PMU_LAYER_SYSFS: Kernel sysfs /sys/bus/event_source/devices/<pmu>/events/.
-+ * @PMU_LAYER_BUILTIN_COMMON: Compiled-in default_core / common fallback tables (lowest).
-+ */
-+enum pmu_layer_kind {
-+	PMU_LAYER_USER_DIR,
-+	PMU_LAYER_BUILTIN_CPU,
-+	PMU_LAYER_SYSFS,
-+	PMU_LAYER_BUILTIN_COMMON,
-+};
-+
-+/**
-+ * struct pmu_layer_ops - Stateless backend operations for a PMU layer.
-+ *
-+ * Layers are queried in priority order from highest to lowest and merge
-+ * missing fields into the caller-supplied @alias, @metric, or @mg without
-+ * overwriting attributes already populated by higher-priority layers.
-+ */
-+struct pmu_layer_ops {
-+	/**
-+	 * @find_event: Probe a single event @name on @pmu and fill unset fields
-+	 * in @alias. Returns 0 on success (found or not found), or a negative
-+	 * errno on fatal error (such as -ENOMEM).
-+	 */
-+	int (*find_event)(const struct pmu_layer *layer, struct perf_pmu *pmu,
-+			  const char *name, struct perf_pmu_alias *alias);
-+	/**
-+	 * @for_each_event: Enumerate all events provided by @layer for @pmu
-+	 * into @pmu->aliases. Returns 0 on success or a negative errno.
-+	 */
-+	int (*for_each_event)(const struct pmu_layer *layer,
-+			      struct perf_pmu *pmu);
-+
-+	/**
-+	 * @find_metric: Probe a single metric @name on @pmu and fill unset
-+	 * fields in @metric. Returns 0 on success or a negative errno.
-+	 */
-+	int (*find_metric)(const struct pmu_layer *layer, struct perf_pmu *pmu,
-+			   const char *name, struct perf_pmu_metric *metric);
-+	/**
-+	 * @for_each_metric: Enumerate all metrics provided by @layer for @pmu
-+	 * into @pmu->metrics. Returns 0 on success or a negative errno.
-+	 */
-+	int (*for_each_metric)(const struct pmu_layer *layer,
-+			       struct perf_pmu *pmu);
-+
-+	/**
-+	 * @load_metricgroup: Populate @mg->desc for metricgroup @group on @pmu
-+	 * if not already set. Returns 0 on success or a negative errno.
-+	 */
-+	int (*load_metricgroup)(const struct pmu_layer *layer,
-+				struct perf_pmu *pmu,
-+				const char *group,
-+				struct perf_pmu_metricgroup *mg);
-+};
-+
-+/**
-+ * struct pmu_layer - Single configured layer in the global PMU layer stack.
-+ */
-+struct pmu_layer {
-+	/** @kind: Priority tier of this layer. */
-+	enum pmu_layer_kind kind;
-+	/** @ops: Backend vtable implementing lookups and enumeration. */
-+	const struct pmu_layer_ops *ops;
-+	/** @root_path: Root directory path for %PMU_LAYER_USER_DIR, else NULL. */
-+	char *root_path;
-+};
-+
-+/**
-+ * pmu_layers__exit - Tear down the global PMU layer stack and free paths.
-+ */
-+void pmu_layers__exit(void);
-+
-+/**
-+ * pmu_event_file_kind - Classify a filename inside a PMU events/ directory.
-+ * @name: Filename (without directory prefix) to inspect.
-+ * @base_len: Optional output set to the byte length of the event base name
-+ *            before any recognized sidecar suffix.
-+ *
-+ * Return: The matching &enum pmu_event_file_kind (%PMU_EVENT_FILE_BASE if no
-+ * recognized sidecar suffix is present).
-+ */
-+enum pmu_event_file_kind pmu_event_file_kind(const char *name, size_t *base_len);
-+
-+/**
-+ * pmu_metric_file_kind - Classify a filename inside a PMU metrics/ directory.
-+ * @name: Filename (without directory prefix) to inspect.
-+ * @base_len: Optional output set to the byte length of the metric base name
-+ *            before any recognized sidecar suffix.
-+ *
-+ * Return: The matching &enum pmu_metric_file_kind (%PMU_METRIC_FILE_BASE if no
-+ * recognized sidecar suffix is present).
-+ */
-+enum pmu_metric_file_kind pmu_metric_file_kind(const char *name, size_t *base_len);
-+
-+/**
-+ * perf_pmu_free_alias - Free a &struct perf_pmu_alias and its owned strings.
-+ * @alias: Alias to free (NULL-safe).
-+ */
-+void perf_pmu_free_alias(struct perf_pmu_alias *alias);
-+
-+/**
-+ * perf_pmu_free_metric - Free a &struct perf_pmu_metric and its owned strings.
-+ * @metric: Metric to free (NULL-safe).
-+ */
-+void perf_pmu_free_metric(struct perf_pmu_metric *metric);
-+
-+/**
-+ * perf_pmu_free_metricgroup - Free a &struct perf_pmu_metricgroup and its strings.
-+ * @mg: Metricgroup entry to free (NULL-safe).
-+ */
-+void perf_pmu_free_metricgroup(struct perf_pmu_metricgroup *mg);
-+
-+/**
-+ * perf_pmu_metric__to_pmu_metric - Populate a public &struct pmu_metric view.
-+ * @src: Internal owned &struct perf_pmu_metric cached on a PMU.
-+ * @dst: Output &struct pmu_metric whose pointers borrow strings owned by @src.
-+ */
-+void perf_pmu_metric__to_pmu_metric(const struct perf_pmu_metric *src,
-+				    struct pmu_metric *dst);
-+
-+/**
-+ * pmu_layer__find_event - Resolve a single event lazily across all PMU layers.
-+ * @pmu: Target PMU whose @aliases cache is consulted and updated.
-+ * @name: Event name to look up.
-+ *
-+ * Probes user overlay directories, compiled-in CPU/sys tables, kernel sysfs
-+ * (without scanning sysfs/events/ with readdir()), and compiled-in common
-+ * fallback tables in priority order, caching the resolved alias on @pmu.
-+ *
-+ * Return: Pointer to the cached &struct perf_pmu_alias owned by @pmu, or NULL
-+ * if the event was not found or allocation failed.
-+ */
-+struct perf_pmu_alias *pmu_layer__find_event(struct perf_pmu *pmu,
-+					     const char *name);
-+
-+/**
-+ * pmu_layer__load_events - Enumerate all events across all PMU layers for @pmu.
++ * pmu_layer__load_events_at - Enumerate all events using a custom sysfs dirfd.
 + * @pmu: Target PMU to populate.
++ * @sysfs_fd: Directory fd representing /sys/bus/event_source/devices/ (used by
++ *            unit tests and eager-load paths), or -1 to use real sysfs.
 + *
 + * Return: 0 on success, or a negative errno on error.
 + */
-+int pmu_layer__load_events(struct perf_pmu *pmu);
++int pmu_layer__load_events_at(struct perf_pmu *pmu, int sysfs_fd);
 +
+ /**
+  * pmu_layer__merge_event_table - Merge an explicit events table into @pmu.
+  * @pmu: Target PMU whose aliases are created or overridden.
+@@ -370,6 +402,14 @@ int pmu_layer__load_events(struct perf_pmu *pmu);
+ int pmu_layer__merge_event_table(struct perf_pmu *pmu,
+ 				 const struct pmu_events_table *table);
+ 
 +/**
-+ * pmu_layer__merge_event_table - Merge an explicit events table into @pmu.
-+ * @pmu: Target PMU whose aliases are created or overridden.
-+ * @table: Compiled-in &struct pmu_events_table to merge (NULL-safe no-op).
++ * pmu_layer__merge_sys_events - Merge matching system PMU table events into @pmu.
++ * @pmu: Target uncore/system PMU with a non-NULL @pmu->id.
 + *
 + * Return: 0 on success, or a negative errno on error.
 + */
-+int pmu_layer__merge_event_table(struct perf_pmu *pmu,
-+				 const struct pmu_events_table *table);
++int pmu_layer__merge_sys_events(struct perf_pmu *pmu);
 +
-+/**
-+ * pmu_layer__find_metric - Resolve a single metric lazily across all PMU layers.
-+ * @pmu: Target PMU whose @metrics cache is consulted and updated.
-+ * @name: Metric name to look up.
-+ *
-+ * Return: Pointer to the cached &struct perf_pmu_metric owned by @pmu, or NULL
-+ * if not found or on error.
-+ */
-+struct perf_pmu_metric *pmu_layer__find_metric(struct perf_pmu *pmu,
-+					       const char *name);
-+
-+/**
-+ * pmu_layer__load_metrics - Enumerate all metrics across all PMU layers for @pmu.
-+ * @pmu: Target PMU to populate.
-+ *
-+ * Return: 0 on success, or a negative errno on error.
-+ */
-+int pmu_layer__load_metrics(struct perf_pmu *pmu);
-+
-+/**
-+ * pmu_layer__describe_metricgroup - Look up a metricgroup description on @pmu.
-+ * @pmu: Target PMU whose @metricgroups cache is consulted and updated.
-+ * @group: Metricgroup name to describe.
-+ *
-+ * Return: Cached description string owned by @pmu, or NULL if undescribed.
-+ */
-+const char *pmu_layer__describe_metricgroup(struct perf_pmu *pmu,
-+					    const char *group);
-+
-+#endif /* __PMU_LAYER_H */
+ /**
+  * pmu_layer__find_metric - Resolve a single metric lazily across all PMU layers.
+  * @pmu: Target PMU whose @metrics cache is consulted and updated.
 diff --git a/tools/perf/util/pmu.c b/tools/perf/util/pmu.c
-index 261eaf75b01f..6af8cdd17a22 100644
+index 6af8cdd17a22..9cb6fcb8b5f2 100644
 --- a/tools/perf/util/pmu.c
 +++ b/tools/perf/util/pmu.c
-@@ -26,6 +26,7 @@
- #include "debug.h"
- #include "evsel.h"
- #include "pmu.h"
-+#include "pmu-layer.h"
- #include "drm_pmu.h"
- #include "hwmon_pmu.h"
- #include "pmus.h"
-@@ -43,8 +44,6 @@
- #include "util/evsel_config.h"
- #include <regex.h>
- 
--#define UNIT_MAX_LEN	31 /* max length for event unit name */
--
- enum event_source {
- 	/* An event loaded from /sys/bus/event_source/devices/<pmu>/events. */
- 	EVENT_SRC_SYSFS,
-@@ -57,221 +56,6 @@ enum event_source {
- 	EVENT_SRC_SYS_JSON,
- };
- 
--/**
-- * enum pmu_event_file_kind - Kind of file found in a PMU events/ directory.
-- * @PMU_EVENT_FILE_BASE: Base event file containing event config terms.
-- * @PMU_EVENT_FILE_UNIT: Kernel sysfs ".unit" sidecar with unit string.
-- * @PMU_EVENT_FILE_SCALE: Kernel sysfs ".scale" sidecar with scale factor.
-- * @PMU_EVENT_FILE_PER_PKG: Boolean ".per-pkg" sidecar (0/1).
-- * @PMU_EVENT_FILE_SNAPSHOT: Boolean ".snapshot" sidecar (0/1).
-- * @PMU_EVENT_FILE_SCALE_UNIT: Combined ".scale-unit" sidecar (e.g. "1e-6Joules").
-- * @PMU_EVENT_FILE_DESC: Brief event description (".desc").
-- * @PMU_EVENT_FILE_LONG_DESC: Extended event description (".long-desc").
-- * @PMU_EVENT_FILE_TOPIC: Event topic grouping (".topic").
-- * @PMU_EVENT_FILE_COMPAT: Uncore/system PMU identifier match pattern (".compat").
-- * @PMU_EVENT_FILE_DEPRECATED: Boolean deprecation flag (".deprecated").
-- * @PMU_EVENT_FILE_LEGACY_TERMS: Fallback legacy encoding terms (".legacy-terms").
-- * @PMU_EVENT_FILE_RETIRE_LAT_MEAN: Mean retirement latency sidecar (".retire-lat-mean").
-- * @PMU_EVENT_FILE_RETIRE_LAT_MIN: Minimum retirement latency sidecar (".retire-lat-min").
-- * @PMU_EVENT_FILE_RETIRE_LAT_MAX: Maximum retirement latency sidecar (".retire-lat-max").
-- */
--enum pmu_event_file_kind {
--	PMU_EVENT_FILE_BASE,
--	PMU_EVENT_FILE_UNIT,
--	PMU_EVENT_FILE_SCALE,
--	PMU_EVENT_FILE_PER_PKG,
--	PMU_EVENT_FILE_SNAPSHOT,
--	PMU_EVENT_FILE_SCALE_UNIT,
--	PMU_EVENT_FILE_DESC,
--	PMU_EVENT_FILE_LONG_DESC,
--	PMU_EVENT_FILE_TOPIC,
--	PMU_EVENT_FILE_COMPAT,
--	PMU_EVENT_FILE_DEPRECATED,
--	PMU_EVENT_FILE_LEGACY_TERMS,
--	PMU_EVENT_FILE_RETIRE_LAT_MEAN,
--	PMU_EVENT_FILE_RETIRE_LAT_MIN,
--	PMU_EVENT_FILE_RETIRE_LAT_MAX,
--};
--
--/**
-- * struct perf_pmu_alias - An event either read from sysfs, a directory
-- * overlay, or builtin in pmu-events.c, created by parsing the pmu-events json
-- * files.
-- */
--struct perf_pmu_alias {
--	/** @name: Name of the event like "mem-loads". */
--	char *name;
--	/** @desc: Optional short description of the event. */
--	char *desc;
--	/** @long_desc: Optional long description. */
--	char *long_desc;
--	/**
--	 * @topic: Optional topic such as cache or pipeline, particularly for
--	 * json events.
--	 */
--	char *topic;
--	/** @terms: Owned copy of the event terms. */
--	char *terms;
--	/**
--	 * @legacy_terms: If the event aliases a legacy event, holds a copy
--	 * of the legacy event string.
--	 */
--	char *legacy_terms;
--	/**
--	 * @pmu_name: The name copied from the json struct pmu_event. This can
--	 * differ from the PMU name as it won't have suffixes.
--	 */
--	char *pmu_name;
--	/** @compat: Optional uncore/system PMU identifier match pattern. */
--	char *compat;
--	/** @unit: Units for the event, such as bytes or cache lines. */
--	char unit[UNIT_MAX_LEN + 1];
--	/** @scale: Value to scale read counter values by. */
--	double scale;
--	/** @retirement_latency_mean: Value to be given for unsampled retirement latency mean. */
--	double retirement_latency_mean;
--	/** @retirement_latency_min: Value to be given for unsampled retirement latency min. */
--	double retirement_latency_min;
--	/** @retirement_latency_max: Value to be given for unsampled retirement latency max. */
--	double retirement_latency_max;
--	/**
--	 * @per_pkg: Does the file
--	 * <sysfs>/bus/event_source/devices/<pmu_name>/events/<name>.per-pkg or
--	 * equivalent json value exist and have the value 1.
--	 */
--	bool per_pkg;
--	/**
--	 * @snapshot: Does the file
--	 * <sysfs>/bus/event_source/devices/<pmu_name>/events/<name>.snapshot
--	 * exist and have the value 1.
--	 */
--	bool snapshot;
--	/**
--	 * @deprecated: Is the event hidden and so not shown in perf list by
--	 * default.
--	 */
--	bool deprecated;
--	/**
--	 * @legacy_deprecated_checked: Legacy events may not be supported by the
--	 * PMU and need to be checked. If they aren't supported they are marked
--	 * deprecated.
--	 */
--	bool legacy_deprecated_checked;
--	/** @from_sysfs: Was the alias from sysfs or a json event? */
--	bool from_sysfs;
--	/** @info_loaded: Have the scale, unit and other values been read from disk? */
--	bool info_loaded;
--	/** @resolved: Fully resolved across all PMU layers. */
--	bool resolved;
--	/** @terms_from_legacy: @terms was promoted from @legacy_terms. */
--	bool terms_from_legacy;
--	/** @has_scale: Has scale been explicitly set by a layer? */
--	bool has_scale;
--	/** @has_unit: Has unit been explicitly set by a layer? */
--	bool has_unit;
--	/** @has_per_pkg: Has per_pkg been explicitly set by a layer? */
--	bool has_per_pkg;
--	/** @has_snapshot: Has snapshot been explicitly set by a layer? */
--	bool has_snapshot;
--	/** @has_deprecated: Has deprecated been explicitly set by a layer? */
--	bool has_deprecated;
--	/** @has_retire_lat_mean: Has retirement_latency_mean been explicitly set? */
--	bool has_retire_lat_mean;
--	/** @has_retire_lat_min: Has retirement_latency_min been explicitly set? */
--	bool has_retire_lat_min;
--	/** @has_retire_lat_max: Has retirement_latency_max been explicitly set? */
--	bool has_retire_lat_max;
--};
--
--/**
-- * enum pmu_metric_file_kind - Kind of file found in a PMU metrics/ directory.
-- * @PMU_METRIC_FILE_BASE: Base metric file containing the metric expression.
-- * @PMU_METRIC_FILE_SCALE_UNIT: Scale and unit string (".scale-unit").
-- * @PMU_METRIC_FILE_DESC: Brief metric description (".desc").
-- * @PMU_METRIC_FILE_LONG_DESC: Extended metric description (".long-desc").
-- * @PMU_METRIC_FILE_GROUP: Semicolon-separated metricgroup names (".group").
-- * @PMU_METRIC_FILE_NO_GROUP: Metricgroups that disable event grouping (".no-group").
-- * @PMU_METRIC_FILE_DEFAULT_GROUP: Default metricgroup display name (".default-group").
-- * @PMU_METRIC_FILE_THRESHOLD: Threshold expression (".threshold").
-- * @PMU_METRIC_FILE_COMPAT: Uncore/system PMU identifier match pattern (".compat").
-- * @PMU_METRIC_FILE_AGGR_MODE: Aggregation mode class (".aggr-mode").
-- * @PMU_METRIC_FILE_CONSTRAINT: Event grouping constraint (".constraint").
-- * @PMU_METRIC_FILE_SHOW_EVENTS: Boolean default-show-events flag (".show-events").
-- */
--enum pmu_metric_file_kind {
--	PMU_METRIC_FILE_BASE,
--	PMU_METRIC_FILE_SCALE_UNIT,
--	PMU_METRIC_FILE_DESC,
--	PMU_METRIC_FILE_LONG_DESC,
--	PMU_METRIC_FILE_GROUP,
--	PMU_METRIC_FILE_NO_GROUP,
--	PMU_METRIC_FILE_DEFAULT_GROUP,
--	PMU_METRIC_FILE_THRESHOLD,
--	PMU_METRIC_FILE_COMPAT,
--	PMU_METRIC_FILE_AGGR_MODE,
--	PMU_METRIC_FILE_CONSTRAINT,
--	PMU_METRIC_FILE_SHOW_EVENTS,
--};
--
--/**
-- * struct perf_pmu_metric - Internal resolved PMU metric entry.
-- *
-- * Cached on &struct perf_pmu->metrics and populated top-down across the
-- * layered PMU stack. Exported to callers outside pmu.c via
-- * perf_pmu_metric__to_pmu_metric() into &struct pmu_metric.
-- */
--struct perf_pmu_metric {
--	/** @pmu: Target PMU name for the metric (or NULL / "default_core"). */
--	char *pmu;
--	/** @metric_name: Canonical metric name. */
--	char *metric_name;
--	/** @metric_group: Optional semicolon-separated metricgroup list. */
--	char *metric_group;
--	/** @metric_expr: Metric formula expression string. */
--	char *metric_expr;
--	/** @metric_threshold: Optional threshold formula expression string. */
--	char *metric_threshold;
--	/** @unit: Optional scale and unit string (e.g. "100%"). */
--	char *unit;
--	/** @compat: Optional uncore/system PMU identifier match pattern. */
--	char *compat;
--	/** @desc: Optional brief description of the metric. */
--	char *desc;
--	/** @long_desc: Optional longer description of the metric. */
--	char *long_desc;
--	/** @metricgroup_no_group: Metricgroups where events should not be grouped. */
--	char *metricgroup_no_group;
--	/** @default_metricgroup_name: Display name when printed as a default group. */
--	char *default_metricgroup_name;
--	/** @aggr_mode: Aggregation mode class (PerChip / PerCore). */
--	enum aggr_mode_class aggr_mode;
--	/** @event_grouping: Event grouping constraint for this metric. */
--	enum metric_event_groups event_grouping;
--	/** @default_show_events: True if constituent events are printed by default. */
--	bool default_show_events;
--	/** @has_aggr_mode: True if @aggr_mode was explicitly set by a layer. */
--	bool has_aggr_mode;
--	/** @has_event_grouping: True if @event_grouping was explicitly set by a layer. */
--	bool has_event_grouping;
--	/** @has_default_show_events: True if @default_show_events was set by a layer. */
--	bool has_default_show_events;
--};
--
--/**
-- * struct perf_pmu_metricgroup - Internal cached metricgroup description.
-- *
-- * Stored in &struct perf_pmu->metricgroups. Entries with @desc == NULL
-- * act as negative cache entries to avoid rescanning layers on repeated lookups.
-- */
--struct perf_pmu_metricgroup {
--	/** @name: Metricgroup name. */
--	char *name;
--	/** @desc: Resolved description string, or NULL if undescribed. */
--	char *desc;
--	/** @from_builtin: True if @desc came from compiled-in jevents tables. */
--	bool from_builtin;
--};
--
- static int pmu_aliases_parse(struct perf_pmu *pmu);
- 
- static struct perf_pmu_format *perf_pmu__new_format(struct list_head *list, char *name)
-@@ -467,7 +251,7 @@ static const struct {
- 	{ ".retire-lat-mean",	16, PMU_EVENT_FILE_RETIRE_LAT_MEAN },
- };
- 
--static enum pmu_event_file_kind pmu_event_file_kind(const char *name, size_t *base_len)
-+enum pmu_event_file_kind pmu_event_file_kind(const char *name, size_t *base_len)
- {
- 	size_t len = strlen(name);
- 
-@@ -508,8 +292,7 @@ static const struct {
- 	{ ".default-group",	14, PMU_METRIC_FILE_DEFAULT_GROUP },
- };
- 
--static __maybe_unused enum pmu_metric_file_kind
--pmu_metric_file_kind(const char *name, size_t *base_len)
-+enum pmu_metric_file_kind pmu_metric_file_kind(const char *name, size_t *base_len)
- {
- 	size_t len = strlen(name);
- 
-@@ -642,7 +425,7 @@ static void read_alias_info_at(int events_dir_fd, struct perf_pmu_alias *alias)
+@@ -2997,6 +2997,7 @@ void perf_pmu__delete(struct perf_pmu *pmu)
+ 	zfree(&pmu->name);
+ 	zfree(&pmu->alias_name);
+ 	zfree(&pmu->id);
++	zfree(&pmu->cpuid);
+ 	free(pmu);
  }
  
- /* Delete an alias entry. */
--static void perf_pmu_free_alias(struct perf_pmu_alias *alias)
-+void perf_pmu_free_alias(struct perf_pmu_alias *alias)
- {
- 	if (!alias)
- 		return;
-@@ -673,7 +456,7 @@ static void perf_pmu__del_aliases(struct perf_pmu *pmu)
- 	pmu->aliases = NULL;
- }
- 
--static void perf_pmu_free_metric(struct perf_pmu_metric *metric)
-+void perf_pmu_free_metric(struct perf_pmu_metric *metric)
- {
- 	if (!metric)
- 		return;
-@@ -692,7 +475,7 @@ static void perf_pmu_free_metric(struct perf_pmu_metric *metric)
- 	free(metric);
- }
- 
--static void perf_pmu_free_metricgroup(struct perf_pmu_metricgroup *mg)
-+void perf_pmu_free_metricgroup(struct perf_pmu_metricgroup *mg)
- {
- 	if (!mg)
- 		return;
-@@ -702,9 +485,8 @@ static void perf_pmu_free_metricgroup(struct perf_pmu_metricgroup *mg)
- 	free(mg);
- }
- 
--static __maybe_unused void
--perf_pmu_metric__to_pmu_metric(const struct perf_pmu_metric *src,
--			       struct pmu_metric *dst)
-+void perf_pmu_metric__to_pmu_metric(const struct perf_pmu_metric *src,
-+				    struct pmu_metric *dst)
- {
- 	*dst = (struct pmu_metric){
- 		.pmu = src->pmu,
+diff --git a/tools/perf/util/pmu.h b/tools/perf/util/pmu.h
+index 2587279fa0ce..10e5862b7026 100644
+--- a/tools/perf/util/pmu.h
++++ b/tools/perf/util/pmu.h
+@@ -160,6 +160,8 @@ struct perf_pmu {
+ 	 * @metrics_table: The metrics table for json metrics in pmu-events.c.
+ 	 */
+ 	const struct pmu_metrics_table *metrics_table;
++	/** @cpuid: Cached CPUID string for directory layer lookups. */
++	char *cpuid;
+ 	/** @sysfs_aliases: Number of sysfs aliases loaded. */
+ 	uint32_t sysfs_aliases;
+ 	/** @cpu_json_aliases: Number of json event aliases loaded specific to the CPUID. */
+@@ -171,8 +173,12 @@ struct perf_pmu {
+ 	 * loading all sysfs events.
+ 	 */
+ 	uint32_t cpu_common_json_aliases;
++	/** @cpuid_loaded: Has @cpuid been queried? */
++	bool cpuid_loaded;
+ 	/** @sysfs_aliases_loaded: Are sysfs aliases loaded from disk? */
+ 	bool sysfs_aliases_loaded;
++	/** @sysfs_events_dir_checked: Has sysfs <pmu>/events/ existence been checked? */
++	bool sysfs_events_dir_checked;
+ 	/**
+ 	 * @cpu_aliases_added: Have all json events table entries for the PMU
+ 	 * been added?
 -- 
 2.56.1.915.g69d5ec7298-goog
 
