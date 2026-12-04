@@ -1,100 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796411829;
-	b=rWoDKIop6JvwO+VRjDyydMpW1kA++HxECLrQbGqr9wmAkrucYyZf0ntOOAJ6V4OKOv4v
-	 PPMZf+TdBqWYSYC2WoWnudrKMEISm9G+Vh4JXCEK1UWje4zu/N9D8MLmKHV3Xlw7GK+ma
-	 Un7n+kImrShOg5SpWATVotKfO5wMAuQ0wcVKPkZQNnkZrezR44k2jOMlrwX+rJeWoarBL
-	 Z0L4XBYcSOKB9xkTdkE90UyBZRilbN6v1tvBN2pG6G4moyKWMFjxptH65Fy+bsmQyFKPM
-	 +Y2Mb1iOCfW7xahdHLfD0Jj1doEArufA8XzEl9i/obH2HGw5dpegZdjMkakXRb5LAmQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796411829;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796417940;
+	b=NBVuKkGDK2OQYg1KMBhettBvC+0872xVog3jzglF4FeN2iOASNE4il7IdZrGY1T2GBKm
+	 T2CcqOGy4LRJEpj6FEDXeLtxCFc8VYsRcwmwdkUILjeI77IhvoBZ5IGV8TpDGbjPLeJVb
+	 hsZY/9B2Z+edIIvbLcHMuuEtIVA98i+8bAqDP3UTzxUFVg9wP7xsW+bGsKX2VVt9b2fda
+	 vR5dDmFLWMCHCGha0+katqejrpSiDL7VqSGVzc2bqFQoornJD1KVxGCBfAyyHy5HhM68H
+	 sx7dMx7i5X6ZoGcnQC+BmjVqzhpdoG4k3D4nT4k+BxZlcxLTnjX8nKHztE3wAAwodJQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417940;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=sJ0rTfA0OxBTChiO+NYDpCqcIctyClVmt3i8oJCydi4=;
-	b=xx64AlBxIodp0SVo5vPXNVKD49l2i/NwKVBglgkwug+Q8GC6xqeYpInjpeO/+tqOiWYo
-	 mFBCzBdSqoNcykpze0mv0+9tnB+xn6cjJKOEFDhP8e2XLPTCGcfjIDvle3sCrXq80yzgh
-	 OLHICPPXavLkzjE2HLn1J+PvhO51uAKz7oRL5UlZH6O0g0ynyBIR8STM1vQ7CJDQozWU9
-	 XX1SjFJYJvw7qeWvvZP699/AnXDiuDYrplErRcE26c4Zqf/0xPgTFNGnrTXyX39lTkM2a
-	 tMldyOLA3H3zG5sV8tbfzZ/WwoEq1jjlBYY5T5IE3DA+T8fkjXdQpSHWriDxny9Y71g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=zCB2Kz3hfK8kZjITkKACoL5P1yIX1lEIBRfJ9IzBcKg=;
+	b=WIFNkK+0E4wHAOFZVwwXb4V8zt5uBcJ1pWjJOjXaHm/GcliZJkuNI6rWciCjGcdl9cVq
+	 vo3VAKR168KHrm3f7FNXjfAcLWkmHJHQAsE79BCMffnCLC+bRZ1juDmCGfZnclGyH/xhm
+	 TBJ1/RNl8jwbdT56ORJ03hMbl4Ik895s2oBxUrEa/hzV2XPJgdCVgEbcXdMwGIitQegCx
+	 7Aix9wiSFuKyDvsVTyZCaY/Lh/+ZHGtpmBbYI5UG7IYPVUmb1nnZRwDsTMezkKygCNQK5
+	 5sTandjPenmzpFuPk6i2F8OhLj0vRU90Rxi1WFIK/142tfiF/b/vVcng0tI0KvMx+uA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Li94ysva;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="AB+XP/+7";
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A592606A32C
-	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 19:17:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A592606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C201606A322
+	for <linux-perf-users@vger.kernel.org>; Fri,  4 Dec 2026 20:58:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C201606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Li94ysva
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-54492d8a988so33161cf.0
-        for <linux-perf-users@vger.kernel.org>; Fri, 04 Dec 2026 11:17:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796411827; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AC53c4OC8FklrsL29dtwQwmv9AJZ7dDLKyLR9QxJYb8+ippC3q8W0r/+BN5oXBeTvu
-         xIXLCiX/DXML/fWh100JlkyrnkwQoAClPfoZVtflx4cFfygrHO0whjDPpA+WjONTxz7g
-         8OJtokveyBq/R2vKUGVP8xa2GA+14Q9EvxF4L8SgCMTb1luH27inmtX02IITZI1kXygi
-         CLKwZYzZjX5d35i5R+KZhnfCJlZxH3/DePKvyMOKMkfpI6nd2C6Hstt3jcjze8pdPLM8
-         OEyt+zgsvKah2rOfOs2w0HOTvNOP5h1tcConMhq9k/ZVRx+uyNTZYnUtGKbSavl2S5KH
-         EdKg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=sJ0rTfA0OxBTChiO+NYDpCqcIctyClVmt3i8oJCydi4=;
-        fh=qDa2IqNPgrmVWvwh1yU8Sv2P1zarcye78yOb+sMtKyI=;
-        b=gfP1toaKbOYv8vO6x5643TiCKwRzUPC8RLB2wfZEGgMLFY82rH+i7CL6+NJ58nkT3X
-         ahYVsgKlVw4g7/sHcAz0JfpByczr6ZXLrcc70eWjteODf/2bRW1HFS6iKwGbuuTwcwdp
-         UTl/VOtuWRNj5c/nRquzpqwPjIcirfcE7mBciB+z3hnt/r5HjstHMg07Liu9ad2B5MkO
-         GvdFXP9GCabgF9fDtjZF3eiXXsO+nXCRyiawyWR+QV9i9nnbrfFBCLYwvFPQDil1bu6A
-         ScCFBqdGz194NIJPAq0d0cJgJeBR1L3u7zkdKFg7JRGGq+w3LhJtzKplluaCzBn+sH5g
-         rxaQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AB+XP/+7
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3869865a304so4189005eec.0
+        for <linux-perf-users@vger.kernel.org>; Fri, 04 Dec 2026 12:58:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796411827; x=1797016627; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=sJ0rTfA0OxBTChiO+NYDpCqcIctyClVmt3i8oJCydi4=;
-        b=Li94ysvazCbhGbuvKDIKfyeBhcLVgqHJjYa2uL5VVkHAcDqKNorq+Y/8KFs4FmCdqf
-         FRM1GlfWcPDBIK6vpcOShON39t1grCO1UuCVPuPZmP1RMGp5dcyXGvfBVQ/CgOiE5eJX
-         fXSxB5PK6tPRPIEy8gJzgU6JRXLqSDjWZMHAKyV/f0yR7ZCLW+0b8QmSloTQ9iTW3iF9
-         bBGv+z29W291PGsQDZ3VItCHPOuKrhINFbm491wRXUHTBLo4UH+HFLC3O2IeN/OM1uwS
-         VQ+OD/07Pb93NozNPR/2vqDbChaIbTvQuKQMyf2dG1myUS99kQCtyL03mbNt280Y+STJ
-         8RQQ==
+        d=google.com; s=20260707; t=1796417939; x=1797022739; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zCB2Kz3hfK8kZjITkKACoL5P1yIX1lEIBRfJ9IzBcKg=;
+        b=AB+XP/+7kB3dLlqZ0t5CpEVAJqJWKwzqq59ckk8Q2cVo27hlBZu2N/iGTRUiL7a3n7
+         TkkV/x+ha0Bkwwgo5mR+2dkshcw/AIBXoHsdjNd2+1QffTWl7ngPeFyShBSLlZUp6xkY
+         swG8Jx3gBT5Lmml44jHqjq3CfqdBjyfr9lQpJPHJK56AaG8Xo2AipRvyI7MY/3N74UKb
+         OxyNVQeQRcQmvHeNBs8AVNTTMtSXfdpKw8HNYmFI7Tvx5TotUlRGJCdOMV87R3lfvUFS
+         dxvAkyWprQ3a7XfAnNwqmplNAny/9e4JmBf9ipAvnBL8EY4AifbiuA790fPb9aElJk0Y
+         mFDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796411827; x=1797016627;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796417939; x=1797022739;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=sJ0rTfA0OxBTChiO+NYDpCqcIctyClVmt3i8oJCydi4=;
-        b=sA+Z5jm0UbbG1KN/dkZ7Ed8IqCDJlYJmoBBfmmrRBUMnx4EfSEZmD92+1wp3KMxqxQ
-         +8HG436cC2NFyOpxk3nKje6A8ZLXLajzYYy4huWvrbN/p5SAx+mOHKTjgtsthMcq4xhj
-         7cCqkk4EwpocXNAWZITNIvWR7ECdsf/1fkyguvxzsHt/iLrhpptW/I2Jhw2l2OrdcW+K
-         SIFMLsuNhLo9Y3sSZyHp5LgsHw/BpokzCJ2ZVo8EjekRe41GDZzaB4jJBPHTryI9K0zW
-         m5Dml8in4CxEj8L5hLL+hRNkCUgthwSO2hyjxcnLqI7GzV1gcvhDAJyGmQ747x/wMsZ8
-         YIQA==
-X-Forwarded-Encrypted: i=1; AL+hErHZDBHjxCQGSuAxTKVEGYvRqy5Go+psIYa1ffWeotB8nleebGiHeAIslbFbmVZV4mClKV3THstIv0RRWyqPPIgd@vger.kernel.org
-X-Gm-Message-State: APuU4Z9FhWrBFs0oLqfYlhbtEVN6/EPzNQMrEQnXlH0RUIkzm3Dx1oo9
-	pJgCa7Y4tGc/3KCZ1rxmG2sdi0GkmM2IKFnJaETomm7spZEvqk+R/3GVsqnVZ/LfydUt9LNf4kN
-	Ek181hamC4i/jFDaLU0pujEAjIkY693BlOJ7ZVjVY
-X-Gm-Gg: AZFdTZdJTjPKPvIjrKyAjjx05zrlLiMkoaxr4eLRMMBAVt1rIX/A4DhpXxe6xtAXuiN
-	C6B8Iz5ztRkYDREP1A2kCRw/c+B6Vas4aA979w9LEsx3UR0zHYuQAlL8+xsQ2CV9JRCx8UUeMmt
-	XwoqEvV83DReZO7Y9qaS9j98OaIdbbjMd3ydyQRKMFqOFNcRy70wUGW2QYhVB2aTneaMNVoLPCJ
-	rKXc3eGdMyRK/HSp+3xQgruvv3oi+2W9oZZuTuwVh1MPBrgigjzzH4PhgHo+QJvfrhPQcDHPYVA
-	X/ZWin7cKssg4ZXAshv/nHjh6FCUwlxk7sinFHzgICq8Li/iULaxwpD0/AT9S2fTcLU+m+5qpf5
-	Vj9h+l41v+sA4zvh02zCpP4dzS02lg6jFFG6t2amHdCmD0hMEf9JDnwwIcwV2RAJIxXQ=
-X-Received: by 2002:a05:622a:4ccc:b0:532:9220:a9ae with SMTP id
- d75a77b69052e-55e47eaeb16mr873431cf.6.1796411826309; Fri, 04 Dec 2026
- 11:17:06 -0800 (PST)
+        bh=zCB2Kz3hfK8kZjITkKACoL5P1yIX1lEIBRfJ9IzBcKg=;
+        b=X8pUl1KACA/T6K9wl7xwh7pQ2v73fgR8X4fQL20hJyymFCPgDNzaV5s/Egb5rT6UCf
+         hprfzNXy6jABBob3/6OGKL7gr4eczZN9t3TjtR5ZQ5+ChpP9TqCyw0KiDfFRlyvYgIOI
+         p4bUFpibYR695zSg4PbW0HEGc6dVruu+8JVC5+6vpghP9dJSOqQ2dTvpG254fk+3Ki0m
+         A5D++t175/KQwUOD8/w2nINaQ00uNDXqWsqF4O9whUo9pCVt9KV2Zq9pyb3aRvgz+hcB
+         9OvoGRotbsYjek21mQP02adVbsA3QRasZxnurBgrA3h4YmW+woGdvOj+/jxI0OmURlzU
+         73Bw==
+X-Gm-Message-State: AB4q+uF8AwBH9bUxVRaQQEyXk1LhvKWMmn6am2JTW6eNwEMUoynlMbOy
+	Oixj0jHVlWZ/ORpYlG10E+R06+p+6LMpY995fnbBJvFBhmaU05DEaKRgLCTB9gnn6f8yCdGEJ2W
+	mJy5W7QuVZ4TxWu+Jg8evZvfbgiy7XsUdygRmZDBc6lv6IgFMKOx526wecr/COSB5xLQxspzk9D
+	RdUDldNUj+txmIfrtco/2+XlWcwduT2n+eEg71G0TeZFtpUioEODBoVgw=
+X-Received: from dyu28.prod.google.com ([2002:a05:693c:811c:b0:386:9d73:d06d])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:41d8:b0:387:4d80:eebf
+ with SMTP id 5a478bee46e88-38751fc92a7mr3057837eec.5.1796417938275; Fri, 04
+ Dec 2026 12:58:58 -0800 (PST)
+Date: Fri,  4 Dec 2026 12:58:46 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -103,314 +75,203 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <cover.1796231664.git.irogers@google.com>
-In-Reply-To: <cover.1796231664.git.irogers@google.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261204205854.3973609-1-irogers@google.com>
+Subject: [PATCH v4 0/7] perf synthetic-events: Use PROCMAP_QUERY for mmap synthesis
 From: Ian Rogers <irogers@google.com>
-Date: Fri, 4 Dec 2026 11:16:53 -0800
-X-Gm-Features: Aa3M54o6tRvqkSvqXsgBZ3at7nhbtz58HqeOPWv7SOFOJVu05AF6t6iisrDAPlQ
-Message-ID: <CAP-5=fUogcUdYS-9xUyKAV+Cmi65mO+2ZZ-0m4yAra=yPdBWVA@mail.gmail.com>
-Subject: Re: [PATCH v2 00/36] perf pmu-events: Intel event/metric fixes and
- TMA 5.32 updates
-To: Dapeng Mi <dapeng1.mi@linux.intel.com>, Zide Chen <zide.chen@intel.com>
-Cc: Thomas Falcon <thomas.falcon@intel.com>, Chun-Tse Shao <ctshao@google.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
-	Adrian Hunter <adrian.hunter@intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Namhyung Kim <namhyung@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Lalit Maganti <lalitmaganti@gmail.com>, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, James Clark <james.clark@linaro.org>
+To: linux-perf-users@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, peterz@infradead.org, mingo@redhat.com, 
+	acme@kernel.org, namhyung@kernel.org, jolsa@kernel.org, 
+	adrian.hunter@intel.com, james.clark@linaro.org, dsahern@gmail.com, 
+	andrii@kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 2, 2026 at 10:40=E2=80=AFAM Ian Rogers <irogers@google.com> wro=
-te:
->
-> This series updates jevents.py, metric.py, and the Intel x86 vendor
-> event/metric JSON tables across 33 models.
->
-> Changes in v2 (v1: https://lore.kernel.org/linux-perf-users/cover.1796199=
-085.git.irogers@google.com/):
-> - Add Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com> to patch 1.
-> - Fix Fixes: tags on broadwellx (patch 9), haswellx (patch 18),
->   ivytown (patch 22), and jaketown (patch 23) per Sashiko AI review to
->   cite the commits that stripped ExtSel and QPI_*_BANDWIDTH_TX rather
->   than the earlier commits that added them.
-> - Add matching Fixes: tags on cascadelakex (patch 10) and skylakex
->   (patch 34) for the commits that dropped UPI_DATA_BANDWIDTH_TX.
-> - No code or JSON changes from v1.
+Today perf parses the text of /proc/<pid>/task/<pid>/maps and, for
+each file backed mapping missing from the DSO cache, opens and parses
+the ELF file, within the process' mount namespace, for its build ID.
+PROCMAP_QUERY (Linux 6.11+, used here on Linux 6.19+) returns each VMA
+in binary form, can filter VMAs by permission in the kernel, and
+returns the build ID read by the kernel from the mapped file. This
+works for deleted binaries and binaries in other mount namespaces,
+where perf currently gets no build ID.
 
-Hi Dapeng,
+While PROCMAP_QUERY was being developed, Andrii Nakryiko prototyped
+using it for perf's mmap synthesis and measured it with 'perf bench
+internals synthesize', finding it slightly faster than parsing the
+text, but the perf change wasn't posted for inclusion [1][2]. This
+series differs in letting the kernel filter VMAs, in getting build IDs
+from the kernel, as build IDs in synthesized MMAP2 events have since
+become the default, and in fixing the benchmark, which was failing to
+read build IDs (patch 3).
 
-I added your tag to patch 1 since you replied to it, but maybe you
-meant it for the series? The v2 series here is missing tags for
-everything other than patch 1 so it would be great if you or Zide
-could take a look.
+[1] https://lore.kernel.org/all/CAEf4BzbdGJzMuRgGJE72VFquXL37rS9Ti__wx4f_+kt3yetkEg@mail.gmail.com/
+[2] https://github.com/anakryiko/linux/commit/0841fe675ed30f5605c5b228e18f5612ea253b35
 
-Thanks,
-Ian
+The series is based on perf-tools-next.
+
+Patches 1 and 2 fix pre-existing bugs found by the Sashiko AI review
+tool when reviewing an earlier version of this series. Patch 1 fixes a
+leak in __machine__new_host() when creating the kernel maps fails.
+Patch 2 fixes a data race on DSO build IDs when several threads
+synthesize events, by reading and setting the build ID with the dsos
+lock held, as lookups that compare DSO ids already do. ThreadSanitizer
+reported 8 races on the build ID in 'perf bench internals synthesize
+-t -m 8 -M 8' before the fix and none after it.
+
+Patch 3 fixes 'perf bench internals synthesize', which never called
+symbol__init() so every build ID read failed and the DSO cache never
+worked, making the benchmark ~15x slower than real synthesis.
+
+Patch 4 synchronizes tools/include/uapi/linux/fs.h with
+include/uapi/linux/fs.h and tracks it in tools/perf/check-headers.sh.
+
+Patch 5 adds the PROCMAP_QUERY path, gated on Linux 6.19+ so both
+per-VMA locks (6.18) and safe __kernel_read() build ID reads (6.19)
+are present. Without data mmaps the kernel returns only executable
+VMAs. With data mmaps (readable or executable VMAs are wanted) a first
+pass gets readable VMAs, skipping guard pages, and a second pass gets
+executable VMAs that aren't readable, such as execute-only memory. The
+DSO cache is consulted first (keyed by device/inode as before), and
+only on a miss is the VMA queried again for the kernel to read the
+build ID, so each file's build ID is read once. If the kernel can't
+give a build ID, the file is read as before, with the existing nsinfo
+handling; no nsinfo or mount namespace work is done when the kernel or
+DSO cache provides the build ID. The text parser remains as a fallback
+on kernels older than 6.19, when the ioctl isn't supported (probed
+once with pthread_once()), or when the first query fails. Shared code
+is in a helper so both paths emit identical events.
+
+Patch 6 adds a 'perf bench internals synthesize --[no-]procmap-query'
+option, a core.procmap-query config option to allow comparison, and
+exports perf_event__procmap_query_supported().
+
+Patch 7 adds a perf test that synthesizes the test process' mmaps both
+ways and checks the MMAP2 events are byte for byte identical, with and
+without build IDs and data mmaps, including an execute-only mapping.
+
+Results on an Intel Core i7-14700, 7.1 kernel (usec, lower is better).
+
+ Single threaded, perf process, warm DSO cache, pinned to a P-core CPU,
+ min / median of 10 interleaved runs:
+                        text              PROCMAP_QUERY
+   exec mmaps only    254.1 /  256.9      171.1 /  173.5   (-32%)
+   with data mmaps   1513.4 / 1618.1     1667.8 / 1749.1   (+8%)
+
+ System wide ('-t -m 1 -M 4', ~24,000 events, unprivileged), cold
+ DSO cache as at the start of 'perf record -a', min / median of 5
+ interleaved runs:
+   threads              text              PROCMAP_QUERY
+     1               243754 / 246155     124929 / 126336   (-49%)
+     2               139272 / 143913      79233 /  80165   (-44%)
+     3               207429 / 209567      93290 /  94799   (-55%)
+     4               123863 / 123989      59701 /  62360   (-50%)
+
+PROCMAP_QUERY is not a win everywhere: with data mmaps and a warm DSO
+cache, one ioctl per readable VMA is slightly slower than formatting
+and parsing the text. Splitting data mmap synthesis into the readable
+and execute-only passes avoids querying the ~22% of VMAs that are
+inaccessible guards, cutting the ioctls when walking every process on
+the test machine by 13%, but the time only improved by about 1% as
+those VMAs have no name and are cheap to query. The benefit for
+executable mmaps, the default for 'perf record', comes from the kernel
+filtering VMAs and from not opening ELF files.
+
+Recording with and without core.procmap-query on 'sleep' and a
+python3 process with many libraries, with and without -d, gave
+identical mmap events in 'perf script --show-mmap-events'. For a
+process running a deleted binary, PROCMAP_QUERY gave the build ID
+where the text path only had the device/inode.
+
+Known difference: the gate VMA ([vsyscall] on x86-64, [vectors] on
+32-bit ARM) isn't in the VMA tree, so no map is synthesized for it.
+No symbols were ever resolved for it, as it has no backing file, and
+samples there are now shown as [unknown] rather than [vsyscall] or
+[vectors]. The kernel never emits an MMAP2 event for the gate VMA, so
+processes started during recording already lacked it; PROCMAP_QUERY
+makes pre-existing processes consistent with them.
+
+Tools used: the code, tests and changelogs in this series were
+initially written by an AI coding assistant (Gemini in Antigravity)
+from prompts describing the goal above, and were then reviewed,
+built (GCC and clang), tested ('perf test', the new equivalence
+test, 'perf record'/'perf script' comparisons) and benchmarked by
+me.
+
+v4:
+- Address Sashiko AI review feedback on v3 [5]:
+  - Gate all PROCMAP_QUERY synthesis (not just build ID queries) on
+    Linux 6.19+ in procmap_query__probe(), avoiding both the
+    data-mmap regression without kernel build IDs on 6.11-6.18 and
+    the mmap_lock contention regression on 6.17 (where text maps had
+    per-VMA locks via commit 5631da56c9a8 before PROCMAP_QUERY gained
+    them in 6.18 via commit d9d1c2d81797).
+  - Export perf_event__procmap_query_supported() in patch 6 so
+    'perf bench internals synthesize' prints the actual mode and
+    patch 7's test reuses the same probe rather than duplicating it.
+
+v3:
+- Address Sashiko AI review feedback on v2 [4]:
+  - Add patch 4 synchronizing tools/include/uapi/linux/fs.h with
+    include/uapi/linux/fs.h and tracking it in
+    tools/perf/check-headers.sh; fix the <linux/fs.h> include comment
+    and commit message in patch 5.
+  - Gate kernel PROCMAP_QUERY build ID queries on Linux 6.19+ (checked
+    via uname() in procmap_query__probe()) so perf never triggers a
+    kernel NULL pointer dereference in filemap_read_folio() on
+    6.11-6.18 kernels lacking commit 777a8560fd29 for mappings without
+    ->read_folio (such as tmpfs, shmem, hugetlbfs, dma-buf, or devices).
+  - Tighten procmap_query__skip_build_id() to also skip /dev/shm/,
+    /memfd:, /dmabuf:, /anon_hugepage, /SYSV, and /[ pseudo-paths on
+    6.19+ kernels.
+
+v2:
+- Address Sashiko AI review feedback on patch 4 [3]:
+  - Skip device nodes (except /dev/shm), pseudo-filesystems (/sys,
+    /proc), and other visible non-regular files before asking the kernel
+    for a build ID, avoiding __kernel_read() warnings on device files
+    and a kernel NULL pointer dereference on 6.11-6.18 kernels lacking
+    commit 777a8560fd29.
+  - Keep addr non-decreasing when retrying Pass 2 queries for VMA names
+    (and guard against non-advancing vma_end) to prevent an infinite
+    loop if a target concurrently mprotect()s a VMA prefix.
+  - Check --proc-map-timeout while skipping readable VMAs in Pass 2 so
+    timeout warnings and PERF_RECORD_MISC_PROC_MAP_PARSE_TIMEOUT are
+    still emitted.
+
+[3] https://lore.kernel.org/linux-perf-users/20261204010452.1937224-1-irogers@google.com/
+[4] https://lore.kernel.org/linux-perf-users/20261204045948.2254888-1-irogers@google.com/
+[5] https://lore.kernel.org/linux-perf-users/20261204062328.2508164-1-irogers@google.com/
+
+Ian Rogers (7):
+  perf machine: Fix leak when creating host kernel maps fails
+  perf synthetic-events: Fix race on DSO build IDs when synthesizing
+  perf bench synthesize: Initialize symbols so build IDs can be read
+  tools headers UAPI: Synchronize linux/fs.h with the kernel sources
+  perf synthetic-events: Use PROCMAP_QUERY to synthesize mmap events
+  perf bench synthesize: Add --procmap-query option
+  perf test: Add test comparing PROCMAP_QUERY and /proc/pid/maps
+    synthesis
+
+ tools/include/uapi/linux/fs.h            | 137 ++++-
+ tools/perf/Documentation/perf-bench.txt  |   4 +-
+ tools/perf/Documentation/perf-config.txt |   6 +
+ tools/perf/bench/synthesize.c            |  59 ++-
+ tools/perf/check-headers.sh              |   1 +
+ tools/perf/tests/Build                   |   1 +
+ tools/perf/tests/builtin-test.c          |   1 +
+ tools/perf/tests/synthesize-mmap.c       | 257 ++++++++++
+ tools/perf/tests/tests.h                 |   1 +
+ tools/perf/util/config.c                 |   4 +
+ tools/perf/util/dsos.c                   |  38 +-
+ tools/perf/util/dsos.h                   |   4 +
+ tools/perf/util/machine.c                |   2 +-
+ tools/perf/util/synthetic-events.c       | 610 +++++++++++++++++++----
+ tools/perf/util/synthetic-events.h       |   7 +
+ 15 files changed, 993 insertions(+), 139 deletions(-)
+ create mode 100644 tools/perf/tests/synthesize-mmap.c
 
 
-> Patches 1-3 fix pmu-events tooling bugs and clean up obsolete logic:
-> - Map "cpu_lowpower" in jevents.py (matching arch/x86/events/intel/core.c=
-)
->   and accept uppercase "0X" hex prefixes in is_zero()/canonicalize_value(=
-).
-> - Fix constant folding and Function.Equals() bugs in metric.py and add
->   unit tests.
-> - Remove the obsolete "0 * slots" simplification exception in metric.py
->   now that parse-events.c automatically injects slots for Intel topdown
->   metric events (commit 8dcd27b1b866).
->
-> Patches 4-36 re-generate Intel vendor events and metrics per model using
-> the updated intel/perfmon create_perf_json.py scripts (pushed to
-> https://github.com/captain5050/perfmon/tree/create-perf-json-fixes):
-> - Update TMA metrics to v5.32 (TMA_Metrics-full.csv v5.3-full /
->   5.320-full) across 24 models and add Diamond Rapids TMA/cstate metrics.
-> - Bring in upstream event releases for Emerald Rapids (v1.26) and
->   Sapphire Rapids (v1.41).
-> - Align uncore PMU unit names and event encodings with
->   arch/x86/events/intel/ drivers (HAC_CBOX, MDF_SBO, DMR cbo and CXLCM
->   port_en=3D0xf, KNL iMC, QPI ExtSel, lowercase 0x hex normalization,
->   mixed-case QPI/UPI bandwidth events, zero-valued PortMask/FCMask
->   cleanup, and counter.json count initialization).
-> - Align cstate metrics with arch/x86/events/intel/cstate.c (including
->   cstate_module), escape '=3D' in hybrid msr@tsc\,cpu\=3D<unit>@ expressi=
-ons,
->   adopt aggr_nr() for uncore frequency/occupancy metrics, drop bogus
->   "Available PDIST counters" text on non-precise events, filter TMA
->   Related metrics / Sample-with references to available entries, and
->   prune unused metric groups from metricgroups.json.
->
-> Tested with metric_test.py, mypy, checkpatch.pl, and `perf test` as root
-> on an Intel Core i7-14700 (GenuineIntel-6-B7-1): all 104 PMU JSON event
-> tests, x86 topdown tests, jevents unknown-key check, perf all PMU test,
-> perf all metricgroups test, perf all metrics test, and perf metrics
-> value validation passed.
->
-> Ian Rogers (36):
->   perf jevents: Map cpu_lowpower unit and handle uppercase 0X hex values
->   perf pmu-events: Fix Simplify() and Equals() bugs in metric.py
->   perf pmu-events: Remove 0 * slots simplification exception in
->     metric.py
->   perf vendor events intel: Update alderlake events and TMA metrics to
->     5.32
->   perf vendor events intel: Update alderlaken events and metrics
->   perf vendor events intel: Update arrowlake events and TMA metrics to
->     5.32
->   perf vendor events intel: Update broadwell events and TMA metrics to
->     5.32
->   perf vendor events intel: Update broadwellde metrics to TMA 5.32
->   perf vendor events intel: Update broadwellx events and TMA metrics to
->     5.32
->   perf vendor events intel: Update cascadelakex events and TMA metrics
->     to 5.32
->   perf vendor events intel: Update clearwaterforest events and metrics
->   perf vendor events intel: Add diamondrapids TMA 5.32 metrics and
->     update events
->   perf vendor events intel: Update elkhartlake events
->   perf vendor events intel: Update emeraldrapids events to 1.26 and TMA
->     metrics to 5.32
->   perf vendor events intel: Update grandridge events and metrics
->   perf vendor events intel: Update graniterapids events and TMA metrics
->     to 5.32
->   perf vendor events intel: Update haswell events and TMA metrics to
->     5.32
->   perf vendor events intel: Update haswellx events and TMA metrics to
->     5.32
->   perf vendor events intel: Update icelake events and TMA metrics to
->     5.32
->   perf vendor events intel: Update icelakex events and TMA metrics to
->     5.32
->   perf vendor events intel: Update ivybridge metrics to TMA 5.32
->   perf vendor events intel: Update ivytown events and TMA metrics to
->     5.32
->   perf vendor events intel: Update jaketown events and TMA metrics to
->     5.32
->   perf vendor events intel: Update knightslanding events
->   perf vendor events intel: Update lunarlake events and TMA metrics to
->     5.32
->   perf vendor events intel: Update meteorlake events and TMA metrics to
->     5.32
->   perf vendor events intel: Update novalake events
->   perf vendor events intel: Update pantherlake events
->   perf vendor events intel: Update rocketlake events and TMA metrics to
->     5.32
->   perf vendor events intel: Update sandybridge metrics to TMA 5.32
->   perf vendor events intel: Update sapphirerapids events to 1.41 and TMA
->     metrics to 5.32
->   perf vendor events intel: Update sierraforest events and metrics
->   perf vendor events intel: Update skylake events and TMA metrics to
->     5.32
->   perf vendor events intel: Update skylakex events and TMA metrics to
->     5.32
->   perf vendor events intel: Update snowridgex events
->   perf vendor events intel: Update tigerlake events and TMA metrics to
->     5.32
->
->  .../arch/x86/alderlake/adl-metrics.json       |   62 +-
->  .../pmu-events/arch/x86/alderlake/cache.json  |   29 -
->  .../pmu-events/arch/x86/alderlake/memory.json |   13 -
->  .../arch/x86/alderlake/metricgroups.json      |    5 -
->  .../pmu-events/arch/x86/alderlake/other.json  |    4 -
->  .../pmu-events/arch/x86/alderlaken/cache.json |   21 -
->  .../arch/x86/alderlaken/memory.json           |   10 -
->  .../arch/x86/alderlaken/metricgroups.json     |    1 -
->  .../pmu-events/arch/x86/alderlaken/other.json |    3 -
->  .../arch/x86/arrowlake/arl-metrics.json       |   80 +-
->  .../pmu-events/arch/x86/arrowlake/cache.json  |    8 -
->  .../pmu-events/arch/x86/arrowlake/memory.json |    3 -
->  .../arch/x86/arrowlake/metricgroups.json      |    8 -
->  .../pmu-events/arch/x86/arrowlake/other.json  |    4 -
->  .../arch/x86/arrowlake/uncore-cache.json      |    4 +-
->  .../arch/x86/broadwell/bdw-metrics.json       |   53 +-
->  .../arch/x86/broadwell/counter.json           |    2 +-
->  .../arch/x86/broadwell/metricgroups.json      |   14 -
->  .../arch/x86/broadwellde/bdwde-metrics.json   |  105 +-
->  .../arch/x86/broadwellde/metricgroups.json    |   14 -
->  .../arch/x86/broadwellx/bdx-metrics.json      |   59 +-
->  .../arch/x86/broadwellx/metricgroups.json     |   12 -
->  .../arch/x86/broadwellx/uncore-cache.json     |    2 +-
->  .../x86/broadwellx/uncore-interconnect.json   |  140 ++
->  .../arch/x86/cascadelakex/clx-metrics.json    |   68 +-
->  .../arch/x86/cascadelakex/metricgroups.json   |    3 -
->  .../arch/x86/cascadelakex/uncore-cache.json   |   24 +-
->  .../x86/cascadelakex/uncore-interconnect.json |   11 +
->  .../arch/x86/cascadelakex/uncore-io.json      |    2 -
->  .../arch/x86/clearwaterforest/cache.json      |    2 -
->  .../arch/x86/clearwaterforest/counter.json    |   14 +-
->  .../x86/clearwaterforest/cwf-metrics.json     |   15 +-
->  .../arch/x86/clearwaterforest/memory.json     |    5 -
->  .../x86/clearwaterforest/uncore-cache.json    |    4 -
->  .../arch/x86/clearwaterforest/uncore-cxl.json |    1 -
->  .../clearwaterforest/uncore-interconnect.json |    2 +-
->  .../arch/x86/clearwaterforest/uncore-io.json  |   26 -
->  .../arch/x86/diamondrapids/counter.json       |    2 +-
->  .../arch/x86/diamondrapids/dmr-metrics.json   | 2166 +++++++++++++++++
->  .../arch/x86/diamondrapids/memory.json        |    3 -
->  .../arch/x86/diamondrapids/metricgroups.json  |  142 ++
->  .../arch/x86/diamondrapids/other.json         |   46 -
->  .../arch/x86/diamondrapids/uncore-cache.json  |   58 +-
->  .../arch/x86/diamondrapids/uncore-cxl.json    |    6 +-
->  .../arch/x86/elkhartlake/cache.json           |  261 +-
->  .../arch/x86/elkhartlake/memory.json          |  171 +-
->  .../arch/x86/elkhartlake/other.json           |   30 +-
->  .../arch/x86/emeraldrapids/cache.json         |   38 -
->  .../arch/x86/emeraldrapids/emr-metrics.json   |   75 +-
->  .../arch/x86/emeraldrapids/memory.json        |   29 +-
->  .../arch/x86/emeraldrapids/metricgroups.json  |    3 -
->  .../arch/x86/emeraldrapids/other.json         |    1 -
->  .../arch/x86/emeraldrapids/uncore-cache.json  |   51 +-
->  .../emeraldrapids/uncore-interconnect.json    |   62 +-
->  .../arch/x86/emeraldrapids/uncore-io.json     |   70 +-
->  .../arch/x86/emeraldrapids/uncore-memory.json |   90 -
->  .../pmu-events/arch/x86/grandridge/cache.json |    5 -
->  .../arch/x86/grandridge/grr-metrics.json      |   43 +-
->  .../arch/x86/grandridge/memory.json           |    2 -
->  .../pmu-events/arch/x86/grandridge/other.json |    1 -
->  .../arch/x86/grandridge/uncore-cache.json     |    3 -
->  .../arch/x86/grandridge/uncore-io.json        |   13 -
->  .../arch/x86/graniterapids/cache.json         |   35 -
->  .../arch/x86/graniterapids/counter.json       |   12 +-
->  .../arch/x86/graniterapids/gnr-metrics.json   |   69 +-
->  .../arch/x86/graniterapids/memory.json        |   19 -
->  .../arch/x86/graniterapids/metricgroups.json  |    3 -
->  .../arch/x86/graniterapids/other.json         |    1 -
->  .../arch/x86/graniterapids/uncore-cache.json  |    4 -
->  .../arch/x86/graniterapids/uncore-cxl.json    |    1 -
->  .../graniterapids/uncore-interconnect.json    |   74 +-
->  .../arch/x86/graniterapids/uncore-io.json     |   26 -
->  .../pmu-events/arch/x86/haswell/counter.json  |    2 +-
->  .../arch/x86/haswell/hsw-metrics.json         |   45 +-
->  .../arch/x86/haswell/metricgroups.json        |   21 -
->  .../arch/x86/haswellx/hsx-metrics.json        |   53 +-
->  .../arch/x86/haswellx/metricgroups.json       |   19 -
->  .../arch/x86/haswellx/uncore-cache.json       |    2 +-
->  .../x86/haswellx/uncore-interconnect.json     |  140 ++
->  .../pmu-events/arch/x86/icelake/counter.json  |    2 +-
->  .../arch/x86/icelake/icl-metrics.json         |   45 +-
->  .../arch/x86/icelake/metricgroups.json        |    5 -
->  .../pmu-events/arch/x86/icelakex/counter.json |    2 +-
->  .../arch/x86/icelakex/icx-metrics.json        |   59 +-
->  .../arch/x86/icelakex/metricgroups.json       |    3 -
->  .../arch/x86/ivybridge/ivb-metrics.json       |   53 +-
->  .../arch/x86/ivybridge/metricgroups.json      |   17 -
->  .../arch/x86/ivytown/ivt-metrics.json         |   67 +-
->  .../arch/x86/ivytown/metricgroups.json        |   15 -
->  .../arch/x86/ivytown/uncore-interconnect.json |  169 ++
->  .../arch/x86/jaketown/jkt-metrics.json        |   38 +-
->  .../arch/x86/jaketown/metricgroups.json       |   37 +-
->  .../x86/jaketown/uncore-interconnect.json     |   48 +
->  .../arch/x86/knightslanding/counter.json      |    4 +-
->  .../x86/knightslanding/uncore-memory.json     |    8 +-
->  .../pmu-events/arch/x86/lunarlake/cache.json  |   15 -
->  .../arch/x86/lunarlake/lnl-metrics.json       |   67 +-
->  .../pmu-events/arch/x86/lunarlake/memory.json |    9 -
->  .../arch/x86/lunarlake/metricgroups.json      |    8 -
->  .../pmu-events/arch/x86/lunarlake/other.json  |    5 -
->  tools/perf/pmu-events/arch/x86/mapfile.csv    |    4 +-
->  .../pmu-events/arch/x86/meteorlake/cache.json |   21 -
->  .../arch/x86/meteorlake/memory.json           |    9 -
->  .../arch/x86/meteorlake/metricgroups.json     |    5 -
->  .../arch/x86/meteorlake/mtl-metrics.json      |   64 +-
->  .../pmu-events/arch/x86/meteorlake/other.json |    4 -
->  .../arch/x86/meteorlake/uncore-cache.json     |    4 +-
->  .../pmu-events/arch/x86/novalake/counter.json |    2 +-
->  .../pmu-events/arch/x86/novalake/memory.json  |    3 -
->  .../pmu-events/arch/x86/novalake/other.json   |   14 -
->  .../arch/x86/pantherlake/cache.json           |   10 -
->  .../arch/x86/pantherlake/counter.json         |    2 +-
->  .../arch/x86/pantherlake/memory.json          |    6 -
->  .../arch/x86/pantherlake/other.json           |    1 -
->  .../arch/x86/rocketlake/counter.json          |    2 +-
->  .../arch/x86/rocketlake/metricgroups.json     |    5 -
->  .../arch/x86/rocketlake/rkl-metrics.json      |   45 +-
->  .../arch/x86/sandybridge/metricgroups.json    |   37 +-
->  .../arch/x86/sandybridge/snb-metrics.json     |   32 +-
->  .../arch/x86/sapphirerapids/cache.json        |   43 -
->  .../arch/x86/sapphirerapids/memory.json       |   29 +-
->  .../arch/x86/sapphirerapids/metricgroups.json |    3 -
->  .../arch/x86/sapphirerapids/other.json        |    1 -
->  .../arch/x86/sapphirerapids/spr-metrics.json  |   71 +-
->  .../arch/x86/sapphirerapids/uncore-cache.json |   39 +-
->  .../sapphirerapids/uncore-interconnect.json   |   62 +-
->  .../arch/x86/sapphirerapids/uncore-io.json    |   70 +-
->  .../x86/sapphirerapids/uncore-memory.json     |   90 -
->  .../arch/x86/sierraforest/cache.json          |    5 -
->  .../arch/x86/sierraforest/memory.json         |    4 -
->  .../arch/x86/sierraforest/other.json          |    1 -
->  .../arch/x86/sierraforest/srf-metrics.json    |   41 +-
->  .../arch/x86/sierraforest/uncore-cache.json   |    4 -
->  .../arch/x86/sierraforest/uncore-cxl.json     |    1 -
->  .../x86/sierraforest/uncore-interconnect.json |    2 +-
->  .../arch/x86/sierraforest/uncore-io.json      |   26 -
->  .../pmu-events/arch/x86/skylake/counter.json  |    2 +-
->  .../arch/x86/skylake/metricgroups.json        |    7 -
->  .../arch/x86/skylake/skl-metrics.json         |   54 +-
->  .../arch/x86/skylakex/metricgroups.json       |    4 -
->  .../arch/x86/skylakex/skx-metrics.json        |   58 +-
->  .../arch/x86/skylakex/uncore-cache.json       |   24 +-
->  .../x86/skylakex/uncore-interconnect.json     |   11 +
->  .../arch/x86/skylakex/uncore-io.json          |    2 -
->  .../pmu-events/arch/x86/snowridgex/cache.json |  261 +-
->  .../arch/x86/snowridgex/counter.json          |    2 +-
->  .../arch/x86/snowridgex/memory.json           |  171 +-
->  .../pmu-events/arch/x86/snowridgex/other.json |   30 +-
->  .../arch/x86/snowridgex/uncore-io.json        |    2 -
->  .../arch/x86/tigerlake/counter.json           |    2 +-
->  .../arch/x86/tigerlake/metricgroups.json      |    5 -
->  .../arch/x86/tigerlake/tgl-metrics.json       |   45 +-
->  tools/perf/pmu-events/jevents.py              |    5 +-
->  tools/perf/pmu-events/metric.py               |   55 +-
->  tools/perf/pmu-events/metric_test.py          |   43 +-
->  155 files changed, 4261 insertions(+), 2690 deletions(-)
->  create mode 100644 tools/perf/pmu-events/arch/x86/diamondrapids/dmr-metr=
-ics.json
->  create mode 100644 tools/perf/pmu-events/arch/x86/diamondrapids/metricgr=
-oups.json
->
->
-> base-commit: 419442c00c667d33e27db4fef9733fa966e6a149
-> --
-> 2.56.1.915.g69d5ec7298-goog
->
+base-commit: 22f7d78dc87e43ff4f7c03d23f46f49692c41ad0
+-- 
+2.56.1.915.g69d5ec7298-goog
