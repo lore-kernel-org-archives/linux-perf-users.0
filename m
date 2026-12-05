@@ -1,56 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796476717;
-	b=h1sRBRv8YIHzgrkqu9Lp2p0bSp3//BrxiwUboKq3WYnH57JDnkFSv8NqpBv1YmZjZudP
-	 2wPz4sNlMXDaotVNIWxiQ4Nr1X8/PbSzrK9Bzrpf0smEQFIQ+VZ58NTUKbXq3EixfmG9T
-	 6gmwi80vPl3H86MhMd2utSrBOqyV+yk0C6MEkjIG+smfm9WUXjE24gOmd4PdX5UnESX6+
-	 qBoJeITwLEOSObqy9DXjXWcgNbdP1uHeEA49N/JMSvjcVeKDnP8MjhrXJdA3IskfdLq2Y
-	 LGDFnyxEsiNzwOAdUF9omS3PQR8F8RiCnSH21HPzb8Ehh7YmfN9PCGHNvqczyxzI/2Q==
+	t=1796477557;
+	b=U6Al/w5FfbVf9DiaHMeZyhlAYXkyWJuWemGfWpvDHfsmPZQ9/3xxrpizjr+r6gPy0Y0Z
+	 wJRXBywuiSgeQF2LjHtQaZL/ob+NRaJGM+WCtOg4E9dBU1TQKC0yDpGvCvXWHySlj0D8/
+	 HejkZBGwWTOtRyGLGBPwUmDoT4jN+GZte9XP9fdaFGNt7BFJygbJXcjiSU2EUWt9wZhe3
+	 Zz/gm9H//7G8Ozfw7/VgR0wOYrnYf0bMV5eWfw3cFzt0PJLxwd4eax6n5k8pkQzN6CT3B
+	 DOsqOLj/hnm5O1RdwajfQbWDlMD4xUgjlRGHTt1nFGosUP6RiGNO6in93+MnE4qJ5vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796476717;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=LNuMpfZ7KkD/40CgCggqmUWeFe1yQYnZtkhfkBvNTjU=;
-	b=Hi8vWQJqulH/mn0nob8gJqEFhTxzTT7r1kqD0MNcOjdM8XclANSGId7PNLRz8iCrlfJ+
-	 2al5oUBXCUZPpCFiiMIJp2bwCw1SmAkNZL/JCwptWfzCoMWL6lcYAU0GlITGn/kvr8P6R
-	 aVcuqzSnbPT6aBqiRbz4V7z7g+En1YOO6IbXhsuygosh8gFR5MjWrbgpqU2D9Bh5nL0RI
-	 eLRxD0YktT23URuGncb+LDka4hUiN7LFpQrr1HHLBFMh12s09Npg4K70XCReSpKSOugBH
-	 q6lBHgN6LUY47DYgU7xtQSEbLa+sZS23LJJsIWW21WJMFqN5dr8rV/A+PMQpHUSM2aA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796477557;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=S36ds8G8Ufqd0Jn3kb4hf/DJ333RGqJSI5yChsMpzms=;
+	b=cDg4pk1PaYb02JWD/u1OAm0wDzmsjcxd+CEc4I6JD/APLMsUuexm2giJLfkVhbRUoUtL
+	 2n5s+qGVdpgaDKiu0fRuz5iArwqtunEQS0Y2LvfTx3huy1KdDNFLQwqC9gCGVRdm2pUkC
+	 ElvEG+gYBNaaci/bHTD3taZhodpVFyr3NQcGPTvOsScOm0/YKMW+9tqjIYpoy0sf0ZubT
+	 DHIw7ypfmkDbv/rK+Luj5p1gVuL+1CEFOW/c0RSRrfuBBy7sJIGWMa4lG/U4wOcSTjAsk
+	 H+6aMtPoD9sdIy7NI0TnzrFlxRk+2E5T/e7LWUvWn54A6XxI6wCD9iW58b+/HhHzfUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxhvOl34;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="T+/y1pzq";
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69601606A322
-	for <linux-perf-users@vger.kernel.org>; Sat,  5 Dec 2026 13:18:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C84B606A333;
+	Sat,  5 Dec 2026 13:32:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C84B606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxhvOl34
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E492E1F0092B;
-	Sat,  5 Dec 2026 13:18:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796476717;
-	bh=LNuMpfZ7KkD/40CgCggqmUWeFe1yQYnZtkhfkBvNTjU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IxhvOl34GaCerGIGAdFgjWNnNjLZpMd/x8HbwZuuGnW68rDcYF5tZ9M0Mm0k9mn1s
-	 aHKqQY5lfAyz7QRB9fy2xoai3cXeGIDppzTmdJaNZUWkn/h3NYCMyIfqWKN4DhbC+S
-	 OZcdGys1/ucMHYobn2JAlhByM5L7dcYYWhwCXa8ijRujULCfKCpxIPlpFvqpBuQPPD
-	 3LpYTQ+q8W4+d3BSXkXdd3ZeLLeJLubM0algCzO8KxR1839G+GDIo2rF35UXlNI+RR
-	 T8ViS62jmWD/N9HE2c6baRZLkWXhZgMHfRxdH4riRJm1kQ2P45Q4c8jx+9bq6B7JDh
-	 0aakqzRdhcFqg==
-Message-ID: <sashiko-outbox-251559@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 1/1] perf annotate-data: Cache the per-instruction
- data type resolution
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Arnaldo Carvalho de Melo" <acme@kernel.org>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261205130136.5962-1-acme@kernel.org>
-References: <20261205130136.5962-1-acme@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 13:18:36 +0000
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=T+/y1pzq
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jhTnF3dBRzKnR6;
+	Sat, 05 Dec 2026 14:32:33 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796477553;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=S36ds8G8Ufqd0Jn3kb4hf/DJ333RGqJSI5yChsMpzms=;
+	b=T+/y1pzqJpU7wgKE5snICOSg6MQyJPdBlughXe7K/R88hn6+I7dKfQGsbboJMGAQ5GVksH
+	VX8qGqSfATfQWMtWBT+BYFIxggr3W+Tbs3qaWL8NQjxAl+LP3edfsPKcm7y0D0aE76e+aB
+	teQ1NGkaqFsbJtsOYryOGuQCbHyZHAVDbZjlQlSDsGFh3+wTdwokZdYzaiote/sJMFEK/6
+	g2gw9NEZD0uuYw5BxWfBtltyceI7wXB2aNknaKEozN01eDTfYFxQ+09iuJf07kr9iR2Fyl
+	z9hxcz2oILlT12thw4eCJtRg41ML5YT1Kak+kzCk9ktW3Uika24Uqf5ljBKsxA==
+From: Oancea Catalin <john3@mailbox.org>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+Cc: Kan Liang <kan.liang@linux.intel.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	shicenci@gmail.com,
+	Ravi Bangoria <ravi.bangoria@amd.com>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>
+Subject: [PATCH v5 3/8] perf/x86/amd/core: Handle overflows of counters stopped by a throttle
+Date: Sat,  5 Dec 2026 15:32:16 +0200
+Message-ID: <20261205133221.3294-4-john3@mailbox.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261205133221.3294-1-john3@mailbox.org>
+References: <20261205133221.3294-1-john3@mailbox.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -59,75 +87,141 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-META: 5mahx9ow416xetiigkpxo7by7nknpgk7
+X-MBO-RS-ID: 2d3212dab549991cc9c
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] perf annotate-data: wrong ms key in
-  __hist_entry__get_data_type()
---
+Since commit 9734e25fbf5a ("perf: Fix the throttle logic for a group")
+a throttle stops the whole event group. perf_event_overflow() can
+therefore stop counters which the NMI handler has not reached yet.
 
-commit 91c505c1c8646d1d466660ac433e03bbaba797f2
-Author: Arnaldo Carvalho de Melo <acme@kernel.org>
+amd_pmu_v2_handle_irq() tests cpuc->active_mask while it walks the
+counters. It skips a sibling which was stopped that way, also when the
+sibling has overflowed in the same NMI. The overflow is not handled,
+the status bit stays set and the handler warns:
 
-perf annotate-data: Cache the per-instruction data type resolution
+  New overflows for inactive PMCs: 2
+  WARNING: arch/x86/events/amd/core.c:1031 at amd_pmu_v2_handle_irq+0x86e/0x9a0
 
-This commit adds a session-global hashmap (dtype_cache) keyed on (dso, ip)
-to memoize per-instruction data type resolution and replay its statistics
-in __hist_entry__get_data_type().
+An unprivileged task can trigger this with perf_event_paranoid at its
+default of 2: a group of two sampling events with short periods on the
+task itself, which spins in user space.
 
-> diff --git a/tools/perf/util/annotate.c b/tools/perf/util/annotate.c
-> index 86a4beec6528e..321c0af4265c3 100644
-> --- a/tools/perf/util/annotate.c
-> +++ b/tools/perf/util/annotate.c
-[ ... ]
-> @@ -2847,32 +3052,48 @@ __hist_entry__get_data_type(struct hist_entry *he=
-, const struct arch *arch,
->  	struct map_symbol *ms =3D &he->ms;
->  	struct annotated_insn_loc loc;
->  	struct annotated_op_loc *op_loc;
-> -	struct annotated_data_type *mem_type;
-> +	struct annotated_data_type *mem_type =3D NULL, *ret;
->  	struct annotated_item_stat *istat;
-> +	struct dtype_cache fill =3D { .replay =3D DTYPE_REPLAY_NONE };
-> +	struct dtype_cache *dc;
-> +	struct annotated_data_stat before;
->  	int i;
-> =20
-> +	dc =3D dtype_cache__find(map__dso(ms->map), ms->sym->start + dl->al.off=
-set);
-> +	if (dc)
-> +		return dtype_cache__replay(dc, he, type_offset);
-[ ... ]
-> +out_add:
-> +	annotated_data_stat__delta(&fill.stat_delta, &before);
-> +	dtype_cache__add(map__dso(ms->map), ms->sym->start + dl->al.offset, &fi=
-ll);
-> +	return ret;
->  }
+Take a copy of active_mask before the loop and walk the counters which
+were active on entry. The overflow of a counter which was stopped in
+the meantime is then handled like any other.
 
-[Severity: Medium]
-Can he->ms differ from the symbol that owns dl, or have a NULL sym or map,
-when __hist_entry__get_data_type() keys dtype_cache on it?
+The problem was found with syzkaller. An AI coding assistant (Claude
+Code) was used in the analysis and in writing the reproducer and the
+patch.
 
-In __hist_entry__tui_annotate(), browser.he->ms is only updated from ms when
-hbt !=3D NULL && he !=3D &annotate_he.  When hbt is NULL (in perf report, p=
-erf
-annotate, or perf c2c) or on nested calls in perf top, browser.he->ms stays
-on the caller or root entry while dl comes from ms.
+Fixes: 9734e25fbf5a ("perf: Fix the throttle logic for a group")
+Signed-off-by: Oancea Catalin <john3@mailbox.org>
+Reviewed-by: Ravi Bangoria <ravi.bangoria@amd.com>
+Cc: stable@vger.kernel.org
+---
+The reproducer, reduced from a syzkaller program:
 
-With code-with-type enabled, annotate_browser__callq() passes the callee's
-target_ms with the caller's browser->he.  disasm_line__snprint_type_info()
-then looks up and inserts under the caller's (dso, sym->start + offset),
-replaying the caller's verdicts onto the callee and poisoning dtype_cache.
+---- repro.c ----
+// Reproducer for "WARNING in amd_pmu_v2_handle_irq" (New overflows for inactive PMCs).
+// Reduced from a program found by syzkaller.
+//
+// Each worker opens a group of two hardware sampling events on its own task,
+// both with a short fixed period, enables them and burns CPU in user space
+// for a moment, then exits. NPROC workers do this in a loop.
+//
+// Build: gcc -O2 -static -o repro repro.c        Run: ./repro   (stop with ^C)
+#define _GNU_SOURCE
+#include <linux/perf_event.h>
+#include <string.h>
+#include <sys/prctl.h>
+#include <sys/syscall.h>
+#include <sys/wait.h>
+#include <unistd.h>
 
-If he->ms.sym is NULL, such as when do_annotate() annotates a synthetic
-symbol from symbol__new_unresolved() in perf_evsel__hists_browse(),
-ms->sym->start also causes a NULL pointer dereference on entry before any
-early returns.
+#define NPROC 6
 
-Passing the annotated map_symbol to __hist_entry__get_data_type() (and
-checking ms->map and ms->sym) would ensure the cache key matches dl.
+static int ev(unsigned long long config, unsigned long long period, int group)
+{
+	struct perf_event_attr a;
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205130136.5962=
--1-acme@kernel.org?part=3D1
+	memset(&a, 0, sizeof(a));
+	a.type = PERF_TYPE_RAW;		/* CPU hardware counter */
+	a.size = sizeof(a);
+	a.config = config;
+	a.sample_period = period;	/* short fixed period: many interrupts per tick */
+	a.sample_type = PERF_SAMPLE_IP;
+	a.disabled = 1;
+	a.exclude_kernel = 1;		/* what an unprivileged user may ask for */
+	return syscall(SYS_perf_event_open, &a, 0 /* this task */, -1 /* any CPU */, group, 0);
+}
+
+static void once(void)
+{
+	volatile unsigned long n;
+	int leader = ev(0x76, 20000, -1);	/* 0x76: CPU cycles */
+
+	ev(0x76, 20011, leader);
+	prctl(PR_TASK_PERF_EVENTS_ENABLE, 0, 0, 0, 0);
+	for (n = 0; n < 30000000; n++)
+		;
+}
+
+int main(void)
+{
+	int i;
+
+	for (i = 0; i < NPROC; i++) {
+		if (fork())
+			continue;
+		for (;;) {
+			pid_t p = fork();
+
+			if (p == 0) {
+				once();
+				_exit(0);
+			}
+			waitpid(p, NULL, 0);
+		}
+	}
+	pause();
+	return 0;
+}
+---- end of repro.c ----
+
+ arch/x86/events/amd/core.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/arch/x86/events/amd/core.c b/arch/x86/events/amd/core.c
+index 49b6b8fce566..c1e2d169210a 100644
+--- a/arch/x86/events/amd/core.c
++++ b/arch/x86/events/amd/core.c
+@@ -958,6 +958,7 @@ static int amd_pmu_v2_handle_irq(struct pt_regs *regs)
+ 	struct cpu_hw_events *cpuc = this_cpu_ptr(&cpu_hw_events);
+ 	static atomic64_t status_warned = ATOMIC64_INIT(0);
+ 	u64 reserved, status, mask, new_bits, prev_bits;
++	DECLARE_BITMAP(active, X86_PMC_IDX_MAX);
+ 	struct perf_sample_data data;
+ 	struct hw_perf_event *hwc;
+ 	struct perf_event *event;
+@@ -994,8 +995,15 @@ static int amd_pmu_v2_handle_irq(struct pt_regs *regs)
+ 	/* Clear any reserved bits set by buggy microcode */
+ 	status &= amd_pmu_global_cntr_mask;
+ 
++	/*
++	 * perf_event_overflow() can throttle and thereby stop the whole group.
++	 * Walk the counters which are active now, so that a pending overflow
++	 * of a sibling stopped that way is still handled.
++	 */
++	bitmap_copy(active, cpuc->active_mask, X86_PMC_IDX_MAX);
++
+ 	for_each_set_bit(idx, x86_pmu.cntr_mask, X86_PMC_IDX_MAX) {
+-		if (!test_bit(idx, cpuc->active_mask))
++		if (!test_bit(idx, active))
+ 			continue;
+ 
+ 		event = cpuc->events[idx];
+-- 
+2.56.1
+
