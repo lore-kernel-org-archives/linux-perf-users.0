@@ -1,55 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796442865;
-	b=O0EPQSKJScvW6Va/cS38p+T6Tr837p5HkpsVevFVu02A7drikkiVfAUduopHitCV5aQM
-	 o2TCwwoJIhxo/rjHCvab2HIiEMLmzBsvCB55jYif+Su+JqtRccygzpZgt+uuOHQYYwWv/
-	 TId9VtG8ja3H1aT1hQw92YDpzm+QK5VS3zw04vq+qJZ7zXxit9AGf1r8o/WLrXg3j+R+S
-	 gQXAWqbaIcyS7D2o40ZJpT5zfzfQ11KGdmDHPAtnQ50UXF1CGxOTkBJbjg4QWq2vJ3vIY
-	 lG6zPbXrXdF+Ukq6Z2Pe+ACtIGfxxhSxe3tJ4cGLhacL7OlgDB0IWdEmety0VeMbzbA==
+	t=1796445690;
+	b=X2wDhLUtZvJq3LGvLCDuHO0xzMKmNnxgQ7Jalfsimxu0WXW9vr42zYMSUSX4Jbd2MYKd
+	 HeyROeF7fZwVPsysn2zO1XeBa42qgt9BmwB/w/q8NpK79QG5mRci9rzyRZnXrs25/UE6s
+	 rlGKDDdb/JELJ6J/vJd8O70jG8qndD7ia7VcRJRicdIZUqtvTmdMXZO0lRJr8B78O8TzY
+	 Q/5kn9D5WRdxxsZy9dFx9FGbVXPjOxsofq3JTdYlVK34gP+IR5BRvsWOXsOoqaUgABJ5T
+	 AJ6JddUCz57c57l9mZl34AcXJtoObQJF9hDCtYifiOkzj15uUHIsrYgUFUP3kzKUHmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796442865;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=1iFhKzNPXFKsp5hHjBJS/iMWywkdQk6FMWPWgdsWcmI=;
-	b=LpP9iGbCfE4H7jxT0oNAu0F+o4kY0NHr5LMdsg2odCXJd6kfe5Y7iFlspo+TQyueKbHy
-	 NDiuggZlPPCZ4pcB9l8kPP0sLfwTUbzsNJIHFb9plgrZxaY5rzPcsryDQHD0O7czk8B7I
-	 3qed0s5hCH89fSdKhTPanQ1XhSETI+NBFFoHwue+m9jzbWY2zyDQ9emm03RkNzwd3gTch
-	 2IgiU7c5kBCYlqG3Qdg5dOPRMdeULawNhJRRH4K8hTpzEjYMYLg2lBUIebUt2Txm+Getd
-	 77XPVvnrG3yR68GzHvVhmCY3DIHM7K3o1fXx5VsuVHl8ULEI+4FK34Ze9MoNJhnTFBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796445690;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=S4ZRy9ISFbtuFOTyxbo7R31ktdIlzMMELj+0hYgDUvQ=;
+	b=cC9XNweGQG86hfeUVaGNeft/aaF9d9X6rtTVGLRI2eNlc0poevo8fy3XIahpi4Cga5hh
+	 4soaaUd4aMjw7FSNupxGJQa1eadMmLmjt64Uho3xZ6n7OShRvguRNaHstBb8ngeaGpBz1
+	 qoF+qTW3PCIby5jjd4Tjz7mbp36f5iFPaSGKA9rXhuhy8XX7BIvs7kq6fJjySs25bDThX
+	 a+7eCJbHxzbBH9THKuacLFV7VcfY3Lqf2QdVBZ/K4Es9o7NMUbeE7bjeCf4HwgLmknKuq
+	 YOEXhYwecJJp35ux4IiOnByVBqnGnwVq970CCrZ6qQ4X5W2lzQOv2NOjLGCkaOfETkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAYEvePO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=blLNm7jO;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83955606A32D
-	for <linux-perf-users@vger.kernel.org>; Sat,  5 Dec 2026 03:54:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AF3B606A322
+	for <linux-perf-users@vger.kernel.org>; Sat,  5 Dec 2026 04:41:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AF3B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAYEvePO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DDEF1F00936;
-	Sat,  5 Dec 2026 03:54:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796442865;
-	bh=1iFhKzNPXFKsp5hHjBJS/iMWywkdQk6FMWPWgdsWcmI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lAYEvePOQMtiWI4pnXQB92td2zRw7JyPz2U4NfNQB4BfaCvqKAc3pFzcNgM9yFv3T
-	 uVFIiMQVHB6kTrbdoDmRiVswzEQN0tjUw6du2q+ATpOceI04WenmW2G8Z068NL75WP
-	 lw3zps6Xm7UozkDIsJtUvW0hfd5L+yokmAyLPjCW68r3NAO4NAvK2CGh5Z65UETJlt
-	 4bwS/kyJz8xN6y9PhYz7LIc7WXOIWUo/Hg8OIblxGzp4yrbYdkJBW4HG81iqQIuzcS
-	 3UMRY/cAUu8ytFBb26F5MYItLrkhX6qpu0kVDf1MOn3HO0y5hvrTe3Cu36qsFCtinI
-	 kK2T2gsnWBVQw==
-Message-ID: <sashiko-outbox-251020@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 00/12] perf/x86/intel/uncore: Fix 64-bit counter config
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zide Chen" <zide.chen@intel.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261205032253.258646-1-zide.chen@intel.com>
-References: <20261205032253.258646-1-zide.chen@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 03:54:24 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=blLNm7jO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796445689; x=1827981689;
+  h=message-id:date:mime-version:subject:to:references:from:
+   in-reply-to:content-transfer-encoding;
+  bh=S4ZRy9ISFbtuFOTyxbo7R31ktdIlzMMELj+0hYgDUvQ=;
+  b=blLNm7jOj8XaigdJIpUEm5YPehYzjmmIi/4sFO0wNEi3Om+V4MfA8l5C
+   F+3NTvpFOc+zGn1N75MVHBGt58Dr481oUyrvOft7hXYpaU+H7ZguAlDke
+   I34JKELs1HyX2/7Mem9nAFgXoY2jZyVGU/zt6f1MOMGjuw3RtapvZwWAd
+   e03I9kku/EGDALGUX/CkRalcnVMGekfgX/HvwZhZhSIZIOacL6VIWBcN3
+   up1Ftytl78m2mvfL81DdUjH0oBXpeONC3oFfnEW6ftzUQTjPpZfi9Hnv2
+   Qfdc3ozXRmnBjtA4KS7OVclBKIaqAhwug+0G1usqyjKA0TlzVxBkyoJVZ
+   g==;
+X-CSE-ConnectionGUID: JI+9XWAyQIi1MrHTikOXyw==
+X-CSE-MsgGUID: y6qbGYqEQ8askpuNWNniOA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5436834"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5436834"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 20:41:28 -0800
+X-CSE-ConnectionGUID: V7lXJWENS9ewIcDpFVoppA==
+X-CSE-MsgGUID: //ZksqohQFGVX2AYVs+uKA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14021644"
+Received: from hjeisenb-mobl.amr.corp.intel.com (HELO [10.246.162.21]) ([10.246.162.21])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 20:41:28 -0800
+Message-ID: <6cfee0d6-48b3-478e-9d0c-4294fd860944@intel.com>
+Date: Fri, 4 Dec 2026 22:41:26 -0600
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -58,20 +71,72 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 06/12] perf/x86/intel/uncore: Fix SPR/EMR/GNR/SRF IMC and
+ HBM event formats
+To: linux-perf-users@vger.kernel.org
+References: <20261205032253.258646-1-zide.chen@intel.com>
+ <20261205032253.258646-7-zide.chen@intel.com>
+ <sashiko-outbox-251004@kernel.org>
+Content-Language: en-US
+From: "Chen, Zide" <zide.chen@intel.com>
+In-Reply-To: <sashiko-outbox-251004@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Sashiko has finished reviewing this 12-patch series:
 
-- Patches 1-5, 7, 9, 10, and 12: no issues found.
-- Patch 6 ("perf/x86/intel/uncore: Fix SPR/EMR/GNR/SRF IMC and H..."): 1
-  potential issue (1 Low)
-- Patch 8 ("perf/x86/intel/uncore: Drop spr_uncore_pci_ops for g..."): 2
-  potential issues (2 Low)
-- Patch 11 ("perf/x86/intel/uncore: Consolidate SKX, SNR and ICX..."): 1
-  potential issue (1 Low)
 
-Detailed reviews have been sent as separate replies to patches 6, 8, and
-11.
+On 12/4/2026 9:49 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] perf/x86/intel/uncore: SPR_UNCORE_MMIO_COMMON_FORMAT()
+>   duplicates defaults
+> --
+> 
+> commit 3da01c0f67231ec78a98734f80d875faa2f8e3b8
+> Author: Zide Chen <zide.chen@intel.com>
+> 
+> perf/x86/intel/uncore: Fix SPR/EMR/GNR/SRF IMC and HBM event formats
+> 
+> This commit redefines SPR_UNCORE_MMIO_COMMON_FORMAT() without
+> event_mask_ext using skx_uncore_format_group, and switches spr_uncore_hbm
+> to use it so IMC and HBM expose an 8-bit umask in sysfs.
+> 
+>> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
+>> index 9e164beb32c53..14232ef4f77bd 100644
+>> --- a/arch/x86/events/intel/uncore_snbep.c
+>> +++ b/arch/x86/events/intel/uncore_snbep.c
+>> @@ -5926,8 +5926,11 @@ static struct uncore_event_desc spr_uncore_imc_events[] = {
+>>  	{ /* end: all zeroes */ },
+>>  };
+>>  
+>> +/* 32-bit MMIO counter control registers (4-byte stride, no upper dword) */
+>>  #define SPR_UNCORE_MMIO_COMMON_FORMAT()				\
+>> -	SPR_UNCORE_COMMON_FORMAT()
+>> +	.event_mask		= SNBEP_PMON_RAW_EVENT_MASK,	\
+>> +	.format_group		= &skx_uncore_format_group,	\
+>> +	.attr_update		= uncore_alias_groups
+>>  
+>>  static struct intel_uncore_type spr_uncore_imc = {
+>>  	SPR_UNCORE_MMIO_COMMON_FORMAT(),
+> 
+> [Severity: Low]
+> Can SPR_UNCORE_MMIO_COMMON_FORMAT() be dropped instead of redefining it
+> with legacy SNB-EP and SKX symbols?
+> 
+> Its users (spr_uncore_imc, spr_uncore_hbm, and gnr_uncore_imc) all go
+> through intel_uncore_generic_init_uncores(), which already leaves
+> event_mask_ext zeroed and sets equivalent defaults
+> (GENERIC_PMON_RAW_EVENT_MASK and &generic_uncore_format_group).
+> 
+> Setting .attr_update = uncore_alias_groups directly on those types would
+> match sibling discovery-based 32-bit types like spr_uncore_pcu.
+> 
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205032253.2586=
-46-1-zide.chen@intel.com
+Again, very good catch!
+
+As suggested, I will drop SPR_UNCORE_MMIO_COMMON_FORMAT() in v2 and set
+.attr_update directly on spr_uncore_imc, spr_uncore_hbm, gnr_uncore_imc.
+
+Drop another macro and reduce 6 LOC!
