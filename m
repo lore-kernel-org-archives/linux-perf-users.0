@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796445708;
-	b=1e+8p8VP9u+Nkm1f/XsKtk+qtrbSs62Zp3SdA/S9QZZq92PSVzG0yvyE443hnN7LgWcy
-	 hfxRnA7Fy461OCafkPSUXmqUoMGbwrcEdrvf8bd4rJJWk1413liUR3wR8MuZvVLdrCLjO
-	 sFZeunwawDnohi+wLhdoPSEV14fauE2qE7lAP8rNqIpJesju5pY7IUh7KXzdGYsaxq04x
-	 DlPlmGxEC43mF83+0J22FglmySghrlxSSjYnL3Lwo4vXRabhXK+6W8M4svCaecpkuc2lr
-	 T/g8l573rZiVw/6SFJHLNTJXm8b1IAHcxrQR0RnSEPk0dHyWaMoTTPC7tdiSk2VpaiQ==
+	t=1796445729;
+	b=3o3pT8+mKyLUHDt2ycLMnLLN9WdUTWNSgW9wQP9SyJw0kU9QRFQdMMA5MKOShpK1q5Zl
+	 bnZmtetqFV3xfrJ7Qb3oUa3BWqIhqf6k5N1tslse9CJ7bCk1UFday5q0yEiovArR0D7sV
+	 3jLqzFkowMz3nh+8kHDQpcTah970+lG/l4YtpwQRD96dke7XVqsptOug0wtotrVvofoAk
+	 hK30crOQjT2WzGU0ThQ6wWcPq+IhjfPIB2Ir1RYNPbYjhtZJt8wQhxuF1nNNCL10lqLnU
+	 rEYG/WIqbd+EqaD63PbYacoF4cxuIZ5+tQK/Mv85wM3m3SyAB99yfTb8xIzyZL7/GNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796445708;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796445729;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=mOUE4zB1gDKVWTQNbtwJ7mQB/p4P2lu2VJQDZ++kGmU=;
-	b=b35MN0GpYvybHUMLeskXzFnCeY+k1mAD1fdqks0qInr8Fp8oRtKB/0qfxSw9SpzUgkdU
-	 R/3u83UDRckk7+Tv9xSwwh9km58hG1cCtZ466E1wCRPWjKPJJnPaRElygMSYU5K5wA96o
-	 XTXkpudcOLtCPUpXTEk4hcvS6cNN4dOf6k6w2avlV0Id2yo2cPov5rYd0+l6qtNU5JAoM
-	 TbJLdsOsbuCWsCpocYs/3tNQkYbjlcmh3KmZ3FVfsEpCZCkaj2pYgILl/3ry3+S18kWl6
-	 h1Vv7VI1bWo6AEaj9b7zQUpqH8I7f9N7Jjd3Elpk8eNtnKH3tF03vCVsj2F4GyjVl7A==
+	bh=f/35umQTKWOF/oYIv/WToz39hGFQF++DaHJFh73boRU=;
+	b=XTU8cgV1GFQgsg+ZXvSb2eUi5BOSWNvrdixvbFgHeHF7EqQ31uI8y0JLa3qMhB6kI7xX
+	 NST1j/fwBN7Ca0KbeDuTExizir3lwGE6Y7mKTcVkP+Q+FJKdaJqoM6Cmb+tgDoNciJUeH
+	 jeffCfqV1x1MqBymEBs7SXlD/Y+BwLI0gGAURQA/iYQOpU+GHOOAJZ5Bb2ChD5R4NMq2+
+	 zajDGU+Ebok1I0Ug2/bQMgVc2evi0cGfDGU89S58/NeizOdV/5U4hdaFf0EXubaft2QwX
+	 c8NoMSB0jNb/S3MUh3Fo9JrYVM7bH1/uYy2glXf49S1b40ffKEXDEPxqhSKD03p6i1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h2BR8Er2;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M8OPkzzB;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1367606A32D
-	for <linux-perf-users@vger.kernel.org>; Sat,  5 Dec 2026 04:41:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1367606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EDDE606A322
+	for <linux-perf-users@vger.kernel.org>; Sat,  5 Dec 2026 04:42:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EDDE606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h2BR8Er2
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M8OPkzzB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796445708; x=1827981708;
+  t=1796445728; x=1827981728;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=mOUE4zB1gDKVWTQNbtwJ7mQB/p4P2lu2VJQDZ++kGmU=;
-  b=h2BR8Er24QlqYZjU1uqstjIX3+KpbnJVqp+I+7aRcVeIYmF9Zh9UOaOM
-   wbol89eapj7bwvTwufLLM+v6NtQN2DxaS8cp0KLg8Ofs4swfG3r11z63T
-   y40uq4tDXzz2a0y1R8WlkyZtcYNS14uvYcbjHd2vLX5idos5hveW4Pa0D
-   q6DTzPjvk3aesGR81IHnLRMcnfGRYObkYUTv1ple18TZk3UwtnW0xgs0V
-   QRAoS1CfCTJlGOuiV7SleQuyOl5CZcHlnxA+qwWdyn+r2c4UQePaAoBep
-   GU7YzIcgg8B+3hnd7ikJ5AQursQ0XS8VQ+pdbjPQZzziPocPWjeHxObKZ
+  bh=f/35umQTKWOF/oYIv/WToz39hGFQF++DaHJFh73boRU=;
+  b=M8OPkzzB5FA0tZwH07MTZP+c2mjgpPnEJbn87vJFDINeZyITW3xOFeNi
+   U1XxH0qa0yg0RZTujtCgdhnMq6SvUTkV95fJVHf0Yfw0RqgHyV7jTe5jG
+   dhmeKRnw8huFKQXKwmnfL0IzDEnUOZCtkgU0TjP+SbVwR9hiFJfXLNZPl
+   NpXden8PV5X+uku8zgUGi7FPXE7rU8YJstiSU4yI3grXCwMmJCOjfB888
+   Rf1AZ3qJ8AHePJzKQZIIkLhKxRNndNhF7ZxbeBcCLDS7msI3qD88dNQqB
+   873rZ/xiy7bOWz4Y88ZAZZU6G8pghTOB0zFoXrC1p9AjWlBjelCLNG/LX
    A==;
-X-CSE-ConnectionGUID: FgUmpA2YT92CicAUZLaFRw==
-X-CSE-MsgGUID: KJBASlbVTBqMRH/5Va1kHA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5436841"
+X-CSE-ConnectionGUID: bJbp3+SuT/OeKCW0mPR3yA==
+X-CSE-MsgGUID: nstx6fjuRuSnBYuxphYdIw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5531945"
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5436841"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 20:41:47 -0800
-X-CSE-ConnectionGUID: R3pYWP/RQ2y8xCFPnpLSrQ==
-X-CSE-MsgGUID: nKXx/XlFSlSxdz9Ki+3otA==
+   d="scan'208";a="5531945"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 20:42:08 -0800
+X-CSE-ConnectionGUID: a2QxJeZsROKW6UwDNKgRrQ==
+X-CSE-MsgGUID: 5Vi538ezRASGvjGmQ/TiKg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14021698"
+   d="scan'208";a="14796828"
 Received: from hjeisenb-mobl.amr.corp.intel.com (HELO [10.246.162.21]) ([10.246.162.21])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 20:41:47 -0800
-Message-ID: <93e415fd-514e-4b8f-be89-12e7daa68ebe@intel.com>
-Date: Fri, 4 Dec 2026 22:41:46 -0600
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 20:42:07 -0800
+Message-ID: <72c66792-262c-4a7c-bba4-dc2ba00f6740@intel.com>
+Date: Fri, 4 Dec 2026 22:42:06 -0600
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -73,93 +73,56 @@ List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 08/12] perf/x86/intel/uncore: Drop spr_uncore_pci_ops for
- generic PCI
+Subject: Re: [PATCH 11/12] perf/x86/intel/uncore: Consolidate SKX, SNR and ICX
+ PCI uncore ops
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-perf-users@vger.kernel.org
 References: <20261205032253.258646-1-zide.chen@intel.com>
- <20261205032253.258646-9-zide.chen@intel.com>
- <sashiko-outbox-250997@kernel.org>
+ <20261205032253.258646-12-zide.chen@intel.com>
+ <sashiko-outbox-251015@kernel.org>
 Content-Language: en-US
 From: "Chen, Zide" <zide.chen@intel.com>
-In-Reply-To: <sashiko-outbox-250997@kernel.org>
+In-Reply-To: <sashiko-outbox-251015@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
-On 12/4/2026 9:46 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] perf/x86/intel/uncore: five generic PCI callbacks remain
->   non-static
-> - [Low] perf/x86/intel/uncore: redundant ops and ctl_offs8 in PCI format
->   macro
+On 12/4/2026 9:53 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] perf/x86/intel/uncore: inaccurate prerequisite in commit message
+>   rationale
 > --
 > 
-> commit 5f71697af3492a89c48cdbab965d8b6947a44340
+> commit 61c1c6333811b4a38a88e98d376bc02052ac4e9e
 > Author: Zide Chen <zide.chen@intel.com>
 > 
-> perf/x86/intel/uncore: Drop spr_uncore_pci_ops for generic PCI
+> perf/x86/intel/uncore: Consolidate SKX, SNR and ICX PCI uncore ops
 > 
-> This commit exports generic_uncore_pci_ops as intel_generic_uncore_pci_ops
-> and removes spr_uncore_pci_ops and spr_uncore_pci_enable_event() in favor
-> of the generic PCI ops.
+> This commit switches the SKX UPI/M2M, SNR M2M and ICX UPI/M2M uncore
+> types to ivbep_uncore_pci_ops and drops their custom init_box callbacks
+> and ops structs.
 > 
->> diff --git a/arch/x86/events/intel/uncore_discovery.h b/arch/x86/events/intel/uncore_discovery.h
->> index 58746f9868a72..04778b1c22a94 100644
->> --- a/arch/x86/events/intel/uncore_discovery.h
->> +++ b/arch/x86/events/intel/uncore_discovery.h
->> @@ -168,6 +168,7 @@ void intel_generic_uncore_pci_disable_event(struct intel_uncore_box *box,
->>  					    struct perf_event *event);
->>  u64 intel_generic_uncore_pci_read_counter(struct intel_uncore_box *box,
->>  					  struct perf_event *event);
->> +extern struct intel_uncore_ops intel_generic_uncore_pci_ops;
+>> Now that snbep_uncore_pci_enable_event() programs the upper dword and
+>> ivbep_uncore_pci_init_box() uses uncore_pci_box_ctl(), customized PCI
+>> ops for SKX, SNR and ICX become redundant with ivbep_uncore_pci_ops.
 > 
 > [Severity: Low]
-> Can the five individual PCI callbacks (intel_generic_uncore_pci_init_box(),
-> intel_generic_uncore_pci_disable_box(), intel_generic_uncore_pci_enable_box(),
-> intel_generic_uncore_pci_disable_event(), and
-> intel_generic_uncore_pci_read_counter()) be made static again, with their
-> prototypes dropped from uncore_discovery.h?
+> Is the reference to snbep_uncore_pci_enable_event() accurate here?
 > 
-> After removing spr_uncore_pci_ops, none of them have any remaining callers
-> outside arch/x86/events/intel/uncore_discovery.c.
+> All three removed ops structs (skx_upi_uncore_pci_ops,
+> skx_m2m_uncore_pci_ops, and snr_m2m_uncore_pci_ops) already used
+> snbep_uncore_pci_enable_event() before this change.
+> 
+> What eliminated the remaining difference with ivbep_uncore_pci_ops was
+> moving the ctl_offs8 flag into struct intel_uncore_type in commit
+> "perf/x86/intel/uncore: Replace CTL_OFFS8 box flag with type flag",
+> together with ivbep_uncore_pci_init_box() using uncore_pci_box_ctl().
+> 
 
-Good catch. This can further cleanup the code.
+You are right! The removed ops structs already shared
+snbep_uncore_pci_enable_event() with ivbep_uncore_pci_ops. The reference
+was an errant carryover from other patches in the series.
 
-Now that intel_generic_uncore_pci_ops is exported directly, none of the
-individual callbacks need external visibility. I will mark all five
-callbacks static and drop their declarations from uncore_discovery.h.
-
-> 
->> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
->> index 14232ef4f77bd..0b8057d142c11 100644
->> --- a/arch/x86/events/intel/uncore_snbep.c
->> +++ b/arch/x86/events/intel/uncore_snbep.c
-> 
-> [ ... ]
-> 
->>  #define SPR_UNCORE_PCI_COMMON_FORMAT()			\
->>  	SPR_UNCORE_COMMON_FORMAT(),			\
->>  	.ctl_offs8		= 1,			\
->> -	.ops			= &spr_uncore_pci_ops
->> +	.ops			= &intel_generic_uncore_pci_ops
-> 
-> [Severity: Low]
-> Can SPR_UNCORE_PCI_COMMON_FORMAT() be dropped in favor of
-> SPR_UNCORE_COMMON_FORMAT()?
-> 
-> uncore_update_uncore_type() already sets ctl_offs8 and
-> intel_generic_uncore_pci_ops for discovered UNCORE_ACCESS_PCI types, and
-> only spr_uncore_m3upi among this macro's users bypasses discovery.
-> 
-> Setting .ctl_offs8 and .ops explicitly on spr_uncore_m3upi (matching
-> spr_uncore_upi) avoids repeating them on the six discovered types,
-> similar to commit "perf/x86/intel/uncore: Drop spr_uncore_mmio_ops for
-> generic MMIO".
-
-Agreed.
-
-Your suggestion makes sense. I will adopt it in v2, which further
-reduces ~10 LOC.
+I will update the commit log in v2.
