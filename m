@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796442583;
-	b=fTMxdRLkhVCPcUSFpoMrIx854qZvgVGYwmE3AaHDv2lMJQR9thcj0s/LbqWwsqrW1sDL
-	 ERUkpGPupWlEYtB+Soe4TeBWmLe8qLcsfYRCVrxGSi5F+HBcXtvUujwsD/JEt06j+OfEH
-	 oYqyalOud799hxHmqbwEZXve/J503/xzHwLi1jsrsjHrf0cB4NSnHxf+KyHKuEUag8W+P
-	 LShunEgcYE7Tz5fjSQi3HAC/Qk2FKYiAMIeVWc48xVD9GtsRUkCq7O7sHNMz7/B9Nmnnn
-	 d+vqsPOwZWYAZQOCR3X0iopVHbaKD+UzsXtPUVOB8SW5vGlFs9ysnWsrY5iqRPNsUig==
+	t=1796442829;
+	b=DmurNlscFFdFjKwjPtCPESkoCRbhmUikhCAzWVdrWBUZnGk/c8c2VWP+Zo5keJtnMixp
+	 hUhsLh6hqC/T7eurIxHHmJoo5jNfYo4hL1OekpDuUQqlOlQMrlUMIeI2C2O3syhvIxDYn
+	 tWTY9EGqBVPCdluUJJ581darvLlL4OlVHrQwCaO5Mj8jSkYjaYJheM+iwJFUs3H1FevJj
+	 ADaW6u4gi+/jM+blaURafR23OtfRHdaNuihxuC4TUqp7x5fcxKb5Lp9HjhwsM180sBnn7
+	 I4Q2pK3FCFDZRrKjET9uja0yyZ99xVFp7wG820gTA5KVC/twIx8Yh84scJw75uIuEsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796442583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796442829;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=UrspMitlpxqccsSAhELCdQqNqf2JtTrMgT0k7ZiWs34=;
-	b=wG4CSLUgN4ObkH9e+pWbmr+bA/K2Dt2NHNAgx8tLdyl8danj4uNjWjYzUM7+WRySU7XY
-	 TrDDnogrAJvlYg8JLa5agb7EcahrHcnNkrhWUonD6kOMzv9rqe9L7yxNC//J974gsNoB7
-	 PaS3eDqLUOoshvHUv+6i8Z5QyCuGs88xgYujfzUcXAvyilzdqouzhaDFmoT/WIP5olsS3
-	 TmbxxQgGPWrtGBwxnTF5FcZWQDOmyiz4mcS02bUoNmFrN2K6263vFwzFZZQc5kA+GXri1
-	 vf+TDrQ+TqZl4dyxDW0wsjcz5j9UYQBohVqpDC6yocYm4vCwucMX7YmJ9sfoo15NqwA==
+	bh=9Us8Ci5W3E09CRPPrSqifGb1+CW3qkYaI13wWGhfYGE=;
+	b=whJ+hyDbcl6ZamUusq6T+1dTG3aoByEELibEVaE6An54klMhIhKfEevCdGkAOAO+bmcJ
+	 Bgz8iZ7kD0EjIm7kpzwfOTOaFS99jBGUPmt0QrMFzOSoF4qaTFT8txSFEihsl+MIp68Wm
+	 PinBLz+bGHOlxov/mGqJtELx27KvqYPSqAu6IhaHY4YGYmRB4TqD9lmXYq1xchttN+i2H
+	 nJR26crnArDsgCzyiYTKxIExbpE8Zx5YAMfVWPV13uPdjtlOM9lKAgW9QrFL1R3eS5fWt
+	 lLd7Uu2EWqnBiEVfFyydLxXO/PvAV2Mp0s/CVHbmT4lzguTi5f5wBfu3weJWFiGv2sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RDpihXS0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjrrCoNZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA73C606A322
-	for <linux-perf-users@vger.kernel.org>; Sat,  5 Dec 2026 03:49:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 424B6606A322
+	for <linux-perf-users@vger.kernel.org>; Sat,  5 Dec 2026 03:53:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RDpihXS0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33E461F0092B;
-	Sat,  5 Dec 2026 03:49:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjrrCoNZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EE781F00A07;
+	Sat,  5 Dec 2026 03:53:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796442583;
-	bh=UrspMitlpxqccsSAhELCdQqNqf2JtTrMgT0k7ZiWs34=;
+	s=k20260515; t=1796442829;
+	bh=9Us8Ci5W3E09CRPPrSqifGb1+CW3qkYaI13wWGhfYGE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RDpihXS0kH6lbGyyzfSfhDJ7r15cBqqa/Z6I48XGuHe46AB7u3nDW5Gol1VHnYL25
-	 k7r148IVU+Div/sle5eBVpCx2xNXmPq3ZkQBmH6hozL6N7fUQrVrSV4tqJJFIpaR97
-	 EuXIXPExtA2LmVCyB7xRrP4Zr3ILKPLCo47VNbrWQ6hwSbsuMcvJ4K2s5I3OFezmzB
-	 /1wi1Wcj8n4rh6U/zz7Q8PDH6ZcqGvdVsDlB+iwHmQkDjPVrUTTAzkRzErMTlH2MlD
-	 yZeb70diFGCmebU8oVpjNu4Tj3AQwKPD3nprfYZ68TFlxFKtiDCCK2NkIU8sNgKoWE
-	 1CG1BSYB+hCXA==
-Message-ID: <sashiko-outbox-251004@kernel.org>
+	b=OjrrCoNZlN9kmAn2u3gjW6kfjHj5VCjmpBnCBftbzKz/daGTFEjGU3AYalyYGLX80
+	 Pb/VUA86Bnf2cLKmLkbhBZG7E6FmfcqCpVLQKI1XgphslxVSU2UyyIp2DyvkK6qFXc
+	 RmirDwTMTcs4booRiYAP90SV0af5oCqkE52CDNiJwSgyCWSE/Ae5ovihcITcrvuEG2
+	 BW5m4YCttYlbD7woNQdiMjMZNeI5Kk2A7Zz3ulcxgsqOGw6XhpqIzzb+k+CWhJ7SzL
+	 PnaO8f7FWOgYt8MIgtGHQsw2/7IX9qiiSxPxBbbZ5jJVzdK9eZ0I5W5RK4W++1nzKo
+	 Nfgu5ICM7FJZg==
+Message-ID: <sashiko-outbox-251015@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 06/12] perf/x86/intel/uncore: Fix SPR/EMR/GNR/SRF IMC
- and HBM event formats
+Subject: Re: [PATCH 11/12] perf/x86/intel/uncore: Consolidate SKX, SNR and
+ ICX PCI uncore ops
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Zide Chen" <zide.chen@intel.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261205032253.258646-7-zide.chen@intel.com>
+In-Reply-To: <20261205032253.258646-12-zide.chen@intel.com>
 References: <20261205032253.258646-1-zide.chen@intel.com>
- <20261205032253.258646-7-zide.chen@intel.com>
+ <20261205032253.258646-12-zide.chen@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 03:49:42 +0000
+Date: Sat, 05 Dec 2026 03:53:48 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -63,52 +63,35 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] perf/x86/intel/uncore: SPR_UNCORE_MMIO_COMMON_FORMAT()
-  duplicates defaults
+- [Low] perf/x86/intel/uncore: inaccurate prerequisite in commit message
+  rationale
 --
 
-commit 3da01c0f67231ec78a98734f80d875faa2f8e3b8
+commit 61c1c6333811b4a38a88e98d376bc02052ac4e9e
 Author: Zide Chen <zide.chen@intel.com>
 
-perf/x86/intel/uncore: Fix SPR/EMR/GNR/SRF IMC and HBM event formats
+perf/x86/intel/uncore: Consolidate SKX, SNR and ICX PCI uncore ops
 
-This commit redefines SPR_UNCORE_MMIO_COMMON_FORMAT() without
-event_mask_ext using skx_uncore_format_group, and switches spr_uncore_hbm
-to use it so IMC and HBM expose an 8-bit umask in sysfs.
+This commit switches the SKX UPI/M2M, SNR M2M and ICX UPI/M2M uncore
+types to ivbep_uncore_pci_ops and drops their custom init_box callbacks
+and ops structs.
 
-> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel=
-/uncore_snbep.c
-> index 9e164beb32c53..14232ef4f77bd 100644
-> --- a/arch/x86/events/intel/uncore_snbep.c
-> +++ b/arch/x86/events/intel/uncore_snbep.c
-> @@ -5926,8 +5926,11 @@ static struct uncore_event_desc spr_uncore_imc_eve=
-nts[] =3D {
->  	{ /* end: all zeroes */ },
->  };
-> =20
-> +/* 32-bit MMIO counter control registers (4-byte stride, no upper dword)=
- */
->  #define SPR_UNCORE_MMIO_COMMON_FORMAT()				\
-> -	SPR_UNCORE_COMMON_FORMAT()
-> +	.event_mask		=3D SNBEP_PMON_RAW_EVENT_MASK,	\
-> +	.format_group		=3D &skx_uncore_format_group,	\
-> +	.attr_update		=3D uncore_alias_groups
-> =20
->  static struct intel_uncore_type spr_uncore_imc =3D {
->  	SPR_UNCORE_MMIO_COMMON_FORMAT(),
+> Now that snbep_uncore_pci_enable_event() programs the upper dword and
+> ivbep_uncore_pci_init_box() uses uncore_pci_box_ctl(), customized PCI
+> ops for SKX, SNR and ICX become redundant with ivbep_uncore_pci_ops.
 
 [Severity: Low]
-Can SPR_UNCORE_MMIO_COMMON_FORMAT() be dropped instead of redefining it
-with legacy SNB-EP and SKX symbols?
+Is the reference to snbep_uncore_pci_enable_event() accurate here?
 
-Its users (spr_uncore_imc, spr_uncore_hbm, and gnr_uncore_imc) all go
-through intel_uncore_generic_init_uncores(), which already leaves
-event_mask_ext zeroed and sets equivalent defaults
-(GENERIC_PMON_RAW_EVENT_MASK and &generic_uncore_format_group).
+All three removed ops structs (skx_upi_uncore_pci_ops,
+skx_m2m_uncore_pci_ops, and snr_m2m_uncore_pci_ops) already used
+snbep_uncore_pci_enable_event() before this change.
 
-Setting .attr_update =3D uncore_alias_groups directly on those types would
-match sibling discovery-based 32-bit types like spr_uncore_pcu.
+What eliminated the remaining difference with ivbep_uncore_pci_ops was
+moving the ctl_offs8 flag into struct intel_uncore_type in commit
+"perf/x86/intel/uncore: Replace CTL_OFFS8 box flag with type flag",
+together with ivbep_uncore_pci_init_box() using uncore_pci_box_ctl().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205032253.2586=
-46-1-zide.chen@intel.com?part=3D6
+46-1-zide.chen@intel.com?part=3D11
