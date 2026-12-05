@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796479118;
-	b=zb7A9N7vguP7IWPKbUvr3C7IZWQWewUvH08h3wQ3MWC93ZKuRcvJlE2BuCuZu1cx6wIQ
-	 4MgEDDOXgQ+uQuAgd3+GoVlN5mfRuEGmznZoSm7JNBE72eT5/jSfiFn8t/B2ozG8XonDR
-	 pOjeIrwmu3ybplb+KXywKM7wb5HBDFo6I4bkycyuEzxWOsrauNvz370W/vsPDy7TBXsSe
-	 n6qOHJWr/YTZAHC/e6POUatNiHSR9dl2LWLmxVrrcf/twOon22gq5M7D9kyGLCo1APmaJ
-	 v2VmfM6N2xXmQDZt/UFisSevtnh0WnXfzFfqi3u9iqPxYcG4x12qXMwblxQ/cO+m/1A==
+	t=1796480698;
+	b=MMU+0E8dReZR2+wb76W2/N+OVeaADTeRuSNGVoyrv6V5EAbBRfWE7KgAMDX9pMJ2umVq
+	 h2smmo54iBayfOpqGSE+bX/pzuKSNI3k0yziv6V5tuifICYzmeGsqLAbsHg2Oe6tMRFmk
+	 pwIpkPtdNwFnfTtTtDhfZckGLhSxF1uKY3bcuGtG9nyLGqhZ0o0wWcY3ORslPEupJclo3
+	 EC3OfxFjNKVbcxSQCJvQJ9DknqZBjhWMFjQ8nESqJBy0pkZ+No/L5e/4E6a7SlD39skxK
+	 OOQ/H+khLZBMXXa6i1qn/k7yUhtu2EsE/ORBzhTuDVSFHZYzgRzA04qpAuboAjgBOlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796479118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796480698;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Ntyyh/HmGOlypD+skb58RIXqvWWxFIj7ITHWeAPGjO0=;
-	b=qaK5puFdmiBC/89lFo4A+zwYEg4GCnSPRdvO3NmEWqFCJOOfDl3fSA/Yjcne2SKB/7Ma
-	 1UKjUZp1/KLxXVpambZrvfsnmTSPTLWQ6XMT0TgWAOw/wiQvSApQJYbToC5JbJz8mh6V8
-	 9CxuEgKEic0/Z+oR0W41QNz/eCufMPnDJ5K63xIE1FL/e11MDX5LMPOMwVRBqqlwzXWhZ
-	 4QkExzbbR3b3ETaIIp/CfTBA9aiCsDcIthXM6BAPXHiciNCY7NBd0i2a1rZEzz5UKqfb4
-	 +7VcsdR0jUdVGNr1srUoIPyyG0/7Uss1zl8NZUEdcnycqB2AbMdRnm01E40yULo/JBQ==
+	bh=+qXYuiupfxSFKWkgWfEPJeD2n4UMnWgEIQTosikHuo4=;
+	b=UkDIwhPjJK4jt31RhaL/w2kVZROoQl8ItMBP5TZ2gYG8UzoSjSlsd1H324G3SZKAF0Gi
+	 qGd36yAb3DC4aGAt4z7YVLgTEoTnxuiPtsWFhofFNIfeixs/9+hAPMBXZDJ85PQ3v7Nny
+	 uy1EeOh1vSOl5c+kvI2rOZ5X0c8S7CrrPrMLIrUbTDi5QOVQ5gzyjd90f2RRJmgcAM5Ib
+	 EXABNBXxAxMzvo2vVKZ/4XIi6CIULZqED6GsTWsn3BdG0tINJKsMDgDa/WjGTKdWniSZ+
+	 FTp+MvL6SbmwPswUQ4vZg9IIMJUKW84N2UbxcZ5n3W4qk5UK+xMZ4y2oGm35Ye9khAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWPDjBnM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HUYE0Ap3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC6FE606A322
-	for <linux-perf-users@vger.kernel.org>; Sat,  5 Dec 2026 13:58:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D77EA60A2638
+	for <linux-perf-users@vger.kernel.org>; Sat,  5 Dec 2026 14:24:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWPDjBnM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A08661F0092B;
-	Sat,  5 Dec 2026 13:58:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HUYE0Ap3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A8D71F0182B;
+	Sat,  5 Dec 2026 14:24:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796479117;
-	bh=Ntyyh/HmGOlypD+skb58RIXqvWWxFIj7ITHWeAPGjO0=;
+	s=k20260515; t=1796480698;
+	bh=+qXYuiupfxSFKWkgWfEPJeD2n4UMnWgEIQTosikHuo4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SWPDjBnM6nMideSP0l+kGdvsNph/dFAX63PyLB1+CbGmekmk+XhvXPcihSQLEu3lo
-	 sNidEqEhs22Lyd5eUhBb/y21OA4wU/ZBdqSj4mdVSsadVGQeD/tfaJZcOf1nS297gc
-	 PUTTVStBdWwm8sJ1HYsnK/eQVrS/3gp26ElxwIKjLIESUteTbMjUG8gNcjyIIgaIxj
-	 jkI45DOO5lb5n0XnAKlO8+AFyPMMqOVr5fQ0wT9edzZNZXBMiF5IFXL2mawXushgXt
-	 kC4TNl6uSy39jSUE4giilL7cdvb5K0NEySWsclgDOOFUNDp6k7s4xwIi8NvqqLchGn
-	 oLzjSAn1+NsHA==
-Message-ID: <sashiko-outbox-251611@kernel.org>
+	b=HUYE0Ap39HQ3RL0memG6G94TXVtzJrsaMEOq0f74hAB4Gl5cIgJ7A9S4z40QBltrG
+	 PMjgCDFEjW4iBi15gz/FFSoF+slewp1wkoVhod5rlet86YOYBFU/QSnkNi6TpFuCz7
+	 y0fu8/4MBk8hEQ5OpL8aCefYEjwnpx4PdZQd0ZSaC13KHkOMZc5fIOI+Ol8CpE8te6
+	 MRM+EafLCY2JTjAPKbI2QWOksqF7+OD/S7efYh4L5FhsCIWhenQD1yKKoNRHi9ut9y
+	 yHIw8SaReDnKHo5/eX2BVhKL7RPKGkoc0Ow3M/wnx6OR3dqrcjSLWpfxjrmNZCWmjx
+	 Iz9Bmzb2U7Mhw==
+Message-ID: <sashiko-outbox-251625@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/8] perf/core: Disable the PMU of the context in
- __perf_event_period()
+Subject: Re: [PATCH v5 8/8] perf/core: Stop an event which overflows while
+ it is throttled
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Oancea Catalin" <john3@mailbox.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261205133221.3294-2-john3@mailbox.org>
+In-Reply-To: <20261205133221.3294-9-john3@mailbox.org>
 References: <20261205133221.3294-1-john3@mailbox.org>
- <20261205133221.3294-2-john3@mailbox.org>
+ <20261205133221.3294-9-john3@mailbox.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 13:58:37 +0000
+Date: Sat, 05 Dec 2026 14:24:58 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -63,106 +63,131 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] perf/core: __perf_event_period() skips disabling event->pmu
-  in mixed groups
-- [Medium] perf/core: __perf_event_period() stops disabling event->pmu
-  in mixed groups
+- [Medium] perf/core: perf_throttling guard misses non-throttle
+  x86_pmu_stop() callers
+- [Medium] perf/core: unthrottle-vs-NMI race still starts events with
+  hw.throttled set
 --
 
-commit 54df77548d2b0f131559f285443e4651cf45fd41
+commit 4a662d074649b317ca9a70b8242cd52b4a4419b2
 Author: Oancea Catalin <john3@mailbox.org>
 
-perf/core: Disable the PMU of the context in __perf_event_period()
+perf/core: Stop an event which overflows while it is throttled
 
-This commit changes __perf_event_period() to disable and re-enable
-event->pmu_ctx->pmu instead of event->pmu while updating the period and
-unthrottling the event's group.
+This commit stops a throttled event in __perf_event_account_interrupt()
+when it overflows outside perf_event_throttle_group(), using a per-CPU
+perf_throttling counter to avoid nesting stops during a group throttle
+walk.  It also moves perf_event_unthrottle_group() before
+event->pmu->start() in __perf_event_period().
 
 > diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index 4ab3919ac78e9..da4f217d633e1 100644
+> index fdc7335c7321b..9706c2ea69f4f 100644
 > --- a/kernel/events/core.c
 > +++ b/kernel/events/core.c
-> @@ -6564,7 +6564,12 @@ static void __perf_event_period(struct perf_event =
-*event,
+
+[ ... ]
+
+> @@ -6581,15 +6586,17 @@ static void __perf_event_period(struct perf_event=
+ *event,
+>  	local64_set(&event->hw.period_left, 0);
 > =20
->  	active =3D (event->state =3D=3D PERF_EVENT_STATE_ACTIVE);
 >  	if (active) {
-> -		perf_pmu_disable(event->pmu);
-> +		/*
-> +		 * Disable the PMU of the context, which for a software event in
-> +		 * a group with hardware events is theirs: their NMI must not
-> +		 * throttle the group while it is unthrottled below.
-> +		 */
-> +		perf_pmu_disable(event->pmu_ctx->pmu);
->  		event->pmu->stop(event, PERF_EF_UPDATE);
->  	}
-
-[Severity: Medium]
-Should __perf_event_period() still disable event->pmu in addition to
-event->pmu_ctx->pmu?
-
-When a perf_sw_context event is grouped with a hardware PMU, event->pmu
-differs from event->pmu_ctx->pmu.  On s390, cf_diag uses perf_sw_context
-and can be grouped with cpumf_sampling, while cpumf_pmu_stop() and
-cpumf_pmu_start() rely on cpumf_pmu_disable()/enable() to execute lcctl().
-
-Skipping perf_pmu_disable(event->pmu) and perf_pmu_enable(event->pmu)
-causes cfdiag_getctr() to read live un-paused counters and can leave
-hardware counter sets stopped while the event believes it is active.
-
-Because perf_tp_event_match() gates on perf_pmu_enabled(event->pmu), a
-grouped tracepoint such as msr:write_msr (from x86_pmu_start()) can also
-fire during perf_event_unthrottle_group() and throttle the group mid-walk,
-hitting WARN_ON_ONCE(!(event->hw.state & PERF_HES_STOPPED)).
-
-Commit "perf/core: Stop an event which overflows while it is throttled"
-moves event->pmu->start() after perf_event_unthrottle_group(), mitigating
-re-entry on event itself, but still leaves event->pmu enabled and does not
-fix the s390 cf_diag regression.
-
-Nesting perf_pmu_disable(event->pmu) and perf_pmu_enable(event->pmu) inside
-the event->pmu_ctx->pmu calls, as event_sched_in() and event_sched_out()
-do, avoids both regressions.
-
-> @@ -6580,7 +6585,7 @@ static void __perf_event_period(struct perf_event *=
-event,
+> -		event->pmu->start(event, PERF_EF_RELOAD);
+>  		/*
+>  		 * Once the period is force-reset, the event starts immediately.
+>  		 * But the event/group could be throttled. Unthrottle the
+>  		 * event/group now to avoid the next tick trying to unthrottle
+> -		 * while we already re-started the event/group.
+> +		 * while we already re-started the event/group. Do that before
+> +		 * the start: an event which overflows while it is throttled is
+> +		 * stopped, and nothing would start it again.
 >  		 */
->  		if (event->hw.interrupts =3D=3D MAX_INTERRUPTS)
+>  		if (event->hw.throttled)
 >  			perf_event_unthrottle_group(event, true);
-> -		perf_pmu_enable(event->pmu);
-> +		perf_pmu_enable(event->pmu_ctx->pmu);
+> +		event->pmu->start(event, PERF_EF_RELOAD);
+>  		perf_pmu_enable(event->pmu_ctx->pmu);
 >  	}
 >  }
 
 [Severity: Medium]
-Can leaving event->pmu enabled here let a perf_kprobe sibling throttle the
-group during perf_event_unthrottle_group()?
+Does moving perf_event_unthrottle_group() before event->pmu->start() open
+the same unthrottle-vs-NMI window here, while stopping reactively on
+overflow still leaves events running with hw.throttled set?
 
-In a hardware group containing two perf_kprobe siblings and two hardware
-siblings, where kprobe2 is attached to perf_event_update_userpage(),
-calling PERF_EVENT_IOC_PERIOD on throttled kprobe1 no longer disables
-&perf_kprobe, so perf_tp_event_match() still sees event->pmu as enabled:
+An NMI that throttles the group between clearing hw.throttled and calling
+pmu->start() (in perf_event_unthrottle() or __perf_event_period()) starts
+the event with hw.throttled set.  Non-sampling siblings return early at
+!is_sampling_event(event) in __perf_event_overflow(), so they never reach
+__perf_event_account_interrupt() and keep counting across the throttled
+interval, skewing group counts.
 
-__perf_event_period(kprobe1)
-  perf_pmu_disable(hw_pmu)
-  perf_event_unthrottle_group(kprobe1, true)
-    perf_event_unthrottle(kprobe2, true)
-    perf_event_unthrottle(hw_sibling1, true)
-      x86_pmu_start(hw_sibling1, 0)
-        perf_event_update_userpage()
-          <kprobe2 fires synchronously>
-            ... -> perf_swevent_overflow()
-              perf_event_throttle_group()  <-- re-throttles group
-    perf_event_unthrottle(hw_sibling2, true)  <-- starts while throttled
+Whenever the next tick or __perf_event_period() unthrottles the group
+before an overflow (or for any non-sampling sibling),
+perf_event_unthrottle() calls pmu->start() on an already-running event and
+hits WARN_ON_ONCE(!(event->hw.state & PERF_HES_STOPPED)) in
+x86_pmu_start().
 
-Returning from the kprobe lets perf_event_unthrottle_group() start
-hw_sibling2 in a throttled group, so the next unthrottle hits
-WARN_ON_ONCE(!(event->hw.state & PERF_HES_STOPPED)) in x86_pmu_start().
+Closing the window at the unthrottle and start sites instead -- for
+example, WRITE_ONCE(event->hw.throttled, 0) and barrier() before
+pmu->start(), followed by re-checking READ_ONCE(event->hw.throttled) and
+calling pmu->stop(event, 0) while perf_pmu_disable() is held -- would
+avoid leaving events running while throttled.
 
-Even after commit "perf/core: Stop an event which overflows while it is
-throttled", this path still re-throttles the group mid-walk and also lets
-__perf_event_period() start kprobe1 with hw.throttled set.
+[ ... ]
+
+> @@ -10788,9 +10795,16 @@ __perf_event_account_interrupt(struct perf_event=
+ *event, int throttle,
+>  	 * perf_event_throttle() has stopped it, or one that was pending when
+>  	 * it was stopped. Do not account it, that could throttle the group a
+>  	 * second time.
+> +	 *
+> +	 * Nothing would throttle an event which counts with the mark set, so
+> +	 * stop it here. Not inside a throttle on this CPU: that one stops the
+> +	 * events it has marked itself.
+>  	 */
+> -	if (unlikely(hwc->throttled))
+> +	if (unlikely(hwc->throttled)) {
+> +		if (!__this_cpu_read(perf_throttling))
+> +			event->pmu->stop(event, 0);
+>  		return 1;
+> +	}
+
+[Severity: Medium]
+Can this re-enter x86_pmu_stop() from an NMI when a non-throttle caller is
+already stopping the event?
+
+perf_throttling is only incremented in perf_event_throttle_group(),
+leaving callers such as __perf_event_period() and event_sched_out()
+unguarded.  In x86_pmu_stop(), cpuc->active_mask remains set across
+x86_pmu_disable() before PERF_HES_STOPPED is set, and on AMD
+amd_pmu_disable_event() explicitly waits for a pending overflow NMI there
+via amd_pmu_wait_on_overflow():
+
+__perf_event_period()
+  x86_pmu_stop(event, PERF_EF_UPDATE)
+    test_bit(hwc->idx, cpuc->active_mask)
+    x86_pmu_disable(event)
+      <NMI>
+        perf_event_overflow()
+          __perf_event_account_interrupt()
+            /* hwc->throttled !=3D 0, perf_throttling =3D=3D 0 */
+            x86_pmu_stop(event, 0)
+              x86_pmu_disable(event)
+              __clear_bit(hwc->idx, cpuc->active_mask)
+              hwc->state |=3D PERF_HES_STOPPED
+    __clear_bit(hwc->idx, cpuc->active_mask)
+    WARN_ON_ONCE(hwc->state & PERF_HES_STOPPED)  <-- fires
+
+On return from the NMI, the outer x86_pmu_stop() triggers
+WARN_ON_ONCE(hwc->state & PERF_HES_STOPPED).  On Intel PEBS and BTS
+events, the nested intel_pmu_disable_event() also re-enters non-reentrant
+disable and drain paths.
+
+Separately, because perf_throttling is a single per-CPU counter rather
+than scoped to the group, throttling one group from a software event
+suppresses this stop for an unrelated throttled group whose NMI arrives on
+the same CPU during that walk.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205133221.3294=
--1-john3@mailbox.org?part=3D1
+-1-john3@mailbox.org?part=3D8
