@@ -1,71 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796428890;
-	b=sVBB5lAxUjNsgus1iDSk0O/HJ5lQNHCRKZ+Id3KPz9+8aGaVyABm6FAs9qmOPjYKv+vJ
-	 QKD+rs1dJ59+qtOIHgk9D+NXQb4i6lobzIzFPWRhDpV5fNwCfFpudwC1KiZsnTQPuz4j4
-	 4Txn7ihFH5foPy68TvKsjw7ySXYkJ0r9xeY7yOQo22QdeHjQXiZ883cecT0rpb5D9hFGQ
-	 jjmUb6F9h1WoADqLi7QxcbzhM86N6yu6AShet0wK8W3YEe/bv2RELmlHZ2bd4rDXX6KEp
-	 lKpmsbfCkxWyap1nIN2eseilXr2HiTAMJBVkYWc+whCGuaOkE4i7gJf9wjGIKoGqWPw==
+	t=1796441668;
+	b=v4yW5dHMV7q/i50vl2YJieXe7Fsg/gsSAhZn9gwEJXjB3KW6TcmDNv8qnQ1+5MbH9vqR
+	 0w/pGSFaAePl3RH5p+MrGNx7Ne7j0frkxMX58EPYVU8tlO6V5UcjlB2kAxALAec30X4/K
+	 oIMhEwXiWW2ryws2g12I8jqej3znqRiOhvWH+uTPJ0q5wFMF4PwNXuKq2X6VlFgo23N1E
+	 vEsW0fCJlJazO8x0n3Xfm9qWqPKnGZfzdXvuiV7wBpau9hsOVRulbPfp8BHcXiH/ig4wB
+	 M6PFOCwuk355QOmXWabrJ1jhv7osIqT/lvcoVSX83zJHWKQTqg29YHiZMz0TtMLCdIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796428890;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ZfSvdrTt2QHvhYNyWAluZqRhc8QkmMPgHpVr8aMDS74=;
-	b=153SXqKonaDLpSGUawCvvdb1gSTHTgBtn/z8LeSOigfb962q139GO81k4fWl8wLHKdHO
-	 r66VYZbHH7klw3/SP2iGqd21VjuxyrfZ3sPazIINe0G/TB6V0ZxcgID22DWsOVuTxqdYl
-	 W4GzP2gjvK1M3jW6xuZdAO4D28iCOYOXcWFkuMK9+SYYQ7job7LT+nYLpXFmIUHoOKdWE
-	 9Pf4q2dRkgvohMYamOcb006aTi+D5syTfaHTy/2Oa6vRUXxpffmu5Yi9PlSIrJuk6Si/D
-	 z5XVhFUbymsaO2Xfi1MvY2N5BcbJzvsz72MGCKfWvLvh0snxdupU3rpqFmFL2DbkIXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796441668;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=M/98FoaYcSWYqTrHMq27JTRKhihsG5fw7rFVbkrFZUY=;
+	b=zznzIzsfUXDCCNWsUAhnFAwLV1l9+l8lgK4PfJ9YQdb+4zl9/9dJQTfcBFgX+a56z2RV
+	 ll4R33SyBpsyKr/4JEsdrPx0cr49No4c1pWYj7zFsR8TUZdbOjo07MBZEoyAGBhU0Q15u
+	 IZ0DmVHJRk7s8rlgryBYv0PweU1JvAos4AVBNCb5QyAjBCw8wLtfeqjafHzPmJtJdJ4wK
+	 ItD3H3sIQFXrxW7KibZkhWuvEp7JLU5ZCE4h+Y7ZErtEugzMdPHjoKwKFrS2yC5g602Lc
+	 JvTlSYl/W1xXnRJYWZ8tCnqyYwIaCG1hOmAWKNPZUuvQnwXM/+RkIs8vknmc4c4fioA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=nEORMqBe;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nB+iWyPR;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E12B606A322;
-	Sat,  5 Dec 2026 00:01:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E12B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A516606A322;
+	Sat,  5 Dec 2026 03:34:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A516606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=nEORMqBe
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=ZfSvdrTt2QHvhYNyWAluZqRhc8QkmMPgHpVr8aMDS74=; b=nEORMqBeh5R8IdtEoSiwbRde+Z
-	5jrgqhK6ed3yn7AjA+EANlV9iJDQp6c77nPJ2u2gACFnVA4DDrTx2XTM7GgTpeL/Eg/T68WjOlyVU
-	lKk3pklv5fDiSDSzwXB93YFfPo/9WONajbHMcabO++JosYZLHZmi5FtH9JMrAvliSUyfJorrkeaBU
-	f72DSHnHIeM07PxM+SjhCxfrGBi1bRHnmGjzi+Ixl5rSPj8nYUfxKfS4sNj2bvKAKjPGfvIQIbzcH
-	ro+/Z+U/vUiyfCxn9TR/zrlVxe8uhNoYUUyP4QAuql0aoaKOlkx+OnuVrdlX9u5YwsIKmWsoOunN9
-	GhmJ9TFg==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZdDR-0000000Eta4-0NTh;
-	Sat, 05 Dec 2026 00:01:25 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 886F63003DE; Sat, 05 Dec 2026 01:01:23 +0100 (CET)
-Date: Sat, 5 Dec 2026 01:01:23 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Ingo Molnar <mingo@redhat.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nB+iWyPR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796441668; x=1827977668;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=M/98FoaYcSWYqTrHMq27JTRKhihsG5fw7rFVbkrFZUY=;
+  b=nB+iWyPRTpPMtMWXmdjSQ4dhHfFJs/q5M/1VD0P0qNL14FEjd4GqofxZ
+   BRakA/eNei6EJX4GU07KXvtMxfJrhNzOJfGqe1bUCutxhgJBphjoZt+vI
+   wcZCyvg9Zpch8B5SqBmrH9XXghzRQtXdlwqyDsNu4S1SA5NQslQc3m5Kh
+   yH/48gT5eHlGNKwpDRW85omW8nOkg3dSOdCsNu1QJpQGvEaLEH8VfHZhk
+   TOxe4c4w2bNkFcqhB9xnw+OGy5asFwy/MRiiAtm9cS+KaBNnGYXTY+4U9
+   S5OHfzs2ae3prHMp87S9hs9IyOaq/SpNleucfyKTNt4Jqk7UPX771YPQk
+   w==;
+X-CSE-ConnectionGUID: 5VhJ3ttDTh6XIb4/D6BWIg==
+X-CSE-MsgGUID: toxCKuFwTU2S/Ts3QPrisw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5439689"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5439689"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 19:34:27 -0800
+X-CSE-ConnectionGUID: NB+WuLVHRR6w2Kz4/QEobg==
+X-CSE-MsgGUID: CMEgt/MqQJmICO62PKuVBw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14787676"
+Received: from 9cc2c43eec6b.jf.intel.com ([10.54.77.29])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 19:34:26 -0800
+From: Zide Chen <zide.chen@intel.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
 	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Ian Rogers <irogers@google.com>,
 	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>, linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] uprobes: Fix UPROBE_COPY_INSN ordering and
- breakpoint removal
-Message-ID: <20261205000123.GQ2883950@noisy.programming.kicks-ass.net>
-References: <179636410109.1272823.4239028800411906863.stgit@mhiramat.c.googlers.com>
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Andi Kleen <ak@linux.intel.com>,
+	Eranian Stephane <eranian@google.com>
+Cc: Chun-Tse Shao <ctshao@google.com>,
+	linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>,
+	Zide Chen <zide.chen@intel.com>
+Subject: [PATCH 00/12] perf/x86/intel/uncore: Fix 64-bit counter config
+Date: Fri,  4 Dec 2026 20:22:41 -0700
+Message-ID: <20261205032253.258646-1-zide.chen@intel.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -75,55 +88,173 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179636410109.1272823.4239028800411906863.stgit@mhiramat.c.googlers.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 03:01:41PM +0900, Masami Hiramatsu (Google) wrote:
-> Hi,
-> 
-> This is v2 of the series fixing two bugs around UPROBE_COPY_INSN handling
-> in kernel/events/uprobes.c (both reported by Sashiko).
-> 
-> The previous version is here:
->  https://lore.kernel.org/all/179629192497.2709886.2379669650835098449.stgit@mhiramat.c.googlers.com/
-> 
-> Changes in v2:
->  - [1/2] Switch from test_bit() + smp_rmb() / smp_wmb() to
->    test_bit_acquire() paired with smp_mb__before_atomic() + set_bit()
->    in prepare_uprobe() and handle_swbp(), as suggested by Oleg.
->  - [2/2] Keep mm_flags_set(MMF_RECALC_UPROBES, mm) before checking
->    UPROBE_COPY_INSN so filtered-out uprobes do not leave MMF_HAS_UPROBES
->    stuck on mm (reported by Sashiko AI review), and use
->    test_bit_acquire() as suggested by Oleg.
-> 
-> 1. prepare_uprobe() uses double-checked locking around UPROBE_COPY_INSN,
->    with a memory barrier before set_bit(UPROBE_COPY_INSN, &uprobe->flags),
->    but the lockless fast path returns 0 without a paired acquire barrier.
->    On weakly-ordered architectures, a concurrent caller can observe
->    UPROBE_COPY_INSN set while reading stale uprobe->arch fields (such as
->    auprobe->bpinsn in ARM's set_swbp()). Patch 1 uses test_bit_acquire()
->    paired with smp_mb__before_atomic() + set_bit() in prepare_uprobe()
->    and converts handle_swbp() for consistency.
-> 
-> 2. remove_breakpoint() unconditionally calls set_orig_insn(&uprobe->arch,
->    ...) without checking UPROBE_COPY_INSN. If prepare_uprobe() previously
->    failed or never ran, uprobe->arch.insn remains zero-initialized or
->    unvalidated, and error cleanup, unregistration, or
->    uprobe_apply(..., false) can overwrite an existing third-party
->    software breakpoint (such as GDB) with zeroes. Patch 2 sets
->    MMF_RECALC_UPROBES first and then returns early if
->    test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags) is false.
-> 
-> Both patches are based on v7.4-rc5.
-> 
-> Thank you,
-> 
-> Masami Hiramatsu (Google) (2):
->   uprobes: Add missing read memory barrier in prepare_uprobe()
->   uprobes: Skip remove_breakpoint() if UPROBE_COPY_INSN is not set
-> 
->  kernel/events/uprobes.c | 34 ++++++++++++++++++++++++----------
->  1 file changed, 24 insertions(+), 10 deletions(-)
+Problem statements
+==================
 
-Thanks!
+Several functional bugs, counter clobbering, and register truncation
+issues affect Intel uncore PMU drivers across multiple server platforms:
+
+- On DMR, all MMIO counter control registers have an 8-byte stride and
+  64-bit layout, but lacked both 8-byte stride flag and 64-bit ops.
+  Consequently, programming counter 1 at offset +4 clobbered counter 0,
+  while config bits above bit 31 were silently truncated.
+
+- On SKX, SNR, and ICX, PCI uncore ops only wrote the lower 32 bits,
+  silently dropping extended umasks on enable and leaving them
+  uncleared on disable.
+
+- On SPR/EMR/GNR/SRF, IMC and HBM types erroneously inherited
+  SPR_UNCORE_COMMON_FORMAT(), exposing non-existent extended umask bits
+  32-55 in the sysfs format ABI.
+
+- On DMR, the IMC threshold format was defined as "config:23-32",
+  overlapping bit 23 (inv) and lacking event_mask_ext, which caused
+  bit 32 to be truncated.
+
+- Additionally, PCU filter band mask calculation on HSW-EP and SNR
+  truncated upper bands and overflowed.
+
+Solutions
+=========
+
+Historically, Intel MMIO and PCI uncore counter control registers
+defaulted to 32-bit with a 4-byte stride, while 64-bit handling and
+8-byte strides were added ad-hoc via custom per-box flags
+(UNCORE_BOX_FLAG_CTL_OFFS8) and customized callbacks.
+
+This series addresses these issues by handling 64-bit counter control
+registers in a generic, unified way, anticipating that modern and
+future platforms will increasingly support an 8-byte stride and 64-bit
+layout by default.
+
+Move stride tracking to where the property naturally belongs: replace
+the UNCORE_BOX_FLAG_CTL_OFFS8 flag in struct intel_uncore_box with a
+1-bit ctl_offs8 field in struct intel_uncore_type, and apply it to all
+DMR MMIO types.
+
+Handle fixed counters in generic discovery MMIO ops, allowing
+spr_uncore_mmio_ops to be dropped. Audit and correct event formats and
+event_mask_ext across platforms: narrow SPR/EMR/GNR/SRF IMC and HBM
+event formats to skx_uncore_format_group without event_mask_ext, and
+fix DMR IMC threshold format range to "config:24-32" with
+DMR_IMC_EVENT_MASK_EXT.
+
+Handle 64-bit control registers in generic MMIO/PCI and SNB-EP PCI ops,
+gated by uncore_box_has_ext_event_ctl() to protect 4-byte stride units.
+This allows redundant custom ops to be dropped:
+- SPR uncore PCI types (spr_uncore_m2m, spr_uncore_upi) switch to
+  exported intel_generic_uncore_pci_ops, dropping spr_uncore_pci_ops.
+- SKX, SNR, and ICX PCI types switch to ivbep_uncore_pci_ops:
+  snr_uncore_pcie3 corrects a write-ordering defect, while the
+  remaining 5 types (skx_uncore_upi, skx_uncore_m2m, snr_uncore_m2m,
+  icx_uncore_m2m, icx_uncore_upi) drop redundant custom ops and
+  custom init callbacks.
+
+Patch Series Summary
+====================
+
+- Patches 01-02 (Miscellaneous fixes):
+  Note: Patch 2 is not strictly related to 64-bit handling, but is
+  included here so that SKX, SNR and ICX PCI ops can be dropped.
+
+- Patches 03-04 (8-byte stride):
+  Convert UNCORE_BOX_FLAG_CTL_OFFS8 to a type flag and apply 8-byte
+  control stride to all DMR MMIO uncore types.
+
+- Patch 06 (event_mask_ext):
+  Narrow SPR/EMR/GNR/SRF IMC and HBM event formats and drop
+  event_mask_ext. (Placed after Patch 05 to avoid temporary .ops
+  assignments.)
+
+- Patches 05, 07-11 (intel_uncore_ops):
+  Handle 64-bit control registers in generic MMIO/PCI and SNB-EP PCI
+  ops, and drop redundant custom ops.
+
+- Patch 12 (event_mask_ext):
+  Fix DMR IMC threshold format. This patch is placed after Patch 07 so
+  that bit 32 can be programmed, preserving bisectability.
+
+Tests
+=====
+
+Extensively tested on DMR, SPR, GNR, ICX, CLX, HSW, SNR, SRF, covering
+64-bit control writes, 8-byte and 4-byte strides, sysfs format
+compliance. Confirmed bug fixes and observed no regressions. For example:
+
+1. DMR 8-byte stride multi-counter concurrency (Patches 03, 04):
+   # perf stat -a -e '{uncore_imc_0/event=0x04,umask=0xc5/,uncore_imc_0/event=0x04,umask=0xca/}' -- sleep 1
+   - Without series: Counter 1 was clobbered and read all 0.
+
+2. DMR IMC threshold format narrowing & inv separation (Patch 12):
+   # perf stat -a -e uncore_imc_0/event=0x04,umask=0xc5,thresh=512/ -- sleep 1
+   - Without series: Format was config:23-32; perf accepted invalid
+     thresh=512.
+   - With series: Format is config:24-32; perf strictly rejects
+     thresh > 511.
+
+3. ICX M2M extended umask request filtering (Patches 09, 11):
+   # perf stat -a -e uncore_m2m_0/event=0x37,umask=0x0701/ -- sleep 1
+   # perf stat -a -e uncore_m2m_0/event=0x38,umask=0x1c01/ -- sleep 1
+   - Without series: Upper dword dropped; events read 0.
+
+4. SPR/EMR/GNR/SRF IMC sysfs format narrowing & ABI compliance (Patch 06):
+   # perf stat -a -e uncore_imc_0/event=0x05,umask=0x0100/ -- sleep 1
+   - Without series: Format was config:8-15,32-55; accepted umask > 255.
+   - With series: Format is config:8-15; perf rejects umask > 255.
+
+5. DMR Programming upper dword on MMIO boxes (Patch 07):
+   # perf stat -a -e uncore_otc_0/event=0x15,umask=0x00004ff000/ -- sleep 1
+   - Without series: Bits 32+ dropped; DMR OTC counted 0.
+
+6. SPR MMIO fixed counters via GENERIC_PMON_CTL_EN (Patch 05):
+   # perf stat -a -e uncore_imc_0/clockticks/ -- sleep 2
+   - Expected: No regression.
+
+7. PCI ops consolidation onto ivbep_uncore_pci_ops (Patch 11):
+   # perf stat -a -e uncore_upi_0/event=0x01,umask=0x00/ -e uncore_m2m_0/event=0x01,umask=0x00/ -- sleep 1 (CLX)
+   # perf stat -a -e uncore_m2m/event=0x01,umask=0x00/ -- sleep 1 (SNR)
+   - Expected: No regression.
+
+8. ICX UPI/M3UPI ops consolidation and box control fix (Patches 02, 11):
+   # perf stat -a -e uncore_upi_0/event=0x01,umask=0x00/ -e uncore_m3upi_0/event=0x01,umask=0x00/ -- sleep 1
+   - Expected: No regression.
+
+Notes
+=====
+
+There are more Intel uncore fixes in the pipeline:
+- Miscellaneous bug fixes: Addresses hardware quirks and constraint
+  bugs, as well as out-of-bounds reads and NULL dereferences.
+- Memory leak and device lifecycle fixes: Resolves dynamic uncore type
+  leaks on module unload, a use-after-free race on PCI device removal,
+  and other lifecycle issues.
+- Code cleanup: Deduplicates repetitive sysfs event format attributes
+  and bitmasks across client and server uncore drivers.
+
+Zide Chen (12):
+  perf/x86/intel/uncore: Fix PCU filter band mask calculation
+  perf/x86/intel/uncore: Fix ICX UPI and M3UPI box control offset
+  perf/x86/intel/uncore: Replace CTL_OFFS8 box flag with type flag
+  perf/x86/intel/uncore: Fix DMR MMIO counter control stride
+  perf/x86/intel/uncore: Drop spr_uncore_mmio_ops for generic MMIO
+  perf/x86/intel/uncore: Fix SPR/EMR/GNR/SRF IMC and HBM event formats
+  perf/x86/intel/uncore: Program upper dword in generic ops
+  perf/x86/intel/uncore: Drop spr_uncore_pci_ops for generic PCI
+  perf/x86/intel/uncore: Fix SKX/SNR/ICX PCI extended umask truncation
+  perf/x86/intel/uncore: Program SNR PCIe3 upper filter before enable
+  perf/x86/intel/uncore: Consolidate SKX, SNR and ICX PCI uncore ops
+  perf/x86/intel/uncore: Fix DMR IMC threshold field
+
+ arch/x86/events/intel/uncore.h           |  53 +++++-
+ arch/x86/events/intel/uncore_discovery.c |  25 ++-
+ arch/x86/events/intel/uncore_discovery.h |   2 +
+ arch/x86/events/intel/uncore_snbep.c     | 201 +++++------------------
+ 4 files changed, 108 insertions(+), 173 deletions(-)
+
+base-commit: 86a52e8d105ff74d5fa8c1694df53aa026f7dd62
+
+--
+2.56.1
+
