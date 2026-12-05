@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796458861;
-	b=HHZa/sL2FxPLSFjpTMdbKRUU7/sY62WC5ZPiay8lv5iO0hMB+gS6bdpF8sHXNRAb9AgM
-	 r/NodysAXmFotxgguQXrm/TLjAjA74WNE7v7ChaN1syHy5cQjjlaPnAL0Lp3tpG4zAkcV
-	 03pLS2QU2F17BuTPDFRKww+IsFpungsT1JD47NqUHa2BOprxvRQ9R3BagrCcf6y1c0raP
-	 6/5s2eJunWoIbjxlj/CboVHVlMRAFwgAiAY7pViwzUU/hBgCraO/ydN4k8NcwFuf4k7iw
-	 QOq+vbjaqEfQVAx9Fmn8VioQivaXzJCkihk9E9ObTuEtAhFFariaXLrGR5r6ayz+3rA==
+	t=1796463513;
+	b=lLux76T4aGGFPryTY/nsXRQWz2gbrIRxRGsz+ReIzxpi6Z/R7jIuDPERcjMOj6QH34YX
+	 8tJIIacWyoEdDrsgCFs7/9bKRyKYO2Z4rI8GhRJHi96okI6AujzGPndyhfGIFgJKqX4A9
+	 jQ0JM87qtmOYeLCHHm/XyrdO/keqauCtK2YkWIeWITJo7tqQVp+VSHVQpQuFlM2yN8hAD
+	 RAVi7Frx9jCXQU3njfLaASlaKa+W+9ke+eXBhhAdw0G21IacZ/EHFgs4CfaKgiEZom4hH
+	 EoWAu0t2vvUMXcn78El4J7riJGPX9AakHg7AvPrlA2pMC7w6zjKjkI7qHVE9h+srP4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796458861;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WM7CL21+uChdEh2Rw08HnEcz5Yxo+ffKrHjkTrRsO9E=;
-	b=nBn+1sn0XSo90Hm6hKznATykDVjSFBsElr9BxkTJB8shkwvasEww9d/WTCDE7Jp5d3u9
-	 GIbYavAYPywWtpd2oLK6SSADGxW8rqLELPHL5O+3O77YcG0QdgVqoJ4bYxVjljmgP9I7P
-	 lN/ZsKinqIIfboXM8m925w4Y7g9cQkMwfXSyqyqomzisE6BNNlhPt/v2okly0VckbfruZ
-	 t4sCW0xIL7RsOqGZWZvHJv5IFam2Xk6vRwIJ4pMWsxN5hQhHo3NYdMgFrAc7UVOXF/kzA
-	 7ztx14FfaORbFfndthBfW+YyMhem7gqkxfo/mNW7nXGgBC/SHYArTZTtcWH91VAHv5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796463513;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=yP/B8bKHny/LHRQoaaiJ8sGM1Lg+z5lME4w4NidZsQ4=;
+	b=g9+5QvN4sjkkTjq15ztGv5cwdMdmDFJdHVzBo/wq7Eex+NiOfYExeZtF/FGuuidlEGtI
+	 0x7D5WPqdmK5tLoKsv4YyQUxQebJT5Qrgjw8+zmyT4+xNfrrMDFKhbCOklRm59SqNYav8
+	 MXdCBUO/aYvIOnfd9dkjUTii/wnYzX67acewroR/99z5JP2ffCpyzEpKs0OXS3/hCQ87f
+	 VwlzT/gRnYq6gO/Jdpra9M2LSQEfSMSv7mWfKVwFm1HIevEiIAQz42YXR8ulajV0jNK0a
+	 zeWgt2MR/a2iOjKaw1lZLFrcoLJw0ns4UsCVFi1Fd+PnBN7twaW/WNfYJaJQC27CClg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbUHnzBi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oD/HwCa9";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65540606A338;
-	Sat,  5 Dec 2026 08:21:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F1EE606A322;
+	Sat,  5 Dec 2026 09:38:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbUHnzBi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC91F1F00936;
-	Sat,  5 Dec 2026 08:21:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oD/HwCa9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 463D81F00936;
+	Sat,  5 Dec 2026 09:38:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796458861;
-	bh=WM7CL21+uChdEh2Rw08HnEcz5Yxo+ffKrHjkTrRsO9E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NbUHnzBimOYZkoeo+6O8f23Q5M1yPN6CWq13polh5v+SYs+KSFeSSGHRUnfWvBWD4
-	 PiPJ2WPP2zlOdFZZnk5kEy2+871Z46hXie+mVqNR99ba1DbEYwYS6Ylz116utDG3qe
-	 q0P+arS5cJOZMOcVcpsOKxJ8UuWt9ZFhsjtwCPeY+dgj5Kbwd2KwaKYmMj+zYwsNOh
-	 zIhgDIQ2MOCLAlgefWKGAALxXNgDDZ13zY8c79RXrUz9tP3w6QjLt2iqRjKY0/GQOy
-	 fB2M799W2x28/OXb0SQZ5gwU7eFuSW1XZLCa93F1yHAEvxgRqnh9xPCyc3a64IIeE1
-	 mMkFuxYXUaRSg==
-Date: Sat, 5 Dec 2026 00:20:59 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Tabby <nyanpasu256@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: Fwd: Inaccurate unwinding/symbol resolution in `perf
- report/script`?
-Message-ID: <axPJa1vWTn0MDFPd@google.com>
-References: <CAL57YxZDQFH4cuv+dRbWwN5rv9K-45XbaznSQTQd9xBZLP9Dew@mail.gmail.com>
- <CAL57YxZ5eVuKC6u0uRN96vx7Hr6Pa+2HgE2mLoj4H087ARoOEQ@mail.gmail.com>
+	s=k20260515; t=1796463513;
+	bh=yP/B8bKHny/LHRQoaaiJ8sGM1Lg+z5lME4w4NidZsQ4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=oD/HwCa9KiUquIlh7kbRxhsWKs0VFdP2xHuXzBfWt8mN7xicfOsrB1KXdiqtd9IzY
+	 /xS9F2IgfmtqsIbmt0BVvYwtaurX7oTOcJRJYomfturBInth70Yk1elvW8sUklsHZT
+	 gEXzq6+aIx3AdreqkyV2F6Mxna+shyWayo1OJGaXWaA2iK2HWzoHmP0tKyJv5SQ+pq
+	 HOPVuqlirrav+nhdVVQ3vEZomAbiJlOBZjEHHyRrh7eWgZnE2Xrht71wxBx39C7dtJ
+	 vMRswbcUc2lXFFEoKph24jpHcraRELy8FvDkifLe7zhvcPDtbW1F7/BjN5Qi4+b3z/
+	 kWjGsG56Y7XnQ==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Mark Rutland <mark.rutland@arm.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] uprobes: Fix UPROBE_COPY_INSN ordering and breakpoint removal
+Date: Sat, 05 Dec 2026 18:38:28 +0900
+Message-ID: <undine-1796463508258332281-3fedcc702673a312@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261205000123.GQ2883950@noisy.programming.kicks-ass.net>
+References: <179636410109.1272823.4239028800411906863.stgit@mhiramat.c.googlers.com> <20261205000123.GQ2883950@noisy.programming.kicks-ass.net>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,92 +59,63 @@ List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CAL57YxZ5eVuKC6u0uRN96vx7Hr6Pa+2HgE2mLoj4H087ARoOEQ@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hello,
+On Sat, 5 Dec 2026 01:01:23 +0100, Peter Zijlstra <peterz@infradead.org> wrote:
+> On Fri, Dec 04, 2026 at 03:01:41PM +0900, Masami Hiramatsu (Google) wrote:
+> > Hi,
+> > 
+> > This is v2 of the series fixing two bugs around UPROBE_COPY_INSN handling
+> > in kernel/events/uprobes.c (both reported by Sashiko).
+> > 
+> > The previous version is here:
+> >  https://lore.kernel.org/all/179629192497.2709886.2379669650835098449.stgit@mhiramat.c.googlers.com/
+> > 
+> > Changes in v2:
+> >  - [1/2] Switch from test_bit() + smp_rmb() / smp_wmb() to
+> >    test_bit_acquire() paired with smp_mb__before_atomic() + set_bit()
+> >    in prepare_uprobe() and handle_swbp(), as suggested by Oleg.
+> >  - [2/2] Keep mm_flags_set(MMF_RECALC_UPROBES, mm) before checking
+> >    UPROBE_COPY_INSN so filtered-out uprobes do not leave MMF_HAS_UPROBES
+> >    stuck on mm (reported by Sashiko AI review), and use
+> >    test_bit_acquire() as suggested by Oleg.
+> > 
+> > 1. prepare_uprobe() uses double-checked locking around UPROBE_COPY_INSN,
+> >    with a memory barrier before set_bit(UPROBE_COPY_INSN, &uprobe->flags),
+> >    but the lockless fast path returns 0 without a paired acquire barrier.
+> >    On weakly-ordered architectures, a concurrent caller can observe
+> >    UPROBE_COPY_INSN set while reading stale uprobe->arch fields (such as
+> >    auprobe->bpinsn in ARM's set_swbp()). Patch 1 uses test_bit_acquire()
+> >    paired with smp_mb__before_atomic() + set_bit() in prepare_uprobe()
+> >    and converts handle_swbp() for consistency.
+> > 
+> > 2. remove_breakpoint() unconditionally calls set_orig_insn(&uprobe->arch,
+> >    ...) without checking UPROBE_COPY_INSN. If prepare_uprobe() previously
+> >    failed or never ran, uprobe->arch.insn remains zero-initialized or
+> >    unvalidated, and error cleanup, unregistration, or
+> >    uprobe_apply(..., false) can overwrite an existing third-party
+> >    software breakpoint (such as GDB) with zeroes. Patch 2 sets
+> >    MMF_RECALC_UPROBES first and then returns early if
+> >    test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags) is false.
+> > 
+> > Both patches are based on v7.4-rc5.
+> > 
+> > Thank you,
+> > 
+> > Masami Hiramatsu (Google) (2):
+> >   uprobes: Add missing read memory barrier in prepare_uprobe()
+> >   uprobes: Skip remove_breakpoint() if UPROBE_COPY_INSN is not set
+> > 
+> >  kernel/events/uprobes.c | 34 ++++++++++++++++++++++++----------
+> >  1 file changed, 24 insertions(+), 10 deletions(-)
+> 
+> Thanks!
 
-On Thu, Nov 26, 2026 at 10:29:32AM -0800, Tabby wrote:
-> Hi,
-> 
-> While using perf for userspace time-based profiling
-> (speedscope/Firefox Profiler stack charts), I noticed an issue where
-> `perf record -g` traces have incorrectly reconstructed stack traces
-> when I run `perf script` and import the profiling trace into a
-> time-axis viewer.
-> 
-> For instance, when I run `perf record -e sched:sched_switch -e
-> cycles/freq=99/ -g htop`, I get extra and missing stack frames when
-> viewing the trace with `perf script` or `perf report`. Interestingly
-> the perf.data file *does* have enough information to reconstruct
-> proper call stacks, and `samply import` performs this but `perf
-> report/script` does not.
-> 
-> ## Debugging
-> 
-> I initially suspected that perf failed to query all necessary debug
-> info. Running `DEBUGINFOD_VERBOSE=1 perf script` shows that perf is
-> querying debuginfod for every build ID found in `perf buildid-list`,
-> but still outputs inaccurate frames from `-g/--call-graph fp` stacks.
-> I do not know if perf can't find downloaded debug info, can't find
-> on-disk binaries, or has an algorithmic deficiency.
-> 
-> I took a look at the call stack captured by `sched:sched_switch`,
-> where htop blocks on user input within wgetch.
-> 
-> - `perf script` reports the blocking call stack as `_start >
-> __libc_start_main > call_init > unknown > CommandLine_run >
-> Platform_done > LibSensors_cleanup > ScreenManager_run > wgetch >
-> [unknown] > __poll > syscall_cancel > internal_syscall_cancel.` This
-> has both missing and incorrect stack frames; notably in the source
-> code, `CommandLine_run()` directly calls `ScreenManager_run()` without
-> the intermediate frames.
-> 
-> -  If I run `perf report` and view the call chain from `_start`, it
-> reports the extraneous stack frames as `Platform_done (inlined)` and
-> `LibSensors_cleanup (inlined)`. Expanding further, it reports that
-> `wgetch` calls an unbranched chain of `0x7ffb69c4ada2 > __poll >
-> syscall_cancel (inlined) > internal_syscall_cancel (inlined)`. Here it
-> fails to resolve wgetch's function calls (whereas gdb and `layout src`
-> reports that wgetch calls _nc_wgetch > check_mouse_activity >
-> _nc_timed_wait > poll`.
-> 
-> - If I run `samply import perf.data` on the same capture, and load the
-> trace in Firefox Profiler, I see `start > _libc_start_main_impl >
-> _libc_start_call_main > CommandLine_run > ScreenManager_run > wgetch >
-> nc_wgetch > check_mouse_activity > _GI___poll > syscall_cancel >
-> internal_syscall_cancel`. This shows that `samply import` and the
-> Firefox Profiler it spawns knows to omit the false frames between
-> CommandLine_run and ScreenManager_run, and properly resolves the
-> frames between wgetch and ...poll... This call stack is also
-> comparable to what gdb reports.
-> 
-> - - Unfortunately samply is not a full replacement as-is, because it
-> only includes the first `-e` (I've reported to Samply and not heard
-> back yet) and doesn't symbolize in-kernel stack frames.
-> 
-> Is there an explanation or possible solution for this issue?
-
-IIUC you used frame-pointer based callchains then debug info won't help
-the unwinding itself (it's already done in the kernel) but perf may add
-inlined functions in the middle using the debug info.
-
-I don't know what samply does but I guess it reads samples from the data
-file.  Then it's strange it sees different call stacks.
-
-> 
-> Kernel: 7.3.5-arch1-1 (64-bit)
-
-Can you please share your perf version as well?  Is it the same when you
-run the latest version (in perf-tools-next)?
+Peter, can you give me your Ack, or will you pick these in -tip tree?
 
 Thanks,
-Namhyung
 
-> 
-> ## Prior art
-> 
-> It does seem that perf unwinding is a subject in flux.
-> https://lore.kernel.org/linux-perf-users/CAP-5=fWkUW787c4dGx9rccucqD67dfRgwBB_SoCxFnfZXtXP-w@mail.gmail.com/T/#t
-> indicates that in-kernel DWARF unwinding is being proposed, but it
-> presumably will not be ready for some months.
+>
+
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
