@@ -1,56 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796480699;
-	b=sppR1KbX79QnEwPcWuUfOHkxqERqkOnYUss3RZP1dTlfMfCAr2Z1xb6tZh4FqsoWx2cg
-	 C6hr9IxszmRuDsHi2yT6KoQudsV1DpTT4dUHe0GtJnJOJbhef+yRBG0oZ4GYU/NgLCb6m
-	 YTx6kSoI+sKvNzMMbKU5ioEB5zOXqnRcd0ZJJmOCkLtB52mX1+UuTYksKYhm5eoOhKDgZ
-	 Z5QyRThJ+cdnRSL2fvJkSM/mSUE7xY0E6iIIl236ZZhvqHdGxs+I9F+c0pTUTh/Q16KlC
-	 eJE8DztVy+YOl9r4LkQZtouOr75fZNnUalnw92cYf1DP0X63AO1O/2D1Wfn2j5eRv4Q==
+	t=1796484688;
+	b=oyx6f3EM9wQM2HVGyeEOMPtq/3E6gocqspq8NCcH69TFYzI546+1eXxBaFJWeDvXp8FV
+	 UwxhKDx/R5bgMzKeVxi9ctPnl0R/R4HJI96EjK6FxV03CRklYZPIm8ZmWCDiC5RReko5b
+	 tyQxW583wTpArXzH3JgHKGQmbvh3zHGyZHGvdbaC0cv8biX1z7jlcPqPe2d6p5bsZbtec
+	 LVwqwL459NhraQjLbRBBf1ZQXBghpJE+TFg1Sfim7q0gi0G5XzWaG8DPYosoTlkN6X3rX
+	 GdbTHRWrJvB2bWJKA2WbwGz0P/6gdJpwjjZzm48S4Ru6b6G8VUKb/iNN/iDrbmxZFOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796480699;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=xkl46L/+WYusnosoC2jNNkEk8gaLlHxn9Ssmm+lHZDk=;
-	b=ngGMWC24OymO3Pc4eOldAlFvLUQY8FDXor8+UsdzbvLo4M3oTZUC9fPd0yWY30ypAD1U
-	 wY5+cw9yiqssx5OGFIMvP2tEHZy1Bhz0lOEspSXAq4NgDykF/CuTiPg1rV7faSSNbs745
-	 qE3covXhssQjdzc6KJyVZe0da1vo69hvjTHWJw8Rqc7clVYDF3PEBODTYJ/gVlIcOlda/
-	 w11lOznDGS2Q0kNCIsuxH+4B84OW+aWtzzrDLMkk9UUVKIx94NOmNMjoaZMkQP1T/1711
-	 zhXqQJrEAEuuU6gOj19VhEtv8SiOjNPl1PpvTc34yNWxH5EoUGjtCxJh7ybx0Z4VzBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796484688;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sLhnrxydd7FfgTxhwVKg/TeNPAckszlGDm7HEWMH/cw=;
+	b=ySp31VVTI65ekLQICeGOjWBjIvnfxhmLFIsgwhh1WL5oQxRPfzgNNvWCTbVXdGXGNxQq
+	 iYwIEzfjF2glwNrr1+6Dyuq4OPVtxrfyeLf6nnKNdj7Zq5SkvnqhN1zSs9uDw2mNjsQpV
+	 +DSPF96GUHzd03eNHtW1Vm7UKZEuh4aLNKr4YDQy5Zl3I4JJA5X4auRqmvOT0//CXggH8
+	 7X0SulC2NiH5bqGjcFwk6+t14+si+kkjbsRn4vxgbcC1IEHyIMr+uu3joFbgZuBLplfIv
+	 D489+h9iR63y3KPW1QnLWTU2UVl6Mvek9bcV9MtgaiqmT6nUQXRHTLj+PYp68kUwQqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HHOOOdRw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DjtsLEcq;
+	arc=none smtp.remote-ip=91.218.175.23
+Received: from mta0.migadu.com (out-23.mta0.migadu.com [91.218.175.23])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD84E60A3822
-	for <linux-perf-users@vger.kernel.org>; Sat,  5 Dec 2026 14:24:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B15606A330
+	for <linux-perf-users@vger.kernel.org>; Sat,  5 Dec 2026 15:31:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50B15606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HHOOOdRw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 376461F01D46;
-	Sat,  5 Dec 2026 14:24:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796480699;
-	bh=xkl46L/+WYusnosoC2jNNkEk8gaLlHxn9Ssmm+lHZDk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HHOOOdRwev1fnn0Y+87SeEIXV1wLfJ0235kAWezVi762w/QOuxyd4+f8QSJg2QSmm
-	 H/vDzS6Ct4Syu8np+/QkZ3m7DCgG5q68yPVwOCapyO7VxnPkDpq2oEuktVkTwploI6
-	 IalqfwjZXaBuKj5dHliGxB0GPS2tz2FscHOvc00cyWaDqcyUVnIuKfsOhMlrZimWB6
-	 UGR2F3pvT9BbA6FZvYufj4pS3qJqWH7HJtujZG3k10Vb8oZI0/LO5Ff2Y0rQ/JuiRc
-	 8pfs0SKZKpat1WLrTzo+2kaZqSRotDGkq+6XUA8HvwwPoLEgWE/TVABUHgDo9Me7ml
-	 Mqqh5woWM+qxw==
-Message-ID: <sashiko-outbox-251626@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 0/8] perf/x86: Handle overflows of counters stopped
- by a throttle
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Oancea Catalin" <john3@mailbox.org>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261205133221.3294-1-john3@mailbox.org>
-References: <20261205133221.3294-1-john3@mailbox.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 14:24:58 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DjtsLEcq
+X-Envelope-To: linux-perf-users@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=sLhnrxydd7FfgTxhwVKg/TeNPAckszlGDm7HEWMH/cw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796484686; v=1; x=1797089486;
+ b=DjtsLEcqtftGb3rguQ6j4KcjcruAdMnhxYp4bLMEPUyPH15cn5FEgVHxPxNgPsITUadtzKHK
+ 2ibbH72ju97m5NqZffRDmWEFPokTL9dzLR/28ivDdn4wm8ODjbiAlRYR+HYd1mEEKH1rQPYBjdB
+ cruBm4brP8J0oOfC4dm3NsmM=
+X-Envelope-To: linux-perf-users@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id efd073cd7e9ffcb6;
+	Sat, 05 Dec 2026 15:31:26 +0000
+X-Mizu-Trace-ID: efd073cd7e9ffcb6
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>
+Cc: Qiliang Yuan <qiliang.yuan@linux.dev>,
+	Tejun Heo <tj@kernel.org>,
+	cgroups@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] perf/core: Skip cgroup attach IPIs while perf_sched_events is disabled
+Date: Sat,  5 Dec 2026 10:31:17 -0500
+Message-ID: <20261205153117.3127363-1-qiliang.yuan@linux.dev>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261121-feat-perf-cgroup-attach-ipi-v1-1-a0e6d3cce8d1@linux.dev>
+References: <20261121-feat-perf-cgroup-attach-ipi-v1-1-a0e6d3cce8d1@linux.dev>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -59,20 +77,13 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Sashiko has finished reviewing this 8-patch series:
+Hi Peter, Namhyung,
 
-- Patches 2-5 and 7: no issues found.
-- Patch 1 ("perf/core: Disable the PMU of the context in __perf_..."): 2
-  potential issues (2 Medium)
-- Patch 6 ("perf/core: Keep the throttle mark out of hwc->interr..."): 1
-  potential issue (1 Low)
-- Patch 8 ("perf/core: Stop an event which overflows while it is..."): 2
-  potential issues (2 Medium)
+Gentle ping on this one. It still applies to tip/perf/core
+(f038e449d984). Any comments?
 
-Detailed reviews have been sent as separate replies to patches 1, 6, and
-8.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205133221.3294=
--1-john3@mailbox.org
+Thanks,
+Qiliang
