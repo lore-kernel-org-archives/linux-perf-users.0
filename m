@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796463513;
-	b=lLux76T4aGGFPryTY/nsXRQWz2gbrIRxRGsz+ReIzxpi6Z/R7jIuDPERcjMOj6QH34YX
-	 8tJIIacWyoEdDrsgCFs7/9bKRyKYO2Z4rI8GhRJHi96okI6AujzGPndyhfGIFgJKqX4A9
-	 jQ0JM87qtmOYeLCHHm/XyrdO/keqauCtK2YkWIeWITJo7tqQVp+VSHVQpQuFlM2yN8hAD
-	 RAVi7Frx9jCXQU3njfLaASlaKa+W+9ke+eXBhhAdw0G21IacZ/EHFgs4CfaKgiEZom4hH
-	 EoWAu0t2vvUMXcn78El4J7riJGPX9AakHg7AvPrlA2pMC7w6zjKjkI7qHVE9h+srP4g==
+	t=1796473604;
+	b=LNGT7OtzB+Pd6xL61r1QMfBTkAhMR/rd2V+W98FLYcWtFxVI/933A52RTah/6S2aZMlr
+	 DqctZx7zmwR2VzNGi80KsDdKjzj7c7n00epUAQ4b809ItMLUnhY71Oe3tb2txlHPp8iw7
+	 81syXcRQshmQeHuLAJn455/TQrp6UOr3PwxS4c0agmgMN0gM10wnsLyJrQRXsOd8CLm/N
+	 DrzvhMwK8QRihsPRQ/l2sSVpLtBDZkSAKjLQz0oo3MWS9bl4NCaYjkwiNZ40ox1D5S7lp
+	 G3LVUHK3v9YbN/OJwEXmzD/7ZYzQKma2VEEhwjtgseVnvBtdGjRmb8NJq+scU3+UleA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796463513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796473604;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=yP/B8bKHny/LHRQoaaiJ8sGM1Lg+z5lME4w4NidZsQ4=;
-	b=g9+5QvN4sjkkTjq15ztGv5cwdMdmDFJdHVzBo/wq7Eex+NiOfYExeZtF/FGuuidlEGtI
-	 0x7D5WPqdmK5tLoKsv4YyQUxQebJT5Qrgjw8+zmyT4+xNfrrMDFKhbCOklRm59SqNYav8
-	 MXdCBUO/aYvIOnfd9dkjUTii/wnYzX67acewroR/99z5JP2ffCpyzEpKs0OXS3/hCQ87f
-	 VwlzT/gRnYq6gO/Jdpra9M2LSQEfSMSv7mWfKVwFm1HIevEiIAQz42YXR8ulajV0jNK0a
-	 zeWgt2MR/a2iOjKaw1lZLFrcoLJw0ns4UsCVFi1Fd+PnBN7twaW/WNfYJaJQC27CClg==
+	bh=EbWoDfYVNOBpKVqGQqheZjzkzHs5L5hmGKKGDinL5bs=;
+	b=CmIK5cXEF83K+sUwyVVkqnzoRVBA/5kqL2JXnj7ut31fDz0/Kz8n6lRGikcMrhph3DNq
+	 qOmnke6CzjN13CDUY04WKoQCLjpuViI5RaWaRcjCwTUObXkGEetbykY8NG2imq/xU0g4H
+	 2FW6oHFOUJ/PQIxrbpo9VYauwFF2OqbteCzRxLdXskk6J7Z141KxfhyeM4MuuUie24bzO
+	 hCoQnI5TZ/GxZB2xy3xUSarE7Vf9ip35X8ZJcfFIw8nW4kaQk13J8PYBFlbUhIDH+VEQR
+	 1z6GhGb7UrYbbksHtVmYKL6i08/pbOKXgr6tY/QmD0IgUNXl7ZOJRCkaO2SKZ6GBnZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oD/HwCa9";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQsuAGJn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F1EE606A322;
-	Sat,  5 Dec 2026 09:38:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 751C1606A322;
+	Sat,  5 Dec 2026 12:26:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oD/HwCa9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 463D81F00936;
-	Sat,  5 Dec 2026 09:38:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQsuAGJn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B2B31F0092B;
+	Sat,  5 Dec 2026 12:26:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796463513;
-	bh=yP/B8bKHny/LHRQoaaiJ8sGM1Lg+z5lME4w4NidZsQ4=;
+	s=k20260515; t=1796473604;
+	bh=EbWoDfYVNOBpKVqGQqheZjzkzHs5L5hmGKKGDinL5bs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oD/HwCa9KiUquIlh7kbRxhsWKs0VFdP2xHuXzBfWt8mN7xicfOsrB1KXdiqtd9IzY
-	 /xS9F2IgfmtqsIbmt0BVvYwtaurX7oTOcJRJYomfturBInth70Yk1elvW8sUklsHZT
-	 gEXzq6+aIx3AdreqkyV2F6Mxna+shyWayo1OJGaXWaA2iK2HWzoHmP0tKyJv5SQ+pq
-	 HOPVuqlirrav+nhdVVQ3vEZomAbiJlOBZjEHHyRrh7eWgZnE2Xrht71wxBx39C7dtJ
-	 vMRswbcUc2lXFFEoKph24jpHcraRELy8FvDkifLe7zhvcPDtbW1F7/BjN5Qi4+b3z/
-	 kWjGsG56Y7XnQ==
+	b=KQsuAGJnEAPZNGUMfMtOi2578bR2P1OOirmKVEH4rGeMKpfF1bvqGtOTVyGOOwjgl
+	 O8GH1j7OoUwrmcnYPVIhSpV1uHty8XhTPKlGE5n+LjJK223wchpvQAFsTMq2OGhCC1
+	 trXiRmFWZPoiBzicEcFyRJaUJlUK1+hPgK8HdKtuCYpxkNOO4zFp8JbR+Cj61n+bsD
+	 yuBollTzhl71N16+7Dlz+mjCTFdll3/QJYy1XU915q7LyZZNPJoq73PSFoeZgJJqyS
+	 UQK/4jb7heNWXALnrVq4d5YLyZlph8cXn4ROGvOcWGfVvZh1BGjvGq6iK/Fi13IX7r
+	 nrOAum23ENEmw==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Mark Rutland <mark.rutland@arm.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] uprobes: Fix UPROBE_COPY_INSN ordering and breakpoint removal
-Date: Sat, 05 Dec 2026 18:38:28 +0900
-Message-ID: <undine-1796463508258332281-3fedcc702673a312@undined.local>
+To: sashiko-bot@kernel.org
+Cc: "Rosen Penev" <rosenp@gmail.com>, linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH v3] uprobes: Use flexible array for xol_area bitmap
+Date: Sat, 05 Dec 2026 21:26:41 +0900
+Message-ID: <undine-1796473601281107087-be1238702b5937a9@undined.local>
 X-Mailer: UndineD 0.1
-In-Reply-To: <20261205000123.GQ2883950@noisy.programming.kicks-ass.net>
-References: <179636410109.1272823.4239028800411906863.stgit@mhiramat.c.googlers.com> <20261205000123.GQ2883950@noisy.programming.kicks-ass.net>
+In-Reply-To: <sashiko-outbox-212235@kernel.org>
+References: <20261113052948.2668076-1-rosenp@gmail.com> <sashiko-outbox-212235@kernel.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,60 +61,36 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On Sat, 5 Dec 2026 01:01:23 +0100, Peter Zijlstra <peterz@infradead.org> wrote:
-> On Fri, Dec 04, 2026 at 03:01:41PM +0900, Masami Hiramatsu (Google) wrote:
-> > Hi,
-> > 
-> > This is v2 of the series fixing two bugs around UPROBE_COPY_INSN handling
-> > in kernel/events/uprobes.c (both reported by Sashiko).
-> > 
-> > The previous version is here:
-> >  https://lore.kernel.org/all/179629192497.2709886.2379669650835098449.stgit@mhiramat.c.googlers.com/
-> > 
-> > Changes in v2:
-> >  - [1/2] Switch from test_bit() + smp_rmb() / smp_wmb() to
-> >    test_bit_acquire() paired with smp_mb__before_atomic() + set_bit()
-> >    in prepare_uprobe() and handle_swbp(), as suggested by Oleg.
-> >  - [2/2] Keep mm_flags_set(MMF_RECALC_UPROBES, mm) before checking
-> >    UPROBE_COPY_INSN so filtered-out uprobes do not leave MMF_HAS_UPROBES
-> >    stuck on mm (reported by Sashiko AI review), and use
-> >    test_bit_acquire() as suggested by Oleg.
-> > 
-> > 1. prepare_uprobe() uses double-checked locking around UPROBE_COPY_INSN,
-> >    with a memory barrier before set_bit(UPROBE_COPY_INSN, &uprobe->flags),
-> >    but the lockless fast path returns 0 without a paired acquire barrier.
-> >    On weakly-ordered architectures, a concurrent caller can observe
-> >    UPROBE_COPY_INSN set while reading stale uprobe->arch fields (such as
-> >    auprobe->bpinsn in ARM's set_swbp()). Patch 1 uses test_bit_acquire()
-> >    paired with smp_mb__before_atomic() + set_bit() in prepare_uprobe()
-> >    and converts handle_swbp() for consistency.
-> > 
-> > 2. remove_breakpoint() unconditionally calls set_orig_insn(&uprobe->arch,
-> >    ...) without checking UPROBE_COPY_INSN. If prepare_uprobe() previously
-> >    failed or never ran, uprobe->arch.insn remains zero-initialized or
-> >    unvalidated, and error cleanup, unregistration, or
-> >    uprobe_apply(..., false) can overwrite an existing third-party
-> >    software breakpoint (such as GDB) with zeroes. Patch 2 sets
-> >    MMF_RECALC_UPROBES first and then returns early if
-> >    test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags) is false.
-> > 
-> > Both patches are based on v7.4-rc5.
-> > 
-> > Thank you,
-> > 
-> > Masami Hiramatsu (Google) (2):
-> >   uprobes: Add missing read memory barrier in prepare_uprobe()
-> >   uprobes: Skip remove_breakpoint() if UPROBE_COPY_INSN is not set
-> > 
-> >  kernel/events/uprobes.c | 34 ++++++++++++++++++++++++----------
-> >  1 file changed, 24 insertions(+), 10 deletions(-)
-> 
-> Thanks!
+On Fri, 13 Nov 2026 05:34:23 +0000, sashiko-bot@kernel.org <sashiko-bot@kernel.org> wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] uprobes: commit subject claims flexible array for fixed-size
+>   bitmap
+> --
+>
+> commit 1d1d15ef8335187f18a7637def6f83ac3b705261
+> Author: Rosen Penev <rosenp@gmail.com>
+>
+> uprobes: Use flexible array for xol_area bitmap
+>
+> This commit embeds the XOL slot bitmap directly into struct xol_area as a
+> fixed-size array instead of allocating and freeing it separately.
+>
+> > uprobes: Use flexible array for xol_area bitmap
+>
+> [Severity: Low]
+> This isn't a bug, but the subject line still says "flexible array" even
+> though struct xol_area embeds bitmap as a fixed-size array
+> (bitmap[BITS_TO_LONGS(UINSNS_PER_PAGE)]) and the commit message body
+> describes it as a regular array.
 
-Peter, can you give me your Ack, or will you pick these in -tip tree?
+I think this is not a blocker. Let's pick it.
 
 Thanks,
 
+>
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261113052948.2668076-1-rosenp@gmail.com?part=1
 >
 
 -- 
