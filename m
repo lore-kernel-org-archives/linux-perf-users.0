@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796479056;
-	b=dtT1AI3p5bzRTR/co1q8PfY3VogAqMJ9WAo2LM0P9muXgwyfZHTQGNnz1XnNB6Li8Zlj
-	 YH8XnFQqx0dY+zXTa2qT+DP7c8Zr3xkNgQ3qu2BVN/gQS5l4IvsBZ2xMwgJgqQfbAKHLI
-	 tki6uJwIWhsM04uV9X85sCiIbHA7WJziCRl9GNJUdLmSnvZtM8yjswYwDi0nJ/8F5OdpT
-	 YgRH6y8SbBhm/CWMprhPAxEzJPOMuDVKi2mXBhI+Teua5c1l1CdIDnF5WQMY5e1kRaptW
-	 3jcufHmBaNVcjXdf8CXiefKEwvwrHgSYbwpT0gVVVQCp4fgLMC7hMlajj+ZiOeBVuDw==
+	t=1796479118;
+	b=zb7A9N7vguP7IWPKbUvr3C7IZWQWewUvH08h3wQ3MWC93ZKuRcvJlE2BuCuZu1cx6wIQ
+	 4MgEDDOXgQ+uQuAgd3+GoVlN5mfRuEGmznZoSm7JNBE72eT5/jSfiFn8t/B2ozG8XonDR
+	 pOjeIrwmu3ybplb+KXywKM7wb5HBDFo6I4bkycyuEzxWOsrauNvz370W/vsPDy7TBXsSe
+	 n6qOHJWr/YTZAHC/e6POUatNiHSR9dl2LWLmxVrrcf/twOon22gq5M7D9kyGLCo1APmaJ
+	 v2VmfM6N2xXmQDZt/UFisSevtnh0WnXfzFfqi3u9iqPxYcG4x12qXMwblxQ/cO+m/1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796479056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796479118;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=TXJnQ2jt/yVfA7H2Xi6QRZg6qs5KJY1XGcf9LkaPVu0=;
-	b=Dr3b7HJG/ME5jm7XSWtRr/szf0bMgfAJsGGu1JXFVkEKqBczj8JjMo4KwyCx3f66DkUH
-	 ptawEqENc1uY344UeIgJg9AAPNA/KHJU31iSq2SUuK4QAk/TT86ocE79J4yhjT6+nE0M/
-	 39Edpi4o+TBUmGh/B1wYQTEi9UX1TDoVfzbiQX4re55Fa+KnX93FpN15YPo7P0ilMDqhk
-	 w1lgOyHlcxQc5JM08p0Ez8sua6KFqL2g0XkrX9ImqwmofwgwUBVpXWCLjdSvvenCze/AF
-	 ygevy4A8i5JslmuORAGIsoqblH5NAxlEviaiCby24zuUMSfj2fWkAzGu1wKMCtDeaGg==
+	bh=Ntyyh/HmGOlypD+skb58RIXqvWWxFIj7ITHWeAPGjO0=;
+	b=qaK5puFdmiBC/89lFo4A+zwYEg4GCnSPRdvO3NmEWqFCJOOfDl3fSA/Yjcne2SKB/7Ma
+	 1UKjUZp1/KLxXVpambZrvfsnmTSPTLWQ6XMT0TgWAOw/wiQvSApQJYbToC5JbJz8mh6V8
+	 9CxuEgKEic0/Z+oR0W41QNz/eCufMPnDJ5K63xIE1FL/e11MDX5LMPOMwVRBqqlwzXWhZ
+	 4QkExzbbR3b3ETaIIp/CfTBA9aiCsDcIthXM6BAPXHiciNCY7NBd0i2a1rZEzz5UKqfb4
+	 +7VcsdR0jUdVGNr1srUoIPyyG0/7Uss1zl8NZUEdcnycqB2AbMdRnm01E40yULo/JBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLCXIwqb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWPDjBnM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 859DB606A322
-	for <linux-perf-users@vger.kernel.org>; Sat,  5 Dec 2026 13:57:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC6FE606A322
+	for <linux-perf-users@vger.kernel.org>; Sat,  5 Dec 2026 13:58:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLCXIwqb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 151081F00936;
-	Sat,  5 Dec 2026 13:57:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWPDjBnM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A08661F0092B;
+	Sat,  5 Dec 2026 13:58:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796479056;
-	bh=TXJnQ2jt/yVfA7H2Xi6QRZg6qs5KJY1XGcf9LkaPVu0=;
+	s=k20260515; t=1796479117;
+	bh=Ntyyh/HmGOlypD+skb58RIXqvWWxFIj7ITHWeAPGjO0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jLCXIwqbC0zHTtBMx943zdMdk0fDAeYoSyU+xd29+hPLfOAHQwgIvDQDSwrxWebbo
-	 QPDB2FgzhWRAnMx5zq1r7ZbGWU0cqi4dYWxYnU7CNW/hBj60Zp5aCjV/KA20PkN/pf
-	 +20ZEIUk6mz77NqG6+sZQOJhtSPYf+D1/XBSo9KsNm+QOKhoKYjDWCwRMxFMfE6l1S
-	 CMnzJ87sr4i1mbDimK9C+m+U3AyanN+3BC4HpcLCsJMj52cYRwMClPmA0/m+7LE6EW
-	 4lcEsku+7SLKN5TmJ26HRGYToCyLNJciFTNSlhs5CXXsayFnD2g/qh2M3NeECupq8i
-	 ti3jeaIM3ZHPA==
-Message-ID: <sashiko-outbox-251610@kernel.org>
+	b=SWPDjBnM6nMideSP0l+kGdvsNph/dFAX63PyLB1+CbGmekmk+XhvXPcihSQLEu3lo
+	 sNidEqEhs22Lyd5eUhBb/y21OA4wU/ZBdqSj4mdVSsadVGQeD/tfaJZcOf1nS297gc
+	 PUTTVStBdWwm8sJ1HYsnK/eQVrS/3gp26ElxwIKjLIESUteTbMjUG8gNcjyIIgaIxj
+	 jkI45DOO5lb5n0XnAKlO8+AFyPMMqOVr5fQ0wT9edzZNZXBMiF5IFXL2mawXushgXt
+	 kC4TNl6uSy39jSUE4giilL7cdvb5K0NEySWsclgDOOFUNDp6k7s4xwIi8NvqqLchGn
+	 oLzjSAn1+NsHA==
+Message-ID: <sashiko-outbox-251611@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 6/8] perf/core: Keep the throttle mark out of
- hwc->interrupts
+Subject: Re: [PATCH v5 1/8] perf/core: Disable the PMU of the context in
+ __perf_event_period()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Oancea Catalin" <john3@mailbox.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261205133221.3294-7-john3@mailbox.org>
+In-Reply-To: <20261205133221.3294-2-john3@mailbox.org>
 References: <20261205133221.3294-1-john3@mailbox.org>
- <20261205133221.3294-7-john3@mailbox.org>
+ <20261205133221.3294-2-john3@mailbox.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 13:57:35 +0000
+Date: Sat, 05 Dec 2026 13:58:37 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,68 +61,108 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] perf/core: missing READ_ONCE()/WRITE_ONCE() on NMI-shared
-  hw.throttled
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] perf/core: __perf_event_period() skips disabling event->pmu
+  in mixed groups
+- [Medium] perf/core: __perf_event_period() stops disabling event->pmu
+  in mixed groups
 --
 
-commit 670a6e0b5b041b454dc0340976a55a8311e04937
+commit 54df77548d2b0f131559f285443e4651cf45fd41
 Author: Oancea Catalin <john3@mailbox.org>
 
-perf/core: Keep the throttle mark out of hwc->interrupts
+perf/core: Disable the PMU of the context in __perf_event_period()
 
-This commit moves the perf event throttle mark out of hwc->interrupts into a
-dedicated hw.throttled field in struct hw_perf_event, updating
-perf_event_throttle(), perf_event_unthrottle(), and all throttle checks in
-kernel/events/core.c to use it.
+This commit changes __perf_event_period() to disable and re-enable
+event->pmu_ctx->pmu instead of event->pmu while updating the period and
+unthrottling the event's group.
 
 > diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index bfeabcd906f2e..59ea05f9594e8 100644
+> index 4ab3919ac78e9..da4f217d633e1 100644
 > --- a/kernel/events/core.c
 > +++ b/kernel/events/core.c
-
-[ ... ]
-
-> @@ -2796,6 +2794,7 @@ static void perf_event_unthrottle(struct perf_event=
- *event, bool start)
->  		return;
+> @@ -6564,7 +6564,12 @@ static void __perf_event_period(struct perf_event =
+*event,
 > =20
->  	event->hw.interrupts =3D 0;
-> +	event->hw.throttled =3D 0;
->  	if (start)
->  		event->pmu->start(event, 0);
->  	if (event =3D=3D event->group_leader)
-> @@ -2807,7 +2806,7 @@ static void perf_event_throttle(struct perf_event *=
-event)
->  	if (event->state !=3D PERF_EVENT_STATE_ACTIVE)
->  		return;
-> =20
-> -	event->hw.interrupts =3D MAX_INTERRUPTS;
-> +	event->hw.throttled =3D 1;
->  	event->pmu->stop(event, 0);
->  	if (event =3D=3D event->group_leader)
->  		perf_log_throttle(event, 0);
+>  	active =3D (event->state =3D=3D PERF_EVENT_STATE_ACTIVE);
+>  	if (active) {
+> -		perf_pmu_disable(event->pmu);
+> +		/*
+> +		 * Disable the PMU of the context, which for a software event in
+> +		 * a group with hardware events is theirs: their NMI must not
+> +		 * throttle the group while it is unthrottled below.
+> +		 */
+> +		perf_pmu_disable(event->pmu_ctx->pmu);
+>  		event->pmu->stop(event, PERF_EF_UPDATE);
+>  	}
 
-[Severity: Low]
-Should the accesses to event->hw.throttled use READ_ONCE() and WRITE_ONCE()?
+[Severity: Medium]
+Should __perf_event_period() still disable event->pmu in addition to
+event->pmu_ctx->pmu?
 
-hw.throttled is shared locklessly between NMI context in perf_event_throttl=
-e()
-and non-NMI contexts in perf_event_unthrottle() and the read sites.  When a
-hardware sibling PMI throttles a mixed group during a software overflow, the
-plain load racing with the NMI store triggers a KCSAN data-race report.
+When a perf_sw_context event is grouped with a hardware PMU, event->pmu
+differs from event->pmu_ctx->pmu.  On s390, cf_diag uses perf_sw_context
+and can be grouped with cpumf_sampling, while cpumf_pmu_stop() and
+cpumf_pmu_start() rely on cpumf_pmu_disable()/enable() to execute lcctl().
 
-Unmarked accesses also allow the compiler to CSE the load across
-perf_swevent_overflow() and __perf_event_account_interrupt(), or reorder
-hw.interrupts =3D 0 and hw.throttled =3D 0 in perf_event_unthrottle().
+Skipping perf_pmu_disable(event->pmu) and perf_pmu_enable(event->pmu)
+causes cfdiag_getctr() to read live un-paused counters and can leave
+hardware counter sets stopped while the event believes it is active.
 
-Commit "perf/core: Throttle an event only once" converts perf_event_throttl=
-e()
-to xchg(), but perf_event_unthrottle() and the read sites remain unmarked.
-Using READ_ONCE() and WRITE_ONCE() matches other NMI-shared flags in
-kernel/events/core.c such as rb->aux_in_sampling.
+Because perf_tp_event_match() gates on perf_pmu_enabled(event->pmu), a
+grouped tracepoint such as msr:write_msr (from x86_pmu_start()) can also
+fire during perf_event_unthrottle_group() and throttle the group mid-walk,
+hitting WARN_ON_ONCE(!(event->hw.state & PERF_HES_STOPPED)).
+
+Commit "perf/core: Stop an event which overflows while it is throttled"
+moves event->pmu->start() after perf_event_unthrottle_group(), mitigating
+re-entry on event itself, but still leaves event->pmu enabled and does not
+fix the s390 cf_diag regression.
+
+Nesting perf_pmu_disable(event->pmu) and perf_pmu_enable(event->pmu) inside
+the event->pmu_ctx->pmu calls, as event_sched_in() and event_sched_out()
+do, avoids both regressions.
+
+> @@ -6580,7 +6585,7 @@ static void __perf_event_period(struct perf_event *=
+event,
+>  		 */
+>  		if (event->hw.interrupts =3D=3D MAX_INTERRUPTS)
+>  			perf_event_unthrottle_group(event, true);
+> -		perf_pmu_enable(event->pmu);
+> +		perf_pmu_enable(event->pmu_ctx->pmu);
+>  	}
+>  }
+
+[Severity: Medium]
+Can leaving event->pmu enabled here let a perf_kprobe sibling throttle the
+group during perf_event_unthrottle_group()?
+
+In a hardware group containing two perf_kprobe siblings and two hardware
+siblings, where kprobe2 is attached to perf_event_update_userpage(),
+calling PERF_EVENT_IOC_PERIOD on throttled kprobe1 no longer disables
+&perf_kprobe, so perf_tp_event_match() still sees event->pmu as enabled:
+
+__perf_event_period(kprobe1)
+  perf_pmu_disable(hw_pmu)
+  perf_event_unthrottle_group(kprobe1, true)
+    perf_event_unthrottle(kprobe2, true)
+    perf_event_unthrottle(hw_sibling1, true)
+      x86_pmu_start(hw_sibling1, 0)
+        perf_event_update_userpage()
+          <kprobe2 fires synchronously>
+            ... -> perf_swevent_overflow()
+              perf_event_throttle_group()  <-- re-throttles group
+    perf_event_unthrottle(hw_sibling2, true)  <-- starts while throttled
+
+Returning from the kprobe lets perf_event_unthrottle_group() start
+hw_sibling2 in a throttled group, so the next unthrottle hits
+WARN_ON_ONCE(!(event->hw.state & PERF_HES_STOPPED)) in x86_pmu_start().
+
+Even after commit "perf/core: Stop an event which overflows while it is
+throttled", this path still re-throttles the group mid-walk and also lets
+__perf_event_period() start kprobe1 with hw.throttled set.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205133221.3294=
--1-john3@mailbox.org?part=3D6
+-1-john3@mailbox.org?part=3D1
