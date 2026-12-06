@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796584884;
-	b=WL3nZToGUihCx+IZ+K/VuZJq2IqbYkMFA/hqYaKQQ6GDCFALz7mUcDWgz//NhiRe/SR8
-	 d2U90NTyDEWWImDWuGf79aoyF2uCWB9UvugGAWNRHOFIWyWt29k6YfA/uBfLt06qwc4dx
-	 2V4Yf82yt2hyJDBxM0V4JCmo18+OHLLx6MX7sh2aOcUEI2axaaxIii+b6FP/WSa0Trftc
-	 R603iE+MJaOjatZNH7LZdHABovAAgy2Mlyq3ZC/6Q6xIoP18VrwFNEevAtOUxoNULsb+5
-	 lTwDqrU0AUiWMKkE7/miFvIX7vQSKFLX5hxtpRiXvaPZW/g9cgUCnd8hSGAFooi4R2g==
+	t=1796584890;
+	b=W5uqOUUlq9UJcJD6nea9UtJfKQipVczyHEoTxciJ7MWwwD+LnuV8R8PRnHPVACuEoHaY
+	 EIaDbLGFW2v5x4pc7QEfjOL9ibQpZgVYAN8VPXkuVeMRcBt74aHk9nHS4ajn18ABEmAlm
+	 QYw0f8WxOfWkql8m0KX3uX6CU8hmCtnwJnXvAlunOXX1bjtXNBqnl8MseRaXaDVO6t+WS
+	 oKNWAcm4K87xYG30hQdZfQaCDEcl3JCyiR79zIF6SbdRx0mW7e2REVtkeY9rhqwDVZ+RJ
+	 UKt/TOQU+tCOfeszc2gI+tseWA0Px587qLrUlw5361OAqefhISu239TFzHZWR+H8xcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796584884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796584890;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=WDRd2PUUxnYqQ+7VMaVex+V1tYqMhsJS7VQLPz/ZGrE=;
-	b=EN+IxAVBXWp7iMc7lqLJfoLiUY7rzgBj+rRx8KAeeDGG4XYdpeFnQnV9GxnN/atV8cpb
-	 FOsFPj8AIoxMiLUxGn69j+XS/6taQZ+8WmJYn+mQVl//SORnQ8+T2lFArYHiUEPnOi6kt
-	 ZoCp7gLwwPvxJZgP1kf2bN93eq9FDnsV/nYb3qkpj5YxxBsYsbG3sboTXP9tkYkkGE1Xa
-	 YBpBp/CiRC0SM/+Z/u6KSE4OxwU+fl4JfrkepZRgglvcQjluOCGNcu9zOqiF70kAGu9lu
-	 1HkcXRBDIhsbrOf8s2WZYInr1ut5zvMxdvJLFXp/6tzhWOCpkF6PoIsFYXu4W1WMtbA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=x8LDEdQX++dBvCsnxAGyc2XrYbjyJ0G6DAFkDV45k/8=;
+	b=cmO+3bgGnCC4Dk2FJ+mDBFgdvPIKWeEDPXtZMqSw8UPEHTEYcaYgKxAsTk/NIW4Ybbk7
+	 ryI8IBBP8fsy7jkbueixPdfU2FRUIXmdPKSlNaRw04rcZ76Rn65+cnlE5LgvmBVx/inSG
+	 Y6KLKGc4G5VGQQP+ehJznviv1Y2sIzx8aGsHWFmDWVbDrt89RGrn69t6BwP1mW5GiYycV
+	 BRzViAR+Nie7GJPS7ZyTb/7vVqLiZmOKG8mr0EZ+XUK/MSCxAD4Nr+dyXlVfTWeOMNAuB
+	 cxDsxJ3msmZ7yYbBTkcNF0II1Gd+ajpdx63gGBH9LbVSAxRJdoTnULswSEWEvsyqd5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ex1ZjGBI;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nsNl+tRQ;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F72606A322
-	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 19:21:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71F72606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDA96606A32F
+	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 19:21:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDA96606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ex1ZjGBI
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-383ec96a7deso4516380eec.1
-        for <linux-perf-users@vger.kernel.org>; Sun, 06 Dec 2026 11:21:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nsNl+tRQ
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-3425098ae4bso4018748eec.0
+        for <linux-perf-users@vger.kernel.org>; Sun, 06 Dec 2026 11:21:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796584884; x=1797189684; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WDRd2PUUxnYqQ+7VMaVex+V1tYqMhsJS7VQLPz/ZGrE=;
-        b=Ex1ZjGBIQn9UOh1asr4HVWv9nZg6QzRW6zgZoh4/nMj/xADd5fVaT7fv5ESYO89Ny1
-         c6QGICiPIe3YP8smO5THClSLjK/F0HHj+3cY8lUJlotOJ06Yjqy4idtmuyBPoFdJswhu
-         /U9hchmreGcK0qbuJVljWw2ISxF5M07QwuDSftwW414B3SMUyzge0cKgatxzqmQ2CRak
-         J6hZW2byMFWg0yCzDa42dqYv8OE5phaL4mifEuBuv/nrSeOih3/PioAIZKJoNUwt4Idt
-         H5DwN7f36KPf9RVxzWCsdvuFqmuLlI0WocK6sakNDJ25UwavphVD3UPBqQ+IHPc7y0PS
-         3ESA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796584884; x=1797189684;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796584889; x=1797189689; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WDRd2PUUxnYqQ+7VMaVex+V1tYqMhsJS7VQLPz/ZGrE=;
-        b=Ng0/jEEbUAXz+6KOe57OPLDxmWWPl9yyeFHqB8pExygeHHEu0XxFmu8QDX74BwlDT+
-         bVOw24Ctd+Gw9j1p1c4+ddEZ4wQ8mzZhjX+tGKC+fMm6ZH3+GLXDIGHiGb4obZw6qQuQ
-         Ra/1XC4Ofbzq15Zd69xGBIFuwU+WGzr6kki0Qc/WPnCWayvVlVhCpEDQVJzqp/drtz9p
-         OrDR7V7NBqYLVNODtf3L/rxWpAolg08e7x63d2cXaJvjAnOrI/L/eo6/Iyg5hy+Enmwh
-         /hDlqaKKWGbKGDB9hcQzXqcPhoVTBo2o3OptZ62OR2gYZYEV1bckElQsNL6bvigMlY7b
-         Iz4Q==
-X-Forwarded-Encrypted: i=1; AL+hErFYq7JhaKbSjbcwOnUY/kjE05jEhccMEnpxqXpJrdrtl1g0/l8oUr1S9yCoajzbMFiAeEqeax6r4Zlgy16GeNuZ@vger.kernel.org
-X-Gm-Message-State: AB4q+uHnlIaFUqaiHpXscPNYA+uORt2xgqD3GbuEVl83wGRe6gJwEp6m
-	mZERUMKkfrLsRhhLjqyj2h3c4OYQJ+oMf1BgTenk7e8rPaKkVJCxmduBv8PTwiP+sYYA+ukx1l2
-	fPwndg6CSSA==
-X-Received: from dybnj2.prod.google.com ([2002:a05:7300:d082:b0:386:a9a2:8073])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:9f06:b0:387:3dd4:e79
- with SMTP id 5a478bee46e88-3875212fef3mr11808508eec.26.1796584883178; Sun, 06
- Dec 2026 11:21:23 -0800 (PST)
-Date: Sun,  6 Dec 2026 11:21:02 -0800
+        bh=x8LDEdQX++dBvCsnxAGyc2XrYbjyJ0G6DAFkDV45k/8=;
+        b=nsNl+tRQi6z2E3UgWEUW6iUHKWvKLKxbWPTGRjAcFSh+gulqPOu8L4QD67tAv/dw4q
+         D+WAL1WmCRnOLocp5ZTOkl4LL9UChV8Wu42UM+AuG3v8xNnHlxkolvQhgaZHPHpsLtCT
+         d3Y0fdJ29krmTU4/AV6wazbye/vBrMCJcBViUiy4vumwIuRCQlI1t8r4/ew4axa5khkV
+         ltJleEGdPFWtFOye1ilTKQf8voNhEf0WnK80stmbs0I8JFUOBvm3VEerOth9qN3jLnFo
+         g29pVv/DwT3frVbnLH9Wa+hyhdp4S3s1hsfh136zyA1VBcNjd/UCKLjqLn9/LFAc4oUA
+         IE7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796584889; x=1797189689;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=x8LDEdQX++dBvCsnxAGyc2XrYbjyJ0G6DAFkDV45k/8=;
+        b=QGhIG4/42zJfeRi4TQAcunbQYhHzy1MkhqyFhXQ8HuainuJnrFOOvDSaiKTdJQEBLi
+         r5KsYr4K/N3U26zW3WZD4NiJlko2zYUbnWos0a9wBwpSUWbljNVKjq/A7uEscp+wli5T
+         v8bvtbeAwOagoHJFPhua8GeXQ/JHA3rHYjuFzIBihz53MN6Wd7sker2dwYUDRuyMbJLd
+         zS2njeEQI5OpzQfcsfL177BOivZNo9OI/tegEaYPQuKZH5yQzeS6iH9NPmDwY/ZoHemt
+         dWR9Q6vcIXKQM2XcHpWZq69BndeUhUS6u4XdtfGc0Opk9UeYWaklJKaUtdM17CiBwO3T
+         bqGQ==
+X-Forwarded-Encrypted: i=1; AL+hErGmUUqaKbYGKLHr7p0OHNx/YrxS5Q6AaiWqtXfW1ixWTMopn9QHM5qs4JLbTBECmP/XcjcZIhrE3NZby71t3v/r@vger.kernel.org
+X-Gm-Message-State: AB4q+uH7A6jS2MEIbwLui4oqOqRHFvFlgvvmhrIXasU6je3GRiHHjVRE
+	AE1NnlLsdVULmQ/T488hdM/yrZw5Knw+iuvXmMMOgspaVdDQy/dnDnuHFrLTdVEY2dfcjf8PeIL
+	IVv7DzKhauw==
+X-Received: from dycmb8-n2.prod.google.com ([2002:a05:693c:20c8:20b0:387:717e:6b6f])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:8812:b0:385:5ea7:73f
+ with SMTP id 5a478bee46e88-387520dc6demr9029371eec.7.1796584888379; Sun, 06
+ Dec 2026 11:21:28 -0800 (PST)
+Date: Sun,  6 Dec 2026 11:21:03 -0800
+In-Reply-To: <20261206192116.139444-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -76,10 +79,10 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261206192116.139444-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206192116.139444-1-irogers@google.com>
-Subject: [PATCH 00/13] perf test: Structure shell test suites and remove
- perftool-testsuite drivers
+Message-ID: <20261206192116.139444-2-irogers@google.com>
+Subject: [PATCH 01/13] perf test: Use inclusive terminology in perftool-testsuite
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jakub Brnak <jbrnak@redhat.com>, 
@@ -90,183 +93,287 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-This series picks up, fixes, and simplifies Red Hat's stalled series
-structuring shell test subdirectories into multi-case perf test suites so
-the perftool-testsuite probe and report tests can be executed directly
-without monolithic wrapper drivers:
+Follow Documentation/process/coding-style.rst inclusive terminology
+guidelines by replacing whitelist/blacklist naming with allowlist/denylist
+in the perftool-testsuite helper and test files:
+- Rename base_report/stderr-whitelist.txt to
+  base_report/stderr-allowlist.txt.
+- Rename common/check_errors_whitelisted.pl to
+  common/check_errors_allowlisted.pl and update its variable and error
+  messages.
+- Update base_report/test_basic.sh to invoke the renamed helper and
+  allowlist file.
+- Rename base_probe/test_adding_blacklisted.sh to
+  base_probe/test_adding_denylisted.sh and update its description,
+  comments, variables, and log filenames, while preserving the kernel
+  debugfs path (/sys/kernel/debug/kprobes/blacklist) and perf probe
+  output regex that match existing kernel/tool interfaces.
 
-  v7 (Jakub Brnak):
-  https://lore.kernel.org/linux-perf-users/20260416111419.385010-1-jbrnak@redhat.com/
-
-  v2 (Veronika Molnarova):
-  https://lore.kernel.org/linux-perf-users/20250113182605.130719-1-vmolnaro@redhat.com/
-
-  v4 inclusive terminology feedback:
-  https://lore.kernel.org/linux-perf-users/CAP-5=fWyq9_Dvgz+X1+=e28yBG7wX4LKOf34AXrEBt=5o7tMdA@mail.gmail.com/
-
-Simplifications compared to v7
-------------------------------
-Red Hat's v7 series reimplemented perftool-testsuite's external runner
-conventions inside perf's C test harness (~350 lines of C across
-builtin-test.c, tests-scripts.{c,h}, and tests.h for a setup.sh state
-machine, TEST_SETUP_FAIL/TEST_SETUP_SKIP return codes, global
-shell_log_dirs[] tracking with signal masking around mkdtemp()/rm_rf(),
-and hardcoded PERFSUITE_RUN_DIR/PERFTEST_KEEP_LOGS handling). That forced
-all subtests of a setup.sh suite to run sequentially (exclusive = true),
-coupled subtest 1's timeout to setup.sh, created unused temporary log
-directories for coresight/, and left scripts unable to run standalone.
-
-This series keeps only the clean, general-purpose subdirectory-to-suite
-grouping in tests-scripts.c (along with replacing system() with
-run_command(), bounds-checking readlink(), symlink-safe directory checks,
-matching single-script subdirectories to their script description, and
-freeing dynamically allocated script suites on exit to resolve the
-pre-existing static suites[] TODO in build_suites()).
-tools/perf/tests/tests.h is untouched and builtin-test.c changes only by
-free_suites() and lowering the mlock budget skip messages to pr_debug3().
-
-The perftool-testsuite runtime needs are instead handled locally in shell,
-matching the rest of tools/perf/tests/shell/:
-- common/settings.sh auto-creates an isolated temporary directory with
-  mktemp -d when PERFSUITE_RUN_DIR is unset and removes it on
-  EXIT/INT/TERM unless PERFTEST_KEEP_LOGS=y (with
-  base_probe/test_adding_kernel.sh chaining _perftest_cleanup after
-  lib/probe_vfs_getname.sh's EXIT trap), and scopes CURRENT_TEST_DIR per
-  script invocation so concurrent subtests never race even when
-  PERFSUITE_RUN_DIR is exported.
-- base_probe/test_*.sh call a require_root() helper instead of relying on
-  a wrapper driver or setup.sh.
-- base_report/setup.sh is replaced by prepare_report_data() (recording
-  with -F 99 to avoid lost samples and CPU/IO overload) and
-  prepare_latency_data() helpers in common/init.sh, and test_basic.sh is
-  split into 7 standalone subtests. The five system-wide (-a) subtests
-  retain (exclusive) so they do not saturate CPUs during parallel pass 1,
-  while Latency profiling and Parallelism histogram run in parallel in
-  pass 1 and pass even as non-root.
-
-Additional fixes and ordering
------------------------------
-Inclusive terminology and standalone fixes are placed first (patches 1-7)
-for easy cherry-picking and to avoid introducing non-inclusive terms in
-later patches:
-1. Replace whitelist/blacklist naming with allowlist/denylist in
-   perftool-testsuite (keeping kernel debugfs/tool ABI strings intact).
-2. Fix relative path for stderr-allowlist.txt in base_report/test_basic.sh.
-3. Anchor common/settings.sh parametrization paths to $DIR_PATH instead of
-   the caller's current working directory.
-4. Normalize non-zero returns in print_overall_results() to 1 so a failure
-   count of 2 does not collide with TEST_SKIP (2) or wrap modulo 256.
-5. Narrow test_test_junit_output.sh from bare "util" to explicit unit
-   test names ("time utils", "String replacement", "BLAKE2s hash") so
-   "Show CPU utilization" is not accidentally matched under (no_mlock).
-6. Install tests/shell/common/*.sh and tests/shell/base_report/*.txt with
-   -m 644 in Makefile.perf so installed perf test list does not list
-   init.sh, patterns.sh ("Number"), and settings.sh as runnable tests.
-7. Lower the "Not taking turns using the perf mlock budget" messages in
-   builtin-test.c from pr_debug() to pr_debug3() to keep -v output clean.
-8-9. Group shell subdirectories into test suites and free dynamically
-   allocated script suites on exit (resolving the build_suites() TODO).
-10-13. Auto-create temp run directories in common/settings.sh, make
-   base_probe and base_report self-contained, split base_report into 7
-   component subtests (avoiding 120s timeouts on large vmlinux debuginfo),
-   and remove the perftool-testsuite_{probe,report}.sh wrapper drivers.
-
-AI Coding Assistant Disclosure
-------------------------------
-Per Documentation/process/coding-assistants.rst and
-Documentation/process/generated-content.rst:
-- Tools used: Gemini-based AI coding assistant (Jetski), Sashiko automated
-  patch review, scripts/checkpatch.pl, shellcheck, and
-  AddressSanitizer/LeakSanitizer (EXTRA_CFLAGS="-fsanitize=address").
-- Summary of prompts and assistance: The assistant was prompted to fetch
-  Red Hat's v7 and v2 series and earlier review feedback from lore via
-  NNTP, rebase onto perf-tools-next, resolve conflicts and inclusive
-  terminology comments, diagnose perf test timeouts and root JUnit XML
-  failures in base_report and test_test_junit_output.sh, reproduce and fix
-  the Makefile.perf install-tests permissions bug, lower the mlock budget
-  pr_debug() messages to pr_debug3(), audit and simplify the C harness by
-  replacing C setup.sh/log-dir management with self-contained shell
-  helpers, resolve the build_suites() leak-sanitizer TODO, fix Sashiko
-  review findings (EXIT trap clobbering in test_adding_kernel.sh and
-  per-script CURRENT_TEST_DIR isolation), and draft commit messages and
-  this cover letter.
-- Affected content: Patches 2, 8, and 13 were rebased and simplified from
-  Red Hat's original patches; patches 1, 3-7, 9-12 and this cover letter
-  were drafted with AI assistance. All patches were reviewed and signed
-  off by Ian Rogers.
-- Testing: Verified with make -C tools/perf (including shellcheck-tests),
-  scripts/checkpatch.pl (0 errors, 0 style warnings), ASAN/LSAN
-  (ASAN_OPTIONS=detect_leaks=1) across perf test list, requisites,
-  parallel runs, and make install-bin (0 leaks; installed vs source-tree
-  perf test list identical), non-root parallel perf test (base_report
-  latency and parallelism pass; system-wide subtests and base_probe skip
-  cleanly; test_test_junit_output.sh passes), concurrent exported
-  PERFSUITE_RUN_DIR isolation, EXIT/SIGTERM temp-dir cleanup tests
-  (including probe_vfs_getname.sh trap chaining), and a full root perf
-  test run (all 5 base_probe subtests, all 7 base_report subtests, and
-  test_test_junit_output.sh passed in 1-18s with 0 timeouts and 0 leaked
-  /tmp/perf_test_* directories; all 13 coresight subtests skipped cleanly
-  on x86_64).
-
-Ian Rogers (10):
-  perf test: Use inclusive terminology in perftool-testsuite
-  perf test: Use absolute paths in common/settings.sh
-  perf test: Normalize non-zero return in print_overall_results()
-  perf test: Narrow test filter in test_test_junit_output.sh
-  perf test: Install shell/common/*.sh and base_report/*.txt
-    non-executable
-  perf test: Lower mlock budget skip messages to pr_debug3
-  perf test: Free dynamically allocated script test suites on exit
-  perf test: Auto-create temporary run directory in common/settings.sh
-  perf test: Check root privileges in base_probe test scripts
-  perf test: Split base_report into self-contained component subtests
-
-Jakub Brnak (3):
-  perf test: Fix relative path for 'stderr-allowlist.txt'
-  perf tests: Create a structure for shell tests
-  perf test: Remove perftool-testsuite drivers
-
- tools/perf/Documentation/perf-test.txt        |  15 +
- tools/perf/Makefile.perf                      |   4 +-
- tools/perf/tests/builtin-test.c               |  40 ++-
- ...acklisted.sh => test_adding_denylisted.sh} |  43 +--
- .../shell/base_probe/test_adding_kernel.sh    |   3 +
- .../perf/tests/shell/base_probe/test_basic.sh |   2 +
- .../shell/base_probe/test_invalid_options.sh  |   2 +
- .../shell/base_probe/test_line_semantics.sh   |   2 +
- tools/perf/tests/shell/base_report/setup.sh   |  52 ---
- ...err-whitelist.txt => stderr-allowlist.txt} |   0
- .../tests/shell/base_report/test_basic.sh     | 186 +---------
- .../shell/base_report/test_cpu_utilization.sh |  48 +++
- .../tests/shell/base_report/test_header.sh    |  77 ++++
- .../tests/shell/base_report/test_latency.sh   |  70 ++++
- .../shell/base_report/test_parallelism.sh     |  46 +++
- .../perf/tests/shell/base_report/test_pid.sh  |  43 +++
- .../tests/shell/base_report/test_symbols.sh   |  63 ++++
- ...elisted.pl => check_errors_allowlisted.pl} |   8 +-
- tools/perf/tests/shell/common/init.sh         |  73 +++-
- tools/perf/tests/shell/common/settings.sh     |  60 ++--
- .../tests/shell/perftool-testsuite_probe.sh   |  24 --
- .../tests/shell/perftool-testsuite_report.sh  |  23 --
- .../tests/shell/test_test_junit_output.sh     |   3 +-
- tools/perf/tests/tests-scripts.c              | 330 ++++++++++++++----
- tools/perf/tests/tests-scripts.h              |   2 +
- 25 files changed, 815 insertions(+), 404 deletions(-)
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+ ...acklisted.sh => test_adding_denylisted.sh} | 41 ++++++++++---------
+ ...err-whitelist.txt => stderr-allowlist.txt} |  0
+ .../tests/shell/base_report/test_basic.sh     | 36 ++++++++--------
+ ...elisted.pl => check_errors_allowlisted.pl} |  8 ++--
+ 4 files changed, 43 insertions(+), 42 deletions(-)
  rename tools/perf/tests/shell/base_probe/{test_adding_blacklisted.sh => test_adding_denylisted.sh} (65%)
- delete mode 100755 tools/perf/tests/shell/base_report/setup.sh
  rename tools/perf/tests/shell/base_report/{stderr-whitelist.txt => stderr-allowlist.txt} (100%)
- create mode 100755 tools/perf/tests/shell/base_report/test_cpu_utilization.sh
- create mode 100755 tools/perf/tests/shell/base_report/test_header.sh
- create mode 100755 tools/perf/tests/shell/base_report/test_latency.sh
- create mode 100755 tools/perf/tests/shell/base_report/test_parallelism.sh
- create mode 100755 tools/perf/tests/shell/base_report/test_pid.sh
- create mode 100755 tools/perf/tests/shell/base_report/test_symbols.sh
  rename tools/perf/tests/shell/common/{check_errors_whitelisted.pl => check_errors_allowlisted.pl} (72%)
- delete mode 100755 tools/perf/tests/shell/perftool-testsuite_probe.sh
- delete mode 100755 tools/perf/tests/shell/perftool-testsuite_report.sh
 
-
-base-commit: 114463420e8acafacaecc4f8caf15d544c3801c8
+diff --git a/tools/perf/tests/shell/base_probe/test_adding_blacklisted.sh b/tools/perf/tests/shell/base_probe/test_adding_denylisted.sh
+similarity index 65%
+rename from tools/perf/tests/shell/base_probe/test_adding_blacklisted.sh
+rename to tools/perf/tests/shell/base_probe/test_adding_denylisted.sh
+index f74aab5c5d7f..b73e8ace5f80 100755
+--- a/tools/perf/tests/shell/base_probe/test_adding_blacklisted.sh
++++ b/tools/perf/tests/shell/base_probe/test_adding_denylisted.sh
+@@ -1,15 +1,15 @@
+ #!/bin/bash
+-# perf_probe :: Reject blacklisted probes (exclusive)
+ # SPDX-License-Identifier: GPL-2.0
++# perf_probe :: Reject denylisted probes (exclusive)
+ 
+ #
+-#	test_adding_blacklisted of perf_probe test
++#	test_adding_denylisted of perf_probe test
+ #	Author: Masami Hiramatsu <masami.hiramatsu.pt@hitachi.com>
+ #	Author: Michael Petlan <mpetlan@redhat.com>
+ #
+ #	Description:
+ #
+-#		Blacklisted functions should not be added successfully as probes,
++#		Denylisted functions should not be added successfully as probes,
+ #	they must be skipped.
+ #
+ 
+@@ -20,8 +20,8 @@ TEST_RESULT=0
+ . "$DIR_PATH/../common/init.sh"
+ 
+ # skip if not supported
+-BLACKFUNC_LIST=`head -n 5 /sys/kernel/debug/kprobes/blacklist 2> /dev/null | cut -f2`
+-if [ -z "$BLACKFUNC_LIST" ]; then
++DENYFUNC_LIST=`head -n 5 /sys/kernel/debug/kprobes/blacklist 2> /dev/null | cut -f2`
++if [ -z "$DENYFUNC_LIST" ]; then
+ 	print_overall_skipped
+ 	exit 2
+ fi
+@@ -33,7 +33,7 @@ VMLINUX_FILE=$(perf probe -v random_probe |& grep "Using.*for symbols" | sed -r
+ clear_all_probes
+ 
+ 
+-### adding blacklisted function
++### adding denylisted function
+ REGEX_SCOPE_FAIL="Failed to find scope of probe point"
+ REGEX_SKIP_MESSAGE=" is blacklisted function, skip it\."
+ REGEX_NOT_FOUND_MESSAGE="Probe point \'$RE_EVENT\' not found."
+@@ -43,19 +43,20 @@ REGEX_SYMBOL_FAIL="Failed to find symbol at $RE_ADDRESS"
+ REGEX_OUT_SECTION="$RE_EVENT is out of \.\w+, skip it"
+ REGEX_MISSING_DECL_LINE="A function DIE doesn't have decl_line. Maybe broken DWARF?"
+ 
+-BLACKFUNC=""
++DENYFUNC=""
+ SKIP_DWARF=0
+ 
+-for BLACKFUNC in $BLACKFUNC_LIST; do
+-	echo "Probing $BLACKFUNC"
++for DENYFUNC in $DENYFUNC_LIST; do
++	echo "Probing $DENYFUNC"
+ 
+-	# functions from blacklist should be skipped by perf probe
+-	! $CMD_PERF probe $BLACKFUNC > $LOGS_DIR/adding_blacklisted.log 2> $LOGS_DIR/adding_blacklisted.err
++	# functions from kprobes denylist should be skipped by perf probe
++	! $CMD_PERF probe $DENYFUNC > $LOGS_DIR/adding_denylisted.log \
++		2> $LOGS_DIR/adding_denylisted.err
+ 	PERF_EXIT_CODE=$?
+ 
+ 	# check for bad DWARF polluting the result
+ 	"$DIR_PATH/../common/check_all_patterns_found.pl" \
+-		"$REGEX_MISSING_DECL_LINE" >/dev/null < $LOGS_DIR/adding_blacklisted.err
++		"$REGEX_MISSING_DECL_LINE" >/dev/null < $LOGS_DIR/adding_denylisted.err
+ 
+ 	if [ $? -eq 0 ]; then
+ 		SKIP_DWARF=1
+@@ -64,7 +65,7 @@ for BLACKFUNC in $BLACKFUNC_LIST; do
+ 		# confirm that the broken DWARF comes from assembler
+ 		if [ -n "$VMLINUX_FILE" ]; then
+ 			readelf -wi "$VMLINUX_FILE" |
+-			awk -v probe="$BLACKFUNC" '/DW_AT_language/ { comp_lang = $0 }
++			awk -v probe="$DENYFUNC" '/DW_AT_language/ { comp_lang = $0 }
+ 						   $0 ~ probe { if (comp_lang) { print comp_lang }; exit }' |
+ 			grep -q "MIPS assembler"
+ 
+@@ -79,7 +80,7 @@ for BLACKFUNC in $BLACKFUNC_LIST; do
+ 			"$REGEX_SKIP_MESSAGE" "$REGEX_NOT_FOUND_MESSAGE" \
+ 			"$REGEX_ERROR_MESSAGE" "$REGEX_SCOPE_FAIL" \
+ 			"$REGEX_INVALID_ARGUMENT" "$REGEX_SYMBOL_FAIL" \
+-			"$REGEX_OUT_SECTION" < $LOGS_DIR/adding_blacklisted.err
++			"$REGEX_OUT_SECTION" < $LOGS_DIR/adding_denylisted.err
+ 		CHECK_EXIT_CODE=$?
+ 
+ 		SKIP_DWARF=0
+@@ -88,24 +89,24 @@ for BLACKFUNC in $BLACKFUNC_LIST; do
+ done
+ 
+ if [ $SKIP_DWARF -eq 1 ]; then
+-	print_testcase_skipped "adding blacklisted function $BLACKFUNC"
++	print_testcase_skipped "adding denylisted function $DENYFUNC"
+ else
+-	print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "adding blacklisted function $BLACKFUNC"
++	print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "adding denylisted function $DENYFUNC"
+ 	(( TEST_RESULT += $? ))
+ fi
+ 
+ ### listing not-added probe
+ 
+-# blacklisted probes should NOT appear in perf-list output
+-$CMD_PERF list probe:\* > $LOGS_DIR/adding_blacklisted_list.log
++# denylisted probes should NOT appear in perf-list output
++$CMD_PERF list probe:\* > $LOGS_DIR/adding_denylisted_list.log
+ PERF_EXIT_CODE=$?
+ 
+ "$DIR_PATH/../common/check_all_lines_matched.pl" \
+ 	"$RE_LINE_EMPTY" "List of pre-defined events" "Metric Groups:" \
+-	< $LOGS_DIR/adding_blacklisted_list.log
++	< $LOGS_DIR/adding_denylisted_list.log
+ CHECK_EXIT_CODE=$?
+ 
+-print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "listing blacklisted probe (should NOT be listed)"
++print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "listing denylisted probe (should NOT be listed)"
+ (( TEST_RESULT += $? ))
+ 
+ 
+diff --git a/tools/perf/tests/shell/base_report/stderr-whitelist.txt b/tools/perf/tests/shell/base_report/stderr-allowlist.txt
+similarity index 100%
+rename from tools/perf/tests/shell/base_report/stderr-whitelist.txt
+rename to tools/perf/tests/shell/base_report/stderr-allowlist.txt
+diff --git a/tools/perf/tests/shell/base_report/test_basic.sh b/tools/perf/tests/shell/base_report/test_basic.sh
+index 0dfe7e5fd1ca..b7f9330c5a14 100755
+--- a/tools/perf/tests/shell/base_report/test_basic.sh
++++ b/tools/perf/tests/shell/base_report/test_basic.sh
+@@ -80,8 +80,8 @@ REGEX_LINES="\s*$RE_NUMBER%\s+$RE_NUMBER%\s+\S+\s+\[kernel\.(?:vmlinux)|(?:kalls
+ 	"$REGEX_LOST_SAMPLES_INFO" "$REGEX_SAMPLES_INFO" \
+ 	"$REGEX_LINES_HEADER" "$REGEX_LINES" < $LOGS_DIR/basic_basic.log
+ CHECK_EXIT_CODE=$?
+-"$DIR_PATH/../common/check_errors_whitelisted.pl" \
+-	"$DIR_PATH/stderr-whitelist.txt" < $LOGS_DIR/basic_basic.err
++"$DIR_PATH/../common/check_errors_allowlisted.pl" \
++	"$DIR_PATH/stderr-allowlist.txt" < $LOGS_DIR/basic_basic.err
+ (( CHECK_EXIT_CODE += $? ))
+ 
+ print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "basic execution"
+@@ -99,8 +99,8 @@ REGEX_LINES="\s*$RE_NUMBER%\s+$RE_NUMBER%\s+$RE_NUMBER\s+\S+\s+\[kernel\.(?:vmli
+ "$DIR_PATH/../common/check_all_patterns_found.pl" \
+ 	"$REGEX_LINES_HEADER" "$REGEX_LINES" < $LOGS_DIR/basic_nrsamples.log
+ CHECK_EXIT_CODE=$?
+-"$DIR_PATH/../common/check_errors_whitelisted.pl" \
+-	"$DIR_PATH/stderr-whitelist.txt" < $LOGS_DIR/basic_nrsamples.err
++"$DIR_PATH/../common/check_errors_allowlisted.pl" \
++	"$DIR_PATH/stderr-allowlist.txt" < $LOGS_DIR/basic_nrsamples.err
+ (( CHECK_EXIT_CODE += $? ))
+ 
+ print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "number of samples"
+@@ -159,8 +159,8 @@ REGEX_LINES="\s*$RE_NUMBER%\s+$RE_NUMBER%\s+$RE_NUMBER%\s+$RE_NUMBER%\s+\S+\s+\[
+ "$DIR_PATH/../common/check_all_patterns_found.pl" \
+ 	"$REGEX_LINES_HEADER" "$REGEX_LINES" < $LOGS_DIR/basic_cpuut.log
+ CHECK_EXIT_CODE=$?
+-"$DIR_PATH/../common/check_errors_whitelisted.pl" \
+-	"$DIR_PATH/stderr-whitelist.txt" < $LOGS_DIR/basic_cpuut.err
++"$DIR_PATH/../common/check_errors_allowlisted.pl" \
++	"$DIR_PATH/stderr-allowlist.txt" < $LOGS_DIR/basic_cpuut.err
+ (( CHECK_EXIT_CODE += $? ))
+ 
+ print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "show CPU utilization"
+@@ -176,8 +176,8 @@ PERF_EXIT_CODE=$?
+ grep -P -v '^#' $LOGS_DIR/basic_pid.log | grep -P '\s+[\d\.]+%' | \
+ 	"$DIR_PATH/../common/check_all_lines_matched.pl" "systemd|init"
+ CHECK_EXIT_CODE=$?
+-"$DIR_PATH/../common/check_errors_whitelisted.pl" \
+-	"$DIR_PATH/stderr-whitelist.txt" < $LOGS_DIR/basic_pid.err
++"$DIR_PATH/../common/check_errors_allowlisted.pl" \
++	"$DIR_PATH/stderr-allowlist.txt" < $LOGS_DIR/basic_pid.err
+ (( CHECK_EXIT_CODE += $? ))
+ 
+ print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "pid"
+@@ -193,8 +193,8 @@ PERF_EXIT_CODE=$?
+ "$DIR_PATH/../common/check_all_lines_matched.pl" \
+ 	"$RE_LINE_EMPTY" "$RE_LINE_COMMENT" < $LOGS_DIR/basic_symbols.log
+ CHECK_EXIT_CODE=$?
+-"$DIR_PATH/../common/check_errors_whitelisted.pl" \
+-	"$DIR_PATH/stderr-whitelist.txt" < $LOGS_DIR/basic_symbols.err
++"$DIR_PATH/../common/check_errors_allowlisted.pl" \
++	"$DIR_PATH/stderr-allowlist.txt" < $LOGS_DIR/basic_symbols.err
+ (( CHECK_EXIT_CODE += $? ))
+ 
+ print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "non-existing symbol"
+@@ -210,8 +210,8 @@ PERF_EXIT_CODE=$?
+ grep -P -v '^#' $LOGS_DIR/basic_symbolfilter.log | grep -P '\s+[\d\.]+%' | \
+ 	"$DIR_PATH/../common/check_all_lines_matched.pl" "\[[k\.]\]\s+.*map"
+ CHECK_EXIT_CODE=$?
+-"$DIR_PATH/../common/check_errors_whitelisted.pl" \
+-	"$DIR_PATH/stderr-whitelist.txt" < $LOGS_DIR/basic_symbolfilter.err
++"$DIR_PATH/../common/check_errors_allowlisted.pl" \
++	"$DIR_PATH/stderr-allowlist.txt" < $LOGS_DIR/basic_symbolfilter.err
+ (( CHECK_EXIT_CODE += $? ))
+ 
+ print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "symbol filter"
+@@ -239,8 +239,8 @@ PERF_EXIT_CODE=$?
+ "$DIR_PATH/../common/check_all_patterns_found.pl" \
+ 	"# Overhead   Latency  Command" < $LOGS_DIR/latency_default.log
+ CHECK_EXIT_CODE=$?
+-"$DIR_PATH/../common/check_errors_whitelisted.pl" \
+-	"stderr-whitelist.txt" < $LOGS_DIR/latency_default.err
++"$DIR_PATH/../common/check_errors_allowlisted.pl" \
++	"stderr-allowlist.txt" < $LOGS_DIR/latency_default.err
+ (( CHECK_EXIT_CODE += $? ))
+ 
+ print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "default report for latency profile"
+@@ -254,8 +254,8 @@ PERF_EXIT_CODE=$?
+ "$DIR_PATH/../common/check_all_patterns_found.pl" \
+ 	"#  Latency  Overhead  Command" < $LOGS_DIR/latency_latency.log
+ CHECK_EXIT_CODE=$?
+-"$DIR_PATH/../common/check_errors_whitelisted.pl" \
+-	"stderr-whitelist.txt" < $LOGS_DIR/latency_latency.err
++"$DIR_PATH/../common/check_errors_allowlisted.pl" \
++	"stderr-allowlist.txt" < $LOGS_DIR/latency_latency.err
+ (( CHECK_EXIT_CODE += $? ))
+ 
+ print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "latency report for latency profile"
+@@ -270,8 +270,8 @@ PERF_EXIT_CODE=$?
+ 	"#           Latency  Parallelism / Command / Symbol" \
+ 	< $LOGS_DIR/parallelism_hierarchy.log
+ CHECK_EXIT_CODE=$?
+-"$DIR_PATH/../common/check_errors_whitelisted.pl" \
+-	"stderr-whitelist.txt" < $LOGS_DIR/parallelism_hierarchy.err
++"$DIR_PATH/../common/check_errors_allowlisted.pl" \
++	"stderr-allowlist.txt" < $LOGS_DIR/parallelism_hierarchy.err
+ (( CHECK_EXIT_CODE += $? ))
+ 
+ print_results $PERF_EXIT_CODE $CHECK_EXIT_CODE "parallelism histogram"
+diff --git a/tools/perf/tests/shell/common/check_errors_whitelisted.pl b/tools/perf/tests/shell/common/check_errors_allowlisted.pl
+similarity index 72%
+rename from tools/perf/tests/shell/common/check_errors_whitelisted.pl
+rename to tools/perf/tests/shell/common/check_errors_allowlisted.pl
+index c57d355dd76e..0f87158d9333 100755
+--- a/tools/perf/tests/shell/common/check_errors_whitelisted.pl
++++ b/tools/perf/tests/shell/common/check_errors_allowlisted.pl
+@@ -1,13 +1,13 @@
+ #!/usr/bin/perl
+ # SPDX-License-Identifier: GPL-2.0
+ 
+-$whitelist_file = shift;
++$allowlist_file = shift;
+ 
+-if (defined $whitelist_file)
++if (defined $allowlist_file)
+ {
+-	open (INFILE, $whitelist_file) or die "Checker error: Unable to open the whitelist file: $whitelist_file\n";
++	open (INFILE, $allowlist_file) or die "Checker error: Unable to open the allowlist file: $allowlist_file\n";
+ 	@regexps = <INFILE>;
+-	close INFILE or die "Checker error: Unable to close the whitelist file: $whitelist_file\n";
++	close INFILE or die "Checker error: Unable to close the allowlist file: $allowlist_file\n";
+ }
+ else
+ {
 -- 
 2.56.1.915.g69d5ec7298-goog
 
