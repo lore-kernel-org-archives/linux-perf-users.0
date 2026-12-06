@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796523116;
-	b=Ip5z5F9diJSIpuAe50Yn1cCjIZ/ojKloYcE4ApG2YDosxKbYi0xW4Mc5aahv5zSKqX4g
-	 1dIhltwVX3UZvuFjrKkCN3CV0ZwP1EFhTbs80MovHBiFPCUCzJDcXiHa3AfiNAVZxZF8+
-	 przzFnlceS7zFhP9h9uakmlk/iYCWHD2k96+97bFGl/0dxWm0C4Gcw9BYlLJKvU+vlDKF
-	 PIUmAmvSthGLUn1KB5mtu3zIx6pB+3IaYclHAe767Zj5BYYrdMRbABjUeGgso+zw8KvGA
-	 Z9tny2XteivAeOwI9+z7TN/P9AbIWaz4+DUfzkBx5ueVblKipnhByRhMr5nHMNxMyqQ==
+	b=BYmHwbwmoc893PxfD48E5/3LNnumuCptAe7hTKEJyTxTTer7oG7TWHEE4X48mU//JtdE
+	 LZ6kv661P6B0wJY6HrASQQ1P8jstDpsLOlJPV9TDdCqTiv3mxNsvyV+i2V5PH/Xhx6+yX
+	 xlher7FPvk+isazZEudcU7kQugrG9vBUYRCWlGgWamJiR/mS1Zt/gxd3vn3gy+0mYWOQA
+	 yBo/6gKRgg+7t0n9aOgSNv597dqzXm3etMhgMEAxofiyp+bO4KF1IDTWfKXhQFPDVObjc
+	 kbjp+oe3bf347VSP+X/7kW3l3/S9/95+nEzzPBP6XO1z5i2AMHNzrtajSpvkqwAd95A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796523116;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=WHAx2SEVcrvbDihny0PHafetUzQPC1h8JCHiGl+CRlU=;
-	b=cyfdmJ8817fxPmqBrLTulAm2KTu+uv9hm5RldUUFq33XLgHZti/RfLLCv4DL4afvAtNj
-	 54zmblmm9Ahg+tENdJv/dx010JBUccds3bWc9zIi/2tEOTq726KaN1rLExoX5JjwFj/z1
-	 gouJNdO2Wq+qvG2LwGBOVN1oLBttMdGd1bzuPys3+Ucj75WRjx5zE8NH6qnOWXTh9qvbi
-	 FRmogiN0T+F37A5ryKQjfz8imy0LuxqWcoItlaL+eviYepvceSKkHEim9nrhu+DdTALWt
-	 AbO+JtvcdeiRIDsW6BZVC1vVNrrs6liWChUtXd0VH49tWG6ZHn5jgvCKCmBgZem11PQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=rX3q8JDIirqRHPlCeg/iQ2F3DkNcZNfHCON3S6UQ3vM=;
+	b=YhILwgl/2gjvmhyv5bgKb2FXwzHZ9mIhzMhT1o09p5IhztBDOgXYuNQxeGLY0qPIlL2+
+	 eBTILvlkXV3IYU4MJ9K1Uzhqk26CiU19eXirVV+1ByaAOFGpkyy9s2Uiygdmv771ecutw
+	 2yp9wwRJO5WULflGptp8q1Fuj/cray9Ykk1ufkH/PBQbgbHNHbtwqInvn4rgYZ7Uid6bp
+	 M94VlbGpu7BX4SMaxmZEuvLAbJZ1XQa1/B9SP6VSOG0Sz9sfTexjMl3qQPDnk1f1bde0r
+	 x+TGN/Xu2U3fkir7OR5BVPX4o11a6ZxxeBUkQX7F+xxwFkxlb5mSdcO33znJbc+cjJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YRQ4Nfb5;
-	arc=none smtp.remote-ip=74.125.82.69
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cLNNj+TW;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24CEB606A332
-	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 02:11:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24CEB606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D55CA606A699
+	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 02:11:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D55CA606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YRQ4Nfb5
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5d5e0a8cdso2370357c88.0
-        for <linux-perf-users@vger.kernel.org>; Sat, 05 Dec 2026 18:11:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cLNNj+TW
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-3846d5f54c1so2555826eec.1
+        for <linux-perf-users@vger.kernel.org>; Sat, 05 Dec 2026 18:11:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796523113; x=1797127913; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WHAx2SEVcrvbDihny0PHafetUzQPC1h8JCHiGl+CRlU=;
-        b=YRQ4Nfb5+3v+G51yVTdOhgkRpfLccUyitAF4jhAgZ8YmB0XyfTHflAVeyRjlvkpQuU
-         RrsmRBYFn0jEhfToLMThpR6dYwcTNF9U9hdnEHp77IN2PpJ/cMcK0Bz2tqsXecLZK+Ua
-         cqpHRDfhiJRhaLaBr/AITY20zuu+qh6cDrAR9PJZR18rG/ixbHNpkBK0KXT/tgTsKkya
-         5lcOj+EVGBaCXLbmwdimc/FgsOvCME8wPalP552+ywU+d7Wl/53FDNH/PfXJUO8yrdWu
-         nspCFzNV3YGqu5YfoXXAqIl19C86EgqlUtxVrgVUEQS8cHofPvysND7BAGazTc1QxI9S
-         /nlQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796523113; x=1797127913;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796523115; x=1797127915; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WHAx2SEVcrvbDihny0PHafetUzQPC1h8JCHiGl+CRlU=;
-        b=N7+gYX3j27W0cGzcEi6lgZzb/PD9ccWvAmHrgLVprcFF7/YZ/GmPyR9nj8CG/RxkNa
-         3GISvfsuaMbIBM58iYm7PtIY5JxnnSL7cqwEbSdm5vYZzXv13mtXFdvxoFPm1IMJ5Eaa
-         XsrcuV0NFMIf9hZySGupuUBYEnmYUPsE06Ra6ire8ZyqIEXox/TEc2CNEnpr59AxQ3V5
-         3IS/3e1v9VzKPSYK88LeU7yA2S3QheAlySaHenGA85mVj/kjzmDHgVhOfh05+aKV1o8g
-         rmA7ssCKDolAkpnFOY+UDr0qylDNwhxKM1EeQwImiGqKrPC8ORbmVupMGZ8Vl5WSOCrW
-         1nQA==
-X-Forwarded-Encrypted: i=1; AL+hErEAnEUADEIwVoF2D8gXb4JrnTb+bQpfTCsPhDC0AXDHoT9X/KLPTt7uX9figVyNcnkpNUTiMCh15CcOS4OncSJK@vger.kernel.org
-X-Gm-Message-State: APuU4Z+hNMP2/n3GKipJRTCgIbPHb+HnOGClXa+VDJwfUTAYpry0GWlh
-	sbsx5T6aE1ximz66fZ5RB2pBikmemPvTQDk5ISfeaCwKYYxg1B4EawyltpXzCDIX/zRXCB4+v42
-	8Z5Z5xSrt/Q==
-X-Received: from dlbvv17.prod.google.com ([2002:a05:7022:5f11:b0:1a7:2bf1:46cc])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:2052:10b0:1b5:cae0:473c
- with SMTP id a92af1059eb24-1b5d712839fmr6021357c88.33.1796523112858; Sat, 05
- Dec 2026 18:11:52 -0800 (PST)
-Date: Sat,  5 Dec 2026 18:11:39 -0800
+        bh=rX3q8JDIirqRHPlCeg/iQ2F3DkNcZNfHCON3S6UQ3vM=;
+        b=cLNNj+TWIQrrMAmc22x5aCVPE6ZvIy/lTcdWb1z6aREwrc26diK95UD6oPLwyguWSp
+         9VTezArVwH4Fxf9P/vUzPigqeWojPdMUyIGtyIPvvGVosIdZhzIGOQu+67A0QTwpR4rk
+         lWlFPeFuCcb4JcihPuaLdgWv+yNqDIIXkUssrRxQ42ms2DWVA6I3yjCh+AcKgQ+k3oHP
+         Wg5Gj5FkkVVt6ty8e6a5auLQbgDy2T4FAwpi1S2T6kDTLz+ccRDLo2ik1FzgAFt5Z3mE
+         2pmHBfVm24iz8xRGSTFJUXm+zrNkANzT9q1ejkXeWT30aJbplj4+KA0D/1qDs4o+PYgP
+         03XQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796523115; x=1797127915;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rX3q8JDIirqRHPlCeg/iQ2F3DkNcZNfHCON3S6UQ3vM=;
+        b=qDot+o8yGHNaoZQ0JPuGattWDtw5nxmSQgYqBmuQnNni9BbT8s/NoKiRPP9cWFudJP
+         ynxi6PxEj9yDSyboagMMG1hNblVJptYgIMMT2DhCx81Y0RrIMdRrNdxv7jPQLF/V4U8y
+         d3Q1sz6Y3eX7aee1kTjXMxOeZORtMyxYWXpCedHO0+5zvzW1Ac67MW+dGROyauVfeY2B
+         1tXT7bU+HtP2aowxWQ48L2An5Fuapz7yBWBv6X2I+0Fmh6y5ekHbbcPrQBv7JvhoZYoP
+         OeDVDtG8Nt4FUmPh3NJ5kETCs3Qa6WWJv+7mbrynNlzHk5VoKS6jaj4kQ2frBVn2hsM3
+         Xssw==
+X-Forwarded-Encrypted: i=1; AL+hErECe86HTcwF7b2L2HvHgmGjZN6gONr2Opbm5MUZw4UavYQm7GieI2kGPeLGOtQpGwDOHbDDBXotLmLCrq3tgYTM@vger.kernel.org
+X-Gm-Message-State: AB4q+uEemLOU4xAdRZ0zM1vj6+qunmoUIe1OwoqtENWY1bQKxpABs9iG
+	0dafL9zOCXn+IC3MZZqrbX4Rqj1MrNnbvH8Jm1MuES8JDe3h7ZCRWCRidB3MgZbD54YlOoS7ahx
+	R0Z7J9VUWlw==
+X-Received: from dybsi14.prod.google.com ([2002:a05:7301:488e:b0:386:cb22:2e5e])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:4712:b0:385:fa10:ee3d
+ with SMTP id 5a478bee46e88-38752157413mr6615164eec.19.1796523114622; Sat, 05
+ Dec 2026 18:11:54 -0800 (PST)
+Date: Sat,  5 Dec 2026 18:11:40 -0800
+In-Reply-To: <20261206021147.3036701-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -76,9 +79,11 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261206021147.3036701-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206021147.3036701-1-irogers@google.com>
-Subject: [PATCH 0/8] perf build: Avoid pmu-events copies and improve build parallelism
+Message-ID: <20261206021147.3036701-2-irogers@google.com>
+Subject: [PATCH 1/8] perf pmu-events: Ignore backup and non-event JSON files
+ in metric.py
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -87,148 +92,130 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-This series removes the copy of ~1,013 checked-in pmu-events JSON/CSV
-files into $(OUTPUT) during out-of-tree builds, hardens pmu-events file
-discovery against stray and backup files, and removes several
-serialization bottlenecks in the perf build and build-test:
+LoadEvents() in metric.py scans model directories and their parent
+architecture tree for any filename ending in ".json". Editor lockfiles
+and backup files ending in ".json", such as Emacs dangling symlinks
+(".#cache.json"), hidden files (".cache.json"), multi-dot backups
+("cache.bak.json"), or git mergetool backups ("cache_BACKUP_*.json"),
+can crash LoadEvents() with FileNotFoundError or pollute the loaded
+event set. Likewise, metricgroups.json files contain JSON objects
+rather than event arrays, and leftover generated files
+(extra-metrics.json, extra-metricgroups.json, legacy-cache.json) do not
+define raw PMU events.
 
-- Patches 1-3 (no-copy pmu-events overlay & hardening):
-  * Ignore hidden, backup, non-list, and generated JSON files in
-    metric.py and jevents.py.
-  * Refactor jevents.py directory scanning and add --gen-dir,
-    --gen-manifest, and --gen-file overlay options so generated JSONs
-    live in $(OUTPUT)pmu-events/gen/ for both in-tree and out-of-tree
-    builds without copying checked-in sources or polluting the source
-    tree.
-  * Track input file lists with write-if-changed manifests via GNU
-    Make's $(file ...) built-in, derive model lists from mapfile.csv,
-    and drop the 1,013 per-file COPY rules and orphan-pruning logic.
-  * Preserves byte-for-byte identical pmu-events.c and
-    pmu-events-string.c outputs (and Python-free NO_JEVENTS=1 builds).
+Filter filenames via _is_valid_event_json(), check os.path.isfile()
+before opening, verify parsed JSON is a list of dicts before reading
+event keys, and prune hidden or dotted subdirectories during os.walk().
 
-- Patches 4-6 (pmu-events generation & test parallelism):
-  * Scope LoadAllModelEvents() via mapfile.csv so AMD models do not
-    parse Intel event JSONs and vice versa (and ARM stays scoped to its
-    vendor), add --output-dir batch mode to amd_metrics.py,
-    arm64_metrics.py, and intel_metrics.py, and add unit tests in
-    metric_test.py.
-  * Replace 136 per-model/per-file metric generation rules in
-    pmu-events/Build with 3 parallel stamp-gated batch invocations
-    (~0.5 s wall time for all 136 JSONs: 87 ms AMD, 121 ms ARM64,
-    503 ms Intel).
-  * Move EMPTY_PMU_EVENTS_TEST_LOG and METRIC_TEST_LOG off pmu-events.c
-    onto pmu-events-in.o so tests run in parallel with jevents.py and C
-    compilation.
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+ tools/perf/pmu-events/metric.py | 80 ++++++++++++++++++++++-----------
+ 1 file changed, 55 insertions(+), 25 deletions(-)
 
-- Patch 7 (header-only prepare dependencies):
-  * Split phony lib{api,bpf,perf,subcmd,symbol}-headers targets running
-    only install_headers out of the full archive rules in Makefile.perf
-    (updating bpf_skel.mak to depend on bpf_helper_defs.h instead of
-    libbpf.a).
-  * Use those header targets in prepare and libperf-headers in
-    LIBPMU_EVENTS_IN so library archive builds run in parallel with perf
-    object compilation and pmu-events.
-
-- Patch 8 (build-test linter deduplication):
-  * Pass NO_SHELLCHECK=1 NO_MYPY=1 NO_PYLINT=1 to all targets in
-    tools/perf/tests/make except make_pure and make_pure_O so static
-    checks run once per suite instead of repeating ~291 linter
-    invocations on every build configuration.
-
-Build performance impact
-------------------------
-Measured on a 28-thread x86_64 host (clean out-of-tree builds from
-identical worktrees, default JEVENTS_ARCH=all):
-- Full default build (including shellcheck, mypy, pylint):
-  * Wall time: 75.98 s -> 65.94 s (-13.2%, -10.04 s)
-  * CPU time:  472.3 s -> 396.6 s (-16.0%, -75.8 CPU-s)
-  * Log lines: 2,423 -> 1,165 (-51.9%)
-- Full build without linters (NO_SHELLCHECK=1 NO_MYPY=1 NO_PYLINT=1):
-  * Wall time: 57.83 s -> 44.70 s (-22.7%, -13.13 s)
-  * CPU time:  222.5 s -> 142.0 s (-36.2%, -80.5 CPU-s)
-  * Log lines: 2,125 -> 870 (-59.1%)
-- Cold libpmu-events.a build: net wall time (excluding feature
-  detection) drops from 9.22 s to 4.96 s (-46.2%; gross 13.95 s to
-  8.80 s), COPY rules drop from 1,013 to 0, and build log lines drop
-  from 1,330 to 60 (-95.5%).
-- Metric JSON generation: 136 separate Python processes drop to 3
-  parallel vendor-scoped invocations (~0.5 s wall time total: 87 ms
-  AMD, 121 ms ARM64, 503 ms Intel).
-- prepare / single-object builds: lib{api,bpf,perf,subcmd,symbol}.a
-  no longer serialize perf object compilation or pmu-events (saving
-  ~1 s of libperf.a compile latency before pmu-events starts, and
-  eliminating all 5 archive builds for single-object targets like
-  perf.o or util/symbol.o).
-- build-test (tests/make): a single shellcheck + mypy + pylint pass
-  (187 shell scripts and 52 Python files, 291 invocations) consumes
-  ~272 CPU-seconds (241 s user + 32 s sys); running it once on
-  make_pure_O instead of ~42 times across make build-test eliminates
-  >11,000 CPU-seconds of redundant static analysis.
-
-Tool-generated content disclosure
----------------------------------
-Per Documentation/process/coding-assistants.rst and
-Documentation/process/generated-content.rst, this series was developed
-with AI assistance from Jetski. Across an interactive session guided by
-the author, Jetski analyzed the pmu-events and prepare build
-dependencies, drafted the Python, Makefile/Build, unit test, commit
-message, and cover letter changes, and ran the build and regression
-checks listed below.
-
-Testing
--------
-Tested on x86_64 Linux (GCC, Clang 21.1.8, bpf-gcc 16.1.0, 28 cores):
-- Byte-for-byte comparison of all 137 generated JSONs, pmu-events.c,
-  pmu-events-string.c, and standalone single-model CLI invocations of
-  amd_metrics.py, arm64_metrics.py, and intel_metrics.py against
-  pre-series baselines.
-- metric_test.py (8/8 tests including test_MapfileVendorScoping),
-  mypy-pmu-events, pylint-pmu-events, and
-  tools/perf/tests/shell/jevents_bad_key.sh.
-- Out-of-tree and in-tree builds, incremental no-op rebuilds,
-  JEVENTS_ARCH={all,x86,arm64,nds32}, NO_JEVENTS=1 (including without
-  python3 on PATH under NO_JEVENTS=1 NO_LIBBPF=1), NO_LIBBPF=1,
-  LIBBPF_DYNAMIC=1 (with BPF skeletons), single-object builds (perf.o
-  and util/symbol.o confirming no .a archives compile during prepare),
-  clean, and tests/make make_minimal_O (plus command-expansion checks
-  across tests/make targets).
-- scripts/checkpatch.pl across all 8 patches (0 errors; only the
-  expected "none none" positional args warning in pmu-events/Build).
-
-Not tested:
-- Native builds on non-x86 hosts (arm64, riscv, powerpc, s390) and
-  cross-compilation builds.
-- Full end-to-end "make build-test" on this branch (make_gen_vmlinux_h_O
-  hit an unrelated bpf-gcc 16 C23 error on BTF-generated vmlinux.h,
-  which is being fixed separately).
-- Runtime execution of make_kernelsrc and make_kernelsrc_tools
-  (verified by expanded command inspection only).
-
-Ian Rogers (8):
-  perf pmu-events: Ignore backup and non-event JSON files in metric.py
-  perf jevents: Support --gen-dir/--gen-manifest overlay and ignore
-    backups
-  perf build: Avoid copying pmu-events JSON files into OUTPUT
-  perf pmu-events: Batch metric generation and scope via mapfile.csv
-  perf build: Batch metric JSON generation in pmu-events/Build
-  perf build: Run pmu-events tests in parallel with jevents.py
-  perf build: Depend on lib*-headers instead of archives in prepare
-  perf tests make: Only run shellcheck, mypy and pylint in pure builds
-
- tools/perf/.gitignore                  |   7 +-
- tools/perf/Makefile.perf               |  81 ++++---
- tools/perf/bpf_skel.mak                |   2 +-
- tools/perf/pmu-events/Build            | 208 +++++++++---------
- tools/perf/pmu-events/amd_metrics.py   |  70 +++---
- tools/perf/pmu-events/arm64_metrics.py |  45 +++-
- tools/perf/pmu-events/intel_metrics.py |  87 +++++---
- tools/perf/pmu-events/jevents.py       | 290 +++++++++++++++++--------
- tools/perf/pmu-events/metric.py        | 185 +++++++++++++---
- tools/perf/pmu-events/metric_test.py   |  65 ++++++
- tools/perf/tests/make                  |  21 +-
- 11 files changed, 718 insertions(+), 343 deletions(-)
-
-
-base-commit: 114463420e8acafacaecc4f8caf15d544c3801c8
+diff --git a/tools/perf/pmu-events/metric.py b/tools/perf/pmu-events/metric.py
+index f5d81eccd5c3..f7d5ab6143ee 100644
+--- a/tools/perf/pmu-events/metric.py
++++ b/tools/perf/pmu-events/metric.py
+@@ -13,6 +13,25 @@ all_events: Set[str] = set()
+ experimental_events: Set[str] = set()
+ all_events_all_models: Set[str] = set()
+ 
++_MERGETOOL_BACKUP_RE = re.compile(r'_(?:BACKUP|BASE|LOCAL|REMOTE)_\d+\.json$')
++_SKIP_EVENT_JSON_NAMES = frozenset({
++    'legacy-cache.json',
++    'extra-metrics.json',
++    'extra-metricgroups.json',
++})
++
++
++def _is_valid_event_json(filename: str) -> bool:
++  """Return True if filename is a checked-in PMU event JSON table."""
++  if filename.startswith('.') or not filename.endswith('.json'):
++    return False
++  if filename.count('.') != 1 or _MERGETOOL_BACKUP_RE.search(filename):
++    return False
++  if filename.endswith('metricgroups.json') or filename in _SKIP_EVENT_JSON_NAMES:
++    return False
++  return True
++
++
+ def LoadEvents(directory: str) -> None:
+   """Populate a global set of all known events for the purpose of validating Event names"""
+   global all_events
+@@ -26,37 +45,48 @@ def LoadEvents(directory: str) -> None:
+   }
+   for file in os.listdir(os.fsencode(directory)):
+     filename = os.fsdecode(file)
+-    if filename.endswith(".json"):
++    path = f"{directory}/{filename}"
++    if _is_valid_event_json(filename) and os.path.isfile(path):
+       try:
+-        with open(f"{directory}/{filename}", encoding="utf-8") as f:
+-          for x in json.load(f):
+-            if "Unit" in x:
+-              all_pmus.add(x["Unit"])
+-            if "EventName" in x:
+-              all_events.add(x["EventName"])
+-              if "Experimental" in x and x["Experimental"] == "1":
+-                experimental_events.add(x["EventName"])
+-            elif "ArchStdEvent" in x:
+-              all_events.add(x["ArchStdEvent"])
++        with open(path, encoding="utf-8") as f:
++          data = json.load(f)
+       except json.decoder.JSONDecodeError:
+-        # The generated directory may be the same as the input, which
+-        # causes partial json files. Ignore errors.
+-        pass
++        # Ignore partially written JSON files if present.
++        continue
++      if not isinstance(data, list):
++        continue
++      for x in data:
++        if not isinstance(x, dict):
++          continue
++        if "Unit" in x:
++          all_pmus.add(x["Unit"])
++        if "EventName" in x:
++          all_events.add(x["EventName"])
++          if "Experimental" in x and x["Experimental"] == "1":
++            experimental_events.add(x["EventName"])
++        elif "ArchStdEvent" in x:
++          all_events.add(x["ArchStdEvent"])
+   all_events_all_models = all_events.copy()
+-  for root, _, files in os.walk(directory + ".."):
++  for root, dirs, files in os.walk(directory + ".."):
++    dirs[:] = [d for d in dirs if not d.startswith('.') and '.' not in d]
+     for filename in files:
+-      if filename.endswith(".json"):
++      path = f"{root}/{filename}"
++      if _is_valid_event_json(filename) and os.path.isfile(path):
+         try:
+-          with open(f"{root}/{filename}", encoding="utf-8") as f:
+-            for x in json.load(f):
+-              if "EventName" in x:
+-                all_events_all_models.add(x["EventName"])
+-              elif "ArchStdEvent" in x:
+-                all_events_all_models.add(x["ArchStdEvent"])
++          with open(path, encoding="utf-8") as f:
++            data = json.load(f)
+         except json.decoder.JSONDecodeError:
+-          # The generated directory may be the same as the input, which
+-          # causes partial json files. Ignore errors.
+-          pass
++          # Ignore partially written JSON files if present.
++          continue
++        if not isinstance(data, list):
++          continue
++        for x in data:
++          if not isinstance(x, dict):
++            continue
++          if "EventName" in x:
++            all_events_all_models.add(x["EventName"])
++          elif "ArchStdEvent" in x:
++            all_events_all_models.add(x["ArchStdEvent"])
+ 
+ 
+ def CheckPmu(name: str) -> bool:
 -- 
 2.56.1.915.g69d5ec7298-goog
+
