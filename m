@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796585758;
-	b=VSbnTnX6ep3Q5gZxHIShmcEKjHgbBS8PkWT/EFWBu3YTkaLOu7uPalgn5gI3ouQvvz2q
-	 rZ/ZLtOHAl+TUFoczGRx/+VxJ8ZgYF5ugUbw+lWRy/12MyefSkHLwm3Ry6CfpF7E+SM3h
-	 cURKtNXv4qwutZs1zd+G+9KaCHOSXWvfoPxMxkLClUDAYv8V7Djy6pk6rrdDb1Vk6EL56
-	 mjEp2XHiUTnT8nISs3kyZ5xomPXjTPJ7FehFvvrjS6865g0dp9uZh1joA0EtcoY37xd3T
-	 v3svVt4mqv/a6i7AK85YQVQFkrA0qRFVvgD0+8aHVEY2PTcc4c7hrvjNqGHUAgYX4tg==
+	t=1796585923;
+	b=aEYnZtKag10w5W2wsgsznQ5DoKCRlvAUaLJv2glFc9dXJwlmWHERZ8lVQN3qnnbwcweB
+	 McVAUQlswi4mvXa8WuGgCFcv+n83kPkEE1YDynm5paMe06jtxglyT+7bWGsPIkSlkIWMw
+	 TwbnIpn6p2M9eFWLGQzlaiMVpBR8cEwVEIRXBf1cyAx+j0++N8LuAfmYHdZWngYEJHORg
+	 2yfqvtTlFgyk7s1n+mvdSoOJE5IFWHu8/yoaGdkY6nQOCCa/hKCITBa5P++7LPsC0iw2I
+	 XzT7z1hxDMBli3IdA1fKNoAiIEbUc6LYHChzfHeO5QqJoDaJniZ/Tc9O6swQ5djE6mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796585923;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=iKOSBARhgRo1G/2qbPU/ZfKRXnA3N3E38jwxRTWQFo4=;
-	b=jdbMC5OvZ2kbMoMz6ZetevfhBgfIQ8eqPGgQBRCkm3+xj+jnxw3jyIFLHnCKti+vaCjh
-	 fMWgjI4BlGArMscgq9KMa8eaubPgJsPNos0W6tM7xPPyL/IBvJ7JcYHbhowXVHbYDJVoV
-	 +QlksaZKMgQiALCuBOQexJcxWIho7IOSyrVLNdVHPjSxT3npqqUel+3+eNw4TiIbVnwvU
-	 1nBbygJRb5WRI84ETlUzJA9qgcVEKGmQj0wRkD/Pw7wVq8fq9UYfLrajSTiiEVVVEgYd5
-	 TxzQTpaWOUxvX5SAuV4AuSdzuqFCG77MsgSagdQiBLmfybszcSR+ga1lFjnV2MSdulA==
+	bh=ZV3KP7+3hvuo+tdrj7IDKp/ACUW/aeluwCJ9p5bnNAA=;
+	b=vJODSqc4We8OJE0QMTaLj5FxMCM4Ex0V0gwHMzdtb0pHWbGjAatuXKrsio4eeNL/qE9/
+	 WFhXpTbyg/NXbQIgSI911N3ImZQJYV8z7OvFk4ZC2/B33sUDW72b3P33RDcSLPUf5855h
+	 hVKrkNKH4d9upUwieNo0Zjdi2pa38CNa8ILNyONUJKWw6IFnGb6czdrOdgXP9TOviJiF0
+	 PzlF5PUMFQYrC50xFiShmO0yxEKkW489JFKJNwnBrHY3CavVBk9lAU5zVTUOgLOcVXnf3
+	 Zz9nvOuoJPHdwWPpQRBqF1Irm5Zml7zVsQlodij+9jtMJ9NUdGYwLpFzhpX69XC75zA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuwTbGW6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZXR/PnPf";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8536606A31F
-	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 19:35:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C73D6606A31F
+	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 19:38:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuwTbGW6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80F3C1F0092B;
-	Sun,  6 Dec 2026 19:35:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZXR/PnPf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37F441F0093B;
+	Sun,  6 Dec 2026 19:38:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796585758;
-	bh=iKOSBARhgRo1G/2qbPU/ZfKRXnA3N3E38jwxRTWQFo4=;
+	s=k20260515; t=1796585923;
+	bh=ZV3KP7+3hvuo+tdrj7IDKp/ACUW/aeluwCJ9p5bnNAA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CuwTbGW6LVCKEMVdkPyrd4ix1aJnq25QlOAvOeihjl6GZ1V1RuIW0W9m5tz3Xza2F
-	 rpkLkJ9sF6MFA5dvWn/YuSuCm/+3qAKV9ao1uEHAH7Ew1+wYM2kT58bLINxctZTgSJ
-	 ST8f3ltQPwZeyFx4pAlwM3Hm7sgzatBkO6WAogImKYyHnUUW2/hk3rtZ0jhmI+bwgl
-	 k8T9PwXfCTh8ggWiIoMdP0UxZgnYLTdqSweIuHmy1qAqFMUC8Q6eiOzHXGdzVCEHEh
-	 2kz2TVWXfaBuXRYkb6d5FY8khQPg3PrEllHLbU4q7EJgmRIIwBaY7hHr/tZcErRVVO
-	 /kq42mCgNIPKQ==
-Message-ID: <sashiko-outbox-252789@kernel.org>
+	b=ZXR/PnPfDvB5LkoktefS4fFZuMZA43ihUjdgMA2VjbNwLOtcbWV4EPcqJJP0i6m0t
+	 8J+ZvMZKu/KKo/KbH+5GwXJ2wAmcOiledn49jAKeVDTfu+1kdc+JBxQyzXJQnfKcEd
+	 5QPlOGY8xJwQWs+YH4GcgKjJQ0u6l6O2djkhnBoFKRPk0ogzGb+bTvZZxdPlj3DFL0
+	 lnvy12lBT5Dn9pFD4+gHVh8n/ptkWqD9B7okHf/EyKC9L/bdctzIp+tLosSPIb3oDH
+	 hU9iV4TmrlVe0BnFEEyK7+cDKA5fnU9A5nPgaxj2RA+Ozur6lrQTkffMq2fmlirjjt
+	 xe4B397p9ZmVw==
+Message-ID: <sashiko-outbox-252796@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 08/13] perf tests: Create a structure for shell tests
+Subject: Re: [PATCH 13/13] perf test: Remove perftool-testsuite drivers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261206192116.139444-9-irogers@google.com>
+In-Reply-To: <20261206192116.139444-14-irogers@google.com>
 References: <20261206192116.139444-1-irogers@google.com>
- <20261206192116.139444-9-irogers@google.com>
+ <20261206192116.139444-14-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 19:35:58 +0000
+Date: Sun, 06 Dec 2026 19:38:42 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,87 +60,52 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] perf tests: suite-level needs_mlock overrides per-script
-  no_mlock
-- [Low] perf test: perf_test__list() ignores subtest descriptions for
-  shell suites
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] perf test: mixed-exclusive base_report duplicates headers in
+  parallel mode
 --
 
-commit 112e0d5d0bfba54211797b131b05d2dfa19ec925
+commit 7da92f3bb5955473ba940f454882c589c218cd3f
 Author: Jakub Brnak <jbrnak@redhat.com>
 
-perf tests: Create a structure for shell tests
+perf test: Remove perftool-testsuite drivers
 
-This commit groups shell test scripts located in subdirectories under
-tools/perf/tests/shell/ into multi-case test suites, switches script
-execution from system() to run_command(), and documents the layout in
-tests-scripts.c and perf-test(1).
+This commit removes the perftool-testsuite_probe.sh and
+perftool-testsuite_report.sh wrapper scripts and stops skipping base_
+directories in append_suites_in_dir(), exposing base_probe and base_report
+as native perf test suites.
 
 > diff --git a/tools/perf/tests/tests-scripts.c b/tools/perf/tests/tests-sc=
 ripts.c
-> index a86b5289f09b1..7d2cddbb97fd0 100644
+> index 3be49d6fb87ba..45017946492a4 100644
 > --- a/tools/perf/tests/tests-scripts.c
 > +++ b/tools/perf/tests/tests-scripts.c
-
-[ ... ]
-
-> +static void append_script_to_suite(int dir_fd, const char *name, char *d=
-esc,
-> +				   struct test_suite *test_suite, size_t *tc_count)
->  {
-
-[ ... ]
-
-> +	memset(&tests[*tc_count], 0, 2 * sizeof(*tests));
-> +	shell_test__requisites(desc, &exclusive, &needs_mlock);
-> +	tests[*tc_count].name =3D strdup_check(file_name);
-> +	tests[*tc_count].exclusive =3D exclusive;
-> +	tests[*tc_count].desc =3D desc;
-> +	tests[*tc_count].run_case =3D shell_test__run;
-> +	if (needs_mlock)
-> +		test_suite->needs_mlock =3D true;
-> +
-> +	(*tc_count)++;
->  }
+> @@ -525,9 +525,6 @@ static void append_suites_in_dir(int dir_fd,
+>  		if (!is_directory_fd(dir_fd, ent))
+>  			continue;
+> =20
+> -		if (strncmp(ent->d_name, "base_", 5) =3D=3D 0)
+> -			continue; /* Skip scripts that have a separate driver. */
+> -
+>  		/* Scan subdir for test cases */
+>  		fd =3D openat(dir_fd, ent->d_name, O_PATH);
+>  		if (fd < 0)
 
 [Severity: Low]
-Does ORing per-script needs_mlock onto test_suite->needs_mlock discard
-(no_mlock) waivers on sibling scripts in the same subdirectory?
+Does exposing base_report as a native suite break parallel perf test output
+formatting?
 
-If any script in a subdirectory defaults to mlock or is (exclusive) (which
-forces needs_mlock in shell_test__requisites()), the whole suite gets
-needs_mlock =3D true.
+base_report mixes exclusive subtests (indices 0, 1, 2, 5, 6) with
+non-exclusive ones (indices 3 and 4).  In default parallel mode,
+build_suites() orders base_report after suite__basic_mmap, while
+__cmd_test() runs non-exclusive subtests in pass 1 and exclusive in pass 2.
 
-Because requisites__fprintf() and start_test() check needs_mlock at the
-suite level, (no_mlock) siblings are falsely reported as (mlock) and
-serialized on mlock_budget->lock in unprivileged parallel perf test runs.
-
-Tracking needs_mlock on struct test_case alongside exclusive would avoid
-this.
-
-[ ... ]
-
-> +		/* Match single-case suite name to its test case description */
-> +		if (cases_count =3D=3D 1)
-> +			test_suite->desc =3D strdup_check(test_suite->test_cases[0].desc);
-> +		else
-> +			test_suite->desc =3D strdup_check(ent->d_name);
-
-[Severity: Low]
-Does naming multi-script suites after the subdirectory regress perf test
-list and perf test requisites filtering for existing scripts such as those
-under shell/coresight/?
-
-Moving script descriptions to subtests means queries like perf test list
-"abort entry" now return empty output.  perf_test__list() only matches
-against the suite description test_description(*t, -1), unlike
-__cmd_test() which also checks each subtest description.
-
-Updating perf_test__list() to match subtest descriptions when the suite
-name does not match would keep listing consistent with execution.
+In pass 1, finish_tests_parallel() prints the base_report header and .4/.5
+after suite__basic_mmap.1, out of suite order.  In pass 2, finish_test()
+prints a header only for curr_test_case =3D=3D 0, leaving suite__basic_mmap
+.2..5 under base_report and duplicating the base_report header at .1.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206192116.1394=
-44-1-irogers@google.com?part=3D8
+44-1-irogers@google.com?part=3D13
