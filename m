@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796583105;
-	b=lEQykEK/NLFmMx2o2m/CDAcnRCSglV9NU/VDWPtEEANaUiO+00DjauBBshr4dqqFmTPj
-	 Uvj6jiU+mNyTqgSKVfVZuorojTT7B4djKJL1DL977jsJ7NjQWw0jPGfXqTHilIAh41dcb
-	 nkOlInfrtSB0/7lAsoaBLCoAwMBki6f2nz/ixLDeI83obyheBMgXpHMK9dWRgihSer1vf
-	 pE1fsqYnV+fH0oXwhDvMrbvtJzMo2LK8u2/WU7rza3UVP1NpmEZO+LGN6qmo3iProx43w
-	 WnrJKiuPfTxd7C+m8vLNPb04HmjA4HiTN0S+exdQTU1UTpekZhoY+lRAcYkQGvVnzRA==
+	t=1796583109;
+	b=njJqi1/T7TcAhBs5dYQdG8Tp1YYQZwp2SIY5nyAtjideiM/iZ5QvVXE/ZwmXoTvODVb5
+	 jvr5PikMpl3tPlGWGZef8+YD05J76XCQGswkfsFL/AFcg3YzNwY+YAlUYn276VjDKQeBg
+	 AuEZNjL0PuijthZICnE5ij2hVu77521F52JJMpVVsfO+0W2Wdfob/rY/zrUZp5qITNPud
+	 cVKmfsNwjejPL507q7ZEkbZUE4qtd2WehSBh1qTnKuwzcZZeEp1HJrapQ/tVpZMuBUS10
+	 Odjqw35S9JWN1TYbdB1FVEl7Qbj8cy9Ry8HTsj6JMvdyHNSneDgtTk7HnG0eEOejdxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796583105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796583109;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=q02SSdeEBgnC6ryEiQY+Ux5UO4Js0I3tU7qG50M4Pn4=;
-	b=0geZbWddWI38AeeWPx5m1ySW7EcjBmmd7UNaKGbZDzWJLKL0Gzoqq+a9EyXPrrSXpSjg
-	 0sIPQEH2UxtC+S0I+vDRyHltefgzbuxNvgGsw9PuUwWGsmUY74dUopxQpVqXG5LTrR/Lr
-	 22rUC1Fel8Zzf+fzAdVxHWkVRl0aORH+oySR5/wnl7an0xTriRvAe1lKEYlgadE2oJ7AW
-	 D7oKazvqkoKStMknr6JtDYxbJQvumclj2rU/0CD1Pbe34qxgysEZhDZ78KJiqMWndx7kS
-	 OpcXYscpMs8RHB7caRS9YMVAfyE4+bLTLkfZT8XKdZI4aQMHikgHIdaGsQ03OQIAwAQ==
+	bh=wkvaCX3Jcji4nodj6ka6T1p6mzs9mO6NdGkE5exczBo=;
+	b=FiWZP8YoUSxQYTw2UXGx6dUX+gbyWQuHpe3bKTcI9jm0HtKK5QSQmchOGeH52vv+mHGI
+	 0Iri3uNOMfKbKW3/PHkm9YvCCGPstDsR6DEYuwbq5urspkzcY6GhfWtZDwHWfzhib3nO2
+	 XHzreq8AOpMIcpckvmjZ+bEd5hNRjfrnzGZKFbnm0N4kV3FQ6yi0H+gUP/13ZbfZ7BcVA
+	 9P8xKiZmT4IdnRExiAYCpBSGZMVwg17YPvwRrWcNBQoBsf9XEsUjOd76KN1thSh8Vh/Cv
+	 EoF3OzXGELV9dEXUB6xy/vbuFkLIZ+9Mnhs70gq7InxtWhXjhlTAaRHkwfAi8kGHv9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qPPr8PBw;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OWQXOmmF;
 	arc=none smtp.remote-ip=74.125.82.199
 Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 357E4606A339
-	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 18:51:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 357E4606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB388606A33E
+	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 18:51:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB388606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qPPr8PBw
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso3930604eec.1
-        for <linux-perf-users@vger.kernel.org>; Sun, 06 Dec 2026 10:51:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OWQXOmmF
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386a65fca25so4450329eec.0
+        for <linux-perf-users@vger.kernel.org>; Sun, 06 Dec 2026 10:51:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796583104; x=1797187904; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796583107; x=1797187907; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=q02SSdeEBgnC6ryEiQY+Ux5UO4Js0I3tU7qG50M4Pn4=;
-        b=qPPr8PBwa9UVKmbkJ8zJVB7CchbMTzrnlHEeUJAJ9b3ptNFF/NWTWWhSa4XR6AePvC
-         rIH7NLzxdCe0ya4MtHCN3shLw2LTsaPuj+2aim+FxEEPRnjIof45/b76fg20mEmdozyP
-         V/riuIxsttN3fc/UtXSyf50kN4FeDqHkxWtd6BakgAyfToosEEQFG4T8daoqOpcGPeoc
-         MU8vr7jLv9c0e/H0hT80GxFbNUKINXoPjjp4Hp73Sg0uoCiinmUuGSTpMHvMV33qPnEe
-         quwxoDeouXQx75xD2PXzVadHAYjnIDN1sb9A4uJgVfNBuHwtPBkNlnM4xHUPdePM6zF+
-         RZ7A==
+        bh=wkvaCX3Jcji4nodj6ka6T1p6mzs9mO6NdGkE5exczBo=;
+        b=OWQXOmmFhwuos5lU7MWli3BkLi2BNyKABuTRZYiMQvtBiqwC8rQ492YuD4hJJUsJQh
+         M7Og6dqgt0KGf5lvvg8PRvGRSk8i5orDqCIBzv+6Vwpsvc9xpDLFaHnqvbtz1brUaUU3
+         IIpGzzchve4MNiyYEXp9yIBt5O/Cm/c6D8+D6Vf6AX8OE761aoXSpnw6J8LYSTNMRzNp
+         1x79zAY6VDhpm6yXq5843NJd9TSFD5XtEOq+jQLs3MZiqHJ0tvgOoZ3pv8yg9cU3mdjn
+         qkmMsAL/FFwcRdrwjw2ENrpw1dpza+I20FbUJFzWrNOqK5lFRoXhkGd48kxS1QrqXXgX
+         u98g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796583104; x=1797187904;
+        d=1e100.net; s=20260707; t=1796583107; x=1797187907;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=q02SSdeEBgnC6ryEiQY+Ux5UO4Js0I3tU7qG50M4Pn4=;
-        b=HQLAa9aEMDRQ4HMqSVIDL38qLW5374OwMUnboq1JnBSMPof//du7Wktw8QWigoFJ4R
-         vCQMJTCKnCSHFxR0nKQs7iHE7JN2l4Asa6YPX/IaH2jaoUgVbzmIutoQMoHjXwn0MM3r
-         2Z3er3oe3m5oPEJSW3OgMboboozBTcfznSl8ETRPMuxJXhog8UgnOrsgHMEXP4j3xZGt
-         IgkT2nyZGh2//YD3pOFtX2ZHiOGDzw+ohyBgP0WxGe/I9Vn+c3EJrS8FlDOwqP9v9M+L
-         AtUP8PpiP1Ox9rUFRxkja/of+V5Vuvnz9AaaI+jcRLSpgzvntZaFuThg49pGqyXvoAn6
-         FC0Q==
-X-Forwarded-Encrypted: i=1; AL+hErHgEmYjgV9aD8i/T2De13d1lVWtmiUZZrSVjVgCOTDskN9rWDTBoq7sLPACdatGX1sDff905fFJy7Lxcx0+b0O1@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0PctFGKu97m/qDk8FJ4+MhUTPWFro6LcKT2FCCz9aCaJJoC7J
-	+mamKxyDJtZz41k2QhHebfj/SNiRk1jeYz1y3SSnMSheKoEGtP60JK08aVyYV3K+opP7dTd4BOi
-	vzYdpFpfwKQ==
-X-Received: from dyax7-n2.prod.google.com ([2002:a05:693c:4187:20b0:387:55a8:cf49])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:61cb:b0:387:4726:abb3
- with SMTP id 5a478bee46e88-387521ceceamr9973966eec.29.1796583103953; Sun, 06
- Dec 2026 10:51:43 -0800 (PST)
-Date: Sun,  6 Dec 2026 10:51:18 -0800
+        bh=wkvaCX3Jcji4nodj6ka6T1p6mzs9mO6NdGkE5exczBo=;
+        b=vZinHyaXzOUVLEtimJRgwujsY2RnbUbEG1sNaZhu3SZGMQ5PB69W6Ei9u6JVVEfb02
+         QJRmfcL61iLgutryRY98JfZgtulkZEA8P8npGPVdbk7ccvowcq59o9lJKn9j6PNg5msx
+         O44qxSjjvSMOYQ8lYsth1YG0Xm0ykZvcAPqCpDQe5fmFslR/dS/WWEp8ARNrS6Dmw0+v
+         gx+sYsgHYqIPLer4gGX1lNDawOwqF3gXgoN920amtcb5v4X9qUOOdpIrfEJIj4eVZJbX
+         Y62Xud2Vro+i5RWW4OLkrbjykNpxNtp+BZJKdvXyqcxNbvYDfD8vi7zLhkccdTRa8Dun
+         HU8w==
+X-Forwarded-Encrypted: i=1; AL+hErG7k+5gCBmZNWCJA/VOmzOAIIXpUyatC1pU6E0ni/BtFHAEnYYAGZCtfYrFeSF6qI1KQ8nX/GM/aCg5lh63sL0v@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAJ/03wHZkPKPUxgs2N+aofPKrKnCUFj2CDa0h9l+fwG6vowdS
+	ePdqJUVYsmM5HSvXgpwx4OiwWkMyBC/i/+siTk9wp8mW3YSCc0nwh1OwfhIoXdE8akPs+0mkroH
+	L1hdxCoOKJw==
+X-Received: from dyvt2.prod.google.com ([2002:a05:7301:d802:b0:385:6c3c:3ea1])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:60c6:b0:387:428e:611e
+ with SMTP id 5a478bee46e88-38752147b1bmr8912663eec.23.1796583106479; Sun, 06
+ Dec 2026 10:51:46 -0800 (PST)
+Date: Sun,  6 Dec 2026 10:51:19 -0800
 In-Reply-To: <20261206185123.4143797-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261206185123.4143797-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206185123.4143797-5-irogers@google.com>
-Subject: [PATCH v2 4/9] perf build: Avoid copying pmu-events JSON files into OUTPUT
+Message-ID: <20261206185123.4143797-6-irogers@google.com>
+Subject: [PATCH v2 5/9] perf pmu-events: Batch metric generation and scope via mapfile.csv
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -91,365 +91,584 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Out-of-tree perf builds previously copied all ~1,013 checked-in JSON
-and CSV files from pmu-events/arch/ into $(OUTPUT)pmu-events/arch/ via
-dynamically generated Make rules solely so jevents.py could read them
-alongside the 137 generated JSON files (legacy-cache.json and
-extra-metric{s,groups}.json). That also required scanning $(OUT_DIR)
-and running a prune_orphans rule (which needed multiple ARG_MAX fixes),
-while in-tree builds wrote generated JSONs directly into
-pmu-events/arch/ and forgot to remove legacy-cache.json on clean.
+Previously, each architectural metric generator (amd_metrics.py,
+arm64_metrics.py, intel_metrics.py) generated a single file
+(extra-metrics.json or extra-metricgroups.json) for one model per
+process, and metric.LoadEvents() walked the entire parent directory
+("..") on every invocation to populate all_events_all_models. On x86,
+that meant every AMD model parsed all Intel JSONs and every Intel model
+parsed all AMD JSONs, repeated across 136 separate Python invocations.
 
-Write generated JSON files into GEN_DIR := $(OUTPUT)pmu-events/gen for
-both in-tree and out-of-tree builds and pass them to jevents.py via
---gen-dir and --gen-manifest (or --gen-file for
-test-empty-pmu-events.c):
-- Remove OUT_DIR, OUT_JSON, OUT_DIRS, COPY_RULE, CUR_OUT_JSON,
-  ORPHAN_FILES, and prune_orphans from tools/perf/pmu-events/Build.
-- Track input lists in write-if-changed manifests (jevents-gen-files,
-  jevents-src-files, jevents-empty-src-files) using GNU Make's built-in
-  $(file ...) (guarded for make -n/-q/-t and avoiding shell ARG_MAX)
-  so deleting or checking out older source JSONs triggers rebuilds for
-  both in-tree and out-of-tree builds, while stale files in GEN_DIR are
-  never read by jevents.py.
-- Derive ZENS, INTELS, and ARMS from mapfile.csv (escaping # via
-  $(pound) for GNU Make 4.0-4.2 compatibility) instead of ls globs so
-  stray files or backup directories cannot be treated as CPU models, and
-  filter backup/hidden/generated JSONs in FIND_SRC_EXPR while preserving
-  valid symlinks (e.g. riscv/sifive/).
-- Narrow TEST_EMPTY_PMU_EVENTS_C prerequisites to common/, test/, and
-  legacy-cache.json instead of all arch JSONs and metric generators.
-- Simplify pmu-events-clean in tools/perf/Makefile.perf (including
-  cleaning leftover jevents-*-files.tmp files) and update
-  tools/perf/.gitignore for pmu-events/gen/ and the manifest files.
+Add mapfile.csv vendor scoping and multi-model batch helpers to
+metric.py:
+- MapfileVendorModels() reads arch_dir/mapfile.csv and returns only
+  models belonging to the same vendor (by vendor subdirectory prefix
+  such as "arm/" on arm64, or by CPUID prefix such as "AuthenticAMD" /
+  "GenuineIntel" on x86).
+- LoadAllModelEvents() collects EventName/ArchStdEvent names across
+  those vendor-scoped model directories so AMD and Intel no longer load
+  each other's event tables.
+- LoadEvents() clears all_pmus and experimental_events before loading a
+  model so repeated calls in one process do not leak state, accepts an
+  optional preloaded_all_events set, and automatically applies
+  mapfile.csv vendor scoping when called standalone.
+- WriteMetricsOutput() atomically writes both extra-metrics.json and
+  extra-metricgroups.json for a model in one pass via temporary sibling
+  files and os.replace().
 
-For an out-of-tree libpmu-events.a build with default JEVENTS_ARCH=all,
-COPY lines drop from 1,013 to 0, MKDIR lines from 120 to 75, and total
-build log lines from 1,330 to 272 (-79.5%), while generating
-byte-for-byte identical pmu-events.c and pmu-events-string.c outputs.
+Extend amd_metrics.py, arm64_metrics.py, and intel_metrics.py with an
+--output-dir option accepting a comma-separated list of models while
+preserving the existing single-model stdout CLI unchanged. Add unit
+tests for mapfile vendor scoping and LoadEvents() state isolation in
+metric_test.py.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/.gitignore       |   6 +-
- tools/perf/Makefile.perf    |  17 ++--
- tools/perf/pmu-events/Build | 182 +++++++++++++++++-------------------
- 3 files changed, 97 insertions(+), 108 deletions(-)
+ tools/perf/pmu-events/amd_metrics.py   |  71 +++++++++-----
+ tools/perf/pmu-events/arm64_metrics.py |  46 ++++++---
+ tools/perf/pmu-events/intel_metrics.py |  88 ++++++++++-------
+ tools/perf/pmu-events/metric.py        | 126 +++++++++++++++++++++++--
+ tools/perf/pmu-events/metric_test.py   |  65 +++++++++++++
+ 5 files changed, 314 insertions(+), 82 deletions(-)
 
-diff --git a/tools/perf/.gitignore b/tools/perf/.gitignore
-index 8aa4ee7209c6..07391c2748b2 100644
---- a/tools/perf/.gitignore
-+++ b/tools/perf/.gitignore
-@@ -37,17 +37,17 @@ config.mak.autogen
- util/intel-pt-decoder/inat-tables.c
- arch/*/include/generated/
- trace/beauty/generated/
--pmu-events/arch/common/common/legacy-cache.json
-+pmu-events/gen/
- pmu-events/pmu-events.c
- pmu-events/pmu-events-string.c
- pmu-events/jevents-flags
-+pmu-events/jevents-*-files
-+pmu-events/jevents-*-files.tmp
- pmu-events/jevents
- pmu-events/metric_test.log
- pmu-events/empty-pmu-events.log
- pmu-events/test-empty-pmu-events.c
- *.shellcheck_log
--pmu-events/arch/**/extra-metrics.json
--pmu-events/arch/**/extra-metricgroups.json
- tests/shell/*.shellcheck_log
- tests/shell/coresight/*.shellcheck_log
- tests/shell/lib/*.shellcheck_log
-diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
-index a794fe410954..60830a2a5f81 100644
---- a/tools/perf/Makefile.perf
-+++ b/tools/perf/Makefile.perf
-@@ -1071,22 +1071,17 @@ bpf-skel-clean:
- 	$(Q)$(MAKE) -f bpf_skel.mak clean
+diff --git a/tools/perf/pmu-events/amd_metrics.py b/tools/perf/pmu-events/amd_metrics.py
+index 42569b9153f4..85e21bc3835b 100755
+--- a/tools/perf/pmu-events/amd_metrics.py
++++ b/tools/perf/pmu-events/amd_metrics.py
+@@ -6,8 +6,9 @@ import os
+ from typing import Optional, Union
+ from common_metrics import Cycles
+ from metric import (d_ratio, has_event, max, Event, JsonEncodeMetric,
+-                    JsonEncodeMetricGroupDescriptions, Literal, LoadEvents,
+-                    Metric, MetricGroup, Select)
++                    JsonEncodeMetricGroupDescriptions, Literal,
++                    LoadAllModelEvents, LoadEvents, Metric, MetricGroup,
++                    Select, WriteMetricsOutput)
  
- pmu-events-clean:
--ifeq ($(OUTPUT),)
--	$(call QUIET_CLEAN, pmu-events) $(RM) \
--		pmu-events/pmu-events*.c \
--		pmu-events/jevents-flags \
--		pmu-events/metric_test.log \
--		pmu-events/test-empty-pmu-events.c \
--		pmu-events/empty-pmu-events.log
--	$(Q)find pmu-events/arch -name 'extra-metrics.json' -delete -o \
--		-name 'extra-metricgroups.json' -delete
--else # When an OUTPUT directory is present, clean up the copied pmu-events/arch directory.
--	$(call QUIET_CLEAN, pmu-events) $(RM) -r $(OUTPUT)pmu-events/arch \
-+	$(call QUIET_CLEAN, pmu-events) $(RM) -r \
-+		$(OUTPUT)pmu-events/gen \
- 		$(OUTPUT)pmu-events/pmu-events*.c \
- 		$(OUTPUT)pmu-events/jevents-flags \
-+		$(OUTPUT)pmu-events/jevents-*-files \
-+		$(OUTPUT)pmu-events/jevents-*-files.tmp \
- 		$(OUTPUT)pmu-events/metric_test.log \
- 		$(OUTPUT)pmu-events/test-empty-pmu-events.c \
- 		$(OUTPUT)pmu-events/empty-pmu-events.log
-+ifneq ($(OUTPUT),)
-+	$(Q)$(RM) -r $(OUTPUT)pmu-events/arch
- endif
+ # Global command line arguments.
+ _args = None
+@@ -496,7 +497,6 @@ def UncoreL3():
  
- clean:: $(LIBAPI)-clean $(LIBBPF)-clean $(LIBSUBCMD)-clean $(LIBSYMBOL)-clean $(LIBPERF)-clean \
-diff --git a/tools/perf/pmu-events/Build b/tools/perf/pmu-events/Build
-index 32fc1378ef3a..9b47a826ca0f 100644
---- a/tools/perf/pmu-events/Build
-+++ b/tools/perf/pmu-events/Build
-@@ -65,18 +65,30 @@ endif
- JEVENTS_COMPRESS_ARG := $(subst $(space),$(comma),$(strip $(JEVENTS_COMPRESS_ACTIVE)))
- JEVENTS_FLAGS_STR := $(NO_JEVENTS):$(JEVENTS_ARCH):$(JEVENTS_MODEL):$(JEVENTS_COMPRESS_ARG)
+ def main() -> None:
+     global _args
+-    global _zen_model
  
--# The input json/csv files
-+# The checked-in input json/csv files and the separate directory for generated
-+# json files. Generated files are always written under GEN_DIR (even for
-+# in-tree builds) so checked-in files never need copying into OUTPUT and the
-+# source tree stays clean.
- SRC_DIR		:= pmu-events/arch
-+GEN_DIR		:= $(OUTPUT)pmu-events/gen
-+FIND_SRC_EXPR	:= \( -type f -o -type l \) -not -name '.*' -not -path '*/.*' \
-+		   -not -path '$(SRC_DIR)/*.*/*' -not -name '*.*.json' \
-+		   -not -name '*_BACKUP_*.json' -not -name '*_BASE_*.json' \
-+		   -not -name '*_LOCAL_*.json' -not -name '*_REMOTE_*.json' \
-+		   -not -name 'legacy-cache.json' -not -name 'extra-metrics.json' \
-+		   -not -name 'extra-metricgroups.json' \
-+		   \( -name '*.json' -o -name '*.csv' \)
-+SRC_COMMON_TEST	:= $(shell find $(SRC_DIR)/common $(SRC_DIR)/test $(FIND_SRC_EXPR))
- ifeq ($(JEVENTS_ARCH),all)
--SRC_JSON	:= $(shell find $(SRC_DIR) -name '*.json' -o -name '*.csv')
-+SRC_JSON	:= $(shell find $(SRC_DIR) $(FIND_SRC_EXPR))
- else
--SRC_JSON	:= $(shell find $(SRC_DIR)/common $(SRC_DIR)/test $(SRC_DIR)/$(JEVENTS_ARCH) -name '*.json' -o -name '*.csv')
-+SRC_JSON	:= $(SRC_COMMON_TEST) $(shell find $(SRC_DIR)/$(JEVENTS_ARCH) $(FIND_SRC_EXPR))
- endif
- 
- # Python to build the generic legacy cache events
- LEGACY_CACHE_PY	=  pmu-events/make_legacy_cache.py
--LEGACY_CACHE_JSON = $(OUTPUT)pmu-events/arch/common/common/legacy-cache.json
--GEN_JSON = $(LEGACY_CACHE_JSON)
-+LEGACY_CACHE_JSON = $(GEN_DIR)/common/common/legacy-cache.json
-+GEN_JSON	:= $(LEGACY_CACHE_JSON)
- 
- $(LEGACY_CACHE_JSON): $(LEGACY_CACHE_PY)
- 	$(call rule_mkdir)
-@@ -87,103 +99,99 @@ GEN_METRIC_DEPS := pmu-events/metric.py pmu-events/common_metrics.py
- # Functions to extract the model from an extra-metrics.json or extra-metricgroups.json path.
- model_name = $(notdir $(patsubst %/,%,$(dir $(1))))
- vendor_name = $(notdir $(patsubst %/,%,$(dir $(patsubst %/,%,$(dir $(1))))))
-+JEVENTS_AWK := $(or $(AWK),awk)
- 
- ifeq ($(JEVENTS_ARCH),$(filter $(JEVENTS_ARCH),x86 all))
-+X86_MODELS := $(shell $(JEVENTS_AWK) -F, 'NR > 1 && $$0 !~ /^$(pound)/ && NF >= 3 { print $$3 }' $(SRC_DIR)/x86/mapfile.csv | sort -u)
+     def dir_path(path: str) -> str:
+         """Validate path is a directory for argparse."""
+@@ -508,37 +508,56 @@ def main() -> None:
+     parser = argparse.ArgumentParser(description="AMD perf json generator")
+     parser.add_argument(
+         "-metricgroups", help="Generate metricgroups data", action='store_true')
+-    parser.add_argument("model", help="e.g. amdzen[123]")
++    parser.add_argument(
++        "--output-dir",
++        default=None,
++        help="Write both extra-metrics.json and extra-metricgroups.json under this root directory")
++    parser.add_argument("model", help="e.g. amdzen[123] (comma-separated with --output-dir)")
+     parser.add_argument(
+         'events_path',
+         type=dir_path,
+         help='Root of tree containing architecture directories containing json files'
+     )
+     _args = parser.parse_args()
++    if _args.output_dir and _args.metricgroups:
++        parser.error("--output-dir cannot be combined with -metricgroups")
++    if not _args.output_dir and "," in _args.model:
++        parser.error("Multiple comma-separated models require --output-dir")
 +
- # Generate AMD Json
--ZENS := $(shell ls -d pmu-events/arch/x86/amdzen*)
--ZEN_METRICS = $(foreach x,$(ZENS),$(OUTPUT)$(x)/extra-metrics.json)
--ZEN_METRICGROUPS = $(foreach x,$(ZENS),$(OUTPUT)$(x)/extra-metricgroups.json)
-+ZENS := $(filter amdzen%,$(X86_MODELS))
-+ZEN_METRICS := $(foreach x,$(ZENS),$(GEN_DIR)/x86/$(x)/extra-metrics.json)
-+ZEN_METRICGROUPS := $(foreach x,$(ZENS),$(GEN_DIR)/x86/$(x)/extra-metricgroups.json)
- GEN_JSON += $(ZEN_METRICS) $(ZEN_METRICGROUPS)
++    def generate_model(model: str, preloaded_all_events=None) -> MetricGroup:
++        global _zen_model
++        assert _args is not None
++        _args.model = model
++        directory = f"{_args.events_path}/x86/{model}/"
++        LoadEvents(directory, preloaded_all_events=preloaded_all_events)
++        _zen_model = int(model[6:])
++        return MetricGroup("", [
++            AmdBr(),
++            AmdCtxSw(),
++            AmdDtlb(),
++            AmdIotlb(),
++            AmdItlb(),
++            AmdLdSt(),
++            AmdUpc(),
++            Cycles(),
++            Idle(),
++            Rapl(),
++            UncoreL3(),
++        ])
  
- $(ZEN_METRICS): pmu-events/amd_metrics.py $(GEN_METRIC_DEPS)
- 	$(call rule_mkdir)
--	$(Q)$(call echo-cmd,gen)$(PYTHON) $< $(call model_name,$@) pmu-events/arch > $@
-+	$(Q)$(call echo-cmd,gen)$(PYTHON) $< $(call model_name,$@) $(SRC_DIR) > $@
+-    directory = f"{_args.events_path}/x86/{_args.model}/"
+-    LoadEvents(directory)
+-
+-    _zen_model = int(_args.model[6:])
+-
+-    all_metrics = MetricGroup("", [
+-        AmdBr(),
+-        AmdCtxSw(),
+-        AmdDtlb(),
+-        AmdIotlb(),
+-        AmdItlb(),
+-        AmdLdSt(),
+-        AmdUpc(),
+-        Cycles(),
+-        Idle(),
+-        Rapl(),
+-        UncoreL3(),
+-    ])
+-
+-    if _args.metricgroups:
+-        print(JsonEncodeMetricGroupDescriptions(all_metrics))
++    if _args.output_dir:
++        models = [m.strip() for m in _args.model.split(",") if m.strip()]
++        if models:
++            preloaded = LoadAllModelEvents(f"{_args.events_path}/x86", models[0])
++            for model in models:
++                WriteMetricsOutput(_args.output_dir, f"x86/{model}",
++                                   generate_model(model, preloaded))
+     else:
+-        print(JsonEncodeMetric(all_metrics))
++        all_metrics = generate_model(_args.model)
++        if _args.metricgroups:
++            print(JsonEncodeMetricGroupDescriptions(all_metrics))
++        else:
++            print(JsonEncodeMetric(all_metrics))
  
- $(ZEN_METRICGROUPS): pmu-events/amd_metrics.py $(GEN_METRIC_DEPS)
- 	$(call rule_mkdir)
--	$(Q)$(call echo-cmd,gen)$(PYTHON) $< -metricgroups $(call model_name,$@) pmu-events/arch > $@
-+	$(Q)$(call echo-cmd,gen)$(PYTHON) $< -metricgroups $(call model_name,$@) $(SRC_DIR) > $@
+ 
+ if __name__ == '__main__':
+diff --git a/tools/perf/pmu-events/arm64_metrics.py b/tools/perf/pmu-events/arm64_metrics.py
+index 4ecda96d11fa..cd7201b434fb 100755
+--- a/tools/perf/pmu-events/arm64_metrics.py
++++ b/tools/perf/pmu-events/arm64_metrics.py
+@@ -2,8 +2,9 @@
+ # SPDX-License-Identifier: (LGPL-2.1 OR BSD-2-Clause)
+ import argparse
+ import os
+-from metric import (JsonEncodeMetric, JsonEncodeMetricGroupDescriptions, LoadEvents,
+-                    MetricGroup)
++from metric import (JsonEncodeMetric, JsonEncodeMetricGroupDescriptions,
++                    LoadAllModelEvents, LoadEvents, MetricGroup,
++                    WriteMetricsOutput)
+ from common_metrics import Cycles
+ 
+ # Global command line arguments.
+@@ -23,26 +24,47 @@ def main() -> None:
+     parser = argparse.ArgumentParser(description="ARM perf json generator")
+     parser.add_argument(
+         "-metricgroups", help="Generate metricgroups data", action='store_true')
++    parser.add_argument(
++        "--output-dir",
++        default=None,
++        help="Write both extra-metrics.json and extra-metricgroups.json under this root directory")
+     parser.add_argument("vendor", help="e.g. arm")
+-    parser.add_argument("model", help="e.g. neoverse-n1")
++    parser.add_argument("model", help="e.g. neoverse-n1 (comma-separated with --output-dir)")
+     parser.add_argument(
+         'events_path',
+         type=dir_path,
+         help='Root of tree containing architecture directories containing json files'
+     )
+     _args = parser.parse_args()
++    if _args.output_dir and _args.metricgroups:
++        parser.error("--output-dir cannot be combined with -metricgroups")
++    if not _args.output_dir and "," in _args.model:
++        parser.error("Multiple comma-separated models require --output-dir")
+ 
+-    directory = f"{_args.events_path}/arm64/{_args.vendor}/{_args.model}/"
+-    LoadEvents(directory)
+-
+-    all_metrics = MetricGroup("", [
+-        Cycles(),
+-    ])
++    def generate_model(model: str, preloaded_all_events=None) -> MetricGroup:
++        assert _args is not None
++        _args.model = model
++        directory = f"{_args.events_path}/arm64/{_args.vendor}/{model}/"
++        LoadEvents(directory, preloaded_all_events=preloaded_all_events)
++        return MetricGroup("", [
++            Cycles(),
++        ])
+ 
+-    if _args.metricgroups:
+-        print(JsonEncodeMetricGroupDescriptions(all_metrics))
++    if _args.output_dir:
++        models = [m.strip() for m in _args.model.split(",") if m.strip()]
++        if models:
++            preloaded = LoadAllModelEvents(
++                f"{_args.events_path}/arm64",
++                f"{_args.vendor}/{models[0]}")
++            for model in models:
++                WriteMetricsOutput(_args.output_dir, f"arm64/{_args.vendor}/{model}",
++                                   generate_model(model, preloaded))
+     else:
+-        print(JsonEncodeMetric(all_metrics))
++        all_metrics = generate_model(_args.model)
++        if _args.metricgroups:
++            print(JsonEncodeMetricGroupDescriptions(all_metrics))
++        else:
++            print(JsonEncodeMetric(all_metrics))
+ 
+ 
+ if __name__ == '__main__':
+diff --git a/tools/perf/pmu-events/intel_metrics.py b/tools/perf/pmu-events/intel_metrics.py
+index 4fd5c1de4333..b8b6814c9f0b 100755
+--- a/tools/perf/pmu-events/intel_metrics.py
++++ b/tools/perf/pmu-events/intel_metrics.py
+@@ -9,8 +9,9 @@ from typing import Optional, Union
+ from common_metrics import Cycles
+ from metric import (d_ratio, has_event, max, aggr_nr, CheckPmu, Constant, Event,
+                     Expression, JsonEncodeMetric, JsonEncodeMetricGroupDescriptions,
+-                    Literal, LoadEvents, Metric, MetricConstraint, MetricGroup,
+-                    MetricRef, Select)
++                    Literal, LoadAllModelEvents, LoadEvents, Metric,
++                    MetricConstraint, MetricGroup, MetricRef, Select,
++                    WriteMetricsOutput)
+ 
+ # Global command line arguments.
+ _args = None
+@@ -1139,46 +1140,65 @@ def main() -> None:
+     parser = argparse.ArgumentParser(description="Intel perf json generator")
+     parser.add_argument(
+         "-metricgroups", help="Generate metricgroups data", action='store_true')
+-    parser.add_argument("model", help="e.g. skylakex")
++    parser.add_argument(
++        "--output-dir",
++        default=None,
++        help="Write both extra-metrics.json and extra-metricgroups.json under this root directory")
++    parser.add_argument("model", help="e.g. skylakex (comma-separated with --output-dir)")
+     parser.add_argument(
+         'events_path',
+         type=dir_path,
+         help='Root of tree containing architecture directories containing json files'
+     )
+     _args = parser.parse_args()
++    if _args.output_dir and _args.metricgroups:
++        parser.error("--output-dir cannot be combined with -metricgroups")
++    if not _args.output_dir and "," in _args.model:
++        parser.error("Multiple comma-separated models require --output-dir")
 +
-+# Generate Intel Json
-+INTELS := $(filter-out amdzen%,$(X86_MODELS))
-+INTEL_METRICS := $(foreach x,$(INTELS),$(GEN_DIR)/x86/$(x)/extra-metrics.json)
-+INTEL_METRICGROUPS := $(foreach x,$(INTELS),$(GEN_DIR)/x86/$(x)/extra-metricgroups.json)
-+GEN_JSON += $(INTEL_METRICS) $(INTEL_METRICGROUPS)
++    def generate_model(model: str, preloaded_all_events=None) -> MetricGroup:
++        assert _args is not None
++        _args.model = model
++        directory = f"{_args.events_path}/x86/{model}/"
++        LoadEvents(directory, preloaded_all_events=preloaded_all_events)
++        return MetricGroup("", [
++            Cycles(),
++            Idle(),
++            Rapl(),
++            Smi(),
++            Tsx(),
++            IntelBr(),
++            IntelCtxSw(),
++            IntelFpu(),
++            IntelIlp(),
++            IntelIotlb(),
++            IntelL2(),
++            IntelLdSt(),
++            IntelMissLat(),
++            IntelMlp(),
++            IntelPorts(),
++            IntelSwpf(),
++            UncoreCState(),
++            UncoreDir(),
++            UncoreMem(),
++            UncoreMemBw(),
++            UncoreMemSat(),
++            UncoreUpiBw(),
++        ])
+ 
+-    directory = f"{_args.events_path}/x86/{_args.model}/"
+-    LoadEvents(directory)
+-
+-    all_metrics = MetricGroup("", [
+-        Cycles(),
+-        Idle(),
+-        Rapl(),
+-        Smi(),
+-        Tsx(),
+-        IntelBr(),
+-        IntelCtxSw(),
+-        IntelFpu(),
+-        IntelIlp(),
+-        IntelIotlb(),
+-        IntelL2(),
+-        IntelLdSt(),
+-        IntelMissLat(),
+-        IntelMlp(),
+-        IntelPorts(),
+-        IntelSwpf(),
+-        UncoreCState(),
+-        UncoreDir(),
+-        UncoreMem(),
+-        UncoreMemBw(),
+-        UncoreMemSat(),
+-        UncoreUpiBw(),
+-    ])
+-
+-    if _args.metricgroups:
+-        print(JsonEncodeMetricGroupDescriptions(all_metrics))
++    if _args.output_dir:
++        models = [m.strip() for m in _args.model.split(",") if m.strip()]
++        if models:
++            preloaded = LoadAllModelEvents(f"{_args.events_path}/x86", models[0])
++            for model in models:
++                WriteMetricsOutput(_args.output_dir, f"x86/{model}",
++                                   generate_model(model, preloaded))
+     else:
+-        print(JsonEncodeMetric(all_metrics))
++        all_metrics = generate_model(_args.model)
++        if _args.metricgroups:
++            print(JsonEncodeMetricGroupDescriptions(all_metrics))
++        else:
++            print(JsonEncodeMetric(all_metrics))
+ 
+ 
+ if __name__ == '__main__':
+diff --git a/tools/perf/pmu-events/metric.py b/tools/perf/pmu-events/metric.py
+index 2d8d1b9dbf41..b04932b2bec5 100644
+--- a/tools/perf/pmu-events/metric.py
++++ b/tools/perf/pmu-events/metric.py
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: (LGPL-2.1 OR BSD-2-Clause)
+ """Parse or generate representations of perf metrics."""
+ import ast
++import csv
+ import decimal
+ import json
+ import os
+@@ -70,10 +71,86 @@ def _iter_event_dicts(directory: str, filename: str) -> Iterator[Dict[str, Any]]
+       yield x
+ 
+ 
+-def LoadEvents(directory: str) -> None:
++def _read_mapfile_rows(arch_dir: str) -> List[Tuple[str, str]]:
++  """Return (cpuid, model_relpath) pairs from arch_dir/mapfile.csv."""
++  mapfile = os.path.join(arch_dir, "mapfile.csv")
++  if not os.path.isfile(mapfile):
++    return []
++  rows: List[Tuple[str, str]] = []
++  with open(mapfile, encoding="utf-8") as f:
++    reader = csv.reader(f)
++    first = True
++    for row in reader:
++      if first:
++        first = False
++        continue
++      if not row or row[0].startswith("#") or len(row) < 3:
++        continue
++      rows.append((row[0], row[2]))
++  return rows
 +
-+$(INTEL_METRICS): pmu-events/intel_metrics.py $(GEN_METRIC_DEPS)
-+	$(call rule_mkdir)
-+	$(Q)$(call echo-cmd,gen)$(PYTHON) $< $(call model_name,$@) $(SRC_DIR) > $@
- 
-+$(INTEL_METRICGROUPS): pmu-events/intel_metrics.py $(GEN_METRIC_DEPS)
-+	$(call rule_mkdir)
-+	$(Q)$(call echo-cmd,gen)$(PYTHON) $< -metricgroups $(call model_name,$@) $(SRC_DIR) > $@
- endif
- 
- ifeq ($(JEVENTS_ARCH),$(filter $(JEVENTS_ARCH),arm64 all))
- # Generate ARM Json
--ARMS := $(shell ls -d pmu-events/arch/arm64/arm/*|grep -v cmn)
--ARM_METRICS = $(foreach x,$(ARMS),$(OUTPUT)$(x)/extra-metrics.json)
--ARM_METRICGROUPS = $(foreach x,$(ARMS),$(OUTPUT)$(x)/extra-metricgroups.json)
-+ARMS := $(shell $(JEVENTS_AWK) -F, 'NR > 1 && $$0 !~ /^$(pound)/ && NF >= 3 && $$3 ~ /^arm\// { print $$3 }' $(SRC_DIR)/arm64/mapfile.csv | sort -u)
-+ARM_METRICS := $(foreach x,$(ARMS),$(GEN_DIR)/arm64/$(x)/extra-metrics.json)
-+ARM_METRICGROUPS := $(foreach x,$(ARMS),$(GEN_DIR)/arm64/$(x)/extra-metricgroups.json)
- GEN_JSON += $(ARM_METRICS) $(ARM_METRICGROUPS)
- 
- $(ARM_METRICS): pmu-events/arm64_metrics.py $(GEN_METRIC_DEPS)
- 	$(call rule_mkdir)
--	$(Q)$(call echo-cmd,gen)$(PYTHON) $< $(call vendor_name,$@) $(call model_name,$@) pmu-events/arch > $@
-+	$(Q)$(call echo-cmd,gen)$(PYTHON) $< $(call vendor_name,$@) $(call model_name,$@) $(SRC_DIR) > $@
- 
- $(ARM_METRICGROUPS): pmu-events/arm64_metrics.py $(GEN_METRIC_DEPS)
- 	$(call rule_mkdir)
--	$(Q)$(call echo-cmd,gen)$(PYTHON) $< -metricgroups $(call vendor_name,$@) $(call model_name,$@) pmu-events/arch > $@
--
-+	$(Q)$(call echo-cmd,gen)$(PYTHON) $< -metricgroups $(call vendor_name,$@) $(call model_name,$@) $(SRC_DIR) > $@
- endif
- 
--ifeq ($(JEVENTS_ARCH),$(filter $(JEVENTS_ARCH),x86 all))
--# Generate Intel Json
--INTELS := $(shell ls -d pmu-events/arch/x86/*|grep -v amdzen|grep -v mapfile.csv)
--INTEL_METRICS = $(foreach x,$(INTELS),$(OUTPUT)$(x)/extra-metrics.json)
--INTEL_METRICGROUPS = $(foreach x,$(INTELS),$(OUTPUT)$(x)/extra-metricgroups.json)
--GEN_JSON += $(INTEL_METRICS) $(INTEL_METRICGROUPS)
-+# Track input file lists via write-if-changed manifests using GNU Make's
-+# $(file ...) built-in (avoids shell ARG_MAX limits). Updating the manifest
-+# ensures deleting or checking out older source files still triggers a rebuild,
-+# and passing the generated-file manifest to jevents.py ensures stale files in
-+# $(GEN_DIR) are never read.
-+define _jevents_nl
- 
--$(INTEL_METRICS): pmu-events/intel_metrics.py $(GEN_METRIC_DEPS)
--	$(call rule_mkdir)
--	$(Q)$(call echo-cmd,gen)$(PYTHON) $< $(call model_name,$@) pmu-events/arch > $@
- 
--$(INTEL_METRICGROUPS): pmu-events/intel_metrics.py $(GEN_METRIC_DEPS)
--	$(call rule_mkdir)
--	$(Q)$(call echo-cmd,gen)$(PYTHON) $< -metricgroups $(call model_name,$@) pmu-events/arch > $@
-+endef
- 
--endif
-+PMU_EVENTS_OUT_DIR := $(OUTPUT)pmu-events
-+$(PMU_EVENTS_OUT_DIR):
-+	$(Q)mkdir -p $@
- 
--OUT_DIR		:= $(OUTPUT)pmu-events/arch
-+GEN_JSON_REL := $(patsubst $(GEN_DIR)/%,%,$(sort $(GEN_JSON)))
-+JEVENTS_GEN_MANIFEST := $(OUTPUT)pmu-events/jevents-gen-files
-+JEVENTS_SRC_MANIFEST := $(OUTPUT)pmu-events/jevents-src-files
-+JEVENTS_EMPTY_SRC_MANIFEST := $(OUTPUT)pmu-events/jevents-empty-src-files
- 
--ifeq ($(OUTPUT),)
--OUT_JSON	:= $(SRC_JSON)
--ORPHAN_FILES	:=
--else
--# Things that need to be built in the OUTPUT directory. Note, ensure
--# there is a slash after the directory name so that it matches what
--# $(dir) gives in COPY_RULE.
--OUT_JSON	:= $(patsubst $(SRC_DIR)/%,$(OUT_DIR)/%,$(SRC_JSON))
--OUT_DIRS	:= $(sort $(patsubst %/,%,$(dir $(OUT_JSON))))
--
--# Things already in the OUTPUT directory
--CUR_OUT_JSON	:= $(shell [ -d $(OUT_DIR) ] && find $(OUT_DIR) -type f)
--
--# Things in the OUTPUT directory but shouldn't be there as computed by
--# OUT_JSON and GEN_JSON.
--
--ORPHAN_FILES	:= $(filter-out $(OUT_JSON) $(GEN_JSON),$(CUR_OUT_JSON))
--
--# Message for $(call echo-cmd,mkd). There is already a mkdir message
--# but it assumes $@ is a file to mkdir the directory for.
--quiet_cmd_mkd  = MKDIR   $@
--
--$(OUT_DIRS):
--	$(Q)$(call echo-cmd,mkd)mkdir -p $@
--
--# Explicitly generate rules to copy SRC_JSON files as $(dir) cannot
--# apply to $@ in a dependency. Exclude from the copy rules any that
--# look like they are copying generated json. This happens as a perf
--# build within the tools/perf directory will leave generated json
--# files within the tree, these then get picked up by SRC_JSON find.
--define COPY_RULE
--$(2): $(1) | $(3)
--	$$(Q)$$(call echo-cmd,cp)cp $(1) $(2)
--endef
--$(foreach src,$(SRC_JSON), \
--    $(eval dest := $(patsubst $(SRC_DIR)/%,$(OUT_DIR)/%,$(src))) \
--    $(eval ddir := $(patsubst %/,%,$(dir $(dest)))) \
--    $(if $(filter $(dest),$(GEN_JSON)),, \
--        $(eval $(call COPY_RULE,$(src),$(dest),$(ddir))) \
--    ) \
--)
-+_jevents_dry_run = $(or $(findstring n,$(firstword -$(MAKEFLAGS))),\
-+			$(findstring q,$(firstword -$(MAKEFLAGS))),\
-+			$(findstring t,$(firstword -$(MAKEFLAGS))))
 +
-+$(JEVENTS_GEN_MANIFEST): FORCE | $(PMU_EVENTS_OUT_DIR)
-+	$(if $(_jevents_dry_run),,$(file > $@.tmp,$(subst $(space),$(_jevents_nl),$(strip $(GEN_JSON_REL)))))@if cmp -s $@.tmp $@ 2>/dev/null; then \
-+		rm -f $@.tmp; \
-+	else \
-+		mv -f $@.tmp $@; \
-+	fi
++def MapfileVendorModels(arch_dir: str, model_rel: str) -> List[str]:
++  """Return model paths in arch_dir/mapfile.csv sharing model_rel's vendor.
 +
-+$(JEVENTS_SRC_MANIFEST): FORCE | $(PMU_EVENTS_OUT_DIR)
-+	$(if $(_jevents_dry_run),,$(file > $@.tmp,$(subst $(space),$(_jevents_nl),$(strip $(sort $(SRC_JSON))))))@if cmp -s $@.tmp $@ 2>/dev/null; then \
-+		rm -f $@.tmp; \
-+	else \
-+		mv -f $@.tmp $@; \
-+	fi
++  For vendor-subdirectory architectures (e.g. arm64 "arm/neoverse-n1"),
++  matches models under the same vendor directory prefix. For flat
++  architectures (e.g. x86 "skylake" or "amdzen4"), matches models whose
++  CPUID prefix (e.g. "GenuineIntel" or "AuthenticAMD") matches model_rel.
++  """
++  rows = _read_mapfile_rows(arch_dir)
++  if not rows:
++    return []
++  if "/" in model_rel:
++    vendor_prefix = model_rel.split("/", 1)[0] + "/"
++    return sorted({m for _, m in rows if m.startswith(vendor_prefix)})
++  vendors = {cpuid.split("-", 1)[0] for cpuid, m in rows if m == model_rel}
++  if not vendors:
++    return []
++  return sorted({m for cpuid, m in rows if cpuid.split("-", 1)[0] in vendors})
++
++
++def _load_event_names_in_dir(path_root: str) -> Set[str]:
++  """Collect EventName/ArchStdEvent entries from valid JSON files under path_root."""
++  events: Set[str] = set()
++  for root, dirs, files in os.walk(path_root):
++    dirs[:] = [d for d in dirs if IsValidDirName(d)]
++    for filename in files:
++      for x in _iter_event_dicts(root, filename):
++        if "EventName" in x:
++          events.add(x["EventName"])
++        elif "ArchStdEvent" in x:
++          events.add(x["ArchStdEvent"])
++  return events
++
++
++def LoadAllModelEvents(arch_dir: str,
++                       model_rel: Optional[str] = None) -> Set[str]:
++  """Collect all event names across relevant models under arch_dir.
++
++  When model_rel is given and arch_dir/mapfile.csv lists models for that
++  vendor, only those vendor model directories are scanned (avoiding loading
++  AMD models on Intel and vice versa). Otherwise scans all of arch_dir.
++  """
++  if model_rel:
++    models = MapfileVendorModels(arch_dir, model_rel)
++    if models:
++      events: Set[str] = set()
++      for model in models:
++        model_dir = os.path.join(arch_dir, model)
++        if os.path.isdir(model_dir):
++          events |= _load_event_names_in_dir(model_dir)
++      return events
++  return _load_event_names_in_dir(arch_dir)
++
++
++def LoadEvents(directory: str,
++               preloaded_all_events: Optional[Set[str]] = None) -> None:
+   """Populate a global set of all known events for the purpose of validating Event names"""
+   global all_events
+   global all_events_all_models
++  all_pmus.clear()
++  experimental_events.clear()
+   all_events = {
+       "context\\-switches",
+       "cpu\\-cycles",
+@@ -91,15 +168,20 @@ def LoadEvents(directory: str) -> None:
+           experimental_events.add(x["EventName"])
+       elif "ArchStdEvent" in x:
+         all_events.add(x["ArchStdEvent"])
+-  all_events_all_models = all_events.copy()
+-  for root, dirs, files in os.walk(directory + ".."):
+-    dirs[:] = [d for d in dirs if IsValidDirName(d)]
+-    for filename in files:
+-      for x in _iter_event_dicts(root, filename):
+-        if "EventName" in x:
+-          all_events_all_models.add(x["EventName"])
+-        elif "ArchStdEvent" in x:
+-          all_events_all_models.add(x["ArchStdEvent"])
++  if preloaded_all_events is not None:
++    all_events_all_models = all_events | preloaded_all_events
++  else:
++    norm_dir = os.path.normpath(directory)
++    parent = os.path.dirname(norm_dir)
++    grandparent = os.path.dirname(parent)
++    if os.path.isfile(os.path.join(parent, "mapfile.csv")):
++      model_rel = os.path.basename(norm_dir)
++      all_events_all_models = all_events | LoadAllModelEvents(parent, model_rel)
++    elif os.path.isfile(os.path.join(grandparent, "mapfile.csv")):
++      model_rel = f"{os.path.basename(parent)}/{os.path.basename(norm_dir)}"
++      all_events_all_models = all_events | LoadAllModelEvents(grandparent, model_rel)
++    else:
++      all_events_all_models = all_events | LoadAllModelEvents(parent)
  
--endif # ifneq ($(OUTPUT),)
-+$(JEVENTS_EMPTY_SRC_MANIFEST): FORCE | $(PMU_EVENTS_OUT_DIR)
-+	$(if $(_jevents_dry_run),,$(file > $@.tmp,$(subst $(space),$(_jevents_nl),$(strip $(sort $(SRC_COMMON_TEST))))))@if cmp -s $@.tmp $@ 2>/dev/null; then \
-+		rm -f $@.tmp; \
-+	else \
-+		mv -f $@.tmp $@; \
-+	fi
  
- JEVENTS_PY	=  pmu-events/jevents.py
- METRIC_PY	=  pmu-events/metric.py
-@@ -200,41 +208,27 @@ $(METRIC_TEST_LOG): $(METRIC_TEST_PY) $(METRIC_PY)
- TEST_EMPTY_PMU_EVENTS_C = $(OUTPUT)pmu-events/test-empty-pmu-events.c
- EMPTY_PMU_EVENTS_TEST_LOG = $(OUTPUT)pmu-events/empty-pmu-events.log
+ def CheckPmu(name: str) -> bool:
+@@ -761,6 +843,30 @@ def JsonEncodeMetricGroupDescriptions(x: MetricGroup):
+   return json.dumps(x.ToMetricGroupDescriptions(), indent=2)
  
--$(TEST_EMPTY_PMU_EVENTS_C): $(OUT_JSON) $(GEN_JSON) $(JEVENTS_PY) $(METRIC_PY)
-+$(TEST_EMPTY_PMU_EVENTS_C): $(SRC_COMMON_TEST) $(LEGACY_CACHE_JSON) $(JEVENTS_EMPTY_SRC_MANIFEST) $(JEVENTS_PY) $(METRIC_PY)
- 	$(call rule_mkdir)
--	$(Q)$(call echo-cmd,gen)$(PYTHON) $(JEVENTS_PY) none none $(OUTPUT)pmu-events/arch $@
-+	$(Q)$(call echo-cmd,gen)$(PYTHON) $(JEVENTS_PY) --gen-dir $(GEN_DIR) \
-+            --gen-file common/common/legacy-cache.json none none $(SRC_DIR) $@
  
- $(EMPTY_PMU_EVENTS_TEST_LOG): $(EMPTY_PMU_EVENTS_C) $(TEST_EMPTY_PMU_EVENTS_C)
- 	$(call rule_mkdir)
- 	$(Q)$(call echo-cmd,test)diff -u $^ 2> $@ || (cat $@ && false)
++def _atomic_write_text(path: str, content: str) -> None:
++  """Write content to path atomically via a sibling temporary file."""
++  tmp_path = f'{path}.tmp.{os.getpid()}'
++  try:
++    with open(tmp_path, 'w', encoding='utf-8') as f:
++      f.write(content)
++    os.replace(tmp_path, path)
++  except BaseException:
++    if os.path.exists(tmp_path):
++      os.unlink(tmp_path)
++    raise
++
++
++def WriteMetricsOutput(output_dir: str, rel_model_dir: str,
++                       all_metrics: MetricGroup) -> None:
++  """Write extra-metrics.json and extra-metricgroups.json for a model."""
++  model_out = os.path.join(output_dir, rel_model_dir)
++  os.makedirs(model_out, exist_ok=True)
++  _atomic_write_text(os.path.join(model_out, 'extra-metrics.json'),
++                     JsonEncodeMetric(all_metrics) + '\n')
++  _atomic_write_text(os.path.join(model_out, 'extra-metricgroups.json'),
++                     JsonEncodeMetricGroupDescriptions(all_metrics) + '\n')
++
++
+ class _RewriteIfExpToSelect(ast.NodeTransformer):
+   """Transformer to convert if-else nodes to Select expressions."""
  
--
- # Dependencies for jevents.py
--JEVENTS_DEPS := $(OUT_JSON) $(GEN_JSON) $(JEVENTS_PY) $(METRIC_PY) $(EMPTY_PMU_EVENTS_TEST_LOG) $(METRIC_TEST_LOG) $(JEVENTS_FLAGS_FILE)
--
--# If there are orphaned files remove them.
--ifneq ($(strip $(ORPHAN_FILES)),)
--.PHONY: prune_orphans
--
--# Message for $(call echo-cmd,rm). Generally cleaning files isn't part
--# of a build step.
--quiet_cmd_rm = RM      ...$(words $^) orphan file(s)...
--
--# The list of files can be long. Remove the $(OUT_DIR)/ prefix, and
--# restore it with printf, to prevent "Argument list too long"
--# (see scripts/Makefile.clean).
--prune_orphans: $(ORPHAN_FILES)
--	$(Q)$(call echo-cmd,rm)printf '$(OUT_DIR)/%s ' $(patsubst $(OUT_DIR)/%,%,$(ORPHAN_FILES)) | xargs rm -f
--
--JEVENTS_DEPS += prune_orphans
--endif
-+JEVENTS_DEPS := $(SRC_JSON) $(GEN_JSON) $(JEVENTS_SRC_MANIFEST) $(JEVENTS_GEN_MANIFEST) \
-+		$(JEVENTS_PY) $(METRIC_PY) $(EMPTY_PMU_EVENTS_TEST_LOG) $(METRIC_TEST_LOG) \
-+		$(JEVENTS_FLAGS_FILE)
+diff --git a/tools/perf/pmu-events/metric_test.py b/tools/perf/pmu-events/metric_test.py
+index 8acfe4652b55..6fe53a9dc824 100755
+--- a/tools/perf/pmu-events/metric_test.py
++++ b/tools/perf/pmu-events/metric_test.py
+@@ -1,9 +1,15 @@
+ #!/usr/bin/env python3
+ # SPDX-License-Identifier: (LGPL-2.1 OR BSD-2-Clause)
++import os
++import tempfile
+ import unittest
++import metric
+ from metric import Constant
+ from metric import Event
+ from metric import Expression
++from metric import LoadAllModelEvents
++from metric import LoadEvents
++from metric import MapfileVendorModels
+ from metric import ParsePerfJson
+ from metric import RewriteMetricsInTermsOfOthers
  
- # Finally, the rule to build pmu-events.c using jevents.py. All test
- # and inputs are dependencies.
- $(PMU_EVENTS_C): $(JEVENTS_DEPS)
- 	$(call rule_mkdir)
- 	$(Q)$(call echo-cmd,gen)$(PYTHON) $(JEVENTS_PY) --compress=$(JEVENTS_COMPRESS_ARG) \
--            $(JEVENTS_ARCH) $(JEVENTS_MODEL) $(OUT_DIR) $(PMU_EVENTS_C) $(PMU_EVENTS_STRING_C)
-+            --gen-dir $(GEN_DIR) --gen-manifest $(JEVENTS_GEN_MANIFEST) \
-+            $(JEVENTS_ARCH) $(JEVENTS_MODEL) $(SRC_DIR) $(PMU_EVENTS_C) $(PMU_EVENTS_STRING_C)
+@@ -168,5 +174,64 @@ class TestMetricExpressions(unittest.TestCase):
+     self.assertEqual(RewriteMetricsInTermsOfOthers(before), after)
+     Expression.__eq__ = None
  
- $(PMU_EVENTS_STRING_C): $(PMU_EVENTS_C)
- 	@:
++  def test_MapfileVendorScoping(self):
++    with tempfile.TemporaryDirectory() as tmp:
++      x86 = os.path.join(tmp, 'x86')
++      for d in ('amdzen1', 'amdzen2', 'skylake', 'icelake'):
++        os.makedirs(os.path.join(x86, d))
++      with open(os.path.join(x86, 'mapfile.csv'), 'w', encoding='utf-8') as f:
++        f.write('Family-model,Version,Filename,EventType\n')
++        f.write('AuthenticAMD-23-01,v1,amdzen1,core\n')
++        f.write('AuthenticAMD-23-31,v1,amdzen2,core\n')
++        f.write('GenuineIntel-6-4E,v1,skylake,core\n')
++        f.write('GenuineIntel-6-6A,v1,icelake,core\n')
++      with open(os.path.join(x86, 'amdzen1', 'core.json'), 'w', encoding='utf-8') as f:
++        f.write('[{"EventName": "AMD_EVT_1", "Unit": "amd_pmu", "Experimental": "1"}]\n')
++      with open(os.path.join(x86, 'amdzen2', 'core.json'), 'w', encoding='utf-8') as f:
++        f.write('[{"EventName": "AMD_EVT_2"}]\n')
++      with open(os.path.join(x86, 'skylake', 'core.json'), 'w', encoding='utf-8') as f:
++        f.write('[{"EventName": "INTEL_EVT_1", "Unit": "intel_pmu"}]\n')
++      with open(os.path.join(x86, 'icelake', 'core.json'), 'w', encoding='utf-8') as f:
++        f.write('[{"EventName": "INTEL_EVT_2"}]\n')
++
++      self.assertEqual(MapfileVendorModels(x86, 'amdzen1'), ['amdzen1', 'amdzen2'])
++      self.assertEqual(MapfileVendorModels(x86, 'skylake'), ['icelake', 'skylake'])
++      self.assertEqual(LoadAllModelEvents(x86, 'amdzen1'), {'AMD_EVT_1', 'AMD_EVT_2'})
++      self.assertEqual(LoadAllModelEvents(x86, 'skylake'), {'INTEL_EVT_1', 'INTEL_EVT_2'})
++
++      arm64 = os.path.join(tmp, 'arm64')
++      for d in ('arm/neoverse-n1', 'arm/neoverse-v1', 'ampere/ampereone'):
++        os.makedirs(os.path.join(arm64, d))
++      with open(os.path.join(arm64, 'mapfile.csv'), 'w', encoding='utf-8') as f:
++        f.write('MIDR,Version,JSON/file/pathname,Type\n')
++        f.write('0x410fd0c0,v1,arm/neoverse-n1,core\n')
++        f.write('0x410fd400,v1,arm/neoverse-v1,core\n')
++        f.write('0xc00fac30,v1,ampere/ampereone,core\n')
++      self.assertEqual(
++          MapfileVendorModels(arm64, 'arm/neoverse-n1'),
++          ['arm/neoverse-n1', 'arm/neoverse-v1'])
++
++      saved = (metric.all_events, metric.all_events_all_models,
++               set(metric.all_pmus), set(metric.experimental_events))
++      try:
++        LoadEvents(os.path.join(x86, 'amdzen1'))
++        self.assertIn('AMD_EVT_2', metric.all_events_all_models)
++        self.assertNotIn('INTEL_EVT_1', metric.all_events_all_models)
++        self.assertIn('amd_pmu', metric.all_pmus)
++        self.assertIn('AMD_EVT_1', metric.experimental_events)
++
++        LoadEvents(os.path.join(x86, 'skylake'))
++        self.assertIn('INTEL_EVT_2', metric.all_events_all_models)
++        self.assertNotIn('AMD_EVT_1', metric.all_events_all_models)
++        self.assertNotIn('amd_pmu', metric.all_pmus)
++        self.assertIn('intel_pmu', metric.all_pmus)
++        self.assertEqual(metric.experimental_events, set())
++      finally:
++        metric.all_events, metric.all_events_all_models = saved[0], saved[1]
++        metric.all_pmus.clear()
++        metric.all_pmus.update(saved[2])
++        metric.experimental_events.clear()
++        metric.experimental_events.update(saved[3])
++
+ if __name__ == '__main__':
+   unittest.main()
 -- 
 2.56.1.915.g69d5ec7298-goog
 
