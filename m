@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796583705;
-	b=4PqvqZiPf3VtkgLfpnm4JTb9bZ4W3WMN0V+N8i4hQoK1buIKCoQZh7UgUEW0BLwp1LVu
-	 iCzrnuFoQTBb1vpTD3pmFkMxycz6LHtsMFoLMffIe1JCYojjrgCjioyJslROg6XcNpQdH
-	 /PWi5Tei408KK/ICt2hO7sWVM/aaFYUcVLQj2uybraf3Lx6N2gK3uqDxplsrdZ1s/HUjq
-	 9JWruCm7JBW1O4jz3GA3UI5eu3jLzURiQEn6ee3VGeS+Md1ULyzUY2C57bx/VmyOCGOCq
-	 87In+mDLKUFyTh+k51J4cKOtKUW8yDYgXMghVokODLMU+4Nk2VU+NAt5Ue13NDaWRWw==
+	t=1796583711;
+	b=a+eJlELYwq9OYSaZPUmqfh/y0uR6IZ6g3JpgZDYz60CYtUlpT9CKOhwY2aSw+yMJgmhb
+	 ORTTmpG0sikwYOM58gT3OPdLajQjDRLslbaW+IzfCZb3iT5ii6woow5NpwdRL/o0pKgRT
+	 42tKjvMHt+Cdsre5K8OcjL0+m6BjxXy3QbF8Ff9I+zw5ZQMb4qRbwZqg35BaQGmu7xKnC
+	 Rry/uQSU5foO5Vx9aeEIB1jmsXtqsyvedl267U8ABwfMXBbKR/gj1wto/EnFdJttWJWnq
+	 FHDX5BIxjOPJdRhvHLa50CxOYGp1B/MwyrnLPV6bb+v4i+OteUGWq4zHZTxfMf08SJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796583705;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796583711;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=KNZc4ujeRW152W/99XVbcnhDqlUZNE7Q61Pi2BRWHtA=;
-	b=yAcsyccE3hdvl5GSMK013OIQbV+8bCYUB1CMvg6VJuuxwYIgEVwW3ibwfv60wS5A6Tdf
-	 9MzecE1KowTNlE3UdIGAJLoEl5DHvoMZAg/WRFp/31btBWbf4jct0Id22t4Jzmap8/S48
-	 nrBUiBx+48enNYWK3MgLDy1rF8A1r/ARR1l9cmFR4rBmKKmd6N4xqEEwAByN3FnAYKAom
-	 1lqSLugRZyRoppg2ZMJYnxJ/8SDY9rlFmwjIHrdpUuZgg2K8xFrLiKrB20mki/HfEO9jb
-	 eQfharHu8jTMvDzo4o41Iy9iax4+CyqDepytlDr9nfX3IyBZBASoggleg7qRcYAMmkg==
+	bh=3cWLGH9Q32QTW982n7c9m2Redj0dYzZZI8iGLZ9bQzs=;
+	b=SIdAFx7KSWRgy2JntFb0RfOANuFiHR4fZfWybMVPkyJmrqSkGTEV8+4aL9wqTUK4IaUs
+	 Os6xyh/E0abWz0Z52kZ8sUzZ1qOFEHP+2EsqUaL/B+hWe70WiyQUiUALjliqJsZuYKvTe
+	 g4L1v8GiGKn5iZ9ypwUEPQLM6+K2vyoslY3ULaOQ+jSd4vKZmfe9k6byu9leQ99BmUTKP
+	 4iJDeIrT0u4rmbio2uz1gEG8GMXzlpN5w6M9EoJmtY5BJ0WHADLW9vI6HD40hpXVP3oqw
+	 SjOI34x4Tw6WOX8UsezGCEY5f4o8aVs0wK5Zwb46lh7jEVcaltkkEBM1iNyzw3vxAbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hqQYy+bs;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Navnk0s8;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA09606A321
-	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 19:01:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FA09606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 774C5606A321
+	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 19:01:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 774C5606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hqQYy+bs
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-382af5cfc58so7437208eec.0
-        for <linux-perf-users@vger.kernel.org>; Sun, 06 Dec 2026 11:01:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Navnk0s8
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-387504b29bfso8130141eec.1
+        for <linux-perf-users@vger.kernel.org>; Sun, 06 Dec 2026 11:01:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796583704; x=1797188504; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796583710; x=1797188510; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KNZc4ujeRW152W/99XVbcnhDqlUZNE7Q61Pi2BRWHtA=;
-        b=hqQYy+bskh//PaKaxJaudKMZEGTczd+h+VPZz/ntKRz/Lw7G6Pa/JVOtTZEFo477BR
-         sHEN83xZ/RZUXTA3VRoL0Y5CggiUiefDauN4SQVj+QuDX3aQH+lZ+XhKy6xV3eypvdPm
-         zO9cO47+hbBI/mPK/EC/Pzko60apjZaH+VOS9/G5PnwTbNHUFpbYucLS8EQaPHh1Sbxy
-         YnzrVxfrzw0YATulVDjT+5e8uNo1zieBV4WHJ7VNGNIIl1db7CnN5lGh1E5VhiwKlstZ
-         3ABlY1n/ualG5T882UCw1yOvmu30gj0SpbNbRofNZOR2WqIpFU7/4cP1WOXRpDSe03QY
-         IxqA==
+        bh=3cWLGH9Q32QTW982n7c9m2Redj0dYzZZI8iGLZ9bQzs=;
+        b=Navnk0s84Dx1q6DnFj7z1qP6ywOKALLRGR3g/VGOR/Ht6L79+t4WWDc5ylfdAf1Ac+
+         t8pHwRpHXfnPB+qG9JIErKav1vaC5ceAOPxRBDh/bYWiWe6NBc0VfJRmpByv8NitNnie
+         HJvafdK5QK5cC1Sx8LA7869kmvNPx+9wGwrc5n4P5syQEfCG3vRSYTJ0oyRJUjn/jnWD
+         2cJrPjdvtXBqpSrdu4RsV4aaia6Qrzq5AciPImjyHIJrbgBW6j1yFmfJccO7WdEj+vtf
+         6fBIsA97j1jC8N3toxIBaFsROubVWfMujxPdgg8xtHCpUwjYsFvbjg76sqJg9FZqG24K
+         EemA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796583704; x=1797188504;
+        d=1e100.net; s=20260707; t=1796583710; x=1797188510;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KNZc4ujeRW152W/99XVbcnhDqlUZNE7Q61Pi2BRWHtA=;
-        b=lvsBkmE1B2jp96mrs/4kjKiIxby8pVGDU5fCi686+FzHV8ntARdNDj9rIZ8G/C9M4J
-         6/oufiZc5KXh4R8aOpNeDfpO44OnVauDFM6WPw9TS+s0/OM1MVXJY+OfgffYcY778DNi
-         TU6Fw9tmZ0vv4sBjcuumbW+Ytnn8uNsdN8SQ8aW9YRWdI0S4ltQWAIKYjdoMhPJSWOyN
-         iA7xFBbu6n/rm+p1Q5bHZ/HorImpNgKdS7Vgs0aRFuV+y/u/GN0JzCosEo/Y4FOwh+1u
-         O564a41/fpspJLWUm4VKG7aNu3d7CW1o2XZHIDp0Wt77oZod3S6cpskW5xTf35dW3R20
-         r64g==
-X-Forwarded-Encrypted: i=1; AL+hErHTY7V00F35yWn7YMjWGvN++1VINUt+r1v6zNSpMFSKkra9qtRX153To34QTpbxsyVhBGi92YC7nUrjIA0hQxl4@vger.kernel.org
-X-Gm-Message-State: AB4q+uF3XUPwNKbELDAFOlr+ajsL7j28kgu0j/125QXQQytLw+ZJvC07
-	EawDCe59MGLLmYvgOjH/mOWpiH+o/gx0MZdyoMi/XzqMIPT1GcFzzN0s6P6ZCOyyup2axCvPHjY
-	hSNj46R0Zhw==
-X-Received: from dybmf7.prod.google.com ([2002:a05:7301:907:b0:386:d33:70e9])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:4d0e:b0:387:1be3:2c1b
- with SMTP id 5a478bee46e88-387521958e9mr8156513eec.15.1796583703818; Sun, 06
- Dec 2026 11:01:43 -0800 (PST)
-Date: Sun,  6 Dec 2026 11:00:51 -0800
+        bh=3cWLGH9Q32QTW982n7c9m2Redj0dYzZZI8iGLZ9bQzs=;
+        b=JP7v8DM8v0RBW1oFpMtrRKXi1WT/tx64oBGotGc9ZEs+EKGYOzwk+iCAHM33bf0VxK
+         dLJJ6KBRcniLXhup6yFXjEcJeviybj/V4w5JDO0j57VMl6LYIWnSL4nUoArmxOjL5GYk
+         Z062269BFrJhJFn3a5ounnfUF/2b/99PgUq+l5USNYW7wmGOEvJH/atP15nAH7w9TXNR
+         +5NEZUigOSL83n2s0jzmWtYMuCT93WxwUPutE3kuuCU7lBYmdbh2oKMlxNxT9Lq7BBz7
+         gxATqq/nZ6Q2m4ExPXxFS2hWDMw4cn55jMmyH5IyFf39+zgB8eaTUst157fJBPDfHH3D
+         SXiA==
+X-Forwarded-Encrypted: i=1; AL+hErGCTsx5uykUi2ldYXe7AHdtrzd6YEY1UYkrNne8TMGbxoW7kk6EkcyUotM0yFhtg1xvA15WMzKMbkvd2eqhsiAF@vger.kernel.org
+X-Gm-Message-State: AB4q+uFvNUFPXKx+q5W1Jm10klMe6ch8W/Ql6TsxwG3E0vgFzN0CpFtC
+	jg8pSfu6Iy29C/QC5Gyn36vxgyZB94UrnylKB0yB6nSIYHA/PWXyhMDssGFjQm3KLKQFhNO8Dvc
+	yPQvUQRBpPA==
+X-Received: from dycmb8-n2.prod.google.com ([2002:a05:693c:20c8:20b0:387:717e:6b6f])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:6f88:b0:385:cf42:9b9b
+ with SMTP id 5a478bee46e88-387520dbabamr9626785eec.8.1796583709328; Sun, 06
+ Dec 2026 11:01:49 -0800 (PST)
+Date: Sun,  6 Dec 2026 11:00:52 -0800
 In-Reply-To: <20261206190053.3584-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261206190053.3584-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206190053.3584-11-irogers@google.com>
-Subject: [PATCH v12 10/12] perf session: Use session allocation wrappers in
- unlocked paths
+Message-ID: <20261206190053.3584-12-irogers@google.com>
+Subject: [PATCH v12 11/12] perf test symbols: Add session allocation wrapper
+ and lock contention tests
 From: Ian Rogers <irogers@google.com>
 To: Namhyung Kim <namhyung@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
 	Alireza Haghdoost <haghdoost@uber.com>, Ian Rogers <irogers@google.com>
@@ -94,206 +94,217 @@ Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Connect perf_session__shrink() and the session-scoped allocation wrappers
-to unlocked, unambiguous allocation-failure paths during sample and DSO
-processing:
-- dso_cache__populate(): runs after dso_cache_io() releases dso__lock(),
-  using perf_session__zalloc() for 4KB DSO data cache pages.
-- dsos__findnew_id(): after releasing dsos->lock on NULL return, shrinks
-  the owning session and retries once.
-- hist_entry__new() and hist_entry__init(): uses perf_session__shrink()
-  and perf_session__{malloc,calloc,strdup}() for histogram entries and
-  their auxiliary allocations.
-- machine__findnew_thread(): shrinks the owning session and retries once
-  on NULL return.
-
-Locked symbol/DSO insertion paths (such as dso__load(),
-__symbols__insert*(), and __dsos__add()) are intentionally not wired
-here so callers always satisfy the unlocked precondition of
-perf_session__shrink().
+Add test_session_alloc_shrink() to tools/perf/tests/symbols.c covering:
+- machine__session() and dso__session() resolution.
+- perf_session__malloc(), zalloc(), calloc(), realloc(), and strdup().
+- perf_session__shrink() eviction of unreferenced DSOs.
+- Multithreaded contention between unlocked perf_session__shrink() and a
+  worker thread exercising dso__find_binary_type() and
+  dso__named_symbols() (acquiring dso__data_open_lock and dso__lock()).
+- perf_session__e_machine() -> threads__for_each_thread() multithreaded
+  shard lookup without self-deadlock.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/dso.c     |  4 +++-
- tools/perf/util/dsos.c    |  8 ++++++++
- tools/perf/util/hist.c    | 43 ++++++++++++++++++++++++++++++++++-----
- tools/perf/util/machine.c |  8 +++++++-
- 4 files changed, 56 insertions(+), 7 deletions(-)
+ tools/perf/tests/symbols.c | 164 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 164 insertions(+)
 
-diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index 8e00dcda8f5a..970691ee819d 100644
---- a/tools/perf/util/dso.c
-+++ b/tools/perf/util/dso.c
-@@ -30,6 +30,7 @@
- #include "map.h"
- #include "namespaces.h"
- #include "path.h"
+diff --git a/tools/perf/tests/symbols.c b/tools/perf/tests/symbols.c
+index 674d08fb7af9..9ed51b318097 100644
+--- a/tools/perf/tests/symbols.c
++++ b/tools/perf/tests/symbols.c
+@@ -8,6 +8,8 @@
+ #include <errno.h>
+ #include <inttypes.h>
+ #include <limits.h>
++#include <pthread.h>
++#include <stdatomic.h>
+ #include <stdbool.h>
+ #include <stddef.h>
+ #include <stdio.h>
+@@ -19,6 +21,7 @@
+ #include "dso.h"
+ #include "env.h"
+ #include "machine.h"
 +#include "session.h"
  #include "srcline.h"
- #include "string2.h"
+ #include "thread.h"
  #include "symbol.h"
-@@ -1236,10 +1237,11 @@ static struct dso_cache *dso_cache__populate(struct dso *dso,
- 					     u64 offset, ssize_t *ret)
- {
- 	u64 cache_offset = offset & DSO__DATA_CACHE_MASK;
-+	struct perf_session *session = machine ? machine__session(machine) : dso__session(dso);
- 	struct dso_cache *cache;
- 	struct dso_cache *old;
- 
--	cache = zalloc(sizeof(*cache) + DSO__DATA_CACHE_SIZE);
-+	cache = perf_session__zalloc(session, sizeof(*cache) + DSO__DATA_CACHE_SIZE);
- 	if (!cache) {
- 		*ret = -ENOMEM;
- 		return NULL;
-diff --git a/tools/perf/util/dsos.c b/tools/perf/util/dsos.c
-index 7d240dc02f36..e69720abc6be 100644
---- a/tools/perf/util/dsos.c
-+++ b/tools/perf/util/dsos.c
-@@ -2,6 +2,8 @@
- #include "debug.h"
- #include "dsos.h"
- #include "dso.h"
-+#include "machine.h"
-+#include "session.h"
- #include "util.h"
- #include "vdso.h"
- #include <errno.h>
-@@ -360,6 +362,12 @@ struct dso *dsos__findnew_id(struct dsos *dsos, const char *name, const struct d
- 	down_write(&dsos->lock);
- 	dso = __dsos__findnew_id(dsos, name, id);
- 	up_write(&dsos->lock);
-+	if (!dso && dsos->machine &&
-+	    perf_session__shrink(machine__session(dsos->machine)) > 0) {
-+		down_write(&dsos->lock);
-+		dso = __dsos__findnew_id(dsos, name, id);
-+		up_write(&dsos->lock);
-+	}
- 	return dso;
+@@ -320,6 +323,163 @@ static int test_dsos_shrink(void)
+ 	return ret;
  }
  
-diff --git a/tools/perf/util/hist.c b/tools/perf/util/hist.c
-index 3b5d4e13a96b..ad5744d18b85 100644
---- a/tools/perf/util/hist.c
-+++ b/tools/perf/util/hist.c
-@@ -5,7 +5,9 @@
- #include "build-id.h"
- #include "hist.h"
- #include "kvm-stat.h"
-+#include "machine.h"
- #include "map.h"
-+#include "maps.h"
- #include "map_symbol.h"
- #include "branch.h"
- #include "mem-events.h"
-@@ -524,16 +526,45 @@ struct hist_entry *hists__get_entry(struct hists *hists, int idx)
-  * histogram, sorted on item, collects periods
-  */
- 
-+static struct perf_session *hist_entry__session(const struct hist_entry *he)
++struct shrink_lock_race_args {
++	struct dso *dso;
++	atomic_bool stop;
++};
++
++static void *shrink_lock_race_worker(void *arg)
 +{
-+	struct maps *maps;
++	struct shrink_lock_race_args *args = arg;
 +
-+	if (!he)
-+		return NULL;
-+
-+	if (he->ms.map) {
-+		struct dso *dso = map__dso(he->ms.map);
-+		struct perf_session *session = dso__session(dso);
-+
-+		if (session)
-+			return session;
-+	}
-+
-+	maps = he->thread ? thread__maps(he->thread) : NULL;
-+	if (maps) {
-+		struct machine *machine = maps__machine(maps);
-+		struct perf_session *session = machine__session(machine);
-+
-+		if (session)
-+			return session;
++	while (!atomic_load_explicit(&args->stop, memory_order_relaxed)) {
++		mutex_lock(dso__lock(args->dso));
++		RC_CHK_ACCESS(args->dso)->bintype_searched = 0;
++		mutex_unlock(dso__lock(args->dso));
++		dso__find_binary_type(args->dso);
++		(void)dso__named_symbols(args->dso);
 +	}
 +
 +	return NULL;
 +}
 +
- static int hist_entry__init(struct hist_entry *he,
- 			    struct hist_entry *template,
- 			    bool sample_self,
- 			    size_t callchain_size)
- {
-+	struct perf_session *session = hist_entry__session(template);
++static int test_session_alloc_shrink(void)
++{
++	struct perf_session *session = zalloc(sizeof(*session));
++	struct dso *dso;
++	struct thread *th;
++	pid_t pid = getpid();
++	char *p1 = NULL, *p2 = NULL, *p3 = NULL, *s = NULL, *tmp;
++	int ret = TEST_FAIL;
 +
- 	*he = *template;
- 	he->callchain_size = callchain_size;
- 
- 	if (symbol_conf.cumulate_callchain) {
--		he->stat_acc = malloc(sizeof(he->stat));
-+		he->stat_acc = perf_session__malloc(session, sizeof(he->stat));
- 		if (he->stat_acc == NULL)
- 			return -ENOMEM;
- 		memcpy(he->stat_acc, &he->stat, sizeof(he->stat));
-@@ -551,7 +582,7 @@ static int hist_entry__init(struct hist_entry *he,
- 		 * sample__resolve_bstack() and will be freed after
- 		 * adding new entries.  So we need to save a copy.
- 		 */
--		he->branch_info = malloc(sizeof(*he->branch_info));
-+		he->branch_info = perf_session__malloc(session, sizeof(*he->branch_info));
- 		if (he->branch_info == NULL)
- 			goto err;
- 
-@@ -580,14 +611,14 @@ static int hist_entry__init(struct hist_entry *he,
- 	}
- 
- 	if (he->srcline && he->srcline != SRCLINE_UNKNOWN) {
--		he->srcline = strdup(he->srcline);
-+		he->srcline = perf_session__strdup(session, he->srcline);
- 		if (he->srcline == NULL)
- 			goto err_rawdata;
- 	}
- 
- 	if (symbol_conf.res_sample) {
--		he->res_samples = calloc(symbol_conf.res_sample,
--					sizeof(struct res_sample));
-+		he->res_samples = perf_session__calloc(session, symbol_conf.res_sample,
-+						       sizeof(struct res_sample));
- 		if (!he->res_samples)
- 			goto err_srcline;
- 	}
-@@ -653,6 +684,8 @@ static struct hist_entry *hist_entry__new(struct hist_entry *template,
- 		callchain_size = sizeof(struct callchain_root);
- 
- 	he = ops->new(callchain_size);
-+	if (!he && perf_session__shrink(hist_entry__session(template)) > 0)
-+		he = ops->new(callchain_size);
- 	if (he) {
- 		err = hist_entry__init(he, template, sample_self, callchain_size);
- 		if (err) {
-diff --git a/tools/perf/util/machine.c b/tools/perf/util/machine.c
-index de6fb5bf4b76..59a66eeee396 100644
---- a/tools/perf/util/machine.c
-+++ b/tools/perf/util/machine.c
-@@ -21,6 +21,7 @@
- #include "mem-info.h"
- #include "namespaces.h"
- #include "path.h"
-+#include "session.h"
- #include "srcline.h"
- #include "symbol.h"
- #include "synthetic-events.h"
-@@ -609,7 +610,12 @@ static struct thread *__machine__findnew_thread(struct machine *machine,
- 
- struct thread *machine__findnew_thread(struct machine *machine, pid_t pid, pid_t tid)
- {
--	return __machine__findnew_thread(machine, pid, tid, /*create=*/true);
-+	struct thread *th = __machine__findnew_thread(machine, pid, tid, /*create=*/true);
++	if (!session)
++		return TEST_FAIL;
 +
-+	if (!th && perf_session__shrink(machine__session(machine)) > 0)
-+		th = __machine__findnew_thread(machine, pid, tid, /*create=*/true);
++	perf_env__init(&session->header.env);
++	if (machines__init(&session->machines, session))
++		goto out;
++	session->machines.host.env = &session->header.env;
++	if (machine__session(&session->machines.host) != session) {
++		pr_debug("machine__session did not return owning session!\n");
++		goto out;
++	}
 +
-+	return th;
- }
++	dso = machine__findnew_dso(&session->machines.host, "/tmp/perf_test_session_dso");
++	if (!dso)
++		goto out;
++	if (dso__session(dso) != session) {
++		pr_debug("dso__session did not return owning session!\n");
++		dso__put(dso);
++		goto out;
++	}
++	dso__put(dso);
++
++	p1 = perf_session__malloc(session, 64);
++	p2 = perf_session__zalloc(session, 64);
++	p3 = perf_session__calloc(session, 4, 16);
++	s = perf_session__strdup(session, "perf_session_alloc_test");
++	if (!p1 || !p2 || !p3 || !s || strcmp(s, "perf_session_alloc_test") != 0) {
++		pr_debug("perf_session allocation wrappers failed!\n");
++		goto out;
++	}
++
++	tmp = perf_session__realloc(session, p1, 128);
++	if (!tmp) {
++		pr_debug("perf_session__realloc failed!\n");
++		goto out;
++	}
++	p1 = tmp;
++
++	if (perf_session__shrink(session) == 0) {
++		pr_debug("perf_session__shrink failed to evict unreferenced DSO!\n");
++		goto out;
++	}
++	down_read(&session->machines.host.dsos.lock);
++	if (session->machines.host.dsos.cnt != 0) {
++		up_read(&session->machines.host.dsos.lock);
++		pr_debug("perf_session__shrink failed to evict unreferenced DSO!\n");
++		goto out;
++	}
++	up_read(&session->machines.host.dsos.lock);
++
++	/*
++	 * Stress concurrent unlocked perf_session__shrink() (acquiring
++	 * dsos->lock and trylocking dso__data_open_lock and dso__lock())
++	 * against a worker thread acquiring dso__data_open_lock and
++	 * dso__lock() via dso__find_binary_type() and dso__named_symbols().
++	 */
++	dso = machine__findnew_dso(&session->machines.host, "/tmp/perf_test_contended_dso");
++	if (!dso)
++		goto out;
++	{
++		bool was_singlethreaded = perf_singlethreaded;
++		struct shrink_lock_race_args race_args = {
++			.dso = dso,
++			.stop = false,
++		};
++		pthread_t worker;
++
++		perf_set_multithreaded();
++		if (pthread_create(&worker, NULL, shrink_lock_race_worker, &race_args) != 0) {
++			if (was_singlethreaded)
++				perf_set_singlethreaded();
++			dso__put(dso);
++			goto out;
++		}
++		for (int i = 0; i < 200; i++) {
++			struct dso *evict = machine__findnew_dso(&session->machines.host,
++								 "/tmp/perf_test_evict_dso");
++
++			dso__put(evict);
++			perf_session__shrink(session);
++		}
++		atomic_store_explicit(&race_args.stop, true, memory_order_relaxed);
++		pthread_join(worker, NULL);
++		if (was_singlethreaded)
++			perf_set_singlethreaded();
++	}
++	dso__put(dso);
++	perf_session__shrink(session);
++
++	/*
++	 * Verify perf_session__e_machine() -> threads__for_each_thread() does
++	 * not self-deadlock on table->lock when a non-leader thread looks up or
++	 * creates its leader thread in the same shard.
++	 */
++	{
++		bool was_singlethreaded = perf_singlethreaded;
++		uint16_t e_machine;
++
++		perf_set_multithreaded();
++		th = machine__findnew_thread(&session->machines.host, pid,
++					     pid + THREADS__TABLE_SIZE);
++		if (!th) {
++			if (was_singlethreaded)
++				perf_set_singlethreaded();
++			goto out;
++		}
++		thread__put(th);
++		e_machine = perf_session__e_machine(session, NULL);
++		if (was_singlethreaded)
++			perf_set_singlethreaded();
++		if (e_machine == EM_NONE) {
++			pr_debug("perf_session__e_machine failed!\n");
++			goto out;
++		}
++	}
++
++	ret = TEST_OK;
++out:
++	free(p1);
++	free(p2);
++	free(p3);
++	free(s);
++	machines__exit(&session->machines);
++	perf_env__exit(&session->header.env);
++	free(session);
++	return ret;
++}
++
+ struct shrink_reload_find_args {
+ 	struct symbol *kept;
+ 	u64 first_start;
+@@ -947,6 +1107,10 @@ static int test__symbols(struct test_suite *test __maybe_unused, int subtest __m
+ 	if (ret != TEST_OK)
+ 		return ret;
  
- struct thread *machine__find_thread(struct machine *machine, pid_t pid,
++	ret = test_session_alloc_shrink();
++	if (ret != TEST_OK)
++		return ret;
++
+ 	ret = init_test_info(&ti);
+ 	if (ret != TEST_OK)
+ 		return ret;
 -- 
 2.56.1.915.g69d5ec7298-goog
 
