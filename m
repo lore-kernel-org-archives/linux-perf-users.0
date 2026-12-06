@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796584926;
-	b=1Dgbjr2U4KHc+MQw0MCm3CJ/3VDRC+McgRJPP5E0r0/SEKX0RZ7cJg3UF2qerMBJ1ggW
-	 8vVZpvylgc+wniuC8gF0ocw9sfIuJexQnHYjBivi6Z49Me3TRYabYYtvb8igE5VgK9weW
-	 fMZozGTGLf09Xe3MjgvBOWWpGRRUiRH0ssh0gwcVgtwGM4mX7BFMVLoS5vSnNWwmpLUts
-	 +w6k0tK/RkPeNLEnP/SRLXCpAI1vWiQYjJ9F2jn/FSsZwDSTkWAxKeEgQ/ZEHkoMpyfB2
-	 U2s/Te4nEY0/zZhSpdocvS+VvPoLquo0NFHyKAqKk9fHBOVx4Zi9i/W2DGoy8A+RwRQ==
+	t=1796585101;
+	b=febpBkkWsV9VbZecxnZ8x7yS4453D37Fj1d21BYbD0us3+mcDEqI4WFpyeZ/sxDDMfPc
+	 9/wvZKt3uB2aZHFMPjEjnBYYKS+tqkbmxA0DHKFxW1EapGGlRymuL5DqhS1vsG3ou4fYr
+	 41qamU7/mA8XIVRkadcWPQTqDhiEWYUaXcYySYM8S9WeoIMpz70R39o4KhwocduS4XUNO
+	 RM1btTQDqi/zJ01pNtQRaZBkmcv8ZSYE6S3XKtFzzuiIf9sNWlIu7hXLQ7tX5cGL4Fr/m
+	 wlymjepoaVv8V6DWXrjscHuFDkl3JNHPScYNHYMxLjtEpaVpA2OXLfxvHBcMTfY/JJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796584926;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=tCnDIBDARC0mEheJrAoOjuO5uZMxgZJVjS4ZYJW4f2g=;
-	b=vX073IAzgNQU1YsDJU15TAahzTx1BGD92Ru1JHcWXmax0fqdh6daoiAzZ87fhwrp+aYd
-	 PCma/hRqjdrPRKks9EB1lo4AEOMB8p2KPlCj3IfNysxQhrP7+Kt7mmwTK2LJzgcr+tIIB
-	 0PcG6zba6CXzbIVsqOKBZwhBBUAPksnkzk/bRdi5MMKgl58RufQIDhExexhbaK74JdHUf
-	 0PgTOS6MTd1RQQ8Afu8TBY/owfMk7CVvGZHigEZXhAmnEtrPPoH14d/uVVVWzIWnpyHoT
-	 vzzlkvrIVHEcWYfxQuTx3uj/YHt1Wi0JN9OX4zbyjFGoDJ3VgrbBBAZRuqoPwdWbbZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796585101;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=UlKPz9JrB5LNg2Nc9897MGK0phUOhXIidlGjc3x/IkE=;
+	b=fsPhBfvXHL9bnJRgpL7Ma7Sq5hUYKdr6hil8msLV64/t/KPqIUw/mi+ns7wyhBc6yEn0
+	 ha3qG4whdruGwtChlZPRljm3Zlh1sqeHtbYh0dgB+R6dJXAT9SUry/obtRL6N5SKHtL2k
+	 UjojAPaCmwM5UJ9mkE5uYBq+QWYI9MkFUwpJOWiPaxLenF+P58L1SSSQH8i7Rl/q7Tmg6
+	 ofiX6oJrAzelKw+WQzeXwGPCP2T3md+JYgFpP1YPnP7hWYanp08iihNcoC+LSv/hVCNHb
+	 MZK37KHGpv8vxy5K2d7WuUvCOqFtWNX+PLgdM5xms2qMfxWZu9RSBTXNslUyM1gV+2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DNFWZt2d;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFBhlkQ+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59F9F606A336
-	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 19:22:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59F9F606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52143606A31F
+	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 19:25:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DNFWZt2d
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-375bac6bd21so3499075eec.0
-        for <linux-perf-users@vger.kernel.org>; Sun, 06 Dec 2026 11:22:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796584925; x=1797189725; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tCnDIBDARC0mEheJrAoOjuO5uZMxgZJVjS4ZYJW4f2g=;
-        b=DNFWZt2dkQBpPJwzyfP5Xo74kvLsJj3+5itpIOOx+bUqI7T9WYkt24IDwXfujqdIsC
-         n3KOR6/VUHCa0/Dj7lrj0VZERqcAmTe9cwBzWQZyPzqJWY2lAtR9v1NxzTOeAmV6v5wZ
-         jm1WgUBHyscTcYoxAhrcsbLluiWOTutrDOLqtZ8SvrvCeOQ+pGuMCbrMT0mJAmYTwx5g
-         WzMhsjVzDGv1Tg9RGOBORuv2wMSwGFaUfN/k1ehmyM+4kdTYtwjM9RfC0aoyU22JJ/jF
-         OSQ7r+JHCXnV5Jh+LbAiXtkfSNUVpw+xKD6xxCAqKSRQJfM5zcy3RkjzO3+hc7RKrg8O
-         xUCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796584925; x=1797189725;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tCnDIBDARC0mEheJrAoOjuO5uZMxgZJVjS4ZYJW4f2g=;
-        b=JeyGLyemrrrGBE9df3vwRKVSG61H+RYxku60Dat0mDq29jqBY671LaeKTMySDOFa30
-         27hPcXFGWwxrBDGDV92AO6Narpz3YJ0CbPd1l1UE6qLVob9z9eR4xCqblLnJl0bObVK+
-         NuhVheMz08Ms3RklNI98UH/EMElMnQwV9RyhI9Slp3h1vA2jK/8kOzDR+wP0kNH0VY+I
-         fM6iSEL/jrsrp9EsDyZ+40KBUAzmgGd8ZOnsLlYc+GQ5uKCF1AF3ezsj5OPPCtvSYVhM
-         kmde4EoCDdWt7QX5hGA1SS6nzkd+tf0nQVC7kMQQgfwxjTzoLQcqf1r+uRNSGCw+Ot7p
-         0o2A==
-X-Forwarded-Encrypted: i=1; AL+hErGVAlpXRvNh5DXHYlUYCtJc13MdXFJnJdEUngOnQDZv3fw66mKk/W17uRHmXu2hY26QRu11qLJITeUhPrB51dMQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uHQ6KWVz9BQY8Vz5aaIiUNu756fmVEuEs9jk2D4qWze6v8v+mZk
-	iVYC9lubtBREY5NhdIO2v7k6eqWQ9wlhTLJ/46wyYntEagcfHOYqN6rkqv26LKhObsYIHCW6cp0
-	Bas3ymISznw==
-X-Received: from dybzy15.prod.google.com ([2002:a05:7301:e10f:b0:386:a06c:3241])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:8212:b0:386:a75c:4a78
- with SMTP id 5a478bee46e88-38742d6a693mr11810878eec.15.1796584925182; Sun, 06
- Dec 2026 11:22:05 -0800 (PST)
-Date: Sun,  6 Dec 2026 11:21:15 -0800
-In-Reply-To: <20261206192116.139444-1-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFBhlkQ+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A27C1F0092B;
+	Sun,  6 Dec 2026 19:25:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796585101;
+	bh=UlKPz9JrB5LNg2Nc9897MGK0phUOhXIidlGjc3x/IkE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nFBhlkQ+v4G0y3wMNiZjIAyYOzS8qHKI34E9rUWajH0oYuseu33nDdxrFr4+dbcZr
+	 Uz3kjO3h9rxxWy+Hg4aBMnF72vA8WTfAzjEwQ18kdUFY6MFplhzaEIqcczxGxZ9iLZ
+	 fFxr8OK15JyoTigQR9qR13xzHVfBQHZzNuxw8jKMiXZFcqfuNu/THNsl8hEtyFm1WR
+	 qhnAsCgnBZd/+wPHa/rirf9JQccmWQTgCe+o+Mul3nCrdF1fmIaxmPZ5RZBGTmS8WR
+	 g2oShHBaicgA1Cb+b+PM0/ZIAt0pTaCCLG1H24L95eiq9+nY+AAw+NElV1gQTWXX2Y
+	 nEatWq1AeaZnA==
+Message-ID: <sashiko-outbox-252769@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v12 05/12] perf symbol: Add symbols__shrink() and
+ symbols__try_delete_unannotated()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ian Rogers" <irogers@google.com>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261206190053.3584-6-irogers@google.com>
+References: <20261206190053.3584-1-irogers@google.com>
+ <20261206190053.3584-6-irogers@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 06 Dec 2026 19:25:00 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -78,119 +60,124 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261206192116.139444-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206192116.139444-14-irogers@google.com>
-Subject: [PATCH 13/13] perf test: Remove perftool-testsuite drivers
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jakub Brnak <jbrnak@redhat.com>, 
-	Veronika Molnarova <vmolnaro@redhat.com>, Michael Petlan <mpetlan@redhat.com>
-Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
 
-From: Jakub Brnak <jbrnak@redhat.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] perf: symbols__try_delete_unannotated() UAF/race with
+  unpinned target.sym
+- [Low] perf symbol: missing lock/lifetime docs on
+  symbols__try_delete_unannotated()
+--
 
-The perf test harness now groups shell test subdirectories into
-structured test suites, and all base_probe and base_report scripts are
-self-contained with their own temporary run directories, privilege
-checks, and sample recording helpers.
+commit 4470daa87b658b9facd4f6528c71e1bde3134247
+Author: Ian Rogers <irogers@google.com>
 
-Remove the perftool-testsuite_probe.sh and perftool-testsuite_report.sh
-wrapper drivers together with the condition skipping base_ directories so
-the component test cases are discovered and executed natively by perf
-test.
+perf symbol: Add symbols__shrink() and symbols__try_delete_unannotated()
 
-Signed-off-by: Michael Petlan <mpetlan@redhat.com>
-Co-developed-by: Veronika Molnarova <vmolnaro@redhat.com>
-Signed-off-by: Veronika Molnarova <vmolnaro@redhat.com>
-Signed-off-by: Jakub Brnak <jbrnak@redhat.com>
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- .../tests/shell/perftool-testsuite_probe.sh   | 24 -------------------
- .../tests/shell/perftool-testsuite_report.sh  | 23 ------------------
- tools/perf/tests/tests-scripts.c              |  3 ---
- 3 files changed, 50 deletions(-)
- delete mode 100755 tools/perf/tests/shell/perftool-testsuite_probe.sh
- delete mode 100755 tools/perf/tests/shell/perftool-testsuite_report.sh
+This commit adds symbols__shrink() to free the name-sorted symbol index
+and trim unused capacity in symbols->symbols, and adds
+symbols__try_delete_unannotated() to delete all symbols under
+symbols->lock when none are annotated.
 
-diff --git a/tools/perf/tests/shell/perftool-testsuite_probe.sh b/tools/perf/tests/shell/perftool-testsuite_probe.sh
-deleted file mode 100755
-index 3863df16c19b..000000000000
---- a/tools/perf/tests/shell/perftool-testsuite_probe.sh
-+++ /dev/null
-@@ -1,24 +0,0 @@
--#!/bin/bash
--# perftool-testsuite_probe (exclusive)
--# SPDX-License-Identifier: GPL-2.0
--
--[ "$(id -u)" = 0 ] || exit 2
--test -d "$(dirname "$0")/base_probe" || exit 2
--cd "$(dirname "$0")/base_probe" || exit 2
--status=0
--
--PERFSUITE_RUN_DIR=$(mktemp -d /tmp/"$(basename "$0" .sh)".XXX)
--export PERFSUITE_RUN_DIR
--
--for testcase in setup.sh test_*; do                  # skip setup.sh if not present or not executable
--     test -x "$testcase" || continue
--     ./"$testcase"
--     (( status += $? ))
--done
--
--if ! [ "$PERFTEST_KEEP_LOGS" = "y" ]; then
--	rm -rf "$PERFSUITE_RUN_DIR"
--fi
--
--test $status -ne 0 && exit 1
--exit 0
-diff --git a/tools/perf/tests/shell/perftool-testsuite_report.sh b/tools/perf/tests/shell/perftool-testsuite_report.sh
-deleted file mode 100755
-index a8cf75b4e77e..000000000000
---- a/tools/perf/tests/shell/perftool-testsuite_report.sh
-+++ /dev/null
-@@ -1,23 +0,0 @@
--#!/bin/bash
--# perftool-testsuite_report (exclusive)
--# SPDX-License-Identifier: GPL-2.0
--
--test -d "$(dirname "$0")/base_report" || exit 2
--cd "$(dirname "$0")/base_report" || exit 2
--status=0
--
--PERFSUITE_RUN_DIR=$(mktemp -d /tmp/"$(basename "$0" .sh)".XXX)
--export PERFSUITE_RUN_DIR
--
--for testcase in setup.sh test_*; do                  # skip setup.sh if not present or not executable
--     test -x "$testcase" || continue
--     ./"$testcase"
--     (( status += $? ))
--done
--
--if ! [ "$PERFTEST_KEEP_LOGS" = "y" ]; then
--	rm -rf "$PERFSUITE_RUN_DIR"
--fi
--
--test $status -ne 0 && exit 1
--exit 0
-diff --git a/tools/perf/tests/tests-scripts.c b/tools/perf/tests/tests-scripts.c
-index 3be49d6fb87b..45017946492a 100644
---- a/tools/perf/tests/tests-scripts.c
-+++ b/tools/perf/tests/tests-scripts.c
-@@ -525,9 +525,6 @@ static void append_suites_in_dir(int dir_fd,
- 		if (!is_directory_fd(dir_fd, ent))
- 			continue;
- 
--		if (strncmp(ent->d_name, "base_", 5) == 0)
--			continue; /* Skip scripts that have a separate driver. */
--
- 		/* Scan subdir for test cases */
- 		fd = openat(dir_fd, ent->d_name, O_PATH);
- 		if (fd < 0)
--- 
-2.56.1.915.g69d5ec7298-goog
+> diff --git a/tools/perf/util/symbol.c b/tools/perf/util/symbol.c
+> index c3cdcbfa55828..57f975ec2c655 100644
+> --- a/tools/perf/util/symbol.c
+> +++ b/tools/perf/util/symbol.c
+> @@ -275,6 +275,67 @@ void symbols__exit(struct symbols *symbols)
+>  	exit_rwsem(&symbols->lock);
+>  }
+> =20
+> +bool symbols__try_delete_unannotated(struct symbols *symbols,
+> +				     void (*pre_delete)(void *ctx), void *ctx)
+> +{
+> +	down_write(&symbols->lock);
+> +	for (unsigned int i =3D 0; i < symbols->cnt; i++) {
+> +		if (symbol__annotated(symbols->symbols[i])) {
+> +			up_write(&symbols->lock);
+> +			return false;
+> +		}
+> +	}
+> +
+> +	if (pre_delete)
+> +		pre_delete(ctx);
+> +
+> +	symbols__delete_locked(symbols);
+> +	up_write(&symbols->lock);
+> +	return true;
+> +}
 
+[Severity: Medium]
+Can symbols__try_delete_unannotated() free a struct symbol that another
+thread still holds via dl->ops.target.sym, causing a use-after-free?
+
+Later commits in this series (starting with commit "perf dso: Add
+dso__shrink() and dso__try_evict()") call
+symbols__try_delete_unannotated() from dso__shrink() when
+dso__refcnt(dso) =3D=3D 1, assuming every live struct symbol pins its DSO.
+
+However, symbol__parse_objdump_line() (and call__parse() / jump__parse())
+in tools/perf/util/disasm.c resolves cross-DSO targets with
+maps__find_ams(), saves target.ms.sym in dl->ops.target.sym, and drops
+the target map and DSO refs via addr_map_symbol__exit().
+
+In multithreaded perf top, an overlapping PERF_RECORD_MMAP2 can then drop
+that target DSO's refcount to 1, allowing OOM-triggered shrinking to free
+its symbols while display_thread_tui still uses dl->ops.target.sym:
+
+process_thread                        display_thread_tui
+                                      symbol__parse_objdump_line()
+                                        maps__find_ams(..., &target)
+                                        dl->ops.target.sym =3D target.ms.sym
+                                        addr_map_symbol__exit(&target)
+maps__fixup_overlap_and_insert()
+  /* target DSO refcnt drops to 1 */
+perf_session__shrink()
+  dso__shrink(target_dso)
+    symbols__try_delete_unannotated()
+      down_write(&symbols->lock)
+      symbols__delete_locked()
+        free(sym)
+      up_write(&symbols->lock)
+                                      annotate_browser__callq()
+                                        symbol__annotation(
+                                          dl->ops.target.sym)
+                                          <-- use-after-free
+
+Because symbols__try_delete_unannotated() only holds symbols->lock while
+symbol__annotation() takes annotations_lock(), a concurrent insertion can
+also slip past symbol__annotation_delete()'s !symbol__annotated(sym)
+check, leaving a dangling key in annotations and leaking the annotation.
+
+Pinning the DSO owning dl->ops.target.sym (e.g. via struct dso_symbol, or
+restricting target.sym to the current map's DSO) would prevent
+symbols__try_delete_unannotated() from freeing it while in use.
+
+[ ... ]
+
+> diff --git a/tools/perf/util/symbol.h b/tools/perf/util/symbol.h
+> index 0e27fa4349909..0201da24480e6 100644
+> --- a/tools/perf/util/symbol.h
+> +++ b/tools/perf/util/symbol.h
+> @@ -166,6 +166,9 @@ void symbol__delete(struct symbol *sym);
+>  void symbols__init(struct symbols *symbols);
+>  void symbols__exit(struct symbols *symbols);
+>  void symbols__delete(struct symbols *symbols);
+> +bool symbols__try_delete_unannotated(struct symbols *symbols,
+> +				     void (*pre_delete)(void *ctx), void *ctx);
+
+[Severity: Low]
+Should symbols__try_delete_unannotated() document its locking, lifetime,
+and empty-table contract?
+
+Unlike symbols__visit() and symbols__shrink(), this exported helper has
+no comment noting that pre_delete(ctx) runs under write-locked
+symbols->lock, so it must not re-enter symbols__* helpers or take
+dso__lock(dso) (inverting dso__named_symbols()'s lock order).
+
+It also does not document that callers must externally ensure no borrowed
+struct symbol pointers or concurrent symbol__annotation() calls exist, or
+that pre_delete(ctx) still runs and returns true when symbols->cnt =3D=3D 0.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206190053.3584=
+-1-irogers@google.com?part=3D5
