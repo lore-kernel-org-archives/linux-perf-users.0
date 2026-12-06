@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796541517;
-	b=XRSqdgii5vtleoX4qFDZbJ0aKl2QRyptbQv7ZtaRcq6MRGGPOQaanHaqkGQdOQHk3fOA
-	 svGzMH2q+329DEd9q3x7nSWSmPkFO7lKD/Kng5LNYI2+mrpCQMXyJlLyAV4T+souGF/c0
-	 8fCa1QuwtyePAsIn/ycDCQZDr7xR7Cj7m5EoneyyM8DzLvonNNNPZ9TQ7OxZ1kzJtUuTy
-	 wAU0/Zz6EEC4jVADT478FTIgfjQyQIgWdU9UFp3QIRrg2FS7nLismrlvXlMJTqQpWQlUS
-	 9gRZzEFsg7DFfzGSL2nB1M/rqe92HVcV2lbYHoSv84M0FzKJj3J9l6Pl7cgKBxcRGlw==
+	t=1796541518;
+	b=JUHbEATTKNdE7gnHWvJSAOIyzFpZXslHpivPZ8a4DpZlBSkH4xYx1d3a9uxanzOGTg6j
+	 omqmRq0Bz86GYELeZbFgnfjiGEhTD6bOkI6z2wXRgakzF0qfWKYPvybT4dxZSznkHS1h/
+	 5WB18gyToFtOON2G3+pZ7qDgH5YOfReI0zfpQbeG2RjwSq9vXFDh4QfIvPezcoCOikPZO
+	 sSYUDj7ETf6puHhbAFaJwuPQnUwlFpoukXexfrxtEJL5N2gFzjaaKZdmo/xanLaZ907Jc
+	 Nvct9wTd7/Qlj3tYtiu/5LcuEYuZA76J67qrwy4imPosB1z2/vfJziy4F1docKrtxSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796541517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796541518;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=jCpMUkDElUpwKQ8OKLrQqOcQL/wX7L1L2E7DEFjdT98=;
-	b=2TDcpQ43svW1nAU5w/hnsFUguU8QpJNINtczxeE+2YJntVwSA7oHZ9m3q3tQrwz9swpU
-	 qOoorZPoawzZ5k87ozcmF/I8RkFdokKZTYvckxTHnMUKi02F0Ef1qjyAK5rk+n8DN08LU
-	 G+PIqJIOL+7CaiUKxKf2XIUFDocR3j2BQ9dQLQsDTV8p3AujMd7jaZvFr8ciB1G4IYImy
-	 fMH52HIthDSI2CxaFzjYFEnIfYRbAH3N8vAeL/QKCLC9EUvBnctb+FXZiuPHoYQAYFJDh
-	 ZEl577B9HspUuNpkFu6hmYweoGgHe04zyPufJF2Q1uHARprihkstOHLsK63ba4zTIww==
+	bh=D/FG3kvj1nzh3CLDJh7ghZ24aGCmCAUcg62Ve4aAqpg=;
+	b=mUiCtepTMjwZgNfD4nt8bSLK7ORnQq6Orxsfp2F3eeLAgBgRVNCKupomWg4+9wQnpiz9
+	 4rIeY9FUiUNtkubDi2SuhkUQxdC/QGCdAbv9vb95OlPbTUPpQoiTVHS+pcOt7ZpHrvGf2
+	 JffqgNgl3RI7My+D3OeB5PF0ooHxfbxm2cS7jbpbXSZBSLL35R7HtlnsVDPTA+HcGuw0x
+	 hjHcyOJ/RPxM2aHlr4nasLxr9kge5lZZssr+cKCJJU7tVMiiMHvOXWUtdNVI1LhxbLeuJ
+	 ggKayoORwVvUcQCVVU+r8OmLbyiNXCoFVlgoPeAbBGW9x3aXL2Z5iM13QGv+0BVzodQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HWsUbQoh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G5oR8v6Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD034606A31F;
-	Sun,  6 Dec 2026 07:18:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11EB6606A32F;
+	Sun,  6 Dec 2026 07:18:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HWsUbQoh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C67EB1F0092B;
-	Sun,  6 Dec 2026 07:18:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G5oR8v6Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B7CA1F00A07;
+	Sun,  6 Dec 2026 07:18:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796541517;
-	bh=jCpMUkDElUpwKQ8OKLrQqOcQL/wX7L1L2E7DEFjdT98=;
+	bh=D/FG3kvj1nzh3CLDJh7ghZ24aGCmCAUcg62Ve4aAqpg=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=HWsUbQohT+EMc1H31NdHIP7NyX2DOHEUOsgtkLwD/XQMSgYC9vRWpuOEShz9gAApQ
-	 KCAGWk1c5kn4aFjUDN5HcT08a/C9Qzi9hHv+mwBo4267Ts2XYFwdvaiGz4OYRJ7CmD
-	 3pIHKwAF6BSnJOJg0UA1lWFPhSjlusOV2bXfVxYgCNzxJ3RYfYGq9GXBeUErH7QWGV
-	 /Z+7nO6pDQs5LZKOltbaonKrbIwJz6UqJnECuJIkassSughNhbDLZVvEDS1F5ihcHo
-	 xO29rU+ukKT6I8Ext+La35pmXB8eg/sLbMMTDCE+slKnh0Q5vX1rZGlI91w+AAvNjs
-	 roChgmEFAIcew==
+	b=G5oR8v6QhiQDIoy7IEEYlsd8zulMcI+ZGHKn1RXfDB862XK/hT+15tneO0TsSZUl5
+	 iQ/r37xaXUwPrsAH/UUFqqnGnKcD/8cbNP8fOC9l1bXws9sIxYKIg9PdOYIW9lVitv
+	 xkwuuAJ73UCx+uDZfgewSBhwSvPgkh8ywLH00pv2Ht6spUk8MGxRNR30InN7ZJP4G+
+	 emNV1FBGD0/4m+d2Qo3blqAuz58OZwI4EWU8+y+btcO0hj2Ix324G+BsspAWAS9sad
+	 PYzZYDegBe9zIyuqsmhQMxkkzYoj+92gPg1b9y5k4DnOPZ4upqyFezk5oA6Qy/pFgj
+	 hCK/0KtBh1bfQ==
 From: Namhyung Kim <namhyung@kernel.org>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Ian Rogers <irogers@google.com>, Sasha Levin <sashal@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, Ian Rogers <irogers@google.com>
+Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
  James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
- linux-kernel@vger.kernel.org, regressions@lists.linux.dev
-In-Reply-To: <20261204164752.853673-1-sashal@kernel.org>
-References: <20261204164752.853673-1-sashal@kernel.org>
-Subject: Re: [PATCH] perf build: Do not use the mypy cache
-Message-Id: <179654151587.3099664.17751006330912880418.b4-ty@b4>
-Date: Sat, 05 Dec 2026 23:18:35 -0800
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261201071435.824674-1-irogers@google.com>
+References: <20261201071435.824674-1-irogers@google.com>
+Subject: Re: [PATCH v1] perf evsel: Add missing bounds checks in
+ __evsel__parse_sample()
+Message-Id: <179654151664.3099664.4088946529769273823.b4-ty@b4>
+Date: Sat, 05 Dec 2026 23:18:36 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -67,15 +65,18 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Fri, 04 Dec 2026 11:47:52 -0500, Sasha Levin wrote:
-> The build runs one mypy process per Python file, in parallel, and since
-> commit b3e9c396d0ac ("perf build: Make mypy build test opt-out
-> (NO_MYPY=1)") it does so whenever mypy is installed. All of them use
-> the default cache, .mypy_cache in tools/perf of the source tree.
+On Mon, 30 Nov 2026 23:14:34 -0800, Ian Rogers wrote:
+> perf_event__check_size() only validates event->header.size against
+> evsel->sample_size, which covers the fixed-size PERF_SAMPLE_MASK fields
+> up to PERF_SAMPLE_PERIOD (plus PERF_SAMPLE_IDENTIFIER). Every optional
+> field parsed after that point in __evsel__parse_sample() must validate
+> remaining payload bounds before dereferencing array.
 > 
-> Since mypy 1.20 that cache is an SQLite database by default. mypy 2.4.1
-> sets the journal mode of the database every time it opens it, and that
-> fails if another process has the database locked at that moment:
+> The PERF_SAMPLE_PHYS_ADDR, PERF_SAMPLE_CGROUP,
+> PERF_SAMPLE_DATA_PAGE_SIZE, and PERF_SAMPLE_CODE_PAGE_SIZE branches
+> dereference *array without calling OVERFLOW_CHECK_u64(array), allowing
+> a truncated or malformed PERF_RECORD_SAMPLE event to read past the end
+> of the event buffer.
 > 
 > [...]
 
