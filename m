@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598346;
-	b=DQoK4P9DLSf5+qhniuH0mCrZznklpiLM4IjJ6ZrF3JwnaEiAQWtjojBRGaki+ULhZ5OQ
-	 1yjsjoxvEWFjPnaPoOC49+bMiIytqNIEXe15SXpmKjOCJBOWf2Iw3Y5E+OW+2NoocUEHB
-	 AJF562lIEvolSHpSE5qIIUjxbKme/v7vw6sTjV3eYMZUhYm0ScI1U9JyJrQbZfRvAFYVK
-	 K5R8yJUyIYvLwlTGI2T5Aqfddq8M7gVvs26ZGimPhLbhMwXrE6V5gSjxsXnOjjAg6lkl6
-	 O//4P3jk1qwbCqE7680VbSiONQr/OBY11nXUDVciJJRrUwKPxg+SuIy5A+6dhFHCpWg==
+	t=1796598367;
+	b=YjFgA7TtS1eArALqbph3J5bUlCvoMhKKhTFJXL8FYhkoJNzBKniSSK7OKOEttJ9wjp4H
+	 la6cZj6YpsCq2KIMjfRC0JN6EYA30XeV6lQp55qxYHFjzqL69ABVxyA9YMOrrUJHGb4P5
+	 ig5hm5QrAhOfrCjg6VKvwh/3sy/5gpbeSacgVE4bg2StH5SptoY402ESPQVFyu7lstt3x
+	 52JqcqrRRqB5P0tg9k9Ty4SIdPFntoqLfch1US9AKtY/RpDvzdLy5r8IhvWPKTfsbVyqI
+	 kyumkW6K/67oyHdHjNV0JNbUGJ9SBMIPGClR1SZfk7mDVTu5peXdCbD3HXJ4afCnKEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598346;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598367;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=lC2rmJCW3055+keVxLUPOx/bBQRe87rXUAT3/OGWnbI=;
-	b=q+gfmmuJPEiVxXveyNuJktc5GYhTOBZJZPTwfA9LIOh6IDg1a/bLWOxLLRvDuzdogixp
-	 cYPGSxQTcyWpw6qqig/8xR7Vv8fFuMfL4BbGyM/oVflg8ik9izb732QDUBgvnczza1YT1
-	 WJ1oiAWzTuLxx6vxTKM2Y7KJhrsPG2QMkvtOGtLS0+/u7iUFXIN8YkiFsfXpkA3wmAwSl
-	 y9h6nPwwhTJ0QDy5VM0moC1XhUka59sHrsAFCAwfLjcQHlW1N84Wqqpd87uuDU4iClBvp
-	 BVivNmoymu5RoMW0Bfze1Kbvbz3mpBtFdf5EJupwU5/6mIZ1M6fDnPN/ZefnLHYuTlw==
+	bh=+1x6q8jis/j7UHcOXTeDU65oKsR2SYeRGU7qI6o5umA=;
+	b=RsPreDHO6NU1IhQ2L89vbLswfRKk0XbxuBUniXOYazMQ7BhJOxGBrhhKXGHIAPUPjbvE
+	 K27nsV+xnOJL3LKTwFtyZ11VPn8i/uOtFJl3v3ZbWxdFTIn2UTgffDsi/z3eOAXj2LLA4
+	 T+kgt9XLr64hDtvxRfDipyBLYNdm9/N8L8MeAK0PAnhaJLX8Y7EbmIsqA6mBztqVTr0dy
+	 gCIo29P6JMmaofyi/3Mh76R5RbVaREdG9Ze52n0AzzccIMHBeavIo693XpNmvrCUigGIx
+	 /rK4zNBrm0O8Bnxl/6bp1zZAtYGFEGCdIQ/b9P0MuZLk+JZ9+aExHDXh7GGD4HnoI4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hbdv27sY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lw88J0QO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDB3A60A382F
-	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 23:05:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FF5A606A31F
+	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 23:06:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hbdv27sY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C0AD1F00A07;
-	Sun,  6 Dec 2026 23:05:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lw88J0QO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CED1E1F0092B;
+	Sun,  6 Dec 2026 23:06:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796598346;
-	bh=lC2rmJCW3055+keVxLUPOx/bBQRe87rXUAT3/OGWnbI=;
+	s=k20260515; t=1796598366;
+	bh=+1x6q8jis/j7UHcOXTeDU65oKsR2SYeRGU7qI6o5umA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hbdv27sY+uRDUOLjGH3D67Q4L3ymezF6wuBnwt+zWb5xxjeEX2xc+ttmi3X+lJ/0Q
-	 PcVKkFB5o/PV12mFXT5XgVhNx1BPfunTCStDIpTzbaa5IJ3ldlRIhiALVOifRK+lLj
-	 ivNpLnG645kTaw9RmChyB9GkrYx2fAiglP41DolxgdRBa+RN//jnLDIjJhejVSq3mM
-	 nUJ2UIBnIbbahzRVwl+ny9vfiSjtT+I7vHWOGkJ83IqsjUi2M+C+iNjkKaewq5QNUf
-	 Ynsmf4C/CQQrc/78Srd+RjYT2YyPSrMbSXP/loO7N3Ho955KsF+MTK2YvWwq9BQfQE
-	 rJJPOG1T8i3NQ==
-Message-ID: <sashiko-outbox-252996@kernel.org>
+	b=lw88J0QOGg1Il6F61+3ddKnIDDTf4yRsImyx16O6P0qzPJyXbXtLic83DBnd6V/Ds
+	 Swr0LCg3JRJr7LfphRiwm3/GM9Oopv/A1XzxQWvyl06RZZDhoj0lcFlEphv8D0rPkH
+	 dKN1kjxSWGEF6MUgDR85lPH/77aeA0BHs559TY181AzsjuZG9S+H0CCFvpMYdhpOIv
+	 b+SwJRC2o7evW+Dd9Z5Th06KBUQBk1+5VeVRGu3fvdxXGxkrg5HLFe7IaXRmsCFgjR
+	 6cHZjmzizAX/NlkvFBku7V4qquZaZONl7jPOfIYr6kGyV80Rpd83DGZRzKCOgxrywy
+	 17K6OYU3U8Cwg==
+Message-ID: <sashiko-outbox-252997@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 08/21] perf dso: Maintain separate fd and cache per
- binary type
+Subject: Re: [PATCH v1 02/21] perf dso: Add dso__data_status() helper
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Namhyung Kim" <namhyung@kernel.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261206224731.3306351-9-namhyung@kernel.org>
+In-Reply-To: <20261206224731.3306351-3-namhyung@kernel.org>
 References: <20261206224731.3306351-1-namhyung@kernel.org>
- <20261206224731.3306351-9-namhyung@kernel.org>
+ <20261206224731.3306351-3-namhyung@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 23:05:45 +0000
+Date: Sun, 06 Dec 2026 23:06:06 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,193 +60,104 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] perf dso: open_dso() can self-evict new fd and latch
-  DSO_DATA_STATUS_ERROR
-- [Medium] perf dso: 64-bit __atomic ops on file_size break 32-bit perf
-  link
-- [Medium] perf dso: repeated dso__lock() mutex locks on cached data
-  fast paths
-- [Low] perf dso: __dso__data_file_size() bypasses DSO_DATA_STATUS_ERROR
-- [Low] perf dso: stale @type kernel-doc parameter in open_dso() comment
+- [Medium] perf dso: dso__find_binary_type() before map__load() breaks
+  DSO lookup
+- [Medium] perf dso: dso__find_binary_type() adds hot-path mutexes in
+  trace decoders
 --
 
-commit 9dc007da87dae3e4ebaa3dc5c2d68c6c0d8ce4a8
+commit e27485feaf673f006094cacab29a7300be4d7962
 Author: Namhyung Kim <namhyung@kernel.org>
 
-perf dso: Maintain separate fd and cache per binary type
+perf dso: Add dso__data_status() helper
 
-This commit moves the per-file fd, cache rb-tree, status, and file_size
-out of struct dso_data into a list of struct dso_data_entry keyed by
-enum dso_binary_type, allowing a single DSO to keep separate open files
-and data caches for different binary types.
+This commit introduces a dso__data_status() helper taking enum
+dso_binary_type and converts callers to pass the type returned by
+dso__find_binary_type() instead of reading dso__data(dso)->status directly.
 
-> diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-> index ab82d8e26e9df..5796ee3a0bcfc 100644
-> --- a/tools/perf/util/dso.c
-> +++ b/tools/perf/util/dso.c
-
-[ ... ]
-
-> @@ -723,44 +768,57 @@ static void check_data_close(void);
->   * list/count of open DSO objects.
->   */
->  static int open_dso(struct dso *dso, struct machine *machine,
-> -		    enum dso_binary_type type)
-> +		    struct dso_data_entry *entry)
->  	__must_hold(&dso__data_open_lock)
-
-[Severity: Low]
-The kernel-doc comment directly above open_dso() still documents @type
-instead of @entry.
+> diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
+> index 232dbe5325200..fffe3f8642500 100644
+> --- a/tools/perf/builtin-script.c
+> +++ b/tools/perf/builtin-script.c
 
 [ ... ]
 
->  	if (fd >=3D 0) {
-> +		entry->fd =3D fd;
->  		dso__list_add(dso);
->  		/*
->  		 * Check if we crossed the allowed number
->  		 * of opened DSOs and close one if needed.
->  		 */
->  		check_data_close();
-> +		return entry->fd;
+> @@ -1220,8 +1221,8 @@ static int grab_bb(u8 *buffer, u64 start, u64 end,
+>  		pr_debug("\tcannot resolve %" PRIx64 "-%" PRIx64 "\n", start, end);
+>  		goto out;
+>  	}
+> -	dso__find_binary_type(dso);
+> -	if (dso__data(dso)->status =3D=3D DSO_DATA_STATUS_ERROR) {
+> +	type =3D dso__find_binary_type(dso);
+> +	if (dso__data_status(dso, type) =3D=3D DSO_DATA_STATUS_ERROR) {
+>  		pr_debug("\tcannot resolve %" PRIx64 "-%" PRIx64 "\n", start, end);
+>  		goto out;
 >  	}
 
 [Severity: Medium]
-Can check_data_close() close the fd that open_dso() just opened and
-cause entry->status to latch DSO_DATA_STATUS_ERROR?
+Can calling dso__find_binary_type() before map__load() permanently break
+DSO lookup here?
 
-When dso is the only entry on dso__data_open and dso__data_open_cnt
-reaches fd_limit (for example, when fd_limit is 1, or when one DSO opens
-a second binary type with fd_limit =3D=3D 2), may_cache_fd() returns false
-and close_first_dso() evicts dso itself.  close_data_fd() then closes
-every entry on dso including the newly assigned entry->fd and resets it
-to -1.
+dso__find_binary_type_locked() uses dso__symtab_type(dso) as its fallback
+after DSO_BINARY_TYPE__BUILD_ID_CACHE and DSO_BINARY_TYPE__SYSTEM_PATH_DSO,
+and latches dso__set_bintype_searched(dso) on the first call. Neither
+dso__set_symtab_type() nor dso__load() clears bintype_searched.
 
-open_dso() returns that -1 to try_to_open_dso(), which permanently
-records DSO_DATA_STATUS_ERROR on the entry and breaks all subsequent
-data access for it.  Evicting older entries before assigning entry->fd
-(or skipping the entry being opened) would avoid self-eviction.
+Before map__load(al.map) runs, dso__symtab_type(dso) is still
+DSO_BINARY_TYPE__NOT_FOUND for an unloaded user DSO. If the binary is only
+reachable via symtab_type (such as debuginfo or debuglink), calling
+dso__find_binary_type() early latches DSO_BINARY_TYPE__NOT_FOUND, causing
+later open_dso() calls to fail with DSO_DATA_STATUS_ERROR even after
+map__load() populates symtab_type.
 
-[ ... ]
-
-> -static void close_data_fd(struct dso_data *dso_data) __must_hold(&dso__d=
-ata_open_lock)
-> +static void close_entry_fd(struct dso_data_entry *entry) __must_hold(&ds=
-o__data_open_lock)
->  {
-> -	if (dso_data->fd >=3D 0) {
-> -		close(dso_data->fd);
-> -		dso_data->fd =3D -1;
-> -		dso_data->file_size =3D 0;
-> -		dso__list_del(dso_data);
-> +	if (entry->fd >=3D 0) {
-> +		close(entry->fd);
-> +		entry->fd =3D -1;
-> +		__atomic_store_n(&entry->file_size, 0, __ATOMIC_RELAXED);
-> +		WARN_ONCE(dso__data_open_cnt <=3D 0,
-> +			  "DSO data fd counter out of bounds.");
-> +		dso__data_open_cnt--;
->  	}
->  }
-
-[Severity: Medium]
-Will these 64-bit __atomic_load_n() and __atomic_store_n() calls on u64
-entry->file_size break linking perf on 32-bit targets?
-
-On 32-bit architectures without native lock-free 64-bit atomics (such as
-32-bit PowerPC, MIPS32, or RISC-V32), GCC lowers 8-byte atomic accesses
-to external __atomic_load_8 and __atomic_store_8 helpers.  tools/perf
-does not link against -latomic, so these calls in close_entry_fd(),
-bpf_size(), file_size(), __dso__data_file_size(), and
-dso__data_set_file_size() will fail to link.
-
-Synchronizing entry->file_size under a single lock such as
-dso__lock(dso) instead of 64-bit atomics would avoid the dependency on
-libatomic.
+Similarly, for an unloaded kernel DSO with symbol_conf.lazy_load_kernel_maps
+set (as in perf inject --itrace), dso__binary_type(dso) is still
+DSO_BINARY_TYPE__NOT_FOUND before map__load(), bypassing the kernel
+early-return switch in dso__find_binary_type_locked() and latching the wrong
+type. __cs_etm__mem_access(), intel_pt_walk_next_insn(), and thread__memcpy=
+()
+have the same ordering regression.
 
 [ ... ]
 
-> @@ -989,64 +1047,92 @@ enum dso_binary_type dso__find_binary_type(struct =
-dso *dso)
+> diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
+> index 49bba0d59bed6..663d83cd5dda0 100644
+> --- a/tools/perf/util/intel-pt.c
+> +++ b/tools/perf/util/intel-pt.c
 
 [ ... ]
 
-> +enum dso_data_status dso__data_status(struct dso *dso,
-> +				      enum dso_binary_type type)
-> +{
-> +	struct dso_data_entry *entry;
-> +	enum dso_data_status status =3D DSO_DATA_STATUS_UNKNOWN;
-> +
-> +	mutex_lock(dso__lock(dso));
-> +	entry =3D dso_data__find_entry(dso, type);
-> +	if (entry)
-> +		status =3D __atomic_load_n(&entry->status, __ATOMIC_RELAXED);
-> +	mutex_unlock(dso__lock(dso));
-> +
-> +	return status;
-> +}
-
-[Severity: Medium]
-Does taking dso__lock(dso) in dso__data_status(), __dso__data_file_size(),
-and __dso_cache__find() add significant lock overhead on hot cached-read
-paths?
-
-Previously, status checks, cached file_size lookups, and cache hits took
-no locks.  Now each cached dso__data_read_offset() locks dso__lock(dso)
-twice (in __dso__data_file_size() and __dso_cache__find()), and hot
-paths like intel_pt_walk_next_insn() also call dso__data_status().
-
-Unlike rw_semaphore, mutex_lock() runs pthread_mutex_lock() even when
-perf_singlethreaded is true, and an exclusive mutex serializes concurrent
-readers in perf top.  Using a dedicated rw_semaphore across both the
-entry lookup and cache search would avoid both overheads.
-
-[ ... ]
-
-> @@ -1382,24 +1518,47 @@ static int file_size(struct dso *dso, struct mach=
-ine *machine,
->  static int __dso__data_file_size(struct dso *dso, struct machine *machin=
-e,
-> -				 enum dso_binary_type type)
-> +				 enum dso_binary_type type,
-> +				 struct dso_data_entry **entry_out,
-> +				 u64 *size_out)
->  {
-> -	if (dso__data(dso)->file_size)
-> +	struct dso_data_entry *entry;
-> +	u64 size =3D 0;
-> +	enum dso_data_status status =3D DSO_DATA_STATUS_UNKNOWN;
-> +
-> +	mutex_lock(dso__lock(dso));
-> +	entry =3D dso_data__find_entry(dso, type);
-> +	if (entry) {
-> +		size =3D __atomic_load_n(&entry->file_size, __ATOMIC_RELAXED);
-> +		status =3D __atomic_load_n(&entry->status, __ATOMIC_RELAXED);
-> +	}
-> +	mutex_unlock(dso__lock(dso));
-> +
-> +	if (entry && size) {
-> +		*entry_out =3D entry;
-> +		*size_out =3D size;
->  		return 0;
-> +	}
+> @@ -822,9 +823,9 @@ static int intel_pt_walk_next_insn(struct intel_pt_in=
+sn *intel_pt_insn,
+>  			goto out_ret;
+>  		}
+>  		dso =3D map__dso(al.map);
+> -		dso__find_binary_type(dso);
+> +		type =3D dso__find_binary_type(dso);
 > =20
-> -	if (dso__data(dso)->status =3D=3D DSO_DATA_STATUS_ERROR)
-> +	if (status =3D=3D DSO_DATA_STATUS_ERROR)
->  		return -1;
+> -		if (dso__data(dso)->status =3D=3D DSO_DATA_STATUS_ERROR &&
+> +		if (dso__data_status(dso, type) =3D=3D DSO_DATA_STATUS_ERROR &&
+>  		    dso__data_status_seen(dso, DSO_DATA_STATUS_SEEN_ITRACE)) {
+>  			ret =3D -ENOENT;
+>  			goto out_ret;
 
-[Severity: Low]
-Should status =3D=3D DSO_DATA_STATUS_ERROR be checked before returning early
-on a non-zero file_size here and in file_size()?
+[Severity: Medium]
+Does calling dso__find_binary_type() here add two mutex lock/unlock pairs
+to every basic block step during trace decoding?
 
-With the early status checks removed from dso__data_read_offset() and
-dso__data_write_cache_offs(), a BPF entry whose bpf_size() cached a
-non-zero file_size before bpf_read() set DSO_DATA_STATUS_ERROR will
-bypass the error check and repeatedly retry reads.
+Previously, intel_pt_walk_next_insn() read dso__data(dso)->status locklessly
+and hit intel_pt_cache_lookup() with no mutex acquisitions in steady state.
+Now every call invokes dso__find_binary_type(), which unconditionally takes
+the global dso__data_open_lock and then the per-DSO dso__lock(dso) inside
+__dso__find_binary_type() just to check dso__bintype_searched(dso).
+
+Unlike down_read(), mutex_lock() always calls pthread_mutex_lock() even
+when perf_singlethreaded is true. __cs_etm__mem_access(), grab_bb(), and
+thread__memcpy() hit the same per-call locking overhead; a lockless fast
+path for already-searched DSOs would avoid this regression.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206224731.3306=
-351-1-namhyung@kernel.org?part=3D8
+351-1-namhyung@kernel.org?part=3D2
