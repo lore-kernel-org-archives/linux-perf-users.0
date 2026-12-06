@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796585223;
-	b=revtlftIvk8Y7ELOqL3Om/+EnCm387GzJfQH18lmAv6QVuskd55Wxt2SLiOrLMwA+M0E
-	 uShsSIdP3aep+Qo1IOkygHqkNhYV+wRdBJf0FctR8GhNg4HUkDMsEZQ22DiB61bHgzy9h
-	 MBw8mJLPGzsE2gbVyXS388O2DB2wX/5nVg0rosmOqC9jneF4auKvCt8f0Urn1c19hoDDf
-	 9NwPfZVJq2zqPoOqx4/kDOqF69X1UXA5O9PphcA+toNj45dA5VjweFIvVgBHw+50aODBT
-	 xk/tK9b7FSO9jwjO8dOeggknCAilWMTt6YBELHB4X0r0BLFiMA+VlsKZNnTppGT1s8Q==
+	t=1796585627;
+	b=ckTf347VskZBs4kVSm8vqHf1Ci2HOzeGZgSM8/BspQkryE9DO364e3Wzmxu/84w4Cn1H
+	 81selu76JESvYez0xwpqihJtc7JBsrdHoCqMUCvmJEXyr0nrXPLQ+nXzGIaU8PGrVbucz
+	 eUsVd16L6Q49e86F433Ha1OaGpVpNOPA+5e1tECDRn5RcVWZcoISq4SWfbD5LZyQgdVtB
+	 nmdLe98E1NXzzSaICnGAYOtj4lIAPozHcqG4n8ZmcbuR11UerhI7i0YUIKor+8DSQLmQF
+	 o1WKU9qyWT93V4UtVhqPBRpMYHtSk+YLydK92j1PNgEHFhN4czmj9xZt41j9t/hARtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796585627;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=8XulT4l+YnNmYMCaBnsilIdXk2Z5MP/dQOZi3xgSpoQ=;
-	b=jUFwxRWjTV+kmj3v8XObm2YWZ3oItTFJXUYiuqmBjTGWIwEcwRM2obSEe32VqbiCt/qD
-	 cozGyZ0M4/nSAjszKfO0EhatMpvgmi37i6E5F/jGi6suTYZVsVSmBDecEX3XLfNgkZmIG
-	 azFp5OKxWvVPSV+3JQv17t7NMttNWoCjpqZSgPWG7ysfFvOsXXiYsheXRsqnBURmZ/LNy
-	 I0DkXWzDFMfP9heUOzYdBMwANRuX0WeAeOUk5E39dLIoorCmyaxUucTKjP6pwyWiCQqq0
-	 8EuMFrxyBxUX9GX3wgOl53rDh+f6pettoVcjAkMdr8laudRmCMmAknod4OcPbeA8DfA==
+	bh=nkegLn9MmEUlbVT0dg4NDUZWfCp7aTQNCLshAwy/iWk=;
+	b=j7p/f80es2Q3VGPFvx1T149OkOTq22Ed+U269ukhnXY4ZgnZbZoAoiYEuCUG/IzTxja2
+	 2SIG6Ns+rZ1WgolXi2O+JH6ltUuGViQYwlpS3gaArrOsJTjqCM+czm9SOyMnOfL5SR9PD
+	 Xf1trYQNNo6fB1ehOFyWLfe+3EXNTIdBnv7tY4xwYIgomjxXDMYJ3lAUMizhC20IJCS3Y
+	 do/aNhDVJRQuA9gD5y8GW7i+Zz84ZbsDNa+s8Unej1/jbtRwSyY8y1JoegPrr9BirlKi2
+	 Fsv6fenW5P0Bz8e+dSAn/0WPZAJnULkeQa5mDuT5CdZy59ycDAYBty+wMlV3v9XtBoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFMrSGfd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Mq/jitD9";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C78606A31F
-	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 19:27:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C20606A31F
+	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 19:33:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFMrSGfd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73C9C1F0092B;
-	Sun,  6 Dec 2026 19:27:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mq/jitD9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EC3E1F0092B;
+	Sun,  6 Dec 2026 19:33:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796585223;
-	bh=8XulT4l+YnNmYMCaBnsilIdXk2Z5MP/dQOZi3xgSpoQ=;
+	s=k20260515; t=1796585626;
+	bh=nkegLn9MmEUlbVT0dg4NDUZWfCp7aTQNCLshAwy/iWk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SFMrSGfdQeeHBedtAqbp4GUSxvG7NC8JXMsYkGyOnwrXWhdQTgwjFxtpx33lXSct1
-	 X5S+OhwobyJvwDnLz8C9BoyswoNkFMPtpub7NPEbYktxnOAAMk/jqIvSVuIxyvI6n6
-	 iaH/hxCBie7H4X2NrwGzd0Tp38MYmScuJBI/sD0ATCURTlw5bWJeHX6RgEoJ2yC424
-	 oLTRKG1742y2ULyy9SeR0ERHJAvdbM+a917hmIurqTGjjedl0Qwf7UG9yJqUPQsk6s
-	 LV+VEGIsju0Rw6qH9xaborIy2GDiBw6Odq96Y0g7WjGDy0Fa/CFhsqHKagly83OWzs
-	 c9gISwT1sj+ag==
-Message-ID: <sashiko-outbox-252774@kernel.org>
+	b=Mq/jitD9KiKujO2XLwx2XKZF2YZ2maAHeM3MnxJSDx3izaOQpQbJjQYYEVSGjP6gj
+	 VlwY++giisb9LnRq/i0ml+yitxDF2OGT8Bz5PUya/EMWIQZfvW6tWmOTKM8yAiGaZz
+	 MlLmB6ojdEKJW7TRdYGaQcXLOAxooIGJpRc+GAPsEOoam1dBNMit7ZrINXT0PWyOZq
+	 SgZI8EtYcsftYMVd5kNHWh3n+B+o69YoBYlsLg747xah3zWZfsU7pT0suDJ9JVtUIi
+	 EEMZtn1D0D4WXPCkoSqAF7TgQG/byVFAIfLurMHgvf6WBFqJrHMLUoG+WHRFxxy8CC
+	 bpjdUptiaYikA==
+Message-ID: <sashiko-outbox-252783@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 06/12] perf dso: Add dso__shrink() and
- dso__try_evict()
+Subject: Re: [PATCH v12 10/12] perf session: Use session allocation wrappers
+ in unlocked paths
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261206190053.3584-7-irogers@google.com>
+In-Reply-To: <20261206190053.3584-11-irogers@google.com>
 References: <20261206190053.3584-1-irogers@google.com>
- <20261206190053.3584-7-irogers@google.com>
+ <20261206190053.3584-11-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 19:27:03 +0000
+Date: Sun, 06 Dec 2026 19:33:46 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,180 +61,100 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] perf dso: dso__try_evict() blocks on symbols->lock before
-  refcnt check
-- [Medium] perf dso: TOCTOU eviction of hit, build-id, or kernel DSO in
-  dso__try_evict()
-- [Medium] perf dso: missing acquire barrier after refcount_read() in
-  dso__shrink()
-- [Medium] perf dso: dso__shrink() can UAF unpinned dl->ops.target.sym
-  pointers
-- [Low] perf dso: dso__shrink() blocks on symbols__shrink() write lock
-  for live DSOs
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] perf: unsynchronized thread__maps() access in
+  hist_entry__session()
 --
 
-commit fb84dd33a030ea52bea759f612333a6303eb26b0
+commit 82be16789834f54cf490a8db358dac81311339b1
 Author: Ian Rogers <irogers@google.com>
 
-perf dso: Add dso__shrink() and dso__try_evict()
+perf session: Use session allocation wrappers in unlocked paths
 
-This commit adds dso__shrink() to reclaim cached data pages, file
-descriptors, debuginfo handles, and unannotated symbol tables from a DSO,
-and dso__try_evict() to evict unreferenced user DSOs from their owning
-dsos collection.
+This commit wires perf_session__shrink() and the session allocation
+wrappers into unlocked allocation paths in dso_cache__populate(),
+dsos__findnew_id(), hist_entry__new()/hist_entry__init(), and
+machine__findnew_thread().
 
-> diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-> index 1bbb0a9433364..33040577856cd 100644
-> --- a/tools/perf/util/dso.c
-> +++ b/tools/perf/util/dso.c
-
-[ ... ]
-
-> @@ -1949,6 +1951,222 @@ void dso__delete(struct dso *dso)
+> diff --git a/tools/perf/util/hist.c b/tools/perf/util/hist.c
+> index 3b5d4e13a96bd..ad5744d18b851 100644
+> --- a/tools/perf/util/hist.c
+> +++ b/tools/perf/util/hist.c
 
 [ ... ]
 
-> +	if (dso__dsos(dso) && refcount_read(dso__refcnt(dso)) =3D=3D 1 &&
-> +	    dso__can_shrink_symbols(dso) && dso__has_symbols(dso) &&
-> +	    !dso__has_annotated_inlines(dso) &&
-
-[Severity: Medium]
-Is an acquire barrier missing after refcount_read(dso__refcnt(dso)) =3D=3D =
-1?
-
-dso__put() releases the last external reference via refcount_dec_and_test()
-with release semantics, whereas refcount_read() is a plain READ_ONCE() with
-no acquire ordering.  Writers of dso->inlined_nodes (append_inlines()) and
-dso->binary_type (dso__find_binary_type()) do not hold dso__lock(dso), so
-on weakly-ordered architectures like arm64 the reads in
-dso__has_annotated_inlines() or dso__can_shrink_symbols() can reorder
-before refcount_read() =3D=3D 1.
-
-That allows dso__has_annotated_inlines() to miss a newly inserted annotated
-inline node and delete the symbol table anyway.  dso__try_evict() has the
-same missing acquire fence after its refcount_read() =3D=3D 1 check; adding=
- an
-acquire barrier such as atomic_thread_fence(memory_order_acquire) after
-observing refcnt =3D=3D 1 would pair with dso__put().
-
-> +	    symbols__try_delete_unannotated(dso__symbols(dso),
-> +					    dso__delete_inlines_and_srclines, dso)) {
-
-[Severity: Medium]
-Can symbols__try_delete_unannotated() free a struct symbol that is still
-referenced by another DSO's annotation?
-
-struct ins_operands stores a raw ops->target.sym pointer without taking a
-reference on the target DSO.  In symbol__parse_objdump_line() (as well as
-call__parse() and jump__parse()), maps__find_ams() can resolve a target
-address to a symbol in a different unannotated user DSO, store
-ops->target.sym, and immediately release the map reference via
-addr_map_symbol__exit().
-
-If that target DSO later drops to refcount 1 (for example after the mapping
-thread exits or unmaps it) and dso__shrink() deletes its symbol table,
-later disassembly formatting in call__scnprintf() or data-type annotation
-in update_insn_state() dereferences the freed ops->target.sym, causing a
-use-after-free.  Pinning the target DSO alongside ops->target.sym and
-releasing it when the disasm_line is freed would keep the symbol alive.
-
-> +		dso__set_lazy_names(dso, DSO_LAZY_NAMES__NONE);
-> +		atomic_store_explicit(&RC_CHK_ACCESS(dso)->loaded, false,
-> +				      memory_order_release);
-> +		freed++;
-> +	} else {
-> +		freed +=3D symbols__shrink(dso__symbols(dso));
-> +	}
-
-[Severity: Low]
-Will symbols__shrink() block here on live or non-evictable DSOs?
-
-Symbol readers such as dso__find_symbol() and dso__for_each_symbol() take
-down_read(&symbols->lock) without holding dso__lock(dso).  Because
-mutex_trylock(dso__lock(dso)) succeeds on referenced, kernel, and vDSO
-DSOs, dso__shrink() takes this branch and symbols__shrink() unconditionally
-calls blocking down_write(&symbols->lock) even when nothing is reclaimable.
-
-When called during a dsos__shrink() sweep under the dsos->lock write lock,
-this stalls behind active symbol readers on hot DSOs, contrary to the
-commit message's claim that dso__shrink() does not block on contended
-locks.
-
-[ ... ]
-
-> +/*
-> + * Try to evict an unreferenced @dso from its owning struct dsos (whose =
-write
-> + * lock must be held by the caller) without blocking on any lock.
-> + */
-> +bool dso__try_evict(struct dso *dso)
+> @@ -524,16 +526,45 @@ struct hist_entry *hists__get_entry(struct hists *h=
+ists, int idx)
+>   * histogram, sorted on item, collects periods
+>   */
+> =20
+> +static struct perf_session *hist_entry__session(const struct hist_entry =
+*he)
 > +{
-> +	bool can_evict =3D false;
+> +	struct maps *maps;
 > +
-> +	if (!dso ||
-> +	    dso__has_symbols(dso) ||
-> +	    dso__header_build_id(dso) ||
-> +	    dso__hit(dso) ||
-> +	    dso__kernel(dso) ||
-> +	    dso__is_vdso(dso) ||
-> +	    refcount_read(dso__refcnt(dso)) !=3D 1)
-> +		return false;
-
-[Severity: Medium]
-Does calling dso__has_symbols() first break the non-blocking contract of
-dso__try_evict()?
-
-dso__has_symbols() unconditionally acquires blocking
-down_read(&symbols->lock).  Because it runs before
-refcount_read(dso__refcnt(dso)) !=3D 1 and the lockless flag checks,
-dso__try_evict() can block on live DSOs whose symbol tables are
-write-locked (for example during dso__load()) while the caller holds the
-owning dsos write lock, and pays an rwlock cycle on every ineligible DSO
-even though dso__has_symbols() is re-checked below under the locks.
-
-Separately, dso__has_annotated_inlines() below calls symbol__annotated(),
-which takes blocking down_read(annotations_lock()) while dsos->lock,
-dso__data_open_lock, and dso__lock(dso) are all held.
-
+> +	if (!he)
+> +		return NULL;
 > +
-> +	if (!mutex_trylock(&dso__data_open_lock))
-> +		return false;
+> +	if (he->ms.map) {
+> +		struct dso *dso =3D map__dso(he->ms.map);
+> +		struct perf_session *session =3D dso__session(dso);
 > +
-> +	if (dso__data(dso)->fd < 0 &&
-> +	    list_empty(&dso__data(dso)->open_entry) &&
-> +	    refcount_read(dso__refcnt(dso)) =3D=3D 1 &&
-> +	    mutex_trylock(dso__lock(dso))) {
-> +		can_evict =3D !dso__has_symbols(dso) && !dso__has_annotated_inlines(ds=
-o);
-> +		mutex_unlock(dso__lock(dso));
+> +		if (session)
+> +			return session;
 > +	}
+> +
+> +	maps =3D he->thread ? thread__maps(he->thread) : NULL;
+> +	if (maps) {
+> +		struct machine *machine =3D maps__machine(maps);
+> +		struct perf_session *session =3D machine__session(machine);
+> +
+> +		if (session)
+> +			return session;
+> +	}
+> +
+> +	return NULL;
+> +}
 
 [Severity: Medium]
-Can a DSO marked hit, header_build_id, or kernel right before its last
-external reference is dropped still be evicted here?
+Can thread__maps(he->thread) here race with machine__update_thread_pid()
+and cause a use-after-free of the struct maps?
 
-Holding the owning dsos write lock stops new lookups, but a thread that
-already holds a reference can still update those flags and call dso__put().
-Because dso__try_evict() only checks them before refcount_read() !=3D 1 and
-never re-checks them after observing refcnt =3D=3D 1:
+In perf top, display_thread runs concurrently with process_thread.  Under
+--hierarchy, perf_top__resort_hists() -> hists__collapse_resort() reaches
+hist_entry__new() -> hist_entry__init() -> hist_entry__session() without
+holding any lock that serializes th->maps updates.
 
-CPU0 (dso__try_evict)                CPU1
-dso__hit(dso) -> 0
-                                     dso__set_hit(dso)
-                                     dso__put(dso)  (refcnt 2 -> 1)
-refcount_read(...) =3D=3D 1
-trylock(dso__data_open_lock)
-trylock(dso__lock(dso))
-dso__set_dsos(dso, NULL)
-__dso__delete(dso, false)  <-- evicts hit DSO
+When he->ms.map is NULL on an unresolved sample, hist_entry__session()
+reads thread__maps(he->thread) and calls maps__machine(maps) without a
+reference on maps (hist_entry pins he->thread, not th->maps).
 
-Reading the non-atomic bitfields header_build_id, hit, and kernel before
-confirming refcnt =3D=3D 1 is also a data race with concurrent writers to
-bitfields in the same storage unit.  Checking refcnt =3D=3D 1 first (with
-acquire ordering) and checking those flags only afterward avoids both.
+On a system-wide perf top run, an exiting autoreaped group leader can
+emit a sample with pid =3D -1, tid =3D -1 after __unhash_process() detaches
+its pids, creating a thread with tid =3D -1 and a private th->maps.
+
+A later sample from an exiting non-leader thread emits pid =3D P, tid =3D -=
+1.
+In process_thread, machine__findnew_thread() finds that thread and calls
+machine__update_thread_pid(), which frees the old th->maps via
+maps__put() before thread__set_maps() replaces it:
+
+display_thread                      process_thread
+perf_top__resort_hists()
+  ...
+  hist_entry__session()
+    maps =3D thread__maps(th)
+                                    machine__findnew_thread(m, P, -1)
+                                      machine__update_thread_pid()
+                                        maps__put(thread__maps(th))
+                                          maps__delete(maps)
+    maps__machine(maps)  <-- use-after-free
+                                        thread__set_maps(th, ...)
+
+Dereferencing the freed struct maps in maps__machine() can crash perf top
+or read a corrupted machine pointer.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206190053.3584=
--1-irogers@google.com?part=3D6
+-1-irogers@google.com?part=3D10
