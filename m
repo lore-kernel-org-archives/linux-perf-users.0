@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796523995;
-	b=Q+2acdF4uWFO83Xm5iuPL6qkWgaHVXJtGe5vW2DQRcJ6KCibQS2e2XXrbxxv4vgTQDgn
-	 HA8uKQRQB2Zg2r7lUYGYR0bO335mzfe6ysQzCEmhZDiW0fREBeWbeEq8KrWvUVEGuKmJQ
-	 wOvho8k3rtsqEtL72YHwCh2GbsEZHOCKBjFEGqkNgjHc7/SEysG7h304o/En/2OjUttLp
-	 eRhS17om1TUnDLWlH81536iXqf9A55/zc9tdBB4ktwGZsXL03SQbOwo9qJyNwtFt2rXaT
-	 +3PjROMtT1DEsJ1g0k1/HXxGGjPE5/QbVD6hVCzgabs/9ElP3+6FBvvhix6eWXwWJCw==
+	t=1796524087;
+	b=LgEBNr14tji0pnyZ6WG9SbjbhKY6Yhms8yRXcun0r7A2vBCKBqt/HrfBp1P7k3R+1RVZ
+	 fNyJWlBL+LU1bxviHufSxEBg69YKz65OEBK4r9pGjVuDSTLvAIBO7dulKeC4BOu+uuP1w
+	 7+ELqcyG6D2uNAlxrq5kHfXVade+Fi/iA8VbzluCPQQVJKMctoFUivT9sSTzspa6/wds7
+	 X+FwPgioXnPZug5fNCQOGQbyhkAi+QI5m+DljKK7wHUU02iTi4sxBDaWxTP5ZBwU6/dvN
+	 ahbS5LS0znw5zR6KOcFBrXYyl/mFtG+xu2kUqwrKWwUIS2AaUnYfBTVfkEBVnU7Zt+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796523995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796524087;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=z+mdtOW0xiNkk5j55oShWtsPeJZxI8GB93oEkxZt7l4=;
-	b=I39Up+oGivpYEYnO24vJSogwY+BAkRGnf5NdkYhkYtAy43mQS1EJ5KYW7h3004MBXfFC
-	 4UBnwCaj3gIn+2P0HC1rZo2X8BDTqh3RYVPEcqhK2uphXPdR/ZcFGHDlGdprCiM00DBUp
-	 a7R2a33SxOP2Cyegf7cSpla49mlIniI2UfPM6/f8mRXtfdHKVW8ehDR2ngGsN3Xm2qojK
-	 FL9pD+zZe0Jse5M/s6ABDidaxyu2ozs+sSoGym+TLuPKMknKO8cefdL6hkwR6IpsIxUxu
-	 j9FuYoTDbHLPI+4VRjA9dPqCKLIwLduUlQYqYTpYn+FvFu7u4DOxtx7Su2CLN67N7cg==
+	bh=tdQQrFgnSf6rXFGxPN2rsBlnOVOpDBQpoouaHwAtwKE=;
+	b=SBhX6+iUKJFiHTsSff5PKrek9xRlMR5G9CKxWZ2dV4qKlXEDyNW6E1vvJEMO5nA6cejW
+	 VSaShS+j5A8DH/aQO6CdOGk37gLB1cuBju1g5s5s/BGGAsFdezno8FhEmNtDr78XBHade
+	 N3l+oSU8dqCJ6mD8b9RlWDFBNQ+ZSQxQdG6yXXsjVl/DFJ1RZ2MnYjhB+xEYqGtMV61E/
+	 lBbDQMmsOlRgCK7PHDTofcUiEBaMWrlDYjq/hHG4zwXzxZxRxvuUJRCocZxRJkruLskDk
+	 wetPgY+r/Xj29Ui3TvVn71UDzH9H1PAlrihAos0AlB0AgWAyVyL+6YChRPQQvOKAOgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZcJ964pp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5I5X+0Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2851606A31F
-	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 02:26:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FE41606A31F
+	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 02:28:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZcJ964pp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81FCE1F0093B;
-	Sun,  6 Dec 2026 02:26:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5I5X+0Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25BA61F0092B;
+	Sun,  6 Dec 2026 02:28:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796523995;
-	bh=z+mdtOW0xiNkk5j55oShWtsPeJZxI8GB93oEkxZt7l4=;
+	s=k20260515; t=1796524087;
+	bh=tdQQrFgnSf6rXFGxPN2rsBlnOVOpDBQpoouaHwAtwKE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZcJ964ppKv1LneJvA+0fQbtB6V4S1IGyEH/dLoSiHc3c5NQyY3uS534J+Z0PybXaM
-	 8KDB8qZY0bfseeUgYv05zFzF4kQ/gAVNHSvhP6xt16xLh9D6yNVVoD2c+4gt/qx2WR
-	 YKqSBytMG+Mpi5UxC7IheeXm/Glfp2LbnlrhSHdFxArCpO3Bm++cv5Uyph8PgmEEyk
-	 7sgN854hO0X2UBXNqLScBcu2WcnHCNYz3PdJLIdpBRCDvSjP0daRi5HuH5kVqlrDGZ
-	 ozkIBx+YeihY90c8wdkJY/CTIp30F5kLbUSNaXuvYHrl28Ggri9gol2iG+kY0aYmeE
-	 tCP3cTWK+kUzQ==
-Message-ID: <sashiko-outbox-252063@kernel.org>
+	b=S5I5X+0QxE4LuuqNhBEjtGvYhJe8SvxlUBORbeNbEkcuVrOncilsOrijb0mVJL864
+	 z5wZ/K21Jd7h7ymS1VFc4QjbmgV5lI0foO1gwQl044oQ2zIcgVAF1VBtldQggxp4h+
+	 ZrrHKI/ElJNmRQLUD0q4l8i28VM3Pn3uiUjyMaSPuCp7AyIzunqT1uXeRj3zgS3bJq
+	 YUWD8+/8oPLO1uTpnYHo9B/+Ouw4+oMuBXUolEtt4NHlM65SFgw8a/GUYfKUBIlKUR
+	 /OwPVQ//U5diVKZ/S1yozrci90hSY9tjjB3T5ykLNJJnAhmE++7e301kkaSItFpja5
+	 p7KEPy+Q89ZlA==
+Message-ID: <sashiko-outbox-252064@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/8] perf build: Avoid copying pmu-events JSON files
- into OUTPUT
+Subject: Re: [PATCH 4/8] perf pmu-events: Batch metric generation and scope
+ via mapfile.csv
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261206021147.3036701-4-irogers@google.com>
+In-Reply-To: <20261206021147.3036701-5-irogers@google.com>
 References: <20261206021147.3036701-1-irogers@google.com>
- <20261206021147.3036701-4-irogers@google.com>
+ <20261206021147.3036701-5-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 02:26:35 +0000
+Date: Sun, 06 Dec 2026 02:28:06 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,108 +61,61 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] perf build: unescaped hash in shell calls breaks GNU Make 4.0
-  to 4.2
-- [Low] perf build: manifest rules omit make -q/-t guards and tmp
-  cleanup
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] perf pmu-events: missing assert on _args in generate_model()
+  breaks mypy
 --
 
-commit e0b46c01cb6199425e57038cd246c6ade1c2f920
+commit 6bfab9e49f5b6e421aa597a42d3e2b3c68425bb1
 Author: Ian Rogers <irogers@google.com>
 
-perf build: Avoid copying pmu-events JSON files into OUTPUT
+perf pmu-events: Batch metric generation and scope via mapfile.csv
 
-This commit writes generated pmu-events JSON files into a separate
-$(OUTPUT)pmu-events/gen directory and passes them to jevents.py via
-manifests, avoiding copying checked-in JSON files into OUTPUT.
+This commit adds mapfile.csv vendor scoping and multi-model batch helpers to
+metric.py, and extends amd_metrics.py, arm64_metrics.py, and intel_metrics.=
+py
+with an --output-dir option to generate multiple models in one process.
 
-> diff --git a/tools/perf/pmu-events/Build b/tools/perf/pmu-events/Build
-> index 32fc1378ef3aa..22e4db88272f3 100644
-> --- a/tools/perf/pmu-events/Build
-> +++ b/tools/perf/pmu-events/Build
-
-[ ... ]
-
-> @@ -87,103 +99,95 @@ GEN_METRIC_DEPS :=3D pmu-events/metric.py pmu-events=
-/common_metrics.py
->  # Functions to extract the model from an extra-metrics.json or extra-met=
-ricgroups.json path.
->  model_name =3D $(notdir $(patsubst %/,%,$(dir $(1))))
->  vendor_name =3D $(notdir $(patsubst %/,%,$(dir $(patsubst %/,%,$(dir $(1=
-))))))
-> +JEVENTS_AWK :=3D $(or $(AWK),awk)
-> =20
->  ifeq ($(JEVENTS_ARCH),$(filter $(JEVENTS_ARCH),x86 all))
-> +X86_MODELS :=3D $(shell $(JEVENTS_AWK) -F, 'NR > 1 && $$0 !~ /^#/ && NF =
->=3D 3 { print $$3 }' $(SRC_DIR)/x86/mapfile.csv | sort -u)
+> diff --git a/tools/perf/pmu-events/amd_metrics.py b/tools/perf/pmu-events=
+/amd_metrics.py
+> index 42569b9153f45..3768fa875cd54 100755
+> --- a/tools/perf/pmu-events/amd_metrics.py
+> +++ b/tools/perf/pmu-events/amd_metrics.py
 
 [ ... ]
 
->  ifeq ($(JEVENTS_ARCH),$(filter $(JEVENTS_ARCH),arm64 all))
->  # Generate ARM Json
-> -ARMS :=3D $(shell ls -d pmu-events/arch/arm64/arm/*|grep -v cmn)
-> -ARM_METRICS =3D $(foreach x,$(ARMS),$(OUTPUT)$(x)/extra-metrics.json)
-> -ARM_METRICGROUPS =3D $(foreach x,$(ARMS),$(OUTPUT)$(x)/extra-metricgroup=
-s.json)
-> +ARMS :=3D $(shell $(JEVENTS_AWK) -F, 'NR > 1 && $$0 !~ /^#/ && NF >=3D 3=
- && $$3 ~ /^arm\// { print $$3 }' $(SRC_DIR)/arm64/mapfile.csv | sort -u)
+> @@ -508,37 +508,55 @@ def main() -> None:
+
+[ ... ]
+
+>      _args =3D parser.parse_args()
+> +    if _args.output_dir and _args.metricgroups:
+> +        parser.error("--output-dir cannot be combined with -metricgroups=
+")
+> +    if not _args.output_dir and "," in _args.model:
+> +        parser.error("Multiple comma-separated models require --output-d=
+ir")
+> +
+> +    def generate_model(model: str, preloaded_all_events=3DNone) -> Metri=
+cGroup:
+> +        global _zen_model
+> +        _args.model =3D model
+> +        directory =3D f"{_args.events_path}/x86/{model}/"
 
 [Severity: Medium]
-Can the unescaped # inside $(shell ...) in X86_MODELS and ARMS break
-builds on GNU Make 4.0 to 4.2?
+Does accessing _args inside generate_model() break mypy?
 
-Before GNU Make 4.3, an unescaped # inside a function call starts a
-Makefile comment, truncating the line and aborting with an unterminated
-$(shell ...) error.  Documentation/process/changes.rst lists GNU Make 4.0
-as the minimum supported version.
+Module-level _args is initialized to None, so mypy types it as
+Optional[argparse.Namespace] and does not carry narrowing into the typed
+nested function generate_model().  This produces union-attr errors on
+_args.model and _args.events_path, breaking mypy-pmu-events during builds.
 
-tools/build/Build.include already defines pound :=3D \#, so /^$(pound)/
-works across both GNU Make 4.0-4.2 and 4.3+.
-
-[ ... ]
-
-> +$(JEVENTS_GEN_MANIFEST): FORCE | $(PMU_EVENTS_OUT_DIR)
-> +	$(if $(findstring n,$(firstword -$(MAKEFLAGS))),,$(file > $@.tmp,$(subs=
-t $(space),$(_jevents_nl),$(strip $(GEN_JSON_REL)))))@if cmp -s $@.tmp $@ 2=
->/dev/null; then \
-> +		rm -f $@.tmp; \
-> +	else \
-> +		mv -f $@.tmp $@; \
-> +	fi
-> =20
-> -endif # ifneq ($(OUTPUT),)
-> +$(JEVENTS_SRC_MANIFEST): FORCE | $(PMU_EVENTS_OUT_DIR)
-> +	$(if $(findstring n,$(firstword -$(MAKEFLAGS))),,$(file > $@.tmp,$(subs=
-t $(space),$(_jevents_nl),$(strip $(sort $(SRC_JSON))))))@if cmp -s $@.tmp =
-$@ 2>/dev/null; then \
-> +		rm -f $@.tmp; \
-> +	else \
-> +		mv -f $@.tmp $@; \
-> +	fi
-> +
-> +$(JEVENTS_EMPTY_SRC_MANIFEST): FORCE | $(PMU_EVENTS_OUT_DIR)
-> +	$(if $(findstring n,$(firstword -$(MAKEFLAGS))),,$(file > $@.tmp,$(subs=
-t $(space),$(_jevents_nl),$(strip $(sort $(SRC_COMMON_TEST))))))@if cmp -s =
-$@.tmp $@ 2>/dev/null; then \
-> +		rm -f $@.tmp; \
-> +	else \
-> +		mv -f $@.tmp $@; \
-> +	fi
-
-[Severity: Low]
-Should these manifest rules also guard $(file > $@.tmp,...) against make
--q and -t?
-
-Because the targets depend on FORCE, GNU Make expands their recipes under
-make -q and make -t without running $(PMU_EVENTS_OUT_DIR) or the shell
-cmp/rm/mv cleanup.  On a fresh out-of-tree build that fails to open
-$@.tmp, and otherwise leaves jevents-*-files.tmp behind.
-
-In addition, pmu-events-clean in tools/perf/Makefile.perf does not remove
-leftover jevents-*-files.tmp files from make -q/-t or interrupted builds.
+The same issue occurs in generate_model() in arm64_metrics.py (which also
+accesses _args.vendor) and intel_metrics.py.  Adding "assert _args is not
+None" at the start of generate_model() in all three scripts matches
+scan_arch_tree() in jevents.py.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206021147.3036=
-701-1-irogers@google.com?part=3D3
+701-1-irogers@google.com?part=3D4
