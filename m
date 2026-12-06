@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796584896;
-	b=Rk8dVDCz+3MLOCj2Rg4LVCAjM1+8/KnkUgS7uLZxGFQdnpGg9RtyAhfFfAHGqsGf4IB/
-	 F/u6ltZ4ikdvgR6oZn9JitB1WXxsiaK9FzqtbcojH34CuTCdOThTY5UF6LpXZopMFl3DI
-	 WkqXXohPSeRQMW5iqyRBTFiHhKCMm2OjYoS3g3YT0GctAmjOZVxs3uuxjvL5YCBS3rS8v
-	 xd7rKjrkSEt6BMdbFuQguVWMxg7knzGANLLOhZY/aHBrmuwEeP27uvkTuugOPveP6mZlg
-	 IeaNBZL/ApNSeLgxJ8bZe5mzgF0vUwJttXGIgCJVrZjj3CTAJxXRtZlyVmoJc8FBolw==
+	t=1796584902;
+	b=V5qiJZwjOIdDZaw62Xxx9RdQdqJzVNzfNp4pWRBSuxnXVEaS2r7Pt4VZwHJf+e+FZ9pi
+	 7VqW4fnyf/4bF7PPhSghoyPB8DoYNpHVMfFPug4XSRFn7OPBZpqmSQaA/TY20hzAiqMSL
+	 9iGoSh+SfpC4vlXaMwCbWQO1AvIpS5jl8O7Ucs8JQT2oS8Jdle79RCmaGP7Zj+DFCfAlE
+	 QnRep9tLcOZRPJ5OltQNNtlG2b2ExoFUjTiBL5W48c0fLpaXj0azbtXdxDP83Fnsphzs3
+	 yr/u9Mtr9KI4zXCKBQFWFOUV+eALkqb8SaRQOfjq7+EZZECgpRw1f52GD3zWSAYCAZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796584896;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796584902;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=uBcexOpFqZBEKUiaXH7IslGaR/ly1cvhC4X2VjlpPwA=;
-	b=eFN9QpeYKJOdSUFkqVnwXOqGuKLD/i8JXTr+fUtfLi/yb2BS7t0BpyKAUDYQZKdaFf3g
-	 5AyjIhrg1yeDVKRL7yDQxT9X3aoc3Pk2gNw/WLIxkFAD/BP7WyECYOdHebnoMdfom1+Ax
-	 Qd6akFbSUTyddz4STwV6Gu6WELvWQ8wr3Q8cJlvC3IbNy+5NgBeZHXyRI3/jnXoisL7N5
-	 DdE0rWf4ClhQCd/dj4Y0zb7I9EqC4g5J47ILXT+L+oVkgciNWcVmf+TQpCThZ6s1VAUML
-	 vlGdXZEyRF/KIbfuBPWm/6pOkkTU3FZ1BvSQgD4rp9aZfWXcQfKJx9xAonoHMogTAXA==
+	bh=qaLEx6Fxy6eQO4V6/GZ11TPDfvj26s28tXk0inAmy2g=;
+	b=W5iBzhLfxdmkkdZw15ew3IVZAOEw7IYa/vCsa/8yCiUPqTXAgMKp21uXfkeWsaQGqBh6
+	 QOm7fdqck50gIW8cHDLIMO6994g93VMnf12iAxFchClwb1fIlgZX6/f+0pOX3jsUJKiD+
+	 lS0T4A8vjk2ZBMNuy42ySnL3kByR4v27DdPGxFnLec7QVzc+cuHt6aCE0ukn17fPckI3f
+	 zpVdaeQw5vh7z6psvqhpD3cdGkR3fkckcHPbxK6GcP+NKOeGS+ovemx4GEFrQQxWYhuha
+	 7yTgVZ8g18pFUS27822K57hQ4JdxkMHx50UOfzjUSVVEJ0NUSUNikcG3SgRj2gV2ogQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="D8kT/BAF";
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TEMw5bH1;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 783EE606A330
-	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 19:21:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 783EE606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F4C2606A321
+	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 19:21:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F4C2606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D8kT/BAF
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386a65fca25so4473098eec.0
-        for <linux-perf-users@vger.kernel.org>; Sun, 06 Dec 2026 11:21:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TEMw5bH1
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso3944554eec.1
+        for <linux-perf-users@vger.kernel.org>; Sun, 06 Dec 2026 11:21:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796584896; x=1797189696; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796584901; x=1797189701; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uBcexOpFqZBEKUiaXH7IslGaR/ly1cvhC4X2VjlpPwA=;
-        b=D8kT/BAFsPhNLcBkyLBdeWRf5Amnf3Lm0ueorXQLZ8YO3xT4J47FUyLtSlRYyoWLzO
-         0YAzLo1dtpr+VjoDt6Cvg4xXsJFqm3cRU3qGM74ZOW8yGJ4Y+scbu9u/NooRyGAh620a
-         P5M8YdkODSwcihv9YbVOPEi/h2TzlxxjK0fLW9hN7VcfhwnvtJdAJT8TFjXUqonvT1pm
-         sslvEyNeqfwrjSp2gWxlLtCCjtTTIzd/C0iWLec/HbCzRGMD5pG+HAyoom7EdG12x7dv
-         7Z5vmqoTvNxR1YQeQCTdh3a81l8q5VvP7DZuJay9vUvmaqgKkRA7XrArRDWup6dwa0xo
-         dB6A==
+        bh=qaLEx6Fxy6eQO4V6/GZ11TPDfvj26s28tXk0inAmy2g=;
+        b=TEMw5bH1ID6Gg2w4kiZ6lLXoovJAsFW2tAqr+53AbWyVTeNAVezMEYMAIu8YvfnE2J
+         vD7hg/8BShmGE5V5G3SdEXgqCm7xEHsqD/LTCs7lpDVLe8qbohc8V2HKq4lDL9R4y0EO
+         W8IKhMu2XxffxnIOvoQNFF2BALHrJ1kU54E76Qvb75tMCY1SjvFZ6JEmchnb0iwh6yfT
+         hIcl9hgnCo51kak7u1QxQUy12B+EupWckvYrtXvtnCecv5/d0yhEwFoI4AjVzUyc9kTd
+         yfK6ceAjnBdnuHQpIPBz7IC/Pmt3BMW3PRAq0enTPk8YsNKaw9FyPzgnBZlyirHerQvP
+         pfig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796584896; x=1797189696;
+        d=1e100.net; s=20260707; t=1796584901; x=1797189701;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uBcexOpFqZBEKUiaXH7IslGaR/ly1cvhC4X2VjlpPwA=;
-        b=qsPLgrkCdzYhnCEcoFvpTNyOKmwFynZ0EDLhh/b835/CwHCfRa9OZaBoVISji55kdL
-         +CrOBGXkwO6tZYjUX2Xbtx5iQ/LZHrDm1nDp0pWze1n6DxMl/NjgpobvcYCUXad6Ppva
-         p10CHFFgB0suuuPF9IFueFKKWSUWZd4HTsO1I/qmh9eGf9Pxk2/CP1S2kVyPBvqlyIdE
-         rb3E4Vxan64/XefhKh2QFRSQOrQbB74OX/DXdwjvXTy8CXLoAoZ03FpcKQp0SEKh/ahu
-         N7N2PBWC/pLM/3a3VdwaKMUViKthuIOloM8QE28S90f5dp71ppV68SRw8a++1Akei1IO
-         LLJg==
-X-Forwarded-Encrypted: i=1; AL+hErFoPUKtWaogw+uZQaMxHsX4cI++dg15K1qOCJkv9u7rCH+PPgGgmaxSI4o89+nIS2P9ddZT5KsI7Bvhp+YPYJf0@vger.kernel.org
-X-Gm-Message-State: APuU4Z8jrThCgRPlUwYS4jkG/kO6tnSIiXk+01VeOleGpSibvQyLhMaK
-	TPZU3CXSHXqW3lPUuyEQGjN6cmyNXEB0Yz4NKUHUe2iMPKRouP8zghnI8QXkyCJTGArjJ/WJ53M
-	d/ElZBW8YXw==
-X-Received: from dlgx12-n2.prod.google.com ([2002:a05:701a:cccc:20b0:1b5:bced:4299])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:2509:b0:1b5:aa3f:5ed6
- with SMTP id a92af1059eb24-1b5d70e16d7mr8436329c88.18.1796584895339; Sun, 06
- Dec 2026 11:21:35 -0800 (PST)
-Date: Sun,  6 Dec 2026 11:21:05 -0800
+        bh=qaLEx6Fxy6eQO4V6/GZ11TPDfvj26s28tXk0inAmy2g=;
+        b=zMXnBL6xaO56Ne3ctNZY9xnOnht8verz3dw0utUXSFQ/RaJ9ccjthx0LDXQ/kiFmh7
+         +GqQXM4cP3Y7lrVyRtEKHVrfiRPbtZxAZGfPlwJ20ljajlWnPQ8b4G+aFS04TTjEbJ1E
+         ae6MD6LDmoBo64vyUbmlljabMs5PJw0L+H624gGbnjF7eHnbQWx5JVMJyMrl4w1Bz/dF
+         z0JFzC6ncott/0BDAgwnkkdIly2XGphnP8INdT/w6yqhWKi/YljEtArzhZJrbJn0OR7b
+         GCs5nlj9ACLXT9EHl1GbevTIrxF5WPuS+0Xc6Wsj+toeLkwlgM6ssYjo6tYVUev7JMhh
+         4fnA==
+X-Forwarded-Encrypted: i=1; AL+hErEf2Al95wFRuVdWZt5V5PdBar12ftt63cX48tt7tGmv/xHPQKheXqGQpCHwS86/9cUQCuwZDYl3eLDfSgifRqxY@vger.kernel.org
+X-Gm-Message-State: AB4q+uGbdT570EOT2BsfVHF10B24w7fAxLplwWlfagJoy9mXV120leUl
+	JnWc7f7wRQvixtncEaHIX67bSiabYLqCkto2pzPmAooVNA0XRKcGI6mmxxjNAmpBy3laXGgd6VZ
+	xpO/L7RhXmg==
+X-Received: from dyt2.prod.google.com ([2002:a05:693c:8082:b0:387:6d09:a4ae])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:69d9:b0:387:3b28:1b4d
+ with SMTP id 5a478bee46e88-387521619f6mr7388971eec.9.1796584900911; Sun, 06
+ Dec 2026 11:21:40 -0800 (PST)
+Date: Sun,  6 Dec 2026 11:21:06 -0800
 In-Reply-To: <20261206192116.139444-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261206192116.139444-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206192116.139444-4-irogers@google.com>
-Subject: [PATCH 03/13] perf test: Use absolute paths in common/settings.sh
+Message-ID: <20261206192116.139444-5-irogers@google.com>
+Subject: [PATCH 04/13] perf test: Normalize non-zero return in print_overall_results()
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jakub Brnak <jbrnak@redhat.com>, 
@@ -93,49 +93,45 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-common/settings.sh checks for ./common and sources
-../common/parametrization*.sh relative to the current working directory.
+print_overall_results() in common/init.sh currently returns the raw
+failure count ($RETVAL), and all base_probe and base_report scripts end
+with "print_overall_results $TEST_RESULT; exit $?".
+
 When perftool-testsuite scripts are executed directly by perf test
-without a wrapper changing into the test subdirectory, this prevents
-parametrization files under tools/perf/tests/shell/common/ from being
-found and could source untrusted scripts from ../common/ relative to the
-caller's working directory.
+without the wrapper drivers (which previously normalized any non-zero
+status to 1), a failure count of 2 exits with status 2 and is
+misclassified by perf test as TEST_SKIP or TEST_SETUP_SKIP instead of a
+failure. A failure count that is a multiple of 256 would also wrap to 0.
 
-Anchor both the directory check and parametrization sourcing to DIR_PATH,
-which is already resolved to the canonical directory of the running test
-script.
+Return 0 on success and 1 for any non-zero failure count while still
+printing the exact failure count in the summary message.
 
-Fixes: 241f21be7d0f ("perf test perftool_testsuite: Use absolute paths")
+Fixes: e3425864a9e4 ("perf testsuite: Add initialization script for shell tests")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/tests/shell/common/settings.sh | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ tools/perf/tests/shell/common/init.sh | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/tools/perf/tests/shell/common/settings.sh b/tools/perf/tests/shell/common/settings.sh
-index cba1b338f96f..9567a5a65f95 100644
---- a/tools/perf/tests/shell/common/settings.sh
-+++ b/tools/perf/tests/shell/common/settings.sh
-@@ -92,14 +92,15 @@ fi
+diff --git a/tools/perf/tests/shell/common/init.sh b/tools/perf/tests/shell/common/init.sh
+index db89a5be95dc..0a0b6b4073a1 100644
+--- a/tools/perf/tests/shell/common/init.sh
++++ b/tools/perf/tests/shell/common/init.sh
+@@ -49,12 +49,13 @@ print_overall_results()
+ 	TASK_COMMENT="$*"
+ 	test -n "$TASK_COMMENT" && TASK_COMMENT=":: $TASK_COMMENT"
  
+-	if [ $RETVAL -eq 0 ]; then
++	if [ "$RETVAL" -eq 0 ]; then
+ 		_echo "$MALLPASS## [ PASS ] ##$MEND $TEST_NAME :: $THIS_TEST_NAME SUMMARY"
++		return 0
+ 	else
+ 		_echo "$MALLFAIL## [ FAIL ] ##$MEND $TEST_NAME :: $THIS_TEST_NAME SUMMARY :: $RETVAL failures found $TASK_COMMENT"
++		return 1
+ 	fi
+-	return $RETVAL
+ }
  
- #### test parametrization
--if [ ! -d ./common ]; then
-+if [ ! -d "$DIR_PATH/common" ]; then
- 	# set parameters based on runmode
--	if [ -f ../common/parametrization.$PERFTOOL_TESTSUITE_RUNMODE.sh ]; then
-+	if [ -f "$DIR_PATH/../common/parametrization.$PERFTOOL_TESTSUITE_RUNMODE.sh" ]; then
- 		# shellcheck source=/dev/null
--		. ../common/parametrization.$PERFTOOL_TESTSUITE_RUNMODE.sh
-+		. "$DIR_PATH/../common/parametrization.$PERFTOOL_TESTSUITE_RUNMODE.sh"
- 	fi
- 	# if some parameters haven't been set until now, set them to default
--	if [ -f ../common/parametrization.sh ]; then
--		. ../common/parametrization.sh
-+	if [ -f "$DIR_PATH/../common/parametrization.sh" ]; then
-+		# shellcheck source=/dev/null
-+		. "$DIR_PATH/../common/parametrization.sh"
- 	fi
- fi
+ print_testcase_skipped()
 -- 
 2.56.1.915.g69d5ec7298-goog
 
