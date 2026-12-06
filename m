@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796597263;
-	b=2CjvvRiuXxaIgAJAk0ENLGjClCdiLEzaziqgcYBU+5QGh0lpdjhQUtWWGOw7BEeTXQl5
-	 FeIab1f01tA/ML/qA41VzBonoAHR3ik64AMXHJakiGtjo9m2Yh8F2T8wEp1K3h4gHoaR0
-	 YZG/EGDaM/K9FZLMkYDlESjymu1VllFjUm+WfGMl2pzPoIKyuj/91VNMsvu6Ea25zUsfO
-	 hXXtw12b3wHXTaUUUC5pRtnAa3ZwUICh3lsPjm93H/hvj6Y03Yv3IEdL6jhk3uGPwzqb9
-	 ZKC7GCrDQHYHceOSCsFpGTbcHTROrnPu9VBI8pYOhduRrK5ZMxTABm9xW4FaZ72WFrA==
+	b=31UYdSFP/69C3N2ue6ndWiQzSw4vV75MfCu/7yU01HRasvUaJiChEMQJ8HWFU7/VRJ8B
+	 OIlZ/3revDiLVRHHhCP7iiTtF/8mWj5EakcpE5imhvkKgfIoyKOv3DTarLkZ2jryNeEGa
+	 N1+JmtFhG7fACOKpDqP2DObYmbk0b6neQfRTIXjeSL6Ut00MPzzRkgbd6XmEhLhQv6MPi
+	 rjSS/cpbPptjhgqKOdNtkGpbe6SU9K3JerTQLarshDRjtKlcz0vHHTX18Ud6y7q7lJVnr
+	 bUKArc7i3Wt6AeAzJ8gVCvIm0PZCAfWsGDFsyWE/y6x1vbO+8TuCGORWVRc/GoeECeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796597263;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ZY1AUZFAUYZI7XUmlqiDbpCRnvIJZSdICynYMstpMC8=;
-	b=0E7aXOpxVWLdjvRneNGn4yL3pDyorR7JlOknxvu2N0UDSVsuKPD/OHkiIkFkx8HzX5Dx
-	 LN+s5J2UYUfXE+mFJ660zvAkwwLvGhDla4zgfUVSlKY+Wk7Z8Ydn35L5qH5VfmnCk7O2E
-	 qIsnaEDF4pyhWAhciHVHqQaj5R5Cq8aimW0dNjKsH5xhPz5wF6eha8ohJWLVS+QEqxBvC
-	 E7RFqUQEkUhXeXkIKdnNEckrJduTzx/IgLKh9Zb/M0NCDz95Z1I8knB+wJIgftIQjpiq/
-	 nIzBKohySBzdxo0J1dt4DQ6l1W/dT0wLijN8pCQmFCCRqtU7xPDwQIBgBK0ECTtEYYA==
+	bh=pB9NZWtY3KeG7ydYn3Pjr4iI5Qcw2pVsAONu0ecCs4Y=;
+	b=LeUkeAWRcLQ5SW4Y1/+uuHcEWabGZHA0+lH+qcP+b58r9R0ZHgpQZ0wv5QqCp7NNp8z+
+	 xJPFBkZ1qLBys16eemD/AQEJD6meyAkWmcRozRWUsNHNdIlUIFKPa4OfJs9B+jhU4wCde
+	 tGaKirkov4gNPKg8F/yEm9cEt4QbRzXLbsD9mYDG94Ywud6nlYrHjAOryQrPL+5nZ/2QU
+	 r1e9TLHyOZThjqryTRuAlBpHfosDKnrLao0nL4EJgNRGOgGXo9CfpnmOLwvccxyz7SYZN
+	 +K8Z+J83aPWHY8zYR1VQ3SZBVSFxs+QG2iLstJyVn9c+2VXVDCZ459gcXSoHS1VTTVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JIkeFKSj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fMwGAMnD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B4260A260E;
-	Sun,  6 Dec 2026 22:47:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D07D60A5BC4;
+	Sun,  6 Dec 2026 22:47:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JIkeFKSj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 569AA1F0092B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fMwGAMnD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4E491F00A2D;
 	Sun,  6 Dec 2026 22:47:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796597262;
-	bh=ZY1AUZFAUYZI7XUmlqiDbpCRnvIJZSdICynYMstpMC8=;
+	s=k20260515; t=1796597263;
+	bh=pB9NZWtY3KeG7ydYn3Pjr4iI5Qcw2pVsAONu0ecCs4Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JIkeFKSjxVKZZ8cL7kfNstYHlDP6DefJL7ZCkCpbjdFbG6w4zANKDWNDy7IgosKx0
-	 V3FNJVhHNHxI1A5nPcKfF1666vvTh5B2npPTodwGDuYpZi9qgo1RNjQpRFnF/6klBM
-	 6yw2qvHgEfdSkEePBki3H7ypIIKwyaqKwJO/LRYye3ZgwpIA5nYYvtI8Ak/k+hiTJ8
-	 havZ8FE/5KVW4jygjwgLPXqEaxQI9d1lSJJf77JAcAixt6g1c5UEN7G5jPXb8cl+Rs
-	 fKrDUtvsP5aOuldGNezc5rLvdQEE1IAB2GbqyAbEiDqBK5jTwDJhSWPlhXxSRTsj6o
-	 A6io/7N0UAywQ==
+	b=fMwGAMnDUVkWKeRQV1bukI3HRNyr55g4iKxdBbXQQOxXuelYDNStai7ChhQ3vVW8s
+	 ds/vX9PGmgAP1oszBrK8NT3bglTYtnzDzchpefBRfbp++3194f23djz7yXSwJc4Zti
+	 465CZTLYOuQ58vN/cxILfTEZYt/mKReIEP4elxTT5qT5vHyGDEtuXT4Q5bQrc+zZS5
+	 47+GEzsFUduWIIN22OsRYoYZc89xviOqiv0SMWSGWM1S/jrt2OyaznSGN9ZOOuN7qH
+	 Is2hxS5LOBguzv+SsJEPOV3WAFP+yOPatI60IpyovINDpP1GaEmEJTWDBMMId3qxzN
+	 tHqIiwbwdxUKA==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v1 18/21] perf dso: Add lazy_lock for lazy symbol loading
-Date: Sun,  6 Dec 2026 14:47:28 -0800
-Message-ID: <20261206224731.3306351-19-namhyung@kernel.org>
+Subject: [PATCH v1 19/21] perf test: Lower RLIMIT_NOFILE before first lookup in lazy open_failed test
+Date: Sun,  6 Dec 2026 14:47:29 -0800
+Message-ID: <20261206224731.3306351-20-namhyung@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261206224731.3306351-1-namhyung@kernel.org>
 References: <20261206224731.3306351-1-namhyung@kernel.org>
@@ -67,132 +67,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add dso->lazy_lock to serialize lazy symbol name loading separately from
-dso__lock(dso).  This allows dso__load_symbol_names() to be called
-without holding dso__lock(dso) or symbols->lock, avoiding lock-order
-inversions when reading symbol names via the DSO data cache (which
-acquires dso__data_open_lock -> dso__lock(dso)).
+Lower RLIMIT_NOFILE before the first lazy symbol lookup in
+test__symbol_lazy_open_failed(), so the failure is exercised cleanly
+even when subsequent lookups keep the DSO data fd and page cached.
 
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
 ---
- tools/perf/util/dso.c    |  2 ++
- tools/perf/util/dso.h    |  9 ++++++++-
- tools/perf/util/symbol.c | 34 ++++++++++++++++++++++++++++++----
- 3 files changed, 40 insertions(+), 5 deletions(-)
+ tools/perf/tests/symbol-lazy.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index ec0b8b9275d71774..8b98f0d8355eba1d 100644
---- a/tools/perf/util/dso.c
-+++ b/tools/perf/util/dso.c
-@@ -2088,6 +2088,7 @@ struct dso *dso__new_id(const char *name, const struct dso_id *id)
- 		dso->needs_swap = DSO_SWAP__UNSET;
- 		dso->comp = COMP_ID__NONE;
- 		mutex_init(&dso->lock);
-+		mutex_init(&dso->lazy_lock);
- 		refcount_set(&dso->refcnt, 1);
- 		data = &dso->data;
- 		INIT_LIST_HEAD(&data->open_entry);
-@@ -2131,6 +2132,7 @@ void dso__delete(struct dso *dso)
- 	dso__free_libdw(dso);
- 	dso__free_symsrc_filename(dso);
- 	nsinfo__zput(RC_CHK_ACCESS(dso)->nsinfo);
-+	mutex_destroy(dso__lazy_lock(dso));
- 	mutex_destroy(dso__lock(dso));
- 	RC_CHK_FREE(dso);
- }
-diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-index 15c59ed67c1d0cc2..9055a2d564cc13d6 100644
---- a/tools/perf/util/dso.h
-+++ b/tools/perf/util/dso.h
-@@ -324,6 +324,7 @@ struct auxtrace_cache;
- 
- DECLARE_RC_STRUCT(dso) {
- 	struct mutex	 lock;
-+	struct mutex	 lazy_lock;
- 	struct dsos	 *dsos;
- 	struct symbols	 symbols;
- 	struct rb_root_cached inlined_nodes;
-@@ -660,6 +661,12 @@ static inline struct mutex *dso__lock(struct dso *dso)
- 	return &RC_CHK_ACCESS(dso)->lock;
- }
- 
-+static inline struct mutex *dso__lazy_lock(struct dso *dso)
-+	__returns_ctx_lock(&RC_CHK_ACCESS(dso)->lazy_lock)
-+{
-+	return &RC_CHK_ACCESS(dso)->lazy_lock;
-+}
-+
- static inline const char *dso__long_name(const struct dso *dso)
- {
- 	return RC_CHK_ACCESS(dso)->long_name;
-@@ -846,7 +853,7 @@ bool dso__sorted_by_name(const struct dso *dso);
- void dso__sort_by_name(struct dso *dso);
- struct symbols *dso__named_symbols(struct dso *dso);
- void dso__load_symbol_names(struct dso *dso, struct symbol **syms, size_t nr)
--	__must_hold(dso__lock(dso));
-+	__must_hold(dso__lazy_lock(dso));
- 
- int dso__swap_init(struct dso *dso, unsigned char eidata);
- 
-diff --git a/tools/perf/util/symbol.c b/tools/perf/util/symbol.c
-index 6979d611c2464a8b..7b0aca7251753bbf 100644
---- a/tools/perf/util/symbol.c
-+++ b/tools/perf/util/symbol.c
-@@ -1149,9 +1149,9 @@ static struct symbol *dso__resolve_symbol_name(struct dso *dso, struct symbol *s
- 	if (!symbol_conf.lazy_load_symbols)
- 		return sym;
- 	if (sym && symbol__needs_lazy_name(sym)) {
--		mutex_lock(dso__lock(dso));
-+		mutex_lock(dso__lazy_lock(dso));
- 		dso__load_symbol_names(dso, &sym, 1);
--		mutex_unlock(dso__lock(dso));
-+		mutex_unlock(dso__lazy_lock(dso));
+diff --git a/tools/perf/tests/symbol-lazy.c b/tools/perf/tests/symbol-lazy.c
+index 8bba54bf345b2835..08fb2fe1d8c751f3 100644
+--- a/tools/perf/tests/symbol-lazy.c
++++ b/tools/perf/tests/symbol-lazy.c
+@@ -292,8 +292,7 @@ static int test__symbol_lazy_open_failed(struct test_suite *test __maybe_unused,
+ 	symbol_conf.lazy_load_symbols = true;
+ 	if (lazy_fixture__init(&f, len, ARRAY_SIZE(len)))
+ 		goto out;
+-	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START);
+-	if (!lazy_symbol_ok(sym, &f, 0) || getrlimit(RLIMIT_NOFILE, &saved_limit))
++	if (getrlimit(RLIMIT_NOFILE, &saved_limit))
+ 		goto out_exit;
+ 	/* Lower the limit to the lowest free file descriptor, so open() fails. */
+ 	fd = open("/dev/null", O_RDONLY);
+@@ -304,11 +303,16 @@ static int test__symbol_lazy_open_failed(struct test_suite *test __maybe_unused,
+ 	limit.rlim_cur = fd;
+ 	if (setrlimit(RLIMIT_NOFILE, &limit))
+ 		goto out_exit;
+-	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START + LAZY_SYM_SIZE);
++	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START);
+ 	if (setrlimit(RLIMIT_NOFILE, &saved_limit))
+ 		goto out_exit;
+ 	if (sym) {
+-		pr_debug("name 1 read while no file could be opened: %s\n", sym->name);
++		pr_debug("name 0 read while no file could be opened: %s\n", sym->name);
++		goto out_exit;
++	}
++	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START + LAZY_SYM_SIZE);
++	if (!lazy_symbol_ok(sym, &f, 1)) {
++		pr_debug("name 1 not read after the file could be opened again\n");
+ 		goto out_exit;
  	}
- 	if (sym && sym->name == unknown_name)
- 		return NULL;
-@@ -1234,14 +1234,40 @@ struct symbols *dso__named_symbols(struct dso *dso)
- 	struct symbols *symbols = dso__symbols(dso);
- 
- 	if (dso__may_have_lazy_names(dso)) {
-+		struct symbol **syms = NULL;
-+		unsigned int nr = 0;
-+		bool pending;
-+
-+		mutex_lock(dso__lazy_lock(dso));
- 		mutex_lock(dso__lock(dso));
--		if (dso__lazy_names(dso) == DSO_LAZY_NAMES__PENDING) {
-+		pending = (dso__lazy_names(dso) == DSO_LAZY_NAMES__PENDING);
-+		if (pending) {
- 			down_read(&symbols->lock);
--			dso__load_symbol_names(dso, symbols->symbols, symbols->cnt);
-+			nr = symbols->cnt;
-+			if (nr) {
-+				syms = malloc(nr * sizeof(*syms));
-+				if (syms)
-+					memcpy(syms, symbols->symbols, nr * sizeof(*syms));
-+			}
- 			up_read(&symbols->lock);
- 		}
- 		dso__set_lazy_names(dso, DSO_LAZY_NAMES__EAGER);
- 		mutex_unlock(dso__lock(dso));
-+
-+		if (pending) {
-+			if (syms) {
-+				dso__load_symbol_names(dso, syms, nr);
-+				free(syms);
-+			} else if (nr) {
-+				down_read(&symbols->lock);
-+				for (unsigned int i = 0; i < symbols->cnt; i++) {
-+					if (symbol__needs_lazy_name(symbols->symbols[i]))
-+						symbol__set_unknown_name(symbols->symbols[i]);
-+				}
-+				up_read(&symbols->lock);
-+			}
-+		}
-+		mutex_unlock(dso__lazy_lock(dso));
- 	}
- 	return symbols;
- }
+ 	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START + 2 * LAZY_SYM_SIZE);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
