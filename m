@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796597261;
-	b=uxg/Up1TcdZ7CliHMTUzMdg/jc0Q5Qc9TtOxmw2j0zGjQO5popJGjHYlv7Wy+R6GK6oW
-	 GU5f5rzSHRQZeORSTJ+qSPelIai5tYdEb1IyRiwb6ukzCFaRMby2Zd7yFHzX7exTTIZ1Q
-	 3uQqc4Ib1XJLv2A8Jk/5xvM9HmgaiFynPbB8BnzXs8VbqeyfGQastXYkG1c8yrQh0ykef
-	 Yaq+ZDBt+unmOhcqDFJclYfD2vWdBTuBxx+jhjh9cXfMNVz4QJDiUc7uP4OJ/+G56jEyL
-	 3ZyhyH6qYQJ+2ttGO6Qz3XVReoYtulSE9TvrFyCzjO/V/mb/bmn40vh5JbnikU/6QTA==
+	t=1796597262;
+	b=fA1yTqxhxLm+35HQeMKqW6xbHg+RvMKxOVwI4w0c8NgkFuXdGBpjtmt+M1uNIJRhIlkb
+	 xOxmfI+dmAbvoRduQwuGRHIH/QgDyGuirTxbC+q5y8N7/NzalP2NIVfuNTKur97kdf0RT
+	 eb6o1xYUZ0xsLRUgwOI4kw+dAdLF4BMq6TuvRxfTcjAU4T4DmSBMY3qrQ/23h0it/2dKz
+	 Rgdk4sUbGyNdGtY7UyGRwMWaD3kl6lPdWOSXR4zCyFSXrwEHcf1Kmmdp5HPUkq/SwbRZ8
+	 u/5JV+LbSIDUjDWXd4PcZsq4urzUcxAOdn9/bPyepxLD+KmVZRPmMKP3lGl6LBD4EWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796597261;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796597262;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mB02tq+XLncYNcQYdD1kwQx361lvTaIrS5ckuhNFEBo=;
-	b=rf5LcL8hlhLsW/A/Yy54T345NlHkpwdzMbXMuR6X4UO63LwgPTBxt7o6DvV1DWj0+FQS
-	 EwNaL/3EuBYxoRoPXqPzgTfstO+l4ExW1qK2qX/vPxXu9BYxWhQBRQ1ihXGkVFQP0Y3HX
-	 T6ziAuzVM7EyzeUUPwZLq6swUD0Qu1IJC2bSjEkGQ7UC7DDcX3W3/Sjbuyv2oO5Y6JDKU
-	 y/z+Fn9gvNCEXPYx3mkSzOwr4VCFVVbLZZ9akIRpvHuc6aAoVS+hDWaDPT/0jeb0O4DPX
-	 bh45y3EKVVgKuwvaNdbUl75ohftrYBFiD/UjuCp6xLDk2PUudGe+NZGde+/MLT4ZV5w==
+	bh=Iy2PcI1dD/Lo4UFlYMYnfZcCrsNJhnoP59ml1ZC5iDk=;
+	b=x59pWV2F6GcTtThS/e/7ZCMPJTS/erSYuPNnOy/2ht1q9cCxaGo9g8yAX3JuklU0uAwI
+	 bqmCHN3QX6HEEZe+rUklwKi5uiMnQerUwlNxxnrPHSsUFHh6TFW8BizHjqbiJw5DKbn3p
+	 8j6Y00kqHaWwnq8w4zpkTg3ZGkcKQa3Phe/LFLR5ZI7VweZR1Ege7aqndsxNQRscaWIHy
+	 ThEV6fx5J1spOdzkEfpasgodwNReTsC6d8oavu04+K+ODoVbHAhT2mQvjjnSjI1NEqCDL
+	 4oCFgsWgGmwySCpm2vP4gPVRr+58nNz6o480oeUZG7nqPb3I84JPMB3Ft4+JuSD7BPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTTxmQXw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wp3x0k0E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A39B60A263E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17B0D606A6BE;
 	Sun,  6 Dec 2026 22:47:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTTxmQXw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB36B1F00A07;
-	Sun,  6 Dec 2026 22:47:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wp3x0k0E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FCBC1F00A1A;
+	Sun,  6 Dec 2026 22:47:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796597261;
-	bh=mB02tq+XLncYNcQYdD1kwQx361lvTaIrS5ckuhNFEBo=;
+	bh=Iy2PcI1dD/Lo4UFlYMYnfZcCrsNJhnoP59ml1ZC5iDk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iTTxmQXwnNxWtDozj2n1EAy4HYpv4aaO33Yca7SYphG0rPz47emBmQINO7OsoHqLy
-	 QUoaRHcCx3zcSE5qciSqUoWaHkRHDzet0M0vYz9JMV442V0kCY75NUZfkr5wqMfWJc
-	 2TM2XsZIST4sACq1R81e8pocdXQNgvk3UDgh5ucXW6hgbSBMZ9Tmvl6xIFirEEuNRM
-	 4FK8arXAN95cuHEl5HpwGaKHRr0SeODCi3+8DlgGpMI2y5FmoMAngDKC+WuRnmqRzw
-	 X5wDMTEkXRe6PSAkb7l+c5BoNQbHrGtDcwvuyB+kxOIPRr4vZMtzomeewY6NPib1uS
-	 tWz0/NkIfsszA==
+	b=Wp3x0k0EDoGHpGWzDL/2q80qghT9xFxDXNxAuA3kuclDrI/9KYPeBGLQb/YZPX+3/
+	 B8rXPyFOPBNtCk2FwMUu7qgktuhMG31eCQf40aEgF2q4nLQHWcAB/DSse1DaiGroR4
+	 tSRCWhY//ruRmsSwPY4EnU3Me16aphbCIYXDkBK/Gi+hKCMTqLCcCcNsq3byGI7b6Y
+	 aYcdOykAFfJC9L4rA22psOaI0L9o/m+6swkW1Gucxvz4KYY9JsrYAz8tXFIEpoO8PW
+	 H+4CJtrfU1GODZ5/j5LIrHS+m4OsoBwQJrz+0xifk0J5GU0wJ1yLm5SLLRPpe4HAbS
+	 jCbvx0pbs6KEw==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v1 15/21] perf dso: Reuse resolved binary_type in unwind and intel-pt
-Date: Sun,  6 Dec 2026 14:47:25 -0800
-Message-ID: <20261206224731.3306351-16-namhyung@kernel.org>
+Subject: [PATCH v1 16/21] perf dso: Allow standalone DSOs in dso__list_add()
+Date: Sun,  6 Dec 2026 14:47:26 -0800
+Message-ID: <20261206224731.3306351-17-namhyung@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261206224731.3306351-1-namhyung@kernel.org>
 References: <20261206224731.3306351-1-namhyung@kernel.org>
@@ -67,98 +67,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Call dso__find_binary_type() once at the top of
-__libunwind__find_proc_info() and use dso__binary_type(dso) in its
-unwind spec helpers, and use dso__binary_type(dso) in
-intel_pt_cache_size() where intel_pt_walk_next_insn() has already
-resolved it.
+dso__delete() calls dso__data_close() before freeing the struct dso,
+ensuring dso_data is removed from dso__data_open before release even
+when the DSO is not part of a struct dsos list (such as dso__new_map()
+or unit tests).
 
-Once the binary type has been resolved, using dso__binary_type() avoids
-the overhead of dso__find_binary_type(), since dso__binary_type() is
-lockless whereas dso__find_binary_type() acquires dso__data_open_lock
-and dso__lock(dso).
+Drop the assert(dso__dsos(dso)) in dso__list_add() so lazy symbol
+loading and other callers can use the DSO data cache on standalone DSOs.
 
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
 ---
- tools/perf/util/intel-pt.c         |  3 ++-
- tools/perf/util/unwind-libunwind.c | 15 +++++++++++----
- 2 files changed, 13 insertions(+), 5 deletions(-)
+ tools/perf/util/dso.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
-index 16f105244549018a..870920e5cc6c63eb 100644
---- a/tools/perf/util/intel-pt.c
-+++ b/tools/perf/util/intel-pt.c
-@@ -585,7 +585,8 @@ static unsigned int intel_pt_cache_size(struct dso *dso,
+diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+index 01f938f39ce51de8..5b11dcbb7f1173d7 100644
+--- a/tools/perf/util/dso.c
++++ b/tools/perf/util/dso.c
+@@ -542,13 +542,14 @@ static void dso__list_add(struct dso *dso) __must_hold(&dso__data_open_lock)
  {
- 	off_t size;
+ 	struct dso_data *dso_data = dso__data(dso);
  
--	size = dso__data_size(dso, machine, dso__find_binary_type(dso));
-+	/* intel_pt_walk_next_insn() already called dso__find_binary_type(). */
-+	size = dso__data_size(dso, machine, dso__binary_type(dso));
- 	size /= intel_pt_cache_divisor();
- 	if (size < 1000)
- 		return 10;
-diff --git a/tools/perf/util/unwind-libunwind.c b/tools/perf/util/unwind-libunwind.c
-index e936414d69053b6d..40a534a277b2caca 100644
---- a/tools/perf/util/unwind-libunwind.c
-+++ b/tools/perf/util/unwind-libunwind.c
-@@ -181,7 +181,8 @@ static int unwind_spec_ehframe(struct dso *dso, struct machine *machine,
- 	u8 *end = (u8 *) &hdr.data;
- 	ssize_t r;
+-	if (list_empty(&dso_data->open_entry)) {
+-		/* Assume the dso is part of dsos, holding it live while on dso__data_open. */
+-		assert(dso__dsos(dso));
++	/*
++	 * dso__delete() calls dso__data_close() before freeing dso, so
++	 * dso_data stays valid while on dso__data_open.
++	 */
++	if (list_empty(&dso_data->open_entry))
+ 		list_add_tail(&dso_data->open_entry, &dso__data_open);
+-	} else {
++	else
+ 		list_move_tail(&dso_data->open_entry, &dso__data_open);
+-	}
+ 	dso__data_open_cnt++;
+ }
  
--	r = dso__data_read_offset(dso, machine, dso__find_binary_type(dso),
-+	/* __libunwind__find_proc_info() already resolved binary_type. */
-+	r = dso__data_read_offset(dso, machine, dso__binary_type(dso),
- 				  offset, (u8 *) &hdr, sizeof(hdr));
- 	if (r != sizeof(hdr))
- 		return -EINVAL;
-@@ -246,7 +247,8 @@ static int read_unwind_spec_eh_frame(struct dso *dso, struct unwind_info *ui,
- 	int ret, fd;
- 
- 	if (dso__data(dso)->eh_frame_hdr_offset == 0) {
--		if (!dso__data_get_fd(dso, ui->machine, dso__find_binary_type(dso), &fd))
-+		/* __libunwind__find_proc_info() already resolved binary_type. */
-+		if (!dso__data_get_fd(dso, ui->machine, dso__binary_type(dso), &fd))
- 			return -EINVAL;
- 
- 		/* Check the .eh_frame section for unwinding info */
-@@ -296,7 +298,8 @@ static int read_unwind_spec_debug_frame(struct dso *dso,
- 	 *    has to be pointed by symsrc_filename
- 	 */
- 	if (ofs == 0) {
--		if (dso__data_get_fd(dso, machine, dso__find_binary_type(dso), &fd)) {
-+		/* __libunwind__find_proc_info() already resolved binary_type. */
-+		if (dso__data_get_fd(dso, machine, dso__binary_type(dso), &fd)) {
- 			ofs = elf_section_offset(fd, ".debug_frame");
- 			dso__data_put_fd(dso);
- 		}
-@@ -402,6 +405,7 @@ int __libunwind__find_proc_info(void *as, uint64_t ip, void *pi, int need_unwind
- 	struct unwind_info *ui = arg;
- 	struct map *map;
- 	struct dso *dso;
-+	enum dso_binary_type type;
- 	u64 table_data, segbase, fde_count;
- 	int ret = -EINVAL;
- 
-@@ -417,6 +421,9 @@ int __libunwind__find_proc_info(void *as, uint64_t ip, void *pi, int need_unwind
- 
- 	pr_debug3("unwind: find_proc_info dso %s\n", dso__name(dso));
- 
-+	/* Resolve binary_type once for unwind spec and frame helpers. */
-+	type = dso__find_binary_type(dso);
-+
- 	/* Check the .eh_frame section for unwinding info */
- 	if (!read_unwind_spec_eh_frame(dso, ui, &table_data, &segbase, &fde_count)) {
- 		struct table_entry {
-@@ -443,7 +450,7 @@ int __libunwind__find_proc_info(void *as, uint64_t ip, void *pi, int need_unwind
- 		const char *symfile;
- 		struct libarch_unwind__dyn_info di = {};
- 
--		if (dso__data_get_fd(dso, ui->machine, dso__find_binary_type(dso), &fd)) {
-+		if (dso__data_get_fd(dso, ui->machine, type, &fd)) {
- 			if (elf_is_exec(fd, dso__name(dso)))
- 				base = 0;
- 			dso__data_put_fd(dso);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
