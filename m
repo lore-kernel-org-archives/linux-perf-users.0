@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796584743;
-	b=tjsajXnv2ivyPYww6aglzUlCQmCNxWkqf7wo208l8dHcuJi1z9d9TVTEFMXp++meLnyL
-	 89ObBW2ORSY5N88RhAwzCeHIzNBJUdjmK9vMMjKyxV+4wniV1smiscy46c8cInVma/Duh
-	 BL0aaQZrouUYk9XEcZgYIcskSgrqsqyhIDmLjW2QM7UoIjgvNDTOtVwIlg/OcHwS9MFBd
-	 sLSqSeDyeKC5VXLO2EzE04tQcLDGuh/VLuefdADXT1wcjm56+eB46kYI960eLDmVZ/M2a
-	 OzLRG8HRZBH+/fHEutXbSXs7Y/MpWhjZ4/4xHHWmL/IDcM7xg6eMXXQhRiqcrG9Fyyw==
+	t=1796584824;
+	b=ZR6Vuo4zqE3+4q7eVQ6fXxD9sUW+zdZYY3IfHtjmsStoJXD2juBe5/P0aIYwLRSRq871
+	 lwNlQTQ80yBIKKyJm1hmrhay3mm9LcM2HypmJGl4YtGKhR6vIBe7sj2ALy4g3Qq71o3bS
+	 90QZFFSYU1suhxmGMvIjemH6Kfg2GlX6rK9jAhLWjwh2wxCAf/aSJufAlrAQsatyGdXOz
+	 sSvA1892KFn3CmNTBTh+nG6DDF0NImEgRpgPZwRk3mXxpHACmfysCZvw+5vrhcVkpwbR0
+	 /Iof/YAJuKOKoMqkx/yZ1Gl0DNDUyLh6GZEhWzX1djjrPBVqZHqzbMuqQXFVJMZ/6QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796584743;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796584824;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=C7acvpZ8qfI3UJVdKhsPVghZgP1hvw6hx+uYhDXwd/g=;
-	b=3THbXyHugiqPt7I+i0Vc1l6qP7WMMisf/IXeq+PIonjnwXID2w0bnIU2IBh1xIN71I3m
-	 vL8L8d8Yo0X4S5puJ3nSYbE5pgswcAWGCPY5t8DajcdCs6/cq1sbH1dqMOUfhXtkO0ySa
-	 w6nnj8c0x6PquZKGdS2xjulmb2z1uuFmZu7MLNDkX4rfcrdXtAvc3jPaelV3ZJ8unk+Ds
-	 HKWdOrvx3LcTEABhZkHG4orMGQ47sTozDGBcDkezWOzglQuNedSSIJZm7CuXGx/HhLxMz
-	 Ap+26qB4OsrV/EP5w7aH6oUqB10IWfGcwvLTeVDgEttqVRDxgnzCpQcCw4YSg8q91GQ==
+	bh=MbzmtzaLh7j+mPeuurOnJpedXNgdOrHMTYqWk+CI4fg=;
+	b=Ww2vc5kDym46hLpCx6JDZxOkk4pXdiMz/uHX0CMjsa4CFv3SBOYUpF8QY8wXJIkQgMBU
+	 WOVtK77XaEeYhGYHw4Bb/VwTPsooAOYGmMrjkaXW44q748HSjnwtre3sSFA11/dBMym2a
+	 cxplDxZDGUzG184Ortfxnqfhm2hmKeT9YmkgMBxQaBtCV+mRafo+l9N0SLWvvEPn5vs32
+	 fzcDzyJ4NBuqQPTCfT6gVSI3XKrf9sBrPxxO6itqD76VrL3FnxZwkcUhQpDCocJQMOxyX
+	 BFLx/GCQYInAFTOJV7+9dlpitneOmrtCoQSMEUPOMWAiGL5iCdNZ76pdC/yCX4rIdWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ToPHstra;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PumHVa23;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF57A606A31F
-	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 19:19:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BDB5606A31F
+	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 19:20:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ToPHstra
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72EFC1F0092B;
-	Sun,  6 Dec 2026 19:19:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PumHVa23
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09CE01F0092B;
+	Sun,  6 Dec 2026 19:20:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796584743;
-	bh=C7acvpZ8qfI3UJVdKhsPVghZgP1hvw6hx+uYhDXwd/g=;
+	s=k20260515; t=1796584824;
+	bh=MbzmtzaLh7j+mPeuurOnJpedXNgdOrHMTYqWk+CI4fg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ToPHstraXty801po+ynqKCUDR2IKfZjp8pkUKND+mTcFBFM+NYkwDbr1B16T+55Gj
-	 hbNh5XYr316r+0NxNmXB2sgC+nKzkEPclIsmW4Uh3XPssWvWOeSgR8yg0dgGIrU3fY
-	 9BxBV1nUFuS3On6TCdrYmpJ44gAAYkI8T+EubkoIH1DjCyZaPDXC3kvjSANf/zufme
-	 DdYYPgMYnxhC3Vy9FrtewFmX6Nl/ZhC9yqag9LFBIWU53Ob66+VWIV3hPmd/k5xwbk
-	 aWanpuHuEZnYrWYxQEgv0wLRFsEyFN/WnByVJsYoiLU9OazlwaQh99azz5qp12PcyJ
-	 lXTaZ3ktX4o9w==
-Message-ID: <sashiko-outbox-252766@kernel.org>
+	b=PumHVa23Tp8ZlYhIMgmHZqg3CKux+uZ9SGi68zuRP6UHrJXCAGzqmOpJL3YfanmXu
+	 PIQFR67IjYwe/+8WwkH1d0PL4pT2b37WsjJb1hyzNHq33hbAHCcyHy1+3hLINprsJG
+	 BzGg095ACeFjlG00Lveasp0LDMPlSMVh0LsOD95OcUie9V3PChvzooYkAwGDhaLtX/
+	 hPGxB3zg45PeMyRD5Ecp575MCrxHLdVI9SYd5kzUaQJ1hKmfqR6/aqyDf5rmvS1frN
+	 uDEi3HpCP8aVtVWh2+4NZtPhA8HtL/m2ObRMSDaeEhcuAd5JY/YrfyWsaueBZEDaLX
+	 XY8UKcAL51x/g==
+Message-ID: <sashiko-outbox-252767@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 04/12] perf dso: Synchronize dso_cache access and
- make dso->loaded atomic
+Subject: Re: [PATCH v12 09/12] perf session: Add dso__session() and
+ session-scoped allocation wrappers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261206190053.3584-5-irogers@google.com>
+In-Reply-To: <20261206190053.3584-10-irogers@google.com>
 References: <20261206190053.3584-1-irogers@google.com>
- <20261206190053.3584-5-irogers@google.com>
+ <20261206190053.3584-10-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 19:19:03 +0000
+Date: Sun, 06 Dec 2026 19:20:23 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,129 +61,124 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] perf dso: coarse dso__lock() taken on every dso_cache_io()
-  cache hit
-- [Low] perf dso: premature unlock in dso_cache__insert() causes
-  redundant lookup
-- [Low] perf dso: redundant atomic store of false to dso->loaded in
-  dso__load()
+- [Medium] perf session: perf_session__try_shrink() drops concurrent OOM
+  retries
+- [Low] perf session: session.h locking rule wrongly allows
+  machines->lock for read
 --
 
-commit 7308cad1024ba2ac34dd444cf0abfe526ca7667b
+commit 37632157e2b08b1204372f9d9166c1899025134a
 Author: Ian Rogers <irogers@google.com>
 
-perf dso: Synchronize dso_cache access and make dso->loaded atomic
+perf session: Add dso__session() and session-scoped allocation wrappers
 
-This commit adds dso__lock(dso) synchronization around dso_cache_io() and
-splits out __dso_cache__free() with a lock annotation.  It also converts
-dso->loaded to an _Atomic bool with acquire/release ordering and skips
-dso__set_loaded() when dso__load() sees the DSO already loaded.
+This commit adds session-scoped allocation wrappers that shrink cached
+DSO data and retry once on allocation failure, along with a back-pointer
+from struct dsos to its machine to resolve the session via dso__session()
+and machine__session().
 
-> diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-> index 5a549c7feca6b..1bbb0a9433364 100644
-> --- a/tools/perf/util/dso.c
-> +++ b/tools/perf/util/dso.c
-
-[ ... ]
-
-> @@ -1262,27 +1271,30 @@ static struct dso_cache *dso_cache__populate(stru=
-ct dso *dso,
-
-[ ... ]
-
->  static ssize_t dso_cache_io(struct dso *dso, struct machine *machine,
->  			    u64 offset, u8 *data, ssize_t size, bool out)
->  {
->  	struct dso_cache *cache;
->  	ssize_t ret =3D 0;
+> diff --git a/tools/perf/util/session.c b/tools/perf/util/session.c
+> index 3af3e11963406..442e54b555129 100644
+> --- a/tools/perf/util/session.c
+> +++ b/tools/perf/util/session.c
+> @@ -4279,3 +4279,73 @@ size_t perf_session__shrink(struct perf_session *s=
+ession)
 > =20
-> -	cache =3D dso_cache__find(dso, machine, offset, &ret);
-> -	if (!cache)
-> -		return ret;
-> +	mutex_lock(dso__lock(dso));
-> +	cache =3D __dso_cache__find(dso, offset);
+>  	return machines__shrink(&session->machines);
+>  }
+> +
+> +static __thread bool perf_session__in_shrink;
+> +
+> +static bool perf_session__try_shrink(struct perf_session *session)
+> +{
+> +	size_t freed;
+> +
+> +	if (!session || perf_session__in_shrink)
+> +		return false;
+> +
+> +	perf_session__in_shrink =3D true;
+> +	freed =3D perf_session__shrink(session);
+> +	perf_session__in_shrink =3D false;
+> +
+> +	return freed > 0;
+> +}
+> +
+> +void *perf_session__malloc(struct perf_session *session, size_t size)
+> +{
+> +	void *ptr =3D malloc(size);
+> +
+> +	if (unlikely(!ptr && size !=3D 0) && perf_session__try_shrink(session))
+> +		ptr =3D malloc(size);
+> +
+> +	return ptr;
+> +}
 
 [Severity: Medium]
-Does taking dso__lock(dso) on every dso_cache_io() hit regress hot-path
-performance?
+Can perf_session__try_shrink() cause waiting threads to skip their retry
+and return NULL under multithreaded memory pressure?
 
-Hot callers like intel_pt_walk_next_insn() call dso_cache_io() on every
-instruction for small cached reads.  Unlike down_read(), mutex_lock() has
-no perf_singlethreaded bypass and always takes an error-checking pthread
-mutex, adding overhead even in single-threaded runs.
+perf_session__in_shrink only guards against same-thread recursion.  When
+multiple threads sharing a perf_session hit allocation failure at once,
+all of them enter dsos__shrink() and serialize on down_write(&dsos->lock):
 
-In multi-threaded runs, dso__lock(dso) is also held across slow paths like
-dso__load() and addr2line subprocesses, so cached reads now serialize
-behind each other and stall on symbol loading.  A dedicated rw_semaphore
-for dso->data.cache would allow concurrent cache hits and preserve the
-perf_singlethreaded fast path.
+Thread 1                            Thread 2
+perf_session__malloc() -> NULL      perf_session__malloc() -> NULL
+perf_session__try_shrink()          perf_session__try_shrink()
+  dsos__shrink()                      dsos__shrink()
+    down_write(&dsos->lock)             down_write(&dsos->lock) [waits]
+    evicts DSOs (freed > 0)
+    up_write(&dsos->lock)
+                                        acquires dsos->lock
+                                        scans shrunk DSOs (freed =3D=3D 0)
+                                        up_write(&dsos->lock)
+                                      returns false  <-- skips retry
+    malloc_trim(0)
+  returns true
+  retries malloc()
 
-> +	while (!cache) {
-> +		mutex_unlock(dso__lock(dso));
-> +		cache =3D dso_cache__populate(dso, machine, offset, &ret);
-> +		if (!cache)
-> +			return ret;
-> +		mutex_lock(dso__lock(dso));
-> +		/*
-> +		 * Re-lookup under dso__lock(dso) in case dso__shrink() freed
-> +		 * the cache while the lock was dropped.
-> +		 */
-> +		cache =3D __dso_cache__find(dso, offset);
-> +	}
+Thread 2 repeats the full scan over the already-shrunk DSO list, sees
+freed =3D=3D 0, and returns NULL from perf_session__malloc() (and the other
+four wrappers) even though Thread 1 just reclaimed memory into the shared
+heap.  Each waiting thread also repeats the scan under the write lock.
+
+Coordinating shrinking per session with a lock and a generation counter
+that records whether a concurrent shrink freed memory would coalesce
+redundant scans and let waiting threads retry.
+
+[ ... ]
+
+> diff --git a/tools/perf/util/session.h b/tools/perf/util/session.h
+> index 5418ed0f5bcbe..f83ce9ac602eb 100644
+> --- a/tools/perf/util/session.h
+> +++ b/tools/perf/util/session.h
+> @@ -223,4 +223,16 @@ uint16_t perf_session__e_machine(struct perf_session=
+ *session, uint32_t *e_flags
+>   */
+>  size_t perf_session__shrink(struct perf_session *session);
 > =20
-> -	return dso_cache__memcpy(cache, offset, data, size, out);
-> +	ret =3D dso_cache__memcpy(cache, offset, data, size, out);
-> +	mutex_unlock(dso__lock(dso));
-> +	return ret;
->  }
+> +/*
+> + * Session-scoped allocation wrappers that invoke perf_session__shrink(@=
+session)
+> + * once and retry on allocation failure. Must follow the same unlocked-c=
+aller
+> + * rules as perf_session__shrink(): do not call while holding machines->=
+lock
+> + * (write), dsos->lock, dso__lock(), or symbols->lock.
+> + */
+> +void *perf_session__malloc(struct perf_session *session, size_t size);
 
 [Severity: Low]
-Can this extra lock round-trip and third rbtree lookup on cache misses be
-avoided?
+Should this locking rule forbid holding machines->lock for read as well
+as write (here, on perf_session__shrink(), and in the commit message)?
 
-dso_cache__populate() is only called here and is the sole caller of
-dso_cache__insert(), yet dso_cache__insert() locks and immediately unlocks
-dso__lock(dso).  That unlocked gap forces the re-lookup loop and lets a
-concurrent dso__shrink() evict the new page before dso_cache__memcpy().
-
-Making dso_cache__insert() a __must_hold(dso__lock(dso)) helper and
-returning the uninserted node from dso_cache__populate() would let
-dso_cache_io() lock once after I/O, insert, copy, and unlock without the
-retry loop.
-
-[ ... ]
-
-> diff --git a/tools/perf/util/symbol.c b/tools/perf/util/symbol.c
-> index c5f4b6ef0af0d..c3cdcbfa55828 100644
-> --- a/tools/perf/util/symbol.c
-> +++ b/tools/perf/util/symbol.c
-
-[ ... ]
-
-> @@ -2474,8 +2475,9 @@ int dso__load(struct dso *dso, struct map *map)
->  	/* check again under the dso->lock */
->  	if (dso__loaded(dso)) {
->  		ret =3D 1;
-> -		goto out;
-> +		goto out_unlock;
->  	}
-> +	atomic_store_explicit(&RC_CHK_ACCESS(dso)->loaded, false, memory_order_=
-release);
-
-[Severity: Low]
-Is this atomic_store_explicit() of false to dso->loaded needed?
-
-dso__loaded(dso) was just checked to be false under dso__lock(dso), and
-dso->loaded is initialized to false in dso__new_id().  If a lockless
-caller such as map__new() calls dso__set_loaded(dso) between the check
-and this store, it temporarily overwrites loaded back to false until out:.
-
-It also bypasses the dso.h accessors by reaching directly into
-RC_CHK_ACCESS(dso), and contradicts the commit message's goal of avoiding
-redundant writes to dso->loaded.
+perf_session__shrink() -> machines__shrink() calls down_read(&machines->loc=
+k).
+With RWS_ERRORCHECK enabled, down_read() takes a non-recursive mutex;
+otherwise it calls pthread_rwlock_rdlock(), which can deadlock on
+writer-preferring rwlocks such as musl when a writer is waiting.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206190053.3584=
--1-irogers@google.com?part=3D4
+-1-irogers@google.com?part=3D9
