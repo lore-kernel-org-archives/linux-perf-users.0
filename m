@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796584216;
-	b=I+W09VAv3wn0olGadA/2hKGiK2FTHQqGjjvSYd11ZWfa695mc6WJNZV3XK1ZPpwKlFr7
-	 PTTfdCKcDITLdrCY4lmPfCUW8NOWFmMf5jQd9XWusKY2ov/npf4B8Ti+dIfjWuTzd+1a7
-	 rWwLx8AheDQPLW+xyY/9se84rATcVDz7IKH0gQPWt1bHsg1xID0ameCNAJcljzPqvEg7N
-	 +fwGhmMssxXvyilKOUHpbbAM8FNbDhOm57JWgC4YKF5n9JrNPFJjJeu4Yp3CG8Lbyvf4w
-	 0/WvZvzbgQfhSTB60saZkWEy77DkHSwLn6AjLZXmysEKEEDCvGzTI5OZ3bavnQh7qGw==
+	t=1796584347;
+	b=rFV0BHqEJ6ViH+C2vjTUvAF4ESwub3eFLoNG2TyMta1XCiQlGOwe6cwroLaTwhT2G5Pb
+	 jdQAa9akNQTtSsvGEpiLjwz8I8qGUgKZsh1UcX8BT4WMzv+FbxhzScOEM0XQpOP7xfNYE
+	 AFbMyFVWGYpcWZTsl9MszcOBwW3DBhEfPoi26Abul7tN8w6fO6aUmehf6VgaVjcWdJ6b5
+	 doK9weV7oPz93Vih8F17BvdZgk1hWtRPbbMfEeOMNNhKrtYm7gV0NSamYB5E2A8NHvGrx
+	 sXXmkBD8Pfwcc5Pq0Goi7MEdg+V5YDq81PkDKQtlYtR1qL65Qkzj9gPiHZATW8qO+jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796584216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796584347;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=sIykLPJIPvE2vBvW0GO1x2Gm81kQWEoRjiArHqNeRQg=;
-	b=GVieHDqmh8rXD72XXoGUU7HY4836vIpjbJktrYuECBHJ6/xL2RdeS6iye+dyDR0bk88Y
-	 sHyohEQ44/He5WmYM4b7tI505MFN8HcVlRzzlqGi+QXO6bV8XHsGpAZwQLTXS911m+PiR
-	 ZNC/BWA1nqlpqigx8yHRP9vAGLpYJ/oG4UAmqxLX/mu4ddP8PujsUuJ6eeex5p1vwMJnb
-	 PlTIOlIXkcSLcyXuRxFrzeE0lvZ1iRmMpkTWwGJeDGr5cTmKU42snn+thhQJSPcG445tv
-	 9guQn29imhbsOSAY+6hWTagBbi5n2BG1ayX6HsmrKnEtk6D6TtH0CCeLEYKaOYq6LdA==
+	bh=yISjiMvYrB11jYeLccQ/Jp6x/AatI3dV9RTNnr8GFfs=;
+	b=cUsv0XYw3u4TpCrRdluztbxvLdgWEhUbCOG9U4Kc1MjTk6ysQm9dpR+A36xkdvrrgug+
+	 Gjo4VqM/oRAjRIDPEv89SVT+1KKz1lcM9WcImpmwHvQdT/Hn9g38iCwWInrT1epu8gW86
+	 U4LLmGIVk1ZwWLJot9f0GCeuPmCzfiZWK3nyOkRZJ16Zr0rbmmCEPm+3YYevKIH7TcnKJ
+	 DgWEl/f7bJu/w4GSVqwqHFdVso8gEWXgWIRPT2oSdAI0mvHE1Hi54D/Jy8/EkC5U4nTKJ
+	 3w7dJ/5mwmSgrM7tw8l0uSKbOdOiFf7DrLsaRGzLgUFSPCvjXekQw2x9RwqSofLTjrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T94OGfqc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fozk1JYR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4AA7606A31F
-	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 19:10:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EAC3606A31F
+	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 19:12:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T94OGfqc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 985341F0092B;
-	Sun,  6 Dec 2026 19:10:16 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fozk1JYR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF0081F0093B;
+	Sun,  6 Dec 2026 19:12:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796584216;
-	bh=sIykLPJIPvE2vBvW0GO1x2Gm81kQWEoRjiArHqNeRQg=;
+	s=k20260515; t=1796584346;
+	bh=yISjiMvYrB11jYeLccQ/Jp6x/AatI3dV9RTNnr8GFfs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=T94OGfqcGzM/W1cZNiygucfrfs0ezmLZzGifGLdzh2O3oCtkxXZ6DqWwjM2URQ6mq
-	 SQwmTX8OFsxazd9l+HwD6fezU0kVSu9OWi/3ouHHpLigUo6gsHGcBH73airBjgE2Dz
-	 5LNjAP5EwmV/2bXMHwQgTx16sLMjDUNWqW+K/2mNm10Lx8qtlA3s9le9vkxh+UURUp
-	 xCiL/EjwPkNNFzvUDK+S1Kf/YGxjNDJid4zru2yr//8Qbq2duhARHYjCqRGjdrxWC3
-	 /C84d+QS2wBGtq2Nlqmqf2uwAlda+j+UMA0h2U5PveauPe9uMhoVAvigcw4Xib6bml
-	 Wvv+g5Ta9sM8w==
-Message-ID: <sashiko-outbox-252755@kernel.org>
+	b=Fozk1JYRRbPC3Py7aMmgXJ0n1FxQ1kA34zlrKaN4igEuv2sNBKowQmgkjfnVyuwAT
+	 X8C6QWY9dBQ6x+GIhKtKsJ3pSra6zWhyMLTQX+szmiUEvMpTwfhDFm0tOhlHUEgURd
+	 pTZD0DjD5eho6y/zyVlazVSmxK5+FSUOf8Oyubur8CTibGzDBRmQZaLHBuY/EcVUZC
+	 +gBvovkEtrvnUOmDXNXjhTVxsSDZy4mXOxnbKNCPvfreqrUa9evsGF7qJVq+3apbg9
+	 Eg3+J/Zgfikh8v0oyhgHhcSfMsUsbO9XiddH6U5hCuYhoCHZzAk2f+mGqzPit3sO4k
+	 KW6wqCixFt8DA==
+Message-ID: <sashiko-outbox-252759@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 03/12] perf test lazy_load_symbols: Normalize vDSO
- temp path in report diff
+Subject: Re: [PATCH v12 01/12] perf symbol: Use dso__named_symbols() in
+ dso__next_symbol_by_name()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261206190053.3584-4-irogers@google.com>
+In-Reply-To: <20261206190053.3584-2-irogers@google.com>
 References: <20261206190053.3584-1-irogers@google.com>
- <20261206190053.3584-4-irogers@google.com>
+ <20261206190053.3584-2-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 19:10:16 +0000
+Date: Sun, 06 Dec 2026 19:12:26 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -63,30 +63,39 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] perf: commit message cites nonexistent
-  vdso__find_or_create_dso()
+- [Low] perf symbol: inaccurate dso__shrink() scenario in commit message
 --
 
-commit e75e8dba71771813dceac8e84e4fbcf31b257bd3
+commit 69a2b0fd51ab61dc582c5f0ad4b80bfcca323e8c
 Author: Ian Rogers <irogers@google.com>
 
-perf test lazy_load_symbols: Normalize vDSO temp path in report diff
+perf symbol: Use dso__named_symbols() in dso__next_symbol_by_name()
 
-This commit normalizes temporary vDSO filenames before comparing eager and
-lazy perf report outputs in lazy_load_symbols.sh, and prints a diff snippet
-on mismatch.
+This commit switches dso__next_symbol_by_name() from dso__symbols() to
+dso__named_symbols() so that lazy symbol names are resolved before sorting
+symbols by name.
 
-> When a sample or
-> --children callchain frame hits [vdso], vdso__find_or_create_dso() sets
-> dso__long_name(dso) to a per-invocation mkstemp() path
+> dso__next_symbol_by_name() still fetched dso__symbols(dso) directly
+> instead of dso__named_symbols(dso). If called on a DSO whose symbol
+> names are still lazy (for instance, without a preceding
+> dso__find_symbol_by_name() call, or after dso__shrink() reclaims
+> symbols_by_name on a lazily loaded DSO), symbols__sort_by_name_read_lock()
+> sorts symbols by name and dereferences symbol->name while it still holds
+> a file offset (name_off).
 
 [Severity: Low]
-There is no vdso__find_or_create_dso() in the tree.  In
-tools/perf/util/vdso.c, machine__findnew_vdso() obtains the mkstemp() path
-via get_file() and passes it to __machine__addnew_vdso(), which calls
-dso__set_long_name().  Should the commit message cite those functions
-instead?
+Is the commit message accurate about dso__shrink() reclaiming
+symbols_by_name leaving lazy name offsets?
+
+Every path that populates symbols_by_name first calls dso__named_symbols(),
+which loads all pending lazy names and marks the DSO eager, so reclaiming
+symbols_by_name alone never leaves symbol->name holding a file offset.  Lazy
+names only return after full symbol eviction followed by a lazy reload.
+
+Also, dso__shrink() does not exist yet at this commit (it is added later in
+commit "perf dso: Add dso__shrink() and dso__try_evict()"), which is
+confusing if this Fixes-tagged patch is read or backported on its own.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206190053.3584=
--1-irogers@google.com?part=3D3
+-1-irogers@google.com?part=3D1
