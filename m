@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796584914;
-	b=wgSc7yvY1wcquM4FgF/NfHGeuTtrpAfYCdp1G0IBLO6+diE3uJheOrJHWU4sIXLPp8yu
-	 tix4YcAPTt+iUNTd4aS+82YMIGbnjUJllBtU1QgGHw+ZjKIvylUOC7vFiBzwMDLYSHuPc
-	 +j6y4yu9kt/zdyRje1QDj8bReUPdb2OWOoxhTU6yN7GKy6fyavSmOK8Yw4JERJ6HaA1j3
-	 Gwr9IsoVkHxpZKhDhCeqkC2z0MeTwKwXEAgzxOrZmq0X9W+zAmLUDu2Y46nPj7BhJzAWB
-	 MvHyGdzVnHqRN77hzGI79dbpYKJmlafrRgeWhHskjJKiEl5IF+yIKVkfWTqdaDLpqLA==
+	t=1796584917;
+	b=l59Kc7+A4JEGJbhy280/WW3Vwcz1Aaj9AotVKDYnvTKGcE5qWIGY+9o79y8LhhdyF2mo
+	 YrQa83bpMms5HpFy4hIpiACpFwvz8l126hkrcsdrEW1GS1iFaUFZXfyMl6yIhlg8wYJmz
+	 S3tSx+Wm8jTUf8TVLDrSKsbJFt0JqCcbxhCpkKqN2R0dCicnUpQiNokIcaoe86LJaPZM+
+	 9JKwhY36qaQl9wWeHvtncaTl5Ng8glwM861/fgjL6AxLDIp7FlLRzzEFAo0vAIG7zKHNi
+	 +HevQqzu5ykWI5sZ483pr54zdQUqxbwz8eMZpM17/PVM66eOx4CpnrW/iX6mc7X8IXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796584914;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796584917;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=EEdIqducd2dt+Nn6ozzECFaN5lZwSDV3svG7YneOJ+k=;
-	b=u/ePJOdrgU9if6Po+W7KFShaBYDs1qBYCquUHKeMDMnsI1Bi1g17GsSUzG1xkX8HLNi/
-	 dQ3f84Uc8ECdSvv8gtdWyeayS6UcJYB+Mv33J9PJTtC2hhXBZHGOmDnFVRiKX56G+fXIy
-	 YbOEE7/5Wy7JMvd8Shr1NzfF/KHAa4iPyFdi8xMMSvfP2kaK/pgcOiTTCPScXjamBJQk+
-	 0RpnifJ2Oj8nCG5ZYPMJTM6KnOORJFgwUMhSkNWdFILPFtM+aDHmGFdTKoh0gRkQJxtwL
-	 zXa33DXKAZflaCuBRlXUIAtJlwWFTewi/2cAJHQfy30xxo2Gy9ufwp6bc4NQMpuoGDw==
+	bh=huE9pYWERiT3+0/2Rf3x+vyT4ViW4FXpDaS+rhqv3NA=;
+	b=y/Kyg5paz+XkAHS2FELbOaW0VbuNuIg8l+FNOYYcgrj+kaOctucDwMdHrnW8dalzixdW
+	 DkU838ulL+QMWaeWZxmfLXZ5uLtjOv+V22sH7phbxTyoKHp2J/LeoAeQEOP6r3/eoAuyJ
+	 Ku8nWcKngR/wPYTYHvaJ33yMJKvw8TRRQZHNMCPtnmbsgrAfK9B+YSCKMqFRoNJtcA92e
+	 L45tt+dED6fpK7gRFOQH1yFsXCrBHGSpfWRc2ZKTzqBzDx8DBzzUUU185Bxy/2afDK1sS
+	 9pgcT30uf/6Q34IH7j02qmFEYM3d7Mx2N6GjB7UdFNRolMql22gdlz8iVebXL31p1uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nrIpWarO;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gRtC0sIX;
+	arc=none smtp.remote-ip=74.125.82.72
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 383D0606A33E
-	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 19:21:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 383D0606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFEAE606A326
+	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 19:21:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFEAE606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nrIpWarO
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-383ec96a7deso4516724eec.1
-        for <linux-perf-users@vger.kernel.org>; Sun, 06 Dec 2026 11:21:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gRtC0sIX
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-139b62317d0so8785612c88.0
+        for <linux-perf-users@vger.kernel.org>; Sun, 06 Dec 2026 11:21:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796584913; x=1797189713; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796584916; x=1797189716; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EEdIqducd2dt+Nn6ozzECFaN5lZwSDV3svG7YneOJ+k=;
-        b=nrIpWarO08msoTe1uW2xMRrrPzq+o9xKfdT5XeFiR4t/t287T5k6gpQO1mHCUKQZH/
-         KfQHcbDeJ3AjFpX1sKm35WL5qOLWDfFsvJBxX9M1viwgy27QcCgv8+QK1M2Hz7ixMg2c
-         FteqI448q/3Vwi6gsOz8ybNNsNGzzgpYKUro16h/IWzIngYnmD8O0dDsvt2nyfjWMp1t
-         Dwpps8uepGcAjsf0JEVgpEib+crQ4pGghaEqi5XRSrR+sUwP6kdcZbN6C8CiLvmSIFvO
-         2Q7zhiIAVdjszFFVVUEKflhzr074Aw5vABlVauqil+e3soL72K6Czt41Afu26RxrSUCg
-         nt3A==
+        bh=huE9pYWERiT3+0/2Rf3x+vyT4ViW4FXpDaS+rhqv3NA=;
+        b=gRtC0sIXhwMlg5OKHCb0AmJAYPxliWiddLUcpDNMkBIUF/APiSJ/laXR/X3e5VFt2J
+         xFNXn0JoYddTzIBOeuxo6VB7lTL5dIzaefyiOie0c3FVEBBU/7IKjSIlO82Nl6RspG/t
+         H6YhWis5juqSVvb44SYBgD5lkX58z8kH/quE0AHHhXNRvS/tJ25TgqLBPA3ITJO4+5hB
+         0C2A9i1WMDB0mn587uLEt1mAl2c6TfAKNN9lU2VEFBpPJq4Rxua6gVYXmOAkD7c8tLpn
+         E0x9Xl086ts8obiJl5sZD8xVi1wlvJyAoY3ELGO87+Oj8Qva5EZFGySTkRqlxdJS4BNg
+         5VmA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796584913; x=1797189713;
+        d=1e100.net; s=20260707; t=1796584916; x=1797189716;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EEdIqducd2dt+Nn6ozzECFaN5lZwSDV3svG7YneOJ+k=;
-        b=1kRbiwiImeLd5JUY+l4dVH8JhdwHIaQKGXvI4Bzm66Tg75d4yn86bOmr4I9SjDjCf4
-         AqNBMrMoReFaFUz4G5CLfTReqTZ7PeSuma16bqzO+VMgeyNxL+ibqLkalIOdRV7dhACY
-         aFyoGTfSj/054YBMtKpgrJ6AC7OlVsuIvoffowQSoL4V9Pujgm4/oAkvPAtY5dxC8a8L
-         r/rJajwlRLfcGORA+09Mc2m8sWNAJAuEr5mRXDars3cGNPAj6LraxIR7IeH8ri5YGBZb
-         hqbartnCCQ7YxOTufmTpwv0WjeLPHFbKXdjOd0eHGYjEzqnmDrN6WC8XzyRq8rF4Rcji
-         Nxxw==
-X-Forwarded-Encrypted: i=1; AL+hErGfRp/gDPNc0iJlqhU4gHh6L2DhTs4jQLhGPOQVvWSTKBPhJ+EcCV8owOyppWGdZE40GcfJUG5XrWMyWAQguZDR@vger.kernel.org
-X-Gm-Message-State: AB4q+uEll2YOMoKQL/2JVRsihJMetfM1Yga0M2Cu0AbcZxkBPP8vJTq8
-	X1os+swcuMcFLnyc9xzTxKPlhC7EMtyb58gJKooBwuOtqHx40kAYAQdYkplYyUD0qeD2p3KKDSz
-	ZbrCM+LgGHA==
-X-Received: from dybsi14.prod.google.com ([2002:a05:7301:488e:b0:386:cb22:2e5e])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:92d:b0:386:b827:de97
- with SMTP id 5a478bee46e88-3875215c56cmr9097394eec.34.1796584912975; Sun, 06
- Dec 2026 11:21:52 -0800 (PST)
-Date: Sun,  6 Dec 2026 11:21:10 -0800
+        bh=huE9pYWERiT3+0/2Rf3x+vyT4ViW4FXpDaS+rhqv3NA=;
+        b=IhIvYs0P4fF0YGDRQ0E4N6vM0xRdvDq4QgROL8gUEfG9IULvoJ67OS44Gir1Lz58hB
+         fjM5kaOVhT6u6cTuxTMkWgfq+1Xiq4ES8Rx8CVqlhbBjQnrhlUe4b00YndUBtJj/8mVK
+         LJLHwoRef/pylWmcuCmL9Tx4vXvGCvXKEGDM2902Ak+sc4Twi+Kjt/eU3+DTKTvhaJ1e
+         Lax7/sOzgk+8HsHi1DqmQTEScXxZADhBkuqv4a9qUGs+ELIbcb+JvfiI05+FJSKJjkil
+         hjklDVGKRP6HLXO8keuUxOzjgad6AB2no+qp+BmPyeKVJ6UVPvx2c+vp4/Dopxyylfbq
+         KJ7A==
+X-Forwarded-Encrypted: i=1; AL+hErGfnuMBrp6p0GJxKvHKFYpqNNkSsK28kEc4WlyWBZFsyCRGf/md4latXUk2tFwsDwhKNo58Aw8lLKEtWoCt30IA@vger.kernel.org
+X-Gm-Message-State: APuU4Z8zbTaz4TCRv+MgTlt7OwBthoSWwqI1LU7G078hCgB8JrM+3u4b
+	OeSC9K/yrJ6Hq/6YiQsG9/XRxcl+xMZ0DyO7aRdBrA+onsE3rPxZ0fgr3giJh/nOLvH6BS3o2wA
+	5a575uLjdPA==
+X-Received: from dlgw17-n2.prod.google.com ([2002:a05:701a:cc91:20b0:196:8199:c26c])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:2509:b0:1b2:60ab:1e9d
+ with SMTP id a92af1059eb24-1b5d711ba7cmr9824243c88.37.1796584915573; Sun, 06
+ Dec 2026 11:21:55 -0800 (PST)
+Date: Sun,  6 Dec 2026 11:21:11 -0800
 In-Reply-To: <20261206192116.139444-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261206192116.139444-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206192116.139444-9-irogers@google.com>
-Subject: [PATCH 08/13] perf tests: Create a structure for shell tests
+Message-ID: <20261206192116.139444-10-irogers@google.com>
+Subject: [PATCH 09/13] perf test: Free dynamically allocated script test
+ suites on exit
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jakub Brnak <jbrnak@redhat.com>, 
@@ -93,453 +94,157 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-From: Jakub Brnak <jbrnak@redhat.com>
+build_suites() kept its suites[] array static with a TODO noting it
+avoided needing to free dynamically allocated script test suites for
+LeakSanitizer.
 
-The general structure of test suites with test cases has been implemented
-for C tests for some time, while shell tests were just all put into a list
-without any possible structuring.
+Now that tests-scripts.c provides free_suite(), export
+free_script_test_suite() and free_script_test_suites() to free
+dynamically allocated shell test suites cleanly. Drop the static array
+workaround in build_suites(), free the temporary script_suites array
+once ownership of its elements transfers into the returned array (or
+free all script suites on error paths), and free all script suites via
+free_suites() before cmd_test() returns.
 
-Provide the same possibility of test suite structure for shell tests. A
-suite is created for each subdirectory located in the 'perf/tests/shell'
-directory that contains at least one executable test script. All deeper
-levels of subdirectories are merged into the top-level suite. When a
-subdirectory contains multiple test scripts, the suite name defaults to
-the subdirectory name; when it contains a single test script, the suite
-name matches the script's description just as for standalone scripts.
-
-Execute shell scripts via run_command() rather than system() so paths
-containing spaces or shell metacharacters are handled safely, bounds-check
-readlink() path construction, avoid following symlinks in
-is_directory_fd(), and document the shell test structure in
-tests-scripts.c and perf-test(1).
-
-The new structure of the shell tests for 'perf test list':
-    190: coresight
-    190.1: CoreSight abort entry and exit
-    190.2: CoreSight synthesized callchain
-    ...
-
-Signed-off-by: Michael Petlan <mpetlan@redhat.com>
-Co-developed-by: Veronika Molnarova <vmolnaro@redhat.com>
-Signed-off-by: Veronika Molnarova <vmolnaro@redhat.com>
-Signed-off-by: Jakub Brnak <jbrnak@redhat.com>
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/Documentation/perf-test.txt |  15 ++
- tools/perf/tests/tests-scripts.c       | 312 ++++++++++++++++++++-----
- 2 files changed, 266 insertions(+), 61 deletions(-)
+ tools/perf/tests/builtin-test.c  | 36 ++++++++++++++++++++++----------
+ tools/perf/tests/tests-scripts.c | 17 +++++++++++++++
+ tools/perf/tests/tests-scripts.h |  2 ++
+ 3 files changed, 44 insertions(+), 11 deletions(-)
 
-diff --git a/tools/perf/Documentation/perf-test.txt b/tools/perf/Documentation/perf-test.txt
-index b5ad77873807..d64bca6ab18f 100644
---- a/tools/perf/Documentation/perf-test.txt
-+++ b/tools/perf/Documentation/perf-test.txt
-@@ -127,3 +127,18 @@ OPTIONS
- 	Perf test sends 'enable' and 'disable' commands through ctl-fifo to
- 	control event recording. If 'ack-fifo' is provided, the workload runner
- 	waits for an 'ack' response after each command.
+diff --git a/tools/perf/tests/builtin-test.c b/tools/perf/tests/builtin-test.c
+index c416d21fa235..83ce0fb5e89d 100644
+--- a/tools/perf/tests/builtin-test.c
++++ b/tools/perf/tests/builtin-test.c
+@@ -2196,23 +2196,30 @@ static int perf_test__config(const char *var, const char *value,
+ 	return 0;
+ }
+ 
++static void free_suites(struct test_suite **suites)
++{
++	if (!suites)
++		return;
 +
-+SHELL TESTS
-+-----------
-+Shell test scripts live under 'tools/perf/tests/shell/' and must be executable
-+files with a '.sh' extension. The first non-shebang, non-SPDX comment line in a
-+script provides its test description. Scripts exit with 0 for pass, 2 for skip,
-+or any other non-zero status for fail.
++	for (size_t i = 0; suites[i]; i++)
++		free_script_test_suite(suites[i]);
++	free(suites);
++}
 +
-+Scripts placed directly in 'tools/perf/tests/shell/' form single-case test
-+suites. A subdirectory containing at least one executable '.sh' test script
-+forms a test suite whose test cases are all executable '.sh' scripts inside
-+that subdirectory (including deeper nested subdirectories). When a subdirectory
-+contains multiple test scripts, the suite name defaults to the subdirectory
-+name; when it contains a single test script, the suite name defaults to that
-+script's description.
+ static struct test_suite **build_suites(void)
+ {
+-	/*
+-	 * TODO: suites is static to avoid needing to clean up the scripts tests
+-	 * for leak sanitizer.
+-	 */
+-	static struct test_suite **suites[] = {
++	struct test_suite **script_suites = create_script_test_suites();
++	struct test_suite **suites[] = {
+ 		generic_tests,
+ 		arch_tests,
+-		NULL,
++		script_suites,
+ 	};
+ 	struct test_suite **result;
+ 	struct test_suite *t;
+ 	size_t n = 0, num_suites = 0;
+ 
+-	if (suites[2] == NULL)
+-		suites[2] = create_script_test_suites();
++	if (!script_suites)
++		return NULL;
+ 
+ #define for_each_suite(suite)						\
+ 	for (size_t i = 0, j = 0; i < ARRAY_SIZE(suites); i++, j = 0)	\
+@@ -2223,6 +2230,7 @@ static struct test_suite **build_suites(void)
+ 			int ret = t->setup(t);
+ 
+ 			if (ret < 0) {
++				free_script_test_suites(script_suites);
+ 				errno = -ret;
+ 				return NULL;
+ 			}
+@@ -2231,8 +2239,13 @@ static struct test_suite **build_suites(void)
+ 	}
+ 
+ 	result = calloc(num_suites + 1, sizeof(struct test_suite *));
+-	if (!result)
++	if (!result) {
++		int saved_errno = errno;
++
++		free_script_test_suites(script_suites);
++		errno = saved_errno;
+ 		return NULL;
++	}
+ 
+ 	for (int pass = 1; pass <= 2; pass++) {
+ 		for_each_suite(t) {
+@@ -2249,6 +2262,7 @@ static struct test_suite **build_suites(void)
+ 				result[n++] = t;
+ 		}
+ 	}
++	free(script_suites);
+ 	return result;
+ #undef for_each_suite
+ }
+@@ -2419,7 +2433,7 @@ int cmd_test(int argc, const char **argv)
+ 			return errno ? -errno : -ENOMEM;
+ 		list_requisites = !strcmp(argv[0], "requisites");
+ 		ret = perf_test__list(stdout, suites, argc - 1, argv + 1);
+-		free(suites);
++		free_suites(suites);
+ 		return ret;
+ 	}
+ 
+@@ -2460,7 +2474,7 @@ int cmd_test(int argc, const char **argv)
+ 	perf_test__setup_mlock_budget(suites, argc, argv, skiplist);
+ 	ret = __cmd_test(suites, argc, argv, skiplist);
+ 	perf_test__teardown_mlock_budget();
+-	free(suites);
++	free_suites(suites);
+ 	intlist__delete(skiplist);
+ 	return ret;
+ }
 diff --git a/tools/perf/tests/tests-scripts.c b/tools/perf/tests/tests-scripts.c
-index a86b5289f09b..7d2cddbb97fd 100644
+index 7d2cddbb97fd..3be49d6fb87b 100644
 --- a/tools/perf/tests/tests-scripts.c
 +++ b/tools/perf/tests/tests-scripts.c
-@@ -1,7 +1,42 @@
- /* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Shell test suite infrastructure for perf test.
-+ *
-+ * Shell tests live under tools/perf/tests/shell/. The framework supports two
-+ * layouts:
-+ *
-+ * 1) Standalone scripts: A .sh file placed directly in the shell/ directory
-+ *    becomes a test suite with a single test case. The suite name is taken
-+ *    from the script's description comment.
-+ *    Example: shell/record.sh -> "perf record tests"
-+ *
-+ * 2) Subdirectory suites: A subdirectory under shell/ containing .sh test
-+ *    scripts becomes a test suite. All scripts in the subdirectory (and deeper
-+ *    levels) are merged into one suite. When a subdirectory has multiple test
-+ *    cases, the suite name defaults to the directory name; when it has a
-+ *    single test case, the suite name matches that test case's description.
-+ *    Example: shell/coresight/ -> suite "coresight" with N test cases
-+ *
-+ * Script conventions:
-+ *    - Scripts must have a .sh extension and be executable.
-+ *    - Scripts must start with a #! shebang (typically #!/bin/bash).
-+ *    - The first non-shebang, non-SPDX comment line (after leading # and
-+ *      whitespace are stripped) is the description shown by 'perf test list'.
-+ *    - Appending requisites in parentheses at the end of the description
-+ *      (e.g. "(exclusive)" or "(no_mlock)") controls scheduling and resource
-+ *      accounting; see shell_test__requisites().
-+ *    - Exit code 0 = pass, 2 = skip, anything else = fail.
-+ *
-+ * Helper libraries:
-+ *    shell/common/  - Shared initialization (init.sh), settings (settings.sh),
-+ *                     pattern matching helpers, and result reporting functions.
-+ *    shell/lib/     - Reusable shell and Python helpers for specific features
-+ *                     (coresight, probes, stat output parsing, etc.).
-+ */
- #include <dirent.h>
- #include <errno.h>
- #include <fcntl.h>
-+#include <limits.h>
- #include <stdio.h>
- #include <linux/ctype.h>
- #include <linux/kernel.h>
-@@ -13,7 +48,7 @@
- #include <unistd.h>
- #include <subcmd/exec-cmd.h>
- #include <subcmd/parse-options.h>
--#include <sys/wait.h>
-+#include <subcmd/run-command.h>
- #include <sys/stat.h>
- #include <api/io.h>
- #include "builtin.h"
-@@ -164,20 +199,74 @@ static char *strdup_check(const char *str)
- 	return newstr;
+@@ -269,6 +269,23 @@ static int shell_test__run(struct test_suite *test, int subtest)
+ 	return err == -2 ? TEST_SKIP : TEST_FAIL;
  }
  
--static int shell_test__run(struct test_suite *test, int subtest __maybe_unused)
-+/* Check if dirent entry is a directory using file descriptor, handling DT_UNKNOWN case */
-+static bool is_directory_fd(int dir_fd, struct dirent *ent)
++void free_script_test_suite(struct test_suite *suite)
 +{
-+	struct stat st;
-+
-+	if (ent->d_type == DT_DIR)
-+		return true;
-+
-+	if (ent->d_type != DT_UNKNOWN)
-+		return false;
-+
-+	/* Stat without following symlinks to match d_type behavior */
-+	if (fstatat(dir_fd, ent->d_name, &st, AT_SYMLINK_NOFOLLOW) != 0)
-+		return false;
-+
-+	return S_ISDIR(st.st_mode);
++	if (suite && suite->test_cases &&
++	    suite->test_cases[0].run_case == shell_test__run)
++		free_suite(suite);
 +}
 +
-+/* Free the whole structure of test_suite with its test_cases */
-+static void free_suite(struct test_suite *suite)
++void free_script_test_suites(struct test_suite **suites)
 +{
-+	if (!suite)
++	if (!suites)
 +		return;
 +
-+	if (suite->test_cases) {
-+		int num = 0;
-+
-+		while (suite->test_cases[num].name) { /* Last case has name set to NULL */
-+			free((void *)suite->test_cases[num].name);
-+			free((void *)suite->test_cases[num].desc);
-+			num++;
-+		}
-+		free(suite->test_cases);
-+	}
-+	free((void *)suite->desc);
-+	free(suite);
++	for (size_t i = 0; suites[i]; i++)
++		free_suite(suites[i]);
++	free(suites);
 +}
 +
-+static int run_shell_script(const char *file)
-+{
-+	const char *argv[3];
-+	struct child_process cmd = {
-+		.argv = argv,
-+	};
-+
-+	argv[0] = file;
-+	argv[1] = verbose ? "-v" : NULL;
-+	argv[2] = NULL;
-+
-+	return run_command(&cmd);
-+}
-+
-+static int shell_test__run(struct test_suite *test, int subtest)
- {
--	const char *file = test->priv;
-+	const char *file;
- 	int err;
--	char *cmd = NULL;
- 
--	if (asprintf(&cmd, "%s%s", file, verbose ? " -v" : "") < 0)
--		return TEST_FAIL;
--	err = system(cmd);
--	free(cmd);
-+	/* Get absolute file path */
-+	if (subtest >= 0)
-+		file = test->test_cases[subtest].name;
-+	else	/* Single test case */
-+		file = test->test_cases[0].name;
-+
-+	err = run_shell_script(file);
- 	if (!err)
- 		return TEST_OK;
- 
--	return WEXITSTATUS(err) == 2 ? TEST_SKIP : TEST_FAIL;
-+	return err == -2 ? TEST_SKIP : TEST_FAIL;
- }
- 
  /*
-@@ -253,64 +342,88 @@ static void shell_test__requisites(char *desc, bool *exclusive, bool *needs_mloc
- 		*needs_mlock = true;
- }
+  * The requisites are a comma separated list in the parens ending the
+  * description line, e.g. "perf stat tests (no_mlock)": "exclusive" is the
+diff --git a/tools/perf/tests/tests-scripts.h b/tools/perf/tests/tests-scripts.h
+index b553ad26ea17..1f13cf9ef9d1 100644
+--- a/tools/perf/tests/tests-scripts.h
++++ b/tools/perf/tests/tests-scripts.h
+@@ -5,5 +5,7 @@
+ #include "tests.h"
  
--static void append_script(int dir_fd, const char *name, char *desc,
--			  struct test_suite ***result,
--			  size_t *result_sz)
-+static struct test_suite *alloc_test_suite(void)
-+{
-+	struct test_suite *test_suite = zalloc(sizeof(*test_suite));
-+
-+	if (!test_suite)
-+		pr_err("Out of memory while building script test suite list\n");
-+	return test_suite;
-+}
-+
-+static void append_suite(struct test_suite ***result,
-+			 size_t *result_sz, struct test_suite *test_suite)
-+{
-+	struct test_suite **result_tmp;
-+
-+	/*
-+	 * Realloc is good enough, though we could realloc by chunks, not that
-+	 * anyone will ever measure performance here.
-+	 */
-+	result_tmp = realloc(*result, (*result_sz + 1) * sizeof(*result_tmp));
-+	if (result_tmp == NULL) {
-+		pr_err("Out of memory while building script test suite list\n");
-+		free_suite(test_suite);
-+		return;
-+	}
-+
-+	/* Add file to end and NULL terminate the struct array */
-+	*result = result_tmp;
-+	(*result)[*result_sz] = test_suite;
-+	(*result_sz)++;
-+}
-+
-+static void append_script_to_suite(int dir_fd, const char *name, char *desc,
-+				   struct test_suite *test_suite, size_t *tc_count)
- {
--	char filename[PATH_MAX], link[128];
--	struct test_suite *test_suite, **result_tmp;
-+	char file_name[PATH_MAX], link[128];
- 	struct test_case *tests;
- 	ssize_t len;
-+	size_t name_len = strlen(name);
- 	/* Shell tests run perf, that maps ring buffers, so they need the budget. */
- 	bool exclusive = false, needs_mlock = true;
+ struct test_suite **create_script_test_suites(void);
++void free_script_test_suite(struct test_suite *suite);
++void free_script_test_suites(struct test_suite **suites);
  
--	snprintf(link, sizeof(link), "/proc/%d/fd/%d", getpid(), dir_fd);
--	len = readlink(link, filename, sizeof(filename) - 1);
--	if (len < 0 || (size_t)len > sizeof(filename) - strlen(name) - 2) {
--		pr_err("Failed to readlink %s or path too long", link);
-+	if (!test_suite) {
-+		free(desc);
- 		return;
- 	}
--	filename[len++] = '/';
--	strcpy(&filename[len], name);
- 
--	tests = calloc(2, sizeof(*tests));
--	if (!tests) {
--		pr_err("Out of memory while building script test suite list\n");
-+	/* Get path to the test script */
-+	snprintf(link, sizeof(link), "/proc/%d/fd/%d", getpid(), dir_fd);
-+	len = readlink(link, file_name, sizeof(file_name) - 1);
-+	if (len < 0 || name_len >= sizeof(file_name) - 1 ||
-+	    (size_t)len > sizeof(file_name) - name_len - 2) {
-+		pr_err("Failed to readlink %s or path too long\n", link);
-+		free(desc);
- 		return;
- 	}
--	tests[0].name = strdup_check(name);
--	shell_test__requisites(desc, &exclusive, &needs_mlock);
--	tests[0].exclusive = exclusive;
--	tests[0].desc = strdup_check(desc);
--	tests[0].run_case = shell_test__run;
--	test_suite = zalloc(sizeof(*test_suite));
--	if (!test_suite) {
-+	file_name[len++] = '/';
-+	strcpy(&file_name[len], name);
-+
-+	/* Requires an empty test case at the end */
-+	tests = realloc(test_suite->test_cases, (*tc_count + 2) * sizeof(*tests));
-+	if (!tests) {
- 		pr_err("Out of memory while building script test suite list\n");
--		free(tests);
-+		free(desc);
- 		return;
- 	}
--	test_suite->desc = desc;
- 	test_suite->test_cases = tests;
--	test_suite->priv = strdup_check(filename);
--	test_suite->needs_mlock = needs_mlock;
--	/* Realloc is good enough, though we could realloc by chunks, not that
--	 * anyone will ever measure performance here */
--	result_tmp = realloc(*result, (*result_sz + 1) * sizeof(*result_tmp));
--	if (result_tmp == NULL) {
--		pr_err("Out of memory while building script test suite list\n");
--		free(tests);
--		free(test_suite);
--		return;
--	}
--	/* Add file to end and NULL terminate the struct array */
--	*result = result_tmp;
--	(*result)[*result_sz] = test_suite;
--	(*result_sz)++;
-+
-+	memset(&tests[*tc_count], 0, 2 * sizeof(*tests));
-+	shell_test__requisites(desc, &exclusive, &needs_mlock);
-+	tests[*tc_count].name = strdup_check(file_name);
-+	tests[*tc_count].exclusive = exclusive;
-+	tests[*tc_count].desc = desc;
-+	tests[*tc_count].run_case = shell_test__run;
-+	if (needs_mlock)
-+		test_suite->needs_mlock = true;
-+
-+	(*tc_count)++;
- }
- 
--static void append_scripts_in_dir(int dir_fd,
--				  struct test_suite ***result,
--				  size_t *result_sz)
-+static void append_scripts_in_subdir(int dir_fd,
-+				     struct test_suite *suite,
-+				     size_t *tc_count)
- {
- 	struct dirent **entlist;
- 	struct dirent *ent;
-@@ -329,22 +442,99 @@ static void append_scripts_in_dir(int dir_fd,
- 			char *desc = shell_test__description(dir_fd, ent->d_name);
- 
- 			if (desc) /* It has a desc line - valid script */
--				append_script(dir_fd, ent->d_name, desc, result, result_sz);
-+				append_script_to_suite(dir_fd, ent->d_name, desc, suite, tc_count);
- 			continue;
- 		}
--		if (ent->d_type != DT_DIR) {
--			struct stat st;
--
--			if (ent->d_type != DT_UNKNOWN)
--				continue;
--			fstatat(dir_fd, ent->d_name, &st, 0);
--			if (!S_ISDIR(st.st_mode))
--				continue;
-+
-+		if (!is_directory_fd(dir_fd, ent))
-+			continue;
-+
-+		fd = openat(dir_fd, ent->d_name, O_PATH);
-+		if (fd < 0)
-+			continue;
-+
-+		/* Recurse into the dir */
-+		append_scripts_in_subdir(fd, suite, tc_count);
-+		close(fd);
-+	}
-+	for (i = 0; i < n_dirs; i++) /* Clean up */
-+		zfree(&entlist[i]);
-+	free(entlist);
-+}
-+
-+static void append_suites_in_dir(int dir_fd,
-+				 struct test_suite ***result,
-+				 size_t *result_sz)
-+{
-+	struct dirent **entlist;
-+	struct dirent *ent;
-+	int n_dirs, i;
-+
-+	/* List files, sorted by alpha */
-+	n_dirs = scandirat(dir_fd, ".", &entlist, NULL, alphasort);
-+	if (n_dirs == -1)
-+		return;
-+	for (i = 0; i < n_dirs && (ent = entlist[i]); i++) {
-+		int fd;
-+		struct test_suite *test_suite;
-+		size_t cases_count = 0;
-+
-+		if (ent->d_name[0] == '.')
-+			continue; /* Skip hidden files */
-+		if (is_test_script(dir_fd, ent->d_name)) { /* It's a test */
-+			char *desc = shell_test__description(dir_fd, ent->d_name);
-+
-+			if (desc) { /* It has a desc line - valid script */
-+				/* Create a test suite with a single test case */
-+				test_suite = alloc_test_suite();
-+				if (!test_suite) {
-+					free(desc);
-+					continue;
-+				}
-+				append_script_to_suite(dir_fd, ent->d_name, desc,
-+						       test_suite, &cases_count);
-+
-+				if (cases_count) {
-+					test_suite->desc = strdup_check(
-+							test_suite->test_cases[0].desc);
-+					append_suite(result, result_sz, test_suite);
-+				} else { /* Wasn't able to create the test case */
-+					free_suite(test_suite);
-+				}
-+			}
-+			continue;
- 		}
-+
-+		if (!is_directory_fd(dir_fd, ent))
-+			continue;
-+
- 		if (strncmp(ent->d_name, "base_", 5) == 0)
- 			continue; /* Skip scripts that have a separate driver. */
-+
-+		/* Scan subdir for test cases */
- 		fd = openat(dir_fd, ent->d_name, O_PATH);
--		append_scripts_in_dir(fd, result, result_sz);
-+		if (fd < 0)
-+			continue;
-+		test_suite = alloc_test_suite();
-+		if (!test_suite) {
-+			close(fd);
-+			continue;
-+		}
-+
-+		append_scripts_in_subdir(fd, test_suite, &cases_count);
-+		if (cases_count == 0) {
-+			free_suite(test_suite);
-+			close(fd);
-+			continue;
-+		}
-+
-+		/* Match single-case suite name to its test case description */
-+		if (cases_count == 1)
-+			test_suite->desc = strdup_check(test_suite->test_cases[0].desc);
-+		else
-+			test_suite->desc = strdup_check(ent->d_name);
-+
-+		append_suite(result, result_sz, test_suite);
- 		close(fd);
- 	}
- 	for (i = 0; i < n_dirs; i++) /* Clean up */
-@@ -363,7 +553,7 @@ struct test_suite **create_script_test_suites(void)
- 	 * length array.
- 	 */
- 	if (dir_fd >= 0)
--		append_scripts_in_dir(dir_fd, &result, &result_sz);
-+		append_suites_in_dir(dir_fd, &result, &result_sz);
- 
- 	result_tmp = realloc(result, (result_sz + 1) * sizeof(*result_tmp));
- 	if (result_tmp == NULL) {
+ #endif /* TESTS_SCRIPTS_H */
 -- 
 2.56.1.915.g69d5ec7298-goog
 
