@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598974;
-	b=W3AJeXayzqFbA07DhuGsjGsA0Mv9SDADxSqQy6Gne5VCyGgS4hsOjsUPr6RrrObOFx45
-	 WFWzkByzGXfHhHxLkKG3WuGaKhi5jKyRar4oJX0SWRqDJjWJLaMPYrI62FZAEyWvYcDFt
-	 a+t6CGUw+bElnI83Gl2hdah3eCdc+evrTZUD6iVQK8KZgkxbqGWnq1gJGRPjwuz4bkQMR
-	 AEokOFVIOwkgh4WtQfmgVFx+vONW9++P6gPe6ac7iiMR2l8ahm0Az95tC1yLvdsnCcVRW
-	 s4ZhZW4eSu6TxMFTQATyrkdlFpMnqJMCaUBUv+fBg1rYGalLFiku7I/hCJhKOxmtkFg==
+	t=1796598980;
+	b=OyiHoUCToF/0iyNWa9TUrJ3hBFvnTXmfjUKYBBcYfbSXJtVCjYn0p8hbruLq4RO+iyDV
+	 gLgUksYkOnMrlTLEytV3GOoFXAgp5ZhkqumGKdTJQJmjr7v28KotAD/mjyBkSQHWqj/zF
+	 iZG6q2qbc6Jy2Qq8TQaavP6YMvFSb1LKkLo58Qmgz6tcypwMMt6VMNoYS0MER6ug112vm
+	 L1jdC9FMid7nNuXRTFV6aXOqUOOVbgzWqsxPgMulr7u8rmdKVnUxdRFlowZ8tHID1CPk3
+	 pjYedu0+EZqhV5Vha8mrydTCXZnWgaYtmCCObLr33TEBCHzlsP1QEdfrzmyt9jk/B3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598980;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Qbgquja23HsNu6z2YpQwCRG/a8MTGyiBMfZlV0SlEO8=;
-	b=oqIT0gQZMDwq4PP4ZKqBw035rumARPrYAEifZqypf4fqbjT23u0IJ2A64gNJtW6FFDr0
-	 H1z+ubphv42vJn0H2tib8/st7qwt7XKIPlKlOn55OQGeJB/paP/MB/1D37A63G1rgslLZ
-	 UDWNSwV/h2rS1OL8o3kmvfMvjlV1uyKPwQKZ25+b4gH9Fq4Y4o7UMGXGNHZC/OWTkA+DX
-	 oz8me6qYt6eRzkt5Ys9OPt5DDBX9VvKtzO878WKIrXi2pHRm7a358UTShAe3ZcYKutCFO
-	 1YELN88zvyzetgedGFpSK/Y5wr2NbDq5mviw3J1+D/OHE64JsvpaMluSD+AOTrqLzZQ==
+	bh=igQ5YuBcd8QpEkkUNmLSvdRwh//yo6l5o4fyhc1IMSo=;
+	b=ZGyzBnvr3oGbCgf1znoYRXLXw3jzuBt0PYsk0phXd9Qjp8+PhoYU+hykbec5KvW75dZx
+	 f4kSsJcePMZ0a5oiP6lmprerQPVT357+BlxzPG9LvM1xIUd3rpGA7SOrKSQBOdz43J1oG
+	 wpkQ9KQopUnNwkvcFUw26WE6URSkkLnsV/ZpcA5AjnIQg/uYijqiHEIB4gCymsd4Mujw7
+	 NLDnaplMS9LeR9oGl/S32ydmCCAV+QxTtG+xvaGy36rKklHNeXvcCNUQ55UEmHHXocT/T
+	 rlMPYrVWqLHnJ4+ZQpba9nbUgVkboG0QPJbFjLCr6s6SRFOAne+arrZNG5OsRt3IHrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RfL6uW/G";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b/RkwvkS";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C6D606A31F
-	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 23:16:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33977606A330
+	for <linux-perf-users@vger.kernel.org>; Sun,  6 Dec 2026 23:16:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RfL6uW/G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4109E1F0092B;
-	Sun,  6 Dec 2026 23:16:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b/RkwvkS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5FFC1F00A07;
+	Sun,  6 Dec 2026 23:16:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796598974;
-	bh=Qbgquja23HsNu6z2YpQwCRG/a8MTGyiBMfZlV0SlEO8=;
+	s=k20260515; t=1796598979;
+	bh=igQ5YuBcd8QpEkkUNmLSvdRwh//yo6l5o4fyhc1IMSo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RfL6uW/GdOvJTp13TM6p11GxI6CGdfzSsLSiEZIsDspaXTa/eQ4UJqZTKoNxMA7iq
-	 jH04eOTSAaeyV11tjXCc3scbGUIxWBZ7jMmftQ9kYw8Y/G+4vzEUFwHbHGVDLLxpoZ
-	 3vndFapGl9hxR5Uhv7m8S+fRuINDG5HT8WvZfI/ng6ODpVuiqj0Y7CcCkITVoInCmK
-	 e+xQzwnXqvH49WgT7jtsusF+MfJiw0+q4By5cyp5pz4GXKUM2K78S+GojUgl8NA3CJ
-	 +w34w9X6PjsegFcwLhIxecoA2qqAqUiXL2L7JBVXRDYA2erlA9k7VmlfOMObFeBADK
-	 lhhpWL9j+ULvQ==
-Message-ID: <sashiko-outbox-253010@kernel.org>
+	b=b/RkwvkS/KQek4nhIfSWQbI+jyhFBrOUUbM5shdHW97HBANMwr+Rwk6xyfeFZ+bEE
+	 ph6u7nxchWMRrOdbBij5WO3evccHzNe9mp1I9SxF3lSOpZ7qh0XqU+YugNaEa3xaEx
+	 pauFpTD2rH82p8KQLpiZwX0cTdIpSn2ZvYwBrMCL68mjulfHAPYN0paW52mwEK0fWD
+	 H1PS8yKcOfMO+yPlpXwe87Del9W0Y0+BlEo5pK/9wcEliidDRhG5//QF8YNsMbd8xO
+	 H/WPTMb8Lc2XwC6O1rBe1Nb6luWA+aIrtEEhatMrEQ175FRV8fDQ0TaUFR4t66AyLR
+	 fj/6pO/ykCoUQ==
+Message-ID: <sashiko-outbox-253012@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 15/21] perf dso: Reuse resolved binary_type in unwind
- and intel-pt
+Subject: Re: [PATCH v1 17/21] perf dso: Do not mark permanent error on
+ EMFILE
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Namhyung Kim" <namhyung@kernel.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261206224731.3306351-16-namhyung@kernel.org>
+In-Reply-To: <20261206224731.3306351-18-namhyung@kernel.org>
 References: <20261206224731.3306351-1-namhyung@kernel.org>
- <20261206224731.3306351-16-namhyung@kernel.org>
+ <20261206224731.3306351-18-namhyung@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 23:16:13 +0000
+Date: Sun, 06 Dec 2026 23:16:19 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -63,162 +63,118 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] perf intel-pt: stale binary_type cached before map__load()
-- [Medium] perf: dso__find_binary_type() still locks on unwind and
-  intel-pt hot paths
-- [Low] perf unwind: lockless dso__binary_type() bitfield reads race in
-  perf top
+- [Medium] perf dso: pr_debug() in do_open() can clobber errno before
+  EMFILE handling
+- [Medium] perf dso: open_dso() self-eviction closes new fd and sets
+  permanent error
+- [Low] perf dso: stale EMFILE in __open_dso() prevents
+  DSO_DATA_STATUS_ERROR
 --
 
-commit 024c9d3c939127b2c73a2b6b6cd16fd25cd2de75
+commit 08e65da6a041dfe1e51b47f748bfda068e4fde78
 Author: Namhyung Kim <namhyung@kernel.org>
 
-perf dso: Reuse resolved binary_type in unwind and intel-pt
+perf dso: Do not mark permanent error on EMFILE
 
-This commit calls dso__find_binary_type() once in
-__libunwind__find_proc_info() and switches its unwind spec helpers, as
-well as intel_pt_cache_size(), to use the lockless dso__binary_type()
-accessor.
+This commit returns -errno from do_open() and updates try_to_open_dso()
+to keep entry->status as DSO_DATA_STATUS_UNKNOWN instead of
+DSO_DATA_STATUS_ERROR when open_dso() fails with -EMFILE.
 
-> diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
-> index 16f1052445490..870920e5cc6c6 100644
-> --- a/tools/perf/util/intel-pt.c
-> +++ b/tools/perf/util/intel-pt.c
-> @@ -585,7 +585,8 @@ static unsigned int intel_pt_cache_size(struct dso *d=
-so,
->  {
->  	off_t size;
+> diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+> index 5b11dcbb7f117..ec0b8b9275d71 100644
+> --- a/tools/perf/util/dso.c
+> +++ b/tools/perf/util/dso.c
+> @@ -608,7 +608,7 @@ static int do_open(char *name) __must_hold(&dso__data=
+_open_lock)
+>  		close_first_dso();
+>  	} while (1);
 > =20
-> -	size =3D dso__data_size(dso, machine, dso__find_binary_type(dso));
-> +	/* intel_pt_walk_next_insn() already called dso__find_binary_type(). */
-> +	size =3D dso__data_size(dso, machine, dso__binary_type(dso));
->  	size /=3D intel_pt_cache_divisor();
->  	if (size < 1000)
->  		return 10;
+> -	return -1;
+> +	return errno ? -errno : -EINVAL;
+>  }
 
 [Severity: Medium]
-Can dso__binary_type(dso) still be DSO_BINARY_TYPE__NOT_FOUND or stale
-here when the kernel map has not been loaded yet?
+Can pr_debug() in do_open() clobber errno before it is checked for EMFILE
+and returned here?
 
-intel_pt_walk_next_insn() calls dso__find_binary_type(dso) before
-map__load(al.map).  When kernel maps are loaded lazily (for example under
-perf inject --itrace, which sets symbol_conf.lazy_load_kernel_maps) and
-the kernel DSO is backed by kcore or vmlinux_path, dso__find_binary_type()
-returns DSO_BINARY_TYPE__NOT_FOUND.  If intel_pt_cache_lookup() then calls
-intel_pt_cache_size() before map__load(), dso__data_size() fails and
-permanently sizes the auxtrace cache to 10 bits.
+Right after open() fails, do_open() calls pr_debug("dso open failed: %m\n")
+before testing errno !=3D EMFILE or returning -errno.  With verbose logging,
+pr_debug() calls veprintf(), which invokes fprintf_time()/vfprintf() (or
+ui_helpline__vshow()) without saving and restoring errno.
 
-After map__load(al.map) runs and dso__load_kcore() or dso__load_vmlinux()
-updates dso->binary_type, intel_pt_walk_next_insn() still passes its stale
-local type to dso__data_read_offset(), failing instruction decoding with
--EINVAL.  Similarly, on the to_ip !=3D 0 path, if map__load() changes
-binary_type to VMLINUX or GUEST_VMLINUX, intel_pt_cache_size() reads the
-updated type while dso__data_read_offset() used the earlier one, opening a
-duplicate dso_data_entry and file descriptor.
+If that overwrites errno, do_open() exits its retry loop and returns the
+clobbered value instead of -EMFILE, so try_to_open_dso() permanently sets
+DSO_DATA_STATUS_ERROR.  Saving errno into a local variable immediately
+after open() fails would avoid this.
 
-The same stale-type-across-map__load() pattern also exists in grab_bb() in
-tools/perf/builtin-script.c and thread__memcpy() in
-tools/perf/util/thread.c.
-
-> diff --git a/tools/perf/util/unwind-libunwind.c b/tools/perf/util/unwind-=
-libunwind.c
-> index e936414d69053..40a534a277b2c 100644
-> --- a/tools/perf/util/unwind-libunwind.c
-> +++ b/tools/perf/util/unwind-libunwind.c
-> @@ -181,7 +181,8 @@ static int unwind_spec_ehframe(struct dso *dso, struc=
-t machine *machine,
->  	u8 *end =3D (u8 *) &hdr.data;
->  	ssize_t r;
+> @@ -1047,19 +1047,26 @@ enum dso_binary_type dso__find_binary_type(struct=
+ dso *dso)
+>  	return ret;
+>  }
 > =20
-> -	r =3D dso__data_read_offset(dso, machine, dso__find_binary_type(dso),
-> +	/* __libunwind__find_proc_info() already resolved binary_type. */
-> +	r =3D dso__data_read_offset(dso, machine, dso__binary_type(dso),
->  				  offset, (u8 *) &hdr, sizeof(hdr));
->  	if (r !=3D sizeof(hdr))
->  		return -EINVAL;
-> @@ -246,7 +247,8 @@ static int read_unwind_spec_eh_frame(struct dso *dso,=
- struct unwind_info *ui,
->  	int ret, fd;
+> -static void try_to_open_dso(struct dso *dso, struct machine *machine,
+> -			    struct dso_data_entry *entry)
+> +static int try_to_open_dso(struct dso *dso, struct machine *machine,
+> +			   struct dso_data_entry *entry)
+>  	__must_hold(&dso__data_open_lock)
+>  {
+>  	int fd;
+>  	enum dso_data_status status;
 > =20
->  	if (dso__data(dso)->eh_frame_hdr_offset =3D=3D 0) {
-> -		if (!dso__data_get_fd(dso, ui->machine, dso__find_binary_type(dso), &f=
-d))
-> +		/* __libunwind__find_proc_info() already resolved binary_type. */
-> +		if (!dso__data_get_fd(dso, ui->machine, dso__binary_type(dso), &fd))
->  			return -EINVAL;
+>  	if (entry->fd >=3D 0)
+> -		return;
+> +		return 0;
 > =20
->  		/* Check the .eh_frame section for unwinding info */
-> @@ -296,7 +298,8 @@ static int read_unwind_spec_debug_frame(struct dso *d=
-so,
->  	 *    has to be pointed by symsrc_filename
->  	 */
->  	if (ofs =3D=3D 0) {
-> -		if (dso__data_get_fd(dso, machine, dso__find_binary_type(dso), &fd)) {
-> +		/* __libunwind__find_proc_info() already resolved binary_type. */
-> +		if (dso__data_get_fd(dso, machine, dso__binary_type(dso), &fd)) {
->  			ofs =3D elf_section_offset(fd, ".debug_frame");
->  			dso__data_put_fd(dso);
->  		}
+>  	fd =3D open_dso(dso, machine, entry);
+> -	status =3D fd >=3D 0 ? DSO_DATA_STATUS_OK : DSO_DATA_STATUS_ERROR;
+> +	if (fd >=3D 0)
+> +		status =3D DSO_DATA_STATUS_OK;
+> +	else if (fd =3D=3D -EMFILE)
+> +		status =3D DSO_DATA_STATUS_UNKNOWN;
+> +	else
+> +		status =3D DSO_DATA_STATUS_ERROR;
+>  	__atomic_store_n(&entry->status, status, __ATOMIC_RELAXED);
+> +
+> +	return fd >=3D 0 ? 0 : fd;
+>  }
 
 [Severity: Low]
-Can these lockless dso__binary_type(dso) reads race with concurrent
-bitfield writers in perf top?
+Can a stale EMFILE in thread-local errno cause try_to_open_dso() to leave
+a permanently unopenable entry in DSO_DATA_STATUS_UNKNOWN?
 
-In tools/perf/util/dso.h, binary_type:8 shares a 32-bit bitfield storage
-unit with dbginfo_type:8 and has_srcline:1.  During perf top --call-graph
-dwarf, process_thread unwinds samples while display_thread_tui or
-display_thread updates dbginfo_type (via dso__debuginfo()) or has_srcline
-(via __get_srcline()) under dso__lock(dso):
+__open_dso() calls dso__get_filename() without clearing errno =3D 0 (unlike
+dso__find_binary_type_locked()).  If dso__get_filename() returns NULL
+without a failing syscall (for example, stat() succeeds on a non-regular
+file), __open_dso() returns the stale -errno unchanged.
 
-process_thread                     display_thread_tui
-__libunwind__find_proc_info()      __hist_entry__tui_annotate()
-  ...                                dso__debuginfo()
-    unwind_spec_ehframe()              mutex_lock(dso__lock(dso))
-      dso__binary_type(dso)            dso__find_dbginfo_type()
-        <-- data race                    writes dbginfo_type:8
-
-Under C11 bitfield rules and ThreadSanitizer, reading binary_type:8
-without dso__lock(dso) while another thread writes a sibling bitfield in
-the same storage unit is a data race.  Since __libunwind__find_proc_info()
-already stores the resolved type locally and is the only caller of these
-three static helpers, passing type as a parameter would avoid the lockless
-bitfield reads.
-
-[ ... ]
-
-> @@ -417,6 +421,9 @@ int __libunwind__find_proc_info(void *as, uint64_t ip=
-, void *pi, int need_unwind
-> =20
->  	pr_debug3("unwind: find_proc_info dso %s\n", dso__name(dso));
-> =20
-> +	/* Resolve binary_type once for unwind spec and frame helpers. */
-> +	type =3D dso__find_binary_type(dso);
-> +
->  	/* Check the .eh_frame section for unwinding info */
->  	if (!read_unwind_spec_eh_frame(dso, ui, &table_data, &segbase, &fde_cou=
-nt)) {
+When an earlier open left errno =3D=3D EMFILE, __open_dso() returns -EMFILE
+instead of -ENOENT, so this branch keeps the entry in
+DSO_DATA_STATUS_UNKNOWN and subsequent accesses keep retrying the open.
+Clearing errno =3D 0 before dso__get_filename() in __open_dso() avoids this.
 
 [Severity: Medium]
-Does this actually remove the dso__find_binary_type() locking overhead on
-the steady-state unwind and intel-pt hot paths?
+Can open_dso() self-evict the newly opened entry and return -1, causing
+try_to_open_dso() to permanently mark it as DSO_DATA_STATUS_ERROR?
 
-Once eh_frame_hdr_offset is cached, read_unwind_spec_eh_frame() skips
-dso__data_get_fd() and only calls unwind_spec_ehframe(), so hoisting
-dso__find_binary_type(dso) here saves zero calls per unwound frame.  At
-the same time, access_dso_mem() still calls dso__find_binary_type(dso) on
-every DSO word read during .eh_frame_hdr search and CIE/FDE parsing.
+tools/perf/util/dso.c:open_dso() {
+	...
+	if (fd >=3D 0) {
+		entry->fd =3D fd;
+		dso__list_add(dso);
+		check_data_close();
+		return entry->fd;
+	}
+}
 
-In tools/perf/util/intel-pt.c, intel_pt_cache_size() only runs once per
-DSO, while intel_pt_walk_next_insn() still calls dso__find_binary_type()
-on every basic-block walk before the intel_pt_cache_lookup() fast path,
-acquiring global dso__data_open_lock and dso__lock(dso) on every
-instruction cache hit where no locks were taken before this series.
+When dso is the sole entry on dso__data_open and dso__data_open_cnt reaches
+fd_limit (for example, if get_fd_limit() returns 1 or one DSO opens
+fd_limit binary types), check_data_close() calls close_first_dso(), which
+closes the just-opened fd on dso itself and resets entry->fd to -1.
 
-Adding a lockless fast path inside dso__find_binary_type() once
-bintype_searched is published with release/acquire semantics would
-eliminate this locking across all hot-path callers without relying on
-caller-side comments.
+open_dso() then returns -1 instead of a valid fd or -EMFILE, so
+try_to_open_dso() permanently stores DSO_DATA_STATUS_ERROR and all later
+reads or size queries on that valid entry fail.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206224731.3306=
-351-1-namhyung@kernel.org?part=3D15
+351-1-namhyung@kernel.org?part=3D17
