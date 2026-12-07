@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680883;
-	b=OH+4qHMdq3xLgqL3nDksTa1P9G8f/EZDcr4hUFcjZiA9wiAXXQ84TKo9BI7I7rwzITha
-	 CL2uK96mbAQOghs6cK3z5nPIJW8qj03Q0WyhdmyWGTUpdSl/1EuvRxlUX7OuejZ2LhPm8
-	 BWVmcHAOY76cxvMSq+/yULh+YswEVBfO7ddzPv5WIOET0NTmsJ8aZBiosLl2OBhMW4h+0
-	 qged/G/bZzEV+S6AeLPgOC3EppT/r8D50I/TwTcdgSa3KPF6g2noLE8r304PiYJnDfPN4
-	 UMwNPmDSsw2E81s7EP2srM8wjVzk8Cv6G8TTUqRIHsNMd/ZMNAmX4EO+9439lbp3MOw==
+	t=1796681135;
+	b=mLGlSxhB9xG0BILB19x/MC0ZtAZeo3FrJ0zcQ5f5C0yOceX93d2DDgYoMhAbxU9H+G5U
+	 c7T/dem9etRIW3NsI8aKw5mWuNNn9Avu7QnbRmZydq2BesUxypa7XA/8KzdQBo2whTdgz
+	 IgfQFdonENg5l3X3iXsqCDloGNJ7Agjf/JV6C7ukwFK2SrL5V2kEeDI9XYY2vrZ1gGQIK
+	 XTtcSwaAVNhcs6JnSe8GjhjlGB6ogvpkG3gWpvlt7OF9D7qmudBS2U05Pcr8pAKYEIWPT
+	 Zri+BJOIuH57Uc1AbbvfxqZxRntXhIR5c6McRWs77TL4mvKoGI0P8kvExzA2l9QCdTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680883;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681135;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=3FONU5f84D8dFVQ400sA64olPTmo/RYn7yWz49aNgZo=;
-	b=sQB50eT67lhTnNdWxLlqXloioZL9EvAAIo0BMSogUdcQC2ToIB7L+5Exkavo+ifI/Q/3
-	 3ipDIeR9AopdadSc+BVVjyodUOvpk5D8G5srzm0I6loAIzvMmPaMHaViX2QtdVMH/Ep1v
-	 rPtsWEpYaAsAyBM6oCoT0Prp7laiUhJ4OY/8KkNo4hFBZxcvttm813s6MpmshjA9vKrql
-	 RpSXnb0xSD3E7bTKbuoWdgQT1phs+GvubkiZuGLd8mTuf1fpgxOXe+A5Z+yXBkqz/wq9P
-	 ZEM6+jsU1563yjJQ9D7TCVpuiT1pLdRHk3imxCTJx0wcIn/5M22qpjkI2HHFdAKcNrQ==
+	bh=VZjJJs060e2xvhn3zsrT5BsBGP2Pb0hjw6P9z32q+xc=;
+	b=nk/TABAJlNk3b43MR7wnb67eiY55hY++UwUdMSuXCsVdVO20pHw/ZWNOJkH+6X6EJkwQ
+	 5kqzxi/a2CTaSlFchLr/G59XK403yU1KZJGIM7S+UIAo/FgYvSltJNjEGlTzvAZFeDORt
+	 sRNwk23F/Exvt0Qmn3vacPIuAIGKh1EodpbV8vO48QCRsfGl/UVR4AMsVZxTupgVQSrZx
+	 hLJFEO0jI6tCnSwN2qkl4M6XuVYVY1ajZjc4F5zA71F4rHLM7yhQ1iMAHEh+24YI063Ef
+	 wlvjQMJK5NUY7x7KlpEFI+fhBs8y2p2WAFskUi/mWoyDpAEK5n9+kwVcbrxhqMDZlyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLC3Zw2s;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bVLrct9f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FCC9606A31D;
-	Mon,  7 Dec 2026 22:01:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D160606A333;
+	Mon,  7 Dec 2026 22:05:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLC3Zw2s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBA851F00936;
-	Mon,  7 Dec 2026 22:01:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bVLrct9f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1BA41F00936;
+	Mon,  7 Dec 2026 22:05:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796680882;
-	bh=3FONU5f84D8dFVQ400sA64olPTmo/RYn7yWz49aNgZo=;
+	s=k20260515; t=1796681135;
+	bh=VZjJJs060e2xvhn3zsrT5BsBGP2Pb0hjw6P9z32q+xc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KLC3Zw2ss/4RxmPhQrSWoZw6748MXvVJayS5WfOudBZrLc7Ye8LJ5il01KE37RAMP
-	 fnJ5YSkkwrfrR8CeklQrTWy1JRot7facfawfcAfNImeVVhbnhXmiBsySK05fpmhVpG
-	 eP4cj0YMHI3/Vs0IDT5QOPNo+nVXPvGnjxifFE/Z99nfWYVOjcoWnBVeTdr+Y7OSCN
-	 Iyi5lhaMvAyTwvfXTarMvMgh9h5igbAwLLMopMuNPyuwzTgn0BxBkayjmq3PTPn8Bl
-	 JBsCHTvsSDPyWZxyPMfiU3Edjh+hELgahm88AlBdXTLePtTrPvmKj2TtuGu9zD1Iu6
-	 2jsh4dUfsa/BA==
-Message-ID: <sashiko-outbox-255229@kernel.org>
+	b=bVLrct9fHFiGMxwlfLRo3rUBLSWfonjSUAQ0T0gP9HxpozMkRu8lgB/GUatGc0XYx
+	 k2weUdGu813wWegKLxDpjh+4jfyDfqpEssANM9mc/e8oFsEdie7f9DMSTmUmRD3Uo2
+	 zklgGxhv8N4idYV4EW3FhfgebPO0Pz1G6pw8dZYqxdDZqMTZS0ME8KJ462d9718uU+
+	 JXplSHVknnc5IML7BL4cW0l/CacqkJu/Ysmkfk6KjUf3UZnDlE7sHLWRO5LvcAt/gh
+	 FwpxJi3N7klGF5hmLtqPyggspBaDJn0I17FNskMFUHYMuv0B5aIClTDUWZRBp3ujBq
+	 oaxvvXectHVug==
+Message-ID: <sashiko-outbox-255235@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v3 4/8] x86: unwind_user: Support Minimal DWARF CFI
- user unwinding
+Subject: Re: [PATCH RFC v2 05/21] perf: copy ioctl arguments without
+ ctx->mutex held
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ian Rogers" <irogers@google.com>, linux-trace-kernel@vger.kernel.org
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261207212625.1532012-5-irogers@google.com>
-References: <20261207212625.1532012-1-irogers@google.com>
- <20261207212625.1532012-5-irogers@google.com>
+To: "Christian Brauner" <brauner@kernel.org>
+Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
+ Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
+ Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
+ Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
+In-Reply-To: <20261207-work-exec-update_lock-v2-5-74de97910ece@kernel.org>
+References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
+ <20261207-work-exec-update_lock-v2-5-74de97910ece@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:01:22 +0000
+Date: Mon, 07 Dec 2026 22:05:34 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,91 +64,63 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] x86/unwind_user: unconditional CFI adds per-sample mmap_lock
-  contention
-- [Medium] unwind_user: per-phdr copy_from_user() without early break in
-  ELF parsers
-- [Medium] x86/unwind_user: CFI causes uncached, unbatched, and doubled
-  uaccess
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] perf: unmarked data race on event->pmu in perf_ioctl() vs
+  __pmu_detach_event()
 --
 
-commit afb309c733b668257a83dbbaf052294ad70af64c
-Author: Ian Rogers <irogers@google.com>
+commit 7373d0c2be0c8843e62940debf5bcf71ad3339f9
+Author: Christian Brauner <brauner@kernel.org>
 
-x86: unwind_user: Support Minimal DWARF CFI user unwinding
+perf: copy ioctl arguments without ctx->mutex held
 
-This commit implements unwind_user_cfi_arch() for x86-64 and IA-32 compat
-user tasks and selects HAVE_UNWIND_USER_CFI on X86_64.
+This commit moves userspace copies for PERF_EVENT_IOC_PERIOD,
+PERF_EVENT_IOC_ID, PERF_EVENT_IOC_QUERY_BPF, and
+PERF_EVENT_IOC_MODIFY_ATTRIBUTES out from under ctx->mutex in
+perf_ioctl().
 
-> diff --git a/arch/x86/Kconfig b/arch/x86/Kconfig
-> index 3159852fd6b3e..750aa61fec34c 100644
-> --- a/arch/x86/Kconfig
-> +++ b/arch/x86/Kconfig
-> @@ -300,6 +300,7 @@ config X86
->  	select HAVE_SYSCALL_TRACEPOINTS
->  	select HAVE_UACCESS_VALIDATION		if HAVE_OBJTOOL
->  	select HAVE_UNSTABLE_SCHED_CLOCK
-> +	select HAVE_UNWIND_USER_CFI		if X86_64
->  	select HAVE_UNWIND_USER_FP		if X86_64
->  	select HAVE_USER_RETURN_NOTIFIER
->  	select VDSO_GETRANDOM			if X86_64
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> index 68574a7ac68f4..a44d00aa2b4b8 100644
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
 
-[Severity: High]
-Does selecting HAVE_UNWIND_USER_CFI unconditionally introduce per-sample
-mm->mmap_lock contention on x86_64 deferred user unwinding?
+[ ... ]
 
-With HAVE_UNWIND_USER_CFI selected and no opt-out, unwind_user_start() tries
-CFI before lockless frame-pointer unwinding on every deferred perf sample
-(perf_callchain() -> unwind_user_faultable() -> unwind_user()).
+> @@ -6820,12 +6805,39 @@ static long perf_ioctl(struct file *file, unsigne=
+d int cmd, unsigned long arg)
+>  			return ret;
+>  	}
+> =20
+> +	/*
+> +	 * A copy from or to userspace can sleep in a page fault. Don't hold
+> +	 * ctx->mutex for it.
+> +	 */
 
-Because unwind_user() zeroes its stack-local unwind_user_state on every cal=
-l,
-find_user_eh_frame_hdr() acquires mmap_read_lock_killable(mm) for every
-executable VMA in the trace, and re-acquires it within a walk whenever more
-than 4 executable VMAs thrash the round-robin cfi_cache.
+[Severity: Low]
+Does perf_event_is_tracing() race with __pmu_detach_event() on event->pmu?
 
-Under multithreaded perf profiling, this bounces mm->mmap_lock across cores,
-serializes against mmap/munmap/mprotect/brk writers, and faults cold
-.eh_frame_hdr and .eh_frame pages even for binaries with frame pointers.
+In the PERF_EVENT_IOC_SET_FILTER branch just above, added in commit
+"perf: look up address filter files without ctx->mutex held", perf_ioctl()
+calls perf_event_is_tracing(event) before acquiring ctx->mutex.
+perf_event_is_tracing() reads event->pmu with plain loads, while
+__pmu_detach_event() clears event->pmu =3D NULL under ctx->mutex with a
+plain store.
 
-[Severity: Medium]
-Can parse_user_elf64_eh_hdr() and parse_user_elf32_eh_hdr() in
-kernel/unwind/user_cfi.c avoid issuing a separate copy_from_user() for each
-ELF program header?
+CPU0                              CPU1
+perf_ioctl(SET_FILTER)            perf_pmu_unregister()
+  perf_event_is_tracing(event)      pmu_detach_event()
+                                      perf_event_ctx_lock(event)
+                                      __pmu_detach_event()
+    event->pmu =3D=3D &perf_tracepoint      event->pmu =3D NULL  <-- data r=
+ace
 
-Both loops iterate through all e_phnum headers (up to USER_CFI_MAX_PHDRS)
-with an unbatched copy_from_user() per entry and never break once both
-PT_LOAD (p_offset =3D=3D 0) and PT_GNU_EH_FRAME have been found.
-
-Because cfi_cache is discarded after every sample, each DSO lookup per perf
-sample incurs up to 65 separate copy_from_user() and SMAP stac()/clac()
-round-trips on x86_64.
-
-Batching the program header reads (or using user_read_access_begin()) and
-breaking once have_load0 && have_eh are set would avoid the repeated
-user-copy transitions.
-
-[Severity: Medium]
-Will enabling CFI-first unwinding on x86_64 cause avoidable per-frame
-uaccess overhead in dwarf_cfi_unwind_user_eh_frame_hdr()?
-
-In kernel/unwind/dwarf_cfi.c, the binary-search loop executes an out-of-line
-8-byte copy_from_user() with SMAP stac()/clac() on every iteration (12 to 22
-calls per frame for typical binaries) instead of bracketing the validated
-table range with user_read_access_begin() and unsafe_get_user().
-
-In addition, unwind_user_cfi_cache only stores the VMA bounds and header
-address/size rather than the parsed table_uaddr, fde_cnt, and table_enc, so
-the 28-byte .eh_frame_hdr prefix is re-copied and re-decoded on every frame
-even on a cache hit.
-
-Finally, on an -ENOENT miss for a non-topmost frame, unwind_user_next_cfi()
-in kernel/unwind/user_cfi.c repeats find_user_eh_frame_hdr() and the full
-binary search at state->ip just to check row.signal for signal trampolines
-without a leading NOP, doubling the lookup cost before falling back to FP.
+When CONFIG_EVENT_TRACING is enabled and a dynamic PMU unregisters
+concurrently with PERF_EVENT_IOC_SET_FILTER on an event for that PMU, this
+is an unmarked data race on event->pmu that KCSAN can report.  Using
+READ_ONCE()/WRITE_ONCE() on event->pmu in perf_event_is_tracing() and
+__pmu_detach_event() would annotate the concurrent access.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207212625.1532=
-012-1-irogers@google.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
+update_lock-v2-0-74de97910ece@kernel.org?part=3D5
