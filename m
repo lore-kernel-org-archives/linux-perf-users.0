@@ -1,75 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612355;
-	b=x3cI6C2c2KLu+A4UA/oFEWuzmskRGQBADDsbCtF5kdqFUyFmkIK0XhyuO4tGt26lvojz
-	 gwwnhn8l0Hy1Gdu2DEu7O4OA0lMrCSL6v7RGchPCVccsc990uMfJjgnXLZDbese4p2nOR
-	 RlBSJODpjo5xoIWT/VPIstxJGkGWS0AocztOlt1zM12GnVvuMdk8/Rjb7NwgzRLyzmkPL
-	 SFZejqZfJWTlXEJSnMqkiKX+Yptf3uO3oT41WnlWc9vozgGkq9TTJtw0xuaD7c+WT9WcO
-	 /0JmameeEUWr6Ik3HrthPX3QAUSiF94vwYAEb0aQrduR4sQJoxuCuWRduELQSHw/k+A==
+	t=1796612353;
+	b=Ye1m2TM4DJ7Oce8nf+w8w0w/qYs4Yq5FSU2MzgSc48zRrwMhK1YJ1L5bzDhMmCluvfpI
+	 PfkSwOM7dCnmhsXZ1Rn+Si+WvKznJPQKnC0f8LF6cu77eBTAaGiJ8eHEVFeCvM3idgw98
+	 8Nh21H/LKvmDyUZ6Bmv6EL7Pmp+5rUYs093k4Sd7z12caYS/9yx/oevj1s3ixDR8d0Fiu
+	 7u072EwznKyvShk6OF0Abjn0iA+tYofMUma8/AE9hx5tXZEr0RwMfxcVnnPWj6atlauJE
+	 x6mRoEzV83Fsjcd8Fxa48AA6cqClGuT7VRANw4kA6YuaWcS8KVOF+Zu1vn9WBbfglnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612355;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612353;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=3/I2aSS2AQCVcJnkzV+H+UrHuMmtXDOZ/6El1OZ379I=;
-	b=5oPZsaNDQxX2Y6crH8eNjL5u2dSAij6NSWroz4Qzbl70157W4jrloewHC/z9A94Bc8iI
-	 oJ0nS1hm8aV5xJBLs3Zcbrzs331nYmCUamOU2K2155Cc8eN3APE2a/6mRanxFoZApe2k5
-	 4fEGwuZTgCqKKa/Ms9aXyL/UjUmHHbOIBCGbMX0I35qtjEKavryJUL4JQgXcrJK6qfX9N
-	 glyBlto+LLXT5mrnOzDUwdr/F3zmCrvQr1SPaRUoOSKrJbmQI8ExjYIQgfay8bkr5BxDA
-	 vRWx3oRDm8jZgn8V6CS+iLCh0PXdaKvEZkwoMAqq2vv6JXi+XZMe17otcBwTQ+bfmRw==
+	 Content-Type;
+	bh=V2/HxWzBxS64c0Y14aCWedPf6o3PSzW2OXtQaciTsHo=;
+	b=4s/50afX1MxSe9KV7+Pes97Mnyk2EZb1okBN4QvuQfb/zRq5PnRIytIdBG6/Q/EkycoQ
+	 sDsMGv0Tp73sih71i0DCBEHXD2YHygDJ+yxZK5xKUlZvOK26+uHR5cuNq/o0259qsqjP8
+	 jPaqdhgKpk0T9pxkD/LEmXWTocc8P9Jwq6Ulyk9KiZFgEQWEMskJmZ3Y8y0Bxu6+fn0Wj
+	 iWnzfrKowarLtdmjSLsbxLThsV/eCprYxxCrvduAePw++Wfc3OT6eKjMf/Hf6ngX1oury
+	 cVXMplry/1UwmF0kB09h9nXXH95H4DJ3HfiCGvOFZ0WWG22cm/Tuiu0wFY+252iiScw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MjN5z8cA;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Qj/pZjDR";
+	arc=none smtp.remote-ip=74.125.82.69
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 178CE606A335
-	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 02:59:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 178CE606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5256606A321
+	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 02:59:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5256606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MjN5z8cA
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-382af5cfc58so8095636eec.0
-        for <linux-perf-users@vger.kernel.org>; Sun, 06 Dec 2026 18:59:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Qj/pZjDR
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5d5fa8e99so8859569c88.1
+        for <linux-perf-users@vger.kernel.org>; Sun, 06 Dec 2026 18:59:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796612354; x=1797217154; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=3/I2aSS2AQCVcJnkzV+H+UrHuMmtXDOZ/6El1OZ379I=;
-        b=MjN5z8cASJth7HjDxmDhULZmPXggBcePSLVK3wsvFRjZ993JrabhUvA9vIJ1q6GjBg
-         EGtkYM3qkXA02P9Kp8Tli4wVxhYgOxl/Tr0rL/zl8RjRDtPpCdHIqlSMuKoR4yF1htmp
-         hZwuJiQJJ3zf3THtyj+yp0TtHi4DyA8cHASIepywhSeG7TyajcFqfrXw6o+iDLFMwkMj
-         SmiKaSCaG6KuqxMj0C4R7ZgEVdxe4YIxi4HXfjv8KqlMxFg+501yXp8qz1P71eVcdf2x
-         0Wc+Hx/2Edz3u+WKKpFn/ttLJ6/NsseN8FAAsykYrrqCoMgzjovmSqxnTO+ELls5Izuk
-         Y+aA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796612354; x=1797217154;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796612352; x=1797217152; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3/I2aSS2AQCVcJnkzV+H+UrHuMmtXDOZ/6El1OZ379I=;
-        b=tSo9lJLiZsRsy2LhJTWZS2wykAuxAZzKMOUV0q4R7QikTE7XHs6RoumLchSudIYh4Y
-         ZST7cjBNCp15ZD85Vvv4oLdwB9JetXOTj9yGfd2AcJmY8GEEdssvaS1ObLzXfKlQBlcQ
-         wIfNJ6fMxiJkJj4SUZ/vNP0X1RWmWAn4hY7UMrFQcEw+7uBTWZa2OW01pQcLIQcJWKi8
-         A/3jMKPtDZjrvpb2Ip9F9ej1cvh2b/1ZhuS5gb2EJYW6OFFmqBv6ieAitsKmStyVl1p2
-         jOOjomRsWffOduEktBZRTHqfANQvWETtT80Rqm+GS6H+gaIa0TiYKBtBwZ4oZ4T7dpgZ
-         3SKg==
-X-Forwarded-Encrypted: i=1; AL+hErGHPp/qQ99zWUJDVNshJ8Wh76m5eVkxq6uuqbl02Ckb0ObdWe56vTJCTaGgReV6kVOjE8u0GI8r4N2sgqsuHqCn@vger.kernel.org
-X-Gm-Message-State: APuU4Z/q+MfchOJ8Vz+LFcDcyNKJUwc/vVyQtZkmt3zrlU5Fvkcq1mxo
-	HoKcFOWAVwVo1x6iAqUcfX3ZUCQB42O+rqs3oaozSSkKCDdECjQUgxQ/wQbsYZe5kjoW/2SS5es
-	gEXxsVU8giw==
-X-Received: from dyay16.prod.google.com ([2002:a05:693c:62d0:b0:387:429e:8e56])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:6191:10b0:389:9b9e:15e2
- with SMTP id 5a478bee46e88-3899b9e19c4mr2077722eec.13.1796612353750; Sun, 06
- Dec 2026 18:59:13 -0800 (PST)
-Date: Sun,  6 Dec 2026 18:58:06 -0800
+        bh=V2/HxWzBxS64c0Y14aCWedPf6o3PSzW2OXtQaciTsHo=;
+        b=Qj/pZjDRdD/h5abjHoKmSFe+E13H9+0fAIyAuCJ8+ubGsf+dcpF4v9VTKN7aWOgDNn
+         AcseG1o2mu8K5+GfPccQk1D3irWpniLPCc6/Q4nk61my/7P8NAu3pxZOVG63/gQ+b4qN
+         5cEvkvbhr/kXi6qzqaieTVUtE+HVkwc9vYb1Yw9uV/bFnTIqMI4L5w6OueTG1ID7Ac7T
+         Pi1PCBE8T6DyqFztKCE6vhNoODrgZX8H5Aiql0ma+pezNHCUhJI0QEs8mV0fIAJGUT4R
+         SVOa3KY6mk/mOHWbKgx9Nyu7zAgnz+Ijw+QiLVSSIrMKGR0KnfwboC1CKmiaYZSXKtzg
+         Hk+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796612352; x=1797217152;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=V2/HxWzBxS64c0Y14aCWedPf6o3PSzW2OXtQaciTsHo=;
+        b=OkVUOXha8WmaklHqiyWSgjwZHtWEJ+DV2HmoBkKYiy7IGsIoaNR2HiOrmyWlHHtDwJ
+         O1Tug9eGfn6J2AWm5AhJPV4Hcit7huYtdVKibaPlD6PLtpQ/wdeNiUtABjweCN6DN3j4
+         8w+3pRNuDVah3K3ITs8YFRsx53II1CUmtZWg3D1SiJWqqI4NOUu69fjsvloM826xrGcU
+         yLl/Rf6H6JuMOvNXTpDDHCmv1VLb2b8DfAJGE7fP1aCRB3fYT8aF64Nsggt+c+YcR3I2
+         lHGHn+V0qrbm8447eEYffrU9uYN477eGB0OHM6XR1qrDrpsWooCICb0I9i72rYd3mnZI
+         ep9Q==
+X-Forwarded-Encrypted: i=1; AL+hErE9l003LnHB3A4S3dlsejci/FCPKVqSk0dqtm1mnzwMHI1QT+ba7wN+jEF8VshvA4GSdMwc9+Q8GtOogqMAC6Hk@vger.kernel.org
+X-Gm-Message-State: APuU4Z8PhieCnz7+WwkD7QzhMzhaqIf4Zo3t9/aB6SVT2JeK4shW31J9
+	EFGf5tWcDJUqx8J6TQKqGJ0q2n2khLtO3tR/w9NzQWPrRUnKV5Ky6KkIFncuYygnzvk2/1sJcGY
+	UN5WDgDkCGw==
+X-Received: from dleb8-n1.prod.google.com ([2002:a05:701b:4248:10b0:1b2:48fb:f4d0])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:b191:20b0:1b3:b8a2:825d
+ with SMTP id a92af1059eb24-1b5d705bd90mr9677002c88.3.1796612351725; Sun, 06
+ Dec 2026 18:59:11 -0800 (PST)
+Date: Sun,  6 Dec 2026 18:58:05 -0800
 In-Reply-To: <20261207025812.925633-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -82,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261207025812.925633-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207025812.925633-11-irogers@google.com>
-Subject: [PATCH v2 10/16] perf test: Track last printed suite across test passes
+Message-ID: <20261207025812.925633-10-irogers@google.com>
+Subject: [PATCH v2 09/16] perf test: Track needs_mlock per test case
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -93,256 +92,178 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	Michael Petlan <mpetlan@redhat.com>, linux-perf-users@vger.kernel.org, 
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-finish_test() currently only prints a multi-case suite header when
-curr_test_case =3D=3D 0. That worked by accident when suite__basic_mmap was
-the only suite mixing parallel (subtest 0) and exclusive (subtests 1..4)
-cases and sat first in pass 2, immediately following its own pass 1
-output. When a second mixed-exclusive suite exists (or when filtering
-skips subtest 0 in sequential/pass 2 mode, e.g. 'perf test -S "User
-space counter"'), finish_test() omits the suite header so pass 2 subtests
-appear underneath the previous suite's header. Similarly, -F/--dont-fork
-omits multi-case suite headers altogether, and -r repeats duplicate the
-header when curr_test_case =3D=3D 0.
+Currently needs_mlock is only stored on struct test_suite, whereas
+exclusive is tracked per struct test_case. Once shell subdirectories are
+grouped into multi-case test suites, ORing per-script needs_mlock onto
+test_suite->needs_mlock would discard (no_mlock) waivers on sibling
+scripts in the same subdirectory, falsely reporting them as (mlock) in
+'perf test requisites' and serializing them on mlock_budget->lock in
+unprivileged parallel runs.
 
-Share last_suite_printed across finish_tests_parallel(), finish_test(),
-and dont_fork within __cmd_test() so a multi-case suite header is always
-printed whenever output switches to that suite, and never duplicated when
-pass 2 continues the same suite immediately after pass 1.
-
-Also order suites in build_suites() into three groups =E2=80=94 purely para=
-llel,
-mixed parallel/exclusive, and purely exclusive =E2=80=94 so mixed suites st=
-ay
-together at the pass 1 / pass 2 boundary instead of jumping over all
-purely exclusive suites between passes.
+Add bool needs_mlock to struct test_case (fitting in existing padding)
+and add a test_needs_mlock() helper that honors either the suite-level
+flag (preserving existing C suites) or the per-case flag. Update
+requisites__fprintf(), start_test(), perf_test__count_mlock_budget(),
+and append_script() to use per-test-case needs_mlock.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/tests/builtin-test.c | 65 +++++++++++++++++++++++----------
- 1 file changed, 45 insertions(+), 20 deletions(-)
+ tools/perf/tests/builtin-test.c  | 57 ++++++++++++++++++++------------
+ tools/perf/tests/tests-scripts.c |  2 +-
+ tools/perf/tests/tests.h         |  8 +++--
+ 3 files changed, 41 insertions(+), 26 deletions(-)
 
-diff --git a/tools/perf/tests/builtin-test.c b/tools/perf/tests/builtin-tes=
-t.c
-index d5ca6c8a770b..d084b0e3f1ef 100644
+diff --git a/tools/perf/tests/builtin-test.c b/tools/perf/tests/builtin-test.c
+index 98f2a6bd902b..d5ca6c8a770b 100644
 --- a/tools/perf/tests/builtin-test.c
 +++ b/tools/perf/tests/builtin-test.c
-@@ -1180,7 +1180,7 @@ static int reap_child_test(struct child_test *child)
+@@ -325,19 +325,46 @@ static const char *test_description(const struct test_suite *t, int test_case)
+ 	return t->desc;
  }
-=20
- static void finish_test(struct child_test **child_tests, int running_test,=
- int child_test_num,
--		int width)
-+		int width, int *last_suite_printed)
- {
- 	struct child_test *child_test =3D child_tests[running_test];
- 	struct test_suite *t;
-@@ -1205,9 +1205,10 @@ static void finish_test(struct child_test **child_te=
-sts, int running_test, int c
- 	 * For test suites with subtests, display the suite name ahead of the
- 	 * sub test names.
- 	 */
--	if (test_suite__num_test_cases(t) > 1 && curr_test_case =3D=3D 0)
-+	if (test_suite__num_test_cases(t) > 1 && *last_suite_printed !=3D curr_su=
-ite)
- 		pr_info("%3d: %-*.*s:\n", curr_suite + 1, width, width,
- 			test_description(t, -1));
-+	*last_suite_printed =3D curr_suite;
-=20
- 	/*
- 	 * Busy loop reading from the child's stdout/stderr that are set to be
-@@ -1419,7 +1420,8 @@ static void handle_child_pipe_activity(struct child_t=
-est *child, short revents)
- 	}
- }
-=20
--static int finish_tests_parallel(struct child_test **child_tests, size_t n=
-um_tests, int width)
-+static int finish_tests_parallel(struct child_test **child_tests, size_t n=
-um_tests, int width,
-+				 int *last_suite_printed)
- {
- 	size_t next_to_print =3D 0;
- 	struct pollfd *pfds;
-@@ -1427,7 +1429,6 @@ static int finish_tests_parallel(struct child_test **=
-child_tests, size_t num_tes
- 	size_t num_pfds =3D 0;
- 	int last_running =3D -1;
- 	size_t i;
--	int last_suite_printed =3D -1;
- 	sigset_t set, oldset;
-=20
- 	width =3D get_max_desc_width(width);
-@@ -1505,13 +1506,13 @@ static int finish_tests_parallel(struct child_test =
-**child_tests, size_t num_tes
-=20
- 			if (next_child) {
- 				if (test_suite__num_test_cases(next_child->test) > 1 &&
--				    last_suite_printed !=3D next_child->suite_num) {
-+				    *last_suite_printed !=3D next_child->suite_num) {
- 					pr_info("%3d: %-*.*s:\n",
- 						next_child->suite_num + 1,
- 						width, width,
- 						test_description(
- 							next_child->test, -1));
--					last_suite_printed =3D next_child->suite_num;
-+					*last_suite_printed =3D next_child->suite_num;
- 				}
- 				print_test_result(next_child->test, next_child->suite_num,
- 						  next_child->test_case_num, TEST_RUNNING, width,
-@@ -1571,12 +1572,12 @@ static int finish_tests_parallel(struct child_test =
-**child_tests, size_t num_tes
- 			}
-=20
- 			if (test_suite__num_test_cases(child->test) > 1 &&
--			    last_suite_printed !=3D child->suite_num) {
-+			    *last_suite_printed !=3D child->suite_num) {
- 				pr_info("%3d: %-*.*s:\n", child->suite_num + 1,
- 					width, width,
- 					test_description(child->test, -1));
--				last_suite_printed =3D child->suite_num;
- 			}
-+			*last_suite_printed =3D child->suite_num;
-=20
- 			if (verbose > 1) {
- 				if (test_suite__num_test_cases(child->test) > 1) {
-@@ -1619,7 +1620,7 @@ static int finish_tests_parallel(struct child_test **=
-child_tests, size_t num_tes
- }
-=20
- static int start_test(struct test_suite *test, int curr_suite, int curr_te=
-st_case,
--		struct child_test **child, int width, int pass)
-+		struct child_test **child, int width, int pass, int *last_suite_printed)
- {
- 	int err;
-=20
-@@ -1629,6 +1630,15 @@ static int start_test(struct test_suite *test, int c=
-urr_suite, int curr_test_cas
- 			struct timespec start_time, end_time;
- 			double elapsed;
-=20
-+			if (test_suite__num_test_cases(test) > 1 &&
-+			    *last_suite_printed !=3D curr_suite) {
-+				int hdr_width =3D get_max_desc_width(width);
+ 
++static test_fnptr test_function(const struct test_suite *t, int test_case)
++{
++	if (test_case <= 0)
++		return t->test_cases[0].run_case;
 +
-+				pr_info("%3d: %-*.*s:\n", curr_suite + 1,
-+					hdr_width, hdr_width,
-+					test_description(test, -1));
-+			}
-+			*last_suite_printed =3D curr_suite;
- 			clock_gettime(CLOCK_MONOTONIC, &start_time);
- 			pr_debug("--- start ---\n");
- 			err =3D test_function(test, curr_test_case)(test, curr_test_case);
-@@ -1682,7 +1692,8 @@ static int start_test(struct test_suite *test, int cu=
-rr_suite, int curr_test_cas
- 	 */
- 	setpgid((*child)->process.pid, (*child)->process.pid);
- 	if (sequential || pass =3D=3D 2) {
--		finish_test(child, /*running_test=3D*/0, /*child_test_num=3D*/1, width);
-+		finish_test(child, /*running_test=3D*/0, /*child_test_num=3D*/1,
-+			    width, last_suite_printed);
- 		return 0;
- 	}
- 	return 0;
-@@ -1815,6 +1826,7 @@ static int __cmd_test(struct test_suite **suites, int=
- argc, const char *argv[],
- 	static int width =3D 0;
- 	struct timespec suite_start_time;
- 	time_t suite_start_realtime;
-+	int last_suite_printed;
- 	int err =3D 0;
-=20
- 	clock_gettime(CLOCK_MONOTONIC, &suite_start_time);
-@@ -1868,6 +1880,8 @@ static int __cmd_test(struct test_suite **suites, int=
- argc, const char *argv[],
- 	 * runs the exclusive tests sequentially. In other modes all tests are
- 	 * run in pass 1.
- 	 */
-+	last_suite_printed =3D -1;
++	return t->test_cases[test_case].run_case;
++}
 +
- 	for (int pass =3D 1; pass <=3D 2; pass++) {
- 		int child_test_num =3D 0;
- 		int curr_suite =3D 0;
-@@ -1913,6 +1927,7 @@ static int __cmd_test(struct test_suite **suites, int=
- argc, const char *argv[],
- 						append_junit_testcase(desc, desc, TEST_SKIP,
- 								      "user override", NULL, 0.0);
- 					}
-+					last_suite_printed =3D -1;
- 				}
++static bool test_exclusive(const struct test_suite *t, int test_case)
++{
++	if (test_case <= 0)
++		return t->test_cases[0].exclusive;
++
++	return t->test_cases[test_case].exclusive;
++}
++
++static bool test_needs_mlock(const struct test_suite *t, int test_case)
++{
++	if (t->needs_mlock)
++		return true;
++	if (!t->test_cases || test_case < 0)
++		return false;
++
++	return t->test_cases[test_case].needs_mlock;
++}
++
+ static void requisites__fprintf(FILE *fp, const struct test_suite *t, int test_case)
+ {
+-	bool needs_mlock = t->needs_mlock, exclusive;
++	bool needs_mlock, exclusive;
+ 
+ 	if (test_case < 0)
+ 		test_case = test_suite__num_test_cases(t) == 1 ? 0 : -1;
+ 
+ 	if (test_case >= 0) {
+-		exclusive = t->test_cases[test_case].exclusive;
++		exclusive = test_exclusive(t, test_case);
+ 		/* The catch-all implies every other requisite. */
+-		needs_mlock = needs_mlock || exclusive;
++		needs_mlock = test_needs_mlock(t, test_case) || exclusive;
+ 	} else {
+ 		exclusive = false;
++		needs_mlock = t->needs_mlock;
+ 	}
+ 
+ 	if (!exclusive && !needs_mlock)
+@@ -349,22 +376,6 @@ static void requisites__fprintf(FILE *fp, const struct test_suite *t, int test_c
+ 	fprintf(fp, "mlock)");
+ }
+ 
+-static test_fnptr test_function(const struct test_suite *t, int test_case)
+-{
+-	if (test_case <= 0)
+-		return t->test_cases[0].run_case;
+-
+-	return t->test_cases[test_case].run_case;
+-}
+-
+-static bool test_exclusive(const struct test_suite *t, int test_case)
+-{
+-	if (test_case <= 0)
+-		return t->test_cases[0].exclusive;
+-
+-	return t->test_cases[test_case].exclusive;
+-}
+-
+ static bool perf_test__matches(const char *desc, int suite_num, int argc, const char *argv[])
+ {
+ 	int i;
+@@ -1657,7 +1668,8 @@ static int start_test(struct test_suite *test, int curr_suite, int curr_test_cas
+ 		(*child)->process.stdout_to_stderr = 1;
+ 	}
+ 	(*child)->process.no_exec_cmd = run_test_child;
+-	if (mlock_budget && test->needs_mlock && !sequential && pass == 1 &&
++	if (mlock_budget && test_needs_mlock(test, curr_test_case) &&
++	    !sequential && pass == 1 &&
+ 	    mlock_budget->next_slot < mlock_budget->nr_slots)
+ 		(*child)->mlock_time = &mlock_budget->slots[mlock_budget->next_slot++];
+ 	clock_gettime(CLOCK_MONOTONIC, &(*child)->start_time);
+@@ -2282,13 +2294,14 @@ static size_t perf_test__count_mlock_budget(struct test_suite **suites, int argc
+ 		int curr_test_case;
+ 		bool suite_matched;
+ 
+-		if (!t->needs_mlock || intlist__find(skiplist, curr_suite + 1))
++		if (intlist__find(skiplist, curr_suite + 1))
+ 			continue;
+ 
+ 		suite_matched = perf_test__matches(test_description(t, /*test_case=*/-1),
+ 						   curr_suite, argc, argv);
+ 		test_suite__for_each_test_case(t, curr_test_case) {
+-			if (test_exclusive(t, curr_test_case))
++			if (!test_needs_mlock(t, curr_test_case) ||
++			    test_exclusive(t, curr_test_case))
  				continue;
- 			}
-@@ -1925,7 +1940,7 @@ static int __cmd_test(struct test_suite **suites, int=
- argc, const char *argv[],
- 						continue;
- 					err =3D start_test(*t, curr_suite, curr_test_case,
- 							 &child_tests[child_test_num++],
--							 width, pass);
-+							 width, pass, &last_suite_printed);
- 					if (err)
- 						goto err_out;
- 				}
-@@ -1933,7 +1948,8 @@ static int __cmd_test(struct test_suite **suites, int=
- argc, const char *argv[],
- 		}
- 		if (!sequential) {
- 			/* Parallel mode starts tests but doesn't finish them. Do that now. */
--			err =3D finish_tests_parallel(child_tests, num_tests, width);
-+			err =3D finish_tests_parallel(child_tests, num_tests, width,
-+						    &last_suite_printed);
- 			if (err)
- 				goto err_out;
- 		}
-@@ -1942,9 +1958,11 @@ static int __cmd_test(struct test_suite **suites, in=
-t argc, const char *argv[],
- 	signal(SIGINT, SIG_DFL);
- 	signal(SIGTERM, SIG_DFL);
- 	if (err) {
-+		int err_last_suite =3D -1;
-+
- 		pr_err("Internal test harness failure. Completing any started tests:\n:"=
-);
- 		for (size_t x =3D 0; x < num_tests; x++)
--			finish_test(child_tests, x, num_tests, width);
-+			finish_test(child_tests, x, num_tests, width, &err_last_suite);
- 	}
- 	print_tests_summary(&suite_start_time, suite_start_realtime);
- 	free(global_pfds);
-@@ -2264,18 +2282,25 @@ static struct test_suite **build_suites(void)
- 	if (!result)
- 		return NULL;
-=20
--	for (int pass =3D 1; pass <=3D 2; pass++) {
-+	/*
-+	 * Order suites as: purely parallel, mixed (both parallel and
-+	 * exclusive subtests), and purely exclusive. This keeps suite
-+	 * numbering aligned with pass 1 (parallel) and pass 2 (exclusive).
-+	 */
-+	for (int pass =3D 1; pass <=3D 3; pass++) {
- 		for_each_suite(t) {
--			bool exclusive =3D false;
-+			bool has_parallel =3D false, has_exclusive =3D false;
- 			int curr_test_case;
-=20
- 			test_suite__for_each_test_case(t, curr_test_case) {
--				if (test_exclusive(t, curr_test_case)) {
--					exclusive =3D true;
--					break;
--				}
-+				if (test_exclusive(t, curr_test_case))
-+					has_exclusive =3D true;
-+				else
-+					has_parallel =3D true;
- 			}
--			if ((!exclusive && pass =3D=3D 1) || (exclusive && pass =3D=3D 2))
-+			if ((pass =3D=3D 1 && !has_exclusive) ||
-+			    (pass =3D=3D 2 && has_parallel && has_exclusive) ||
-+			    (pass =3D=3D 3 && !has_parallel && has_exclusive))
- 				result[n++] =3D t;
- 		}
- 	}
---=20
+ 
+ 			if (suite_matched ||
+diff --git a/tools/perf/tests/tests-scripts.c b/tools/perf/tests/tests-scripts.c
+index a86b5289f09b..f28a50db32d4 100644
+--- a/tools/perf/tests/tests-scripts.c
++++ b/tools/perf/tests/tests-scripts.c
+@@ -281,6 +281,7 @@ static void append_script(int dir_fd, const char *name, char *desc,
+ 	tests[0].name = strdup_check(name);
+ 	shell_test__requisites(desc, &exclusive, &needs_mlock);
+ 	tests[0].exclusive = exclusive;
++	tests[0].needs_mlock = needs_mlock;
+ 	tests[0].desc = strdup_check(desc);
+ 	tests[0].run_case = shell_test__run;
+ 	test_suite = zalloc(sizeof(*test_suite));
+@@ -292,7 +293,6 @@ static void append_script(int dir_fd, const char *name, char *desc,
+ 	test_suite->desc = desc;
+ 	test_suite->test_cases = tests;
+ 	test_suite->priv = strdup_check(filename);
+-	test_suite->needs_mlock = needs_mlock;
+ 	/* Realloc is good enough, though we could realloc by chunks, not that
+ 	 * anyone will ever measure performance here */
+ 	result_tmp = realloc(*result, (*result_sz + 1) * sizeof(*result_tmp));
+diff --git a/tools/perf/tests/tests.h b/tools/perf/tests/tests.h
+index c0fb260d3f2f..c8d21fbc47b7 100644
+--- a/tools/perf/tests/tests.h
++++ b/tools/perf/tests/tests.h
+@@ -39,6 +39,7 @@ struct test_case {
+ 	const char *skip_reason;
+ 	test_fnptr run_case;
+ 	bool exclusive;
++	bool needs_mlock;
+ 	void *priv;
+ };
+ 
+@@ -48,9 +49,10 @@ struct test_suite {
+ 	void *priv;
+ 	int (*setup)(struct test_suite *suite);
+ 	/*
+-	 * Set for the suites mapping perf ring buffers, that need room in the
+-	 * per user budget set in kernel.perf_event_mlock_kb, see
+-	 * shell_test__requisites() for the shell suites.
++	 * Set for suites whose test cases all map perf ring buffers and need
++	 * room in the per user budget set in kernel.perf_event_mlock_kb.
++	 * Individual test cases can also set test_case.needs_mlock, see
++	 * shell_test__requisites() for shell suites.
+ 	 */
+ 	bool needs_mlock;
+ };
+-- 
 2.56.1.915.g69d5ec7298-goog
 
