@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618163;
-	b=XSH3zXaGdx5eKLZGXScBWuJsVngpznijxfGFIDdXN8aLd+a3SVvn6zCTgRoK2LdS29NU
-	 lOkuk3AH+vzVR+lZHj5H+RRLg4PDxMWm+g7nCDF44DsSU/zrQ5Nd9u0F5nAzcgnG2Arn3
-	 OBYNqkMJAzGc+BmM4+98n9QVKOSTFqmGC02VWs5J4sm86I17LDMAtypbiehZl10dcvbAE
-	 9H//E7HQyAQjXoGGzzOvwZCOYPJB5MIaYSIS+8xMSOWhRh++6vYnqI6MLDuDjtbqfrJDo
-	 Cru/VdhJOZOYDPXPhxTxmsLWApXAd6Ah+Q8d2Vl9Ngaobi5VnBYSrtpQnvOJWDjvulA==
+	t=1796618169;
+	b=4JdAdrWy05ZxvBz18g5nPmeBLPZPWQZUUcgyiPUlaqhJ8sTeooo7WG9nBcYqrDU3DVRT
+	 tzSXuu6OHI13C9NgyfMlYD+sQ6cbhtIki7uR+LQd+w8fTNRAGPF3S67znL9q30Phapxo/
+	 zaV2hRu0DkxJ2pkQr7BSYrpEEA/DrYGAFTiroaIS10OLfOhNkl2VqULRBT3eCsvpDIq5p
+	 z8Ei9TMfefUbLcIchxx8GlDFgmjg8BmtwZGSKxooDp3Ho09rwzal7UCpaHppPSPPoLUmZ
+	 /v4kmS+nKMAZ74TpONcrdBTkqdq411JX2YB+jSooET0jnRF9HhPL3FSdLA5gqcOwFPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618163;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618169;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=y6+6x7c+nAoeaf6ldCzfyU8uRC+KkG2W7LadOFmD+MU=;
-	b=yH0Ae5RrbFvWSB1CIxa2nLay0W8tSASDjJnQNeWLctnRUtsq7NGA+fr6vpiz44VgEIUD
-	 7t4OpOcAFuFgROiRhfF1fGRmf05aANvuZHIzB1D3wA7IL/cAUMXW/WDz2tLt3OCgW8a2q
-	 O8QYZ9TvtSsai58ncMjQe3OT01AM8FCGIUoyurtqivoXr32n8r3jQTRrtq0i807tFvT0o
-	 AivRj9nCC7B2hX1BC9qFS6HTlDQgX5XN3nwlO6vsDUNe2sndItq2yEjr8sP7WCaMl5bH1
-	 qgyt8d1Vem24ugdqsZfHZXEjCfDba5eikktdItFM7wysRwSNZW2k7zSlAjLOqjrcxtQ==
+	bh=9mTLJY6qMiePyIL2d9kr71ScVsTmltuIVaeSXUNSwv0=;
+	b=OtpY49pLsEAKFTxBCpiMHzA4mZudnCM/4Pu7hkQcRv9063m5gNVz3fiBuF0G01UX07TA
+	 x74KEyqWYYGeURkDLARiHaQZsIKiZKxiF0UTNJFpCE84lrrKhiAn9gVZnBmLYctJmuUmb
+	 65yKmBYL3IS+Gf95u/Kf7eRDdUlLc7xO1s+nZkchRV9OYpy4Uo+HQJCSH8751IawwchP7
+	 tQGdF3w67tTSJAZK4u+mOfQd1qVKudpYy3pxwtTQRwWP9areR3qb06eZpO4JxJGzkwGVl
+	 THTvIlqpMocDGX9SYhUntCUcIaN5lokovuO4KNXn+GdZBtuW2RieHj1qmfTEZR+SmUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="IHG/Xiur";
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d1ilLLpG;
+	arc=none smtp.remote-ip=209.85.160.71
+Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02AD8606A338
-	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 04:36:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02AD8606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF7C8606A69B
+	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 04:36:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF7C8606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IHG/Xiur
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386df943355so3327435eec.1
-        for <linux-perf-users@vger.kernel.org>; Sun, 06 Dec 2026 20:36:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d1ilLLpG
+Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-45ecb9dd589so1318846fac.0
+        for <linux-perf-users@vger.kernel.org>; Sun, 06 Dec 2026 20:36:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796618162; x=1797222962; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796618168; x=1797222968; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=y6+6x7c+nAoeaf6ldCzfyU8uRC+KkG2W7LadOFmD+MU=;
-        b=IHG/XiurV81a0JfKYsJzx5+dwEZEAxWiZ3j/5rTF5GgIJ+hj6TSrxKi+dGrrXVidY/
-         KEqIzEm5CTe5TF0JMtGlXoBpb9GUu1QHcA+sliNCF69rcnOaXRdRaUHrMcHSh3X2HirI
-         oUcuMu5WM2YVUz9JpY9Vv9XJKRFRiJYNnw6ajJG0rioQeNHmkvDCHj/wYJufoW1cRh3c
-         2iw2DbMOv0aLBn3gRk6mqpgEptLuqyeXJ7RThvtNcRaaGF1kY7LuYT+Py4EtnkSx6RhR
-         V0oa1yLeDlvQ2m11xygp62qbpkHWGJuTCQNSrWXsBSTe64wLWVVPN8NJtm+p6tt81Vbl
-         drsg==
+        bh=9mTLJY6qMiePyIL2d9kr71ScVsTmltuIVaeSXUNSwv0=;
+        b=d1ilLLpGIEfxxtGSZd4LtSLVdrX/qsEvUTHjlydfoFHI+cyfcFjZ9Wasd0706HXznu
+         Frua/M8boQfYqEeph9f92faCzGkVuTfCvLcJ0+BudGTpoEKpTC20HOlluaaamK0NoFtA
+         LO8I7vZfzIa6oVIg98vvxGUCODFMn0c5l6VmOt7Sfw6TBfRKOFKGhUF6VlJGaRDk8PhE
+         RELUfJD43ePrbnVhlDwryjQhGsRVWUG3ZWGj4I2TfP7bYgnCzBs1+xo4NP69R+pny1lA
+         g0dBBDdJEWrPhKynsFd4NekEmZT7aC1RwLb7lu/3HMz/rr2JdIn7sgLlAdfAtfyYH4J0
+         tSiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796618162; x=1797222962;
+        d=1e100.net; s=20260707; t=1796618168; x=1797222968;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=y6+6x7c+nAoeaf6ldCzfyU8uRC+KkG2W7LadOFmD+MU=;
-        b=qokziuKLER16Ih3lGNxX9GAu8ah9rrW6yvkwTg5AXfDLeadsDKfLYSWnk8rB164dWh
-         rh4pY/Bnl6iT6LsLj20QMc5wLPXJR6x8kCiOPzl41CStwOg3I5hCRXLfiDTuGg5/bH7s
-         Z+NIfVjRveie5Y2Fq+zgYyrGZvytsinHpPh6tRtGPho0Rtzb5U7AnH6CTrLmUi9XpZcV
-         JsT9WpGsZFhJfSMte0hBK9n2ux3x+1yna0I68bgkV7jU2RijFqGH/evOEW/Ktw58MCZG
-         k++OoBHhdTGG1yaW9kEvnCMrKw4YkOuE/yCi8KuHdBhb+MMPGcxjitOIQHg+X4dFCRdC
-         7NHQ==
-X-Gm-Message-State: APuU4Z9iewHvK8xOoxt5zZrkI1YsVmyB67haVbR+UI56I5mDtr2RScrg
-	oxWl7C6/8b4IclMSBOyDoUAUTJGw4/JF39fllh8dLMX/mfNcSAt3SNq7nnIMqeO+vI9lP5novtL
-	Lq7aQjZhwxA==
-X-Received: from dlgo33-n2.prod.google.com ([2002:a05:7022:b1e1:20b0:1b5:cfa0:47ca])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:3f02:b0:1b5:b09c:c575
- with SMTP id a92af1059eb24-1b5d70e8cd3mr9410549c88.10.1796618161815; Sun, 06
- Dec 2026 20:36:01 -0800 (PST)
-Date: Sun,  6 Dec 2026 20:35:26 -0800
+        bh=9mTLJY6qMiePyIL2d9kr71ScVsTmltuIVaeSXUNSwv0=;
+        b=alUmyv3HYkzmIaiV9HDS4YnyAmH1er2INUyBaoUP+BGza5dboYUq7n7pmGAXieEFvU
+         Mo1jWqEnV1w+M8V6J5wzQGRA9iOYQph28YDXZFai6qY3PCIwxCGBRXKbsoNZqdXm5epl
+         H+QodxGlPPMjCxsJxlwpbSoxf4iE5r+YNsc8Q85Lgqhc8jc6VyMR5GGOfmbphXF8WQip
+         CemIZvPKVijAzp+pecK0iqTgF38hgldbycgT0NMTuwQpWfrRSpCjXqO2OGAWzvLEu6EY
+         ba6TQANWpH2k2vu3+h+6Y3sH6c4Xl8/EYuAq25G0tHwM8aTrzvDTJ8ruvI9tZnkALA16
+         fHoQ==
+X-Gm-Message-State: AB4q+uFlAQAVHhnsUDPrjKX/Wu3/f4T/PZsbwqBgK9NfQCg6vSXedNAF
+	3m1plqTe9feUSD/bixwdh5xlsuBlpc6vIY/duitk3rDXsFR3TS5b7btCJ1m+g2JZ7VdqPO2pK/t
+	fgay99EorLg==
+X-Received: from oatl20-n1.prod.google.com ([2002:a05:687c:43d4:10b0:493:7af2:196e])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6870:318e:b0:475:e0a7:9f33
+ with SMTP id 586e51a60fabf-4e3d6eeb334mr7233427fac.33.1796618167448; Sun, 06
+ Dec 2026 20:36:07 -0800 (PST)
+Date: Sun,  6 Dec 2026 20:35:27 -0800
 In-Reply-To: <20261207043534.1163844-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -79,8 +79,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261207043534.1163844-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207043534.1163844-9-irogers@google.com>
-Subject: [PATCH v4 08/16] perf pmu: Probe event group size limits
+Message-ID: <20261207043534.1163844-10-irogers@google.com>
+Subject: [PATCH v4 09/16] perf pmu: Probe user and interrupt sample register masks
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -89,408 +89,532 @@ To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Extend perf_pmu__probe() with check_group_active() and
-probe_group_limits() to determine the maximum number of events in a
-group that are counted simultaneously, without multiplexing
-(max_group_size). After each event is added to the group, the group is
-enabled and checked to be counting by comparing time_running with
-time_enabled.
+Extend perf_pmu__probe() with probe_pmu_regs_one() to probe supported
+register sampling masks for PERF_SAMPLE_REGS_USER and
+PERF_SAMPLE_REGS_INTR when supported by the PMU.
 
-The number of events in a group accepted by perf_event_open() isn't
-reported as it doesn't reflect what can be counted: disabled events are
-accepted so that groups may be scheduled by hand and many PMUs accept
-groups of enabled events that can never be scheduled.
-
-On core PMUs, where cycles and instructions may use dedicated fixed
-counters, also probe a group of general-purpose (GP) hardware events to
-determine max_gp_group_size.
+Test the architecture's base general-purpose register mask as a batch
+before falling back to per-register probing if needed, and on hardware
+PMUs also probe extended GPRs (such as x86 APX R16-R31 and CET SSP) and
+SIMD vector/predicate register classes via PERF_SAMPLE_REGS_ABI_SIMD.
+Without the SIMD ABI, probe registers like the x86 XMM registers. Add
+perf_reg_probe_candidates() so the architecture provides the candidate
+extended registers for each ABI and sampling direction.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/pmu.c | 315 +++++++++++++++++++++++++++++++++++++++++-
- tools/perf/util/pmu.h |  14 ++
- 2 files changed, 328 insertions(+), 1 deletion(-)
+ .../perf/util/perf-regs-arch/perf_regs_x86.c  |  50 ++++
+ tools/perf/util/perf_regs.c                   |  44 +++
+ tools/perf/util/perf_regs.h                   |   9 +
+ tools/perf/util/pmu.c                         | 266 ++++++++++++++++++
+ tools/perf/util/pmu.h                         |  48 ++++
+ 5 files changed, 417 insertions(+)
 
-diff --git a/tools/perf/util/pmu.c b/tools/perf/util/pmu.c
-index ebeeb36a4cd4..872c44ebe211 100644
---- a/tools/perf/util/pmu.c
-+++ b/tools/perf/util/pmu.c
-@@ -3234,6 +3234,219 @@ static bool try_open_attr_variants(struct perf_event_attr *attr,
- 	return false;
+diff --git a/tools/perf/util/perf-regs-arch/perf_regs_x86.c b/tools/perf/util/perf-regs-arch/perf_regs_x86.c
+index 8cb9dfa6c7d3..b3dd10769919 100644
+--- a/tools/perf/util/perf-regs-arch/perf_regs_x86.c
++++ b/tools/perf/util/perf-regs-arch/perf_regs_x86.c
+@@ -318,6 +318,16 @@ uint64_t __perf_reg_mask_x86(bool intr, int *abi)
+ 	return mask;
+ }
+ 
++uint64_t __perf_reg_probe_candidates_x86(bool intr __maybe_unused, bool simd)
++{
++	/* With the SIMD ABI, the APX eGPRs and CET SSP. */
++	if (simd)
++		return GENMASK_ULL(PERF_REG_X86_R31, PERF_REG_X86_R16) | BIT_ULL(PERF_REG_X86_SSP);
++
++	/* Otherwise the XMM registers, supported via XSAVES or PEBS. */
++	return PERF_REG_EXTENDED_MASK;
++}
++
+ static const char *__arch_reg_gpr_name(int id)
+ {
+ 	switch (id) {
+@@ -765,6 +775,46 @@ uint64_t __perf_simd_reg_class_bitmap_qwords_x86(int reg_c, uint16_t *qwords,
+ 	return __arch__simd_reg_class_bitmap_qwords(intr, reg_c, qwords);
+ }
+ 
++uint64_t __perf_simd_reg_class_probe_candidates_x86(bool pred)
++{
++	return pred ? PERF_REG_CLASS_X86_PRED_MASK : PERF_REG_CLASS_X86_SIMD_MASK;
++}
++
++uint64_t __perf_simd_reg_class_probe_bitmap_qwords_x86(int reg_c, uint16_t *qwords,
++						       bool pred, uint64_t *alt_bitmap)
++{
++	*qwords = 0;
++	if (alt_bitmap)
++		*alt_bitmap = 0;
++
++	switch (reg_c) {
++	case PERF_REG_CLASS_X86_OPMASK:
++		if (!pred)
++			return 0;
++		*qwords = PERF_X86_OPMASK_QWORDS;
++		return BIT_ULL(PERF_X86_SIMD_OPMASK_REGS) - 1;
++	case PERF_REG_CLASS_X86_XMM:
++		if (pred)
++			return 0;
++		*qwords = PERF_X86_XMM_QWORDS;
++		return BIT_ULL(PERF_X86_SIMD_XMM_REGS) - 1;
++	case PERF_REG_CLASS_X86_YMM:
++		if (pred)
++			return 0;
++		*qwords = PERF_X86_YMM_QWORDS;
++		return BIT_ULL(PERF_X86_SIMD_YMM_REGS) - 1;
++	case PERF_REG_CLASS_X86_ZMM:
++		if (pred)
++			return 0;
++		*qwords = PERF_X86_ZMM_QWORDS;
++		if (alt_bitmap)
++			*alt_bitmap = BIT_ULL(PERF_X86_SIMD_ZMM_LOW_REGS) - 1;
++		return BIT_ULL(PERF_X86_SIMD_ZMM_REGS) - 1;
++	default:
++		return 0;
++	}
++}
++
+ const char *__perf_simd_reg_class_name_x86(int id, bool pred __maybe_unused)
+ {
+ 	switch (id) {
+diff --git a/tools/perf/util/perf_regs.c b/tools/perf/util/perf_regs.c
+index c8242b7e1db5..d96a0761d1e8 100644
+--- a/tools/perf/util/perf_regs.c
++++ b/tools/perf/util/perf_regs.c
+@@ -275,6 +275,50 @@ uint64_t perf_user_simd_reg_class_mask(uint16_t e_machine, bool pred)
+ 	}
  }
  
 +/*
-+ * Enable @leader_fd's group briefly and verify that both the group leader and
-+ * @last_fd run for 100% of their enabled time without multiplexing.
++ * Registers, beyond the basic general purpose registers, that a PMU may
++ * support sampling and that should be probed for with perf_event_open(). The
++ * PERF_SAMPLE_REGS_ABI_SIMD ABI (@simd) may change the meaning of bits.
 + */
-+static bool check_group_active(int leader_fd, int last_fd)
++uint64_t perf_reg_probe_candidates(uint16_t e_machine, bool intr, bool simd)
 +{
-+	u64 before[3] = { 0, 0, 0 };
-+	u64 after[3] = { 0, 0, 0 };
-+	u64 f_before[3] = { 0, 0, 0 };
-+	u64 f_after[3] = { 0, 0, 0 };
-+	u64 delta_ena, delta_run;
-+	bool check_follower = false;
-+
-+	if (read(leader_fd, before, sizeof(before)) != sizeof(before))
-+		return false;
-+
-+	if (last_fd >= 0 && read(last_fd, f_before, sizeof(f_before)) == sizeof(f_before))
-+		check_follower = true;
-+
-+	if (ioctl(leader_fd, PERF_EVENT_IOC_ENABLE, PERF_IOC_FLAG_GROUP) < 0)
-+		return false;
-+
-+	for (int spin = 0; spin < 20000; spin++)
-+		barrier();
-+
-+	ioctl(leader_fd, PERF_EVENT_IOC_DISABLE, PERF_IOC_FLAG_GROUP);
-+
-+	if (read(leader_fd, after, sizeof(after)) != sizeof(after))
-+		return false;
-+
-+	if (check_follower && read(last_fd, f_after, sizeof(f_after)) != sizeof(f_after))
-+		return false;
-+
-+	delta_ena = after[1] - before[1];
-+	delta_run = after[2] - before[2];
-+	if (delta_ena == 0 || delta_run != delta_ena)
-+		return false;
-+
-+	if (check_follower) {
-+		u64 f_delta_ena = f_after[1] - f_before[1];
-+		u64 f_delta_run = f_after[2] - f_before[2];
-+
-+		if (f_delta_ena == 0 || f_delta_run != f_delta_ena)
-+			return false;
++	switch (e_machine) {
++	case EM_386:
++	case EM_X86_64:
++		return __perf_reg_probe_candidates_x86(intr, simd);
++	default:
++		return 0;
 +	}
-+
-+	return true;
 +}
 +
-+static int open_active_group_leader(struct perf_event_attr *leader_attr,
-+				    pid_t *pid, int *cpu, unsigned long flags)
++uint64_t perf_simd_reg_class_probe_candidates(uint16_t e_machine, bool pred)
 +{
-+	int fd = sys_perf_event_open(leader_attr, *pid, *cpu, -1, flags);
-+
-+	if (fd < 0)
-+		return -1;
-+	if (check_group_active(fd, -1))
-+		return fd;
-+	close(fd);
-+
-+	/*
-+	 * If the probe thread could not be pinned to *@cpu (e.g. due to cgroup
-+	 * cpuset restrictions or pthread_create() failure), a (pid=0, cpu>=0)
-+	 * event never runs during the local spin. Retry unpinned for this task
-+	 * and then CPU-wide on *@cpu.
-+	 */
-+	if (*pid == 0 && *cpu >= 0) {
-+		fd = sys_perf_event_open(leader_attr, 0, -1, -1, flags);
-+		if (fd >= 0) {
-+			if (check_group_active(fd, -1)) {
-+				*cpu = -1;
-+				return fd;
-+			}
-+			close(fd);
-+		}
-+		fd = sys_perf_event_open(leader_attr, -1, *cpu, -1, flags);
-+		if (fd >= 0) {
-+			if (check_group_active(fd, -1)) {
-+				*pid = -1;
-+				return fd;
-+			}
-+			close(fd);
-+		}
++	switch (e_machine) {
++	case EM_386:
++	case EM_X86_64:
++		return __perf_simd_reg_class_probe_candidates_x86(pred);
++	default:
++		return 0;
 +	}
-+	return -1;
 +}
 +
-+static int open_group_follower(const struct perf_event_attr *attr,
-+			       u64 read_format, pid_t pid, int cpu,
-+			       int leader_fd, unsigned long flags,
-+			       enum rlimit_action *set_rlimit)
++uint64_t perf_simd_reg_class_probe_bitmap_qwords(uint16_t e_machine, int reg_c,
++						 uint16_t *qwords, bool pred,
++						 uint64_t *alt_bitmap)
 +{
-+	struct perf_event_attr follower_attr = *attr;
-+	int fd;
-+
-+	follower_attr.disabled = 0;
-+	follower_attr.read_format = read_format;
-+
-+	fd = sys_perf_event_open(&follower_attr, pid, cpu, leader_fd, flags);
-+	if (fd < 0 && errno == EMFILE && rlimit__increase_nofile(set_rlimit))
-+		fd = sys_perf_event_open(&follower_attr, pid, cpu, leader_fd, flags);
-+	if (fd < 0) {
-+		/* The leader's times show whether the whole group is counting. */
-+		follower_attr.read_format = 0;
-+		fd = sys_perf_event_open(&follower_attr, pid, cpu, leader_fd, flags);
++	switch (e_machine) {
++	case EM_386:
++	case EM_X86_64:
++		return __perf_simd_reg_class_probe_bitmap_qwords_x86(reg_c, qwords,
++								     pred, alt_bitmap);
++	default:
++		*qwords = 0;
++		if (alt_bitmap)
++			*alt_bitmap = 0;
++		return 0;
 +	}
-+	return fd;
++}
++
+ uint64_t perf_intr_simd_reg_class_bitmap_qwords(uint16_t e_machine, int reg_c,
+ 						uint16_t *qwords, bool pred)
+ {
+diff --git a/tools/perf/util/perf_regs.h b/tools/perf/util/perf_regs.h
+index c9f461b6f11f..69dd01029965 100644
+--- a/tools/perf/util/perf_regs.h
++++ b/tools/perf/util/perf_regs.h
+@@ -27,6 +27,11 @@ uint64_t perf_intr_simd_reg_class_bitmap_qwords(uint16_t e_machine, int reg_c,
+ uint64_t perf_user_simd_reg_class_bitmap_qwords(uint16_t e_machine, int reg_c,
+ 						uint16_t *qwords, bool pred);
+ const char *perf_simd_reg_class_name(uint16_t e_machine, int id, bool pred);
++uint64_t perf_reg_probe_candidates(uint16_t e_machine, bool intr, bool simd);
++uint64_t perf_simd_reg_class_probe_candidates(uint16_t e_machine, bool pred);
++uint64_t perf_simd_reg_class_probe_bitmap_qwords(uint16_t e_machine, int reg_c,
++						 uint16_t *qwords, bool pred,
++						 uint64_t *alt_bitmap);
+ 
+ int __perf_sdt_arg_parse_op_arm64(char *old_op, char **new_op);
+ uint64_t __perf_reg_mask_arm64(bool intr);
+@@ -81,6 +86,10 @@ uint64_t __perf_simd_reg_class_mask_x86(bool intr, bool pred);
+ uint64_t __perf_simd_reg_class_bitmap_qwords_x86(int reg_c, uint16_t *qwords,
+ 						 bool intr, bool pred);
+ const char *__perf_simd_reg_class_name_x86(int id, bool pred);
++uint64_t __perf_reg_probe_candidates_x86(bool intr, bool simd);
++uint64_t __perf_simd_reg_class_probe_candidates_x86(bool pred);
++uint64_t __perf_simd_reg_class_probe_bitmap_qwords_x86(int reg_c, uint16_t *qwords,
++						       bool pred, uint64_t *alt_bitmap);
+ 
+ static inline uint64_t DWARF_MINIMAL_REGS(uint16_t e_machine)
+ {
+diff --git a/tools/perf/util/pmu.c b/tools/perf/util/pmu.c
+index 872c44ebe211..afeb8e21f41d 100644
+--- a/tools/perf/util/pmu.c
++++ b/tools/perf/util/pmu.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0
+ #include <linux/list.h>
+ #include <linux/bitmap.h>
++#include <linux/bitops.h>
+ #include <linux/compiler.h>
+ #include <linux/string.h>
+ #include <linux/zalloc.h>
+@@ -3680,6 +3681,249 @@ static void probe_sample_types(struct perf_pmu *pmu,
+ 	pmu->probed.can_weight = !!(pmu->probed.sample_types & PERF_SAMPLE_WEIGHT);
+ }
+ 
++static void init_simd_reg_attr(struct perf_event_attr *attr,
++			       const struct perf_event_attr *base_attr,
++			       bool intr, bool pred, u64 bitmap, u16 qwords)
++{
++	*attr = *base_attr;
++	attr->size = sizeof(*attr);
++	attr->disabled = 1;
++	attr->sample_period = base_attr->sample_period ?: 10000;
++	attr->sample_type = intr ? PERF_SAMPLE_REGS_INTR : PERF_SAMPLE_REGS_USER;
++	attr->sample_simd_regs_enabled = 1;
++	if (pred) {
++		attr->sample_simd_pred_reg_qwords = qwords;
++		if (intr)
++			attr->sample_simd_pred_reg_intr = bitmap;
++		else
++			attr->sample_simd_pred_reg_user = bitmap;
++	} else {
++		attr->sample_simd_vec_reg_qwords = qwords;
++		if (intr)
++			attr->sample_simd_vec_reg_intr = bitmap;
++		else
++			attr->sample_simd_vec_reg_user = bitmap;
++	}
 +}
 +
 +/*
-+ * Probe the maximum number of events in a group that are counted
-+ * simultaneously, without multiplexing. Opening a group doesn't imply it can
-+ * be scheduled, many PMUs accept groups of enabled events that can never be
-+ * counted, so after each follower is added the group is enabled and checked
-+ * to be running.
++ * Probe supported general-purpose, extended GPR, and SIMD vector/predicate
++ * register sampling masks for either PERF_SAMPLE_REGS_USER (!@intr) or
++ * PERF_SAMPLE_REGS_INTR (@intr).
 + */
-+static void probe_group_limits(const struct perf_event_attr *attrs, size_t nr_attrs,
++static void probe_pmu_regs_one(const struct perf_pmu *pmu,
++			       const struct perf_event_attr *base_attr,
 +			       pid_t pid, int cpu, unsigned long flags,
-+			       int *max_size, bool *capped)
++			       int max_precise, bool intr,
++			       u64 *out_mask, int *out_abi,
++			       u64 *out_simd_mask, u64 *out_pred_mask,
++			       u8 out_simd_nr_regs[64], u8 out_pred_nr_regs[64])
 +{
-+	struct perf_event_attr leader_attr;
-+	int leader_fd;
-+	int fds[MAX_PROBE_GROUP_SIZE];
-+	bool skip_wrap[MAX_PROBE_GROUP_SIZE] = {};
-+	int nr_followers = 0;
-+	size_t next_idx = 1;
-+	bool wrapped = false;
-+	enum rlimit_action set_rlimit = NO_CHANGE;
++	int dummy_abi = -1;
++	u64 gpr_mask = intr ? perf_intr_reg_mask(EM_HOST, &dummy_abi) :
++			      perf_user_reg_mask(EM_HOST, &dummy_abi);
++	u64 sample_type = intr ? PERF_SAMPLE_REGS_INTR : PERF_SAMPLE_REGS_USER;
++	u64 mask = 0;
++	int abi = 0;
++	struct perf_event_attr attr = *base_attr;
++	int fd;
 +
-+	*max_size = 0;
-+	*capped = false;
++	attr.disabled = 1;
++	attr.sample_period = base_attr->sample_period ?: 10000;
++	attr.sample_type = sample_type;
 +
-+	if (!attrs || nr_attrs == 0)
-+		return;
-+	if (nr_attrs > MAX_PROBE_GROUP_SIZE)
-+		nr_attrs = MAX_PROBE_GROUP_SIZE;
++	if (gpr_mask) {
++		if (intr)
++			attr.sample_regs_intr = gpr_mask;
++		else
++			attr.sample_regs_user = gpr_mask;
 +
-+	leader_attr = attrs[0];
-+	leader_attr.disabled = 1;
-+	leader_attr.read_format = PERF_FORMAT_TOTAL_TIME_ENABLED | PERF_FORMAT_TOTAL_TIME_RUNNING;
-+
-+	/* The times are needed to determine whether the group is counting. */
-+	leader_fd = open_active_group_leader(&leader_attr, &pid, &cpu, flags);
-+	if (leader_fd < 0)
-+		return;
-+	*max_size = 1;
-+
-+	for (int count = 2; count <= MAX_PROBE_GROUP_SIZE; count++) {
-+		int fd = -1;
-+
-+		while (!wrapped && next_idx < nr_attrs) {
-+			size_t cand = next_idx++;
-+			int cand_fd;
-+
-+			cand_fd = open_group_follower(&attrs[cand],
-+						      leader_attr.read_format,
-+						      pid, cpu, leader_fd, flags,
-+						      &set_rlimit);
-+			if (cand_fd >= 0 && check_group_active(leader_fd, cand_fd)) {
-+				fd = cand_fd;
-+				break;
-+			}
-+			if (cand_fd >= 0)
-+				close(cand_fd);
-+			skip_wrap[cand] = true;
-+		}
-+
-+		if (fd < 0) {
-+			/*
-+			 * When wrapping around to repeat events, skip
-+			 * candidates that failed to schedule earlier (such as
-+			 * fixed-counter-only ref-cycles or constrained events)
-+			 * so remaining counters are still probed.
-+			 */
-+			if (!wrapped) {
-+				wrapped = true;
-+				next_idx = 0;
-+			}
-+			for (size_t tried = 0; tried < nr_attrs; tried++) {
-+				size_t cand = (next_idx + tried) % nr_attrs;
-+				int cand_fd;
-+
-+				if (skip_wrap[cand])
++		fd = sys_perf_event_open(&attr, pid, cpu, -1, flags);
++		if (fd >= 0) {
++			close(fd);
++			mask |= gpr_mask;
++		} else {
++			for (int b = 0; b < 64; b++) {
++				if (!(gpr_mask & BIT_ULL(b)))
 +					continue;
-+				cand_fd = open_group_follower(&attrs[cand],
-+							      leader_attr.read_format,
-+							      pid, cpu, leader_fd, flags,
-+							      &set_rlimit);
-+				if (cand_fd >= 0 && check_group_active(leader_fd, cand_fd)) {
-+					fd = cand_fd;
-+					next_idx = (cand + 1) % nr_attrs;
-+					break;
++				if (intr)
++					attr.sample_regs_intr = BIT_ULL(b);
++				else
++					attr.sample_regs_user = BIT_ULL(b);
++				fd = sys_perf_event_open(&attr, pid, cpu, -1, flags);
++				if (fd >= 0) {
++					close(fd);
++					mask |= BIT_ULL(b);
 +				}
-+				if (cand_fd >= 0)
-+					close(cand_fd);
-+				skip_wrap[cand] = true;
 +			}
-+			if (fd < 0)
-+				break;
 +		}
-+
-+		fds[nr_followers++] = fd;
-+		*max_size = count;
 +	}
 +
-+	if (*max_size >= MAX_PROBE_GROUP_SIZE)
-+		*capped = true;
-+
-+	for (int i = 0; i < nr_followers; i++)
-+		close(fds[i]);
-+	close(leader_fd);
-+}
-+
- enum probe_exclude_flag {
- 	PROBE_EXCLUDE_USER,
- 	PROBE_EXCLUDE_KERNEL,
-@@ -3613,15 +3826,20 @@ static void __perf_pmu__probe(struct perf_pmu *pmu, int pmu_cpu)
- 			}
- 		}
- 	} else if (pmu->is_core) {
-+		/*
-+		 * List fixed-counter candidates (cycles, instructions,
-+		 * ref-cycles) before GP-counter events so probe_group_limits()
-+		 * includes all fixed counters before exhausting GP counters.
-+		 */
- 		static const char * const core_events[] = {
- 			"cycles",
- 			"instructions",
-+			"ref-cycles",
- 			"branches",
- 			"branch-misses",
- 			"cache-misses",
- 			"cache-references",
- 			"bus-cycles",
--			"ref-cycles",
- 		};
- 		char buf[256];
- 
-@@ -4146,6 +4364,101 @@ static void __perf_pmu__probe(struct perf_pmu *pmu, int pmu_cpu)
- 		}
- 	}
- 
-+	/* 6. Max number of events in a group counted simultaneously. */
-+	if (pmu->name && (!strcmp(pmu->name, "kprobe") || !strcmp(pmu->name, "uprobe"))) {
-+		if (pmu->probed.can_leader_sampling || pmu->probed.can_sw_grouping) {
-+			pmu->probed.max_group_size = MAX_PROBE_GROUP_SIZE;
-+			pmu->probed.max_group_capped = true;
-+		} else {
-+			pmu->probed.max_group_size = 1;
-+		}
-+	} else {
-+		probe_group_limits(group_attrs, nr_group_attrs, pid, cpu, flags,
-+				   &pmu->probed.max_group_size,
-+				   &pmu->probed.max_group_capped);
++	if (perf_pmu__is_software(pmu)) {
++		*out_mask = mask;
++		*out_abi = abi;
++		return;
 +	}
 +
 +	/*
-+	 * On core PMUs, cycles/instructions/ref-cycles (and bus-cycles on
-+	 * modern Intel cores) may use fixed counters in addition to
-+	 * general-purpose (GP) programmable counters. Probe a GP-only event
-+	 * group rotating through distinct GP events to determine the GP limit.
++	 * Probe extended GPRs outside the base GPR mask with the
++	 * PERF_SAMPLE_REGS_ABI_SIMD ABI (e.g. APX R16-R31 and CET SSP).
++	 * Note: perf_pmu__probe() actively probes the running host kernel via
++	 * perf_event_open(), so EM_HOST is used intentionally here.
 +	 */
-+	if (pmu->is_core) {
-+		static const char * const gp_events[] = {
-+			"branches",
-+			"branch-misses",
-+			"cache-misses",
-+			"cache-references",
-+			"stalled-cycles-frontend",
-+			"stalled-cycles-backend",
-+		};
-+		static const int gp_configs[] = {
-+			PERF_COUNT_HW_BRANCH_INSTRUCTIONS,
-+			PERF_COUNT_HW_BRANCH_MISSES,
-+			PERF_COUNT_HW_CACHE_MISSES,
-+			PERF_COUNT_HW_CACHE_REFERENCES,
-+			PERF_COUNT_HW_STALLED_CYCLES_FRONTEND,
-+			PERF_COUNT_HW_STALLED_CYCLES_BACKEND,
-+		};
-+		struct perf_event_attr gp_attrs[MAX_PROBE_GROUP_SIZE];
-+		size_t nr_gp_attrs = 0;
-+		pid_t gp_pid = pid;
-+		int gp_cpu = cpu;
-+		int gp_err = 0;
++	{
++		u64 ext_gpr_mask = perf_reg_probe_candidates(EM_HOST, intr, /*simd=*/true) &
++				   ~gpr_mask;
 +
-+		for (size_t i = 0;
-+		     i < ARRAY_SIZE(gp_events) && nr_gp_attrs < MAX_PROBE_GROUP_SIZE; i++) {
-+			const struct perf_event_attr *tmpl =
-+				nr_gp_attrs > 0 ? &gp_attrs[0] : &base_attr;
-+			char gp_buf[256];
-+			struct perf_event_attr gp_attr;
-+			bool parsed;
++		if (ext_gpr_mask) {
++			struct perf_event_attr e_attr = *base_attr;
++			bool ext_batch_ok = false;
 +
-+			snprintf(gp_buf, sizeof(gp_buf), "%s/%s/", pmu->name, gp_events[i]);
-+			memset(&gp_attr, 0, sizeof(gp_attr));
-+			parsed = parse_candidate_attr(gp_buf, &gp_attr);
-+			if (!parsed) {
-+				gp_attr.type = PERF_TYPE_HARDWARE;
-+				gp_attr.size = sizeof(gp_attr);
-+				gp_attr.config = gp_configs[i];
-+				if (perf_pmus__host_supports_extended_type())
-+					gp_attr.config |= (__u64)pmu->type << PERF_PMU_TYPE_SHIFT;
++			e_attr.size = sizeof(e_attr);
++			e_attr.disabled = 1;
++			e_attr.sample_period = base_attr->sample_period ?: 10000;
++			e_attr.sample_type = sample_type;
++			e_attr.sample_simd_regs_enabled = 1;
++			if (intr)
++				e_attr.sample_regs_intr = ext_gpr_mask;
++			else
++				e_attr.sample_regs_user = ext_gpr_mask;
++
++			fd = sys_perf_event_open(&e_attr, pid, cpu, -1, flags);
++			if (fd < 0 && errno != E2BIG && intr && max_precise > 0) {
++				e_attr.size = sizeof(e_attr);
++				e_attr.precise_ip = 1;
++				fd = sys_perf_event_open(&e_attr, pid, cpu, -1, flags);
 +			}
-+			gp_attr.sample_period = tmpl->sample_period;
-+			gp_attr.freq = tmpl->freq;
-+			gp_attr.sample_type = tmpl->sample_type;
-+			gp_attr.exclude_user = tmpl->exclude_user;
-+			gp_attr.exclude_kernel = tmpl->exclude_kernel;
-+			gp_attr.exclude_hv = tmpl->exclude_hv;
-+			gp_attr.exclude_idle = tmpl->exclude_idle;
-+			gp_attr.exclude_host = tmpl->exclude_host;
-+			gp_attr.exclude_guest = tmpl->exclude_guest;
-+			gp_attr.disabled = 1;
++			if (fd >= 0) {
++				close(fd);
++				mask |= ext_gpr_mask;
++				abi |= PERF_SAMPLE_REGS_ABI_SIMD;
++				ext_batch_ok = true;
++			}
 +
-+			if (nr_gp_attrs == 0) {
-+				if (try_open_attr_variants(&gp_attr, false, pmu_cpu,
-+							   flags, &gp_pid, &gp_cpu,
-+							   /*out_fd=*/NULL, &gp_err)) {
-+					gp_attrs[nr_gp_attrs++] = gp_attr;
-+				}
-+			} else {
-+				int fd = sys_perf_event_open(&gp_attr, gp_pid, gp_cpu, -1, flags);
-+
-+				if (fd >= 0) {
-+					close(fd);
-+					gp_attrs[nr_gp_attrs++] = gp_attr;
++			if (!ext_batch_ok && errno != E2BIG) {
++				for (int b = 0; b < 64; b++) {
++					if (!(ext_gpr_mask & BIT_ULL(b)))
++						continue;
++					e_attr.size = sizeof(e_attr);
++					e_attr.precise_ip = base_attr->precise_ip;
++					if (intr)
++						e_attr.sample_regs_intr = BIT_ULL(b);
++					else
++						e_attr.sample_regs_user = BIT_ULL(b);
++					fd = sys_perf_event_open(&e_attr, pid, cpu, -1, flags);
++					if (fd < 0 && errno != E2BIG && intr && max_precise > 0) {
++						e_attr.size = sizeof(e_attr);
++						e_attr.precise_ip = 1;
++						fd = sys_perf_event_open(&e_attr, pid, cpu, -1,
++									 flags);
++					}
++					if (fd >= 0) {
++						close(fd);
++						mask |= BIT_ULL(b);
++						abi |= PERF_SAMPLE_REGS_ABI_SIMD;
++					}
 +				}
 +			}
-+		}
-+
-+		if (nr_gp_attrs > 0) {
-+			probe_group_limits(gp_attrs, nr_gp_attrs, gp_pid, gp_cpu, flags,
-+					   &pmu->probed.max_gp_group_size,
-+					   &pmu->probed.max_gp_group_capped);
 +		}
 +	}
 +
- 	if (keepalive_fd >= 0)
- 		close(keepalive_fd);
- 	pmu->probed.checked = true;
++	for (int is_pred = 0; is_pred <= 1; is_pred++) {
++		bool pred = is_pred != 0;
++		u64 class_mask = perf_simd_reg_class_probe_candidates(EM_HOST, pred);
++		u64 supported_classes = 0;
++
++		for (int reg_c = 0; reg_c < 64; reg_c++) {
++			u16 qwords = 0;
++			u64 bitmaps[2];
++
++			if (!(class_mask & BIT_ULL(reg_c)))
++				continue;
++			bitmaps[0] = perf_simd_reg_class_probe_bitmap_qwords(
++				EM_HOST, reg_c, &qwords, pred, &bitmaps[1]);
++			if (!bitmaps[0] || !qwords)
++				continue;
++
++			for (size_t b_idx = 0;
++			     b_idx < ARRAY_SIZE(bitmaps) && bitmaps[b_idx]; b_idx++) {
++				struct perf_event_attr s_attr;
++
++				init_simd_reg_attr(&s_attr, base_attr, intr, pred,
++						   bitmaps[b_idx], qwords);
++				fd = sys_perf_event_open(&s_attr, pid, cpu, -1, flags);
++				if (fd < 0 && errno != E2BIG && intr && max_precise > 0) {
++					s_attr.size = sizeof(s_attr);
++					s_attr.precise_ip = 1;
++					fd = sys_perf_event_open(&s_attr, pid, cpu, -1, flags);
++				}
++				if (fd >= 0) {
++					close(fd);
++					supported_classes |= BIT_ULL(reg_c);
++					if (pred)
++						out_pred_nr_regs[reg_c] = fls64(bitmaps[b_idx]);
++					else
++						out_simd_nr_regs[reg_c] = fls64(bitmaps[b_idx]);
++					abi |= PERF_SAMPLE_REGS_ABI_SIMD;
++					break;
++				}
++			}
++		}
++
++		if (pred)
++			*out_pred_mask = supported_classes;
++		else
++			*out_simd_mask = supported_classes;
++	}
++
++	if (!(abi & PERF_SAMPLE_REGS_ABI_SIMD)) {
++		/* Registers like x86 XMM without the SIMD ABI. */
++		u64 ext_mask = perf_reg_probe_candidates(EM_HOST, intr, /*simd=*/false) &
++			       ~gpr_mask;
++		struct perf_event_attr x_attr = *base_attr;
++		bool batch_ok = false;
++
++		x_attr.disabled = 1;
++		x_attr.sample_period = base_attr->sample_period ?: 10000;
++		x_attr.sample_type = sample_type;
++		if (intr && max_precise > 0)
++			x_attr.precise_ip = 1;
++
++		if (ext_mask) {
++			if (intr)
++				x_attr.sample_regs_intr = ext_mask;
++			else
++				x_attr.sample_regs_user = ext_mask;
++
++			fd = sys_perf_event_open(&x_attr, pid, cpu, -1, flags);
++			if (fd >= 0) {
++				close(fd);
++				mask |= ext_mask;
++				batch_ok = true;
++			}
++		}
++
++		if (!batch_ok) {
++			for (int b = 0; b < 64; b++) {
++				if (!(ext_mask & BIT_ULL(b)))
++					continue;
++				if (intr)
++					x_attr.sample_regs_intr = BIT_ULL(b);
++				else
++					x_attr.sample_regs_user = BIT_ULL(b);
++				fd = sys_perf_event_open(&x_attr, pid, cpu, -1, flags);
++				if (fd >= 0) {
++					close(fd);
++					mask |= BIT_ULL(b);
++				}
++			}
++		}
++	}
++
++	*out_mask = mask;
++	*out_abi = abi;
++}
++
+ /*
+  * Pack @value into the perf_event_attr config field named by the sysfs format
+  * @name of @pmu, e.g. "rdpmc" defined as "config1:1". Returns false if the
+@@ -4092,6 +4336,28 @@ static void __perf_pmu__probe(struct perf_pmu *pmu, int pmu_cpu)
+ 		}
+ 	}
+ 
++	/* 3b. User and interrupt register sampling masks */
++	if (pmu->probed.sample_types & PERF_SAMPLE_REGS_USER) {
++		probe_pmu_regs_one(pmu, &base_attr, pid, cpu, flags,
++				   pmu->probed.max_precise, /*intr=*/false,
++				   &pmu->probed.user_regs_mask,
++				   &pmu->probed.user_regs_abi,
++				   &pmu->probed.user_simd_mask,
++				   &pmu->probed.user_pred_mask,
++				   pmu->probed.user_simd_nr_regs,
++				   pmu->probed.user_pred_nr_regs);
++	}
++	if (pmu->probed.sample_types & PERF_SAMPLE_REGS_INTR) {
++		probe_pmu_regs_one(pmu, &base_attr, pid, cpu, flags,
++				   pmu->probed.max_precise, /*intr=*/true,
++				   &pmu->probed.intr_regs_mask,
++				   &pmu->probed.intr_regs_abi,
++				   &pmu->probed.intr_simd_mask,
++				   &pmu->probed.intr_pred_mask,
++				   pmu->probed.intr_simd_nr_regs,
++				   pmu->probed.intr_pred_nr_regs);
++	}
++
+ 	/* 4. Privilege / exclusion modifiers */
+ 	pmu->probed.exclude_user =
+ 		test_exclude_flag(&base_attr, pid, cpu, flags, PROBE_EXCLUDE_USER);
 diff --git a/tools/perf/util/pmu.h b/tools/perf/util/pmu.h
-index 2ecc85210d63..bbeb21b168bc 100644
+index bbeb21b168bc..8cd110375200 100644
 --- a/tools/perf/util/pmu.h
 +++ b/tools/perf/util/pmu.h
-@@ -278,6 +278,10 @@ struct perf_pmu {
- 		bool exclude_host;
- 		/** @probed.exclude_guest: Supports perf_event_attr::exclude_guest. */
- 		bool exclude_guest;
-+		/** @probed.max_group_capped: Was max_group_size capped at probe limit? */
-+		bool max_group_capped;
-+		/** @probed.max_gp_group_capped: Was max_gp_group_size capped at probe limit? */
-+		bool max_gp_group_capped;
- 		/** @probed.probe_event: Name of the event used to probe the PMU. */
- 		char *probe_event;
- 		/** @probed.open_err: errno if open_supported is false. */
-@@ -286,6 +290,16 @@ struct perf_pmu {
- 		int max_precise;
- 		/** @probed.precise_mask: Bitmask of supported precise_ip levels (1..3). */
- 		unsigned int precise_mask;
-+		/**
-+		 * @probed.max_group_size: Max events in a group counted
-+		 * simultaneously, without multiplexing.
-+		 */
-+		int max_group_size;
-+		/**
-+		 * @probed.max_gp_group_size: Max general-purpose counter events
-+		 * in a group counted simultaneously, without multiplexing.
-+		 */
-+		int max_gp_group_size;
+@@ -300,11 +300,59 @@ struct perf_pmu {
+ 		 * in a group counted simultaneously, without multiplexing.
+ 		 */
+ 		int max_gp_group_size;
++		/** @probed.user_regs_abi: ABI flags for user_regs_mask. */
++		int user_regs_abi;
++		/** @probed.intr_regs_abi: ABI flags for intr_regs_mask. */
++		int intr_regs_abi;
  		/**
  		 * @probed.sample_types: Bitmask of supported
  		 * enum perf_event_sample_format flags.
+ 		 */
+ 		u64 sample_types;
++		/** @probed.user_regs_mask: Bitmask of supported sample_regs_user registers. */
++		u64 user_regs_mask;
++		/** @probed.intr_regs_mask: Bitmask of supported sample_regs_intr registers. */
++		u64 intr_regs_mask;
++		/**
++		 * @probed.user_simd_mask: Bitmask of supported user SIMD vector
++		 * register classes.
++		 */
++		u64 user_simd_mask;
++		/**
++		 * @probed.user_pred_mask: Bitmask of supported user SIMD predicate
++		 * register classes.
++		 */
++		u64 user_pred_mask;
++		/**
++		 * @probed.intr_simd_mask: Bitmask of supported intr SIMD vector
++		 * register classes.
++		 */
++		u64 intr_simd_mask;
++		/**
++		 * @probed.intr_pred_mask: Bitmask of supported intr SIMD predicate
++		 * register classes.
++		 */
++		u64 intr_pred_mask;
++		/**
++		 * @probed.user_simd_nr_regs: Number of registers supported for
++		 * each class bit set in user_simd_mask.
++		 */
++		u8 user_simd_nr_regs[64];
++		/**
++		 * @probed.user_pred_nr_regs: Number of registers supported for
++		 * each class bit set in user_pred_mask.
++		 */
++		u8 user_pred_nr_regs[64];
++		/**
++		 * @probed.intr_simd_nr_regs: Number of registers supported for
++		 * each class bit set in intr_simd_mask.
++		 */
++		u8 intr_simd_nr_regs[64];
++		/**
++		 * @probed.intr_pred_nr_regs: Number of registers supported for
++		 * each class bit set in intr_pred_mask.
++		 */
++		u8 intr_pred_nr_regs[64];
+ 	} probed;
+ };
+ 
 -- 
 2.56.1.915.g69d5ec7298-goog
 
