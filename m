@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.160.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796671706;
-	b=BeknhnY2PH2MO2psIhszWDgeBk1X8Xno/mF9KpK/WUy2c+V/vL18PjTVi7K0iL/fu6ma
-	 AunOd0yzjk6bj2JbI1dZ/X6OrsrgQU5Hg7+XQ5uy32kGizsJg5RdrTUfDos/zVMAGwJlc
-	 LZtb/HcHn9p5ymgDHUKF+i9JF0orzoI4tbl8xF6L0WSBDiEPyozau+gd1ncPgHzdWjWIU
-	 u2qpTZRmODK1Ms/vyN+mxHfj/kd70NGzvXXpBtvBnHjolZs+nWEyjkzaTFQidNOoUjrW4
-	 g6egT3HkZLGh9doeLxBCG2USwai+JMqNVdQ0sdM0DjH4zloaC1+Q2le+UmZS9rE2Swg==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796671871;
+	b=Sf8bh6N1VuXNyCiwosPPhCvfiqcZP5Z6f/UeMTxi5Ru1V5RuwIh7dZyv5LCCTkjLYzny
+	 Hw6tTN8SuZWm8qwlS/Y1gZjbYXk+WWwzR+ImyPngnvP8Ge23N99/FvucSTmcvEqTWZhGq
+	 d87gJI9wd10rDAWA1ZWCvwDbHv1vewjSXHT6G6cCqMyHCLP58sMQlj4HHgXHTADEC/kCS
+	 2UucyBuQE0PCm9H4WUDwlVLyGTxC/on1G9PPR2G95352tmZQIHiIKeFdkwT6f+FGt+eTW
+	 /yxYm7GN3jClQCc5CkpE+ZVJkctIfqyVRUtvoALuE8mbLuYyuGccK4EEEFE6L5bW6dQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671706;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671871;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=reCm4BbcpAsjjVgBUeiHAdk1tj3+cnkp0I9XXhwRcgk=;
-	b=ORLH294N9Od6qrZeQ4Rj3xeyN6nc5Inx2/FTpIsN4L7urY9yRAfSSsUzf0THo3CLs8CW
-	 seXD52rePfPU1HKJ6RtILmWaG1vQtbclGtDmkE/+8O9aGz3CN4/qSHFHz2BkYNTmZ7orY
-	 EDeYAzoXDVx+t2C4CNCrvTUJKisPQm38i+Od/WXroG30kCwqok93qF8O2iesBU3AsbNsq
-	 MEokUGu1rJTyVKyhl4vhjs1HNZD7QlTPaOYiJSG+84ac+3+LUX/Mh3LKXBf91KigB4h+J
-	 J6OqDGUVi6bJ30CDl3ZC1bwn+1d4gUK3iQkDTZi/GEVCrTPu7oL3rH9T2EsgOOIcnhA==
+	bh=3uDTysefO4FZdttGRcQGNKrxAKaP39FW2ypLbafXFRQ=;
+	b=2ZlIO3IWy+Y7QXUB0gfcLQFSX3om1V2Z2+VJGLk4cUlqyAyry5Rl0KeWX9PLxZlmzgZF
+	 aY/QskYrbp5B7niE8zkBhkehWFan4Q1vN60TV56MD58Dg2pi+qElJbB1/oNVSF5o/lCE6
+	 5tbt3sNXFoM2lMRf1nPGGro0l8yO+RBIAmTr1VvfLhf5iq/VCuEx4NTkFGhIjLhzt0sbC
+	 DwWbHbWSnYs7Oyh356I9Oy44jN1gofpwaJvjjA8Idh1GOBTnvAscEKx4X26y4mpRA+JUG
+	 OcOk4EjbVWYGQcf0IDPHkqE0b5JA2optENzC2fO6jPc37gF78q2aKJz16Q/h4j0Sgww==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="m5vdB/BS";
-	arc=fail smtp.remote-ip=209.85.160.172
-Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ONomxHEW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49455606A32D
-	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 19:28:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49455606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13F9F606A339
+	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 19:31:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13F9F606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m5vdB/BS
-Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-54492d8a988so40511cf.0
-        for <linux-perf-users@vger.kernel.org>; Mon, 07 Dec 2026 11:28:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796671705; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ONomxHEW
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-55be673e029so42181cf.1
+        for <linux-perf-users@vger.kernel.org>; Mon, 07 Dec 2026 11:31:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796671870; cv=none;
         d=google.com; s=arc-20260327;
-        b=Hzz24BFXNg3/k0ng0n0AKj5Prnhz5CAN3qocTedPVq7QoMpJK5Tpe10YyIp8U9V/v+
-         /rwwZQgfR5i/Ka9X8nG5B0W2Yr220FNb/WgQWSRvW6LYPz/oBOwS77ACchvXzz+nkgrF
-         FsVT1bEsqy9Dpx4K5ucu+xHdOo56aD2O/bcHTW7i3GmRazGJCjkHghZ6/TzdXvO5fNP/
-         ltN7mIVD+4S6B8vw6ddlYZ2Ydwwwv1t9Oz8rUYIKzrV4vvsZIjo5vYyBCJFS7pC8T4o6
-         L3HApCHIjqD0/+uhzxQZ/N3wFl11DxiiHFmMdfCQTNcODRfmxqiVQ8vCcMWHng6SmIzr
-         WZEA==
+        b=F3qSrZcaKmsoNgPYeA+h0+JAOxbj4yUmIUPoYjQZYSlvhGrFSO6KzPb4YXQ8eeGLUM
+         7Rfi3FUqv5weuJkQZu/lbHQaaF3WNgflyhhACHzkN/15E7sH3vjdp6sIEFcB/gf/6ODw
+         9RepXKpcYNvdVYmMqnO2ATXU+KzLyxsJnpIvX/7GmdhepHisrFKZaGXEs6/rwYqx8fgN
+         1L87BH9cBzrD5Podznjo5pEhLZPksGzSWQUYxymDfZ5K90xSvh4MaTZ4s3HuaBzchF2E
+         7PWkn9zS+cPjDRj/idPlEcyW/HVuXy4QxjZNkVGHdEARh558xblrTA4dApNOAdutNfS+
+         EOeg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=reCm4BbcpAsjjVgBUeiHAdk1tj3+cnkp0I9XXhwRcgk=;
-        fh=48yDHeCDHIZLYwlVqxYBRtS8WLrUhZRuhJEPVmsLeus=;
-        b=ZsVaZOhm+tXwDMkA/j/9RTlBgForAJvVxJt+L9q4Q8FehChFO4Bg4CtVUDpkzyMOFt
-         6nc4q8XZf5y0VnkIy1u+dL7cxc238wdpAfMSSKb94qkIRe071Pag2gdIMQ4ZeYI7IUqO
-         yP+jtj76L3PfxLTbJx/H8COvXpYdlXiaLRlJmvBOV32XnRyLSK9svz5xcpQVHwQug/0I
-         kW6La4wGzblx7RJiXlKc05t48dUk4vQXL/oDjHU/rgoO3Wn+TrjLpNwkEM5hPbrXSbBk
-         FmM3GrdT5q1pT7lvry1dAOq1ayY33kVMBVwXgO1sp6H0s+OI+hiikvCNG3fE5RrSXIRe
-         YT9A==;
+        bh=3uDTysefO4FZdttGRcQGNKrxAKaP39FW2ypLbafXFRQ=;
+        fh=+POwkjJgT3Wy+Hzp+DVnfwJhqUZp+U53Nh2L0Ht4pGA=;
+        b=sGgYZB5pkHJPYaHQfxoipcE18otmHhjm/Le4Lzf0aobuLKV7dK66x7I53SOUhzdZb+
+         NRHjKefyUXFrznAN0R9GCcCIw2uUrPhmBHAXCM/gHcpAX3n3m59jfoiQJIY4/5xOtDOI
+         N5DNJELxGOeuPwkeo2xyppJ6t3hMIVT7x/MsUwunbEdlgJJswM98ksb6v2r4+FdNcqZp
+         L0aurryu+LrViqnQvLfDk0Y0pfXH0f6R4JkdhFERMkpH2YiDFj3ZeZjCSKa/UOwDCCl9
+         jKi1tvNtB8nYp77s0M4vZoh9rnqtDdB4QfSrw7j0rH5utbLfxtMqa4RzUXmVXg9jv2bo
+         6AMg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796671705; x=1797276505; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796671870; x=1797276670; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=reCm4BbcpAsjjVgBUeiHAdk1tj3+cnkp0I9XXhwRcgk=;
-        b=m5vdB/BS2S/K0FWEK+PxIOfllhFDHrgJ+uPQ/kzOUB499QZXzFfm2dlHfRTOto9JP0
-         f4KWTZn5eo+4saogjBkBDrBB+39pQ/KX4wfUUp0d537yXQVgCQDtyiJ02BLUR9dhYGTI
-         Yn8CNZ7Ye7oTTRxS6Ppz6cfSRWJgqZ9PIq8oTGtL/qtfqFLAapIeVeH0qJ+6Pw/j6PC6
-         jYbxHOrKgMfXY6NJsqS9zLi/jzVzMvFnypvlt2W+4fxIYVSIAYWghS39ZjJpUrP0Pzii
-         sSAfHw9NsYOIFvuBjJ6KQm6ACjeXdLed2QYqbOEEy1JNYi+Lqusb/hp/BVkdgK8tPtZD
-         pJ4g==
+        bh=3uDTysefO4FZdttGRcQGNKrxAKaP39FW2ypLbafXFRQ=;
+        b=ONomxHEWgBbbP96n5WIbrwDVEY2pRmkoiupVrqvyALuQKL+AHTsuu/7HVJZK6Zvf1D
+         ZBCCl2Mns/2ES9MYm0rCyXet+SeaIYLdq+Zdn/jlTK0bL2NYig2G5Lvobyj/9hG7uQcC
+         XXL3/GrLYOF/45EJXzLYHOnugxKzNb7bPSENtBkTEHQt86xamBptRSB6ACRQ3Y2lDrDj
+         HKRgVdAH9zYE8xWzjMf/FesJoJW4eiaLAzqm5gwHhKbxM56y3j5ZK5W9kAwxouBh8se2
+         x4Z+DbmeKe4uTqkYLaJMO6BxiidtSw3MeVlrKWuW+JnoWG8nFfXU4TQom+ZHa+x9pzd6
+         09yQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796671705; x=1797276505;
+        d=1e100.net; s=20260707; t=1796671870; x=1797276670;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=reCm4BbcpAsjjVgBUeiHAdk1tj3+cnkp0I9XXhwRcgk=;
-        b=cx5CCfp7kM9RBWcT7B/q/6f6wNKvfHUf0Wq+QzRWBHNG+VyRPnoTFledA1X2IUra0z
-         KKaEsR1iJvqRofqT5S2egnDgbult15I3dYXpbYME7etCRcOtHBSvHJMVabDYED4W78c/
-         PDCH+mm5qQImkSA+CoZ4z8mY56zqMxIrjjOeTM3PFbrjhliUkNLYMDfR7788dqCtT57c
-         lYUxxx2tlgqFN9T38jq8UWViIkUtkNgr2/anQHYozuZDnlytYIxec95AoRPRl9f+Swf4
-         hW2XpIKD5vux8C5K6jMSuVJ+y4ZTQqwGvnR4ugcDTERdi1YspbQnLgEwV1p65jnY7e/8
-         fLBg==
-X-Forwarded-Encrypted: i=1; AL+hErETQGNoWHTcbC2NeOFxfM8rRCO6w7EYRb/l4SzLCZm3WD+wAuXM9VhuRbpniO+f1itAWDQXWefhKsDWY0PBPU9r@vger.kernel.org
-X-Gm-Message-State: APuU4Z9XkoPfHuJTX+wNwb2jHSwjCQO+mKX/bpvb1kfI471W7KGGeYBp
-	Mcg/YD71lrhzx+/vDtUZNXT6LTgQSnJpB6YiSA/uI1y/bRPMStGaVWSHVvRlxugVNUKngdkQwPk
-	9zZb0jAJcjLsLH0RpUbfUkKyg+ssHfYhqppjIKa5k5aX8NVrtGxSBHBggbJ0=
-X-Gm-Gg: AZFdTZeieR/w8ebPv9iuvrjqrhVPOjkpFZpmoUAX9YibT7cBLGhZKaTYRD1ufX9bHGf
-	CKBTn9l9GgvoUBdbJlFaWCOwcaUFp+KvdNlEAYvMqqkv7La64aXqaV4JCD5/dqSLnJc5tTd9FjW
-	zkw26SyGlZ6scpEXxTCVB+2HCNCrD0eI0vgqtUEHogowafC7jznFncOmGgKlAS/eGL8q211mZP9
-	yIjPX9PkEL7WNbNIFScVana7WQhZyt1r/kkvsGlCqMX68E3rCJkgkKi0NcSx/gVUy8t3yf6OOgP
-	MGeZNDk8eRNup2IOcGoaEep4AfPHpqW5cssnNYnBrZJCGrOSmE5Yn4jYx79E4MYOZiU30vc+bqQ
-	1srxWXR8Yewg5xY0kZ9zeAGyT6fyQyxSeGvhCdlH7QsRRTqPPU3+tjhAwjh59W8mM21c=
-X-Received: by 2002:a05:622a:2296:b0:55e:36d6:d6b9 with SMTP id
- d75a77b69052e-55e68483cd7mr1143231cf.19.1796671704616; Mon, 07 Dec 2026
- 11:28:24 -0800 (PST)
+        bh=3uDTysefO4FZdttGRcQGNKrxAKaP39FW2ypLbafXFRQ=;
+        b=gU+SSAINZnZhoDyO3hvVVjW/7SVm9wXgW6MOk1itI/CXVlVrWHAoEXE/rxUkkSlnLl
+         k6AXNwP5l2yTO0lQ76nLf58tHOG1bwZXlp/xQoRtbIXULsVeVkkcVIgBOuRCNm8HNvyT
+         ThZLkbIe+//tBEfRwXhPnn91QL1+0F9ki7caSlbeBwP5JYS04bGyo46RmHXhDrfzqLMY
+         tXLVQy0UnQOVrmiMreyUSGpHsq8pqZ1VhFT3gnecKO6vbtYjzjhlCP/6Osd03V/E9sRl
+         /fZB5oFnH8aYTeBVML3FXn+7LvsBKCEr0MAflFNO7DgDT9pjn6ROZ7RyTrR/zTcA4e5q
+         MMlw==
+X-Forwarded-Encrypted: i=1; AL+hErGIinOUsSK5rz02oofa929xGmpLcY7+8d1kEph32IdgsMRvaDef0aKrrI/zrN7lWMr13biUm7gthG7hQNh/ppq7@vger.kernel.org
+X-Gm-Message-State: APuU4Z9danrkJh0GI2Tx4IJVhMWJWXZbTrHWoOO1oUXehof890IikPGU
+	513CI93iBpjoXaVVOACAzXCDsWdlotY/lHzS3BW2oa3XoyaQqlbaiukF8EBmt3WhHu2MM0YRTS0
+	8I4gnzzTz8EP+b5wcrOe40R0WWUshFtDgAiHKGCmv
+X-Gm-Gg: AZFdTZdhhbOamGrlBlnKQVHKFsnhlk00lanLjXlsHcuFHqDTjyFyUvgSkykbrgivlOM
+	YcF/c4hKk407+L4D8EOJeHBSE7dZ5HZXLSXDgUpYmJc+FXkPpc6zcxcpVFJPOkJOhSHo89d8pJM
+	cuCSMJtsiQVa4AQgoHdEDHsbGeA2bySdxIcW/2dnXJ+vY5/NfsAxwYFsfYw4rNxoPkmWQ3UAdme
+	tnTZ54gU7u/2lPKD2zmJR5j1bIuy1UBXnR61g7YbeGtuK/lOInUZ9VfYUGepeOQxcbWDOa/gCb3
+	D9qxRqLmIKbsog27BaDvehzXglJDsFlD6ioQfwqRFUB7TQR6+gErpBYc5BDmNQmfiAgQXa3eTjV
+	2OV46xLv8aosv79d/6tPaDRY5G9aaX6vvgPk+HSnE0LK/5cPsvrCdiU47bMxCBiuXGj8=
+X-Received: by 2002:a05:622a:228a:b0:55e:36e8:b804 with SMTP id
+ d75a77b69052e-55e684967e3mr972951cf.21.1796671869369; Mon, 07 Dec 2026
+ 11:31:09 -0800 (PST)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -103,15 +103,14 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125061523.1540234-1-irogers@google.com> <20261125061523.1540234-4-irogers@google.com>
- <b3e99b3a-7dd6-4e3a-97a8-3011a5f52569@linux.ibm.com>
-In-Reply-To: <b3e99b3a-7dd6-4e3a-97a8-3011a5f52569@linux.ibm.com>
+References: <20261125061523.1540234-1-irogers@google.com> <20261125061523.1540234-13-irogers@google.com>
+ <a07554af-f6df-4a7f-a656-d01b8bc6ab6a@linux.ibm.com>
+In-Reply-To: <a07554af-f6df-4a7f-a656-d01b8bc6ab6a@linux.ibm.com>
 From: Ian Rogers <irogers@google.com>
-Date: Mon, 7 Dec 2026 11:28:13 -0800
-X-Gm-Features: Aa3M54qddSI3Xt718PDgz5ff_qhDTmeIoBJFm-jUIim0sqbhphadTqwTe37zHEo
-Message-ID: <CAP-5=fW=j3dchKMc3bC80FzKseLsLsTWKVJNXP3WkeXHdySyKg@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 03/30] unwind_user: Support Minimal DWARF CFI
- user-space unwinding
+Date: Mon, 7 Dec 2026 11:30:56 -0800
+X-Gm-Features: Aa3M54oiid4ObWsFgWQoeJVMnFdShuU3NwdSZHiJrJXvzTFxbw2Re707CP1dkAo
+Message-ID: <CAP-5=fX7JTcMOo2pxVzdzQvj9SDoRdmnCkn1=8QO4GLCGL0R-w@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 12/30] x86/unwind: Add Minimal DWARF CFI kernel unwinder
 To: Jens Remus <jremus@linux.ibm.com>
 Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
 	linux-arch@vger.kernel.org, jpoimboe@kernel.org, rostedt@goodmis.org, 
@@ -130,54 +129,40 @@ Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
 	dylanbhatch@google.com
 Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Nov 27, 2026 at 7:45 AM Jens Remus <jremus@linux.ibm.com> wrote:
+On Fri, Nov 27, 2026 at 7:43 AM Jens Remus <jremus@linux.ibm.com> wrote:
 >
-> > + * @use_fp: True if the CFA base register is FP rather than SP.
-> > + * @cfa_indirect: True if the computed CFA address must be dereferenced once in
-> > + *                user memory (DRAP or signal trampoline frame).
-> > + * @sp_from_cfa: True if saved SP is located at *(cfa + @sp_off) (e.g. vdso32
-> > + *               sigreturn frame where CFA points at sigcontext).
-> > + * @fp_from_fp: True if saved FP is located at *(state->fp + @fp_off).
-> > + * @fp_from_sp: True if saved FP is located at *(old_sp + @fp_off).
-> > + * @ra_from_sp: True if saved RA is located at *(old_sp + @ra_off).
-> > + * @ra_from_reg: True if RA is still in @state->ra rather than on the stack.
+> > +   if (row.ra_rule == DWARF_CFI_RULE_UNDEFINED)
+> > +           goto the_end;
+> > +
+> > +   if (row.ra_rule != DWARF_CFI_RULE_OFFSET)
+> > +           goto err;
 >
-> This flag soup is confusing.  For s390 support I would need to add the
-> following to support DW_CFA_register, which would make it even worse:
+> Good: For RA rule only OFFSET is supported.  SP and FP rules may need
+> checking (see below).
+> ...
+> > +   if (row.fp_rule == DWARF_CFI_RULE_OFFSET) {
+> > +           if (!deref_stack_reg(state, cfa + row.fp_off, &state->bp))
+> > +                   goto err;
+> > +   } else if (row.fp_rule == DWARF_CFI_RULE_FP_OFFSET) {
+> > +           if (!deref_stack_reg(state, state->bp + row.fp_off, &state->bp))
+> > +                   goto err;
+> > +   }
 >
->  * @sp_reg: DWARF register number containing the saved SP when if @sp_from_reg
->             is true.
->  * @fp_reg: DWARF register number containing the saved FP when if @fp_from_reg
->             is true.
->  * @ra_reg: DWARF register number containing the saved RA when if @ra_from_reg
->             is true.
->  * @sp_from_reg: True if saved SP is located in @sp_reg.
->  * @fp_from_reg: True if saved FP is located in @fp_reg.
->  * @ra_from_reg: True if saved RA is located in @ra_reg.
->
-> Wouldn't it be preferable to use something more similar to struct
-> dwarf_cfi_row?
->
->   cfa_rule: UNDEFINED, SP, FP, SP_INDIRECT, FP_INDIRECT, REGISTER
->   cfa_reg
->   cfa_off
->
->   {sp|fp|ra}_rule: SAME, OFFSET, SP_OFFSET, FP_OFFSET, VAL_OFFSET,
->                    REGISTER, UNDEFINED
->   {sp|fp|ra}_reg
->   {sp|fp|ra}_off
+> IIUC any other FP rule falls through and is implicitly handled as SAME.
+> Furthermore row.sp_rule is not checked anywhere, so that any SP rule is
+> explicitly handled as SP = CFA.  The implementations for the other archs
+> are similar.  Maybe I am missing something.
 
-Completely agreed -- replacing the boolean flags with explicit rule
-enums made both struct unwind_user_frame and kernel/unwind/user.c much
-cleaner and easier to follow.
+Good catch -- you're right, implicitly falling through on unhandled
+sp_rule / fp_rule values (especially once VAL_OFFSET and REGISTER are
+supported) would silently mis-unwind instead of returning an error.
 
-In RFC v3, struct unwind_user_frame now uses enum unwind_user_cfa_rule
-(UNDEFINED, SP, FP, SP_INDIRECT, FP_INDIRECT, REGISTER) and enum
-unwind_user_reg_rule (SAME, OFFSET, SP_OFFSET, FP_OFFSET, VAL_OFFSET,
-REGISTER, UNDEFINED) with {cfa,sp,fp,ra}_reg and {cfa,sp,fp,ra}_off,
-directly mirroring struct dwarf_cfi_row. I also updated the
-ARCH_INIT_USER_FP_FRAME() definitions across x86, arm64, and riscv, and
-updated the @cfa_off kernel-doc comment as you suggested.
+Following Peter's feedback on x86-64 kernel CFI unwinding, the kernel
+unwinder patches are deferred from RFC v3 (keeping v3 focused on
+user-space unwind_user). In the user-space unwinder
+(kernel/unwind/user.c and user_cfi.c), all CFA, SP, FP, and RA rules are
+now handled via explicit switch statements with default error returns
+and a clear comment for DWARF_CFI_RULE_UNDEFINED terminating the walk.
 
 Thanks,
 Ian
