@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628683;
-	b=hVgQXW8CIk/F4R8KYTKLnOUE/aikIygelsasX4qbfXBIB4nTQrGWIclUd7Jnogqcpe3y
-	 t6jzVrDVQLGaenqxMTn8p7uhEJaPmSpGLS6v2MYyJ2RFr3ojCHPMh1EisgJ0TKp6IM6PN
-	 rzS10RF1/T4xoUANrFEK7XU1lVZ5wiUuNefWZCesJZK1eZgMss8/HtRYFYYJz7d85s8VN
-	 F5RKmg1ZUa0vPoqlHNSyjnj2b4ILxdLcB3cqwtAEYa4TIk4B8ykOxSLJLIHJ3t1hU9Kbf
-	 PtrLM4p2rP3MdX+/iXebNqRHNk0IHwcxTz1oLPjZSfPa8twzEtPc41QlLIAeBMYWOZQ==
+	t=1796628695;
+	b=413qvHbLkqJhJvwmBF86HZ6imw3GXJ57l5g5ZSDVXMiSxbuaWVuuHeS4X16wAbW+24Zu
+	 U79YP6rhsgdBTRNJ17BmcE2RuNgq4g7lt90TBgkwBxICdGcZRonQIEIkL6TiyvmTFrgj5
+	 S2OZTlTqJITmvY6eKoKc4J8yfW0KEhuE2HBB7wvBBvlJrxVjUHXvwCyAvvU6Mntp3oMmQ
+	 NIU+21vdn6l7QeUTN7G/jF/zB3QuLS8IODbaaW4L/zktvGG6/5MlkA/hPsCQPbbswfv1Z
+	 b3UG2Y9IN4CheZgJjS6kDiRYsD8Gwd3u8iHpfEOkYjKPzT8wFSasRsGlJ7r82srGc3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796628695;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=X5uQQPLUeZK89Chf/wWDGMWQZaLI2KhGZpQHLxCeXg0=;
-	b=zq4RZPFMFRG8ckwb4byn6DNaWqzu7Q3gGTLWNMUA+EyQgd9YrwwA28T3xMLfjyN/M5I5
-	 BR5ucKuWYT4s7VbuXYTePpZZeK7Vd9EoEAR/EISZTozxKEeMFG5bWFfSqYnceouHfr5Te
-	 HHI9IkzT9OaOgloQSB9hTKsEIIkKP+wbFAB8fi7Goq6yK6angAI3EONuH3AHSK2uoZvh5
-	 APNz3Nrg493l6dgNwLUMDk49+Gyj5f2WRxvTh1W9X9zUW7BPY3aCNWVMtFGTpxi7zuFO7
-	 1C0BV9oAjYcIzhAEUY/ujjsm3DBLGID2puJ3EIlhrEXHj3+9Iw74BsuMs0gelogp5WQ==
+	bh=YHJ8PL9+P1ILRodecdFhRRkDkAlxrlSBc8QrtaiDZFE=;
+	b=IGz+736fPpUsKx6BrcRsNuHCfefl5waUHs7q6gdJ/+YFpGDcqJjGJ1DsU5uyL8dmL8sw
+	 PC6BEOlsLH/Oo4HoLt0Wq4mnWPDR4TtxEtHOSmdMamHGMIXMJxbAgSBghb5rzdT5Hyr9C
+	 ntW+yfw8QB/40VkebXZz85f60eCcz3eJS4NlKfYoYwHC/0ZcUnKiMq/CR6Mg+53ZcA09a
+	 tYyZffHQ1IS94rPI7GDHUvnZccv1YHSPm9Ks1iD6Fd7uHHH0Wr9vWFSDySfLGfxVqtMTc
+	 tjo6Gr3+YLdN1/gbulpnfcqnngrdFABT46gaWNr1rFtVkm8h1fUqMY20YkcG5v7W28w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyzBDw0H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpDbRcsx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A01E606A321;
-	Mon,  7 Dec 2026 07:31:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 495E8606A31D;
+	Mon,  7 Dec 2026 07:31:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyzBDw0H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B3DC1F00A12;
-	Mon,  7 Dec 2026 07:31:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpDbRcsx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B2CE1F00936;
+	Mon,  7 Dec 2026 07:31:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796628683;
-	bh=X5uQQPLUeZK89Chf/wWDGMWQZaLI2KhGZpQHLxCeXg0=;
+	s=k20260515; t=1796628695;
+	bh=YHJ8PL9+P1ILRodecdFhRRkDkAlxrlSBc8QrtaiDZFE=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=OyzBDw0HwiT+jURQ7I5AV726HiZPehY8k8tL564QijrZY4igF/A9KhtJY5//poRQU
-	 xCTb/8baZ+g/1oetzCkQXIuF7lyLV5tkra8O8ZFe3EQP6wNRThDySvvCDHTRC9FSmh
-	 fbCG75OPZlZsHZZ6YLTbwDgbg2j10HmAzdSKWm9ZwmOZMCPKv7EjpJ7LCRLdhKfe0w
-	 GqtSqD33+rku1P8PbheLqNTm/3AUQYBUcOCVcq+t2YmR+qoJQ8+VitUb8ROuWTZPrX
-	 imD7ms+1EOwDcuHEWvA2qPDkypJpH+xOffFwijZnWUMzuVcM331GPc78O9xJh7gCmJ
-	 RO2pIr4ykLSrg==
+	b=mpDbRcsxs8xQReBLjJizjCxQo34GF7gYEnVgEApEwSyNj9SaYHAyvQ2q4w5mmmu7L
+	 46994HiGFlqbO6M09a4jhLX/pnHxlLj98rB4aYc6hxyDj5ZaDTz3sslRN8fpic5T9C
+	 7mI0cLWKE3GHEJ/ky3NdzB1wGH7EUdsVIPL3peBRmRA1We3xCBZf3Xz5TUE5NvdJU6
+	 jgEW5vaLBEvkWorabdKYIbaPn1VUzPs0rI4tyWnx3V6uNmfVLHY+iF820Phh1HFDLA
+	 2rJKpvXhexqfCuehyBh0xl70spoFqUlniwkw6BL3GeLnRyQ/7rB6TWM+2gVnAznMdi
+	 Oh295crJuCt6Q==
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -51,7 +51,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 8/9] arm64: defconfig: enable ARCH_PHYTIUM
+Subject: Re: [PATCH v3 9/9] MAINTAINERS: add ARM/PHYTIUM ARCHITECTURE entry
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Harry Bit <idleassetsd@gmail.com>
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -64,21 +64,21 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org, 
  soc@lists.linux.dev, linux-kernel@vger.kernel.org, 
  Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261204005905.29740-9-idleassetsd@gmail.com>
+In-Reply-To: <20261204005905.29740-10-idleassetsd@gmail.com>
 References: <20261204005905.29740-1-idleassetsd@gmail.com>
- <20261204005905.29740-9-idleassetsd@gmail.com>
-Date: Mon, 07 Dec 2026 08:31:19 +0100
-Message-Id: <179662867949.586375.16910791634332455491.b4-reply@b4>
+ <20261204005905.29740-10-idleassetsd@gmail.com>
+Date: Mon, 07 Dec 2026 08:31:31 +0100
+Message-Id: <179662869160.586375.1656668015380410424.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
 On 2026-12-04 08:59 +0800, Harry Bit wrote:
-> Enable CONFIG_ARCH_PHYTIUM in arm64 defconfig so Phytium PE2204 Device
-> Trees are built by default.
+> Add MAINTAINERS entry for Phytium ARM64 platforms covering the platform
+> Device Tree binding and Device Tree sources.
 > 
 > Signed-off-by: Harry Bit <idleassetsd@gmail.com>
 > ---
->  arch/arm64/configs/defconfig | 1 +
->  1 file changed, 1 insertion(+)
+>  MAINTAINERS | 8 ++++++++
+>  1 file changed, 8 insertions(+)
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
