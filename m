@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796619228;
-	b=gq5D7/ycCEHE79R9++YGM1ZyYL+CXoTxfpaP+IkdUttaEPGfW+/zaXfSWZQAO0NOKL9n
-	 +p/LaXvQtsTZcoJcoOleG9vRrGYwqm5n689D72Xdc2sv9S94BS/sCHHGBMowZiTTlNsPj
-	 stC7g/PwM9g+yZrxN/TKyhQv5w+Ci5dPAqsbVLXAa6jqlbQIpnUsreW8z1s7Q/WhLXXgG
-	 wV5q8tZJ/8vw5q3P5GKChBk6Ltz1I83we5nI40N62jQgCHHYUkTzD1q6duJ6F2kl9ZXqE
-	 ld2fwh/sl6+9KhN3qWBYyQqpDChmzUDhW7g/CvlWmkNlcxq/c/ttZje1eKVaLmvWufQ==
+	t=1796619573;
+	b=ZZRBxA4iVVJix8AiOyWJcxKYr+QkuqhvCaqjEFnegER9YtKKXpWumFr8RkYjb9D8dgxF
+	 MJ+B2ZWw4OCXRoOIuMY0tLCZqFTux+4+JGYyYEf8eCwKlSvfDve3AVZZUP4dUqKPMbUu7
+	 1mlowM3abWOkS3cUH1XTVmqNNId+JPxgPFY8GX3RREd7Arub29/oJ8Ucs1hC9zgPReum+
+	 hGC+0wU1cdv4kJQYVSSHJ3AnlPmW00xNQRDyDKuJCU5c9kaDybe4E4Nyssa4eZW0Vv2XF
+	 z8hRQlWOXJgdXNMDK+zjYO/ks8PYnoAAR+Bs3zpza81eoA9nt4rwqMBLcNHm+QFF+VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796619228;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796619573;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=HxjWCcVXtf8MTUwO25htRZHwQh+LbUJ1lC1Arm9DDxQ=;
-	b=FOrzsEly95gvU3fcdwWWmLR/cq3D5OuBXWNSAkIjvqPbyRneWVfVmZ5/23VahDoq0SZP
-	 I6H0yt7GiI2lKlOgMOjcZc3xWXSjNu5T/rQUV9zk/4SV60nKzLPt8yyy6T0OTPMY+N/UE
-	 m66dKsA1k72IL0joNNa7vxEmFKzugnrforB3Zr5b5OeT40dTHSbdg1EmCgya5sxSvczPA
-	 YBv5tZ5Qt2h4OL1g6DoiS97fbC38BtQLxL5ACgxyYe+PSXKYJqF+4Pd2qGx05r8WAtjpE
-	 FMPJti+QX4gLIk6Gjrp2a4D+PralDK8y0sb8S0w9KVVPmAjrPLn60ySZ47zhu0yp3oQ==
+	bh=4mli8G78/DqRRP9JR7xct51DbT6UpNnlnaCbAfdm2AY=;
+	b=C5Sn3m0Ex/KET86MTV7mxKdPrXaCEGgpZ3LB5mzrfJCSCQTuOX9PtUgw/gbCo9sx0fNP
+	 TXRsljrv/9A/5kVYXvKI13K3Vbfs0K18G8gV52Xf2QS2RtIeMaub0uxfQ9TuAZ8bHzDrz
+	 eucYqNvxMqG48ZjAVOAVNF3C+kfqg/PJoQyRMd/rGj6NwY3bIoEf60AXwNrgHdAik3fUs
+	 lNNHufWX4z6sPbHyLGD4xDPp8XGEQKKDdBi22PTkNrMdQNJEi3DaMXuUBmDHDg0EUy4Ba
+	 59dYDG6FgxKr+OeQlRRzTiIuab+J8eXnube4Sja0FTJJ1GB3CGiXJKFir18jWhg7H0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHGg8nOH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLpnsX5s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC3D5606A31F
-	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 04:53:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 446CA606A31D
+	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 04:59:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHGg8nOH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5905D1F00936;
-	Mon,  7 Dec 2026 04:53:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLpnsX5s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBCB41F00936;
+	Mon,  7 Dec 2026 04:59:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796619228;
-	bh=HxjWCcVXtf8MTUwO25htRZHwQh+LbUJ1lC1Arm9DDxQ=;
+	s=k20260515; t=1796619572;
+	bh=4mli8G78/DqRRP9JR7xct51DbT6UpNnlnaCbAfdm2AY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kHGg8nOHIm/31gtBx9/XxekM+0QDi6nqlk+RQsaaqi//Qg2lZ1N8rNi9/7Bjnsbrw
-	 Db7u9yc8A1Pr6V3MYu6UmypgzXTzetRw7en2BTN7M2vnGxxoDRK/hSxzxMbaHjurhn
-	 +CDwwgjmbbihV2qV8wu/1Ef6cEbBzcgN3f1AOHYhKHmNiwaX+boGj5rm3h+A3rI4cB
-	 emPrNkxpA76AqdTL8U2WFxRZ0CcP6aKtLYL6ksKJBzOKsSqwyW0Udo0QUiQKARYhqw
-	 TwlaQffdVAPAwrOBQDoPwhbqF5gFMkOFfSGh4e0MqwZ3MdG301NcSKoMs+33zLLkre
-	 R5FWgHs1V41nw==
-Message-ID: <sashiko-outbox-253308@kernel.org>
+	b=fLpnsX5sxiQJufpsKSv1qg6YNWBp2x9DhQ4Z0hWByC+IK2bl15Zvg4apAUTIi+KYa
+	 lDbV9skOanw82hZ6/5u/25TTlKU3LBU2oRsA6cpbptidtGjQ9KTVQ1qLFgOInUXFlA
+	 +eB9qMZ/+ibnw1ES1CLB+jBuEsTDtrXcLCgPunWqNBfy5ttm10nnqx//nn0GZ1X8dx
+	 1Yw47dZ1eRPC+vF1mnEhOL0WRHmwNMnG9V0U/0HIkIslDjMC5s01ZiPdLNr1tESVem
+	 x9QXk9KfUgOIwDkeFaSjLtqGUYwDZDLprYAyzh8xAS3mOFo6x0CBpwlD7kkRVFX1S7
+	 MjGIMYc0qUkOA==
+Message-ID: <sashiko-outbox-253318@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 02/32] perf script: Fix metrics computed from samples
+Subject: Re: [PATCH v4 06/32] perf env: Add host_env() singleton
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261207043316.1158103-3-irogers@google.com>
+In-Reply-To: <20261207043316.1158103-7-irogers@google.com>
 References: <20261207043316.1158103-1-irogers@google.com>
- <20261207043316.1158103-3-irogers@google.com>
+ <20261207043316.1158103-7-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 04:53:47 +0000
+Date: Mon, 07 Dec 2026 04:59:32 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -62,62 +62,56 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] perf script: O(ncpus * nthreads) array copy per sample in metric
-  print
+- [Low] perf env: perf_env__set_cmdline() leaves stale nr_cmdline on
+  error
 --
 
-commit f5207a7709cfc4c281ba602107c269273611e995
+commit d199daab602cb4e9a738e53bbad46f3d994599c6
 Author: Ian Rogers <irogers@google.com>
 
-perf script: Fix metrics computed from samples
+perf env: Add host_env() singleton
 
-This commit fixes perf script -F metric by restoring running totals after
-perf_stat_process_counter(), printing only the sampled event's metrics,
-making script_new_line() a no-op, and writing metric values to the event's
-output file instead of stdout.
+This commit adds a statically initialized host_env() singleton for the live
+host environment and replaces ad-hoc perf_env instances across subcommands,
+utilities, benchmarks, and tests.  It also populates and cleans up
+host_env()'s command line in run_builtin() and writes HEADER_CMDLINE from
+host_env().
 
-> diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
-> index 88aaf9cfd132a..81de08fd7eecd 100644
-> --- a/tools/perf/builtin-script.c
-> +++ b/tools/perf/builtin-script.c
+> diff --git a/tools/perf/util/env.c b/tools/perf/util/env.c
+> index e8ecc7d9010d2..bce32a79f72f0 100644
+> --- a/tools/perf/util/env.c
+> +++ b/tools/perf/util/env.c
 
 [ ... ]
 
-> @@ -2593,14 +2588,16 @@ static void perf_sample__fprint_metric(struct thr=
-ead *thread,
->  	/* Update the aggregated stats. */
->  	perf_stat_process_counter(&stat_config, evsel);
+> @@ -483,6 +521,7 @@ int perf_env__set_cmdline(struct perf_env *env, int a=
+rgc, const char *argv[])
+>  	int i;
 > =20
-> -	/* Display all metrics. */
-> -	evlist__for_each_entry(evsel->evlist, pos) {
-> -		cpu_aggr_map__for_each_idx(aggr_idx, stat_config.aggr_map) {
-> -			perf_stat__print_shadow_stats(&stat_config, pos,
-> -						aggr_idx,
-> -						&ctx);
-> -		}
-> -	}
-> +	/*
-> +	 * Processing the counter replaced the counts with deltas from the
-> +	 * previous raw counts. Restore the running totals so that only the
-> +	 * next sample's period is added to the aggregated stats.
-> +	 */
-> +	evsel__copy_prev_raw_counts(evsel);
+>  	/* do not include NULL termination */
+> +	zfree(&env->cmdline_argv);
+>  	env->cmdline_argv =3D calloc(argc, sizeof(char *));
+>  	if (env->cmdline_argv =3D=3D NULL)
+>  		goto out_enomem;
 
 [Severity: Low]
-Can calling evsel__copy_prev_raw_counts() on every sample regress
-perf script -F metric throughput on traces with many CPUs or threads?
+Does perf_env__set_cmdline() leave env->nr_cmdline stale when calloc() fails
+or an argv element is NULL?
 
-Only a single (cpu_map_idx, thread_map_idx) cell was updated, yet
-evsel__copy_prev_raw_counts() copies all ncpus * nthreads entries back
-from prev_raw_counts to counts on every sample.
+After zfree(&env->cmdline_argv), an error return leaves env->cmdline_argv
+NULL while env->nr_cmdline retains its previous non-zero count.  On a reused
+host_env() (such as the forked child in setup_injection() calling main() ->
+run_builtin()), iterating env->nr_cmdline in write_cmdline() would cause a
+NULL pointer dereference.
 
-It also loops thread-outer and cpu-inner over a CPU-major xyarray, so
-writes are strided when nthreads > 1, and perf_cpu_map__for_each_idx()
-calls evsel__cpus() and perf_cpu_map__nr() on every inner iteration.
+Also, run_builtin() ignores the -ENOMEM return value from
+perf_env__set_cmdline(), so an allocation failure on a first invocation
+causes write_cmdline() to silently record a truncated HEADER_CMDLINE with
+only the perf binary path.
 
-Updating the single sampled cell directly into the aggregated stats
-would avoid this O(ncpus * nthreads) per-sample copy.
+Resetting env->nr_cmdline =3D 0 alongside zfree(&env->cmdline_argv) and
+checking the return value in run_builtin() would avoid both.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207043316.1158=
-103-1-irogers@google.com?part=3D2
+103-1-irogers@google.com?part=3D6
