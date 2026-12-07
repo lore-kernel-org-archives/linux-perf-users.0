@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680303;
-	b=WFN/7CoUpAa2VhCFzEPC5CzpJHaCXBT3LEJw9Yb+cOzmKks5clk05nHfvpVR8rX3OVfP
-	 9SNjCSMk43aWi+1JIg/pdWRoyDEIVEnq8kg9OYhrO8MDYDfJMCRyI7FSxnt59VzkhZDUA
-	 e5wR/PvtSBNBaeTZytOZ2wPyESwd+7vrjBitqVSVYZv+VIl6U3lhLMYs2BzoBJJgyX/jz
-	 aDqbvEXTvzmbKqqa3UQJvuab5GZVp0bdxTefjMynLt2pGwhcEURAnY3p7+QvJpfvMVUPq
-	 tCuK5CBQM966hf+z8X7Dl+IFL3tvWjDEK9lQNtzQOP1QlpFlc2V0t9eK8PhbxIk9K4Q==
+	t=1796680328;
+	b=q3l8v4OMDH5Kq9bF2K+6b0RVcLpqB/QzAzWcD6OHigMx0NgfVouHWVZ90lEKfmx/EO6I
+	 +nKuV/vL1bHspzQXrlqPIhW/EmI0GLSmqVn4DpXeMT/EojfhuFjM8Yi5KOozBv4l6oRnc
+	 psg7C1ofRpzQVzRgicPtTyQKHBIZ9XZwceLznoPTswefIsL8iVs6qsZWh6/B930bYBxAS
+	 vN9M2+Xyt5/GLdpoSdrZ0d1zLLXnyHxdhHHupRxTHdxrJSLekNGlNHz1b7GiyFrgsPMRR
+	 zeeU5Ufa4jxF8eKABXLOmOGJxT9hLTKWM+12C8FmiJ7piavukg9HSlFQbqQEPxXCBpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680303;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=z0GKZZjI//cPqf7cb6xcr0Jah5XJ7VvOSsABgRvSJYk=;
-	b=pdWW5f0cDvNTMFG7gYRUDmAiQbsBzg9Mcd/1zthpcKZt8UNMVbDTUQAnDu7Isur2c2tL
-	 4qx5ToInpZgPrdsXxvl/1+GMicYnLopEGvnHaOdTUeskIO/TLhkTSIGiAvnYr35gsBf75
-	 5egLZ+sxhApXxCeaeia29U6Ti3iWMF1te33yH95ZUw0846rMkC0qBcKpnml26CIxaPVuI
-	 ZHGA1NR0n542t78FSNzftiPbB6sc2gHBEhe8xu4u7Uy+ZxxaWewYDLxCsXry4BwM5fI+u
-	 IjR00+vEn7tF32+MOli+rsA4X4PPRDsBynwXO9cMmZHFy+WbiiOTJSqT/ypBpgwvCCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680328;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=IEmShmrNGau0dMziGQk+zv7EztYo6/2OynXfUwhXMls=;
+	b=A+sN7x44odZQ7l80kNT4AKxtsKF7EFOe3aaPwlz1M2Jh6OPgtTfD7b56GtYU6ThW7Y8H
+	 vVzRepFP2gP4JYIXm4pR6CQrl82Uo6Mhc65jabfmgyzSbEVLTPXgAzS6tpax3WXpp2fZv
+	 Vlx5KC2lIuoTYT7wkQFQb868OMR7MPXKQv/vEfNsbDg0VMfKivBGiROM17SkvSpmHrgKm
+	 l6YualkmyI+pDgb2Pv4aSq8SQdDz2/vWLDFySdxrN5b3ZgKrU5aAiu5CkYlQjuJvxEvsQ
+	 E592RMMMXynaMl8gRvIxMNeEJC6CCM9OcpY+RTNuKB3TlHiaM1lmDTqHNTBrfC+1yzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TjqdrisC;
-	arc=none smtp.remote-ip=209.85.210.71
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MWC1VgnA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B3AA606A33E
-	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 21:51:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B3AA606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D696B606A31C;
+	Mon,  7 Dec 2026 21:52:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TjqdrisC
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-862a543c4bcso4646137a34.0
-        for <linux-perf-users@vger.kernel.org>; Mon, 07 Dec 2026 13:51:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796680301; x=1797285101; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=z0GKZZjI//cPqf7cb6xcr0Jah5XJ7VvOSsABgRvSJYk=;
-        b=TjqdrisCgXj1BPPUmFdd2vilWWo8UKqrcHmwig7mrk/EdoWHJSt3CZo4dX6D1Ocf6A
-         zLTbyOExL9w5ApZKtXlxgR8jEYPt87NhzWgepYtPsoTGvTDWWgubY+GyxQBHuPebvp0e
-         05W5LlI/yup3OXXjWu05OOSC8wrWRjD1YK6ZW0+TCKDkp7kIQ+fcJ04c2XrA9JSH7ZCX
-         ncLuYZtLHqtR1wzVzFX4dxbltc0V0SrsO4a/sQMnrKgBuV5CaLa38YwegBqtxe76bmDE
-         JRrZNLRovkv7mcgecAjR/Vvhp0ojPs+aXUAgvOaG4f8C9RzDTVVoPeRydXQrc/d8axPU
-         fs+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796680301; x=1797285101;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=z0GKZZjI//cPqf7cb6xcr0Jah5XJ7VvOSsABgRvSJYk=;
-        b=rOaJJT+PALuqn1fZafS/ZL1M7RxCA2Lc24HfoJNnM9klyK2vrXs2HkSgRwTBzKnfLS
-         fhNZSULjCTs8V2TbUZ053gI36U0Z/DklGivZ5WO61YXwCuFsZkcu+yCv8SyzwzfHzxIt
-         aE2qNanMkAfpF/6tgvRGoDgE8hclVRU+oNOSt+zbDtnhcS9LEYnEg2DJmjS8I00bGIL7
-         nHGVxu0azYMQRCiMpWPMvCJnyekYiLRVlE0Gy3UuhtQoWZ1hcU3UB4wZVKijN14ZQ4RN
-         asqc6uLpmTthM6e1VFdrobxan3SA9aZevYbkC/oDOAQ+4T82QXCXSd7WucCChndCU6qD
-         WL6Q==
-X-Forwarded-Encrypted: i=1; AL+hErF3LhYMBSRVF8Q5i5T/Kl477mwB0bSmhgzLxL1Tj3udeTj3GXcs9QJ0sHEeLcp5yeWtH7VB1FPNfzyowIpO724e@vger.kernel.org
-X-Gm-Message-State: APuU4Z9PTMVw4vx5T1IKbhdDWP4JKd8rBOqdPORRLONv02jlG+Qpuc/5
-	knXRRAtv6JTCuR0gQUWVbCU18vM+zxqQ+K76Qp+5QswJxfIYpqJ1zQVn5/SE3lVZG1tdbDoJiOF
-	P/FPGpR3iuw==
-X-Received: from otev13.prod.google.com ([2002:a05:6830:18cd:b0:863:b95e:afbd])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6830:4107:b0:862:cc8d:abc5
- with SMTP id 46e09a7af769-863f89a467cmr12955855a34.12.1796680301148; Mon, 07
- Dec 2026 13:51:41 -0800 (PST)
-Date: Mon,  7 Dec 2026 13:51:32 -0800
-In-Reply-To: <20261207215132.1626163-1-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MWC1VgnA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C8C11F00936;
+	Mon,  7 Dec 2026 21:52:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796680328;
+	bh=IEmShmrNGau0dMziGQk+zv7EztYo6/2OynXfUwhXMls=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MWC1VgnAxS5r0ZS5d0lAvBDGWIKp1iUNEWl3XYlX9USDUNT3jd1+zYjx9fmTSKm9c
+	 r6Ja93VIvay2u/9KT1qIBau3l8VlQvXfzRLEgqvOKNynbreTSVF9C37bWOX18j9QEN
+	 bDNgyrdYs5nGcLMzcm+Gkvy3W/jpJti072gAfL2h7TFBtKiKewwkOyPKgrNyK7JtSr
+	 t8eCmrajDck2CL2LC4cRmFirOTsfxFqvcsGY0VFXGP6Dk3EANBkQeNRISD7y8bC41C
+	 89MhW0eErmN0lybkNtV+WXLgiRnlSiI4GvAk8IFwalJMKr8Tx4UUdKt9BlUkIR5C/W
+	 V1i9lZV3ZEEmA==
+Message-ID: <sashiko-outbox-255212@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v3 3/8] unwind_user: Support Minimal DWARF CFI
+ user-space unwinding
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ian Rogers" <irogers@google.com>, linux-trace-kernel@vger.kernel.org
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261207212625.1532012-4-irogers@google.com>
+References: <20261207212625.1532012-1-irogers@google.com>
+ <20261207212625.1532012-4-irogers@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 21:52:08 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -78,110 +60,263 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207215132.1626163-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261207215132.1626163-3-irogers@google.com>
-Subject: [PATCH 2/2] perf test: Define host metadata variables in common/settings.sh
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
-Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Jakub Brnak <jbrnak@redhat.com>, 
-	Veronika Molnarova <vmolnaro@redhat.com>, Michael Petlan <mpetlan@redhat.com>, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
 
-base_report/test_header.sh (previously part of base_report/test_basic.sh)
-validates perf report --header-only output using MY_HOSTNAME,
-MY_KERNEL_VERSION, MY_CPUS_ONLINE, and MY_CPUS_AVAILABLE, but none of
-those four variables were defined or exported in common/settings.sh.
-Unless exported externally, bash expanded them to empty strings and the
-unanchored regexes passed on the field labels alone, even making BASIC
-runmode's $RE_NUMBER fallback stricter than STANDARD mode.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] unwind_user: unconditional CFA alignment check rejects signal
+  frames
+- [Medium] unwind_user: per-sample mmap_lock contention and double VMA
+  walk in CFI
+- [Low] unwind_user: unhandled REGISTER rules in
+  unwind_user_next_common()
+- [Low] unwind_user: unchecked signed offset wraparound in
+  unwind_user_next_common()
+- [Low] unwind_user: unwind_user_next_cfi() repeats search and mmap_lock
+  on ENOENT
+--
 
-Define and export MY_HOSTNAME (uname -n), MY_KERNEL_VERSION (uname -r),
-MY_CPUS_ONLINE (getconf _NPROCESSORS_ONLN, matching
-sysconf(_SC_NPROCESSORS_ONLN) in header.c), and MY_CPUS_AVAILABLE
-(highest CPU number in /sys/devices/system/cpu/present + 1, matching
-cpu__max_present_cpu() in header.c, with getconf _NPROCESSORS_CONF /
-nproc --all fallback) in common/settings.sh, while respecting external
-overrides.
+commit 3a147d914becb096116f3dee6f6874dabbd23ed7
+Author: Ian Rogers <irogers@google.com>
 
-Also escape regex metacharacters and anchor the header field patterns to
-end-of-line in base_report/test_header.sh so dots/pluses in hostnames or
-kernel releases match literally and prefix matches (e.g. "2" matching
-"28") or empty values cannot falsely pass.
+unwind_user: Support Minimal DWARF CFI user-space unwinding
 
-Fixes: 61f87151839b ("perf testsuite report: Add test for perf-report basic functionality")
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- .../tests/shell/base_report/test_header.sh    | 19 ++++++++++++-------
- tools/perf/tests/shell/common/settings.sh     | 17 +++++++++++++++++
- 2 files changed, 29 insertions(+), 7 deletions(-)
+This commit extends the generic user-space unwinder with Minimal DWARF
+CFI support via ELF PT_GNU_EH_FRAME tables, adding per-walk VMA caching,
+signal-frame handling, and explicit CFA/register recovery rules.
 
-diff --git a/tools/perf/tests/shell/base_report/test_header.sh b/tools/perf/tests/shell/base_report/test_header.sh
-index 08a155bb695e..6dbb9da77deb 100755
---- a/tools/perf/tests/shell/base_report/test_header.sh
-+++ b/tools/perf/tests/shell/base_report/test_header.sh
-@@ -31,16 +31,21 @@ $CMD_PERF report -i "$CURRENT_TEST_DIR/perf.data" --stdio --header-only \
- 	> "$LOGS_DIR/basic_header.log"
- PERF_EXIT_CODE=$?
- 
-+escape_re()
-+{
-+	printf '%s' "$1" | sed 's/[][\.^$*+?(){}|/]/\\&/g'
-+}
-+
- REGEX_LINE_TIMESTAMP="#\s+captured on\s*:\s*$RE_DATE_TIME"
--REGEX_LINE_HOSTNAME="#\s+hostname\s*:\s*$MY_HOSTNAME"
--REGEX_LINE_KERNEL="#\s+os release\s*:\s*${MY_KERNEL_VERSION//+/\\+}"
--REGEX_LINE_PERF="#\s+perf version\s*:\s*"
--REGEX_LINE_ARCH="#\s+arch\s*:\s*$MY_ARCH"
--REGEX_LINE_CPUS_ONLINE="#\s+nrcpus online\s*:\s*$MY_CPUS_ONLINE"
--REGEX_LINE_CPUS_AVAIL="#\s+nrcpus avail\s*:\s*$MY_CPUS_AVAILABLE"
-+REGEX_LINE_HOSTNAME="#\s+hostname\s*:\s*$(escape_re "$MY_HOSTNAME")\$"
-+REGEX_LINE_KERNEL="#\s+os release\s*:\s*$(escape_re "$MY_KERNEL_VERSION")\$"
-+REGEX_LINE_PERF="#\s+perf version\s*:\s*\S+"
-+REGEX_LINE_ARCH="#\s+arch\s*:\s*$(escape_re "$MY_ARCH")\$"
-+REGEX_LINE_CPUS_ONLINE="#\s+nrcpus online\s*:\s*$(escape_re "$MY_CPUS_ONLINE")\$"
-+REGEX_LINE_CPUS_AVAIL="#\s+nrcpus avail\s*:\s*$(escape_re "$MY_CPUS_AVAILABLE")\$"
- # disable precise check for "nrcpus avail" in BASIC runmode
- if [ "$PERFTOOL_TESTSUITE_RUNMODE" -lt "$RUNMODE_STANDARD" ]; then
--	REGEX_LINE_CPUS_AVAIL="#\s+nrcpus avail\s*:\s*$RE_NUMBER"
-+	REGEX_LINE_CPUS_AVAIL="#\s+nrcpus avail\s*:\s*$RE_NUMBER\$"
- fi
- "$DIR_PATH/../common/check_all_patterns_found.pl" \
- 	"$REGEX_LINE_TIMESTAMP" "$REGEX_LINE_HOSTNAME" "$REGEX_LINE_KERNEL" \
-diff --git a/tools/perf/tests/shell/common/settings.sh b/tools/perf/tests/shell/common/settings.sh
-index d47c251b8435..61baaed75615 100644
---- a/tools/perf/tests/shell/common/settings.sh
-+++ b/tools/perf/tests/shell/common/settings.sh
-@@ -70,6 +70,23 @@ DIR_PATH=`dirname "$(readlink -e "$0")"`
- 
- TEST_NAME=`basename $DIR_PATH | sed 's/base/perf/'`; export TEST_NAME
- MY_ARCH=`arch`; export MY_ARCH
-+MY_HOSTNAME=${MY_HOSTNAME:-$(uname -n)}
-+export MY_HOSTNAME
-+MY_KERNEL_VERSION=${MY_KERNEL_VERSION:-$(uname -r)}
-+export MY_KERNEL_VERSION
-+MY_CPUS_ONLINE=${MY_CPUS_ONLINE:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || nproc)}
-+export MY_CPUS_ONLINE
-+if [ -z "${MY_CPUS_AVAILABLE:-}" ]; then
-+	if [ -r /sys/devices/system/cpu/present ]; then
-+		MY_CPUS_AVAILABLE=$(awk -F'[-,]' \
-+			'NF { v = $NF + 1 } END { if (v) print v }' \
-+			/sys/devices/system/cpu/present)
-+	fi
-+	if [ -z "${MY_CPUS_AVAILABLE:-}" ]; then
-+		MY_CPUS_AVAILABLE=$(getconf _NPROCESSORS_CONF 2>/dev/null || nproc --all)
-+	fi
-+fi
-+export MY_CPUS_AVAILABLE
- 
- # storing logs and temporary files variables
- _PERFTEST_TMP_DIR=""
--- 
-2.56.1.987.g2ec0ab4260-goog
+> diff --git a/kernel/unwind/user.c b/kernel/unwind/user.c
+> index 90ab3c1a205ef..fe4c1726e23a5 100644
+> --- a/kernel/unwind/user.c
+> +++ b/kernel/unwind/user.c
 
+[ ... ]
+
+> @@ -26,62 +37,208 @@ get_user_word(unsigned long *word, unsigned long bas=
+e, int off, unsigned int ws)
+
+[ ... ]
+
+>  	/* Get the Canonical Frame Address (CFA) */
+> -	if (frame->use_fp) {
+> -		if (state->fp < state->sp)
+> +	switch (frame->cfa_rule) {
+> +	case UNWIND_USER_CFA_SP:
+> +		if (!state->sp_valid)
+> +			return -EINVAL;
+> +		cfa =3D state->sp + frame->cfa_off;
+> +		break;
+> +	case UNWIND_USER_CFA_FP:
+> +		if (!signal && state->fp < state->sp)
+> +			return -EINVAL;
+> +		cfa =3D state->fp + frame->cfa_off;
+> +		break;
+> +	case UNWIND_USER_CFA_SP_INDIRECT:
+> +		if (!state->sp_valid ||
+> +		    get_user_word(&cfa, state->sp, frame->cfa_off, state->ws))
+> +			return -EINVAL;
+> +		break;
+> +	case UNWIND_USER_CFA_FP_INDIRECT:
+> +		if ((!signal && state->fp < state->sp) ||
+> +		    get_user_word(&cfa, state->fp, frame->cfa_off, state->ws))
+> +			return -EINVAL;
+> +		break;
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +
+> +	/* Make sure that the CFA is word aligned */
+> +	if (cfa & (state->ws - 1))
+> +		return -EINVAL;
+
+[Severity: Medium]
+Should the CFA word-alignment check be skipped when signal is true?
+
+Later in unwind_user_next_common(), the alignment check on new_sp is
+guarded by !signal, but this check rejects cfa unconditionally.
+
+For signal trampolines using UNWIND_USER_CFA_SP_INDIRECT (such as glibc
+x86-64 __restore_rt, where CFA holds the interrupted RSP and FP/RA are
+loaded via old_sp), an asynchronous signal arriving with a misaligned SP
+fails here and truncates the stack walk at the signal frame.
+
+> +	/* Get the caller Stack Pointer (SP) */
+> +	switch (frame->sp_rule) {
+> +	case UNWIND_USER_REG_SAME:
+> +		new_sp =3D cfa;
+> +		break;
+> +	case UNWIND_USER_REG_VAL_OFFSET:
+> +		new_sp =3D cfa + frame->sp_off;
+> +		break;
+
+[ ... ]
+
+>  	/* Make sure that stack is not going in wrong direction */
+> -	if (cfa <=3D state->sp)
+> +	if (frame->ra_rule =3D=3D UNWIND_USER_REG_SAME) {
+> +		if (!state->ra_valid || (!signal && new_sp < state->sp))
+> +			return -EINVAL;
+> +	} else if (!signal && new_sp <=3D state->sp) {
+>  		return -EINVAL;
+> +	}
+
+[Severity: Low]
+Can signed offset wraparound bypass the monotonic stack-progress check?
+
+frame->cfa_off and frame->sp_off are signed 32-bit offsets decoded from
+user .eh_frame tables (such as DW_CFA_def_cfa_sf or DW_CFA_val_offset_sf)
+and added to unsigned long bases without overflow or underflow checks.
+
+If state->sp or cfa is smaller than -offset, the addition wraps near
+ULONG_MAX and satisfies new_sp > state->sp, storing a wrapped address in
+state->sp instead of returning -EINVAL (for instance when only new_sp
+wraps via UNWIND_USER_REG_VAL_OFFSET).
+
+On 32-bit compat tasks (ws =3D=3D 4), adding a positive offset near 4 GiB
+similarly crosses the 32-bit address limit without being rejected.
+
+[ ... ]
+
+>  	/* Get the Frame Pointer (FP) */
+> -	if (frame->fp_off && get_user_word(&fp, cfa, frame->fp_off, state->ws))
+> +	switch (frame->fp_rule) {
+> +	case UNWIND_USER_REG_SAME:
+> +		fp =3D state->fp;
+> +		break;
+> +	case UNWIND_USER_REG_OFFSET:
+> +		if (get_user_word(&fp, cfa, frame->fp_off, state->ws))
+> +			return -EINVAL;
+> +		break;
+> +	case UNWIND_USER_REG_FP_OFFSET:
+> +		if (get_user_word(&fp, state->fp, frame->fp_off, state->ws))
+> +			return -EINVAL;
+> +		break;
+> +	case UNWIND_USER_REG_SP_OFFSET:
+> +		if (!state->sp_valid ||
+> +		    get_user_word(&fp, old_sp, frame->fp_off, state->ws))
+> +			return -EINVAL;
+> +		break;
+> +	case UNWIND_USER_REG_UNDEFINED:
+> +		fp =3D 0;
+> +		break;
+> +	default:
+>  		return -EINVAL;
+> +	}
+
+[Severity: Low]
+Are UNWIND_USER_CFA_REGISTER and UNWIND_USER_REG_REGISTER meant to be
+handled here?
+
+user_cfi.c translates DWARF_CFI_CFA_REGISTER and DWARF_CFI_RULE_REGISTER
+and populates cfa_reg, sp_reg, fp_reg, and ra_reg in struct
+unwind_user_frame, but unwind_user_next_common() never handles those
+rules or reads any of the *_reg fields.
+
+In particular, when .eh_frame emits DW_CFA_register for the frame pointer,
+CFA, caller SP, and RA have already been recovered, yet this switch
+returns -EINVAL and truncates the walk instead of degrading fp to 0 as it
+does for UNWIND_USER_REG_UNDEFINED.
+
+[ ... ]
+
+> diff --git a/kernel/unwind/user_cfi.c b/kernel/unwind/user_cfi.c
+> new file mode 100644
+> index 0000000000000..c470025b428f5
+> --- /dev/null
+> +++ b/kernel/unwind/user_cfi.c
+> @@ -0,0 +1,404 @@
+
+[ ... ]
+
+> +static bool lookup_vma_elf_base_locked(struct mm_struct *mm, unsigned lo=
+ng ip,
+> +				       unsigned long *vma_start,
+> +				       unsigned long *vma_end,
+> +				       unsigned long *elf_base)
+> +{
+> +	struct vm_area_struct *vma =3D vma_lookup(mm, ip);
+
+[ ... ]
+
+> +	target_file =3D vma->vm_file;
+> +	{
+> +		VMA_ITERATOR(vmi, mm, vma->vm_start);
+> +
+> +		while (steps++ < USER_CFI_MAX_VMA_STEPS &&
+> +		       (prev =3D vma_prev(&vmi)) !=3D NULL) {
+
+[ ... ]
+
+> +	/*
+> +	 * Resolve the executable VMA and its base ELF mapping (pgoff =3D=3D 0)
+> +	 * under mmap_read_lock, then drop mmap_read_lock BEFORE any faultable
+> +	 * copy_from_user() calls.
+> +	 */
+> +	if (mmap_read_lock_killable(mm))
+> +		return -EINTR;
+> +
+> +	found_base =3D lookup_vma_elf_base_locked(mm, ip, &vma_start, &vma_end,
+> +						&elf_base);
+> +	mmap_read_unlock(mm);
+> +
+> +	if (!vma_end)
+> +		return -ENOENT;
+> +
+> +	slot =3D state->cfi_cache_next++ % ARRAY_SIZE(state->cfi_cache);
+
+[Severity: Medium]
+Won't acquiring mm->mmap_lock on every VMA miss cause contention under
+deferred perf callchain sampling?
+
+unwind_user() allocates unwind_user_state on the stack and zeroes
+cfi_cache[4] on every call, so every deferred perf sample starts cold.
+With UNWIND_USER_TYPE_CFI tried before FP, each sample acquires
+mm->mmap_lock and re-parses ELF headers for every executable VMA.
+
+On multi-threaded workloads, this creates cross-CPU contention on
+mm->mmap_lock and stalls mmap/munmap/mprotect writers, and a 4-slot FIFO
+cache thrashes within a single walk crossing more than 4 DSOs.  Per-VMA
+RCU lookup or an mm->mm_lock_seq-validated cache would avoid this.
+
+Separately, in lookup_vma_elf_base_locked(), vma_lookup() discards its
+maple tree cursor, so creating a fresh VMA_ITERATOR for vma_prev() does a
+second root-to-leaf walk for every -z separate-code binary.
+
+[ ... ]
+
+> +	err =3D find_user_eh_frame_hdr(state, lookup_ip, &hdr_uaddr, &hdr_size);
+> +	if (!err)
+> +		err =3D dwarf_cfi_unwind_user_eh_frame_hdr(hdr_uaddr, hdr_size,
+> +							 lookup_ip, &arch, &row);
+> +	if (err =3D=3D -ENOENT && lookup_ip !=3D state->ip) {
+> +		/*
+> +		 * A signal trampoline without a leading NOP has state->ip at
+> +		 * the exact start of its FDE, where state->ip - 1 misses.
+> +		 */
+> +		err =3D find_user_eh_frame_hdr(state, state->ip, &hdr_uaddr,
+> +					     &hdr_size);
+> +		if (!err)
+> +			err =3D dwarf_cfi_unwind_user_eh_frame_hdr(hdr_uaddr,
+> +								 hdr_size,
+> +								 state->ip,
+> +								 &arch, &row);
+> +		if (!err && !row.signal)
+> +			err =3D -ENOENT;
+> +	}
+
+[Severity: Low]
+Does this retry unconditionally double the lookup cost on every non-topmost
+-ENOENT frame?
+
+For an ELF binary with PT_GNU_EH_FRAME whose function lacks an FDE (such
+as hand-written assembly or -fno-asynchronous-unwind-tables code falling
+back to FP), this repeats the full O(log N) copy_from_user() binary search
+and CIE/FDE decoding for state->ip before discarding non-signal rows.
+
+When lookup_ip is not in an executable VMA, find_user_eh_frame_hdr()
+returns -ENOENT without caching, so the retry also re-acquires
+mmap_read_lock_killable(mm) even when state->ip - 1 and state->ip are on
+the same page (or when state->nr_signals >=3D UNWIND_USER_MAX_SIGNALS).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207212625.1532=
+012-1-irogers@google.com?part=3D3
