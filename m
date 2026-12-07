@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660170;
-	b=Jkwuzt4SNy+IvRuwEFp18pjT3gP76fzn1J7hHkGdIhKLavfmwUcGs08Dn/roepL5+Ve5
-	 FleJ4OyFLA70zz2AkKcVMTg5+g35+EGi+4XycKkDlfoaTcoyOfp+wm2rTZ6szFMgI2+36
-	 90YSHTuqrtjKu1VVIwAbtkKH5ho+PcI1Vw09lIQ7CfUnFIb/23BVGdzvgrgGh6UZ6FOCD
-	 SXdGwW7bAYfWqY7pOAU1Iyj+qtP8RtTL6X8JLnWIZP7BwEm/hEqqINiyng0Y28wWzZSzT
-	 hDDMEUlzx9eYxfw5W8axlRnXk4Gfkx55uCOuebH9gEyOZamuPNLwQkVwjYv12uQOLqQ==
+	t=1796660171;
+	b=1hrh8DmO8YCzSKDgUW9y1NMQVm0cETe76s/+rpOQQLLL+h1ZblER1KetDm2pvySBjYJ5
+	 wZmCub/FF0U+kF4E32JSLz71URvE0719KDMhVRzGFDy5yDy/gjPsL7lmFXZnQcCFKx9gB
+	 bNoRmryf8hiFbwbjM2XTa9lYHebNkvP+Y+AURu+QwgdKLPUOGL3ZGZzi1CZXqFt/m57c1
+	 woNVR0Y3PZoiN7hlBcet1FyrjdLdU3Tj3o17ynzYAAH/xJImPmFVwtUDmop9B5xPKHtnG
+	 Ybn+nEWPXT/t3kYx/nP2pNquWADLMtVU2UG41Cx+E/vmMUPpw8WPGQwJPzmKify7YDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660170;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660171;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=58UBh584PpBotdIo4524OBGK5IkaZlajOBmvdFESBxc=;
-	b=ydUr0f1JsZBCUGCcmMdNFcZXi1vZi/Imim8H11sIRUEzsT2+BpzLjhDoqap1jXLYjoXj
-	 XjkVlDv3xwd9QPkQfuOrDhlW0gdsgCRq+9dCwvr16womY3a4tK3zApiXC/WbJQe7CPUwu
-	 yylxs+D6hsGTvV9dA6l1Hj/FqOGzp8UCjdinAUZ4oPr7EVmYELbtvIMwfsdS1+tdbs5Ht
-	 L4xbTxW4O/pB/orMBoNXP9tBexjSRU6USQFlAtKjVLHwJKy2rpMZY9QJpPmXFIjYGrNmd
-	 n3oM8G5lE8rw5sM0dXT8Ri3hf4oMYoxnQszSAQ0ASg77qAJ5dOOcJ0h8SG6TO6F8YCw==
+	bh=t10gTufazDneMU3Znfab2vEGosinkdp/bc4UVZ9CghM=;
+	b=KdMfgCQVwm0g+D5gobP3Pr3A9Ov9EGEB+ldtqvL2YrIBlUo+4TB/MVrso6DNQq6PYTQv
+	 pz6kx6pFyhjQv5eJITKWM4e9AHFykc8Nk1hiRqZbTbMBo4nbkBVpTerOOm7nMdWWPn3R+
+	 4/BN/6UcEKf0ChbZbPIVXTgLhvLmqgQW0j9mhqUOHZxRM0eWVTHioBX+hhwug9uNMXFEe
+	 uWUHlb38Tik69N7Rg097KEfg/8bXCOqFl/g8QzQiApaWf+wy0IuVh7PhF723cSshG3Qvv
+	 i9w9qDoTpZzqGjNMD5IfjSX50NquZ9zRK95VojSmMXKGLVlxCze7MomD+j3/a8Tb8eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BFRr43HI;
-	arc=none smtp.remote-ip=209.85.128.174
-Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vP+hoVix;
+	arc=none smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC5A6606A336
-	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 16:16:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC5A6606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02C17606A681
+	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 16:16:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02C17606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BFRr43HI
-Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b3402105b9so22668247b3.0
-        for <linux-perf-users@vger.kernel.org>; Mon, 07 Dec 2026 08:16:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vP+hoVix
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b595601695so31019807b3.3
+        for <linux-perf-users@vger.kernel.org>; Mon, 07 Dec 2026 08:16:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796660169; x=1797264969; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796660170; x=1797264970; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=58UBh584PpBotdIo4524OBGK5IkaZlajOBmvdFESBxc=;
-        b=BFRr43HIBUoqA4tFDFvkMv2hmkmf029qb8xO8fHQ78N0bRXs+9Kj+3WxDlNcv8n2tK
-         CN62Bgea+vI6nfhBnhdvwv+IKTCDBmQDjkbYwZeGVpZZvUdhVHHdKwPr9mpSBk8Bbgqo
-         nd9ZssvUqEo6JMSIqt4K0Ug6OcrI9UBcRgAwoOz9oItGDlpUSMVEp8GXI6g1u8miju85
-         0nQaGDpKBaY4q6gN1a0zwARcAo01EULE13Wwj47XxhPYBpFSgsrQ/ZCM5eYHMWrBLvxo
-         E4op34Q/ZIE3Jc3eETeoeCSfcnYDep+X40VHjgOX65OzrGCx61U2/TV3IjuHQejkek5M
-         nRhg==
+        bh=t10gTufazDneMU3Znfab2vEGosinkdp/bc4UVZ9CghM=;
+        b=vP+hoVix8YdH706QhDleDcn19uF5vbLat2YXfeQKuT2egljBF74DaJfrC46aB7MJpf
+         ip53Hn6XQd+7jL14bmf8F8OoY5NuMvIinB6obQaSJEXpuogN4RIREjxcZ9LqqFLdYHpW
+         VHBtTe9dIVPmp8HIFpMUCKJpaJbxM3upAQi2QW0PIP9PZVaC4N+9+JVUyrJ+F3mGA8Cs
+         fBLSa41/UIEdo+XwSiosBFFu0kD9EnJQIW4RIvDS+hX8ZFk8hR+tdLrBzhfk6raYPe4D
+         7ev459AEszwduoBsHEnatdcCoD/7f4zTpuf2kSEVgrFWpwn6zzXIbcky897jva0M+wnX
+         uV+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796660169; x=1797264969;
+        d=1e100.net; s=20260707; t=1796660170; x=1797264970;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=58UBh584PpBotdIo4524OBGK5IkaZlajOBmvdFESBxc=;
-        b=XoFRWO/u06uXJWMUk47CQlv41CnLHKs19CynxcbkHOjrPD2KDmOfoYu78hE2MBoePg
-         Xb2zVwxLW+PXH6vF7Ay0SX6PqK87+QahvrRWuAtDlaU0bE3diWt+mIT0rcKZUfo8rdqH
-         Ghttn3GEs/rQ0SllK3398pOEAE5p0clFANbPtE6VDt3YYVhC/k/n5admDlHhiyjMedY+
-         yOjMAWVJHjJ46VTn2dg2uVRrsEYB/tyZxakcvUMTG+snl0i6woN1pKLhrY9dcyNpVWPM
-         R3AmUqASVwz78Y4PRdhvOwuqZFeUAVyMUe7BDrYUJC1STlKYsut9EVMv04VbzLavHhKk
-         XOAA==
-X-Forwarded-Encrypted: i=1; AL+hErHGIJstPG0sLYTfYnc8Sp7WoWy3B7JHTmtk+uNSI5L6MXOAk6WL4Pi6dovHezz7pZLlZv73fVe3SNYpTbdp49pp@vger.kernel.org
-X-Gm-Message-State: AB4q+uE72HE/wGTWaFtQihLnR6jbehMLuLt+Z+c0pnhEHrba6K01eefT
-	6W3/qiv9gKAqbtThQDMkciJvEu4ZwSZQEhmeCmoIiXWwgWGP+7nQkdFm
-X-Gm-Gg: AZFdTZd3TaW5nT3SBkIbFPwt2nWF0aoiUXuWgnojHHGPSh2IQ+ttV6SVH6h9bSHJmFX
-	71K0qJJI+wHwgRkFUjwtxjsgbuj5sAiMkhMv2yqp7JzHpYiApJK90gvn/wVknQNI5qjlj1ZMMSa
-	q7Z44lRRD+KArr2/OgwAchlZmt6JxwV5oReU12RsF/YVc7Zwi7fDnLQfjBEM9KJX/p8D48p1EBp
-	pfH5+N55xeOPg9jCSdgMmBstGGDViNfScpfSOBx+Xq9AySISIVMH8RuTJxznT1YTYDGKIzesanN
-	YwO/Izj3EIiV3fWoWnlvTgRmDZQIjsM0uNidslW1JYSzTtvqi9QqH3/wRnl0hIgrnRCoAVc2ByS
-	36l1KcLzL6ZdFfFb3NnptkI3q597uVw1abma1B+O8s//0BVsUJVdc+PW6sJqb59ukYbtrwgM8Au
-	2Yv7wALzapjUquoPilhkyDweIqt/yqLLkWh0D/t4/W6WnfwSienXv9HRHPmq0cfrmlbVmXVgnDY
-	Y3Wf/d+k4T9pJ9khDyy+yU7p+4dIf7U4ixVZhfsuAwrs91v9GaIw3sSEs1Zu3touqtbTbXBCV5u
-	vOemrNaz7jBweSwct3kzJJnj202r8RE9VgvTmSrTywkkBTZypPOVqh7TEUyhK6VP/VibkonUEoD
-	Bs84kcqC3tl4MXsqixnxp95erQu+6P2sufxFJdl0AWHs=
-X-Received: by 2002:a05:690c:4885:b0:8b4:db2c:dd69 with SMTP id 00721157ae682-8b658c1289bmr41569847b3.0.1796660168634;
-        Mon, 07 Dec 2026 08:16:08 -0800 (PST)
+        bh=t10gTufazDneMU3Znfab2vEGosinkdp/bc4UVZ9CghM=;
+        b=s7YxAVRpvlYJH5ZZb7FMUKdyVGyd0rKY+igo8JWIFnVilUWfDz0g9jO2BAwNiVqqJ3
+         UPP9TzYaEVvgGgf9wVtl5u4yA+8YsP2Q+lUrXVENjdQFnQcbGfW1sv9N71P+f2VULMAu
+         8pQIUBQpe+kGD9lLwwMs5iluxjW3gb3T3bamTchKf2gYjlvbRGuU+YGC5eQrPQ7DTzmm
+         UCOoY4NT23OMwfLID1rU3IkUr/4kdeY9AALGQ8gYvyoqKzBqf/tpbMHcWNE2tAYvWs2+
+         peRRskca8XlYkQn4etuVHQfKhr7Roos2YBqYtMtEWa6RuPv/iPsqbZqLDYZUzZUobQxM
+         TqSg==
+X-Forwarded-Encrypted: i=1; AL+hErGMa0ZvSuTiEOGam5x3vwbqxxZUqjVtwN48ZAL9UNnmadG+5s1AsDitv0xyJ8schTV7XOBZdkgclDeCOoYCBiXi@vger.kernel.org
+X-Gm-Message-State: AB4q+uGTSuTHLIHob+2A5ALZQ1zgx3Vma2MjR8TDvzuckUkVwNIlrYpY
+	6zF/YPhCsoaPd/9XJFi//NXfFh/4TfuLS1oTh2QwTHV1bhPQRx+YCHBS
+X-Gm-Gg: AZFdTZd/nkKVnxV7qwIoaabVPBdS7/CWtiYzWLNxnUeJ6vr7PfHspyA+hkHhXQFho4o
+	XziGY/IxiUoslLp35GinVsK/lNaBn3JWW12H5YP+DQNAX8V8qPvdmVggIR4rzzPeWIdtCaufLqR
+	ok6M00EebcawknVdkVTzyM4RLtVuY9eZasbsl9iss8v1yjdclwRHwAMxYSIU/0lPHf4EbUHxoVw
+	vlFxkuq5zk3MaJtBo8GOjvVBDQqBg8Bhb1dSp7EtKXlbVJyT1MN2rgP9+RhAZtCwNhC/03nr7Oy
+	owCSvI0x7Wit11C444eUojE6+ARcHiQY8bExlU2KaWUXJW4nyqTmFXIFzuv7P3CE+QgHqRs53kx
+	g6tnRbStQM6ufFPpGQSE/NOEmW8MQRodmFBcFsVMIyn3wlVBV/1AUO8M80w76DmRZYdylKLY+HU
+	7ziHbelSkiio2ui4v05rMzzqS0oA9CgxVj75ugk/1xUEBZJwQ1CdZ3sOY9xpuiPlKzP3PPncKoB
+	V4g/K5DuxQlyEOUf4DhnUvSM78IRdwzIJTR4dQZbR7oBKy4lHWD9TJdbpUKkpvyrYCqiZnFA3++
+	EfZWHJI/EQ+iQ+gwl6Tq8LtosCjHPEtOzndO+Th2DHAydqh8SuUw3xaeC//avAfvkh2y7LsKX0L
+	aDlAGJ58eVgDa4vw3XyL0qaprV+wP3L0N0Y1TE49hy70=
+X-Received: by 2002:a05:690c:6610:b0:8b4:cb03:c8ed with SMTP id 00721157ae682-8b660d7972bmr40484597b3.46.1796660170043;
+        Mon, 07 Dec 2026 08:16:10 -0800 (PST)
 Received: from codey.elf-ladon.ts.net ([2600:1700:22f5:3930::a])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660dc3662sm48509567b3.34.2026.12.07.08.16.07
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660dc3662sm48509567b3.34.2026.12.07.08.16.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:16:08 -0800 (PST)
+        Mon, 07 Dec 2026 08:16:09 -0800 (PST)
 From: Lalit Maganti <lalitmaganti@gmail.com>
 To: acme@kernel.org,
 	namhyung@kernel.org,
@@ -93,9 +93,9 @@ Cc: adrian.hunter@intel.com,
 	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Lalit Maganti <lalitmaganti@gmail.com>
-Subject: [PATCH v2 1/4] perf python: Add is_kernel attribute to callchain_node
-Date: Mon,  7 Dec 2026 16:15:58 +0000
-Message-ID: <20261207161601.1483420-2-lalitmaganti@gmail.com>
+Subject: [PATCH v2 2/4] perf python: Add clockid attribute to session
+Date: Mon,  7 Dec 2026 16:15:59 +0000
+Message-ID: <20261207161601.1483420-3-lalitmaganti@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261207161601.1483420-1-lalitmaganti@gmail.com>
 References: <20261207161601.1483420-1-lalitmaganti@gmail.com>
@@ -110,56 +110,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Scripts that convert callchains to other formats often need to know
-whether a frame is in the kernel. A callchain_node only has the DSO
-name, so gecko.py guesses from names like "kallsyms", "/vmlinux" and
-".ko", which misses kernel DSOs named anything else.
+With perf record -k/--clockid, sample times come from the given clock
+instead of the perf clock, and the clock is saved in the perf.data
+header. perf.session doesn't expose it, so a script can't tell which
+clock its timestamps are in.
 
-Add an "is_kernel" attribute that is true when the frame's DSO is a
-host or guest kernel DSO.
+Add a "clockid" attribute with the clockid_t from the header, or None
+if the default perf clock was used.
 
 Signed-off-by: Lalit Maganti <lalitmaganti@gmail.com>
 ---
  tools/perf/python/perf.pyi | 1 +
- tools/perf/util/python.c   | 9 +++++++++
- 2 files changed, 10 insertions(+)
+ tools/perf/util/python.c   | 8 ++++++++
+ 2 files changed, 9 insertions(+)
 
 diff --git a/tools/perf/python/perf.pyi b/tools/perf/python/perf.pyi
-index 525d34ed08dc..a206501c85d2 100644
+index a206501c85d2..0fefeeb9a46e 100644
 --- a/tools/perf/python/perf.pyi
 +++ b/tools/perf/python/perf.pyi
-@@ -354,6 +354,7 @@ class callchain_node:
-     symbol: str
-     dso: str
-     sym_offset: Optional[int]
-+    is_kernel: bool
- 
- class callchain:
-     """Sequence of callchain frames."""
+@@ -501,6 +501,7 @@ class session:
+         ...
+     e_machine: int
+     is_64_bit: bool
++    clockid: Optional[int]
+     def process_events(self) -> None:
+         """Process all events in the session."""
+         ...
 diff --git a/tools/perf/util/python.c b/tools/perf/util/python.c
-index abb34776bb83..2a9eb3fccb40 100644
+index 2a9eb3fccb40..4e79b1e6ae4f 100644
 --- a/tools/perf/util/python.c
 +++ b/tools/perf/util/python.c
-@@ -988,11 +988,20 @@ static PyObject *pyrf_callchain_node__get_sym_offset(struct pyrf_callchain_node
- 	return PyLong_FromUnsignedLongLong(addr - pnode->ds.sym->start);
+@@ -5326,6 +5326,14 @@ static PyObject *pyrf_session__getattro(struct pyrf_session *psession, PyObject
+ 			return PyBool_FromLong(sizeof(void *) == 8);
+ 		}
+ 	}
++	if (!strcmp(name_str, "clockid")) {
++		/* The clockid_t of perf record -k, None for the perf clock. */
++		struct perf_env *env = perf_session__env(psession->session);
++
++		if (!env->clock.enabled)
++			Py_RETURN_NONE;
++		return PyLong_FromLong(env->clock.clockid);
++	}
+ 	return PyObject_GenericGetAttr((PyObject *) psession, attr_name);
  }
- 
-+static PyObject *pyrf_callchain_node__get_is_kernel(struct pyrf_callchain_node *pnode,
-+						    void *closure __maybe_unused)
-+{
-+	struct dso *dso = pnode->ds.dso ?: (pnode->map ? map__dso(pnode->map) : NULL);
-+
-+	return PyBool_FromLong(dso && dso__kernel(dso) != DSO_SPACE__USER);
-+}
-+
- static PyGetSetDef pyrf_callchain_node__getset[] = {
- 	{ .name = "ip",         .get = (getter)pyrf_callchain_node__get_ip, },
- 	{ .name = "symbol",     .get = (getter)pyrf_callchain_node__get_symbol, },
- 	{ .name = "dso",        .get = (getter)pyrf_callchain_node__get_dso, },
- 	{ .name = "sym_offset", .get = (getter)pyrf_callchain_node__get_sym_offset, },
-+	{ .name = "is_kernel",  .get = (getter)pyrf_callchain_node__get_is_kernel, },
- 	{ .name = NULL, },
- };
  
 -- 
 2.56.1
