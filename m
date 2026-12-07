@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680297;
-	b=FHXtwd4G2/raH16pohHbhQLYK3u+qYuLS62S3GRNueYdAu40JFfn+SI1GiMsJCvf+Fhz
-	 f1Xkb6plx69xtNLdz2fck+gmvte43i6oT3NaXMqvO9sCfx8BTTD9IiLwNJUjZ3BwGjm8g
-	 9zjf0ApwrGTNjMhW+GckYFN3FfColYny2ebDLjFHrVBIkFr163UXaDSjiLr3h4rPaEMPA
-	 oRVStWEZUVpECrwX4vSnedMW7WlknLvTz+JgQr1cFn/hgellv4oiOXdFj+a/OT4vZAmbb
-	 448lf/J3rVkZWAMof2GtuLwWR1/f4eX07BYCCPSpPFcvCsdBznvt59/tclCe/9XAF+Q==
+	t=1796680299;
+	b=1oaatBcwCmHQbN3+eV+ISERyPIUap1yfbJ1SGrjsp8w9AaemJs8MrN95HVOA2MPBp/Y6
+	 Twam7DjdeCikFWcCSlYWe7n5OBINf3j5bPR/AY3/lFyp2Cd5y0YqtN2rJD/t4ixSvePDN
+	 akdx73LXaq1lDEVLLVNgsd1RXhoa910ewayzp234xeuOAh+e3+TaIaM0oD68rt4ovTjOU
+	 SfSEftLX7CzKljqmmQa4HW3oyWXcheomFhqrhrAFid8IaS6AOJ2pLqv0zSCK+BJ2c8CQn
+	 NdOPR5X8ED0rL7Jyn/kUmbEoeothzMFI+6DHo5IXrn17j7340QFzWy0cpK/lAuClzvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680299;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=+YqvvfKBSWSoI++gO6eyPw5/K97dsI4H3442tB4aWZY=;
-	b=b3z4cTcBGU4b1w/h2befT45BWvQNYM/Nu922ksjembdeDs2Z4T+6Lv977qYuebwbCD6r
-	 YGhdTKYvToH4pXaHlkwc97W7F1n79kyLhhgA3w/o+54l6QkcLZi7ZyaS15Jf1iBDEKYQK
-	 SAnsK7Wy8j6cSBznuDxh/ojbRi/Sv80LWpw2X2eYKPu1kE7hMKuyjtiSC/lODjU0EFZID
-	 QZ+boqgBRNkrOzq1t3WRum/2J2/I4iYeOFzx41My9T9Oy+Sj1A4HROEJncYJ4oQTShZQp
-	 qva+vciD17Ec2Z26yJNuBxm6TZV9rZKamJx9sZ921dP2/NzpRuZx+sFGwPfteUb46OQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=Nyhf6TScoq3kowAOHo1c8YGgpCXa1WOg28wvpQSP6kE=;
+	b=eTJgDSlB5au3g7sDNVvSLR98hsTUxQjQHcEpBPyO8Lw+IsVzcFrBV2YXAl4aa+sfp7vR
+	 o6Bnaewumsk2mb9D5iHlCQ/g3sQ5ivSYpxv1JAOf9UboxD5ZET2EzwbbMGj+2Sq2NHn7O
+	 IKFBXhL9ZajJD8ihZsfR1OZ0C7VYsAxdVWUiGED54w2nPC1le/pNXzL+n+uEzb5L+kCvS
+	 LcB4R4ZjOccDP12MkSiB2KaeOU7i1i/vocK6lLlslw3BSokIeM7wAkPSVM5jHa8XQaKKm
+	 yYZpBMHpMZRYjHYYlfI0JrAmzjsSagr6fJ37E77OdE8K5DcDXSb2fN7HLH/ZU9L0JOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TNlq5daO;
-	arc=none smtp.remote-ip=209.85.160.71
-Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q6XUNBnP;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03AE5606A31C
-	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 21:51:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03AE5606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D179606A33C
+	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 21:51:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D179606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TNlq5daO
-Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-4cf8e45c10fso4205985fac.3
-        for <linux-perf-users@vger.kernel.org>; Mon, 07 Dec 2026 13:51:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q6XUNBnP
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-3425098ae4bso242351eec.0
+        for <linux-perf-users@vger.kernel.org>; Mon, 07 Dec 2026 13:51:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796680296; x=1797285096; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+YqvvfKBSWSoI++gO6eyPw5/K97dsI4H3442tB4aWZY=;
-        b=TNlq5daO84snxa7Mwj+db1C3pBDPRylQ5Ll2RJwHWBxMd4px08ujADvLce8w427rqJ
-         FjD3zXaJ/62J1Z/7RYUFNE+7L684zAn5o2YsPPscY8fOteXthoZoYJ6bLGo9dPhEQFF5
-         Ptp+tL9JrL/KzwtAU4I35ayJjEbo71h+FJTw1osLdpIAKz/JGTb029kn0iLx/W3gZPuq
-         4QOg8H5k7a0k3dRkzz73Xjkb5/NrKvQ1Ov60F0PSCPSPSjBPgQmOtFIUf+RVLKtjM84u
-         NSl2Zr9wxo3BcUQQpX45/yQr0fXfezbtH1V37NjBMfdZiOG5I9Gy2vZ+Pr5Z5Hzxq3P1
-         mhEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796680296; x=1797285096;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796680297; x=1797285097; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+YqvvfKBSWSoI++gO6eyPw5/K97dsI4H3442tB4aWZY=;
-        b=0YRmJPhSW3G9Jk9wdSjI9wdjAYO4EnIWXuWvA/drqA7tUlq9+ZZg9Gp4CMYrj6Nnd2
-         uOtya65GMrN2zNmh2XFSsNr555aYp36VAfTBRkOdTZ94//oZazZGZ+LLO8yrchmwDf/M
-         s3rtYqOVZZQPDip6NDZkBZGOXfF8vZYnS9AVGE1dOgs7eRK2G3NEiHZLC5TF7J/QdYQV
-         wR2HcWIwiFYvy4WjNGgYKGY0rrIrX70Hy2XQqR8Qy1skzvrLDFOiChHTS8N89Um3mzEj
-         F1izOIwVhMQ96k1GTvPNlLHoxeV4aZ9RkPMzX4tURqL+kqNkwZPiND6TTLk6AVfpdzFp
-         oelw==
-X-Forwarded-Encrypted: i=1; AL+hErFwYtM3nyLovcSC4o5BpNOZTrkR/W7G3XpMIyeCrM4uSVN6bkAkjeVFBMtFNW/rKD+QmRo/ICbhfTfTbUWpx1/i@vger.kernel.org
-X-Gm-Message-State: APuU4Z8eMUJdOdsf5mmgdnZfJBwKi9mvvwPqzVREB8YopDeN3rwy6H4G
-	KhIYX+x+voIRm9Z953wYgEtAAnbfktYbIIz70cAiIDiBx2SNXAC+faFY6St2cPUa/jyP5X79uKh
-	tQrQ+yXoejA==
-X-Received: from oacqn18-n2.prod.google.com ([2002:a05:6871:ecd2:20b0:4a2:551a:38b2])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6870:7d1c:b0:475:e235:8fc
- with SMTP id 586e51a60fabf-4e3d6614cb3mr9399369fac.26.1796680295642; Mon, 07
- Dec 2026 13:51:35 -0800 (PST)
-Date: Mon,  7 Dec 2026 13:51:30 -0800
+        bh=Nyhf6TScoq3kowAOHo1c8YGgpCXa1WOg28wvpQSP6kE=;
+        b=Q6XUNBnPFmobhzWY7CEr+1YgMWHxj9dO6GEGOHv/L7VjXnGlTw/P0TbsHA8d/RcKON
+         EIiD5D6qeuNi8VfB4Nc5GxOhTvGME3N1gT2AWt21FUaQC3k81ZnjgZyKqclW7X/liVZb
+         5V/NmTtxB7jqSdQwJciblpxNq8WLk614oYwl4vKseL008PXJOxaRdVDKDVwIAfuasVda
+         s+0hIrYXYo0cWaCvhEvxU7ACHoCIZZ+pEqEhiq3XkmncEraFWTCNxjJnNod8qWLUQqGt
+         b9Is1Arx74x7+TOkbK0HBYMkp5Skc3YdsRiflrO4Po/q+nb6OzEMS5l+aG1Fmg7x8+5Y
+         JNyA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796680297; x=1797285097;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Nyhf6TScoq3kowAOHo1c8YGgpCXa1WOg28wvpQSP6kE=;
+        b=PVJCU84VtMazoIlw80R6FjByWtZI51aiZEe+cwQPWqJcvcYQ/UugJS9ISyM1/4cjus
+         AMxl8+DxIxxXBY4YZgR0Mj+oW0TURp9tvFpDpfrXWK3GkSyR/3+TLbJ1PCPDh9XaeJo1
+         Y4927SpQ/nh0xoLHWcE1yGmFxDHXWH1hv4nqV30ANioX+PemT2JILZ4hgybySYaINjB6
+         ETiVPBEVbuigBUVwAhCjw5ml1tSKs/tkL76+DLjY//XvFr1P2lstMeG3rKsBHzphLGfr
+         DFUoTT7gYdS2u9ibhOXvQXUuZlJe1g2pwdPaVPEOF/Gm8t2T/VgTSJiIDNVc8vQrxG9b
+         vyBA==
+X-Forwarded-Encrypted: i=1; AL+hErEEhat2sLs6L3C+jmq6y35YJWiXvauG/of/YZOvr9tzAwkvfRmsTwkCqIc5udyZ+g7wILum/EtjC7eDofs+j3u2@vger.kernel.org
+X-Gm-Message-State: APuU4Z/dSWjj2WWPrOkwyRHc3Y7Wa1uRJBC+qJNzeAu99gMStl3GSt2C
+	MnN0ushsFolubBJOuKVOotc+wDxSnRPBIn6Vi71b1oXPLMLcf0bWD/wUZyDaYzmRA7IBc0tp288
+	KYwoEh3AxaQ==
+X-Received: from dlgp4-n2.prod.google.com ([2002:a05:7022:b144:20b0:1a7:58c6:c957])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:296:10b0:1b4:facd:5311
+ with SMTP id a92af1059eb24-1b5f37ff8e1mr672761c88.8.1796680297283; Mon, 07
+ Dec 2026 13:51:37 -0800 (PST)
+Date: Mon,  7 Dec 2026 13:51:31 -0800
+In-Reply-To: <20261207215132.1626163-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -76,10 +79,10 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261207215132.1626163-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261207215132.1626163-1-irogers@google.com>
-Subject: [PATCH 0/2] perf test: Fix missing lib JSON install and undefined
- header metadata
+Message-ID: <20261207215132.1626163-2-irogers@google.com>
+Subject: [PATCH 1/2] perf test: Install tests/shell/lib/*.json in install-tests
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -90,53 +93,35 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Two small follow-up fixes for pre-existing bugs in the perf shell test
-infrastructure uncovered while reviewing the perftool-testsuite
-structuring series:
+The install-tests target in Makefile.perf installs tests/shell/lib/*.sh
+and tests/shell/lib/*.py, but omits
+tests/shell/lib/perf_metric_validation_rules.json.
 
-  Prerequisite series (needed for patch 2's base_report/test_header.sh):
-  https://lore.kernel.org/linux-perf-users/20261207025812.925633-1-irogers@google.com/
+When running stat_metrics_values.sh via 'perf test' from an installed
+perf tree on an Intel system, perf_metric_validation.py tries to open
+lib/perf_metric_validation_rules.json and fails with exit status 1.
 
-1. Install tests/shell/lib/*.json (perf_metric_validation_rules.json) with
-   mode 644 in Makefile.perf's install-tests target so
-   stat_metrics_values.sh works when running from an installed perf tree.
-   This patch is independent and also applies directly to perf-tools-next.
-2. Define and export MY_HOSTNAME, MY_KERNEL_VERSION, MY_CPUS_ONLINE, and
-   MY_CPUS_AVAILABLE in common/settings.sh (matching tools/perf/util/header.c)
-   and escape/anchor the header regexes in base_report/test_header.sh so
-   the header checks actually validate the recorded metadata instead of
-   matching field labels alone on empty variable expansions.
+Install tests/shell/lib/*.json with mode 644 alongside the other helper
+files in tests/shell/lib/.
 
-AI Coding Assistant Disclosure
-------------------------------
-Per Documentation/process/coding-assistants.rst and
-Documentation/process/generated-content.rst:
-- Tools used: Sashiko automated patch review (which surfaced both
-  pre-existing bugs), Gemini-based AI coding assistant (Jetski),
-  scripts/checkpatch.pl, and shellcheck.
-- Summary of prompts and assistance: The assistant was prompted to
-  investigate both Sashiko-reported pre-existing bugs against
-  Makefile.perf, tools/perf/util/header.c, tools/perf/util/cpumap.c,
-  common/settings.sh, and base_report/test_header.sh, draft the fixes and
-  commit messages, and prepare this cover letter.
-- Affected content: Both patches and this cover letter were drafted with
-  AI assistance and reviewed and signed off by Ian Rogers.
-- Testing: Verified with make -C tools/perf install-bin (including
-  shellcheck-tests), confirming tests/shell/lib/perf_metric_validation_rules.json
-  installs at mode 0644 with identical installed vs source-tree
-  'perf test list' output, live positive/negative header regex validation
-  against real 'perf report --stdio --header-only' output, shellcheck -x,
-  and scripts/checkpatch.pl (0 errors, 0 warnings).
+Fixes: 3ad7092f5145 ("perf test: Add metric value validation test")
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+ tools/perf/Makefile.perf | 1 +
+ 1 file changed, 1 insertion(+)
 
-Ian Rogers (2):
-  perf test: Install tests/shell/lib/*.json in install-tests
-  perf test: Define host metadata variables in common/settings.sh
-
- tools/perf/Makefile.perf                      |  1 +
- .../tests/shell/base_report/test_header.sh    | 19 ++++++++++++-------
- tools/perf/tests/shell/common/settings.sh     | 17 +++++++++++++++++
- 3 files changed, 30 insertions(+), 7 deletions(-)
-
+diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
+index 1b2592e7f880..c8acaefb0c16 100644
+--- a/tools/perf/Makefile.perf
++++ b/tools/perf/Makefile.perf
+@@ -1000,6 +1000,7 @@ install-tests: all install-gtk
+ 		$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/lib'; \
+ 		$(INSTALL) tests/shell/lib/*.sh -m 644 '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/lib'; \
+ 		$(INSTALL) tests/shell/lib/*.py -m 644 '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/lib'; \
++		$(INSTALL) -m 644 tests/shell/lib/*.json '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/lib'; \
+ 		$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/common'; \
+ 		$(INSTALL) -m 644 tests/shell/common/*.sh '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/common'; \
+ 		$(INSTALL) tests/shell/common/*.pl '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/common'; \
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
