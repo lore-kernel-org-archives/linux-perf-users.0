@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659564;
-	b=T8g/QezKwCtch4Z4qN10QEiuPO5OPnrr9lp/WXFrBCYKU9Q8R0gFOg59Cpl+f3zBdO3O
-	 712LwZZqy55J4PuRfnlBxoTMUKaqZPhrDuo/CZXpIE4/572FjRF8wYCqEhin6zycIKWfP
-	 5idMqz1D1ji3mQjNE3GQN1E96Hko7sHaJbh98mQWQPdo2LxgkCnCEXv78xG3w5/gZ2Feh
-	 JLnxpsBWBXKdPF6C8nDq0rwFFqVcT+NpLqq94foGLY9TRexxt76VxD2cJojnib5Mw/+8a
-	 /sWlTKLJWHl/lmTaq0Ej1XUbG+mVKBVkF3+sy+drtch6tgv/g8O5o4kd1ihevKzurig==
+	t=1796660168;
+	b=sUCoztfceNmpaVpuiSgCfr27vs4KZSOtErtdWSAOuyMLfUNJZnDsEQShLrnDoDv1D2Hm
+	 IIDZsz5GLFqwBH0+Tzio+5Al8AqPS9xoqqV875APmjFl0Wq4Vzwz0GiIHOCwAhc3J7zCs
+	 mBAQZeStSbkYVnkbltdkLvrj3nSBFyfwjhgZ80oB+Sl/VI2nYH5oxsnDeUIAFPvFKjpHS
+	 AT9Nr6Hy/0FsBBCpfhRByhFLT566pd5Lvc8Y4O1L6UdUWX18NkqBon+8X7kw7o2bHHKpC
+	 3m/0ilu9tvOi+X+5CRyg16OixKm65QZv5VLClUHKfuEKKl5PxgcNoL+jLRxzoOgcfng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659564;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660168;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=L4lLLvgeVr9Z+cn1hqDzlV7HUdmw6RbhXQ5zES+qymA=;
-	b=hbXbKBu7AKBIMDlrzgooTjMuJZZ86/SZvChVCDbZsiiFsnOYAwAqSBkK4sftn54G/cXU
-	 M0TcE4XOBtMpi9inwGBnvPgv1RXnE0N2HurQg8NXfQCAkSYn1dbeGUDIR1FX+Oz2QTg/q
-	 DtZ4NXH60MG+7Z9gz74aMO9T+gkuYeCDY/tUJKP/DgB7w3U0ikQY18YSV2JY8N4J1bI8T
-	 FfDMLUbCdvgy/nzjstoTBC+v23vVnJ8AkL/1O3GOvJ10hOMVSTQWKxre/nroo78y/Iixz
-	 wslVggGyiFbMbrxlP4v4+5peSRT4j+kPgYycaAGkLBv1g1wIequeRuvq7UOwf62yt+A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LcqyNPAKcsy/SsYXM/8DqABOFbZTX1vSeVre/BrTJBw=;
+	b=24TaGzOaEvyS1+9ZYEw2JbikKRW18AHsafSPnHZTNQ+natsYsxFtns53sr9e1OLbdFCL
+	 TmF8PM3cq93Tc9vhpDWqKahYpY8qus0u8oGziJ+cAhsEbfwMOnaihD6PRuhT/GHegMKYH
+	 s7XY69C5wy/OcWzy7in0KEYlEVz253pqO+6Oo82MobnHRzS/ubPSLpdre0AlhuSB3q8cq
+	 Abs6U+MWo5QNIF3Kk3K3LWfCEBjjCW6KAWa23io1GL9iuWyyEn8fqpsURsaW0xYDCdauq
+	 cVSlsxq6jd9p1qdx1/hR+8gC0wD3/mRA8VQlHCNI8Mc2LzPiddVLIB+ZL4h9SCl34Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=btp2xIB7;
-	arc=none smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YYXBZJEo;
+	arc=none smtp.remote-ip=209.85.128.170
+Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1263E606A31F
-	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 16:06:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1263E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2467B606A322
+	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 16:16:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2467B606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=btp2xIB7
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b4ea3c5afaso23496127b3.1
-        for <linux-perf-users@vger.kernel.org>; Mon, 07 Dec 2026 08:06:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YYXBZJEo
+Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b4c2da74c0so18670717b3.1
+        for <linux-perf-users@vger.kernel.org>; Mon, 07 Dec 2026 08:16:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796659563; x=1797264363; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=L4lLLvgeVr9Z+cn1hqDzlV7HUdmw6RbhXQ5zES+qymA=;
-        b=btp2xIB7rrLYE04IYZm9SubLvQSEK8OzQ7IMgV6IdlxRbAVcixP5P6YRtqYRF4R21n
-         K93U4BAx3ZQ0sQ76jWvl4ysln5aCZ/EOe0Jjkg/Dk1GGF5jbbeeD4hA1D9s0zzJdUeSX
-         Fv4G2ICBSSrKcR75mrG+8s01fCGulI7DlOIrG5soe8qHe1hZK/9OaObC1mAzw133JGHM
-         Z3wmPHfM58H5jDSp/cPdHUCnH2XgbA4VG6MbvP0owauC/ZgkSPG2FWuNmIES8P+Ts0IA
-         o2XNhTSIPjXysZ04Ui3rGVWYyUSahcXhIIPSNcGl48N4hR75ecJSUTjid+hdNBHVjmYV
-         Tm5A==
+        d=gmail.com; s=20260707; t=1796660167; x=1797264967; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LcqyNPAKcsy/SsYXM/8DqABOFbZTX1vSeVre/BrTJBw=;
+        b=YYXBZJEolqBU7ZRB2N7tKXRmROupvI5PZQ3KVstOWbJVzOb2OnjXTSf6GOFO9VPaRq
+         VB3/GZ2HGH+7sMNc3DMGl04im0ffPKjHN8LI0Rvu4SKYSMEdvr0Mpyy0YA0NNZHwZQrI
+         BlFZkVsh70mI60wLER1HWqKgELX3c349Gq9c9XEQdIF02OM1fyio3hNFr6sUED34zEft
+         w3/f4OXe0wzYPerwziyAMpyo4fltcAexlLkQlZKPxtjtdK5UUXKeDrGYWWqsk4jOYqFA
+         FqAl9AjLTb3qTT6bZZlJGofk82uhIZ74/YEh1r3uVqXKnokY5jGDJ5PizRwrFRHGgzck
+         rEUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796659563; x=1797264363;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L4lLLvgeVr9Z+cn1hqDzlV7HUdmw6RbhXQ5zES+qymA=;
-        b=w5oJnwDJNwRRYcsVScoFz41Wjh8nXvFZiEO6ucDd//e0Rsc8VKRPLFPzMEOVdixPIG
-         7FVo9J1yjgAOyk/hEZUzrEhQklbRaQlQKsZ2Sh7J98JA8C7WzZ7h308bM/nD/lej+DHm
-         WkZMZLJxCO/5B3anX1VjHaIy3tsiyIWvj6OYbe6FnmihbnUMuOFaUQE0zk3VtVnAF0Ub
-         uaIcBbJHMP497pmxXww6LvGbI5CAfLfxd7PWbRs0GmZkB4btJsR78F7p78xJbK4yPRin
-         xcOR0uxs1MDOYH/SSM6j7tDp+f5FxuqSrx08Suf9POSwTMRxsHMM9n0q6oM5fDSwr+Ek
-         3LOQ==
-X-Forwarded-Encrypted: i=1; AL+hErFvRsmjnH/XvTn8aqS08zodP0RzxHBdxZqKH2rj/rcOK5Ufsb0wXdaAzI3rDY8HYulEuRU7TxKSWHcmgI4JNvJE@vger.kernel.org
-X-Gm-Message-State: AB4q+uEvXT85SEAbLWerysOhLNmrQ9rVU6n1K+rXfza+eiHBTYM4sU/i
-	GMZA+AqYiDT/DbJMlE2EQBwLJ0IVFdk0a+zle2hKL3wvb7cFUuS2iRfu
-X-Gm-Gg: AZFdTZcFxzqLrKJ9kQpXn7awbJ5sh1+4visnQIzB2OGTuSgq3ixZubh+Qg8HbocscfM
-	rUOeMjaTytuyxg366jFtAK9x98g+PNVwAukILAUd219EAJOH2OjW/OHcWhfjW8LE1+uRETZ+qaT
-	7q0jljb11sr7TnZJCCEJ7DufMv7nAhaT1UDT7NHSFKLKC0ncuCAsOhQ9D0scZ1qfdjbm/F8LK53
-	GwZ4cnWaMy3rUIFU5Nll3O/Yd7TYBozqfJx13EGOHImtsX3VeEVPhwZj7MJ6CEEpVGvowgZb7hj
-	v1mzDqCRc0pCc6spKDbOS5CRYwTu8mUAq2YEcvn9C92dwnEeNfs4yvMHj25SwxcmQt+tIxmxZ04
-	/fhLqAaO99VIZoB7KjQsKhFb2HnQZlm+1Yjyxjt7jww+r+mOEk3ru0iAZdwWgaQp50MRJazZ+PP
-	9khQJK6cz23usldrFvhk16cSIYPHaCGQbSw0cKKn0N0ucZs0qoGE+NpFz8VxU8FDk0AF70igjEH
-	sWhg/bgOkQbhI+45/FA5SauJbvlcBHz5s9zvQhJBaigy7ccDWGBD2ANknYDxupx5N6wYJYj4kpG
-	qmV5R36m610fyCsclnWioM2U8LTVylUSNMY21g2fJ3qbD6q+Fj9++R3DVwx1y29TYF+GqkqLO4J
-	VcnXNX0LuG3qIPkDDn5Ez8NXBSCXeU2yyw3eZid9r54O5X2U0S3AmR7jBVw1seJwS
-X-Received: by 2002:a05:690c:9c01:b0:8b4:da1a:8f6f with SMTP id 00721157ae682-8b660d36a0fmr39385117b3.39.1796659562905;
-        Mon, 07 Dec 2026 08:06:02 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796660167; x=1797264967;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LcqyNPAKcsy/SsYXM/8DqABOFbZTX1vSeVre/BrTJBw=;
+        b=p+WpQdEm1D0cA+4mXxziRTkgDYlCoEcHhFCU4VTb1+SkThRl0TpUJbEs1//5u+0HIx
+         EFi55+6tHOrzQt/AZQkSaMWBVV48HPNCYEaRa67HtslE61xs6wac59FXm2OT/z6vk+g4
+         tZsDTsYd3dWHLHvwlyX7qbF0NbT/bn4uWm79TaObRBgMg+QTLa7uWxZUwRLAlAg68f6+
+         Z0OLAv8n/srNllEzvTBteQaB0OEVZZoearRw1c8S/O9YiXxU0tpu2osk3uFVyV4cK4En
+         Jr2AhVgunEQ0HThqtVp3GhUmgT+IxumHscFsr1smNeX/8XP/xprGQ7sSFdPPZYYe8dbE
+         wQuA==
+X-Forwarded-Encrypted: i=1; AL+hErEXG7HWoW3qULtYnOQmvdmpxwq0LFI1gckwV2JCQLv4MbLDHCS+8IaOBKUADd//ZWQKiIMg4LG+r7TVbdwcd3Vb@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3WnXboweyH/8WGUjTIXoyjPgHZktBEZjm5zRPhNYvQbCzr9Vn
+	SaePQ/8fmpPS4TeZ5hdVzD47zYwJao4Ci+VbNAxBjICifDRVcsEVB/+Q
+X-Gm-Gg: AZFdTZctbX2rp/1xr69WYAjp+aqsyoczt7YL1f9CbfqZm0gvd9niMrBF3jaVaOgydOw
+	OygGRby5w4qPw1mqGCA8+Sg2W63Xkk4W/vClyqUaVG9l+6xAeclOH/GcDtfpEVoivplPuLuw+IQ
+	s7fK+Yz610KtZ7AY8lHzysAbge2Jy7GuJgxpN8RrPBElHFxmidwbGPvOnmPubH/32WpCvhnRG53
+	EuKGGk84nA9+tAeJvdPFHvnSQ8WVDo3LSh4YaHCn+H/VAhjDnpej7ZQepG/1Ii77FH2v/PWQFu5
+	RS8mkn4N65e6mubtWV8q4V9VcQ6MWs6jK5BRw6NnY7Bc4yWvt8FwuTtxHdYC2ZlC2u58jk2D5ow
+	VZsHyiN1Q3WeHKXODHckOWjeRm7/07TXYvUkNd/p7y7NOiymghJwJOS+UkkD5cWcTflvNxp5+63
+	/6zxWgyf7Fi+U+6aYRos/FE+E1yJYMOMt2w8NV/sQHzf5atPxP0w+XNeyOHpsvUIGTU+Pegj1In
+	UdePIoQfMypMHyH2If4BXhZTt8D+i+vNuKrQev9CzetBdrJGP3GNuycwuIqiPh6erMIiVyAK8fK
+	psG5O5vSg/0A2B1kPBfEAn/1ndIIsqNV8dM8VWKoZOanOAydzsJAthQix70e3cVwDGi2elKDEBv
+	Jf4M3E99XERRHvJJMWZvQVYIjTz3IA1qL8xFTpFlMOKg5
+X-Received: by 2002:a05:690c:9a0a:b0:8b4:dd8e:b49 with SMTP id 00721157ae682-8b659dad698mr42444927b3.7.1796660167130;
+        Mon, 07 Dec 2026 08:16:07 -0800 (PST)
 Received: from codey.elf-ladon.ts.net ([2600:1700:22f5:3930::a])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660df72e0sm47078407b3.38.2026.12.07.08.06.01
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660dc3662sm48509567b3.34.2026.12.07.08.16.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:06:02 -0800 (PST)
+        Mon, 07 Dec 2026 08:16:06 -0800 (PST)
 From: Lalit Maganti <lalitmaganti@gmail.com>
-To: arnaldo.melo@gmail.com
-Cc: acme@kernel.org,
+To: acme@kernel.org,
 	namhyung@kernel.org,
-	irogers@google.com,
-	wusamuel@google.com,
+	irogers@google.com
+Cc: adrian.hunter@intel.com,
 	james.clark@linaro.org,
-	adrian.hunter@intel.com,
+	jolsa@kernel.org,
+	mark.rutland@arm.com,
+	alexander.shishkin@linux.intel.com,
+	peterz@infradead.org,
+	mingo@redhat.com,
 	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] perf python: Accept events larger than union perf_event
-Date: Mon,  7 Dec 2026 16:06:00 +0000
-Message-ID: <20261207160600.1481471-1-lalitmaganti@gmail.com>
+	linux-kernel@vger.kernel.org,
+	Lalit Maganti <lalitmaganti@gmail.com>
+Subject: [PATCH v2 0/4] perf python: Add a script to open profiles in the Perfetto UI
+Date: Mon,  7 Dec 2026 16:15:57 +0000
+Message-ID: <20261207161601.1483420-1-lalitmaganti@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <BCA0C66E-7AF5-4368-AAE3-FB96B09712A6@gmail.com>
-References: <20261018074528.974953-1-lalitmaganti@gmail.com> <CAG2KctqPvou3A_EGiov9yZJrCWMmoEX-k4-Or-RGj_Cxdtc7Fg@mail.gmail.com> <CAP-5=fX6aqHuaV5c+Kfk5iY7SWgXKu+kWX+ReQ4agqkHg89tUA@mail.gmail.com> <BCA0C66E-7AF5-4368-AAE3-FB96B09712A6@gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -106,13 +107,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 9, 2026 at 8:02 PM Arnaldo Melo <arnaldo.melo@gmail.com> wrote:
-> I'll pick it for v7.4,
+This series adds a perf script that converts the samples in a perf.data
+file to a Perfetto trace and opens it in the Perfetto UI
+(https://ui.perfetto.dev):
 
-Hi Arnaldo,
+  $ perf record -g -- ./workload
+  $ perf script perfetto
 
-Gentle ping on this one: I don't see it in perf-tools or perf-tools-next
-yet.
+Unlike a flame graph, the trace keeps the time of every sample, so you
+can see what each thread was running over time, get a flame graph for
+any time range, thread or process, and query the samples with SQL.
 
-Thanks,
-Lalit
+The samples are written as Perfetto StackSample packets [1]. The few
+protobuf messages needed are encoded by hand, so the script only needs
+the Python standard library.
+
+ - Patches 1 and 2 add what the script needs from the perf module:
+   whether a frame is in the kernel, and the clock from perf record -k.
+ - Patch 3 adds the script and a shell test.
+ - Patch 4 compresses the trace (zstd, or gzip on Python < 3.14), which
+   makes it 3-4x smaller.
+
+I compared the output with perf report and perf script --no-inline
+(the perf module doesn't expand inlined frames). The samples, their
+periods and their callchains match for:
+ - cpu-clock, cycles and {cycles,instructions} groups
+ - recordings with and without callchains
+ - perf record -k CLOCK_MONOTONIC and CLOCK_BOOTTIME
+ - pipe mode (perf record -o - | perf script perfetto -i -)
+ - system-wide recordings
+v1 was tested on x86 and arm64, and v2 again on x86.
+
+DWARF callchains need a separate fix to the perf module, "perf python:
+Accept events larger than union perf_event" [2]. Without it, the script
+exits with an error on --call-graph dwarf recordings.
+
+Changes in v2:
+ - Rename the new callchain_node attribute to is_kernel (Namhyung)
+ - Treat a pid or tid of -1 as missing: the perf module reports them as
+   signed, so the 0xffffffff check never matched (sashiko)
+ - Drop the Assisted-by tags (Namhyung)
+ - Rebase on perf-tools-next
+
+v1: https://lore.kernel.org/linux-perf-users/20261115003916.1873857-1-lalitmaganti@gmail.com/
+
+[1] https://github.com/google/perfetto/blob/main/protos/perfetto/trace/profiling/stack_sample.proto
+[2] https://lore.kernel.org/linux-perf-users/20261018074528.974953-1-lalitmaganti@gmail.com/
+
+Lalit Maganti (4):
+  perf python: Add is_kernel attribute to callchain_node
+  perf python: Add clockid attribute to session
+  perf python: Add perfetto script to open profiles in the Perfetto UI
+  perf python: Compress the traces of the perfetto script
+
+ tools/perf/python/perf.pyi                |   2 +
+ tools/perf/python/perfetto.py             | 676 ++++++++++++++++++++++
+ tools/perf/tests/shell/script_perfetto.sh |  98 ++++
+ tools/perf/util/python.c                  |  17 +
+ 4 files changed, 793 insertions(+)
+ create mode 100755 tools/perf/python/perfetto.py
+ create mode 100755 tools/perf/tests/shell/script_perfetto.sh
+
+
+base-commit: 0c5b14dd4501568d92fe5b61402f2f4b7089f35c
+-- 
+2.56.1
+
