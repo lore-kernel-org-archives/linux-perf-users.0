@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618139;
-	b=l12XXgkzdND6wwQR/DiDLZeVPYG6/kTDldfWWW4TeJ5UyvJaLWPQRsD6TOTkriIB6+Ad
-	 ChJk1SW7ZtpKdKZ3f4p9Okv0nDMab5t1G5XSvhhNZMEz9pnjrR56YI1jpmbNJVNj784Qa
-	 6zeqhXDivDsgcZ2v6XgXBaawPadgYb2UfqoUIdVlny0KidVTuOpOHp4DQO8CcD1Bed4Uk
-	 5pFjZxf0P7f/CN/tO3fzCjX/Js5UXRFCft+PF2GYXXndxgALISHTi6ofIQD3hqdswaY5Y
-	 67hOt5ixZ7CYXjP8KAl7zQsgxu8huizdWWhAUmU8Etykq0KQ+pXoba+YVO5l6xbDiWQ==
+	t=1796618142;
+	b=1V2AkyC4N8xUOBOOt2uMW5H7JAapmGa65TM8XdijI9VsTLsMeGTHLC65m4yEsQ4YR96j
+	 aNBI/M33i9dtBI+Di463Ev4G4qT64UMCuxkfk/IwYuGsROgfR+D++1yE/opDGsPwQ8wzf
+	 KVHrmMf2TZeM55EprsxJi6ra+ep6BrdU7AMHOKK2FI1WjdLY/AsiIUj2v7v53wVamqfFw
+	 WrehlURIn8b9Y5P+vzBrsVItUh+E4nY2WtWyGMFQWzSDK9i5Kv+lGPC1ACTH1DEfnDn4j
+	 b1bGM47RtqtVze2gm4mP90rU7cnNY7XKJu9CNszeYuVoFFj7iHA3Mk+6upLhMVHkTag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618142;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=v5ZxI+cOwwbSK3bW84umw6KWv5h4e3pA/Z6WT9xYj5U=;
-	b=c87FAx/ptl20TejQ/tsi+qO9LWeyfPpt9HfOojKyZtgiA1UV9gtew1OK1XgemZUzEA7L
-	 VUvFxblGELwZZD1w/RO5n0dRa06sQQHnmutZkyOHJ7a21O/BZV1fwPSq520oTPaan94Sx
-	 AarREQC+c5dDRDoUKCuWQcakkBhBnFNbAIjyPXau2GfkL2u4JgHuYOSCf6H7PobSZ/LDy
-	 SepfUiiFCC4Wv+Xg6HwAO9YAGD2DD+yzkOcKF83Hxs9rmhAsGV6x3SrI56/yt8XWoN7bB
-	 J5bcz2eYXzCuTSHnA0uI8bUs/Z3BCzN+VxkCcr/6wumPEbQBtVCYQ+U72yEnIuUk/Fw==
+	bh=dWgap5dxJh5T85A0tYNMRvRCPWfxBlrarnCRk3fKxsQ=;
+	b=rEvrs74tgkfmFQ7SD/S84048P59n5ksPBaVS/63lJgHGtljnKrAg7dzo+xSRFylkrHdB
+	 UGozbvF6LGZ9pQZd1r9ttmGKqQGukXB0pXXJOUxP9K6Qwh4x7Jg0HymjUQlfWW7fU+3bm
+	 4Y213Rs97XehMFgG3DazZsu2AR7XW3pvPXHiDp0MdQqoEN1y81WY68HT9pnMCXfnzhIv3
+	 IKuYbcnU2irq0Rj2SjbYwWI9MP6lS7dqe4smIPWSanDXSdhDh3k0YYb+GTXIw4OwhRWx/
+	 9v+UKyvlNERbMe7nu1QGyjASu9mUKirYP0SVbXqZmM4hfQfuQE8Af3FYz+l8SonX8JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=b5kLblBU;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Dshp3QnL;
+	arc=none smtp.remote-ip=74.125.82.70
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89C16606A33B
-	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 04:35:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89C16606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2182606A68E
+	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 04:35:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2182606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=b5kLblBU
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-387568f8f14so2956404eec.1
-        for <linux-perf-users@vger.kernel.org>; Sun, 06 Dec 2026 20:35:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Dshp3QnL
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5f81059so2635910c88.1
+        for <linux-perf-users@vger.kernel.org>; Sun, 06 Dec 2026 20:35:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796618139; x=1797222939; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796618141; x=1797222941; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=v5ZxI+cOwwbSK3bW84umw6KWv5h4e3pA/Z6WT9xYj5U=;
-        b=b5kLblBUJycdG7IDJF2O8l04mnI4msLqF47y70QXZG90QHHll6evQFRkZmN6HHllKQ
-         L3zskSjE/SYHb+Tzj3T0JfYb+YdUh59/zLCrcFwA7WtDyKa1FvEh3zu7Hz93JUGzxYtk
-         oUczjWeeZMjPSx+s/c3Se/IqFA6Atbfo5SO0xYH3KcSSJsxRgseuNb8u8Wq/MIpcSEq3
-         3daxIlSRGDBWeUw46A7oGSaP/5FZI98AljH+6IvC7U6RJJ6Hm1P/yQ9LC341s7khODFd
-         +DaRbTFFKLvtw/ZeXDy3Z2bFmODZoEvrBPUO2fUgqxakCxI2pKrqtD8/12z3Fbi4Jz12
-         4l9Q==
+        bh=dWgap5dxJh5T85A0tYNMRvRCPWfxBlrarnCRk3fKxsQ=;
+        b=Dshp3QnLqrmYdVR96neS98/jiQa9iQ10jBfxDh3IHc1o3u92rKnBKh63ocENrkag93
+         zgu2t2sioE58enPlBZ83RT65BlP+v6ksMtGASD9kJ8y1x1DBDqgg620sqFzWYOGAqx0b
+         t5QKJ863SgEPWBRDrCcawSQ2dqOHO/DAGiMXOR2mYiQCibUXgDrfi9/tL+njN27hYe/G
+         xZTRj0Xe4a8/KX4RYed6KtvAFQC5ipxcB1oW1L5gKYZnwCiVveixhSTVHciUQ0bZk6gF
+         GJWdQyamtKN7S6S9uf3k01ijmP1qA0Xw3SkirLVYQRA7DhfYKIKMyhTgfwv+sp2FFYMH
+         t5Lg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796618139; x=1797222939;
+        d=1e100.net; s=20260707; t=1796618141; x=1797222941;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=v5ZxI+cOwwbSK3bW84umw6KWv5h4e3pA/Z6WT9xYj5U=;
-        b=x0VzQwiy8BWCCqjuBkyrpe5TzGI2pcSDo57TjqMFezhWWfOwiLL3xVMZJoVWrqtbt3
-         giGtjdwIPRZp+s6ChumUk74/uWRtbMFtIT8b7gHIupt6tBYP5N2XrbI2abovPPvBlJf3
-         vXaqvxZEzKsG9YeF9SPNNKrUBpsZ7FTEsK8F20qtthy36bPoogxay+qDU4zSvBfqz/jy
-         XDnvte+lEgPKua61QacwPXkT17EaVxM1BOKNrsL88JbHaN/7/r7qZVmNAMzv+KPuRwkF
-         XQYaC36yzsMzhEiLWdhnhrjMGPWDUnmMh0OCdsrV6hKm80LIlzKtVcNDXuz/F5/jT1hs
-         /vlg==
-X-Gm-Message-State: AB4q+uHfTM0+52mhO73qPnATPtdw/PVzNqO2ZubMTagIrb9r1wPpc28E
-	MkVYX8oujIe0lhpEjRW57T4R/n6/U+mVBH9WBD7/Y7M57rIrUIB9I7a6GyR35+IqCZZT3Rs3e4R
-	dT285DEpfXA==
-X-Received: from dyx25.prod.google.com ([2002:a05:693c:8219:b0:387:4a1a:cd69])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:c8c8:b0:386:ea31:7123
- with SMTP id 5a478bee46e88-38752153975mr8925940eec.25.1796618138400; Sun, 06
- Dec 2026 20:35:38 -0800 (PST)
-Date: Sun,  6 Dec 2026 20:35:19 -0800
+        bh=dWgap5dxJh5T85A0tYNMRvRCPWfxBlrarnCRk3fKxsQ=;
+        b=ekm05lneV9ZU/XIIrHd7dZflSqWtAxZ8VEX5T2Rgku7p7ofsyeJGR43dpiCSY1m9J1
+         5CDVkQcDsDlPkH41fKvJqHI5OrxvsgxmOOUDE65DW2tVO81CQMFMAD1lfSgdqaTgaN1Z
+         mJEtsC+6TyIf1G1NtKg6rHFzGCV4cA1bdU7zNVyQk2t3mwHq6g42z235gbOoFrRz5jVH
+         /mJO2MC+WKzBAHvgOvDptU4az7QlsxUqX8tnvciZaS30drpk4sJcuTckpHU2bT6imUXS
+         FFI6arE8IgvmJmkTPC3TCpVCp/kZoOaY5FjQDlSjzOR5CMuw61DonUuzTFuPyQw8W3g9
+         i9Vw==
+X-Gm-Message-State: APuU4Z8fNTiBflmZ03aDddBM1eqXsN/ufkXlkQo0HOxL36ra04Mpk4dz
+	JcvQFQHTzvXZezXzk7w+1+zogtDtlOhA8tS4c5GrWppAFUHLtU20ok/JX/faBMX1HJjZSYJmOhF
+	mP6MNgzCL/w==
+X-Received: from dlev17-n2.prod.google.com ([2002:a05:701b:4651:20b0:1b5:9e8:8738])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:4346:b0:1b3:beea:eee5
+ with SMTP id a92af1059eb24-1b5d705ed11mr7893404c88.1.1796618140658; Sun, 06
+ Dec 2026 20:35:40 -0800 (PST)
+Date: Sun,  6 Dec 2026 20:35:20 -0800
 In-Reply-To: <20261207043534.1163844-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -79,8 +79,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261207043534.1163844-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207043534.1163844-2-irogers@google.com>
-Subject: [PATCH v4 01/16] perf pmus: Add perf_pmu__num_duplicates() helper
+Message-ID: <20261207043534.1163844-3-irogers@google.com>
+Subject: [PATCH v4 02/16] perf mem-events: Expose PMU init, check, and name
+ formatting helpers
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -89,80 +90,122 @@ To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Add perf_pmu__num_duplicates() to count numbered PMU instances sharing a
-common prefix (such as uncore_imc_0..uncore_imc_7) so subcommands like
-'perf sysinfo' can collapse duplicate uncore PMUs by default and report
-their instance count.
+Export perf_pmu__mem_events_init_pmu(), perf_pmu__mem_events_name(), and
+add perf_pmu__has_mem_events() so callers can check per-PMU memory event
+availability without relying on cumulative shared e->supported flags, as
+well as initialize and format per-PMU memory profiling events.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/pmus.c | 24 ++++++++++++++++++++++++
- tools/perf/util/pmus.h | 10 ++++++++++
- 2 files changed, 34 insertions(+)
+ tools/perf/util/mem-events.c | 28 ++++++++++++++++++++++------
+ tools/perf/util/mem-events.h | 31 +++++++++++++++++++++++++++++++
+ 2 files changed, 53 insertions(+), 6 deletions(-)
 
-diff --git a/tools/perf/util/pmus.c b/tools/perf/util/pmus.c
-index 50e9c1c82abf..a4c7e7d926ef 100644
---- a/tools/perf/util/pmus.c
-+++ b/tools/perf/util/pmus.c
-@@ -561,6 +561,30 @@ perf_pmus__scan_skip_duplicates(struct perf_pmus *pmus, struct perf_pmu *pmu)
- 	return NULL;
+diff --git a/tools/perf/util/mem-events.c b/tools/perf/util/mem-events.c
+index 62543df0dca1..df4c1249f41b 100644
+--- a/tools/perf/util/mem-events.c
++++ b/tools/perf/util/mem-events.c
+@@ -82,12 +82,12 @@ int perf_pmu__mem_events_num_mem_pmus(struct perf_pmu *pmu)
+ 	return num;
  }
  
-+size_t perf_pmu__num_duplicates(const struct perf_pmu *pmu)
+-static const char *perf_pmu__mem_events_name(struct perf_pmu *pmu, int i,
+-					     char *buf, size_t buf_size)
++const char *perf_pmu__mem_events_name(struct perf_pmu *pmu, int i,
++				      char *buf, size_t buf_size)
+ {
+ 	struct perf_mem_event *e;
+ 
+-	if (i >= PERF_MEM_EVENTS__MAX || !pmu)
++	if (i >= PERF_MEM_EVENTS__MAX || !pmu || !pmu->mem_events)
+ 		return NULL;
+ 
+ 	e = &pmu->mem_events[i];
+@@ -196,13 +196,29 @@ static bool perf_pmu__mem_events_supported(const char *mnt, struct perf_pmu *pmu
+ 	return !stat(path, &st);
+ }
+ 
+-static int __perf_pmu__mem_events_init(struct perf_pmu *pmu)
++bool perf_pmu__has_mem_events(struct perf_pmu *pmu)
 +{
-+	const struct list_head *head;
-+	const struct perf_pmu *pos = pmu;
-+	size_t base_len;
-+	size_t count = 1;
++	const char *mnt = sysfs__mount();
 +
-+	/* Core PMUs are never duplicates, see perf_pmus__scan_skip_duplicates(). */
-+	if (!pmu || !pmu->pmus || pmu->is_core)
-+		return 1;
++	if (!mnt || !pmu || pmu->from_env || !pmu->mem_events)
++		return false;
 +
-+	head = &pmu->pmus->other_pmus;
-+	base_len = pmu_name_len_no_suffix(pmu->name ?: "");
-+	list_for_each_entry_continue(pos, head, list) {
-+		size_t pos_len = pmu_name_len_no_suffix(pos->name ?: "");
++	for (int j = 0; j < PERF_MEM_EVENTS__MAX; j++) {
++		struct perf_mem_event *e = perf_pmu__mem_events_ptr(pmu, j);
 +
-+		if (pos_len != base_len ||
-+		    strncmp(pmu->name ?: "", pos->name ?: "", base_len))
-+			break;
-+		count++;
++		if (e && e->tag && perf_pmu__mem_events_supported(mnt, pmu, e))
++			return true;
 +	}
-+	return count;
++	return false;
 +}
 +
- struct perf_pmu *perf_pmus__scan_for_uncore_id(struct perf_pmus *pmus,
- 					       struct perf_pmu *pmu, const char *compat)
++int perf_pmu__mem_events_init_pmu(struct perf_pmu *pmu)
  {
-diff --git a/tools/perf/util/pmus.h b/tools/perf/util/pmus.h
-index 4e2690633dd6..bbc47f8cabf0 100644
---- a/tools/perf/util/pmus.h
-+++ b/tools/perf/util/pmus.h
-@@ -162,6 +162,15 @@ struct perf_pmu *perf_pmus__scan_skip_duplicates(struct perf_pmus *pmus, struct
-  */
- struct perf_pmu *perf_pmus__scan_core(struct perf_pmus *pmus, struct perf_pmu *pmu);
+ 	const char *mnt = sysfs__mount();
+ 	bool found = false;
+ 	int j;
+ 
+-	if (!mnt)
++	if (!mnt || !pmu || pmu->from_env || !pmu->mem_events)
+ 		return -ENOENT;
+ 
+ 	for (j = 0; j < PERF_MEM_EVENTS__MAX; j++) {
+@@ -228,7 +244,7 @@ int perf_pmu__mem_events_init(void)
+ 	struct perf_pmu *pmu = NULL;
+ 
+ 	while ((pmu = perf_pmus__scan_mem(pmu)) != NULL) {
+-		if (__perf_pmu__mem_events_init(pmu))
++		if (perf_pmu__mem_events_init_pmu(pmu))
+ 			return -ENOENT;
+ 	}
+ 
+diff --git a/tools/perf/util/mem-events.h b/tools/perf/util/mem-events.h
+index 38b14c03392c..db5d8de72296 100644
+--- a/tools/perf/util/mem-events.h
++++ b/tools/perf/util/mem-events.h
+@@ -31,8 +31,39 @@ extern struct perf_mem_event perf_mem_events[PERF_MEM_EVENTS__MAX];
+ extern bool perf_mem_record[PERF_MEM_EVENTS__MAX];
+ 
+ int perf_pmu__mem_events_parse(struct perf_pmu *pmu, const char *str);
++
++/**
++ * perf_pmu__has_mem_events() - Check whether @pmu supports any memory event.
++ * @pmu: The PMU to check for memory event support.
++ *
++ * Checks per-PMU sysfs memory event availability without reading or mutating
++ * the shared cumulative @e->supported flags.
++ *
++ * Return: true if @pmu supports at least one memory event, false otherwise.
++ */
++bool perf_pmu__has_mem_events(struct perf_pmu *pmu);
++
++/**
++ * perf_pmu__mem_events_init_pmu() - Initialize memory event table for @pmu.
++ * @pmu: The PMU to check for memory event support.
++ *
++ * Return: 0 on success, negative error code on failure.
++ */
++int perf_pmu__mem_events_init_pmu(struct perf_pmu *pmu);
+ int perf_pmu__mem_events_init(void);
  
 +/**
-+ * perf_pmu__num_duplicates() - Count consecutive PMUs sharing @pmu's prefix.
-+ * @pmu: Representative PMU returned by perf_pmus__scan_skip_duplicates().
++ * perf_pmu__mem_events_name() - Format the event string for a memory event.
++ * @pmu: The PMU providing the memory event.
++ * @i: Memory event index (PERF_MEM_EVENTS__LOAD, etc.).
++ * @buf: Output buffer to format the event string into.
++ * @buf_size: Size of @buf in bytes.
 + *
-+ * Return: Number of PMU instances (including @pmu) sharing its base name,
-+ * always 1 for core PMUs.
++ * Return: Pointer to @buf on success, or NULL if invalid/unsupported.
 + */
-+size_t perf_pmu__num_duplicates(const struct perf_pmu *pmu);
++const char *perf_pmu__mem_events_name(struct perf_pmu *pmu, int i,
++				      char *buf, size_t buf_size);
 +
- /**
-  * perf_pmus__scan_for_event() - Iterate over PMUs in @pmus that have @event.
-  * @pmus: The PMU collection to scan.
-@@ -288,6 +297,7 @@ struct perf_pmu *perf_pmus__add_test_hwmon_pmu(struct perf_pmus *pmus,
-  * Return: Pointer to the fake struct perf_pmu.
-  */
- struct perf_pmu *perf_pmus__fake_pmu(void);
-+
- /**
-  * perf_pmus__find_core_pmu() - Return the first core PMU in @pmus.
-  * @pmus: The PMU collection to search.
+ struct perf_mem_event *perf_pmu__mem_events_ptr(struct perf_pmu *pmu, int i);
+ struct perf_pmu *perf_mem_events_find_pmu(void);
+ int perf_pmu__mem_events_num_mem_pmus(struct perf_pmu *pmu);
 -- 
 2.56.1.915.g69d5ec7298-goog
 
