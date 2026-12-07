@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685302;
-	b=1F1vWNCW7ZeNLT2H8fgrj2xNM+3f2SbZIo+BEQfD6RdS5HPDYougZ6S8vNDIrVdT7p6I
-	 3FcxuwKEr9Y054yDHwXEV9LzTFSomrkPb3wMLBeGqzSazMxCX2yhEbbllZ+QHQj9T9mjv
-	 wFNoE3pUOCQrDX/Mvr7lwYqiMljgwVCgnR5LV1vw3vItg0NZFE7OaVYx6QaCrDezIFINc
-	 PGBVJIQ/RLH1J9yEAq43w06jOKtxFaaGBaalt/P2xQ0u3JsO0TmUULkjaxcr/Ad+0bVx9
-	 ygSEP3gyAxFacsnW3luYR20LCKV5VSjP24eO/iPqUFMljioupFqRsThvTMMkavbkj+Q==
+	t=1796685570;
+	b=vZCYMcKNO5IoB0S37xQsB4ewodOAXT0zMyxjTPf6gWxDIi11DxwIagnAZt3YxX59lixz
+	 FCaOyjc8c1hZjaCYzzBbmi/mPHJ8thOFJWk835oNefd+iTwRgequIZECSrZF16InpStO4
+	 EoUrpjoWFFAkte5aSMUbwJGVhcRYGOSQH0CLq+P3uvfXwpMHut3IiWi1LE+LeXb+60Hrv
+	 l6eDb/GAte0F0AtiRCce7rUfWZ3JJdnDNlE1ZrbanSbrKL5HIFflBwFHOaHWur++E0vyW
+	 GesZ0I+873KwcJRxPkxusjr/3zLMHOSlv6sGmI66dgbQygkmlmJMdGFWx86fMmrC4Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685302;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685570;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=mqr8KYbXXi/m1tzZANFq4xuJxq3jkvPBeSnI83MbHrs=;
-	b=M7tj5HycvpPFF9B60Z7ZilHScjdRGC/MLs3zBHT+ZQUt2/AJyv8hlaZXXdokfVCjJUDN
-	 HNgNNdGHIc+LqQ5tyxMafUmbpEcdS3lrBaZe5USyul1N/ajEte7gAqsZvRkFlM/DKpZsT
-	 L+zY3UFYMPLLkudKtcDktH223PIwfbLpQiNdsnMK97Jpje6SNT5rrawfOspCBNlXw0dSf
-	 bjnTyjN5BMixeUp9+lkQsvZUesro1+bPleOlUkTUejX1s606Ht9SxeS04BRedEfwOS0dO
-	 tpAfL0SaRe/NhUo8KGVyfDzY3fZELf7g3hoc8Y3fWbqlbrkcUFOdquPtJwnh12FY4CA==
+	bh=NI4SlN+OIoxH8ZwjwhDcNHYDfplH2q1yefGtJVIRVKM=;
+	b=xujNyPbTjZlbnGMSSV4OC6zYUp4HROCq+SZrqdHONUkPxkRnP8Rp331X8bYZE7cAu3mN
+	 NdAl5RaDs0HNg1csRtJgThUHbFG8NBm76+Lme1EVi5UNGUE0yX22vBLk0/u4KJ5Frapbq
+	 Egm2Vy28ipWpeaF6pOpGWWEct7ENcdHhT2TGuIjuVgOAizIlBgyBzc68PBRh7HFdh7ZQ8
+	 bk8637y+uD82XBp8CnDkvaZ/eZvX+ri53ba90bqEptGQ8DuVYlSFu3L4melcN0BD0/X1D
+	 akBjb7Xvz1n8lNc1sXt/8Rj4dS7ovp8whtle7qXu4/PJrsAd58ORA1gwA200AbYrmQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FN4gUNuj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuAruEAw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB312606A31D;
-	Mon,  7 Dec 2026 23:15:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B5DF606A338
+	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 23:19:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FN4gUNuj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 058011F00936;
-	Mon,  7 Dec 2026 23:15:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuAruEAw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 854F71F0093B;
+	Mon,  7 Dec 2026 23:19:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685302;
-	bh=mqr8KYbXXi/m1tzZANFq4xuJxq3jkvPBeSnI83MbHrs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FN4gUNuj9mZi3xNAc5UvtZSdUFPWPKC0gwjfe3KvqX1IRMm7duZ/VNfgBsGTWNrq1
-	 IajIXunzC33nf1sIU0My9NLgW4cQ3fLTM8x+ufyOLGnUqkdv/G+jUv8Yzn616TSykK
-	 3wnUYLqq0Zdp5VwmRoM+lK5u17FDibxh8Fm6D9ijZqef43VFwtMv5PJlguUigCkcOZ
-	 gJJgBS/BS2yMO1yhE11X23rklhIQh/C8D5XdUVUpLQRHQJpsm5RSInWLv1w+dDaM++
-	 i6OHNtakEkwPsiQRaZejdupjZ0BSXrNgaG7pf8sYPAoFRBlqKRSdDWobqcFaKoAs3i
-	 7vWzHYTZjG0lA==
-Message-ID: <sashiko-outbox-255368@kernel.org>
+	s=k20260515; t=1796685569;
+	bh=NI4SlN+OIoxH8ZwjwhDcNHYDfplH2q1yefGtJVIRVKM=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=CuAruEAwHrq1HCehHIbfhvtCKSeEih9lVXMIYbYldIlxOgxy6ZlEVHsZ6LXcslKx2
+	 AeqdqefUgZJOMYuCi65gLx691LYpVooQms5jw1T0ejclA2PWkEUPYm+850tVP47ngH
+	 tkmzgh0vOAInKSzt2F83i55nAqvOVqhalqdoPVajTfHFHpXHk5/ncMnfY+vVPzFXFZ
+	 MXVIg4XU8/X5V9Jv4MH0Cbb1alUdCXs5XTUsh4X7Bo5KjZrP2xF0MYvy//GtDqhZvJ
+	 MoS6l7OQpStxfSkAxGYij7+wx3WACk2sDKHzTWwOQqjRTyt8mncG3lfE0VCtcOe0Kt
+	 4M+zRgH8Cufeg==
+Message-ID: <sashiko-outbox-255371@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 10/21] lsm: add security_bprm_revalidate_files()
+Subject: Re: [PATCH v3 2/3] perf annotate: Pass the annotated map_symbol to
+ the data type resolution
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christian Brauner" <brauner@kernel.org>
-Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
- Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
- Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
- Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
-In-Reply-To: <20261207-work-exec-update_lock-v2-10-74de97910ece@kernel.org>
-References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
- <20261207-work-exec-update_lock-v2-10-74de97910ece@kernel.org>
+To: "Arnaldo Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org
+In-Reply-To: <20261207225036.17062-3-acme@kernel.org>
+References: <20261207225036.17062-1-acme@kernel.org>
+ <20261207225036.17062-3-acme@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 23:15:01 +0000
+Date: Mon, 07 Dec 2026 23:19:29 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -65,42 +62,83 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] exec: alloc_bprm() comment omits
-  security_bprm_revalidate_files()
+- [Medium] perf annotate: __hist_entry__get_data_type() uses he->thread
+  and he->cpumode
 --
 
-commit e64c2db5f500b39a4e537b88645c94886902c1f0
-Author: Christian Brauner <brauner@kernel.org>
+commit 30bb0c46f94266127fdfe125aae29af93778f154
+Author: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-lsm: add security_bprm_revalidate_files()
+perf annotate: Pass the annotated map_symbol to the data type resolution
 
-This commit adds the security_bprm_revalidate_files() LSM hook and calls
-it from begin_new_exec() after close_cloexec_files() and before
-exec_mmap() takes exec_update_lock, moving the task rename ahead of the
-new hook while keeping perf_event_comm() after perf_event_exec().
+This commit passes the printed map_symbol via annotation_print_data to
+symbol__annotate_fprintf2() and __hist_entry__get_data_type(), so data type
+resolution uses the annotated symbol's map, debuginfo, and cpumode instead =
+of
+he->ms.
 
-> diff --git a/fs/exec.c b/fs/exec.c
-> index 87b78fce609de..29c81c39bc3eb 100644
-> --- a/fs/exec.c
-> +++ b/fs/exec.c
+Link: https://lore.kernel.org/r/sashiko-outbox-251559@kernel.org
+
+> diff --git a/tools/perf/util/annotate.c b/tools/perf/util/annotate.c
+> index 5c4f5abd80942..58f5d23d08f80 100644
+> --- a/tools/perf/util/annotate.c
+> +++ b/tools/perf/util/annotate.c
 
 [ ... ]
 
-> @@ -1217,11 +1219,52 @@ int begin_new_exec(struct linux_binprm * bprm)
+> @@ -2839,18 +2844,37 @@ void debuginfo_cache__delete(void)
+>  	di_cache.dbg =3D NULL;
+>  }
+> =20
+> +/*
+> + * The privilege domain of the annotated symbol, not of the hist entry: a
+> + * kernel frame reached from a user entry must look up globals, zero-bas=
+ed
+> + * per-CPU ones in particular, through the kernel maps.
+> + */
+> +static u8 map_symbol__cpumode(struct map_symbol *ms, u8 he_cpumode)
+> +{
+> +	bool guest =3D he_cpumode =3D=3D PERF_RECORD_MISC_GUEST_KERNEL ||
+> +		     he_cpumode =3D=3D PERF_RECORD_MISC_GUEST_USER;
+> +
+> +	if (dso__kernel(map__dso(ms->map)))
+> +		return guest ? PERF_RECORD_MISC_GUEST_KERNEL : PERF_RECORD_MISC_KERNEL;
+> +	return guest ? PERF_RECORD_MISC_GUEST_USER : PERF_RECORD_MISC_USER;
+> +}
+> +
 
 [ ... ]
 
-> +	/* Let LSMs revoke inherited files the new creds may not use. */
-> +	security_bprm_revalidate_files(bprm);
+> @@ -2881,7 +2905,7 @@ __hist_entry__get_data_type(struct hist_entry *he, =
+const struct arch *arch,
+>  			.thread =3D he->thread,
+>  			.ms =3D ms,
+>  			.ip =3D ms->sym->start + dl->al.offset,
+> -			.cpumode =3D he->cpumode,
+> +			.cpumode =3D map_symbol__cpumode(ms, he->cpumode),
+>  			.op =3D op_loc,
+>  			.di =3D dbg,
+>  		};
 
-[Severity: Low]
-Should the AT_EXECVE_CHECK comment in alloc_bprm() also list
-security_bprm_revalidate_files()?
+[Severity: Medium]
+Should dloc.thread and map_symbol__cpumode() also follow ms->thread rather
+than he->thread and he->cpumode?
 
-That comment enumerates the security_bprm_*() hooks that are not called
-under AT_EXECVE_CHECK, and security_bprm_revalidate_files() is skipped
-along with them since bprm_execve() returns before exec_binprm().
+When samples from different processes (or host and guest under perf kvm
+--host --guest report) merge into one hist_entry, chain->ms.thread holds the
+callchain frame's thread while he->thread stays on the first sample.
+Annotating that callchain frame in the TUI passes its ms with the parent he.
+
+get_global_var_info() calls thread__find_symbol_fb() with dloc->thread, so
+using he->thread searches the wrong process or machine maps and either fails
+or caches an unrelated symbol in dso__global_vars(map__dso(ms->map)).
+map_symbol__cpumode() also picks the wrong host/guest mode from he->cpumode.
+
+Using thread =3D ms->thread ?: he->thread for dloc.thread and checking
+!machine__is_host(maps__machine(thread__maps(thread))) when available would
+keep both in sync with ms.  The fallback can also reuse
+perf_event_header__cpumode_is_guest() from util/event.h.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
-update_lock-v2-0-74de97910ece@kernel.org?part=3D10
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207225036.1706=
+2-1-acme@kernel.org?part=3D2
