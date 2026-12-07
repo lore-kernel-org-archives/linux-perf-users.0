@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682061;
-	b=advWKqyyh4BJeHYAFOi4uCm5mm4IRiZ8U4S9YSvHpGQeGu4hwqjgsH/f7XZhuMspmjER
-	 WPnTi+mQDgEl30z9vwmF8KdvwC4W84MdiFoXzAUe/zlYYAtOJ4KtGMMW3L5bo2LDDdd9X
-	 dhy6eoxQKaG91B7QrGJTiETojamw7j9LC3W+gkOel5Epjky/oQLbBQi3fwt9oPMvdNsbp
-	 V+YNB+9R/xXaSkSvldS/ZrR0X0yFOPdb9mXJinqf4art26ic5okeaqD7P0gJIEJGAJ7hB
-	 aWcElVHjN9xrZ8OpzH12oOnTEECQJQghPca4mS/3PrKCfGa8QtVvSkFOUC5f4M/aNIw==
+	t=1796683362;
+	b=rWyV8LkRSMrcuFoRKlt16e607kqoDtJ8zEtN+MZS4hdcVXaS/yF4KgSYd/lUzKlajBrH
+	 Cy9tSCLW62mWI/jS+i+Dwd7YyTLNS/eXzG7tkDluYc1X5nOaBgU8r3CRbvV4qwzbhgn9q
+	 vlFEuvqRQ/c3K3GukqP1iFoEBTAPSHpl0Ke+8XCy3lK+K3s+kZUo1sLH0e1zdUceQzaNn
+	 8B+lscSfjJ//2kSo6VfbyL/tpomb45S0M6MVBFnccbiEvpLI3pb2/V93zIuamL8y5+bAc
+	 h+Twdoe9qWZm/il3b9peTEKpOEjrf4379ohTqhWkSdHuGcvGyX1vksiGuaVAl4o4UNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683362;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=XQFIMOds9/F+gYfPd+8xX8R6l809Z+q9e0egNkzAITs=;
-	b=rP6FNapKCWIaS2mkvXmu+YoqSz+kHkCwh1WeWJCy/l8hx3mU5T8YrBfXSRT5Z5h30quN
-	 9CqdjCqN/vR6WEWl90umcn2OlZu9ZRptF5zrTDZOt5+QejlwIWOBFnzimfc9tTGNAYmc7
-	 lBu541G2etLY13BsjOHczqvZk8bJd2iwyaDllVX/cNzGoimrl4Frnr+J0xfmcaHDjv0Cc
-	 qGzf9PyrCf0GHnnQg9D9Pvrv4ocNNOUKEaFNDtEcu/udEispq0kfNh86uNnLP92PjgXj5
-	 jZMF1IaRApLooG5mGDeBu7a2A29jho5mqvUSce7pXJjwraVxl/VpFa43Sad+aTE6V3A==
+	bh=eU2WqKgeY7q16tPPpu08mehYHTesb9iuCk6Yb6zyFx4=;
+	b=WCg0I2oqk2mNt+QiFdyHcU1WCLU6WzLOkofOzubjX2t9RU3ad4MxpOZDdDJNckeawzeg
+	 Vvm+LHUJx4BFiWNiJWgUW12wMl8GxBiXBT/JCtkv3nYgPM/E36Ocd6m0MiAufGGhwI0cj
+	 llTv+Zl4tTGMDzNIBb0a7kQaJLiwaLEdw8+GrYlWMPHorTttVQ8dLLGZ/H4x4g43ykhLt
+	 cj6kHpcx32vVmTI+MvAkKhcbTMH7mqhNvGFZlDYvgpdsHZt73tgDA9jeXOJ1Qy2a33MkQ
+	 yKgYPtpnGaKKSHB5s/f9cJZNOoxEcdQs6hx/+Hkdr/WMhoesjyqYU11Ru6Cv5uyYyTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mcPhxFfT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKQ5iQRo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D1D6606A336;
-	Mon,  7 Dec 2026 22:21:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3022606A31D;
+	Mon,  7 Dec 2026 22:42:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mcPhxFfT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B62EB1F00936;
-	Mon,  7 Dec 2026 22:21:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKQ5iQRo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFD3C1F00936;
+	Mon,  7 Dec 2026 22:42:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796682060;
-	bh=XQFIMOds9/F+gYfPd+8xX8R6l809Z+q9e0egNkzAITs=;
+	s=k20260515; t=1796683362;
+	bh=eU2WqKgeY7q16tPPpu08mehYHTesb9iuCk6Yb6zyFx4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mcPhxFfT/g9aiqQvfxQcFcS5eRYas67Xx0W9Ju1yQN6cWC3vW55ujpOXHAIbkCY7h
-	 1fcymhcvMdoK+Dyc1as05YpTJlYfUhzY0uQ25MnmEDcH/YqidIrclmqUGYuFlvxdgf
-	 skoOfG5EiqnQhW/eL8Jo3+YbXy34tfcGn/V3U/Ew/B6JEmQjmbGYeVJt4o7siBLZC8
-	 4MvJTzZCQGgK4K5RLgHFS/eu7oAQpIQya5H6A0D2UZzN59XckSCedAnmg1/fkTvgeD
-	 /unvCZFrqH98iGJ421TiMgT5nogZVivRGpXlYVLPCugXtgWt0yFkrIJaQISlVat85i
-	 rdST5BkIkziQg==
-Message-ID: <sashiko-outbox-255269@kernel.org>
+	b=LKQ5iQRovwzedkzSEvf+44H8ULfl52X9hLejopd8QXxcF0Y1lOvflj2EUkMKePBhm
+	 bd5iptP4EaQkRueBiPgFko3qMzRRivP78Gn8JAaUPSD4Cbg14KRKlyTyfqgbLDa/xb
+	 Ipv0Om7aY6803zGXw1moFbz1eHXT+ceGkc8UQaqx6IzAlzdzfvrh5C0+XP8Y8sO+5d
+	 PAq/YAOm5WKLbhK+XnivZq6DfFvFb1WB1gILQFXBibSZ0OUatEF88bpk8YzmTJDHgj
+	 hPMQfmAdwIIMZJuMWY4wpLzaMDQ8GbSp4SAX6ilEULdhb/qxMNMtY/ft6dgKTMkCZi
+	 TSvj3sr8QwiZw==
+Message-ID: <sashiko-outbox-255322@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v3 7/8] selftests/perf_events: Add Minimal DWARF CFI
- deferred user unwind test
+Subject: Re: [PATCH RFC v2 08/21] selftests/exec: test exec with a task
+ sleeping in a page fault
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ian Rogers" <irogers@google.com>, linux-trace-kernel@vger.kernel.org
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261207212625.1532012-8-irogers@google.com>
-References: <20261207212625.1532012-1-irogers@google.com>
- <20261207212625.1532012-8-irogers@google.com>
+To: "Christian Brauner" <brauner@kernel.org>
+Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
+ Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
+ Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
+ Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
+In-Reply-To: <20261207-work-exec-update_lock-v2-8-74de97910ece@kernel.org>
+References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
+ <20261207-work-exec-update_lock-v2-8-74de97910ece@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:21:00 +0000
+Date: Mon, 07 Dec 2026 22:42:41 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,154 +64,78 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] selftests/perf_events: caller_return_ip() keeps Thumb bit 0
-  on __arm__
-- [Medium] selftests/perf_events: unconditional skip masks missing
-  deferred callchains
-- [Medium] selftests/perf_events: undefined __always_inline on
-  caller_return_ip()
-- [Medium] selftests/perf_events: 64-bit __atomic_load_n() breaks 32-bit
-  linking
-- [Low] selftests/perf_events: report setup errors via
-  ksft_test_result_error()
-- [Low] selftests/perf_events: errno clobbered before check on main()
-  error paths
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] selftests/exec: TOCTOU race in caller_wait_sleeping() turns
+  kcmp() errors into SKIP
 --
 
-commit c28fdaffbb579dcab695b1f40c41c7558e98e83d
-Author: Ian Rogers <irogers@google.com>
+commit bed72ad4bb2d27408fa680ad1d0bf456cb8ce0cb
+Author: Christian Brauner <brauner@kernel.org>
 
-selftests/perf_events: Add Minimal DWARF CFI deferred user unwind test
+selftests/exec: test exec with a task sleeping in a page fault
 
-This commit adds the unwind_user_cfi kselftest under
-tools/testing/selftests/perf_events/ to exercise deferred user-space
-callchain unwinding across SP-based, VLA, stack-realigned, shrink-wrapped,
-and anonymous JIT frame-pointer frames.
+This commit adds the update-lock-fault selftest to verify that a task
+sleeping in a userfaultfd page fault during /proc/<pid>/ns/mnt readlink(),
+kcmp(KCMP_EPOLL_TFD), or perf event read()/ioctl() does not block an
+exec() of the target task.
 
-> diff --git a/tools/testing/selftests/perf_events/unwind_user_cfi.c b/tool=
-s/testing/selftests/perf_events/unwind_user_cfi.c
+> diff --git a/tools/testing/selftests/exec/update-lock-fault.c b/tools/tes=
+ting/selftests/exec/update-lock-fault.c
 > new file mode 100644
-> index 0000000000000..fdf6ece237b0f
+> index 0000000000000..d57a6703f56c5
 > --- /dev/null
-> +++ b/tools/testing/selftests/perf_events/unwind_user_cfi.c
+> +++ b/tools/testing/selftests/exec/update-lock-fault.c
+> @@ -0,0 +1,547 @@
 
 [ ... ]
 
-> +static __always_inline uintptr_t caller_return_ip(void)
-
-[Severity: Medium]
-Can this fail to build on musl toolchains because __always_inline is not
-defined?
-
-Unlike noinline, __noclone, and __aligned, __always_inline is not defined
-locally, and neither kselftest.h nor tools/include/uapi/linux/types.h
-defines it.
-
-Even with exported kernel headers, include/uapi/linux/stddef.h only defines
-__always_inline as plain inline, leaving __attribute__((always_inline))
-unenforced so caller_return_ip() could capture the wrong return address.
-Defining it locally as inline __attribute__((always_inline)) fixes both.
-
+> +static int caller_wait_sleeping(struct __test_metadata *_metadata,
+> +				struct caller *caller, long nr)
 > +{
-> +	return (uintptr_t)__builtin_extract_return_addr(__builtin_return_addres=
-s(0));
+> +	struct pollfd pfd =3D { .fd =3D caller->pipe[0], .events =3D POLLIN };
+> +	int ret;
+> +
+> +	for (;;) {
+> +		ret =3D poll(&pfd, 1, 0);
+> +		ASSERT_GE(ret, 0);
+> +		if (ret > 0)
+> +			return 0;
+> +		ret =3D thread_sleeps_in(caller->tid, nr);
+> +		if (ret)
+> +			return ret;
+> +		sched_yield();
+> +	}
 > +}
 
 [Severity: Medium]
-Does caller_return_ip() leave Thumb bit 0 set on 32-bit ARM Thumb-2 builds?
+Can caller_wait_sleeping() return -1 instead of 0 if the worker thread
+finishes and exits between poll() and thread_sleeps_in()?
 
-This test enables __arm__, but on Thumb-2 link register return addresses
-have bit 0 set and __builtin_extract_return_addr() leaves it intact.  In
-contrast, arch/arm64/include/asm/unwind_user.h:unwind_user_strip_pac()
-clears bit 0 (ip & ~1UL) on every unwound compat frame.
+main thread                        comparer thread
+caller_wait_sleeping()
+  poll(&pfd, 1, 0) -> 0
+                                   caller_thread()
+                                     do_kcmp_epoll_mutex() -> error
+                                     write(pipe[1], ...)
+                                     exit and auto-reap
+  thread_sleeps_in() -> -1  <-- ENOENT or -ESRCH on exited tid
+  return -1
 
-As a result, all expect_ip_* globals are odd while kernel-reported
-rec->ips[i] entries are even, causing every exact IP comparison in main()
-to fail on AArch32 compat tasks.  Masking with ~(uintptr_t)1 under #ifdef
-__arm__ aligns the expected return addresses with the unwinder.
+When a non-leader thread exits, it is auto-reaped without waiting for
+pthread_join(), so /proc/self/task/<tid>/syscall disappears (ENOENT) or
+returns -ESRCH on an already-open fd.  Because thread_sleeps_in() maps
+both to -1, caller_wait_sleeping() returns -1 instead of 0.
 
-[ ... ]
+In TEST(kcmp_epoll_mutex), the sleeping < 0 branch runs before
+not_supported(&comparer) and ASSERT_EQ(comparer.err, 0), so a real kcmp()
+failure can be silently turned into a SKIP() claiming /proc/<pid>/syscall
+cannot be read.
 
-> +	fd =3D (int)sys_perf_event_open(&attr, /*pid=3D*/0, /*cpu=3D*/-1,
-> +				      /*group_fd=3D*/-1, /*flags=3D*/0);
-> +	if (fd < 0) {
-> +		if (jit_page !=3D MAP_FAILED)
-> +			munmap(jit_page, page_sz);
-> +		if (errno =3D=3D EACCES || errno =3D=3D EPERM || errno =3D=3D EINVAL ||
-> +		    errno =3D=3D ENOSYS) {
-> +			ksft_test_result_skip("perf_event_open(defer_callchain) unavailable: =
-%s\n",
-> +					      strerror(errno));
-> +			ksft_finished();
-> +		}
-> +		ksft_exit_fail_msg("perf_event_open failed: %s\n", strerror(errno));
-> +	}
-> +
-> +	mpage =3D mmap(/*addr=3D*/NULL, mmap_len, PROT_READ | PROT_WRITE,
-> +		     MAP_SHARED, fd, /*offset=3D*/0);
-> +	if (mpage =3D=3D MAP_FAILED) {
-> +		if (jit_page !=3D MAP_FAILED)
-> +			munmap(jit_page, page_sz);
-> +		close(fd);
-> +		ksft_exit_fail_msg("mmap failed: %s\n", strerror(errno));
-> +	}
-
-[Severity: Low]
-Can munmap() or close() clobber errno before it is checked and printed on
-these error paths?
-
-Saving errno right after sys_perf_event_open() and mmap() fail preserves
-the original failure code for both the skip-condition checks and
-strerror().
-
-[Severity: Low]
-Should these setup failures use ksft_test_result_error() followed by
-ksft_finished() instead of ksft_exit_fail_msg()?
-
-Since ksft_set_plan(1) has already been called, ksft_exit_fail_msg() emits
-"Bail out!" with a planned-vs-run count mismatch instead of recording a
-setup error distinct from a failure of the unwinding behavior under test.
-
-[ ... ]
-
-> +	ring =3D (uint8_t *)mpage + page_sz;
-> +	head =3D __atomic_load_n(&mpage->data_head, __ATOMIC_ACQUIRE);
-
-[Severity: Medium]
-Will this 64-bit __atomic_load_n() fail to link on 32-bit targets without
-native 64-bit atomic loads?
-
-mpage->data_head is a 64-bit __u64, so on targets such as RV32 or
-arm-linux-gnueabi this lowers to __atomic_load_8 from libatomic, which
-Makefile does not link.  Because the architecture check is a runtime skip
-that keeps __arm__, __i386__, and __riscv enabled, this breaks linking.
-
-Following tools/include/linux/ring_buffer.h:ring_buffer_read_head(), a
-volatile load paired with __atomic_thread_fence(__ATOMIC_ACQUIRE) avoids
-the libatomic dependency.
-
-[ ... ]
-
-> +	if (!got_deferred) {
-> +		ksft_test_result_skip("No PERF_RECORD_CALLCHAIN_DEFERRED records\n");
-> +		ksft_finished();
-> +	}
-
-[Severity: Medium]
-Can this unconditional skip mask a regression when deferred callchain
-delivery breaks on a kernel with CONFIG_UNWIND_USER enabled?
-
-perf_event_open() accepts defer_callchain even without CONFIG_UNWIND_USER,
-but PERF_RECORD_SAMPLE callchains distinguish the two cases: supported
-kernels emit PERF_CONTEXT_USER_DEFERRED with a cookie, while unsupported
-kernels emit PERF_CONTEXT_USER.
-
-Inspecting PERF_RECORD_SAMPLE records allows skipping only when the kernel
-lacks CONFIG_UNWIND_USER, while failing if deferred delivery was promised
-but no PERF_RECORD_CALLCHAIN_DEFERRED record arrived.
+Re-polling pfd when thread_sleeps_in() returns -1 and returning 0 if the
+pipe is now readable would separate an exited worker from an unreadable
+/proc file.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207212625.1532=
-012-1-irogers@google.com?part=3D7
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
+update_lock-v2-0-74de97910ece@kernel.org?part=3D8
