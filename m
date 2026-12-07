@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796684921;
-	b=TCw6g8+4Ltc6Fqs+vT2y6FC18tCc1AEbgluQ4jYt/kVBAmoZ7flTDKGxcr/UZ+2MDdij
-	 TPMdj9iIuT7jEW9vSITb/Bz49JPqh4/TrAgTjX1/UOIIOPnAZSzBYLw6wwLPslSOY9i5f
-	 mSVGSlha39E80VSLyiRW2eqZbyWL/21AvHOUjOFzDMKj9pichzSVDS2vxi07FWMvNQW6U
-	 XLdZiCNEQvEAMVHfKgJahsa0HgXRzOKFeGh3MCD55hRFQZmZ/+RotJbyZqfMQMlKCyCdl
-	 WoF2/kxdqQHRQeKXPkSwm7llyc/OBBqB2ln1cd3VUDkP2BR4HEZHpLvuub2JWFDXeTA==
+	t=1796685302;
+	b=1F1vWNCW7ZeNLT2H8fgrj2xNM+3f2SbZIo+BEQfD6RdS5HPDYougZ6S8vNDIrVdT7p6I
+	 3FcxuwKEr9Y054yDHwXEV9LzTFSomrkPb3wMLBeGqzSazMxCX2yhEbbllZ+QHQj9T9mjv
+	 wFNoE3pUOCQrDX/Mvr7lwYqiMljgwVCgnR5LV1vw3vItg0NZFE7OaVYx6QaCrDezIFINc
+	 PGBVJIQ/RLH1J9yEAq43w06jOKtxFaaGBaalt/P2xQ0u3JsO0TmUULkjaxcr/Ad+0bVx9
+	 ygSEP3gyAxFacsnW3luYR20LCKV5VSjP24eO/iPqUFMljioupFqRsThvTMMkavbkj+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796684921;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685302;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=bqkCaUvDZKPkD4dwLbZrBQ9J3A/E0gbFaCR+W3gFE3M=;
-	b=OyNZVxKGkLLH/ht2cWiO167qSt8K6/83/KsT3IkxMyjpIRF4eorxdGog+w1ElNx/rTpj
-	 Ke3gb4uQlxziGc85JlJt8o9LxDZIsgDazmulMKsl5lp2D3UJY3mFzbprBY/571iOCUBqL
-	 Ky1lhOvJwARl+T0GeqkKFGHGpoisqcggeOeuiKJ1xcfdSp7jQLG8+DO3sZTerqQTPUM2/
-	 SY4LZoKMshswwq7g8rufH3lQ5moDuVJzhh4RK+aVP96qLOsB5st45wK3Dg+UsM+9iwXiE
-	 gdu8X8bYApysxRZWJ9LHMUBTvnZ/rYxjYTlypJy8lley+Nh7COoZRky2bHTGQ99py4A==
+	bh=mqr8KYbXXi/m1tzZANFq4xuJxq3jkvPBeSnI83MbHrs=;
+	b=M7tj5HycvpPFF9B60Z7ZilHScjdRGC/MLs3zBHT+ZQUt2/AJyv8hlaZXXdokfVCjJUDN
+	 HNgNNdGHIc+LqQ5tyxMafUmbpEcdS3lrBaZe5USyul1N/ajEte7gAqsZvRkFlM/DKpZsT
+	 L+zY3UFYMPLLkudKtcDktH223PIwfbLpQiNdsnMK97Jpje6SNT5rrawfOspCBNlXw0dSf
+	 bjnTyjN5BMixeUp9+lkQsvZUesro1+bPleOlUkTUejX1s606Ht9SxeS04BRedEfwOS0dO
+	 tpAfL0SaRe/NhUo8KGVyfDzY3fZELf7g3hoc8Y3fWbqlbrkcUFOdquPtJwnh12FY4CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rn1GABZP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FN4gUNuj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77E2B606A32D
-	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 23:08:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB312606A31D;
+	Mon,  7 Dec 2026 23:15:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rn1GABZP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE4791F00936;
-	Mon,  7 Dec 2026 23:08:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FN4gUNuj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 058011F00936;
+	Mon,  7 Dec 2026 23:15:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796684921;
-	bh=bqkCaUvDZKPkD4dwLbZrBQ9J3A/E0gbFaCR+W3gFE3M=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Rn1GABZPegSAQCSNSaZZVHDFRCd/zcYlsZ9tnJVKBl03sIykQ0gJdaMCsPOs9kJ/9
-	 1nMq0zjQ0IQYos3BO2XYNQsWgojojeqF2RozXvNt1o3bhWjgpy1XJbfMZfLGQUGqJb
-	 wPHNy3GCxN0MNZmHQHdEtNuxNTv4yrUy4Is5DUrIzv3KeJQYTKxI07+CpDs44ukMlO
-	 XPtZXHYVAEO4NwhRAMdy83L9iuBuFRuGeckAz44iP4cpWvkql/aU4IQKZTmZb+j/FO
-	 Uf/5DPB7tn3CzHJhoAnR9CdRR7XrMAESrJmL2Ii7EnXMW0T8qvVv536lEImFWQNbbu
-	 9TCJd5Y991FtQ==
-Message-ID: <sashiko-outbox-255358@kernel.org>
+	s=k20260515; t=1796685302;
+	bh=mqr8KYbXXi/m1tzZANFq4xuJxq3jkvPBeSnI83MbHrs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=FN4gUNuj9mZi3xNAc5UvtZSdUFPWPKC0gwjfe3KvqX1IRMm7duZ/VNfgBsGTWNrq1
+	 IajIXunzC33nf1sIU0My9NLgW4cQ3fLTM8x+ufyOLGnUqkdv/G+jUv8Yzn616TSykK
+	 3wnUYLqq0Zdp5VwmRoM+lK5u17FDibxh8Fm6D9ijZqef43VFwtMv5PJlguUigCkcOZ
+	 gJJgBS/BS2yMO1yhE11X23rklhIQh/C8D5XdUVUpLQRHQJpsm5RSInWLv1w+dDaM++
+	 i6OHNtakEkwPsiQRaZejdupjZ0BSXrNgaG7pf8sYPAoFRBlqKRSdDWobqcFaKoAs3i
+	 7vWzHYTZjG0lA==
+Message-ID: <sashiko-outbox-255368@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/3] perf annotate: Guard the code-with-type setup in
- symbol__annotate_fprintf2()
+Subject: Re: [PATCH RFC v2 10/21] lsm: add security_bprm_revalidate_files()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Arnaldo Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org
-In-Reply-To: <20261207225036.17062-2-acme@kernel.org>
-References: <20261207225036.17062-1-acme@kernel.org>
- <20261207225036.17062-2-acme@kernel.org>
+To: "Christian Brauner" <brauner@kernel.org>
+Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
+ Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
+ Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
+ Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
+In-Reply-To: <20261207-work-exec-update_lock-v2-10-74de97910ece@kernel.org>
+References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
+ <20261207-work-exec-update_lock-v2-10-74de97910ece@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 23:08:40 +0000
+Date: Mon, 07 Dec 2026 23:15:01 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -62,43 +65,42 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] perf annotate: commit message misstates do_annotate() hist_entry
-  creation
+- [Low] exec: alloc_bprm() comment omits
+  security_bprm_revalidate_files()
 --
 
-commit 19a2cb45587539b5dc70c40f4a6f57ccd23079dc
-Author: Arnaldo Carvalho de Melo <acme@redhat.com>
+commit e64c2db5f500b39a4e537b88645c94886902c1f0
+Author: Christian Brauner <brauner@kernel.org>
 
-perf annotate: Guard the code-with-type setup in symbol__annotate_fprintf2()
+lsm: add security_bprm_revalidate_files()
 
-This commit guards the --code-with-type setup in symbol__annotate_fprintf2()
-by checking that apd->he->ms.map is non-NULL and that map_symbol__get_arch()
-succeeds before loading debuginfo.
+This commit adds the security_bprm_revalidate_files() LSM hook and calls
+it from begin_new_exec() after close_cloexec_files() and before
+exec_mmap() takes exec_update_lock, moving the task rename ahead of the
+new hook while keeping perf_event_comm() after perf_event_exec().
 
-Link: https://lore.kernel.org/r/sashiko-outbox-254905@kernel.org
+> diff --git a/fs/exec.c b/fs/exec.c
+> index 87b78fce609de..29c81c39bc3eb 100644
+> --- a/fs/exec.c
+> +++ b/fs/exec.c
 
-> With --code-with-type, symbol__annotate_fprintf2() loads the arch and
-> the debuginfo from &apd->he->ms unconditionally: for a hist entry built
-> for a callchain leaf with no map, as do_annotate() creates when the
-> address has no symbol, map__dso(he->ms.map) dereferences NULL, and the
-> ignored map_symbol__get_arch() return leaves apd->arch NULL with
-> apd->dbg set, which annotate_get_insn_location() then dereferences.
+[ ... ]
+
+> @@ -1217,11 +1219,52 @@ int begin_new_exec(struct linux_binprm * bprm)
+
+[ ... ]
+
+> +	/* Let LSMs revoke inherited files the new creds may not use. */
+> +	security_bprm_revalidate_files(bprm);
 
 [Severity: Low]
-Is the commit message accurate about how a hist_entry with no map arises?
+Should the AT_EXECVE_CHECK comment in alloc_bprm() also list
+security_bprm_revalidate_files()?
 
-In tools/perf/ui/browsers/hists.c, do_annotate() does not create a
-hist_entry; it fetches the already-selected entry via
-hist_browser__selected_entry() and passes it to
-__hist_entry__tui_annotate().
-
-When an address has no symbol, add_annotate_opt() requires a non-NULL map
-and creates a synthetic symbol with symbol__new_unresolved(), not a
-hist_entry with no map.
-
-A NULL he->ms.map occurs instead when the selected sample's own leaf IP is
-unmapped while annotating a mapped callchain frame or branch target.
+That comment enumerates the security_bprm_*() hooks that are not called
+under AT_EXECVE_CHECK, and security_bprm_revalidate_files() is skipped
+along with them since bprm_execve() returns before exec_binprm().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207225036.1706=
-2-1-acme@kernel.org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
+update_lock-v2-0-74de97910ece@kernel.org?part=3D10
