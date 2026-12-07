@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680395;
-	b=PAmd2QytY4i++xEoQhLI1rgCXn2INN9FlEoOCb/r8v3LJ+Otn2xOlSo4mu5ew1M2rQ7J
-	 ELqu+ITr49ew29w1DQRAyyWBRPhjGVZgT3DuMcz4dGJj8MlKDmn3gjkGKkx3C63KF1VdI
-	 S57CbnDDNQUDh1+B8YkYXl3eAEn1O8KooMEQEaiVs1K6sBCHx0z7rqnGiFMd9kT66aT33
-	 V4B9peFyGLXTIOcFWXd4Yj4r/fWHGLP67KgBbJC+4OFZuG+0uaG01CE7sOeK7JiIKxPYV
-	 BX3VqztYLKW73FAQsJJo0slnM3Y/M9Ym1pinpD9MRWwQslfbmqcpmja56rgu/HMT4gQ==
+	t=1796680883;
+	b=OH+4qHMdq3xLgqL3nDksTa1P9G8f/EZDcr4hUFcjZiA9wiAXXQ84TKo9BI7I7rwzITha
+	 CL2uK96mbAQOghs6cK3z5nPIJW8qj03Q0WyhdmyWGTUpdSl/1EuvRxlUX7OuejZ2LhPm8
+	 BWVmcHAOY76cxvMSq+/yULh+YswEVBfO7ddzPv5WIOET0NTmsJ8aZBiosLl2OBhMW4h+0
+	 qged/G/bZzEV+S6AeLPgOC3EppT/r8D50I/TwTcdgSa3KPF6g2noLE8r304PiYJnDfPN4
+	 UMwNPmDSsw2E81s7EP2srM8wjVzk8Cv6G8TTUqRIHsNMd/ZMNAmX4EO+9439lbp3MOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680883;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=9ZuWJKz1QfwLCMaVVh70a0hF0KLHEmXmxLFAXPqgLOY=;
-	b=fhXAL4kG982Pv4XblYjJua8TX1yA/BC5s/75etNLRxFzs2TtUSOjacchHTmWeT7p13X7
-	 1l6LRM0q9+Ll3DBwW9+qY606E88NJ8PXamKeoXD8JBrsa5Mar0Gy2X3f1HpwAKaj2304B
-	 e6ANUCT0+qAfwO/Pgrh6A1BQ2bq2h9yiqPbS/WJnhUH28efHpX4H/PgJ8VE/tRJee0hRe
-	 qmmro3JIZOUab5g9yIrvxdY0XNd26w7jaYNUyWZQwZG++2MBCApUdrOclfiNb7/xs0Cpz
-	 qsxM9Jgo0hqHf9LDwFQOu3UK9OjdJh5kjfStkkYBHtBU8gltr30cVWoPJNM+PcnyuBg==
+	bh=3FONU5f84D8dFVQ400sA64olPTmo/RYn7yWz49aNgZo=;
+	b=sQB50eT67lhTnNdWxLlqXloioZL9EvAAIo0BMSogUdcQC2ToIB7L+5Exkavo+ifI/Q/3
+	 3ipDIeR9AopdadSc+BVVjyodUOvpk5D8G5srzm0I6loAIzvMmPaMHaViX2QtdVMH/Ep1v
+	 rPtsWEpYaAsAyBM6oCoT0Prp7laiUhJ4OY/8KkNo4hFBZxcvttm813s6MpmshjA9vKrql
+	 RpSXnb0xSD3E7bTKbuoWdgQT1phs+GvubkiZuGLd8mTuf1fpgxOXe+A5Z+yXBkqz/wq9P
+	 ZEM6+jsU1563yjJQ9D7TCVpuiT1pLdRHk3imxCTJx0wcIn/5M22qpjkI2HHFdAKcNrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zj6+PGKB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLC3Zw2s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC70B606A333;
-	Mon,  7 Dec 2026 21:53:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FCC9606A31D;
+	Mon,  7 Dec 2026 22:01:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zj6+PGKB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7806E1F0093B;
-	Mon,  7 Dec 2026 21:53:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLC3Zw2s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBA851F00936;
+	Mon,  7 Dec 2026 22:01:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796680395;
-	bh=9ZuWJKz1QfwLCMaVVh70a0hF0KLHEmXmxLFAXPqgLOY=;
+	s=k20260515; t=1796680882;
+	bh=3FONU5f84D8dFVQ400sA64olPTmo/RYn7yWz49aNgZo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Zj6+PGKBmgTlMjYzmz3liMPqfIykHWlZSlW7aznPmkVNBS8v+MoDbl90HHB5b9aM7
-	 sdIhUhegASyaW9csZiXYRIphOdQ2XCiGWlVuy8PLILQQ5eAjMxkvXNFLvfG6qLbj43
-	 dTRXYgQyZfBi4NkZUDL5eoy3S4gkw2dAyHmVBS25og6jcUX7YjUJ+gP5bdtZFYrnr1
-	 zcpG6Ag3mnYO6YRHfYC4Z8T22XVvoxRhXWkx/LaXodRDOtVrzzmWxJyKemVHH6AoxK
-	 9PoexjQgWaGhVcd/0IMRE9IGfHyieqotqOqewpFN4lFeE8ptd3CXjCn5VKI35RUirO
-	 Jxcqp+Re1JceQ==
-Message-ID: <sashiko-outbox-255213@kernel.org>
+	b=KLC3Zw2ss/4RxmPhQrSWoZw6748MXvVJayS5WfOudBZrLc7Ye8LJ5il01KE37RAMP
+	 fnJ5YSkkwrfrR8CeklQrTWy1JRot7facfawfcAfNImeVVhbnhXmiBsySK05fpmhVpG
+	 eP4cj0YMHI3/Vs0IDT5QOPNo+nVXPvGnjxifFE/Z99nfWYVOjcoWnBVeTdr+Y7OSCN
+	 Iyi5lhaMvAyTwvfXTarMvMgh9h5igbAwLLMopMuNPyuwzTgn0BxBkayjmq3PTPn8Bl
+	 JBsCHTvsSDPyWZxyPMfiU3Edjh+hELgahm88AlBdXTLePtTrPvmKj2TtuGu9zD1Iu6
+	 2jsh4dUfsa/BA==
+Message-ID: <sashiko-outbox-255229@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v3 1/8] unwind: Add Minimal DWARF CFI bytecode
- interpreter
+Subject: Re: [RFC PATCH v3 4/8] x86: unwind_user: Support Minimal DWARF CFI
+ user unwinding
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>, linux-trace-kernel@vger.kernel.org
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261207212625.1532012-2-irogers@google.com>
+In-Reply-To: <20261207212625.1532012-5-irogers@google.com>
 References: <20261207212625.1532012-1-irogers@google.com>
- <20261207212625.1532012-2-irogers@google.com>
+ <20261207212625.1532012-5-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 21:53:15 +0000
+Date: Mon, 07 Dec 2026 22:01:22 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,197 +61,91 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] unwind: dwarf_cfi_parse_cie() loses custom CIE ra_reg under
-  RULE_SAME
-- [Medium] unwind: dwarf_cfi_parse_cie() allows cie->ra_reg to alias
-  sp_reg/fp_reg
-- [Medium] unwind: cfi_parse_reg_expr() leaves stale SP rules on
-  DW_CFA_expression
-- [Medium] unwind: DW_CFA_same_value on SP missets caller SP to CFA
-- [Medium] unwind: DW_EH_PE_datarel FDE encoding decoded with zero
-  datarel_base
-- [Low] unwind: dwarf_cfi_parse_cie() breaks DW_EH_PE_omit for P
-  augmentation
-- [Low] unwind: incomplete Spectre v1 clamping on uninitialized
-  cie_win/fde_win tails
+- [High] x86/unwind_user: unconditional CFI adds per-sample mmap_lock
+  contention
+- [Medium] unwind_user: per-phdr copy_from_user() without early break in
+  ELF parsers
+- [Medium] x86/unwind_user: CFI causes uncached, unbatched, and doubled
+  uaccess
 --
 
-commit 7e6a5b8631e41f2311574cb7defcf99026945ea0
+commit afb309c733b668257a83dbbaf052294ad70af64c
 Author: Ian Rogers <irogers@google.com>
 
-unwind: Add Minimal DWARF CFI bytecode interpreter
+x86: unwind_user: Support Minimal DWARF CFI user unwinding
 
-This commit adds a bounded DWARF Call Frame Information (.eh_frame /
-.eh_frame_hdr) bytecode interpreter under CONFIG_UNWIND_DWARF_CFI for
-kernel and user-space stack unwinding.
+This commit implements unwind_user_cfi_arch() for x86-64 and IA-32 compat
+user tasks and selects HAVE_UNWIND_USER_CFI on X86_64.
 
-> diff --git a/kernel/unwind/dwarf_cfi.c b/kernel/unwind/dwarf_cfi.c
-> new file mode 100644
-> index 0000000000000..517ccb166bd11
-> --- /dev/null
-> +++ b/kernel/unwind/dwarf_cfi.c
-> @@ -0,0 +1,1731 @@
-[ ... ]
-> +static __always_inline int cfi_read_u8(struct dwarf_cfi_stream *s, u8 *v=
-al,
-> +				       bool is_user)
-> +{
-> +	size_t idx;
-> +
-> +	if (unlikely(s->pos >=3D s->win_len)) {
-> +		int err;
-> +
-> +		if (!is_user)
-> +			return -EINVAL;
-> +		err =3D cfi_stream_refill(s);
-> +		if (err)
-> +			return err;
-> +	}
-> +	/*
-> +	 * Prevent Spectre v1 OOB reads past the 128-byte user stack window if
-> +	 * a preceding bounds check in cfi_skip_bytes() or here mispredicts.
-> +	 */
-> +	idx =3D is_user ? array_index_nospec(s->pos, DWARF_CFI_WIN_SIZE) : s->p=
-os;
-> +	s->pos =3D idx + 1;
-> +	*val =3D s->buf[idx];
-> +	return 0;
-> +}
-> +
-> +static __always_inline int cfi_read_bytes(struct dwarf_cfi_stream *s,
-> +					  void *dst, size_t n, bool is_user)
-> +{
-> +	u8 *out =3D dst;
-> +	size_t i;
-> +
-> +	if (likely(n <=3D s->win_len && s->pos <=3D s->win_len - n)) {
-> +		size_t idx =3D is_user ?
-> +			array_index_nospec(s->pos, DWARF_CFI_WIN_SIZE - n + 1) :
-> +			s->pos;
+> diff --git a/arch/x86/Kconfig b/arch/x86/Kconfig
+> index 3159852fd6b3e..750aa61fec34c 100644
+> --- a/arch/x86/Kconfig
+> +++ b/arch/x86/Kconfig
+> @@ -300,6 +300,7 @@ config X86
+>  	select HAVE_SYSCALL_TRACEPOINTS
+>  	select HAVE_UACCESS_VALIDATION		if HAVE_OBJTOOL
+>  	select HAVE_UNSTABLE_SCHED_CLOCK
+> +	select HAVE_UNWIND_USER_CFI		if X86_64
+>  	select HAVE_UNWIND_USER_FP		if X86_64
+>  	select HAVE_USER_RETURN_NOTIFIER
+>  	select VDSO_GETRANDOM			if X86_64
 
-[Severity: Low]
-Can speculative execution still read uninitialized kernel stack bytes from
-cie_win and fde_win when CONFIG_INIT_STACK_ALL_ZERO is disabled?
+[Severity: High]
+Does selecting HAVE_UNWIND_USER_CFI unconditionally introduce per-sample
+mm->mmap_lock contention on x86_64 deferred user unwinding?
 
-dwarf_cfi_unwind_user_eh_frame_hdr() leaves both 128-byte windows
-uninitialized and cfi_stream_init_user() only populates s->win_len bytes.
-Clamping against DWARF_CFI_WIN_SIZE lets a mispredicted bounds check on a
-short CIE or FDE speculatively load stale stack bytes from the unused tail.
+With HAVE_UNWIND_USER_CFI selected and no opt-out, unwind_user_start() tries
+CFI before lockless frame-pointer unwinding on every deferred perf sample
+(perf_callchain() -> unwind_user_faultable() -> unwind_user()).
 
-The likely() fast path in dwarf_cfi_eval_fde_streams() also reads 8 bytes
-from fde_s->buf without barrier_nospec() when fde_s->win_len < 8.  Zeroing
-the unused tail in cfi_stream_init_user() would cover all three sites.
+Because unwind_user() zeroes its stack-local unwind_user_state on every cal=
+l,
+find_user_eh_frame_hdr() acquires mmap_read_lock_killable(mm) for every
+executable VMA in the trace, and re-acquires it within a walk whenever more
+than 4 executable VMAs thrash the round-robin cfi_cache.
 
-[ ... ]
-> +	if (reg =3D=3D arch->sp_reg && rule =3D=3D DWARF_CFI_RULE_SP_OFFSET &&
-> +	    row->cfa_rule =3D=3D DWARF_CFI_CFA_SP_INDIRECT && off =3D=3D row->c=
-fa_off)
-> +		return 0;
+Under multithreaded perf profiling, this bounces mm->mmap_lock across cores,
+serializes against mmap/munmap/mprotect/brk writers, and faults cold
+.eh_frame_hdr and .eh_frame pages even for binaries with frame pointers.
 
 [Severity: Medium]
-Does returning 0 here without updating row->sp_rule leave a stale SP rule
-in place?
+Can parse_user_elf64_eh_hdr() and parse_user_elf32_eh_hdr() in
+kernel/unwind/user_cfi.c avoid issuing a separate copy_from_user() for each
+ELF program header?
 
-When arch->sp_off is non-zero (such as -160 on s390), dwarf_cfi_parse_cie()
-initializes cie_row->sp_rule to DWARF_CFI_RULE_VAL_OFFSET, and an earlier
-rule may also be active.  Setting row->sp_rule =3D rule, row->sp_reg =3D 0,=
- and
-row->sp_off =3D off avoids recovering the wrong caller SP.
+Both loops iterate through all e_phnum headers (up to USER_CFI_MAX_PHDRS)
+with an unbatched copy_from_user() per entry and never break once both
+PT_LOAD (p_offset =3D=3D 0) and PT_GNU_EH_FRAME have been found.
 
-[ ... ]
-> +		case DW_CFA_same_value:
-> +			err =3D cfi_read_uleb128_u32(s, &reg, is_user);
-> +			if (err)
-> +				return err;
-> +			cfi_apply_reg_rule(reg, DWARF_CFI_RULE_SAME,
-> +					   /*src_reg=3D*/0, /*off=3D*/0, arch,
-> +					   cie->ra_reg, row);
-> +			break;
+Because cfi_cache is discarded after every sample, each DSO lookup per perf
+sample incurs up to 65 separate copy_from_user() and SMAP stac()/clac()
+round-trips on x86_64.
+
+Batching the program header reads (or using user_read_access_begin()) and
+breaking once have_load0 && have_eh are set would avoid the repeated
+user-copy transitions.
 
 [Severity: Medium]
-Will DW_CFA_same_value on arch->sp_reg miscompute the caller's stack pointer
-as CFA instead of the current SP?
+Will enabling CFI-first unwinding on x86_64 cause avoidable per-frame
+uaccess overhead in dwarf_cfi_unwind_user_eh_frame_hdr()?
 
-struct dwarf_cfi_row overloads sp_rule =3D=3D DWARF_CFI_RULE_SAME to mean c=
-aller
-SP equals CFA, whereas an explicit DW_CFA_same_value(sp_reg) in DWARF means
-the caller SP retains the current SP.  For reg =3D=3D arch->sp_reg, this co=
-uld
-either emit DWARF_CFI_RULE_REGISTER with arch->sp_reg or return -EINVAL.
+In kernel/unwind/dwarf_cfi.c, the binary-search loop executes an out-of-line
+8-byte copy_from_user() with SMAP stac()/clac() on every iteration (12 to 22
+calls per frame for typical binaries) instead of bracketing the validated
+table range with user_read_access_begin() and unsafe_get_user().
 
-[ ... ]
-> +	if (ra_col > U8_MAX)
-> +		return -EINVAL;
-> +	cie->ra_reg =3D (u8)ra_col;
+In addition, unwind_user_cfi_cache only stores the VMA bounds and header
+address/size rather than the parsed table_uaddr, fde_cnt, and table_enc, so
+the 28-byte .eh_frame_hdr prefix is re-copied and re-decoded on every frame
+even on a cache hit.
 
-[Severity: Medium]
-Should dwarf_cfi_parse_cie() reject ra_col when it aliases arch->sp_reg or
-arch->fp_reg?
-
-cfi_apply_reg_rule() and cfi_restore_reg() dispatch in mutually exclusive
-fp_reg, ra_reg, sp_reg order.  A CIE with ra_col =3D=3D arch->sp_reg misrou=
-tes SP
-rules into row->ra_*, even letting DW_CFA_val_offset emit
-DWARF_CFI_RULE_VAL_OFFSET on ra_rule despite the SP-only contract.
-
-[ ... ]
-> +			case 'P':
-> +				/* Personality encoding + pointer; skipped without deref */
-> +				err =3D cfi_read_u8(s, &enc, is_user);
-> +				if (err)
-> +					return err;
-> +				psize =3D cfi_encoded_ptr_size(enc & ~DW_EH_PE_indirect,
-> +							     arch->ws);
-
-[Severity: Low]
-Does masking off DW_EH_PE_indirect here break DW_EH_PE_omit in
-cfi_encoded_ptr_size()?
-
-Clearing bit 7 turns DW_EH_PE_omit (0xff) into 0x7f, so the DW_EH_PE_omit
-check in cfi_encoded_ptr_size() is unreachable and a 'P' augmentation with
-DW_EH_PE_omit fails with -EINVAL instead of skipping 0 bytes.  Passing enc
-unmasked works because the switch already masks with DW_EH_PE_FORM.
-
-[ ... ]
-> +	memset(cie_row, 0, sizeof(*cie_row));
-> +	if (arch->sp_off) {
-> +		cie_row->sp_rule =3D DWARF_CFI_RULE_VAL_OFFSET;
-> +		cie_row->sp_off =3D arch->sp_off;
-> +	}
-> +	cie_row->signal =3D cie->signal;
-
-[Severity: Medium]
-Does zero-initializing cie_row lose a non-default cie->ra_reg when the retu=
-rn
-address stays in its column?
-
-Because struct dwarf_cfi_row does not record cie->ra_reg, a CIE that uses a
-custom .cfi_return_column (for example, RISC-V -msave-restore millicode usi=
-ng
-t0) produces ra_rule =3D=3D DWARF_CFI_RULE_SAME with ra_reg =3D=3D 0 here a=
-nd on
-DW_CFA_same_value.  Callers then read arch->ra_reg instead of cie->ra_reg.
-
-Representing same-value for cie->ra_reg !=3D arch->ra_reg as
-DWARF_CFI_RULE_REGISTER with ra_reg =3D cie->ra_reg would preserve the colu=
-mn.
-
-[ ... ]
-> +		err =3D cfi_read_encoded_ptr(fde_s, cie.fde_enc, arch->ws,
-> +					   /*datarel_base=3D*/0, &init_loc,
-> +					   is_user);
-
-[Severity: Medium]
-Can a CIE with DW_EH_PE_datarel in its 'R' augmentation silently misdecode
-init_loc as an absolute address here?
-
-dwarf_cfi_parse_cie() accepts DW_EH_PE_datarel in cie->fde_enc, and
-cfi_read_encoded_ptr() computes datarel_base + raw without rejecting a zero
-datarel_base.  Rejecting DW_EH_PE_datarel when !datarel_base (or in CIE 'R')
-with -EINVAL would avoid false PC matches or spurious -ENOENT results.
+Finally, on an -ENOENT miss for a non-topmost frame, unwind_user_next_cfi()
+in kernel/unwind/user_cfi.c repeats find_user_eh_frame_hdr() and the full
+binary search at state->ip just to check row.signal for signal trampolines
+without a leading NOP, doubling the lookup cost before falling back to FP.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207212625.1532=
-012-1-irogers@google.com?part=3D1
+012-1-irogers@google.com?part=3D4
