@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643993;
-	b=ic09mtRXkJwt4pe6/MTlCAE5yIXIC7XyW/EoiDC3fRgmmDl6D+OAZVstK5NolSZKERkD
-	 Td8u3qv2y6+2yA4/mdFrUbNqwIcvH9P3+goZGhru7MnlXxbv+kPGN5y1T9+7aHLm1lCmL
-	 TcvEauvp74pNrm6BsgjY/XLCJzyE9UOktQM6VRBMov7rBsEceZDam78kfzdreFW52KsOH
-	 RIOnSnuTXBvmH2slsOJXbedHCssXkojRPUf/Zl7bu6NLJ+qhCSsHbhxYIKGaZv0fZVn4L
-	 fbqzXqpaJQ6p+04NccOdnBX0mFbEbyfhAXilEODGG98oEalTGy9q3bhpZoy2qHj5Aug==
+	t=1796643991;
+	b=fbhkr9qZ6BfXobirs8HJL+WSFVOHljmJCVc9OIFxAHGYxZjw1NDLV1caHYXiZ/extyaK
+	 0kpSF6kW3Wv0HcqGSw0Py/Ubt5y2STxnH27uQL97PyE6NIcmwbuWpDCsBkJLVP5wNFypM
+	 NJVCN1Oe/I2MaixeMTlAisMKg3/y6xqK31+SBIOWp5IEpYis3J1iCpnt+65IwzrP36uX5
+	 gEwIv2n4ciFBCwwJBGg6Wz2YBjWxQyz+EJFZS5DieclBCYsVnKWxJDE0bQ8cR7L2Cyoui
+	 o+6+TCosLQTVa0W8PGhHnuWDt+k3I9rpEew0Z/Y35U8VuA4vx6/BJOIrkqomHCMik5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643993;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643991;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=FbW/+KM5m/MuTFK0M+8YlQ1OhR8WzkJHZ9mzAuqcYV0=;
-	b=o7YwZdvcS5dAiv26x9D6EjbHw8EHRkaXLCJU2vhd9yh9v17+eVsar+DbShdSkvJUIFF4
-	 QE51HL9WtfmDiC9/9SX/Pil6rCOl4n5PF2Cvp/q4Ll0mTiXPA0SYgYB4d9FhR1T4xEIzt
-	 8TSujnPvgCZ1t6Ijcc9oBhisZPdwyinRzRS3uerA1VyfFcj7PhtKiIT/C0zv/1qQBnR8+
-	 Gsj27Q/5Hb3f/vmoAJD3nfKkMkQa+rT67SmgYqWCnSYWlAzueCuLZmil7/Q7YOz77F70O
-	 hsDGMnbCzxbrEuqzeURVTzK0iEkuWIrLra6TpuQXLcdZcfk7AONsFPX4sWAlgsBprog==
+	bh=3FFEjMVS9G0KVnzS8ljjgQ7qcikr5v6OvtoRMcXRlnM=;
+	b=cWRaKvZmEOS3IGCiwVH/44MePpuLjxQGtdNPjkICQG3bu/Wt29YRNql7tkYnCVDQR5HF
+	 8YRXBXjy2XucuVw1zmk4U3N4qapyD5rIUuOL+HIomHVIKerlCowHgzzP3CXR9eZ/1WXdN
+	 N/2ofYcsfTHkp4k3DKJDb3HcpoWv+rVpIsC7saXj/43Ndmr83CMzPVvHJ6L5S2O4a20y7
+	 5fDO3fwmCFAbnZF4KqQ+IR/CMQjswv6/Q0Qg/BkQcXKbehpOtH1q8JSgh0cSKddRroPz3
+	 8yIkAnLcp+dQeVCGWl3sRRcn+tatevlLqVMeWUxzsgywcDs6jbod1qxNzkoMcAkhD8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=erwTQ9yA;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hNvr8SAI;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DF70B606A68D;
-	Mon,  7 Dec 2026 11:46:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF70B606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1188A606A32D;
+	Mon,  7 Dec 2026 11:46:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1188A606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=erwTQ9yA
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hNvr8SAI
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8E0B71476;
-	Mon,  7 Dec 2026 03:46:29 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A62FE1476;
+	Mon,  7 Dec 2026 03:46:27 -0800 (PST)
 Received: from e132581.arm.com (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id BD5393F632;
-	Mon,  7 Dec 2026 03:46:30 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D430A3F632;
+	Mon,  7 Dec 2026 03:46:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796643992; bh=7VnvXe3S5tYeZyx/NQmi8pwn1qsYjQR5v12/0HcNHR8=;
+	t=1796643990; bh=ESPVcatsdZ0upc9Q4DV1inFUSLuWAifRJTKSG46tve8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=erwTQ9yACwgS1pgIG7YhOVlctuz2FgnwPO8ibZve1R7wNBs6wSIdMiN3u1+TXL/QH
-	 JSn4UDMgCwtyNCGwlAits1g/5dEAGZtjyl6p3+PLzoIOGzhiLm/ppq3JjJWir1Evcy
-	 O5N/bRtWzPLLDXynD42UffydmE6TBquzf3EKgCRA=
+	b=hNvr8SAIU8SvJZrV7tDNOmdqBbWELG5iooLY7sY41+0BVuag91o5N1y9U+WSezGzI
+	 +4Lp/wnUPo/LMxe91NIP30QJbF+oh3gFp3fCV3HHvSvwjqPw3cjcKHYoWTCT6niq7c
+	 Nqix2VsBhFXV4TYXUtw/tewPjPCMPs4kz40Ut3YI=
 From: Leo Yan <leo.yan@arm.com>
-Date: Mon, 07 Dec 2026 11:46:16 +0000
-Subject: [PATCH v3 7/8] perf test: Cover multi-record thread map synthesis
+Date: Mon, 07 Dec 2026 11:46:15 +0000
+Subject: [PATCH v3 6/8] perf: Assemble split thread maps in script and stat
+ report
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -57,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-perf_fix_large_threads-v3-7-7d7f40389d0d@arm.com>
+Message-Id: <20261207-perf_fix_large_threads-v3-6-7d7f40389d0d@arm.com>
 References: <20261207-perf_fix_large_threads-v3-0-7d7f40389d0d@arm.com>
 In-Reply-To: <20261207-perf_fix_large_threads-v3-0-7d7f40389d0d@arm.com>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -68,186 +69,342 @@ To: Arnaldo Carvalho de Melo <acme@kernel.org>,
 Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Leo Yan <leo.yan@arm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796643977; l=5941;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796643977; l=11579;
  i=leo.yan@arm.com; s=20250604; h=from:subject:message-id;
- bh=7VnvXe3S5tYeZyx/NQmi8pwn1qsYjQR5v12/0HcNHR8=;
- b=wy6mz6Tew25tX4AE0U8zWkD0e21UX+k9s1jFaXFub4H+PzVBt9QzMtyDkz3Sc9huOy+pMxH6r
- sz9SfRal1FsBndZveRs/vyBb6eqlzLu6/7e3rMY5vuoSy+0A+AfXLOu
+ bh=ESPVcatsdZ0upc9Q4DV1inFUSLuWAifRJTKSG46tve8=;
+ b=zHNE8YneMlcLtqoXdM+xLew9OARysJ1d6DAJH3gVxus+Tp0KxPIJIOw747itgGBESEJzPkpLa
+ iHcvJHSvTKHDyQol8vcCB4YjMi7sEqaj9/9Jy9aIgAI06tyzNSilmXg
 X-Developer-Key: i=leo.yan@arm.com; a=ed25519;
  pk=k4BaDbvkCXzBFA7Nw184KHGP5thju8lKqJYIrOWxDhI=
 
-Extend the thread-map synthesis test with empty maps and sizes around
-the one-record and two-record limits. Derive the per-record capacity
-from the wire layout so the tests still exercise both split points if
-the size of a thread-map entry changes.
+Add thread_map__append_event() to assemble records in order, and reuse
+it for single-record construction. Free any command names copied by a
+failed append.
 
-Check record sizes, entry counts, continuation flags and entry order.
-Reassemble each map and verify PIDs and command names, including missing
-names and full-width names without a terminating NUL.
-
-Include <stdbool.h> for bool and <stdio.h> for snprintf() so the test
-keeps building if perf's internal headers drop either include.
+Keep the map private until the final record arrives. Publish it to the
+evlist and allocate counters once both the complete thread map and CPU
+map are available. This avoids reallocating a map already shared with
+the evlist.
 
 Signed-off-by: Leo Yan <leo.yan@arm.com>
 ---
- tools/perf/tests/thread-map.c | 120 ++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 120 insertions(+)
+ tools/perf/builtin-script.c  | 46 ++++++++++++++++++++++++++++++++++-----
+ tools/perf/builtin-stat.c    | 52 +++++++++++++++++++++++++++++++++++++++-----
+ tools/perf/util/thread_map.c | 51 +++++++++++++++++++++++++++++++++----------
+ tools/perf/util/thread_map.h |  2 ++
+ 4 files changed, 128 insertions(+), 23 deletions(-)
 
-diff --git a/tools/perf/tests/thread-map.c b/tools/perf/tests/thread-map.c
-index 877868107455e87e526e2b336ca1ca3c7314033e..4bb10c4cdf0246a9469404e25f4df7ba50f40079 100644
---- a/tools/perf/tests/thread-map.c
-+++ b/tools/perf/tests/thread-map.c
-@@ -1,6 +1,12 @@
- // SPDX-License-Identifier: GPL-2.0
-+#include <stdbool.h>
-+#include <stdio.h>
- #include <stdlib.h>
- #include <string.h>
-+#include <errno.h>
-+#include <stdint.h>
-+#include <linux/kernel.h>
-+#include <linux/math.h>
- #include <sys/types.h>
- #include <unistd.h>
- #include <sys/prctl.h>
-@@ -8,6 +14,7 @@
- #include "thread_map.h"
- #include "debug.h"
- #include "event.h"
-+#include "tool.h"
- #include "util/synthetic-events.h"
- #include <perf/event.h>
- #include <internal/threadmap.h>
-@@ -86,9 +93,116 @@ static int process_event(const struct perf_tool *tool __maybe_unused,
- 	return 0;
+diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
+index 88aaf9cfd132a7aa80ae240edf8268e59af9cc47..e9fc3c7b1864789b3f99a1f0534c0d6a10e0ed9f 100644
+--- a/tools/perf/builtin-script.c
++++ b/tools/perf/builtin-script.c
+@@ -162,6 +162,7 @@ struct perf_script {
+ 	bool			show_cgroup_events;
+ 	bool			show_text_poke_events;
+ 	bool			allocated;
++	bool			threads_is_appending;
+ 	bool			per_event_dump;
+ 	bool			stitch_lbr;
+ 	struct evswitch		evswitch;
+@@ -3416,6 +3417,10 @@ static int __cmd_script(struct perf_script *script)
+ 	}
+ 
+ 	ret = perf_session__process_events(script->session);
++	if (!ret && !session_done() && script->threads_is_appending) {
++		pr_err("Incomplete thread map: missing final record.\n");
++		ret = -EINVAL;
++	}
+ 
+ 	if (script->per_event_dump)
+ 		perf_script__exit_per_event_dump_stats(script);
+@@ -3940,13 +3945,34 @@ static void script__setup_sample_type(struct perf_script *script)
+ 	}
  }
  
-+struct thread_map_synthesize {
-+	struct perf_tool tool;
-+	struct perf_thread_map *source;
-+	struct perf_thread_map *threads;
-+	int offset;
-+	int calls;
-+};
-+
-+#define MAX_ENTRIES_PER_RECORD \
-+	((int)((UINT16_MAX - sizeof(struct perf_record_thread_map)) / \
-+	       sizeof(struct perf_record_thread_map_entry)))
-+
-+static int process_thread_map_chunk(const struct perf_tool *tool,
-+				    union perf_event *event,
-+				    struct perf_sample *sample __maybe_unused,
-+				    struct machine *machine __maybe_unused)
+-static int process_stat_round_event(const struct perf_tool *tool __maybe_unused,
++static int process_stat_event(const struct perf_tool *tool, struct perf_session *session,
++			      union perf_event *event)
 +{
-+	struct thread_map_synthesize *data = container_of(tool, struct thread_map_synthesize, tool);
-+	struct perf_record_thread_map *map = &event->thread_map;
-+	int nr = min(data->source->nr - data->offset, MAX_ENTRIES_PER_RECORD);
-+	bool more = data->offset + nr < data->source->nr;
++	const struct perf_script *script = container_of(tool, struct perf_script, tool);
++
++	if (!script->allocated) {
++		pr_err("Maps are not allocated: threads_is_appending=%d\n",
++		       script->threads_is_appending);
++		return -EINVAL;
++	}
++
++	return perf_event__process_stat_event(tool, session, event);
++}
++
++static int process_stat_round_event(const struct perf_tool *tool,
+ 				    struct perf_session *session,
+ 				    union perf_event *event)
+ {
++	const struct perf_script *script = container_of(tool, struct perf_script, tool);
+ 	struct perf_record_stat_round *round = &event->stat_round;
+ 	struct evsel *counter;
+ 
++	if (!script->allocated) {
++		pr_err("Maps are not allocated: threads_is_appending=%d\n",
++		       script->threads_is_appending);
++		return -EINVAL;
++	}
++
+ 	evlist__for_each_entry(session->evlist, counter) {
+ 		perf_stat_process_counter(&stat_config, counter);
+ 		process_stat(counter, round->time);
+@@ -3975,6 +4001,10 @@ static int set_maps(struct perf_script *script)
+ {
+ 	struct evlist *evlist = script->session->evlist;
+ 
++	/* Appending can move the map, so share it only after the final record. */
++	if (script->threads_is_appending)
++		return 0;
++
+ 	if (!script->cpus || !script->threads)
+ 		return 0;
+ 
+@@ -3996,18 +4026,22 @@ int process_thread_map_event(const struct perf_tool *tool,
+ 			     union perf_event *event)
+ {
+ 	struct perf_script *script = container_of(tool, struct perf_script, tool);
 +	int ret;
-+
-+	data->calls++;
-+	TEST_ASSERT_VAL("wrong chunk type", event->header.type == PERF_RECORD_THREAD_MAP);
-+	TEST_ASSERT_VAL("wrong chunk nr", map->nr == (u64)nr);
-+	TEST_ASSERT_VAL("wrong chunk size",
-+			event->header.size == sizeof(*map) + nr * sizeof(map->entries[0]));
-+	TEST_ASSERT_VAL("wrong continuation marker",
-+			event->header.misc == (more ? PERF_RECORD_MISC_THREAD_MAP_MORE : 0));
-+
-+	ret = thread_map__append_event(&data->threads, map);
+ 
+ 	if (dump_trace)
+ 		perf_event__fprintf_thread_map(event, stdout);
+ 
+-	if (script->threads) {
++	if (script->threads && !script->threads_is_appending) {
+ 		pr_warning("Extra thread map event, ignoring.\n");
+ 		return 0;
+ 	}
+ 
+-	script->threads = thread_map__new_event(&event->thread_map);
+-	if (!script->threads)
+-		return -ENOMEM;
++	ret = thread_map__append_event(&script->threads, &event->thread_map);
 +	if (ret)
 +		return ret;
-+	data->offset += nr;
-+	return 0;
-+}
 +
-+static int check_thread_map_chunks(struct thread_map_synthesize *data)
-+{
-+	const int nr_chunks = DIV_ROUND_UP(data->source->nr, MAX_ENTRIES_PER_RECORD);
-+	int ret;
-+
-+	ret = perf_event__synthesize_thread_map2(&data->tool, data->source,
-+					       process_thread_map_chunk, NULL);
-+	TEST_ASSERT_VAL("failed to synthesize chunks", !ret);
-+	TEST_ASSERT_VAL("wrong chunk count", data->calls == max(1, nr_chunks));
-+	TEST_ASSERT_VAL("incomplete thread map", data->offset == data->source->nr);
-+	TEST_ASSERT_VAL("failed to assemble thread map", data->threads);
-+	TEST_ASSERT_VAL("wrong assembled nr", data->threads->nr == data->source->nr);
-+	TEST_ASSERT_VAL("wrong assembled refcnt", refcount_read(&data->threads->refcnt) == 1);
-+
-+	for (int i = 0; i < data->source->nr; i++) {
-+		const char *expected = perf_thread_map__comm(data->source, i);
-+		const char *comm = perf_thread_map__comm(data->threads, i);
-+
-+		if (!expected)
-+			expected = "";
-+		TEST_ASSERT_VAL("wrong assembled pid",
-+				perf_thread_map__pid(data->threads, i) ==
-+				perf_thread_map__pid(data->source, i));
-+		TEST_ASSERT_VAL("wrong assembled comm", comm && !strncmp(comm, expected, 16));
-+		TEST_ASSERT_VAL("assembled comm not terminated",
-+				strlen(comm) == strnlen(expected, 16));
-+	}
-+	return 0;
-+}
-+
-+static int test_thread_map_chunks(int nr)
-+{
-+	struct thread_map_synthesize data = { 0 };
-+	int ret = -ENOMEM;
-+
-+	data.source = perf_thread_map__new_array(nr, NULL);
-+	if (!data.source)
-+		return ret;
-+
-+	for (int i = 0; i < nr; i++) {
-+		char comm[32];
-+
-+		/* Include missing comms and full-width, non-NUL-terminated wire comms. */
-+		perf_thread_map__set_pid(data.source, i, nr - i);
-+		if (i % 3 == 0)
-+			continue;
-+		if (i % 3 == 1)
-+			snprintf(comm, sizeof(comm), "thread-%d", i);
-+		else
-+			strcpy(comm, "1234567890123456");
-+		data.source->map[i].comm = strdup(comm);
-+		if (!data.source->map[i].comm)
-+			goto out;
-+	}
-+
-+	ret = check_thread_map_chunks(&data);
-+out:
-+	perf_thread_map__put(data.threads);
-+	perf_thread_map__put(data.source);
-+	return ret;
-+}
-+
- static int test__thread_map_synthesize(struct test_suite *test __maybe_unused, int subtest __maybe_unused)
- {
++	script->threads_is_appending =
++		event->header.misc & PERF_RECORD_MISC_THREAD_MAP_MORE;
+ 
+ 	return set_maps(script);
+ }
+@@ -4624,7 +4658,7 @@ int cmd_script(int argc, const char **argv)
+ 	script.tool.auxtrace_info	 = perf_script__process_auxtrace_info;
+ 	script.tool.auxtrace		 = perf_event__process_auxtrace;
+ 	script.tool.auxtrace_error	 = perf_event__process_auxtrace_error;
+-	script.tool.stat		 = perf_event__process_stat_event;
++	script.tool.stat		 = process_stat_event;
+ 	script.tool.stat_round		 = process_stat_round_event;
+ 	script.tool.stat_config		 = process_stat_config_event;
+ 	script.tool.thread_map		 = process_thread_map_event;
+diff --git a/tools/perf/builtin-stat.c b/tools/perf/builtin-stat.c
+index 7b2025c37e87cff4ddcf7da8c643db008bdaed54..a00594b2210929e1856a744a9c2b00dcc7f9d631 100644
+--- a/tools/perf/builtin-stat.c
++++ b/tools/perf/builtin-stat.c
+@@ -147,6 +147,7 @@ struct perf_stat {
+ 	u64			 bytes_written;
+ 	struct perf_tool	 tool;
+ 	bool			 maps_allocated;
++	bool			 threads_is_appending;
+ 	struct perf_cpu_map	*cpus;
  	struct perf_thread_map *threads;
-+	static const int sizes[] = {
-+		0, 1,
-+		MAX_ENTRIES_PER_RECORD, MAX_ENTRIES_PER_RECORD + 1,
-+		3000,
-+		2 * MAX_ENTRIES_PER_RECORD, 2 * MAX_ENTRIES_PER_RECORD + 1,
-+	};
-+	int ret;
- 
- 	TEST_ASSERT_VAL("failed to set process name",
- 			!prctl(PR_SET_NAME, NAMEUL, 0, 0, 0));
-@@ -103,6 +217,12 @@ static int test__thread_map_synthesize(struct test_suite *test __maybe_unused, i
- 		!perf_event__synthesize_thread_map2(NULL, threads, process_event, NULL));
- 
- 	perf_thread_map__put(threads);
-+	for (unsigned int i = 0; i < ARRAY_SIZE(sizes); i++) {
-+		ret = test_thread_map_chunks(sizes[i]);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	return 0;
+ 	enum aggr_mode		 aggr_mode;
+@@ -2234,16 +2235,37 @@ static int __cmd_record(const struct option stat_options[], struct opt_aggr_mode
+ 	return argc;
  }
  
+-static int process_stat_round_event(const struct perf_tool *tool __maybe_unused,
++static int process_stat_event(const struct perf_tool *tool, struct perf_session *session,
++			      union perf_event *event)
++{
++	const struct perf_stat *st = container_of(tool, struct perf_stat, tool);
++
++	if (!st->maps_allocated) {
++		pr_err("Maps are not allocated: threads_is_appending=%d\n",
++		       st->threads_is_appending);
++		return -EINVAL;
++	}
++
++	return perf_event__process_stat_event(tool, session, event);
++}
++
++static int process_stat_round_event(const struct perf_tool *tool,
+ 				    struct perf_session *session,
+ 				    union perf_event *event)
+ {
++	const struct perf_stat *st = container_of(tool, struct perf_stat, tool);
+ 	struct perf_record_stat_round *stat_round = &event->stat_round;
+ 	struct timespec tsh, *ts = NULL;
+ 	struct perf_env *env = perf_session__env(session);
+ 	const char **argv = env->cmdline_argv;
+ 	int argc = env->nr_cmdline;
+ 
++	if (!st->maps_allocated) {
++		pr_err("Maps are not allocated: threads_is_appending=%d\n",
++		       st->threads_is_appending);
++		return -EINVAL;
++	}
++
+ 	process_counters();
+ 
+ 	if (stat_round->type == PERF_STAT_ROUND_TYPE__FINAL)
+@@ -2266,6 +2288,12 @@ int process_stat_config_event(const struct perf_tool *tool,
+ {
+ 	struct perf_stat *st = container_of(tool, struct perf_stat, tool);
+ 
++	if (!st->maps_allocated) {
++		pr_err("Maps are not allocated: threads_is_appending=%d\n",
++		       st->threads_is_appending);
++		return -EINVAL;
++	}
++
+ 	perf_event__read_stat_config(&stat_config, &event->stat_config);
+ 
+ 	if (perf_cpu_map__is_empty(st->cpus)) {
+@@ -2293,6 +2321,10 @@ int process_stat_config_event(const struct perf_tool *tool,
+ 
+ static int set_maps(struct perf_stat *st)
+ {
++	/* Appending can move the map, so share it only after the final record. */
++	if (st->threads_is_appending)
++		return 0;
++
+ 	if (!st->cpus || !st->threads)
+ 		return 0;
+ 
+@@ -2314,15 +2346,19 @@ int process_thread_map_event(const struct perf_tool *tool,
+ 			     union perf_event *event)
+ {
+ 	struct perf_stat *st = container_of(tool, struct perf_stat, tool);
++	int ret;
+ 
+-	if (st->threads) {
++	if (st->threads && !st->threads_is_appending) {
+ 		pr_warning("Extra thread map event, ignoring.\n");
+ 		return 0;
+ 	}
+ 
+-	st->threads = thread_map__new_event(&event->thread_map);
+-	if (!st->threads)
+-		return -ENOMEM;
++	ret = thread_map__append_event(&st->threads, &event->thread_map);
++	if (ret)
++		return ret;
++
++	st->threads_is_appending =
++		event->header.misc & PERF_RECORD_MISC_THREAD_MAP_MORE;
+ 
+ 	return set_maps(st);
+ }
+@@ -2405,7 +2441,7 @@ static int __cmd_report(int argc, const char **argv)
+ 	perf_stat.tool.thread_map	= process_thread_map_event;
+ 	perf_stat.tool.cpu_map		= process_cpu_map_event;
+ 	perf_stat.tool.stat_config	= process_stat_config_event;
+-	perf_stat.tool.stat		= perf_event__process_stat_event;
++	perf_stat.tool.stat		= process_stat_event;
+ 	perf_stat.tool.stat_round	= process_stat_round_event;
+ 
+ 	/*
+@@ -2424,6 +2460,10 @@ static int __cmd_report(int argc, const char **argv)
+ 	evsel_list         = session->evlist;
+ 
+ 	ret = perf_session__process_events(session);
++	if (!ret && !session_done() && perf_stat.threads_is_appending) {
++		pr_err("Incomplete thread map: missing final record.\n");
++		ret = -EINVAL;
++	}
+ 
+ 	perf_thread_map__put(perf_stat.threads);
+ 	perf_cpu_map__put(perf_stat.cpus);
+diff --git a/tools/perf/util/thread_map.c b/tools/perf/util/thread_map.c
+index 918ab318023205e48ccc18d9a0dd675c1b77f1ed..4b3e0cd022fb79635b914610f32cb0c9c161568f 100644
+--- a/tools/perf/util/thread_map.c
++++ b/tools/perf/util/thread_map.c
+@@ -336,28 +336,57 @@ void thread_map__read_comms(struct perf_thread_map *threads)
+ 		comm_init(threads, i);
+ }
+ 
+-static void thread_map__copy_event(struct perf_thread_map *threads,
+-				   struct perf_record_thread_map *event)
++int thread_map__append_event(struct perf_thread_map **map,
++			    const struct perf_record_thread_map *event)
+ {
+-	unsigned i;
++	struct perf_thread_map *threads = *map;
++	bool new_map = !threads;
++	u64 old_nr = threads ? threads->nr : 0, nr, i;
+ 
+-	threads->nr = (int) event->nr;
++	/*
++	 * Trust event->nr to describe chunks of a valid thread map, whose total
++	 * count and allocation size are representable without overflow.
++	 */
++	nr = old_nr + event->nr;
++
++	threads = perf_thread_map__realloc(threads, nr);
++	if (!threads)
++		return -ENOMEM;
++
++	if (new_map) {
++		threads->nr = 0;
++		refcount_set(&threads->refcnt, 1);
++	}
++	*map = threads;
+ 
+ 	for (i = 0; i < event->nr; i++) {
+-		perf_thread_map__set_pid(threads, i, (pid_t) event->entries[i].pid);
+-		threads->map[i].comm = strndup(event->entries[i].comm, 16);
++		u64 idx = old_nr + i;
++
++		perf_thread_map__set_pid(threads, idx,
++					 (pid_t) event->entries[i].pid);
++		threads->map[idx].comm = strndup(event->entries[i].comm,
++						 sizeof(event->entries[i].comm));
++		if (!threads->map[idx].comm)
++			goto out_free;
+ 	}
++	threads->nr = nr;
+ 
+-	refcount_set(&threads->refcnt, 1);
++	return 0;
++
++out_free:
++	while (i--)
++		zfree(&threads->map[old_nr + i].comm);
++	return -ENOMEM;
+ }
+ 
+ struct perf_thread_map *thread_map__new_event(struct perf_record_thread_map *event)
+ {
+-	struct perf_thread_map *threads;
++	struct perf_thread_map *threads = NULL;
+ 
+-	threads = thread_map__alloc(event->nr);
+-	if (threads)
+-		thread_map__copy_event(threads, event);
++	if (thread_map__append_event(&threads, event)) {
++		perf_thread_map__put(threads);
++		return NULL;
++	}
+ 
+ 	return threads;
+ }
+diff --git a/tools/perf/util/thread_map.h b/tools/perf/util/thread_map.h
+index d700a22b7ae4663aca843baf80f7e5f522d6e607..7ddb9dd3fe9f2525cc7ba358bd6294a293cac910 100644
+--- a/tools/perf/util/thread_map.h
++++ b/tools/perf/util/thread_map.h
+@@ -13,6 +13,8 @@ struct perf_thread_map *thread_map__new_by_pid(pid_t pid);
+ struct perf_thread_map *thread_map__new_by_tid(pid_t tid);
+ struct perf_thread_map *thread_map__new(pid_t pid, pid_t tid);
+ struct perf_thread_map *thread_map__new_event(struct perf_record_thread_map *event);
++int thread_map__append_event(struct perf_thread_map **map,
++			     const struct perf_record_thread_map *event);
+ 
+ struct perf_thread_map *thread_map__new_str(const char *pid,
+ 		const char *tid, bool all_threads);
 
 -- 
 2.34.1
