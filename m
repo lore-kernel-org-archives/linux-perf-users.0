@@ -1,96 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796663764;
-	b=iO/xm0WWoFm8dp60fWUafsYIQm0AnBu831qci7ovnp0c3feIHvKrzJHFGdA63W1JYSm7
-	 K4ai0dbou+S7KqXinsrC8+qDeYf+1wB4kOJQl/gRI73v/PMTIOhUrINvF5RRrLMi1OVqH
-	 NOwzMFtAlVyvormMwZZ7EL8SI07cDiOv3cRlqXoLM4u0ob50g4xdQ76efKXGRa0bdpHs+
-	 LnU9+Hc8FWNw2dbXJEcVMNIw2ZF37nHnoJQxHzcUcklepck/G0Jc8Ip0SI0ROvmjoDh52
-	 YsmF8LbUNqpWTueFU9zDCRSYuaCKczcEF3I0joHiM3y/CU2ErUCpVifZ/y4kkJNA1Qg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663764;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=8j1u6S9NiGSvFxINsUisgOZoCiQbkNHrNrd/GWweZ0Y=;
-	b=Q3lGA7qh1NjYAxkISYzGyDin48pHHzwASEyYOW7ClWFJd4NrctMFwH/Y4aByrBg77HqV
-	 F9ZfREng6yesxu+PVCMM7Hf3g3iybB4kSbmpIxWUTU/xKK4RSzT2dSveVLyUe5OVZkjFN
-	 dkbr5JE1HYTDWF2NDAqtQkyfmDAGOUfXwGu1BVhKMMFDR7qlx2yunpdY3SVNHWSgoDjRL
-	 heDZeQ4lFP2yno8rdbDAG38ByRzWgPCmCC0e+cqWnYv5rL5TkEVNxaooeot9KfcD4qgp6
-	 +1W9O4O1oG2kxYC3RDuwVr4pieGYxtT0Vga+m8pNU+MfpEJUD4vYOmIlJdwe6V0jyXw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uber.com;
-	spf=fail smtp.mailfrom=uber.com;
-	dkim=pass header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=y6MWf7aq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796664140;
+	b=GmCU1uSztf2KgW8Ld4FOgEiShqtc1CixgTWgPnkZaUap5lO45RTi/jINmomdr+GimKGc
+	 jyaIL+O4k7hdsKmnMkYohtkUreCMhQ31ZdYWf3iNP0+9FohVoYfg95G7m0IC9juv5JuJi
+	 tJh0gXhff/AQ5couDaG55nCNKhFE02kwB+hQNSECCn7LALoDSD3fJh2VCg8lOc+IBfXnO
+	 b1cCuL4hjJ5pScUolEcYHgwwGUWkgGrnMH0KjRFi1LsFMZ8mxZ7KFpKcHaDVuJJjGaaxa
+	 42G2n+u8GkFwEPgvMRSWoI7RYdbu1+2RIQdX0DGwJhbBAWSLbP0Givl0ICIgzHgQSZQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796664140;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=gpARdTILKs6GgCRCB4NPuW3XAMLOB3DjZTXAC4kTHsM=;
+	b=SZnt1FIqT77nsMwLgpXxAhL6PrqgjNWg3XckQMQyTn+uNdMxUerK3LrqpT200vrCXj30
+	 PG/GotQBW2c952HiQNplkZ6CuIREYTJA6KAD6JhZUQwF7Xtk28ufVZsUNWKn/b2TAbbpT
+	 ALHNcSMDEyj1SOlmpR5fUuLrSVVnd3YpwWPBGmXgJ1NOYq+htl+qbRorALAO9d3gvln85
+	 /Z3+jfzJlkNat0OimnR/DIyS7aUCxW378x2CQOaP//P679Cn5jIi+m86vCMZK7eYlGJfO
+	 6utG3vGWpjNLSECLYEjJ/k66y0EarUuqmLdEgcnz/s2VhaxFio403ITC31Mkm0AZ7Jw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pa8bNWcR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA704606A31F
-	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 17:16:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA704606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=uber.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=uber.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C183B606A31D
+	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 17:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=y6MWf7aq
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-67c0bd676eeso2435110d50.3
-        for <linux-perf-users@vger.kernel.org>; Mon, 07 Dec 2026 09:16:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796663763; cv=none;
-        d=google.com; s=arc-20260327;
-        b=H7pwW+F/pOvhS6QJHAFr+5kK7mdrzj1b1v4izV6xqHstKkvZaLny8cd6zfLd1RGTEE
-         vdQtRIa6Ky2kBl5AiL62QPhSI78UMlu04qxlOMqH/rI9d1yc5fCCtsZQrtKlsHOhXgTz
-         CZM7oCMPHVZ6B/JaZHVN21BOcIzsmRVIvD0tV3751TWq/Ox54DmKb9myjl/TbqoMVQmM
-         LAapHzJQlTv0ytlWtrv264ATNHcyMppqqJ+agQfIS36x7n7QK2btmftm2um+6qbOW2DL
-         VMGzdxohosh/PAh8x2HNLOAQZo6J/5w2Ysknw5pzYUxu0i+73IXuRL2+hphMUD6ztm3K
-         lC6g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=8j1u6S9NiGSvFxINsUisgOZoCiQbkNHrNrd/GWweZ0Y=;
-        fh=O268VmJ7F6xO44pdqvcqerbySx3dEwPWez3PRtX0EAk=;
-        b=YfB+1IEkGCACvAdphxGxDMujFPyaFDoUeuYW1tiOOoRhlB8JQjrEQLAwR2RmtWY8SX
-         bsFTu77RFqT73pmd037a3pc6F8yHvYw6gfxYJMVRznSbORJWM+4WgjT9GO4WccE3Kh+2
-         urSA6LEggvWvg+7jc466Rre4/RKDTuS49tT9cID5JwLwOfIfEK8dIzWn//+GiV4/tjR3
-         T018ESI+1/ViuzDceBZTP52KGxZq0iPgLU//bsh2ypT0xqIUYYBpNwWCAVZTcT39FTr/
-         eL5yp6QW0aE6S2HHfobixG6PVwjD6qUTKKATHmrmmx43IhLEaidufHgr3E2l/oxXoOaW
-         8PGw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=uber.com; s=google; t=1796663763; x=1797268563; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8j1u6S9NiGSvFxINsUisgOZoCiQbkNHrNrd/GWweZ0Y=;
-        b=y6MWf7aq02wlQMDDTmYNqJVSFrTPhWCmOmFHW5vGY0zY72TaCvCvCU6QVl0XfEYZX0
-         aO1KbNKgi/3tyjVkbxt5dnStubv0sJmsGOyP/hIRAH3U6svyfG2FBE3rL9bJP9SxmxoF
-         QwjbRDWdBEYoOz9loMRBugaQGZx5SGCp2RsAE=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796663763; x=1797268563;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8j1u6S9NiGSvFxINsUisgOZoCiQbkNHrNrd/GWweZ0Y=;
-        b=jON0uDDycuR7lDUvfyyjOFc9wf+yf+0gfNjBkTSTI5TjlervPEJKudZvu0OBMqQhaB
-         KQ7bZ52AhNoyhn39qXeGsEU0sI9wA2dBcWP3P6EbotxirJq4ytlsckrBMemCAQLb2yDR
-         QK8O2bHdDm9+pox10dqjNgETR+7Bl70r/oppCjWe0i5lUxxX9G0g7nOPGkJIYUzDU11b
-         3O65jGAzxAfjIPED7AUqbqMVhA5MIWDvRlA7Wed8qRYS6qYQbT5bl78//okxavzIqO/2
-         uhCldwssFaYm7wxZzaT6CinBAEANWYUx0jg3uv1p2SUAEh+pV9baShjJBYWExnsNHiL9
-         1fzg==
-X-Forwarded-Encrypted: i=1; AL+hErF/jtOIAKx3M5F0TzraU2y9Qt5CsD+OhEcZkLgIoTcrJdcXD+BZZwtOMrb0ufe5JobimusYHMAmPYCOP6fZKr4J@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBImXgdwW2QvxEpCdLwaSK/LGlcSTKcGn1+p0Vw7I8G7gIY+T1
-	49NTO92XQT7qEEWkhjhcu/dTMfCtYwVk3eNW+0CVQiNxJTGElA33FRmiA4Jwek8Rd7i70Sgi21I
-	Wtzp5cLdD/XrT3np+kv2l6+RJkZBdLNFRqtzp2LEZ52mDaP/prsL4V5ACTg==
-X-Gm-Gg: AZFdTZe4kExFivx23XLg14zk4Q9asRt3MaI51hnMBFfXpQzPt52ZpzP9jx4+FkjBUUZ
-	25/dc7axFZsb9abTn+OK3y3UzgzLgRKk6qYLG5C1MbGQ6jTOgdh11Tg6/T3vXN7UkYUcvDN3zLU
-	WCyxBQourAja+N3jvert80bXvQGpkKcsjtz7CbOD/CUWnTxtPfob6ybFkHlpzFDIvL70EXzeyGb
-	JiIRFN1ROlnyljOdPniPOKyLc42jTzpmIpeLuOPw1yGy/PSfMpP7dm6ZVk8ajGu0emvJJeZV8IE
-	niOF2BUPP3V1Y7oqimsuU1XeeAAtv/foqdlD/VXK2Vl8nTTNenJe4m+MgNGglzLQq4pDQBnTOMB
-	vfDxZDUcUZocPiYqrMOY9Z0FQ/7yIHUqLsZWzeeyLwDNtMrVgNp/e5BOFOA2etn7GBW7aDg==
-X-Received: by 2002:a05:690e:4399:b0:679:93e2:2002 with SMTP id
- 956f58d0204a3-67f724505f3mr3157128d50.80.1796663762637; Mon, 07 Dec 2026
- 09:16:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pa8bNWcR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B9431F0093B;
+	Mon,  7 Dec 2026 17:22:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796664140;
+	bh=gpARdTILKs6GgCRCB4NPuW3XAMLOB3DjZTXAC4kTHsM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Pa8bNWcRBmfaXFx3Gzk3oeZPnczl/EpsM/vAMX4N0hfdSybKsjWqn0Ik9aEjW9cEj
+	 xZO9pY4o7Sibv9Jkk5GsDF5u976YolxI70/wymlyRnUl/y0FYVonS1AEKhJZWkiT16
+	 Xy5RD8sTeYlU80vabvPmRxHwGgumB6RFMPpWAsceX/C28JYWhFM9f5ZeIlbx5SQaQB
+	 kH5V31mJBDmFpic4na3ak41lBtCL7XTgmpsK22OvzvD8S8j7mwqkac107CF7g0W35r
+	 hw/Jy2aXeVyMFQhinG3LlUzUu37VX1NX9a9SVddYBJHCzpi6DVU+Z9Aq+dpxhNABQn
+	 JNfiGjZfwbe0A==
+Message-ID: <sashiko-outbox-254594@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/5] perf python: Honor perf script
+ --show-kernel-path
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jens Remus" <jremus@linux.ibm.com>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261207155926.2451656-10-jremus@linux.ibm.com>
+References: <20261207155926.2451656-7-jremus@linux.ibm.com>
+ <20261207155926.2451656-10-jremus@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 17:22:20 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -99,37 +60,108 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261206190053.3584-1-irogers@google.com> <20261206190053.3584-4-irogers@google.com>
-In-Reply-To: <20261206190053.3584-4-irogers@google.com>
-From: Alireza Haghdoost <haghdoost@uber.com>
-Date: Mon, 7 Dec 2026 09:15:46 -0800
-X-Gm-Features: Aa3M54pWUCKkcqRSlFtvyhxf39LGhP77bJ1xOBersjdo022mNkQH7uEpQlc0MbA
-Message-ID: <CA+w=M=ROmGZGp=xphJx-sb2zbEQdBsjL2au_LgGXDJAPj9ck2g@mail.gmail.com>
-Subject: Re: [PATCH v12 03/12] perf test lazy_load_symbols: Normalize vDSO
- temp path in report diff
-To: Ian Rogers <irogers@google.com>
-Cc: Namhyung Kim <namhyung@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-On Sun, Dec 6, 2026 at 11:00 AM Ian Rogers wrote:
-> When a sample or
-> --children callchain frame hits [vdso], vdso__find_or_create_dso() sets
-> dso__long_name(dso) to a per-invocation mkstemp() path
-> (/tmp/perf-vdso.so-XXXXXX), causing consecutive perf report -vv runs to
-> differ even when both use the eager loader.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] perf python: commit message omits gecko.py show_kernel_path
+  override
+- [Low] perf python: pyrf_callchain_node__get_dso() reads global
+  show_kernel_path
+--
 
-Thanks for catching this. I could reproduce it without the patch: in 1
-of 20 recordings of perf test -w thloop, a single sample landed in
-__vdso_time and the eager and lazy reports differed only in the
-/tmp/perf-vdso.so-XXXXXX name.
+commit b64595108b2bfd11a8369e3b839bf701e90233a7
+Author: Jens Remus <jremus@linux.ibm.com>
 
-One small thing if you respin: I think the function here is
-machine__findnew_vdso(), not vdso__find_or_create_dso().
+> perf python: Honor perf script --show-kernel-path
+>
+> The perf.session binding forces symbol_conf.show_kernel_path to true,
+> so callchain_node.dso reports the kernel DSO by its vmlinux path.  perf
+> script defaults to false and reports it as [kernel.kallsyms].
+>
+> Add a show_kernel_path keyword argument to perf.session.  When not
+> given, it defaults to the PERF_SYMBOL_SHOW_KERNEL_PATH environment
+> variable, which perf script sets from --show-kernel-path when running a
+> Python script.  Otherwise it defaults to true, as before.
+>
+> Note that Python scripts run by perf script now see the kernel DSO as
+> [kernel.kallsyms] by default, as perf script does.  Use
+> --show-kernel-path to get the previous behavior.
+>
+> Signed-off-by: Jens Remus <jremus@linux.ibm.com>
 
-Reviewed-by: Alireza Haghdoost <haghdoost@uber.com>
+[Severity: Low]
+Should the commit message mention that tools/perf/python/gecko.py
+explicitly passes show_kernel_path=3DTrue to perf.session()?
+
+The note about gecko.py is currently only in the changelog after the
+--- separator, which git strips when applying the patch.  Explaining
+that gecko.py keeps show_kernel_path=3DTrue so Thread._intern_frame() can
+still match '.ko)' suffixes for kernel module classification would keep
+the permanent commit log complete.
+
+[ ... ]
+
+> diff --git a/tools/perf/util/python.c b/tools/perf/util/python.c
+> index f28d565f24449..acbe6d6868d55 100644
+> --- a/tools/perf/util/python.c
+> +++ b/tools/perf/util/python.c
+
+[ ... ]
+
+> @@ -5148,8 +5152,8 @@ static PyObject *pyrf_session__new(PyTypeObject *ty=
+pe, PyObject *args, PyObject
+>  	symbol_conf.kallsyms_name =3D psession->kallsyms_name;
+>  	symbol_conf.symfs =3D psession->symfs ?: "";
+>  	symbol_conf.use_callchain =3D true;
+> -	symbol_conf.show_kernel_path =3D true;
+>  	symbol_conf.inline_name =3D psession->inline_name;
+> +	symbol_conf.show_kernel_path =3D psession->show_kernel_path;
+> =20
+>  	/* Reading the header of a pipe may block, let other python threads run=
+. */
+>  	pyrf_session__active =3D psession;
+> @@ -5221,6 +5225,7 @@ static PyObject *pyrf_session__find_thread_events(s=
+truct pyrf_session *psession)
+>  	symbol_conf.kallsyms_name =3D psession->kallsyms_name;
+>  	symbol_conf.symfs =3D psession->symfs ?: "";
+>  	symbol_conf.inline_name =3D psession->inline_name;
+> +	symbol_conf.show_kernel_path =3D psession->show_kernel_path;
+> =20
+>  	psession->callback_raised =3D false;
+>  	/* Callbacks that use python acquire the GIL, see pyrf_session_tool__sa=
+mple(). */
+
+[Severity: Low]
+Can overwriting the process-global symbol_conf.show_kernel_path here
+retroactively alter callchain_node.dso on retained objects from an
+earlier perf.session?
+
+Unlike inline_name, which is consumed while resolving callchains,
+pyrf_callchain_node__get_dso() reads symbol_conf.show_kernel_path lazily
+whenever Python accesses node.dso:
+
+tools/perf/util/python.c:pyrf_callchain_node__get_dso() {
+    ...
+		if (dso) {
+			if (symbol_conf.show_kernel_path && dso__long_name(dso))
+				dsoname =3D dso__long_name(dso);
+			else
+				dsoname =3D dso__name(dso);
+		}
+    ...
+}
+
+If a script retains samples or callchains past process_events() (as
+supported by pyrf_event__copy() and pyrf_call_return__new()) and later
+creates or processes another perf.session with a different
+show_kernel_path setting, node.dso on the retained nodes silently
+switches between dso__name() and dso__long_name().
+
+Capturing show_kernel_path on struct pyrf_callchain in
+pyrf_sample_event__resolve_callchain() and pyrf_call_path__to_callchain(),
+and propagating it to struct pyrf_callchain_node in pyrf_callchain__item(),
+would keep node.dso bound to its originating session.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207155926.2451=
+656-7-jremus@linux.ibm.com?part=3D3
