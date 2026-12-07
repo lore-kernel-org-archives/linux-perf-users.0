@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683362;
-	b=rWyV8LkRSMrcuFoRKlt16e607kqoDtJ8zEtN+MZS4hdcVXaS/yF4KgSYd/lUzKlajBrH
-	 Cy9tSCLW62mWI/jS+i+Dwd7YyTLNS/eXzG7tkDluYc1X5nOaBgU8r3CRbvV4qwzbhgn9q
-	 vlFEuvqRQ/c3K3GukqP1iFoEBTAPSHpl0Ke+8XCy3lK+K3s+kZUo1sLH0e1zdUceQzaNn
-	 8B+lscSfjJ//2kSo6VfbyL/tpomb45S0M6MVBFnccbiEvpLI3pb2/V93zIuamL8y5+bAc
-	 h+Twdoe9qWZm/il3b9peTEKpOEjrf4379ohTqhWkSdHuGcvGyX1vksiGuaVAl4o4UNA==
+	t=1796683847;
+	b=KTXmnqXZ3bfXNL+u1/ePo4+nX6KJ3l8HBF3ita+Qsoj2OsAWFtuiTkgp6BCrIEh0zU9S
+	 0OQRporbaTy5r6oTELe3M2v1yNs4LrIrEjcOl12VP/u+46U9x0vyEUn9Qao4i+sZI+1kl
+	 UP2fiA6VLROakMjTMA4mQq4n0+aZWr880uG3CoGun7ACCE97q0egrisV4fSIHbiv5sKkt
+	 wyEwMEf+ZKVTGVPJoz3mDWrhRag5FYFD0Zkz62zoeh3ZYismeWFmJb+c4IoPHXyJalYiq
+	 FDy4Ey9EOgJokk3gHUZ+FQaje8X277lvgfP+0UiptAqkH9FdseEXKQqCjXL2esR7qGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683362;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=eU2WqKgeY7q16tPPpu08mehYHTesb9iuCk6Yb6zyFx4=;
-	b=WCg0I2oqk2mNt+QiFdyHcU1WCLU6WzLOkofOzubjX2t9RU3ad4MxpOZDdDJNckeawzeg
-	 Vvm+LHUJx4BFiWNiJWgUW12wMl8GxBiXBT/JCtkv3nYgPM/E36Ocd6m0MiAufGGhwI0cj
-	 llTv+Zl4tTGMDzNIBb0a7kQaJLiwaLEdw8+GrYlWMPHorTttVQ8dLLGZ/H4x4g43ykhLt
-	 cj6kHpcx32vVmTI+MvAkKhcbTMH7mqhNvGFZlDYvgpdsHZt73tgDA9jeXOJ1Qy2a33MkQ
-	 yKgYPtpnGaKKSHB5s/f9cJZNOoxEcdQs6hx/+Hkdr/WMhoesjyqYU11Ru6Cv5uyYyTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683847;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=REueX+M/AeTSNI6FQPovGk9FbPfMdryywVU/wT9ceVo=;
+	b=Z3Ns8FH7zd2lJIE4hXVjRfCKe+yKlbUBPExlKpDYdxyhhr9YK7Q4UfsrLltchhpj7IND
+	 lUfh5BOOjpPpGqrjFW8JIlpcIasKHopAxR5jDy8addUPnrLAtH8ua6TnZobvAB6MruDJq
+	 H5mWLIooxvQ0EqRHDlmu5h5O7lj4khJDVo7ZAyNbtGHI0LpcWe/cLcBLM/MyPGZ0pVkXR
+	 z1rDJPJcmvQGUtwd2Q2GP2DE+iOZjQn3TIsTZEpAd2lwEBGOejaZ0KWEJDO8Vyt+sBiGT
+	 AZ10DG1UFAXYSvccMEeYdyrCxgKbf7/ahbcZaEVXpbbcZ8h00jVsjL3+a2wPLpGZ1TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKQ5iQRo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlRxksoX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3022606A31D;
-	Mon,  7 Dec 2026 22:42:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44C39606A31D;
+	Mon,  7 Dec 2026 22:50:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKQ5iQRo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFD3C1F00936;
-	Mon,  7 Dec 2026 22:42:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlRxksoX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 147EF1F00936;
+	Mon,  7 Dec 2026 22:50:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796683362;
-	bh=eU2WqKgeY7q16tPPpu08mehYHTesb9iuCk6Yb6zyFx4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LKQ5iQRovwzedkzSEvf+44H8ULfl52X9hLejopd8QXxcF0Y1lOvflj2EUkMKePBhm
-	 bd5iptP4EaQkRueBiPgFko3qMzRRivP78Gn8JAaUPSD4Cbg14KRKlyTyfqgbLDa/xb
-	 Ipv0Om7aY6803zGXw1moFbz1eHXT+ceGkc8UQaqx6IzAlzdzfvrh5C0+XP8Y8sO+5d
-	 PAq/YAOm5WKLbhK+XnivZq6DfFvFb1WB1gILQFXBibSZ0OUatEF88bpk8YzmTJDHgj
-	 hPMQfmAdwIIMZJuMWY4wpLzaMDQ8GbSp4SAX6ilEULdhb/qxMNMtY/ft6dgKTMkCZi
-	 TSvj3sr8QwiZw==
-Message-ID: <sashiko-outbox-255322@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 08/21] selftests/exec: test exec with a task
- sleeping in a page fault
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christian Brauner" <brauner@kernel.org>
-Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
- Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
- Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
- Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
-In-Reply-To: <20261207-work-exec-update_lock-v2-8-74de97910ece@kernel.org>
-References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
- <20261207-work-exec-update_lock-v2-8-74de97910ece@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:42:41 +0000
+	s=k20260515; t=1796683846;
+	bh=REueX+M/AeTSNI6FQPovGk9FbPfMdryywVU/wT9ceVo=;
+	h=From:To:Cc:Subject:Date;
+	b=LlRxksoXbK55Lq9qW/VImDoJCPDCFmt83odVPIzaELDzj4AF/0pjBJm692K7Xqy/S
+	 hrGj++9JLrsGp7HLbwl+YTmSx4iHEio94YmMUi6/blqKTvJGVftw3yq9XbsHcj0tTH
+	 5ZXZGJ4F3MncFmkjlvMeeXSFCB40h1YTbMYh973SE8czsJwSy5R/ldmxjZ70sl0AOD
+	 Hc3qkjWBr4gGAgYFqjm4BGYdA3BTsAum9eba5XkMmPGY6lVQMFj2ClQWkohcJjmBQ0
+	 S+98qk01lIfaDRew1DgPql2MQ2bYcV0EqAeuhC46OkPrl4z8YWQkXo3yOtG2bV5aZY
+	 0HUGfcZMbHFBA==
+From: Arnaldo Carvalho de Melo <acme@kernel.org>
+To: Namhyung Kim <namhyung@kernel.org>,
+	linux-perf-users@vger.kernel.org
+Cc: Ingo Molnar <mingo@kernel.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	James Clark <james.clark@linaro.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Clark Williams <williams@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/3] perf annotate-data: Cache the per-instruction data type resolution
+Date: Mon,  7 Dec 2026 19:50:33 -0300
+Message-ID: <20261207225036.17062-1-acme@kernel.org>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -63,79 +63,97 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] selftests/exec: TOCTOU race in caller_wait_sleeping() turns
-  kcmp() errors into SKIP
---
+From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-commit bed72ad4bb2d27408fa680ad1d0bf456cb8ce0cb
-Author: Christian Brauner <brauner@kernel.org>
+Hi,
 
-selftests/exec: test exec with a task sleeping in a page fault
+Three patches: patch 3 memoizes the per-instruction data type resolution
+in perf report/annotate, keyed on (dso, ip) - the walk is a function of
+the instruction, not of the sample, and the types it returns live in the
+dso's type tree, so every map of that dso can share one entry.
 
-This commit adds the update-lock-fault selftest to verify that a task
-sleeping in a userfaultfd page fault during /proc/<pid>/ns/mnt readlink(),
-kcmp(KCMP_EPOLL_TFD), or perf event read()/ioctl() does not block an
-exec() of the target task.
+Patches 1 and 2 have to come first.  Patch 1 fixes what has been wrong
+in the code-with-type setup of symbol__annotate_fprintf2() since it was
+added: an unchecked NULL map and an ignored map_symbol__get_arch()
+failure.
 
-> diff --git a/tools/testing/selftests/exec/update-lock-fault.c b/tools/tes=
-ting/selftests/exec/update-lock-fault.c
-> new file mode 100644
-> index 0000000000000..d57a6703f56c5
-> --- /dev/null
-> +++ b/tools/testing/selftests/exec/update-lock-fault.c
-> @@ -0,0 +1,547 @@
+Patch 2 passes the annotated map_symbol down where the resolution goes
+through &he->ms while the disasm line it is handed belongs to the symbol
+being printed, which is not the same thing in the annotate browser once
+it navigates into a callee.
 
-[ ... ]
+The sashiko bot found that on v1: pre-existing wrong-address resolution,
+and with a cache it stops being a wrong type on screen and becomes one
+replayed for the caller's instruction for the rest of the session.
 
-> +static int caller_wait_sleeping(struct __test_metadata *_metadata,
-> +				struct caller *caller, long nr)
-> +{
-> +	struct pollfd pfd =3D { .fd =3D caller->pipe[0], .events =3D POLLIN };
-> +	int ret;
-> +
-> +	for (;;) {
-> +		ret =3D poll(&pfd, 1, 0);
-> +		ASSERT_GE(ret, 0);
-> +		if (ret > 0)
-> +			return 0;
-> +		ret =3D thread_sleeps_in(caller->tid, nr);
-> +		if (ret)
-> +			return ret;
-> +		sched_yield();
-> +	}
-> +}
+- perf annotate: Guard the code-with-type setup in
+  symbol__annotate_fprintf2()
 
-[Severity: Medium]
-Can caller_wait_sleeping() return -1 instead of 0 if the worker thread
-finishes and exits between poll() and thread_sleeps_in()?
+- perf annotate: Pass the annotated map_symbol to the data type
+  resolution
 
-main thread                        comparer thread
-caller_wait_sleeping()
-  poll(&pfd, 1, 0) -> 0
-                                   caller_thread()
-                                     do_kcmp_epoll_mutex() -> error
-                                     write(pipe[1], ...)
-                                     exit and auto-reap
-  thread_sleeps_in() -> -1  <-- ENOENT or -ESRCH on exited tid
-  return -1
+- perf annotate-data: Cache the per-instruction data type resolution
 
-When a non-leader thread exits, it is auto-reaped without waiting for
-pthread_join(), so /proc/self/task/<tid>/syscall disappears (ENOENT) or
-returns -ESRCH on an already-open fd.  Because thread_sleeps_in() maps
-both to -1, caller_wait_sleeping() returns -1 instead of 0.
+What changed from v2
+(https://lore.kernel.org/r/20261207184316.2232-1-acme@kernel.org):
 
-In TEST(kcmp_epoll_mutex), the sleeping < 0 branch runs before
-not_supported(&comparer) and ASSERT_EQ(comparer.err, 0), so a real kcmp()
-failure can be silently turned into a SKIP() claiming /proc/<pid>/syscall
-cannot be read.
+  - Patch 1 added: the NULL map crash and the ignored
+    map_symbol__get_arch() failure in symbol__annotate_fprintf2(), found
+    by the sashiko bot, split out as a cherry-pickable fix since both
+    are reachable without the rest of the series.
 
-Re-polling pfd when thread_sleeps_in() returns -1 and returning 0 if the
-pipe is now readable would separate an exited worker from an unreadable
-/proc file.
+  - Patch 2 (old patch 1) now carries the annotated map_symbol all the
+    way: the debuginfo and the cpumode stayed on he->ms, so a kernel
+    frame dumped from a user hist entry walked the caller's DWARF and
+    searched zero-based per-CPU addresses in user maps (same review).
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
-update_lock-v2-0-74de97910ece@kernel.org?part=3D8
+  - Patch 3 (old patch 2) unchanged.
+
+What changed from v1
+(https://lore.kernel.org/r/20261205130136.5962-1-acme@kernel.org):
+
+  - Patch 2 added, tagged with a Fixes:; the cache keys on the
+    map_symbol passed to it.  The cache code is the blob that was
+    reviewed.
+
+  - Figures measured on this tree: 27.0s to 10.0s for the per-CPU data
+    type report on the 3.9M-sample i7 capture, 7.9s to 7.0s for --sort
+    type.
+
+Output byte-identical to the uncached build on the i7 capture (11,830
+lines for --sort cpu,type, 1,662 for --sort type) and on four
+multi-process captures; the data type, annotate and TUI tests pass with
+and without REFCNT_CHECKING=1.
+
+D, peak RSS 6 MB below what a per-process key needs.isclosure: this
+series was developed with an AI coding assistant.  It read the
+resolution hot path and the annotate browser call chain, wrote the
+cache, the stats replay and the map_symbol plumbing, ran the A/B
+comparisons, the identity checks and the REFCNT_CHECKING=1 build, and
+drafted the response to the review.  I reviewed the code and the
+measurements.
+
+Thanks,
+
+Arnaldo
+
+Arnaldo Carvalho de Melo (3):
+  perf annotate: Guard the code-with-type setup in
+    symbol__annotate_fprintf2()
+  perf annotate: Pass the annotated map_symbol to the data type
+    resolution
+  perf annotate-data: Cache the per-instruction data type resolution
+
+ tools/perf/ui/browsers/annotate.c |   1 +
+ tools/perf/util/annotate.c        | 317 +++++++++++++++++++++++++++---
+ tools/perf/util/annotate.h        |   6 +
+ tools/perf/util/session.c         |   1 +
+ 4 files changed, 299 insertions(+), 26 deletions(-)
+
+-- 
+2.56.0
+
+
