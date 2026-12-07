@@ -1,65 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669015;
-	b=b4xga8NAHGRvAJScmt2mVm4edT5owZy/MBW+Rdn0Y5hQaByzccTsmFmjCn0hbsS3oMCQ
-	 d9+S79+WvEBDpq4Gukye1QhcSV4uSFOQZ6vW8uqAjqk89ipaRYtQGDExkRqbpV5U65Nv+
-	 n0aAV+6AbhHX5Bn3zqEgbJoQ3lPir7NakECNETtHBu5IHwKILJfipghZDTU56Ecc+jxcn
-	 +ptp1DoxAFmuMHYyYP5tRfoIOlqMuXmHQ2reFEbS58jEkhFeBr/tbNfTeRYrVevyMchrA
-	 eVjYfLJ0UZLThGMMmP0zmE5xlrvWbSfycKptjNUK2ptYLV9K/uQtV+5pZvNF/AWpMcQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669015;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0X3tLQcv06CCo88cCKHXRSWUgN3q2PySl3UxaDKO4xI=;
-	b=wTDNK+NMKuS+JxCl+AA2oFPVyUDJFnP47cD0KJ5wRTbmgvYowuGaQ/+YerAAPKQJasw8
-	 2kj08fFrhsYa7d0qLbwW3qQeJY+bvU61hqvU1ueAiMblF8nR7KlrgsS3kfpiHP5d2H22Y
-	 6nSCYvAIgwYNUKlicGjf/E2JQOLxWoBqW70X9wGHtPZDYua/fs09BBkjnDqXwBaI33GPd
-	 0S0CyuiByNqZc/v+FIHivg7b0yRX3ytEhdAvClAcBZKL6HRqJDe6HJ0/xDzudjKstVcP5
-	 /C8mpYnKZvto6whXG71a0p1sIZUc4+bk4PXlA93E1WagCxsFagZ57OinREq+ZdaJNLw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HyCxBctk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796671275;
+	b=a7em7OOQWgL7g9zlKDOzB9feU6hbg5q7+7E3bMUJiwtVOBjMm46baVA+FXwJpkZjj5At
+	 gGszBKthqFzVtJEeBmZU/VSKTuBkvIHdel5mY3QtMIecnNiSyPNleFoznLeBaGIOOb0vG
+	 UHdAsZZGK3d+iT3sb13rabe+yYw/fwyCI3gqbUIPTiujH3+V3j+nwe4uvimPE7JbsZewn
+	 SIR4ucpkjxTtcRA6yhFuHJd60Y6uKC1/V/ZwUGgijF/6PZxBLq9/YmRvlU6OVw5E4MoWV
+	 dhD5AnKxRfauzU3vJXZ7GPzDjX98iB8yrG8mKj0aOHyyAtMc4hhN4gNK2iNgu1c80GQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671275;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=+KZatyN4yNtBqMz3DPCjlxHjikmzigwEehfmXiNR5ow=;
+	b=4CLubkFmYHD7iUstAGWgs/TGlwGlhvr5Y9fuCg58+GRGc6C7eWbUfoyInrAaxHaFe9IN
+	 gDYhIX6gfz4iGDYQJZFv3sw8opi3Tv09uTMX4SGnQ4Q3n9WFlnhPRVLXg7R401qjkbu/D
+	 0UmN5/VzrPjXln2K5gAh3GOv3OXvn4wG0KkBUovQKoYLAgMJh6m9OMpQpzeBLyk5QCSqc
+	 0/MTDQcsaJVUqPT7LzwjzhmOJH18kHqW4h4gMqXSFxckBF/dYODEUKaJX6pVEnmobVwTN
+	 GwaSpFxxmh4h9eNTnKC9i8FOh4GxTbywj6JcYw1o5lvm5OBGsC5oAuKtEUMmbmVnFaA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g7AO7KId;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF490606A334;
-	Mon,  7 Dec 2026 18:43:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FDE8606A334
+	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 19:21:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FDE8606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HyCxBctk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 581971F0093B;
-	Mon,  7 Dec 2026 18:43:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796669015;
-	bh=0X3tLQcv06CCo88cCKHXRSWUgN3q2PySl3UxaDKO4xI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HyCxBctkfP8oBAOyA4oraTm6Xc2XXQ9UxBtBnc+maOsKAz60ttT+Er88vy5pskPj8
-	 Djfi2PkU1LD0ktnkDboMW5qB/xkodWa3oR08AQCshMXncLbqw8HI+NrwefsD2AWMO7
-	 Dd3tdiKNpkxsSkOIdDiRFN9RwIJ/TLFcpw7Y/8rm4kCK7JK0ZFvwvrhUOPZNe1d2ed
-	 DGolKeAgblYS5JhFrvyWnJhlmhWTgFmI+zyPZHp/r3npZ9ei6RFtkkQ6vFyVaYnr0m
-	 2MWxOvvWRMsbMqApImof0JQXFDFR54wnqV8yfohNByt/lL5WEb/LEjDth4lQaWEwvX
-	 BwLVL/emCPK3Q==
-From: Arnaldo Carvalho de Melo <acme@kernel.org>
-To: Namhyung Kim <namhyung@kernel.org>,
-	linux-perf-users@vger.kernel.org
-Cc: Ingo Molnar <mingo@kernel.org>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	James Clark <james.clark@linaro.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Clark Williams <williams@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	linux-kernel@vger.kernel.org,
-	Mark Rutland <mark.rutland@arm.com>,
-	Peter Zijlstra <peterz@infradead.org>
-Subject: [PATCH v2 2/2] perf annotate-data: Cache the per-instruction data type resolution
-Date: Mon,  7 Dec 2026 15:43:16 -0300
-Message-ID: <20261207184316.2232-3-acme@kernel.org>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261207184316.2232-1-acme@kernel.org>
-References: <20261207184316.2232-1-acme@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g7AO7KId
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-55df91cf1e0so34771cf.0
+        for <linux-perf-users@vger.kernel.org>; Mon, 07 Dec 2026 11:21:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796671274; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KDydGbtDXb1ZrlxTQOognxZtvokcehqhAzHC+MfHdKSyvh6ro40e1tWfo3kIVXTuOk
+         fOYvtNFjfPzMGZr9kxb2Q6tHcSTnnHK0YgPYifxMj6S4eKeba9Yd5Ow/F0eG8z46RJFU
+         ROv0PZJLmzv8d5EDNaMaYlUzcFU0HwD34s4GE2f96HxHqTcFIYkW/gjYVpxYNQbJIHvJ
+         FzI5D0shRwtkRYJbCw6108JAXi0xAZIewiLfNx1tUygGfv0Xrjrur40k7OMa+BzUrWUa
+         1SEWKMlsm8P0IKK9V2kc3GpPG+Plq1CR/6FTOPAgHnTdGOk/Wzl6gVzXoyU8vGuCEmQG
+         RtPQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=+KZatyN4yNtBqMz3DPCjlxHjikmzigwEehfmXiNR5ow=;
+        fh=Xy7usY67yCVRBO0w4+ZKMonQXd2PbmJM/V6NLyYdxlI=;
+        b=Fce6YMvLTBNGRMPW1ZB73FIF6MSWxy6WJHKQQmoTf6qgChrgIzgn13zGoD/gb+4+Md
+         lpvcm+kd6ytyrnVXeH/US0XxewjHqXuiQu092F/e6pLlzTLPnKbDdEq+qImp+/PfDWMD
+         XBwS2Pf24939/BYMtAE4/sOEmBw6EAvg6rQNgFL9S7eTNRmqIlN0TaRIglTs/L2XMCX4
+         naD04DfS6H6gsXnlkV4gXT0ik2tWm1R2LNi5B4Xfq2zDyinJpeG4OfHrgVREjYlBQx3k
+         WNqhbY/Lk3vMc/YgZfF+RY0eTdPtn4teZnM6K5FJPKVdQcdfnEgkxhg+OUUf+yjIH06C
+         KKaA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796671274; x=1797276074; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+KZatyN4yNtBqMz3DPCjlxHjikmzigwEehfmXiNR5ow=;
+        b=g7AO7KIdgg9r7wnhEDcZZ1UBct4LNP7hKH8l5ek0XM9/TbE5htbcrRLy/I5P+2yAlL
+         pXQi6+zfux2m7y9WZz1SVejMUVZqvaF+anP4taqrjXI3d0oWjCh8p7zolH3/1Ji1axyx
+         LrKE419tAKs+T8aQccg435cUwQoSTXwwJ4+Y+7nD2a8ScBMJyUTi9wM7x4TH7gwfJDEm
+         0wQVPRpi4oZPfVLrZQo1N3G8wnjyixzsQjNuRr3uEc87AsihBu8LTfi1rDO2NDJ3vQX8
+         HGk7cYb7CiMYIpDPjrwl+r+Y+tmjLjZ/I3/d/ThnfT0F1hLTN3thtJO2nCWbRgjcO2li
+         Hfgw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796671274; x=1797276074;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=+KZatyN4yNtBqMz3DPCjlxHjikmzigwEehfmXiNR5ow=;
+        b=CfV5UjpMzVqXQjHoYyGex/AdZHI7QwHaJAY/P50TqDRfSTKn7UO5+CauWZxoF8q1fZ
+         QNmkDi2+2bI5xHd5Qkll9Wkg+0dxBv/MVxsZLTUxzR2lFHDq3QlW8Am7I5jL/Z8X5m43
+         bT0shnt4kmLr2PPSaNISi71AymObcViOT9V5CV5wKbDayJpcL6fOuSyvTfmanH3iXo+m
+         Ot8Pd2zNB/lqGUTzowhwXA4ubcUYRcayP77ejWXnQp9Gp3T1PKZXzBwfeND38VbC6X6m
+         nuZFyXWO8ihT3Um8fDXrw44kBwjhxnjVvxnq5p2yEFUylFsiYdmb26Ehrah/ilNrAPnJ
+         PHVA==
+X-Forwarded-Encrypted: i=1; AL+hErGfFJ2ADTyfJfIle8zmZD1lIJtNrF76kM2FmFC/ct4Dp7ZDdODK2LPtAwXCbqTz2I3Hx7ycXG5PO240H45sisde@vger.kernel.org
+X-Gm-Message-State: APuU4Z+lCGDnJSi/+egHtl6A+N9ngwBJP5ehTpAiwwzXMYM68uzlGCzQ
+	cT7Bq1Aez8+Vc0NUkkJq0iNxbDDymE2a7iGkHUgsKtEqI/rbVcXfVOT/LSlz+4sAKqwT608muNr
+	bFE6LIgwR3ZkyZAOygwtRCJ62xMXpmVtz84cKCLyh
+X-Gm-Gg: AZFdTZeZmhQObm53TVBKbBI74of0AFA0cFG5EPvyQheIPx04YprQq0W2Mst/XriS9OJ
+	iEEmfTcjPNo3WfOxZODY+w9EEktGmBqZENNKEDqFLzLKQ19h8ifQygrhaqgyr5zr9FrMZ70ahyo
+	DuD3n4Xs1kjtBrtMy0CxiqjcBZ9T0L7ooF88XzSToPADRKtMFFzWH6qyxyDD9s17Flj8z2tWJHQ
+	gF/e/2vYPo7fd0TLms3T4MjBm3/DYBsbIBf1677W/XCGsVKKjbUM7ywpzRWEAznZ7d+ik0XlnmW
+	SQI8S2omsgegcgOZoiaFekmplp4MskDEF/F92Aot3VMVcIpHjWVULbwdUAO03ZMQRXJKwyzXrkD
+	XEKL4vb4decXQWFGWwPESqedlrB5JD+Id5mz1db22sQidNl92NNU6/I9jUMrk+6qQAsY=
+X-Received: by 2002:a05:622a:191b:b0:55b:d494:187f with SMTP id
+ d75a77b69052e-55e6847295amr908901cf.5.1796671273721; Mon, 07 Dec 2026
+ 11:21:13 -0800 (PST)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -69,392 +103,81 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261125061523.1540234-1-irogers@google.com> <20261202133835.GJ2883950@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261202133835.GJ2883950@noisy.programming.kicks-ass.net>
+From: Ian Rogers <irogers@google.com>
+Date: Mon, 7 Dec 2026 11:21:02 -0800
+X-Gm-Features: Aa3M54qdfq3-mpCDCMAzaTXzMznYtZWpAMsizzE1eIwL9kUTqFNrbbwponGaphQ
+Message-ID: <CAP-5=fVW6A-UGYWTUH_DMfHrxs4M_iXXkJnwLuKVDyw6iT9pAA@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 00/30] unwind: Minimal DWARF CFI unwinding for user
+ and kernel space
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	linux-arch@vger.kernel.org, jpoimboe@kernel.org, rostedt@goodmis.org, 
+	mingo@redhat.com, tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, 
+	x86@kernel.org, catalin.marinas@arm.com, will@kernel.org, 
+	mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, pjw@kernel.org, 
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	linux-riscv@lists.infradead.org, acme@kernel.org, namhyung@kernel.org, 
+	linux-perf-users@vger.kernel.org, mhiramat@kernel.org, ast@kernel.org, 
+	daniel@iogearbox.net, andrii@kernel.org, bpf@vger.kernel.org, 
+	nathan@kernel.org, llvm@lists.linux.dev, nsc@kernel.org, 
+	linux-kbuild@vger.kernel.org, ojeda@kernel.org, 
+	rust-for-linux@vger.kernel.org, ardb@kernel.org, linux-efi@vger.kernel.org, 
+	maz@kernel.org, oupton@kernel.org, kvmarm@lists.linux.dev, shuah@kernel.org, 
+	linux-kselftest@vger.kernel.org, indu.bhagat@oracle.com, jremus@linux.ibm.com, 
+	wnliu@google.com, dylanbhatch@google.com
+Content-Type: text/plain; charset="UTF-8"
 
-From: Arnaldo Carvalho de Melo <acme@redhat.com>
+On Wed, Dec 2, 2026 at 5:38 AM Peter Zijlstra <peterz@infradead.org> wrote:
+>
+> On Tue, Nov 24, 2026 at 10:14:53PM -0800, Ian Rogers wrote:
+> >  - x86-64 (arch/x86/kernel/unwind_dwarf.c & stacktrace.c): Unwinds
+> >    vmlinux and RCU module .eh_frame tables, recovers CFA-keyed
+> >    ftrace_graph and rethook return addresses, sets state->error on any
+> >    missing or invalid FDE, and rejects stacks containing in-kernel
+> >    pt_regs boundaries in arch_stack_walk_reliable() (matching
+> >    CONFIG_FRAME_POINTER because inline asm such as pushf; pop adjusts
+> >    %rsp without .cfi_adjust_cfa_offset across preemption).
+>
+> I'm thinking we very much to not want .eh_frame unwinding for kernel
+> space on x86_64. There is no interest in adding .cfi annotations to the
+> asm files and even less interest in chasing toolchain bugs in this area.
+>
+> ORC works and is fully under our own control.
 
-Resolving the data type behind a sampled memory operand parses the
-instruction and then looks for the CU, the CFA, the scopes and the
-variable in DWARF, all of it a function of the instruction rather than of
-the sample: a per-CPU data type report on a 3.9M-sample capture makes
-149,000 such resolutions for 28,500 distinct instructions.
+Hi Peter,
 
-Memoize the result on (dso, ip): ip is sym->start plus the offset in its
-disasm line, already dso-relative, and the types it yields live in the
-dso's type tree, so the key holds a dso reference and every map of that
-dso shares the entry.  On a capture of six instances of one program that
-is a fifth of the keys a per-process key needs, with the peak RSS 6 MB
-below it.  A saved stats delta is replayed on a hit, so that 'perf report
---sort cpu,type' and 'perf annotate --data-type --type-stat' come out
-byte-identical to the uncached build on that capture, on three others
-and on the 3.9M-sample one.
+Thanks for the feedback. Minified .eh_frame does produce smaller unwind
+tables than ORC in my measurements, so I think optional kernel-space
+CFI is still worth revisiting once the toolchain issues are addressed,
+but I understand the reluctance to touch x86 assembly files or chase
+toolchain bugs right now.
 
-On the 3.9M-sample capture, with the vmlinux it was recorded on, best of
-three runs: the per-CPU data type report goes from 27.0s to 10.0s and
---sort type from 7.9s to 7.0s.  The data type profiling tests pass with
-and without REFCNT_CHECKING=1.
+To avoid blocking the user-space work on x86 kernel unwinding, I am
+restructuring RFC v3 into smaller, focused series:
 
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
----
+1. RFC v3 (8 patches): User-space deferred unwinding (unwind_user /
+   PERF_RECORD_CALLCHAIN_DEFERRED) only -- the core Minimal DWARF CFI
+   interpreter, KUnit tests, generic unwind_user CFI support, x86/arm64/
+   riscv unwind_user hooks, and the perf_events kselftest. All kernel
+   unwinders, x86 .cfi_* assembly annotations, kbuild changes, and the
+   build-time minifier are deferred out of this series.
 
-The speed case for the dso key is still open: on the six-instance capture
-above the walk is cheap and best of five runs gives 2.70 s uncached, 2.76 s
-map key, 2.95 s dso key - the cache costs a few tenths of a second there,
-while on the 3.9M-sample i7 capture it saves 17 s (27.0 s uncached, 10.0 s
-cached).  Every type on that i7 capture is a kernel one and
-[kernel.kallsyms] is a single map, so the keys tie there by construction (the
-map key measured 9.9 s).  Settling the sharing win needs a real multi-worker
-service with debug info - nginx, haproxy, postgresql.
- tools/perf/util/annotate.c | 263 +++++++++++++++++++++++++++++++++++--
- tools/perf/util/annotate.h |   1 +
- tools/perf/util/session.c  |   1 +
- 3 files changed, 254 insertions(+), 11 deletions(-)
+2. Companion RFC (9 patches): The optional standalone libLLVM static
+   verifier under tools/unwind/, renamed from verify_cfi to
+   verify_unwind and extended with standalone x86-64 ORC verification so
+   it can verify stock CONFIG_UNWINDER_ORC=y vmlinux binaries directly
+   without .eh_frame, as well as user-space ELF .eh_frame tables. Your
+   point about toolchain bugs is well taken -- verify_unwind has already
+   caught real CFI bugs in LLD 21 (--eh-frame-hdr unsigned sorting),
+   Clang 21 (AArch64 post-RA prologue CFI scheduling), and GCC 15.2
+   (AArch64 epilogue CFI scheduling), so having an optional static
+   verifier helps surface and fix toolchain/assembly issues for both
+   user-space CFI and ORC before revisiting optional kernel-space CFI
+   support down the road.
 
-diff --git a/tools/perf/util/annotate.c b/tools/perf/util/annotate.c
-index 853912a98b902ede..db26e2ce45a0f3fb 100644
---- a/tools/perf/util/annotate.c
-+++ b/tools/perf/util/annotate.c
-@@ -938,6 +938,215 @@ __hist_entry__get_data_type(struct hist_entry *he, struct map_symbol *ms,
- 			    const struct arch *arch, struct debuginfo *dbg,
- 			    struct disasm_line *dl, int *type_offset);
- 
-+#define FOREACH_ANNOTATED_DATA_STAT_FIELD(f)	\
-+	f(total)				\
-+	f(no_sym)				\
-+	f(no_insn)				\
-+	f(no_insn_ops)				\
-+	f(no_mem_ops)				\
-+	f(no_reg)				\
-+	f(no_dbginfo)				\
-+	f(no_cuinfo)				\
-+	f(no_var)				\
-+	f(no_typeinfo)				\
-+	f(invalid_size)				\
-+	f(bad_offset)				\
-+	f(insn_track)
-+
-+/*
-+ * The data-type cache replays these stats on a hit: if you add a field,
-+ * add it to FOREACH_ANNOTATED_DATA_STAT_FIELD and bump the count here.
-+ */
-+static_assert(sizeof(struct annotated_data_stat) == 13 * sizeof(int),
-+	      "update FOREACH_ANNOTATED_DATA_STAT_FIELD");
-+
-+#define DATA_STAT_SUB(field) delta->field = ann_data_stat.field - before->field;
-+#define DATA_STAT_ADD(field) ann_data_stat.field += delta->field;
-+
-+static void annotated_data_stat__delta(struct annotated_data_stat *delta,
-+				       const struct annotated_data_stat *before)
-+{
-+	FOREACH_ANNOTATED_DATA_STAT_FIELD(DATA_STAT_SUB)
-+}
-+
-+static void annotated_data_stat__add(const struct annotated_data_stat *delta)
-+{
-+	FOREACH_ANNOTATED_DATA_STAT_FIELD(DATA_STAT_ADD)
-+}
-+
-+#undef DATA_STAT_SUB
-+#undef DATA_STAT_ADD
-+
-+/*
-+ * The data-type resolution is a function of the instruction, not of the
-+ * sample: the operand address comes from the PC-relative displacement or
-+ * the per-cpu GS offset, and the whole DWARF walk keys on the code
-+ * address.  Sample streams hit the same few thousand instructions
-+ * millions of times, so memoize the walk per (dso, ip) and replay only
-+ * the per-entry accounting.  The key holds a dso reference because the
-+ * cached type lives in the dso's type tree, which dso__delete() frees.
-+ * The di_cache above already assumes single-threaded processing; so does
-+ * this.
-+ */
-+enum dtype_replay {
-+	DTYPE_REPLAY_NONE,	/* not filled, do not cache */
-+	DTYPE_REPLAY_NO_OPS,	/* operands unparsable */
-+	DTYPE_REPLAY_STACKOP,	/* push/pop: the stack-op marker */
-+	DTYPE_REPLAY_ADDRGEN,	/* lea-like, never a data access */
-+	DTYPE_REPLAY_CANARY,
-+	DTYPE_REPLAY_MEM,	/* resolved member (type may still be NULL) */
-+	DTYPE_REPLAY_NOMEM,	/* no memory operand: caller may retry fused */
-+};
-+
-+struct dtype_cache_key {
-+	struct dso	*dso;		/* held: it owns the cached type */
-+	u64		ip;		/* the instruction, in dso space */
-+};
-+
-+struct dtype_cache {
-+	struct dtype_cache_key key;	/* hashmap key: keep first */
-+	enum dtype_replay	replay;
-+	int			type_offset;
-+	struct annotated_data_type *type;
-+	struct annotated_item_stat *istat;
-+	struct annotated_data_stat stat_delta;
-+};
-+
-+static size_t dtype_cache__hash(long _key, void *ctx __maybe_unused)
-+{
-+	const struct dtype_cache_key *key = (const void *)_key;
-+	void *dso = key->dso ? RC_CHK_ACCESS(key->dso) : NULL;
-+	u64 h;
-+
-+	/*
-+	 * Multiply each part by a different odd constant so their bits
-+	 * don't cancel; hash_bits() then picks the top bits.
-+	 */
-+	h = (u64)(uintptr_t)dso * 0x9E3779B97F4A7C15ULL;
-+	h ^= key->ip * 0xC2B2AE3D27D4EB4FULL;
-+	return h;
-+}
-+
-+static bool dtype_cache__equal(long _key1, long _key2, void *ctx __maybe_unused)
-+{
-+	const struct dtype_cache_key *k1 = (const void *)_key1;
-+	const struct dtype_cache_key *k2 = (const void *)_key2;
-+
-+	return RC_CHK_EQUAL(k1->dso, k2->dso) && k1->ip == k2->ip;
-+}
-+
-+static struct hashmap dtype_cache = {
-+	.hash_fn  = dtype_cache__hash,
-+	.equal_fn = dtype_cache__equal,
-+};
-+
-+static struct dtype_cache *dtype_cache__find(struct dso *dso, u64 ip)
-+{
-+	struct dtype_cache_key key = {
-+		.dso = dso,
-+		.ip = ip,
-+	};
-+	struct dtype_cache *dc = NULL;
-+
-+	if (debug_type_profile)
-+		return NULL;
-+
-+	hashmap__find(&dtype_cache, &key, &dc);
-+	return dc;
-+}
-+
-+static void dtype_cache__add(struct dso *dso, u64 ip,
-+			     const struct dtype_cache *fill)
-+{
-+	struct dtype_cache *dc;
-+
-+	if (fill->replay == DTYPE_REPLAY_NONE || debug_type_profile)
-+		return;
-+
-+	dc = zalloc(sizeof(*dc));
-+	if (dc == NULL)
-+		return;
-+
-+	dc->key.dso = dso__get(dso);
-+	if (dc->key.dso == NULL) {
-+		free(dc);
-+		return;
-+	}
-+	dc->key.ip = ip;
-+	dc->replay = fill->replay;
-+	dc->type = fill->type;
-+	dc->istat = fill->istat;
-+	dc->stat_delta = fill->stat_delta;
-+	dc->type_offset = fill->type_offset;
-+
-+	if (hashmap__add(&dtype_cache, &dc->key, dc) < 0) {
-+		dso__put(dc->key.dso);
-+		free(dc);
-+	}
-+}
-+
-+void dtype_cache__delete(void)
-+{
-+	struct hashmap_entry *cur, *tmp;
-+	struct dtype_cache *dc;
-+	size_t bkt;
-+
-+	hashmap__for_each_entry_safe(&dtype_cache, cur, tmp, bkt) {
-+		dc = cur->pvalue;
-+		dso__put(dc->key.dso);
-+		free(dc);
-+	}
-+	hashmap__clear(&dtype_cache);
-+}
-+
-+/*
-+ * Replay a cached resolution: add the stats the live walk bumped for this
-+ * instruction and emit the same verdict.
-+ */
-+static struct annotated_data_type *
-+dtype_cache__replay(struct dtype_cache *dc, struct hist_entry *he, int *type_offset)
-+{
-+	annotated_data_stat__add(&dc->stat_delta);
-+
-+	switch (dc->replay) {
-+	case DTYPE_REPLAY_NONE:		/* not reachable: not cached */
-+	case DTYPE_REPLAY_NOMEM:	/* caller retries a fused instruction */
-+		return NULL;
-+	case DTYPE_REPLAY_NO_OPS:
-+		dc->istat->bad++;
-+		return NO_TYPE;
-+	case DTYPE_REPLAY_STACKOP:
-+		dc->istat->good++;
-+		*type_offset = 0;
-+		return &stackop_type;
-+	case DTYPE_REPLAY_ADDRGEN:
-+		dc->istat->bad++;
-+		return NO_TYPE;
-+	case DTYPE_REPLAY_CANARY:
-+		dc->istat->good++;
-+		*type_offset = 0;
-+		return &canary_type;
-+	case DTYPE_REPLAY_MEM:
-+		if (dc->type)
-+			dc->istat->good++;
-+		else
-+			dc->istat->bad++;
-+
-+		if (symbol_conf.annotate_data_sample) {
-+			struct evsel *evsel = hists_to_evsel(he->hists);
-+
-+			annotated_data_type__update_samples(dc->type, evsel,
-+							    dc->type_offset,
-+							    he->stat.nr_events,
-+							    he->stat.period);
-+		}
-+		*type_offset = dc->type_offset;
-+		return dc->type ?: NO_TYPE;
-+	default:
-+		return NULL;
-+	}
-+}
-+
- static bool needs_type_info(struct annotated_data_type *data_type)
- {
- 	if (data_type == NULL || data_type == NO_TYPE)
-@@ -3003,8 +3212,11 @@ __hist_entry__get_data_type(struct hist_entry *he, struct map_symbol *ms,
- {
- 	struct annotated_insn_loc loc;
- 	struct annotated_op_loc *op_loc;
--	struct annotated_data_type *mem_type;
-+	struct annotated_data_type *mem_type = NULL, *ret;
- 	struct annotated_item_stat *istat;
-+	struct dtype_cache fill = { .replay = DTYPE_REPLAY_NONE };
-+	struct dtype_cache *dc;
-+	struct annotated_data_stat before;
- 	int i;
- 
- 	if (ms->map == NULL || ms->sym == NULL) {
-@@ -3012,28 +3224,41 @@ __hist_entry__get_data_type(struct hist_entry *he, struct map_symbol *ms,
- 		return NULL;
- 	}
- 
-+	dc = dtype_cache__find(map__dso(ms->map), ms->sym->start + dl->al.offset);
-+	if (dc)
-+		return dtype_cache__replay(dc, he, type_offset);
-+
-+	before = ann_data_stat;
-+
- 	istat = annotate_data_stat(&ann_insn_stat, dl->ins.name);
- 	if (istat == NULL) {
- 		ann_data_stat.no_insn++;
--		return NO_TYPE;
-+		goto out_none_type;
- 	}
- 
- 	if (annotate_get_insn_location(arch, dl, &loc) < 0) {
- 		ann_data_stat.no_insn_ops++;
- 		istat->bad++;
--		return NO_TYPE;
-+		fill.replay = DTYPE_REPLAY_NO_OPS;
-+		fill.istat = istat;
-+		goto out_none_type;
- 	}
- 
- 	if (is_stack_operation(arch, dl)) {
- 		istat->good++;
- 		*type_offset = 0;
--		return &stackop_type;
-+		fill.replay = DTYPE_REPLAY_STACKOP;
-+		fill.istat = istat;
-+		mem_type = &stackop_type;
-+		goto out_cached;
- 	}
- 
- 	if (is_address_gen_insn(arch, dl)) {
- 		istat->bad++;
- 		ann_data_stat.no_mem_ops++;
--		return NO_TYPE;
-+		fill.replay = DTYPE_REPLAY_ADDRGEN;
-+		fill.istat = istat;
-+		goto out_none_type;
- 	}
- 
- 	for_each_insn_op_loc(&loc, i, op_loc) {
-@@ -3068,7 +3293,10 @@ __hist_entry__get_data_type(struct hist_entry *he, struct map_symbol *ms,
- 		if (mem_type == NULL && is_stack_canary(arch, op_loc)) {
- 			istat->good++;
- 			*type_offset = 0;
--			return &canary_type;
-+			fill.replay = DTYPE_REPLAY_CANARY;
-+			fill.istat = istat;
-+			mem_type = &canary_type;
-+			goto out_cached;
- 		}
- 
- 		if (mem_type)
-@@ -3085,11 +3313,24 @@ __hist_entry__get_data_type(struct hist_entry *he, struct map_symbol *ms,
- 							    he->stat.period);
- 		}
- 		*type_offset = dloc.type_offset;
--		return mem_type ?: NO_TYPE;
--	}
--
--	/* retry with a fused instruction */
--	return NULL;
-+		fill.replay = DTYPE_REPLAY_MEM;
-+		fill.istat = istat;
-+		fill.type_offset = dloc.type_offset;
-+		goto out_cached;
-+	}
-+
-+	fill.replay = DTYPE_REPLAY_NOMEM;
-+	ret = NULL;
-+	goto out_add;
-+
-+out_cached:
-+	fill.type = mem_type;
-+out_none_type:
-+	ret = mem_type ?: NO_TYPE;
-+out_add:
-+	annotated_data_stat__delta(&fill.stat_delta, &before);
-+	dtype_cache__add(map__dso(ms->map), ms->sym->start + dl->al.offset, &fill);
-+	return ret;
- }
- 
- /**
-diff --git a/tools/perf/util/annotate.h b/tools/perf/util/annotate.h
-index 5a0dbd3dbb1534a5..bab7f88c350c673e 100644
---- a/tools/perf/util/annotate.h
-+++ b/tools/perf/util/annotate.h
-@@ -680,6 +680,7 @@ int annotate_get_basic_blocks(struct symbol *sym, s64 src, s64 dst,
- 			      struct list_head *head);
- 
- void debuginfo_cache__delete(void);
-+void dtype_cache__delete(void);
- 
- int annotation_br_cntr_entry(char **str, int br_cntr_nr, u64 *br_cntr,
- 			     int num_aggr, struct evsel *evsel);
-diff --git a/tools/perf/util/session.c b/tools/perf/util/session.c
-index 4d9450ef5df8e9ce..62f75541e75966e9 100644
---- a/tools/perf/util/session.c
-+++ b/tools/perf/util/session.c
-@@ -265,6 +265,7 @@ void perf_session__delete(struct perf_session *session)
- 	auxtrace__free(session);
- 	auxtrace_index__free(&session->auxtrace_index);
- 	debuginfo_cache__delete();
-+	dtype_cache__delete();
- 	perf_session__destroy_kernel_maps(session);
- 	perf_decomp__release_events(session->decomp_data.decomp);
- 	perf_env__exit(&session->header.env);
--- 
-2.56.0
+Sending out RFC v3 for unwind_user shortly.
 
+Thanks,
+Ian
