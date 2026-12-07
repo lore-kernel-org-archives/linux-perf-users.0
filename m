@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685570;
-	b=vZCYMcKNO5IoB0S37xQsB4ewodOAXT0zMyxjTPf6gWxDIi11DxwIagnAZt3YxX59lixz
-	 FCaOyjc8c1hZjaCYzzBbmi/mPHJ8thOFJWk835oNefd+iTwRgequIZECSrZF16InpStO4
-	 EoUrpjoWFFAkte5aSMUbwJGVhcRYGOSQH0CLq+P3uvfXwpMHut3IiWi1LE+LeXb+60Hrv
-	 l6eDb/GAte0F0AtiRCce7rUfWZ3JJdnDNlE1ZrbanSbrKL5HIFflBwFHOaHWur++E0vyW
-	 GesZ0I+873KwcJRxPkxusjr/3zLMHOSlv6sGmI66dgbQygkmlmJMdGFWx86fMmrC4Xw==
+	t=1796686608;
+	b=NYGwa+loJjftYy+W4/UeXPl0YGEZNtSyeBkR8M6Ik/tSx9pnYaXh8Sfm7Tq8VNMoprbL
+	 xSwi4eHYIIcw5H2yIHFt/dsdGaPM09jNPFr+swS2qrQXs45UgdLoKNEpvkhAgHQlZckqd
+	 GyTBCIc6+2szQhT00wugaRYqERGX0nBc7HuNNQIT78caBbOmx65nYVhBsXOmzCtHhI8Ga
+	 Z+wTXvekQoNEfmWQcure/TzEEnesGgmTHUrFnZLvNle/5GWgSbrjCh6lkuPAqGkAOhle+
+	 WnYfCNrty87G/Tj7OpiqvcJWf+VaP//PTPQyEbt1MDHrsxFkkv4rWiLNbUTN/CZFneg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685570;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686608;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=NI4SlN+OIoxH8ZwjwhDcNHYDfplH2q1yefGtJVIRVKM=;
-	b=xujNyPbTjZlbnGMSSV4OC6zYUp4HROCq+SZrqdHONUkPxkRnP8Rp331X8bYZE7cAu3mN
-	 NdAl5RaDs0HNg1csRtJgThUHbFG8NBm76+Lme1EVi5UNGUE0yX22vBLk0/u4KJ5Frapbq
-	 Egm2Vy28ipWpeaF6pOpGWWEct7ENcdHhT2TGuIjuVgOAizIlBgyBzc68PBRh7HFdh7ZQ8
-	 bk8637y+uD82XBp8CnDkvaZ/eZvX+ri53ba90bqEptGQ8DuVYlSFu3L4melcN0BD0/X1D
-	 akBjb7Xvz1n8lNc1sXt/8Rj4dS7ovp8whtle7qXu4/PJrsAd58ORA1gwA200AbYrmQQ==
+	bh=RItvus+68zhmMKNnMDiiygTJ4VdB0UeSS8p7qGw71lk=;
+	b=G76G1YWBiuS/LjWqeqv6kOdMcGPYpepTYk/H9bo6TEZ74xUX6AE3mBv0xpsS8YHKDBA6
+	 FYjUxwjFpPVvdlAQLDGA69wXBDfvN4Kfoe6FLBLiWITc2kGhPX4oxnu6sArULQ0MajVHa
+	 mBClWDHiOa0Ba8NhSK7gFcPUqUtQHk+4ScyodNZpYZnvqbjhtKfYMMSnzxhqnINuncrqc
+	 i4sD0Jd8s/RQpe9L27w9j8x8lCkNdkjlxZXqvu4vEL1bLMcD0ic5w2kk3Ot4xQwBmip4u
+	 Z5kQ8DQ8SjqSxPg4Nq/iB2Ba/GUeBrIJIYMcFPRIeXPdRzbcXG4Jm/qDEx5VRD+vmuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuAruEAw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HENf+mpU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B5DF606A338
-	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 23:19:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E87CE606A335;
+	Mon,  7 Dec 2026 23:36:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuAruEAw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 854F71F0093B;
-	Mon,  7 Dec 2026 23:19:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HENf+mpU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FAF31F00936;
+	Mon,  7 Dec 2026 23:36:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685569;
-	bh=NI4SlN+OIoxH8ZwjwhDcNHYDfplH2q1yefGtJVIRVKM=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=CuAruEAwHrq1HCehHIbfhvtCKSeEih9lVXMIYbYldIlxOgxy6ZlEVHsZ6LXcslKx2
-	 AeqdqefUgZJOMYuCi65gLx691LYpVooQms5jw1T0ejclA2PWkEUPYm+850tVP47ngH
-	 tkmzgh0vOAInKSzt2F83i55nAqvOVqhalqdoPVajTfHFHpXHk5/ncMnfY+vVPzFXFZ
-	 MXVIg4XU8/X5V9Jv4MH0Cbb1alUdCXs5XTUsh4X7Bo5KjZrP2xF0MYvy//GtDqhZvJ
-	 MoS6l7OQpStxfSkAxGYij7+wx3WACk2sDKHzTWwOQqjRTyt8mncG3lfE0VCtcOe0Kt
-	 4M+zRgH8Cufeg==
-Message-ID: <sashiko-outbox-255371@kernel.org>
+	s=k20260515; t=1796686607;
+	bh=RItvus+68zhmMKNnMDiiygTJ4VdB0UeSS8p7qGw71lk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HENf+mpUsAuDB7INjenQLcGI1bWUWrybDcXaS0TqiTYq7pQsZcWIcWBCd3+mlQRBr
+	 tr2MufWADKStm5jGkbiTG51l2klNpjJCgVVxAKCOlRRSZ7gQpOVgJVL0ICqL4cb9Ea
+	 H2kQm9+5mFZ8eg/p/pT0YPRRQ7AvrK1hQe5u1Y/foC1GTL03BQMMeaf8A/BT7rfF3C
+	 r22ExptI+7OmR/Gh2EY9s60WvHe7FMefC/6WAdyFvgLzl5/vQJ2q5nEDnjSif6GFS8
+	 xrsm5DfUrRLGI2uxXak2vWSmYsZ0pnMkTWR0rmLqWgFCYohEFUiUXQFFCAo7DDOj22
+	 aAGbw8e8iJdsQ==
+Message-ID: <sashiko-outbox-255397@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/3] perf annotate: Pass the annotated map_symbol to
- the data type resolution
+Subject: Re: [PATCH RFC v2 12/21] selinux: revalidate inherited files before
+ taking exec_update_lock
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Arnaldo Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org
-In-Reply-To: <20261207225036.17062-3-acme@kernel.org>
-References: <20261207225036.17062-1-acme@kernel.org>
- <20261207225036.17062-3-acme@kernel.org>
+To: "Christian Brauner" <brauner@kernel.org>
+Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
+ Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
+ Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
+ Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
+In-Reply-To: <20261207-work-exec-update_lock-v2-12-74de97910ece@kernel.org>
+References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
+ <20261207-work-exec-update_lock-v2-12-74de97910ece@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 23:19:29 +0000
+Date: Mon, 07 Dec 2026 23:36:46 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -62,83 +66,91 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] perf annotate: __hist_entry__get_data_type() uses he->thread
-  and he->cpumode
+- [Medium] selinux: no_tty() runs before flush_signal_handlers() on exec
 --
 
-commit 30bb0c46f94266127fdfe125aae29af93778f154
-Author: Arnaldo Carvalho de Melo <acme@redhat.com>
+commit 0bb3d3afc2ce9f3bf0eaca18ffdbb6f470a99f18
+Author: Christian Brauner <brauner@kernel.org>
 
-perf annotate: Pass the annotated map_symbol to the data type resolution
+selinux: revalidate inherited files before taking exec_update_lock
 
-This commit passes the printed map_symbol via annotation_print_data to
-symbol__annotate_fprintf2() and __hist_entry__get_data_type(), so data type
-resolution uses the annotated symbol's map, debuginfo, and cpumode instead =
-of
-he->ms.
+This commit moves flush_unauthorized_files() out of
+selinux_bprm_committing_creds() into the new selinux_bprm_revalidate_files()
+hook so inherited files are revalidated before exec_update_lock is taken.
 
-Link: https://lore.kernel.org/r/sashiko-outbox-251559@kernel.org
-
-> diff --git a/tools/perf/util/annotate.c b/tools/perf/util/annotate.c
-> index 5c4f5abd80942..58f5d23d08f80 100644
-> --- a/tools/perf/util/annotate.c
-> +++ b/tools/perf/util/annotate.c
-
-[ ... ]
-
-> @@ -2839,18 +2844,37 @@ void debuginfo_cache__delete(void)
->  	di_cache.dbg =3D NULL;
+> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+> index ebad9760038b8..9e12bf079a829 100644
+> --- a/security/selinux/hooks.c
+> +++ b/security/selinux/hooks.c
+> @@ -2531,6 +2531,20 @@ static inline void flush_unauthorized_files(const =
+struct cred *cred,
+>  		fput(devnull);
 >  }
 > =20
 > +/*
-> + * The privilege domain of the annotated symbol, not of the hist entry: a
-> + * kernel frame reached from a user entry must look up globals, zero-bas=
-ed
-> + * per-CPU ones in particular, through the kernel maps.
+> + * Close files for which the new task SID is not authorized. Called befo=
+re
+> + * exec_update_lock is taken as closing files may block in the filesyste=
+m.
 > + */
-> +static u8 map_symbol__cpumode(struct map_symbol *ms, u8 he_cpumode)
+> +static void selinux_bprm_revalidate_files(const struct linux_binprm *bpr=
+m)
 > +{
-> +	bool guest =3D he_cpumode =3D=3D PERF_RECORD_MISC_GUEST_KERNEL ||
-> +		     he_cpumode =3D=3D PERF_RECORD_MISC_GUEST_USER;
+> +	const struct cred_security_struct *new_crsec =3D selinux_cred(bprm->cre=
+d);
 > +
-> +	if (dso__kernel(map__dso(ms->map)))
-> +		return guest ? PERF_RECORD_MISC_GUEST_KERNEL : PERF_RECORD_MISC_KERNEL;
-> +	return guest ? PERF_RECORD_MISC_GUEST_USER : PERF_RECORD_MISC_USER;
+> +	if (new_crsec->sid =3D=3D new_crsec->osid)
+> +		return;
+> +
+> +	flush_unauthorized_files(bprm->cred, current->files);
 > +}
 > +
-
-[ ... ]
-
-> @@ -2881,7 +2905,7 @@ __hist_entry__get_data_type(struct hist_entry *he, =
-const struct arch *arch,
->  			.thread =3D he->thread,
->  			.ms =3D ms,
->  			.ip =3D ms->sym->start + dl->al.offset,
-> -			.cpumode =3D he->cpumode,
-> +			.cpumode =3D map_symbol__cpumode(ms, he->cpumode),
->  			.op =3D op_loc,
->  			.di =3D dbg,
->  		};
+>  /*
+>   * Prepare a process for imminent new credential changes due to exec
+>   */
+> @@ -2544,9 +2558,6 @@ static void selinux_bprm_committing_creds(const str=
+uct linux_binprm *bprm)
+>  	if (new_crsec->sid =3D=3D new_crsec->osid)
+>  		return;
+> =20
+> -	/* Close files for which the new task SID is not authorized. */
+> -	flush_unauthorized_files(bprm->cred, current->files);
+> -
+>  	/* Always clear parent death signal on SID transitions. */
+>  	current->pdeath_signal =3D 0;
 
 [Severity: Medium]
-Should dloc.thread and map_symbol__cpumode() also follow ms->thread rather
-than he->thread and he->cpumode?
+Does moving flush_unauthorized_files() here cause no_tty() to run before
+flush_signal_handlers() and break SIGHUP delivery on controlling-tty
+revocation?
 
-When samples from different processes (or host and guest under perf kvm
---host --guest report) merge into one hist_entry, chain->ms.thread holds the
-callchain frame's thread while he->thread stays on the first sample.
-Annotating that callchain frame in the TUI passes its ms with the parent he.
+In begin_new_exec(), security_bprm_revalidate_files() runs before
+exec_mmap() and flush_signal_handlers(me, 0).  Previously, no_tty() ran
+from selinux_bprm_committing_creds() after caught signal handlers had
+been reset to SIG_DFL.
 
-get_global_var_info() calls thread__find_symbol_fb() with dloc->thread, so
-using he->thread searches the wrong process or machine maps and either fails
-or caches an unrelated symbol in dso__global_vars(map__dso(ms->map)).
-map_symbol__cpumode() also picks the wrong host/guest mode from he->cpumode.
+When a session leader in the foreground process group has a custom
+SIGHUP handler and transitions to a domain denied tty access and
+PROCESS__SIGINH, no_tty() -> disassociate_ctty(0) -> kill_pgrp() sends
+SIGHUP while the custom handler is still active.
 
-Using thread =3D ms->thread ?: he->thread for dloc.thread and checking
-!machine__is_host(maps__machine(thread__maps(thread))) when available would
-keep both in sync with ms.  The fallback can also reuse
-perf_event_header__cpumode_is_guest() from util/event.h.
+complete_signal() then sees sig_fatal() as false and queues SIGHUP
+without setting SIGNAL_GROUP_EXIT or SIGKILL.
+
+Since flush_signal_handlers() does not promote queued signals,
+selinux_bprm_committed_creds() sees !fatal_signal_pending(current) and
+flushes shared_pending, silently dropping SIGHUP so the new program
+survives instead of terminating.
+
+Additionally, when SIGHUP is already SIG_DFL, no_tty() now sets
+fatal_signal_pending(current) before exec_mmap(), allowing a contended
+down_write_killable(&tsk->signal->exec_update_lock) to fail with -EINTR
+and abort begin_new_exec() before commit_creds().
+
+Since no_tty() does not close files or call filesystem ->flush()
+methods, keeping controlling-tty revocation in
+selinux_bprm_committing_creds() would avoid both regressions.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207225036.1706=
-2-1-acme@kernel.org?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
+update_lock-v2-0-74de97910ece@kernel.org?part=3D12
