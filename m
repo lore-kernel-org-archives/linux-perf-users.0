@@ -1,82 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657662;
-	b=p+kqzWIs3N6IAhJaBC6QF+KN61v4KpE4OAA7pnwPgwWp0FVxLcijU3dKmwZ3An5vVWKE
-	 ENubGMyrfJ9+ZuKR74GQYg8kFOqIrQsYXMvK745fqmkZVgLOR+TIxLpaZQLg+RARK6I4P
-	 TCVH04sB9rFShUGxeiQ2O+wWrayZ+RwVLCOVFlZR8k0//o9txZQpxOsMB520NULQAjIi+
-	 CUhKssocMbEEZMST/EkpuRq0E11o9BpL6la0d4R7bdUavMUO5LrWE9gUnewMPCZLblbYy
-	 XuXywggpxAPq6CdMXz0HwkFY+N+7ZWiTvISdNcaWBDVX7G97g1Cks1yKUAH9vd4iPPQ==
+	t=1796657992;
+	b=BVMwuHovKPmxcZIJ4qyn+rvPT5jkSXyCgkjeyawfL8JoWUxCgRtHEtH168skTCFWFLi6
+	 sLWpud/uDxxuiyzXMliOVawPK6sYbJY/SAP36pwo1/4E5bCNRr1BDj9lkggFCJgER7Nyv
+	 AOMVLCrGkUvxekV/PGgQy3ftTUGXj1TBQVQ84oj/mL1U7QRXKLlkmA+iJYM4/q5hoJp0y
+	 k1PQiaECJeDNIE92DsHQCHQOj96XptIqOnsEOvoifNSBir2jAM+H70HyCKo/Lysf4547F
+	 7cctiYq66w0S1ZcnlwsY0xjy9/UC7T4kG4uqtZQUiYK99UhIB1eDxl3+nKU66cZXQ+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657662;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:
-	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=YSzQjHqMaB7UHTUKH97Rf4mEn7qSYuu/BvhORjevEiU=;
-	b=EtitPYFmMieAF1vNIAlDDwOfkNyJy1POOaxIBKlT+9bXb8YRjb+6jLYlzZgYp7/MdWaj
-	 GlFyEsaqcydjzfh/m0tyP0Gwi+cYdw5pxhoINTwWAk+a4MlndqZOwDoaQTvjJb5kaQC9Q
-	 Hbr/tk2bvWqrkf9oswV+avYNl5ajQmuVcWAOvRNx8TNoWwcrizicIns+9+Ha1/7xCWb9G
-	 hU9AToNUJgXGNcH6rUsktx4XYHmbL68+XyvsKOzslhHNZeQUu7ZDiIFfxTyf23kHecs9A
-	 5WQ6Xsn+7Vbc1YGNUklebuPtlHd+3lPXzHmkWD0JFQR5fo05b1f3MEq9OtIIX4qvGxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657992;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=/ungpw197PV0WRGxuYy+qecqQ8XXb3qdA9IIu5GbPB4=;
+	b=Nz1s3LPA620wZElIK8YKGqf/X+ftvXVswMnV7wkpln8Vw3L1nJ8zWP3campDjJOXICig
+	 wG99JewIVWLpc+xfCt++1v9fiXTQeAm6XJnG4ffj8zvHvn7p642Mi7/fMK4tgDkBkLjJc
+	 qc6gRgZo2Aq+bTfyno1f24S3MoOqPQg7ryxzPVjtooSuttDfQJVM89NuzRE2y6ESzpbOM
+	 z/5njBZr0UxER8U3V797ReMwzjWH4aMfqxBQdYkoP/RvnS4QdvL9GfUjmHqanZbm5U/55
+	 TJiBKjs5JeW7iAotq2oQ0AiIP1XnGv108PmsFkrWmgzQdZt/RU4uxGgUOgU7h8yC1wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=AibbPZDk;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hKI7JRoL;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A4F606A680;
-	Mon,  7 Dec 2026 15:34:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6A4F606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE72C606A33D;
+	Mon,  7 Dec 2026 15:39:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE72C606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=AibbPZDk
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7FURAJ887246;
-	Mon, 7 Dec 2026 15:34:20 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=YSzQjH
-	qMaB7UHTUKH97Rf4mEn7qSYuu/BvhORjevEiU=; b=AibbPZDkViQNbYKzAwiM5P
-	GqaMTdxHRRWiAONRncf4tj8FS2tWtzm59Q9iZ9KO+zKiIygC0iF6lnM7f3Hhs0K1
-	OMhvmbECvbLvFLdNehQ5y9QCw0MYhkFjJNuCElJeWokImmlXuBap/aqH8ZrjrMFR
-	UfsGLV+/jflTe3lcYXRDu1ILD/ElSUis/nedYy/76WImeRyp107BQZmwP039RgrS
-	WM9wtksoPQWfHesnL8BUkWgHW5szVObd7tiWx7b4vep/HxuAe4DEtX/OmCf/Qgor
-	bfAwLmN+M6W4/cxxOUKu/NGYmdG/C6jXD/F6lWwbj/C7e7CxVD12Vrird94/0tyg
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qhk9p-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 15:34:19 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7FYI034139882;
-	Mon, 7 Dec 2026 15:34:18 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwxk5ud1-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 15:34:18 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7FYHqg30540342
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 15:34:17 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 79B9358059;
-	Mon,  7 Dec 2026 15:34:17 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DF18858057;
-	Mon,  7 Dec 2026 15:34:16 +0000 (GMT)
-Received: from [9.68.10.25] (unknown [9.68.10.25])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 15:34:16 +0000 (GMT)
-Message-ID: <97e39104-83fb-4b66-917a-e96d4c9ee278@linux.ibm.com>
-Date: Mon, 7 Dec 2026 16:34:16 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hKI7JRoL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796657991; x=1828193991;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=/ungpw197PV0WRGxuYy+qecqQ8XXb3qdA9IIu5GbPB4=;
+  b=hKI7JRoLTKmT4j+PjIkZh3W8ONA/3XKBPl7C1mGOisRg2UXHCjYwz8lv
+   vqsUrLqvM0l8FfdUj0H+zmSK9ducWcNSNZ6/Jdt4dLkiwKliRLde8eWAC
+   v8QTUm783PbBbK8IbA5y6dA3dYC6UNV3q9YkNafl0Dk+7x8oqvhiIt+2R
+   htVBcwOnJCjsJNV6Qzy7svmY85wDGSTWohownkGogMwfV8nK7FzS/V/KV
+   sg/yT+Wx7K+E6jQ8SVUD8isIYddkyRflEUdE3uCiVeveinzw0wOVQWDHu
+   YEk/xsyztqsgbdEkjUGQaw8YYH9GNhg+baPFhWDf13b9WvFK9tupYpx+K
+   Q==;
+X-CSE-ConnectionGUID: nUW5KheOS3iTc98ty3RIIg==
+X-CSE-MsgGUID: yguJ1TDaTW+dsHCelYjpCw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5576625"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5576625"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:39:50 -0800
+X-CSE-ConnectionGUID: JD+vCHAHRsetfsWGDv06NQ==
+X-CSE-MsgGUID: 4ZaOJOvZQx2y4kO6FeM0vA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14587138"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa003.jf.intel.com with ESMTP; 07 Dec 2026 07:39:43 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xaaoV-00000001puc-1Ft9;
+	Mon, 07 Dec 2026 15:39:39 +0000
+Date: Mon, 7 Dec 2026 23:39:37 +0800
+From: kernel test robot <lkp@intel.com>
+To: Nam Cao <namcao@linutronix.de>, Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Balbir Singh <balbirs@nvidia.com>,
+	Justinien Bouron <jbouron@amazon.com>,
+	Nam Cao <namcao@linutronix.de>, Peter Xu <peterx@redhat.com>
+Subject: Re: [PATCH 1/2] mm: Generalize PERF_COUNT_SW_PAGE_FAULTS
+Message-ID: <20261207232920.VE8AQ6qm-lkp@intel.com>
+References: <0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao@linutronix.de>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -86,94 +104,73 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 5/5] perf python: Honor perf script --max-stack
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-perf-users@vger.kernel.org, Ian Rogers <irogers@google.com>
-References: <20261204162426.4171717-7-jremus@linux.ibm.com>
- <20261204162426.4171717-12-jremus@linux.ibm.com>
- <sashiko-outbox-250325@kernel.org>
-Content-Language: en-US
-From: Jens Remus <jremus@linux.ibm.com>
-Organization: IBM Deutschland Research & Development GmbH
-In-Reply-To: <sashiko-outbox-250325@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: Eg9xoRGwVsSFPCqo1Gm-fe3Zk5U2XJBy
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1MSBTYWx0ZWRfX2Ne0Chp5z3ds
- 1XtYe+tx1ewfhkSbFkZJWZlefqa+r5YfWrE3LEP6VU+ZjbmsscFybUkWDLdAZaRMCTVCql9bPQF
- cUS89PHXQ4yGqCVRMtJbj1XjcBCGamBahmaEymMFKWzZn3K5j9sYMlZqCCMfPfTMoB9rs+yt6F9
- fC6IKDZc211mTJ/BjcUg22lRZKo8cNhTsc4AdClqVgARGHTT1T2RjMKRiJojWzEAYbMXu2+opZ9
- VZdSOwWCLuuBrG2yFxj9MBomZaJLGqkTGFgrNDnnOEnbmGXZcdf63UEJ6KmeCRG9BxbuHv80iZF
- p+HMPg1oslPCUFnWEMCVMP/EJT2URX/ZqBqpBQ2MYox42fupwSiHQeXirHKgADA9Q3C5PUoq7Wd
- OJfLI2SKQVb53NboNq/ArEiC77GURsL/IEf/BGdJ6d30577EXh6cwJ2eAmgvoZRoJWaBolPQyRP
- bbqXcFbMkJOuIjA+6ug==
-X-Proofpoint-ORIG-GUID: oHahoXuwPO8pKtAkw1sve6Pb_-9baDiP
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1MSBTYWx0ZWRfX5rJ5Xdr7MvRd
- KqbFycV2Uij7s+JGxuMOOIFqgxQZD22yzojkcmLYufF9xTj20B/PYlRQMRrUXq5BIyA430KNVIU
- nsw0npiqIhwNMSV7onNZBLpxnyCFZyM=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b16d1fb cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
- a=VwQbUJbxAAAA:8 a=e1qVfsVkaLzTDO4jRNIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-07_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070051
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao@linutronix.de>
 
-On 12/4/2026 6:35 PM, sashiko-bot@kernel.org wrote:
+Hi Nam,
 
-> This commit adds a max_stack keyword argument to perf.session and
-> forwards perf script's effective maximum stack depth via the
-> PERF_MAX_STACK environment variable.
+kernel test robot noticed the following build errors:
 
->> diff --git a/tools/perf/util/python.c b/tools/perf/util/python.c
+[auto build test ERROR on tip/x86/mm]
+[also build test ERROR on mm-core/for-next vgupta-arc/for-curr arm64/for-next/core deller-parisc/for-next powerpc/next powerpc/fixes s390/features jcmvbkbc-xtensa/xtensa-for-next linus/master geert-m68k/for-next geert-m68k/for-linus v7.4-rc6 next-20261204]
+[cannot apply to vgupta-arc/for-next]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
->> @@ -5152,6 +5197,16 @@ static PyObject *pyrf_session__new(PyTypeObject *type, PyObject *args, PyObject
->>  	psession->demangle_kernel = demangle_kernel_arg >= 0 ? demangle_kernel_arg :
->>  		pyrf_getenv_bool("PERF_SYMBOL_DEMANGLE_KERNEL", psession->demangle_kernel);
->>  
->> +	if (max_stack_arg >= 0)
->> +		psession->max_stack = max_stack_arg;
->> +	else {
->> +		long val = pyrf_getenv_long("PERF_MAX_STACK", 0, INT_MAX, psession->max_stack);
->> +
->> +		if (val == -1 && PyErr_Occurred())
->> +			goto err_out;
->> +		psession->max_stack = val;
->> +	}
-> 
-> [Severity: Low]
-> Should psession->max_stack also be raised to
-> psession->itrace_opts.callchain_sz when itrace callchain synthesis is
-> enabled?
+url:    https://github.com/intel-lab-lkp/linux/commits/Nam-Cao/mm-Generalize-PERF_COUNT_SW_PAGE_FAULTS/20261207-110059
+base:   tip/x86/mm
+patch link:    https://lore.kernel.org/r/0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao%40linutronix.de
+patch subject: [PATCH 1/2] mm: Generalize PERF_COUNT_SW_PAGE_FAULTS
+config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261207/20261207232920.VE8AQ6qm-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207232920.VE8AQ6qm-lkp@intel.com/reproduce)
 
-Makes sense.  I'll do that.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261207232920.VE8AQ6qm-lkp@intel.com/
 
-> 
-> Both cmd_script() and cmd_report() raise max_stack to
-> itrace_synth_opts.callchain_sz when callchain or add_callchain is set
-> and callchain_sz is larger.
-> 
-> When a script like export-to-sqlite.py passes itrace directly to
-> perf.session() (for example --itrace=g256) without max_stack,
-> psession->max_stack stays at 127 and synthesized callchains are
-> silently truncated above that depth.
+All error/warnings (new ones prefixed by >>):
 
-Regards,
-Jens
+>> arch/arm/mm/fault.c:124:46: error: call to undeclared function 'str_write_read'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+     124 |                  msg, addr, fsr & FSR_LNX_PF ? "execute" : str_write_read(fsr & FSR_WRITE));
+         |                                                            ^
+>> arch/arm/mm/fault.c:124:32: warning: pointer/integer type mismatch in conditional expression ('char *' and 'int') [-Wconditional-type-mismatch]
+     124 |                  msg, addr, fsr & FSR_LNX_PF ? "execute" : str_write_read(fsr & FSR_WRITE));
+         |                                              ^ ~~~~~~~~~   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/printk.h:534:35: note: expanded from macro 'pr_alert'
+     534 |         printk(KERN_ALERT pr_fmt(fmt), ##__VA_ARGS__)
+         |                                          ^~~~~~~~~~~
+   include/linux/printk.h:511:60: note: expanded from macro 'printk'
+     511 | #define printk(fmt, ...) printk_index_wrap(_printk, fmt, ##__VA_ARGS__)
+         |                                                            ^~~~~~~~~~~
+   include/linux/printk.h:483:19: note: expanded from macro 'printk_index_wrap'
+     483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+         |                                 ^~~~~~~~~~~
+   1 warning and 1 error generated.
+
+
+vim +/str_write_read +124 arch/arm/mm/fault.c
+
+3c341b217414d1 Wang Kefeng       2021-12-03  116  
+2e707106fac7f8 Wang Kefeng       2021-09-22  117  static void die_kernel_fault(const char *msg, struct mm_struct *mm,
+2e707106fac7f8 Wang Kefeng       2021-09-22  118  			     unsigned long addr, unsigned int fsr,
+2e707106fac7f8 Wang Kefeng       2021-09-22  119  			     struct pt_regs *regs)
+2e707106fac7f8 Wang Kefeng       2021-09-22  120  {
+2e707106fac7f8 Wang Kefeng       2021-09-22  121  	bust_spinlocks(1);
+2e707106fac7f8 Wang Kefeng       2021-09-22  122  	pr_alert("8<--- cut here ---\n");
+b40b84b120f5cb Wang Kefeng       2022-10-11  123  	pr_alert("Unable to handle kernel %s at virtual address %08lx when %s\n",
+fb0e5f266ebc86 Kuninori Morimoto 2025-08-07 @124  		 msg, addr, fsr & FSR_LNX_PF ? "execute" : str_write_read(fsr & FSR_WRITE));
+2e707106fac7f8 Wang Kefeng       2021-09-22  125  
+2e707106fac7f8 Wang Kefeng       2021-09-22  126  	show_pte(KERN_ALERT, mm, addr);
+2e707106fac7f8 Wang Kefeng       2021-09-22  127  	die("Oops", regs, fsr);
+2e707106fac7f8 Wang Kefeng       2021-09-22  128  	bust_spinlocks(0);
+0e25498f8cd43c Eric W. Biederman 2021-06-28  129  	make_task_dead(SIGKILL);
+2e707106fac7f8 Wang Kefeng       2021-09-22  130  }
+2e707106fac7f8 Wang Kefeng       2021-09-22  131  
+
 -- 
-Jens Remus
-Linux on Z Development (D3303)
-jremus@de.ibm.com / jremus@linux.ibm.com
-
-IBM Deutschland Research & Development GmbH; Vorsitzender des Aufsichtsrats: Wolfgang Wendt; Geschäftsführung: David Faller; Sitz der Gesellschaft: Ehningen; Registergericht: Amtsgericht Stuttgart, HRB 243294
-IBM Data Privacy Statement: https://www.ibm.com/privacy/
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
