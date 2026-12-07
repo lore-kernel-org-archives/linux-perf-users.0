@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796620812;
-	b=RgdOJ1tMrX4Ql0KxKqiVhCNrAk36X/gTuH0Q6gMpHWm93R1M5/kr4A94xaWDYidzKa5H
-	 QV2Ud3ZA+Lp8QmsWyN4I2al9yI7wCWvN5Vhx+rYhaTJfe5fN78JnkAKlfwxfslNsC+WsL
-	 mLdMahtbBpH2OZLbGGkJiczJxCxyTUwwAI8XtNfpnCQs9T3SYTNBUszvSg+KO1wwXItT5
-	 sliNblm4mRE7YIuDkJ0/sVTOrH0/yWhR6Y15l/ALaDXZjJ8BYA0gCKUZUMxA8Dl4UA9H2
-	 NEwxdlI1r72gJzRa/1FGAniAwEQe0rW4doR2/IDhwlJaHH7sQp5uZQCbfnX0qdwmw3Q==
+	t=1796620853;
+	b=TBaQ4KjMdh++Wyd0rEO5H34LTanhBFVEnfCXtDm9s2Un79T8T2l1x7GMbzKRpi/3N/fa
+	 s2pwiVaF/1IPC3edzpch1JEcR/PnXPQ+JROU1W0z6GcEn0RnS4q7T2kR6n3Uff6zEh5qK
+	 z0RTpqZ4YwDu9pauZddkArzrmnGFSGqN3wXR4EAJy8x6RFYF9rpy6qhRNRhvrE59W0GMq
+	 1eGIkvQMt0BAG/VQlUm3SaljdgNCasysz34Hfc32bKl4U4cq/ASR6qmmue60EXYP6QP14
+	 cxGbz60efG59qt9xxZiNVrioftVl6iwcEeaoutsP6/6dYoFKOO1v2GJ9UINGrBNpcUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796620812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796620853;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=D4uNtIQsOGEnTV7lb8lqBC7PuPZuoa1y2GaNeevdP4I=;
-	b=tAeqkpPB0IdJjVmEsiU6iwcZgVgp+oVK79gNQ/XnUE7rUk6CPiCMbTMCZrv2M3MBsUc/
-	 8t2RCXn1GFW7nucK6i8EhubqG+CEr2mdUh3j/XGAtY8UO66PWvTSIrrlSBJM0X+jvmQh9
-	 u/Y2K4+Ea5HunRCyg/0slhouY+81ZieRl3TX6KzMnQ+6e+Q9l/wxcU5i0CE0YrT9T4e8f
-	 aB4sT8iyrgHERGjwNXZacDor0VuEvIhaqZ9NOD0s7/B1SsI5eqArZ4N7sCAzgHs8enjN2
-	 Ppp0PIdychEeGsTI1yJZnaelDHlA4iiDSzmlz1pQ0cX4Qj+qDvS0zWc8cUXJEImk8tw==
+	bh=UiOwE+pB9HMnCOr+T78TnpHURjkC40FL8dyZJOwFNd8=;
+	b=guK1sffKHfwKyXctlXn4VnaWPrIjqsJidLcdg0hIOUTGzX4W/LedofJBv+mFxK2TbArn
+	 C7H1BQ+7+EPDyQjms57kpQBaLQcU1cDRj3DE8nKH6BIkPwK/pCXOrLxGEbaFnjJepyn3r
+	 Ai9+/bAEOi634dTa0/bk+n3srz8axHnapFcT4gU5Au4FQza3UE+qWZdXH6LVGZxg9xgfh
+	 dXW/cPdOGh6ZLejdCwF2wVSmzzETDid0HRmgAVUvzpGn1JvwE9Krcg5Kmg96QBhWBuZS8
+	 KV7AVPixvfl2KhqV4HRnh3ElNY4zbCVY5JX4gre6bhWlFfRqdLjw8x46+bk9RE7iVSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVXAojsB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGG0U9nD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 753C1606A33E
-	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 05:20:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50049606A33E
+	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 05:20:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVXAojsB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4452B1F0093B;
-	Mon,  7 Dec 2026 05:20:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGG0U9nD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2CBA1F0093B;
+	Mon,  7 Dec 2026 05:20:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796620812;
-	bh=D4uNtIQsOGEnTV7lb8lqBC7PuPZuoa1y2GaNeevdP4I=;
+	s=k20260515; t=1796620852;
+	bh=UiOwE+pB9HMnCOr+T78TnpHURjkC40FL8dyZJOwFNd8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AVXAojsBI4NRVC7wct1piwj0EgAPL5GgG/ZNym+cVNpa/n4lJs08GjU4Rmfn4W0hw
-	 21Rn5dwpXYKQvmi4s82bIWHKdQDgckMPC0RwBNJgYDT2kT/cm/Lv0DOh1kQ0ifKvyB
-	 xvRdHcCLyvg1gXIKmL4pTmgqN2YfAyRf+VFaaInqpvlm2KBhL9fB5Q8A8NYVgIXUnq
-	 3PuSBS6elOAXAgzsz9hU84Dfu5pdZDgXfmUNqkUQ7kmYY/PJeZSNVar1TmO5nBASLt
-	 MhZxsa1Lv81H0OAWHC740lAkubPQf6l7/GKjk1U3lp393iDoGdJYe2qbqzJibBnRQ6
-	 O8QEoSMCxw3bg==
-Message-ID: <sashiko-outbox-253342@kernel.org>
+	b=AGG0U9nD0/CwAmMW6ZpJLzHGJYVKFbCWzKH0ZkhRtbWBNJR5I7IkVWdMfLXRcsaWG
+	 auBRFYnxaUq7g+F3JVuJyvk7EPmVUHm+LqWyGxD3kyvCDUjlQt6Ayi1eIDe1MCjm/7
+	 IEj132ENIpv3elAhx4oNNnju9bUBkYMOhZRYPevoa1CMJb3MXAvHP1+K1rzep38YQQ
+	 Zna4DzbrilZseoNXysltC12GAXIcgCdUapapvStKbsZNlh04oyfanf3aipG18tfs8M
+	 w5ZZElmZx1HaJkOhpujFS3zaOaPc1B/HfZKCXGEIAQ2tbftdWRElw2L5I7mlqgeGGD
+	 b9T1+arB9vN3g==
+Message-ID: <sashiko-outbox-253343@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 29/32] perf metricgroup: Add
- metricgroup__add_recorded_metrics()
+Subject: Re: [PATCH v4 27/32] perf expr: Support perf_env for literals,
+ has_event(), and strcmp_cpuid_str()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261207043316.1158103-30-irogers@google.com>
+In-Reply-To: <20261207043316.1158103-28-irogers@google.com>
 References: <20261207043316.1158103-1-irogers@google.com>
- <20261207043316.1158103-30-irogers@google.com>
+ <20261207043316.1158103-28-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 05:20:11 +0000
+Date: Mon, 07 Dec 2026 05:20:52 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,201 +61,135 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] perf: metricgroup__add_recorded_metrics() ignores
-  --all-kernel and --all-user
-- [Medium] perf: metricgroup__add_recorded_metrics() ignores -C/--cpu
-  CPU list
-- [Medium] perf: duplicate threshold metrics attached when all_metrics
-  is combined with -M
-- [Low] perf: metricgroup__add_recorded_metrics() discards explicit -M
-  and OOM errors
-- [Low] perf: --no-pmu-filter fails to clear rec_pmu_filter in recorded
-  cmdline scan
-- [Low] perf: recorded cmdline scan mishandles -- before record and
-  standalone -
+- [Medium] perf evsel: evsel__env() returns NULL for detached evsels
+  during cross-arch parsing
+- [Medium] perf: expr__has_event() falls back to host PMUs for offline
+  perf_env
+- [Low] perf: runtime slots gating mismatches compile-time stub on
+  32-bit ARM
 --
 
-commit e07b483481164d11f3dbaa61b362af24ffd5d350
+commit a4e944068da9aca49634ac6262b92c87f1c84a22
 Author: Ian Rogers <irogers@google.com>
 
-perf metricgroup: Add metricgroup__add_recorded_metrics()
+perf expr: Support perf_env for literals, has_event(), and strcmp_cpuid_str=
+()
 
-This commit adds metricgroup__add_matching_metric_groups() and
-metricgroup__add_recorded_metrics() to parse metrics from explicit arguments
-or a recorded perf stat command line in perf_env and attach matching metric
-expressions to a recorded evlist.
+This commit adds evlist->env and threads struct perf_env through tool_pmu
+and expr evaluation so that tool PMU events, topology literals, has_event(),
+and strcmp_cpuid_str() inspect the recorded environment instead of the live
+host.
 
-> diff --git a/tools/perf/util/metricgroup.c b/tools/perf/util/metricgroup.c
-> index bc4edadac7d1f..5293e724e7a7b 100644
-> --- a/tools/perf/util/metricgroup.c
-> +++ b/tools/perf/util/metricgroup.c
-
-[ ... ]
-
-> @@ -2176,6 +2202,522 @@ int metricgroup__add_matching_metrics(struct evli=
-st *evlist, bool system_wide)
->  	return ret;
->  }
+> diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
+> index f4c6eaf9760a5..cd443f05c4035 100644
+> --- a/tools/perf/util/evsel.c
+> +++ b/tools/perf/util/evsel.c
+> @@ -4864,9 +4864,7 @@ struct perf_session *evsel__session(struct evsel *e=
+vsel)
 > =20
-> +int metricgroup__add_matching_metric_groups(struct evlist *evlist,
-> +					    const char *pmu,
-> +					    bool cputype_filter,
-> +					    const char *str,
-> +					    bool metric_no_group,
-> +					    bool metric_no_merge,
-> +					    bool metric_no_threshold,
-> +					    bool system_wide,
-> +					    bool default_metricgroup)
-> +{
-
-[ ... ]
-
-> +	ret =3D metricgroup__parse_groups(metric_evlist,
-> +					pmu ?: "all",
-> +					cputype_filter,
-> +					str,
-> +					metric_no_group,
-> +					metric_no_merge,
-> +					metric_no_threshold,
-> +					/*user_requested_cpu_list=3D*/NULL,
-> +					system_wide,
-> +					/*hardware_aware_grouping=3D*/false);
+>  struct perf_env *evsel__env(struct evsel *evsel)
+>  {
+> -	struct perf_session *session =3D evsel__session(evsel);
+> -
+> -	return session ? perf_session__env(session) : NULL;
+> +	return evsel && evsel->evlist ? evlist__env(evsel->evlist) : NULL;
+>  }
 
 [Severity: Medium]
-Should user_requested_cpu_list be captured from -C/--cpu and passed here
-instead of hardcoding NULL?
+Can evsel__env() return NULL for detached evsels during cross-architecture
+event parsing?
 
-recorded_stat_long_opts[] ignores "cpu" and the short-option loop discards
--C.  In tool_pmu__read_event_from_env(), both #core_wide and #target_cpu
-depend on user_requested_cpu_list.
+During __parse_events(), evsels stay detached from the evlist until
+evlist__splice_list_tail() runs.  When __add_event() calls
+evsel__warn_user_requested_cpus() on an arm64 slots event on an x86 host,
+evsel__name() -> evsel__tool_pmu_event_name() gets NULL from evsel__env().
 
-For perf stat record -C 0 on an SMT machine, passing NULL causes metrics
-branching on #core_wide (when system_wide is true) or #target_cpu (when
-system_wide is false) to parse the wrong event branch and fail to match
-the recorded events.
+tool_pmu__event_to_str_for_env() then falls back to host_env() and returns
+NULL, which evsel__name() passes directly to %s in scnprintf() and
+permanently caches in evsel->name.
+
+__add_event() and evsel__clone() also call evsel__add_metric_id() before
+setting evsel->pmu or evsel->evlist, causing evsel__implicit_metric_id()
+to miss the implicit name and add a duplicate entry to evsel->metric_ids[].
+
+Falling back to evsel->pmu->pmus->env in evsel__env() and setting
+evsel->pmu before evsel__add_metric_id() would cover both paths.
 
 [ ... ]
 
-> +	{ "all-kernel",          REC_STAT_OPT_IGNORE,              false, false=
- },
-> +	{ "all-user",            REC_STAT_OPT_IGNORE,              false, false=
- },
+> diff --git a/tools/perf/util/expr.c b/tools/perf/util/expr.c
+> index 09dad66e38354..a96c7b3f12e78 100644
+> --- a/tools/perf/util/expr.c
+> +++ b/tools/perf/util/expr.c
+
+[ ... ]
+
+> @@ -438,6 +439,8 @@ double expr__has_event(const struct expr_parse_ctx *c=
+tx, bool compute_ids, const
+>  	tmp =3D evlist__new();
+>  	if (!tmp)
+>  		return NAN;
+> +	if (ctx->sctx.env)
+> +		evlist__set_env(tmp, ctx->sctx.env);
+> =20
+>  	if (strchr(id, '@')) {
+>  		char *tmp_id, *p;
 
 [Severity: Medium]
-Doesn't ignoring --all-kernel and --all-user prevent recorded metrics from
-matching when those options were used at record time?
+Will expr__has_event() silently fall back to live host PMUs when
+ctx->sctx.env is an offline environment without PMU header metadata?
 
-In builtin-stat.c, evsel__config_stat() applies --all-kernel by setting
-attr->exclude_user =3D 1 on every recorded event (and attr->exclude_kernel =
-=3D 1
-for --all-user) before writing perf.data headers.
+__parse_events() resolves PMUs via perf_env__pmus(), which returns
+&host->pmus whenever perf_env__has_pmu_metadata(env) is false.  On an x86
+host analyzing an arm64 recording without PMU metadata, has_event() then
+matches x86 host events like system_tsc_freq and rejects arm64 slots.
 
-Because these options are dropped, parsed metric evsels have a_priv =3D=3D 0
-while recorded --all-kernel events set COUNTER_KEY_EXCLUDE_USER, which
-counter_key__equal() rejects in EVSEL_MATCH_RECORDED mode and omits all
-metrics.  Similarly, :k metric events fail to match under --all-user.
+env_cpu_slots_per_cycle() in this patch guards against this with
+pmus->env !=3D env; should expr__has_event() add an equivalent check for
+offline environments?
 
 [ ... ]
 
-> +void metricgroup__add_recorded_metrics(struct evlist *evlist,
-> +				       const char *metrics,
-> +				       const char *pmu_filter,
-> +				       bool cputype_filter,
-> +				       bool metric_no_group,
-> +				       bool metric_no_merge,
-> +				       bool metric_no_threshold,
-> +				       bool all_metrics,
-> +				       bool system_wide,
-> +				       bool default_metricgroup,
-> +				       bool *metric_only)
+> diff --git a/tools/perf/util/tool_pmu.c b/tools/perf/util/tool_pmu.c
+> index d09361999b829..991ba66a20979 100644
+> --- a/tools/perf/util/tool_pmu.c
+> +++ b/tools/perf/util/tool_pmu.c
+
+[ ... ]
+
+> @@ -38,48 +42,61 @@ static const char *const tool_pmu__event_names[TOOL_P=
+MU__EVENT_MAX] =3D {
+>  	"target_cpu",
+>  };
+> =20
+> -bool tool_pmu__skip_event(const char *name __maybe_unused)
+> +bool tool_pmu__skip_event_for_env(const char *name, struct perf_env *env)
+>  {
+> -#if !defined(__aarch64__)
+>  	/* The slots event should only appear on arm64. */
+>  	if (strcasecmp(name, "slots") =3D=3D 0)
+> -		return true;
+> -#endif
+> -#if !defined(__i386__) && !defined(__x86_64__)
+> +		return perf_env__e_machine(env ?: host_env(), /*e_flags=3D*/NULL) !=3D=
+ EM_AARCH64;
 
 [Severity: Low]
-Should metricgroup__add_recorded_metrics() return int instead of void so
-callers can observe errors from explicit metrics or -ENOMEM?
+Does gating slots on perf_env__e_machine() mismatch
+tool_pmu__cpu_slots_per_cycle() for a 32-bit ARM binary on an aarch64
+kernel?
 
-Both sibling helpers return int.  Tolerating parse errors from recorded
-HEADER_CMDLINE makes sense for cross-version perf.data files, but ignoring
-failures when metrics is explicitly passed silently swallows invalid
--M/--metrics arguments and -ENOMEM errors at report time.
+For host_env(), __perf_env__e_machine_nocache() uses uname().machine and
+returns EM_AARCH64, so slots and #slots are now exposed at runtime.
+However, tool_pmu__cpu_slots_per_cycle() is still gated by
+#if !defined(__aarch64__) and always returns 0, causing live reads to fail.
 
-[ ... ]
-
-> +	if (metrics) {
-> +		metricgroup__add_matching_metric_groups(evlist, pmu_filter,
-> +							cputype_filter, metrics,
-> +							metric_no_group,
-> +							metric_no_merge,
-> +							metric_no_threshold,
-> +							system_wide,
-> +							/*default_metricgroup=3D*/false);
-> +		if (all_metrics)
-> +			metricgroup__add_matching_metrics(evlist, system_wide);
-> +		return;
-> +	}
-
-[Severity: Medium]
-Can calling both metricgroup__add_matching_metric_groups() and
-metricgroup__add_matching_metrics() attach duplicate metric_expr entries
-when all_metrics is true?
-
-metricgroup__add_matching_metric_groups() parses with metric_no_threshold
-(default false), adding threshold-only events into metric_expr->metric_even=
-ts,
-whereas metricgroup__add_matching_metrics() hardcodes metric_no_threshold
-to true and produces a shorter metric_events array.
-
-Because metric_events__contains() checks for identical metric_events arrays,
-it misses the duplicate and attaches both copies for threshold-bearing
-metrics such as tma_divider.  The recorded rec_metrics path later in this
-function has the same issue when combined with all_metrics.
-
-[ ... ]
-
-> +		if (!strcmp(arg, "--"))
-> +			break;
-> +
-> +		if (arg[0] !=3D '-') {
-> +			if (!seen_record && strlen(arg) > 2 && strstarts("record", arg)) {
-> +				seen_record =3D true;
-> +				continue;
-> +			}
-> +			break;
-> +		}
-> +
-> +		if (arg[1] !=3D '-') {
-
-[Severity: Low]
-Does breaking unconditionally on "--" drop recorded options in invocations
-like "perf stat [opts] -- record [opts] <cmd>"?
-
-In builtin-stat.c, cmd_stat() stops its first parse_options_subcommand()
-pass at "--" and still dispatches "record" to __cmd_record(), which parses
-the options that follow.
-
-Also, parse_options_step() treats a standalone "-" token as a non-option
-stop marker, whereas checking only arg[0] !=3D '-' lets "-" fall through to
-the short-option loop and continue scanning workload arguments as perf
-stat options.
-
-[ ... ]
-
-> +		case REC_STAT_OPT_PMU_FILTER:
-> +			if (!unset) {
-> +				rec_pmu_filter =3D opt_val;
-> +				rec_cputype_filter =3D false;
-> +			}
-> +			break;
-
-[Severity: Low]
-Should --no-pmu-filter clear rec_pmu_filter and rec_cputype_filter here?
-
-In builtin-stat.c, parse_pmu_filter() clears pmu_filter to NULL and
-cputype_filter to false when --no-pmu-filter is passed.  Guarding the
-assignment with if (!unset) makes --no-pmu-filter a no-op and leaves an
-earlier --pmu-filter or --cputype active.
+Since tools/perf/arch/arm64/util/pmu.c only reads sysfs caps/slots,
+moving that reader into generic code (or keeping the gating consistent)
+would avoid advertising an unreadable event.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207043316.1158=
-103-1-irogers@google.com?part=3D29
+103-1-irogers@google.com?part=3D27
