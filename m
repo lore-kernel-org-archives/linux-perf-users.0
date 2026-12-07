@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618017;
-	b=HQwa7BQEJoMWSEd5JNakTem8kG0aQ0ml8ZTF7/HteU445V7W1F9jytW6nmqZKqfrMYXe
-	 SLU07v0sYnCmLE6GwdSBodY2TEZx74Wm18agdGf55vrYTwu9iZ7m2F4pf82VKO9YHovOF
-	 IZ/HZUTZNhmw0mgsUsj6rKniAcNbC/6/tXvef/d+RsWyba+HJ4HNrGAhM1/5CpmkAjGQe
-	 AKd+DA7ij+LD3T1rnvNfR80lAGKsRc5TWdY+lfcbX7Kpq41yKE1raXJmRgCv3Et7f/yxL
-	 UkkUZxKndXv7LFOLFskHx82VRXddPaySimxLnl+8x2mAkKP+4/yXMolJdNlPaBqu9Yw==
+	t=1796618023;
+	b=1r32kTDNWgyHoBMgo/YqK5mh+jan5a4IjcWsM3RTFWn6HU3xNM1ii3Qkkqr0KMq+yQWj
+	 dPdzL6CTGjX4chSA0KfG5uttR7eyjF6NgqElen9dBzQFB6wIvrv4qYTu6hCr3WYrKkH86
+	 wBklGKseI20nSi8GaiQnjGWUKxP/wVB/g0Al5oOUoScZQFQ6MocIZyBkh8TUBVS8MkCWQ
+	 NoUaU3tmXuKpXGsntVbaaufP1VNpX/OrRtnUFBhwowA4T5punXw5EYI7cr5s8/YrTarXx
+	 PL0LIqPul5OFJrnHaFcM1vWsPyLyfA9bsaZRwlfU8waG9iRlaXLtrI6m6/+Vwypf+bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618023;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=f+1lC4rxWWyooBfU0QgiezC7+4NbVzBWYXnGjxyNeJw=;
-	b=wjmmmNkYf1Dr5Ksq8znRWB516m4T8db87uxlKGgnmMEEnCyGoEyNV/9cSiR2qqRaHGaf
-	 FUA5vQwpayjsP0Sst8ft1ygi5JfOXBsDt9yt363wPxDd5f2YGiBQmsniE5UKc4nc7W89P
-	 oHYYSMgKoZrHsFICzGXKmCxQYYYc20cETx99n89tIHUKDCNWHS+b6hW77ZsYCGTfe/CXg
-	 ofXwU0sHdtwkZGBVo/0uSr5pliSHYeI1i0itLuYxqZH/OluKEr1+TIV9u6y1MYw/kJNTn
-	 wePEhpJSu50iQSaZAsIIP7Iq1EeUlO33ZovKMLLL8edkQKKnX1luJh1NnYZACoW9QDw==
+	bh=/dHaw3GISh/NYaWv18cDFqX2CPwPkBnikClSFwa+yG0=;
+	b=P2X/yX6zWxh5d8SYJbPIshIFQGkua9dXG/8E19SY7SxbIxscVxv3pOPjE1Jxx9pqmiCH
+	 FfMWyQxjyctCUZ09CfQY2Qm5ivK6YcRolPA9KAZf5juzTrt3UIboxyvkrQZOR2rXl8SNs
+	 DEArfYmbyJsUf9Jqq8KZgBW4Mhg7YygUT3VvBYvNCx+be8YQa+44PxnccP+60YNxvztJy
+	 OAVaC37KPmBwm7MZB1A6R0yp5vobmrmGIuvrxX0gIUFjCjdvr/EwR8eEoz6nJFpSfRLym
+	 961sdmmpqpJ/ggki+k62u6E7WeLX/o12BABqWhtriSaQEg8zdg5PpQFsgO92C8saD6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iJC9VXJ7;
-	arc=none smtp.remote-ip=209.85.214.197
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DTZiak9F;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2788F606A33C
-	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 04:33:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2788F606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC8E606A31D
+	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 04:33:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDC8E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iJC9VXJ7
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f1426c0ee8so41476365ad.2
-        for <linux-perf-users@vger.kernel.org>; Sun, 06 Dec 2026 20:33:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DTZiak9F
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-3869865a304so9120626eec.0
+        for <linux-perf-users@vger.kernel.org>; Sun, 06 Dec 2026 20:33:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796618015; x=1797222815; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796618021; x=1797222821; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=f+1lC4rxWWyooBfU0QgiezC7+4NbVzBWYXnGjxyNeJw=;
-        b=iJC9VXJ76VquHkCqhP84seYTD2EKiOsBoHJYjAKk3MY5igCoa+tpTGQYrVxnECbBF9
-         TG8S6tPJA8vMOL1MBU+9hqr6G18SayglJ7IqRZ+urzmRk7Pdd6YvogYjlIj9A0eQ23/K
-         Y26VKQ7VjJcM3nr24QBG1EShgytrvjd46QgSoL1rTudL4uERXQQgaDw1pH0/DmbZm8jq
-         WRmeakCOV9WKZj/St+5uP4bhjYMzqdCSkoOhOYulX/OfJq4IChjwZSqxnMvQ766UEOQn
-         aB98azFxe1vW63X9tNYEg0XM+9iXoD6eIFyDvhQ07Ydi0ZWISDTc/ShVvW9hfpYGbI9k
-         Hg5A==
+        bh=/dHaw3GISh/NYaWv18cDFqX2CPwPkBnikClSFwa+yG0=;
+        b=DTZiak9FudSMi21Eb2YE4cm8D7dIBGE2fnktVlJz4qWGL54UTZL+flsekfs6XOQEQ/
+         nDZyxs1M/RXNF6a8LbDd+OdPrGK7LR1jjWpA12Kwyw/zUoWG61vzstqy6v0reI6al7oc
+         uFfmHUBnrLJC16VXXOukUsamIswDIU771r24psKChZBOLfLo1V4zuHsDdXFvB75pUg3T
+         QiwdQxmlCkFhNZSR84JPKxc7s1YPgrjyzQC5JlUtbu5yQMTi9AlwYX9nNe6D8+7H+bdW
+         rKMGASJhKCTcH0tsTN+ElMKob62pA2pgdb0h14PSosie+1DzIgCOXg0qsEicwlTaxApN
+         ap7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796618015; x=1797222815;
+        d=1e100.net; s=20260707; t=1796618021; x=1797222821;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=f+1lC4rxWWyooBfU0QgiezC7+4NbVzBWYXnGjxyNeJw=;
-        b=Elf+Sx+tAki47++u1oMCwE8vO7rOnhE6w+9EPOL63CTey8QITmGNrfTX8L1GsoU5An
-         vxAdtkvOGpEGgE3HTkpKaWbiocVBuQrvvjXMJGOjMxcNDVKNkC5RKqWnmdzsQR6u9xnM
-         wcEOITLhKf5IAU+Fo3nT2k6K4qqDY2TwhV1bmfQFm4VDAVeIlZWEWbgDpYjiSbTbl9Uy
-         hLSSgzujdd9Gi8WueSHH+2LQuO/LXDDi+LPmEwLP/8K0CgStpr9zHVCCHhufFfuXKX0J
-         L9S8cMJ1Z2gloZ+QFaEwM+3it+4lQMC+kvY9+xl3Vh07G0Yo24y4dSUAqciIFGKU9klL
-         Fhcg==
-X-Gm-Message-State: AB4q+uHlc5cL/Q8G99vmrlj2v5iCh1cKbWeNEU7AmkFXMawnSNiYysnf
-	zk0MrVhdJYs+PWv9hRnZDMMc/IzLQi+eUZflpwpe0zssED0IzvWxuxfAsI4tFpPGy8D6RHjsRZ8
-	TlPTCx3BVTA==
-X-Received: from plblo5.prod.google.com ([2002:a17:903:4345:b0:2e8:bfd5:b889])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:ced2:b0:2ef:e1a8:ef1f
- with SMTP id d9443c01a7336-2f1b9eab4c0mr97167745ad.5.1796618014799; Sun, 06
- Dec 2026 20:33:34 -0800 (PST)
-Date: Sun,  6 Dec 2026 20:32:49 -0800
+        bh=/dHaw3GISh/NYaWv18cDFqX2CPwPkBnikClSFwa+yG0=;
+        b=xq3A6/2dy3Lm9Ridw6eLdUz0JJqWySKnsuT78JsrwqpHnsGEi9Gmkk9qTWm3sc2xYm
+         mdEi4hi+fMBCRfe1g5DGpmmOANVlDAgdp3RsMcF3soEgIGGI1/CKIbh2x2HyiOzJMx3P
+         DbaKDYynKIBAR0XabsKkZ5F6J353SIwEn4SQetR6secVpRgmDNcLfJPcJmUXrVCslKDj
+         S3zMDbuCiIZ3XupAcLsDmhoFrJGEzb290ZMit8m1kipEuLCYarc7dwB1uNlVKWbW1/Hr
+         NYgd4adw2W87oCPYn8GpOD1c0uYK0UVodwDYSsZQHZiXauYFoS3rmkUJfNj/G2AXXFZ3
+         cUIg==
+X-Gm-Message-State: AB4q+uHd1OSLah+v7ikn6/LrEFlU/RlxmLueteoGeWYHm+QeK1ySXTGL
+	AN9ORzF51HzZlq9CP8WD/vBrK2Nex7kHW50OBD+3Hum7rTml5NNRe4ts/vMKE0jhNw0hLA0XUOk
+	IPNah6sL57g==
+X-Received: from dyp1.prod.google.com ([2002:a05:693c:65c1:b0:387:1741:8d69])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:cf0f:b0:386:abe8:32b0
+ with SMTP id 5a478bee46e88-387520d05d0mr9662812eec.8.1796618020441; Sun, 06
+ Dec 2026 20:33:40 -0800 (PST)
+Date: Sun,  6 Dec 2026 20:32:51 -0800
 In-Reply-To: <20261207043316.1158103-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -79,8 +79,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261207043316.1158103-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207043316.1158103-7-irogers@google.com>
-Subject: [PATCH v4 06/32] perf env: Add host_env() singleton
+Message-ID: <20261207043316.1158103-9-irogers@google.com>
+Subject: [PATCH v4 08/32] perf pmus: Introduce struct perf_pmus and perf_env__pmus()
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -89,1299 +89,2004 @@ To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Add host_env() to provide a statically initialized singleton
-struct perf_env representing the live host environment, replacing
-ad-hoc stack and static host_env instances across subcommands,
-utilities, benchmarks, and tests.
+Move the static global core_pmus, other_pmus, read_pmu_types,
+num_core_pmus, and extended_type state from pmus.c into a new
+struct perf_pmus embedded in struct perf_env and accessed via
+perf_env__pmus().
 
-Populate and clean up host_env()'s command line in run_builtin() (and
-route the direct 'trace' alias in main() through
-handle_internal_command() so it uses run_builtin() too), and always
-write HEADER_CMDLINE from host_env() so commands such as 'perf inject'
-record their own invocation rather than duplicating perf_exe() onto an
-input file's command line.
+Rename perf_pmus__destroy() to perf_pmus__exit() to match the
+perf_env__init()/perf_env__exit() naming convention, and update it
+along with perf_pmus__find_by_attr(), perf_pmus__scan_for_event(),
+perf_pmus__scan_matching_wildcard(), perf_pmus__scan_for_uncore_id(),
+perf_pmus__pmu_for_pmu_filter(), perf_pmus__print_pmu_events(),
+perf_pmus__print_raw_pmu_events(), perf_pmus__have_event(),
+perf_pmus__num_core_pmus(), perf_pmus__supports_extended_type(),
+perf_pmus__add_test_pmu(), and perf_pmus__add_test_hwmon_pmu() to take
+struct perf_pmus *.
 
-Drop the redundant struct perf_env * parameter from
-machine__new_host(), machine__new_kallsyms(), machine__new_live(),
-and __perf_session__new().
+To keep this commit reviewable, the high-fanout perf_pmus__find(),
+perf_pmus__find_by_type(), perf_pmus__find_core_pmu(),
+perf_pmus__scan(), and perf_pmus__scan_core() helpers are updated to
+take struct perf_pmus * in the next two commits.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/bench/maps.c               |  11 +--
- tools/perf/bench/synthesize.c         |  13 +--
- tools/perf/builtin-buildid-list.c     |   5 +-
- tools/perf/builtin-inject.c           |   3 +-
- tools/perf/builtin-kallsyms.c         |  12 +--
- tools/perf/builtin-kvm.c              |   8 +-
- tools/perf/builtin-lock.c             |   6 +-
- tools/perf/builtin-top.c              |  17 +---
- tools/perf/builtin-trace.c            |  18 +----
- tools/perf/perf.c                     |   6 +-
- tools/perf/tests/code-reading.c       |   5 +-
- tools/perf/tests/dlfilter-test.c      |   5 +-
- tools/perf/tests/dwarf-unwind.c       |   5 +-
- tools/perf/tests/maps.c               |  21 +----
- tools/perf/tests/mmap-thread-lookup.c |   5 +-
- tools/perf/tests/namespaces.c         |   6 +-
- tools/perf/tests/symbol-lazy.c        |   6 +-
- tools/perf/tests/symbols.c            |   7 +-
- tools/perf/util/debug.c               |   6 +-
- tools/perf/util/env.c                 | 109 ++++++++++++++++++--------
- tools/perf/util/env.h                 |  10 +++
- tools/perf/util/header.c              |   2 +-
- tools/perf/util/machine.c             |  16 ++--
- tools/perf/util/machine.h             |  28 ++++++-
- tools/perf/util/parse-events.c        |   9 +--
- tools/perf/util/probe-event.c         |   5 +-
- tools/perf/util/rwsem.h               |   6 ++
- tools/perf/util/session.c             |   6 +-
- tools/perf/util/session.h             |  22 +++++-
- 29 files changed, 187 insertions(+), 191 deletions(-)
+ tools/perf/arch/x86/tests/hybrid.c            |   3 +-
+ tools/perf/bench/pmu-scan.c                   |   7 +-
+ tools/perf/builtin-list.c                     |  19 +-
+ tools/perf/builtin-record.c                   |   2 +-
+ tools/perf/builtin-stat.c                     |   2 +-
+ tools/perf/tests/hwmon_pmu.c                  |   4 +-
+ tools/perf/tests/mmap-basic.c                 |   4 +-
+ tools/perf/tests/parse-events.c               |  15 +-
+ tools/perf/tests/pmu.c                        |   3 +-
+ tools/perf/util/cputopo.c                     |   3 +-
+ tools/perf/util/env.c                         |  11 +-
+ tools/perf/util/env.h                         |  10 +
+ tools/perf/util/evlist.c                      |  13 +-
+ tools/perf/util/evlist.h                      |   2 +
+ tools/perf/util/evsel.c                       |  14 +-
+ .../util/kvm-stat-arch/kvm-stat-powerpc.c     |   3 +-
+ tools/perf/util/metricgroup.c                 |   6 +-
+ tools/perf/util/parse-events.c                |  44 ++-
+ tools/perf/util/parse-events.h                |   3 +
+ .../perf/util/perf-regs-arch/perf_regs_x86.c  |   7 +-
+ tools/perf/util/pmu.c                         |   9 +-
+ tools/perf/util/pmu.h                         |   3 +
+ tools/perf/util/pmus.c                        | 362 +++++++++++-------
+ tools/perf/util/pmus.h                        | 211 +++++++++-
+ tools/perf/util/print-events.c                |   7 +-
+ tools/perf/util/session.c                     |  11 +
+ tools/perf/util/stat-display.c                |   4 +-
+ tools/perf/util/stat-shadow.c                 |   3 +-
+ 28 files changed, 579 insertions(+), 206 deletions(-)
 
-diff --git a/tools/perf/bench/maps.c b/tools/perf/bench/maps.c
-index da05d39c5e0b..9eff91ff1ed8 100644
---- a/tools/perf/bench/maps.c
-+++ b/tools/perf/bench/maps.c
-@@ -16,7 +16,6 @@
+diff --git a/tools/perf/arch/x86/tests/hybrid.c b/tools/perf/arch/x86/tests/hybrid.c
+index 0477e17b8e53..011217998a3e 100644
+--- a/tools/perf/arch/x86/tests/hybrid.c
++++ b/tools/perf/arch/x86/tests/hybrid.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0
+ #include "arch-tests.h"
+ #include "debug.h"
++#include "env.h"
+ #include "evlist.h"
+ #include "evsel.h"
+ #include "pmu.h"
+@@ -303,7 +304,7 @@ static int test_events(const struct evlist_test *events, int cnt)
+ 
+ int test__hybrid(struct test_suite *test __maybe_unused, int subtest __maybe_unused)
+ {
+-	if (perf_pmus__num_core_pmus() == 1)
++	if (perf_pmus__num_core_pmus(perf_env__pmus(host_env())) == 1)
+ 		return TEST_SKIP;
+ 
+ 	return test_events(test__hybrid_events, ARRAY_SIZE(test__hybrid_events));
+diff --git a/tools/perf/bench/pmu-scan.c b/tools/perf/bench/pmu-scan.c
+index 14a464ad8cea..cd26e4d345ff 100644
+--- a/tools/perf/bench/pmu-scan.c
++++ b/tools/perf/bench/pmu-scan.c
+@@ -8,6 +8,7 @@
+ #include <stdio.h>
  #include "bench.h"
- #include "../util/debug.h"
- #include "../util/dso.h"
--#include "../util/env.h"
- #include "../util/machine.h"
- #include "../util/map.h"
- #include "../util/maps.h"
-@@ -45,7 +44,6 @@ static int do_maps_bench(void)
- {
- 	struct stats asc_stats, append_stats;
- 	unsigned int total_dsos = nr_maps + nr_appends;
--	struct perf_env host_env;
- 	struct machine *machine;
- 	struct dso **dsos;
- 	struct map **all_maps;
-@@ -55,12 +53,9 @@ static int do_maps_bench(void)
- 	if (total_dsos == 0)
- 		return 0;
- 
--	perf_env__init(&host_env);
--	machine = machine__new_live(&host_env, /*kernel_maps=*/false, getpid());
--	if (!machine) {
--		perf_env__exit(&host_env);
-+	machine = machine__new_live(/*kernel_maps=*/false, getpid());
-+	if (!machine)
- 		return -ENOMEM;
--	}
- 
- 	dsos = calloc(total_dsos, sizeof(*dsos));
- 	all_maps = calloc(total_dsos, sizeof(*all_maps));
-@@ -68,7 +63,6 @@ static int do_maps_bench(void)
- 		free(dsos);
- 		free(all_maps);
- 		machine__delete(machine);
--		perf_env__exit(&host_env);
- 		return -ENOMEM;
- 	}
- 
-@@ -186,7 +180,6 @@ static int do_maps_bench(void)
- 	free(all_maps);
- 	free(dsos);
- 	machine__delete(machine);
--	perf_env__exit(&host_env);
- 	return err;
- }
- 
-diff --git a/tools/perf/bench/synthesize.c b/tools/perf/bench/synthesize.c
-index 265d49a913d9..6aac1ccc7f4b 100644
---- a/tools/perf/bench/synthesize.c
-+++ b/tools/perf/bench/synthesize.c
-@@ -115,16 +115,12 @@ static int run_single_threaded(void)
- 		.pid = "self",
- 	};
- 	struct perf_thread_map *threads;
--	struct perf_env host_env;
- 	int err;
- 
- 	perf_set_singlethreaded();
--	perf_env__init(&host_env);
--	session = __perf_session__new(/*data=*/NULL, /*tool=*/NULL,
--				      /*trace_event_repipe=*/false, &host_env);
-+	session = perf_session__new(/*data=*/NULL, /*tool=*/NULL);
- 	if (IS_ERR(session)) {
- 		pr_err("Session creation failed.\n");
--		perf_env__exit(&host_env);
- 		return PTR_ERR(session);
- 	}
- 	threads = thread_map__new_by_pid(getpid());
-@@ -149,7 +145,6 @@ static int run_single_threaded(void)
- 		perf_thread_map__put(threads);
- 
- 	perf_session__delete(session);
--	perf_env__exit(&host_env);
- 	return err;
- }
- 
-@@ -163,14 +158,11 @@ static int do_run_multi_threaded(struct target *target,
- 	int err = 0;
- 	struct stats time_stats, event_stats;
- 	struct perf_session *session;
--	struct perf_env host_env;
- 
--	perf_env__init(&host_env);
- 	init_stats(&time_stats);
- 	init_stats(&event_stats);
- 	for (i = 0; i < multi_iterations; i++) {
--		session = __perf_session__new(/*data=*/NULL, /*tool=*/NULL,
--					      /*trace_event_repipe=*/false, &host_env);
-+		session = perf_session__new(/*data=*/NULL, /*tool=*/NULL);
- 		if (IS_ERR(session)) {
- 			err = PTR_ERR(session);
- 			goto err_out;
-@@ -209,7 +201,6 @@ static int do_run_multi_threaded(struct target *target,
- 	printf("    Average time per event %.3f usec\n",
- 		time_average / event_average);
- err_out:
--	perf_env__exit(&host_env);
- 	return err;
- }
- 
-diff --git a/tools/perf/builtin-buildid-list.c b/tools/perf/builtin-buildid-list.c
-index 5555f5dcefe4..f6159300ee63 100644
---- a/tools/perf/builtin-buildid-list.c
-+++ b/tools/perf/builtin-buildid-list.c
-@@ -45,14 +45,11 @@ static int buildid__map_cb(struct map *map, void *arg __maybe_unused)
- 
- static void buildid__show_kernel_maps(void)
- {
--	struct perf_env host_env;
- 	struct machine *machine;
- 
--	perf_env__init(&host_env);
--	machine = machine__new_host(&host_env);
-+	machine = machine__new_host();
- 	machine__for_each_kernel_map(machine, buildid__map_cb, NULL);
- 	machine__delete(machine);
--	perf_env__exit(&host_env);
- }
- 
- static int sysfs__fprintf_build_id(FILE *fp)
-diff --git a/tools/perf/builtin-inject.c b/tools/perf/builtin-inject.c
-index 31e23169e25a..138360712355 100644
---- a/tools/perf/builtin-inject.c
-+++ b/tools/perf/builtin-inject.c
-@@ -2887,8 +2887,7 @@ int cmd_inject(int argc, const char **argv)
- 		}
- 	}
- 	inject.session = __perf_session__new(&data, tool,
--					     /*trace_event_repipe=*/inject.output.is_pipe,
--					     /*host_env=*/NULL);
-+					     /*trace_event_repipe=*/inject.output.is_pipe);
- 
- 	if (IS_ERR(inject.session)) {
- 		ret = PTR_ERR(inject.session);
-diff --git a/tools/perf/builtin-kallsyms.c b/tools/perf/builtin-kallsyms.c
-index 3c4339982b16..e85beb380d9d 100644
---- a/tools/perf/builtin-kallsyms.c
-+++ b/tools/perf/builtin-kallsyms.c
-@@ -19,17 +19,10 @@
- 
- static int __cmd_kallsyms(int argc, const char **argv)
- {
--	int i, err;
--	struct perf_env host_env;
-+	int i, err = 0;
- 	struct machine *machine = NULL;
- 
--
--	perf_env__init(&host_env);
--	err = perf_env__set_cmdline(&host_env, argc, argv);
--	if (err)
--		goto out;
--
--	machine = machine__new_kallsyms(&host_env);
-+	machine = machine__new_kallsyms();
- 	if (machine == NULL) {
- 		pr_err("Couldn't read /proc/kallsyms\n");
- 		err = -1;
-@@ -54,7 +47,6 @@ static int __cmd_kallsyms(int argc, const char **argv)
- 	}
- out:
- 	machine__delete(machine);
--	perf_env__exit(&host_env);
- 	return err;
- }
- 
-diff --git a/tools/perf/builtin-kvm.c b/tools/perf/builtin-kvm.c
-index c48d56b18487..1c1b979b3d73 100644
---- a/tools/perf/builtin-kvm.c
-+++ b/tools/perf/builtin-kvm.c
-@@ -1855,8 +1855,6 @@ static int kvm_events_live(struct perf_kvm_stat *kvm,
- 		"perf kvm stat live [<options>]",
- 		NULL
- 	};
--	struct perf_env host_env;
--
- 
- 	/* event handling */
- 	perf_tool__init(&kvm->tool, /*ordered_events=*/true);
-@@ -1909,7 +1907,6 @@ static int kvm_events_live(struct perf_kvm_stat *kvm,
- 		return err;
- 	}
- 
--	perf_env__init(&host_env);
- 	kvm->evlist = kvm_live_event_list();
- 	if (kvm->evlist == NULL) {
- 		err = -1;
-@@ -1922,9 +1919,7 @@ static int kvm_events_live(struct perf_kvm_stat *kvm,
- 	/*
- 	 * perf session
- 	 */
--	kvm->session = __perf_session__new(/*data=*/NULL, &kvm->tool,
--					   /*trace_event_repipe=*/false,
--					   &host_env);
-+	kvm->session = perf_session__new(/*data=*/NULL, &kvm->tool);
- 	if (IS_ERR(kvm->session)) {
- 		err = PTR_ERR(kvm->session);
- 		kvm->session = NULL;
-@@ -1945,7 +1940,6 @@ static int kvm_events_live(struct perf_kvm_stat *kvm,
- 	perf_session__delete(kvm->session);
- 	kvm->session = NULL;
- 	evlist__put(kvm->evlist);
--	perf_env__exit(&host_env);
- 
- 	return err;
- }
-diff --git a/tools/perf/builtin-lock.c b/tools/perf/builtin-lock.c
-index 778923c92f42..6d557c552f36 100644
---- a/tools/perf/builtin-lock.c
-+++ b/tools/perf/builtin-lock.c
-@@ -2015,7 +2015,6 @@ static int __cmd_contention(int argc, const char **argv)
- 		.owner = show_lock_owner,
- 		.cgroups = RB_ROOT,
- 	};
--	struct perf_env host_env;
- 
- 	lockhash_table = calloc(LOCKHASH_SIZE, sizeof(*lockhash_table));
- 	if (!lockhash_table)
-@@ -2032,9 +2031,7 @@ static int __cmd_contention(int argc, const char **argv)
- 	eops.mmap2		 = perf_event__process_mmap2;
- 	eops.tracing_data	 = perf_event__process_tracing_data;
- 
--	perf_env__init(&host_env);
--	session = __perf_session__new(use_bpf ? NULL : &data, &eops,
--				/*trace_event_repipe=*/false, &host_env);
-+	session = perf_session__new(use_bpf ? NULL : &data, &eops);
- 
- 	if (IS_ERR(session)) {
- 		pr_err("Initializing perf session failed\n");
-@@ -2157,7 +2154,6 @@ static int __cmd_contention(int argc, const char **argv)
- 	evlist__put(con.evlist);
- 	lock_contention_finish(&con);
- 	perf_session__delete(session);
--	perf_env__exit(&host_env);
- 	zfree(&lockhash_table);
- 	return err;
- }
-diff --git a/tools/perf/builtin-top.c b/tools/perf/builtin-top.c
-index 02363e5c6460..058d70da3e14 100644
---- a/tools/perf/builtin-top.c
-+++ b/tools/perf/builtin-top.c
-@@ -1671,7 +1671,6 @@ int cmd_top(int argc, const char **argv)
- 		NULL
- 	};
- 	int status = hists__init();
--	struct perf_env host_env;
- 
- 	if (status < 0)
- 		return status;
-@@ -1685,7 +1684,6 @@ int cmd_top(int argc, const char **argv)
- 	if (top.evlist == NULL)
- 		return -ENOMEM;
- 
--	perf_env__init(&host_env);
- 	status = perf_config(perf_top_config, &top);
- 	if (status)
- 		goto out_put_evlist;
-@@ -1693,11 +1691,7 @@ int cmd_top(int argc, const char **argv)
- 	 * Since the per arch annotation init routine may need the cpuid, read
- 	 * it here, since we are not getting this from the perf.data header.
- 	 */
--	status = perf_env__set_cmdline(&host_env, argc, argv);
--	if (status)
--		goto out_put_evlist;
--
--	status = perf_env__read_cpuid(&host_env);
-+	status = perf_env__read_cpuid(host_env());
- 	if (status) {
- 		/*
- 		 * Some arches do not provide a get_cpuid(), so just use pr_debug, otherwise
-@@ -1816,7 +1810,7 @@ int cmd_top(int argc, const char **argv)
- 		symbol_conf.show_branchflag_count = true;
- 
- 	if (opts->branch_stack) {
--		status = perf_env__read_core_pmu_caps(&host_env);
-+		status = perf_env__read_core_pmu_caps(host_env());
- 		if (status) {
- 			pr_err("PMU capability data is not available\n");
- 			goto out_put_evlist;
-@@ -1836,9 +1830,7 @@ int cmd_top(int argc, const char **argv)
- 
- 	setup_browser(false);
- 
--	top.session = __perf_session__new(/*data=*/NULL, /*tool=*/NULL,
--					  /*trace_event_repipe=*/false,
--					  &host_env);
-+	top.session = perf_session__new(/*data=*/NULL, /*tool=*/NULL);
- 	if (IS_ERR(top.session)) {
- 		status = PTR_ERR(top.session);
- 		top.session = NULL;
-@@ -1925,7 +1917,7 @@ int cmd_top(int argc, const char **argv)
- 			goto out_put_evlist;
- 		}
- 
--		if (evlist__add_bpf_sb_event(top.sb_evlist, &host_env)) {
-+		if (evlist__add_bpf_sb_event(top.sb_evlist, host_env())) {
- 			pr_err("Couldn't ask for PERF_RECORD_BPF_EVENT side band events.\n.");
- 			status = -EINVAL;
- 			evlist__put(top.sb_evlist);
-@@ -1949,7 +1941,6 @@ int cmd_top(int argc, const char **argv)
- 	evlist__put(top.evlist);
- 	perf_session__delete(top.session);
- 	annotation_options__exit();
--	perf_env__exit(&host_env);
- 
- 	return status;
- }
-diff --git a/tools/perf/builtin-trace.c b/tools/perf/builtin-trace.c
-index 101511c79c63..61a80d2d3685 100644
---- a/tools/perf/builtin-trace.c
-+++ b/tools/perf/builtin-trace.c
-@@ -142,7 +142,6 @@ struct syscall_fmt {
- };
- 
- struct trace {
--	struct perf_env		host_env;
- 	struct perf_tool	tool;
- 	struct {
- 		/** Sorted sycall numbers used by the trace. */
-@@ -2121,20 +2120,14 @@ static char *trace__machine__resolve_kernel_addr(void *vmachine, unsigned long l
- 	return machine__resolve_kernel_addr(vmachine, addrp, modp);
- }
- 
--static int trace__symbols_init(struct trace *trace, int argc, const char **argv,
--			       struct evlist *evlist)
-+static int trace__symbols_init(struct trace *trace, struct evlist *evlist)
- {
- 	int err = symbol__init(NULL);
- 
- 	if (err)
- 		return err;
- 
--	perf_env__init(&trace->host_env);
--	err = perf_env__set_cmdline(&trace->host_env, argc, argv);
--	if (err)
--		goto out;
--
--	trace->host = machine__new_host(&trace->host_env);
-+	trace->host = machine__new_host();
- 	if (trace->host == NULL) {
- 		err = -ENOMEM;
- 		goto out;
-@@ -2155,10 +2148,8 @@ static int trace__symbols_init(struct trace *trace, int argc, const char **argv,
- 					    /*mmap_data=*/false,
- 					    /*nr_threads_synthesize=*/1);
- out:
--	if (err) {
--		perf_env__exit(&trace->host_env);
-+	if (err)
- 		symbol__exit();
--	}
- 	return err;
- }
- 
-@@ -2167,7 +2158,6 @@ static void trace__symbols__exit(struct trace *trace)
- 	machine__delete(trace->host);
- 	trace->host = NULL;
- 
--	perf_env__exit(&trace->host_env);
- 	symbol__exit();
- }
- 
-@@ -4838,7 +4828,7 @@ static int trace__run(struct trace *trace, int argc, const char **argv)
- 		goto out_put_evlist;
- 	}
- 
--	err = trace__symbols_init(trace, argc, argv, evlist);
-+	err = trace__symbols_init(trace, evlist);
- 	if (err < 0) {
- 		fprintf(trace->output, "Problems initializing symbol libraries!\n");
- 		goto out_put_evlist;
-diff --git a/tools/perf/perf.c b/tools/perf/perf.c
-index d60bc929c257..8e6f321db15f 100644
---- a/tools/perf/perf.c
-+++ b/tools/perf/perf.c
-@@ -32,6 +32,7 @@
- #include "util/build-id.h"
- #include "util/config.h"
  #include "util/debug.h"
 +#include "util/env.h"
- #ifdef HAVE_LIBTRACEEVENT
- #include "util/trace-event.h"
- #endif
-@@ -380,12 +381,14 @@ static int run_builtin(const struct cmd_struct *p, int argc, const char **argv)
- 		use_pager = 1;
- 	commit_pager_choice();
+ #include "util/pmu.h"
+ #include "util/pmus.h"
+ #include "util/stat.h"
+@@ -42,6 +43,7 @@ static struct pmu_scan_result *results;
  
-+	perf_env__set_cmdline(host_env(), argc, argv);
- 	status = p->fn(argc, argv);
- 	perf_config__exit();
- #ifdef HAVE_LIBTRACEEVENT
- 	trace_event__exit();
- #endif
- 	exit_browser(status);
-+	perf_env__exit(host_env());
- 
- 	if (status)
- 		return status & 0xff;
-@@ -543,7 +546,8 @@ int main(int argc, const char **argv)
- 	if (strstarts(cmd, "trace")) {
- 		setup_path();
- 		argv[0] = "trace";
--		return cmd_trace(argc, argv);
-+		handle_internal_command(argc, argv);
-+		goto out;
+ static int save_result(void)
+ {
++	struct perf_pmus *pmus = perf_env__pmus(host_env());
+ 	struct perf_pmu *pmu = NULL;
+ 	struct list_head *list;
+ 	struct pmu_scan_result *r;
+@@ -69,7 +71,7 @@ static int save_result(void)
+ 		nr_pmus++;
  	}
- 	/* Look for flags.. */
- 	argv++;
-diff --git a/tools/perf/tests/code-reading.c b/tools/perf/tests/code-reading.c
-index 7b80c4ab6916..5eb30a791efa 100644
---- a/tools/perf/tests/code-reading.c
-+++ b/tools/perf/tests/code-reading.c
-@@ -715,12 +715,10 @@ static int do_test_code_reading(bool try_kcore)
- 	struct dso *dso;
- 	const char *events[] = { "cpu-cycles", "cpu-cycles:u", "cpu-clock", "cpu-clock:u", NULL };
- 	int evidx = 0;
--	struct perf_env host_env;
  
- 	pid = getpid();
+-	perf_pmus__destroy();
++	perf_pmus__clear(pmus);
+ 	return 0;
+ }
  
--	perf_env__init(&host_env);
--	machine = machine__new_host(&host_env);
-+	machine = machine__new_host();
- 	if (!machine) {
- 		pr_debug("machine__new_host failed\n");
- 		goto out_err;
-@@ -856,7 +854,6 @@ static int do_test_code_reading(bool try_kcore)
- 	perf_cpu_map__put(cpus);
- 	perf_thread_map__put(threads);
- 	machine__delete(machine);
--	perf_env__exit(&host_env);
- 	tested_sections__free(&tested_sections);
+@@ -128,6 +130,7 @@ static void delete_result(void)
  
- 	return err;
-diff --git a/tools/perf/tests/dlfilter-test.c b/tools/perf/tests/dlfilter-test.c
-index 204663571943..312fc7e8c49a 100644
---- a/tools/perf/tests/dlfilter-test.c
-+++ b/tools/perf/tests/dlfilter-test.c
-@@ -322,7 +322,6 @@ static int run_perf_script(struct test_data *td)
- 
- static int test__dlfilter_test(struct test_data *td)
+ static int run_pmu_scan(void)
  {
--	struct perf_env host_env;
- 	u64 sample_type = TEST_SAMPLE_TYPE;
- 	pid_t pid = 12345;
- 	pid_t tid = 12346;
-@@ -356,8 +355,7 @@ static int test__dlfilter_test(struct test_data *td)
- 		return test_result("Failed to find program symbols", TEST_FAIL);
++	struct perf_pmus *pmus = perf_env__pmus(host_env());
+ 	struct stats stats;
+ 	struct timeval start, end, diff;
+ 	double time_average, time_stddev;
+@@ -158,7 +161,7 @@ static int run_pmu_scan(void)
+ 			update_stats(&stats, runtime_us);
  
- 	pr_debug("Creating new host machine structure\n");
--	perf_env__init(&host_env);
--	td->machine = machine__new_host(&host_env);
-+	td->machine = machine__new_host();
+ 			ret = check_result(core_only);
+-			perf_pmus__destroy();
++			perf_pmus__clear(pmus);
+ 			if (ret < 0)
+ 				break;
+ 		}
+diff --git a/tools/perf/builtin-list.c b/tools/perf/builtin-list.c
+index 47668d66c395..573d13baa7fd 100644
+--- a/tools/perf/builtin-list.c
++++ b/tools/perf/builtin-list.c
+@@ -11,6 +11,7 @@
+ #include "builtin.h"
  
- 	td->fd = creat(td->perf_data_file_name, 0644);
- 	if (td->fd < 0)
-@@ -390,7 +388,6 @@ static int test__dlfilter_test(struct test_data *td)
+ #include "util/print-events.h"
++#include "util/env.h"
+ #include "util/pmus.h"
+ #include "util/pmu.h"
+ #include "util/debug.h"
+@@ -567,6 +568,7 @@ static int list__tui(int argc, const char **argv)
  
- 	err = run_perf_script(td) ? TEST_FAIL : TEST_OK;
- out:
--	perf_env__exit(&host_env);
- 	return err;
- }
- 
-diff --git a/tools/perf/tests/dwarf-unwind.c b/tools/perf/tests/dwarf-unwind.c
-index 9ed78d00fb87..d324c9c09b0b 100644
---- a/tools/perf/tests/dwarf-unwind.c
-+++ b/tools/perf/tests/dwarf-unwind.c
-@@ -181,7 +181,6 @@ NO_TAIL_CALL_ATTRIBUTE noinline int test_dwarf_unwind__krava_1(struct thread *th
- noinline int test__dwarf_unwind(struct test_suite *test __maybe_unused,
- 				int subtest __maybe_unused)
+ int cmd_list(int argc, const char **argv)
  {
--	struct perf_env host_env;
- 	struct machine *machine;
- 	struct thread *thread;
- 	int err = -1;
-@@ -190,8 +189,7 @@ noinline int test__dwarf_unwind(struct test_suite *test __maybe_unused,
- 	callchain_param.record_mode = CALLCHAIN_DWARF;
- 	dwarf_callchain_users = true;
++	struct perf_pmus *pmus = perf_env__pmus(host_env());
+ 	int i, ret = 0;
+ 	struct print_state default_ps = {
+ 		.fp = stdout,
+@@ -660,7 +662,8 @@ int cmd_list(int argc, const char **argv)
+ 		if (unit_name)
+ 			ps->pmu_glob = strdup(unit_name);
+ 		else if (cputype) {
+-			const struct perf_pmu *pmu = perf_pmus__pmu_for_pmu_filter(cputype);
++			const struct perf_pmu *pmu =
++				perf_pmus__pmu_for_pmu_filter(pmus, cputype);
  
--	perf_env__init(&host_env);
--	machine = machine__new_live(&host_env, /*kernel_maps=*/true, pid);
-+	machine = machine__new_live(/*kernel_maps=*/true, pid);
- 	if (!machine) {
- 		pr_err("Could not get machine\n");
- 		goto out;
-@@ -216,7 +214,6 @@ noinline int test__dwarf_unwind(struct test_suite *test __maybe_unused,
- 
-  out:
- 	machine__delete(machine);
--	perf_env__exit(&host_env);
- 	return err;
- }
- 
-diff --git a/tools/perf/tests/maps.c b/tools/perf/tests/maps.c
-index 7f48f944aa67..42d45910dc00 100644
---- a/tools/perf/tests/maps.c
-+++ b/tools/perf/tests/maps.c
-@@ -6,7 +6,6 @@
- #include <linux/kernel.h>
- #include "debug.h"
- #include "dso.h"
--#include "env.h"
- #include "map.h"
- #include "maps.h"
- #include "tests.h"
-@@ -103,12 +102,10 @@ static int test__maps__merge_in(struct test_suite *t __maybe_unused, int subtest
- 	};
- 	struct map *map_kcore1, *map_kcore2, *map_kcore3;
- 	int ret;
--	struct perf_env host_env;
- 	struct machine *machine;
- 	struct maps *maps;
- 
--	perf_env__init(&host_env);
--	machine = machine__new_live(&host_env, /*kernel_maps=*/false, getpid());
-+	machine = machine__new_live(/*kernel_maps=*/false, getpid());
- 	maps = maps__new(machine);
- 
- 	TEST_ASSERT_VAL("failed to create machine", machine);
-@@ -170,7 +167,6 @@ static int test__maps__merge_in(struct test_suite *t __maybe_unused, int subtest
- 	map__zput(map_kcore2);
- 	map__zput(map_kcore3);
- 	machine__delete(machine);
--	perf_env__exit(&host_env);
- 	return TEST_OK;
- }
- 
-@@ -201,12 +197,10 @@ static int test__maps__fixup_overlap_and_insert(struct test_suite *t __maybe_unu
- 	struct map *map_split, *map_eclipse;
- 	int ret;
- 	unsigned int i;
--	struct perf_env host_env;
- 	struct machine *machine;
- 	struct maps *maps;
- 
--	perf_env__init(&host_env);
--	machine = machine__new_live(&host_env, /*kernel_maps=*/false, getpid());
-+	machine = machine__new_live(/*kernel_maps=*/false, getpid());
- 	maps = maps__new(machine);
- 
- 	TEST_ASSERT_VAL("failed to create machine", machine);
-@@ -250,7 +244,6 @@ static int test__maps__fixup_overlap_and_insert(struct test_suite *t __maybe_unu
- 
- 	maps__zput(maps);
- 	machine__delete(machine);
--	perf_env__exit(&host_env);
- 	return TEST_OK;
- }
- 
-@@ -264,7 +257,6 @@ static bool remove_not_keep_cb(struct map *map, void *data)
- static int check_remove_after_end_update(bool swap_order, bool use_by_name,
- 					 bool use_fixup_end, bool use_remove_maps)
- {
--	struct perf_env host_env;
- 	struct machine *machine;
- 	struct maps *maps;
- 	struct map *map_a = NULL, *map_b = NULL, *map_keep = NULL, *missing = NULL;
-@@ -278,8 +270,7 @@ static int check_remove_after_end_update(bool swap_order, bool use_by_name,
- 	};
- 	int ret = TEST_FAIL;
- 
--	perf_env__init(&host_env);
--	machine = machine__new_live(&host_env, /*kernel_maps=*/false, getpid());
-+	machine = machine__new_live(/*kernel_maps=*/false, getpid());
- 	maps = maps__new(machine);
- 	if (!machine || !maps)
- 		goto out_env;
-@@ -369,7 +360,6 @@ static int check_remove_after_end_update(bool swap_order, bool use_by_name,
- out_env:
- 	maps__zput(maps);
- 	machine__delete(machine);
--	perf_env__exit(&host_env);
- 	return ret;
- }
- 
-@@ -401,13 +391,11 @@ static int test__maps__tail_insert(struct test_suite *t __maybe_unused,
- 		{ "map_d", 4000, 5000 },
- 	};
- 	struct map *map, *found;
--	struct perf_env host_env;
- 	struct machine *machine;
- 	struct maps *maps;
- 	int ret;
- 
--	perf_env__init(&host_env);
--	machine = machine__new_live(&host_env, /*kernel_maps=*/false, getpid());
-+	machine = machine__new_live(/*kernel_maps=*/false, getpid());
- 	maps = maps__new(machine);
- 
- 	TEST_ASSERT_VAL("failed to create machine", machine);
-@@ -433,7 +421,6 @@ static int test__maps__tail_insert(struct test_suite *t __maybe_unused,
- 
- 	maps__zput(maps);
- 	machine__delete(machine);
--	perf_env__exit(&host_env);
- 	return TEST_OK;
- }
- 
-diff --git a/tools/perf/tests/mmap-thread-lookup.c b/tools/perf/tests/mmap-thread-lookup.c
-index 0c5619c6e6e9..7559123983c5 100644
---- a/tools/perf/tests/mmap-thread-lookup.c
-+++ b/tools/perf/tests/mmap-thread-lookup.c
-@@ -156,7 +156,6 @@ static int synth_process(struct machine *machine)
- 
- static int mmap_events(synth_cb synth)
- {
--	struct perf_env host_env;
- 	struct machine *machine;
- 	int err, i;
- 
-@@ -169,8 +168,7 @@ static int mmap_events(synth_cb synth)
+ 			if (!pmu) {
+ 				pr_err("ERROR: cputype is not supported!\n");
+@@ -692,7 +695,7 @@ int cmd_list(int argc, const char **argv)
+ 				ret = -1;
+ 				goto out;
+ 			}
+-			perf_pmus__print_pmu_events(&print_cb, ps);
++			perf_pmus__print_pmu_events(pmus, &print_cb, ps);
+ 			zfree(&default_ps.pmu_glob);
+ 			default_ps.pmu_glob = old_pmu_glob;
+ 		} else if (strcmp(argv[i], "hw") == 0 ||
+@@ -704,7 +707,7 @@ int cmd_list(int argc, const char **argv)
+ 				ret = -1;
+ 				goto out;
+ 			}
+-			perf_pmus__print_pmu_events(&print_cb, ps);
++			perf_pmus__print_pmu_events(pmus, &print_cb, ps);
+ 			zfree(&ps->event_glob);
+ 			ps->event_glob = old_event_glob;
+ 		} else if (strcmp(argv[i], "sw") == 0 ||
+@@ -718,7 +721,7 @@ int cmd_list(int argc, const char **argv)
+ 					ret = -1;
+ 					goto out;
+ 				}
+-				perf_pmus__print_pmu_events(&print_cb, ps);
++				perf_pmus__print_pmu_events(pmus, &print_cb, ps);
+ 				zfree(&ps->pmu_glob);
+ 			}
+ 			ps->pmu_glob = old_pmu_glob;
+@@ -731,12 +734,12 @@ int cmd_list(int argc, const char **argv)
+ 				ret = -1;
+ 				goto out;
+ 			}
+-			perf_pmus__print_pmu_events(&print_cb, ps);
++			perf_pmus__print_pmu_events(pmus, &print_cb, ps);
+ 			zfree(&ps->event_glob);
+ 			ps->event_glob = old_event_glob;
+ 		} else if (strcmp(argv[i], "pmu") == 0) {
+ 			ps->exclude_abi = true;
+-			perf_pmus__print_pmu_events(&print_cb, ps);
++			perf_pmus__print_pmu_events(pmus, &print_cb, ps);
+ 			ps->exclude_abi = false;
+ 		} else if (strcmp(argv[i], "sdt") == 0)
+ 			print_sdt_events(&print_cb, ps);
+@@ -770,7 +773,7 @@ int cmd_list(int argc, const char **argv)
+ 				ret = -1;
+ 				goto out;
+ 			}
+-			perf_pmus__print_pmu_events(&print_cb, ps);
++			perf_pmus__print_pmu_events(pmus, &print_cb, ps);
+ 			zfree(&ps->pmu_glob);
+ 			ps->pmu_glob = old_pmu_glob;
+ 			print_sdt_events(&print_cb, ps);
+@@ -785,7 +788,7 @@ int cmd_list(int argc, const char **argv)
+ 				continue;
+ 			}
+ 			ps->event_glob = s;
+-			perf_pmus__print_pmu_events(&print_cb, ps);
++			perf_pmus__print_pmu_events(pmus, &print_cb, ps);
+ 			print_sdt_events(&print_cb, ps);
+ 			ps->metrics = true;
+ 			ps->metricgroups = true;
+diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
+index 085d3648a30a..ef61bac753da 100644
+--- a/tools/perf/builtin-record.c
++++ b/tools/perf/builtin-record.c
+@@ -936,7 +936,7 @@ static int record__config_tracking_events(struct record *rec)
+ 	 * delay of waiting or event synthesis.
  	 */
- 	TEST_ASSERT_VAL("failed to create threads", !threads_create());
- 
--	perf_env__init(&host_env);
--	machine = machine__new_host(&host_env);
-+	machine = machine__new_host();
- 
- 	dump_trace = verbose > 1 ? 1 : 0;
- 
-@@ -212,7 +210,6 @@ static int mmap_events(synth_cb synth)
- 	}
- 
- 	machine__delete(machine);
--	perf_env__exit(&host_env);
- 	return err;
- }
- 
-diff --git a/tools/perf/tests/namespaces.c b/tools/perf/tests/namespaces.c
-index 48ad2f836b36..ecd5ef3daa4b 100644
---- a/tools/perf/tests/namespaces.c
-+++ b/tools/perf/tests/namespaces.c
-@@ -73,14 +73,14 @@ static int process_boot_id_feature(const struct perf_tool *tool,
- 	return perf_event__process_feature(tool, ftool->session, event);
- }
- 
--static int test_boot_id_feature_event(struct perf_env *host_env)
-+static int test_boot_id_feature_event(void)
- {
- 	struct boot_id_feature_tool ftool = {};
- 	struct perf_session *session;
- 	int ret = -1;
- 
- 	perf_tool__init(&ftool.tool, false);
--	session = __perf_session__new(NULL, &ftool.tool, false, host_env);
-+	session = perf_session__new(/*data=*/NULL, &ftool.tool);
- 	if (IS_ERR(session))
+ 	if (opts->target.initial_delay || target__has_cpu(&opts->target) ||
+-	    perf_pmus__num_core_pmus() > 1) {
++	    perf_pmus__num_core_pmus(perf_env__pmus(host_env())) > 1) {
+ 		/*
+ 		 * User space tasks can migrate between CPUs, so when tracing
+ 		 * selected CPUs, sideband for all CPUs is still needed.
+diff --git a/tools/perf/builtin-stat.c b/tools/perf/builtin-stat.c
+index 2647878b8711..883885381eaa 100644
+--- a/tools/perf/builtin-stat.c
++++ b/tools/perf/builtin-stat.c
+@@ -1222,7 +1222,7 @@ static int parse_cputype(const struct option *opt,
  		return -1;
- 
-@@ -174,7 +174,7 @@ static int test__nsinfo_boot_id(struct test_suite *test __maybe_unused,
- 		goto out;
  	}
  
--	if (test_boot_id_feature_event(&live_env) < 0)
-+	if (test_boot_id_feature_event() < 0)
- 		goto out;
- 
- 	ret = TEST_OK;
-diff --git a/tools/perf/tests/symbol-lazy.c b/tools/perf/tests/symbol-lazy.c
-index 8bba54bf345b..2e67923b6305 100644
---- a/tools/perf/tests/symbol-lazy.c
-+++ b/tools/perf/tests/symbol-lazy.c
-@@ -15,7 +15,6 @@
+-	pmu = perf_pmus__pmu_for_pmu_filter(str);
++	pmu = perf_pmus__pmu_for_pmu_filter(perf_env__pmus(host_env()), str);
+ 	if (!pmu) {
+ 		fprintf(stderr, "--cputype %s is not supported!\n", str);
+ 		return -1;
+diff --git a/tools/perf/tests/hwmon_pmu.c b/tools/perf/tests/hwmon_pmu.c
+index e26b3fe3fab1..8f3d09d3f2a1 100644
+--- a/tools/perf/tests/hwmon_pmu.c
++++ b/tools/perf/tests/hwmon_pmu.c
+@@ -11,6 +11,7 @@
+ #include <sys/stat.h>
  
  #include "debug.h"
- #include "dso.h"
--#include "env.h"
- #include "machine.h"
- #include "map.h"
- #include "symbol.h"
-@@ -468,7 +467,6 @@ static void free_sym_entries(struct sym_entry *entries, size_t nr)
- }
++#include "env.h"
+ #include "evlist.h"
+ #include "parse-events.h"
+ #include "pmus.h"
+@@ -137,7 +138,8 @@ static struct perf_pmu *test_pmu_get(char *dir, size_t sz)
+ 	}
  
- struct sym_loader {
--	struct perf_env env;
- 	struct machine *machine;
- 	struct thread *thread;
- 	struct map *map;
-@@ -479,7 +477,6 @@ static void sym_loader__exit(struct sym_loader *l)
- 	map__put(l->map);
- 	thread__put(l->thread);
- 	machine__delete(l->machine);
--	perf_env__exit(&l->env);
- }
+ 	/* Make the PMU reading the files created above. */
+-	hwm = perf_pmus__add_test_hwmon_pmu(dir, "hwmon1234", test_hwmon_name);
++	hwm = perf_pmus__add_test_hwmon_pmu(perf_env__pmus(host_env()),
++					    dir, "hwmon1234", test_hwmon_name);
+ 	if (!hwm)
+ 		pr_err("Test hwmon creation failed\n");
  
- static int sym_loader__init(struct sym_loader *l, const char *filename, bool lazy)
-@@ -488,9 +485,8 @@ static int sym_loader__init(struct sym_loader *l, const char *filename, bool laz
- 	bool kernel;
+diff --git a/tools/perf/tests/mmap-basic.c b/tools/perf/tests/mmap-basic.c
+index 602a78d48b10..dada4af5fb68 100644
+--- a/tools/perf/tests/mmap-basic.c
++++ b/tools/perf/tests/mmap-basic.c
+@@ -17,6 +17,7 @@
  
- 	memset(l, 0, sizeof(*l));
--	perf_env__init(&l->env);
- 	symbol_conf.lazy_load_symbols = lazy;
--	l->machine = machine__new_host(&l->env);
-+	l->machine = machine__new_host();
- 	if (l->machine)
- 		l->thread = machine__findnew_thread(l->machine, getpid(), getpid());
- 	if (l->thread)
-diff --git a/tools/perf/tests/symbols.c b/tools/perf/tests/symbols.c
-index dfda71fc8a70..7e830c20ed68 100644
---- a/tools/perf/tests/symbols.c
-+++ b/tools/perf/tests/symbols.c
-@@ -18,18 +18,15 @@
- #include "tests.h"
+ #include "cpumap.h"
+ #include "debug.h"
++#include "env.h"
+ #include "event.h"
+ #include "evlist.h"
+ #include "evsel.h"
+@@ -264,6 +265,7 @@ static enum user_read_state set_user_read(struct perf_pmu *pmu,
  
- struct test_info {
--	struct perf_env host_env;
- 	struct machine *machine;
- 	struct thread *thread;
- };
- 
- static int init_test_info(struct test_info *ti)
+ static int test_stat_user_read(u64 event, enum user_read_state enabled)
  {
--	perf_env__init(&ti->host_env);
--	ti->machine = machine__new_host(&ti->host_env);
-+	ti->machine = machine__new_host();
- 	if (!ti->machine) {
- 		pr_debug("machine__new_host() failed!\n");
--		perf_env__exit(&ti->host_env);
- 		return TEST_FAIL;
++	struct perf_pmus *pmus = perf_env__pmus(host_env());
+ 	struct perf_pmu *pmu = NULL;
+ 	struct perf_thread_map *threads = perf_thread_map__new_dummy();
+ 	int ret = TEST_OK;
+@@ -279,7 +281,7 @@ static int test_stat_user_read(u64 event, enum user_read_state enabled)
+ 		enum user_read_state saved_user_read_state = set_user_read(pmu, enabled);
+ 		struct perf_event_attr attr = {
+ 			.type	= PERF_TYPE_HARDWARE,
+-			.config	= perf_pmus__supports_extended_type()
++			.config	= perf_pmus__supports_extended_type(pmus)
+ 			? event | ((u64)pmu->type << PERF_PMU_TYPE_SHIFT)
+ 				: event,
+ 		};
+diff --git a/tools/perf/tests/parse-events.c b/tools/perf/tests/parse-events.c
+index d5f0f4ca7ccd..45c83d7d01d6 100644
+--- a/tools/perf/tests/parse-events.c
++++ b/tools/perf/tests/parse-events.c
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0
+ #include "parse-events.h"
++#include "env.h"
+ #include "evsel.h"
+ #include "evsel_fprintf.h"
+ #include "evlist.h"
+@@ -68,7 +69,7 @@ static int num_core_entries(struct evlist *evlist)
+ 		if (!evsel->pmu->is_core)
+ 			continue;
+ 		if (core_pmu != evsel->pmu && core_pmu != NULL)
+-			return perf_pmus__num_core_pmus();
++			return perf_pmus__num_core_pmus(perf_env__pmus(host_env()));
+ 		core_pmu = evsel->pmu;
  	}
+ 	return 1;
+@@ -1030,7 +1031,8 @@ static int test__group3(struct evlist *evlist __maybe_unused)
+ 	struct evsel *evsel, *group1_leader = NULL, *group2_leader = NULL;
  
-@@ -37,7 +34,6 @@ static int init_test_info(struct test_info *ti)
- 	ti->thread = machine__findnew_thread(ti->machine, 100, 100);
- 	if (!ti->thread) {
- 		pr_debug("machine__findnew_thread() failed!\n");
--		perf_env__exit(&ti->host_env);
- 		return TEST_FAIL;
- 	}
+ 	TEST_ASSERT_EVLIST("wrong number of entries",
+-			   evlist__nr_entries(evlist) == (3 * perf_pmus__num_core_pmus() + 2),
++			   evlist__nr_entries(evlist) ==
++			   (3 * perf_pmus__num_core_pmus(perf_env__pmus(host_env())) + 2),
+ 			   evlist);
+ 	/*
+ 	 * Currently the software event won't be grouped with the hardware event
+@@ -1590,6 +1592,7 @@ static int test__checkevent_pinned_modifier(struct evlist *evlist)
  
-@@ -48,7 +44,6 @@ static void exit_test_info(struct test_info *ti)
+ static int test__pinned_group(struct evlist *evlist)
  {
- 	thread__put(ti->thread);
- 	machine__delete(ti->machine);
--	perf_env__exit(&ti->host_env);
- }
++	struct perf_pmus *pmus = perf_env__pmus(host_env());
+ 	struct evsel *evsel = NULL, *leader;
  
- struct dso_map {
-diff --git a/tools/perf/util/debug.c b/tools/perf/util/debug.c
-index b7095519419e..dfba9ddeacb7 100644
---- a/tools/perf/util/debug.c
-+++ b/tools/perf/util/debug.c
-@@ -312,10 +312,8 @@ void __dump_stack(FILE *file, void **stackdump, size_t stackdump_size)
- 	pid_t pid = getpid();
- 	struct machine *machine;
- 	struct thread *thread = NULL;
--	struct perf_env host_env;
+ 	TEST_ASSERT_EVLIST("wrong number of entries",
+@@ -1605,7 +1608,7 @@ static int test__pinned_group(struct evlist *evlist)
+ 		TEST_ASSERT_EVSEL("wrong group name", !evsel->group_name, evsel);
+ 		TEST_ASSERT_EVSEL("wrong leader", evsel__has_leader(evsel, leader), evsel);
+ 		/* TODO: The group modifier is not copied to the split group leader. */
+-		if (perf_pmus__num_core_pmus() == 1)
++		if (perf_pmus__num_core_pmus(pmus) == 1)
+ 			TEST_ASSERT_EVSEL("wrong pinned", evsel->core.attr.pinned, evsel);
  
--	perf_env__init(&host_env);
--	machine = machine__new_live(&host_env, /*kernel_maps=*/false, pid);
-+	machine = machine__new_live(/*kernel_maps=*/false, pid);
+ 		/* cache-misses - can not be pinned, but will go on with the leader */
+@@ -1643,6 +1646,7 @@ static int test__checkevent_exclusive_modifier(struct evlist *evlist)
  
- 	if (machine)
- 		thread = machine__find_thread(machine, pid, pid);
-@@ -328,7 +326,6 @@ void __dump_stack(FILE *file, void **stackdump, size_t stackdump_size)
- 		 */
- 		backtrace_symbols_fd(stackdump, stackdump_size, fileno(file));
- 		machine__delete(machine);
--		perf_env__exit(&host_env);
- 		return;
- 	}
- #endif
-@@ -355,7 +352,6 @@ void __dump_stack(FILE *file, void **stackdump, size_t stackdump_size)
- 	}
- 	thread__put(thread);
- 	machine__delete(machine);
--	perf_env__exit(&host_env);
- }
+ static int test__exclusive_group(struct evlist *evlist)
+ {
++	struct perf_pmus *pmus = perf_env__pmus(host_env());
+ 	struct evsel *evsel = NULL, *leader;
  
- /* Obtain a backtrace and print it to stdout. */
+ 	TEST_ASSERT_EVLIST("wrong number of entries",
+@@ -1658,7 +1662,7 @@ static int test__exclusive_group(struct evlist *evlist)
+ 		TEST_ASSERT_EVSEL("wrong group name", !evsel->group_name, evsel);
+ 		TEST_ASSERT_EVSEL("wrong leader", evsel__has_leader(evsel, leader), evsel);
+ 		/* TODO: The group modifier is not copied to the split group leader. */
+-		if (perf_pmus__num_core_pmus() == 1)
++		if (perf_pmus__num_core_pmus(pmus) == 1)
+ 			TEST_ASSERT_EVSEL("wrong exclusive", evsel->core.attr.exclusive, evsel);
+ 
+ 		/* cache-misses - can not be pinned, but will go on with the leader */
+@@ -1811,7 +1815,8 @@ static int test__ratio_to_prev(struct evlist *evlist)
+ 	struct evsel *evsel, *leader;
+ 
+ 	TEST_ASSERT_VAL("wrong number of entries",
+-			2 * perf_pmus__num_core_pmus() == evlist__nr_entries(evlist));
++			2 * perf_pmus__num_core_pmus(perf_env__pmus(host_env())) ==
++			evlist__nr_entries(evlist));
+ 
+ 	evlist__for_each_entry(evlist, evsel) {
+ 		if (evsel != evsel__leader(evsel) ||
+diff --git a/tools/perf/tests/pmu.c b/tools/perf/tests/pmu.c
+index f208932590df..fc731857ec71 100644
+--- a/tools/perf/tests/pmu.c
++++ b/tools/perf/tests/pmu.c
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0
+ #include "evlist.h"
++#include "env.h"
+ #include "evsel.h"
+ #include "parse-events.h"
+ #include "pmu.h"
+@@ -143,7 +144,7 @@ static struct perf_pmu *test_pmu_get(char *dir, size_t sz)
+ 	close(file);
+ 
+ 	/* Make the PMU reading the files created above. */
+-	pmu = perf_pmus__add_test_pmu(dirfd, "perf-pmu-test");
++	pmu = perf_pmus__add_test_pmu(perf_env__pmus(host_env()), dirfd, "perf-pmu-test");
+ 	if (!pmu)
+ 		pr_err("Test PMU creation failed\n");
+ 
+diff --git a/tools/perf/util/cputopo.c b/tools/perf/util/cputopo.c
+index e0091804fe98..04ab4d010149 100644
+--- a/tools/perf/util/cputopo.c
++++ b/tools/perf/util/cputopo.c
+@@ -470,9 +470,10 @@ static int load_hybrid_node(struct hybrid_topology_node *node,
+ 
+ struct hybrid_topology *hybrid_topology__new(void)
+ {
++	struct perf_pmus *pmus = perf_env__pmus(host_env());
+ 	struct perf_pmu *pmu = NULL;
+ 	struct hybrid_topology *tp = NULL;
+-	int nr = perf_pmus__num_core_pmus(), i = 0;
++	int nr = perf_pmus__num_core_pmus(pmus), i = 0;
+ 
+ 	if (nr <= 1)
+ 		return NULL;
 diff --git a/tools/perf/util/env.c b/tools/perf/util/env.c
-index e8ecc7d9010d..bce32a79f72f 100644
+index bce32a79f72f..e1c168e1aa59 100644
 --- a/tools/perf/util/env.c
 +++ b/tools/perf/util/env.c
-@@ -14,6 +14,7 @@
- #include "cgroup.h"
- #include <api/fs/fs.h>
- #include <errno.h>
-+#include <pthread.h>
- #include <sys/utsname.h>
- #include <stdlib.h>
- #include <string.h>
-@@ -247,6 +248,22 @@ void free_cpu_domain_info(struct cpu_domain_map **cd_map, u32 schedstat_version,
- 	zfree(&cd_map);
- }
+@@ -262,6 +262,7 @@ static struct perf_env __host_env = {
+ 	},
+ 	.kernel_is_64_bit = -1,
+ 	.lock = { .lock = __PERF_MUTEX_INITIALIZER },
++	.pmus = PERF_PMUS_INIT(__host_env.pmus),
+ };
  
-+static struct perf_env __host_env = {
-+#ifdef HAVE_LIBBPF_SUPPORT
-+	.bpf_progs = {
-+		.lock = __PERF_RWSEM_INITIALIZER,
-+		.infos = RB_ROOT,
-+		.btfs = RB_ROOT,
-+	},
-+#endif
-+	.cgroups = {
-+		.lock = __PERF_RWSEM_INITIALIZER,
-+		.tree = RB_ROOT,
-+	},
-+	.kernel_is_64_bit = -1,
-+	.lock = { .lock = __PERF_MUTEX_INITIALIZER },
-+};
-+
  void perf_env__exit(struct perf_env *env)
- {
- 	int i, j;
-@@ -316,6 +333,11 @@ void perf_env__init(struct perf_env *env)
- 	mutex_init(&env->lock);
+@@ -318,6 +319,7 @@ void perf_env__exit(struct perf_env *env)
+ 	zfree(&env->pmu_caps);
+ 	zfree(&env->memory_ranges);
+ 	free_cpu_domain_info(env->cpu_domain, env->schedstat_version, env->nr_cpus_avail);
++	perf_pmus__exit(&env->pmus);
  }
  
-+struct perf_env *host_env(void)
+ void perf_env__init(struct perf_env *env)
+@@ -331,6 +333,7 @@ void perf_env__init(struct perf_env *env)
+ #endif
+ 	env->kernel_is_64_bit = -1;
+ 	mutex_init(&env->lock);
++	perf_pmus__init(&env->pmus);
+ }
+ 
+ struct perf_env *host_env(void)
+@@ -338,6 +341,11 @@ struct perf_env *host_env(void)
+ 	return &__host_env;
+ }
+ 
++struct perf_pmus *perf_env__pmus(struct perf_env *env)
 +{
-+	return &__host_env;
++	return &env->pmus;
 +}
 +
  static const char *uts_machine(void)
  {
  	static struct utsname uts;
-@@ -324,27 +346,40 @@ static const char *uts_machine(void)
- 	return uts.machine[0] != '\0' ? uts.machine : NULL;
- }
+@@ -689,12 +697,13 @@ static int __perf_env__read_core_pmu_caps(const struct perf_pmu *pmu,
  
--static void perf_env__init_kernel_mode(struct perf_env *env)
-+static int arch_is_64_bit(const char *arch)
+ int perf_env__read_core_pmu_caps(struct perf_env *env)
  {
--	const char *arch = env->arch ?: uts_machine();
--	int is_64_bit;
--
- 	if (arch) {
- 		if (strstr(arch, "64") || strstr(arch, "s390x"))
--			is_64_bit = 1;
--		else
--			is_64_bit = 0;
--	} else {
--		/* Fallback if completely unresolvable (assume host-bitness) */
--		is_64_bit = (sizeof(void *) == 8) ? 1 : 0;
-+			return 1;
-+		return 0;
- 	}
--	__atomic_store_n(&env->kernel_is_64_bit, is_64_bit, __ATOMIC_RELEASE);
-+	/* Fallback if completely unresolvable (assume host-bitness) */
-+	return (sizeof(void *) == 8) ? 1 : 0;
-+}
-+
-+static void perf_env__init_kernel_mode(struct perf_env *env)
-+{
-+	const char *arch = env->arch ?: uts_machine();
-+
-+	__atomic_store_n(&env->kernel_is_64_bit, arch_is_64_bit(arch), __ATOMIC_RELEASE);
- }
++	struct perf_pmus *pmus = perf_env__pmus(host_env());
+ 	struct pmu_caps *pmu_caps;
+ 	struct perf_pmu *pmu = NULL;
+ 	int nr_pmu, i = 0, j;
+ 	int ret;
  
- int perf_env__kernel_is_64_bit(struct perf_env *env)
- {
--	int is_64_bit = __atomic_load_n(&env->kernel_is_64_bit, __ATOMIC_ACQUIRE);
-+	int is_64_bit;
-+
-+	if (!env || env == host_env()) {
-+		static int host_is_64_bit = -1;
-+
-+		is_64_bit = __atomic_load_n(&host_is_64_bit, __ATOMIC_ACQUIRE);
-+		if (is_64_bit == -1) {
-+			is_64_bit = arch_is_64_bit(uts_machine());
-+			__atomic_store_n(&host_is_64_bit, is_64_bit, __ATOMIC_RELEASE);
-+		}
-+		return is_64_bit;
-+	}
+-	nr_pmu = perf_pmus__num_core_pmus();
++	nr_pmu = perf_pmus__num_core_pmus(pmus);
  
-+	is_64_bit = __atomic_load_n(&env->kernel_is_64_bit, __ATOMIC_ACQUIRE);
- 	if (is_64_bit != -1)
- 		return is_64_bit;
- 
-@@ -393,7 +428,7 @@ const char *perf_env__os_release(struct perf_env *env)
- 	 * If the os_release is not populated in the file, we do not want
- 	 * to poison it with the host's release which would break guest checks.
- 	 */
--	if (env->arch) {
-+	if (env != host_env() && env->arch) {
- 		release = NULL;
- 		goto out;
- 	}
-@@ -441,7 +476,7 @@ const char *perf_env__boot_id(struct perf_env *env)
- 	 * read or via HEADER_ARCH / HEADER_HOSTNAME), do not fall back to the
- 	 * host's boot_id when boot_id is not populated in the file.
- 	 */
--	if (env->offline || env->arch || env->hostname) {
-+	if (env != host_env() && (env->offline || env->arch || env->hostname)) {
- 		boot_id = NULL;
- 		goto out;
- 	}
-@@ -464,6 +499,9 @@ bool perf_env__is_same_boot(struct perf_env *env)
- {
- 	const char *env_boot_id;
- 
-+	if (env == host_env())
-+		return true;
-+
- 	DO_ONCE(init_host_boot_id);
- 	if (!host_boot_id)
- 		return false;
-@@ -483,6 +521,7 @@ int perf_env__set_cmdline(struct perf_env *env, int argc, const char *argv[])
- 	int i;
- 
- 	/* do not include NULL termination */
-+	zfree(&env->cmdline_argv);
- 	env->cmdline_argv = calloc(argc, sizeof(char *));
- 	if (env->cmdline_argv == NULL)
- 		goto out_enomem;
-@@ -905,7 +944,7 @@ uint16_t perf_env__e_machine_nocache(struct perf_env *env, uint32_t *e_flags)
- {
- 	uint16_t e_machine;
- 
--	if (!env)
-+	if (!env || env == host_env())
- 		return __perf_env__e_machine_nocache(NULL, e_flags);
- 
- 	mutex_lock(&env->lock);
-@@ -920,8 +959,22 @@ uint16_t perf_env__e_machine(struct perf_env *env, uint32_t *e_flags)
- 	uint16_t e_machine;
- 	uint32_t local_e_flags = 0;
- 
--	if (!env)
--		return __perf_env__e_machine_nocache(NULL, e_flags);
-+	if (!env || env == host_env()) {
-+		static uint16_t host_e_machine;
-+		static uint32_t host_e_flags;
-+
-+		e_machine = __atomic_load_n(&host_e_machine, __ATOMIC_ACQUIRE);
-+		if (e_machine == EM_NONE) {
-+			e_machine = __perf_env__e_machine_nocache(NULL, &local_e_flags);
-+			__atomic_store_n(&host_e_flags, local_e_flags, __ATOMIC_RELAXED);
-+			__atomic_store_n(&host_e_machine, e_machine, __ATOMIC_RELEASE);
-+		} else {
-+			local_e_flags = __atomic_load_n(&host_e_flags, __ATOMIC_RELAXED);
-+		}
-+		if (e_flags)
-+			*e_flags = local_e_flags;
-+		return e_machine;
-+	}
- 
- 	e_machine = __atomic_load_n(&env->e_machine, __ATOMIC_ACQUIRE);
- 	if (e_machine != EM_NONE) {
-@@ -1206,15 +1259,10 @@ bool perf_env__is_x86_amd_cpu(struct perf_env *env)
- 
- bool x86__is_amd_cpu(void)
- {
--	struct perf_env env = { .total_mem = 0, };
--	bool is_amd;
-+	struct perf_env *env = host_env();
- 
--	perf_env__init(&env);
--	perf_env__cpuid(&env);
--	is_amd = perf_env__is_x86_amd_cpu(&env);
--	perf_env__exit(&env);
--
--	return is_amd;
-+	perf_env__cpuid(env);
-+	return perf_env__is_x86_amd_cpu(env);
- }
- 
- bool perf_env__is_x86_intel_cpu(struct perf_env *env)
-@@ -1230,13 +1278,8 @@ bool perf_env__is_x86_intel_cpu(struct perf_env *env)
- 
- bool x86__is_intel_cpu(void)
- {
--	struct perf_env env = { .total_mem = 0, };
--	bool is_intel;
-+	struct perf_env *env = host_env();
- 
--	perf_env__init(&env);
--	perf_env__cpuid(&env);
--	is_intel = perf_env__is_x86_intel_cpu(&env);
--	perf_env__exit(&env);
--
--	return is_intel;
-+	perf_env__cpuid(env);
-+	return perf_env__is_x86_intel_cpu(env);
- }
+ 	if (!nr_pmu)
+ 		return -ENODEV;
 diff --git a/tools/perf/util/env.h b/tools/perf/util/env.h
-index 2d0a67ae306f..996f9bbb3ccf 100644
+index 996f9bbb3ccf..0a1b06ef6392 100644
 --- a/tools/perf/util/env.h
 +++ b/tools/perf/util/env.h
-@@ -225,6 +225,16 @@ const char *perf_env__cpuid(struct perf_env *env);
- int perf_env__nr_cpus_avail(struct perf_env *env);
+@@ -5,6 +5,7 @@
+ #include <linux/types.h>
+ #include <linux/rbtree.h>
+ #include "cpumap.h"
++#include "pmus.h"
+ #include "rwsem.h"
+ #include "mutex.h"
  
- void perf_env__init(struct perf_env *env);
+@@ -171,6 +172,7 @@ struct perf_env {
+ 	} clock;
+ 	/* Protects lazy environment initialization (e.g. os_release, e_machine). */
+ 	struct mutex		lock;
++	struct perf_pmus	pmus;
+ };
+ 
+ enum perf_compress_type {
+@@ -235,6 +237,14 @@ void perf_env__init(struct perf_env *env);
+  * Return: Pointer to the live host's struct perf_env.
+  */
+ struct perf_env *host_env(void);
 +
 +/**
-+ * host_env() - Return the singleton struct perf_env for the live host.
++ * perf_env__pmus() - Return the struct perf_pmus associated with @env.
++ * @env: Environment whose PMU collection to retrieve.
 + *
-+ * Returns a pointer to the statically initialized global struct perf_env
-+ * representing the live host.
-+ *
-+ * Return: Pointer to the live host's struct perf_env.
++ * Return: Pointer to the struct perf_pmus for @env.
 + */
-+struct perf_env *host_env(void);
++struct perf_pmus *perf_env__pmus(struct perf_env *env);
  #ifdef HAVE_LIBBPF_SUPPORT
  bool __perf_env__insert_bpf_prog_info(struct perf_env *env,
  				      struct bpf_prog_info_node *info_node)
-diff --git a/tools/perf/util/header.c b/tools/perf/util/header.c
-index 80fa9a896933..dd88b6e27bb3 100644
---- a/tools/perf/util/header.c
-+++ b/tools/perf/util/header.c
-@@ -687,7 +687,7 @@ static int write_event_desc(struct feat_fd *ff,
- static int write_cmdline(struct feat_fd *ff,
- 			 struct evlist *evlist __maybe_unused)
- {
--	struct perf_env *env = &ff->ph->env;
-+	struct perf_env *env = host_env();
- 	char pbuf[MAXPATHLEN], *buf;
- 	int i, ret, n;
- 
-diff --git a/tools/perf/util/machine.c b/tools/perf/util/machine.c
-index 2750d507aecc..e619f3c355ff 100644
---- a/tools/perf/util/machine.c
-+++ b/tools/perf/util/machine.c
-@@ -131,7 +131,7 @@ int machine__init(struct machine *machine, const char *root_dir, pid_t pid)
- 	return err;
- }
- 
--static struct machine *__machine__new_host(struct perf_env *host_env, bool kernel_maps)
-+static struct machine *__machine__new_host(bool kernel_maps)
- {
- 	struct machine *machine = malloc(sizeof(*machine));
- 
-@@ -147,13 +147,13 @@ static struct machine *__machine__new_host(struct perf_env *host_env, bool kerne
- 		free(machine);
- 		return NULL;
- 	}
--	machine->env = host_env;
-+	machine->env = host_env();
- 	return machine;
- }
- 
--struct machine *machine__new_host(struct perf_env *host_env)
-+struct machine *machine__new_host(void)
- {
--	return __machine__new_host(host_env, /*kernel_maps=*/true);
-+	return __machine__new_host(/*kernel_maps=*/true);
- }
- 
- static int mmap_handler(const struct perf_tool *tool __maybe_unused,
-@@ -173,9 +173,9 @@ static int machine__init_live(struct machine *machine, pid_t pid)
- 						  mmap_handler, machine, true);
- }
- 
--struct machine *machine__new_live(struct perf_env *host_env, bool kernel_maps, pid_t pid)
-+struct machine *machine__new_live(bool kernel_maps, pid_t pid)
- {
--	struct machine *machine = __machine__new_host(host_env, kernel_maps);
-+	struct machine *machine = __machine__new_host(kernel_maps);
- 
- 	if (!machine)
- 		return NULL;
-@@ -187,9 +187,9 @@ struct machine *machine__new_live(struct perf_env *host_env, bool kernel_maps, p
- 	return machine;
- }
- 
--struct machine *machine__new_kallsyms(struct perf_env *host_env)
-+struct machine *machine__new_kallsyms(void)
- {
--	struct machine *machine = machine__new_host(host_env);
-+	struct machine *machine = machine__new_host();
- 	/*
- 	 * FIXME:
- 	 * 1) We should switch to machine__load_kallsyms(), i.e. not explicitly
-diff --git a/tools/perf/util/machine.h b/tools/perf/util/machine.h
-index 67d517742fb6..3c62f60654ae 100644
---- a/tools/perf/util/machine.h
-+++ b/tools/perf/util/machine.h
-@@ -179,9 +179,31 @@ struct thread *machine__findnew_guest_code(struct machine *machine, pid_t pid);
- void machines__set_id_hdr_size(struct machines *machines, u16 id_hdr_size);
- void machines__set_comm_exec(struct machines *machines, bool comm_exec);
- 
--struct machine *machine__new_host(struct perf_env *host_env);
--struct machine *machine__new_kallsyms(struct perf_env *host_env);
--struct machine *machine__new_live(struct perf_env *host_env, bool kernel_maps, pid_t pid);
-+/**
-+ * machine__new_host() - Allocate and initialize a struct machine for the live
-+ *                       host with kernel maps populated.
-+ *
-+ * Return: Pointer to the newly allocated struct machine, or NULL on failure.
-+ */
-+struct machine *machine__new_host(void);
+diff --git a/tools/perf/util/evlist.c b/tools/perf/util/evlist.c
+index c2402e4791b6..4e641ccc176f 100644
+--- a/tools/perf/util/evlist.c
++++ b/tools/perf/util/evlist.c
+@@ -64,6 +64,7 @@
+ #include "pmus.h"
+ #include "record.h"
+ #include "sample.h"
++#include "session.h"
+ #include "stat.h"
+ #include "strbuf.h"
+ #include "string2.h"
+@@ -2941,11 +2942,14 @@ static bool evlist__disable_uniquify(struct evlist *evlist)
+ 			return false;
+ 		first = false;
+ 		if (counter->pmu) {
++			struct perf_pmus *pmus =
++				counter->pmu->pmus ?: perf_env__pmus(host_env());
 +
-+/**
-+ * machine__new_kallsyms() - Allocate and initialize a struct machine for the
-+ *                           live host and load /proc/kallsyms.
-+ *
-+ * Return: Pointer to the newly allocated struct machine, or NULL on failure.
-+ */
-+struct machine *machine__new_kallsyms(void);
+ 			/* Allow uniquify for uncore PMUs. */
+ 			if (!counter->pmu->is_core)
+ 				return false;
+ 			/* Keep hybrid event names uniquified for clarity. */
+-			if (perf_pmus__num_core_pmus() > 1)
++			if (perf_pmus__num_core_pmus(pmus) > 1)
+ 				return false;
+ 		}
+ 		last_pmu = counter->pmu;
+@@ -3006,3 +3010,10 @@ bool evlist__needs_bpf_sb_event(struct evlist *evlist)
+ 
+ 	return false;
+ }
 +
-+/**
-+ * machine__new_live() - Allocate and initialize a struct machine for live
-+ *                       inspection of @pid on the host.
-+ * @kernel_maps: Whether to create kernel maps on the machine.
-+ * @pid: Process ID whose mmap events should be synthesized.
-+ *
-+ * Return: Pointer to the newly allocated struct machine, or NULL on failure.
-+ */
-+struct machine *machine__new_live(bool kernel_maps, pid_t pid);
- int machine__init(struct machine *machine, const char *root_dir, pid_t pid);
- void machine__exit(struct machine *machine);
- void machine__delete_threads(struct machine *machine);
++struct perf_env *evlist__env(struct evlist *evlist)
++{
++	struct perf_session *session = evlist ? evlist__session(evlist) : NULL;
++
++	return session ? perf_session__env(session) : NULL;
++}
+diff --git a/tools/perf/util/evlist.h b/tools/perf/util/evlist.h
+index 0f380421e03d..fc32979e08b8 100644
+--- a/tools/perf/util/evlist.h
++++ b/tools/perf/util/evlist.h
+@@ -23,6 +23,7 @@
+ #include "rblist.h"
+ 
+ struct perf_cpu_map;
++struct perf_env;
+ struct perf_stat_config;
+ struct pollfd;
+ struct record_opts;
+@@ -684,5 +685,6 @@ void evlist__warn_user_requested_cpus(struct evlist *evlist, const char *cpu_lis
+ void evlist__uniquify_evsel_names(struct evlist *evlist, const struct perf_stat_config *config);
+ bool evlist__has_bpf_output(struct evlist *evlist);
+ bool evlist__needs_bpf_sb_event(struct evlist *evlist);
++struct perf_env *evlist__env(struct evlist *evlist);
+ 
+ #endif /* __PERF_EVLIST_H */
+diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
+index 72f34098e1e5..18c08766208e 100644
+--- a/tools/perf/util/evsel.c
++++ b/tools/perf/util/evsel.c
+@@ -2290,9 +2290,12 @@ bool __evsel__match(const struct evsel *evsel, u32 type, u64 config)
+ 		return true;
+ 	if (type != PERF_TYPE_HARDWARE && type != PERF_TYPE_HW_CACHE)
+ 		return false;
+-	if ((e_type == PERF_TYPE_HARDWARE || e_type == PERF_TYPE_HW_CACHE) &&
+-		perf_pmus__supports_extended_type())
+-		e_config &= PERF_HW_EVENT_MASK;
++	if (e_type == PERF_TYPE_HARDWARE || e_type == PERF_TYPE_HW_CACHE) {
++		struct perf_env *env = evsel__env((struct evsel *)evsel) ?: host_env();
++
++		if (perf_pmus__supports_extended_type(perf_env__pmus(env)))
++			e_config &= PERF_HW_EVENT_MASK;
++	}
+ 	if (e_type == type && e_config == config)
+ 		return true;
+ 	if (type == PERF_TYPE_HARDWARE && evsel->pmu && evsel->pmu->is_core &&
+@@ -4786,10 +4789,13 @@ void evsel__zero_per_pkg(struct evsel *evsel)
+  */
+ bool evsel__is_hybrid(const struct evsel *evsel)
+ {
++	struct perf_env *env;
++
+ 	if (!evsel->core.is_pmu_core)
+ 		return false;
+ 
+-	return perf_pmus__num_core_pmus() > 1;
++	env = evsel__env((struct evsel *)evsel) ?: host_env();
++	return perf_pmus__num_core_pmus(perf_env__pmus(env)) > 1;
+ }
+ 
+ struct evsel *evsel__leader(const struct evsel *evsel)
+diff --git a/tools/perf/util/kvm-stat-arch/kvm-stat-powerpc.c b/tools/perf/util/kvm-stat-arch/kvm-stat-powerpc.c
+index 315b24f9a592..d3435174106b 100644
+--- a/tools/perf/util/kvm-stat-arch/kvm-stat-powerpc.c
++++ b/tools/perf/util/kvm-stat-arch/kvm-stat-powerpc.c
+@@ -3,6 +3,7 @@
+ #include "../kvm-stat.h"
+ #include "../parse-events.h"
+ #include "../debug.h"
++#include "../env.h"
+ #include "../evsel.h"
+ #include "../evlist.h"
+ #include "../pmus.h"
+@@ -178,7 +179,7 @@ int __kvm_add_default_arch_event_powerpc(int *argc, const char **argv)
+ {
+ 	int j = *argc;
+ 
+-	if (!perf_pmus__have_event("trace_imc", "trace_cycles"))
++	if (!perf_pmus__have_event(perf_env__pmus(host_env()), "trace_imc", "trace_cycles"))
+ 		return -EINVAL;
+ 
+ 	argv[j++] = "-e";
+diff --git a/tools/perf/util/metricgroup.c b/tools/perf/util/metricgroup.c
+index c41cbc20b2e4..7beb9fc44aa5 100644
+--- a/tools/perf/util/metricgroup.c
++++ b/tools/perf/util/metricgroup.c
+@@ -297,8 +297,10 @@ static int setup_metric_events(const char *pmu, struct hashmap *ids,
+ 	const char *metric_id;
+ 	struct evsel *ev;
+ 	size_t ids_size, matched_events, i;
++	struct perf_pmus *pmus = perf_env__pmus(evlist__env(metric_evlist) ?: host_env());
+ 	bool all_pmus = !strcmp(pmu, "all") || !strcmp(pmu, "default_core") ||
+-			perf_pmus__num_core_pmus() == 1 || !is_pmu_core(pmu);
++			perf_pmus__num_core_pmus(pmus) == 1 ||
++			!is_pmu_core(pmu);
+ 
+ 	*out_metric_events = NULL;
+ 	ids_size = hashmap__size(ids);
+@@ -419,7 +421,7 @@ static int metricgroup__sys_event_iter(const struct pmu_metric *pm,
+ 		return 0;
+ 
+ 	/* Only process with the iterator if there is a a PMU that matches the ID. */
+-	pmu = perf_pmus__scan_for_uncore_id(pmu, pm->compat);
++	pmu = perf_pmus__scan_for_uncore_id(perf_env__pmus(host_env()), pmu, pm->compat);
+ 	return pmu ? d->fn(pm, table, d->data) : 0;
+ }
+ 
 diff --git a/tools/perf/util/parse-events.c b/tools/perf/util/parse-events.c
-index aada1ca55b45..e8eed9f9dbaa 100644
+index e8eed9f9dbaa..af8535ac9f62 100644
 --- a/tools/perf/util/parse-events.c
 +++ b/tools/perf/util/parse-events.c
-@@ -585,13 +585,8 @@ size_t default_breakpoint_len(void)
- #if defined(__i386__)
- 	static int len;
- 
--	if (len == 0) {
--		struct perf_env env = {};
--
--		perf_env__init(&env);
--		len = perf_env__kernel_is_64_bit(&env) ? sizeof(u64) : sizeof(long);
--		perf_env__exit(&env);
--	}
-+	if (len == 0)
-+		len = perf_env__kernel_is_64_bit(host_env()) ? sizeof(u64) : sizeof(long);
- 	return len;
- #elif defined(__aarch64__)
- 	return 4;
-diff --git a/tools/perf/util/probe-event.c b/tools/perf/util/probe-event.c
-index e3f8e3cd68c0..886e9b2604ad 100644
---- a/tools/perf/util/probe-event.c
-+++ b/tools/perf/util/probe-event.c
-@@ -74,14 +74,12 @@ int e_snprintf(char *str, size_t size, const char *format, ...)
- }
- 
- static struct machine *host_machine;
--static struct perf_env host_env;
- 
- /* Initialize symbol maps and path of vmlinux/modules */
- int init_probe_symbol_maps(bool user_only)
+@@ -174,7 +174,8 @@ static struct evsel *
+ __add_event(struct list_head *list, int *idx,
+ 	    struct perf_event_attr *attr,
+ 	    bool init_attr,
+-	    const char *name, const char *metric_id, struct perf_pmu *pmu,
++	    const char *name, const char *metric_id,
++	    struct perf_pmus *pmus, struct perf_pmu *pmu,
+ 	    struct list_head *config_terms, struct evsel *first_wildcard_match,
+ 	    struct perf_cpu_map *user_cpus, u64 alternate_hw_config)
  {
- 	int ret;
+@@ -224,7 +225,7 @@ __add_event(struct list_head *list, int *idx,
+ 	 * warnings won't be generated.
+ 	 */
+ 	if (!pmu)
+-		pmu = perf_pmus__find_by_attr(attr);
++		pmu = perf_pmus__find_by_attr(pmus, attr);
  
--	perf_env__init(&host_env);
- 	symbol_conf.allow_aliases = true;
- 	ret = symbol__init(NULL);
- 	if (ret < 0) {
-@@ -95,7 +93,7 @@ int init_probe_symbol_maps(bool user_only)
- 	if (symbol_conf.vmlinux_name)
- 		pr_debug("Use vmlinux: %s\n", symbol_conf.vmlinux_name);
- 
--	host_machine = machine__new_host(&host_env);
-+	host_machine = machine__new_host();
- 	if (!host_machine) {
- 		pr_debug("machine__new_host() failed.\n");
- 		symbol__exit();
-@@ -112,7 +110,6 @@ void exit_probe_symbol_maps(void)
- 	machine__delete(host_machine);
- 	host_machine = NULL;
- 	symbol__exit();
--	perf_env__exit(&host_env);
+ 	if (pmu) {
+ 		is_pmu_core = pmu->is_core;
+@@ -298,19 +299,21 @@ struct evsel *parse_events__add_event(int idx, struct perf_event_attr *attr,
+ 				      const char *name, const char *metric_id,
+ 				      struct perf_pmu *pmu)
+ {
++	struct perf_pmus *pmus = pmu && pmu->pmus ? pmu->pmus : perf_env__pmus(host_env());
++
+ 	return __add_event(/*list=*/NULL, &idx, attr, /*init_attr=*/false, name,
+-			   metric_id, pmu, /*config_terms=*/NULL,
++			   metric_id, pmus, pmu, /*config_terms=*/NULL,
+ 			   /*first_wildcard_match=*/NULL, /*cpu_list=*/NULL,
+ 			   /*alternate_hw_config=*/PERF_COUNT_HW_MAX);
  }
  
- static struct ref_reloc_sym *kernel_get_ref_reloc_sym(struct map **pmap)
-diff --git a/tools/perf/util/rwsem.h b/tools/perf/util/rwsem.h
-index 235bb63c92d0..260ecfcd1e66 100644
---- a/tools/perf/util/rwsem.h
-+++ b/tools/perf/util/rwsem.h
-@@ -18,6 +18,12 @@ context_lock_struct(rw_semaphore) {
- #endif
+-static int add_event(struct list_head *list, int *idx,
++static int add_event(struct list_head *list, struct parse_events_state *parse_state,
+ 		     struct perf_event_attr *attr, const char *name,
+ 		     const char *metric_id, struct list_head *config_terms,
+ 		     u64 alternate_hw_config)
+ {
+-	return __add_event(list, idx, attr, /*init_attr*/true, name, metric_id,
+-			   /*pmu=*/NULL, config_terms,
++	return __add_event(list, &parse_state->idx, attr, /*init_attr*/true, name, metric_id,
++			   parse_state->pmus, /*pmu=*/NULL, config_terms,
+ 			   /*first_wildcard_match=*/NULL, /*cpu_list=*/NULL,
+ 			   alternate_hw_config) ? 0 : -ENOMEM;
+ }
+@@ -415,7 +418,7 @@ int parse_events__decode_legacy_cache(const char *name, int extended_pmu_type, _
+ 		cache_result = PERF_COUNT_HW_CACHE_RESULT_ACCESS;
+ 
+ 	*config = cache_type | (cache_op << 8) | (cache_result << 16);
+-	if (perf_pmus__supports_extended_type())
++	if (perf_pmus__host_supports_extended_type())
+ 		*config |= (__u64)extended_pmu_type << PERF_PMU_TYPE_SHIFT;
+ 	return 0;
+ }
+@@ -694,7 +697,7 @@ int parse_events_add_breakpoint(struct parse_events_state *parse_state,
+ 
+ 	name = get_config_name(head_config);
+ 
+-	return add_event(list, &parse_state->idx, &attr, name, /*mertic_id=*/NULL,
++	return add_event(list, parse_state, &attr, name, /*mertic_id=*/NULL,
+ 			&config_terms, /*alternate_hw_config=*/PERF_COUNT_HW_MAX);
+ }
+ 
+@@ -1035,7 +1038,7 @@ static int config_term_pmu(struct perf_event_attr *attr,
+ 		if (!check_pmu_is_core(attr->type, term, parse_state->error))
+ 			return -EINVAL;
+ 		attr->config = term->val.num;
+-		if (perf_pmus__supports_extended_type())
++		if (perf_pmus__supports_extended_type(parse_state->pmus))
+ 			attr->config |= (__u64)attr->type << PERF_PMU_TYPE_SHIFT;
+ 		attr->type = PERF_TYPE_HARDWARE;
+ 		return 0;
+@@ -1060,7 +1063,7 @@ static int config_term_pmu(struct perf_event_attr *attr,
+ 		if (!check_pmu_is_core(attr->type, term, parse_state->error))
+ 			return -EINVAL;
+ 		attr->config = term->val.num;
+-		if (perf_pmus__supports_extended_type())
++		if (perf_pmus__supports_extended_type(parse_state->pmus))
+ 			attr->config |= (__u64)attr->type << PERF_PMU_TYPE_SHIFT;
+ 		attr->type = PERF_TYPE_HW_CACHE;
+ 		return 0;
+@@ -1435,7 +1438,7 @@ static int __parse_events_add_numeric(struct parse_events_state *parse_state,
+ 	attr.type = type;
+ 	attr.config = config;
+ 	if (extended_type && (type == PERF_TYPE_HARDWARE || type == PERF_TYPE_HW_CACHE)) {
+-		assert(perf_pmus__supports_extended_type());
++		assert(perf_pmus__supports_extended_type(parse_state->pmus));
+ 		attr.config |= (u64)extended_type << PERF_PMU_TYPE_SHIFT;
+ 	}
+ 
+@@ -1451,8 +1454,9 @@ static int __parse_events_add_numeric(struct parse_events_state *parse_state,
+ 	metric_id = get_config_metric_id(head_config);
+ 	cpus = get_config_cpu(head_config, parse_state->fake_pmu);
+ 	ret = __add_event(list, &parse_state->idx, &attr, /*init_attr*/true, name,
+-			metric_id, pmu, &config_terms, first_wildcard_match,
+-			cpus, /*alternate_hw_config=*/PERF_COUNT_HW_MAX) ? 0 : -ENOMEM;
++			metric_id, parse_state->pmus, pmu, &config_terms,
++			first_wildcard_match, cpus,
++			/*alternate_hw_config=*/PERF_COUNT_HW_MAX) ? 0 : -ENOMEM;
+ 	perf_cpu_map__put(cpus);
+ 	free_config_terms(&config_terms);
+ 	return ret;
+@@ -1468,7 +1472,7 @@ int parse_events_add_numeric(struct parse_events_state *parse_state,
+ 	bool found_supported = false;
+ 
+ 	/* Wildcards on numeric values are only supported by core PMUs. */
+-	if (wildcard && perf_pmus__supports_extended_type()) {
++	if (wildcard && perf_pmus__supports_extended_type(parse_state->pmus)) {
+ 		struct evsel *first_wildcard_match = NULL;
+ 		while ((pmu = perf_pmus__scan_core(pmu)) != NULL) {
+ 			int ret;
+@@ -1547,7 +1551,7 @@ static int parse_events_add_pmu(struct parse_events_state *parse_state,
+ 	if (!const_parsed_terms || list_empty(&const_parsed_terms->terms)) {
+ 		evsel = __add_event(list, &parse_state->idx, &attr,
+ 				    /*init_attr=*/true, /*name=*/NULL,
+-				    /*metric_id=*/NULL, pmu,
++				    /*metric_id=*/NULL, parse_state->pmus, pmu,
+ 				    /*config_terms=*/NULL, first_wildcard_match,
+ 				    /*cpu_list=*/NULL, alternate_hw_config);
+ 		return evsel ? 0 : -ENOMEM;
+@@ -1616,7 +1620,7 @@ static int parse_events_add_pmu(struct parse_events_state *parse_state,
+ 	term_cpu = get_config_cpu(&parsed_terms, parse_state->fake_pmu);
+ 	evsel = __add_event(list, &parse_state->idx, &attr, /*init_attr=*/true,
+ 			    get_config_name(&parsed_terms),
+-			    get_config_metric_id(&parsed_terms), pmu,
++			    get_config_metric_id(&parsed_terms), parse_state->pmus, pmu,
+ 			    &config_terms, first_wildcard_match, term_cpu, alternate_hw_config);
+ 	perf_cpu_map__put(term_cpu);
+ 	if (!evsel) {
+@@ -1688,7 +1692,8 @@ int parse_events_multi_pmu_add(struct parse_events_state *parse_state,
+ 
+ 	INIT_LIST_HEAD(list);
+ 
+-	while ((pmu = perf_pmus__scan_for_event(pmu, event_name)) != NULL) {
++	while ((pmu = perf_pmus__scan_for_event(parse_state->pmus,
++						pmu, event_name)) != NULL) {
+ 
+ 		if (parse_events__filter_pmu(parse_state, pmu))
+ 			continue;
+@@ -1766,7 +1771,8 @@ int parse_events_multi_pmu_add_or_add_pmu(struct parse_events_state *parse_state
+ 
+ 	pmu = NULL;
+ 	/* Failed to add, try wildcard expansion of event_or_pmu as a PMU name. */
+-	while ((pmu = perf_pmus__scan_matching_wildcard(pmu, event_or_pmu)) != NULL) {
++	while ((pmu = perf_pmus__scan_matching_wildcard(parse_state->pmus,
++							pmu, event_or_pmu)) != NULL) {
+ 
+ 		if (parse_events__filter_pmu(parse_state, pmu))
+ 			continue;
+@@ -1991,6 +1997,7 @@ int parse_events_terms(struct parse_events_terms *terms, const char *str)
+ {
+ 	struct parse_events_state parse_state = {
+ 		.terms  = NULL,
++		.pmus   = perf_env__pmus(host_env()),
+ 		.stoken = PE_START_TERMS,
+ 	};
+ 	int ret;
+@@ -2323,6 +2330,7 @@ int __parse_events(struct evlist *evlist, const char *str,
+ 		.list			= LIST_HEAD_INIT(parse_state.list),
+ 		.idx			= evlist__nr_entries(evlist),
+ 		.error			= err,
++		.pmus			= perf_env__pmus(evlist__env(evlist) ?: host_env()),
+ 		.stoken			= PE_START_EVENTS,
+ 		.fake_pmu		= fake_pmu,
+ 		.fake_tp		= fake_tp,
+diff --git a/tools/perf/util/parse-events.h b/tools/perf/util/parse-events.h
+index e8f8cdfd1052..8df8e3cb69fe 100644
+--- a/tools/perf/util/parse-events.h
++++ b/tools/perf/util/parse-events.h
+@@ -18,6 +18,7 @@ struct parse_events_error;
+ 
+ struct option;
+ struct perf_pmu;
++struct perf_pmus;
+ struct strbuf;
+ 
+ const char *event_type(size_t type);
+@@ -156,6 +157,8 @@ struct parse_events_state {
+ 	struct parse_events_error *error;
+ 	/* Holds returned terms for term parsing. */
+ 	struct parse_events_terms *terms;
++	/* The PMUs to search during parsing. */
++	struct perf_pmus	  *pmus;
+ 	/* Start token. */
+ 	int			   stoken;
+ 	/* Use the fake PMU marker for testing. */
+diff --git a/tools/perf/util/perf-regs-arch/perf_regs_x86.c b/tools/perf/util/perf-regs-arch/perf_regs_x86.c
+index ea1d402b0893..2d80f119629a 100644
+--- a/tools/perf/util/perf-regs-arch/perf_regs_x86.c
++++ b/tools/perf/util/perf-regs-arch/perf_regs_x86.c
+@@ -9,6 +9,7 @@
+ #include <linux/zalloc.h>
+ 
+ #include "../debug.h"
++#include "../env.h"
+ #include "../event.h"
+ #include "../pmu.h"
+ #include "../pmus.h"
+@@ -248,6 +249,7 @@ static uint64_t __arch__reg_mask(u64 sample_type, u64 mask, bool has_simd_regs)
+ 		.exclude_kernel			= 1,
+ 		.sample_simd_regs_enabled	= has_simd_regs,
+ 	};
++	struct perf_pmus *pmus = perf_env__pmus(host_env());
+ 	int fd;
+ 	/*
+ 	 * In an unnamed union, init it here to build on older gcc versions
+@@ -258,7 +260,7 @@ static uint64_t __arch__reg_mask(u64 sample_type, u64 mask, bool has_simd_regs)
+ 	else
+ 		attr.sample_regs_user = mask;
+ 
+-	if (perf_pmus__num_core_pmus() > 1) {
++	if (perf_pmus__num_core_pmus(pmus) > 1) {
+ 		struct perf_pmu *pmu = NULL;
+ 		__u64 type = PERF_TYPE_RAW;
+ 
+@@ -512,6 +514,7 @@ __support_simd_reg_class(uint64_t sample_type, uint16_t qwords,
+ 		.exclude_kernel			= 1,
+ 		.sample_simd_regs_enabled	= 1,
+ 	};
++	struct perf_pmus *pmus = perf_env__pmus(host_env());
+ 	int fd;
+ 
+ 	attr.sample_period = 1;
+@@ -530,7 +533,7 @@ __support_simd_reg_class(uint64_t sample_type, uint16_t qwords,
+ 			attr.sample_simd_pred_reg_user = PERF_X86_SIMD_PRED_MASK;
+ 	}
+ 
+-	if (perf_pmus__num_core_pmus() > 1) {
++	if (perf_pmus__num_core_pmus(pmus) > 1) {
+ 		__u64 type = perf_pmus__find_core_pmu()->type;
+ 
+ 		attr.config |= type << PERF_PMU_TYPE_SHIFT;
+diff --git a/tools/perf/util/pmu.c b/tools/perf/util/pmu.c
+index ff2b33b45c73..9735ff8a8012 100644
+--- a/tools/perf/util/pmu.c
++++ b/tools/perf/util/pmu.c
+@@ -1564,7 +1564,8 @@ static int pmu_config_term(const struct perf_pmu *pmu,
+ 			assert(term->val.num < PERF_COUNT_HW_MAX);
+ 			assert(pmu->is_core);
+ 			attr->config = term->val.num;
+-			if (perf_pmus__supports_extended_type())
++			if (pmu->pmus ? perf_pmus__supports_extended_type(pmu->pmus)
++				      : perf_pmus__host_supports_extended_type())
+ 				attr->config |= (__u64)pmu->type << PERF_PMU_TYPE_SHIFT;
+ 			attr->type = PERF_TYPE_HARDWARE;
+ 			break;
+@@ -1582,7 +1583,8 @@ static int pmu_config_term(const struct perf_pmu *pmu,
+ 			assert((term->val.num & ~0xFFFFFF) == 0);
+ 			assert(pmu->is_core);
+ 			attr->config = term->val.num;
+-			if (perf_pmus__supports_extended_type())
++			if (pmu->pmus ? perf_pmus__supports_extended_type(pmu->pmus)
++				      : perf_pmus__host_supports_extended_type())
+ 				attr->config |= (__u64)pmu->type << PERF_PMU_TYPE_SHIFT;
+ 			attr->type = PERF_TYPE_HW_CACHE;
+ 			break;
+@@ -2121,7 +2123,8 @@ bool perf_pmu__supports_legacy_cache(const struct perf_pmu *pmu)
+ 
+ bool perf_pmu__auto_merge_stats(const struct perf_pmu *pmu)
+ {
+-	return !pmu->is_core || perf_pmus__num_core_pmus() == 1;
++	return !pmu->is_core ||
++	       perf_pmus__num_core_pmus(pmu->pmus ?: perf_env__pmus(host_env())) == 1;
+ }
+ 
+ bool perf_pmu__have_event(struct perf_pmu *pmu, const char *name)
+diff --git a/tools/perf/util/pmu.h b/tools/perf/util/pmu.h
+index ea55882ce670..7605c3859337 100644
+--- a/tools/perf/util/pmu.h
++++ b/tools/perf/util/pmu.h
+@@ -17,6 +17,7 @@ struct evsel_config_term;
+ struct hashmap;
+ struct perf_cpu_map;
+ struct perf_env;
++struct perf_pmus;
+ struct print_callbacks;
+ 
+ enum {
+@@ -163,6 +164,8 @@ struct perf_pmu {
+ 	bool sysfs_aliases_loaded;
+ 	/** @from_env: Was the PMU reconstructed from a perf_env header? */
+ 	bool from_env;
++	/** @pmus: The PMU collection this PMU belongs to. */
++	struct perf_pmus *pmus;
+ 	/**
+ 	 * @cpu_aliases_added: Have all json events table entries for the PMU
+ 	 * been added?
+diff --git a/tools/perf/util/pmus.c b/tools/perf/util/pmus.c
+index 03d79ec5037f..bc0cfd574c6d 100644
+--- a/tools/perf/util/pmus.c
++++ b/tools/perf/util/pmus.c
+@@ -14,6 +14,7 @@
+ #include "cpumap.h"
+ #include "debug.h"
+ #include "drm_pmu.h"
++#include "env.h"
+ #include "evsel.h"
+ #include "pmus.h"
+ #include "pmu.h"
+@@ -38,8 +39,6 @@
+  *             are captured under other_pmus. PMUs belonging to other_pmus
+  *             must have pmu->is_core=0 but pmu->is_uncore could be 0 or 1.
+  */
+-static LIST_HEAD(core_pmus);
+-static LIST_HEAD(other_pmus);
+ enum perf_tool_pmu_type {
+ 	PERF_TOOL_PMU_TYPE_PE_CORE,
+ 	PERF_TOOL_PMU_TYPE_PE_OTHER,
+@@ -59,9 +58,8 @@ enum perf_tool_pmu_type {
+ 					PERF_TOOL_PMU_TYPE_HWMON_MASK | \
+ 					PERF_TOOL_PMU_TYPE_DRM_MASK)
  };
+-static unsigned int read_pmu_types;
  
-+#if RWS_ERRORCHECK
-+#define __PERF_RWSEM_INITIALIZER { .mtx = { .lock = __PERF_MUTEX_INITIALIZER } }
-+#else
-+#define __PERF_RWSEM_INITIALIZER { .lock = PTHREAD_RWLOCK_INITIALIZER }
-+#endif
+-static void pmu_read_sysfs(unsigned int to_read_pmus);
++static void pmu_read_sysfs(struct perf_pmus *pmus, unsigned int to_read_pmus);
+ 
+ size_t pmu_name_len_no_suffix(const char *str)
+ {
+@@ -132,33 +130,59 @@ int pmu_name_cmp(const char *lhs_pmu_name, const char *rhs_pmu_name)
+ 	return lhs_num < rhs_num ? -1 : (lhs_num > rhs_num ? 1 : 0);
+ }
+ 
+-void perf_pmus__destroy(void)
++void perf_pmus__init(struct perf_pmus *pmus)
++{
++	INIT_LIST_HEAD(&pmus->core_pmus);
++	INIT_LIST_HEAD(&pmus->other_pmus);
++	pmus->read_pmu_types = 0;
++	pmus->num_core_pmus = 0;
++	pmus->extended_type = PERF_PMUS_EXTENDED_TYPE_UNKNOWN;
++	mutex_init(&pmus->lock);
++}
 +
- int init_rwsem(struct rw_semaphore *sem);
- int exit_rwsem(struct rw_semaphore *sem);
++void perf_pmus__clear(struct perf_pmus *pmus)
+ {
+ 	struct perf_pmu *pmu, *tmp;
  
+-	list_for_each_entry_safe(pmu, tmp, &core_pmus, list) {
+-		list_del(&pmu->list);
++	if (!pmus->core_pmus.next || !pmus->other_pmus.next) {
++		INIT_LIST_HEAD(&pmus->core_pmus);
++		INIT_LIST_HEAD(&pmus->other_pmus);
++	} else {
++		list_for_each_entry_safe(pmu, tmp, &pmus->core_pmus, list) {
++			list_del(&pmu->list);
+ 
+-		perf_pmu__delete(pmu);
+-	}
+-	list_for_each_entry_safe(pmu, tmp, &other_pmus, list) {
+-		list_del(&pmu->list);
++			perf_pmu__delete(pmu);
++		}
++		list_for_each_entry_safe(pmu, tmp, &pmus->other_pmus, list) {
++			list_del(&pmu->list);
+ 
+-		perf_pmu__delete(pmu);
++			perf_pmu__delete(pmu);
++		}
+ 	}
+-	read_pmu_types = 0;
++	pmus->read_pmu_types = 0;
++	pmus->num_core_pmus = 0;
++	pmus->extended_type = PERF_PMUS_EXTENDED_TYPE_UNKNOWN;
+ }
+ 
+-static struct perf_pmu *pmu_find(const char *name)
++void perf_pmus__exit(struct perf_pmus *pmus)
++{
++	if (!pmus->core_pmus.next || !pmus->other_pmus.next)
++		return;
++
++	perf_pmus__clear(pmus);
++	mutex_destroy(&pmus->lock);
++}
++
++static struct perf_pmu *pmu_find(struct perf_pmus *pmus, const char *name)
+ {
+ 	struct perf_pmu *pmu;
+ 
+-	list_for_each_entry(pmu, &core_pmus, list) {
++	list_for_each_entry(pmu, &pmus->core_pmus, list) {
+ 		if (!strcmp(pmu->name, name) ||
+ 		    (pmu->alias_name && !strcmp(pmu->alias_name, name)))
+ 			return pmu;
+ 	}
+-	list_for_each_entry(pmu, &other_pmus, list) {
++	list_for_each_entry(pmu, &pmus->other_pmus, list) {
+ 		if (!strcmp(pmu->name, name) ||
+ 		    (pmu->alias_name && !strcmp(pmu->alias_name, name)))
+ 			return pmu;
+@@ -167,7 +191,7 @@ static struct perf_pmu *pmu_find(const char *name)
+ 	return NULL;
+ }
+ 
+-struct perf_pmu *perf_pmus__find(const char *name)
++static struct perf_pmu *__perf_pmus__find(struct perf_pmus *pmus, const char *name)
+ {
+ 	struct perf_pmu *pmu;
+ 	int dirfd;
+@@ -181,24 +205,26 @@ struct perf_pmu *perf_pmus__find(const char *name)
+ 	 * so we keep us from multiple reading/parsing
+ 	 * the pmu format definitions.
+ 	 */
+-	pmu = pmu_find(name);
++	pmu = pmu_find(pmus, name);
+ 	if (pmu)
+ 		return pmu;
+ 
+-	if (read_pmu_types == PERF_TOOL_PMU_TYPE_ALL_MASK)
++	if (pmus->read_pmu_types == PERF_TOOL_PMU_TYPE_ALL_MASK)
+ 		return NULL;
+ 
+ 	core_pmu = is_pmu_core(name);
+-	if (core_pmu && (read_pmu_types & PERF_TOOL_PMU_TYPE_PE_CORE_MASK))
++	if (core_pmu && (pmus->read_pmu_types & PERF_TOOL_PMU_TYPE_PE_CORE_MASK))
+ 		return NULL;
+ 
+ 	dirfd = perf_pmu__event_source_devices_fd();
+-	pmu = perf_pmu__lookup(core_pmu ? &core_pmus : &other_pmus, dirfd, name,
++	pmu = perf_pmu__lookup(core_pmu ? &pmus->core_pmus : &pmus->other_pmus, dirfd, name,
+ 			       /*eager_load=*/false);
+ 	close(dirfd);
+ 
+-	if (pmu)
++	if (pmu) {
++		pmu->pmus = pmus;
+ 		return pmu;
++	}
+ 
+ 	/* Looking up an individual perf event PMU failed, check if a tool PMU should be read. */
+ 	if (!strncmp(name, "hwmon_", 6))
+@@ -209,8 +235,8 @@ struct perf_pmu *perf_pmus__find(const char *name)
+ 		to_read_pmus |= PERF_TOOL_PMU_TYPE_TOOL_MASK;
+ 
+ 	if (to_read_pmus) {
+-		pmu_read_sysfs(to_read_pmus);
+-		pmu = pmu_find(name);
++		pmu_read_sysfs(pmus, to_read_pmus);
++		pmu = pmu_find(pmus, name);
+ 		if (pmu)
+ 			return pmu;
+ 	}
+@@ -218,11 +244,16 @@ struct perf_pmu *perf_pmus__find(const char *name)
+ 	to_read_pmus = PERF_TOOL_PMU_TYPE_PE_CORE_MASK;
+ 	if (!core_pmu)
+ 		to_read_pmus |= PERF_TOOL_PMU_TYPE_PE_OTHER_MASK;
+-	pmu_read_sysfs(to_read_pmus);
+-	return pmu_find(name);
++	pmu_read_sysfs(pmus, to_read_pmus);
++	return pmu_find(pmus, name);
+ }
+ 
+-static struct perf_pmu *perf_pmu__find2(int dirfd, const char *name)
++struct perf_pmu *perf_pmus__find(const char *name)
++{
++	return __perf_pmus__find(perf_env__pmus(host_env()), name);
++}
++
++static struct perf_pmu *perf_pmu__find2(struct perf_pmus *pmus, int dirfd, const char *name)
+ {
+ 	struct perf_pmu *pmu;
+ 	bool core_pmu;
+@@ -232,19 +263,22 @@ static struct perf_pmu *perf_pmu__find2(int dirfd, const char *name)
+ 	 * so we keep us from multiple reading/parsing
+ 	 * the pmu format definitions.
+ 	 */
+-	pmu = pmu_find(name);
++	pmu = pmu_find(pmus, name);
+ 	if (pmu)
+ 		return pmu;
+ 
+-	if (read_pmu_types == PERF_TOOL_PMU_TYPE_ALL_MASK)
++	if (pmus->read_pmu_types == PERF_TOOL_PMU_TYPE_ALL_MASK)
+ 		return NULL;
+ 
+ 	core_pmu = is_pmu_core(name);
+-	if (core_pmu && (read_pmu_types & PERF_TOOL_PMU_TYPE_PE_CORE_MASK))
++	if (core_pmu && (pmus->read_pmu_types & PERF_TOOL_PMU_TYPE_PE_CORE_MASK))
+ 		return NULL;
+ 
+-	return perf_pmu__lookup(core_pmu ? &core_pmus : &other_pmus, dirfd, name,
+-				/*eager_load=*/false);
++	pmu = perf_pmu__lookup(core_pmu ? &pmus->core_pmus : &pmus->other_pmus, dirfd, name,
++			       /*eager_load=*/false);
++	if (pmu)
++		pmu->pmus = pmus;
++	return pmu;
+ }
+ 
+ static int pmus_cmp(void *priv __maybe_unused,
+@@ -257,11 +291,11 @@ static int pmus_cmp(void *priv __maybe_unused,
+ }
+ 
+ /* Add all pmus in sysfs to pmu list: */
+-static void pmu_read_sysfs(unsigned int to_read_types)
++static void pmu_read_sysfs(struct perf_pmus *pmus, unsigned int to_read_types)
+ {
+-	struct perf_pmu *tool_pmu;
++	struct perf_pmu *pmu, *tool_pmu;
+ 
+-	if ((read_pmu_types & to_read_types) == to_read_types) {
++	if ((pmus->read_pmu_types & to_read_types) == to_read_types) {
+ 		/* All requested PMU types have been read. */
+ 		return;
+ 	}
+@@ -282,60 +316,68 @@ static void pmu_read_sysfs(unsigned int to_read_types)
+ 				continue;
+ 			if (core_only && !is_pmu_core(dent->d_name))
+ 				continue;
+-			/* add to static LIST_HEAD(core_pmus) or LIST_HEAD(other_pmus): */
+-			perf_pmu__find2(fd, dent->d_name);
++			/* add to core_pmus or other_pmus: */
++			perf_pmu__find2(pmus, fd, dent->d_name);
+ 		}
+ 
+ 		close(fd);
+ 	}
+ skip_pe_pmus:
+-	if ((to_read_types & PERF_TOOL_PMU_TYPE_PE_CORE_MASK) && list_empty(&core_pmus)) {
+-		if (!perf_pmu__create_placeholder_core_pmu(&core_pmus))
++	if ((to_read_types & PERF_TOOL_PMU_TYPE_PE_CORE_MASK) && list_empty(&pmus->core_pmus)) {
++		pmu = perf_pmu__create_placeholder_core_pmu(&pmus->core_pmus);
++		if (!pmu)
+ 			pr_err("Failure to set up any core PMUs\n");
++		else
++			pmu->pmus = pmus;
+ 	}
+-	list_sort(NULL, &core_pmus, pmus_cmp);
++	list_sort(NULL, &pmus->core_pmus, pmus_cmp);
+ 
+ 	if ((to_read_types & PERF_TOOL_PMU_TYPE_TOOL_MASK) != 0 &&
+-	    (read_pmu_types & PERF_TOOL_PMU_TYPE_TOOL_MASK) == 0) {
++	    (pmus->read_pmu_types & PERF_TOOL_PMU_TYPE_TOOL_MASK) == 0) {
+ 		tool_pmu = tool_pmu__new();
+-		if (tool_pmu)
+-			list_add_tail(&tool_pmu->list, &other_pmus);
++		if (tool_pmu) {
++			tool_pmu->pmus = pmus;
++			list_add_tail(&tool_pmu->list, &pmus->other_pmus);
++		}
+ 	}
+ 	if ((to_read_types & PERF_TOOL_PMU_TYPE_HWMON_MASK) != 0 &&
+-	    (read_pmu_types & PERF_TOOL_PMU_TYPE_HWMON_MASK) == 0)
+-		perf_pmus__read_hwmon_pmus(&other_pmus);
++	    (pmus->read_pmu_types & PERF_TOOL_PMU_TYPE_HWMON_MASK) == 0)
++		perf_pmus__read_hwmon_pmus(&pmus->other_pmus);
+ 
+ 	if ((to_read_types & PERF_TOOL_PMU_TYPE_DRM_MASK) != 0 &&
+-	    (read_pmu_types & PERF_TOOL_PMU_TYPE_DRM_MASK) == 0)
+-		perf_pmus__read_drm_pmus(&other_pmus);
++	    (pmus->read_pmu_types & PERF_TOOL_PMU_TYPE_DRM_MASK) == 0)
++		perf_pmus__read_drm_pmus(&pmus->other_pmus);
++
++	list_for_each_entry(pmu, &pmus->other_pmus, list)
++		pmu->pmus = pmus;
+ 
+-	list_sort(NULL, &other_pmus, pmus_cmp);
++	list_sort(NULL, &pmus->other_pmus, pmus_cmp);
+ 
+-	read_pmu_types |= to_read_types;
++	pmus->read_pmu_types |= to_read_types;
+ }
+ 
+-static struct perf_pmu *__perf_pmus__find_by_type(unsigned int type)
++static struct perf_pmu *__perf_pmus__find_by_type(struct perf_pmus *pmus, unsigned int type)
+ {
+ 	struct perf_pmu *pmu;
+ 
+-	list_for_each_entry(pmu, &core_pmus, list) {
++	list_for_each_entry(pmu, &pmus->core_pmus, list) {
+ 		if (pmu->type == type)
+ 			return pmu;
+ 	}
+ 
+-	list_for_each_entry(pmu, &other_pmus, list) {
++	list_for_each_entry(pmu, &pmus->other_pmus, list) {
+ 		if (pmu->type == type)
+ 			return pmu;
+ 	}
+ 	return NULL;
+ }
+ 
+-struct perf_pmu *perf_pmus__find_by_type(unsigned int type)
++static struct perf_pmu *pmu_find_by_type(struct perf_pmus *pmus, unsigned int type)
+ {
+ 	unsigned int to_read_pmus;
+-	struct perf_pmu *pmu = __perf_pmus__find_by_type(type);
++	struct perf_pmu *pmu = __perf_pmus__find_by_type(pmus, type);
+ 
+-	if (pmu || (read_pmu_types == PERF_TOOL_PMU_TYPE_ALL_MASK))
++	if (pmu || (pmus->read_pmu_types == PERF_TOOL_PMU_TYPE_ALL_MASK))
+ 		return pmu;
+ 
+ 	if (type >= PERF_PMU_TYPE_PE_START && type <= PERF_PMU_TYPE_PE_END) {
+@@ -348,48 +390,64 @@ struct perf_pmu *perf_pmus__find_by_type(unsigned int type)
+ 	} else {
+ 		to_read_pmus = PERF_TOOL_PMU_TYPE_TOOL_MASK;
+ 	}
+-	pmu_read_sysfs(to_read_pmus);
+-	pmu = __perf_pmus__find_by_type(type);
++	pmu_read_sysfs(pmus, to_read_pmus);
++	pmu = __perf_pmus__find_by_type(pmus, type);
+ 	return pmu;
+ }
+ 
++struct perf_pmu *perf_pmus__find_by_type(unsigned int type)
++{
++	return pmu_find_by_type(perf_env__pmus(host_env()), type);
++}
++
+ /*
+  * pmu iterator: If pmu is NULL, we start at the begin, otherwise return the
+  * next pmu. Returns NULL on end.
+  */
+-struct perf_pmu *perf_pmus__scan(struct perf_pmu *pmu)
++static struct perf_pmu *pmu_scan(struct perf_pmus *pmus, struct perf_pmu *pmu)
+ {
+ 	bool use_core_pmus = !pmu || pmu->is_core;
+ 
+ 	if (!pmu) {
+-		pmu_read_sysfs(PERF_TOOL_PMU_TYPE_ALL_MASK);
+-		pmu = list_prepare_entry(pmu, &core_pmus, list);
++		pmu_read_sysfs(pmus, PERF_TOOL_PMU_TYPE_ALL_MASK);
++		pmu = list_prepare_entry(pmu, &pmus->core_pmus, list);
+ 	}
+ 	if (use_core_pmus) {
+-		list_for_each_entry_continue(pmu, &core_pmus, list)
++		list_for_each_entry_continue(pmu, &pmus->core_pmus, list)
+ 			return pmu;
+ 
+ 		pmu = NULL;
+-		pmu = list_prepare_entry(pmu, &other_pmus, list);
++		pmu = list_prepare_entry(pmu, &pmus->other_pmus, list);
+ 	}
+-	list_for_each_entry_continue(pmu, &other_pmus, list)
++	list_for_each_entry_continue(pmu, &pmus->other_pmus, list)
+ 		return pmu;
+ 	return NULL;
+ }
+ 
+-struct perf_pmu *perf_pmus__scan_core(struct perf_pmu *pmu)
++struct perf_pmu *perf_pmus__scan(struct perf_pmu *pmu)
++{
++	return pmu_scan(perf_env__pmus(host_env()), pmu);
++}
++
++static struct perf_pmu *pmu_scan_core(struct perf_pmus *pmus, struct perf_pmu *pmu)
+ {
+ 	if (!pmu) {
+-		pmu_read_sysfs(PERF_TOOL_PMU_TYPE_PE_CORE_MASK);
+-		return list_first_entry_or_null(&core_pmus, typeof(*pmu), list);
++		pmu_read_sysfs(pmus, PERF_TOOL_PMU_TYPE_PE_CORE_MASK);
++		return list_first_entry_or_null(&pmus->core_pmus, typeof(*pmu), list);
+ 	}
+-	list_for_each_entry_continue(pmu, &core_pmus, list)
++	list_for_each_entry_continue(pmu, &pmus->core_pmus, list)
+ 		return pmu;
+ 
+ 	return NULL;
+ }
+ 
+-struct perf_pmu *perf_pmus__scan_for_event(struct perf_pmu *pmu, const char *event)
++struct perf_pmu *perf_pmus__scan_core(struct perf_pmu *pmu)
++{
++	return pmu_scan_core(perf_env__pmus(host_env()), pmu);
++}
++
++struct perf_pmu *perf_pmus__scan_for_event(struct perf_pmus *pmus,
++					   struct perf_pmu *pmu, const char *event)
+ {
+ 	bool use_core_pmus = !pmu || pmu->is_core;
+ 
+@@ -413,22 +471,23 @@ struct perf_pmu *perf_pmus__scan_for_event(struct perf_pmu *pmu, const char *eve
+ 		if (strlen(event) > 4 && strncmp("drm-", event, 4) == 0)
+ 			to_read_pmus |= PERF_TOOL_PMU_TYPE_DRM_MASK;
+ 
+-		pmu_read_sysfs(to_read_pmus);
+-		pmu = list_prepare_entry(pmu, &core_pmus, list);
++		pmu_read_sysfs(pmus, to_read_pmus);
++		pmu = list_prepare_entry(pmu, &pmus->core_pmus, list);
+ 	}
+ 	if (use_core_pmus) {
+-		list_for_each_entry_continue(pmu, &core_pmus, list)
++		list_for_each_entry_continue(pmu, &pmus->core_pmus, list)
+ 			return pmu;
+ 
+ 		pmu = NULL;
+-		pmu = list_prepare_entry(pmu, &other_pmus, list);
++		pmu = list_prepare_entry(pmu, &pmus->other_pmus, list);
+ 	}
+-	list_for_each_entry_continue(pmu, &other_pmus, list)
++	list_for_each_entry_continue(pmu, &pmus->other_pmus, list)
+ 		return pmu;
+ 	return NULL;
+ }
+ 
+-struct perf_pmu *perf_pmus__scan_matching_wildcard(struct perf_pmu *pmu, const char *wildcard)
++struct perf_pmu *perf_pmus__scan_matching_wildcard(struct perf_pmus *pmus,
++						   struct perf_pmu *pmu, const char *wildcard)
+ {
+ 	bool use_core_pmus = !pmu || pmu->is_core;
+ 
+@@ -457,33 +516,33 @@ struct perf_pmu *perf_pmus__scan_matching_wildcard(struct perf_pmu *pmu, const c
+ 			to_read_pmus |= PERF_TOOL_PMU_TYPE_HWMON_MASK;
+ 		}
+ 
+-		pmu_read_sysfs(to_read_pmus);
+-		pmu = list_prepare_entry(pmu, &core_pmus, list);
++		pmu_read_sysfs(pmus, to_read_pmus);
++		pmu = list_prepare_entry(pmu, &pmus->core_pmus, list);
+ 	}
+ 	if (use_core_pmus) {
+-		list_for_each_entry_continue(pmu, &core_pmus, list) {
++		list_for_each_entry_continue(pmu, &pmus->core_pmus, list) {
+ 			if (perf_pmu__wildcard_match(pmu, wildcard))
+ 				return pmu;
+ 		}
+ 		pmu = NULL;
+-		pmu = list_prepare_entry(pmu, &other_pmus, list);
++		pmu = list_prepare_entry(pmu, &pmus->other_pmus, list);
+ 	}
+-	list_for_each_entry_continue(pmu, &other_pmus, list) {
++	list_for_each_entry_continue(pmu, &pmus->other_pmus, list) {
+ 		if (perf_pmu__wildcard_match(pmu, wildcard))
+ 			return pmu;
+ 	}
+ 	return NULL;
+ }
+ 
+-static struct perf_pmu *perf_pmus__scan_skip_duplicates(struct perf_pmu *pmu)
++static struct perf_pmu *pmu_scan_skip_duplicates(struct perf_pmus *pmus, struct perf_pmu *pmu)
+ {
+ 	bool use_core_pmus = !pmu || pmu->is_core;
+ 	int last_pmu_name_len = 0;
+ 	const char *last_pmu_name = (pmu && pmu->name) ? pmu->name : "";
+ 
+ 	if (!pmu) {
+-		pmu_read_sysfs(PERF_TOOL_PMU_TYPE_ALL_MASK);
+-		pmu = list_prepare_entry(pmu, &core_pmus, list);
++		pmu_read_sysfs(pmus, PERF_TOOL_PMU_TYPE_ALL_MASK);
++		pmu = list_prepare_entry(pmu, &pmus->core_pmus, list);
+ 	} else
+ 		last_pmu_name_len = pmu_name_len_no_suffix(pmu->name ?: "");
+ 
+@@ -493,13 +552,13 @@ static struct perf_pmu *perf_pmus__scan_skip_duplicates(struct perf_pmu *pmu)
+ 		 * may differ only by a suffix but have different events, so
+ 		 * they are never duplicates.
+ 		 */
+-		list_for_each_entry_continue(pmu, &core_pmus, list)
++		list_for_each_entry_continue(pmu, &pmus->core_pmus, list)
+ 			return pmu;
+ 
+ 		pmu = NULL;
+-		pmu = list_prepare_entry(pmu, &other_pmus, list);
++		pmu = list_prepare_entry(pmu, &pmus->other_pmus, list);
+ 	}
+-	list_for_each_entry_continue(pmu, &other_pmus, list) {
++	list_for_each_entry_continue(pmu, &pmus->other_pmus, list) {
+ 		int pmu_name_len = pmu_name_len_no_suffix(pmu->name ?: "");
+ 
+ 		if (last_pmu_name_len == pmu_name_len &&
+@@ -511,27 +570,28 @@ static struct perf_pmu *perf_pmus__scan_skip_duplicates(struct perf_pmu *pmu)
+ 	return NULL;
+ }
+ 
+-struct perf_pmu *perf_pmus__scan_for_uncore_id(struct perf_pmu *pmu, const char *compat)
++struct perf_pmu *perf_pmus__scan_for_uncore_id(struct perf_pmus *pmus,
++					       struct perf_pmu *pmu, const char *compat)
+ {
+ 	if (!pmu) {
+ 		/* Only uncore PMUs can have identifiers. */
+ 		unsigned int to_read_pmus = PERF_TOOL_PMU_TYPE_PE_OTHER_MASK;
+ 
+-		pmu_read_sysfs(to_read_pmus);
+-		pmu = list_prepare_entry(pmu, &other_pmus, list);
++		pmu_read_sysfs(pmus, to_read_pmus);
++		pmu = list_prepare_entry(pmu, &pmus->other_pmus, list);
+ 	}
+-	list_for_each_entry_continue(pmu, &other_pmus, list) {
++	list_for_each_entry_continue(pmu, &pmus->other_pmus, list) {
+ 		if (pmu->id && pmu_uncore_identifier_match(compat, pmu->id))
+ 			return pmu;
+ 	}
+ 	return NULL;
+ }
+ 
+-const struct perf_pmu *perf_pmus__pmu_for_pmu_filter(const char *str)
++const struct perf_pmu *perf_pmus__pmu_for_pmu_filter(struct perf_pmus *pmus, const char *str)
+ {
+ 	struct perf_pmu *pmu = NULL;
+ 
+-	while ((pmu = perf_pmus__scan(pmu)) != NULL) {
++	while ((pmu = pmu_scan(pmus, pmu)) != NULL) {
+ 		if (!strcmp(pmu->name, str))
+ 			return pmu;
+ 		/* Ignore "uncore_" prefix. */
+@@ -652,7 +712,8 @@ static int perf_pmus__print_pmu_events__callback(void *vstate,
+ 	return 0;
+ }
+ 
+-void perf_pmus__print_pmu_events(const struct print_callbacks *print_cb, void *print_state)
++void perf_pmus__print_pmu_events(struct perf_pmus *pmus,
++				 const struct print_callbacks *print_cb, void *print_state)
+ {
+ 	struct perf_pmu *pmu;
+ 	int printed = 0;
+@@ -660,16 +721,16 @@ void perf_pmus__print_pmu_events(const struct print_callbacks *print_cb, void *p
+ 	struct sevent *aliases;
+ 	struct events_callback_state state;
+ 	bool skip_duplicate_pmus = print_cb->skip_duplicate_pmus(print_state);
+-	struct perf_pmu *(*scan_fn)(struct perf_pmu *);
++	struct perf_pmu *(*scan_fn)(struct perf_pmus *p, struct perf_pmu *cur);
+ 
+ 	if (skip_duplicate_pmus)
+-		scan_fn = perf_pmus__scan_skip_duplicates;
++		scan_fn = pmu_scan_skip_duplicates;
+ 	else
+-		scan_fn = perf_pmus__scan;
++		scan_fn = pmu_scan;
+ 
+ 	pmu = NULL;
+ 	len = 0;
+-	while ((pmu = scan_fn(pmu)) != NULL)
++	while ((pmu = scan_fn(pmus, pmu)) != NULL)
+ 		len += perf_pmu__num_events(pmu);
+ 
+ 	aliases = calloc(len, sizeof(struct sevent));
+@@ -683,7 +744,7 @@ void perf_pmus__print_pmu_events(const struct print_callbacks *print_cb, void *p
+ 		.aliases_len = len,
+ 		.index = 0,
+ 	};
+-	while ((pmu = scan_fn(pmu)) != NULL) {
++	while ((pmu = scan_fn(pmus, pmu)) != NULL) {
+ 		perf_pmu__for_each_event(pmu, skip_duplicate_pmus, &state,
+ 					 perf_pmus__print_pmu_events__callback);
+ 	}
+@@ -767,18 +828,19 @@ static int build_format_string(void *state, const char *name, int config,
+ 	return ret1 < 0 ? ret1 : (ret2 < 0 ? ret2 : 0);
+ }
+ 
+-void perf_pmus__print_raw_pmu_events(const struct print_callbacks *print_cb, void *print_state)
++void perf_pmus__print_raw_pmu_events(struct perf_pmus *pmus,
++				     const struct print_callbacks *print_cb, void *print_state)
+ {
+ 	bool skip_duplicate_pmus = print_cb->skip_duplicate_pmus(print_state);
+-	struct perf_pmu *(*scan_fn)(struct perf_pmu *);
++	struct perf_pmu *(*scan_fn)(struct perf_pmus *p, struct perf_pmu *cur);
+ 	struct perf_pmu *pmu = NULL;
+ 
+ 	if (skip_duplicate_pmus)
+-		scan_fn = perf_pmus__scan_skip_duplicates;
++		scan_fn = pmu_scan_skip_duplicates;
+ 	else
+-		scan_fn = perf_pmus__scan;
++		scan_fn = pmu_scan;
+ 
+-	while ((pmu = scan_fn(pmu)) != NULL) {
++	while ((pmu = scan_fn(pmus, pmu)) != NULL) {
+ 		struct build_format_string_args format_args = {
+ 			.short_string = STRBUF_INIT,
+ 			.long_string = STRBUF_INIT,
+@@ -820,67 +882,79 @@ void perf_pmus__print_raw_pmu_events(const struct print_callbacks *print_cb, voi
+ 	}
+ }
+ 
+-bool perf_pmus__have_event(const char *pname, const char *name)
++bool perf_pmus__have_event(struct perf_pmus *pmus, const char *pname, const char *name)
+ {
+-	struct perf_pmu *pmu = perf_pmus__find(pname);
++	struct perf_pmu *pmu = __perf_pmus__find(pmus, pname);
+ 
+ 	return pmu && perf_pmu__have_event(pmu, name);
+ }
+ 
+-int perf_pmus__num_core_pmus(void)
++int perf_pmus__num_core_pmus(struct perf_pmus *pmus)
+ {
+-	static int count;
+-
+-	if (!count) {
++	if (!pmus->num_core_pmus) {
+ 		struct perf_pmu *pmu = NULL;
+ 
+-		while ((pmu = perf_pmus__scan_core(pmu)) != NULL)
+-			count++;
++		while ((pmu = pmu_scan_core(pmus, pmu)) != NULL)
++			pmus->num_core_pmus++;
+ 	}
+-	return count;
++	return pmus->num_core_pmus;
+ }
+ 
+-static bool __perf_pmus__supports_extended_type(void)
++static bool __perf_pmus__supports_extended_type(struct perf_pmus *pmus)
+ {
+ 	struct perf_pmu *pmu = NULL;
+ 
+-	if (perf_pmus__num_core_pmus() <= 1)
++	if (perf_pmus__num_core_pmus(pmus) <= 1)
+ 		return false;
+ 
+-	while ((pmu = perf_pmus__scan_core(pmu)) != NULL) {
+-		if (!is_event_supported(PERF_TYPE_HARDWARE, PERF_COUNT_HW_CPU_CYCLES | ((__u64)pmu->type << PERF_PMU_TYPE_SHIFT)))
++	while ((pmu = pmu_scan_core(pmus, pmu)) != NULL) {
++		if (!pmu->from_env &&
++		    !is_event_supported(PERF_TYPE_HARDWARE,
++					PERF_COUNT_HW_CPU_CYCLES |
++					((__u64)pmu->type << PERF_PMU_TYPE_SHIFT)))
+ 			return false;
+ 	}
+ 
+ 	return true;
+ }
+ 
+-static bool perf_pmus__do_support_extended_type;
+-
+-static void perf_pmus__init_supports_extended_type(void)
++bool perf_pmus__supports_extended_type(struct perf_pmus *pmus)
+ {
+-	perf_pmus__do_support_extended_type = __perf_pmus__supports_extended_type();
++	enum perf_pmus_extended_type extended_type =
++		__atomic_load_n(&pmus->extended_type, __ATOMIC_ACQUIRE);
++
++	if (extended_type == PERF_PMUS_EXTENDED_TYPE_UNKNOWN) {
++		mutex_lock(&pmus->lock);
++		extended_type = pmus->extended_type;
++		if (extended_type == PERF_PMUS_EXTENDED_TYPE_UNKNOWN) {
++			extended_type = __perf_pmus__supports_extended_type(pmus)
++				? PERF_PMUS_EXTENDED_TYPE_SUPPORTED
++				: PERF_PMUS_EXTENDED_TYPE_NOT_SUPPORTED;
++			__atomic_store_n(&pmus->extended_type, extended_type,
++					 __ATOMIC_RELEASE);
++		}
++		mutex_unlock(&pmus->lock);
++	}
++
++	return extended_type == PERF_PMUS_EXTENDED_TYPE_SUPPORTED;
+ }
+ 
+-bool perf_pmus__supports_extended_type(void)
++bool perf_pmus__host_supports_extended_type(void)
+ {
+-	static pthread_once_t extended_type_once = PTHREAD_ONCE_INIT;
+-
+-	pthread_once(&extended_type_once, perf_pmus__init_supports_extended_type);
+-
+-	return perf_pmus__do_support_extended_type;
++	return perf_pmus__supports_extended_type(perf_env__pmus(host_env()));
+ }
+ 
+-struct perf_pmu *perf_pmus__find_by_attr(const struct perf_event_attr *attr)
++struct perf_pmu *perf_pmus__find_by_attr(struct perf_pmus *pmus,
++					 const struct perf_event_attr *attr)
+ {
+-	struct perf_pmu *pmu = perf_pmus__find_by_type(attr->type);
++	struct perf_pmu *pmu = pmu_find_by_type(pmus, attr->type);
+ 	u32 type = attr->type;
+ 	bool legacy_core_type = type == PERF_TYPE_HARDWARE || type == PERF_TYPE_HW_CACHE;
+ 
+-	if (!pmu && legacy_core_type && perf_pmus__supports_extended_type()) {
++	if (!pmu && legacy_core_type && perf_pmus__supports_extended_type(pmus)) {
+ 		type = attr->config >> PERF_PMU_TYPE_SHIFT;
+ 
+-		pmu = perf_pmus__find_by_type(type);
++		pmu = pmu_find_by_type(pmus, type);
+ 	}
+ 	if (!pmu && (legacy_core_type || type == PERF_TYPE_RAW)) {
+ 		/*
+@@ -891,7 +965,7 @@ struct perf_pmu *perf_pmus__find_by_attr(const struct perf_event_attr *attr)
+ 		 * PERF_TYPE_RAW, assume the RAW events are going to be handled
+ 		 * by the first core PMU.
+ 		 */
+-		pmu = perf_pmus__find_core_pmu();
++		pmu = pmu_scan_core(pmus, NULL);
+ 	}
+ 	return pmu;
+ }
+@@ -899,11 +973,13 @@ struct perf_pmu *perf_pmus__find_by_attr(const struct perf_event_attr *attr)
+ struct perf_pmu *evsel__find_pmu(const struct evsel *evsel)
+ {
+ 	struct perf_pmu *pmu = evsel->pmu;
++	struct perf_env *env;
+ 
+ 	if (pmu)
+ 		return pmu;
+ 
+-	pmu = perf_pmus__find_by_attr(&evsel->core.attr);
++	env = evsel__env((struct evsel *)evsel) ?: host_env();
++	pmu = perf_pmus__find_by_attr(perf_env__pmus(env), &evsel->core.attr);
+ 	((struct evsel *)evsel)->pmu = pmu;
+ 	return pmu;
+ }
+@@ -913,21 +989,37 @@ struct perf_pmu *perf_pmus__find_core_pmu(void)
+ 	return perf_pmus__scan_core(NULL);
+ }
+ 
+-struct perf_pmu *perf_pmus__add_test_pmu(int test_sysfs_dirfd, const char *name)
++struct perf_pmu *perf_pmus__add_test_pmu(struct perf_pmus *pmus,
++					 int test_sysfs_dirfd, const char *name)
+ {
++	struct perf_pmu *pmu;
++
++	if (!pmus->core_pmus.next || !pmus->other_pmus.next)
++		perf_pmus__init(pmus);
+ 	/*
+ 	 * Some PMU functions read from the sysfs mount point, so care is
+ 	 * needed, hence passing the eager_load flag to load things like the
+ 	 * format files.
+ 	 */
+-	return perf_pmu__lookup(&other_pmus, test_sysfs_dirfd, name, /*eager_load=*/true);
++	pmu = perf_pmu__lookup(&pmus->other_pmus, test_sysfs_dirfd, name, /*eager_load=*/true);
++	if (pmu)
++		pmu->pmus = pmus;
++	return pmu;
+ }
+ 
+-struct perf_pmu *perf_pmus__add_test_hwmon_pmu(const char *hwmon_dir,
++struct perf_pmu *perf_pmus__add_test_hwmon_pmu(struct perf_pmus *pmus,
++					       const char *hwmon_dir,
+ 					       const char *sysfs_name,
+ 					       const char *name)
+ {
+-	return hwmon_pmu__new(&other_pmus, hwmon_dir, sysfs_name, name);
++	struct perf_pmu *pmu;
++
++	if (!pmus->core_pmus.next || !pmus->other_pmus.next)
++		perf_pmus__init(pmus);
++	pmu = hwmon_pmu__new(&pmus->other_pmus, hwmon_dir, sysfs_name, name);
++	if (pmu)
++		pmu->pmus = pmus;
++	return pmu;
+ }
+ 
+ struct perf_pmu *perf_pmus__fake_pmu(void)
+diff --git a/tools/perf/util/pmus.h b/tools/perf/util/pmus.h
+index 0d55edb3f2fc..445bce27218e 100644
+--- a/tools/perf/util/pmus.h
++++ b/tools/perf/util/pmus.h
+@@ -2,41 +2,226 @@
+ #ifndef __PMUS_H
+ #define __PMUS_H
+ 
++#include <linux/list.h>
+ #include <stdbool.h>
+ #include <stddef.h>
++#include "mutex.h"
+ 
+ struct perf_event_attr;
+ struct perf_pmu;
+ struct print_callbacks;
+ 
++/**
++ * enum perf_pmus_extended_type - Tri-state cache for extended PMU type support.
++ * @PERF_PMUS_EXTENDED_TYPE_UNKNOWN: Support has not been checked yet.
++ * @PERF_PMUS_EXTENDED_TYPE_SUPPORTED: Multiple core PMUs / extended type supported.
++ * @PERF_PMUS_EXTENDED_TYPE_NOT_SUPPORTED: Extended type not supported.
++ */
++enum perf_pmus_extended_type {
++	PERF_PMUS_EXTENDED_TYPE_UNKNOWN = 0,
++	PERF_PMUS_EXTENDED_TYPE_SUPPORTED,
++	PERF_PMUS_EXTENDED_TYPE_NOT_SUPPORTED,
++};
++
++/**
++ * struct perf_pmus - Collection of core and non-core PMUs for an environment.
++ */
++struct perf_pmus {
++	/**
++	 * @core_pmus: In-order list of core PMUs (e.g. "cpu", "cpu_core",
++	 * "cpu_atom").
++	 */
++	struct list_head core_pmus;
++	/**
++	 * @other_pmus: In-order list of non-core PMUs (uncore, software,
++	 * tracepoint, tool, hwmon, drm, etc.).
++	 */
++	struct list_head other_pmus;
++	/**
++	 * @read_pmu_types: Bitmask of enum perf_tool_pmu_type values whose PMU
++	 * lists have been populated.
++	 */
++	unsigned int read_pmu_types;
++	/** @num_core_pmus: Cached count of entries in @core_pmus. */
++	int num_core_pmus;
++	/**
++	 * @extended_type: Cached result of checking whether extended PMU type
++	 * encoding in perf_event_attr::config is supported.
++	 */
++	enum perf_pmus_extended_type extended_type;
++	/** @lock: Protects lazy initialization of @extended_type. */
++	struct mutex lock;
++};
++
++#define PERF_PMUS_INIT(name) {					\
++	.core_pmus = LIST_HEAD_INIT((name).core_pmus),		\
++	.other_pmus = LIST_HEAD_INIT((name).other_pmus),	\
++	.lock = { .lock = __PERF_MUTEX_INITIALIZER },		\
++}
++
+ size_t pmu_name_len_no_suffix(const char *str);
+ /* Exposed for testing only. */
+ int pmu_name_cmp(const char *lhs_pmu_name, const char *rhs_pmu_name);
+ 
+-void perf_pmus__destroy(void);
++/**
++ * perf_pmus__init() - Initialize an empty struct perf_pmus.
++ * @pmus: The PMU collection to initialize.
++ */
++void perf_pmus__init(struct perf_pmus *pmus);
++
++/**
++ * perf_pmus__clear() - Free all PMUs in @pmus and reset its state for reuse.
++ * @pmus: The PMU collection to clear (keeping @pmus->lock intact).
++ */
++void perf_pmus__clear(struct perf_pmus *pmus);
++
++/**
++ * perf_pmus__exit() - Free all PMUs in @pmus and destroy its lock.
++ * @pmus: The PMU collection to clean up.
++ */
++void perf_pmus__exit(struct perf_pmus *pmus);
+ 
+ struct perf_pmu *perf_pmus__find(const char *name);
+ struct perf_pmu *perf_pmus__find_by_type(unsigned int type);
+-struct perf_pmu *perf_pmus__find_by_attr(const struct perf_event_attr *attr);
++
++/**
++ * perf_pmus__find_by_attr() - Find the PMU corresponding to @attr.
++ * @pmus: The PMU collection to search.
++ * @attr: The perf_event_attr whose type/config identifies the PMU.
++ *
++ * Return: Pointer to the matching struct perf_pmu, or NULL if not found.
++ */
++struct perf_pmu *perf_pmus__find_by_attr(struct perf_pmus *pmus,
++					 const struct perf_event_attr *attr);
+ 
+ struct perf_pmu *perf_pmus__scan(struct perf_pmu *pmu);
+ struct perf_pmu *perf_pmus__scan_core(struct perf_pmu *pmu);
+-struct perf_pmu *perf_pmus__scan_for_event(struct perf_pmu *pmu, const char *event);
+-struct perf_pmu *perf_pmus__scan_matching_wildcard(struct perf_pmu *pmu, const char *wildcard);
+-struct perf_pmu *perf_pmus__scan_for_uncore_id(struct perf_pmu *pmu, const char *compat);
+ 
+-const struct perf_pmu *perf_pmus__pmu_for_pmu_filter(const char *str);
++/**
++ * perf_pmus__scan_for_event() - Iterate over PMUs in @pmus that have @event.
++ * @pmus: The PMU collection to scan.
++ * @pmu: Previous matching PMU returned, or NULL to start.
++ * @event: Event name to search for.
++ *
++ * Return: Next struct perf_pmu supporting @event, or NULL when done.
++ */
++struct perf_pmu *perf_pmus__scan_for_event(struct perf_pmus *pmus,
++					   struct perf_pmu *pmu, const char *event);
++
++/**
++ * perf_pmus__scan_matching_wildcard() - Iterate over PMUs matching @wildcard.
++ * @pmus: The PMU collection to scan.
++ * @pmu: Previous matching PMU returned, or NULL to start.
++ * @wildcard: Wildcard/prefix pattern to match against PMU names.
++ *
++ * Return: Next matching struct perf_pmu, or NULL when done.
++ */
++struct perf_pmu *perf_pmus__scan_matching_wildcard(struct perf_pmus *pmus,
++						   struct perf_pmu *pmu, const char *wildcard);
++
++/**
++ * perf_pmus__scan_for_uncore_id() - Iterate over uncore PMUs matching @compat.
++ * @pmus: The PMU collection to scan.
++ * @pmu: Previous matching PMU returned, or NULL to start.
++ * @compat: Uncore identifier string to match.
++ *
++ * Return: Next matching uncore struct perf_pmu, or NULL when done.
++ */
++struct perf_pmu *perf_pmus__scan_for_uncore_id(struct perf_pmus *pmus,
++					       struct perf_pmu *pmu, const char *compat);
+ 
+-void perf_pmus__print_pmu_events(const struct print_callbacks *print_cb, void *print_state);
+-void perf_pmus__print_raw_pmu_events(const struct print_callbacks *print_cb, void *print_state);
+-bool perf_pmus__have_event(const char *pname, const char *name);
+-int perf_pmus__num_core_pmus(void);
+-bool perf_pmus__supports_extended_type(void);
++/**
++ * perf_pmus__pmu_for_pmu_filter() - Find PMU matching a pmu_filter string.
++ * @pmus: The PMU collection to search.
++ * @str: Filter string to match against PMU names.
++ *
++ * Return: Matching struct perf_pmu, or NULL if none matches.
++ */
++const struct perf_pmu *perf_pmus__pmu_for_pmu_filter(struct perf_pmus *pmus, const char *str);
+ 
+-struct perf_pmu *perf_pmus__add_test_pmu(int test_sysfs_dirfd, const char *name);
+-struct perf_pmu *perf_pmus__add_test_hwmon_pmu(const char *hwmon_dir,
++/**
++ * perf_pmus__print_pmu_events() - Print formatted PMU events via @print_cb.
++ * @pmus: The PMU collection whose events to print.
++ * @print_cb: Callbacks for printing event entries.
++ * @print_state: Caller state passed to @print_cb.
++ */
++void perf_pmus__print_pmu_events(struct perf_pmus *pmus,
++				 const struct print_callbacks *print_cb, void *print_state);
++
++/**
++ * perf_pmus__print_raw_pmu_events() - Print raw PMU event descriptors.
++ * @pmus: The PMU collection whose raw events to print.
++ * @print_cb: Callbacks for printing event entries.
++ * @print_state: Caller state passed to @print_cb.
++ */
++void perf_pmus__print_raw_pmu_events(struct perf_pmus *pmus,
++				     const struct print_callbacks *print_cb, void *print_state);
++
++/**
++ * perf_pmus__have_event() - Check whether @pname in @pmus has event @name.
++ * @pmus: The PMU collection to search.
++ * @pname: PMU name.
++ * @name: Event name.
++ *
++ * Return: true if the PMU exists and has @name, false otherwise.
++ */
++bool perf_pmus__have_event(struct perf_pmus *pmus, const char *pname, const char *name);
++
++/**
++ * perf_pmus__num_core_pmus() - Return the number of core PMUs in @pmus.
++ * @pmus: The PMU collection to query.
++ *
++ * Return: Number of core PMUs.
++ */
++int perf_pmus__num_core_pmus(struct perf_pmus *pmus);
++
++/**
++ * perf_pmus__supports_extended_type() - Check whether extended PMU type
++ *                                       encoding is supported in @pmus.
++ * @pmus: The PMU collection to query.
++ *
++ * Return: true if extended type encoding is supported, false otherwise.
++ */
++bool perf_pmus__supports_extended_type(struct perf_pmus *pmus);
++
++/**
++ * perf_pmus__host_supports_extended_type() - Check whether extended PMU type
++ *                                            encoding is supported on the host.
++ *
++ * Return: true if extended type encoding is supported on the live host.
++ */
++bool perf_pmus__host_supports_extended_type(void);
++
++/**
++ * perf_pmus__add_test_pmu() - Add a sysfs-backed test PMU to @pmus.
++ * @pmus: The PMU collection to add the test PMU to.
++ * @test_sysfs_dirfd: Directory fd of the synthetic sysfs root.
++ * @name: Name of the test PMU.
++ *
++ * Return: Pointer to the created struct perf_pmu, or NULL on failure.
++ */
++struct perf_pmu *perf_pmus__add_test_pmu(struct perf_pmus *pmus,
++					 int test_sysfs_dirfd, const char *name);
++
++/**
++ * perf_pmus__add_test_hwmon_pmu() - Add a synthetic hwmon test PMU to @pmus.
++ * @pmus: The PMU collection to add the test hwmon PMU to.
++ * @hwmon_dir: Path to the synthetic hwmon directory.
++ * @sysfs_name: Directory entry name (e.g. "hwmon0").
++ * @name: Logical name of the hwmon device.
++ *
++ * Return: Pointer to the created struct perf_pmu, or NULL on failure.
++ */
++struct perf_pmu *perf_pmus__add_test_hwmon_pmu(struct perf_pmus *pmus,
++					       const char *hwmon_dir,
+ 					       const char *sysfs_name,
+ 					       const char *name);
++
++/**
++ * perf_pmus__fake_pmu() - Return the singleton fake PMU used for metric tests.
++ *
++ * Return: Pointer to the fake struct perf_pmu.
++ */
+ struct perf_pmu *perf_pmus__fake_pmu(void);
+ struct perf_pmu *perf_pmus__find_core_pmu(void);
+ 
+diff --git a/tools/perf/util/print-events.c b/tools/perf/util/print-events.c
+index 77428d9e73c4..fe48efe9aefb 100644
+--- a/tools/perf/util/print-events.c
++++ b/tools/perf/util/print-events.c
+@@ -17,6 +17,7 @@
+ 
+ #include "build-id.h"
+ #include "debug.h"
++#include "env.h"
+ #include "evsel.h"
+ #include "metricgroup.h"
+ #include "parse-events.h"
+@@ -320,7 +321,9 @@ void metricgroup__print(const struct print_callbacks *print_cb, void *print_stat
+  */
+ void print_events(const struct print_callbacks *print_cb, void *print_state)
+ {
+-	perf_pmus__print_pmu_events(print_cb, print_state);
++	struct perf_pmus *pmus = perf_env__pmus(host_env());
++
++	perf_pmus__print_pmu_events(pmus, print_cb, print_state);
+ 
+ 	print_cb->print_event(print_state,
+ 			/*topic=*/NULL,
+@@ -335,7 +338,7 @@ void print_events(const struct print_callbacks *print_cb, void *print_state)
+ 			/*long_desc=*/NULL,
+ 			/*encoding_desc=*/NULL);
+ 
+-	perf_pmus__print_raw_pmu_events(print_cb, print_state);
++	perf_pmus__print_raw_pmu_events(pmus, print_cb, print_state);
+ 
+ 	print_cb->print_event(print_state,
+ 			/*topic=*/NULL,
 diff --git a/tools/perf/util/session.c b/tools/perf/util/session.c
-index 3f22e8252112..4ae5e66bacf9 100644
+index 4ae5e66bacf9..0b5b909d4101 100644
 --- a/tools/perf/util/session.c
 +++ b/tools/perf/util/session.c
-@@ -151,8 +151,7 @@ static int ordered_events__deliver_event(struct ordered_events *oe,
+@@ -26,6 +26,7 @@
+ #include "env.h"
+ #include "evlist.h"
+ #include "evsel.h"
++#include "pmu.h"
+ #include "memswap.h"
+ #include "map.h"
+ #include "symbol.h"
+@@ -265,6 +266,16 @@ void perf_session__delete(struct perf_session *session)
+ 	debuginfo_cache__delete();
+ 	perf_session__destroy_kernel_maps(session);
+ 	perf_decomp__release_events(session->decomp_data.decomp);
++	if (session->data && perf_data__is_read(session->data) && session->evlist) {
++		struct evsel *evsel;
++
++		evlist__for_each_entry(session->evlist, evsel) {
++			if (evsel->pmu && evsel->pmu->pmus == &session->header.env.pmus)
++				evsel->pmu = NULL;
++		}
++		if (evlist__session(session->evlist) == session)
++			evlist__set_session(session->evlist, NULL);
++	}
+ 	perf_env__exit(&session->header.env);
+ 	machines__exit(&session->machines);
+ 	if (session->data) {
+diff --git a/tools/perf/util/stat-display.c b/tools/perf/util/stat-display.c
+index 493ed6c88685..8d2b9ab70580 100644
+--- a/tools/perf/util/stat-display.c
++++ b/tools/perf/util/stat-display.c
+@@ -770,7 +770,9 @@ static bool evlist__has_hybrid_pmus(struct evlist *evlist)
+ 	struct evsel *evsel;
+ 	struct perf_pmu *last_core_pmu = NULL;
  
- struct perf_session *__perf_session__new(struct perf_data *data,
- 					 struct perf_tool *tool,
--					 bool trace_event_repipe,
--					 struct perf_env *host_env)
-+					 bool trace_event_repipe)
+-	if (perf_pmus__num_core_pmus() == 1)
++	struct perf_pmus *pmus = perf_env__pmus(evlist__env(evlist) ?: host_env());
++
++	if (perf_pmus__num_core_pmus(pmus) == 1)
+ 		return false;
+ 
+ 	evlist__for_each_entry(evlist, evsel) {
+diff --git a/tools/perf/util/stat-shadow.c b/tools/perf/util/stat-shadow.c
+index 525a3fe4a46e..f5ae399bf336 100644
+--- a/tools/perf/util/stat-shadow.c
++++ b/tools/perf/util/stat-shadow.c
+@@ -236,7 +236,8 @@ static void perf_stat__print_metricgroup_header(struct perf_stat_config *config,
+ 						const char *name,
+ 						struct perf_stat_output_ctx *out)
  {
- 	int ret = -ENOMEM;
- 	struct perf_session *session = zalloc(sizeof(*session));
-@@ -207,8 +206,7 @@ struct perf_session *__perf_session__new(struct perf_data *data,
- 				symbol_conf.kallsyms_name = perf_data__kallsyms_name(data);
- 		}
- 	} else  {
--		assert(host_env != NULL);
--		session->machines.host.env = host_env;
-+		session->machines.host.env = host_env();
- 	}
- 	if (session->evlist)
- 		evlist__set_session(session->evlist, session);
-diff --git a/tools/perf/util/session.h b/tools/perf/util/session.h
-index 05ea2c1ee8c9..737c5d3e92f5 100644
---- a/tools/perf/util/session.h
-+++ b/tools/perf/util/session.h
-@@ -107,15 +107,31 @@ struct decomp {
- 
- struct perf_tool;
- 
-+/**
-+ * __perf_session__new() - Allocate and initialize a new struct perf_session.
-+ * @data: Input/output perf_data descriptor, or NULL for a live host session.
-+ * @tool: Event processing callbacks, or NULL.
-+ * @trace_event_repipe: Whether to repipe trace event records to stdout.
-+ *
-+ * When @data is NULL, associates the session's host machine with host_env().
-+ *
-+ * Return: Pointer to the new session, or an ERR_PTR() on failure.
-+ */
- struct perf_session *__perf_session__new(struct perf_data *data,
- 					 struct perf_tool *tool,
--					 bool trace_event_repipe,
--					 struct perf_env *host_env);
-+					 bool trace_event_repipe);
- 
-+/**
-+ * perf_session__new() - Allocate and initialize a new struct perf_session.
-+ * @data: Input/output perf_data descriptor, or NULL for a live host session.
-+ * @tool: Event processing callbacks, or NULL.
-+ *
-+ * Return: Pointer to the new session, or an ERR_PTR() on failure.
-+ */
- static inline struct perf_session *perf_session__new(struct perf_data *data,
- 						     struct perf_tool *tool)
- {
--	return __perf_session__new(data, tool, /*trace_event_repipe=*/false, /*host_env=*/NULL);
-+	return __perf_session__new(data, tool, /*trace_event_repipe=*/false);
- }
- 
- void perf_session__delete(struct perf_session *session);
+-	bool need_full_name = perf_pmus__num_core_pmus() > 1;
++	bool need_full_name =
++		perf_pmus__num_core_pmus(perf_env__pmus(evsel__env(evsel) ?: host_env())) > 1;
+ 	static const char *last_name;
+ 	static const struct perf_pmu *last_pmu;
+ 	char full_name[64];
 -- 
 2.56.1.915.g69d5ec7298-goog
 
