@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796684591;
-	b=0a52e0j5NTAJN3UeyxQQbZ4sjDRzId76H+LBSWtj6VSJAoxzPsrkuVZ8lChY0QGtPjvF
-	 eCnuVY70wS51/yTMXjmZIxiy2G1eIlhX/kZ+NTur165MOapYcUisg/ebjrWAEkplJUwMG
-	 2qMfjjAbOFW0485N4LYo6xg++2QLooP+EwX63EvVGkjKyswcp1Odwo5H1yR50VVmQBzeY
-	 r6ZCPCyrXva6HO49L9SR2IZPHTJgmi5yhw3wpixUyXccZ66KjTctro1pUraS6CPV6YXPX
-	 XHOX//ipzJOM3CSW2jEOZ+vnJFVpLIAUfiSCHFJblPrWTTTYUkavSxlXcKP9sejaPNQ==
+	t=1796684838;
+	b=h+h3TlR/+8dYHmeJ+QkTvVAprr1vaT25N2prVhfCbj+/q/R7NPHvLFu5NevHbzne+Hl8
+	 SNfo/69e03u6eVEa5fgt7MryowXK6+zOiBTzCfVHBYJL1YCf+/f0ZYqpqCyEKnzUEJR8+
+	 7uKLw0TCOjpP9j9+4i/Y5wYfRQmtkZYHicgKoCp8OHezpdSlvDYeOSrHP1FfQJdL26R8g
+	 N00yPssHBqukLdGfLkSF+GgNPtNhN6A3IKhfajrSQPk9t9NJ3xkUl4bKMhTAF6TyFDzC7
+	 GyDQQEnWyFqwu0yVnyg69ZPtY6xUZhgwt5mozMHklS85aHxBu+hsCaRI51jLiZ8c4xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796684591;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796684838;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=h6f1ZNxnXZpnsZ25DxRm7hj+1FNbLPTHGe3/06pY7FI=;
-	b=BXI+DVIwjzfqDjHDr6RBhF95C4qdWycyj35mGPDWYCKwuebiZ+Hq7/jDgiYMbkvJJuzL
-	 i6i3Ab7TBDl4DK3jgEeBALmFIqqEUW2iGSqkBaTT6NZiNVa1FBrjnvUiFgWVGDEX+O4LI
-	 Z1+plis4/Dudl2wcFPk/2uxjLErfUCxw72gbM/ChMUdgsNU2J4GoGpkXEgdC8ffes8EVg
-	 ZBmkHL66Jk+gPj/JqsKveCI3+dQySyNBA/uSIUuniW8v9VZAKqnNHiWsldGzWumELG7Jh
-	 n1FMLIkgdz0LCQ1j4zVPlOhJ6zxywZgVBdptHZjkxOwHAlVSeT0go1NiykUQQft14XQ==
+	bh=Qb+M1XRJPl1KHlbqTq6A/IT+xzHxvvYSmudDjLuMfMI=;
+	b=kbmHtCit+ZrlmtOzwpwdMhU9WRGNW2tSlkZjTeLTkmFnkIMP73spZP1NKcE6ir04VELS
+	 zwvThqGltfyurtfI2WoyY6prrADJhvwMGY6jolkHvk23fyv0iRQ/Gnpmi7052krokFdda
+	 XglNjZCIjd2d0xnObAfmZR/SvRaJkBoR9iDnW3FXYiv6EXUv38QSNh9ruJgBjUdVaqliO
+	 Gq/iO+TVgTzo3wUA8Ho2PD+i3GMP0g54cn4rB+7lMxL3BKiYJeuC4IIr5Hq2XspMyy5mG
+	 cG3/mQXuB4CVMyIN8Ym7xhY0ePJqicNFOwK+z7tTvL1pP786lR8aVSNk7fyjVan1hCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8RoUsXm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRgXQjo3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25C0A606A682;
-	Mon,  7 Dec 2026 23:03:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9892E606A31D
+	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 23:07:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8RoUsXm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 781731F00A15;
-	Mon,  7 Dec 2026 23:03:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRgXQjo3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 279FC1F0093B;
+	Mon,  7 Dec 2026 23:07:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796684591;
-	bh=h6f1ZNxnXZpnsZ25DxRm7hj+1FNbLPTHGe3/06pY7FI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=R8RoUsXmku4NzhxnV3oU9ZTJJolz5+jAWKN3BGN+LYX0kI7dzButRPQFShZIg6n4m
-	 ThvLbLzurpaHcdBKAw78ZMyjxUrlL/eR3xnT6JD+VygMlkbABkZLywHk9hJbHO+/JJ
-	 JaD9jjb67rRFK089jTXkJpneel6iAjHTM8r+exnrJpJYjMjkdfvaVMPkbK9fHvflut
-	 Cy63xgAVSd8/4bOiUyG7zLIOtRuQVK+FhW52hbPVERy0OkjV+0vg7ZPIDe1+iIPfVn
-	 upvBNnxob/UooTYZGQBOJzRgVullI8romku/89lrYqKMXF+tF+RtgrcCu999VgAeYY
-	 v495DM7kZd8CQ==
-Message-ID: <sashiko-outbox-255349@kernel.org>
+	s=k20260515; t=1796684838;
+	bh=Qb+M1XRJPl1KHlbqTq6A/IT+xzHxvvYSmudDjLuMfMI=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=fRgXQjo3bhvpEHIm9iPu10JSXOdfkh/tCxZfN82RNwi9KmU6vl0e5iQZfyhI35WWL
+	 +9rRWm0tzuSlO8gH3sgxRQPA/JfLHLh4sO11MXlFK4bgvrRbbz+ye/YVNoBkIGCOx8
+	 8vmkY1yFylvBL3jVGBhKYMN6T5OupBis4R7gdPtQDYfv7++SZRZ3WsYbaN3bfahV1+
+	 YDfroAzrIcJMh8cWc+nj/IltGtPC3sRvI5Snqgkoh4vYnxerBgpwqj103hwmNMucl1
+	 i604HchOhcxMUIquux2vbJdtmpiuu9+W7gvRg2BDKRF+WuEMayCtpNVdJexUSxuEjv
+	 sThrgj0yDqN7A==
+Message-ID: <sashiko-outbox-255357@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 09/21] selftests/exec: test exec with a shared
- signal table
+Subject: Re: [PATCH v3 3/3] perf annotate-data: Cache the per-instruction
+ data type resolution
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christian Brauner" <brauner@kernel.org>
-Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
- Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
- Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
- Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
-In-Reply-To: <20261207-work-exec-update_lock-v2-9-74de97910ece@kernel.org>
-References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
- <20261207-work-exec-update_lock-v2-9-74de97910ece@kernel.org>
+To: "Arnaldo Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org
+In-Reply-To: <20261207225036.17062-4-acme@kernel.org>
+References: <20261207225036.17062-1-acme@kernel.org>
+ <20261207225036.17062-4-acme@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 23:03:10 +0000
+Date: Mon, 07 Dec 2026 23:07:17 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -64,128 +60,58 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] selftests/exec: missing linux/mman.h include for
-  MADV_POPULATE_READ
-- [Low] selftests/exec: unconditional 1 GiB mmap() assert fails on
-  32-bit VA splits
-- [Low] selftests/exec: shared-TLS concurrent libc calls in
-  exec_unshares_sighand()
-- [Low] selftests/exec: passing sched_getcpu() directly to CPU_SET()
-  macro
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] perf annotate: dtype_cache lookup runs after DWARF reload and
+  linear scan
 --
 
-commit 666740019012be852d02a6f0cd4fbe6938a98066
-Author: Christian Brauner <brauner@kernel.org>
+commit ba30db5cdc5a779e5b940b7b7c4e6c2f81b2750f
+Author: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-selftests/exec: test exec with a shared signal table
+perf annotate-data: Cache the per-instruction data type resolution
 
-This commit adds the unshare-sighand selftest under
-tools/testing/selftests/exec/ to verify that exec gives a task created
-with CLONE_SIGHAND (and without CLONE_THREAD) a private signal handler
-table before resetting dispositions or waking a vfork() parent.
+This commit adds a per-(dso, ip) hashmap cache in tools/perf/util/annotate.c
+to memoize per-instruction data type resolution and replay the associated
+stat deltas on cache hits.
 
-> diff --git a/tools/testing/selftests/exec/unshare-sighand.c b/tools/testi=
-ng/selftests/exec/unshare-sighand.c
-> new file mode 100644
-> index 0000000000000..425b46d4d5c9c
-> --- /dev/null
-> +++ b/tools/testing/selftests/exec/unshare-sighand.c
-> @@ -0,0 +1,236 @@
+> diff --git a/tools/perf/util/annotate.c b/tools/perf/util/annotate.c
+> index 58f5d23d08f80..9798de006109b 100644
+> --- a/tools/perf/util/annotate.c
+> +++ b/tools/perf/util/annotate.c
 
 [ ... ]
 
-> +static int sharer(void *arg)
-> +{
-> +	/* The parent only gets to see this if the table really is shared. */
-> +	if (!set_disposition(SHARER_SIGNAL, handler))
-> +		execl("/proc/self/exe", "unshare-sighand", EXECED_ARG,
-> +		      (char *)NULL);
-> +	_exit(EXIT_NO_EXEC);
-> +}
-> +
-> +TEST(exec_unshares_sighand)
-> +{
-> +	char *stack;
-> +	int status;
-> +	pid_t pid;
-> +
-> +	ASSERT_EQ(setup_dispositions(), 0);
-> +
-> +	stack =3D mmap(NULL, STACK_SIZE, PROT_READ | PROT_WRITE,
-> +		     MAP_PRIVATE | MAP_ANONYMOUS | MAP_STACK, -1, 0);
-> +	ASSERT_NE(stack, MAP_FAILED);
-> +
-> +	pid =3D clone(sharer, stack + STACK_SIZE,
-> +		    CLONE_VM | CLONE_SIGHAND | SIGCHLD, NULL);
-> +	ASSERT_GT(pid, 0);
-> +	ASSERT_EQ(waitpid(pid, &status, 0), pid);
-
-[Severity: Low]
-Can parent and child race on shared TLS here when making concurrent libc
-calls?
-
-clone() passes CLONE_VM without CLONE_VFORK or CLONE_SETTLS, so both
-tasks run concurrently with the same TLS pointer (THREAD_SELF and errno).
-Because this is the first test in the forked harness process, neither
-waitpid() nor execl() has been resolved yet, and the Makefile links
-dynamically with -lpthread without -Wl,-z,now.  Under lazy PLT binding,
-both tasks can enter the dynamic linker at the same time with the same
-THREAD_SELF, defeating recursive mutex checks (such as dl_load_lock on
-older glibc) and crashing or hanging the test.
-
-Using raw syscalls in sharer() would avoid concurrent libc calls over
-shared TLS.
-
-[ ... ]
-
-> +	/* One page table entry per page, all of them the zero page. */
-> +	writer.map =3D mmap(NULL, WRITER_SIZE, PROT_READ,
-> +			  MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
-> +	ASSERT_NE(writer.map, MAP_FAILED);
-
-[Severity: Low]
-Will this unconditional 1 GiB mmap() assert fail on 32-bit kernels with
-CONFIG_VMSPLIT_1G?
-
-WRITER_SIZE is hardcoded to 1UL << 30, which cannot fit in a 1 GiB user
-virtual address space alongside the binary, libraries, and stack.  Since
-the mmap_writer thread is only a best-effort helper to widen the race
-window, falling back to a smaller mapping or skipping the writer thread
-on MAP_FAILED would avoid spurious test failures.
-
-> +	madvise(writer.map, WRITER_SIZE, MADV_NOHUGEPAGE);
-> +	madvise(writer.map, WRITER_SIZE, MADV_POPULATE_READ);
+> @@ -2875,28 +3087,41 @@ __hist_entry__get_data_type(struct hist_entry *he=
+, struct map_symbol *ms,
+>  		return NULL;
+>  	}
+> =20
+> +	dc =3D dtype_cache__find(map__dso(ms->map), ms->sym->start + dl->al.off=
+set);
+> +	if (dc)
+> +		return dtype_cache__replay(dc, he, type_offset);
 
 [Severity: Medium]
-Will this fail to compile on older C libraries without linux/mman.h?
+Should dtype_cache__find() also be checked in hist_entry__get_data_type()
+before reloading DWARF debuginfo and scanning the disassembly?
 
-This file only includes sys/mman.h, which does not define
-MADV_POPULATE_READ on glibc < 2.35 or musl < 1.2.3.  The exec selftest
-Makefile already passes $(KHDR_INCLUDES) in CFLAGS, so including
-linux/mman.h makes the UAPI definition available.
+Each cache hit from hist_entry__get_data_type() currently runs
+dso__debuginfo() on DSO switches, calls symbol__annotate(), and does a
+linear find_disasm_line() scan over notes->src->source, even though
+dtype_cache__replay() uses none of di_cache.dbg, arch, or dl.
 
-[ ... ]
+With an outer sort key such as perf report --sort cpu,type, sorting cycles
+across binaries, libraries, vmlinux, and modules per CPU, repeatedly
+tearing down and reopening DWARF files via debuginfo__init_offline_dwarf()
+and linearly scanning disassembly for already-cached instructions.
 
-> +	CPU_ZERO(&cpu);
-> +	CPU_SET(sched_getcpu(), &cpu);
-> +	if (!sched_setaffinity(0, sizeof(cpu), &cpu))
-> +		sched_setscheduler(0, SCHED_FIFO | SCHED_RESET_ON_FORK, &param);
-
-[Severity: Low]
-Can passing sched_getcpu() directly into CPU_SET() misbehave when the
-macro evaluates its argument more than once?
-
-Per CPU_SET(3), CPU_SET() may evaluate its cpu argument multiple times;
-musl libc evaluates it three times (for the bounds check, word index,
-and bit shift).  Because the thread is not yet pinned here, migrating
-between evaluations can set the wrong CPU bit or, on systems with more
-than 1024 CPUs, write past cpu on the stack.
-
-Storing the result of sched_getcpu() in a local variable and checking
-that it is in [0, CPU_SETSIZE) before calling CPU_SET() avoids this.
+Looking up dtype_cache__find(map__dso(ms->map), ip) before the di_cache
+reload and replaying immediately when dc && dc->replay !=3D DTYPE_REPLAY_NO=
+MEM
+would skip that work on non-fused hits while still falling through for fused
+instructions and separate lock-prefix lines.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
-update_lock-v2-0-74de97910ece@kernel.org?part=3D9
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207225036.1706=
+2-1-acme@kernel.org?part=3D3
