@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612340;
-	b=Io/DevsXiNmApo4Vyc9jkxJOt5bciH+VgroCbnKvCwqMmqY2lVq0ugvis1B4B4d3CTku
-	 OVcwy/lS2OpWvhFZ6a4QOYHSTle6a8ZN+88XIrcFHXWCvYT/osNz3nIrY9epdZTrRJJBB
-	 jcIZKfi8JfBnGwwtlUr0EDurSPHHIj8Wp+1We3rapwBiRNHOuDpuEgQ36ODEVfUgnASYp
-	 1VeBTW2jL01igtpdZiuUE+yUgpZJnbaGHtiZ1bMdcDXbmM7OwA96mAU2hGL1dmU9RKfKH
-	 egLHwg9x0cPLBONxEG7Tux3DqUHtpBZYXbywuaG2ydhpZbSu9B1wtlimRqYZs7yByYQ==
+	t=1796612346;
+	b=NGi8B75ZHayf5TdHySJZ2OX+HbmmEAMiOmXeYX7tmigY69vgnBS+j8gNBeh5lVS1e5ti
+	 y0QqcSp4XHoB+IOZ4KSbZWWcVCJmjDkyjPwRmZwtipWCkZORcmvVg188x1J5hktzryyl1
+	 HgyCQRw5gusf8PhWZ+IbCR5WTDOGa9aO1yaO0jLKmAFtcGl6ZW1emk6lj62GEZWpRH62g
+	 9fOTtuxJMI2+CGk3dQbnKsHS4bh3Td4Ou/6rxXKaxJnIu5/CzyqPoBm/BwqDmuQXaaL6Y
+	 QFJDU+YSrOQVXeIPzZvf+vR5Te+6yoqFCG5Gl0silTiqz/Sa4nHyg0uw1HzoR9wJBfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612340;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612346;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=KNCBLCsXhPszGVG/r8AKmbmWSQfkog0Bw/E6VKh1oR4=;
-	b=5rvQgBE8SfcaeOeAzW0A0kiKqpWad7iDrJmNyJpNQfawa9KdNFMqd/8kZdzn3ft5zWrS
-	 QVJHOW+7frraObAUO142Ni2n/gJzpjjHkxrgtyvdn49i0iBMg5VwmKrxfhEZhzfSUBAx4
-	 gGllfEIUzDWvYJIXU48XyIOPjnCMB3GPydhG9VLk5s8w072B3iI8xU2GqNQEv25vyXF5E
-	 PXM665VdaRhwQLGFJEGDzm/5q7AYxaXqt341NclPwhyKdSVNmxk10LOpGW3RgNjIJF9TP
-	 cf+D4k6uJ1M02Jy5HSzGI7KO5Y7O1SwXaImupqciysdtHsG0bihg05XWYFdi5+/bnfQ==
+	bh=fOBcMYuLawUbTYDSRk4eXtElCi/Mv6tDEe5arANc0Cs=;
+	b=2Y2bylQovbJS7+8lcl9Ct7tpymhHeL8NK9pTYAanlP0WaKnhoZYub1qH8dlFr8CXDiTW
+	 pevotu99OJzGRO3UqiYCPW7F23PqYXSVJ5cMUTWEhsWgxbRr42vTmQIzB/z+86lL5S8ni
+	 c5Ogewnf7GAX5sKdxSgOubjGkJ2Zx0YHrC2xZsZMqqNW93gbtnB3u3ht/l0AmBhuGzxdQ
+	 Bn/b9vxCpRguh1DJN2G0+EJCaSi1HSqsBv+vNTXK0Q7XUXcW6Um9ItSQKKVpPeHT8skfi
+	 w2r5/1zGBZAj2OFN1LgiIs+L8miJ6UgDA5+ETLmlzfq2oiTdeSr2PAV4la+iijIHtHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=knwKg5Af;
-	arc=none smtp.remote-ip=74.125.82.72
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JJ+D6tXj;
+	arc=none smtp.remote-ip=74.125.82.71
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A713606A31F
-	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 02:58:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A713606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62ACF606A31F
+	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 02:59:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62ACF606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=knwKg5Af
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b588e4bd7fso3548466c88.0
-        for <linux-perf-users@vger.kernel.org>; Sun, 06 Dec 2026 18:58:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JJ+D6tXj
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b56c696405so8714831c88.1
+        for <linux-perf-users@vger.kernel.org>; Sun, 06 Dec 2026 18:59:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796612339; x=1797217139; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796612344; x=1797217144; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KNCBLCsXhPszGVG/r8AKmbmWSQfkog0Bw/E6VKh1oR4=;
-        b=knwKg5Af5uTEzwz8iJSMSg+XtP9Ix6Gd9dbGAbIQwZi9JsllfKzm2VXXEYaFs8jeHr
-         kHDwrepZlaU60h2bv7a1BymgNvrWsR6+SZsQjn/Z7hfF4nFqWTJ1V2tCi8fne0qTlbOZ
-         Ikfe/Umye0rDUS+UzaUqcSti7mzlqgXsV5nkYUOsJnGWP5/FFuXk9Ap9+odrpwt3Vm8v
-         IFAXLgDwVqYatiJLoDJT9C8N0wLSqMl/ARyaMHIF6w0y/J1S5THPOZ4dvi/cHrNp9fqv
-         jb60RzOxmezMv68UoT12iEczchniRX2hSGxZhrRlheSIyI2/oGxZ0zTDzweoaB/VYXRk
-         R5hA==
+        bh=fOBcMYuLawUbTYDSRk4eXtElCi/Mv6tDEe5arANc0Cs=;
+        b=JJ+D6tXjHHVLvxX7JQBT6ymJ3xplGwlzDilcNg+J+8lBqxvHqC3NaYRUeAAr8VixYG
+         o2ymaH9a0XXXkX2EKWHs9li0/XDqn/71YNXqiVEXlNPIkLLoEJ+rvwdiE7YSrT5BCAAf
+         dbLOo2LKFTkxdjgXyId5ABBp0IZj5VDvC8ybXSlMbfe6bUgkz8fSSiRfuPhaYTyMd46e
+         2jFaGjyRRA5RhjuIxD4W+lwWgOSwUfP6NkxLrQ6YcytmkE/cmvejIcvVfJDTWLmL1UQU
+         2tnfDUAjyo/+vPkw8xH+V6FYl5llYPTYaIUEAmY5IzN+f8mRpdsc7cXXY229OKsD2IDz
+         4BkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796612339; x=1797217139;
+        d=1e100.net; s=20260707; t=1796612344; x=1797217144;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KNCBLCsXhPszGVG/r8AKmbmWSQfkog0Bw/E6VKh1oR4=;
-        b=1EDVmriwxSmXhQNenhUdmMXQJ2QpflcWFSZocMUuyU39D1abk8/jAB7VMAzm6/1BVJ
-         9lS5Fq8yLBXb5YWfBTerEI0zWUQidGqI/yP8djGhC0H1bcTBW7VeDEt4DWMSObpCytwf
-         U/WxnnH5/lummgd0cxAoEgn/UiLgi5eG70d+6YhFnKCEeZ8Pd1V/XGBTA7Smtyc5FEAn
-         5W965MDR90TDp0LDLXgjuSLxqcGQmwKoVhPZFbp7TIagLOZxQu2jqQanlh1CGoFVx1ev
-         PLmOf3+RI5vbqHhO4omZB0bbpaBJ7BNo6+46cm+p3+B5lbnHarFB0cmQ/YTQlOqTzIbi
-         CFjA==
-X-Forwarded-Encrypted: i=1; AL+hErE2DviSi7IVrT94ctyISo9rfHDAjLHHn3kHO3OP7oYOmVmsYKO70qqv4wV4EmjaCigPM1abonzZJSlfKTuv/aGe@vger.kernel.org
-X-Gm-Message-State: APuU4Z/IdxYJgfwnadQaQoY8Ye7PSXIkMhyaDSUUD08EY//5wAgkn8Rv
-	r6tCtJZtyKI5H1zFGcXlgyA0kjfMnljBVk6+WiwJIybTrlYGzNb9msEhcubkiX+C88YZ0eX9yFl
-	DC9PjAFBQ+w==
-X-Received: from dleb20-n1.prod.google.com ([2002:a05:701b:4254:10b0:1b5:3444:f158])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:4591:10b0:1b3:ad63:b9c2
- with SMTP id a92af1059eb24-1b5d7127a23mr8401447c88.22.1796612338460; Sun, 06
- Dec 2026 18:58:58 -0800 (PST)
-Date: Sun,  6 Dec 2026 18:58:02 -0800
+        bh=fOBcMYuLawUbTYDSRk4eXtElCi/Mv6tDEe5arANc0Cs=;
+        b=uw8gv1tjPzVhIFYUZcXWXu4PStNMqC5Poa577Zn8KwVMTj5eaKu9MV/AIB9uiVKWZb
+         0zzAC1bnf2tbwKtbGiiV6nSwL7hsDtAXHOjnXhcZz1C4Bt8NY7O/H7cXtfItUDsTy9Oy
+         jUgQho2QZoLSrLMhCxax2K+NwXnVg5ptUoQG1vhtKSmelEewMJt/hqg5O6tGa2eyFVWf
+         MFuJgPnQtAOE3Uu7fKUTsDLC7FZomtTifgyDo58f++sBcTUK5vwHXbKOXdDVmXxdryoU
+         Q4SvUDBONIX3r6NZuHbQ2g9646Es++KbBlynTX/Axos7GwHElu4h9ttFA3syf/iBuZ/P
+         nsug==
+X-Forwarded-Encrypted: i=1; AL+hErGA8/lvuGZCf6VVkj6g7GStAoyLsaJ9vx0L6e13DYVYjsfhtVlRXnrw6bdaUzLGsq66rGPIF/U4//sOJFMCKmsB@vger.kernel.org
+X-Gm-Message-State: APuU4Z8NiRH6Fn5Ckwp/x1toeDXxVs1BcOwE2awFCCAfIk+yd5oPv/Rc
+	1OhC9yfE+b6ciF27VnfIoMolJWuTlCazpdRF0XVvfVa+h9uE4GQynOgQp7azH3M3Y3WjjQG+vUk
+	yU5ub5bF9SA==
+X-Received: from dlgw8-n2.prod.google.com ([2002:a05:701a:cc88:20b0:1b2:3bcd:9068])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:4585:10b0:1b3:a22c:7f37
+ with SMTP id a92af1059eb24-1b5d7114935mr8783151c88.39.1796612344296; Sun, 06
+ Dec 2026 18:59:04 -0800 (PST)
+Date: Sun,  6 Dec 2026 18:58:03 -0800
 In-Reply-To: <20261207025812.925633-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261207025812.925633-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207025812.925633-7-irogers@google.com>
-Subject: [PATCH v2 06/16] perf test: Install shell/common/*.sh and
- base_report/*.txt non-executable
+Message-ID: <20261207025812.925633-8-irogers@google.com>
+Subject: [PATCH v2 07/16] perf test: Lower mlock budget skip messages to pr_debug3
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -94,67 +93,40 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-In tools/perf/Makefile.perf, install-tests installs tests/shell/common/*.sh
-and tests/shell/base_report/*.txt without -m 644 (unlike
-tests/shell/lib/*.sh and tests/shell/attr/*), giving them install's default
-0755 mode even though they are 0644 in git.
+When running "perf test -v" as root (or with CAP_IPC_LOCK /
+perf_event_paranoid <= -1), printing "Not taking turns using the perf
+mlock budget: nothing can exhaust it" at pr_debug() level adds noise to
+-v output without being actionable.
 
-Because shell test discovery in tests-scripts.c treats any executable .sh
-file with a non-SPDX comment line as a runnable test, running perf test
-from an installed tree discovers the sourced helper libraries in
-tests/shell/common/ (init.sh, patterns.sh, settings.sh) as test cases:
+Lower the mlock budget skip messages in perf_test__setup_mlock_budget()
+from pr_debug() to pr_debug3() so they are only shown at -vvv.
 
-Before (installed perf test list):
-  $ perf test list
-  ...
-   89: build id cache operations
-   90: perf c2c tests
-   91: init.sh
-   92: Number
-   93: settings.sh
-   94: perf config tests
-   95: daemon operations
-  ...
-
-After (installed perf test list):
-  $ perf test list
-  ...
-   89: build id cache operations
-   90: perf c2c tests
-   91: perf config tests
-   92: daemon operations
-  ...
-
-Install tests/shell/common/*.sh and tests/shell/base_report/*.txt with
--m 644 so installed permissions match the source tree while keeping the
-directly invoked tests/shell/common/*.pl scripts executable.
-
-Fixes: f512e08fd094 ("perf testsuite: Install kprobe tests and common files")
-Fixes: 4bfe27140edf ("perf tests: Fix 'perf report' tests installation")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/Makefile.perf | 4 ++--
+ tools/perf/tests/builtin-test.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
-index 4fc1932b5eeb..1b2592e7f880 100644
---- a/tools/perf/Makefile.perf
-+++ b/tools/perf/Makefile.perf
-@@ -1001,13 +1001,13 @@ install-tests: all install-gtk
- 		$(INSTALL) tests/shell/lib/*.sh -m 644 '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/lib'; \
- 		$(INSTALL) tests/shell/lib/*.py -m 644 '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/lib'; \
- 		$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/common'; \
--		$(INSTALL) tests/shell/common/*.sh '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/common'; \
-+		$(INSTALL) -m 644 tests/shell/common/*.sh '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/common'; \
- 		$(INSTALL) tests/shell/common/*.pl '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/common'; \
- 		$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/base_probe'; \
- 		$(INSTALL) tests/shell/base_probe/*.sh '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/base_probe'; \
- 		$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/base_report'; \
- 		$(INSTALL) tests/shell/base_report/*.sh '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/base_report'; \
--		$(INSTALL) tests/shell/base_report/*.txt '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/base_report'; \
-+		$(INSTALL) -m 644 tests/shell/base_report/*.txt '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/base_report'; \
- 		$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/coresight' ; \
- 		$(INSTALL) tests/shell/coresight/*.sh '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/coresight'
+diff --git a/tools/perf/tests/builtin-test.c b/tools/perf/tests/builtin-test.c
+index f88e4ad8a319..c416d21fa235 100644
+--- a/tools/perf/tests/builtin-test.c
++++ b/tools/perf/tests/builtin-test.c
+@@ -2306,7 +2306,7 @@ static void perf_test__setup_mlock_budget(struct test_suite **suites, int argc,
+ 
+ 	/* Nothing can be denied the budget, nothing to take turns for. */
+ 	if (!perf_test__mlock_budget_exhaustible()) {
+-		pr_debug("Not taking turns using the perf mlock budget: nothing can exhaust it\n");
++		pr_debug3("Not taking turns using the perf mlock budget: nothing can exhaust it\n");
+ 		return;
+ 	}
+ 
+@@ -2332,7 +2332,7 @@ static void perf_test__setup_mlock_budget(struct test_suite **suites, int argc,
+ 	if (!mutex_init_pshared_robust(&mlock_budget->lock)) {
+ 		munmap(mlock_budget, size);
+ 		mlock_budget = NULL;
+-		pr_debug("Not taking turns using the perf mlock budget\n");
++		pr_debug3("Not taking turns using the perf mlock budget\n");
+ 	}
+ }
  
 -- 
 2.56.1.915.g69d5ec7298-goog
