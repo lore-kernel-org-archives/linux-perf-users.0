@@ -1,45 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628695;
-	b=413qvHbLkqJhJvwmBF86HZ6imw3GXJ57l5g5ZSDVXMiSxbuaWVuuHeS4X16wAbW+24Zu
-	 U79YP6rhsgdBTRNJ17BmcE2RuNgq4g7lt90TBgkwBxICdGcZRonQIEIkL6TiyvmTFrgj5
-	 S2OZTlTqJITmvY6eKoKc4J8yfW0KEhuE2HBB7wvBBvlJrxVjUHXvwCyAvvU6Mntp3oMmQ
-	 NIU+21vdn6l7QeUTN7G/jF/zB3QuLS8IODbaaW4L/zktvGG6/5MlkA/hPsCQPbbswfv1Z
-	 b3UG2Y9IN4CheZgJjS6kDiRYsD8Gwd3u8iHpfEOkYjKPzT8wFSasRsGlJ7r82srGc3A==
+	t=1796632851;
+	b=IL95jAptHN4gp3R2ohqh2ZrtnljWkTcJ/wAlYnjYfkg63JnoGzEAJ3WWnE6FEjgw99sr
+	 w7EHuHbPAlikMXlVgxVJ2+jm2nfVmXd5OCGtqRy1n3ILnFF3PlZgKXPfKusDuw1UibCsq
+	 yBXc/rN5xnlmS8wIiEEx/nT4l6wAydY77O1GqjLoKRILr92+HITw8+zz744zi0CO3xU8M
+	 awemx+tLE5uHe8+BVtNJQmCKQ6mkYl2cbqcCl5z8LImfAiGDHhdcJHn7IkF8fhysm5bX0
+	 5hxBvmlc/cOW3l6BrFi+FP2LeJgi7UyK3tJWWENTrCWfsBfCVa3m+6sEZqLD0w5iq5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628695;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=YHJ8PL9+P1ILRodecdFhRRkDkAlxrlSBc8QrtaiDZFE=;
-	b=IGz+736fPpUsKx6BrcRsNuHCfefl5waUHs7q6gdJ/+YFpGDcqJjGJ1DsU5uyL8dmL8sw
-	 PC6BEOlsLH/Oo4HoLt0Wq4mnWPDR4TtxEtHOSmdMamHGMIXMJxbAgSBghb5rzdT5Hyr9C
-	 ntW+yfw8QB/40VkebXZz85f60eCcz3eJS4NlKfYoYwHC/0ZcUnKiMq/CR6Mg+53ZcA09a
-	 tYyZffHQ1IS94rPI7GDHUvnZccv1YHSPm9Ks1iD6Fd7uHHH0Wr9vWFSDySfLGfxVqtMTc
-	 tjo6Gr3+YLdN1/gbulpnfcqnngrdFABT46gaWNr1rFtVkm8h1fUqMY20YkcG5v7W28w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632851;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=AAZ1Ypfm8hV2yarmgL+7VkeB2N1Hg39WvKouFjjWkNM=;
+	b=J9VcVIEjI3EF+gaMcGgH6jshPJlB7isu2ewO5A08UFqCHqLiz3fqNRd5dvpaN37BNlIx
+	 Qw6ggAORcSsp+KF3QTajQ8g3wsIsG3hdp3UmuqMfw8xD6C8aMJDwkQAqrhsfs+CAU4XyY
+	 Rq4IMBx8qURQmWw8oZ9oUclBE075rqx8i1n+gFiG48U2zZOCrlKvxL5iMifGEJlS7m1gT
+	 A+fgHFAHW4pCVl9XYWfhYpWO5I+XzDHA5vuSzBZbD14bwjIfWC6yYKQ+OMUFQd4SIEZ7I
+	 xrHE3+l7wLcRnOOXTH6dDDu67vPadcHsZAsiv8gzj+1ZkwU3aearbZ/6XaPQxTj5Bcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpDbRcsx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WWua/Wbq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 495E8606A31D;
-	Mon,  7 Dec 2026 07:31:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B047D606A31D
+	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 08:40:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpDbRcsx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B2CE1F00936;
-	Mon,  7 Dec 2026 07:31:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWua/Wbq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38FD01F00936;
+	Mon,  7 Dec 2026 08:40:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796628695;
-	bh=YHJ8PL9+P1ILRodecdFhRRkDkAlxrlSBc8QrtaiDZFE=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=mpDbRcsxs8xQReBLjJizjCxQo34GF7gYEnVgEApEwSyNj9SaYHAyvQ2q4w5mmmu7L
-	 46994HiGFlqbO6M09a4jhLX/pnHxlLj98rB4aYc6hxyDj5ZaDTz3sslRN8fpic5T9C
-	 7mI0cLWKE3GHEJ/ky3NdzB1wGH7EUdsVIPL3peBRmRA1We3xCBZf3Xz5TUE5NvdJU6
-	 jgEW5vaLBEvkWorabdKYIbaPn1VUzPs0rI4tyWnx3V6uNmfVLHY+iF820Phh1HFDLA
-	 2rJKpvXhexqfCuehyBh0xl70spoFqUlniwkw6BL3GeLnRyQ/7rB6TWM+2gVnAznMdi
-	 Oh295crJuCt6Q==
+	s=k20260515; t=1796632851;
+	bh=AAZ1Ypfm8hV2yarmgL+7VkeB2N1Hg39WvKouFjjWkNM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WWua/WbqOpA2FNbOfi9Bfg5c7cXeIfCxXanu57QaSgwc+aICdzawcSpCMU+aE8DUr
+	 B+P2BY6RDZjxx25C9fQrCWrIpI0d98iO5iz6qJmrr6GHBIRyzRixOsZgt4s7HdFrBA
+	 if+wExuVo18ANDvFlBG7Gage5/TGRQTnjKVYlQTR9aqvgIEIGHW8GM7IwcM1dyRG9V
+	 LbLGfZRaVUiH5colft5ZGykjcLjehLA3mfBd82M9Wl+aeYOhyXKE3am6h5rgP+cV4P
+	 ZZ8JDtFxg57/Q8mqBor0FO8rKAq6EuDOMGishHcDvOC4ZNqvHlEfD148g5wj1xL7EV
+	 015imOc/s1WXw==
+Message-ID: <sashiko-outbox-253595@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 13/16] perf pmu: Probe branch instruction skid
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ian Rogers" <irogers@google.com>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261207043534.1163844-14-irogers@google.com>
+References: <20261207043534.1163844-1-irogers@google.com>
+ <20261207043534.1163844-14-irogers@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 08:40:50 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -48,42 +59,60 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 9/9] MAINTAINERS: add ARM/PHYTIUM ARCHITECTURE entry
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Harry Bit <idleassetsd@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, Arnd Bergmann <arnd@arndb.de>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Linus Walleij <linusw@kernel.org>, Drew Fustini <fustini@kernel.org>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org, 
- soc@lists.linux.dev, linux-kernel@vger.kernel.org, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261204005905.29740-10-idleassetsd@gmail.com>
-References: <20261204005905.29740-1-idleassetsd@gmail.com>
- <20261204005905.29740-10-idleassetsd@gmail.com>
-Date: Mon, 07 Dec 2026 08:31:31 +0100
-Message-Id: <179662869160.586375.1656668015380410424.b4-reply@b4>
-X-Mailer: b4 0.17-dev
 
-On 2026-12-04 08:59 +0800, Harry Bit wrote:
-> Add MAINTAINERS entry for Phytium ARM64 platforms covering the platform
-> Device Tree binding and Device Tree sources.
-> 
-> Signed-off-by: Harry Bit <idleassetsd@gmail.com>
-> ---
->  MAINTAINERS | 8 ++++++++
->  1 file changed, 8 insertions(+)
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] perf pmu: RISC-V run_skid_branch_loop() uses la instead of
+  lla in PIC builds
+--
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+commit 2f1113c80ddedf9aa1a91fe1ea8ee695ff9c6a1f
+Author: Ian Rogers <irogers@google.com>
 
-Best regards,
-Krzysztof
+perf pmu: Probe branch instruction skid
 
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
+This commit extends perf_pmu__probe() with run_skid_branch_loop() and
+probe_pmu_skid() to empirically measure branch instruction skid across
+supported precise_ip levels on core PMUs.
+
+> diff --git a/tools/perf/util/pmu.c b/tools/perf/util/pmu.c
+> index 4407b0ec5e6db..84b9be552f319 100644
+> --- a/tools/perf/util/pmu.c
+> +++ b/tools/perf/util/pmu.c
+> @@ -4271,6 +4271,265 @@ static void probe_mmap_caps(struct perf_pmu *pmu,
+
+[ ... ]
+
+> +static noinline bool run_skid_branch_loop(unsigned long iters,
+> +					  uintptr_t *out_s_ip,
+> +					  uintptr_t *out_b_ip,
+> +					  uintptr_t *out_e_ip,
+> +					  int *out_insn_sz, int *out_nop_cnt)
+> +{
+
+[ ... ]
+
+> +#elif defined(__riscv)
+> +	uintptr_t s_ip, b_ip, e_ip;
+> +
+> +	asm volatile(
+> +		".option push\n\t"
+> +		".option norvc\n\t"
+> +		"la %[s_ip], 1f\n\t"
+> +		"la %[b_ip], 2f\n\t"
+> +		"la %[e_ip], 3f\n\t"
+
+[Severity: Medium]
+Should this use lla instead of la to load the addresses of 1f, 2f, and 3f?
+
+Standard perf builds with Python support pass -fPIC via
+tools/perf/Makefile.config, assembling this block in .option pic mode.
+Under PIC, la expands to a GOT-indirect load, which fails to link with
+Clang/ld.lld on local labels or loads the wrong addresses.
+
+Using lla always emits a PC-relative address load, matching lea ...(%rip)
+on x86_64 and adr on arm64 in both PIC and non-PIC builds.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207043534.1163=
+844-1-irogers@google.com?part=3D13
