@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796619573;
-	b=ZZRBxA4iVVJix8AiOyWJcxKYr+QkuqhvCaqjEFnegER9YtKKXpWumFr8RkYjb9D8dgxF
-	 MJ+B2ZWw4OCXRoOIuMY0tLCZqFTux+4+JGYyYEf8eCwKlSvfDve3AVZZUP4dUqKPMbUu7
-	 1mlowM3abWOkS3cUH1XTVmqNNId+JPxgPFY8GX3RREd7Arub29/oJ8Ucs1hC9zgPReum+
-	 hGC+0wU1cdv4kJQYVSSHJ3AnlPmW00xNQRDyDKuJCU5c9kaDybe4E4Nyssa4eZW0Vv2XF
-	 z8hRQlWOXJgdXNMDK+zjYO/ks8PYnoAAR+Bs3zpza81eoA9nt4rwqMBLcNHm+QFF+VA==
+	b=ePvDztW12j5od5kYmk0glTPNN4U1rsVUKDlutkVdnDGx3uPFF+CMa0An4hcwFuTViKwA
+	 9f78ExHewQ20SAR3KCkgLQJj5ridvgnRSRVG340HUF+Cbd7ztPy7fgcXmsH1GLdwGOY2+
+	 7ktTCU7BP0q3hqtOR2kBxDUpLeOacNa+exGXXjSbvINs230FfWB2U34yjsW9ijtBytY6+
+	 VEtJA31QFLkrO9pY/8YKBFnQiW1IVIv3Y4VX/pfwqFoosVEC6CK6gd/YQqr4SuddlG8iQ
+	 2FeD5Wgdg/Jl0zm4u/ck2SgZoHrIIMlcmjqGVqClBi+rsIKXlB9Y2Ca6bJ9Kg0m+zHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796619573;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=4mli8G78/DqRRP9JR7xct51DbT6UpNnlnaCbAfdm2AY=;
-	b=C5Sn3m0Ex/KET86MTV7mxKdPrXaCEGgpZ3LB5mzrfJCSCQTuOX9PtUgw/gbCo9sx0fNP
-	 TXRsljrv/9A/5kVYXvKI13K3Vbfs0K18G8gV52Xf2QS2RtIeMaub0uxfQ9TuAZ8bHzDrz
-	 eucYqNvxMqG48ZjAVOAVNF3C+kfqg/PJoQyRMd/rGj6NwY3bIoEf60AXwNrgHdAik3fUs
-	 lNNHufWX4z6sPbHyLGD4xDPp8XGEQKKDdBi22PTkNrMdQNJEi3DaMXuUBmDHDg0EUy4Ba
-	 59dYDG6FgxKr+OeQlRRzTiIuab+J8eXnube4Sja0FTJJ1GB3CGiXJKFir18jWhg7H0w==
+	bh=yWOpHfAQNa4cFcxyskJHm8w4dMZIFPLyp2Za0NAvbzs=;
+	b=rNBOTDN7fI10b41a/1oMklbAYdVbuqrVwi3e8dfbinfLIx9JsgsA01uxOPpLS8ljteON
+	 G9BBiw4zeRxMmYbJuN5ynryGrLpC0iDhNn5IU3k34jsYHqltvXnm1L/1NlsgTBfXT9+/u
+	 kgj5h4d8K3Fupri3uslBgVD4y/klyt0C2LANv/GBiPygH7JQkD8UoGp1jKWVTXWclKpH9
+	 BTnMmKh1yz67jbQBwUgrru7ac+i6g5Kjo5kJJ+tKF6j0kjLwKfMHjxpajmEYQLxJftiS2
+	 /p5u8evH0n4ge6REZve0MOL4MVrHzxVHECylAdA1ZfTsgjVZ69uUNfSr3lIzCOFxX2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLpnsX5s;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8wZzPD9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 446CA606A31D
-	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 04:59:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EC7C606A321
+	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 04:59:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLpnsX5s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBCB41F00936;
-	Mon,  7 Dec 2026 04:59:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8wZzPD9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49D041F0093B;
+	Mon,  7 Dec 2026 04:59:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796619572;
-	bh=4mli8G78/DqRRP9JR7xct51DbT6UpNnlnaCbAfdm2AY=;
+	s=k20260515; t=1796619573;
+	bh=yWOpHfAQNa4cFcxyskJHm8w4dMZIFPLyp2Za0NAvbzs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fLpnsX5sxiQJufpsKSv1qg6YNWBp2x9DhQ4Z0hWByC+IK2bl15Zvg4apAUTIi+KYa
-	 lDbV9skOanw82hZ6/5u/25TTlKU3LBU2oRsA6cpbptidtGjQ9KTVQ1qLFgOInUXFlA
-	 +eB9qMZ/+ibnw1ES1CLB+jBuEsTDtrXcLCgPunWqNBfy5ttm10nnqx//nn0GZ1X8dx
-	 1Yw47dZ1eRPC+vF1mnEhOL0WRHmwNMnG9V0U/0HIkIslDjMC5s01ZiPdLNr1tESVem
-	 x9QXk9KfUgOIwDkeFaSjLtqGUYwDZDLprYAyzh8xAS3mOFo6x0CBpwlD7kkRVFX1S7
-	 MjGIMYc0qUkOA==
-Message-ID: <sashiko-outbox-253318@kernel.org>
+	b=I8wZzPD9Zokw8gBVy39VTGjrkxbsEH6LNld49c1X7F+rdZTLyVJit+bu7u4Xs8LOT
+	 dBqZ1IEkhBXLftuZkIerg1zESb9m5oy1seDfksuxl1V2lecq93BRy/oDQz8SXutX17
+	 3S/yY9LlcEz2enxwUFGe0dhlmsVP+UHfZFDwbR3/Cgx39qqHaG2hhjSduK1vUSQJzx
+	 pT2ZCQfWoVt21yKS5+07PZ9x3R/BC5gQmYvk8kTiPNNURxPNHjII65obC0clhSv6EA
+	 NI6sLOFqcLZr4Ag2p6QRw5zs9t7fbsHGiupDmOkuriBpHX54/3OqY3iu3rQ6JeT+8o
+	 i7FwrOweslrug==
+Message-ID: <sashiko-outbox-253319@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 06/32] perf env: Add host_env() singleton
+Subject: Re: [PATCH v4 08/32] perf pmus: Introduce struct perf_pmus and
+ perf_env__pmus()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261207043316.1158103-7-irogers@google.com>
+In-Reply-To: <20261207043316.1158103-9-irogers@google.com>
 References: <20261207043316.1158103-1-irogers@google.com>
- <20261207043316.1158103-7-irogers@google.com>
+ <20261207043316.1158103-9-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 Date: Mon, 07 Dec 2026 04:59:32 +0000
@@ -62,56 +63,46 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] perf env: perf_env__set_cmdline() leaves stale nr_cmdline on
-  error
+- [Low] perf pmus: misleading kernel-doc for perf_pmus__scan_for_event()
 --
 
-commit d199daab602cb4e9a738e53bbad46f3d994599c6
+commit 086c8e6c15a61c62d661b055753d0f994b75bbef
 Author: Ian Rogers <irogers@google.com>
 
-perf env: Add host_env() singleton
+perf pmus: Introduce struct perf_pmus and perf_env__pmus()
 
-This commit adds a statically initialized host_env() singleton for the live
-host environment and replaces ad-hoc perf_env instances across subcommands,
-utilities, benchmarks, and tests.  It also populates and cleans up
-host_env()'s command line in run_builtin() and writes HEADER_CMDLINE from
-host_env().
+This commit moves the global PMU lists and related state from pmus.c into a
+new struct perf_pmus embedded in struct perf_env, and updates a subset of
+perf_pmus__* helpers and their callers to take a struct perf_pmus pointer.
 
-> diff --git a/tools/perf/util/env.c b/tools/perf/util/env.c
-> index e8ecc7d9010d2..bce32a79f72f0 100644
-> --- a/tools/perf/util/env.c
-> +++ b/tools/perf/util/env.c
+> diff --git a/tools/perf/util/pmus.h b/tools/perf/util/pmus.h
+> index 0d55edb3f2fc3..445bce27218e6 100644
+> --- a/tools/perf/util/pmus.h
+> +++ b/tools/perf/util/pmus.h
+> @@ -2,41 +2,226 @@
 
 [ ... ]
 
-> @@ -483,6 +521,7 @@ int perf_env__set_cmdline(struct perf_env *env, int a=
-rgc, const char *argv[])
->  	int i;
-> =20
->  	/* do not include NULL termination */
-> +	zfree(&env->cmdline_argv);
->  	env->cmdline_argv =3D calloc(argc, sizeof(char *));
->  	if (env->cmdline_argv =3D=3D NULL)
->  		goto out_enomem;
+> +/**
+> + * perf_pmus__scan_for_event() - Iterate over PMUs in @pmus that have @e=
+vent.
+> + * @pmus: The PMU collection to scan.
+> + * @pmu: Previous matching PMU returned, or NULL to start.
+> + * @event: Event name to search for.
+> + *
+> + * Return: Next struct perf_pmu supporting @event, or NULL when done.
+> + */
+> +struct perf_pmu *perf_pmus__scan_for_event(struct perf_pmus *pmus,
+> +					   struct perf_pmu *pmu, const char *event);
 
 [Severity: Low]
-Does perf_env__set_cmdline() leave env->nr_cmdline stale when calloc() fails
-or an argv element is NULL?
+Is this kernel-doc accurate about what perf_pmus__scan_for_event() returns?
 
-After zfree(&env->cmdline_argv), an error return leaves env->cmdline_argv
-NULL while env->nr_cmdline retains its previous non-zero count.  On a reused
-host_env() (such as the forked child in setup_injection() calling main() ->
-run_builtin()), iterating env->nr_cmdline in write_cmdline() would cause a
-NULL pointer dereference.
-
-Also, run_builtin() ignores the -ENOMEM return value from
-perf_env__set_cmdline(), so an allocation failure on a first invocation
-causes write_cmdline() to silently record a truncated HEADER_CMDLINE with
-only the perf binary path.
-
-Resetting env->nr_cmdline =3D 0 alongside zfree(&env->cmdline_argv) and
-checking the return value in run_builtin() would avoid both.
+In tools/perf/util/pmus.c, perf_pmus__scan_for_event() only inspects @event
+on the first call to decide whether to load hwmon or drm PMUs, and then
+yields every PMU in core_pmus and other_pmus without checking for @event.
+Future callers relying on the doc could omit perf_pmu__have_event().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207043316.1158=
-103-1-irogers@google.com?part=3D6
+103-1-irogers@google.com?part=3D8
