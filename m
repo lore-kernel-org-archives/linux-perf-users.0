@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796642387;
-	b=a9LJ4oq1Sbvli6qixOmVaujgSvnOf07yNhXCEBpLLyqWH2ZjDOa7jz49fty8XKcs8UoM
-	 BzikZ/e9Wz+wiczNQQ1lhHWwmrrogNKarxe6PTwR8eEC0KPD27a0IgaNlyj6hGkLOkPds
-	 1gAHyXPOXl+X2Ig2ABZK59UU95Q8T/vGIMLUwSEzoB1loI8tfU73M3+XxVpv/5Hemcv8u
-	 +b8gUgb5MonS88jxNEm1hJnQeoIZeszI33peHtjk2vdbulqzH82pMF2glXAx1hyJpnzwG
-	 cz5xSAuSkDlcbRyrLJ2OAUpFeX+/LVZnL7h499gB19VQ8RFPmUnS86MzhjYF/OLYcHQ==
+	t=1796642713;
+	b=rlxwP6WDvia1FCqCb3uWF4cCIf9sQDEpyxJuSM01BSFxpUiNXNK96z7ljB78l1fC44gz
+	 NcXxaSTHwwHjGhxHq2jV+/WII4nX2CIC5L0sIkTQj3byaVTelYcjY4XdeqZgyQvv2QQVT
+	 3J7aGcZeGVZZsq6++UHbF4J7Jot5NfFaSO+hsK8D4vDCRt0eIjD/LQscR2gZWaxQaQtMb
+	 cxOJ+hvqyyQKTqQ3P1Jau5oJLNHBnjAF5YClLWgE9uFHXAb88tLtH5SZpGNoz9vmWtk0r
+	 o82QbxJoGCH/UMnjEO9bY0yxytRr9bOCiUBt/A7l+RS49dUDThIOps8Ipd+r1BGTuIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796642387;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642713;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=yDqaPMm4XJUnJdibNVFge+BCVY6+PkwarolUHQaC78s=;
-	b=3/6YDZvO/OjEHBd6TSH6SIHgJtcTxGos1cGNCyI9p3DWrXyXluF7R88yF/hoYntsh5fK
-	 DpQ365wtpcbN2QaDoKx89TdR8YzleBqRFEu+MlPDVVuFGA3V6PcQAJPq86ociUvrIbQPM
-	 qw5FOgTFfhgwzaZLcG+f+xXOCS2lJ/lW9X8qy0onZviKgqBOKCCdPUFP/2UC+Mx1k9gLH
-	 MsFSp9QjkKiXyad0D0aZtQEC0KogWa0nLNtUNrhpHMd5LnRbKdL7btaZvTbcIQNY6I9Ke
-	 yAim0W4kYU1cC4HZRJly6gMvxCfowFg0lspQSZ4ngd1l585vPSXQyQRQAqxZQuxlNXQ==
+	bh=jMQCL4/ye3f5MgP73yud88e7A3L8qAJf1TjXSYwQGbI=;
+	b=P2LmH41x3FAmeb5d+LaxPmrJg4vg1tcGaoELzHnsbWmwmcenYDkTu02gTtH+6Q/8jLVP
+	 IVtROsprlN0KsQqBIKlnTOphb99h8sHuClx2WNyfZiLhOwSvjf9EkesCnsvRD/bGa0mOg
+	 0yDMLsbCY36WPLFzJ0S5nIu0s6tbMU0/GDD0cgHxcHWbtTd1AFMR3SK6ku/FxkNqxSzV5
+	 YcR72ul49RGARTjFHQG3SXAV2+N+PDwF5R+LYVVuYvk6sl/+sn7GEGXy7/48gu6IKGrfs
+	 xLXmclIrrNH51SSOMvG6cNdEvPCl1YfqIHGIEYdsZbuzhe4s9gX9gv+irFJJ7xgfyJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=g6VoHQpQ;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=eBvtXtZT;
 	arc=none smtp.remote-ip=90.155.50.34
 Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9133E606A31D;
-	Mon,  7 Dec 2026 11:19:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9133E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00836606A31D;
+	Mon,  7 Dec 2026 11:25:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00836606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=g6VoHQpQ
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=eBvtXtZT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
 	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=yDqaPMm4XJUnJdibNVFge+BCVY6+PkwarolUHQaC78s=; b=g6VoHQpQD4+yD0fdEPU6L3RXVk
-	1jSG6dZke8/YEeSaG+4Q/1zmK9q8h9LMYD0rdsUvGAztm+OhimGjIqhdUsHjOkQEQKhUVX/Fc3GuQ
-	IYHTuBI+vaADwZSiJNX06KCtmJWY/m1AQRk9mhYPvoJVMNZ7cJfhvqWS3XsNFuqWw2wJtpkQeWv2m
-	trcPblS7GUyvJtSt/ue7KkKkQ8akzyELEm2u0MDf6Kq+/bg1BvAfnqvCbs/rY59SyzIIbj6MrCKqk
-	eSIVdLJgwteO+UPAWSL8gR3KrcMEWOiAKqafr4PVI8KJXCuSAp2J8Dn8IGl/v62RwK7pVSduUG/SU
-	X3e3aLyA==;
+	bh=jMQCL4/ye3f5MgP73yud88e7A3L8qAJf1TjXSYwQGbI=; b=eBvtXtZTNeb9prYT+fR3icY4Tj
+	rBhgn6AM1zPPyYeBkD4LWO/jvCB2cjuYpWFSaJuxVn4grUXYH6WtAqjPHl1QpVGnnFURMBdYgvRh7
+	mMJRTv3cb0PoyDZCA50TmWuf2k76PszFTA1bW1Wfs2SM8Tp6HcATACOguZUGriVeMCbozftF/JcO+
+	5+Ax7/4mAUiF1cZlZ+9XNkXjCaZWAY7bTGuSAL8vhqC1muCp/LXGVXffGXbw0s4ohrRgbP/9rHp1f
+	FjKJLORDbVKaVf0bhKvu5Rp8PFsPHmIGG1MkUMSYIQltGCtNdufD647GR/OTTiianSlNAvVKgUUMh
+	xarv91EQ==;
 Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
 	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaWkt-00000008xQ2-0XbS;
-	Mon, 07 Dec 2026 11:19:39 +0000
+	id 1xaWqA-000000095jo-29LQ;
+	Mon, 07 Dec 2026 11:25:06 +0000
 Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 0165B300178; Mon, 07 Dec 2026 12:19:38 +0100 (CET)
-Date: Mon, 7 Dec 2026 12:19:37 +0100
+	id F164B300178; Mon, 07 Dec 2026 12:25:05 +0100 (CET)
+Date: Mon, 7 Dec 2026 12:25:05 +0100
 From: Peter Zijlstra <peterz@infradead.org>
-To: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-Cc: Oancea Catalin <john3@mailbox.org>, Ingo Molnar <mingo@redhat.com>,
+To: Oancea Catalin <john3@mailbox.org>
+Cc: Ingo Molnar <mingo@redhat.com>,
 	Arnaldo Carvalho de Melo <acme@kernel.org>,
 	Namhyung Kim <namhyung@kernel.org>,
 	Kan Liang <kan.liang@linux.intel.com>,
@@ -65,13 +65,13 @@ Cc: Oancea Catalin <john3@mailbox.org>, Ingo Molnar <mingo@redhat.com>,
 	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
 	"H. Peter Anvin" <hpa@zytor.com>, linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org, shicenci@gmail.com,
-	Ravi Bangoria <ravi.bangoria@amd.com>
-Subject: Re: [PATCH v5 1/8] perf/core: Disable the PMU of the context in
- __perf_event_period()
-Message-ID: <20261207111937.GM2668564@noisy.programming.kicks-ass.net>
+	Ravi Bangoria <ravi.bangoria@amd.com>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>
+Subject: Re: [PATCH v5 2/8] perf/core: Do not account overflows of a
+ throttled event
+Message-ID: <20261207112505.GN2668564@noisy.programming.kicks-ass.net>
 References: <20261205133221.3294-1-john3@mailbox.org>
- <20261205133221.3294-2-john3@mailbox.org>
- <6f73dfb0-7948-44e0-a4e7-1d6e05d4ad2d@linux.intel.com>
+ <20261205133221.3294-3-john3@mailbox.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -83,53 +83,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <6f73dfb0-7948-44e0-a4e7-1d6e05d4ad2d@linux.intel.com>
+In-Reply-To: <20261205133221.3294-3-john3@mailbox.org>
 
-On Mon, Dec 07, 2026 at 09:38:50AM +0800, Mi, Dapeng wrote:
-> On 12/5/2026 9:32 PM, Oancea Catalin wrote:
-
-> >  kernel/events/core.c | 9 +++++++--
-> >  1 file changed, 7 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/kernel/events/core.c b/kernel/events/core.c
-> > index 4ab3919ac78e..da4f217d633e 100644
-> > --- a/kernel/events/core.c
-> > +++ b/kernel/events/core.c
-> > @@ -6564,7 +6564,12 @@ static void __perf_event_period(struct perf_event *event,
-> >  
-> >  	active = (event->state == PERF_EVENT_STATE_ACTIVE);
-> >  	if (active) {
-> > -		perf_pmu_disable(event->pmu);
-> > +		/*
-> > +		 * Disable the PMU of the context, which for a software event in
-> > +		 * a group with hardware events is theirs: their NMI must not
-> > +		 * throttle the group while it is unthrottled below.
-> > +		 */
-> > +		perf_pmu_disable(event->pmu_ctx->pmu);
+On Sat, Dec 05, 2026 at 03:32:15PM +0200, Oancea Catalin wrote:
+> A throttled group can stay stopped when the tick should start it
+> again. Its events then deliver nothing until the task is scheduled in
+> again.
 > 
-> Is it safe to only disable the event->pmu_ctx->pmu? If the event is a
-> software event like the cpu-clock, it's add into a hardware event group.
-> Although the hardware event PMU is disabled, the software event PMU is not
-> disabled. It may be not safe to iterate the group in the unthrottle.
+> A throttle marks every event of the group with hw.interrupts ==
+> MAX_INTERRUPTS and stops it. The tick unthrottles a group when it
+> finds that mark on the group leader. __perf_event_account_interrupt()
+> counts the overflow of an event which is already marked like any
+> other, and that overwrites the mark.
+> 
+> This happens when a software event throttles the group of a hardware
+> leader. perf_event_throttle() marks the leader and then stops it, and
+> an NMI of the leader in between accounts one more overflow:
+> 
+>   software sibling                    hardware leader, NMI
+>   perf_event_throttle_group()
+>     perf_event_throttle(leader)
+>       hw.interrupts = MAX_INTERRUPTS
+>                                       perf_event_overflow()
+>                                         hw.interrupts++, now 0
+>       pmu->stop()
+> 
+>   tick: the leader is not marked, no unthrottle
 
-It is safe vs cpu-clock because that is an interrupt, and we have
-interrupts disabled here.
 
-It will not be safe vs anything that uses perf_sw_context but generates
-NMIs and is not disabled by whatever hardware events it is grouped with.
+>  kernel/events/core.c | 9 +++++++++
+>  1 file changed, 9 insertions(+)
+> 
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> index da4f217d633e..bfeabcd906f2 100644
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
+> @@ -10778,6 +10778,15 @@ __perf_event_account_interrupt(struct perf_event *event, int throttle,
+>  	int ret = 0;
+>  	u64 seq;
+>  
+> +	/*
+> +	 * A throttled event can still report an overflow: from an NMI before
+> +	 * perf_event_throttle() has stopped it, or one that was pending when
+> +	 * it was stopped. Do not account it, that would overwrite the mark
+> +	 * which the tick needs on the group leader to unthrottle the group.
+> +	 */
+> +	if (unlikely(hwc->interrupts == MAX_INTERRUPTS))
+> +		return 1;
+> +
+>  	seq = __this_cpu_read(perf_throttled_seq);
+>  	if (seq != hwc->interrupts_seq) {
+>  		hwc->interrupts_seq = seq;
 
-So this will mostly work, but has sharp edges that might bite. The safer
-option is indeed to disable both PMUs.
-
-> >  		event->pmu->stop(event, PERF_EF_UPDATE);
-> >  	}
-> >  
-> > @@ -6580,7 +6585,7 @@ static void __perf_event_period(struct perf_event *event,
-> >  		 */
-> >  		if (event->hw.interrupts == MAX_INTERRUPTS)
-> >  			perf_event_unthrottle_group(event, true);
-> > -		perf_pmu_enable(event->pmu);
-> > +		perf_pmu_enable(event->pmu_ctx->pmu);
-> >  	}
-> >  }
-> >  
+This adds more branches to every overflow. Would it not be better to
+disable the context pmu in perf_event_throttle_group() instead?
