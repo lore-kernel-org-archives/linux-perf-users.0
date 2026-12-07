@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796620582;
-	b=2Jmc7R39m8pjyhqYeRz1yoXcx8Kklb8O4BN7cn4xbpAVwpRnz52Oi+zF1WkgE/LjT06l
-	 0Y3xUMFfHXgo1isy1xVxFo9rhNRv7oqPpDIUj0np8fpJdOq2Tdpk4cB5jdJc8I8AbJKhF
-	 GB3gAu5mM4GUq2Pdi62AkhydtXXEmfOidtBIrarIi1fvjSPnosDXoHEialqHrbbcjuRMq
-	 iCXR1AIwskAtUCTlvBZkcP4bJPz2FRazKWJMlENWh7d5w69Pls8rRlkQlKLlUD2iX06Ix
-	 IojL+XqNKHbeqx4aYooYZAyxUxIyUJKLVXhs2PIyVazvWxCe/DvP9soByY6JsvQgrDg==
+	t=1796620724;
+	b=Y5duGnkVFlIPD4EFiyAzpFaBVzO3KDK2sGB2OEgGwCiisYw9wQDPxKau4btDXeVR3ozD
+	 FdfuhWMDCdk0+tZAydrSQ96sIB3EseZvsjfHLpTnESVAl3FySdeqoMUhkl7XrIwWTrY3t
+	 EqA6uKrjpZSI+4oe5MoP1oNr8aEj37sjM2Tu6+1KuCsyA9OIAv2NDZcylmthxFCdOSkdF
+	 8awUoTItI4dqom9I99Lp2h2SmC9+BKzHAkBZMovQJPe9e32/9dTRsB81wlOJdEP1ct3eg
+	 J8vBF2QV515dsKji/kqIAnAyYXd1ue7CmTn5RYm+wFZ6vWeA/o1JI/iOYLkYA1C7oEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796620582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796620724;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=+9LgTdI0Wc+eTzMO685QAUswrgpINr4oLGNeLkS0QJk=;
-	b=uG0nrxGK+rNfCZWsW+BY/EZWf7XkHEnIep045FVC12KiFHoONEUB1gHnKir94f2B/mMJ
-	 Ff4L8lhK5LOUykJb5MXnnU6NmXrYVEAhnvHdPa+Yo/HvjepFwKT/tRJqZJ3lvTAwI8pZC
-	 AAibxpjrU8k7K7O+QMtLHdMtr09TLN4s7M+1tRPh/+hSBBiL64/HF1NUKCI8kzkyvx50Y
-	 RYvPt/jQwA/ZRrlhsTUGsGHY64Jy7OX03/c3ykXMxATJbqEzMpWVCuOcYvHFEKe6Rc4vk
-	 FRg6UbdHEvDSKIM1tgCdlsvlLqbih120kTxxM/skBK5Y2FB4HYILSCVik2Jj0u7qsgA==
+	bh=1rZYoG+h4E9xuweLYgK7V+rAohtvHHDwp5xorY3htMQ=;
+	b=ZUFgEIjOAHa6nnLG3wY9zV0rHvt3UIk4xZCH+aPft61btTO7Fvvz9UdxZzhdao8olzKg
+	 o9x+UNpZ0An2khyc9mJRAAOGgy87FXYFjJZnn/x8j3VPjNee2r8Wg/rlS8rkIwKeHWNlk
+	 JDBna7OoMWTQvWxMJyO+TmPT8RNs7KK8m80tmQ3+HHb3EcaCytpQWiAZASPLeCpaw0rDG
+	 0NpXZu9x0L6JaP9NDfchU5JlMdE82lTU2u6PQrfP6DWwMrxFoqCialdYTfx0oP2DiSf49
+	 fUQjNsa93+MvQHXp8jPNweAuiE8vWpOMZmbzeNmCDiBdKfEfUVmpJLG1K3Bp7Q2nqvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSiBawZT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWPoFjUm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4B71606A31D
-	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 05:16:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90A31606A33D
+	for <linux-perf-users@vger.kernel.org>; Mon,  7 Dec 2026 05:18:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSiBawZT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 785CC1F00936;
-	Mon,  7 Dec 2026 05:16:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWPoFjUm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27E2F1F00936;
+	Mon,  7 Dec 2026 05:18:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796620581;
-	bh=+9LgTdI0Wc+eTzMO685QAUswrgpINr4oLGNeLkS0QJk=;
+	s=k20260515; t=1796620724;
+	bh=1rZYoG+h4E9xuweLYgK7V+rAohtvHHDwp5xorY3htMQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bSiBawZTALdlnQqAMpEjp7aZVCxnewY5NCqMnxYWwvT48Pcsb34UW8P2Wc3TbKJpU
-	 4+OTvAo2JqEbAb2pEilami/2bUr8aMKLpe6z2464d7IrSFOA7LRikPxohBafBmrIDQ
-	 P515bCmAEpJWyf+efVRLCuCbUflMJP0JakGlBSru1pU3MU0Wu7P5NYnqNYRLCZEgWh
-	 3hflwAQcZgFk9ZN6WoBCi5J6NcDEhfI68sm4meVqWz51R+BH2rd5xs0xZc+IdfK16/
-	 C3TigxpI3YOlzIhKfEtlng37tqmX2mjkrcDRqLqJeYqPOSya7Ox9NWhbYlctv37gZq
-	 ekwpvhaOgzJKQ==
-Message-ID: <sashiko-outbox-253333@kernel.org>
+	b=hWPoFjUmwQiAhdDH401yEfPa+WifeZT1qG391bvTmMC6SdCimEtWGAFsTAxHTvlpa
+	 Mg7IpYdTXuXMFicdItO2Z2WxNmqul65QChJQ7IA17vrKm9u7bMUPEQKfT/MeKnB+PS
+	 SqbYQmnFKeVMRdN7NnSkMcQnShUpTSSV+eXIJHICOA2YzNpdhF82VwrbSZmIzSPcle
+	 O6El8/zGJ+LltUDsNCUKNuyUF06HunE8WufWZdOTZRciYMWrU/5Jhpgcu1kdLzgCVM
+	 O0k1OlB0xE+a+WElSETrVIRVd1QiWwl5zJohLDdEBmCSqnRzzVZdfQaNSUc1oWCY8z
+	 SWEyTSV6SQH1A==
+Message-ID: <sashiko-outbox-253337@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 32/32] perf test: Add stat record metrics test
+Subject: Re: [PATCH v4 31/32] perf script: Display metrics for perf stat
+ record data
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261207043316.1158103-33-irogers@google.com>
+In-Reply-To: <20261207043316.1158103-32-irogers@google.com>
 References: <20261207043316.1158103-1-irogers@google.com>
- <20261207043316.1158103-33-irogers@google.com>
+ <20261207043316.1158103-32-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 05:16:21 +0000
+Date: Mon, 07 Dec 2026 05:18:43 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,108 +61,104 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] perf test: unconditional HEADER_PMU_FORMATS check fails
-  without sysfs formats
-- [Low] perf test: /tmp TOCTOU race reusing stat_data in
-  test_stat_record_metrics()
+- [Medium] perf script: NULL evsel->stats deref in
+  evlist__reset_aggr_stats()
+- [Low] perf script: late STAT_CONFIG resets aggr_mode with show_metrics
+  active
+- [Low] perf script: stat_config.output =3D stdout interleaves verbose
+  lines on stdout
 --
 
-commit d0623b6eaf584727d6b6b768f46ab987b9e259ed
+commit 68c49db2e338dafd8357a2d2f531f4794b591f85
 Author: Ian Rogers <irogers@google.com>
 
-perf test: Add stat record metrics test
+perf script: Display metrics for perf stat record data
 
-This commit adds a shell test covering perf stat record, perf stat report,
-and perf script metric output along with HEADER_PMU_FORMATS, and adds
-cross-architecture recorded metric unit tests in tests/parse-metric.c.
+This commit adds support for computing and printing metrics after each
+stat round when running perf script on perf stat record data, along with
+an --all-metrics option to display all matching metrics.
 
-> diff --git a/tools/perf/tests/shell/stat.sh b/tools/perf/tests/shell/stat=
-.sh
-> index 7cd9999fd526b..5a7ce3bc0cc5d 100755
-> --- a/tools/perf/tests/shell/stat.sh
-> +++ b/tools/perf/tests/shell/stat.sh
-
-[ ... ]
-
-> @@ -99,6 +115,142 @@ test_stat_record_script() {
->    echo "stat record and script test [Success]"
->  }
-> =20
-> +test_stat_record_metrics() {
-> +  echo "stat record metrics test"
-> +  if ! PERF_CONFIG=3D/dev/null perf stat -M insn_per_cycle true 2>&1 | \
-> +    grep -E -q "[0-9]+.*[[:space:]]+insn_per_cycle"
-> +  then
-> +    echo "stat record metrics test [Skipped insn_per_cycle metric unsupp=
-orted]"
-> +    return
-> +  fi
-> +  stat_data=3D$(mktemp /tmp/perf-stat-test-data.XXXXX)
-> +  if ! PERF_CONFIG=3D/dev/null perf stat record -o "${stat_data}" \
-> +    -M insn_per_cycle true > /dev/null 2>&1
-> +  then
-> +    echo "stat record metrics test [Failed record]"
-> +    stat_record_metrics_cleanup
-> +    err=3D1
-> +    return
-> +  fi
-> +  if ! PERF_CONFIG=3D/dev/null perf report -i "${stat_data}" --header-on=
-ly -I 2>&1 | \
-> +    grep -q "pmu formats:"
-> +  then
-> +    echo "stat record metrics test [Failed missing HEADER_PMU_FORMATS]"
-> +    stat_record_metrics_cleanup
-> +    err=3D1
-> +    return
-> +  fi
-
-[Severity: Medium]
-Will this check fail on hosts that support insn_per_cycle via legacy
-hardware events but expose no sysfs PMU format files?
-
-write_pmu_formats() only counts PMUs with sysfs format entries, since
-perf_pmu__for_each_format() passes a NULL bitmap for built-in core terms.
-On hosts without sysfs PMU formats (such as LoongArch), print_pmu_formats()
-emits nothing, causing this grep to fail the test.
-
-Gating this check on the presence of a sysfs PMU format directory would
-avoid false failures.
+> diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
+> index 00f5bf9077d8a..f3b5af488dadb 100644
+> --- a/tools/perf/builtin-script.c
+> +++ b/tools/perf/builtin-script.c
 
 [ ... ]
 
-> +  if ! PERF_CONFIG=3D/dev/null perf stat record -o "${stat_data}" \
-> +    -e instructions,cycles true > /dev/null 2>&1
-> +  then
-> +    echo "stat record metrics test [Failed record with events]"
-> +    stat_record_metrics_cleanup
-> +    err=3D1
-> +    return
-> +  fi
+> @@ -3788,26 +3793,130 @@ static void script__setup_sample_type(struct per=
+f_script *script)
+
+[ ... ]
+
+> +	if (!stat_config.output)
+> +		stat_config.output =3D stdout;
+> +	stat_config.aggr_mode =3D AGGR_GLOBAL;
+> +	return true;
+> +}
 
 [Severity: Low]
-Can reusing stat_data directly in /tmp across multiple perf stat record
-invocations open a TOCTOU race?
+Should stat_config.output default to stderr instead of stdout here?
 
-Because stat_data is already non-empty here (and again for the default
-record below), check_backup() deletes the unreserved ${stat_data}.old
-path and renames stat_data away before open_file_write() recreates it
-without O_EXCL or O_NOFOLLOW:
+With aggr_mode set to AGGR_GLOBAL, perf_stat_process_counter() prints
+verbose counter lines to config->output when verbose > 0.  Running
+perf script -v now interleaves those debug lines into stdout before the
+header and between table rows, unlike perf stat which uses stderr.
 
-perf stat record                    local user
-check_backup()
-  rm_rf_perf_data(stat_data.old)
-  rename(stat_data, stat_data.old)
-                                    symlink(target, stat_data)
-open_file_write()
-  open(stat_data, O_CREAT|O_TRUNC)  <-- follows symlink
+[ ... ]
 
-On multi-user hosts without fs.protected_symlinks or fs.protected_regular,
-another local user can substitute perf.data or overwrite files as the user
-running the test (often root), or cause test failures via stat_data.old.
-Putting stat_data inside a private mktemp -d directory avoids the race.
+>  static int process_stat_round_event(const struct perf_tool *tool __maybe=
+_unused,
+>  				    struct perf_session *session,
+>  				    union perf_event *event)
+>  {
+>  	struct perf_record_stat_round *round =3D &event->stat_round;
+>  	struct evsel *counter;
+> +	static int show_metrics =3D -1;
+> +
+> +	if (show_metrics < 0)
+> +		show_metrics =3D script_stat_metrics_init(session->evlist) ? 1 : 0;
+> +
+> +	if (show_metrics)
+> +		evlist__reset_aggr_stats(session->evlist);
+
+[Severity: Medium]
+Can evlist__reset_aggr_stats() dereference a NULL evsel->stats if a new
+evsel is added after the first stat round?
+
+A PERF_RECORD_HEADER_ATTR record arriving after the first
+PERF_RECORD_STAT_ROUND causes perf_event__process_attr() to append an
+evsel with evsel->stats =3D=3D NULL.  Since show_metrics stays 1, the next
+round reaches evsel__reset_aggr_stats() and crashes on ps->aggr.
+
+[ ... ]
+
+>  static int process_stat_config_event(const struct perf_tool *tool __mayb=
+e_unused,
+> -				     struct perf_session *session __maybe_unused,
+> +				     struct perf_session *session,
+>  				     union perf_event *event)
+>  {
+> +	struct evsel *counter;
+> +
+>  	perf_event__read_stat_config(&stat_config, &event->stat_config);
+> =20
+>  	/*
+> @@ -3816,6 +3925,13 @@ static int process_stat_config_event(const struct =
+perf_tool *tool __maybe_unused
+>  	 */
+>  	stat_config.aggr_mode =3D AGGR_NONE;
+
+[Severity: Low]
+What happens if a PERF_RECORD_STAT_CONFIG arrives after the first
+PERF_RECORD_STAT_ROUND?
+
+process_stat_config_event() resets stat_config.aggr_mode to AGGR_NONE
+while show_metrics stays 1 and AGGR_GLOBAL is never restored.  In later
+rounds, evsel__count_has_error() treats any idle CPU or thread as an error
+and zeroes the global aggregate bucket, dropping metrics.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207043316.1158=
-103-1-irogers@google.com?part=3D32
+103-1-irogers@google.com?part=3D31
