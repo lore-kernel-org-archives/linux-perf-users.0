@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643981;
-	b=C4JZsu1eGIfTZT6chNoytttpSikkGpKZL01hsGxlACo71J++8CmzGhal6h/mvOlPfXjC
-	 9dEV3e5XNHac6PYiXSomPniux+EM80Hp+wMnLLxPkq+cnlCoMg8ulFQtCOuUp5DiQvu3o
-	 hbc8FF9YSAghTaO0Cwpl1iAnYGhHFWa9cf5f+S+J7/PMB+13Sum39o2m4DMSi/SyqlAZz
-	 J1mb2V2hRP3fNGIm07tifiNB4TIWakQWlm8GhUr0MckT99WS7iBHWLoBFphNj5Yv7ZNjI
-	 lW0gEOuHVKkZ48q+eFpXj6S9uM54F90kUQA/o2B36rFbygiBNwgQZrOMqGfpNeXBAaw==
+	t=1796643983;
+	b=0jLpPEGzxnWlqCr8KCvcpYQLtloeVAPKsm5ewnt9L6g+kTVgWN/nWMfA/2EG2NvIzAc9
+	 5ZtKr22HJrF9jZIsCfXBU2SPOXsWH0evc0Z4b0nAwt7KEC9U1eHHukp/59P/HzoD/c0Mp
+	 Ix2L3EzVnwRTdhrvhoSSFJSZoIy/KKxzs0fRmKMiX1aqEiMDaRolb3jLEgIT08h8Uv473
+	 E8jZpbn/P6+bSbQaaEUkgWCXjvVYgSHtHA/qbjT8jgDDQTTHjvPG06crBrXKCB8smkPUQ
+	 UPQMvol+w45BWuU/Al42pIZzsmAuiXyWl0IdMFHlmfKX0AH49520n0w3pz8zG8JOCXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643981;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643983;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=es1dmBpIcHPn26U6fg+u39/JfMjz/mhCAqkkgS1vf2U=;
-	b=S41ic+J+PLdFlNv+j0fMxSNxvuPkkog/CGDC7BtEEhZtO4irRYRAo7n1wopRbX4yba1+
-	 RVz9apBBHJj5hh4yis7EoK+wqmKWZE0rZAfs83Fxf4+NCtharn9m7w63n5pNtB+8pZChb
-	 sIECh8/RZOQ7vOWJM5ywM7K01nGds4//tJkkTI0U2+/iXbhI/jy/jda4y2dZz3bcBAzI/
-	 jwOff3oCPVcWfu9j1NdbPjs3TvPQXfLvvYRTwvt5vGX+TCq320BMFAiHIdapuboH1+Elv
-	 qtHC4R2vjEDWeiRuzHReJ6BZ73oTmQk8tjNuNRvEOklcGLiYemFBnL5wmNO7KTTjLeA==
+	bh=7oHELXJvZvSuzOT3b5AwaEMgeG4+9DeKtAlNhZxZwSw=;
+	b=RUqDrDc0UWHUAMStvfbGMDYfG0XtN8C3OjLfa00KET6MMAc9SOwidgN0zucueBkVs7Pz
+	 eOUYpTR+FzOfiKJh37LsLumn3SOpekf07TrVhlQL2rPe/VKXZvUvNicuVfeUxwWZSHGEa
+	 YNpE3MqgVo7HbkwAkBmqRbtm4KeYgxTt8k4iJ8yfZcc1NHFZqsCPvR/CNKW6mWI5ZlG0H
+	 zNbwqY91vwq7NJIy2F8jIuCgYu3pxO/uaDaNfd2EseLoZRqNBh4LcTivycY48FcDaKdUP
+	 BYD34C/TJhV9QMQgqg8prHSJoyKlaiMA3J4OJPDLE3CFazfOs3KAb7CqsoBWEDm7HZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bbNru1g3;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HLRY4DGR;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D99D4606A31D;
-	Mon,  7 Dec 2026 11:46:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D99D4606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6B431606A338;
+	Mon,  7 Dec 2026 11:46:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B431606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bbNru1g3
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HLRY4DGR
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3C6051476;
-	Mon,  7 Dec 2026 03:46:16 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0B17A1575;
+	Mon,  7 Dec 2026 03:46:20 -0800 (PST)
 Received: from e132581.arm.com (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 68C523F632;
-	Mon,  7 Dec 2026 03:46:17 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3C6143F632;
+	Mon,  7 Dec 2026 03:46:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796643979; bh=Ol7RcNl18y2U8k+dUJKkhNh3tZkoSFEvDwNDX0DKMmY=;
-	h=From:Subject:Date:To:Cc:From;
-	b=bbNru1g3+TVPhLCxoFcz2KI8vxHTXAQvj+it2wHT/5q+kSpNOJz1jVJB24SodDhXA
-	 2e2eKpbd78i1e8oukLJzRndvD0RAPy1+iySE157fv6dPZjUpxynX6j6GaEs1lerboT
-	 aKRUr7khGPb09Sg32RDoTWJb6NjMmE2Kzly0Y0Sk=
+	t=1796643982; bh=3oX/aYdPLAb7leKEhm7OABZbOLuK+blviRaouLtPIJg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=HLRY4DGR5Cz+UizbWWbIgjy+/hmTYV8SoiAI/Ryo2whkWdkiXIBK2VlxUATdAQxrU
+	 lU9GX0JW41y2ANuU/BTZfaYrGV9bSIsXauCg6aTATqqQ8uXUfkPHhFRzqX+Mxi4cyJ
+	 vmwCwIC618PtdMshdkh3s4VTKb2l8L0SLIdYV2TQ=
 From: Leo Yan <leo.yan@arm.com>
-Subject: [PATCH v3 0/8] perf: Support thread maps larger than one record
-Date: Mon, 07 Dec 2026 11:46:09 +0000
-Message-Id: <20261207-perf_fix_large_threads-v3-0-7d7f40389d0d@arm.com>
+Date: Mon, 07 Dec 2026 11:46:11 +0000
+Subject: [PATCH v3 2/8] perf stat: Release aggregation maps on report exit
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -58,11 +57,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAIGcFmsC/3XNSw6DIBCA4asY1qUBLAhd9R5NYxBHJamPDIa0M
- d69aBeuXP6TmW8WEgA9BHLPFoIQffDjkCK/ZMR1dmiB+jo1EUwozrihE2BTNv5Tvi22UM4dgq0
- DbTSXUlsjjNYkHU8IaWmHn6/UnQ/ziN/9T+Tb9E9yLs/IyCmjyjhTaVUZC/Jhsb+6sScbGMWBC
- HY7RURCrHKsKJqc5UV9IOu6/gADfTBU/wAAAA==
-X-Change-ID: 20261019-perf_fix_large_threads-f81558a92988
+Message-Id: <20261207-perf_fix_large_threads-v3-2-7d7f40389d0d@arm.com>
+References: <20261207-perf_fix_large_threads-v3-0-7d7f40389d0d@arm.com>
+In-Reply-To: <20261207-perf_fix_large_threads-v3-0-7d7f40389d0d@arm.com>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
  Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
  Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
@@ -71,67 +68,47 @@ To: Arnaldo Carvalho de Melo <acme@kernel.org>,
 Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Leo Yan <leo.yan@arm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796643977; l=2514;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796643977; l=1171;
  i=leo.yan@arm.com; s=20250604; h=from:subject:message-id;
- bh=Ol7RcNl18y2U8k+dUJKkhNh3tZkoSFEvDwNDX0DKMmY=;
- b=jKKhlV+V5oPHKDFC7Dz2ub1PykOPN5i83kO44hxFcbBD+KoRlKhuozUSMyn2Le3xmlqXNpD5x
- kLc+g+yNKesBhyk89ZgOxSpR6xixLIYRGWIrXnGkDEK8YN7uJG9Vr3U
+ bh=3oX/aYdPLAb7leKEhm7OABZbOLuK+blviRaouLtPIJg=;
+ b=1AT27qSVxZPqjfCwOy/XsujpDQkY+tlvKStGztyRXDErVpLh3K3DI+cSYqKJjB2kfF/dXLlQG
+ rjdzjpX42RZDZM9FaGEdivIQHp97AxayCZNXUozwibomHp1hLGykIJn
 X-Developer-Key: i=leo.yan@arm.com; a=ed25519;
  pk=k4BaDbvkCXzBFA7Nw184KHGP5thju8lKqJYIrOWxDhI=
 
-PERF_RECORD_THREAD_MAP has a 16-bit size field and can hold at most
-2,729 entries. Larger maps overflow the size field, producing records
-that readers reject.
+Report mode bypasses the aggregation cleanup in cmd_stat(). An event
+processing error also returns from __cmd_report() before session
+deletion.
 
-This series splits large maps into records with a continuation flag and
-updates perf script and perf stat report to assemble the complete map
-before allocating per-thread counters. It also adds boundary tests and
-documents the format.
+Run perf_stat__exit_aggr_mode() and perf_session__delete() on both
+success and error, and return the event processing status.
 
-Maps that fit in one record keep their existing encoding. Split maps
-require updated readers.
-
+Fixes: 68d702f7a120 ("perf stat report: Add support to initialize aggr_map from file")
+Link: https://sashiko.dev/#/bug/linux-b77574e3-cc57-4338-8810-73a0cfa6fff7
 Signed-off-by: Leo Yan <leo.yan@arm.com>
 ---
-Changes in v3:
-- Added validation in xyarray__new() (Sashiko).
-- Moved PERF_RECORD_MISC_THREAD_MAP_MORE from bit 0 to bit 13 of
-  header.misc to avoid the CPU mode field. Updated the perf.data format
-  documentation to match (Sashiko).
-- Included the headers directly in test (Sashiko).
-- Link to v2: https://lore.kernel.org/r/20261204-perf_fix_large_threads-v2-0-a6c077f3037d@arm.com
+ tools/perf/builtin-stat.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-Changes in v2:
-- Fixed leak issues (Sashiko).
-- Published maps until the last map record is handled (Sashiko).
-- Link to v1: https://lore.kernel.org/r/20261115-perf_fix_large_threads-v1-0-69c9b86b9ae5@arm.com
+diff --git a/tools/perf/builtin-stat.c b/tools/perf/builtin-stat.c
+index 2647878b8711427e33d21bdf66c37ffa854e2b9d..1d440d66cc3eb76c3a461445042fed3d65d8d570 100644
+--- a/tools/perf/builtin-stat.c
++++ b/tools/perf/builtin-stat.c
+@@ -2418,11 +2418,10 @@ static int __cmd_report(int argc, const char **argv)
+ 	evsel_list         = session->evlist;
+ 
+ 	ret = perf_session__process_events(session);
+-	if (ret)
+-		return ret;
+ 
++	perf_stat__exit_aggr_mode();
+ 	perf_session__delete(session);
+-	return 0;
++	return ret;
+ }
+ 
+ static void setup_system_wide(int forks)
 
----
-Leo Yan (8):
-      libperf: Check for overflow when allocating xyarrays
-      perf stat: Release aggregation maps on report exit
-      perf stat: Drop CPU and thread map references on report exit
-      perf stat: Release the initial evlist before opening the session
-      perf synthetic-events: Split oversized thread maps into records
-      perf: Assemble split thread maps in script and stat report
-      perf test: Cover multi-record thread map synthesis
-      perf docs: Describe multi-record thread maps
-
- tools/lib/perf/include/perf/event.h                |  10 ++
- tools/lib/perf/xyarray.c                           |  15 ++-
- tools/perf/Documentation/perf.data-file-format.txt |  24 +++++
- tools/perf/builtin-script.c                        |  46 ++++++--
- tools/perf/builtin-stat.c                          |  67 ++++++++++--
- tools/perf/tests/thread-map.c                      | 120 +++++++++++++++++++++
- tools/perf/util/synthetic-events.c                 |  46 ++++++--
- tools/perf/util/thread_map.c                       |  51 +++++++--
- tools/perf/util/thread_map.h                       |   2 +
- 9 files changed, 341 insertions(+), 40 deletions(-)
----
-base-commit: 0c5b14dd4501568d92fe5b61402f2f4b7089f35c
-change-id: 20261019-perf_fix_large_threads-f81558a92988
-
-Best regards,
 -- 
-Leo Yan <leo.yan@arm.com>
+2.34.1
 
