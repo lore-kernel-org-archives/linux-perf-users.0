@@ -1,82 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731111;
-	b=0JwpCtIykWOVcm4o1kUr46MgF8I4+Y/CHPsn7CUdX41Qpa6mC6m0RebdwVkd2F2oayrD
-	 DMSX832XD3oPbCu2uLUKhVOQfs+ilrVp3qhXeno6m7xVuqyBqjdIieKOSqdWQjnksgivP
-	 PM/QUwk76PPjoU9M1KujF4WfupilCBOGaGlA24Mq0aOKwOPohmhjYJWJ1TWABczz0WgpR
-	 n8t5J4Ryl6O3KEH8855sjyWOJse7EwZEZoaBOXEMPYWDeDBCC2R/FJevZpTfFVaBfeoK3
-	 W9tHDVzU2TKztVXcCay82K06XorKn+X/W6XGMo9MCBnaHIj9O4nuIMfFAh0QEWBnGFg==
+	t=1796731404;
+	b=KRsHr38GlmqayP4xS3qCAlg+oa6haMY7mdVpF3R/Tp9voepxGXRxxyeM604lsbGEzuDd
+	 0YgQa979ZBH+Q4o7flnV2/dZ66UapJ7KzuRBa5mJONvLeZ0wEDhprpsjFKnsmAz2QecxW
+	 V5AuYsu++KNSwd87yxbDWQ0utWDOqe20osy9PeH12HjSaSeTazHt1h49qGk5UK7FhjE5p
+	 7ujoiWdf2cg0RaqcP6XQWSJQmxaxCOSzwXc6k90H6ilDQlb1Hk7VH+JBRAfhFF3DcXuzq
+	 FxpwqniFHYkY1si7e1MaHap8Pzv2JgRHwLxTvz1yvQaKdXQ+UBP7wFOvrs/pYoF7fTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731111;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=dropi+WzEBjvfOJcMgDFWJR/cXJ+aVI8n8we/wXzJkM=;
-	b=KuHmy3aLck8VUfjeiotII8sJo4iMqC0RlUJMLTqRG5TVQOxe+gj/kwjlpeiNvJ4vdnFO
-	 TeG1OUFTFtUK033CQGlH4bFMhRIybTj29jjOyJI094bEiDaWhDp35SYNsl2ZzQSBDolbI
-	 53FNBKtcrE0E23GtttKc3R/gX+/sY653jNR0zRhVbFalU2AJ4sgOtFC/PyhRHa2Nuc79N
-	 6iPuwLGJ9ScODOm936tDzfsbRNJtXxto9QK1eCwqY2Ri2yrDSqgnMsStVPiEJ9sjIBFmH
-	 CqNEVOcis4fr/bt1kNpHQnQOuDNxBi5zeYFOAMaF31xipvAiO/FpULjHzg9ZHoS4zbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731404;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=2tCBeS0V/vwxuA11EJSxaI4dIklex/BZh5Btkf+q9sM=;
+	b=GcGD0Gcvp1qbhNw+VMAQN73+cbARteZiX5KSDMkSRWN2lKamiAyIXQx0sskqHpGTgjZw
+	 D41EBMvY9D+ATAKGp497AxEcEqBAmpDb77fqgEAlVNJAEvm8RzeUgSNpxgFNu6gXFY8uI
+	 WCRhYOlqPl9C+kP/0RgPOcN63lGQxpLolxr5Sdp1RaRil/Xgn7F9hwpHByvEcYFSVw9EF
+	 5pAg03ARmn1a8XHcAXmKPZisXA92C9JKXWhaFHZLWSaCkaKBrAbaFpQh0SzFrRb+uKczb
+	 8S3zISxI8tx1v4dsqRpB3ThetekTxP97pPgwHxWQw86Cs1lQqjA4OE6COtMAiA+NpNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="LUKLS/Rk";
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Y9N3pbS7;
+	arc=none smtp.remote-ip=91.218.175.55
+Received: from mta0.migadu.com (out-55.mta0.migadu.com [91.218.175.55])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A2B606A31D;
-	Tue,  8 Dec 2026 11:58:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23A2B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D899606A32D
+	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 12:03:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D899606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LUKLS/Rk
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8BUJHX3640442;
-	Tue, 8 Dec 2026 11:58:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=dropi+
-	WzEBjvfOJcMgDFWJR/cXJ+aVI8n8we/wXzJkM=; b=LUKLS/RkWKeG7adpEFT9jO
-	+ocDKGM9UwsmkcBJq6+w+fTDZfiLFPfUWStTZqMi5ICH/E1EuaPO6HgUjgnVS4K2
-	vsz3+2bV5iwtU0VuuW8bQsXyjWFLk9oBWQXUlYIca5g7jG+d39OcSYBxxt64m6WZ
-	AeLh2FLokaf03clGn33R1avoqrPFysrHPCize04DA3KFwLxIbsCnRrQz3IhnMtMV
-	PMOxk6NhHG/i9UBYeK+k21P6a0hBvtiGzC6tLrQEsUtQQD75k/sr3uHq0N4SPL3v
-	dkLJKG/wQIPIWvNFXHaYli1Ztk3/37uANgMB9rIFiPDPYcaGirf218BkHz9ss2LA
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7k28y-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 11:58:06 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8BYJKe2943364;
-	Tue, 8 Dec 2026 11:58:05 GMT
-Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcy5h226e-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 11:58:05 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8Bw4sj60096770
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 11:58:05 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DBAE858058;
-	Tue,  8 Dec 2026 11:58:04 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4794058057;
-	Tue,  8 Dec 2026 11:58:00 +0000 (GMT)
-Received: from [9.68.16.159] (unknown [9.68.16.159])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  8 Dec 2026 11:58:00 +0000 (GMT)
-Message-ID: <c3aeb99f-cbc8-4762-b048-350e626c7c6d@linux.ibm.com>
-Date: Tue, 8 Dec 2026 12:57:59 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Y9N3pbS7
+X-Envelope-To: linux-perf-users@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=oRpShfc2aFsoBYrz+FNmEUWfaS0PXJUJL3Sgj35FQ/I=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796731402; v=1; x=1797336202;
+ b=Y9N3pbS7nYRxG/3ReD1+BXYYyvKbKBLd6ZBVjWp+FPEtkUoWv3uWcNpYmvitipb6H8kI3TvK
+ Sfo06Z0lhY6d/TfcDbWBbA0AVMzX2CMaaZXlHkRxyllgfq+/3Cz92H2lrqk2ZH5DcxyhgnehMZ7
+ Rm8+ToH9jrV9oBt/s0PEpSTU=
+X-Envelope-To: linux-perf-users@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id fb53cfe7eba579ce;
+	Tue, 08 Dec 2026 12:03:22 +0000
+X-Mizu-Trace-ID: fb53cfe7eba579ce
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Tue, 08 Dec 2026 07:03:08 -0500
+Subject: [PATCH v2] perf/core: Skip cgroup attach IPIs while
+ perf_sched_events is disabled
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -86,130 +60,104 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 03/10] KVM: s390: Share mcck_volatile_info between KVMs
-To: Andreas Grapentin <gra@linux.ibm.com>,
-        Steffen Eiden <seiden@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Janosch Frank <frankja@linux.ibm.com>,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-        Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-        Arnaldo Carvalho de Melo <acme@kernel.org>,
-        Namhyung Kim <namhyung@kernel.org>,
-        Mark Rutland <mark.rutland@arm.com>,
-        Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-        Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-        Adrian Hunter <adrian.hunter@intel.com>,
-        James Clark <james.clark@linaro.org>
-Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org,
-        linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com>
- <20261204-host-irq-v1-3-a8387ee8a380@linux.ibm.com>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <20261204-host-irq-v1-3-a8387ee8a380@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzOCBTYWx0ZWRfX/Xua011C0sQY
- QCKIXIfODgHLC4VnY1sxybG/Sw/crDyWfe0/xg3TGslG7wNwbtHpHx0bxtVU6IYVI9f9TnsKn+K
- QajrR90LFvgET9XmOMDuyHKdjLj2rx52J6S6ku68XckIpMubgcEGQFceaWH5Vrj8N9vYbVRqxLx
- QOph/ayNz6q610CQhMQ0I/FH/TI3MTLc8n1ZZYRDaKfAzlr99672zJD7GQ4bpp3U4mSchQYd/CT
- cXigeVloOSrX6CGa1TVexvr/8h7QxgIROU3CaovaYEZQOiZybdEDJX0rRywZgtBvKNEV98PH5H8
- NxlI/963+3W0uAb/d6wsJuLp3x6AmwxCXG0xFH9C2UJlOWfIlDy3PTA4m+v/kOlAo1h2f9U/EWD
- Z+qIMTT5/ckRi8ARoyF/oGWYJJ2PTZCpZkEiBAs9Q6C40ztWWH/Kv5/TliVsihmknZXHGqcZxe8
- 5fZRyBu1Efel7Rvw3Vg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzOCBTYWx0ZWRfX7wsju4yqnsoE
- kk63KGDRrCuoeR4JWIi+ED8qpbL2igeldN68y38wAuBGVnYBapjuiXRBB2fDgPso5a+MH/SKANV
- oKXJnEfr2MDY6o8gH4itOGiD7r7URhI=
-X-Proofpoint-GUID: tDX5dWoKC4oe7jDjJDouTKeO3Gz85qU2
-X-Proofpoint-ORIG-GUID: XnGhqtY8L61Nc_Rl3N3IrIgPdLOTWvYF
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b17f0cf cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
- a=sfr9ulzW_mjNI1ineb4A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1011 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080038
+Message-Id: <20261208-feat-perf-cgroup-attach-ipi-v2-1-089bf143da09@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAPvxF2sC/33NQQ6CMBCF4auQWTuGKYjoynsYFk07wCQGmrY0G
+ MLdrSRuXf5v8b0NAnvhAPdiA89JgsxTDnUqwIx6GhjF5gZVqoZIldizjujY92gGPy8OdYzajCh
+ OULWqrq4XW9tbBVlwnntZD/3Z5R4lxNm/j7NE3/Xn0l83ERLqkhtbGcOtpcdLpmU9W07Q7fv+A
+ QxE2UTGAAAA
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, 
+ James Clark <james.clark@linaro.org>
+Cc: Tanushree Shah <tshah@linux.ibm.com>, Tejun Heo <tj@kernel.org>, 
+ cgroups@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-Am 04.12.26 um 13:09 schrieb Andreas Grapentin:
-> From: Steffen Eiden <seiden@linux.ibm.com>
-> 
-> Move mcck_volatile_info from asm/kvm_host_s390_types.h to
-> asm/kvm_host_types.h such that both KVMs can use the machine check
-> information to be able to handle machine checks while the CPU is in the
-> guest mode.
-> 
-> Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
-> Signed-off-by: Andreas Grapentin <gra@linux.ibm.com>
+The perf_event controller is implicitly enabled on cgroup v2, so moving
+tasks to another cgroup calls perf_cgroup_attach(). For every migrated
+thread, it calls task_function_call(), which sends a synchronous IPI to
+the CPU the thread last ran on, so that a CPU counting cgroup events
+switches to the new cgroup if the thread is running there.
 
-Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+Without cgroup events, no CPU tracks a cgroup and perf_cgroup_switch()
+returns right away, yet every thread still costs an IPI. Moving a
+process with hundreds of threads, such as an inference server, then
+takes milliseconds, all with cgroup_threadgroup_rwsem held for writing,
+which blocks fork() and exit() on the whole system.
 
+Return early when perf_sched_events is disabled. Per-task events, such
+as those of "perf stat -p", enable the key as well, so the IPIs are
+still sent while any of them exists. A cgroup event enables the key and
+waits for a grace period before it is installed. With a full barrier
+before the key check, the grace period orders the cgroup changes of the
+migrated tasks before the installation, so the event picks up the new
+cgroup of the task running on its CPU.
 
-> ---
->   arch/s390/include/asm/kvm_host_s390_types.h | 14 --------------
->   arch/s390/include/asm/kvm_host_types.h      | 14 ++++++++++++++
->   2 files changed, 14 insertions(+), 14 deletions(-)
-> 
-> diff --git a/arch/s390/include/asm/kvm_host_s390_types.h b/arch/s390/include/asm/kvm_host_s390_types.h
-> index 9e348a530421..d7a5eecf0444 100644
-> --- a/arch/s390/include/asm/kvm_host_s390_types.h
-> +++ b/arch/s390/include/asm/kvm_host_s390_types.h
-> @@ -88,20 +88,6 @@ struct esca_block {
->   	struct esca_entry cpu[KVM_S390_ESCA_CPU_SLOTS];
->   };
->   
-> -/*
-> - * This struct is used to store some machine check info from lowcore
-> - * for machine checks that happen while the guest is running.
-> - * This info in host's lowcore might be overwritten by a second machine
-> - * check from host when host is in the machine check's high-level handling.
-> - * The size is 24 bytes.
-> - */
-> -struct mcck_volatile_info {
-> -	__u64 mcic;
-> -	__u64 failing_storage_address;
-> -	__u32 ext_damage_code;
-> -	__u32 reserved;
-> -};
-> -
->   #define CR0_INITIAL_MASK (CR0_UNUSED_56 | CR0_INTERRUPT_KEY_SUBMASK | \
->   			  CR0_MEASUREMENT_ALERT_SUBMASK)
->   #define CR14_INITIAL_MASK (CR14_UNUSED_32 | CR14_UNUSED_33 | \
-> diff --git a/arch/s390/include/asm/kvm_host_types.h b/arch/s390/include/asm/kvm_host_types.h
-> index d308739ebcf5..4cb7c35f11d4 100644
-> --- a/arch/s390/include/asm/kvm_host_types.h
-> +++ b/arch/s390/include/asm/kvm_host_types.h
-> @@ -3,6 +3,20 @@
->   #ifndef ASM_KVM_HOST_TYPES_H
->   #define ASM_KVM_HOST_TYPES_H
->   
-> +#include <linux/types.h>
-> +
-> +/*
-> + * Stores machine check info from the lowcore for machine checks that occur
-> + * while a guest is running. The lowcore fields may be overwritten by a
-> + * subsequent host machine check before high-level handling runs.
-> + */
-> +struct mcck_volatile_info {
-> +	__u64 mcic;
-> +	__u64 failing_storage_address;
-> +	__u32 ext_damage_code;
-> +	__u32 reserved;
-> +};
-> +
->   #ifdef KVM_S390_ARM64
->   #include <asm/kvm_host_arm64_types.h>
->   #else
-> 
+Moving a process with sleeping threads between two cgroups 100 times,
+20 ms apart, while another process forks and reaps children in a loop,
+base and patched kernels alternating over 2 rounds of 3 runs, median of
+the 6 runs and range in parentheses. Each move also waits about 7 ms for
+a grace period to take cgroup_threadgroup_rwsem. Median time per move:
+
+  threads        before (ms)       after (ms)   change
+        1      7.8 (7.3-7.9)    7.9 (7.8-7.9)      +1%
+       16      8.8 (8.6-9.1)    7.9 (7.8-7.9)     -11%
+      128   14.0 (13.7-14.7)    7.9 (7.8-8.0)     -44%
+      512   25.1 (24.5-26.1)   9.9 (9.8-10.0)     -61%
+
+99th percentile of fork() and waitpid() in the other process:
+
+  threads        before (ms)      after (ms)   change
+        1      3.8 (3.5-5.3)   3.6 (3.5-3.7)      -5%
+       16      4.1 (3.8-5.0)   3.7 (3.6-3.8)     -11%
+      128     9.8 (9.5-10.1)   3.7 (3.6-3.8)     -63%
+      512   21.6 (20.8-22.7)   4.8 (4.7-4.9)     -78%
+
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+Acked-by: Tanushree Shah <tshah@linux.ibm.com>
+---
+V1 -> V2:
+- Note that per-task events enable perf_sched_events too (Tanushree Shah)
+
+v1: https://lore.kernel.org/r/20261121-feat-perf-cgroup-attach-ipi-v1-1-a0e6d3cce8d1@linux.dev
+---
+ kernel/events/core.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index e870f12c3ad81..a5a9161bab31c 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -15617,6 +15617,17 @@ static void perf_cgroup_attach(struct cgroup_taskset *tset)
+ 	struct task_struct *task;
+ 	struct cgroup_subsys_state *css;
+ 
++	/*
++	 * A cgroup event enables perf_sched_events and waits for a grace
++	 * period in account_event() before it is installed, so with the key
++	 * disabled no CPU tracks a cgroup yet. Order the cgroup changes of the
++	 * migrated tasks before the key check, pairing with that grace period,
++	 * so that the event picks up the new cgroup of the running task.
++	 */
++	smp_mb();
++	if (!static_branch_unlikely(&perf_sched_events))
++		return;
++
+ 	cgroup_taskset_for_each(task, css, tset)
+ 		task_function_call(task, __perf_cgroup_move, task);
+ }
+
+---
+base-commit: 5f22fb20497f4983094131f00a734362300d22d2
+change-id: 20261120-feat-perf-cgroup-attach-ipi-2824375d4d93
+
+Best regards,
+-- 
+Qiliang Yuan <qiliang.yuan@linux.dev>
 
