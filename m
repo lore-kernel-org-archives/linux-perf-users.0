@@ -1,56 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796773543;
-	b=FRGaEjokk1DfTbj3EyEW4U1dBJvB58W9+ZBuevvvC2XTmchlbP8sA+OL7YnbEcQPpWtd
-	 Kz9DUNqCs2iuDQxWXxjSqtd/sR5xGLJIOrSSKKzV/E01tgmenisKON93VZS0lHLAPTkia
-	 Pm+Fk5/sr02UQg0jkmZsKxM5EXL1gSEIy4Idu3Ftnq3/JLZrNCnAsm/W2Mkt/f43EV1Mt
-	 nFzivcVXUo6BXdimHUaGZeeY9jMRlw/ZvVOYT2r7uROp9CFxbLl2hcm58BaY9X31ze5WO
-	 lLg79gl7RD+3MEVxWkKulzY5ZJjvTXrw9xmTkz9nB0bgfSxJ9mDt9HuuqHHK9BSyWTw==
+	t=1796774214;
+	b=A8JGwPsCyQxhpKA0RNcNyAeNgLNjNyH6fRsYqdNeBpzi65/NBYpqS9YRlLxKw2Owcd2R
+	 hbqnzZQw/uA3TP1E5cgsHrFIw6qCY8+ryT/1iT/tltf2JXZTS5/pVtKWV2R+ga5EM7eiJ
+	 RlzImEX1158GmDM03cptNOHXCT56hr0GrYxtbveXOcznYF8g7f459P08YORTrQC9bwKbp
+	 0Ab4lbnqeDlxduJGUMAUyxYie/N+AEA9NtzaxWZqSf/E4PxPso4+beirk0JSj4SVkLugp
+	 UPwOZE/p9VR58nIPi+W8O4gI+Za3wL4Rv89OSEhv3MO+UfA+BnPt36g6bl6v8UKJzsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796773543;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=uFlUHpOGXaNAVfalcajurHsjwNfdvslfsj+XROHW5Gw=;
-	b=BE5VrqiMgpyeM02N+tmERaM9nRXag4rkl3Zx35UMD7p5ZVMgK5/VOKCldcE30cvfo13J
-	 Kxj4CkmMEf+HENDIzGjlQYMk8NubWJPZjV2D+W2yv8O7OsDS7jzXS0Ah6tVcs+pVGkngD
-	 3TcwScEEvuUsbyAv2CUueU6uaIMzreVvvP/LlPBEkq6+WONA0ezBchGplu4ZcJJtZb4Xn
-	 LxsXXqObS8BgBm0NJPgJcdWdTfR9mxEnavYDh8EpUYhJruqYS/ocXD+DqD2fAlJAlIvy+
-	 UZMOcGJyOrZYJBLt/cEGOIG5apRFYXfVk4CCaIMZMYs01P0fuy4bj6pZhHj2LwF8ifA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796774214;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=UJJk3ghKRQ3vYI824xEiQyGrhmZywlc9SzAHSZbfjGs=;
+	b=RiB1FoW+Rd5B2w9pnRJDK47nj7T4pVRrvsHZu81fZ7heu5u8cdHtLEzl9bPm3joVcn37
+	 vfUz4W963JKklF6GkvIWqGXSNLEpJhusst/B5pRPyWOf47rtWZB7iFduMqhQf1r7lVphD
+	 RoLcXM5cN1acr5cIn8wVxBxO5C58cH/eaORvE1S4VCHfkiyjCdEOtkhcmP3zbvSQydpFQ
+	 SEA8a+jNIX4qk7TQk6OuU8ZAdo05/ewKHgLYCkRLNeWFdpTPHsh6KmmsXjw3vCYbWSgiy
+	 OQUQC3udZDSHlo7AQBYkNIVcc9mgtjv4ea8luCYF/LaoMjovG8lW10ABScSj3kUdffA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DCO3BdMm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="G0w4N/8p";
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A382606A31D
-	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 23:45:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E310606A31D;
+	Tue,  8 Dec 2026 23:56:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E310606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DCO3BdMm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1BE71F0092B;
-	Tue,  8 Dec 2026 23:45:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796773542;
-	bh=uFlUHpOGXaNAVfalcajurHsjwNfdvslfsj+XROHW5Gw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DCO3BdMmBHLx+Kx/iITublyW6Hys0R77LdhpnKJ2qaW/VU3uDpkiha3xMYbowFgAU
-	 lsRzXT+AE/qfbX9sWdYWDOBTeOa2wCJSQkQOMZcBw1kLZR+OkZE4VCYRNCtxP4L5xe
-	 DHas0ZnQ9fMQjCDty39VKFTCTnyeszsnHr1yiWuTbFRKERH6JI2ULYA3Z/pXWK6pd5
-	 6yUleGCQbhCVbJnzrl41bFI6gV9SkQ2FJOROTcaRD3dEgpNZ3hHDmDcC7ldUxcBUJ2
-	 SsXOcOGINqEIeOG12wltJ631Jnfd4qMj60Ogc409bTovJFlOVVDP+Fxdza/byvqgg6
-	 HMFV8vHxGPiUg==
-Message-ID: <sashiko-outbox-257685@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 0/5] perf/core: Throttle a group outside the PMU
- interrupt handler
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Oancea Catalin" <john3@mailbox.org>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261208231707.58243-1-john3@mailbox.org>
-References: <20261208231707.58243-1-john3@mailbox.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G0w4N/8p
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796774213; x=1828310213;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=UJJk3ghKRQ3vYI824xEiQyGrhmZywlc9SzAHSZbfjGs=;
+  b=G0w4N/8pe24T9wm0xMIpoXC/C1WknxUDci9CootUuzVgYjCcVQW3MgJt
+   TB9/C2iIHemLeRiiDAI/3TMnmledxd0OaRLWWEtQr+YzEAhLighBch6m0
+   noqANRW77U5XS/z3BUM5+umMSXb8Uej3+nLLcj00c3x/h8DcPv4zoEF+e
+   HHCxsJrNZStG4tv51CgiikiDaaOalHxvqGg45WpuslDkh0nQQGPXDa/Gw
+   /ag/vsffsrrFBuCeX9udoJpbQvcqkFC2TsNQi/501OC70tiREqsbOo1BV
+   WsYq/L0TO598mHR4u72SV3AVo3UzX9x8tBs3icLglQCBrNT8ryKDzf20R
+   A==;
+X-CSE-ConnectionGUID: e+Rd8TepR8m3Ekn9JgDtGA==
+X-CSE-MsgGUID: kWMZNOQRQWWkYsE+qlQVvg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5717251"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5717251"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 15:56:52 -0800
+X-CSE-ConnectionGUID: PE0myHjcQT2qJLN42griXg==
+X-CSE-MsgGUID: a9oE67i4RHenlFQU4K2Pgw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15146880"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 15:56:50 -0800
+Message-ID: <a348a7c2-d368-4e2a-b61f-8bc48f598e1b@linux.intel.com>
+Date: Wed, 9 Dec 2026 07:56:47 +0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,18 +72,50 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 23:45:41 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 12/12] perf/x86/intel/uncore: Fix DMR IMC threshold field
+To: "Chen, Zide" <zide.chen@intel.com>, Peter Zijlstra
+ <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
+Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org
+References: <20261205032253.258646-1-zide.chen@intel.com>
+ <20261205032253.258646-13-zide.chen@intel.com>
+ <a4e1d33a-440e-4028-b25a-710b4287c3ee@linux.intel.com>
+ <cbafecb7-bc64-423e-bd65-b96c90d1e9b1@intel.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <cbafecb7-bc64-423e-bd65-b96c90d1e9b1@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Sashiko has finished reviewing this 5-patch series:
 
-- Patches 1, 3, and 4: no issues found.
-- Patch 2 ("perf/core: Throttle a group from an irq_work"): 5 potential
-  issues (1 High, 4 Medium)
-- Patch 5 ("perf/core: Do not stop an event ahead of its group a..."): 5
-  potential issues (5 Medium)
+On 12/9/2026 1:01 AM, Chen, Zide wrote:
+>
+> On 12/8/2026 2:54 AM, Mi, Dapeng wrote:
+>> On 12/5/2026 11:22 AM, Zide Chen wrote:
+>>> The DMR IMC threshold format (RES_THRESHOLD, EDS 23.3.51) should be
+>>> a 9-bit field spanning bits 24-32. Currently it is defined as thresh10,
+>>> erroneously overlapping bit 23 (inv).
+>>>
+>>> Fix this by defining thresh9_3 (config:24-32) and setting
+>>> event_mask_ext so that bit 32 is not masked off by perf.
+>>>
+>>> This is a user-visible change to the sysfs format ABI: the "thresh"
+>>> attribute changes from "config:23-32" to "config:24-32".
+>> It looks there is an extra change to set event_mask_ext, but the change log
+>> doesn't mention it. Is it intended?
+> Yes, setting event_mask_ext ensures that bit 32 is not masked out from
+> the userspace configuration. Additionally, it serves as an indication
+> that this uncore type supports a 64-bit counter configuration register.
+>
+> This is actually mentioned in the second paragraph of the commit message.
 
-Detailed reviews have been sent as separate replies to patches 2 and 5.
+I'm confusing, thresh9_3 is bits[32:24] and the event_mask_ext is bit 32,
+won't they be overlapped? 
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208231707.5824=
-3-1-john3@mailbox.org
+
