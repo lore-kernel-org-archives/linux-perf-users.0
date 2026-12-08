@@ -1,101 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796761889;
-	b=rDu/pf2q2VbkDnrNKBYXs0Kv01/2fZrSVZJQqhyHKp7KYcsaUD7scVmHdtmMOdVfJLuO
-	 ptBm0RwBrAyHxsITLPePCaSxLMmbx5xovhIdn0glbO/RXGYsP8gPg7mZl6ser8xab2alh
-	 j5VIqGVXU4Vc/NXEfZVybmWh2y6ODJZmZQbGF/jN6a9abaxiOuiaSquiYAfWY7IHMFVvN
-	 tgzloQtrodTBT1OGj+kmFYRUJkXES3cD+EV4AjpxbbYIBiZaCVNPC1MLcKNQ4ECVKanJh
-	 sA+VbEVwcmMtWhpZD1Uy55D93qqAtV12HYlJfY3GJ+3QVHkPG9AvDV4s1AQOYE07VRA==
+	t=1796761894;
+	b=M26RWKflgXR8MAAgUCa/yAoYlKuIK3ZwHuCfORFM/bY796EJzxW/51hNsrdQRIaKnDjS
+	 A2tx5IrK9cdKxFd5zx1y4AbLZEWDrbCC+/fo2hg0JesSxqCrAClv3M9gBDJBrVqmSyzAf
+	 dr+G0YCU+fe/57AWolx4kI7bU1jA/S/s1iFOnoKWNy4lLj61Ndv1ramhOBWRbJ5htM1u3
+	 794JpCZjzCrPTYgHmklVlyZE1536NcCjdgczmwenQdnw5i8b4KVuAWXvQkl1aWVd3CHT4
+	 zBhFbkq2Mp9IbPT31IG5fMSRrzJ3fK9n3+1c5eBZQ07qU81mylKTwt4Z16PfIVqZnwA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796761889;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761894;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=NJzIWXGA1rmOy51qhU5fcOoCH1qlCsNBUd4Kr0/lR3g=;
-	b=ZmSsvPc6RDskI/nnMJCHIsu7bLgEv2M+JsgxzTOxXsdfmV0ai0pFmy3rzPCuLm0XP+Mi
-	 pnX1Be2NZMkL8hcDcDGPpMXs9FB5zW0fR5zCxb6w7IDEdBHP5Mk5n5niZFk14SAqk7Br1
-	 PzblA4ah/WDi1Rgc1/JVAtKupoFLMSwa/VpUwjBGWv8Mx8F3c9wbg880s3FvwFI2rH8bK
-	 vtSWBGegHVR+gJSgLCd1BAxuu/PvW/9YESi+Jm7zHuCIaAQWNXD2OgKhEtv4PVQYQoQbf
-	 IkkfUismfAJZaRGDbeObidR8Gkl8oaxBuq2kqBk6qso+5lKLPfFy2KvVFkG1gi8aXXw==
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=bSCpXGnDPkiGoP/2v0PIULZTJhAFe+V3z6Iv/2VCpDI=;
+	b=YUl0IvP9cn5G347j/Cc46qQntxxROW10DhMZkUKEus4GzgWOWoJkpet5/Gj1SAQz5sWL
+	 26VSypybH9C6wxnPH4NkFydUcUjYZI3Gz1HpOIVf8FL9wzyyQ2L6WFJt9XrUwTPmGy2ZI
+	 3h3b862kscTnsn4LvW/x693kO7fdiO3P5RBpqDmNyd6E1yw+q3QTtkJc83qQtt+bMETAr
+	 nD6ldxZz1ZcjMsBtBFEPuYWvJBnPXsNYIE8zIUN1D6c1njnv18wFvhvlIRQn2/HZZXXFq
+	 ABqFxs1ZPMzX+aa1avwrJUE0zAsO8kqMgimwXVPPQtKTpBjsvjgBo9HaX+ka1T7FwtQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J26Ez0rI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
+	dmarc=pass header.from=uber.com;
+	spf=fail smtp.mailfrom=uber.com;
+	dkim=pass header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=x8SZh1pd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F2A606A32D
-	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 20:31:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50F2A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C8C606A31D
+	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 20:31:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85C8C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=uber.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=uber.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J26Ez0rI
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-54492d8a988so49401cf.0
-        for <linux-perf-users@vger.kernel.org>; Tue, 08 Dec 2026 12:31:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796761888; cv=none;
+	dkim=pass (1024-bit key) header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=x8SZh1pd
+Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-67bee1f693bso223235d50.1
+        for <linux-perf-users@vger.kernel.org>; Tue, 08 Dec 2026 12:31:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796761893; cv=none;
         d=google.com; s=arc-20260327;
-        b=McOX8fcfAZCXqbETg/Ac+81DppfFN7+tj7fe8oTHS48A3PB9LJTKhbGKd626IfWj9r
-         DLwpR0Uwo9ZBHhvmQpZyODU1Q1z3WfoLOEn462ZfiqDupkGeZOh/rypygEoTGUQlcO6e
-         m8mV/BpBTYyE1mLAiiJ/AvpWYTDYoOoZy+VZJtfIpSPwmeCUE+2xEIOkZRZQ1yvKXr/v
-         w31hHTzO5QnCFmvTlDOK8Bu86rUDhY2OtqOOqwyx4KXAtB0YqTAtKV+8veT7kvDToSaV
-         dJDck+Knu6eX9LG40X712/mQZFRMxGjVOQ1mCqSxyzDqefsdVI3iIybcKnyg1BpmOdZ4
-         V54A==
+        b=mQ5vkAxiS9atwWyyjGz9/O4wtdLe+oe3xn6KuXfxIclE6anssH32I5KIuQ5UQyU25m
+         Mv5W402ce949lF1cF1Wma3GDPMAH0AYjsBoa8fku+LFmsgQZB79gobpmF/c7WPfle4+s
+         cyso1+5JLJCl8kpfPR+vjaLIpKACsSEV7DU1aJYHcbEH2nD8WK7h2abx4e+OWXJ5zWV/
+         UfO/U7EO1hMN5I5FE6uqbYLflxcUNaegDUfi8oyDhy5rWlKMrUi2nrtyumEjasA6/Id1
+         uNq2b1duFE2D5LANSl07Gd/6ufn6F99mhJXxciM5o9V0hguD1+X+OkXr5lw20+S/qGIX
+         mTGg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=NJzIWXGA1rmOy51qhU5fcOoCH1qlCsNBUd4Kr0/lR3g=;
-        fh=2y9BT0e90Yp3gn6y75OAZa0beaGLmKMk6z3WbMnlGy0=;
-        b=QE4761/EXKOEYUMIVrXtxpCguoB0OHcDGGdq+PXQNlnStvwPVIRx48kazdiKrF//uN
-         +7H+v6gmhVO9+UP5htSPsqs78KGnbAPiqWemPtttt5U84Q9zFMUjQLyGJOqtvn74r+C5
-         1nHoDp+hlpefa/QVOFwR4eItBdrsqq8YJ9cFZgxMIx4zF7cwfUU87NyqYVMGrXGanoxG
-         Cv8zJGApWIHcqteyWDY3iWe2qISwP2JehKWmCdmVDv4MELS1gOPO9YLtugeJHGqKAt1R
-         Ir0TiUQfQxryJ0GsT90+SbtTjaSSbGoCA0FA8eRCmA9OpgGq87B6tWuvEgeYP3sGj6v+
-         RnxQ==;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=bSCpXGnDPkiGoP/2v0PIULZTJhAFe+V3z6Iv/2VCpDI=;
+        fh=MGlNnfgEnDASQ91hTi31DZN3QksNO8jo3+XkcAXzIao=;
+        b=PsOxiQKNYg/mhUij1sDGLgMY5DPzgSzQ1HebmtmYEl8OYigWHG9PATEhA6qrP36lIj
+         b8E1J+b9zSmGEzfx71THnThEsARSDR9RjVc+7a8g7UKxZl/JXWGDraz9QTP8Rs9hVh9d
+         JFcI8+mqaX5yE9dWHN9ME8E0OaVFAx5gxtGBtg58Sah83BzBJe/x1relHJ/UZw5YyKGc
+         k3OMRUNvWfySoAjviQwdMzNtKdlo92BcoDIF1SaWUMIYa1odcmv+j2lpKJCgtrhCLxl2
+         j6IxNxFh7OsBaX4OOVSn5oQNKWYMS7d9KBVvVom1AjEoCfwVuacxA9ivTagBHLJCYuU0
+         sRQQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796761888; x=1797366688; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NJzIWXGA1rmOy51qhU5fcOoCH1qlCsNBUd4Kr0/lR3g=;
-        b=J26Ez0rIRLgMxIpo2AewimdtSsmVG/H8dryih5nvqoNtiAoFpBQ8xQ2F6X3NeOyDdt
-         c4fsLl3Bk34AEkwCwG8R31NyaVjheqSSuoU3GDW9eQxBpnqLDhOTW+bZH/4ZXjekXd7j
-         F8DBnurBptAK89lNZNZ9rjfvubvstZE0WMutSBL0A9oA6BbtzO0/d7qxEJFZhZrgldiy
-         4u9Bwbs4l2N0XABdybSg7E1rI7NdmDKv4fa734m5G+IWmeqUlRAxTd/7TwaFU5/I+HYf
-         jgSJ2OlGEZCBO8nd/C6yxBbY88lxM1JoJ83Ntx6W+51olCmyRseOLH+FcgTMA2zMmG5X
-         Le0Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796761888; x=1797366688;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=uber.com; s=google; t=1796761893; x=1797366693; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NJzIWXGA1rmOy51qhU5fcOoCH1qlCsNBUd4Kr0/lR3g=;
-        b=zpBY1AtXaj5f7wcjBx9yXHBwuYcRvALAZFB0hR/i5Rtdj3xPpOCSg5DD5Xf1JJ59w4
-         GJEYvlbvb+AS1nyPZItto/Xu+8Ee3tvNu7Qw5QLc7OtY6OdLDnn7CfxRyUfXPQBuYeAM
-         QoFUvE5SLFgxuIzBeToPvV7iOEP0exMlakoYijxNC4JDkFf6FN52cUgNIihmmahXijSN
-         qsm0HEcWx8L8RJ65KHkbUF3A/9T6zhZjwN4nKu5uo+qqc8C0epixm4EFrXOa9EQIO11u
-         4mV1KEkVLcL33qcYQuOuSU9FfGZZwyzRMizr61Rl+2LaFRWJwyUFEWtMgXsj2liEJsJR
-         TWYQ==
-X-Forwarded-Encrypted: i=1; AL+hErEaKbvGS1F+a0wgIAh/Ktpt02RKyB05PdIq60nn+PsobKGlmlsZQ/TrTxXDn/9UZfqcBBeqzWyFk+GqsSLicNYc@vger.kernel.org
-X-Gm-Message-State: APuU4Z838+MKDE7fSuZt3xJcq6XfzTh5eGLpW+WZ1O6rCHOdNvIb03pt
-	8AEPDmB/Pm77tk+naexrXtI4s2vDPmiHJ3fJM5/TW9GrCX72CMfWZGSzTxDvhs+SoxCiaCe3dwo
-	ADQ2wr8Lz70iAxco8lkON4qAIMxpJzF6aY5n1SHUx
-X-Gm-Gg: AZFdTZe2vLwCDFMIIU+Xygq4vs5tc+xiIESc+hya2HqY/Dt+8+EvsPTc6I/bMozJT0v
-	CdXDfIxFOjNKcsMSpWRBfa7Nf5shSr582kINgL5GddsEtBgf3ZcsSel1Yyl1ytdpudJF9TVNE5N
-	EEUSqD8WRvWnKPltfJlfG3ThEd+zBbqvzXZwyTxv0W4BDPPHn7fMhgV0PzJGZCOZM12P+SW+Euv
-	Vrlg44q8bn/WDtkSSvo3Bx1XV5P0nkt3uuW+UsfHgcRyX0jDP9l59L3f4NvZ+c3ISfYpqNWcqCa
-	z/qUhXrJOAl0i9zTglnTCe5yax024ZFTT49f2TPjYoPxiDA3M7WU/+BShWjgPxAh/CvEgkJxeys
-	iomJjbs+bxdjxFDQmQHFnRxB/oUWBMljGC/7QmDjchnAF5uW9l+XAB1VMFKvH2R2V15Mw/s6ubU
-	My9q8hjkYZa7pz
-X-Received: by 2002:ac8:610d:0:b0:55e:36fa:2730 with SMTP id
- d75a77b69052e-55e6a0b0559mr13904161cf.31.1796761887427; Tue, 08 Dec 2026
- 12:31:27 -0800 (PST)
+        bh=bSCpXGnDPkiGoP/2v0PIULZTJhAFe+V3z6Iv/2VCpDI=;
+        b=x8SZh1pd4fKqmJywUH1fcs+1rzidyVyR2x/yb3o6v425b6OrONmDMKZTMjakA11I55
+         UrNCcInc/TkJ02IhdWML+FZN7SX9haPsVifpAtOFv61CXKW8ykmZCpYgJBz6lvTAfBr0
+         Z2nv8wCS3kuBOspxCE8FfepvPpiIt2SAWytow=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796761893; x=1797366693;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=bSCpXGnDPkiGoP/2v0PIULZTJhAFe+V3z6Iv/2VCpDI=;
+        b=uf707pvBz1cEdfVw6Wl5miA6azo1e5OS489bmkn2B1KPolTAPbJ4c56v/ghC4fz5Jp
+         4plnRAh5bUpHZBr5Rje7oY76c6mZpGiHRHJPDy3QkRjyIqh+dO1FvHZly5AbGOjutGQI
+         0XscrdqevLwe1UjB+gRxVfbfizfm6SQaVZ9KFEeujkRW3AHeJgdFZzJvu78zafDI9b3s
+         6Q5YxVrSuWVVkAn1t54A9RzZf9tqa6CtoVQWVbumK87jyqIUTVPH79L4SMhQrX/m1rkC
+         e2roAmI2UUGdSO9+BmpzRiOIQbYQWikX4mwkWl0lshuBPUdFeAQSLf1yjJ3bFYVoGJrL
+         odmw==
+X-Forwarded-Encrypted: i=1; AL+hErFZPzTfjHKoRD66z0v6ArWuK9CjlJNvNrTbP8oSGoaIYR2tGHjQHCxHAuj7F5zAbv5D345k6si2VtU9BTq+N2/f@vger.kernel.org
+X-Gm-Message-State: AB4q+uFI+OaD3UTAGr9i0ca8wzulFqFlRC3s2Fc7kPAWbRIVIc0dGcKf
+	bqaPRSXu5f6phlZJ1zEaw0DiMXoHhNu7tZR+VxmTtzNnTjUHuVQpKg5ZpTYvDFdl2QXvhdWWbl6
+	d13uAS0izYxwnjaBlCY/iVALtE2BDdsD1rcr4sOh/8A==
+X-Gm-Gg: AZFdTZeWL0550t7/7f43gQsqjznnj6DxwOkIxyRMZZmJT7fezqzF8pbSeGfIzBJ++7i
+	3siX/6uoByhQ2V8uxKIzHtRDmx/PLEiSIXajR+EVCiSsmK1GkMCZj9aGNVIu4gQokuPhvYslV3k
+	dsFKUn8Kopp8sfFcrsCJlPwJM0Ve8W5xu0FLCXAQc1t6q5K6lfoYRMTY4KNak/MkGlfu9RK1IZp
+	HidEh3/TZ7UI2VMwS9Q8+Tgby2izVMIh6cvieRuyCVxsSOD0rcbJxif9KLRL61U92HUdFGap9Cs
+	C/+d0pnZDEXyfaANMwFl/MPV9p7/hyeyNdGhgjEs/AaqjYh3yBrFJrDWD0xySqpmyh9tbe9BicQ
+	165KaKd4AIB4fRqqES4zqocvZ0gUNy5eAFQ0bpyKt8WzBdRxIlTQxWtrrslM01GwhMyXyzA==
+X-Received: by 2002:a05:690e:400b:b0:67c:257a:cba6 with SMTP id
+ 956f58d0204a3-6802db3f256mr127625d50.62.1796761892834; Tue, 08 Dec 2026
+ 12:31:32 -0800 (PST)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -105,91 +100,75 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201071653.827828-1-irogers@google.com>
-In-Reply-To: <20261201071653.827828-1-irogers@google.com>
-From: Ian Rogers <irogers@google.com>
+References: <20261206224731.3306351-1-namhyung@kernel.org> <20261206224731.3306351-21-namhyung@kernel.org>
+In-Reply-To: <20261206224731.3306351-21-namhyung@kernel.org>
+From: Alireza Haghdoost <haghdoost@uber.com>
 Date: Tue, 8 Dec 2026 12:31:16 -0800
-X-Gm-Features: Aa3M54pkRrCr9jMrysDuN1u_5072qGPEEts_F9pDe63W_4B-iHsNuBzFDO-FgnA
-Message-ID: <CAP-5=fU6guHtGCvhoKiFUCwBAHbUW6WXa-VHWCx+f5xxXSaQcA@mail.gmail.com>
-Subject: Re: [PATCH v1 0/2] perf/bpf: Fix BPF program inheritance and overflow races
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org
-Cc: Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+X-Gm-Features: Aa3M54qPzqZaBUCSuNqrQbQET69e95tpPA9cm8KbhfBJwy7oa6CeF4PvIg_7XyA
+Message-ID: <CA+w=M=QWccO=P+rEXukugtpz3UmJvSDa3hOtNYWjZ4nvJc=xtQ@mail.gmail.com>
+Subject: Re: [PATCH v1 20/21] perf symbols: Use dso data cache in dso__load_symbol_names()
+To: Namhyung Kim <namhyung@kernel.org>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Ian Rogers <irogers@google.com>, Jiri Olsa <jolsa@kernel.org>, 
 	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, linux-kernel@vger.kernel.org
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, 
+	LKML <linux-kernel@vger.kernel.org>, linux-perf-users@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30, 2026 at 11:17=E2=80=AFPM Ian Rogers <irogers@google.com> wr=
-ote:
->
-> This two-patch series fixes pre-existing races, cookie handling, and a
-> reference leak in how perf_event handles BPF programs attached to
-> non-tracing and tracing events:
+On Sun, Dec 6, 2026 at 2:47 PM Namhyung Kim wrote:
+> +static ssize_t read_name_bytes(struct dso *dso, int fd, u64 off,
+> +       char *buf, size_t size)
+> +{
+> + if (fd >= 0)
+> + return pread(fd, buf, size, off);
+> +
+> + return dso__data_read_offset(dso, /*machine=*/NULL,
+> +     dso__symtab_type(dso), off,
+> +     (u8 *)buf, size);
+> +}
 
-Ping.
+Once a name is strdup()ed into sym->name, we don't read it from the
+file again. The 4 KiB blocks still sit in the cache until dso__delete().
+That's small for sample-time lookups: max RSS on my recording was
+182 MiB with or without this patch. But dso__named_symbols() reads
+every name. After a full walk the cache holds most of .strtab and
+.dynstr in addition to the copies. For the 338 MiB binary that's up
+to 35.9 MiB + 20.3 MiB.
+
+Since the blocks don't get reused, could we pread() directly from the
+cached fd? dso__data_get_fd() returns with dso__data_open_lock held.
+For a full walk I'd dup() the fd under the lock and pread() outside
+it, or take and drop the lock for each chunk of names. That way other
+DSO data readers don't have to wait for the whole batch. We'd keep the
+openat reduction (1,223 -> 52 on my recording) and drop
+read_name_bytes().
+
+>  /*
+> - * A name that cannot be read becomes "[unknown]". The file name is built
+> - * again and opened in perf's mount namespace, so lazy names must only be
+> - * created for a symbol table file that perf opened there by that name.
+> + * A name that cannot be read becomes "[unknown]". Reading via the DSO data
+> + * cache opens the file in perf's mount namespace unless dso_binary_type
+> + * requires nsenter, so lazy names must only be created for a symbol table
+> + * file that perf opened there by that name.
+>   */
+
+Before this patch we'd always reopen in perf's namespace.
+dso__can_reopen_symtab() only allows lazy names if the load-time open
+was there too. With the cache, open_dso() enters dso__nsinfo(dso) if
+the type needs it, and map__new() can replace the DSO's nsinfo on a
+later mmap. That means we can load a DSO in perf's namespace and read
+its names later in the target namespace. Is that what you want? I
+don't think it needs a guard, but the comment above
+dso__can_reopen_symtab() still says the reopen is in perf's namespace,
+
+One small thing: dso__load_symbol_names() now runs under lazy_lock only,
+so read_name_bytes() reads dso__symtab_type(dso) without
+dso__lock(dso). symtab_type shares a bitfield word with binary_type,
+which dso__find_binary_type_locked() writes under dso__lock(dso).
+TSan would flag that as a data race. The value is always right since
+symtab_type doesn't change after load. We could read it once under
+dso__lock(dso) at the top of dso__load_symbol_names() and pass it down
+to avoid the race.
 
 Thanks,
-Ian
-
-> 1. perf_event_alloc() / perf_event_set_bpf_handler() /
->    perf_event_free_bpf_handler():
->    - Skip inheriting parent_event->prog on tracing events (tracepoints,
->      kprobes, uprobes), where copying event->prog without attaching to
->      tp_event->prog_array caused child teardown to detach the parent's
->      program.
->    - Protect lockless inheritance of parent_event->prog with
->      rcu_tasks_trace + rcu read locks, smp_load_acquire()/
->      smp_store_release(), xchg(), synchronize_rcu() for sleepable
->      programs, and bpf_prog_inc_not_zero().
->    - Preserve parent_event->bpf_cookie across event inheritance.
->    - Move perf_event_free_bpf_prog() into __free_event() so
->      perf_event_alloc() error paths cannot leak the inherited bpf_prog
->      reference.
->
-> 2. __perf_event_overflow() / bpf_overflow_handler():
->    - Avoid dereferencing event->prog->type outside an RCU read-side
->      critical section in __perf_event_overflow().
->    - Check prog->type =3D=3D BPF_PROG_TYPE_PERF_EVENT under rcu_read_lock=
-()
->      using smp_load_acquire(), returning 1 if event->prog was
->      concurrently cleared so samples are not dropped.
->
-> These issues were identified via code audit and Sashiko automated
-> review while developing perf/BPF changes; the fixes, regression tests,
-> and changelogs were drafted with an AI coding assistant.
->
-> Testing:
-> - Build-tested kernel/events/core.o across x86_64, arm64, riscv,
->   loongarch, CONFIG_BPF_SYSCALL=3Dn (W=3D1 clean), and
->   CONFIG_BPF_SYSCALL=3Dy + CONFIG_EVENT_TRACING=3Dy + CONFIG_BPF_EVENTS=
-=3Dn.
-> - Runtime-tested in x86_64 QEMU/KVM with CONFIG_PROVE_LOCKING=3Dy and
->   CONFIG_PROVE_RCU=3Dy using targeted C regression tests covering:
->   (1) inherited tracepoint BPF program continuing to fire after an
->       inherited child exits,
->   (2) bpf_get_attach_cookie_pe() returning the parent's cookie on an
->       inherited child event, and
->   (3) concurrent sampling overflow and bpf_perf_link_release() detach
->       stress loops (40 iterations, zero lockdep/RCU splats).
->
-> Both patches are based on torvalds/master (and apply cleanly to
-> tip/perf/urgent).
->
-> Ian Rogers (2):
->   perf/bpf: Fix BPF program inheritance races, cookie, and leak in
->     perf_event_alloc()
->   perf/bpf: Fix racy event->prog dereference in __perf_event_overflow()
->
->  kernel/events/core.c | 84 ++++++++++++++++++++++++++++++++++----------
->  1 file changed, 65 insertions(+), 19 deletions(-)
->
->
-> base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
-> --
-> 2.56.1.839.g22a8290db9-goog
->
+Alireza
