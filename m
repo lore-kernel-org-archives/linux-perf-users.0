@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796766320;
-	b=bMNUP/lJAs5yILJ1y7bBvasrjOVO48xmw7kon3z7upPEi9UR5codEgD2I6/AMRjB+0Sh
-	 2CPkaw58nFXADsJWJyIArxv6HDSI2N/YLt3m2PNjnzdWCEkRRJbrtBiI0shBz8tAgeWPB
-	 ozG8LquN94AaDyoA7PrQUZqnRYRRIQJu87i6tlsPamUjFCb+mDbkTaUTsWky6ZTSTHKWg
-	 Prm9rdsydLpNjnUdoQcomIr9M76EZv4MtJki373L7fKOcNatwmCyUvV617jGog/WA02S/
-	 peaBe6Q3Tadk2VS+bb+tK0OO73lUJJc/IHRlCFd3vv0YWhYuc26t7af3Ov+R0EfaR5Q==
+	t=1796766331;
+	b=M8gBRAdNdVVOe627E10DfU9MUyYOywh07KiqSe/NscZOE0pcQJIaD5sa+wDZ/vSGU/+N
+	 7uqvN1UidDCGi8WYNvWz2autyhWgDDGwk9dyusZOs7c0w+IUqpUZqDjBbkz1VjhlsRo2Y
+	 I07jv9BBAdacYhEC5LyShg6M8esS+UbMoo8uiYux469XqNDZkPBw+vRLcaBoRaR+ukvHj
+	 hx6OW0A9Ximp52Q6qOkWMutFJwlK22892PSgi/5H4IjMvC2wkP3O9K6miS27xx75qoLQG
+	 Z/+OZPdCK7/P0/1+RXohhCiSdmxG//PkG3T00a6JLsH5o6qoNEXO8du3p9Ipujx6HBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796766320;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796766331;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=lSc85BrZThqtn4XR6XqABXtqhGb2OTJxcsIPeP7XWw0=;
-	b=3j76GcwClDWlcxIyFb3LDjnxNbdSCptY6DZiG/KOkpA0JAAvXl+rwRfoNL252++vuMbF
-	 fzeF/dbcaOhg4Xfx35F2jYrlrDdyIbPjfs0ogWqfBCw9Oyg1dNz0I46OcWl7ZWQHhM+J4
-	 jbW5ggu7b8jYeynzoltYLib9akwnsb1VOYLSTHzZokJqIeqGn1r4uSnByGesIAET2vPz0
-	 YVk0RUDmNjsufP7dIqu+TE+H++sgtEzHpE5iO39qGaQgRN/f9I8jYaVVvdSIeLsiN8nXw
-	 lW3KQMehCKhotPfkQsT/gavv2DCR2G5ReHM5UDde3o7LQp6TJ3Wr3eEIweNOqqA6kKA==
+	bh=7S9cjtQtiL7oEj5sd8UIDVnl1BouSsjxc7zRAuLVL+M=;
+	b=wTqpXEq9tkeSsGEDlL0xGpFvU7a59VTWvuJJLR8lwkxEN1jAXa0fVNrYsnL2O5m5WuI2
+	 xGynBUKfkN+LoujmgAW/y7t2MqvTOBPNpUYbQVN9vBqCf6Dvb8jeNcZRifiEaYOeYoyvx
+	 o5N3TOitUHU5yh003Yb+71+SvH2i4y9fRr3B4MeO0p32bGs4SS1JNK6gJ345fC1mqtZ2N
+	 pbkV5tqjTdIM/Fv/nFxnYEROEuSCFAuSkdAUxviQC4Fo18jRwvzRyT6TvkeeaJZJ3bjHh
+	 qK9nAtWLfeyzrA+Fvs1ZckPtwjfpRqczcpHHGLnJ3oHAtUzmQFCJCgQuW/6RHOrJGaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=goimuNrG;
-	arc=none smtp.remote-ip=209.85.161.70
-Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FvwV1kxp;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B127F606A334
-	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 21:45:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B127F606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65FAE606A32F
+	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 21:45:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65FAE606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=goimuNrG
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-7170f8d912aso228485eaf.3
-        for <linux-perf-users@vger.kernel.org>; Tue, 08 Dec 2026 13:45:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FvwV1kxp
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-382af5cfc58so631412eec.0
+        for <linux-perf-users@vger.kernel.org>; Tue, 08 Dec 2026 13:45:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796766318; x=1797371118; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796766330; x=1797371130; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lSc85BrZThqtn4XR6XqABXtqhGb2OTJxcsIPeP7XWw0=;
-        b=goimuNrGxXKI/Yhc4yG53LtScSTV6zwlrzDtEkc0w/HnJTMsyCc8SiVDLQt/1KyTJ+
-         8WbJvoGIAVeAFMzkHilRX6RncAx05dbswFR7fFXJAbavjqgWx1OPA+VbUPHNU/KzIRix
-         S7UPfwgIiCPRg/S3qf8tVAcu8SywyAKIU6U1Nu/R7LZlK6MeC66mAN/+lRHu7J0bCohG
-         MJAQPNtTTx6pBfkqf4SXoj38EyHgKFFoZ8Og0X2TJ5t1nPMwRn8L6aKwvsedQ16qu8ID
-         hNSGlZDFT/b4lgKxIMOEIgulz9OQ5GBEMcyxZsWYlBgOFe6K7p9g6LhXnFCeZAcLJjwD
-         pu6w==
+        bh=7S9cjtQtiL7oEj5sd8UIDVnl1BouSsjxc7zRAuLVL+M=;
+        b=FvwV1kxphRWtsVFYLNGXheF1a4krlINfOq2uD42X2uhiPIzgpZiZzT/35mJr0FXUZD
+         CiSn2IZSiToEUN7b5ClYlK0+T3RaZUx4l6iGdSY2Z8rs+ppVODVrom66sLfzbwmdsZ2+
+         IfCXndf7jfa8buzwD11GfPMXe764GLMoZxaQqVK6SW7G+i0+/j2boKH7EA3VV9jq/NTT
+         uyoilIjen6iM+oN/68/ZeHunIavsakDXl6KsEFhIjRhIxe11wBu5CddMwAePCKcScNIP
+         ioFXt38dUgs8Ki1/B7ZP/DBz5nTVgBhcDHuI6FhIFzpq5n1UU4WY9ifWb1Eo6gRL+/kn
+         hXkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796766318; x=1797371118;
+        d=1e100.net; s=20260707; t=1796766330; x=1797371130;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lSc85BrZThqtn4XR6XqABXtqhGb2OTJxcsIPeP7XWw0=;
-        b=dNLXscibnoeSSkSD8RCnpI8BeaRXuXXORHGJiy9hjVA/o564FHt+TSGnkeG6RAgD3I
-         aV/C+2Y9CFjGZ5k6jcQ2C/dgHJfSiXcMjkG8dRx9GyrETMLgHjfFwg/kdusi8wl5KPPz
-         yy4SpQ9F4U4TBOr9HuwUYCwQjgs6wg7rZDuLfRk1ZK7AS2xCZQ+zVOKe8m1xw3PwEXGj
-         lHnRB+6mzeVw6bRMaPjVNBOKs9rpSjWqTViZ/levyfSzfbFLlMXY9BcLBBq5Aj+ZyyIM
-         NjvqL3A7FW9ersuexB51kjV/jCX684r8j3/C/l87JLG9VFncIa2ImM4dKV46Ht0Kl8zL
-         +FQA==
-X-Forwarded-Encrypted: i=1; AL+hErFqIpDKitUxLUHu4fJbUZ+c51EYj70FQUFzuwWYm5XahQeDJI0gKhBMG2SmfoQvuLVDAyylojGB5YUCsC1ets2W@vger.kernel.org
-X-Gm-Message-State: APuU4Z9EsbMcLr/DtzQFYRqW/gYSPjkLm5UaWndjBvT51UKqWoMFBaN6
-	LGYR7s6EvJfTg0ODPCpHFVWpvvjQqmQgokZV4aoxncqmOArMAqs7xJtMTPukCG3GfsGhpNys4xc
-	uA2TpDr9ltg==
-X-Received: from oobcg15.prod.google.com ([2002:a05:6820:98f:b0:70b:8ae3:8a12])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:5614:b0:71b:193f:2eb1
- with SMTP id 006d021491bc7-71c29594d02mr483120eaf.1.1796766318485; Tue, 08
- Dec 2026 13:45:18 -0800 (PST)
-Date: Tue,  8 Dec 2026 13:45:08 -0800
-In-Reply-To: <20261206224731.3306351-19-namhyung@kernel.org>
+        bh=7S9cjtQtiL7oEj5sd8UIDVnl1BouSsjxc7zRAuLVL+M=;
+        b=wA4F344hgULjH+a3IQMOW9TvCZabLSjj1U3Xc+JhIVYLCUUmanSvNwguB7LWrjLpRS
+         ZuPWsBdJTOihOkpjIhTZOuwLPFT3UDkD1g9MwUbBBsJPNN4LdEgYMF7/hFBby9CXjX12
+         EdINveeZnRt2EodPKk2I+iY2AGeiyqwSQ2X40E83d/m5I8bB5XHuH2wO7Fhggj1zY6/s
+         yRGkYqjIeXJyKc2eWzARvOLxzYiZvhjOlqzIStnnvUsyGgXm6kWydzL2OKMQkZZS0fxm
+         WqVhip+hG4mL9lM7oooitxhkMxakqyQlZqRwOChJSvebR74GUst5SCgxNmVN+pWwcrqZ
+         BJ5A==
+X-Forwarded-Encrypted: i=1; AL+hErE4gmHPmLC7cJjkjY85yofZa8H0/RI1MmgXc82VU1bQjR9u1wlGdLhxB8HNlsQxe0wTEqZx1EbMs/VE8i16eomR@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPpl9RR2fI8R/DY6H3GSVMgPmmBP7+1Ok51/du5VUuzxtZ8TrU
+	MHvSMIMKUgfdG6Cm4aUuiLip7octCFhovEvpugx/fLU3miv1aVjq3Mvz5/p01wz9i8h97gjx2TO
+	WIK35xxjmjA==
+X-Received: from dybvz14.prod.google.com ([2002:a05:7301:7a0e:b0:387:4d44:7a5b])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:4f26:b0:384:b001:4350
+ with SMTP id 5a478bee46e88-389bc5418famr692549eec.24.1796766330115; Tue, 08
+ Dec 2026 13:45:30 -0800 (PST)
+Date: Tue,  8 Dec 2026 13:45:26 -0800
+In-Reply-To: <CA+w=M=QMQBwoFN5KVEc8MmsNShi1hZZD1douVYKBxSF0xYkwkg@mail.gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -79,63 +79,47 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261206224731.3306351-1-namhyung@kernel.org> <20261206224731.3306351-19-namhyung@kernel.org>
+References: <20261206224731.3306351-1-namhyung@kernel.org> <CA+w=M=QMQBwoFN5KVEc8MmsNShi1hZZD1douVYKBxSF0xYkwkg@mail.gmail.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208214508.2300690-2-irogers@google.com>
-Subject: Re: [PATCH v1 18/21] perf dso: Add lazy_lock for lazy symbol loading
+Message-ID: <20261208214526.2301690-1-irogers@google.com>
+Subject: Re: [PATCH v1 00/21] perf dso: Per-binary-type DSO data cache for
+ lazy symbols
 From: Ian Rogers <irogers@google.com>
-To: Namhyung Kim <namhyung@kernel.org>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+To: Alireza Haghdoost <haghdoost@uber.com>
+Cc: Namhyung Kim <namhyung@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
 	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
 	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Alireza Haghdoost <haghdoost@uber.com>, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-On Sun, Dec 6, 2026 at 2:47 PM Namhyung Kim <namhyung@kernel.org> wrote:
+On Tue, Dec 8, 2026 at 12:20 PM Alireza Haghdoost <haghdoost@uber.com> wrote:
 >
-> diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-> index 15c59ed67c1d0cc2..9055a2d564cc13d6 100644
-> --- a/tools/perf/util/dso.h
-> +++ b/tools/perf/util/dso.h
-> @@ -324,6 +324,7 @@ struct auxtrace_cache;
+> Almost all the pread64 calls left are from the load-time alias pass.
+> dso__load_alias_names() reads both names of each .symtab/.dynsym pair
+> through syms_ss->fd. The 338 MiB binary has 429k .dynsym entries. This
+> series doesn't touch that path.
 >
->  DECLARE_RC_STRUCT(dso) {
->         struct mutex     lock;
-> +       struct mutex     lazy_lock;
+> My earlier cache prototype didn't help at sample time either.
+> Buffering the alias pass did. Based on my measurements, a short-lived
+> buffer on the loader's open fd took perf script from
+> 2.65 s to 1.90 s for about 1.5 MiB more RSS. I can send that as a
+> follow-up on top of this series if you think it's worth it.
 
-I'm concerned about the idea and name of a "lazy lock" (dso->lazy_lock /
-dso__lazy_lock()): it sounds like a try-lock or deferred-locking primitive
-with an unusual name, rather than a mutex protecting lazy symbol name
-loading.
+Just a heads-up so we don't duplicate work: in v13 of my symbol-shrinking
+series (sending shortly), I have a patch addressing this exact load-time
+alias path directly from syms_ss's already-loaded .strtab/.dynstr Elf_Data
+buffers instead of issuing pread()s at all.
 
-If we do keep a separate lock here, naming it after the data it guards
-(e.g., symbol_names_lock or lazy_names_lock) would be much clearer. It's
-also worth considering whether we can avoid adding another unconditional
-struct mutex (40 bytes on x86_64) to every struct dso (including
-kernel/anon DSOs and runs with lazy loading off) -- for instance by
-keeping it in a lazily-allocated struct when lazy names are actually
-pending, or seeing if the dso__data_open_lock -> dso__lock(dso) dependency
-in __open_dso() can be broken instead.
+For non-IFUNC groups it deduplicates identical .symtab/.dynsym entries
+in-place by comparing the raw ELF names in Elf_Data, so surviving exported
+symbols stay lazy with zero pread(), zero extra buffer allocation, and
+zero load-time demangling. For true distinct aliases and IFUNCs it reads
+the names from Elf_Data without pread(), and for bulk dso__named_symbols()
+walks (like perf probe --funcs) it sorts pending symbols by name_off and
+reads through a 32 KiB sequential pread() buffer.
 
-> @@ -1149,9 +1149,9 @@ static struct symbol *dso__resolve_symbol_name(struct dso *dso, struct symbol *s
->         if (!symbol_conf.lazy_load_symbols)
->                 return sym;
->         if (sym && symbol__needs_lazy_name(sym)) {
-> -               mutex_lock(dso__lock(dso));
-> +               mutex_lock(dso__lazy_lock(dso));
->                 dso__load_symbol_names(dso, &sym, 1);
-> -               mutex_unlock(dso__lock(dso));
-> +               mutex_unlock(dso__lazy_lock(dso));
->         }
-
-As Alireza also noted on patch 20/21, dropping dso__lock(dso) around
-dso__load_symbol_names() starts here: dso__load_symbol_names() reads
-dso__symtab_type(dso) without dso__lock(dso), while symtab_type:8 shares
-a 32-bit bitfield unit with mutable fields (binary_type, dbginfo_type,
-has_srcline, hit, annotate_warned, debuginfo_searched) updated under
-dso__lock(dso) in multithreaded perf top. Moving symtab_type out of the
-bitfield into an _Atomic u8 (matching binary_type) resolves this cleanly.
+I'd be curious to hear what that does to the 891k pread64 count and RSS on
+your 338 MiB binary!
 
 Thanks,
 Ian
