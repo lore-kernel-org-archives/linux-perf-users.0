@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692669;
-	b=P/snylXECECkf9/zGxFERPe2W7+zIOu3b/IuY9M2xD6a4PDQkLgrVEtj+p2TcNkHkRrM
-	 Qvd+mD4TwGvIFSDyCW4u55V3JVLi2gW9DP/KXNdO7J4ULC3dMitQxtvnFURuhskC96R+N
-	 fENiB1OScMXGEs7kxJLwgtNH2zwbu7OePGdob7z8431BpfSJ5sl4vQH6l4hnjSR6fzRlX
-	 x31R0PuiUtPaqmpM3pr7e1tC/Xqu2Th6//ATAcQcfRdi91olrYw3KF3KDjjhWZ8gm91z9
-	 XnVpKhCUWuht3iKBsSZNgd6ygANc+RZdKjlK90TXiEEGkh6rTv+FlW0WuotovTyWukw==
+	t=1796692677;
+	b=Cru+Lru/EoVGf3+XKsDchrgh5XX4wqUy4UOPC1N2aoJWr7Kt2RPti70gC22CW87O4neK
+	 3/KEHlZtawgWtzCd+VtFVPdNJMZs8WJvQq6QpR5g1UuwTo7XiPE38beJmsIKU0RUBVIA6
+	 qYz4qXK2sWbariNBTUD2hbDOPi8Fk5A9pk3EamJ4Ccoc7ch/pZCqJkaiAR9PTNCBSOex/
+	 pnTXR7YfofbMZxXWyFslcxZXOCrGBbQuoB1fw8QIKVf5ihx6uXnTNNkApVYE7c2D9NdRs
+	 lAHZtLl6aV7WUD/bs827qnRrGVMzcn+BEHGSWklz9QgGaXU76hbFs8xtTo3GeNuPvqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692669;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692677;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+j41PYUxp8qqxSIRvTb9fp5IZIC7HuCC1yv3nXuJrlM=;
-	b=Enrz/vRNVv4LjMvbhqjuryObGaRNJJ2WiuWcOg0EDEmpXxlqq7YDZKC0iwx6PBjPLc9a
-	 /2ujY7R8SqzDD9Qm1HVwv9dnDgAqX/HWMp/li3F++l7wb5B5TUfJ0VjpSWDo2OlAIdNiO
-	 Xn+QVexgTnZ1+j7SCOW3Uzi3Rs2rhG8BnjvpRHGlmlFt8G+o9Fynpof9UCOTbcwIULbtm
-	 vT1Y0+UONdNilUAUAydrfaQ0ILqSQA4ds4eFUYFU6+61TX085HA8lvdKPVzmYkumMnbxm
-	 pd28+Q9mwgf1FAW8fPUdZlI7o5Y9v1+v+z7GpmPvkogiFtpGHqEE2UDi3LLA6Vy+DoQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=ZzPCUc6KZuURoMs6DFgEnxCW+u/zb6B3dLG8zdPiVsY=;
+	b=41vrRcylTMxMP2lEg59GzGiZnE9b3QFYy2LFRW2jYwuPEBOHuwS0N8yyA/WBOk7LrDmH
+	 elg9mYMn1DePzD2VzjodRufiEUP47AMmVWhcaHiAX33xXz2II6K3EUUPo4IH8ZmfX+xCy
+	 ZfEgw38A8dEKDJUdZ2qEsQTHs7BTb3qZF9XnxjpeFAgEpxMfBLuyrAYzl1enJZ/K6JKdm
+	 Q77weyH1XVBgBqNzivD+/mR063pzkcGlpC8VMdS31ybEX2n5+A7c5S3r9kiwaWzfuzPq/
+	 8rMExot7NsUk9wZbWE/NwzBnLb7k+G2ZcqriFlpEdzctXQco9NgGmIdWR1uCHdNgLRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngvQWAE1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvzgR6IV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E1D0606A338;
-	Tue,  8 Dec 2026 01:17:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F0A606A33B;
+	Tue,  8 Dec 2026 01:17:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngvQWAE1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 006B01F00936;
-	Tue,  8 Dec 2026 01:17:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvzgR6IV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 434081F00936;
+	Tue,  8 Dec 2026 01:17:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796692669;
-	bh=+j41PYUxp8qqxSIRvTb9fp5IZIC7HuCC1yv3nXuJrlM=;
-	h=From:To:Cc:Subject:Date;
-	b=ngvQWAE1VH2qMn62KfQs6Zd7FyLgQUhjwTw9JE/6eyh0+zmu1uniGWUq1xe/fJHEf
-	 WiCUo/ii170uKKp8qrRjXLGCD1+qFu8t5PXSAyBVg9Z9o5NXToE+tADvaSJHm7VhLN
-	 7uz4uV9vXuBRI1mI9RcLoFsOfiViQ36har6B8lGLldUKFcfSCjQZeYyu+4vvOj0HT7
-	 ++KiH8jtZeYo4apw+n+CsHINVDoTJTA+oe/THiiHA8WnvO6WYOIrWuFsYYrXyRI5re
-	 yhNWsq/+/BD9th+mMTcPVhusIZGuMUpHtLlq0i6NycQJcn3Rf0bc+EogiwwGj82RiA
-	 1rixE3bddbnDw==
+	s=k20260515; t=1796692677;
+	bh=ZzPCUc6KZuURoMs6DFgEnxCW+u/zb6B3dLG8zdPiVsY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=VvzgR6IVoISp7ha9Z/CjJKzLclMwSN2ITejHsm6WQDEQQ3AnELWfvLNg8+UUnFGW2
+	 az2eVHZAsaLZdZKTOdPnPL53T5jyY8O6W5KCk+YpgAq6tn8cjrsUsshdS4C0YAHbV/
+	 UJJZeVWX0pwkS0DWdOZohcgWRi8YtgZq1lVanR7EpKZPrZlMHNbQrwnC5+Ggvux26b
+	 CjFQJ7uaB7nxpZfZsMEAQoRp7XZXisc1CtZmdjSeuY0PFW25XXfiSrSs4C+3WA7uTf
+	 /SqsBC9/sxX2JH/90J85ziIiX8vZqAndN7TfKNjwedrTCJ0EOFLV608TA8gj9HAYjK
+	 oYKBTL6taGz4A==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
 To: Namhyung Kim <namhyung@kernel.org>
 Cc: Ingo Molnar <mingo@kernel.org>,
@@ -50,12 +50,13 @@ Cc: Ingo Molnar <mingo@kernel.org>,
 	Clark Williams <williams@redhat.com>,
 	linux-kernel@vger.kernel.org,
 	linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
-	Athira Rajeev <atrajeev@linux.ibm.com>
-Subject: [PATCH v1 0/8] perf tests data: Add build id and list tests
-Date: Mon,  7 Dec 2026 22:17:35 -0300
-Message-ID: <20261208011743.17148-1-acme@kernel.org>
+	Arnaldo Carvalho de Melo <acme@redhat.com>
+Subject: [PATCH v1 3/8] perf tests data: Purge an isolated build-id cache
+Date: Mon,  7 Dec 2026 22:17:38 -0300
+Message-ID: <20261208011743.17148-4-acme@kernel.org>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208011743.17148-1-acme@kernel.org>
+References: <20261208011743.17148-1-acme@kernel.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -69,60 +70,68 @@ Content-Transfer-Encoding: 8bit
 
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-Hi,
+Add the perf binary to a private build-id cache, list it, then run
+perf buildid-cache --purge-all.  Assert that the cache listing is empty
+afterwards.
 
-The coverage analysis showed that the data pipeline around a recording
-- archiving, the build id cache, buildid-list filters and inject - and
-several perf list options had no shell test coverage.  This series adds
-data_pipeline.sh; no production code changes.
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+---
+ tools/perf/tests/shell/data_pipeline.sh | 35 +++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
 
-  - archiving a recording, buildid-cache --missing and --purge-all
-    (1-3).
-  - buildid-list --with-hits filtering and --kernel-maps listing (4-5).
-  - inject -b with a build id list and the --known-build-ids override
-    (6-7).
-  - the perf list options, including the task-clock software encoding
-    and --details (8).
-
-The full script passes its 8 checks as non-root.  The isolated coverage
-gain is 172 lines.  The local review findings are fixed in place: the
-empty-map and failed-option cases fail instead of skipping, --details
-no longer keys on an AMD IOMMU-only format attribute and two dead
-checks were dropped.
-
-The tests were developed with an AI coding assistant (OpenCode): it
-drafted the tests, processed the local review findings and ran the
-validation above.  Every commit was reviewed and run here before posting.
-
-  perf tests data: Archive a userspace workload recording
-  perf tests data: Check build-id cache missing entries
-  perf tests data: Purge an isolated build-id cache
-  perf tests data: Verify buildid-list with-hits filtering
-  perf tests data: List kernel map build ids
-  perf tests data: Inject build ids into a recording
-  perf tests data: Override injected build ids from a list
-  perf tests data: Check perf list options
-
- tools/perf/tests/shell/data_pipeline.sh | 460 ++++++++++++++++++++++++
- 1 file changed, 460 insertions(+)
- create mode 100755 tools/perf/tests/shell/data_pipeline.sh
-
--- 
-2.56.0
-
-  perf tests data: Archive a userspace workload recording
-  perf tests data: Check build-id cache missing entries
-  perf tests data: Purge an isolated build-id cache
-  perf tests data: Verify buildid-list with-hits filtering
-  perf tests data: List kernel map build ids
-  perf tests data: Inject build ids into a recording
-  perf tests data: Override injected build ids from a list
-  perf tests data: Check perf list options
-
- tools/perf/tests/shell/data_pipeline.sh | 460 ++++++++++++++++++++++++
- 1 file changed, 460 insertions(+)
- create mode 100755 tools/perf/tests/shell/data_pipeline.sh
-
+diff --git a/tools/perf/tests/shell/data_pipeline.sh b/tools/perf/tests/shell/data_pipeline.sh
+index 11cd065d04e99bb8..46fa843dc43e5a15 100755
+--- a/tools/perf/tests/shell/data_pipeline.sh
++++ b/tools/perf/tests/shell/data_pipeline.sh
+@@ -85,6 +85,40 @@ test_buildid_cache_missing() {
+ 	echo "Check build-id cache missing entries [Success]"
+ }
+ 
++test_buildid_cache_purge_all() {
++	echo "Purge an isolated build-id cache"
++	local dir="${workdir}/purge"
++	local cache="${dir}/cache"
++	local list="${dir}/list.txt"
++	local id
++
++	mkdir -p "${dir}" || { fail "purge: cannot create ${dir}"; return; }
++
++	perf --buildid-dir "${cache}" buildid-cache -a "${perf_bin}" ||
++		{ fail "purge: cannot add ${perf_bin} to the cache"; return; }
++
++	id=$(perf --buildid-dir "${cache}" buildid-cache -l |
++	     awk -v p="${perf_bin}" '$2 == p { print $1 }')
++	if [ -z "${id}" ]; then
++		fail "purge: ${perf_bin} is not in the cache"
++		return
++	fi
++
++	perf --buildid-dir "${cache}" buildid-cache -P ||
++		{ fail "purge: perf buildid-cache --purge-all failed"; return; }
++
++	perf --buildid-dir "${cache}" buildid-cache -l > "${list}" 2>/dev/null ||
++		{ fail "purge: cannot list the cache after the purge"; return; }
++
++	if [ -s "${list}" ]; then
++		fail "purge: the cache is not empty after --purge-all"
++		head -5 "${list}"
++		return
++	fi
++
++	echo "Purge an isolated build-id cache [Success]"
++}
++
+ test_archive() {
+ 	echo "Archive a userspace workload recording"
+ 	local dir="${workdir}/archive"
+@@ -131,6 +165,7 @@ test_archive() {
+ 
+ test_archive
+ test_buildid_cache_missing
++test_buildid_cache_purge_all
+ 
+ cleanup
+ exit ${err}
 -- 
 2.56.0
 
