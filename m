@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796690982;
-	b=jimbCZ979CPjJe81HFLl7n8FKW/f8ZSJZb3vYJro/G1dgieFW1UNRZ3QAFkmPChnPWqL
-	 80B9YbA8j6LmX1g9nqv5wqvQYtuuqPolUEMQmHEXgQCEsVFjZuP9cMBSvsCY+6TfENnut
-	 raliJbulkH6WuCTxNnNVwbGFJCkSk7tlsolK9jvo+iOdmd71YkRsD3RDeU3c6VpcjMvAF
-	 22hAdsLjPuGfulZcKcNY+8Xa8y2GIfqedFB1diNtFx2tSlIiN9yu/2K+TP8Ftaeuw6r2C
-	 4SJvNqg9nXG7KgGKdurk7shOmTk1xj2URJTnC1T96GDvxvL2wC5Z/fTq5D+ktZKZPyw==
+	t=1796690988;
+	b=LJpVd+rgQE/wPhAgvFz6DfBgBbL+9IRR4v2mrx8Xi5mJd/ey8I6Dq0OsP4uYtx+CERej
+	 RI162A/DTb4ewKJxThGeLyqV7KGVdgi4GvM93w/xYac1thUwcZ3fyypg5kjjTGc252MW/
+	 pfuAvYZQkOGI2PCIrFcVyq6nZIFnUMQFK6h6rJtdOtwfQ3TvMFVonU/nYMAVeITmTeu16
+	 rnQq7cXZSQKyszZRYiBkbeCzkGULYV4wV3mo3JrqRzP/hjtP88BFlbtf4m3hQltAWeydr
+	 er0xIjf9P9+CaFPhNV1CzcbnP0xC/M654fgMCSD1NLN/Oq2FWyAD60MhDUjcXXTQVjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796690982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796690988;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=SAfEa7e40fPA63nvQsk8XZfRMbXdZ5xZVbY2234rs6s=;
-	b=pi61Y3xAe266hexUBu2dGszFDvrm8CgCBM7SqrcuL2hUoPEQlCqYM7QR2Fr2PNX779mS
-	 XPPlzUh6VFahytvA6lzJi6vpOynShE+k/edLgAZD5XXtFK9TnWrg7eCf1fl0o/OeiAk0Q
-	 mWJ6e6KLNXa9lK4lVTOVsWF+rEw9rGUAQfrmxVpFnnMeiW3J3tbHv2F3X31UeqQz9o2mg
-	 Te95urhUS/oJ25WELFTUl8EKHMy091K+3a9g6yWL41x3G2dyoUZyjbYXfYmUQtuW857a3
-	 PILH9+vqT6FREx5rrN8/dwdWe/zD3YJF011A/rCCuew3XxaxpeVBym36om2N/8fpqPg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Dn5dq0pn/7UnX2lXhxA8gkLmXIosUdr98IsnWKDe2CE=;
+	b=zUEzeDFd8pP4/9uoblurJQkoHUtgyT38pQObE/FKOWwtZtIaJs8lnGYYx3GB8UwtCvVl
+	 48H9rO/f2xnQ462DxNeZFFhRtDCyx8ViomKCXkBYH6d7OxWRHXL8jbwD+FugxFeBURwbz
+	 B1urdNbdV9+uKy32JUx3kC/foVSVyx8JFLfPN8C4a/z5OsaMWzDWZwe099fWyhpaEaY5r
+	 iSDaqs2cDiog4bdKuVWvcR2LHn+R3V04Nm1be4JUMoXcnmrFO5uJ9YzVnqARcfzj4Bn1W
+	 qIEijiZ66Zm+IGu4IEu/T0yEnrBl26Nrxq9bEh+n5q1o6fBHwJ3k8qRQp7wfI2WsEWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HDUwxLi8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iyhAMcD+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00330606A31D;
-	Tue,  8 Dec 2026 00:49:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D65606A32D;
+	Tue,  8 Dec 2026 00:49:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HDUwxLi8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 842C71F0092B;
-	Tue,  8 Dec 2026 00:49:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iyhAMcD+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A7911F0092B;
+	Tue,  8 Dec 2026 00:49:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796690981;
-	bh=SAfEa7e40fPA63nvQsk8XZfRMbXdZ5xZVbY2234rs6s=;
-	h=From:To:Cc:Subject:Date;
-	b=HDUwxLi8ubsxTtjrOg+55yvlDmSdcgenEsVQWA4zMusZ0VLqBTmrq891sJ+4jCJtI
-	 sldUp3oBc+xf9fe10ztLyj15SMCZI8CMBEZAGZAUqeHTJz9JNLTBxSWOyE+BanwY/i
-	 uM3/TPjNsXSZAAqWQI/9Ip8rtNG6cExATsIoS3ve0cWkw4XwVzpfmOZIWeIw/s3n4N
-	 K/bxTLSq8MTJYlzaoJR6+/6NrgaKXjS+jGu9TaV29bvFJ5kblEMiURz/gInh1b3I1V
-	 R9glYafYSCTFuYnpeoFIgbRnR+cMdD7KJTh23rw3lN1Hq4HGny/U8ouKv7Qi6yk7Hq
-	 FPL75t6o3RgxA==
+	s=k20260515; t=1796690987;
+	bh=Dn5dq0pn/7UnX2lXhxA8gkLmXIosUdr98IsnWKDe2CE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=iyhAMcD+tbuiFK+XSK8oFEZI37Y8Cbei1DdSuKurudFeAwBM68qC1+AZuvtxK3m8z
+	 Zn/tTA6w31hIaZyoUbtAYazMMPq/gSiN1dheJvPscXDuoaZZcAkMwuUxsotz6H7LSj
+	 xakK3rH/qNZJGMZTvshQLS7x3D4kKkwyaGx9WcPOJ3Kn3L+5VjDdnLv527FoWsAbPY
+	 /d1L8aWs02vjZmVYwg86+gt73Bwci97VegpRP6h1CftSshin32qmHYJJ8jhOA0Bz0m
+	 /LvR6UPQIjSzOHYRHuXgcIyOAbkVlrvI7e9d/wOCZZT1cvjqJjnmLEhQD+U4l8TNAz
+	 wOm6E6veyBSkg==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
-To: Namhyung Kim <namhyung@kernel.org>,
-	linux-perf-users@vger.kernel.org
+To: Namhyung Kim <namhyung@kernel.org>
 Cc: Ingo Molnar <mingo@kernel.org>,
 	Thomas Gleixner <tglx@linutronix.de>,
 	James Clark <james.clark@linaro.org>,
@@ -50,11 +49,15 @@ Cc: Ingo Molnar <mingo@kernel.org>,
 	Adrian Hunter <adrian.hunter@intel.com>,
 	Clark Williams <williams@redhat.com>,
 	linux-kernel@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>
-Subject: [PATCH v4 0/3] perf annotate-data: Cache the per-instruction data type resolution
-Date: Mon,  7 Dec 2026 21:49:33 -0300
-Message-ID: <20261208004936.13628-1-acme@kernel.org>
+	linux-perf-users@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	sashiko-bot <sashiko-bot@kernel.org>
+Subject: [PATCH v4 2/3] perf annotate: Pass the annotated map_symbol to the data type resolution
+Date: Mon,  7 Dec 2026 21:49:35 -0300
+Message-ID: <20261208004936.13628-3-acme@kernel.org>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208004936.13628-1-acme@kernel.org>
+References: <20261208004936.13628-1-acme@kernel.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -68,83 +71,207 @@ Content-Transfer-Encoding: 8bit
 
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-Hi,
+__hist_entry__get_data_type() resolves through &he->ms, but the disasm
+line it is handed belongs to the symbol being printed:
+annotate_browser__callq() shows a callee's lines with the caller's
+browser->he, so with --code-with-type the DWARF walk runs at the
+caller's sym->start plus the callee's offset and the type printed is for
+the wrong address.
 
-Three patches: patch 3 memoizes the per-instruction data type resolution
-in perf report/annotate, keyed on (dso, ip) - the walk is a function of
-the instruction, not of the sample, and the types it returns live in the
-dso's type tree, so every map of that dso can share one entry.
+The 'a' hotkey on an entry without a symbol goes further and
+dereferences a NULL he->ms.sym, as hists.c puts the dummy symbol it
+creates into act->ms.
 
-Patches 1 and 2 have to come first.  Patch 1 fixes what has been wrong
-in the code-with-type setup of symbol__annotate_fprintf2() since it was
-added: an unchecked NULL map and an ignored map_symbol__get_arch()
-failure.  Patch 2 passes the annotated map_symbol down where the
-resolution goes through &he->ms while the disasm line it is handed
-belongs to the symbol being printed, which is not the same thing in the
-annotate browser once it navigates into a callee.
+Pass the printed map_symbol in annotation_print_data and use it for the
+whole resolution: the debuginfo loaded by symbol__annotate_fprintf2(),
+the thread and the cpumode of the data_loc_info have to follow it too,
+else a kernel frame dumped from a user hist entry walks the caller's
+DWARF and searches its zero-based per-CPU addresses in the user maps,
+and a frame from another process looks up globals in the wrong maps.
 
-- perf annotate: Guard the code-with-type setup in
-  symbol__annotate_fprintf2()
+Check for the missing map/symbol once.  Callers that annotate a hist
+entry pass &he->ms, so the report and the stdio annotate output are
+unchanged.
 
-- perf annotate: Pass the annotated map_symbol to the data type
-  resolution
+Reported-by: sashiko-bot <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/r/sashiko-outbox-251559@kernel.org
+Fixes: 7dbe89ca3d5496a3 ("perf annotate: Add --code-with-type support for TUI")
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+---
+ tools/perf/ui/browsers/annotate.c |  1 +
+ tools/perf/util/annotate.c        | 57 ++++++++++++++++++++++---------
+ tools/perf/util/annotate.h        |  5 +++
+ 3 files changed, 47 insertions(+), 16 deletions(-)
 
-- perf annotate-data: Cache the per-instruction data type resolution
-
-What changed from v3
-(https://lore.kernel.org/r/20261207225036.17062-1-acme@kernel.org):
-
-The sashiko bot reviewed all three patches; each finding folded in:
-
-  - Patch 1: reworded the log - the NULL map is the selected entry's
-    unmapped leaf while annotating a mapped frame, not do_annotate().
-
-  - Patch 2: dloc.thread follows the annotated ms now, so a frame from
-    another process looks up globals in its own maps.
-
-  - Patch 3: the lookup runs before the debuginfo reload and the disasm
-    scan, so a hit skips them.
-
-What changed from v2
-(https://lore.kernel.org/r/20261207184316.2232-1-acme@kernel.org):
-
-  - Patch 1 split out as a cherry-pickable fix: the NULL map crash and
-    the ignored map_symbol__get_arch() failure, reachable on their own.
-
-  - Patch 2 carries the annotated map_symbol all the way: debuginfo and
-    cpumode follow it, not he->ms.
-
-Output byte-identical to the uncached build on the i7 capture (11,830
-lines for --sort cpu,type, 1,662 for --sort type) and on four
-multi-process captures; the data type, annotate and TUI tests pass with
-and without REFCNT_CHECKING=1.  On the 3.9M-sample i7 capture the per-CPU
-data type report goes from 27.0s to 10.0s and --sort type from 7.9s to
-7.0s.
-
-Disclosure: this series was developed with an AI coding assistant.  It
-read the resolution hot path and the annotate browser call chain, wrote
-the cache, the stats replay and the map_symbol plumbing, folded the v3
-review findings, ran the A/B comparisons, the identity checks and the
-REFCNT_CHECKING=1 build, and drafted the responses to the review.  I
-reviewed the code and the measurements.
-
-Thanks,
-Arnaldo
-
-Arnaldo Carvalho de Melo (3):
-  perf annotate: Guard the code-with-type setup in
-    symbol__annotate_fprintf2()
-  perf annotate: Pass the annotated map_symbol to the data type
-    resolution
-  perf annotate-data: Cache the per-instruction data type resolution
-
- tools/perf/ui/browsers/annotate.c |   1 +
- tools/perf/util/annotate.c        | 332 +++++++++++++++++++++++++++---
- tools/perf/util/annotate.h        |   6 +
- tools/perf/util/session.c         |   1 +
- 4 files changed, 313 insertions(+), 27 deletions(-)
-
+diff --git a/tools/perf/ui/browsers/annotate.c b/tools/perf/ui/browsers/annotate.c
+index 08237258a24af28b..939982cce2859205 100644
+--- a/tools/perf/ui/browsers/annotate.c
++++ b/tools/perf/ui/browsers/annotate.c
+@@ -135,6 +135,7 @@ static void annotate_browser__write(struct ui_browser *browser, void *entry, int
+ 	};
+ 	struct annotation_print_data apd = {
+ 		.he = ab->he,
++		.ams = browser->priv, /* the map_symbol this browser annotates, not he->ms */
+ 		.arch = ab->arch,
+ 		.evsel = ab->evsel,
+ 		.dbg = ab->dbg,
+diff --git a/tools/perf/util/annotate.c b/tools/perf/util/annotate.c
+index bd1c5a98a24d3d11..d3eb5b6afb68e673 100644
+--- a/tools/perf/util/annotate.c
++++ b/tools/perf/util/annotate.c
+@@ -934,9 +934,9 @@ static int disasm_line__print(struct disasm_line *dl, u64 start, int addr_fmt_wi
+ }
+ 
+ static struct annotated_data_type *
+-__hist_entry__get_data_type(struct hist_entry *he, const struct arch *arch,
+-			    struct debuginfo *dbg, struct disasm_line *dl,
+-			    int *type_offset);
++__hist_entry__get_data_type(struct hist_entry *he, struct map_symbol *ms,
++			    const struct arch *arch, struct debuginfo *dbg,
++			    struct disasm_line *dl, int *type_offset);
+ 
+ static bool needs_type_info(struct annotated_data_type *data_type)
+ {
+@@ -1080,8 +1080,9 @@ annotation_line__print(struct annotation_line *al, struct annotation_print_data
+ 			struct annotated_data_type *data_type;
+ 			int offset = 0;
+ 
+-			data_type = __hist_entry__get_data_type(apd->he, apd->arch,
+-								apd->dbg, dl, &offset);
++			data_type = __hist_entry__get_data_type(apd->he, apd->ams,
++								apd->arch, apd->dbg,
++								dl, &offset);
+ 			if (needs_type_info(data_type)) {
+ 				char buf[4096];
+ 
+@@ -1489,6 +1490,7 @@ int hist_entry__annotate_printf(struct hist_entry *he, struct evsel *evsel)
+ 	struct annotation_options *opts = &annotate_opts;
+ 	struct annotation_print_data apd = {
+ 		.he = he,
++		.ams = ms,
+ 		.evsel = evsel,
+ 	};
+ 	int printed = 2, queue_len = 0;
+@@ -1636,9 +1638,9 @@ static int symbol__annotate_fprintf2(struct symbol *sym, FILE *fp,
+ 	};
+ 	struct annotation_line *al;
+ 
+-	if (annotate_opts.code_with_type && apd->he->ms.map != NULL) {
+-		if (map_symbol__get_arch(&apd->he->ms, &apd->arch) == 0)
+-			apd->dbg = dso__debuginfo(map__dso(apd->he->ms.map));
++	if (annotate_opts.code_with_type && apd->ams->map != NULL) {
++		if (map_symbol__get_arch(apd->ams, &apd->arch) == 0)
++			apd->dbg = dso__debuginfo(map__dso(apd->ams->map));
+ 	}
+ 
+ 	list_for_each_entry(al, &notes->src->source, node) {
+@@ -1665,6 +1667,7 @@ int map_symbol__annotation_dump(struct map_symbol *ms, struct evsel *evsel,
+ 	FILE *fp;
+ 	struct annotation_print_data apd = {
+ 		.he = he,
++		.ams = ms,
+ 		.evsel = evsel,
+ 	};
+ 
+@@ -1936,6 +1939,7 @@ int hist_entry__tty_annotate2(struct hist_entry *he, struct evsel *evsel)
+ 	struct hists *hists = evsel__hists(evsel);
+ 	struct annotation_print_data apd = {
+ 		.he = he,
++		.ams = ms,
+ 		.evsel = evsel,
+ 	};
+ 	char buf[1024];
+@@ -2246,7 +2250,8 @@ static int disasm_line__snprint_type_info(struct disasm_line *dl,
+ 	}
+ 
+ 	if (data_type == NULL)
+-		data_type = __hist_entry__get_data_type(apd->he, apd->arch, apd->dbg, dl, &offset);
++		data_type = __hist_entry__get_data_type(apd->he, apd->ams, apd->arch,
++							apd->dbg, dl, &offset);
+ 
+ 	if (apd->type_hash && entry == NULL) {
+ 		entry = malloc(sizeof(*entry));
+@@ -2991,18 +2996,37 @@ void debuginfo_cache__delete(void)
+ 	di_cache.dbg = NULL;
+ }
+ 
++/*
++ * The privilege domain of the annotated symbol, not of the hist entry: a
++ * kernel frame reached from a user entry must look up globals, zero-based
++ * per-CPU ones in particular, through the kernel maps.
++ */
++static u8 map_symbol__cpumode(struct map_symbol *ms, u8 he_cpumode)
++{
++	bool guest = he_cpumode == PERF_RECORD_MISC_GUEST_KERNEL ||
++		     he_cpumode == PERF_RECORD_MISC_GUEST_USER;
++
++	if (dso__kernel(map__dso(ms->map)))
++		return guest ? PERF_RECORD_MISC_GUEST_KERNEL : PERF_RECORD_MISC_KERNEL;
++	return guest ? PERF_RECORD_MISC_GUEST_USER : PERF_RECORD_MISC_USER;
++}
++
+ static struct annotated_data_type *
+-__hist_entry__get_data_type(struct hist_entry *he, const struct arch *arch,
+-			    struct debuginfo *dbg, struct disasm_line *dl,
+-			    int *type_offset)
++__hist_entry__get_data_type(struct hist_entry *he, struct map_symbol *ms,
++			    const struct arch *arch, struct debuginfo *dbg,
++			    struct disasm_line *dl, int *type_offset)
+ {
+-	struct map_symbol *ms = &he->ms;
+ 	struct annotated_insn_loc loc;
+ 	struct annotated_op_loc *op_loc;
+ 	struct annotated_data_type *mem_type;
+ 	struct annotated_item_stat *istat;
+ 	int i;
+ 
++	if (ms->map == NULL || ms->sym == NULL) {
++		ann_data_stat.no_sym++;
++		return NULL;
++	}
++
+ 	istat = annotate_data_stat(&ann_insn_stat, dl->ins.name);
+ 	if (istat == NULL) {
+ 		ann_data_stat.no_insn++;
+@@ -3030,10 +3054,11 @@ __hist_entry__get_data_type(struct hist_entry *he, const struct arch *arch,
+ 	for_each_insn_op_loc(&loc, i, op_loc) {
+ 		struct data_loc_info dloc = {
+ 			.arch = arch,
+-			.thread = he->thread,
++			/* globals are looked up in the annotated frame's maps */
++			.thread = ms->thread ?: he->thread,
+ 			.ms = ms,
+ 			.ip = ms->sym->start + dl->al.offset,
+-			.cpumode = he->cpumode,
++			.cpumode = map_symbol__cpumode(ms, he->cpumode),
+ 			.op = op_loc,
+ 			.di = dbg,
+ 		};
+@@ -3152,7 +3177,7 @@ struct annotated_data_type *hist_entry__get_data_type(struct hist_entry *he)
+ 	}
+ 
+ retry:
+-	mem_type = __hist_entry__get_data_type(he, arch, di_cache.dbg, dl,
++	mem_type = __hist_entry__get_data_type(he, ms, arch, di_cache.dbg, dl,
+ 					       &he->mem_type_off);
+ 	if (mem_type)
+ 		return mem_type == NO_TYPE ? NULL : mem_type;
+diff --git a/tools/perf/util/annotate.h b/tools/perf/util/annotate.h
+index 03d0b8a2288592a5..5a0dbd3dbb1534a5 100644
+--- a/tools/perf/util/annotate.h
++++ b/tools/perf/util/annotate.h
+@@ -204,6 +204,11 @@ struct annotation_write_ops {
+ 
+ struct annotation_print_data {
+ 	struct hist_entry *he;
++	/*
++	 * The map_symbol whose lines are being printed: it differs from
++	 * he->ms when the annotate browser navigated into a callee.
++	 */
++	struct map_symbol *ams;
+ 	struct evsel *evsel;
+ 	const struct arch *arch;
+ 	struct debuginfo *dbg;
 -- 
 2.56.0
-
 
