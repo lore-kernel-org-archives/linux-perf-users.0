@@ -1,56 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731404;
-	b=KRsHr38GlmqayP4xS3qCAlg+oa6haMY7mdVpF3R/Tp9voepxGXRxxyeM604lsbGEzuDd
-	 0YgQa979ZBH+Q4o7flnV2/dZ66UapJ7KzuRBa5mJONvLeZ0wEDhprpsjFKnsmAz2QecxW
-	 V5AuYsu++KNSwd87yxbDWQ0utWDOqe20osy9PeH12HjSaSeTazHt1h49qGk5UK7FhjE5p
-	 7ujoiWdf2cg0RaqcP6XQWSJQmxaxCOSzwXc6k90H6ilDQlb1Hk7VH+JBRAfhFF3DcXuzq
-	 FxpwqniFHYkY1si7e1MaHap8Pzv2JgRHwLxTvz1yvQaKdXQ+UBP7wFOvrs/pYoF7fTQ==
+	t=1796732260;
+	b=JdSSAdxTckroeMOrLLnOmIhG//10bx0P5n2l54vLEBc0FzJX0n/W3+TlY9PLW9B3WXVj
+	 VIHThZJnSKIzEG5pGuzFNVNd3C/G5CvNSHXQDHDCZbcLSXIVB8/MOOjAvAuMWYh0PczND
+	 u/+1KF+fdVwNw1WvPb2mHkWK0hbQa6IwBNOD4N/b97DYUgajJ+NsulSk2pERu1un2eSGm
+	 vFpqJdjNCqLCxD/JE8yZo/VroGmWVTNOAeuVJ8lCYN86Q2Hb6NCw8pc3CORvsnanb/kSP
+	 aP0AmSEP6H4rF9L+Cz+vPI/Z7uIlONhFrPAwRSUCSHo/yZzxup25+8/CqE5QhkEIFrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731404;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer;
-	bh=2tCBeS0V/vwxuA11EJSxaI4dIklex/BZh5Btkf+q9sM=;
-	b=GcGD0Gcvp1qbhNw+VMAQN73+cbARteZiX5KSDMkSRWN2lKamiAyIXQx0sskqHpGTgjZw
-	 D41EBMvY9D+ATAKGp497AxEcEqBAmpDb77fqgEAlVNJAEvm8RzeUgSNpxgFNu6gXFY8uI
-	 WCRhYOlqPl9C+kP/0RgPOcN63lGQxpLolxr5Sdp1RaRil/Xgn7F9hwpHByvEcYFSVw9EF
-	 5pAg03ARmn1a8XHcAXmKPZisXA92C9JKXWhaFHZLWSaCkaKBrAbaFpQh0SzFrRb+uKczb
-	 8S3zISxI8tx1v4dsqRpB3ThetekTxP97pPgwHxWQw86Cs1lQqjA4OE6COtMAiA+NpNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732260;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=w6DRJDuZe8NVKd8j/JmGM9acGppVSfC6oLz9ZzQMWjs=;
+	b=aCnW1RWD+tYBFb5bsys751H3US8EZsKLv1mGpjU73zLRHNjGbvmxEQPxbsxMFCxJKkfJ
+	 9ehj3X/AuWXfhAVFx6FEU+PHcdjr/+sHdm6FyyG75/NO61WQ4dxF3OvoymGMz+QkFLsDj
+	 hFf8jZQV/eexKnBD+m7hVK9GvudCSz1wHHPbYX2WNF175dpykq19O3EXb0awlKPB8X4AQ
+	 U4hACr6r5tyxZUmlm1Kc9N/HVQBT/Uk/kk9bcrNB1vLL6rhsVP/GVZjM0c+5OcRoeNWMt
+	 Ul7/4aVOVEOaF2MYL+tcIL5JS5z5e6op5Sn/p0gnQogSjDjX9zcobdFcVbOwNqMsQSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Y9N3pbS7;
-	arc=none smtp.remote-ip=91.218.175.55
-Received: from mta0.migadu.com (out-55.mta0.migadu.com [91.218.175.55])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=T65gtwEv;
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D899606A32D
-	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 12:03:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D899606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1CB2606A31D;
+	Tue,  8 Dec 2026 12:17:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1CB2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Y9N3pbS7
-X-Envelope-To: linux-perf-users@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=oRpShfc2aFsoBYrz+FNmEUWfaS0PXJUJL3Sgj35FQ/I=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796731402; v=1; x=1797336202;
- b=Y9N3pbS7nYRxG/3ReD1+BXYYyvKbKBLd6ZBVjWp+FPEtkUoWv3uWcNpYmvitipb6H8kI3TvK
- Sfo06Z0lhY6d/TfcDbWBbA0AVMzX2CMaaZXlHkRxyllgfq+/3Cz92H2lrqk2ZH5DcxyhgnehMZ7
- Rm8+ToH9jrV9oBt/s0PEpSTU=
-X-Envelope-To: linux-perf-users@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id fb53cfe7eba579ce;
-	Tue, 08 Dec 2026 12:03:22 +0000
-X-Mizu-Trace-ID: fb53cfe7eba579ce
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Tue, 08 Dec 2026 07:03:08 -0500
-Subject: [PATCH v2] perf/core: Skip cgroup attach IPIs while
- perf_sched_events is disabled
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=T65gtwEv
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=w6DRJDuZe8NVKd8j/JmGM9acGppVSfC6oLz9ZzQMWjs=; b=T65gtwEv0KKPmK/ScN2rWuEnaI
+	EKDhhLW3QVWBfE+FO6goH+pxSoQR6SFEg91JRm1s7LnVk/ufBozfvlk+34yxVdspavYn9xp/NwhH+
+	YC0wNe5qfiTzw3TwKmKxU66Bbpby0gDVLOZ1mPUH0yiD94BnIE20ci6kbmdNWEEHzlWj5iDJmvPGS
+	fHX9n5bnLq5EPheQf9HBSPXHhAWq8DBSt55JY/Urp16K3bUAyGszJqWTcLqUOvVQRJkjE1DcS4Ew/
+	RXDlS0X+7xGnW8Io36UA0pgl1W0CaKVDmRm8+zwkFJllxQoU8JDrxM4G4K6zs/XCJOvUi3LV/Frxq
+	LRp9aEig==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xau8W-0000000AxKL-3g0D;
+	Tue, 08 Dec 2026 12:17:36 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 06CF2300324; Tue, 08 Dec 2026 13:17:36 +0100 (CET)
+Date: Tue, 8 Dec 2026 13:17:35 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: Re: [PATCH v6 2/2] perf test: Add filtered event enabled time tests
+ to event-times
+Message-ID: <20261208121735.GX2668564@noisy.programming.kicks-ass.net>
+References: <ed76be2c2d97d398770d742df8028634925da3e4.1796365469.git.irogers@google.com>
+ <ce06968fea9828aac7292481a82bb0d5f51573f4.1796365469.git.irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,104 +73,44 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-feat-perf-cgroup-attach-ipi-v2-1-089bf143da09@linux.dev>
-X-B4-Tracking: v=1; b=H4sIAPvxF2sC/33NQQ6CMBCF4auQWTuGKYjoynsYFk07wCQGmrY0G
- MLdrSRuXf5v8b0NAnvhAPdiA89JgsxTDnUqwIx6GhjF5gZVqoZIldizjujY92gGPy8OdYzajCh
- OULWqrq4XW9tbBVlwnntZD/3Z5R4lxNm/j7NE3/Xn0l83ERLqkhtbGcOtpcdLpmU9W07Q7fv+A
- QxE2UTGAAAA
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>
-Cc: Tanushree Shah <tshah@linux.ibm.com>, Tejun Heo <tj@kernel.org>, 
- cgroups@vger.kernel.org, linux-perf-users@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ce06968fea9828aac7292481a82bb0d5f51573f4.1796365469.git.irogers@google.com>
 
-The perf_event controller is implicitly enabled on cgroup v2, so moving
-tasks to another cgroup calls perf_cgroup_attach(). For every migrated
-thread, it calls task_function_call(), which sends a synchronous IPI to
-the CPU the thread last ran on, so that a CPU counting cgroup events
-switches to the new cgroup if the thread is running there.
+On Thu, Dec 03, 2026 at 10:27:47PM -0800, Ian Rogers wrote:
+> Extend the "Event times" test suite (tools/perf/tests/event-times.c)
+> with subtests verifying that filtered-out events stay in
+> PERF_EVENT_STATE_ON and do not accrue bogus total_time_enabled:
+> 
+> - Task and CPU filtered event times: open a cpu-clock event targeting
+>   both the current thread and one CPU, verifying zero enabled/running
+>   time when enabled on a non-matching CPU (including the mmap userpage),
+>   matching enabled and running times on the target CPU, zero time
+>   accrued after migrating away, and matching times across fork()
+>   inheritance.
+> - Hybrid PMU filtered event times: on systems with multiple core PMUs
+>   (including >2 core types), iterate all core PMUs and verify per-task
+>   core PMU events accrue zero enabled time while running on CPUs
+>   belonging to any other core PMU.
+> - Multiplexed and group filtered event times: iterate core PMUs and
+>   verify flexible events and groups in PERF_EVENT_STATE_INACTIVE
+>   (including siblings promoted to group leader on leader close)
+>   transition back to PERF_EVENT_STATE_ON on context switch and accrue
+>   zero enabled time after migrating to a filtered-out CPU.
+> - Pinned-blocked and group rollback event times: iterate core PMUs and
+>   verify that enabling a disabled sibling while a pinned exclusive
+>   event keeps its group leader INACTIVE makes the sibling accrue
+>   enabled (but not running) time with the group, and that
+>   group_sched_in() rollback of a pinned group (sized to pass the PMU's
+>   group validation, then blocked by earlier pinned events) leaves the
+>   rolled-back siblings ON and a disabled tail sibling OFF, including
+>   after re-enabling the leader on a filtered-out CPU and detaching it.
+> 
+> Reuse struct affinity from tools/perf/util/affinity.{c,h}, hardening
+> affinity__setup() to retry on EINVAL for large kernel cpumasks, adding
+> affinity__has_cpu(), and returning an error status from affinity__set().
+> 
+> Signed-off-by: Ian Rogers <irogers@google.com>
 
-Without cgroup events, no CPU tracks a cgroup and perf_cgroup_switch()
-returns right away, yet every thread still costs an IPI. Moving a
-process with hundreds of threads, such as an inference server, then
-takes milliseconds, all with cgroup_threadgroup_rwsem held for writing,
-which blocks fork() and exit() on the whole system.
-
-Return early when perf_sched_events is disabled. Per-task events, such
-as those of "perf stat -p", enable the key as well, so the IPIs are
-still sent while any of them exists. A cgroup event enables the key and
-waits for a grace period before it is installed. With a full barrier
-before the key check, the grace period orders the cgroup changes of the
-migrated tasks before the installation, so the event picks up the new
-cgroup of the task running on its CPU.
-
-Moving a process with sleeping threads between two cgroups 100 times,
-20 ms apart, while another process forks and reaps children in a loop,
-base and patched kernels alternating over 2 rounds of 3 runs, median of
-the 6 runs and range in parentheses. Each move also waits about 7 ms for
-a grace period to take cgroup_threadgroup_rwsem. Median time per move:
-
-  threads        before (ms)       after (ms)   change
-        1      7.8 (7.3-7.9)    7.9 (7.8-7.9)      +1%
-       16      8.8 (8.6-9.1)    7.9 (7.8-7.9)     -11%
-      128   14.0 (13.7-14.7)    7.9 (7.8-8.0)     -44%
-      512   25.1 (24.5-26.1)   9.9 (9.8-10.0)     -61%
-
-99th percentile of fork() and waitpid() in the other process:
-
-  threads        before (ms)      after (ms)   change
-        1      3.8 (3.5-5.3)   3.6 (3.5-3.7)      -5%
-       16      4.1 (3.8-5.0)   3.7 (3.6-3.8)     -11%
-      128     9.8 (9.5-10.1)   3.7 (3.6-3.8)     -63%
-      512   21.6 (20.8-22.7)   4.8 (4.7-4.9)     -78%
-
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
-Acked-by: Tanushree Shah <tshah@linux.ibm.com>
----
-V1 -> V2:
-- Note that per-task events enable perf_sched_events too (Tanushree Shah)
-
-v1: https://lore.kernel.org/r/20261121-feat-perf-cgroup-attach-ipi-v1-1-a0e6d3cce8d1@linux.dev
----
- kernel/events/core.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index e870f12c3ad81..a5a9161bab31c 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -15617,6 +15617,17 @@ static void perf_cgroup_attach(struct cgroup_taskset *tset)
- 	struct task_struct *task;
- 	struct cgroup_subsys_state *css;
- 
-+	/*
-+	 * A cgroup event enables perf_sched_events and waits for a grace
-+	 * period in account_event() before it is installed, so with the key
-+	 * disabled no CPU tracks a cgroup yet. Order the cgroup changes of the
-+	 * migrated tasks before the key check, pairing with that grace period,
-+	 * so that the event picks up the new cgroup of the running task.
-+	 */
-+	smp_mb();
-+	if (!static_branch_unlikely(&perf_sched_events))
-+		return;
-+
- 	cgroup_taskset_for_each(task, css, tset)
- 		task_function_call(task, __perf_cgroup_move, task);
- }
-
----
-base-commit: 5f22fb20497f4983094131f00a734362300d22d2
-change-id: 20261120-feat-perf-cgroup-attach-ipi-2824375d4d93
-
-Best regards,
--- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
-
+Tool guys; so I take this patch along with that other patch, or do you
+guys want to have this one?
