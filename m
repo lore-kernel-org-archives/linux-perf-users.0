@@ -1,68 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749274;
-	b=IU6UGysvye9artS198fY9vp7Ts6g17QAnzgb6a6belTVK6owBZ56brWAW/8ZO5PyJaqO
-	 2CKX68Gh1qPtZdQUlPYdx7RbTrG5ivOwdIbZM2JgVP9HVP/OOoqBUcvD7DKa/tVilyP0t
-	 6w7aYRPI464/o84/MSo7LswhHn+sWyuHr8sG+RpdyeXRbklSWhbLv3t2njV6Ow8qub2cg
-	 oZJczi3kqaYlG18hQoamdJgAiU7aIe80VXY3fwOMmyHJgt0vmyyeCFprwl0PIMpZ9KG9u
-	 NNuSSGYaeAZB6S6JvJKgCBERQJM8tbjOEslMJVG0ZXN/ftvtwlhCYbg+QWCjRD4Ok4g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749274;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=1PUIQjNeWu+XcXS/YjVlHX4PBgrLFHHTzGtBCsU7CEI=;
-	b=mKXi0TA4RZF3xgTEP7jxpPe8ALZFbv2FUsOW1ENek07jANQ1hPo0ZMsgeXH6TAVduD1r
-	 cGe2WPmgsGA5+J6Q4axqVUi8L1jjKPvuFx09sDUBWDKx08U+dgBkgwA+hqpFcSFI45jkh
-	 JFxIl0nljH8srOim9j3JHM3j7KlSvWSB9jRih7Z2gey9+0rj03k9Ov0rgoAw3q1YOsR2d
-	 HWEhnTuW5Odk7A4EvcZIUZ+pie6nY0aOZYE3OeLg1Z6j3r7xXw06/PHMFNLmaJgvNv5J9
-	 HPKgdI7vvIEXItYFLAx+jWGObI5qJK1GGuQ+o4AhKWFIc4SeRk7JFJHWI1BFr7hRNjA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QityWBJ7;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796749557;
+	b=tO3/d3jZN1ACKvEKlrC7zo3Nbxe0F9CTQf7rPaGbOMyrryUK4Qgu9D+QEGLelPyuBE6z
+	 zCwZBVnvC1HEegM8hGJl/86PumlvJdZ4LFxw8NkBuZkJqO5KjCYUW9V185+75h2RHlACw
+	 C758j1JPquW9mSHhqoLAVYK5E6QK/bwLD15cOw2OiNiDwzLfSzFHUmRGP3CaqreEiTJki
+	 N8Vx/n5PuTXdEMAOWr8Gm853rG1Y3orLo2GExyoukHWmG4+GSq63Ezapxv2tp4eo3bxDF
+	 PVrBVUt1u5gGwj3Iz+kWBo1Lsy/lnknlROfwlX9cK0B42KjeX6bcxhBVtBYQM8T0wEw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749557;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=K0vbxWKcOwz3M3nwxNgI3CvnK3uxdohwUO72lih6gKs=;
+	b=qq0Ok4R7mdfk+Wtfr6y3iTB1XfR/ItpY2QavfMJO33cll8rCVMW20nnXjIrOAMLVxJeq
+	 hd5yXMFRO7q1g9f8NapIHZQKT/ngygLnRPZGF7zvzI3sAn0DUz6rqkoSacEO3bokcHm9b
+	 O257Vvxf2l626z3UlMP73tusuuZ+pm26lK79sTydge2OKilGwVA7hziUJYbaN9vWpVWfm
+	 ohCb5AAYxzdNSQgoM1MP3qLMoQGemkt5g3z3e4XSp1M8iiCi8xbAPqq8Eik97xKDgT5RT
+	 lrd/G4O8FAnV5kabsWv72BKTjSQQcsO0NJxxcC6Ax5H4rU8HB7L8DmrlSgpWQv9pziQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A1bUP3k3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA474606A31D;
-	Tue,  8 Dec 2026 17:01:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA474606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18D87606A32F
+	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 17:05:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18D87606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QityWBJ7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796749274; x=1828285274;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=K8ceJ4YzXjdTbgXXycjP5jksuZ+TAUDfl+TjG75e1Ik=;
-  b=QityWBJ7OSOvhpDdh0wfwep5LGOpqMCXIz1Eo3U3zfkcxauE+xCFzPAF
-   ifuZbkQwfhTNVc1Py7IKQ/S9zC4c9yJvU6o36jHanlDpQuSR4PlgGLZJU
-   FN121QEtv62q2bqAcpx+ZMKifWklwmAfw3icqFGdEgrpqV5N2WKyJ4PRi
-   dKUMyKuhxvkNtPq0U9apUU8KjE132iBtYDL2ENDgefIvpbIKdMFXJ1m2H
-   0PB3cTYe+511vx9f4K++/3aLrRJApxaD+gFSSGb0aExTvkc4kKF/+yJJP
-   QuQ5IVSPb5dU6aQrno6f5ifF3+q50ixuc0LSF+C2wU7LhEsIxrpCn7fY/
-   A==;
-X-CSE-ConnectionGUID: UttkG/yYRcibZxOhe279bQ==
-X-CSE-MsgGUID: 8QU3WNM5Ry2ufEyzPt0Hyw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="259285"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="259285"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 09:01:13 -0800
-X-CSE-ConnectionGUID: 9Pb6Wwk7T8iSnUi7gRhTFA==
-X-CSE-MsgGUID: KizYvLQ5TtiXvVtXiALuIQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15068098"
-Received: from soc-cp83kr3.clients.intel.com (HELO [10.122.184.203]) ([10.122.184.203])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 09:01:12 -0800
-Message-ID: <cbafecb7-bc64-423e-bd65-b96c90d1e9b1@intel.com>
-Date: Tue, 8 Dec 2026 11:01:11 -0600
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A1bUP3k3
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b8b20b2538so5102126a12.3
+        for <linux-perf-users@vger.kernel.org>; Tue, 08 Dec 2026 09:05:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796749555; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DY0akCvJd8pWJqB4yl6FQhqg/Rc/HAME3UL/csw9/140t+7KXUCDR0OugV8J0blGHp
+         KECKG/qaWhyCOlR5bvu5OKjl541qrwOC7L4acLYRGfFrt8pWXxSCl6NA3CAg7CTdsq2C
+         PF7ERk3AbKL+nadWU8oe4/9oYDA1ln/UslA2f/dRP10VF5+RxCLFF58TrofJoeOTg45r
+         k4DjWdu8m3FI5UBmXJ/crR5PZAoQ7Y+Q+XHlmiRdWK65VjTPoKLzrRsCUAb4yqXUPh/9
+         fO9YChlyUm891Y/7cr7Vjcfiot4RFkVzgiNA554XgAo9dE/JTcCV3xLzCd36vYKm+9oj
+         CqEg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=K0vbxWKcOwz3M3nwxNgI3CvnK3uxdohwUO72lih6gKs=;
+        fh=CTXHqnPM5eWGNfwGIvzSe5Yc6eByF8jp73V0bBuW08k=;
+        b=sPcVtYD9MAsVABHrYFUwHhBqm6j+iZCF9Gle485sRuNuQ/5pHOKuMWpA7TcOfMkfGz
+         N9PM526d3j3gAOGb/r70gC2ERwQzZGyXpBf814yDpelVs+zbSEwYZOzNDdkFyu1BuGw3
+         GY3BxTRDtH5hzFhGkuqKxu3iW0mEVaMRmVMZqOWJiidHC7uIS79yDmLVcyqbxMIEiRnr
+         uo09sHTnwgrkLVPTpuVbnFkdierQVAKl8pIqETckYopakM0XS20tvx4koFEUxEHdWrpV
+         RjoTpMAQCV0Cufdfcp6wRODu2D/5H9RYQl2SXUVHOo4bOY3MBdE48ghhY2o9w2ECNbk9
+         pKhA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796749555; x=1797354355; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=K0vbxWKcOwz3M3nwxNgI3CvnK3uxdohwUO72lih6gKs=;
+        b=A1bUP3k3cYJCc2x5m0lYJoZN97Hy0iJXUyM0MFwsXHl2CuFwzFJiPKFk1aNVaMUh7r
+         61b9Ppiuockny9wobH5ED7zk6ojQPuNRFh1IAF7z3FEdpfqBgD4iXwjDpFiHUA0g9VZK
+         zQXfJ2GykSqFdtm4Y4GiKmop+mymXWsolXkpVTo61lDP9dCVfMKV7mKRgRImHiyJenwY
+         pDd98hhoNNdoToee4nkzq7pFxHimaKsVPj5rwKE+3ROEuWIx4hUkMWQ4AD5unxhK/oS2
+         Flx2ZJVEsnuwOmW0mh/IV89WwOrh5f7NQwno2+rjtQa6vImCI83dK2Rgx1Z74cYkVJux
+         QI2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796749555; x=1797354355;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=K0vbxWKcOwz3M3nwxNgI3CvnK3uxdohwUO72lih6gKs=;
+        b=fy4u/TkMPRuRnJGMJmoS2BV6FWIFEgj+sBplYh9ae0UHehPPj4XrhfKuGbV9wQcY/T
+         vkiFpz0TmFsQSW0UC9PCudNKb94okZDc12UJYWRtbnUnpd5/7WZcnmYinSWxDdQurRGV
+         /8rNHtmkm9UX059TAODgYnPIeElm+TBPvq2JUMgnQGnCEd31RJm889tJLD/CaUPAJIpn
+         3wZHyEzzFzyustahQ6RldiCRVJV4vHVaJC1Hy/ILZ7PkshoaYMyVh0H3qLgMuZZxSXKH
+         ZKfvU65Gy9Pv0LoV7OjXvJvDw8nwCsZpUXXWSUd+JF05mK7fWUlyyFZOTRDr2VfmpqTX
+         prPQ==
+X-Forwarded-Encrypted: i=1; AL+hErHh5AaRS6Ns7Whg2LBnpxnPnfsqARCcHyC7TFuJ7GGCjIkX171PfCg4GAVJHGI5exmyYcx6sJchgkq46KgeYXaM@vger.kernel.org
+X-Gm-Message-State: AB4q+uFj8lt3PkUaQdxLTHVwGE2piPfxHpkr8EkreyhqDgql/gBm2D6P
+	ZC6erI2Ymn6/sQobX8K+Sht3gPDNa/H4mKwCLw6LBSLPhXySVON3GBg2LODiWGXNEuyp9KwqRv1
+	ooE/+ys+2iT8FfZ/bAtPPeZloU/zje3M=
+X-Gm-Gg: AZFdTZeJVhLRKk0F7X2Lv/YXWtswBamCpCrxA6oBX/OLpJ7YA10wjcs/dqgi+JlWdvB
+	91DoVxKEjBNiRDBWTkVfKDDyCypjIAWRmJKvCIlHDn5JgYpmQ/ZuuOVhR8k2JPMcV33U2BXS/7F
+	SIXID30OBsQ8YXpzlDJ2RzuuZM86PK0WXaMuKkve8mkugbJmBOn7EXai9wVsCchRWFh1EBAXfmg
+	rGJGYWt/QVw4VDolJarZxMmQiIFFZpB0sYBuRmfDAmqPbivOvkjNyerhJL4vG3HuzadbTeNX9jv
+	UH7oTto91q78uSH07ARmCsFFTzgW2jC+ekXTTgJ2bMxAh8NdOkNKDNAM2Lhp1FgN2CL6TanJiHO
+	BXWMVsfxd5Iqjx1EqorCJQiu71G36OyN/Z9sXk9BMSQuhS/qcfe+5gkvoh7t6KfhgD+oosw==
+X-Received: by 2002:a05:6402:4501:b0:6b3:baae:fd29 with SMTP id
+ 4fb4d7f45d1cf-6bcc1837ac9mr9614289a12.23.1796749555242; Tue, 08 Dec 2026
+ 09:05:55 -0800 (PST)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -72,47 +104,177 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 12/12] perf/x86/intel/uncore: Fix DMR IMC threshold field
-To: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>,
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
-Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org
-References: <20261205032253.258646-1-zide.chen@intel.com>
- <20261205032253.258646-13-zide.chen@intel.com>
- <a4e1d33a-440e-4028-b25a-710b4287c3ee@linux.intel.com>
-Content-Language: en-US
-From: "Chen, Zide" <zide.chen@intel.com>
-In-Reply-To: <a4e1d33a-440e-4028-b25a-710b4287c3ee@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261208081151.347658-2-bestswngs@gmail.com> <20261208112650.GU2668564@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261208112650.GU2668564@noisy.programming.kicks-ass.net>
+From: Weiming Shi <bestswngs@gmail.com>
+Date: Tue, 8 Dec 2026 09:05:17 -0800
+X-Gm-Features: Aa3M54rl4QqhrmfjgpvFnHV7pp9na82PwAZRSlpt6Bp8tgu0cMMm09xHz1S95FI
+Message-ID: <CANgPUi0Byb90-0=+pX-HZj6QsPh5Q9exf5uJW-R=TB34kW8qaQ@mail.gmail.com>
+Subject: Re: [PATCH] perf/core: Snapshot cgroup pmu_ctx set across perf_cgroup_switch()
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Xiang Mei <xmei5@asu.edu>, stable@vger.kernel.org, 
+	co+6bf73c6ff8ad908c@bugs.sh
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+On Tue, Dec 8, 2026 at 3:26=E2=80=AFAM Peter Zijlstra <peterz@infradead.org=
+> wrote:
+>
+> On Tue, Dec 08, 2026 at 12:11:52AM -0800, Weiming Shi wrote:
+> > perf_cgroup_switch() brackets ctx_sched_out() and ctx_sched_in() with
+> > perf_ctx_disable() and perf_ctx_enable() using EVENT_CGROUP, where
+> > perf_skip_pmu_ctx() skips any pmu_ctx with !pmu_ctx->nr_cgroups. Inside
+> > that bracket, perf_cgroup_event_disable() can drop pmu_ctx->nr_cgroups
+> > to 0 via event_sched_out() consuming event->pending_disable or
+> > merge_sched_in() disabling an inactive pinned cgroup event. Subsequent
+> > EVENT_CGROUP walks then skip that pmu_ctx, leaving scheduled-out
+> > non-cgroup per-CPU events inactive and leaking pmu_disable_count. On
+> > x86, a later active hardware event never gets hw.idx assigned by
+> > x86_pmu_enable(), so x86_pmu_del() accesses hw.idx =3D=3D -1:
+> >
+> >   BUG: KASAN: wild-memory-access in x86_pmu_del (arch/x86/events/core.c=
+:1818)
+> >   Write of size 8 at addr 1fff88806c829440 by task cgroup_pmu_test/129
+> >   Call Trace:
+> >    x86_pmu_del (arch/x86/events/core.c:1818)
+> >    event_sched_out (kernel/events/core.c:2503)
+> >    group_sched_out (kernel/events/core.c:2536)
+> >    __perf_event_disable.part.0 (kernel/events/core.c:2724)
+> >    event_function (kernel/events/core.c:320)
+> >    remote_function (kernel/events/core.c:96 kernel/events/core.c:76)
+> >    ...
+> >    event_function_call (kernel/events/core.c:157 kernel/events/core.c:3=
+48)
+> >    perf_event_for_each_child (kernel/events/core.c:6529)
+> >    _perf_ioctl (kernel/events/core.c:6751)
+> >    perf_ioctl (kernel/events/core.c:6768)
+> >    __x64_sys_ioctl (fs/ioctl.c:52 fs/ioctl.c:598 fs/ioctl.c:584)
+> >    do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall=
+_64.c:89)
+> >    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+> >
+> > Mark each disabled pmu_ctx in pmu_ctx->cgrp_switch during
+> > perf_ctx_disable(), do not skip it in perf_skip_pmu_ctx(), and clear
+> > cgrp_switch in perf_ctx_enable().
+> >
+> > Fixes: f06cc667f799 ("perf: Optimize perf_cgroup_switch()")
+> > Cc: stable@vger.kernel.org
+> > Reported-by: <co+6bf73c6ff8ad908c@bugs.sh>
+> > Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+>
+>
+> How about something like so? This makes is less about
+> perf_cgroup_switch() and more about perf_skip_pmu_ctx() filter
+> conditions.
+>
+> Note that we have the exact pattern with EVENT_GUEST as well; except of
+> course that condition is currently unlikely to change between
+> disable/enable.
+>
+> ---
+>
+> It is possible for the perf_skip_pmu_ctx() filter conditions to change
+> between perf_ctx_{dis,en}able()), causing an imbalance in
+> perf_pmu_{dis,en}able() calls.
+>
+> Therefore mark each disabled pmu_ctx and double check the state on
+> enable.
+>
+> Signed-off-by: Peter Zijlstra <peterz@infradead.org>
+> ---
+>
+> diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
+> index b52348eca6ef..e21abd652350 100644
+> --- a/include/linux/perf_event.h
+> +++ b/include/linux/perf_event.h
+> @@ -972,6 +972,7 @@ struct perf_event_pmu_context {
+>
+>         /* Used to identify the per-cpu perf_event_pmu_context */
+>         unsigned int                    embedded : 1;
+> +       unsigned int                    disabled : 1;
+>
+>         unsigned int                    nr_events;
+>         unsigned int                    nr_cgroups;
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> index b9053434ad0a..9f465d022f51 100644
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
+> @@ -807,8 +807,8 @@ do {                                                 =
+                       \
+>         ___p;                                                           \
+>  })
+>
+> -static bool perf_skip_pmu_ctx(struct perf_event_pmu_context *pmu_ctx,
+> -                             enum event_type_t event_type)
+> +static inline bool perf_skip_pmu_ctx(struct perf_event_pmu_context *pmu_=
+ctx,
+> +                                    enum event_type_t event_type)
+>  {
+>         if ((event_type & EVENT_CGROUP) && !pmu_ctx->nr_cgroups)
+>                 return true;
+> @@ -831,8 +831,11 @@ static void perf_ctx_disable(struct perf_event_conte=
+xt *ctx,
+>  {
+>         struct perf_event_pmu_context *pmu_ctx;
+>
+> -       for_each_epc(pmu_ctx, ctx, NULL, event_type)
+> +       for_each_epc(pmu_ctx, ctx, NULL, event_type) {
+> +               WARN_ON_ONCE(pmu_ctx->disabled);
+> +               pmu_ctx->disabled =3D 1;
+>                 perf_pmu_disable(pmu_ctx->pmu);
+> +       }
+>  }
+>
+>  static void perf_ctx_enable(struct perf_event_context *ctx,
+> @@ -840,8 +843,18 @@ static void perf_ctx_enable(struct perf_event_contex=
+t *ctx,
+>  {
+>         struct perf_event_pmu_context *pmu_ctx;
+>
+> -       for_each_epc(pmu_ctx, ctx, NULL, event_type)
+> +       for_each_epc(pmu_ctx, ctx, NULL, 0) {
+> +               if (!pmu_ctx->disabled) {
+> +                       /*
+> +                        * Warn if we would want to enable a context that
+> +                        * wasn't disabled first.
+> +                        */
+> +                       WARN_ON_ONCE(!perf_skip_pmu_ctx(pmu_ctx, event_ty=
+pe));
+> +                       continue;
+> +               }
+> +               pmu_ctx->disabled =3D 0;
+>                 perf_pmu_enable(pmu_ctx->pmu);
+> +       }
+>  }
+>
+>  static void ctx_sched_out(struct perf_event_context *ctx, struct pmu *pm=
+u, enum event_type_t event_type);
 
 
+Hi,
 
-On 12/8/2026 2:54 AM, Mi, Dapeng wrote:
-> 
-> On 12/5/2026 11:22 AM, Zide Chen wrote:
->> The DMR IMC threshold format (RES_THRESHOLD, EDS 23.3.51) should be
->> a 9-bit field spanning bits 24-32. Currently it is defined as thresh10,
->> erroneously overlapping bit 23 (inv).
->>
->> Fix this by defining thresh9_3 (config:24-32) and setting
->> event_mask_ext so that bit 32 is not masked off by perf.
->>
->> This is a user-visible change to the sysfs format ABI: the "thresh"
->> attribute changes from "config:23-32" to "config:24-32".
-> 
-> It looks there is an extra change to set event_mask_ext, but the change log
-> doesn't mention it. Is it intended?
+This still leaves ctx_sched_in() in perf_cgroup_switch() skipping the
+pmu_ctx once nr_cgroups drops to 0.
 
-Yes, setting event_mask_ext ensures that bit 32 is not masked out from
-the userspace configuration. Additionally, it serves as an indication
-that this uncore type supports a 64-bit counter configuration register.
+ctx_sched_in() also walks for_each_epc() with EVENT_CGROUP, so if
+ctx_sched_out() (or the EVENT_PINNED pass) drops nr_cgroups to 0,
+ctx_sched_in() skips that pmu_ctx and leaves any non-cgroup per-CPU
+events that ctx_sched_out() just scheduled out stuck in INACTIVE. With
+your diff as-is, a non-cgroup flexible event on CPU 0 stops counting
+after the cgroup switch.
 
-This is actually mentioned in the second paragraph of the commit message.
+Checking pmu_ctx->disabled in perf_skip_pmu_ctx() too fixes that:
 
+    if (pmu_ctx->disabled)
+        return false;
+
+The WARN_ON_ONCE() in perf_ctx_enable() is under !pmu_ctx->disabled, so
+it still tests the filter condition as intended.
+
+Thanks,
+Weiming
