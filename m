@@ -1,59 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719548;
-	b=sd7nilMkunHOaXgzsSoO1UY6oCIOqtZDs6/pPWstzHizS9ge9T/wuf/D6iwuYAYG+W9c
-	 FGMR07S+VOmbY1LTI6ig5t/bsCTa4kHr+wH6UOSzsr02+rnAoOvCrr2Bl5wsBF/Qj9zo2
-	 tmLtE5tdE5FTKRuaF4a7hnassdlubACOxJ5Vdhos3MFSc0ZvORI+nobe1th/t+Oq6BETX
-	 +RZJFIh3Y+eOVfh93fpvWnFHrv7B2ckPSdOBoC8Y+rrZxIkBC9P76l3lKsiKAIo6Imjbq
-	 dCQz+PJJ1JLjm3Y4dPzaIAb/KZHaep9yoMnensfa7kMbm6gnzWOQWjTBW9sokrMG43g==
+	t=1796719551;
+	b=2tLm+VIqFziZXzMCXDdyNeVCsayV8L8It8g0gNJYDP0T53Omzls4I8UogIVGR9Fd2K59
+	 DcPiFjQJsYDKbY7ibSFQhcO/ACBW54LmbJrOGpNLuhEOjJjMx2HB1Ey/nuAgEQ8t8f4Uj
+	 HTvF0rfSlndngG92NBSdIIRZua90AI0KTujRhre01LnEKHLZTqDJAvQ0MDkWnWu1ZP+Dn
+	 JZQYcIBY9S1P3b9VPJQsRWZW775lH5OZAeSGe2MNP6HslTEAUVp3TkdFmkU1rh71H7OSZ
+	 pMXOn8z2AMWLZDP97x3HeV+zW3qZyoVu0/zD2aisi0tKMFr41dbMEuFaHi5vhuwm4sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719548;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=R8pX/0U3slMx28kpCKSM9hJOSpMcFhGkP+om56Pjapw=;
-	b=Rqg5+G/P8V9Xfa4qOaYz2nRNI0XiHRN7klQuMqhURxwQcki2HBKRgO52SxAv+p4S/civ
-	 /jx7D9BsuhCffHtbjAwkBJ1BnSp8RMFv+cM3l8jpgHs0C4OUMdOJWYPB1o8p95JkpHl2R
-	 VLcqHroFaEhnhcJfEaC7UsiYPWJVLQuXtXqwsnLPor8jPny3u277hpNFGYKVBEOoGT4Og
-	 0BnNnUXJTObdFtQgfX0Lc7f9RT/pPZNUfaUmV4+aN6eyFUsIY4tRakStt+hAgedbC6q+a
-	 BVMHw2biEnkznsKTJcd6vfc867wJucAgBj+/g4rJQXOGcmA8pNw1Y/2E9TTzzT1GibQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719551;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ZlFZRJvzrQNybn7joXjn55W1qhjcn/5bUt2gdcr4LaE=;
+	b=sO1dgJKwNILRfqc1SihdjDs+o72BlDCirGy41b+3R3J8iZyAMAGsOt3VtnEsg07PU3ga
+	 09BWFS2lSavD+MnehBm88nXZmAZpTaXeOLj7TtSrsCmKldqbIvOgPZji73PmhfJVfakng
+	 l2pWO4QEkXL18sKeUNnh1RxIFVK9zTGbHziCr3xqbesF87V98JTjHnrKiPP9DKMHVeBuZ
+	 cJKLlVR2ig676E4zWj6bYyVOOHWwjzfVL7LqeWsCFLHKlmTMHw2URydXvQM4dNbaq7Pfc
+	 byXGJL8sziv4zLALiAHdFEkiRmb8VT9arFwnbPOex22RongltpL/9k5polmjKJZ8yNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Imb95y4I;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ez8f7spI;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D1F606A31D;
-	Tue,  8 Dec 2026 08:45:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 103EE606A31D;
+	Tue,  8 Dec 2026 08:45:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 103EE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Imb95y4I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D14E81F00936;
-	Tue,  8 Dec 2026 08:45:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796719548;
-	bh=R8pX/0U3slMx28kpCKSM9hJOSpMcFhGkP+om56Pjapw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Imb95y4INmM7Tw7ypq0l37VCki7LtQgWMAmRv8ZGEcrLkL0Hf5iP1w+k0Hi7W8xwq
-	 2JiSd2z0jOKsMiGx+TDGBfXJ+5VaLuurETJlfE/0bNgatFhoFZIpmRbDoXm4ISXnA8
-	 Srsivst9TfWSEBVsrYVLFKCGFavGh70EpDHvcmRu2+PV0TiLZnf6Y5FM1ubdEIPdDj
-	 0+85WkLbykOX91KVpn4Nqr9+WMLPr6Rs/Ku30/3dou0YIVU9+ObuEmhq5teiKhiRvt
-	 HpA0jfVyel0NaK7O32rPHQ9a9IDWmdpCkFB9/CUJlMqgVDZTnsO5nYqoBxr0YDZGtw
-	 fvLDtmo1DCVMA==
-Message-ID: <sashiko-outbox-256005@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 09/15] irqchip/riscv-aplic, hotplug: Update name &
- callbacks to match their hotplug states
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?U3JpdmF0c2EgUy4gQmhhdCAoTWljcm9zb2Z0KQ==?= <srivatsa@csail.mit.edu>
-Cc: linux-leds@vger.kernel.org, linux-perf-users@vger.kernel.org, linux-s390@vger.kernel.org, lee@kernel.org, wsa+renesas@sang-engineering.com, "Heiko
- Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261208-fix-cpuhp-state-names-v2-9-c358f263e6de@csail.mit.edu>
-References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
- <20261208-fix-cpuhp-state-names-v2-9-c358f263e6de@csail.mit.edu>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ez8f7spI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796719552; x=1828255552;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=ZlFZRJvzrQNybn7joXjn55W1qhjcn/5bUt2gdcr4LaE=;
+  b=Ez8f7spIotHsSXJJqX4bEAKhNVkTb584AYH2c9wNtIodnaKNhITEjYn+
+   9r2pf1NvH7+PjpsKKeQLoQl1eI9JgtvwAEleT/LRiP195tPtoMsXd5GUZ
+   utt/un1Zn68Y1d4lypZyh5fWsb93HIxuJZqT5PzZf0II9yVELtvVQHaby
+   8e/HEkZoIbiR9VqcGrCmSL+cgaQd01zxHULwKh1LtLk7A/Z3W+TAqVtlL
+   bGo8RCkxHEtmNaQWEWgfZbdOSSo1TPM0g9h2McM/zY/Dn5TzIIv9O7Xxs
+   XshQmkN24htD2y2oBfqatBRbKScKF6YHKB/CMJSm1Cz5PMnYzWzM21RA3
+   Q==;
+X-CSE-ConnectionGUID: arEsKFZHQiiuBNKlbjFnoA==
+X-CSE-MsgGUID: 1nrhIaVVRk20X/aeksaJOA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5657618"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5657618"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:45:51 -0800
+X-CSE-ConnectionGUID: Ufpwr8z3SbafcrLJliwvoA==
+X-CSE-MsgGUID: TQCHEdsoR7aAawfweydoeA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="14932953"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:45:47 -0800
+Message-ID: <715024ae-5997-4645-9fd7-a29819653d35@linux.intel.com>
+Date: Tue, 8 Dec 2026 16:45:44 +0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -63,85 +72,77 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 08:45:47 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 09/12] perf/x86/intel/uncore: Fix SKX/SNR/ICX PCI extended
+ umask truncation
+To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
+Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org
+References: <20261205032253.258646-1-zide.chen@intel.com>
+ <20261205032253.258646-10-zide.chen@intel.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261205032253.258646-10-zide.chen@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] irqchip/riscv-aplic: wrong-direction fix retains
-  CPUHP_AP_ONLINE_DYN
---
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 
-commit 879550a0c5a5adb15866c4a175801c4dc751d2c8
-Author: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 
-irqchip/riscv-aplic, hotplug: Update name & callbacks to match their hotplu=
-g states
-
-This commit renames the RISC-V APLIC direct-mode CPU hotplug state string
-and its startup and teardown callbacks to online/offline to match its
-CPUHP_AP_ONLINE_DYN registration.
-
-> diff --git a/drivers/irqchip/irq-riscv-aplic-direct.c b/drivers/irqchip/i=
-rq-riscv-aplic-direct.c
-> index bfd11a8843164..2b58db452824e 100644
-> --- a/drivers/irqchip/irq-riscv-aplic-direct.c
-> +++ b/drivers/irqchip/irq-riscv-aplic-direct.c
-> @@ -181,7 +181,7 @@ void aplic_direct_restore_states(struct aplic_priv *p=
-riv)
->  		aplic_idc_set_delivery(per_cpu_ptr(&aplic_idcs, cpu), true);
->  }
-> =20
-> -static int aplic_direct_dying_cpu(unsigned int cpu)
-> +static int aplic_direct_cpu_offline(unsigned int cpu)
+On 12/5/2026 11:22 AM, Zide Chen wrote:
+> {icx,skx}_uncore_upi and {icx,snr}_uncore_m2m set event_mask_ext, but
+> the callbacks snbep_uncore_pci_{enable,disable}_event() only write the
+> lower config dword. As a result, extended umask bits are silently
+> dropped on enable and left uncleared on disable.
+>
+> For example, on Ice Lake Server, the UNC_M2M_IMC_READS.TO_PMM event
+> (event=0x37, umask=0x0720) loses its filter, and the hardware counts
+> all reads instead of only PMM reads:
+>
+>   # perf stat -a -e uncore_m2m_0/event=0x37,umask=0x0720/ -- sleep 1
+>
+> Use uncore_pci_{write,clear}_event_ctl() to program and clear the upper
+> dword at config_base + 4.
+>
+> Writing 0 to the lower dword on disable stops the counter by clearing
+> the enable bit (bit 22), matching generic discovery and other uncore
+> disable callbacks.
+>
+> Fixes: cd34cd97b7b4 ("perf/x86/intel/uncore: Add Skylake server uncore support")
+> Fixes: 210cc5f9db7a ("perf/x86/intel/uncore: Add uncore support for Snow Ridge server")
+> Fixes: 2b3b76b5ec67 ("perf/x86/intel/uncore: Add Ice Lake server uncore support")
+> Signed-off-by: Zide Chen <zide.chen@intel.com>
+> ---
+>  arch/x86/events/intel/uncore_snbep.c | 8 ++------
+>  1 file changed, 2 insertions(+), 6 deletions(-)
+>
+> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
+> index 0b8057d142c1..3f6fd636829a 100644
+> --- a/arch/x86/events/intel/uncore_snbep.c
+> +++ b/arch/x86/events/intel/uncore_snbep.c
+> @@ -604,18 +604,14 @@ static void snbep_uncore_pci_enable_box(struct intel_uncore_box *box)
+>  
+>  static void snbep_uncore_pci_enable_event(struct intel_uncore_box *box, struct perf_event *event)
 >  {
->  	if (aplic_direct_parent_irq)
->  		disable_percpu_irq(aplic_direct_parent_irq);
-> @@ -189,7 +189,7 @@ static int aplic_direct_dying_cpu(unsigned int cpu)
->  	return 0;
+> -	struct pci_dev *pdev = box->pci_dev;
+>  	struct hw_perf_event *hwc = &event->hw;
+>  
+> -	pci_write_config_dword(pdev, hwc->config_base, hwc->config | SNBEP_PMON_CTL_EN);
+> +	uncore_pci_write_event_ctl(box, hwc, hwc->config | SNBEP_PMON_CTL_EN);
 >  }
-> =20
-> -static int aplic_direct_starting_cpu(unsigned int cpu)
-> +static int aplic_direct_cpu_online(unsigned int cpu)
+>  
+>  static void snbep_uncore_pci_disable_event(struct intel_uncore_box *box, struct perf_event *event)
 >  {
->  	if (aplic_direct_parent_irq) {
->  		enable_percpu_irq(aplic_direct_parent_irq,
-> @@ -314,9 +314,9 @@ int aplic_direct_setup(struct device *dev, void __iom=
-em *regs)
->  			 * interrupt on all CPUs
->  			 */
->  			cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
-> -					  "irqchip/riscv/aplic:starting",
-> -					  aplic_direct_starting_cpu,
-> -					  aplic_direct_dying_cpu);
-> +					  "irqchip/riscv/aplic:online",
-> +					  aplic_direct_cpu_online,
-> +					  aplic_direct_cpu_offline);
->  		}
->  	}
-
-[Severity: High]
-Should this move the APLIC direct-mode hotplug registration to a static
-starting state instead of keeping CPUHP_AP_ONLINE_DYN?
-
-On CPU offline, CPUHP_AP_ONLINE_DYN teardown masks RV_IRQ_EXT via
-disable_percpu_irq() while the outgoing CPU is still online and targeted by
-wired APLIC interrupts.  External IRQs are not migrated off that CPU until
-CPUHP_TEARDOWN_CPU -> __cpu_disable() -> irq_migrate_all_off_this_cpu().
-
-Across all intervening online teardown states, wired APLIC interrupts routed
-to the outgoing CPU cannot be delivered, risking I/O stalls or CPU hotplug
-deadlocks.
-
-Symmetrically, on CPU online, smp_callin() marks the CPU online and
-CPUHP_AP_IRQ_AFFINITY_ONLINE restores managed affinities before
-CPUHP_AP_ONLINE_DYN unmasks RV_IRQ_EXT, allowing interrupts to be routed to
-a CPU that cannot yet receive them.
-
-Keeping CPUHP_AP_ONLINE_DYN also consumes a slot from the finite dynamic
-state pool.  Like irq-sifive-plic.c (CPUHP_AP_IRQ_SIFIVE_PLIC_STARTING),
-adding a static CPUHP_AP_IRQ_RISCV_APLIC_STARTING state would fix the
-hotplug ordering.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-fix-cpuhp-=
-state-names-v2-0-c358f263e6de@csail.mit.edu?part=3D9
+> -	struct pci_dev *pdev = box->pci_dev;
+> -	struct hw_perf_event *hwc = &event->hw;
+> -
+> -	pci_write_config_dword(pdev, hwc->config_base, hwc->config);
+> +	uncore_pci_clear_event_ctl(box, &event->hw);
+>  }
+>  
+>  static u64 snbep_uncore_pci_read_counter(struct intel_uncore_box *box, struct perf_event *event)
