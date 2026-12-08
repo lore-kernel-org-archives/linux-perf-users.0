@@ -1,49 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=142.0.186.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796708924;
-	b=RgyCYRCLyDSoiO97WQVIqRiM8XEOlCwnqgpgXlCcH2TPK9POhdZZiB0B9EG4cdm+rHT9
-	 CCC/ifvGDpSQeVSx0JcrguUhKhR11XyHMvR2+ZXc2hSxFuOLVgyHo1eCBTZmmAqeoeM50
-	 ie4lw10Pp+KBsNXm+kUG2iosIT7N2D3qoUVRHqEo614WdYG8ZHYD+uiNYiDkjqomMzkuq
-	 tIpp2KRF7yHJVSQDGGcj1dB+D7+Mn7w2YDAyEgsJZ+fKls9gr9LPipGCSyio3DQUqNw44
-	 dvZZ/1Trf8oaBRxIZHYilEc6xOTCenBjK3fjreCMnCNny7CRmyoJEjOHDbOCA/0lhXw==
+	t=1796710871;
+	b=WRHnlOuUEZnJJ0C4UWRot5NIAC0f7zxzdsUjEllfcZsp0/rhh6o4tidZp0mcIiImtJu+
+	 Yu74hNBHpJsdrAKEk1WyaFa4/GHp+no6nXuVsE/uCvNZ8RzbSm7jrkN6UNmZ/taW+Cn13
+	 6k1h3C7cmr7DeOUpMUNz9ltg/D1w5fmgGfVbcE4/tIuQPZd64NU0fvHszla/cUm8Cybb+
+	 IMdQGt2BfvFAxZWtNDks3Vb5+sgKGKDYQv0UiqOWj8XmNt6XLNhz+q/dSkTht5drXYgq8
+	 eVJ5kjz0V3dNEJ9eTQLSCUqEr1Rv3l5eMp3J8BCrPYQNMOP5++guC/biM7x4q/bH1cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796708924;
-	h=DMARC-Filter:DKIM-Signature:X-Thread-Info:x-xsSpam:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ohMmi907JYugWjOy157q6ya0ZYbDspq2f/+TL0c8zpA=;
-	b=gZCpWMv8QoiwcUiS/h0iqdHr40q07ieNphRRC8QAdWHRVXMTZ3LkMr34U6Rri6CPpM3I
-	 VsGPu0n4DqeFtpQ3cALemcxwxi6KDSTv0woOGBH3ww+9xYCvvCd1X8yZbkN+STKT8MhSu
-	 C+r4aoB7ETG3RNnXCk1i6q4oljf6HtflM7HPyE0hgD2jrsw22KwOlshbcjfx4ird/aggy
-	 DtOENcAHKyYJCf9vMKyTNwYSzdsDg7gXk2evlx/OY1SAqpkOHOW1Sdne540M02rJj3xvh
-	 o6z1S2fTFm86OyW6ekGD1rkn+yhKCI4ea4oWMTCgbS7gqXQmW+QNyyd80zwUQXm5m0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796710871;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=XAFXnFy/FM6U33lL55KEobBL28xqpTeTT1qHZLo6iu0=;
+	b=n/B7J9Ff6ruM4837xK0wFya2cwZMmcJFnUppxz5OkZNDVgSq+v4B5vp3XrxGonuVd0tv
+	 o1BCWtqD6hzJWNUS54kbzTRo14Euc5Wqi18A5qKY1EVlkZ9b2G+Hv9/BJ210BCVeYndcE
+	 nGkqN5GPNZAsJ7BtsIp+hK5MJysQgr/Op61iSNhQBO8ToNskPNMItNDq1XSjmdgxNoh30
+	 UjKu2Vra3kaD4BcC6aYau6yIsvr/jRGUfWgq4rE+IXyJ+3tI2VbV/PQ+gE7SSXbL7cS7O
+	 epvJU9R/49Ami3hYfLkG58CgjAAgZiRvmR1l8LHU4/xJTDwgB8OaofvEHUPpVkIU2HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=nalramli.com;
-	spf=pass smtp.mailfrom=email-od.com;
-	dkim=pass header.d=email-od.com header.i=@email-od.com header.a=rsa-sha256 header.s=dkim header.b=HuusFVEB;
-	arc=none smtp.remote-ip=142.0.186.134
-Received: from s1-ba86.socketlabs.email-od.com (s1-ba86.socketlabs.email-od.com [142.0.186.134])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nb0T5dJi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29B63606A32F
-	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 05:48:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29B63606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=nalramli.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=email-od.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69959606A686;
+	Tue,  8 Dec 2026 06:21:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=email-od.com header.i=@email-od.com header.a=rsa-sha256 header.s=dkim header.b=HuusFVEB
-DKIM-Signature: v=1; a=rsa-sha256; d=email-od.com;i=@email-od.com;s=dkim;
-	c=relaxed/relaxed; q=dns/txt; t=1796708924; x=1799300924;
-	h=content-transfer-encoding:content-type:in-reply-to:content-language:references:cc:to:subject:from:mime-version:date:message-id:x-thread-info:subject:to:from:cc:reply-to;
-	bh=ohMmi907JYugWjOy157q6ya0ZYbDspq2f/+TL0c8zpA=;
-	b=HuusFVEBV7vfvCLTXz3H/vZtEIpAcVkXo8Jfpp/NipCYzO4/Vm0DDuLv/5fchITpskqIz5o2GU06UwAo5ros07LzVLVFJ+NAw7oBHbBDrHutdjJAUl2BapL24t49ATe2uHR5P9xiRCQXs0ckLG5MsUTV8Ra72Aq46vb41CKoxyM=
-X-Thread-Info: NDUwNC4xMi42MWIwNDAwMDBiZTkwM2UubGludXgtcGVyZi11c2Vycz12Z2VyLmtlcm5lbC5vcmc=
-x-xsSpam: eyJTY29yZSI6MCwiRGV0YWlscyI6bnVsbH0=
-Received: from [192.168.0.216] (unknown [67.149.241.172])
-	by nalramli.com (Postfix) with ESMTPSA id 9D9932CE0477;
-	Tue,  8 Dec 2026 00:48:35 -0500 (EST)
-Message-ID: <5c8bc905-601a-4deb-9d75-cd67b58a7b98@nalramli.com>
-Date: Tue, 8 Dec 2026 00:48:35 -0500
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nb0T5dJi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 031791F0092B;
+	Tue,  8 Dec 2026 06:21:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796710871;
+	bh=XAFXnFy/FM6U33lL55KEobBL28xqpTeTT1qHZLo6iu0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=nb0T5dJimXWOiFuijmEzsdseLA1ZrBLs++mkyM8t8U4W+Hwg/rQSfSEBkekpBW1wL
+	 Lj5fRrobrR3JNiA0euLjIcIc2JfjQDFWbkznw1uQwlp+JWZ8UucDYJpG2156Uiu77M
+	 Cl2Cerf3DFES4UIW2pNIxVt7ncHKmk1Vy2vqRZ3g=
+Date: Mon, 7 Dec 2026 22:21:09 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: "Nabil S. Alramli" <dev@nalramli.com>
+Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com,
+ vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
+ bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
+ kprateek.nayak@amd.com, david@kernel.org, liam@infradead.org,
+ vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, kees@kernel.org,
+ acme@kernel.org, namhyung@kernel.org, mark.rutland@arm.com,
+ alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com,
+ adrian.hunter@intel.com, james.clark@linaro.org, shuah@kernel.org,
+ oleg@redhat.com, elver@google.com, brauner@kernel.org, tglx@kernel.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [RFC mm/fs 0/1] mm, fs, fadvise: Introduce POSIX_FADV_PIN /
+ POSIX_FADV_UNPIN
+Message-Id: <20261207222109.2c2f9510f835a9840f11d3b6@linux-foundation.org>
+In-Reply-To: <20261207025825.1253994-1-dev@nalramli.com>
+References: <20261207025825.1253994-1-dev@nalramli.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -52,62 +65,30 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: "Nabil S. Alramli" <dev@nalramli.com>
-Subject: Re: [RFC mm/fs 0/1] mm, fs, fadvise: Introduce POSIX_FADV_PIN /
- POSIX_FADV_UNPIN
-To: "David Hildenbrand (Arm)" <david@kernel.org>, mingo@redhat.com,
- peterz@infradead.org, juri.lelli@redhat.com, vincent.guittot@linaro.org,
- dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
- mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
- liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com,
- kees@kernel.org, akpm@linux-foundation.org, acme@kernel.org,
- namhyung@kernel.org, mark.rutland@arm.com,
- alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com,
- adrian.hunter@intel.com, james.clark@linaro.org, shuah@kernel.org,
- oleg@redhat.com, elver@google.com, brauner@kernel.org, tglx@kernel.org
-Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261207025825.1253994-1-dev@nalramli.com>
- <2feb1e8b-792c-4696-9321-b4b1ec9ebf0a@kernel.org>
-Content-Language: en-US
-In-Reply-To: <2feb1e8b-792c-4696-9321-b4b1ec9ebf0a@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On 12/7/26 04:23, David Hildenbrand (Arm) wrote:
+On Sun,  6 Dec 2026 21:58:24 -0500 "Nabil S. Alramli" <dev@nalramli.com> wrote:
 
->> This is a request for comment on a patch that adds two new advices for
->> fadvise to allow a userspace application to pin certain pages in the cache.
-> Isn't this something that cache_ext would solve?
->
-> https://lpc.events/event/19/contributions/2165/
+> Under memory pressure, the page cache becomes a bottleneck and pages
+> constantly churn, leading to a major reduction in its benefits. Certain
+> userspace applications may have some intelligence regarding what pages are
+> important, and can help influence the decisions that the kernel makes to
+> improve performance in such a scenario.
+> 
+> For those situations, I would like to introduce two new advices to be used
+> with fadvise. With POSIX_FADV_PIN a userspace application can tell the
+> kernel to permanently keep certain pages in the cache, thus avoiding churn
+> on those specific pages.
 
-Hi David,
+There are obvious DoS issues with permitting unprivileged userspace to
+do this, presumably solvable by observing RLIMIT_MEMLOCK.
 
-Thank you for your feedback. I was not aware of cache_ext, so I reviewed
-the paper and I am reading up on it more.
+But isn't the simple answer to mmap the pagecache, mlock it then go to
+sleep?
 
-The cache_ext paper mentions fadvise hints not working as expected as a
-motivation for their approach. By Utilizing the new fadvise hints in the
-patch, we eliminate the frustration of the older hints not working.
+Turns out, there's an app for that ;)
 
-The cache_ext API is bpf, so in order to set the policy the applications
-would have to run a bpf program, directly manage folios, maintain their
-state information, and make eviction decisions. That is not needed with
-this patch. Since userspace programs natively interact with file offsets
-and sizes, rather than folios, the kernel patch approach might be more
-intuitive for the simple use case of keeping pages pinned in the cache.
-
-Furthermore, cache_ext is more of a callback model, where the kernel
-notifies bpf of events such as pages being added or needing to be
-evicted. On the other hand, this patch allows the application to inform
-the kernel proactively of pages to load and unload. This would remove
-the need to execute the bpf eviction logic under memory pressure, the
-kernel can make the decisions immediately.
-
-In your opinion, could there be room for cache_ext and this patch to co-
-exist? For simple use cases, an application can use the fadvise hints
-directly, and for more complex scenarios they can go with the bpf route?
-
+	apt install -y vmtouch
+	vmtouch -h
