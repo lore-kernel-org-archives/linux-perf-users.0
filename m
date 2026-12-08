@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763082;
-	b=BxXpvej1BFLZjoara4TZVzQcq//ui+IdRLN3ioeMDbwK87vunphz871VSLG+Ny+v5ZF9
-	 mg70JPnjHWm7QX7c+EY0UoqpPxKZ2ApHSEjCMUhjzX4N6w14su+CNy7sbsG4+/4ti3h+v
-	 AprSzyUy//R9G+L6KjyGraAkVtfoNdlsZMCxyh+PTfOccMiRO1yru5OZ+8lHgN6FBO2Ez
-	 A5N02psyj4PPQu28lPXXB9tSvxSkhOADmAV6Nc9gpNT7C2uIIrKuoxsW3wn2t5o4k8tfz
-	 y9szBSd5irgEXnwurDk4Vgz/nSD6sciUs7lXiPg43bx/sYP5x67ZNWu8L0redNzY19A==
+	t=1796763089;
+	b=zq3dQlL3A5wWGIFWNAxgjppBowPMow5xnooYBSoTMHkWgV8+LF8k//3xl8PWDnuTE7m2
+	 lyPZv5AeBmEx8AJv2vy1A3t3s6M5y5tIxqXqruYfuVhvAAREDo3xOe9Hs6NFbksAQUS9+
+	 mVcZ/Teopgq78TNpo0W2M7nxPH7Il23fl3JH1P+AEURv+oTlSJEs/ZscCUs0ICNqx8myT
+	 +53H9Pe3SxqK6a3sr4IBdxC2Zn7kG9u0iCW7SI8J0BETLQJk1kCZp1ZyUPQw9wsp4TGKU
+	 drD7daMzS3rVx2RmmxjovYGft4skXAp5WTymj2raN6ooQyfGtFZoAy60V2XFiynpHfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796763089;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=BVz2HsxC/7ujc04ele/aOv9Rv9SGDMjspV+BqH6VCb0=;
-	b=xHeGDPdNfH/0uyzFvYunVcfBDfNaz9U1yBjAtfblgMQ8LlZAmOZezz12q36JbEyj43Gt
-	 9OddQdxb0uitPUNTlKjUZmV+GXa8m1zOR3wbRd8vRxQuC/uWTkIV1cmaK1wNsvTv7g0Om
-	 PxTjFfaRYl3+qwzdFaJcPbddTuMCQGB8L5jF+ISsdB3vVVGuHnXSy/T0/qk3NbD8yMMNH
-	 Aibk6xJQCcWxz64wMC+/ib8d0CaHCJc36iv2Y+Y/4tFclH5V4gUx7B/ioxzO7wQzBJzyu
-	 7kS4hAxQ6OkiIuCdxwBoRFOcN/PtupFm3gA1M2FVaIgxtvakiY6H7xb3def5/goyPmA==
+	bh=Zf/KMja3GazGm4rfdv4oB0i2dPaIMgPBiaN++z83QoM=;
+	b=yQ7vUo0G/z+dlGbqIgypThvrrXPxUXTBQhyJqmQ/cAmtxKSP4f+7QG2FD03SIXpWPaMM
+	 xDgkr9Y3X1cQhVldWbM2Cx4zXbyTmhn6syrdobCZCStf3jpLFp9RwIHMFH1qxelAVNuxj
+	 vg349PFE5Vd4dv1j5zLoCM1OidXVqYkPEtiLQsEWxLxDoHsX6aQwarPK8buvTbr8/+8Ps
+	 xCr6wwraD6lcKowsFp1jH1I1xd/VhvkoZNUbJQx86Nz7fCBmr4L3g8bd9Eu8BPnfAAbfS
+	 XcJTjH/IldLXkf62M/gmzDlq2e7TWBIQrSQ01Gs1XeLQHUdifvUJ8nSUO6v2nzGMAWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=h0VYwVj8;
-	arc=none smtp.remote-ip=74.125.82.71
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QsLYl4q9;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E001606A334
-	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 20:51:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E001606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96668606A330
+	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 20:51:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96668606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=h0VYwVj8
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1383723dfddso374580c88.0
-        for <linux-perf-users@vger.kernel.org>; Tue, 08 Dec 2026 12:51:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QsLYl4q9
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386a65fca25so355307eec.0
+        for <linux-perf-users@vger.kernel.org>; Tue, 08 Dec 2026 12:51:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796763080; x=1797367880; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796763088; x=1797367888; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BVz2HsxC/7ujc04ele/aOv9Rv9SGDMjspV+BqH6VCb0=;
-        b=h0VYwVj8K8otJtOg3bBjaJSEymR3GsNtofeZ+Os40ZV/IQTZ2TAY1bzY4CoiMss/4Z
-         6zmzrmAOPit+H1s3BalIra4I9o6epvw8YlNDuAlMrTlQgrybcVsNHeJVLBbwUtdfYr2U
-         HwuxX4ImbDhgze/9bz8yQQnnfrmlX8D9A1anSZ8OCl8Z8iItyJyLKdoB9renOZM4w3I4
-         hbyvASIRomZb4HBKn0PPo8uXbmoZ6vSi9HsmCBCt3wvknnxElUw9yeJwOY5nzdZxxc9a
-         q1aJ6fW2hHqzSQavnIP1Y4HeIM0G5ruZX1tkzyM0MqiuWyjiIPgoYLKqYjsV67Gmn7Kw
-         aJag==
+        bh=Zf/KMja3GazGm4rfdv4oB0i2dPaIMgPBiaN++z83QoM=;
+        b=QsLYl4q9Uu9b38Gu1YpHy4sLXN5vEc34YP9cZm5fyBahblBJLcuOgA02N+oS1+sXmY
+         9R7Kf5PsqCDEa8X4wGnoiU5fMFhFL5zfYEVWzQBIB+24YFt2lqN8/t+4GdcXbtiGayFS
+         tCVd6pbCPNbqvdXu4tHxFFULcmEHKFJ3ONGsOqsYWfFLRfX8VmhcsYieGBSEYVOiyPvw
+         bIW34u1ITbR2FCk0BM9Mv8Y1lerDs6FW7o3zx1AcWSucatB8TJ1Ae98BUgwJ1IqmYahD
+         /HISwnfbqOBxTKbxIEghN6KrZv1Ru+DXGwQDegYeLvYvgJt7nQ1Xf8grE0ybFcLC/1QQ
+         Oh9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796763080; x=1797367880;
+        d=1e100.net; s=20260707; t=1796763088; x=1797367888;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BVz2HsxC/7ujc04ele/aOv9Rv9SGDMjspV+BqH6VCb0=;
-        b=mNivEFr/7JsgQyNxysO5FBIW24xJVylKCo7tFlGWY4PfSCVVkqkM09ZICHIxR6xlVK
-         ZfRGWthAj9e3965rL9Fq9SYp22MtOM7qHxmoiPsVp1lKYJmZy3SLoBdWcUesJCr473NK
-         IEYjm/9oKbiSUXP4fbgbyn9MeDPFxVd2UGK4VrlUqsxuvbm29omezyIvoBQUC3d2BmOV
-         Yi/0P8o0T2BspxmPySoqiXesirXdnE/pH44K5rT0vZ2zaR7FHwqchIB94bV/7Qlye2fq
-         qE4jm8NJamfUIsWdQARwXnXR2DISwC4yeGsrZ/Z56wKapqW1Mvlj/vTqbV/f5FUgacZe
-         F2Sg==
-X-Forwarded-Encrypted: i=1; AL+hErFV16aTXqdUh45G2SEmiMaB+wXvB3Jv0NbFJxJ1Xq7KWjGvH3wdfKG1+FfcWhkc77ixfrVSIXPV6db+4gbH/vS5@vger.kernel.org
-X-Gm-Message-State: APuU4Z8rjhYGDoioxvtgqlxSWQ7qpVdHJPFm4VGqyFsZ6olVt1VbFheR
-	Ylzk0RYaShNlA811yFSmMKwnHethGLt75LYi2s2TIIS6BU4tzVnxfEctGb6zhNoY0/ucKJRo7p5
-	m/bUjt76krQ==
-X-Received: from dlec15-n1.prod.google.com ([2002:a05:701b:428f:10b0:1b3:b4d2:9bba])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:282:10b0:147:8a40:cdf3
- with SMTP id a92af1059eb24-1b5fe845de1mr254942c88.24.1796763080225; Tue, 08
- Dec 2026 12:51:20 -0800 (PST)
-Date: Tue,  8 Dec 2026 12:48:51 -0800
+        bh=Zf/KMja3GazGm4rfdv4oB0i2dPaIMgPBiaN++z83QoM=;
+        b=cIMGm++Ae8DJKdggDeKlaRK42gMVLFvtDLVOWE0U2wsFyUz1G12z9cgEtSQP6eqmRu
+         +l4Rn2ULDwb8l7L7RXp50vArw3pnM8y2+4cP/kMcwvd5M++TvXRTcAIhC5R+PBekiYf0
+         cAsbrKBVKh4OSIyBYOQuVMjBdxLoLBepW/X0ij3rrNoaLSR62HfwtKGRI8sjys+z+abG
+         CBhZlXlTCCcdbaJxgsuKvvNZ7SlFQo54l9M4wWzJVQpLbQq4ufLL33xylhsP3+glJoDB
+         Y4YAGKul+AksrAlsEtrDydvobhqdN67yCpwM7ScV5xciPfhaVeFZlpjSPYodJA7tEOpe
+         uAww==
+X-Forwarded-Encrypted: i=1; AL+hErHu57l2fAkt1IQjrp56/4m01w2CIBjzrDbuN5al1aJ+SC/kdsb7nr8i2GjdsfNDS8Ewzg2j431tcw7fyAJsIZyW@vger.kernel.org
+X-Gm-Message-State: AB4q+uFN4kGcdFfNauca8wgFBZhH2vMQem7WdsKKMTPO0BWWnQ+Lm1io
+	3QqZ+9aB/sNnkzYfEelj591Jq9MVbbCA2uql1XmskxsMTRhPxyb9DWMWegA5rR5T0j/it4tamvC
+	sAd8UU9hCJw==
+X-Received: from dyaw20-n1.prod.google.com ([2002:a05:693c:4154:10b0:381:e4bb:7fb7])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:cf8d:b0:383:f646:9feb
+ with SMTP id 5a478bee46e88-389bc23be53mr535211eec.2.1796763087156; Tue, 08
+ Dec 2026 12:51:27 -0800 (PST)
+Date: Tue,  8 Dec 2026 12:48:53 -0800
 In-Reply-To: <20261208204900.2063768-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261208204900.2063768-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208204900.2063768-3-irogers@google.com>
-Subject: [PATCH v3 02/11] perf pmu-events: Ignore backup and non-event JSON
- files in metric.py
+Message-ID: <20261208204900.2063768-5-irogers@google.com>
+Subject: [PATCH v3 04/11] perf jevents: Support --gen-dir/--gen-manifest overlay
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -92,161 +91,145 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-LoadEvents() in metric.py scans model directories and their parent
-architecture tree for any filename ending in ".json". Editor lockfiles
-and backup files ending in ".json", such as Emacs dangling symlinks
-(".#cache.json"), hidden files (".cache.json"), multi-dot backups
-("cache.bak.json"), or git mergetool backups ("cache_BACKUP_*.json"),
-can crash LoadEvents() with FileNotFoundError or pollute the loaded
-event set. Likewise, metricgroups.json files contain JSON objects
-rather than event arrays, and leftover generated files
-(extra-metrics.json, extra-metricgroups.json, legacy-cache.json) do not
-define raw PMU events.
+Previously jevents.py required all checked-in and generated JSON files
+to live under a single starting_dir, forcing out-of-tree builds to copy
+over a thousand checked-in JSON and CSV files into $(OUTPUT) before
+generating pmu-events.c and pmu-events-string.c.
 
-Add reusable IsValidDirName() and IsValidJsonFilename() helpers along
-with _iter_event_dicts() to filter filenames, check os.path.isfile()
-before opening, verify parsed JSON is a list of dicts before reading
-event keys, and prune empty or dotted/hidden subdirectories during
-os.walk().
+Add optional --gen-dir, --gen-manifest, and repeatable --gen-file CLI
+options so generated JSON files can be overlaid directly from a
+separate output directory without copying checked-in sources:
+- Ignore leftover generated filenames (legacy-cache.json,
+  extra-metrics.json, extra-metricgroups.json) in starting_dir when
+  --gen-dir is supplied.
+- When --gen-manifest or --gen-file is given, read only listed files
+  from --gen-dir so stale files left over from earlier builds are
+  ignored, validating both architecture and parent directory components
+  via metric.IsValidDirName().
+- Standalone invocations without --gen-dir remain unchanged.
 
-Fixes: 6bd6c5ef6c7a ("perf jevents: Add load event JSON to verify and allow fallbacks")
-Fixes: e205952db771 ("perf jevents: Validate that all names given an Event")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/pmu-events/metric.py | 105 ++++++++++++++++++++++----------
- 1 file changed, 74 insertions(+), 31 deletions(-)
+ tools/perf/pmu-events/jevents.py | 79 ++++++++++++++++++++++++++++++--
+ 1 file changed, 75 insertions(+), 4 deletions(-)
 
-diff --git a/tools/perf/pmu-events/metric.py b/tools/perf/pmu-events/metric.py
-index f5d81eccd5c3..ed720e6453b0 100644
---- a/tools/perf/pmu-events/metric.py
-+++ b/tools/perf/pmu-events/metric.py
-@@ -6,13 +6,70 @@ import json
- import os
- import re
- from enum import Enum
--from typing import Dict, List, Optional, Sequence, Set, Tuple, Union
-+from typing import Any, Dict, Iterator, List, Optional, Sequence, Set, Tuple, Union
+diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jevents.py
+index 9a481d824a30..2e72f5a8fef9 100755
+--- a/tools/perf/pmu-events/jevents.py
++++ b/tools/perf/pmu-events/jevents.py
+@@ -2186,6 +2186,34 @@ def main() -> None:
+           'blocks indexed by (block_id << 16) | sub_offset (e.g. zlib,none)'
+       ),
+   )
++  ap.add_argument(
++      '--gen-dir',
++      type=dir_path,
++      default=None,
++      help=(
++          'Optional root directory of generated JSON files laid out in the '
++          'same <arch>/... hierarchy as starting_dir, overlaid without copying '
++          'checked-in source JSON files'
++      ),
++  )
++  ap.add_argument(
++      '--gen-manifest',
++      default=None,
++      help=(
++          'Optional file listing generated JSON paths relative to --gen-dir '
++          '(whitespace-separated); when given, only listed files are read '
++          'from --gen-dir so stale files are ignored'
++      ),
++  )
++  ap.add_argument(
++      '--gen-file',
++      action='append',
++      default=[],
++      help=(
++          'Generated JSON path relative to --gen-dir (may be repeated); '
++          'behaves like entries in --gen-manifest'
++      ),
++  )
+   ap.add_argument('arch', help='Architecture name like x86')
+   ap.add_argument('model', help='''Select a model such as skylake to
+ reduce the code size.  Normally set to "all". For architectures like
+@@ -2200,6 +2228,8 @@ such as "arm/cortex-a34".''',
+   ap.add_argument('output_file', nargs='?', default=None)
+   ap.add_argument('output_string_file', nargs='?', default=None)
+   _args = ap.parse_args()
++  if (_args.gen_manifest or _args.gen_file) and not _args.gen_dir:
++    ap.error('--gen-manifest and --gen-file require --gen-dir')
  
- all_pmus: Set[str] = set()
- all_events: Set[str] = set()
- experimental_events: Set[str] = set()
- all_events_all_models: Set[str] = set()
- 
-+# Generated JSON filenames written into the output tree rather than checked in.
-+GENERATED_JSON_NAMES = frozenset({
-+    'legacy-cache.json',
-+    'extra-metrics.json',
-+    'extra-metricgroups.json',
-+})
-+
-+# Backup files created by git mergetool end in .json and would otherwise look
-+# like valid topic tables.
-+_MERGETOOL_BACKUP_RE = re.compile(r'_(?:BACKUP|BASE|LOCAL|REMOTE)_\d+\.json$')
-+
-+
-+def IsValidDirName(name: str) -> bool:
-+  """Return True if a directory under arch/ should be traversed."""
-+  return bool(name) and '.' not in name
-+
-+
-+def IsValidJsonFilename(name: str, skip_generated: bool = False) -> bool:
-+  """Return True if filename looks like a PMU event/metric JSON table.
-+
-+  Skips hidden dotfiles (including Emacs '.#*' lockfiles), multi-dot backup
-+  copies (e.g. 'cache.bak.json', 'cache.orig.json'), git mergetool backups,
-+  and optionally generated filenames when scanning checked-in sources.
-+  """
-+  if name.startswith('.') or not name.endswith('.json'):
-+    return False
-+  if name.count('.') != 1 or _MERGETOOL_BACKUP_RE.search(name):
-+    return False
-+  if skip_generated and name in GENERATED_JSON_NAMES:
-+    return False
-+  return True
-+
-+
-+def _is_valid_event_json(filename: str) -> bool:
-+  """Return True if filename is a checked-in PMU event JSON table."""
-+  return (IsValidJsonFilename(filename, skip_generated=True) and
-+          not filename.endswith('metricgroups.json'))
-+
-+
-+def _iter_event_dicts(directory: str, filename: str) -> Iterator[Dict[str, Any]]:
-+  """Yield event dicts from a valid checked-in event JSON file."""
-+  path = os.path.join(directory, filename)
-+  if not (_is_valid_event_json(filename) and os.path.isfile(path)):
-+    return
-+  try:
-+    with open(path, encoding="utf-8") as f:
-+      data = json.load(f)
-+  except json.decoder.JSONDecodeError:
-+    # Ignore partially written JSON files if present.
-+    return
-+  if not isinstance(data, list):
-+    return
-+  for x in data:
-+    if isinstance(x, dict):
-+      yield x
-+
-+
- def LoadEvents(directory: str) -> None:
-   """Populate a global set of all known events for the purpose of validating Event names"""
-   global all_events
-@@ -25,38 +82,24 @@ def LoadEvents(directory: str) -> None:
-       "instructions",
+   if _args.output_file:
+     _args.output_file = open(_args.output_file, 'w', encoding='utf-8')
+@@ -2254,7 +2284,8 @@ struct pmu_table_entry {
+       arch: collections.defaultdict(dict) for arch in archs
    }
-   for file in os.listdir(os.fsencode(directory)):
--    filename = os.fsdecode(file)
--    if filename.endswith(".json"):
--      try:
--        with open(f"{directory}/{filename}", encoding="utf-8") as f:
--          for x in json.load(f):
--            if "Unit" in x:
--              all_pmus.add(x["Unit"])
--            if "EventName" in x:
--              all_events.add(x["EventName"])
--              if "Experimental" in x and x["Experimental"] == "1":
--                experimental_events.add(x["EventName"])
--            elif "ArchStdEvent" in x:
--              all_events.add(x["ArchStdEvent"])
--      except json.decoder.JSONDecodeError:
--        # The generated directory may be the same as the input, which
--        # causes partial json files. Ignore errors.
--        pass
-+    for x in _iter_event_dicts(directory, os.fsdecode(file)):
-+      if "Unit" in x:
-+        all_pmus.add(x["Unit"])
-+      if "EventName" in x:
-+        all_events.add(x["EventName"])
-+        if "Experimental" in x and x["Experimental"] == "1":
-+          experimental_events.add(x["EventName"])
-+      elif "ArchStdEvent" in x:
-+        all_events.add(x["ArchStdEvent"])
-   all_events_all_models = all_events.copy()
--  for root, _, files in os.walk(directory + ".."):
-+  for root, dirs, files in os.walk(directory + ".."):
-+    dirs[:] = [d for d in dirs if IsValidDirName(d)]
-     for filename in files:
--      if filename.endswith(".json"):
--        try:
--          with open(f"{root}/{filename}", encoding="utf-8") as f:
--            for x in json.load(f):
--              if "EventName" in x:
--                all_events_all_models.add(x["EventName"])
--              elif "ArchStdEvent" in x:
--                all_events_all_models.add(x["ArchStdEvent"])
--        except json.decoder.JSONDecodeError:
--          # The generated directory may be the same as the input, which
--          # causes partial json files. Ignore errors.
--          pass
-+      for x in _iter_event_dicts(root, filename):
-+        if "EventName" in x:
-+          all_events_all_models.add(x["EventName"])
-+        elif "ArchStdEvent" in x:
-+          all_events_all_models.add(x["ArchStdEvent"])
  
+-  def scan_arch_tree(arch: str, path: str, parents: Tuple[str, ...]) -> None:
++  def scan_arch_tree(arch: str, path: str, parents: Tuple[str, ...],
++                     skip_generated: bool) -> None:
+     """Populate arch_std_files and arch_model_files from a directory tree."""
+     assert _args is not None
+     for item in sorted(os.scandir(path), key=lambda e: e.name):
+@@ -2264,15 +2295,55 @@ struct pmu_table_entry {
+         next_parents = parents + (item.name,)
+         if len(next_parents) > 4 or not _parents_match_model(next_parents, _args.model):
+           continue
+-        scan_arch_tree(arch, item.path, next_parents)
+-      elif item.is_file() and metric.IsValidJsonFilename(item.name):
++        scan_arch_tree(arch, item.path, next_parents, skip_generated)
++      elif item.is_file() and metric.IsValidJsonFilename(
++          item.name, skip_generated=skip_generated):
+         if len(parents) == 0:
+           arch_std_files[arch][item.name] = item.path
+         elif len(parents) <= 4:
+           arch_model_files[arch][parents][item.name] = item.path
  
- def CheckPmu(name: str) -> bool:
++  skip_src_generated = bool(_args.gen_dir)
+   for arch in archs:
+-    scan_arch_tree(arch, f'{_args.starting_dir}/{arch}', ())
++    scan_arch_tree(arch, f'{_args.starting_dir}/{arch}', (), skip_src_generated)
++
++  if _args.gen_dir:
++    if _args.gen_manifest or _args.gen_file:
++      gen_rel_paths: list[str] = []
++      if _args.gen_manifest:
++        with open(_args.gen_manifest, encoding='utf-8') as f:
++          gen_rel_paths.extend(f.read().split())
++      gen_rel_paths.extend(_args.gen_file)
++      for raw_rel in gen_rel_paths:
++        rel_path = raw_rel.strip().replace('\\', '/')
++        if not rel_path:
++          continue
++        parts = rel_path.split('/')
++        if len(parts) < 2:
++          raise ValueError(f"Invalid generated JSON relative path '{rel_path}'")
++        arch = parts[0]
++        if not metric.IsValidDirName(arch):
++          raise ValueError(f"Invalid generated JSON architecture in '{rel_path}'")
++        if arch not in arch_model_files:
++          continue
++        parents = tuple(parts[1:-1])
++        if any(not metric.IsValidDirName(p) for p in parents):
++          raise ValueError(f"Invalid generated JSON directory in '{rel_path}'")
++        filename = parts[-1]
++        if not metric.IsValidJsonFilename(filename):
++          continue
++        full_path = os.path.join(_args.gen_dir, rel_path)
++        if not os.path.isfile(full_path):
++          raise FileNotFoundError(f"Missing generated JSON file '{full_path}'")
++        if len(parents) == 0:
++          arch_std_files[arch][filename] = full_path
++        elif len(parents) <= 4 and _parents_match_model(parents, _args.model):
++          arch_model_files[arch][parents][filename] = full_path
++    else:
++      for arch in archs:
++        gen_arch_path = f'{_args.gen_dir}/{arch}'
++        if os.path.isdir(gen_arch_path):
++          scan_arch_tree(arch, gen_arch_path, (), skip_generated=False)
+ 
+   import concurrent.futures
+   tasks: list[Tuple[str, str]] = []
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
