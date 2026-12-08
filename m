@@ -1,51 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.135.140.105
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720193;
-	b=OYzIQ11GHIUo3zJkkzo+3vexrlDWnoUzKBkWSe7CWsexaSbMANs8JY9VNk1begcNnZuk
-	 ObaBd+O77HCFiVMnhySgtF4LaTxRtCE6FqqrP78XR900LigS48GwRJKwvYmLDDn83Ek8t
-	 aXzoIXtQguvc7ESLbXbmSGz2e6OLOp4bO9/OCGj8ikARKhnI++NFnlNiEEs2ZvsmWpR/3
-	 QjVaO6BZUt+CYercQxNd4h+o86vRXwJvZdJAYoZ+K9aND+8r1je9J7n5fIl3iWqRYCDsZ
-	 CLbcaH2/Yuh9w0i4KTQaZQSLtcC2+CcKFQyoGaC7zgSJFdW/tVpsNg/AFkQ1EC0NIRQ==
+	t=1796722617;
+	b=fRCtz4iYYO1ICbkflNXxFLOFE1GgrKRJf1jt4H7pnrj9gfHUFMMauQTbEJ5kO80DG9Sx
+	 3Af0rVEVQXzesYDMp7LzSkk4DYIP/heXANSoWmcv/LiCsaoJYlbNYeHopgJcSLg6owWH8
+	 p+SSe+PwvniIJc2yKXsbzqbcjZlg+mtvx8D6QuRc77fuJWt/tHcybVT3/299Eax0+fINU
+	 DDIyVf7ClNOMSRS7sBoCTgOuPzLzY1JjDnKnsFmRKqWepsSU7nsZy7mkzj+ps4MWeY1pl
+	 gUfLn9R5iOaYv4eSoOzhKbCOk3KWU6MduTAo/y4wCBPcX77z4tCs1HOCYYyN5PrqP2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720193;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=nnBtgAGz9ra7FGtGIuT5ij6DZl4p69eNOkxcYvyo7wc=;
-	b=xxgfcAY0c+lJ+r8X1eINynM8/YNa1I6mzTRhMmzLGI4wklGR5odeCURqek9i3yvY2r+l
-	 xLE1ozE2DzuwIPaMLQFunCHGQeiEx0nHyBV1G1uxbBK6B3doEbP6Goffv6ic+jNyKUMss
-	 S4nCJAs5kw0e6uKdQTm7fjUpgf2XQk23zL0c1DY3gtH61bgKoASXNYpmxI1pWJFo5CxVS
-	 vR7EB1aWurTZ8Z8EZrj2znBSI+EmqGIRD9EqahgLERiiJG34VzoJkcjNl0ljuDPFxptSR
-	 m9FDgnBp7o8K94z/5ToVC9/otyXo2fOqoxjMv2nXth3wADaSTB9nqROdfMP/MJLD4vA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796722617;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=iTlgVfSAdu8Ycx13PlM6IZ2rTY+HHXjYhWEXEW9v6XM=;
+	b=a17nlGNFmlnt3XBFG/ZmtgZbQrcHG96kS6n3dpcVxscUs8bMIbHPJLyhHuXEDc8IqkG3
+	 PHZpK9ZG24zYaJw/lQKleOip2OnhYaOrWWXfaDqecWzr3R30GmMd1QwY3kSrZdGUdtQ+E
+	 0JC6ZGdoPsTiRPoSsMPbZu6yM8LwkBFY8FW+bqVW2IO25t5LGFSx+MpWd2X353PtfCJhP
+	 JtgHOHsdg9E9N3Zx16hwjO2Q0NgmBKIKdr2M6+oNJMqErLa4y2sQkVLxsDF5Oh/kZxvUB
+	 oBgxpFuzYg+QT7+vEeKr7gQbihTRXt2TRaD+vLaAF27afpH/ocyzXAX1itEyAE/JUHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cjdns.fr;
-	spf=pass smtp.mailfrom=cjdns.fr;
-	dkim=pass header.d=cjdns.fr header.i=@cjdns.fr header.a=rsa-sha256 header.s=dkim header.b=SMgkIsvw;
-	arc=none smtp.remote-ip=5.135.140.105
-Received: from mail.cjdns.fr (mail.cjdns.fr [5.135.140.105])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=AEQLryEH;
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1252C606A31D;
-	Tue,  8 Dec 2026 08:56:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1252C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cjdns.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cjdns.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA70606A32D;
+	Tue,  8 Dec 2026 09:36:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABA70606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cjdns.fr header.i=@cjdns.fr header.a=rsa-sha256 header.s=dkim header.b=SMgkIsvw
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2D865731B39;
-	Tue,  8 Dec 2026 09:55:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cjdns.fr; s=dkim;
-	t=1796720182; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=nnBtgAGz9ra7FGtGIuT5ij6DZl4p69eNOkxcYvyo7wc=;
-	b=SMgkIsvwctuCP+gAQSaKHfzux4/Po3VW+2EcZXYeugGhpN5LHnq5ja+9kPLA6IfVxprRGm
-	E5UhvbZahSz35GNXGbQTRLT0nfD8F4U/MQMeyqXavgi4vlkVDvcKw0dlhrQIBMoBOfbSAA
-	4KKsToQvjRq6jTe36uk7wa3FJvGsqTdaTTfCUMMxb5f6caS8KOCRzfklZyxKZoMjVnCg+n
-	UPwWJ6dER2oXPlHq9/19kFKqNeH/aEIwUbNAR7Jgp5EgmZSJm/YhrzwgsZAho6NPj+Ayy/
-	d91yaIrnNN1uZmTQc7suSzWbbXkIkSPSqgko0yRTU9KS2/4U0oBkvAM0OqLKNg==
-Message-ID: <70b7e0cf-308d-44c6-9cc1-abe99233e795@cjdns.fr>
-Date: Tue, 8 Dec 2026 09:55:55 +0100
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=AEQLryEH
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=iTlgVfSAdu8Ycx13PlM6IZ2rTY+HHXjYhWEXEW9v6XM=; b=AEQLryEHSA9Bb9IvDH7HmU7RtO
+	Iofeb2B8PJpjGP5ESdT6BTFsD0HxBlBoptDoDftlHP/ujQ1Zzh+ETm8thMr9Wh54nKGGJjqYf8ZRx
+	JdmwLpfseeryBithjR03A6nkT7O323OY6f33/+50JfRe7fxk1FMXa/8fE0fTVXk5hSlThpCLzUowH
+	gAevPhS5kYPFESwpk4pFYh/tvKoXQvzj/hx0UJTuQ/Q9Zw8ucyT1rvlVjKxuszftfdEJzAZ/CNqw9
+	VasIulEo3ghZWGbvfisTZ4jzD7nPiYd+MQ83k8PAOur782pPdG25xiVT6oIkBzNxE910tDa3L70BB
+	cEex8HQQ==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xarct-00000008B9D-0h5Q;
+	Tue, 08 Dec 2026 09:36:47 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id E6D41300323; Tue, 08 Dec 2026 10:36:45 +0100 (CET)
+Date: Tue, 8 Dec 2026 10:36:45 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: yy d <dangyuyan0427@gmail.com>
+Cc: Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+	aisec@cuc.edu.cn
+Subject: Re: [BUG] perf/core: refcount_t underflow / UAF in
+ detach_task_ctx_data()
+Message-ID: <20261208093645.GT2668564@noisy.programming.kicks-ass.net>
+References: <CADCevRa+3A-b9_Ws1qzaXBpzpC5+o_ZbJ4MxUcK5GJ=3w8XYhg@mail.gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -55,126 +75,148 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH v2 04/15] clocksource/drivers, hotplug: Update name &
- callbacks to match their hotplug states
-To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
- Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
- Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
- Anup Patel <apatel@ventanamicro.com>,
- Conor Dooley <conor.dooley@microchip.com>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
- <tglx@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Herve Codina <herve.codina@bootlin.com>,
- Chris Packham <chris.packham@alliedtelesis.co.nz>,
- Markus Stockhausen <markus.stockhausen@gmx.de>,
- Sander Vanheule <sander@svanheule.net>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Christian Loehle <christian.loehle@arm.com>, Anup Patel
- <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
- James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
- =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
- Sumit Garg <sumit.garg@kernel.org>, Andrew Morton
- <akpm@linux-foundation.org>, Zqiang <qiang.zhang@windriver.com>,
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>,
- Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
- linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
- coresight@lists.linaro.org, linux-leds@vger.kernel.org,
- op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
- linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
- Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
- Saurabh Sengar <ssengar@linux.microsoft.com>,
- Thara Gopinath <tgopinath@linux.microsoft.com>
-References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
- <20261208-fix-cpuhp-state-names-v2-4-c358f263e6de@csail.mit.edu>
-Content-Language: en-US
-From: Caleb James DeLisle <cjd@cjdns.fr>
-In-Reply-To: <20261208-fix-cpuhp-state-names-v2-4-c358f263e6de@csail.mit.edu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CADCevRa+3A-b9_Ws1qzaXBpzpC5+o_ZbJ4MxUcK5GJ=3w8XYhg@mail.gmail.com>
 
-
-On 08/12/2026 09:17, Srivatsa S. Bhat (Microsoft) wrote:
-> The EcoNet, NXP PIT, NXP STM and Renesas RZ/N1 timer drivers register
-> CPUHP_AP_ONLINE_DYN states but name them using the ':starting' suffix.
-> Conversely, the Realtek Otto timer labels
-> CPUHP_AP_REALTEK_TIMER_STARTING with an ':online' suffix.
->
-> Use ':online' for the ONLINE states and ':starting' for the STARTING
-> state, as documented in Documentation/core-api/cpu_hotplug.rst. This
-> makes the hotplug state names describe the actual callback execution
-> sections.
->
-> Also, rename the registered CPU hotplug startup and teardown callbacks
-> to match the states that they are associated with.
->
-> No functional change intended, except for the update to the name string,
-> which gets reflected in sysfs output and instrumentation.
->
-> Reviewed-by: Herve Codina <herve.codina@bootlin.com>
-> Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+On Tue, Dec 08, 2026 at 12:25:43PM +0800, yy d wrote:
+> Hi perf/core maintainers,
+> 
+> While fuzzing upstream Linux v7.4-rc6 with Syzkaller, we hit a reliably
+> reproducible refcount_t underflow / use-after-free triggering a kernel BUG
+> in detach_task_ctx_data() (kernel/events/core.c:5590).
+> 
+> The issue reproduces within ~2 seconds on a clean v7.4-rc6 kernel
+> (292ac9b693fa "Linux 7.4-rc6"), and the affected code in
+> kernel/events/core.c is identical and still unfixed in linux-next
+> (next-20261204, 29beb21c21ad).
+> 
 > ---
->   drivers/clocksource/timer-econet-en751221.c |  6 +++---
->   drivers/clocksource/timer-nxp-pit.c         |  6 +++---
->   drivers/clocksource/timer-nxp-stm.c         |  6 +++---
->   drivers/clocksource/timer-rtl-otto.c        |  2 +-
->   drivers/clocksource/timer-rzn1.c            | 10 +++++-----
->   5 files changed, 15 insertions(+), 15 deletions(-)
->
-> diff --git a/drivers/clocksource/timer-econet-en751221.c b/drivers/clocksource/timer-econet-en751221.c
-> index 1859335345b5..9faa54becba2 100644
-> --- a/drivers/clocksource/timer-econet-en751221.c
-> +++ b/drivers/clocksource/timer-econet-en751221.c
-> @@ -93,7 +93,7 @@ static int cevt_set_next_event(ulong delta, struct clock_event_device *dev)
->   	return 0;
->   }
->   
-> -static int cevt_init_cpu(uint cpu)
-> +static int cevt_cpu_online(uint cpu)
->   {
->   	struct clock_event_device *cd = &per_cpu(econet_timer_pcpu, cpu);
->   	u32 reg;
-> @@ -159,8 +159,8 @@ static int __init cevt_init(struct device_node *np)
->   	}
->   
->   	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
-> -			  "clockevents/econet/timer:starting",
-> -			  cevt_init_cpu, NULL);
-> +			  "clockevents/econet/timer:online",
-> +			  cevt_cpu_online, NULL);
->   	return 0;
->   
->   err_unmap_irq:
->
+> 1. Crash report (Linux 7.4.0-rc6, commit 292ac9b693fa)
+> ---
+> 
+> refcount_t: underflow; use-after-free.
+> ------------[ cut here ]------------
+> kernel BUG at lib/refcount.c:37!
+> Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+> CPU: 0 UID: 0 PID: 25207 Comm: syz.2.4259 Not tainted 7.4.0-rc6 #1 PREEMPT(full)
+> Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+> RIP: 0010:refcount_warn_saturate+0xb6/0x110 lib/refcount.c:37
+> Call Trace:
+>  <TASK>
+>  __refcount_sub_and_test include/linux/refcount.h:400 [inline]
+>  __refcount_dec_and_test include/linux/refcount.h:432 [inline]
+>  refcount_dec_and_test include/linux/refcount.h:450 [inline]
+>  detach_task_ctx_data+0x3ee/0x490 kernel/events/core.c:5590
+>  __detach_global_ctx_data+0x272/0x470 kernel/events/core.c:5613
+>  detach_global_ctx_data kernel/events/core.c:5629 [inline]
+>  detach_perf_ctx_data kernel/events/core.c:5642 [inline]
+>  __free_event+0xa04/0xc20 kernel/events/core.c:5807
+>  __free___free_event kernel/events/core.c:5850 [inline]
+>  perf_event_alloc.part.0+0x1ce4/0x4c50 kernel/events/core.c:13554
+>  perf_event_alloc kernel/events/core.c:14101 [inline]
+>  __do_sys_perf_event_open+0x71d/0x2ce0 kernel/events/core.c:14212
+>  do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+>  do_syscall_64+0x128/0x790 arch/x86/entry/syscall_64.c:89
+>  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>  </TASK>
+> 
+> ---
+> 2. Root cause analysis (kernel/events/core.c)
+> ---
+> 
+> (a) Race between perf_event_exit_task() and __detach_global_ctx_data():
+> 
+> In perf_event_exit_task() (lines 14925-14932), an exiting task detaches its
+> global perf_ctx_data without holding global_ctx_data_rwsem and without
+> clearing cd->global:
+> 
+>     /*
+>      * Detach the perf_ctx_data for the system-wide event.
+>      *
+>      * Done without holding global_ctx_data_rwsem; typically
+>      * attach_global_ctx_data() will skip over this task, but otherwise
+>      * attach_task_ctx_data() will observe PF_EXITING.
+>      */
+>     detach_task_ctx_data(task);
+> 
+> Concurrently, when the last global event is torn down (e.g., via
+> perf_event_alloc() error unwind -> __free_event() -> detach_perf_ctx_data()
+> -> detach_global_ctx_data() -> __detach_global_ctx_data() at lines
+> 5603-5616):
+> 
+>     for_each_process_thread(g, p) {
+>         cd = rcu_dereference(p->perf_ctx_data);
+>         if (cd && cd->global) {
+>             cd->global = 0;
+>             detach_task_ctx_data(p);
+>         }
+>     }
+> 
+> Because perf_event_exit_task() neither synchronizes with
+> __detach_global_ctx_data() nor atomically clears cd->global, both paths can
+> observe the same p->perf_ctx_data (with cd->global == 1) and both invoke
+> detach_task_ctx_data(p) for the single global reference, causing a
+> double-decrement of cd->refcount -> refcount_t underflow / UAF.
+> 
+> (b) Premature cd->global = 1 in attach_global_ctx_data() (lines 5528-5533):
+> 
+>     cd = rcu_dereference(p->perf_ctx_data);
+>     if (cd && !cd->global) {
+>         cd->global = 1;
+>         if (!refcount_inc_not_zero(&cd->refcount))
+>             cd = NULL;
+>     }
+> 
+> Here cd->global is set to 1 *before* refcount_inc_not_zero(&cd->refcount)
+> succeeds. If cd->refcount has already reached 0, cd->global remains 1 on
+> the dying object, allowing a subsequent __detach_global_ctx_data() pass to
+> decrement cd->refcount again.
 
-Regarding timer-econet-en751221.c
+perf_ctx_data can have two users:
 
+ - per task events
+ - per cpu events
 
-Acked-by: Caleb James DeLisle <cjd@cjdns.fr>
+task events count in cd->refcount
+cpu events count in global_ctx_data_ref,
+    which adds 1 to cd->refcount and marks this in cd->global
 
+global_ctx_data_rwsem is purely used to serialize cpu events. It is held
+in write for 0->1 or 1->0 transitions in attach_global_ctx_data() /
+detach_global_ctx_data() resp. and read in perf_event_alloc_task_data()
+<- perf_event_fork().
+
+So event creation does attach_perf_ctx_data(), event destruction does
+detach_perf_ctx_data().
+
+Task creation does perf_event_alloc_task_data(), but then task exit does
+detach_task_ctx_data(); *HOWEVER* on task exit we don't care about the
+refcount, the task goes away, therefore the data can go away
+unconditionally, irrespective of how many 'users' there are.
+
+Does this help?
+
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index b9053434ad0a..eb70aa9bd10c 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -5585,7 +5585,17 @@ detach_task_ctx_data(struct task_struct *p)
+ 
+ 	scoped_guard (rcu) {
+ 		cd = rcu_dereference(p->perf_ctx_data);
+-		if (!cd || !refcount_dec_and_test(&cd->refcount))
++		if (!cd)
++			return;
++
++		/*
++		 * When called from perf_event_exit_task(); the refcount is
++		 * immaterial; simply free the cd.
++		 */
++		if (p == current && p->flags & PF_EXITING)
++			break;
++
++		if (!refcount_dec_and_test(&cd->refcount))
+ 			return;
+ 	}
+ 
