@@ -1,92 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738166;
-	b=Bv3HeR0TgRe1266HlpUboUTAxvdmNYC9wAvR7KnrgJcfgQo4sonefNvcS/eewwvUQcQN
-	 PjAawd9+rFMJh1rEA4ZQ1lO/hYqyCfW49VLLMtoSnYbAXZ3Sm5byx18G5b1uovlrMSAVE
-	 lar0RFnrnMS3Ug1PPqmuR0M4giSkeoAmrUXpRVQ2XF1fj75Qb7mR3e9P+zueN63upj4GM
-	 b1F7kch3ebQEhd4JoIqojGf/sUxgXdhtaUw6RoRO4aBPlLTULnTv6y3tT7ZOg5VW7k7IX
-	 s4Fdh7VRsEaZ+C/9LoLICElhp2qEh4DZt/VOzAQLywiQAH4knmdOqulI23PDnJnfLKQ==
+	t=1796738337;
+	b=bWaSzIkaHkjnngxc2hZoS1mAujOZ9RLY20TundxJ2lZd/h9J074fIhkzsyzq5+sY8u9T
+	 /Md6P6b4HcDrId9edGVFDOJFGdCZ12oQSSfh+nlPTiRI+TVWF/E0rOmFITHMd01cYrd+V
+	 Qt20qFf5lDmCFzgpdterriFLQx0n0tYDYEtZtoAgz1SHcLPra7JYkxYScOD/Zad5XmDGR
+	 ENSjYBH9tEda/QWLDfxnoJD3StxNX6U0AN8qAiVBNuEXe0NpPNX1Ecx+cHR4iFij2EOQh
+	 OamL3qTPvhS1tGypYh/R4tsqmUg+eChsXlwzGOESXhtZ4gco/x3K7j+o/ZDLGkb6xFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738166;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=NhLbplxovrlW8nIfcgzbXDtec9Nsc8KSHT++1abHspA=;
-	b=EHsgcNzfqF7X0A8/Y/eq76JLijscAy76u+oGI7gzxR6DXx9RPIN/w0qUh6z8bwJIPu6t
-	 BjVAUKtycee51uzf+cEdBSdzqNrLaA+/9yvkKM1BIG0rPq1OMqWZdXfvstPJbuX9NVj1H
-	 /IfD1dc9CvgVQa93QaUxb/UAaBhzHAfSG8iNVODQg00NQfgIoBY2emSzJ9wW1QmIfmBOx
-	 4/RxHQVR02gyH92tku4/LETo/zmOkaXo92HChT8NpQpbmknQxcjN7h+9kJFqb0hAkmUor
-	 U4FBuZJYwSnuVysE8gTEdiOnbf+4jJVA4a0BdFMJJmqamWggxfkkExE++TJBnrZRapQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738337;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=f7QR7vgySx0sa4i+zGDXHaT95fouC9X4ex2r26glDCU=;
+	b=ip/RGqtgUqdWdOreNTxDPZjWYiffHo1v1aZOe83/5oPTErkA/O0GpofKDD84Uo8GyBOb
+	 owOf8hkdz7c9uhMuR62DbH+P1BusiyCvS2wH5h/cgQysdwcHd/6gsmXUlWW7skXrk9//z
+	 0Gj22i/At34bwibxqQXqOMqxxoO4ye/aeFwRSKjmwkVuVdArpY8fQy2LPwE5vzlHvBn5e
+	 mvZUVGU6nNNwSHo9QIn8UFqkwl+gDwNAmGCw2nyB9pfeTZYCHER+eoag3nTR8lFDbCgNM
+	 tkeZULdQpA9xVr0KH3MYP/bbAov7fwwAxHmpBkO9bMIjMr28F/IufBSHSYdGA78mKyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=h16fhfJo;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=VTDnN2jr;
+	arc=none smtp.remote-ip=113.46.200.221
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68C20606A68F;
-	Tue,  8 Dec 2026 13:56:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68C20606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA0C606A31D;
+	Tue,  8 Dec 2026 13:58:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DA0C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=h16fhfJo
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CUEwP848658;
-	Tue, 8 Dec 2026 13:56:05 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=NhLbpl
-	xovrlW8nIfcgzbXDtec9Nsc8KSHT++1abHspA=; b=h16fhfJo96awbOmUhY45+M
-	2ZwfQrAMhj4y8T1ojo8uP6bCNvmECg6h9sTEVCPcATlEwbyFACc0ZkddEM9V5JiW
-	6RiX3UQk7LQS/7CG/1s4DpFBBEUcltTzXnhpIsnZRZCu0p0zgR53V/v+2Z8h+HeI
-	aOttnafWsakda+sV25XUN5Z/ea5rTb2xu4MVuxVF2O8lUPfIhMNy15id5QFYuYUm
-	rCiPZjEZBFJnKSewVCEegLkBmp2yi/M3z8Dd124ZtUYqsetLWCJQya7HLilTgLJh
-	ODWMifn5E6tZt/a7xiKEQg5d+wfakjOQtloopy76sXbupfSIMhS91Z8Nh8ciYhRA
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78uanh8-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 13:56:05 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CYM2G4160099;
-	Tue, 8 Dec 2026 13:56:04 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6ghbg-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 13:56:04 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8Du2Fm459308
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 13:56:03 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 984EB58060;
-	Tue,  8 Dec 2026 13:56:02 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 762DE58062;
-	Tue,  8 Dec 2026 13:56:00 +0000 (GMT)
-Received: from osiris (unknown [9.68.29.29])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Tue,  8 Dec 2026 13:56:00 +0000 (GMT)
-Date: Tue, 8 Dec 2026 14:55:57 +0100
-From: Steffen Eiden <seiden@linux.ibm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andreas Grapentin <gra@linux.ibm.com>, kvm@vger.kernel.org,
-        linux-s390@vger.kernel.org, linux-perf-users@vger.kernel.org,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>
-Subject: Re: [PATCH 02/10] s390/sae: Add sae_entry and sae_exit symbols
-Message-ID: <20261208135557.248477-A-seiden@linux.ibm.com>
-References: <20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com>
- <20261204-host-irq-v1-2-a8387ee8a380@linux.ibm.com>
- <sashiko-outbox-249793@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=VTDnN2jr
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=f7QR7vgySx0sa4i+zGDXHaT95fouC9X4ex2r26glDCU=;
+	b=VTDnN2jrGPOVCZcY/Nb2Kmc7CmFho6ryPdX5ZAlOzvxMkfim4Cq3aHkwN//ODj2FHq4dib0nL
+	Oe7NDhH5qBOKKVKt6suB6eS1Fa9i2GypuE0j5GkbexnKpe2BkWyCLTUJI/P2rQI4P4xmnLWfFQ3
+	1Ug1Ky7AsSLTnXmILSe+WTM=
+Received: from mail.maildlp.com (unknown [172.19.163.104])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jkLBP34vKzRhRK;
+	Tue,  8 Dec 2026 21:57:17 +0800 (CST)
+Received: from whupemo200004.china.huawei.com (unknown [7.152.184.18])
+	by mail.maildlp.com (Postfix) with ESMTPS id D72EB4056E;
+	Tue,  8 Dec 2026 21:58:45 +0800 (CST)
+Received: from [10.67.120.233] (10.67.120.233) by
+ whupemo200004.china.huawei.com (7.152.184.18) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 8 Dec 2026 21:58:43 +0800
+Message-ID: <0124dd3e-5c6f-4ab7-ada8-7a0ddc3e001d@huawei.com>
+Date: Tue, 8 Dec 2026 21:58:42 +0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -96,76 +62,215 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/8] Enhance TLP packet decoder with field-level
+ parsing and versioning
+To: Suzuki K Poulose <suzuki.poulose@arm.com>
+CC: <rostedt@goodmis.org>, <mhiramat@kernel.org>,
+	<mathieu.desnoyers@efficios.com>, <corbet@lwn.net>,
+	<skhan@linuxfoundation.org>, <bhelgaas@google.com>, <yangyccccc@gmail.com>,
+	<jic23@kernel.org>, <john.g.garry@oracle.com>, <will@kernel.org>,
+	<james.clark@linaro.org>, <mike.leach@arm.com>, <leo.yan@linux.dev>,
+	<peterz@infradead.org>, <mingo@redhat.com>, <namhyung@kernel.org>,
+	<mark.rutland@arm.com>, <alexander.shishkin@linux.intel.com>,
+	<jolsa@kernel.org>, <irogers@google.com>, <adrian.hunter@intel.com>,
+	<wangyushan12@huawei.com>, <wuzongyu1@huawei.com>,
+	<linux-kernel@vger.kernel.org>, <linux-pci@vger.kernel.org>,
+	<linux-perf-users@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-doc@vger.kernel.org>, <linuxarm@huawei.com>,
+	<prime.zeng@hisilicon.com>, Arnaldo Carvalho de Melo <acme@kernel.org>
+References: <20260908140509.2485649-1-liusizhe5@huawei.com>
+ <aqB37YCMUYKodo3N@x2> <4019452b-b25f-4c17-bc5c-570a28782bf1@huawei.com>
+ <8b654253-c79d-46cf-9f80-220d36ec3226@arm.com>
+ <ca0fb25c-4942-4bda-99af-a052b83ea667@huawei.com>
+ <9103ff7f-41f9-463b-a235-64f8721ebf26@arm.com>
+From: Sizhe Liu <liusizhe5@huawei.com>
+In-Reply-To: <9103ff7f-41f9-463b-a235-64f8721ebf26@arm.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-249793@kernel.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA0NiBTYWx0ZWRfXyFCj8aF+2mdV
- A30wLOun2T2vSjeNq3zaLZMPkhJBkMhziS7gWl/7ntTV2afcnGwJiD8a6l4kOj/KXsO8dfcy1cg
- TXUonpAOach84ThFDXnY6nStGRG3HneTV6QcBX/RoTeCGePBBD+PS+Aj63uIMBYY9GkDfvccPK/
- Lvr1MH9T00UKp8grrqySQpUIiiJRfcPM89xU4r2aBETl1U8srfHxmk/egFjIqH4Juw7ju4Ls2+T
- icVe5Z2r/2weAWWCh9Gu7PtU41IpFvehpzjUKHebSzProGy8TKSUYX7IVSRYTQ1XOcY4pSszv/Z
- GsIpOXkWBKqKvrT/uOpnU2tYkSTKmi1yQJzqyo4tKob/dN9xiYy0yxw1TRzwDnBYjvRGZ/6nz77
- WqEyzVREavqUZsH5zfhQQx0zRa05/0pFHBQZNzqvp//K7qv/SUWdZSG990TSA0E1N2xqFi42arI
- uD2S3L7786iwFFBiD3A==
-X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b180c75 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=c92rfblmAAAA:8
- a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8 a=4ANxTvZMMa-l8Xs5_BoA:9 a=3ZKOabzyN94A:10
- a=wPNLvfGTeEIA:10 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-GUID: 86DJtfh7RDNgn4YLJZvkahPkDRdzQo-O
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA0NiBTYWx0ZWRfX1Kj4zvGZ1r3X
- mit+aqOeQr39mPT7Lv91oNbPrNhTHyzRAmQZHDvzSmNqEDVozyVUykYuKCySYW4AqPsYvqH2ofH
- 0EiPda8DbWXipexxE4fyJwCRXTYTiDM=
-X-Proofpoint-ORIG-GUID: 86DJtfh7RDNgn4YLJZvkahPkDRdzQo-O
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1011
- phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080046
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ whupemo200004.china.huawei.com (7.152.184.18)
 
-On Fri, Dec 04, 2026 at 12:30:49PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] KVM: s390: instrumentable virt_to_phys() in noinstr
->   arm_vcpu_enter_exit()
-> --
+
+On 2026/12/8 21:09, Suzuki K Poulose wrote:
+> On 05/12/2026 07:36, Sizhe Liu wrote:
+>> On 2026/12/1 0:03, Suzuki K Poulose wrote:
+>>> Hi Sizhe,
+>>>
+>>> On 11/09/2026 07:41, Sizhe Liu wrote:
+>>>> On 2026/9/9 5:02, Arnaldo Carvalho de Melo wrote:
+>>>>> On Tue, Sep 08, 2026 at 10:05:01PM +0800, Sizhe Liu wrote:
+>>>>>> The original hisi-ptt-decoder only prints raw hex values with
+>>>>>> generic field names for DW0/DW1/DW2/DW3, without classifying TLP
+>>>>>> types or decoding DW0/DW1/DW2/DW3 fields according to the hardware-
+>>>>>> defined packet format.
+>>>>>>
+>>>>>> This series enhances the HiSilicon PTT (PCIe Trace and Tuning) packet
+>>>>>> decoder in perf tool to provide detailed field-level parsing of TLP
+>>>>>> headers based on message type, and adds a versioning mechanism for
+>>>>>> backward compatibility both in hisi_ptt driver and perf tool.
+>>>>>
+>>>>> Series is sashiko clean by now, has a Reviewed-by, but it touches both
+>>>>> kernel and tools, I wouldn't have a problem if it was processed by whoever
+>>>>> maintains the kernel part.
+>>>>>
+>>>>> - Arnaldo
+>>>>>
+>>>>
+>>>> Hi Suzuki,
+>>>>
+>>>> The series is now Sashiko-clean and has Reviewed-by tags. It touches both
+>>>> driver and tools. Arnaldo is fine with the tools part. Would you mind
+>>>> reviewing the driver part and picking it up through your tree if it looks good?
+>>>>
+>>>> If there are any changes needed, please let me know.
+>>>>
+>>>> Link: https://lore.kernel.org/all/20260908140509.2485649-1- liusizhe5@huawei.com/
+>>>
+>>> I ran AI review and it came up with the following. Now, I am not an
+>>> expert on the topic, so take it with a pinch of salt. Please could
+>>> you take a look ?
+>>>
+>>> For patch "perf hisi-ptt: Add field-level parsing for header DW0/DW1/ DW2/DW3"
+>>>
+>>>
+>>> Under the documented TLP layout, MRd requests with TH=1 carry a steering tag in DW1’s low byte. Both new printers interpret this as byte enables. A synthetic request with DW1=0x123456a5 produces:
+>>>
+>>>       Tag<7:0> 56 Last DW BE a First DW BE 5
+>>>
+>>>       It should report ST<7:0> a5. I reproduced this with both trace formats. Related cases include MWr with TPH, where the tag field carries ST, and AtomicOp requests, whose byte-enable fields are reserved when TH is clear. The decoder needs to retain TH
+>>>       and select the appropriate interpretation. See PCIe 6.0, §2.2.7.1 (https://courses.cs.washington.edu/courses/cse470/26sp/ readings/PCI%20Express%20Base%20Specification%20Revision%206.0.pdf)
+>>>
+>> That's right, in non-flit mode, the mapping of ST[7:0] is different
+>> for Memory Requests. Per PCIe r7.0 sec 2.2.7.1.1 fig 2-43 and fig 2-44,
+>> The Steering Tag (ST[7:0]) reuses the Byte6 (Tag[7:0]) position
+>> in Memory Write Request Header; The ST[7:0] reuses the Byte7
+>> (Last DW BE & First DW BE) position in Memory Read, DMWr, and AtomicOP
+>> Request Headers.
+>>
+>> I think it's ok for this patch series, because there is a more general
+>> representation of Memory Request Headers, per PCIe r7.0 sec 2.2.7.1 fig 2-36
+>> and fig 2-37.
 > 
-> commit 155c5874ac9bbb93ac7fc196ae66f83afc0d9d94
-> Author: Steffen Eiden <seiden@linux.ibm.com>
 > 
-> s390/sae: Add sae_entry and sae_exit symbols
+> For the record, the agent generated this patch as a fix. Do you think
+> this is reasonable ?
 > 
-> This commit adds sae_entry and sae_exit boundary labels around the SAE
-> instruction in entry.S, exports sae_exit, and moves the sie_exit declaration
-> alongside sae_exit in asm/kvm_host.h.
 > 
-> > diff --git a/arch/s390/kernel/entry.S b/arch/s390/kernel/entry.S
-> > index 14dea207b30e8..8ef6fc13fc08c 100644
-> > --- a/arch/s390/kernel/entry.S
-> > +++ b/arch/s390/kernel/entry.S
-> > @@ -258,10 +258,12 @@ SYM_FUNC_START(sae)
-> >  	stg	%r3,__SF_SAE_BLOCK(%r15)	# save sae block for perf
-> >  	stg	%r4,__SF_SAE_VCPU(%r15)		# save vcpu ptr for interrupt handling
-> >  	stosm	__SF_SAE_IRQ(%r15),0x03
-> > +SYM_INNER_LABEL(sae_entry, SYM_L_LOCAL)
-> >  	.insn	rre,0xb9a50000,%r2,0		# Start Arm Execution
 > 
-> [Severity: Low]
-> Can calling virt_to_phys(sae_block) inside noinstr arm_vcpu_enter_exit()
-> violate the non-instrumentable guest-entry window under CONFIG_DEBUG_VIRTUAL?
+> 
+> 
+> diff --git a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
+> index 62b98d98b2e9..f65ae1df1884 100644
+> --- a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
+> +++ b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
+> @@ -169,6 +169,8 @@ static void hisi_ptt_parse_pkt_info(struct hisi_ptt_pkt_buf *pkt_buf,
+>           FIELD_GET(HISI_PTT_HEAD0_8DW_TYPE, dw);
+> 
+>       pkt_buf->pkt_msg_type = hisi_ptt_parse_pkt_msg_type(format, type);
+> +    pkt_buf->th = dw & (pkt_buf->pkt_type == HISI_PTT_4DW_PKT ?
+> +               HISI_PTT_HEAD0_4DW_TH : HISI_PTT_HEAD0_8DW_TH);
+>       pkt_buf->proto_len = hisi_ptt_parse_pkt_header_proto_len(format);
+>   }
+> 
+> @@ -269,28 +271,32 @@ static void hisi_ptt_print_head0(struct hisi_ptt_pkt_buf *pkt_buf)
+>       pkt_buf->pos += HISI_PTT_FIELD_LENGTH;
+>   }
+> 
+> -static void hisi_ptt_print_head1_ar64_fields(uint32_t dw)
+> +static void hisi_ptt_print_head1_addr_fields(struct hisi_ptt_pkt_buf *pkt_buf,
+> +                      uint32_t dw)
+>   {
+> +    enum hisi_ptt_pkt_msg_type type = pkt_buf->pkt_msg_type;
+> +    const char *tag_desc = pkt_buf->th && type == HISI_PTT_PKT_TYPE_MWR ?
+> +                   "ST<7:0>" : "Tag<7:0>";
+> +
+>       color_fprintf(stdout, PERF_COLOR_BLUE,
+> -              "  %s %x %s %x %s %x %s %x\n",
+> +              "  %s %x %s %x",
+>                 "Requester ID", FIELD_GET(HISI_PTT_HEAD1_AR64_REQ_ID, dw),
+> -              "Tag<7:0>", FIELD_GET(HISI_PTT_HEAD1_AR64_TAG_7_0, dw),
+> -              "Last DW BE",
+> -              FIELD_GET(HISI_PTT_HEAD1_AR64_LAST_DW_BE, dw),
+> -              "First DW BE",
+> -              FIELD_GET(HISI_PTT_HEAD1_AR64_FIRST_DW_BE, dw));
+> -}
+> +              tag_desc, FIELD_GET(HISI_PTT_HEAD1_AR64_TAG_7_0, dw));
+> 
+> -static void hisi_ptt_print_head1_ar32_fields(uint32_t dw)
+> -{
+> -    color_fprintf(stdout, PERF_COLOR_BLUE,
+> -              "  %s %x %s %x %s %x %s %x\n",
+> -              "Requester ID", FIELD_GET(HISI_PTT_HEAD1_AR32_REQ_ID, dw),
+> -              "Tag<7:0>", FIELD_GET(HISI_PTT_HEAD1_AR32_TAG_7_0, dw),
+> -              "Last DW BE",
+> -              FIELD_GET(HISI_PTT_HEAD1_AR32_LAST_DW_BE, dw),
+> -              "First DW BE",
+> -              FIELD_GET(HISI_PTT_HEAD1_AR32_FIRST_DW_BE, dw));
+> +    if (pkt_buf->th && (type == HISI_PTT_PKT_TYPE_MRD ||
+> +               type == HISI_PTT_PKT_TYPE_DMWR ||
+> +               type == HISI_PTT_PKT_TYPE_ATOM)) {
+> +        color_fprintf(stdout, PERF_COLOR_BLUE, " ST<7:0> %x\n",
+> +                  FIELD_GET(HISI_PTT_HEAD1_AR_ST_7_0, dw));
+> +    } else if (type == HISI_PTT_PKT_TYPE_ATOM) {
+> +        color_fprintf(stdout, PERF_COLOR_BLUE, " Reserved %x\n",
 
+Nit: For consistency with the other print in this function, would it be better to use "%s %x\n" here?
 
-Same,  like on PATCH 1, Same like on SIE, If anything then this is a
-preexisting issue (in SIE).
+> +                  FIELD_GET(HISI_PTT_HEAD1_AR_ST_7_0, dw));
+> +    } else {
+> +        color_fprintf(stdout, PERF_COLOR_BLUE,
+> +                  " Last DW BE %x First DW BE %x\n",
 
-	Steffen
+Same nit as above. In general, the patch looks good to me, so
 
+Reviewed-by: Sizhe Liu <liusizhe5@huawei.com>
 
-> -- 
-> Sashiko AI review � https://sashiko.dev/#/patchset/20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com?part=2
+Regards,
+Sizhe
+
+> +                  FIELD_GET(HISI_PTT_HEAD1_AR64_LAST_DW_BE, dw),
+> +                  FIELD_GET(HISI_PTT_HEAD1_AR64_FIRST_DW_BE, dw));
+> +    }
+>   }
+> 
+>   static void hisi_ptt_print_head1_cfg_fields(uint32_t dw)
+> @@ -333,10 +339,7 @@ static void hisi_ptt_print_head1_fields_v1(struct hisi_ptt_pkt_buf *pkt_buf,
+>       case HISI_PTT_PKT_TYPE_DMWR:
+>       case HISI_PTT_PKT_TYPE_ATOM:
+>       case HISI_PTT_PKT_TYPE_IO:
+> -        if (pkt_buf->proto_len == HISI_PTT_4DW_HEADER_PROTO_LEN)
+> -            hisi_ptt_print_head1_ar64_fields(dw);
+> -        else
+> -            hisi_ptt_print_head1_ar32_fields(dw);
+> +        hisi_ptt_print_head1_addr_fields(pkt_buf, dw);
+>           break;
+>       case HISI_PTT_PKT_TYPE_CFG:
+>           hisi_ptt_print_head1_cfg_fields(dw);
+> diff --git a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h
+> index f17ee6b549ca..5a67975300b8 100644
+> --- a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h
+> +++ b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h
+> @@ -76,6 +76,7 @@
+>   #define HISI_PTT_HEAD1_AR64_TAG_7_0        GENMASK_U32(15, 8)
+>   #define HISI_PTT_HEAD1_AR64_LAST_DW_BE        GENMASK_U32(7, 4)
+>   #define HISI_PTT_HEAD1_AR64_FIRST_DW_BE        GENMASK_U32(3, 0)
+> +#define HISI_PTT_HEAD1_AR_ST_7_0            GENMASK_U32(7, 0)
+>   #define HISI_PTT_HEAD2_AR64_RSV2        BIT_U32(31)
+>   #define HISI_PTT_HEAD2_AR64_REQ_SEG        GENMASK_U32(30, 23)
+>   #define HISI_PTT_HEAD2_AR64_RSV1        BIT_U32(22)
+> @@ -239,6 +240,7 @@ struct hisi_ptt_pkt_buf {
+>       size_t len;
+>       enum hisi_ptt_pkt_type pkt_type;
+>       enum hisi_ptt_pkt_msg_type pkt_msg_type;
+> +    bool th;
+>       size_t proto_len;
+>       size_t pattern;
+>   };
+> 
+> ---
+> 
+> 
+> Cheers
+> Suzuki
+
