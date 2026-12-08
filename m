@@ -1,108 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.20
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796697594;
-	b=A2DxOMuQ6F/q9yO0A7vbFxGbTFF9sZpjudxz8TqBGP8hbvDgX2mUSrl9KpAAndkDfSk+
-	 RHw2o6bVccNwYU17ps7Ryna0wKBRhHbvlE4NFAQwIynux0zS+R6Q6vXxC7LJn0U/IDUOZ
-	 GvzU8Tqa+yy5yexiHG6nbFqNulqJZj2jSsl5ARSUWLb/amgFFBNzyw7KuHoXJIzaDXJi7
-	 m+LCmEr3rbkmRQP8MDvQwnJfEB/Db1/RDf06/xhSGuIsuaT1kAycrecCAB8UFJjuWoMFV
-	 pyIT0+n37eD6VQrnoXwg7uLMD/ixW75zmlaY1WlCDNizUpW/7g/ks81geGCuIMauuXA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697594;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=9LeWbEyt6KMWYrJ5B0HJD1x02KJu0MfNILQlyWDRPoc=;
-	b=zPmvK9e8STC1HyqiXWJHcA413Cw8WM6QmRS5NCkcdmz3yWj8Irb9igVwPp8+VD47ZU2m
-	 BNV/C/k1pZBf4t0SA0oVEF9DTjAquEjslAvMTIHZmouF2Fpyf26z6lMt5Oc2NS57Ewj0C
-	 XrXPPRA/ipPHGL/2fyMB/GsFFE9M3ZQZGXdLR++kfn6iGmCIq6SDK3BuEAGYpG2FIm+Pt
-	 W1iZ6emsqpBxM1Rv7AD14GeANAtxaY0zEb0gcq7q0oAFry2+OQkFFOwf+xTFVGt0Po1Pl
-	 U69/nnNDswXeNpEjti8qoca6VpoH01WHVH6IsxqYoHNy5cjISMrNvf53GHnusyZf7zg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VjXuVjYn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.20
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011020.outbound.protection.outlook.com [40.93.194.20])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796698733;
+	b=q3XzISg0l/aPZ8irD2SwL34as/g8aEJCD6AxvPnIHh4A1DS0wsa+JYTmn411wp7Pd9n6
+	 QxUSw0KiwJSv6Wu5tjpsjkz0DOvnxfMVXlqTjdvm89pCKCexEGQWyGcX7/48g2lascMLk
+	 kd+TW+Nm8xdLGydH2dsrrGP3Rw3ZOzER4IcKrBA/pQWdessI0riMqKxsu8gC6r3WbUCER
+	 ePM1O51xFa3ADVtGLIjnqsS5Rx0xF7z5mJjtag3f4DPyWmpOIpvyQ97x/J4aG40yjST4h
+	 UHTisOuj8XSGhfCziXeL2eY8x1xEPTtsxnEOK5C2XU8ze9knRTpPHu8jJ0mk18Q+ixA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698733;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=seVShp1WB/fI4rVjD796OnhWKEW0pea75+QV0611unc=;
+	b=Qaao4xwkMPDxxE5EZQ4Sw2siOBQtpxn7doIn50AGFO1te1obggkaPdfx0OCddIraF8YV
+	 o1n90LpDLEzFodjNt+FbGnrtRbldOwHMS/G3EyEwl0QdgrNyzVhjNuBy8dW+6S0080zOX
+	 UWNzzrmuWI+U34oe98vyRqmh+Dj6GGqgEIyoJXl2bg1KhJKvZnZv1Yj1cExaE/wTvhnkw
+	 aQDTVWpPt9zmKXRr8UyYwFUH0MAOdBK8zvBX9hdM4L42Qj4YJNTHbsgoG9qU+XSLmhdjH
+	 Ny+OKWg7YRmYcU/O6Tqu1UI4jReiGqZbGKX+ztVChjS5IEZo+/luf503ZqTwUrIdsNw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=daJwEUaV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06E75606A32D;
-	Tue,  8 Dec 2026 02:39:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06E75606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58854606A31D
+	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 02:58:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VjXuVjYn
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XXizGst99FZzq+/SuDNNcG9TpxNWmlSX2Ssc90CXC2lqBlCt1RR618jG6dbdPtDU2YS3UoYfKSxCLsutDG+ryvvUSfX7jM56BlVS1N/EHD4gK0sQ60zEP4eoWcVjsVTUjwcDtqjuyF+UWWWsjmKnm96nC5ms3ZrV8bI3iZNWUFyL/swoQyfrbAiFt0Wn5ddl5pXhbnYBG7kyiku361bpwNZ+mVR444zeBWA9NyvCn918udpYXrScnUq4Q/NMy7FeSSaFTrxlFG35pQ0P/zeFeqQif7NC/Cuc1y4BSAgOEMCkGf2QNWQidGEi38s1ZgHYWVKsMJR+6Uf+lUFbPfYHaw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9LeWbEyt6KMWYrJ5B0HJD1x02KJu0MfNILQlyWDRPoc=;
- b=K6rwII3OLW72IjvMVZy+W7eV6DzyQY8pTo+htzeJYPz8bKP5Pkd3YKjUPu0LzHYbCfuJ+ZnomCIPHiF/9/SOdHiu4GcLr8LW6qsNz2NHsrHzMw4Hv71awsHqnD0XxuAOI0dGal3iALTN1AEfYHmon9I2zRhccZfjcVl4Ua7yLFSi8AgOelYPx1WfWdZ2uP6jhhOlLMDP7nQwNIIYO8EIw4IJxl+aeieFWWBBJNdCoeV4QXQP0NoYiLk8of7HYiGI951jh3XDsnJX/kakLf7C++cl9YDFZgQNwJanC5kRkM5km1xGjQgE7T73FEYuKl7WKqcQP0omWf+uCjOc8h6nKw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9LeWbEyt6KMWYrJ5B0HJD1x02KJu0MfNILQlyWDRPoc=;
- b=VjXuVjYnaRJWuPj+LI9aZbVIjrekFeekZFLwO1HT/DxQ+hi2MrOfF/DcKj/07Q+8t/Kc9RVAG+LFxZJCLcB09IGTxVDznNFDVjlD4kGvMHM6k8LTp7m5BPNoEJLM3UoVN7PpIdxJGT74w/2hsXOu50Y10dfnaRvZA203ITEYWlpAtt5dqoQBebQpz+Ko0mAUR75s+PSKzpqKUqDLdVl+OHs8uBNtveFi5kCl1Jak0mQeWgnpOvIksj72j/tff6wvXFmBICOuX9ugolsBK0PKGpyQQnirrXhXJeIzYdUN4dNJSU2qDPD9E3hqaez8V+HHzK5c7OMcEHywHFXFlBkXlw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CH3PR12MB9730.namprd12.prod.outlook.com (2603:10b6:610:253::9)
- by IA4PR12MB9785.namprd12.prod.outlook.com (2603:10b6:208:55b::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 02:39:50 +0000
-Received: from CH3PR12MB9730.namprd12.prod.outlook.com
- ([fe80::843d:c1f0:b2ed:4128]) by CH3PR12MB9730.namprd12.prod.outlook.com
- ([fe80::843d:c1f0:b2ed:4128%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 02:39:50 +0000
-Message-ID: <d9d77375-f025-45fb-89cc-c172b5cfb285@nvidia.com>
-Date: Tue, 8 Dec 2026 13:39:38 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] mm: Generalize page fault trace points
-To: Nam Cao <namcao@linutronix.de>, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, linux-perf-users@vger.kernel.org,
- David Hildenbrand <david@kernel.org>, "Liam R . Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Justinien Bouron <jbouron@amazon.com>
-References: <cover.1796634200.git.namcao@linutronix.de>
- <456802cc128c99acf6520de7c445e32bebbb6377.1796634200.git.namcao@linutronix.de>
-Content-Language: en-US
-From: Balbir Singh <balbirs@nvidia.com>
-In-Reply-To: <456802cc128c99acf6520de7c445e32bebbb6377.1796634200.git.namcao@linutronix.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: ME3P282CA0170.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:220:1cb::6) To CH3PR12MB9730.namprd12.prod.outlook.com
- (2603:10b6:610:253::9)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=daJwEUaV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A42481F00936;
+	Tue,  8 Dec 2026 02:58:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796698732;
+	bh=seVShp1WB/fI4rVjD796OnhWKEW0pea75+QV0611unc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=daJwEUaV/3oAMSkuxPLCXKO+Fz+/LF5BfjUbztFxYpFnuYEeHCixNRy2cGTuEE0Ia
+	 MrBKxWWrkO/Nd7i7WAqc0hcgYn6OAYMwOozZ4z2OLwqiaQKpOjD17/xRurajFJtA6j
+	 L5bEqB/GGyNMdCjqr+Ula4agqdcjTBLAz1VwL6RMHm8aRVt1lqGvShJ7vylVg3ZxFP
+	 PO0x/fASxdKoaykc4UmqePNmBNe6ysQfUKG1BaNkoBhleHw6lXRr4lzAmS2JJJO18F
+	 4FzDZpHcESaeBx9ij8F5zQjyHbjnJbE7UJobYqrpa7Oa46G8IzvSSXOSVrUdztEJk7
+	 hUjjVJRc1kLGg==
+Message-ID: <sashiko-outbox-255669@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC mm/fs 1/1] mm, fs: Implement page cache pinning in fadvise
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nabil S. Alramli" <dev@nalramli.com>, mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, david@kernel.org, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, kees@kernel.org, akpm@linux-foundation.org, acme@kernel.org, namhyung@kernel.org, mark.rutland@arm.com, alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com, adrian.hunter@intel.com, james.clark@linaro.org, shuah@kernel.org, oleg@redhat.com, elver@google.com, brauner@kernel.org, tglx@kernel.org
+Cc: linux-mm@kvack.org, linux-perf-users@vger.kernel.org
+In-Reply-To: <20261207025825.1253994-2-dev@nalramli.com>
+References: <20261207025825.1253994-1-dev@nalramli.com>
+ <20261207025825.1253994-2-dev@nalramli.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -112,85 +60,746 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH3PR12MB9730:EE_|IA4PR12MB9785:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0ca9de94-5ec6-4997-2b7e-08df54d487d6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|4143699003|11063799006|921020|18002099003|22082099003|56012099006|261021123027099003|261102123227099003|261028144727099003|261022105027099003|261021121427099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	t6xXgOId8+BbYLeHjErw6zoAe0BcLr1ekLOXgoE4RaUXjSNWazj8F9GpTdroNbXAG1VlgM3C7/H9RafjJIkVSxvnA7QPMzGUwd/1W8ja+syctDvufwn8+ivRk2aam0mp5XBfvTQ8oj6Ar8P9ub3BCBrBzL4HCobQX28+zDQQ/y232moa/a+xptLhDjjojsqLU632xqB3yImlJR5b6V3cjZhfU72QvhakQ72XBDjiSlCJ1Sr0bBkzF98FWUxNuH+rRcAHvJe6EEqQXUhmOpqMGOi7n0egWbb4OvSf2DMvUhVm7SUJD/QVfQ+NFfffd2X3uuPEw6OFl1+ZQNRuiAHjBOMHUam0NhiwnRD344NzIgHUHtJCDbhXHTwUN6VP8h0Ukn/OBQAYqswoila7R9cv+nnk++tnJw1tyfaPfKTqvAQkEBc/Qk9QRv0P+JVpre9dbeBB5uSNbI4+OXImyNHggSvx6TDYp0v9qPLsoMT3tEQiTyNyeAaSDlwPfaD7XNX3sd+I2eANqRKL2659H4bAH2mMpSUVoa3MiuifCIO3DGQI3/zKNEan+5+Yw1CMECjNDCU0GRrt7ynefYnG6bac481uGLG3lA7WdrpXx2C6ox9Mu8ejNaovrEEL6RCBhlUfqKDwIrXxPh+lzwIUR7n3ML/cQxnq4X5ymXsXdgpZ5oYQU/XaBPdyFoYGuNnh/fh9h2KMp+AIW2Q7yzTNU5MVBA==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR12MB9730.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(4143699003)(11063799006)(921020)(18002099003)(22082099003)(56012099006)(261021123027099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MkgrWGh2WHQ0YWRBTFZyMDE3dWliTUpGSlNGaEdobE9TenE4MVYvbWg5bFFq?=
- =?utf-8?B?UC9iYVV3Z0krS0VJQWhjQzdYVitVeTlBWWFvUDE4U3FKcnRTajFsMFRMU3JV?=
- =?utf-8?B?NDBIN2hzSXkrbzBpWVBUSjZRTEhRcFVXaG4wY0ZZNlRuQnROQkplc2NnTVJi?=
- =?utf-8?B?SDd1NFludE4zbDVDa2NJcHFsTWNXd2lLS2MvZlNwTHJhdW9FRDZuT0dTc3gr?=
- =?utf-8?B?TUdhUUd3TG9zbWxyOEtrK0t1MHA3TGJlZGNYTkZPNXE1Y0NOVXZlbSsrTjg3?=
- =?utf-8?B?ZEpMdDlWbm1FbmJaeDdWcm5NRDU2RHVnSVpGa2hUeHFjbEh5OEk5MEJSbW13?=
- =?utf-8?B?Z2RvbEtSTG1WYTJtRTUvVzlzaWkwMGFMUnF0YkRiUENiZnRzU3lodUQwa04w?=
- =?utf-8?B?c2hMM1hkMUhTNVVJQnRsZldvdjVmd0JpU0Qvb2xwNk0yREJ2YlMyTmZPT0p1?=
- =?utf-8?B?RUFNSEhpbWFBcjNXVk1tOGtMeHFsNEJ0S2k2aFllT2laVzZncVZWLzdEVkpY?=
- =?utf-8?B?YVBXK1lRTU1wQXdjVlpEWGNWWXhSUXpXdXNMVDhNM0c5ckdKbmEraHVTSWdZ?=
- =?utf-8?B?cDhZY0pGcXlVbGFQaFZwUm11YWprc3E5eDdJTmcycTI0RW14cTBQYS8rczhr?=
- =?utf-8?B?Q3N5N0xSamw1ZTM2bTE2K2dxbnE2MjBUMEh5bjJ1Tm1pRzI4Qk5tTXNzVmt2?=
- =?utf-8?B?SlVTSVZERFZlRURJb1ZUUWI5K2xUR1N6cEtlaXo0emVWRVdrU3AweTQ4OTNm?=
- =?utf-8?B?TVQyOTNpTFhMaS9xbWVyQUxOSlB5b1BOSFlkbElXTTJQSisvMnM4aEFhMjVM?=
- =?utf-8?B?cHB4bkt0QWkwQk9SZGtVN2FnaU9WYTBxb0JCRGRqalJDcEdSTEdlQmFkVml2?=
- =?utf-8?B?M3FaUWxJSkI1V2dBMGJEWXhob0hIKzBzRkJ3T0E5YURWdG4zUGxoOEMvZ0Ja?=
- =?utf-8?B?TUk3Nm5lbld0dXdySUhsY3JBRTRCaFVWOVp0VytKQ2E0c2pqUHMwaWU1cUF4?=
- =?utf-8?B?b2FhcVlEQnlVZkwvRFVFeGhkbGRTSFd3T0M4bVlPRFdPL25DN1V3Ym84ZHMv?=
- =?utf-8?B?ZlpydnJUTXovUnpsU3lrVHNXcFZSdE84V0NjOUVIZEdreVkyaVRkRnZ2M3dh?=
- =?utf-8?B?WmlQR0FCVVVXMkxPamJXZTBsQzM2ZkwrVzg5Wm8zZzhPY014ZFlkQm9iMXN1?=
- =?utf-8?B?T2hoL0ViVW50L1dVcSs0b2lvKzF6K2FwVG8weUNKQmxtNW93NFYybWRsengw?=
- =?utf-8?B?MWR0M2Zsalo1NFVaYTZTckdqeTEvdWNnaVZld2RvSmsrM3lMQUdvV3g0S1Ar?=
- =?utf-8?B?YUJrY1o4SFZmWWgzNTNkVUtCcmlRbnVUVzlFOU5obFoyNzF5dDBVczFkRU9K?=
- =?utf-8?B?dStEQ3JONVlxdmsxbk5hSGZ6Z3l4aGc0cTNTcTVDdHZxZnh2NSt3NHhiUmhw?=
- =?utf-8?B?NTQ1M0RPZUNHMVNwT1dZU2RaTVgxMDg3ZTVBRHl5RHNKY2MvQXR3cVJFM0lh?=
- =?utf-8?B?QllnV09aeWk0ZEkreWFpOEQvWStIZjdaOTNTb05pbVMwenBtd2xIdGhrczBX?=
- =?utf-8?B?MThaVEdMZlpwUUxnUUEwdXRwL0lCK1BDWkp4RHNDNVJGZ1lJd0FsM1hLeS94?=
- =?utf-8?B?R2FoK1cxNndxQ0dLRGJmdmVnSmdpSlhvUTQ5V3NjUWpmRGl1UU8wN1c2VTIz?=
- =?utf-8?B?TzAwbGwxNHNNUlRSc1B6VUpsRk5oZysrYTNSNXdDTzdnT0M5V3ZBZlo3MWgx?=
- =?utf-8?B?TVROejBGdFJBaEYwc0JvcldHWlRpRGFPWFJIZ2NBa2dXeGdkYmUxMEtuSWhs?=
- =?utf-8?B?ZDhhZGxySlJvZ2RTUzdrM2pWVUFFU2NKbEt2QnJxNVZ1MmhnMEdaeFhKVFAr?=
- =?utf-8?B?SFNxK1kvcVF2VzY1d1c3L3dKbC9nY3BxYm50OWxiZjJnL1V3ZTJUNWFyMk0z?=
- =?utf-8?B?eGwvYzNxaGk3UkpGdHpxaEdGbyt6aUJlS1pJNkRxMmhNUGVDRlRsU2tSd2Rp?=
- =?utf-8?B?VVQ5VzV0c1ZoYmkrK0c3ZDRKTG4wM0xiMzlYV3M0U0RFREk1OUVlUGZjMmNH?=
- =?utf-8?B?dkRDZ3VqZWN0Ty9kNXB6enI0dG5zdGFnRWErUEhSNkU3VXA0RkR3MWJjVVBS?=
- =?utf-8?B?MG4rUjdINkFwWXFRVTNWT0ZEd2gyL2NjUFhFTkZjWWtGTUlIZzZxOUQ3VElv?=
- =?utf-8?B?T2xqemNiN1E5WUxXOE5hbjN5cEtkUTlqais4T2YrRnlJOUxBRk1oR09pRmxR?=
- =?utf-8?B?NFIwTDBwRmpuc1ZyU1hSM0RLeVVQN3pyQThJWUFuYXlhUEh3L0d5c3JHODBQ?=
- =?utf-8?B?MnlIUDJQVmZ4QUdOR2M3ZDRSYlV1OHRHZHVQWEpmWFFPQ2ZZVHEwdz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0ca9de94-5ec6-4997-2b7e-08df54d487d6
-X-MS-Exchange-CrossTenant-AuthSource: CH3PR12MB9730.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 02:39:50.1309
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: QWkrdAxcMt6EIdKN9oihPlN8JF10X3Yw9g6o/ErNL3T8EY3zVju14bR3+e9gjK9SGmgF6V63iNgwHtHPWJL+4Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB9785
+Date: Tue, 08 Dec 2026 02:58:50 +0000
 
-On 12/7/26 9:01 PM, Nam Cao wrote:
-> The page fault trace points are only implemented for x86 and riscv.
-> However, there is some interest in adding this for arm64 as well.
-> 
-> Instead of repeating the same code for each architectures, move these trace
-> points into mm_account_fault() and make them available for all
-> architectures.
-> 
-> Link: https://lore.kernel.org/lkml/20251013035532.1793181-1-balbirs@nvidia.com/
-> Link: https://lore.kernel.org/lkml/20260902115216.49158-1-jbouron@amazon.com/
-> Signed-off-by: Nam Cao <namcao@linutronix.de>
-> ---
->  arch/riscv/mm/fault.c |  8 --------
->  arch/x86/mm/fault.c   | 15 ---------------
->  mm/memory.c           |  9 +++++++++
->  3 files changed, 9 insertions(+), 23 deletions(-)
-> 
-Acked-by: Balbir Singh <balbirs@nvidia.com>
+Thank you for your contribution! Sashiko AI review found 35 potential
+issues to consider:
+- [Critical] xfs: POSIX_FADV_PIN bypasses XFS_IOLOCK_SHARED in
+  xfs_file_fadvise()
+- [Critical] mm: POSIX_FADV_PIN allows unprivileged RAM pinning and
+  GFP_ATOMIC drain
+- [Critical] mm: infinite loop in generic_fadvise() when io_pages and
+  ra_pages are zero
+- [Critical] mm: unclamped len =3D=3D 0 loop hangs kernel and wraps on
+  32-bit in fadvise
+- [Critical] sched: pinned_folios placed after thread in task_struct
+  overlaps UML fp[]
+- [High] mm: per-task pinned_folios breaks io_uring, multithreading,
+  execve()
+- [High] mm: POSIX_FADV_UNPIN leaks pins after truncate or hole punch
+- [High] sched: O(N^2) scan under task_lock() in
+  task_pinned_folios_remove()
+- [High] sched: task_pinned_pages_free() stalls RCU and delays exit
+  unpinning
+- [High] fork: task_pinned_pages_free() takes task_lock() in RCU softirq
+  teardown
+- [High] mm: POSIX_FADV_PIN long-term pins movable and CMA folios
+  without migration
+- [High] mm: POSIX_FADV_UNPIN cannot unpin folios removed by truncation
+  or hole-punch
+- [High] mm, io_uring: per-task pinned_folios breaks cross-thread,
+  execve, and io_uring
+- [High] mm: generic_fadvise() over-pins and cross-unpins large folios
+  page-by-page
+- [High] mm, fork: O(N^2) linear scan under task_lock() during
+  POSIX_FADV_UNPIN
+- [Medium] sched: 1 KiB task_struct bloat and unconditional fork/exit
+  overhead
+- [Medium] mm: POSIX_FADV_PIN over-pins large folios once per base page
+- [Medium] mm: POSIX_FADV_PIN readahead-before-pin and FOLL_PIN LRU
+  reclaim churn
+- [Medium] mm: generic_fadvise() silently swallows errors on
+  POSIX_FADV_PIN
+- [Medium] selftests/mm: missing _GNU_SOURCE breaks fadvise_pin.c build
+  plus warnings
+- [Medium] selftests/mm: fadvise_pin.c lacks kselftest harness and uses
+  flaky oracle
+- [Medium] selftests/mm: broken error handling, flaky assert, and
+  missing kselftest setup
+- [Low] uapi: non-POSIX PIN/UNPIN constants added to POSIX_FADV_*
+  namespace
+- [Low] sched: pinned_folios after thread_struct widens usercopy
+  whitelist
+- [Low] mm: unaligned offset overshoots readahead range in
+  POSIX_FADV_PIN
+- [Low] selftests/mm: strncpy() size underflow buffer overflow in
+  fadvise_pin.c
+- [Low] selftests/mm: divide-by-zero SIGFPE loop and runtime bugs in
+  fadvise_pin.c
+- [Low] selftests/mm: modulo-by-zero SIGFPE and infinite signal loop in
+  fadvise_pin.c
+- [Low] selftests/mm: strncpy() size underflow buffer overflow in
+  fadvise_pin.c
+- [Low] selftests/mm: infinite goto main_1 loop on clock_gettime() error
+- [Low] selftests/mm: use-after-free freeing thread args without joining
+  workers
+- [Low] selftests/mm: wrong struct size in calloc() for
+  th_args_mem_allocator
+- [Low] selftests/mm: 32-bit timeout overflow and 100% CPU busy-wait in
+  fadvise_pin.c
+- [Low] selftests/mm: concurrent lseek() offset race on dup()ed fds in
+  fadvise_pin.c
+- [Low] selftests/mm: async-signal-unsafe LOG() and thread-unsafe
+  gmtime() race
+--
+
+commit 187577595e5b028986a57858a11527c6137b4505
+Author: Nabil S. Alramli <dev@nalramli.com>
+
+mm, fs: Implement page cache pinning in fadvise
+
+This commit adds POSIX_FADV_PIN and POSIX_FADV_UNPIN advice values to
+fadvise() to load pages into the page cache via POSIX_FADV_WILLNEED and
+pin their folios with FOLL_PIN, tracking pinned folios in a per-task hash
+table on struct task_struct.
+
+> diff --git a/include/linux/sched.h b/include/linux/sched.h
+> index e4f6323d78555..77c6dee889275 100644
+> --- a/include/linux/sched.h
+> +++ b/include/linux/sched.h
+
+[ ... ]
+
+> @@ -1690,6 +1695,10 @@ struct task_struct {
+>  	/* CPU-specific state of this task: */
+>  	struct thread_struct		thread;
+> =20
+> +#define TASK_PINNED_FOLIOS_HASH_SIZE 64
+> +	/* type of list is struct task_pinned_node */
+> +	struct list_head pinned_folios[TASK_PINNED_FOLIOS_HASH_SIZE];
+> +
+>  	/*
+>  	 * New fields for task_struct should be added above here, so that
+>  	 * they are included in the randomized portion of task_struct.
+
+[Severity: Critical]
+Does placing pinned_folios[] after struct thread_struct thread overlap
+ARCH=3Dum's trailing flexible array?
+
+On ARCH=3Dum, struct thread_struct ends with struct pt_regs regs, which wra=
+ps
+struct uml_pt_regs ending in unsigned long fp[].  Every UML FP save path
+(such as copy_thread() -> get_safe_registers() and userspace() ->
+get_fp_registers()) writes host_fp_size bytes into regs.fp, immediately
+overwriting pinned_folios[].  When any task exits, task_pinned_pages_free()
+walks those overwritten list heads and crashes the kernel, and unprivileged
+users can overwrite pinned_folios[] with forged pointers via
+copy_sc_from_user() on sigreturn.  Moving pinned_folios before thread avoids
+overlapping the flexible array.
+
+[Severity: Medium]
+Is it necessary to embed a 64-bucket list_head array directly in every
+struct task_struct?
+
+This adds 1024 bytes (16 cachelines on 64-bit) of unswappable slab memory to
+every task in the system, initializes all 64 list heads on every
+dup_task_struct(), and acquires task_lock() to scan all 64 buckets in
+__put_task_struct() even for tasks that never use fadvise().  A lazily
+allocated pointer would avoid this overhead.  In addition,
+task_pinned_folios_insert() and task_pinned_folios_remove() are exported
+with non-GPL EXPORT_SYMBOL despite having no modular callers.
+
+[Severity: Low]
+Does placing pinned_folios[] after thread expose kernel pointers to the
+CONFIG_HARDENED_USERCOPY whitelist?
+
+On architectures without CONFIG_HAVE_ARCH_THREAD_STRUCT_WHITELIST,
+arch_thread_struct_whitelist() whitelists everything from
+offsetof(struct task_struct, thread) to arch_task_struct_size, which now
+includes the 1 KiB of list_head pointers in pinned_folios[].
+
+> diff --git a/include/uapi/linux/fadvise.h b/include/uapi/linux/fadvise.h
+> index 0862b87434c2b..5727757032dc5 100644
+> --- a/include/uapi/linux/fadvise.h
+> +++ b/include/uapi/linux/fadvise.h
+> @@ -19,4 +19,7 @@
+>  #define POSIX_FADV_NOREUSE	5 /* Data will be accessed once.  */
+>  #endif
+> =20
+> +#define POSIX_FADV_PIN		8 /* Pin these pages.  */
+> +#define POSIX_FADV_UNPIN	9 /* Unpin these pages.  */
+> +
+>  #endif	/* FADVISE_H_INCLUDED */
+
+[Severity: Low]
+Should these Linux-specific extensions use a non-POSIX prefix (similar to
+MADV_* vs POSIX_MADV_*) instead of POSIX_FADV_*?  Adding non-standard
+constants into the POSIX_FADV_* namespace risks macro name and numeric
+collisions with future POSIX revisions.
+
+> diff --git a/kernel/fork.c b/kernel/fork.c
+> index e9e52fa81c9d1..71b866ecbf9d3 100644
+> --- a/kernel/fork.c
+> +++ b/kernel/fork.c
+
+[ ... ]
+
+> +int task_pinned_folios_remove(struct task_struct *tsk, struct folio *fol=
+io)
+> +{
+> +	void *ptr =3D folio;
+> +	u32 pos =3D jhash(&ptr, sizeof(ptr), 0) % TASK_PINNED_FOLIOS_HASH_SIZE;
+> +	struct task_pinned_node *p =3D NULL;
+> +	int ret =3D -ENOENT;
+> +
+> +	task_lock(tsk);
+> +
+> +	list_for_each_entry(p, &tsk->pinned_folios[pos], node) {
+> +		if (p->folio =3D=3D folio) {
+> +			list_del(&p->node);
+> +			kfree(p);
+> +			ret =3D 0;
+> +			break;
+> +		}
+> +	}
+> +
+> +	task_unlock(tsk);
+> +
+> +	return ret;
+> +}
+
+[Severity: High]
+Can unpinning a large range or many duplicate pins trigger soft lockups
+under task_lock()?
+
+task_pinned_folios_insert() prepends unbounded duplicate nodes LIFO into a
+fixed 64-bucket table, so forward-order POSIX_FADV_UNPIN walks to the tail
+of the bucket under the non-preemptible task_lock(tsk) spinlock on every
+page.  For large files or repeated pins of the same folio, this results in
+O(N^2) pointer chasing with preemption disabled, stalling the CPU and
+blocking concurrent OOM killer or /proc callers of task_lock().
+
+[ ... ]
+
+> +static inline void task_pinned_pages_free(struct task_struct *tsk)
+> +{
+> +	struct task_pinned_node *tmp =3D NULL;
+> +	struct task_pinned_node *p =3D NULL;
+> +	size_t i =3D 0;
+> +
+> +	task_lock(tsk);
+> +
+> +	for (i =3D 0; i < TASK_PINNED_FOLIOS_HASH_SIZE; i++) {
+> +		list_for_each_entry_safe(p, tmp, &tsk->pinned_folios[i], node) {
+> +			unpin_user_folio(p->folio, 1);
+> +			list_del(&p->node);
+> +			kfree(p);
+> +		}
+> +	}
+> +
+> +	task_unlock(tsk);
+> +}
+> +
+>  void __put_task_struct(struct task_struct *tsk)
+>  {
+>  	WARN_ON(!tsk->exit_state);
+> @@ -778,6 +841,7 @@ void __put_task_struct(struct task_struct *tsk)
+>  	delayacct_tsk_free(tsk);
+>  	put_signal_struct(tsk->signal);
+>  	sched_core_free(tsk);
+> +	task_pinned_pages_free(tsk);
+>  	free_task(tsk);
+>  }
+
+[Severity: High]
+Can calling task_pinned_pages_free() from __put_task_struct() stall RCU
+callbacks and defeat OOM recovery?
+
+put_task_struct() defers __put_task_struct() to __put_task_struct_rcu_cb(),
+which executes in RCU softirq context on !CONFIG_PREEMPT_RT kernels.
+Holding task_lock() across an unbounded loop of unpin_user_folio() and
+kfree() blocks preemption and can stall RCU callbacks on that CPU.  In
+addition, delaying unpinning until __put_task_struct() instead of do_exit()
+leaves pinned folios unreclaimable while an exited or OOM-killed process
+remains an unreaped zombie or has an open /proc/<pid> or pidfd reference.
+
+[Severity: High]
+Does taking task_lock(tsk) inside task_pinned_pages_free() trigger a
+lockdep softirq-safety violation on every task teardown?
+
+task_pinned_folios_insert() and other callers acquire task_lock()
+(tsk->alloc_lock) in process context with softirqs enabled, whereas
+__put_task_struct_rcu_cb() runs in RCU_SOFTIRQ on !CONFIG_PREEMPT_RT:
+
+task_pinned_folios_insert()
+  task_lock(tsk)                /* SOFTIRQ-ON-W on alloc_lock */
+  <softirq: RCU_SOFTIRQ>
+    __put_task_struct_rcu_cb()
+      __put_task_struct()
+        task_pinned_pages_free()
+          task_lock(tsk)        <-- IN-SOFTIRQ-W on same lock class
+
+Under CONFIG_PROVE_LOCKING this reports an inconsistent lock state, and
+holding alloc_lock across unpin_user_folio() -> __folio_put() also risks
+lock-ordering inversions with lruvec and zone locks.  Cleaning up pinned
+folios in process context during do_exit() avoids both problems.
+
+[Severity: High]
+Does tying pinned_folios to struct task_struct and only releasing them in
+__put_task_struct() break multithreaded programs, execve(), and io_uring?
+
+If thread A pins a file and thread B in the same process calls
+POSIX_FADV_UNPIN, task_pinned_folios_remove() searches thread B's empty
+table and returns -ENOENT while generic_fadvise() silently returns 0,
+leaking thread A's pins.  Because execve() never clears
+current->pinned_folios, pins also survive into the newly exec'd program
+(including setuid binaries) with no way to unpin them.  Finally,
+io_fadvise_force_async() in io_uring/advise.c forces POSIX_FADV_PIN and
+POSIX_FADV_UNPIN onto arbitrary io-wq worker threads, binding pins to a
+transient worker's task_struct where subsequent unpins cannot find them.
+
+> diff --git a/mm/fadvise.c b/mm/fadvise.c
+> index b63fe21416ff2..3d582e0dbcb91 100644
+> --- a/mm/fadvise.c
+> +++ b/mm/fadvise.c
+
+[ ... ]
+
+> +	case POSIX_FADV_PIN:
+> +		start_index =3D offset >> PAGE_SHIFT;
+> +		end_index =3D endbyte >> PAGE_SHIFT;
+> +		nrpages =3D end_index - start_index + 1;
+> +
+> +		nrpages_max =3D max_t(unsigned long, bdi->io_pages,
+> +							file->f_ra.ra_pages);
+> +		nrpages_max =3D min_t(unsigned long, nrpages, nrpages_max);
+> +
+> +		for (i =3D 0; i < nrpages; i +=3D nrpages_max) {
+> +			unsigned long nrpages_to_ra =3D min_t(unsigned long,
+> +							    nrpages - i,
+> +							    nrpages_max);
+> +			generic_fadvise(file, offset + i * PAGE_SIZE,
+> +					nrpages_to_ra * PAGE_SIZE,
+> +					POSIX_FADV_WILLNEED);
+> +		}
+
+[Severity: Critical]
+Does passing len =3D=3D 0 (until EOF) hang the kernel in an uninterruptible
+loop?
+
+When len =3D=3D 0, endbyte is set to LLONG_MAX.  Neither POSIX_FADV_PIN nor
+POSIX_FADV_UNPIN clamps end_index to i_size_read(inode), uses sparse XArray
+iteration, calls cond_resched(), or checks fatal_signal_pending(), so on
+64-bit kernels nrpages is 2^51 and any unprivileged user calling
+posix_fadvise(fd, 0, 0, POSIX_FADV_PIN) hangs a CPU indefinitely.  On
+32-bit kernels, end_index - start_index + 1 wraps to 0 when start_index =3D=
+=3D 0
+(silently doing nothing), i +=3D nrpages_max wraps size_t i into an infinite
+loop when offset =3D=3D PAGE_SIZE and len =3D=3D 0, and offset + i * PAGE_S=
+IZE can
+overflow loff_t.
+
+[Severity: Critical]
+Can nrpages_max evaluate to 0 here and cause an infinite loop?
+
+Filesystems with a dedicated non-noop BDI such as UBIFS
+(ubifs_fill_super()), vboxsf, and uncached 9p explicitly set both
+bdi->io_pages and bdi->ra_pages to 0.  On any file on those filesystems,
+nrpages_max is 0 while nrpages >=3D 1, so i +=3D nrpages_max never advances=
+ and
+the loop spins forever in kernel mode.
+
+[Severity: Critical]
+Does recursing directly into generic_fadvise(..., POSIX_FADV_WILLNEED)
+bypass filesystem locking in file->f_op->fadvise?
+
+In fs/xfs/xfs_file.c:xfs_file_fadvise(), XFS only acquires XFS_IOLOCK_SHARED
+when advice =3D=3D POSIX_FADV_WILLNEED:
+
+fs/xfs/xfs_file.c:xfs_file_fadvise() {
+    ...
+	if (advice =3D=3D POSIX_FADV_WILLNEED) {
+		lockflags =3D XFS_IOLOCK_SHARED;
+		xfs_ilock(ip, lockflags);
+	}
+	ret =3D generic_fadvise(file, start, end, advice);
+    ...
+}
+
+Calling POSIX_FADV_PIN on an XFS file skips XFS_IOLOCK_SHARED while
+populating and pinning page-cache folios, so racing with
+fallocate(FALLOC_FL_PUNCH_HOLE) or truncate() can expose stale disk data or
+corrupt the filesystem.  Similarly, f2fs_file_fadvise() only calls
+f2fs_precache_extents() for POSIX_FADV_WILLNEED and misses extent
+precaching for POSIX_FADV_PIN.
+
+[Severity: Low]
+Does passing an unaligned offset overshoot the readahead range by one page?
+
+Because offset + i * PAGE_SIZE retains the sub-page offset while
+nrpages_to_ra * PAGE_SIZE is page-rounded, a call such as offset =3D 4095 a=
+nd
+len =3D 2 (nrpages =3D 2) passes offset =3D 4095 and len =3D 8192 to
+POSIX_FADV_WILLNEED, reading ahead 3 pages instead of 2.  Passing
+(loff_t)(start_index + i) << PAGE_SHIFT avoids the extra page.
+
+[Severity: Medium]
+Can running asynchronous POSIX_FADV_WILLNEED across the entire range before
+pinning let early chunks get evicted under memory pressure?
+
+On large ranges under memory pressure, folios populated in earlier
+readahead chunks can be reclaimed before the second loop reaches them.
+Also, because FOLL_PIN leaves folios on the regular file LRUs rather than
+the unevictable LRU, shrink_folio_list() repeatedly isolates, locks, and
+re-activates these permanently pinned folios under reclaim pressure.
+
+> +		for (i =3D 0; i < nrpages; i++) {
+> +			struct folio *folio =3D filemap_get_entry(
+> +				mapping, start_index + i);
+> +			if (folio && !xa_is_value(folio)) {
+> +				if (!try_grab_folio(folio, 1, FOLL_PIN)) {
+> +					if (task_pinned_folios_insert(current, folio))
+> +						unpin_user_folio(folio, 1);
+> +				}
+> +
+> +				folio_put(folio);
+> +			}
+> +		}
+
+[Severity: Critical]
+Does this allow any unprivileged user to pin arbitrary physical RAM out of
+reclaim without CAP_IPC_LOCK, RLIMIT_MEMLOCK, or pinned_vm accounting?
+
+Because shrink_folio_list() skips folios with folio_maybe_dma_pinned(), an
+unprivileged process can permanently lock arbitrary RAM (including shared
+read-only system libraries) and trigger unrecoverable system-wide OOM, or
+repeatedly pin one shared page to drive its refcount to
+FOLIO_REF_COUNT_LIMIT and cause -ENOMEM for other users.  In addition,
+task_pinned_folios_insert() allocates unbounded duplicate tracking nodes
+with unaccounted GFP_ATOMIC in sleepable syscall context, draining
+emergency atomic reserves and bypassing memcg limits, and errors from
+try_grab_folio() or insertion are silently ignored.
+
+[Severity: High]
+Does taking FOLL_PIN directly on page-cache folios violate the long-term
+pinning invariant for ZONE_MOVABLE and MIGRATE_CMA?
+
+Regular page-cache folios are allocated with movable GFP flags and
+frequently reside in ZONE_MOVABLE or CMA regions.  Because POSIX_FADV_PIN
+holds pins indefinitely across syscalls without checking
+folio_is_longterm_pinnable() or migrating folios (as memfd_pin_folios()
+does via check_and_migrate_movable_folios()), this permanently blocks CMA
+allocations, memory offlining, and compaction, while also polluting
+NR_FOLL_PIN_* DMA-pin counters.
+
+[Severity: Medium]
+Does incrementing i by 1 instead of folio_nr_pages(folio) over-pin large
+folios?
+
+filemap_get_entry() returns the same multi-page struct folio * for every
+subpage index within a large folio.  Stepping i by 1 calls
+try_grab_folio() and task_pinned_folios_insert() up to 512 times for a
+single 2 MiB folio, inserting 512 duplicate nodes into the same hash bucket.
+
+[Severity: High]
+Can page-by-page iteration on large folios allow POSIX_FADV_UNPIN on an
+unpinned subpage to remove another subpage's pin?
+
+Because both POSIX_FADV_PIN and POSIX_FADV_UNPIN step i by 1 and track only
+the struct folio * pointer, pinning page 0 of a large folio and later
+unpinning page 1 (which was never pinned) retrieves the same struct folio *
+and removes page 0's pin, in addition to the up to 512x duplicate FOLL_PIN
+and GFP_ATOMIC slab amplification per 2 MiB folio.
+
+[Severity: Medium]
+Should errors from the recursive POSIX_FADV_WILLNEED call,
+try_grab_folio(), and task_pinned_folios_insert() be returned to userspace?
+
+Right now, if kmalloc_obj(..., GFP_ATOMIC) fails with -ENOMEM under memory
+pressure or try_grab_folio() fails, generic_fadvise() ignores the error and
+returns 0 with the range only partially pinned or unpinned.
+
+[Severity: High]
+Does recording pins on current->pinned_folios break io_uring
+IORING_OP_FADVISE, multithreaded processes, and execve()?
+
+In io_uring/advise.c, io_fadvise_force_async() returns true for the default
+branch (which includes POSIX_FADV_PIN and POSIX_FADV_UNPIN), so io_uring
+dispatches them to arbitrary io-wq worker threads.  Pins attach to a
+worker's task_struct, causing later POSIX_FADV_UNPIN calls from the
+submitting task or another worker to silently fail with -ENOENT while
+worker exit drops user pins prematurely.  Similarly, sibling threads cannot
+unpin each other's folios, and execve() leaks pinned folios into the new
+executable image.
+
+> +	case POSIX_FADV_UNPIN:
+> +		start_index =3D offset >> PAGE_SHIFT;
+> +		end_index =3D endbyte >> PAGE_SHIFT;
+> +		nrpages =3D end_index - start_index + 1;
+> +
+> +		for (i =3D 0; i < nrpages; i++) {
+> +			struct folio *folio =3D filemap_get_entry(
+> +				mapping, start_index + i);
+> +
+> +			if (folio && !xa_is_value(folio)) {
+> +				if (!task_pinned_folios_remove(current, folio))
+> +					unpin_user_folio(folio, 1);
+> +
+> +				folio_put(folio);
+> +			}
+> +		}
+
+[Severity: High]
+Does POSIX_FADV_UNPIN permanently leak folio pins and task_pinned_node
+allocations if the file is truncated or hole-punched while pinned?
+
+POSIX_FADV_UNPIN only looks up folios via filemap_get_entry().  If the
+range is truncated, hole-punched, or invalidated, the pinned folio is
+removed from mapping->i_pages while FOLL_PIN keeps it alive, so
+POSIX_FADV_UNPIN sees NULL or a replacement folio, silently returns 0, and
+leaves the original folio pinned until task destruction.  Errors from
+task_pinned_folios_remove() are also silently discarded.
+
+[Severity: High]
+Can POSIX_FADV_UNPIN ever release a folio after truncate_inode_folio()
+evicts it from mapping->i_pages?
+
+truncate_inode_folio() calls filemap_remove_folio(folio) unconditionally on
+ftruncate() or FALLOC_FL_PUNCH_HOLE, detaching the pinned folio from the
+page cache while FOLL_PIN keeps it allocated in RAM.  Because
+current->pinned_folios stores only the raw struct folio * and
+POSIX_FADV_UNPIN relies exclusively on filemap_get_entry(), the orphaned
+pin and slab node cannot be found or freed until __put_task_struct().
+
+[Severity: High]
+Can this loop cause soft lockups on non-preemptible kernels by doing O(N^2)
+linear scans under task_lock() without cond_resched()?
+
+Every iteration calls task_pinned_folios_remove(), which takes
+spin_lock(&tsk->alloc_lock) and linearly scans one of the 64 buckets.  With
+hundreds of thousands of pinned pages (or large folios / duplicates
+colliding in one bucket), this runs O(N^2 / 64) to O(N^2) list walks under
+task_lock() with no preemption points.
+
+> diff --git a/tools/testing/selftests/mm/fadvise_pin.c b/tools/testing/sel=
+ftests/mm/fadvise_pin.c
+> new file mode 100644
+> index 0000000000000..20158d69e8cd3
+> --- /dev/null
+> +++ b/tools/testing/selftests/mm/fadvise_pin.c
+
+[ ... ]
+
+> +#define LOG(level, fmt, ...) \
+> +	do { \
+> +		struct timespec ts =3D {0}; \
+> +		char _time_str[24] =3D ""; \
+> +		\
+> +		(void)clock_gettime(CLOCK_REALTIME, &ts); \
+> +		strftime(_time_str, sizeof(_time_str), "%Y-%m-%d %H:%M:%S", \
+> +			gmtime(&ts.tv_sec)); \
+> +		fprintf(stderr, "%5s %s.%03ld %16s:%-4d - " fmt "\n", \
+> +			#level, _time_str, ts.tv_nsec / 1000000L, __FILE__, __LINE__, \
+> +			##__VA_ARGS__); \
+> +	} while (0)
+
+[Severity: Low]
+Is LOG() safe to call from multiple worker threads and from
+signal_handler()?
+
+gmtime() writes to a shared static struct tm buffer (use gmtime_r()
+instead), and signal_handler() invokes LOG(), which calls non-async-signal-
+safe functions (gmtime(), strftime(), fprintf()) that can deadlock on
+internal libc locks if SIGINT or SIGTERM arrives during logging.
+
+[ ... ]
+
+> +	while (global_args.is_running) {
+> +		buf_value++;
+> +		memset(buf, buf_value, global_args.pagesize);
+> +		buf_pos =3D ((size_t)random() % (global_args.io_buf_pages - buf_pages)=
+) *
+> +			  global_args.pagesize;
+
+[Severity: Low]
+Can this divide by zero when --io-buffer-size is smaller than 2 * pagesize?
+
+main() clamps io_buf_len to pagesize (making io_buf_pages =3D=3D 1), so both
+writer() and reader() evaluate modulo (1 - 1) and raise SIGFPE.  Because
+main() registers signal_handler() for SIGFPE (which ignores SIGFPE and
+returns), the CPU re-executes the faulting division in an infinite loop.
+
+[ ... ]
+
+> +	signal(SIGINT, signal_handler);
+> +	signal(SIGFPE, signal_handler);
+> +	signal(SIGTERM, signal_handler);
+
+[Severity: Low]
+Was SIGFPE intended to be SIGPIPE here?
+
+signal_handler() handles SIGPIPE rather than SIGFPE, so catching SIGFPE
+causes an infinite fault loop if writer() or reader() hits modulo-by-zero
+with --io-buffer-size <=3D pagesize (and main() also divides by num_threads
+without checking num_threads > 0).  There are also a few other runtime bugs
+in main(): clock_gettime() failure inside main_1: jumps back to main_1: in
+an infinite loop, th_args_mem_allocator is allocated with
+sizeof(struct thread_args) instead of sizeof(*th_args_mem_allocator), and
+posix_fadvise()/pthread_create() errors log errno instead of the returned
+rc.
+
+[ ... ]
+
+> +			case 4:
+> +				strncpy(global_args.fpath_reg, optarg,
+> +					sizeof(global_args.fpath_reg) - strlen(optarg));
+> +				break;
+
+[Severity: Low]
+Does subtracting strlen(optarg) from sizeof(global_args.fpath_reg) underflow
+size_t when optarg is longer than PATH_MAX?
+
+That causes strncpy() to overflow global_args in BSS, and inputs longer than
+PATH_MAX / 2 are truncated without a NUL terminator.  The same applies to
+case 5 below; bounding the copy to sizeof(dst) - 1 avoids both bugs.
+
+> +			case 5:
+> +				strncpy(global_args.fpath_fadv, optarg,
+> +					sizeof(global_args.fpath_fadv) - strlen(optarg));
+> +				break;
+
+[Severity: Low]
+Can this strncpy() similarly underflow size_t and overflow global_args in
+BSS when --fpath-fadv exceeds PATH_MAX, or truncate valid paths longer than
+PATH_MAX / 2 without NUL-terminating?
+
+[ ... ]
+
+> +	if (global_args.consume_len) {
+> +		th_args_mem_allocator =3D calloc(
+> +			num_threads, sizeof(struct thread_args));
+
+[Severity: Low]
+Should this use sizeof(*th_args_mem_allocator) instead of
+sizeof(struct thread_args)?  Using struct thread_args over-allocates
+th_args_mem_allocator by roughly 500x.
+
+[ ... ]
+
+> +		for (i =3D 0; i < num_threads; i++) {
+> +			rc =3D pthread_create(&th_mem_allocator[i],
+> +				NULL, mem_allocator, &th_args_mem_allocator[i]);
+> +			if (rc !=3D 0) {
+> +				LOG(ERROR, "Failed in pthread_create, error %d:'%s'",
+> +				    errno, strerror(errno));
+> +				goto main_1;
+> +			}
+> +		}
+
+[Severity: Low]
+Can jumping to main_1 on a partial pthread_create() failure cause a
+use-after-free?
+
+main_1 frees th_args_mem_allocator, its buffers, and th_args_reg/fadv
+without joining already-running mem_allocator or initial_writer threads.
+Similarly, on pthread_clockjoin_np() timeouts, main() calls
+pthread_cancel() without pthread_join() before closing fds and freeing
+thread argument structs.
+
+[ ... ]
+
+> +		for (i =3D 0; i < num_threads; i++) {
+> +			rc =3D pthread_clockjoin_np(th_mem_allocator[i], NULL,
+> +						  CLOCK_MONOTONIC, &ts_timeout);
+
+[Severity: Medium]
+Does fadvise_pin.c fail to compile without #define _GNU_SOURCE?
+
+pthread_clockjoin_np() is a GNU extension and tools/testing/selftests/mm/
+Makefile does not pass -D_GNU_SOURCE, causing an implicit-function-
+declaration error on GCC 14+ and Clang 16+.  Under -Wall, ts_100ms and
+ts_1s also trigger unused-const-variable warnings, and printing uint64_t
+with %12lu (instead of PRIu64) and off_t with %zu produces format
+mismatches on 32-bit targets.
+
+[ ... ]
+
+> +		for (i =3D 0; i < num_threads; i++) {
+> +			th_args_reg[i].writer_fd =3D dup(th_args_reg[i].main_fd);
+
+[Severity: Low]
+Do writer() and reader() race on a shared file offset because writer_fd and
+reader_fd are created with dup()?
+
+dup() shares the underlying open file description, so concurrent
+lseek()+write() in writer() and lseek()+read() in reader() clobber each
+other's file offset and skew the I/O counts.  Using pread()/pwrite() avoids
+the race.
+
+[ ... ]
+
+> +			rc =3D posix_fadvise(th_args_fadv[i].writer_fd, 0,
+> +					   global_args.io_buf_len, POSIX_FADV_PIN);
+> +			if (rc)
+> +				LOG(ERROR, "Failed in posix_fadvise(%d), error %d:%s\n",
+> +				    th_args_fadv[i].writer_fd, errno, strerror(errno));
+
+[Severity: Medium]
+Should posix_fadvise() failures log rc instead of errno and fail the test?
+
+Both posix_fadvise() and pthread_create() return positive error numbers in
+rc without setting errno, and posix_fadvise() errors are currently ignored.
+In addition, fatal errors jumping to main_1 return 0 if --reader-disable is
+set, the default run asserts a racy throughput comparison with zero memory
+pressure, the test does not use kselftest.h reporting, and adding
+fadvise_pin only to TEST_GEN_FILES in tools/testing/selftests/mm/Makefile
+means make run_tests never executes it.
+
+[ ... ]
+
+> +	while (global_args.is_running) {
+> +		long time_diff =3D 0L;
+> +		struct timespec ts_cur =3D {0};
+> +
+> +		if (clock_gettime(CLOCK_MONOTONIC, &ts_cur) !=3D 0) {
+> +			LOG(WARN, "clock_gettime() failed, error %d:'%s'",
+> +			    errno, strerror(errno));
+> +			continue;
+> +		}
+> +
+> +		time_diff =3D 1000000000L * (ts_timeout.tv_sec - ts_cur.tv_sec) +
+> +			    ts_timeout.tv_nsec - ts_cur.tv_nsec;
+> +
+> +		if (time_diff <=3D 0L) {
+> +			LOG(INFO, "The timeout period has elapsed");
+> +			break;
+> +		}
+> +	}
+
+[Severity: Low]
+Does this tight busy-wait loop burn 100% CPU while benchmarking, and
+overflow 32-bit long for timeout_s >=3D 2?
+
+Using clock_nanosleep() avoids spinning a CPU core during the measurement
+window, and using int64_t/long long avoids signed 32-bit overflow when
+multiplying seconds by 1000000000L.
+
+> +main_1:
+> +
+> +	global_args.is_running =3D UINT8_C(0);
+> +
+> +	nanosleep(&ts_100us, NULL);
+> +
+> +	if (clock_gettime(CLOCK_MONOTONIC, &ts_timeout) !=3D 0) {
+> +		LOG(ERROR, "clock_gettime() failed, error %d:'%s'",
+> +		    errno, strerror(errno));
+> +		goto main_1;
+> +	}
+
+[Severity: Low]
+Does jumping back to main_1 from inside main_1 create an infinite loop if
+clock_gettime() fails?
+
+[ ... ]
+
+> +	if (!global_args.reader_disable)
+> +		assert(reader_fadv_ops_total > reader_reg_ops_total);
+> +
+> +	return 0;
+
+[Severity: Medium]
+Should this selftest report results via kselftest.h and verify page-cache
+pinning deterministically?
+
+Right now it uses bare assert() and return 0 instead of ksft_print_header(),
+ksft_test_result_*(), and ksft_finished() (and returns 0 on setup errors
+when --reader-disable is set).  Under default arguments (consume_len =3D=3D=
+ 0,
+io_buf_len =3D=3D 2 * pagesize), there is no memory pressure so both file s=
+ets
+stay in page cache, making reader_fadv_ops_total > reader_reg_ops_total a
+flaky scheduling race rather than a check of page-cache pinning.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207025825.1253=
+994-1-dev@nalramli.com?part=3D1
