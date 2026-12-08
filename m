@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796693860;
-	b=Z3pgmzGt3HkPWiq7can039qO0SCgVG2Bw1ADsbXmTjPNnyZiY6nhvToJ23qZAGL/xWVL
-	 IlZqPXpIpR1DNTDtyxBDcsUPxMn7crCozl569Wu+pyBjqZgwGD2RAhf5j7IVkBzWdEzM9
-	 +FiyDyanoRgA94dh4ths81lA8978m9l1lzyh8hpJwXeLFNIZZbp18nIAHy68sGHFMbwb1
-	 9IizDoghIpN8hzJ2ko9VZJZlOJs/euNwQXAkVFu8iX8FqWGxaHA/f9+hpJcXrxzNO00KF
-	 k2dvbPdIyV+Zs7oK8RqULHXfyDTzJjvqWi7ojVps7RSLD63AVC6MBg70pJEcwOrR5Fw==
+	t=1796693931;
+	b=cp4MC/Mpa/6V7m5R2y48+QKG7wf1dUBZuj5NRctMFuJo6fTzQiVkGeUR2CrsRf6ogZ1c
+	 gSFu0hHzGfsOw73iYML/jqJzodD9ARyJh4s4xP+JI4BKHBQYiI3GuQn+13BbSm8aOjXDA
+	 fvzdtIJBVWcMGZANZFAvUXvZmY4w1HJ/WuMxYBob2PMrJjLdu9xBVWFkuTsXPRU/J240R
+	 vY0/ZtgNx17fTkmrFb01473iIt64HRMN6BLefeDIyIQCJSQsumkASeW/8MxCULrRNmxVQ
+	 863s2NFawDHEvXmejRBeLOTFWvHeJgNZC7jQ0YEg3R/ZHmfKnzAndVEQUS3rH/H7jPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796693860;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693931;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=y3LRYIx0aeC/VYzsXbbK/8S8MqblhtcxM7LNr84TEIo=;
-	b=ILp0M3mKdZVcN55dOZSz07mqvRG0BQ6KdGVrwrlBaZnTkWSvQTsUInR0iGYNZPl9l0dV
-	 x4raUltSzM4JXfYfObWMPT7bI15J7eVJ5FIWQ5n8zWRAlRHCvkdTEViUcP1cpYzZLg8kR
-	 N1cs++iE7ZwvZ8BMm9xay63L4Tr1d+J+OU/yRIwv6pVizcaDPDPxfszck+3Qyyhc/MXZ4
-	 /GGg6PKmMXZ35LKFej4v2kmKxaomYlG+ehvvzLSah1Jw7aQiXsKY49HYGJJ9hvQ/8EXE8
-	 jBJtnXliei+0cMmUYT6baqEQkgaqyiGxJuqZB/i6P8AfvcQBC+uCWZoIKUaq55FBcFA==
+	bh=AC642gQbspQsWwAUZPq/iQ+0GSBDzRfYQaJQak403rc=;
+	b=mQFB5l4RDbGYyF5xry4/bJS637Ecad5h+ySjVGdd0Xg/mxnBmuAoRtCR0H5iyvHzdqNo
+	 L6KBzHJcnmJ/xdY5ycSussxu5MONAfAFh6A8dZjAl1FY8GhlBFLDi8h8GAsu5xDIBUj9p
+	 xGoIRtJJZZLXwNLemJSnLMX3L4UiQqQmSPyvwQLPgOszhRwxghRDYaNtBEqmiOjZZN53P
+	 38aumZ+x9ErOUMhB4I/ExGwJHK7ZRBIlrya4rPd90yukTFy1XBPrB4Iqcbt8EN8m1NWtn
+	 l41Eb2tV4s3eZ3iWZFZpzvRh9G7DU82ygPLNb+GJqtntSuWV6tNhjxwcLCQ8dOklGJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LWp42D47;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwVoD1Rx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39959606A31D
-	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 01:37:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC4E0606A32D
+	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 01:38:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LWp42D47
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02E7A1F00936;
-	Tue,  8 Dec 2026 01:37:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwVoD1Rx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A12981F00936;
+	Tue,  8 Dec 2026 01:38:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796693860;
-	bh=y3LRYIx0aeC/VYzsXbbK/8S8MqblhtcxM7LNr84TEIo=;
+	s=k20260515; t=1796693930;
+	bh=AC642gQbspQsWwAUZPq/iQ+0GSBDzRfYQaJQak403rc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LWp42D47AculMwDKOLF0j9QMb5EVqP/Z11uLeodK+b6MTXlSXsUxo9GiC2aXccWKQ
-	 dzYd8dYTzNAGnvXRdDN8mJ6A578e3vpHLGvpSYgvJqVj+5BgrZUc+oyJ70MHJIOuhQ
-	 U6VN6UgMgTWb8YrXyI9vY1RAYitYX60f8j6YetpJxmrg01knxVfuPgzSl3O8HunqoC
-	 gkCKKcoKy1U3tBl/BM4+wblYchy7GK65f9kLMU/IRyS7mnzAFhtIgA5rVdcHFJ+WdS
-	 WnvHS07goXbXm8kEtrRwu8+gRvYiMlsVaTmxdZS5gSeAYXprSyc5SlU4jZROv5ybJH
-	 LFXwnIVOVL7Lg==
-Message-ID: <sashiko-outbox-255528@kernel.org>
+	b=TwVoD1RxZy6U4tPiBBF+iC3x6EApKP4Si4KMEPd09T+3ecOipSzL2aNSwwZwS0Cbw
+	 oytLPKWcurcB9+ii+BQKAVE/2Ay8HUpYnC6QMa1qYe/YZuchYBAUGAwMJsTKI3dwl/
+	 gk2/JJH2WgoYEkEfD8zmiB+dbL1SkMvuo9zmcqMpjInqm4Yv6MuS9vGBCu0vg9AxQA
+	 bHcFGlrtU5cI3/WxY4ZSdpJQRif03WbOPKw/yNzWGQHYmBmyeg93QjyFJEnoMW8f0g
+	 YBeijP0eDBL7w0gRin5NmNOFbFBAZ/owc0ZB6Q5LEcLrfWLmYXMDJBiCLrz5IJSCS/
+	 7V1UzWD+3c/Qw==
+Message-ID: <sashiko-outbox-255530@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 6/8] perf tests data: Inject build ids into a
- recording
+Subject: Re: [PATCH v1 2/8] perf tests data: Check build-id cache missing
+ entries
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Arnaldo Carvalho de Melo" <acme@kernel.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261208011743.17148-7-acme@kernel.org>
+In-Reply-To: <20261208011743.17148-3-acme@kernel.org>
 References: <20261208011743.17148-1-acme@kernel.org>
- <20261208011743.17148-7-acme@kernel.org>
+ <20261208011743.17148-3-acme@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,83 +61,79 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 01:37:39 +0000
+Date: Tue, 08 Dec 2026 01:38:50 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] perf tests: test_inject_build_ids() hardcodes 40-char SHA-1
-  build IDs
-- [Low] perf tests: unchecked perf report exit status in
-  test_inject_build_ids()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] perf tests: grep fails on short build-ids in
+  test_buildid_cache_missing()
 --
 
-commit b9963f278c17fc415e5dad1e4d58d1b19f248426
+commit 8be865aabbee61e22d4ba21b20042d934be7b8d2
 Author: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-perf tests data: Inject build ids into a recording
+perf tests data: Check build-id cache missing entries
 
-This commit adds test_inject_build_ids() to data_pipeline.sh to record
-without build ids, run perf inject -b, and verify that the output contains
-a build-id table and the workload's build id.
+This commit adds test_buildid_cache_missing() to the perf data pipeline
+shell test to verify that perf buildid-cache --missing reports an
+uncached workload binary and stops reporting it once added to the cache.
 
 > diff --git a/tools/perf/tests/shell/data_pipeline.sh b/tools/perf/tests/s=
 hell/data_pipeline.sh
-> index d33a42abaa235..63eafc63d4655 100755
+> index beaa2fe8eedde..11cd065d04e99 100755
 > --- a/tools/perf/tests/shell/data_pipeline.sh
 > +++ b/tools/perf/tests/shell/data_pipeline.sh
-> @@ -228,6 +228,66 @@ test_buildid_list_kernel_maps() {
->  	echo "Check buildid-list --kernel-maps [Success]"
->  }
+> @@ -39,6 +39,52 @@ if ! perf test -w noploop >/dev/null 2>&1; then
+>  	exit 2
+>  fi
 > =20
-> +test_inject_build_ids() {
+> +test_buildid_cache_missing() {
 
 [ ... ]
 
-> +	if [[ "${in_id}" =3D~ ^[0-9a-f]{40}$ ]]; then
-> +		fail "inject: ${perf_bin} already has a build id in the recording"
+> +	# The build id column of the row whose path is the perf binary.
+> +	id=3D$(perf --buildid-dir "${cache}" buildid-list -i "${data}" |
+> +	     awk -v p=3D"${perf_bin}" '$2 =3D=3D p { print $1 }')
+> +	if [ -z "${id}" ]; then
+> +		fail "missing: no build id for ${perf_bin} in ${data}"
 > +		return
 > +	fi
 > +
-> +	perf --buildid-dir "${cache}" inject -b -i "${data}" -o "${inj}" \
-> +		2>/dev/null ||
-> +		{ fail "inject: perf inject -b failed"; return; }
+> +	perf --buildid-dir "${cache}" buildid-cache --missing "${data}" \
+> +		> "${missing}" 2>/dev/null ||
+> +		{ fail "missing: perf buildid-cache --missing failed"; return; }
 > +
-> +	out_id=3D$(perf --buildid-dir "${cache}" buildid-list -i "${inj}" |
-> +		 awk -v p=3D"${perf_bin}" '$2 =3D=3D p { print $1 }')
-> +	if [[ ! "${out_id}" =3D~ ^[0-9a-f]{40}$ ]]; then
-> +		fail "inject: ${perf_bin} has no build id in the output"
+> +	grep -Fq "${id} ${perf_bin}" "${missing}" ||
+> +		{ fail "missing: ${id} ${perf_bin} not reported"; return; }
+> +
+> +	perf --buildid-dir "${cache}" buildid-cache -a "${perf_bin}" ||
+> +		{ fail "missing: cannot add ${perf_bin} to the cache"; return; }
+> +
+> +	perf --buildid-dir "${cache}" buildid-cache --missing "${data}" \
+> +		> "${missing}" 2>/dev/null ||
+> +		{ fail "missing: perf buildid-cache --missing failed after add"; retur=
+n; }
+> +
+> +	if grep -Fq "${id} ${perf_bin}" "${missing}"; then
+> +		fail "missing: ${id} still reported after adding ${perf_bin}"
 > +		return
 > +	fi
 
 [Severity: Medium]
-Can this fail when the perf binary is linked with a non-40-character build
-id?
+Will these grep -Fq "${id} ${perf_bin}" checks fail when the perf binary
+has a build-id shorter than 40 hex characters?
 
-tools/perf does not force --build-id=3Dsha1, and perf supports shorter build
-ids such as ld.lld's 16-hex-char default or 32-hex-char md5.  On those
-builds, the 40-char regex on out_id falsely fails the test, and the same
-regex on in_id above misses a shorter build id leaking into d.data.
+dsos__fprintf_buildid_cb() formats each entry with "%-40s %s\n",
+right-padding shorter build-ids with spaces.  On builds linked with
+ld.lld (--build-id=3Dfast emits 16 hex characters), multiple spaces
+separate the build-id from the path, while awk strips them from id.
 
-For build ids longer than 20 bytes (such as --build-id=3Dsha256),
-elf_read_build_id() truncates the id to 20 bytes while readelf -n prints
-the full string, so the later out_id !=3D real_id check also fails.
-Accepting shorter hex ids and comparing the prefix of real_id avoids this.
-
-> +
-> +	if perf report --header-only -i "${inj}" 2>/dev/null |
-> +	   grep -q 'missing features:.*BUILD_ID'; then
-> +		fail "inject: the output has no build-id table"
-> +		return
-> +	fi
-
-[Severity: Low]
-Will a failing perf report --header-only silently pass this check?
-
-data_pipeline.sh does not enable pipefail, so if perf report fails and
-writes nothing to stdout, grep -q exits 1 and the test treats the build-id
-table as present.  Capturing the perf report output and checking its exit
-status before grepping would avoid masking command failures.
+The first grep -Fq then fails the test falsely, and the second grep -Fq
+would silently miss a short build-id still reported after adding
+perf_bin to the cache.  Matching fields with awk ($1 =3D=3D id && $2 =3D=3D=
+ p)
+handles any build-id length.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208011743.1714=
-8-1-acme@kernel.org?part=3D6
+8-1-acme@kernel.org?part=3D2
