@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796693931;
-	b=cp4MC/Mpa/6V7m5R2y48+QKG7wf1dUBZuj5NRctMFuJo6fTzQiVkGeUR2CrsRf6ogZ1c
-	 gSFu0hHzGfsOw73iYML/jqJzodD9ARyJh4s4xP+JI4BKHBQYiI3GuQn+13BbSm8aOjXDA
-	 fvzdtIJBVWcMGZANZFAvUXvZmY4w1HJ/WuMxYBob2PMrJjLdu9xBVWFkuTsXPRU/J240R
-	 vY0/ZtgNx17fTkmrFb01473iIt64HRMN6BLefeDIyIQCJSQsumkASeW/8MxCULrRNmxVQ
-	 863s2NFawDHEvXmejRBeLOTFWvHeJgNZC7jQ0YEg3R/ZHmfKnzAndVEQUS3rH/H7jPg==
+	t=1796694014;
+	b=y3g//DEqftj/cosVceAVbJ0ioBT8hcoP26TViAqoQk2ZidkVRKXFq5yHFo6fcXX5FULS
+	 xAT+TNtV+QVB4oE0wLUjB1EqJU7acxTW5UegYIH5EKwHeWDcteKsdChUi7LJ9tmOzRRk9
+	 I2LjVkanrrIGFd1Y/+uOZwCv9k7QclMaITqhxlL9wLRqIIr6iV4TANLiSUf5OEEbdvcjq
+	 C+7r77FZmsYinPyhBEL3BxEb1ZU8gpireLeH8qdRdRuEDKx7J6ZTgcCeWeY8XKHwCqNsE
+	 h8ESpnXeZ1FQ7H01cLDkiRjaUDtoiL0fez1HI4ZGbD5onxySmEQ3owpdTKW1zEwrtVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796693931;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796694014;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=AC642gQbspQsWwAUZPq/iQ+0GSBDzRfYQaJQak403rc=;
-	b=mQFB5l4RDbGYyF5xry4/bJS637Ecad5h+ySjVGdd0Xg/mxnBmuAoRtCR0H5iyvHzdqNo
-	 L6KBzHJcnmJ/xdY5ycSussxu5MONAfAFh6A8dZjAl1FY8GhlBFLDi8h8GAsu5xDIBUj9p
-	 xGoIRtJJZZLXwNLemJSnLMX3L4UiQqQmSPyvwQLPgOszhRwxghRDYaNtBEqmiOjZZN53P
-	 38aumZ+x9ErOUMhB4I/ExGwJHK7ZRBIlrya4rPd90yukTFy1XBPrB4Iqcbt8EN8m1NWtn
-	 l41Eb2tV4s3eZ3iWZFZpzvRh9G7DU82ygPLNb+GJqtntSuWV6tNhjxwcLCQ8dOklGJA==
+	bh=0xGqStJWtcq4p0lcAwL8JUQrrBw7Ol5W1QFeoxbYgUw=;
+	b=CdUhu6ojIf6GZ+xFzq94Oripg+DtblZZDieYmTBS+jUXfpimiRTG01r9GEGkM3P+Dtls
+	 8NUk3BDx9nv3De9DiIy+6qzZ/BNPnVNPODhycj/0l9j6TMEfpqIPH3rRcUQRqEv6S/VJG
+	 afouGhpYU0XCi+TIuONsGEtV0K6iLt0zcHPIqomHXnrFL6WsyUa0rUI/IRrC3NrmqrvDX
+	 pCcQ3aYJ1PN/qcBlse+HAJzscZlANk1mSKf7+YzP/noAb3bO88lHBFRPfj+Q9N2H/KIBE
+	 f0mHBlflgQVPbFkzH+cDB/mi9so8D4u7uSd5mbu8leESr7cwzOi/Dg33QhY8yMvyJiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwVoD1Rx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eWF2jmkG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC4E0606A32D
-	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 01:38:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B10606A31D
+	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 01:40:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwVoD1Rx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A12981F00936;
-	Tue,  8 Dec 2026 01:38:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eWF2jmkG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BD1F1F0092B;
+	Tue,  8 Dec 2026 01:40:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796693930;
-	bh=AC642gQbspQsWwAUZPq/iQ+0GSBDzRfYQaJQak403rc=;
+	s=k20260515; t=1796694014;
+	bh=0xGqStJWtcq4p0lcAwL8JUQrrBw7Ol5W1QFeoxbYgUw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TwVoD1RxZy6U4tPiBBF+iC3x6EApKP4Si4KMEPd09T+3ecOipSzL2aNSwwZwS0Cbw
-	 oytLPKWcurcB9+ii+BQKAVE/2Ay8HUpYnC6QMa1qYe/YZuchYBAUGAwMJsTKI3dwl/
-	 gk2/JJH2WgoYEkEfD8zmiB+dbL1SkMvuo9zmcqMpjInqm4Yv6MuS9vGBCu0vg9AxQA
-	 bHcFGlrtU5cI3/WxY4ZSdpJQRif03WbOPKw/yNzWGQHYmBmyeg93QjyFJEnoMW8f0g
-	 YBeijP0eDBL7w0gRin5NmNOFbFBAZ/owc0ZB6Q5LEcLrfWLmYXMDJBiCLrz5IJSCS/
-	 7V1UzWD+3c/Qw==
-Message-ID: <sashiko-outbox-255530@kernel.org>
+	b=eWF2jmkGI6Wao31lr9oq+iJqsw7Vi7N8H6uWcVWX8wlXPfiPyKM5gDENF9vr7eKKA
+	 ZVTnAOrM6pQMQVif9mN4AT1/dVRV6hAc7puKzsbKYtIxYBRUaI1zdH2HkhAPhQNftd
+	 80xV51b1O7OakVHtM9uW8C7ysr1dvjE403XeZALW1OCLn5Z8NuD0+fotzrAHXxxnjk
+	 /NVE0wQuDXGSq0U8p1pA3A0YTcsEamY5TBUpV8CT6DmCEce/L1RZk14Rur1TWYF8th
+	 qRPBc1j01uzjPxBhiDI43ILSZc+sGW5W8RQKeCyze7obRND95wyJx8829iMrvMHXWV
+	 b4wdgkXB8p7tw==
+Message-ID: <sashiko-outbox-255535@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 2/8] perf tests data: Check build-id cache missing
- entries
+Subject: Re: [PATCH v1 1/8] perf tests data: Archive a userspace workload
+ recording
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Arnaldo Carvalho de Melo" <acme@kernel.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261208011743.17148-3-acme@kernel.org>
+In-Reply-To: <20261208011743.17148-2-acme@kernel.org>
 References: <20261208011743.17148-1-acme@kernel.org>
- <20261208011743.17148-3-acme@kernel.org>
+ <20261208011743.17148-2-acme@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,79 +61,97 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 01:38:50 +0000
+Date: Tue, 08 Dec 2026 01:40:13 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] perf tests: grep fails on short build-ids in
-  test_buildid_cache_missing()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] perf tests: workdir leaked if mkdir fails or signal arrives
+  before trap
+- [Low] perf tests: fragile perf_bin resolution and awk matching in
+  data_pipeline.sh
 --
 
-commit 8be865aabbee61e22d4ba21b20042d934be7b8d2
+commit 55688ac02be165dd00a650681bf11bfc4f4f00b4
 Author: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-perf tests data: Check build-id cache missing entries
+perf tests data: Archive a userspace workload recording
 
-This commit adds test_buildid_cache_missing() to the perf data pipeline
-shell test to verify that perf buildid-cache --missing reports an
-uncached workload binary and stops reporting it once added to the cache.
+This commit adds a shell test that records a userspace noploop workload
+with an isolated build-id cache, runs perf archive, and verifies that the
+resulting tarball includes the workload's build-id entry.
 
 > diff --git a/tools/perf/tests/shell/data_pipeline.sh b/tools/perf/tests/s=
 hell/data_pipeline.sh
-> index beaa2fe8eedde..11cd065d04e99 100755
-> --- a/tools/perf/tests/shell/data_pipeline.sh
+> new file mode 100755
+> index 0000000000000..beaa2fe8eedde
+> --- /dev/null
 > +++ b/tools/perf/tests/shell/data_pipeline.sh
-> @@ -39,6 +39,52 @@ if ! perf test -w noploop >/dev/null 2>&1; then
->  	exit 2
->  fi
-> =20
-> +test_buildid_cache_missing() {
+> @@ -0,0 +1,89 @@
+> +#!/bin/bash
+> +# SPDX-License-Identifier: GPL-2.0
+> +# perf data pipeline tests
+> +
+> +err=3D0
+> +workdir=3D$(mktemp -d /tmp/__perf_test.data_pipeline.XXXXXX) || exit 2
+> +
+> +# Keep the build-id cache changes made by the tests out of the user's
+> +# ~/.debug and ~/.perfconfig.
+> +export HOME=3D"${workdir}/home"
+> +mkdir -p "${HOME}" || exit 2
+> +
+> +cleanup() {
+> +	rm -rf "${workdir}"
+> +	trap - EXIT TERM INT
+> +}
+> +
+> +trap_cleanup() {
+> +	echo "Unexpected signal in ${FUNCNAME[1]}"
+> +	cleanup
+> +	exit 1
+> +}
+> +trap trap_cleanup EXIT TERM INT
+
+[Severity: Low]
+Can this leak workdir if mkdir fails or a signal arrives before the trap is
+installed?
+
+If mkdir -p "${HOME}" fails, the script exits without removing workdir, and
+a signal before trap leaves it behind.  Installing the trap right after
+mktemp -d and calling cleanup before exit 2 closes both windows while
+preserving the skip exit code.
 
 [ ... ]
 
-> +	# The build id column of the row whose path is the perf binary.
+> +perf_bin=3D$(readlink -f "$(command -v perf)") || {
+> +	echo "[Skip] perf not found"
+> +	cleanup
+> +	exit 2
+> +}
+
+[ ... ]
+
 > +	id=3D$(perf --buildid-dir "${cache}" buildid-list -i "${data}" |
 > +	     awk -v p=3D"${perf_bin}" '$2 =3D=3D p { print $1 }')
 > +	if [ -z "${id}" ]; then
-> +		fail "missing: no build id for ${perf_bin} in ${data}"
+> +		fail "archive: no build id for ${perf_bin} in ${data}"
 > +		return
 > +	fi
-> +
-> +	perf --buildid-dir "${cache}" buildid-cache --missing "${data}" \
-> +		> "${missing}" 2>/dev/null ||
-> +		{ fail "missing: perf buildid-cache --missing failed"; return; }
-> +
-> +	grep -Fq "${id} ${perf_bin}" "${missing}" ||
-> +		{ fail "missing: ${id} ${perf_bin} not reported"; return; }
 > +
 > +	perf --buildid-dir "${cache}" buildid-cache -a "${perf_bin}" ||
-> +		{ fail "missing: cannot add ${perf_bin} to the cache"; return; }
-> +
-> +	perf --buildid-dir "${cache}" buildid-cache --missing "${data}" \
-> +		> "${missing}" 2>/dev/null ||
-> +		{ fail "missing: perf buildid-cache --missing failed after add"; retur=
-n; }
-> +
-> +	if grep -Fq "${id} ${perf_bin}" "${missing}"; then
-> +		fail "missing: ${id} still reported after adding ${perf_bin}"
-> +		return
-> +	fi
+> +		{ fail "archive: cannot add ${perf_bin} to the cache"; return; }
 
-[Severity: Medium]
-Will these grep -Fq "${id} ${perf_bin}" checks fail when the perf binary
-has a build-id shorter than 40 hex characters?
+[Severity: Low]
+Will perf_bin fail to match buildid-list output when perf is a shell wrapper
+script?
 
-dsos__fprintf_buildid_cb() formats each entry with "%-40s %s\n",
-right-padding shorter build-ids with spaces.  On builds linked with
-ld.lld (--build-id=3Dfast emits 16 hex characters), multiple spaces
-separate the build-id from the path, while awk strips them from id.
+On distributions where /usr/bin/perf wraps a versioned binary (such as
+Debian's /usr/bin/perf_<ver>), readlink -f resolves perf_bin to the wrapper
+script, while buildid-list prints the executed binary's path.  That leaves
+id empty and fails test_archive, and buildid-cache -a cannot add the script.
 
-The first grep -Fq then fails the test falsely, and the second grep -Fq
-would silently miss a short build-id still reported after adding
-perf_bin to the cache.  Matching fields with awk ($1 =3D=3D id && $2 =3D=3D=
- p)
-handles any build-id length.
+Separately, if the perf binary path contains whitespace, default awk field
+splitting truncates $2 at the first space, causing $2 =3D=3D p to miss it.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208011743.1714=
-8-1-acme@kernel.org?part=3D2
+8-1-acme@kernel.org?part=3D1
