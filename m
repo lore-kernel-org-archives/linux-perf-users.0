@@ -1,63 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796742958;
-	b=0cufWk4FVf4CCMcpmJrAVXCVC3HyGDHRbdy/0KsR0zXNiMNH1gJaoCWlQaloYmZ0b7gF
-	 He5GNJuaHh9H8BVJ0kyWpuptyLtsaXeezHI9pCA0jRwMVAInl7B7t7zSK0nS4OW05K9QW
-	 ZWiz/hJwBIYolPhCZeRBqXaqugk+Zy4j9ZldudOUXJJhyO3S4HDRNRg9M+g6hgvkBV5yc
-	 m4g1rqs7VOPyjIaQe9VwWSGbxfnAW4kOoloIAvJ0pGxXGdfaIyg2H5VDsAGDvzrVKp9/m
-	 EkDqbBtrXawL+m1HOlo7+1RpL3FpRkOOdGaE2UG4heOMk2c14lqBaqP1OMfySLDWKVg==
+	t=1796743009;
+	b=ui+hJtkwY9C88hPYer/2s93Gzv/kcNv4Lt8Hwg0gcWC3zmIAwDK48ST6CcBMRVFMuneH
+	 G02hgu86ZIscXMvqC/HKKr4djBcfF2xlsiMoYpsFhERZn4ATyyDQim+wa5D/oPYGHPKqC
+	 44A0MZ8nuFb0K9nUK5LcWW3nnPZzsr2fXQaKeni0VGcuDZygqlPMYhTBbpIPHm2g9d17E
+	 TLlcByKfnSNiKhIaTMouZqTWL4jR5+QIdaV0IIA4VrWSFc8ioCrqNzKf53rBo1+CyN2PZ
+	 HeiOpxC7zZGhTMNTC26DH3kp4DILx3TO7wO/Ek8cXMsMuyW39wYf3aDDnuOXXz6/VmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742958;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yH9ER6jAgw8OS4z9uYv7keYGTuDlfPbdyRwbX1RFKvA=;
-	b=vFLjTN0McS4DygahPLHa9Fn9P0ILk+FVRtJCaY47MMWfWv33oa+m5qYhPV7xN2kxS5I6
-	 rMqDeFki4z+OBqeGaA9pkzz+axaH5erZA+n9EKJ3p617Wwk8RcWDT3fsYRjwlRC9sZWf9
-	 ABk7KlV0+nBbuVRSOXiarBw+l9eKeZ7bXEHpGTAKcd9PfZKTJM/2mSBJaJ0iGSDpUYPxQ
-	 GwwX4kQNQAYR5auhMZhqmVUEa9gdJaw5tdVAtV+i+0W3EdHSHd0jI3E1ApxSB8HJkIFF0
-	 2sQhC/9PTiyf8a4P/rtxHKryl27cnagcX4X495CRVIDu1q2hN8yVE1pQCdDh1X8Y/7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743009;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=TeRg9aN4QWyqgjou8ssmkIxTlZn3iADnvLuBnsuImpg=;
+	b=JFZYIHdwx7H1lYcgPej51u/f5x4/KnYlLhtH1yFYbGmu4Fno+nRLwi3YU4frmISvBdwF
+	 bp/yamB3BLJkquts5nJPxaxPIj9W/UtHc6RqRo5h1s4iHNnt90krKQSwWosyXKD9R2MwU
+	 NSr0Gnq+58NajptWnTTmB9rMKUUvpqrbNHAC8B7eDUHIPe/DxfFfgEvd1pxS0321FU8CU
+	 8d1On5GB1EYmRHOah0rExAoJxg5UIdUHK7SQn2UBsuDv2OjyqBGZZXMcTRVlldJfmI/jT
+	 LX4OSaZdT1C8b7MyGyUsN5kxwhxKxJhnW1lIANruTRn6g6E0lnlAuZDez8nnWBVwQ/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNOfRmE5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWFWbsAW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEFC7606A32D;
-	Tue,  8 Dec 2026 15:15:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C583606A31D
+	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 15:16:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNOfRmE5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CD4E1F00A14;
-	Tue,  8 Dec 2026 15:15:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWFWbsAW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 970451F00A06;
+	Tue,  8 Dec 2026 15:16:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796742957;
-	bh=yH9ER6jAgw8OS4z9uYv7keYGTuDlfPbdyRwbX1RFKvA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bNOfRmE5dQ2qTqpTzK6YZnpC7/IFzOrRYTsK5zFP/1yFXL6Cx6aQuK9dSeWDYt8/W
-	 mLF4FITBHYoc8P1gKrsgBvQ0MXyvWe4/8J+xkZOENRR1kILjQezy52DdLJCcqPJvV5
-	 KJ7A/GpqNhTgIj1gQOjH6caRE2wQEDsA3FwH5EPK3uu7IvEmsHrIKUmDSpKJh3ykm/
-	 auquz+RHGrnJLeXkW295xdi/k+JKRdZqcBcXjHPvdOQNGoCveNbRZeycUwerZE/yFB
-	 7LpDRuucTwFyaeJzKCQlM/EO6MuY0Opn4LlZ1TLNWD8WUm49y1yTtBgpePgYmkS7Us
-	 fdChpeGwCe7uQ==
-Date: Tue, 8 Dec 2026 09:15:55 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
-Cc: Jonathan Corbet <corbet@lwn.net>, Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-perf-users@vger.kernel.org,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	=?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>,
-	=?iso-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>,
-	Gregory CLEMENT <gregory.clement@bootlin.com>,
-	linux-mips@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org,
-	Will Deacon <will@kernel.org>, linux-doc@vger.kernel.org,
-	Mark Rutland <mark.rutland@arm.com>
-Subject: Re: [PATCH 1/6] dt-bindings: vendor-prefixes: Add arteris
-Message-ID: <179674295465.141585.16929963503553756683.robh@kernel.org>
-References: <20261130-flexnoc-pmu-v1-0-76c1ecf6f188@mobileye.com>
- <20261130-flexnoc-pmu-v1-1-76c1ecf6f188@mobileye.com>
+	s=k20260515; t=1796743008;
+	bh=TeRg9aN4QWyqgjou8ssmkIxTlZn3iADnvLuBnsuImpg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=oWFWbsAWzaXaqQCT5CSrtvwnOowGunmTfelWWeXxpGchqLggy0gi2refUTqlIWbIh
+	 g3Yn4oyd9BvrIHBbHwhI1fe3b0Ik+0eqf1evusHeNUjHnsNE7+NFWN6ZsdpOvNGVWH
+	 c89Kq/ezNFag1HJNodIyUX78IzuXJPTauqJpGboSDl66INWKXbBCfF4nmpTmaXPYRi
+	 cDzGhsIc5OF4d5NkZnF/IDcO32mHSLFDcl9bVXXbpXI5EpH9iwsgINj7x0ncGV9Yg+
+	 8jFW9p40nwJIU7+6VMrnN91VeVRqUfWv2c0G0eb+Gt2U5MqOPdnAfcXiihAekG2HNJ
+	 szE3qAD82L6/Q==
+Message-ID: <sashiko-outbox-256864@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/5] perf python: Honor perf script --max-stack
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jens Remus" <jremus@linux.ibm.com>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261208145953.3851265-8-jremus@linux.ibm.com>
+References: <20261208145953.3851265-7-jremus@linux.ibm.com>
+ <20261208145953.3851265-8-jremus@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -67,19 +60,123 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-flexnoc-pmu-v1-1-76c1ecf6f188@mobileye.com>
+Date: Tue, 08 Dec 2026 15:16:48 +0000
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] perf python: max_stack=3D0 triggers heap overflow in
+  libdw__get_entries()
+- [Medium] perf python: INT_MAX max_stack overflows 32-bit unwinder
+  zalloc()
+--
 
-On Mon, 30 Nov 2026 14:51:09 +0200, Vladimir Kondratiev wrote:
-> Add a vendor prefix entry for Arteris, Inc. (https://www.arteris.com/).
-> 
-> Signed-off-by: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
-> ---
->  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
->  1 file changed, 2 insertions(+)
-> 
+commit 84781de871fa1977471253a6c678a0ccfbb0c97d
+Author: Jens Remus <jremus@linux.ibm.com>
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+perf python: Honor perf script --max-stack
 
+This commit adds a max_stack keyword argument to perf.session and forwards
+perf script's --max-stack value via the PERF_MAX_STACK environment variable,
+passing it to thread__resolve_callchain() instead of hardcoding
+PERF_MAX_STACK_DEPTH.
+
+> diff --git a/tools/perf/util/python.c b/tools/perf/util/python.c
+> index 60dbe2dad5eb8..57d7e67ba902c 100644
+> --- a/tools/perf/util/python.c
+> +++ b/tools/perf/util/python.c
+> @@ -1081,6 +1081,12 @@ static PyTypeObject pyrf_callchain__type =3D {
+>  	.tp_as_sequence	=3D &pyrf_callchain__sequence_methods,
+>  };
+> =20
+> +/*
+> + * Maximum number of callchain entries to resolve, set from the active
+> + * perf.session like the symbol_conf settings.
+> + */
+> +static int pyrf_max_stack =3D PERF_MAX_STACK_DEPTH;
+> +
+>  static int pyrf_sample_event__resolve_callchain(struct pyrf_event *peven=
+t)
+>  {
+>  	struct callchain_cursor *cursor;
+> @@ -1095,7 +1101,7 @@ static int pyrf_sample_event__resolve_callchain(str=
+uct pyrf_event *pevent)
+> =20
+>  	cursor =3D get_tls_callchain_cursor();
+>  	if (thread__resolve_callchain(pevent->al.thread, cursor, pevent->sample,
+> -				      NULL, NULL, PERF_MAX_STACK_DEPTH) !=3D 0)
+> +				      NULL, NULL, pyrf_max_stack) !=3D 0)
+>  		return 0;
+> =20
+>  	callchain_cursor_commit(cursor);
+
+[Severity: Medium]
+Can passing pyrf_max_stack =3D=3D 0 here overflow ui->entries[] in
+libdw__get_entries()?
+
+pyrf_session__new() accepts max_stack=3D0 (including PERF_MAX_STACK=3D0 from
+perf script --max-stack 0) and passes 0 to libdw__get_entries() on DWARF
+callchain samples.  Unlike libunwind__get_entries(), libdw__get_entries()
+has no max_stack <=3D 0 guard, so it allocates zero entries[] elements.
+
+In frame_callback(), entry(pc, ui) runs before !(--ui->max_stack), writing
+out of bounds into ui->entries[0] and decrementing ui->max_stack to -1 so
+unwinding continues past the heap buffer.
+
+Returning early here when pyrf_max_stack =3D=3D 0 (or guarding max_stack <=
+=3D 0
+in libdw__get_entries()) would avoid the overflow.
+
+[ ... ]
+
+> @@ -4965,19 +4992,35 @@ static PyObject *pyrf_session__new(PyTypeObject *=
+type, PyObject *args, PyObject
+>  	PyObject *call_return =3D NULL;
+>  	char *itrace_str =3D NULL;
+>  	char *vmlinux_str =3D NULL, *kallsyms_str =3D NULL, *symfs_str =3D NULL;
+> +	PyObject *max_stack_obj =3D NULL;
+> +	long max_stack_arg =3D -1;
+>  	static char *kwlist[] =3D { "data", "sample", "stat", "context_switch",
+>  				  "call_return", "itrace", "vmlinux", "kallsyms",
+> -				  "symfs", NULL };
+> +				  "symfs", "max_stack", NULL };
+>  	struct pyrf_session *psession;
+>  	struct perf_session *session;
+> =20
+> -	if (!PyArg_ParseTupleAndKeywords(args, kwargs, "O!|OOOOzzzz", kwlist,
+> +	if (!PyArg_ParseTupleAndKeywords(args, kwargs, "O!|OOOOzzzzO", kwlist,
+>  					 &pyrf_data__type, &pdata,
+>  					 &sample, &stat, &context_switch,
+>  					 &call_return, &itrace_str,
+> -					 &vmlinux_str, &kallsyms_str, &symfs_str))
+> +					 &vmlinux_str, &kallsyms_str, &symfs_str,
+> +					 &max_stack_obj))
+>  		return NULL;
+> =20
+> +	if (max_stack_obj) {
+> +		max_stack_arg =3D PyLong_AsLong(max_stack_obj);
+> +
+> +		if (max_stack_arg =3D=3D -1 && PyErr_Occurred())
+> +			return NULL;
+> +		if (max_stack_arg < 0 || max_stack_arg > INT_MAX) {
+> +			PyErr_Format(PyExc_ValueError,
+> +				     "invalid max_stack value: %ld",
+> +				     max_stack_arg);
+> +			return NULL;
+> +		}
+> +	}
+
+[Severity: Medium]
+Can allowing max_stack up to INT_MAX here (and in pyrf_getenv_long() for
+PERF_MAX_STACK) overflow the unwinder zalloc() size on 32-bit hosts?
+
+Both libdw__get_entries() and the libunwind-arch constructors compute
+sizeof(*ui) + elem_size * max_stack without overflow checks.
+
+On 32-bit hosts, max_stack =3D 0x20000000 wraps the product to zero in
+__libunwind_arch_unwind_info__new_i386(), so zalloc() succeeds with no
+entry slots and ui->ui.ips[0] =3D first_ip writes out of bounds on the heap.
+On 64-bit hosts, values near INT_MAX request tens of gigabytes per sample.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208145953.3851=
+265-7-jremus@linux.ibm.com?part=3D1
