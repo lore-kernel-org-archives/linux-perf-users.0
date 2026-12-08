@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692091;
-	b=uz1duMzvcpEgx4x6jMVZSomv85OjvpHPazTugdUosEWvI25Jin1W0dVj5Xn8ryHSU5pc
-	 T6ZNqw3lrQ3pHTHlg3uWakxTBANH1WuDCyz9d+FtMgD+RdZBHioCSskDZSdUHJGTIMNZj
-	 1crh6tPYAyV2pizHswEjTDC52PIvK8TABikk82Tt3nDVOrbNedpVACeF/Eh2qSVGP97RU
-	 xr7OekD3AgvpIcMV7eMp+1pEb0qD58/Xb7dQUKndgfEsFKAYRiAYZbDJLsBxWc1cuwWqT
-	 uGfjffh8qZxPumvRq5gYZ9TrlaQpM8QsoAQcJum29MIwSce58hJIhbsJlBMzxHL3ekg==
+	t=1796692353;
+	b=R3jzxxXwcHdiXn1WXLIWcTxgrt/3wxpXwCaBh9nsEi7p2tWInjJ8uI5F+4VhqUySUiVP
+	 sspyxEMPlWvibx9ZCb7f08+GtRU/oHSi072i1CTioBVnPLbjoSeUktl9yCI5HReCwAQwI
+	 bOHFyHVlReZXrlJoTEt4pq6/Qty81ShaxsbtiW0fkF+CRZPCPwl8foEIqoIHfZZyXUKij
+	 Q3s/OU0p9g6TYSzxyQeP8tG6o6EpKjNOhAvN82XPqwHE7fPVvxTHqPhj4s2TyqVtTKMQm
+	 BItwFxlzZsleaFAlOl8Cv6NSNKAzJRxd1Sip/eEHj0w+eYJuixSHnZfU9TnaCx+ForQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692091;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692353;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=2sNY4Mmd4s22o95gkgy2pk2niFBJPELMBv4unw0rTMo=;
-	b=eJdjUSEJFz75TIY9qE5VXFLYJoOg8KNChM/Syz7kVuBsrU69dGyCQXa3ebKmcnrWVDH4
-	 Mx+ESJjpBgzSf3u5K2nNXSTC5txFqSz8j1XU00E8v2ZLdtbqo5kDY1k/d1wbybg98lyFY
-	 snEZKA/dwRDq2slCaPp917WoWqQFAiDA61mpSvXyYgjaxYlnbCB6nX3u+0HeraRk8VSmL
-	 wN3klU6x6M7ANwKEVFta3wF+eC4u8uPGWaKDw9TvagpS5H9svVUVardYrTwzqJcgnL2dR
-	 8Y8zso63aW+fwkbLmB1wA6xQX6FuA1gademazZPkmpaGQfBosWAkLRGY1QshHVUpeLA==
+	bh=7PPY9JsAlHuVDZb0Vcs0sBTYs17sXMlffRjINGMc7iY=;
+	b=g3oa4XWtzG/MVPNhNvfh6G1OIg9TA7NpQUy2vdKo4m9TlA0gW0FPFgoxJV4rO8ko2GkJ
+	 ryr1tgqpOIt+nnov/juFkV/PshAPY2d/hlxP/D0Ez1qxhGyA2cLE5m8j8q1aG6oGsQzFw
+	 xXrZXIkBHgkElfmdSUakYbq4nKmQ/caPy9Lr6RXIxqqv8/W3B1uUSN+GjsUT7x3UqbqOx
+	 1woGKISsTYcPfn4J94ekdLpJ6+mrAbVZdH+GT6z4A6p7XZ6mQ/+xT6x1UhtasBpPBJSV4
+	 WmmC8ogidi7vjLXevNcK3SCDB+aKx0ZBxzg6U1bbOaNQI450UAXPU9OuZHHIpTBzKHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mk552Iu0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFd1ovd4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF17606A32D;
-	Tue,  8 Dec 2026 01:08:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 387BA606A31D
+	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 01:12:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mk552Iu0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD4F51F0092B;
-	Tue,  8 Dec 2026 01:08:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFd1ovd4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03EE11F0092B;
+	Tue,  8 Dec 2026 01:12:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796692091;
-	bh=2sNY4Mmd4s22o95gkgy2pk2niFBJPELMBv4unw0rTMo=;
+	s=k20260515; t=1796692353;
+	bh=7PPY9JsAlHuVDZb0Vcs0sBTYs17sXMlffRjINGMc7iY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Mk552Iu0opEhuFBxJsVeh0us1isF1ZvFRM8bcEsGyCZ0eSnH3ZOdr1UAshMqz9RE5
-	 NpzuZFvlUZSmtZLgVsxl2yxJPvYrDsnQgsJtd5KYWBt1c55HqefUp4x4dKnU++M9II
-	 VqtFnGOnGz2ZSFCNvvxiUFG52nSsF3hk14vbESbrSKn4zlOXrcoGSqz4gIqqxggxlT
-	 BdoaGAsFCRcxdooNJEiYDhZXvi3jIMfRLRVBcUJyh34upBDZlpGPWz+1OiST2rbsC/
-	 2lISt3B/tWuUtgpFrtrClg8DZbF8ZfSa5qirvG3QDM4CwPl2nlWEN3I8vDloY1bmjD
-	 uZ89gcQ2euQfg==
-Message-ID: <sashiko-outbox-255510@kernel.org>
+	b=WFd1ovd4it4fMAECmCJk2QcnS3QCDwsKAqYe8z1P+R+opFiLvptkzFEXIn+fViNVL
+	 ebzwC3chKhemM+kWrszh8Metc6apyfpH6wP7dSkRpDP5vamqc9e4P9lAc4xjl98lhh
+	 LwFu1+1aC6b346fHcNrbZA9cpymM7Mn+p+39+04LoK9gMGAveIWp19f0cxEQ7DQt1u
+	 f1Ff0mmq95m4G8ToU8rOdyooWs1MwhjGHB/P2Tr2ePyqlGWXtq3vt0PvSOWhVH4IBu
+	 1dPJ9AUlfSXcyt8EQONG8iRWpvsTQeXQHUh6kU7e+eeCwW/1OU+kd8WhY91f1K/qe5
+	 yId8jS4lQ2WUA==
+Message-ID: <sashiko-outbox-255513@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 19/21] proc: call task_vsize() without
- exec_update_lock held
+Subject: Re: [PATCH v4 3/3] perf annotate-data: Cache the per-instruction
+ data type resolution
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christian Brauner" <brauner@kernel.org>
-Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
- Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
- Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
- Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
-In-Reply-To: <20261207-work-exec-update_lock-v2-19-74de97910ece@kernel.org>
-References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
- <20261207-work-exec-update_lock-v2-19-74de97910ece@kernel.org>
+To: "Arnaldo Carvalho de Melo" <acme@kernel.org>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261208004936.13628-4-acme@kernel.org>
+References: <20261208004936.13628-1-acme@kernel.org>
+ <20261208004936.13628-4-acme@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 08 Dec 2026 01:08:10 +0000
+Date: Tue, 08 Dec 2026 01:12:32 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -64,53 +61,118 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] proc: missing Fixes trailer for commit 6650527444da in
-  do_task_stat()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] perf annotate: dtype_cache key mismatch for llvm-objdump lock
+  lines
+- [Low] perf: DTYPE_REPLAY_NOMEM skips early cache in
+  hist_entry__get_data_type()
 --
 
-commit c3e8549b61953201fad99f575b53acfac321f8a8
-Author: Christian Brauner <brauner@kernel.org>
+commit 1fdb596a687dee8d02df65c3dc450f4a3df6f2aa
+Author: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-> proc: call task_vsize() without exec_update_lock held
->
-> Since commit 6650527444da ("proc: protect ptrace_may_access() with
-> exec_update_lock (part 1)") do_task_stat() holds the exec_update_lock of
-> the task from the access check until the last field is printed. In
-> between it calls task_vsize() and without an MMU that takes the mmap
-> lock to add up the vmas:
->
->   locks held by stat-reader/46:
->    #0: (&p->lock){+.+.}-{4:4}, at: seq_read_iter+0x38/0x32a
->    #1: (&sig->exec_update_lock){++++}-{4:4}, at: do_task_stat+0x50/0xd04
->    #2: (&mm->mmap_lock){++++}-{4:4}, at: task_vsize+0x5e/0xd2
->
-> So a read of /proc/<pid>/stat waits for the mmap lock with
-> exec_update_lock held. And without an MMU the mmap lock can be held for
-> a long time. A private mapping of a file is read into memory with it
-> held for writing:
->
->   locks held by holder/47:
->    #0: (&mm->mmap_lock){++++}-{4:4}, at: vm_mmap_pgoff+0x56/0x136
->    #1: (nommu_region_sem){+.+.}-{4:4}, at: do_mmap+0x21e/0xb02
->    #2: (&sb->s_type->i_mutex_key#7){.+.+}-{4:4}, at: blkdev_read_iter+0xa=
-6/0x1c0
->
-> The lock is only needed for the access check and for what is read from
-> the task depending on it. The mm is pinned and everything else is shown
-> to everyone anyway. So drop the lock once that is done and call
-> task_vsize() afterwards.
->
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+perf annotate-data: Cache the per-instruction data type resolution
+
+This commit adds a per-(dso, ip) cache for data type resolution in
+tools/perf/util/annotate.c and replays the saved statistics delta on
+cache hits.  It also adds an early cache lookup in
+hist_entry__get_data_type() before debuginfo reloading and disassembly
+scanning, and frees the cache from perf_session__delete().
+
+> diff --git a/tools/perf/util/annotate.c b/tools/perf/util/annotate.c
+> index a21d003cecbc8..fa589e8af613e 100644
+> --- a/tools/perf/util/annotate.c
+> +++ b/tools/perf/util/annotate.c
+
+[ ... ]
+
+> @@ -2949,11 +3177,24 @@ __hist_entry__get_data_type(struct hist_entry *he=
+, struct map_symbol *ms,
+>  							    he->stat.period);
+>  		}
+>  		*type_offset =3D dloc.type_offset;
+> -		return mem_type ?: NO_TYPE;
+> -	}
+> -
+> -	/* retry with a fused instruction */
+> -	return NULL;
+> +		fill.replay =3D DTYPE_REPLAY_MEM;
+> +		fill.istat =3D istat;
+> +		fill.type_offset =3D dloc.type_offset;
+> +		goto out_cached;
+> +	}
+> +
+> +	fill.replay =3D DTYPE_REPLAY_NOMEM;
+> +	ret =3D NULL;
+> +	goto out_add;
+> +
+> +out_cached:
+> +	fill.type =3D mem_type;
+> +out_none_type:
+> +	ret =3D mem_type ?: NO_TYPE;
+> +out_add:
+> +	annotated_data_stat__delta(&fill.stat_delta, &before);
+> +	dtype_cache__add(map__dso(ms->map), ms->sym->start + dl->al.offset, &fi=
+ll);
+> +	return ret;
+>  }
 
 [Severity: Low]
-This fixes a lock-scope regression from a commit marked for stable.
-Should this include:
+Will the early cache lookup in hist_entry__get_data_type() always miss
+for x86 lock-prefixed instructions disassembled by llvm-objdump?
 
-  Fixes: 6650527444da ("proc: protect ptrace_may_access() with exec_update_=
-lock (part 1)")
+For a standalone lock prefix line with empty dl->ops.raw,
+find_disasm_line() increments its local ip and returns the next line at
+he->ip + 1.  __hist_entry__get_data_type() then caches the entry under
+he->ip + 1, leaving he->ip unpopulated.
+
+Every repeat sample at he->ip therefore falls through to the di_cache
+check, symbol__annotate(), and linear find_disasm_line() scan before
+hitting the inner lookup.  Caching under he->ip as well would let those
+samples take the early fast path.
+
+[ ... ]
+
+> @@ -2995,6 +3237,17 @@ struct annotated_data_type *hist_entry__get_data_t=
+ype(struct hist_entry *he)
+>  	 */
+>  	assert(perf_singlethreaded);
+> =20
+> +	/*
+> +	 * A cached verdict needs neither debuginfo nor the disasm line, so
+> +	 * replay before reloading DWARF or scanning.  A NOMEM verdict is
+> +	 * left to the fused-instruction retry below.
+> +	 */
+> +	dc =3D dtype_cache__find(map__dso(ms->map), ip);
+> +	if (dc && dc->replay !=3D DTYPE_REPLAY_NOMEM) {
+> +		mem_type =3D dtype_cache__replay(dc, he, &he->mem_type_off);
+> +		return mem_type =3D=3D NO_TYPE ? NULL : mem_type;
+> +	}
+> +
+>  	if (map__dso(ms->map) !=3D di_cache.dso) {
+>  		dso__put(di_cache.dso);
+>  		di_cache.dso =3D dso__get(map__dso(ms->map));
+
+[Severity: Low]
+Should the early lookup also handle non-fused instructions cached as
+DTYPE_REPLAY_NOMEM?
+
+__hist_entry__get_data_type() caches every instruction without memory
+operands (register-only ALU, moves, compares, branches, nops) as
+DTYPE_REPLAY_NOMEM, even when it is not macro-fused or on architectures
+without macro-fusion.
+
+Skipping all DTYPE_REPLAY_NOMEM entries here sends every repeat sample
+on those instructions through di_cache DWARF reloads on DSO switches
+(for example in --sort cpu,type or --sort type across interleaved DSOs)
+and linear find_disasm_line() scans.
+
+Recording the post-fusion or non-fused outcome separately on
+dtype_cache would let the early lookup skip the debuginfo reload and
+disasm scan for these instructions while preserving
+__hist_entry__get_data_type() for --code-with-type callers.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
-update_lock-v2-0-74de97910ece@kernel.org?part=3D19
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208004936.1362=
+8-1-acme@kernel.org?part=3D3
