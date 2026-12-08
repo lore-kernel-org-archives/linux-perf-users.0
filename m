@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796772061;
-	b=wSIONYdL5t/LKQS8/Q2PisAAGJ8xFNJpakPH1eE57NQRSfICDo2GOum3/pnQhOGjSYbt
-	 S2F+ul/j1BQ0lOMD7kc7wpEhjfVUTyRSKCD81qEnLdNtUCEvmp2DTd+A7FqOgp2SSqWui
-	 SeKJ31q+2DGGLHRz7cexozCvOnNMt1vMH9K6I7BhRLP2RLxIObueERhoQ4UDo5BaGkXqD
-	 vPq+ILFHKMISq7I7hiNZJ3fSptDw0OSZ6HoA3LsT56G9VO+tjBIMWbJL4KI8Qy0+ohGJI
-	 Wi3vWSTqKoUwN4Rq9JI/urYFoG7h1d4rZkewhC7HKoTInXiiFvt9EraVzp6sNAMaFWQ==
+	t=1796772275;
+	b=Tz7ZANATvupw+9JIucANkTX8upgOwj11Bge+VPw+1epZYri7Pfk6IPEEcXT8Pvlmr9uw
+	 wbEqq44aRhp2zYfZZ+C5pwC3i8xUo8sGaEY35z6/WPGKJBoP8K0ooSkRu1QltUP8Xtt8t
+	 pzi72ZuZV2Il656TA0zyuEMDbNv/p8eLr0y4QCH92TxGiL2uHgQktUkxJJaoLMwzWsXau
+	 AgGPne7nUFwnDTalofm/Fvg9kP2WZGu5e4/CGdaVEnArzjSbkGv6EpUuOpUi06DjqMoKz
+	 pFkkbdZqXrMKEvFXki5sZMGxM4ZerQDw+0t6HOkIY/V1xD7Zx/x6UZlFOKc+nF6GgRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796772061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796772275;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=wHbO79gRSr0hqCij5uLN/LvKYjAA8m524qH2eTyB02A=;
-	b=xw2q66PFeXaayZWeowd5fUeiQObihIU2HJsHpBbZFVhOmrJ3Btqv8ovkzweRE5xqZvZ0
-	 AupX8Tvn6oyQW0eTvXcxmU/0T/qwumKe/DwPLyh1q49SSzHTa6wIeTCQ371d8UglpvVsR
-	 XWt9Idj/eiSrGg5mAYlI8ObwEyoY6C8FQJdDBDQRQTBhX7HbMHaswUDoxAlCmymb1TC/Y
-	 +KPLk+KFI2O4e0WmPVvzxtZnVIv8mgyXKigbsYdlOcr9cZs+3FkavDv97wqDLACG9AunF
-	 9AkpGwn0Fk07OrsJRCpEavaEYjBzZ10X0X5dvP+BRPtTyjTulkFPe64b5SHSFBMp9Zw==
+	bh=jT7/Iv7WSPzv4GZYc3+JQ64PmEEsrKSkaAWoP1tecOE=;
+	b=AvChFw0+KQo5GAImJOK5uSq8dViWwsBjEn5sIpR74J6lkEJHuolGwd0lJDvASHabYCoX
+	 yoAhiZF6hl/PjN8Pk2Lvo5I5nZnbSlMbAs/PN0SeNOR3fDJhHLbehinNXSGcLgQkbU7MZ
+	 CqAtweJzW711f3vehc9Rvm8tVxoOliB2SkMJFOKr/qqeo0iVmHsgvERmC4UZAppQcFVHK
+	 gq7saUA5JN+CPvTGvJeEN7TgE4q8vxaJRmkOQKPNXN1sajsVj7XYxpXac/5yaAJqq6n7L
+	 22vQ217UqFDMRX0zqo9XMzeWpUkeRTwwrNszqY9/9gobiUKdAWb68g74gV4Ha8n8QsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jHzYQp2Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmwZLgwB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 016EE606A31D
-	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 23:21:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 551EB606A32D
+	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 23:24:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jHzYQp2Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 881F61F00936;
-	Tue,  8 Dec 2026 23:21:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmwZLgwB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDE4E1F0092B;
+	Tue,  8 Dec 2026 23:24:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796772060;
-	bh=wHbO79gRSr0hqCij5uLN/LvKYjAA8m524qH2eTyB02A=;
+	s=k20260515; t=1796772274;
+	bh=jT7/Iv7WSPzv4GZYc3+JQ64PmEEsrKSkaAWoP1tecOE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jHzYQp2QaI+q7ce6P3+T/2C8IEY56GA/odKgNxtsNHTaVD5m9EptjBK5edEpQ4WcB
-	 xqhfuvUPXeadjL6203YNy4aefrK4x7rvN3O40rbIyfCEEa7EHyWS34vO28HYEeFV4C
-	 maYpDN0hd5Ij8/uhp/0RHW6dvPkSoxOrwNcRRWa90OkqSqeYca3yVX98FyJ+Q4gher
-	 0n0T39H1yhZsNCVdNrTOnTwhphdppp853T4tIbW+xnI1CfSqQRHtTlM1mfjz3a/SEJ
-	 e34awOuRmYKvTmK9hKIDyAIz+o+79sBCZsiK3YxvQGSjS+CARP3p+NV9EnAOIopq75
-	 rvBLkV0KMWlvQ==
-Message-ID: <sashiko-outbox-257654@kernel.org>
+	b=bmwZLgwB67wSowvpGjFonKNCaBUeY7YUF6UZyz/vEr6+HnqW4XMOR3/Dwkp4n9CXh
+	 JvU9O6zlyR92JgtSGF6Cu4JjF1+LGaVGhZF5vfGma3sC5YFJMOYPlcjavawfNJ6dkd
+	 nODBJ7lwzcEi79dDTXEgFMk6UZnoFMYUqXAKwcbrg7WsMTgUyXaT26JS9dRF2v1/Bh
+	 0hP7piIUW05dyrTPhLgS1sRK4/PkbChG3CfbKiNXsCmfmQpdnSwea/pq7jNf8Fburt
+	 5NYV3XyS/FfI/58x5LRaW2URaUCLhqO64a/ow1OmTYR8KBUnNU4eVeT1gXZVkyBIhk
+	 jJ4J95veEkl/Q==
+Message-ID: <sashiko-outbox-257657@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/3] perf/arm-cmn: Convert to PERF_PMU_SCOPE_DEVICE
+Subject: Re: [PATCH v3 2/3] perf/core: Allow userspace to select a device
+ PMU's CPU
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Haris Okanovic" <harisokn@amazon.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261208230615.2475762-4-harisokn@amazon.com>
+In-Reply-To: <20261208230615.2475762-3-harisokn@amazon.com>
 References: <20261208230615.2475762-1-harisokn@amazon.com>
- <20261208230615.2475762-4-harisokn@amazon.com>
+ <20261208230615.2475762-3-harisokn@amazon.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -60,92 +61,119 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 23:21:00 +0000
+Date: Tue, 08 Dec 2026 23:24:34 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] perf/arm-cmn: arm_cmn_probe() ignores irq_set_affinity()
-  failures
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] perf/core: cpumask_store() causes spurious -EAGAIN and
+  pmus_lock stalls
+- [Medium] perf/core: cpumask_store() can re-place unplaced PMU with
+  active events
 --
 
-commit dcaa31e4aadb37901d7d53423094765ddb594bd8
+commit 940911f484189dd581fec5987d54aae29a6f03c1
 Author: Haris Okanovic <harisokn@amazon.com>
 
-perf/arm-cmn: Convert to PERF_PMU_SCOPE_DEVICE
+perf/core: Allow userspace to select a device PMU's CPU
 
-This commit converts the Arm CMN PMU driver to PERF_PMU_SCOPE_DEVICE,
-removing its private CPU tracking, hotplug hooks, and cpumask attribute in
-favor of perf core's device-scope callbacks.
+This commit makes the sysfs cpumask attribute writable for
+PERF_PMU_SCOPE_DEVICE PMUs so userspace can migrate a device PMU to a
+chosen set of online CPUs outside of CPU hotplug.
 
-> diff --git a/drivers/perf/arm-cmn.c b/drivers/perf/arm-cmn.c
-> index 68a096c1fe6b0..5f27fe03c25a8 100644
-> --- a/drivers/perf/arm-cmn.c
-> +++ b/drivers/perf/arm-cmn.c
-
-[ ... ]
-
-> -static int arm_cmn_pmu_offline_cpu(unsigned int cpu, struct hlist_node *=
-cpuhp_node)
-> +static void arm_cmn_migrate_cpu(struct pmu *pmu, unsigned int cpu)
->  {
-> -	struct arm_cmn *cmn;
-> -	unsigned int target;
-> -	int node;
-> -
-> -	cmn =3D hlist_entry_safe(cpuhp_node, struct arm_cmn, cpuhp_node);
-> -	if (cpu !=3D cmn->cpu)
-> -		return 0;
-> -
-> -	node =3D dev_to_node(cmn->dev);
-> -
-> -	target =3D cpumask_any_and_but(cpumask_of_node(node), cpu_online_mask, =
-cpu);
-> -	if (target >=3D nr_cpu_ids)
-> -		target =3D cpumask_any_but(cpu_online_mask, cpu);
-> -
-> -	if (target < nr_cpu_ids)
-> -		arm_cmn_migrate(cmn, target);
-> +	struct arm_cmn *cmn =3D to_cmn(pmu);
-> +	unsigned int i;
-> =20
-> -	return 0;
-> +	for (i =3D 0; i < cmn->num_dtcs; i++) {
-> +		WARN_ON_ONCE(irq_set_affinity(cmn->dtc[i].irq, cpumask_of(cpu)));
-> +		synchronize_irq(cmn->dtc[i].irq);
-> +	}
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> index 872833dde6374..ac45cc22bb350 100644
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
+> @@ -12982,7 +12982,57 @@ static ssize_t cpumask_show(struct device *dev, =
+struct device_attribute *attr,
+>  	return 0;
 >  }
+> =20
+> -static DEVICE_ATTR_RO(cpumask);
+> +/*
+> + * Move a device PMU to one of the CPUs written here. The PMU gets the f=
+inal
+> + * say: the write fails if it cannot be counted on any of them.
+> + */
+> +static ssize_t cpumask_store(struct device *dev, struct device_attribute=
+ *attr,
+> +			     const char *buf, size_t count)
+> +{
 
 [ ... ]
 
-> @@ -2341,10 +2300,6 @@ static int arm_cmn_init_irqs(struct arm_cmn *cmn)
->  				       dev_name(cmn->dev), &cmn->dtc[i]);
->  		if (err)
->  			return err;
-> -
-> -		err =3D irq_set_affinity(irq, cpumask_of(cmn->cpu));
-> -		if (err)
-> -			return err;
->  	next:
->  		; /* isn't C great? */
->  	}
+> +	/*
+> +	 * Try to acquire pmus_lock to avoid deadlock. This write holds
+> +	 * the attribute's kernfs active reference while perf_pmu_register()
+> +	 * holds pmus_lock across pmu_dev_alloc().
+> +	 */
+> +	if (!mutex_trylock(&pmus_lock)) {
+> +		ret =3D -EAGAIN;
+> +		goto out;
+> +	}
 
 [Severity: Medium]
-Can arm_cmn_probe() now register a live PMU even when irq_set_affinity()
-fails for a DTC interrupt?
+Can returning -EAGAIN here cause blocking sysfs writes to fail spuriously?
 
-Previously arm_cmn_init_irqs() returned the irq_set_affinity() error to
-abort probe.  Now perf_pmu_register() -> perf_pmu_set_cpu() calls the void
-arm_cmn_migrate_cpu() callback, which only warns via WARN_ON_ONCE().
+perf_pmu_register() holds pmus_lock across pmu_dev_alloc() -> device_add(),
+which emits the KOBJ_ADD uevent while pmus_lock is still held.  A udev rule
+reacting to KOBJ_ADD to write cpumask races with perf_pmu_register() and
+fails with -EAGAIN, which standard sysfs writers do not retry.
 
-If firmware describes a non-routable interrupt (for example, a GICv3
-redistributor-local interrupt where gic_set_affinity() returns -EINVAL),
-probe succeeds with an un-pinned DTC IRQ.
+cpumask_store() also holds global pmus_lock across perf_pmu_set_cpu() ->
+perf_pmu_migrate_context() -> synchronize_rcu() when the PMU has active
+events.  This widens the -EAGAIN contention window for parallel cpumask
+writes and stalls unrelated pmus_lock callers such as swevent_hlist_get()
+during software perf_event_open().
 
-Because arm_cmn_handle_irq(), arm_cmn_event_read(), and
-arm_cmn_event_clear() rely on same-CPU IRQ disablement on pmu->cpu without
-locks, a DTC IRQ running on another CPU can race with event teardown and
-cause a use-after-free on dtc->counters[i].
+Following the lock_device_hotplug_sysfs() pattern (a short sleep and
+restart_syscall()) would let kernfs drop its active reference and retry
+transparently, or moving pmu_dev_alloc() outside pmus_lock would remove the
+lock-ordering inversion.
+
+> +
+> +	/*
+> +	 * The PMU may have been unregistered, or have failed to register,
+> +	 * since this attribute was opened.
+> +	 */
+> +	if (idr_find(&pmu_idr, pmu->type) !=3D pmu)
+> +		ret =3D -ENODEV;
+> +	else
+> +		ret =3D perf_pmu_set_cpu(pmu, requested);
+
+[Severity: Medium]
+Should cpumask_store() check perf_shutting_down before calling
+perf_pmu_set_cpu()?
+
+perf_reboot() sets perf_shutting_down and iterates online CPUs without
+holding pmus_lock or cpus_read_lock() across the loop, before
+migrate_to_reboot_cpu() disables CPU hotplug.  If a device PMU has active
+events on CPU1 while another CPU comes online during shutdown,
+perf_pmu_rebind() unplaces the PMU without removing CPU1's events, and a
+concurrent cpumask_store() can re-place it:
+
+CPU0                      CPU2                      CPU3
+perf_reboot()
+  perf_shutting_down =3D true
+  perf_event_exit_cpu(0)
+                          perf_event_init_cpu(2)
+                            perf_pmu_rebind_all()
+                              perf_pmu_rebind(pmu)
+                                perf_pmu_unplace()
+                                  pmu->cpu =3D -1
+                                                    cpumask_store()
+                                                      perf_pmu_set_cpu()
+                                                        pmu->migrate_cpu()
+                                                        pmu->cpu =3D 2
+                                                      <-- events still
+                                                          active on CPU1
+
+Because pmu->cpu is -1, perf_pmu_set_cpu() assumes no events are installed,
+skips perf_pmu_migrate_context(), and calls pmu->migrate_cpu() while old
+events remain active on CPU1.  New events can then be opened on CPU2
+concurrently with old events and teardown on CPU1, breaking single-CPU
+serialization for device PMUs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208230615.2475=
-762-1-harisokn@amazon.com?part=3D3
+762-1-harisokn@amazon.com?part=3D2
