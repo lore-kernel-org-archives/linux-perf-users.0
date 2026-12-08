@@ -1,57 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796742802;
-	b=RsfQlGNr00oJXDEHZlWrXcPAq8T1wju1Z5FBa7N1lJOOR1pWlYq9v8yBJZdPGDz602qn
-	 o+9ImGad8PCvXau5OJiYluY9MZNQ9izX6omCWRXiJGBgIH4Y8kYkjjDPpzzXEQv+Ulck2
-	 s3j5I3FxnI1XG+BzDiep13odK49NkxlsDEJdpom8HqfFtwM4PGs4QQ02prsNheJsJzB8t
-	 qgSsoWpgpOzv5r7qg/XEeThjYy85B+tUJGg9CvBQ+1DPmGCEElqDd7gq592UhzdbWg+Bx
-	 paebthMes7OOq1K6aYkGB8myQa8IUBTbniXUjZSNlM+q6X94sKKzOnrrWxV4bz7QBSw==
+	t=1796742939;
+	b=exfdcghRquFStXT6Er3/RPwx69Zr5b0dREC7gFdQfl5w3OvZM3x7YrP1bCtugtcEkqUg
+	 57kxMKpKiA3e0nhRltvLyacsJC6DXEHlfvL3YbyQ3diZ/b47MlNiEPvlm87Sr8bWqujWS
+	 JnwPEULl3HaWiVrY9gdzvFuvC3TFlGNLUFMBMQSVh1YdoahH+pv49YhBLly0rMNUOTvxq
+	 eIqop3xukdiHNX38E3Nju13zuBE4/NFNtI+On7W7WOY18C1yP/Ar3In9dt45P21oOoNo4
+	 pV/Ck/zpqFCzn5HKmuAuRp17ga6Fc/t9sDEg8dXIC/so4daPluHnjyXZRtBpZGWJpCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742802;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ynG32JFB/CLMV2FNcWa8Mecb75Ur4qXrjVsD6EUqjCs=;
-	b=pWUoUBtyTqZVk78NnSI3a1Al6U/vV/T5m/THFh6Po5oRP+qwJc6Jfqq2nvo4VWuWMCPY
-	 pmpDUpAbyStHnBxYEgWW/SZNUqd4IUl3evC+K8VMxiDhupRzrJSzVnVNPLw+Yf9Hgmrqz
-	 anA84/aOVQSwub1fWqF+yl+ZSlEfM8pVAlZVe3+mqxKjpmwxzms7fpdgcRJYqY+tkojkU
-	 E+6lg7EbNi5Rc8zH/2qJniGcCrnGTGExv1rbF6tlFSSvhqm0U7PK47zORSCRrwrPakYLE
-	 NF+bSzzsGlMeWkCFnG/yqgAdwguwSDYwK6Y747tUHXIVak1KI5Si0MhPB37laOG60Cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742939;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=M9DKpc9TVCFqQuoqki8L0/gYP7lr30piWA6Z/0chL4g=;
+	b=bH4O2tK+M3QytlnY0ix5u4shZUVR1OnLQItp4ulKUiQ2U5YQZn1cngWzj9T9uw0xiddE
+	 UwJMgjjSBLfINtH8IXFDuG7XSXEW6YLfSaSg1LfJ8NWArmCeutNCABi/je0muqFBvEL9B
+	 BxIhtllf0Kc2cVVHpL+F00a06qPIwcSVTRirWAVlmjfpbek3X4PgL7Ji59LRnQQGjWcIw
+	 RXsvtsPUmKpUccmdSATl06/qH+Ts+1k6ld0BIwC1ujmtIzd9GcOo+qP/oWcFj3l8lq+GK
+	 PwLMFT+CZ4UmtcEAbyNBD9pbKk3Fxkf44z+3RvDMSyXQaEcIv0RfewMnp89fEua9lMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V4AkY48W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKRnSqIS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B35606A32D
-	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 15:13:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C681606A31D;
+	Tue,  8 Dec 2026 15:15:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V4AkY48W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42E6B1F00A04;
-	Tue,  8 Dec 2026 15:13:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKRnSqIS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFF441F00936;
+	Tue,  8 Dec 2026 15:15:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796742802;
-	bh=ynG32JFB/CLMV2FNcWa8Mecb75Ur4qXrjVsD6EUqjCs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=V4AkY48WRqGWqdlHvXGnQ5LemAFS/NhRLQ38olh7MQfaMIDl2YjAeEpTE4W2XW6gD
-	 qXmf9P8O78plW7as751GwP2TojK5XvJs3AXW5EMcp+MheU0pk4T8Y3Ds7P/e9FFa3h
-	 NN5oKji4nIt1TdQc/uBMaI2DC1cU5S+XINtoSZE+et1hE5/9AuA9Kb2fWYQ4jDtY6z
-	 ym4KKhXLClk9MrzHFfzG2X1dg/P7ku6aaCGYqxPSF/CQxxt6MDsDYlR3J53ESejZ2O
-	 NGu5o/slU0QuNGu5NOwLEtox5zZ4NcdI92ll2Ehb95tRXl0ZbsXEeC3WjJvptJlSG6
-	 EFGi1Sr+f1mFA==
-Message-ID: <sashiko-outbox-256854@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 5/5] perf python: Honor perf script --demangle and
- --demangle-kernel
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jens Remus" <jremus@linux.ibm.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261208145953.3851265-12-jremus@linux.ibm.com>
-References: <20261208145953.3851265-7-jremus@linux.ibm.com>
- <20261208145953.3851265-12-jremus@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796742938;
+	bh=M9DKpc9TVCFqQuoqki8L0/gYP7lr30piWA6Z/0chL4g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LKRnSqISTH+XMBIUqOBWHAcqW7TuD3zwH1dpviuB0Ud3wRLn18sWKcQs788FHtgEp
+	 sFn11nnU86LRuBCxXB7x+9JpskqOSGS4H7RkeQ2xbFn68vx8a7wa+Hz+D/iZsXs9lk
+	 Ab7meVBrXqoppDYxbOU1eOraRW++XkHpOvnOw5NPTv5IJgwufXRr4a03+EAF/jT1vW
+	 voGH43jQiVFuS13QFaCqNCI637AoYcZvUqdJ+MtcY32xTgYFSJ76ZOPZ9GZ1eEdGwX
+	 9xkOsf1biVRlsl2e48v5+q5QMu8idAoCff/mg2v9mwMoPgexVAjOpfQuo9F28XpAlB
+	 +W3nUAm8Xq3hg==
+Date: Tue, 8 Dec 2026 09:15:36 -0600
+From: Rob Herring <robh@kernel.org>
+To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	=?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>,
+	Gregory CLEMENT <gregory.clement@bootlin.com>,
+	=?iso-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-mips@vger.kernel.org
+Subject: Re: [PATCH 2/6] dt-bindings: perf: Add Arteris FlexNoC interconnect
+Message-ID: <20261208151536.GA89448-robh@kernel.org>
+References: <20261130-flexnoc-pmu-v1-0-76c1ecf6f188@mobileye.com>
+ <20261130-flexnoc-pmu-v1-2-76c1ecf6f188@mobileye.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,68 +69,61 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 15:13:21 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-flexnoc-pmu-v1-2-76c1ecf6f188@mobileye.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] perf python: pyrf_event__copy() leaves lazy lookup using wrong
-  demangle
---
+On Mon, Nov 30, 2026 at 02:51:10PM +0200, Vladimir Kondratiev wrote:
+> Add a Device Tree binding for the Arteris FlexNoC interconnect used by
+> the performance monitoring driver. Each node describes a single service-
+> network register range where hardware units (including packet probes) are
+> discovered at runtime.
+> 
+> Document the optional "arteris,counter-bits" property for counter widths
+> that cannot be read back from hardware, and the optional "label"
+> property used to name the resulting PMUs.
+> 
+> Signed-off-by: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+> ---
+>  .../devicetree/bindings/perf/arteris,flexnoc.yaml  | 74 ++++++++++++++++++++++
+>  1 file changed, 74 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/perf/arteris,flexnoc.yaml b/Documentation/devicetree/bindings/perf/arteris,flexnoc.yaml
+> new file mode 100644
+> index 000000000000..ed8f68da7062
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/perf/arteris,flexnoc.yaml
+> @@ -0,0 +1,74 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/perf/arteris,flexnoc.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Arteris FlexNoC interconnect
+> +
+> +maintainers:
+> +  - Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+> +
+> +description:
+> +  An Arteris FlexNoC interconnect gives run-time access to the registers of
+> +  its hardware units, such as observation probes, sideband managers and error
+> +  loggers, through a service network. The units are mapped one after the
+> +  other in a single register range, in blocks of 128 to 1024 bytes, each
+> +  starting with the same identification registers. Units are discovered by
+> +  reading those registers; a SoC usually has several FlexNoC instances, each
+> +  with its own set of units. Packet probes with statistics counters are
+> +  exposed as performance monitoring units.
+> +
+> +properties:
+> +  compatible:
+> +    oneOf:
+> +      - items:
+> +          - enum:
+> +              - mobileye,eyeq6h-flexnoc
+> +          - const: arteris,flexnoc
+> +      - const: arteris,flexnoc
 
-commit f8aa0e13425d961698ea4f024b9faa227f1dd9bd
-Author: Jens Remus <jremus@linux.ibm.com>
+Drop the single compatible.
 
-perf python: Honor perf script --demangle and --demangle-kernel
-
-This commit adds demangle and demangle_kernel arguments to perf.session,
-defaulting to the PERF_SYMBOL_DEMANGLE and PERF_SYMBOL_DEMANGLE_KERNEL
-environment variables set by perf script.
-
-> diff --git a/tools/perf/util/python.c b/tools/perf/util/python.c
-> index 10694793bcc00..7ffbb07472b3b 100644
-> --- a/tools/perf/util/python.c
-> +++ b/tools/perf/util/python.c
-
-[ ... ]
-
-> @@ -5228,6 +5245,8 @@ static PyObject *pyrf_session__new(PyTypeObject *ty=
-pe, PyObject *args, PyObject
->  	symbol_conf.use_callchain =3D true;
->  	symbol_conf.inline_name =3D psession->inline_name;
->  	symbol_conf.show_kernel_path =3D psession->show_kernel_path;
-> +	symbol_conf.demangle =3D psession->demangle;
-> +	symbol_conf.demangle_kernel =3D psession->demangle_kernel;
->  	pyrf_max_stack =3D psession->max_stack;
-
-[ ... ]
-
-> @@ -5301,6 +5320,8 @@ static PyObject *pyrf_session__find_thread_events(s=
-truct pyrf_session *psession)
->  	symbol_conf.symfs =3D psession->symfs ?: "";
->  	symbol_conf.inline_name =3D psession->inline_name;
->  	symbol_conf.show_kernel_path =3D psession->show_kernel_path;
-> +	symbol_conf.demangle =3D psession->demangle;
-> +	symbol_conf.demangle_kernel =3D psession->demangle_kernel;
->  	pyrf_max_stack =3D psession->max_stack;
-
-[Severity: Low]
-Can overwriting the global symbol_conf.demangle and
-symbol_conf.demangle_kernel here cause lazy symbol lookups on retained
-events from an earlier session to use the wrong demangle settings?
-
-When a sample callback retains a perf.sample_event, pyrf_event__copy()
-resolves pevent->al and pevent->callchain while the first session is
-active, but leaves pevent->sample->addr unresolved.
-
-If a second perf.session with different demangle settings is then
-created or processed, accessing addr_symbol on the retained event runs
-pyrf_sample_event__resolve_addr_al() -> thread__find_symbol_fb() ->
-dso__load() -> want_demangle() under the second session's symbol_conf.
-
-Any previously unloaded DSO is then loaded with the wrong (mangled vs.
-demangled) symbol names, which remain cached in that DSO's symbol table
-for later lookups.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208145953.3851=
-265-7-jremus@linux.ibm.com?part=3D5
+Rob
