@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692691;
-	b=ZAMLLYC6uXjOBWudZYt2EQPharLDdHEysVNIVPS5mQ3KTb6BEkzi5kPFRzfhJMRFd5Jj
-	 r0uf/C1M6f0D/s01vll2GNI/187WsCnSHxbq3m/GYR4we9Gvpyzkl+mWoFCrr9Nt2QdzF
-	 phT51MVoAcPOkMmSMVRlPG0d+NCHBdNDfa9aravgLYXw8y2s4E6qVsavuZTNbqlYA0apy
-	 BvfDpz4a0bteV/NH5qWG3FKaRz9NCivi5cK5AijoR7YQXIzbk6HZ7NmsDWOsJEQ8Wj4yl
-	 0Ad2XyYkIcHgU/GzCuEh/J7dFnjp4Ya0gmn3OmmgxKFSkLjTOJ0ogcltaLopMEXjZhA==
+	t=1796693860;
+	b=Z3pgmzGt3HkPWiq7can039qO0SCgVG2Bw1ADsbXmTjPNnyZiY6nhvToJ23qZAGL/xWVL
+	 IlZqPXpIpR1DNTDtyxBDcsUPxMn7crCozl569Wu+pyBjqZgwGD2RAhf5j7IVkBzWdEzM9
+	 +FiyDyanoRgA94dh4ths81lA8978m9l1lzyh8hpJwXeLFNIZZbp18nIAHy68sGHFMbwb1
+	 9IizDoghIpN8hzJ2ko9VZJZlOJs/euNwQXAkVFu8iX8FqWGxaHA/f9+hpJcXrxzNO00KF
+	 k2dvbPdIyV+Zs7oK8RqULHXfyDTzJjvqWi7ojVps7RSLD63AVC6MBg70pJEcwOrR5Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692691;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=f2ROtoG24lT2YBqE6eCGf0dPEh+E6vfCYHGyFrpz2yw=;
-	b=4iSRuXL168aMrGccJobinfXH9k6WVoZ/tweHZoswlXedlPHmn6F44qtNT0RQrBJADPxD
-	 1kY3gu1CWf+60/Tzjhpdmmv0tjB7EyVmSgDGJvlu0lwSSgk2qD5vxgLqf51msWJp5T38O
-	 FI+jNvXRreY6VkIEx+meelJYtkDnnPYNLOndV3qwuyuySH/QGriQY6zcX6wxg+WKfXT6F
-	 cK3/B5QQ9ksBxJjKZDuaeRG7o2UODwKpaMJrgnZek9ABXwsK8MTeO0lCG+wjCA8Wphz5D
-	 JncjXUTB00m7gHNo7tKGsTZVznT1VpcsTI/YWpwUkNkjTFT6eTpCMJNr7t79cjjv2LQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693860;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=y3LRYIx0aeC/VYzsXbbK/8S8MqblhtcxM7LNr84TEIo=;
+	b=ILp0M3mKdZVcN55dOZSz07mqvRG0BQ6KdGVrwrlBaZnTkWSvQTsUInR0iGYNZPl9l0dV
+	 x4raUltSzM4JXfYfObWMPT7bI15J7eVJ5FIWQ5n8zWRAlRHCvkdTEViUcP1cpYzZLg8kR
+	 N1cs++iE7ZwvZ8BMm9xay63L4Tr1d+J+OU/yRIwv6pVizcaDPDPxfszck+3Qyyhc/MXZ4
+	 /GGg6PKmMXZ35LKFej4v2kmKxaomYlG+ehvvzLSah1Jw7aQiXsKY49HYGJJ9hvQ/8EXE8
+	 jBJtnXliei+0cMmUYT6baqEQkgaqyiGxJuqZB/i6P8AfvcQBC+uCWZoIKUaq55FBcFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvF5brBN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LWp42D47;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B088606A33F;
-	Tue,  8 Dec 2026 01:18:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39959606A31D
+	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 01:37:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvF5brBN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C21211F00936;
-	Tue,  8 Dec 2026 01:18:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LWp42D47
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02E7A1F00936;
+	Tue,  8 Dec 2026 01:37:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796692691;
-	bh=f2ROtoG24lT2YBqE6eCGf0dPEh+E6vfCYHGyFrpz2yw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dvF5brBNqgw9W4nntCbsMVUfzmoVjf05LVV5M5J7Ux8g/NKrXTTZWrJCdjlYuttCu
-	 h2orTm4Cmm9cIItCYd2Wi4i2xZgVTZS9FaN//qSlKzpQreEe9frnqco3LVBnbodVNW
-	 xUNp2kCIBrZHXvuy0VtmHSxRa9Qqxx8gkLddOHI7+KC0DM7T5pX1IUiOb+xE7AfJWG
-	 kwcFA0DBcWiQONVwsbkIfgb/CR2lKH9uT/6LfC1ooXDbgbUiiHb53NibUFesKiSM5x
-	 Ub7dy1N8rXPAOvnr1HZ/J98goRfkvbCyiGNNSvtf65XS0LZ6IjFhwExfQd+NU+O/ei
-	 v7ad7NCwvV5yw==
-From: Arnaldo Carvalho de Melo <acme@kernel.org>
-To: Namhyung Kim <namhyung@kernel.org>
-Cc: Ingo Molnar <mingo@kernel.org>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	James Clark <james.clark@linaro.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Clark Williams <williams@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>
-Subject: [PATCH v1 8/8] perf tests data: Check perf list options
-Date: Mon,  7 Dec 2026 22:17:43 -0300
-Message-ID: <20261208011743.17148-9-acme@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208011743.17148-1-acme@kernel.org>
+	s=k20260515; t=1796693860;
+	bh=y3LRYIx0aeC/VYzsXbbK/8S8MqblhtcxM7LNr84TEIo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LWp42D47AculMwDKOLF0j9QMb5EVqP/Z11uLeodK+b6MTXlSXsUxo9GiC2aXccWKQ
+	 dzYd8dYTzNAGnvXRdDN8mJ6A578e3vpHLGvpSYgvJqVj+5BgrZUc+oyJ70MHJIOuhQ
+	 U6VN6UgMgTWb8YrXyI9vY1RAYitYX60f8j6YetpJxmrg01knxVfuPgzSl3O8HunqoC
+	 gkCKKcoKy1U3tBl/BM4+wblYchy7GK65f9kLMU/IRyS7mnzAFhtIgA5rVdcHFJ+WdS
+	 WnvHS07goXbXm8kEtrRwu8+gRvYiMlsVaTmxdZS5gSeAYXprSyc5SlU4jZROv5ybJH
+	 LFXwnIVOVL7Lg==
+Message-ID: <sashiko-outbox-255528@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 6/8] perf tests data: Inject build ids into a
+ recording
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Arnaldo Carvalho de Melo" <acme@kernel.org>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261208011743.17148-7-acme@kernel.org>
 References: <20261208011743.17148-1-acme@kernel.org>
+ <20261208011743.17148-7-acme@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -66,105 +61,83 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 01:37:39 +0000
 
-From: Arnaldo Carvalho de Melo <acme@redhat.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] perf tests: test_inject_build_ids() hardcodes 40-char SHA-1
+  build IDs
+- [Low] perf tests: unchecked perf report exit status in
+  test_inject_build_ids()
+--
 
-Verify that --unit restricts the listing to the events of one PMU, that
---details prints event encodings the default listing omits, and that
---deprecated is a superset of the default listing.
+commit b9963f278c17fc415e5dad1e4d58d1b19f248426
+Author: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
----
- tools/perf/tests/shell/data_pipeline.sh | 68 +++++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
+perf tests data: Inject build ids into a recording
 
-diff --git a/tools/perf/tests/shell/data_pipeline.sh b/tools/perf/tests/shell/data_pipeline.sh
-index c4a8ae3e3356c4ca..cc893673af973ade 100755
---- a/tools/perf/tests/shell/data_pipeline.sh
-+++ b/tools/perf/tests/shell/data_pipeline.sh
-@@ -336,6 +336,73 @@ test_inject_known_build_ids() {
- 	echo "Override injected build ids from a list [Success]"
- }
- 
-+test_list_options() {
-+	echo "Check perf list options"
-+	local dir="${workdir}/list"
-+	local plain="${dir}/plain.txt"
-+	local unit="${dir}/unit.txt"
-+	local details="${dir}/details.txt"
-+	local deprecated="${dir}/deprecated.txt"
-+
-+	mkdir -p "${dir}" || { fail "list: cannot create ${dir}"; return; }
-+
-+	if ! perf list > "${plain}" 2>/dev/null || [ ! -s "${plain}" ]; then
-+		echo "[Skip] list: perf list produced no events"
-+		return
-+	fi
-+
-+	# --unit lists a single PMU.  The software PMU is part of perf, so
-+	# it is available on every architecture.
-+	if ! perf list --unit software > "${unit}" 2>/dev/null; then
-+		fail "list: perf list --unit software failed"
-+		return
-+	fi
-+	if ! grep -qx '  task-clock' "${unit}"; then
-+		fail "list: task-clock is not listed for the software PMU"
-+		return
-+	fi
-+	if grep 'Unit: ' "${unit}" | grep -qv 'Unit: software'; then
-+		fail "list: --unit software printed an event from another unit"
-+		return
-+	fi
-+
-+	# --details prints the encoding used internally by each event, which
-+	# the default listing does not show.  task-clock is a software event
-+	# built into perf, so its encoding is seen on every architecture.
-+	perf list --details > "${details}" 2>/dev/null ||
-+		{ fail "list: perf list --details failed"; return; }
-+
-+	if ! grep -qx '        software/config=1/' "${details}"; then
-+		fail "list: --details did not print the task-clock encoding"
-+		return
-+	fi
-+	if grep -qF '        software/config=1/' "${plain}"; then
-+		fail "list: the default listing printed event details"
-+		return
-+	fi
-+	if ! grep -qx '  task-clock' "${plain}"; then
-+		fail "list: task-clock is missing from the default listing"
-+		return
-+	fi
-+
-+	# --deprecated adds the events hidden from the default listing.
-+	perf list --deprecated > "${deprecated}" 2>/dev/null ||
-+		{ fail "list: perf list --deprecated failed"; return; }
-+
-+	sed '/^$/d' "${plain}" | sort > "${dir}/plain.sorted"
-+	sed '/^$/d' "${deprecated}" | sort > "${dir}/deprecated.sorted"
-+
-+	if comm -23 "${dir}/plain.sorted" "${dir}/deprecated.sorted" | grep -q .; then
-+		fail "list: --deprecated lost events from the default listing"
-+		return
-+	fi
-+	if ! comm -13 "${dir}/plain.sorted" "${dir}/deprecated.sorted" | grep -q .; then
-+		echo "list: note: no deprecated events on this system"
-+	fi
-+
-+	echo "Check perf list options [Success]"
-+}
-+
- test_archive() {
- 	echo "Archive a userspace workload recording"
- 	local dir="${workdir}/archive"
-@@ -387,6 +454,7 @@ test_buildid_list_hits
- test_buildid_list_kernel_maps
- test_inject_build_ids
- test_inject_known_build_ids
-+test_list_options
- 
- cleanup
- exit ${err}
--- 
-2.56.0
+This commit adds test_inject_build_ids() to data_pipeline.sh to record
+without build ids, run perf inject -b, and verify that the output contains
+a build-id table and the workload's build id.
 
+> diff --git a/tools/perf/tests/shell/data_pipeline.sh b/tools/perf/tests/s=
+hell/data_pipeline.sh
+> index d33a42abaa235..63eafc63d4655 100755
+> --- a/tools/perf/tests/shell/data_pipeline.sh
+> +++ b/tools/perf/tests/shell/data_pipeline.sh
+> @@ -228,6 +228,66 @@ test_buildid_list_kernel_maps() {
+>  	echo "Check buildid-list --kernel-maps [Success]"
+>  }
+> =20
+> +test_inject_build_ids() {
+
+[ ... ]
+
+> +	if [[ "${in_id}" =3D~ ^[0-9a-f]{40}$ ]]; then
+> +		fail "inject: ${perf_bin} already has a build id in the recording"
+> +		return
+> +	fi
+> +
+> +	perf --buildid-dir "${cache}" inject -b -i "${data}" -o "${inj}" \
+> +		2>/dev/null ||
+> +		{ fail "inject: perf inject -b failed"; return; }
+> +
+> +	out_id=3D$(perf --buildid-dir "${cache}" buildid-list -i "${inj}" |
+> +		 awk -v p=3D"${perf_bin}" '$2 =3D=3D p { print $1 }')
+> +	if [[ ! "${out_id}" =3D~ ^[0-9a-f]{40}$ ]]; then
+> +		fail "inject: ${perf_bin} has no build id in the output"
+> +		return
+> +	fi
+
+[Severity: Medium]
+Can this fail when the perf binary is linked with a non-40-character build
+id?
+
+tools/perf does not force --build-id=3Dsha1, and perf supports shorter build
+ids such as ld.lld's 16-hex-char default or 32-hex-char md5.  On those
+builds, the 40-char regex on out_id falsely fails the test, and the same
+regex on in_id above misses a shorter build id leaking into d.data.
+
+For build ids longer than 20 bytes (such as --build-id=3Dsha256),
+elf_read_build_id() truncates the id to 20 bytes while readelf -n prints
+the full string, so the later out_id !=3D real_id check also fails.
+Accepting shorter hex ids and comparing the prefix of real_id avoids this.
+
+> +
+> +	if perf report --header-only -i "${inj}" 2>/dev/null |
+> +	   grep -q 'missing features:.*BUILD_ID'; then
+> +		fail "inject: the output has no build-id table"
+> +		return
+> +	fi
+
+[Severity: Low]
+Will a failing perf report --header-only silently pass this check?
+
+data_pipeline.sh does not enable pipefail, so if perf report fails and
+writes nothing to stdout, grep -q exits 1 and the test treats the build-id
+table as present.  Capturing the perf report output and checking its exit
+status before grepping would avoid masking command failures.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208011743.1714=
+8-1-acme@kernel.org?part=3D6
