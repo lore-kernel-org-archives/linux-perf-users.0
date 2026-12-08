@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796767476;
-	b=guhPpTHtqqtvrD/1s5SvuY+u0ptA64BsbJoLltKPm8H8dA2tJ8t1Ihh6ZW/67TRg6iLT
-	 NSX6jFYfqDtkyayTMkog8xQhkielgtAgW6Ln3PMGF7RzVwSgBgd/E5UdgG0ryA9i0yYTj
-	 JFx8F/PUPcIcIwGNEFgEpGFAr/VCemH6vy4sx4PAl+U1lZW15VlEsP1UdQMc1fzcimVvZ
-	 NbJRn8nRzh5HGe6fV5KxRtHrSCVQXe0ZRYVa/De5wT7whN4aHb7rOiWi9nco+Tr/TLuKx
-	 XQGfSxm+HFxvuOahgW4HAxdqmcWXKshEK+PEIUhBxtS18mDaKWS33TOg/7KRqPVHFrA==
+	t=1796767652;
+	b=Lbnaqsd+cYLb9wYS5zy24C/DyLINKoRPFNbtHNk5CZYWD2he2Gz+kb98nkkfkC7uBTv3
+	 Z1TW9qJ8/gQws+DMkQ2o+xQGkeJd0aw4dMa7WrO9shCjbxk7sA0sU9SpuMFBsNRnWszkS
+	 Z4GIOUs5XTpjHU7S4i0to5n8pagSwBCUTz1i8RPflwCmkaCl8LFnujaAUqk9LGU0IG6Dk
+	 cNgt3kFu00HnK4dZGWYvp6jdQa6HfRyabIvPZY//QunaQy3YpVm4I7VSGsNij88vv3QnL
+	 KuLP7TWW8zC+XYL7SjLWg+rVfV5TpqTAMrRUy6M9LpCsDF5Sb9RbBTAYRd/OI76a3rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796767476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796767652;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=81Fc+xfOIf//4QTqCeXFM53yl5TztwK/DYH75U1vzoM=;
-	b=O/Bv7MzJ2mx1IdZuTpjRa8HYZR26mXtM/sS6p7/lbfyvVpnJemIBlRo5WNn05tutPBOE
-	 Y1diXz0O48fIUgzZNA5DvQRz786xJScWj5dN61jSYeKZ3r0E1z99BICK6d0DSGYExyHBC
-	 VlsAhgabB3irhGMWGesryskRQAdNvFblqMDikQp9e92O44DAqljVraKQnJ0EgvGQsXY2G
-	 VtfMdwAKC1Ub863MawGTt7al6CNjJDKtuG+3+BUDjjiZbsQ6LHS7cmXSQODlZ42OxegUM
-	 ljTfHyR3nSWpS+F+tkZMR+UpZwdSf3dhlzv2+ZguFDiXXzQ4dao5XhTXgZpxYNR5AtA==
+	bh=x6vbsClkidZdDfAq2kTpfRCRYw0ujZOXPWLKpzBgaa4=;
+	b=a10dApfIUS/i6nCGu+jq/ggM42P2zAuxyR41lhU25KDiCEoIDyJyr+CCbQckok9SKCEM
+	 1GIxD1nJdLtEdVgWw+mG2rPSt2AthSYxpkjRVhs+NfgHlC5f7tVCcP5CPiR7isR+/N1eX
+	 i0V7BOYHyWn248qCex9JugChB2vhtv/8zf9pNoApUbYmygVwr3Glhz7DWi6XylwXmVr+R
+	 XyS8VSTZvzUrH4z+uLZqZ7V8Z9epl084TjWKUbwFJE/6TZPsa69lqlVQoUWkQoea34TTp
+	 M2KPA6BDIy5YCGiu3OF7aNNb9c6AJ4Lx5JftxcvrcVjoz8pZLiORSa3cPGaj2BsBzwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EuQET+Ps;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jv0uGe5A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226FC606A31D
-	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 22:04:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46049606A330
+	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 22:07:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EuQET+Ps
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B29481F00936;
-	Tue,  8 Dec 2026 22:04:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jv0uGe5A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02C851F0092B;
+	Tue,  8 Dec 2026 22:07:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796767475;
-	bh=81Fc+xfOIf//4QTqCeXFM53yl5TztwK/DYH75U1vzoM=;
+	s=k20260515; t=1796767652;
+	bh=x6vbsClkidZdDfAq2kTpfRCRYw0ujZOXPWLKpzBgaa4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EuQET+PsaqU2zfJaaazn8U84Qw6Kd/S8D5Hnj5TLNGgIsz1km5KhlhdOjnhCJlj32
-	 Q7FGxWcCq8w8ahtiMfCYuAJ2W2Ahom7VC4I9TR7XCXM/9nN4BtJhH0qB0FPCobw2sq
-	 BhdtpRf0JED8JR1IMirTnP9oaczQWKKdFTeUb8bC/4kh4ZwrB9L2hn0JyM26rKvT0k
-	 l2HARDHxTEvA+BLFnKAJ4kkUEPYvRsq3Sb359ak64HTHtJjMzQokoXpAVDmV1g8Nhs
-	 avIjUg4InQtlAFr/YTdBl5/oihvCfLFfx6x8i72zB8bhH+0p6Tn7IMZhO4CxczJB4R
-	 65OQ4ld/uwdKw==
-Message-ID: <sashiko-outbox-257580@kernel.org>
+	b=jv0uGe5AlUil2i+nDrhZrogqaye29LoWS2YK4LNDVoY007rdJDRoEyNFPzD9/H9KE
+	 avSAZTzlbxzRh0E0/ZeNzyM2ZcCcChLW8GgkWhI15kGc6MoxkF46klt1LfnvkBarks
+	 3dYFOFVIDx32seID+hD6unwRBT2jD9zfmGBiIQTE3XT1cXCfZRox4mJz+cG+WqIFkg
+	 8niFc9SUfcLyQmYYAc2djApTxRcwULtsVvChBIqEgyJHO9cuMYkApTyJYh5OFS+ihC
+	 iGLwEEtOjF3Y+BKU8A1RlIMHHadhHduWdToostYZidWgK4yxExAm37pHgMLTYKTOAv
+	 b7qxGd42oH4yQ==
+Message-ID: <sashiko-outbox-257588@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 08/16] perf metricgroup: Pass struct perf_pmus to
- metricgroup__for_each_metric()
+Subject: Re: [PATCH v1 10/16] perf pmu-events: Add e_machine to struct
+ pmu_events_map
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261208215047.2349040-9-irogers@google.com>
+In-Reply-To: <20261208215047.2349040-11-irogers@google.com>
 References: <20261208215047.2349040-1-irogers@google.com>
- <20261208215047.2349040-9-irogers@google.com>
+ <20261208215047.2349040-11-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,97 +61,86 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 22:04:35 +0000
+Date: Tue, 08 Dec 2026 22:07:31 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] perf: script_find_metrics() and parse_ids() drop session env
-  to host_env()
-- [Medium] perf: script_find_metrics() and parse_ids() drop evlist
-  session
+- [Low] perf: map_for_cpu() matches EM_NONE tables when EM_HOST is
+  EM_NONE
+- [Low] perf: map_for_cpu() fallback loop does not skip EM_HOST tables
 --
 
-commit b4df426020274f62ad8d96abcc6a1484098a087d
+commit 975037ffc46b484e21d8b1c632671969806ab7f0
 Author: Ian Rogers <irogers@google.com>
 
-perf metricgroup: Pass struct perf_pmus to metricgroup__for_each_metric()
+perf pmu-events: Add e_machine to struct pmu_events_map
 
-This commit adds a struct perf_pmus * parameter to
-metricgroup__for_each_metric() so metricgroup__sys_event_iter() matches
-system metric compat identifiers against the caller's PMUs instead of
-always using host_env().
+This commit adds an e_machine field to struct pmu_events_map and restricts
+map_for_cpu() to host-architecture tables first, falling back to non-common
+tables when PERF_CPUID is set.
 
-> diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
-> index 88aaf9cfd132a..99f1e6f992d01 100644
-> --- a/tools/perf/builtin-script.c
-> +++ b/tools/perf/builtin-script.c
-> @@ -2528,6 +2528,7 @@ static void perf_sample__fprint_metric(struct threa=
-d *thread,
-> =20
->  	if (!init_metrics) {
->  		/* One time initialization of stat_config and metric data. */
-> +		struct perf_env *env =3D evlist__env(evsel->evlist) ?: host_env();
->  		struct script_find_metrics_args args =3D {
->  			.evlist =3D evsel->evlist,
->  			.system_wide =3D perf_thread_map__pid(evsel->core.threads, /*idx=3D*/=
-0) =3D=3D -1,
-> @@ -2546,7 +2547,8 @@ static void perf_sample__fprint_metric(struct threa=
-d *thread,
->  						  /*needs_sort=3D*/false);
->  		}
-> =20
-> -		metricgroup__for_each_metric(pmu_metrics_table__find(), script_find_me=
-trics, &args);
-> +		metricgroup__for_each_metric(perf_env__pmus(env), pmu_metrics_table__f=
-ind(),
-> +					     script_find_metrics, &args);
->  		init_metrics =3D true;
->  	}
-
-[Severity: Medium]
-Does script_find_metrics() lose the perf.data session environment when it
-parses a matched system metric?
-
-script_find_metrics() allocates metric_evlist with evlist__new() without
-propagating evlist__session(script_evlist) before calling
-metricgroup__parse_groups().
-
-Inside parse_groups(), evlist__env(perf_evlist) returns NULL and falls back
-to host_env(), so metricgroup__add_metric() re-matches against live host
-PMUs and fails with -ENOENT for foreign uncore system metrics.  Calling
-evlist__set_session() on metric_evlist would preserve env.
-
-> diff --git a/tools/perf/util/metricgroup.c b/tools/perf/util/metricgroup.c
-> index d75a78e182079..97d45b804c30b 100644
-> --- a/tools/perf/util/metricgroup.c
-> +++ b/tools/perf/util/metricgroup.c
+> diff --git a/tools/perf/pmu-events/empty-pmu-events.c b/tools/perf/pmu-ev=
+ents/empty-pmu-events.c
+> index 5a4f4dede1f90..1a1c56bb3d25a 100644
+> --- a/tools/perf/pmu-events/empty-pmu-events.c
+> +++ b/tools/perf/pmu-events/empty-pmu-events.c
 
 [ ... ]
 
-> @@ -1125,7 +1127,7 @@ static int metricgroup__add_metric(struct perf_pmus=
- *pmus, const char *pmu,
->  	 * Iterate over all metrics seeing if metric matches either the
->  	 * name or group. When it does add the metric to the list.
->  	 */
-> -	ret =3D metricgroup__for_each_metric(table, metricgroup__add_metric_cal=
-lback, &data);
-> +	ret =3D metricgroup__for_each_metric(pmus, table, metricgroup__add_metr=
-ic_callback, &data);
->  	if (!ret && !data.has_match)
->  		ret =3D -ENOENT;
+> @@ -5837,17 +5855,35 @@ static const struct pmu_events_map *map_for_cpu(s=
+truct perf_cpu cpu)
+>  				break;
+>  			}
+> =20
+> -			if (!strcmp_cpuid_str(map->cpuid, cpuid))
+> +			if (pmu_events_map__e_machine_matches(map, EM_HOST) &&
+> +			    !strcmp_cpuid_str(map->cpuid, cpuid))
+>  				break;
+>  		}
 
-[Severity: Medium]
-Even when parse_groups() receives a session-attached perf_evlist and passes
-its pmus here, does parse_ids() still drop the session to host_env()?
+[Severity: Low]
+Can this loop match the common or testarch entries on hosts where EM_HOST
+defaults to EM_NONE?
 
-parse_ids() allocates parsed_evlist with evlist__new() without inheriting
-evlist__session(perf_evlist).  Both __parse_events() and
-setup_metric_events() then see evlist__env() =3D=3D NULL and unconditionally
-fall back to host_env() instead of using the session's PMUs.
+In tools/perf/util/include/dwarf-regs.h, EM_HOST falls back to EM_NONE on
+architectures without an explicit branch (such as m68k or 31-bit s390), and
+e_machine__same_arch(EM_NONE, EM_NONE) returns true.  With PERF_CPUID=3Dcom=
+mon,
+this loop matches the common table directly instead of excluding it.
 
-Passing perf_evlist's session into parse_ids() and attaching it to
-parsed_evlist would keep event parsing and metric setup on the same PMUs.
+Guarding this loop with EM_HOST !=3D EM_NONE (or map->e_machine !=3D EM_NON=
+E)
+here and in jevents.py avoids returning the common table while keeping
+pmu_events_map__e_machine_matches() working for callers that match EM_NONE.
+
+> +		if (!map && from_env) {
+> +			i =3D 0;
+> +			for (;;) {
+> +				map =3D &pmu_events_map[i++];
+> +
+> +				if (!map->arch) {
+> +					map =3D NULL;
+> +					break;
+> +				}
+> +
+> +				if (strcmp(map->arch, "common") !=3D 0 &&
+> +				    !strcmp_cpuid_str(map->cpuid, cpuid))
+> +					break;
+> +			}
+> +		}
+
+[Severity: Low]
+Should this fallback loop also skip entries where
+pmu_events_map__e_machine_matches(map, EM_HOST) is true?
+
+Every host-architecture entry was already checked and rejected in the first
+loop.  On x86, setting PERF_CPUID to an incomplete string without stepping
+(such as GenuineIntel-6-55) re-runs strcmp_cpuid_str() across all x86
+entries, recompiling regexes and emitting duplicate Invalid CPUID messages.
+
+Adding !pmu_events_map__e_machine_matches(map, EM_HOST) here and in
+jevents.py avoids the redundant scan and duplicate diagnostics.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208215047.2349=
-040-1-irogers@google.com?part=3D8
+040-1-irogers@google.com?part=3D10
