@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796772303;
-	b=Q1GNPOl1dvmimDaid+al7Ar9cnGFcsJzASNLY9fqIX4QFRD7RwIk9Nv96JyspsFVbjZY
-	 oXzFHyLpmaYz7By1cW2kKFehqYP/EhlB7ujfFLeKilishMVtcPjmtxGzp1RvXOE+cWu5G
-	 n3UNvG17BS4qfFJgNMlrY2UXyWMfWF6JQCn38cGoscB+YbM/PtYDh1i7NybgLNxaW1OHo
-	 SBg+Mst+5idFjxbZsGcWzFlWZzP5YnC/DuxusRCgjJ1TBvdvgF6RdTl+tu2h/r+3B0o8r
-	 W3/WMp3H5Wf+cY1hqhdN3qq1qgfog+OTH95wQDZL/zNovlfpznZI6oJTWflhmouC+Ew==
+	t=1796773280;
+	b=nIi2b7NHajFfjN0UHwjD/b5Q9NdZQJdGR8DTil5g8fjJWEA+N2tH/YmrlnO7+S2rgUi5
+	 jwNhvjvgpV9P7wIHCP2m1q6ADsslkQJrZ6DsDyOxoAwkoYmrWXvDlo/4dH228zLzbBlZp
+	 GzDR7TEm5tTyolHJOiOK2jiLWWGfX/KzXxWqv4Kx0a39WEvOCHtpPSNmPcUrnQnWcQSha
+	 cUgtV/2ze/ylJlJ5A2hZVwgWrOfbmlUVysgqldL+Ld97REylW2uEXJwpgN6V9IiovJmsV
+	 PYgS1pBNeM3Gsj75bcCp71ZZZvD8FMT/+9Q2ZXcEi+ijn2czwJf1HOEiwEEUuynTXEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796772303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796773280;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/b2N+NiFuP/o4kstGBBkRVQ/MIByA9OQBNoonujujjA=;
-	b=OAyaCUEQqkWFIztkatSbOITJLx/UcAUHq8TulnrpxpUIEF41OHaoAhPHmccNM0YxVyIm
-	 GlgI+bvAVcH99y4ILO6MsKN7QbMIWpdFpHQt0ZSMRmjJFGQfQReQi5hkymM4v+m7pEHS2
-	 8Cj7gyEEdFDlTvfI2Zm8qArJzI0cPGrx5zVodcioyrdzVNN+WRItJroy90dj+F4oL5GS2
-	 JXa9h2I4AaY73SMXMCruuHmXt65R5zz6e4QThu0rwYa3zxI9elXQZ0nMvKcXzJKF6XLxW
-	 tg2yfangWwsvcaDVKykfMNCO3tr2NhD94WP7f9ka16lJcKfMoUqzGDPzz4mydDDdZEw==
+	bh=cMLDtf6tfhjOQ5PmUMNnsIzpkx/OroW7jilVEieGPeM=;
+	b=tA7dobTZlQFIyK2irBzlwJQJWbYkSwWUt3Y0aqxjBPrgpaWz8VLKj3sPRTsG+DJ+DV9u
+	 PaqB7cxyjLdi6JiRUD0rDzwXzDCczccvxI10cHdK1TFP376aZDcR4sMjX0Q05Kag+QMej
+	 oZizqet9Hj80Z0LWvBA31KQGNHU2DU+i5JXLzYYoUtFdTpoaeIf2+T/3pOfw2M9FsjCEv
+	 yhBGEEvsrg7KQtNztP3mKEq9DUmUSVOYpa5OwyqziRF+PFeSyt2u1e6VdMhN92pQ2l/C7
+	 oodvEkJIrv6ju58Ev3RftJ1g0X6oIJCKQPRbeu/8VIu6Azl3O1WK0+xSYgzqbgzgs1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bop/ejCG";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lolpWHa5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A83ED606A31D
-	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 23:25:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E53E606A31D
+	for <linux-perf-users@vger.kernel.org>; Tue,  8 Dec 2026 23:41:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bop/ejCG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30CAD1F0092B;
-	Tue,  8 Dec 2026 23:25:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lolpWHa5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C76631F00936;
+	Tue,  8 Dec 2026 23:41:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796772303;
-	bh=/b2N+NiFuP/o4kstGBBkRVQ/MIByA9OQBNoonujujjA=;
+	s=k20260515; t=1796773279;
+	bh=cMLDtf6tfhjOQ5PmUMNnsIzpkx/OroW7jilVEieGPeM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bop/ejCGbWPDUhKFYlzl0/nzvr4puB+AeR8Husaip8c8yPLIw4pFU9TpGPLsO5qaU
-	 fdB8mxxORXxpW25NzDEfgh0F42kMtGTYb2M9Da/CUy3ZUgJXB7aJfWnS/8UpUeD4Tw
-	 E6pybkq9YGwZYqUQlxpUqky/r+mq+p7HUfMGkFrG4wKiRCsbhSAN1iXJGMURcpy5jA
-	 bJqL7KKaGEilhV0xj0X2/ftzc5RGexaetzH0yKMhTTDlBSsCgqshQfjs3Z7PwQbvz3
-	 ZLiEqPeeT9E23s569F7ujS+yAgbBVI9HhCHsOxGIv6CDCqtCYebZlguK4Gglhek+2t
-	 Ma/jaSfIZTzTw==
-Message-ID: <sashiko-outbox-257658@kernel.org>
+	b=lolpWHa5l+QmkQW8JsFFDANXeoZCuul+K21FDWhCbX6ebCS5ngJ5k7fCDS2ZlKuOI
+	 Nu2N2xZ2TotOjIM0LU5/Oh1nAYpllcEHIMpXAb3BW9tJcWn8pztdsucPnd/iSu3L9B
+	 DpF1A9Z0vAoEzAErka6kLhW3aHAjFS8bZzSvfEymWZc+Am1aFFL3PDVvzNayX8qdFP
+	 mhhZ8v/IREXwjFKDayqi1Sk9b/6kzTf0YA9r0fsMuIpie8MTIJYUIQRd91muLqQJ0q
+	 sRA1vsWaYwPoSejnbXHtblcol1n0zkRUo/LaSAXidaWpsd5Bpm1tBBRtViVzdZXNYN
+	 LMD0ZZKEU2+tg==
+Message-ID: <sashiko-outbox-257676@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/3] perf/core: Add PERF_PMU_SCOPE_DEVICE
+Subject: Re: [PATCH v6 5/5] perf/core: Do not stop an event ahead of its
+ group at the rate limit
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haris Okanovic" <harisokn@amazon.com>
+To: "Oancea Catalin" <john3@mailbox.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261208230615.2475762-2-harisokn@amazon.com>
-References: <20261208230615.2475762-1-harisokn@amazon.com>
- <20261208230615.2475762-2-harisokn@amazon.com>
+In-Reply-To: <20261208231707.58243-6-john3@mailbox.org>
+References: <20261208231707.58243-1-john3@mailbox.org>
+ <20261208231707.58243-6-john3@mailbox.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -60,153 +61,180 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 23:25:02 +0000
+Date: Tue, 08 Dec 2026 23:41:19 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] perf/core: perf_pmu_unplace() leaves active events stranded
-  on online CPU
-- [Medium] perf/core: perf_pmu_register() fails when all allowed device
-  CPUs are offline
-- [Low] perf/core: global perf_device_scope_cursor defeats spreading
-  across nodes
+- [Medium] perf/x86/amd: parking leaves non-PerfMonV2 counter disabled
+  in hardware
+- [Medium] perf/x86/intel: parking P6 counter 0 disables all CPU
+  counters globally
+- [Medium] perf/x86: x86_pmu_event_init() leaks PERF_EV_CAP_PARK on
+  error return
+- [Medium] perf/core: perf_adjust_freq_unthr_events() restarts
+  NMI-throttled freq events
+- [Medium] perf/x86: x86_pmu_set_park_cap() allows parking in PEBS
+  counter groups
 --
 
-commit 09ecdf966e979cbc68fca0f8178cb391048a35c4
-Author: Haris Okanovic <harisokn@amazon.com>
+commit 624d68144f496dce0f04a4eeb35cd342d414b912
+Author: Oancea Catalin <john3@mailbox.org>
 
-perf/core: Add PERF_PMU_SCOPE_DEVICE
+perf/core: Do not stop an event ahead of its group at the rate limit
 
-This commit adds PERF_PMU_SCOPE_DEVICE for single-CPU device PMUs whose
-active CPU is chosen from a driver-filtered set and migrated across CPU
-hotplug events.
+This commit introduces PERF_EV_CAP_PARK so that a grouped event which
+overflows again before its throttle irq_work runs can be restarted with a
+long period instead of stopping ahead of its siblings, and enables this
+capability on the x86 core PMU.
+
+> diff --git a/arch/x86/events/core.c b/arch/x86/events/core.c
+> index 4e344fb1ae3ed..37aa357c4ff9a 100644
+> --- a/arch/x86/events/core.c
+> +++ b/arch/x86/events/core.c
+> @@ -2984,6 +2984,22 @@ static int validate_group(struct perf_event *event)
+>  	return ret;
+>  }
+> =20
+> +/*
+> + * An event can be parked, see perf_event_park(), unless the hardware re=
+loads
+> + * its counter: a PEBS event, and an event with an auto counter reload m=
+ask.
+> + * The count of a PEBS event is worked out from the value which is reloa=
+ded.
+> + */
+> +static void x86_pmu_set_park_cap(struct perf_event *event)
+> +{
+> +	if (event->attr.precise_ip)
+> +		return;
+> +
+> +	if (hybrid(event->pmu, acr_cause_mask64) && event->attr.config2)
+> +		return;
+> +
+> +	event->event_caps |=3D PERF_EV_CAP_PARK;
+> +}
+> +
+
+[Severity: Medium]
+Can parking leave the counter disabled in hardware on AMD CPUs without
+PerfMonV2?
+
+In amd_pmu_handle_irq(), cpuc->enabled is cleared around
+x86_pmu_handle_irq() and restored on exit without calling
+__amd_pmu_enable_all().  When perf_event_park() calls stop() and start()
+inside the PMI handler, amd_pmu_disable_event() clears
+ARCH_PERFMON_EVENTSEL_ENABLE, and x86_pmu_enable_event() skips re-enabling
+it because cpu_hw_events.enabled is zero.
+
+The counter then stays stopped in hardware while software treats it as
+running and parked, so it stops counting ahead of its siblings until the
+next perf_pmu_enable().
+
+[Severity: Medium]
+Does setting PERF_EV_CAP_PARK on Intel P6 PMUs halt all counters on the CPU
+when counter 0 is parked?
+
+On P6, ARCH_PERFMON_EVENTSEL_ENABLE in MSR_P6_EVNTSEL0 is a single global
+enable bit for both counters, and p6_pmu_enable_event() writes hwc->config
+with that bit cleared, relying on p6_pmu_enable_all() to set it.  Because
+x86_pmu_handle_irq() never calls p6_pmu_enable_all(), stopping and
+restarting counter 0 from perf_event_park() leaves both counter 0 and
+counter 1 disabled until the next perf_pmu_enable().
+
+[Severity: Medium]
+What happens when a non-PEBS event in a PERF_X86_EVENT_PEBS_CNTR group is
+parked alongside a LARGE_PEBS sibling with PERF_SAMPLE_READ?
+
+x86_pmu_set_park_cap() marks the non-PEBS event even in a PEBS
+counter-snapshotting group (which can also be formed when a PEBS sibling is
+added later).  While the event runs parked near -max_period, the LARGE_PEBS
+sibling buffers snapshots of its raw PMC value without raising a PMI.
+
+If the timer tick overtakes pending_disable_irq, perf_event_unthrottle()
+unparks the event and reloads its counter and hw.prev_count to
+-sample_period without draining the PEBS sibling.
+
+When the buffered snapshot is later drained in
+intel_perf_event_update_pmc(), the unsigned delta wraps by roughly
+2^(cntval_bits - 1), corrupting event->count, hw.period_left, and
+hw.prev_count.
+
+[ ... ]
+
+> @@ -3018,6 +3034,8 @@ static int x86_pmu_event_init(struct perf_event *ev=
+ent)
+>  	    !(event->hw.config & ARCH_PERFMON_EVENTSEL_RDPMC_USER_DISABLE))
+>  		event->hw.flags |=3D PERF_EVENT_FLAG_USER_READ_CNT;
+> =20
+> +	x86_pmu_set_park_cap(event);
+> +
+>  	return err;
+>  }
+
+[Severity: Medium]
+Is PERF_EV_CAP_PARK leaked when x86_pmu_event_init() fails?
+
+When __x86_pmu_event_init() fails with -ENOENT (for example in
+set_ext_hw_attr() for an unsupported cache event), execution falls through
+the if (err) block and still calls x86_pmu_set_park_cap().
+
+perf_init_event() reuses the same event without clearing event->event_caps
+when probing subsequent PMUs on -ENOENT, so a non-x86 PMU or another hybrid
+PMU accepting an ACR event can inherit PERF_EV_CAP_PARK.  Guarding this
+call with if (!err) would avoid leaking the capability.
 
 > diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index 365fe0e38ae45..872833dde6374 100644
+> index d8260173a426b..3e7427303852b 100644
 > --- a/kernel/events/core.c
 > +++ b/kernel/events/core.c
 
 [ ... ]
 
-> @@ -12874,12 +12884,99 @@ static inline struct cpumask *perf_scope_cpumas=
-k(unsigned int scope)
-
-[ ... ]
-
-> +static int perf_pmu_set_cpu(struct pmu *pmu,
-> +			    const struct cpumask *requested_cpus)
-> +{
-
-[ ... ]
-
-> +	new_cpu =3D cpumask_next_wrap(perf_device_scope_cursor, allowed_cpus);
-> +	if ((unsigned int)new_cpu >=3D nr_cpu_ids)
-> +		return -ENODEV;
-> +
-> +	perf_device_scope_cursor =3D new_cpu;
-
-[Severity: Low]
-Can a single global perf_device_scope_cursor defeat spreading when PMUs
-have disjoint allowed_cpus masks?
-
-With interleaved registration across node 0 (CPUs 0..63) and node 1
-(CPUs 64..127), placing on node 0 leaves the cursor at 0, node 1 picks
-64, and the next node 0 PMU wraps back to 0.  That piles each node's
-PMUs onto its first CPU, concentrating IRQs and hotplug migrations there.
-
-[ ... ]
-
-> @@ -13069,6 +13172,14 @@ int perf_pmu_register(struct pmu *_pmu, const ch=
-ar *name, int type)
->  		__perf_mux_hrtimer_init(cpc, cpu);
->  	}
+> @@ -4579,8 +4640,11 @@ static void perf_adjust_freq_unthr_events(struct l=
+ist_head *event_list)
+>  		 * we have stopped the event so tell that
+>  		 * to perf_adjust_period() to avoid stopping it
+>  		 * twice.
+> +		 *
+> +		 * An NMI can have parked the event after the test above. It
+> +		 * keeps its long period then, as in the overflow path.
+>  		 */
+> -		if (delta > 0)
+> +		if (delta > 0 && !READ_ONCE(hwc->parked))
+>  			perf_adjust_period(event, period, delta, false);
 > =20
-> +	/* Pick the initial CPU to count on */
-> +	if (pmu->scope =3D=3D PERF_PMU_SCOPE_DEVICE) {
-> +		int ret =3D perf_pmu_set_cpu(pmu, perf_online_mask);
-> +
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
->  	if (pmu_bus_running && !pmu->dev) {
+>  		event->pmu->start(event, delta > 0 ? PERF_EF_RELOAD : 0);
 
 [Severity: Medium]
-Should perf_pmu_register() abort when perf_pmu_set_cpu() fails here?
+What if an NMI in that same window throttles the event instead of parking
+it, leaving event->pmu->start() to restart a throttled counter?
 
-The filter_allowed_cpus() comment and commit message state that an error
-or empty allowed_cpus leaves the PMU unplaced until the next hotplug
-event, matching perf_pmu_rebind().
+perf_event_task_tick() advances perf_throttled_seq before
+perf_pmu_disable().  An in-flight PMI latched before disable_all() on an
+ungrouped or non-parkable frequency-mode event (for example with
+max_samples_per_tick =3D=3D 1) can fire before event->pmu->stop():
 
-Returning ret here instead tears down the PMU via __free(pmu_unregister).
-A device probed while its allowed CPUs are offline, such as when booting
-with maxcpus=3D1, will fail to register and never be placed when those CPUs
-come online.
+perf_event_task_tick()
+  __this_cpu_inc(perf_throttled_seq)
+  perf_adjust_freq_unthr_context()
+    perf_pmu_disable()
+    perf_adjust_freq_unthr_events()
+      perf_event_group_throttled(event) -> false
+      <NMI>
+        __perf_event_account_interrupt()
+          perf_event_throttle(event, false)
+            hwc->throttled =3D PERF_THROTTLED_STOP
+            event->pmu->stop(event, 0)
+      event->pmu->stop(event, PERF_EF_UPDATE)
+      if (delta > 0 && !READ_ONCE(hwc->parked))
+        perf_adjust_period(...)
+      event->pmu->start(event, ...)  <-- restarts throttled event
 
-[ ... ]
-
-> @@ -15385,6 +15538,60 @@ static void perf_swevent_init_cpu(unsigned int c=
-pu)
->  	mutex_unlock(&swhash->hlist_mutex);
->  }
-> =20
-> +/*
-> + * Leave @pmu without a CPU, because none of the CPUs it is allowed to
-> + * count on are presently online.
-> + */
-> +static void perf_pmu_unplace(struct pmu *pmu)
-> +{
-> +	lockdep_assert_held(&pmus_lock);
-> +
-> +	if ((unsigned int)pmu->cpu >=3D nr_cpu_ids)
-> +		return;
-> +
-> +	WRITE_ONCE(pmu->migrate_seq, pmu->migrate_seq + 1);
-> +	smp_wmb(); /* pairs with the smp_rmb() in perf_try_init_event() */
-> +
-> +	WRITE_ONCE(pmu->cpu, -1);
-> +
-> +	smp_wmb(); /* pairs with the smp_rmb() in perf_try_init_event() */
-> +	WRITE_ONCE(pmu->migrate_seq, pmu->migrate_seq + 1);
-> +}
-> +
-> +static void perf_pmu_rebind(struct pmu *pmu)
-> +{
-> +	lockdep_assert_held(&pmus_lock);
-> +
-> +	/*
-> +	 * An empty mask legitimately happens for the last CPU in the
-> +	 * perf_reboot() teardown, when there is nothing left to migrate to.
-> +	 * Avoid a migration storm on shutdown by unplacing the PMU when
-> +	 * perf_shutting_down is set.
-> +	 */
-> +	if (READ_ONCE(perf_shutting_down) || cpumask_empty(perf_online_mask)) {
-> +		perf_pmu_unplace(pmu);
-> +		return;
-> +	}
-> +
-> +	/* A PMU may be constrained to CPUs that are all presently offline. */
-> +	if (perf_pmu_set_cpu(pmu, perf_online_mask))
-> +		perf_pmu_unplace(pmu);
-> +}
-
-[Severity: Medium]
-Does perf_pmu_unplace() leave active events stranded on an online CPU?
-
-perf_event_init_cpu() -> perf_pmu_rebind_all() -> perf_pmu_rebind() runs
-for every PERF_PMU_SCOPE_DEVICE PMU, including ones active on another
-online CPU.  If filter_allowed_cpus() fails or empties allowed_cpus,
-perf_pmu_unplace() sets pmu->cpu to -1 without stopping its events.
-
-Because the old CPU stays online, nothing tears down its context and the
-events keep running there.  When a later hotplug event places the PMU on
-a new CPU, perf_pmu_set_cpu() sees pmu->cpu =3D=3D -1 and skips
-perf_pmu_migrate_context().
-
-That calls pmu->migrate_cpu() while events are still active on the old
-CPU, violating its documented contract and leaving events split across
-two CPUs.
+Because perf_event_throttle() returns early while hwc->throttled is
+non-zero, the restarted event cannot be throttled again for the rest of the
+tick, and a later perf_event_unthrottle(event, true) hits
+WARN_ON_ONCE(!(event->hw.state & PERF_HES_STOPPED)) in x86_pmu_start().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208230615.2475=
-762-1-harisokn@amazon.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208231707.5824=
+3-1-john3@mailbox.org?part=3D5
