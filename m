@@ -1,100 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796817441;
-	b=HqAJgqqOvAwXEBND8vH+IbgROTQcAxdyoHLU+QGd6JZjlmlCiVUtH/uQ3VKzFnYZv4QT
-	 v+sfrl884gt1fMWXLLDe+nh/Z7YINybk+WxmAZJbbd5Yhxl5bLa4BPOYrrE9Qbn9iePj+
-	 Z1lFJZAWTKeSLltHAd7Jm/5tj4zBw/n6gIXZ5tVF/XjB0tdrgb3095ozlkCGIfF/YOJF4
-	 rBgmyzcOVmU5jFcjkLTMqtK3Doye6et9VnMjo7wUnfd083QRGvUexqdsXUHoYMWdjKIj0
-	 FJDoYtly94fCbLwanVHF1TP3YfOfdqVVg/9YPxo0V4HyZzk+uGuc5apMuQxXvJpZNmQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817441;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796817727;
+	b=3IkR/2+dxHYyq1W9QIrrrLeECm9iLNWG7niGAi0UZJFC0y8H8Sc4Yz6a27k1pJFh8KJh
+	 90SE5FOyHaEUDmQj51/O6okEy0PwRvAymS1sCppDTK4bvVl5A3oqDxnWiB+Rqi0neyOlY
+	 xKgxVnTEJMiP0PkG59I0FXk55/lWGYsQ836EFOqw3ggfEyESzKxTYwOLj0ayK8QfuibXy
+	 G+/uMa865xuFPh4G2C7uaHt3+hMwYUIV2/ymQvS9UCPn0Z2fLa7mlVu8gEjS/vIwnH/Sb
+	 oVUE7n42Qr3umfjlfeC1v4pcEm/9QiSeA70Fk7wK7d8DbJmRx18EFG2MgUZYB17FGLw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817727;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=vIF2lwIwghGbzuFX5TUgN70pXuev5Fg4j74Z3iBccKM=;
-	b=4PXQeCrqg01Jy0EWX2kN4B7MHM2mnmWU1HW40ae9I5KpfQU48BRo3MGsI7We/jlMWF11
-	 GjAw6n45yLDYwbojIbnnHjQ5S/FHNC9KUXFsahUAqRR94U1uYbkbVQGsh8kXXh92EfdW5
-	 iRPCAq9Q1kMyGg9sVbn8BoHW8vPptjHUcI4HjeqT+E/ihImRcYjTL1A/qxPXwBMXFxkAt
-	 sTMt9IXnQwtq43C5L+KS6W/2vxoibCdJ40PCqxdoYhcIMXh/zOm35CxUzYokGqKcjlMaT
-	 fBbDgcoHUdWE/uN68JUC5ksvX+Tb7LIjPInWq1wAwoKp7Ao3MTbdyefg0bN1cDNSwxQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=H3aEZwaW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.49
-Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=aQhLfC/0Ff+yK+2JJ8doQuCOFGBZDo91iDyftBeA330=;
+	b=w/A2FTw2DcqC/L/GtqlrAJtQh3YTLUTFrGnkPjM/qkUceDBBeqL3BeU+ivAW/CDI/RQ4
+	 ++gnFwFhpwVeH+vqFUUuIfX2CE1OE3FTxmmyXI7+nF3Fw74dGUJlVjqcUg7fG5IUZYVkS
+	 wV5FSkLA1YU/mRTib4q0iYSnfNhXtuof3ZfThnDhtlOuxMFwawVP+Qh/LlKsAoi0Ryjc0
+	 8I3c0PFJwlm2Ay0al5x0Toq5gAMhfCYOmj/EvOtBGEnb5ul7qiucXDk1W0tdR1f0jp53t
+	 w8d8fgB9t3+8h4CcZFFHplzvPgw2mwePIVp//r/RPvscKBlWgrbbqykdOWEBAhVU13w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dQrsbNbW;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E983606A32F
-	for <linux-perf-users@vger.kernel.org>; Wed,  9 Dec 2026 11:57:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E983606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D072606A31D
+	for <linux-perf-users@vger.kernel.org>; Wed,  9 Dec 2026 12:02:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D072606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=H3aEZwaW
-Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-6ddef424972so690351eaf.3
-        for <linux-perf-users@vger.kernel.org>; Wed, 09 Dec 2026 03:57:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796817439; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XZBAWWPqptcKTgAl219YiAGnSpQmiZKH47rAVH1hzIjiAGkyKJtOwQ/ZYZ65yegQPJ
-         /R+MrnV0pDKk702mVSMjO8zMHiCZGUcY3bOaMoamIIF6qruqBq4KqZk6ETRpzzmvCtl4
-         biGHUNBRr2DWKal6UvYv+EJqZiEzWkJIraMqRGaLk2Pn1yRTqrovQc4fEZiRb4lkaqcZ
-         QJm2foTSS/JSCqX3MxOX1B6e+/j2/x8CsZ5FmpuYYkLat6ZZ4WNpYhMSp3oTAXsPgBqv
-         +rCPiMcb9M8lSzpcVa4YS8OUFvVl6C159iEz5ZK9Hv7KSqDxS44zkOkDboqwLENLGnfE
-         5TXA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=vIF2lwIwghGbzuFX5TUgN70pXuev5Fg4j74Z3iBccKM=;
-        fh=VRMJb8LSUOLmSK4+7SohZ8kuyGWwTZVwzuwitmWRfPY=;
-        b=dh0etwSiqjfm5L2ew/zcdzHBm/udSMnX+AnqqMUHcI8xKLH7Qn7VOsdSeyLyyA9rho
-         ZG1SH3ipqy26xZSn4ixMExtMlEVb0rlVtO2YYLuSOI1rwapnzZ4Igut+DZ+7qyW3dpQl
-         ZseZoCZUtosl+0SgNZlO+txgdS8uGBNZfgEO3T7sZn2RIyYyfL8sfrPjTGdp7jEhWZ3V
-         28yIo+h/zROwIG+J3XpOW/f51EbZNdk/jrCdW224x8Bq6kjSVkfL0cUXaX5Xk9oC8i0s
-         BGY7ug2UUzMbyVRlBEppot8svIM+G8441zoX0ZosZdNE94Yg6OC05luP6wSbYocXNYH7
-         Lphw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dQrsbNbW
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8b612fd74e1so399319b3a.0
+        for <linux-perf-users@vger.kernel.org>; Wed, 09 Dec 2026 04:02:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796817439; x=1797422239; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vIF2lwIwghGbzuFX5TUgN70pXuev5Fg4j74Z3iBccKM=;
-        b=H3aEZwaWUKbJa7yJmqGCYG/4oZFyJWnTjzZG7lHZkMd+esAA5g8LmsohBshOpgzkZE
-         M/I8Pl7WP3OoBZ+z5+9pdOlP3gvoikTe7YpWBE+c+rM0fh6OgqRAYvCDgvJkNviIxDj2
-         uWTrHAODAhCpHj08zsDrc7JTrfdXeoBDvgn6NKViVEww1AoSWaJDKD3ypWwRuABV0/gD
-         x6bGhuLHNMnW/Pi4MOf8fn8LgJMpR85R4iWCsJWSYeHIYJsamH/LhZqAh/+EGHAd5d14
-         BiB2PYG3EmeVwMrbUkF3i2aryp5p6tFlsT+v3buRWDIQRkcF8sfdyrqaAyY6n4Td+qpQ
-         b8nQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796817439; x=1797422239;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796817726; x=1797422526; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vIF2lwIwghGbzuFX5TUgN70pXuev5Fg4j74Z3iBccKM=;
-        b=Dv0Cgja08D/E7KXITwwq+1/ztlaErdYfxxkr1Uz72iQ923znIa+WYNxgpofeV6XTOR
-         Sa5JYFsQNnY9a+4mp9avJIIOx3tRO5ebS49M38yspYj1Iu/94qsRAnMUy2S8K6m8uX2V
-         kU0jEPKmng5f1/JHwPa9rYMOVM/Tze0KK8BX1D428kfM5uIDbWvj+4qvHxmspoao1X43
-         Cq6QZc+wTcVpFRRYz2jgOp54WNWlHYuOdDGUHPSdk1N/ysbRDeeU9cYTBqAHvV/punnr
-         ElECBT/w+OHhF7FrtebvfG8dkV9GVWPRpqQzXFWYr3pF1YNuNYj2/uReL39jLbOxV9Lb
-         QBQA==
-X-Forwarded-Encrypted: i=1; AL+hErFYz/ev+YaytkkY6BVEEIPH0DVWDtdyrDrjtEj0ryNvswJxBaJb8RSnTvRg0Y3A7Kj2jXbbWi1TUFcF3ntmWrP+@vger.kernel.org
-X-Gm-Message-State: APuU4Z/0x7mG5lCzSC2Tf8UUSswkMBkWChGc6EsZ/9JFrBf9Cl0f1HCL
-	4F3uy9ANu2y3RxybXIDC00PbEv2cWUsd/k3uGIHANU4uS1d2Z9yEutcwJ6fCBh++Vf/CMCCFGom
-	XpaahX1XyxieT6JlyUTp7GR0swOvElpjsck24kQGf/w==
-X-Gm-Gg: AZFdTZehbPEomOJofKcPCvnz52Hi+nfZ9WklMYk/r5zEAnHBEqoMRgx4+UGMfMBeI3o
-	41Orfzmwwo+0lCDlq+eX+/rhb4n0h6zNrG+1tcj4odmZJLm5MkkKhlrGRsygLApf6zBoBrG0jHr
-	479YdyINl86I6Ui5z6Cg2bg4EWNoVDQp6IZqVj/KGUGFQODuZutMGLMl50elP7JYlZvxIBy2hMu
-	KTbRt4bS5JckrbJ78/NCJMUNsb2ebr8wn3aHm+CFa1plIYnHNP9qCWTzkI9hzMVVMjZVE2Foce/
-	mmH7B7jaRoyiXg0YtRCSVc7M8OPTVvXa1HbP0994OgliTEqrXrsC3fGoAV+v3S8HoXeoKxyf/5X
-	NZyEUOFXs9AnUuyH+CR2d0P5pRVC8EzwA8fo9VLk78q4o45vok9ZJoJqWQBaC
-X-Received: by 2002:a05:6820:61e:b0:71a:f900:5348 with SMTP id
- 006d021491bc7-71c299e08c8mr1724891eaf.32.1796817439250; Wed, 09 Dec 2026
- 03:57:19 -0800 (PST)
+        bh=aQhLfC/0Ff+yK+2JJ8doQuCOFGBZDo91iDyftBeA330=;
+        b=dQrsbNbWPrTyFL2Zetz7Ofo37To/XncoYN4px9Jr0qqFWtbDypqra+Qo3QflLObFuV
+         4QgqPCqBLUMOB+nJGs6SretMEUV0Yruul3xm3Nx+b1bvq/TTr0gV4bMeGMBKhNWPT5xD
+         P81/ZoWarGiFGCEr0HkuNymSywtjm35AEasZjjDXD3TYfeg4h8o0VmhROMzE6CXKq1u9
+         q+dvg1snMNxGpnhryu/XIVAdYIb5WGOJHF2sxBdpxaR9DR9P3TZ/5tQ117glcw0qhU7Z
+         Bn9du7h0e4d70c1UCPHPBHoXsHQF1CYc4IWwJ3KIEUSWX93FTIF3XRtewOOuvPIBtH1e
+         I5KQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796817726; x=1797422526;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aQhLfC/0Ff+yK+2JJ8doQuCOFGBZDo91iDyftBeA330=;
+        b=VVfnfQuSvgs7mlX4sLYJp+1EbuQ+yxwvO4UzZ6287yEPpURVYIZHU4GZJctV63RlqX
+         0muljzZoHKEaeLe4xkyCWKKeMJ0FVfX1MWaNig2xSHP1gFY8tL+5UMRHLkX8J7Hqsl1w
+         +UZ1SWQ4MnFOhNI1kK03akWNxF8WAS61tq9eYIYnv7O5i+mndRLhqdoMKVLp9STUgrjJ
+         EQcy+aqpXS1LFoJPckw0FK8+uVkp2BTvfYTk4NPDfGgW7cVXf8o/EzdRVqLWozOQ/3h9
+         GWgyRUZ2Oaq1P0u1qqFpp6ad5t+3Qbab7ryJfB+e54ktuwhnZOSUIF5PTx7fHou1CVIy
+         MKRg==
+X-Forwarded-Encrypted: i=1; AL+hErFaoxYEEVaMvBF9agEumwam9WZT9JyEtEALS6Cxl23Bn3PYBugFZM/Nx09wXVMdkZsB1r4jheMmh3n1iOZ65NEE@vger.kernel.org
+X-Gm-Message-State: AB4q+uFIT5eoWBdr2FnDfd2tOrbh5HMBjkts/aIfI76d5EQmwXiW/fch
+	9BVNk6TbbUMN13D0YWXE4E3ap/siCEqA5HYSYIx2s4orT/lKiXxsa8O4
+X-Gm-Gg: AZFdTZfy45fKT9oauvTonC/6oWConLIsBca4UEVE+fMqyoR0afz7F5zvHE2xSgMOxhD
+	sXHqVaqwYhzJbeyYmvT2jx5rptRU8CSECT6mjpV1ISYAesd+NgzMwG78+9ivDQxomuqAcEAcKcF
+	Z0br3bZiL7kZe9yNc0UQomS0QAwSZyQOiQ5j7IPfHZUZiS1lP3kfOv0cHN0cEG1c/f/LOYoNKKJ
+	68q8kcvIZnSGEmGO7da9/W73bLdb14hjF6+qMGKejN6HWU4Dk8vSdqdw337vN+deamRi0M0BBB/
+	AvqIHkNHqTtRH07UjP2ySf9Jx1cTy7LyxO4pL/F8Goc1CVS2Yq8Ttdm/eK+7wo1KGILvjq2dOAz
+	zRVfIHb9caDZLGgpJc/t5qe5AOKsv/kpeLpXMx9GQvWKKRbkMiyMOIVn1zkdfD8D9Kn2iIwEUpe
+	cIOkOv4hRbQqgJByhq+AnmDWaiHFYSSmr2ipeXVwFAfP0RA6efOxrxcBdmiY/77D59rpzcxuPMb
+	Z0coQ9PD5Bo5GwnF5+gqr+AON+VfuXACE0ufQr3gZFWqXOouNECuGmRk94tlPMysDhRdNvM/YY9
+	R0mW18XXIFliHed5Cp808GcQojm5hOrTTjQ=
+X-Received: by 2002:a05:6a00:2ea1:b0:8e2:a5ee:b3ac with SMTP id d2e1a72fcca58-8e4fb2cc4c5mr3040123b3a.17.1796817725531;
+        Wed, 09 Dec 2026 04:02:05 -0800 (PST)
+Received: from [192.168.0.129] ([45.64.236.111])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fb1d3ad2sm1579403b3a.15.2026.12.09.04.01.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 04:02:05 -0800 (PST)
+Message-ID: <7cd0bcbe-3920-4dfb-a66a-25d7c890d1be@gmail.com>
+Date: Wed, 9 Dec 2026 17:31:22 +0530
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -104,81 +92,321 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com>
- <20260807-counter_delegation-v9-14-58658104e487@meta.com> <af832d45-c73f-8ccc-45a5-d9e2633ef7da@kernel.org>
-In-Reply-To: <af832d45-c73f-8ccc-45a5-d9e2633ef7da@kernel.org>
-From: yunhui cui <cuiyunhui@bytedance.com>
-Date: Wed, 9 Dec 2026 19:57:07 +0800
-X-Gm-Features: Aa3M54ql2QF5YK8pEuQSQgGpE-MHkRCmDJbsMaX-RCltfi2gVtSn3wbr5PFkGMs
-Message-ID: <CAEEQ3wm7LxfJMXkeGfuLc5u1Ni5a__2wOUV4kJZxCAJ2JGCxHA@mail.gmail.com>
-Subject: Re: [External] Re: [PATCH v9 14/20] RISC-V: perf: Implement
- supervisor counter delegation support
-To: Paul Walmsley <pjw@kernel.org>
-Cc: Atish Patra <atish.patra@linux.dev>, Will Deacon <will@kernel.org>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Anup Patel <anup@brainfault.org>, Ian Rogers <irogers@google.com>, 
-	Rob Herring <robh@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, James Clark <james.clark@linaro.org>, 
-	Namhyung Kim <namhyung@kernel.org>, linux-riscv@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, Conor Dooley <conor@kernel.org>, 
-	linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	devicetree@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] x86/events/amd/iommu: Use a per-IOMMU cpumask
+To: Vasant Hegde <vasant.hegde@amd.com>, linux-perf-users@vger.kernel.org,
+ linux-kernel@vger.kernel.org, peterz@infradead.org, mingo@redhat.com,
+ acme@kernel.org, namhyung@kernel.org, mark.rutland@arm.com,
+ alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com,
+ adrian.hunter@intel.com, james.clark@linaro.org
+Cc: x86@kernel.org, dave.hansen@linux.intel.com, tglx@kernel.org,
+ bp@alien8.de, hpa@zytor.com, iommu@lists.linux.dev, joro@8bytes.org,
+ suravee.suthikulpanit@amd.com, sandipan.das@amd.com, ctshao@google.com
+References: <20261116115350.13740-1-vasant.hegde@amd.com>
+Content-Language: en-US
+From: Sandipan Das <sandipan.osd@gmail.com>
+In-Reply-To: <20261116115350.13740-1-vasant.hegde@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Paul,
+On 16/11/26 17:23, Vasant Hegde wrote:
+> IOMMU performance counters are accessed via MMIO. The AMD IOMMU PMUs
+> share one global cpumask, fixed to CPU0, so every IOMMU's events are
+> read through the same CPU. That prevents collecting per-NUMA-node
+> numbers (for example perf stat --per-socket). The mask is also never
+> updated, so counting stops if that CPU goes offline.
+> 
+> Give each IOMMU PMU its own cpumask. The CPU is chosen from the online
+> CPUs of the NUMA node of the IOMMU's PCI device, via
+> amd_iommu_idx_to_dev(). If the node is unknown or has no online CPU,
+> any online CPU is used. If no online CPU exists at all, that PMU is
+> not registered.
+> 
+> A CPU hotplug callback moves the reader when that CPU goes offline,
+> preferring another online CPU on the same node. If the reader had to
+> leave the node, it moves back when a CPU on that node comes online.
+> Events are pinned to the current reader so they share one context and
+> migrate together.
+> 
+> Assisted-by: Cursor
+> Signed-off-by: Vasant Hegde <vasant.hegde@amd.com>
+> ---
+> Changes from v2:
+>    - Addressed Sashiko review comment and added lock in sysfs read path
+> 
+> V2: https://lore.kernel.org/linux-iommu/20261113150502.685887-1-vasant.hegde@amd.com/
+> 
+> Changes since v1:
+>   - Rebased on top of v7.4-rc2
+>   - Added hotplug support
+> 
+> V1: https://lore.kernel.org/linux-iommu/20260517114026.6817-1-vasant.hegde@amd.com/
+> 
+> -Vasant
+> 
+>   arch/x86/events/amd/iommu.c | 147 ++++++++++++++++++++++++++++++++++--
+>   drivers/iommu/amd/init.c    |   7 ++
+>   include/linux/amd-iommu.h   |   1 +
+>   include/linux/cpuhotplug.h  |   1 +
+>   4 files changed, 151 insertions(+), 5 deletions(-)
+> 
+> diff --git a/arch/x86/events/amd/iommu.c b/arch/x86/events/amd/iommu.c
+> index f332c7089bd5..b4ed454a0636 100644
+> --- a/arch/x86/events/amd/iommu.c
+> +++ b/arch/x86/events/amd/iommu.c
+> @@ -10,6 +10,7 @@
+>   
+>   #define pr_fmt(fmt)	"perf/amd_iommu: " fmt
+>   
+> +#include <linux/device.h>
+>   #include <linux/perf_event.h>
+>   #include <linux/init.h>
+>   #include <linux/cpumask.h>
+> @@ -43,6 +44,8 @@ struct perf_amd_iommu {
+>   	u8 max_counters;
+>   	u64 cntr_assign_mask;
+>   	raw_spinlock_t lock;
+> +	int node;
+> +	cpumask_t cpumask;
+>   };
+>   
+>   static LIST_HEAD(perf_amd_iommu_list);
+> @@ -131,13 +134,32 @@ static struct amd_iommu_event_desc amd_iommu_v2_event_descs[] = {
+>   /*---------------------------------------------
+>    * sysfs cpumask attributes
+>    *---------------------------------------------*/
+> -static cpumask_t iommu_cpumask;
+> -
+>   static ssize_t _iommu_cpumask_show(struct device *dev,
+>   				   struct device_attribute *attr,
+>   				   char *buf)
+>   {
+> -	return sysfs_emit(buf, "%*pbl\n", cpumask_pr_args(&iommu_cpumask));
+> +	struct pmu *pmu = dev_get_drvdata(dev);
+> +	struct perf_amd_iommu *perf_iommu =
+> +			container_of(pmu, struct perf_amd_iommu, pmu);
+> +	unsigned long flags;
+> +	cpumask_var_t mask;
+> +	ssize_t ret;
+> +
+> +	if (!alloc_cpumask_var(&mask, GFP_KERNEL))
+> +		return -ENOMEM;
+> +
+> +	/*
+> +	 * Hotplug clears the outgoing reader and then sets the new one.
+> +	 * Copy under the lock so a reader cannot observe an empty mask.
+> +	 */
+> +	raw_spin_lock_irqsave(&perf_iommu->lock, flags);
+> +	cpumask_copy(mask, &perf_iommu->cpumask);
+> +	raw_spin_unlock_irqrestore(&perf_iommu->lock, flags);
+> +
+> +	ret = sysfs_emit(buf, "%*pbl\n", cpumask_pr_args(mask));
+> +	free_cpumask_var(mask);
+> +
+> +	return ret;
+>   }
+>   static DEVICE_ATTR(cpumask, S_IRUGO, _iommu_cpumask_show, NULL);
+>   
+> @@ -207,7 +229,11 @@ static int clear_avail_iommu_bnk_cntr(struct perf_amd_iommu *perf_iommu,
+>   
+>   static int perf_iommu_event_init(struct perf_event *event)
+>   {
+> +	struct perf_amd_iommu *perf_iommu =
+> +			container_of(event->pmu, struct perf_amd_iommu, pmu);
+>   	struct hw_perf_event *hwc = &event->hw;
+> +	unsigned long flags;
+> +	unsigned int cpu;
+>   
+>   	/* test the event attr type check for PMU enumeration */
+>   	if (event->attr.type != event->pmu->type)
+> @@ -224,6 +250,18 @@ static int perf_iommu_event_init(struct perf_event *event)
+>   	if (event->cpu < 0)
+>   		return -EINVAL;
+>   
+> +	/*
+> +	 * Counters are read via MMIO from one CPU. Pin every event there so
+> +	 * they share a context and move together when that CPU goes offline.
+> +	 */
+> +	raw_spin_lock_irqsave(&perf_iommu->lock, flags);
+> +	cpu = cpumask_first(&perf_iommu->cpumask);
+> +	raw_spin_unlock_irqrestore(&perf_iommu->lock, flags);
+> +	if (cpu >= nr_cpu_ids)
+> +		return -ENODEV;
+> +
+> +	event->cpu = cpu;
+> +
+>   	/* update the hw_perf_event struct with the iommu config data */
+>   	hwc->conf  = event->attr.config;
+>   	hwc->conf1 = event->attr.config1;
+> @@ -417,9 +455,93 @@ static const struct pmu iommu_pmu __initconst = {
+>   	.capabilities	= PERF_PMU_CAP_NO_EXCLUDE,
+>   };
+>   
+> +/*
+> + * Pick a CPU to read this IOMMU's counters. Prefer an online CPU on
+> + * @node. @except is skipped so a CPU going offline is not chosen again;
+> + * pass -1 when any online CPU is acceptable.
+> + */
+> +static unsigned int iommu_pmu_pick_cpu(int node, int except)
+> +{
+> +	unsigned int cpu = nr_cpu_ids;
+> +
+> +	if (node != NUMA_NO_NODE)
+> +		cpu = cpumask_any_and_but(cpumask_of_node(node),
+> +					  cpu_online_mask, except);
+> +	if (cpu >= nr_cpu_ids)
+> +		cpu = cpumask_any_but(cpu_online_mask, except);
+> +
+> +	return cpu;
+> +}
+> +
+> +static int iommu_pmu_cpu_offline(unsigned int cpu)
+> +{
+> +	struct perf_amd_iommu *perf_iommu;
+> +	unsigned long flags;
+> +	unsigned int target;
+> +
+> +	list_for_each_entry(perf_iommu, &perf_amd_iommu_list, list) {
+> +		raw_spin_lock_irqsave(&perf_iommu->lock, flags);
+> +		if (!cpumask_test_and_clear_cpu(cpu, &perf_iommu->cpumask)) {
+> +			raw_spin_unlock_irqrestore(&perf_iommu->lock, flags);
+> +			continue;
+> +		}
+> +
+> +		target = iommu_pmu_pick_cpu(perf_iommu->node, cpu);
+> +		if (target < nr_cpu_ids)
+> +			cpumask_set_cpu(target, &perf_iommu->cpumask);
+> +		raw_spin_unlock_irqrestore(&perf_iommu->lock, flags);
+> +
+> +		if (target < nr_cpu_ids)
+> +			perf_pmu_migrate_context(&perf_iommu->pmu, cpu, target);
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static int iommu_pmu_cpu_online(unsigned int cpu)
+> +{
+> +	struct perf_amd_iommu *perf_iommu;
+> +	unsigned long flags;
+> +	unsigned int target;
+> +
+> +	list_for_each_entry(perf_iommu, &perf_amd_iommu_list, list) {
+> +		if (perf_iommu->node != NUMA_NO_NODE &&
+> +		    cpu_to_node(cpu) != perf_iommu->node)
+> +			continue;
+> +
+> +		raw_spin_lock_irqsave(&perf_iommu->lock, flags);
+> +		if (cpumask_empty(&perf_iommu->cpumask)) {
+> +			cpumask_set_cpu(cpu, &perf_iommu->cpumask);
+> +			raw_spin_unlock_irqrestore(&perf_iommu->lock, flags);
+> +			continue;
+> +		}
+> +
+> +		/*
+> +		 * A reader that fell off this node, because every local CPU
+> +		 * was offline, moves back when a local CPU returns.
+> +		 */
+> +		target = cpumask_first(&perf_iommu->cpumask);
+> +		if (perf_iommu->node == NUMA_NO_NODE ||
+> +		    cpu_to_node(target) == perf_iommu->node) {
+> +			raw_spin_unlock_irqrestore(&perf_iommu->lock, flags);
+> +			continue;
+> +		}
+> +
+> +		cpumask_clear(&perf_iommu->cpumask);
+> +		cpumask_set_cpu(cpu, &perf_iommu->cpumask);
+> +		raw_spin_unlock_irqrestore(&perf_iommu->lock, flags);
+> +
+> +		perf_pmu_migrate_context(&perf_iommu->pmu, target, cpu);
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+>   static __init int init_one_iommu(unsigned int idx)
+>   {
+>   	struct perf_amd_iommu *perf_iommu;
+> +	struct device *dev;
+> +	unsigned int cpu;
+>   	int ret;
+>   
+>   	perf_iommu = kzalloc_obj(struct perf_amd_iommu);
+> @@ -440,6 +562,17 @@ static __init int init_one_iommu(unsigned int idx)
+>   		return -EINVAL;
+>   	}
+>   
+> +	dev = amd_iommu_idx_to_dev(idx);
+> +	perf_iommu->node = dev ? dev_to_node(dev) : NUMA_NO_NODE;
+> +	cpu = iommu_pmu_pick_cpu(perf_iommu->node, -1);
+> +	if (cpu >= nr_cpu_ids) {
+> +		pr_warn("Failed to find online CPU for IOMMU %d.\n", idx);
+> +		kfree(perf_iommu);
+> +		return -ENODEV;
+> +	}
+> +
+> +	cpumask_set_cpu(cpu, &perf_iommu->cpumask);
+> +
+>   	snprintf(perf_iommu->name, IOMMU_NAME_SIZE, "amd_iommu_%u", idx);
+>   
+>   	ret = perf_pmu_register(&perf_iommu->pmu, perf_iommu->name, -1);
+> @@ -483,8 +616,12 @@ static __init int amd_iommu_pc_init(void)
+>   		return -ENODEV;
+>   	}
+>   
+> -	/* Init cpumask attributes to only core 0 */
+> -	cpumask_set_cpu(0, &iommu_cpumask);
+> +	ret = cpuhp_setup_state(CPUHP_AP_PERF_X86_AMD_IOMMU_ONLINE,
+> +				"perf/x86/amd/iommu:online",
+> +				iommu_pmu_cpu_online, iommu_pmu_cpu_offline);
+> +	if (ret)
+> +		pr_warn("Failed to install CPU hotplug callback (%d)\n", ret);
+> +
+>   	return 0;
+>   }
+>   
+> diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
+> index 3dd4ff145e55..f13aa858fd50 100644
+> --- a/drivers/iommu/amd/init.c
+> +++ b/drivers/iommu/amd/init.c
+> @@ -4077,6 +4077,13 @@ struct amd_iommu *get_amd_iommu(unsigned int idx)
+>   	return NULL;
+>   }
+>   
+> +struct device *amd_iommu_idx_to_dev(unsigned int idx)
+> +{
+> +	struct amd_iommu *iommu = get_amd_iommu(idx);
+> +
+> +	return iommu ? &iommu->dev->dev : NULL;
+> +}
+> +
+>   /****************************************************************************
+>    *
+>    * IOMMU EFR Performance Counter support functionality. This code allows
+> diff --git a/include/linux/amd-iommu.h b/include/linux/amd-iommu.h
+> index 5c9dcf720f84..e3bddbe1c21b 100644
+> --- a/include/linux/amd-iommu.h
+> +++ b/include/linux/amd-iommu.h
+> @@ -67,6 +67,7 @@ int amd_iommu_pc_set_reg(struct amd_iommu *iommu, u8 bank, u8 cntr, u8 fxn,
+>   int amd_iommu_pc_get_reg(struct amd_iommu *iommu, u8 bank, u8 cntr, u8 fxn,
+>   		u64 *value);
+>   struct amd_iommu *get_amd_iommu(unsigned int idx);
+> +struct device *amd_iommu_idx_to_dev(unsigned int idx);
+>   
+>   #ifdef CONFIG_KVM_AMD_SEV
+>   int amd_iommu_snp_disable(void);
+> diff --git a/include/linux/cpuhotplug.h b/include/linux/cpuhotplug.h
+> index 1b6dba159bb2..468e61c98e80 100644
+> --- a/include/linux/cpuhotplug.h
+> +++ b/include/linux/cpuhotplug.h
+> @@ -205,6 +205,7 @@ enum cpuhp_state {
+>   	CPUHP_AP_PERF_X86_UNCORE_ONLINE,
+>   	CPUHP_AP_PERF_X86_AMD_UNCORE_ONLINE,
+>   	CPUHP_AP_PERF_X86_AMD_POWER_ONLINE,
+> +	CPUHP_AP_PERF_X86_AMD_IOMMU_ONLINE,
+>   	CPUHP_AP_PERF_S390_CF_ONLINE,
+>   	CPUHP_AP_PERF_S390_SF_ONLINE,
+>   	CPUHP_AP_PERF_ARM_CCI_ONLINE,
 
-On Wed, Dec 9, 2026 at 4:19=E2=80=AFPM Paul Walmsley <pjw@kernel.org> wrote=
-:
->
-> On Fri, 7 Aug 2026, Atish Patra wrote:
->
-> > From: Atish Patra <atishp@rivosinc.com>
-> >
-> > There are few new RISC-V ISA exensions (ssccfg, sscsrind, smcntrpmf) wh=
-ich
-> > allows the hpmcounter/hpmevents to be programmed directly from S-mode. =
-The
-> > implementation detects the ISA extension at runtime and uses them if
-> > available instead of SBI PMU extension. SBI PMU extension will still be
-> > used for firmware counters if the user requests it.
-> >
-> > The current linux driver relies on event encoding defined by SBI PMU
-> > specification for standard perf events. However, there are no standard
-> > event encoding available in the ISA. In the future, we may want to
-> > decouple the counter delegation and SBI PMU completely. In that case,
-> > counter delegation supported platforms must rely on the event encoding
-> > defined in the perf json file or in the pmu driver.
-> >
-> > For firmware events, it will continue to use the SBI PMU encoding as
-> > one can not support firmware event without SBI PMU.
-> >
-> > Signed-off-by: Atish Patra <atishp@rivosinc.com>
-> > Reviewed-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
-> > Tested-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
->
-> Thanks, queued for v7.5.  As with some of the previous patches, I had to
-> make some changes in order to apply it, so I'd appreciate it if you could
-> take a look at what was applied.
+Reviewed-by: Sandipan Das <sandipan.osd@gmail.com>
 
-In the applied d03059d268, cinfo is a local union that is never
-initialized, yet cinfo.type is read directly:
-
-union sbi_pmu_ctr_info cinfo;
-...
-if (ret.error)
-        continue;
-
-if (cinfo.type =3D=3D SBI_PMU_CTR_TYPE_FW) {
-
-The v9 patch had "cinfo.value =3D ret.value;" before the type check; it
-was dropped when the masks were switched to DECLARE_BITMAP. The
-surrounding code still reads cinfo, so the applied version uses an
-uninitialized local.
-
-Thanks,
-Yunhui
-
->
->
-> - Paul
->
