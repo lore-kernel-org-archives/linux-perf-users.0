@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804528;
-	b=M3ahrMlQwYAXwolDz1wemr0ADkHf2ZLWECm3ogLM8oFwiLqkX/UAG11ZegxR8p8IegXv
-	 +wIoU2jtmViK0UgumF+fKBBKeiHFs1Fgh0s8HR830/nqKmHX6BDODkoYk72vdsqD0Burk
-	 RhSHHuTsSf5DgBPr7XpXGLLPIXIn8qLKelXznoBLVmSQijvjlAQMx9T+RJ9G5MxWL4sBn
-	 JOAP+pAw8VzjwYjxhPV7NnqBiSgf9ch7uAga4mCT4ddfEzrR7HxUxTrhy5RfhQEXA6bO/
-	 uPklcLmvHESXSBS5QS1fq+5GYASUgLLOxjTIWlkMFZRUrKLDtFMAPUQwtlAgQx9lSpA==
+	t=1796804600;
+	b=IP+ey1imtzefDekjXcwbb/jo6oM7ucYY29A2nbFV2o78XGwv44vhQ7xnAkFmzJ5Tovnp
+	 D8if1Lp2X2SNXZWWUZDoDHYpWDJQDa9pUEeTsvL3I6nQajQ2nZK6jq+6r/H7B0QPtPAWl
+	 qH9Sn1QBnCuCSSQFUuh6FFEIGwstIJ/QkXGb92T/yiwezPCvbFFnMB6SFOIqg5YXRzKsm
+	 w+3q/SmKjU3K3zvnS9MqVD2vVNhdC9uE6rdikrggFDQjbl3Ta4ojQhO9HU/WPL1y6hfuH
+	 utITAY55dRMU/7ZUu9peVPSEzg8qtngNexeC/YYwFjhEehQD9kBfA4qbuADo0DcfrQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804528;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804600;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=FInGvUw9SKastPdx2te7OzxCfOLMUafBpciNYAuCwpg=;
-	b=0QzO1w9P2k75dqp/Kup0m2qZEz7iyhdfPZZBFu5j17XOagX04ZgSUgIXcf4DGDS5GBVg
-	 xlLgooAJS2H8PvIMxHCZXENIlM+hM74mqlfoKBiWHK/0gwnIM4KFAUGy1Bb/6/n7jxKSL
-	 7fmJfwHP19Lq3BtYnqMWwiUT7sh8Se3dzBQwXX7ODCkfDUwsNueMCh2LhjXjAFwKLu3nB
-	 A63mlWJ+wXYJWjxp108T/AuYUJknievpmjRIcPm+nGehrURo1Kj0qRlLNpMnhyP9geMEm
-	 q+s4iiF1fHRNUXSbUDpy3EzY4X06l0g/9eKJ4U2mRfQlKR1Iq+4RjiAdeFu4iPvhdZw==
+	bh=gIMkxMO3QmYGdh0Pg+Il1paCx0EFsLmCtA0xbIyNY5M=;
+	b=en7WOpL5HEiETDHGmIM1bvBGrhXAYalBhyq54mOjVE+BPeSSN/2HfqyaoPyToefZH99Z
+	 5xs0vUTphm4cxNPZYBu1JOCsxzB2odaj+DW2SQQz+xgzHaH38pCHN84AX9nKnxlH08LT1
+	 ANrN7y2O58HUOZoZRsNfRz2Gmzbkk/QHIQmnLU75sviGJhfq5u6NW5CKiKDjDCsrlzuQ2
+	 GkpPPz0Pd04bXoDIWLxgHmH+R/gQ4qQeA+nC/ASO2WEhf7pLkrBNFAMczdp7mYf87qYOl
+	 uco6G12h8PpLoO3JyjiX7Z8Kk5wyidQ2Zo3t0NsivdAi22UIHGxljP7zaNSKAR6dMxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAzFEXPg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=biq6mxja;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DBFD606A31D;
-	Wed,  9 Dec 2026 08:22:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49EA0606A31D;
+	Wed,  9 Dec 2026 08:23:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAzFEXPg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13C7A1F0092B;
-	Wed,  9 Dec 2026 08:22:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=biq6mxja
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18AE81F0092B;
+	Wed,  9 Dec 2026 08:23:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796804528;
-	bh=FInGvUw9SKastPdx2te7OzxCfOLMUafBpciNYAuCwpg=;
+	s=k20260515; t=1796804600;
+	bh=gIMkxMO3QmYGdh0Pg+Il1paCx0EFsLmCtA0xbIyNY5M=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=BAzFEXPg2A5v3nkr+CuwoxpkcF2kBdthOMemu7COfUXtPaIB1k/hvwCSFnTiRnXrP
-	 XfhYSJEKNlONrYQ8/uzjY+M9chYgJSBAGyVYFQYQGxqarfkzWgIFA+YD0UmX5jPGrb
-	 lhdveRYLWJaNyQ3xyLAUfcmATzQVbBPGJLv0UxxRhz9PewsyFzIwwWoYUXYq26K4h1
-	 Roy82ZuIoSVFIeOU0x7yF70gCEFIZEBZD+eq1/tEdlMLlUbOXjIByKAU/QDnNSQN5i
-	 Yk7vIErqfmyeaHiHBkuEAEil/Ez53QGoKaqhHq0HTX4MAHigrGySw+hzhFr4heCxwk
-	 UryyQm5c96MqQ==
-Date: Wed, 9 Dec 2026 01:22:05 -0700 (MST)
+	b=biq6mxjaK7XAiaUrcuwUKSG8DltRx5hv1iHqH7bOpSahh8Dg54ZLm72OGM6N7Uia1
+	 eTNCyoZqz7dD+kph3MMYgrPEyw9Po82GjfSq2nKEZBRxCah1isxo4lhGE5MkYnrJII
+	 vEpDDfKz4LRRHR6iRJRH5Gfoya69NX5ZyLsM1hxGR0FeWRl9I6ZFsZbv2Tcc7lKWEX
+	 8yLb0L2z44j1tHt4UL7u/gP4ifhrIcJLGRAC1+gynwY9PIgorHrL4gt33zYFZIprfz
+	 C5TNuCzaD+OQHKPKwa2D0tNkYZr5/X4ha2PxqEF9DJ1XXy68SQnaQbQ7SXWQP9bosz
+	 5p3keHmmUmHyA==
+Date: Wed, 9 Dec 2026 01:23:15 -0700 (MST)
 From: Paul Walmsley <pjw@kernel.org>
 To: Atish Patra <atish.patra@linux.dev>
 cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -51,11 +51,10 @@ cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>,
     linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
     Conor Dooley <conor@kernel.org>, linux-kernel@vger.kernel.org, 
     linux-perf-users@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v9 17/20] RISC-V: perf: Add legacy event encodings via
- sysfs
-In-Reply-To: <20260807-counter_delegation-v9-17-58658104e487@meta.com>
-Message-ID: <d895c1f4-712d-b700-5e86-814c39c69f39@kernel.org>
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-17-58658104e487@meta.com>
+Subject: Re: [PATCH v9 18/20] RISC-V: perf: Add Qemu virt machine events
+In-Reply-To: <20260807-counter_delegation-v9-18-58658104e487@meta.com>
+Message-ID: <538e0bc4-bbc2-c419-4845-66820c05bb00@kernel.org>
+References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-18-58658104e487@meta.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -71,11 +70,16 @@ On Fri, 7 Aug 2026, Atish Patra wrote:
 
 > From: Atish Patra <atishp@rivosinc.com>
 > 
-> Define sysfs details for the legacy events so that any tool can
-> parse these to understand the minimum set of legacy events
-> supported by the platform. The sysfs entry will describe both event
-> encoding and corresponding counter map so that an perf event can be
-> programmed accordingly.
+> Qemu virt machine supports a very minimal set of legacy perf events.
+> Add them to the vendor table so that users can use them when
+> counter delegation is enabled.
+> 
+> Qemu is identified by its marchid. Older Qemu reports all-zero
+> mvendorid/marchid/mimpid, while newer Qemu reports the marchid 0x2a (42)
+> allocated to it in the RISC-V ISA manual [1]. Register the events for
+> both ids so they are available across Qemu versions.
+> 
+> [1] https://github.com/riscv/riscv-isa-manual/blob/main/marchid.md
 > 
 > Signed-off-by: Atish Patra <atishp@rivosinc.com>
 > Reviewed-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
