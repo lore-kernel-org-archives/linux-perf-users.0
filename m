@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804499;
-	b=KmiZxRRp5okncCU2/kAVvjEb1jwf8rgFvCGFjJq5DJzSkTwkzUioS67m/auadIrTRVrL
-	 yUp6woAgw46Gp+vnbZ+tGrL8GqPc1idehwZc93EKOMa8nhzFOc44Xdkf7tetaxp1IZTU+
-	 1sNceFHzU7s6HIMwd6rl3vhZ+uVThlTvo+uoZrh/RwatSfh7qjDoyQL5Usi+3mbTB1c7d
-	 5ISVeME9Nxoh++jYbLgoQi2y+o+jruKaUSepMFqqalRAVVFsO21TjbqpL0Rl9s/JwkBYz
-	 1B1RKiV5c6Fc3jpum4UzdkY31HumFfhTjMmHA9+3qPBb+1aft6/m7/JEsC9NBsfj60Q==
+	t=1796804528;
+	b=M3ahrMlQwYAXwolDz1wemr0ADkHf2ZLWECm3ogLM8oFwiLqkX/UAG11ZegxR8p8IegXv
+	 +wIoU2jtmViK0UgumF+fKBBKeiHFs1Fgh0s8HR830/nqKmHX6BDODkoYk72vdsqD0Burk
+	 RhSHHuTsSf5DgBPr7XpXGLLPIXIn8qLKelXznoBLVmSQijvjlAQMx9T+RJ9G5MxWL4sBn
+	 JOAP+pAw8VzjwYjxhPV7NnqBiSgf9ch7uAga4mCT4ddfEzrR7HxUxTrhy5RfhQEXA6bO/
+	 uPklcLmvHESXSBS5QS1fq+5GYASUgLLOxjTIWlkMFZRUrKLDtFMAPUQwtlAgQx9lSpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804528;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=ANhi8GcM8wRy1QvVlCXGMLRgm8iLWskXyQCH2Xqe/jA=;
-	b=d5eOuhQHcwrC7BiRfHmoyHazVdL5H98Qj14d/88apc1WFo8PKuRmBD63pekmRXhm1vxP
-	 DLZ8yLobtJae8WiFMtbirZbcuEwpZy5Qi1M7zSRr1ayPFRmMO19aBa9sbRzT/XXEqZ9Xu
-	 CL4f+ic1LIOKpPwpdx2kVOwt50KwuLLr62uc4ksNm64HJg56XADFRyUpxwuSioYbEHB8B
-	 9NQ5yIdNcBVmUAEy1siySLHVbAATt3H8nQk+ly2wt0LIxZqMSc2zSUVsNWxCxasUoAlkk
-	 Z3YYzQF54GJSqCVbKYCLj+ezJbZv8zyHF51oHC6z/jyinOYWRmHGBOpp0zZbgvmmJ7g==
+	bh=FInGvUw9SKastPdx2te7OzxCfOLMUafBpciNYAuCwpg=;
+	b=0QzO1w9P2k75dqp/Kup0m2qZEz7iyhdfPZZBFu5j17XOagX04ZgSUgIXcf4DGDS5GBVg
+	 xlLgooAJS2H8PvIMxHCZXENIlM+hM74mqlfoKBiWHK/0gwnIM4KFAUGy1Bb/6/n7jxKSL
+	 7fmJfwHP19Lq3BtYnqMWwiUT7sh8Se3dzBQwXX7ODCkfDUwsNueMCh2LhjXjAFwKLu3nB
+	 A63mlWJ+wXYJWjxp108T/AuYUJknievpmjRIcPm+nGehrURo1Kj0qRlLNpMnhyP9geMEm
+	 q+s4iiF1fHRNUXSbUDpy3EzY4X06l0g/9eKJ4U2mRfQlKR1Iq+4RjiAdeFu4iPvhdZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IIvPfALb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAzFEXPg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBCDA606A31D;
-	Wed,  9 Dec 2026 08:21:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DBFD606A31D;
+	Wed,  9 Dec 2026 08:22:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IIvPfALb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 573F71F0092B;
-	Wed,  9 Dec 2026 08:21:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAzFEXPg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13C7A1F0092B;
+	Wed,  9 Dec 2026 08:22:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796804499;
-	bh=ANhi8GcM8wRy1QvVlCXGMLRgm8iLWskXyQCH2Xqe/jA=;
+	s=k20260515; t=1796804528;
+	bh=FInGvUw9SKastPdx2te7OzxCfOLMUafBpciNYAuCwpg=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=IIvPfALbUBBrVopYa85LTquKoPun/1TTRZE5PXygOQ0ujtpyMpIFsaF8YtBHXTCwv
-	 LkzXYbEGQoBn5Q7xZYsSJy4/zjeC9LlynqS/3vWnCd9764tx8ufwPCD/KWSleFhtYw
-	 tNVZuhrxLfb2DzZM8ZP3ph7dSDw4YQJt5vmzqo+aOB43ZDVqYFALusMZ9fwczy0M0e
-	 R4gy9fG1pt4Eun/kNwr13ZzZBIYbCvUr/Fsy113QeET8XDaEGPIgBcgS/RrT/dEj78
-	 SZyFjMTwb1sVrG8I0Azb6c1xoXe7d4SmxiWgs2re2BMpqRTM/IGpnNWon74HWWh+zD
-	 R52qL5QP9aD7w==
-Date: Wed, 9 Dec 2026 01:21:36 -0700 (MST)
+	b=BAzFEXPg2A5v3nkr+CuwoxpkcF2kBdthOMemu7COfUXtPaIB1k/hvwCSFnTiRnXrP
+	 XfhYSJEKNlONrYQ8/uzjY+M9chYgJSBAGyVYFQYQGxqarfkzWgIFA+YD0UmX5jPGrb
+	 lhdveRYLWJaNyQ3xyLAUfcmATzQVbBPGJLv0UxxRhz9PewsyFzIwwWoYUXYq26K4h1
+	 Roy82ZuIoSVFIeOU0x7yF70gCEFIZEBZD+eq1/tEdlMLlUbOXjIByKAU/QDnNSQN5i
+	 Yk7vIErqfmyeaHiHBkuEAEil/Ez53QGoKaqhHq0HTX4MAHigrGySw+hzhFr4heCxwk
+	 UryyQm5c96MqQ==
+Date: Wed, 9 Dec 2026 01:22:05 -0700 (MST)
 From: Paul Walmsley <pjw@kernel.org>
 To: Atish Patra <atish.patra@linux.dev>
 cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -51,11 +51,11 @@ cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>,
     linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
     Conor Dooley <conor@kernel.org>, linux-kernel@vger.kernel.org, 
     linux-perf-users@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v9 16/20] RISC-V: perf: Use config2/vendor table for
- event to counter mapping
-In-Reply-To: <20260807-counter_delegation-v9-16-58658104e487@meta.com>
-Message-ID: <ea180188-1bdb-6cc3-8f31-ce81eeb34553@kernel.org>
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-16-58658104e487@meta.com>
+Subject: Re: [PATCH v9 17/20] RISC-V: perf: Add legacy event encodings via
+ sysfs
+In-Reply-To: <20260807-counter_delegation-v9-17-58658104e487@meta.com>
+Message-ID: <d895c1f4-712d-b700-5e86-814c39c69f39@kernel.org>
+References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-17-58658104e487@meta.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -71,18 +71,11 @@ On Fri, 7 Aug 2026, Atish Patra wrote:
 
 > From: Atish Patra <atishp@rivosinc.com>
 > 
-> The counter restriction specified in the json file is passed to
-> the drivers via config2 paarameter in perf attributes. This allows
-> any platform vendor to define their custom mapping between event and
-> hpmcounters without any rules defined in the ISA.
-> 
-> For legacy events, the platform vendor may define the mapping in
-> the driver in the vendor event table.
-> The fixed cycle and instruction counters are fixed (0 and 2
-> respectively) by the ISA and maps to the legacy events. The platform
-> vendor must specify this in the driver if intended to be used while
-> profiling. Otherwise, they can just specify the alternate hpmcounters
-> that may monitor and/or sample the cycle/instruction counts.
+> Define sysfs details for the legacy events so that any tool can
+> parse these to understand the minimum set of legacy events
+> supported by the platform. The sysfs entry will describe both event
+> encoding and corresponding counter map so that an perf event can be
+> programmed accordingly.
 > 
 > Signed-off-by: Atish Patra <atishp@rivosinc.com>
 > Reviewed-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
