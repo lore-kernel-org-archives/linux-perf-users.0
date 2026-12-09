@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843606;
-	b=ZF3jMVo3kxZFcMgwtuMZ2Gq7EjWoEwBcaf0Ef35QNAhxmts4R4Nuo0CmckP8EHCTI/MO
-	 1qMwRuCgWuZHDWNnAbPDt7IQrWQGez3NBCCqmTNOmK9RbFMG33dp9ynAfaOHN/LEPjXkF
-	 H+ypeP5k2/lWS1Buamy5qGjAj2ukesLlXqm78bYmcB7WI6vV/fyu6t/TgbfjY9km1T8Ry
-	 f08B+XkiYkNEAOvpCDEhaa+HoKIJZ1ZdExc9Hs0dJGwkVWKGp0U4AtHXRawP7bNZgELkt
-	 dtCZJik/krstr6h5p9GG9Y7Aa/V1+I/oPtl1HxwM/zAGYP/ECBs+JAOvTnu8OBiuCrA==
+	t=1796844269;
+	b=L0RdqJf6vrERsynTk81bSYBqTX785qlSxnjXPhWx8Zks0RPWwRmPqXbdKcy8JVG2DO1X
+	 CvPw3u3bnFuog7MNPik/oNwgkGTYE6yvL1FeIaSUDFMhWlb7vpJJ9w3FXWKcI8IR8dXKY
+	 E4GsgFy1e3O1nzwBQY4fChrxJXAjQmstz4P0jQsw2fFkiS1Vti1fZZm5WSbXHYw0qrFt4
+	 DaE9L1b+NBUpdTPyEJEtv3+/x1vP1GWiRWBOoIXaDuUaizx3F0zWJYDmYF7OQPZGEJ4+u
+	 t9qlIhv0Fo1xNnt3GB1193zbgUAFiHM34qhCMOwiY3RwVqBThIU1iAJlSf1yFp44AWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843606;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zQBR7WIqp8iVn7JCoWIWpXgIixknatah/kPKdsOcfCg=;
-	b=XbF83HkLDAuT4S8GLOJnJpX2AGkLkVJKZ/1HFQ73+8E8x4eOx65EnrhEJXrNCe3FLtLh
-	 HMEUQc2yUzJVnYYqbC5YlCqptgpOPxTJb5xSnGQn0dPZGuDnl2meHJYGaTaZkTVzQiD5S
-	 ZEsZ1U/W52RLG2D5YgDDORuweKZRsmuT1M4NDDU1k8T25PvPbBU4xHGPU8ZV9r9/DNc3u
-	 u39GOAqdgIcr5AyB/+855A75+i/xeoHPOwEZPArkPqFg/dmr6igOyCJRI44qMWMPkXV2d
-	 kVLvKBu8kcGJVXEQ0vP1F0iWF6O6kJjaf5hXnKb9ziL7hYDj5I8uPECuryptgErFWGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844269;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=py/EXDCwgEwEeQ5uoaz0d7j30X13OTz2Lqf9VhSZ/j0=;
+	b=bp1uiL7XGtWh5r6ZwFhWa1gEecM5Rtd9CWrXayOT/O0dEYwJ0KJ7t7jS5xghfpnwdJUp
+	 ix+5a3w5TVU7BK+Ra7OglvzXsZ4lCDefOyzZLSWTtYhKzSzDJ7DGh8BZBK7Kpy+hNG+ga
+	 /m6TFJrH7gRXkRr6Fs8kZqx/9nzAQlVgVdgsoYodjFsxvFPAAYJslfug/FvMPaYbVythL
+	 EIDX0YtueEtWJSvxlZMyzKWImnhKZroJF76ymvNgdruOmc0BdUxb8NOTxz3XKsobutR2G
+	 IA5gHUiMifE/ZRRAtZq9r+9RUr2zfCOn8X5Aq5cMvSVlPMnDyd8ElmgA1yXe9Zq+tFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+uAEcqO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nGFZyNB5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B366606A31A;
-	Wed,  9 Dec 2026 19:13:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B6B606A32D
+	for <linux-perf-users@vger.kernel.org>; Wed,  9 Dec 2026 19:24:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+uAEcqO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8E971F0092B;
-	Wed,  9 Dec 2026 19:13:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nGFZyNB5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D1F11F0092B;
+	Wed,  9 Dec 2026 19:24:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796843606;
-	bh=zQBR7WIqp8iVn7JCoWIWpXgIixknatah/kPKdsOcfCg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=F+uAEcqOOhiJ0bFAY/15+STfovqPbdoLaU41rRqdsXpqrsXyjoN6rvILIOfB+EGtm
-	 sfs8TUKSYALGJq63MU1+7NJayVAsJvgfNSRth6XRuWrNOG/QWNqUC47i2fc8nmOPc+
-	 m5SCK9FC+Fhkf3/dnHff/u32g0UA9P374tDoGzdbrzXfWUY9XLnI7YZCqmIy+JGCNM
-	 d2T7Ck5ss4iMXk3dpOmm6utwr74c5dh+chg1WbSeHfutmydTTJ3Kv6C7tMDkZue3u2
-	 yNpcp1kea+fUKwRPcnthlMM8X6a1NgF93MvB3fZ6nmHt/5xt12V+tQxXkZY6LbuDLu
-	 ZjCVK+9+e6SKQ==
-Date: Wed, 9 Dec 2026 16:13:23 -0300
-From: Arnaldo Carvalho de Melo <acme@kernel.org>
-To: Namhyung Kim <namhyung@kernel.org>
-Cc: Ingo Molnar <mingo@kernel.org>, Thomas Gleixner <tglx@linutronix.de>,
-	James Clark <james.clark@linaro.org>, Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Clark Williams <williams@redhat.com>, linux-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>
-Subject: Re: [PATCH v5 4/4] perf annotate-data: Cache the per-instruction
- data type resolution
-Message-ID: <axmoUwZFmKyA0OX4@phoenix2>
-References: <20261208042054.31225-1-acme@kernel.org>
- <20261208042054.31225-5-acme@kernel.org>
- <axewbbaLf-4FC4lr@google.com>
- <axmMfUUIcYE1zwgE@phoenix2>
- <axmjWJhIdYxExaUy@google.com>
+	s=k20260515; t=1796844268;
+	bh=py/EXDCwgEwEeQ5uoaz0d7j30X13OTz2Lqf9VhSZ/j0=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=nGFZyNB5wmgC8e8JwsIWQkcYRDSFhZgidurNZ1Y1ePR579Rh/TgFoCK4yhHG16elp
+	 Mg0R4A0CzDVwo4OX9Zjs41ipBH1Vg6rp4E9YxKi2pvuiCqS75FCHfAvxZMfr6DOv+8
+	 EmYCzundUMEUFvb7kokamo5bvGYnmo6RAweqpMr1hvDAoJvaDF3gM2kHvoURHfq2yE
+	 U7BFWHW1aPPV880dzVv1WUbYg73r9P0F8Ywn2rWOKWhzgOu8fGv4R1XWr+SDJ+/uoB
+	 Xf76fexjUFP9G3lxzyv0Me+vZZyX8pLghpncYnj2YiI3m4UO6epcixv2yENFh7KSS8
+	 jIfZ4X3puZWjA==
+Message-ID: <sashiko-outbox-259450@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 5/5] perf annotate-data: Print the data type cache
+ lookups
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Arnaldo Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org
+In-Reply-To: <20261209191012.27403-6-acme@kernel.org>
+References: <20261209191012.27403-1-acme@kernel.org>
+ <20261209191012.27403-6-acme@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -66,43 +60,57 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axmjWJhIdYxExaUy@google.com>
+Date: Wed, 09 Dec 2026 19:24:28 +0000
 
-On Wed, Dec 09, 2026 at 10:52:08AM -0800, Namhyung Kim wrote:
-> On Wed, Dec 09, 2026 at 02:14:37PM -0300, Arnaldo Carvalho de Melo wrote:
-> > On Mon, Dec 07, 2026 at 11:23:25PM -0800, Namhyung Kim wrote:
-> > > I'm curious where this speedup comes from.  What is per-CPU data type
-> > > report exactly?  I thought (dso, ip) is checked only once, so I didn't
-> > > add a cache for the results.  But if you have multiple events and they
-> > > have samples in the same location, then it'd hit.
- 
-> > Right, that is one of the cases, but then there is skid, there are cases
-> > that end up not generating a hist_entry and then the negative result
-> > keeps being performed over and over, I updated the series with an extra
-> > patch that adds a debug mode to show the cache misses and hits to help
-> > explain the work the cache saves from being performed more than once,
-> > and here is a more detailed AI assisted response from a lot of back and
-> > forth with me (I wouldn't be so patient to test that many possibilities
-> > by hand, so yeah, thanks AI for helping me with that), that maybe helps:
- 
-> > The per-CPU data type report is `perf report --sort cpu,type`, that is
-> > where the 20.0s -> 7.2s comes from.
- 
-> Ah, right.  Having 'cpu' in the sort key will repeat the processing for
-> the same instruction.  Same for the other sort keys that can split the
-> DSO into different samples.
- 
-> Yeah, then it makes sense to have a cache for the type result.  It'd be
-> good to support more sort keys efficiently.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] perf annotate: missing <stdarg.h> and <stdio.h> includes for
+  dtype_cache__printf()
+--
 
-And then this comes originally from my work on integrating perf with
-pahole, where pahole (or other tools) expect a per-sample resolution of
-types (a CTF output with all samples having the type resolved, when
-possible), no hist_entry involved, so the "cache" effect a hist_entry
-has (to some degree, as we saw in this series), is not there at all and
-we really need a real cache to avoid repeating the type resolution at
-each sample.
+commit 1e2dea36d9deda0e5df9567af942c779a6647cfe
+Author: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-- Arnaldo
+perf annotate-data: Print the data type cache lookups
+
+This commit adds a dtype-cache debug sublevel to print a data type cache
+utilization summary at session end, and per-lookup trace lines at level 2.
+
+> diff --git a/tools/perf/util/annotate.c b/tools/perf/util/annotate.c
+> index 6d071aee9c2af..337389610467f 100644
+> --- a/tools/perf/util/annotate.c
+> +++ b/tools/perf/util/annotate.c
+
+[ ... ]
+
+> @@ -989,12 +990,50 @@ static void dtype_cache__add(struct dso *dso, u64 i=
+p,
+>  		dtype_cache_stat.sample_entries++;
+>  }
+> =20
+> +/*
+> + * Write to the debug file (stderr by default) rather than through pr_in=
+fo():
+> + * that one goes to the TUI helpline, which exit_browser() clears, and w=
+ould
+> + * deadlock on ui__lock when called from the annotate browser refresh.
+> + */
+> +static void dtype_cache__printf(const char *fmt, ...)
+> +{
+> +	va_list args;
+> +
+> +	va_start(args, fmt);
+> +	vfprintf(debug_file(), fmt, args);
+> +	va_end(args);
+> +}
+
+[Severity: Low]
+Should tools/perf/util/annotate.c explicitly include <stdarg.h> and
+<stdio.h> for va_list, va_start(), va_end(), and vfprintf()?
+
+Currently this relies on transitive includes, which can break builds
+against musl or after header cleanups.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209191012.2740=
+3-1-acme@kernel.org?part=3D5
