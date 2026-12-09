@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828042;
-	b=Uk36BDy0wYDZiufJvfpFYXczDx8YUGwu5W4Lfz2CzSw1EeQRaF0GgrQLiRMqAYi86lBU
-	 cn3GPxNLH+jU4mtiQaUocsWIugN/Mi5HQL90uicWDj/cFvPXrAJQVAq65TkzkJUl39i9A
-	 lqSrcZJYEgTzPfQ8YIbEvxpQM01X2ubYYu1UT+7ZLpfDJ9aeROuA6qkxfLUOxaE0eHKo/
-	 W+hdqhExGgpdCXaCb8C9jgFz1RTy7A88M45M69KsUVCVbqNn3WKeEsrNfpDPhu0DA7hDc
-	 epSmcj2di6IKMtQYOJ4J0ax4AbMwHu4uPUDz4KVKVRDFyYgUKhCfKwI1ETsUg6sV7hA==
+	t=1796828048;
+	b=22LHA6JAxHlppx6O2+CUmzYG1Teo8DV0xCzvUaZmG9Z1B7lGTuqz/ClUBKd5F0/qcNDU
+	 KS52WQGWCmrufPfp6csTXnviOQIy9Qmlz4yoObb31zw7e1g+GGBhuO6zG0Oyk3nGB5kYB
+	 8+Qy8T6GEQH9E7AKy40Vgk+kj0nNdy9WXImyumWdhirzmVCXMGVuuQbncMnm7gCt6lQDQ
+	 7/AoN7eB8dsXew0V79u6miPZVMs7c8E7Sxw3UTs1hNA28G2QpGFjTw977gUzrdQzWF3rn
+	 sSvVZDiQV4cCC0K+9/5Eu9QRJSMjUhYB48uv4PWZk/pGRujO4HWYnRlzEktjQnfZisw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828042;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828048;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=wi72e0WTQnWpi7rQ4krEL49QIhRz793LNcgMLjDsP+c=;
-	b=VgdbquehRfD7Ml/dy4qfLS/DfxBV2gR4TwuCTMUMWTJpZ/EbCRtbqY44mRFMu1EiU+ZV
-	 DRHU92323QYlpE3aO2L6zOee9G5cTjgHb7PkiZKzrnxadTqH/3Edoq3aYQGBbZMthPBOD
-	 JPpjmCJwiVMqKSkLUry73E4enRdR1I33jeSD8syiJ42piY/V9+sS6EDRF89RV+2ydHoqL
-	 dNOEHKwVRkvickeLi8j1k9cSxK6bijD9Bkw1SPZ01d1X2unG6AP6fy0voLeghw5NCj6Qh
-	 AswuPYhBE9ykwtZnfK6JsR2X22Id7MkhaS0xM1eQuxQsg/VKHYPYUjtgFP5QJMK4+4Q==
+	bh=wr5M978uz6+6IxdA86DVDRpBdxoqopzVTS0L6YAYybo=;
+	b=rJ8iBPK0HQqeUDCOAa8458M7GfUbCGXN7fPCE7RpWh/nOVpFlDdJrGdNSbaFgzhLCKjm
+	 qR5IPl3XhwFso5wclIYvhad4/QNiTWRh0scGHhjBS8m4E/9P0pWJ3fj3M4qDgncXtccTb
+	 yXIeBG5It7uVfyaQmSdFIYWBZ/h0eIKTbosEeyRKwdo4tZ6Wi+hp1lZx+BN6oSlU9t7P+
+	 rQgH8bfv6icK573ktz+SbVY19fnmioJkUS0Y1AsaacgkoRNYI+e7bnanhdSByGei2NnHv
+	 AU3LJVLeTN2IbUhDwN3HsxHb7vnz/Vv0NEh4CxPyUtl+oH3hs7vOXPLmg3wotSZU+wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bAWP83L3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KHOThU3J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E6F1606FA09;
-	Wed,  9 Dec 2026 14:54:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEC7D606C381;
+	Wed,  9 Dec 2026 14:54:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bAWP83L3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 241C61F00A1A;
-	Wed,  9 Dec 2026 14:53:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KHOThU3J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5B8B1F00A1B;
+	Wed,  9 Dec 2026 14:54:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796828042;
-	bh=wi72e0WTQnWpi7rQ4krEL49QIhRz793LNcgMLjDsP+c=;
+	s=k20260515; t=1796828048;
+	bh=wr5M978uz6+6IxdA86DVDRpBdxoqopzVTS0L6YAYybo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=bAWP83L3BFGivyIpR4yFnFvHpQvqW7pRoWw3kgBNSQdySS9IFP/FLHrYph8GlCBfr
-	 lV4Znb7saMGXp3eAbk4OG//Gtifb4I5wn9rgoPq7WX03PiicqMw0ftkVZb8MQCi6XP
-	 cdJ+l31zywkBTb9Al6O6YHZY93FaohGUbUJemBvOGbmSjAhAA+HCdEEFQ+fgxagRfz
-	 2+EMM7LlzTkHj4LrkVTh+UoJiOrXKPlhwWCptCmaisAu3mzmQN+9dm5fHKtyjF0Xuv
-	 iesIpNIMDlnp1ilLNgiUhV8Ljmr/u5/FfvP5c98UwqopF65GEY23RkxUFb+fQa6Q2X
-	 Fh2svmP5CLirw==
+	b=KHOThU3J0wlI6ybB69bCaJPrLAOJmh8F/5CxlRcS5UxbBI7yPtwlbkiNCd9fRx4tE
+	 CTViPudL5AdTc9n2jMdhZTI/K3OKYhqU/ui8/08vi8Z6xGOIKrf0ngAkEhMkSDcSwm
+	 Vpq8BubkERlTruQ5EK8DrkyHOtNFMKLb9ZWqhZ9E/8sRl/Kytfiiq77rwKDmvMsUgB
+	 H0sXdphXP/U2KqTAx8szzXwGMbsQEyqPJYe7NyvhFGCSOVeqSsfNmz7ZvRech4UGCV
+	 9sqBCNF9OJiqDA5nYiZqrlfHzUHF2/DWt6nbBc1f1TvBFRVIPjc17h7nzydD0OFBRL
+	 GZAG+SZ+CMvQQ==
 From: Christian Brauner <brauner@kernel.org>
-Date: Wed, 09 Dec 2026 15:52:03 +0100
-Subject: [PATCH RFC v3 20/26] exec: prepare the time namespace switch
- without exec_update_lock held
+Date: Wed, 09 Dec 2026 15:52:05 +0100
+Subject: [PATCH RFC v3 22/26] exit: don't take the mmap lock in exit_mm()
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-work-exec-update_lock-v3-20-c581732d7247@kernel.org>
+Message-Id: <20261209-work-exec-update_lock-v3-22-c581732d7247@kernel.org>
 References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -68,200 +67,72 @@ Cc: Jann Horn <jannh@google.com>,
  David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6612; i=brauner@kernel.org;
- h=from:subject:message-id; bh=PePTn8GGPBX/q2hVVmdnVFI80iT+Ut3YggScEVetu0I=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWszpqkZ6Lx50kkq/Fb2mn72MGfg+P1MwrjkX
- QEg4D8+IDyJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrMwAKCRCOsFbVPuyx
- Lfy8EADZ5dfhBeviFScUGTwKymeN7MHR9arPlwTJZdouOyozbQYeYn6ET13djSLUrTthH2Ayagg
- RdqaMPo/XekDrg1YmXkYSAGhLQFMhGzK/+YZ5W0SZM9TFNYoc5xYOKlIqhdJVfdz07pta374B5N
- u/PjlXbTOpX5yCaF/jjI6C61Re5INCcFP+d1UrJw99Ha+Fe3aRLihWESdHyCkhhdOkovGqLZnLM
- p2Eawu/wDUGigUCldNMLn/eCexc5e+hcvMjsvPv/JC4INUeucQsHCSWsgPaE4KYxlrOYACF8ZGn
- VLt5ywUvE6ggMheW0x9KkeqfeT07m/tiA1X5AKsZw9tQtm2az1D4yFT1HP8USU85AYjYEo+72G5
- J4z2Nro7VYWiVNs6/kMwTHbkQEq9M/dCeza1pJRC1fms3rcKuj0pJ+74DNm12q/EQ5xB0mkkKRL
- RNYoTGfLXAN+Dx7jWhRhuI1y48uOQzv/jfGppQCjIitFXeprPKGVXOS6fgg83TFnte8c1CHQMvX
- 0d3OAMu4GgkdckJAP2gYnZkDyyQ77Gf7ER0P+Qsd6Lpt/GZjkOqoFDK4Ufsai+zXtyYf1LPY9Ti
- af9IwVutn205I033tnaFUeZaXbuNdxGWinwsQR/XpWD49uUT1N/JDY1Lly/wd2sjM1oEl/dIZMb
- QvbpGY2wo1YaLUg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1830; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=CaYSwCwf/fMoSViY/vIeFS7FrBHZLRthgFYXR8dWoo8=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWs2JpXi42WvNMxophigfBGpJO4/dmMdul8+F
+ rzxfvEqLzCJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrNgAKCRCOsFbVPuyx
+ LRvGEADjhwK7F263p4mM5S3fI4ObdIAJxxQdvxLvRnvVvdFlYVGhZkOqClVuabBpEGDsBBnp0mW
+ Jwg9Nq411MExo76FH8z2QuXX60xSJ34xZHKz1hVSNzwHmM5GLm6xYIWjOxEyZe76kUHZc/n0L51
+ 9vfi+904b66x1EZ4ZYIk0wOtwoCyAFW/EGDql2oatjxEGUiEDuucmnSGHGacjl5w6t21SNf+Hpj
+ v92RSMQwtUrdjsmyv/s6L2kx0QTtY5fpEapl0SkWIz6h9tHd/GhH8hEXTmYnlRX1eAWo9GeRoUE
+ 9t83EmUMtSnXk6DIixzWMKqz1FMYdebzhKqOgjacC6vNFcaO8kRdlVB7S4qTRP5r4385EZ4wThe
+ +KuRpr/FfDPWzvT8Jf9iicBuVKxfJAI3gcpwNtjWu2E1JtZ5v7l2NT8HIUgQmKUJkCDvNv1sIUC
+ yi55eLTFyxJ9nRgDqKa7MWUH7c+STirBLIyNk52RX3Aul05eEEmxly+Fr0U4qd7ffm9VRoc67N4
+ aoKacLjH5aG/4O85u49dW+1wT4rQEQ0YzP+sFwDL3gYFLjfwskh/anRx9wMX8pye4QA1u6mg1pC
+ 9C8nMFzhrcpZgjsQug17DZVvJlno212U3Mu9MkWaiuXGdSJB8oRG5wg68AW9RFzcpD/z9j9hTHf
+ ugeW+z0opBQ5PgQ==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-If the task has unshared its time namespace then exec moves it into the
-new time namespace as it's getting a new mm. That allocates a new
-nsproxy, may take the timens offset mutex and the mmap lock of the new
-mm to switch the vdso data and may drop the last reference to the old
-nsproxy. Currently, all of that happens with exec_update_lock held.
+exit_mm() takes the mmap lock for reading around clearing current->mm.
+That goes back to 2003 (cf. [1]). A coredump took the lock for writing
+and counted every thread that had an mm in mm->core_waiters. An exiting
+thread had to look at core_waiters and clear its mm without the dumping
+thread getting in between.
 
-The switch itself has to stay there. If it happened after the
-credentials were committed someone who only has access to the task
-through the exec could open the time namespace the task is about to
-leave and could set the offsets of the time namespace it is about to
-enter before they are frozen.
+Commit 92307383082d ("coredump:  Don't perform any cleanups before
+dumping core") moved that check into coredump_task_exit() which runs
+before exit_mm(). And commit 0258b5fd7c71 ("coredump: Limit coredumps to
+a single thread group") moved core_state into signal_struct and the
+check under siglock. Since then the lock in exit_mm() doesn't protect
+anything a coredump looks at.
 
-But none of the rest needs the lock. So allocate the new nsproxy and
-call timens_on_exec() to freeze the offsets before exec_mmap() and drop
-the old nsproxy when exec_update_lock has been released. The allocation
-happens before the task is renamed so that it's still only a fatal
-signal that can fail the exec between the rename and the mm switch.
+So don't take it.
 
-Now all that happens with exec_update_lock held is that the nsproxy
-pointer is switched under task_lock().
+While at it, drop the comment that calls task_lock() more a memory
+barrier than a real lock. It's the only lock that's left around clearing
+current->mm.
 
-Note that the offsets are frozen before the mm is switched now. So an
-exec that is killed while it waits for exec_update_lock leaves them
-frozen without the task having entered the time namespace. That's
-meaningless as nobody can rely on setting them once the exec started.
+[1]: https://git.kernel.org/pub/scm/linux/kernel/git/history/history.git/commit/?id=99365bd4725d431255ff4bdd51fb3dca60c47322
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/exec.c               | 23 +++++++++++++++++------
- include/linux/nsproxy.h |  7 ++++++-
- kernel/nsproxy.c        | 40 +++++++++++++++++++++++++++++++++-------
- 3 files changed, 56 insertions(+), 14 deletions(-)
+ kernel/exit.c | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/fs/exec.c b/fs/exec.c
-index 4c8cc99f9097..351aae7d518c 100644
---- a/fs/exec.c
-+++ b/fs/exec.c
-@@ -1128,6 +1128,8 @@ static struct file *bprm_identity_file(const struct linux_binprm *bprm)
- int begin_new_exec(struct linux_binprm * bprm)
- {
- 	struct task_exec_state *exec_state __free(put_task_exec_state) = NULL;
-+	struct nsproxy *new_nsproxy __free(nsproxy_free) = NULL;
-+	struct nsproxy *old_nsproxy __free(put_nsproxy) = NULL;
- 	struct task_struct *me = current;
- 	struct files_struct *files = NULL;
- 	int retval;
-@@ -1222,9 +1224,9 @@ int begin_new_exec(struct linux_binprm * bprm)
- 		would_dump(bprm, bprm->executable);
+diff --git a/kernel/exit.c b/kernel/exit.c
+index d5e7bc2af804..38de318a07aa 100644
+--- a/kernel/exit.c
++++ b/kernel/exit.c
+@@ -559,10 +559,8 @@ static void exit_mm(void)
  
+ 	sched_cache_exit_mm(current);
+ 
+-	mmap_read_lock(mm);
+ 	mmgrab_lazy_tlb(mm);
+ 	BUG_ON(mm != current->active_mm);
+-	/* more a memory barrier than a real lock */
+ 	task_lock(current);
  	/*
--	 * Allocate the exec state before the task is renamed so that only a
--	 * fatal signal can fail the exec between the rename and the mm
--	 * switch.
-+	 * Allocate the exec state and the nsproxy for a time namespace
-+	 * switch before the task is renamed so that only a fatal signal can
-+	 * fail the exec between the rename and the mm switch.
- 	 */
- 	exec_state = alloc_task_exec_state(bprm->user_ns);
- 	if (!exec_state) {
-@@ -1232,6 +1234,12 @@ int begin_new_exec(struct linux_binprm * bprm)
- 		goto out;
- 	}
- 
-+	new_nsproxy = exec_task_namespaces_prepare();
-+	if (IS_ERR(new_nsproxy)) {
-+		retval = PTR_ERR(new_nsproxy);
-+		goto out;
-+	}
-+
- 	/*
- 	 * Rename the task before the LSMs revalidate the inherited files so
- 	 * that their audit records carry the new name.
-@@ -1272,9 +1280,12 @@ int begin_new_exec(struct linux_binprm * bprm)
- 
- 	bprm->mm = NULL;
- 
--	retval = exec_task_namespaces();
--	if (retval)
--		goto out_unlock_exec_update;
-+	/*
-+	 * Switch time namespace now that the task has a new mm. The nsproxy
-+	 * the task was on is dropped when we return, i.e., without
-+	 * exec_update_lock held.
-+	 */
-+	old_nsproxy = exec_task_namespaces_commit(no_free_ptr(new_nsproxy));
- 
- 	me->flags &= ~(PF_RANDOMIZE | PF_FORKNOEXEC |
- 					PF_NOFREEZE | PF_NO_SETAFFINITY);
-diff --git a/include/linux/nsproxy.h b/include/linux/nsproxy.h
-index dc2447f5f092..fa172ce088a1 100644
---- a/include/linux/nsproxy.h
-+++ b/include/linux/nsproxy.h
-@@ -2,6 +2,7 @@
- #ifndef _LINUX_NSPROXY_H
- #define _LINUX_NSPROXY_H
- 
-+#include <linux/err.h>
- #include <linux/refcount.h>
- #include <linux/spinlock.h>
- #include <linux/sched.h>
-@@ -98,7 +99,8 @@ void exit_nsproxy_namespaces(struct task_struct *tsk);
- void get_cred_namespaces(struct task_struct *tsk);
- void exit_cred_namespaces(struct task_struct *tsk);
- void switch_task_namespaces(struct task_struct *tsk, struct nsproxy *new);
--int exec_task_namespaces(void);
-+struct nsproxy *exec_task_namespaces_prepare(void);
-+struct nsproxy *exec_task_namespaces_commit(struct nsproxy *new);
- void deactivate_nsproxy(struct nsproxy *ns);
- void nsproxy_free(struct nsproxy *ns);
- int unshare_nsproxy_namespaces(unsigned long, struct nsproxy **,
-@@ -118,4 +120,7 @@ static inline void get_nsproxy(struct nsproxy *ns)
- 
- DEFINE_FREE(put_nsproxy, struct nsproxy *, if (_T) put_nsproxy(_T))
- 
-+/* For an nsproxy that hasn't been installed in a task. */
-+DEFINE_FREE(nsproxy_free, struct nsproxy *, if (!IS_ERR_OR_NULL(_T)) nsproxy_free(_T))
-+
- #endif
-diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
-index 2dcf105e8ee2..ba86ddee3d08 100644
---- a/kernel/nsproxy.c
-+++ b/kernel/nsproxy.c
-@@ -281,21 +281,47 @@ void exit_cred_namespaces(struct task_struct *tsk)
- 	ns_ref_active_put(tsk->real_cred->user_ns);
- }
- 
--int exec_task_namespaces(void)
-+/*
-+ * A task that has unshared its time namespace is moved into the new time
-+ * namespace when it execs. Allocate the nsproxy for that and freeze the
-+ * offsets of the time namespace. Returns NULL if there's nothing to
-+ * switch. An nsproxy that isn't passed on to exec_task_namespaces_commit()
-+ * has to be released with nsproxy_free().
-+ */
-+struct nsproxy *exec_task_namespaces_prepare(void)
- {
- 	struct task_struct *tsk = current;
- 	struct nsproxy *new;
- 
- 	if (tsk->nsproxy->time_ns_for_children == tsk->nsproxy->time_ns)
--		return 0;
-+		return NULL;
- 
- 	new = create_new_namespaces(0, tsk, current_user_ns(), tsk->fs);
--	if (IS_ERR(new))
--		return PTR_ERR(new);
-+	if (!IS_ERR(new))
-+		timens_on_exec(new);
-+	return new;
-+}
- 
--	timens_on_fork(new, tsk);
--	switch_task_namespaces(tsk, new);
--	return 0;
-+/*
-+ * Switch the task to @new once it has its new mm. This doesn't sleep.
-+ * Returns the nsproxy the task was on so that the caller can drop it
-+ * without exec_update_lock held.
-+ */
-+struct nsproxy *exec_task_namespaces_commit(struct nsproxy *new)
-+{
-+	struct task_struct *tsk = current;
-+	struct nsproxy *old;
-+
-+	if (!new)
-+		return NULL;
-+
-+	nsproxy_ns_active_get(new);
-+	task_lock(tsk);
-+	old = tsk->nsproxy;
-+	tsk->nsproxy = new;
-+	task_unlock(tsk);
-+
-+	return old;
- }
- 
- static int check_setns_flags(unsigned long flags)
+ 	 * When a thread stops operating on an address space, the loop
+@@ -581,7 +579,6 @@ static void exit_mm(void)
+ 	enter_lazy_tlb(mm, current);
+ 	local_irq_enable();
+ 	task_unlock(current);
+-	mmap_read_unlock(mm);
+ 	mm_update_next_owner(mm);
+ 	mmput(mm);
+ 	if (test_thread_flag(TIF_MEMDIE))
 
 -- 
 2.53.0
