@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796850237;
-	b=HBU7fQocg1eOYm7gF8T1mPrMb8IOU6Cw3s0gBdAjdGF7gNVnhRcqUzRJJfRDYnrJn8Ad
-	 9d0aOLpW7ewDDzNAHpYidTOpuwllgSN+9DeXDFSVFWIblepmYBpfQdsXGxcq/8+emen2y
-	 uQA+GQD3KorldVZcDjmEi5H+fQD+wt3+MjfNp5+9qMMn9tJPBMZmyS852Ywr9A3P36eEt
-	 2JN0n0cqHvvopuXebKnR2QlqpfmJ5sd+tvbKVZZW49gLfD2IWKcvokbNxB4jRS4yPAKZ3
-	 VRJdil/lPp0Vs+wk4qIvT1gtlXeY2ajhec+73NlrhRTyiXI0XjHH6a756X+5xVbnZZg==
+	t=1796850325;
+	b=UMNRQZOrvMycwpPGOJU05OcPt80FLOa/+UyWz4clM2dieyB6OtEBv+0NrLJUsGg8A0CB
+	 gwzy1T2c4gKvmw2nRWIdWYXFAi6EZplxxQkxbZHlu0CISyTcbsra46RLPTzaBIKfZty32
+	 a3gblD0Q5+m3NzGstYoZe0V1XxMS6IqfbFwZhhtgI8qptlIvhRPNmU4Ho3PD9uj4t40/Q
+	 EhXRKJE0pyFscjXBD3QijxzFotNjrkfecEp7WMK8PzUY9bCGSbvmK4/wJ8EUj/VpdcIWf
+	 PaUn5yruFfUkXxqr4+clVCNnGIoOMWrEhohXeACGka9/niuYU3DiZaaEPLBH1jBpNIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796850237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796850325;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=zTHX4uzTsKchgceI+vASECa1NuKAqVg2aRxFWZn6bIw=;
-	b=sVx+mqKs2Whff0wRpRsLV/A0s73hzQtsaMDoFDfDBjlZ/qNUbM+8zZ9MmimbieVQbCbc
-	 hUsAhkYnt5Sb3wvQdxPh//yAIPRKi/9jPeUbFDPksJudMyW8rLgfjtHttRpC6MSi3p8Bn
-	 yF2p0fGHMlLkfOdzZ9jgoGQoVy7N0m9a/qGvd5z4bAMnGVqRQFQ/X6QSxZ7ccNwZf5Z/9
-	 FAvq8BmC11y7XosvepRLBWkAi6Z+k9cRr8Zl/QST0vISsyX677VKV/pOT5oWS48b8uAEN
-	 AlBrgOehR2mWbPkA609AlyIhoxo9XLiUDNjq09y8K259R0nYpYSds7XvPtnutCGiX4Q==
+	bh=YUy8UhnUvfb4PctucnKn6pnBdpSdghaCmdD2tgkeRpw=;
+	b=E94lnDu+Dolm7U+rdlb7EJ8ELyB6+QnRAaxN5K5dEPjjbY5Un7DrpbDwKvck4hxSmy8w
+	 IBsmPzKkNMceka4ls1JF4JyFIKqUuwex7gSJNpJxxYDY0P9/KQJkSSIr7rRf/jdGBPp7Q
+	 LXlDNnE+EzGX4EUs/5HC2MIZmEoUChqBj6Ity6EF8U8SsIcEvyvXlMaU9vlvCy+pDyjcK
+	 vGF1zL8nEV8HCk3V3whlx5/xB5UZnCdPtW3X/lhGj1aI26HIJmGOcllMkYA4+577a+Ss4
+	 slfVV2qCVLNnDxhCEzPV2Z9t95SeTNI6XWeZVz6jrySkpzai7toTDIaCRIDRNhaNerw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X04H6cPL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdlYpLDM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E51A606A31A
-	for <linux-perf-users@vger.kernel.org>; Wed,  9 Dec 2026 21:03:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BB27606A334
+	for <linux-perf-users@vger.kernel.org>; Wed,  9 Dec 2026 21:05:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X04H6cPL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC4291F0092B;
-	Wed,  9 Dec 2026 21:03:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdlYpLDM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F29BA1F0092B;
+	Wed,  9 Dec 2026 21:05:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796850237;
-	bh=zTHX4uzTsKchgceI+vASECa1NuKAqVg2aRxFWZn6bIw=;
+	s=k20260515; t=1796850325;
+	bh=YUy8UhnUvfb4PctucnKn6pnBdpSdghaCmdD2tgkeRpw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=X04H6cPLDkT2nhF6OuJWBE7GDPwkDWtePFQ0p727ATjwVzyldG4uSGakcxp0uwhao
-	 OYCbAVUQnQd0jVy7OqeXBbJfUdHbCg6OABHG7knoO9Cq79aBVp3kxLXFGlLNCk19vl
-	 j0BOZpfDTP+YYHgoZ6S5/EZjJWe2fxeXovxnN6NdNUGDgE5EXEy1mkJIht3cC/tTvk
-	 6OTLajRLu2tK6Es/JX/ZInjVpTyhuxHuAvQWb3zA+EuG3InzaFBkHsY/YGvhcHF0YU
-	 hXdLDm4ag7CShDuF45jyd8/jGfK4GJ61sRrFpkCQgl3uv+/etO9bYyFjXmTi4T2m3e
-	 6qbLoU/+a239A==
-Message-ID: <sashiko-outbox-259685@kernel.org>
+	b=MdlYpLDMsXE7m/w3JWB0s44z65N1f82U8VewwVzkhSLqWtUxfBetYnOP4PmHu9yNK
+	 dUez8yU22VNDfqFUC0BVMMd9XRJvsm2naDuIkasDF/i0NFI2nd1hmuYhfAoM1Ahv1a
+	 rc44WO4P5oxobjK0PqE/pI6Y7KZoaUS/FysFiM+IyIm18F31o8bXlEMRGf2N95xLm8
+	 h+WcF6bilVxM2H5foPBTPE0VV4cHbW/gg8OWM4sX3oNbZCunt7loJDJeP3CNbWnTCL
+	 U2LC/fQCWfaH6YCPunO/PiWGFpoW/o7GSXZlRTekuX2niontGieFhm7Lc0/Ms2+tWD
+	 YwriQZkvV5HlA==
+Message-ID: <sashiko-outbox-259687@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 5/5] perf annotate-data: Print the data type cache
- lookups
+Subject: Re: [PATCH v4 1/3] perf/core: Add PERF_PMU_SCOPE_DEVICE
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Arnaldo Carvalho de Melo" <acme@kernel.org>
+To: "Haris Okanovic" <harisokn@amazon.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261209204948.22110-6-acme@kernel.org>
-References: <20261209204948.22110-1-acme@kernel.org>
- <20261209204948.22110-6-acme@kernel.org>
+In-Reply-To: <20261209204223.2830795-2-harisokn@amazon.com>
+References: <20261209204223.2830795-1-harisokn@amazon.com>
+ <20261209204223.2830795-2-harisokn@amazon.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,121 +60,129 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 21:03:56 +0000
+Date: Wed, 09 Dec 2026 21:05:24 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] perf annotate: UAF of comm from thread__comm_str() in
-  dtype_cache__debug()
-- [Low] perf annotate: unconditional dtype_cache__delete() slows NDEBUG
-  exit
+- [Medium] perf/core: spurious WARN_ON() in perf_pmu_register() on
+  offline device CPUs
+- [Low] perf/core: global perf_device_scope_cursor defeats spreading
+  across nodes
+- [Low] perf: filter_allowed_cpus() doc contradicts perf_pmu_unplace()
+  online guard
 --
 
-commit f104567be0ed95c68e5d831c8b9337922e7fd4dc
-Author: Arnaldo Carvalho de Melo <acme@redhat.com>
+commit e7a9a53be3aaff57c114b2fd1850a923f0190f93
+Author: Haris Okanovic <harisokn@amazon.com>
 
-perf annotate-data: Print the data type cache lookups
+perf/core: Add PERF_PMU_SCOPE_DEVICE
 
-This commit adds a --debug dtype-cache option to print data type cache
-utilization summaries at session end and per-lookup trace lines at level 2.
-It also calls dtype_cache__delete() directly in cmd_annotate() so the
-summary is printed even when perf_session__delete() is skipped.
+This commit adds PERF_PMU_SCOPE_DEVICE along with optional
+filter_allowed_cpus() and migrate_cpu() callbacks so device-scoped PMUs
+can be assigned to and migrated across a driver-constrained set of online
+CPUs.
 
-> diff --git a/tools/perf/builtin-annotate.c b/tools/perf/builtin-annotate.c
-> index bbac3d3910826..a0469ea85a93f 100644
-> --- a/tools/perf/builtin-annotate.c
-> +++ b/tools/perf/builtin-annotate.c
-> @@ -992,6 +992,12 @@ int cmd_annotate(int argc, const char **argv)
->  	ret =3D __cmd_annotate(&annotate);
-> =20
->  out_delete:
+> diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
+> index b52348eca6ef1..46cf11176c306 100644
+> --- a/include/linux/perf_event.h
+> +++ b/include/linux/perf_event.h
+
+[ ... ]
+
+> @@ -589,6 +599,29 @@ struct pmu {
+>  	 * Check period value for PERF_EVENT_IOC_PERIOD ioctl.
+>  	 */
+>  	int (*check_period)		(struct perf_event *event, u64 value); /* optional=
+ */
+> +
 > +	/*
-> +	 * --debug dtype-cache summarizes here: the teardown below is skipped
-> +	 * in non-debug builds, and the summary is the point of the option.
-> +	 * A second call from perf_session__delete() finds no lookup to report.
-> +	 */
-> +	dtype_cache__delete();
->  	/*
->  	 * Speed up the exit process by only deleting for debug builds. For
->  	 * large files this can save time.
+> +	 * Narrow @allowed_cpus (a set of candidate CPUs) down to the ones this
+> +	 * PMU can be counted on. Called when CPU assignment needs to be
+> +	 * reconsidered. Returning an error, or an empty @allowed_cpus, leaves
+> +	 * the PMU without a CPU until the next hotplug event.
 
 [Severity: Low]
-Does calling dtype_cache__delete() unconditionally here slow down exit in
-release builds?
+Is this comment accurate when a PMU is already placed on an online CPU?
 
-Even when --debug dtype-cache is not enabled, dtype_cache__delete() walks
-the entire dtype_cache hashmap, performing an atomic dso__put() and two
-heap frees per entry.  In default NDEBUG builds this undermines the
-fast-exit optimization right below it.
+On CPU online, perf_event_init_cpu() -> perf_pmu_rebind() calls
+perf_pmu_unplace() if filter_allowed_cpus() fails or empties allowed_cpus,
+but perf_pmu_unplace() returns early while pmu->cpu is still in
+perf_online_mask so active events are not stranded.
 
-Guarding the call on debug_dtype_cache > 0, or only flushing the summary
-on the NDEBUG exit path, would avoid the teardown overhead.
-
-[ ... ]
-
-> diff --git a/tools/perf/util/annotate.c b/tools/perf/util/annotate.c
-> index 423587a4cd995..38258a81d5651 100644
-> --- a/tools/perf/util/annotate.c
-> +++ b/tools/perf/util/annotate.c
+Returning an error or empty allowed_cpus therefore only leaves the PMU
+without a CPU during initial placement or when pmu->cpu goes offline;
+otherwise the PMU stays on its current CPU.
 
 [ ... ]
 
-> +static void dtype_cache__debug(struct hist_entry *he, struct evsel *evse=
-l,
-> +			       const char *where, struct dso *dso, u64 ip,
-> +			       struct dtype_cache *dc)
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> index 365fe0e38ae45..cd39c8e48f64e 100644
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
+
+[ ... ]
+
+> @@ -12874,12 +12884,99 @@ static inline struct cpumask *perf_scope_cpumas=
+k(unsigned int scope)
+>  	return NULL;
+>  }
+> =20
+> +/*
+> + * Move a PERF_PMU_SCOPE_DEVICE PMU to one of @requested_cpus.
+> + *
+> + * Uses the pre-allocated perf_device_scope_mask global to avoid
+> + * allocation during hotplug; protected by pmus_lock.
+> + */
+> +static int perf_pmu_set_cpu(struct pmu *pmu,
+> +			    const struct cpumask *requested_cpus)
 > +{
-> +	const char *comm =3D he->thread ? thread__comm_str(he->thread) : NULL;
-> +	const char *name =3D dso ? dso__name(dso) : NULL;
-> +	const char *event =3D evsel ? evsel__name(evsel) : NULL;
+
+[ ... ]
+
+> +	new_cpu =3D cpumask_next_wrap(perf_device_scope_cursor, allowed_cpus);
+> +	if ((unsigned int)new_cpu >=3D nr_cpu_ids)
+> +		return -ENODEV;
 > +
-> +	if (!comm)
-> +		comm =3D "?";
-> +	if (!name)
-> +		name =3D "[unknown]";
-> +	if (!event)
-> +		event =3D "?";
+> +	perf_device_scope_cursor =3D new_cpu;
+
+[Severity: Low]
+Can a single global perf_device_scope_cursor defeat spreading when PMUs
+use disjoint allowed_cpus subsets?
+
+With two nodes (say CPUs 0..63 and 64..127) registering PMUs in
+interleaved order, a node 0 PMU sets the cursor to 0, a node 1 PMU picks
+64 and sets it to 64, and the next node 0 PMU wraps
+cpumask_next_wrap(64, 0..63) back to 0.
+
+Every PMU on each node then piles onto its lowest CPU, concentrating
+overflow IRQs, multiplexing hrtimers, and sequential synchronize_rcu()
+migrations when that CPU goes offline.
+
+[ ... ]
+
+> @@ -13069,6 +13172,16 @@ int perf_pmu_register(struct pmu *_pmu, const ch=
+ar *name, int type)
+>  		__perf_mux_hrtimer_init(cpc, cpu);
+>  	}
+> =20
+> +	/*
+> +	 * Pick the initial CPU to count on. Failure is not fatal: the PMU
+> +	 * registers without a CPU and the next hotplug event places it.
+> +	 */
+> +	if (pmu->scope =3D=3D PERF_PMU_SCOPE_DEVICE) {
+> +		int ret =3D perf_pmu_set_cpu(pmu, perf_online_mask);
 > +
-> +	if (!dc) {
-> +		dtype_cache__printf("dtype-cache: %s MISS event=3D%s cpu=3D%d comm=3D%=
-s "
-> +				    "key=3D%s:%#" PRIx64 " sample=3D%#" PRIx64 "\n",
-> +				    where, event, he->cpu, comm, name, ip, he->ip);
-> +		return;
+> +		WARN_ON(ret);
 > +	}
 
 [Severity: Medium]
-Can comm become a dangling pointer before dtype_cache__printf() reads it?
+Should this WARN_ON(ret) be dropped?
 
-thread__comm_str() releases thread__comm_lock before returning a raw
-pointer into struct comm_str without taking a reference.  In perf top with
---debug dtype-cache=3D2 and code-with-type annotation enabled,
-display_thread_tui and process_thread run concurrently:
-
-display_thread_tui                 process_thread
-annotate_browser__write()
-  ...
-  dtype_cache__debug()
-    comm =3D thread__comm_str(...)
-      down_read(comm_lock)
-      up_read(comm_lock)
-                                   machine__process_comm_event()
-                                     __thread__set_comm()
-                                       down_write(comm_lock)
-                                       ____thread__set_comm()
-                                         comm__override()
-                                           comm_str__put(old)
-                                             RC_CHK_FREE(old)
-    dtype_cache__printf(..., comm)  <-- use-after-free
-
-When a thread still carries its initial default :tid comm string,
-comm__override() drops the last references to the old comm_str and frees
-it via comm_strs__remove_if_last().  vfprintf() then reads freed heap
-memory, which can crash perf top or corrupt the debug output.
-
-Copying the comm string while holding down_read(thread__comm_lock(...)),
-or formatting the line under that lock, would prevent the use-after-free.
+If a PERF_PMU_SCOPE_DEVICE PMU registers while all of its allowed CPUs are
+offline (for example with maxcpus=3D), perf_pmu_set_cpu() returns -ENODEV.
+That contradicts the non-fatal behavior documented above and in
+filter_allowed_cpus(), and panics systems running with panic_on_warn=3D1.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209204948.2211=
-0-1-acme@kernel.org?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209204223.2830=
+795-1-harisokn@amazon.com?part=3D1
