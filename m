@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796855841;
-	b=4VSdyNVpkrhXAzGTmcuwSvboh7PQFEIXcC7geOttiqdTdF9yluFy76u2HU0ycXyif7za
-	 YY30kkwmWKBXnKbH1At2nnygtwusXwCWd/v3Lu4TL1WQgwiBS+UUURO1FZeVtpXZkRFIn
-	 bCOzGRcwqSv6KdUitYXUxdsC8FFOnvFG0UG/lYyHe/cuKazcFLju0CxHAYtm5CFw48ENE
-	 UuvXVY06aTk50AOZhj5+TnKa4/nV14bP64ikrrBUvndgoXqg71VXL+6YkO/Al5DoEZ3RI
-	 hUPLnHM4hrRTFUShZqXcb0EFn+6rL9LiEFShOJeiGC+ChFDY1ARzXnjkdE/N2teAWGw==
+	t=1796855978;
+	b=1XPpg7fDvLXbXpThtf/RKF6ZeSAeSiM7LrhynPjRhTo4bM3OfTbUpurxrnQsGL5S6AQc
+	 PYSytge//mqpCE8yPBqwcjAVBtg/UElys73Z6R31nb1oArmpniPUPck4j2rW0tMylOJS8
+	 VUv961pQWuYBZ8f8gZpfgho4slvJGEUijgiHeoISrKtmy2t3Nr32wY+OagOvyUU7Kbmy1
+	 SKeNNpbxPyueFgOw6REJORi1ASDGPWn1VsVuwExom9aYW7ob2KDu4tewFyCWzEV9eg3W7
+	 8MIYE9+iKZmCxrIb1iVmw4wmjlbEpivmfpESewyAPFYfmGQjyY/GctL3kPlc06Em3nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796855841;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796855978;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=OMbOkS4VmLNuoBnDnEhUa2wI5WBJEUi+9W0dBpHoEQs=;
-	b=l1ztpPb/yEUZs83zOVUdBxCBB33/64tDfto/wuYSz7mjsYeXciCM9erxEGnLzTQYM++P
-	 bmenPM9yt8bltizSIIX0dcns1jQIYRMYEVzTruyZXzmJiA31CsBOujiHSdUnPUnJxXTTn
-	 brG1xMsNJel45i2H7STUQvOUCqTf9xoHOsVFbjH3bWs0sUMCFEp4tMcDJw4rmbZ0EaKjN
-	 ukyaI/7zJZkhcAvmAs4mI6ryYfL4tzlt5XAnENYlIIR/gy7wt8OjWQ0s3dbBfjmfU6Kma
-	 IdLAnEXNfe7HsbdjicQN9snv0CNbpzPX2RoQ/uzB92DAjfwnc6q8vt2X3EviJ/3X0HQ==
+	bh=l2ZD/jpJCcWBTmg2rx7U2gdLXB0qZaZf79r7b6HAyGA=;
+	b=jFCoHE7CCcazmSifhdpDnNbM9RrOAQ2N6Zeji/ncZudJ0CfJQPSsgH6Cpgin5NsaeTZU
+	 35vBULTPTNXH3SDPWQuUYLsj+ePrPSZR6Xf8foxQokpRScpUAj3pQST27c08jpmnCxpPJ
+	 8SEQLAD1UDPlLolCVZ5IEoUJoSniTwzwNqVQJO4ysKGnxGvsVf+y8jpmDezHGCTVVHHi3
+	 Twu6Iq4Fz8YCv9p5t02ElNOzj1UL6ejKLHxlSlN3nznCJi5A0SDL1oH04Zx46SaOn0Nrs
+	 3kFLR9TKhEgtKG74ssetW+l9IeXe6s1LdC3ozOYCW6AymEON8I7DMDxrCOHjBuzXDyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nz/8lCMm";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DH006UC6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8173606A327
-	for <linux-perf-users@vger.kernel.org>; Wed,  9 Dec 2026 22:37:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 804FE606A31A
+	for <linux-perf-users@vger.kernel.org>; Wed,  9 Dec 2026 22:39:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nz/8lCMm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 610B21F00A10;
-	Wed,  9 Dec 2026 22:37:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DH006UC6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F397F1F0092B;
+	Wed,  9 Dec 2026 22:39:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796855841;
-	bh=OMbOkS4VmLNuoBnDnEhUa2wI5WBJEUi+9W0dBpHoEQs=;
+	s=k20260515; t=1796855978;
+	bh=l2ZD/jpJCcWBTmg2rx7U2gdLXB0qZaZf79r7b6HAyGA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nz/8lCMmE/NpGrhhAKvrCZFtfgRXTOxwejQr8XvPBe0e+Q71sLJOFs0uZcn7hKfqt
-	 YzGM9V+vxhR534FWZSP5quKha5iP2a1AB8uEgCcyseAotMjZy1cS616DVLV4eeqXyj
-	 lg4GyFQnN4ygg+sf6EZcUaSJQmpOeiHuGW8jZTj8oAxFgY9rQ38ZkWUu43g2FUHFTy
-	 S8eN6Ms9syo+FgciDWK/8klern6lLiBeexqUpQRWaLqgCw0TIjDF2/iY3zXvIgpAb2
-	 Ltm/j0N4Me8Ike5ez5n8xd20A2nXjcU7WHdUn1UqBtWvniM5sbHhrsVEBdDpaJ/g2l
-	 WGXDp0XraHBUg==
-Message-ID: <sashiko-outbox-259808@kernel.org>
+	b=DH006UC6UqacJUha1ftNu2a3L3Wxi9N1bOxgC2suScbTwzpXF5FOXnEgB3QzGos5Q
+	 T4VOwxNUH2qy8ffpccao6MRUP2L9x7jPoHub39DlRR/4JcG5UBJcwuVqnQCr+ggO6d
+	 QY12yE4B3S1A0h2EWXPjM3fhYGIBkPLs8IhTvGyMSqdKUiZVnWw9H+Rq9jY9GBAdFl
+	 IA7LW9n7tlf3ReZ+uyLuzLfy3c7/ZHWawpZVsOEhPdRegalnOhr4LeLU5Lh7Y7GOHr
+	 +LAUAfyS+Wa5DNBJB3B8jemywyTniaoeD0kVp/4v6w54y9vAKitk9EHiD177+RvYTo
+	 1awvmxpKsNMUg==
+Message-ID: <sashiko-outbox-259812@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 6/8] perf tests data: Inject build ids into a
+Subject: Re: [PATCH v2 1/8] perf tests data: Archive a userspace workload
  recording
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Arnaldo Carvalho de Melo" <acme@kernel.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261209222838.8086-7-acme@kernel.org>
+In-Reply-To: <20261209222838.8086-2-acme@kernel.org>
 References: <20261209222838.8086-1-acme@kernel.org>
- <20261209222838.8086-7-acme@kernel.org>
+ <20261209222838.8086-2-acme@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,61 +61,53 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 22:37:21 +0000
+Date: Wed, 09 Dec 2026 22:39:37 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] perf tests: weak build-id prefix match in
-  test_inject_build_ids()
-- [Low] perf tests: locale-dependent readelf parsing in
-  test_inject_build_ids()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] perf tests: awk $2 match breaks buildid-list lookup on paths
+  with spaces
 --
 
-commit 4930180b30985b7daf0bcc85f9e711b3cdaf5b4f
+commit 8e8e4ebaf938dc113b39d2b4db0bb22cd4f07a63
 Author: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-perf tests data: Inject build ids into a recording
+perf tests data: Archive a userspace workload recording
 
-This commit adds a shell test case to data_pipeline.sh that records a
-workload without build ids, injects them with perf inject -b, and checks
-the resulting build-id table against the ELF note.
+This commit adds a shell test script under tools/perf/tests/shell/ that
+records a userspace workload with an isolated build-id cache, runs perf
+archive, and checks that the resulting tarball includes the workload's
+build-id entry.
 
 > diff --git a/tools/perf/tests/shell/data_pipeline.sh b/tools/perf/tests/s=
 hell/data_pipeline.sh
-> index 2336de3bfcfe5..7b3494bcdcfb5 100755
-> --- a/tools/perf/tests/shell/data_pipeline.sh
+> new file mode 100755
+> index 0000000000000..03f847f69c2e1
+> --- /dev/null
 > +++ b/tools/perf/tests/shell/data_pipeline.sh
-> @@ -255,6 +255,73 @@ test_buildid_list_kernel_maps() {
->  	echo "Check buildid-list --kernel-maps [Success]"
->  }
-> =20
-> +test_inject_build_ids() {
+> @@ -0,0 +1,99 @@
 
 [ ... ]
 
-> +	if command -v readelf >/dev/null; then
-> +		real_id=3D$(readelf -n "${perf_bin}" 2>/dev/null |
-> +			  awk '/Build ID:/ { print $3 }')
+> +	id=3D$(perf --buildid-dir "${cache}" buildid-list -i "${data}" |
+> +	     awk -v p=3D"${perf_bin}" '$2 =3D=3D p { print $1 }')
+> +	if [ -z "${id}" ]; then
+> +		fail "archive: no build id for ${perf_bin} in ${data}"
+> +		return
+> +	fi
 
 [Severity: Low]
-Does this readelf call need LC_ALL=3DC?  Under a non-English locale, GNU
-binutils readelf translates the "Build ID:" label, leaving real_id empty
-so the ELF build-id comparison below is silently skipped.
+Will this awk match fail if perf_bin is in a path containing spaces?
 
-> +		# perf reads at most BUILD_ID_SIZE bytes of the note, so a
-> +		# longer id is printed in full by readelf and truncated in
-> +		# the tables.
-> +		if [ -n "${real_id}" ] && [[ "${real_id}" !=3D "${out_id}"* ]]; then
+dsos__fprintf_buildid_cb() prints the build id and full path separated by
+spaces without escaping whitespace in the path.  If perf_bin contains a
+space, default awk field splitting truncates $2 at the first space, so
+$2 =3D=3D p never matches and test_archive() fails with an empty id.
 
-[Severity: Low]
-Can this prefix match let a truncated build id slip through?  Since out_id
-is only checked against ^[0-9a-f]+$, any short hex prefix of real_id
-passes this check.
-
-Because perf reads min(BUILD_ID_SIZE, descsz) bytes (up to 20 bytes, or
-40 hex characters), comparing out_id for exact equality against
-${real_id:0:40} would catch truncation regressions.
+Saving $1, stripping the leading build-id column with
+sub(/^[^[:space:]]+[[:space:]]+/, ""), and comparing $0 =3D=3D p avoids
+splitting paths with whitespace.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209222838.8086=
--1-acme@kernel.org?part=3D6
+-1-acme@kernel.org?part=3D1
