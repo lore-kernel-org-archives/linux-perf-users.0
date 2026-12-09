@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796850331;
-	b=5SGHaRYpgJGT2L7aqnpw4/yEHY6u0QMuVqNkTf6O8hccXZikkzrAYnNTg61+zPHu5lnq
-	 Y0gb4dMYL/OHdOIjqbPD7x3lgwWdh/vk3Xz4/DVmKC1b6i5dxR7PtsRnJmJ6SPDI4a8q6
-	 vKOe4RPVZs07Eqhjq/1swKGZLcbJv2l/NpnxjoPJoP80yNWp5jc277HFh6S7HgksUcxJN
-	 AM6sJNlYp/uoOwo8f+zay4i5rK5bZRS45VKojHCSOOzhNILGVN2R5LiQqbSkkFurPExMK
-	 xIwlq8P9IZFf1PzQkfBCnVtIOoDx3BgmhnGOqaKya1skzgkhMdYcPaxk2k4N7MNcooA==
+	t=1796850597;
+	b=Hi3T6TKLN6ZSTGkzVN+E6RLRjmJDYkc7ibs/rvOpBTXBrNXtCsAdTmF2QJKdywmRgXgt
+	 anytvu+ryt/GQ6LVI/mvD9MhfTEhh9RZToK8LzbNuXb1Em7uhuBGii9iU6hB3izhrlhJw
+	 2kceWFZIiT6T1hMugzii+n3qXQciH9oa8uVLl3tBU4im6Xck9kPMZXya5WSlTbUtG3dvS
+	 RP99tVDFtQk677hoI3wA+vTWC/ThZKKL/2sZSLFobJ09z1eASLediPoyr/FwtZy4yDfvo
+	 T1/6n6+DCxq9Jz2nt0B5cmmboHN0IZgF3ZVU0giCtxpcYU3HafbkjqBdXXG2nw0sRvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796850331;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796850597;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=H2j4oX644dnLg6uOluWvj4V8Zkb+3Qh92JSaAIWI9FA=;
-	b=oX/c3q1n1VH/7rZXYR5R1ziGkDL/ekWMtLN1/qElJDfTReHTQFLx9ZvkPlWhQ/IwcDZY
-	 EXGKlCHJCXs6vsGF/ohxSkXXNy3ctwHwmrIFc8+EeuWV8W5n1x7wOnbYLjlZI9mACkB+6
-	 3NpPEqqEkvIWa+FFSObaApi0PsLa2tjOd6g1zimxD0v90X+Qhl69cjrZzyPcDMnk5PDQj
-	 bW+xP9x7i+iOTvDmF5IDaosmN+JoOhQNRFEf6digVegfBGlRuPaOkFIhJFagtC2H4XJo2
-	 GTh7ZySIgnAkNEyIMSSxb+zLt7T3pXnKozlEWBvY1vsg0Sm6eKT/BTnzoBKgTY8nCcQ==
+	bh=/23sxLqM1bh6uHHr4nslvjw4pKIH0Eq3r4Cw39VYU+Y=;
+	b=mgj1dcXGEskYuSTvEvqQoRy5vBvAPKG0JHS7o3tZfDfKz2U7yygYUi0xyJ43Su/O7CYr
+	 1QJjPxL3ifCDpt5Ix8KYkLVte2Vue+s7mSRwXsyqfMfyLt1K0t3oo0bjekNy0Ma14jhNO
+	 /vHkK6sFFkqpesXzY5l5CALp6bD+Ugh0aZd8c0DAsUTm7E+mSLjIX7+ScHO/UpXqZ0AML
+	 pXJfuA3uAUXDvabizK7oJYv1sNEp6LISqrd/+3RCn99LAPczLfL2tDqQMh/Glx8LudEpq
+	 ppL5YOMopJHc6W7qSVP0nqtHkgauC5RRD7zjyVaxtxsYcl0syRMujp5VEo5/bpoMgxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iJxuOe/4";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUuk5gRp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 853E3606A323
-	for <linux-perf-users@vger.kernel.org>; Wed,  9 Dec 2026 21:05:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4A16606A31D
+	for <linux-perf-users@vger.kernel.org>; Wed,  9 Dec 2026 21:09:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iJxuOe/4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16FB21F00A04;
-	Wed,  9 Dec 2026 21:05:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUuk5gRp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 514FA1F00936;
+	Wed,  9 Dec 2026 21:09:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796850331;
-	bh=H2j4oX644dnLg6uOluWvj4V8Zkb+3Qh92JSaAIWI9FA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iJxuOe/4NG+BYLf+AUxeWYFSWPRoP/6UEu+K25L+Q0i7poC7sO68C+xsNimgiz+Ia
-	 clb5WWUgFpbJBCLs0m4b9y5lq3VojOl882KgppZUCddWp6dqS0IKGoUlBqVcoMDMvj
-	 XOGnZ3tVUA02fAehqCFbXtS961/nkGHDC/ZG+nZA9FNN08pcEZMhqmtUg/+yWpP95n
-	 3LY2Xkn4KpnZ2Wv287wPdXDFWCBaUbLH6JgvQLNnayyVL+a1UDD0I9eGCCko9Fyqaj
-	 kLi8gL9CIA0xbD2u2krQLT1PBxmnH1pqJ2DZPFmlhGOedRQ6G3xxajrW0UDIxxZ4WO
-	 mMCSPqvMI/yGA==
-Message-ID: <sashiko-outbox-259688@kernel.org>
+	s=k20260515; t=1796850597;
+	bh=/23sxLqM1bh6uHHr4nslvjw4pKIH0Eq3r4Cw39VYU+Y=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=dUuk5gRpnbGaarwyFRJulhmJnHk8TFO49nLOh+jrRsdCVrtK1Y6aN860uF6tOtm3Z
+	 reo+lT2VMTXN286+T0crOKf0dqDW0KIAr5pj83I+VJwDKDv7TdXCTyphG5iSfI07yK
+	 fUbEljWMvOnhIL1uBUTQKZBXlUyOZTe7DCewCt6m1jgp5ky62XOcWLxCTguOlJ6IhM
+	 Yq39WsWRwxMLgXBn80aRVrMfTUGcqO+xqrJ8Fs3fiIC2OQhYG7lJUuwPawTE9RC/iC
+	 dyagTxaDfVY2pKaDL9x3m0t7pkK/MA3ovTtpYVywcme+p9W59cgjMqf1qOYdLI5bqs
+	 KC1ucrzzz257A==
+Message-ID: <sashiko-outbox-259696@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 0/3] perf: Manage single-CPU PMU affinity in perf
- core
+Subject: Re: [PATCH v9 0/5] perf annotate-data: Cache the per-instruction
+ data type resolution
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haris Okanovic" <harisokn@amazon.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261209204223.2830795-1-harisokn@amazon.com>
-References: <20261209204223.2830795-1-harisokn@amazon.com>
+To: "Arnaldo Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org
+In-Reply-To: <20261209204948.22110-1-acme@kernel.org>
+References: <20261209204948.22110-1-acme@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -60,16 +59,16 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 21:05:30 +0000
+Date: Wed, 09 Dec 2026 21:09:56 +0000
 
-Sashiko has finished reviewing this 3-patch series:
+Sashiko has finished reviewing this 5-patch series:
 
-- Patches 2 and 3: no issues found.
-- Patch 1 ("perf/core: Add PERF_PMU_SCOPE_DEVICE"): 3 potential issues
-  (1 Medium, 2 Low)
+- Patches 1-4: no issues found.
+- Patch 5 ("perf annotate-data: Print the data type cache lookups"): 2
+  potential issues (1 Medium, 1 Low)
 
-A detailed review has been sent as a separate reply to patch 1.
+A detailed review has been sent as a separate reply to patch 5.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209204223.2830=
-795-1-harisokn@amazon.com
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209204948.2211=
+0-1-acme@kernel.org
