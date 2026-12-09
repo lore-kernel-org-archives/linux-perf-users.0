@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836736;
-	b=YqTVffYi40FMSLgyYUeaupaqYRsi3wfU/B6KqjcgQtoRZLvqc9OVZC+lJQgKSn8L3pTO
-	 WiOek6dXKoNRr5UFFFyaJu9NWhnWBJ73M2PIP6l9Vja2V/qvNCtWAMVw4JZsLHQkTeFMD
-	 Pj8RXbq592J6jcSjNhuYPzfmcEA7R3RVOe6g86HJumkE7BTWW+lAtKHnb6pe1JE+bOt0V
-	 5Xb9nql/zGIdDQ3yJSyo2llz5bcVT06CHdIZyoHXu/BcWFAYehm6jFyIn5awbge54yXwp
-	 mPCKZqF/sK/GtRymBMWPv79Wh23diHZlnfb/nA+A7XDD/FZIxYu4E1rR+m3T1Wtckpg==
+	t=1796836732;
+	b=oP4vstF/xL+v9/xUP0Q+EwN9zulyiVrBu+ni+5zSFHUFXkwgnBZg2NiJ+11c1/ztfZLm
+	 4YAQEpAQju7X6A8Qde9STsX40vG+kxf4FTq3rN4wG5b5sRxq9FWMa3oXP41+g08C0BZ3P
+	 e263Gx38S17F4RYAEJlIDqI77d72fpOgmLGlMv4nV4sfXmUoQQOlLPqtXpEkZbzrHmIbQ
+	 OUr+O9v6Sm+dsPuPGfpfwHHGaQh8nJuHF9XOmeFufApNJwPlDw3bz0qtlmHnzGFGjwrjD
+	 0UKxrx8TwhDw/5xtJ7ziYgKSLSLrheVO9Gs/qHZuIUPJeM8iGru3n53Iwawz+WjTUDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836736;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836732;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=b4XGL0yQes9gbi8OaddPtmZu1kA7unXRhrCVp8G6yt8=;
-	b=p7aPYxoZMx5ZjOQoT9FZsKrOcdoDXnmPo6pBt7ylkmhl7gCrzqbGgAJLK5aDSNrtSRz1
-	 8sHNRVPSRJuPLXG/hwWoVZGP7bjPWDW4DkLJRYSp1h+X1xZetf1G9p22V/CQLD2kF/zY0
-	 Fhvz0ScpPFX5sSrn6avj+sQsOm2t29IHkGUrAouSk5LArIXzojxOR+QqBaSYYavQkuOB2
-	 VkNqQMcYX4paWVF8DBe98yaArgRXuaWfUptZ1ss1FyI9gwsbGaEx2xo527RF1P88PMCFs
-	 CN8xNczA0bQ460PnMRbOC2jifyoU26pe9zyzVkhT2a15UcmreoEom12aGkemj5sIgiw==
+	bh=CGKP75uWk2ErZonUOX9UQh5eSoqxMhxUpCVa0qo7Ml4=;
+	b=Nm0Oq4W17CK7ycddQu5TcE50RpqjHURn7eIK8nekFVfjLMo7F2RUzB8AVUWDZxRIHCK3
+	 8p5ijzKUp6vFsafA+0VsHjRAUtdd1FYxVZJKuU0JmFtOGTncbdiIM0Wlgsd0uT7UKMhX3
+	 Sjp4XW2dy2OMJNHVwgBVaYoT1AJqPBl6CRxfN9gIPdf2a4+Pbba/BmcuFO8QbcxWQY6Zs
+	 u295GOGBozwEavjKAFFwqhzqnIQkojnI5edkh72wIBRCOoaxwTEZkIyTEE4JfdDUEe6rv
+	 SjxpIehExYKIhkn86Sva/QkVOA7UbT5/C0fZQr/WOCldlCLHw+RleWqRrVYXB+bp6IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGGiwaWn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oe4s5zML;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA02606A330;
-	Wed,  9 Dec 2026 17:18:56 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGGiwaWn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14FBF1F0092B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5EC2606A31D;
 	Wed,  9 Dec 2026 17:18:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oe4s5zML
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E46F71F0092B;
+	Wed,  9 Dec 2026 17:18:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836735;
-	bh=b4XGL0yQes9gbi8OaddPtmZu1kA7unXRhrCVp8G6yt8=;
+	s=k20260515; t=1796836732;
+	bh=CGKP75uWk2ErZonUOX9UQh5eSoqxMhxUpCVa0qo7Ml4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KGGiwaWnHBE7/5kO2lXClpdkjHG7/z/pNQhLvJ6RCM96CnZ4MPl2VI+97stbpZ6ol
-	 fDsSDgkG7YdW4z23rWLDGLc3jdSrNF3yeucXUfeF7SlCEvrrXO86IANR/xAM7+s+wS
-	 yw4eLyxv08f545RJa9qPw1VwNnHkBZQWTMXD0UBCioIOddj7IipNwtyv3k186bFgK5
-	 EeLh6c31rPYj56kWXS5AAP5YT9wIAOyH8+6xMBZ+y2VJA9VPtTSdvWsQO/Kh/IE90U
-	 fNO/XYY5yy7iIZ0ICq/T6W0kV28jVh5R1Git+gvpZwaEZg968WUCZKhYktbaOpUuf/
-	 EN7upvc5R+1Jw==
+	b=Oe4s5zMLWJrI/57GjvFv46FR+5dbBeJgdeLLXvzvRP08WMuEj/S1VxxlNdQ4LnZbC
+	 3JousOCx8RYU8mrTLpa2JrRvtYMZFsRmAF5B6X+Cryjlacwtc1tboN7Sib5FDs6owF
+	 fE8TLnkrVfyUR8jjvbiF4/S59Xs6cmKyurmByOYctvxXzW4NZNeNcpuAmWG4pVQBAz
+	 59Mip60nRLVU5+KgsQA3IAotvBdl+/BKHenpC1UzQBZJ937c5HD0o+s+E/ait54cZK
+	 NwQ5Ifrqor0SIvvgThGRKnauem29+bIQh4NGZCKKcsdX0N0jtNbVbPlGQNWtpTxSjj
+	 dJs1Vayvqfxiw==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
 To: Namhyung Kim <namhyung@kernel.org>
 Cc: Ingo Molnar <mingo@kernel.org>,
@@ -50,11 +50,10 @@ Cc: Ingo Molnar <mingo@kernel.org>,
 	Clark Williams <williams@redhat.com>,
 	linux-kernel@vger.kernel.org,
 	linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
-	sashiko-bot <sashiko-bot@kernel.org>
-Subject: [PATCH v6 2/5] perf annotate: Guard the code-with-type setup in symbol__annotate_fprintf2()
-Date: Wed,  9 Dec 2026 14:18:40 -0300
-Message-ID: <20261209171843.19834-3-acme@kernel.org>
+	Arnaldo Carvalho de Melo <acme@redhat.com>
+Subject: [PATCH v6 1/5] perf annotate-data: Skip the standalone lock prefix line
+Date: Wed,  9 Dec 2026 14:18:39 -0300
+Message-ID: <20261209171843.19834-2-acme@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209171843.19834-1-acme@kernel.org>
 References: <20261209171843.19834-1-acme@kernel.org>
@@ -71,42 +70,37 @@ Content-Transfer-Encoding: 8bit
 
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-With --code-with-type, symbol__annotate_fprintf2() loads the arch and
-the debuginfo from &apd->he->ms unconditionally: when the selected entry's
-own leaf is unmapped (he->ms.map NULL) while a mapped callchain frame or
-branch target is annotated, map__dso(he->ms.map) dereferences NULL, and
-the ignored map_symbol__get_arch() return leaves apd->arch NULL with
-apd->dbg set, which annotate_get_insn_location() then dereferences.
+llvm-objdump prints a lock prefix on its own line with the operands on
+the next.  find_disasm_line() already skips it when resolving a sample,
+but __hist_entry__get_data_type() walks it directly for --code-with-type
+and counts it as an instruction with unparsable operands.  A prefix
+carries no operands, so return early instead, matching the sample path.
 
-Check the map and the map_symbol__get_arch() result before loading the
-debuginfo.
-
-Reported-by: sashiko-bot <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/r/sashiko-outbox-254905@kernel.org
-Fixes: 7dbe89ca3d5496a3 ("perf annotate: Add --code-with-type support for TUI")
-Cc: Namhyung Kim <namhyung@kernel.org>
+Fixes: 30c5a3941d0f1633 ("perf annotate: Implement code + data type annotation")
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 ---
- tools/perf/util/annotate.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ tools/perf/util/annotate.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/tools/perf/util/annotate.c b/tools/perf/util/annotate.c
-index 8683c3fde4e70e45..0ae9b2a41e446a2e 100644
+index e270d16ce1778487..8683c3fde4e70e45 100644
 --- a/tools/perf/util/annotate.c
 +++ b/tools/perf/util/annotate.c
-@@ -1636,9 +1636,9 @@ static int symbol__annotate_fprintf2(struct symbol *sym, FILE *fp,
- 	};
- 	struct annotation_line *al;
+@@ -3003,6 +3003,14 @@ __hist_entry__get_data_type(struct hist_entry *he, const struct arch *arch,
+ 	struct annotated_item_stat *istat;
+ 	int i;
  
--	if (annotate_opts.code_with_type) {
--		map_symbol__get_arch(&apd->he->ms, &apd->arch);
--		apd->dbg = dso__debuginfo(map__dso(apd->he->ms.map));
-+	if (annotate_opts.code_with_type && apd->he->ms.map != NULL) {
-+		if (map_symbol__get_arch(&apd->he->ms, &apd->arch) == 0)
-+			apd->dbg = dso__debuginfo(map__dso(apd->he->ms.map));
- 	}
- 
- 	list_for_each_entry(al, &notes->src->source, node) {
++	/*
++	 * llvm-objdump puts a lock prefix on its own line, operands on the
++	 * next.  find_disasm_line() skips it for samples; do the same here so
++	 * --code-with-type does not count a prefix as a bad instruction.
++	 */
++	if (ins__is_lock(&dl->ins) && *dl->ops.raw == '\0')
++		return NULL;
++
+ 	istat = annotate_data_stat(&ann_insn_stat, dl->ins.name);
+ 	if (istat == NULL) {
+ 		ann_data_stat.no_insn++;
 -- 
 2.56.0
 
