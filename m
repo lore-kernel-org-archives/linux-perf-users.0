@@ -1,97 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.222.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830764;
-	b=xJASSahNEeQiLHUv95FQWQ3P3oBKRT8xbTzOwOyiaZ46PCgYXeu1pQe/fmSDJ2Kxx9x1
-	 F4vMrXyrG1Ekn5PCKbsNC3xPHjk9yocBzf1RVdEOAicc7RLASkQ7klKZJtFivveWmKCMu
-	 f1nLnJCyAAJsJ5J7/e2ZRrug1bdItGrpKhguyOlviwIRP8J7kOJBOxWmMrMZ8qsMtRpkC
-	 uEcRewBwIsSEH1oSNpAPFzL9kZWuWzDhrN4DvZg2tZNKGReNSxPYtVRA5/8fh21jRuCI/
-	 +tYtQMXFwUF+lcweZkxXVqIVlPZOFhyZHrv7hxgZunLJjVvJ8EBO9+J1lVzqSnQ6fJA==
+	t=1796831898;
+	b=XtV6Vf9EF7uhVATEvGqE+kZ2cnn65QWhoCN2HU9CjR1cZDUgcLIGkhup5aPLsKCakIp2
+	 jhUgCsXKc4FMqvuNXVk9RGIpUvHoBwq95rvksXsbrG7+3iSnkfq5ed5Et7C1IbK4pXD0a
+	 HMCk71N4wmi7J7ouOwDRedjGt7aoS2rMm93I16d4nhFO2WpArvlADDFSecvcKxWUK5Gvh
+	 rAQ11jORRxkpFHFgdp24TfRdw5IJvYhtNETK3ySg8lF1e7rWI7fpioKj4mOORKHLng1vf
+	 R26P5JlmIiU777RL5yZnxqESvGC00xQH6ACCDyfviusJ3hpwt1aGpc0EqFKEyyIk9bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830764;
-	h=DMARC-Filter:X-Sender-Id:Received:Received:X-Sender-Id:X-MC-Relay:
-	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Duck-Squirrel:
-	 X-MC-Loop-Signature:X-MC-Ingress-Time:Received:Received:
-	 DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=7dsCm563CJsvW1D3SZ0yjQGLEUcmHVeTe1EiZUwPEnc=;
-	b=fIdCBxjbYsuOQ9+DflN6F5/iDZy61LOEmwPaovMqnUngrbvbK6DYmG+6TTG5VJ3Ng/qz
-	 +MGWed0Qtx0CPkke3p9bvpCrvap+03HhgbJ1A0jqN5E5nCSwMYpHAkUxDgxU5mrvFvVAZ
-	 G7YiIf9lukEd0onfylpFHihB+D3yMS6QdwkbJg9HhGqaJIElbfw9UlBPDH4FeaW+BSEtK
-	 L4cfi+TUQGpC/QPZXT8bZaieS/0V+lJUq67BCIqrSV3AXGlxhoUDnVJ/d7q3A42+uvWbF
-	 MzLK9S6LxzcO2CSXX3nYaCs4rqoqVC59Vz+aScjzQ9AvDpH5OQ6C57kor8qSBWA7KYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831898;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Son3g5JbjjZTDBCKE8iuErtzvj2onDgmojU/orh0Ui0=;
+	b=uWaErYViSwl6nWSS4rTWYyiQDaup67aESITiZf4fc+w4gRiVAbv//t9C85e06d52MI0V
+	 PIsiTWDH67IPH2ENZjUMQxx90QY/wqNIcTvuv5zTqqZct/E8piz2ey/Ti9OuIj83k5CQB
+	 fNEd6p6xA6yY35jvFZrXd6aeLL2GNy92tnO9mPREGLyAqM5kbEmgMVXnT3xPNwOKzgBKQ
+	 sBwQKjWg3cCHxIrbhdrty+BDz2Cy+zA6MTmZ8CfC7am4l0wgS/qRtDT+BQVpaDdaSStxy
+	 0jCJFG6guF1gj4HcpZgFWEFO6ubadB1oHn/YxA2/fUDlbpJhdw+g52ivBBsyMgIDPFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stgolabs.net;
-	spf=fail smtp.mailfrom=stgolabs.net;
-	dkim=pass header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=boER4Yan;
-	arc=none smtp.remote-ip=23.83.222.39
-Received: from coral.ash.relay.mailchannels.net (coral.ash.relay.mailchannels.net [23.83.222.39])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lJABu9tI;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FC80606A31D;
-	Wed,  9 Dec 2026 15:39:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FC80606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stgolabs.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=stgolabs.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D4C3606A31D;
+	Wed,  9 Dec 2026 15:58:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D4C3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stgolabs.net header.i=@stgolabs.net header.a=rsa-sha256 header.s=dreamhost header.b=boER4Yan
-X-Sender-Id: dreamhost|x-authsender|dave@stgolabs.net
-Received: from relay.mailchannels.net (localhost [127.0.0.1])
-	by relay.mailchannels.net (Postfix) with ESMTP id 558D462C51;
-	Wed, 09 Dec 2026 15:39:16 +0000 (UTC)
-Received: from pdx1-sub0-mail-a250.dreamhost.com (100-96-10-35.trex-nlb.outbound.svc.cluster.local [100.96.10.35])
-	(Authenticated sender: dreamhost)
-	by relay.mailchannels.net (Postfix) with ESMTPA id C00CC62AC6;
-	Wed, 09 Dec 2026 15:39:15 +0000 (UTC)
-X-Sender-Id: dreamhost|x-authsender|dave@stgolabs.net
-X-MC-Relay: Neutral
-X-MailChannels-SenderId: dreamhost|x-authsender|dave@stgolabs.net
-X-MailChannels-Auth-Id: dreamhost
-X-Duck-Squirrel: 67b7738350117a78_1796830756053_798875340
-X-MC-Loop-Signature: 1796830756053:867202123
-X-MC-Ingress-Time: 1796830756053
-Received: from pdx1-sub0-mail-a250.dreamhost.com (pop.dreamhost.com
- [64.90.62.162])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
-	by 100.96.10.35 (trex/8.0.2);
-	Wed, 09 Dec 2026 15:39:16 +0000
-Received: from offworld (unknown [76.167.199.67])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: dave@stgolabs.net)
-	by pdx1-sub0-mail-a250.dreamhost.com (Postfix) with ESMTPSA id 4jl0PZ3WYYz105H;
-	Wed,  9 Dec 2026 07:39:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=stgolabs.net;
-	s=dreamhost; t=1796830755;
-	bh=7dsCm563CJsvW1D3SZ0yjQGLEUcmHVeTe1EiZUwPEnc=;
-	h=Date:From:To:Cc:Subject:Content-Type;
-	b=boER4YancOoiIxx4gYQOjU0TcaRz+5kswNCGlPZp+zJH8+VLYs+2j2cQ92yYAfSId
-	 u+lXOw+6C6Bsa1MCSAmptLw6VqwojVA65GSh7vwnuc0hLuWzN8mnTrWq2R2+QHuRWu
-	 iUUfbEKX0W1/o6fNtBU3ALmUQ2p0lJiN8LeIjnzQIVX7ZSH5jXhmsd35L7Uwdxip+0
-	 30eD4q5L2Uf7HsoQgpEwsIgje62Q/jpi0eZH1qkuZfWsdbUyuQz/dHLfrwCfaHXzQX
-	 SGBDcsasGg4reI3rJRgOMK3+OicVRFphzO9Mivk5QbxYocI98F4HzqwtNM5Txbb5QZ
-	 ZHCrxXjIdLC+g==
-Date: Wed, 9 Dec 2026 07:39:11 -0800
-From: Davidlohr Bueso <dave@stgolabs.net>
-To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Cc: David Rientjes <rientjes@google.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Kunwu Chan <kunwu.chan@gmail.com>, SJ Park <sj@kernel.org>,
-	Fan Ni <nifan.cxl@gmail.com>,
-	Frank van der Linden <fvdl@google.com>,
-	Gregory Price <gourry@gourry.net>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Raghavendra K T <rkodsara@amd.com>, Bharata B Rao <bharata@amd.com>,
-	Wei Xu <weixugc@google.com>, Xuezheng Chu <xuezhengchu@huawei.com>,
-	Yiannis Nikolakopoulos <yiannis@zptcorp.com>,
-	Zi Yan <ziy@nvidia.com>, Lian Wang <lianux.mm@gmail.com>,
-	linux-mm@kvack.org, linux-cxl@vger.kernel.org,
-	linux-perf-users@vger.kernel.org, damon@lists.linux.dev
-Subject: Re: [Linux Memory Hotness and Promotion] Notes from December 3, 2026
-Message-ID: <20261209153911.ri6bt5hhdmnetwu3@offworld>
-References: <d229982e-2d9e-6a05-daea-935c39ecb350@google.com>
- <20261209054944.88433-1-ravis.opensrc@gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lJABu9tI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796831896; x=1828367896;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=Son3g5JbjjZTDBCKE8iuErtzvj2onDgmojU/orh0Ui0=;
+  b=lJABu9tIN8xsNSYPruW9NxndzugSUlT4xDglXvEpJ6FPYcRJvLMDSzs4
+   xFNztL7gkySpKAhqSpZQPTaPlpowi8/LY8X5vW5z/rTvDmEyX6dgt8kT7
+   TaqfUzxkdnYIBTwYbX/iha3N0zOTwhv6dIcxQ4kvLGXmg0TWuK80EcDym
+   6fVDJn2uLqkLVIWvV02PJ2UhX0LNsGznBZNZ6RinyWRiIy6JhjPXIQjiB
+   lTFlHILVK32DODPfrfvQ41ortylUMy7mVhd4P4eq5DpoycBZTEnSJlyp0
+   G+JHdSxN+FXrrflHjtBgqK0X0831yu2aZUhG4HAckvDdAnxrIvKl3NP4M
+   Q==;
+X-CSE-ConnectionGUID: 6qy92a66Qm+emjUugZJknA==
+X-CSE-MsgGUID: 4L7DiN1XQ8+cv+PaLcacrA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5916884"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5916884"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:58:16 -0800
+X-CSE-ConnectionGUID: 0eKjA4A4RT2jGUNQpb4/Ng==
+X-CSE-MsgGUID: Qq1Ss+NeTUOdvObtaT5QAA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15514492"
+Received: from soc-cp83kr3.clients.intel.com (HELO [10.122.184.203]) ([10.122.184.203])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:58:14 -0800
+Message-ID: <38997674-71c5-4a13-8f48-3e3bbbaa9f19@intel.com>
+Date: Wed, 9 Dec 2026 09:58:13 -0600
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -101,72 +72,85 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
-In-Reply-To: <20261209054944.88433-1-ravis.opensrc@gmail.com>
-User-Agent: NeoMutt/20220429
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 12/12] perf/x86/intel/uncore: Fix DMR IMC threshold field
+To: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
+Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org
+References: <20261205032253.258646-1-zide.chen@intel.com>
+ <20261205032253.258646-13-zide.chen@intel.com>
+ <a4e1d33a-440e-4028-b25a-710b4287c3ee@linux.intel.com>
+ <cbafecb7-bc64-423e-bd65-b96c90d1e9b1@intel.com>
+ <a348a7c2-d368-4e2a-b61f-8bc48f598e1b@linux.intel.com>
+ <4f13729a-5695-47fe-b031-a3e121a090b2@intel.com>
+ <13ce7a97-e0fc-4db4-b4f9-ac91d073a655@linux.intel.com>
+Content-Language: en-US
+From: "Chen, Zide" <zide.chen@intel.com>
+In-Reply-To: <13ce7a97-e0fc-4db4-b4f9-ac91d073a655@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, 08 Dec 2026, Ravi Jonnalagadda wrote:
 
->On Fri, 4 Dec 2026 16:11:12 -0800, David Rientjes wrote:
->> Davidlohr provided an update on integrating the CHMU driver with
->> DAMON, noting that the CXL portion is complete.
->
->Hi all,
->
->Two questions before the next meeting, so hardware-sampler work
->converges on one shape rather than branches.
->
->- Davidlohr, Jonathan: in the CHMU driver you plan to post, does it
->  still deliver its records through a perf AUX buffer, as Jonathan's
->  driver does [1], or does it move to a different interface? With a
->  port of [1], Kunwu and Lian's perf AUX API [3] and Kunwu's DAMON
->  AUX backend [6] on top of my DAMON series [2], the reference in
->  [4] already delivers CHMU records to DAMON through perf AUX.
->  [4] combines those pieces in one kernel tree with QEMU CHMU
->  emulation, as a reference the two shapes can be compared against.
 
-Thank you for sharing the links, I have been working on top of [7],
-but extending it accordingly for chmu (ie weight/count factor). I did
-not know of the existance of [3] (and I see the appeal of one path for IBS,
-PEBS, SPE and CHMU).
+On 12/9/2026 3:28 AM, Mi, Dapeng wrote:
+> 
+> On 12/9/2026 12:37 PM, Chen, Zide wrote:
+>>
+>> On 12/8/2026 5:56 PM, Mi, Dapeng wrote:
+>>> On 12/9/2026 1:01 AM, Chen, Zide wrote:
+>>>> On 12/8/2026 2:54 AM, Mi, Dapeng wrote:
+>>>>> On 12/5/2026 11:22 AM, Zide Chen wrote:
+>>>>>> The DMR IMC threshold format (RES_THRESHOLD, EDS 23.3.51) should be
+>>>>>> a 9-bit field spanning bits 24-32. Currently it is defined as thresh10,
+>>>>>> erroneously overlapping bit 23 (inv).
+>>>>>>
+>>>>>> Fix this by defining thresh9_3 (config:24-32) and setting
+>>>>>> event_mask_ext so that bit 32 is not masked off by perf.
+>>>>>>
+>>>>>> This is a user-visible change to the sysfs format ABI: the "thresh"
+>>>>>> attribute changes from "config:23-32" to "config:24-32".
+>>>>> It looks there is an extra change to set event_mask_ext, but the change log
+>>>>> doesn't mention it. Is it intended?
+>>>> Yes, setting event_mask_ext ensures that bit 32 is not masked out from
+>>>> the userspace configuration. Additionally, it serves as an indication
+>>>> that this uncore type supports a 64-bit counter configuration register.
+>>>>
+>>>> This is actually mentioned in the second paragraph of the commit message.
+>>> I'm confusing, thresh9_3 is bits[32:24] and the event_mask_ext is bit 32,
+>>> won't they be overlapped? 
+>> Originally thresh10 was defined as "config:23-32", where bit 23
+>> conflicted with "inv" (config:23).
+>>
+>> Changing it to thresh9_3 ("config:24-32") resolves that conflict.
+>>
+>> event_mask_ext (0x1) represents bit 32, and is to ensure that bit 32 is
+>> not masked out from the userspace configuration:
+> 
+> If event_mask_ext is bit 32, thresh9_3 is also "config:24-32". The bit 32
+> is overlapped, is it intended? thresh9_3 is not a part of event_mask or
+> event_mask_ext?
 
-So for the CHMU integration I'm working on, both. Userspace keeps getting
-the records through the perf AUX buffer, same as Jonathan's approach.
-What changes in my approach is is underneath the hardware control (config,
-enable, hotlist read, interrupt) is split out of the PMU into a small
-per-instance core, and the PMU becomes one user of it. Then other kind of
-user is an in-kernel client, which gets the hot units as HPA ranges with
-the count the device reported for each.
-      
-The DAMON side is such a client. Instead of using perf, it reads the
-hotlist from a kworker, at the interrupt or by polling for devices
-without one, and pushes each range into SJ's report queue with
-damon_submit_report(), with a count added to the report. A DAMOS filter
-then lets a migrate_hot scheme act on what was reported, and under a quota
-that cannot take everything it takes the higher counts first. There are
-no perf core changes.
+They serve two completely different purposes:
 
-The reasons I went that way for CHMU:
-   
-    - The device already did the aggregation. I want the count and the
-      unit's range to reach the policy, because that is what a CHMU has
-      that a sampler does not.
+1. thresh9_3 ("config:24-32") is a sysfs format attribute for userspace.
+It defines the hardware field layout, telling the userspace tool how to
+pack the 9-bit threshold into event->attr.config[32:24].
 
-    - Interleaved regions. A unit of one device is not one HPA range
-      once the region is interleaved, a 2M unit on a 2-way region is
-      hundreds of ranges, and each has to be found per record. Your last
-      commit says interleaved regions are not handled and the records 
-      keep the DPA, which the backend then drops. My series has a DPA
-      range to HPA ranges helper in cxl/region that does this in process
-      context; it would fit on the drain side of your path as well afaict.
-      
-    - When the consumer cannot keep up I want the reader to slow down and
-      the backlog to stay in the device, tied to the scheme's quota, not
-      to a buffer size.
+2. event_mask and event_mask_ext are internal driver validation masks,
+not hardware events or control fields. The driver masks all incoming
+configs with:
 
-I hope to post my series in the next few days - but getting real testing
-on a device with CHMU like I did for the pghot experiments might take longer.
+    hwc->config = event->attr.config & (event_mask |
+((u64)event_mask_ext << 32));
 
-Thanks,
-Davidlohr
+event_mask validates the lower 32 bits of attr.config, while
+event_mask_ext validates bits 63:32.
+
+Without setting event_mask_ext = 0x1, the driver treats bit 32 as
+unsupported and strips it, silently truncating the 9-bit thresh to 8 bits.
