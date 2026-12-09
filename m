@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827991;
-	b=bD/rJ+IofYIyxIx0XQRP3cskgieeuxgWEtkEdi7p/FCBu80SlPq1Y1yqRw6bjdE7BIR7
-	 CnpDqed1OezlMn96WZmZXHrtlrnK16BnJE5EXN/zmnuHtA/HjjhZ36kOt7FGZbx7hhwSU
-	 V3yP0yKNEtZZxU6RoV08pnjj315ybj4x9RvBPAJbPmxDWg+AWmyBwrnvEqx7hd94p3VVa
-	 h07bgDywNNFqN5YZ5j6+Af/gSjSsqf9gBUP/n8IpSDnMJWwEw/rfPJfteIhodCNdKI9oO
-	 IiDe3YTUIDbZ3OczqsbhlBAOUjExMYCkoBwEWWqbCZkoatRJNRCyidlz/GrU483a5qQ==
+	t=1796827995;
+	b=W/FD9NUfn+Zo1/OvGlxXmVljPkUgg2jFoRkJFbhFAOBnwTwjSu30dzHiAyip+qNkafbk
+	 FV5vPmfQWm2egOMm+sayg+VGxFiij6eXWo4ibdwWNL9/4Kg0Yr2wWuYTA0XNlHvWyXV1I
+	 iV4d0S4AbLwd5S2Njxmu/q9PGYnvO7NcDqyL/ejMHeAJCwgSjberUhHsy6TUewfV0Dap8
+	 tl/WMZRq2w3mvYYeJ6AwQHK0RAqm7Hur1M6DFTYJU0dCcQ1sqb7aHAGv1klKsqeuoX6fL
+	 Om34hj1l4hbS4QZteqM3Y5wN95PII/ddtc9PY828Tw/137YZDyUE3kAovHwUUMoPPhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827991;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827995;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=gQFTDlU1m2AU+vU1kheM09MCRej7LoUWokzqpTSdDXo=;
-	b=VzRkaDs21KXEf4hQS7VlaSJcfuuZSStgkdEixWhdD8KVNh8vr61PYlnYQ5jxavhrMwgE
-	 uvVUpLYM2BqwMVhH765kzJOcf79cHFt/D2ewxHX+rzpPw9WUskEJSHXunnIa2FXbC/be+
-	 axb5mYtHdwcPS+vhkp7cPhDuXbWLaddkte07TFR9oTyvIUnQEFSMw6VIRqBF7UUXWh+YH
-	 8XuU/VNhMKt6EO+KV70fpNGVl4jLmDo5RhmrICU7CcbkuX1eKQOj1Kju3cQZf91DAhmMB
-	 T0kFDirA2tI6r5OW4hSZGe1tJzw+4M78ErlLR8b/+0L7ogroYJ4YJqGnarsRYDMpX0A==
+	bh=ieGSt4A4SYT8kL4IR3gIAwfbbsk8LW30xZx8/OIRdRM=;
+	b=uof308aUtmI5kc/yUQ46q5Y6e3QSyWw0+EBIvT3zkGbpYkzo1NFv8zG493u5HAGb9kOH
+	 W3V6fkLo00U4k9wcBKjNi/yic1D/fYecNu6/RW2+MIrCeaMac7FbNTPejUKIn3hv57Hbk
+	 Zk5DUdEPV9qQOcQi1K0WiaKGxwK24Djgu/yOnViTWzTqIGxu9RBktj/5zCDJbvFOZqpro
+	 ydFeMnfuExnJTnEGDQSAhwWvcgXLMbNfDH272IXdnKXhdLXD+USt0rp9H5UQKtSFJylZs
+	 iTXQkh7FB65Ttx1ogFMn9zDCSOMdAaCSgsezc4tujvAqUUB66ekmuBC9bbkGlT3Qbog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Giqs4APg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IIfptwld;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A17606A699;
-	Wed,  9 Dec 2026 14:53:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 399A060A6F4E;
+	Wed,  9 Dec 2026 14:53:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Giqs4APg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1000C1F00A1B;
-	Wed,  9 Dec 2026 14:53:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IIfptwld
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8905F1F00A06;
+	Wed,  9 Dec 2026 14:53:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796827991;
-	bh=gQFTDlU1m2AU+vU1kheM09MCRej7LoUWokzqpTSdDXo=;
+	s=k20260515; t=1796827994;
+	bh=ieGSt4A4SYT8kL4IR3gIAwfbbsk8LW30xZx8/OIRdRM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Giqs4APgcXR4XIU1hvaC7RQIhcP9x44DjTMxhuIf4WHz5U1dITaBYRWHlfmKQuU41
-	 OeQ+ehDNKZyEr8DA+vuY2pLniy6IOn1aHe7wwu+oazJ8/5L3yjCQNBvVOTTOTeAUYf
-	 iyqKtzri7Uq7WKfFpck/O/bFifuakRIiIz4UvwBPZPsEJiC81PG1PZJt4Wz4f4mLks
-	 5d6LTp8B3JHX+MhaIL4/dqrbOuJSn7xO1E+H06WY7eUFPy6tqPkbWr2+1vqE0MPu71
-	 k/uEBqmkCsWgO8YnjTt9hbMohaR1T9z314yS6q9Lqcucr8sPYI5lyL4ythnWRnwDwJ
-	 Z3EDMFmwD8cZQ==
+	b=IIfptwldWzM51pdx2Q+nppp435koh2Nz2J/VnYPXraqi0otNhC725PCzJzZWruIxw
+	 q8BCLA2nSN9Filn2q4BEjbL0pv1YaAbiPmEVxuXb8y8aHGgEvlxQtQaXBkqhf7TJpi
+	 T5eP4kRBJBNuAIXf1F2CtO4hzrrLkdGEA18+R9MkDhncQh9R3SOXbxzrZ8sYQpoeov
+	 4ClJ7b0pdNimqmcK0LCpXpu7PrFRHTxpF/ciRjFXcmtjASnsKzJ9oh27Wpb53UHUn4
+	 u0gk7Hf7dBW/WAPMdg77j1NGEBHdKZlT8B/7siv6oecNPNgb0ixtBOkwHaClvaldWw
+	 lYgl74zZe2G+w==
 From: Christian Brauner <brauner@kernel.org>
-Date: Wed, 09 Dec 2026 15:51:48 +0100
-Subject: [PATCH RFC v3 05/26] perf: copy ioctl arguments without ctx->mutex
- held
+Date: Wed, 09 Dec 2026 15:51:49 +0100
+Subject: [PATCH RFC v3 06/26] selinux: close inherited files that can't be
+ replaced
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-work-exec-update_lock-v3-5-c581732d7247@kernel.org>
+Message-Id: <20261209-work-exec-update_lock-v3-6-c581732d7247@kernel.org>
 References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -66,173 +66,73 @@ Cc: Jann Horn <jannh@google.com>,
  selinux@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-mm@kvack.org, 
  linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
  David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org, 
+ "Serge Hallyn (AMD)" <sergeh@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4760; i=brauner@kernel.org;
- h=from:subject:message-id; bh=s9AUn9ZMsPhVy4Zli/JVtrTfjnci8XUq5U+zQsMgKWE=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWsaeZ0hFxHdvsf6oI8SvGFzThiZeFwBhGdcs
- NGCvNuGXz+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrGgAKCRCOsFbVPuyx
- LY9aD/992T34V/d/zEXKe864wMeSxSFJjv3EC3nEXbWIYRh2UMVO1xoQ9ykYZV+DZR9DxJltUVJ
- 45+E259YMW+7ZNivHbvnsyVoiELU5SJ1tC4FZRa0dZPz6sm1U9V9HrxN+P4e9i06tRcWti43TXw
- zFInwQCFWY7desd4sRNNR1flu0McDjA2b7VB84Q1nU10KIhjrrT54AZx013ac+uMSGaIUKIxeCP
- RMu7CNrYRVe1vNv14xesLvf8bEdw+/497hyoRis3esJhC5xNNPNaccP9BAlLqDbui3dKsFxMaBl
- CvMMELHGtnHvTOvFUBJUGtfl70iDr33QVIMG+xSR0vxhRGCBDXC3SpEl7X0QuozHEENRR4IMl8e
- sHh2AuHmxL4xoRAISP1NzXrv7vou9Bl0o8Hxkvv54/CzsWMJD7eNWlusFKje+YXPPpv3CrShxe/
- TB3kE9ZWw0/detaiX4pUeZkgIZaTleTGH9qdU3DE8OS6Edr1ePuyXo6PqxVRrjzNiTmkuIS0/FP
- uLMeqEu8uFv0tyMznfPNVLF4pkDSYPvrh2bLaQR+UwWztLR3byRej5cHsHELKe4cpPDQwVGYLqV
- 5rznpRa8wgwMM9mePSTutIYwxo16ri1ERJmI+8Ox6gEooycJiCdyzem8n97WkMn9Ms+hey9PAeY
- yl/SpezPPl2hzmQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1934; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=Ti7W5OTtHH6ud/ktLrd+rizsrYKY3OnDyDw6uy8LnL4=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWscm5qEBObsBrorqqxPwbfMF0Ocjv0bzxRVf
+ pKbQapb3dSJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrHAAKCRCOsFbVPuyx
+ LT9cEACo8SK5msvXJXnY6Vf/YSbtscmxQl5Z/bmPTJbXfRsSKlW6YqbOZmi24iXDHB0H08pnIck
+ hugRPZ9H3+vJVBG5xSvYEvMTmWFqhhhj1bcITrhxn1qtroerVuX5EwOQiFp9ee/xm7z8ycbaSvV
+ zf2ILzAeZgKkkSlDHEK7xyDGRoFXSopB+bcgd38zJ/p0ocok+IrWuCeJHs6yF5vE/so9CK81pRN
+ Rs5Z6XBu1dk8RLcg9rr1W4K+eN5Tp9694XwrddOYvXxmKrFW4y+or5NdU6jfvo6sAGLPsslxSQp
+ ZQpwZzVT4x7ZAC1ON+BAq2f7YEhnx4nyTgLLGrlrJ/2e489MZIAWX9a7zG717LDGWE//1/xoOgs
+ gsCqd6dmenXZ0iDkEcJ9rGE9y2DFRZ6NfTNqcQni2RQ7mE2rNAcH7ht/jbjJWHaCXM9Wz8tHnSG
+ MmA0nJIcldCm4JjeaMWDBBn2jAH7d4fZER3hg96uXNUI3W5rzAqDGwvPKbsHYpef+vDxOtBAliq
+ f5jdxEBwRq7WL0y6inVeEEHMQWFSLxQyC1wjxpW27rV7+muEX9ijTX2S7E90Jf40VWux44NdLaQ
+ q7k0LHVSoW51/CyZabr+7dSEswecLvNNxg3Z8+6+vKLuXSzIIo2CKd9uk8VoTE9rjbDWUGW1IrP
+ 43Qs3tHpWmWX63Q==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-perf_ioctl() calls _perf_ioctl() with the mutex of the event's context
-held and a number of commands access userspace from there:
+When an exec transitions to a new SID flush_unauthorized_files()
+replaces the inherited files the new SID isn't allowed to use with the
+null device. It uses replace_fd() for that and ignores the return value.
 
-- PERF_EVENT_IOC_PERIOD copies the period from userspace.
+replace_fd() refuses a file descriptor at or above RLIMIT_NOFILE. And a
+task can lower its own soft limit as it likes. So a task that sets
+RLIMIT_NOFILE to the number of a file descriptor right before the exec
+keeps that file open in the new image:
 
-- PERF_EVENT_IOC_ID copies the id to userspace.
+	fd = open(path, O_RDONLY);	/* 3 */
+	getrlimit(RLIMIT_NOFILE, &rl);
+	rl.rlim_cur = fd;
+	setrlimit(RLIMIT_NOFILE, &rl);
+	execve(...);
 
-- PERF_EVENT_IOC_QUERY_BPF copies the query from userspace and the ids
-  of the programs back.
+The new SID still can't read from the file as that is checked again on
+every use. But it holds on to the file and what isn't checked on use
+like lseek() works.
 
-- PERF_EVENT_IOC_MODIFY_ATTRIBUTES copies the attributes from userspace.
+Before commit ee97cd872d08 ("switch flush_unauthorized_files() to
+replace_fd()") the file was closed first and stayed closed if its file
+descriptor couldn't be allocated again. So close the file if it can't be
+replaced.
 
-This is the same problem as for read(). If one of them faults the mutex
-is held for as long as the fault takes and an exec of the task the event
-counts for hangs with exec_update_lock held:
-
-  locks held by perf-ioctl/217:
-   #0: (&ctx->mutex){+.+.}-{4:4}, at: perf_event_ctx_lock_nested+0x18f/0x360
-  locks held by exec-task/216:
-   #0: (&sig->cred_guard_mutex){+.+.}-{4:4}, at: bprm_execve+0xb7/0x1400
-   #1: (&sig->exec_update_lock){++++}-{4:4}, at: begin_new_exec+0xa4b/0x2df0
-   #2: (&ctx->mutex){+.+.}-{4:4}, at: perf_event_exec+0x17e/0xe40
-  locks held by stat-reader/218:
-   #0: (&p->lock){+.+.}-{4:4}, at: seq_read_iter+0xc5/0x1280
-   #1: (&sig->exec_update_lock){++++}-{4:4}, at: do_task_stat+0x13b/0x2870
-
-Copy what comes from userspace before the mutex is taken and what goes
-to userspace after it has been dropped.
-
-PERF_EVENT_IOC_QUERY_BPF doesn't need the mutex. The programs of a
-tracepoint are protected by bpf_event_mutex. So call
-perf_event_query_prog_array() before the mutex is taken.
-
-Fixes: 2e498d0a74e5 ("perf: Add support for event removal on exec")
+Fixes: ee97cd872d08 ("switch flush_unauthorized_files() to replace_fd()")
 Cc: stable@vger.kernel.org
+Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- kernel/events/core.c | 62 +++++++++++++++++++++++++++++++---------------------
- 1 file changed, 37 insertions(+), 25 deletions(-)
+ security/selinux/hooks.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 319bd0aed7d6..e98c32a96f8d 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -6650,10 +6650,16 @@ static int __perf_event_set_bpf_prog(struct perf_event *event,
- 				     struct bpf_prog *prog,
- 				     u64 bpf_cookie);
- 
-+/*
-+ * What perf_ioctl() gathers before it takes ctx->mutex and what it copies
-+ * back once it dropped it.
-+ */
- struct perf_ioctl_ctx {
- 	unsigned int cmd;
- 	unsigned long arg;
- 	struct list_head filters;
-+	u64 value;
-+	struct perf_event_attr attr;
- };
- 
- static long _perf_ioctl(struct perf_event *event, struct perf_ioctl_ctx *ctx)
-@@ -6681,22 +6687,11 @@ static long _perf_ioctl(struct perf_event *event, struct perf_ioctl_ctx *ctx)
- 		return _perf_event_refresh(event, arg);
- 
- 	case PERF_EVENT_IOC_PERIOD:
--	{
--		u64 value;
-+		return _perf_event_period(event, ctx->value);
- 
--		if (copy_from_user(&value, (u64 __user *)arg, sizeof(value)))
--			return -EFAULT;
--
--		return _perf_event_period(event, value);
--	}
- 	case PERF_EVENT_IOC_ID:
--	{
--		u64 id = primary_event_id(event);
--
--		if (copy_to_user((void __user *)arg, &id, sizeof(id)))
--			return -EFAULT;
-+		ctx->value = primary_event_id(event);
- 		return 0;
--	}
- 
- 	case PERF_EVENT_IOC_SET_OUTPUT:
- 	{
-@@ -6745,19 +6740,9 @@ static long _perf_ioctl(struct perf_event *event, struct perf_ioctl_ctx *ctx)
- 		return 0;
- 	}
- 
--	case PERF_EVENT_IOC_QUERY_BPF:
--		return perf_event_query_prog_array(event, (void __user *)arg);
--
--	case PERF_EVENT_IOC_MODIFY_ATTRIBUTES: {
--		struct perf_event_attr new_attr;
--		int err = perf_copy_attr((struct perf_event_attr __user *)arg,
--					 &new_attr);
--
--		if (err)
--			return err;
-+	case PERF_EVENT_IOC_MODIFY_ATTRIBUTES:
-+		return perf_event_modify_attr(event, &ctx->attr);
- 
--		return perf_event_modify_attr(event,  &new_attr);
--	}
- 	default:
- 		return -ENOTTY;
- 	}
-@@ -6827,12 +6812,39 @@ static long perf_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- 			return ret;
- 	}
- 
-+	/*
-+	 * A copy from or to userspace can sleep in a page fault. Don't hold
-+	 * ctx->mutex for it.
-+	 */
-+	switch (cmd) {
-+	case PERF_EVENT_IOC_PERIOD:
-+		if (copy_from_user(&ic.value, (u64 __user *)arg,
-+				   sizeof(ic.value)))
-+			return -EFAULT;
-+		break;
-+
-+	case PERF_EVENT_IOC_QUERY_BPF:
-+		/* Looks at the tracepoint's programs under bpf_event_mutex. */
-+		return perf_event_query_prog_array(event, (void __user *)arg);
-+
-+	case PERF_EVENT_IOC_MODIFY_ATTRIBUTES:
-+		ret = perf_copy_attr((struct perf_event_attr __user *)arg,
-+				     &ic.attr);
-+		if (ret)
-+			return ret;
-+		break;
-+	}
-+
- 	ctx = perf_event_ctx_lock(event);
- 	ret = _perf_ioctl(event, &ic);
- 	perf_event_ctx_unlock(event, ctx);
- 
- 	free_filters_list(&ic.filters);
- 
-+	if (!ret && cmd == PERF_EVENT_IOC_ID &&
-+	    copy_to_user((void __user *)arg, &ic.value, sizeof(ic.value)))
-+		return -EFAULT;
-+
- 	return ret;
- }
- 
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index 5f6a81868341..ebad9760038b 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -2523,7 +2523,9 @@ static inline void flush_unauthorized_files(const struct cred *cred,
+ 		devnull = NULL;
+ 	/* replace all the matching ones with this */
+ 	do {
+-		replace_fd(n - 1, devnull, 0);
++		/* replace_fd() fails for an fd at or above RLIMIT_NOFILE. */
++		if (replace_fd(n - 1, devnull, 0) < 0)
++			close_fd(n - 1);
+ 	} while ((n = iterate_fd(files, n, match_file, cred)) != 0);
+ 	if (devnull)
+ 		fput(devnull);
 
 -- 
 2.53.0
