@@ -1,68 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796791028;
-	b=rkIZSjZXOclD2zHFZEefuyPQ54awNTolHu/jKQ23e5rrA9Vmai9j0+HU0gnoeu5qFVT7
-	 SGNnSAisAyLcfvd8E0VlMXLS9Hs1LpIwPYJHqrUcbp8lYWR/xYNcNS/UdA+eq+vugaTvF
-	 1Og7Kz8GjnPl3ilgn0iwXWg77cnmIqFPWaEB2xJWfwQpp4wGW14s0Quj3apWZGLMAEigS
-	 JoFakrfA5nTPc+1lnXcxtAOBKrwbD0Zd4aR9osbtHJ4VgohNnqX9+vaCYrAD4kul0YUz4
-	 OF7V/D4mYM78DPgja3TfkXnr44uC4dZyKAV5Lhl16l3ptmJtZGS4N90jrpD9oo5qg8A==
+	t=1796795389;
+	b=zhiy0+9yGslQcIrbbTpw0/N5/8Hw+z8RhU+orYbpG7soJIGrGapQ7d5b05/28RGXtJ2O
+	 1WlnNLLBu3krq3cH4DMZ2pQooTdNmEDA8u2xZHy1SzMoDmXdGXltQjVvIOqfNDl0EPMND
+	 snF2iWR2Rpl6Lq/a+GOc+7wG3RZXeq1C5oqGcnUOthL0VcbmCSFaf9x2VeBMzvdSoncpf
+	 OVE72YMb/mqFBdY3XElLhZoiBnEUs01bfkxH/HNuYNcFnDJcMK1M6AOa+/yCB1AaiHoa+
+	 GReEm8xYVf3aufv3hbF//7qeDo1sQI/pu6ONr4SAWmkFtD0/6AHkkI2mdHGqA7FlJow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796791028;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=uFI5Qb/eS2WgpUrO5ijWiImPZquAMe9Llk4e7jas4Fs=;
-	b=0ACL+Kb3I1SEKpG1FLnKryMfGssbAktavXhKm/PqmLBrmXhLk6rbabF8ujZ1b1/YCDtt
-	 woR4U5aOTMvb9Kw8ga76KpR/Uctu2HQKRyLsiZKBtRqeubUU68SBKqspJUt3tui/3v7Ba
-	 DPHWfchfeKcdesL4O6XloOl+3jZgdX+K4d2H7D0Dg/PGk/zsM4gt7ihWLsNu2PtPWiIXI
-	 61A54I7p+DVSsCbtCXO2iGQ7Ohe4s09X1pFou7KImZa4jzckbMOQY8qspEc293CG1xfWO
-	 NPc102iV8I15Zj1bW2M3IunKF03GdyOOV0ui9okRjvP8fapGVo3R+GWcQSR13qPg93g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795389;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=dWXzdyD5P7o6YY2HOnXa13jDK9zR/18fPzyOw4ScQdk=;
+	b=tTeFdWok9DiX9Uy1nJ/EyMsEKpS5HClMODn9wLc4TOsOrpanTVMCaHaeR64Af6zwDtIi
+	 wpKph2vR56tvDHuypHF3J6o6Yjj6FpY3XIMR+SMhRkwzQeF9Z2oUmCCriN4tg0gqFmTWC
+	 ws56TqhQ911/0wRP8fHez+7l5HA8l+ACeEojtiimQ80CprIY6NNpZhthNjroZ+reXOtar
+	 KSGzz/a9xe8U/Bmk33kZzHD/k4MTKWzu1c5CDIquKfTfiMiT/5kzhNLnKPXqajvsQqnLf
+	 DTQOrEajVWr5In/qx0sEEnw90gzlR3fhDAlCiPg5xq9OOcqMdqyr7fhAPiLfjKrtoiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BXJ5XQz6;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qnli1AH8;
+	arc=none smtp.remote-ip=74.125.224.135
+Received: from mail-yx2-f7.google.com (mail-yx2-f7.google.com [74.125.224.135])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 167C8606A31D;
-	Wed,  9 Dec 2026 04:37:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 167C8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B95E606A688
+	for <linux-perf-users@vger.kernel.org>; Wed,  9 Dec 2026 05:49:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B95E606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BXJ5XQz6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796791028; x=1828327028;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=TZ8zPlka8/+vuSphVuniCqRGl4kRlzY0Pg9f1JqhKJg=;
-  b=BXJ5XQz6XuNij9uLiVVx3uYtvFXftBUXtrSvcA8yZEau45yLMiQFwyR0
-   yj13PQorg9gROnedj8h9NXTwj39GenBcfDbt4ap4ANaTHkPYAK6/Js4a9
-   76o1EvUug4Emy+HQqGltwt7Dsp7Ln257waLkNESc2bBKHwNf57B+U42Us
-   Y4rgJuwW5zEoRegr+hkDOl5yMd/Cb1tJXUWy7JXAX59VnPOKTuFKxFGlo
-   8mvhqBeUocDU62r5GKM0ovFwTYCMZ2iua9IVVe8udyNWVy7dAJamSR1Vb
-   1p2FrjtcTGkltWSLoqeWLpnusn9qIzI2jQfSPOIQm33idt+QtVtnoERw9
-   w==;
-X-CSE-ConnectionGUID: oLybagytQT6reXeXaL9V/Q==
-X-CSE-MsgGUID: T6w9lGikQ52dMpGBNnmvNg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="73290"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="73290"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 20:37:07 -0800
-X-CSE-ConnectionGUID: +mTniKSrSj68XXzLnV97xg==
-X-CSE-MsgGUID: OVPwC56LQGim5w6YCKjLZA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15769632"
-Received: from ajhalani-mobl1.amr.corp.intel.com (HELO [10.246.154.204]) ([10.246.154.204])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 20:37:06 -0800
-Message-ID: <4f13729a-5695-47fe-b031-a3e121a090b2@intel.com>
-Date: Tue, 8 Dec 2026 22:37:06 -0600
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qnli1AH8
+Received: by mail-yx2-f7.google.com with SMTP id 956f58d0204a3-67a3d39e403so165353d50.1
+        for <linux-perf-users@vger.kernel.org>; Tue, 08 Dec 2026 21:49:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796795388; x=1797400188; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dWXzdyD5P7o6YY2HOnXa13jDK9zR/18fPzyOw4ScQdk=;
+        b=qnli1AH8yvTirX9mZ5/TdJDPyiF8psNAIL+ZBiqk8pC3Ji6fOU7Qq/pvcgyPyxn2h6
+         ZJ63ZtZDPYFrH1ce91CZZbC2m3edbLhg5V0+gYyNpXL2e6WIVSnTVjsTxNWkzZYNc8h5
+         Fz2r6DeJiksQCNZqjBQXREy9RPfC1i46oovUEqDtkmVQVMvp/0JoFYogpU5QKvwam+VP
+         JSyqhumIBpkuQRzFXfwZsrIbbX8IabiX7vxNvgDOnprcAC+2swDHbS4gzGwLOLKMhOtd
+         j/CnOu8OP1hqFpcnu2vYHbu9XWyix/FdDJWc1OldosS/EhCeGxOhNwlhhGs5LRWQPIVU
+         8v3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796795388; x=1797400188;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dWXzdyD5P7o6YY2HOnXa13jDK9zR/18fPzyOw4ScQdk=;
+        b=RDDKchMkcyNxXwyXP5Wln7JjvAbp47vXJvhHnLr3Cm1f8yoR08m5v0iG9+ACO0Mp9n
+         HyDDArOQt/miTQzdPcJmLkxK9KRySm6oQL48IKfVtWbixTFFuQQdrs849640HIEURyvS
+         mkAEUjL+kN521E+SX3v7Pj5nwBtl3MSDCx/+kZ8smk5WEw516XccD7ZHBtCSvWL+sgsi
+         JHSEoE7rbTZeEREoROK5bXJGhBCaEvzxYYw1xXT9Kxi2ufteAIwM/xpjweKr4VS87zkF
+         IGndIdZ9TyaVuiKLPo5NWmtQeZyMrUbJpCGqo8YuD0wxFpoSkZCIKBCVIvsub/dG48Jo
+         hRaA==
+X-Forwarded-Encrypted: i=1; AL+hErFo0Mcii4hJZZKS7BW0LyUYZFV1ZXXhGfuIJT6gjQixgZ6MwcDruZGOUrTxhrw6l6TxNMuDpb3+HGqjpQ43ABk0@vger.kernel.org
+X-Gm-Message-State: APuU4Z97qQMi8CTTDhvu/LoV2JQ8qPFEAFvrgupPhmx5YQhdFg98xcwd
+	iXIzTn7I2p3TMtl8BGXSddRvBF1SkN39rVQEL17yLTiC1tU8cT64yCg=
+X-Gm-Gg: AZFdTZeHtU3R78JkzhW9Yuk71ie3G6ovXgOeoYtCfKhVQ0g5yLIQ/lYa7+DaemVatIJ
+	Kz2OLAlZ+AXzb9B8GLvFweykzVpWOBvyN8OZugDlmYoY7i2kxgTb2gVjjVjoPRKTyuPMMc5BmpY
+	+11J7HawsTVTS6RcyIpMPpRrIwq1ouy/VHn6QrHSJd+hY+lTkxdHIG0Stu0Ts1F2XjAtYF+qb+X
+	sLtgJTQ2CLjRjiNKcEX/1w4TANSvMKUdYFj2s47bBeHSQ6n6pNOzJLTfoIY+OESZUqXZW7I695K
+	XDAy/MlNlR9i8FPZOkazkeds1hjcWjwsdgg4/MouEgB4m995NT/AY7HJ1k/AD1U1dMCG6u4YERl
+	ggG2JZA8ef468qAe7hTg8t1ckqzvrli9QmrDIbRPEKJFwShoJwu1GMHwO5UZ0pLlkIywmVz9G1v
+	lzkH8ayRBJl9A5GMMaTY8gsU7IvDgLVblH5v5Ta2gzBtCxmXj4AsDdmtqHGBEON/OP/egQncgHc
+	C8xoEUF4rdVat9wKYF/fFj46SpAaL0eReVJs3cFFHTi4oIWMuCB3NbsUe0eeGWiVmkyZ6SbVuLo
+	hI1BKToVKqYJgfdKupBB6ESTJcc0h+dMya/utdKdsBROnzpGL8a2FBwqPqesfs2YIZP/22HOUw=
+	=
+X-Received: by 2002:a05:690e:1384:b0:67b:f394:1d40 with SMTP id 956f58d0204a3-6802dafa646mr683851d50.50.1796795388220;
+        Tue, 08 Dec 2026 21:49:48 -0800 (PST)
+Received: from localhost.localdomain ([2600:1700:4577:1050:bc48:7892:6a13:5891])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cb138besm879658d50.22.2026.12.08.21.49.46
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 08 Dec 2026 21:49:47 -0800 (PST)
+From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+To: David Rientjes <rientjes@google.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Kunwu Chan <kunwu.chan@gmail.com>,
+	SJ Park <sj@kernel.org>
+Cc: Fan Ni <nifan.cxl@gmail.com>,
+	Frank van der Linden <fvdl@google.com>,
+	Gregory Price <gourry@gourry.net>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Raghavendra K T <rkodsara@amd.com>,
+	Bharata B Rao <bharata@amd.com>,
+	Wei Xu <weixugc@google.com>,
+	Xuezheng Chu <xuezhengchu@huawei.com>,
+	Yiannis Nikolakopoulos <yiannis@zptcorp.com>,
+	Zi Yan <ziy@nvidia.com>,
+	Lian Wang <lianux.mm@gmail.com>,
+	linux-mm@kvack.org,
+	linux-cxl@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	damon@lists.linux.dev
+Subject: Re: [Linux Memory Hotness and Promotion] Notes from December 3, 2026
+Date: Tue,  8 Dec 2026 21:49:44 -0800
+Message-ID: <20261209054944.88433-1-ravis.opensrc@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <d229982e-2d9e-6a05-daea-935c39ecb350@google.com>
+References: <d229982e-2d9e-6a05-daea-935c39ecb350@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -72,64 +115,39 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 12/12] perf/x86/intel/uncore: Fix DMR IMC threshold field
-To: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>,
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
-Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org
-References: <20261205032253.258646-1-zide.chen@intel.com>
- <20261205032253.258646-13-zide.chen@intel.com>
- <a4e1d33a-440e-4028-b25a-710b4287c3ee@linux.intel.com>
- <cbafecb7-bc64-423e-bd65-b96c90d1e9b1@intel.com>
- <a348a7c2-d368-4e2a-b61f-8bc48f598e1b@linux.intel.com>
-Content-Language: en-US
-From: "Chen, Zide" <zide.chen@intel.com>
-In-Reply-To: <a348a7c2-d368-4e2a-b61f-8bc48f598e1b@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+On Fri, 4 Dec 2026 16:11:12 -0800, David Rientjes wrote:
+> Davidlohr provided an update on integrating the CHMU driver with
+> DAMON, noting that the CXL portion is complete.
 
+Hi all,
 
-On 12/8/2026 5:56 PM, Mi, Dapeng wrote:
-> 
-> On 12/9/2026 1:01 AM, Chen, Zide wrote:
->>
->> On 12/8/2026 2:54 AM, Mi, Dapeng wrote:
->>> On 12/5/2026 11:22 AM, Zide Chen wrote:
->>>> The DMR IMC threshold format (RES_THRESHOLD, EDS 23.3.51) should be
->>>> a 9-bit field spanning bits 24-32. Currently it is defined as thresh10,
->>>> erroneously overlapping bit 23 (inv).
->>>>
->>>> Fix this by defining thresh9_3 (config:24-32) and setting
->>>> event_mask_ext so that bit 32 is not masked off by perf.
->>>>
->>>> This is a user-visible change to the sysfs format ABI: the "thresh"
->>>> attribute changes from "config:23-32" to "config:24-32".
->>> It looks there is an extra change to set event_mask_ext, but the change log
->>> doesn't mention it. Is it intended?
->> Yes, setting event_mask_ext ensures that bit 32 is not masked out from
->> the userspace configuration. Additionally, it serves as an indication
->> that this uncore type supports a 64-bit counter configuration register.
->>
->> This is actually mentioned in the second paragraph of the commit message.
-> 
-> I'm confusing, thresh9_3 is bits[32:24] and the event_mask_ext is bit 32,
-> won't they be overlapped? 
+Two questions before the next meeting, so hardware-sampler work
+converges on one shape rather than branches.
 
-Originally thresh10 was defined as "config:23-32", where bit 23
-conflicted with "inv" (config:23).
+- Davidlohr, Jonathan: in the CHMU driver you plan to post, does it
+  still deliver its records through a perf AUX buffer, as Jonathan's
+  driver does [1], or does it move to a different interface? With a
+  port of [1], Kunwu and Lian's perf AUX API [3] and Kunwu's DAMON
+  AUX backend [6] on top of my DAMON series [2], the reference in
+  [4] already delivers CHMU records to DAMON through perf AUX.
+  [4] combines those pieces in one kernel tree with QEMU CHMU
+  emulation, as a reference the two shapes can be compared against.
 
-Changing it to thresh9_3 ("config:24-32") resolves that conflict.
+- SJ: your plan leaves AMD IBS, Intel PEBS and ARM SPE to milestone
+  3 [5]. The user-report series [7] has now landed in mm-unstable.
+  Your guidance would help us plan: should the hardware sampler
+  work (CHMU, IBS, PEBS and SPE) wait for milestone 1 to land, or
+  continue in parallel?
 
-event_mask_ext (0x1) represents bit 32, and is to ensure that bit 32 is
-not masked out from the userspace configuration:
+Thanks,
+Ravi
 
-    hwc->config = event->attr.config &
-                  (event_mask | ((u64)event_mask_ext << 32));
-
+[1] https://lore.kernel.org/linux-cxl/20241121101845.1815660-1-Jonathan.Cameron@huawei.com/
+[2] https://lore.kernel.org/20261005-damon-perf-rfc-v3-send-2026-10-03-v4-0-b03452e137f3@gmail.com/
+[3] https://lore.kernel.org/linux-perf-users/20261009160010.1829642-1-kunwu.chan@gmail.com/
+[4] https://github.com/ravis-opensrc/CXL-CHMU
+[5] https://lore.kernel.org/20261115205305.99823-1-sj@kernel.org/
+[6] https://lore.kernel.org/damon/20260816142222.689624-1-kunwu.chan@linux.dev/
+[7] https://lore.kernel.org/20261124153636.91854-1-sj@kernel.org/
