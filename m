@@ -1,59 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836507;
-	b=heVqH2HryXrPJ+pKWB9Np4uxLgaPWx41lcTnu0qQi3i/XbR/HK3BSFyNaFtR76Z2hQJQ
-	 lfyUXTCyb2ClH+TXqSlygmdMkmk/z+JQdMdNfJuznN8WlxHAdCCw0yOE2nhWX3r2jy7+g
-	 Nz6n7Oxk/1adgAgP7x53rmVx9SbtvZ2Q+29TgPNpMYPIs9x0eKQkLI8OUZNfAHGfHWIRc
-	 gbM9tTuv/9d22ju3WU11sLj0nd+9ZQQcwJ5YjFdSnrXp0NifVI6KnFPtuS/lbNYfoGHVg
-	 ElnPg4YKvVxIa/N07OO7V2YYdvBhRtK7O75Lz+E+K75aTRQejq3mTU6LZvvPtpB2oIA==
+	t=1796836655;
+	b=OJ1aiz0KYrdhSrI6Fvg1HOJFjrs0PHBQcsIvnEZMV15aoxJOutBgUth/9p3zuDgr5i6r
+	 weGrNi4ptd2ddP1sTOotMjCi5rXLoo0Qi/oEdpKqHtDOHT3ztvOD18Yt8ucp4W64vHKNA
+	 8VnBHAimVVEqjjUDuLD16CB05NyGsThFbIeW+tW+pw+2QbLNzpeAuOLCUgs7okzOLmCw4
+	 SJI9W8WivH62dJV7o69riuEnjxstu1aoyVhVBH6QN6YTrdq9E3yQLhOrTv+ZgqUltzuVP
+	 RAhiurOvLzWy3JniTIj58REvRpq2EujHXgnLHVgTCubpTao+s1gK/EPSbxUd7lqvSFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836507;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bMYV3olLvTHhHG7kts0rpEglH8vlBNHzl8KB0kF/ZIo=;
-	b=WBXTKY+SOYfjD81o2+tpUlDWZOPPF3lhYf+t1MGsN45MOij4oSVmJ/fzJn5i/RadDQUa
-	 0FK7d8iuD+NKDL14YYyTIK1WbHjBSQo01UY09fW7PM1Oo5Fc8xO1n9dI4xYzS6ahQRvdg
-	 yVEMrb6X5z005iy9O06X2zRI1ZFYyDlaD6EKyXzeXVKItemUz9jOkVDyt4PgXLgZ3Jx5F
-	 G+WhRwXDL6LeZDTpn/2LfMdTdhlBsnIJCRg52qS1yNl9Wu3ikvZ11NmfXyZIJNVlFM88g
-	 5wrptT1bGBKWSSDGcm3R3nl9DsvZbl88J5M2BPRvsq8vAuEdgIP3nu5T7q6hwO+kHwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836655;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=6IHCdjTs7Rx8nFuqDnxt9BvDlmyETU0RW+MMLaAuaFQ=;
+	b=d3z9FytpdMeNoHEAZ4FT4T1FIA5h6XBSKz5LIc1+zxMjJXCcuSeXB3ndXFVuJhxBcAHz
+	 YG5EtI2rpAiZ6CvHZV+WQd5tEHQDlPMAxti4ygLKEBz2XDlO3uHooQXuDhQ0fEtpQg6Vs
+	 F3Mxrm9W6kbypnX6mnMOepuKQ3q/xslGJiX9AHaIrPGpJkRyEsCboMcYVB7cM5JbNDd+p
+	 wJ53/BMD6VHX1yCNF1RpKzAcTgZExDSutRKOjifY+JCD6GUwLVrmFfw1jdGXR/ute0Xwx
+	 HaUJaKdVvfToADvhnsf7S0iorXOjoFLHSGQfbvGR0AXmnoU4AvYvGVR4ksVtusSJZVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaV8RG8w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQMm0KNc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5343606A334;
-	Wed,  9 Dec 2026 17:15:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B41606A31D;
+	Wed,  9 Dec 2026 17:17:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaV8RG8w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84E421F0092B;
-	Wed,  9 Dec 2026 17:15:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQMm0KNc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8423B1F00A04;
+	Wed,  9 Dec 2026 17:17:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836507;
-	bh=bMYV3olLvTHhHG7kts0rpEglH8vlBNHzl8KB0kF/ZIo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UaV8RG8wIgmdfLZLAsn1kJZpj6Ui7dZzb1CRc97xy+6nZY/w0xiMIjeUYL5XbUrrR
-	 kZF3XZnUmykECd5rCEAJ3UwV8eIqgRVso36UB7ZbCShfcI1+915VsEoc5LfQdOOEpF
-	 Mowo7UCdqHE2YTTV0m/D55spa917E2Hz2IYTdO+kbhE1BPauXbUhJ16qgnndHp5vo8
-	 svta4/Nm6iszdbS0lPshtTDaifahChXg1hdFp1viXgT2P3a9BMOQ/d1i+Jkn60SWtH
-	 8dB+Deo4JLIEAE+2tdnDBB57utdc+0O+vLAF1SQsAGM6dJht9erLh3M+ItWjz2N8+L
-	 HBwV1u6JE6viw==
-Date: Wed, 9 Dec 2026 18:15:02 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Jann Horn <jannh@google.com>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
-	linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, 
-	Kees Cook <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, 
-	apparmor@lists.ubuntu.com, David Hildenbrand <david@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>
-Subject: Re: [PATCH RFC v3 17/26] selinux: detach the controlling terminal
- without exec_update_lock held
-Message-ID: <20261209-seepferdchen-modular-villa-239058781bbb@brauner>
-References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
- <20261209-work-exec-update_lock-v3-17-c581732d7247@kernel.org>
- <sashiko-outbox-259034@kernel.org>
+	s=k20260515; t=1796836655;
+	bh=6IHCdjTs7Rx8nFuqDnxt9BvDlmyETU0RW+MMLaAuaFQ=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=YQMm0KNc+uvH5FvkqCCaE3bJeqznxph5+9PIlrzmWcOYhtKQqVta9XCji3jMi4dFD
+	 YcFgYwvvVg8XTIt5KYXUoH//Eepel2JmTLc5iWpoLmJnFxADX9YtWya7niXXzVap8Q
+	 bNQDGDkL1UX/9LMK85LdstXq1lucw8sedf20DO9LM9rwm0mOvWClBPxqsF7MKFZgny
+	 /D7zKlrHfzp0WAEXkFhPh+OqZWJDY31lv3LQEl2HiyH/kZC7bI5oOR+kzo3mPQJT3g
+	 aSIFjXC/gkWh4R68AxmRbl+Z4+zGtsiJvmhaKZvpZG/kqzZUCzR9JoCZ5VmL2Fp5Mq
+	 N+wZlbuQn9ZNg==
+Content-Type: multipart/mixed; boundary="===============0761648592483735517=="
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -63,14 +49,94 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-259034@kernel.org>
+Message-Id: <bebae30ad1c86873b94ff81f011ae4da1a01773077e26f3f6c1389be73d16dac@mail.kernel.org>
+In-Reply-To: <20261209163830.476066-4-jthoughton@google.com>
+References: <20261209163830.476066-4-jthoughton@google.com>
+Subject: Re: [PATCH v3 3/9] bpf: Fail sleepable user copy helpers when current->mm is NULL
+From: bot+bpf-ci@kernel.org
+To: jthoughton@google.com,akpm@linux-foundation.org,viro@zeniv.linux.org.uk,arnd@arndb.de
+Cc: seanjc@google.com,pbonzini@redhat.com,jmattson@google.com,axboe@kernel.dk,chleroy@kernel.org,david.laight.linux@gmail.com,david@kernel.org,chris@zankel.net,jcmvbkbc@gmail.com,dinguyen@kernel.org,schuster.simon@siemens-energy.com,dsterba@suse.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,kpsingh@kernel.org,matt@bobrowski.net,peterz@infradead.org,mingo@redhat.com,acme@kernel.org,namhyung@kernel.org,rostedt@goodmis.org,mhiramat@kernel.org,linux-mm@kvack.org,linux-fsdevel@vger.kernel.org,linux-block@vger.kernel.org,linux-btrfs@vger.kernel.org,bpf@vger.kernel.org,linux-trace-kernel@vger.kernel.org,linux-perf-users@vger.kernel.org,linux-kernel@vger.kernel.org,kvm@vger.kernel.org,io-uring@vger.kernel.org,jthoughton@google.com,stable@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed,  9 Dec 2026 17:17:34 +0000 (UTC)
 
-On Wed, Dec 09, 2026 at 03:22:21PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: High]
-> Can calling no_tty_detach() at the end of selinux_bprm_committed_creds()
-> allow an unauthorized controlling tty to deliver signals that survive the
-> PROCESS__SIGINH flush?
+--===============0761648592483735517==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Moved up.
+> bpf: Fail sleepable user copy helpers when current->mm is NULL
+
+TL;DR: Behaviour question: with current->mm NULL, bpf_copy_from_user() and the
+dynptr variant may now return -EFAULT for zero-length copies instead of 0,
+unlike the _str and task variants. Not memory unsafety, but the patch is Cc:
+stable.
+
+> diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+> --- a/kernel/bpf/helpers.c
+> +++ b/kernel/bpf/helpers.c
+
+[ ... ]
+
+> @@ -664,7 +664,11 @@ const struct bpf_func_proto bpf_event_output_data_proto =  {
+>  BPF_CALL_3(bpf_copy_from_user, void *, dst, u32, size,
+>  	   const void __user *, user_ptr)
+>  {
+> -	int ret = copy_from_user(dst, user_ptr, size);
+> +	int ret = -EFAULT;
+> +
+> +	/* Sleepable programs may run without an mm, e.g. on kernel threads. */
+> +	if (likely(current->mm))
+> +		ret = copy_from_user(dst, user_ptr, size);
+>  
+>  	if (unlikely(ret)) {
+>  		memset(dst, 0, size);
+
+Does this change the result of a zero-length copy when current->mm is NULL?
+
+bpf_copy_from_user_proto declares the size argument as ARG_MEM_SIZE_OR_ZERO,
+so the verifier accepts size == 0.  Before this patch, a call such as
+bpf_copy_from_user(dst, 0, ptr) from a bpf_wq callback running in a kworker
+reached copy_from_user(dst, ptr, 0), which returns 0.  Now ret stays
+-EFAULT and the helper returns -EFAULT.
+
+The dynptr path behaves the same way:
+
+kernel/trace/bpf_trace.c:copy_user_data_sleepable() {
+    if (!tsk) { /* Read from the current task */
+        if (unlikely(!current->mm))
+            return -EFAULT;
+    ...
+}
+
+so bpf_copy_from_user_dynptr(dptr, off, 0, ptr) now returns -EFAULT without
+an mm, even though bpf_dynptr_slice_rdwr(dptr, off, NULL, 0) hands back a
+slice and the copy size is 0.
+
+The zero-length result now depends on which variant is called:
+
+- bpf_copy_from_user_str() checks "if (unlikely(!dst__sz)) return 0;"
+  before the new mm check.
+- copy_user_str_sleepable() checks "if (unlikely(size == 0)) return 0;"
+  before its new branch.
+- bpf_copy_from_user_task() returns 0 for !size before it looks at the mm.
+- The tsk branch of copy_user_data_sleepable() returns 0 for size 0
+  without an mm, because access_process_vm() returns 0, which equals
+  size.
+
+This is an edge-case change in the return value, not memory unsafety, but
+the patch is Cc: stable.  Would it make sense to do the size == 0 early
+return before the mm check in these two places?  That would keep the old
+result for them, and it would also avoid the warning that the later uaccess
+patch in this series would trigger if a zero-length copy reached
+copy_from_user() without an mm:
+
+ba06d4e01a1a ("uaccess: Refuse and warn on user copies when current->mm is NULL")
+
+No later commit in the range 322f85d41002..1efb8e5831e0 changes this.
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48354561412
+--===============0761648592483735517==--
