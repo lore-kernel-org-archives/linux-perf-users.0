@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796846308;
-	b=ukflCSFCIJH+J+17G/yNC1GW4RnlvZGMN3Uo/kIA8Wm8wv0ZezLZKD+IO+5nElPkwGbJ
-	 +FrDQUgLwxNbrW3LxZ8Iy0N3aC138dmVpJeIQ5VKDH9UNG49sArhfuwTrX698aNj4LES8
-	 sl6QHLx4ZlfzSSDq2sPIx5esr0lvPVhY6nKD78LpeotYzb9bon+PWq83U1WGPEgs/Xw83
-	 /9udZr2gUZS98vV7K55HpC28xsKQtivAa4gPv7G8M24MHhwESGrx1ixVT4OsUvQOS9sBh
-	 JesHh2xSEineWADNvLpZFPBEtEiazbmI0F69F5vosUfoRxHhOY9UiY8WqaD6qYi6Yiw==
+	t=1796846962;
+	b=tCruWQLJrLj4KPsrXJOOjnINXJXsz4yn9JT49jHRvvo5cayJwcCekL9Xgw/xFR2KIZeL
+	 69CwPn+D5OoDU7x0YAcWLtzMKff4UaVS9i2eCnl+6AUpe+QRFF8vp4gLL2cq9+8t5t/fg
+	 x2M24Xk0SfZoE7I+d/yMvm8GzI+JiVNIZ3Xb1PBY+EDygMMuQjFN2d/nyuGbk+Qxg24we
+	 YNjpg5Qu0+DgXfNecbhDmTBzyGyLYIR8SQeURDgO5lvbCqyJvBXUOdWRrcoZBheu6u8NT
+	 chkOKNsZNrfDnQwWDDtdNg5cFqhxRb8tpQP1rEQixyxtlghTKAc/GM+qNohZRaLMvrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846308;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=/RwwEHWPuEuDEOoS/+mEidOLrdGOEY5WCEhOZipUiFY=;
-	b=cpb0sh1J8pXQhCHfxVnBCwEwQdOfY2MGAWR+t12A0PepD7E9fvz6xcU5s3lJGL7HEOPk
-	 XRTzbZTLonZ16xQ9+T2LZUO5pTnjaxpKnrRPttWznk5sQQ0shtactptC6/k1MkrCllOOr
-	 7941HwIzIDQoVwphdgoItJOM9oax001DXtyFDgYvgw7uj5UOOLpiOrWQzktvxNEb0YeKP
-	 tTgxbcROyDa232ZqXE49QLd8eKNxcbTyTJOwCsw/1x6IA77r3BrTXyXsjgNLvCz3rjHFO
-	 Rg7tzVSHZbN8r+7Lum3AvlWviF0wfCcUXPIWFQOQCoQRO/qo+0VYBjRV/qnVuAQsvaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796846962;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=2cVn1dse8Z6G+gtkR0bRzmV122zmehLosFr5bf147+U=;
+	b=sQeI2SJ8kJPZal0OKjjuu40jJL2TbgDcCPIALXf2OTnmzXyB/KiIN82Ry/xW/vNRcWI+
+	 0rF2O7M0tghmPpwl2oAOSRVr7VV3szVsUWDpSAMNw9yVS071MVR98BMPezFKN4GJSpXuY
+	 d9/cpfmZox8MahOQMhlABEdrPp01Rd2dgb2QY/mszT25c2KBpB+Y+s98pTB5ko5DU6xiv
+	 mkCn8sL5eRs9ZNOII+KZa6oM27ZLi8KlY/n353f60s2zfqo096tGrQUkhJGJdOZSVo7PQ
+	 HxLbWTAPpS2x6BwoYF3eaBBUAoX+QauF6p5jYtcU3cwjnn06ftqJrvohU05iyoidjZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iNYlFGUJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsUEbzUa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04B6A606A323;
-	Wed,  9 Dec 2026 19:58:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BAE6606A31D
+	for <linux-perf-users@vger.kernel.org>; Wed,  9 Dec 2026 20:09:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iNYlFGUJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0626E1F00A07;
-	Wed,  9 Dec 2026 19:58:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsUEbzUa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B43C61F0092B;
+	Wed,  9 Dec 2026 20:09:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796846307;
-	bh=/RwwEHWPuEuDEOoS/+mEidOLrdGOEY5WCEhOZipUiFY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iNYlFGUJbPhpm3sgBd42dEIlXtBpZ9dTqV1UJruHd3k4YwA7fwtsq3GRGTpRok39F
-	 UGhsN6rR+/T8pIsdekCbgjSf310DnVKVC/4a8/Lrtnx0X1RlFYX0MltSezcrvsXN5V
-	 hzXpZJ9Ghq7m86PPCJZUrFy3+7PHtFqOGAKEM7pAfiQqJ3V9zREzVsl87z7X2FgBpR
-	 hsQQ+SMmgipE2g0qteQkFeF6Xg0yLcjeGWg1qXHMMHL02zw9ITUP+W5/qatcqZoKOH
-	 ZmXsoEU3SQ8VLfotLmoFXP2SLL6P3lwcBhxVPh/lQF91CRD/F3JxjVilPvSY/9gLKL
-	 pWpXiVGwDxb8Q==
-From: Arnaldo Carvalho de Melo <acme@kernel.org>
-To: Namhyung Kim <namhyung@kernel.org>
-Cc: Ingo Molnar <mingo@kernel.org>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	James Clark <james.clark@linaro.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Clark Williams <williams@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>
-Subject: [PATCH v8 5/5] perf annotate-data: Print the data type cache lookups
-Date: Wed,  9 Dec 2026 16:58:05 -0300
-Message-ID: <20261209195805.31443-6-acme@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209195805.31443-1-acme@kernel.org>
+	s=k20260515; t=1796846961;
+	bh=2cVn1dse8Z6G+gtkR0bRzmV122zmehLosFr5bf147+U=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hsUEbzUas0fm6SK7qirro6it0LaGlCWYqLl53YR0chnEGNMmiM5k5TDBoAmJRRcce
+	 LsjTVjvPO4IvRI38Gx5Xn+N4InhDS61I7Bi1us5J8iaEy7X84t7JfRqudDOoDa8GCS
+	 g7nqKvlb3il29fBqI+lD/BS6Zp5WkfWTP7ik4qPkUwCqj5jz8nzr5nrr4sIdQm1/v1
+	 YpNXiZx5oTrZt8NksNRhh6aECle37rhhkhdLH2q6uqAPDfryEVUlN5ReX2f3hBzmK4
+	 2M7aZUbZ0Cu8dxhCycSbSIrLFhNsuKy1w1Ect5K5lPJvzwE8j9FS2iKCdIGA6+7LG7
+	 rRNjiLfwMtlpw==
+Message-ID: <sashiko-outbox-259588@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 5/5] perf annotate-data: Print the data type cache
+ lookups
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Arnaldo Carvalho de Melo" <acme@kernel.org>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261209195805.31443-6-acme@kernel.org>
 References: <20261209195805.31443-1-acme@kernel.org>
+ <20261209195805.31443-6-acme@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -66,414 +61,100 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 09 Dec 2026 20:09:21 +0000
 
-From: Arnaldo Carvalho de Melo <acme@redhat.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] perf annotate: dtype_cache__summary() wiped by exit_browser()
+  in TUI mode
+--
 
-The cache is keyed on (dso, ip), but the same key is looked up by every
-CPU that sampled the instruction and by every event's hists, and the
-sample ip differs from the instruction start on the lock prefix and when
-skid lands the sample on another line.  A surprising hit rate has no way
-to show which key was looked up or which verdict was replayed.
+commit 335027dd3242f8d409c150c91c805d89f09a8906
+Author: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-Add a dtype-cache debug sublevel.  --debug dtype-cache prints a
-utilization summary at session end - lookups, hits (%), misses, replays
-and the INSN / SAMPLE entry counts.  --debug dtype-cache=2 adds one line
-per lookup: sample, insn or alias; the event, CPU and command that
-asked; the (dso, ip) key; the sample ip; and the verdict reused on a
-hit.  Both go to the debug file, stderr by default, not through
-pr_info(): that one reports to the TUI helpline, which exit_browser()
-clears, and printing it from the browser refresh would deadlock on
-ui__lock.  The per-lookup lines are meant for --stdio or --debug-file,
-they would flood the TUI anyway.
+perf annotate-data: Print the data type cache lookups
 
-In the summary, hits and replays match: every counted lookup hit replays
-a verdict.  The =2 alias line shows the INSN verdict copied into the
-SAMPLE entry; it is printed only when the instruction key differs from
-the sample ip (lock prefix, skid, fused).  The peek is not counted as a
-lookup: it always hits, and counting it would score every cold
-resolution a miss plus a hit and overstate the hit rate.  A delete with
-no lookup prints nothing, so perf diff's startup sessions stay silent
-and its files report their combined totals once; perf annotate prints
-the summary itself, since its session teardown is skipped in non-debug
-builds.  The event name comes from the caller: hists_to_evsel() only
-holds for hists owned by an evsel, not for the ones embedded in
-c2c_hists and block_hist.
+This commit adds a --debug dtype-cache option that prints a data type cache
+utilization summary at session end and, at level 2, logs each cache lookup
+and alias hit to the debug file.
 
-The lock prefix and the event reuse, on the redis capture, --sort type,
-with --debug dtype-cache=2:
+> diff --git a/tools/perf/util/annotate.c b/tools/perf/util/annotate.c
+> index 423587a4cd995..cd56c185898b1 100644
+> --- a/tools/perf/util/annotate.c
+> +++ b/tools/perf/util/annotate.c
 
-  dtype-cache: sample MISS event=cpu_atom/mem-loads,ldlat=30/P cpu=16 comm=redis-benchmark key=[kernel.kallsyms]:0x6c7932 sample=0x6c7932
-  dtype-cache: insn MISS event=cpu_atom/mem-loads,ldlat=30/P cpu=16 comm=redis-benchmark key=[kernel.kallsyms]:0x6c7933 sample=0x6c7932
-  dtype-cache: alias HIT  event=cpu_atom/mem-loads,ldlat=30/P cpu=16 comm=redis-benchmark key=[kernel.kallsyms]:0x6c7933 sample=0x6c7932 -> MEM struct qspinlock +0
-  dtype-cache: sample HIT  event=cpu_atom/mem-stores/P cpu=26 comm=io_thd_2 key=[kernel.kallsyms]:0x6c7932 sample=0x6c7932 -> MEM struct qspinlock +0
+[ ... ]
 
-The sample at 0x6c7932 is the standalone lock line llvm-objdump
-prints, the operand line is 0x6c7933 and the alias copies its verdict
-back to the sample ip, so the next event's lookup at 0x6c7932 is a hit.
+> @@ -1130,12 +1133,50 @@ static void dtype_cache__add(struct dso *dso, u64=
+ ip,
+>  		dtype_cache_stat.sample_entries++;
+>  }
+> =20
+> +/*
+> + * Write to the debug file (stderr by default) rather than through pr_in=
+fo():
+> + * that one goes to the TUI helpline, which exit_browser() clears, and w=
+ould
+> + * deadlock on ui__lock when called from the annotate browser refresh.
+> + */
+> +static void dtype_cache__printf(const char *fmt, ...)
+> +{
+> +	va_list args;
+> +
+> +	va_start(args, fmt);
+> +	vfprintf(debug_file(), fmt, args);
+> +	va_end(args);
+> +}
+> +
+> +static void dtype_cache__summary(void)
+> +{
+> +	u64 l =3D dtype_cache_stat.lookups;
+> +
+> +	dtype_cache__printf("dtype-cache: %" PRIu64 " lookups, %" PRIu64 " hits=
+ (%.1f%%), "
+> +			    "%" PRIu64 " misses\n",
+> +			    l, dtype_cache_stat.hits,
+> +			    l ? 100.0 * dtype_cache_stat.hits / l : 0.0,
+> +			    dtype_cache_stat.misses);
+> +	dtype_cache__printf("dtype-cache: %" PRIu64 " replays, %" PRIu64 " INSN=
+ + "
+> +			    "%" PRIu64 " SAMPLE entries\n",
+> +			    dtype_cache_stat.replays, dtype_cache_stat.insn_entries,
+> +			    dtype_cache_stat.sample_entries);
+> +}
+> +
+>  void dtype_cache__delete(void)
+>  {
+>  	struct hashmap_entry *cur, *tmp;
+>  	struct dtype_cache *dc;
+>  	size_t bkt;
+> =20
+> +	/*
+> +	 * No lookup, nothing to report: perf diff deletes a session per file
+> +	 * before reading samples, and perf annotate may delete twice.
+> +	 */
+> +	if (debug_dtype_cache > 0 && dtype_cache_stat.lookups)
+> +		dtype_cache__summary();
 
-A skidded or fused sample can put the instruction key below the sample
-ip; the retry finds it there:
+[Severity: Medium]
+Does exit_browser() still wipe the dtype_cache__summary() output in TUI mod=
+e?
 
-  dtype-cache: sample MISS event=cpu_atom/mem-stores/P cpu=16 comm=io_thd_2 key=[kernel.kallsyms]:0x180582c sample=0x180582c
-  dtype-cache: insn MISS event=cpu_atom/mem-stores/P cpu=16 comm=io_thd_2 key=[kernel.kallsyms]:0x180582c sample=0x180582c
-  dtype-cache: insn HIT  event=cpu_atom/mem-stores/P cpu=16 comm=io_thd_2 key=[kernel.kallsyms]:0x1805828 sample=0x180582c -> MEM struct sk_buff +0x36
-  dtype-cache: alias HIT  event=cpu_atom/mem-stores/P cpu=16 comm=io_thd_2 key=[kernel.kallsyms]:0x1805828 sample=0x180582c -> MEM struct sk_buff +0x36
-  dtype-cache: sample HIT  event=cpu_core/mem-loads,ldlat=30/ cpu=7 comm=redis-benchmark key=[kernel.kallsyms]:0x1805828 sample=0x1805828 -> MEM struct sk_buff +0x36
+run_builtin() calls exit_browser() only after the subcommand returns, so
+cmd_annotate() and cmd_report() (via perf_session__delete()) invoke
+dtype_cache__delete() while use_browser is still 1.  Without --debug-file or
+stderr redirection, dtype_cache__summary() writes to stderr on S-Lang's
+alternate screen buffer, and exit_browser() -> ui__exit() immediately
+restores the primary screen and erases the summary.
 
-The wrapper tries the sample ip, the fused/skid retry looks at the line
-before it and finds the sk_buff member, the alias line copies that
-verdict to the sample ip, and the last line is another event replaying
-the instruction's entry.
+__cmd_annotate() only calls ui__exit(false) early when --insn-stat or
+--type-stat is set, and cmd_report() also calls perf_session__delete()
+mid-TUI on K_SWITCH_INPUT_DATA and K_RELOAD.
 
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
----
- tools/perf/Documentation/perf.txt |   8 ++
- tools/perf/builtin-annotate.c     |   6 ++
- tools/perf/util/annotate.c        | 150 ++++++++++++++++++++++++++----
- tools/perf/util/debug.c           |   3 +
- tools/perf/util/debug.h           |   1 +
- 5 files changed, 151 insertions(+), 17 deletions(-)
+Leaving the alternate screen before printing at exit (or printing the summa=
+ry
+after exit_browser() in run_builtin()) would keep the summary visible.
 
-diff --git a/tools/perf/Documentation/perf.txt b/tools/perf/Documentation/perf.txt
-index cbcc2e4d557e224b..53ed9bf7d98e5e41 100644
---- a/tools/perf/Documentation/perf.txt
-+++ b/tools/perf/Documentation/perf.txt
-@@ -65,6 +65,14 @@ OPTIONS
-                              return value
-           kmaps            - Print kernel and module maps (perf script
-                              and perf report without browser)
-+          dtype-cache      - Data type cache utilization summary (lookups,
-+                             hits, replays, entry counts) at session end,
-+                             written to the debug file, stderr by default.
-+                             =2 also prints one line per lookup, with the
-+                             (dso, ip) key and the reused entry, plus an
-+                             alias line when the instruction key differs
-+                             from the sample ip.  Meant for --stdio or
-+                             --debug-file, it would flood the TUI.
- 
- --debug-file::
- 	Write debug output to a specified file.
-diff --git a/tools/perf/builtin-annotate.c b/tools/perf/builtin-annotate.c
-index bbac3d391082656c..a0469ea85a93f54c 100644
---- a/tools/perf/builtin-annotate.c
-+++ b/tools/perf/builtin-annotate.c
-@@ -992,6 +992,12 @@ int cmd_annotate(int argc, const char **argv)
- 	ret = __cmd_annotate(&annotate);
- 
- out_delete:
-+	/*
-+	 * --debug dtype-cache summarizes here: the teardown below is skipped
-+	 * in non-debug builds, and the summary is the point of the option.
-+	 * A second call from perf_session__delete() finds no lookup to report.
-+	 */
-+	dtype_cache__delete();
- 	/*
- 	 * Speed up the exit process by only deleting for debug builds. For
- 	 * large files this can save time.
-diff --git a/tools/perf/util/annotate.c b/tools/perf/util/annotate.c
-index 423587a4cd995c0c..cd56c185898b1860 100644
---- a/tools/perf/util/annotate.c
-+++ b/tools/perf/util/annotate.c
-@@ -9,9 +9,11 @@
- #include <errno.h>
- #include <inttypes.h>
- #include <pthread.h>
-+#include <stdarg.h>
- #include <stdatomic.h>
- #include <stdbool.h>
- #include <stddef.h>
-+#include <stdio.h>
- #include <stdlib.h>
- #include "util.h" // hex_width()
- #include "ui/ui.h"
-@@ -934,9 +936,10 @@ static int disasm_line__print(struct disasm_line *dl, u64 start, int addr_fmt_wi
- }
- 
- static struct annotated_data_type *
--__hist_entry__get_data_type(struct hist_entry *he, struct map_symbol *ms,
--			    const struct arch *arch, struct debuginfo *dbg,
--			    struct disasm_line *dl, int *type_offset);
-+__hist_entry__get_data_type(struct hist_entry *he, struct evsel *evsel,
-+			    struct map_symbol *ms, const struct arch *arch,
-+			    struct debuginfo *dbg, struct disasm_line *dl,
-+			    int *type_offset);
- 
- #define FOREACH_ANNOTATED_DATA_STAT_FIELD(f)	\
- 	f(total)				\
-@@ -1130,12 +1133,50 @@ static void dtype_cache__add(struct dso *dso, u64 ip,
- 		dtype_cache_stat.sample_entries++;
- }
- 
-+/*
-+ * Write to the debug file (stderr by default) rather than through pr_info():
-+ * that one goes to the TUI helpline, which exit_browser() clears, and would
-+ * deadlock on ui__lock when called from the annotate browser refresh.
-+ */
-+static void dtype_cache__printf(const char *fmt, ...)
-+{
-+	va_list args;
-+
-+	va_start(args, fmt);
-+	vfprintf(debug_file(), fmt, args);
-+	va_end(args);
-+}
-+
-+static void dtype_cache__summary(void)
-+{
-+	u64 l = dtype_cache_stat.lookups;
-+
-+	dtype_cache__printf("dtype-cache: %" PRIu64 " lookups, %" PRIu64 " hits (%.1f%%), "
-+			    "%" PRIu64 " misses\n",
-+			    l, dtype_cache_stat.hits,
-+			    l ? 100.0 * dtype_cache_stat.hits / l : 0.0,
-+			    dtype_cache_stat.misses);
-+	dtype_cache__printf("dtype-cache: %" PRIu64 " replays, %" PRIu64 " INSN + "
-+			    "%" PRIu64 " SAMPLE entries\n",
-+			    dtype_cache_stat.replays, dtype_cache_stat.insn_entries,
-+			    dtype_cache_stat.sample_entries);
-+}
-+
- void dtype_cache__delete(void)
- {
- 	struct hashmap_entry *cur, *tmp;
- 	struct dtype_cache *dc;
- 	size_t bkt;
- 
-+	/*
-+	 * No lookup, nothing to report: perf diff deletes a session per file
-+	 * before reading samples, and perf annotate may delete twice.
-+	 */
-+	if (debug_dtype_cache > 0 && dtype_cache_stat.lookups)
-+		dtype_cache__summary();
-+
-+	memset(&dtype_cache_stat, 0, sizeof(dtype_cache_stat));
-+
- 	hashmap__for_each_entry_safe(&dtype_cache, cur, tmp, bkt) {
- 		dc = cur->pvalue;
- 		dso__put(dc->key.dso);
-@@ -1149,7 +1190,8 @@ void dtype_cache__delete(void)
-  * instruction and emit the same verdict.
-  */
- static struct annotated_data_type *
--dtype_cache__replay(struct dtype_cache *dc, struct hist_entry *he, int *type_offset)
-+dtype_cache__replay(struct dtype_cache *dc, struct hist_entry *he,
-+		    struct evsel *evsel, int *type_offset)
- {
- 	dtype_cache_stat.replays++;
- 	annotated_data_stat__add(&dc->stat_delta);
-@@ -1183,8 +1225,6 @@ dtype_cache__replay(struct dtype_cache *dc, struct hist_entry *he, int *type_off
- 			dc->istat->bad++;
- 
- 		if (symbol_conf.annotate_data_sample) {
--			struct evsel *evsel = hists_to_evsel(he->hists);
--
- 			annotated_data_type__update_samples(dc->type, evsel,
- 							    dc->type_offset,
- 							    he->stat.nr_events,
-@@ -1197,6 +1237,75 @@ dtype_cache__replay(struct dtype_cache *dc, struct hist_entry *he, int *type_off
- 	}
- }
- 
-+static const char *dtype_replay__name(enum dtype_replay replay)
-+{
-+	switch (replay) {
-+	case DTYPE_REPLAY_NONE:		return "NONE";
-+	case DTYPE_REPLAY_NO_OPS:	return "NO_OPS";
-+	case DTYPE_REPLAY_STACKOP:	return "STACKOP";
-+	case DTYPE_REPLAY_ADDRGEN:	return "ADDRGEN";
-+	case DTYPE_REPLAY_CANARY:	return "CANARY";
-+	case DTYPE_REPLAY_MEM:		return "MEM";
-+	case DTYPE_REPLAY_NOMEM:	return "NOMEM (retry)";
-+	case DTYPE_REPLAY_NOMEM_FINAL:	return "NOMEM_FINAL";
-+	default:			return "?";
-+	}
-+}
-+
-+/*
-+ * One line per cache lookup, printed at --debug dtype-cache=2: the
-+ * (dso, ip) key it looked for, the sample ip it came from (they differ
-+ * on skid and on the lock prefix), the event and CPU that asked (the
-+ * same key is looked up by every CPU and every event's hists), and the
-+ * cached verdict that was reused, if any.
-+ */
-+static void dtype_cache__debug(struct hist_entry *he, struct evsel *evsel,
-+			       const char *where, struct dso *dso, u64 ip,
-+			       struct dtype_cache *dc)
-+{
-+	const char *comm = he->thread ? thread__comm_str(he->thread) : NULL;
-+	const char *name = dso ? dso__name(dso) : NULL;
-+	const char *event = evsel ? evsel__name(evsel) : NULL;
-+
-+	if (!comm)
-+		comm = "?";
-+	if (!name)
-+		name = "[unknown]";
-+	if (!event)
-+		event = "?";
-+
-+	if (!dc) {
-+		dtype_cache__printf("dtype-cache: %s MISS event=%s cpu=%d comm=%s "
-+				    "key=%s:%#" PRIx64 " sample=%#" PRIx64 "\n",
-+				    where, event, he->cpu, comm, name, ip, he->ip);
-+		return;
-+	}
-+
-+	/* Print the type name straight out: a buffer would truncate long
-+	 * C++ or nested type names.
-+	 */
-+	if (dc->replay == DTYPE_REPLAY_MEM && dc->type)
-+		dtype_cache__printf("dtype-cache: %s HIT  event=%s cpu=%d comm=%s "
-+				    "key=%s:%#" PRIx64 " sample=%#" PRIx64 " -> MEM %s +%#x\n",
-+				    where, event, he->cpu, comm, name, ip, he->ip,
-+				    dc->type->self.type_name, dc->type_offset);
-+	else if (dc->replay == DTYPE_REPLAY_MEM)
-+		dtype_cache__printf("dtype-cache: %s HIT  event=%s cpu=%d comm=%s "
-+				    "key=%s:%#" PRIx64 " sample=%#" PRIx64 " -> MEM unknown\n",
-+				    where, event, he->cpu, comm, name, ip, he->ip);
-+	else
-+		dtype_cache__printf("dtype-cache: %s HIT  event=%s cpu=%d comm=%s "
-+				    "key=%s:%#" PRIx64 " sample=%#" PRIx64 " -> %s\n",
-+				    where, event, he->cpu, comm, name, ip, he->ip,
-+				    dtype_replay__name(dc->replay));
-+}
-+
-+/* --debug type-profile disables the cache: no entries, no lines. */
-+static bool dtype_cache__debug_lines(void)
-+{
-+	return debug_dtype_cache >= 2 && !debug_type_profile;
-+}
-+
- static bool needs_type_info(struct annotated_data_type *data_type)
- {
- 	if (data_type == NULL || data_type == NO_TYPE)
-@@ -1339,7 +1448,8 @@ annotation_line__print(struct annotation_line *al, struct annotation_print_data
- 			struct annotated_data_type *data_type;
- 			int offset = 0;
- 
--			data_type = __hist_entry__get_data_type(apd->he, apd->ams,
-+			data_type = __hist_entry__get_data_type(apd->he,
-+								apd->evsel, apd->ams,
- 								apd->arch, apd->dbg,
- 								dl, &offset);
- 			if (needs_type_info(data_type)) {
-@@ -2509,7 +2619,8 @@ static int disasm_line__snprint_type_info(struct disasm_line *dl,
- 	}
- 
- 	if (data_type == NULL)
--		data_type = __hist_entry__get_data_type(apd->he, apd->ams, apd->arch,
-+		data_type = __hist_entry__get_data_type(apd->he, apd->evsel,
-+							apd->ams, apd->arch,
- 							apd->dbg, dl, &offset);
- 
- 	if (apd->type_hash && entry == NULL) {
-@@ -3271,9 +3382,10 @@ static u8 map_symbol__cpumode(struct map_symbol *ms, u8 he_cpumode)
- }
- 
- static struct annotated_data_type *
--__hist_entry__get_data_type(struct hist_entry *he, struct map_symbol *ms,
--			    const struct arch *arch, struct debuginfo *dbg,
--			    struct disasm_line *dl, int *type_offset)
-+__hist_entry__get_data_type(struct hist_entry *he, struct evsel *evsel,
-+			    struct map_symbol *ms, const struct arch *arch,
-+			    struct debuginfo *dbg, struct disasm_line *dl,
-+			    int *type_offset)
- {
- 	struct annotated_insn_loc loc;
- 	struct annotated_op_loc *op_loc;
-@@ -3303,8 +3415,10 @@ __hist_entry__get_data_type(struct hist_entry *he, struct map_symbol *ms,
- 	insn_ip = ms->sym->start + dl->al.offset;
- 
- 	dc = dtype_cache__find(dso, insn_ip, DTYPE_CACHE_INSN);
-+	if (dtype_cache__debug_lines())
-+		dtype_cache__debug(he, evsel, "insn", dso, insn_ip, dc);
- 	if (dc)
--		return dtype_cache__replay(dc, he, type_offset);
-+		return dtype_cache__replay(dc, he, evsel, type_offset);
- 
- 	before = ann_data_stat;
- 
-@@ -3384,8 +3498,6 @@ __hist_entry__get_data_type(struct hist_entry *he, struct map_symbol *ms,
- 			istat->bad++;
- 
- 		if (symbol_conf.annotate_data_sample) {
--			struct evsel *evsel = hists_to_evsel(he->hists);
--
- 			annotated_data_type__update_samples(mem_type, evsel,
- 							    dloc.type_offset,
- 							    he->stat.nr_events,
-@@ -3464,8 +3576,10 @@ struct annotated_data_type *hist_entry__get_data_type(struct hist_entry *he)
- 	 * the no_mem_ops the tail bumped and replay() adds the istat->bad.
- 	 */
- 	dc = dtype_cache__find(dso, ip, DTYPE_CACHE_SAMPLE);
-+	if (dtype_cache__debug_lines())
-+		dtype_cache__debug(he, evsel, "sample", dso, ip, dc);
- 	if (dc) {
--		mem_type = dtype_cache__replay(dc, he, &he->mem_type_off);
-+		mem_type = dtype_cache__replay(dc, he, evsel, &he->mem_type_off);
- 		return mem_type == NO_TYPE ? NULL : mem_type;
- 	}
- 
-@@ -3500,8 +3614,8 @@ struct annotated_data_type *hist_entry__get_data_type(struct hist_entry *he)
- 	before = ann_data_stat;
- 
- retry:
--	mem_type = __hist_entry__get_data_type(he, ms, arch, di_cache.dbg, dl,
--					       &he->mem_type_off);
-+	mem_type = __hist_entry__get_data_type(he, evsel, ms, arch, di_cache.dbg,
-+					       dl, &he->mem_type_off);
- 	if (mem_type) {
- 		/*
- 		 * Install a SAMPLE verdict at the sample ip so repeats take
-@@ -3524,6 +3638,8 @@ struct annotated_data_type *hist_entry__get_data_type(struct hist_entry *he)
- 		 */
- 		dc = NULL;
- 		hashmap__find(&dtype_cache, &key, &dc);
-+		if (dtype_cache__debug_lines() && resolved_ip != ip)
-+			dtype_cache__debug(he, evsel, "alias", dso, resolved_ip, dc);
- 		if (dc) {
- 			sample_fill = *dc;
- 			annotated_data_stat__delta(&sample_fill.stat_delta, &before);
-diff --git a/tools/perf/util/debug.c b/tools/perf/util/debug.c
-index b7095519419e6e4c..6d23aa3bd64e7851 100644
---- a/tools/perf/util/debug.c
-+++ b/tools/perf/util/debug.c
-@@ -50,6 +50,7 @@ int debug_data_convert;
- static FILE *_debug_file;
- static bool debug_display_time;
- int debug_type_profile;
-+int debug_dtype_cache;
- 
- FILE *debug_file(void)
- {
-@@ -241,6 +242,7 @@ static struct sublevel_option debug_opts[] = {
- 	{ .name = "perf-event-open",	.value_ptr = &debug_peo_args },
- 	{ .name = "kmaps",		.value_ptr = &debug_kmaps },
- 	{ .name = "type-profile",	.value_ptr = &debug_type_profile },
-+	{ .name = "dtype-cache",	.value_ptr = &debug_dtype_cache },
- 	{ .name = NULL, }
- };
- 
-@@ -281,6 +283,7 @@ int perf_quiet_option(void)
- 	debug_peo_args = 0;
- 	debug_kmaps = 0;
- 	debug_type_profile = 0;
-+	debug_dtype_cache = 0;
- 
- 	return 0;
- }
-diff --git a/tools/perf/util/debug.h b/tools/perf/util/debug.h
-index 7552c9171d90ccd5..31589ab3e716dcc8 100644
---- a/tools/perf/util/debug.h
-+++ b/tools/perf/util/debug.h
-@@ -15,6 +15,7 @@ extern bool quiet, dump_trace;
- extern int debug_ordered_events;
- extern int debug_data_convert;
- extern int debug_type_profile;
-+extern int debug_dtype_cache;
- 
- #ifndef pr_fmt
- #define pr_fmt(fmt) fmt
--- 
-2.56.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209195805.3144=
+3-1-acme@kernel.org?part=3D5
