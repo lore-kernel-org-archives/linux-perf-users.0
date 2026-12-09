@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844833;
-	b=YcoxkHXdVveFgNZcjxrCrr4LIfk3Ltnsl6M5rdRRCBt6ML+HHGCFuEvlVm1RdfNPP36r
-	 jnTREwez9OMKK3MhAo7Tk5DW6qOqjxaYE0D5yWdr0MMkeiLwL0jgmN9YB90dWtUf+Mf1U
-	 SqmIZ3ODFBaSn1n63mDkHK3w3mOdMkAaCYD/qHeasEw/KX2ljqZJGLaCfV0VROzrBO8/t
-	 vKPAvMlgfiINx/cdQqrdGgy+3FVYyebIqzkh93etBHmQqKwo71BuUJjpBgFy4eC8a7RQI
-	 9dz0xJmU/ulF2BCkQ2NXnhwfSflzIySJSkci4WODZXkzmPB0dACpI1JsSUhApNOleaQ==
+	t=1796846292;
+	b=T1Ju/quTrqCxmgNkdnr1hUtKMcQ/UpKBEHQoEzXtDIX5ey02AjmQ8GxqTuZflCVTtllf
+	 v8RVgKpDwCwetkvtsA4cADL+/GM6pH3/keMXyPOXDMhd6psRqsJHAJjyDQu+manufVoOO
+	 y5a/tVFRKc9Ll9yFQI39eMkc9paPWbGuES0uNzsixATvCreEXuHPO3/Dr7Q77KWGQ5mZw
+	 CqxXE00vi3jVXHEpaU0/P6yanU3/xV/iTqwIgF8uNtdu8807NxKfu8butz67R5KGQn/te
+	 vkZvyFOSzxzxrUmK2E2IYTX6gOG3bJ160C7nUjPwWu8hxuK0sdcLY/agl3RJaAfX/FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844833;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=c84pMMQBLwelehDNq8U8aIOZwPUmWJjuc4ROzWdapFg=;
-	b=viMa8yuNwg4qb8UQyeRKJ2ms2llsrntIUxBaXnlptKccXXvW+jcaUYW0ecNG6+wUieI6
-	 dRRbUdbN/qTmMgA0eFciSVpIKtHLcGCWm58Zy07YsH28J4+1NktYh6nyZ4Mutu12qbv8U
-	 b4RuAOQ1uiq0w27j4sxkYcaEM8FTT1R/sUBjXuxodAotPtEbCRaPnh+EGr0VX2AxQ8STK
-	 PHRzKYybzejTtyerAtzBJ5YkGLLdYu66Yn97+5+B9Jje8zj93mdUYDNASzSJhcYPLnHNN
-	 3F7VKc69ulESasYLaNnC9IdL0UZKEjs3mF8FyNJ0E0Mot16OjWw2nrUfXxa54Vu0bvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796846292;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Y/XWva208bNIV+JA57wRc+BjgvJFVIYcGhJItbOigDk=;
+	b=zWs4rqbXAaCt39W+nDm/uCVkxTpXKaJajsxiKom0eW4YB/LI8yRLBjkx76W0gnnBdThh
+	 YB41K7kE8ebo5B4HB1PGsnOkd9JoC9KAwgHq0C6Mx1X2OH7a7IruIlldlVSilIrV917FH
+	 +O18DrMUASovpgVCxLKIuuZtQdrbOzylO8Ju6PZaGVgw93VhMOv8RFLGD0FliIYLzQDIi
+	 p2Ig81q8KcZicsI9nOMx+TtONnE6mLa3EC/GdP2DqgtYsyB616G02HblByKnoNvhmdPut
+	 VvAr36tUKXIa2nXEkTSedLO7tYr6MgQ1w2pB8YVQ4pPO6GAeWFIQV5m9dnHJ5U1yB6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYR8FzVB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcgGCHsU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D8AC606A330;
-	Wed,  9 Dec 2026 19:33:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 172E0606A31D;
+	Wed,  9 Dec 2026 19:58:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYR8FzVB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6C421F00A17;
-	Wed,  9 Dec 2026 19:33:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcgGCHsU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C309D1F0092B;
+	Wed,  9 Dec 2026 19:58:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796844832;
-	bh=c84pMMQBLwelehDNq8U8aIOZwPUmWJjuc4ROzWdapFg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UYR8FzVBwadqHOCUYwEQ8KjPIzgn4aDiFKM2556tk6Va7XFii00ko5z+qga56HMfb
-	 RGnKyxUlIIHOqrJvXzhJZ3Ls2oZFujgmwzzPytBp9T4jLcONM0t3/yswfs8I8RSWnj
-	 nhwAQP5ubeCXoJ9+WjlpdlctQyDuYn/Cf3no2/3JpIChB+ggwAaPZDFp8l4jJfNNjS
-	 dvQ3vNtbEMyP9Cwu5n5XTOOH4tFdW9QfNmOeYShtgnO9YvrVDgXc7HKKSkk3MRDgiL
-	 jcpdaK+tzMdPfsUXev0oVomlOagSEd7rdj0IoEfD5nJzk7QuC5y5dfyc8IYmaHC6nW
-	 3loWRP8uKr03g==
-Message-ID: <sashiko-outbox-259501@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 14/16] arm: Use common syscall table
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QW5kcsOpIEFsbWVpZGE=?= <andrealmeid@igalia.com>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Arnd Bergmanon" <arnd@arndb.de>
-Cc: "Christian Brauner" <brauner@kernel.org>, linux-kbuild@vger.kernel.org, kernel-dev@igalia.com, "Thomas
- Bogendoerfer" <tsbogend@alpha.franken.de>, linux-s390@vger.kernel.org, sparclinux@vger.kernel.org, "Arnaldo
- Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, "Ingo
- Molnar" <mingo@redhat.com>, "Magnus Lindholm" <linmag7@gmail.com>, nathan@kernel.org, nsc@kernel.org, "Heiko
- Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261208-tonyk-syscall_table-v11-14-6785839ca190@igalia.com>
-References: <20261208-tonyk-syscall_table-v11-0-6785839ca190@igalia.com>
- <20261208-tonyk-syscall_table-v11-14-6785839ca190@igalia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796846291;
+	bh=Y/XWva208bNIV+JA57wRc+BjgvJFVIYcGhJItbOigDk=;
+	h=From:To:Cc:Subject:Date;
+	b=PcgGCHsUewshyVJ/Ml1NWI7IwWUfpSO4rH8lABqSf6mImwjPG/82MQEaXD4AfCC93
+	 CMNpBZWMbL9JfMemVys5K+XgGF2odDcbgW6rgkgmm5MseAoRQ1p1QNZKmAG0t9RlXy
+	 mJzeFUVFf/RwqWKeefWAIXt9gCWKhVlolfcBBFrLy0uUGeZYr9vb32vZQJWIFqtDlp
+	 jsLzWHfl6wMONwe1VNjSsawEnFIZo000dvog+Wm49zmyM0fz38CxzG5mVKM2Fydne5
+	 aF858522aLKEK66tX6kLeB/JAOgU8ZHVqTMkYJHUSugVgzQ8ZdH3h1vF59OuLTOXSc
+	 9vPo0C6RzodfQ==
+From: Arnaldo Carvalho de Melo <acme@kernel.org>
+To: Namhyung Kim <namhyung@kernel.org>,
+	linux-perf-users@vger.kernel.org
+Cc: Ingo Molnar <mingo@kernel.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	James Clark <james.clark@linaro.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Clark Williams <williams@redhat.com>,
+	linux-kernel@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@kernel.org>
+Subject: [PATCH v8 0/5] perf annotate-data: Cache the per-instruction data type resolution
+Date: Wed,  9 Dec 2026 16:58:00 -0300
+Message-ID: <20261209195805.31443-1-acme@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -66,61 +64,88 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:33:51 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] scripts/sbom: --common-tbl input omitted when parsing ARM
-  syscall commands
---
+Hi,
 
-commit 5b3136a33db0cff30c675727d4a210f715f16e08
-Author: Andr=C3=A9 Almeida <andrealmeid@igalia.com>
+Five patches: patch 4 memoizes the per-instruction data type resolution
+in perf report/annotate, keyed on (dso, ip) - the walk is a function of
+the instruction, not of the sample, and the types it returns live in the
+dso's type tree, so every map of that dso can share one entry.
 
-arm: Use common syscall table
+Patches 1-3 have to come first.  Patch 1 skips the standalone lock prefix
+line llvm-objdump emits, which --code-with-type counted as an instruction
+with unparsable operands.
 
-This commit switches the ARM syscall header and table generation to use
-the shared scripts/syscall_common.tbl file, removing the duplicated
-entries from arch/arm/tools/syscall.tbl.
+Patch 2 fixes the code-with-type setup of symbol__annotate_fprintf2():
+an unchecked NULL map and an ignored map_symbol__get_arch() failure.
 
-> diff --git a/arch/arm/tools/Makefile b/arch/arm/tools/Makefile
-> index bc761ef61b76c..97b71e3874093 100644
-> --- a/arch/arm/tools/Makefile
-> +++ b/arch/arm/tools/Makefile
+Patch 3 passes the annotated map_symbol down where the resolution goes
+through &he->ms while the disasm line it is handed belongs to the symbol
+being printed, which is not the same thing in the annotate browser once
+it navigates into a callee.
 
-[ ... ]
+Patch 5 adds a dtype-cache debug sublevel: --debug dtype-cache prints a
+utilization summary (lookups, hits, replays, entry counts) at session
+end, written to the debug file; =2 adds one line per lookup with the
+event, CPU, (dso, ip) key, sample ip and the verdict reused.
 
-> @@ -39,20 +41,22 @@ $(kapi)/mach-types.h: $(src)/gen-mach-types $(src)/ma=
-ch-types FORCE
->  	$(call if_changed,gen_mach)
-> =20
->  quiet_cmd_syshdr =3D SYSHDR  $@
-> -      cmd_syshdr =3D $(CONFIG_SHELL) $(syshdr) --abis common,$* \
-> +      cmd_syshdr =3D $(CONFIG_SHELL) $(syshdr) --abis $(abis),$* \
-> +		   --common-tbl $(syscalltbl_common) \
->  		   --offset __NR_SYSCALL_BASE $< $@
-> =20
->  quiet_cmd_systbl =3D SYSTBL  $@
-> -      cmd_systbl =3D $(CONFIG_SHELL) $(systbl) --abis common,$* $< $@
-> +      cmd_systbl =3D $(CONFIG_SHELL) $(systbl) --abis $(abis),$* \
-> +		   --common-tbl $(syscalltbl_common) $< $@
+- perf annotate-data: Skip the standalone lock prefix line
+- perf annotate: Guard the code-with-type setup in
+  symbol__annotate_fprintf2()
+- perf annotate: Pass the annotated map_symbol to the data type
+  resolution
+- perf annotate-data: Cache the per-instruction data type resolution
+- perf annotate-data: Print the data type cache lookups
 
-[Severity: Low]
-Does passing --common-tbl here omit scripts/syscall_common.tbl from the
-SBOM dependency graph for ARM unistd-*.h and calls-*.S?
+What changed from v7
+(https://lore.kernel.org/r/20261209191012.27403-1-acme@kernel.org):
 
-Because these targets use if_changed, scripts/sbom extracts their inputs
-from savedcmd via _parse_syscallhdr_command() and
-_parse_syscalltbl_command() in
-scripts/sbom/sbom/cmd_graph/savedcmd_parser/command_parser_registry.py.
+  - Patch 5 only, patches 1-4 unchanged.  sashiko reviewed v7: patches
+    1-4 clean, one Low on 5/5 - dtype_cache__printf() used va_list and
+    vfprintf without <stdarg.h>/<stdio.h> included directly; both are
+    in now, in alphabetical order with the other system headers.
 
-Both parsers only return positional arguments (positionals[2]) and ignore
-the --common-tbl option value, leaving SBOM provenance incomplete when
-scripts/sbom runs on an ARM build.
+On the redis capture (560k samples, perf mem record on i7, userspace and
+kernel types) the per-CPU data type report goes from 20.0s to 7.2s and
+--sort type from 4.8s to 4.0s; on the kernel-only i7 capture 26.9s to
+9.8s and 7.9s to 6.9s.  Reports byte-identical to the uncached build;
+the data type, annotate and TUI tests pass with and without
+REFCNT_CHECKING=1.  v8 only adds the two includes, the measurements are
+unchanged.
 
-Updating both parsers to also include the --common-tbl option value when
-present would keep the SBOM dependency graph complete.
+Disclosure: this series was developed with an AI coding assistant.  It
+read the resolution hot path and the annotate browser call chain, wrote
+the cache, the stats replay, the map_symbol plumbing and the debug mode,
+fixed the findings of sashiko's v6 review of the debug mode and the
+missing-include finding on v7, ran the A/B comparisons, the identity
+checks and the REFCNT_CHECKING=1 build, and measured the per-instruction
+repeat counts.  I reviewed the code and the measurements.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-tonyk-sysc=
-all_table-v11-0-6785839ca190@igalia.com?part=3D14
+Thanks,
+
+Arnaldo
+
+Arnaldo Carvalho de Melo (5):
+  perf annotate-data: Skip the standalone lock prefix line
+  perf annotate: Guard the code-with-type setup in
+    symbol__annotate_fprintf2()
+  perf annotate: Pass the annotated map_symbol to the data type
+    resolution
+  perf annotate-data: Cache the per-instruction data type resolution
+  perf annotate-data: Print the data type cache lookups
+
+ tools/perf/Documentation/perf.txt |   8 +
+ tools/perf/builtin-annotate.c     |   6 +
+ tools/perf/ui/browsers/annotate.c |   1 +
+ tools/perf/util/annotate.c        | 556 ++++++++++++++++++++++++++++--
+ tools/perf/util/annotate.h        |   6 +
+ tools/perf/util/debug.c           |   3 +
+ tools/perf/util/debug.h           |   1 +
+ tools/perf/util/session.c         |   1 +
+ 8 files changed, 555 insertions(+), 27 deletions(-)
+
+-- 
+2.56.0
+
+
