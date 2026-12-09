@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804647;
-	b=tqCahgEnXoTspyuEANf3Kzx6/e9M+lPzdwCAEG2JMHsBE4honduSF2lVh2oyqmO8NdRv
-	 inIOki1g9uIGTAH6rTaJNM/nA+UBszpIVAJgWyeqofNCQXX6kaJ3kQ2XEg2V1iAOTwifA
-	 G9427bfw+yhdIx1LHf/0qp68dAfZuEFz51nNp6a1+pkX266sIvVzZc8lLBiCa0VLo/Jm3
-	 Yh0mFgLIdzBS4wbfiO/K4/R32QUbme9kbV5OMyUYgOIXPaqkoFN+ufYuL2Kdy+vY5kNW1
-	 cGhGFXsMZciCebLnsW84pkNsmnhauQfx4Z2qCpBVqUexuBi2yzGTxLkIh4Rc/Pp1BPw==
+	t=1796804696;
+	b=sRyDUcmNAHnJKzwIBL/MFBGqITxegtsIA0DsNpndylin0IDgqYxXj+0w4A6hbvK6rnSZ
+	 jlXyiU5v3TnU3IUUl9cb45GeUy1t/Y3EWYZ20S8we2PnWH5i8jYph5KUJVA36FTcRf9xx
+	 DGmZKx5TTGoYHUeWpOKOmFIa6PQCDKJbPELy0tMiy5Qxzodv0oneUcMhVN8xChDDxfwJh
+	 WiaT6Fw4sycEwJ9vdEJSYKSlkGSijbdID2FiyufhJrunplPz0D30uPwJJfmh25txHA+P6
+	 xwUhfjGS5IMWQhNg2LXjhkbg0VPTiUz4M+CufPVYOGD3jQ9ydON1iY0sRkc1xRQkkpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804647;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804696;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=OxBXTR9l1gj4d6Vdmt+h81jK/XnADvbxZwUyX5pTIjU=;
-	b=aOLYUYVdOMpFK3icEvC87ZTnFxotj1rK7SkhVdjlP269dSGxDIi3De1BVhQzNep0FcbT
-	 zxnv1/qu2V8c8Wcst6f5iza6t4QHRbUrwZb2vbol4jLn1T+MSGXbnsMsOn2mrWgRPoHDw
-	 P1JOkl/2vtPn1gmWMUa3M1VLDpF4fbbKsNUWx1QP+9HMj7Twprl2zOS98DA6VA9mQOBz+
-	 0db+qR1Q21FHrD66Awzd2jddZxMK2B67p2kIbpIBcMG5UDwULtIcWeJhrqdRVgicxGstY
-	 fLPIS7ExA3AcKgwLeOvY93qkjo+b9iUq6rlpoSOsQpx1kLwEy7Uz53phwIaJ71nT/pA==
+	bh=ZACc6A9/so22X4kcIF3QiC03qnJPTJfVf/AwNFm1RIw=;
+	b=shQgj1hbpaOhRVip3iOP9W3t7e3PFVSAjHu7Mzw8ftbb7Kt2fkr+3UyCJpQIYAspa6dx
+	 8XqqidewYiFu+Nk+ItuZuWcAKX5Vc/yxC9Wz/JBKJgqnLNs3sL6xJ9qQY+JCNypPNN+Tr
+	 ONVvvxBPt4SKGt+t/7x4R2i+/1c9cPWw0pUUo1TWW99bomzL021bbz088jHiOzP50RxMe
+	 csjTY6fkV9GE0bq/pKsYKqW4UvNFTuFSPNMlz+O/r+D+aH0pBSNX22ZgI8Oowmodr8kKu
+	 KlMeDXtRrj6jqfwNYsM65S6xrzlJVQ4SbIvmBUTn/BYeuqLExoj4eh0BrUYodupjmtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aeD77rZr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P6WxB8v/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19490606A31D;
-	Wed,  9 Dec 2026 08:24:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDE3B606A32D;
+	Wed,  9 Dec 2026 08:24:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aeD77rZr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A45741F00A04;
-	Wed,  9 Dec 2026 08:24:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6WxB8v/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 870B01F0092B;
+	Wed,  9 Dec 2026 08:24:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796804646;
-	bh=OxBXTR9l1gj4d6Vdmt+h81jK/XnADvbxZwUyX5pTIjU=;
+	s=k20260515; t=1796804696;
+	bh=ZACc6A9/so22X4kcIF3QiC03qnJPTJfVf/AwNFm1RIw=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=aeD77rZrVI4lNMLRuchajo/PxzY/M0V9d+gJ/uMdVBczwIA5YBDysGtn+7eD/QSXa
-	 TH0cfCYjaxw5M7WAN99m/FttTCZFya4n9lO90nv7I/e3gc8XZfUM9GztTiwQEJ517X
-	 LH7RpZ1Kw/4NTxLx50zam9dWZQrpHDIKVc5K/Sue554oXaj/RUaFfeK33PPUfmeh3e
-	 dnby6k8Dgwrok5YZft8i+2u6i9N/PolQr7KDfUdL9pG1lA1vZfNyi5m1S6zdPWlzcm
-	 yy8RZvFF+XSxMX/bcSV9gchTrFWwmHjq1SIw/QRAg4yTV2+Z6bU+GaNUPIfUB622tv
-	 zrSq0ONbL27tA==
-Date: Wed, 9 Dec 2026 01:24:04 -0700 (MST)
+	b=P6WxB8v/E3w5BOhTKRciduqA68XtRZC0vLOU1UL9KCv6P4Dy118ZOodgdkEhbVjaT
+	 rvhSKLxpAFiOOTCFDMnA08AwDJB6hzX9j1KOCUayo2bDDy/GYaarknbb+9MzJ+lynL
+	 TneP4xfLgQyk1kFmHIxsoTZyxpwkGedFh0WzrX4mavNf/mIRrpZ5Y42TlOy8kJH0+8
+	 rSDYzsoeo+Gz07d3pYzJo1FeZuzZhV50pW2yQVcewQqBBL6L5t1kNDgcBP9aWKFADu
+	 TwbMzcWYwpEmsSY+MC15J1zKXqb4Siu4MIThjo1tEsP5US8X9VuLqEA75zK3oYEtnm
+	 tF6gKFroQ3SGA==
+Date: Wed, 9 Dec 2026 01:24:53 -0700 (MST)
 From: Paul Walmsley <pjw@kernel.org>
 To: Atish Patra <atish.patra@linux.dev>
 cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -51,11 +51,11 @@ cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>,
     linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
     Conor Dooley <conor@kernel.org>, linux-kernel@vger.kernel.org, 
     linux-perf-users@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v9 19/20] tools/perf: Support event code for arch standard
- events
-In-Reply-To: <20260807-counter_delegation-v9-19-58658104e487@meta.com>
-Message-ID: <8cf2b647-b57a-60fd-c0c6-7fcccc3bcc60@kernel.org>
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-19-58658104e487@meta.com>
+Subject: Re: [PATCH v9 20/20] tools/perf: Add RISC-V CounterIDMask event
+ field
+In-Reply-To: <20260807-counter_delegation-v9-20-58658104e487@meta.com>
+Message-ID: <cf680484-e264-81a2-2b01-6ef73c3a574b@kernel.org>
+References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-20-58658104e487@meta.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -71,10 +71,17 @@ On Fri, 7 Aug 2026, Atish Patra wrote:
 
 > From: Atish Patra <atishp@rivosinc.com>
 > 
-> RISC-V relies on the event encoding from the json file. That includes
-> arch standard events. If event code is present, event is already updated
-> with correct encoding. No need to update it again which results in losing
-> the event encoding.
+> Counter delegation lets supervisor mode choose the hpmcounter for an event,
+> but the hardware may only allow a given event on a subset of counters. Add
+> a RISC-V specific "CounterIDMask" json event field, handled like the other
+> arch-specific entries in event_fields[], that carries the allowed-counter
+> bitmask through to the driver's existing counterid_mask (config2:0-31)
+> format.
+> 
+> The value is the bitmask directly so no counter-list to bitmask
+> conversion is needed, and because the field is RISC-V specific it is a
+> no-op for every other architecture's events (unlike the shared "Counter"
+> field).
 > 
 > Signed-off-by: Atish Patra <atishp@rivosinc.com>
 > Reviewed-by: Ian Rogers <irogers@google.com>
