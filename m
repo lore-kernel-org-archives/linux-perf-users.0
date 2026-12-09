@@ -1,86 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849010;
-	b=vCHP+TGM5LAFbdL5B3/lorJBTSMY4VPnE5hemITK159kG1OLU9iAh3xb1hjjy+KCrBuI
-	 hHhoZf27WcJQ3IBV26K5ABEcEuddPxzzGJ94VrumnCtVcpQevYOiSSC1eb5hYz6S9t6e1
-	 ni6bOAAiq7dH4yyOF9Saqi652gz6qbFSfULGBv8DN01Nyc6wuTV9BoiCNfBeJ+c8zPqGO
-	 Hf60tUK0dKTiASxDPMtsdOzXqiRA75QGDZPUTcltcwqNp5vrVQMz5I7xB4bNySFVggKuJ
-	 mUe+CCRmY/rlBlQDVe2JJWlYxC7E7XcoUY48DMElxiKe1znSR/xxQiy2dKMKEnKqrTA==
+	t=1796849398;
+	b=z8b50dABA8o+r2nG36QCmTlcb9LcRD2O3ORyUUvXw5dOXiB4nKQkiTa4OMgkwAd8j/ei
+	 R1Pfek7+DmkDYUJmIbAq7Aoia3RV6gWzL2pmsAzMzTvcywkXac1sMUh0l3/p8e9a9Aiiw
+	 IRSCj7ucJQWXoFkZ9AzPDWekRDGv8/t/0oJT0NfT3woCktGcaHUXEdflkIZo/WijU4kaS
+	 FRQPWPY12KrHCtM5N8soIs9AVkA/+S+Zmj6WJm1E91s+I+AkML3x827nfc01JlP6Hircn
+	 9MtM1B1l0LArlTglUGSqJ/EyEGTx/UCs3lbLbS8/xN1C18GERxBaJqNoUjDav9tJmgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849010;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=P2FpFL+742i/tkvb8G96IA8U2UcOzdUcvgeh8Hl4XoM=;
-	b=yekzmOidPiCh5yD7AOT0LaQvS1U9f1+hD667dID519W92wcBeMATPiHtlrmiP4cJBuL9
-	 WE6OetkfA3Ym7FWeX0cCwzbCk2fA+l2QuZ7LzdEKQD/xVvkhbqXrOylQpqhxpWIPHtfdF
-	 IuK8oJ4cBhkFtjQA/X/LKB+RptYJwvji3JGGmzS+tV7rLSQK9QWXSNkQH3HRYe/fKmlkr
-	 tM3v5BoYSRp6rIS52w+N+ZWP8p8VgbaDisSzGZNtVtME2YORwx2XFGIaT29CKCYamJsS2
-	 zxQ/NMG8Mn6+hGvb3gfGi9llcvZYL8Ga5h/oYvjfuGGPvrZIMmimG6zT7jd5zbbtUCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849398;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=kWLZC5d5bUDyC0Gf8ZrFouYMHf+7wA27sn3nSKxAQ6c=;
+	b=l+2JwCiaoBs1j7iy3P8qJMSBnoveWG8rQ8RF7Q+P14F1CmC+MrI3XmL60XcXWJxjWlvo
+	 Ul7l6vAKRcb6LdRUTJsXIrV6VNNKRDLjr5L9FKQS7I3elqxH4eUrS5iOH5F8whYQ8o6eQ
+	 QXbH/Qu3cc1XdFF8RO2WY/hTM2LxN9FJr9GBcO+QOqCWjVTZoWljQf/+irtXTeDDP12uQ
+	 wc4F27IsGV6B1y87YOPd6RywWalEfgTZ8fiM5GtVrm0TejSkB51IBdeoNFmMfiqtT2qY7
+	 vvNcwWOQtRO13pCxkhq5LXngYTH5/puQT8N8Q8Fp36PrK4F0Hy2ZwokhINTSaciOYow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=UoxoKoMD;
-	arc=none smtp.remote-ip=52.13.214.179
-Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZEktBlBp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE484606A68B;
-	Wed,  9 Dec 2026 20:43:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE484606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0859D606A31A;
+	Wed,  9 Dec 2026 20:49:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=UoxoKoMD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1796849009; x=1828385009;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=P2FpFL+742i/tkvb8G96IA8U2UcOzdUcvgeh8Hl4XoM=;
-  b=UoxoKoMDPyB59fFUeGkC3itVKaplE/ExUIho7PS3Ltc4WEj+mZxqD5y3
-   BTcvl0rzZ+QYj/YtNyfjmlrPR5pz5ZIrPvHTUFcoDJ89jvCWdT5niPpdq
-   9ucsvtTLp06is7zkjmBHFdWQtrPrIwwsXSemdwWnim3oTtdEhVW4QkbJA
-   8i2yxxUk7FmSROzej90MjQ9/ZAOP/Umbi95dGR53VbFfBaWEUhA3Z0ApN
-   Z7DaXuBfqx6FDIgy4GwuZk83QhyoJE8rqt3+uTYeA48oe2bGOZk8/VJ2Q
-   OVfZjCij2DZ+Yxtkr+XHFTCEFCr2GP7RFpp5u8M6rAWe3X9zU9VaWZfAq
-   g==;
-X-CSE-ConnectionGUID: lderrE97QjCHoKE1kHkLNw==
-X-CSE-MsgGUID: 2qSxY3ZNRmmmSZiM6ogriQ==
-X-IronPort-AV: E=Sophos;i="6.29,87,1794873600"; 
-   d="scan'208";a="36430393"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 20:43:29 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:19360]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.41.20:2525] with esmtp (Farcaster)
- id a2de7ff0-f156-43c7-ab29-96294efa0709; Wed, 9 Dec 2026 20:43:29 +0000 (UTC)
-X-Farcaster-Flow-ID: a2de7ff0-f156-43c7-ab29-96294efa0709
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 9 Dec 2026 20:43:29 +0000
-Received: from u34cccd802f2d52.amazon.com (10.106.239.16) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 9 Dec 2026 20:43:26 +0000
-From: Haris Okanovic <harisokn@amazon.com>
-To: Robin Murphy <robin.murphy@arm.com>, Will Deacon <will@kernel.org>, "Mark
- Rutland" <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, "Ingo
- Molnar" <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-CC: Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa
-	<jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter
-	<adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-perf-users@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <harisokn@amazon.com>
-Subject: [PATCH v4 3/3] perf/arm-cmn: Convert to PERF_PMU_SCOPE_DEVICE
-Date: Wed, 9 Dec 2026 14:42:23 -0600
-Message-ID: <20261209204223.2830795-4-harisokn@amazon.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261209204223.2830795-1-harisokn@amazon.com>
-References: <20261209204223.2830795-1-harisokn@amazon.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZEktBlBp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E30471F0092B;
+	Wed,  9 Dec 2026 20:49:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796849397;
+	bh=kWLZC5d5bUDyC0Gf8ZrFouYMHf+7wA27sn3nSKxAQ6c=;
+	h=From:To:Cc:Subject:Date;
+	b=ZEktBlBpKOzx0rZQPnUulIIOaLvjSDsvAdp/OJstBJxXuErC3D5ghF+FCYw6QXewT
+	 yaQ/5kAfta7yXlZOscKfFCNrv1dGeR01EkCtBZv5rkf2alA5XsViDkyV2id6LpGfQJ
+	 Fc+mlO10NSyTF/QBjxJeiuVN6sUT4iKAFmVAqmxXA+6iftIxqbc73os2HY6uzJsxN1
+	 8vGhgXYbOW+P3KWQ0hxKFmN5dq3QUD6TEKicBB4wB3X4PlQAEblahD0wV3rSSe4yBS
+	 QrdyfPdrkvv5C2G2ADCE+LGRmH5+x+zBFysXXE4uCzJZe0bLwpfPpJelmJ64eNOci7
+	 NA38KixCHwJmg==
+From: Arnaldo Carvalho de Melo <acme@kernel.org>
+To: Namhyung Kim <namhyung@kernel.org>,
+	linux-perf-users@vger.kernel.org
+Cc: Ingo Molnar <mingo@kernel.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	James Clark <james.clark@linaro.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Clark Williams <williams@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v9 0/5] perf annotate-data: Cache the per-instruction data type resolution
+Date: Wed,  9 Dec 2026 17:49:43 -0300
+Message-ID: <20261209204948.22110-1-acme@kernel.org>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -91,251 +65,107 @@ List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Set pmu::scope to PERF_PMU_SCOPE_DEVICE and remove the driver-tracked cpu,
-hotplug hooks, and the 'cpumask' attribute, since perf core does this
-for device scope PMUs.
+From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-Define a filter_allowed_cpus() callback to keep preference for CPUs local
-to the interconnect's NUMA node, and a migrate_cpu() callback to update
-DTC interrupt affinity on migration.
+Hi,
 
-migrate_cpu() also waits for any handler still running on the CPU being
-left, since DTC registers and counters are serialized by only being
-touched from pmu::cpu with interrupts off. perf core calls it with the
-events stopped, so the wait covers the window where the interrupt and
-the counters would otherwise be on different CPUs.
+Five patches: patch 4 memoizes the per-instruction data type resolution
+in perf report/annotate, keyed on (dso, ip) - the walk is a function of
+the instruction, not of the sample, and the types it returns live in the
+dso's type tree, so every map of that dso can share one entry.
 
-Signed-off-by: Haris Okanovic <harisokn@amazon.com>
----
- drivers/perf/arm-cmn.c | 106 ++++++++++-------------------------------
- 1 file changed, 24 insertions(+), 82 deletions(-)
+Patches 1-3 have to come first.  Patch 1 skips the standalone lock prefix
+line llvm-objdump emits, which --code-with-type counted as an instruction
+with unparsable operands.  Patch 2 fixes the code-with-type setup of
+symbol__annotate_fprintf2(): an unchecked NULL map and an ignored
+map_symbol__get_arch() failure.  Patch 3 passes the annotated map_symbol
+down where the resolution goes through &he->ms while the disasm line it
+is handed belongs to the symbol being printed, which is not the same
+thing in the annotate browser once it navigates into a callee.
 
-diff --git a/drivers/perf/arm-cmn.c b/drivers/perf/arm-cmn.c
-index 68a096c1fe6b0..5f27fe03c25a8 100644
---- a/drivers/perf/arm-cmn.c
-+++ b/drivers/perf/arm-cmn.c
-@@ -388,17 +388,12 @@ struct arm_cmn {
- 	struct arm_cmn_dtc *dtc;
- 	unsigned int num_dtcs;
- 
--	int cpu;
--	struct hlist_node cpuhp_node;
--
- 	struct pmu pmu;
- 	struct dentry *debug;
- };
- 
- #define to_cmn(p)	container_of(p, struct arm_cmn, pmu)
- 
--static int arm_cmn_hp_state;
--
- struct arm_cmn_nodeid {
- 	u8 port;
- 	u8 dev;
-@@ -1511,17 +1506,6 @@ static const struct attribute_group arm_cmn_format_attrs_group = {
- 	.attrs = arm_cmn_format_attrs,
- };
- 
--static ssize_t arm_cmn_cpumask_show(struct device *dev,
--				    struct device_attribute *attr, char *buf)
--{
--	struct arm_cmn *cmn = to_cmn(dev_get_drvdata(dev));
--
--	return sysfs_emit(buf, "%*pbl\n", cpumask_pr_args(cpumask_of(cmn->cpu)));
--}
--
--static struct device_attribute arm_cmn_cpumask_attr =
--		__ATTR(cpumask, 0444, arm_cmn_cpumask_show, NULL);
--
- static ssize_t arm_cmn_identifier_show(struct device *dev,
- 				       struct device_attribute *attr, char *buf)
- {
-@@ -1534,7 +1518,6 @@ static struct device_attribute arm_cmn_identifier_attr =
- 		__ATTR(identifier, 0444, arm_cmn_identifier_show, NULL);
- 
- static struct attribute *arm_cmn_other_attrs[] = {
--	&arm_cmn_cpumask_attr.attr,
- 	&arm_cmn_identifier_attr.attr,
- 	NULL,
- };
-@@ -1981,11 +1964,7 @@ static int arm_cmn_event_init(struct perf_event *event)
- 	if (event->attr.type != event->pmu->type)
- 		return -ENOENT;
- 
--	if (is_sampling_event(event) || event->attach_state & PERF_ATTACH_TASK)
--		return -EINVAL;
--
--	event->cpu = cmn->cpu;
--	if (event->cpu < 0)
-+	if (is_sampling_event(event))
- 		return -EINVAL;
- 
- 	type = CMN_EVENT_TYPE(event);
-@@ -2243,48 +2222,28 @@ static int arm_cmn_commit_txn(struct pmu *pmu)
- 	return 0;
- }
- 
--static void arm_cmn_migrate(struct arm_cmn *cmn, unsigned int cpu)
-+static int arm_cmn_filter_allowed_cpus(struct pmu *pmu, struct cpumask *allowed_cpus)
- {
--	unsigned int i;
--
--	perf_pmu_migrate_context(&cmn->pmu, cmn->cpu, cpu);
--	for (i = 0; i < cmn->num_dtcs; i++)
--		irq_set_affinity(cmn->dtc[i].irq, cpumask_of(cpu));
--	cmn->cpu = cpu;
--}
-+	struct arm_cmn *cmn = to_cmn(pmu);
-+	int node = dev_to_node(cmn->dev);
- 
--static int arm_cmn_pmu_online_cpu(unsigned int cpu, struct hlist_node *cpuhp_node)
--{
--	struct arm_cmn *cmn;
--	int node;
-+	/* Any CPU can drive the CMN, but prefer local ones */
-+	if (node != NUMA_NO_NODE &&
-+	    cpumask_intersects(allowed_cpus, cpumask_of_node(node)))
-+		cpumask_and(allowed_cpus, allowed_cpus, cpumask_of_node(node));
- 
--	cmn = hlist_entry_safe(cpuhp_node, struct arm_cmn, cpuhp_node);
--	node = dev_to_node(cmn->dev);
--	if (cpu_to_node(cmn->cpu) != node && cpu_to_node(cpu) == node)
--		arm_cmn_migrate(cmn, cpu);
--	return 0;
-+	return cpumask_empty(allowed_cpus) ? -ENODEV : 0;
- }
- 
--static int arm_cmn_pmu_offline_cpu(unsigned int cpu, struct hlist_node *cpuhp_node)
-+static void arm_cmn_migrate_cpu(struct pmu *pmu, unsigned int cpu)
- {
--	struct arm_cmn *cmn;
--	unsigned int target;
--	int node;
--
--	cmn = hlist_entry_safe(cpuhp_node, struct arm_cmn, cpuhp_node);
--	if (cpu != cmn->cpu)
--		return 0;
--
--	node = dev_to_node(cmn->dev);
--
--	target = cpumask_any_and_but(cpumask_of_node(node), cpu_online_mask, cpu);
--	if (target >= nr_cpu_ids)
--		target = cpumask_any_but(cpu_online_mask, cpu);
--
--	if (target < nr_cpu_ids)
--		arm_cmn_migrate(cmn, target);
-+	struct arm_cmn *cmn = to_cmn(pmu);
-+	unsigned int i;
- 
--	return 0;
-+	for (i = 0; i < cmn->num_dtcs; i++) {
-+		WARN_ON_ONCE(irq_set_affinity(cmn->dtc[i].irq, cpumask_of(cpu)));
-+		synchronize_irq(cmn->dtc[i].irq);
-+	}
- }
- 
- static irqreturn_t arm_cmn_handle_irq(int irq, void *dev_id)
-@@ -2341,10 +2300,6 @@ static int arm_cmn_init_irqs(struct arm_cmn *cmn)
- 				       dev_name(cmn->dev), &cmn->dtc[i]);
- 		if (err)
- 			return err;
--
--		err = irq_set_affinity(irq, cpumask_of(cmn->cpu));
--		if (err)
--			return err;
- 	next:
- 		; /* isn't C great? */
- 	}
-@@ -2842,7 +2797,6 @@ static int arm_cmn_probe(struct platform_device *pdev)
- 
- 	cmn->dev = &pdev->dev;
- 	cmn->part = (unsigned long)device_get_match_data(cmn->dev);
--	cmn->cpu = cpumask_local_spread(0, dev_to_node(cmn->dev));
- 	platform_set_drvdata(pdev, cmn);
- 
- 	cfg = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-@@ -2876,6 +2830,7 @@ static int arm_cmn_probe(struct platform_device *pdev)
- 		.attr_groups = arm_cmn_attr_groups,
- 		.capabilities = PERF_PMU_CAP_NO_EXCLUDE,
- 		.task_ctx_nr = perf_invalid_context,
-+		.scope = PERF_PMU_SCOPE_DEVICE,
- 		.pmu_enable = arm_cmn_pmu_enable,
- 		.pmu_disable = arm_cmn_pmu_disable,
- 		.event_init = arm_cmn_event_init,
-@@ -2887,6 +2842,8 @@ static int arm_cmn_probe(struct platform_device *pdev)
- 		.start_txn = arm_cmn_start_txn,
- 		.commit_txn = arm_cmn_commit_txn,
- 		.cancel_txn = arm_cmn_end_txn,
-+		.filter_allowed_cpus = arm_cmn_filter_allowed_cpus,
-+		.migrate_cpu = arm_cmn_migrate_cpu,
- 	};
- 
- 	this_id = atomic_fetch_inc(&id);
-@@ -2894,17 +2851,13 @@ static int arm_cmn_probe(struct platform_device *pdev)
- 	if (!name)
- 		return -ENOMEM;
- 
--	err = cpuhp_state_add_instance(arm_cmn_hp_state, &cmn->cpuhp_node);
-+	err = perf_pmu_register(&cmn->pmu, name, -1);
- 	if (err)
- 		return err;
- 
--	err = perf_pmu_register(&cmn->pmu, name, -1);
--	if (err)
--		cpuhp_state_remove_instance_nocalls(arm_cmn_hp_state, &cmn->cpuhp_node);
--	else
--		arm_cmn_debugfs_init(cmn, this_id);
-+	arm_cmn_debugfs_init(cmn, this_id);
- 
--	return err;
-+	return 0;
- }
- 
- static void arm_cmn_remove(struct platform_device *pdev)
-@@ -2914,7 +2867,6 @@ static void arm_cmn_remove(struct platform_device *pdev)
- 	writel_relaxed(0, cmn->dtc[0].base + CMN_DT_DTC_CTL);
- 
- 	perf_pmu_unregister(&cmn->pmu);
--	cpuhp_state_remove_instance_nocalls(arm_cmn_hp_state, &cmn->cpuhp_node);
- 	debugfs_remove(cmn->debug);
- }
- 
-@@ -2957,28 +2909,18 @@ static int __init arm_cmn_init(void)
- {
- 	int ret;
- 
--	ret = cpuhp_setup_state_multi(CPUHP_AP_ONLINE_DYN,
--				      "perf/arm/cmn:online",
--				      arm_cmn_pmu_online_cpu,
--				      arm_cmn_pmu_offline_cpu);
--	if (ret < 0)
--		return ret;
--
--	arm_cmn_hp_state = ret;
- 	arm_cmn_debugfs = debugfs_create_dir("arm-cmn", NULL);
- 
- 	ret = platform_driver_register(&arm_cmn_driver);
--	if (ret) {
--		cpuhp_remove_multi_state(arm_cmn_hp_state);
-+	if (ret)
- 		debugfs_remove(arm_cmn_debugfs);
--	}
-+
- 	return ret;
- }
- 
- static void __exit arm_cmn_exit(void)
- {
- 	platform_driver_unregister(&arm_cmn_driver);
--	cpuhp_remove_multi_state(arm_cmn_hp_state);
- 	debugfs_remove(arm_cmn_debugfs);
- }
- 
+Patch 5 adds a dtype-cache debug sublevel: --debug dtype-cache prints a
+utilization summary (lookups, hits, replays, entry counts) at session
+end, written to the debug file; =2 adds one line per lookup with the
+event, CPU, (dso, ip) key, sample ip and the verdict reused.
+
+- perf annotate-data: Skip the standalone lock prefix line
+- perf annotate: Guard the code-with-type setup in
+  symbol__annotate_fprintf2()
+- perf annotate: Pass the annotated map_symbol to the data type
+  resolution
+- perf annotate-data: Cache the per-instruction data type resolution
+- perf annotate-data: Print the data type cache lookups
+
+What changed from v8
+(https://lore.kernel.org/r/20261209195805.31443-1-acme@kernel.org):
+
+  - Patch 5 only, patches 1-4 unchanged.  sashiko found one Medium on
+    5/5: with the TUI up, the summary went to stderr on the alternate
+    screen and exit_browser() erased it.  It is now deferred while the
+    TUI owns stderr and printed after the browser exits.
+
+What changed from v7
+(https://lore.kernel.org/r/20261209191012.27403-1-acme@kernel.org):
+
+  - Patch 5 only; patches 1-4 clean in sashiko's review.  The one Low:
+    dtype_cache__printf() used va_list and vfprintf without <stdarg.h>
+    and <stdio.h> included directly - both are in now.
+
+What changed from v6
+(https://lore.kernel.org/r/20261209171843.19834-1-acme@kernel.org):
+
+  - Patch 5 only; sashiko found six issues in the new debug mode.
+  - The summary and per-lookup lines go to the debug file instead of
+    pr_info(): the TUI helpline swallowed them and a browser-refresh
+    print deadlocked on ui__lock.
+  - perf annotate prints the summary itself; a delete with no lookup
+    stays silent, so perf diff's startup sessions print no zeros.
+  - Lines are off with --debug type-profile and the evsel now comes
+    from the caller: hists_to_evsel() is invalid for c2c_hists and
+    block_hist.
+
+On the redis capture (560k samples, perf mem record on i7, userspace and
+kernel types) the per-CPU data type report goes from 20.0s to 7.2s and
+--sort type from 4.8s to 4.0s; on the kernel-only i7 capture 26.9s to
+9.8s and 7.9s to 6.9s.  Reports byte-identical to the uncached build;
+the data type, annotate and TUI tests pass with and without
+REFCNT_CHECKING=1.  v9 only defers the summary print, the measurements
+are unchanged.
+
+Disclosure: this series was developed with an AI coding assistant.  It
+read the resolution hot path and the annotate browser call chain, wrote
+the cache, the stats replay, the map_symbol plumbing and the debug mode,
+fixed the findings of sashiko's reviews of the debug mode, ran the A/B
+comparisons, the identity checks and the REFCNT_CHECKING=1 build, and
+measured the per-instruction repeat counts.  I reviewed the code and
+the measurements.
+
+Thanks,
+
+Arnaldo
+
+Arnaldo Carvalho de Melo (5):
+  perf annotate-data: Skip the standalone lock prefix line
+  perf annotate: Guard the code-with-type setup in
+    symbol__annotate_fprintf2()
+  perf annotate: Pass the annotated map_symbol to the data type
+    resolution
+  perf annotate-data: Cache the per-instruction data type resolution
+  perf annotate-data: Print the data type cache lookups
+
+ tools/perf/Documentation/perf.txt |   8 +
+ tools/perf/builtin-annotate.c     |   6 +
+ tools/perf/perf.c                 |   2 +
+ tools/perf/ui/browsers/annotate.c |   1 +
+ tools/perf/util/annotate.c        | 585 ++++++++++++++++++++++++++++--
+ tools/perf/util/annotate.h        |   7 +
+ tools/perf/util/debug.c           |   3 +
+ tools/perf/util/debug.h           |   1 +
+ tools/perf/util/session.c         |   1 +
+ 9 files changed, 587 insertions(+), 27 deletions(-)
+
 -- 
-Haris Okanovic
-AWS Graviton
+2.56.0
+
 
