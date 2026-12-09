@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841489;
-	b=v7Fu7x2Ib/jMFMKR6OD+gA8nrYQoSSMtU57C6JENmJYfY50vy6TPkzxTAfyF9F2sY5Ve
-	 IGXBmCLHL+MREKcOD3ArFkeSg/Lx26q13xLKoSnNC6NEmECKe1ePveaHxn5pQzQXhutkL
-	 j2YY0KEecFpAw87Mp064PjpsKvh1IL19Kz2kvy7b3VdrkuxTapJ0C3/ErpqfIqKxj9wAm
-	 +EaJcyA6zkYMUfsagHA0dE5qh6tpdUWs+Kv2kkaSvm1pPz/MUB2jtp1riZh55gzuxo2lF
-	 urOqN0e6gKf+p4SsXxj7wwv+Bkg12UiXBZDP7lYK2xINYB88CyALE0DDNDdsptTBF+A==
+	t=1796841490;
+	b=n2FYq+1lrUsLb70L9AZzRe50LBAgBaEqCVMYpLapgCei4h4C6jfiLM1gESC96dpII5ua
+	 RCADifZOECPHN/S5wrmZmDVjio8UUL0WiVxL0LGNPhns7clKDvxlVBeHvycvy5S/f2PtM
+	 fSVQPH/Zy7v/LnHRLpNfuZbLfqmzf0Z8KTPQFPiw3ORpGh0++XgehZ/CV9xeKwyQv6coV
+	 gVpUzbraovOh1RoK/UXiz4pW5bxlcSVHNoJnSWH/2dy6jpKRpLYuk2Dlt2Pdtm6TkBCrA
+	 kpJbVAilLkxKyQ6gIkDJT8zOIRT0x1lhUhzLTfB7Lu0ZCiJQglZ3qvcWk1TXl7whIbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841490;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=kcwFmx5vgUAvyaFWONk4Eupqdoz/LzQnn6emXVtKFZ0=;
-	b=jFJkgmzffEzxyQS1TaOVvN1D760GC7X0FLVsSo5r8R3uUqXx0zLF7br4EDqZcT3kWsN4
-	 xsnLNRjVOTX8p7MEpKk2WJUih7ktcu8XAfvsDfqiQyo9Z/EfPNaloZuy0uKZiGyMre/l8
-	 Cln6jsje6LijCHaZtbnY3NQLvquYKV1wqAOH+SxVBG8fi17DhbCTFq5Nq9CrRdx3m6xiZ
-	 CruvBYe+gI4nH13SGL3GHOHTTwhI9tbr48o6k/ssrGRj7sc9tyXPUhhyIChupM5QP08h5
-	 JE0Zej3bG6rGSLs0s2M9XYuUFOk0wt7K7jV5JRHOMRSQR8xMr4osiQfO6TFkEkO/NnA==
+	bh=OAvtI1icnQTxGR3mK4AK8dMU/KfOqCgEyQmzWxopzbI=;
+	b=GgdBgx8GTkdMmMC9miArzYKwpdRzGibWVo5LVinOtpOS0hZBvc66zCvg17HelMFZSekR
+	 +M/I4j/0yXslIcHemrW8e8OrJqPNto4NMMJXwAz9MkzVnFAxjp8txezuDt84qU6lLN4xD
+	 hHHbJ9FN2cWTucbk8xT+vS+H8IYR3GhV4INqUbfd3Vv4x+7v/4UKHh/rNAgeZdwCS/8xq
+	 7GSVxuo8qFbcw0Fdrkm6dUTSlT4jCfCa1wPBOq9G9jO0SdcP6lcbIq1qjKi9iopErBdIF
+	 1dFVL1yEwJK6u4ol6AG9Spy3mob9mv0y36G/Bwk/zY22JtwUar3vQuTGiHX8s8SwsTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MgT8yPde;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxBtGnfp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F52606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9447606A32A;
 	Wed,  9 Dec 2026 18:38:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MgT8yPde
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC6791F00936;
-	Wed,  9 Dec 2026 18:38:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxBtGnfp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C68B1F0092B;
+	Wed,  9 Dec 2026 18:38:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796841489;
-	bh=kcwFmx5vgUAvyaFWONk4Eupqdoz/LzQnn6emXVtKFZ0=;
+	bh=OAvtI1icnQTxGR3mK4AK8dMU/KfOqCgEyQmzWxopzbI=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=MgT8yPde9brE4XIA/AA+aXWqztxcNpuousv5NTjab7mOyvUaQq0d0+NrpMet2yW6Y
-	 6+coPHgBScBJK44o6PmvsI2bm2/r33YNWiu4Xm9jSMXEXQHZ9C2aSle3n90WyzTEu9
-	 nOoWkerUyCAZ0B5KuGrc0KtooqSj+D/mQGe5Mn0NEUOmNnzAfJyDzWwtbi19uu+1ye
-	 xZ6NezEAKpfPIZTUnkblv3WmfYDsXJpABGLnG2gfgMvWA/ZouGVSUXHAgcQbb1c2ln
-	 fNokNjiZxCHiLQDrzQwXRSwxiSEx4doDBJRVbDJZBzQ4p1Dcy5d5pYeTY1yN+1ww+K
-	 fK2NESSEClYzg==
+	b=RxBtGnfpyJyjVRT6/Yh4xRus0SFnUO3h49Zg1RV+e3xHQsuOCTu4GszeXceDTyyNs
+	 z+L65EAHJx+bxzFs6PdfiCOvqA0I+/JCN16WB/zDjeuS1VSon/YXQT24AvCgLoOg+v
+	 vZDHUwLdut6Hx4U+NySGTeagPSttSzQ2doZQ7/PH1Q4JqMYAER4JbH8f14CO67yNqV
+	 SFtUnWHEhTXc/7yUQB/IYOT/rd7XdlGAMBwfcs1fYbXT2hu64x5mx3/v1WucaNFT8B
+	 d/dPfHjmIuppI0RdTXOyOYOrbrnPJLIAcqiOHg4PCU1cps8XJXpf+XM22ClYTbvAs6
+	 ZQValiQFMMa/Q==
 From: Namhyung Kim <namhyung@kernel.org>
-To: irogers@google.com, acme@kernel.org, 
- Lalit Maganti <lalitmaganti@gmail.com>
-Cc: james.clark@linaro.org, adrian.hunter@intel.com, 
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261018074528.974953-1-lalitmaganti@gmail.com>
-References: <20261018074528.974953-1-lalitmaganti@gmail.com>
-Subject: Re: [PATCH] perf python: Accept events larger than union
- perf_event
-Message-Id: <179684148772.3979962.16345501975218350464.b4-ty@b4>
-Date: Wed, 09 Dec 2026 10:38:07 -0800
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, Ian Rogers <irogers@google.com>
+Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
+ James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
+ Jakub Brnak <jbrnak@redhat.com>, Veronika Molnarova <vmolnaro@redhat.com>, 
+ Michael Petlan <mpetlan@redhat.com>, linux-perf-users@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261207025812.925633-1-irogers@google.com>
+References: <20261207025812.925633-1-irogers@google.com>
+Subject: Re: [PATCH v2 00/16] perf test: Structure shell test suites and
+ remove perftool-testsuite drivers
+Message-Id: <179684148819.3979962.1693522704598761447.b4-ty@b4>
+Date: Wed, 09 Dec 2026 10:38:08 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -64,15 +67,14 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Sun, 18 Oct 2026 08:45:28 +0100, Lalit Maganti wrote:
-> Samples recorded with --call-graph dwarf carry a copy of the user stack
-> and are larger than union perf_event, so session.process_events()
-> fails on the first one:
+On Sun, 06 Dec 2026 18:57:56 -0800, Ian Rogers wrote:
+> This series picks up, fixes, and simplifies Red Hat's stalled series
+> structuring shell test subdirectories into multi-case perf test suites so
+> the perftool-testsuite probe and report tests can be executed directly
+> without monolithic wrapper drivers:
 > 
->   $ perf record --call-graph dwarf -- ./workload
->   $ python3 tools/perf/python/stackcollapse.py
->   ...
->   TypeError: Unexpected event size: 4168 < 8424
+>   v1 (Ian Rogers):
+>   https://lore.kernel.org/linux-perf-users/20261206192116.139444-1-irogers@google.com/
 > 
 > [...]
 
