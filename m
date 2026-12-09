@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828029;
-	b=lSsSI0zp9T8w7nQFN9b65UwVn+eNxszm/y1D+i1I3aXcM17ALTzhs2LJj+JhCPxqABVb
-	 Kb483waUX4yfeD+oVesuLo3L0U4MRQv+ufsokTtDzeXoqOldo8XIDjRT5Ai9k/DO2WuPR
-	 yJn8aTm8j5MHKSfgswkyEEhEUQ8TDC2Y0bQln7uZCd13/GIKVamwzvNdxd5ahuNqHuP/j
-	 fRrBvAYPeFhjiWX6rXLAYnghh/j3UvDzVcbN77ds+yhR3hbRgvIXqQFWtgVBEtR5E4HZX
-	 qrn9hDkaTzPKVwv30xxrwcHQBRZuCDUKCkYxIOCsXTk6u7Ymc4sbWrjEg7iOmvxQ7wA==
+	t=1796828039;
+	b=aQjKStncL8E6120dEAJVq11vXVQDLQ7FFn6LsYCRxo08JaUf+0aFYuYqCaX1yxv1Eus7
+	 LPiQbmGLm4TGYLBn3wx0W8CXsVIqzYC6495Vvgl95FyaNwGkl4aHY7G2et/Hb75Xw24zg
+	 3WACkbN0GQ31dJSVMQNJisroLJHto/TqOKliHAlhCnTdd2fMQQNtBuJ4JF1u8uQrSdwqN
+	 TWpZeUYRgmcF8RE6FdWX5c+6s17sev1Su1ffddrAP/GReTWt8ouVGAZJuPNH+YMk+hrfJ
+	 /holt2qeXlFDmy7AnzW0VQZGzIDq8QQmuxcJwD3uvH9uPOM2u2XzBTd042OQCMC4Y6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828029;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828039;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=5Ob/Drt6D41I6B2RNO+RKZaNXp0JNQCsdmZo0YPjtOk=;
-	b=LLUythEsjkblyc0x63KojIcZNKIMLSTj616D4yjrZ9YTRAe3QuzqNn575Szi+A7tDYQJ
-	 0lhHEnBnNx0Bkm22bpRTnCXQMMwC4pKvukWRl/8R0/Enx29Nccx8LgW9KYUB0TP9hnV7k
-	 YEpK35dx6BFzkw/0TUrmfO6T36P7k5uaehG1SI3YfdAsZE8es4uhsGC1zSEM56P9BRwlE
-	 CGLbYFuwWgpqgMP1lLY+THTe/zR4xJiZZh3cYH9VpZUwgmqrv9IDYlEt9HhaaMqmewZTz
-	 whvGvFoPmRaWuZgFf8KQEkfEcHa8uuXg4a53kDhhgzf42blXotcSl9YpKxXwJ4+9GYA==
+	bh=LiEuh5HMI2UB3v6CorK0Ur193poIfgyxmhak/Aw4FC0=;
+	b=wILXyP+pPFud3mn2+ICx6ujG1ywC/C3SHtzAsuTw6SUmc+70LPEo721RCQGlqYoyJ9zD
+	 ZQhX9tNZcWMpuiXQY91dqhWJ472n13pnHc2GJFIXRlwwUAM/dRoDkRwNElibsU9dngU5b
+	 i926V284t9ZfEmBaTgPJXTTUWrwVrpmQMDKuo/HocN5Xvqogy6MWrmHrYn9oTUlaxP1zk
+	 71T3U8gUAkTEoL145Lt7MKfhWZnylOAHgJ1Ni8a6nJBfAAwOyx/4O+Llqfzn9nW9jSJMO
+	 BwTUoUMA9EVx/A5whv6uMAaUQrjEs4w/1csWWCaIXo7IdJgBenAlfY0QCLRs0NQYxVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hUjP1gk/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4BK896o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15BF3606ABBE;
-	Wed,  9 Dec 2026 14:53:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B310606A6AC;
+	Wed,  9 Dec 2026 14:53:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hUjP1gk/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB3F31F00A13;
-	Wed,  9 Dec 2026 14:53:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4BK896o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA95E1F00A11;
+	Wed,  9 Dec 2026 14:53:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796828028;
-	bh=5Ob/Drt6D41I6B2RNO+RKZaNXp0JNQCsdmZo0YPjtOk=;
+	s=k20260515; t=1796828038;
+	bh=LiEuh5HMI2UB3v6CorK0Ur193poIfgyxmhak/Aw4FC0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=hUjP1gk/VMBklGw77tYJ3WAgYpNECHLilEdcpTULDsj/HdFub25xHrAiyIS6cEznu
-	 ZW//7X8xbXhBI9CiNa1qhUzYwVDplcQKiR7gvpu5/xHpnKH+SQRvo7t3gMbxjhcrd0
-	 iZKQAqe602V+Xi0V3BaQitrCs9nWGSXzdVbyz2F51DZYFZc1pdVNECQEK6SEqgtJ/r
-	 IM6n3FjJCEmqTqKpVgvojNUlvSwTV3JqbneXgcaUiAP8k/esW37qFciUmtUej69ohE
-	 JQmIlSTq8IykvFqjekdsVDbYIlsV0Z/lSM6rnRIgcn52mu0PglhP42z7svVkmX4mBT
-	 0Nxdf7rjJATUw==
+	b=h4BK896o0tYt8ChN7KZOSk4/wvx0jjUdXWI2vA4qz1B/0gKl9MnN0e1RAnH/kVLKE
+	 tm8+GPWaxvaa9yg0hDXrCT3fJYzk4CSVwhtobE+1KXXraTMEmHrNomLOJaUu6147Ix
+	 gItx7V6D8oCLqP/dXHKsHPTSJGOBqxFQpVYe0lbS71yDPiyr3loAzDoXXInWkDM1bv
+	 BjG5B6bzu7TZj9MOnPCmIssYErWD5y0EIeJY8qheWY1vqjayv4OlsZoNS0NzGse0jt
+	 hWX3dOLNJs+Pqz8RdarwJ+MYZPoA7/vXFx4W09NuXXKmodPGTw04ROq/u76ppJXa5l
+	 QeqiJ3hxvdG7w==
 From: Christian Brauner <brauner@kernel.org>
-Date: Wed, 09 Dec 2026 15:51:59 +0100
-Subject: [PATCH RFC v3 16/26] lsm: let bprm_committing_creds set
- bprm->tty_detach
+Date: Wed, 09 Dec 2026 15:52:02 +0100
+Subject: [PATCH RFC v3 19/26] time/namespace: add timens_on_exec()
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-work-exec-update_lock-v3-16-c581732d7247@kernel.org>
+Message-Id: <20261209-work-exec-update_lock-v3-19-c581732d7247@kernel.org>
 References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -68,137 +67,166 @@ Cc: Jann Horn <jannh@google.com>,
  David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5350; i=brauner@kernel.org;
- h=from:subject:message-id; bh=rOoN12/RgSCBNaRvrbY2kFpZExOO9CPnEVTU4tSq+HA=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWstgd9MQ/kJ8R+aarc71Nn1LLuApyKl9+5eQ
- eJ2sQc1Z86JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrLQAKCRCOsFbVPuyx
- LXHSEACvVpUx+aOexTJw2yrPy7OVhoHNJ9cJLnhtcoPjZFJV6HOMi5jSmYzb2R78Wn8tQDswdre
- P+JT+KsNjUZUmVA1Fq1lf9b5DL4CDWaHB9Rgu8irkCNqAMMub+yeY0XlrF/DWqt6Vjgu1Jd+RPY
- Xq5i5pEJXKdOehagSDZOCl3X6ps8CNb5YXC5B0EqymMBHjVIfS9Yyveby5GPJ+Uy95OGLiD3PpP
- 6jmu2BWiqLUiWC3w7z0xO2GF7irzta6TTZI8571o9H2KMkcWbOvw8dENcXTFIoHN4iH/D4SuxDV
- B3bQF/RMClRrJYKDeiqcjogoPkeqdDZ6clKrdMb8P3A4voQvP2qFlStjXdTZXo/SKBw6pUXJgBt
- +pRRXEwwBBvB/gvzd1EQevQGVct8dhdyLqHVOdkIip9Jx/DpqXal/21RPgi5z9/Ych4Qo8FjEoP
- pcQW2CxsArYHPm+BjCQ5245S1zqm7F6BMBizOcRQ0uP7HpTLTDwfvKsHfcB3NtfaV1dkHfc9IPw
- bepWuk6TqR/DPN5KSkEdLj8KNwCzgJXdVzAz94WpvCfO9fIQbW2Iht+/knc3Sr8cf2BKPsSKQOO
- EhjZvA05Sc2jM20NQXysvc2++wHcNC2PlF01XPALZ1SXVt+2gApG4M09rcvFGyCSxOADGBA94jB
- mja+ITY1i6NjSZA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5347; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=SgLe2pxYaZweozNBGdjI77gex57aWzBdadJebVqOQe8=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWsxzCaQ7O0fxfc/iXFZ14Z6fJOz8RlvqsS1N
+ 2KpLmq/tReJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrMQAKCRCOsFbVPuyx
+ LSpfD/9jS0c75ZENYCZHZtbg7hEwdwrfYT05WXsIW90s6v+EcKQNlISXCpWpFjtWu5483bwBGAd
+ r/N0ZSjy2SnEduwWQbkEuIGaTOKj5XX/+XbWwoL65JHeUTmlQyLe1eF597cwmLRX4cGfeqkak6+
+ KmGzSTip+5vsZVVFGGraDHXysSG4QzdMLg2MHmYssPfsEHOBEeMOQrhmuEQ+RBSx0RKr7vhK/Ft
+ roS9oqKpeO/wp9xDo14y5ef0CIb/OJkg7sS9YYJ8msb1rRtTSXUkXnc2MTNiltv2is2xH4MqDCV
+ o+46RGUmy/U9YARBVbCdUSNUqm80ZkvKLcsh0/SAQHxe9irxq9o3g3hclSz00B60LI2Gnr/vfmj
+ zLyH7vnMVg2M1wNSgDYO7COoYMQnXD+lUADbKPEncmgajuYaEEQ31YAzE+SEIrhzurUvddNTqxh
+ ERhzYXJ7VmcZX9hnp1b19B017+d3ReEFzfUfhgHS3R5Q3Z0PO0bYuFAJ9ZaDVa2KYcZ/3/+grFU
+ n5+DtKL1QgS2E+AeHV3nPMJ2wvC6BG+IPkzhbOoSNqJadw0IoFM+2gpFQs93FK7iiVV7Ik/UNk0
+ 9T8Wku9cgT8SJQWtRFidLFKpQ3NaUQCyZp1qc1fHyI+D4qM4h6s/oWEcdQ68B6AtFFZYl4/Haxt
+ rg1G+ugVX/w+gjQ==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-SELinux and AppArmor take the controlling terminal away from a task
-that execs into a context that may not use it. They will do that in two
-steps: hang up in bprm_committing_creds and detach in
-bprm_committed_creds once exec_update_lock has been dropped. So they
-need to remember in between that the terminal still has to be detached.
+A task that has unshared its time namespace is moved into the new time
+namespace when it execs. exec uses timens_on_fork() for that. It moves
+the nsproxy into the time namespace of its children, freezes the offsets
+of that time namespace and unmaps the vdso data of the mm the task is on
+so that it's faulted in again for the new time namespace.
 
-The bprm is the right place for that as it lives exactly as long as the
-exec. Add a tty_detach bit to it.
+But exec doesn't need the vdso data to be unmapped. The task is on its
+new mm when it switches and that mm doesn't have the vdso mapped yet.
+The binfmt maps it later and vvar_fault() picks the page for the time
+namespace the task is in then.
 
-No functional changes.
+Add timens_on_exec() which does the same as timens_on_fork() but leaves
+the vdso alone. It doesn't look at the task or its mm so it can be
+called before the mm is switched and it doesn't take the mmap lock.
+
+exec will use it in the next patch. No functional changes.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- include/linux/binfmts.h       | 8 +++++++-
- include/linux/lsm_hook_defs.h | 2 +-
- include/linux/security.h      | 4 ++--
- security/apparmor/lsm.c       | 2 +-
- security/security.c           | 2 +-
- security/selinux/hooks.c      | 2 +-
- 6 files changed, 13 insertions(+), 7 deletions(-)
+ include/linux/time_namespace.h   |  5 +++++
+ kernel/time/namespace.c          | 28 +++++++++++++++++++++++++---
+ kernel/time/namespace_internal.h |  4 ++++
+ kernel/time/namespace_vdso.c     |  5 ++---
+ 4 files changed, 36 insertions(+), 6 deletions(-)
 
-diff --git a/include/linux/binfmts.h b/include/linux/binfmts.h
-index 2e87faf9a8c2..51ea279861a7 100644
---- a/include/linux/binfmts.h
-+++ b/include/linux/binfmts.h
-@@ -62,7 +62,13 @@ struct linux_binprm {
- 		 * Set by user space to check executability according to the
- 		 * caller's environment.
- 		 */
--		is_check:1;
-+		is_check:1,
-+		/*
-+		 * Set by bprm_committing_creds hook when it hung up the
-+		 * controlling terminal and bprm_committed_creds still has
-+		 * to detach it.
-+		 */
-+		tty_detach:1;
- 	struct file *executable; /* Executable to pass to the interpreter */
- 	struct file *interpreter;
- 	struct file *loader;
-diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
-index c1bb7501d530..9c33a7bb72e6 100644
---- a/include/linux/lsm_hook_defs.h
-+++ b/include/linux/lsm_hook_defs.h
-@@ -53,7 +53,7 @@ LSM_HOOK(int, 0, bprm_creds_for_exec, struct linux_binprm *bprm)
- LSM_HOOK(int, 0, bprm_creds_from_file, struct linux_binprm *bprm, const struct file *file)
- LSM_HOOK(int, 0, bprm_check_security, struct linux_binprm *bprm)
- LSM_HOOK(void, LSM_RET_VOID, bprm_revalidate_files, const struct linux_binprm *bprm)
--LSM_HOOK(void, LSM_RET_VOID, bprm_committing_creds, const struct linux_binprm *bprm)
-+LSM_HOOK(void, LSM_RET_VOID, bprm_committing_creds, struct linux_binprm *bprm)
- LSM_HOOK(void, LSM_RET_VOID, bprm_committed_creds, const struct linux_binprm *bprm)
- LSM_HOOK(int, 0, fs_context_submount, struct fs_context *fc, struct super_block *reference)
- LSM_HOOK(int, 0, fs_context_dup, struct fs_context *fc,
-diff --git a/include/linux/security.h b/include/linux/security.h
-index e1a85b2f7005..1694a1f08c8c 100644
---- a/include/linux/security.h
-+++ b/include/linux/security.h
-@@ -361,7 +361,7 @@ int security_bprm_creds_for_exec(struct linux_binprm *bprm);
- int security_bprm_creds_from_file(struct linux_binprm *bprm, const struct file *file);
- int security_bprm_check(struct linux_binprm *bprm);
- void security_bprm_revalidate_files(const struct linux_binprm *bprm);
--void security_bprm_committing_creds(const struct linux_binprm *bprm);
-+void security_bprm_committing_creds(struct linux_binprm *bprm);
- void security_bprm_committed_creds(const struct linux_binprm *bprm);
- int security_fs_context_submount(struct fs_context *fc, struct super_block *reference);
- int security_fs_context_dup(struct fs_context *fc, struct fs_context *src_fc);
-@@ -758,7 +758,7 @@ static inline void security_bprm_revalidate_files(const struct linux_binprm *bpr
+diff --git a/include/linux/time_namespace.h b/include/linux/time_namespace.h
+index 58bd9728df58..e382d177d5bf 100644
+--- a/include/linux/time_namespace.h
++++ b/include/linux/time_namespace.h
+@@ -53,6 +53,7 @@ struct time_namespace *copy_time_ns(u64 flags,
+ 				    struct time_namespace *old_ns);
+ void free_time_ns(struct time_namespace *ns);
+ void timens_on_fork(struct nsproxy *nsproxy, struct task_struct *tsk);
++void timens_on_exec(struct nsproxy *nsproxy);
+ 
+ static inline void put_time_ns(struct time_namespace *ns)
  {
+@@ -142,6 +143,10 @@ static inline void timens_on_fork(struct nsproxy *nsproxy,
+ 	return;
  }
  
--static inline void security_bprm_committing_creds(const struct linux_binprm *bprm)
-+static inline void security_bprm_committing_creds(struct linux_binprm *bprm)
- {
++static inline void timens_on_exec(struct nsproxy *nsproxy)
++{
++}
++
+ static inline void timens_add_monotonic(struct timespec64 *ts) { }
+ static inline void timens_add_boottime(struct timespec64 *ts) { }
+ 
+diff --git a/kernel/time/namespace.c b/kernel/time/namespace.c
+index 635f7e544bcc..3229d03b20b2 100644
+--- a/kernel/time/namespace.c
++++ b/kernel/time/namespace.c
+@@ -210,20 +210,42 @@ static int timens_install(struct nsset *nsset, struct ns_common *new)
+ 	return 0;
  }
  
-diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
-index e3d047f18be2..95caf5646128 100644
---- a/security/apparmor/lsm.c
-+++ b/security/apparmor/lsm.c
-@@ -974,7 +974,7 @@ static void apparmor_bprm_revalidate_files(const struct linux_binprm *bprm)
-  * apparmor_bprm_committing_creds - do task cleanup on committing new creds
-  * @bprm: binprm for the exec  (NOT NULL)
-  */
--static void apparmor_bprm_committing_creds(const struct linux_binprm *bprm)
-+static void apparmor_bprm_committing_creds(struct linux_binprm *bprm)
+-void timens_on_fork(struct nsproxy *nsproxy, struct task_struct *tsk)
++/* Move @nsproxy into the time namespace of its children. */
++static struct time_namespace *timens_switch(struct nsproxy *nsproxy)
  {
- 	struct aa_label *label = aa_current_raw_label();
- 	struct aa_label *new_label = cred_label(bprm->cred);
-diff --git a/security/security.c b/security/security.c
-index 8fc135e6cf08..abaad5fe0b03 100644
---- a/security/security.c
-+++ b/security/security.c
-@@ -871,7 +871,7 @@ void security_bprm_revalidate_files(const struct linux_binprm *bprm)
-  * Use the bprm_revalidate_files hook for that.  This is called immediately
-  * before commit_creds().
-  */
--void security_bprm_committing_creds(const struct linux_binprm *bprm)
-+void security_bprm_committing_creds(struct linux_binprm *bprm)
- {
- 	call_void_hook(bprm_committing_creds, bprm);
+ 	struct ns_common *nsc = &nsproxy->time_ns_for_children->ns;
+ 	struct time_namespace *ns = to_time_ns(nsc);
+ 
+ 	/* create_new_namespaces() already incremented the ref counter */
+ 	if (nsproxy->time_ns == nsproxy->time_ns_for_children)
+-		return;
++		return NULL;
+ 
+ 	get_time_ns(ns);
+ 	put_time_ns(nsproxy->time_ns);
+ 	nsproxy->time_ns = ns;
++	return ns;
++}
++
++void timens_on_fork(struct nsproxy *nsproxy, struct task_struct *tsk)
++{
++	struct time_namespace *ns = timens_switch(nsproxy);
++
++	if (ns)
++		timens_commit(tsk, ns);
++}
++
++/*
++ * An exec moves the task into the time namespace of its children. @nsproxy
++ * is the nsproxy the task switches to once it has its new mm. That mm has
++ * no vdso data mapped yet so there's nothing to unmap and this can be
++ * called before the mm is switched.
++ */
++void timens_on_exec(struct nsproxy *nsproxy)
++{
++	struct time_namespace *ns = timens_switch(nsproxy);
+ 
+-	timens_commit(tsk, ns);
++	if (ns)
++		timens_set_vvar_page(ns);
  }
-diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-index 5c964602b110..77af01716d51 100644
---- a/security/selinux/hooks.c
-+++ b/security/selinux/hooks.c
-@@ -2554,7 +2554,7 @@ static void selinux_bprm_revalidate_files(const struct linux_binprm *bprm)
- /*
-  * Prepare a process for imminent new credential changes due to exec
-  */
--static void selinux_bprm_committing_creds(const struct linux_binprm *bprm)
-+static void selinux_bprm_committing_creds(struct linux_binprm *bprm)
+ 
+ static struct user_namespace *timens_owner(struct ns_common *ns)
+diff --git a/kernel/time/namespace_internal.h b/kernel/time/namespace_internal.h
+index b37ba179f43b..f037439d12cf 100644
+--- a/kernel/time/namespace_internal.h
++++ b/kernel/time/namespace_internal.h
+@@ -15,6 +15,7 @@ extern struct mutex timens_offset_lock;
+ #ifdef CONFIG_TIME_NS_VDSO
+ int timens_vdso_alloc_vvar_page(struct time_namespace *ns);
+ void timens_vdso_free_vvar_page(struct time_namespace *ns);
++void timens_set_vvar_page(struct time_namespace *ns);
+ #else /* !CONFIG_TIME_NS_VDSO */
+ static inline int timens_vdso_alloc_vvar_page(struct time_namespace *ns)
  {
- 	struct cred_security_struct *new_crsec;
- 	struct rlimit *rlim, *initrlim;
+@@ -23,6 +24,9 @@ static inline int timens_vdso_alloc_vvar_page(struct time_namespace *ns)
+ static inline void timens_vdso_free_vvar_page(struct time_namespace *ns)
+ {
+ }
++static inline void timens_set_vvar_page(struct time_namespace *ns)
++{
++}
+ #endif /* CONFIG_TIME_NS_VDSO */
+ 
+ #endif /* _TIME_NAMESPACE_INTERNAL_H */
+diff --git a/kernel/time/namespace_vdso.c b/kernel/time/namespace_vdso.c
+index 5ac7b6a6d3a8..59777131981c 100644
+--- a/kernel/time/namespace_vdso.c
++++ b/kernel/time/namespace_vdso.c
+@@ -83,8 +83,7 @@ struct page *find_timens_vvar_page(struct vm_area_struct *vma)
+ 	return NULL;
+ }
+ 
+-static void timens_set_vvar_page(struct task_struct *task,
+-				struct time_namespace *ns)
++void timens_set_vvar_page(struct time_namespace *ns)
+ {
+ 	struct vdso_time_data *vdata;
+ 	struct vdso_clock *vc;
+@@ -138,7 +137,7 @@ static int vdso_join_timens(struct task_struct *task, struct time_namespace *ns)
+ 
+ void timens_commit(struct task_struct *tsk, struct time_namespace *ns)
+ {
+-	timens_set_vvar_page(tsk, ns);
++	timens_set_vvar_page(ns);
+ 	vdso_join_timens(tsk, ns);
+ }
+ 
 
 -- 
 2.53.0
