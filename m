@@ -1,55 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827380;
-	b=beOp1rrhGFvNbVv0qOep/yE+E9UbzBYA1uOPc4bh7FfOqkfbMemJ2/lXgKC7YoMUzHDm
-	 FwMqtJoex/ZStN4/VyAz1iaUghMw+60bltqNA46ewAxMQH+bKjcaPZiaTHB41zhBs0Q9m
-	 fo+BcE0gL6M8bEKl/mP4zRVgI271EIramgKxD1udDUwPNNI5y3RH/oZjB8tmpVFwFdSy/
-	 Z26JTlMx7qyyHvieaMveCHUS4PMLBU+fFHPhd9OP5evWNy7Ywcz6N9v1crsSi87TVJHuj
-	 PRpHyEsCdUUfqLy1XCmvqlw/vtyJyHD5gyqpkaYTGOWyr/5guoBh/PscwxV15AdSUow==
+	t=1796827977;
+	b=wAAoDmZpxq6wZlSXRbSmjRjETfw6hH5OY5ynOVtVmA1oBgcn4eH/wxFxNeBQVd9euV81
+	 28s1QbmBLtP2ocCQXZa92sRJ515VSb/qLScEaRKwq1/uixMj4wPudKkd2toM4mmba0Ckd
+	 X4ufLi6ExT+c/XCEV4qCxSIkZLEjme86vq4pXNs2/55nuKxhIK4GJhplDg3Mk4ZGxzYtw
+	 Qhi76sX6cbBSaL9GRaAMT/PRCqW1J2i1/5DLrR91hqrTkTPhGP7uclt/O73yRc0JEc+h3
+	 sm/hu2F48aNI8dvH/mQUZfpoRqK+DH8YTyhRKovGioH+vs07P8nykSlOt0r01EWkQxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827380;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=N6CLwfTxh2k9O6D+0KZtwJHJH3scLQUidc3p5pyZucM=;
-	b=yCIFrg3XJBADrTt57Wa9eXWRdBPYDWKFyOg0N/SathxBjCKfBWGuaXAGas1lILb94kli
-	 He9rRtLex+6uQ5uIp0FhcxXrKXOCZLXc3vLZ4k7wJc2pSuVsR7+JtlvUeG47TFGRMSGI6
-	 22swCriv8Sq9F1TI0Vcb+e1dSUn5bz0arn8R05pWQAANNOk8xdaNSOjPpP2cuwrgiR3ro
-	 NVS1ve7Al+EbAueJIXes1fSc1G8TqRbFlqZfFCsr38ynLNhkMmScc5yiq2JJwRDiqZhD7
-	 iCr/ODEQIhCQgFhRpMEYK7etoiVUQ53Eyd8ognhUECP87T+Mx0Z30R+8V8Him4asvMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827977;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=QawX6rt6bhyIbAMdXOb0h/vKdTCwlO6RLZs00fN4G8Q=;
+	b=clw5KsYbLJJhDQMRBR8N7gmwAjMZiJyujR7Cd15BneNDyfl2Kwsu8Y41uK/mzlDnf11/
+	 +z6UXW/74osQ8iIqYl83IG53BLUITCHy4ArBawjYuQnd7LtDXcU/IRxT9heEc42riCNoT
+	 bCLvaJJxYgsl9J+1FyzZLd+4qTIdKDFB2talVaTq5dzxsLtdgTb0EV1a31KN0bjYQpjbu
+	 vI8HGvo6RKOzpU8LgLbfDRUmkvTizf5v478dIgc6DBPxKyryBB1xH1Try13x5RkIWHwsJ
+	 EMg7k8EpVVMLbh+IGHrziQV6wk0v8kapyp8fSlpm+xj6DACSKOwWbTddZ1iUk/qC6WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ci9PnuxQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qc6JezdT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11013606A31D
-	for <linux-perf-users@vger.kernel.org>; Wed,  9 Dec 2026 14:42:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F3EE606A681;
+	Wed,  9 Dec 2026 14:52:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ci9PnuxQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACC6D1F00936;
-	Wed,  9 Dec 2026 14:42:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qc6JezdT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B59A1F00936;
+	Wed,  9 Dec 2026 14:52:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796827379;
-	bh=N6CLwfTxh2k9O6D+0KZtwJHJH3scLQUidc3p5pyZucM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ci9PnuxQNAg71g+H2Z2Wvc5Gy2izDmKuj3JH5LS8ZQzi17SGd3usegVlNnofU3TsZ
-	 lLrO9X47hl5EcixEoDFF6uE6Sfg6Ai/FmeVxVo04lWPJJUbxvRosnamjkl2NrRqZ8N
-	 Kcoljf/H/i0zz7jIFhzSZL1qND6ee2XNx9ZF2bHxqN7IEgyMYJW4yGXsLaFCZaLDy7
-	 OwOc2WTyDOgpw6yvhfPvJJbWbDQWFohBQIP7gMaFUi4o4++IqJ4/P9KgKXAhHPo8bN
-	 PXVGUSvthhVrUIa6nwcFlEhxzpnVn9Ekik1AyonGxs0al3A+Okz/TOsv0Be6YKeTq2
-	 i90MX6X/45Dwg==
-Message-ID: <sashiko-outbox-258952@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] perf/core: Lower the perf_event_max_stack limit
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yingjie Wang" <flashhhhha@gmail.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261209142221.174832-1-flashhhhha@gmail.com>
-References: <20261209142221.174832-1-flashhhhha@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796827976;
+	bh=QawX6rt6bhyIbAMdXOb0h/vKdTCwlO6RLZs00fN4G8Q=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=Qc6JezdTx6HpjyujBnEADzPvaDM2ofLdwxpTvWrwZyRYgzlFR+BvPo2MFkL6mJR2M
+	 RxESc2M1NRJK/vkn0ecRjVIs4zd0flCWunAWTaFLRX87AJd0KEcfxT+hYz8/4tcOur
+	 Y7gbYgdfEhJDJz4nVop0ikfsWp4BM9U4RFoKH6ERz5NiR0yMFtyFyqnTaD/UPlpaWd
+	 ilboI0raMk/Nm56Z797N9jj0DJ9Py0mfY5dQ5v7B2nvfhBOK5I/hxhw3BeYjXtKGg+
+	 vLHhahIMEyRF2JSRYSzs0WNOWAJY7uOUptZlPO0n3FtFYW0MXPI/Mmarz3I/PpnHkx
+	 dppYZpLCcWAHg==
+From: Christian Brauner <brauner@kernel.org>
+Date: Wed, 09 Dec 2026 15:51:44 +0100
+Subject: [PATCH RFC v3 01/26] proc: copy namespace link after dropping
+ exec_update_lock
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -59,34 +53,118 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 14:42:59 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-work-exec-update_lock-v3-1-c581732d7247@kernel.org>
+References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
+In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: Jann Horn <jannh@google.com>, 
+ Linus Torvalds <torvalds@linux-foundation.org>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, 
+ selinux@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-mm@kvack.org, 
+ linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
+ David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org, 
+ "Serge Hallyn (AMD)" <sergeh@kernel.org>
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2853; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=VDNo3f9XJU73zIOfCXI8YAazvaGDX6TlaG2kI4oixLc=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWsUuz7c1cuyrG/tZ6nl7+uLRrYk/WVdjV20A
+ IRzAa/HafmJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrFAAKCRCOsFbVPuyx
+ LVUuD/90t7cvgPAk7r3Qz4ibORh8FbJoF9SuwUrAmz95PQUbNgF9TnSh256QkuPgVZETlyshaZm
+ cGlOopHdSTkdjO3sIh/bFJaFFZx1CAil88rm0NTn0fg5FJ7VyKSqOdxn7sIHaIijpwTYk+zq1vY
+ ubVa/NZ9bA98nqAAKvDmzZhqxytTr8p50JgYfP3dPuZlMizPjx0W6LxrOJ6ruBH83GuWny5iXkp
+ pr45kT+wZkf1T7jSuQ8ZMKXLtL4WZL1bulmjBIwUAEDBTdjtzrqNcOo1uJPj6SD35uGqW7iOCOW
+ xC78nE+fy1AGlpmencuqvkUSb0Cu2VNkEvMYq0W6msdR9vY+Gj7FTxrDYKT8sAWJOBPkm/YwjTx
+ PfaY1yL+xsbSZsZ5Oj/W4szre3whKFLzr6nVIkDFHSUWmQlQzOwpaeMXMGl2KcNEGvL9/GfNt3g
+ QWeWzlVlTCIPliSTNSrUE3mGWefAZpdZPmupkiMJMaUABSpxSxa7Bq2K8CJ7kmCKkV7pAl29j3B
+ oeRWXXLq7NiJkEbcilj9m5gS9i60D16mZa/hwWz9gpJEKexeH0IIeqCIv0kVGc3K6FVD9uuADa7
+ tPR/waslghe0DqaLZdNTD9oQzNXqN/LK2UO4UeV/UvU5kwsgXncApma11nYgP7OdIXLvinXTy1i
+ 07QywP6nbhdo3eA==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-> kernel.perf_event_max_stack accepts values up to 640 * 1024, but values
-> that large cannot work.
->=20
-> The per-CPU callchain buffers are sized from the sysctl and allocated
-> with kmalloc_node(): PERF_NR_CONTEXTS entries of
-> (1 + max_stack + max_contexts_per_stack) u64 each.  With 4K pages and
-> the default MAX_PAGE_ORDER and perf_event_max_contexts_per_stack, any
-> value above 131063 makes this larger than KMALLOC_MAX_SIZE.  The first
-> callchain event or BPF stack map then triggers a warning and fails with
-> -ENOMEM:
->=20
->   WARNING: mm/slub.c:5459 at ___kmalloc_large_node+0x134/0x180
->   Call Trace:
->    __kmalloc_large_node_noprof+0x20/0x120
->    __kmalloc_node_noprof+0x586/0x750
-> [ ... ]
-> Fixes: c5dfd78eb798 ("perf core: Allow setting up max frame stack depth v=
-ia sysctl")
-> Reported-by: Xianying Wang <wangxianying546@gmail.com>
-> Closes: https://lore.kernel.org/all/CAOU40uAHO9-59HB2VmCBfC5OiNg3BZBd-32j=
-phtRd-nkvhD6Dg@mail.gmail.com/
-> Suggested-by: Peter Zijlstra <peterz@infradead.org>
-> Signed-off-by: Yingjie Wang <flashhhhha@gmail.com>
+proc_ns_readlink() copies the name of the namespace to userspace under
+exec_update_lock. If that faults the lock is held for as long as the
+fault takes. With a buffer in a mapping of a file on a FUSE filesystem
+or in a range registered with userfaultfd it's the caller who decides
+how long that is:
 
-Sashiko has reviewed this patch and found no issues.
+  locks held by ns-reader/230:
+   #0: (&sig->exec_update_lock){++++}-{4:4}, at: proc_ns_readlink+0x180/0x340
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209142221.1748=
-32-1-flashhhhha@gmail.com?part=3D1
+In the meantime an exec of the task waits for exec_update_lock past the
+point of no return. And everyone else who needs the exec_update_lock of
+the task queues up behind the exec. So a read of /proc/<pid>/stat hangs
+as well:
+
+  task:exec-task       state:D pid:229
+  Call Trace:
+   __schedule+0x1691/0x4b00
+   schedule+0xe0/0x2e0
+   schedule_preempt_disabled+0x11/0x20
+   rwsem_down_write_slowpath+0x472/0x1820
+   down_write_killable+0x1ba/0x240
+   begin_new_exec+0xa4b/0x2df0
+   load_elf_binary+0x340/0x4af0
+   bprm_execve+0x772/0x1400
+   do_execveat_common.isra.0+0x3d9/0x540
+   __x64_sys_execve+0x8c/0xc0
+   do_syscall_64+0x110/0x600
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+  task:stat-reader     state:D pid:231
+  Call Trace:
+   __schedule+0x1691/0x4b00
+   schedule+0xe0/0x2e0
+   schedule_preempt_disabled+0x11/0x20
+   rwsem_down_read_slowpath+0x5cc/0x10c0
+   down_read_killable+0xf1/0x5f0
+   do_task_stat+0x13b/0x2870
+   proc_single_show+0x110/0x1d0
+   seq_read_iter+0x2e4/0x1280
+   seq_read+0x29b/0x550
+   vfs_read+0x171/0xb20
+   ksys_read+0x111/0x250
+   do_syscall_64+0x110/0x600
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+All it takes is being allowed to read the namespace links of the task.
+
+The name is formatted into a buffer on the stack anyway. So drop the
+lock before it's copied out.
+
+Fixes: 6650527444da ("proc: protect ptrace_may_access() with exec_update_lock (part 1)")
+Cc: stable@vger.kernel.org
+Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/proc/namespaces.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/fs/proc/namespaces.c b/fs/proc/namespaces.c
+index ea6ec61a0430..4c91ccbed21e 100644
+--- a/fs/proc/namespaces.c
++++ b/fs/proc/namespaces.c
+@@ -92,12 +92,11 @@ static int proc_ns_readlink(struct dentry *dentry, char __user *buffer, int bufl
+ 		goto out_put_task;
+ 
+ 	res = -EACCES;
+-	if (ptrace_may_access(task, PTRACE_MODE_READ_FSCREDS)) {
++	if (ptrace_may_access(task, PTRACE_MODE_READ_FSCREDS))
+ 		res = ns_get_name(name, sizeof(name), task, ns_ops);
+-		if (res >= 0)
+-			res = readlink_copy(buffer, buflen, name, strlen(name));
+-	}
+ 	up_read(&task->signal->exec_update_lock);
++	if (res >= 0)
++		res = readlink_copy(buffer, buflen, name, strlen(name));
+ out_put_task:
+ 	put_task_struct(task);
+ 	return res;
+
+-- 
+2.53.0
+
