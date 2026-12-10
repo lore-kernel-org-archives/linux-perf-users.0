@@ -1,86 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917136;
-	b=3KOGvdD+HpwXjk/ga25aQ7XsIt1fcw70YqbssLP2BlDa9+H/UiKPqUQXFAQEGGWcDZyG
-	 C0XZvJYU2aFG1S9VMaJdTJPfsSREFN4Vj1jzRegtQO8nYuPn58XczNXIDb3S6RVonWJUT
-	 Cco0JoM/+dft9a5S2LKFmKGPS/i9VpM1Xx0VmTLrW8AzFgdJW+NEQncsYPmlabton/FPw
-	 SeqS4ONQdLWt3kVvkE8dH1QuA1fDF43xCLOxUarZ78SETm+Qh4SNbOE7GO+xsQFRjC8cU
-	 OoxJIlUM8xtAFIhKHgUIBum7TxCa32GUphCbn9xHp3FCXWNcfW1ZzBpGM94NtH/RBeA==
+	t=1796917137;
+	b=l3rzp+Jc8xDCgupP5Q6ETXcaO8N6StbMbhjxnCUgrkHz/b+rbhB4LGNmgX7EwCD4Cmkt
+	 BZiJG+5fJonnfAcRKN/7k+Z/flQ0nJKcKjvKnwjktFfskQt5X020ycU7bjqmfy8NiJC+m
+	 JhybvhuJ6soKMTynlxF7hbdQZGcAVoOj1ZICB8iF4EU4hjTnIsdLcsGaF27E/t6Elj3ZK
+	 Kfj79S05EezQKTOG6OdRC8CSYrPVibP1lmNgM6VhtUVvcQVi2bo4KZcimXvCqlpUv+QcI
+	 JFW3QVxXwEEKFE+s0S9eNFigk6CckFVJL0scqEyLP/eB/02lXJ+e6X2vZSK+ZYUE6qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917137;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=r+CpB4oytH55MUUyvFay/CSB1ZYRRlf7DhotRgOM2Ho=;
-	b=nlD9l+y7QMGzJaLR2ff6xcUrp7wHZSOCNv+7Oonvgj5NfMRqY1UdPGEL51RkVatBmnFt
-	 o+OmxueICfVpSElXVjx8sfSDxRgZ4EoyxnPZ17KGxFwVj/EXT1zhtbtIF9jaciGXkjzD/
-	 GDGFGlycRC9hzVFEquedFHv9CGMSyCFGgzLvBhUO9B+DvfBe331iQ0gNIxbXTXn+Ak3r7
-	 xaU5nFh6T/jocc9IxZ1MA+X/xXfHjTXMZDCFStQwKEwGqdNPI66e3p6e2DmoHPNHM8cUE
-	 DORKdk4tAfEsot1u+mix1HwmI5dqh6IwGbZG+zV2nmmF7RmbZY2Hk5sCP9IQ7Hi6Z4Q==
+	bh=aNiJqx6vD/kbPbdSLFCFoUwRQJjeZHpOrDG3AD/rHoA=;
+	b=PZaSxspxcO7HVO7R7eS38oiVimY/P2Y/cf9rjPteOgzX54E9Qdwz6FR9kxyQpK87GG2s
+	 yQIBmyZxZ+0g5VPbr36F89dJLsW3EGyEHh+Yt8QDsIV+bzXDYJC0+TkQ7IGeRNhbp2/Ua
+	 EgiF8QGBEeAKOlMjgiAoEH//0bGsj7ALjsKGQAiU008gNZfxcJvffRNeQ1jKUti0N6yji
+	 cz06zWzgCl397yxnj9WVW+UiwC3Zx9b3Oiu5BQf/KvN00BhcGDnTAp3grXTzMvLv/eFB2
+	 GCDubYGaN21BtgRDtz4VRKUZfHOKZJKgthyxxGUKOoa8OnWhPLnBBBPlUiIGxPb4vgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=kc1nZzle;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Lp6lHKfe;
 	arc=none smtp.remote-ip=209.85.221.46
 Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68DD8606A6B6
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 15:38:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68DD8606A6B6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8629A606A6A7
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 15:38:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8629A606A6A7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=kc1nZzle
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo867777f8f.0
-        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 07:38:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Lp6lHKfe
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-49412eb1474so1609754f8f.3
+        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 07:38:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796917134; x=1797521934; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796917135; x=1797521935; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=r+CpB4oytH55MUUyvFay/CSB1ZYRRlf7DhotRgOM2Ho=;
-        b=kc1nZzleaGAezsHM4V0kG7ZOlEIkT1Q90xgJCjMiYDmr4XawkldYVbZoblQalQ0miR
-         m8Q3nK00Hs+Urkc5fhNkyth6CfwyPOqTBo71gvqv9Nqoxpiiu/nC+UOJQlGsSY/wY7qm
-         Bhn/UPDSjsz+7rIV0TamjsBekg91tfWRzo0AOtviBW+VUwvloypjzdyEbnkNCL4+hcbo
-         NQWOxQPdLUDKK2m127ecFvXAes8CepIWjSi/y4OZGcGRrYXfGzD9XH+TwVkuBo4jGk6f
-         dTM1jKVjVWsBvFrH7Baos+8cCsjPythC+3x35N5ZsvfQL/uNFUs/9vM3GwSrDFbSAHFo
-         v6fw==
+        bh=aNiJqx6vD/kbPbdSLFCFoUwRQJjeZHpOrDG3AD/rHoA=;
+        b=Lp6lHKfe7u6nWI3WkSj95/xVlEsYbe0+Uown617IOfh7DCS+vcKWDMK6oGTcG+twx1
+         41gMreR43E/xfvzqPqKy4ObtrTIr0EfKffqdN0anMbVk3e3fhOGRFvP7ZHLfTPZAk+u6
+         AGXLMBRPiulbWCsTeNshx+5jEunOjubZAXLOczelaauf9R5XH6VCmwME3VLtqkgQe1MR
+         JbWxI/fz2HcTsaSwo3qVwkjPoluEPWUK/fdUhy7u4w+qYGyElpRVJLkezHn2drWMQHsk
+         J3fKHZ/5Oumvo/qDjfhoR8EyanK1HdAQkYEOAvrcz9k3NLXK2mfAL+5aY7EIwkcyxS3L
+         zVNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796917134; x=1797521934;
+        d=1e100.net; s=20260707; t=1796917135; x=1797521935;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=r+CpB4oytH55MUUyvFay/CSB1ZYRRlf7DhotRgOM2Ho=;
-        b=xz2AYD0Ll6VPLjBC7H04P4mBw5xWhER1SjLMupppjFvtLW0+k71T2FLWn0xoIUPS0v
-         6l58ET2dDLxfLao4M9hYbYjDQ9wYraOzEk80pjaSwa+h7MyNOnpPsskEyFYSlU5XhJe9
-         qWnQAW5W8lxL0KQX7ES4QU3d5FlL7I9aRXgnL7Vl+pI6hSsHdB5fnvPyJfrksTqUNagb
-         X6iy9Q0BNrVSxff8Zf41wu9SJbnIuriDwF2WeCGaxvC7pBfdgZ15t2EOCEcrHKIouHXw
-         eNo2YpMHyz3z0oHCONsTotkWIW+BrcRuOUuVsY0X0/fFEbgWiQ5xenpDDJlxv4/A/5PR
-         GRow==
-X-Gm-Message-State: AB4q+uGll8lUwb2n45VnDs0RTNPWUsjBJzBvzstJ8BsdMH7VR39LExe9
-	bwHmrv5n/mFfX4nSQfCn9frM1JIoJHUgSL2ixD56A1PCXRj7lw0ahmk8i6WBonQpUaU=
-X-Gm-Gg: AZFdTZcZ1QTHoG5KAg/hPUx44jq++aNV29xZCjpBPk7+Gyi8UJbZLN5KW+29p91sAch
-	cwf9TUUebEIiHVndTgg+MdDJCx00n3ZJvY2tvz2RJuU7Vy5s3iv4yqcLIE8oLI+juR/iOnb4fT4
-	h/YfdYhdWlWj5ZmahFlSBzebmfr8hvvhuh25TCveQC6U7r/KW4RnZLspwaJFm1ViX/oSbxaugkU
-	7ZBUPZfkHC61mGazlicbhIcwd0+j4YrM8D39plCch0tlnNyK2tEXyzzp4DLS0qWMfmnV/x9oBJS
-	Vmi8YI5Y0zr7fPt3AW50Tit8U5/rxBBr/rDdcwR+WrLdasx8HB1Vce3UNLua79XnsPd8n88r+lb
-	PWZdb0GRq5q928YIV374AIlxkies3XiaTOX6OafpJaAYu1uUT/LwNtLBh2BW0/xTHbbrV5FZOj/
-	/vzNiAavlCae0GZrPFUjQXr5blvNLHsotdaiNmlYUGOYF9W6rCMk4IxmkDSNiJFk3Roq7N9nVrT
-	++eqQuLnNalJuWM9rJcQg3Pj5wAU45KCKZ0IJYdZjIPtwFRcRx3MZiwdVrNr8U0/De51yWqkNmD
-	vzmA0biI2hLK4Ez4sN0v0gN4N9EzCJ4B
-X-Received: by 2002:a05:6000:4e:b0:4bb:c87d:62bd with SMTP id ffacd0b85a97d-4e1ba745966mr4659682f8f.23.1796917133605;
-        Thu, 10 Dec 2026 07:38:53 -0800 (PST)
+        bh=aNiJqx6vD/kbPbdSLFCFoUwRQJjeZHpOrDG3AD/rHoA=;
+        b=RIEEs+rGtBC2e7LR2rk3AAJ7KVcHGDDqWsCx4c1Zyl65dbStVOyqQbCI/bc/3Ac7r8
+         p6Sg21oxpFoqeoijgCx68HE4bci1gQ4H6VdcWBhQcKe2CATPiSF6a1NQI/x0zGEn8O2o
+         PsmRcVncyOoYA4F2ikv3TdZev9H1df+CySfu7FOuSSFfOwAZkMUY0HRdX+GT3adCR9rh
+         QRIyahjQyEZclZu4G/0cEozx7jdHdx9Uxk6MOipiJwmw+9R/wYA0pWSFBhjA7f6+kA5r
+         dtPRxydN3ZRseFCwLmlGTxZi5ygKrXlZgnNXGLwSSkjf0k4Z+nXxSbDXEciRvkQxAC6N
+         botw==
+X-Gm-Message-State: AB4q+uH+Z+NUu+1DeDQcORmcNAiSi5+CcY6pkBxluyw+1m21fkyf5fnA
+	2R6xA1wM+eszlVkIoSI4LaQxfmgTWpCkf5dI9L7go56FCMuH8XkATjhd2t1iX38b5T8=
+X-Gm-Gg: AZFdTZcXt8j/AVk9NkA/sM9On7X0u5selCo6bF31yxxqmeqQosY3uEFo4hKixvAxI4z
+	r4cQTgidpf3+Ft7+NuftkoDWscDOlaajX13nOSgfxshkD95yg9/TNsx0sP3wdAEU5dbm/QuXrBG
+	ltwz/YOzNXTb7YeStrHS2lur8NiyMtILXSGYotBz6DNZ25zO9RnBQbsUFvF0edLmmxyxxC51Hye
+	sGew3VRu1e4ERXkm7en8FfBICel0ndvDZ5v4izlEjlShwLYKaKblLBD/T1J2YU7M1SANx2H3PoH
+	BP6GoBU0C293Hbwcz1vs/9S8ZaGtwW8+3q8gYAvhmJX8XmwhTCXUfRlr32QvAUN2lL3XhsHovjn
+	6v60J0HQ7QkjazE2KdvULv5Fw5P7Hz7iQbf1QmOCIAX06F2XvJ4btDuvL9vuFzFfU1MWlx6hraP
+	HpxQc90+l5sUNb1xQuTB3P4LPLNb322qXzaVm7jXH4HGmDRKcfQrQnwltnmdx3pwA4jhpm62Rvi
+	Kr439lpwtnLJjWSF4nr/pOeMvbb/6s8SUhCR5mU5DoqfoFAnTnfwxEvvlrZyEPWZ8mXlTB0sxFC
+	rb0TfT8f7SoVz9pW0t/bOH0HFak7U4ss
+X-Received: by 2002:a05:6000:420c:b0:492:a72:9303 with SMTP id ffacd0b85a97d-4e04c020ecdmr10772780f8f.22.1796917134659;
+        Thu, 10 Dec 2026 07:38:54 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca6c2bsm14372511f8f.5.2026.12.10.07.38.52
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca6c2bsm14372511f8f.5.2026.12.10.07.38.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:38:53 -0800 (PST)
+        Thu, 10 Dec 2026 07:38:54 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Thu, 10 Dec 2026 15:38:34 +0000
-Subject: [PATCH 05/13] perf vendor events arm64: Update V1 events and
+Date: Thu, 10 Dec 2026 15:38:35 +0000
+Subject: [PATCH 06/13] perf vendor events arm64: Update N1 events and
  metrics
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -93,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-james-perf-c1-events-v1-5-cd73d5864fa1@linaro.org>
+Message-Id: <20261210-james-perf-c1-events-v1-6-cd73d5864fa1@linaro.org>
 References: <20261210-james-perf-c1-events-v1-0-cd73d5864fa1@linaro.org>
 In-Reply-To: <20261210-james-perf-c1-events-v1-0-cd73d5864fa1@linaro.org>
 To: Leo Yan <leo.yan@arm.com>, John Garry <john.garry@linux.dev>, 
@@ -116,34 +116,32 @@ these changes:
     "TBD" descriptions
   * Unnecessary metric formula brackets have been removed in the source
     but this is not a functional change
-  * New sve_all_percentage metric
 
 The following command was used to generate this commit:
 
 $ telemetry-solution/tools/perf_json_generator/generate.py \
   tools/perf/ --telemetry-files \
-  telemetry-solution/data/pmu/cpu/specifications/neoverse/neoverse_v1_r1p2_pmu.json
+  telemetry-solution/data/pmu/cpu/specifications/neoverse/neoverse_n1_r4p1_pmu.json
 
 [1]: https://gitlab.arm.com/telemetry-solution/telemetry-solution
 
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- .../arch/arm64/arm/neoverse-v1/exception.json      |  2 +-
- .../arch/arm64/arm/neoverse-v1/general.json        |  2 +-
- .../arch/arm64/arm/neoverse-v1/l2_cache.json       | 14 ++--
- .../arch/arm64/arm/neoverse-v1/l3_cache.json       |  4 +-
- .../arch/arm64/arm/neoverse-v1/ll_cache.json       |  4 +-
- .../arch/arm64/arm/neoverse-v1/metrics.json        | 97 ++++++++++++----------
- .../arch/arm64/arm/neoverse-v1/retired.json        |  2 +-
- .../arch/arm64/arm/neoverse-v1/spec_operation.json | 14 ++--
- .../arch/arm64/arm/neoverse-v1/stall.json          | 10 +--
- .../pmu-events/arch/arm64/arm/neoverse-v1/tlb.json |  4 +-
- 10 files changed, 80 insertions(+), 73 deletions(-)
+ .../arch/arm64/arm/neoverse-n1/exception.json      |  2 +-
+ .../arch/arm64/arm/neoverse-n1/l2_cache.json       | 14 ++--
+ .../arch/arm64/arm/neoverse-n1/l3_cache.json       |  4 +-
+ .../arch/arm64/arm/neoverse-n1/ll_cache.json       |  4 +-
+ .../arch/arm64/arm/neoverse-n1/metrics.json        | 88 +++++++++++-----------
+ .../arch/arm64/arm/neoverse-n1/retired.json        |  4 +-
+ .../arch/arm64/arm/neoverse-n1/spec_operation.json | 14 ++--
+ .../arch/arm64/arm/neoverse-n1/stall.json          |  2 +-
+ .../pmu-events/arch/arm64/arm/neoverse-n1/tlb.json |  4 +-
+ 9 files changed, 68 insertions(+), 68 deletions(-)
 
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/exception.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/exception.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/exception.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/exception.json
 index 4404b8e91690..7126fbf292e0 100644
---- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/exception.json
-+++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/exception.json
+--- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/exception.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/exception.json
 @@ -5,7 +5,7 @@
      },
      {
@@ -153,22 +151,10 @@ index 4404b8e91690..7126fbf292e0 100644
      },
      {
          "ArchStdEvent": "EXC_UNDEF",
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/general.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/general.json
-index 428810f855b8..c5dcdcf43c58 100644
---- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/general.json
-+++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/general.json
-@@ -5,6 +5,6 @@
-     },
-     {
-         "ArchStdEvent": "CNT_CYCLES",
--        "PublicDescription": "Counts constant frequency cycles"
-+        "PublicDescription": "Increments at a constant frequency equal to the rate of increment of the System Counter, CNTPCT_EL0."
-     }
- ]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/l2_cache.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/l2_cache.json
-index 0e31d0daf88b..075beec69696 100644
---- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/l2_cache.json
-+++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/l2_cache.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/l2_cache.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/l2_cache.json
+index 2f6099889de1..24551bf039a5 100644
+--- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/l2_cache.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/l2_cache.json
 @@ -1,11 +1,11 @@
  [
      {
@@ -208,15 +194,15 @@ index 0e31d0daf88b..075beec69696 100644
      {
          "ArchStdEvent": "L2D_CACHE_REFILL_WR",
 -        "PublicDescription": "Counts refills for memory accesses due to memory write operation counted by L2D_CACHE_WR. level 2 cache is a unified cache for data and instruction accesses, accesses are for misses in the level 1 caches or translation resolutions due to accesses."
-+        "PublicDescription": "Counts refills for memory accesses due to memory write operation counted by L2D_CACHE_WR. Level 2 cache is a unified cache for data and instruction accesses, accesses are for misses in the level 1 caches or translation resolutions due to accesses. This CPU includes instruction cache refills in this counter as L2I equivalent event was not implemented."
++        "PublicDescription": "Counts refills for memory accesses due to memory write operation counted by L2D_CACHE_WR. Level 2 cache is a unified cache for data and instruction accesses, accesses are for misses in the level 1 caches or translation resolutions due to accesses."
      },
      {
          "ArchStdEvent": "L2D_CACHE_WB_VICTIM",
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/l3_cache.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/l3_cache.json
-index 45bfba532df7..4a2e72fc5ada 100644
---- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/l3_cache.json
-+++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/l3_cache.json
-@@ -9,11 +9,11 @@
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/l3_cache.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/l3_cache.json
+index f93e0c9f309a..a2971eccd0d9 100644
+--- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/l3_cache.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/l3_cache.json
+@@ -9,10 +9,10 @@
      },
      {
          "ArchStdEvent": "L3D_CACHE",
@@ -227,13 +213,12 @@ index 45bfba532df7..4a2e72fc5ada 100644
          "ArchStdEvent": "L3D_CACHE_RD",
 -        "PublicDescription": "TBD"
 +        "PublicDescription": "Counts level 3 cache accesses caused by any memory read operation. Level 3 cache is a unified cache for data and instruction accesses. Accesses are for misses in the lower level caches or translation resolutions due to accesses."
-     },
-     {
-         "ArchStdEvent": "L3D_CACHE_LMISS_RD",
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/ll_cache.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/ll_cache.json
+     }
+ ]
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/ll_cache.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/ll_cache.json
 index bb712d57d58a..5dfa2679d8d6 100644
---- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/ll_cache.json
-+++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/ll_cache.json
+--- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/ll_cache.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/ll_cache.json
 @@ -1,10 +1,10 @@
  [
      {
@@ -247,12 +232,12 @@ index bb712d57d58a..5dfa2679d8d6 100644
 +        "PublicDescription": "Counts read transactions that were returned from outside the core cluster but missed in the system level cache. This event counts for external last level cache when the system register CPUECTLR.EXTLLC bit is set. This event counts read transactions returned from outside the core if those transactions are missed in the System level Cache. The data source of the transaction is indicated by a field in the CHI transaction returning to the CPU. This event does not count reads caused by cache maintenance operations."
      }
  ]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/metrics.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/metrics.json
-index 3fd8fefec46a..a66f9e92fc2a 100644
---- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/metrics.json
-+++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/metrics.json
-@@ -4,204 +4,204 @@
-     },
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/metrics.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/metrics.json
+index dc0f8638f8f5..3902c1407248 100644
+--- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/metrics.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/metrics.json
+@@ -1,217 +1,217 @@
+ [
      {
          "MetricName": "backend_stalled_cycles",
 -        "MetricExpr": "((STALL_BACKEND / CPU_CYCLES) * 100)",
@@ -260,11 +245,6 @@ index 3fd8fefec46a..a66f9e92fc2a 100644
          "BriefDescription": "This metric is the percentage of cycles that were stalled due to resource constraints in the backend unit of the processor.",
          "MetricGroup": "Cycle_Accounting",
          "ScaleUnit": "1percent of cycles"
-     },
-     {
-         "ArchStdEvent": "bad_speculation",
--        "MetricExpr": "(100 * (((1 - (OP_RETIRED / OP_SPEC)) * (1 - (STALL_SLOT / (CPU_CYCLES * 8)))) + ((BR_MIS_PRED * 4) / CPU_CYCLES)))"
-+        "MetricExpr": "100 * ((1 - OP_RETIRED / OP_SPEC) * (1 - STALL_SLOT / (CPU_CYCLES * 8)) + BR_MIS_PRED * 4 / CPU_CYCLES)"
      },
      {
          "MetricName": "branch_misprediction_ratio",
@@ -310,16 +290,12 @@ index 3fd8fefec46a..a66f9e92fc2a 100644
      {
          "MetricName": "dtlb_walk_ratio",
 -        "MetricExpr": "(DTLB_WALK / L1D_TLB)",
+-        "BriefDescription": "This metric measures the ratio of instruction TLB Walks to the total number of data TLB accesses. This gives an indication of the effectiveness of the data TLB accesses.",
 +        "MetricExpr": "DTLB_WALK / L1D_TLB",
-         "BriefDescription": "This metric measures the ratio of data TLB Walks to the total number of data TLB accesses. This gives an indication of the effectiveness of the data TLB accesses.",
++        "BriefDescription": "This metric measures the ratio of data TLB Walks to the total number of data TLB accesses. This gives an indication of the effectiveness of the data TLB accesses.",
          "MetricGroup": "Miss_Ratio;DTLB_Effectiveness",
 -        "ScaleUnit": "1per TLB access"
 +        "ScaleUnit": "100percent of TLB accesses"
-     },
-     {
-         "ArchStdEvent": "frontend_bound",
--        "MetricExpr": "(100 * ((STALL_SLOT_FRONTEND / (CPU_CYCLES * 8)) - ((BR_MIS_PRED * 4) / CPU_CYCLES)))"
-+        "MetricExpr": "100 * (STALL_SLOT_FRONTEND / (CPU_CYCLES * 8) - BR_MIS_PRED * 4 / CPU_CYCLES)"
      },
      {
          "MetricName": "frontend_stalled_cycles",
@@ -498,7 +474,6 @@ index 3fd8fefec46a..a66f9e92fc2a 100644
          "BriefDescription": "This metric measures load operations as a percentage of operations speculatively executed.",
          "MetricGroup": "Operation_Mix",
          "ScaleUnit": "1percent of operations"
-@@ -211,23 +211,30 @@
      },
      {
          "MetricName": "scalar_fp_percentage",
@@ -523,19 +498,10 @@ index 3fd8fefec46a..a66f9e92fc2a 100644
          "BriefDescription": "This metric measures store operations as a percentage of operations speculatively executed.",
          "MetricGroup": "Operation_Mix",
          "ScaleUnit": "1percent of operations"
-+    },
-+    {
-+        "MetricName": "sve_all_percentage",
-+        "MetricExpr": "SVE_INST_SPEC / INST_SPEC * 100",
-+        "BriefDescription": "This metric measures scalable vector operations, including loads and stores, as a percentage of operations speculatively executed.",
-+        "MetricGroup": "Operation_Mix",
-+        "ScaleUnit": "1percent of operations"
-     }
- ]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/retired.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/retired.json
-index f297b049b62f..01537c07253d 100644
---- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/retired.json
-+++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/retired.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/retired.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/retired.json
+index 0c7692ad5108..414f6d978d9c 100644
+--- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/retired.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/retired.json
 @@ -9,7 +9,7 @@
      },
      {
@@ -545,10 +511,19 @@ index f297b049b62f..01537c07253d 100644
      },
      {
          "ArchStdEvent": "TTBR_WRITE_RETIRED",
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/spec_operation.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/spec_operation.json
-index 1af961f8a6c8..a7ea0d4c4ea4 100644
---- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/spec_operation.json
-+++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/spec_operation.json
+@@ -17,7 +17,7 @@
+     },
+     {
+         "ArchStdEvent": "BR_RETIRED",
+-        "PublicDescription": "Counts architecturally executed branches, whether the branch is taken or not. Instructions that explicitly write to the PC are also counted."
++        "PublicDescription": "Counts architecturally executed branches, whether the branch is taken or not. Instructions that explicitly write to the PC are also counted. Note that exception generating instructions, exception return instructions and context synchronization instructions are not counted."
+     },
+     {
+         "ArchStdEvent": "BR_MIS_PRED_RETIRED",
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/spec_operation.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/spec_operation.json
+index be8c0667f1d9..ead84b5a023a 100644
+--- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/spec_operation.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/spec_operation.json
 @@ -5,7 +5,7 @@
      },
      {
@@ -558,7 +533,7 @@ index 1af961f8a6c8..a7ea0d4c4ea4 100644
      },
      {
          "ArchStdEvent": "INST_SPEC",
-@@ -29,7 +29,7 @@
+@@ -25,7 +25,7 @@
      },
      {
          "ArchStdEvent": "LDREX_SPEC",
@@ -567,7 +542,7 @@ index 1af961f8a6c8..a7ea0d4c4ea4 100644
      },
      {
          "ArchStdEvent": "STREX_PASS_SPEC",
-@@ -73,15 +73,15 @@
+@@ -69,15 +69,15 @@
      },
      {
          "ArchStdEvent": "BR_IMMED_SPEC",
@@ -586,7 +561,7 @@ index 1af961f8a6c8..a7ea0d4c4ea4 100644
      },
      {
          "ArchStdEvent": "ISB_SPEC",
-@@ -97,11 +97,11 @@
+@@ -93,10 +93,10 @@
      },
      {
          "ArchStdEvent": "RC_LD_SPEC",
@@ -597,13 +572,12 @@ index 1af961f8a6c8..a7ea0d4c4ea4 100644
          "ArchStdEvent": "RC_ST_SPEC",
 -        "PublicDescription": "Counts any store release operations that are speculatively executed. Eg: STLR, STLRH, STLRB'"
 +        "PublicDescription": "Counts any store release operations that are speculatively executed. For example: STLR, STLRH, STLRB"
-     },
-     {
-         "ArchStdEvent": "ASE_INST_SPEC",
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/stall.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/stall.json
-index bbbebc805034..370db0a5d09d 100644
---- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/stall.json
-+++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/stall.json
+     }
+ ]
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/stall.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/stall.json
+index 688afd8a4061..3ce9875037fe 100644
+--- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/stall.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/stall.json
 @@ -1,7 +1,7 @@
  [
      {
@@ -613,37 +587,10 @@ index bbbebc805034..370db0a5d09d 100644
      },
      {
          "ArchStdEvent": "STALL_BACKEND",
-@@ -9,11 +9,11 @@
-     },
-     {
-         "ArchStdEvent": "STALL",
--        "PublicDescription": "Counts cycles when no operations are sent to the rename unit from the frontend or from the rename unit to the backend for any reason (either frontend or backend stall)."
-+        "PublicDescription": "Counts cycles when no operations are sent to the rename unit from the frontend or from the rename unit to the backend for any reason (either frontend or backend stall). This event is the sum of STALL_FRONTEND and STALL_BACKEND"
-     },
-     {
-         "ArchStdEvent": "STALL_SLOT_BACKEND",
--        "PublicDescription": "Counts slots per cycle in which no operations are sent from the rename unit to the backend due to backend resource constraints."
-+        "PublicDescription": "Counts slots per cycle in which no operations are sent from the rename unit to the backend due to backend resource constraints. STALL_BACKEND counts during the cycle when STALL_SLOT_BACKEND counts at least 1."
-     },
-     {
-         "ArchStdEvent": "STALL_SLOT_FRONTEND",
-@@ -21,10 +21,10 @@
-     },
-     {
-         "ArchStdEvent": "STALL_SLOT",
--        "PublicDescription": "Counts slots per cycle in which no operations are sent to the rename unit from the frontend or from the rename unit to the backend for any reason (either frontend or backend stall)."
-+        "PublicDescription": "Counts slots per cycle in which no operations are sent to the rename unit from the frontend or from the rename unit to the backend for any reason (either frontend or backend stall). STALL_SLOT is the sum of STALL_SLOT_FRONTEND and STALL_SLOT_BACKEND."
-     },
-     {
-         "ArchStdEvent": "STALL_BACKEND_MEM",
--        "PublicDescription": "Counts cycles when the backend is stalled because there is a pending demand load request in progress in the last level core cache."
-+        "PublicDescription": "Counts cycles when the backend is stalled because there is a demand data miss in the last level core cache."
-     }
- ]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/tlb.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/tlb.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/tlb.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/tlb.json
 index b550af1831f5..5704f1e83af9 100644
---- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/tlb.json
-+++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-v1/tlb.json
+--- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/tlb.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n1/tlb.json
 @@ -25,11 +25,11 @@
      },
      {
