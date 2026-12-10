@@ -1,103 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905921;
-	b=tsJlI0DdSaesJXe0CFpWcsZ2CPti1rfRKCua+CL4WDbT0ycalSzPCQDZY5GM78VG25iY
-	 sYPrjNgnpidVHWxoogRH/LRoedW+Y9kA2vNgBNKc0Venni2cSvVkwZTcPje99OE036evZ
-	 /PUahJl0OsMKOgHHvvGOtU8BmS5tZMsidiIb605OIIGiZB3hl7K3RG6Yl9PnrjfC5EjfD
-	 lPGL2pFE6YGXirFmXsdw9WjHaZkaxJb0GUNfS3uCOmltP/h0SVb1Em1c7IhdKKWjmGTx/
-	 deVsw8vkp7IpS26lnKxXuf6rS71AvKnm7ggSgRFxl4IEfmH36LJXy2dN+rFbjHt9yLw==
+	t=1796906385;
+	b=KoxLVqfodIXdeF/TgJq9LRe+ntpogDTV7CUTuSRDJ1DR8hhAl10zMer56NxSJ/hdRlkE
+	 9aWFhjR2buNLqvD5TCTVJH6I1P1tWoolzbyCBhlM10hAKYaAmsQug1LnpeOPOHsgIYYOb
+	 mtjIC0vSsjb3ec2JBsOXAdos2VyXiOHO1wmM0PWbuaSuPqnmoZn4CUyyPXbT3ETosMiYM
+	 DVKf/8KPPq3EBkF2AMvLqkHE1dbLIOU3fw/DID/JGvSXis3SpflsPyAEPv2gfwYCHcMxd
+	 ot07zlNlOjEZA/Y2Ud8DFcTe3jakqbkPjOnSq2XasafbhHxho3I9QeWlBdMKPgDsySw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905921;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ZLpg9KKFYaeNdYX663UZpItyXffYKOLYLkgsDHGGl+8=;
-	b=HkhL/OTyiZ76/MhWTXIZEJeKdS0gmriOze0ySz5wnZdN0g/bigtYeOWqHmGJMYIrlQ5m
-	 9SXi6blvovRmwdXbLlrQCc8lEHxQbegzlwkCjeTMte3JMYGHO+ehu7EOMwU2mGCLB9cbQ
-	 xAFpuIObZtjyuCaLtTg5on3bbWEtJTKgHhxKPkWKKL8J5KOpuKUtmh23rR30TcUqe1fI6
-	 C+zVE3vulKLAAkIEPbpejj5BP3pzkzM9W8FtJOB6SvjdqE1FbQDXQsEwYg+SbnnX5HqyL
-	 kufLHMgPcSso/gkOmDcpTCS7c4MDodYI9hh3+DNdzwI4kxi3pkcC1QSkLp6z9ueI0+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906385;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=CqauBJdZRkHJ0FsGbVhnrCBPtFsr1ZjO0gGYjwTSv88=;
+	b=sqyMXP8MG/eqN6gUGlWzYkoaXR4i104LZrs/rpYJW1c7x9YQs9HVhq62fmj35nMyCw7c
+	 J5P/pNZUe7TD+aMzZCaHAN72QX4Ef+bJbyModHeCEJWwf2/Wn/vKC3tVV+cy0glVfLf/E
+	 ASq7CW1BzNleaeDV5Zd8vd9NiJyIBr6HZq63UspyZM+QBo1XMjwXgpgxBpXUkFLP6vd0s
+	 rVH0QKpqwv55keMsZlhPHGMQmhrSJG047HGzyGl/ol1/Qh+snA7rFpTE43ZjAUGfxJr4E
+	 XJqIFe7McMZ5anF5ooVPtOkbm9ML7fqvzkOLqRUArIgFA6ReyfXYbUqmKSoc6Nwb6gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gh27mF8k;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3YCW638;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 133D9606A325
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 12:32:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 133D9606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DFD4606A31D;
+	Thu, 10 Dec 2026 12:39:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gh27mF8k
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386d1859e1cso761100eec.0
-        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 04:32:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796905920; x=1797510720; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZLpg9KKFYaeNdYX663UZpItyXffYKOLYLkgsDHGGl+8=;
-        b=Gh27mF8kXiRuPXWHKxksdZ0zM35fCnSVkJ7HIvSgp3Kuf5J5tOIOoBGvnOEmMzfCyo
-         kF2m9sgKCmtZyPlbqkUxWRmcIxX+h0UBJ8wIi31XMSU5p62E4Yfn+7VI+qFAthndGlyi
-         VSh1wIK+U3g/W7RaFwOnCtawCe9ZT2wbPKcJoTj+nJf+AsUHAz9ROlsA0q7K3TPeSeDY
-         Filjeo+0MsmaZnKUV3S1dJm5dPxKKkd3aZTIldacEwl3pqhHTeDuk/3g/+8LWXBmCRoK
-         B6ZuLbUgRYtqNDVfBBPXPVIiwbgS/3sjtGaP6qSzFSjqLtcS9iiZsVnuANe63h8UdyME
-         e6Mg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796905920; x=1797510720;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZLpg9KKFYaeNdYX663UZpItyXffYKOLYLkgsDHGGl+8=;
-        b=Xc3jBtm+d4FhpGA64U5VaY6K1qMrk+NYUs39BB/3hF1mhpx7rwAA2LjV4fvTtLcY6v
-         MuiEuylFDjx7/FTvbept+Y7Jkv7b97Wm5jsCf2fhOJMIynTLDdXYVcF7udxGIlXsWp1A
-         T0RaLJzUYDkyHEWGOcKd0Zd0aORyrJkWN1GVQgT/BUw2cVwOVuHe8yStleivXWjCQDbP
-         y0sqtB+v0juA3M6cIjp29eWsTKDP0nLrpOHz9Yic2ASiZ4jJTKifV0p318d+eEEBG5G2
-         rzFFiwq1aeXpL0cTe5IkOxRD/XFJq9s5337rW39nCkWBqe5EVNi3nVSVaJkyTL+rGuB3
-         izow==
-X-Gm-Message-State: APuU4Z/KQZFsLwr4XMeoZ22fPEWh2KQ95J72CK1LIt/+Mv+mCtSbAxbi
-	wgQ3bqasPUv9lfUaghTNX3DZvOFCWETkSH8Hy4J4Hx9CR2xeO1iZUZz4
-X-Gm-Gg: AZFdTZcKP4o3mdH7Y0WvVKySfH80hs59jkaSxuEyH3KttMKNp+0PHzKFzxBZvC2g7nd
-	eLlCEhKrg3+HOK7dFEbm3IDPKjb0p0vBBNVgShIB2C43w0yWmMIS7j3Yxd3Zu4XrTQ+1WPsKeQK
-	oQA4kv3Z37JJFprCAwEMoKlI7eQ/QOnL8oI7sIy5PGf6elhu/fmWGFvw5o1G5NfDO3wZPzxbSt+
-	RgZxY8apsQsbA9gyiS44cvQvAA4way0LPJlRZ8P2QlNlapYoe/hqlIO3k9H9avVjDLDUprORAnw
-	luAUIaLB/FHKTM7eb+4PQYWbO6sD2aNfVJUEeLGfeBn1GQ9yZZXgohZFRpFzRuLl1RUkQbqDnn+
-	AMZoz8ekLX+Ey95CMBfajDCJ+9UtEb8cDKMDHodD99oBzT1clNJhTPmh4fTlqPMy7+H4k4Rj2wr
-	px8iPlfyKDg2q+q477BcrTkC4x/rYWBlBEV+RzAgoIPHB9ch7yBpT6Cp08NvQkQeYvFYztHVgeH
-	jC45D/H8rmadcKxY7Wyu0cDAuDu4iK7Pk/i+qEsnHCn0ub5jR7OysObyrVNaSbWXBJ3kSLSHPNB
-	rjHrJ5xTS52/JYfdusP3zY2zgXeOtfR7ZIt1RranCZpZGbu7m2FnNSaSXWAtTXuQn+OGQHqWPrJ
-	vshrchf+npa7pI84LBOzPQN4=
-X-Received: by 2002:a05:7301:3d0d:b0:383:9f52:e54d with SMTP id 5a478bee46e88-389ccaf5fd7mr3566232eec.8.1796905919987;
-        Thu, 10 Dec 2026 04:31:59 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becad15fsm19984471eec.2.2026.12.10.04.31.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 04:31:59 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>
-Cc: linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Frederic Weisbecker <frederic@kernel.org>,
-	co+ee82944c9f40b611@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] perf/hw_breakpoint: Publish attr.bp_type under bp_constraints_lock()
-Date: Thu, 10 Dec 2026 04:31:04 -0800
-Message-ID: <20261210123103.1212333-2-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3YCW638
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 147941F00A11;
+	Thu, 10 Dec 2026 12:39:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796906385;
+	bh=CqauBJdZRkHJ0FsGbVhnrCBPtFsr1ZjO0gGYjwTSv88=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=V3YCW638oWGw545aOkrNMhB1qT49vT9gnxlKENjP7OQJHL1wyfcxIQMO+MAyUVbdY
+	 nt+EQB8mJmLZW+zY5KTPFsAokrvZaF2M/PPGayFDeS+krITTCeZoyOID4NMn327Eyq
+	 rhCMyMiwqZvmrl/tAQDwNuczGRguFNrscMNprePHBqutPdsW+BMBo29s52CWzQgJZn
+	 lCYtmF71vI0mg7xbxfTNv2DNB1hE9ERrHGL8kedP8P//SeGj+cPw2xrEXarXulaDJj
+	 N/rv8sED5CbJXF5fB13sxyekLi7npI0LZlLEfGRaYGDN2M/NFajdib2FCDlEYQ0RDf
+	 05BWdXN5RVYqw==
+Message-ID: <8b6e4570-edf4-4915-a6f6-147e68855ac2@kernel.org>
+Date: Thu, 10 Dec 2026 13:39:33 +0100
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -107,99 +51,110 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/2] mm: don't leak PFNs of CoW PFNMAP mappings to user
+ space
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark
+ <james.clark@linaro.org>, Masami Hiramatsu <mhiramat@kernel.org>,
+ Oleg Nesterov <oleg@redhat.com>, Andrii Nakryiko <andrii@kernel.org>,
+ Nicolas Pitre <nico@fluxnic.net>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Jan Kara <jack@suse.cz>,
+ Stephen Smalley <stephen.smalley.work@gmail.com>,
+ Paul Moore <paul@paul-moore.com>
+Cc: Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ linux-mm@kvack.org, selinux@vger.kernel.org
+References: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
+ dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
+ QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
+ XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
+ Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
+ PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
+ WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
+ UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
+ jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
+ B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
+ ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
+ AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
+ 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
+ g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
+ ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
+ 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
+ /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
+ jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
+ DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
+ HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
+ 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
+ LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
+ 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
+ VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
+ /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
+ iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
+ 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
+ zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
+ azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
+ FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
+ sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
+ 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
+ EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
+ IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
+ 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
+ Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
+ sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
+ yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
+ 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
+ r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
+ 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
+ CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
+ qIws/H2t
+In-Reply-To: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-modify_user_hw_breakpoint_check() updates slot accounting under
-bp_constraints_lock() via modify_bp_slot(), drops the lock, and only
-then updates bp->attr.bp_type. A concurrent perf_event_open() for the
-same task reserves its slot before taking ctx->mutex, so against
-PERF_EVENT_IOC_MODIFY_ATTRIBUTES on !CONFIG_HAVE_MIXED_BREAKPOINTS_REGS
-architectures (e.g. arm64), task_bp_pinned() in that window classifies
-the breakpoint by its stale attr.bp_type and admits one slot past the
-limit. Releasing an event then indexes bp_slots_histogram::count[] out
-of bounds:
+On 12/3/26 13:33, David Hildenbrand (Arm) wrote:
+> remap_pfn_range() stores the first PFN of CoW mappings in vm_pgoff, which
+> is exposed to user space as the file offset, for example through
+> /proc/pid/maps. Ever since commit 8be71e1ba093 ("selinux: mark status and
+> policy inodes as immutable, drop status mmap write checks"), this exposes
+> the PFN of the selinux status page to any process. Let's store it in the
+> anon page offset instead.
+> 
+> In patch #1, we teach uprobes to skip any mappings not managed by core
+> mm. So far, uprobes only skipped CoW PFNMAP mappings by accident,
+> because the lookup by file offset did not find them. This also fixes
+> existing issues with VM_MIXEDMAP mappings, such as cramfs XIP files.
+> 
+> In patch #2, we then stop storing the PFN of CoW PFNMAP mappings in
+> vm_pgoff and instead store it in the anon page offset that Lorenzo
+> introduced recently. In contrast to vm_pgoff, the anon page offset is
+> never exposed to user space.
+> 
+> As a side effect, such mappings are now found in the i_mmap tree by
+> their file offset, and cramfs direct mappings no longer report the
+> physical address in /proc/pid/maps.
+> 
+> I ran targeted tests (PFN leak, CoW behavior, fork, mremap) on x86-64 and
+> 32bit arm (without LPAE -> no pte_special() support) and selftests on
+> x86-64.
+> 
+> I'll route this through my tree, likely after the next merge window.
 
-  BUG: KASAN: slab-out-of-bounds in bp_slots_histogram_add (include/linux/instrumented.h:112 include/linux/atomic/atomic-instrumented.h:662 kernel/events/hw_breakpoint.c:244)
-  Write of size 4 at addr fff000000703d410 by task init/72
-  Call trace:
-   ...
-   bp_slots_histogram_add (include/linux/instrumented.h:112 include/linux/atomic/atomic-instrumented.h:662 kernel/events/hw_breakpoint.c:244)
-   toggle_bp_slot.constprop.0 (kernel/events/hw_breakpoint.c:479)
-   __release_bp_slot (kernel/events/hw_breakpoint.c:615)
-   bp_perf_event_destroy (kernel/events/hw_breakpoint.c:622 kernel/events/hw_breakpoint.c:943)
-   __free_event (kernel/events/core.c:5808)
-   _free_event (kernel/events/core.c:5874)
-   put_event (kernel/events/core.c:5952)
-   perf_event_release_kernel (kernel/events/core.c:6062)
-   perf_release (kernel/events/core.c:6072)
-   __fput (fs/file_table.c:512)
-   fput_close_sync (fs/file_table.c:618)
-   __arm64_sys_close (fs/open.c:1574 fs/open.c:1597 fs/open.c:1584 fs/open.c:1584)
-   invoke_syscall.constprop.0 (arch/arm64/kernel/syscall.c:35 arch/arm64/kernel/syscall.c:49)
-   el0_svc_common.constprop.0 (arch/arm64/kernel/syscall.c:121)
-   do_el0_svc (arch/arm64/kernel/syscall.c:140)
-   el0_svc (arch/arm64/kernel/entry-common.c:797)
-   el0t_64_sync_handler (arch/arm64/kernel/entry-common.c:816)
-   el0t_64_sync (arch/arm64/kernel/entry.S:606)
+I'll send a v3 after the merge window.
 
-  The buggy address belongs to the object at fff000000703d400
-   which belongs to the cache kmalloc-16 of size 16
-  The buggy address is located 0 bytes to the right of
-   allocated 16-byte region [fff000000703d400, fff000000703d410)
-
-Inline modify_bp_slot() into modify_user_hw_breakpoint_check() and
-update bp->attr and bp->hw.info before releasing bp_constraints_lock(),
-leaving unchanged-bp_type callers unlocked for atomic ptrace paths.
-
-This change was developed with assistance from an LLM.
-
-Fixes: 26c6ccdf5c06 ("perf/hw_breakpoint: Clean up and consolidate modify_user_hw_breakpoint_check()")
-Reported-by: <co+ee82944c9f40b611@bugs.sh>
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-Cc: stable@vger.kernel.org
----
- kernel/events/hw_breakpoint.c | 21 +++++++++------------
- 1 file changed, 9 insertions(+), 12 deletions(-)
-
-diff --git a/kernel/events/hw_breakpoint.c b/kernel/events/hw_breakpoint.c
-index 7a606213f33d..5c73bc155aae 100644
---- a/kernel/events/hw_breakpoint.c
-+++ b/kernel/events/hw_breakpoint.c
-@@ -645,15 +645,6 @@ static int __modify_bp_slot(struct perf_event *bp, u64 old_type, u64 new_type)
- 	return err;
- }
- 
--static int modify_bp_slot(struct perf_event *bp, u64 old_type, u64 new_type)
--{
--	struct mutex *mtx = bp_constraints_lock(bp);
--	int ret = __modify_bp_slot(bp, old_type, new_type);
--
--	bp_constraints_unlock(mtx);
--	return ret;
--}
--
- /*
-  * Allow the kernel debugger to reserve breakpoint slots without
-  * taking a lock using the dbg_* variant of for the reserve and
-@@ -779,9 +770,15 @@ modify_user_hw_breakpoint_check(struct perf_event *bp, struct perf_event_attr *a
- 	}
- 
- 	if (bp->attr.bp_type != attr->bp_type) {
--		err = modify_bp_slot(bp, bp->attr.bp_type, attr->bp_type);
--		if (err)
--			return err;
-+		struct mutex *mtx = bp_constraints_lock(bp);
-+
-+		err = __modify_bp_slot(bp, bp->attr.bp_type, attr->bp_type);
-+		if (!err) {
-+			hw_breakpoint_copy_attr(&bp->attr, attr);
-+			bp->hw.info = hw;
-+		}
-+		bp_constraints_unlock(mtx);
-+		return err;
- 	}
- 
- 	hw_breakpoint_copy_attr(&bp->attr, attr);
 -- 
-2.56.1
+Cheers,
 
+David
