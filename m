@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922326;
-	b=0GUQ9wkTZtil+Fw26NS5ZTAskte9BSC1Ah2MxGhZkz67ZaQh++nolB2JYv7iCucFujQZ
-	 4SqZHLW6zSCRO5EnS/i+wLh4AUD44ZBlK/KeR9hTES/8WRF7pLXXvm8K6BD2pOWLzvR/Z
-	 Qku68/0huW2dFFDJ8N+wvGKUifSdPxEOwuoHhtZeJ0Z7uv2nQnS57UwfdvbWStoWvK5b8
-	 BgsrO2Mm+eaKZN6LDAUpUb48J9KMkYCEboaLakVdw/BKCsRReym9PafSVwPduX9qjZbYh
-	 4QT6/cUJM7UMNykEGYurO6wD5mN1G91VT6e8On5td1x2OjGbIpMgwtZC4rKyECNvyyw==
+	t=1796922330;
+	b=PZVVeQBfyhDCN3M0an9HXmUC7QdSe6gvgshIBqWj4u3PY2kqnHdaYVIr5IRENq9DABwv
+	 IYdGSXjOfhTJaApECb6YQS5CAdzrZEbCJukgNRniSb9nsM9CEmobaITkFL9bhwBBtxUAZ
+	 CMlfaekW37KflIIl8qISYCM/QlqrsMXJsCCF3jAeHJiSiXYWeyPBfrnryZfm8hXZpjbpR
+	 FNXCCw+2YeUylVvqLv+xk4OCKDlLFqGBgCU6WcGPB9g0XJgzRtBRjHRpPnI+u61Cor3I4
+	 R+FXA9EdVP0zdZ0m9f00ejCTA09khJx/wvDmy3xQ5nLX5yZ+Keg9tFA+QI80ZCbgUNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922330;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=bYQ8TtGo9TxC72tb9S2Iki4UMTLNTkaoj4/pDTwWx4I=;
-	b=mGafIQndxQAzn/cmjusQByRHsM6RSjj54YU70AilOnsBUSfTOt9Cn0e0K91eYDzsklhq
-	 mBiX4y71AZkmwhSx2EZpZnzQejHiXy14V6Om6BIILoh+npgdD4aCeGgi6MaxWjvR62ecC
-	 2xTK3rdNikvuInafHgAF9eUa+98hL5En5AsrwQLvRD/EVjycjvQh0Egh77Ek5m9TsZMBJ
-	 JjoRSM912Qgoc3Dt3YN3R1wKursJGqf+5XZAC6hnRbkUpLqFTQJZXKqwyVWSnZ+h2kWVP
-	 g3kiS8rl9lDdw5+KXPkOaPlNGh2sSjFLIV4hTzjlgYVAFyYQoO2VCjg9DPas7cUf+Ug==
+	bh=4jftBUzDJ/JN0UacmtXRpJFqHHjUh8hMf9ZhP6OF4GE=;
+	b=UNXUnESfKZ/Dwjmnzq8LJWQQi9OodixRyCqiIa1w6QnwMbMO1mpWKiKL64IiRyihE9N2
+	 GZuGFiN1GvKJmMb5sjC+6g7JdWKVQRpO3e9JV485M06ndhrKESymmR4LyVOAQaasdTqSp
+	 2nMWaz72ON3NmJqO3Z/1L3AgPBPYtYe84uyKcXppq4j0BArttobhRm+ulgYTtW9Hoesxl
+	 cS4x/vEtufKLMwnV877+Pbw61mh1/NsxmYkKzFA8ZJOyibNcCO50E0VRzCqlaiHp/uAjm
+	 p+n4LC9abqIo1WJ4IkFonDiy0BRX5TBF08I0D/0N8DBO7kC6dE69phzZqxMITIQxLlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SqQX8QB2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lp4ftz2D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D19E5606A31A
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 17:05:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 333F0606A31A
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 17:05:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SqQX8QB2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E73011F0092B;
-	Thu, 10 Dec 2026 17:05:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lp4ftz2D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5FF61F00936;
+	Thu, 10 Dec 2026 17:05:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796922326;
-	bh=bYQ8TtGo9TxC72tb9S2Iki4UMTLNTkaoj4/pDTwWx4I=;
+	s=k20260515; t=1796922330;
+	bh=4jftBUzDJ/JN0UacmtXRpJFqHHjUh8hMf9ZhP6OF4GE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SqQX8QB2Sq0eVNVoHNvBARqCQ54oAS2SRnr9kqTNZWkpOESoHVxzlWfYPuuZ8DYmS
-	 jY0KmZXtXGHExHeiQjm5HeWDYBD9zqJs8bnHx1eKVdrkdvz6EcENnwEdYjpDVHql8J
-	 qe1kObNbsUBdaR9njG3GtU7QN9GEYiXQDpmD9S9vaHQLHVvNUAxf534VjPfoiNqrfn
-	 iD6KbyzHiHu6RF/cH1Bq0b1gKBkKURzYbRMhi7WZulb6XhrMf6TLny7d4jjxeiiH1F
-	 AjL6DKGAti6JMF5oecyWMPXaR3gGLiWJAQ21HEUHIrQYjIZWkqhqQi5grDp+nuUn22
-	 mGTroPKwTGG8A==
+	b=Lp4ftz2D3ibKqdcHUZ4stS/QyaL3kwcYpgN0OkhQ0VN/7MqL0o0qsj4hpUK8adt/f
+	 /GN4FCenyyynnKVPeNm/ZuTCRsXO/pFx/LLP8Y31DLoQy/Rjb2tNqTA6tLs6BJ0ugH
+	 b4W0nq3cT/MbvzcMTxvgNsG9uHAjFCn/ddtlzu9kPYcLINt+/hnQ+eff3s6Ol2gW58
+	 diEyOi8GQxbA3CGRodLniKDEzew6jiPiyP38HU5biEOOB+4zs4Zxsmj86kmUPcAPTF
+	 xhgKRABVhSTRFE3gEglDF3UqUg3RPDaBZY1Q2iS2hOsC/G/2UHX+irMMzZrMEy+GUv
+	 a6sDVjmLbCN3w==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
 To: Namhyung Kim <namhyung@kernel.org>
 Cc: Ingo Molnar <mingo@kernel.org>,
@@ -51,9 +51,9 @@ Cc: Ingo Molnar <mingo@kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Athira Rajeev <atrajeev@linux.ibm.com>
-Subject: [PATCH v3 7/9] perf tests data: Inject build ids into a recording
-Date: Thu, 10 Dec 2026 14:04:47 -0300
-Message-ID: <20261210170449.13260-8-acme@kernel.org>
+Subject: [PATCH v3 8/9] perf tests data: Override injected build ids from a list
+Date: Thu, 10 Dec 2026 14:04:48 -0300
+Message-ID: <20261210170449.13260-9-acme@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261210170449.13260-1-acme@kernel.org>
 References: <20261210170449.13260-1-acme@kernel.org>
@@ -70,99 +70,80 @@ Content-Transfer-Encoding: 8bit
 
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-Record with --no-buildid --no-buildid-mmap so nothing in the file carries
-a build id, then run perf inject -b.  Assert that the output has a build-id
-table and that the workload's injected id matches the one in its ELF notes.
+Record without build ids, inject a table, and learn the workload's real
+build id.  Then inject again with --known-build-ids reading the mapping
+from a file and assert that the synthetic id replaces the real one.
 
 Reviewed-by: Athira Rajeev <atrajeev@linux.ibm.com>
 Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 ---
- tools/perf/tests/shell/data_pipeline.sh | 67 +++++++++++++++++++++++++
- 1 file changed, 67 insertions(+)
+ tools/perf/tests/shell/data_pipeline.sh | 48 +++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
 
 diff --git a/tools/perf/tests/shell/data_pipeline.sh b/tools/perf/tests/shell/data_pipeline.sh
-index 8c4a34bd18b43d4e..5b8a28012ffe927e 100755
+index 5b8a28012ffe927e..9ade93c4569fe3e6 100755
 --- a/tools/perf/tests/shell/data_pipeline.sh
 +++ b/tools/perf/tests/shell/data_pipeline.sh
-@@ -297,6 +297,72 @@ test_buildid_list_kernel_maps() {
- 	echo "Check buildid-list --kernel-maps [Success]"
+@@ -363,6 +363,53 @@ test_inject_build_ids() {
+ 	echo "Inject build ids into a recording [Success]"
  }
  
-+test_inject_build_ids() {
-+	echo "Inject build ids into a recording"
-+	local dir="${workdir}/inject"
++test_inject_known_build_ids() {
++	echo "Override injected build ids from a list"
++	local dir="${workdir}/known"
 +	local cache="${dir}/cache"
 +	local data="${dir}/d.data"
-+	local inj="${dir}/inj.data"
-+	local header in_id out_id real_id
++	local plain="${dir}/plain.data"
++	local known="${dir}/known.data"
++	local list="${dir}/build-ids.txt"
++	# Use a synthetic 20 byte id, so matching it proves the mapping
++	# replaced the recorded build id even at full length.
++	local fake="0123456789abcdef0123456789abcdef01234567"
++	local real_id known_id
 +
-+	mkdir -p "${dir}" || { fail "inject: cannot create ${dir}"; return; }
++	mkdir -p "${dir}" || { fail "known: cannot create ${dir}"; return; }
 +
 +	perf --buildid-dir "${cache}" record --no-buildid --no-buildid-mmap \
 +		-o "${data}" -e task-clock:u -- perf test -w noploop 2>/dev/null ||
-+		{ fail "inject: perf record failed"; return; }
++		{ fail "known: perf record failed"; return; }
 +
-+	header=$(perf report --header-only -i "${data}" 2>/dev/null) ||
-+		{ fail "inject: perf report --header-only failed"; return; }
-+	if ! printf '%s\n' "${header}" | grep -q 'missing features:.*BUILD_ID'; then
-+		fail "inject: the recording unexpectedly has a build-id table"
++	perf --buildid-dir "${cache}" inject --buildid-all -i "${data}" \
++		-o "${plain}" 2>/dev/null ||
++		{ fail "known: perf inject --buildid-all failed"; return; }
++
++	real_id=$(perf --buildid-dir "${cache}" buildid-list -i "${plain}" |
++		  buildid_for_path "${perf_bin}")
++	if [[ ! "${real_id}" =~ ^[0-9a-f]+$ ]]; then
++		fail "known: cannot resolve the real build id of ${perf_bin}"
 +		return
 +	fi
 +
-+	# The recording has no build id table, so its listing has the
-+	# perf binary with an empty id column: listed, but with no id.
-+	perf --buildid-dir "${cache}" buildid-list -i "${data}" \
-+		> "${dir}/in.txt" ||
-+		{ fail "inject: perf buildid-list failed"; return; }
-+	has_path "${dir}/in.txt" "${perf_bin}" ||
-+		{ fail "inject: ${perf_bin} is not listed in the recording"; return; }
-+	in_id=$(buildid_for_path "${perf_bin}" < "${dir}/in.txt")
-+	if [[ "${in_id}" =~ ^[0-9a-f]+$ ]]; then
-+		fail "inject: ${perf_bin} already has a build id in the recording"
-+		return
-+	fi
++	printf '%s %s\n' "${fake}" "${perf_bin}" > "${list}"
 +
-+	perf --buildid-dir "${cache}" inject -b -i "${data}" -o "${inj}" \
++	perf --buildid-dir "${cache}" inject --buildid-all \
++		--known-build-ids "file://${list}" -i "${data}" -o "${known}" \
 +		2>/dev/null ||
-+		{ fail "inject: perf inject -b failed"; return; }
++		{ fail "known: perf inject --known-build-ids failed"; return; }
 +
-+	out_id=$(perf --buildid-dir "${cache}" buildid-list -i "${inj}" |
-+		 buildid_for_path "${perf_bin}")
-+	if [[ ! "${out_id}" =~ ^[0-9a-f]+$ ]]; then
-+		fail "inject: ${perf_bin} has no build id in the output"
++	known_id=$(perf --buildid-dir "${cache}" buildid-list -i "${known}" |
++		   buildid_for_path "${perf_bin}")
++	if [ "${known_id}" != "${fake}" ]; then
++		fail "known: ${perf_bin} has build id '${known_id}', not ${fake}"
 +		return
 +	fi
 +
-+	header=$(perf report --header-only -i "${inj}" 2>/dev/null) ||
-+		{ fail "inject: perf report --header-only failed"; return; }
-+	if printf '%s\n' "${header}" | grep -q 'missing features:.*BUILD_ID'; then
-+		fail "inject: the output has no build-id table"
-+		return
-+	fi
-+
-+	if command -v readelf >/dev/null; then
-+		real_id=$(LC_ALL=C readelf -n "${perf_bin}" 2>/dev/null |
-+			  awk '/Build ID:/ { print $3 }')
-+		# perf reads at most BUILD_ID_SIZE (20) bytes of the note,
-+		# so a longer id is truncated to 40 hex chars in the tables.
-+		if [ -n "${real_id}" ] && [ "${out_id}" != "${real_id:0:40}" ]; then
-+			fail "inject: ${out_id} does not match ${real_id}"
-+			return
-+		fi
-+	fi
-+
-+	echo "Inject build ids into a recording [Success]"
++	echo "Override injected build ids from a list [Success]"
 +}
 +
  test_archive() {
  	echo "Archive a userspace workload recording"
  	local dir="${workdir}/archive"
-@@ -346,6 +412,7 @@ test_buildid_cache_missing
- test_buildid_cache_purge_all
+@@ -413,6 +460,7 @@ test_buildid_cache_purge_all
  test_buildid_list_hits
  test_buildid_list_kernel_maps
-+test_inject_build_ids
+ test_inject_build_ids
++test_inject_known_build_ids
  
  cleanup
  exit ${err}
