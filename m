@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920791;
-	b=ASSRmwWPfCXeGG6/S7I1slxcPIXtZ3xhwZyONPBauFIEKSMj8XxdkAhMJVPGZ6sqQt8X
-	 txW0gKprR4V1oJnBOvEhbw3a1gmUOC5JedmugYl/Mo8dsQKnkuSBTSngUW3hmWpsqN1IJ
-	 7LnE+idRVhiEfT3ZW4OhLvxXP8zVdWU8uLg1LSvQ6vgXDL83YTxH5pTi9RSAIhI/UisR5
-	 3qbCwa9DRYpalsr2PlUmFhAAFogoj6x2Oa2DHszVUdEN9CK224zC3xUhUhs3tJ6rvteOa
-	 AiNeqHxaiQ240R5eTAT4oeEcpfO99+HeClCQaXUDCJuPI/3r2oI675HuOLTDpii5VsQ==
+	t=1796920823;
+	b=pm0GyMHW7MgGAIk7pfdaowvlrgOf23jbRXtSR4pJ1U5VMIlraEmLwJdwC9cw32d7WcQL
+	 ferSa1tEO4AwemIEPC8aCn2Pq0sUcUJ+gevuG9jzVI0mlAiRbc6dJH92XLtzQt7iu6aeu
+	 ngRB6jcBHeiP/8Nkny8RQu4Db+a+nnTUlRLvvANlGNsSSRhqUP9k3898kvYvObnmEszt1
+	 LB2fCLLx94Z/zCCX51q1iaaM4G3GzPDLUKUsJ8VV7wzUZtL4hxVx/is7+6t7rFVieNnee
+	 HeWajqbKBmIHvpj1Q8BLJhmxjUo0C58P/FhPOUYwAbqJ0c4eKCjqdvwd707SxetXo0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920791;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920823;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=G5o4fryEt/p3KAMGbQxd7AiLCRshAS8/05coKAYJtjU=;
-	b=uFqMjJOGsPXe9CYJtFOazHE6afvCc6B5uAVMAsqgEGSxun3rnMhp/5PpxLDEBJfvZ0Yw
-	 CxCE5DdkO9+b8iORvUEBiYtcnXkBhQQOaeA3I/IJFNthGY/eEEqqsB08y8V7Pzc/p5dun
-	 bg02k4c8QCLxRelFT7SlNHIFrihK1VNbl6D5/ZiyRBigojllR4C1nDk7T2J9svhjdSDQO
-	 TzXbhJ3LUA+NL4rBuMNQbGIYUx/Q44Lpnc3FBtcnM8bt0+lSD5ln/7PJthKmKKhcrQAkr
-	 B9EJ6AR4WCBD67xiRhgkXfNcVP81Dc+6h/6rgpre0NwnjL5IEXsfvKFK4GPEJrJ8NWw==
+	bh=hIN9FpToJNSjMaFDjRcPp6EQa3rPRZBibggtUzHXeLA=;
+	b=y3XXQuZbYeGnUl7DsDxlE8l4XfPOj5k04i0vy+KXKj6HfsaiGp2DxUEzWNE2Bs/UzvGg
+	 TXPih+Nal5lGoSnPyWUaJ8Uqjn5vMyxphnYCx/mC1VOXkYCAxv+Us9134Hif1705nY9fY
+	 p1at241CsUYT3S+FqLuMPJ05F9skTEup21252tg02sBSmszHRWbd/1h0oucgNfXJBlM08
+	 weL1Yr29HA0vH8Y4VsYaq1VivYDz4yz9GV6Xg20SfPZtDYxVuCZ+/sqqwqdx5Eyy44Ccu
+	 69N5tTUg0BAWspsRMirXIb+3iTs67ofBe4xf627sm6aOpzPvM/zMRYclaoET5mjhIhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZK76GM6i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1CH4oeG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EC85606A335
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 16:39:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71BBF606A31A
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 16:40:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZK76GM6i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 372F81F00A13;
-	Thu, 10 Dec 2026 16:39:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1CH4oeG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 399951F00A04;
+	Thu, 10 Dec 2026 16:40:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796920791;
-	bh=G5o4fryEt/p3KAMGbQxd7AiLCRshAS8/05coKAYJtjU=;
+	s=k20260515; t=1796920823;
+	bh=hIN9FpToJNSjMaFDjRcPp6EQa3rPRZBibggtUzHXeLA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZK76GM6ir4pVrC57t+BBl2UC6ybyKjgJeI+QLkyiyRhBUDeBh1uKLm8A5UOvA4dlS
-	 bjBea0Kxce488+Yj6R7sr8HgdKuaH6lyQRgZVz5sPSFsZPDP6K4nt8vKR4m522ujqj
-	 AeJ85OLbPVr6bkE2/gdKEBajIKQOOpxRVz2+oq9TOwxAq361oTRUrjDh13zu8RJTCl
-	 MKq6I1cTn9maaSqI4KDF5JMQw5M18UtfnFbKCbUcSt6isDTgqStr9MFlYQekc7zJ2+
-	 tEARd7fl21pWKHEspf02K3R0Xts4M/43uLPqu5HRbPA+RnDyScm/zZ71aEDO5lv08A
-	 +UiUca8wqiHFQ==
-Message-ID: <sashiko-outbox-261622@kernel.org>
+	b=c1CH4oeGFLDRdkFATKoioJajBv+YVKROJhyCnpYF95Mpy7yLkrr4AvnGTYpLvIX+E
+	 YYSuzinr0gT3fMrPdkhuEMD2x6KxaVH8ET1KcoQll001XHxL+myxO0KGKqT10JMGUS
+	 MlHc9YflKQ/uVaWrRXjTR4ngswGSBaLSS4wLzevTr15kTltr2uGVmPPB6/KjLgphkq
+	 e0u9IKdL4aBuBbF5aA2o6vGqvYrkVqvkYAclejcg6pJ0cdioiu1mpmtN3TOy5g3sJ0
+	 qiCciHC+5SKWV/2iLI5Y8pEErexyXN8s3aIa6S6MrgeI5JNWCCbzLNAYlPXqSRV+m+
+	 QvmpB8Kh5pAMw==
+Message-ID: <sashiko-outbox-261624@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 15/35] perf cs-etm: Always enable Perf event
- timestamps
+Subject: Re: [PATCH v2 06/35] perf cs-etm: Don't read past the end of the
+ map
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Clark" <james.clark@linaro.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261210-james-coresight-jit-v2-15-981dc795deb0@linaro.org>
+In-Reply-To: <20261210-james-coresight-jit-v2-6-981dc795deb0@linaro.org>
 References: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
- <20261210-james-coresight-jit-v2-15-981dc795deb0@linaro.org>
+ <20261210-james-coresight-jit-v2-6-981dc795deb0@linaro.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,66 +61,75 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 16:39:50 +0000
+Date: Thu, 10 Dec 2026 16:40:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] perf cs-etm: mixed timestamped evlist breaks ordering in
-  per-thread mode
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] perf cs-etm: map__end() subtraction in __cs_etm__mem_access()
+  can underflow
+- [Low] perf cs-etm: Fixes trailer cites c9a01a11dfe6 instead of
+  20d9c478b01a
 --
 
-commit 72871ab424ce3d75347de132db710691b1de0ec2
+commit 3e2213b2546581b06e5ab207f8f5a8403a055742
 Author: James Clark <james.clark@linaro.org>
 
-perf cs-etm: Always enable Perf event timestamps
+> perf cs-etm: Don't read past the end of the map
+>
+> OpenCSD caches instruction memory one page size at a time. Perf reads
+> this requested size from the file on disk without limiting it to the end
+> of the map, so the page can contain ELF metadata from the file that
+> wasn't mapped. If a subsequent read for a different .so file falls into
+> this range, then it won't be decoded properly.
+>
+> Fix it by clamping the read size to the end of the map. Now when OpenCSD
+> requests an address outside of that range, Perf will load the next .so
+> file rather than OpenCSD using the mis-cached data.
+>
+> Fixes: c9a01a11dfe6 ("perf tools: Add support for decoding CoreSight trac=
+e data")
+> Signed-off-by: James Clark <james.clark@linaro.org>
 
-This commit unconditionally enables PERF_SAMPLE_TIME on the CoreSight ETM
-event and the tracking dummy event in cs_etm_recording_options(), including
-in per-thread mode, and updates the comment about the -T option.
+[Severity: Low]
+Should the Fixes tag cite 20d9c478b01a ("pert tools: Add queue management
+functionality") instead?  The cited commit only modified
+tools/perf/util/cs-etm-decoder/cs-etm-decoder.c and did not add
+cs_etm__mem_access() or its unclamped dso__data_read_offset() call.
 
-> diff --git a/tools/perf/arch/arm/util/cs-etm.c b/tools/perf/arch/arm/util=
-/cs-etm.c
-> index 5a64c17cf2547..28aaaabf36bce 100644
-> --- a/tools/perf/arch/arm/util/cs-etm.c
-> +++ b/tools/perf/arch/arm/util/cs-etm.c
-> @@ -456,6 +456,9 @@ static int cs_etm_recording_options(struct auxtrace_r=
-ecord *itr,
->  	 */
->  	evsel__set_sample_bit(cs_etm_evsel, CPU);
+> diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
+> index 0bc54c281ad4f..0cc525e88b06f 100644
+> --- a/tools/perf/util/cs-etm.c
+> +++ b/tools/perf/util/cs-etm.c
+> @@ -1215,6 +1215,12 @@ static u32 __cs_etm__mem_access(struct cs_etm_queu=
+e *etmq,
 > =20
-> +	/* Need the time of AUX events */
-> +	evsel__set_sample_bit(cs_etm_evsel, TIME);
+>  	map__load(al.map);
+> =20
+> +	/*
+> +	 * Clamp to the map size to avoid putting unmapped ELF file data from
+> +	 * the .so into OpenCSD's cache as map data.
+> +	 */
+> +	size =3D min_t(u64, size, map__end(al.map) - address);
 > +
->  	if (!perf_cpu_map__is_any_cpu_or_is_empty(cpus)) {
-
-[ ... ]
-
-> @@ -495,9 +498,8 @@ static int cs_etm_recording_options(struct auxtrace_r=
-ecord *itr,
->  	evsel->core.attr.freq =3D 0;
->  	evsel->core.attr.sample_period =3D 1;
-> =20
-> -	/* In per-cpu case, always need the time of mmap events etc */
-> -	if (!perf_cpu_map__is_any_cpu_or_is_empty(cpus))
-> -		evsel__set_sample_bit(evsel, TIME);
-> +	/* Need the time of mmap and sched events etc */
-> +	evsel__set_sample_bit(evsel, TIME);
+>  	len =3D dso__data_read_offset(dso, maps__machine(thread__maps(thread)),
+>  				    offset, buffer, size);
 
 [Severity: Medium]
-Can setting PERF_SAMPLE_TIME on only cs_etm_evsel and the tracking dummy
-event break event ordering when recording another event alongside cs_etm in
---per-thread mode without -T?
+Can map__end(al.map) - address underflow here?
 
-In per-thread mode, evlist__config() sets opts->no_inherit, so
-evsel__config() leaves PERF_SAMPLE_TIME unset on sibling events such as
-cycles.  During decode, timestamped tracking records are queued in
-ordered_events, while untimestamped samples return -ETIME.
+On the first kernel lookup, thread__find_map() matches the unloaded
+vmlinux_map spanning the initial kernel range.  map__load(al.map) then
+shrinks vmlinux_map in place while splitting other sections into separate
+maps (for instance, remap_kernel_cb() shrinks it to .text).
 
-perf_session__process_event() then delivers those samples immediately via
-perf_session__deliver_event() ahead of queued FORK/COMM/MMAP2 records,
-breaking comm, map, and symbol resolution.  Enabling PERF_SAMPLE_TIME on
-all evsels in evlist would keep the stream consistent.
+Because al.map is not re-resolved after map__load(), a first kernel
+address past the shrunk end (such as in .init.text) underflows u64 and
+silently defeats the clamp.  If address equals map__end(al.map), size
+becomes 0 and dso__data_read_offset() returns 0, hitting the error path.
+
+Re-resolving al.map after map__load() or verifying address <
+map__end(al.map) before subtracting would avoid using stale map bounds.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-james-core=
-sight-jit-v2-0-981dc795deb0@linaro.org?part=3D15
+sight-jit-v2-0-981dc795deb0@linaro.org?part=3D6
