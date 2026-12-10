@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796888969;
-	b=JiyQBvCHXPtZQ4UgjOlf1dX//IkdzBi4GEmbFGme0Y1SOnhEJ7OwT/Erl+uz7BTd5CbU
-	 xdKmJM/1MbvZXWuC6sEYAHp6IKmVo/b4gri8PSclpOupQenMRLPZmSmRvx3NERhJ8XMEB
-	 APx2LWrBrJTHPAJBKaefweJsAizksarg8bULxvDRoIBfZd1Le0LrzfUckxdxouBNc00u2
-	 elW/6b1u/TtvU8QTwVEXznmVq5Wx+K4wnXZ1YWyQSDy8Xv0xR+8l1N3AbBBvvOMqH/MjP
-	 rtL0szRf/sjfGlGC9pYEVkXUUQOK+n85PRf2m9zekMDrtMo9+dRnfX/50UYF4EaieUg==
+	t=1796888974;
+	b=pq/Rq9pCypXQLjEzCtWKXwgJ0uWpBM0AGK/9F1nu2EcEJ+DjjRgRfue4XuodoDVgTDfI
+	 6PXmeeKwueaDqM2HKcIltQPWpk4AQlQPPvAyk4CkFH9VNDPmTmEOWok648EzcbmouiNOz
+	 sCkxCRYVCuWJm3RvjpY2KhayYkwiHiDFd+qvsotD8mr8CdRFG/rKOSCadBwj1eP7JigOO
+	 UT4cLBXzfWHglFaFqwTBqwT1KYJ397E990NQo2nmA7bzl7RPVU84qgwhCxB+KS5MiE2zS
+	 X0mrGs4wRLgAmXpn8V0lh3k7T/uXcpLZipC+MAd+cPsAy6nhdhDNGyVeQl7jYtPoVLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888969;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796888974;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=wsyq+1Cjza/6vmRLhzjCgAWjdQGhBgj8AUpuIsD97eo=;
-	b=thcp0feiLbSZ1fNGq8GAABwIPb37w/4VkdjYWIyU9Ah0wY6b1qk8DcnI3HsFG8KlV1GS
-	 PerNFo0ZM1HCbci1JfPwxhmodbKAVa/AJ+VFbmsmPCwCuVA+hjlXrnV6RJqK8Z4TW05PC
-	 VaeCCBvG5XnaTBb99U7752OdEO8GwMeohM0eZs9y8W71bf4koddXI5pGDGyX9PtzTAuZQ
-	 zHJSAIlRpqWc5MAF6hbrVATYco88N9veNvrc4GygVJFuBKnRccznbDY8gFJ0OSd0JwY8y
-	 5ufES1lACY/u2YTUIiq5hvANU03zQu9uVe0/Wl3b5CZmaExwXyOfIEjT4ITKHqxaY/g==
+	bh=FYXsDKPdRy+dsZtXajC/SPtO6uz2kxDar7sXSWVAgQY=;
+	b=siO5Q7fmLCcOT+wXKSixi3qqJl+7HKzqDIhj1mFDv+1BvOglLo2VU5HW1bdUDSo0obR6
+	 Tulpv+TKyGP+jtSjIXVDKsHCORZQi1BYIitQ9XbsW6UHDWo6UVvkjXlJaSHr0b8bIq54Q
+	 qa86U+g42gQaDCzeAQbwWzW/sOg//wnGNVhajAgEfyk5WADp6w+q/Z5OC9mwgsPFh/LfC
+	 hAEBol5jPz20UB2DdiMTPVe1DgYiiOBbwAb3thNDuCETiiYimgBzfiquvP+iNFDopufhU
+	 AJeqGLIORFA0v58SVaLS+nqigDEce0Evgw8PwPCenOluTmiYOZWYqvyW4wS9rtmNSlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYHaYkv9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nW37W1Da;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F5E606A690;
-	Thu, 10 Dec 2026 07:49:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E03460A261B;
+	Thu, 10 Dec 2026 07:49:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYHaYkv9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6849F1F00A06;
-	Thu, 10 Dec 2026 07:49:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nW37W1Da
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B99341F00A04;
+	Thu, 10 Dec 2026 07:49:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796888968;
-	bh=wsyq+1Cjza/6vmRLhzjCgAWjdQGhBgj8AUpuIsD97eo=;
+	s=k20260515; t=1796888974;
+	bh=FYXsDKPdRy+dsZtXajC/SPtO6uz2kxDar7sXSWVAgQY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CYHaYkv9eNA12yHCuchsAQKsaR3jaJzTp4KgY9Kl9SRCgiYW967RI1eOKjyAtZlc2
-	 8EkOtcoMjeTLOBDbqVQVbTnZCDJFI0fv200P2y6AYuxfxq1J+RUoBA1/Am4J6Y98aq
-	 Aywe3JDXfGWAWfAiiBipMMpRAT56yAuqo3B/8g3YtXLqj0Jxz5ciaLCxyEW3uiUkjC
-	 ACYDbBzGmBLpi76ZdM6g26wRxRWe3L9AVfQXqpeGUjDpNhmTLUH7LVS2ygToVk12XQ
-	 B5vlf40tNoo4TOgkdirAW3eJJ4Ud5Vf2Aq2W/bKqNVN6LkeLrmb2+J5ZyVZULQKaDV
-	 Qt7uENUJzoEbg==
+	b=nW37W1DaVKYBLranwYrAtyhHzZhmr2VDNIIOwMig1mY9umO/5tLkOcPmizCxn7+4H
+	 LwNCtQpADe8yg8tpAQIqY6tsvZKXnZK7T9T9NBrNXHryqBSXgojIyHkzGYZtMZN7p5
+	 3RqxBuhClyWYQcxBoT/n49h+rQr0JW2nmggMRP22OmnLSptLDNLx1bWMghUUABjVHW
+	 +JNOvXCEJFJH9xg09+fWEP/fmF7YolzP3MnoO/Lo1wLwSEybidlFGbKg1VMwJaziFf
+	 A/5/amFJ/qd5SAJqOyZuxoAK9oqxaUPNOWe5AbEfEZ4+lUPvfVPQ8+OGfEXoNs9+hV
+	 rZCGG8Ihn02Ew==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v2 02/26] perf intel-pt: Defer auxtrace cache allocation until cache add
-Date: Wed,  9 Dec 2026 23:49:02 -0800
-Message-ID: <20261210074926.84472-3-namhyung@kernel.org>
+Subject: [PATCH v2 10/26] perf dso: Pass binary type to internal dso data helpers
+Date: Wed,  9 Dec 2026 23:49:10 -0800
+Message-ID: <20261210074926.84472-11-namhyung@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210074926.84472-1-namhyung@kernel.org>
 References: <20261210074926.84472-1-namhyung@kernel.org>
@@ -67,102 +67,308 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-intel_pt_cache_lookup() and intel_pt_cache_invalidate() currently call
-intel_pt_cache(), which allocates the auxtrace hash table via
-intel_pt_cache_size() even before any entry exists.  In
-intel_pt_walk_next_insn(), that runs on the first access to a DSO before
-map__load() has resolved the DSO's binary type and file size.
-
-Check dso__auxtrace_cache(dso) directly in intel_pt_cache_lookup() and
-intel_pt_cache_invalidate(), and drop the unused machine parameter.
-Cache allocation now only happens in intel_pt_cache_add() after
-map__load() has run.
+Pass enum dso_binary_type to __open_dso(), open_dso(),
+try_to_open_dso(), and the internal file/cache helpers instead of
+assuming dso__binary_type(dso).  Remove __dso__find_binary_type() from
+try_to_open_dso() and resolve the binary type at the outer entry points
+(dso__data_get_fd(), dso__data_size(), dso__data_read_offset(), and
+dso__data_write_cache_offs()) in preparation for per-binary-type DSO
+data caches.
 
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+Tested-by: Alireza Haghdoost <haghdoost@uber.com>
 ---
- tools/perf/util/intel-pt.c | 22 ++++++++++------------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+ tools/perf/util/dso.c | 82 ++++++++++++++++++++++++++-----------------
+ 1 file changed, 49 insertions(+), 33 deletions(-)
 
-diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
-index 9b7d315ca391f7c4..0543bb790b3801b9 100644
---- a/tools/perf/util/intel-pt.c
-+++ b/tools/perf/util/intel-pt.c
-@@ -645,25 +645,24 @@ static int intel_pt_cache_add(struct dso *dso, struct machine *machine,
+diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+index 9b826f199e268322..c067644b7be5bd38 100644
+--- a/tools/perf/util/dso.c
++++ b/tools/perf/util/dso.c
+@@ -688,7 +688,8 @@ void dso__put_filename(struct dso *dso __maybe_unused, char *filename, bool deco
+ 	free(filename);
  }
  
- static struct intel_pt_cache_entry *
--intel_pt_cache_lookup(struct dso *dso, struct machine *machine, u64 offset)
-+intel_pt_cache_lookup(struct dso *dso, u64 offset)
+-static int __open_dso(struct dso *dso, struct machine *machine)
++static int __open_dso(struct dso *dso, struct machine *machine,
++		      enum dso_binary_type type)
+ 	__must_hold(&dso__data_open_lock)
  {
--	struct auxtrace_cache *c = intel_pt_cache(dso, machine);
-+	struct auxtrace_cache *c = dso__auxtrace_cache(dso);
+ 	int fd = -EINVAL;
+@@ -698,7 +699,7 @@ static int __open_dso(struct dso *dso, struct machine *machine)
+ 	mutex_lock(dso__lock(dso));
  
- 	if (!c)
- 		return NULL;
+ 	name = dso__get_filename(dso, machine ? machine->root_dir : "", &decomp,
+-				 dso__binary_type(dso));
++				 type);
+ 	if (name) {
+ 		fd = do_open(name);
+ 	} else {
+@@ -715,25 +716,28 @@ static int __open_dso(struct dso *dso, struct machine *machine)
+ static void check_data_close(void);
  
--	return auxtrace_cache__lookup(dso__auxtrace_cache(dso), offset);
-+	return auxtrace_cache__lookup(c, offset);
+ /**
+- * dso_close - Open DSO data file
++ * open_dso - Open DSO data file
+  * @dso: dso object
++ * @machine: machine object
++ * @type: binary type of DSO data file
+  *
+  * Open @dso's data file descriptor and updates
+  * list/count of open DSO objects.
+  */
+-static int open_dso(struct dso *dso, struct machine *machine)
++static int open_dso(struct dso *dso, struct machine *machine,
++		    enum dso_binary_type type)
+ 	__must_hold(&dso__data_open_lock)
+ {
+ 	int fd;
+ 	struct nscookie nsc;
+-	bool nsenter = dso_binary_type__needs_ns(dso__binary_type(dso));
++	bool nsenter = dso_binary_type__needs_ns(type);
+ 
+ 	if (nsenter) {
+ 		mutex_lock(dso__lock(dso));
+ 		nsinfo__mountns_enter(dso__nsinfo(dso), &nsc);
+ 		mutex_unlock(dso__lock(dso));
+ 	}
+-	fd = __open_dso(dso, machine);
++	fd = __open_dso(dso, machine, type);
+ 	if (nsenter)
+ 		nsinfo__mountns_exit(&nsc);
+ 
+@@ -991,7 +995,8 @@ enum dso_binary_type dso__find_binary_type(struct dso *dso)
+ 	return ret;
  }
  
--static void intel_pt_cache_invalidate(struct dso *dso, struct machine *machine,
--				      u64 offset)
-+static void intel_pt_cache_invalidate(struct dso *dso, u64 offset)
+-static void try_to_open_dso(struct dso *dso, struct machine *machine)
++static void try_to_open_dso(struct dso *dso, struct machine *machine,
++			    enum dso_binary_type type)
+ 	__must_hold(&dso__data_open_lock)
  {
--	struct auxtrace_cache *c = intel_pt_cache(dso, machine);
-+	struct auxtrace_cache *c = dso__auxtrace_cache(dso);
- 
- 	if (!c)
+ 	struct dso_data *dso_data = dso__data(dso);
+@@ -999,8 +1004,7 @@ static void try_to_open_dso(struct dso *dso, struct machine *machine)
+ 	if (dso_data->fd >= 0)
  		return;
  
--	auxtrace_cache__remove(dso__auxtrace_cache(dso), offset);
-+	auxtrace_cache__remove(c, offset);
+-	__dso__find_binary_type(dso);
+-	dso_data->fd = open_dso(dso, machine);
++	dso_data->fd = open_dso(dso, machine, type);
+ 
+ 	if (dso_data->fd >= 0)
+ 		dso_data->status = DSO_DATA_STATUS_OK;
+@@ -1030,13 +1034,17 @@ bool dso__data_is_open(struct dso *dso, enum dso_binary_type type __maybe_unused
+  */
+ bool dso__data_get_fd(struct dso *dso, struct machine *machine, int *fd)
+ {
++	enum dso_binary_type type;
++
+ 	*fd = -1;
+ 	if (dso__data(dso)->status == DSO_DATA_STATUS_ERROR)
+ 		return false;
+ 
++	type = dso__find_binary_type(dso);
++
+ 	mutex_lock(&dso__data_open_lock);
+ 
+-	try_to_open_dso(dso, machine);
++	try_to_open_dso(dso, machine, type);
+ 
+ 	*fd = dso__data(dso)->fd;
+ 	if (*fd >= 0)
+@@ -1225,7 +1233,7 @@ static ssize_t dso_cache__memcpy(struct dso_cache *cache, u64 offset, u8 *data,
  }
  
- static inline bool intel_pt_guest_kernel_ip(uint64_t ip)
-@@ -834,7 +833,7 @@ static int intel_pt_walk_next_insn(struct intel_pt_insn *intel_pt_insn,
- 		if (!to_ip && one_map) {
- 			struct intel_pt_cache_entry *e;
+ static ssize_t file_read(struct dso *dso, struct machine *machine,
+-			 u64 offset, char *data)
++			 enum dso_binary_type type, u64 offset, char *data)
+ {
+ 	ssize_t ret;
  
--			e = intel_pt_cache_lookup(dso, machine, offset);
-+			e = intel_pt_cache_lookup(dso, offset);
- 			if (e &&
- 			    (!max_insn_cnt || e->insn_cnt <= max_insn_cnt)) {
- 				*insn_cnt_ptr = e->insn_cnt;
-@@ -925,7 +924,7 @@ static int intel_pt_walk_next_insn(struct intel_pt_insn *intel_pt_insn,
- 	if (to_ip) {
- 		struct intel_pt_cache_entry *e;
+@@ -1235,7 +1243,7 @@ static ssize_t file_read(struct dso *dso, struct machine *machine,
+ 	 * dso__data(dso)->fd might be closed if other thread opened another
+ 	 * file (dso) due to open file limit (RLIMIT_NOFILE).
+ 	 */
+-	try_to_open_dso(dso, machine);
++	try_to_open_dso(dso, machine, type);
  
--		e = intel_pt_cache_lookup(map__dso(al.map), machine, start_offset);
-+		e = intel_pt_cache_lookup(map__dso(al.map), start_offset);
- 		if (e)
- 			goto out_ret;
+ 	if (dso__data(dso)->fd < 0) {
+ 		dso__data(dso)->status = DSO_DATA_STATUS_ERROR;
+@@ -1251,6 +1259,7 @@ static ssize_t file_read(struct dso *dso, struct machine *machine,
+ 
+ static struct dso_cache *dso_cache__populate(struct dso *dso,
+ 					     struct machine *machine,
++					     enum dso_binary_type type,
+ 					     u64 offset, ssize_t *ret)
+ {
+ 	u64 cache_offset = offset & DSO__DATA_CACHE_MASK;
+@@ -1263,14 +1272,14 @@ static struct dso_cache *dso_cache__populate(struct dso *dso,
+ 		return NULL;
  	}
-@@ -3695,7 +3694,6 @@ static int intel_pt_text_poke(struct intel_pt *pt, union perf_event *event)
- 	int cnt = 4096 + event->text_poke.new_len;
- 	struct thread *thread = pt->unknown_thread;
- 	struct addr_location al;
--	struct machine *machine = pt->machine;
- 	struct intel_pt_cache_entry *e;
- 	u64 offset;
+ #ifdef HAVE_LIBBPF_SUPPORT
+-	if (dso__binary_type(dso) == DSO_BINARY_TYPE__BPF_PROG_INFO)
++	if (type == DSO_BINARY_TYPE__BPF_PROG_INFO)
+ 		*ret = bpf_read(dso, cache_offset, cache->data);
+ 	else
+ #endif
+-	if (dso__binary_type(dso) == DSO_BINARY_TYPE__OOL)
++	if (type == DSO_BINARY_TYPE__OOL)
+ 		*ret = DSO__DATA_CACHE_SIZE;
+ 	else
+-		*ret = file_read(dso, machine, cache_offset, cache->data);
++		*ret = file_read(dso, machine, type, cache_offset, cache->data);
+ 
+ 	if (*ret <= 0) {
+ 		free(cache);
+@@ -1292,21 +1301,23 @@ static struct dso_cache *dso_cache__populate(struct dso *dso,
+ 
+ static struct dso_cache *dso_cache__find(struct dso *dso,
+ 					 struct machine *machine,
++					 enum dso_binary_type type,
+ 					 u64 offset,
+ 					 ssize_t *ret)
+ {
+ 	struct dso_cache *cache = __dso_cache__find(dso, offset);
+ 
+-	return cache ? cache : dso_cache__populate(dso, machine, offset, ret);
++	return cache ? cache : dso_cache__populate(dso, machine, type, offset, ret);
+ }
+ 
+ static ssize_t dso_cache_io(struct dso *dso, struct machine *machine,
+-			    u64 offset, u8 *data, ssize_t size, bool out)
++			    enum dso_binary_type type, u64 offset,
++			    u8 *data, ssize_t size, bool out)
+ {
+ 	struct dso_cache *cache;
+ 	ssize_t ret = 0;
+ 
+-	cache = dso_cache__find(dso, machine, offset, &ret);
++	cache = dso_cache__find(dso, machine, type, offset, &ret);
+ 	if (!cache)
+ 		return ret;
+ 
+@@ -1319,7 +1330,8 @@ static ssize_t dso_cache_io(struct dso *dso, struct machine *machine,
+  * by cached data. Writes update the cache only, not the backing file.
+  */
+ static ssize_t cached_io(struct dso *dso, struct machine *machine,
+-			 u64 offset, u8 *data, ssize_t size, bool out)
++			 enum dso_binary_type type, u64 offset,
++			 u8 *data, ssize_t size, bool out)
+ {
+ 	ssize_t r = 0;
+ 	u8 *p = data;
+@@ -1327,7 +1339,7 @@ static ssize_t cached_io(struct dso *dso, struct machine *machine,
+ 	do {
+ 		ssize_t ret;
+ 
+-		ret = dso_cache_io(dso, machine, offset, p, size, out);
++		ret = dso_cache_io(dso, machine, type, offset, p, size, out);
+ 		if (ret < 0)
+ 			return ret;
+ 
+@@ -1347,7 +1359,8 @@ static ssize_t cached_io(struct dso *dso, struct machine *machine,
+ 	return r;
+ }
+ 
+-static int file_size(struct dso *dso, struct machine *machine)
++static int file_size(struct dso *dso, struct machine *machine,
++		     enum dso_binary_type type)
+ {
  	int ret = 0;
-@@ -3719,7 +3717,7 @@ static int intel_pt_text_poke(struct intel_pt *pt, union perf_event *event)
+ 	struct stat st;
+@@ -1358,7 +1371,7 @@ static int file_size(struct dso *dso, struct machine *machine)
+ 	 * dso__data(dso)->fd might be closed if other thread opened another
+ 	 * file (dso) due to open file limit (RLIMIT_NOFILE).
+ 	 */
+-	try_to_open_dso(dso, machine);
++	try_to_open_dso(dso, machine, type);
  
- 		offset = map__map_ip(al.map, addr);
+ 	if (dso__data(dso)->fd < 0) {
+ 		dso__data(dso)->status = DSO_DATA_STATUS_ERROR;
+@@ -1379,7 +1392,8 @@ static int file_size(struct dso *dso, struct machine *machine)
+ 	return ret;
+ }
  
--		e = intel_pt_cache_lookup(dso, machine, offset);
-+		e = intel_pt_cache_lookup(dso, offset);
- 		if (!e)
- 			continue;
+-static int dso__data_file_size(struct dso *dso, struct machine *machine)
++static int __dso__data_file_size(struct dso *dso, struct machine *machine,
++				 enum dso_binary_type type)
+ {
+ 	if (dso__data(dso)->file_size)
+ 		return 0;
+@@ -1387,10 +1401,10 @@ static int dso__data_file_size(struct dso *dso, struct machine *machine)
+ 	if (dso__data(dso)->status == DSO_DATA_STATUS_ERROR)
+ 		return -1;
+ #ifdef HAVE_LIBBPF_SUPPORT
+-	if (dso__binary_type(dso) == DSO_BINARY_TYPE__BPF_PROG_INFO)
++	if (type == DSO_BINARY_TYPE__BPF_PROG_INFO)
+ 		return bpf_size(dso);
+ #endif
+-	return file_size(dso, machine);
++	return file_size(dso, machine, type);
+ }
  
-@@ -3732,7 +3730,7 @@ static int intel_pt_text_poke(struct intel_pt *pt, union perf_event *event)
- 			if (e->branch != INTEL_PT_BR_NO_BRANCH)
- 				goto out;
- 		} else {
--			intel_pt_cache_invalidate(dso, machine, offset);
-+			intel_pt_cache_invalidate(dso, offset);
- 			intel_pt_log("Invalidated instruction cache for %s at %#"PRIx64"\n",
- 				     dso__long_name(dso), addr);
- 		}
+ void dso__data_set_file_size(struct dso *dso, enum dso_binary_type type __maybe_unused,
+@@ -1408,7 +1422,7 @@ void dso__data_set_file_size(struct dso *dso, enum dso_binary_type type __maybe_
+  */
+ off_t dso__data_size(struct dso *dso, struct machine *machine)
+ {
+-	if (dso__data_file_size(dso, machine))
++	if (__dso__data_file_size(dso, machine, dso__find_binary_type(dso)))
+ 		return -1;
+ 
+ 	/* For now just estimate dso data size is close to file size */
+@@ -1416,10 +1430,10 @@ off_t dso__data_size(struct dso *dso, struct machine *machine)
+ }
+ 
+ static ssize_t data_read_write_offset(struct dso *dso, struct machine *machine,
+-				      u64 offset, u8 *data, ssize_t size,
+-				      bool out)
++				      enum dso_binary_type type, u64 offset,
++				      u8 *data, ssize_t size, bool out)
+ {
+-	if (dso__data_file_size(dso, machine))
++	if (__dso__data_file_size(dso, machine, type))
+ 		return -1;
+ 
+ 	/* Check the offset sanity. */
+@@ -1429,7 +1443,7 @@ static ssize_t data_read_write_offset(struct dso *dso, struct machine *machine,
+ 	if (offset + size < offset)
+ 		return -1;
+ 
+-	return cached_io(dso, machine, offset, data, size, out);
++	return cached_io(dso, machine, type, offset, data, size, out);
+ }
+ 
+ /**
+@@ -1449,7 +1463,8 @@ ssize_t dso__data_read_offset(struct dso *dso, struct machine *machine,
+ 	if (dso__data(dso)->status == DSO_DATA_STATUS_ERROR)
+ 		return -1;
+ 
+-	return data_read_write_offset(dso, machine, offset, data, size, true);
++	return data_read_write_offset(dso, machine, dso__find_binary_type(dso),
++				      offset, data, size, true);
+ }
+ 
+ static enum dso_swap_type dso_swap_type__from_elf_data(unsigned char eidata)
+@@ -1592,7 +1607,7 @@ uint16_t dso__e_machine_endian(struct dso *dso, struct machine *machine, uint32_
+ 	 * dso__data(dso)->fd might be closed if other thread opened another
+ 	 * file (dso) due to open file limit (RLIMIT_NOFILE).
+ 	 */
+-	try_to_open_dso(dso, machine);
++	try_to_open_dso(dso, machine, dbt);
+ 	fd = dso__data(dso)->fd;
+ 	if (fd >= 0)
+ 		e_machine = dso__read_e_machine_endian(dso, fd, e_flags, is_big_endian);
+@@ -1640,7 +1655,8 @@ ssize_t dso__data_write_cache_offs(struct dso *dso, struct machine *machine,
+ 	if (dso__data(dso)->status == DSO_DATA_STATUS_ERROR)
+ 		return -1;
+ 
+-	return data_read_write_offset(dso, machine, offset, data, size, false);
++	return data_read_write_offset(dso, machine, dso__find_binary_type(dso),
++				      offset, data, size, false);
+ }
+ 
+ /**
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
