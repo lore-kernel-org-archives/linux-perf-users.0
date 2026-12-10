@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796889989;
-	b=c40qEDnQihbc42oQ35tMRS8qeuO+cz2CLiv2JhfTh/qAdFr5I2LvgIadUJtOFbyUADja
-	 h0RhV2e7/pjRlO0DZRYN5xCaR+ZjrJpJvCgiqGJLo3IPDEliyz+RMycvWZt2b886ZDjX6
-	 YHUmOMWeSWAukJYMX317xViQQlYjEqE7HMb8/v4DsXEq90gsSR6TojP5+11yVYYbcdqpM
-	 Op3YXd9mfIQfHIetsbmHOM6BXI35sUdzYlZsCkk0b2wDPg5LGKtBFCT5ExaTLIERLWGqr
-	 RJwu5xO+6JKaz75EwbbeaFFlgyqAgZtik3MyfBuQWAPlfZZ94ioE7eNZlA06Fdnd8uA==
+	t=1796890206;
+	b=BV0G3NZz39NZfERr5Lx+kLR+2XskzlKw77bvnvHb4GbKaG9SyZ07fwh5uw84E+7ziCbe
+	 HQPBaPm1/7nHyvWlqFxc7j0xZQcr+9+btoCz5G8XtP13DAZgGqYwX/xyCYq47ppPpaQbj
+	 GH6W/VHQopm5m2L3gbk7UMCSVdErJnAfksWu6HS/NGWgkD92I3LdgSXmByIWhYcNSiRP6
+	 E6dtEGn8CRvLKD53qvwyuo6QLPNGBHaDtxvEqNIQahMM1/WbygScpJSJ/9f+4ZAhSxaLZ
+	 vMa/ACp3J5n2Wm510LfdKOVwbEWTog1tKyYNxtQghgzsGd/POopWty9ccVsWFUacNWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796889989;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890206;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=8JqxcJ5esd3fsoBXEbbQ1IWC2cnZQT7VhfAiO084ThI=;
-	b=UIhHKKfhaFj7SRFUTBdjV6qX6WUxrLfd9oILhcZiaLhMd6ODtCpmJdkmhIHmUIHnIqBX
-	 ixQjuIqhpRoGxCNzJyLhCz+MHTW9LFW7rbtjxyN4j6msMmWbFTmBf1oSAfcnhatYIE/Vu
-	 5VtvkAVJ64vto9A++9qNUTvVOYI3qWNE/kC+dEV4pGfkogJ/tDOJsY/+hC0fpZqzyJuNY
-	 8hbXxQrS+GDr8acZ0cQzAlVLoj2MxInVk9UsSRSxlOq5FAjk9iv+i90uPNh3AZyiw+Npc
-	 K/SSkg1KhW1YyC/tUMhbBvbyGWXK3loGOI3ta8f1hfJMLn5B7BQKQGRP6nrcoTX5Y0g==
+	bh=mU7VHSBOF3Xs4EeZgVLkK8T3PDlSgpDtsoHAeFleg4g=;
+	b=WYS4sbAZMSHiQ/ETJ2ET1NzZu4rrYCFhepk1U6O5/b6Yrvy0u1IK5ZGMeHc+ThX0+LfN
+	 ek8kZ4x7Clgi97d8BGIktl7mhpLRPOpr/gRkWGfpKqh+oaOXKYRx7SDtsAkCxJV/+XctZ
+	 RSrKR+vOCOgbiCpLtTEmefWZH/xQ1IeIZ0F3CRKtOU/ei6kkfRS+w5/0Swj/FwtJkKP0a
+	 LgHArkZ6Jf4qmJyYve+nAznJQgGfkDEZcU0EX5IlfaXNsKz/KYXqKCX221qdxIf7RJ0Kp
+	 TNRkS0s07L3AVkZjYht14aWesT+nJBxETwuv4LezORv/sLawYknfVoznyo8tgkc6I8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1N8M1lU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZR9GSW5O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88BBF606A31A
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 08:06:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A01606A31A
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 08:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1N8M1lU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52D371F0092B;
-	Thu, 10 Dec 2026 08:06:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZR9GSW5O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E81E71F00936;
+	Thu, 10 Dec 2026 08:10:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796889989;
-	bh=8JqxcJ5esd3fsoBXEbbQ1IWC2cnZQT7VhfAiO084ThI=;
+	s=k20260515; t=1796890206;
+	bh=mU7VHSBOF3Xs4EeZgVLkK8T3PDlSgpDtsoHAeFleg4g=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=K1N8M1lU07Z4dqCs5BoWGpG/eBtpkUP5MC1VqJAd0fwa5qaFVDhIbSAxYWrJOcyu1
-	 tP+ITmQfiHlQAu7ARv0RJIRVptmuMi5AJmKoHH4JHCcL5tLBZDHeG3LFckdAc7d+5V
-	 KafEwG7dHFaRPUmVAOKGDrMLVkL3FRdTlnLIpXOA4R16x7IU11ycq6uTK6rA3R6JAl
-	 /lC50jGJqiZBJdyjYOaiC03oEHlDgRUaS/BETs05hSYopFOjr2Asf63RWo76AQGsQ3
-	 MHvGSjsUoNNb8YkwuKCHQk+nwhrqksmUvTKDEAIORP0ilcqsHj7YqQn23GmUP9fT9e
-	 qs1RH2KuSpJaw==
-Message-ID: <sashiko-outbox-260476@kernel.org>
+	b=ZR9GSW5O+1ekyXsfu7UYJ93hx0odbSo9L7CeG7X0+6fkTnrIiZzbiqB9Q3i4JHllV
+	 4NohUprARNTxpLucoPt99+O+5jSEkbpk8rfXKSvkuP9z0HcqeCo0CvgEVG8NiktVI0
+	 /RCiqHU2llxwp2Iv6PkakyJeWsjJtg3aKZ1RKUaD+ZjaFfuC3O+KVm3aPTRAI7z5Xk
+	 ASZfca+kBePpAfFZIrSGmZcmWnicZr/4j5JVsWJhm0t+vdwLBp1xZI6HU9/zs14Lka
+	 ywkmXfTv64UnZjoJS8nmDmoA5prrdL8mx4GGZIX9UvJRfcN76Uemjfo1rXoHJWOJ9q
+	 Q4rSulJlFCdhA==
+Message-ID: <sashiko-outbox-260485@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 11/26] perf dso: Maintain separate fd and cache per
- binary type
+Subject: Re: [PATCH v2 01/26] perf dso: Add lockless fast path in
+ dso__find_binary_type()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Namhyung Kim" <namhyung@kernel.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261210074926.84472-12-namhyung@kernel.org>
+In-Reply-To: <20261210074926.84472-2-namhyung@kernel.org>
 References: <20261210074926.84472-1-namhyung@kernel.org>
- <20261210074926.84472-12-namhyung@kernel.org>
+ <20261210074926.84472-2-namhyung@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,101 +61,148 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 08:06:28 +0000
+Date: Thu, 10 Dec 2026 08:10:05 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Low] perf dso: silent allocation failure in dso__data_set_file_size()
-- [Low] perf: redundant dso_data rwsem lock cycles in
-  data_read_write_offset()
+- [Medium] perf dso: deferred binary_type write breaks BUILD_ID_CACHE
+  kernel lookup
+- [Medium] perf dso: lockless binary_type read races with post-search
+  dso__load() writes
+- [Low] perf dso: EMFILE fallback in __dso__find_binary_type() clobbers
+  binary_type
 --
 
-commit 16480807b5c96fdac3944da05d993ec3e1996c34
+commit a1398cc5eac5e3706014b5ab69333a3ac4859635
 Author: Namhyung Kim <namhyung@kernel.org>
 
-perf dso: Maintain separate fd and cache per binary type
+perf dso: Add lockless fast path in dso__find_binary_type()
 
-This commit moves per-file state (fd, cache rb-tree, status, and
-file_size) out of struct dso_data into a list of struct dso_data_entry
-items keyed by binary type, protected by dso_data->lock.  It also
-updates open/close accounting so multiple binary types for the same DSO
-can keep independent file descriptors and caches.
+This commit moves binary_type and bintype_searched out of the bitfield block
+in struct dso, defers setting them until the binary type search completes,
+and adds a lockless fast path in dso__find_binary_type() using
+acquire/release ordering on bintype_searched.
 
 > diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-> index c067644b7be5b..46fa272147fd6 100644
+> index 5a549c7feca6b..3785d7e75c80e 100644
 > --- a/tools/perf/util/dso.c
 > +++ b/tools/perf/util/dso.c
 
 [ ... ]
 
-> -void dso__data_set_file_size(struct dso *dso, enum dso_binary_type type =
-__maybe_unused,
-> +void dso__data_set_file_size(struct dso *dso, enum dso_binary_type type,
->  			     u64 size)
->  {
-> -	dso__data(dso)->file_size =3D size;
-> +	struct dso_data_entry *entry;
-> +
-> +	entry =3D dso_data__get_entry(dso, type);
-> +	if (entry) {
-> +		down_write(&dso__data(dso)->lock);
-> +		entry->file_size =3D size;
-> +		up_write(&dso__data(dso)->lock);
-> +	}
->  }
+> @@ -906,10 +907,9 @@ static int dso__find_binary_type_locked(struct dso *=
+dso)
+> =20
+>  	do {
+>  		struct nscookie nsc;
+> -		enum dso_binary_type type =3D binary_type_data[i++];
+>  		bool nsenter =3D false;
+> =20
+> -		dso__set_binary_type(dso, type);
+> +		type =3D binary_type_data[i++];
+> =20
+>  		errno =3D 0;
+>  		path =3D __dso__get_filename(dso, "", &decomp, type, &nsc, &nsenter);
 
-[Severity: Low]
-Should dso__data_set_file_size() return an error when dso_data__get_entry()
-fails to allocate?
+[Severity: Medium]
+Does deferring dso__set_binary_type() break DSO_BINARY_TYPE__BUILD_ID_CACHE
+lookup for unloaded kernel DSOs?
 
-Its caller machine__process_ksymbol_register() checks every other allocation
-for PERF_RECORD_KSYMBOL_TYPE_OOL, but proceeds to mark the DSO loaded
-without a file_size.  Later cached I/O then falls through to file_size() ->
-dso__read_binary_type_filename() and sets DSO_DATA_STATUS_ERROR permanently.
+On the BUILD_ID_CACHE iteration, __dso__get_filename() ->
+dso__read_binary_type_filename() -> dso__build_id_filename() calls
+dso__is_kallsyms(dso) to choose between "kallsyms" and "elf" in the
+build-id cache.  Previously dso->binary_type was already set to
+DSO_BINARY_TYPE__BUILD_ID_CACHE, so dso__is_kallsyms() returned false and
+resolved .../elf.  With dso->binary_type left as DSO_BINARY_TYPE__NOT_FOUND,
+dso__is_kallsyms() falls through to matching [kernel.kallsyms] and resolves
+.../kallsyms instead.
+
+Because kallsyms is plain text without a .text section,
+filename__has_section() fails and dso__find_binary_type_locked() caches
+DSO_BINARY_TYPE__NOT_FOUND with bintype_searched set.  Callers that read
+kernel object code before map__load(), such as dlfilter__object_code() ->
+code_read() -> dso__data_read_offset(), then fail to open the cached
+vmlinux.
 
 [ ... ]
 
->  static ssize_t data_read_write_offset(struct dso *dso, struct machine *m=
-achine,
->  				      enum dso_binary_type type, u64 offset,
->  				      u8 *data, ssize_t size, bool out)
->  {
-> -	if (__dso__data_file_size(dso, machine, type))
-> +	struct dso_data_entry *entry;
-> +	u64 fsize;
-> +
-> +	if (__dso__data_file_size(dso, machine, type, &entry, &fsize))
->  		return -1;
+> @@ -964,7 +965,8 @@ static int __dso__find_binary_type(struct dso *dso)
 > =20
->  	/* Check the offset sanity. */
-> -	if (offset > dso__data(dso)->file_size)
-> +	if (offset > fsize)
->  		return -1;
-> =20
->  	if (offset + size < offset)
->  		return -1;
-> =20
-> -	return cached_io(dso, machine, type, offset, data, size, out);
-> +	return cached_io(dso, machine, entry, offset, data, size, out);
->  }
+>  	if (ret =3D=3D -1) {
+>  		mutex_lock(dso__lock(dso));
+> -		ret =3D dso__binary_type(dso);
+> +		dso__set_binary_type(dso, DSO_BINARY_TYPE__NOT_FOUND);
+> +		ret =3D DSO_BINARY_TYPE__NOT_FOUND;
+>  		dso__set_bintype_searched(dso);
+>  		mutex_unlock(dso__lock(dso));
+>  	}
 
 [Severity: Low]
-Can data_read_write_offset() avoid taking dso__data(dso)->lock twice on
-every cached read?
+Can this EMFILE fallback clobber a valid binary_type installed while
+dso__lock(dso) was dropped?
 
-__dso__data_file_size() acquires and releases dso__data(dso)->lock to look
-up the entry and size, then cached_io() -> __dso_cache__find() immediately
-takes the same lock again.  In multithreaded perf top (access_dso_mem()),
-this doubles the rwlock atomic operations on every cache hit.
+CPU0                                  CPU1
+__dso__find_binary_type()
+  mutex_lock(dso__lock(dso))
+  dso__find_binary_type_locked() -> -1 (EMFILE)
+  mutex_unlock(dso__lock(dso))
+                                      dso__load()
+                                        mutex_lock(dso__lock(dso))
+                                        dso__set_binary_type(dso, JAVA_JIT)
+                                        mutex_unlock(dso__lock(dso))
+  mutex_lock(dso__lock(dso))
+  dso__set_binary_type(dso, NOT_FOUND)  <-- clobbers JAVA_JIT
+  dso__set_bintype_searched(dso)
+  mutex_unlock(dso__lock(dso))
 
-dso__data_status() also now takes down_read() and walks entries on each
-call, so callers like __cs_etm__mem_access() that check status before
-dso__data_read_offset() incur three lock/unlock cycles per access.
+Because dso__load() takes only dso__lock(dso) and not dso__data_open_lock,
+it can run in the unlocked window before the fallback path and set
+binary_type (such as DSO_BINARY_TYPE__JAVA_JIT or VMLINUX).  Previously,
+the fallback only read dso__binary_type(dso) after relocking, preserving
+the concurrent update; now it permanently latches NOT_FOUND and breaks
+subsequent disassembly and data access for that DSO.
 
-Holding a single down_read() across dso_data__find_entry(), the
-status/size/offset checks, and the cache lookup would keep the hit path to
-one lock acquisition, falling back to __dso__data_file_size() on miss.
+[ ... ]
+
+> @@ -977,6 +979,9 @@ enum dso_binary_type dso__find_binary_type(struct dso=
+ *dso)
+>  {
+>  	int ret;
+> =20
+> +	if (dso__bintype_searched(dso))
+> +		return dso__binary_type(dso);
+> +
+>  	mutex_lock(&dso__data_open_lock);
+>  	ret =3D __dso__find_binary_type(dso);
+>  	mutex_unlock(&dso__data_open_lock);
+
+[Severity: Medium]
+Can this lockless read of dso->binary_type race with later writes from
+dso__load()?
+
+CPU0                                  CPU1
+perf top: thread__e_machine()
+  dso__find_binary_type()
+    ... sets bintype_searched =3D true
+                                      dso__load()
+                                        mutex_lock(dso__lock(dso))
+                                        dso__load_vmlinux()
+                                          dso__set_binary_type(dso, VMLINUX)
+dso__find_binary_type()
+  if (dso__bintype_searched(dso))
+    return dso__binary_type(dso);       <-- data race / transient VMLINUX
+                                          dso__load_sym() fails
+                                        ... fallback to KCORE/KALLSYMS
+                                        mutex_unlock(dso__lock(dso))
+
+Acquire/release ordering on bintype_searched only avoids a data race if
+dso->binary_type is immutable once bintype_searched is set.  Because
+dso__load() still updates binary_type with plain stores under
+dso__lock(dso) (including in dso__load_vmlinux(), dso__load_kcore(), and
+for DSO_BINARY_TYPE__JAVA_JIT), a concurrent lockless reader causes a data
+race and can observe intermediate values before loading finishes or falls
+back.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210074926.8447=
-2-1-namhyung@kernel.org?part=3D11
+2-1-namhyung@kernel.org?part=3D1
