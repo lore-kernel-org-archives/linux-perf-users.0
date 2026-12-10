@@ -1,86 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796919989;
-	b=Nrq3/lzOHDEEzczfBpNPQm4Y1JcxIEbxsUQnCZNSITBiHC+uRwAsptMx7d3P4ZJP3Mje
-	 ig7W0LuG4FRTBDgjOjmfE69XxggKOpB06ZU3izoaYtuKj29tyVMN+W0IZmv++ZsvMVXat
-	 ShiTMYeeNVMYeiU1yLs/A88mpDVeFXfgUE5Oko6EqnIC2gOGxqGZvILhm2NMhGHvITvNQ
-	 BMpUsYi6A4ZsEOQWciqk+i6IQXdy1bbweFx+YvmXR2JjbI85oQvju0yKrG7Poe2oFEdpR
-	 LE4led0aarCU1YNTf5XiKp4WJdzcTU97gCBRRZeNCUT2aTFcvu8u22J6VU3YgWUVGLA==
+	b=P/O4LQwNIhFfQFr8bAOTuUdsdy2p3z/wq4tf6r8MXSU2XjgTqFDtKl3tmgpGkV1exZbE
+	 0aK2PRSNmTTV474/iWMozssr5KDwVwzQTiga0WnkEZowVaIZynLPwPHZd+19X8pNy5VBG
+	 DRxQBiB87i4dr1PfB5th9UYUDNzGxKUvUuzQfm0XBG94eqN/ehsURHoVYSWp5t1fXvkEn
+	 YpqC5ucYsf96QgmIr73TFtrgj08dSx21FtJdVNSfypTwauoBRLRQCB0SoyybGWDaAJV8P
+	 Z3S688//P9J5Sm+qDRGNiOt9tHrmfPzjJfIJp7B70hj/S0Y2JtpoLG9rOnfVHWk3RdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796919989;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=psoG7bsx6wpkqdpDHxmXnhYkVbWqlkCyXNn5mB1Rsp8=;
-	b=DLmmadDCgeqcH97HU+PT995pZsMXxOPvdFdf6GdwEJjWTtnKeUeMXkWzlkL+GAhKMYmj
-	 WdBfIDYU/c4HF3ZZ7oPPcGVOTMKQxJ+E0N57t8C1+zRrnCDBrr8Cf1eMM+Zq2FTn4FUp3
-	 W9Iwa7vbqlqtoS0lRmqLZRts1cOAIUxXDNFgHdaaSZ9qVdQlh+/B/g/SPvyNBqmu5eL+2
-	 vcIT+qxGBu3xxrK/51FeJGEYTCRfhDJW2mKs+N+e6Ex0s0IKzUXQecL26pvuq1unBrBm1
-	 4m8iNROOUygHlIea04uL4yHUK4nAzE1fzmbSPqhRSXtCLkCo4rRE7yURKuBCye2mp5A==
+	bh=l6NbJRV/W3t6eo7SSwvfVHk2EhwALRdn0tHUZUPE1fg=;
+	b=lbFcKuE2C4UXtFk0kRnAKe3++gAQk+Lgrjqgr8RCFX3Wiq+JfGhB+0APJb1FJGjzDY1U
+	 9NLqR/If0A3CinY3i44OK6TdR75SK/QXAEbGgyS4691fxt1xFfdJTssrQmEZcvRtdPydM
+	 +VvU0kJJi6pWnEduJFKHu9cYKJfixmaJbP0rc6YVal1FBjTpQ5N9NFTrgeRDappgzgG2s
+	 o58vaktqCT/8M4lXMDiakoYHu/pAJHVqBomYzkSby/+FW2R68hyb/0Wf5QQ8aaxCLCTfi
+	 7Ir6sd8CMlVTntMnmGPUE4t8Ve7fsbsMME1HXDiSN53DOGs1/KuEwq51bqnmEmjYk+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=csbWRrVA;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yFVzRW28;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C1F460A2612
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 16:26:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C1F460A2612
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF5E460A6F51
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 16:26:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF5E460A6F51
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=csbWRrVA
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48e47347279so1463581f8f.1
-        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 08:26:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yFVzRW28
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo909002f8f.0
+        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 08:26:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796919988; x=1797524788; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796919987; x=1797524787; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=psoG7bsx6wpkqdpDHxmXnhYkVbWqlkCyXNn5mB1Rsp8=;
-        b=csbWRrVAPp2MsS3nvGZ0RWtCp4fhB4AQRieVAK7UsBWFxDIbQKTa3ku05Qka9GSzlW
-         0GJQHp+L3/K3LS/CCJ2g7nDz69mrqwsbJ9/5r9mU3x959gYHNBRRh6zOuHoq2Cv/ZaJ6
-         Crwrhs58dt54cc4jyAmXBYGJ5ddN/e4kVwrRBNk0JWi1V8HpL0MnMI5hgQMxbzxGxXya
-         udrmFD88nrqwUz19iO7uSxAXqk860EUiCrybLgLLSL+feNkRn8WNlOUoY86rI/VL0VDO
-         +bpNAtW5xi/JdFsWPj8OjxtQMyRy1MDMZ+/mrTpuWIJaNuv6UgErgW8lD09K+akl1RKq
-         nIYQ==
+        bh=l6NbJRV/W3t6eo7SSwvfVHk2EhwALRdn0tHUZUPE1fg=;
+        b=yFVzRW28eJn78X5l6K3rH8fE37oFtHsFc5RrSoKw3hNwpkcnHYjVMDcrATqQuwAyFq
+         GejmJqTQlRnju433CuO7mi/rTOVzRx4ZnqHrVs9FHnLTxxwRLPUNcl+CC3h0Tk/BPZZN
+         hKazvfj9+6gVDcchyipAbDeq7aWO77ZKzyXqIaSnPcYw9/u5Y4MN27gTOQbZ9yqlTZmb
+         XEEooHc2B2Lu1+1vqAv/6B5E3W3vXwIHcvvUxpoWsPIDnfSsiIVxE/qcmBvIp6Sxhp3l
+         k7KeQYBoag7ee7GePIq/mNoHWAnjKNy5rH347QszksHS9ykCwRrC1ulcDWj+ER2rifaF
+         tFfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796919988; x=1797524788;
+        d=1e100.net; s=20260707; t=1796919987; x=1797524787;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=psoG7bsx6wpkqdpDHxmXnhYkVbWqlkCyXNn5mB1Rsp8=;
-        b=qOWOjvb1Q/tjwRktWDP5vZzB+vVZpGwFZh9gRvl9L1roY+2hnPdOxUnFB8P89F1pgc
-         xyljXge31sghRjiXiJosyPBmqGOoT3B9LZS6nNBalRXDF+UHWRq37npTCI9Je1Ew5Jch
-         vkRZ6FeTMdedCv0JEU633zGzj4DkVpYLXgcBV0PX8sN8BVLp9HeYz+KQLBAOMqEPenjh
-         ad6rQbmzyOHT+4I+c9KIZOe5tLdJqa0aGpHYWBfJBv/xT/rbKJ4BlBxjTvv0tf5ogjqm
-         HwloJ6U7Hqyh2dyeyF46FeKvShbgqsa065PEkAr2+rHLtAAVTJs+tCfKCxh/SGnALBah
-         0bkQ==
-X-Gm-Message-State: AB4q+uHfSfQk330tlahz3NTKHSiJTi/WBoFSO4oChzBeSVZec2JZSp3m
-	zW+F2Z6koznieceKpPhcrM9UwYg1rLkSI9EFtebICeftU4aQdZkdjyc69GxNfr1b5EU=
-X-Gm-Gg: AZFdTZcDHu9daZVvEzhb2q+dIsq4qvz4ae3ChLGm4cWzUQ+HwA7zQG9igVi4P5j1zG4
-	GThRaSKPOqIEbbO903zv2sMDIFMfk1OaEY1KyXe5/pc0EZU4Dsz8lfLnMdV4Xw57fGfMiaLaZ95
-	OQ1GclfgXvlDbAWJ6df8pIC0F6DTze7JmKTiN3ORRk24mMlNGDebD49VImlhtQ4cKiKbvthAf1Q
-	XGAlN2aIXmWnxMLxVoqNxnWHUa716vsc4NFZU4gHfQPQJrYxwWmfihfNm1KKgkwPnNC53yJf/mO
-	xcgJuvnlzJNeSdlhadM9fUVz7OpeZhkn5gxmHJ2V6BLNWWOtTsjCQJesL2KQobBlrYzCNlQLZJN
-	ZdtKiXFhMU10CFbDuuY6/klSvMKmfQEC7Ud/HsdaBqUzdHnzIfZoeg8nCO2obXr/gBZowzszZyN
-	T9bS+JRBMtn340HzADtN557hHL7A/4DfaeqaQEvankmChGdCUMiu+raoD+rOUWnzvIeffZqD9gp
-	tgNaIiDcPX8VMAuK3NhSnwYVHYh6CEUj6W7mfh/j9FYwp5+LbqaQJytTdtdGFyKizY92Sxa60yR
-	pSLJhslvmQ3NtpIfrSaTMfATWe8KXDEI
-X-Received: by 2002:a05:6000:38a:b0:48d:ff0d:cfa5 with SMTP id ffacd0b85a97d-4e049317223mr11961488f8f.47.1796919987996;
-        Thu, 10 Dec 2026 08:26:27 -0800 (PST)
+        bh=l6NbJRV/W3t6eo7SSwvfVHk2EhwALRdn0tHUZUPE1fg=;
+        b=EDnDAsusDYpVp2h236Ek057DnA8aQJTc1twuS9JXcsMzb+E/qs/D601L0i0kgGO5BI
+         stqkY7L26RkeJ9l5LP0Vm/S5Y1UhFm5xE1bjMhwpB9TMOWh6k8zkgx5ScJ6R5lGSETlP
+         Qa7iTxJ46rYcUahetRLY6xHCGc3JrWdLVear96vNwo5eV13YBk3JcfwWun8BoJwGmSxM
+         K6vhxwrW5fxGZ1Cf3Ukc3GhAvxtIAL/ifhBUICZeDThEcY/kyMN/PBdJBhIs8nQZtgzr
+         gc5cFLLugp71YeCMPAkU0uz+qxuz9DIgpt/YymRuZG2kZYhkewZOpfwCtbTifxUCD6SS
+         kKRw==
+X-Gm-Message-State: AB4q+uEEogAHXv+PWSVDdDByLc64lBTt/nzDjgYlvy6/x5oJwPSoZe5e
+	1f+jEc5rkOKQNwJhBK3d5yg1qCrUn34quK9jPYgfUxdoVtxT0FKzuzkfcKMrjOVs4VY=
+X-Gm-Gg: AZFdTZf64ya+fKY+QPQkhgn78h6gGrxdSUQfgVwCkGzfyYG/o7jopGQLfOmgyrP1aRA
+	zYq+R9we7VNy1V/dmaGusd9I5MbPYQlhVw3Hf5PgaCxFv+9JrJhIn1rzcYu5HMid5IKNm7W88Qt
+	rS+ZGw9ABwkFp006PQynRvo/IbtnZ+aUnEylDq8VkHIqFIFgmV5xOyxUpxFLGWEFEop1Sm74CsI
+	DpNAdMwyjdFqv1W/Ir5FvIFPhK+qYTyKaAxFDdFwLMZMqXjwYNNp44INisTBIL05QQw+hULZljb
+	Bhq/gA6lT40FCM02PcX8nLLfcSjdRF4nB+JB74CXpZf1zfGfyup5vmnWz7EqQF0FyXxMCKFlqW+
+	PCCTvQNPxfy9HE4TuB0LViWniukTvIuDwz7KocqtNN1Mzb6R42qSo0cSBmfSH9whjTy4JPntqbB
+	hPkEpcgVbyvc9Oo8scivLbtwhbfg5ibPKwwByAw/lBG0bnmBUA7nQaHbQijuCaziTybJY7BQIbg
+	Z6+94zStkNEu7A4S2wQrNHkRkG2Q3+diPdpoNTMeHniNZpz4cyayEnEPujve5jeYsq+fL8tLeSw
+	ZbvLIwg19UCGZeVhMQC3ppCzD985OQkw
+X-Received: by 2002:a05:6000:2990:20b0:4ab:1d39:92cb with SMTP id ffacd0b85a97d-4e1b86804e8mr4395619f8f.2.1796919986959;
+        Thu, 10 Dec 2026 08:26:26 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be58casm14402434f8f.17.2026.12.10.08.26.27
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be58casm14402434f8f.17.2026.12.10.08.26.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:26:27 -0800 (PST)
+        Thu, 10 Dec 2026 08:26:26 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Thu, 10 Dec 2026 16:25:49 +0000
-Subject: [PATCH v2 29/35] perf cs-etm: Invalidate OpenCSD's cache on MMAPs
+Date: Thu, 10 Dec 2026 16:25:48 +0000
+Subject: [PATCH v2 28/35] perf cs-etm: Use OpenCSD's re-ordered timestamps
+ option
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -92,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-james-coresight-jit-v2-29-981dc795deb0@linaro.org>
+Message-Id: <20261210-james-coresight-jit-v2-28-981dc795deb0@linaro.org>
 References: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
 In-Reply-To: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -105,111 +106,593 @@ Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
  coresight@lists.linaro.org, James Clark <james.clark@linaro.org>
 X-Mailer: b4 0.16.0
 
-OpenCSD caches instruction bytes, but with a JIT runtime a new jitdump
-mmap can replace code at a cached address without changing the context,
-so subsequent decoding can use stale instructions.
+Use OpenCSD's context timestamp option to search ahead for the next
+timestamp after each context, so the time is known before the frontend
+needs to look up the thread and mappings for the new context. This means
+that we can always process contexts and MMAPs at their correct time
+in relation to Perf events.
 
-Invalidate the decoder's caches on MMAPs when virtual timestamps
-are enabled. Without virtual timestamps there's no proper ordering so
-this wouldn't increase accuracy. This is unlikely to cause any
-significant increase in overhead because MMAPs should be relatively rare
-and OpenCSD invalidates the cache on context switches anyway.
+Re-work the decode loop because now FLUSH before resetting isn't enough.
+Flushing doesn't cancel active timestamp searches, so we need to send
+EOT to cancel them and force a "full flush".
 
-Use the cache invalidation operation that was added in OpenCSD 1.9.0.
+Further simplify the heap popping function by dropping the trace ID from
+the heap and only storing the queue number. We never used the heap to
+re-order between individual trace ID streams anyway, and now that the
+decoder returns last decoded context directly, storing the ID in the
+heap does nothing.
 
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/util/cs-etm-decoder/cs-etm-decoder.c |  9 +++++++
- tools/perf/util/cs-etm-decoder/cs-etm-decoder.h |  1 +
- tools/perf/util/cs-etm.c                        | 36 +++++++++++++++++++++++--
- 3 files changed, 44 insertions(+), 2 deletions(-)
+ tools/perf/util/cs-etm-decoder/cs-etm-decoder.c |  77 ++++++---
+ tools/perf/util/cs-etm-decoder/cs-etm-decoder.h |   3 +-
+ tools/perf/util/cs-etm.c                        | 200 ++++++++++--------------
+ tools/perf/util/cs-etm.h                        |   1 +
+ 4 files changed, 141 insertions(+), 140 deletions(-)
 
 diff --git a/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c b/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c
-index f7d61f85c853..752fb11e7253 100644
+index 1638a505038d..f7d61f85c853 100644
 --- a/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c
 +++ b/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c
-@@ -74,6 +74,15 @@ int cs_etm_decoder__add_mem_access_cb(struct cs_etm_decoder *decoder,
+@@ -40,6 +40,7 @@ struct cs_etm_decoder {
+ 	dcd_tree_handle_t dcd_tree;
+ 	cs_etm_mem_cb_type mem_access;
+ 	ocsd_datapath_resp_t prev_return;
++	bool eot_sent;
+ 	const char *decoder_name;
+ 	struct cs_etm_traceid_ctxt *traceid_ctxt;
+ };
+@@ -73,11 +74,12 @@ int cs_etm_decoder__add_mem_access_cb(struct cs_etm_decoder *decoder,
  	return 0;
  }
  
-+int cs_etm_decoder__invalidate_cache(struct cs_etm_decoder *decoder)
-+{
-+	if (ocsd_dt_set_mem_acc_cacheing(decoder->dcd_tree,
-+					 OCSD_MEM_ACC_CACHE_INVALIDATE, 0, 0))
-+		return -1;
-+
-+	return 0;
-+}
-+
- static int cs_etm_decoder__reset(struct cs_etm_decoder *decoder)
+-int cs_etm_decoder__reset(struct cs_etm_decoder *decoder)
++static int cs_etm_decoder__reset(struct cs_etm_decoder *decoder)
  {
  	ocsd_datapath_resp_t dp_ret;
+ 
+ 	decoder->prev_return = OCSD_RESP_CONT;
++	decoder->eot_sent = false;
+ 	decoder->suppress_printing = true;
+ 	dp_ret = ocsd_dt_process_data(decoder->dcd_tree, OCSD_OP_RESET,
+ 				      0, 0, NULL, NULL);
+@@ -210,11 +212,12 @@ cs_etm_decoder__init_def_logger_printing(struct cs_etm_decoder_params *d_params,
+ }
+ 
+ static int
+-cs_etm_decoder__do_hard_timestamp(struct cs_etm_queue *etmq,
++cs_etm_decoder__do_hard_timestamp(struct cs_etm_decoder *decoder,
+ 				  const ocsd_generic_trace_elem *elem,
+ 				  const uint8_t trace_chan_id,
+ 				  const ocsd_trc_index_t indx)
+ {
++	struct cs_etm_queue *etmq = decoder->data;
+ 	struct cs_etm_traceid_ctxt *tidc;
+ 	u64 converted_timestamp;
+ 
+@@ -490,7 +493,7 @@ static ocsd_datapath_resp_t cs_etm_decoder__gen_trace_elem_printer(
+ 		 * Do timestamps if we're not ignoring them, otherwise get the
+ 		 * next packet.
+ 		 */
+-		ret = cs_etm_decoder__do_hard_timestamp(etmq, elem,
++		ret = cs_etm_decoder__do_hard_timestamp(decoder, elem,
+ 							trace_chan_id,
+ 							indx);
+ 	} else if (type == OCSD_GEN_TRC_ELEM_PE_CONTEXT) {
+@@ -506,6 +509,8 @@ static ocsd_datapath_resp_t cs_etm_decoder__gen_trace_elem_printer(
+ 
+ 	/* Save what trace ID ctxt was processed last */
+ 	decoder->traceid_ctxt = tidc;
++	/* Every packet type gets the last seen timestamp */
++	tidc->packet->timestamp = tidc->cs_timestamp;
+ 
+ 	/* Break out of decoding to let the front end handle the packet */
+ 	return OCSD_RESP_WAIT;
+@@ -554,6 +559,15 @@ cs_etm_decoder__create_etm_decoder(struct cs_etm_decoder_params *d_params,
+ 		decode_flags |= OCSD_OPFLG_N_UNCOND_DIR_BR_CHK | OCSD_OPFLG_CHK_RANGE_CONTINUE |
+ 				ETM4_OPFLG_PKTDEC_AA64_OPCODE_CHK;
+ #endif
++		/*
++		 * Ask OpenCSD to copy the next timestamp to just before each
++		 * context. Only ETMv4 and ETE support this and it requires
++		 * timestamps.
++		 */
++		if (cs_etm__has_timestamps(decoder->data) &&
++		    (t_params->protocol == CS_ETM_PROTO_ETMV4i ||
++		     t_params->protocol == CS_ETM_PROTO_ETE))
++			decode_flags |= ETM4_OPFLG_PKTDEC_CONTEXT_TS;
+ 		if (ocsd_dt_create_decoder(decoder->dcd_tree,
+ 					   decoder->decoder_name,
+ 					   decode_flags,
+@@ -639,43 +653,61 @@ cs_etm_decoder__new(int decoders, struct cs_etm_decoder_params *d_params,
+ 	return NULL;
+ }
+ 
++/*
++ * Decode until a packet is returned. If @reset is set, flush packets when data
++ * is used up then reset the decoder. The packet decoded is returned in @tidc,
++ * which is NULL when there was no data left.
++ */
+ int cs_etm_decoder__process_data_block(struct cs_etm_decoder *decoder,
+ 				       u64 indx, const u8 *buf,
+-				       size_t len, size_t *consumed,
++				       size_t len, bool reset, size_t *consumed,
+ 				       struct cs_etm_traceid_ctxt **tidc)
+ {
+ 	int ret = 0;
+ 	ocsd_datapath_resp_t cur = OCSD_RESP_CONT;
+ 	ocsd_datapath_resp_t prev_return = decoder->prev_return;
++	ocsd_datapath_op_t op = OCSD_OP_DATA;
+ 	size_t processed = 0;
+ 	u32 count;
+ 
+ 	decoder->traceid_ctxt = NULL;
+ 
+-	/* Drain buffered output even if the last input byte was consumed. */
+-	while (processed < len || OCSD_DATA_RESP_IS_WAIT(prev_return)) {
++	while (1) {
+ 		if (OCSD_DATA_RESP_IS_WAIT(prev_return)) {
+-			cur = ocsd_dt_process_data(decoder->dcd_tree,
+-						   OCSD_OP_FLUSH,
+-						   0,
+-						   0,
+-						   NULL,
+-						   NULL);
+-		} else if (OCSD_DATA_RESP_IS_CONT(prev_return)) {
+-			cur = ocsd_dt_process_data(decoder->dcd_tree,
+-						   OCSD_OP_DATA,
+-						   indx + processed,
+-						   len - processed,
+-						   &buf[processed],
+-						   &count);
+-			processed += count;
++			/*
++			 * From OpenCSD programmers guide: "After a WAIT, the
++			 * input side must respond with flush operations, until
++			 * a CONT is seen again".
++			 */
++			op = OCSD_OP_FLUSH;
++		} else if (processed < len) {
++			/* Must be CONT and we have more data, so feed more. */
++			op = OCSD_OP_DATA;
++		} else if (reset && !decoder->eot_sent) {
++			/*
++			 * Data used up, send end of trace if we're planning to
++			 * reset. This triggers a full flush, even of streams
++			 * with ongoing timestamp searches.
++			 */
++			op = OCSD_OP_EOT;
++			decoder->eot_sent = true;
+ 		} else {
+-			ret = -EINVAL;
++			/* Data used up and EOT has completed */
++			if (reset && cs_etm_decoder__reset(decoder))
++				ret = -EINVAL;
+ 			break;
+ 		}
+ 
++		count = 0;
++		cur = ocsd_dt_process_data(decoder->dcd_tree, op,
++					   indx + processed,
++					   len - processed,
++					   &buf[processed],
++					   &count);
++		processed += count;
++
+ 		/* Return to the input code if processing was paused. */
+-		if (OCSD_DATA_RESP_IS_WAIT(cur))
++		if (OCSD_DATA_RESP_IS_WAIT(cur) || OCSD_DATA_RESP_IS_FATAL(cur))
+ 			break;
+ 
+ 		prev_return = cur;
+@@ -683,6 +715,7 @@ int cs_etm_decoder__process_data_block(struct cs_etm_decoder *decoder,
+ 
+ 	decoder->prev_return = cur;
+ 	*consumed = processed;
++	/* Pass last decoded context back to frontend */
+ 	if (tidc)
+ 		*tidc = decoder->traceid_ctxt;
+ 	if (OCSD_DATA_RESP_IS_FATAL(cur))
 diff --git a/tools/perf/util/cs-etm-decoder/cs-etm-decoder.h b/tools/perf/util/cs-etm-decoder/cs-etm-decoder.h
-index 663e3bbb2e2c..f058bd9b5ef7 100644
+index afe9a466986a..663e3bbb2e2c 100644
 --- a/tools/perf/util/cs-etm-decoder/cs-etm-decoder.h
 +++ b/tools/perf/util/cs-etm-decoder/cs-etm-decoder.h
-@@ -103,6 +103,7 @@ int cs_etm_decoder__add_mem_access_cb(struct cs_etm_decoder *decoder,
- 				      u64 start, u64 end,
+@@ -89,7 +89,7 @@ enum cs_etm_decoder_operation {
+ 
+ int cs_etm_decoder__process_data_block(struct cs_etm_decoder *decoder,
+ 				       u64 indx, const u8 *buf,
+-				       size_t len, size_t *consumed,
++				       size_t len, bool reset, size_t *consumed,
+ 				       struct cs_etm_traceid_ctxt **tidc);
+ 
+ struct cs_etm_decoder *
+@@ -104,7 +104,6 @@ int cs_etm_decoder__add_mem_access_cb(struct cs_etm_decoder *decoder,
  				      cs_etm_mem_cb_type cb_func);
  
-+int cs_etm_decoder__invalidate_cache(struct cs_etm_decoder *decoder);
  
+-int cs_etm_decoder__reset(struct cs_etm_decoder *decoder);
  const char *cs_etm_decoder__get_name(struct cs_etm_decoder *decoder);
  
+ #endif /* INCLUDE__CS_ETM_DECODER_H__ */
 diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
-index f8a2b3eaa730..15657d7d8b44 100644
+index 815c63a5888a..f8a2b3eaa730 100644
 --- a/tools/perf/util/cs-etm.c
 +++ b/tools/perf/util/cs-etm.c
-@@ -2675,6 +2675,25 @@ static int cs_etm__process_switch(struct cs_etm_auxtrace *etm,
- 	return cs_etm__associate_tid(etm, sample->pid, sample->tid);
+@@ -79,6 +79,8 @@ enum cs_etm_format {
+ struct cs_etm_queue {
+ 	struct cs_etm_auxtrace *etm;
+ 	struct cs_etm_decoder *decoder;
++	/* current packet/context */
++	struct cs_etm_traceid_ctxt *tidc;
+ 	struct auxtrace_buffer *buffer;
+ 	unsigned int queue_nr;
+ 	enum cs_etm_format format;
+@@ -101,8 +103,8 @@ struct cs_etm_queue {
+ static int cs_etm__pop_heap(struct cs_etm_auxtrace *etm, u64 timestamp);
+ static int cs_etm__flush_queues(struct cs_etm_auxtrace *etm);
+ static int cs_etm__get_data_block(struct cs_etm_queue *etmq);
+-static int cs_etm__decode_data_block(struct cs_etm_queue *etmq,
+-				     struct cs_etm_traceid_ctxt **tidc);
++static int cs_etm__decode_packet(struct cs_etm_queue *etmq,
++				 struct cs_etm_traceid_ctxt **tidc);
+ static int cs_etm__metadata_get_trace_id(u8 *trace_chan_id, u64 *cpu_metadata);
+ static u64 *get_cpu_data(struct cs_etm_auxtrace *etm, int cpu);
+ static int cs_etm__metadata_set_trace_id(u8 trace_chan_id, u64 *cpu_metadata);
+@@ -110,16 +112,6 @@ static int cs_etm__metadata_set_trace_id(u8 trace_chan_id, u64 *cpu_metadata);
+ /* PTMs ETMIDR [11:8] set to b0011 */
+ #define ETMIDR_PTM_VERSION 0x00000300
+ 
+-/*
+- * A struct auxtrace_heap_item only has a queue_nr and a timestamp to
+- * work with.  One option is to modify to auxtrace_heap_XYZ() API or simply
+- * encode the etm queue number as the upper 16 bit and the channel as
+- * the lower 16 bit.
+- */
+-#define TO_CS_QUEUE_NR(queue_nr, trace_chan_id)	\
+-		      (queue_nr << 16 | trace_chan_id)
+-#define TO_QUEUE_NR(cs_queue_nr) (cs_queue_nr >> 16)
+-#define TO_TRACE_CHAN_ID(cs_queue_nr) (cs_queue_nr & 0x0000ffff)
+ #define SINK_UNSET ((u32) -1)
+ #define MAX_TIMESTAMP (~0ULL)
+ 
+@@ -543,32 +535,6 @@ static int cs_etm__process_aux_output_hw_id(struct perf_session *session,
+ 	return err;
  }
  
-+static int cs_etm__invalidate_cache(struct cs_etm_auxtrace *etm)
-+{
-+	unsigned int i;
-+	int ret;
-+
-+	for (i = 0; i < etm->queues.nr_queues; i++) {
-+		struct cs_etm_queue *etmq = etm->queues.queue_array[i].priv;
-+
-+		if (!etmq || !etmq->decoder)
-+			continue;
-+
-+		ret = cs_etm_decoder__invalidate_cache(etmq->decoder);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
- static int cs_etm__process_event(struct perf_session *session,
- 				 union perf_event *event,
- 				 struct perf_sample *sample,
-@@ -2716,8 +2735,21 @@ static int cs_etm__process_event(struct perf_session *session,
- 		break;
- 	}
+-/*
+- * Timestamp used to order sample generation between queues.
+- *
+- * This can either be a virtual or non-virtual CoreSight timestamp value, or the
+- * kernel time from the AUX record if there are no timestamps. The only
+- * requirement is that it's the same timebase between queues so comparisons
+- * work, the absolute value isn't important.
+- *
+- * This is not the same as the timestamp assigned to synthesized samples
+- * (cs_etm__resolve_sample_time()) and may be zero before a timestamp is
+- * received, at which point sample generation is still un-ordered.
+- */
+-static u64 cs_etm__etmq_get_sort_timestamp(struct cs_etm_queue *etmq,
+-					struct cs_etm_traceid_ctxt *tidc)
+-{
+-	/*
+-	 * If there are no timestamps, use the TS from the AUX records to sort
+-	 * in order of trace collection.
+-	 */
+-	if (!etmq->etm->has_timestamps)
+-		return etmq->buffer->time;
+-
+-	/* Use the last trace timestamp, or zero if none has been found yet. */
+-	return tidc->cs_timestamp;
+-}
+-
+ static int cs_etm__init_traceid_ctxt(struct cs_etm_queue *etmq,
+ 				      struct cs_etm_traceid_ctxt *tidc,
+ 				      u8 trace_chan_id)
+@@ -836,14 +802,12 @@ static void cs_etm__dump_event(struct cs_etm_queue *etmq,
+ 		ret = cs_etm_decoder__process_data_block(
+ 				etmq->decoder, buffer->offset,
+ 				&((u8 *)buffer->data)[buffer_used],
+-				buffer->size - buffer_used, &consumed, NULL);
++				buffer->size - buffer_used, true, &consumed, NULL);
+ 		if (ret)
+ 			break;
  
--	if (sample->time && sample->time != (u64)-1)
--		return cs_etm__pop_heap(etm, sample->time);
-+	if (sample->time && sample->time != (u64)-1) {
-+		ret = cs_etm__pop_heap(etm, sample->time);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	/*
-+	 * Invalidate _after_ popping and decoding. Perf only updates the map
-+	 * after returning from this function, so that way decoding doesn't pull
-+	 * the old map back into the cache again.
-+	 */
-+	if (etm->has_virtual_ts &&
-+	    (event->header.type == PERF_RECORD_MMAP ||
-+	     event->header.type == PERF_RECORD_MMAP2))
-+		return cs_etm__invalidate_cache(etm);
+ 		buffer_used += consumed;
+ 	} while (buffer_used < buffer->size);
+-
+-	cs_etm_decoder__reset(etmq->decoder);
+ }
  
+ static int cs_etm__flush_events(struct perf_session *session,
+@@ -1213,25 +1177,24 @@ static int cs_etm__setup_queue(struct cs_etm_auxtrace *etm,
  	return 0;
  }
+ 
+-static int cs_etm__add_to_heap(struct cs_etm_queue *etmq,
+-			       struct cs_etm_traceid_ctxt *tidc)
++static int cs_etm__add_to_heap(struct cs_etm_queue *etmq, u64 timestamp)
+ {
+ 	struct cs_etm_auxtrace *etm = etmq->etm;
+-	unsigned int cs_queue_nr;
+ 
+-	if (!tidc) {
+-		struct int_node *inode = intlist__first(etmq->traceid_list);
++	/*
++	 * Use collection time only when trace timestamps are unavailable or
++	 * disabled. Otherwise keep the last trace timestamp, or zero until
++	 * one is found.
++	 */
++	if (!etm->has_timestamps)
++		timestamp = etmq->buffer->time;
+ 
+-		if (!inode)
+-			return -EINVAL;
+-		tidc = cs_etm__etmq_get_traceid_ctxt(etmq, inode->i);
+-	}
+-	if (!tidc)
+-		return -ENOMEM;
++	return auxtrace_heap__add(&etm->heap, etmq->queue_nr, timestamp);
++}
+ 
+-	cs_queue_nr = TO_CS_QUEUE_NR(etmq->queue_nr, tidc->trace_chan_id);
+-	return auxtrace_heap__add(&etm->heap, cs_queue_nr,
+-				  cs_etm__etmq_get_sort_timestamp(etmq, tidc));
++static void cs_etm__end_queue(struct cs_etm_queue *etmq)
++{
++	etmq->buf = NULL;
+ }
+ 
+ static inline int cs_etm__t32_instr_size(struct cs_etm_queue *etmq,
+@@ -1450,12 +1413,12 @@ u64 cs_etm__convert_sample_time(struct cs_etm_queue *etmq, u64 cs_timestamp)
+ }
+ 
+ static inline u64 cs_etm__resolve_sample_time(struct cs_etm_queue *etmq,
+-					       struct cs_etm_traceid_ctxt *tidc)
++					       struct cs_etm_packet *packet)
+ {
+ 	struct cs_etm_auxtrace *etm = etmq->etm;
+ 
+ 	if (etm->has_virtual_ts)
+-		return tidc->cs_timestamp;
++		return packet->timestamp;
+ 
+ 	/*
+ 	 * Timestamps were disabled or no virtual TS. All samples are assigned
+@@ -1557,7 +1520,7 @@ static int cs_etm__synth_instruction_sample(struct cs_etm_queue *etmq,
+ 	event->sample.header.size = sizeof(struct perf_event_header);
+ 
+ 	/* Set time field based on etm auxtrace config. */
+-	sample.time = cs_etm__resolve_sample_time(etmq, tidc);
++	sample.time = cs_etm__resolve_sample_time(etmq, packet);
+ 
+ 	sample.ip = addr;
+ 	sample.pid = thread__pid(tidc->thread);
+@@ -1653,7 +1616,7 @@ static int cs_etm__synth_branch_sample(struct cs_etm_queue *etmq,
+ 	event->sample.header.size = sizeof(struct perf_event_header);
+ 
+ 	/* Set time field based on etm auxtrace config. */
+-	sample.time = cs_etm__resolve_sample_time(etmq, tidc);
++	sample.time = cs_etm__resolve_sample_time(etmq, tidc->packet);
+ 
+ 	sample.ip = ip;
+ 	sample.pid = thread__pid(tidc->thread);
+@@ -2045,20 +2008,6 @@ static int cs_etm__get_data_block(struct cs_etm_queue *etmq)
+ 	if (!etmq->buf_len)
+ 		return 0;
+ 
+-	/*
+-	 * We cannot assume consecutive blocks in the data file
+-	 * are contiguous, reset the decoder to force re-sync.
+-	 */
+-	ret = cs_etm_decoder__reset(etmq->decoder);
+-	if (ret)
+-		return ret;
+-
+-	/*
+-	 * Since the decoder is reset, this causes a global trace
+-	 * discontinuity. Flush all thread stacks.
+-	 */
+-	cs_etm__flush_all_stack(etmq);
+-
+ 	/*
+ 	 * When the TID on the trace buffer changes in per-thread mode, use it
+ 	 * to re-initialise the thread on the context associated with that CPU.
+@@ -2465,17 +2414,27 @@ static int cs_etm__set_sample_flags(struct cs_etm_queue *etmq,
+ 	return 0;
+ }
+ 
+-static int cs_etm__decode_data_block(struct cs_etm_queue *etmq,
+-				     struct cs_etm_traceid_ctxt **tidc)
++/*
++ * Decode the next packet and put its context in tidc.
++ */
++static int cs_etm__decode_packet(struct cs_etm_queue *etmq,
++				 struct cs_etm_traceid_ctxt **tidc)
+ {
+ 	int ret = 0;
+ 	size_t processed = 0;
+ 
++	/*
++	 * We cannot assume consecutive blocks in the data file are
++	 * contiguous, reset the decoder at the end of each one to force
++	 * re-sync.
++	 */
++	bool reset = true;
++
+ 	/* Stop at a packet, a timestamp update, or the end of the buffer. */
+ 	ret = cs_etm_decoder__process_data_block(etmq->decoder,
+ 						 etmq->offset,
+ 						 &etmq->buf[etmq->buf_used],
+-						 etmq->buf_len,
++						 etmq->buf_len, reset,
+ 						 &processed, tidc);
+ 	if (ret < 0)
+ 		goto out;
+@@ -2484,6 +2443,13 @@ static int cs_etm__decode_data_block(struct cs_etm_queue *etmq,
+ 	etmq->buf_used += processed;
+ 	etmq->buf_len -= processed;
+ 
++	/*
++	 * No packet means the buffer is finished and the decoder was reset.
++	 * This causes a global trace discontinuity. Flush all thread stacks.
++	 */
++	if (reset && !*tidc)
++		cs_etm__flush_all_stack(etmq);
++
+ out:
+ 	return ret;
+ }
+@@ -2493,6 +2459,10 @@ static int cs_etm__process_traceid_ctxt(struct cs_etm_queue *etmq,
+ {
+ 	int ret;
+ 
++	/* A timestamp update only reschedules decoding; it consumes no trace. */
++	if (tidc->packet->sample_type == CS_ETM_TIMESTAMP)
++		return 0;
++
+ 	/*
+ 	 * Since packet addresses are swapped in packet
+ 	 * handling within below switch() statements,
+@@ -2533,7 +2503,7 @@ static int cs_etm__process_traceid_ctxt(struct cs_etm_queue *etmq,
+ 		 * Discontinuity in trace, flush
+ 		 * previous branch stack
+ 		 */
+-		cs_etm__flush(etmq, tidc);
++		ret = cs_etm__flush(etmq, tidc);
+ 		break;
+ 	case CS_ETM_EMPTY:
+ 		/*
+@@ -2553,11 +2523,11 @@ static int cs_etm__process_traceid_ctxt(struct cs_etm_queue *etmq,
+ static int cs_etm__pop_heap(struct cs_etm_auxtrace *etm, u64 timestamp)
+ {
+ 	int ret = 0;
+-	unsigned int cs_queue_nr, queue_nr;
+-	u8 trace_chan_id;
++	unsigned int queue_nr;
++	u64 cs_timestamp;
+ 	struct auxtrace_queue *queue;
+ 	struct cs_etm_queue *etmq;
+-	struct cs_etm_traceid_ctxt *tidc, *decoded;
++	struct cs_etm_traceid_ctxt *heap_tidc;
+ 	u64 queue_time;
+ 
+ 	while (1) {
+@@ -2565,61 +2535,59 @@ static int cs_etm__pop_heap(struct cs_etm_auxtrace *etm, u64 timestamp)
+ 			break;
+ 
+ 		/* Take the entry at the top of the min heap */
+-		cs_queue_nr = etm->heap.heap_array[0].queue_nr;
+-		queue_nr = TO_QUEUE_NR(cs_queue_nr);
+-		trace_chan_id = TO_TRACE_CHAN_ID(cs_queue_nr);
++		queue_nr = etm->heap.heap_array[0].queue_nr;
++		cs_timestamp = etm->heap.heap_array[0].ordinal;
+ 		queue = &etm->queues.queue_array[queue_nr];
+ 		etmq = queue->priv;
+ 
+-		/* Don't go further than the trace timestamp or collection time */
+-		queue_time = etm->has_virtual_ts ? etm->heap.heap_array[0].ordinal :
++		/*
++		 * Non-virtual timestamps only order queues against each other,
++		 * wait for the buffer collection time before decoding.
++		 */
++		queue_time = etm->has_virtual_ts ? cs_timestamp :
+ 						   etmq->buffer->time;
+ 		/* MAX_TIMESTAMP implies no time on AUX samples, don't use it */
+ 		if (timestamp != MAX_TIMESTAMP && queue_time >= timestamp)
+ 			break;
+ 
+ 		/*
+-		 * Remove the top entry from the heap since we are about
+-		 * to process it.
++		 * Remove the top entry from the heap since we are about to
++		 * process it.
+ 		 */
+ 		auxtrace_heap__pop(&etm->heap);
+ 
+-		tidc  = cs_etm__etmq_get_traceid_ctxt(etmq, trace_chan_id);
+-		if (!tidc) {
+-			/*
+-			 * No traceID queue has been allocated for this traceID,
+-			 * which means something somewhere went very wrong.  No
+-			 * other choice than simply exit.
+-			 */
+-			ret = -EINVAL;
+-			goto out;
+-		}
+-
+-		ret = cs_etm__decode_data_block(etmq, &decoded);
+-		if (ret < 0)
+-			goto out;
+-		if (decoded) {
+-			tidc = decoded;
+-			ret = cs_etm__process_traceid_ctxt(etmq, tidc);
++		/* Process what was already on the heap */
++		heap_tidc = etmq->tidc;
++		etmq->tidc = NULL;
++		if (heap_tidc) {
++			ret = cs_etm__process_traceid_ctxt(etmq, heap_tidc);
+ 			if (ret)
+ 				goto out;
+-			goto add_to_heap;
+ 		}
+ 
+-		ret = cs_etm__get_data_block(etmq);
++		/* Get the next packet to insert back into the heap */
++		ret = cs_etm__decode_packet(etmq, &etmq->tidc);
+ 		if (ret < 0)
+ 			goto out;
+ 
+-		/*
+-		 * No more auxtrace_buffers to process in this etmq, simply
+-		 * move on to another entry in the auxtrace_heap.
+-		 */
+-		if (!ret)
+-			continue;
++		if (etmq->tidc) {
++			/* Got a new packet */
++			cs_timestamp = etmq->tidc->packet->timestamp;
++		} else {
++			/* Must have finished the buffer, get the next one */
++			ret = cs_etm__get_data_block(etmq);
++			if (ret < 0)
++				goto out;
++
++			/* No more data, handle the very end. */
++			if (!ret) {
++				cs_etm__end_queue(etmq);
++				continue;
++			}
++		}
+ 
+-add_to_heap:
+-		/* Schedule the next decode step after consuming the current packet. */
+-		ret = cs_etm__add_to_heap(etmq, tidc);
++		/* Re-insert into heap */
++		ret = cs_etm__add_to_heap(etmq, cs_timestamp);
+ 		if (ret)
+ 			goto out;
+ 	}
+@@ -3283,7 +3251,7 @@ static int cs_etm__prime_heap(struct cs_etm_auxtrace *etm)
+ 		 * Add at 0 timestamp. The pop loop will decode the first
+ 		 * packet, find its timestamp and re-add.
+ 		 */
+-		ret = cs_etm__add_to_heap(etmq, NULL);
++		ret = cs_etm__add_to_heap(etmq, 0);
+ 		if (ret)
+ 			return ret;
+ 	}
+diff --git a/tools/perf/util/cs-etm.h b/tools/perf/util/cs-etm.h
+index 5d9cc31b08d0..58e54180f9e6 100644
+--- a/tools/perf/util/cs-etm.h
++++ b/tools/perf/util/cs-etm.h
+@@ -172,6 +172,7 @@ enum cs_etm_isa {
+ struct cs_etm_queue;
+ 
+ struct cs_etm_packet {
++	u64 timestamp; /* Timestamp, in ns when has_virtual_ts == true */
+ 	enum cs_etm_sample_type sample_type;
+ 	enum cs_etm_isa isa;
+ 	/* For exceptions: source PC, or CS_ETM_INVAL_ADDR. */
 
 -- 
 2.43.0
