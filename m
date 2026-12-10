@@ -1,88 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897440;
-	b=0pZ6+MQXvceOPDv3zmezl5vTGeA6SaiGQBaJYmISVBJiH9J+nQbSmWATXOrZmXUvz6Rs
-	 z6MpGIuWIzsmkbMrvkjBqvZvWVtvOx8ciM536efwg/4VPGOr/G8PoAQyawcQ/k+e1v7HR
-	 dnnJfrOqu+zIvUbJIhgIrkuG++pL5a9FJp3LA0TYgpHCWEZlCn0gIXcRrCefaAVMABEP2
-	 M31kZZD3J1jZT/zCzl7Q81HhOKYhD6nWBTzZqQHsZh1TiZc5Cfn+0xyeb/92Rv+9nU9dH
-	 hPZtgfz4Ws59CFvtA8PuipNOYv6coOpXNfs2zQiQD4ROfz01OetAOG9MdOfoZcIMIMA==
+	t=1796897467;
+	b=wKxjtocuU1HlBUAoRb9Ft3I4oBttLH6NzizH/RBPGwiEWu1580qXbJJdHcnIH+a613Ge
+	 OUt0alZpnVH063WxYkzNPSt1tClyTZc0RpN62NrFf+fAX+2jRYXkY/nqoKPqkmJL7VE0v
+	 zd140fa+pPS7j4/8DsJaZUYdJo/Hfkr9DRQOL1QNOjuCFVVItLTeinrX/61UjMH1Ib/47
+	 SpCvM3IoY4Jxj0wHEEnxt0DYd8xxHNdOkX4riYfoRWCz9bqv+OKK8LoED4Wxp1DQZJMZ7
+	 uQQTfq43UhmFqBmRDp7RoXwhLUHBzG4peuSTpwoGJWroRTWLebjR5R9/K8mHkKTG4sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897440;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897467;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jnzloVRpHE6MZFivNso1HhtsO+8qqh8IPvCoPTFH3xM=;
-	b=ZKM6nVSq+aLoeWqwlcl7/KclBueCgiQIQu43RccX1lGuWOHVVleS0EdQhLxN8WaQIFpA
-	 D8EEHXSAX5u/sxp4yFHGRRSUM20dHh0EyZuNLt/zkkxW57RSgYJLKAilPFv8WYIw7w60l
-	 70cHJgGTn7ExZMIkSFkgVe3hoO82AvrTKzhD4V0STYuYcTkRVZtKxsXXHLqMkn+t7UMOG
-	 ZZRXT2ra0BMTDTppYsbadj83A2rs5KkHch+A2/tDwA7V1O7pdIplSFzv6wDMB9L75sNiQ
-	 MMYa+y0koc0HScICid92UD+v2sWP8UIVDveE1UJ6fwbXCQmtJ7S3D3IA9mAz5Kk/hew==
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ePZN1HA1q1LOTNiSAMMNSdDYdw+zDVePcKe/h1hjJ3w=;
+	b=B8PkFDCEmcEEzL17nkF1Qz3qI5S34Z353k9pLGJsH5NvtdyCc3E5WXP3t3JjSzw8mR7C
+	 yY4uh4authpCJ9sO7WaF9F2i0l1RWqtL14Kl04aDkQ5+fTCiN5ZvZioFudcFFd+ZjCLL+
+	 qPYUhrsyxYgfvtU0Nuee8TacsA/5uJwNl5eTbPK3obtkEayFBivTuCYaNhNV5r9p5opp8
+	 zJPIveqlgBoHGAaP9lKdC/ByxxV1A5mEFm8rdAmpEAQ0alOqaU1v6jKbYas4JMVBKzG+t
+	 Q8vkiNeOqPRJcOsQX8tVq9qvd8bolRnUcZI/TPUz1rHaaZYmAH8mlLqBOMnbfKunzdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=B410dQKo;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DR+e9uAk;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3169606A696
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 10:10:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3169606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8750A606A69E
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 10:11:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8750A606A69E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=B410dQKo
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso3749205e9.0
-        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 02:10:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DR+e9uAk
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc1cb35093so3042195e9.0
+        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 02:11:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796897438; x=1797502238; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jnzloVRpHE6MZFivNso1HhtsO+8qqh8IPvCoPTFH3xM=;
-        b=B410dQKokpJNiCbkuTe1DW4meT2ZSqlI+TOT49wTGYgdhXZbRFTLuVZD2bgK1d0qvi
-         hFOu6ehlJ0hIjCD6phkDHsNkheQNBZJqgDuKls43gMf+MkQoNODCZgKJavSLzYtIS3nC
-         4YaZ1kw8GLaHubfJXfrKI0wPjQq4PeJfUWlMLzs4cwGuoQavJGI2+2t5Hh0ZTQyijana
-         leF/ypRQOo5yktz3O/F6wwm6mQZErh8uxaEDDfnxIHKGXBj/Wymryb22XySzl/6ZY4UT
-         cIOylwGaeTI5vLJMqrrGs9wb/ADyWphgDie+RWB67FjFJPgZqHSUwY3HFtPom7txe0Rm
-         qfVQ==
+        d=gmail.com; s=20260707; t=1796897464; x=1797502264; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ePZN1HA1q1LOTNiSAMMNSdDYdw+zDVePcKe/h1hjJ3w=;
+        b=DR+e9uAkM3jV9AiS7s8lIfog+BkpD3s5RI718Yzibd2qgxLwUquNfmVm5y8NgszXkc
+         ejMb0ChNiwYXkXBkPe4EU4c+qGZguQT3W3T6ouGgS0Xs/ToC5Q0aalEfeVhDhabFGChh
+         AUexVzaqw4mraIm4bp5Ej+HC87tyQwIlYe1NPPT8K37cIoTS9JJp9OwV5cqZlNiSRWzU
+         TQyNEu9zoLlEAbeOfbvEEz/gTGVUpVnVJGmebUtg3R++zxXGbKOtYpz5HJIDHxxSXxiY
+         D+pgMkbeGZRZHbutyaVM+wtrEkHIaWby1e49OKyOkn2i1Xkzsh9eSFjLVK+VJRWpzl4f
+         iMsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796897438; x=1797502238;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jnzloVRpHE6MZFivNso1HhtsO+8qqh8IPvCoPTFH3xM=;
-        b=dDLjaLLUu5w/JVYRnMEmjhdwxm07BR+5ZM+iEetiZJxcKkBkeHFypYl59Zd3uj8s+Y
-         /jHDAWuWZEoOUhIrogXu8kvV1uyBLNkd5Buy9oKACcPAq+/N7By0eDTi4C7Xcqpq4ker
-         nWroNQA6D8cA8Z8u/FZNVzUVY8iHdfgBh4eKl4RRTJNi+KzO34r+rj0PEDXNrNJBV1p3
-         wRaZwreNFgAYJr4xeBcuy+TGFlqYFg3VwYDJJQiwMg+0vLKKRLRxR68ux71gRpyMxQWa
-         KSNv1dZMtOkIiLimo7SoJhTqF4NUyMUjhV+zRIISFHDFkgaggDYX5qPPw4TUszgEw71n
-         zBTw==
-X-Forwarded-Encrypted: i=1; AL+hErG0sRVQ3pdiAxnZZNlGXgPV0SKNRNALfHOPuYlEynBr2BBIM2ZFkJqL56fPzqIzfv0JqpjtBufjyLgOnBICDhyg@vger.kernel.org
-X-Gm-Message-State: APuU4Z//Fe/KVG2ur4VFuna6+9xoFxJDYdBTGuZ0FEObjB2d/uFTXrHr
-	abM4KgBZbTw22owyUUkqjwhI8z2g4ztm7b0E7y9HqPFwVEQ/ZaePLRRJEbi+GlJPHQc=
-X-Gm-Gg: AZFdTZdje8ZQywGMa4tyS+bxkkSm/898ypivAOP8tXESZ1RapQrsze/DnzrQpxwuF6S
-	zV3yQQGwtky+5Rhp9+qHBiLAB3atxjQeS8n8YjFNz62PG26FNbVV5picUDwncfdAyzThRRx9Y18
-	K08pubWRg68r8xQ69jwrkR9SNQ8B6p+t+gMz6DkU1/thROA2RUaMrZsFOjCNiG+0DMUOjn09pPV
-	6wa0IuAQYvY6AzDXUUZcYXZxp/joO0iHxSi8IQvby0qdIvOyOrj/qWtJM5+vFRCjjfMjw0Zo2ly
-	EvvSjU4K5iGD1eEMqnSJIkHncU+H8uEcHLrqdwCwG3QoQ/qsarfQw1J7guPSAGNqvLXIPWbbu1R
-	07pbG+4Y7m7/9wQy1mKlISfoXyc+Rm/VGCpKdvUuMRTVrTSB3JUr7K5HaBXQmyiEaDhL6HRqp0R
-	pYub8SdQ5rd+lxp+hCiv+vcmabB2fXjmW7uwsaRL1/ALBbowTkyZdWaTKSYk2Ra5HdOziKblaJX
-	kj6cHZNKXQgQLwOeS+P3w6KAS8vTmWUuz2FC4iW4fPDDz75+uL4oOKtzi86UVefEdBifKnjfou9
-	lqNUrwLV8UFM2FQGe11Trxv3SMQBSX2yfg==
-X-Received: by 2002:a05:600c:8b09:b0:4a1:fbd2:f689 with SMTP id 5b1f17b1804b1-4bc151a32d1mr52029925e9.7.1796897438360;
-        Thu, 10 Dec 2026 02:10:38 -0800 (PST)
-Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4a9bccsm41013485e9.4.2026.12.10.02.10.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 02:10:37 -0800 (PST)
-Message-ID: <ed8a2ade-dfb7-4b45-8d0a-129b3815b63d@linaro.org>
-Date: Thu, 10 Dec 2026 10:10:36 +0000
+        d=1e100.net; s=20260707; t=1796897464; x=1797502264;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ePZN1HA1q1LOTNiSAMMNSdDYdw+zDVePcKe/h1hjJ3w=;
+        b=eUM0tigfWrCckyZ/rJ0MM52YmmwvL6vrbt/eHwWe7OQT/bunfza4oKdkmNWlQv+ZZj
+         5prEWetFaT/V3qNGLM1I6YMGQ6q/Dzo8BJQIMZeFfwqDnmTHGJtiARU20TwZoVRoUwdk
+         +Pqnyk8NAdVUctSOB4wrTb35f7hXZG86BceUvYOXi3B6lQ5RX/QqS2poArBpjfBjrR5F
+         zP3ZF31Hi2B94Mq86624rcfrQM831eAE+8Eq2/DXHUxkcD2c+Cja2YYJfup0och6unz5
+         4Mo/q4FFMch+ZQ30MYpfPfsU61xDuzXDtF9bjKBCjYG3S81NqOFyuJl2TlJa7vOEd/Ln
+         jNpg==
+X-Forwarded-Encrypted: i=1; AL+hErFKbCP4yQgc6AISZknlSIQJNTWvYmUwpZElKcjLg1wckgfJk2DkjzAahpPKIetNwSymeE0RmZGv1CyZErFNiLjm@vger.kernel.org
+X-Gm-Message-State: APuU4Z/MZxubOh3q3uyDdygca6OHDLwToZFRaxLoWs0scIrW0eHTvAuA
+	F2WxAfHDbWC+15b8nryM7dAdRwBfE0qN9vuOkvIMI8YSaaBGYIHGzrgT
+X-Gm-Gg: AZFdTZfsYpfShxt4BhG1iJUUMe47Xx8hzWzMnWZNnBrHoqeSPO5ztGyUDvbV0JqjORk
+	b5eG5gwY90fUoqav7DAAEFuS8LcRGfAcj57MtsmglRjul7zySeMmPCpO+fj+Kkvz0FqtkuSZHoB
+	IqL2xGij/OyhcLmnd0UhVzWMfjaWVALOF7ND/hhqa7ebkLq3VjchGU1UrRBm6HMt10uLBLkqr3E
+	KVeaOFr8u/ypzatJ00m7ZiSEPvNyClFOi+y7v0DCQLs4UvWvZamG/Y/ZXnikIwF+fA7bnvjHPth
+	LC9GG4agQaPzJ9XF8h0cQShjfsFU8LbxYnbUGPG3aEOVCXcFjZSLTYbX9VhsiLWYd7XJPBkXEoY
+	2mdJb/Dhn/pyuXJto8UeKSRgm6n4XuXFyONfho9AqN7FFfGeuf8UqvlM9hnjL/XkFRYIoT/fBZE
+	jajnYt5ts0piQy+TlmmjsEIFGPReliI9ud+JVNmsPZpk6ZdEj7HnD/k7jb6Nzpp9Ak2HbRKAZ1R
+	fI0ULhVh98iZsQp8+rBaPrQ444OIXnkssSVhyASzpEL+Q2/fSVdTd0uZw1tkHgbwJVwCt+Y6E17
+	selQ3of4PPzyXLYvi7DALeKxuj6WdW3n/NzNPDB9cbPozO8uNPRqtcIxSrLuHQ7X8w==
+X-Received: by 2002:a05:600c:290b:b0:4bb:c507:3d74 with SMTP id 5b1f17b1804b1-4bc0ed37829mr73997745e9.30.1796897463373;
+        Thu, 10 Dec 2026 02:11:03 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc24306bf5sm2024535e9.11.2026.12.10.02.11.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 02:11:03 -0800 (PST)
+Date: Thu, 10 Dec 2026 10:11:00 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: James Houghton <jthoughton@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro
+ <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>, Sean
+ Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
+ Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, David Hildenbrand
+ <david@kernel.org>, Chris Zankel <chris@zankel.net>, Max Filippov
+ <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, Simon Schuster
+ <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
+ <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard
+ Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, Peter
+ Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, Arnaldo
+ Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
+ bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+ kvm@vger.kernel.org, io-uring@vger.kernel.org
+Subject: Re: [PATCH v3 9/9] uaccess: Move the NULL mm warning out of line
+Message-ID: <20261210101100.143fade6@pumpkin>
+In-Reply-To: <20261209163830.476066-10-jthoughton@google.com>
+References: <20261209163830.476066-1-jthoughton@google.com>
+	<20261209163830.476066-10-jthoughton@google.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -92,73 +117,87 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] perf arm-spe: Honor --time ranges when synthesizing
- samples
-To: Jan Bernloehr <jbernloehr@nvidia.com>
-Cc: Leo Yan <leo.yan@linux.dev>, Will Deacon <will@kernel.org>,
- Mike Leach <mike.leach@arm.com>, John Garry <john.garry@linux.dev>,
- Namhyung Kim <namhyung@kernel.org>,
- Arnaldo Carvalho de Melo <acme@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Matt Ochs <mochs@nvidia.com>, linux-perf-users@vger.kernel.org
-References: <640ec2fc-12a8-4ea2-9332-4c8285204db1@linaro.org>
- <20261207154706.15694-1-jbernloehr@nvidia.com>
-Content-Language: en-US
-From: James Clark <james.clark@linaro.org>
-In-Reply-To: <20261207154706.15694-1-jbernloehr@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
+On Wed,  9 Dec 2026 16:38:29 +0000
+James Houghton <jthoughton@google.com> wrote:
 
+> uaccess_without_mm() is inlined into every user copy, including every
+> copy_{to,from}_user() call site on architectures that inline user copies
+> (such as arm, arm64, s390 and loongarch). Each inlined WARN_ON_ONCE()
+> adds either a __bug_table entry or an inline slowpath call.
+> 
+> Keep the NULL current->mm check inline, but move the warning into a
+> single out-of-line, __cold function, uaccess_warn_without_mm().
+> 
+> The trade-off is that only the first offending access in the system
+> warns, rather than the first one from each call site. The stack trace
+> still identifies the caller, and the access is refused either way.
 
-On 07/12/2026 15:47, Jan Bernloehr wrote:
-> On 01/12/2026 11:56, James Clark wrote:
->> A zero timestamp could be V2 erratum 2813408, but "days old" would be
->> something new wouldn't it? It says that timestamps could only be "zero
->> or off by one tick in some cases".
->>
->> I think we should dig into what the root cause is before coming up with
->> anything. Can you share a perf.data file that has the issue? Maybe one
->> file with the 0 timestamp and one with the days old timestamp.
-> 
-> Hi James,
-> 
-> Agreed. The big files from before weren't kept, so I recorded short
-> sessions on GB200 (Neoverse V2, 36 CPUs per job), each:
-> 
->    perf record -e arm_spe_0/branch_filter=1,event_filter=0x2,jitter=1,period=1048576/u \
->      -m ,4M --sample-cpu -- <1 s busy loop pinned to each CPU>
-> 
-> About one in five per-CPU traces starts with a record whose timestamp
-> is left over from the last SPE use of that CPU:
-> 
-> - Back to back sessions, about 1 s apart: 34 of 180 per-CPU traces.
->    The stale timestamp is either exactly the last timestamp of the
->    previous session on that CPU (10 cases) or 0.1-1 ms after it (24).
-> 
-> - First session on a node: 3 of 36 traces on one node carry an
->    8.4 day old timestamp, 6 of 36 on another a 10 hour old one. Both
->    times fall inside an earlier SPE profiling job on the same node; on
->    the second node, at the end of that job's 20 s recording window.
-> 
-> - Zero: in an earlier run on a node up 2.4 days, 6 of 36 traces start
->    with TS 0. I found no SPE profiling on that node since boot in our
->    job records, but I can't rule out other use. So 0 may just be the
->    value after reset.
-> 
-> The records themselves are new: the PID in the context packet belongs
-> to a process that only exists in the new session, and the PC and raw
-> bytes match nothing from the previous session. Sometimes two or three
-> consecutive records carry the same stale value, even across a context
-> switch; after that the timestamps are fine.
+This also adds a function call to a code which might otherwise not
+contain one - so reducing the number of registers available.
 
-Hi Jan,
+David
 
-Thanks for the details, I'm checking internally in Arm if there is some 
-workaround we can do in the driver to clear the old timestamps. It also 
-sounds like we should ignore the first N number of samples (or their 
-timestamps) in Perf on V2, but I also need to find out what the highest 
-value N can be.
+> 
+> Compared to the base of this series (vmlinux total size):
+> 
+>                       inline WARN_ON_ONCE()    out-of-line warning
+>   x86_64 (def+KVM)       +894 B (+0.002%)         +919 B (+0.002%)
+>   arm64  (defconfig)  +40,948 B (+0.095%)      +24,601 B (+0.057%)
+>   riscv  (defconfig)     +888 B (+0.004%)         +881 B (+0.004%)
+>   ppc64  (defconfig)   +2,836 B (+0.007%)       +2,413 B (+0.006%)
+>   arm    (multi_v7)   +62,832 B (+0.195%)      +18,521 B (+0.057%)
+>   s390   (defconfig)  +67,899 B (+0.222%)      +48,896 B (+0.160%)
+>   loongarch (defcfg)  +58,496 B (+0.122%)      +51,381 B (+0.107%)
+> 
+> This saves 44 KB on arm, 19 KB on s390, 16 KB on arm64 and 7 KB on
+> loongarch, while costing essentially nothing on x86_64 (+25 B), riscv
+> (-7 B) and ppc64 (-423 B).
+> 
+> Signed-off-by: James Houghton <jthoughton@google.com>
+> ---
+>  include/linux/uaccess.h | 8 +++++++-
+>  lib/usercopy.c          | 6 ++++++
+>  2 files changed, 13 insertions(+), 1 deletion(-)
+> 
+> diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
+> index 067f919e4732..bb8f5a111b3f 100644
+> --- a/include/linux/uaccess.h
+> +++ b/include/linux/uaccess.h
+> @@ -25,9 +25,15 @@
+>   * that keeps user addresses belonging to a specific mm must check
+>   * current->mm against that mm itself (see e.g. KVM's kvm->mm checks).
+>   */
+> +void __cold uaccess_warn_without_mm(void);
+> +
+>  static __always_inline bool uaccess_without_mm(void)
+>  {
+> -	return WARN_ON_ONCE(!current->mm);
+> +	if (likely(current->mm))
+> +		return false;
+> +	/* Warn out of line to keep inlined user copies small. */
+> +	uaccess_warn_without_mm();
+> +	return true;
+>  }
+>  
+>  /*
+> diff --git a/lib/usercopy.c b/lib/usercopy.c
+> index 9146c729c47a..3d547ecb74df 100644
+> --- a/lib/usercopy.c
+> +++ b/lib/usercopy.c
+> @@ -26,6 +26,12 @@ unsigned long _copy_to_user(void __user *to, const void *from, unsigned long n)
+>  EXPORT_SYMBOL(_copy_to_user);
+>  #endif
+>  
+> +void __cold uaccess_warn_without_mm(void)
+> +{
+> +	WARN_ON_ONCE(1);
+> +}
+> +EXPORT_SYMBOL(uaccess_warn_without_mm);
+> +
+>  /**
+>   * check_zeroed_user: check if a userspace buffer only contains zero bytes
+>   * @from: Source address, in userspace.
 
