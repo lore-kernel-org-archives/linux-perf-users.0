@@ -1,112 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796858254;
-	b=07OhabG/MqeQawZQsh0eYK6oXJYE/ZqOVuj2GLvIuU7i16Fk+M0C8sbnODcTWPEMld9u
-	 lRbnATXqAaQppgIB7lDhnTO+m320EonsYDGLEWP1+6US0Lv491O/jfIC7aQTFWHoiO5zU
-	 rIzDnftiv+nSEIezpt9FS8qFKfJKJM0fk2UbVCgCQTjgoX4O6ReIPXH8SVjg330nLZCr2
-	 gX40FjhIkRIB4bEEnvJ5Hs+nqIFqcsGO/A1fmYcDWzdB4oK8ukDOta/twYghMFKxwZD5m
-	 Q8mXcU7y+KoYc8EHC4rKUiUmRO1J6o32Ww21QTt4RNIU+IEJ5cfQgarDW/rJEAx8mkQ==
+	t=1796864694;
+	b=YPF51QPvlvGoRIl++wocxSFwZkXkdudergb4FK7uv0ixGXOOb2oBH79k07p5jWvvrblf
+	 0MhFwBONDigSQpncotCGtT58dmjEmo0sRmxNvevwPfuXI9SX8kuEBF/tLlKSJ2YssMC/o
+	 jfvx+9Yr9usmFchOegnljRwoyuuyuUZrYwAMp61YQkFgN1HSmy6xVaubq47fI6pc3XhaJ
+	 YZ2IzJq01SzJkmRzYaoua42gBrz8VcTzDmQOBE1+wkjKn5mYZTzJW7L7oGOtBntMbfoxZ
+	 5xFShRdFi6tJhMoW0NwsLYTtQY3/5af1n2nW20S8HI9Z8e2XI/T9SRAHNxCXHqlML+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796858254;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=h/Amdc7l2yn40DSyQuOXrjHbIHHAVCt70dqO0Vaw/L4=;
-	b=yoXbqNRWDjGvcAiKn6+Nw5DlFqk6GKXsSZH+wkaw1XUwxp2N9hKViZIsX1n3c9/EjAx6
-	 qhtIXNVL12GHN5zzu+TRr+ox2xKZgR1UOKnr6+wlXJnVprhwPmy9/bZLfazgkypCpCe3g
-	 ybyOj6NwJ3xsduYhxpQFEd82wQ8iPOOT7H/AvNuhz4bUKPQYvKQoY9GyhLmT7jdg2ZCOT
-	 bUapQ8G5NY+gRjS+3C2HrtmN2CL2IADyqIn587XkLXGg5SpejJneN8vcSxG1M4+zzI3Oa
-	 wAyW4ULWAxrSfHjcqW87mQg4nyK3gq8SPs56YyuCXqLUAdn5eCO0MHXwTnK8dw9lOyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796864694;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=WbTT6WjmNVUQ8MSahUEhBeTvRAwcaiC6jiVZDFjYxiQ=;
+	b=Sj7l3VOpRQCFfwtRGhiDaO8cXAukxTThnrrIb7LORoJi9AyZF+h62vfpKQaCiSMyRnnN
+	 GzEPZrYEY2sxkFXbyp3OXAIBKvraQcx6y5u7WV0im0lh8gVp5hyB3sw53rH5M+0avZeWu
+	 INqLfUyppJAynBmA0OFvxBi6yoiUXPtzE7S5A9BSbHRkMIQbkXXloMfyjSVnVVuXyiXYK
+	 OeIuBvUtza2LI4PDhfOaQOZWbfFZlL65R4nX47/HVNXC9pDAGqQ0Qd70Hv0l4eHvn9tw0
+	 ezeNvn1mOBulSQygMm8+GfZp05/ZFUVMRmy4hQTfBQFMphryN/VVd12kdJeny6lBXNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QSZg7Ay1;
-	arc=none smtp.remote-ip=74.125.224.133
-Received: from mail-yx2-f5.google.com (mail-yx2-f5.google.com [74.125.224.133])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YYURh1g1;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69D8C606A31D
-	for <linux-perf-users@vger.kernel.org>; Wed,  9 Dec 2026 23:17:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69D8C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 536C6606A325;
+	Thu, 10 Dec 2026 01:04:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 536C6606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QSZg7Ay1
-Received: by mail-yx2-f5.google.com with SMTP id 00721157ae682-8b4c97d6130so4105187b3.1
-        for <linux-perf-users@vger.kernel.org>; Wed, 09 Dec 2026 15:17:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YYURh1g1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796858253; x=1797463053; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=h/Amdc7l2yn40DSyQuOXrjHbIHHAVCt70dqO0Vaw/L4=;
-        b=QSZg7Ay1azjb3zgrkxi4Jtaoi9dUoBeaqDLP47khCjvHyqaHQFnkIdLhwDwQjSDoa5
-         EB4wnq8hl2Ji+WrZ78iEf9TXsSKWc5dsmGL7gaSfE3SwDgvDc9QRPEKedHfyczPlxdMc
-         381sq7CkAagTARh4U93wcQdLqxpsU1VDwmnsl6pcGPaKsoYZEgN+CkNdK5YZ+AWLpWFB
-         hqcmtlHlySA10MVGjheTnq712ExMM4scZ1Jxo3Kj95bztwkT6NMcrR4WbxyOaP8Q8RKe
-         Si7L3OcPtlOlzY7k610T2tShqJMyy2Qm4HGUHN9wm48xAGlciU9mgeJKzFqmdUhnNYH4
-         rwWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796858253; x=1797463053;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h/Amdc7l2yn40DSyQuOXrjHbIHHAVCt70dqO0Vaw/L4=;
-        b=RmrvV+1xHkd6D1o+zjWgx48fvh/jVn3ebnQdiN7fD05vZqbirCqC/N9wrBeAvhKppG
-         I2zvvndSF01eG3109RpvgG7Gzw+l5Vtk/kE9WofkRHs2xUz4Hl2KOUAQUYdlPICLu/fx
-         AzWWwkNyrP0bZb0U8HHQfZBClbnqkOeSxSW2XcpMbkuIGTmxe6ASUI50feDrbmFRW892
-         3HqjEq2WxaCrNeWvt0sUgYf5gqVTIBUOCr16O1p/TgSqjXiSd6x/Cu9LqKVQkS3WslZ3
-         IzCT4RBfCoQAT+oIT0dytlTUnQy+1VYW3lYiaoEva8cWpEJsqMlk/4SimzBDOi4TV5Nv
-         3VQw==
-X-Forwarded-Encrypted: i=1; AL+hErHRYYGGtp/Z/DC0GtsDaN+w56CddOpTFUf8ocJh424uD/Bmpt+SU1MTWDjDikMplrv3JVXbZ5ilw1pukZpnsqau@vger.kernel.org
-X-Gm-Message-State: APuU4Z/MTQECuB4pT8RkwJAxKUK/w3Zd3DvW/HNSuQ9YpUS2CnPCK9Vf
-	t2sEZ7goxKyx2oyIShpi8HIWEgj8G7nVLmgsRVMjs5HyuiN3ZjRQjf4=
-X-Gm-Gg: AZFdTZexYMfNuhyr8cYTtQ2c0cWY3drysCtL7cSW8McuLyqQHuWMXvgkjmceSB7kFg3
-	UE0QEJCoS1MMXvEMqsGlbvivbXKjQK4JGlGl04kB+23oPEqpVJTslKZIVJw2bbqqnEy2pGF1v2z
-	j2FZYeGGAUbjJFrOlsS3SLwrD//y0my4uG07jaY8sm9E6NxMebQHU7FyD8/5OQGDwLQMBPsmHMM
-	ko/TTbCrC7Q5M3KU9Dgn4frKGlpX/Ag+j1mYpHX6ntmurWGYkpsRfmr2I/gBvNsZKqaMC2idaMF
-	f+SGPz6yQPbBafSOknDQLOo9VOG8Hum4nXK6y/P+8JQk2wI6X+1dENaWBmsYitBKJPYf+O4lk2c
-	0RSNigvPnt7vEAZ3yf5fI8BTbm5GZ53vEZPJCnCZgFavsLn4KSCfZ1hTvC0lUROz26P/87ineZ5
-	RMQlXBW2+XS7qrSRiq4wdE3Vrf6JHyNOz3yf9KvZhcpKKFqJYpMj6YC1/o5fRxDvU4jRM+SlIwF
-	gukCipIpNa9MEhAp4l4zjwyhEZoa9NdY9pAVboliLShiorVArJ1VVdULbIn6ukqPO0z3CKQFOol
-	JVJbwxqklWFfvScDrICv9CWEI6OBWShArqMc/4m17QwGvj+q1HUPxiR48hJCHeHYxvfS5EY=
-X-Received: by 2002:a05:690c:e3ef:b0:8b0:d646:95ae with SMTP id 00721157ae682-8b735a49126mr16599697b3.18.1796858253191;
-        Wed, 09 Dec 2026 15:17:33 -0800 (PST)
-Received: from localhost.localdomain ([2600:1700:4577:1050:9881:7b8:66b4:e3c])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b73664d40esm16157477b3.7.2026.12.09.15.17.30
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 09 Dec 2026 15:17:32 -0800 (PST)
-From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-To: SJ Park <sj@kernel.org>
-Cc: Davidlohr Bueso <dave@stgolabs.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Kunwu Chan <kunwu.chan@gmail.com>,
-	Lian Wang <lianux.mm@gmail.com>,
-	David Rientjes <rientjes@google.com>,
-	Fan Ni <nifan.cxl@gmail.com>,
-	Akinobu Mita <akinobu.mita@gmail.com>,
-	Andrew Paniakin <apanyaki@amazon.com>,
-	Frank van der Linden <fvdl@google.com>,
-	Gregory Price <gourry@gourry.net>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Raghavendra K T <rkodsara@amd.com>,
-	Bharata B Rao <bharata@amd.com>,
-	Wei Xu <weixugc@google.com>,
-	Xuezheng Chu <xuezhengchu@huawei.com>,
-	Yiannis Nikolakopoulos <yiannis@zptcorp.com>,
-	Zi Yan <ziy@nvidia.com>,
-	linux-mm@kvack.org,
-	linux-cxl@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	damon@lists.linux.dev
-Subject: Re: [Linux Memory Hotness and Promotion] Notes from December 3, 2026
-Date: Wed,  9 Dec 2026 15:17:29 -0800
-Message-ID: <20261209231729.96509-1-ravis.opensrc@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261209062805.92250-1-sj@kernel.org>
-References: <d229982e-2d9e-6a05-daea-935c39ecb350@google.com> <20261209054944.88433-1-ravis.opensrc@gmail.com> <20261209062805.92250-1-sj@kernel.org>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796864693; x=1828400693;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=WbTT6WjmNVUQ8MSahUEhBeTvRAwcaiC6jiVZDFjYxiQ=;
+  b=YYURh1g15xz7jRnF9rGd9va1z5dKM2WytQV9uqUXkFYostk7JAXmN64i
+   Maobau50wShzzIYl0ZlQlxtQMsTeA87adHRg0J0djlWKhEJYEQY1oHE/+
+   tAb54qNX31n8+wIvHPT+amQk196odXe83Qw94DIrFmT0wyjUhkP6aBxJP
+   K739fFtXGhJRMVQ13Q/ML9fqUeHVfOAsteq173VthxJlhn7c5PcfbPrfE
+   f7iQScCMzQz7IzKSnqvVHkrUgJOLIqADy8G7ZRXniVJ5h86D21yLscAG9
+   Uw/dpqF4P/DzQihXvCVZjh6Fs6EARA6hoVAjaiUN5uke58+TfWgJz/awE
+   g==;
+X-CSE-ConnectionGUID: i1lTfduTTW+6H9fLxUOsEQ==
+X-CSE-MsgGUID: 52io2sR3QLisXlUKUw0POA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5703567"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5703567"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 17:04:52 -0800
+X-CSE-ConnectionGUID: Y4ENyhzcSyqHaqoyrjDSag==
+X-CSE-MsgGUID: od5nAXS6Qpu6rtwaeST3lQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15399694"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 17:04:49 -0800
+Message-ID: <1c2f3b12-963a-4ea1-90f9-2f84ed1f6e36@linux.intel.com>
+Date: Thu, 10 Dec 2026 09:04:47 +0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -116,23 +72,91 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 12/12] perf/x86/intel/uncore: Fix DMR IMC threshold field
+To: "Chen, Zide" <zide.chen@intel.com>, Peter Zijlstra
+ <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
+Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org
+References: <20261205032253.258646-1-zide.chen@intel.com>
+ <20261205032253.258646-13-zide.chen@intel.com>
+ <a4e1d33a-440e-4028-b25a-710b4287c3ee@linux.intel.com>
+ <cbafecb7-bc64-423e-bd65-b96c90d1e9b1@intel.com>
+ <a348a7c2-d368-4e2a-b61f-8bc48f598e1b@linux.intel.com>
+ <4f13729a-5695-47fe-b031-a3e121a090b2@intel.com>
+ <13ce7a97-e0fc-4db4-b4f9-ac91d073a655@linux.intel.com>
+ <38997674-71c5-4a13-8f48-3e3bbbaa9f19@intel.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <38997674-71c5-4a13-8f48-3e3bbbaa9f19@intel.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Tue,  8 Dec 2026 22:28:04 -0800, SJ Park wrote:
-> So I'd suggest you to continue prototyping and RFC implementations
-> of the extensions for you, without waiting for milestone 2, as
-> needed.  Nonetheless I'd suggest to develope non-RFC versions
-> after milestone 2, on top of the infrastructure that will be
-> delivered by the milestone 2.
 
-Hi SJ,
+On 12/9/2026 11:58 PM, Chen, Zide wrote:
+>
+> On 12/9/2026 3:28 AM, Mi, Dapeng wrote:
+>> On 12/9/2026 12:37 PM, Chen, Zide wrote:
+>>> On 12/8/2026 5:56 PM, Mi, Dapeng wrote:
+>>>> On 12/9/2026 1:01 AM, Chen, Zide wrote:
+>>>>> On 12/8/2026 2:54 AM, Mi, Dapeng wrote:
+>>>>>> On 12/5/2026 11:22 AM, Zide Chen wrote:
+>>>>>>> The DMR IMC threshold format (RES_THRESHOLD, EDS 23.3.51) should be
+>>>>>>> a 9-bit field spanning bits 24-32. Currently it is defined as thresh10,
+>>>>>>> erroneously overlapping bit 23 (inv).
+>>>>>>>
+>>>>>>> Fix this by defining thresh9_3 (config:24-32) and setting
+>>>>>>> event_mask_ext so that bit 32 is not masked off by perf.
+>>>>>>>
+>>>>>>> This is a user-visible change to the sysfs format ABI: the "thresh"
+>>>>>>> attribute changes from "config:23-32" to "config:24-32".
+>>>>>> It looks there is an extra change to set event_mask_ext, but the change log
+>>>>>> doesn't mention it. Is it intended?
+>>>>> Yes, setting event_mask_ext ensures that bit 32 is not masked out from
+>>>>> the userspace configuration. Additionally, it serves as an indication
+>>>>> that this uncore type supports a 64-bit counter configuration register.
+>>>>>
+>>>>> This is actually mentioned in the second paragraph of the commit message.
+>>>> I'm confusing, thresh9_3 is bits[32:24] and the event_mask_ext is bit 32,
+>>>> won't they be overlapped? 
+>>> Originally thresh10 was defined as "config:23-32", where bit 23
+>>> conflicted with "inv" (config:23).
+>>>
+>>> Changing it to thresh9_3 ("config:24-32") resolves that conflict.
+>>>
+>>> event_mask_ext (0x1) represents bit 32, and is to ensure that bit 32 is
+>>> not masked out from the userspace configuration:
+>> If event_mask_ext is bit 32, thresh9_3 is also "config:24-32". The bit 32
+>> is overlapped, is it intended? thresh9_3 is not a part of event_mask or
+>> event_mask_ext?
+> They serve two completely different purposes:
+>
+> 1. thresh9_3 ("config:24-32") is a sysfs format attribute for userspace.
+> It defines the hardware field layout, telling the userspace tool how to
+> pack the 9-bit threshold into event->attr.config[32:24].
+>
+> 2. event_mask and event_mask_ext are internal driver validation masks,
+> not hardware events or control fields. The driver masks all incoming
+> configs with:
+>
+>     hwc->config = event->attr.config & (event_mask |
+> ((u64)event_mask_ext << 32));
+>
+> event_mask validates the lower 32 bits of attr.config, while
+> event_mask_ext validates bits 63:32.
+>
+> Without setting event_mask_ext = 0x1, the driver treats bit 32 as
+> unsupported and strips it, silently truncating the 9-bit thresh to 8 bits.
 
-Thanks for the clear sequencing. I will follow and review the
-remaining milestone-2 patches as they land, and plan the non-RFC
-hardware-sampler versions on top of that infrastructure once it is
-in, with the open points from [1] in mind.
+I see. I just ignored that the bits [31:23] of thresh9_3 is covered by
+event_mask. Thanks.
 
-Thanks,
-Ravi
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 
-[1] https://lore.kernel.org/20261126020416.87656-1-sj@kernel.org/
+
+
