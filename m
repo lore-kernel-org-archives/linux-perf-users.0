@@ -1,57 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890206;
-	b=BV0G3NZz39NZfERr5Lx+kLR+2XskzlKw77bvnvHb4GbKaG9SyZ07fwh5uw84E+7ziCbe
-	 HQPBaPm1/7nHyvWlqFxc7j0xZQcr+9+btoCz5G8XtP13DAZgGqYwX/xyCYq47ppPpaQbj
-	 GH6W/VHQopm5m2L3gbk7UMCSVdErJnAfksWu6HS/NGWgkD92I3LdgSXmByIWhYcNSiRP6
-	 E6dtEGn8CRvLKD53qvwyuo6QLPNGBHaDtxvEqNIQahMM1/WbygScpJSJ/9f+4ZAhSxaLZ
-	 vMa/ACp3J5n2Wm510LfdKOVwbEWTog1tKyYNxtQghgzsGd/POopWty9ccVsWFUacNWA==
+	t=1796890382;
+	b=bv/GQcvDIiz/6ta9imtLIojSPZRyNlZwQy88jlfYct4R8X9sN71jfcFVGyiflxupd/e/
+	 /9ZlXyuD3nmL8ZOB8KrxFR6rRdqzye5TbWY+0FhjdwYCpaCJCyxi5LFyvE6yEdUZM4WXo
+	 qw5ivev1ONOoteW2deeA9MD2tSMirZj7DNK2DVOxi0eZcsYTWxVcxN9LVdFpwVrGbR3L0
+	 hLE/kOEDCPxJA577uM8ObdyaOyI7XG77OJqenykA9X3zUz1YnNLlexf0Kim+QS6vEDzXa
+	 9vRhZihZns2WS/UqzBy8ccacdsKZBcQKgaZsSr+yj8KW3dh3totJfsXx30lLg93G2jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890206;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mU7VHSBOF3Xs4EeZgVLkK8T3PDlSgpDtsoHAeFleg4g=;
-	b=WYS4sbAZMSHiQ/ETJ2ET1NzZu4rrYCFhepk1U6O5/b6Yrvy0u1IK5ZGMeHc+ThX0+LfN
-	 ek8kZ4x7Clgi97d8BGIktl7mhpLRPOpr/gRkWGfpKqh+oaOXKYRx7SDtsAkCxJV/+XctZ
-	 RSrKR+vOCOgbiCpLtTEmefWZH/xQ1IeIZ0F3CRKtOU/ei6kkfRS+w5/0Swj/FwtJkKP0a
-	 LgHArkZ6Jf4qmJyYve+nAznJQgGfkDEZcU0EX5IlfaXNsKz/KYXqKCX221qdxIf7RJ0Kp
-	 TNRkS0s07L3AVkZjYht14aWesT+nJBxETwuv4LezORv/sLawYknfVoznyo8tgkc6I8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890382;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4RqGv1Oxv4n6X/F9vm5zUmVU6DXzmuo+O6fTj/REX1E=;
+	b=vJoOkWSc16c0Vq7k2mGpE/29uyt+oMxaEqKm4EULSk3GxMo99AHjfFPDgLGL98YRpWU7
+	 QfP9guv+eVjcboBbJMJ3MT4X9VRMoZvnsXlGNdVeZ/zpgmKIqblhOqltLKTzqp7zhLL4v
+	 iSL6rGxcAFUEdr2nwYkrlz1A5jWBk2vCDq2tL2ZaSQfHO2RXGJmCDc3ET5LfF/mOlvtTg
+	 C/pq6/RHVtzvAz8iWI7ydDlYAwLz29bKJC2JbMnnCa+KsNSQBEnYARnAm01cL3SPs6wJc
+	 uINCXEgE4xF5w0b7MgX64Q4kqd0a/M3r4QEopknjQ//XYHrvHrLzWF9lI2nSl2XTzPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZR9GSW5O;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tNoQC4F9;
+	arc=none smtp.remote-ip=74.125.227.203
+Received: from mail-pi2-f11.google.com (mail-pi2-f11.google.com [74.125.227.203])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A01606A31A
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 08:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1738606A31D
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 08:13:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1738606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZR9GSW5O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E81E71F00936;
-	Thu, 10 Dec 2026 08:10:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796890206;
-	bh=mU7VHSBOF3Xs4EeZgVLkK8T3PDlSgpDtsoHAeFleg4g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZR9GSW5O+1ekyXsfu7UYJ93hx0odbSo9L7CeG7X0+6fkTnrIiZzbiqB9Q3i4JHllV
-	 4NohUprARNTxpLucoPt99+O+5jSEkbpk8rfXKSvkuP9z0HcqeCo0CvgEVG8NiktVI0
-	 /RCiqHU2llxwp2Iv6PkakyJeWsjJtg3aKZ1RKUaD+ZjaFfuC3O+KVm3aPTRAI7z5Xk
-	 ASZfca+kBePpAfFZIrSGmZcmWnicZr/4j5JVsWJhm0t+vdwLBp1xZI6HU9/zs14Lka
-	 ywkmXfTv64UnZjoJS8nmDmoA5prrdL8mx4GGZIX9UvJRfcN76Uemjfo1rXoHJWOJ9q
-	 Q4rSulJlFCdhA==
-Message-ID: <sashiko-outbox-260485@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 01/26] perf dso: Add lockless fast path in
- dso__find_binary_type()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Namhyung Kim" <namhyung@kernel.org>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261210074926.84472-2-namhyung@kernel.org>
-References: <20261210074926.84472-1-namhyung@kernel.org>
- <20261210074926.84472-2-namhyung@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tNoQC4F9
+Received: by mail-pi2-f11.google.com with SMTP id 41be03b00d2f7-ce1703db2fbso166908a12.1
+        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 00:13:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796890381; x=1797495181; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4RqGv1Oxv4n6X/F9vm5zUmVU6DXzmuo+O6fTj/REX1E=;
+        b=tNoQC4F9zqh/DWdf7pn97DAzqyHi6Xaa4NoeRA41m1J8i7r1cRPnpzlFmuAnNL84+b
+         ulcZ0jqA3VDklWQx2Q6TUorjW0ZDiBYk55hOQM+PjwikRSmvudYOib1N39lGz9Lio3Fm
+         FUM7g8133s5cxu/8+Xw1CMcsENh8ANsTeXKdPxSY72JBFYtEVqlc4fSlZGwYqE1cgSUR
+         znxD5mGcYyrCuIOjjN/JJ3b0B50Tkfow7I1D19+cPe8/fcgnKI+muCaWywBGGP5aV0Wq
+         IKODLTh8omYgXgkK78tWVkCdIC0QIDpGjTsrHb+1DRALI2O+cFSTeJYxAhQou5KAyk+M
+         GxOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796890381; x=1797495181;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4RqGv1Oxv4n6X/F9vm5zUmVU6DXzmuo+O6fTj/REX1E=;
+        b=Ksu5AFrMi+Sp6GKe+IX5JhTyR+56xifDF9ZgSdwfkf8IX3B8FnHzrAjJpSA5/Dc+/Q
+         e0uYAqOaGO1INcvdZzTxbeNxAyBMRcmcC0FDsjFo2+w7ZMhKGgej9o9Yj1qPkHMWccpF
+         GXW2Pz42QinsK/2hT1zBL6o4p7j3pDz27jnSPn0v0uvt9Yf3fIGZb6aFZN3J4C6U1XCz
+         jM8IxaGMbuQ2rhjQdaAWUMLptP27NN7E/OTjXmv6ZOTDmmc8bz9K7/gzFckaP/h18o72
+         dVCIE4O5pi9VteA9STvxyHkoyNXKek8EugDemWbz7+zIPh8E723PGpozmiDRcFi1QLye
+         9YOA==
+X-Forwarded-Encrypted: i=1; AL+hErH3okH57W9rHEmWSxV94YjR4e0G4wET/KY9YO66VhboVt5acr1lf+0H6hzDv16jOQp53XzznY9uEchGRm5glgc0@vger.kernel.org
+X-Gm-Message-State: AB4q+uExhTvTUMiNOQjJA7tbELzxvdekUjWHSmZLPHS+xi+DRc+i7rYo
+	NBFyp07GoRUxmJewR0UiQVIxI+vtS3WNFv4omda6o+W72VTwHHxshEO2
+X-Gm-Gg: AZFdTZc0oRAJHUsMnYDU/x+/ahDEQCNftxlChstuCYqyLNBRU83DyS1v6Esw6g/ejpm
+	G1EfK7alrBZVcZqVMHyJAHv6REO1FnlTAvDgsC0O+dUieI+pGuLh1q5rz2wg5xfMHaRBYiFtWNi
+	u++15Xp6eOA1pHP1ilP3tG3/h671cLtdI2rHOT8d+nGgDYPyine/m7UvyB8v7sN7iUeF3PMEzsU
+	2soiDFYL/xfg8560CvjHSllnwONFGy/ouCZ5rrBHJf0qm6qTHoMj6N/WuDF6mN1/QJP4n8VT2TK
+	PHlTT0L7lqTURfDF6GWZxcITNzG4JS2beo0TGyEzy8fym/FugdyybplfZ+W+3LVXs3DcBhWTdfA
+	T2V1OYIYPCDKLyOkUA9hVbK2HglU5XQH0ubtENNbvgTfTjVOLN0vGj3Lyd49VYT1dVohaZbxP3l
+	K1Q/BGYsEMhJht/hv2R4sVj/ytx4bUhuO+E+Hb6KN9+qfpA/UtdgPGEWXxzkApBHf4BvLcodXsf
+	UYpkPJUchroG1FCRZTZy8gjeZXE7R9dMxw33amRxk+CgKR+k1wuhTjy2vMctUa9ZFr4Bp5gPk/W
+	SUYthtKY49SNf4LMwL+oWs9MWM1/faeZkokerfkPza6kZ0m1b17WJ/TM48j6ewRyN7GFEbExuYU
+	BcA==
+X-Received: by 2002:a05:6a00:b41:b0:8e0:d480:816 with SMTP id d2e1a72fcca58-8e4fa14762cmr5217059b3a.37.1796890381210;
+        Thu, 10 Dec 2026 00:13:01 -0800 (PST)
+Received: from lima-ubuntu.hz.ali.com ([47.246.98.222])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fb1d3ad2sm3312487b3a.15.2026.12.10.00.12.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 00:13:00 -0800 (PST)
+From: Qing Wang <wangqing7171@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>
+Cc: Ravi Bangoria <ravi.bangoria@amd.com>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Qing Wang <wangqing7171@gmail.com>
+Subject: [PATCH] perf/core: Only account newly allocated mmap buffers
+Date: Thu, 10 Dec 2026 16:12:49 +0800
+Message-Id: <20261210081249.3533899-1-wangqing7171@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,148 +106,51 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 08:10:05 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] perf dso: deferred binary_type write breaks BUILD_ID_CACHE
-  kernel lookup
-- [Medium] perf dso: lockless binary_type read races with post-search
-  dso__load() writes
-- [Low] perf dso: EMFILE fallback in __dso__find_binary_type() clobbers
-  binary_type
---
+Reusing the existing ring or AUX buffer must take another mapping
+reference, but it should not charge user's perf mlock account again.
+Beacause no new buffer pages are allocated and the charge is removed
+only when the last mapping reference is dropped.
 
-commit a1398cc5eac5e3706014b5ab69333a3ac4859635
-Author: Namhyung Kim <namhyung@kernel.org>
+Fix this by removing the redundant accounting from the buffer reuse
+paths.
 
-perf dso: Add lockless fast path in dso__find_binary_type()
+Before commit 0c8a4e4139ad ("perf/core: Further simplify perf_mmap()"),
+the buffer reuse paths also ran the accounting code, but user_extra
+was zero, so no pages were charged. That commit moved
+`user_extra = nr_pages` ahead of the reuse checks, causing those paths
+to charge the buffer again.
 
-This commit moves binary_type and bintype_searched out of the bitfield block
-in struct dso, defers setting them until the binary type search completes,
-and adds a lockless fast path in dso__find_binary_type() using
-acquire/release ordering on bintype_searched.
+Fixes: 0c8a4e4139ad ("perf/core: Further simplify perf_mmap()")
+Signed-off-by: Qing Wang <wangqing7171@gmail.com>
+---
+ kernel/events/core.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-> diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-> index 5a549c7feca6b..3785d7e75c80e 100644
-> --- a/tools/perf/util/dso.c
-> +++ b/tools/perf/util/dso.c
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index e870f12c3ad8..a3f64f938943 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -7344,7 +7344,6 @@ static int perf_mmap_rb(struct vm_area_struct *vma, struct perf_event *event,
+ 			 * Success -- managed to mmap() the same buffer
+ 			 * multiple times.
+ 			 */
+-			perf_mmap_account(vma, user_extra, extra);
+ 			refcount_inc(&event->mmap_count);
+ 			return 0;
+ 		}
+@@ -7453,9 +7452,9 @@ static int perf_mmap_aux(struct vm_area_struct *vma, struct perf_event *event,
+ 
+ 		refcount_set(&rb->aux_mmap_count, 1);
+ 		rb->aux_mmap_locked = extra;
++		perf_mmap_account(vma, user_extra, extra);
+ 	}
+ 
+-	perf_mmap_account(vma, user_extra, extra);
+ 	refcount_inc(&event->mmap_count);
+ 
+ 	return 0;
+-- 
+2.34.1
 
-[ ... ]
-
-> @@ -906,10 +907,9 @@ static int dso__find_binary_type_locked(struct dso *=
-dso)
-> =20
->  	do {
->  		struct nscookie nsc;
-> -		enum dso_binary_type type =3D binary_type_data[i++];
->  		bool nsenter =3D false;
-> =20
-> -		dso__set_binary_type(dso, type);
-> +		type =3D binary_type_data[i++];
-> =20
->  		errno =3D 0;
->  		path =3D __dso__get_filename(dso, "", &decomp, type, &nsc, &nsenter);
-
-[Severity: Medium]
-Does deferring dso__set_binary_type() break DSO_BINARY_TYPE__BUILD_ID_CACHE
-lookup for unloaded kernel DSOs?
-
-On the BUILD_ID_CACHE iteration, __dso__get_filename() ->
-dso__read_binary_type_filename() -> dso__build_id_filename() calls
-dso__is_kallsyms(dso) to choose between "kallsyms" and "elf" in the
-build-id cache.  Previously dso->binary_type was already set to
-DSO_BINARY_TYPE__BUILD_ID_CACHE, so dso__is_kallsyms() returned false and
-resolved .../elf.  With dso->binary_type left as DSO_BINARY_TYPE__NOT_FOUND,
-dso__is_kallsyms() falls through to matching [kernel.kallsyms] and resolves
-.../kallsyms instead.
-
-Because kallsyms is plain text without a .text section,
-filename__has_section() fails and dso__find_binary_type_locked() caches
-DSO_BINARY_TYPE__NOT_FOUND with bintype_searched set.  Callers that read
-kernel object code before map__load(), such as dlfilter__object_code() ->
-code_read() -> dso__data_read_offset(), then fail to open the cached
-vmlinux.
-
-[ ... ]
-
-> @@ -964,7 +965,8 @@ static int __dso__find_binary_type(struct dso *dso)
-> =20
->  	if (ret =3D=3D -1) {
->  		mutex_lock(dso__lock(dso));
-> -		ret =3D dso__binary_type(dso);
-> +		dso__set_binary_type(dso, DSO_BINARY_TYPE__NOT_FOUND);
-> +		ret =3D DSO_BINARY_TYPE__NOT_FOUND;
->  		dso__set_bintype_searched(dso);
->  		mutex_unlock(dso__lock(dso));
->  	}
-
-[Severity: Low]
-Can this EMFILE fallback clobber a valid binary_type installed while
-dso__lock(dso) was dropped?
-
-CPU0                                  CPU1
-__dso__find_binary_type()
-  mutex_lock(dso__lock(dso))
-  dso__find_binary_type_locked() -> -1 (EMFILE)
-  mutex_unlock(dso__lock(dso))
-                                      dso__load()
-                                        mutex_lock(dso__lock(dso))
-                                        dso__set_binary_type(dso, JAVA_JIT)
-                                        mutex_unlock(dso__lock(dso))
-  mutex_lock(dso__lock(dso))
-  dso__set_binary_type(dso, NOT_FOUND)  <-- clobbers JAVA_JIT
-  dso__set_bintype_searched(dso)
-  mutex_unlock(dso__lock(dso))
-
-Because dso__load() takes only dso__lock(dso) and not dso__data_open_lock,
-it can run in the unlocked window before the fallback path and set
-binary_type (such as DSO_BINARY_TYPE__JAVA_JIT or VMLINUX).  Previously,
-the fallback only read dso__binary_type(dso) after relocking, preserving
-the concurrent update; now it permanently latches NOT_FOUND and breaks
-subsequent disassembly and data access for that DSO.
-
-[ ... ]
-
-> @@ -977,6 +979,9 @@ enum dso_binary_type dso__find_binary_type(struct dso=
- *dso)
->  {
->  	int ret;
-> =20
-> +	if (dso__bintype_searched(dso))
-> +		return dso__binary_type(dso);
-> +
->  	mutex_lock(&dso__data_open_lock);
->  	ret =3D __dso__find_binary_type(dso);
->  	mutex_unlock(&dso__data_open_lock);
-
-[Severity: Medium]
-Can this lockless read of dso->binary_type race with later writes from
-dso__load()?
-
-CPU0                                  CPU1
-perf top: thread__e_machine()
-  dso__find_binary_type()
-    ... sets bintype_searched =3D true
-                                      dso__load()
-                                        mutex_lock(dso__lock(dso))
-                                        dso__load_vmlinux()
-                                          dso__set_binary_type(dso, VMLINUX)
-dso__find_binary_type()
-  if (dso__bintype_searched(dso))
-    return dso__binary_type(dso);       <-- data race / transient VMLINUX
-                                          dso__load_sym() fails
-                                        ... fallback to KCORE/KALLSYMS
-                                        mutex_unlock(dso__lock(dso))
-
-Acquire/release ordering on bintype_searched only avoids a data race if
-dso->binary_type is immutable once bintype_searched is set.  Because
-dso__load() still updates binary_type with plain stores under
-dso__lock(dso) (including in dso__load_vmlinux(), dso__load_kcore(), and
-for DSO_BINARY_TYPE__JAVA_JIT), a concurrent lockless reader causes a data
-race and can observe intermediate values before loading finishes or falls
-back.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210074926.8447=
-2-1-namhyung@kernel.org?part=3D1
