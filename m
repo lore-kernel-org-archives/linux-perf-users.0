@@ -1,68 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796864694;
-	b=YPF51QPvlvGoRIl++wocxSFwZkXkdudergb4FK7uv0ixGXOOb2oBH79k07p5jWvvrblf
-	 0MhFwBONDigSQpncotCGtT58dmjEmo0sRmxNvevwPfuXI9SX8kuEBF/tLlKSJ2YssMC/o
-	 jfvx+9Yr9usmFchOegnljRwoyuuyuUZrYwAMp61YQkFgN1HSmy6xVaubq47fI6pc3XhaJ
-	 YZ2IzJq01SzJkmRzYaoua42gBrz8VcTzDmQOBE1+wkjKn5mYZTzJW7L7oGOtBntMbfoxZ
-	 5xFShRdFi6tJhMoW0NwsLYTtQY3/5af1n2nW20S8HI9Z8e2XI/T9SRAHNxCXHqlML+Q==
+	t=1796872927;
+	b=CrSfcp6CqhH1zffZ5DlpAbnlJmyGASqInYlfuqexdzra/ziizfpErc6YM8wEE96U9byG
+	 lw+B2JTPg/Wv0s1PqYeS70IfXT9VZIsKTZQr5WaHtVfD+MaTzb66NvRxcdBMLnx7Nk+J2
+	 JXhmdVWrfol3H9g0HYUJn0Fftt8ulrRxO5LkMCtfgOZtiFD3agODVjHLiQxRa6hGD6487
+	 ou3XfP7CalipGI0XIIN/ddvzK54PKXACGy8J1AjXuOuRTAY1MiBwQeL2jkms2vFJc7Wgu
+	 IP61Q6PR1zclIevpM0OUiIIoGfpTQJbW1Ta6ef2U4zNdjikq34lf8qCA9XTErFbogKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796864694;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=WbTT6WjmNVUQ8MSahUEhBeTvRAwcaiC6jiVZDFjYxiQ=;
-	b=Sj7l3VOpRQCFfwtRGhiDaO8cXAukxTThnrrIb7LORoJi9AyZF+h62vfpKQaCiSMyRnnN
-	 GzEPZrYEY2sxkFXbyp3OXAIBKvraQcx6y5u7WV0im0lh8gVp5hyB3sw53rH5M+0avZeWu
-	 INqLfUyppJAynBmA0OFvxBi6yoiUXPtzE7S5A9BSbHRkMIQbkXXloMfyjSVnVVuXyiXYK
-	 OeIuBvUtza2LI4PDhfOaQOZWbfFZlL65R4nX47/HVNXC9pDAGqQ0Qd70Hv0l4eHvn9tw0
-	 ezeNvn1mOBulSQygMm8+GfZp05/ZFUVMRmy4hQTfBQFMphryN/VVd12kdJeny6lBXNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796872927;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uwMeOVtmLvo201HVzW6i9ZD1ATJ7QMNCmOleLpWKniA=;
+	b=zdxSO7gwmj+Zfu3+RR1IrrTGnx2aQvTmL+2tHHJsXButDgoKvzix0NWUQR4UU2zV8b+I
+	 pYFl3t3vxfUqifWgdV1fdfmRmX5uDgDiRAWaheOewROH32+6TZuiQyiTcShLS36JQbCCJ
+	 U+eCQn9DKGtLVaOH2XGq7vujpkFoMS3VNdgqC3M6KzJ7HtTsSaWUEMH+SVkx3rpCecnM0
+	 2VtW5UUGGR4x/CkKb1cAmrNgJlM/OAHxanHuYjRTx325yKSoRZYlO0+jT/tvbj2aRaccn
+	 D5HHkrTc59LLDOC176/m+sDcJFgAC5wBpfStgTqmlNHFLrGiHOsYHpGvJu3d02UPs8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YYURh1g1;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jdTl65J4;
+	arc=none smtp.remote-ip=115.124.30.111
+Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 536C6606A325;
-	Thu, 10 Dec 2026 01:04:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 536C6606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7E70606A681;
+	Thu, 10 Dec 2026 03:22:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7E70606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YYURh1g1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796864693; x=1828400693;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=WbTT6WjmNVUQ8MSahUEhBeTvRAwcaiC6jiVZDFjYxiQ=;
-  b=YYURh1g15xz7jRnF9rGd9va1z5dKM2WytQV9uqUXkFYostk7JAXmN64i
-   Maobau50wShzzIYl0ZlQlxtQMsTeA87adHRg0J0djlWKhEJYEQY1oHE/+
-   tAb54qNX31n8+wIvHPT+amQk196odXe83Qw94DIrFmT0wyjUhkP6aBxJP
-   K739fFtXGhJRMVQ13Q/ML9fqUeHVfOAsteq173VthxJlhn7c5PcfbPrfE
-   f7iQScCMzQz7IzKSnqvVHkrUgJOLIqADy8G7ZRXniVJ5h86D21yLscAG9
-   Uw/dpqF4P/DzQihXvCVZjh6Fs6EARA6hoVAjaiUN5uke58+TfWgJz/awE
-   g==;
-X-CSE-ConnectionGUID: i1lTfduTTW+6H9fLxUOsEQ==
-X-CSE-MsgGUID: 52io2sR3QLisXlUKUw0POA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5703567"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5703567"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 17:04:52 -0800
-X-CSE-ConnectionGUID: Y4ENyhzcSyqHaqoyrjDSag==
-X-CSE-MsgGUID: od5nAXS6Qpu6rtwaeST3lQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15399694"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 17:04:49 -0800
-Message-ID: <1c2f3b12-963a-4ea1-90f9-2f84ed1f6e36@linux.intel.com>
-Date: Thu, 10 Dec 2026 09:04:47 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jdTl65J4
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796872922; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=uwMeOVtmLvo201HVzW6i9ZD1ATJ7QMNCmOleLpWKniA=;
+	b=jdTl65J4pdy0VjjX2dLnr/ZaoDWTyj9U7o3uqQsGKsZ60pDvMQe8Rs3AdZAxqI+VYDjEbk1p1gt+y9Yl0owBJ3Yj1p0g9ZTZSKwAT9gHae/YOQyXUnx/+uwe2TfIHMQ5Pr2HOK//OEFOlWIMfelxbf8t8M4dH/2VJKByWJSiCCw=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R161e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=20;SR=0;TI=SMTPD_---0XGvNbV0_1796872912;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGvNbV0_1796872912 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 10 Dec 2026 11:22:00 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: acme@kernel.org,
+	namhyung@kernel.org,
+	will@kernel.org,
+	bwicaksono@nvidia.com
+Cc: john.garry@linux.dev,
+	james.clark@linaro.org,
+	mike.leach@arm.com,
+	leo.yan@linux.dev,
+	peterz@infradead.org,
+	mingo@redhat.com,
+	mark.rutland@arm.com,
+	alexander.shishkin@linux.intel.com,
+	jolsa@kernel.org,
+	irogers@google.com,
+	adrian.hunter@intel.com,
+	sauravsc@amazon.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH] perf vendor events arm64: Fix Tegra410 load average latency
+Date: Thu, 10 Dec 2026 11:21:49 +0800
+Message-ID: <20261210032150.559129-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -72,91 +76,40 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 12/12] perf/x86/intel/uncore: Fix DMR IMC threshold field
-To: "Chen, Zide" <zide.chen@intel.com>, Peter Zijlstra
- <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
-Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org
-References: <20261205032253.258646-1-zide.chen@intel.com>
- <20261205032253.258646-13-zide.chen@intel.com>
- <a4e1d33a-440e-4028-b25a-710b4287c3ee@linux.intel.com>
- <cbafecb7-bc64-423e-bd65-b96c90d1e9b1@intel.com>
- <a348a7c2-d368-4e2a-b61f-8bc48f598e1b@linux.intel.com>
- <4f13729a-5695-47fe-b031-a3e121a090b2@intel.com>
- <13ce7a97-e0fc-4db4-b4f9-ac91d073a655@linux.intel.com>
- <38997674-71c5-4a13-8f48-3e3bbbaa9f19@intel.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <38997674-71c5-4a13-8f48-3e3bbbaa9f19@intel.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The load_average_latency metric divides the number of outstanding loads per
+cycle by MEM_ACCESS, which includes both reads and writes. Since the numerator
+tracks only loads, stores incorrectly reduce the computed load latency.
 
-On 12/9/2026 11:58 PM, Chen, Zide wrote:
->
-> On 12/9/2026 3:28 AM, Mi, Dapeng wrote:
->> On 12/9/2026 12:37 PM, Chen, Zide wrote:
->>> On 12/8/2026 5:56 PM, Mi, Dapeng wrote:
->>>> On 12/9/2026 1:01 AM, Chen, Zide wrote:
->>>>> On 12/8/2026 2:54 AM, Mi, Dapeng wrote:
->>>>>> On 12/5/2026 11:22 AM, Zide Chen wrote:
->>>>>>> The DMR IMC threshold format (RES_THRESHOLD, EDS 23.3.51) should be
->>>>>>> a 9-bit field spanning bits 24-32. Currently it is defined as thresh10,
->>>>>>> erroneously overlapping bit 23 (inv).
->>>>>>>
->>>>>>> Fix this by defining thresh9_3 (config:24-32) and setting
->>>>>>> event_mask_ext so that bit 32 is not masked off by perf.
->>>>>>>
->>>>>>> This is a user-visible change to the sysfs format ABI: the "thresh"
->>>>>>> attribute changes from "config:23-32" to "config:24-32".
->>>>>> It looks there is an extra change to set event_mask_ext, but the change log
->>>>>> doesn't mention it. Is it intended?
->>>>> Yes, setting event_mask_ext ensures that bit 32 is not masked out from
->>>>> the userspace configuration. Additionally, it serves as an indication
->>>>> that this uncore type supports a 64-bit counter configuration register.
->>>>>
->>>>> This is actually mentioned in the second paragraph of the commit message.
->>>> I'm confusing, thresh9_3 is bits[32:24] and the event_mask_ext is bit 32,
->>>> won't they be overlapped? 
->>> Originally thresh10 was defined as "config:23-32", where bit 23
->>> conflicted with "inv" (config:23).
->>>
->>> Changing it to thresh9_3 ("config:24-32") resolves that conflict.
->>>
->>> event_mask_ext (0x1) represents bit 32, and is to ensure that bit 32 is
->>> not masked out from the userspace configuration:
->> If event_mask_ext is bit 32, thresh9_3 is also "config:24-32". The bit 32
->> is overlapped, is it intended? thresh9_3 is not a part of event_mask or
->> event_mask_ext?
-> They serve two completely different purposes:
->
-> 1. thresh9_3 ("config:24-32") is a sysfs format attribute for userspace.
-> It defines the hardware field layout, telling the userspace tool how to
-> pack the 9-bit threshold into event->attr.config[32:24].
->
-> 2. event_mask and event_mask_ext are internal driver validation masks,
-> not hardware events or control fields. The driver masks all incoming
-> configs with:
->
->     hwc->config = event->attr.config & (event_mask |
-> ((u64)event_mask_ext << 32));
->
-> event_mask validates the lower 32 bits of attr.config, while
-> event_mask_ext validates bits 63:32.
->
-> Without setting event_mask_ext = 0x1, the driver treats bit 32 as
-> unsupported and strips it, silently truncating the 9-bit thresh to 8 bits.
+Use MEM_ACCESS_RD as the denominator so the metric divides outstanding loads
+by the number of load accesses. For example, 100 outstanding-load cycles from
+80 loads and 20 stores currently produces 1.0 instead of 1.25 cycles.
 
-I see. I just ignored that the bits [31:23] of thresh9_3 is covered by
-event_mask. Thanks.
+Qoder, an AI coding assistant, identified the metric inconsistency during
+review and helped develop and validate this fix.
 
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Fixes: 86ff690f45cc ("perf vendor events arm64: Add Tegra410 Olympus PMU events")
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+---
+ tools/perf/pmu-events/arch/arm64/nvidia/t410/metrics.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/tools/perf/pmu-events/arch/arm64/nvidia/t410/metrics.json b/tools/perf/pmu-events/arch/arm64/nvidia/t410/metrics.json
+index 59474ccb7417..af71ec6f90da 100644
+--- a/tools/perf/pmu-events/arch/arm64/nvidia/t410/metrics.json
++++ b/tools/perf/pmu-events/arch/arm64/nvidia/t410/metrics.json
+@@ -630,7 +630,7 @@
+     },
+     {
+         "MetricName": "load_average_latency",
+-        "MetricExpr": "MEM_ACCESS_RD_PERCYC / MEM_ACCESS",
++        "MetricExpr": "MEM_ACCESS_RD_PERCYC / MEM_ACCESS_RD",
+         "BriefDescription": "This metric measures the average latency of Load operations in CPU cycles.",
+         "ScaleUnit": "1CPU cycles",
+         "MetricGroup": "Average_Latency"
 
+base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
+-- 
+2.47.3
 
