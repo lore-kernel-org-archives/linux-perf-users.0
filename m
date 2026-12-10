@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796922043;
-	b=Eh8DPRMfwrNXXjKUSVrm0WzoKDKe8JM/JP2h+XeA9DLEw2GPDx95sgn4BqYEBelM1B3D
-	 wbjTXsMEusW2ipVPqZ6xViCElHmQV+G01mHBgvx5KCtIoFUHj3xUJGfpS/J9PnOPOCMDa
-	 vEkAP6weGCMWi+ac7yobAjdlb0pJtUsRoZ3wUiXmv4fpjP9RHPGQGh3cfZuTsaMHfX+i4
-	 CC02KOdGizzDUrGoRIEVyCBxjO16t9lMTtcd1x0Uz6Khx8wJPNkwhx/n5Yw1fGI96uY6A
-	 AcBlqA7Ia92WkgVGMTyalx5RLxnB3qGRazdem7Ep+hPAIz6sGXWben3RlS/YoKI2ghg==
+	b=QMTekvqTB8fYuIdHmToiPGtPZwVdFvq41+/ohVHHEJ1Kyb7tf+sFG/tb6m4KpdX11Zby
+	 9C2bKkhMmD1/WEeYqit70LtYB3CqO2nuwbB04khbsc0WVl09zJmICcovOIC8nao1BUo1k
+	 WKKTM4hJcgQXiCB0r/AcAIt7G2RNqtFqTHZnN+UA4Z7BXCoicAI7FJ8oGu9DvZd+njJSE
+	 L4sOvTJEy5aUD+OPUVZRB9PYoZk8GL6MdxxizjSJcWYGXZaHWHGZQfzCCicpo19v89uoB
+	 fnJwagprrN4hFCY11F5wi2gXMMsIjbIwZJCl7efDuRteuk3CNIfTAjkFnvX3enQ8HAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796922043;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=doSriSY+TuytQ9QC5ehGEYwisAyLYkZIm5Q9QFV99fc=;
-	b=Jb5ToT84EnVtCvukZfy3F5ebOKIyXipWYYdsxw2n5E/mJkidBm+zQQAC99rDUpI5cwd3
-	 LeY8xFrjDaIVPprXsPdqs3++RfUpaVchxgxKYxXkSAKG2r/mB5lro4B2jntnSeDh/PShf
-	 vNiJSZXIYmjCk/XbAjaaV2lNDA/BMB2YgpwxUD+xi4FawF/7kvzxKs2Tu8PZPBGIPYvzp
-	 w0BpyIVd0pl2hKfkB0GepbLrGxvt5Hi0zNHrnE+Bh1FXgbjW6Egi0Dd70/clRKdyt+s6H
-	 w/KBJVOuEOye52M7FPT+gLL0/AmKVw+oVlUobNq9ZlSBX5eB3PDNDPphbyCjOz35OmQ==
+	bh=01nqxmcvUULjpYZS/55XATCFBMaJ2J8o2paSt9/78U8=;
+	b=WltD2/N1dcZ9mZvNXQTu4hQCpgEM9iB3AL18FqmFKBa0REiY3iW1/xalsPYPpd7MJkQO
+	 RWg5S52h/sqTf2DEUmcfgTY+6cAuei5mFH72S89IjaDw7C5nLwlduEdp9KX0kjsHkR4mt
+	 QVCuNbfFzgr3AfWb+Fh/DdMIrjMiOquhjVTIAEr+wJZhjIyFpSMzpIV/jtEtxXGEx71qN
+	 4xrYEQBleOuSpi0OVsf+t1FI5ZBrR5ErE3sOlZwEUCyWiG2BMObTzvApMlfslNU3w32zv
+	 KHtubNRlL10q1x4tHiW9CeEjk5WzKjupmut+QDGbRKa8mmDWLXZHdMIp7V+yFXznrrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jNCaog4n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="d+/Aq8E1";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 820F4606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C04AF606A327
 	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 17:00:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jNCaog4n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F39051F0092B;
-	Thu, 10 Dec 2026 17:00:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+/Aq8E1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A68D1F00A04;
+	Thu, 10 Dec 2026 17:00:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796922043;
-	bh=doSriSY+TuytQ9QC5ehGEYwisAyLYkZIm5Q9QFV99fc=;
+	bh=01nqxmcvUULjpYZS/55XATCFBMaJ2J8o2paSt9/78U8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jNCaog4nH1HLbDq245Wf3xvXeSz5yW1cS+9MgamIKUsrvYx6O2CHATD4crGG6rQOx
-	 jnm1j7Y8ZiqT22yfyOKyaBvQgUgijs3+KRdh60klmPIihSrxWkIpD7s+9RMgSbSeoc
-	 H4yDARlAatJ66J1KIJVIskyY6hXhe8XcCMvaEA7yDhFAgIpqZSqHj4xGJWwOe0ydbA
-	 I7vWLFTmVNM43DBek6hNsuanmKVwDhlC1C4mlaIaVXGGYDypg0vUmu1u784SmSK/lf
-	 dtYB7DTnOrUEgYxJU5HGDdA+g2j3ktJ7QUUEY1enDyGiMI+i0TZLdeyRq2niZHF42v
-	 UTVU93i1G30LQ==
-Message-ID: <sashiko-outbox-261695@kernel.org>
+	b=d+/Aq8E1icfsI6I+zfOcAHotxxuNf9NIwiC/bS43QXMgTI4chvH4IHzYevV2m1H4P
+	 nK2Vs8c4F61NgLEZeTZrOHFDzNkrQh+OkBz+MHCNRUWnpMSjA5PvkkHeiUMOpSoOu5
+	 MLsQbugeE2lr2QL1MPBa8Xki2MtZ5GIvK69CQv/aH12GlQq/9UTTQcSZ8p3rfz8SnP
+	 fqXXSEbvlfHyym0xlZXThikpiAT6ylW50EgN6erDnchTLC7yzRNEMtLrChq13GSBEM
+	 BdJe0mhDrspi0Z5S3cC5tB8DD7hx2SzmyRYlq+Sk30O7iUpV928agMg5v10ptozRBL
+	 YB7iyI0a9Q8cg==
+Message-ID: <sashiko-outbox-261696@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 33/35] perf test cs-etm: Test decoding of kernel
- modules
+Subject: Re: [PATCH v2 00/35] perf cs-etm: JIT decoding support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Clark" <james.clark@linaro.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261210-james-coresight-jit-v2-33-981dc795deb0@linaro.org>
+In-Reply-To: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
 References: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
- <20261210-james-coresight-jit-v2-33-981dc795deb0@linaro.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,106 +59,61 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 17:00:42 +0000
+Date: Thu, 10 Dec 2026 17:00:43 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] perf test: kernel_module.sh fails without libopencsd instead
-  of skipping
-- [Low] perf test: kernel_module.sh [ -r /proc/kcore ] misses
-  CAP_SYS_RAWIO/lockdown
-- [Low] perf test: kernel_module.sh perf probe gate causes spurious test
-  skips
---
+Sashiko has finished reviewing this 35-patch series:
 
-commit e708752a20df68b2463dc65226cc4d9671f6120e
-Author: James Clark <james.clark@linaro.org>
+- Patches 1, 2, 7, 8, 10-12, 14, 17, 21, 23, and 25: no issues found.
+- Patch 3 ("perf cs-etm: Fix kcore argument in disassembly script"): 1
+  potential issue (1 Low)
+- Patch 4 ("perf cs-etm: Disassemble from the same kcore that Pe..."): 1
+  potential issue (1 Low)
+- Patch 5 ("perf cs-etm: Use the exception level to tell kernel..."): 1
+  potential issue (1 Low)
+- Patch 6 ("perf cs-etm: Don't read past the end of the map"): 2
+  potential issues (1 Medium, 1 Low)
+- Patch 9 ("perf cs-etm: arm-spe: Use arch timestamp in HW tracers"): 2
+  potential issues (1 Medium, 1 Low)
+- Patch 13 ("perf cs-etm: Track sched out events"): 1 potential issue (1
+  Medium)
+- Patch 15 ("perf cs-etm: Always enable Perf event timestamps"): 1
+  potential issue (1 Medium)
+- Patch 16 ("perf cs-etm: Use time from Perf samples"): 3 potential
+  issues (2 Medium, 1 Low)
+- Patch 18 ("perf cs-etm: Decode in order of Perf samples"): 4 potential
+  issues (1 Medium, 3 Low)
+- Patch 19 ("perf cs-etm: Don't special case per-thread mode"): 1
+  potential issue (1 Medium)
+- Patch 20 ("perf cs-etm: Decode one packet at a time and don't e..."):
+  1 potential issue (1 Medium)
+- Patch 22 ("perf cs-etm: Fold packet state into the trace ID queue"): 1
+  potential issue (1 Medium)
+- Patch 24 ("perf cs-etm: Rename tidq variables to tidc"): 1 potential
+  issue (1 Low)
+- Patch 26 ("perf cs-etm: Consume each OpenCSD packet immediately"): 1
+  potential issue (1 Medium)
+- Patch 27 ("perf cs-etm: Require OpenCSD 1.9.0"): 1 potential issue (1
+  Low)
+- Patch 28 ("perf cs-etm: Use OpenCSD's re-ordered timestamps option"):
+  1 potential issue (1 Medium)
+- Patch 29 ("perf cs-etm: Invalidate OpenCSD's cache on MMAPs"): 4
+  potential issues (1 Medium, 3 Low)
+- Patch 30 ("perf test cs-etm: Remove exclusive tag from per-thre..."):
+  2 potential issues (2 Low)
+- Patch 31 ("perf test cs-etm: Add a Java JIT source-line test"): 5
+  potential issues (1 Medium, 4 Low)
+- Patch 32 ("perf test cs-etm: Test trace is ordered with context..."):
+  2 potential issues (1 Medium, 1 Low)
+- Patch 33 ("perf test cs-etm: Test decoding of kernel modules"): 3
+  potential issues (1 Medium, 2 Low)
+- Patch 34 ("perf test cs-etm: Add an HHVM JIT call stack test"): 1
+  potential issue (1 Medium)
+- Patch 35 ("perf test cs-etm: Test decoding with a CPU filter"): 3
+  potential issues (1 Medium, 2 Low)
 
-perf test cs-etm: Test decoding of kernel modules
-
-This commit adds a CoreSight shell test that records kernel ETM trace with
---kcore and verifies that perf script decodes branches in etm4_enable and
-etm4_disable.
-
-> diff --git a/tools/perf/tests/shell/coresight/kernel_module.sh b/tools/pe=
-rf/tests/shell/coresight/kernel_module.sh
-> new file mode 100755
-> index 0000000000000..eb767bb13be01
-> --- /dev/null
-> +++ b/tools/perf/tests/shell/coresight/kernel_module.sh
-> @@ -0,0 +1,59 @@
-> +#!/bin/bash -e
-> +# CoreSight kernel module decode (exclusive)
-> +
-> +# SPDX-License-Identifier: GPL-2.0
-> +
-> +# If CoreSight is not available, skip the test
-> +perf list pmu | grep -q cs_etm || exit 2
-
-[Severity: Medium]
-Should this also check that perf was built with libopencsd support?
-
-On arm and arm64, cs_etm recording is built unconditionally, so perf list
-pmu and perf record --kcore succeed even without CORESIGHT=3D1.  perf script
-then returns -1 from cs_etm__process_auxtrace_info_full(), and bash -e
-turns that into a silent test failure (exit 1) instead of a skip (exit 2).
-
-Adding "perf check feature -q libopencsd || exit 2" would skip cleanly on
-default builds.
-
-> +
-> +if [ "$(id -u)" !=3D 0 ]; then
-> +	# Requires root for kernel trace and symbols
-> +	echo "[Skip] No root permission"
-> +	exit 2
-> +fi
-> +
-> +if [ ! -r /proc/kcore ]; then
-> +	echo "[Skip] /proc/kcore is not available"
-> +	exit 2
-> +fi
-
-[Severity: Low]
-Can [ ! -r /proc/kcore ] miss CAP_SYS_RAWIO or kernel lockdown
-restrictions?
-
-For uid 0, [ -r /proc/kcore ] only checks DAC permissions and never invokes
-open_kcore().  When CAP_SYS_RAWIO is dropped or LOCKDOWN_KCORE is active,
-perf record --kcore fails to open /proc/kcore and exits 1 instead of
-skipping with exit 2.
-
-Checking that /proc/kcore can actually be opened for reading would match
-record__kcore_readable() and skip cleanly.
-
-> +
-> +if ! perf probe --dry-run --module coresight_etm4x \
-> +	--add etm4_enable_trace_unit > /dev/null 2>&1 &&
-> +   ! perf probe --dry-run --add etm4_enable_trace_unit > /dev/null 2>&1;=
- then
-> +	echo "[Skip] Kernel debug symbols for Coresight aren't available"
-> +	exit 2
-> +fi
-
-[Severity: Low]
-Will gating on perf probe --dry-run --add cause spurious skips on systems
-where kcore decoding would work?
-
-perf record --kcore and perf script resolve module symbols from
-/proc/kallsyms, but perf probe --module coresight_etm4x cannot fall back to
-kallsyms in dso__load(), so the test skips whenever the .ko file is
-stripped or absent.
-
-Even with --dry-run, perf probe --add opens <tracefs>/kprobe_events in
-open_trace_file() and fails without -f if the probe already exists,
-skipping when CONFIG_KPROBE_EVENTS is disabled or tracefs is unmounted.
-
-In addition, etm4_enable_trace_unit is a static helper that the compiler
-may inline or clone, whereas etm4_enable and etm4_disable are referenced in
-etm4_source_ops and are the symbols actually checked below.
-
-Checking /proc/kallsyms directly for etm4_enable and etm4_disable would
-avoid all three issues.
+Detailed reviews have been sent as separate replies to patches 3-6, 9,
+13, 15, 16, 18-20, 22, 24, and 26-35.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-james-core=
-sight-jit-v2-0-981dc795deb0@linaro.org?part=3D33
+sight-jit-v2-0-981dc795deb0@linaro.org
