@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922330;
-	b=PZVVeQBfyhDCN3M0an9HXmUC7QdSe6gvgshIBqWj4u3PY2kqnHdaYVIr5IRENq9DABwv
-	 IYdGSXjOfhTJaApECb6YQS5CAdzrZEbCJukgNRniSb9nsM9CEmobaITkFL9bhwBBtxUAZ
-	 CMlfaekW37KflIIl8qISYCM/QlqrsMXJsCCF3jAeHJiSiXYWeyPBfrnryZfm8hXZpjbpR
-	 FNXCCw+2YeUylVvqLv+xk4OCKDlLFqGBgCU6WcGPB9g0XJgzRtBRjHRpPnI+u61Cor3I4
-	 R+FXA9EdVP0zdZ0m9f00ejCTA09khJx/wvDmy3xQ5nLX5yZ+Keg9tFA+QI80ZCbgUNQ==
+	t=1796922334;
+	b=5LeCLPu/fFSM7fnBMSMd0oUkJ1j2k9ZEMDAo5lzUCQQWVsQUnICcPO9HZM/D4jN+rW9e
+	 RUiiUByFgAUTo40X3E+Avxl1UKzc5XpMpwhCNU9RvpbD2fp5mAKzSaHPurOleWkwk8C7r
+	 dJrkfwkpFlZQ0vitU3gw052RCm10KdpCRHMhNOdW0mm0B0Pb1DIrETwxGfDfH1ffV6vzo
+	 DjlxcGzr5sZOSdamHtWBdZVPXYMO9WeG9SNjCR8xMfP6booZ5scUyOG71KMc6T7Y+kfTT
+	 q5R3quYCG1trCKy/I+IsVWK0MBGdnM20jFzlqV4YZoUkgFuOPw8dM6rNhlPe1NDWSRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922330;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922334;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=4jftBUzDJ/JN0UacmtXRpJFqHHjUh8hMf9ZhP6OF4GE=;
-	b=UNXUnESfKZ/Dwjmnzq8LJWQQi9OodixRyCqiIa1w6QnwMbMO1mpWKiKL64IiRyihE9N2
-	 GZuGFiN1GvKJmMb5sjC+6g7JdWKVQRpO3e9JV485M06ndhrKESymmR4LyVOAQaasdTqSp
-	 2nMWaz72ON3NmJqO3Z/1L3AgPBPYtYe84uyKcXppq4j0BArttobhRm+ulgYTtW9Hoesxl
-	 cS4x/vEtufKLMwnV877+Pbw61mh1/NsxmYkKzFA8ZJOyibNcCO50E0VRzCqlaiHp/uAjm
-	 p+n4LC9abqIo1WJ4IkFonDiy0BRX5TBF08I0D/0N8DBO7kC6dE69phzZqxMITIQxLlQ==
+	bh=kkc4ZPMUUNW3JhS1Vql1YoKZbsvxPsRQLXO5FOCYu+U=;
+	b=Lfo1koITezZef4fxvpxHwoywHEoKa9ecyjgA+9IlzRepj8UDZuue2bXr25R9QMamVUTr
+	 ozhsb0dDjJvUK8yeu9sEBEDiHtg4vk6K4s/i6Q80qUbK5C7M9s7escAD1HhNoj3d/YZZY
+	 4gxbgbX/dfNtypNac2zv//0j+XpS5TP7V5tTCGdWON/nhYvh5Umtpqhw9lW30UpjAh+Nh
+	 vzGvDxcA7h0hL2t+2hUE28IxMFWtQ531B9Mn5fk+IGJ8DZueUD8KRVxS27ah+NYgIY/gf
+	 bWcUO7Wo4fuDabLA7ItSSvChVKiUpcWy6d4MbEpBeG59yvPBiBang6eadAA1MSYucRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lp4ftz2D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PjFv0Xw4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 333F0606A31A
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 17:05:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59BB3606A31A
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 17:05:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lp4ftz2D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5FF61F00936;
-	Thu, 10 Dec 2026 17:05:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PjFv0Xw4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD69A1F00A06;
+	Thu, 10 Dec 2026 17:05:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796922330;
-	bh=4jftBUzDJ/JN0UacmtXRpJFqHHjUh8hMf9ZhP6OF4GE=;
+	s=k20260515; t=1796922333;
+	bh=kkc4ZPMUUNW3JhS1Vql1YoKZbsvxPsRQLXO5FOCYu+U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Lp4ftz2D3ibKqdcHUZ4stS/QyaL3kwcYpgN0OkhQ0VN/7MqL0o0qsj4hpUK8adt/f
-	 /GN4FCenyyynnKVPeNm/ZuTCRsXO/pFx/LLP8Y31DLoQy/Rjb2tNqTA6tLs6BJ0ugH
-	 b4W0nq3cT/MbvzcMTxvgNsG9uHAjFCn/ddtlzu9kPYcLINt+/hnQ+eff3s6Ol2gW58
-	 diEyOi8GQxbA3CGRodLniKDEzew6jiPiyP38HU5biEOOB+4zs4Zxsmj86kmUPcAPTF
-	 xhgKRABVhSTRFE3gEglDF3UqUg3RPDaBZY1Q2iS2hOsC/G/2UHX+irMMzZrMEy+GUv
-	 a6sDVjmLbCN3w==
+	b=PjFv0Xw4aFzIjBt0YyssLUjPpJPCZ06G6ejw+w0jvWzORC2VmtqCd1ZD6FfigEu0F
+	 3zGNq8rKv4swbrjTYXABoQ7UD9u/REXeJEJiE2/JhzWPm6TyVwNOuwHL5dmH01DjNP
+	 03QKrIHwS+UhaoHbEXAaCCuHYAsBIwlajylnMYtloArAqcO5hCGr+9L2OwowcixQsU
+	 sUVCR5ynXvkGS9HeP5vIwCL1VLDIbJZu39mldHSLLrK0MVviwhkyIvo/vZNf/5JcUM
+	 VvK/mUfj9mbUkk3LH0fyEUALDorsXFitxSQNU7WzJQpSvqz6H8ayLxX5YWxfJyLul2
+	 hLuVNuKfy5b+A==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
 To: Namhyung Kim <namhyung@kernel.org>
 Cc: Ingo Molnar <mingo@kernel.org>,
@@ -51,9 +51,9 @@ Cc: Ingo Molnar <mingo@kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Athira Rajeev <atrajeev@linux.ibm.com>
-Subject: [PATCH v3 8/9] perf tests data: Override injected build ids from a list
-Date: Thu, 10 Dec 2026 14:04:48 -0300
-Message-ID: <20261210170449.13260-9-acme@kernel.org>
+Subject: [PATCH v3 9/9] perf tests: Check perf list options
+Date: Thu, 10 Dec 2026 14:04:49 -0300
+Message-ID: <20261210170449.13260-10-acme@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261210170449.13260-1-acme@kernel.org>
 References: <20261210170449.13260-1-acme@kernel.org>
@@ -70,83 +70,158 @@ Content-Transfer-Encoding: 8bit
 
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-Record without build ids, inject a table, and learn the workload's real
-build id.  Then inject again with --known-build-ids reading the mapping
-from a file and assert that the synthetic id replaces the real one.
+Verify that --unit restricts the listing to the events of one PMU, that
+--details prints event encodings the default listing omits, and that
+--deprecated is a superset of the default listing.
+
+Capture the plain listing, the deprecated listing and the plain
+listing again back to back, and require only the lines present in
+both plain captures to appear in the deprecated listing, so a
+tracepoint or DRM client that appears or disappears between the
+captures is not reported as lost by --deprecated.  The python setup
+for the JSON subtest now runs in a subshell, so only that subtest is
+skipped when python is missing.
 
 Reviewed-by: Athira Rajeev <atrajeev@linux.ibm.com>
 Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 ---
- tools/perf/tests/shell/data_pipeline.sh | 48 +++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
+ tools/perf/tests/shell/list.sh | 107 ++++++++++++++++++++++++++++++++-
+ 1 file changed, 104 insertions(+), 3 deletions(-)
 
-diff --git a/tools/perf/tests/shell/data_pipeline.sh b/tools/perf/tests/shell/data_pipeline.sh
-index 5b8a28012ffe927e..9ade93c4569fe3e6 100755
---- a/tools/perf/tests/shell/data_pipeline.sh
-+++ b/tools/perf/tests/shell/data_pipeline.sh
-@@ -363,6 +363,53 @@ test_inject_build_ids() {
- 	echo "Inject build ids into a recording [Success]"
+diff --git a/tools/perf/tests/shell/list.sh b/tools/perf/tests/shell/list.sh
+index d4a0b04154d636f0..ddd522f117c3c075 100755
+--- a/tools/perf/tests/shell/list.sh
++++ b/tools/perf/tests/shell/list.sh
+@@ -5,12 +5,15 @@
+ set -e
+ 
+ shelldir=$(dirname "$0")
+-. "${shelldir}"/lib/setup_python.sh
+ 
+ list_output=$(mktemp /tmp/__perf_test.list_output.json.XXXXX)
++list_options_dir=""
+ 
+ cleanup() {
+   rm -f "${list_output}"
++  if [ -n "${list_options_dir}" ]; then
++    rm -rf "${list_options_dir}"
++  fi
+ 
+   trap - EXIT TERM INT
+ }
+@@ -26,11 +29,109 @@ test_list_json() {
+   # Generate perf list json output into list_output file.
+   perf list -j -o "${list_output}"
+   # Validate the json using python, redirect the json copy to /dev/null as
+-  # otherwise the test may block writing to stdout.
+-  $PYTHON -m json.tool "${list_output}" /dev/null
++  # otherwise the test may block writing to stdout.  The python setup
++  # exits with 2 when python is missing, so run it in a subshell: only
++  # this subtest needs python.
++  local rc=0
++  ( . "${shelldir}"/lib/setup_python.sh; $PYTHON -m json.tool "${list_output}" /dev/null ) || rc=$?
++  if [ "${rc}" -eq 2 ]; then
++    echo "[Skip] json: python not available"
++    return 0
++  fi
++  if [ "${rc}" -ne 0 ]; then
++    return "${rc}"
++  fi
+   echo "Json output test [Success]"
  }
  
-+test_inject_known_build_ids() {
-+	echo "Override injected build ids from a list"
-+	local dir="${workdir}/known"
-+	local cache="${dir}/cache"
-+	local data="${dir}/d.data"
-+	local plain="${dir}/plain.data"
-+	local known="${dir}/known.data"
-+	local list="${dir}/build-ids.txt"
-+	# Use a synthetic 20 byte id, so matching it proves the mapping
-+	# replaced the recorded build id even at full length.
-+	local fake="0123456789abcdef0123456789abcdef01234567"
-+	local real_id known_id
++test_list_options() {
++  echo "Check perf list options"
++  local dir="${list_options_dir}"
++  local plain unit details deprecated
 +
-+	mkdir -p "${dir}" || { fail "known: cannot create ${dir}"; return; }
++  if [ -z "${dir}" ]; then
++    dir=$(mktemp -d /tmp/__perf_test.list_options.XXXXXX)
++    list_options_dir="${dir}"
++  fi
++  plain="${dir}/plain.txt"
++  unit="${dir}/unit.txt"
++  details="${dir}/details.txt"
++  deprecated="${dir}/deprecated.txt"
 +
-+	perf --buildid-dir "${cache}" record --no-buildid --no-buildid-mmap \
-+		-o "${data}" -e task-clock:u -- perf test -w noploop 2>/dev/null ||
-+		{ fail "known: perf record failed"; return; }
++  # Capture the plain listing, the deprecated listing and the plain
++  # listing again, back to back and before the other checks: dynamic
++  # events (probe tracepoints, DRM clients) can appear or disappear
++  # while other tests run in parallel, and a plain-only line would
++  # then look like --deprecated lost events.  Only lines present in
++  # both plain captures are required in the deprecated listing, so
++  # an event that appears or disappears between the captures is not
++  # reported as lost by --deprecated.
++  if ! perf list --no-desc > "${plain}" 2>/dev/null || [ ! -s "${plain}" ]; then
++    echo "[Skip] list: perf list produced no events"
++    return 0
++  fi
++  perf list --no-desc --deprecated > "${deprecated}" 2>/dev/null ||
++    { echo "[Fail] list: perf list --deprecated failed"; return 1; }
++  if ! perf list --no-desc > "${dir}/plain2.txt" 2>/dev/null ||
++     [ ! -s "${dir}/plain2.txt" ]; then
++    echo "[Fail] list: perf list failed"
++    return 1
++  fi
 +
-+	perf --buildid-dir "${cache}" inject --buildid-all -i "${data}" \
-+		-o "${plain}" 2>/dev/null ||
-+		{ fail "known: perf inject --buildid-all failed"; return; }
++  sed '/^$/d' "${plain}" | sort > "${dir}/plain.sorted"
++  sed '/^$/d' "${dir}/plain2.txt" | sort > "${dir}/plain2.sorted"
++  sed '/^$/d' "${deprecated}" | sort > "${dir}/deprecated.sorted"
 +
-+	real_id=$(perf --buildid-dir "${cache}" buildid-list -i "${plain}" |
-+		  buildid_for_path "${perf_bin}")
-+	if [[ ! "${real_id}" =~ ^[0-9a-f]+$ ]]; then
-+		fail "known: cannot resolve the real build id of ${perf_bin}"
-+		return
-+	fi
++  comm -12 "${dir}/plain.sorted" "${dir}/plain2.sorted" > "${dir}/plain_both.sorted"
 +
-+	printf '%s %s\n' "${fake}" "${perf_bin}" > "${list}"
++  if comm -23 "${dir}/plain_both.sorted" "${dir}/deprecated.sorted" | grep -q .; then
++    echo "[Fail] list: --deprecated lost events from the default listing"
++    comm -23 "${dir}/plain_both.sorted" "${dir}/deprecated.sorted" | head -5
++    return 1
++  fi
 +
-+	perf --buildid-dir "${cache}" inject --buildid-all \
-+		--known-build-ids "file://${list}" -i "${data}" -o "${known}" \
-+		2>/dev/null ||
-+		{ fail "known: perf inject --known-build-ids failed"; return; }
++  # --unit lists a single PMU.  The software PMU is part of perf, so
++  # it is available on every architecture.
++  if ! perf list --unit software > "${unit}" 2>/dev/null; then
++    echo "[Fail] list: perf list --unit software failed"
++    return 1
++  fi
++  if ! grep -qx '  task-clock' "${unit}"; then
++    echo "[Fail] list: task-clock is not listed for the software PMU"
++    return 1
++  fi
++  if grep 'Unit: ' "${unit}" | grep -qv 'Unit: software'; then
++    echo "[Fail] list: --unit software printed an event from another unit"
++    return 1
++  fi
 +
-+	known_id=$(perf --buildid-dir "${cache}" buildid-list -i "${known}" |
-+		   buildid_for_path "${perf_bin}")
-+	if [ "${known_id}" != "${fake}" ]; then
-+		fail "known: ${perf_bin} has build id '${known_id}', not ${fake}"
-+		return
-+	fi
++  # --details prints the encoding used internally by each event, which
++  # the default listing does not show.  task-clock is a software event
++  # built into perf, so its encoding is seen on every architecture.
++  perf list --details > "${details}" 2>/dev/null ||
++    { echo "[Fail] list: perf list --details failed"; return 1; }
 +
-+	echo "Override injected build ids from a list [Success]"
++  if ! grep -qx '        software/config=1/' "${details}"; then
++    echo "[Fail] list: --details did not print the task-clock encoding"
++    return 1
++  fi
++  if grep -qF '        software/config=1/' "${plain}"; then
++    echo "[Fail] list: the default listing printed event details"
++    return 1
++  fi
++  if ! grep -qx '  task-clock' "${plain}"; then
++    echo "[Fail] list: task-clock is missing from the default listing"
++    return 1
++  fi
++
++  if ! comm -13 "${dir}/plain_both.sorted" "${dir}/deprecated.sorted" | grep -q .; then
++    echo "list: note: no deprecated events on this system"
++  fi
++
++  echo "Check perf list options [Success]"
 +}
 +
- test_archive() {
- 	echo "Archive a userspace workload recording"
- 	local dir="${workdir}/archive"
-@@ -413,6 +460,7 @@ test_buildid_cache_purge_all
- test_buildid_list_hits
- test_buildid_list_kernel_maps
- test_inject_build_ids
-+test_inject_known_build_ids
- 
++test_list_options
+ test_list_json
  cleanup
- exit ${err}
+ exit 0
 -- 
 2.56.0
 
