@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796889758;
-	b=LcIgW6pn/8MMJ2/eslShbNuANh3XP5QMms67SSAMRcaDV6kRLUA4O1g4vJQgUls2R5dB
-	 NFpF9G67VagrUgLY1LAUjZRWuyQ1j9IPbp3+TTUkZ8I/Q+IKsfFiCnzrlSeVX4ZIjq8N0
-	 eawl9/qVaz5N5AmZPprAdu5SpZkCe7AcN8MMvEs1sFLpoNZ81/C21JUPuH786dqd+A1UY
-	 5Ripwcl/Di0t1z4QLuWjVc/hOfNazLgaLbOW/+Ud4Pw6fD7bSi/L4u8YdZHeTAEA1A6Df
-	 zrp9yRfsgrIYNpQNO5qEJRt08Wj6ZUVMMUDeax6u+rQ1MEh1N4eqnnRWwvEn2boyUlg==
+	t=1796889890;
+	b=s7t3IZvfqrBMFELY8U3PzxNtyRu/zFZfMZCE88xIe2n3I3dHmQ3Go8Af6s0eH/RQo+se
+	 q/Cc/hHJXfyDPJXRgW85LDs1c7XuEsewaJ+tcaCrMxA8gjRE1qSarG8drXsSMzRRmF18S
+	 PyeozklUZV+yWIIM2S7HDpfRxSRnBK8NQPkBQ7I/mlaMkkbL7JRog20a7Lp226T1Bfkr5
+	 NbZRd9Lg6VmXRUGBFyrGYFO6Iw7n35DYRBJYLYhDQ9YaobLpHfJWm4G0McnfqkPQWoVzk
+	 sDmWxMrxoRzbAawbiuss/v29jKEJrYq5ppi5LTNiRdFUR9suaQ47+XjHuS9t4DHaMQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796889758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796889890;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=OV1kBm65OBFZH7a85lT0GjhLghPynsaIMuIw/svYbmM=;
-	b=UHfwSMBXOek3boDN14b2v9C8yp5LnFERBUSIpAvA3zxPyAh2Yi/unGEG8gjFm1R1xojo
-	 lwJYqEMvqkWu9pMU6gynRApFi3N2b173QkDendxZM7ndFfDToBXiURykxZoJEc69KQ62Q
-	 gP3PjJ6anGtIDLZNrE22oCvP0k/hTXP6SVPo4Len99HpKJmgAmgYHMyl1iFlGSlDc18Rv
-	 H1mso2lJcQKhHSBz1ZHIg+/4gGYEvcLEVXBau6gsN1K42fF0XgGBSvGEotGK7BGYk61sX
-	 DPpJQX+5y8xJ37+GS8LlZ6OM8fhSvsGEB6IM+obdEVKrb6/ZGOVBwQ4WVciTdlfqyKw==
+	bh=jYX7sKiJM5ppvQwZhxzcKWgKSLyhp1Iiw9rmc+wLNgQ=;
+	b=p+YdZI/Odmq+kCh6ojuHXRYD2rkXt34ZGDclyd9cpj700KtOGoAg0s7TZlTJqv6MW86C
+	 UHX/J0eY4d0ruUucOQtGrXU5l4bqaD/uBl17LinT9vGHq+7tPjxkmiuNMZuZBDfrupeBB
+	 Wx0TLNLNdKliDjWrMXMFMSGimM/Bc3wbvegeyh6qfKKahpET1I2/0NhhEzWFleag8WU1x
+	 MZwTQ/cVGN8ntoZ9Zs9nDQEWk878+pmvaYDd+FJNvNnoaDeGdwSyLHCT7pRVhUeONa+jv
+	 uqwmLO6VlrWLg7dbZKSAux+zCM9oiZQ8P0Cius64qZEkH3z9p5Hhtf7if6C9k+cGRpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jallyeEx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gsGUmOy9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BC33606A31D
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 08:02:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 996DD606A31A
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 08:04:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jallyeEx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9A481F0092B;
-	Thu, 10 Dec 2026 08:02:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gsGUmOy9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33E2E1F0092B;
+	Thu, 10 Dec 2026 08:04:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796889758;
-	bh=OV1kBm65OBFZH7a85lT0GjhLghPynsaIMuIw/svYbmM=;
+	s=k20260515; t=1796889890;
+	bh=jYX7sKiJM5ppvQwZhxzcKWgKSLyhp1Iiw9rmc+wLNgQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jallyeExCgIjg5RP+OkXei1/8ZZsQk6AidzlokEjvbq3Dg4WPU9uRf6DkfpFL5+v+
-	 /lvYwy8CgC8iOLV+uQbBiyBbqDhXo7P3bxnKzSA2NQqDxf2rSyF2hWfu73R6Wsyk7S
-	 rkivk5h3jqySJQIK0HUL01DWu9AxH8Emdr8Oes1RarIYZGnop5wEKdYPSYQ+h7PUy+
-	 9tGuL+zlH23o6F26wiCWjhwIXAGpKTkxdlV0n/2NaWdVVFA9iHxpoDvGUWHpMGJEv4
-	 /FzTFDIG8THiPNUxY3K6dEgxpLEw02mD+nHPuM+Hq5fDu5hTpoDo7pPj7UsvKf7ZRf
-	 bN0p8th67lL1g==
-Message-ID: <sashiko-outbox-260463@kernel.org>
+	b=gsGUmOy9b9Dqou4SNnd1zsmHB635QFEyeT46Elta+VTjVGloHmC21qhBY1x3qm92u
+	 S0+0YaDVThnygSSpojsKT+Sc36fS8rmXtVVaH4I6QnCWq7a08U1W9GcU52XQUPvkUZ
+	 gZqZT4pKovWlV3pSLVBcHlEX1I+1rOst6LUd4bhxNkYj47/g9lCDnGQh5AmrPkdlIh
+	 zL5Vzir+E4ne7UuS14Re26RHQ1dc5J4Vdrq8gKCRR3ybZ6N17EdHJDb0rHZZ8olxvK
+	 4BwJ0vJ4YqhONAkdmIzHJOvr/KfvnEucN+7YEdeo/vIAA9fp/nSnwlKN/I6hWY8LAj
+	 9XBpo+z7NNGsA==
+Message-ID: <sashiko-outbox-260467@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 03/26] perf dso: Save errno before pr_debug() in
- do_open()
+Subject: Re: [PATCH v2 18/26] perf dso: Reuse resolved binary_type in unwind
+ and intel-pt
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Namhyung Kim" <namhyung@kernel.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261210074926.84472-4-namhyung@kernel.org>
+In-Reply-To: <20261210074926.84472-19-namhyung@kernel.org>
 References: <20261210074926.84472-1-namhyung@kernel.org>
- <20261210074926.84472-4-namhyung@kernel.org>
+ <20261210074926.84472-19-namhyung@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,33 +61,78 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 08:02:37 +0000
+Date: Thu, 10 Dec 2026 08:04:49 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] perf dso: missing Fixes trailer for do_open() errno bug fix
+- [Low] perf dso: Commit message contradicts lockless fast path and u8
+  binary_type
 --
 
-commit 3a0d9abed13a1adb933f06bcda74368bb6903202
+commit 80fd518047f595d638ef154b06872d584710ce9a
 Author: Namhyung Kim <namhyung@kernel.org>
 
-> perf dso: Save errno before pr_debug() in do_open()
+perf dso: Reuse resolved binary_type in unwind and intel-pt
+
+This commit resolves binary_type once in __libunwind__find_proc_info()
+and passes it to its helpers, and switches intel_pt_cache_size() from
+dso__find_binary_type() to dso__binary_type().
+
+> In __libunwind__find_proc_info(), resolve binary_type once via
+> dso__find_binary_type() and pass it to read_unwind_spec_eh_frame(),
+> unwind_spec_ehframe(), and read_unwind_spec_debug_frame() instead of
+> calling dso__find_binary_type() repeatedly or reading binary_type
+> locklessly from bitfields.
 >
-> In do_open(), pr_debug() can call stdio, time, or UI helpers that modify
-> errno when verbose logging is active.  Save errno right after open()
-> fails before calling pr_debug(), so the EMFILE retry check is not
-> affected by debug logging.
->
-> Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+> In intel_pt_cache_size(), intel_pt_cache_add() runs after map__load()
+> and dso__find_binary_type() have resolved binary_type, so use the
+> lockless dso__binary_type() accessor directly instead of
+> dso__find_binary_type() which requires locking.
+
+[ ... ]
+
+> diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
+> index a7da72f795637..44ab9eb7e489b 100644
+> --- a/tools/perf/util/intel-pt.c
+> +++ b/tools/perf/util/intel-pt.c
+> @@ -585,7 +585,8 @@ static unsigned int intel_pt_cache_size(struct dso *d=
+so,
+>  {
+>  	off_t size;
+> =20
+> -	size =3D dso__data_size(dso, machine, dso__find_binary_type(dso));
+> +	/* intel_pt_cache_add() runs after map__load() and dso__find_binary_typ=
+e(). */
+> +	size =3D dso__data_size(dso, machine, dso__binary_type(dso));
+>  	size /=3D intel_pt_cache_divisor();
+>  	if (size < 1000)
+>  		return 10;
 
 [Severity: Low]
-This looks like a bug fix for the EMFILE retry check in do_open(), which
-has called pr_debug() before checking errno since do_open() was added.
-Should this include:
+Is the commit message accurate about bitfields and locking, and is the
+change in intel_pt_cache_size() needed?
 
-  Fixes: a08cae03f430 ("perf tools: Allow to close dso fd in case of open f=
-ailure")
+Earlier in this series, commit "perf dso: Add lockless fast path in
+dso__find_binary_type()" moved binary_type out of the bitfield block in
+struct dso into a standalone u8 field and made dso__find_binary_type()
+return dso__binary_type() locklessly once bintype_searched is set.
+
+In addition, unwind-libunwind.c previously called dso__find_binary_type()
+rather than reading bitfields directly.
+
+Because dso__find_binary_type() is already lockless once resolved,
+switching intel_pt_cache_size() to raw dso__binary_type() avoids no
+locking.  Instead, it adds an unenforced ordering precondition across
+intel_pt_walk_next_insn() -> ... -> intel_pt_cache_size().
+
+A future caller reaching intel_pt_cache_add() or intel_pt_cache() before
+resolving binary_type would silently pass DSO_BINARY_TYPE__NOT_FOUND to
+dso__data_size().
+
+Keeping dso__find_binary_type() in intel_pt_cache_size() (or passing the
+resolved type from intel_pt_walk_next_insn()) and dropping the stale
+bitfield and locking claims from the commit message would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210074926.8447=
-2-1-namhyung@kernel.org?part=3D3
+2-1-namhyung@kernel.org?part=3D18
