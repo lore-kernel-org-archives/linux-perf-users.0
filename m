@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917146;
-	b=xDMIIr7V+g0JgGClvXcxn5jDTJNrc/37rjcVqIYj6jKjxNun1YAV2ACu5GXqkYbKr9i6
-	 m59kCp5jAWrciacIfv0NgHc0PcwzKFKAvi3p2ZoyC3sS8d/2a2bUw46qgq1JhX3RN/gxm
-	 JDuJ8JnZGeSEFHH3wFwL6WEgtSir4C5HC7oJuWhk73uCeb6tYV8qSHRNEcCS1YUdlMlSU
-	 JtKOeTf0gFQ9FUXjWAAA+2SJ6upAbUyBdRkO7NZZrerwdgcSEGqsdvFaY0T4DVSPmnRuG
-	 xozJXzo0A5uPO1T2juSTUXIk9tFl7kxW/+p4XwENeWAqgqZ+78x1aH7Ywlrpc9KgV2w==
+	t=1796917147;
+	b=EbcbOrpbfIMM/NGLU8ICMqZhgTgAcI4Wk8J2KzSmL5jEqE6/J/o6lJ5wZZmfb+oXXIkt
+	 vmalmMFBOuQ5wowBnXnqdVa+cCnXbaIS6VT+CK4tJVAP11SovOLHwlwrVTBFiEfAPHuLZ
+	 5QRtILoAVGwGYiy+eWsq8SQQP7MZxjct3esX8tOKJyuHVorDQGPsFR0XKorMp0KDgj2gi
+	 QH1PqqQcJ0E21NU25UuK7UBWKP3K73pfddtIwax2rlz4nhf1UfjR5WWaBI9bH1uDr54YB
+	 b6x4kT7b7yBeWWa8kb/PzfBjxbOzKIHFdN2U5AKBpKoF9/gl+ZW0TPfrpcpGHSVi2zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917146;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917147;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=ECgHuYchz7wRCgI0NOs5JRwUILYPfIQx4o0LD/oJ+HE=;
-	b=ZfAIJtJEbn9ZcVnN9aN1lQXf8hYCXA+ijWCVEvS0Rvd6BD2PCRMLqhSOGTnBythSLy/I
-	 URA79/JZ7XgRklobqwNiH8U8o/hWw9lS/wB1iriMVFWvAF2lCiBHAEENHXyUsQivUVR0i
-	 8HWgWT4NWih6xUa4F1B/CvnmhKNut4hHg/IWZomZq2B/S1MAeOpADVG88l24sc6X0zTpC
-	 oc4R6gjgpIAaKYQjbdhlwDH4SqQdoTXMJltS2sphAjHa609MigzGng0ybFJXdGzMBN7p9
-	 KqWfqQMUo0lK59PI3M1YpttwTxIzTZ4s8c+BDQB2y+T892OJS8jpUJkiy+8VQS1vixQ==
+	bh=3JBhvvbX0QrVNSJPf+t43HJW47oVZ5NOxb/QprVlbIs=;
+	b=hBxU/Ov+Gm6Tf1U53n3Md71wMTgdOcby7PoH89lUAKvKyNXmZxo8t5uZXW4H0T7FgRj2
+	 0tJe9jli1wvH5diDwrr6eFaQV3ZpVp1K57mESf3LNmdl/vql51tlZAdGEasBznp7wU0kU
+	 7qMnIsJ7eBG7YIeIb6CZjaIklTX4eQ/E0C150TNBkoLwXDKtJ+bqBAGdTZvTpVDaWv1Yt
+	 Vf27zW1O4EkjDnQ2gKyGO+q6kxpNxzLFvWGWfKaz3HL5K5i77VpSvCOLhHwFCGIj9NRqv
+	 9abYXny5wT5mREvwk0NUO0eJxRZ9MmY8MJYL7syXBwhlzUuGZWgKzfcLGkFrmq5107w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=eqkofG5c;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MfDv4OuH;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E462660A3828
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 15:39:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E462660A3828
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F0C606A6AB
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 15:39:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4F0C606A6AB
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=eqkofG5c
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso16363325e9.2
-        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 07:39:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MfDv4OuH
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc0b273d2dso18084075e9.3
+        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 07:39:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796917142; x=1797521942; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796917144; x=1797521944; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ECgHuYchz7wRCgI0NOs5JRwUILYPfIQx4o0LD/oJ+HE=;
-        b=eqkofG5cCmPjR69AX86EWl7wXjmjLY38nOWtg4paDL4C5IAiJAWQaj5UNekqMeWhtq
-         /+8PZnhCVv7Of5pJ68XFxpQZ61EIQtZINWW2Aj9FcwJLe1miKV8Uiw/EdtYIxBlLhRR/
-         o62Gbg++faRugK+8QAcO+rS9/My2ibCNhDDFZyML/09W2eXS0W5hhnXyzXR3pHz8nwwI
-         lz8IOFSKkThVKrjMQpR5iyvQPhAS5hkEXrkR5Z7RNUFaXyA7BQV0NCpDuG4TCIXqD5kH
-         q3UIBv/3IXcGdI3U2hD+jIrE3rOLL4OUL4NCSwHBNerklDGP/Ym/zRAZ0j7qB+cU0cIZ
-         X8Ig==
+        bh=3JBhvvbX0QrVNSJPf+t43HJW47oVZ5NOxb/QprVlbIs=;
+        b=MfDv4OuHzq6uHXjA1iV9Jt3AFOupKrgZJOMzJEAIHCsCgQYoqmoxWqRwy+6dEPYqaL
+         qIP4RhfkzD3GneyeZ72Fg6sETNPDiT2btSvptjSnPo3vCHUXowHw71g/kuiX/9W5ip1z
+         NSqBgQyKuy6++AlGloZbGWd0EhHGVvUXNcSjOkydfilOMMnLc1UxtKYWcMldUa/Xa2Mz
+         w1+CuccIauyncbkp0c83arK9Lrfq+8TX84XqaEAldNZ6XmHBVcFpRU/fsW662fCZT1iU
+         P7DOcgq+n48LvT2VH3ndvCqy/WqzwmLKl/0UrNtbWLqIMX5t0MrVcfBfpRSsU3FnDsjw
+         OsLw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796917142; x=1797521942;
+        d=1e100.net; s=20260707; t=1796917144; x=1797521944;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ECgHuYchz7wRCgI0NOs5JRwUILYPfIQx4o0LD/oJ+HE=;
-        b=rayJMoh9B2LPpJAzSm4iFiqisXpHVDAdQ7YIIrL05hSPxjNs+CvKKPvYDuS+81PFYt
-         zKc1zYe/rSHTONBYZRi71PaIYcqMBdVClAkty4uZQ4tE3ioa5huwc2RKbvI9IyW3XEne
-         zewNZAHI5Ns+37YJYteMPe9Jcf+jM5XQzDIbKvFPTQAL9XsrfjIHqWpVMZ8gwuNnzSiT
-         pR3PIDdhJ4DFxVbBUu+slima7OgahrsNwQVAxOiVDQ8SAjWYx+oJIT86pzyBOLcuh+en
-         +jG+h2Aq0oyo+uLaTyxBx8MTzexOX9hRba6cX16JScweDqb+gW9EZLfCMuWeVmQda2Rn
-         WPUg==
-X-Gm-Message-State: APuU4Z/NsLhWVM0CW6wrMOilmXCPkcpqOWGJG7cHL8HZTAeNVpJTv0Gx
-	zwu8eTAMAYYj/t1t1DDDek90Gm+aDbg94vjdo2mwdoZl3PWEQEiEtsJjCiLzPHA5gtI=
-X-Gm-Gg: AZFdTZdUirW8H3ZRFqbkKo+niWrBhQLO2vB3SkiEEYnLqXNd2AeewTHuUoCq+3rMFKq
-	I+edu700qiaCVsP9daySxljAF57r4N3QsBGw/uEyhD+DMnTPTMoLV+bBdiGPTjM0RrgihD11N2x
-	t/BU6Wg/EEuPuit69rTGr4m8A8M8QZj3vuun/r/hrNaLgSERCiTYpUxsV0MuyEt0W78iHtTOSUH
-	ZMl5dp0CQ7fIz1F+UZXNwoNVi0y9TyoT0VmsjoqzIlo1FpXEsysAlXoUdIA1iKSHOGZesTnFTrU
-	wqL9hDvfiCsHJc9khOvKg+sJRiJ4WSnxZqz55ncT+sLq4iPwacpu/CRczsHRpq6n50ZonjVP64o
-	ud8x8I8YqnKbF/yvmfsugnZ/8RJR8dUNLVlQMB3UqvsaOBwVQrbwnWpPejMAiQbEKzJsTqX9sXa
-	bnL3Ht2GIN3KBt4Gx9U382TyHAFyCLSVrETJgRrqcRR++m/ShLWoLv40tjItCIXaSMtDeP3z/y5
-	uBi09T0xPxqk7tXgbO2mOjNGREgKfTPPoF75OuFANquYfL6McwThoZCBXqJjLZP55XYBZcZpHKh
-	VzQmlyz0+cqzSDI9No2uu9L+EmgAAeYs
-X-Received: by 2002:a05:600c:1d8e:b0:4bb:e402:33b9 with SMTP id 5b1f17b1804b1-4bc0ed41079mr126858065e9.12.1796917140565;
-        Thu, 10 Dec 2026 07:39:00 -0800 (PST)
+        bh=3JBhvvbX0QrVNSJPf+t43HJW47oVZ5NOxb/QprVlbIs=;
+        b=tYxlYRMU55KJ87lJm+xS+ZKqRhGL5GcV/2dM6GjXQAWfHaBOvx3FrsWYQ+Ir3Xy8mf
+         3Cm9XN/1jTHs0Im9aT8GJi+TzHfXlM4buXsLwtioKgZNNueFwis0jJmKT7NMFvqMjtLX
+         5nEjVJf369TRJjp4zrfTcafJmjrKcnkptI9Tx9A2HcW7hRghWfVWyyOXqwYqS2mgR9Vd
+         D7K5PCH9GKWrfox+qfZ495S9W2NPirHCbfG7EGDzxgCUsoP0JJHuC7Ba217x1Wer/wQ7
+         itin4Xo20arm5O4nIphU/c3hsLqqZiKOLdKlhkYI8woylxVDo5HULE9PqObEAWunJRM7
+         gxcQ==
+X-Gm-Message-State: APuU4Z8HAafOBmZVV7tzEYR6YRMCDgqxkKhbu7W7/Mbvk53B+8/YkgXq
+	CHImAN6HwkA0SVN2MOeTlrOWeQrIqz45SD/zBzLmjZM4Iq3HLEOx1Oj/x8Ony2MUXTY=
+X-Gm-Gg: AZFdTZdnwVC1UTZzg5SYsW8WgWaRrVsTT7SyDLri28myo8vPbJjYpbsMMelQrKchA0E
+	mnc66UMGM9vYLHuDnpHWRr/FSxqZcQCjKbc4v/DF7oHtW73Khau8K+IZDWtQu7L/CfrWgbATC9m
+	Db2OTbsDR0LjyRXQO8+XhzrVNzfJ+WxyLZIFrBmwJ6dTfz+ga3CY90yZ8MWjQJRWxp6PXVsvMC3
+	O7HG1KTveMR6shuKhl5EE4pvTYQDFxMUaPQXL4KTY2ypNaV/C1m+H87qeHy/Is7akixJ5+lO0MP
+	SqDJpGM0SCJky6eFzuB+871x2K+bNDa+jPy2HnoiH60iv28dgJhOzeEN0tZCNwTHgVFmcQi36LV
+	39UxkUoJQVidEiZZaL03GQmyIG4NqZEYQC5ntxxVEIHqSn6Be8ZW78sl1o7XsyMY0gX3RERtDL/
+	4KS0iRHNXeCSHX7ZvP1RTT3IL4U3yrI0ukL+/Z6C/B24PXQg2ZcCDazT7rggFODtLLnlDO/0joA
+	8mpYny7XlqhtrBsbUHiwEa0tIOrDL4qjUIa2EX8+jqdqZMHEgWpwGd6Y/YhP6UQBF89eCtHr7od
+	qUz+w2R/MvNMmYe3yp6gDD4gIfJYjXJY
+X-Received: by 2002:a05:600c:3acf:b0:4ab:cc03:7f60 with SMTP id 5b1f17b1804b1-4bc0ed48425mr112019005e9.18.1796917141913;
+        Thu, 10 Dec 2026 07:39:01 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca6c2bsm14372511f8f.5.2026.12.10.07.38.59
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca6c2bsm14372511f8f.5.2026.12.10.07.39.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:38:59 -0800 (PST)
+        Thu, 10 Dec 2026 07:39:01 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Thu, 10 Dec 2026 15:38:40 +0000
-Subject: [PATCH 11/13] perf vendor events arm64: Add C1-Premium events and
+Date: Thu, 10 Dec 2026 15:38:41 +0000
+Subject: [PATCH 12/13] perf vendor events arm64: Add C1-Ultra events and
  metrics
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -93,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-james-perf-c1-events-v1-11-cd73d5864fa1@linaro.org>
+Message-Id: <20261210-james-perf-c1-events-v1-12-cd73d5864fa1@linaro.org>
 References: <20261210-james-perf-c1-events-v1-0-cd73d5864fa1@linaro.org>
 In-Reply-To: <20261210-james-perf-c1-events-v1-0-cd73d5864fa1@linaro.org>
 To: Leo Yan <leo.yan@arm.com>, John Garry <john.garry@linux.dev>, 
@@ -110,44 +110,43 @@ X-Mailer: b4 0.16.0
 Using the scripts at:
 https://gitlab.arm.com/telemetry-solution/telemetry-solution/
 
-Generate perf json for c1-premium using the following command:
+Generate perf json for c1-ultra using the following command:
 ```
 $ telemetry-solution/tools/perf_json_generator/generate.py \
   tools/perf/ --telemetry-files \
-  telemetry-solution/data/pmu/cpu/specifications/lumex/arm_c1_premium_r0p0_pmu.json
+  telemetry-solution/data/pmu/cpu/specifications/lumex/arm_c1_ultra_r0p0_pmu.json
 ```
 
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- .../pmu-events/arch/arm64/arm/c1-premium/bus.json  |   34 +
- .../arch/arm64/arm/c1-premium/coherency.json       |   14 +
- .../arch/arm64/arm/c1-premium/cpu_debug.json       |   44 +
- .../arch/arm64/arm/c1-premium/exception.json       |   62 ++
- .../arch/arm64/arm/c1-premium/fp_operation.json    |   22 +
- .../arch/arm64/arm/c1-premium/general.json         |  116 +++
- .../arch/arm64/arm/c1-premium/l1d_cache.json       |  102 ++
- .../arch/arm64/arm/c1-premium/l1i_cache.json       |   62 ++
- .../arch/arm64/arm/c1-premium/l2_cache.json        |  146 +++
- .../arch/arm64/arm/c1-premium/l3_cache.json        |   42 +
- .../arch/arm64/arm/c1-premium/ll_cache.json        |   18 +
- .../arch/arm64/arm/c1-premium/memory.json          |   64 ++
- .../arch/arm64/arm/c1-premium/metrics.json         | 1005 ++++++++++++++++++++
- .../arch/arm64/arm/c1-premium/retired.json         |  142 +++
- .../pmu-events/arch/arm64/arm/c1-premium/spe.json  |   42 +
- .../arch/arm64/arm/c1-premium/spec_operation.json  |  216 +++++
- .../arch/arm64/arm/c1-premium/stall.json           |  224 +++++
- .../pmu-events/arch/arm64/arm/c1-premium/sve.json  |   84 ++
- .../pmu-events/arch/arm64/arm/c1-premium/tlb.json  |  160 ++++
- .../arch/arm64/arm/c1-premium/trace.json           |   38 +
- .../arch/arm64/common-and-microarch.json           |   15 +
+ .../pmu-events/arch/arm64/arm/c1-ultra/bus.json    |   34 +
+ .../arch/arm64/arm/c1-ultra/coherency.json         |   14 +
+ .../arch/arm64/arm/c1-ultra/cpu_debug.json         |   44 +
+ .../arch/arm64/arm/c1-ultra/exception.json         |   62 ++
+ .../arch/arm64/arm/c1-ultra/fp_operation.json      |   22 +
+ .../arch/arm64/arm/c1-ultra/general.json           |  116 +++
+ .../arch/arm64/arm/c1-ultra/l1d_cache.json         |  102 ++
+ .../arch/arm64/arm/c1-ultra/l1i_cache.json         |   62 ++
+ .../arch/arm64/arm/c1-ultra/l2_cache.json          |  146 +++
+ .../arch/arm64/arm/c1-ultra/l3_cache.json          |   42 +
+ .../arch/arm64/arm/c1-ultra/ll_cache.json          |   18 +
+ .../pmu-events/arch/arm64/arm/c1-ultra/memory.json |   64 ++
+ .../arch/arm64/arm/c1-ultra/metrics.json           | 1005 ++++++++++++++++++++
+ .../arch/arm64/arm/c1-ultra/retired.json           |  142 +++
+ .../pmu-events/arch/arm64/arm/c1-ultra/spe.json    |   42 +
+ .../arch/arm64/arm/c1-ultra/spec_operation.json    |  216 +++++
+ .../pmu-events/arch/arm64/arm/c1-ultra/stall.json  |  224 +++++
+ .../pmu-events/arch/arm64/arm/c1-ultra/sve.json    |   84 ++
+ .../pmu-events/arch/arm64/arm/c1-ultra/tlb.json    |  160 ++++
+ .../pmu-events/arch/arm64/arm/c1-ultra/trace.json  |   38 +
  tools/perf/pmu-events/arch/arm64/mapfile.csv       |    1 +
- 22 files changed, 2653 insertions(+)
+ 21 files changed, 2638 insertions(+)
 
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/bus.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/bus.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/bus.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/bus.json
 new file mode 100644
 index 000000000000..de5e3910dc07
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/bus.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/bus.json
 @@ -0,0 +1,34 @@
 +[
 +    {
@@ -183,11 +182,11 @@ index 000000000000..de5e3910dc07
 +        "PublicDescription": "Counts memory transaction requests issued by the CPU to the external bus."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/coherency.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/coherency.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/coherency.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/coherency.json
 new file mode 100644
 index 000000000000..4f141e16aa99
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/coherency.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/coherency.json
 @@ -0,0 +1,14 @@
 +[
 +    {
@@ -203,11 +202,11 @@ index 000000000000..4f141e16aa99
 +        "PublicDescription": "Counts each data access that is satisfied by a snoop request that hits in a cache outside of the cache hierarchy of this PE."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/cpu_debug.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/cpu_debug.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/cpu_debug.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/cpu_debug.json
 new file mode 100644
 index 000000000000..8f80f8b482b1
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/cpu_debug.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/cpu_debug.json
 @@ -0,0 +1,44 @@
 +[
 +    {
@@ -253,11 +252,11 @@ index 000000000000..8f80f8b482b1
 +        "BriefDescription": "Generated load store hazards due to a Read-After-Write ordering hazard"
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/exception.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/exception.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/exception.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/exception.json
 new file mode 100644
 index 000000000000..7126fbf292e0
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/exception.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/exception.json
 @@ -0,0 +1,62 @@
 +[
 +    {
@@ -321,11 +320,11 @@ index 000000000000..7126fbf292e0
 +        "PublicDescription": "Counts FIQs which are not taken locally but taken from EL0, EL1,\n or EL2 to EL3 (which would be the normal behavior for FIQs when not executing\n in EL3)."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/fp_operation.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/fp_operation.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/fp_operation.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/fp_operation.json
 new file mode 100644
 index 000000000000..cec3435ac766
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/fp_operation.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/fp_operation.json
 @@ -0,0 +1,22 @@
 +[
 +    {
@@ -349,11 +348,11 @@ index 000000000000..cec3435ac766
 +        "PublicDescription": "Counts speculatively executed non-scalable single precision floating point operations."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/general.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/general.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/general.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/general.json
 new file mode 100644
 index 000000000000..816a064bb444
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/general.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/general.json
 @@ -0,0 +1,116 @@
 +[
 +    {
@@ -471,11 +470,11 @@ index 000000000000..816a064bb444
 +        "PublicDescription": "The counter counts each cycle counted by CPU_CYCLES when PSTATE.ZA was enabled."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l1d_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l1d_cache.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l1d_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l1d_cache.json
 new file mode 100644
-index 000000000000..3dc2bd9efa34
+index 000000000000..17d123376e4b
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l1d_cache.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l1d_cache.json
 @@ -0,0 +1,102 @@
 +[
 +    {
@@ -552,7 +551,7 @@ index 000000000000..3dc2bd9efa34
 +    },
 +    {
 +        "ArchStdEvent": "L1D_CACHE_REFILL_HWPRF",
-+        "PublicDescription": "Counts level 1 data cache refills where the cache line is requested by a hardware prefetcher. This event does not include late hardware prefetches, they are counted in L1D_CACHE_REFILL_RW."
++        "PublicDescription": "Counts level 1 data cache refills where the cache line is requested by a hardware prefetcher."
 +    },
 +    {
 +        "ArchStdEvent": "L1D_CACHE_HIT_RW_FHWPRF",
@@ -579,11 +578,11 @@ index 000000000000..3dc2bd9efa34
 +        "PublicDescription": "Counts level 1 data cache accesses from software preload or prefetch instructions or hardware prefetcher."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l1i_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l1i_cache.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l1i_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l1i_cache.json
 new file mode 100644
 index 000000000000..fc511c5d2021
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l1i_cache.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l1i_cache.json
 @@ -0,0 +1,62 @@
 +[
 +    {
@@ -647,11 +646,11 @@ index 000000000000..fc511c5d2021
 +        "PublicDescription": "Counts demand instruction fetches generated by hardware prefetch that access the level 1 instruction cache and hit in a line that is in the process of being loaded into the level 1 instruction cache."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l2_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l2_cache.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l2_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l2_cache.json
 new file mode 100644
 index 000000000000..5ba68c09f97f
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l2_cache.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l2_cache.json
 @@ -0,0 +1,146 @@
 +[
 +    {
@@ -799,11 +798,11 @@ index 000000000000..5ba68c09f97f
 +        "PublicDescription": "Counts level 2 data cache accesses from software preload or prefetch instructions or hardware prefetcher."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l3_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l3_cache.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l3_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l3_cache.json
 new file mode 100644
 index 000000000000..9e30481cd1bc
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l3_cache.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l3_cache.json
 @@ -0,0 +1,42 @@
 +[
 +    {
@@ -847,11 +846,11 @@ index 000000000000..9e30481cd1bc
 +        "PublicDescription": "Counts each access counted by L3D_CACHE that hits in the Level 3 cache. Level 3 cache is a unified cache for data and instruction accesses. Accesses are for misses in the lower level caches or translation resolutions due to accesses."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/ll_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/ll_cache.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/ll_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/ll_cache.json
 new file mode 100644
 index 000000000000..ae83b32ba721
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/ll_cache.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/ll_cache.json
 @@ -0,0 +1,18 @@
 +[
 +    {
@@ -871,11 +870,11 @@ index 000000000000..ae83b32ba721
 +        "PublicDescription": "Counts each access counted by LL_CACHE that hits in the Last level cache. This event counts transactions for external last level cache when the system register CPUECTLR.EXTLLC bit is set."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/memory.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/memory.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/memory.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/memory.json
 new file mode 100644
 index 000000000000..1daf4c8f0ad1
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/memory.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/memory.json
 @@ -0,0 +1,64 @@
 +[
 +    {
@@ -941,11 +940,11 @@ index 000000000000..1daf4c8f0ad1
 +        "PublicDescription": "Counts Instruction memory accesses that the PE makes."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/metrics.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/metrics.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/metrics.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/metrics.json
 new file mode 100644
 index 000000000000..b4306dc65636
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/metrics.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/metrics.json
 @@ -0,0 +1,1005 @@
 +[
 +    {
@@ -1952,11 +1951,11 @@ index 000000000000..b4306dc65636
 +        "ScaleUnit": "1percent of cycles"
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/retired.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/retired.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/retired.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/retired.json
 new file mode 100644
 index 000000000000..0da831626e41
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/retired.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/retired.json
 @@ -0,0 +1,142 @@
 +[
 +    {
@@ -2100,11 +2099,11 @@ index 000000000000..0da831626e41
 +        "PublicDescription": "Counts architecturally executed conditional branch instructions."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/spe.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/spe.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/spe.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/spe.json
 new file mode 100644
 index 000000000000..ca0217fa4681
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/spe.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/spe.json
 @@ -0,0 +1,42 @@
 +[
 +    {
@@ -2148,11 +2147,11 @@ index 000000000000..ca0217fa4681
 +        "PublicDescription": "Counts statistical profiling samples taken which are exceeding minimum latency set by operation latency filter constraints."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/spec_operation.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/spec_operation.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/spec_operation.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/spec_operation.json
 new file mode 100644
 index 000000000000..b8c4f8c0d08b
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/spec_operation.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/spec_operation.json
 @@ -0,0 +1,216 @@
 +[
 +    {
@@ -2370,11 +2369,11 @@ index 000000000000..b8c4f8c0d08b
 +        "PublicDescription": "The counter counts each speculatively executed operation counted by INST_SPEC that is classified as an\nAdvanced SIMD, scalable vector extension, or scalable matrix extension operation.\n\nSee ASE_SVE_INST_SPEC and SME_INST_SPEC for these classifications"
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/stall.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/stall.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/stall.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/stall.json
 new file mode 100644
 index 000000000000..fee8c93817e0
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/stall.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/stall.json
 @@ -0,0 +1,224 @@
 +[
 +    {
@@ -2600,11 +2599,11 @@ index 000000000000..fee8c93817e0
 +        "PublicDescription": "Counts cycles when backend is stalled even when operations are available from the frontend but at least one is not ready to be sent to the backend because no rename register is available."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/sve.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/sve.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/sve.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/sve.json
 new file mode 100644
 index 000000000000..8cd52f60ea8b
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/sve.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/sve.json
 @@ -0,0 +1,84 @@
 +[
 +    {
@@ -2690,11 +2689,11 @@ index 000000000000..8cd52f60ea8b
 +        "PublicDescription": "Counts speculatively executed Advanced SIMD or SVE integer operations with the largest data type a 64-bit integer."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/tlb.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/tlb.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/tlb.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/tlb.json
 new file mode 100644
 index 000000000000..8be7e0d15013
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/tlb.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/tlb.json
 @@ -0,0 +1,160 @@
 +[
 +    {
@@ -2856,11 +2855,11 @@ index 000000000000..8be7e0d15013
 +        "PublicDescription": "Counts number of instruction translation table walks caused by a miss in the L2 TLB and yielding a page descriptor at level 3 of the translation. Translation table walks that end up taking a translation fault are not counted, as the page size would be undefined in that case. In this family, this is equal to ITLB_WALK_SMALL event. Note that partial translations that cause a translation table walk are also counted. Also note that this event does not count walks triggered by TLB maintenance operations."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/trace.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/trace.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/trace.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/trace.json
 new file mode 100644
 index 000000000000..98f6fabfebc7
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/trace.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/trace.json
 @@ -0,0 +1,38 @@
 +[
 +    {
@@ -2900,58 +2899,18 @@ index 000000000000..98f6fabfebc7
 +        "PublicDescription": "This event is generated each time an event is signaled on CTI output trigger 7."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/common-and-microarch.json b/tools/perf/pmu-events/arch/arm64/common-and-microarch.json
-index 11ba6eebb9e8..7de03c268f13 100644
---- a/tools/perf/pmu-events/arch/arm64/common-and-microarch.json
-+++ b/tools/perf/pmu-events/arch/arm64/common-and-microarch.json
-@@ -1562,6 +1562,11 @@
-         "EventName": "L2D_CACHE_REFILL_PRFM",
-         "BriefDescription": "Level 2 data cache refill, software preload"
-     },
-+    {
-+        "EventCode": "0x814F",
-+        "EventName": "L2I_CACHE_REFILL_PRFM",
-+        "BriefDescription": "Level 2 instruction cache refill, software preload"
-+    },
-     {
-         "EventCode": "0x8150",
-         "EventName": "L3D_CACHE_RW",
-@@ -1907,6 +1912,11 @@
-         "EventName": "DSNP_HIT_FAR_RW",
-         "BriefDescription": "Snoop hit in far cache, demand data access"
-     },
-+    {
-+        "EventCode": "0x81A4",
-+        "EventName": "DSNP_HIT_HWPRF",
-+        "BriefDescription": "Snoop hit, hardware data prefetch"
-+    },
-     {
-         "EventCode": "0x81B4",
-         "EventName": "DSNP_HIT",
-@@ -2072,6 +2082,11 @@
-         "EventName": "L1I_CACHE_HIT_PRFM",
-         "BriefDescription": "Level 1 instruction cache software preload hit"
-     },
-+    {
-+        "EventCode": "0x8209",
-+        "EventName": "L2I_CACHE_HIT_PRFM",
-+        "BriefDescription": "Level 2 instruction cache software preload hit"
-+    },
-     {
-         "EventCode": "0x820D",
-         "EventName": "L2D_CACHE_HIT_PRFM",
 diff --git a/tools/perf/pmu-events/arch/arm64/mapfile.csv b/tools/perf/pmu-events/arch/arm64/mapfile.csv
-index 8d7a56a5c424..6375c60de797 100644
+index 6375c60de797..7be589993034 100644
 --- a/tools/perf/pmu-events/arch/arm64/mapfile.csv
 +++ b/tools/perf/pmu-events/arch/arm64/mapfile.csv
-@@ -42,6 +42,7 @@
+@@ -41,6 +41,7 @@
+ 0x00000000410fd870,v1,arm/neoverse-n3,core
  0x00000000410fd8a0,v1,arm/c1-nano,core
  0x00000000410fd8b0,v1,arm/c1-pro,core
++0x00000000410fd8c0,v1,arm/c1-ultra,core
  0x00000000410fd8e0,v1,arm/neoverse-n3,core
-+0x00000000410fd900,v1,arm/c1-premium,core
+ 0x00000000410fd900,v1,arm/c1-premium,core
  0x00000000420f5160,v1,cavium/thunderx2,core
- 0x00000000430f0af0,v1,cavium/thunderx2,core
- 0x00000000460f0010,v1,fujitsu/a64fx,core
 
 -- 
 2.43.0
