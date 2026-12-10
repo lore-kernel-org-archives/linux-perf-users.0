@@ -1,81 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796924436;
-	b=OxpREzq74xMQrrifTMyTWLS9lucZfX1CsxjYlzLExfGX35Tygbueatr3rpy4qliY4RfV
-	 UKDj2phmlC05o0r3M9Q2zxAEMonDhKycMdnsx5sARK7TI0Km/1YrGHMm/UCzqVOxlxqHY
-	 zmVrzHL202hSHn6LCwnLMTeAJqeQOxT41bAJaZMaZvoIX6BMOleo6Fd8Z4FtFnmpY5Kk7
-	 zHpdrpK8jJTHYJAO0rBU6CHfQgT/cEM2XIaQ3ItEKZlE5V/mAOx8sFElY7rHIPGp1QsPN
-	 sauFnWlmOzF3BnLKvp+lnBEWLnhQYFguoIzZJf1bQRmiNbtytvjbpDmhptd/XyuFICQ==
+	t=1796924440;
+	b=ppn4XlcXtMcAX31lUKUqoifzT+Q3ru3liTmVaLKQweYS3s8lDEH8RNAzdEtPnHfC+Vgc
+	 CqOrzLg6DPBECfoYmMpQrGNIt34twsHrYhdCRUZEURQqzq0koXWzMnZjSxx1UtjWIbh5D
+	 mh9NdO4TtXTXpYvXfQc2jJfuxJkamSQGeNxo3vMrnPVFDcUvVyd/NEHPHBUEQZvfyuLgO
+	 1+TVwPNMwQrb6RflVJH369fuAwWrJt9pV07OJPOlGQU4WDODsnKHosO+rs3A7LvUfqt3t
+	 NTABIr9osVmMbFYOgX1w1ZJAEh/t//PdSm82sAOq0u00xbh9Owm+vlf/QRDEie1kLug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924436;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=wO/eBIRx2y5YNzseDur19LwpzTYMZ35/061/7oiMGMI=;
-	b=dOBE0VQPbhE6Avgy7hOk9aDLyysJ8Xu45squ4yNjMWnIERn++/HU51wLJnTIaLKMOhFm
-	 dyW5ioSZAyzeID0FWB5yZUJ9TY4lBNgilIPbrnpxWb0cyqlMX+BhyKZFLeoIAXkJ0Cj3L
-	 2C4sxtpc+WwyncN2Q2muvR6Qvxfe0z2g3By+E2hw84rcaASBouoB+3fV70gsH8JTo1RN2
-	 /r+QVtdoKrcelLQvfoqD6HI+mLcIeBSew34ZKK1GQo/PosD2+8sHTEz8Efj6ggonHfH4X
-	 rZMPMlpYFBDfkNRrdfG+QnTy0UY9x5Vejl5iqV4DD2sBKwh9BHH9KjAEGJZiiTrmgOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924440;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=c9VDW5cirQqhDFKS7tiY5UnVA3U2WP7Qg/buigfczWE=;
+	b=Pa9MPB1ytptXrvXwih/CdvJ/RJ2Pxk4X3EomrYwnasCyLAtMWHjnw0NR3JfrVjofngNH
+	 0vKHu6snj5U3fUynbNfhMHcUGWKKQvZUdNQuIobYGaXBQqjr36OorSEi6m5tuG7aqa7Cp
+	 1fX2kiKZH4uwnXdPTq+SCUGmXvlZQr4899K6vfDszbnXKcDVmLtRQSmgUuTpb7dqMF1dU
+	 iVVPDmSK27KDOoOx4OyASkCtyLoS+dz6o/DzfYEYcStFNiSHORBa0A6PfL9v99JNAR0gp
+	 o6jChpDjhti9/96T0CzhkELKutGqO9XLvYlR0ZLJWIjjXO1DMhI5/SZwlC7XLd7sdiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=MrF9dAvO;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=meVY9xnO;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fMattGSU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 670B4606A31D;
-	Thu, 10 Dec 2026 17:40:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 670B4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3D4606A325
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 17:40:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=MrF9dAvO;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=meVY9xnO
-From: Nam Cao <namcao@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796924432;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wO/eBIRx2y5YNzseDur19LwpzTYMZ35/061/7oiMGMI=;
-	b=MrF9dAvOgOdXb3pysws9zG5At4t4p29OOEYWmHikckw49R/yirQFZq9meG5E4Jna5EeE0I
-	Swhp240NWWIVVWXGW8xiRCXnQzxdZuB6vmvYtR7yS8PZ++YdSxx8hnN4AzunQ5wTb5+Iw6
-	gIsfv1jUM4PCvEy2X906Eh+DrOKS6g1h7JROR/LjHKjbr+WGgLnHlCU7202b1iXGV+fKXM
-	KdX65sMH1newApBsA6mQBUCXUt9PP7vC2n/r9JEQxqyNqVF2dVmaA9igGr+dEr7UgnOaQv
-	5yuey6aYYTNacpbQWsDOSAiPtJ2zNl9Id5dGNY5PJvjaD/HpuFog6mXp2sOGYQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796924432;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wO/eBIRx2y5YNzseDur19LwpzTYMZ35/061/7oiMGMI=;
-	b=meVY9xnOd4Xc2sQU13ev1a8H84US3VNr1KvHWLlj+tOYFOgMiOygeqdqgQzK+fBplLOhGw
-	nUbJ6WbJfoz7L8Bw==
-To: Dave Hansen <dave.hansen@intel.com>, Steven Rostedt
- <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, Mathieu
- Desnoyers <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org,
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim
- <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Alexander
- Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa
- <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, David
- Hildenbrand <david@kernel.org>, "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon
- <will@kernel.org>, Justinien Bouron <jbouron@amazon.com>, Balbir Singh
- <balbirs@nvidia.com>
-Subject: Re: [PATCH v2 4/4] mm: Generalize page fault trace points
-In-Reply-To: <70c10e69-cd2f-4d33-ac16-08b5aee8ef6c@intel.com>
-References: <cover.1796911662.git.namcao@linutronix.de>
- <3b14a1e19d418ecbb9ffe01c45f7b638bf374727.1796911662.git.namcao@linutronix.de>
- <70c10e69-cd2f-4d33-ac16-08b5aee8ef6c@intel.com>
-Date: Thu, 10 Dec 2026 18:40:29 +0100
-Message-ID: <8733s5t4oi.fsf@yellow.woof>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fMattGSU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4850E1F0092B;
+	Thu, 10 Dec 2026 17:40:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796924439;
+	bh=c9VDW5cirQqhDFKS7tiY5UnVA3U2WP7Qg/buigfczWE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=fMattGSUyHo5so4pSus97xx5as6zl8vXsI4BE3kaqxeTfq9swSAkWUCLA7IFHorNZ
+	 LVtqv+nE8l8OkHgeHjtPF0VduqG9q9XaqFCFIUluEDLC/JrfwuT8EXEQAvFCJOmRrQ
+	 SgI6FlU9OuQhtxY9rW1hbxVMv2nu5ORCjzhKkR1v4BRyoNAcRTXEU2fl0yAd4xtkll
+	 KZWHJE8brlXEXS9PUsGUzhLAu/ZiC+dcSHUypV6ag5bsOGsfOEii7mZD1ilQNFZU7V
+	 n7ET7SMdlrcN6R9M8pf9ap5CVeXSrpvesXBwpf2P50buIaGVmH7+IT/ECQ6dZYf4fa
+	 30gwWfYKM7Lfg==
+From: Arnaldo Carvalho de Melo <acme@kernel.org>
+To: Namhyung Kim <namhyung@kernel.org>
+Cc: Ingo Molnar <mingo@kernel.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	James Clark <james.clark@linaro.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Clark Williams <williams@redhat.com>,
+	linux-perf-users@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Athira Rajeev <atrajeev@linux.ibm.com>
+Subject: [PATCH v4 9/9] perf tests: Check perf list options
+Date: Thu, 10 Dec 2026 14:39:49 -0300
+Message-ID: <20261210173949.23322-10-acme@kernel.org>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261210173949.23322-1-acme@kernel.org>
+References: <20261210173949.23322-1-acme@kernel.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -85,53 +66,177 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-Dave Hansen <dave.hansen@intel.com> writes:
-> On 12/10/26 06:31, Nam Cao wrote:
->> This slightly changes the tracepoints' semantic. For instance, before, the
->> tracepoints are also triggered on erroneous faults; now they are only
->> triggered for successfully-resolved faults. But it is unlikely that anyone
->> cares about that.
->
-> I *really* care about these.
->
-> This means that if the architecture code screws up, we can't see it on
-> traces any more. Things like errata handling, spurious faults, or wild
-> user accesses no longer get caught by tracing.
->
-> To me, an an architecture maintainer, that's basically all the good
-> stuff. It's exactly what I need tracing *for*. I need tracing as close
-> as possible to the hardware event delivery.
->
-> I can't tell you how many times I've used this mechanism and the
-> *current* (before this patch) tracepoint placement to find and fix
-> things.
->
-> I guess we can go back and add a new tracepoint to replace the
-> old one of this goes in.
+From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-There is plan to add tracepoints for exceptions entry & exit. I trust
-that will satisfy your use case?
-https://lore.kernel.org/lkml/87o6avj02k.fsf@yellow.woof/
+Verify that --unit restricts the listing to the events of one PMU, that
+--details prints event encodings the default listing omits, and that
+--deprecated is a superset of the default listing.
 
-> I applaud moving things in to common code. The intent here is great. But
-> the implementation and impact makes me sad. IMNHO, this is a sign that
-> there is too much arch-specific code between hardware event delivery and
-> the core mm code.
->
-> The current structure is backwards:
->
-> 	#PF => arch_page_fault() => handle_mm_fault()
->
-> It needs to be:
->
-> 	#PF => handle_mm_fault() => arch_page_fault_bits()
->
-> Or at least a _very_ thin arch-specific wrapper that gets to
-> handle_mm_fault() as quickly as possible.
+Capture the plain listing, the deprecated listing and the plain
+listing again back to back, and require only the lines present in
+both plain captures to appear in the deprecated listing, so a
+tracepoint or DRM client that appears or disappears between the
+captures is not reported as lost by --deprecated.  The python setup
+for the JSON subtest now runs in a subshell, so only that subtest is
+skipped when python is missing.  A failed capture fails the options
+subtest instead of skipping it, and the script exits 2 when every
+subtest skips, so the harness reports TEST_SKIP rather than a pass.
 
-I am not brave enough for that and I will leave it for the MM folks to
-discuss :D
+Reviewed-by: Athira Rajeev <atrajeev@linux.ibm.com>
+Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+---
+ tools/perf/tests/shell/list.sh | 120 ++++++++++++++++++++++++++++++++-
+ 1 file changed, 117 insertions(+), 3 deletions(-)
 
-Nam
+diff --git a/tools/perf/tests/shell/list.sh b/tools/perf/tests/shell/list.sh
+index d4a0b04154d636f0..04952a6dbb43592e 100755
+--- a/tools/perf/tests/shell/list.sh
++++ b/tools/perf/tests/shell/list.sh
+@@ -5,12 +5,17 @@
+ set -e
+ 
+ shelldir=$(dirname "$0")
+-. "${shelldir}"/lib/setup_python.sh
+ 
+ list_output=$(mktemp /tmp/__perf_test.list_output.json.XXXXX)
++list_options_dir=""
++nr_passed=0
++nr_skipped=0
+ 
+ cleanup() {
+   rm -f "${list_output}"
++  if [ -n "${list_options_dir}" ]; then
++    rm -rf "${list_options_dir}"
++  fi
+ 
+   trap - EXIT TERM INT
+ }
+@@ -26,11 +31,120 @@ test_list_json() {
+   # Generate perf list json output into list_output file.
+   perf list -j -o "${list_output}"
+   # Validate the json using python, redirect the json copy to /dev/null as
+-  # otherwise the test may block writing to stdout.
+-  $PYTHON -m json.tool "${list_output}" /dev/null
++  # otherwise the test may block writing to stdout.  The python setup
++  # exits with 2 when python is missing, so run it in a subshell: only
++  # this subtest needs python.
++  local rc=0
++  ( . "${shelldir}"/lib/setup_python.sh; $PYTHON -m json.tool "${list_output}" /dev/null ) || rc=$?
++  if [ "${rc}" -eq 2 ]; then
++    echo "[Skip] json: python not available"
++    nr_skipped=$((nr_skipped + 1))
++    return 0
++  fi
++  if [ "${rc}" -ne 0 ]; then
++    return "${rc}"
++  fi
++  nr_passed=$((nr_passed + 1))
+   echo "Json output test [Success]"
+ }
+ 
++test_list_options() {
++  echo "Check perf list options"
++  local dir="${list_options_dir}"
++  local plain unit details deprecated
++
++  if [ -z "${dir}" ]; then
++    dir=$(mktemp -d /tmp/__perf_test.list_options.XXXXXX)
++    list_options_dir="${dir}"
++  fi
++  plain="${dir}/plain.txt"
++  unit="${dir}/unit.txt"
++  details="${dir}/details.txt"
++  deprecated="${dir}/deprecated.txt"
++
++  # Capture the plain listing, the deprecated listing and the plain
++  # listing again, back to back and before the other checks: dynamic
++  # events (probe tracepoints, DRM clients) can appear or disappear
++  # while other tests run in parallel, and a plain-only line would
++  # then look like --deprecated lost events.  Only lines present in
++  # both plain captures are required in the deprecated listing, so
++  # an event that appears or disappears between the captures is not
++  # reported as lost by --deprecated.
++  if ! perf list --no-desc > "${plain}" 2>/dev/null; then
++    echo "[Fail] list: perf list failed"
++    return 1
++  fi
++  if [ ! -s "${plain}" ]; then
++    echo "[Skip] list: perf list produced no events"
++    nr_skipped=$((nr_skipped + 1))
++    return 0
++  fi
++  perf list --no-desc --deprecated > "${deprecated}" 2>/dev/null ||
++    { echo "[Fail] list: perf list --deprecated failed"; return 1; }
++  if ! perf list --no-desc > "${dir}/plain2.txt" 2>/dev/null ||
++     [ ! -s "${dir}/plain2.txt" ]; then
++    echo "[Fail] list: perf list failed"
++    return 1
++  fi
++
++  sed '/^$/d' "${plain}" | sort > "${dir}/plain.sorted"
++  sed '/^$/d' "${dir}/plain2.txt" | sort > "${dir}/plain2.sorted"
++  sed '/^$/d' "${deprecated}" | sort > "${dir}/deprecated.sorted"
++
++  comm -12 "${dir}/plain.sorted" "${dir}/plain2.sorted" > "${dir}/plain_both.sorted"
++
++  if comm -23 "${dir}/plain_both.sorted" "${dir}/deprecated.sorted" | grep -q .; then
++    echo "[Fail] list: --deprecated lost events from the default listing"
++    comm -23 "${dir}/plain_both.sorted" "${dir}/deprecated.sorted" | head -5
++    return 1
++  fi
++
++  # --unit lists a single PMU.  The software PMU is part of perf, so
++  # it is available on every architecture.
++  if ! perf list --unit software > "${unit}" 2>/dev/null; then
++    echo "[Fail] list: perf list --unit software failed"
++    return 1
++  fi
++  if ! grep -qx '  task-clock' "${unit}"; then
++    echo "[Fail] list: task-clock is not listed for the software PMU"
++    return 1
++  fi
++  if grep 'Unit: ' "${unit}" | grep -qv 'Unit: software'; then
++    echo "[Fail] list: --unit software printed an event from another unit"
++    return 1
++  fi
++
++  # --details prints the encoding used internally by each event, which
++  # the default listing does not show.  task-clock is a software event
++  # built into perf, so its encoding is seen on every architecture.
++  perf list --details > "${details}" 2>/dev/null ||
++    { echo "[Fail] list: perf list --details failed"; return 1; }
++
++  if ! grep -qx '        software/config=1/' "${details}"; then
++    echo "[Fail] list: --details did not print the task-clock encoding"
++    return 1
++  fi
++  if grep -qF '        software/config=1/' "${plain}"; then
++    echo "[Fail] list: the default listing printed event details"
++    return 1
++  fi
++  if ! grep -qx '  task-clock' "${plain}"; then
++    echo "[Fail] list: task-clock is missing from the default listing"
++    return 1
++  fi
++
++  if ! comm -13 "${dir}/plain_both.sorted" "${dir}/deprecated.sorted" | grep -q .; then
++    echo "list: note: no deprecated events on this system"
++  fi
++
++  nr_passed=$((nr_passed + 1))
++  echo "Check perf list options [Success]"
++}
++
++test_list_options
+ test_list_json
+ cleanup
++if [ "${nr_passed}" -eq 0 ] && [ "${nr_skipped}" -gt 0 ]; then
++  exit 2
++fi
+ exit 0
+-- 
+2.56.0
+
