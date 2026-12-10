@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796888970;
-	b=kbBiTgiAyATlwZECzd+7UXb1lZmzjQbbXPmq0LQndtFuvddIFMYonDONfl/g78UbobFh
-	 VF1Mip7cxEUrr8Z+aXAq3uIzAE5szOkdM2mlyZthHhbZ25+DDWVc1RCjTv+uusjxAWVUq
-	 cUbcAoA7JxaZ8+KPtsOVU8edsLqmNMd1iYPHmfSbwChcks05KicovgukmoDTWzKCT99zg
-	 f0a3shW+GAgFatUptVoQVLpFL46oZOdj7vSKu0tvZ38I1Vl66jYpgRxqvJYzFV1dAfdxD
-	 mJ+HgJY/T/p13o0uixy7V2s3eiOtSoKH/W42zzLHbQjHsMn4G8tjptigjDjdlX44qBQ==
+	t=1796888971;
+	b=o8xQt+ehKaw6/+a3WjaPu18+jHMvokjtw1XtUSSD4udsWNi+0kqjtuMSO9JiPsPnAoVj
+	 BNewwkvFYCZP/x76tNCqkGBTrd5uJ1xhyyW2DMsVOZCMeBKQodeJNpSHGRTriqr3vMSqb
+	 Hd1P+Ob/G1BT6iBwaBbCb3czUefSL4n0us+qtIsKvrrTrZySfKOPFX0AH+B1uHPkMvVBn
+	 2FTvTeW4PPMppfAYnqsGhSSJGou9viSdkO4HucHGTIGEKSvWSGMre5Sn31Ua2rnRq3nZ7
+	 /EgyVvocAzniZrvagWiqerse3khNl+JJiQj6fq4Ls+fvcLjh3OXSiGntAuQIhR2HiwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888970;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796888971;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MtzpxE9/u6zvBQgnOcco7stPCndtFn1u+Qo+XGlh6yI=;
-	b=OhgW3jv6piBUC87lbzyPlXy2uY9gPsN7L5haplV2tmzbh3y7mvM3UvNzs5vx1ZsC9AsR
-	 6o30BiP4SakXQSuIUU8nFHrd96xYAjLgWF6ElBCmIlkgW0zIMJ1twqqfabk7k2WrxGZc5
-	 K5JdhZVfwHudN9+opgbTGviXvWOS0hSkfdpFR2QsNcmWiQ8FzKdJAjtPqpWZ3HLoK0lcy
-	 JqtrKEizrRS+QzjcvdJrE5nROdO0qQmPAM0nVVuv+i9/2rTlGA+0Or3JLadWLY6Hf2c0o
-	 geECjAGvzFDRMBB0LoD8hEOVtGGno+5R3qGOb+hO9ocy6m0MI2FAN81p8pCpODGZkrA==
+	bh=PCJrbMJ2o0au0d6ns7wR1E8XZddix2ExL6pm1qHgB2k=;
+	b=GLUTaWiGHKp46wromhNUSxai5imH/m0dlagcuZeXfq6ppXbc+4q0V9FUfcYRKu+2eNYE
+	 0WUOAegqN9RVf/d5oSzoolx7lMaQjMARQdvyEn9AG1gFbmusM/h4nOJ985llnn6auM8uA
+	 jUPg1O0tvdkrKXCGkL266gz0mGEV2r6zKLQUVcOj3kB4jYWagciJ/X2n62DFsGQpL4Tgl
+	 joJizYk3iCr3ggIrKuyPGxfGVjPF1wy+emnbdG2XinYQI7+Y7H5XlOuCrF/XbJvBUeosR
+	 J12wnVm2I1Xt5ofIBh9B8JY1zBZWlnt2I68Ati2tcvJ8t2hrSXRVelWs4Yk9PZTSihw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OY4SvTAG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8t1avPq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2815C606A331;
-	Thu, 10 Dec 2026 07:49:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1FE4606A6B3;
+	Thu, 10 Dec 2026 07:49:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OY4SvTAG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 723641F00A06;
-	Thu, 10 Dec 2026 07:49:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8t1avPq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20AD71F00A11;
+	Thu, 10 Dec 2026 07:49:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796888969;
-	bh=MtzpxE9/u6zvBQgnOcco7stPCndtFn1u+Qo+XGlh6yI=;
+	s=k20260515; t=1796888971;
+	bh=PCJrbMJ2o0au0d6ns7wR1E8XZddix2ExL6pm1qHgB2k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OY4SvTAG1ALpxgLdmcswYLqCVFKOxkWIP2Q1VCOjvP0ZNnBGIN6PhjiJj564tLOK0
-	 OWNxqqQh4MkKdjM9lmEJAr+MIbMaEoYU7111nxbwz3tMjraR0dzwLbF7cbeS9CPCwz
-	 jTPEU6zBdQX/XbKvbUEVdAEQ79+lLc/jbyHahJsS8UCMZB9oqDtyf7heJjHbETs4o/
-	 IoTdTFgznL6b6GqIQY6tECJIkdM90N/7MP0b60KeoUNezqWeiYanlHiME8QIOehk4x
-	 rmeAnMbkszoU8ubin3EVmGv/UiJLZkHY+z1WEWum1K5ihIrlyNjpBnjizf71L87Ili
-	 mY9liOSt4bdXQ==
+	b=M8t1avPqGOTPjj/dKFueQ2U+QjD4+GMKpARAZUvhCPTnxIkR70Fszyw2J32pL0xQY
+	 z0B5D+Ag/4MtYb3FVORAwTAZ1wWx4A5NG+Z/VTuowNTT1EfzORhSLDRFS4XQj41De1
+	 zhyroP0o6OKA5BqB89YaLijDNVelo29dE3fqi8tQXicBTNsEgPMr/ZMU2ZeSQmQUOS
+	 qISBDHqWZhVoU0t9FlQfKfWnTZaZ/2lKM7w9/8XZs77344Wyn7bA5qMXrlQaKJGM1R
+	 /nx09Q19Nr4/xiJZEkzVgqOF8Pyv78fa8/tFxo40nANlIrjhDVEmBN/n+SfBnDF+Kk
+	 w7PvZOBEFVPAw==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v2 04/26] perf dso: Use rw_semaphore for dso_data locking
-Date: Wed,  9 Dec 2026 23:49:04 -0800
-Message-ID: <20261210074926.84472-5-namhyung@kernel.org>
+Subject: [PATCH v2 05/26] perf dso: Add dso__data_status() helper
+Date: Wed,  9 Dec 2026 23:49:05 -0800
+Message-ID: <20261210074926.84472-6-namhyung@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210074926.84472-1-namhyung@kernel.org>
 References: <20261210074926.84472-1-namhyung@kernel.org>
@@ -67,124 +67,107 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a dedicated struct rw_semaphore lock to struct dso_data and use it
-instead of dso__lock(dso) in dso_cache__free() and dso_cache__insert(),
-and add down_read()/up_read() around __dso_cache__find().
-
-Unlike mutex_lock(), rw_semaphore skips pthread locking when
-perf_singlethreaded is true and allows concurrent readers in
-multi-threaded mode without contending with dso__lock(dso).
+Add dso__data_status() helper taking enum dso_binary_type and convert
+callers from accessing dso__data(dso)->status directly, passing
+dso__binary_type(dso) before map__load().  This prepares for supporting
+per-binary-type data caches without prematurely latching bintype_searched
+before symbol loading.
 
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+Tested-by: Alireza Haghdoost <haghdoost@uber.com>
 ---
- tools/perf/util/dso.c | 22 ++++++++++++++--------
- tools/perf/util/dso.h |  2 ++
- 2 files changed, 16 insertions(+), 8 deletions(-)
+ tools/perf/builtin-script.c | 2 +-
+ tools/perf/util/cs-etm.c    | 2 +-
+ tools/perf/util/dso.c       | 6 ++++++
+ tools/perf/util/dso.h       | 2 ++
+ tools/perf/util/intel-pt.c  | 2 +-
+ tools/perf/util/thread.c    | 4 +++-
+ 6 files changed, 14 insertions(+), 4 deletions(-)
 
+diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
+index 88aaf9cfd132a7aa..0cb78630fe2e1d59 100644
+--- a/tools/perf/builtin-script.c
++++ b/tools/perf/builtin-script.c
+@@ -1220,7 +1220,7 @@ static int grab_bb(u8 *buffer, u64 start, u64 end,
+ 		pr_debug("\tcannot resolve %" PRIx64 "-%" PRIx64 "\n", start, end);
+ 		goto out;
+ 	}
+-	if (dso__data(dso)->status == DSO_DATA_STATUS_ERROR) {
++	if (dso__data_status(dso, dso__binary_type(dso)) == DSO_DATA_STATUS_ERROR) {
+ 		pr_debug("\tcannot resolve %" PRIx64 "-%" PRIx64 "\n", start, end);
+ 		goto out;
+ 	}
+diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
+index a75b550f12677c40..ebe69e107777236b 100644
+--- a/tools/perf/util/cs-etm.c
++++ b/tools/perf/util/cs-etm.c
+@@ -1197,7 +1197,7 @@ static u32 __cs_etm__mem_access(struct cs_etm_queue *etmq,
+ 	if (!dso)
+ 		goto out;
+ 
+-	if (dso__data(dso)->status == DSO_DATA_STATUS_ERROR &&
++	if (dso__data_status(dso, dso__binary_type(dso)) == DSO_DATA_STATUS_ERROR &&
+ 	    dso__data_status_seen(dso, DSO_DATA_STATUS_SEEN_ITRACE))
+ 		goto out;
+ 
 diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index 820bf3687bc6cabd..8afd619d04dea4c1 100644
+index 8afd619d04dea4c1..106adc85cb63d512 100644
 --- a/tools/perf/util/dso.c
 +++ b/tools/perf/util/dso.c
-@@ -1104,9 +1104,10 @@ static void
- dso_cache__free(struct dso *dso)
+@@ -1052,6 +1052,12 @@ bool dso__data_status_seen(struct dso *dso, enum dso_data_status_seen by)
+ 	return false;
+ }
+ 
++enum dso_data_status dso__data_status(struct dso *dso,
++				      enum dso_binary_type type __maybe_unused)
++{
++	return dso__data(dso)->status;
++}
++
+ #ifdef HAVE_LIBBPF_SUPPORT
+ static ssize_t bpf_read(struct dso *dso, u64 offset, char *data)
  {
- 	struct rb_root *root = &dso__data(dso)->cache;
--	struct rb_node *next = rb_first(root);
-+	struct rb_node *next;
- 
--	mutex_lock(dso__lock(dso));
-+	down_write(&dso__data(dso)->lock);
-+	next = rb_first(root);
- 	while (next) {
- 		struct dso_cache *cache;
- 
-@@ -1115,7 +1116,7 @@ dso_cache__free(struct dso *dso)
- 		rb_erase(&cache->rb_node, root);
- 		free(cache);
- 	}
--	mutex_unlock(dso__lock(dso));
-+	up_write(&dso__data(dso)->lock);
- }
- 
- static struct dso_cache *__dso_cache__find(struct dso *dso, u64 offset)
-@@ -1125,6 +1126,7 @@ static struct dso_cache *__dso_cache__find(struct dso *dso, u64 offset)
- 	const struct rb_node *parent = NULL;
- 	struct dso_cache *cache;
- 
-+	down_read(&dso__data(dso)->lock);
- 	while (*p != NULL) {
- 		u64 end;
- 
-@@ -1137,10 +1139,12 @@ static struct dso_cache *__dso_cache__find(struct dso *dso, u64 offset)
- 		else if (offset >= end)
- 			p = &(*p)->rb_right;
- 		else
--			return cache;
-+			goto out;
- 	}
--
--	return NULL;
-+	cache = NULL;
-+out:
-+	up_read(&dso__data(dso)->lock);
-+	return cache;
- }
- 
- static struct dso_cache *
-@@ -1152,7 +1156,7 @@ dso_cache__insert(struct dso *dso, struct dso_cache *new)
- 	struct dso_cache *cache;
- 	u64 offset = new->offset;
- 
--	mutex_lock(dso__lock(dso));
-+	down_write(&dso__data(dso)->lock);
- 	while (*p != NULL) {
- 		u64 end;
- 
-@@ -1173,7 +1177,7 @@ dso_cache__insert(struct dso *dso, struct dso_cache *new)
- 
- 	cache = NULL;
- out:
--	mutex_unlock(dso__lock(dso));
-+	up_write(&dso__data(dso)->lock);
- 	return cache;
- }
- 
-@@ -1897,6 +1901,7 @@ struct dso *dso__new_id(const char *name, const struct dso_id *id)
- 		mutex_init(&dso->lock);
- 		refcount_set(&dso->refcnt, 1);
- 		data = &dso->data;
-+		init_rwsem(&data->lock);
- 		data->cache = RB_ROOT;
- 		data->fd = -1;
- 		data->status = DSO_DATA_STATUS_UNKNOWN;
-@@ -1935,6 +1940,7 @@ void dso__delete(struct dso *dso)
- 	dso__data_close(dso);
- 	auxtrace_cache__free(RC_CHK_ACCESS(dso)->auxtrace_cache);
- 	dso_cache__free(dso);
-+	exit_rwsem(&RC_CHK_ACCESS(dso)->data.lock);
- 	dso__free_a2l(dso);
- 	dso__free_a2l_libbfd(dso);
- 	dso__free_libdw(dso);
 diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-index 207e62dd86635659..dcd4c5c6cc3e7ea1 100644
+index dcd4c5c6cc3e7ea1..16581d7f2368ccbd 100644
 --- a/tools/perf/util/dso.h
 +++ b/tools/perf/util/dso.h
-@@ -13,6 +13,7 @@
- #include "build-id.h"
- #include "debuginfo.h"
- #include "mutex.h"
-+#include "rwsem.h"
- #include "symbol.h"
- #include <internal/rc_check.h>
+@@ -964,6 +964,8 @@ ssize_t dso__data_read_addr(struct dso *dso, struct map *map,
+ 			    struct machine *machine, u64 addr,
+ 			    u8 *data, ssize_t size);
+ bool dso__data_status_seen(struct dso *dso, enum dso_data_status_seen by);
++enum dso_data_status dso__data_status(struct dso *dso,
++				      enum dso_binary_type type);
+ ssize_t dso__data_write_cache_offs(struct dso *dso, struct machine *machine,
+ 				   u64 offset, const u8 *data, ssize_t size);
+ ssize_t dso__data_write_cache_addr(struct dso *dso, struct map *map,
+diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
+index 0543bb790b3801b9..95769d0fc8e5afb4 100644
+--- a/tools/perf/util/intel-pt.c
++++ b/tools/perf/util/intel-pt.c
+@@ -822,7 +822,7 @@ static int intel_pt_walk_next_insn(struct intel_pt_insn *intel_pt_insn,
+ 		}
+ 		dso = map__dso(al.map);
  
-@@ -303,6 +304,7 @@ struct dso_cache {
- };
+-		if (dso__data(dso)->status == DSO_DATA_STATUS_ERROR &&
++		if (dso__data_status(dso, dso__binary_type(dso)) == DSO_DATA_STATUS_ERROR &&
+ 		    dso__data_status_seen(dso, DSO_DATA_STATUS_SEEN_ITRACE)) {
+ 			ret = -ENOENT;
+ 			goto out_ret;
+diff --git a/tools/perf/util/thread.c b/tools/perf/util/thread.c
+index 8fa5fac9a8e7114f..59d16963510802d3 100644
+--- a/tools/perf/util/thread.c
++++ b/tools/perf/util/thread.c
+@@ -685,7 +685,9 @@ int thread__memcpy(struct thread *thread, struct machine *machine,
  
- struct dso_data {
-+	struct rw_semaphore lock;
- 	struct rb_root	 cache;
- 	struct list_head open_entry;
- 	int		 fd;
+ 	dso = map__dso(al.map);
+ 
+-	if (!dso || dso__data(dso)->status == DSO_DATA_STATUS_ERROR || map__load(al.map) < 0) {
++	if (!dso ||
++	    dso__data_status(dso, dso__binary_type(dso)) == DSO_DATA_STATUS_ERROR ||
++	    map__load(al.map) < 0) {
+ 		addr_location__exit(&al);
+ 		return -1;
+ 	}
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
