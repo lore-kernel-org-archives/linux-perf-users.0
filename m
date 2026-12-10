@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796888980;
-	b=ZGLQaTjoppZZaKpqSdzISrG4r3xl3zZdgaho7MUuVmtGb/4QDmHAdTMhJeuU43d0HY2y
-	 kT7r5c6HRx02mXhKC4qz/sCZ0CLL1k+iKbOgl0C9K/KMjWF22lMmvbEA+V8BMCajRxdoq
-	 X7SUJd4ozucM2XNxHzduyxeSkgjgCu9L6fXI0MvIbzDs+9kCY+bNykLV8Xj2yaQyyyTXB
-	 Ug9PaJmzJOqDZrXymZIqsVcunt/FYrJBliJ0KdNy269ZWc8JQVyDSyw01L3qr4ubFzLSs
-	 V5a5Sfcx+rXferIoi5ARnFFexUBKB3C4N82xpTCsC90pmbJvKgLLjPVJZ/O3DRSNuhQ==
+	t=1796888981;
+	b=GQwnXL9WDwPIY+elo/wbanfdGXoM7B3UiHRTsbuVQpWCYT8tiFUy6NVTfG5Nu8KuuJUB
+	 g/fr6o8SqxW+O3yg+v4ubz1oJHVyrDkEl9ekxUguqGCzAyJpe9pUPrSUsKdZwYST4sZBU
+	 IbBkdPkJ1qzobvD0DwDtHZH4Rsk1CUm2GGUWTfXWNZs+iTRp/xHDBPblk+4vzq2MuGQ7B
+	 +uq83Spe+GWKJsxeKh9tHVr8kEtrPwFMgLEs6SLXv32rcXb29VRCUI1QWaijk0OuiAyf6
+	 Ul6vZxErSqOL1rB8IafFOUjHs/NaWwlugUtSL6e4gcOnZYRRDZs/FbGW9iB4bg/+5RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888980;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796888981;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=nDWvIstCSxoBGqpOtxeNFjqSfDm+1AafzaDvnnKfHTw=;
-	b=YeKRsNgX7XixHhMfRB2I6SlvEeOyVv9GFy/SPg0SC8Se9jGjEnXio5ZeCR8kBDS0m/ju
-	 iHYEm5g6/kYmG2OLQnSMrsRdEiuleP0kty0O1IlH91sEaAz38FrTN2fudm33cdnlmbSBd
-	 fQegGG37foaCFPuQkfOyiFIkX0xJyQhNp8DLVKqwVbsnVA2Voj9APOR7G6imG0Y6l5f8S
-	 M/NaSpFTuf0ZBjryiowdgCw+Nl1y9oBUd85zB1swLZn2mayaVpU6AWc1/Z9m0lFAtamTe
-	 OJ+fgMzbduoiVg3/AwU4S2GaY7juoE3x75odXzFyx+opMrVmnu5FlSQSsOu/CHGadww==
+	bh=MVEZLtfQqR1LsE3z54Lpr7YLB7O/1qS2vExUq32u9yU=;
+	b=eerksOrTt3eEzQ1IE3KQ9CA46EDqCnps4WIi8dWByILJ60L2n+4mGpLj5Y7/VyaxVMNs
+	 OLE0pemfBSYEz7Sv5Dhuut4VLVc8hiT6gpjvNtFV3WS1Ehi4EJKK1j46M6SX7SCKE7uDJ
+	 3hjOjcAw/r43jbnjDe/YiVmv+AfhAJOJW1EHBSjeTA0QLBNoKgttplr6neQ1XntuS4vMw
+	 82OMNfeRR+2d11crbXBy1644XMPij9biDgqWMgZrmV1w3TbxjCxfbPK7KWI4rbXqwEK0B
+	 RCzGGxY9bDgLfo6sU1ExsdQodUh8SJSUnbaGkVLrkfSPEalPDCxjzHaEnvfPL7nU4yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=enlSk7HU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bx9BVUtf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDE04606A331;
-	Thu, 10 Dec 2026 07:49:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BBE8606A681;
+	Thu, 10 Dec 2026 07:49:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=enlSk7HU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 441221F00A17;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bx9BVUtf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C37521F00A07;
 	Thu, 10 Dec 2026 07:49:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796888980;
-	bh=nDWvIstCSxoBGqpOtxeNFjqSfDm+1AafzaDvnnKfHTw=;
+	s=k20260515; t=1796888981;
+	bh=MVEZLtfQqR1LsE3z54Lpr7YLB7O/1qS2vExUq32u9yU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=enlSk7HUQas5eokwpQIQzA826CeMLdXz1zlKllbbgVVUmwlvdDNFTGJ0NvpcelxL6
-	 w3TjDy0C36oG42FnlEu48R2PKROB2eO6tnIr2whHkRs60m8TXZqN7cyu1quFs8wcmI
-	 nuQiUR8rjUg+n/SUOAhIDdKUkbfXaFQV3/3qrt9PtEbmE4C5nvvcvSYwUcZj9X0gxF
-	 1k+R06V3J6KJrsBoP00ArYuhChCLvN+5cwtE78ciS4ny/cCGZR0/+3F2FKEc1WOI2n
-	 xKpDqIN5ZsCD5NHxKSrqA6joa4bknCJLFRKsy7iopL3MPwVVV6VHrpUT61WpDOvm15
-	 I/4EWR7MoLEUg==
+	b=bx9BVUtfGIq1f5Wga2H8DAQvg4DC1orhDVu43JjDtkhEGXnRZ6pZ8MY0YTZYRv8bC
+	 XNS9vwi5dqmsOegOOOHDN21JSIj8U3CK1zLchtTyFJ6G1tWS+sm4TAagfd51sOgWS2
+	 2K7mIPFf01ouE3i/qF2h20sn3SaEHtVLkH89Aco7FL6SIAkoJczP2EqakuedZYRPdd
+	 GbPAb1FgtZVrnxn3erHcZ0E5cQ4oK5G34KYLEPbF9nu3k/y57mioyrl6yvfymu+M1i
+	 3ALoKIo4VpmabDMOCehUMd2vPG4FcGeCusFUDuUl9+L44pubum/8dqeQ51RkXNt9Jz
+	 2Q37EFfsvkerw==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v2 22/26] perf dso: Add locked variants of dso__data_size() and dso__data_read_offset()
-Date: Wed,  9 Dec 2026 23:49:22 -0800
-Message-ID: <20261210074926.84472-23-namhyung@kernel.org>
+Subject: [PATCH v2 23/26] perf test: Lower RLIMIT_NOFILE before first lookup in lazy open_failed test
+Date: Wed,  9 Dec 2026 23:49:23 -0800
+Message-ID: <20261210074926.84472-24-namhyung@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210074926.84472-1-namhyung@kernel.org>
 References: <20261210074926.84472-1-namhyung@kernel.org>
@@ -67,304 +67,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With dso__lock(dso) ordered before dso__data_open_lock, callers that
-already hold dso__lock(dso) can use the DSO data cache directly as long
-as open_dso does not try to re-acquire dso__lock(dso).
-
-Add try_to_open_dso_locked(), thread a try_open callback through the
-internal DSO data size and cache I/O helpers, and expose
-dso__data_size_locked() and dso__data_read_offset_locked() for callers
-holding dso__lock(dso) (such as dso__load_symbol_names()).
+Lower RLIMIT_NOFILE before the first lazy symbol lookup in
+test__symbol_lazy_open_failed(), so the failure is exercised cleanly
+even when subsequent lookups keep the DSO data fd and page cached.
 
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+Tested-by: Alireza Haghdoost <haghdoost@uber.com>
 ---
- tools/perf/util/dso.c | 124 +++++++++++++++++++++++++++++++++---------
- tools/perf/util/dso.h |   7 +++
- 2 files changed, 106 insertions(+), 25 deletions(-)
+ tools/perf/tests/symbol-lazy.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index 0cc20f9dbba2994c..49b7fed34bf4f71d 100644
---- a/tools/perf/util/dso.c
-+++ b/tools/perf/util/dso.c
-@@ -1120,6 +1120,25 @@ static int set_open_status(struct dso *dso, struct dso_data_entry *entry, int fd
- 	return fd >= 0 ? 0 : fd;
- }
- 
-+typedef int (*try_open_fn)(struct dso *dso, struct machine *machine,
-+			   struct dso_data_entry *entry);
-+
-+static int try_to_open_dso_locked(struct dso *dso, struct machine *machine,
-+				  struct dso_data_entry *entry)
-+	__must_hold(dso__lock(dso))
-+	__must_hold(&dso__data_open_lock)
-+{
-+	struct dso_open_path path;
-+	int fd;
-+
-+	if (entry->fd >= 0)
-+		return 0;
-+
-+	dso__prepare_open_locked(dso, machine, entry->type, &path);
-+	fd = open_dso_path(dso, entry, &path);
-+	return set_open_status(dso, entry, fd);
-+}
-+
- static int try_to_open_dso(struct dso *dso, struct machine *machine,
- 			   struct dso_data_entry *entry)
- 	__must_hold(&dso__data_open_lock)
-@@ -1436,7 +1455,8 @@ static ssize_t dso_cache__memcpy(struct dso_cache *cache, u64 offset, u8 *data,
- }
- 
- static ssize_t file_read(struct dso *dso, struct machine *machine,
--			 struct dso_data_entry *entry, u64 offset, char *data)
-+			 struct dso_data_entry *entry, u64 offset, char *data,
-+			 try_open_fn try_open)
- {
- 	ssize_t ret;
- 
-@@ -1446,7 +1466,7 @@ static ssize_t file_read(struct dso *dso, struct machine *machine,
- 	 * entry->fd might be closed if other thread opened another
- 	 * file (dso) due to open file limit (RLIMIT_NOFILE).
- 	 */
--	ret = try_to_open_dso(dso, machine, entry);
-+	ret = try_open(dso, machine, entry);
- 	if (ret < 0)
+diff --git a/tools/perf/tests/symbol-lazy.c b/tools/perf/tests/symbol-lazy.c
+index 8bba54bf345b2835..08fb2fe1d8c751f3 100644
+--- a/tools/perf/tests/symbol-lazy.c
++++ b/tools/perf/tests/symbol-lazy.c
+@@ -292,8 +292,7 @@ static int test__symbol_lazy_open_failed(struct test_suite *test __maybe_unused,
+ 	symbol_conf.lazy_load_symbols = true;
+ 	if (lazy_fixture__init(&f, len, ARRAY_SIZE(len)))
  		goto out;
- 
-@@ -1459,7 +1479,8 @@ static ssize_t file_read(struct dso *dso, struct machine *machine,
- static struct dso_cache *dso_cache__populate(struct dso *dso,
- 					     struct machine *machine,
- 					     struct dso_data_entry *entry,
--					     u64 offset, ssize_t *ret)
-+					     u64 offset, ssize_t *ret,
-+					     try_open_fn try_open)
- {
- 	u64 cache_offset = offset & DSO__DATA_CACHE_MASK;
- 	struct dso_cache *cache;
-@@ -1478,7 +1499,8 @@ static struct dso_cache *dso_cache__populate(struct dso *dso,
- 	if (entry->type == DSO_BINARY_TYPE__OOL)
- 		*ret = DSO__DATA_CACHE_SIZE;
- 	else
--		*ret = file_read(dso, machine, entry, cache_offset, cache->data);
-+		*ret = file_read(dso, machine, entry, cache_offset, cache->data,
-+				 try_open);
- 
- 	if (*ret <= 0) {
- 		free(cache);
-@@ -1502,21 +1524,24 @@ static struct dso_cache *dso_cache__find(struct dso *dso,
- 					 struct machine *machine,
- 					 struct dso_data_entry *entry,
- 					 u64 offset,
--					 ssize_t *ret)
-+					 ssize_t *ret,
-+					 try_open_fn try_open)
- {
- 	struct dso_cache *cache = __dso_cache__find(dso, entry, offset);
- 
--	return cache ? cache : dso_cache__populate(dso, machine, entry, offset, ret);
-+	return cache ? cache : dso_cache__populate(dso, machine, entry, offset,
-+						   ret, try_open);
- }
- 
- static ssize_t dso_cache_io(struct dso *dso, struct machine *machine,
- 			    struct dso_data_entry *entry, u64 offset,
--			    u8 *data, ssize_t size, bool out)
-+			    u8 *data, ssize_t size, bool out,
-+			    try_open_fn try_open)
- {
- 	struct dso_cache *cache;
- 	ssize_t ret = 0;
- 
--	cache = dso_cache__find(dso, machine, entry, offset, &ret);
-+	cache = dso_cache__find(dso, machine, entry, offset, &ret, try_open);
- 	if (!cache)
- 		return ret;
- 
-@@ -1530,7 +1555,8 @@ static ssize_t dso_cache_io(struct dso *dso, struct machine *machine,
-  */
- static ssize_t cached_io(struct dso *dso, struct machine *machine,
- 			 struct dso_data_entry *entry, u64 offset,
--			 u8 *data, ssize_t size, bool out)
-+			 u8 *data, ssize_t size, bool out,
-+			 try_open_fn try_open)
- {
- 	ssize_t r = 0;
- 	u8 *p = data;
-@@ -1538,7 +1564,8 @@ static ssize_t cached_io(struct dso *dso, struct machine *machine,
- 	do {
- 		ssize_t ret;
- 
--		ret = dso_cache_io(dso, machine, entry, offset, p, size, out);
-+		ret = dso_cache_io(dso, machine, entry, offset, p, size, out,
-+				   try_open);
- 		if (ret < 0)
- 			return ret;
- 
-@@ -1560,7 +1587,8 @@ static ssize_t cached_io(struct dso *dso, struct machine *machine,
- 
- static int file_size(struct dso *dso, struct machine *machine,
- 		     enum dso_binary_type type,
--		     struct dso_data_entry **entry_out, u64 *size_out)
-+		     struct dso_data_entry **entry_out, u64 *size_out,
-+		     try_open_fn try_open)
- {
- 	int ret = 0;
- 	struct stat st;
-@@ -1596,7 +1624,7 @@ static int file_size(struct dso *dso, struct machine *machine,
- 	 * entry->fd might be closed if other thread opened another
- 	 * file (dso) due to open file limit (RLIMIT_NOFILE).
- 	 */
--	ret = try_to_open_dso(dso, machine, entry);
-+	ret = try_open(dso, machine, entry);
- 	if (ret < 0)
- 		goto out;
- 
-@@ -1622,7 +1650,7 @@ static int file_size(struct dso *dso, struct machine *machine,
- static int __dso__data_file_size(struct dso *dso, struct machine *machine,
- 				 enum dso_binary_type type,
- 				 struct dso_data_entry **entry_out,
--				 u64 *size_out)
-+				 u64 *size_out, try_open_fn try_open)
- {
- 	struct dso_data_entry *entry;
- 	u64 size = 0;
-@@ -1649,7 +1677,7 @@ static int __dso__data_file_size(struct dso *dso, struct machine *machine,
- 	if (type == DSO_BINARY_TYPE__BPF_PROG_INFO)
- 		return bpf_size(dso, type, entry_out, size_out);
- #endif
--	return file_size(dso, machine, type, entry_out, size_out);
-+	return file_size(dso, machine, type, entry_out, size_out, try_open);
- }
- 
- void dso__data_set_file_size(struct dso *dso, enum dso_binary_type type,
-@@ -1677,23 +1705,49 @@ off_t dso__data_size(struct dso *dso, struct machine *machine,
- 		     enum dso_binary_type type)
- {
- 	struct dso_data_entry *entry;
--	u64 size;
-+	u64 size = 0;
- 
--	if (__dso__data_file_size(dso, machine, type, &entry, &size))
-+	if (__dso__data_file_size(dso, machine, type, &entry, &size,
-+				  try_to_open_dso))
- 		return -1;
- 
- 	/* For now just estimate dso data size is close to file size */
- 	return size;
- }
- 
-+/**
-+ * dso__data_size_locked - Return dso data size with dso__lock() held
-+ * @dso: dso object
-+ * @machine: machine object
-+ * @type: binary type of DSO data file
-+ *
-+ * Same as dso__data_size(), for callers already holding dso__lock(@dso).
-+ *
-+ * Return: dso data size
-+ */
-+off_t dso__data_size_locked(struct dso *dso, struct machine *machine,
-+			    enum dso_binary_type type)
-+	__must_hold(dso__lock(dso))
-+{
-+	struct dso_data_entry *entry;
-+	u64 size = 0;
-+
-+	if (__dso__data_file_size(dso, machine, type, &entry, &size,
-+				  try_to_open_dso_locked))
-+		return -1;
-+
-+	return size;
-+}
-+
- static ssize_t data_read_write_offset(struct dso *dso, struct machine *machine,
- 				      enum dso_binary_type type, u64 offset,
--				      u8 *data, ssize_t size, bool out)
-+				      u8 *data, ssize_t size, bool out,
-+				      try_open_fn try_open)
- {
--	struct dso_data_entry *entry;
--	u64 fsize;
-+	struct dso_data_entry *entry = NULL;
-+	u64 fsize = 0;
- 
--	if (__dso__data_file_size(dso, machine, type, &entry, &fsize))
-+	if (__dso__data_file_size(dso, machine, type, &entry, &fsize, try_open))
- 		return -1;
- 
- 	/* Check the offset sanity. */
-@@ -1703,7 +1757,7 @@ static ssize_t data_read_write_offset(struct dso *dso, struct machine *machine,
- 	if (offset + size < offset)
- 		return -1;
- 
--	return cached_io(dso, machine, entry, offset, data, size, out);
-+	return cached_io(dso, machine, entry, offset, data, size, out, try_open);
- }
- 
- /**
-@@ -1722,8 +1776,28 @@ ssize_t dso__data_read_offset(struct dso *dso, struct machine *machine,
- 			      enum dso_binary_type type,
- 			      u64 offset, u8 *data, ssize_t size)
- {
--	return data_read_write_offset(dso, machine, type,
--				      offset, data, size, true);
-+	return data_read_write_offset(dso, machine, type, offset, data, size,
-+				      true, try_to_open_dso);
-+}
-+
-+/**
-+ * dso__data_read_offset_locked - Read data from dso file offset with dso__lock() held
-+ * @dso: dso object
-+ * @machine: machine object
-+ * @type: binary type of DSO data file
-+ * @offset: file offset
-+ * @data: buffer to store data
-+ * @size: size of the @data buffer
-+ *
-+ * Same as dso__data_read_offset(), for callers already holding dso__lock(@dso).
-+ */
-+ssize_t dso__data_read_offset_locked(struct dso *dso, struct machine *machine,
-+				     enum dso_binary_type type,
-+				     u64 offset, u8 *data, ssize_t size)
-+	__must_hold(dso__lock(dso))
-+{
-+	return data_read_write_offset(dso, machine, type, offset, data, size,
-+				      true, try_to_open_dso_locked);
- }
- 
- static enum dso_swap_type dso_swap_type__from_elf_data(unsigned char eidata)
-@@ -1909,8 +1983,8 @@ ssize_t dso__data_write_cache_offs(struct dso *dso, struct machine *machine,
- {
- 	u8 *data = (u8 *)data_in; /* cast away const to use same fns for r/w */
- 
--	return data_read_write_offset(dso, machine, type,
--				      offset, data, size, false);
-+	return data_read_write_offset(dso, machine, type, offset, data, size,
-+				      false, try_to_open_dso);
- }
- 
- /**
-diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-index 2385d6482a266b1d..90507d5f5620824b 100644
---- a/tools/perf/util/dso.h
-+++ b/tools/perf/util/dso.h
-@@ -948,9 +948,16 @@ void dso__data_close(struct dso *dso) __must_not_hold(&dso__data_open_lock);
- void dso__data_set_file_size(struct dso *dso, enum dso_binary_type type, u64 size);
- off_t dso__data_size(struct dso *dso, struct machine *machine,
- 		     enum dso_binary_type type);
-+off_t dso__data_size_locked(struct dso *dso, struct machine *machine,
-+			    enum dso_binary_type type)
-+	__must_hold(dso__lock(dso));
- ssize_t dso__data_read_offset(struct dso *dso, struct machine *machine,
- 			      enum dso_binary_type type,
- 			      u64 offset, u8 *data, ssize_t size);
-+ssize_t dso__data_read_offset_locked(struct dso *dso, struct machine *machine,
-+				     enum dso_binary_type type,
-+				     u64 offset, u8 *data, ssize_t size)
-+	__must_hold(dso__lock(dso));
- uint16_t dso__read_e_machine_endian(struct dso *optional_dso, int fd, uint32_t *e_flags,
- 				    bool *is_big_endian);
- static inline uint16_t dso__read_e_machine(struct dso *optional_dso, int fd, uint32_t *e_flags)
+-	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START);
+-	if (!lazy_symbol_ok(sym, &f, 0) || getrlimit(RLIMIT_NOFILE, &saved_limit))
++	if (getrlimit(RLIMIT_NOFILE, &saved_limit))
+ 		goto out_exit;
+ 	/* Lower the limit to the lowest free file descriptor, so open() fails. */
+ 	fd = open("/dev/null", O_RDONLY);
+@@ -304,11 +303,16 @@ static int test__symbol_lazy_open_failed(struct test_suite *test __maybe_unused,
+ 	limit.rlim_cur = fd;
+ 	if (setrlimit(RLIMIT_NOFILE, &limit))
+ 		goto out_exit;
+-	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START + LAZY_SYM_SIZE);
++	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START);
+ 	if (setrlimit(RLIMIT_NOFILE, &saved_limit))
+ 		goto out_exit;
+ 	if (sym) {
+-		pr_debug("name 1 read while no file could be opened: %s\n", sym->name);
++		pr_debug("name 0 read while no file could be opened: %s\n", sym->name);
++		goto out_exit;
++	}
++	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START + LAZY_SYM_SIZE);
++	if (!lazy_symbol_ok(sym, &f, 1)) {
++		pr_debug("name 1 not read after the file could be opened again\n");
+ 		goto out_exit;
+ 	}
+ 	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START + 2 * LAZY_SYM_SIZE);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
