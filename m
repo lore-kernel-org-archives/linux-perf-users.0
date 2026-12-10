@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921905;
-	b=if0WCGmZj93DdYFNtrhYTjoP4teqZRnaCPkvlP/7p6vIuSxKG1r0Fa5QTjHffuSaxojb
-	 nzqX5OpUvwwn5v10woDoc+nXNYaSsGdpqLwtz597oeFYXtE6fGD7Pj5CmT2M4Mt6u7Peg
-	 aChHbultjfmjvZ9BYvBACeZzntDIEq6VP5WQBZBCWh9qG/PrT4vSUYkhIgdO6xSjxaJJo
-	 yCyPrGaFP57eq+yw7QwUkMqDZK29iw36fBTYhGx6pW7Xe9idm2ATupVlIU4AZJRsuTz/m
-	 eubuGoTmHKtkUqqC51GCe6mxAXU4zpaAIXL+DMlwakBWV0jN5KvIlsKx7LKdr4Sly7A==
+	t=1796921933;
+	b=lzbk9iTAPvM19JIEgDG5ELsTiPcFbIxKcchdHoaat1V/E16cAH4oD+89LB1nJwUWIHBj
+	 zGolx8nf8YwrIEmKcGJiVuoEuVmITUBdApc1pGoPBBWoPOzGWZX/5Uh15d3//Tx7vRIoc
+	 yeUv2MoDE10aedq0Bc/CiclN3N6hHTptpkgF6iicDbnPj02Nbq6whZJGMJhf1sW7MPxUI
+	 8YHZNxx/oueA88Hj5KWJ7VA/ve8b+FH1gZQCSlEplbzYWerT3kLiqHfSAPKrcNU9DaSUX
+	 1mAiMaber7eMtGzZ0CtRgIGJd89vM4pDxOns0FeiyvmNCxSw0TsL20+WL+SoWNmBZyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921933;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=jtbc7L77960r3iIfFTngs4E7A1NJUiFN1c5zPumEuVU=;
-	b=1HzzaittMbGo6DgRq2BtZGAGD+Ku2m6BmAJiIncc8fyhqZgOKleUxmP1hEtZiaW7jFxI
-	 R3rutjhfmr9ukPQeg8W32Gizp3rGfycz2jJW+wZaxubDsMj0Dqztm+fr6QqYc0KMG1oOO
-	 aS/FgwVL0TGn6GhshEIwadBjTQiUwKKjJjTbQejqA+VQVXcQEcoyra+uJVhNHus41ncTX
-	 MK+7mzAm3Jht8rAp08b+tVdw3to9gcvWrxOEaRLEBIw2AXjBYz3rRvJ1hWZQU9bqquSPg
-	 51gcSLwIYiLi2AUt4Zhfp4ognNOmNqTDCQBDy9xfqiWGAJ1qTUrkJEY5pYxNoChclAg==
+	bh=dGla/CVCPOXb/YP0/C205tG/OQl/T4WKnIxkz12Y74E=;
+	b=H/jccbdsM1sL8n7ji2WBjpYlCh9heuInLjKyEcF8sUk3uMjUY0WO+HiB85xJ7663+h3Z
+	 Wbou5dqq0AM9Ql+PMvOw/j3k/TIfGypS0emOaMoug5mt8cHD0/47O0B5l38AwvCRNlCA4
+	 fop4MBkHnpfKwISCovowDdVKI+D27XEEEeNDpnJpJOIW3pWBOwVj8g5bh2FockBZX5dSr
+	 f4SiFHYElTFU46usBBgEmm4O/Jq8G22XI2ZVscuSPj+Y6e+ipMWXqRMphTlZRQWYP2zMt
+	 CfJFiXFcj29llHbzeaNT9lXejG2FJtRbMrMp0eQjzVpeOZLYKBbwqy8q17dZYGW4UEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+AC4FqE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5IJfxS1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36600606A31A
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 16:58:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2148606A31A
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 16:58:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+AC4FqE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F41971F00A07;
-	Thu, 10 Dec 2026 16:58:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5IJfxS1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E22A1F00A06;
+	Thu, 10 Dec 2026 16:58:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796921905;
-	bh=jtbc7L77960r3iIfFTngs4E7A1NJUiFN1c5zPumEuVU=;
+	s=k20260515; t=1796921933;
+	bh=dGla/CVCPOXb/YP0/C205tG/OQl/T4WKnIxkz12Y74E=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H+AC4FqEp1d8HmdKMhE5tWDMcn1K+yGwzo6v9UjOqP0XJ3M2vdSUYtUAh5QfwJ05P
-	 W+N1I1w6dyvNfuhAbHHabeUeN7sAWS2L3luG+RBwT5GaK4LuDT4QAEZKPJ4xIr2XL9
-	 HSAvKmecaPRhBouUipaNH+fQ0r/LUQf1pym2jdIZmu2sAOk+Qe5TB0WT04DlRH5my5
-	 /utuCNlur+Ygz+Hudx1iWRqU9+PXqboQm7U3Ncpm/QjcPvasW1h7Nk64OHCCVCWDFW
-	 pMVDuEKdlSNY6cDAP6SfyjONgeO9gLsh+8x+ZMISTkX+EwQr59JaAQeSEy6ogWKpjJ
-	 SAnhC5F7EaLRw==
-Message-ID: <sashiko-outbox-261688@kernel.org>
+	b=S5IJfxS1LvjT5/fswtLkFu6MrNa3E8MzchTsAzWqEwOTFnrzsHVi+h9jpB6ek7z2k
+	 LJ3gWyAfuGKAg6tyEo5jYs7JU03Z68/SLdf+/IIgx/nneFv8/0kqTE6heZ3ik+8xl6
+	 JuTCO65afoeZ3JgFbC5PhzOdESXlwiieTav3ILARKfI3SR/2ql3GNhi4qHcMf50Dth
+	 8knAmkGo2uOh9SWrIi2eFgEgFMZVNFyKM/N3gC3q25ZqC8S5ZR0+Gn+qxDGba98mZL
+	 T3ulCOv8INYfBJj2hXSRkSh1NlP6KxnJ4QOOwAkiM2Ki9Mf0bao+Z7AFG4J43lAVya
+	 kyn6a+Q2m0dIg==
+Message-ID: <sashiko-outbox-261690@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 28/35] perf cs-etm: Use OpenCSD's re-ordered
- timestamps option
+Subject: Re: [PATCH v2 32/35] perf test cs-etm: Test trace is ordered with
+ context switch records
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Clark" <james.clark@linaro.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261210-james-coresight-jit-v2-28-981dc795deb0@linaro.org>
+In-Reply-To: <20261210-james-coresight-jit-v2-32-981dc795deb0@linaro.org>
 References: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
- <20261210-james-coresight-jit-v2-28-981dc795deb0@linaro.org>
+ <20261210-james-coresight-jit-v2-32-981dc795deb0@linaro.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,144 +61,85 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 16:58:24 +0000
+Date: Thu, 10 Dec 2026 16:58:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] perf cs-etm: missing decoder reset and CONT guard after fatal
-  OpenCSD error
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] perf test cs-etm: stale 1ms timestamp slack weakens ordering
+  test
+- [Low] perf test cs-etm: context_switch_thread.sh fails when HW lacks
+  timestamps
 --
 
-commit 0f961b56b81139129e06f3435ca274625c1980ac
+commit ac2b362172459496b59cd5c9e6e7c9ffe7469ec0
 Author: James Clark <james.clark@linaro.org>
 
-perf cs-etm: Use OpenCSD's re-ordered timestamps option
+perf test cs-etm: Test trace is ordered with context switch records
 
-This commit enables OpenCSD's context timestamp option so timestamps are
-resolved before contexts, moves end-of-trace flushing and decoder resets
-into cs_etm_decoder__process_data_block(), and simplifies the heap to
-store only the queue number.
+This commit enables timestamps in the CoreSight context switch test and adds
+a check that decoded branch samples are output in time order with context
+switch events.
 
-> diff --git a/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c b/tools/perf=
-/util/cs-etm-decoder/cs-etm-decoder.c
-> index 1638a505038dc..f7d61f85c8531 100644
-> --- a/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c
-> +++ b/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c
+> diff --git a/tools/perf/tests/shell/coresight/context_switch_thread.sh b/=
+tools/perf/tests/shell/coresight/context_switch_thread.sh
+> index 2b9c44b86c591..584661cf47b02 100755
+> --- a/tools/perf/tests/shell/coresight/context_switch_thread.sh
+> +++ b/tools/perf/tests/shell/coresight/context_switch_thread.sh
+> @@ -55,7 +55,7 @@ mkfifo "$cf" "$af"
+>  # Pin to one CPU so the two threads alternate running but record into th=
+e same
+>  # trace buffer. Start disabled and use the control FIFO to only record t=
+he
+>  # workload and not startup.
+> -perf record -o "$tmpdir/data" -e cs_etm/timestamp=3D0/u -C 0 -D -1 --con=
+trol fifo:"$cf","$af" -- \
+> +perf record -o "$tmpdir/data" -e cs_etm//u -C 0 -D -1 --control fifo:"$c=
+f","$af" -- \
+>  	taskset --cpu-list 0 perf test --record-ctl fifo:"$cf","$af" \
+>  	-w context_switch_loop > /dev/null 2>&1
 
-[ ... ]
+[Severity: Low]
+Will dropping timestamp=3D0 cause this test to fail silently on ETMv4 hardw=
+are
+without timestamp support?
 
-> @@ -639,43 +653,61 @@ cs_etm_decoder__new(int decoders, struct cs_etm_dec=
-oder_params *d_params,
->  	return NULL;
->  }
+With -C 0, omitting timestamp=3D0 causes cs_etm_recording_options() to enab=
+le
+periodic timestamps (DEFAULT_TS), which cs_etm_validate_timestamp() rejects
+with -EINVAL when TRCIDR0.TSSIZE is 0.  Because perf record stderr goes to
+/dev/null under bash -e, the test exits 1 instead of skipping with exit 2.
+
+> @@ -65,5 +65,23 @@ check_samples
+>  perf script -i "$tmpdir/data" --itrace=3Db -F comm,pid,tid,ip,sym > "$tm=
+pdir/script" 2>/dev/null
+>  check_samples
 > =20
-> +/*
-> + * Decode until a packet is returned. If @reset is set, flush packets wh=
-en data
-> + * is used up then reset the decoder. The packet decoded is returned in =
-@tidc,
-> + * which is NULL when there was no data left.
-> + */
->  int cs_etm_decoder__process_data_block(struct cs_etm_decoder *decoder,
->  				       u64 indx, const u8 *buf,
-> -				       size_t len, size_t *consumed,
-> +				       size_t len, bool reset, size_t *consumed,
->  				       struct cs_etm_traceid_ctxt **tidc)
->  {
->  	int ret =3D 0;
->  	ocsd_datapath_resp_t cur =3D OCSD_RESP_CONT;
->  	ocsd_datapath_resp_t prev_return =3D decoder->prev_return;
-> +	ocsd_datapath_op_t op =3D OCSD_OP_DATA;
->  	size_t processed =3D 0;
->  	u32 count;
-> =20
->  	decoder->traceid_ctxt =3D NULL;
-> =20
-> -	/* Drain buffered output even if the last input byte was consumed. */
-> -	while (processed < len || OCSD_DATA_RESP_IS_WAIT(prev_return)) {
-> +	while (1) {
->  		if (OCSD_DATA_RESP_IS_WAIT(prev_return)) {
-> -			cur =3D ocsd_dt_process_data(decoder->dcd_tree,
-> -						   OCSD_OP_FLUSH,
-> -						   0,
-> -						   0,
-> -						   NULL,
-> -						   NULL);
-> -		} else if (OCSD_DATA_RESP_IS_CONT(prev_return)) {
-> -			cur =3D ocsd_dt_process_data(decoder->dcd_tree,
-> -						   OCSD_OP_DATA,
-> -						   indx + processed,
-> -						   len - processed,
-> -						   &buf[processed],
-> -						   &count);
-> -			processed +=3D count;
-> +			/*
-> +			 * From OpenCSD programmers guide: "After a WAIT, the
-> +			 * input side must respond with flush operations, until
-> +			 * a CONT is seen again".
-> +			 */
-> +			op =3D OCSD_OP_FLUSH;
-> +		} else if (processed < len) {
-> +			/* Must be CONT and we have more data, so feed more. */
-> +			op =3D OCSD_OP_DATA;
-> +		} else if (reset && !decoder->eot_sent) {
-> +			/*
-> +			 * Data used up, send end of trace if we're planning to
-> +			 * reset. This triggers a full flush, even of streams
-> +			 * with ongoing timestamp searches.
-> +			 */
-> +			op =3D OCSD_OP_EOT;
-> +			decoder->eot_sent =3D true;
->  		} else {
-> -			ret =3D -EINVAL;
-> +			/* Data used up and EOT has completed */
-> +			if (reset && cs_etm_decoder__reset(decoder))
-> +				ret =3D -EINVAL;
->  			break;
->  		}
-> =20
-> +		count =3D 0;
-> +		cur =3D ocsd_dt_process_data(decoder->dcd_tree, op,
-> +					   indx + processed,
-> +					   len - processed,
-> +					   &buf[processed],
-> +					   &count);
-> +		processed +=3D count;
-> +
->  		/* Return to the input code if processing was paused. */
-> -		if (OCSD_DATA_RESP_IS_WAIT(cur))
-> +		if (OCSD_DATA_RESP_IS_WAIT(cur) || OCSD_DATA_RESP_IS_FATAL(cur))
->  			break;
-> =20
->  		prev_return =3D cur;
-> @@ -683,6 +715,7 @@ int cs_etm_decoder__process_data_block(struct cs_etm_=
-decoder *decoder,
-> =20
->  	decoder->prev_return =3D cur;
->  	*consumed =3D processed;
-> +	/* Pass last decoded context back to frontend */
->  	if (tidc)
->  		*tidc =3D decoder->traceid_ctxt;
->  	if (OCSD_DATA_RESP_IS_FATAL(cur))
+> +# Decoded trace should be output in time order with the context switch r=
+ecords.
+> +# Allow 1ms for estimated trace timestamps.
+> +perf script -i "$tmpdir/data" --itrace=3Db --show-switch-events -F time,=
+event > \
+> +	"$tmpdir/script" 2>/dev/null
+> +if ! awk 'match($0, /[0-9]+\.[0-9]+:/) {
+> +		t =3D substr($0, RSTART, RLENGTH - 1) + 0
+> +		if (t < last - 0.001) {
 
 [Severity: Medium]
-Can a fatal OpenCSD response leave decoder un-reset and poison subsequent
-buffers on the same queue?
+Can this check enforce strict non-decreasing timestamps (t < last) instead =
+of
+allowing a 1ms backwards slack?
 
-When ocsd_dt_process_data() returns a fatal response, the loop breaks
-without calling cs_etm_decoder__reset(decoder) even when reset is true.
-That leaves the fatal status in decoder->prev_return and, if it failed
-during OCSD_OP_EOT, leaves decoder->eot_sent set to true.
+Timestamp estimation was removed by commit "perf cs-etm: Decode one packet =
+at
+a time and don't estimate timestamps", so the comment above is stale.
+cs_etm_decoder__do_hard_timestamp() clamps trace timestamps monotonically a=
+nd
+cs_etm__pop_heap() merges them with perf events using the same sample time.
 
-Because cs_etm__dump_event() no longer calls cs_etm_decoder__reset() after
-its loop, a fatal error in perf report -D leaves etmq->decoder un-reset
-when dump_queued_data() moves on to later buffers on the same queue.
-
-With the OCSD_DATA_RESP_IS_CONT(prev_return) check removed, the next call
-feeds OCSD_OP_DATA into a decode tree still in a fatal state and skips
-OCSD_OP_EOT if decoder->eot_sent remained true.  Resetting decoder on a
-fatal response when reset is true would avoid this.
+Because context_switch_loop only runs 100 iterations by default, a 1ms
+tolerance can let out-of-order trace across dozens of context switches pass
+silently.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-james-core=
-sight-jit-v2-0-981dc795deb0@linaro.org?part=3D28
+sight-jit-v2-0-981dc795deb0@linaro.org?part=3D32
