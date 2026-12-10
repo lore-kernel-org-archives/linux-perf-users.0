@@ -1,87 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919972;
-	b=kRDPpukSe74XAQmUYbGBxRnzbGzfstLVSfn82JJ1YmQGUfqMiupl/rbjWHfj7C7Hv5+Y
-	 fy3C7FkSv92e/HvMQx+h56moRdgoBJRSKvMIYfb0CVP3cSAiWw/ZaNffUVJen5+u0HDZT
-	 PGY2FqWozJ+PX1kN45/8aY3VRyouMKPkxxe4VJQ9qdQ+5vzho7bl+Jr+a1b58+XELdy6A
-	 5IJCBSyZFmEmzp24oyazj7O6X+/OVa+OqOSBwwRaPU9GOYKPRvn6fpOV5Qvfh/WD0uVg/
-	 FHpX07NwRHgStZjbzJsDRAoovQYtGPfuJer7/MYJtcd1wa+URlyasSW5kpR1mcowkOg==
+	t=1796919974;
+	b=4Vef+xV2h/kT0u5kAEiKZ0223Nik48S1D1okBbC9oxes7AchQ27zqXMzuQDeGQJ9yte7
+	 3PHpGuclxw1ua2DThz0Fvh8S/RYAKuRebz/XJ6ioFGoCPGA7Inm1Rzfxo0296E3s36FWm
+	 Saz9mNY8DhW0khUWxJrvrafUwneh6m3O5D+ff3FA3RTciFObRvM8o1zrOlndh0mZcb6V4
+	 j0eA3mNAJB4o28UkyV6I9oFLnKSfH5VXBc3L5jdkHmM4n4hi+1NvzwNgZB/m5q2ObAwJG
+	 j0qwlNRjawsurcWnGzIvmlAZML2eJyd3QdS2uMgy9ipxYwCb8YAfkklOfuXn4MDLT6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919974;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=8Ahjm7SHnfvoPkYmMKYUTupaALddx1Zwhpfy8S6TUO0=;
-	b=18FZqC+8zcg6aHrM6EqprVnGhMS6i4BdgdCqJNlkSFdMFe5X/UeA1dBwlCnTUVwF5MJD
-	 G7nbqtz69zopGaOnqQZ3YPyWCaf/O0L5iOrzA0xCrjf84LlvldaN10Wza1giyngqXozYU
-	 z97Q8E/Fuxx0rlMWnUNWwUGVQNbWwRTyrIeV0T1x827AHYeuvwMSRsMyvuSaZ/fIyiBCv
-	 Vu8gdNJ6EGftwmZsmLXuiSKRa8vOggRZahHaZTJaRYy0xAigwVP7yHuUCQ6LQgvMkuP1o
-	 c9u30Cv3PjUIUn1PkCD7bK0piJ7by0ykLshia4lEg1JHmwRqXJYgw6iJWaRSmwlivjw==
+	bh=fDkcysWJ8bSX/4OtCGJiiPhQQ1FPsNO8tIdeX1Y+/nA=;
+	b=43y6hTJh/yFZnI90DCEhqdmf8wpva3Oqzh/+IpL7nfuI7+sogT72iAxRGLI6kKnPFjh2
+	 HzXFSaC/+S+BkZiJbrSl6EijNh+PRncDHrVmi7BRDEPQCX6l14972s1XcZP56Uje0BKOu
+	 CbTBrYsmOcQpdiA6KMUAyGoMhgBhKU9jdHsLTKliCasN1Bawq/rLmNucqks1z103FFZ3r
+	 aXjQHA1KTMgdimDHYu6MBLVWfqRsAYRZuYaWRrKWFqbxePrmZ1KvPDZT7Vatvj61KvpIQ
+	 tLI3FyCcqlmgS3pGnMi8YceJ7uIYKShJQlUuPsKGbXqZ694yRAnLV+0wv89A0immjlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=BkYyPopY;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=u7ouaa8g;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AD3D60A261E
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 16:26:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AD3D60A261E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8A11606A6A7
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 16:26:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8A11606A6A7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=BkYyPopY
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-498f5fa5103so1396002f8f.2
-        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 08:26:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=u7ouaa8g
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so95235e9.0
+        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 08:26:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796919971; x=1797524771; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796919972; x=1797524772; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8Ahjm7SHnfvoPkYmMKYUTupaALddx1Zwhpfy8S6TUO0=;
-        b=BkYyPopY8xwRAw4N5ph9fMjoxjKqAlYd/ZHGAcSMjbOGeSr2yRm/8r2fS8akuYKnaV
-         TAz1RR1EGHwEeZZb+D9yqSDLK9Kx/u+jR62DSKEHsGXKfWo1908VZaIrVtDo/QvTVecH
-         OCxDfhuaQLnCvX0NEXxk0A1vucNL3djXZH4ashYZ0OCrKcqCIx0gG9H2F195r8ykmNaX
-         Ed10rd7zrZCCD6Y14sbGSwqUCgA/3ESpb1jFEzFrOC495ytRWYOVO9TWOyWcBTOMBC3S
-         sPfA7EespvBkaxvAe8/o0j+NECqKpoyQw/HiJiau4kipTZ8MWIe6GYd896ml/qj+jjM3
-         jt4Q==
+        bh=fDkcysWJ8bSX/4OtCGJiiPhQQ1FPsNO8tIdeX1Y+/nA=;
+        b=u7ouaa8gtiV9zVzAcZgr/PIcqx4qLfNLGWHTZQZqVpgtYTrSFppvWCLuxf3llap4lr
+         tPYc+7mMPRuNJ8VVAj6PnNU14D4NJThMe0Gsvthb9L+kjZ8jbAt//ICicm09M/hgMbQN
+         Dp7wSZg7JhRDX4rSXgK5xId2TW9SQYxzovorUUJgmvbWAvdhvmApPMpUck7UySEICDYn
+         NZzuTZYl5R1W1G35Ph+q7tm6UdCSfTq1Q0bo5USpIcmY9H8fMIDSiSkxmrfuxoapN4B8
+         p3dreGwdOW+6USSVEjVAq4i6CcTzMrOlah4Gi9qjUm6SpX3elRDMRAVHGKWFo1ZL/HJi
+         vfCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796919971; x=1797524771;
+        d=1e100.net; s=20260707; t=1796919972; x=1797524772;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8Ahjm7SHnfvoPkYmMKYUTupaALddx1Zwhpfy8S6TUO0=;
-        b=b2UlHBFVugy/gTeNzDuHz19wOlVvFQAc5OIROJW6i0vNlh6oNUHvkIgnI8lMpzx2VW
-         P+9wC4uR9CtotgwhArHT/qqzA/mxQxfOUc8Y8rHF7nPzHFZllqTbqdYfYHHJx5Eqzum+
-         4Bfevtfg2AD/rj5mdmepIvjGoinJTyDysh2hdU/j03byuLzosl03ZXItUq3AW+n994FQ
-         A0GJo54ErDQnCAT3mfrq+koJ+24yhTMrwLYr19fXpqRv605SRdO2Vleacv3rbZcvjr0P
-         SaYK9HZ1bIQoThzNwI54JyazhwW0Nul6K9dD41g16dTe9Hw8o71qhTch5/VWCZrQ+212
-         G/Bg==
-X-Gm-Message-State: AB4q+uGSkEnpRStCRWDg5dQDniF2pXGmQWmYxZrPDuGbkgt4xWI3coiT
-	i4z+SLi8E9DySGWHfk2xZEbbD0kMXyzpDzFGwTeR/+KJxzAyn54w6Db1tODa0nDFwosRzqIBfhW
-	R6VbOg6Q=
-X-Gm-Gg: AZFdTZdUqx5XPfylRKHLSQOZSxMUJCibyG2rkcjW8L9nY3NCVB7kbJMJrAA9YNk3sUN
-	GXy4quHqjpCLYE354JQJmADHV482KLx3xEoij8SdpPT/FKcHNGrx/eIX+QrwsXMLlNehMyH0XPD
-	B1vOp9LfKdiVqwLT6n9QQorl/2wbsX4xjpbVyy2lQCM9gygGPJoSN7cUYVYwkHQTC1DbLgbFYss
-	TOQyNLWToxYeOghmaOqns7jWzwYntzo1BS/HtXw5FTZ3tLDa/1d7zSJBbNiccmWGNilpGoqfHgB
-	FfWc/k/lE2SmMThIuuWZd/hbjdoohVmn3bsma14yHkcT3O9uB8KiJ798GyxPf1Mfqxq2fiA6z7l
-	E4FaHY3YgkRiXrvtCFtxp5+KO2TGHD8okLKMxYZCbmR1h4xFLHlmcetTWc79K9vR9+k1/kvbYZm
-	EJL2Rgepmd3++hicGKTi+xxSiFuhzSZQqp4Fnm8hr4aI0QqDXjzQC4dsQqgenofIABWWdJdBpOs
-	HxjfVPGFW3Inm7FeLfgWUBgwm0rXNXBSsnR60X/sJPSPGGXZvLc3rxIomePVp/4NyTiUa/KHvWz
-	FJsz+JloH93ArsCgSbXC08/R8d4hlr0H
-X-Received: by 2002:a05:6000:184d:b0:4e2:157d:9ec with SMTP id ffacd0b85a97d-4e2157d0c72mr4593796f8f.43.1796919970654;
-        Thu, 10 Dec 2026 08:26:10 -0800 (PST)
+        bh=fDkcysWJ8bSX/4OtCGJiiPhQQ1FPsNO8tIdeX1Y+/nA=;
+        b=u2b4wngdBh6Gd+xRSL0JXjv41wpweGCnCh1T39lTOZaTBSIbA1rW5+bEkKSGxBBlYs
+         NTTdThVWW0La39zRMGyYBnAfbJr/3T+PO3vclo+m7YoML34HK2w8rzswXDB7Fur/fTdB
+         INaEP+KvYqT2vk3Irxtha6gTaRGiifiFvadHxdlRLUCSIPbScuoM1CZpu45IGf6F0GM+
+         y23c1oGWj5CeTjgZgBPglP++DlWa7XUkvRq3O9C8kcWv0F6oP+RHtqY57v8zeBXk5Kw7
+         ZcZ6VeEPvRewarKe+GSgQv+PaQr6ZcZwj2Qb62qH/zvCTvI77sa7DQaNQ4HmbbGMy6vI
+         M49Q==
+X-Gm-Message-State: APuU4Z+OZiBQ9QHdvyKLMKs5+KhqJ7VwF4XEnTSZ5M2hk8j0G5fILAtX
+	INU9IOjNDbggjZzlpPkD8atrETVrZakHucM8F/VCb3eLk2Nla/frBAjrDp/R4eUPD6o=
+X-Gm-Gg: AZFdTZdy3k6WYvPM0cQzxCh/p99yD8OkZB0QtdCrLJtX/wyzinIQVlKluIVfeYH+whQ
+	4CtftYVSEZzWe/AJLm3Fk6JGyDEel0NLtDmv1x5nGAjpG248/G2errQCtxVYj4ezaq9UPa42PHb
+	FMVRPDzppD2XFSaUZmws6THRP4CuwCVbTpT8qwEQ/K2VswJvieqIj29Y1l38hTwkgi6tuhqtxHh
+	oH0hrwzkvAdriTjmvNYfCqM9Se6vE4lDUP3QHHq39ZbBZzfTAyXTY1RYp4WwWdP1cspeau10eB7
+	YBhE9LhND8KctEJjf27QS5/70YXYwxIN9f9+qnhax4MTjOq8EuVAvALgl1Kz+MNgsuEWh1bpb8K
+	Ojf2MrbGMRzEqZKUjbShpStFt8SzngyYil/nR5tYxk4rGUIcDU6SZcORezd5qtp5f0VmRa3HrY/
+	8vBHz+WQScXCr01aTadVMLlL6snfvoONjZkChVJKMkZKPTAAAYnc+mvGm2BjJVfBAu2LnG+GPxa
+	g8A80Cp4wX4HSirJ3jl7u9u5IUv2+aDCEmKfux5ycRG/MIUlJyppcxvcTB0+NjKvbTx5SRM00Lb
+	2YcMMpNweWHxPwFTYqL5vkEIsZBEMaxg
+X-Received: by 2002:a05:600c:3e0b:b0:4bc:2616:6f91 with SMTP id 5b1f17b1804b1-4bc26167200mr8317155e9.25.1796919972134;
+        Thu, 10 Dec 2026 08:26:12 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be58casm14402434f8f.17.2026.12.10.08.26.09
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be58casm14402434f8f.17.2026.12.10.08.26.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:26:10 -0800 (PST)
+        Thu, 10 Dec 2026 08:26:11 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Thu, 10 Dec 2026 16:25:33 +0000
-Subject: [PATCH v2 13/35] perf cs-etm: Track sched out events
+Date: Thu, 10 Dec 2026 16:25:34 +0000
+Subject: [PATCH v2 14/35] perf cs-etm: Handle PERF_RECORD_SWITCH events
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -93,7 +92,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-james-coresight-jit-v2-13-981dc795deb0@linaro.org>
+Message-Id: <20261210-james-coresight-jit-v2-14-981dc795deb0@linaro.org>
 References: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
 In-Reply-To: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -106,37 +105,59 @@ Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
  coresight@lists.linaro.org, James Clark <james.clark@linaro.org>
 X-Mailer: b4 0.16.0
 
-The sched in event might be dropped due to a full ringbuffer, so the
-sched out event is still useful information if that thread is going to
-be seen again. Call machine__findnew_thread() unconditionally as it's
-harmless to do it twice for the same thread.
+Task bound events use PERF_RECORD_SWITCH events instead so handle these
+too. Furthermore associate the current PID and TID on
+PERF_RECORD_SWITCH_CPU_WIDE events as this is just as useful as the next
+PID and TID.
 
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/util/cs-etm.c | 10 ----------
- 1 file changed, 10 deletions(-)
+ tools/perf/util/cs-etm.c | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
 diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
-index 016629325b3f..ff6239949066 100644
+index ff6239949066..18e6b8748d08 100644
 --- a/tools/perf/util/cs-etm.c
 +++ b/tools/perf/util/cs-etm.c
-@@ -3037,16 +3037,6 @@ static int cs_etm__process_itrace_start(struct cs_etm_auxtrace *etm,
+@@ -3035,12 +3035,25 @@ static int cs_etm__process_itrace_start(struct cs_etm_auxtrace *etm,
+ }
+ 
  static int cs_etm__process_switch_cpu_wide(struct cs_etm_auxtrace *etm,
- 					   union perf_event *event)
+-					   union perf_event *event)
++					   union perf_event *event,
++					   struct perf_sample *sample)
  {
--	bool out = event->header.misc & PERF_RECORD_MISC_SWITCH_OUT;
--
--	/*
--	 * SWITCH_IN events carry the next process to be switched out while
--	 * SWITCH_OUT events carry the process to be switched in.  As such
--	 * we don't care about IN events.
--	 */
--	if (!out)
--		return 0;
--
++	int ret;
++
++	ret = cs_etm__associate_tid(etm, sample->pid, sample->tid);
++	if (ret)
++		return ret;
++
  	return cs_etm__associate_tid(etm, event->context_switch.next_prev_pid,
  				     event->context_switch.next_prev_tid);
  }
+ 
++static int cs_etm__process_switch(struct cs_etm_auxtrace *etm,
++				  struct perf_sample *sample)
++{
++	return cs_etm__associate_tid(etm, sample->pid, sample->tid);
++}
++
+ static int cs_etm__process_event(struct perf_session *session,
+ 				 union perf_event *event,
+ 				 struct perf_sample *sample,
+@@ -3077,7 +3090,10 @@ static int cs_etm__process_event(struct perf_session *session,
+ 		return cs_etm__process_itrace_start(etm, event);
+ 
+ 	case PERF_RECORD_SWITCH_CPU_WIDE:
+-		return cs_etm__process_switch_cpu_wide(etm, event);
++		return cs_etm__process_switch_cpu_wide(etm, event, sample);
++
++	case PERF_RECORD_SWITCH:
++		return cs_etm__process_switch(etm, sample);
+ 
+ 	case PERF_RECORD_AUX:
+ 		/*
 
 -- 
 2.43.0
