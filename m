@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937600;
-	b=V4jOE/BS4JxEy8ju5jd2N8BSyKTbrevtIU9eZuZFCvHat925YLTUUUy187j55K5lCm1F
-	 idUA69UHknbuv4Fdd0eU7Wx5jwnvrI5OE7KqUC/cu2+/DusfSFK8b+ARXvHM0+SBeWSRf
-	 8vXEE28HRdHxKPvYVZsznFereBRRLIG75IC8tbsTN0SFtHAlvhSE6y0WlYRgpHNAj/ThP
-	 q26LOOLHJ5vozpklgPLkiwfoKliFKVZ3ptJZLgo4xWZniD61AdvP+qaVYIRfN13sjeGSE
-	 Cq7DKRcdp4+0gqGBBujg0xyB0vO51EfADmf5HlYXaWMDuUejcWBuIxPxLu4+SEugo8w==
+	t=1796937606;
+	b=LiYZ8Dol8PJzTMLVEgrj7B+dOukX0DJKioIDEYMY0eRizeOV5wGVI3moHQg/x395CgV0
+	 fhK1+DcWdlrZkH7ebsfaeou0ac6pWj4oM5fNUO+qeEq5mQPFSuG6UQFRSi1ArqDAC2Xbs
+	 59k2NM3qi8POWxamhOCgzQ+bE5mjM52l9F0mkxn/MRkr7RnR6LDc/LoHFGvMrQJ1zFX5n
+	 pg20h5sdZFWgmY4eVE9H56G45tDVC1ZfM+YDI80A+k8VFob55kGbSlza9SOCeHrj9fsar
+	 O8Pu6kJZnscM4M39oyP/46X35/74f0Y8sxFRznYMmbqG6bvYa4X/nsBM78rQIvGnVIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937600;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937606;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=xEl+loTRMEEnPpq8YqFNE+Qjy76zkMLCPmhUARorNMY=;
-	b=wgYLXFNDxochsMCI7KTJsDVye8fWzJNJS3NxITYXkL1EDv5tBbSiWrv6epw21VJ5THw7
-	 wGSOzftjZ7u6CqtEEdzW+LCCwH1PPWoXRVIy7n8nbyqTv/jask3YInxgOzM0rLA8t8lS9
-	 +WKcImrbErQRxj/WG3c6CerhHaMnm9F56Zz7eu/gGXzXTtPfJBQjM5614MCWh6MVya63U
-	 kavmhVRco5SPOIhqXCWH1rQfB6wUJ8n9Svfy7ILC8vDx9+Vs7oelgVVuMuCcWf/Dpn95V
-	 61LjR4pRBhMDQyU6v3TrXygX/mJxYK129snmuQe7DAvM80DOapfzhgOvF+sPEqDmEMg==
+	bh=IkF8zdKaGvbdTZXUpjs+FWmD24U6953WtT8vjM0PiAA=;
+	b=1W03HumlAUat+MQnb1Ow+zW3XXTlZBiusjVkRe/pxqOj3o9K8iL9v3FllFhs9oIte2bd
+	 OXbwY40UhDqxDiDnxQJ680p8rVZCbmH09oEOtBMwitQ96Op64d3D8vV2HrqgffMTOmpvf
+	 +YnlOc1A3nYWH+FWNAtiHrzaGH2UGLnQ/4rJPXg+ozak5Oc7Wvx5PIhBgZDELCiQy9QiC
+	 ZZQ4k42tQTY9mP4weLPzUgLUcJGbo/+EY0YcR0vWeLsfROmydGw1uuLEXecUbkoYog/ag
+	 Eq0/q/K06Kk0jTAsT9uRHGFB6BjD3Cp2//EZ2N7CuxjPH5cdhjW1mPlowmkd/Tltjug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GtWWp+9I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="msT/SaBm";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A2F0606A336;
-	Thu, 10 Dec 2026 21:20:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0624A606A31A;
+	Thu, 10 Dec 2026 21:20:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GtWWp+9I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EDDC1F0092B;
-	Thu, 10 Dec 2026 21:19:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=msT/SaBm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 693351F00936;
+	Thu, 10 Dec 2026 21:20:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796937600;
-	bh=xEl+loTRMEEnPpq8YqFNE+Qjy76zkMLCPmhUARorNMY=;
+	s=k20260515; t=1796937605;
+	bh=IkF8zdKaGvbdTZXUpjs+FWmD24U6953WtT8vjM0PiAA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GtWWp+9IP1y6kh4KCrbMmsjpjuAMywNgqKQeEXZphoQcBUCEceI2h5fui/zv0ntgn
-	 qdmrVLTtN2hwuXiDTfeTqjsXt73mj0fKi6igrGurnKaw71crP3oQPvoahnrTlxh0Br
-	 9mijz+osnEphoJuNXScfUlESTLeKNGBMRBgKyqCek8CDGiNZzs8MBODXpIMbF29/fs
-	 aKgpLJzKPwpr5t4/gWJkUVN44LooiKrw11YggwENUgJAUnkEJX0H/rBTg1IaXGB4Cu
-	 iXnw8lwZoY+P3DJtrAzsRFm/N5179+xbsmp8CKH70KnanN/XNU4kcCMutfvjP4n3pl
-	 PpqLYiVpSvO+g==
+	b=msT/SaBmtBFDdMZ2w4QEDZ3JB1OWPddHaMwFffXgwnqfjeHzayrKPuej8sOBoe9OL
+	 SWPYhweXrvu4IiUmq+NiMXqDTicXHOhhrW+CER/veg2i/78UEnyo3OlYRyxTs9ViXp
+	 bO6Kq0nm9BHZ9DqsE6z7/xwVj751UEP7jLvfSjrix9b5Aqe65ufFQ2ZUMiQk+IikDm
+	 2SYAr1WYajQsI9HFtUNX4OZG7gkeREscTzbwYrFnhU6M6YO/15JN5OzBL0U1yZYozX
+	 vHGDQkjJs3oA/CM5A2NY+2bTm1IBpRItROrjOsbncyJjA0H668SWjqaEcIwk9eSERi
+	 yAnSZdlnTVopg==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
 To: Namhyung Kim <namhyung@kernel.org>
 Cc: Ingo Molnar <mingo@kernel.org>,
@@ -52,9 +52,9 @@ Cc: Ingo Molnar <mingo@kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Athira Rajeev <atrajeev@linux.ibm.com>
-Subject: [PATCH v5 2/9] perf tests data: Archive a userspace workload recording
-Date: Thu, 10 Dec 2026 18:19:41 -0300
-Message-ID: <20261210211948.40826-3-acme@kernel.org>
+Subject: [PATCH v5 4/9] perf tests data: Purge an isolated build-id cache
+Date: Thu, 10 Dec 2026 18:19:43 -0300
+Message-ID: <20261210211948.40826-5-acme@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210211948.40826-1-acme@kernel.org>
 References: <20261210211948.40826-1-acme@kernel.org>
@@ -71,134 +71,70 @@ Content-Transfer-Encoding: 8bit
 
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-Record a userspace workload with a private build-id cache and run perf
-archive.  Assert that the resulting tarball lists the workload's build-id
-path.
+Add the perf binary to a private build-id cache, list it, then run
+perf buildid-cache --purge-all.  Assert that the cache listing is empty
+afterwards.
 
 Reviewed-by: Athira Rajeev <atrajeev@linux.ibm.com>
 Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 ---
- tools/perf/tests/shell/data_pipeline.sh | 110 ++++++++++++++++++++++++
- 1 file changed, 110 insertions(+)
- create mode 100755 tools/perf/tests/shell/data_pipeline.sh
+ tools/perf/tests/shell/data_pipeline.sh | 35 +++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
 
 diff --git a/tools/perf/tests/shell/data_pipeline.sh b/tools/perf/tests/shell/data_pipeline.sh
-new file mode 100755
-index 0000000000000000..a4778852bc443f8d
---- /dev/null
+index 829315856da2c43e..ffc7afa86d9112f6 100755
+--- a/tools/perf/tests/shell/data_pipeline.sh
 +++ b/tools/perf/tests/shell/data_pipeline.sh
-@@ -0,0 +1,110 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# perf data pipeline tests
-+
-+err=0
-+workdir=$(mktemp -d /tmp/__perf_test.data_pipeline.XXXXXX) || exit 2
-+
-+cleanup() {
-+	rm -rf "${workdir}"
-+	trap - EXIT TERM INT
-+}
-+
-+trap_cleanup() {
-+	echo "Unexpected signal in ${FUNCNAME[1]}"
-+	cleanup
-+	exit 1
-+}
-+
-+# From here on every exit, signal or failure removes ${workdir}.
-+trap trap_cleanup EXIT TERM INT
-+
-+# Keep the build-id cache changes made by the tests out of the user's
-+# ~/.debug and ~/.perfconfig.
-+export HOME="${workdir}/home"
-+mkdir -p "${HOME}" || { cleanup; exit 2; }
-+
-+fail() {
-+	echo "[Fail] $*"
-+	err=1
-+}
-+
-+# Print the build id of the row whose path (the rest of the line after
-+# the build id column) is $1.  Rows without a build id start with
-+# spaces, and paths may contain spaces, so match on the whole rest
-+# of the line instead of splitting it into fields.
-+buildid_for_path() {
-+	awk -v p="$1" '
-+		/^ / { sub(/^[[:space:]]+/, ""); next }
-+		{ id = $1; sub(/^[^[:space:]]+[[:space:]]+/, ""); if ($0 == p) print id }
-+	'
-+}
-+
-+perf_bin=$(readlink -f "$(command -v perf)") || {
-+	echo "[Skip] perf not found"
-+	cleanup
-+	exit 2
-+}
-+
-+# A wrapper script (Debian's /usr/bin/perf) execs a versioned binary
-+# whose path, not the wrapper's, is what the build-id tables carry.
-+if [ "$(head -c 4 "${perf_bin}")" != $'\x7fELF' ]; then
-+	echo "[Skip] ${perf_bin} is not an ELF binary (wrapper script?)"
-+	cleanup
-+	exit 2
-+fi
-+
-+if ! perf test -w noploop >/dev/null 2>&1; then
-+	echo "[Skip] perf test -w noploop is not available"
-+	cleanup
-+	exit 2
-+fi
-+
-+test_archive() {
-+	echo "Archive a userspace workload recording"
-+	local dir="${workdir}/archive"
+@@ -108,6 +108,40 @@ test_buildid_cache_missing() {
+ 	echo "Check build-id cache missing entries [Success]"
+ }
+ 
++test_buildid_cache_purge_all() {
++	echo "Purge an isolated build-id cache"
++	local dir="${workdir}/purge"
 +	local cache="${dir}/cache"
-+	local data="${dir}/d.data"
++	local list="${dir}/list.txt"
 +	local id
 +
-+	mkdir -p "${dir}" || { fail "archive: cannot create ${dir}"; return; }
-+
-+	if ! command -v tar >/dev/null || ! command -v bzip2 >/dev/null; then
-+		echo "[Skip] archive: tar or bzip2 not installed"
-+		return
-+	fi
-+
-+	perf --buildid-dir "${cache}" record -o "${data}" -e task-clock:u -- \
-+		perf test -w noploop 2>/dev/null ||
-+		{ fail "archive: perf record failed"; return; }
-+
-+	id=$(perf --buildid-dir "${cache}" buildid-list -i "${data}" |
-+	     buildid_for_path "${perf_bin}")
-+	if [ -z "${id}" ]; then
-+		fail "archive: no build id for ${perf_bin} in ${data}"
-+		return
-+	fi
++	mkdir -p "${dir}" || { fail "purge: cannot create ${dir}"; return; }
 +
 +	perf --buildid-dir "${cache}" buildid-cache -a "${perf_bin}" ||
-+		{ fail "archive: cannot add ${perf_bin} to the cache"; return; }
++		{ fail "purge: cannot add ${perf_bin} to the cache"; return; }
 +
-+	( cd "${dir}" && perf --buildid-dir "${cache}" archive d.data ) \
-+		> "${dir}/archive.log" 2>&1 ||
-+		{ fail "archive: perf archive failed"; return; }
-+
-+	[ -s "${dir}/d.data.tar.bz2" ] ||
-+		{ fail "archive: d.data.tar.bz2 was not created"; return; }
-+
-+	if ! tar tf "${dir}/d.data.tar.bz2" > "${dir}/tar.list" 2>/dev/null ||
-+	   ! grep -q "^\.build-id/${id:0:2}/${id:2}$" "${dir}/tar.list"; then
-+		fail "archive: tar does not list .build-id/${id:0:2}/${id:2}"
++	id=$(perf --buildid-dir "${cache}" buildid-cache -l |
++	     buildid_for_path "${perf_bin}")
++	if [ -z "${id}" ]; then
++		fail "purge: ${perf_bin} is not in the cache"
 +		return
 +	fi
 +
-+	echo "Archive a userspace workload recording [Success]"
++	perf --buildid-dir "${cache}" buildid-cache -P ||
++		{ fail "purge: perf buildid-cache --purge-all failed"; return; }
++
++	perf --buildid-dir "${cache}" buildid-cache -l > "${list}" 2>/dev/null ||
++		{ fail "purge: cannot list the cache after the purge"; return; }
++
++	if [ -s "${list}" ]; then
++		fail "purge: the cache is not empty after --purge-all"
++		head -5 "${list}"
++		return
++	fi
++
++	echo "Purge an isolated build-id cache [Success]"
 +}
 +
-+test_archive
-+
-+cleanup
-+exit ${err}
+ test_archive() {
+ 	echo "Archive a userspace workload recording"
+ 	local dir="${workdir}/archive"
+@@ -154,6 +188,7 @@ test_archive() {
+ 
+ test_archive
+ test_buildid_cache_missing
++test_buildid_cache_purge_all
+ 
+ cleanup
+ exit ${err}
 -- 
 2.56.0
 
