@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922998;
-	b=iFv/rm9nm5Dck8X2K4QmStWNzKi1sS31d2Keauf1oLKqk/nG7RxjeOqaIQ6EdepObt8K
-	 ju2Hmg0nlRdlh92y6ubTnPeASgkP5GWHvn3Rq5j9JjLShAkO7GlyEG+pUbLMPlmgz6yQT
-	 e+84McsfLGICgYPVGcNnyXTdRVgOFnedx2ik5z7OGw8/am1pfbNmUEPi1TPlKenM9nm7D
-	 BtkfNRkib5uCS4G2nbtV7jG1BNGnSTQ9O50P6Q6Xa+xNRdQZ6q7rTtTVi5gnT0QTFrS6z
-	 75plhgkfW/Q58rgs6TyO/sLfXBcak/nnxDDj9hI4gVPph5ozbdiFPnlc2Et0JtiwtQg==
+	t=1796923105;
+	b=nYBWnzuC0TvybqZFoEJY+pizms9QKQSd/iR2ixGAoQtqMDUzcSV5IDqEt2Oz5ptT0ZXg
+	 p3s5vZkL2s2mRNqGfbLQSf0xb7vrBZ0VlJZVL2T9G5BqocWxGWvOiLnrqc6thcofsjhFk
+	 Vx2hSb6NqqYIcmtHWdZeo7OjRaR4SJ7BCk/QsNNooqURKKfhsMa7s9CViiYX4cNvQCzAr
+	 EeXA6DMvhPe1Ax2RMCJYrlkLz2MFF705lai2s1HMhxd/2nccQQSHzqQV5Jbt+NSsMdbuT
+	 /2Jl7nZRh9JXeSaltk82QxGBtYcZ0hoQXamVQaXRUUN1c0/oBtW6cI6o27JfpNEiSWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922998;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796923105;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=KSsk5w22b5iTQLuAHb6WMKNLgFBpbSXAXIkKyU5VQNI=;
-	b=ZuOv//sE5WwU/klpd1kK59Mk6yKe+n6SsZZl+tBsdAXPrLnUli020yX4CeGMuWkucvGs
-	 wiJBhoD3bm3qxIA4wYVCfm9m5rj82nb1GmlKjqa6HvxYMDAxjO394gnLaBnuDnBfVdaS7
-	 /ABZUfWfySiL5u3yfxajai8BJm+M+/APHzXJ/sv5yNb3edn14kD7jD7jUoL0wmXhsxqXG
-	 yIO2IJB3v8QbfsPUQBz1ene23PxPYcmVNqVUSWWDAHgH/JVe6lVdTxaG45nTPRrJjRnie
-	 oRjsMhHNG2R9ofMQCJcTBP7PuZTsJ6iPb9DLhm9BtcnEwtBGVTgmKPyXkYuYGvdExrQ==
+	bh=iopb6b/xLILG7csjeYen8TDKwuGUUykCzKNAr1rkcAU=;
+	b=ghuOWd7/Fq1Eq2Jrnu4OEPI/YFDy1tJRl8pq/q5DB55dWyxwQW+M0WkHZhBI5/NdzgnS
+	 O1kyUuaP8aGbBBVhM/8MoRmwUem9fCmdBYRGYTMe5/m3wclGsXxaTLM6dw6mTCJA+yAyM
+	 H//fn2fFEb9njjh0dg1BLj6puRmpyGfNQFD2HQSbiOYRqMXi8xcqWqVoDx2oougcOUk+o
+	 s4pj3gCCtpNG2ZHlfhDcRVzpMaJR924O29zHZ4nZMvg/NECrhn2+dN904wq9nS47w1NBi
+	 ISt46zxCrZo6ruROZY4/qntPRI1E5nY0Txw7XzW9qAXyl3zLO9zoaJT8bmH+RYYiU/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUo0Vwq0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JPkVaJ1D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B7E7606A31A
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 17:16:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED019606A32E
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 17:18:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUo0Vwq0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 018D81F0092B;
-	Thu, 10 Dec 2026 17:16:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JPkVaJ1D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B14E1F0092B;
+	Thu, 10 Dec 2026 17:18:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796922998;
-	bh=KSsk5w22b5iTQLuAHb6WMKNLgFBpbSXAXIkKyU5VQNI=;
+	s=k20260515; t=1796923104;
+	bh=iopb6b/xLILG7csjeYen8TDKwuGUUykCzKNAr1rkcAU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EUo0Vwq0pSaNW5N9p8uUcSNMDmbnIxynSguaaM3XpM0/CwRYbw4Nd0NxwGQBQRtgW
-	 BtmeFwDghxI9mMcJfDr5BtAFRZMBppfJrS+yL/uBLj3y15arCrpQXWhyJBRQNjfDD1
-	 46Dybjco3PP2X5S/tzkt9R13+xhVBig9xQsSk0uQ8byP5GbNEdAJZWuZNnOn745x4Y
-	 n2gkR2e4TDfXcOaaVYPsBW+N+ZBmvHsfWw9Rr0N5Y4W6guYAbXrfsBvN4MkF5/XWmy
-	 G1Q4fWNr4UNaj/pxnW0ge8Nu2amz4spq3+UdVKD5fQ8HkUgrwjTSOowTDic1yXC4wJ
-	 EWP54DbXon45w==
-Message-ID: <sashiko-outbox-261725@kernel.org>
+	b=JPkVaJ1DxE0jNNfaKcV57T/NNQTJYrGSSwMLFprdTZN8rUrrooytBMOnnNLSKv5gw
+	 YT4a+D13eocLchrzHmT7/eCseKIwrkPQ7m+3DBsFtXeMYr+z3Qm54I9FvaKg82tRdk
+	 q02t/o6aej7Vma0oQyk3FwjDscVtqU6/j5iBYe120NdCUvMmfZQl9H4XL2wbbIGT5S
+	 WoxY97xcW9i7PFuOLJQnSdeRQ3tlmirjryKu2NSK5ZcHvAFTFbrm8rxJ5h5x9ftpsD
+	 W/iKKY7QQ5CkFep3r8nLlmao1FqRke5iamGqANNJx9Pkwc5mePOujxuO3dx8H5mZRq
+	 nvHoFjtJdqOhw==
+Message-ID: <sashiko-outbox-261727@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 5/9] perf tests data: Verify buildid-list with-hits
- filtering
+Subject: Re: [PATCH v3 9/9] perf tests: Check perf list options
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Arnaldo Carvalho de Melo" <acme@kernel.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261210170449.13260-6-acme@kernel.org>
+In-Reply-To: <20261210170449.13260-10-acme@kernel.org>
 References: <20261210170449.13260-1-acme@kernel.org>
- <20261210170449.13260-6-acme@kernel.org>
+ <20261210170449.13260-10-acme@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,79 +60,78 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 17:16:37 +0000
+Date: Thu, 10 Dec 2026 17:18:24 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] perf tests: test_buildid_list_hits() keeps build-id-less rows
-  in full_paths
+- [Medium] perf tests: test_list_options() masks perf list failures and
+  skips as pass
 --
 
-commit 84c4f2adafe9b44613e0e82bbed3b81c3ddbeaf8
+commit af7dade6258771750ef831d68e366366ddb3c276
 Author: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-perf tests data: Verify buildid-list with-hits filtering
+perf tests: Check perf list options
 
-This commit adds test_buildid_list_hits() to data_pipeline.sh to inject a
-build-id table with perf inject --buildid-all and check that perf
-buildid-list -H keeps sampled DSOs while filtering out unhit mapped DSOs.
+This commit adds a test_list_options() subtest to
+tools/perf/tests/shell/list.sh to verify the --unit, --details, and
+--deprecated options of perf list.  It also runs the python setup for
+test_list_json() in a subshell so only that subtest is skipped when
+python is missing.
 
-> diff --git a/tools/perf/tests/shell/data_pipeline.sh b/tools/perf/tests/s=
-hell/data_pipeline.sh
-> index ffc7afa86d911..f0c7cef3a5c0b 100755
-> --- a/tools/perf/tests/shell/data_pipeline.sh
-> +++ b/tools/perf/tests/shell/data_pipeline.sh
-
-[ ... ]
-
-> @@ -142,6 +157,100 @@ test_buildid_cache_purge_all() {
+> diff --git a/tools/perf/tests/shell/list.sh b/tools/perf/tests/shell/list=
+.sh
+> index d4a0b04154d63..ddd522f117c3c 100755
+> --- a/tools/perf/tests/shell/list.sh
+> +++ b/tools/perf/tests/shell/list.sh
 
 [ ... ]
 
-> +	has_path "${full}" "${perf_bin}" ||
-> +		{ fail "hits: ${perf_bin} not in the full list"; return; }
-> +	has_path "${hits}" "${perf_bin}" ||
-> +		{ fail "hits: ${perf_bin} not in the --with-hits list"; return; }
-> +
-> +	# -H prints DSOs that were sampled but have no build id with the id
-> +	# column empty, i.e. the row starts with spaces; the injected
-> +	# table omits them, so only rows starting with the id count below.
-> +	# Paths are the rest of the line after the id column, as they may
-> +	# contain spaces.
-> +	# comm -13 keeps the full-list paths that the --with-hits list does
-> +	# not have: mapped DSOs without samples.
-> +	awk '
-> +		{
-> +			line =3D $0
-> +			if (line ~ /^ /)
-> +				sub(/^[[:space:]]+/, "", line)
-> +			else
-> +				sub(/^[^[:space:]]+[[:space:]]+/, "", line)
-> +			print line
-> +		}
-> +	' "${full}" | sort > "${full_paths}"
-> +	awk '
-> +		/^ / { next }
-> +		{ sub(/^[^[:space:]]+[[:space:]]+/, ""); print }
-> +	' "${hits}" | sort > "${hits_paths}"
+> @@ -26,11 +29,109 @@ test_list_json() {
+
+[ ... ]
+
+> +  if [ "${rc}" -eq 2 ]; then
+> +    echo "[Skip] json: python not available"
+> +    return 0
+> +  fi
+
+[ ... ]
+
+> +test_list_options() {
+
+[ ... ]
+
+> +  if ! perf list --no-desc > "${plain}" 2>/dev/null || [ ! -s "${plain}"=
+ ]; then
+> +    echo "[Skip] list: perf list produced no events"
+> +    return 0
+> +  fi
+> +  perf list --no-desc --deprecated > "${deprecated}" 2>/dev/null ||
+> +    { echo "[Fail] list: perf list --deprecated failed"; return 1; }
+> +  if ! perf list --no-desc > "${dir}/plain2.txt" 2>/dev/null ||
+> +     [ ! -s "${dir}/plain2.txt" ]; then
+> +    echo "[Fail] list: perf list failed"
+> +    return 1
+> +  fi
 
 [Severity: Medium]
-Should the full_paths awk filter also skip space-prefixed rows like
-hits_paths does?
+Does this mask a failing perf list --no-desc as a pass?
 
-If write_build_id() fails during perf inject --buildid-all,
-perf_header__adds_write() clears HEADER_BUILD_ID and exits 0.
-perf_session__list_build_ids() then falls back to with_hits =3D true, so
-full.txt and hits.txt get identical space-prefixed rows with no build ids.
+If perf list --no-desc exits non-zero (for example due to an option parsing
+regression or a crash), the || check treats it the same as an empty listing
+and returns 0, skipping all option checks instead of failing like the
+second perf list --no-desc call for plain2.txt right below it.
 
-Because full_paths keeps those rows while hits_paths drops them, comm -13
-reports unhit entries from identical inputs, comm -23 passes against empty
-files, and has_path() accepts the build-id-less perf_bin row.  With two or
-more sampled DSOs, the test silently passes without any filtering.
+Both test_list_options() and test_list_json() also return 0 on skip while
+the script always ends with exit 0.  Because shell_test__run() in
+tools/perf/tests/tests-scripts.c requires exit status 2 for TEST_SKIP, a
+run where all subtests skip is reported as TEST_OK.
 
-Skipping /^ / rows when building full_paths and checking buildid_for_path()
-for perf_bin would avoid this false pass.
+Checking the exit status of perf list --no-desc separately from empty
+output and exiting 2 when every subtest skips would avoid both false
+passes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210170449.1326=
-0-1-acme@kernel.org?part=3D5
+0-1-acme@kernel.org?part=3D9
