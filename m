@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918189;
-	b=TX5dlzeld/sMURcfvzyMz3kVEzZ04/VabdWRVk4hiHkgaogGBg7OMjqSiX95kPLnX6Rj
-	 yPWHlmQudxpUEUsId9dqm2KliRMy/9lX+4oXkucwk8iHlcZLOb+Xvl840iZ5cHiKDXHf4
-	 QIIc1Me/cDiBHgiMvbJz+VUN1iIWKjw4VxYeiEc0ikhpNo0Nd1uw8a4LzOJuGV3PmPgqs
-	 7USKTKdyWi3UHQJh8u+OmKhyE5d+YRreStuAO7aE3FgT7ozd3ZloRXoS77Zd2VV6PTlP6
-	 uoI+j3IyvdMH4ONO80Z/3JzayFrK9LTIMZRld2FEF10hMiNeFZG7IgbZWyfNEB6BpIQ==
+	t=1796918190;
+	b=NE5/UwlOMT9KMheP6SxbwVAiOceCOXnt8D/dUgg1a9UZFTcOhXYB+F+x0yvOKr+SChPp
+	 k/2ZOhEBPybj/xhGps+kVb4n0AqAVjxDlzBd8zylGgyCCExC9GiUr4AM0x2Mao+TTQ/mI
+	 TuxtGlVrZZmIkLem0oNu0JSg1X7FBUkU5D+eGhPO13puvUqcFUOn/8HeecqFSKnWZ6mMR
+	 +fwFgaQ0nL26XH++IFWxt8tElsHw2xSvcQJNmGjubTFMZ4tGGsI1gZsW9TOJEulQnXvrx
+	 mRmxDkGuvNhxvrPnT5xvQOx17t3Jl0isnD1vdA+HkOho+SXjyf6LG8p8N1+XiWaRK0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918189;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918190;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=m8c71KquLXSL5sjrOGEQNaxbD7MHcPAlSq7IO8q1YgQ=;
-	b=06YZX+jTeAErk5/SY7pW0XumapLjpTh487eqSoMGz3rMFsNJ1dLmJ/+EhLqlpwe4CPcn
-	 ZIOO5l4APoaSD8f/M/gDPWnzrqwDg+umJaZgAazwNB4OOlV3fIfS64w0IPxwHoyfZImNY
-	 yJmKyY3igrK/+OpqsTRicnDU3MP2SCCcz+Xh/U2EembZG3t/ScVryqpoT3AP2cS1wZwf0
-	 TXWvHHFv5RrvNEoJ3BuOza5gV7KnxVF2bRZSK9i2GP4L/xNTUBePjTrUvJXQfsUm9v4ps
-	 G1v1Wf6HLzg35helGagRfQ05x/O3oQs0Lvk1n7y9gSig1nHR8AWdn2t2d1bweU56TAQ==
+	bh=DaesEnBafKFTZm/eUqYbbgWS0InD6N7hjjb65noGyyc=;
+	b=jQeIKYiFCCT6OsD7fDnYbeUTSMrZNZgdTeMWgiPKdyr96RjTZLrZzzYVDz7vmCcxQjfE
+	 ShNx4vTczC5atPqvY9HiQVlA4uV5CUPYPeBR5/acQB2tAiLrVgSWRZAsDAfaDnP1OEel1
+	 JXrUFbVuibfdAx/4w5llcMZ0MT9j5a0GoDXeSNr1Kz2QcuVrl9gqKnEL5ugJB7kZO88VO
+	 ZuExBBsQl7FZ6GNlGM59D4fDApIAk7W/w8us17CX9TYmpi6YzoHkFHH7EuUSvEcNYwTYm
+	 0bgeuralxoUfiOVY9Pyxs5dEbF2UaXsN7U6y4j1gYBWXkVfdJGIP0/tTRBF2fq/PMhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mf0H30r9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FWQx+RCV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B72D6606A68B
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 15:56:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D13C606A68F
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 15:56:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mf0H30r9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DBF41F0092B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FWQx+RCV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFC751F00A07;
 	Thu, 10 Dec 2026 15:56:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796918189;
-	bh=m8c71KquLXSL5sjrOGEQNaxbD7MHcPAlSq7IO8q1YgQ=;
+	s=k20260515; t=1796918190;
+	bh=DaesEnBafKFTZm/eUqYbbgWS0InD6N7hjjb65noGyyc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Mf0H30r9D8OSq6gliEpPwDEV216Z7jtUqE6zM6SvBCu6sI6rKBbLMFXNdxamFxg7D
-	 TF41Z453rLtfK+DaLOVN0dK66jHvB10ljQCEG3tuYJ8eMo6nFUgs74cwfa07gjA9Ce
-	 YFLorCBUyUCeItX8Cbv/xKK7KzDsWVnFYeNXzDOHHOizxt863nLkxjWOwhqROQXc42
-	 tMplnhC5nGnd1MDBR7P/Cj53HQZQL9kpxOf2nx6bsZLuqRbm8IuPj0C1AQ5uG8wOE4
-	 MZftbGnwSYoVXuMz3e5JPh/Nbrwan9V+RW0IXgPAcgGLc21HRHxXtEO1Zi9mo0mRib
-	 g9J5zkOlUHnIQ==
-Message-ID: <sashiko-outbox-261525@kernel.org>
+	b=FWQx+RCVNk4dqUkJLWETw8FFgbKYBV/uSxYAHvG5UbdbLRug/ggUPOdF3MyEuFylB
+	 +pPWB3kBmhfTe+X9eCqaw2ShtbHMLwVrjyEiPalfHkJ4QirL4i9nFd7izsV3GVfKop
+	 Srdgm0ldHK6GNfs32bN7vpaLo9APqOXNSrGfoJysrzhvk5rvS+6xxoMg5GjVwQMrOh
+	 8yA9wfU5VLFc+xLIwg6K2s/umwUtJ/vJ47iHOXPuT7UadpUIgTl/48eEyORfFtF+AE
+	 Dv7m7sF6Kf8Hgy8gDyyH8Tdghcl5ammPXK6BYlSie7AEw/utmfrFiBHWH61pOgiVTu
+	 omfwL41SpR6Ng==
+Message-ID: <sashiko-outbox-261526@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 10/13] perf vendor events arm64: Add C1-Pro events and
- metrics
+Subject: Re: [PATCH 00/13] perf vendor events arm64: Update to latest json
+ source
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Clark" <james.clark@linaro.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261210-james-perf-c1-events-v1-10-cd73d5864fa1@linaro.org>
+In-Reply-To: <20261210-james-perf-c1-events-v1-0-cd73d5864fa1@linaro.org>
 References: <20261210-james-perf-c1-events-v1-0-cd73d5864fa1@linaro.org>
- <20261210-james-perf-c1-events-v1-10-cd73d5864fa1@linaro.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -63,87 +62,25 @@ Precedence: list
 MIME-Version: 1.0
 Date: Thu, 10 Dec 2026 15:56:29 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] perf vendor events arm64: load_average_latency divides by
-  MEM_ACCESS
-- [Low] perf vendor events arm64: c1-pro backend metrics omit
-  IMP_WFX_CLOCK_CYCLES
---
+Sashiko has finished reviewing this 13-patch series:
 
-commit af1a59eb8d0fc98edfc3fd37dfc9921685b9c85a
-Author: James Clark <james.clark@linaro.org>
+- Patches 1, 2, 4, 5, 7, 8, and 13: no issues found.
+- Patch 3 ("perf vendor events arm64: Update N3 events and metrics"): 1
+  potential issue (1 Low)
+- Patch 6 ("perf vendor events arm64: Update N1 events and metrics"): 1
+  potential issue (1 Low)
+- Patch 9 ("perf vendor events arm64: Add C1-Nano events and met..."): 2
+  potential issues (1 Medium, 1 Low)
+- Patch 10 ("perf vendor events arm64: Add C1-Pro events and metrics"):
+  2 potential issues (1 Medium, 1 Low)
+- Patch 11 ("perf vendor events arm64: Add C1-Premium events and..."): 4
+  potential issues (4 Medium)
+- Patch 12 ("perf vendor events arm64: Add C1-Ultra events and me..."):
+  4 potential issues (4 Medium)
 
-perf vendor events arm64: Add C1-Pro events and metrics
-
-This commit adds PMU event and metric JSON definitions for the Arm C1-Pro
-CPU, updates mapfile.csv, and adds L3D_CACHE_HIT and LL_CACHE_HIT to
-common-and-microarch.json.
-
-[ ... ]
-
-> diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-pro/metrics.json b/t=
-ools/perf/pmu-events/arch/arm64/arm/c1-pro/metrics.json
-> new file mode 100644
-> index 0000000000000..1af5bde2b6eb0
-> --- /dev/null
-> +++ b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/metrics.json
-> @@ -0,0 +1,998 @@
-
-[ ... ]
-
-> +    {
-> +        "MetricName": "backend_busy_bound",
-> +        "MetricExpr": "STALL_BACKEND_BUSY / STALL_BACKEND * 100",
-> +        "BriefDescription": "This metric is the percentage of total cycl=
-es stalled in the backend due to issue queues being full to accept operatio=
-ns for execution.",
-> +        "MetricGroup": "Topdown_Backend",
-> +        "ScaleUnit": "1percent of cycles"
-> +    },
-
-[ ... ]
-
-> +    {
-> +        "MetricName": "backend_core_cme_bound",
-> +        "MetricExpr": "STALL_BACKEND_BUSY_CME / STALL_BACKEND_CPUBOUND *=
- 100",
-> +        "BriefDescription": "This metric is the percentage of total cycl=
-es stalled in the backend due to the resource constraints to dispatch to th=
-e SME2 unit.",
-> +        "MetricGroup": "Topdown_Backend",
-> +        "ScaleUnit": "1percent of cycles"
-> +    },
-
-[Severity: Low]
-Should backend_busy_bound and backend_core_cme_bound subtract
-IMP_WFX_CLOCK_CYCLES from their denominators?
-
-Sibling metrics using STALL_BACKEND or STALL_BACKEND_CPUBOUND (such as
-backend_core_bound and backend_core_rename_bound) all subtract
-IMP_WFX_CLOCK_CYCLES.  Omitting it inflates the denominators during WFx
-snoop handling and deflates both Topdown_Backend percentages.
-
-[ ... ]
-
-> +    {
-> +        "MetricName": "load_average_latency",
-> +        "MetricExpr": "MEM_ACCESS_RD_PERCYC / MEM_ACCESS",
-> +        "BriefDescription": "This metric measures the average latency of=
- load operations in CPU cycles",
-> +        "MetricGroup": "Average_Latency",
-> +        "ScaleUnit": "1cycles"
-> +    },
-
-[Severity: Medium]
-Does load_average_latency underreport latency by dividing by MEM_ACCESS
-instead of MEM_ACCESS_RD?
-
-MEM_ACCESS_RD_PERCYC counts only outstanding reads per cycle, whereas
-MEM_ACCESS counts both reads and writes (MEM_ACCESS_RD + MEM_ACCESS_WR).
-Including stores in the denominator dilutes and underreports average load
-latency whenever store operations occur.
+Detailed reviews have been sent as separate replies to patches 3, 6, and
+9-12.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-james-perf=
--c1-events-v1-0-cd73d5864fa1@linaro.org?part=3D10
+-c1-events-v1-0-cd73d5864fa1@linaro.org
