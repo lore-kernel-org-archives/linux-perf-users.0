@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796924421;
-	b=tK7GdmD05rPx/3BT+XCIGAht2n2xGUpPHGstYSPyGdk10JgOOpzoYC660iTEaFN5quGw
-	 t8QmTCrpl8zplbSROYzSPpSmbN/YcJZXmHkTcu17IgH8q/Q1fFsJaI5qgy3OIP6iqKFO+
-	 jndZ9JjWy5dEAScqOl6OHYuZxsT/3Di+CZvQDC/vTM38XJVa1hYkmOQyZbGEPklSsE50d
-	 fDwvQ8P5s6Qc0s3HQqVoypjMfXrnttEly0iI9CFLi2ntjl5xYd1NCxKt7QNeggkB5ClEy
-	 mTQb4//KXLpT6c7I0VVOnjd5wkdi2qj/EZ2sHrnOrRVMrTBBoNVGO7JhaxlxDZz2KsQ==
+	t=1796924425;
+	b=2dZ285EBt0GuEr8d+GgHFDtJhn2k4k5MWBBZLY2CGByuQkeQWuJkts5IweRCPYQb+m2g
+	 9pi2ENvOxlFgbpJS8iC8lMKAxzVmc5WZfB3/DLLuki7Uh1b11l3ymxbx1ZzT6gMGOi1kt
+	 +rlzZW1zUbsFoNhXj75Uxowxps3qNqCe+K2Ptqnh3n7qCuDmuOcXrFMCZYSaaTWwlG6nA
+	 j6fPHiaJPUcELZDyg3GQtrQb1J/f5BGjWkl31/9tfO4ZNSSgrTXCpH3GZ66jZPgoGRe3b
+	 4jPJNPluHKB8ojp9/oFQN3pEhmNYxZd6/PKsoJ2FiGKV3dfrWDa10YQojviRxLjA0Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924425;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SqJwsGFVcaX/gUUZ/B5YiNvVt+3/LVPgSbQdtIf3gJI=;
-	b=TH1YnxesII4S+wfGQBP/cjKil8OnlpblT9B49T+Vj2JLXdqDxVlifIp+T3xWrCgalHvK
-	 d3dXKcP9lj5+9YXi+Kx/3w6Z2tnV0bs8Nrn34BhU01jmHyod2m7xh9559DvYea7Xam6ku
-	 QWscQxEEpPH+uXAJxLuMUThwqpAmwTwMiLnUEwzw0OA/FD92bv1sTjOSZWJz/oaZDsNYq
-	 NXJ4HnvXzFyAgqbqKSpV0tDOx7vm3LNexA+srBLrTuZ0YrjOb4s1V7lbnq7ee9l6RmApP
-	 uFEP2dih2gN1yy05Gr7FsIkjl8Qf3kDZzyLXD7vfZRLp10ndA91IRgODAnqGnnD9Dig==
+	bh=FUWfObDxyJ2EPZJQhX0zP8C7MB8SsWDVlrsVh3tI9Uo=;
+	b=DSAXGRUKG9q8joqIAs/OQzON9Jg8U4d91B0Tkomkv1/mAmrLjNBr9uwKo3k7Gk0snTkV
+	 63Z4mQWFCd63VidpucALqY+q4iPNxMa8lJjS07ESAmeveChCT4V6+AZFCVXb5zJvC6AEy
+	 T0q6OII9rEF4HOWBqmvbsLp4NFI+U7iqjkksvsAlYYH2ULPx0GUQYZdbxvAuVKMRoVNVq
+	 w4DNNyOmw349kjy04j2g+v/UcHKA/BJ2g3dsQMp4KCnZtwlG5sjOFHwT8mOWpKdNiE5ka
+	 vkyQbelTcrp29fkviZEmXYtr7JIBoglUm0tWV54hCL1RNfvRFSTTxkI8KBs3YIf7Z2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWbTELyU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbNzrk9K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3A94606A327
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 17:40:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB7D606A31A
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 17:40:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWbTELyU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7018B1F00A04;
-	Thu, 10 Dec 2026 17:40:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbNzrk9K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C8D11F00A10;
+	Thu, 10 Dec 2026 17:40:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796924421;
-	bh=SqJwsGFVcaX/gUUZ/B5YiNvVt+3/LVPgSbQdtIf3gJI=;
+	s=k20260515; t=1796924425;
+	bh=FUWfObDxyJ2EPZJQhX0zP8C7MB8SsWDVlrsVh3tI9Uo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gWbTELyUr4zKcBjvEVhvNPfdFoGXUs95riIY9fQMVH5O/S+Rd+zsISuD5ocC1zKMf
-	 XShclCKBtsvP/kc4EXTqSN1GgBAuVhYFNNwe7XaTPgZQMquYcCQ1qmg1Y/c+VbY2ZH
-	 TPgHpcO1NkzCEwPVt3VIDRwRd/7TMrpfnH2LqgW5jYlpqvdA91qJqDRkaVEVLDY0c7
-	 ObhBqj7+CfopW378n4tJJeVLSNmefPEBkd6JwaDbhQzghu0Y6P7iCjfpXU3Bo3TsBP
-	 K8ldacigpVQYb/PrB+Nbm11GDIbIwKYSIhjv16O50LONdcLFroDI2yXFjzwfvOkicx
-	 WGSe1R1OBpLGg==
+	b=XbNzrk9KqOhJHSOUZ/vrdGRQFkfz2G4tliYsdkjQOrgR9YukV1LzqFQQbl7R0TjOd
+	 3AxXRdtZ1YX4uXcfXIGOi1zbbRxcOgtFPSJ67I62LOjC1EaYfIzzfdhOti2qUcdV7K
+	 QUfmQ9YX4vqhYQnSklTxu5RPgXe2q5SITe4l22Hr5rwl5ZanCIqT4itOjBY0IheIlA
+	 aDtpNc/aEixhNny1d4+h88u285l+qlw+b0Q8rAVQHJRWXNCAkDG+XpFk93qTsH3g2z
+	 i87Yv0RyvRG6ucVj91X5J4C0vu9TngRlCPsnrk6Ka/wrLQ6z/WPLkMJdIQyqt+JieZ
+	 PfdkZuCm7lkSQ==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
 To: Namhyung Kim <namhyung@kernel.org>
 Cc: Ingo Molnar <mingo@kernel.org>,
@@ -51,9 +51,9 @@ Cc: Ingo Molnar <mingo@kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Athira Rajeev <atrajeev@linux.ibm.com>
-Subject: [PATCH v4 5/9] perf tests data: Verify buildid-list with-hits filtering
-Date: Thu, 10 Dec 2026 14:39:45 -0300
-Message-ID: <20261210173949.23322-6-acme@kernel.org>
+Subject: [PATCH v4 6/9] perf tests data: List kernel map build ids
+Date: Thu, 10 Dec 2026 14:39:46 -0300
+Message-ID: <20261210173949.23322-7-acme@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261210173949.23322-1-acme@kernel.org>
 References: <20261210173949.23322-1-acme@kernel.org>
@@ -70,147 +70,81 @@ Content-Transfer-Encoding: 8bit
 
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-Inject a build-id table for every mapped DSO of a recording, then compare
-perf buildid-list with and without --with-hits.  Assert that the workload
-is listed with hits and that a DSO seen only in the mmap events is dropped
-by the option.  Require perf's row in the full list to carry a build id
-and count only rows starting with an id in both listings, so a listing
-without the injected table cannot pass vacuously.
+Run perf buildid-list --kernel-maps and assert that every line carries
+two address columns and either a bracketed kernel or module name or the
+file path of a module found under /lib/modules, that no other path is
+listed, and that the [kernel.kallsyms] build id matches
+perf buildid-list -k.
 
 Reviewed-by: Athira Rajeev <atrajeev@linux.ibm.com>
 Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 ---
- tools/perf/tests/shell/data_pipeline.sh | 105 ++++++++++++++++++++++++
- 1 file changed, 105 insertions(+)
+ tools/perf/tests/shell/data_pipeline.sh | 47 +++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
 
 diff --git a/tools/perf/tests/shell/data_pipeline.sh b/tools/perf/tests/shell/data_pipeline.sh
-index ffc7afa86d9112f6..cbf5b69c90a63260 100755
+index cbf5b69c90a63260..3400883ff89e66ee 100755
 --- a/tools/perf/tests/shell/data_pipeline.sh
 +++ b/tools/perf/tests/shell/data_pipeline.sh
-@@ -40,6 +40,21 @@ buildid_for_path() {
- 	'
+@@ -246,6 +246,52 @@ test_buildid_list_hits() {
+ 	echo "Check buildid-list --with-hits filtering [Success]"
  }
  
-+has_path() {
-+	awk -v p="$2" '
-+		{
-+			line = $0
-+			if (line ~ /^ /)
-+				sub(/^[[:space:]]+/, "", line)
-+			else
-+				sub(/^[^[:space:]]+[[:space:]]+/, "", line)
-+			if (line == p)
-+				found = 1
-+		}
-+		END { exit !found }
-+	' "$1"
-+}
++test_buildid_list_kernel_maps() {
++	echo "Check buildid-list --kernel-maps"
++	local dir="${workdir}/kmaps"
++	local list="${dir}/maps.txt"
++	local kernel_id sys_id
 +
- perf_bin=$(readlink -f "$(command -v perf)") || {
- 	echo "[Skip] perf not found"
- 	cleanup
-@@ -142,6 +157,95 @@ test_buildid_cache_purge_all() {
- 	echo "Purge an isolated build-id cache [Success]"
- }
- 
-+test_buildid_list_hits() {
-+	echo "Check buildid-list --with-hits filtering"
-+	local dir="${workdir}/hits"
-+	local cache="${dir}/cache"
-+	local data="${dir}/d.data"
-+	local inj="${dir}/inj.data"
-+	local full="${dir}/full.txt"
-+	local hits="${dir}/hits.txt"
-+	local full_paths="${dir}/full.paths"
-+	local hits_paths="${dir}/hits.paths"
-+	local unhit="${dir}/unhit.txt"
++	mkdir -p "${dir}" || { fail "kmaps: cannot create ${dir}"; return; }
 +
-+	mkdir -p "${dir}" || { fail "hits: cannot create ${dir}"; return; }
-+
-+	perf --buildid-dir "${cache}" record --no-buildid --no-buildid-mmap \
-+		-o "${data}" -e task-clock:u -- perf test -w noploop 2>/dev/null ||
-+		{ fail "hits: perf record failed"; return; }
-+
-+	# --buildid-all adds a build-id table for every mapped DSO, including
-+	# the ones that were never sampled.
-+	perf --buildid-dir "${cache}" inject --buildid-all -i "${data}" \
-+		-o "${inj}" 2>/dev/null ||
-+		{ fail "hits: perf inject --buildid-all failed"; return; }
-+
-+	perf --buildid-dir "${cache}" buildid-list -i "${inj}" > "${full}" ||
-+		{ fail "hits: perf buildid-list failed"; return; }
-+	perf --buildid-dir "${cache}" buildid-list -H -i "${inj}" > "${hits}" ||
-+		{ fail "hits: perf buildid-list --with-hits failed"; return; }
-+
-+	has_path "${full}" "${perf_bin}" ||
-+		{ fail "hits: ${perf_bin} not in the full list"; return; }
-+	has_path "${hits}" "${perf_bin}" ||
-+		{ fail "hits: ${perf_bin} not in the --with-hits list"; return; }
-+	[ -n "$(buildid_for_path "${perf_bin}" < "${full}")" ] ||
-+		{ fail "hits: ${perf_bin} has no build id in the full list"; return; }
-+
-+	# Rows without a build id have the id column empty, i.e. they
-+	# start with spaces; only rows starting with the id count below,
-+	# in both listings.  Paths are the rest of the line after the id
-+	# column, as they may contain spaces.
-+	# comm -13 keeps the full-list paths that the --with-hits list does
-+	# not have: mapped DSOs without samples.
-+	awk '
-+		/^ / { next }
-+		{ sub(/^[^[:space:]]+[[:space:]]+/, ""); print }
-+	' "${full}" | sort > "${full_paths}"
-+	awk '
-+		/^ / { next }
-+		{ sub(/^[^[:space:]]+[[:space:]]+/, ""); print }
-+	' "${hits}" | sort > "${hits_paths}"
-+
-+	# With only one mapped DSO with a build id (a static build, no
-+	# vDSO) nothing can be unhit; skip instead of failing.
-+	if [ "$(wc -l < "${full_paths}")" -lt 2 ]; then
-+		echo "[Skip] hits: only one mapped DSO with a build id"
++	if ! perf buildid-list --kernel-maps > "${list}" 2>/dev/null ||
++	   [ ! -s "${list}" ]; then
++		fail "kmaps: perf buildid-list --kernel-maps printed no maps"
 +		return
 +	fi
 +
-+	comm -13 "${hits_paths}" "${full_paths}" > "${unhit}"
-+	if [ ! -s "${unhit}" ]; then
-+		fail "hits: no mapped DSO without samples"
++	# The build id of the [kernel.kallsyms] row of the listing.
++	kernel_id=$(awk '$NF == "[kernel.kallsyms]" { print $1 }' "${list}")
++	if [ -z "${kernel_id}" ]; then
++		fail "kmaps: [kernel.kallsyms] is not listed"
 +		return
 +	fi
 +
-+	# comm -23 would keep hits-list paths absent from the full list:
-+	# --with-hits must not invent entries.
-+	if comm -23 "${hits_paths}" "${full_paths}" | grep -q .; then
-+		fail "hits: --with-hits listed a DSO absent from the full list"
++	# Kernel map lines carry two address columns and a bracketed name,
++	# except for modules whose file is found under /lib/modules, which
++	# are printed with the file path.
++	if grep -vEq '^([0-9a-f]{40})?[[:space:]]+[0-9a-f]+[[:space:]]+[0-9a-f]+[[:space:]]+(\[[^]]+\]|/[^[:space:]]+)$' "${list}"; then
++		fail "kmaps: unexpected line format"
++		head -5 "${list}"
 +		return
 +	fi
 +
-+	# The build ids in the --with-hits listing must be the ones from
-+	# the full listing.
-+	awk '
-+		/^ / { next }
-+		{ id = $1; sub(/^[^[:space:]]+[[:space:]]+/, ""); print id " " $0 }
-+	' "${full}" | sort > "${dir}/full.ids"
-+	awk '
-+		/^ / { next }
-+		{ id = $1; sub(/^[^[:space:]]+[[:space:]]+/, ""); print id " " $0 }
-+	' "${hits}" | sort > "${dir}/hits.ids"
-+	if comm -23 "${dir}/hits.ids" "${dir}/full.ids" | grep -q .; then
-+		fail "hits: --with-hits reported a different build id"
++	# Paths name kernel module files; anything else would be a
++	# userspace DSO.
++	if grep '/' "${list}" | grep -qvE '/(usr/)?lib/modules/'; then
++		fail "kmaps: a userspace path was listed"
 +		return
 +	fi
 +
-+	echo "Check buildid-list --with-hits filtering [Success]"
++	sys_id=$(perf buildid-list -k 2>/dev/null)
++	if [ -n "${sys_id}" ] && [ "${kernel_id}" != "${sys_id}" ]; then
++		fail "kmaps: ${kernel_id} does not match the kernel build id ${sys_id}"
++		return
++	fi
++
++	echo "Check buildid-list --kernel-maps [Success]"
 +}
 +
  test_archive() {
  	echo "Archive a userspace workload recording"
  	local dir="${workdir}/archive"
-@@ -189,6 +293,7 @@ test_archive() {
- test_archive
+@@ -294,6 +340,7 @@ test_archive
  test_buildid_cache_missing
  test_buildid_cache_purge_all
-+test_buildid_list_hits
+ test_buildid_list_hits
++test_buildid_list_kernel_maps
  
  cleanup
  exit ${err}
