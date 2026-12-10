@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921181;
-	b=vGnuod4wyVwtUk5S7FNHjSP5CjbqLhxxYB5wBsW+SFvQJ2kxfENIIIsXvMLXg4wct9WH
-	 whM0xgCB4aHijgoFdU5VF74b1Lj9UOSC8G0qh4F7cS9qoTXMOmChhSOeFqmIDhLE22DrJ
-	 8vghCbEhkW28LyEODJhXyZ8o1AOcaaqVXmTquTrsl7qbPoFIdw/OLLaa49KnSHkw7Hk2J
-	 pPwu2wudCSlr0QjjPN8PpmPRW5Dubbko3PFmXMCN/CScwexBGP6XzpxouHkXbzEuufBQm
-	 63dTw69EQz4nqmzqf465TVgPO2CzvGv4X2gJooTwuU0eqhqnst5IzJl1XWRht9VaGNw==
+	t=1796921253;
+	b=fqfnlk/ozspdZjPHG+FI32Cxcs0qZP1DBrAIuZ+5nw8xvPjT7ORRGQ4xC5vkvhaXCZG5
+	 V6AsJkFE6EXlLgO2hm9mM8S+N3apln0fGRMxGAPlSkYSKoeCEwqoo7KIecCUCdyWRXSfS
+	 VOQQV4RU45zAjbmYU3mAvJy4A46RbQbd99BmJ0T7OHdeeTO1uAXuNZ75LCkQcq6eMTOhS
+	 QI+FxFkVGITAsJtMP9DftWz+WKp3851PnXecCJbd9qGp6Yg9m/HtuYqECsWmDRqG4TcOX
+	 DV4ThuxMuE7q8DEahs1sl9tDYRubrC6AkQWYrAoXh2ReJCu5BjwN5WK8UmoxDqxpzLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921181;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921253;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=qpKn2xs1+Y/dcYYKamTwIXYM6S/jRHL3W8Q23hUtAmg=;
-	b=JpHw//cVtJBKXir4BSInNFZ+rnw5Z8YjYxP4NPX09BCVi3W0M/5TWl2fU5YqbHOXAreN
-	 FnuhwLHmC6nmxeNpyZEN7/wfllP1EAB8Vj8ImotFFezoEodrsZX/G5bq0p8D57E1baor2
-	 ppTXDNMxbF2WJ2Fia2XTFO7VNU4+LzFYiSqmVi0+p+Btd6tDmEYx9How10p4AElMgSVdr
-	 X3+CXNnhrqy6JPRHVMX0mcthB0oo3tUuGJ1dvSL2W/gdeh1V2w21of1HHVG3JLx4K7Nhj
-	 SytJ8WI743tILbMuYPYxHixrifuGUmAVW/FF0ct33dRDWwvYICMTZ87phCAAWn9m3qg==
+	bh=ZQAyYzd2YyXLbmFgQPjn88ku1jT08enjwO89ob2QRXU=;
+	b=ZcRhMtQsdojK8khUBdK7t+nSfMiLSClMCHOfsNLWzkRt99Bn14dGv9XIv/XAxnAQxH8j
+	 d03QIfzckZt+HSUpSvm0+D92mwKE26QGyGSaA6trTGWU9FfE1EGRT3oX8YWTysdRo7USW
+	 OBxw0Z8TeKOB08RsbPIYwwt8q7KzLB907N0oDo83kN0fEaq+AXx1hfRpMdioFkaH++nP3
+	 pbi+o17aODFyn47p021fj440bDcVNoPhaZMPewv1jJ8kRW3uKRLHeQSwtf/nA91jgmEZx
+	 oG8jcQmXmigEXl28Hrw5QM2w1Tz9PwyGjvVxWvN6oMGb1bh7HL/kOnU5v8gFw2eVRMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lv0mPE3i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oh2WriJI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9555D606A31D
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 16:46:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEBF9606A31A
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 16:47:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lv0mPE3i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A1561F0092B;
-	Thu, 10 Dec 2026 16:46:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oh2WriJI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C9B81F0092B;
+	Thu, 10 Dec 2026 16:47:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796921181;
-	bh=qpKn2xs1+Y/dcYYKamTwIXYM6S/jRHL3W8Q23hUtAmg=;
+	s=k20260515; t=1796921252;
+	bh=ZQAyYzd2YyXLbmFgQPjn88ku1jT08enjwO89ob2QRXU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Lv0mPE3isdIXtxv38p+aO6yCwAeK8NrEbhi3l0q1HSxvi0xDtjbZksjeyAE4nfBNl
-	 NO/mX4Mqew26eOqIwVN4mBy8ZXsdfVsxRXi0O7JgkMOnoCfKIHlQvjsIzgYoU9gsRF
-	 a0lLe2Tmm82MPZDiT6DJHInx+iIF8WmoGSuWtjcfUQABYZkddtB+CGOfnpsuCmKoNZ
-	 7jQSRGKtCej2SlRhR7BWjfU0lLPqdTib/7Oxv2hRnGy3kvcNEMWLmILptn5XWnOqpl
-	 uZDuCjuVPWBjXT5lpbPe4fYiotMh0HYTZzhStC0OI6proWd+2SMXx/veJlGBiyefb2
-	 8M6EQnIqirgsw==
-Message-ID: <sashiko-outbox-261658@kernel.org>
+	b=Oh2WriJIfkVcnM9CHLFrfLU2LnEfMThp7svrRkbQEd7XyR/fb/S8ONm366Qtz010/
+	 NAFs3V37PJC7ag3liRCOozzAP1YLOXXzkMcg17dEWUMRN+fTAQpPuGA9TT4BZ2LcbN
+	 UDezRb++nTfY1RKIUoDCya4MHOJhdrjMNDuy6Ubhcq+xLXcvh8XVJb38I9CgqSI/N+
+	 BT9xS6zQbMd64UeHROr/TIpX1Yz644qO1x3jhhg088LNfsWJFOQfukv+OzHA2bgzKr
+	 oro7er7EKMjxHfNOcUKw4vHhriv94j76QdYyjceFHIcQtdMT3r6JQM8zZWkBrHTNjK
+	 6JhimQ7oej0HQ==
+Message-ID: <sashiko-outbox-261659@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 05/35] perf cs-etm: Use the exception level to tell
- kernel from user
+Subject: Re: [PATCH v2 20/35] perf cs-etm: Decode one packet at a time and
+ don't estimate timestamps
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Clark" <james.clark@linaro.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261210-james-coresight-jit-v2-5-981dc795deb0@linaro.org>
+In-Reply-To: <20261210-james-coresight-jit-v2-20-981dc795deb0@linaro.org>
 References: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
- <20261210-james-coresight-jit-v2-5-981dc795deb0@linaro.org>
+ <20261210-james-coresight-jit-v2-20-981dc795deb0@linaro.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,46 +61,80 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 16:46:20 +0000
+Date: Thu, 10 Dec 2026 16:47:32 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] perf cs-etm: Fixes trailer cites wrong commit c9a01a11dfe6
+- [Medium] perf cs-etm: ordinal 0 or stale timestamp blocks
+  cs_etm__pop_heap()
 --
 
-commit fff1c049a4033e3462bd18c579082bd8c5b9227a
+commit 68cfead46ace46681177108217b4ed83ac67f983
 Author: James Clark <james.clark@linaro.org>
 
-> perf cs-etm: Use the exception level to tell kernel from user
->
-> cs_etm__cpu_mode() decides whether an address is in the kernel by
-> comparing it with the kernel start address. On arm64, modules are loaded
-> below that, so module code is looked up in the thread's user maps which
-> results in a decode failure.
->
-> The exception level of the trace is known for ETMv4 and ETE, so use that
-> instead and only fall back to the address when it's unknown. This
-> enables the ability to decode trace from kernel modules.
->
-> Fixes: c9a01a11dfe6 ("perf tools: Add support for decoding CoreSight trac=
-e data")
-> Signed-off-by: James Clark <james.clark@linaro.org>
+perf cs-etm: Decode one packet at a time and don't estimate timestamps
 
-[Severity: Low]
-Does the Fixes tag cite the right commit?  c9a01a11dfe6 ("perf tools: Add
-support for decoding CoreSight trace data") only added initial packet
-buffering in cs-etm-decoder.c and did not introduce cs_etm__cpu_mode() or
-packet->el.
+This commit stops buffering CoreSight trace packets until a timestamp
+arrives and removes instruction-count timestamp estimation, instead
+using the last known trace timestamp or zero until the first timestamp
+is seen.
 
-cs_etm__cpu_mode() was introduced in d6c9c05fe1eb ("perf cs-etm: Correct
-CPU mode for samples"), refactoring the kernel_start check from
-20d9c478b01a ("pert tools: Add queue management functionality").
+> diff --git a/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c b/tools/perf=
+/util/cs-etm-decoder/cs-etm-decoder.c
+> index 895e85a1f54b2..d7b596aeaa412 100644
+> --- a/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c
+> +++ b/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c
 
-The unguarded packet->el assignments were added in 68ca50bc0fa6 ("perf
-cs-etm: Queue context packets for frontend").  Should this instead cite:
+[ ... ]
 
-  Fixes: d6c9c05fe1eb ("perf cs-etm: Correct CPU mode for samples")
+> @@ -426,11 +343,6 @@ cs_etm_decoder__buffer_packet(struct cs_etm_queue *e=
+tmq,
+>  	packet_queue->packet_buffer[et].el =3D ocsd_EL_unknown;
+>  	packet_queue->packet_buffer[et].tid =3D -1;
+> =20
+> -	/* Keep decoding until a timestamp is hit or queue fills up */
+> -	if (cs_etm__has_timestamps(etmq) &&
+> -	    packet_queue->packet_count < CS_ETM_PACKET_MAX_BUFFER - 1)
+> -		return OCSD_RESP_CONT;
+> -
+>  	cs_etm__etmq_set_traceid_queue_ready(etmq, trace_chan_id);
+>  	return OCSD_RESP_WAIT;
+>  }
+
+[Severity: Medium]
+Can returning OCSD_RESP_WAIT before the first trace timestamp head-of-line
+block earlier queues in cs_etm__pop_heap() when hardware timestamps are
+enabled without virtual timestamps?
+
+When etm->has_timestamps is set without etm->has_virtual_ts,
+cs_etm__prime_heap() inserts every queue at ordinal 0.  If queue 0 has an
+earlier buffer->time than queue 1, an event between them pops queue 0 once
+and leaves queue 1 at heap_array[0], where cs_etm__pop_heap() breaks:
+
+tools/perf/util/cs-etm.c:cs_etm__pop_heap() {
+    ...
+		if (etm->has_virtual_ts) {
+			if (etm->heap.heap_array[0].ordinal >=3D timestamp)
+				break;
+		} else {
+			/* MAX_TIMESTAMP implies no time on AUX samples, don't use it */
+			if (timestamp !=3D MAX_TIMESTAMP &&
+			    etmq->buffer->time >=3D timestamp)
+				break;
+		}
+    ...
+}
+
+Queue 0 is then starved until timestamp passes queue 1's buffer->time or
+MAX_TIMESTAMP is flushed at EOF.  Intervening PERF_RECORD_MMAP, COMM, or
+EXIT events update thread and memory-map state before queue 0 decodes, so
+instruction fetches and samples use wrong mappings or process names.
+
+The same stall can happen across AUX buffer transitions, since removing
+cs_etm_decoder__reset_timestamp() leaves a queue switching to a later
+buffer with its previous buffer's stale cs_timestamp ahead of active
+earlier queues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-james-core=
-sight-jit-v2-0-981dc795deb0@linaro.org?part=3D5
+sight-jit-v2-0-981dc795deb0@linaro.org?part=3D20
