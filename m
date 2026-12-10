@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796873348;
-	b=H9tDn3eE+nkalNuxpanxOlzMvRHwOspqnUA+amik6iKwLewR/LXNuG4adu3Kyifkc2Hc
-	 SdizMJY5WOy03m9A3eZIl4XKibkxmoW31/LDvcZiAMNZ87Mvpf1EoNdnVC1qzgRIiNTQI
-	 21tyhFTuvA82Zz+rYKlra296q7aNl33XOXrQC7Hqgw0Haw7r63IpTR62T/LdmHBNkVzZB
-	 opqLKip0h5mqEvZlFndofZaSFVckHNxB5p051LdeGjcm+BrcQuj+6cC7jAjCUU5ARZ3wW
-	 2YFKDevkcw7DSkue+xrcoYeDca7lVr1BPSL3gH/NcB9PcgWE7sVSZFUe6podAbRwGvg==
+	t=1796874394;
+	b=5Gby4GsT+hoW0NHSEf4HKf7UKxWT1MXYphL+KMQaP2Nz9bkpsV405t7D4l2ra1azGkXX
+	 Nw5xPScslvTnoATZh8eNxKiWB0+Rbz9iyCaKUhtJG5KqX63we0xhEBeSdFiI9BdgI2r6p
+	 wEWzW3syp0sQ0O7uPGLEJ/zeiLDlL77siUueZ7MpYNGb+n5vSN5pSh+psKvWV4p7H4aJr
+	 6HYLnve9X+9o6yvuEtyGYzCLnZ/agKFTtUr5wAPRoMu5kVn3dyapyIwD3v9QQ4joUfFDA
+	 MNesToiJn40h6pW5llawM68EuS9ACAtvmSAMBaM4q0w+6pLWdPEqY5LNKbML7ZEQ3Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796873348;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wr4+ULbh+FZfe6ik3DmgQUkqcrHzU6L0L94+W9hRKYw=;
-	b=Fd1G5BlmnAjFM3pNbPs1njuCZEaW4mzNA8AMfNnwC5rOYw9RB3ccm1dWQvJOXpHhdv8q
-	 UlTTayCGjM+mfUlUmPSJp8tcgXuwX3w6aPLWMzDKifaRyUc9fWYoAmmcQnFufmGzmKt9n
-	 Q9H8rL4xakmxOrZvbRytSK+Z/bKAg6530loX+neYSpDU3Szl6AkifxEBJ9sD7PmSGkz0j
-	 wxwX0qcZWCLn3agp3P/xSSBqvkuENilRCGRAo1oaSH/VLk9KXYX7rHs1Cv9DZpR3qOblS
-	 3/MBAmF7NSdJtXTYb3oHxWoovFFx5Ot37ugbXQO0rpblzX5aZTQdMCFPyX1MWJkETsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796874394;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=aHBaBv7Ns1I7IQamSXfKO/7x1nifR/Vwd2pUUDU7A04=;
+	b=1YkE3RQvBaLlsm+hQxMxd53pEiz1KtCRRu0tJnQLyYln9/utu8M8P5KdKT0p8bpGPhbA
+	 rtRpfFjWkDScvNG7SzzW5BPdcGfsKCJNu4PFiuWZMCGcLqdRRBS2DPO03xWZy0RqP5T65
+	 nFXvrw3CA51hOTNC0Qju+6/9VdZowAuYvf/nXPfdjzn0YGHQ8ObB+b6FPR1q+Wzm3fK61
+	 4/L69qwbf8WLQtEixrCeJvCmPA6Wh1b5d6MwKdUJJRzszK2QLrmuF9LbUKLDZynJV83Z1
+	 vq9o0mKbZeHXTJoI+RXLte6x9klsLDfYkpSncdQfv+IbsE8YlOwgGefnC4SOho7g+EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZ6q812+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YntUsla+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE71606A31A
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 03:29:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0B7A606A31A
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 03:46:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZ6q812+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31D1F1F0092B;
-	Thu, 10 Dec 2026 03:29:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YntUsla+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95DA61F0092B;
+	Thu, 10 Dec 2026 03:46:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796873347;
-	bh=wr4+ULbh+FZfe6ik3DmgQUkqcrHzU6L0L94+W9hRKYw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NZ6q812+BOzSYOrJXxwf4FCKVKFCbO2IVt8EGh1GkovMHM4ipzW778vDiEd3XbSTZ
-	 jIefjIPa1n28IFAPzBC2IPTNUNOgLczEA9jnF6EW+Ob07uzpgN04U9W/cV30+0FO8D
-	 g2w8HYyhIKXuuDWDU8r38y5suOB96FqMkxtVAW2FGUi4G6jSBk2+3aS5nxJvtCupPq
-	 SZSVvHDyBsRZTfuePm3GrGD192NWit1n5G+6GPGPfmwuqdbxfoKPuI7EyyaZ1m6Ihf
-	 q00FoxSKje7C2pbiFUplBSe2wfAwxNGk3oq05zEj7qVFVaced8feopSRZRdwpGiI7j
-	 8qxIxrBGpXJuA==
-Date: Wed, 9 Dec 2026 19:29:05 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>
-Cc: Ingo Molnar <mingo@kernel.org>, Thomas Gleixner <tglx@linutronix.de>,
-	James Clark <james.clark@linaro.org>, Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Clark Williams <williams@redhat.com>,
-	linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>
-Subject: Re: [PATCH v9 4/5] perf annotate-data: Cache the per-instruction
- data type resolution
-Message-ID: <axocgWApEpGBLxDY@google.com>
-References: <20261209204948.22110-1-acme@kernel.org>
- <20261209204948.22110-5-acme@kernel.org>
+	s=k20260515; t=1796874394;
+	bh=aHBaBv7Ns1I7IQamSXfKO/7x1nifR/Vwd2pUUDU7A04=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=YntUsla+yuznfYCfjI8mKLYJkM8eIscRWQlyVaDCIpzS2ki4ypKKws8w/vNvLEDsX
+	 8ILopDwxmeFWodOL96+xSilCnionzOlwBv8OfXFSZr2/BBe+w7PuqvmW4gmj7zfQQA
+	 +Om7Jds2rXRcKFyUgQ7BUYu7ikfX5k7r8lAP8Kk2/QSZ2T5SvEYLlvgU0tto4QtAfB
+	 gxRnsZiSJoTO0wiFOT4wbX6hlJh9WaE+c0sDqBWU/3+/djTVYvC5GWEIVp9s3t3v/l
+	 hsxLaIsGevO2eDUmYY2O1uPGqKRGlXcDYcvA1fgjEc5Xrx9tIefZWQSYqwSplZrcXo
+	 mY1GXaD0XgG2Q==
+Message-ID: <sashiko-outbox-260106@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v14] perf stat: Refuse a group mixing tool and kernel
+ events
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "TAKANO Mitsuhiro" <takano32@gmail.com>, linux-perf-users@vger.kernel.org
+In-Reply-To: <20261210032436.123293-1-takano32@gmail.com>
+References: <20261204041444.1078407-1-takano32@gmail.com>
+ <20261210032436.123293-1-takano32@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -63,163 +60,181 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261209204948.22110-5-acme@kernel.org>
+Date: Thu, 10 Dec 2026 03:46:34 +0000
 
-Hi Arnaldo,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] perf stat: check_unopened_in_group() skips kernel-led mixed
+  groups
+- [Medium] perf stat: check_unopened_in_group() stops after first
+  matching group
+- [Medium] perf test: counted() in stat+tool_group.sh fails on hybrid
+  PMU names
+- [Low] perf stat: commit message and comments contradict weak-group
+  handling
+--
 
-On Wed, Dec 09, 2026 at 05:49:47PM -0300, Arnaldo Carvalho de Melo wrote:
-> From: Arnaldo Carvalho de Melo <acme@redhat.com>
-> 
-> Resolving the data type behind a sampled memory operand parses the
-> instruction and then looks for the CU, the CFA, the scopes and the
-> variable in DWARF, all of it a function of the instruction rather than
-> of the sample.  A 560k-sample redis capture has 9,618 instructions that
-> reach the walk, but the per-CPU report walks them 86,557 times, once per
-> CPU and event hist entry.
-> 
-> Memoize the result on (dso, ip): ip is sym->start plus the offset in its
-> disasm line, already dso-relative, and the types it yields live in the
-> dso's type tree, so the key holds a dso reference and every map of that
-> dso shares the entry.  On a capture of six instances of one program the
-> peak RSS is 6 MB below a per-map key.  A saved stats delta is replayed
-> on a hit, so that 'perf report --sort cpu,type' and 'perf annotate
-> --data-type --type-stat' come out byte-identical to the uncached build
-> on the multi-process captures, the kernel-only i7 capture and the redis
-> one.
-> 
-> The key carries a kind byte so the two meanings of an entry cannot
-> collide: INSN entries at the instruction start, which the inner resolver
-> and the TUI print path look up, and SAMPLE entries at the sample ip,
-> which the early lookup replays before reloading DWARF or scanning the
-> disassembly.  A SAMPLE entry is always final, so a fused sample caches
-> the verdict it got from the previous line and its repeats skip the scan
-> too; the inner path never looks up a SAMPLE entry, so that verdict cannot
-> leak onto the TUI line of the instruction that carried it.  On the redis
-> capture - userspace and kernel samples, perf mem record on i7 - the
-> per-CPU data type report goes from 20.0s to 7.2s and --sort type from
-> 4.8s to 4.0s.  The data type profiling tests pass with and without
-> REFCNT_CHECKING=1.
+commit e0f6652d2ab5fd4cb4262ca321f4a564e3684c8c
+Author: TAKANO Mitsuhiro <takano32@gmail.com>
 
-I don't understand why we need the kind.  Is it just for the fused
-instructions?  Then maybe you can just look up the previous or next line
-if it's not found, no?
+perf stat: Refuse a group mixing tool and kernel events
 
-> 
-> Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
-> ---
->  tools/perf/util/annotate.c | 377 +++++++++++++++++++++++++++++++++++--
->  tools/perf/util/annotate.h |   1 +
->  tools/perf/util/session.c  |   1 +
->  3 files changed, 367 insertions(+), 12 deletions(-)
-> 
-> diff --git a/tools/perf/util/annotate.c b/tools/perf/util/annotate.c
-> index 60ce28971484bfc3..423587a4cd995c0c 100644
-> --- a/tools/perf/util/annotate.c
-> +++ b/tools/perf/util/annotate.c
-> @@ -938,6 +938,265 @@ __hist_entry__get_data_type(struct hist_entry *he, struct map_symbol *ms,
->  			    const struct arch *arch, struct debuginfo *dbg,
->  			    struct disasm_line *dl, int *type_offset);
->  
-> +#define FOREACH_ANNOTATED_DATA_STAT_FIELD(f)	\
-> +	f(total)				\
-> +	f(no_sym)				\
-> +	f(no_insn)				\
-> +	f(no_insn_ops)				\
-> +	f(no_mem_ops)				\
-> +	f(no_reg)				\
-> +	f(no_dbginfo)				\
-> +	f(no_cuinfo)				\
-> +	f(no_var)				\
-> +	f(no_typeinfo)				\
-> +	f(invalid_size)				\
-> +	f(bad_offset)				\
-> +	f(insn_track)
-> +
-> +/*
-> + * The data-type cache replays these stats on a hit: if you add a field,
-> + * add it to FOREACH_ANNOTATED_DATA_STAT_FIELD and bump the count here.
-> + */
-> +static_assert(sizeof(struct annotated_data_stat) == 13 * sizeof(int),
-> +	      "update FOREACH_ANNOTATED_DATA_STAT_FIELD");
-> +
-> +#define DATA_STAT_SUB(field) delta->field = ann_data_stat.field - before->field;
-> +#define DATA_STAT_ADD(field) ann_data_stat.field += delta->field;
-> +
-> +static void annotated_data_stat__delta(struct annotated_data_stat *delta,
-> +				       const struct annotated_data_stat *before)
+This commit adds check_unopened_in_group() to refuse event groups that mix
+non-perf_event_open PMU events with kernel events before opening, updates
+get_group_fd() and evsel enable/disable helpers to handle leaders and membe=
+rs
+without a kernel descriptor, limits weak-group retries in record__open(), a=
+nd
+adds documentation and a shell test.
+
+Link: https://lore.kernel.org/all/sashiko-outbox-227849@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-231330@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-232396@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-249097@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-249088@kernel.org/
+Link: https://lore.kernel.org/all/20261111-tool-pmu-leader-v2-1-3faa0fb98c5=
+1@gmail.com/
+Link: https://lore.kernel.org/all/awC_aZXD5FBGu4mO@google.com/
+Link: https://lore.kernel.org/all/awTXdgY38s2bijW5@google.com/
+Link: https://lore.kernel.org/all/20261123071913.653315-7-irogers@google.co=
+m/
+Link: https://lore.kernel.org/all/CAP-5=3DfUOaOWU2bk5tzYGcbbY30-py9een3R7Ai=
+tMw8eTN13+aA@mail.gmail.com/
+
+> diff --git a/tools/perf/builtin-stat.c b/tools/perf/builtin-stat.c
+> index 37752d6bfef45..6bf609194d5a4 100644
+> --- a/tools/perf/builtin-stat.c
+> +++ b/tools/perf/builtin-stat.c
+> @@ -2469,6 +2469,101 @@ static int parse_tpebs_mode(const struct option *=
+opt, const char *str,
+>  }
+>  #endif // HAVE_ARCH_X86_64_SUPPORT
+
+[ ... ]
+
+> +static int check_unopened_in_group(struct evlist *evlist)
 > +{
-> +	FOREACH_ANNOTATED_DATA_STAT_FIELD(DATA_STAT_SUB)
+> +	struct evsel *leader =3D NULL, *evsel, *unopened =3D NULL;
+> +	bool has_kernel =3D false, weak =3D false;
+
+[ ... ]
+
+> +	evlist__for_each_entry(evlist, evsel) {
+> +		if (!evsel__is_non_perf_event_open_pmu(evsel) ||
+> +		    !evsel__is_group_leader(evsel) || evsel->core.nr_members < 2)
+> +			continue;
+> +
+> +		leader =3D evsel;
+> +		break;
+> +	}
+
+[Severity: Medium]
+Does filtering only for non-perf_event_open leaders let kernel-led mixed
+groups such as {cycles,instructions,duration_time} bypass this check?
+
+perf_pmu__is_software() returns true for PERF_PMU_TYPE_TOOL, so
+evsel__compute_group_pmu_name() gives the tool member the kernel leader's P=
+MU
+name and parse_events__sort_events_and_fix_groups() keeps them in the same
+group instead of splitting them.
+
+Because those groups are skipped here, they open and then fail
+evsel__read_group() with ENOSPC since evsel__group_read_nr_members() still
+counts the tool member, leaving the kernel events as "<not counted>" (the
+regression from 6828d6929b76 ("perf evsel: Refactor tool events")).
+
+For the same reason, the new accepted cases for kernel-led mixed groups in
+stat+tool_group.sh fail whenever hardware events can be opened, and the new
+note in Documentation/perf-stat.txt saying kernel-led groups are split is
+inaccurate.
+
+> +	if (!leader)
+> +		return 0;
+
+[ ... ]
+
+> +	if (!has_kernel)
+> +		return 0;
+
+[Severity: Medium]
+What happens if an accepted non-perf_event_open-led group appears before a
+disallowed mixed group, such as -e '{user_time,system_time},{duration_time,=
+cycles}'?
+
+Because the first loop breaks on the first matching leader and this check
+returns 0 when that group has no kernel events (or is weak), any later
+disallowed group in the evlist is never checked, so perf stat runs the
+workload and reports "<not supported>" with exit 0 instead of refusing it.
+
+Checking all groups does not require quadratic scanning: each evsel already
+points to its leader via evsel__leader(), so a linear pass can validate eve=
+ry
+group.
+
+> +	/*
+> +	 * A weak group led by an event perf does not open is left to the
+> +	 * weak group handling in the open loop for the kernel events in it:
+> +	 * get_group_fd() returns -2 for such a leader, the open fails with
+> +	 * EINVAL, and that is what splits the group.  Any other weak group
+> +	 * does not get that far, so it is refused like a strong one.
+> +	 */
+> +	if (weak && evsel__is_non_perf_event_open_pmu(leader))
+> +		return 0;
+
+[Severity: Low]
+Is this weak-group return consistent with the commit message and test
+comments?
+
+Both the commit message and the weak tool group comment in stat+tool_group.=
+sh
+state that a weak group led by a non-perf_event_open event is refused before
+open, whereas this check accepts it.  In addition,
+evsel__is_non_perf_event_open_pmu(leader) is always true here because of the
+earlier leader filter, making the documented refusal of other mixed weak
+groups unreachable.
+
+> diff --git a/tools/perf/tests/shell/stat+tool_group.sh b/tools/perf/tests=
+/shell/stat+tool_group.sh
+> new file mode 100755
+> index 0000000000000..7590617839c5e
+> --- /dev/null
+> +++ b/tools/perf/tests/shell/stat+tool_group.sh
+> @@ -0,0 +1,448 @@
+
+[ ... ]
+
+> +counted() {
+> +  local name=3D"$1" pattern
+> +
+> +  pattern=3D"^[[:space:]]*[0-9][0-9,.]*[[:space:]]+(${name})"
+> +  pattern=3D"${pattern}([/:][^ ]*)?([[:space:]]+\\([^)]*%\\))?[[:space:]=
+]*$"
+> +  grep -qE "${pattern}" "${out}"
 > +}
 > +
-> +static void annotated_data_stat__add(const struct annotated_data_stat *delta)
-> +{
-> +	FOREACH_ANNOTATED_DATA_STAT_FIELD(DATA_STAT_ADD)
-> +}
-> +
-> +#undef DATA_STAT_SUB
-> +#undef DATA_STAT_ADD
-> +
-> +/*
-> + * The data-type resolution is a function of the instruction, not of the
-> + * sample: the operand address comes from the PC-relative displacement or
-> + * the per-cpu GS offset, and the whole DWARF walk keys on the code
-> + * address.  Sample streams hit the same few thousand instructions
-> + * millions of times, so memoize the walk per (dso, ip) and replay only
-> + * the per-entry accounting.  The key holds a dso reference because the
-> + * cached type lives in the dso's type tree, which dso__delete() frees.
+> +# Whether this kernel lets the user open a hardware event decides whether
+> +# the accepted cases can show a measured value at all.  An event that is
+> +# not supported prints a "<not supported>" line even when perf stat exit=
+s 0.
+> +kernel_events=3D1
+> +if ! perf stat -e cycles -o "${out}" -- true 2> /dev/null ||
+> +   grep -q "<not supported>" "${out}" ||
+> +   ! counted cycles; then
+> +  kernel_events=3D0
+> +fi
 
-Note that it doesn't hit the same instruction for each sample.  The type
-sort key would aggregate samples with the same IP first and then resolve
-the data type during the collapse or final sort phase.
+[Severity: Medium]
+Can counted() match PMU-prefixed event names like cpu_core/cycles/u on hybr=
+id
+systems?
 
-Also about the dso reference, I think it's better to have the cache in
-dso directly so that it can have the same lifetime with the types.
+Without an optional PMU prefix before ${name}, counted cycles fails in the
+kernel_events probe on hybrid CPUs where evsel__should_uniquify() prefixes
+the PMU name, forcing kernel_events=3D0.  That in turn prevents accepted() =
+from
+calling hybrid_core_types, causing valid accepted cases to fail whenever the
+idle core type prints "<not counted>".
 
-
-> + * The di_cache above already assumes single-threaded processing; so does
-> + * this.
-
-I plan to remove the di_cache and have debuginfo in dso directly.  But I
-don't know when it can happen actually. :)
-
-
-> + */
-> +enum dtype_replay {
-> +	DTYPE_REPLAY_NONE,	/* not filled, do not cache */
-> +	DTYPE_REPLAY_NO_OPS,	/* operands unparsable */
-> +	DTYPE_REPLAY_STACKOP,	/* push/pop: the stack-op marker */
-> +	DTYPE_REPLAY_ADDRGEN,	/* lea-like, never a data access */
-> +	DTYPE_REPLAY_CANARY,
-> +	DTYPE_REPLAY_MEM,	/* resolved member (type may still be NULL) */
-> +	DTYPE_REPLAY_NOMEM,	/* no memory operand: caller may retry fused */
-> +	DTYPE_REPLAY_NOMEM_FINAL,	/* no memory operand, retry exhausted: final */
-
-Is this to update stats for the cached entries?  I think it's better to
-drop this and make it simple.  I'd like to update the stats only once
-for each instruction.  What I wanted to see from the stat was how many
-cases it succeeded or failed.  Cached entries can use the result without
-updating the stats.
-
-Thanks,
-Namhyung
-
-
-> +};
-> +
-> +/*
-> + * Two kinds of entry share the table but never collide.  INSN entries are
-> + * keyed by the instruction start and hold that instruction's verdict;
-> + * they are what the inner resolver and the TUI print path look up.
-> + * SAMPLE entries are keyed by the sample ip and hold the final verdict
-> + * for that sample - including a fused sample whose type came from the
-> + * previous line - so the early lookup replays it without reloading DWARF
-> + * or scanning the disassembly.  The inner path never looks up a SAMPLE
-> + * entry, so a fused sample's type cannot leak onto the TUI line of the
-> + * instruction that carried it.
-> + */
-> +enum dtype_cache_kind {
-> +	DTYPE_CACHE_INSN,
-> +	DTYPE_CACHE_SAMPLE,
-> +};
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210032436.1232=
+93-1-takano32@gmail.com?part=3D1
