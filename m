@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922304;
-	b=5kbl98+p3oeyWQpAybVo5ygwxSK9SUqqtRXJBUdE0Cu4yF2VfeYRfLlbfCKXnJQOtHat
-	 ykuiwhUHuOUknbEnzXbfj4g8sM5sydsHbbjbrMxRRplypnI8QMvZXncwAxcuI568bfNC2
-	 pEovZFPTSVtW5Wu4VZ4viyrFZABQN9iEZmQU0evYWn20B3Qtz5pJ0jfd/eOn4lIMwsRdG
-	 i1YLtQlAlPsNnDFis+drpFDEdDC+AknrqA7yWJv5UzmuPtVy8PeqjJSJB5dAWQfMEv4r+
-	 FQaqT15EFitk7Ygq3nRGGHSrTTBBA41QiN9VKq9PWyiMRGjrD0efedx4SpSlmfLAuIw==
+	t=1796922308;
+	b=aa3zOS3+Viod/xJGhpRygYiN3shqH/UOU7sekdme03o/WrEaAaHkU1lfWOit5pVpMbz5
+	 2uQeY4VD3/VsGvaaJQgm3gam00zqtll/gdbfeWNCthY8FY40t/E30MKHxsGYedvJYoB46
+	 nzhkNfNW9QQgmJ9ZBEMv9D7sNLNmxxWbNKAF4CKQowynXAKoov6puDpUUCus30ekkRzFA
+	 cwO7DsPteKsMBec8w4NBRlNbhXvL0k/vVAR+MYSmZHvAmiUTTXDhm2emm8XjwtvoNx1JJ
+	 K7WOrfBSlsYaXRCVpKG+VYYlAIkHqVqZvegxWy2T2Pr9G2fCLBtdOViunSwU0tHS8+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922308;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=hTSfJxsiEuWRmZ2OAv1iHZ4CdNRbtGpoofzzoErbhpE=;
-	b=eGofM8lbincmw0yh6zXuFYr//Mq3lyUmifh3bQRFgo/LqWJIRrOxPN9DsRX7MskvN0Lu
-	 FIbxFfiKlLJtRsi6xAXHY9eJbhVUZJVhjUv07mre6pda9dFfcrMnfEiwrh0Yk5Z1jXcl+
-	 pIRnlvm/92npDNeCYDOdKthbFm46sX4jEEABgXYnKASTgA4V+/gkbkxO9n89xb3j1/zAP
-	 SayEjUMGrhyYSlUpOhiE+JAfAPAEDTrN6A18yZPG2gk1ICz0WFmsJ7igDD9OnFiCh4C5G
-	 QB580OBMFU2mO79e2BnF1pR8XBr73cYf5BdrZ6TT5eli9lWEXRh9kU1cngpmF2shOkQ==
+	bh=xEl+loTRMEEnPpq8YqFNE+Qjy76zkMLCPmhUARorNMY=;
+	b=nRXUqyay5HKRL1PY82jAB8FBlyYmHvg1gWMSY+5oPX5TevfFxCGB3klZK1moCY+E7xm+
+	 XFuTOajUH5jMF5m7eGO+8Z2qsDKlGyhOcnMfio7C/qAmOys6eI/MuxToXbfM9A1VEHYU0
+	 u6Ih0ZhuTtSy0FjFo5/pof0/VUzuPV8XlZ/B9z4hEQZ1jdGa4Fr0+2zAchcDLX0gK66ZZ
+	 kMSXOJOSTrGn+dN7AhMhMirXIjhjrs0/EqhGpU8hv8GU3Cxm6rXiSoHulqRWSrQJI/BGs
+	 twl+/4OIxb4D22nuLBR/Cp+sFICR+ZBt/Vhhh0LsafDuTcsUX6Ii7w0mSpgd05FbCTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F4S3jgTI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gcWkT/kf";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 412E5606A31A
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 17:05:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25F95606A32D
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 17:05:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F4S3jgTI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEA411F0092B;
-	Thu, 10 Dec 2026 17:05:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gcWkT/kf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82C8F1F0092B;
+	Thu, 10 Dec 2026 17:05:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796922304;
-	bh=hTSfJxsiEuWRmZ2OAv1iHZ4CdNRbtGpoofzzoErbhpE=;
+	s=k20260515; t=1796922307;
+	bh=xEl+loTRMEEnPpq8YqFNE+Qjy76zkMLCPmhUARorNMY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F4S3jgTIse9YxxuFTqbt5vzN9x9aaNyqzjXW5YJQceSu55r2C5SKJcpMmMs42f6OR
-	 uP8IZATPMdUKShXFmyOsAwMCAr7uTexsRqH07qf7bU08HVFQtajUJ/X4cjG5ecYHkC
-	 koTaNr65chHt1pT21oXLPK0S5aIkTW2QDTaB2F6NraMDEoMkm59nreO0OODn2X8925
-	 KP+cx64sTSZzvF968BHIXvrz+Cbrxn3z1MgjVWqSQ4YAh398uBlG7OqwiAvFo+WuCq
-	 qIwP7OMOZsO5lyadHUnNdGEpLh5sHUx8bdfzJ94GO0g5avLprvTzaDSu5D9lWfhg94
-	 FxmefCF3IiZAQ==
+	b=gcWkT/kfPPu1SS3Au5fsH267XB0WSX3CN4Z1roBgX5ZGLV1Lzb7kZnwIFD//xzOWO
+	 jvdkZMHdA0JkAEAUAcUo7jZm7ZNp3X6gxg8KC2WBP51mt3U+o7s+sOdwexmLPxgDQh
+	 eOD3KTNJg+TcEcYlgysj6TWascnnbe4euB3XKyTy2Sd8Vq4cYbSqP5c5Eho/E1cqUh
+	 /4tXpz8x4vlmEmggqPqpTlaYTx+o7Ufg/2jEybTgXzCob0DmNAK27JlxCZpXvXEJnQ
+	 haThdWHuleES1NzodZY/kkYPwODP91rnzM9xBh35smxBH3v8d92cC1rjGVbQAryKsW
+	 9DS1bFXCMWvug==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
 To: Namhyung Kim <namhyung@kernel.org>
 Cc: Ingo Molnar <mingo@kernel.org>,
@@ -49,10 +49,11 @@ Cc: Ingo Molnar <mingo@kernel.org>,
 	Adrian Hunter <adrian.hunter@intel.com>,
 	Clark Williams <williams@redhat.com>,
 	linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>
-Subject: [PATCH v3 1/9] perf inject: Don't truncate --known-build-ids ids to 10 bytes
-Date: Thu, 10 Dec 2026 14:04:41 -0300
-Message-ID: <20261210170449.13260-2-acme@kernel.org>
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Athira Rajeev <atrajeev@linux.ibm.com>
+Subject: [PATCH v3 2/9] perf tests data: Archive a userspace workload recording
+Date: Thu, 10 Dec 2026 14:04:42 -0300
+Message-ID: <20261210170449.13260-3-acme@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261210170449.13260-1-acme@kernel.org>
 References: <20261210170449.13260-1-acme@kernel.org>
@@ -69,36 +70,134 @@ Content-Transfer-Encoding: 8bit
 
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-perf_inject__lookup_known_build_id() counts bid_len in hex
-characters but clamped it against sizeof(bid.data), the byte
-array, so a standard 20-byte id was cut to its first 10 bytes.
+Record a userspace workload with a private build-id cache and run perf
+archive.  Assert that the resulting tarball lists the workload's build-id
+path.
 
-Clamp against 2 * sizeof(bid.data) instead; the parse side
-already rejects odd lengths and ids longer than 40 hex chars.
-
-Fixes: d9f2ecbc5e47fca7 ("perf dso: Move build_id to dso_id")
-Cc: Ian Rogers <irogers@google.com>
-Cc: Namhyung Kim <namhyung@kernel.org>
+Reviewed-by: Athira Rajeev <atrajeev@linux.ibm.com>
+Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 ---
- tools/perf/builtin-inject.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ tools/perf/tests/shell/data_pipeline.sh | 110 ++++++++++++++++++++++++
+ 1 file changed, 110 insertions(+)
+ create mode 100755 tools/perf/tests/shell/data_pipeline.sh
 
-diff --git a/tools/perf/builtin-inject.c b/tools/perf/builtin-inject.c
-index 31e23169e25a5af1..9921a8b44a0aa4f6 100644
---- a/tools/perf/builtin-inject.c
-+++ b/tools/perf/builtin-inject.c
-@@ -968,8 +968,8 @@ static bool perf_inject__lookup_known_build_id(struct perf_inject *inject,
- 		build_id = skip_spaces(pos->s);
- 		dso_name = strchr(build_id, ' ');
- 		bid_len = dso_name - pos->s;
--		if (bid_len > sizeof(bid.data))
--			bid_len = sizeof(bid.data);
-+		if (bid_len > 2 * sizeof(bid.data))
-+			bid_len = 2 * sizeof(bid.data);
- 		dso_name = skip_spaces(dso_name);
- 		if (strcmp(dso__long_name(dso), dso_name))
- 			continue;
+diff --git a/tools/perf/tests/shell/data_pipeline.sh b/tools/perf/tests/shell/data_pipeline.sh
+new file mode 100755
+index 0000000000000000..a4778852bc443f8d
+--- /dev/null
++++ b/tools/perf/tests/shell/data_pipeline.sh
+@@ -0,0 +1,110 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++# perf data pipeline tests
++
++err=0
++workdir=$(mktemp -d /tmp/__perf_test.data_pipeline.XXXXXX) || exit 2
++
++cleanup() {
++	rm -rf "${workdir}"
++	trap - EXIT TERM INT
++}
++
++trap_cleanup() {
++	echo "Unexpected signal in ${FUNCNAME[1]}"
++	cleanup
++	exit 1
++}
++
++# From here on every exit, signal or failure removes ${workdir}.
++trap trap_cleanup EXIT TERM INT
++
++# Keep the build-id cache changes made by the tests out of the user's
++# ~/.debug and ~/.perfconfig.
++export HOME="${workdir}/home"
++mkdir -p "${HOME}" || { cleanup; exit 2; }
++
++fail() {
++	echo "[Fail] $*"
++	err=1
++}
++
++# Print the build id of the row whose path (the rest of the line after
++# the build id column) is $1.  Rows without a build id start with
++# spaces, and paths may contain spaces, so match on the whole rest
++# of the line instead of splitting it into fields.
++buildid_for_path() {
++	awk -v p="$1" '
++		/^ / { sub(/^[[:space:]]+/, ""); next }
++		{ id = $1; sub(/^[^[:space:]]+[[:space:]]+/, ""); if ($0 == p) print id }
++	'
++}
++
++perf_bin=$(readlink -f "$(command -v perf)") || {
++	echo "[Skip] perf not found"
++	cleanup
++	exit 2
++}
++
++# A wrapper script (Debian's /usr/bin/perf) execs a versioned binary
++# whose path, not the wrapper's, is what the build-id tables carry.
++if [ "$(head -c 4 "${perf_bin}")" != $'\x7fELF' ]; then
++	echo "[Skip] ${perf_bin} is not an ELF binary (wrapper script?)"
++	cleanup
++	exit 2
++fi
++
++if ! perf test -w noploop >/dev/null 2>&1; then
++	echo "[Skip] perf test -w noploop is not available"
++	cleanup
++	exit 2
++fi
++
++test_archive() {
++	echo "Archive a userspace workload recording"
++	local dir="${workdir}/archive"
++	local cache="${dir}/cache"
++	local data="${dir}/d.data"
++	local id
++
++	mkdir -p "${dir}" || { fail "archive: cannot create ${dir}"; return; }
++
++	if ! command -v tar >/dev/null || ! command -v bzip2 >/dev/null; then
++		echo "[Skip] archive: tar or bzip2 not installed"
++		return
++	fi
++
++	perf --buildid-dir "${cache}" record -o "${data}" -e task-clock:u -- \
++		perf test -w noploop 2>/dev/null ||
++		{ fail "archive: perf record failed"; return; }
++
++	id=$(perf --buildid-dir "${cache}" buildid-list -i "${data}" |
++	     buildid_for_path "${perf_bin}")
++	if [ -z "${id}" ]; then
++		fail "archive: no build id for ${perf_bin} in ${data}"
++		return
++	fi
++
++	perf --buildid-dir "${cache}" buildid-cache -a "${perf_bin}" ||
++		{ fail "archive: cannot add ${perf_bin} to the cache"; return; }
++
++	( cd "${dir}" && perf --buildid-dir "${cache}" archive d.data ) \
++		> "${dir}/archive.log" 2>&1 ||
++		{ fail "archive: perf archive failed"; return; }
++
++	[ -s "${dir}/d.data.tar.bz2" ] ||
++		{ fail "archive: d.data.tar.bz2 was not created"; return; }
++
++	if ! tar tf "${dir}/d.data.tar.bz2" > "${dir}/tar.list" 2>/dev/null ||
++	   ! grep -q "^\.build-id/${id:0:2}/${id:2}$" "${dir}/tar.list"; then
++		fail "archive: tar does not list .build-id/${id:0:2}/${id:2}"
++		return
++	fi
++
++	echo "Archive a userspace workload recording [Success]"
++}
++
++test_archive
++
++cleanup
++exit ${err}
 -- 
 2.56.0
 
