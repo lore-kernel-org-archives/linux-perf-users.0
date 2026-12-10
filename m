@@ -1,96 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796934550;
-	b=2hXkJ51jnYiy0/1boY2GIZRc5xibPT5g5NUxwCPWYuMlv/Uf69OxrwumkravPDyauM8q
-	 8kEraSyVYI4LvZRKbbbyUNrXBiou8ORPbue+kSsmKSpq+TiXc/CziHwJxQ5lSMNRfX+hV
-	 PVLSlt97O13uPg4xTYLG5p0nNhdFIDieD0nicqe472fWan7hf8fsbdtilIZQ852kdi724
-	 HtPio8WU39cxFLa36o9uHXcQLsdqbTQVCtFTrL8j6FvI48szCkRO53AB6paSoLilM1ott
-	 E5gh7WIp7WGLPb/WYEzpR7k70rB7K44ezF5Oc7rGrkLQEXxdKWh6Prmzkr9rHLADulQ==
+	t=1796934574;
+	b=Z3WP0VFVRy9hSFAP7BwGZtdnMCeJxbhktDJkiicoSKtnU9OoXv4EmWPinSZT3kyIiotR
+	 wAh7Xm7Na0bJ6QsJOH71NsWynJLfxe2ulCs8MC/PRGChgOHk6Ahe0hqe8x8vFkCS18kLC
+	 JRi23vSDKqjkH5rpM5nzo9Wo+5udV1eJbYH0mlZ/f0xWA1kglGgvkNw2xPIFOwQyKGomZ
+	 Sdbfrl0HSY8Htqk0gioYCKnIwpaFvYgV1YLox8gjTDQz8fRULLVcPbcWio0AWkARcZQ53
+	 h72XwI8EpZrTo6SG6rI2jnlYuzQg6Q6Q/9PFEl6uDBKb9qLJhY70AkoTvEB/ZSPx+hQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934574;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=GOy0OlTAWFgRZdYOjA7jl8IXaY/7E4YXsa3KoIadCns=;
-	b=e+M7MDr/UQZzg/OUGNxJ9bN86srm3hIczr3CsfxmAuK1Qxi3AFhVXTZiUfV+AHXlRbl8
-	 Hkf2yHofZ02YqW0hW2mlTGjk2SZfEl+mk21nsldTWO5vi3MMxTnw2ue09Tu+RziFYo0jE
-	 1cgMRvm1NhuHH5mLRFN7UMktkgE1GKB+uf5L3kzBXney8/Slm/MwwZmTyp3074v/obS6u
-	 5A9YJJjp7gvHbS56afd94jGNIxSj/Ff8v1X6wsZAT0Gs1RgHDjT1ghasMuLUWEFZ2X2u7
-	 jBtIa5WJ/6AU7cdl5+z7FcyAJ/z/O3eURw7h6Dts5XaMwFgYJ47pkbsLekgGN3kJCTg==
+	bh=iQ/BK5i3o3lYHcMJQjfk4Ll3/i0zxvQIHANQ53uiJlI=;
+	b=ZinrvAzz6x0RP/oenDrqn0+YzygADWeSDY7O/ppnm89M+x+FfPELdgAq7UIbC50/avIe
+	 gfMtqmmA3yw+w4J+xlP+qlEsDkLsEDvZRkcjbkfxifX3giObeQqM6PupVcy36GaHzEiSi
+	 APEDG17w1+ly5Kc1YGIFOlUoDf13lws+c89ZdhObDlPhq7xNhaxytpGhZfWYSma4GdMbc
+	 KZOCOr6bgD1CY43OH0wnJPr/IKCFXvqO7bpLLdWYAtulwPhdW69Ss+MRQXS9Ys8XTb/Qx
+	 EGXMz2cF4TkG61Fikp+0+smtVpptUb+9IMSbLpx16RMAJ7SDcWS3nUCljpruWBs6P4A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=uber.com;
 	spf=fail smtp.mailfrom=uber.com;
-	dkim=pass header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=ZQYdCFNu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
+	dkim=pass header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=aiLSBBhM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDBC3606A325
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 20:29:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDBC3606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F427606A31A
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 20:29:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F427606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=uber.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=uber.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=ZQYdCFNu
-Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67db23d8892so216381d50.2
-        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 12:29:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796934549; cv=none;
+	dkim=pass (1024-bit key) header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=aiLSBBhM
+Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-679a2b5fe87so182824d50.3
+        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 12:29:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796934573; cv=none;
         d=google.com; s=arc-20260327;
-        b=sZvy3CfQ2NOmN330wtpjMR8ps1TVdjWblMs6egB1HAZoqsIciazy+dTXRCUJni+6/h
-         cvKFmNgIbvNj4MWz6pBZk/q0ZxKYAIjNl4DdOFGFQGqLtINSrIbhI5RHRyNHM/oywGNI
-         8UjG8ypTxStTFqD99P2Zdwjqyr7zwCznflxWHFyfToV/PD9H4r76m3ZYDUyADDJhRNQ7
-         rnbiPvNHsum2msWHMwWwSlOcdUI0TXtkQk0D/6tgKU3vojBS6GGl+YYvCCG4UHihLRVn
-         DbFs2/8Q0Qw+ZMF5tEk8Bv8iTGBKCYuyAngYeGrhjUHRiyPskuiQUJ7ib+XaS3iZtJwX
-         G7gA==
+        b=B1I/M5relLXcQVtHRKLN+Ew4XLbFa+tBaQQZfOo/3mM0+lBSGlXoNEPIka4tEsPKix
+         LjiXqp+Zu7B+VngLV1/VSI4MfCn2/f/cKb/xT/HNMiSAbiMLXb+5hR60lWKw2jXg2AOU
+         8Q34uGS0EIxkAs1u9c7/QycXsHXR0u+IFYjLf2jOwFjqVYFtgPVMCu0i7JH/bUV9dVC+
+         CbnSVeSJTzQDgrG93SnvrFtV+Mqew8oxkXgOY/xp1YPlqfCL5zUP0HB/d+rE42WBATJK
+         Lpvv0Qe/FOLSvjCpaIgYT/bq0YFhuEV/demkxyrdv4+BtGU0k7XG3FmzweAE0OtH0lyw
+         8NUw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=GOy0OlTAWFgRZdYOjA7jl8IXaY/7E4YXsa3KoIadCns=;
-        fh=k2ZH4roHUit9CsOVL26PnhWDjUN0vRptHtgIZmWFDck=;
-        b=rtbQ68j90hixq3oizmouxzSYOd/TafQ+rluhVWIAJCkFmjmZR5V0VpAVuwFdgYwPS1
-         f2EWNIupm4b4uT05mVW3mK46YjRnPP2bU+GYsLelVGB6r0j2PzedhdTnycBktyKKL9CZ
-         WqHjT9k4wvDRRVa+gn72MH60JMbgvB6o48b64YmuZTzHF/phE4fZBSDCxXWginH9w/e+
-         vnpmFJBKhhRLhOqJZNRMtd8DJEAKYsgFWu7zyJUusBHHlW3dVuvX2QRfa/wIDlo7FrHN
-         q7e80yisj0kuiGbew0RTT0V4He1ANmF+c+wf068Q8g9Sg/63iXETgBTH9g47K9GxObwr
-         Xp+w==;
+        bh=iQ/BK5i3o3lYHcMJQjfk4Ll3/i0zxvQIHANQ53uiJlI=;
+        fh=atLmWUBvbsStHFaKGosk+pgW+FGnup6gbT8+AH6eyp4=;
+        b=lmOJcufddFBoK7TfBSHPblThrbP6gMn2s6c+veTW1/vX+3UWTHwy41PEr/juJDfvj8
+         2b99IFsb3oW/HOsjXDD4n6sbZHxrhBkPqMW5KgOi9tnpjao+tZoMthOivPhMLQQOMzRE
+         cKHZG8yrN/lpbFDAf+3NfOz5oz9185e13PI8Zydi+PpGAoG7ZuZBmjcjSxjYbfn2sHYk
+         uWOZNG9SP3s9uUsvA1ehKCnENxWUYZRskeFV/guiGqm+NVeQr989OOV7GxZanoWnUzLO
+         tHuHOGJppR+Y2qUvHsrJayCSWwZQ3TRDodGOme96JXWV//+KnfQ+A+mVcol+lbZikNFB
+         BFwg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=uber.com; s=google; t=1796934549; x=1797539349; darn=vger.kernel.org;
+        d=uber.com; s=google; t=1796934573; x=1797539373; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GOy0OlTAWFgRZdYOjA7jl8IXaY/7E4YXsa3KoIadCns=;
-        b=ZQYdCFNuldYQXMSDvVqGbaY6YzUb3HEmu00dnJoKAzibGTTbtOgoShrU5q7Ru25HaM
-         NOvEbvmtKX0a0aE9gY4J/+ooBKkQ23KsHssJl8BaONNDl7EOqWXrAZtk648ZLoWS1Nj2
-         2w0wuIlCQFPZxTcP627gYsSD1GbBeSKF2D37c=
+        bh=iQ/BK5i3o3lYHcMJQjfk4Ll3/i0zxvQIHANQ53uiJlI=;
+        b=aiLSBBhMFjuKWAHeX+aGzF7ARpnWrFMBkJPyO32S7tO5P94gbMGvZY8S3KjdbK3Yz2
+         XbM3cREEt/z/H4YPs+dlDhwjuahkJAMl6y9WejOnoq9t342D34DrIl9CNzuOuncFAue9
+         FlFnlaIIyaDyAEcfPXenMwJYsIWtXcTKE1pZs=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796934549; x=1797539349;
+        d=1e100.net; s=20260707; t=1796934573; x=1797539373;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=GOy0OlTAWFgRZdYOjA7jl8IXaY/7E4YXsa3KoIadCns=;
-        b=GJ3SdBuZN0hogigLvKOYl1/y6NdZyt1a940BZUBX7cf1i5sn23BoQ0l0Pwf9w3sM3d
-         ucZw54a7dEWmpd91dCW0cW2aesWkwzIdu7hxPRuCPoYyri7BTuHcIEO9D079mX/qcobi
-         02pbvD+8RNL/k7syCeGrwTd0tkuRSTbxn0XhduVNS/+jU1UomXqqkytnfSvLgTq4Wz2E
-         NiR0aQrCZngQ+EqSnCTOcqDF1TVYFn07UxEeS515wLBHUjBKfefMygZrf7c/+ozvibPu
-         hhWm4KkUJAbdC0WDmWxqY1FkHVqR1g0wg8pbZ4DO+8t8/5kEI9+IneD7W8bP+JTcsZFZ
-         VADA==
-X-Forwarded-Encrypted: i=1; AL+hErGu6yO6/Ivv8y8bABOJEtaybULB30II3jf9ftplX3Y8NY3Me3B3iNNOMmMFs9zM+JTY4NmIUUJerHTfmz7mCDl/@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Org/0F1PH8L0Lwyt3FuvABmzVBrHHRyfeQjR45YuuFNAVBhv/
-	5OHPLLyPRkR7d1jpZjNYH/LvftA8GlTCEivIUisdMNMRrwb4uXesXLrugDxgKgbyZDoJOlmpxUq
-	rcbZoLpp2i5ZJoq2yMAPME2YG98bmoAoz91PmWKH1NA==
-X-Gm-Gg: AZFdTZdgdFs9IVOTygHR2RemdDnZyuVBp1rO6xN23D8rokr5sOj6oVoiZpY76/QOCyv
-	V39Jptg9HRpSlqBR5CTx5L5eeaNkfMb5ojEERu4yTPEOZw5FauiKFynUkiR8F3bmxpstFne4Sp+
-	+GNp3GoJTDM3/NXgPhIPxibDgJ5LzutY+HXYQToFufhCNNEC+7utzftoigqMkWCy1Z7pGytZ5jP
-	bWZOYHtzF8bFXvs3Mp5KN6M04aSXRicFG6Yu7JfoCjcERwNb3eCUZJ0rMOU4sD6/+vmbMCN/YIR
-	ryLwPz1lWcre4CSPwlHA6lDV4x3fYvNcdWroqKqcRJJh8uzmppUp4wT/kIKe9rFHqkGMJ/odbWW
-	88j3BbrbvDSzVIpV7tuFtVT4VAPVUhaGNhPGhKv8K3Tvdt37wfQPe46lvsAGooAzjIs3k0g==
-X-Received: by 2002:a05:690e:4886:20b0:67d:b023:9643 with SMTP id
- 956f58d0204a3-680500d7b69mr215150d50.42.1796934548368; Thu, 10 Dec 2026
- 12:29:08 -0800 (PST)
+        bh=iQ/BK5i3o3lYHcMJQjfk4Ll3/i0zxvQIHANQ53uiJlI=;
+        b=q8xdcvNanki5VMv6Jn9zauWoQSH+1LH4omt8zInPOMRZfbS+zM56Y2SvJG6c7bJm1h
+         O95Tp62kQyEtlaa82yxBI46BKJ4OUhMtIftmbW9H+slivxWmwanGNv++YBe33iCzFKw8
+         /szlMNYU5m8HrV2KX7CfffDEuO971BoAAi+ZZCosRvdjJz9tEgsrELnlMh+yF2dM8cGa
+         h9A1uPyluoNdJhWEPqJ6yaXI7FPvaY/oDeDD0K6nQUoRBrSeZ2dfeAXB7SIBWQp5z3/k
+         V+EZxHt2GBNiE1XUXB/H9Pth3FV5HCj6iHWROLp1JLTDbahPLYAzRrtyXrj1az/BSkts
+         E22Q==
+X-Forwarded-Encrypted: i=1; AL+hErHnGceCavFqo8j/fD7+uHK7ciBx66HCAqtwaJf4o0ECp0iESFb1tLQEZJB8w6Ooo4u75ePEJKv1Kh6ZBHMqNDMu@vger.kernel.org
+X-Gm-Message-State: APuU4Z8np29BNwFRhojo1A+6ND+6VpkNJzcH1HSmFDhYKs7SE7aLoT9K
+	gI9WmXOj/62elf0rFmTf0Z9kYLI/SRrvMYH4lmDJ6zCVIM8OV/EXWOMGSiBKD96Xvt4N5/D+ukz
+	Zwv6VsfSwfaccEs3pzkfpjK7ozWC8ZZWkBc11nj8Tqw==
+X-Gm-Gg: AZFdTZd2a8ABgGt1FS/h2mf+3CFlfhHfiQaUmK5QfXhNiflNqFaKpMmasty6q6AnuGE
+	TTDCWNmS8VWN6DOnhTtayWCEbFv45d3Rk9p+Kp8QXZxr9ufbu6VSSYEQATFbhmTwBTOtQbZjdSU
+	n331lrvJpKxa1Js7g2vj0JJCfyuM3ajPJTXSp5Pbk/eUk6k+YCekEFYEVCFgegpaZGuFQSmKc8q
+	1SWEiIS+p1zbu8nOoHvbwYiq+Bari34my+EBPLkRaXpHgTSMIelMYP7RVj/LOy3unIvtaxHCb7L
+	6STJZ5c7Z6clHglzQxeYgQCRjU9TDI3vNCtaDc9Acx/5F56MuAT2OXEICqHWgCi6bPRvzdBGQkq
+	2x7QpgG4grCYzWxXzIKxMMkfj46uWDYTLMfn3wut0M5voEYWfadITZk4+n3XLj5OKUm1AXg==
+X-Received: by 2002:a05:690e:4087:b0:67d:c7c7:f904 with SMTP id
+ 956f58d0204a3-6804fe6b6b7mr279526d50.14.1796934572178; Thu, 10 Dec 2026
+ 12:29:32 -0800 (PST)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -100,13 +100,13 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210074926.84472-1-namhyung@kernel.org> <20261210074926.84472-26-namhyung@kernel.org>
-In-Reply-To: <20261210074926.84472-26-namhyung@kernel.org>
+References: <20261210074926.84472-1-namhyung@kernel.org> <20261210074926.84472-27-namhyung@kernel.org>
+In-Reply-To: <20261210074926.84472-27-namhyung@kernel.org>
 From: Alireza Haghdoost <haghdoost@uber.com>
-Date: Thu, 10 Dec 2026 12:28:52 -0800
-X-Gm-Features: Aa3M54rhJcihiZZYVD08Y2C5cUG8QqeavPQkwnr6JxT6llpBuzRuhJKNnnXJPR8
-Message-ID: <CA+w=M=SuTNA7QDuhRDZnBB0xmYVUL9hN8Hg7emj1X+jb3RzjcQ@mail.gmail.com>
-Subject: Re: [PATCH v2 25/26] perf dso: Free symtab data cache in dso__named_symbols()
+Date: Thu, 10 Dec 2026 12:29:15 -0800
+X-Gm-Features: Aa3M54ohhPJRQAjZVs_mY6xcmlP_i1kPBaQiPL0q4CHQUc-QKgCaHDrwun8t2hA
+Message-ID: <CA+w=M=TitQhoz2CfbtUwb6NB4JQwt46FAKHNYXP2wvKUWwBO8A@mail.gmail.com>
+Subject: Re: [PATCH v2 26/26] perf test: Add lazy symbol DSO data cache test
 To: Namhyung Kim <namhyung@kernel.org>
 Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Ian Rogers <irogers@google.com>, Jiri Olsa <jolsa@kernel.org>, 
 	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
@@ -115,14 +115,15 @@ Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Ian Rogers <irogers@google.com>,
 Content-Type: text/plain; charset="UTF-8"
 
 On Wed, Dec 9, 2026 at 11:49 PM Namhyung Kim wrote:
-> Once dso__named_symbols() loads all pending lazy symbol names and
-> transitions the DSO to DSO_LAZY_NAMES__EAGER, the cached 4 KiB string
-> table pages are no longer needed for symbol lookups and would otherwise
-> stay pinned until dso__delete().
+> Add test__symbol_lazy_cache() to verify that lazy symbol loading caches
+> the symtab_type fd, reopens it cleanly after dso__data_close(), serves
+> cached pages even after truncating the backing file, and frees the
+> symtab_type page cache (while keeping the fd open) when
+> dso__named_symbols() runs.
 
-Thanks, this covers the full-walk case I was worried about on v1.
-Holding dso__data(dso)->lock across the memcpy looks right for freeing
-nodes under concurrent readers, and it nests inside dso__lock(dso)
-here as expected.
+Thanks for switching to truncate(). Name 2 can now only come from the
+cached page, and reading the same offset again after
+dso__named_symbols() checks the free from 25/26 too. It passed 40 runs
+under ASan here.
 
 Reviewed-by: Alireza Haghdoost <haghdoost@uber.com>
