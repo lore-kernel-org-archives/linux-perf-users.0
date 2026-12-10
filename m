@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937595;
-	b=Wgs1oGs6LdsaqC0dmSq/GkZ4LIrVAhxebx0ZYZ9FK+1B1zVgUzT6ZBdMeL2iD18vHh5O
-	 7XL/34v2YNGMsvnZ9gbsRCOoPDH7ZCm1CsdcBV4OOkIxEIDC/OQYLAHSZ0Nf1NpsPAg9o
-	 SjpLZSHTqNlFjGEBcsZVkOw63fmMl1hasMQ7sK5seZ3YcskwznGAfsMFQrMEJM6wsOtZZ
-	 NFID9nNyEteAvUr3Z1dYOf3KQn8lNxRnvDigdAQlWrrjllLMitaiPfssf5SGYhzp2q+YQ
-	 6IWIurZU0sMtrK71OWzv9jybYPBP/i6D8AAAH+9GwxA1h9SAzss8LOR77OJ+I57Yu3Q==
+	t=1796937597;
+	b=hTLy3xjYgzu48F48cY3ZjOdLke1M0+ZzJYNovoYOmR5zMj/DXGrWnmDVRyVFgsSBZVSn
+	 Kazb+akDqdWik5TQC1aWUxs7AK6ieGTX/FD2xUI6sDnTgL+rGOSFHTAGFMiKHtU0fLrsH
+	 EbDJMwHDPaSMVQxNVM5K5ieKVt9DR6wZ3xzDjdsdpYqnMEdlOLkH0tzA6OscFt50L3/UX
+	 Q7CSP5sqBS7n91+1M5n9yU4/OGa8ngdc8gYwoFKkE8hu4WPpZJlz0xPK/AGHwpiAOzIwa
+	 GUb/jzMd9awQ38GgwBYERZCK57L4NGCvoYEebpKParoHIFWZcuoRV/l5dnNe0I3WPZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937595;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937597;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+viD3a97ya4CPRZmN92qIgBTcWC6FSauik4wL4T2V5k=;
-	b=HagkBapTfDvkAy2IqnVSZhWq1JmjxjV/KDMrKKKPJ/ZtWVVoq7nveOpvJmDvHuPNen99
-	 cKLNt9wm0sXz0q5zCuvX2zhObIzPXYn19NBwmqYU8EBXhYaZtNgmIjxk+NZJIa+15wheL
-	 nH9yveF4xjMp4h+9xT+Kd+w68i/3FAPf3yyl4ZiAwsULgK9O51bkA2UGTNFNo5Oq3MBTT
-	 Vqbf+kNhjIa/A2TzJKXKoBWmwW8X+Srl26OzNWicIwd+zurfZXJZEyOE0/TrXkPrzx0FO
-	 nC6yC2sz5OmGl7Ks+98LHTggc+59MM0ECniTvsQoo+4t8jM7ckSIzyEAq7JxzT2F0HQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=hTSfJxsiEuWRmZ2OAv1iHZ4CdNRbtGpoofzzoErbhpE=;
+	b=mz9TNxdPtrq4uKQTqRrUziqOsERRmATpm6dSMGv9EBuT030YL2Pm0hKmwMy+vKFozogx
+	 la4g6fk5bTnOgkh/K1Vm8n+2mQbEqR3Tw+JjLCyKtjSi0walhIIkjyviqQigvewaU1n2d
+	 nSZ+TQ/E0E6OuQXzXESydYd9DY8L3gUqT4z6JsyciT0vCsz7hrZOgntOMHShpoCsvzJRS
+	 b7V4dCAyvAYD05B9mRbodHiKb0/66cnLQyW30eFDBrSkiLgK52c+0Y2pn0yd8LnnPghMF
+	 lnLepUt2eZ5YqeA/JedqMAiEK9pTowSkL1V70SC4mLDLi8zX0dY1FE36GpjrFMEPWIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cy/b6bf0";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ab+k15pD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA13F606A325;
-	Thu, 10 Dec 2026 21:19:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B412606A327;
+	Thu, 10 Dec 2026 21:19:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cy/b6bf0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F5451F0092B;
-	Thu, 10 Dec 2026 21:19:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ab+k15pD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E943A1F00A04;
+	Thu, 10 Dec 2026 21:19:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796937594;
-	bh=+viD3a97ya4CPRZmN92qIgBTcWC6FSauik4wL4T2V5k=;
-	h=From:To:Cc:Subject:Date;
-	b=cy/b6bf0M4dhKQGJP5XmkNOpqJ7boYiYoCXwIIxJ1G9TvsEpFaRPsvHlPVw8Ng38V
-	 hEqpe6Be8bWJYyvXAUNzaVhIIGfSIxT9hm9q4AG/FuBClxCl2DwLfvCkiNlMuHujyw
-	 fG9vLZb3Y5W+eiRyATTKKsfbTI0m1Ks0LJuBy0256hp0zCgsktY8at42qQp7Mb0X1E
-	 0duTU2gCKHxJ78oX/uAeX4bJtM3logYR85pY1U0xQ5o1TjDt87GVU1/kO3B/YfO9A1
-	 Ua6t7qEcgaykb8hCA8LokE8GNY/G8GQ5KoVJuubpz5kwcDKard7SDg2E8HuiqxzUCk
-	 5Lh2K7QbZRD4Q==
+	s=k20260515; t=1796937597;
+	bh=hTSfJxsiEuWRmZ2OAv1iHZ4CdNRbtGpoofzzoErbhpE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Ab+k15pD9J0lWk+45fd/9iMf185sVbnz5UJH/0Iajgd+QNBaoT0JmlrRdgqVWDu65
+	 uyX2KNf+n1NSiJYJ5UkUmg/nXAXyVaZbSRwcHzHv4gkuFlWrfjNzHQcrcKxAz7AM7Y
+	 fiFEk1W92cMEZwVxM4yVAyyq4fM/KKRaKDBajLdbMI4a3+DUY9NgekdS0bB2/+0OTZ
+	 +1rl7Qt4jMz6a/CnZEsYVEQin8VPQIm1YbVebyeOUUrHSBIchwX6mvHQ6wQGCpFydI
+	 DNk3057WifwHbZz6W6/2Bp+87sTEbBR/06hS23E0FiViwc16GjABi8mpu3vCpdcTRy
+	 fxXxV6FqH2Pzw==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
 To: Namhyung Kim <namhyung@kernel.org>
 Cc: Ingo Molnar <mingo@kernel.org>,
@@ -50,12 +50,13 @@ Cc: Ingo Molnar <mingo@kernel.org>,
 	Clark Williams <williams@redhat.com>,
 	linux-kernel@vger.kernel.org,
 	linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
-	Athira Rajeev <atrajeev@linux.ibm.com>
-Subject: [PATCH v5 0/9] perf tests data: Add build id and list tests
-Date: Thu, 10 Dec 2026 18:19:39 -0300
-Message-ID: <20261210211948.40826-1-acme@kernel.org>
+	Arnaldo Carvalho de Melo <acme@redhat.com>
+Subject: [PATCH v5 1/9] perf inject: Don't truncate --known-build-ids ids to 10 bytes
+Date: Thu, 10 Dec 2026 18:19:40 -0300
+Message-ID: <20261210211948.40826-2-acme@kernel.org>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210211948.40826-1-acme@kernel.org>
+References: <20261210211948.40826-1-acme@kernel.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -69,86 +70,36 @@ Content-Transfer-Encoding: 8bit
 
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-Hi,
+perf_inject__lookup_known_build_id() counts bid_len in hex
+characters but clamped it against sizeof(bid.data), the byte
+array, so a standard 20-byte id was cut to its first 10 bytes.
 
-The coverage analysis showed that the data pipeline around a recording
-- archiving, the build id cache, buildid-list filters and inject - and
-several perf list options had no shell test coverage.  This series adds
-data_pipeline.sh and checks the perf list options in list.sh.
+Clamp against 2 * sizeof(bid.data) instead; the parse side
+already rejects odd lengths and ids longer than 40 hex chars.
 
-  - Fix --known-build-ids truncating ids to 10 bytes (1).
-  - archiving a recording, buildid-cache --missing and --purge-all
-    (2-4).
-  - buildid-list --with-hits filtering and --kernel-maps listing (5-6).
-  - inject -b with a build id list and the --known-build-ids override
-    (7-8).
-  - the perf list options, including the task-clock software encoding
-    and --details (9).
+Fixes: d9f2ecbc5e47fca7 ("perf dso: Move build_id to dso_id")
+Cc: Ian Rogers <irogers@google.com>
+Cc: Namhyung Kim <namhyung@kernel.org>
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+---
+ tools/perf/builtin-inject.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-The data_pipeline.sh checks pass as non-root (7 checks), as does the
-extended list.sh test.  The isolated coverage gain measured for v1 is
-172 lines.
-
-What changed from v4 (sashiko review):
-
-  - with-hits: also require perf's build id in the --with-hits
-    listing, so an id-less hits list cannot pass vacuously (5).
-
-What changed from v3 (sashiko review):
-
-  - with-hits: require perf's build id in the full list and count
-    only id rows in both listings (5).
-  - list options: fail, don't skip, on a failed capture; exit 2
-    when every subtest skips (9).
-
-What changed from v2:
-
-  - Patch 1 fixes the --known-build-ids truncation the series used to
-    work around with a 10-byte id; patch 8 now uses a full 20-byte id.
-  - Build-id rows are matched on the rest of the line after the id
-    column, so paths with spaces and id-less rows parse correctly
-    (patches 2-5, 7-8).
-  - The inject test runs readelf under LC_ALL=C and requires the exact
-    id truncated to 40 hex chars (7).
-  - The perf list test moved from data_pipeline.sh to list.sh; the
-    deprecated listing is flanked by two plain captures and only
-    lines present in both are required in it, so a dynamic event
-    appearing or disappearing between captures is not reported as
-    lost by --deprecated (9).
-
-What changed from v1 (all from the sashiko review): the cleanup trap
-is installed right after the workdir is created, a wrapper-script perf
-skips instead of failing, build-id rows are matched by field (the
-printer pads the id column to 40 chars), --with-hits rows without a
-build id are skipped in the extraction, and the perf list comparison
-runs with --no-desc.
-
-Athira Rajeev tested v2 on powerpc (ppc64le) and gave series-wide
-Reviewed-by and Tested-by tags, collected on patches 2-9.
-
-The tests and the inject fix were developed with an AI coding
-assistant (OpenCode): it drafted the tests, processed the sashiko v1,
-v2, v3 and v4 review findings, collected the review tags and ran
-the validation above.  Every commit was reviewed and run here
-before posting.
-
-Arnaldo Carvalho de Melo (9):
-  perf inject: Don't truncate --known-build-ids ids to 10 bytes
-  perf tests data: Archive a userspace workload recording
-  perf tests data: Check build-id cache missing entries
-  perf tests data: Purge an isolated build-id cache
-  perf tests data: Verify buildid-list with-hits filtering
-  perf tests data: List kernel map build ids
-  perf tests data: Inject build ids into a recording
-  perf tests data: Override injected build ids from a list
-  perf tests: Check perf list options
-
- tools/perf/builtin-inject.c             |   4 +-
- tools/perf/tests/shell/data_pipeline.sh | 463 ++++++++++++++++++++++++++++++++
- tools/perf/tests/shell/list.sh          | 120 ++++++++-
- 3 files changed, 582 insertions(+), 5 deletions(-)
- create mode 100755 tools/perf/tests/shell/data_pipeline.sh
-
+diff --git a/tools/perf/builtin-inject.c b/tools/perf/builtin-inject.c
+index 31e23169e25a5af1..9921a8b44a0aa4f6 100644
+--- a/tools/perf/builtin-inject.c
++++ b/tools/perf/builtin-inject.c
+@@ -968,8 +968,8 @@ static bool perf_inject__lookup_known_build_id(struct perf_inject *inject,
+ 		build_id = skip_spaces(pos->s);
+ 		dso_name = strchr(build_id, ' ');
+ 		bid_len = dso_name - pos->s;
+-		if (bid_len > sizeof(bid.data))
+-			bid_len = sizeof(bid.data);
++		if (bid_len > 2 * sizeof(bid.data))
++			bid_len = 2 * sizeof(bid.data);
+ 		dso_name = skip_spaces(dso_name);
+ 		if (strcmp(dso__long_name(dso), dso_name))
+ 			continue;
 -- 
 2.56.0
 
