@@ -1,61 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796888981;
-	b=B4u0et+NKr/ZIF6eG5pQfCh8O9ZHhPW+nPqGit0wlnNZJEoGNQqT786AtNytxFtaCwkN
-	 MKRmko+YKrQlk2iV4T+TxWjyGDaSLY6uSlxsryblAt/NbG5OmGXxbDLDTZAS1sFMTeZH4
-	 GS9XOHtxPWC26kOs33p70VsN8yImW2TphJWbRZlhAcxwq2F5j7VUMpiHY3fk7/Cla1RjJ
-	 udrVo1NPJXCrU2wUHkKDJZde32koeF6NCBjXdrF++OeoLFrbt1E3IV4LkGOV/XtQv8GCZ
-	 wMfXyH4r4AXBEg/OR1hGsq1A8ppqMtPutoBwI2z0HWAbXYVrKxlwR0+2PtWzh5CKL/w==
+	t=1796889709;
+	b=NI3GmOtQsveR1z1VdPjyvq18Nh2Ryx5biJUfW2cDZL83bqr15ivWJPDBPH2H2D9Dmc2M
+	 70Srp4N3dIeVLWFUkZU0XMaz220OIoDhl4gmTlC7DHG11fJZiOL0vyoCgYKHjvbW7523B
+	 G+oVZo3xCzoNYNRLSqviGwjk8z9h6KhENwlRcdAB/+jCWe04LAT3mRMWaEkuoZXU+5xXO
+	 3r5wj/Tlr4C3ykd5MzRMl2W9NA5Aw620KbgTd95Xp+RGEO94UyeRjx6okPqDhpSGeCmDe
+	 V8TYtNbKigD8pSZxNP4ZnPmn7Bbkosij8RB0uI7W6WlHXSZAFXxR6m6lS5xE7l34etA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888981;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ILOOMsIZIskXaRv59ANUOEUVf7voEcmQzRKFGS4tpkw=;
-	b=Z/lW1TNnNzdCB6pgIeEsm7zqTuiixk15n/TyseeSlOUIqAwbfm7O6FCFxZWsH8P6DOwl
-	 2ieUgM8IoOb5DryhnM7I2Fz0+zG9Sp9eEih7tiTIgE9zV+mmkUnsDYQoJ3FHT6ir/NVqo
-	 G0GyIfwlxCdWmZdflF05WY/8XS24lQaCtrmHXphnilWC8FoExEy2P+cPW4JGc7JfusQE5
-	 I8VCx7E7kRrzYY1X5qV9p2tqqaZetUD0yUYLZVqVBjaXATKaN7Al/Rm5Q14zQxSuz8N85
-	 87oRNZlIIVcy+eu6sxdpxThZmFpSnHJ5HZbGvlI93TCriuAZrFcZL91UELIs1o8+4Fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796889709;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=gWsPSigmXV+71OrP0fklvuYQC5aDtTYCd2iBRCV2hCM=;
+	b=w/xv0A+unkv5qAzMztcVLuKNiOL4FBqJ0aGaNLXJ7E/Lj4VlHEDGwhJLmVZCSBMHbNkq
+	 0Jd6+aUNqbiHe5IbhtK3KQL0162KRgOqHigRv8wfrZsUvHJTNL1YoSrHUUBq0uwTN1dzh
+	 CuiYe0EcBP7eSdLYax2wGyF8uxZiTueCTiLBcLdlIVnGufz2wv6iPobTE8mUcoFd6uPlk
+	 trwrDnhEXpJaeSrLZY3h8wf1NV07cXFjP8LrNUPDQGl9m/iDxp5FA16ns1+PlwbJLvVrf
+	 WcIex2ftkJ1j8lRsiNRcmh2lLpBzF9gybcpDvqB0wdhJXxnvBHvA0PeZHhh95/T17Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ESB1WCc7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hG7BLfth;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB74360A260F;
-	Thu, 10 Dec 2026 07:49:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E89606A31A;
+	Thu, 10 Dec 2026 08:01:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35E89606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ESB1WCc7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 502D61F00A04;
-	Thu, 10 Dec 2026 07:49:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796888981;
-	bh=ILOOMsIZIskXaRv59ANUOEUVf7voEcmQzRKFGS4tpkw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ESB1WCc7rQp/QCHeFcd68cwfhHrmSj8dUbvteLEgRsyzT6e8ptfOv6d5PY8VZatoT
-	 k7tQU1IqiGj5kJ+mCfykbcBb9RHZOld8AlkUVkUghlaHnOgko/ejzuXtFD84afSore
-	 aT2L3xcCv0F8cx6mwvhRQz/mTRuk/zqQCjV62WO4DBcDFOWiFWdCIXj7ZtjAyWXX89
-	 AMM7SYTp6rQKV5ayIhbcsTf8KmjUsQdDbWPSpWiS4d53xj7wuA4O2At55eznsj3bnE
-	 tF5ODZoNMNjInpIQ6wloLPftayuRFARuUTyLE4iRhcoajmS1QBOHEchBAoZLkAtd1r
-	 kwZdMmcnWXeQQ==
-From: Namhyung Kim <namhyung@kernel.org>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>
-Cc: Ian Rogers <irogers@google.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
-	LKML <linux-kernel@vger.kernel.org>,
-	linux-perf-users@vger.kernel.org,
-	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v2 24/26] perf symbols: Use dso data cache in dso__load_symbol_names()
-Date: Wed,  9 Dec 2026 23:49:24 -0800
-Message-ID: <20261210074926.84472-25-namhyung@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210074926.84472-1-namhyung@kernel.org>
-References: <20261210074926.84472-1-namhyung@kernel.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hG7BLfth
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA6oVao073560;
+	Thu, 10 Dec 2026 08:01:15 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=gWsPSi
+	gmXV+71OrP0fklvuYQC5aDtTYCd2iBRCV2hCM=; b=hG7BLfth4xHbsvUdIdHDiB
+	qVTcHSSE8a22+lsC+s57GXxsZxahnIkuspu5td1dLt5bOJPBgx6xsslZEnP3vdPj
+	dfN/JS7WKeu4vzkFobhzkkNQ3LqjtNfXRpIpewVl92400U8wXh2xfJpDx5YF9pXp
+	owXNrjBcqGCbcjtJEgY1NACNrGAsJxgNqjSgfNjxxYMSr2VYvpfvfY+mVa0VAezt
+	JF9q54I4tnwUf8moXh94fdCmO34OLz+tNUhcUI32V2/X2laWnDb97f9bOfXe2QDO
+	dZExiEBirw7nVsgUnwr/cWOL2LhdRoC41K5TP0vPo6mJX+UdZZZyzkAC+2ZnTBEg
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca43g7gd-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 08:01:14 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA7AHsE3210523;
+	Thu, 10 Dec 2026 08:01:13 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jee288uck-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 08:01:13 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BA80KKe15139408
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 10 Dec 2026 08:00:20 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 466F05806C;
+	Thu, 10 Dec 2026 08:01:13 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9475A58058;
+	Thu, 10 Dec 2026 08:01:04 +0000 (GMT)
+Received: from [9.39.29.1] (unknown [9.39.29.1])
+	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 10 Dec 2026 08:01:04 +0000 (GMT)
+Message-ID: <86ae7229-cf9f-4aa3-baca-4bf7b1f48be4@linux.ibm.com>
+Date: Thu, 10 Dec 2026 13:31:01 +0530
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -65,201 +85,96 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] perf vendor events arm64: Fix Tegra410 load average
+ latency
+To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>, acme@kernel.org,
+        namhyung@kernel.org, will@kernel.org, bwicaksono@nvidia.com
+Cc: john.garry@linux.dev, james.clark@linaro.org, mike.leach@arm.com,
+        leo.yan@linux.dev, peterz@infradead.org, mingo@redhat.com,
+        mark.rutland@arm.com, alexander.shishkin@linux.intel.com,
+        jolsa@kernel.org, irogers@google.com, adrian.hunter@intel.com,
+        sauravsc@amazon.com, linux-arm-kernel@lists.infradead.org,
+        linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261210032150.559129-1-jiangtianfeng@linux.alibaba.com>
+Content-Language: en-US
+From: Tanushree Shah <tshah@linux.ibm.com>
+In-Reply-To: <20261210032150.559129-1-jiangtianfeng@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzMSBTYWx0ZWRfX3ee0CWLtcjqK
+ /SP5RWNFQUoesGwPMOhLpElhEsJJ9Q9N+HxAI0fscCIWfI1HQzTfGD3NvECidOgnj+EQahK3x7o
+ a/wuWA98RLEH2Zo94+K0FmTpmEV1i8kQ/yFt7BkdDKn6TbYVbLg8V1f9Et5rgWzvGVpqn8c1jxX
+ 3gi8xP8pqs/BbiHXpRRJz8LYDbuVk+QX4SzP3TBqdzaN5+yJeUaVYLkEG595ZPPGjqP7ripinU/
+ pX+a4MP+jr3LNPCA31jKbK/QuR9VuOzL54Sn279s317LiCFm3E4V3ALoR0G/3wgluwnbot4E61M
+ 42/1wKpyAvLEjy3dlvyDPasU3Z/9kZrotUwEc+YL4AmPCUnKImjWzltukk9LdE3nhRgI0S4iuw0
+ 1FMMcLoPKWtXAD2wqHtCpzU1JTmyVMM2bY9BtCTZFqWR5GRnX/xzRC/yXc/W/rVTEICkwcdEG2t
+ N92yObFZl9qjnHp9Vdg==
+X-Proofpoint-GUID: BIaNirw9_iVuhp6IBy-nR9fxBioNpeWm
+X-Proofpoint-ORIG-GUID: rEvoqdvmAcaC-2YbEXmzPI-2r8hmOTq-
+X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b1a5c4b cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=SRrdq9N9AAAA:8
+ a=F8McjyK3XuopqYCbH4sA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzMSBTYWx0ZWRfXxymmvb4EZ3SJ
+ c3PFXUXr63MrxgYbStjX0AFrJUvQYB0NxuoFL+2YZZmB5bDKLFDEthsJxN/nkEbe1cXWJucqn0C
+ 1UM9KpbGPjBX9SGQp6sIWjWNg79SdGY=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
+ clxscore=1011 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100031
 
-Replace the per-lookup open(), pread(), close() sequence in
-dso__load_symbol_names() with dso__data_read_offset_locked(), reading
-dso__symtab_type(dso) once and passing it down.  Check
-dso__data_size_locked() once upfront so an open failure does not retry
-across all symbols.
+Hi Jiangtian,
 
-Because callers of dso__load_symbol_names() hold dso__lock(dso), using
-the locked DSO data helpers keeps dso__symtab_type(dso) protected
-without adding a separate mutex to struct dso, while keeping the symbol
-table file descriptor and read pages cached per binary type without
-interfering with dso__binary_type(dso).
+The change looks correct to me. MEM_ACCESS_RD_PERCYC counts only 
+outstanding loads, while MEM_ACCESS also includes stores, so 
+MEM_ACCESS_RD is the matching denominator.
 
-Signed-off-by: Namhyung Kim <namhyung@kernel.org>
-Tested-by: Alireza Haghdoost <haghdoost@uber.com>
----
- tools/perf/util/symbol-elf.c | 79 +++++++++++++++++++++++-------------
- 1 file changed, 50 insertions(+), 29 deletions(-)
+It would be nice if you could share the load_average_latency results 
+before and after the fix, if you have them. They would be a helpful 
+addition to the commit message.
 
-diff --git a/tools/perf/util/symbol-elf.c b/tools/perf/util/symbol-elf.c
-index e623fb04cfbacaa6..21eaffc5522f7304 100644
---- a/tools/perf/util/symbol-elf.c
-+++ b/tools/perf/util/symbol-elf.c
-@@ -1633,11 +1633,31 @@ static int dso__process_kernel_symbol(struct dso *dso, struct map *map,
- 	return 0;
- }
- 
--static char *read_name_at(int fd, u64 off)
-+typedef ssize_t (*read_name_fn)(struct dso *dso, enum dso_binary_type type,
-+				int fd, u64 off, char *buf, size_t size);
-+
-+static ssize_t read_name_bytes_fd(struct dso *dso __maybe_unused,
-+				  enum dso_binary_type type __maybe_unused,
-+				  int fd, u64 off, char *buf, size_t size)
-+{
-+	return pread(fd, buf, size, off);
-+}
-+
-+static ssize_t read_name_bytes_cache(struct dso *dso, enum dso_binary_type type,
-+				     int fd __maybe_unused, u64 off,
-+				     char *buf, size_t size)
-+	__must_hold(dso__lock(dso))
-+{
-+	return dso__data_read_offset_locked(dso, /*machine=*/NULL, type, off,
-+					    (u8 *)buf, size);
-+}
-+
-+static char *read_name_at(struct dso *dso, enum dso_binary_type type, int fd,
-+			  u64 off, read_name_fn read_name)
- {
- 	char small[256], *buf = NULL, *tmp;
- 	size_t size = sizeof(small);
--	ssize_t n = pread(fd, small, size, off);
-+	ssize_t n = read_name(dso, type, fd, off, small, size);
- 
- 	if (n > 0 && memchr(small, '\0', n))
- 		return strdup(small);
-@@ -1648,7 +1668,7 @@ static char *read_name_at(int fd, u64 off)
- 		if (!tmp)
- 			break;
- 		buf = tmp;
--		n = pread(fd, buf, size, off);
-+		n = read_name(dso, type, fd, off, buf, size);
- 		if (n > 0 && memchr(buf, '\0', n))
- 			return buf;
- 	}
-@@ -1656,7 +1676,9 @@ static char *read_name_at(int fd, u64 off)
- 	return NULL;
- }
- 
--static int read_symbol_names(struct dso *dso, int fd, struct symbol **syms, size_t nr)
-+static int read_symbol_names(struct dso *dso, enum dso_binary_type type, int fd,
-+			     struct symbol **syms, size_t nr,
-+			     read_name_fn read_name)
- {
- 	int err = 0;
- 
-@@ -1665,7 +1687,7 @@ static int read_symbol_names(struct dso *dso, int fd, struct symbol **syms, size
- 
- 		if (!symbol__needs_lazy_name(syms[i]))
- 			continue;
--		name = read_name_at(fd, syms[i]->name_off);
-+		name = read_name_at(dso, type, fd, syms[i]->name_off, read_name);
- 		if (!name) {
- 			pr_debug("%s: cannot read the symbol name at %#" PRIx64 "\n",
- 				 dso__long_name(dso), syms[i]->name_off);
-@@ -1683,15 +1705,14 @@ static int read_symbol_names(struct dso *dso, int fd, struct symbol **syms, size
- }
- 
- /*
-- * A name that cannot be read becomes "[unknown]". The file name is built
-- * again and opened in perf's mount namespace, so lazy names must only be
-- * created for a symbol table file that perf opened there by that name.
-+ * A name that cannot be read becomes "[unknown]". Reading via the DSO data
-+ * cache opens the file in perf's mount namespace unless dso_binary_type
-+ * requires nsenter, so lazy names must only be created for a symbol table
-+ * file that perf opened there by that name.
-  */
- void dso__load_symbol_names(struct dso *dso, struct symbol **syms, size_t nr)
- {
--	char *filename;
--	bool decomp;
--	int fd = -1;
-+	enum dso_binary_type type;
- 	size_t i;
- 
- 	/* Another thread can load the names before the caller takes the lock. */
-@@ -1700,17 +1721,11 @@ void dso__load_symbol_names(struct dso *dso, struct symbol **syms, size_t nr)
- 	if (i == nr)
- 		return;
- 
--	filename = dso__get_filename(dso, "", &decomp, dso__symtab_type(dso));
--	if (filename)
--		fd = open(filename, O_RDONLY | O_CLOEXEC);
--	if (fd >= 0) {
--		read_symbol_names(dso, fd, syms, nr);
--		close(fd);
--	} else {
-+	type = dso__symtab_type(dso);
-+	if (dso__data_size_locked(dso, /*machine=*/NULL, type) < 0)
- 		pr_debug("%s: cannot open the symbol table file\n", dso__long_name(dso));
--	}
--	if (filename)
--		dso__put_filename(dso, filename, decomp);
-+	else
-+		read_symbol_names(dso, type, /*fd=*/-1, syms, nr, read_name_bytes_cache);
- 
- 	for (i = 0; i < nr; i++) {
- 		if (symbol__needs_lazy_name(syms[i]))
-@@ -1722,7 +1737,8 @@ void dso__load_symbol_names(struct dso *dso, struct symbol **syms, size_t nr)
-  * symbols__fixup_duplicate() compares the names of symbols at the same
-  * address only when their size, type and binding tie. Load those names.
-  */
--static int dso__load_alias_names(struct dso *dso, int fd)
-+static int dso__load_alias_names(struct dso *dso, enum dso_binary_type type,
-+				 int fd)
- {
- 	struct symbols *symbols = dso__symbols(dso);
- 	unsigned int i, end, a, b;
-@@ -1740,7 +1756,9 @@ static int dso__load_alias_names(struct dso *dso, int fd)
- 				};
- 
- 				if (symbol__choice_needs_names(pair[0], pair[1]))
--					err = read_symbol_names(dso, fd, pair, 2);
-+					err = read_symbol_names(dso, type, fd,
-+								pair, 2,
-+								read_name_bytes_fd);
- 			}
- 		}
- 	}
-@@ -1749,7 +1767,8 @@ static int dso__load_alias_names(struct dso *dso, int fd)
- }
- 
- /* PLT synthesis names IRELATIVE slots after IFUNC symbols. Load those names. */
--static int dso__load_ifunc_names(struct dso *dso, int fd)
-+static int dso__load_ifunc_names(struct dso *dso, enum dso_binary_type type,
-+				 int fd)
- {
- 	struct symbols *symbols = dso__symbols(dso);
- 	int err = 0;
-@@ -1759,15 +1778,17 @@ static int dso__load_ifunc_names(struct dso *dso, int fd)
- 		struct symbol *pos = symbols->symbols[i];
- 
- 		if (symbol__type(pos) == STT_GNU_IFUNC || symbol__ifunc_alias(pos))
--			err = read_symbol_names(dso, fd, &pos, 1);
-+			err = read_symbol_names(dso, type, fd, &pos, 1,
-+						read_name_bytes_fd);
- 	}
- 	up_read(&symbols->lock);
- 	return err;
- }
- 
- /*
-- * dso__load_symbol_names() builds the file name again and opens it in perf's
-- * mount namespace. At load time, perf opened the same file there if it is in
-+ * dso__load_symbol_names() reads through the DSO data cache, which opens
-+ * the file in perf's mount namespace unless dso_binary_type requires
-+ * nsenter.  At load time, perf opened the same file there if it is in
-  * the build-id cache or if the DSO needs no namespace switch, unless perf
-  * found it through the chroot fallback.
-  */
-@@ -2207,10 +2228,10 @@ int dso__load_sym(struct dso *dso, struct map *map, struct symsrc *syms_ss,
- 
- 		symbols__fixup_end(dso__symbols(dso), false);
- 		if (lazy && !symbol_conf.allow_aliases &&
--		    dso__load_alias_names(dso, syms_ss->fd))
-+		    dso__load_alias_names(dso, syms_ss->type, syms_ss->fd))
- 			return -1;
- 		symbols__fixup_duplicate(dso__symbols(dso));
--		if (lazy && dso__load_ifunc_names(dso, syms_ss->fd))
-+		if (lazy && dso__load_ifunc_names(dso, syms_ss->type, syms_ss->fd))
- 			return -1;
- 		if (kmap) {
- 			/*
--- 
-2.56.1.987.g2ec0ab4260-goog
+Thanks,
+Tanushree Shah
 
+
+On 12/10/26 8:51 AM, Jiangtian Feng wrote:
+> The load_average_latency metric divides the number of outstanding loads per
+> cycle by MEM_ACCESS, which includes both reads and writes. Since the numerator
+> tracks only loads, stores incorrectly reduce the computed load latency.
+>
+> Use MEM_ACCESS_RD as the denominator so the metric divides outstanding loads
+> by the number of load accesses. For example, 100 outstanding-load cycles from
+> 80 loads and 20 stores currently produces 1.0 instead of 1.25 cycles.
+>
+> Qoder, an AI coding assistant, identified the metric inconsistency during
+> review and helped develop and validate this fix.
+>
+> Fixes: 86ff690f45cc ("perf vendor events arm64: Add Tegra410 Olympus PMU events")
+> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+> ---
+>   tools/perf/pmu-events/arch/arm64/nvidia/t410/metrics.json | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/tools/perf/pmu-events/arch/arm64/nvidia/t410/metrics.json b/tools/perf/pmu-events/arch/arm64/nvidia/t410/metrics.json
+> index 59474ccb7417..af71ec6f90da 100644
+> --- a/tools/perf/pmu-events/arch/arm64/nvidia/t410/metrics.json
+> +++ b/tools/perf/pmu-events/arch/arm64/nvidia/t410/metrics.json
+> @@ -630,7 +630,7 @@
+>       },
+>       {
+>           "MetricName": "load_average_latency",
+> -        "MetricExpr": "MEM_ACCESS_RD_PERCYC / MEM_ACCESS",
+> +        "MetricExpr": "MEM_ACCESS_RD_PERCYC / MEM_ACCESS_RD",
+>           "BriefDescription": "This metric measures the average latency of Load operations in CPU cycles.",
+>           "ScaleUnit": "1CPU cycles",
+>           "MetricGroup": "Average_Latency"
+>
+> base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
