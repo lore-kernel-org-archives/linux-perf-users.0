@@ -1,55 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796923219;
-	b=q1IDU41FyNVV/4ryhVIG0yOoO4CTtIYAAImFvq6ZRskm9/52DDaYE5IbkIZ6augn4aMP
-	 IxjQry/0KAVp+kFC2mtAKoCXF0HGTGWZBdzvnXkBSbKMYJARsEg7xbTuZ4HcosUup7ruX
-	 Yc8zLpNRja5DIltsciYhQXWHcOHPCphyVW+uhWLhPepPBFeR37uiGSaJWK8fTG/gemqAt
-	 I5o+BnOnD79x7t583RLW0NRvbcRqH0KtdUrVwrxqoiOuXjhLSgzJTJ8d50KQrDTVdtjlm
-	 Q5dFgAU+4CQ3j18zpmql+qkskMr4iHdGb6P/AqoUYMKw6ELx1bw/gee+DOMAVB/9MMQ==
+	t=1796924402;
+	b=oI9AUNc5rdNOBkdLxB768X60LyHrqt103rAzA721lkVyj6JZhwm8IunPvcjxFsa0crlU
+	 pEwKZTajjrvQw3n4Fbrx3zT14qnLSejwenuHsIRTzokIgDunMTg2byPTJOTpEdat/Yj6W
+	 I4b2ZOuXeupwU+LVLHTB85S/f/CQtQtsHJBNIt1MbHd3mj7lK5GaCkywxJfFMPt6yfl/S
+	 6OIaHrcOiSFJ87WoALuhJ1AK4p++RY2zlrntqYpqQb9akNRIc4YOxkkYt2KDE20N9OEuI
+	 eCgo0TIEMnyKaDKuvoGtY5buhXqZW6jHmBJ4gqC2d3whIY0Mnhcrc25c9B9njtMznbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923219;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=4JCYjOrMAnJ0UPNx1kQRtUk4ytY3qnPSX+fJnvt+QPI=;
-	b=FDt11NTkoxsmWfXDVuu6yWMDcrvbEeiPGIRtyHgQLHsrJMtnCkKYGSOYkEwrlnJFfSOu
-	 +gg/2kL+tlGFJCQmTqhxHp9F7+dOXvf0lauRg/ZJwH9kKNVbxaj84NRAQHSVQ0pBUDiGC
-	 upICQSm5o2b2ko/kJRK0eU4S8ptP+a3zXHk3NDnb8R2QCkdX47k8UMcoRaLu0C0O7k8bh
-	 I+7Xt/TzPLFhrkZ1bHBy0s5/K+Z/ixaXo6uDUsp9CYuR4mKkG+yfygM1sGZkC+cEeMu+m
-	 iXP2s49TlmUUbswMYpBOtQwnLjxiVnDuc7DYy1F+dhMQPMkGcO4ariDKHxuWaOIg7xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924402;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=xIj21XaZp33poo+w2kcTSA6PfCxeEvB5OKuDXeEnH2g=;
+	b=PU7OWB1aT+MaNdgTuDpZ7FIdQwuFTq0WuhhUCuDDWOXbShisrxI2s/vrSm/vBazBs/82
+	 kCTVfwIcBMxY3fHADoJrkHxJ7cKzFmtt4KJ3VJok1gSqTqx2tHmda2lDpUE8wqCoDez8I
+	 CSPs5XITzuaNab+73uuI4siU3B6tttWZ1bEHiYDEXDfENvz20KUMrMt5OCtV6+AWEw+Ea
+	 1QfoIHGICrwGgD6Hy7uwvSz9tuxfhEexTPQEtww0uzkn96c6kKRdfqsRRDNN4RiJommOp
+	 NGZKQTnw9RNXCmMlUnq5klm04a2zGP3CxPcGXx2d/1xRwlOkEoT9w/BAZAlJjzrsoPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O4ASKi8Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+sq9q1k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD33606A334
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 17:20:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E53D606A31A
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 17:40:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O4ASKi8Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 898471F0092B;
-	Thu, 10 Dec 2026 17:20:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+sq9q1k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF46B1F0092B;
+	Thu, 10 Dec 2026 17:39:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796923218;
-	bh=4JCYjOrMAnJ0UPNx1kQRtUk4ytY3qnPSX+fJnvt+QPI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=O4ASKi8QFxFkBxDh3P+W9ju3l3q49Msn33qr0QwD+/WkCI92bisa57P0k1kCLDWgS
-	 33HADZkFRMY0YfaZsb4/IyLn0qFfZJ3mZQaJgpKC1vcO4hEEDKxzCqbUiIVqBd7Cxo
-	 CYqXaYw19JS6MeS5GYuEF1YtwVSqPJ0vbPqeyfaA1RN9BP8KQOWFfLVaQmCDbcCVx7
-	 PeMOXW3z1efBPsbLxE/LZdIsD15Uw2EiTKKXPBlXu+qZlrAEjtmTUEV++HG++dmCAe
-	 xEP8banxg83UBRxPfI/8uEMiV7oM2AffZSzA3bXvdD1cZaPF64Cs8GDoiD22CmFTQ8
-	 qjaxVEZJxxnEw==
-Message-ID: <sashiko-outbox-261730@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 0/9] perf tests data: Add build id and list tests
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Arnaldo Carvalho de Melo" <acme@kernel.org>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261210170449.13260-1-acme@kernel.org>
-References: <20261210170449.13260-1-acme@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796924402;
+	bh=xIj21XaZp33poo+w2kcTSA6PfCxeEvB5OKuDXeEnH2g=;
+	h=From:To:Cc:Subject:Date;
+	b=k+sq9q1kI8Rmp8omXp9XHAN4y4pCgvawc16oIkiEz4BFqjI48/0LHQpjCS3jXeCE/
+	 gPrufApfYVovvHZGNMF7zAQteqZr2D1NOXVn+AvzkuI9EUz28aws8h/AtOtj6ihLbN
+	 NovckodxaZExu7bkof1sq2CBeOmOH0wcwgPfjulwoVicULi9131nqRHJ3yCLwdHwss
+	 RbM5J4fKg3D5ow2LiVpYu/calRt2Yd/v0H2DiHeCy752U/hEnv0n5Iq2Ka2zAvu4ME
+	 akuoiXXbda0Y3MYfErmdCTYTjLqJbjDaY101BcYwCKdN8Nm5xeT0nuuOKjET1NUc4E
+	 ZYETu/lGSmDDA==
+From: Arnaldo Carvalho de Melo <acme@kernel.org>
+To: Namhyung Kim <namhyung@kernel.org>
+Cc: Ingo Molnar <mingo@kernel.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	James Clark <james.clark@linaro.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Clark Williams <williams@redhat.com>,
+	linux-perf-users@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Athira Rajeev <atrajeev@linux.ibm.com>
+Subject: [PATCH v4 0/9] perf tests data: Add build id and list tests
+Date: Thu, 10 Dec 2026 14:39:40 -0300
+Message-ID: <20261210173949.23322-1-acme@kernel.org>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -59,18 +64,85 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 17:20:18 +0000
+Content-Transfer-Encoding: 8bit
 
-Sashiko has finished reviewing this 9-patch series:
+From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-- Patches 1-4 and 6-8: no issues found.
-- Patch 5 ("perf tests data: Verify buildid-list with-hits filte..."): 1
-  potential issue (1 Medium)
-- Patch 9 ("perf tests: Check perf list options"): 1 potential issue (1
-  Medium)
+Hi,
 
-Detailed reviews have been sent as separate replies to patches 5 and 9.
+The coverage analysis showed that the data pipeline around a recording
+- archiving, the build id cache, buildid-list filters and inject - and
+several perf list options had no shell test coverage.  This series adds
+data_pipeline.sh and checks the perf list options in list.sh.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210170449.1326=
-0-1-acme@kernel.org
+  - Fix --known-build-ids truncating ids to 10 bytes (1).
+  - archiving a recording, buildid-cache --missing and --purge-all
+    (2-4).
+  - buildid-list --with-hits filtering and --kernel-maps listing (5-6).
+  - inject -b with a build id list and the --known-build-ids override
+    (7-8).
+  - the perf list options, including the task-clock software encoding
+    and --details (9).
+
+The data_pipeline.sh checks pass as non-root (7 checks), as does the
+extended list.sh test.  The isolated coverage gain measured for v1 is
+172 lines.
+
+What changed from v3 (sashiko review):
+
+  - with-hits: require perf's build id in the full list and count
+    only id rows in both listings (5).
+  - list options: fail, don't skip, on a failed capture; exit 2
+    when every subtest skips (9).
+
+What changed from v2:
+
+  - Patch 1 fixes the --known-build-ids truncation the series used to
+    work around with a 10-byte id; patch 8 now uses a full 20-byte id.
+  - Build-id rows are matched on the rest of the line after the id
+    column, so paths with spaces and id-less rows parse correctly
+    (patches 2-5, 7-8).
+  - The inject test runs readelf under LC_ALL=C and requires the exact
+    id truncated to 40 hex chars (7).
+  - The perf list test moved from data_pipeline.sh to list.sh; the
+    deprecated listing is flanked by two plain captures and only
+    lines present in both are required in it, so a dynamic event
+    appearing or disappearing between captures is not reported as
+    lost by --deprecated (9).
+
+What changed from v1 (all from the sashiko review): the cleanup trap
+is installed right after the workdir is created, a wrapper-script perf
+skips instead of failing, build-id rows are matched by field (the
+printer pads the id column to 40 chars), --with-hits rows without a
+build id are skipped in the extraction, and the perf list comparison
+runs with --no-desc.
+
+Athira Rajeev tested v2 on powerpc (ppc64le) and gave series-wide
+Reviewed-by and Tested-by tags, collected on patches 2-9.
+
+The tests and the inject fix were developed with an AI coding
+assistant (OpenCode): it drafted the tests, processed the sashiko v1,
+v2 and v3 review findings, collected the review tags and ran the
+validation above.  Every commit was reviewed and run here before
+posting.
+
+Arnaldo Carvalho de Melo (9):
+  perf inject: Don't truncate --known-build-ids ids to 10 bytes
+  perf tests data: Archive a userspace workload recording
+  perf tests data: Check build-id cache missing entries
+  perf tests data: Purge an isolated build-id cache
+  perf tests data: Verify buildid-list with-hits filtering
+  perf tests data: List kernel map build ids
+  perf tests data: Inject build ids into a recording
+  perf tests data: Override injected build ids from a list
+  perf tests: Check perf list options
+
+ tools/perf/builtin-inject.c             |   4 +-
+ tools/perf/tests/shell/data_pipeline.sh | 461 ++++++++++++++++++++++++++++++++
+ tools/perf/tests/shell/list.sh          | 120 ++++++++-
+ 3 files changed, 580 insertions(+), 5 deletions(-)
+ create mode 100755 tools/perf/tests/shell/data_pipeline.sh
+
+-- 
+2.56.0
+
