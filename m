@@ -1,87 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919994;
-	b=cKOnnD89b2D+EFHpdjNlFfx0dl9MrRnkcZMqpmqp08YGe9eZNOCi3D1jr6GOL0taqFUI
-	 ntvWwwd+gwFIQrl1dzuJHKUHvCmg1smx53+Af52PXAbP9ljlT/jQTT4dEFsOv++KKng3M
-	 tx40vZXNCf+eoZKRIM9wdCm64vLPIAGOO8maiTd1I+5c6W2mQ/+4omN2K4uYdMb7eQC2m
-	 khrCLMLmtSzXH/FK1UhPAxsMN6pY9KAEpByhgUz0qiLTHZshEjiBmrqTcK1S2iJsRDGmQ
-	 4dolGyvdcxHD/q1VcnHbya9R6jPocu8cb5lB+hq0XoMAdb/j+ovHMePhx5kZHyCTspQ==
+	t=1796919995;
+	b=gQMkLLcndh03Ed14K4KNyRgrNC4BQ0QgROBJHJXyJt6N0w2bPRKUKSwzs6pIK/LcPBki
+	 b0GLAD4zKTovH+kt+xN2QGK3jYxNmdQRde8A2XFLfzZJOOhffo3q4Kk4/g00atsbsVYmh
+	 ZPbc0f8UbnIXl74xwj14L4oNzR3WTH6Phjap1d7IM4lrOL9w/BF2veLdiNieB1wA19EnY
+	 7D1bjuAZdaQHy9djFfhhqO0syWdFxf/CkFxmi2I0lrH4j0PKhU4/2ZATqWI8X+GF++Ljx
+	 SwsiC7h1px6rrgHw4y+czKMOGiJ7Zg6Hf+DNbRpQ39cQ+/c9acKCB4nD47V94kBLmPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919994;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919995;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=rTvXpEQ89nznZPWxi0xSOEtJetC4t1T0N57WoEYU+Xo=;
-	b=Rnqn34fpIi7p+v2K689MSRhAXcwavxq9fw8Gfb66ha6vz0/iTjZLoEKvo4gJtp9PqPZw
-	 SYdTJPUrY8yRVNtM5tCYiwAkg3/xDtQFo/ukyCKQB2cDrnw4AdZfcOLFXMr0k1DeoTu8X
-	 IK3zelSUb+Mchej82aD8wiGgelNpsfCKgpeMzKGrvky+9Nj1Vv1hnFLkqCnlI7tGzAGP4
-	 isu7PMlplf/J636VNIDO1Z18N0gVlKT0nCqfyljuL6f/1QaOGY9WvPZ4qQYkw1mGP8xvs
-	 jkzONE6WWp18/p9BdzpmSaBTpxR6ISeGVVHiKFUm73WD3gCAoiRyl6JSWD1Gb2So2dg==
+	bh=FB+QoyUNCGTcWdS358OlVYLl13hqA/diH5QPwbpvnw0=;
+	b=JkAA31RLQOq+5Xs9wyYOhaAAuRSHhbviONcHzej7hsMri+O4anDXE8gmquWbAgQuqa52
+	 v9AotQd9tXH+MbBDpkSFazkHvvvi2IynU66FJTJio+O8V2CrQn285lg9YgEbCzgEHu0RN
+	 Gi5n90rsZT6gcYHJxvJJKsu2TIm8HjHvjWhKIcSDXBAfRTveD6hZHzPO/e5zjZ6CmK3HH
+	 yJ7A1fxXbHj2ToYWcBQlP7QwqWQDwMLmdGpRgDmVWyT9/yOaUOJvmFcw8gluJToF+mrd9
+	 KtW51WI1kvKignABRK4Mq1737imiBm1tm1s2xACriiKGMAZHLgu9J/P8rc7siGi9ABw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LnQvBOPF;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LAY8Gp64;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 164DD606A6BC
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 16:26:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 164DD606A6BC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B261606A698
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 16:26:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B261606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LnQvBOPF
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so1889738f8f.1
-        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 08:26:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LAY8Gp64
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso16798005e9.2
+        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 08:26:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796919992; x=1797524792; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796919993; x=1797524793; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rTvXpEQ89nznZPWxi0xSOEtJetC4t1T0N57WoEYU+Xo=;
-        b=LnQvBOPFjMwisEAEyiydrrAJPylkMM1jLjpb5gcRuZ6KODS9sZXdcH5/cfSWKNWmk8
-         ODaaaYQkYbToxZYkE8Xn/Oo2Yh696yFAjeJIaKg8k3viTFPKYKfpTUZyTFX9yL0N1+wV
-         pCXVxCCdxSmhRe1tKuP58I9kEoOFDCXGu3sEmXRIZUS8EBH60bueS0pbWc8+t6Q6DjxS
-         NAVjY7yOUyW9lVpi/UCXZpQo8uuixDt7WCdrEpdT3m4c10v0Lara7aScN3a3BAlwk50P
-         xKneWXWFe8nrRt7EQxGys23OFNT383hjuzW8a6Z3EPTme51fD5UWPfs4lhKZLIQOfMgt
-         BQKg==
+        bh=FB+QoyUNCGTcWdS358OlVYLl13hqA/diH5QPwbpvnw0=;
+        b=LAY8Gp64ezyp12nwHLGouFj6DXeCpi34cczk/Y19rqzHwwObLcXKGdBYcbAOksSHc1
+         XNX3Rj1jmQBNl3TxrMx0fD+w1mprifEnde9G1ior5UzxfbjWA1Ca/Mmf+9hkNCXjWpvV
+         d2+8Z1Zho89Z4NIcyc8OfNMxqyEYiyxWU+msmXWWSG5Mf3yYF+IpO+e47DwyrS+AIFuO
+         aRF7RGjPXrBUS0JhBRHIFGA4UYTkRdP3oz48ZCVM/DHfv5nz8lbtWMcBnd4bv8nuiE5m
+         6//RFCuAXmx/m7sunNy+NQp45C1AV/EkvD3khKFedJDUn+QZ6NYOLr5p5jQOOCDv7Zxd
+         vtRw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796919992; x=1797524792;
+        d=1e100.net; s=20260707; t=1796919993; x=1797524793;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rTvXpEQ89nznZPWxi0xSOEtJetC4t1T0N57WoEYU+Xo=;
-        b=E1WYGramlHpzqOCpH+1SFVMqNi/OxIyiQmFWTEvzsYl32ITL4ckkHooW4/RHSmPyBq
-         gLwixRhYijTGOezUhcgm9GHFQHti/5sQCTpAx0F5gVofgB/v9iLROOERkY9cPL8sEY8V
-         l18r1nWersUwF0vADLZvdGo3Mvjio9FPmLWQnzQOP2aIanwfY5mrVz3G9vw7bEY1ESwn
-         b+aVEA1CBpKtjdM/lZTH5we1TdUiqHqT9mnyG/TVARYStv780CHTYXtI2hQ2Tb5lv4mB
-         jmwAwX0NzNIYr+hswy0DTiSfz/PJVW8CLeISVncOGFPgF2Ilt/B2W1A3GSH3V95mQO90
-         VVBw==
-X-Gm-Message-State: AB4q+uGkb+C3NwBAiDbLwyZY9/w8+bjt2yMvjmi5dDcSO3WPQRkKEMs0
-	VF514gOlcJcGmnicXzsvzw1UjwY5yLkcgcTgvX36256ipaVsre/cr3HUg7lQABagjfY=
-X-Gm-Gg: AZFdTZcibxf02kigNGAZ+6BloyrBWWPLq/n/T4WoSsLmzLscTH53NXsgTb04bbiU5Tx
-	D11I2qC1uh/c85GjQM2MF2dFwww0rFzKAgqnQviOnPY4H4WUUkMHbR/naFXN4MG97jwc698OvKE
-	Eh3RB0leebUcF6VFx+19gUkyFPl6SR0+ZqupvqAuWBpr4YrzXQOZiFrco4LncWOaHqXWhvr6wR0
-	BvJDpiVgV62L2FxiH857YYnrcDw0frCdAGFJRT6j7wZxw+O+gGRsger8aV+Btl+57Okc2U8JSxs
-	Ar8du1sSaQZM7GIpih/qazQKTOUR118YBNwgQZHT4TfwiSZoyPPVIrPWoKbyvSgF5zQaSSB9iNe
-	i9u7OUAwzC5nwBTZNdmvvY97go9++lgv1d+4PHBOHLAm/nsRwignHgXvEGaxfmJkh40LqF9A2v4
-	+yK7329ecgaF+F24clBH04N5tpGwnL9fP558Ig6f+IIM5l83nAbT+K9j2YOGWtnOVF9zkwfQrvx
-	ZS0l3lfJPEeenx/k3mIofY8E6AHNAfqtD3vq/H6DC71Chs5NR+MM4s4LCTCzKuj6DQ2ImhRXmB6
-	xVuTEzKUPkJPMDLx0xVFQvXhB163nWvu
-X-Received: by 2002:a05:6000:2601:b0:4aa:5396:a792 with SMTP id ffacd0b85a97d-4e0496eaa47mr11281560f8f.23.1796919992452;
-        Thu, 10 Dec 2026 08:26:32 -0800 (PST)
+        bh=FB+QoyUNCGTcWdS358OlVYLl13hqA/diH5QPwbpvnw0=;
+        b=D/jEDjWaxMp/HwBJNu6vU1p9YKM4WW1EC+ih3029tNe+Z0mkMFEJ2Xl3CHZLQxctTZ
+         7vWZ0THk/GnRwZp2juAka/r6srwxZ+zeO2IuS5EQrPhO6/SkRoQUQowAxXKJ0Wi86/r7
+         inowNImsjQFzgfFSm6TKGjg8JJxMubYyrroXNM8OwMdklJJeqRf7SD3ICclcWeq2xZ1I
+         8vCU5veZMrAFdul0FO2auIOMbvG3kYdccjeyYfP2cFhz6muVwkKz+eC4DLznivJAkuN6
+         B3s5CvOVAXmKkj5DJxAGsM+bAGIAsjKKa65zzejF51PHa3FqXEM+oJJYWGS3Df17RctM
+         5gbA==
+X-Gm-Message-State: APuU4Z/JyVbaB3rioR6tQY/ei2UL6k6H39VfO33C5ATbeVFZfomm+pVp
+	MIdy4gg+Ir5lEe2tfYPamqQtRhWg0wlOu76qLp5CJ7ZQcrFPvQELYVI/5ugpUOYPvpw=
+X-Gm-Gg: AZFdTZeADqD7AV+MDiR1X5Z8++yxpkIcGQv5NyIDVsb2WfwR07kxfAga0ZTrbuoIP0o
+	Gw4JYo/8l9anosg7bxXtqGZVbX9HuEfWFp93YDZOyEGs/WH2h0qcWxJUX9Mw6+qXjiWGemPRp0e
+	QNFIJiix8QvWZxYoNlGpJEIhV0hWlEnoVsqgM3Hhb+UgbnNdaVn45SjRaDepdg2KeNgF3vr47DZ
+	+2HfQdTFT7CIK8A8OIM/jETZnj9P2dqibujNGKsz6ZL539L+gUARDqthKNHEf6VoHqU/2Ft4GTu
+	1jx0zFlrt4UU7rPPU2GHZU8ZiNZqxK2FuJpuDzuf/zvHUIQcYxyNfeDSD+j+zxiZW9NpMiE1V/5
+	a7trRPEBb9BLPtv9hWSAbezRBg7z6oC7Ptr8HmI2YArvfOyxOyWOQgocNgmWVPjc8QgqjOGmO27
+	qc5N4Z5qWo8aseTisiKlnrcBHRpEj/gzpq/Wn16pNM6hRg2c71msL0nY/kCUi3JUfHwLg02+HIk
+	Mgxa0cgXVIjLqKuuyZfCBNeu5kmo/b85BLTCNcRk7eQ4U00W/ecvwwhT8k2TsXzbNuEHkvvMDhz
+	ag3Akfe7BzheRkl733XWihLjMcYi60qk
+X-Received: by 2002:a05:600c:1d1e:b0:4af:c210:5b3f with SMTP id 5b1f17b1804b1-4bc0ed52b44mr122916455e9.24.1796919993486;
+        Thu, 10 Dec 2026 08:26:33 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be58casm14402434f8f.17.2026.12.10.08.26.31
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be58casm14402434f8f.17.2026.12.10.08.26.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:26:31 -0800 (PST)
+        Thu, 10 Dec 2026 08:26:33 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Thu, 10 Dec 2026 16:25:52 +0000
-Subject: [PATCH v2 32/35] perf test cs-etm: Test trace is ordered with
- context switch records
+Date: Thu, 10 Dec 2026 16:25:53 +0000
+Subject: [PATCH v2 33/35] perf test cs-etm: Test decoding of kernel modules
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -93,7 +92,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-james-coresight-jit-v2-32-981dc795deb0@linaro.org>
+Message-Id: <20261210-james-coresight-jit-v2-33-981dc795deb0@linaro.org>
 References: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
 In-Reply-To: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -106,52 +105,80 @@ Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
  coresight@lists.linaro.org, James Clark <james.clark@linaro.org>
 X-Mailer: b4 0.16.0
 
-Enable timestamps in the context switch attribution test and add an
-additional check that decoded samples are output in order with context
-switch events.
+If kernel symbols are available, test that recording the kernel results
+in etm4_enable* and etm4_disable* symbols. Use these symbols because
+they will always be present when using trace.
 
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- .../tests/shell/coresight/context_switch_thread.sh   | 20 +++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
+ tools/perf/tests/shell/coresight/kernel_module.sh | 59 +++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
 
-diff --git a/tools/perf/tests/shell/coresight/context_switch_thread.sh b/tools/perf/tests/shell/coresight/context_switch_thread.sh
-index 2b9c44b86c59..584661cf47b0 100755
---- a/tools/perf/tests/shell/coresight/context_switch_thread.sh
-+++ b/tools/perf/tests/shell/coresight/context_switch_thread.sh
-@@ -55,7 +55,7 @@ mkfifo "$cf" "$af"
- # Pin to one CPU so the two threads alternate running but record into the same
- # trace buffer. Start disabled and use the control FIFO to only record the
- # workload and not startup.
--perf record -o "$tmpdir/data" -e cs_etm/timestamp=0/u -C 0 -D -1 --control fifo:"$cf","$af" -- \
-+perf record -o "$tmpdir/data" -e cs_etm//u -C 0 -D -1 --control fifo:"$cf","$af" -- \
- 	taskset --cpu-list 0 perf test --record-ctl fifo:"$cf","$af" \
- 	-w context_switch_loop > /dev/null 2>&1
- 
-@@ -65,5 +65,23 @@ check_samples
- perf script -i "$tmpdir/data" --itrace=b -F comm,pid,tid,ip,sym > "$tmpdir/script" 2>/dev/null
- check_samples
- 
-+# Decoded trace should be output in time order with the context switch records.
-+# Allow 1ms for estimated trace timestamps.
-+perf script -i "$tmpdir/data" --itrace=b --show-switch-events -F time,event > \
-+	"$tmpdir/script" 2>/dev/null
-+if ! awk 'match($0, /[0-9]+\.[0-9]+:/) {
-+		t = substr($0, RSTART, RLENGTH - 1) + 0
-+		if (t < last - 0.001) {
-+			printf "Time went back %.6fs: %s\n", last - t, $0
-+			exit 1
-+		}
-+		if (t > last)
-+			last = t
-+	}' "$tmpdir/script"; then
-+	echo "Trace was output out of order with context switches"
+diff --git a/tools/perf/tests/shell/coresight/kernel_module.sh b/tools/perf/tests/shell/coresight/kernel_module.sh
+new file mode 100755
+index 000000000000..eb767bb13be0
+--- /dev/null
++++ b/tools/perf/tests/shell/coresight/kernel_module.sh
+@@ -0,0 +1,59 @@
++#!/bin/bash -e
++# CoreSight kernel module decode (exclusive)
++
++# SPDX-License-Identifier: GPL-2.0
++
++# If CoreSight is not available, skip the test
++perf list pmu | grep -q cs_etm || exit 2
++
++if [ "$(id -u)" != 0 ]; then
++	# Requires root for kernel trace and symbols
++	echo "[Skip] No root permission"
++	exit 2
++fi
++
++if [ ! -r /proc/kcore ]; then
++	echo "[Skip] /proc/kcore is not available"
++	exit 2
++fi
++
++if ! perf probe --dry-run --module coresight_etm4x \
++	--add etm4_enable_trace_unit > /dev/null 2>&1 &&
++   ! perf probe --dry-run --add etm4_enable_trace_unit > /dev/null 2>&1; then
++	echo "[Skip] Kernel debug symbols for Coresight aren't available"
++	exit 2
++fi
++
++tmpdir=$(mktemp -d /tmp/__perf_test.coresight_kernel_module.XXXXX)
++
++cleanup() {
++	rm -rf "${tmpdir}"
++	trap - EXIT TERM INT
++}
++
++trap_cleanup() {
++	cleanup
++	exit 1
++}
++trap trap_cleanup EXIT TERM INT
++
++if ! perf record --kcore -o "$tmpdir/data" -e cs_etm//k -- true > /dev/null 2>&1; then
++	echo "[Fail] Failed to record kernel ETM trace"
 +	cleanup
 +	exit 1
 +fi
 +
- cleanup
- exit 0
++perf script -i "$tmpdir/data" --itrace=b -F ip,sym \
++	> "$tmpdir/script" 2>/dev/null
++
++# enable_* and disable_* functions always run so check they were decoded
++for symbol in etm4_enable etm4_disable; do
++	if ! grep -q "$symbol" "$tmpdir/script"; then
++		echo "No branches decoded in $symbol"
++		cleanup
++		exit 1
++	fi
++done
++
++cleanup
++exit 0
 
 -- 
 2.43.0
