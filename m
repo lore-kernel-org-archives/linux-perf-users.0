@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918117;
-	b=Kk1J2kt5bmytB9Lvur5FYl3zW5F/0+5mH4RcB09XgF7oFVWvGsubBGw3h9K8QdBq1a7E
-	 XuOGVZ4QGfzeNF71jX+FRCMbSkYhHzxw/KUZidYAzBpWo5Bf8V6hxQYGQhGa9K5bIrj2R
-	 lcuO/e8jm0d/1yCUAOxqGfuHl6+T5G8R9w3imiXe9IpnExbdDE8vwujf5p+Ixr6tPMUsU
-	 kdcpW0B5ur+S5wTebvQF8Kc2xMbfGqjGHyxujmHyOFFh3d71cGNthF/CsIae9xBS77QCp
-	 7iRiL/Nn0dH5M4BM0a+Y5RHdpjkTLYEP8zemvFiUHMHU+qZgnNZ1QG8h4INTQto+/lA==
+	t=1796918149;
+	b=rVD8Mic3QswPCHiIcQi8FvhJEtCIzxfYX6Nkefy5t0afNvTbimaPIpB8FllG5FAovLPg
+	 RemGkTyIhsfoBk2WREktJ/sf52J7JQ5zLxvigA3RBI7VV/1SvUjgj4u3B5MS7qM8i9tFy
+	 psRGov/s38F78AG86F6/oXJQ6nQNLvlO2Wqk3VHXbA80ipuRBetZZMZLRZ2b/2Mq/lkHL
+	 9nzTtHok5uRXkCo22DZO/RW3avl+89+Dph/yxmYWAfYJYXb/EhtDNAKx7S05lcJ8UFMae
+	 DYnJbTIxJNaFKRJ53vIoH1xQ68kMvPPDwvVM1uz0a1fAXdxWew1t9zu66hs6uMVyBwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918117;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918149;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=udWFaLIrczFeW9MtQwROtjKimAqrNZ3ukeurMD8gpsw=;
-	b=no3Ouz1zZvBvtvw5e6QVi2pReHdIxHzo5d41PSVCK1Ee7T6mj0my2zEFX0JAmJ4bhpmb
-	 x58G7Tj7Q4eXTy6pUG+laJ5iEbPAEunAmAAj+XwMajj8ronWqUNJrskfF0IO4TXrkp5vr
-	 hmCkdk7ctAc6ieTDo9E/737NVacsDuIFoSBW3JP0hwgkPug67QXu9RXMij+kVzbH0InWd
-	 kgZ940A3M5sIj6XaWzCOy3wpKk5g7Qe45hIuWUC8vTHGmwU6b23z8b55CzHqfqzF5OoaE
-	 Y3Zx4YICl8goN/wbHf9rEFIlFIPBRMM0TJ4bVL9qMtsIEquI0UyhUj+soU2M2vm6MBw==
+	bh=JORGdpbR/+0edmYst4mK209oHHdGImVRrq+tTINYiQI=;
+	b=AezoZM1F4HRj1k0cBvLoLndWzWy39dOZdb5HW9MuqnExa6y7hBqhxO8BHB3fKZirl1/2
+	 2VUGGpUDlR/KdotvORz17f9neZ81LsVOMDiCz65Yl6BYbg9dc38yNKg54jLh2Kvn2dp7W
+	 7XZwE677VZ+7GI7ERvAOHsyzBzEeW75p7YE2egd0IUgeVUigWkQg83LkdMbv+uPMwCta0
+	 XWAa0gr+KpOYSxitfc87SwXLNBDwgb8pU+dfKS7ewjQMMkbR95w9vY0WIs+sO/gf+dI6h
+	 fbGFB16N+ibJUTG3/qXRDZ3SqdjyD9pZW/IkQi0cJo9kq7Pg6/B/wsHpaLGl5HFalbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LD2w7pwA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GVU1g6Vk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8AB3606A338
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 15:55:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDFCA606A327
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 15:55:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LD2w7pwA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0B0C1F00A06;
-	Thu, 10 Dec 2026 15:55:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GVU1g6Vk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42C971F00A11;
+	Thu, 10 Dec 2026 15:55:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796918116;
-	bh=udWFaLIrczFeW9MtQwROtjKimAqrNZ3ukeurMD8gpsw=;
+	s=k20260515; t=1796918148;
+	bh=JORGdpbR/+0edmYst4mK209oHHdGImVRrq+tTINYiQI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LD2w7pwAghp1ZJS9HXGkMWRHusApKtq7R257JCeEiI4XvbKz4S1pUtuFmItuTLKG7
-	 QF6S3sYYSp9T8fVqT+yLmCb+NtaBT/cb1wiypkNlSONiGA3n+BYn9dpDNYBiUs0a3p
-	 i8h5Et8rbZSVNCPPq+Ye8jGJR8i/aj4ABJYkZPWjTmul8fymGpXCvuwcoEEld1hX7f
-	 cb1t7+tJ4duPzzNcu1+lYP8UfPeBfcjE236tDPd1SAaxss+S3d1R274iHKek/cfxHG
-	 hxN+XFTEfyl6SkN8nj1AWp1SrpOHaPA72rrEW01sh5EeuL2RbB/sB80tdDoYkojcvT
-	 QF9sxJQuj9z+Q==
-Message-ID: <sashiko-outbox-261522@kernel.org>
+	b=GVU1g6Vkmx6/mBCERinZncemvCzarAXNmn6RJ5/Cx1oO4GouC/X3V0zkQ/Imdlp0P
+	 A+/AoFiN3Ddw1q0gqDiPMJH+0V0QImYQf257wasABZb0pEEnTclQ8HvkUkPKo8XNOM
+	 UYKiz5MyM8dIIR8wWusZv2HJieWQlwSFEnQbzcYienaKPVRKoq6gtXTE9aP4cXWHJd
+	 sDr9D0rid0aXTwFLVrJDX5V0Vf20vB6yCSYHiNtSIowf7vXLEyPQm94hqklHQEDCF/
+	 2jZc30VZPbyfLZ3mrzyUAnTVCV8MPOeI8B/pcHx7nW0wQSSxXqMC9ZebJuM5BHm9Xh
+	 SH+eElFaCrQAg==
+Message-ID: <sashiko-outbox-261524@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 09/13] perf vendor events arm64: Add C1-Nano events and
+Subject: Re: [PATCH 12/13] perf vendor events arm64: Add C1-Ultra events and
  metrics
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Clark" <james.clark@linaro.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261210-james-perf-c1-events-v1-9-cd73d5864fa1@linaro.org>
+In-Reply-To: <20261210-james-perf-c1-events-v1-12-cd73d5864fa1@linaro.org>
 References: <20261210-james-perf-c1-events-v1-0-cd73d5864fa1@linaro.org>
- <20261210-james-perf-c1-events-v1-9-cd73d5864fa1@linaro.org>
+ <20261210-james-perf-c1-events-v1-12-cd73d5864fa1@linaro.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,57 +61,149 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 15:55:16 +0000
+Date: Thu, 10 Dec 2026 15:55:47 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] perf vendor events arm64: load_average_latency uses
-  MEM_ACCESS on C1-Nano
-- [Low] perf vendor events arm64: unimplemented L2I_CACHE_PRFM exported
-  on C1-Nano
+- [Medium] perf: wrong denominator in c1-ultra
+  l2_prefetcher_accuracy_l1hwprf_exclusive
+- [Medium] perf: missing hits in c1-ultra
+  l2_prefetcher_coverage_l1hwprf_exclusive
+- [Medium] perf: wrong denominator in c1-ultra load_average_latency
+  metric
+- [Medium] perf: missing WFx subtraction in c1-ultra Topdown_Frontend
+  metrics
 --
 
-commit ef28a550c91a04d45f7fc228c243fbe5e7fae202
+commit a5dd7b73d7ed0cd25b4602acad270e362de1b9d7
 Author: James Clark <james.clark@linaro.org>
 
-perf vendor events arm64: Add C1-Nano events and metrics
+perf vendor events arm64: Add C1-Ultra events and metrics
 
-This commit adds generated perf JSON event and metric definitions for the
-Arm C1-Nano core, registers its MIDR in mapfile.csv, and adds the required
-architectural events to common-and-microarch.json.
+This commit adds Arm C1-Ultra PMU event and metric JSON definitions and maps
+its MIDR in the arm64 mapfile.csv.
 
-> diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-nano/l2_cache.json b=
-/tools/perf/pmu-events/arch/arm64/arm/c1-nano/l2_cache.json
+> diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/metrics.json b=
+/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/metrics.json
 > new file mode 100644
-> index 0000000000000..92fce562b38a5
+> index 0000000000000..b4306dc656363
 > --- /dev/null
-> +++ b/tools/perf/pmu-events/arch/arm64/arm/c1-nano/l2_cache.json
-> @@ -0,0 +1,282 @@
+> +++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/metrics.json
+> @@ -0,0 +1,1005 @@
 
 [ ... ]
 
 > +    {
-> +        "ArchStdEvent": "L2I_CACHE_PRFM",
-> +        "PublicDescription": "NOT_IMPLEMENTED"
+> +        "MetricName": "frontend_core_flow_bound",
+> +        "MetricExpr": "STALL_FRONTEND_FLOW / STALL_FRONTEND_CPUBOUND * 1=
+00",
+> +        "BriefDescription": "This metric is the percentage of total cycl=
+es stalled in the frontend as the decode unit is awaiting input from the br=
+anch prediction unit.",
+> +        "MetricGroup": "Topdown_Frontend",
+> +        "ScaleUnit": "1percent of cycles"
+> +    },
+> +    {
+> +        "MetricName": "frontend_core_flush_bound",
+> +        "MetricExpr": "(STALL_FRONTEND_FLUSH - IMP_WFX_CLOCK_CYCLES) / (=
+STALL_FRONTEND_CPUBOUND - IMP_WFX_CLOCK_CYCLES) * 100",
+> +        "BriefDescription": "This metric is the percentage of total cycl=
+es stalled in the frontend as the processor is recovering from a pipeline f=
+lush caused by bad speculation or other machine resteers.",
+> +        "MetricGroup": "Topdown_Frontend",
+> +        "ScaleUnit": "1percent of cycles"
+> +    },
+> +    {
+> +        "MetricName": "frontend_core_flush_machine_clear_bound",
+> +        "MetricExpr": "(IMP_STALL_FRONTEND_FLUSH_CLEAR - IMP_WFX_CLOCK_C=
+YCLES) / (STALL_FRONTEND_FLUSH - IMP_WFX_CLOCK_CYCLES) * 100",
+> +        "BriefDescription": "This metric is the percentage of total cycl=
+es stalled in the frontend as the processor is recovering from a pipeline f=
+lush caused by machine resteers other than bad speculation.",
+> +        "MetricGroup": "Topdown_Frontend",
+> +        "ScaleUnit": "1percent of cycles"
+> +    },
+> +    {
+> +        "MetricName": "frontend_core_flush_resteer_bound",
+> +        "MetricExpr": "IMP_STALL_FRONTEND_FLUSH_RESTEER / STALL_FRONTEND=
+_FLUSH * 100",
+> +        "BriefDescription": "This metric is the percentage of total cycl=
+es stalled in the frontend as the processor is recovering from a pipeline f=
+lush caused by bad speculation.",
+> +        "MetricGroup": "Topdown_Frontend",
+> +        "ScaleUnit": "1percent of cycles"
+> +    },
+> +    {
+> +        "MetricName": "frontend_core_spec_throttle_bound",
+> +        "MetricExpr": "IMP_STALL_FRONTEND_SPEC_THROT / STALL_FRONTEND_CP=
+UBOUND * 100",
+> +        "BriefDescription": "This metric is the percentage of total cycl=
+es stalled in the frontend as the processor is stalling due to power thrott=
+ling linked to low confidence branches",
+> +        "MetricGroup": "Topdown_Frontend",
+> +        "ScaleUnit": "1percent of cycles"
 > +    },
 
-[Severity: Low]
-Should L2I_CACHE_PRFM be omitted from c1-nano/l2_cache.json?
+[Severity: Medium]
+Should frontend_core_flow_bound, frontend_core_spec_throttle_bound, and
+frontend_core_flush_resteer_bound subtract IMP_WFX_CLOCK_CYCLES from their
+denominators?
 
-jevents.py emits every JSON entry with a non-empty name regardless of its
-PublicDescription, so perf list on C1-Nano will advertise l2i_cache_prfm
-(event 0x814b) with description "NOT_IMPLEMENTED" and allow selecting it in
-perf stat or record.  No metric in c1-nano/metrics.json references it.
+Their sibling metrics subtract IMP_WFX_CLOCK_CYCLES from
+STALL_FRONTEND_CPUBOUND and STALL_FRONTEND_FLUSH, showing both counters
+include WFx snoop-handling cycles.  When WFx wake-ups occur, these three
+metrics under-report and Topdown_Frontend breakdowns do not sum to 100%.
 
 [ ... ]
 
-> diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-nano/metrics.json b/=
-tools/perf/pmu-events/arch/arm64/arm/c1-nano/metrics.json
-> new file mode 100644
-> index 0000000000000..b6e402dcfa35e
-> --- /dev/null
-> +++ b/tools/perf/pmu-events/arch/arm64/arm/c1-nano/metrics.json
-> @@ -0,0 +1,821 @@
+> +    {
+> +        "MetricName": "l2_prefetcher_accuracy_l1hwprf_exclusive",
+> +        "MetricExpr": "(L2D_CACHE_HIT_RW_FHWPRF + L2D_LFB_HIT_RW_FHWPRF)=
+ / (L2D_CACHE_REFILL_HWPRF - IMP_L2_CACHE_PREFETCH_USEFUL - IMP_L2_CACHE_PR=
+EFETCH_LATE + L2D_LFB_HIT_RW_FHWPRF + L2D_CACHE_REFILL_HWPRF)",
+> +        "BriefDescription": "This metric measures L2D cache prefetcher a=
+ccuracy excluding L1 hardware prefetch requests",
+> +        "MetricGroup": "Prefetcher_Effectiveness",
+> +        "ScaleUnit": "1useful prefetches per total prefetches"
+> +    },
+
+[Severity: Medium]
+Should the last term in this denominator be L2D_CACHE_HIT_RW_FHWPRF instead
+of L2D_CACHE_REFILL_HWPRF?
+
+Subtracting L2 prefetches consumed only by L1 hardware prefetchers from
+L2D_CACHE_REFILL_HWPRF leaves L2D_CACHE_REFILL_HWPRF -
+IMP_L2_CACHE_PREFETCH_USEFUL - IMP_L2_CACHE_PREFETCH_LATE +
+L2D_CACHE_HIT_RW_FHWPRF + L2D_LFB_HIT_RW_FHWPRF.
+
+Adding L2D_CACHE_REFILL_HWPRF a second time double-counts total prefetches
+and omits L2D_CACHE_HIT_RW_FHWPRF, severely understating L2 prefetcher
+accuracy (for example, reporting 0.333 instead of 0.50 when half of
+prefetches are demand hits with no L1 hardware prefetch hits).
+
+[ ... ]
+
+> +    {
+> +        "MetricName": "l2_prefetcher_coverage_l1hwprf_exclusive",
+> +        "MetricExpr": "(L2D_CACHE_HIT_RW_FHWPRF + L2D_LFB_HIT_RW_FHWPRF)=
+ / (L2D_CACHE_REFILL_RD + L2D_CACHE_REFILL_WR)",
+> +        "BriefDescription": "This metric measures L2D cache prefetcher c=
+overage excluding L1 hardware prefetch requests",
+> +        "MetricGroup": "Prefetcher_Effectiveness",
+> +        "ScaleUnit": "1useful prefetches per demand misses"
+> +    },
+
+[Severity: Medium]
+Does l2_prefetcher_coverage_l1hwprf_exclusive miss L2D_CACHE_HIT_RW_FHWPRF +
+L2D_LFB_HIT_RW_FHWPRF in the denominator?
+
+L2D_CACHE_HIT_RW_FHWPRF counts internal L2 hits without a refill, and late
+prefetches are counted in L2D_CACHE_REFILL_HWPRF rather than demand refills.
+Dividing only by remaining demand refills yields values above 1.0 whenever
+coverage exceeds 50% and divides by zero at 100% coverage.
+
+Adding L2D_CACHE_HIT_RW_FHWPRF + L2D_LFB_HIT_RW_FHWPRF to the denominator
+matches l2_prefetcher_coverage_l1hwprf_inclusive and c1-nano/metrics.json.
 
 [ ... ]
 
@@ -127,11 +219,11 @@ tools/perf/pmu-events/arch/arm64/arm/c1-nano/metrics.json
 [Severity: Medium]
 Should load_average_latency divide by MEM_ACCESS_RD instead of MEM_ACCESS?
 
-MEM_ACCESS_RD_PERCYC counts only outstanding load accesses per cycle, while
-MEM_ACCESS counts both loads and stores.  Dividing by MEM_ACCESS will
-under-report average load latency on any workload with stores; MEM_ACCESS_RD
-is enabled in c1-nano/memory.json and counts only loads.
+Per memory.json, MEM_ACCESS_RD_PERCYC counts only outstanding loads per
+cycle, whereas MEM_ACCESS is the sum of MEM_ACCESS_RD and MEM_ACCESS_WR.
+Dividing by MEM_ACCESS under-reports average load latency in proportion to
+store activity (for example, halving it when loads and stores are equal).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-james-perf=
--c1-events-v1-0-cd73d5864fa1@linaro.org?part=3D9
+-c1-events-v1-0-cd73d5864fa1@linaro.org?part=3D12
