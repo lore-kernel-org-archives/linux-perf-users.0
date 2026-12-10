@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917144;
-	b=MgaZJmnnokc+ejfuPJ/RpXk7JR6nurORgIHpn/y66WKnR/5ENC0GBm2tpoR4jaD0dAq+
-	 GHewLrfLAepatZaVDiV61DZDfuc8mF7gB/D1kGawCs2OhhG1PwUemtz+enqOX7s9DfCS3
-	 zmVfiDkyFX2PYZFnPrnebgVhhdknd4vXFcy71BioHxSaJXVNk3j9sRQAckw54iXPrctZr
-	 xU1K58SmAQsjECLuL3iDB2acy7gvZogeD3FlCBdUwolPiD6tOO49nCCkjRJCHSaWdMQ8S
-	 Wdha5rmtCTjdBJt8tkKAeHplkQPihqan9s9LWfue6KDXN04djoSb30lqX1jpwRGTWXg==
+	t=1796917146;
+	b=xDMIIr7V+g0JgGClvXcxn5jDTJNrc/37rjcVqIYj6jKjxNun1YAV2ACu5GXqkYbKr9i6
+	 m59kCp5jAWrciacIfv0NgHc0PcwzKFKAvi3p2ZoyC3sS8d/2a2bUw46qgq1JhX3RN/gxm
+	 JDuJ8JnZGeSEFHH3wFwL6WEgtSir4C5HC7oJuWhk73uCeb6tYV8qSHRNEcCS1YUdlMlSU
+	 JtKOeTf0gFQ9FUXjWAAA+2SJ6upAbUyBdRkO7NZZrerwdgcSEGqsdvFaY0T4DVSPmnRuG
+	 xozJXzo0A5uPO1T2juSTUXIk9tFl7kxW/+p4XwENeWAqgqZ+78x1aH7Ywlrpc9KgV2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917144;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917146;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=wql0UUsU3YcfNBWkNfiREORHM9JzrwUaGkm8cBgGZfA=;
-	b=y/wXtKrxeweqWGahF9pMdGg2qJjAEoiO/VA0bZQG14xg/si5ziJhHS96tdpgfULzJgyP
-	 koN0GK7JpXoh5aqJvIzW0gXY8WqCB2uuf7Mps27LT1DeLDYZFOh7/FclO5dVCsQ6vlByn
-	 8+LU5cd7eCdRATpPpzf6zqtjSQZu9dX7m5SIKFNdqbqLPz5r+VFpBV6S8j1u7iMSvDOT4
-	 hDHQcb5LRtxKcOzLMypOarzDR3ic24Rl7P2UxqVxRMDQ6RIrNaRWNgDDnVUV2mlnMBw9H
-	 WXhPPt1kIgjroW1wS5bWQ60UomHQGYpmx08XIQDxvhtgxfkwl7ugooJ7hScwvp+60gA==
+	bh=ECgHuYchz7wRCgI0NOs5JRwUILYPfIQx4o0LD/oJ+HE=;
+	b=ZfAIJtJEbn9ZcVnN9aN1lQXf8hYCXA+ijWCVEvS0Rvd6BD2PCRMLqhSOGTnBythSLy/I
+	 URA79/JZ7XgRklobqwNiH8U8o/hWw9lS/wB1iriMVFWvAF2lCiBHAEENHXyUsQivUVR0i
+	 8HWgWT4NWih6xUa4F1B/CvnmhKNut4hHg/IWZomZq2B/S1MAeOpADVG88l24sc6X0zTpC
+	 oc4R6gjgpIAaKYQjbdhlwDH4SqQdoTXMJltS2sphAjHa609MigzGng0ybFJXdGzMBN7p9
+	 KqWfqQMUo0lK59PI3M1YpttwTxIzTZ4s8c+BDQB2y+T892OJS8jpUJkiy+8VQS1vixQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KmqrBETR;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=eqkofG5c;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8962960A2626
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 15:39:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8962960A2626
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E462660A3828
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 15:39:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E462660A3828
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KmqrBETR
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so1593136f8f.3
-        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 07:39:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=eqkofG5c
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso16363325e9.2
+        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 07:39:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796917141; x=1797521941; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796917142; x=1797521942; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wql0UUsU3YcfNBWkNfiREORHM9JzrwUaGkm8cBgGZfA=;
-        b=KmqrBETRz/CHsI3D98X40Nm3BtTBRFUWqaAUEaW6fdgIO2Gpkw+wfO0XVe8Z/kTb2O
-         3lVXE6i6KbGY7Bo8I4Kzu5iO9hpOAhMfqHUuAF55akVlhHa+erFYSJOeUuDw3Rh/dE99
-         D4r3uOY7i2YeyPGRwZEeOBMn/n7aW9rs2lZcgaPqBSecNJVXkQJzJB1SqDHeYy0uFGRa
-         xh60wfac8GuQn7ApzFAV0XWMzNdYMrhrYBRFukczo9OZaVqpDEr9ZoK+fdkETa9wY1ZL
-         v290mTryP9KZnEumvfYU1uTsA+1LjbsB2NyZf8A7WjzTHs+nBzUHG7iSfvC9FyEl+p59
-         cJNA==
+        bh=ECgHuYchz7wRCgI0NOs5JRwUILYPfIQx4o0LD/oJ+HE=;
+        b=eqkofG5cCmPjR69AX86EWl7wXjmjLY38nOWtg4paDL4C5IAiJAWQaj5UNekqMeWhtq
+         /+8PZnhCVv7Of5pJ68XFxpQZ61EIQtZINWW2Aj9FcwJLe1miKV8Uiw/EdtYIxBlLhRR/
+         o62Gbg++faRugK+8QAcO+rS9/My2ibCNhDDFZyML/09W2eXS0W5hhnXyzXR3pHz8nwwI
+         lz8IOFSKkThVKrjMQpR5iyvQPhAS5hkEXrkR5Z7RNUFaXyA7BQV0NCpDuG4TCIXqD5kH
+         q3UIBv/3IXcGdI3U2hD+jIrE3rOLL4OUL4NCSwHBNerklDGP/Ym/zRAZ0j7qB+cU0cIZ
+         X8Ig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796917141; x=1797521941;
+        d=1e100.net; s=20260707; t=1796917142; x=1797521942;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wql0UUsU3YcfNBWkNfiREORHM9JzrwUaGkm8cBgGZfA=;
-        b=RpI7idhedoERTsa+GHIMY+vI1W07ftnPpl0/kCkBxsH5Rzd8xjJOrS2DNtnioiQWQs
-         tGnsT8DbSwn4ZKy92VPSkQMTfk21FdbJ6Sdk+5w/u6XqwKzH2G609q71F+w/t/zu9aI7
-         NBj8fQVf0DxNH2N5muvKRe2NQxlLQtsIi9s0U1o+aMdExhyWCEOnPmpYqgTU2V/L/TFH
-         +X4Mu2y3RA1f9PSST3V9rWyLyfyjZgJuusJddyWG88HQqUzZzGXehgb1Cfxjyrl8xdWs
-         l9A5yVXGtoDPAtqMGKw1z67/SMmmv/SpwoFa3sJ2ieyWxzCKquzOLaD4qJ0lbErDrRoZ
-         Bd4Q==
-X-Gm-Message-State: APuU4Z8spBN/AghFwdK6sdak/iSH4eANTsndnO65UR87bkp2g7IeVHyA
-	iRSdoBS0gHEZlT0DwRpsJtkZzUO7KgS0BIvf9qHEAjYtuCXsSjNKkUaH3vb0IwiUK6I=
-X-Gm-Gg: AZFdTZeh0xRJKrHXXAkaQfaoAUy+Asn/UpSivscfeBBHi0uGQ3LoqfGPRWdanG9X06W
-	FTYjy2BrZpjoz/SuD7BVvg609mPhjefK4BqYpVTynL2I5kpeDRcBj3NB1Twb2miQAuFOxMV7LRW
-	dW910dYsNnJxTcNwvq/3xvZFldeRzMlrj/YJzcC193AepjTdq8IFkddt3iC8qmVlhlfq+zTXJVd
-	tQHyG4ucb57dqKNYB9DQZ2uMITcsO5WGg3zs5AIEk1E6ZLM/hyc32RBcqz4j3+0x+dW3qFBqkQ5
-	VDKeqY6ACCF/kyiMO2nyZkhmrkZOgGuld5hiIcnqwCIBMse3ya5fUiVW7JCvqKJkf52KVQncTeR
-	ZsfNjXthN1tDpojMHFBLRFhLEyfXGxQ96NIo/loYBitaIJeomJn58yrijfS9mtBwkTHlbfJ+KWA
-	MFiFoFHOmnvF/OjNTgZGY/QC0OaYOcSVvNGThYd27oSGbBkempCz8MLZXxFnoiXStKf09BFDDqN
-	YwNn98q4eFaZivThJnW576i8LPtyEUStWEBlLmPnsvi1BiaPWLF5dk2m6WT6359gfy/hcDqMecR
-	N9ox3UPLDolMZV0B+sz/Dx/vYL45wMYS
-X-Received: by 2002:a05:600c:5251:b0:4bc:1fd3:ed3a with SMTP id 5b1f17b1804b1-4bc1fd3eee0mr35351085e9.27.1796917139277;
-        Thu, 10 Dec 2026 07:38:59 -0800 (PST)
+        bh=ECgHuYchz7wRCgI0NOs5JRwUILYPfIQx4o0LD/oJ+HE=;
+        b=rayJMoh9B2LPpJAzSm4iFiqisXpHVDAdQ7YIIrL05hSPxjNs+CvKKPvYDuS+81PFYt
+         zKc1zYe/rSHTONBYZRi71PaIYcqMBdVClAkty4uZQ4tE3ioa5huwc2RKbvI9IyW3XEne
+         zewNZAHI5Ns+37YJYteMPe9Jcf+jM5XQzDIbKvFPTQAL9XsrfjIHqWpVMZ8gwuNnzSiT
+         pR3PIDdhJ4DFxVbBUu+slima7OgahrsNwQVAxOiVDQ8SAjWYx+oJIT86pzyBOLcuh+en
+         +jG+h2Aq0oyo+uLaTyxBx8MTzexOX9hRba6cX16JScweDqb+gW9EZLfCMuWeVmQda2Rn
+         WPUg==
+X-Gm-Message-State: APuU4Z/NsLhWVM0CW6wrMOilmXCPkcpqOWGJG7cHL8HZTAeNVpJTv0Gx
+	zwu8eTAMAYYj/t1t1DDDek90Gm+aDbg94vjdo2mwdoZl3PWEQEiEtsJjCiLzPHA5gtI=
+X-Gm-Gg: AZFdTZdUirW8H3ZRFqbkKo+niWrBhQLO2vB3SkiEEYnLqXNd2AeewTHuUoCq+3rMFKq
+	I+edu700qiaCVsP9daySxljAF57r4N3QsBGw/uEyhD+DMnTPTMoLV+bBdiGPTjM0RrgihD11N2x
+	t/BU6Wg/EEuPuit69rTGr4m8A8M8QZj3vuun/r/hrNaLgSERCiTYpUxsV0MuyEt0W78iHtTOSUH
+	ZMl5dp0CQ7fIz1F+UZXNwoNVi0y9TyoT0VmsjoqzIlo1FpXEsysAlXoUdIA1iKSHOGZesTnFTrU
+	wqL9hDvfiCsHJc9khOvKg+sJRiJ4WSnxZqz55ncT+sLq4iPwacpu/CRczsHRpq6n50ZonjVP64o
+	ud8x8I8YqnKbF/yvmfsugnZ/8RJR8dUNLVlQMB3UqvsaOBwVQrbwnWpPejMAiQbEKzJsTqX9sXa
+	bnL3Ht2GIN3KBt4Gx9U382TyHAFyCLSVrETJgRrqcRR++m/ShLWoLv40tjItCIXaSMtDeP3z/y5
+	uBi09T0xPxqk7tXgbO2mOjNGREgKfTPPoF75OuFANquYfL6McwThoZCBXqJjLZP55XYBZcZpHKh
+	VzQmlyz0+cqzSDI9No2uu9L+EmgAAeYs
+X-Received: by 2002:a05:600c:1d8e:b0:4bb:e402:33b9 with SMTP id 5b1f17b1804b1-4bc0ed41079mr126858065e9.12.1796917140565;
+        Thu, 10 Dec 2026 07:39:00 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca6c2bsm14372511f8f.5.2026.12.10.07.38.58
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca6c2bsm14372511f8f.5.2026.12.10.07.38.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:38:58 -0800 (PST)
+        Thu, 10 Dec 2026 07:38:59 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Thu, 10 Dec 2026 15:38:39 +0000
-Subject: [PATCH 10/13] perf vendor events arm64: Add C1-Pro events and
+Date: Thu, 10 Dec 2026 15:38:40 +0000
+Subject: [PATCH 11/13] perf vendor events arm64: Add C1-Premium events and
  metrics
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -93,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-james-perf-c1-events-v1-10-cd73d5864fa1@linaro.org>
+Message-Id: <20261210-james-perf-c1-events-v1-11-cd73d5864fa1@linaro.org>
 References: <20261210-james-perf-c1-events-v1-0-cd73d5864fa1@linaro.org>
 In-Reply-To: <20261210-james-perf-c1-events-v1-0-cd73d5864fa1@linaro.org>
 To: Leo Yan <leo.yan@arm.com>, John Garry <john.garry@linux.dev>, 
@@ -110,44 +110,44 @@ X-Mailer: b4 0.16.0
 Using the scripts at:
 https://gitlab.arm.com/telemetry-solution/telemetry-solution/
 
-Generate perf json for c1-pro using the following command:
+Generate perf json for c1-premium using the following command:
 ```
 $ telemetry-solution/tools/perf_json_generator/generate.py \
   tools/perf/ --telemetry-files \
-  telemetry-solution/data/pmu/cpu/specifications/lumex/arm_c1_pro_r1p2_pmu.json
+  telemetry-solution/data/pmu/cpu/specifications/lumex/arm_c1_premium_r0p0_pmu.json
 ```
 
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- .../perf/pmu-events/arch/arm64/arm/c1-pro/bus.json |  34 +
- .../arch/arm64/arm/c1-pro/coherency.json           |  10 +
- .../arch/arm64/arm/c1-pro/cpu_debug.json           |  44 +
- .../arch/arm64/arm/c1-pro/exception.json           |  62 ++
- .../arch/arm64/arm/c1-pro/fp_operation.json        |  26 +
- .../pmu-events/arch/arm64/arm/c1-pro/general.json  | 116 +++
- .../arch/arm64/arm/c1-pro/l1d_cache.json           |  78 ++
- .../arch/arm64/arm/c1-pro/l1i_cache.json           |  14 +
- .../pmu-events/arch/arm64/arm/c1-pro/l2_cache.json | 118 +++
- .../pmu-events/arch/arm64/arm/c1-pro/l3_cache.json |  30 +
- .../pmu-events/arch/arm64/arm/c1-pro/ll_cache.json |  26 +
- .../pmu-events/arch/arm64/arm/c1-pro/memory.json   |  60 ++
- .../pmu-events/arch/arm64/arm/c1-pro/metrics.json  | 998 +++++++++++++++++++++
- .../pmu-events/arch/arm64/arm/c1-pro/retired.json  |  90 ++
- .../perf/pmu-events/arch/arm64/arm/c1-pro/spe.json |  42 +
- .../arch/arm64/arm/c1-pro/spec_operation.json      | 172 ++++
- .../pmu-events/arch/arm64/arm/c1-pro/stall.json    | 224 +++++
- .../perf/pmu-events/arch/arm64/arm/c1-pro/sve.json |  84 ++
- .../perf/pmu-events/arch/arm64/arm/c1-pro/tlb.json |  90 ++
- .../pmu-events/arch/arm64/arm/c1-pro/trace.json    |  42 +
- .../arch/arm64/common-and-microarch.json           |  10 +
- tools/perf/pmu-events/arch/arm64/mapfile.csv       |   1 +
- 22 files changed, 2371 insertions(+)
+ .../pmu-events/arch/arm64/arm/c1-premium/bus.json  |   34 +
+ .../arch/arm64/arm/c1-premium/coherency.json       |   14 +
+ .../arch/arm64/arm/c1-premium/cpu_debug.json       |   44 +
+ .../arch/arm64/arm/c1-premium/exception.json       |   62 ++
+ .../arch/arm64/arm/c1-premium/fp_operation.json    |   22 +
+ .../arch/arm64/arm/c1-premium/general.json         |  116 +++
+ .../arch/arm64/arm/c1-premium/l1d_cache.json       |  102 ++
+ .../arch/arm64/arm/c1-premium/l1i_cache.json       |   62 ++
+ .../arch/arm64/arm/c1-premium/l2_cache.json        |  146 +++
+ .../arch/arm64/arm/c1-premium/l3_cache.json        |   42 +
+ .../arch/arm64/arm/c1-premium/ll_cache.json        |   18 +
+ .../arch/arm64/arm/c1-premium/memory.json          |   64 ++
+ .../arch/arm64/arm/c1-premium/metrics.json         | 1005 ++++++++++++++++++++
+ .../arch/arm64/arm/c1-premium/retired.json         |  142 +++
+ .../pmu-events/arch/arm64/arm/c1-premium/spe.json  |   42 +
+ .../arch/arm64/arm/c1-premium/spec_operation.json  |  216 +++++
+ .../arch/arm64/arm/c1-premium/stall.json           |  224 +++++
+ .../pmu-events/arch/arm64/arm/c1-premium/sve.json  |   84 ++
+ .../pmu-events/arch/arm64/arm/c1-premium/tlb.json  |  160 ++++
+ .../arch/arm64/arm/c1-premium/trace.json           |   38 +
+ .../arch/arm64/common-and-microarch.json           |   15 +
+ tools/perf/pmu-events/arch/arm64/mapfile.csv       |    1 +
+ 22 files changed, 2653 insertions(+)
 
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-pro/bus.json b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/bus.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/bus.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/bus.json
 new file mode 100644
 index 000000000000..de5e3910dc07
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/bus.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/bus.json
 @@ -0,0 +1,34 @@
 +[
 +    {
@@ -183,58 +183,62 @@ index 000000000000..de5e3910dc07
 +        "PublicDescription": "Counts memory transaction requests issued by the CPU to the external bus."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-pro/coherency.json b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/coherency.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/coherency.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/coherency.json
 new file mode 100644
-index 000000000000..72097142ac85
+index 000000000000..4f141e16aa99
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/coherency.json
-@@ -0,0 +1,10 @@
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/coherency.json
+@@ -0,0 +1,14 @@
 +[
 +    {
 +        "ArchStdEvent": "ISNP_HIT_RD",
 +        "PublicDescription": "Counts each instruction access that is satisfied by a snoop request that hits in a cache outside of the cache hierarchy of this PE"
 +    },
 +    {
++        "ArchStdEvent": "DSNP_HIT_HWPRF",
++        "PublicDescription": "Counts each data hardware prefetch that is satisfied by a snoop request that hits in a cache outside of the cache hierarchy of this PE."
++    },
++    {
 +        "ArchStdEvent": "DSNP_HIT",
 +        "PublicDescription": "Counts each data access that is satisfied by a snoop request that hits in a cache outside of the cache hierarchy of this PE."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-pro/cpu_debug.json b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/cpu_debug.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/cpu_debug.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/cpu_debug.json
 new file mode 100644
-index 000000000000..7d598d303be0
+index 000000000000..8f80f8b482b1
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/cpu_debug.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/cpu_debug.json
 @@ -0,0 +1,44 @@
 +[
 +    {
-+        "PublicDescription": "Counts flushes including architectural, microarchitectural, and branch redirects.",
++        "PublicDescription": "Counts the number of pipeline flushes in the commit unit. These flushes refer to architectural and microarchitectural\nflushes that are resolved when an instruction is no longer speculative. It also includes speculative branch redirects\nfor mispredicted branches. These redirects are not necessarily full pipeline flushes, and they may occur before the\nbranch is the oldest instruction in flight.",
 +        "EventCode": "0x120",
 +        "EventName": "IMP_CT_FLUSH",
-+        "BriefDescription": "Flushes including architectural, microarchitectural, and branch redirects"
++        "BriefDescription": "Pipeline flushes in the commit unit"
 +    },
 +    {
-+        "PublicDescription": "Counts flushes due to memory hazards.",
++        "PublicDescription": "Counts the number of non-speculative pipeline flushes in the commit unit caused by memory hazards, including Read-After-Write,\nWrite-After- Read, and Write-After-Write hazards.",
 +        "EventCode": "0x121",
 +        "EventName": "IMP_CT_FLUSH_MEM_HAZARD",
-+        "BriefDescription": "Flushes due to memory hazards"
++        "BriefDescription": "Non-speculative pipeline flushes in the commit unit due to memory hazards"
 +    },
 +    {
-+        "PublicDescription": "Counts flushes due to non-branch instructions predicted as a branch.",
++        "PublicDescription": "Counts the number of pipeline flushes in the commit unit caused by a non-branch instruction predicted as a branch.\nThis type of flush occurs when the branch predictor incorrectly identifies a regular instruction as a branch,\nwhich causes speculative execution to follow an incorrect control flow path. When the CPU later detects this\nmisprediction, it must flush the pipeline and restart execution from the correct instruction.Counts flushes due\nto non-branch instructions predicted as a branch.",
 +        "EventCode": "0x122",
 +        "EventName": "IMP_CT_FLUSH_BAD_BRANCH",
-+        "BriefDescription": "Flushes due to non-branch instruction predicted as a branch"
++        "BriefDescription": "Pipeline flushes in the commit unit due to non-branch instructions predicted as branch"
 +    },
 +    {
-+        "PublicDescription": "Counts flushes due to ISB or similar side-effects.",
++        "PublicDescription": "Counts the number of pipeline flushes in the commit unit caused by an Instruction Synchronization Barrier (ISB) or an instruction\nthat causes similar side effects. An ISB is a barrier instruction used to ensure that all previous instructions have completed before\nany subsequent instructions are fetched and executed. It is commonly used when switching execution contexts, modifying system registers,\nor updating the instruction-related state, for example, after self-modifying code. ISBs are necessary for correctness. However, they\nintroduce pipeline stalls, because they force instruction fetch and decode stages to restart.",
 +        "EventCode": "0x124",
 +        "EventName": "IMP_CT_FLUSH_ISB",
-+        "BriefDescription": "Flushes due to ISB or similar side-effects"
++        "BriefDescription": "Pipeline flushes in the commit unit due to Instruction Synchronization Barrier or similar"
 +    },
 +    {
-+        "PublicDescription": "Counts flushes due to other hazards.",
++        "PublicDescription": "Counts the number of pipeline flushes in the commit unit that are caused by rare instruction sequences or microarchitecture states.",
 +        "EventCode": "0x125",
 +        "EventName": "IMP_CT_FLUSH_OTHER",
-+        "BriefDescription": "Flushes due to other hazards"
++        "BriefDescription": "Pipeline flushes in the commit unit due to other hazards"
 +    },
 +    {
 +        "PublicDescription": "Counts any load store detected hazards that are generated due to a Read-After-Read (RAR) ordering hazard. This hazard occurs when a load\noperation is incorrectly speculated or executed out-of-order relative to an earlier load. It leads to potential data inconsistencies. To\nmaintain memory ordering correctness, the CPU invalidates the speculatively executed load instructions and reissues them in the correct order.\nIt flushes the pipeline and execution stalls.",
@@ -249,11 +253,11 @@ index 000000000000..7d598d303be0
 +        "BriefDescription": "Generated load store hazards due to a Read-After-Write ordering hazard"
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-pro/exception.json b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/exception.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/exception.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/exception.json
 new file mode 100644
 index 000000000000..7126fbf292e0
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/exception.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/exception.json
 @@ -0,0 +1,62 @@
 +[
 +    {
@@ -317,17 +321,13 @@ index 000000000000..7126fbf292e0
 +        "PublicDescription": "Counts FIQs which are not taken locally but taken from EL0, EL1,\n or EL2 to EL3 (which would be the normal behavior for FIQs when not executing\n in EL3)."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-pro/fp_operation.json b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/fp_operation.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/fp_operation.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/fp_operation.json
 new file mode 100644
-index 000000000000..bedb96341570
+index 000000000000..cec3435ac766
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/fp_operation.json
-@@ -0,0 +1,26 @@
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/fp_operation.json
+@@ -0,0 +1,22 @@
 +[
-+    {
-+        "ArchStdEvent": "FP_SPEC",
-+        "PublicDescription": "The counter counts each Speculatively executed floating-point operation due to an A64 scalar,\nAdvanced SIMD, SVE or SME instruction listed in SVE floating-point instructions."
-+    },
 +    {
 +        "ArchStdEvent": "FP_HP_SPEC",
 +        "PublicDescription": "Counts speculatively executed half precision floating point operations."
@@ -349,11 +349,11 @@ index 000000000000..bedb96341570
 +        "PublicDescription": "Counts speculatively executed non-scalable single precision floating point operations."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-pro/general.json b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/general.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/general.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/general.json
 new file mode 100644
 index 000000000000..816a064bb444
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/general.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/general.json
 @@ -0,0 +1,116 @@
 +[
 +    {
@@ -471,12 +471,12 @@ index 000000000000..816a064bb444
 +        "PublicDescription": "The counter counts each cycle counted by CPU_CYCLES when PSTATE.ZA was enabled."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-pro/l1d_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/l1d_cache.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l1d_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l1d_cache.json
 new file mode 100644
-index 000000000000..d4501655b2a1
+index 000000000000..3dc2bd9efa34
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/l1d_cache.json
-@@ -0,0 +1,78 @@
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l1d_cache.json
+@@ -0,0 +1,102 @@
 +[
 +    {
 +        "ArchStdEvent": "L1D_CACHE_REFILL",
@@ -504,11 +504,11 @@ index 000000000000..d4501655b2a1
 +    },
 +    {
 +        "ArchStdEvent": "L1D_CACHE_REFILL_RD",
-+        "PublicDescription": "Counts level 1 data cache refills caused by speculatively executed load instructions where the memory read operation misses in the level 1 data cache. This event only counts one event per cache line."
++        "PublicDescription": "Counts level 1 data cache refills caused by speculatively executed load instructions where the memory read operation misses in the level 1 data cache. This event only counts one event per cache line. This event is a subset of the L1D_CACHE_REFILL event, but only counts memory read operations.\nThis event does not count reads caused by cache maintenance operations or preload instructions."
 +    },
 +    {
 +        "ArchStdEvent": "L1D_CACHE_REFILL_WR",
-+        "PublicDescription": "Counts level 1 data cache refills caused by speculatively executed store instructions where the memory write operation misses in the level 1 data cache. This event only counts one event per cache line."
++        "PublicDescription": "Counts level 1 data cache refills caused by speculatively executed store instructions where the memory write operation misses in the level 1 data cache. This event only counts one event per cache line. This event is a subset of the L1D_CACHE_REFILL event, but only counts memory write operations."
 +    },
 +    {
 +        "ArchStdEvent": "L1D_CACHE_REFILL_INNER",
@@ -520,11 +520,11 @@ index 000000000000..d4501655b2a1
 +    },
 +    {
 +        "ArchStdEvent": "L1D_CACHE_WB_VICTIM",
-+        "PublicDescription": "Counts dirty cache line evictions from the level 1 data cache caused by a new cache line allocation. This event does not count evictions caused by cache maintenance operations."
++        "PublicDescription": "Counts dirty cache line evictions from the level 1 data cache caused by a new cache line allocation. This event does not count evictions caused by cache maintenance operations. This event is a subset of the L1D_CACHE_WB event, but the event only counts write-backs that are a result\nof the line being allocated for an access made by the CPU."
 +    },
 +    {
 +        "ArchStdEvent": "L1D_CACHE_WB_CLEAN",
-+        "PublicDescription": "Counts write-backs from the level 1 data cache that are a result of a coherency operation made by another CPU. Event count includes cache maintenance operations."
++        "PublicDescription": "Counts write-backs from the level 1 data cache that are a result of a coherency operation made by another CPU. Event count includes cache maintenance operations. This event is a subset of the L1D_CACHE_WB event."
 +    },
 +    {
 +        "ArchStdEvent": "L1D_CACHE_INVAL",
@@ -533,6 +533,14 @@ index 000000000000..d4501655b2a1
 +    {
 +        "ArchStdEvent": "L1D_CACHE_RW",
 +        "PublicDescription": "Counts level 1 data demand cache accesses from any load or store operation. Near atomic operations that resolve in the CPUs caches counts as both a write access and read access. This event is implemented as L1D_CACHE_RD + L1D_CACHE_WR"
++    },
++    {
++        "ArchStdEvent": "L1D_CACHE_PRFM",
++        "PublicDescription": "Counts level 1 data cache accesses from software preload or prefetch instructions."
++    },
++    {
++        "ArchStdEvent": "L1D_CACHE_MISS",
++        "PublicDescription": "Counts cache line misses in the level 1 data cache."
 +    },
 +    {
 +        "ArchStdEvent": "L1D_CACHE_REFILL_PRFM",
@@ -544,23 +552,39 @@ index 000000000000..d4501655b2a1
 +    },
 +    {
 +        "ArchStdEvent": "L1D_CACHE_REFILL_HWPRF",
-+        "PublicDescription": "Counts level 1 data cache refills where the cache line is requested by a hardware prefetcher."
++        "PublicDescription": "Counts level 1 data cache refills where the cache line is requested by a hardware prefetcher. This event does not include late hardware prefetches, they are counted in L1D_CACHE_REFILL_RW."
 +    },
 +    {
 +        "ArchStdEvent": "L1D_CACHE_HIT_RW_FHWPRF",
 +        "PublicDescription": "Counts first level 1 data demand cache hit from any load or store operation where the cache line was fetched by a hardware prefetcher."
 +    },
 +    {
++        "ArchStdEvent": "L1D_LFB_HIT_RD",
++        "PublicDescription": "Counts load data accesses that access the level 1 data cache and hit in a line that is in the process of being loaded into the level 1 data cache."
++    },
++    {
++        "ArchStdEvent": "L1D_LFB_HIT_WR",
++        "PublicDescription": "Counts store data accesses that access the level 1 data cache and hit in a line that is in the process of being loaded into the level 1 data cache."
++    },
++    {
++        "ArchStdEvent": "L1D_LFB_HIT_RW",
++        "PublicDescription": "Counts load or store data accesses that access the level 1 data cache and hit in a line that is in the process of being loaded into the level 1 data cache."
++    },
++    {
 +        "ArchStdEvent": "L1D_LFB_HIT_RW_FHWPRF",
 +        "PublicDescription": "Counts first load or store data accesses that access the level 1 data cache and hit in a line that is in the process of being loaded into the level 1 data cache."
++    },
++    {
++        "ArchStdEvent": "L1D_CACHE_PRF",
++        "PublicDescription": "Counts level 1 data cache accesses from software preload or prefetch instructions or hardware prefetcher."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-pro/l1i_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/l1i_cache.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l1i_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l1i_cache.json
 new file mode 100644
-index 000000000000..f4f60e3140ed
+index 000000000000..fc511c5d2021
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/l1i_cache.json
-@@ -0,0 +1,14 @@
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l1i_cache.json
+@@ -0,0 +1,62 @@
 +[
 +    {
 +        "ArchStdEvent": "L1I_CACHE_REFILL",
@@ -572,15 +596,63 @@ index 000000000000..f4f60e3140ed
 +    },
 +    {
 +        "ArchStdEvent": "L1I_CACHE_LMISS",
-+        "PublicDescription": "Counts cache line refills into the level 1 instruction cache, that incurred additional latency. Counts the same as L1I_CACHE_REFILL in this CPU."
++        "PublicDescription": "Counts cache line refills into the level 1 instruction cache, that incurred additional latency."
++    },
++    {
++        "ArchStdEvent": "L1I_CACHE_RD",
++        "PublicDescription": "Counts demand instruction fetches which access the level 1 instruction cache."
++    },
++    {
++        "ArchStdEvent": "L1I_CACHE_PRFM",
++        "PublicDescription": "Counts instruction fetches generated by software preload or prefetch instructions which access the level 1 instruction cache."
++    },
++    {
++        "ArchStdEvent": "L1I_CACHE_HWPRF",
++        "PublicDescription": "Counts instruction fetches which access the level 1 instruction cache generated by the hardware prefetcher."
++    },
++    {
++        "ArchStdEvent": "L1I_CACHE_REFILL_PRFM",
++        "PublicDescription": "Counts cache line refills in the level 1 instruction cache caused by a missed instruction fetch generated by software preload or prefetch instructions. Instruction fetches may include accessing multiple instructions, but the single cache line allocation is counted once."
++    },
++    {
++        "ArchStdEvent": "L1I_CACHE_HIT_RD",
++        "PublicDescription": "Counts demand instruction fetches that access the level 1 instruction cache and hit in the L1 instruction cache."
++    },
++    {
++        "ArchStdEvent": "L1I_CACHE_HIT_RD_FPRFM",
++        "PublicDescription": "Counts demand instruction fetches that access the level 1 instruction cache that hit in the L1 instruction cache and the line was requested by a software prefetch."
++    },
++    {
++        "ArchStdEvent": "L1I_CACHE_HIT_RD_FHWPRF",
++        "PublicDescription": "Counts demand instruction fetches generated by hardware prefetch that access the level 1 instruction cache and hit in the L1 instruction cache."
++    },
++    {
++        "ArchStdEvent": "L1I_CACHE_HIT",
++        "PublicDescription": "Counts instruction fetches that access the level 1 instruction cache and hit in the level 1 instruction cache. Instruction cache accesses caused by cache maintenance operations are not counted."
++    },
++    {
++        "ArchStdEvent": "L1I_CACHE_HIT_PRFM",
++        "PublicDescription": "Counts instruction fetches generated by software preload or prefetch instructions that access the level 1 instruction cache and hit in the level 1 instruction cache."
++    },
++    {
++        "ArchStdEvent": "L1I_LFB_HIT_RD",
++        "PublicDescription": "Counts demand instruction fetches that access the level 1 instruction cache and hit in a line that is in the process of being loaded into the level 1 instruction cache."
++    },
++    {
++        "ArchStdEvent": "L1I_LFB_HIT_RD_FPRFM",
++        "PublicDescription": "Counts demand instruction fetches generated by software prefetch instructions that access the level 1 instruction cache and hit in a line that is in the process of being loaded into the level 1 instruction cache."
++    },
++    {
++        "ArchStdEvent": "L1I_LFB_HIT_RD_FHWPRF",
++        "PublicDescription": "Counts demand instruction fetches generated by hardware prefetch that access the level 1 instruction cache and hit in a line that is in the process of being loaded into the level 1 instruction cache."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-pro/l2_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/l2_cache.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l2_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l2_cache.json
 new file mode 100644
-index 000000000000..483b077c9197
+index 000000000000..5ba68c09f97f
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/l2_cache.json
-@@ -0,0 +1,118 @@
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l2_cache.json
+@@ -0,0 +1,146 @@
 +[
 +    {
 +        "ArchStdEvent": "L2D_CACHE",
@@ -641,7 +713,7 @@ index 000000000000..483b077c9197
 +        "BriefDescription": "Late prefetch requests to L2 cache"
 +    },
 +    {
-+        "PublicDescription": "L1D demand including L1 HWPRF hit on prefetched L2 line",
++        "PublicDescription": "Counts level 2 cache lookups for load store instructions including store, software prefetch and L1 data prefetch that completed with cache hit on a prefetched line in L2 cache.\nThis event counts L2 cache hits due to a data access on a line that was prefetched by hardware. It does not count if the cache line was not accessed by the CPU but instead was\naccessed by a snoop request from another CPU.",
 +        "EventCode": "0x179",
 +        "EventName": "IMP_L2_CACHE_PREFETCH_USEFUL",
 +        "BriefDescription": "L2 cache lookups for lines allocated by prefetch"
@@ -672,15 +744,27 @@ index 000000000000..483b077c9197
 +    },
 +    {
 +        "ArchStdEvent": "L2I_CACHE_RD",
-+        "PublicDescription": "Counts level 2 cache accesses that are due to a demand instruction cache access."
++        "PublicDescription": "Counts level 2 cache accesses that are due to a demand instruction cache access. Counts same as L1I_CACHE_REFILL_RD on this CPU."
 +    },
 +    {
 +        "ArchStdEvent": "L2D_CACHE_PRFM",
 +        "PublicDescription": "Counts level 2 data cache accesses generated by software preload or prefetch instructions."
 +    },
 +    {
++        "ArchStdEvent": "L2I_CACHE_PRFM",
++        "PublicDescription": "Counts level 2 instruction cache accesses generated by software preload or prefetch instructions."
++    },
++    {
++        "ArchStdEvent": "L2D_CACHE_MISS",
++        "PublicDescription": "Counts cache line misses in the level 2 cache. Level 2 cache is a unified cache for data and instruction accesses. Accesses are for misses in the level 1 data cache or translation resolutions due to accesses. Counts same as L2D_CACHE_REFILL in this CPU"
++    },
++    {
 +        "ArchStdEvent": "L2D_CACHE_REFILL_PRFM",
 +        "PublicDescription": "Counts refills due to accesses generated as a result of software preload or prefetch instructions as counted by L2D_CACHE_PRFM."
++    },
++    {
++        "ArchStdEvent": "L2I_CACHE_REFILL_PRFM",
++        "PublicDescription": "Counts level 2 instruction cache refills generated by software preload or prefetch instructions."
 +    },
 +    {
 +        "ArchStdEvent": "L2D_CACHE_HWPRF",
@@ -691,20 +775,36 @@ index 000000000000..483b077c9197
 +        "PublicDescription": "Counts level 2 data cache refills where the cache line is requested by a hardware prefetcher."
 +    },
 +    {
++        "ArchStdEvent": "L2I_CACHE_HIT_RD",
++        "PublicDescription": "Counts level 2 cache hits that are due to a demand instruction cache access."
++    },
++    {
 +        "ArchStdEvent": "L2D_CACHE_HIT_RW_FHWPRF",
 +        "PublicDescription": "Counts first level 2 data demand cache hit from any load or store operation where the cache line was fetched by a hardware prefetcher. For the L2D_CACHE_HIT events, an L2 cache hit is only counted if the operation is satisfied internally by L2 (i.e. no bus request, no snoop to lower level)."
 +    },
 +    {
++        "ArchStdEvent": "L2I_CACHE_HIT_PRFM",
++        "PublicDescription": "Counts level 2 instruction cache hits generated by software preload or prefetch instructions."
++    },
++    {
++        "ArchStdEvent": "L2D_LFB_HIT_RW",
++        "PublicDescription": "Counts load or store data accesses that access the level 2 data cache and hit in a line that is in the process of being loaded into the level 2 data cache."
++    },
++    {
 +        "ArchStdEvent": "L2D_LFB_HIT_RW_FHWPRF",
 +        "PublicDescription": "Counts first load or store data access that accesses the level 2 cache and hit in a line that is in the process of being loaded into the level 2 cache."
++    },
++    {
++        "ArchStdEvent": "L2D_CACHE_PRF",
++        "PublicDescription": "Counts level 2 data cache accesses from software preload or prefetch instructions or hardware prefetcher."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-pro/l3_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/l3_cache.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l3_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l3_cache.json
 new file mode 100644
-index 000000000000..d6f2f1a7fbf0
+index 000000000000..9e30481cd1bc
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/l3_cache.json
-@@ -0,0 +1,30 @@
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/l3_cache.json
+@@ -0,0 +1,42 @@
 +[
 +    {
 +        "ArchStdEvent": "L3D_CACHE_ALLOCATE",
@@ -712,11 +812,11 @@ index 000000000000..d6f2f1a7fbf0
 +    },
 +    {
 +        "ArchStdEvent": "L3D_CACHE_REFILL",
-+        "PublicDescription": "Counts level 3 accesses that receive data from outside the L3 cache. This is implemented as the sum of L3D_CACHE_MISS and L3D_CACHE_REFILL_PRFM"
++        "PublicDescription": "Counts level 3 accesses that receive data from outside the L3 cache."
 +    },
 +    {
 +        "ArchStdEvent": "L3D_CACHE",
-+        "PublicDescription": "Counts level 3 cache accesses. Level 3 cache is a unified cache for data and instruction accesses. Accesses are for misses in the lower level caches or translation resolutions due to accesses. This is implemented as the sum of L3D_CACHE_RD, L3D_CACHE_PRFM and L3D_CACHE_ALLOCATE."
++        "PublicDescription": "Counts level 3 cache accesses. Level 3 cache is a unified cache for data and instruction accesses. Accesses are for misses in the lower level caches or translation resolutions due to accesses."
 +    },
 +    {
 +        "ArchStdEvent": "L3D_CACHE_RD",
@@ -724,59 +824,67 @@ index 000000000000..d6f2f1a7fbf0
 +    },
 +    {
 +        "ArchStdEvent": "L3D_CACHE_LMISS_RD",
-+        "PublicDescription": "Counts any cache line refill into the level 3 cache from memory read operations that incurred additional latency. This event counts the same as L3D_CACHE_REFILL for this CPU."
++        "PublicDescription": "Counts any cache line refill into the level 3 cache from memory read operations that incurred additional latency."
++    },
++    {
++        "ArchStdEvent": "L3D_CACHE_RW",
++        "PublicDescription": "Counts level 3 cache accesses caused by any memory read or write operation. Level 3 cache is a unified cache for data and instruction accesses. Accesses are for misses in the lower level caches or translation resolutions due to accesses."
++    },
++    {
++        "ArchStdEvent": "L3D_CACHE_PRFM",
++        "PublicDescription": "Counts level 3 cache accesses generated by hardware or software prefetches."
 +    },
 +    {
 +        "ArchStdEvent": "L3D_CACHE_MISS",
 +        "PublicDescription": "Counts level 3 cache accesses that missed in the level 3 cache."
 +    },
 +    {
++        "ArchStdEvent": "L3D_CACHE_REFILL_PRFM",
++        "PublicDescription": "Counts cacheable reads generated by hardware or software prefetches that receive data from outside the L3 cache."
++    },
++    {
 +        "ArchStdEvent": "L3D_CACHE_HIT",
 +        "PublicDescription": "Counts each access counted by L3D_CACHE that hits in the Level 3 cache. Level 3 cache is a unified cache for data and instruction accesses. Accesses are for misses in the lower level caches or translation resolutions due to accesses."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-pro/ll_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/ll_cache.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/ll_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/ll_cache.json
 new file mode 100644
-index 000000000000..5a88e2e8a8ae
+index 000000000000..ae83b32ba721
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/ll_cache.json
-@@ -0,0 +1,26 @@
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/ll_cache.json
+@@ -0,0 +1,18 @@
 +[
 +    {
 +        "ArchStdEvent": "LL_CACHE",
-+        "PublicDescription": "Counts transactions that were returned from outside the core cluster. This event counts transactions for external last level cache when the system register CPUECTLR.EXTLLC bit is set."
-+    },
-+    {
-+        "ArchStdEvent": "LL_CACHE_MISS",
-+        "PublicDescription": "Counts transactions that were returned from outside the core cluster and missed in the last level cache"
++        "PublicDescription": "Counts transactions that were returned from outside the core cluster. This event counts transactions for external last level cache when the system register CPUECTLR.EXTLLC bit is set. Counts the same as LL_CACHE_RD on this CPU."
 +    },
 +    {
 +        "ArchStdEvent": "LL_CACHE_RD",
-+        "PublicDescription": "Counts read transactions that were returned from outside the core cluster. This event counts for external last level cache  when the system register CPUECTLR.EXTLLC bit is set. This event counts read transactions returned from outside the core if those transactions are either hit in the system level cache or missed in the SLC and are returned from any other external sources. This event counts the same as the L3D_CACHE event if CPUECTLR.EXTLLC bit is not set. This event is a superset of the LL_CACHE_MISS_RD event."
++        "PublicDescription": "Counts read transactions that were returned from outside the core cluster. This event counts for external last level cache  when the system register CPUECTLR.EXTLLC bit is set. This event counts read transactions returned from outside the core if those transactions are either hit in the system level cache or missed in the SLC and are returned from any other external sources. This event is a superset of the LL_CACHE_MISS_RD event."
 +    },
 +    {
 +        "ArchStdEvent": "LL_CACHE_MISS_RD",
-+        "PublicDescription": "Counts read transactions that were returned from outside the core cluster but missed in the system level cache. This event counts for external last level cache when the system register CPUECTLR.EXTLLC bit is set. This event counts read transactions returned from outside the core if those transactions are missed in the System level Cache. The data source of the transaction is indicated by a field in the CHI transaction returning to the CPU. This event does not count reads caused by cache maintenance operations. This event counts the same as the L3D_CACHE_REFILL event if CPUECTLR.EXTLLC bit is not set. This event is a subset of the LL_CACHE_RD event."
++        "PublicDescription": "Counts read transactions that were returned from outside the core cluster but missed in the system level cache. This event counts for external last level cache when the system register CPUECTLR.EXTLLC bit is set. This event counts read transactions returned from outside the core if those transactions are missed in the System level Cache. The data source of the transaction is indicated by a field in the CHI transaction returning to the CPU. This event does not count reads caused by cache maintenance operations. This event is a subset of the LL_CACHE_RD event."
 +    },
 +    {
 +        "ArchStdEvent": "LL_CACHE_HIT",
 +        "PublicDescription": "Counts each access counted by LL_CACHE that hits in the Last level cache. This event counts transactions for external last level cache when the system register CPUECTLR.EXTLLC bit is set."
-+    },
-+    {
-+        "ArchStdEvent": "LL_CACHE_REFILL",
-+        "PublicDescription": "Counts last level accesses that receive data from outside the last level cache."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-pro/memory.json b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/memory.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/memory.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/memory.json
 new file mode 100644
-index 000000000000..5510cf4b35ca
+index 000000000000..1daf4c8f0ad1
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/memory.json
-@@ -0,0 +1,60 @@
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/memory.json
+@@ -0,0 +1,64 @@
 +[
 +    {
 +        "ArchStdEvent": "MEM_ACCESS",
 +        "PublicDescription": "Counts memory accesses issued by the CPU load store unit, where those accesses are issued due to load or store operations. This event counts memory accesses no matter whether the data is received from any level of cache hierarchy or external memory. If memory accesses are broken up into smaller transactions than what were specified in the load or store instructions, then the event counts those smaller memory transactions. Memory accesses generated by the following instructions or activity are not counted:  Instruction fetches, Cache maintenance\ninstructions, Translation table walks or prefetches, Memory prefetch operations. This event counts the sum of the MEM_ACCESS_RD and MEM_ACCESS_WR events."
++    },
++    {
++        "ArchStdEvent": "MEMORY_ERROR",
++        "PublicDescription": "Counts any detected correctable or uncorrectable physical memory errors (ECC or parity) in protected CPUs RAMs. On the core, this event counts errors in the caches (including data and tag rams). Any detected memory error (from either a speculative and abandoned access, or an architecturally executed access) is counted. Note that errors are only detected when the actual protected memory is accessed by an operation."
 +    },
 +    {
 +        "ArchStdEvent": "REMOTE_ACCESS",
@@ -798,7 +906,7 @@ index 000000000000..5510cf4b35ca
 +    },
 +    {
 +        "ArchStdEvent": "LDST_ALIGN_LAT",
-+        "PublicDescription": "Counts the number of memory read and write accesses in a cycle that incurred additional latency, due to the alignment of the address and the size of data being accessed, which results in store crossing a single cache line."
++        "PublicDescription": "Counts the number of memory read and write accesses in a cycle that incurred additional latency, due to the alignment of the address and the size of data being accessed, which results in store crossing a single cache line. This event is implemented as the sum of LD_ALIGN_LAT and ST_ALIGN_LAT on this CPU"
 +    },
 +    {
 +        "ArchStdEvent": "LD_ALIGN_LAT",
@@ -833,16 +941,16 @@ index 000000000000..5510cf4b35ca
 +        "PublicDescription": "Counts Instruction memory accesses that the PE makes."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-pro/metrics.json b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/metrics.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/metrics.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/metrics.json
 new file mode 100644
-index 000000000000..1af5bde2b6eb
+index 000000000000..b4306dc65636
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/metrics.json
-@@ -0,0 +1,998 @@
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/metrics.json
+@@ -0,0 +1,1005 @@
 +[
 +    {
 +        "ArchStdEvent": "backend_bound",
-+        "MetricExpr": "(STALL_SLOT_BACKEND - 5 * IMP_WFX_CLOCK_CYCLES) / (5 * (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES)) * 100"
++        "MetricExpr": "STALL_SLOT_BACKEND / (10 * (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES)) * 100"
 +    },
 +    {
 +        "MetricName": "backend_busy_bound",
@@ -888,7 +996,7 @@ index 000000000000..1af5bde2b6eb
 +    },
 +    {
 +        "MetricName": "backend_core_bound",
-+        "MetricExpr": "(STALL_BACKEND_CPUBOUND - IMP_WFX_CLOCK_CYCLES) / (STALL_BACKEND - IMP_WFX_CLOCK_CYCLES) * 100",
++        "MetricExpr": "STALL_BACKEND_CPUBOUND / STALL_BACKEND * 100",
 +        "BriefDescription": "This metric is the percentage of total cycles stalled in the backend due to backend core resource constraints not related to instruction fetch latency issues caused by memory access components.",
 +        "MetricGroup": "Topdown_Backend",
 +        "ScaleUnit": "1percent of cycles"
@@ -902,21 +1010,28 @@ index 000000000000..1af5bde2b6eb
 +    },
 +    {
 +        "MetricName": "backend_core_other_bound",
-+        "MetricExpr": "(IMP_STALL_BACKEND_PCRF + IMP_STALL_BACKEND_RSTACK) / (STALL_BACKEND_CPUBOUND - IMP_WFX_CLOCK_CYCLES) * 100",
++        "MetricExpr": "IMP_STALL_BACKEND_CPUBOUND_OTHER / STALL_BACKEND_CPUBOUND * 100",
 +        "BriefDescription": "This metric is the percentage of total cycles stalled in the backend as some other resource is unavailable.",
 +        "MetricGroup": "Topdown_Backend",
 +        "ScaleUnit": "1percent of cycles"
 +    },
 +    {
 +        "MetricName": "backend_core_rename_bound",
-+        "MetricExpr": "STALL_BACKEND_RENAME / (STALL_BACKEND_CPUBOUND - IMP_WFX_CLOCK_CYCLES) * 100",
++        "MetricExpr": "STALL_BACKEND_RENAME / STALL_BACKEND_CPUBOUND * 100",
 +        "BriefDescription": "This metric is the percentage of total cycles stalled in the backend as the rename unit registers are unavailable.",
 +        "MetricGroup": "Topdown_Backend",
 +        "ScaleUnit": "1percent of cycles"
 +    },
 +    {
++        "MetricName": "backend_core_spec_throttle_bound",
++        "MetricExpr": "IMP_STALL_BACKEND_SPEC_THROT / STALL_BACKEND_CPUBOUND * 100",
++        "BriefDescription": "This metric is the percentage of total cycles stalled in the backend as the processor is stalling due to power throttling linked to low confidence branches",
++        "MetricGroup": "Topdown_Backend",
++        "ScaleUnit": "1percent of cycles"
++    },
++    {
 +        "MetricName": "backend_mem_bound",
-+        "MetricExpr": "STALL_BACKEND_MEMBOUND / (STALL_BACKEND - IMP_WFX_CLOCK_CYCLES) * 100",
++        "MetricExpr": "STALL_BACKEND_MEMBOUND / STALL_BACKEND * 100",
 +        "BriefDescription": "This metric is the percentage of total cycles stalled in the backend due to backend core resource constraints related to memory access latency issues caused by memory access components.",
 +        "MetricGroup": "Topdown_Backend",
 +        "ScaleUnit": "1percent of cycles"
@@ -979,14 +1094,14 @@ index 000000000000..1af5bde2b6eb
 +    },
 +    {
 +        "MetricName": "backend_stalled_cycles",
-+        "MetricExpr": "(STALL_BACKEND - IMP_WFX_CLOCK_CYCLES) / (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES) * 100",
++        "MetricExpr": "STALL_BACKEND / (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES) * 100",
 +        "BriefDescription": "This metric is the percentage of cycles that were stalled due to resource constraints in the backend unit of the processor.",
 +        "MetricGroup": "Cycle_Accounting",
 +        "ScaleUnit": "1percent of cycles"
 +    },
 +    {
 +        "ArchStdEvent": "bad_speculation",
-+        "MetricExpr": "(1 - (STALL_SLOT - 5 * IMP_WFX_CLOCK_CYCLES) / (5 * (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES))) * (1 - OP_RETIRED / OP_SPEC) * 100 + STALL_FRONTEND_FLUSH / (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES) * 100"
++        "MetricExpr": "(1 - (STALL_SLOT - 10 * IMP_WFX_CLOCK_CYCLES) / (10 * (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES))) * (1 - OP_RETIRED / OP_SPEC) * 100 + (STALL_FRONTEND_FLUSH - IMP_WFX_CLOCK_CYCLES) / (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES) * 100"
 +    },
 +    {
 +        "MetricName": "barrier_percentage",
@@ -1025,7 +1140,7 @@ index 000000000000..1af5bde2b6eb
 +    },
 +    {
 +        "MetricName": "branch_percentage",
-+        "MetricExpr": "(PC_WRITE_SPEC - ISB_SPEC) / INST_SPEC * 100",
++        "MetricExpr": "PC_WRITE_SPEC / INST_SPEC * 100",
 +        "BriefDescription": "This metric measures branch operations as a percentage of operations speculatively executed.",
 +        "MetricGroup": "Operation_Mix",
 +        "ScaleUnit": "1percent of operations"
@@ -1193,7 +1308,7 @@ index 000000000000..1af5bde2b6eb
 +    },
 +    {
 +        "ArchStdEvent": "frontend_bound",
-+        "MetricExpr": "(STALL_SLOT_FRONTEND / (5 * (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES)) - STALL_FRONTEND_FLUSH / (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES)) * 100"
++        "MetricExpr": "((STALL_SLOT_FRONTEND - 10 * IMP_WFX_CLOCK_CYCLES) / (10 * (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES)) - (STALL_FRONTEND_FLUSH - IMP_WFX_CLOCK_CYCLES) / (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES)) * 100"
 +    },
 +    {
 +        "MetricName": "frontend_cache_l1i_bound",
@@ -1211,7 +1326,7 @@ index 000000000000..1af5bde2b6eb
 +    },
 +    {
 +        "MetricName": "frontend_core_bound",
-+        "MetricExpr": "STALL_FRONTEND_CPUBOUND / STALL_FRONTEND * 100",
++        "MetricExpr": "(STALL_FRONTEND_CPUBOUND - IMP_WFX_CLOCK_CYCLES) / (STALL_FRONTEND - IMP_WFX_CLOCK_CYCLES) * 100",
 +        "BriefDescription": "This metric is the percentage of total cycles stalled in the frontend due to frontend core resource constraints not related to instruction fetch latency issues caused by memory access components.",
 +        "MetricGroup": "Topdown_Frontend",
 +        "ScaleUnit": "1percent of cycles"
@@ -1225,14 +1340,14 @@ index 000000000000..1af5bde2b6eb
 +    },
 +    {
 +        "MetricName": "frontend_core_flush_bound",
-+        "MetricExpr": "STALL_FRONTEND_FLUSH / STALL_FRONTEND_CPUBOUND * 100",
++        "MetricExpr": "(STALL_FRONTEND_FLUSH - IMP_WFX_CLOCK_CYCLES) / (STALL_FRONTEND_CPUBOUND - IMP_WFX_CLOCK_CYCLES) * 100",
 +        "BriefDescription": "This metric is the percentage of total cycles stalled in the frontend as the processor is recovering from a pipeline flush caused by bad speculation or other machine resteers.",
 +        "MetricGroup": "Topdown_Frontend",
 +        "ScaleUnit": "1percent of cycles"
 +    },
 +    {
 +        "MetricName": "frontend_core_flush_machine_clear_bound",
-+        "MetricExpr": "IMP_STALL_FRONTEND_FLUSH_CLEAR / STALL_FRONTEND_FLUSH * 100",
++        "MetricExpr": "(IMP_STALL_FRONTEND_FLUSH_CLEAR - IMP_WFX_CLOCK_CYCLES) / (STALL_FRONTEND_FLUSH - IMP_WFX_CLOCK_CYCLES) * 100",
 +        "BriefDescription": "This metric is the percentage of total cycles stalled in the frontend as the processor is recovering from a pipeline flush caused by machine resteers other than bad speculation.",
 +        "MetricGroup": "Topdown_Frontend",
 +        "ScaleUnit": "1percent of cycles"
@@ -1253,7 +1368,7 @@ index 000000000000..1af5bde2b6eb
 +    },
 +    {
 +        "MetricName": "frontend_mem_bound",
-+        "MetricExpr": "STALL_FRONTEND_MEMBOUND / STALL_FRONTEND * 100",
++        "MetricExpr": "STALL_FRONTEND_MEMBOUND / (STALL_FRONTEND - IMP_WFX_CLOCK_CYCLES) * 100",
 +        "BriefDescription": "This metric is the percentage of total cycles stalled in the frontend due to frontend core resource constraints related to the instruction fetch latency issues caused by memory access components.",
 +        "MetricGroup": "Topdown_Frontend",
 +        "ScaleUnit": "1percent of cycles"
@@ -1274,7 +1389,7 @@ index 000000000000..1af5bde2b6eb
 +    },
 +    {
 +        "MetricName": "frontend_stalled_cycles",
-+        "MetricExpr": "STALL_FRONTEND / (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES) * 100",
++        "MetricExpr": "(STALL_FRONTEND - IMP_WFX_CLOCK_CYCLES) / (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES) * 100",
 +        "BriefDescription": "This metric is the percentage of cycles that were stalled due to resource constraints in the frontend unit of the processor.",
 +        "MetricGroup": "Cycle_Accounting",
 +        "ScaleUnit": "1percent of cycles"
@@ -1295,7 +1410,7 @@ index 000000000000..1af5bde2b6eb
 +    },
 +    {
 +        "MetricName": "integer_dp_percentage",
-+        "MetricExpr": "(DP_SPEC - DSB_SPEC) / INST_SPEC * 100",
++        "MetricExpr": "DP_SPEC / INST_SPEC * 100",
 +        "BriefDescription": "This metric measures scalar integer operations as a percentage of operations speculatively executed.",
 +        "MetricGroup": "Operation_Mix",
 +        "ScaleUnit": "1percent of operations"
@@ -1393,14 +1508,14 @@ index 000000000000..1af5bde2b6eb
 +    },
 +    {
 +        "MetricName": "l1_prefetcher_accuracy",
-+        "MetricExpr": "(L1D_CACHE_HIT_RW_FHWPRF + L1D_LFB_HIT_RW_FHWPRF) / L1D_CACHE_REFILL_HWPRF",
++        "MetricExpr": "(L1D_CACHE_HIT_RW_FHWPRF + L1D_LFB_HIT_RW_FHWPRF) / (L1D_CACHE_REFILL_HWPRF + L1D_LFB_HIT_RW_FHWPRF)",
 +        "BriefDescription": "This metric measures L1D cache prefetcher accuracy",
 +        "MetricGroup": "Prefetcher_Effectiveness",
 +        "ScaleUnit": "1useful prefetches per total prefetches"
 +    },
 +    {
 +        "MetricName": "l1_prefetcher_coverage",
-+        "MetricExpr": "(L1D_CACHE_HIT_RW_FHWPRF + L1D_LFB_HIT_RW_FHWPRF) / (L1D_CACHE_HIT_RW_FHWPRF + L1D_LFB_HIT_RW_FHWPRF + L1D_CACHE_REFILL_RD + L1D_CACHE_REFILL_WR)",
++        "MetricExpr": "(L1D_CACHE_HIT_RW_FHWPRF + L1D_LFB_HIT_RW_FHWPRF) / (L1D_CACHE_HIT_RW_FHWPRF + L1D_CACHE_REFILL_RD + L1D_CACHE_REFILL_WR)",
 +        "BriefDescription": "This metric measures L1D cache prefetcher coverage",
 +        "MetricGroup": "Prefetcher_Effectiveness",
 +        "ScaleUnit": "1useful prefetches per demand misses"
@@ -1477,7 +1592,7 @@ index 000000000000..1af5bde2b6eb
 +    },
 +    {
 +        "MetricName": "l2_prefetcher_accuracy_l1hwprf_exclusive",
-+        "MetricExpr": "(L2D_CACHE_HIT_RW_FHWPRF + L2D_LFB_HIT_RW_FHWPRF) / L2D_CACHE_REFILL_HWPRF",
++        "MetricExpr": "(L2D_CACHE_HIT_RW_FHWPRF + L2D_LFB_HIT_RW_FHWPRF) / (L2D_CACHE_REFILL_HWPRF - IMP_L2_CACHE_PREFETCH_USEFUL - IMP_L2_CACHE_PREFETCH_LATE + L2D_LFB_HIT_RW_FHWPRF + L2D_CACHE_REFILL_HWPRF)",
 +        "BriefDescription": "This metric measures L2D cache prefetcher accuracy excluding L1 hardware prefetch requests",
 +        "MetricGroup": "Prefetcher_Effectiveness",
 +        "ScaleUnit": "1useful prefetches per total prefetches"
@@ -1491,7 +1606,7 @@ index 000000000000..1af5bde2b6eb
 +    },
 +    {
 +        "MetricName": "l2_prefetcher_coverage_l1hwprf_exclusive",
-+        "MetricExpr": "(L2D_CACHE_HIT_RW_FHWPRF + L2D_LFB_HIT_RW_FHWPRF) / (L2D_CACHE_HIT_RW_FHWPRF + L2D_LFB_HIT_RW_FHWPRF + L2D_CACHE_REFILL - L2D_CACHE_REFILL_HWPRF - IMP_L2D_CACHE_REFILL_L1HWPRF)",
++        "MetricExpr": "(L2D_CACHE_HIT_RW_FHWPRF + L2D_LFB_HIT_RW_FHWPRF) / (L2D_CACHE_REFILL_RD + L2D_CACHE_REFILL_WR)",
 +        "BriefDescription": "This metric measures L2D cache prefetcher coverage excluding L1 hardware prefetch requests",
 +        "MetricGroup": "Prefetcher_Effectiveness",
 +        "ScaleUnit": "1useful prefetches per demand misses"
@@ -1659,7 +1774,7 @@ index 000000000000..1af5bde2b6eb
 +    },
 +    {
 +        "MetricName": "mcq_stall_percentage",
-+        "MetricExpr": "IMP_STALL_BACKEND_MCQ / (STALL_BACKEND_CPUBOUND - IMP_WFX_CLOCK_CYCLES) * 100",
++        "MetricExpr": "IMP_STALL_BACKEND_MCQ / STALL_BACKEND_CPUBOUND * 100",
 +        "BriefDescription": "This metric measures the percentage of backend stall cycles where no commit queue resource was available",
 +        "MetricGroup": "MCQ_Effectiveness",
 +        "ScaleUnit": "1percent of backend stalls"
@@ -1673,35 +1788,35 @@ index 000000000000..1af5bde2b6eb
 +    },
 +    {
 +        "MetricName": "rename_stall_flags_ratio",
-+        "MetricExpr": "IMP_STALL_BACKEND_RENAME_FRF / STALL_BACKEND_RENAME",
++        "MetricExpr": "IMP_STALL_BACKEND_RENAME_FRF / (IMP_STALL_BACKEND_RENAME_VRF + IMP_STALL_BACKEND_RENAME_FRF + IMP_STALL_BACKEND_RENAME_GRF + IMP_STALL_BACKEND_RENAME_PDRF)",
 +        "BriefDescription": "This metric measures the percentage of rename stall cycles due to flag register rename availability",
 +        "MetricGroup": "Rename_Effectiveness",
 +        "ScaleUnit": "1cycles per rename stall cycle"
 +    },
 +    {
 +        "MetricName": "rename_stall_int_ratio",
-+        "MetricExpr": "IMP_STALL_BACKEND_RENAME_GRF / STALL_BACKEND_RENAME",
++        "MetricExpr": "IMP_STALL_BACKEND_RENAME_GRF / (IMP_STALL_BACKEND_RENAME_VRF + IMP_STALL_BACKEND_RENAME_FRF + IMP_STALL_BACKEND_RENAME_GRF + IMP_STALL_BACKEND_RENAME_PDRF)",
 +        "BriefDescription": "This metric measures the percentage of rename stall cycles due to GPR register rename availability",
 +        "MetricGroup": "Rename_Effectiveness",
 +        "ScaleUnit": "1cycles per rename stall cycle"
 +    },
 +    {
 +        "MetricName": "rename_stall_pred_ratio",
-+        "MetricExpr": "IMP_STALL_BACKEND_RENAME_PDRF / STALL_BACKEND_RENAME",
++        "MetricExpr": "IMP_STALL_BACKEND_RENAME_PDRF / (IMP_STALL_BACKEND_RENAME_VRF + IMP_STALL_BACKEND_RENAME_FRF + IMP_STALL_BACKEND_RENAME_GRF + IMP_STALL_BACKEND_RENAME_PDRF)",
 +        "BriefDescription": "This metric measures the percentage of rename stall cycles due to predicate register rename availability",
 +        "MetricGroup": "Rename_Effectiveness",
 +        "ScaleUnit": "1cycles per rename stall cycle"
 +    },
 +    {
 +        "MetricName": "rename_stall_vec_ratio",
-+        "MetricExpr": "IMP_STALL_BACKEND_RENAME_VRF / STALL_BACKEND_RENAME",
++        "MetricExpr": "IMP_STALL_BACKEND_RENAME_VRF / (IMP_STALL_BACKEND_RENAME_VRF + IMP_STALL_BACKEND_RENAME_FRF + IMP_STALL_BACKEND_RENAME_GRF + IMP_STALL_BACKEND_RENAME_PDRF)",
 +        "BriefDescription": "This metric measures the percentage of rename stall cycles due to vector register rename availability",
 +        "MetricGroup": "Rename_Effectiveness",
 +        "ScaleUnit": "1cycles per rename stall cycles"
 +    },
 +    {
 +        "ArchStdEvent": "retiring",
-+        "MetricExpr": "(1 - (STALL_SLOT - 5 * IMP_WFX_CLOCK_CYCLES) / ((CPU_CYCLES - IMP_WFX_CLOCK_CYCLES) * 5)) * (OP_RETIRED / OP_SPEC) * 100"
++        "MetricExpr": "(1 - (STALL_SLOT - 10 * IMP_WFX_CLOCK_CYCLES) / ((CPU_CYCLES - IMP_WFX_CLOCK_CYCLES) * 10)) * (OP_RETIRED / OP_SPEC) * 100"
 +    },
 +    {
 +        "MetricName": "scalar_fp_percentage",
@@ -1837,12 +1952,12 @@ index 000000000000..1af5bde2b6eb
 +        "ScaleUnit": "1percent of cycles"
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-pro/retired.json b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/retired.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/retired.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/retired.json
 new file mode 100644
-index 000000000000..135e5dbd8c78
+index 000000000000..0da831626e41
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/retired.json
-@@ -0,0 +1,90 @@
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/retired.json
+@@ -0,0 +1,142 @@
 +[
 +    {
 +        "ArchStdEvent": "SW_INCR",
@@ -1925,19 +2040,71 @@ index 000000000000..135e5dbd8c78
 +        "PublicDescription": "Counts architecturally executed indirect branches excluding procedure returns that were mispredicted and caused a pipeline flush."
 +    },
 +    {
++        "ArchStdEvent": "BR_TAKEN_PRED_RETIRED",
++        "PublicDescription": "Counts architecturally executed branches that were taken and were correctly predicted."
++    },
++    {
++        "ArchStdEvent": "BR_TAKEN_MIS_PRED_RETIRED",
++        "PublicDescription": "Counts architecturally executed branches that were taken and were mispredicted causing a pipeline flush."
++    },
++    {
++        "ArchStdEvent": "BR_SKIP_PRED_RETIRED",
++        "PublicDescription": "Counts architecturally executed branches that were not taken and were correctly predicted."
++    },
++    {
++        "ArchStdEvent": "BR_SKIP_MIS_PRED_RETIRED",
++        "PublicDescription": "Counts architecturally executed branches that were not taken and were mispredicted causing a pipeline flush."
++    },
++    {
 +        "ArchStdEvent": "BR_PRED_RETIRED",
 +        "PublicDescription": "Counts branch instructions counted by BR_RETIRED which were correctly predicted."
 +    },
 +    {
 +        "ArchStdEvent": "BR_IND_RETIRED",
 +        "PublicDescription": "Counts architecturally executed indirect branches including procedure returns."
++    },
++    {
++        "ArchStdEvent": "BRNL_INDNR_TAKEN_RETIRED",
++        "PublicDescription": "Counts architecturally executed indirect branch without link instructions, excluding return instructions, that were taken."
++    },
++    {
++        "ArchStdEvent": "BL_TAKEN_RETIRED",
++        "PublicDescription": "Counts architecturally executed branch with link instructions that were taken."
++    },
++    {
++        "ArchStdEvent": "BRNL_TAKEN_RETIRED",
++        "PublicDescription": "Counts architecturally executed branch without link instructions that were taken."
++    },
++    {
++        "ArchStdEvent": "BL_IND_TAKEN_RETIRED",
++        "PublicDescription": "Counts architecturally executed indirect branch with link instructions that were taken."
++    },
++    {
++        "ArchStdEvent": "BRNL_IND_TAKEN_RETIRED",
++        "PublicDescription": "Counts architecturally executed indirect branch without link instructions that were taken."
++    },
++    {
++        "ArchStdEvent": "BL_IMMED_TAKEN_RETIRED",
++        "PublicDescription": "Counts architecturally executed direct branch with link instructions that were taken."
++    },
++    {
++        "ArchStdEvent": "BRNL_IMMED_TAKEN_RETIRED",
++        "PublicDescription": "Counts architecturally executed direct branch without link instructions that were taken."
++    },
++    {
++        "ArchStdEvent": "BR_UNCOND_RETIRED",
++        "PublicDescription": "Counts architecturally executed unconditional branch instructions."
++    },
++    {
++        "ArchStdEvent": "BR_COND_RETIRED",
++        "PublicDescription": "Counts architecturally executed conditional branch instructions."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-pro/spe.json b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/spe.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/spe.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/spe.json
 new file mode 100644
 index 000000000000..ca0217fa4681
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/spe.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/spe.json
 @@ -0,0 +1,42 @@
 +[
 +    {
@@ -1981,12 +2148,12 @@ index 000000000000..ca0217fa4681
 +        "PublicDescription": "Counts statistical profiling samples taken which are exceeding minimum latency set by operation latency filter constraints."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-pro/spec_operation.json b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/spec_operation.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/spec_operation.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/spec_operation.json
 new file mode 100644
-index 000000000000..fbd24d42766b
+index 000000000000..b8c4f8c0d08b
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/spec_operation.json
-@@ -0,0 +1,172 @@
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/spec_operation.json
+@@ -0,0 +1,216 @@
 +[
 +    {
 +        "ArchStdEvent": "BR_MIS_PRED",
@@ -2005,12 +2172,32 @@ index 000000000000..fbd24d42766b
 +        "PublicDescription": "Counts micro-operations speculatively executed. This is the count of the number of micro-operations dispatched in a cycle."
 +    },
 +    {
++        "ArchStdEvent": "UNALIGNED_LD_SPEC",
++        "PublicDescription": "Counts unaligned memory read operations issued by the CPU. This event counts unaligned accesses (as defined by the actual instruction), even if they are subsequently issued as multiple aligned accesses. The event does not count preload operations (PLD, PLI). This event is a subset of the UNALIGNED_LDST_SPEC event."
++    },
++    {
++        "ArchStdEvent": "UNALIGNED_ST_SPEC",
++        "PublicDescription": "Counts unaligned memory write operations issued by the CPU. This event counts unaligned accesses (as defined by the actual instruction), even if they are subsequently issued as multiple aligned accesses. This event is a subset of the UNALIGNED_LDST_SPEC event."
++    },
++    {
++        "ArchStdEvent": "UNALIGNED_LDST_SPEC",
++        "PublicDescription": "Counts unaligned memory operations issued by the CPU. This event counts unaligned accesses (as defined by the actual instruction), even if they are subsequently issued as multiple aligned accesses. This event is the sum of the UNALIGNED_ST_SPEC and UNALIGNED_LD_SPEC events."
++    },
++    {
++        "ArchStdEvent": "LDREX_SPEC",
++        "PublicDescription": "Counts Load-Exclusive operations that have been speculatively executed. For example: LDREX, LDX"
++    },
++    {
++        "ArchStdEvent": "STREX_PASS_SPEC",
++        "PublicDescription": "Counts store-exclusive operations that have been speculatively executed and have successfully completed the store operation."
++    },
++    {
 +        "ArchStdEvent": "STREX_FAIL_SPEC",
 +        "PublicDescription": "Counts store-exclusive operations that have been speculatively executed and have not successfully completed the store operation."
 +    },
 +    {
 +        "ArchStdEvent": "STREX_SPEC",
-+        "PublicDescription": "Counts store-exclusive operations that have been speculatively executed."
++        "PublicDescription": "Counts store-exclusive operations that have been speculatively executed. This event is the sum of STREX_PASS_SPEC and STREX_FAIL_SPEC events."
 +    },
 +    {
 +        "ArchStdEvent": "LD_SPEC",
@@ -2022,7 +2209,7 @@ index 000000000000..fbd24d42766b
 +    },
 +    {
 +        "ArchStdEvent": "LDST_SPEC",
-+        "PublicDescription": "Counts load and store operations that have been speculatively executed."
++        "PublicDescription": "Counts load and store operations that have been speculatively executed. Operations that perform a load and a store operation are counted only once in this counter"
 +    },
 +    {
 +        "ArchStdEvent": "DP_SPEC",
@@ -2045,6 +2232,18 @@ index 000000000000..fbd24d42766b
 +        "PublicDescription": "Counts speculatively executed cryptographic operations except for PMULL and VMULL operations."
 +    },
 +    {
++        "ArchStdEvent": "BR_IMMED_SPEC",
++        "PublicDescription": "Counts direct branch operations which are speculatively executed."
++    },
++    {
++        "ArchStdEvent": "BR_RETURN_SPEC",
++        "PublicDescription": "Counts procedure return operations (RET, RETAA and RETAB) which are speculatively executed."
++    },
++    {
++        "ArchStdEvent": "BR_INDIRECT_SPEC",
++        "PublicDescription": "Counts indirect branch operations including procedure returns, which are speculatively executed. This includes operations that force a software change of the PC, other than exception-generating operations and direct branch instructions. Some examples of the instructions counted by this event include BR Xn, RET, etc..."
++    },
++    {
 +        "ArchStdEvent": "ISB_SPEC",
 +        "PublicDescription": "Counts ISB operations that are executed."
 +    },
@@ -2055,6 +2254,10 @@ index 000000000000..fbd24d42766b
 +    {
 +        "ArchStdEvent": "DMB_SPEC",
 +        "PublicDescription": "Counts DMB operations that are speculatively issued to the Load/Store unit in the CPU. This event does not count implied barriers from load acquire/store release operations."
++    },
++    {
++        "ArchStdEvent": "CSDB_SPEC",
++        "PublicDescription": "Counts CDSB operations that are speculatively issued to the Load/Store unit in the CPU. This event does not count implied barriers from load acquire/store release operations."
 +    },
 +    {
 +        "ArchStdEvent": "RC_LD_SPEC",
@@ -2083,12 +2286,16 @@ index 000000000000..fbd24d42766b
 +        "BriefDescription": "Operation speculatively executed, Streaming SVE"
 +    },
 +    {
++        "ArchStdEvent": "SIMD_INST_SPEC",
++        "PublicDescription": "Counts speculatively executed operations that are SIMD or SVE vector operations or Advanced SIMD non-scalar operations."
++    },
++    {
 +        "ArchStdEvent": "ASE_INST_SPEC",
 +        "PublicDescription": "The counter counts each Speculatively executed operation due to an A64 Advanced SIMD\ninstruction.\n\nIt is IMPLEMENTATION DEFINED whether the counter counts operations due to Advanced SIMD\nscalar instructions."
 +    },
 +    {
-+        "ArchStdEvent": "ASE_SVE_INST_SPEC",
-+        "PublicDescription": "The counter counts each Speculatively executed operation counted by either ASE_INST_SPEC or\nSVE_INST_SPEC."
++        "ArchStdEvent": "INT_SPEC",
++        "PublicDescription": "Counts speculatively executed integer arithmetic operations."
 +    },
 +    {
 +        "ArchStdEvent": "SVE_SPEC",
@@ -2113,6 +2320,10 @@ index 000000000000..fbd24d42766b
 +    {
 +        "ArchStdEvent": "SVE_PRF_SPEC",
 +        "PublicDescription": "The counter counts each Speculatively executed prefetch operation due to any of the following A64\ninstructions:\n\n- SVE: PRFB, PRFD, PRFH, or PRFW."
++    },
++    {
++        "ArchStdEvent": "PRF_SPEC",
++        "PublicDescription": "Counts speculatively executed operations that prefetch memory. For example: Scalar: PRFM, SVE: PRFB, PRFD, PRFH, or PRFW."
 +    },
 +    {
 +        "ArchStdEvent": "CAS_NEAR_FAIL",
@@ -2159,36 +2370,36 @@ index 000000000000..fbd24d42766b
 +        "PublicDescription": "The counter counts each speculatively executed operation counted by INST_SPEC that is classified as an\nAdvanced SIMD, scalable vector extension, or scalable matrix extension operation.\n\nSee ASE_SVE_INST_SPEC and SME_INST_SPEC for these classifications"
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-pro/stall.json b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/stall.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/stall.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/stall.json
 new file mode 100644
-index 000000000000..30ab9924915f
+index 000000000000..fee8c93817e0
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/stall.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/stall.json
 @@ -0,0 +1,224 @@
 +[
 +    {
 +        "ArchStdEvent": "STALL_FRONTEND",
-+        "PublicDescription": "Counts cycles when frontend could not send any micro-operations to the rename stage because of frontend resource stalls caused by fetch memory latency or branch prediction flow stalls. STALL_FRONTEND_SLOTS counts SLOTS during the cycle when this event counts."
++        "PublicDescription": "Counts cycles when frontend could not send any micro-operations to the rename stage because of frontend resource stalls caused by fetch memory latency or branch prediction flow stalls. STALL_FRONTEND_SLOTS counts SLOTS during the cycle when this event counts. STALL_SLOT_FRONTEND will count SLOTS when this event is counted on this CPU."
 +    },
 +    {
 +        "ArchStdEvent": "STALL_BACKEND",
-+        "PublicDescription": "Counts cycles whenever the rename unit is unable to send any micro-operations to the backend of the pipeline because of backend resource constraints. Backend resource constraints can include issue stage fullness, execution stage fullness, or other internal pipeline resource fullness. All the backend slots were empty during the cycle when this event counts."
++        "PublicDescription": "Counts cycles whenever the rename unit is unable to send any micro-operations to the backend of the pipeline because of backend resource constraints. Backend resource constraints can include issue stage fullness, execution stage fullness, or other internal pipeline resource fullness. All the backend slots were empty during the cycle when this event counts. STALL_SLOT_BACKEND will count SLOTS when this event is counted on this CPU."
 +    },
 +    {
 +        "ArchStdEvent": "STALL",
-+        "PublicDescription": "Counts cycles when no operations are sent to the rename unit from the frontend or from the rename unit to the backend for any reason (either frontend or backend stall). This event is the sum of STALL_FRONTEND and STALL_BACKEND"
++        "PublicDescription": "Counts cycles when no operations are sent to the rename unit from the frontend or from the rename unit to the backend for any reason (either frontend or backend stall). This event is the sum of STALL_FRONTEND and STALL_BACKEND STALL is a sum of STALL_FRONTEND and STALL_BACKEND on this CPU"
 +    },
 +    {
 +        "ArchStdEvent": "STALL_SLOT_BACKEND",
-+        "PublicDescription": "Counts slots per cycle in which no operations are sent from the rename unit to the backend due to backend resource constraints. STALL_BACKEND counts during the cycle when STALL_SLOT_BACKEND counts at least 1."
++        "PublicDescription": "Counts slots per cycle in which no operations are sent from the rename unit to the backend due to backend resource constraints. STALL_BACKEND counts during the cycle when STALL_SLOT_BACKEND counts at least 1. STALL_BACKEND counts during the cycle when STALL_SLOT_BACKEND is SLOTS"
 +    },
 +    {
 +        "ArchStdEvent": "STALL_SLOT_FRONTEND",
-+        "PublicDescription": "Counts slots per cycle in which no operations are sent to the rename unit from the frontend due to frontend resource constraints."
++        "PublicDescription": "Counts slots per cycle in which no operations are sent to the rename unit from the frontend due to frontend resource constraints. STALL_FRONTEND counts during the cycle when STALL_SLOT_FRONTEND is SLOTS"
 +    },
 +    {
 +        "ArchStdEvent": "STALL_SLOT",
-+        "PublicDescription": "Counts slots per cycle in which no operations are sent to the rename unit from the frontend or from the rename unit to the backend for any reason (either frontend or backend stall). STALL_SLOT is the sum of STALL_SLOT_FRONTEND and STALL_SLOT_BACKEND."
++        "PublicDescription": "Counts slots per cycle in which no operations are sent to the rename unit from the frontend or from the rename unit to the backend for any reason (either frontend or backend stall). STALL_SLOT is the sum of STALL_SLOT_FRONTEND and STALL_SLOT_BACKEND. STALL_SLOT is a sum of STALL_SLOT_FRONTEND and STALL_SLOT_BACKEND on this CPU"
 +    },
 +    {
 +        "PublicDescription": "Counts the number of backend rename stall cycles due to the flag registers being full (FRF), that is, no flag registers are available.\nThis event counts when an operation is available to be sent to the backend but cannot be sent because all physical flag registers are in use.\nFlag registers store condition codes such as zero, carry, overflow, and negative flags. These registers are used for conditional execution,\ncomparisons, and arithmetic operations.",
@@ -2240,21 +2451,15 @@ index 000000000000..30ab9924915f
 +    },
 +    {
 +        "PublicDescription": "Counts the number of backend rename stall cycles due to the predicate registers being full (PDRF), that is, no predicate registers are available.",
-+        "EventCode": "0x170",
++        "EventCode": "0x399",
 +        "EventName": "IMP_STALL_BACKEND_RENAME_PDRF",
 +        "BriefDescription": "Backend rename stall due to no available predicate registers"
 +    },
 +    {
-+        "PublicDescription": "Counts each cycle counted by STALL_BACKEND_CPUBOUND where the backend is stalled due to the PCRF being full",
-+        "EventCode": "0x1003",
-+        "EventName": "IMP_STALL_BACKEND_PCRF",
-+        "BriefDescription": "Backend stall cycles, PCRF full"
-+    },
-+    {
-+        "PublicDescription": "Counts each cycle counted by STALL_BACKEND_CPUBOUND where the backend is stalled due to the return stack being full",
-+        "EventCode": "0x1005",
-+        "EventName": "IMP_STALL_BACKEND_RSTACK",
-+        "BriefDescription": "Backend stall cycles, return stack full"
++        "PublicDescription": "Counts cycles when backend is stalled even when operations are available\nfrom the frontend but at least one is not ready to be sent to the backend\nbecause a cpu resource other than renames or issue queues.",
++        "EventCode": "0x1338",
++        "EventName": "IMP_STALL_BACKEND_CPUBOUND_OTHER",
++        "BriefDescription": "Stall backend cpubound other than renames or issue queue"
 +    },
 +    {
 +        "PublicDescription": "Counts cycles when the frontend did not send any micro-operations\nto the rename stage as the frontend is actively throttle throughput based on speculation around low confidence branches",
@@ -2273,6 +2478,12 @@ index 000000000000..30ab9924915f
 +        "EventCode": "0x3007",
 +        "EventName": "IMP_STALL_FRONTEND_FLUSH_RESTEER",
 +        "BriefDescription": "Stall frontend flush cycles due to flush for branch mispredictions"
++    },
++    {
++        "PublicDescription": "Counts cycles when the backend did not accept any micro-operations\nas the backend is actively throttle throughput based on speculation around low confidence branches",
++        "EventCode": "0x3009",
++        "EventName": "IMP_STALL_BACKEND_SPEC_THROT",
++        "BriefDescription": "Stall backend cycles due to power throttling linked to low confidence branches"
 +    },
 +    {
 +        "PublicDescription": "The counter counts each PE cycle counted by STALL_BACKEND_CPUBOUND when the PEs backend was stalled\ndue SME instructions not able to progress, typically:\n\n- When waiting for SME2 unit arbitration\n- Because of SME2 unit backpressure\n- Because instructions cannot be sent to the SME2 unit due to dependencies, commit, etc.",
@@ -2330,7 +2541,7 @@ index 000000000000..30ab9924915f
 +    },
 +    {
 +        "ArchStdEvent": "STALL_BACKEND_MEM",
-+        "PublicDescription": "Counts cycles when the backend is stalled because there is a demand data miss in the last level core cache."
++        "PublicDescription": "Counts cycles when the backend is stalled because there is a demand data miss in the last level core cache. Last level cache in this CPU is Level 2, hence this event counts in place of STALL_BACKEND_L2D"
 +    },
 +    {
 +        "ArchStdEvent": "STALL_FRONTEND_MEMBOUND",
@@ -2342,7 +2553,7 @@ index 000000000000..30ab9924915f
 +    },
 +    {
 +        "ArchStdEvent": "STALL_FRONTEND_MEM",
-+        "PublicDescription": "Counts cycles when the frontend is stalled because there is an instruction fetch request pending in the last level core cache."
++        "PublicDescription": "Counts cycles when the frontend is stalled because there is an instruction fetch request pending in the last level core cache. Last level cache in this CPU is Level 2, hence this event counts in place of STALL_FRONTEND_L2I"
 +    },
 +    {
 +        "ArchStdEvent": "STALL_FRONTEND_TLB",
@@ -2389,11 +2600,11 @@ index 000000000000..30ab9924915f
 +        "PublicDescription": "Counts cycles when backend is stalled even when operations are available from the frontend but at least one is not ready to be sent to the backend because no rename register is available."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-pro/sve.json b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/sve.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/sve.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/sve.json
 new file mode 100644
 index 000000000000..8cd52f60ea8b
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/sve.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/sve.json
 @@ -0,0 +1,84 @@
 +[
 +    {
@@ -2479,12 +2690,12 @@ index 000000000000..8cd52f60ea8b
 +        "PublicDescription": "Counts speculatively executed Advanced SIMD or SVE integer operations with the largest data type a 64-bit integer."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-pro/tlb.json b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/tlb.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/tlb.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/tlb.json
 new file mode 100644
-index 000000000000..fb702391b6c7
+index 000000000000..8be7e0d15013
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/tlb.json
-@@ -0,0 +1,90 @@
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/tlb.json
+@@ -0,0 +1,160 @@
 +[
 +    {
 +        "ArchStdEvent": "L1I_TLB_REFILL",
@@ -2492,7 +2703,7 @@ index 000000000000..fb702391b6c7
 +    },
 +    {
 +        "ArchStdEvent": "L1D_TLB_REFILL",
-+        "PublicDescription": "Counts level 1 data TLB accesses that resulted in TLB refills. If there are multiple misses in the TLB that are resolved by the refill, then this event only counts once. This event counts for refills caused by preload instructions or hardware prefetch accesses. This event counts regardless of whether the miss hits in L2 or results in a translation table walk. This event will not count if the translation table walk results in a fault (such as a translation or access fault), since there is no new translation created for the TLB. This event will not count on an access from an AT(address translation) instruction."
++        "PublicDescription": "Counts level 1 data TLB accesses that resulted in TLB refills. If there are multiple misses in the TLB that are resolved by the refill, then this event only counts once. This event counts for refills caused by preload instructions or hardware prefetch accesses. This event counts regardless of whether the miss hits in L2 or results in a translation table walk. This event will not count if the translation table walk results in a fault (such as a translation or access fault), since there is no new translation created for the TLB. This event will not count on an access from an AT(address translation) instruction. This event is the sum of the L1D_TLB_REFILL_RD and L1D_TLB_REFILL_WR events."
 +    },
 +    {
 +        "ArchStdEvent": "L1D_TLB",
@@ -2508,7 +2719,7 @@ index 000000000000..fb702391b6c7
 +    },
 +    {
 +        "ArchStdEvent": "L2D_TLB",
-+        "PublicDescription": "Counts level 2 TLB accesses except those caused by TLB maintenance operations."
++        "PublicDescription": "Counts level 2 TLB accesses except those caused by TLB maintenance operations. This event is the sum of the L2D_TLB_RD and L2D_TLB_WR events."
 +    },
 +    {
 +        "ArchStdEvent": "DTLB_WALK",
@@ -2519,12 +2730,66 @@ index 000000000000..fb702391b6c7
 +        "PublicDescription": "Counts number of instruction translation table walks caused by a miss in the L2 TLB and performing at least one memory access. Translation table walks are counted even if the translation ended up taking a translation fault for reasons different than EPD, E0PD and NFD. Note that partial translations that cause a translation table walk are also counted. Also note that this event does not count walks triggered by TLB maintenance operations. This event does not include prefetches."
 +    },
 +    {
++        "ArchStdEvent": "L1D_TLB_REFILL_RD",
++        "PublicDescription": "Counts level 1 data TLB refills caused by memory read operations. If there are multiple misses in the TLB that are resolved by the refill, then this event only counts once. This event counts for refills caused by preload instructions or hardware prefetch accesses. This event counts regardless of whether the miss hits in L2 or results in a translation table walk. This event will not count if the translation table walk results in a fault (such as a translation or access fault), since there is no new translation created for the TLB. This event will not count on an access from an Address Translation (AT) instruction. This event is a subset of the L1D_TLB_REFILL event."
++    },
++    {
++        "ArchStdEvent": "L1D_TLB_REFILL_WR",
++        "PublicDescription": "Counts level 1 data TLB refills caused by data side memory write operations. If there are multiple misses in the TLB that are resolved by the refill, then this event only counts once. This event counts for refills caused by preload instructions or hardware prefetch accesses. This event counts regardless of whether the miss hits in L2 or results in a translation table walk. This event will not count if the table walk results in a fault (such as a translation or access fault), since there is no new translation created for the TLB. This event will not count with an access from an Address Translation (AT) instruction. This event is a subset of the L1D_TLB_REFILL event."
++    },
++    {
++        "ArchStdEvent": "L1D_TLB_RD",
++        "PublicDescription": "Counts level 1 data TLB accesses caused by memory read operations. This event counts whether the access hits or misses in the TLB. This event does not count TLB maintenance operations."
++    },
++    {
++        "ArchStdEvent": "L1D_TLB_WR",
++        "PublicDescription": "Counts any L1 data side TLB accesses caused by memory write operations. This event counts whether the access hits or misses in the TLB. This event does not count TLB maintenance operations."
++    },
++    {
++        "ArchStdEvent": "L2D_TLB_REFILL_RD",
++        "PublicDescription": "Counts level 2 TLB refills caused by memory read operations from both data and instruction fetch except for those caused by TLB maintenance operations or hardware prefetches. This event is a subset of the L2D_TLB_REFILL event."
++    },
++    {
++        "ArchStdEvent": "L2D_TLB_REFILL_WR",
++        "PublicDescription": "Counts level 2 TLB refills caused by memory write operations from both data and instruction fetch except for those caused by TLB maintenance operations. This event is a subset of the L2D_TLB_REFILL event."
++    },
++    {
++        "ArchStdEvent": "L2D_TLB_RD",
++        "PublicDescription": "Counts level 2 TLB accesses caused by memory read operations from both data and instruction fetch except for those caused by TLB maintenance operations. This event is a subset of the L2D_TLB event."
++    },
++    {
++        "ArchStdEvent": "L2D_TLB_WR",
++        "PublicDescription": "Counts level 2 TLB accesses caused by memory write operations from both data and instruction fetch except for those caused by TLB maintenance operations. This event is a subset of the L2D_TLB event."
++    },
++    {
++        "PublicDescription": "Counts the number of L2 Unified TLB refills that occur because of a prefetched read, including hardware and software prefetched reads. It counts both data and instructions.",
++        "EventCode": "0x10F",
++        "EventName": "IMP_MMU_L2_TLB_REFILL_PREFETCH_READ",
++        "BriefDescription": "Level 2 data TLB refill, read, prefetch"
++    },
++    {
 +        "ArchStdEvent": "DTLB_WALK_PERCYC",
 +        "PublicDescription": "Counts the number of data translation table walks in progress per cycle."
 +    },
 +    {
 +        "ArchStdEvent": "ITLB_WALK_PERCYC",
 +        "PublicDescription": "Counts the number of instruction translation table walks in progress per cycle."
++    },
++    {
++        "ArchStdEvent": "L1D_TLB_RW",
++        "PublicDescription": "Counts level 1 data TLB demand accesses caused by memory read or write operations. This event counts whether the access hits or misses in the TLB. This event does not count TLB maintenance operations."
++    },
++    {
++        "ArchStdEvent": "L1I_TLB_RD",
++        "PublicDescription": "Counts level 1 instruction TLB demand accesses whether the access hits or misses in the TLB."
++    },
++    {
++        "ArchStdEvent": "L1D_TLB_PRFM",
++        "PublicDescription": "Counts level 1 data TLB accesses generated by software prefetch or preload memory accesses. Load or store instructions can be broken into multiple memory operations. This event does not count TLB maintenance operations."
++    },
++    {
++        "ArchStdEvent": "L1I_TLB_PRFM",
++        "PublicDescription": "Counts level 1 instruction TLB accesses generated by software preload or prefetch instructions. This event counts whether the access hits or misses in the TLB. This event does not count TLB maintenance operations."
 +    },
 +    {
 +        "ArchStdEvent": "DTLB_HWUPD",
@@ -2559,6 +2824,22 @@ index 000000000000..fb702391b6c7
 +        "PublicDescription": "Counts number of instruction translation table walks caused by a miss in the L2 TLB and yielding a small page. The set of small pages is defined as all pages with a final size lower than 2MB. Translation table walks that end up taking a translation fault are not counted, as the page size would be undefined in that case. In this family, this is equal to ITLB_WALK_PAGE event. Note that partial translations that cause a translation table walk are also counted. Also note that this event does not count walks triggered by TLB maintenance operations."
 +    },
 +    {
++        "ArchStdEvent": "DTLB_WALK_RW",
++        "PublicDescription": "Counts number of demand data translation table walks caused by a miss in the L2 TLB and performing at least one memory access. Translation table walks are counted even if the translation ended up taking a translation fault for reasons different than EPD, E0PD and NFD. Note that partial translations that cause a translation table walk are also counted. Also note that this event does not count walks triggered by TLB maintenance operations."
++    },
++    {
++        "ArchStdEvent": "ITLB_WALK_RD",
++        "PublicDescription": "Counts number of demand instruction translation table walks caused by a miss in the L2 TLB and performing at least one memory access. Translation table walks are counted even if the translation ended up taking a translation fault for reasons different than EPD, E0PD and NFD. Note that partial translations that cause a translation table walk are also counted. Also note that this event does not count walks triggered by TLB maintenance operations."
++    },
++    {
++        "ArchStdEvent": "DTLB_WALK_PRFM",
++        "PublicDescription": "Counts number of software prefetches or preloads generated data translation table walks caused by a miss in the L2 TLB and performing at least one memory access. Translation table walks are counted even if the translation ended up taking a translation fault for reasons different than EPD, E0PD and NFD. Note that partial translations that cause a translation table walk are also counted. Also note that this event does not count walks triggered by TLB maintenance operations."
++    },
++    {
++        "ArchStdEvent": "ITLB_WALK_PRFM",
++        "PublicDescription": "Counts number of software prefetches or preloads generated instruction translation table walks caused by a miss in the L2 TLB and performing at least one memory access. Translation table walks are counted even if the translation ended up taking a translation fault for reasons different than EPD, E0PD and NFD. Note that partial translations that cause a translation table walk are also counted. Also note that this event does not count walks triggered by TLB maintenance operations."
++    },
++    {
 +        "ArchStdEvent": "DTLB_WALK_BLOCK",
 +        "PublicDescription": "Counts number of demand data translation table walks caused by a miss in the L2 TLB and yielding a block descriptor at level 1 or level 2 of the translation. This means that the walk yielded a final size higher than or equal to 2MB. Translation table walks that end up taking a translation fault are not counted, as the page size would be undefined in that case. In this family, this is an alias to DTLB_WALK_LARGE event. Note that partial translations that cause a translation table walk are also counted. Also note that this event counts walks triggered by software preloads, but not walks triggered by hardware prefetchers, and that this event does not count walks triggered by TLB maintenance operations."
 +    },
@@ -2575,20 +2856,16 @@ index 000000000000..fb702391b6c7
 +        "PublicDescription": "Counts number of instruction translation table walks caused by a miss in the L2 TLB and yielding a page descriptor at level 3 of the translation. Translation table walks that end up taking a translation fault are not counted, as the page size would be undefined in that case. In this family, this is equal to ITLB_WALK_SMALL event. Note that partial translations that cause a translation table walk are also counted. Also note that this event does not count walks triggered by TLB maintenance operations."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-pro/trace.json b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/trace.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-premium/trace.json b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/trace.json
 new file mode 100644
-index 000000000000..a09043486cd9
+index 000000000000..98f6fabfebc7
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-pro/trace.json
-@@ -0,0 +1,42 @@
++++ b/tools/perf/pmu-events/arch/arm64/arm/c1-premium/trace.json
+@@ -0,0 +1,38 @@
 +[
 +    {
 +        "ArchStdEvent": "TRB_WRAP",
 +        "PublicDescription": "This event is generated each time the current write pointer is wrapped to the base pointer."
-+    },
-+    {
-+        "ArchStdEvent": "TRB_TRIG",
-+        "PublicDescription": "This event is generated when a Trace Buffer Extension Trigger Event occurs."
 +    },
 +    {
 +        "ArchStdEvent": "TRCEXTOUT0",
@@ -2624,38 +2901,57 @@ index 000000000000..a09043486cd9
 +    }
 +]
 diff --git a/tools/perf/pmu-events/arch/arm64/common-and-microarch.json b/tools/perf/pmu-events/arch/arm64/common-and-microarch.json
-index 168fb1c4fcbe..11ba6eebb9e8 100644
+index 11ba6eebb9e8..7de03c268f13 100644
 --- a/tools/perf/pmu-events/arch/arm64/common-and-microarch.json
 +++ b/tools/perf/pmu-events/arch/arm64/common-and-microarch.json
-@@ -2057,6 +2057,16 @@
-         "EventName": "L2D_CACHE_HIT",
-         "BriefDescription": "Level 2 data cache hit."
+@@ -1562,6 +1562,11 @@
+         "EventName": "L2D_CACHE_REFILL_PRFM",
+         "BriefDescription": "Level 2 data cache refill, software preload"
      },
 +    {
-+        "EventCode": "0x8206",
-+        "EventName": "L3D_CACHE_HIT",
-+        "BriefDescription": "Level 3 data cache hit"
-+    },
-+    {
-+        "EventCode": "0x8207",
-+        "EventName": "LL_CACHE_HIT",
-+        "BriefDescription": "Last level cache hit"
++        "EventCode": "0x814F",
++        "EventName": "L2I_CACHE_REFILL_PRFM",
++        "BriefDescription": "Level 2 instruction cache refill, software preload"
 +    },
      {
-         "EventCode": "0x8208",
+         "EventCode": "0x8150",
+         "EventName": "L3D_CACHE_RW",
+@@ -1907,6 +1912,11 @@
+         "EventName": "DSNP_HIT_FAR_RW",
+         "BriefDescription": "Snoop hit in far cache, demand data access"
+     },
++    {
++        "EventCode": "0x81A4",
++        "EventName": "DSNP_HIT_HWPRF",
++        "BriefDescription": "Snoop hit, hardware data prefetch"
++    },
+     {
+         "EventCode": "0x81B4",
+         "EventName": "DSNP_HIT",
+@@ -2072,6 +2082,11 @@
          "EventName": "L1I_CACHE_HIT_PRFM",
+         "BriefDescription": "Level 1 instruction cache software preload hit"
+     },
++    {
++        "EventCode": "0x8209",
++        "EventName": "L2I_CACHE_HIT_PRFM",
++        "BriefDescription": "Level 2 instruction cache software preload hit"
++    },
+     {
+         "EventCode": "0x820D",
+         "EventName": "L2D_CACHE_HIT_PRFM",
 diff --git a/tools/perf/pmu-events/arch/arm64/mapfile.csv b/tools/perf/pmu-events/arch/arm64/mapfile.csv
-index ca4928a8f8c0..8d7a56a5c424 100644
+index 8d7a56a5c424..6375c60de797 100644
 --- a/tools/perf/pmu-events/arch/arm64/mapfile.csv
 +++ b/tools/perf/pmu-events/arch/arm64/mapfile.csv
-@@ -40,6 +40,7 @@
- 0x00000000410fd840,v1,arm/neoverse-v3,core
- 0x00000000410fd870,v1,arm/neoverse-n3,core
+@@ -42,6 +42,7 @@
  0x00000000410fd8a0,v1,arm/c1-nano,core
-+0x00000000410fd8b0,v1,arm/c1-pro,core
+ 0x00000000410fd8b0,v1,arm/c1-pro,core
  0x00000000410fd8e0,v1,arm/neoverse-n3,core
++0x00000000410fd900,v1,arm/c1-premium,core
  0x00000000420f5160,v1,cavium/thunderx2,core
  0x00000000430f0af0,v1,cavium/thunderx2,core
+ 0x00000000460f0010,v1,fujitsu/a64fx,core
 
 -- 
 2.43.0
