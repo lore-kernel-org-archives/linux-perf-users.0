@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920877;
-	b=DJGyleXLVp6BNQM+jMoRk06AJfXC9cLWntqbpr3d6WhVjSKZ+8+8Tr6pYmR7AGQBIEOf
-	 RdgPK/iqie+45EyuRf2JJ/ZJzkkDCIREJs0S/N4h+FruNYXJ1CF/T7KpDpYdk1dVa9suG
-	 EgkQqZvATImi1JT7MF5ZM1y4EwkwDtjlCV3erQKebIKDleF2e42wljk2Va7mqxcNYbXhf
-	 vRLs5DXEk4hrmdckkVG1k6JN3tyfw2WxCZwPPluK7lnNLtJjjDjbjERhadVUId6Iq/FMu
-	 Y76wn2fI9DJdbmSfSTdUt5kTOBKkjj4zsdmI0nINbfPXfpMD8SmNPshNGG7/jH8Z1iA==
+	t=1796920909;
+	b=jc7FLQJh35VMyHfDtGfbp0xSGnC4/rk56Rc7D9G4A4+e9oeN3DooSPJWo85eV+H1yPBi
+	 g/Vl2nlRBbe9dVNherCuI975zJexRszStAu0KQMaHBaRS+R5r/Rj/Y0MyBYV7iurV9Dye
+	 sYTlDHViPdGfJKCmy3WLT8NhSwnTCbw0Vknt8QmqRuHFhKoIYeF/gjUcuBsWIzSIH6gSl
+	 g8p6l7kRCEkEQSpANI8YFcA70lZ48QSq8fvd4iFwI5QYrnt6L18dQMh29q1ozJImlp3IK
+	 avSGcwP7a11+IYWAJ+vTZVyNaUD2gA+EtNukQRkBrMjgK7ezFK4o8con1KS5DZ4TwUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920877;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920909;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=FyOS9XEifjOHEVcUHapFBaK3lKYhnF4Jm6NSYkC3/yI=;
-	b=QUEML8oWiSXQun9ea4QcoYbEhJR9awVyxoTjDdK7aWBxDSR5fh0ZVYfocdVCgUy66JTt
-	 i/mMIA68HvWBGu7GVwRE+CWw1Zp56Bhne5XJeCUtwmDHWKuo2vFoPAtQZdqpoCOOBpEJG
-	 U4kUF3y+c/PSvk7BdSS7h664+pYRHtQRidJKMVsA9h5dHZ3e9FV3MVGfZWuy5xUYFMg8J
-	 +8U/hoDRn/193EEi9n2as3xPx88JqwZ2U1ynVGjg2Yk+nfEmISjygGFleJFNhMMVTO98j
-	 r4QrL0WoFHMtVzURcEeY/nptHLtANfuAWWiR9RxN/VL5UfBECtJmLxuQfBdqjaccUIA==
+	bh=NWbPZnFDC15uTw1brSPnYAbqZPV9BlxPRoi9xKL53so=;
+	b=D4UG0JE52MFqaUMK7ctwWCla+2vTaDIiE5CS+bv6YD7d4GNhjkRgcXhfgiuLfCS9MQZm
+	 JJd6ZAp2wt/+jppnx9Bndn83JB31zFSeEpQNyjeUJ8IYaMDUdQWRISN0w/t+x/U0yuF7p
+	 8AUWJUEF2P+eFzASOG0YG7Vo3OpqOHBJvkXjcz/nupuH8LWCXULSbNpsnXMTkqBt28Mez
+	 EDaOOHrYmj8nnT412LsO/1CdMPn7PNVnLhN6ujwQr3+V2LxG0ieW+uzcKTFMCoxks8uTV
+	 aW/QrQnnIYOFjCOncIsd79XUI39gzfd20iKZ6zWW4S/uAdpB5y8LAsncU3HZRMujy9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ykuu1rP4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RifkPbIQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4114D606A31A
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 16:41:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8324606A6A2
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 16:41:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ykuu1rP4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B716D1F0092B;
-	Thu, 10 Dec 2026 16:41:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RifkPbIQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B6E91F0092B;
+	Thu, 10 Dec 2026 16:41:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796920876;
-	bh=FyOS9XEifjOHEVcUHapFBaK3lKYhnF4Jm6NSYkC3/yI=;
+	s=k20260515; t=1796920909;
+	bh=NWbPZnFDC15uTw1brSPnYAbqZPV9BlxPRoi9xKL53so=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ykuu1rP4F+ksK5OVMXlLuVXplUp873KKGEKLDwjT+TErryDWfbwB5LJOz/TX53Y/B
-	 cNc5ln9mz1VLiIYpycNPVqKzbxaIbNuPAPb7aAv65+cOWPqfT0ymENOL99XndL5EMu
-	 dzRz5t5Tx7aI315x0xOyXHRyphwZDqp6SGV6YSVlKhjXqGEH9636Hhtn+Lo6uVlECF
-	 ZgRH24WUTpqKv5qnpoUQuCMTJHBh9K7f6mJrUqkvlexTbu5jR426E/O2hyghKY3Yps
-	 jsvR1ZK8YgeA/XaOdSOsA9DQ70LKTwLMiEr3e/eZ1HFm4QdX5Bjyg3cB2q2+BhQzxc
-	 fRuG9Uo4/t6Cg==
-Message-ID: <sashiko-outbox-261628@kernel.org>
+	b=RifkPbIQCWsDlHk3ecdE90Xu2uKMgNlUUvqaUDpgoFyNKGd80sfONqYVa2vpDxw0K
+	 DU1V5IjWnOBQyWNSOEG7uNPgdGzfjAQDYFBJ0Lj5XgID25DaqCBa+vi1VllfuPCppy
+	 /LXcFEzzNkfciZveS58e43qkEg1ZabDjcNFLKRyH6/o994dFo9DsW7xmrj5rFcX1+E
+	 hCGiL0PKLi5vM3VIZgmcjVRF87/9zR/KvIRiFoBhysoI/CEhLQHiB4PbgY2m8Wg96k
+	 iAJh/7LEYrHxxdIAuaoLw0U56SCGKdvdTDO18mS0bMUnivYkYz6UcNgu36l2qh7NNL
+	 phqLG5Sv8sLpw==
+Message-ID: <sashiko-outbox-261637@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 03/35] perf cs-etm: Fix kcore argument in disassembly
- script
+Subject: Re: [PATCH v2 13/35] perf cs-etm: Track sched out events
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Clark" <james.clark@linaro.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261210-james-coresight-jit-v2-3-981dc795deb0@linaro.org>
+In-Reply-To: <20261210-james-coresight-jit-v2-13-981dc795deb0@linaro.org>
 References: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
- <20261210-james-coresight-jit-v2-3-981dc795deb0@linaro.org>
+ <20261210-james-coresight-jit-v2-13-981dc795deb0@linaro.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,57 +60,70 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 16:41:16 +0000
+Date: Thu, 10 Dec 2026 16:41:48 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] perf cs-etm: Bare -k kcore path fails kcore load in
-  TraceDisasm.run()
+- [Medium] perf cs-etm: cs_etm__process_switch_cpu_wide() accepts tid -1
+  on SWITCH_IN
 --
 
-commit aa87314c8cc4d380688e6eae1d2585a61b7ffa2a
+commit ca6e9a73e53828ee0cab9a250e35a321f1ecb674
 Author: James Clark <james.clark@linaro.org>
 
-perf cs-etm: Fix kcore argument in disassembly script
+perf cs-etm: Track sched out events
 
-When -k points to a kcore file, this patch passes the adjacent kallsyms file
-to perf.session() instead of setting vmlinux so perf loads the kcore for
-kernel trace decoding.
+This commit removes the PERF_RECORD_MISC_SWITCH_OUT filter in
+cs_etm__process_switch_cpu_wide() so that switch-in records are also passed
+to cs_etm__associate_tid().
 
-> diff --git a/tools/perf/python/arm-cs-trace-disasm.py b/tools/perf/python=
-/arm-cs-trace-disasm.py
-> index 7cf0af5d27805..cb1c7d3200956 100755
-> --- a/tools/perf/python/arm-cs-trace-disasm.py
-> +++ b/tools/perf/python/arm-cs-trace-disasm.py
-> @@ -381,12 +381,18 @@ class TraceDisasm:
->                  "sample": self.process_event,
->                  "itrace": self.options.itrace,
->              }
-> -            if self.options.vmlinux:
-> +            if self.options.vmlinux and path.basename(self.options.vmlin=
-ux) =3D=3D "kcore":
-> +                # Perf can't load kcore as a vmlinux. Pass the kallsyms =
-next
-> +                # to it instead and Perf will use the kcore for decoding.
-> +                session_kwargs["kallsyms"] =3D path.join(path.dirname(se=
-lf.options.vmlinux),
-> +                                                       "kallsyms")
+> diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
+> index 016629325b3f1..ff6239949066f 100644
+> --- a/tools/perf/util/cs-etm.c
+> +++ b/tools/perf/util/cs-etm.c
+> @@ -3037,16 +3037,6 @@ static int cs_etm__process_itrace_start(struct cs_=
+etm_auxtrace *etm,
+>  static int cs_etm__process_switch_cpu_wide(struct cs_etm_auxtrace *etm,
+>  					   union perf_event *event)
+>  {
+> -	bool out =3D event->header.misc & PERF_RECORD_MISC_SWITCH_OUT;
+> -
+> -	/*
+> -	 * SWITCH_IN events carry the next process to be switched out while
+> -	 * SWITCH_OUT events carry the process to be switched in.  As such
+> -	 * we don't care about IN events.
+> -	 */
+> -	if (!out)
+> -		return 0;
+> -
+>  	return cs_etm__associate_tid(etm, event->context_switch.next_prev_pid,
+>  				     event->context_switch.next_prev_tid);
+>  }
 
-[Severity: Low]
-Can a bare -k kcore argument fail to load kcore here?
+[Severity: Medium]
+Can this corrupt the global tid -1 thread entry in session->machines.host?
 
-When self.options.vmlinux is "kcore" with no directory component,
-path.dirname() returns "" and path.join("", "kallsyms") produces
-"kallsyms".
+When an untraced non-leader thread exits, exit_notify() -> release_task() ->
+__unhash_process() detaches its thread_pid while its thread group stays liv=
+e.
+When do_task_dead() schedules it off, the switch-in record carries the live
+tgid in next_prev_pid and -1 in next_prev_tid from perf_event_pid_type().
 
-In tools/perf/util/symbol.c, filename_from_kallsyms_filename() rejects any
-kallsyms path lacking a '/' via strrchr().  dso__load_kcore() then returns
--EINVAL and falls back to kallsyms-only maps, breaking kernel trace
-decoding.
+Without the PERF_RECORD_MISC_SWITCH_OUT filter, cs_etm__associate_tid()
+passes (pid, -1) to machine__findnew_thread().  Neither thread__init_maps()
+nor machine__update_thread_pid() rejects tid =3D=3D -1, so the tid -1 threa=
+d is
+bound to that pid and given that process's memory maps.
 
-Passing path.abspath(self.options.vmlinux) to path.dirname(), or defaulting
-an empty dirname to ".", would ensure the kallsyms path always has a '/'.
+In per-CPU mode, cs_etm__init_traceid_queue() uses the tid -1 thread when no
+valid context ID has been seen.  Corrupting it causes decoding to read
+userspace instructions from an unrelated process's maps and attributes
+unknown-thread samples to that pid.
+
+Ignoring records with tid =3D=3D -1 or pid =3D=3D -1 in cs_etm__associate_t=
+id()
+would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-james-core=
-sight-jit-v2-0-981dc795deb0@linaro.org?part=3D3
+sight-jit-v2-0-981dc795deb0@linaro.org?part=3D13
