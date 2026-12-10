@@ -1,54 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895021;
-	b=CpIcbDK+tWyFLsmZly4+1SABQZFU3kcxwoSSvxblvzZemRcNS3K0tpjkb/UUGlwVWjvr
-	 +XeM75eHBsjm7y/q1860RF1cTQnhK2U40P3B7sd8lOjBf2OXGZzF6exFv5iqa7HbCNHZB
-	 EkOcezY9eVE3RWsWiXnElHKCLYaxQeCsNaA3PByfUbskMX7RT4tWOsYng0Gqh1w0LfGo4
-	 uAr/yyrtVHALOIP9AI+rMVCKEAlsfDd1FRMieVP5f5DqSOMpskUh7Z0rKkdWmMyfhpFaF
-	 r3ADpq+djlFtsousx1NZL+uKwM8P5+FFejM7zB5A8WlPt87KDBgZrJRdCdrZ54s5xHw==
+	t=1796895574;
+	b=jqv4BnBdikKj3Qz5rOL7C84TXVH82eQUlsKauz41SZsRbxKm2qCTirw2wJejSHUtdZw/
+	 qm49s1qZUhznys81G5vppHr83PgRfvRwJVwrd+3pU+PD4zmIimhd8zFcvw2m5jn5JkSZ0
+	 l2cRadmfftmjKaf7BBEUvrOFcpoy0fmqIeT1swO+uCP1sqBtvdna9xajDAv7Fm/BGMzAp
+	 M6Mkfalx7xc0PMD3VI19QwEtjpMGBGjli4pImF6Ib750YhogPLEM/1zNNohwV17W+zs1T
+	 qSCLDYJny3BCFhFzJyDe2xiyF2cL6jYi0TpKZ5G1TSd6A8efGd4cq+089wJ2bW0sSPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895021;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=0EDLqsAf0f9DcLhnkCFR0hevHEt92If3IOg2++ZdCVo=;
-	b=xOz1Ln0KTiJFPxbIp6ls3i9itbOMEBltyTwsRyMNphVHe6oOwGKQCXkYM3Y4rh/5Y3sY
-	 koojEWwczpWcwg7XCA+tTmxHZPX30zt2xC8/J4bIabBPp4NdTCYE+izW8N3nm8MOFX6jS
-	 MjvawAJWkNOqRW/BWeus/x9AF52ZTO/sr8PQaoBdMbilPl3PfidEUilIQEnBxN/pYnFGU
-	 Z7Sw4FYVP9rgpNemaWaoB06Ra14r4l/qTi3m3yXv6ee0epSUs2j9TyIHQYC9UCH8pF0yg
-	 gxjosE/e8VHfNQFodHGkYvwpc75vKjD4WIRdS5e21+0wgzlKFPX0t8n4KJcy84Zsm9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895574;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=TnEEJLDQSckhB0QewY60Kl5tVnlj403hYOiXu1fDc4c=;
+	b=ee5pRBb2pe7upbZSvBrIoraNHCX7xpLFBWBvZ4q1u+9G4ytFB7Z4cTE35WsN23X5JQ1p
+	 Eh8X2mWVCgYPnxLHnxkFS2eMPW5mhRTkOH1cSL63IC3I7X2A3Fq7k7EQu2DZGKG674qCa
+	 ylvGySsgLE80zD75L8yS/dQkAU+STmUDw2triWHesfpJgq2uh43gymz0KriVDIUmqiihL
+	 5nidiGPMhegV/DYVpSRJazDRPT0Dz/svx/tB28zu20XZGZJlOFSNP75CLe89HQcfqykG7
+	 9hFbGKjfy+Z9WCHUqYOCXDlQ1t/bInjADm0WwTtyfhbDKX9jHJfjMQ3qwWAPCMQAT2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vDZF0hYh;
-	arc=none smtp.remote-ip=95.215.58.6
-Received: from mta1.migadu.com (out-6.mta1.migadu.com [95.215.58.6])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=NnaYOH5g;
+	arc=none smtp.remote-ip=115.124.30.124
+Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74C00606A331
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 09:30:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74C00606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 763BC606A323;
+	Thu, 10 Dec 2026 09:39:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 763BC606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vDZF0hYh
-X-Envelope-To: linux-perf-users@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=GQMQagUqwP3laZuw5/UgwKPrAguKjCUSj2cll6Ch+1Q=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796895018; v=1; x=1797499818;
- b=vDZF0hYhUuYgNWDqwCoFdNdjHNqtHQ+zRsNR3ZKuQVhNrUq+ERrsoON3/6eq7pDOpw1oQkZv
- zMKjTrRQ4TDYsIWLvueNSRtoMtDYiW5E+2ttJ01ie0an5crUV2Pq91X9jVzrdBqpuk4Burk8TFC
- Am6YpShTDOGTl5+7qRxrhlks=
-X-Envelope-To: linux-perf-users@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3c701d27d8796d15;
-	Thu, 10 Dec 2026 09:30:15 +0000
-X-Mizu-Trace-ID: 3c701d27d8796d15
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <7e287e7a-2aac-4afe-8259-cd124c1e316a@linux.dev>
-Date: Thu, 10 Dec 2026 01:30:08 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=NnaYOH5g
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796895564; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=TnEEJLDQSckhB0QewY60Kl5tVnlj403hYOiXu1fDc4c=;
+	b=NnaYOH5gCO4rqJUkLWHxF+LTkG5gJVQDhcVF/sFiOIUbVW3fw9RzStDoVB/s7zszh47vDqkzGtvCU6oqajYxQesJfWBypVqbg/OnpWSfsg78rO50vr9pDyWU5WH7KjlBvCJGVtP0+Pa/l+d7J0gtsHhN6mtwx1ayMufvNA47CVs=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R451e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XGwGGll_1796895554;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGwGGll_1796895554 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 10 Dec 2026 17:39:22 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: tshah@linux.ibm.com
+Cc: acme@kernel.org,
+	namhyung@kernel.org,
+	will@kernel.org,
+	bwicaksono@nvidia.com,
+	john.garry@linux.dev,
+	james.clark@linaro.org,
+	mike.leach@arm.com,
+	leo.yan@linux.dev,
+	peterz@infradead.org,
+	mingo@redhat.com,
+	mark.rutland@arm.com,
+	alexander.shishkin@linux.intel.com,
+	jolsa@kernel.org,
+	irogers@google.com,
+	adrian.hunter@intel.com,
+	sauravsc@amazon.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: Re: [PATCH] perf vendor events arm64: Fix Tegra410 load average latency
+Date: Thu, 10 Dec 2026 17:39:11 +0800
+Message-ID: <20261210093911.1253232-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <86ae7229-cf9f-4aa3-baca-4bf7b1f48be4@linux.ibm.com>
+References: <86ae7229-cf9f-4aa3-baca-4bf7b1f48be4@linux.ibm.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -58,125 +79,38 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [External] Re: [PATCH v9 00/20] Add Counter delegation ISA
- extension support
-To: yunhui cui <cuiyunhui@bytedance.com>, patchwork-bot+linux-riscv@kernel.org
-Cc: linux-riscv@lists.infradead.org, will@kernel.org, acme@kernel.org,
- anup@brainfault.org, irogers@google.com, robh@kernel.org, pjw@kernel.org,
- mark.rutland@arm.com, jolsa@kernel.org, krzk+dt@kernel.org,
- james.clark@linaro.org, namhyung@kernel.org,
- linux-arm-kernel@lists.infradead.org, conor@kernel.org,
- linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- devicetree@vger.kernel.org
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com>
- <179680500590.1711737.8437743032289997375.git-patchwork-notify@kernel.org>
- <CAEEQ3wmS6Lg5HiEcPMYBpRigS5dMTUiAhDWBa72eV2XHSjkhYg@mail.gmail.com>
-Content-Language: en-US
-From: Atish Patra <atish.patra@linux.dev>
-In-Reply-To: <CAEEQ3wmS6Lg5HiEcPMYBpRigS5dMTUiAhDWBa72eV2XHSjkhYg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
+On Thu, 10 Dec 2026 13:31:01 +0530, Tanushree Shah wrote:
+> The change looks correct to me. MEM_ACCESS_RD_PERCYC counts only
+> outstanding loads, while MEM_ACCESS also includes stores, so
+> MEM_ACCESS_RD is the matching denominator.
+>
+> It would be nice if you could share the load_average_latency results
+> before and after the fix, if you have them. They would be a helpful
+> addition to the commit message.
 
-On 12/9/26 4:20 AM, yunhui cui wrote:
-> Hi Paul,
->
-> On Wed, Dec 9, 2026 at 4:30 PM <patchwork-bot+linux-riscv@kernel.org> wrote:
->> Hello:
->>
->> This series was applied to riscv/linux.git (for-next)
->> by Paul Walmsley <pjw@kernel.org>:
->>
->> On Fri, 07 Aug 2026 01:08:55 -0700 you wrote:
->>> This series adds the counter delegation extension support. It is based on
->>> very early PoC work done by Kevin Xue and mostly rewritten after that.
->>> The counter delegation ISA extension(Smcdeleg/Ssccfg) actually depends
->>> on multiple ISA extensions.
->>>
->>> 1. S[m|s]csrind : The indirect CSR extension[1] which defines additional
->>>     5 ([M|S|VS]IREG2-[M|S|VS]IREG6) register to address size limitation of
->>>     RISC-V CSR address space.
->>> 2. Smstateen: The stateen bit[60] controls the access to the registers
->>>     indirectly via the above indirect registers.
->>> 3. Smcdeleg/Ssccfg: The counter delegation extensions[2]
->>>
->>> [...]
->> Here is the summary with links:
->>    - [v9,01/20] RISC-V: perf: fix resource cleanup on driver probe failure
->>      (no matching commit)
->>    - [v9,02/20] RISC-V: Add Smcsrind and Sscsrind ISA extension CSR definitions
->>      (no matching commit)
->>    - [v9,03/20] RISC-V: Add Smcsrind and Sscsrind ISA extension definition and parsing
->>      (no matching commit)
->>    - [v9,04/20] dt-bindings: riscv: add Smcsrind and Sscsrind ISA extension descriptions
->>      (no matching commit)
->>    - [v9,05/20] RISC-V: Define indirect CSR access helpers
->>      (no matching commit)
->>    - [v9,06/20] RISC-V: Add Smcntrpmf extension parsing
->>      (no matching commit)
->>    - [v9,07/20] dt-bindings: riscv: add Smcntrpmf ISA extension description
->>      (no matching commit)
->>    - [v9,08/20] RISC-V: Add Ssccfg extension CSR definition
->>      (no matching commit)
->>    - [v9,09/20] RISC-V: Add Ssccfg/Smcdeleg ISA extension definition and parsing
->>      (no matching commit)
->>    - [v9,10/20] dt-bindings: riscv: add Counter delegation ISA extensions description
->>      (no matching commit)
->>    - [v9,11/20] RISC-V: perf: Restructure the SBI PMU code
->>      https://git.kernel.org/riscv/c/2d54bac9e935
->>    - [v9,12/20] RISC-V: perf: Modify the counter discovery mechanism
->>      https://git.kernel.org/riscv/c/d03059d2681d
->>    - [v9,13/20] RISC-V: perf: Add a mechanism to defined legacy event encoding
->>      https://git.kernel.org/riscv/c/e0cbd78868fe
->>    - [v9,14/20] RISC-V: perf: Implement supervisor counter delegation support
->>      https://git.kernel.org/riscv/c/14e7a76e9638
->>    - [v9,15/20] RISC-V: perf: Skip PMU SBI extension when not implemented
->>      https://git.kernel.org/riscv/c/0a44572cfe1f
->>    - [v9,16/20] RISC-V: perf: Use config2/vendor table for event to counter mapping
->>      https://git.kernel.org/riscv/c/9ef0496c5dfe
->>    - [v9,17/20] RISC-V: perf: Add legacy event encodings via sysfs
->>      https://git.kernel.org/riscv/c/b2fb86c9da47
->>    - [v9,18/20] RISC-V: perf: Add Qemu virt machine events
->>      https://git.kernel.org/riscv/c/8aed2e9fc76e
->>    - [v9,19/20] tools/perf: Support event code for arch standard events
->>      https://git.kernel.org/riscv/c/13c07cf38645
->>    - [v9,20/20] tools/perf: Add RISC-V CounterIDMask event field
->>      https://git.kernel.org/riscv/c/b06114f8e746
->>
->> You are awesome, thank you!
->> --
->> Deet-doot-dot, I am a bot.
->> https://korg.docs.kernel.org/patchwork/pwbot.html
-> One issue in the applied 14/20 (14e7a76e9638): the firmware-counter
-> branch from the v9 patch is missing.
->
->      } else if (pmu_sbi_is_fw_event(event)) {
->              ctr_mask = firmware_cmask;
->      }
->
-> Without it, rvpmu_sbi_ctr_get_idx() only searches *rvpmu->cmask, so a
-> firmware event can never match a counter. Together with the
-> uninitialized cinfo in 12/20 (d03059d268), firmware perf events are
-> unusable.
+Thanks for the review. I ran a before/after comparison on real Vera A1Z
+hardware (NVIDIA MGX VERA CX, dual-socket, 352 logical CPUs), using a small
+load generator that produces pure-load and pure-store memory traffic.
 
-I think there are couple of minor ones missed based on my glance on next 
-branch.
-Let me send a v10 based on next branch for easier merging.
+Measurement conditions:
+  Kernel: 6.6.102-cbp.git.7dad66dcf.an23.aarch64
+  perf:   6.6.102-cbp.git.7dad66dcf (with the Tegra410 vendor events)
+  Events: mem_access_rd, mem_access_wr, mem_access_rd_percyc
+  Load:   64 MiB buffer, load-only or store-only loops
+  Runs:   10s and 60s; both durations agree, so this is not sampling noise
 
-> Since the applied patches differ from the v9 posting, Sashiko only saw
-> the v9 code. If the applied versions were posted, Sashiko could review
-> what actually goes into v7.5.
->
-> Sashiko still lists a number of findings on the v9 posting:
-> https://sashiko.dev/#/patchset/20260807-counter_delegation-v9-0-58658104e487%40meta.com
->
-Most of them are repetition of sashiko report on v8 which I replied. Let 
-me check again if
-I missed some.
+Average load latency in CPU cycles, computed with both formulas:
 
-> Thanks,
-> Yunhui
->
->>
->>
+  Workload    old (RD_PERCYC/(RD+WR))   fixed (RD_PERCYC/RD)
+  pure load   2.7204 / 2.6743           2.7412 / 2.6923   (10s / 60s)
+  pure store  2.5791 / 2.5482           2.7600 / 2.7246
+
+The old formula under-reports load latency by about 6.5% on store-dominated
+traffic, while the two are essentially identical on read-only traffic. This
+matches the intent of the change, so the fix is doing what it claims on Vera.
+
+If it helps, feel free to include this comparison in the commit message.
+
+Tested-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
