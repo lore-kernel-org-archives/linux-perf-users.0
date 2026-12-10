@@ -1,57 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921583;
-	b=dFRglKPnJq1R24HTMEgeTFaeUxFcDrMYQTwlOY61FI5swarmz60ngnuD3glVGhONCSrj
-	 y6jZi1KTr4/dine8efQ9mRkD3mRAioOe8pxXCDfFpzA64SvLl4B5a36EiDzqzEEgsY34K
-	 rjLnwr1wGi88Bw5JtUifUzSxbk/63psZT8+wiS8jXjOUv50TRUBuCQQOq2zkAniEJqKMX
-	 3KT+MfC8v+nJ6HR6uyb7iZH+c0Ev/pnco+333fNbZW0d3er/R6hsN58DJJUgK43dAgJW0
-	 r4bCBsPiFfwiZ14VnYtKJEZkg8AbcD43u6DCfJsq83kNEbN+SYOWbHTcwvOcFFtom5A==
+	t=1796921687;
+	b=FFJMqHWS/Hd9GMpaQWyjUwaLdYQzdjumCuELa0GPku4he6qdgo/gSAAK8x1P8ETrZ0q9
+	 Pw+UVGjFsCtONWhM+GNbdPvjEHyGxjrUK1S0FO9UpSf54AfXmVo/9aGKe7d+GG07pJNHf
+	 byGhB9j6WVmDtL/WfdaYPxC/0SK013PTyz6ontuhzdAIkEueWa3OWyc0vWsq/X0ONyMBk
+	 BwuzmZOAt72zOO393XqGVDAPf7HJH5zf3Iy6ZzewuEf3G8T0wG/iq7jCgucZan8wvhj/X
+	 nMOCtVnRvvY3kPTQz8BwFMRlpQ+RJ7OLt9dQA8sC4k1BjvFWxLp+frFmRkGQO7THrpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921583;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=IkA6Fy+2A4oxBwG6nq9Yiuu2tyLUtzCd5J8jYLEjAS4=;
-	b=xqJB0vhr2Tphn48KPjSLO94XXJ5UuO1b5X4OcX8Zhm5D5YrdSwh2UgLJkjf2tqraUQdP
-	 G0VC+K7r4oGszZvVVR/KLm8ACiGytCr6slPAVWXpwqdzAJa4/d3eh6SXHU5j9VQykHXuD
-	 hLeczs1aidYfl1jt93+oBbpxrqNIM+S2UIwNU0Cn7loehg8497IZXAmhaXqgn6KAbScqT
-	 tCGuUV7ZuQ9r/hK+1VitVAyy7EoW+3PlncvHN+bKeFJ+GLmM1cSIr6TOuo+0nGPE9esjy
-	 CIZxPzgRSFJm9cj/FJLAQamVhGSKQhOSTRr7T5n57wlW6wMVRGhGnh9LKldOoddcmqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921687;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=msOmyV8+wnVhMcbrzMShs3zRJSqcO/fcgNm9J2nMsJk=;
+	b=jzOGvPhzix7vWB1YYhNd3QG9Notm3/nYEtq8AIpEd31Knf3Na6GSKmoXq6Yym4mvQb7d
+	 0YvsAF5HKhqA8eJFeh+oAQL1jdlJ+rVLYdR7Ae3tzMPVEJudwqccpinIBZQSvJXoAucnm
+	 l7ADhNlAsT2XlccsGcFIe2V1B9PIJnCPj6vcz9Hddfzbqq9BLL0QSfd4fw1XykvG7wU0M
+	 3zEUGfr2GtALAjRz4CnkCWqW8xQ3nElTvAJhAn96KZn2U4ehr23RzUAI7Dt94iyI8V7wU
+	 htEhg3hsYpXgjsxGqNHXF03Dc+olFums68hJ1Kmkq4+E/G+cPrtBt+KnR/jEK/y5u9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Yyx/QdzI";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VHawKHQx;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76779606A331
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 16:53:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E106606A31D;
+	Thu, 10 Dec 2026 16:54:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E106606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yyx/QdzI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED3341F00A04;
-	Thu, 10 Dec 2026 16:53:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796921583;
-	bh=IkA6Fy+2A4oxBwG6nq9Yiuu2tyLUtzCd5J8jYLEjAS4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Yyx/QdzI1B73S1MO5ME1CzF3jCNH98JOTNBlFVpG4kSCpljJqGTOqfARn+mc9IYME
-	 U2NMjedF0A1xQeVmPiCJsPrsvcibtUPLM2fKG14G5n8/S6tYin2pjMPKd4XzWHQDw5
-	 HTohLrDyMiaaDwVHw1EeT310+aU6FXb5P2F9wIJjrL8erxEsM11g3zX0Fk7YGqm/z4
-	 OAdKuC2VOTD9lFSG4L3ljZPpWqC5PXrAs/gZZlOCgyC7xEzp3nLKQo7nRAAz28wc6x
-	 wJ/7/nF0BilmVo1fKrscy5J0jwADO3v1E5yplHrX2PfiMV7QFh0ZSQCz0fJbgZq9AB
-	 0+7xh8cuV05Bg==
-Message-ID: <sashiko-outbox-261670@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 35/35] perf test cs-etm: Test decoding with a CPU
- filter
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Clark" <james.clark@linaro.org>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261210-james-coresight-jit-v2-35-981dc795deb0@linaro.org>
-References: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
- <20261210-james-coresight-jit-v2-35-981dc795deb0@linaro.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VHawKHQx
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAE309k3495474;
+	Thu, 10 Dec 2026 16:54:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=msOmyV8+wnVhMcbrz
+	MShs3zRJSqcO/fcgNm9J2nMsJk=; b=VHawKHQxMb84s6EgXMdZLMwDbXlYf5iVg
+	o1mn6xIef3UutT2SggByJCu+0nHFLinjElaqaDGxEYhdnk2ph7XJRLS/c2sVxU47
+	84+sTHWBul4ZBJrsmkKY0rhtmeeGX9fQjHm7vJ6BHoMD8PzQWkWD3IG73ekGx2RR
+	bpsg4k9OMcUvir3OJfhrBz0WTf+8udtOJuModBvHY028dQwhlA3PVK8lpJ6JfQvN
+	Hdkz4r9ou8t/LTpJELdBDdpnllUCLxU6FVLUQ2p6MQdSKxGOJ03OF8SBAQhFzhwS
+	xvAk5bbLu6EtYdKJ7qNxsbGRB11ocAhYBwoyFxi2VduNz6tlKarig==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78upbkd-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 16:54:32 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAGTT9u1052802;
+	Thu, 10 Dec 2026 16:54:32 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jf0j6epfs-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 16:54:31 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BAGsTOE47645070
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 10 Dec 2026 16:54:30 GMT
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D78F758056;
+	Thu, 10 Dec 2026 16:54:29 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C76B258052;
+	Thu, 10 Dec 2026 16:54:26 +0000 (GMT)
+Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
+	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 10 Dec 2026 16:54:26 +0000 (GMT)
+From: Jens Remus <jremus@linux.ibm.com>
+To: Ian Rogers <irogers@google.com>, Josh Poimboeuf <jpoimboe@kernel.org>,
+        Steven Rostedt <rostedt@goodmis.org>
+Cc: Jens Remus <jremus@linux.ibm.com>, linux-kernel@vger.kernel.org,
+        linux-s390@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+        linux-perf-users@vger.kernel.org, Heiko Carstens <hca@linux.ibm.com>,
+        Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Ilya Leoshkevich <iii@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Peter Zijlstra <peterz@infradead.org>,
+        Dylan Hatch <dylanbhatch@google.com>,
+        Arnaldo Carvalho de Melo <acme@kernel.org>,
+        Namhyung Kim <namhyung@kernel.org>, Weinan Liu <wnliu@google.com>,
+        Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+        Arnd Bergmann <arnd@arndb.de>, Indu Bhagat <ibhagatgnu@gmail.com>
+Subject: [RFC PATCH v1 01/10] unwind_user: Drop old_sp and rename new_sp to sp
+Date: Thu, 10 Dec 2026 17:54:22 +0100
+Message-ID: <20261210165420.4052566-13-jremus@linux.ibm.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261210165420.4052566-12-jremus@linux.ibm.com>
+References: <20261210165420.4052566-12-jremus@linux.ibm.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,81 +104,138 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 16:53:02 +0000
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX6BVbYiCr6/rx
+ EOWCPsJxCoJr7fRjjumzaogaHKyppvx857Lj88BEKBjwdUUs4fkWyN2wWv0HTv5FS/Wd2KAzNYe
+ 8iKhGLaiAxEFTFsKR8Hw17GorjcRVND6cPjZOVbiwSlsYf0yMF1OchXcy86IafQABSk7YysNS9p
+ gQE/ueEUrO1+KOfrQBhj8pAbG/EIlfsUPOiH2qBJXDWfDrAhr9kHPAzIF1XzFVb5r//m2sWWAjt
+ w8ehCLTCphF1YEycOB7Qo272blC0jZLH+tvUZYTzF6OKsWkn5xlarpvWuyFv5nIG0gyWn3v0dHq
+ 7avs/XCBGQVeJBv1iczRLqhAXT+8JuS9U3MEumFXUt5jzd4r/ueqn1ZdaOYBYF8PsUFjfWakuVN
+ Z3ytoLXiPyq1rEmMWQVM20z0h5j5aO8Y202j4WExvTnKiBDyPR+7PR7IkQPMrzGYq62D39k9Z9L
+ qci9F4Y98ayPPgAZtKg==
+X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b1ad948 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=mLNrsNOBbRrHRWsDM90A:9
+X-Proofpoint-GUID: 5rdFRqFZ_uGK6AuWr5DDO9vPzd5RWG21
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX9ORQVVjXm4eN
+ AchFsPZ2YT+BSFYbvGBkqh/qpCJsVSQQVWPnWXHZcukgMDsyji07MRNDvFg3nUv+LYlRUSW7LPJ
+ qgfIfvuI4SuZwfCPOjiK9V/TgBmDf4w=
+X-Proofpoint-ORIG-GUID: zbVhaEt57iasrZLJxVmLCek7ALcIMmfd
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1011
+ phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100065
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] perf test: cpu_filter.sh missing root/perf_event_paranoid
-  skip check
-- [Low] perf test: cpu_filter.sh hardcodes CPUs 0 and 1 without topology
-  check
-- [Low] perf test: cpu_filter.sh missing libopencsd feature skip check
---
+unwind_user_next_common() keeps a copy of the SP of the current frame
+in old_sp, while the CFA computation and the stack direction check
+use state->sp directly.  state->sp is only updated at the end of the
+function, so both always hold the same value.  The recovered SP of the
+caller is named new_sp, whereas the recovered RA and FP are named ra
+and fp.
 
-commit 72eb9acf871f1d6ba0834619e6221e16786c3cef
-Author: James Clark <james.clark@linaro.org>
+Use state->sp consistently for the SP of the current frame, drop old_sp,
+and name the recovered SP of the caller sp, like ra and fp.
 
-perf test cs-etm: Test decoding with a CPU filter
+No functional change.
 
-This commit adds a CoreSight shell test that records trace on CPU 0 and
-checks that perf script with -C filters decoded samples to the requested
-CPU.
+Signed-off-by: Jens Remus <jremus@linux.ibm.com>
+---
+ kernel/unwind/user.c | 25 ++++++++++++-------------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
 
-> diff --git a/tools/perf/tests/shell/coresight/cpu_filter.sh b/tools/perf/=
-tests/shell/coresight/cpu_filter.sh
-> new file mode 100755
-> index 0000000000000..5477e9b88f8b1
-> --- /dev/null
-> +++ b/tools/perf/tests/shell/coresight/cpu_filter.sh
-> @@ -0,0 +1,42 @@
-> +#!/bin/bash -e
-> +# CoreSight CPU filter (exclusive)
-> +
-> +# SPDX-License-Identifier: GPL-2.0
-> +
-> +# If CoreSight is not available, skip the test
-> +perf list pmu | grep -q cs_etm || exit 2
+diff --git a/kernel/unwind/user.c b/kernel/unwind/user.c
+index fe4c1726e23a..fd45773002df 100644
+--- a/kernel/unwind/user.c
++++ b/kernel/unwind/user.c
+@@ -55,8 +55,7 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 				   const struct unwind_user_frame *frame,
+ 				   bool signal)
+ {
+-	unsigned long old_sp = state->sp;
+-	unsigned long cfa, new_sp, fp, ra;
++	unsigned long cfa, sp, fp, ra;
+ 
+ 	if (signal && state->nr_signals >= UNWIND_USER_MAX_SIGNALS)
+ 		return -EINVAL;
+@@ -94,22 +93,22 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 	/* Get the caller Stack Pointer (SP) */
+ 	switch (frame->sp_rule) {
+ 	case UNWIND_USER_REG_SAME:
+-		new_sp = cfa;
++		sp = cfa;
+ 		break;
+ 	case UNWIND_USER_REG_VAL_OFFSET:
+-		new_sp = cfa + frame->sp_off;
++		sp = cfa + frame->sp_off;
+ 		break;
+ 	case UNWIND_USER_REG_OFFSET:
+-		if (get_user_word(&new_sp, cfa, frame->sp_off, state->ws))
++		if (get_user_word(&sp, cfa, frame->sp_off, state->ws))
+ 			return -EINVAL;
+ 		break;
+ 	case UNWIND_USER_REG_SP_OFFSET:
+ 		if (!state->sp_valid ||
+-		    get_user_word(&new_sp, old_sp, frame->sp_off, state->ws))
++		    get_user_word(&sp, state->sp, frame->sp_off, state->ws))
+ 			return -EINVAL;
+ 		break;
+ 	case UNWIND_USER_REG_FP_OFFSET:
+-		if (get_user_word(&new_sp, state->fp, frame->sp_off, state->ws))
++		if (get_user_word(&sp, state->fp, frame->sp_off, state->ws))
+ 			return -EINVAL;
+ 		break;
+ 	default:
+@@ -118,13 +117,13 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 
+ 	/* Make sure that stack is not going in wrong direction */
+ 	if (frame->ra_rule == UNWIND_USER_REG_SAME) {
+-		if (!state->ra_valid || (!signal && new_sp < state->sp))
++		if (!state->ra_valid || (!signal && sp < state->sp))
+ 			return -EINVAL;
+-	} else if (!signal && new_sp <= state->sp) {
++	} else if (!signal && sp <= state->sp) {
+ 		return -EINVAL;
+ 	}
+ 
+-	if (!signal && (new_sp & (state->ws - 1)))
++	if (!signal && (sp & (state->ws - 1)))
+ 		return -EINVAL;
+ 
+ 	/* Get the Return Address (RA) */
+@@ -138,7 +137,7 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 		break;
+ 	case UNWIND_USER_REG_SP_OFFSET:
+ 		if (!state->sp_valid ||
+-		    get_user_word(&ra, old_sp, frame->ra_off, state->ws))
++		    get_user_word(&ra, state->sp, frame->ra_off, state->ws))
+ 			return -EINVAL;
+ 		break;
+ 	case UNWIND_USER_REG_FP_OFFSET:
+@@ -173,7 +172,7 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 		break;
+ 	case UNWIND_USER_REG_SP_OFFSET:
+ 		if (!state->sp_valid ||
+-		    get_user_word(&fp, old_sp, frame->fp_off, state->ws))
++		    get_user_word(&fp, state->sp, frame->fp_off, state->ws))
+ 			return -EINVAL;
+ 		break;
+ 	case UNWIND_USER_REG_UNDEFINED:
+@@ -184,7 +183,7 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 	}
+ 
+ 	state->ip = ra;
+-	state->sp = new_sp;
++	state->sp = sp;
+ 	state->fp = fp;
+ 	if (signal)
+ 		state->nr_signals++;
+-- 
+2.53.0
 
-[Severity: Low]
-Should this also check that perf was built with libopencsd support before
-running the decode step?
-
-libopencsd is opt-in via CORESIGHT=3D1, while perf list pmu and perf record
-still succeed on CoreSight hardware without it.  In that default build,
-perf script hits the stub cs_etm__process_auxtrace_info_full() and fails
-under set -e instead of skipping with exit 2.  Checking perf check feature
--q libopencsd || exit 2, as in coresight_exception.sh, would skip cleanly.
-
-[ ... ]
-
-> +echo "Recording..."
-> +taskset --cpu-list 0 perf record -o "$tmpdir/data" -C 0 -e cs_etm//u -- \
-> +	true > /dev/null 2>&1
-
-[Severity: Medium]
-Does this need a privilege check to skip with exit 2 when run without root
-or CAP_PERFMON?
-
-Passing -C 0 opens a CPU-wide event (pid =3D -1), which perf_allow_cpu()
-rejects with -EACCES under the default kernel.perf_event_paranoid =3D 2.
-Because set -e is enabled, an unprivileged perf test run fails here
-instead of skipping as sibling tests like context_switch_thread.sh do.
-
-> +
-> +# Only CPU 0 has trace, so -C 1 filters out every buffer
-> +echo "Decoding CPU 1..."
-> +perf script -i "$tmpdir/data" -C 1 -F cpu > "$tmpdir/cpu1"
-
-[Severity: Low]
-Can this fail instead of skipping on systems with only one CPU or where
-CPU 0 is unavailable?
-
-On a single-CPU system, perf_session__cpu_bitmap() rejects -C 1 because
-nr_cpus_avail is 1, causing perf script to abort under set -e rather than
-exiting 2.  Likewise, recording fails if CPU 0 is offline, excluded by
-cpuset, or has no ETM device, unless the test selects available CPUs or
-skips.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-james-core=
-sight-jit-v2-0-981dc795deb0@linaro.org?part=3D35
