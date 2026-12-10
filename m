@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913080;
-	b=MlSCMR6mP6Z0N0I1ft6fREo1BoctpJ8/n0FnOPr0KU1PuKkLcv7uJ3Feulb5Zk47qcH+
-	 CgwrwBSr9vkh0f2BBMEt6Ro29ZdTIRK/DO1b+l+Nb0fs29kn47pKNHztt9FWVZLnG8A8X
-	 JOow49k/7vNsmQP4CLzcLLhGCIUbcv5m+xEcZ5MOJEGBSZxNLTkeKDXiPnmkcEY+z9nW+
-	 wjZGBsEbtPRhJ8H4jZ9rhKDw77vstfoU4Iu1iPrwdhpvDNdnoziXDwhiWcPKPU5fM6/cN
-	 4LmJy3D+CybV1t22WD8Y5ymAnEcl306ggY7u594N7k014L8d5Ds/DbAd9wuCuUGH6XA==
+	t=1796913075;
+	b=X0U5j3TvwA5TEOppzDR8baMau3YMOMbPpfDSAJFVpPnb+D9/BCUJPH/I7C+V7+IiEUpu
+	 V/MDNyNkqyq5GznRAcZ2tNU5XIAT+UGXAPIQIpuVlYDAOBTsyADVo68yBlH06y4BbsV0g
+	 +eUkRWSD2dLM2rYPBwiRz64JTO7KIdI7GRQInJjxzkpXSi0ekPwvHVglSGSOKLM98Fpf0
+	 2hQ80rb22Gs9Qs2tt2vHjns68M+ITbEAz5gThglMvjKKXoKwSuwwRV8xywcN6jMQ5ug1o
+	 lOYFO9hEg49pUNimPXbN0DMRuAgKWnXHIYBnZq7SX1mt0VUSt9EEBi36YOxGjTkO8LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913080;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913075;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=AFF4Vub4foKA2Ok6mbbs6ireIvwuU8kw2DSXPyGrMeI=;
-	b=a3bIai2x5hRUOFqEEi9MwDGCunRBsIp1kMFvSH60LKpvsitscv4qTj854yt4Oa+BD+I1
-	 f+u6mAA7retmx7HtQ7nEMo391r7WR5kP3s6MvlMFq63ejaUBAiDPKCVisU5zkwqaPHcHN
-	 GU5OEZzW3l9dkDlyxccSAYE8WwOdY5F1MCbgdfN9mjM1aFIqTK3Vh9UzqjRpi0urd/gF1
-	 4a2SpuuBKWC2jVRRiV5iMiaqkMRIh73UAaHmnvTzjs1LsgGHfJ7Q3sR+YDj7UqF9B4qIm
-	 nc6Bx7Mpvt1hckN9qjIWTtgP5FBcZHgsQcwPBCbtECl2Vu7sqw/fl7Yk+deWnGnB0zQ==
+	bh=iVZVV5i7/rzPLfeRrUEOJEGifhm5XtF8Rrx6Otht7NM=;
+	b=LdK8RmQcgytdSBg+PAZvEire8Rb9Gb/QXe8oISYqI3bKK6yoFaufTFn26f0jVvxiobTw
+	 0MGh6Zu81ARVLlKnqXsLdETsusDUkbl9tya7FWIbivZ2FOorFLOdd0wcIHDDjf0cUxyKA
+	 t2EuUVmqh9cmRjnEFyOIWW/hD6sFZPwisd8pyfVvUBICVhWYinKoghfCT7zFbiqn+53cU
+	 0Xe1nPo0zVy2/8is04z8jpALFYPE5bWVzP3Rcgnl9xc4W4qC5aLgfr4lkdNIUZgg7r0Gx
+	 pT6mlQ9f1ty+1hXlqynQcT1MhkE+9hl/gQD1V/JysBbGcP7Rkm8Snip/cetRuNbg+Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=2Wt0rxxL;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OIVFJaJC;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="zTiwez/I";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OTjBXMrn;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0475606A327;
-	Thu, 10 Dec 2026 14:31:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0475606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3400606A680;
+	Thu, 10 Dec 2026 14:31:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3400606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=2Wt0rxxL;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OIVFJaJC
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=zTiwez/I;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OTjBXMrn
 From: Nam Cao <namcao@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796913077;
+	s=2020; t=1796913073;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=AFF4Vub4foKA2Ok6mbbs6ireIvwuU8kw2DSXPyGrMeI=;
-	b=2Wt0rxxLV+I0k8hYPi4tcBmqOcmwRrffRxNgJi4+j2hwoLYGLexStyn9fFwiablVLeVnIz
-	mxAluvrP6eXqN+5SWv7z1jy0VtsGj5tMFnU2bsc8RNICwg/Hd1FoI9RtbABciCZKulcL/d
-	n3fWarsvUJR9mHFuhMKSV8xDfLpTtZhl+0X5XO1PUSbHqzPoHIT4Bv7gqyXWb/dAHC044W
-	PNXY/ERCjwIC0JmvioViA7Tbayr8JP2aRkJaclCkJgXOaDEF0Zh8j1xHutZTq8y7VHJDe5
-	2aAYo754gPWZFB+EXox7hK4kxI1Mm2xQdWgUWNzHaX6PYXzZ2HhWoB2cjIjycQ==
+	bh=iVZVV5i7/rzPLfeRrUEOJEGifhm5XtF8Rrx6Otht7NM=;
+	b=zTiwez/ILiLPKFg7XyoMp8IwQUH9Nf+XN8N8DYITJtEGlu5p5qqA4oV1Eq5O6moel7wx/H
+	i4yUuEOK1uoYh1rW2erK/Yn88wdem+oAZdmddAkYIee/Fd3y+ckKPhC3PkSM6QU8zkVFdP
+	sKEh9n1yTgMpi5SCOLA9JN/B2aPff9kVLY3alXdxmnqlTU/j+iAIijlRLYkySuEI7k0sp6
+	mJKhFX5Kixbq9+IL59JGgBORzAAo+gLzwlY71rE/MAaHKFFVcsZ07CWvQeucGbEvBkDaGF
+	uq18bxQxcRGWBEHEjYRo+UlDqQTbIykdBBDdm5Lr5ofnzPRzrIcazUYv8c5VcQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796913077;
+	s=2020e; t=1796913073;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=AFF4Vub4foKA2Ok6mbbs6ireIvwuU8kw2DSXPyGrMeI=;
-	b=OIVFJaJCXO5lM9s3W92B3VF8tPpvUqHQm4ZcKwFTk4gw4nAlEt2pPbHpNnY8nW+pkVBKpo
-	sT3iXdGtcMt851BA==
+	bh=iVZVV5i7/rzPLfeRrUEOJEGifhm5XtF8Rrx6Otht7NM=;
+	b=OTjBXMrnSb4F8RVfhMuge5kVKGBYz+k0pCRtz8hIeMqxfKr6xjyR8EdaRy23b5T2FlpNSo
+	AEclq5tsU9ypjYAQ==
 To: Steven Rostedt <rostedt@goodmis.org>,
 	Masami Hiramatsu <mhiramat@kernel.org>,
 	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
@@ -81,10 +81,11 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
 	Justinien Bouron <jbouron@amazon.com>,
 	Nam Cao <namcao@linutronix.de>,
-	Balbir Singh <balbirs@nvidia.com>
-Subject: [PATCH v2 4/4] mm: Generalize page fault trace points
-Date: Thu, 10 Dec 2026 15:31:02 +0100
-Message-ID: <3b14a1e19d418ecbb9ffe01c45f7b638bf374727.1796911662.git.namcao@linutronix.de>
+	Russell King <linux@armlinux.org.uk>,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v2 2/4] ARM: Pass unmasked fault address to handle_mm_fault()
+Date: Thu, 10 Dec 2026 15:31:00 +0100
+Message-ID: <4ce48b881d7730ba98140085dbd6cbae4b8ed5df.1796911662.git.namcao@linutronix.de>
 In-Reply-To: <cover.1796911662.git.namcao@linutronix.de>
 References: <cover.1796911662.git.namcao@linutronix.de>
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -98,128 +99,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-The page fault trace points are only implemented for x86 and riscv.
-However, there is some interest in adding this for arm64 as well.
+It is not necessary to pass the masked address to handle_mm_fault(). None
+of the other architectures do that.
 
-Instead of repeating the same code for each architectures, move these trace
-points into mm_account_fault() and make them available for all
-architectures.
+More importantly, this causes imprecise addresses to be passed to
+mm_account_fault(), causing PERF_COUNT_SW_PAGE_FAULTS_[MAJ|MIN] to report
+the wrong addresses.
 
-This slightly changes the tracepoints' semantic. For instance, before, the
-tracepoints are also triggered on erroneous faults; now they are only
-triggered for successfully-resolved faults. But it is unlikely that anyone
-cares about that.
+Pass the unmasked address to handle_mm_fault().
 
-This also changes the tracepoints' "error_code" argument from the
-architecture-specific error codes into the generic fault flags, which
-should still capture all the interesting information.
-
-Link: https://lore.kernel.org/lkml/20251013035532.1793181-1-balbirs@nvidia.=
-com/
-Link: https://lore.kernel.org/lkml/20260902115216.49158-1-jbouron@amazon.co=
-m/
-Acked-by: Balbir Singh <balbirs@nvidia.com>
-Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Signed-off-by: Nam Cao <namcao@linutronix.de>
 ---
-v2: add extra info in commit description
+Cc: Russell King <linux@armlinux.org.uk>
+Cc: linux-arm-kernel@lists.infradead.org
 ---
- arch/riscv/mm/fault.c |  8 --------
- arch/x86/mm/fault.c   | 15 ---------------
- mm/memory.c           |  9 +++++++++
- 3 files changed, 9 insertions(+), 23 deletions(-)
+v2: new patch
+---
+ arch/arm/mm/fault.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/riscv/mm/fault.c b/arch/riscv/mm/fault.c
-index 83fc2e93ca48..aac99d23e86e 100644
---- a/arch/riscv/mm/fault.c
-+++ b/arch/riscv/mm/fault.c
-@@ -19,9 +19,6 @@
- #include <asm/ptrace.h>
- #include <asm/tlbflush.h>
+diff --git a/arch/arm/mm/fault.c b/arch/arm/mm/fault.c
+index 19575a1afa31..e5ded01033d5 100644
+--- a/arch/arm/mm/fault.c
++++ b/arch/arm/mm/fault.c
+@@ -446,7 +446,7 @@ do_page_fault(unsigned long addr, unsigned int fsr, str=
+uct pt_regs *regs)
+ 		goto bad_area;
+ 	}
 =20
--#define CREATE_TRACE_POINTS
--#include <trace/events/exceptions.h>
--
- #include "../kernel/head.h"
+-	fault =3D handle_mm_fault(vma, addr & PAGE_MASK, flags, regs);
++	fault =3D handle_mm_fault(vma, addr, flags, regs);
 =20
- static void show_pte(unsigned long addr)
-@@ -293,11 +290,6 @@ void handle_page_fault(struct pt_regs *regs)
- 	if (kprobe_page_fault(regs, cause))
- 		return;
-=20
--	if (user_mode(regs))
--		trace_page_fault_user(addr, regs, cause);
--	else
--		trace_page_fault_kernel(addr, regs, cause);
--
- 	/*
- 	 * Fault-in kernel-space virtual memory on-demand.
- 	 * The 'reference' page table is init_mm.pgd.
-diff --git a/arch/x86/mm/fault.c b/arch/x86/mm/fault.c
-index 6e769477bf4d..a6cda486ee15 100644
---- a/arch/x86/mm/fault.c
-+++ b/arch/x86/mm/fault.c
-@@ -36,9 +36,6 @@
- #include <asm/fred.h>
- #include <asm/sev.h>			/* snp_dump_hva_rmpentry()	*/
-=20
--#define CREATE_TRACE_POINTS
--#include <trace/events/exceptions.h>
--
- /*
-  * Returns 0 if mmiotrace is disabled, or if the fault is not
-  * handled by mmiotrace:
-@@ -1454,22 +1451,10 @@ void do_user_addr_fault(struct pt_regs *regs,
- }
- NOKPROBE_SYMBOL(do_user_addr_fault);
-=20
--static __always_inline void
--trace_page_fault_entries(struct pt_regs *regs, unsigned long error_code,
--			 unsigned long address)
--{
--	if (user_mode(regs))
--		trace_page_fault_user(address, regs, error_code);
--	else
--		trace_page_fault_kernel(address, regs, error_code);
--}
--
- static __always_inline void
- handle_page_fault(struct pt_regs *regs, unsigned long error_code,
- 			      unsigned long address)
- {
--	trace_page_fault_entries(regs, error_code, address);
--
- 	if (unlikely(kmmio_fault(regs, address)))
- 		return;
-=20
-diff --git a/mm/memory.c b/mm/memory.c
-index 381cf1978d11..4a6a82ac38de 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -81,6 +81,10 @@
-=20
- #include <trace/events/kmem.h>
-=20
-+#define CREATE_TRACE_POINTS
-+#include <trace/events/exceptions.h>
-+#undef CREATE_TRACE_POINTS
-+
- #include <asm/io.h>
- #include <asm/mmu_context.h>
- #include <asm/tlb.h>
-@@ -6904,6 +6908,11 @@ static inline void mm_account_fault(struct mm_struct=
- *mm, struct pt_regs *regs,
- 	if (!regs)
- 		return;
-=20
-+	if (user_mode(regs))
-+		trace_page_fault_user(address, regs, flags);
-+	else
-+		trace_page_fault_kernel(address, regs, flags);
-+
- 	perf_sw_event(PERF_COUNT_SW_PAGE_FAULTS, 1, regs, address);
-=20
- 	if (major)
+ 	/* If we need to retry but a fatal signal is pending, handle the
+ 	 * signal first. We do not need to release the mmap_lock because
 --=20
 2.47.3
 
