@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917147;
-	b=EbcbOrpbfIMM/NGLU8ICMqZhgTgAcI4Wk8J2KzSmL5jEqE6/J/o6lJ5wZZmfb+oXXIkt
-	 vmalmMFBOuQ5wowBnXnqdVa+cCnXbaIS6VT+CK4tJVAP11SovOLHwlwrVTBFiEfAPHuLZ
-	 5QRtILoAVGwGYiy+eWsq8SQQP7MZxjct3esX8tOKJyuHVorDQGPsFR0XKorMp0KDgj2gi
-	 QH1PqqQcJ0E21NU25UuK7UBWKP3K73pfddtIwax2rlz4nhf1UfjR5WWaBI9bH1uDr54YB
-	 b6x4kT7b7yBeWWa8kb/PzfBjxbOzKIHFdN2U5AKBpKoF9/gl+ZW0TPfrpcpGHSVi2zQ==
+	t=1796917149;
+	b=udsiCHR8lu/PL85G4oi1j786iMC5iBzABUlERtOVAPjYgnJFGxZyDJ1qmta+qihK5Nk6
+	 KlzOqQ5W+nJdBaQdI+U8I9f2krwNRv9bcbb56J0IlCQvsBhoHhILq8umHKkzzJN76bcPk
+	 n8N8d37RRK8PlwIl5nGP5zda7Nxx4p43jEJyH3b6oZKPB5quLAdu6IoGiVF9jbXFGATWj
+	 X4IWZgIi/cLaWRniaLM1r3AG31bcsM0J7QoCQ+f4bzKJi5UDNRQdfrxqLJZlKvBxmZ/Et
+	 SHQvjrZQP8TVgRBuZyfs6QK3VeVlH9UIQUrKtSijdXCBWAteSVKy0CIwXbnWBhH9r9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917147;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917149;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=3JBhvvbX0QrVNSJPf+t43HJW47oVZ5NOxb/QprVlbIs=;
-	b=hBxU/Ov+Gm6Tf1U53n3Md71wMTgdOcby7PoH89lUAKvKyNXmZxo8t5uZXW4H0T7FgRj2
-	 0tJe9jli1wvH5diDwrr6eFaQV3ZpVp1K57mESf3LNmdl/vql51tlZAdGEasBznp7wU0kU
-	 7qMnIsJ7eBG7YIeIb6CZjaIklTX4eQ/E0C150TNBkoLwXDKtJ+bqBAGdTZvTpVDaWv1Yt
-	 Vf27zW1O4EkjDnQ2gKyGO+q6kxpNxzLFvWGWfKaz3HL5K5i77VpSvCOLhHwFCGIj9NRqv
-	 9abYXny5wT5mREvwk0NUO0eJxRZ9MmY8MJYL7syXBwhlzUuGZWgKzfcLGkFrmq5107w==
+	bh=S7eaaNIXXDGXmw4EtqWXJQR/DfrtHS9t+uX1rHh7MKQ=;
+	b=5a3zr2P4Fqm/b/RqTrZfUFcpmLfD9jv5nCpWcSDoX49DD99Ei84o+XmxD+JYyNBZpA/p
+	 0GzBMQTCuwu1SpcaiKzYb9aSKsZTlIToVIlAG6UgXHaRX326o6qrkG89zVSRTw68nXVxU
+	 /at5Gt3MhnDl5DL/1Ntwh8onnYlOP3GaEnfSnpdOl6RI6QwlEBPuCY/0A5bBVjLLPXyY8
+	 Ejfjpem4cuCdmwqDj3KWEZZzER8n0QyKrc4gkJw36sflk1gs2IYcf72rQhz5i0wC34Ani
+	 NXFIvvoDUcgmap+qaT0ctAAqMOvB4UlCaNA3LBYXTkv9u/A4WOGrWZXzemxtj8e+t6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MfDv4OuH;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Fh98IdTl;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F0C606A6AB
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 15:39:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4F0C606A6AB
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56CA460A5BC4
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 15:39:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56CA460A5BC4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MfDv4OuH
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc0b273d2dso18084075e9.3
-        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 07:39:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Fh98IdTl
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso1723566f8f.3
+        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 07:39:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796917144; x=1797521944; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796917146; x=1797521946; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3JBhvvbX0QrVNSJPf+t43HJW47oVZ5NOxb/QprVlbIs=;
-        b=MfDv4OuHzq6uHXjA1iV9Jt3AFOupKrgZJOMzJEAIHCsCgQYoqmoxWqRwy+6dEPYqaL
-         qIP4RhfkzD3GneyeZ72Fg6sETNPDiT2btSvptjSnPo3vCHUXowHw71g/kuiX/9W5ip1z
-         NSqBgQyKuy6++AlGloZbGWd0EhHGVvUXNcSjOkydfilOMMnLc1UxtKYWcMldUa/Xa2Mz
-         w1+CuccIauyncbkp0c83arK9Lrfq+8TX84XqaEAldNZ6XmHBVcFpRU/fsW662fCZT1iU
-         P7DOcgq+n48LvT2VH3ndvCqy/WqzwmLKl/0UrNtbWLqIMX5t0MrVcfBfpRSsU3FnDsjw
-         OsLw==
+        bh=S7eaaNIXXDGXmw4EtqWXJQR/DfrtHS9t+uX1rHh7MKQ=;
+        b=Fh98IdTlfcTK3EBijEJ06rHrki/p8o22Id1QxdyvUJQqWQamsH/A381mOvehG4IFdx
+         /1VkUVQ5Fecuc0XwdlmdugJPCp5eiUMmeahG1aialf1Y9kExzqRaihjxvJbMUB7qpGII
+         Uic3YHBYWNZWyxuG261U284wkscKQK9T/PMUEFRXBdUB89cyAh1oyM8yYRlv4R+fkPtU
+         wcYCwu9l0a8sBJBpKXZ0WiPvRZa3Mi+dkabLQsfiC1ROs9g0YEPbfWhpg3hm98u6Nd8g
+         7A3kvss6+h4y5KVD/UVUa39cU7+tw1TqIiQ/i8gHx0Ir2zhKMryCbUAhTezAW6YQ4i5L
+         JUyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796917144; x=1797521944;
+        d=1e100.net; s=20260707; t=1796917146; x=1797521946;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3JBhvvbX0QrVNSJPf+t43HJW47oVZ5NOxb/QprVlbIs=;
-        b=tYxlYRMU55KJ87lJm+xS+ZKqRhGL5GcV/2dM6GjXQAWfHaBOvx3FrsWYQ+Ir3Xy8mf
-         3Cm9XN/1jTHs0Im9aT8GJi+TzHfXlM4buXsLwtioKgZNNueFwis0jJmKT7NMFvqMjtLX
-         5nEjVJf369TRJjp4zrfTcafJmjrKcnkptI9Tx9A2HcW7hRghWfVWyyOXqwYqS2mgR9Vd
-         D7K5PCH9GKWrfox+qfZ495S9W2NPirHCbfG7EGDzxgCUsoP0JJHuC7Ba217x1Wer/wQ7
-         itin4Xo20arm5O4nIphU/c3hsLqqZiKOLdKlhkYI8woylxVDo5HULE9PqObEAWunJRM7
-         gxcQ==
-X-Gm-Message-State: APuU4Z8HAafOBmZVV7tzEYR6YRMCDgqxkKhbu7W7/Mbvk53B+8/YkgXq
-	CHImAN6HwkA0SVN2MOeTlrOWeQrIqz45SD/zBzLmjZM4Iq3HLEOx1Oj/x8Ony2MUXTY=
-X-Gm-Gg: AZFdTZdnwVC1UTZzg5SYsW8WgWaRrVsTT7SyDLri28myo8vPbJjYpbsMMelQrKchA0E
-	mnc66UMGM9vYLHuDnpHWRr/FSxqZcQCjKbc4v/DF7oHtW73Khau8K+IZDWtQu7L/CfrWgbATC9m
-	Db2OTbsDR0LjyRXQO8+XhzrVNzfJ+WxyLZIFrBmwJ6dTfz+ga3CY90yZ8MWjQJRWxp6PXVsvMC3
-	O7HG1KTveMR6shuKhl5EE4pvTYQDFxMUaPQXL4KTY2ypNaV/C1m+H87qeHy/Is7akixJ5+lO0MP
-	SqDJpGM0SCJky6eFzuB+871x2K+bNDa+jPy2HnoiH60iv28dgJhOzeEN0tZCNwTHgVFmcQi36LV
-	39UxkUoJQVidEiZZaL03GQmyIG4NqZEYQC5ntxxVEIHqSn6Be8ZW78sl1o7XsyMY0gX3RERtDL/
-	4KS0iRHNXeCSHX7ZvP1RTT3IL4U3yrI0ukL+/Z6C/B24PXQg2ZcCDazT7rggFODtLLnlDO/0joA
-	8mpYny7XlqhtrBsbUHiwEa0tIOrDL4qjUIa2EX8+jqdqZMHEgWpwGd6Y/YhP6UQBF89eCtHr7od
-	qUz+w2R/MvNMmYe3yp6gDD4gIfJYjXJY
-X-Received: by 2002:a05:600c:3acf:b0:4ab:cc03:7f60 with SMTP id 5b1f17b1804b1-4bc0ed48425mr112019005e9.18.1796917141913;
-        Thu, 10 Dec 2026 07:39:01 -0800 (PST)
+        bh=S7eaaNIXXDGXmw4EtqWXJQR/DfrtHS9t+uX1rHh7MKQ=;
+        b=mKj0bChzLxbLohvNHO3GZfgP6NqQWs1N1awe5sBSvhy+AkfKnfZOzaALiSquiMjMcm
+         p4J/l7QTxK+2EdIBMKbXp+N0g6/eSxdyImkZ+Oi/Q/AFAkaRsL9HP3YYf2ncDvcimRpz
+         tnV5WjurxDsu7PnXJtz5avVwLhv5jsy4QXIXYbKq6pcysElO9sG9Juk1w1d5AOlQpl3V
+         EZopIuTHdjxlR0siEFuzGmXU7A5kyUs4yRPqQ/7lWmdGx+65Yp4RNUhzteIaCiv9xwFp
+         cRhGKdZERD/hMe4lAvMmXk2e1KkYZOZ6qL7vcjZfuVGV4Ie1qIK+TEKue9LQ5El/jFi8
+         Wdjw==
+X-Gm-Message-State: AB4q+uFsBpZRdlW47f923t6VTKbROasSsOdm60yUbMQC8nhdbG77yIgx
+	1822/pdVJEiTdI7nglkak5whts+dvw0x6JcAVlrjeRmDBK6BaqFaHKpkd+jCr3MN21U=
+X-Gm-Gg: AZFdTZenrVd/VJfsX0w9ly0YkfvYVuFEF/sie6+5kwv1C+9pA58rC8owYUNMb8V6DEH
+	bkY5IFltvtlnfs06wok2QJ8qrc8sg/uXnQp3U+dD+ohFOcWE1ivjDENkVdqCdzI6Vxfh1GvXbPR
+	26HUHgGUNfawfb8U5NG897YX3hwnnFreyppgKjJ/1WA7o6ZjVDRDzqKf3BnbgvaUztfzGhwA3u3
+	eq6Tr5Bn/caYRCpHDFu0uTalCaQiK3NR+ykqIM3OVH3dPzX0h3bldH1iQKc2xtvhaomL2NDoKI2
+	vpL2t2UIUKtktAA00peb8/3w+ieN4XAfjTS81U4xzqsRRezYQFkTjFflSro6hP4/wGf4UjnBlV7
+	7Fkag+W9ztw5McvOdzFBEp5LFDYomu5LZGFMaLFJV3pXkQ+f1haggbtprnkaINxj14yR374Xkun
+	IyGqJaUnyL36VXxexPkbgmmJNLsQBJ9vhnCJmhVWYB6LvYKPiL8FHfgi4zqMpc8pReIbED7c/jg
+	cTUt1Cd8zA+Br3JKLY27CqZSq2hl5LgDQDVVQrvlD6NaiD7dPxyq6RoaaBys67rS1Or/ym1rql8
+	8sSOyo1DxxY66wxTn2RV0SJOAtBDznUz
+X-Received: by 2002:a05:6000:290c:b0:4aa:874c:a1c7 with SMTP id ffacd0b85a97d-4e04aa15cafmr10440463f8f.43.1796917143191;
+        Thu, 10 Dec 2026 07:39:03 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca6c2bsm14372511f8f.5.2026.12.10.07.39.00
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca6c2bsm14372511f8f.5.2026.12.10.07.39.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:39:01 -0800 (PST)
+        Thu, 10 Dec 2026 07:39:02 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Thu, 10 Dec 2026 15:38:41 +0000
-Subject: [PATCH 12/13] perf vendor events arm64: Add C1-Ultra events and
+Date: Thu, 10 Dec 2026 15:38:42 +0000
+Subject: [PATCH 13/13] perf vendor events arm64: Add C2-Ultra events and
  metrics
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -93,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-james-perf-c1-events-v1-12-cd73d5864fa1@linaro.org>
+Message-Id: <20261210-james-perf-c1-events-v1-13-cd73d5864fa1@linaro.org>
 References: <20261210-james-perf-c1-events-v1-0-cd73d5864fa1@linaro.org>
 In-Reply-To: <20261210-james-perf-c1-events-v1-0-cd73d5864fa1@linaro.org>
 To: Leo Yan <leo.yan@arm.com>, John Garry <john.garry@linux.dev>, 
@@ -110,43 +110,44 @@ X-Mailer: b4 0.16.0
 Using the scripts at:
 https://gitlab.arm.com/telemetry-solution/telemetry-solution/
 
-Generate perf json for c1-ultra using the following command:
+Generate perf json for c2-ultra using the following command:
 ```
 $ telemetry-solution/tools/perf_json_generator/generate.py \
   tools/perf/ --telemetry-files \
-  telemetry-solution/data/pmu/cpu/specifications/lumex/arm_c1_ultra_r0p0_pmu.json
+  telemetry-solution/data/pmu/cpu/specifications/css_mobile_2/arm_c2_ultra_r0p0_pmu.json
 ```
 
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- .../pmu-events/arch/arm64/arm/c1-ultra/bus.json    |   34 +
- .../arch/arm64/arm/c1-ultra/coherency.json         |   14 +
- .../arch/arm64/arm/c1-ultra/cpu_debug.json         |   44 +
- .../arch/arm64/arm/c1-ultra/exception.json         |   62 ++
- .../arch/arm64/arm/c1-ultra/fp_operation.json      |   22 +
- .../arch/arm64/arm/c1-ultra/general.json           |  116 +++
- .../arch/arm64/arm/c1-ultra/l1d_cache.json         |  102 ++
- .../arch/arm64/arm/c1-ultra/l1i_cache.json         |   62 ++
- .../arch/arm64/arm/c1-ultra/l2_cache.json          |  146 +++
- .../arch/arm64/arm/c1-ultra/l3_cache.json          |   42 +
- .../arch/arm64/arm/c1-ultra/ll_cache.json          |   18 +
- .../pmu-events/arch/arm64/arm/c1-ultra/memory.json |   64 ++
- .../arch/arm64/arm/c1-ultra/metrics.json           | 1005 ++++++++++++++++++++
- .../arch/arm64/arm/c1-ultra/retired.json           |  142 +++
- .../pmu-events/arch/arm64/arm/c1-ultra/spe.json    |   42 +
- .../arch/arm64/arm/c1-ultra/spec_operation.json    |  216 +++++
- .../pmu-events/arch/arm64/arm/c1-ultra/stall.json  |  224 +++++
- .../pmu-events/arch/arm64/arm/c1-ultra/sve.json    |   84 ++
- .../pmu-events/arch/arm64/arm/c1-ultra/tlb.json    |  160 ++++
- .../pmu-events/arch/arm64/arm/c1-ultra/trace.json  |   38 +
+ .../pmu-events/arch/arm64/arm/c2-ultra/bus.json    |   34 +
+ .../arch/arm64/arm/c2-ultra/coherency.json         |   14 +
+ .../arch/arm64/arm/c2-ultra/cpu_debug.json         |   44 +
+ .../arch/arm64/arm/c2-ultra/exception.json         |   62 ++
+ .../arch/arm64/arm/c2-ultra/fp_operation.json      |   22 +
+ .../arch/arm64/arm/c2-ultra/general.json           |  116 +++
+ .../arch/arm64/arm/c2-ultra/l1d_cache.json         |  102 ++
+ .../arch/arm64/arm/c2-ultra/l1i_cache.json         |   62 ++
+ .../arch/arm64/arm/c2-ultra/l2_cache.json          |  146 +++
+ .../arch/arm64/arm/c2-ultra/l3_cache.json          |   42 +
+ .../arch/arm64/arm/c2-ultra/ll_cache.json          |   18 +
+ .../pmu-events/arch/arm64/arm/c2-ultra/memory.json |   64 ++
+ .../arch/arm64/arm/c2-ultra/metrics.json           | 1003 ++++++++++++++++++++
+ .../arch/arm64/arm/c2-ultra/retired.json           |  142 +++
+ .../pmu-events/arch/arm64/arm/c2-ultra/spe.json    |   42 +
+ .../arch/arm64/arm/c2-ultra/spec_operation.json    |  216 +++++
+ .../pmu-events/arch/arm64/arm/c2-ultra/stall.json  |  224 +++++
+ .../pmu-events/arch/arm64/arm/c2-ultra/sve.json    |   84 ++
+ .../arch/arm64/arm/c2-ultra/system_debug.json      |  146 +++
+ .../pmu-events/arch/arm64/arm/c2-ultra/tlb.json    |  160 ++++
+ .../pmu-events/arch/arm64/arm/c2-ultra/trace.json  |   38 +
  tools/perf/pmu-events/arch/arm64/mapfile.csv       |    1 +
- 21 files changed, 2638 insertions(+)
+ 22 files changed, 2782 insertions(+)
 
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/bus.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/bus.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/bus.json b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/bus.json
 new file mode 100644
 index 000000000000..de5e3910dc07
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/bus.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/bus.json
 @@ -0,0 +1,34 @@
 +[
 +    {
@@ -182,11 +183,11 @@ index 000000000000..de5e3910dc07
 +        "PublicDescription": "Counts memory transaction requests issued by the CPU to the external bus."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/coherency.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/coherency.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/coherency.json b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/coherency.json
 new file mode 100644
 index 000000000000..4f141e16aa99
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/coherency.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/coherency.json
 @@ -0,0 +1,14 @@
 +[
 +    {
@@ -202,11 +203,11 @@ index 000000000000..4f141e16aa99
 +        "PublicDescription": "Counts each data access that is satisfied by a snoop request that hits in a cache outside of the cache hierarchy of this PE."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/cpu_debug.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/cpu_debug.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/cpu_debug.json b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/cpu_debug.json
 new file mode 100644
 index 000000000000..8f80f8b482b1
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/cpu_debug.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/cpu_debug.json
 @@ -0,0 +1,44 @@
 +[
 +    {
@@ -252,11 +253,11 @@ index 000000000000..8f80f8b482b1
 +        "BriefDescription": "Generated load store hazards due to a Read-After-Write ordering hazard"
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/exception.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/exception.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/exception.json b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/exception.json
 new file mode 100644
 index 000000000000..7126fbf292e0
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/exception.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/exception.json
 @@ -0,0 +1,62 @@
 +[
 +    {
@@ -320,11 +321,11 @@ index 000000000000..7126fbf292e0
 +        "PublicDescription": "Counts FIQs which are not taken locally but taken from EL0, EL1,\n or EL2 to EL3 (which would be the normal behavior for FIQs when not executing\n in EL3)."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/fp_operation.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/fp_operation.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/fp_operation.json b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/fp_operation.json
 new file mode 100644
 index 000000000000..cec3435ac766
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/fp_operation.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/fp_operation.json
 @@ -0,0 +1,22 @@
 +[
 +    {
@@ -348,11 +349,11 @@ index 000000000000..cec3435ac766
 +        "PublicDescription": "Counts speculatively executed non-scalable single precision floating point operations."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/general.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/general.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/general.json b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/general.json
 new file mode 100644
-index 000000000000..816a064bb444
+index 000000000000..2c7f8c50b9f3
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/general.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/general.json
 @@ -0,0 +1,116 @@
 +[
 +    {
@@ -432,34 +433,34 @@ index 000000000000..816a064bb444
 +        "BriefDescription": "Cycles PSTATE.SM enabled"
 +    },
 +    {
-+        "PublicDescription": "The counter counts each PE cycle counted by CPU_CYCLES where the CPU had an granted\narbitration to the SME2 unit, such that the SME2 and Streaming SVE state of the CPU is held in that SME2 unit.\nIt does not count cycles during which a CPU has requested arbitration and is waiting for\nacknowledgement.",
++        "PublicDescription": "The counter counts each PE cycle counted by CPU_CYCLES where the CPU had a granted\narbitration to the CME unit, such that the SME and Streaming SVE state of the CPU is held in that CME unit.\nIt does not count cycles during which a CPU has requested arbitration and is waiting for\nacknowledgement.",
 +        "EventCode": "0x3213",
 +        "EventName": "CYCLES_CME_ALLOC",
-+        "BriefDescription": "Cycles SME2 unit allocated"
++        "BriefDescription": "Cycles CME unit allocated"
 +    },
 +    {
-+        "PublicDescription": "The counter counts each PE cycle counted by CPU_CYCLES where the CPU is in waiting for arbitration\nwhile attempting to access the SME2 unit. If can be due an initial arbitration request or contention.",
++        "PublicDescription": "The counter counts each PE cycle counted by CPU_CYCLES where the CPU is in waiting for arbitration\nwhile attempting to access the CME unit. It can be due to an initial arbitration request or contention.",
 +        "EventCode": "0x3214",
 +        "EventName": "CYCLES_ARB_PENDING_CME",
-+        "BriefDescription": "Cycles SME2 unit arbitration pending"
++        "BriefDescription": "Cycles CME unit arbitration pending"
 +    },
 +    {
-+        "PublicDescription": "The counter counts each PE cycle counted by CYCLES_ARB_PENDING_CME where the CPU is in waiting for\narbitration due to contention, when it was previously arbitrated to a SME2 unit but arbitration was\ngranted to another CPU.",
++        "PublicDescription": "The counter counts each PE cycle counted by CYCLES_ARB_PENDING_CME where the CPU is in waiting for\narbitration due to contention, when it was previously arbitrated to a CME unit but arbitration was\ngranted to another CPU.",
 +        "EventCode": "0x3215",
 +        "EventName": "CYCLES_CME_RECONNECT_PENDING",
-+        "BriefDescription": "Cycles SME2 unit reconnect pending"
++        "BriefDescription": "Cycles CME unit reconnect pending"
 +    },
 +    {
-+        "PublicDescription": "The counter counts the number of times an arbitration to SME2 unit is requested, either an initial\nrequest, or a reconnect request due to contention.",
++        "PublicDescription": "The counter counts the number of times an arbitration to CME unit is requested, either an initial\nrequest, or a reconnect request due to contention.",
 +        "EventCode": "0x3216",
 +        "EventName": "ARB_CME_COUNT",
-+        "BriefDescription": "SME2 unit arbitration requests"
++        "BriefDescription": "CME unit arbitration requests"
 +    },
 +    {
 +        "PublicDescription": "The counter counts the number of times the CPU needs to request arbitration following a\ndisconnect due to contention.",
 +        "EventCode": "0x3217",
 +        "EventName": "RECONNECT_CME_COUNT",
-+        "BriefDescription": "SME2 unit reconnect requests"
++        "BriefDescription": "CME unit reconnect requests"
 +    },
 +    {
 +        "ArchStdEvent": "CNT_CYCLES",
@@ -470,11 +471,11 @@ index 000000000000..816a064bb444
 +        "PublicDescription": "The counter counts each cycle counted by CPU_CYCLES when PSTATE.ZA was enabled."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l1d_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l1d_cache.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/l1d_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/l1d_cache.json
 new file mode 100644
 index 000000000000..17d123376e4b
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l1d_cache.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/l1d_cache.json
 @@ -0,0 +1,102 @@
 +[
 +    {
@@ -578,11 +579,11 @@ index 000000000000..17d123376e4b
 +        "PublicDescription": "Counts level 1 data cache accesses from software preload or prefetch instructions or hardware prefetcher."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l1i_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l1i_cache.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/l1i_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/l1i_cache.json
 new file mode 100644
 index 000000000000..fc511c5d2021
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l1i_cache.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/l1i_cache.json
 @@ -0,0 +1,62 @@
 +[
 +    {
@@ -646,11 +647,11 @@ index 000000000000..fc511c5d2021
 +        "PublicDescription": "Counts demand instruction fetches generated by hardware prefetch that access the level 1 instruction cache and hit in a line that is in the process of being loaded into the level 1 instruction cache."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l2_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l2_cache.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/l2_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/l2_cache.json
 new file mode 100644
 index 000000000000..5ba68c09f97f
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l2_cache.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/l2_cache.json
 @@ -0,0 +1,146 @@
 +[
 +    {
@@ -798,11 +799,11 @@ index 000000000000..5ba68c09f97f
 +        "PublicDescription": "Counts level 2 data cache accesses from software preload or prefetch instructions or hardware prefetcher."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l3_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l3_cache.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/l3_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/l3_cache.json
 new file mode 100644
 index 000000000000..9e30481cd1bc
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/l3_cache.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/l3_cache.json
 @@ -0,0 +1,42 @@
 +[
 +    {
@@ -846,11 +847,11 @@ index 000000000000..9e30481cd1bc
 +        "PublicDescription": "Counts each access counted by L3D_CACHE that hits in the Level 3 cache. Level 3 cache is a unified cache for data and instruction accesses. Accesses are for misses in the lower level caches or translation resolutions due to accesses."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/ll_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/ll_cache.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/ll_cache.json b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/ll_cache.json
 new file mode 100644
 index 000000000000..ae83b32ba721
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/ll_cache.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/ll_cache.json
 @@ -0,0 +1,18 @@
 +[
 +    {
@@ -870,11 +871,11 @@ index 000000000000..ae83b32ba721
 +        "PublicDescription": "Counts each access counted by LL_CACHE that hits in the Last level cache. This event counts transactions for external last level cache when the system register CPUECTLR.EXTLLC bit is set."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/memory.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/memory.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/memory.json b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/memory.json
 new file mode 100644
 index 000000000000..1daf4c8f0ad1
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/memory.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/memory.json
 @@ -0,0 +1,64 @@
 +[
 +    {
@@ -940,16 +941,15 @@ index 000000000000..1daf4c8f0ad1
 +        "PublicDescription": "Counts Instruction memory accesses that the PE makes."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/metrics.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/metrics.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/metrics.json b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/metrics.json
 new file mode 100644
-index 000000000000..b4306dc65636
+index 000000000000..48c527416aac
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/metrics.json
-@@ -0,0 +1,1005 @@
++++ b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/metrics.json
+@@ -0,0 +1,1003 @@
 +[
 +    {
-+        "ArchStdEvent": "backend_bound",
-+        "MetricExpr": "STALL_SLOT_BACKEND / (10 * (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES)) * 100"
++        "ArchStdEvent": "backend_bound"
 +    },
 +    {
 +        "MetricName": "backend_busy_bound",
@@ -975,21 +975,21 @@ index 000000000000..b4306dc65636
 +    {
 +        "MetricName": "backend_cme_backpressure_bound",
 +        "MetricExpr": "STALL_BACKEND_BUSY_CMEBOUND / STALL_BACKEND_BUSY_CME * 100",
-+        "BriefDescription": "This metric is the percentage of total cycles stalled in the backend as the SME2 unit is busy\ndue to other reasons.",
++        "BriefDescription": "This metric is the percentage of total cycles stalled in the backend as the CME unit is busy\ndue to other reasons.",
 +        "MetricGroup": "Topdown_CME",
 +        "ScaleUnit": "1percent of cycles"
 +    },
 +    {
 +        "MetricName": "backend_cme_busy_arb_bound",
 +        "MetricExpr": "STALL_BACKEND_BUSY_CME_ARB / STALL_BACKEND_BUSY_CME * 100",
-+        "BriefDescription": "This metric is the percentage of total cycles stalled in the backend because an SME2 unit is busy. The\ninstruction cannot be sent to the SME2 unit because it is waiting for arbitration.",
++        "BriefDescription": "This metric is the percentage of total cycles stalled in the backend because a CME unit is busy. The\ninstruction cannot be sent to the CME unit because it is waiting for arbitration.",
 +        "MetricGroup": "Topdown_CME",
 +        "ScaleUnit": "1percent of cycles"
 +    },
 +    {
 +        "MetricName": "backend_cme_cpu_bound",
 +        "MetricExpr": "STALL_BACKEND_BUSY_CME_CPUBOUND / STALL_BACKEND_BUSY_CME * 100",
-+        "BriefDescription": "This metric is the percentage of total cycles stalled in the SME2 unit of the backend due to dependency\nto the other units of CPU for execution.",
++        "BriefDescription": "This metric is the percentage of total cycles stalled in the CME unit of the backend due to dependency\nto the other units of CPU for execution.",
 +        "MetricGroup": "Topdown_CME",
 +        "ScaleUnit": "1percent of cycles"
 +    },
@@ -1003,7 +1003,7 @@ index 000000000000..b4306dc65636
 +    {
 +        "MetricName": "backend_core_cme_bound",
 +        "MetricExpr": "STALL_BACKEND_BUSY_CME / STALL_BACKEND_CPUBOUND * 100",
-+        "BriefDescription": "This metric is the percentage of total cycles stalled in the backend due to the resource constraints to dispatch to the SME2 unit.",
++        "BriefDescription": "This metric is the percentage of total cycles stalled in the backend due to the resource constraints to dispatch to the CME unit.",
 +        "MetricGroup": "Topdown_Backend",
 +        "ScaleUnit": "1percent of cycles"
 +    },
@@ -1045,35 +1045,35 @@ index 000000000000..b4306dc65636
 +    {
 +        "MetricName": "backend_mem_cme_barrier_bound",
 +        "MetricExpr": "STALL_BACKEND_MEM_CME_BARRIER / STALL_BACKEND_MEM_CME * 100",
-+        "BriefDescription": "This metric is the percentage of total cycles stalled in the backend as the SME2 unit is busy\nbecause a CPU barrier waits for SME2 load/store transaction completion.",
++        "BriefDescription": "This metric is the percentage of total cycles stalled in the backend as the CME unit is busy\nbecause a CPU barrier waits for CME load/store transaction completion.",
 +        "MetricGroup": "Topdown_Backend",
 +        "ScaleUnit": "1percent of cycles"
 +    },
 +    {
 +        "MetricName": "backend_mem_cme_bound",
 +        "MetricExpr": "STALL_BACKEND_MEM_CME / STALL_BACKEND_MEMBOUND * 100",
-+        "BriefDescription": "This metric is the percentage of total cycles stalled in the backend caused by\nload or store address hazards caused by the SME2 unit memory execution dependency.\nSME2 unit and PE share the CPU memory subsystem and are synchronized via the LSRT block,\ncausing memory execution units in them to have dependencies on data accesses.",
++        "BriefDescription": "This metric is the percentage of total cycles stalled in the backend caused by\nload or store address hazards caused by the CME unit memory execution dependency.\nCME unit and PE share the CPU memory subsystem and are synchronized via the LSRT block,\ncausing memory execution units in them to have dependencies on data accesses.",
 +        "MetricGroup": "Topdown_Backend",
 +        "ScaleUnit": "1percent of cycles"
 +    },
 +    {
 +        "MetricName": "backend_mem_cme_hazard_cpu_bound",
 +        "MetricExpr": "STALL_BACKEND_MEM_CME_HZ_ON_CPU / STALL_BACKEND_MEM_CME * 100",
-+        "BriefDescription": "This metric is the percentage of total cycles stalled in the backend\ndue to a SME2 LSRT hazard causing SME2 unit instructions to stall. SME2 unit and PE share the CPU memory subsystem and are\nsynchronized via the LSRT block, causing both the execution units to have dependencies\non data accesses.",
++        "BriefDescription": "This metric is the percentage of total cycles stalled in the backend\ndue to a CME LSRT hazard causing CME unit instructions to stall. CME unit and PE share the CPU memory subsystem and are\nsynchronized via the LSRT block, causing both the execution units to have dependencies\non data accesses.",
 +        "MetricGroup": "Topdown_Backend",
 +        "ScaleUnit": "1percent of cycles"
 +    },
 +    {
 +        "MetricName": "backend_mem_cme_lsrt_full_bound",
 +        "MetricExpr": "STALL_BACKEND_MEM_CME_LSRT_FULL / STALL_BACKEND_MEM_CME * 100",
-+        "BriefDescription": "This metric is the percentage of total cycles stalled in the backend as the SME2 unit is busy\ndue to the LSRT being full. SME2 unit and PE share the CPU memory subsystem and are\nsynchronized via the LSRT block, causing both execution units to have dependencies\non data accesses.",
++        "BriefDescription": "This metric is the percentage of total cycles stalled in the backend as the CME unit is busy\ndue to the LSRT being full. CME unit and PE share the CPU memory subsystem and are\nsynchronized via the LSRT block, causing both execution units to have dependencies\non data accesses.",
 +        "MetricGroup": "Topdown_Backend",
 +        "ScaleUnit": "1percent of cycles"
 +    },
 +    {
 +        "MetricName": "backend_mem_cpu_hazard_cme_bound",
 +        "MetricExpr": "STALL_BACKEND_MEM_CPU_HZ_ON_CME / STALL_BACKEND_MEM_CME * 100",
-+        "BriefDescription": "This metric is the percentage of total cycles stalled in the backend as the SME2 unit is busy\ndue to SME2 LSRT hazard causing CPU instructions to stall. SME2 unit and PE share the CPU memory subsystem and are\nsynchronized via the LSRT block, causing both execution units to have dependencies\non data accesses.",
++        "BriefDescription": "This metric is the percentage of total cycles stalled in the backend as the CME unit is busy\ndue to CME LSRT hazard causing CPU instructions to stall. CME unit and PE share the CPU memory subsystem and are\nsynchronized via the LSRT block, causing both execution units to have dependencies\non data accesses.",
 +        "MetricGroup": "Topdown_Backend",
 +        "ScaleUnit": "1percent of cycles"
 +    },
@@ -1093,14 +1093,14 @@ index 000000000000..b4306dc65636
 +    },
 +    {
 +        "MetricName": "backend_stalled_cycles",
-+        "MetricExpr": "STALL_BACKEND / (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES) * 100",
++        "MetricExpr": "STALL_BACKEND / CPU_CYCLES * 100",
 +        "BriefDescription": "This metric is the percentage of cycles that were stalled due to resource constraints in the backend unit of the processor.",
 +        "MetricGroup": "Cycle_Accounting",
 +        "ScaleUnit": "1percent of cycles"
 +    },
 +    {
 +        "ArchStdEvent": "bad_speculation",
-+        "MetricExpr": "(1 - (STALL_SLOT - 10 * IMP_WFX_CLOCK_CYCLES) / (10 * (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES))) * (1 - OP_RETIRED / OP_SPEC) * 100 + (STALL_FRONTEND_FLUSH - IMP_WFX_CLOCK_CYCLES) / (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES) * 100"
++        "MetricExpr": "(1 - STALL_SLOT / (10 * CPU_CYCLES)) * (1 - OP_RETIRED / OP_SPEC) * 100 + STALL_FRONTEND_FLUSH / CPU_CYCLES * 100"
 +    },
 +    {
 +        "MetricName": "barrier_percentage",
@@ -1146,7 +1146,7 @@ index 000000000000..b4306dc65636
 +    },
 +    {
 +        "MetricName": "branch_port_utilization",
-+        "MetricExpr": "IMP_OP_BRU_ISSUE / (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES)",
++        "MetricExpr": "IMP_OP_BRU_ISSUE / CPU_CYCLES",
 +        "BriefDescription": "This metric measures the average number of branch operations executed per cycle",
 +        "MetricGroup": "Port_Utilization",
 +        "ScaleUnit": "1operations per cycle"
@@ -1203,14 +1203,14 @@ index 000000000000..b4306dc65636
 +    {
 +        "MetricName": "cme_alloc_cycles_ratio",
 +        "MetricExpr": "CYCLES_CME_ALLOC / CPU_CYCLES * 100",
-+        "BriefDescription": "This metric is measures the ratio of cycles where the CPU had an SME2 unit allocated to it,\nsuch that the SME and Streaming SVE state of the CPU is held in that SME2 unit\nto the total number of CPU cycles.",
++        "BriefDescription": "This metric measures the ratio of cycles where the CPU had a CME unit allocated to it,\nsuch that the SME and Streaming SVE state of the CPU is held in that CME unit\nto the total number of CPU cycles.",
 +        "MetricGroup": "Cycle_Accounting",
 +        "ScaleUnit": "1percent of cycles"
 +    },
 +    {
 +        "MetricName": "cme_arb_pending_ratio",
 +        "MetricExpr": "CYCLES_ARB_PENDING_CME / CPU_CYCLES * 100",
-+        "BriefDescription": "This metric is measures the ratio of cycles where the CPU is in arbitration while attempting\nto access an SME2 unit to the total number of CPU cycles.",
++        "BriefDescription": "This metric measures the ratio of cycles where the CPU is in arbitration while attempting\nto access a CME unit to the total number of CPU cycles.",
 +        "MetricGroup": "Cycle_Accounting",
 +        "ScaleUnit": "1percent of cycles"
 +    },
@@ -1300,14 +1300,14 @@ index 000000000000..b4306dc65636
 +    },
 +    {
 +        "MetricName": "fp_ops_per_cycle",
-+        "MetricExpr": "(FP_SCALE_OPS_SPEC + FP_FIXED_OPS_SPEC) / (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES)",
++        "MetricExpr": "(FP_SCALE_OPS_SPEC + FP_FIXED_OPS_SPEC) / CPU_CYCLES",
 +        "BriefDescription": "This metric measures floating point operations per cycle in any precision performed by any instruction. Operations are counted by computation and by vector lanes, fused computations such as multiply-add count as twice per vector lane for example.",
 +        "MetricGroup": "FP_Arithmetic_Intensity",
 +        "ScaleUnit": "1operations per cycle"
 +    },
 +    {
 +        "ArchStdEvent": "frontend_bound",
-+        "MetricExpr": "((STALL_SLOT_FRONTEND - 10 * IMP_WFX_CLOCK_CYCLES) / (10 * (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES)) - (STALL_FRONTEND_FLUSH - IMP_WFX_CLOCK_CYCLES) / (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES)) * 100"
++        "MetricExpr": "(STALL_SLOT_FRONTEND / (10 * CPU_CYCLES) - STALL_FRONTEND_FLUSH / CPU_CYCLES) * 100"
 +    },
 +    {
 +        "MetricName": "frontend_cache_l1i_bound",
@@ -1325,7 +1325,7 @@ index 000000000000..b4306dc65636
 +    },
 +    {
 +        "MetricName": "frontend_core_bound",
-+        "MetricExpr": "(STALL_FRONTEND_CPUBOUND - IMP_WFX_CLOCK_CYCLES) / (STALL_FRONTEND - IMP_WFX_CLOCK_CYCLES) * 100",
++        "MetricExpr": "STALL_FRONTEND_CPUBOUND / STALL_FRONTEND * 100",
 +        "BriefDescription": "This metric is the percentage of total cycles stalled in the frontend due to frontend core resource constraints not related to instruction fetch latency issues caused by memory access components.",
 +        "MetricGroup": "Topdown_Frontend",
 +        "ScaleUnit": "1percent of cycles"
@@ -1339,14 +1339,14 @@ index 000000000000..b4306dc65636
 +    },
 +    {
 +        "MetricName": "frontend_core_flush_bound",
-+        "MetricExpr": "(STALL_FRONTEND_FLUSH - IMP_WFX_CLOCK_CYCLES) / (STALL_FRONTEND_CPUBOUND - IMP_WFX_CLOCK_CYCLES) * 100",
++        "MetricExpr": "STALL_FRONTEND_FLUSH / STALL_FRONTEND_CPUBOUND * 100",
 +        "BriefDescription": "This metric is the percentage of total cycles stalled in the frontend as the processor is recovering from a pipeline flush caused by bad speculation or other machine resteers.",
 +        "MetricGroup": "Topdown_Frontend",
 +        "ScaleUnit": "1percent of cycles"
 +    },
 +    {
 +        "MetricName": "frontend_core_flush_machine_clear_bound",
-+        "MetricExpr": "(IMP_STALL_FRONTEND_FLUSH_CLEAR - IMP_WFX_CLOCK_CYCLES) / (STALL_FRONTEND_FLUSH - IMP_WFX_CLOCK_CYCLES) * 100",
++        "MetricExpr": "IMP_STALL_FRONTEND_FLUSH_CLEAR / STALL_FRONTEND_FLUSH * 100",
 +        "BriefDescription": "This metric is the percentage of total cycles stalled in the frontend as the processor is recovering from a pipeline flush caused by machine resteers other than bad speculation.",
 +        "MetricGroup": "Topdown_Frontend",
 +        "ScaleUnit": "1percent of cycles"
@@ -1367,7 +1367,7 @@ index 000000000000..b4306dc65636
 +    },
 +    {
 +        "MetricName": "frontend_mem_bound",
-+        "MetricExpr": "STALL_FRONTEND_MEMBOUND / (STALL_FRONTEND - IMP_WFX_CLOCK_CYCLES) * 100",
++        "MetricExpr": "STALL_FRONTEND_MEMBOUND / STALL_FRONTEND * 100",
 +        "BriefDescription": "This metric is the percentage of total cycles stalled in the frontend due to frontend core resource constraints related to the instruction fetch latency issues caused by memory access components.",
 +        "MetricGroup": "Topdown_Frontend",
 +        "ScaleUnit": "1percent of cycles"
@@ -1388,7 +1388,7 @@ index 000000000000..b4306dc65636
 +    },
 +    {
 +        "MetricName": "frontend_stalled_cycles",
-+        "MetricExpr": "(STALL_FRONTEND - IMP_WFX_CLOCK_CYCLES) / (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES) * 100",
++        "MetricExpr": "STALL_FRONTEND / CPU_CYCLES * 100",
 +        "BriefDescription": "This metric is the percentage of cycles that were stalled due to resource constraints in the frontend unit of the processor.",
 +        "MetricGroup": "Cycle_Accounting",
 +        "ScaleUnit": "1percent of cycles"
@@ -1402,7 +1402,7 @@ index 000000000000..b4306dc65636
 +    },
 +    {
 +        "MetricName": "int_port_utilization",
-+        "MetricExpr": "IMP_OP_DPU_ISSUE / (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES)",
++        "MetricExpr": "IMP_OP_DPU_ISSUE / CPU_CYCLES",
 +        "BriefDescription": "This metric measures the average number of integer operations executed per cycle",
 +        "MetricGroup": "Port_Utilization",
 +        "ScaleUnit": "1operations per cycle"
@@ -1416,7 +1416,7 @@ index 000000000000..b4306dc65636
 +    },
 +    {
 +        "MetricName": "ipc",
-+        "MetricExpr": "INST_RETIRED / (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES)",
++        "MetricExpr": "INST_RETIRED / CPU_CYCLES",
 +        "BriefDescription": "This metric measures the number of instructions retired per cycle.",
 +        "MetricGroup": "General",
 +        "ScaleUnit": "1per cycle"
@@ -1591,7 +1591,7 @@ index 000000000000..b4306dc65636
 +    },
 +    {
 +        "MetricName": "l2_prefetcher_accuracy_l1hwprf_exclusive",
-+        "MetricExpr": "(L2D_CACHE_HIT_RW_FHWPRF + L2D_LFB_HIT_RW_FHWPRF) / (L2D_CACHE_REFILL_HWPRF - IMP_L2_CACHE_PREFETCH_USEFUL - IMP_L2_CACHE_PREFETCH_LATE + L2D_LFB_HIT_RW_FHWPRF + L2D_CACHE_REFILL_HWPRF)",
++        "MetricExpr": "(L2D_CACHE_HIT_RW_FHWPRF + L2D_LFB_HIT_RW_FHWPRF) / (L2D_CACHE_REFILL_HWPRF - IMP_L2_CACHE_PREFETCH_USEFUL - IMP_L2_CACHE_PREFETCH_LATE + L2D_CACHE_HIT_RW_FHWPRF + L2D_LFB_HIT_RW_FHWPRF)",
 +        "BriefDescription": "This metric measures L2D cache prefetcher accuracy excluding L1 hardware prefetch requests",
 +        "MetricGroup": "Prefetcher_Effectiveness",
 +        "ScaleUnit": "1useful prefetches per total prefetches"
@@ -1605,7 +1605,7 @@ index 000000000000..b4306dc65636
 +    },
 +    {
 +        "MetricName": "l2_prefetcher_coverage_l1hwprf_exclusive",
-+        "MetricExpr": "(L2D_CACHE_HIT_RW_FHWPRF + L2D_LFB_HIT_RW_FHWPRF) / (L2D_CACHE_REFILL_RD + L2D_CACHE_REFILL_WR)",
++        "MetricExpr": "(L2D_CACHE_HIT_RW_FHWPRF + L2D_LFB_HIT_RW_FHWPRF) / (L2D_CACHE_HIT_RW_FHWPRF + L2D_LFB_HIT_RW_FHWPRF + L2D_CACHE_REFILL_RD + L2D_CACHE_REFILL_WR)",
 +        "BriefDescription": "This metric measures L2D cache prefetcher coverage excluding L1 hardware prefetch requests",
 +        "MetricGroup": "Prefetcher_Effectiveness",
 +        "ScaleUnit": "1useful prefetches per demand misses"
@@ -1717,7 +1717,7 @@ index 000000000000..b4306dc65636
 +    },
 +    {
 +        "MetricName": "load_average_latency",
-+        "MetricExpr": "MEM_ACCESS_RD_PERCYC / MEM_ACCESS",
++        "MetricExpr": "MEM_ACCESS_RD_PERCYC / MEM_ACCESS_RD",
 +        "BriefDescription": "This metric measures the average latency of load operations in CPU cycles",
 +        "MetricGroup": "Average_Latency",
 +        "ScaleUnit": "1cycles"
@@ -1766,7 +1766,7 @@ index 000000000000..b4306dc65636
 +    },
 +    {
 +        "MetricName": "lsu_port_utilization",
-+        "MetricExpr": "IMP_OP_LSU_ISSUE / (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES)",
++        "MetricExpr": "IMP_OP_LSU_ISSUE / CPU_CYCLES",
 +        "BriefDescription": "This metric measures the average number of load/store operations executed per cycle",
 +        "MetricGroup": "Port_Utilization",
 +        "ScaleUnit": "1operations per cycle"
@@ -1780,7 +1780,7 @@ index 000000000000..b4306dc65636
 +    },
 +    {
 +        "MetricName": "nonsve_fp_ops_per_cycle",
-+        "MetricExpr": "FP_FIXED_OPS_SPEC / (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES)",
++        "MetricExpr": "FP_FIXED_OPS_SPEC / CPU_CYCLES",
 +        "BriefDescription": "This metric measures floating point operations per cycle in any precision performed by an instruction that is not an SVE instruction. Operations are counted by computation and by vector lanes, fused computations such as multiply-add count as twice per vector lane for example.",
 +        "MetricGroup": "FP_Arithmetic_Intensity",
 +        "ScaleUnit": "1operations per cycle"
@@ -1814,8 +1814,7 @@ index 000000000000..b4306dc65636
 +        "ScaleUnit": "1cycles per rename stall cycles"
 +    },
 +    {
-+        "ArchStdEvent": "retiring",
-+        "MetricExpr": "(1 - (STALL_SLOT - 10 * IMP_WFX_CLOCK_CYCLES) / ((CPU_CYCLES - IMP_WFX_CLOCK_CYCLES) * 10)) * (OP_RETIRED / OP_SPEC) * 100"
++        "ArchStdEvent": "retiring"
 +    },
 +    {
 +        "MetricName": "scalar_fp_percentage",
@@ -1834,7 +1833,7 @@ index 000000000000..b4306dc65636
 +    {
 +        "MetricName": "sm_active_cycles_ratio",
 +        "MetricExpr": "SM_ACTIVE_CYCLES / CPU_CYCLES * 100",
-+        "BriefDescription": "This metric is measures the ratio of cycles when PSTATE.SM was enabled\nto the total number of CPU cycles.",
++        "BriefDescription": "This metric measures the ratio of cycles when PSTATE.SM was enabled\nto the total number of CPU cycles.",
 +        "MetricGroup": "Cycle_Accounting",
 +        "ScaleUnit": "1percent of cycles"
 +    },
@@ -1847,7 +1846,7 @@ index 000000000000..b4306dc65636
 +    },
 +    {
 +        "MetricName": "std_port_utilization",
-+        "MetricExpr": "IMP_OP_STD_ISSUE / (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES)",
++        "MetricExpr": "IMP_OP_STD_ISSUE / CPU_CYCLES",
 +        "BriefDescription": "This metric measures the average number of integer store data operations executed per cycle",
 +        "MetricGroup": "Port_Utilization",
 +        "ScaleUnit": "1operations per cycle"
@@ -1868,7 +1867,7 @@ index 000000000000..b4306dc65636
 +    },
 +    {
 +        "MetricName": "sve_fp_ops_per_cycle",
-+        "MetricExpr": "FP_SCALE_OPS_SPEC / (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES)",
++        "MetricExpr": "FP_SCALE_OPS_SPEC / CPU_CYCLES",
 +        "BriefDescription": "This metric measures floating point operations per cycle in any precision performed by SVE instructions. Operations are counted by computation and by vector lanes, fused computations such as multiply-add count as twice per vector lane for example.",
 +        "MetricGroup": "FP_Arithmetic_Intensity",
 +        "ScaleUnit": "1operations per cycle"
@@ -1938,7 +1937,7 @@ index 000000000000..b4306dc65636
 +    },
 +    {
 +        "MetricName": "vpu_port_utilization",
-+        "MetricExpr": "IMP_OP_VPU_ISSUE / (CPU_CYCLES - IMP_WFX_CLOCK_CYCLES)",
++        "MetricExpr": "IMP_OP_VPU_ISSUE / CPU_CYCLES",
 +        "BriefDescription": "This metric measures the average number of vector operations executed per cycle",
 +        "MetricGroup": "Port_Utilization",
 +        "ScaleUnit": "1operations per cycle"
@@ -1946,16 +1945,16 @@ index 000000000000..b4306dc65636
 +    {
 +        "MetricName": "za_active_cycles_ratio",
 +        "MetricExpr": "ZA_ACTIVE / CPU_CYCLES * 100",
-+        "BriefDescription": "This metric is measures the ratio of cycles when PSTATE.ZA was enabled\nto the total number of CPU cycles.",
++        "BriefDescription": "This metric measures the ratio of cycles when PSTATE.ZA was enabled\nto the total number of CPU cycles.",
 +        "MetricGroup": "Cycle_Accounting",
 +        "ScaleUnit": "1percent of cycles"
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/retired.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/retired.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/retired.json b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/retired.json
 new file mode 100644
 index 000000000000..0da831626e41
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/retired.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/retired.json
 @@ -0,0 +1,142 @@
 +[
 +    {
@@ -2099,11 +2098,11 @@ index 000000000000..0da831626e41
 +        "PublicDescription": "Counts architecturally executed conditional branch instructions."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/spe.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/spe.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/spe.json b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/spe.json
 new file mode 100644
 index 000000000000..ca0217fa4681
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/spe.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/spe.json
 @@ -0,0 +1,42 @@
 +[
 +    {
@@ -2147,11 +2146,11 @@ index 000000000000..ca0217fa4681
 +        "PublicDescription": "Counts statistical profiling samples taken which are exceeding minimum latency set by operation latency filter constraints."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/spec_operation.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/spec_operation.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/spec_operation.json b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/spec_operation.json
 new file mode 100644
-index 000000000000..b8c4f8c0d08b
+index 000000000000..8ceaa3293078
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/spec_operation.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/spec_operation.json
 @@ -0,0 +1,216 @@
 +[
 +    {
@@ -2256,7 +2255,7 @@ index 000000000000..b8c4f8c0d08b
 +    },
 +    {
 +        "ArchStdEvent": "CSDB_SPEC",
-+        "PublicDescription": "Counts CDSB operations that are speculatively issued to the Load/Store unit in the CPU. This event does not count implied barriers from load acquire/store release operations."
++        "PublicDescription": "Counts CSDB operations that are speculatively issued to the Load/Store unit in the CPU. This event does not count implied barriers from load acquire/store release operations."
 +    },
 +    {
 +        "ArchStdEvent": "RC_LD_SPEC",
@@ -2267,10 +2266,10 @@ index 000000000000..b8c4f8c0d08b
 +        "PublicDescription": "Counts any store release operations that are speculatively executed. For example: STLR, STLRH, STLRB"
 +    },
 +    {
-+        "PublicDescription": "The counter counts each operation that was issued to a streaming mode compute unit.\n\nThe definition of which operations are issued to an SME2 unit is IMPLEMENTATION DEFINED.\nThe maximum value by which the counter could increment by in a single cycle is IMPLEMENTATION\nDEFINED.",
++        "PublicDescription": "The counter counts each operation that was issued to a streaming mode compute unit.\n\nThe definition of which operations are issued to a CME unit is IMPLEMENTATION DEFINED.\nThe maximum value by which the counter could increment by in a single cycle is IMPLEMENTATION\nDEFINED.",
 +        "EventCode": "0x3218",
 +        "EventName": "OP_CME_ISSUE",
-+        "BriefDescription": "SME operation issued"
++        "BriefDescription": "CME operation issued"
 +    },
 +    {
 +        "PublicDescription": "The counter counts each instruction counted by SVE_INST_SPEC when the CPU executes in\nStreaming mode.",
@@ -2369,11 +2368,11 @@ index 000000000000..b8c4f8c0d08b
 +        "PublicDescription": "The counter counts each speculatively executed operation counted by INST_SPEC that is classified as an\nAdvanced SIMD, scalable vector extension, or scalable matrix extension operation.\n\nSee ASE_SVE_INST_SPEC and SME_INST_SPEC for these classifications"
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/stall.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/stall.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/stall.json b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/stall.json
 new file mode 100644
-index 000000000000..fee8c93817e0
+index 000000000000..173f74afad40
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/stall.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/stall.json
 @@ -0,0 +1,224 @@
 +[
 +    {
@@ -2485,58 +2484,58 @@ index 000000000000..fee8c93817e0
 +        "BriefDescription": "Stall backend cycles due to power throttling linked to low confidence branches"
 +    },
 +    {
-+        "PublicDescription": "The counter counts each PE cycle counted by STALL_BACKEND_CPUBOUND when the PEs backend was stalled\ndue SME instructions not able to progress, typically:\n\n- When waiting for SME2 unit arbitration\n- Because of SME2 unit backpressure\n- Because instructions cannot be sent to the SME2 unit due to dependencies, commit, etc.",
++        "PublicDescription": "The counter counts each PE cycle counted by STALL_BACKEND_CPUBOUND when the PEs backend was stalled\ndue to SME instructions not able to progress, typically:\n\n- When waiting for CME unit arbitration\n- Because of CME unit backpressure\n- Because instructions cannot be sent to the CME unit due to dependencies, commit, etc.",
 +        "EventCode": "0x3200",
 +        "EventName": "STALL_BACKEND_BUSY_CME",
-+        "BriefDescription": "Backend stall cycles, SME2 unit busy"
++        "BriefDescription": "Backend stall cycles, CME unit busy"
 +    },
 +    {
-+        "PublicDescription": "The counter counts each CPU cycle counted by STALL_BACKEND_BUSY_CME when the SME2 unit\ncauses backpressure and does not accept instructions.\n\nNotes:\n\n- This event counts independently of oldest instruction being ready to be sent\n  to the SME2 unit\n- This event does not count when the CPU is waiting for arbitration, and\n  STALL_BACKEND_BUSY_CME_ARB is counting.",
++        "PublicDescription": "The counter counts each CPU cycle counted by STALL_BACKEND_BUSY_CME when the CME unit\ncauses backpressure and does not accept instructions.\n\nNotes:\n\n- This event counts independently of oldest instruction being ready to be sent\n  to the CME unit\n- This event does not count when the CPU is waiting for arbitration, and\n  STALL_BACKEND_BUSY_CME_ARB is counting.",
 +        "EventCode": "0x3201",
 +        "EventName": "STALL_BACKEND_BUSY_CMEBOUND",
-+        "BriefDescription": "Backend stall cycles, SME2 unit backpressure"
++        "BriefDescription": "Backend stall cycles, CME unit backpressure"
 +    },
 +    {
 +        "PublicDescription": "The counter counts each CPU cycle counted by STALL_BACKEND_BUSY_CME when oldest SME\ninstruction cannot be sent because it is waiting for arbitration.",
 +        "EventCode": "0x3202",
 +        "EventName": "STALL_BACKEND_BUSY_CME_ARB",
-+        "BriefDescription": "Backend stall cycles, SME2 unit arbitration"
++        "BriefDescription": "Backend stall cycles, CME unit arbitration"
 +    },
 +    {
 +        "PublicDescription": "The counter counts each PE cycle counted by STALL_BACKEND_BUSY_CME when not\ncounted by STALL_BACKEND_BUSY_CME_BOUND or STALL_BACKEND_BUSY_CME_ARB.\n\nThis can typically be due to:\n\n- Instruction waiting for commit point being reached\n- A register dependency prevents the SSVE oldest instruction to be sent\n- A control packet needs to be sent",
 +        "EventCode": "0x3203",
 +        "EventName": "STALL_BACKEND_BUSY_CME_CPUBOUND",
-+        "BriefDescription": "Backend stall cycles, SME2 unit stalled by CPU"
++        "BriefDescription": "Backend stall cycles, CME unit stalled by CPU"
 +    },
 +    {
 +        "PublicDescription": "The counter counts each CPU cycle counted by STALL_BACKEND_MEMBOUND when\nat least one Streaming SVE instruction is waiting for an entry being freed to be\nallocated into the LSRT.",
 +        "EventCode": "0x320C",
 +        "EventName": "STALL_BACKEND_MEM_CME_LSRT_FULL",
-+        "BriefDescription": "Backend stall cycles, SME2 unit stalled on LSRT full"
++        "BriefDescription": "Backend stall cycles, CME unit stalled on LSRT full"
 +    },
 +    {
 +        "PublicDescription": "The counter counts each CPU cycle counted by STALL_BACKEND_MEMBOUND when a barrier instruction\nis executed and waits for completions from SME load/store transactions.\n\nThis includes effect due to store-release or load-acquire semantic.",
 +        "EventCode": "0x320D",
 +        "EventName": "STALL_BACKEND_MEM_CME_BARRIER",
-+        "BriefDescription": "Backend stall cycles, barrier stalled by SME2 unit"
++        "BriefDescription": "Backend stall cycles, barrier stalled by CME unit"
 +    },
 +    {
-+        "PublicDescription": "The counter counts each CPU cycle counted by STALL_BACKEND_MEMBOUND when\nat least one Streaming SVE load/store instruction is waiting for resolution from an address\nhazard. This could be used to detect cases for which the CPU and SME2 unit are making\noverlapping accesses, that is, both are accessing the same location, and the SME2 unit\ncannot accept the operation to preserve the ordering of memory effects for the location\nrequired by the architecture.",
++        "PublicDescription": "The counter counts each CPU cycle counted by STALL_BACKEND_MEMBOUND when\nat least one Streaming SVE load/store instruction is waiting for resolution from an address\nhazard. This could be used to detect cases for which the CPU and CME unit are making\noverlapping accesses, that is, both are accessing the same location, and the CME unit\ncannot accept the operation to preserve the ordering of memory effects for the location\nrequired by the architecture.",
 +        "EventCode": "0x320E",
 +        "EventName": "STALL_BACKEND_MEM_CME_HZ_ON_CPU",
-+        "BriefDescription": "Backend stall cycles, SME2 unit stalled by CPU memory hazard"
++        "BriefDescription": "Backend stall cycles, CME unit stalled by CPU memory hazard"
 +    },
 +    {
-+        "PublicDescription": "The counter counts each CPU cycle counted by STALL_BACKEND_MEMBOUND when\nat least one CPU load/store instruction is waiting for resolution from an address\nhazard. This could be used to detect cases for which the CPU and SME2 unit are making\noverlapping accesses, that is, both are accessing the same location, and the CPU\ncannot execute the operation to preserve the ordering of memory effects for the location\nrequired by the architecture.",
++        "PublicDescription": "The counter counts each CPU cycle counted by STALL_BACKEND_MEMBOUND when\nat least one CPU load/store instruction is waiting for resolution from an address\nhazard. This could be used to detect cases for which the CPU and CME unit are making\noverlapping accesses, that is, both are accessing the same location, and the CPU\ncannot execute the operation to preserve the ordering of memory effects for the location\nrequired by the architecture.",
 +        "EventCode": "0x320F",
 +        "EventName": "STALL_BACKEND_MEM_CPU_HZ_ON_CME",
-+        "BriefDescription": "Backend stall cycles, CPU stalled by SME2 unit memory hazard"
++        "BriefDescription": "Backend stall cycles, CPU stalled by CME unit memory hazard"
 +    },
 +    {
-+        "PublicDescription": "The counter counts each CPU cycle counted by STALL_BACKEND_MEMBOUND when\nat least one Streaming SVE instruction is waiting for an entry being freed to be\nallocated into the LSRT or an address hazard to be resolved, or at least one CPU load/store instruction is waiting for resolution from an address\nhazard caused by Streaming SVE instruction.",
++        "PublicDescription": "The counter counts each CPU cycle counted by STALL_BACKEND_MEMBOUND when\nat least one Streaming SVE instruction is waiting for an entry being freed to be\nallocated into the LSRT or an address hazard to be resolved, or at least one CPU\nload/store instruction is waiting for resolution from an address\nhazard caused by Streaming SVE instruction.",
 +        "EventCode": "0x3210",
 +        "EventName": "STALL_BACKEND_MEM_CME",
-+        "BriefDescription": "Backend stall cycles, SME2 unit stalled on memory hazard or LSRT full"
++        "BriefDescription": "Backend stall cycles, CME unit stalled on memory hazard or LSRT full"
 +    },
 +    {
 +        "ArchStdEvent": "STALL_BACKEND_MEM",
@@ -2599,11 +2598,11 @@ index 000000000000..fee8c93817e0
 +        "PublicDescription": "Counts cycles when backend is stalled even when operations are available from the frontend but at least one is not ready to be sent to the backend because no rename register is available."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/sve.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/sve.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/sve.json b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/sve.json
 new file mode 100644
 index 000000000000..8cd52f60ea8b
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/sve.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/sve.json
 @@ -0,0 +1,84 @@
 +[
 +    {
@@ -2689,11 +2688,163 @@ index 000000000000..8cd52f60ea8b
 +        "PublicDescription": "Counts speculatively executed Advanced SIMD or SVE integer operations with the largest data type a 64-bit integer."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/tlb.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/tlb.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/system_debug.json b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/system_debug.json
+new file mode 100644
+index 000000000000..8d65ad3a9741
+--- /dev/null
++++ b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/system_debug.json
+@@ -0,0 +1,146 @@
++[
++    {
++        "PublicDescription": "Counts external snoop requests with opcode SnpDVMOp, one count per message, not one count per part.",
++        "EventCode": "0x3D00",
++        "EventName": "IMP_BUS_REQUEST_SN_DVM",
++        "BriefDescription": "External snoop with opcode SnpDVMOp"
++    },
++    {
++        "PublicDescription": "Counts external snoop requests with DVM message type TLBI, one count per message, not one count per part.",
++        "EventCode": "0x3D01",
++        "EventName": "IMP_BUS_REQUEST_SN_DVM_TLBI",
++        "BriefDescription": "External snoop with DVM message type TLBI"
++    },
++    {
++        "PublicDescription": "Counts external snoop requests with DVM message type ICI, one count per message, not one count per part.",
++        "EventCode": "0x3D02",
++        "EventName": "IMP_BUS_REQUEST_SN_DVM_ICI",
++        "BriefDescription": "External snoop with with DVM message type ICI"
++    },
++    {
++        "PublicDescription": "Counts external snoop requests for data coherency, not DVM.",
++        "EventCode": "0x3D03",
++        "EventName": "IMP_BUS_REQUEST_SN_COH",
++        "BriefDescription": "External snoop for data coherency"
++    },
++    {
++        "PublicDescription": "Counts external snoop requests for data coherency that will Invalidate PE caches (e.g. SnpUnique, SnpCleanInvalid, SnpMakeInvalid).",
++        "EventCode": "0x3D04",
++        "EventName": "IMP_BUS_REQUEST_SN_COH_INV",
++        "BriefDescription": "External snoop for data coherency, Invalidate"
++    },
++    {
++        "PublicDescription": "Counts external snoop requests for data coherency that will downgrade dirty lines to clean in PE caches (e.g. SnpCleanShared).",
++        "EventCode": "0x3D05",
++        "EventName": "IMP_BUS_REQUEST_SN_COH_CLN",
++        "BriefDescription": "External snoop for data coherency, Clean"
++    },
++    {
++        "PublicDescription": "Counts external snoop requests for data coherency that will downgrade Unique lines to Shared in PE caches (e.g SnpShared, SnpClean, SnpNotSharedDirty).",
++        "EventCode": "0x3D06",
++        "EventName": "IMP_BUS_REQUEST_SN_COH_SHD",
++        "BriefDescription": "External snoop for data coherency, Shared"
++    },
++    {
++        "PublicDescription": "Counts external snoop requests for data coherency that will not cause a state change in PE caches (e.g. SnpOnce, SnpQuery).",
++        "EventCode": "0x3D07",
++        "EventName": "IMP_BUS_REQUEST_SN_COH_NOP",
++        "BriefDescription": "External snoop for data coherency, No change"
++    },
++    {
++        "PublicDescription": "Counts external stashing snoop requests for data (e.g. SnpStashUnique).",
++        "EventCode": "0x3D08",
++        "EventName": "IMP_BUS_REQUEST_SN_COH_STASH",
++        "BriefDescription": "External snoop for data stashing"
++    },
++    {
++        "PublicDescription": "Counts external snoop requests for data coherency that will Invalidate or downgrade to Shared PE caches (e.g. SnpPreferUnique).",
++        "EventCode": "0x3D09",
++        "EventName": "IMP_BUS_REQUEST_SN_COH_PU",
++        "BriefDescription": "External snoop for data coherency, Invalidate or Share "
++    },
++    {
++        "PublicDescription": "Counts external snoop requests for data coherency with ReturnToSrc attribute set.",
++        "EventCode": "0x3D0A",
++        "EventName": "IMP_BUS_REQUEST_SN_COH_RTS",
++        "BriefDescription": "External snoop for data coherency, RTS"
++    },
++    {
++        "PublicDescription": "Counts external snoop requests for data coherency with Forwarding (e.g. SnpUniqueFwd).",
++        "EventCode": "0x3D0B",
++        "EventName": "IMP_BUS_REQUEST_SN_COH_FWD",
++        "BriefDescription": "External snoop for data coherency, Forwarding"
++    },
++    {
++        "PublicDescription": "Counts external snoop requests that caused PE to send data directly to the requesting node.",
++        "EventCode": "0x3D0C",
++        "EventName": "IMP_BUS_ACCESS_SN_COMPDATA",
++        "BriefDescription": "External snoop, Node"
++    },
++    {
++        "PublicDescription": "Counts external snoop requests that caused PE to send data to the HN.",
++        "EventCode": "0x3D0D",
++        "EventName": "IMP_BUS_ACCESS_SN_SNPRESPDATA",
++        "BriefDescription": "External snoop, HN"
++    },
++    {
++        "PublicDescription": "Counts external snoop requests that caused PE to send data to the HN due to ReturnToSrc being set.",
++        "EventCode": "0x3D0E",
++        "EventName": "IMP_BUS_ACCESS_SN_SNPRESPDATA_RTS",
++        "BriefDescription": "External snoop, HN RTS"
++    },
++    {
++        "PublicDescription": "Counts external snoop stash caused PE to send data to the HN with a DataPull indication, counts once per message, not once per FLIT.",
++        "EventCode": "0x3D0F",
++        "EventName": "IMP_BUS_ACCESS_SN_SNPRESPDATA_DATAPULL",
++        "BriefDescription": "External snoop, HN DataPull"
++    },
++    {
++        "PublicDescription": "Counts responses to external snoop requests.",
++        "EventCode": "0x3D10",
++        "EventName": "IMP_BUS_RESP_SN_SNPRESP",
++        "BriefDescription": "Response to external snoop"
++    },
++    {
++        "PublicDescription": "Counts responses to external snoop requests, data pull.",
++        "EventCode": "0x3D11",
++        "EventName": "IMP_BUS_RESP_SN_DATAPULL",
++        "BriefDescription": "Response to external snoop, data pull"
++    },
++    {
++        "PublicDescription": "Counts external snoop requests that caused an L2 data cache state change from a valid state to Invalid.",
++        "EventCode": "0x3D12",
++        "EventName": "IMP_L2D_CACHE_SNP_COH_INV",
++        "BriefDescription": "External snoop state change to invalid"
++    },
++    {
++        "PublicDescription": "Counts external snoop requests that caused an L2 data cache state change from UD or UC to SC.",
++        "EventCode": "0x3D13",
++        "EventName": "IMP_L2D_CACHE_SNP_COH_SHD",
++        "BriefDescription": "External snoop state change to shared"
++    },
++    {
++        "PublicDescription": "Counts external snoop requests that caused an L2 data cache state change from UD to UC.",
++        "EventCode": "0x3D14",
++        "EventName": "IMP_L2D_CACHE_SNP_COH_CLN",
++        "BriefDescription": "External snoop state change to clean"
++    },
++    {
++        "PublicDescription": "Counts external snoop requests that hit in L2 data cache that do not cause a state change.",
++        "EventCode": "0x3D15",
++        "EventName": "IMP_L2D_CACHE_SNP_COH_NOP",
++        "BriefDescription": "External snoop hit, no state change"
++    },
++    {
++        "PublicDescription": "Counts external snoop requests that missed in L2 data cache.",
++        "EventCode": "0x3D16",
++        "EventName": "IMP_L2D_CACHE_SNP_COH_MISS",
++        "BriefDescription": "External snoop miss"
++    },
++    {
++        "PublicDescription": "Counts external snoop requests, DVMSYNC, one count per message, not one count per part.",
++        "EventCode": "0x3D17",
++        "EventName": "IMP_BUS_REQUEST_SN_DVM_SYNC",
++        "BriefDescription": "External snoop, DVMSYNC"
++    }
++]
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/tlb.json b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/tlb.json
 new file mode 100644
 index 000000000000..8be7e0d15013
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/tlb.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/tlb.json
 @@ -0,0 +1,160 @@
 +[
 +    {
@@ -2855,11 +3006,11 @@ index 000000000000..8be7e0d15013
 +        "PublicDescription": "Counts number of instruction translation table walks caused by a miss in the L2 TLB and yielding a page descriptor at level 3 of the translation. Translation table walks that end up taking a translation fault are not counted, as the page size would be undefined in that case. In this family, this is equal to ITLB_WALK_SMALL event. Note that partial translations that cause a translation table walk are also counted. Also note that this event does not count walks triggered by TLB maintenance operations."
 +    }
 +]
-diff --git a/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/trace.json b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/trace.json
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/trace.json b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/trace.json
 new file mode 100644
 index 000000000000..98f6fabfebc7
 --- /dev/null
-+++ b/tools/perf/pmu-events/arch/arm64/arm/c1-ultra/trace.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/c2-ultra/trace.json
 @@ -0,0 +1,38 @@
 +[
 +    {
@@ -2900,17 +3051,17 @@ index 000000000000..98f6fabfebc7
 +    }
 +]
 diff --git a/tools/perf/pmu-events/arch/arm64/mapfile.csv b/tools/perf/pmu-events/arch/arm64/mapfile.csv
-index 6375c60de797..7be589993034 100644
+index 7be589993034..e2fd71953064 100644
 --- a/tools/perf/pmu-events/arch/arm64/mapfile.csv
 +++ b/tools/perf/pmu-events/arch/arm64/mapfile.csv
-@@ -41,6 +41,7 @@
- 0x00000000410fd870,v1,arm/neoverse-n3,core
- 0x00000000410fd8a0,v1,arm/c1-nano,core
- 0x00000000410fd8b0,v1,arm/c1-pro,core
-+0x00000000410fd8c0,v1,arm/c1-ultra,core
+@@ -44,6 +44,7 @@
+ 0x00000000410fd8c0,v1,arm/c1-ultra,core
  0x00000000410fd8e0,v1,arm/neoverse-n3,core
  0x00000000410fd900,v1,arm/c1-premium,core
++0x00000000410fd960,v1,arm/c2-ultra,core
  0x00000000420f5160,v1,cavium/thunderx2,core
+ 0x00000000430f0af0,v1,cavium/thunderx2,core
+ 0x00000000460f0010,v1,fujitsu/a64fx,core
 
 -- 
 2.43.0
