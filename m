@@ -1,57 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796875852;
-	b=Vk5RHhz+HTxfZpr3yl0ZuNnIDX/UJ1JH0qPTwXnd54+cRcPKYlDi53lB+dIYBAQyAHTi
-	 HmxjqweeldCtI8bWqliqo5A+FyNArfaciXtzrb3hThryZShTdnJTqiDyEzVoySqIP4JvM
-	 2XX6m0f0MsNjii1c0xxX0Ol1BW0dbsCFIJbUh/4nypgyXIa2qBDfkU6omnxwaXwoWLKSH
-	 cD/pEzVzlyuPN/YfCp0fyONspcV7W5cacP65NzgYRpKoAxN7RRRVECyyoJzzN9tIAf8ce
-	 8gh6H5KkONnhhYw/M/Lv4k9TMdUmeldFJ9DyHbgmjacStZmuzFACzzLyMumb4auhCvw==
+	t=1796876152;
+	b=hiS+iGiCK56tAkISUDnNsJXXB6zLsX2QprPG2khZd101b0zQxgkM1f41BCY7B/xV+tw9
+	 fCsdZzmtDf12BW+skDvBkpAKTDb5Ag67EhW6TYKiGC3n8AIitUKReFRM1i/wyxqh8SQC5
+	 nnbmGrBoaIQJjaRVor1XslHfmuL2ppAUTULdEIoTECSqb4k15xA9Kek4F0oaJyzPxE0BZ
+	 BCJrlsHpwVHU5GuOQo4qPZanFRU9ihgtIHVmAvkALZ7dsc6HOpnTxic+WU9hMmIBLNTxu
+	 gd7lyyXF/XP7srAxYVJL6k5u4oN3BC4zB2PuPbgKTaXH37kQRPs3KFVRYWoCkEytYzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796875852;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9jQA5Q63zVZ+yPGsW9HJWTC9MR783CKMtHcQtrH1T54=;
-	b=otLFHRxu/x97clbvwhC4qyBImpVfVO/xs+juGcHkEAlzQeCVtWEX/FODOmEd6y5eeLzd
-	 g1TELoNm/bnG27uu6wjw8QDjoup3b2pGE+gdqhEBAE6q0MV26+HLiMvzzwlKQRo7lufGs
-	 xcl80QHZUZKPDSjhe9A50AY88aVIhvFs/orz+NoUn19KGO28gRhYSbgPHBmclh3xlBAki
-	 uOogLYgPW7ufcrEr7izIHyGO9u4p5/XaAUxQ6jG6Do7ByjaVez9XrOaPQSdLUaIr1DPpE
-	 L0VuWkjWpanE4zjj5VIfsY0LXqB3U0iJ70oaY/lr1CMtMxds8QraPsAAbGQxJ+9kqmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796876152;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=NKSag86BKBIn5el5MMYzDVhRhQ8kYzfWqWUtN3GI2G0=;
+	b=Cmws1ZWKEQAb1wyPQOgVv3nBZe1M00OLzDmWg48g8kK41OusM6UM5eoNSTOyHCkpkvWx
+	 FTxPSrhDRM+hh/DDN2vwnIMaedXKYbSbmIjgMtaTl+3INBi2zkVmOAz6e3KOYaN+M/dvB
+	 K/RZU94xPTzPYDpuRMLz76+W4r5hDSujCc4bo5ERUyrzp3rp+kPjpTieevUk5S3sIovqq
+	 LlvpaC28RwdRn1u2O6uQkXs1Qtv5ygxHGMyM0ZtAo9sgHlmtwYzDjOUAX7iShAbsJrnUe
+	 R42gPpB7phKNERfQwztjr+3gHX1HeUzIeTgLqWmIHkSxD3BNuaLh5oAi2hKXDz9aDaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCgqy+Ua;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YLIMqnTd;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HVt1du4O;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E4C606A31A;
-	Thu, 10 Dec 2026 04:10:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D662606A31A
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 04:15:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D662606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCgqy+Ua
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 218001F00936;
-	Thu, 10 Dec 2026 04:10:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796875852;
-	bh=9jQA5Q63zVZ+yPGsW9HJWTC9MR783CKMtHcQtrH1T54=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bCgqy+UasAbGNheYC5jXHhcjvWH2Ug7uv1rPa4YJHq0DC/jykr2micFo1J0rEBwrL
-	 AMfcjHJkJGYf5Hn/Gc9CDLh7qYgC1hZPFQxBr2TRbG6nJ93mXmiAjUZM+Bj+cgZyF4
-	 VzdI2d3sybgWoJIZQnCbPAQ5E9pNN9Gb/T+z8fUZzYx+i1S9ss/xtTHSQLcSMq4Vdn
-	 lhX51Tiect/5YdVTKeGST3f0s7TxTd/qpjA0FKEL9ozQcSiXMO9/HOYdu+UlBXqBev
-	 bpzA+qiDWjqKbhRiUH3bQd8IXS8bQNp2OKFUJ9K/u9061BGK69mpcmwXHlcuz/h8Qk
-	 7QJnQX+pt8Lgw==
-Date: Wed, 9 Dec 2026 20:10:50 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 00/11] perf build: Avoid pmu-events copies and improve
- build parallelism
-Message-ID: <axomSv9ho1l6kzdw@google.com>
-References: <20261208204900.2063768-1-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YLIMqnTd;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HVt1du4O
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9N1l4F2749070
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 04:15:51 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	NKSag86BKBIn5el5MMYzDVhRhQ8kYzfWqWUtN3GI2G0=; b=YLIMqnTdQL6P6Xhg
+	Ik4qmXAh/+1O68EleSpwhLFl3jkQ5T7ExXK5uQxuVcREFbA1e2HgHFJhtcQ1A28/
+	BDXDdMFGp/x6Y20NPn0d3iDsVlnqgVvufb27SOE8b+1HFUquMJ0Fb/sDN+tPpaIB
+	JFy57YHa7X7+xp0X2YYj5yYNoMdAy2FZTkVQxfdckK5h2LZvX39Zujgm9JFzuxcQ
+	bLA/XP3bq5x/mAH+giR2lQMxWB/8oHV89qKmvPpYKAtdcDJdhVFFX60MbcGgiiHU
+	0ZIqAp/HPKFCLFiyRlQ8bCTDXw6ii2gEgmE6BWgCQCd6swx94qCfC56EpzdMx+on
+	uWvxiA==
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfb3baeqq-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 04:15:51 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e0e9e61bc9so238833b3a.1
+        for <linux-perf-users@vger.kernel.org>; Wed, 09 Dec 2026 20:15:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796876150; x=1797480950; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NKSag86BKBIn5el5MMYzDVhRhQ8kYzfWqWUtN3GI2G0=;
+        b=HVt1du4OvfjzVt2etkY+N6NGx7R+7AXNadUmgi2oVxavBoSYFk4CxlQ87esVRP9eNP
+         a03CAwfBu5mVOtx+DlwdACJqaV0XnE4ngxACxYBH4kGSdQWTlFDpcGUiROxc6h2wiJy4
+         L+KOljiiax0VkfJQDzGeY9bPT+BYaIFZ8730b9fuyIch79rjK9Z84uMzeDEb23R9TLJa
+         yES6xjxjmS8I7WV5QNbsNz8Q12Rg86PSNpSkStzAcV6hsjXROx2u0HpKO7sThuFKT+g7
+         6ApKFVRJ1eZJt1X9ccIyPg7wkpRSSSGW41BG/3blEHduWfO756/VLS2siDeKwhOL8O5G
+         V5ig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796876150; x=1797480950;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NKSag86BKBIn5el5MMYzDVhRhQ8kYzfWqWUtN3GI2G0=;
+        b=GLLgxce1IUvLzB65Z+Hfcq/YBJ6qlnDow8MlcXKLC7muTp9QEZeW0in3uTqdmPWufL
+         E+6TmZKdLOjuDsEJ4IXElaj/bPfZnCUbcZfK4MjZ0QnioOJNp9fVL2vw7Mm9UNaP3W4o
+         IkAbXjs7iOgdf0ny2LlX9ljVv4wkY7r4/9uX4zhsfxDg3/WguHiaz393iuvswNepaznl
+         VxdOtRbdi3wyZtoxJtZ6ORC62NguVac3zGnXo9yieWugH5NryoWYfCcrh9EPrOh92QoF
+         83Ihg2rOcOi13kI2TVfBUntWVSLyqogzWHGnZ8SxTGkoRp6xHFS+ql45fyZh01jFb2iw
+         BEbQ==
+X-Forwarded-Encrypted: i=1; AL+hErGnxiF7/QGIOo2GT21nGgtwsHvRdEr3vdnG5tTcQsvK9Vl5qeZEiY5jDJVc6supzjjnYfv/BwIkTrwPvRcxxVIW@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwrAwQ0XW0wkMTJgohnJYcTDMnsIgckKJRJNXK60iaY9bnc6JJ
+	fqDTLCq20hyiMRSY1FZ7q0SQcJ2/G1cTXiKkCgAUvBELVNmbs0YNJWvUdw+xvaVaOftryMYkPv8
+	QtQd84UW+GxSLQDji6QOsBm/ehziatFebZTW4tjIo/cnE14AzMDUQ37yScNV7amH2RQ6DHI7m
+X-Gm-Gg: AZFdTZdJeElqGACQBb/oegssp+cqknEWg9jHg/ffz3f+cGw8bs9II7KPFDRvT+Kg20D
+	UKRHh+1iFm5AAS/pViUqRLLIrXpD+lqO4S0IH8qNopYUlRDTe8R3CDFhekv0gXdJmsIne32qDX9
+	9n9AyHxUPOdMb6qPH0VJ58rsbW2575ile7jXPL0SkHzDOXTdMzJE7V0ePiDfXzxjhE4vkISxqxG
+	Wlzncu01qaMBeXBCdJTJTO8JnbcOagjsox7alXvk1wJFz0h11sSqISFhTliccqyJUfKIorALlT0
+	tb0ELKolPuLbRXlPFhBzLPCSHhFlW27nEAK50j+B1OXxZyk1z3zWceEYt+dEFew2UCaR4lfMrME
+	mGnysngSiOn3HX8EL0YJJaPcJHhQFK31PVKHVxtg7iOWDLn2ZCPPgTXVBdQbGhfMccdWhYkh0dA
+	Qi03UPPrPp0Du5OFnnaOLDjmVZ9qh7ykI0qHOlPqdQvx5YVRfQcbrgr1CiLso=
+X-Received: by 2002:a17:90a:d10:b0:3b5:c67f:1aaf with SMTP id 98e67ed59e1d1-3b877307c5amr2739334a91.13.1796876150401;
+        Wed, 09 Dec 2026 20:15:50 -0800 (PST)
+X-Received: by 2002:a17:90a:d10:b0:3b5:c67f:1aaf with SMTP id 98e67ed59e1d1-3b877307c5amr2739322a91.13.1796876149946;
+        Wed, 09 Dec 2026 20:15:49 -0800 (PST)
+Received: from [10.149.35.245] (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a0543f16sm1288014a91.9.2026.12.09.20.15.45
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 20:15:49 -0800 (PST)
+Message-ID: <49ec4719-4f6a-46b2-b773-76a6cfa5a5a4@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 09:45:44 +0530
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,268 +116,81 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261208204900.2063768-1-irogers@google.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] perf/arm_brbe: fix shift-out-of-bounds in
+ brbinf_get_cycles()
+To: Leo Yan <leo.yan@arm.com>
+Cc: will@kernel.org, mark.rutland@arm.com, anshuman.khandual@arm.com,
+        robh@kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+        ganapatrao.kulkarni@oss.qualcomm.com, trilok.soni@oss.qualcomm.com,
+        ashok.raj@oss.qualcomm.com, jonathan.cameron@oss.qualcomm.com,
+        stable@vger.kernel.org
+References: <20261129200217.3193798-1-sawan.n@oss.qualcomm.com>
+ <20261209100326.GA8500@e132581.arm.com>
+Content-Language: en-US
+From: Sawan H N <sawan.n@oss.qualcomm.com>
+In-Reply-To: <20261209100326.GA8500@e132581.arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAxNiBTYWx0ZWRfX+M0nulieYOZG
+ rV4KzMHnWhJAnQmWTtxHLEaYLeITYFfFQuRwOYFCbpNO+2pjWgpmExOZb9f1gk0XJBPOSGv3v1h
+ P5O9M5tY6pQH8U321HxaQoNhJ6tbsyc=
+X-Authority-Analysis: v=2.4 cv=WYSZ+EhX c=1 sm=1 tr=0 ts=6b1a2777 cx=c_pps
+ a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=7CQSdrXTAAAA:8 a=Q8kNWXnoHPTqEvdzy20A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=OpyuDcXvxspvyRM73sMx:22 a=a-qgeE7W1pNrGK8U0ZQC:22
+X-Proofpoint-GUID: 60csvOmBduC_iQds1K4imb7r1jLzxEpA
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAxNiBTYWx0ZWRfX8MyS/+mlYoJD
+ vHm69bZDN31PvOKbKdHtQurCb171PgnFsl1qTZiFOnBSYL1fruwm+wCf68I8dnm8Gy2ZPcSkfVu
+ m6XudbzFZbY0muL3hAFZZsrvKDG2kSCF0ZVmMzyVymTUyjXBExS8NvouQIBz73tquhMXIxFw3zw
+ s4Qby/L1YUHSnread8yYgqjQjT9Y4eR4hM4t3jqKM302hpfG1XBZkpNyDs+Hma1+GjKpJtK35qW
+ AaD7zqEzb2n03KWexmjUOvcfta9XBGhilYvUF5pD4mkg5eRN8HfQjDAxbRGaWstFJWl4xRj8SV0
+ kbs0IakNqN/yhnfgD+XtmAJO+p0Xi0HLUfALgxkjIvHs9EL0EEuRupJnLfVzgkXiJRTZzO5CliX
+ jk7vGe1b92fxveJ+NuoJvuyf92kUEzrKqT/OoNgs844XCsyrkJpeF61ejCdhV9zXyoLOZNilhNj
+ wLbiZTk4RhYSkNno64g==
+X-Proofpoint-ORIG-GUID: 60csvOmBduC_iQds1K4imb7r1jLzxEpA
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 malwarescore=0 suspectscore=0 lowpriorityscore=0
+ impostorscore=0 adultscore=0 phishscore=0 priorityscore=1501 bulkscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612100016
 
-On Tue, Dec 08, 2026 at 12:48:49PM -0800, Ian Rogers wrote:
-> This series fixes unconditional dlfilter rebuilds on incremental
-> builds, removes the copy of ~1,013 checked-in pmu-events JSON/CSV files
-> into $(OUTPUT) during out-of-tree builds, hardens pmu-events file
-> discovery against stray and backup files, and removes several
-> serialization bottlenecks in the perf build and build-test:
 
-It would be great if you can share the latency profiling result before
-and after this change.  Something like below.
+On 09-12-2026 15:33, Leo Yan wrote:
+> On Mon, Nov 30, 2026 at 01:32:17AM +0530, Sawan H N wrote:
+>
+>> @@ -187,9 +187,13 @@ static u16 brbinf_get_cycles(u64 brbinf)
+>>   	if (!exp)
+>>   		return mant;
+>>   
+>> +	/* (mant | 0x100) << (exp - 1) exceeds U16_MAX from exp == 9 */
+>> +	if (exp >= 9)
+>> +		return U16_MAX;
+>> +
+> I'd use exp > 8 here because 8 is the largest exponent for which
+> the decoded count fits in u16.
+>
+>      /*
+>       * Bit layout: [ 1 : M (8 bits) : (exp - 1) zero bits ].
+>       * It takes exp + 8 bits, so exp > 8 exceeds U16_MAX.
+>       */
+>      if (exp > 8)
+>          return U16_MAX;
+>
+> Otherwise, LGTM:
+>
+> Reviewed-by: Leo Yan <leo.yan@arm.com>
+  It seems more appropriate to use exp > 8 here. I'll make the changes 
+accordingly.
 
-  $ perf record --latency -- make
-  $ perf report --latency -s comm
+Thanks for the review.
 
-Thanks,
-Namhyung
-
-> 
-> - Patch 1 (Fixes: avoid unconditional dlfilter rebuilds):
->   * Replace FORCE on the dlfilters/%.o and dlfilters/%.so rules in
->     Makefile.perf with write-if-changed command files
->     (.dlfilters-cc.cmd and .dlfilters-ld.cmd) so unchanged incremental
->     builds do not recompile and relink all 3 dlfilter shared libraries
->     every time, while CC/EXTRA_CFLAGS/LDFLAGS changes still trigger
->     rebuilds.
-> 
-> - Patches 2-5 (Fixes & no-copy pmu-events overlay & hardening):
->   * Ignore hidden, backup, non-list, and generated JSON files in
->     metric.py and jevents.py via shared helpers (Patch 2 carries Fixes
->     tags and sits right after Patch 1 for easy cherry-picking).
->   * Refactor jevents.py directory scanning into an in-memory map
->     (Patch 3) and add --gen-dir, --gen-manifest, and --gen-file overlay
->     options (Patch 4) so generated JSONs live in $(OUTPUT)pmu-events/gen/
->     for both in-tree and out-of-tree builds without copying checked-in
->     sources or polluting the source tree.
->   * Track input file lists with write-if-changed manifests via GNU
->     Make's $(file ...) built-in, derive model lists from mapfile.csv,
->     guard legacy $(OUTPUT)pmu-events/arch cleanup with realpath, and
->     drop the 1,013 per-file COPY rules and orphan-pruning logic
->     (Patch 5).
->   * Preserves byte-for-byte identical pmu-events.c and
->     pmu-events-string.c outputs (and Python-free NO_JEVENTS=1 builds).
-> 
-> - Patches 6-9 (pmu-events generation & test parallelism):
->   * Scope LoadAllModelEvents() via mapfile.csv so AMD models do not
->     parse Intel event JSONs and vice versa (and ARM stays scoped to its
->     vendor), reset global state across LoadEvents() calls, and add unit
->     tests in metric_test.py (Patch 6).
->   * Add atomic WriteMetricsOutput() and --output-dir batch mode to
->     amd_metrics.py, arm64_metrics.py, and intel_metrics.py (Patch 7).
->   * Replace 136 per-model/per-file metric generation rules in
->     pmu-events/Build with 3 parallel stamp-gated batch invocations
->     (~0.5 s wall time for all 136 JSONs: 87 ms AMD, 121 ms ARM64,
->     503 ms Intel) (Patch 8).
->   * Move EMPTY_PMU_EVENTS_TEST_LOG and METRIC_TEST_LOG off pmu-events.c
->     onto pmu-events-in.o so tests run in parallel with jevents.py and C
->     compilation (Patch 9).
-> 
-> - Patch 10 (header-only prepare dependencies):
->   * Split phony lib{api,bpf,perf,subcmd,symbol}-headers targets running
->     only install_headers out of the full archive rules in Makefile.perf
->     (updating bpf_skel.mak to depend on bpf_helper_defs.h instead of
->     libbpf.a).
->   * Use those header targets in prepare and libperf-headers in
->     LIBPMU_EVENTS_IN so library archive builds run in parallel with perf
->     object compilation and pmu-events.
-> 
-> - Patch 11 (build-test linter deduplication):
->   * Pass NO_SHELLCHECK=1 NO_MYPY=1 NO_PYLINT=1 to all perf build
->     targets in tools/perf/tests/make except make_pure and make_pure_O
->     (including tarpkg via perf-targz-src-pkg) so static checks run once
->     per suite instead of repeating ~291 linter invocations on every
->     build configuration, and chain '&&' specifically on make_pure and
->     make_pure_O so linter failures fail the test cleanly without
->     regressing make_doc / make_doc_O.
-> 
-> Changes in v3
-> -------------
-> Address the v2 upstream Sashiko review findings on Patch 11 (was 9) and
-> additional local Sashiko review findings & split recommendations:
-> https://lore.kernel.org/linux-perf-users/20261206185123.4143797-1-irogers@google.com/
-> 
-> - Patch 2: Reject empty directory names in metric.IsValidDirName() so
->   paths containing "//" cannot slip past directory validation.
-> - Patches 3-4 (split from v2 Patch 3): Separate the ftw() -> in-memory
->   tree map refactor and backup-file hardening (Patch 3) from adding the
->   --gen-dir/--gen-manifest/--gen-file overlay CLI options (Patch 4),
->   and validate the arch component via metric.IsValidDirName() in
->   Patch 4 so leading "./" or "/" paths raise ValueError instead of
->   being silently skipped.
-> - Patch 5 (was v2 Patch 4): Guard legacy $(OUTPUT)pmu-events/arch
->   cleanup in pmu-events-clean with realpath so in-tree cleans such as
->   "make tools/perf_clean", "make tools/clean", or "make O=. clean"
->   (where OUTPUT points at the source tree) never delete the checked-in
->   tools/perf/pmu-events/arch directory.
-> - Patches 6-7 (split from v2 Patch 5): Separate mapfile.csv vendor
->   scoping, LoadEvents() state reset, and metric_test.py tests (Patch 6)
->   from WriteMetricsOutput() and --output-dir batch CLI support in
->   amd_metrics.py, arm64_metrics.py, and intel_metrics.py (Patch 7).
-> - Patch 11 (was v2 Patch 9):
->   * Scope the '&&' exit-status propagation via cmd_sep to make_pure and
->     make_pure_O (leaving ';' on make_with_gtk4, make_static, and other
->     $(run)/$(run_O) targets) so make_doc and make_doc_O do not fail on
->     pre-existing Documentation/Makefile issues while make_pure and
->     make_pure_O still fail when a linter fails after perf links.
->   * Forward extra make arguments in tools/perf/tests/perf-targz-src-pkg
->     and pass NO_LINT_OPT from tarpkg so build-test does not run linters
->     a second time.
-> 
-> Changes in v2
-> -------------
-> Address all Sashiko review findings from v1 and add Patch 1:
-> https://lore.kernel.org/linux-perf-users/20261206021147.3036701-1-irogers@google.com/
-> 
-> - Patch 1 (new): Replace FORCE on dlfilter rules with write-if-changed
->   .dlfilters-cc.cmd / .dlfilters-ld.cmd flag tracking (placed first
->   alongside Patch 2 so Fixes commits can be cherry-picked cleanly).
-> - Patch 2 (was v1 Patch 1): Add Fixes tags (6bd6c5ef6c7a, e205952db771),
->   extract shared IsValidDirName(), IsValidJsonFilename(), and
->   _iter_event_dicts() helpers in metric.py, and drop redundant
->   dot/filename checks.
-> - Patches 3-4 (was v1 Patch 2): Reuse metric.IsValidDirName() and
->   metric.IsValidJsonFilename() in jevents.py instead of duplicating the
->   filter logic.
-> - Patch 5 (was v1 Patch 3): Escape '#' via $(pound) inside $(shell ...)
->   in pmu-events/Build for GNU Make 4.0-4.2 compatibility; guard
->   manifest $(file ...) writes against make -q and -t in addition to -n;
->   clean jevents-*-files.tmp in pmu-events-clean and .gitignore.
-> - Patches 6-7 (was v1 Patch 4): Add "assert _args is not None" in
->   generate_model() in amd_metrics.py, arm64_metrics.py, and
->   intel_metrics.py for stricter mypy versions; use atomic write
->   (sibling temp file + os.replace()) in WriteMetricsOutput().
-> - Patch 8 (was v1 Patch 5): Remove any pre-existing stamp and touch
->   $@.tmp before running $(PYTHON), then mv $@.tmp $@ on success
->   (removing $@.tmp on failure) so the stamp mtime is never newer than
->   the generated JSONs (0 no-op remakes instead of 136) and interrupted
->   runs never leave a stale stamp; force stamp regeneration via
->   $(wildcard)/$(filter-out) if any individual generated JSON is
->   missing.
-> - Patch 11 (was v1 Patch 8): Chain '&&' from ( eval $$cmd ) through
->   echo into $(call test,$@) / $(call test_O,$@) so linter failures
->   after perf links fail make_pure / make_pure_O; also pass NO_LINT_OPT
->   to python_perf_target, clean, and feature-dump.
-> 
-> Build performance impact
-> ------------------------
-> Measured on a 28-thread x86_64 host (clean out-of-tree builds from
-> identical worktrees, default JEVENTS_ARCH=all):
-> - Full default build (including shellcheck, mypy, pylint):
->   * Wall time: 75.98 s -> 65.94 s (-13.2%, -10.04 s)
->   * CPU time:  472.3 s -> 396.6 s (-16.0%, -75.8 CPU-s)
->   * Log lines: 2,423 -> 1,165 (-51.9%)
-> - Full build without linters (NO_SHELLCHECK=1 NO_MYPY=1 NO_PYLINT=1):
->   * Wall time: 57.83 s -> 44.70 s (-22.7%, -13.13 s)
->   * CPU time:  222.5 s -> 142.0 s (-36.2%, -80.5 CPU-s)
->   * Log lines: 2,125 -> 870 (-59.1%)
-> - Cold libpmu-events.a build: net wall time (excluding feature
->   detection) drops from 9.22 s to 4.96 s (-46.2%; gross 13.95 s to
->   8.80 s), COPY rules drop from 1,013 to 0, and build log lines drop
->   from 1,330 to 60 (-95.5%).
-> - Metric JSON generation: 136 separate Python processes drop to 3
->   parallel vendor-scoped invocations (~0.5 s wall time total: 87 ms
->   AMD, 121 ms ARM64, 503 ms Intel).
-> - prepare / single-object builds: lib{api,bpf,perf,subcmd,symbol}.a
->   no longer serialize perf object compilation or pmu-events (saving
->   ~1 s of libperf.a compile latency before pmu-events starts, and
->   eliminating all 5 archive builds for single-object targets like
->   perf.o or util/symbol.o).
-> - build-test (tests/make): a single shellcheck + mypy + pylint pass
->   (187 shell scripts and 52 Python files, 291 invocations) consumes
->   ~272 CPU-seconds (241 s user + 32 s sys); running it once on
->   make_pure_O instead of ~43 times across make build-test eliminates
->   >11,000 CPU-seconds of redundant static analysis.
-> 
-> Tool-generated content disclosure
-> ---------------------------------
-> Per Documentation/process/coding-assistants.rst and
-> Documentation/process/generated-content.rst, this series was developed
-> with AI assistance from Jetski. Across interactive sessions guided by
-> the author, Jetski analyzed the pmu-events, prepare, and dlfilter build
-> dependencies, drafted the Python, Makefile/Build, unit test, commit
-> message, and cover letter changes (including the v2 and v3 fixes and
-> splits addressing Sashiko review feedback), and ran the verification
-> checks listed below.
-> 
-> Testing
-> -------
-> Tested on x86_64 Linux (GCC, Clang 21.1.8, bpf-gcc 16.1.0, 28 cores):
-> - Byte-for-byte comparison of all 137 generated JSONs, pmu-events.c,
->   pmu-events-string.c, and standalone single-model CLI invocations of
->   amd_metrics.py, arm64_metrics.py, and intel_metrics.py against
->   pre-series baselines.
-> - Split commit boundaries (Patches 2, 3, 4, 6, 7) individually verified
->   with metric_test.py, mypy, pylint, jevents.py, and standalone metric
->   generators; verified --gen-file rejects "//", "./", "/", and "../"
->   paths with ValueError.
-> - pmu-events-clean realpath guard verified for empty O=, in-tree O=,
->   symlinked in-tree O= (preserving checked-in pmu-events/arch/), and
->   out-of-tree O= (deleting legacy $(OUTPUT)pmu-events/arch/).
-> - Incremental no-op rebuild verified via "make -d" (0 extra-metric
->   targets remade), missing single-JSON recovery (deleting
->   skylake/extra-metrics.json triggers only intel-metrics.stamp and
->   restores byte-identical output), make -n/-q/-t dry-runs (0 .tmp
->   files created), and pmu-events-clean (.tmp manifest removal).
-> - dlfilters: verified 0 CC/LINK on unchanged incremental rebuilds, full
->   recompile+relink on EXTRA_CFLAGS and CC=clang coverage flag changes,
->   relink-only (0 CC) on LDFLAGS-only changes, and clean removal of
->   .dlfilters-*.cmd, *.o, and *.so.
-> - metric_test.py (8/8 tests including test_MapfileVendorScoping),
->   mypy-pmu-events, pylint-pmu-events, shellcheck on perf-targz-src-pkg,
->   and tools/perf/tests/shell/jevents_bad_key.sh.
-> - Out-of-tree and in-tree builds, JEVENTS_ARCH={all,x86,arm64,nds32},
->   NO_JEVENTS=1 (including without python3 on PATH under NO_JEVENTS=1
->   NO_LIBBPF=1), NO_LIBBPF=1, LIBBPF_DYNAMIC=1 (with BPF skeletons),
->   single-object builds (perf.o and util/symbol.o confirming no .a
->   archives compile during prepare), clean, and tests/make
->   (make_minimal_O, make_doc_O, make_pure_O, tarpkg with linters stubbed
->   to false passing, and MYPY=false make_pure_O with MAKE_F="make -k"
->   confirmed to fail even after perf links).
-> - scripts/checkpatch.pl across all 11 patches (0 errors; only the
->   expected "none none" positional args warning in pmu-events/Build).
-> 
-> Not tested:
-> - Native builds on non-x86 hosts (arm64, riscv, powerpc, s390),
->   cross-compilation builds, and GNU Make 4.0-4.2 binaries directly.
-> - Full end-to-end "make build-test" on this branch (make_gen_vmlinux_h_O
->   hit an unrelated bpf-gcc 16 C23 error on BTF-generated vmlinux.h,
->   which is being fixed separately).
-> - Runtime execution of make_kernelsrc and make_kernelsrc_tools
->   (verified by expanded command inspection only).
-> 
-> Ian Rogers (11):
->   perf build: Track dlfilter compiler and linker flags instead of FORCE
->   perf pmu-events: Ignore backup and non-event JSON files in metric.py
->   perf jevents: Replace ftw() with in-memory tree map and ignore backups
->   perf jevents: Support --gen-dir/--gen-manifest overlay
->   perf build: Avoid copying pmu-events JSON files into OUTPUT
->   perf pmu-events: Scope LoadEvents() via mapfile.csv and reset state
->   perf pmu-events: Add --output-dir batch mode to metric generators
->   perf build: Batch metric JSON generation in pmu-events/Build
->   perf build: Run pmu-events tests in parallel with jevents.py
->   perf build: Depend on lib*-headers instead of archives in prepare
->   perf tests make: Only run shellcheck, mypy and pylint in pure builds
-> 
->  tools/perf/.gitignore                  |   6 +-
->  tools/perf/Makefile.perf               | 109 +++++++----
->  tools/perf/bpf_skel.mak                |   2 +-
->  tools/perf/pmu-events/Build            | 221 +++++++++++----------
->  tools/perf/pmu-events/amd_metrics.py   |  71 ++++---
->  tools/perf/pmu-events/arm64_metrics.py |  46 +++--
->  tools/perf/pmu-events/intel_metrics.py |  88 +++++----
->  tools/perf/pmu-events/jevents.py       | 255 +++++++++++++++----------
->  tools/perf/pmu-events/metric.py        | 217 +++++++++++++++++----
->  tools/perf/pmu-events/metric_test.py   |  65 +++++++
->  tools/perf/tests/make                  |  40 ++--
->  tools/perf/tests/perf-targz-src-pkg    |   2 +-
->  12 files changed, 762 insertions(+), 360 deletions(-)
-> 
-> 
-> base-commit: a8f12b3d8ab070014eb2908791e52381ddeff077
-> -- 
-> 2.56.1.915.g69d5ec7298-goog
+Regards,
+Sawan H N
