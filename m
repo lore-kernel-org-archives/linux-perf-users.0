@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920949;
-	b=fDOkZrY6blIjnHKAkTw4SGlZkIfOWbj42Z5b/beP0XPUOmZ4H1ngvs1wCvWsRJ8KSolb
-	 Kyyu50d7OE/uqgcfJ3v8Q7B7qi5DttdxwA5EfOcJpwYY5EgrqXqQPFIwd1drm8pYDqhqu
-	 Llsj1YmC8HrKckP1j1qfgd4f1SXjpSddrq9sVO9eGW/gVV0g8BOht0vbsAk6t3zxvkOV9
-	 nOpnNxPviHWR88mv6e+DcunQCvCTftVw/14DJ9+jEQKaBt/JxiycI39mrSakdJBvILDO9
-	 pjOZtsjWAMuZE2mAf4b8oku0gfB+AxYG1rzH0wFKCBcieOcPPsj7x7vd1gtLDXJV++g==
+	t=1796921001;
+	b=R0iPX0P9K65XO4Rlpe4MA4XVpIJn1e2vDmMBmwzFW3ETHv43ZWxEo5VldaCiy1GlsZAO
+	 9bd+imX9X+bXmOkZnw7t9FSygP7Gecp/AM7YrRgokAd8lI+ptKhD9RQ2O4srMXWJsFSxu
+	 xD9XY3hJZCePvB+HrF3HyYXzMk9Z8ZWckcN2HwSj/59eh97J/yvMH4wB80mbOsK63SOkJ
+	 cVdj9wq2q3wXbmCRUTMyePiUUEkIFo1KLMYO1NnGNfleO8UnZf3jrPmsrhRoXBh7DCmUq
+	 Kmfd6J/g4xh4x1X4zE8qsfAOakQp9ZkHqIQyEt1kBmrgVJ9jrrw/58u7pT2CXLwFmUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921001;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=im6lPVDkYPQ5noQdFR5qRDvDpBtTGA23Gk92K3XI6tI=;
-	b=S/WI/rrj9tf6di/wEbjPkRWI9Ts1AE+ndP70lNFk2ClE4S1fn300cLqG/UkzSuNOxdx4
-	 rKi/EiLdzRZXHM+HWakCLSC5nnlvjK3ZmZCgA06UkKK5aJrLUWNwMuGws6zQiENG+4xd4
-	 XdIYbOAt2GA3ig12pRWTbP0OlCoYpHIGReLPyz/mUm2QTpoKURBgFqKlw5fu65pPp5apA
-	 ugcYtozUKKBuPqbxga+AH53bggPUpMnD+1D2uJsHR83xABlyFpMC2zVLxeeAJgI7UgNGb
-	 vbhZAXgR7qXPxabpzua5N3+XeUYycnd6D8y96AJHZBMM3aj0xd27tbuF/zAjdtmTJVw==
+	bh=KTiXY4HmoGjYId1xbOFowvmYVOWxuKkDfqarBpkYdWs=;
+	b=FMaUC9srillHaMMeEpNqsJjtalT65Y14oYzqChG1v7SSJsK3rBu1rXTANDFEyiUgdEZU
+	 q814YcAlg1f1GmvTtJ89KYvnHdda1NdN9tkZK9kToFG5uOS9yjLBqd9bB4szPGXDs1Yqk
+	 MICjGmasLrXFStYsHyr0cWy749SO3AHleiQ5hHD881swPk151s7uUTG+48OZH3QoHvX02
+	 O+WgAqCmJoRbq+6rznPdkI2/bBkDypflc+u3BH3APnVCJKSNY6vKRvP19V4wtmWYph7fD
+	 I+OQGKt4WTdBCgRBbCVxiCtuN9PeOezARvvrMK1QZdvkRcUsrAFtlZLG8xERIdl+i7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mD04ygE1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PVSrwb7J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CB7F606A33B
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 16:42:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 968E6606A31A
+	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 16:43:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mD04ygE1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 583601F00936;
-	Thu, 10 Dec 2026 16:42:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PVSrwb7J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F4E51F00936;
+	Thu, 10 Dec 2026 16:43:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796920949;
-	bh=im6lPVDkYPQ5noQdFR5qRDvDpBtTGA23Gk92K3XI6tI=;
+	s=k20260515; t=1796921001;
+	bh=KTiXY4HmoGjYId1xbOFowvmYVOWxuKkDfqarBpkYdWs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mD04ygE1vpmULrEb1lHnnvUEfTEns8t9X+4zHiUlwlaX44CElnWRcUIScKVbdqRfr
-	 rsAYNgUD6NCpu3NA2gv+ONOp47QD7VBqLQkZWo7EMdHiUHbjHNZy9N4cj8KV5KBBDd
-	 rKDNX7H4ShvMeHPDwLSfJ6C0z2lIYsmNxpqO8YbfBWFozn9HhtJIXadzLg7bjU7POV
-	 zbwYRpTJjTu1cThcVPqmJ/jSeNc1jTUmDCs6+o3VL8IuJ3n7rPPgfjvesjAxYzAyJm
-	 wWNgshxRDr5jQPAbBtXFyGwHyBudqAgv9wEZjItwpuuFBYIwyc6FkpnvTz7502f6Gh
-	 yDi8+ABEWikVw==
-Message-ID: <sashiko-outbox-261639@kernel.org>
+	b=PVSrwb7JnkaJKZ165lN7bIOepxzrEQOLf8LihfbhAtTcWveBj4W8AwxwDpxkYF+TM
+	 JD82Vcl/5aYRSCyvGoi7dc1oQhf350clzdRKcLSEnEq6gKPmChx1cSBdCA91RFP7pF
+	 xn7R0hc5jLeVQAQKNaP/4c4oCcMvmy7pJnfS7qrbwGedrBmeosDOUr+3zvMo/Dt55x
+	 2/Tv8Z4whbq5QsfPKRXp6irFaBGq40nBfWxOt3dMMLrinCZ/hYtPMpZUiPn0j76/+r
+	 O/bislZhqq2U5ho1VG+Y1qUjvEqjQk1VSuszZfYxCKMCbCPS7dP8GRSxfi0hLqtfgy
+	 pvaWYUEETmnzg==
+Message-ID: <sashiko-outbox-261650@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 22/35] perf cs-etm: Fold packet state into the trace
- ID queue
+Subject: Re: [PATCH v2 27/35] perf cs-etm: Require OpenCSD 1.9.0
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Clark" <james.clark@linaro.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261210-james-coresight-jit-v2-22-981dc795deb0@linaro.org>
+In-Reply-To: <20261210-james-coresight-jit-v2-27-981dc795deb0@linaro.org>
 References: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
- <20261210-james-coresight-jit-v2-22-981dc795deb0@linaro.org>
+ <20261210-james-coresight-jit-v2-27-981dc795deb0@linaro.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,72 +60,42 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 16:42:28 +0000
+Date: Thu, 10 Dec 2026 16:43:20 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] perf cs-etm: min-heap stall in cs_etm__pop_heap() without
-  virtual timestamps
+- [Low] perf: Makefile.config states libopencsd > 1.9.0 instead of >=3D
+  1.9.0
 --
 
-commit 15ede46d9b79b6e10ccab19340a1265c863b3891
+commit 000dd4571047bd6b649c406df8194d6072d45d5d
 Author: James Clark <james.clark@linaro.org>
 
-perf cs-etm: Fold packet state into the trace ID queue
+perf cs-etm: Require OpenCSD 1.9.0
 
-This commit removes struct cs_etm_packet_queue, moves its packet_count
-and cs_timestamp fields into struct cs_etm_traceid_queue, and simplifies
-the queue time check in cs_etm__pop_heap().
+This commit raises the minimum required OpenCSD library version to 1.9.0
+in the feature test and updates the CORESIGHT=3D1 build error message in
+tools/perf/Makefile.config.
 
-> diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
-> index 1143c3fbb1007..d4fefb4e94985 100644
-> --- a/tools/perf/util/cs-etm.c
-> +++ b/tools/perf/util/cs-etm.c
+> diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
+> index 576afb8ebfb6e..a8e71d4230bd9 100644
+> --- a/tools/perf/Makefile.config
+> +++ b/tools/perf/Makefile.config
+> @@ -534,7 +534,7 @@ ifdef CORESIGHT
+>        endif
+>      endif
+>    else
+> -    $(error Error: No libopencsd library found or the version is not up-=
+to-date. Please install recent libopencsd to build with CORESIGHT=3D1)
+> +    $(error Error: No libopencsd library found or the version is not up-=
+to-date. Please install libopencsd > 1.9.0 to build with CORESIGHT=3D1)
 
-[ ... ]
-
-> @@ -2706,15 +2659,11 @@ static int cs_etm__pop_heap(struct cs_etm_auxtrac=
-e *etm, u64 timestamp)
->  		etmq =3D queue->priv;
-> =20
->  		/* Don't go further than the trace timestamp or collection time */
-> -		if (etm->has_virtual_ts) {
-> -			if (etm->heap.heap_array[0].ordinal >=3D timestamp)
-> -				break;
-> -		} else {
-> -			/* MAX_TIMESTAMP implies no time on AUX samples, don't use it */
-> -			if (timestamp !=3D MAX_TIMESTAMP &&
-> -			    etmq->buffer->time >=3D timestamp)
-> -				break;
-> -		}
-> +		queue_time =3D etm->has_virtual_ts ? etm->heap.heap_array[0].ordinal :
-> +						   etmq->buffer->time;
-> +		/* MAX_TIMESTAMP implies no time on AUX samples, don't use it */
-> +		if (timestamp !=3D MAX_TIMESTAMP && queue_time >=3D timestamp)
-> +			break;
-
-[Severity: Medium]
-Can etm->heap stall earlier trace queues here when hardware timestamps are
-present without virtual timestamps?
-
-When etm->has_timestamps is set and etm->has_virtual_ts is false,
-cs_etm__prime_heap() adds every non-empty queue to etm->heap up front
-using cs_etm__etmq_get_sort_timestamp(), which returns tidq->cs_timestamp
-(0 before the first timestamp packet).
-
-The min-heap is therefore ordered by raw CoreSight timestamp rather than
-etmq->buffer->time, yet cs_etm__pop_heap() breaks out of the loop whenever
-heap_array[0] has etmq->buffer->time >=3D timestamp.
-
-With an early queue A (buffer->time =3D 1000) and a later queue B
-(buffer->time =3D 5000), both start at ordinal 0.  Once queue B sits at
-heap_array[0] (initially, or after queue A decodes a non-zero timestamp),
-every Perf event between 1000 and 5000 hits queue_time >=3D timestamp.
-
-Queue A then stalls until timestamp reaches 5000 or flush, so intervening
-mmap, comm, and switch events are processed out of order before queue A's
-earlier trace, corrupting map, symbol, and thread attribution.
+[Severity: Low]
+Should this say >=3D 1.9.0 instead of > 1.9.0?  The feature check in
+tools/build/feature/test-libopencsd.c accepts 1.9.0 and prints
+"OpenCSD >=3D 1.9.0 is required", so > 1.9.0 can mislead users into
+thinking 1.9.0 is not sufficient.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-james-core=
-sight-jit-v2-0-981dc795deb0@linaro.org?part=3D22
+sight-jit-v2-0-981dc795deb0@linaro.org?part=3D27
