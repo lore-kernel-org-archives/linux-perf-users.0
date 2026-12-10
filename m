@@ -1,78 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921693;
-	b=TgFAMv7NfI1uWhjmOnyDwL9y0v9OjKdc8fFp8Omt0x51xo5vyKedKHcKiwUJub0RZTR3
-	 GHx8uMAor98iuRdMB/qp3QyQqQw4TaYe2PKYU4nQay1Lhe2etBu3vr/1nkpQ3eXVpO5Iq
-	 qIsT00xFu7f5M68mOWxU9hlNv5bFlR8f8LCP/mDFuBEjQEsSYFMMXK0IyTlFCQLMy88GN
-	 uuFEAyL3rXuWS5jv4FT38bTGMjU/mPh2Jax8tO3Sw99w0w6+aTXADNL0OYKUDx4DEvJj9
-	 OIPpFeZaGXZ9tHMRE3f6shRLrdToG3bNoLFeTjEdmiUs5ySZ8u+4EtMo+PxQa/Tc3TA==
+	t=1796921700;
+	b=bBxXfb4o+XBxhfiTzRxlvB7SzfkYBrssjo/L9zcFJqT1wETKPgPt73KbrbkAuhYmEaZK
+	 qqQuFz3C47N+Z5+gE8NwyWTJGWmUDssLBIwM22l/YutcDB7ZHR/Bg2gxOwR+BX+a88siV
+	 UxYBUp6bvXK1LIGphWUYJCvjamg8RTd6xErhi1Rm4qVAO3Ay/fRmJtS/H87YZYOInZyBI
+	 8IVcKQ0mxi7ksmxLlw9k2B7n2GR4jGIjqqJ8Z0DczPdVFaFbFEhXgPMx3UgjJ7gJ1MsJq
+	 UQpyaKPmN8lGNLDXooJzDM0MJIkeroKRjLD+55qMSPF54RBEYksMZ2uexfW9U6w8v1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921700;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=SGOkrVQ+u0zXOMEWEyZ1FV46yQ/0StjE7Y/zXIRnaYA=;
-	b=dvlXGH8SLxRrSPJOmCZniljbWywVdGCnCCdiF+oya73m5+JDsQsA2E3PiNBR6F1R4XP6
-	 OOgKAo4gR3NYHXSLB1v8z8qCKZOBK+k5/DD1VNhwFTi4WpNntHEXJGvfBIzCP3FkdaT87
-	 6P+UJinBvKWsrURuMXbNY9lQ1rpwwqawWgj4IGdbAFyzr78DiDrLjYT3q0ZUykGxOFI0I
-	 +IiSgk7GUBx2KRouXoykXHijIpjeY/MrRhAgx8q/erSQobRzO4SHwytFH+ulQEsOiVtbg
-	 zfBWn3pKyqIdX/Xj9TrPtWab1Xq3lF2WW8ISVZBjO+cfBQ3vDwIwzPtPRuyondHJd/g==
+	bh=X9H0oR8hSgAW5lKQIMSw+SEi/PqsB4NA5m1cyMEWCw8=;
+	b=V2o62juzXolPb7Pi21zCh/nXWGHu4067bNZ06u8vhDnsPlXEKzCKMaLuS0btxgwm9/pQ
+	 49nAtD3Vk97cMMwawRPkRDvNvtNnOdtEx6mntxbfaE1dhpBENM79Kb2qHxN9/kDZFQ/sI
+	 R2+cqJmAzBtaYpPC6K9w9BYLDtcyHBZ5La8qlb8lSTRPbJ+97oBKBbBm6Gy4MKCtfwikv
+	 HgZpz/qHIbsINiM/R89bOc3buiHP17v0+HV/sKP/B9jFnLFEiNRYBj6rcjYtUmENobwE7
+	 7+hYwOrPLk0pU6BIWY9At1F2QlUMVfI8RVVZtZbC8BZqgWLqTxmpF3T+7qpr7OjxdUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="F/TWB+rN";
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=i0Q1FmjP;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9683D606A33C;
-	Thu, 10 Dec 2026 16:54:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9683D606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB15D606A68D;
+	Thu, 10 Dec 2026 16:54:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB15D606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=F/TWB+rN
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA7f4Gc4143707;
-	Thu, 10 Dec 2026 16:54:37 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=i0Q1FmjP
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BACISDe2219741;
+	Thu, 10 Dec 2026 16:54:46 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=SGOkrVQ+u0zXOMEWE
-	yZ1FV46yQ/0StjE7Y/zXIRnaYA=; b=F/TWB+rNP4KNMKF0OV9KRQgnnVwxZQGrC
-	iPBjGDFFm5hPgL2KJ8LoJhYtcuDLWOnEla692atsKWi1eopjp3JydVwaUTI1utrp
-	gB0C4NYv6EevHbePnPDpQcg1fCptDMcz/FvE2QwZ0QPRiundUNSjjKCZg7yp53MY
-	QGo8lLntjtydosIYrSYOTxBmX1QTKQmyUZpguUxyad1xBJtmCFH680MaG2t9mMkF
-	RWdmwRKOWeB09Q92luWm00FbKV4ew/S02aqg48jLeDqx1BYlmiimqBpbXLXZwRN3
-	ZzIRZ+es8zLJM/Rm4ZwJ3N5icqmnON1EBRFvio5XIK9ixT61LDpDg==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab4aa58-1
+	:mime-version:references:subject:to; s=pp1; bh=X9H0oR8hSgAW5lKQI
+	MSw+SEi/PqsB4NA5m1cyMEWCw8=; b=i0Q1FmjPX4sX3ZSuEqhZnDtANAFNxM0Yx
+	8QOxEUVWW33u07ZYYDLNvJtGK7aca3soBzULnAOcWucEu/rI6PMsnz/LZRFWSURw
+	aMzNFenFZxh97+y1dUvSB4VCnWvp75znyXfAoZUXS6oR1LZKFi9ctCGCUhDjOIaz
+	O7bRi2ferM5vQWw6YzkqRZmsqJj7TqbBZ1CAOfROD8wfJSSc/sTmykIZjhMvD2oV
+	K0tcagE7vQb2pQwBi8WbS7nNA572eEImPKBlRQEVe2Ob6Z6cbNqKCIdcBDuDbRaO
+	EwjlFFZPM2tuWZ4WMXLJm8Gg6Y/Z0Ro78iZBYaaery07JGU7dvp7Q==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7y6jk-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 16:54:36 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAE4gX33215906;
-	Thu, 10 Dec 2026 16:54:35 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jfwhe8mmt-1
+	Thu, 10 Dec 2026 16:54:46 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAEE2XS146039;
+	Thu, 10 Dec 2026 16:54:45 GMT
+Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jfsmj1fnx-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 16:54:35 +0000 (GMT)
+	Thu, 10 Dec 2026 16:54:45 +0000 (GMT)
 Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BAGrebY19857990
+	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BAGsh2j18547420
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 16:53:40 GMT
+	Thu, 10 Dec 2026 16:54:43 GMT
 Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 34BD358056;
-	Thu, 10 Dec 2026 16:54:33 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 52FAF58056;
+	Thu, 10 Dec 2026 16:54:43 +0000 (GMT)
 Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2491958052;
-	Thu, 10 Dec 2026 16:54:30 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 3188258065;
+	Thu, 10 Dec 2026 16:54:40 +0000 (GMT)
 Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
 	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 10 Dec 2026 16:54:29 +0000 (GMT)
+	Thu, 10 Dec 2026 16:54:40 +0000 (GMT)
 From: Jens Remus <jremus@linux.ibm.com>
 To: Ian Rogers <irogers@google.com>, Josh Poimboeuf <jpoimboe@kernel.org>,
         Steven Rostedt <rostedt@goodmis.org>
@@ -89,9 +89,9 @@ Cc: Jens Remus <jremus@linux.ibm.com>, linux-kernel@vger.kernel.org,
         Namhyung Kim <namhyung@kernel.org>, Weinan Liu <wnliu@google.com>,
         Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
         Arnd Bergmann <arnd@arndb.de>, Indu Bhagat <ibhagatgnu@gmail.com>
-Subject: [RFC PATCH v1 02/10] unwind_user: Validate link register when recovering RA from it
-Date: Thu, 10 Dec 2026 17:54:23 +0100
-Message-ID: <20261210165420.4052566-14-jremus@linux.ibm.com>
+Subject: [RFC PATCH v1 05/10] unwind_user: Support CFA based on any register
+Date: Thu, 10 Dec 2026 17:54:26 +0100
+Message-ID: <20261210165420.4052566-17-jremus@linux.ibm.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261210165420.4052566-12-jremus@linux.ibm.com>
 References: <20261210165420.4052566-12-jremus@linux.ibm.com>
@@ -107,69 +107,65 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX2BMPsOn4roq7
- pE/kIEyB8goymBJWFlZddZxnpFQdsy6zsqnJI1B8kFNfXFip62/E2nSUfgChBt9wuCAaR15MZiR
- gM26RMOm+GhgyEigtbZXETh20q/NzPnw4OrViT4GXOxCizGeMOsddMkZ98llJAeZJr60giLwLeZ
- x9ammJe+CEarbWIbaCqxUS6W9VAfw/dWXNJS9bbfPSmwsqAXAPpxhjelFUoAaO0ikptHtBzMqi9
- bZK4HC2l37MMjBGto5QfNVY72eDjQdKBCHGrUqdI2JykorqiqjZwaFBSXQrMhSzUGnrdRpIrI0V
- WKA965p4uY905BBu9hByFcIeczUJj39WyFMAfThSnn92DZo2sOD4xXrf60P9kzVQJ+Wg2UAtSj5
- JYxQoOinQNnivxXkehRwNqpEOgjHbHfKlAQDlJZVebiZ2GGRlEJvy4MliGOnQhP/GD7WyedT2n2
- egIfkRCHMUKoMPJBfiA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX9jPOpeqpBeX9
- 9FyvgefJSy7KRKawFI72Oe9YF42scZ5B3LGJ49Kg+JEjxTedqKH8vlmlqt1XpLKiCLI8iai0wlD
- pjix0Tvnh04EcYMkDHWaVoQihSFRrrs=
-X-Proofpoint-GUID: JPjvIF2mrS95XPO4W1VoAtqS76LMJ18e
-X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b1ad94c cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX2mllratGfu7U
+ 6smdz09+2BiADt2HtKC/OHrnIQZ4agrUJuSgNLWO1NotNduutQbTms4CrtcEQ9I2sWFDJyGQLgV
+ GJgseILBAeJ6fPLFYekLQdhhluSnTP/YxLbtCUlh0sffKbKXrz+OaN45t/lM5BkWJB+J72tgt6O
+ 6FgiEL0ffjcA6bSqC8TVUdkyuqwX1CTcuRymNNnJLzg9DncTtNoR4qLnDi6Zyw0mUCBCuqc88S9
+ ZadnMl8lSodedmsgaJqcVWqISoXxA6pdJNnNIGqUb0nLefubT+0VQgBCuOUPHWcjykx36o/ZxCQ
+ 5NIw//J4fVoIUHaA2efXirTbddHqXNSUCt3ofW2AUrWBxc9oh/03LEe9RjH9a48FrWryXw8O2Rn
+ Km3b3GJC2CBKRxcyEJnvaUynVZO9m0Y8nd9++GD4h8gUiHiWvM7tHABPbz8cPDCXVndKFwp5OWe
+ JHddC8mmRDNuj7kxDKQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX2QGawY/DA8u/
+ AqrcejnBpKoi+9iSuJw4oVeOuHfrO/D2iNxkAVxrj43dmblaQWSW/1D1V2p6DX8dfCsHl+Uoubc
+ uhILRn9DKaJWcMM2aTVzNnzuOrSrZgw=
+X-Proofpoint-GUID: DAXFasnnFLlEcrITsEEUVVbluaq5AgWZ
+X-Proofpoint-ORIG-GUID: qhoxknY5QXhbZL_WUi5fkuMWEd3l2w-H
+X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b1ad956 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8 a=5DYy7fnEPjWwlDgrrcUA:9
-X-Proofpoint-ORIG-GUID: 4taYLzCnGmR2XVLIM7nqDPK2XJpr2hXF
+ a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=oNWDncMtr7XYCSBshF4A:9
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1011 malwarescore=0 lowpriorityscore=0
- adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100065
 
-unwind_user_next_common() checks whether state->ra_valid is set during
-the stack direction check, before recovering the return address (RA).
-The validation of state->ra_valid is specific to recovering the RA when
-it is still in the link register (UNWIND_USER_REG_SAME).
+The minimal DWARF CFI interpreter maps a CFA based on any register
+other than SP and FP to DWARF_CFI_CFA_REGISTER with the DWARF register
+number in cfa_reg.  On s390, GCC may emit such a CFA in the stack clash
+protector, using a scratch register as temporary frame pointer: for
+frames larger than a few probe intervals it probes the stack in a loop
+in which SP changes by the probe interval on every iteration.
 
-Move the check of state->ra_valid to where the RA is obtained for
-UNWIND_USER_REG_SAME, detangling it from the stack direction check.
-
-No functional change.
+In unwind_user_next_common(), handle UNWIND_USER_CFA_REGISTER by
+resolving the base register via unwind_user_get_reg() when
+state->regs_valid is set, and adding frame->cfa_off.
 
 Signed-off-by: Jens Remus <jremus@linux.ibm.com>
 ---
- kernel/unwind/user.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ kernel/unwind/user.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/kernel/unwind/user.c b/kernel/unwind/user.c
-index fd45773002df..3994129f5f18 100644
+index 255b8c60ac7e..681d9bf3869f 100644
 --- a/kernel/unwind/user.c
 +++ b/kernel/unwind/user.c
-@@ -117,7 +117,7 @@ static int unwind_user_next_common(struct unwind_user_state *state,
- 
- 	/* Make sure that stack is not going in wrong direction */
- 	if (frame->ra_rule == UNWIND_USER_REG_SAME) {
--		if (!state->ra_valid || (!signal && sp < state->sp))
-+		if (!signal && sp < state->sp)
+@@ -82,6 +82,12 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 		    get_user_word(&cfa, state->fp, frame->cfa_off, state->ws))
  			return -EINVAL;
- 	} else if (!signal && sp <= state->sp) {
- 		return -EINVAL;
-@@ -129,6 +129,8 @@ static int unwind_user_next_common(struct unwind_user_state *state,
- 	/* Get the Return Address (RA) */
- 	switch (frame->ra_rule) {
- 	case UNWIND_USER_REG_SAME:
-+		if (!state->ra_valid)
-+			return -EINVAL;
- 		ra = state->ra;
  		break;
- 	case UNWIND_USER_REG_OFFSET:
++	case UNWIND_USER_CFA_REGISTER:
++		if (!state->regs_valid ||
++		    unwind_user_get_reg(state, &cfa, frame->cfa_reg))
++			return -EINVAL;
++		cfa += frame->cfa_off;
++		break;
+ 	default:
+ 		return -EINVAL;
+ 	}
 -- 
 2.53.0
 
