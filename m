@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796877317;
-	b=pj6e4O+Z7JIA0aJGhm/VgL+RAnmhxPs1t7IIYIrriCNWcOKLkmweA/k9J3FGXGGZAVY2
-	 zxkx45rWOuBjznxltjhKk4us8YWc0KFICUOZ7jFb2FMA+Xb5OGlFPlWtRRND91ROnR8XN
-	 2cmdOKpa+u3A8M8B6PL9ke4ehivnHwj/HkY4ZpIQSIzlTxGw6LmAta0NrKT0itZr4VVs0
-	 BURZcjXeHG8GFVCUbKDafDZpIz5+F5mEuHckmNaHHifFiBfBJy2z07yhdp4kpL05ZQuR2
-	 ThpS5+oi1H7gdKm6DePLyXtoCNsntOfbUKAU7SMk28e01YLHWPVys2XYS2cCgMqcHfQ==
+	t=1796877839;
+	b=qbJPZtvUjNhtyx3OdBibE1DLaEKXqZ4RfkFjsWJI/j5N9ugStwR7MCRU6CFbM6UlgY6w
+	 gb5VeuHMTrjOVVHsMbmSDyHDe2ROcJB2rjkDtpoBT2uPvgtcpIBS9Bt6UA8L4D4ruBUwJ
+	 Ppj8mC76AkdWC/GiX2xkUbS0Hhxm+9WEqhBTWj+9l1kz4Epo6WzralQLl6AcJIkgkrmJX
+	 v2ELl29qHRbU3DRbrgQ2BupmLNNjlWSqzDzv25mk78JyQGcwsOdYx/SRfajzcqudN1A1u
+	 wHqlNpKAKeRzw5a00MWagX2hw77TtI/YWYPQBjuuy9ni3RXqUSjMiCSkiXLm3cfPKhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796877317;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796877839;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=q3Q7e4P/RfDMOL3tje6pGutC0Hpcl+mrTWtvtwoPaaU=;
-	b=yalKw9Ado08vGL8zpWpSXpuUHVJKACv7kX+nbDHTdzuGwm+wUiIbL1qiKEyWOUPblZTa
-	 Rp6whV0X0za59fIpfdiHMeVzjBFfhk6gU+hASrMTpkr/F+4YaYmBGjwFrLCJYR18rHZ05
-	 DvMNTuU+QB5F2FskD49nfd+nPYD0Miu3/Zg4L3sOet6tIHujuDHU/R32R5cQPo7oGGdJ1
-	 DcQFR1pogCSU5PjwdV23d20398HTSkz5RSIjgnUvRNf0cGHlBwvHqSDyYYbvR1C2lmT5R
-	 nJROkl5xRcefcyuycUdpcSExFiVcxgsPrWgP8/0VLjmsZAPlKV0piP28Kaiey6JAmpw==
+	bh=y7Y8Ltj8QmvYoFte+7mFzEO1noyyI/BlA6bT5xrsoz8=;
+	b=lxAqOhQwp827reNQtnJlko/YTVtpVM+g9xrweDAhG0VX8SXP0ittVefUPGILssWPFFT/
+	 fDb9F/QnSLLmbsbxBmJ/gdT5I3xj0pz598EyQ6iuhtNrp7skLOEtqKcejIVFqMvB/Ms4j
+	 Uzl2Gz2QWX0zZoeLmfVkGOuJQ0TiM1+8dJL1AvO+N29PM4QBMIuagmxKur9c+S79YAC0/
+	 jcifPeGy1ayU3IR5pzo3svt3DcLrmimS0Jkh1gj0OTWRbCc/CkpvClOGOEuKPtj/kl1Mh
+	 Xev9Vi3ULSsmUfUXqVOp0OYcv4HKOaSQR9roviiQG6ChVAFa4SZmX985Jgml3zJfGHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJAJGNVq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZkreMVZe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8432606A31A;
-	Thu, 10 Dec 2026 04:35:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 029BF606A31A;
+	Thu, 10 Dec 2026 04:43:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJAJGNVq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15C561F0092B;
-	Thu, 10 Dec 2026 04:35:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZkreMVZe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DD1C1F00936;
+	Thu, 10 Dec 2026 04:43:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796877317;
-	bh=q3Q7e4P/RfDMOL3tje6pGutC0Hpcl+mrTWtvtwoPaaU=;
+	s=k20260515; t=1796877838;
+	bh=y7Y8Ltj8QmvYoFte+7mFzEO1noyyI/BlA6bT5xrsoz8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NJAJGNVqrw9dTd2e4wZwPxu6vyDd2/3B5IrU4Gm5bT7seWVu6QkvvW9UCyZ3sy2PZ
-	 X5J15UzTQBc1BLFq4RyolfKh7DJa3L/9fuJkpNX+xPyr680UyREfNiBDlUc1EwBk98
-	 adu+ICaKEZCzEX/8f80/CX9L/l0a0m+wkLf5bymE+rNnsCrB7nNiCbqlvqgcUmvN8F
-	 YondTPoH4WkfVgK449IlIy4+HOWJ0zlJEeeGRjXMjh/AganwdNxXhS1Dukl7X77pfd
-	 dHGCxggFFn+TCeqr+DD5XnqBaTx7N6wsed9W3qKyte5j+7s2Def/Fc2DH9E6K3jMUY
-	 o+OHus2+eQ7FA==
-Date: Wed, 9 Dec 2026 20:35:15 -0800
+	b=ZkreMVZeIi1pfewuhFp9BEBqz0i8IRBa/prA5xXjhRLc1RIQJP2003J3riIOACxNP
+	 HNDlR7ntbRLjDMfNURIRTofh+OY0PYPIndk44zT+4YbsREimYaUt4zz+EwNOwlSS/Q
+	 zKMQJB13at00UCf8omEXIYyRK27RG+eVGzQE6t8TFmEIC3/ISz8YVB9RrI4OKnBQ/s
+	 puZyCbdw+7uotL+5MzgJWKyEKwKFp8Ow5JpZ6WwBxc6nkjqJFtbfVpY8MxLJT3DBX0
+	 j1Npy8vpyYtrRkPZ5Y4rE6MBgBXiy8dUvsjC2G0ZPPfd4KAEUV/lPKmjGo/ypbTdz5
+	 uigbiua9OEgtg==
+Date: Wed, 9 Dec 2026 20:43:57 -0800
 From: Namhyung Kim <namhyung@kernel.org>
 To: Ian Rogers <irogers@google.com>
-Cc: Alireza Haghdoost <haghdoost@uber.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
 	Jiri Olsa <jolsa@kernel.org>,
 	Adrian Hunter <adrian.hunter@intel.com>,
 	James Clark <james.clark@linaro.org>,
 	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>, linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v1 00/21] perf dso: Per-binary-type DSO data cache for
- lazy symbols
-Message-ID: <axosA1-B1JseJKWc@google.com>
+	Ingo Molnar <mingo@redhat.com>,
+	Alireza Haghdoost <haghdoost@uber.com>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v1 18/21] perf dso: Add lazy_lock for lazy symbol loading
+Message-ID: <axouDeJ_tIFl2fea@google.com>
 References: <20261206224731.3306351-1-namhyung@kernel.org>
- <CA+w=M=QMQBwoFN5KVEc8MmsNShi1hZZD1douVYKBxSF0xYkwkg@mail.gmail.com>
- <20261208214526.2301690-1-irogers@google.com>
+ <20261206224731.3306351-19-namhyung@kernel.org>
+ <20261208214508.2300690-2-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -67,48 +66,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261208214526.2301690-1-irogers@google.com>
+In-Reply-To: <20261208214508.2300690-2-irogers@google.com>
 
-On Tue, Dec 08, 2026 at 01:45:26PM -0800, Ian Rogers wrote:
-> On Tue, Dec 8, 2026 at 12:20 PM Alireza Haghdoost <haghdoost@uber.com> wrote:
+On Tue, Dec 08, 2026 at 01:45:08PM -0800, Ian Rogers wrote:
+> On Sun, Dec 6, 2026 at 2:47 PM Namhyung Kim <namhyung@kernel.org> wrote:
 > >
-> > Almost all the pread64 calls left are from the load-time alias pass.
-> > dso__load_alias_names() reads both names of each .symtab/.dynsym pair
-> > through syms_ss->fd. The 338 MiB binary has 429k .dynsym entries. This
-> > series doesn't touch that path.
+> > diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
+> > index 15c59ed67c1d0cc2..9055a2d564cc13d6 100644
+> > --- a/tools/perf/util/dso.h
+> > +++ b/tools/perf/util/dso.h
+> > @@ -324,6 +324,7 @@ struct auxtrace_cache;
 > >
-> > My earlier cache prototype didn't help at sample time either.
-> > Buffering the alias pass did. Based on my measurements, a short-lived
-> > buffer on the loader's open fd took perf script from
-> > 2.65 s to 1.90 s for about 1.5 MiB more RSS. I can send that as a
-> > follow-up on top of this series if you think it's worth it.
+> >  DECLARE_RC_STRUCT(dso) {
+> >         struct mutex     lock;
+> > +       struct mutex     lazy_lock;
 > 
-> Just a heads-up so we don't duplicate work: in v13 of my symbol-shrinking
-> series (sending shortly), I have a patch addressing this exact load-time
-> alias path directly from syms_ss's already-loaded .strtab/.dynstr Elf_Data
-> buffers instead of issuing pread()s at all.
+> I'm concerned about the idea and name of a "lazy lock" (dso->lazy_lock /
+> dso__lazy_lock()): it sounds like a try-lock or deferred-locking primitive
+> with an unusual name, rather than a mutex protecting lazy symbol name
+> loading.
+> 
+> If we do keep a separate lock here, naming it after the data it guards
+> (e.g., symbol_names_lock or lazy_names_lock) would be much clearer. It's
+> also worth considering whether we can avoid adding another unconditional
+> struct mutex (40 bytes on x86_64) to every struct dso (including
+> kernel/anon DSOs and runs with lazy loading off) -- for instance by
+> keeping it in a lazily-allocated struct when lazy names are actually
+> pending, or seeing if the dso__data_open_lock -> dso__lock(dso) dependency
+> in __open_dso() can be broken instead.
 
-Right, it should use the already available data.
+Fair enough.  I can rename it to lazy_names_lock, but I'll check if I
+can do it without introducing the lock first.
 
 > 
-> For non-IFUNC groups it deduplicates identical .symtab/.dynsym entries
-> in-place by comparing the raw ELF names in Elf_Data, so surviving exported
-> symbols stay lazy with zero pread(), zero extra buffer allocation, and
-> zero load-time demangling. For true distinct aliases and IFUNCs it reads
-> the names from Elf_Data without pread(), and for bulk dso__named_symbols()
-> walks (like perf probe --funcs) it sorts pending symbols by name_off and
-> reads through a 32 KiB sequential pread() buffer.
+> > @@ -1149,9 +1149,9 @@ static struct symbol *dso__resolve_symbol_name(struct dso *dso, struct symbol *s
+> >         if (!symbol_conf.lazy_load_symbols)
+> >                 return sym;
+> >         if (sym && symbol__needs_lazy_name(sym)) {
+> > -               mutex_lock(dso__lock(dso));
+> > +               mutex_lock(dso__lazy_lock(dso));
+> >                 dso__load_symbol_names(dso, &sym, 1);
+> > -               mutex_unlock(dso__lock(dso));
+> > +               mutex_unlock(dso__lazy_lock(dso));
+> >         }
+> 
+> As Alireza also noted on patch 20/21, dropping dso__lock(dso) around
+> dso__load_symbol_names() starts here: dso__load_symbol_names() reads
+> dso__symtab_type(dso) without dso__lock(dso), while symtab_type:8 shares
+> a 32-bit bitfield unit with mutable fields (binary_type, dbginfo_type,
+> has_srcline, hit, annotate_warned, debuginfo_searched) updated under
+> dso__lock(dso) in multithreaded perf top. Moving symtab_type out of the
+> bitfield into an _Atomic u8 (matching binary_type) resolves this cleanly.
 
-Sounds good, but for lazy loading, I think the data cache would do the
-work transparently although it uses only 4 KiB buffer.  It seems your
-version would perform better though, but not sure how much.
+Yep, sounds good.
 
 Thanks,
 Namhyung
 
-> 
-> I'd be curious to hear what that does to the 891k pread64 count and RSS on
-> your 338 MiB binary!
-> 
-> Thanks,
-> Ian
