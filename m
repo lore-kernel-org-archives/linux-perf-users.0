@@ -1,54 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980462;
-	b=yCvwms4a9GG1tRbWDANQhf1RqxGc7vBtZgcbvuQ+TTQ2pP+JlvIPJrlt/OAGhGKBrPls
-	 qO3tOroK6MlZSf+nnaPuFAoT5fzXnS3S6hLKKh6uViZHmRe6RmtmhnyFSD2/GmAYvs4T1
-	 sHy/80U04utBhmRDmb6t2eomfrG9zB+Bp8XQR5BlZSFq+ujt/saHbh9zFpK8Y98IjPZiz
-	 BKbh+aYhppGS4xsajdI1Edi0AxP2LKbwdktaryN5/Hmgpl9mPQ7TNbuYqxDbAoPtHF0iR
-	 ldfjXjHXGbW7/u7a3/wY4vXbdEoJ7c9H/isBbv3RW8LuLVewooxHdNXDi0/5x13oyVQ==
+	t=1796982686;
+	b=JQAHQ9cObryehOdS294/voGzLHf9rvElkgkRlplrbGgkaCkGlsd7CKZjuW77kX9RcuPd
+	 /ZzHneAx/2LWQuc6elwsOt1ly4SaZluvc+d2F+yvKLpM7KGMmrcWbZfwR4iutM60JKXhI
+	 RtXw5UyPiE/zaTXPy/kL732IoSf9YiYnZPKJRw234o2d2PFwMO5ipN4cQcrRcVkG3VA1o
+	 vK5aWmWONobC8fjA766MhHxLKqjXpc9fuGFLPtLM53TyIIM9mZ4m5wUjrVpwlfkXrtnIi
+	 M+yZNhPe9vmW7tfHV0v+0tvpnZUjsUuGN4LP6+oh2bZMCv6OsTe25O38kOkC3LJ8L0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980462;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pDx5zTfhMDRovP+AUpDkoKbbj2kSCIDxdI0z7BRUT1U=;
-	b=v7fZyLFsPNwpe7ASm7VF2aE6hTOR/NKQsZ8Rzd2maQp3eFU0g+iSRhyzr1C3kO4bOYrN
-	 5nlhdEeqZF/DmBNnXZZaXPW0qo4tydDqhMtD7MkCKfjazz2/UPYusfjvk47I507S0znBl
-	 aWvkzKLEPfxXMP4qAAjVR/gh7l0fMW99zs7ey5+bxESCcYqyvFckgcK2aVfzbWbqLQ0xT
-	 nIYUSTpJKiMrrVHjrd46xqkQvhHIGtLrIG3I2LkfGwGtEWqpEJSghs6mm55FNtZGIwq+q
-	 qQCo/C2U2HYs6n9zagYtEsZFG2c+EvVrHcyCdcbS8xSwdQ9q9wAPmTkjoMcAOmK+6tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796982686;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=LaKKsKg+YY0rRV4AV90TjVI49FkX40sUjMEPym1SAPc=;
+	b=h5EoOPkDICD25f9ceGRoqX1o0Z03YGGIFDjMDAWzT4aeBGRIZF9/4bFbT7g9awzQKPqd
+	 UGq8ipc7U4bsjmwOVQlDMmCWGugN1NqULhg17mPZVbw8TzhxFoF3k3JXA0lJ0x8FHNICm
+	 5lfrt6Cn7u30JDY5sLnbgJi9kkDpn6UP4Mv+kzKt1T/ntx/wxAwM2E4jqoSiFpCwKB5bq
+	 xVlwuNLR3kFhDKLh9/APbea5MwocBJmtjOpYUs56e0/K4++UHM0EWwG4Z2upyDMQNtUfY
+	 TVe7nzbJAsffvIfETD6SR2I+09ikYUGwvmi5yiUH59T1HO63S0K1DEsXLs/b5c7tybw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZwGk8PEQ;
-	arc=none smtp.remote-ip=95.215.58.199
-Received: from mta1.migadu.com (out-199.mta1.migadu.com [95.215.58.199])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IV0+R1cW;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF216606A327
-	for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 09:14:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF216606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D45A606A6A0
+	for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 09:51:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D45A606A6A0
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZwGk8PEQ
-X-Envelope-To: linux-perf-users@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=kV7lUnCPg6NTbUnKYyPTRaDInk//4QR3uGlzvzB/HVw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796980459; v=1; x=1797585259;
- b=ZwGk8PEQrDH48sPurGO8CikKH42kBoB41iEPtcR50Tmkl4J1CEoJlJzdY6lr+IX2T2jmhM6M
- y6BivGTH1NjDmdrU0h8J7zpsdFkrd0+YfdG21yqYc4sTcK2MQSclMfPK7qFCS6jAm7PF6xyIFSC
- S2DBP7XXvaJuoVjgbxdR9RY4=
-X-Envelope-To: linux-perf-users@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9ccadfe464ea8e47;
-	Fri, 11 Dec 2026 09:14:19 +0000
-X-Mizu-Trace-ID: 9ccadfe464ea8e47
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <1a89bc07-b216-4a0b-90cb-2d3275d8a451@linux.dev>
-Date: Fri, 11 Dec 2026 01:14:08 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IV0+R1cW
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-492f0a1b685so292036f8f.0
+        for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 01:51:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796982679; x=1797587479; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LaKKsKg+YY0rRV4AV90TjVI49FkX40sUjMEPym1SAPc=;
+        b=IV0+R1cWx/X6jm4G1WplaecrS/i4n1VCwigD9TfqhJTvQs15zlAWumd2IA8vMngBlh
+         FZZs97jA4KZd8ec8WoIzDmHQzX+fNaXjl31mtQ2bHd6XIDT+Glpw/+Sfzb6uUvzdBaFA
+         kTD/hzWrRqPUlRv3N7+2DHc31wMoJ8YhfcForOCJG/wr8APqmFZw0CjtyyM1V89C3M/Q
+         0ZfCwMWfu+DRQB6daW4U9Dlo2lRJ7INk1ePwNWw4t2o/jLZS1dBUvlBC4nvzgq6J8R7U
+         jwoNaJ4rXJhUPoBM6Phx5vlCPhlU4ddQSyTfcmnhQPLTYcFrGxq7r/l1+NFhqs08Z8+V
+         BWRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796982679; x=1797587479;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LaKKsKg+YY0rRV4AV90TjVI49FkX40sUjMEPym1SAPc=;
+        b=psEp/Ys/LqIFCqrArzSSKGdvdg0InT4B8FJNJP8WZeaJiasZryqUwlfbh2z5r3r0KE
+         Avo9dPkamx0m3/ITYkDi9dnpdfpPyej1myiIkgX1B0QDjvn9sfQyczaDbxfDseoerL5F
+         /e0gHJBWq+rvY/uN7SpJTQ1m6rFUJoUPdIfZi63UPzVH9Mf6+ux1+f7d9ZtObjwxUPiH
+         aOgMinwnByfeGN5rWrXcsgkELtO5/95TxfXwkm1PKnNjrvbrxIBjoMmOcJoWCIskoMf1
+         F2fgpRISPSX2OsTahhjevuYlebTaNPIng6tEMl+9rxeAYa6OIfICg9vNW/wmNR7NXgEj
+         EPEQ==
+X-Gm-Message-State: AB4q+uHJP75qAZn0/qUIViW+o1pCzNL9FsWE6uEwZoAfsUx58BlDXaWA
+	v1W5GWXDqepJZAfgJs0EC3pyiHdTG0v7ulbywz6KE66bfadT8bws0kqMufTEiwiiAQ4=
+X-Gm-Gg: AZFdTZfQXK8w+YmUtYT5Kzt5Wcc4Yg9jWO6oSZF/vLQvrmqN2+GmT4q4OC5viKMbApk
+	Kb4W7s79hU2jiSX9zol5Exfrj/ohLnWcj/D/so7PBcx2dxv0ditvStgS2NRUwR+DCs95CT1D9qv
+	bdg23dzqZpDigp6T/fpCNL6tRVt2xan5cxE4PXXKQQiqQC/ZHch9rezMlmjVaJ+n2rrQj0c18y8
+	HwEtxFshv1nm1Ae34P6TH2KRXON60/DBc5gmvb35gXSPaouRCrxUzc8k7yZuS71jh6eivWjf+1A
+	tWiHWcuo3guKxk0iPkXyiV4dNxQKsaHoD3p1hAeRTB1Npos8Vr+KFEiM2UzTV8FMda9AR9pQx1g
+	r09EvRK7TifsGm/F0rV6QLFN4FS3OPJZ5mSnXhWfdYnvbrsQlWUbb4aAg9nCVrkojkIBsY92HMm
+	7Gu7lIFeFmWpKju2U5QXgcPoR/CZC5I7fYh7nvfuxRiTKpfIAaA8ZBEJeJmB2Kc5BvM5wEjjTdD
+	EcgLk9NZsS6mYx1k2YDsnvCBXsXxKJ0Fweqmw5AUJuix8xOFKpd87vosisxxalLRS9JG3dXMETE
+	pz6IlT6FlKy/qpy003pAI2JW+zBsWa00E1mGDbth8ngJ/DHBixiqPrA=
+X-Received: by 2002:a5d:6f15:0:b0:4a7:c7bb:5291 with SMTP id ffacd0b85a97d-4e33cc9cc47mr3228191f8f.19.1796982679508;
+        Fri, 11 Dec 2026 01:51:19 -0800 (PST)
+Received: from [192.168.1.3] ([37.18.141.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e79946sm4197902f8f.24.2026.12.11.01.51.18
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 01:51:19 -0800 (PST)
+Message-ID: <cf26a893-159d-4f4f-a4f8-4bf951ceaa90@linaro.org>
+Date: Fri, 11 Dec 2026 09:51:18 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -59,95 +91,47 @@ List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 00/20] Add Counter delegation ISA extension support
-To: patchwork-bot+linux-riscv@kernel.org, pjw@kernel.org
-Cc: linux-riscv@lists.infradead.org, will@kernel.org, acme@kernel.org,
- anup@brainfault.org, irogers@google.com, robh@kernel.org,
- mark.rutland@arm.com, jolsa@kernel.org, krzk+dt@kernel.org,
- james.clark@linaro.org, namhyung@kernel.org,
- linux-arm-kernel@lists.infradead.org, conor@kernel.org,
- linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- devicetree@vger.kernel.org
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com>
- <179680500590.1711737.8437743032289997375.git-patchwork-notify@kernel.org>
+Subject: Re: [PATCH 00/13] perf vendor events arm64: Update to latest json
+ source
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-perf-users@vger.kernel.org, Leo Yan <leo.yan@arm.com>,
+ John Garry <john.garry@linux.dev>, Mike Leach <mike.leach@arm.com>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261210-james-perf-c1-events-v1-0-cd73d5864fa1@linaro.org>
+ <sashiko-outbox-261526@kernel.org>
 Content-Language: en-US
-From: Atish Patra <atish.patra@linux.dev>
-In-Reply-To: <179680500590.1711737.8437743032289997375.git-patchwork-notify@kernel.org>
+From: James Clark <james.clark@linaro.org>
+In-Reply-To: <sashiko-outbox-261526@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
-On 12/9/26 12:30 AM, patchwork-bot+linux-riscv@kernel.org wrote:
-> Hello:
->
-> This series was applied to riscv/linux.git (for-next)
-> by Paul Walmsley <pjw@kernel.org>:
->
-> On Fri, 07 Aug 2026 01:08:55 -0700 you wrote:
->> This series adds the counter delegation extension support. It is based on
->> very early PoC work done by Kevin Xue and mostly rewritten after that.
->> The counter delegation ISA extension(Smcdeleg/Ssccfg) actually depends
->> on multiple ISA extensions.
->>
->> 1. S[m|s]csrind : The indirect CSR extension[1] which defines additional
->>     5 ([M|S|VS]IREG2-[M|S|VS]IREG6) register to address size limitation of
->>     RISC-V CSR address space.
->> 2. Smstateen: The stateen bit[60] controls the access to the registers
->>     indirectly via the above indirect registers.
->> 3. Smcdeleg/Ssccfg: The counter delegation extensions[2]
->>
->> [...]
-> Here is the summary with links:
->    - [v9,01/20] RISC-V: perf: fix resource cleanup on driver probe failure
->      (no matching commit)
->    - [v9,02/20] RISC-V: Add Smcsrind and Sscsrind ISA extension CSR definitions
->      (no matching commit)
->    - [v9,03/20] RISC-V: Add Smcsrind and Sscsrind ISA extension definition and parsing
->      (no matching commit)
->    - [v9,04/20] dt-bindings: riscv: add Smcsrind and Sscsrind ISA extension descriptions
->      (no matching commit)
->    - [v9,05/20] RISC-V: Define indirect CSR access helpers
->      (no matching commit)
->    - [v9,06/20] RISC-V: Add Smcntrpmf extension parsing
->      (no matching commit)
->    - [v9,07/20] dt-bindings: riscv: add Smcntrpmf ISA extension description
->      (no matching commit)
->    - [v9,08/20] RISC-V: Add Ssccfg extension CSR definition
->      (no matching commit)
->    - [v9,09/20] RISC-V: Add Ssccfg/Smcdeleg ISA extension definition and parsing
->      (no matching commit)
->    - [v9,10/20] dt-bindings: riscv: add Counter delegation ISA extensions description
->      (no matching commit)
->    - [v9,11/20] RISC-V: perf: Restructure the SBI PMU code
->      https://git.kernel.org/riscv/c/2d54bac9e935
->    - [v9,12/20] RISC-V: perf: Modify the counter discovery mechanism
->      https://git.kernel.org/riscv/c/d03059d2681d
->    - [v9,13/20] RISC-V: perf: Add a mechanism to defined legacy event encoding
->      https://git.kernel.org/riscv/c/e0cbd78868fe
->    - [v9,14/20] RISC-V: perf: Implement supervisor counter delegation support
->      https://git.kernel.org/riscv/c/14e7a76e9638
->    - [v9,15/20] RISC-V: perf: Skip PMU SBI extension when not implemented
->      https://git.kernel.org/riscv/c/0a44572cfe1f
->    - [v9,16/20] RISC-V: perf: Use config2/vendor table for event to counter mapping
->      https://git.kernel.org/riscv/c/9ef0496c5dfe
->    - [v9,17/20] RISC-V: perf: Add legacy event encodings via sysfs
->      https://git.kernel.org/riscv/c/b2fb86c9da47
->    - [v9,18/20] RISC-V: perf: Add Qemu virt machine events
->      https://git.kernel.org/riscv/c/8aed2e9fc76e
->    - [v9,19/20] tools/perf: Support event code for arch standard events
->      https://git.kernel.org/riscv/c/13c07cf38645
->    - [v9,20/20] tools/perf: Add RISC-V CounterIDMask event field
->      https://git.kernel.org/riscv/c/b06114f8e746
->
-> You are awesome, thank you!
 
+On 10/12/2026 15:56, sashiko-bot@kernel.org wrote:
+> Sashiko has finished reviewing this 13-patch series:
+> 
+> - Patches 1, 2, 4, 5, 7, 8, and 13: no issues found.
+> - Patch 3 ("perf vendor events arm64: Update N3 events and metrics"): 1
+>    potential issue (1 Low)
+> - Patch 6 ("perf vendor events arm64: Update N1 events and metrics"): 1
+>    potential issue (1 Low)
+> - Patch 9 ("perf vendor events arm64: Add C1-Nano events and met..."): 2
+>    potential issues (1 Medium, 1 Low)
+> - Patch 10 ("perf vendor events arm64: Add C1-Pro events and metrics"):
+>    2 potential issues (1 Medium, 1 Low)
+> - Patch 11 ("perf vendor events arm64: Add C1-Premium events and..."): 4
+>    potential issues (4 Medium)
+> - Patch 12 ("perf vendor events arm64: Add C1-Ultra events and me..."):
+>    4 potential issues (4 Medium)
+> 
+> Detailed reviews have been sent as separate replies to patches 3, 6, and
+> 9-12.
+> 
 
-Hi Paul,
-I have sent a v10 based on riscv/for-next that you can apply directly 
-after dropping the existing patches.
-If it is too much hassle, please let me know. I can send the fix commits 
-for appropriate original commits that
-you can squash as well. Please let me know whatever you prefer.
-
-Thanks for rebase and queuing the patches!
+Will try to get some of these fixed in the source data.
 
