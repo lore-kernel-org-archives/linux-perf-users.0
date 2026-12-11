@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797020848;
-	b=1WrEDA3r5KvLeC7A0cJomZCDEfrBoXmXGK9lTZr14pkgqjSCAn+AoHhmFzjgfFkmyOaq
-	 uNxXYnUPf2qhbI9sYr0x6UDWeJFPChYoq4kE5DFa8Melhw8aEtkeaKqfwRE5pjWBWNfOy
-	 jfOknxFJyJb+euPZbYPpZ2WXBte6uCnjRySgF1bE+xOxpZ0kYHPhqvLOhDZAbb6801ZnB
-	 aiUoSHZBPGbB4f02WwbDpODx3jl/AmuNgaWDvGgrxKQDm2M1O8waolQSSRPJuAT7e7eMs
-	 vuGS3wrgcx/3i8mNpqkWqjabKrds2cAQWakLcVBmD1IGgqgLjUQZil1lxiRkjlWqLxA==
+	t=1797020863;
+	b=nTq916Fo2V3JUJ/3yAoY1Q39xxe8NcoRK2eIqk9cKmCapc75+fu49y859FhMZp1rkzk1
+	 pdDZOT3lj0ODiEsiG5rnExhXVp0OsJ0W5Lhl0FfkXa2CwN9NwJFzNnwI45CJWCQ7Nrx9C
+	 B1S2f0rXNSJlqcrTgEp9h/ys6CUo8BC8Gv9JDE+iPNzf3zKaJ5rlt5QgKsPpGVu6La01T
+	 SMBf4i069dt0CVAOJ/FtNeU3u4twzf27i7kL/lREe6jyxOUIJWkmQuhQrjQlxF6X2XSTw
+	 kQkXdh5LxCgHCDxEYIbkxpI2ktpnTp5dSZ2ln8+SUk1VTiuGYP6mYAOFR1sdc+CsCWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797020848;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=JiQTReJ9A4H4CMrW6tHke1g9sbPppQPNJql+G6vcuP8=;
-	b=YJc9Zsy4qkCznqxekFBDCLM+YbWgkDH65KPh20ORzWkSM7RymxaJkMK789ym8t9VPKov
-	 9MxluTC0/6choeODLElUvU3CV839w5Z6qhDO+yrgGH35SR5/SpcV+o5ZYJWdy/ZrhO/pv
-	 DRzo+wUiwK20UVQRND0hrwhgq4ER+WQUxVQENb3LkBZUSoCm5bStFwc9RXucJW/vuJh3e
-	 Jiu76wmPfgbCwKxug6kmX5Aiut8m0BqfBvuHdSTdIdE1Vlrjmq/SnFVDCRwpxkXPv/zse
-	 FHmHoRbadmpNsNNEctm63PoCVctZaKKMj2PNMMofWap9BdYn1HcL2nrNc9NspRM12+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797020863;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=5+wlTkQbFjZjl1hlbP4arhMNaFxtorUNKE/y7Q8S9d0=;
+	b=R720DYF8MxlAdJRxShTuJkiUDTXTdNxcpIRfgS//V8oV+fZO3IcF/0LVTDH4zn/s3FlJ
+	 7FBnOPpXwUF90+JAp+dlMVcygi3e3eObLcudUkIQwETEeruFSJN7OS1mw0NT8iNsQ29L9
+	 EctRy1X1csmKe4PUNehoCvpVPmyW3KV2DfU+0LOudjOXakJ3E4hipZxCQv84IQxVJv2Pw
+	 xxsbS30iQ0U+0SIeHngnaWFlQBq3JXpFYG4IxY0bpsqcfDW1ZBJqpAlueUZrhuw0mOgCM
+	 3sPlNHrgVPz4geKf8JrPsuE9k7fGlKDznv5cCPhvJBvCDU+z8MWuGeR0a4cuoi8JNYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fz99LIoe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ca6plpoy;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35332606A31A
-	for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 20:27:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02271606A325
+	for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 20:27:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02271606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fz99LIoe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0B6C1F01562;
-	Fri, 11 Dec 2026 20:27:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797020847;
-	bh=JiQTReJ9A4H4CMrW6tHke1g9sbPppQPNJql+G6vcuP8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Fz99LIoeEVE8rPEpdsYzEloBhr3ubJyOl08fG3A8ESnsYRzvIbOYWJfyrhhV4ESvr
-	 q/Na6/BQCquKSzoRW9XObmdAFwe1LVQhTRlsqEiVSUk88XAy05gaxc7jv9tRP1GR5D
-	 QFpeqsDEK1vGDIH9W6dpE8OexM+BM2kLflm8rwh7hchJIfRXqchIK7MW6UYzYiAHo9
-	 WbhopH/Ih/aoeL9/E5CNispcxvCr95SSIW5O5NjpiUnha8Z8J5ij4eeAUTxFQGztHz
-	 UUX80E6ll5pty1VpWzipyO5I2zihf3d4MSHqQw+WTQNPhTuj5dck90vxUy3K90M0Sy
-	 87V6SrUiT5c7Q==
-Message-ID: <sashiko-outbox-264524@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] perf pmu-events: Replace backup filename filters with
- git warning
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ian Rogers" <irogers@google.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261211201727.3622792-1-irogers@google.com>
-References: <20261211201727.3622792-1-irogers@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ca6plpoy
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-84c4dce8182so1125632a34.2
+        for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 12:27:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797020862; x=1797625662; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5+wlTkQbFjZjl1hlbP4arhMNaFxtorUNKE/y7Q8S9d0=;
+        b=ca6plpoy6sD2PGo4j/QIQs99gazeTMVeC7SS2odQ9OrfvsYoevBuuW3rpmsprVfuoP
+         xapdFmGFsmLOsrx+SQ0uVWjYfLOP9mBmX1gIIK/4ei58wM/UHDO7ZX2rLBFQQqatStv9
+         2KXwF3sfvXamVW+TOHZka0OesoknE0rhPDW17aa+GHBcAvHuHL7uq8wMtJSqnFmpcmf9
+         2OsW2bcXQVLF66l3FN1HOmWYlwygiy5YDXA+GyBT/xpbCNbS8R1LxuBa7Ld5rxUqC8J6
+         L8e/8znKIh5xw5eO77rLevbDS4k26rMV15tdlcE5kQ4mW0dEYWgQXp7SqTJKjjXP58Xa
+         l6Zg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797020862; x=1797625662;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5+wlTkQbFjZjl1hlbP4arhMNaFxtorUNKE/y7Q8S9d0=;
+        b=hnd13JglEaJmXWF8F2nOOx72IRWZNS37T8S84cepDQiqufGeL+gWIW6JwjmC9J7mvv
+         d0+FmR1QIKp7aXLPCjQY8eLfPLbgQmmkYehkL3KPuV7gH7FivE5vtD/044Jym3Pea8ma
+         SmUED/rRZu5US0NvdbetTKiz35LbPd6ECTno61LeAoOgrhKczvrSMrgtrJmpO8DksGRs
+         DR9VNQQTEk/Vm5k55hFn8Pn1hNRHct+3fbbpltVwrAf9Dql8PuW8tvHQWtcfxUYZktVB
+         KKeMksSOK5bTgsBP0BCXe6Urq1xFUui4Gp4XdDl6d6+lgQjFvPwpSghW9V93gZg0H63/
+         U7OQ==
+X-Forwarded-Encrypted: i=1; AL+hErE0uZ/49pnL2rLMvtqkuNFH9pUiMqUz5GvGr6bqeKtBRQ0rjAQ/79PGl4AFat3JZoxK2+SG9aS/C6QMT3qJhnTu@vger.kernel.org
+X-Gm-Message-State: APuU4Z8bqGHlIvcMnQg607B1E7VHWwaZGlvPGQIM+yTZqt+Pd70lvver
+	LBfDGO1u66vctGTGFGoCDd5pMhtixNy2NY9rspTiLFDyQwfTcBZDrgTixEWDUbm7msMx3Z94ZN7
+	oZGuOK0tDMQ==
+X-Received: from oagx9.prod.google.com ([2002:a05:6871:ac29:b0:4a8:57aa:3e44])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:6904:b0:4f5:e13:95e2
+ with SMTP id 5614622812f47-57fc5e7839amr4285886b6e.9.1797020861847; Fri, 11
+ Dec 2026 12:27:41 -0800 (PST)
+Date: Fri, 11 Dec 2026 12:27:39 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -59,109 +75,55 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 20:27:27 +0000
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211202740.3666088-1-irogers@google.com>
+Subject: [PATCH] perf/core: Account perf_event slab allocations to memcg
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
+Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] perf pmu-events: _warn_untracked_files() filter diverges from
-  scan_arch_tree()
-- [Low] perf pmu-events: dotted dirs break C table names in
-  file_name_to_table_name()
---
+perf_event_init() creates perf_event_cache without the SLAB_ACCOUNT
+flag, and perf_event_alloc() allocates from it using GFP_KERNEL. As a
+result, struct perf_event slab allocations are not charged to the
+allocating task's memory cgroup.
 
-commit 120f1758de888624936dde7028ebd602b9f08f91
-Author: Ian Rogers <irogers@google.com>
+Because unprivileged tasks can allocate struct perf_event objects via
+perf_event_open() and multiply them across child tasks via event
+inheritance, leaving perf_event_cache unaccounted allows a task inside
+a memcg-limited container to bypass its memory limit and exhaust host
+kernel memory.
 
-perf pmu-events: Replace backup filename filters with git warning
+Pass SLAB_ACCOUNT when creating perf_event_cache in perf_event_init()
+so all struct perf_event allocations from the cache are automatically
+charged to the allocating task's memcg.
 
-This commit removes the backup-filename and dotted-directory filters from
-metric.py and tools/perf/pmu-events/Build, and adds _warn_untracked_files()
-in jevents.py to warn on stderr when untracked JSON or CSV files are present
-in a git worktree.
+Fixes: bdacfaf26da1 ("perf core: Add a kmem_cache for struct perf_event")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-83d96148-5109-41b8-9975-d17680148a68
+Cc: stable@vger.kernel.org
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+ kernel/events/core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Link: https://lore.kernel.org/linux-perf-users/039d27d9-4385-43eb-ae07-3e90=
-3770b198@linaro.org/
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 7a517bf3151f..182f950ba6a7 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -15590,7 +15590,7 @@ void __init perf_event_init(void)
+ 	ret = init_hw_breakpoint();
+ 	WARN(ret, "hw_breakpoint initialization failed with: %d", ret);
+ 
+-	perf_event_cache = KMEM_CACHE(perf_event, SLAB_PANIC);
++	perf_event_cache = KMEM_CACHE(perf_event, SLAB_PANIC | SLAB_ACCOUNT);
+ 
+ 	/*
+ 	 * Build time assertion that we keep the data_head at the intended
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-> diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jev=
-ents.py
-> index cd32867797994..5298223c776f8 100755
-> --- a/tools/perf/pmu-events/jevents.py
-> +++ b/tools/perf/pmu-events/jevents.py
-
-[ ... ]
-
-> @@ -92,6 +93,46 @@ _valid_keys: Set[str] =3D {
->  }
-> =20
-> =20
-> +def _warn_untracked_files(starting_dir: str, archs: Sequence[str]) -> No=
-ne:
-
-[ ... ]
-
-> +  untracked =3D []
-> +  for raw in result.stdout.split(b'\0'):
-> +    if not raw:
-> +      continue
-> +    rel =3D raw.decode('utf-8', errors=3D'replace')
-> +    parts =3D rel.split('/')
-> +    if any(not metric.IsValidDirName(p) for p in parts[:-1]):
-> +      continue
-> +    filename =3D parts[-1]
-> +    if (metric.IsValidJsonFilename(filename, skip_generated=3DTrue) or
-> +        (not filename.startswith('.') and filename.endswith('.csv'))):
-> +      untracked.append(rel)
-
-[Severity: Low]
-Can _warn_untracked_files() diverge from what scan_arch_tree() actually
-includes in pmu-events.c?
-
-Unlike scan_arch_tree(), this loop does not check the 4-level directory
-depth cap or _parents_match_model(..., _args.model), so building with a
-specific model such as JEVENTS_MODEL=3Dskylake falsely warns about untracked
-files under other models.
-
-It also omits an os.path.isfile() check, so non-hidden dangling symlinks
-reported by git ls-files trigger false warnings even though
-scan_arch_tree() skips them.
-
-Finally, hardcoding skip_generated=3DTrue suppresses warnings for untracked
-GENERATED_JSON_NAMES files when jevents.py runs without --gen-dir, where
-main() sets skip_src_generated =3D bool(_args.gen_dir) and includes them.
-
-[ ... ]
-
-> diff --git a/tools/perf/pmu-events/metric.py b/tools/perf/pmu-events/metr=
-ic.py
-> index 3328675a1fb0f..7d6bd437a2209 100644
-> --- a/tools/perf/pmu-events/metric.py
-> +++ b/tools/perf/pmu-events/metric.py
-> @@ -21,27 +21,20 @@ GENERATED_JSON_NAMES =3D frozenset({
->      'extra-metricgroups.json',
->  })
-> =20
-> -# Backup files created by git mergetool end in .json and would otherwise=
- look
-> -# like valid topic tables.
-> -_MERGETOOL_BACKUP_RE =3D re.compile(r'_(?:BACKUP|BASE|LOCAL|REMOTE)_\d+\=
-.json$')
-> -
-> =20
->  def IsValidDirName(name: str) -> bool:
->    """Return True if a directory under arch/ should be traversed."""
-> -  return bool(name) and '.' not in name
-> +  return bool(name) and not name.startswith('.')
-
-[Severity: Low]
-Will allowing internal dots in IsValidDirName() produce invalid C
-identifiers in pmu-events.c?
-
-scan_arch_tree() now traverses directories such as x86/skylake.bak/ and
-passes their names to file_name_to_table_name() in jevents.py, which only
-replaces '-' with '_'.  The emitted table declarations keep the dots (such
-as pmu_events__skylake.bak[]) and fail compilation of pmu-events.o.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211201727.3622=
-792-1-irogers@google.com?part=3D1
