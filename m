@@ -1,56 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=142.0.186.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796940510;
-	b=DIm5KJSoaswS5R1fuY1frkXlfaNFDpNOXLFIR6teAJkcqx/IPEi8/awBR0yQ4aKlUJaK
-	 Po73ZWSGMjjOAEe+6Qs5iqvSj8ElatH51hXWres83bss5wNng8CJyUAqAa3iRI3WLOURm
-	 2YUs7Q4jak+kYJO+YHWxlXwtMnw84Cs9vg2O9LUzxSydcOHHiB+i3l/bfuaJrJf7Jh9mV
-	 KWZly8Tb1kggcmZcR67ZIgVmXT9r7LQvsIkD7jniwO4rjBIylHkKrKC0KGRwRaFtXPfZd
-	 CUwZpXHOEpy0afn23dqfAayZ8SVhJ41Jyhwy+hvPeXMDEcT2dFf9vXp+uy+E6w/KgDA==
+	t=1796953710;
+	b=0vysWCeLxafyow2xNfflHTCBXUaAEPuCXhP+oQlBflTt9zhgGYkROVwuCrnQcvcnFa3r
+	 d/zpZKaUQcOnn19iNWWNlpotZX+oH48ynmWUhUGGClqmntgSMqpc5lhLdbUKOTu60xayJ
+	 qbJwVbTT4TdiAztrWSB8j2CQoRIzqq4a9nso6Ge6MQr9V97ryTEbamdagrwRhl45heQg8
+	 tp3WmAX33pxebhdajI/0SJ4dM1pBqxLH6CSKczEGY2VaOO/J9MY4B3zfmUnAydD75b/2S
+	 CNQa4/670lqR5Vsrqy5YsbYniMSamQCsyMG75lR2hbghldabvGUBJ3NB7m/Vgpwhvnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796940510;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Xyc5Q9Ji2zh6sIso2xGENLijr72KrQGzVJ7vp1z9rr4=;
-	b=RD16yXSPE/yYv8i7H0PIszFWC2jnF24DKWdE76so1vP4p0vC2FLaZ3FjuRNJmmygdtZs
-	 ZwecFc4JLc+Wmrd+gkO5stoQcDG/UmG4rj8PpyBThqJwUQH/5yFtmtE6uOlNSxQjqWE1r
-	 QTIN5sdyn6Zsi9mXBzj9LbL5lT+VK6LQ2hwo/WgPAHFXK189gVvEBIK+R+CNTjHJH9j6U
-	 xgAa5YfU0fDp91x9wuKwOswBuKR6RhB7rlA5bbdLIzS0/+yt4oYyavhgmruL1goRFJ4BN
-	 bb4Lau7+ANJOszWR5r8nOHnran9TCvVWxmBNEyuWboQMcY+UmWE3wYSnJNbVWPVSeyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796953710;
+	h=DMARC-Filter:DKIM-Signature:X-Thread-Info:x-xsSpam:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=juHH06reciELabSs/7EUbmaa5mD8qryQoc7m2Q8FyWU=;
+	b=sfJ6kfEZ0Ie9DeIargNUUbN+46qCh2QmMhX94gAug1sG1AaPprYE8kkE8y4h4hCmidmk
+	 tLuwf0RAdN6B7f1nW2wYcOu5sNmXXYWLB/xtihw9AOHSe43IFKsUS/GwyJbifYk4sfcQk
+	 KFxGSYCrODz4EGHEqjvA8C93hxDrW/T5TAav4mqVyJYg8vhyXY3J2cnW2dxaURVXo4GbH
+	 cmRoWjptnoLa4/cPQdALyTW3ykiyJ1kzx1S+nmuB0QEGFX/TTo9ax7HDQ0jqReW0tq5+x
+	 mZirF+GA5eUWirRSTy7HeT763tPZZwJkbRRvmVa7i0fZMrP53eKg02h/LyGQf/B9Lhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ofP2bVV6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=nalramli.com;
+	spf=pass smtp.mailfrom=email-od.com;
+	dkim=pass header.d=email-od.com header.i=@email-od.com header.a=rsa-sha256 header.s=dkim header.b=deuHbT+M;
+	arc=none smtp.remote-ip=142.0.186.134
+Received: from s1-ba86.socketlabs.email-od.com (s1-ba86.socketlabs.email-od.com [142.0.186.134])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65E16606A31A
-	for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 22:08:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96A7B606A31A
+	for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 01:48:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96A7B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=nalramli.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=email-od.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ofP2bVV6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D82001F0092B;
-	Thu, 10 Dec 2026 22:08:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796940510;
-	bh=Xyc5Q9Ji2zh6sIso2xGENLijr72KrQGzVJ7vp1z9rr4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ofP2bVV6CNsp5cYhwKpMnx6hmFy+z4s7SMuo4UER1+WrZszkz/C84AqzDk9qJVFf1
-	 lTZjj84tRNoM9CQ+bEuWz96zWaKgxpoYlWAL1VkjZzGLD5+7rlIfYPmukzOo5SwZOj
-	 ouqKvQlSU3bNAedPR904AGV9xArg4+nokaN5cXlRbJBL2YH3kFIxvlQrF4xBwpE7NX
-	 1JdKdyF/nCpjY0oTP3oZjRKmdZhfsK9gtpTNIMdFsLaiva6sHxoIKiemv2SUY35eBV
-	 uW8X1cD9xWROC54GSoAePhCCmgg5SvQRDJlXt5DhYlZWsvV6sNw4Wvc3vqxsQrhCaN
-	 kA5YxaEIICwUw==
-Message-ID: <sashiko-outbox-262140@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1] arm64: errata: Work around Cortex-A520 STALL_BACKEND
- PMU erratum 3006395
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Will McVicker" <willmcvicker@google.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261210214539.127240-1-willmcvicker@google.com>
-References: <20261210214539.127240-1-willmcvicker@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=email-od.com header.i=@email-od.com header.a=rsa-sha256 header.s=dkim header.b=deuHbT+M
+DKIM-Signature: v=1; a=rsa-sha256; d=email-od.com;i=@email-od.com;s=dkim;
+	c=relaxed/relaxed; q=dns/txt; t=1796953710; x=1799545710;
+	h=content-transfer-encoding:content-type:in-reply-to:from:content-language:references:cc:to:subject:mime-version:date:message-id:x-thread-info:subject:to:from:cc:reply-to;
+	bh=juHH06reciELabSs/7EUbmaa5mD8qryQoc7m2Q8FyWU=;
+	b=deuHbT+MoqD1x/zgN0Ozrwp1k3UsAKsTuh/7ac3YIabt1b7p6CLvJLF6LoySxfV/VMIJp5733Le/nix1zHM4Vrrz1VrS/n7izrdOdJXb9lIMJeK/r3gqELNBszucVVPTMsB8+pg14eE/ZRj8941PqhqYacenJy2KvZqFT8ItR8U=
+X-Thread-Info: NDUwNC4xMi4zNWNhMzAwMDAyNzk4NzYubGludXgtcGVyZi11c2Vycz12Z2VyLmtlcm5lbC5vcmc=
+x-xsSpam: eyJTY29yZSI6MCwiRGV0YWlscyI6bnVsbH0=
+Received: from [192.168.0.216] (unknown [67.149.241.172])
+	by nalramli.com (Postfix) with ESMTPSA id 2EF102CE04A4;
+	Thu, 10 Dec 2026 20:48:20 -0500 (EST)
+Message-ID: <e2b7d945-8325-4248-8c94-88a2f0ac8a05@nalramli.com>
+Date: Thu, 10 Dec 2026 20:48:19 -0500
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,118 +54,49 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 22:08:29 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC mm/fs 0/1] mm, fs, fadvise: Introduce POSIX_FADV_PIN /
+ POSIX_FADV_UNPIN
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com,
+ vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
+ bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
+ kprateek.nayak@amd.com, david@kernel.org, liam@infradead.org,
+ vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, kees@kernel.org,
+ acme@kernel.org, namhyung@kernel.org, mark.rutland@arm.com,
+ alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com,
+ adrian.hunter@intel.com, james.clark@linaro.org, shuah@kernel.org,
+ oleg@redhat.com, elver@google.com, brauner@kernel.org, tglx@kernel.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261207025825.1253994-1-dev@nalramli.com>
+ <20261207222109.2c2f9510f835a9840f11d3b6@linux-foundation.org>
+Content-Language: en-US
+From: "Nabil S. Alramli" <dev@nalramli.com>
+In-Reply-To: <20261207222109.2c2f9510f835a9840f11d3b6@linux-foundation.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] perf: arm_pmuv3: hot-path this_cpu_has_cap() and counter scan
-  overhead
-- [Medium] perf/arm_pmuv3: armv8pmu_a520_stall_has_headroom() skips
-  validate_group()
-- [Medium] perf: arm_pmuv3: a520 stall helper not restarted on sw
-  sibling unthrottle
---
+On 12/8/26 01:21, Andrew Morton wrote:
 
-commit 0b4a7dd80f8660695bf81e8340a0a93de6b9082a
-Author: Will McVicker <willmcvicker@google.com>
+Thank you for your comments.
 
-arm64: errata: Work around Cortex-A520 STALL_BACKEND PMU erratum 3006395
+> There are obvious DoS issues with permitting unprivileged userspace to
+> do this, presumably solvable by observing RLIMIT_MEMLOCK.
 
-This commit adds a workaround for Cortex-A520 erratum 3006395 in arm_pmuv3
-by programming a spare general-purpose counter to STALL_SLOT_BACKEND while
-STALL_BACKEND is active without another reliable ungating event, and
-reserving one spare counter when headroom is needed.
+Good point, I can put some safeguards into this system.
 
-> diff --git a/drivers/perf/arm_pmuv3.c b/drivers/perf/arm_pmuv3.c
-> index 03359e078301f..268eaed10ad72 100644
-> --- a/drivers/perf/arm_pmuv3.c
-> +++ b/drivers/perf/arm_pmuv3.c
+> But isn't the simple answer to mmap the pagecache, mlock it then go to
+> sleep?
+>
+> Turns out, there's an app for that ;)
+>
+> 	apt install -y vmtouch
+> 	vmtouch -h
 
-[ ... ]
+But this patch provides a way for a userspace application to make the
+request directly from the kernel, without having to install a separate
+tool to manage the pagecache. The application already knows the file
+offset and size that it wants to pin, so wouldn't it be trivial to just
+call fadvise with the new hint?
 
-> @@ -838,7 +839,247 @@ static void armv8pmu_disable_event(struct perf_even=
-t *event)
-
-[ ... ]
-
-> +static bool armv8pmu_needs_a520_stall_wa(void)
-> +{
-> +	return cpus_have_final_cap(ARM64_WORKAROUND_3006395) &&
-> +	       this_cpu_has_cap(ARM64_WORKAROUND_3006395);
-> +}
-
-[Severity: Medium]
-Can armv8pmu_needs_a520_stall_wa() avoid calling this_cpu_has_cap() on
-every PMU start, add, and del?
-
-On heterogeneous SoCs with Cortex-A520 cores, cpus_have_final_cap() is true
-system-wide, so unaffected big/prime cores also execute this_cpu_has_cap()
--> is_affected_midr_range() and read MIDR_EL1 and REVIDR_EL1 on every perf
-context switch, frequency tick, and idle exit.
-
-On affected cores, armv8pmu_start_a520_stall_wa() also reads pmcntenset_el0
-and scans all general-purpose counters on every armv8pmu_start() even when
-no STALL_BACKEND event is active.  Caching a per-CPU affected flag at probe
-time and tracking a per-CPU STALL_BACKEND mask would avoid both costs.
-
-[ ... ]
-
-> +		ev =3D cpuc->events[i];
-> +		if (!ev || (ev->hw.state & PERF_HES_STOPPED))
-> +			continue;
-> +		if (!(cnten & BIT_ULL(i)) &&
-> +		    !kvm_pmu_counter_deferred(&ev->attr))
-> +			continue;
-
-[Severity: Medium]
-Does skipping stopped STALL_BACKEND events here leave STALL_BACKEND running
-without the helper counter after unthrottling?
-
-Consider a mixed group with hardware STALL_BACKEND and a software sampling
-sibling (such as PERF_COUNT_SW_CPU_CLOCK) that gets throttled.  If an
-unrelated armpmu_disable()/armpmu_enable() cycle runs while throttled, the
-helper is torn down and not re-armed because PERF_HES_STOPPED is set.
-
-If userspace then calls PERF_EVENT_IOC_PERIOD on the software sibling,
-__perf_event_period() wraps perf_event_unthrottle_group() with
-perf_pmu_disable/enable(event->pmu) (no-ops on the software PMU) and calls
-armpmu_start() -> armv8pmu_enable_event() on STALL_BACKEND directly.
-
-STALL_BACKEND then runs without the helper and reads as 0 until the next
-tick or armpmu_enable().  Only filtering stopped events on the ungater_mask
-branch would keep the helper armed, since headroom is already reserved and
-the helper never increments.
-
-[ ... ]
-
-> +	/*
-> +	 * Skip validate_group()'s stack-allocated fake_pmu: its events[]
-> +	 * array is uninitialized, validate_group() may run in preemptible
-> +	 * context, and task-bound groups on heterogeneous systems may
-> +	 * schedule on unaffected CPUs.
-> +	 */
-> +	if (cpuc !=3D raw_cpu_ptr(cpu_pmu->hw_events) ||
-> +	    !armv8pmu_needs_a520_stall_wa())
-> +		return true;
-
-[Severity: Medium]
-Should validate_group() still reject unschedulable N-event STALL_BACKEND
-groups when the target CPU or all supported_cpus are affected?
-
-On platforms with a per-cluster arm,cortex-a520-pmu DT node or ACPI MIDR
-grouping (arm_pmu_acpi_probe()), every CPU in cpu_pmu->supported_cpus is
-affected, and CPU-bound events targeting an affected CPU can never run
-elsewhere.
-
-Admitting such an N-event group at perf_event_open() breaks weak-group
-dissolution (which relies on -EINVAL).  At runtime, group_sched_in()
-programs and rolls back N-1 counters on every slice, causing
-merge_sched_in() to starve other flexible events and thrash the mux timer.
-
-Recording affected CPUs in a per-PMU cpumask during armv8pmu_reset() would
-allow validate_group() to check headroom safely without calling
-this_cpu_has_cap() in preemptible context.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210214539.1272=
-40-1-willmcvicker@google.com?part=3D1
