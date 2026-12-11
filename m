@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796956189;
-	b=DKtma4mSiuJbr0FKsAMVpUKUg8nLJS6CFeMin9ooR5Za7F5PK/NpSzumVx/cTYqKLrAh
-	 Te0viAx568D0m86ItMQbdZoB1OSirwm27V9Nhsr9yDAbDWlx3egPF24GzZ/9cAL2tltrV
-	 Cgkd4xq6pMKCgvxoXVUbwU5KmCh1If5CfH9cMou5yvFovggCpALG7zBFAfDdKm9uTzYYM
-	 ijsfpNtN5h/CLHsT8beYmslI8Z1XgfcAbypLqrNm31NxKtCD8D+u7+gqIo9uZH9hEnftw
-	 YrXgIPHSCPOYuET0pKIe3zuzHKybGujF+KSaDEmqPdKE5WUT3BW7OpP5hPhlZjMaQwQ==
+	t=1796956191;
+	b=DuSkXdFEyt/cOz7/6rDTQNUuLeB7x3FiIAg7uVVUGFnPSCCKu9hHeENBpl93evt7nkTw
+	 +FEZvc5h4CXp2Y1b78UhkkgjObQO14MAzuL0n6/5TEPuipP8ay0UAEk0IQUwaWxoWCF4t
+	 iuyHgHdpbYwmi+AgzmMcBBu9mNzZo8qj6T753ZLUh0ExbY3IHrbuDEi+2fBfjV7ZKRGnD
+	 JIcS8QPFDL+PZjy7+7t3Qo5+etpti030udrQdtylJE4o+6P5gzgf7lm63uCi3fIMWnAgR
+	 ryJUjBaUbYWF/UnGgFn1h1Nv/RoA01RORRxYDzFw2eSpHiOFmj2rgzr549IJU5TQLTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796956189;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796956191;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=sSxkvVSIxUmvFSKZfBSLxHJnBz7m82EEr0RtZk6B7zo=;
-	b=n7AmxqJ0uWYBP8BRm9JP1BWFt5uFmKwSSm6mlrgM0lE5PuQrksttp+SlBVbSxn3MeRYT
-	 K5m8gpxzyBCBg44zkFF6U3SKtQnnviPkAd3+hJJQ9Jm5/pi87b1cul6dqcRh9ThL7xPgK
-	 OX8kWi4p9qAd3stFmH1+z9n6RwnlOPjn7TBPwwo2ioOYfOXTYWDNVS1F+HlZ3HGJsJUMt
-	 jytE5QKGNTUWofKiJ10GgXkCLbKTfwefh+yYkBWwIlzNPerzwcSZsThvDJx3c7rIPC73e
-	 dcAOJrkmnCt11MGvkl6tdlM1dNkoxp6HOqKkbedk51vVbeWSQAw2WiZXYrkEOyCbzPw==
+	bh=9RPr/efhKDvPNcPOMuGE6nI/OAV29UsUtqyTveGMkqo=;
+	b=Z7ryweEzorX5/I/q0ekA9L1J8O9Wi8M4xYmSdVwzT/WMS7FOJTsz6SHDW2ATV2pXwmIJ
+	 IRnIUvHGZQyvFGcQCJoJ0XrbdiCKqgoKf+WlMUYeb32abwmGqPyt3bLRzwix4zglSIVTn
+	 ie7DipZcX8IDU0kFiO5HaI/5PcfdnIFpvdCiiAXFFqH30+l7FoOFoebNRnnciD8HsNIH4
+	 r4XMoQamVZQpvRQASStpIyy2CzlG8paojh1JLI3/3z9et1CB0MrqiXrGaH5rRM+vH6h/S
+	 vXC4P9t4s8cOhU34M3+7W54C6CpVsLeRaZNoAgjPR3+2YG5lq//fDzDBmq4ru9/M1lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="DJp8hAy/";
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hj5UbAos;
 	arc=none smtp.remote-ip=74.125.82.197
 Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82497606A33E
-	for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 02:29:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82497606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 587E8606A68B
+	for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 02:29:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 587E8606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DJp8hAy/
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-341eff9e381so736220eec.1
-        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 18:29:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hj5UbAos
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-30bcb065bfdso423319eec.0
+        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 18:29:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796956189; x=1797560989; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796956190; x=1797560990; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=sSxkvVSIxUmvFSKZfBSLxHJnBz7m82EEr0RtZk6B7zo=;
-        b=DJp8hAy/ypbBJK9GnHaj2JoJhYlHVv8CRazKl/Q5O56jaf/Q+KBgALfZtWgN+AbudY
-         7kHSmlBgXhUsX0J47kJknFx3E/A+U6ygtxm8dBSLk0KO30Mwspdt3TjynTjfoCmmCj2X
-         n+gh8juW3hjpxzAdjmcQxB+lAUFLGwwQOEZOKGn6hFSju1gu3hrgfWLX0u0+gg+Kbl8J
-         VWLAEl8dcHvydHBwmuxNKnFOTAzmJhjOdpC9mUB5PuChNTSYB69t8fJWeud7erh3iORr
-         UapgWE5W6M3Yr8brxFHWI55jNaat5OS4NqofA+RklMen0J+7twaCXJtPi36OVoqXldll
-         KK/A==
+        bh=9RPr/efhKDvPNcPOMuGE6nI/OAV29UsUtqyTveGMkqo=;
+        b=hj5UbAosoKYMoBcMjKzXWSQlxJGma6u5mMOucdzcnV74wiUyFkv2CqKx1P0fEEaPik
+         IoMygeYr59XI0mkWyVkSoRPRyx5+/DBEz3leCr6o93G+z2/dHdD+cLURijjpCMjq/Jbg
+         bRzte883+0UZ4UrV3U6BsFWscH/+qMmtKr0K5Jpwt+ESUVuZeXDkKE28FvkoK9smqV9j
+         4hGLJgsF5u8pPbHHFVfnlnbNxkxKAvDFnevjPNCcwSz1UtovL1DsIrEO/tcSBfF5o9ZZ
+         mt1V3RqKCYaqTcTcq4z5glQO5ZGo2FQPpPV8hXijxcVfuW3/urlo36rnrlXjmSTb2LAi
+         5IlQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796956189; x=1797560989;
+        d=1e100.net; s=20260707; t=1796956190; x=1797560990;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sSxkvVSIxUmvFSKZfBSLxHJnBz7m82EEr0RtZk6B7zo=;
-        b=u0+zxZbgbk2z2dyF+Q+n/vZ9OZhz9VD9kBOm7nac9kdyB3/F4mNExaW5JqEj2Hgnmp
-         y47GZaD+6dGyX3c+nWgbr95bzi8UkU+/c1Tbbh3iUEPUjzup/t2DesOSLjOsBfatqcv/
-         swNUy3hUy9kOX5Lpf+MlctWex7EJpQEcRBYml7go5Yx/U/NcmEq4TRl/vl3uNikVcXgd
-         PTrKup0K3ClJYV/8Fm90hKQMxE9MZrpp5hRVULpiNhWHgCLUdJiNmBacxeq0TNQ+zC+f
-         wgaJthQkiYa6Z2+qs4AiEcm/rmqoIAzECpMi0EB3JPIoKuCgmAkLGliGNuSgRQiG1yfQ
-         du9Q==
-X-Forwarded-Encrypted: i=1; AL+hErE0AlU6Q5XaXObDAgAHscVTxExTW4LS7J6oDjwMi9a26Kr41jGO/l81so4Y7RxJuZcU1ZFlqMEotBoxbhlJd2so@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZv84ekGZ7Lphkz5wifVng2cZ1GK658r07hheLTYFal1d/Lli2
-	XVGGybcNMVdwu4Y/F1qZ+uNDagv3VrkxA2UnPF2ujEh1kWyANfDF0mQMhDAWc2PhVSwYiphVKlA
-	WNBAEpAMQVw==
-X-Received: from dydd25.prod.google.com ([2002:a05:693c:61d9:b0:386:9fbb:9f3e])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:6cab:b0:387:717a:9086
- with SMTP id 5a478bee46e88-389e3641c3bmr1214990eec.21.1796956188214; Thu, 10
- Dec 2026 18:29:48 -0800 (PST)
-Date: Thu, 10 Dec 2026 18:29:33 -0800
+        bh=9RPr/efhKDvPNcPOMuGE6nI/OAV29UsUtqyTveGMkqo=;
+        b=NX2ufRqFz9oQekGBLLAQtWn1YNjbgqMH9NX7M7C3U82sT2XPJa8i8/VyAkvbk6vVR9
+         tAtVAyhFm+FLEp0ppXbBpPstoZVAQg+rffQaLQ/UCWnnM7mSEql9PUjOupAu6acTtuEz
+         v++HSsnywJznCkH2pk1i60LGWOHwR4X4iXMsxxQqdu1JJZn0LqJsx/i3enisQiTHb9j+
+         /i9OJ2bHkvMuTs1B1n/4GrDOd3W777CHdVAX6LmX+4wK0ObbzWrK8XKzVpFfw5sStAXu
+         6jn2KN8GIPaq1Sci6sL3nVSoWM5qWee3Hf9Z5tGMBfKgROiLUyx49Tx9x+EcU+T453A/
+         9mJw==
+X-Forwarded-Encrypted: i=1; AL+hErF/dXvYseaz43l5iCcwWI4eIGlpdTMwZnh6EsqyCSS28UafWCX2t78T73+WSppRFqujOByymWb0rYfjb19T8yz4@vger.kernel.org
+X-Gm-Message-State: APuU4Z9VJ6zc5MXVEilfZhnWK63Y+r3QmRG9pwlUx2DLqR4xBiPf9K7j
+	kUq6yrZjRl/FDxZtcpMiJKr7p6AurAAxibB7BoFhxvzstAF05sWgvJhpkKTc+lPK5BXeApNt1ad
+	Vka43lubC9w==
+X-Received: from dlbtu8.prod.google.com ([2002:a05:7022:3c08:b0:1b2:3bcd:9068])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:5f13:b0:1b3:ad63:b9c2
+ with SMTP id a92af1059eb24-1b614db3bf5mr1032716c88.22.1796956190065; Thu, 10
+ Dec 2026 18:29:50 -0800 (PST)
+Date: Thu, 10 Dec 2026 18:29:34 -0800
 In-Reply-To: <20261211022943.4144106-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261211022943.4144106-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211022943.4144106-2-irogers@google.com>
-Subject: [PATCH v4 01/11] perf build: Track dlfilter compiler and linker flags
- instead of FORCE
+Message-ID: <20261211022943.4144106-3-irogers@google.com>
+Subject: [PATCH v4 02/11] perf pmu-events: Ignore backup and non-event JSON
+ files in metric.py
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -92,74 +92,161 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Commit 380b5bd2947a ("perf scripts: Add a coverage harness for perf")
-added FORCE to both the $(OUTPUT)dlfilters/%.o and
-$(OUTPUT)dlfilters/%.so rules in tools/perf/Makefile.perf so changing
-compiler or coverage flags in an existing build directory would rebuild
-the dlfilters. Because FORCE makes Make unconditionally run both rules,
-all three dlfilter objects and shared libraries are recompiled and
-relinked on every incremental no-op build.
+LoadEvents() in metric.py scans model directories and their parent
+architecture tree for any filename ending in ".json". Editor lockfiles
+and backup files ending in ".json", such as Emacs dangling symlinks
+(".#cache.json"), hidden files (".cache.json"), multi-dot backups
+("cache.bak.json"), or git mergetool backups ("cache_BACKUP_*.json"),
+can crash LoadEvents() with FileNotFoundError or pollute the loaded
+event set. Likewise, metricgroups.json files contain JSON objects
+rather than event arrays, and leftover generated files
+(extra-metrics.json, extra-metricgroups.json, legacy-cache.json) do not
+define raw PMU events.
 
-Replace FORCE with write-if-changed command tracking files
-($(OUTPUT)dlfilters/.dlfilters-cc.cmd and
-$(OUTPUT)dlfilters/.dlfilters-ld.cmd), updated atomically only when
-CC, EXTRA_CFLAGS, or LDFLAGS change (and already covered by '.*' in
-.gitignore and '-name \.*.cmd -delete' in clean). This skips dlfilter
-rebuilds on unchanged incremental builds while still recompiling when
-CC/EXTRA_CFLAGS change and relinking when LDFLAGS change.
+Add reusable IsValidDirName() and IsValidJsonFilename() helpers along
+with _iter_event_dicts() to filter filenames, check os.path.isfile()
+before opening, verify parsed JSON is a list of dicts before reading
+event keys, and prune empty or dotted/hidden subdirectories during
+os.walk().
 
-Fixes: 380b5bd2947a ("perf scripts: Add a coverage harness for perf")
+Fixes: 6bd6c5ef6c7a ("perf jevents: Add load event JSON to verify and allow fallbacks")
+Fixes: e205952db771 ("perf jevents: Validate that all names given an Event")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/Makefile.perf | 29 +++++++++++++++++++++++++----
- 1 file changed, 25 insertions(+), 4 deletions(-)
+ tools/perf/pmu-events/metric.py | 105 ++++++++++++++++++++++----------
+ 1 file changed, 74 insertions(+), 31 deletions(-)
 
-diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
-index 74228d1d81ca..1ca525eb1e1f 100644
---- a/tools/perf/Makefile.perf
-+++ b/tools/perf/Makefile.perf
-@@ -794,14 +794,35 @@ $(OUTPUT)perf-read-vdsox32: perf-read-vdso.c util/find-map.c
- 	$(QUIET_CC)$(CC) -mx32 $(filter -static,$(LDFLAGS)) -Wall -Werror -o $@ perf-read-vdso.c
- endif
+diff --git a/tools/perf/pmu-events/metric.py b/tools/perf/pmu-events/metric.py
+index 5a8418347fcb..c62d0f10948f 100644
+--- a/tools/perf/pmu-events/metric.py
++++ b/tools/perf/pmu-events/metric.py
+@@ -6,13 +6,70 @@ import json
+ import os
+ import re
+ from enum import Enum
+-from typing import Dict, List, Optional, Sequence, Set, Tuple, Union
++from typing import Any, Dict, Iterator, List, Optional, Sequence, Set, Tuple, Union
  
--$(OUTPUT)dlfilters/%.o: dlfilters/%.c include/perf/perf_dlfilter.h FORCE
-+DLFILTER_CC_CMD = $(CC) -c -Iinclude $(EXTRA_CFLAGS) -fpic
-+DLFILTER_LD_CMD = $(CC) $(filter-out -static,$(LDFLAGS)) $(EXTRA_CFLAGS) -shared
-+DLFILTER_CC_CMD_SQ = $(subst ','\'',$(DLFILTER_CC_CMD))
-+DLFILTER_LD_CMD_SQ = $(subst ','\'',$(DLFILTER_LD_CMD))
-+DLFILTER_CC_FLAGS_FILE := $(OUTPUT)dlfilters/.dlfilters-cc.cmd
-+DLFILTER_LD_FLAGS_FILE := $(OUTPUT)dlfilters/.dlfilters-ld.cmd
+ all_pmus: Set[str] = set()
+ all_events: Set[str] = set()
+ experimental_events: Set[str] = set()
+ all_events_all_models: Set[str] = set()
+ 
++# Generated JSON filenames written into the output tree rather than checked in.
++GENERATED_JSON_NAMES = frozenset({
++    'legacy-cache.json',
++    'extra-metrics.json',
++    'extra-metricgroups.json',
++})
 +
-+$(DLFILTER_CC_FLAGS_FILE): FORCE
- 	$(Q)$(MKDIR) -p $(OUTPUT)dlfilters
--	$(QUIET_CC)$(CC) -c -Iinclude $(EXTRA_CFLAGS) -o $@ -fpic $<
-+	$(Q)if [ "$$(cat $@ 2>/dev/null)" != '$(DLFILTER_CC_CMD_SQ)' ]; then \
-+		printf '%s' '$(DLFILTER_CC_CMD_SQ)' > $(OUTPUT)dlfilters/.dlfilters-cc.tmp.cmd && \
-+		mv -f $(OUTPUT)dlfilters/.dlfilters-cc.tmp.cmd $@; \
-+	fi
++# Backup files created by git mergetool end in .json and would otherwise look
++# like valid topic tables.
++_MERGETOOL_BACKUP_RE = re.compile(r'_(?:BACKUP|BASE|LOCAL|REMOTE)_\d+\.json$')
 +
-+$(DLFILTER_LD_FLAGS_FILE): FORCE
-+	$(Q)$(MKDIR) -p $(OUTPUT)dlfilters
-+	$(Q)if [ "$$(cat $@ 2>/dev/null)" != '$(DLFILTER_LD_CMD_SQ)' ]; then \
-+		printf '%s' '$(DLFILTER_LD_CMD_SQ)' > $(OUTPUT)dlfilters/.dlfilters-ld.tmp.cmd && \
-+		mv -f $(OUTPUT)dlfilters/.dlfilters-ld.tmp.cmd $@; \
-+	fi
 +
-+$(OUTPUT)dlfilters/%.o: dlfilters/%.c include/perf/perf_dlfilter.h $(DLFILTER_CC_FLAGS_FILE)
-+	$(Q)$(MKDIR) -p $(OUTPUT)dlfilters
-+	$(QUIET_CC)$(DLFILTER_CC_CMD) -o $@ $<
++def IsValidDirName(name: str) -> bool:
++  """Return True if a directory under arch/ should be traversed."""
++  return bool(name) and '.' not in name
++
++
++def IsValidJsonFilename(name: str, skip_generated: bool = False) -> bool:
++  """Return True if filename looks like a PMU event/metric JSON table.
++
++  Skips hidden dotfiles (including Emacs '.#*' lockfiles), multi-dot backup
++  copies (e.g. 'cache.bak.json', 'cache.orig.json'), git mergetool backups,
++  and optionally generated filenames when scanning checked-in sources.
++  """
++  if name.startswith('.') or not name.endswith('.json'):
++    return False
++  if name.count('.') != 1 or _MERGETOOL_BACKUP_RE.search(name):
++    return False
++  if skip_generated and name in GENERATED_JSON_NAMES:
++    return False
++  return True
++
++
++def _is_valid_event_json(filename: str) -> bool:
++  """Return True if filename is a checked-in PMU event JSON table."""
++  return (IsValidJsonFilename(filename, skip_generated=True) and
++          not filename.endswith('metricgroups.json'))
++
++
++def _iter_event_dicts(directory: str, filename: str) -> Iterator[Dict[str, Any]]:
++  """Yield event dicts from a valid checked-in event JSON file."""
++  path = os.path.join(directory, filename)
++  if not (_is_valid_event_json(filename) and os.path.isfile(path)):
++    return
++  try:
++    with open(path, encoding="utf-8") as f:
++      data = json.load(f)
++  except json.decoder.JSONDecodeError:
++    # Ignore partially written JSON files if present.
++    return
++  if not isinstance(data, list):
++    return
++  for x in data:
++    if isinstance(x, dict):
++      yield x
++
++
+ def LoadEvents(directory: str) -> None:
+   """Populate a global set of all known events for the purpose of validating Event names"""
+   global all_events
+@@ -25,38 +82,24 @@ def LoadEvents(directory: str) -> None:
+       "instructions",
+   }
+   for file in os.listdir(os.fsencode(directory)):
+-    filename = os.fsdecode(file)
+-    if filename.endswith(".json"):
+-      try:
+-        with open(f"{directory}/{filename}", encoding="utf-8") as f:
+-          for x in json.load(f):
+-            if "Unit" in x:
+-              all_pmus.add(x["Unit"])
+-            if "EventName" in x:
+-              all_events.add(x["EventName"])
+-              if "Experimental" in x and x["Experimental"] == "1":
+-                experimental_events.add(x["EventName"])
+-            elif "ArchStdEvent" in x:
+-              all_events.add(x["ArchStdEvent"])
+-      except json.decoder.JSONDecodeError:
+-        # The generated directory may be the same as the input, which
+-        # causes partial json files. Ignore errors.
+-        pass
++    for x in _iter_event_dicts(directory, os.fsdecode(file)):
++      if "Unit" in x:
++        all_pmus.add(x["Unit"])
++      if "EventName" in x:
++        all_events.add(x["EventName"])
++        if "Experimental" in x and x["Experimental"] == "1":
++          experimental_events.add(x["EventName"])
++      elif "ArchStdEvent" in x:
++        all_events.add(x["ArchStdEvent"])
+   all_events_all_models = all_events.copy()
+-  for root, _, files in os.walk(directory + ".."):
++  for root, dirs, files in os.walk(directory + ".."):
++    dirs[:] = [d for d in dirs if IsValidDirName(d)]
+     for filename in files:
+-      if filename.endswith(".json"):
+-        try:
+-          with open(f"{root}/{filename}", encoding="utf-8") as f:
+-            for x in json.load(f):
+-              if "EventName" in x:
+-                all_events_all_models.add(x["EventName"])
+-              elif "ArchStdEvent" in x:
+-                all_events_all_models.add(x["ArchStdEvent"])
+-        except json.decoder.JSONDecodeError:
+-          # The generated directory may be the same as the input, which
+-          # causes partial json files. Ignore errors.
+-          pass
++      for x in _iter_event_dicts(root, filename):
++        if "EventName" in x:
++          all_events_all_models.add(x["EventName"])
++        elif "ArchStdEvent" in x:
++          all_events_all_models.add(x["ArchStdEvent"])
  
- .SECONDARY: $(DLFILTERS:.so=.o)
  
--$(OUTPUT)dlfilters/%.so: $(OUTPUT)dlfilters/%.o FORCE
--	$(QUIET_LINK)$(CC) $(filter-out -static,$(LDFLAGS)) $(EXTRA_CFLAGS) -shared -o $@ $<
-+$(OUTPUT)dlfilters/%.so: $(OUTPUT)dlfilters/%.o $(DLFILTER_LD_FLAGS_FILE)
-+	$(QUIET_LINK)$(DLFILTER_LD_CMD) -o $@ $<
- 
- ifndef NO_JVMTI
- LIBJVMTI_IN := $(OUTPUT)jvmti/jvmti-in.o
-
-base-commit: 3dc5484d7309f69647db289939896fe08248ae00
+ def CheckPmu(name: str) -> bool:
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
