@@ -1,88 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797004836;
-	b=y9/C7N+JKNY0xZT0rC0fVio4D7W20fwb0V0KB6E/KXuWaMV7PG4E25K5wrH5t9hU+Cie
-	 4XYjS5MxYGHW7ngaDjv6RzMjj9hL2zO4bj8aiqeqddpn/DQNmOGKNz4gVJgM8czSU5dXV
-	 +qeEMJBHNhpgRax30eUhXihvhjWZIRvW05CynnqzLXxD7XiuhETotTPHdmY20rh/9ZHuf
-	 249gQBlIFFkuMcbSLOMT8xoM16isvA7sGjvWH01q//cWPEcTQ+aAcQNUjxqX1mJo03wTe
-	 UJbVK6KEI7w+fZdEzG2m7wTK5pce+zXG4gR16dxympdvbMMHgJRBKUJ2E8lWvEgDfsg==
+	t=1797006388;
+	b=HEWBJCq+cwNyElnW00/kNEjHJXnlv250666lLT9+LLeU5qFzG57qYOJbh1JxJx+qN6Mf
+	 61OT7x261nMj4S3gUERMY6Fh0WoVFNthzvlJQj10u0dFWKv1GlCVEqKRMVhmMtdUdHd+S
+	 kBF6q4kMvKUZ2jRat152re6srYQH0580i0FWyxRLBOHf3Yqti9k8s3SMpXBvCU4XlXGmy
+	 ksia7WJD2jB6tc0IUzQIcSUZh6KsLzy+FtY5BOS29bfjoZesVujP2IG9kdBdpEqg9RT9F
+	 zeaXUHBaCh2UzlMvfb7/5cBb6MFynrq57YBIFYDNTZbDMj+7T2S73iEzZefWOuYE0OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797004836;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Sfx6ibhiQn9H41ZJ+rHLUaLvzw68UVLJSv9R+/BnR7Q=;
-	b=1MLzn+1uhz/f0z5Tvcmunl6y8hCCqgB4SVJlLT4TWYHAtlLr1Ti7WGmpGuncUJMubRL5
-	 NtRTyF4zYykT+K9PfBniJbd4Hj18O2Gzz/IM5IZ1ToARpZf5ZAoVoNEFQJA1YuPCpKsq1
-	 vlHaFpf4Fn4GygGHNtmbxXfXSCWXY00TWd2uERzT5S4N2uXnUn2e8irHDli628kvgP73+
-	 PXfoWrMegbJeH44sGoG3MAKGGlRhfzrVG5ogLt5Q7oUK6CyXOUK3RTAOY3JG6J7gDu1sS
-	 2s0w1Et61A0FD8LhsGdsVAxdKZfT24J+Q/xc00XdyyO1Kn7bTGyrr3T1LsQgbopnAkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006388;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ZvcwKoEvWVL5nGSUpBq5FRD1hfXugajr/pBOTloEgqE=;
+	b=mQQaX71c6eTJe9K6hF1L2FNAooe64Cm5rg/Eo8R4t8aWG3ojy5f5R0AZifro+St6Jos3
+	 bqvTcdZ/dhMolU/cRBueCCkRARKaPZbU+A/fSvYIFpg6u5TXuYy0CZS8w8OtaU7l3DA3J
+	 YRQtBGTbgvoMs1GmJpBdLcf8phbJ7kFwi841KuJOTh5XhUCRFgD5KL5vC8yooOAr6SOLa
+	 bEww6hM84Ttt0K/BoHYmNjvEwLn5Z3ldH3GyS/KhiCvP8nXZewTh/RYhGAQetK1WdlYT9
+	 ODWmd88V3NZpUdZQiveoD9PT/YG4idCCprL4XTwm6XZZX+EOWkXi940zcE7fNKMhR8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xXkBpXqr;
-	arc=none smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A92A2606A31A
-	for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 16:00:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A92A2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=EMUP+E8o;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7C30C606A31A;
+	Fri, 11 Dec 2026 16:26:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C30C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xXkBpXqr
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so1565867a12.2
-        for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 08:00:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797004834; x=1797609634; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Sfx6ibhiQn9H41ZJ+rHLUaLvzw68UVLJSv9R+/BnR7Q=;
-        b=xXkBpXqrLVfwIReYnP9RZdegmk9A0CzZMO5PPgUpNUdkIiie7iRCSIiE5y1Pq2dH/5
-         4YVQznjnfPeimt3U9NXSpgJGS7mbwdXmZ4oOudj8lKsYWwywg43eYfH/JVDmb7QIntMn
-         TFrribgSTFC0JUWgyE1zbVq/H8W5+f5h2xcBelpuY6OCK7YB1+fkwv7OnUuu4OoN9MeZ
-         e+5nbVbzyz1s85pDaPgTcmZoAXQ0jwfgqa/wvCrfksoy68sSKYhsZ7S/iLISM4cqunzP
-         WWgpNYMgx5VuAIdri3MNXpBWFHrmxNvGyfSd2koLguWF15i4556Ie0bOEp72hznRiXzc
-         2r9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797004834; x=1797609634;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Sfx6ibhiQn9H41ZJ+rHLUaLvzw68UVLJSv9R+/BnR7Q=;
-        b=ERUjbF3HIwewxdlQLhm88X27TarfcMesLYICu3w69kcE3XMb3EJ5QVSmzDWg9vpAis
-         ykdHIrLyaUjBSrHlFv0wfSHiXVBYypDDP4FBRRmHyj8Yd/089RivWfjcMn2HG90Pyp4X
-         8tHIffBO5bcabBghrebMjpUg10yA1PyB0NfikuQlQmZ3vRp9ozzMDYanTNAwaOfq4BNx
-         t/xYeTVhsIijqhKUHhqw3n++TTdPEYz3nF0OKa2p2Yt5ThLfBHpc/loE1VeCteqwHqPv
-         RpOsQGKyLPOgDgu5I3HWx3MgtNbFk0UGQg/7BsYi7TzMe/0tDAV7EdkppcHQEXL6nnVo
-         mTjw==
-X-Forwarded-Encrypted: i=1; AL+hErHU7bt3mTKJ7KewjhSOqplyDslP9S4PItzFmb55GqnWiODHJZ9r8az1Jqy06kJ6Scx1WnRUjlEeeYiDmGzBBadN@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVL6jrJjBWKGk8jhfOFlL2NWNm/Wncjsmmk8nESkRGSTC7LOwd
-	IJ0tJgmP1nboIWDvi1+mEsqjhleXo8UmtjH4tzeIEepuLxLNsxWaeCHoO3KGkg0rLvE=
-X-Gm-Gg: AZFdTZeX1Ic18fgV+4mT7fC7PkNLGw/TvP9sN96Lj+e6TdtfQ75BHdYJmlIhLyAIHvM
-	fxxxAoctnN4kGfLykaBZXr7k4XVJ6ZUgiUBSM5r5zRYywRjC5hnZf8QCHNOjFRMj6uvDCSgBM92
-	jQSBpyqZeVp14aJJPETvUzrMeD3eyMfUWIkUfCRYygkg5fx3KDFapD45XODSe+NEOdI1mZc3X0S
-	mhYTyLm9Nsrjb8ncgZiZUuBqKJa+n75Xg4xgQXCg2s33vJ3NwGEpjSR+vWH+0J3yO4FfC08/ilH
-	q0Wc6oa3Lsj13VyyrunrKPiJPe23l+JzqRJYTPAM3VcxbmEt6H2zXCNAETp8tL07ncOuhwT44mI
-	T+X0byA3yynRzr/IQ9z+NZNFTnRzg/DVi3/hn/CQ6GP4tKUF99jauqE8zqdoYZtyQYDT2OR9RJH
-	tKU9hAfrirbK9//ajWYWZiRxGPQHNW+DKrASqDDz2om1u85F2p740AuHkG0ZClvBWGFxqRZS++6
-	EUOcggjlHjR3cvVe6LRJafAhWs2DaAAst1h+nIWLSF88dMYI9fo/4dTaS7sknkWmzUnQMnYloDO
-	ZOlmfuer0y5KsVRx0+pvivtgAau7sLduPeeHu/VvJgRzNK1yfpO3mg9B
-X-Received: by 2002:a05:6402:e8b:b0:6b6:4dcd:967e with SMTP id 4fb4d7f45d1cf-6c16b92ca97mr1868625a12.20.1797004833541;
-        Fri, 11 Dec 2026 08:00:33 -0800 (PST)
-Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c25c05712bsm345044a12.12.2026.12.11.08.00.32
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 08:00:33 -0800 (PST)
-Message-ID: <b0db4f25-20bd-4dc8-a94d-d166b2c46485@linaro.org>
-Date: Fri, 11 Dec 2026 16:00:32 +0000
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=EMUP+E8o
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CF4C1143D;
+	Fri, 11 Dec 2026 08:26:23 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 358A93F632;
+	Fri, 11 Dec 2026 08:26:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797006386; bh=4VHU0WcYZBHfXdvmTECScsJ318tbXZs3D8S44s7hMbc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=EMUP+E8oh9qi8KreOK5eBjXoo9rPMPQuIcXwaXNGJevycz5sDfFYS8wGEljVn9hY0
+	 uLRjTT8U5EkupZMNUZW9U3usNrIPf3p40cwNY97L/IeFtrSmnerZSQHh8clrxecrzJ
+	 oKt+uF3FL3YnePVJin34xtgeCkUOXRBXmYXNQy3w=
+Date: Fri, 11 Dec 2026 16:26:24 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Will Deacon <will@kernel.org>, Yabin Cui <yabinc@google.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Tamas Petz <tamas.petz@arm.com>,
+	Tamas Zsoldos <tamas.zsoldos@arm.com>,
+	Michiel van Tol <michiel.vantol@arm.com>,
+	Dev Jain <dev.jain@arm.com>
+Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] perf/aux: Avoid reclaim for optional higher-order
+ allocations
+Message-ID: <20261211162624.GB7232@e132581.arm.com>
+References: <20261126-perf_aux_alloc_optimize_psi-v3-1-e06b921b276a@arm.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -92,68 +71,147 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 1/1] perf doc: Only warn about missing man page tools
- when installing
-To: Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>
-Cc: Ingo Molnar <mingo@kernel.org>, Thomas Gleixner <tglx@linutronix.de>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, Clark Williams
- <williams@redhat.com>, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, Arnaldo Carvalho de Melo <acme@redhat.com>
-References: <20261210212206.41116-1-acme@kernel.org>
-Content-Language: en-US
-From: James Clark <james.clark@linaro.org>
-In-Reply-To: <20261210212206.41116-1-acme@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126-perf_aux_alloc_optimize_psi-v3-1-e06b921b276a@arm.com>
+
+On Thu, Nov 26, 2026 at 10:21:55AM +0000, Leo Yan wrote:
+> PERF_AUX_GFP includes GFP_KERNEL, which contains __GFP_RECLAIM. On
+> fragmented systems, costly AUX allocations can wake kswapd/kcompactd,
+> or worse, they can stall in direct reclaim/compaction. Yabin Cui
+> reported that the resulting memory pressure can trigger Android's lmkd
+> to kill applications.
+> 
+> For PMUs that support scatter-gather, higher-order AUX allocations are
+> optional. Clear __GFP_RECLAIM and set __GFP_NOMEMALLOC for these
+> attempts. Perf can then use contiguous pages when available and fall
+> back to smaller orders without reclaiming memory or drawing on emergency
+> reserves for the larger allocation.
+> 
+> The comparison is based on Yabin's result from an Android Pixel, a
+> production phone with 4 KiB pages, 12 GiB of RAM and 6 GiB of zram.
+> 
+>   v7.4-rc3-sim
+>     Android baseline kernel with the v7.4-rc3 perf AUX and page
+>     allocator paths, including commit 526d945ad9c0 ("Revert "perf/aux:
+>     Allocate non-contiguous AUX pages by default"") and
+>     commit 0e05a469c294 ("mm/page_alloc: avoid direct reclaim and
+>     compaction for costly __GFP_NORETRY allocations").
+> 
+>   rc3 + no-reclaim
+>     The same baseline with this patch's GFP flag changes applied only
+>     to optional higher-order AUX allocations.
+> 
+> The test allocated 4 MiB AUX buffer per CPU while running Dev Jain's
+> compact-bench [1] at 90%, 95% and 99% memory pressure. Both kernels
+> completed ten runs at each level without an AUX buffer allocation
+> failure. Across the 30 runs per kernel, system-wide memory stall time
+> (PSI some) fell by 97.7%.
+> 
+>   Totals over 30 runs        v7.4-rc3-sim   rc3 + no-reclaim
+>   Memory PSI some (ms)           1,840.29              41.78
+>   compact_stall                       522                  0
+>   allocstall                          161                  0
+>   compact_daemon_wake                  14                  0
+>   sp_kswapd_wk                         21                  1
+> 
+> In a separate test with realistic Android memory fragmentation, lmkd
+> killed an application during TRBE testing on the baseline kernel, and
+> SPE allocations stalled in direct compaction and reclaim. Neither issue
+> was observed with this patch applied. When memory was unfragmented,
+> the patched kernel allocated AUX buffer chunks at order 9 (2 MiB).
+
+Gentle ping. thanks!
 
 
-
-On 10/12/2026 21:22, Arnaldo Carvalho de Melo wrote:
-> From: Arnaldo Carvalho de Melo <acme@redhat.com>
+> [1] https://lore.kernel.org/all/d2b8edf0-39ab-4a44-bd0d-58230dee2fad@arm.com/
 > 
-> try-install-man expands $(DO_INSTALL_MAN) in its prerequisite list, and
-> the "Please install asciidoc xmlto" warning is that expansion, so every
-> make that reads Documentation/Makefile prints it, 'make clean' included.
-> Twice, since the included doc.dep makes make re-execute itself.
-> 
-> Move the warning to a recipe, so it's only printed when try-install-man
-> is actually built.
-> 
-> Fixes: 31f6be65e08d2cbb ("tools/perf: Fix double/triple-build of the feature detection logic during 'make install' et al")
-> Cc: Ingo Molnar <mingo@kernel.org>
-> Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+> Reported-by: Yabin Cui <yabinc@google.com>
+> Link: https://lore.kernel.org/lkml/CALJ9ZPO9XxF-kz5K67Jg8RtpiEmK7XFU3e+xDak6LyV_We7yBQ@mail.gmail.com/
+> Suggested-by: Yabin Cui <yabinc@google.com>
+> Reviewed-by: Dev Jain <dev.jain@arm.com>
+> Tested-by: Yabin Cui <yabinc@google.com>
+> Signed-off-by: Leo Yan <leo.yan@arm.com>
 > ---
->   tools/perf/Documentation/Makefile | 8 +++++++-
->   1 file changed, 7 insertions(+), 1 deletion(-)
+> Changes in v3:
+> - Updated commit log to clarify the cause on fragmented systems (Dev).
+> - Added review and test tags (Yabin and Dev).
+> - Link to v2: https://lore.kernel.org/r/20261125-perf_aux_alloc_optimize_psi-v2-1-b2ac7ed12849@arm.com
 > 
-> diff --git a/tools/perf/Documentation/Makefile b/tools/perf/Documentation/Makefile
-> index 4407b106d9772b32..58eec097324287fd 100644
-> --- a/tools/perf/Documentation/Makefile
-> +++ b/tools/perf/Documentation/Makefile
-> @@ -202,13 +202,19 @@ do-install-man: man
->   install-man: check-man-tools man do-install-man
->   
->   ifdef missing_tools
-> -  DO_INSTALL_MAN = $(warning Please install $(missing_tools) to have the man pages installed)
-> +  DO_INSTALL_MAN = warn-missing-man-tools
->   else
->     DO_INSTALL_MAN = do-install-man
->   endif
->   
->   try-install-man: $(DO_INSTALL_MAN)
->   
-> +# A recipe, not an expanded prerequisite, so that a build that does not
-> +# install the man pages, 'make clean' included, doesn't print this.
-> +.PHONY: warn-missing-man-tools
-> +warn-missing-man-tools:
-> +	$(warning Please install $(missing_tools) to have the man pages installed)
+> Changes in v2:
+> - Dropped __GFP_RETRY_MAYFAIL and kept __GFP_NORETRY, as no allocation
+>   failures were observed in Android testing. (Dev/Yabin)
+> - Updated the commit log based on Yabin's test results to reflect the
+>   benefits on Android. (Yabin)
+> - Link to v1: https://lore.kernel.org/r/20261109-perf_aux_alloc_optimize_psi-v1-1-d56ac4bf3ef5@arm.com
+> ---
+>  kernel/events/ring_buffer.c | 19 ++++++++++++++-----
+>  1 file changed, 14 insertions(+), 5 deletions(-)
+> 
+> diff --git a/kernel/events/ring_buffer.c b/kernel/events/ring_buffer.c
+> index 95f4fbdfd2764de5b72d901d778c46302f525fad..317a0454be8b26d60a14a5790a15625868836257 100644
+> --- a/kernel/events/ring_buffer.c
+> +++ b/kernel/events/ring_buffer.c
+> @@ -619,7 +619,7 @@ long perf_output_copy_aux(struct perf_output_handle *aux_handle,
+>  
+>  #define PERF_AUX_GFP	(GFP_KERNEL | __GFP_ZERO | __GFP_NOWARN | __GFP_NORETRY)
+>  
+> -static struct page *rb_alloc_aux_page(int node, int order)
+> +static struct page *rb_alloc_aux_page(int node, int order, bool no_sg)
+>  {
+>  	struct page *page;
+>  
+> @@ -627,7 +627,16 @@ static struct page *rb_alloc_aux_page(int node, int order)
+>  		order = MAX_PAGE_ORDER;
+>  
+>  	do {
+> -		page = alloc_pages_node(node, PERF_AUX_GFP, order);
+> +		gfp_t gfp = PERF_AUX_GFP;
 > +
->   install-info: info
->   	$(call QUIET_INSTALL, Documentation-info) \
->   		$(INSTALL) -d -m 755 $(DESTDIR)$(infodir); \
-
-Reviewed-by: James Clark <james.clark@linaro.org>
-
+> +		/*
+> +		 * Don't reclaim or use emergency reserves for optional
+> +		 * higher-order allocations.
+> +		 */
+> +		if (order && !no_sg)
+> +			gfp = (gfp | __GFP_NOMEMALLOC) & ~__GFP_RECLAIM;
+> +
+> +		page = alloc_pages_node(node, gfp, order);
+>  	} while (!page && order--);
+>  
+>  	if (page && order) {
+> @@ -683,6 +692,7 @@ int rb_alloc_aux(struct perf_buffer *rb, struct perf_event *event,
+>  		 pgoff_t pgoff, int nr_pages, long watermark, int flags)
+>  {
+>  	bool overwrite = !(flags & RING_BUFFER_WRITABLE);
+> +	bool no_sg = event->pmu->capabilities & PERF_PMU_CAP_AUX_NO_SG;
+>  	int node = (event->cpu == -1) ? -1 : cpu_to_node(event->cpu);
+>  	int ret = -ENOMEM, max_order;
+>  
+> @@ -733,7 +743,7 @@ int rb_alloc_aux(struct perf_buffer *rb, struct perf_event *event,
+>  		int last, order;
+>  
+>  		order = min(max_order, ilog2(nr_pages - rb->aux_nr_pages));
+> -		page = rb_alloc_aux_page(node, order);
+> +		page = rb_alloc_aux_page(node, order, no_sg);
+>  		if (!page)
+>  			goto out;
+>  
+> @@ -748,8 +758,7 @@ int rb_alloc_aux(struct perf_buffer *rb, struct perf_event *event,
+>  	 * buffering. In this case, the entire buffer has to be one contiguous
+>  	 * chunk.
+>  	 */
+> -	if ((event->pmu->capabilities & PERF_PMU_CAP_AUX_NO_SG) &&
+> -	    overwrite) {
+> +	if (no_sg && overwrite) {
+>  		struct page *page = virt_to_page(rb->aux_pages[0]);
+>  
+>  		if (page_private(page) != max_order)
+> 
+> ---
+> base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+> change-id: 20261109-perf_aux_alloc_optimize_psi-c2f8ce2e9a0c
+> 
+> Best regards,
+> -- 
+> Leo Yan <leo.yan@arm.com>
+> 
