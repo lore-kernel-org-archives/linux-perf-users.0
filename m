@@ -1,101 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797011108;
-	b=wSxmeLQuyStLugIcxtq37j2ACcalXPEM+xRSfQmJN02HfpKtiMhYUcPirHLdNtNP4Mz2
-	 rneeSXAZjywzIUixNTmMeA+K2PBxCagQ84IekcpjqYX0xUykUlzmhO9WMkof8ZtftDzGQ
-	 KsVBZMUOigez3PlN7IoFZgv6MRq29+ijTQcIln5oj4DjfVTUri+wUXABjaC8dGDCHc4fp
-	 9ab4QC16e/EEWFEJJvTIw6Q/SY+6hX6s7PScGTbiYp618K2330ZoAxXq4CewCgAofLFuh
-	 JaQt/wXqRJptv5UNoPC/ZkZb6b8Y+qeVhkGCdKEDxtqhUjZoMwQ6OEnCy7PSm5U/JOw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011108;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797013363;
+	b=xrh0czqaW7a/wVqmRC8wljvxPFJPbs1U5/sKQ1OHlSu8PADmtq0lbhfCwmIA9/FMRx0m
+	 fQgrFzya3esuAKJf7+Kv1mNy7bMxE92g4JyP/zjekbf9anraPzMkZ/GAxYJmZxqZmFw6e
+	 hw2TrwmhSAs5Jh5IOaKAxBgJU6rFxlxwp0caTEpbItDBlinPujEyxhyb6zb75zuJkHjGl
+	 XyWRqiL8CUMtEULb0xlkIC6vrcnC2WzYDiWLjar4ON9ZJYt2c4lIO+/n5eL+X26bLc3l5
+	 +zxQSEy5LjVopmwpyOgkI6IGloXMKZPGHQKOTk5BZhQUUsbJZa+BfYt61eHn/Xigtug==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013363;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=7dZen+kSifyQ9UAUEu6Vs7sOUxYt1q/Gha0o8Meh1Go=;
-	b=rElTbQkYhR61MKvrd28mCN46EZMlYDlWsyLxKLVymPY/lKp8h3qU7vJSDdIIHdcPjoSN
-	 K+y3Q2RbvCWHKJbCbEllLADsoIABNjsfMRfURDrWxZ4VZ4zqYGVTFY1rwZ5ES/z9SsZZn
-	 c3wmRID7hMGalG/2D/9z0IwhrIUlBzykQq7fuMlPYgInjACV3Cs9JmlUvFXJXai0NOmDH
-	 iaBE6HBn7crkd5+spC3vXtN+QCrj93x1nyisNL2sI01izxngVgHdmYiZnBbCIQCvsC+2h
-	 cZ2YW0371nWOfDTGSumsRSzBoedQjW/I+tELUEH0thK67ZxBjXQQ74KJ/g6EJ7gN2ow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=ENiiyqj0c4H/ZSpZSeYQt2NrF3jdkC3QsdFVMeOeaa4=;
+	b=FqS1P3cKE19Jis1GnoFT2pGuHKEfYFi3UsQtt4HYjY2ALIDhcCYbRWPay+xE/aO2g3Ro
+	 D6Oqe6lqfg9dKv127akeNQG9/sP7JSmxhFwtV4y/sjWGTreHEkzfo0ImMmCoQ/2QXR26B
+	 X7or+33FAkqAPctFeZ7Q7BC78pLP0QvOwD317k/ilxSmyMH7J6RUQW0jBZcRprNsW4CXi
+	 Axela7fqgV3hzkxJwXUztOBRGF0wGZM0cWrPxcDORJv3NqPDgmTJThjPJnCZg1cR48hXe
+	 NrCy1SH8U+qT7UAohtXD32Ah5Gjc7OyHLgaOkNhnelaIIsIx1EAl/AGvXPdNS4d1CNA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BP7kO2nC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NjdZaseq;
+	arc=none smtp.remote-ip=209.85.160.72
+Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63365606A33C
-	for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 17:45:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63365606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 043A7606A33B
+	for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 18:22:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 043A7606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BP7kO2nC
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55df91cf1e0so33971cf.0
-        for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 09:45:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797011107; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fw73y9sYzSXu46m5mUqKMF3EQNhSY5KgAbZ1DEenRLcR8clOxOkJGwor3VfZ0UVCME
-         kLX5CdxF0Na3K/+IIj71FvIaTio955HYLnqy8rZMIFYjC28LESwJulqz4rfGkFJXNk8p
-         gBzi9ivPuDTBlYgZuN9FXg16bx7qaoHRJ7c9S7ieslbgJBfp9P1moKr1grUCc136qpP5
-         qt+ww8xzf456Cy7UP3es73xwC+hW4WTAXl4A7x0jOtm+XoCR4x17PYhNJgXhcjbd00cW
-         bJrw14ddINak2Ipankcwbzi1wlNQM1U0oWyI8u8g/ZSMFsVF+bYoveYBxvbewnL39VYT
-         RSRw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=7dZen+kSifyQ9UAUEu6Vs7sOUxYt1q/Gha0o8Meh1Go=;
-        fh=Nly5TUOQUU2Q1M/s4kHypCDGPaRaDqR9NMXLMfO6JuQ=;
-        b=prsgY1biFi5EWU+7SCZpOx3QTo/lq/sNWE7XRKSdyoa+Bsn4PEQX2fxeW+aiV/P3IQ
-         vVJJd1Yw6CCa+0RCQIqYPG1cjvMhX0PbzqnS2tge8oBaVFIXqqsAnOnzDdRo1wkGow+w
-         /dhflwH2dZsHF2TjsLlBZKDCC/9NY4GO4131ipA17uL/lo75XOjlzi3s9PhDf6fsusfD
-         8u1W4n9pgHOa0yXcL7BVGH0HN7lwj6RK7r7lKN5cBVjBYOug9Aqxu/9op+JB9R639VYY
-         zdwwdkJWTbaXWvp+kZp9sU1cB5hYAl7oYvGwJN0h7GTxtd5Jw79Zfc0fM2aKvAry8Jg1
-         W37A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NjdZaseq
+Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-45ecb9dd589so574573fac.0
+        for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 10:22:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797011107; x=1797615907; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7dZen+kSifyQ9UAUEu6Vs7sOUxYt1q/Gha0o8Meh1Go=;
-        b=BP7kO2nCwtJQLEg7De8GEWs75H1EpBB55bavLo/hNAS46BVGZdC66CQ6jppVUD44y4
-         6R8gASH+hzzUWqn8UlZRipg424qTwkOOCXBeEqGHpXbppNjkw4yslpJsCoMk6FsO0Shk
-         smCSPPdT2Y6NQV+WH3ol55cmqgqKeMRNM17mxS6ArG915SE2XtWtbKTrw0ZjtBL8ne/7
-         Fxo2qYuVZWbY3tsl6Kr8nddbdb7yPno5hnO8M0vRpjnMmnvZEqLfEFrGIzdWZRFT2tVO
-         LuJx28J5qBjyKQYjRP78J3W6yAnuCQ3xeqdw0T7J+XaBXpFwnbtgauuNvGG5FCUcTQdh
-         zRpA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797011107; x=1797615907;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797013361; x=1797618161; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7dZen+kSifyQ9UAUEu6Vs7sOUxYt1q/Gha0o8Meh1Go=;
-        b=BfNYeN3W29eqJJF3T5wh2F/2zsZf4zJGNbTyyVMBWszRodHEEKNylQMMXk6QJjZB7w
-         pfU+6W7ws3dPIOY6tWlTWPkzc79XgNj280UW7ydxKa9SBv3iyUkR6vVPOndLuhLd1l8D
-         ekSNSbzJ1RqMuBaECbrrBSlnOV8hCrjqfwwSMfdNNrVx5GpRXMchNpNP7+8ZrQ9OMhSu
-         TkErq3w7jQLIPWCYhPuqA2hmZj/nDVRHAKaEs6iAA64IrXWsbeABVSUUNxGSgdSHGJ28
-         +ylL9ad8VU3vgc4OZuz78yonc1NeAU/YquiPTT0zuP/8SEDOnpsHtTxlfcZ4ucPgJFiA
-         l6Cg==
-X-Forwarded-Encrypted: i=1; AL+hErEtEmYr3wn7/thUU+wNMOtX/OF7LYeaJTr/meKSTqHm7fh6EEcXP04wBTW6XnrDYzFJQCstVX+fVVuC/v0zk8rq@vger.kernel.org
-X-Gm-Message-State: APuU4Z90o68Z/38RVwyW+GoQU9kZXCx44rFH3/h3fMpk5vjoZ5Gwb43P
-	H9n1N+J2x/GgoFRiNyStND5Gg1Pmc8hC24HiBUc460cOV/cRH+DdAXETw+qSnzF4YCFgbVsPi0B
-	4ey20c0fyBVfJSoBGhyTYPA9U2OOBGKCiQLeNZsYM
-X-Gm-Gg: AZFdTZd0DDHNwdYf0iV1aP9UDacK0figXhboNePhErQDk0poKTA7s0Nm62GVqB6PaQZ
-	NM7nNQrBsCps7Ba2kfZ1aYA+Hvxwg2nC91f3iZsrYeQ6zjuEDM5J6wcX0YRrSM2Gke8Ku2pItGl
-	EO3IjnW5KaZ7aLNPqRpHlMGjv2Lz2XidV5jKQdNFaBfo2kIAVWfxcm0WJin6yZXM8LnXbuazPes
-	3OnSgAIibz06Qzi9oNuVI9897c4p4JiEFUJ3WFoZFZB0/YEDGAiD4fxYTq2uJi2UvOyxuqkTGNX
-	8yZVdOiciIAEVWelDwu3etiER8uan3BZWGLm+LrNuWhCO9QelKCLoTOXXODlOZ6M8qh8KovZhgw
-	c9G9NiKTlBGya6UucLm1H+ZbCJ9/RxTZoiT0ISsYPpJwnVRBPN6vxpaREcb1n/ewVAf9Cp98MPE
-	YjRCAjZ8Pgxvw=
-X-Received: by 2002:a05:622a:a958:10b0:55e:6ee6:d0da with SMTP id
- d75a77b69052e-55ea58b95d0mr942071cf.20.1797011106725; Fri, 11 Dec 2026
- 09:45:06 -0800 (PST)
+        bh=ENiiyqj0c4H/ZSpZSeYQt2NrF3jdkC3QsdFVMeOeaa4=;
+        b=NjdZaseq9fEMRu1RbyiZvTvpJ4kER57M/pltD63VPUnSj/qQsuyGBCaLbG1nrwQ+Dd
+         2PlTkeISJ9u19cqKBeUKdThxm30OVi3UTs0JRldElnG5EGZArBtDWA/i6RC8W9Y2OQdf
+         oVlJIm7vu+wWkgvLaYTjqwcxzJZuOtj2Z3uDetj0C64R7JqeiAvcX0IsCgMix4FCz3qa
+         lmvTVHumAjtxK7rJDPsgSecLjMfGAoZKmLaGLXUCvuHrlIDyGLOo9Ggw4qdC5oT39MAL
+         qc8XInEtFocfx2R152dTWMM91nVouMYaY6f8p5NAP/fTC42R59mHnkWjhbM1Ww9xpBTk
+         BNCg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797013361; x=1797618161;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ENiiyqj0c4H/ZSpZSeYQt2NrF3jdkC3QsdFVMeOeaa4=;
+        b=kKjH6wyNOjXFOYbXtzEueEJtRYFyuDlJFdbwkZinh4ThvDvNQQjiwrIkEIAlmJcZP5
+         8jJb/u8C+yuifsb1gAMXgMUUQsjdyW3xS3sBl69TyutgPJHcwRqUK49NTVWlx/8r574h
+         PtPthK/eGMG2O4sZFo4jfezC3SYrA5pOJJG9qgQKXpJDZq1DrBGQ/8nQYi7O2DQOPX+g
+         oRA/IPn53CZDoY9t5yfbSDgRxB9N1Jw7sLkqdcMT/nOTUEG2IqYXWZhrrFQJzj31SCHb
+         xNVbEDyGkJlzEy+a2Ul9PQhPQzOVeuycL+imy0y3z4JZTO1FRWMqq5fpTpS4qEDVfKVW
+         EXvA==
+X-Forwarded-Encrypted: i=1; AL+hErHAPyDp11lPj6d90MSlTc8py35QgZqMfEX323G5sPj57w2OQDO59XL1SVFEhePx9XoxBCBpHGkyW7vk/ZGPNDU4@vger.kernel.org
+X-Gm-Message-State: AB4q+uHcekGL3BQHZfCayAuyG0PJMgYlKXZfW2u//WSExEM/h+jOzi0g
+	tGgNgvHwo+oGPPClPi0RfGGp5kU6nbu29AXqEhl1Od2TAoKV65K9x7iB/yn1sMYHKqLmoL6sPBb
+	f36sZSfPMHCR9+JdmI1+Dp+C/hg==
+X-Received: from oacpx11-n1.prod.google.com ([2002:a05:6871:290b:10b0:4a4:2256:e2bd])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6870:219b:b0:4bc:2973:2516 with SMTP id 586e51a60fabf-4fac4d28ed3mr2937742fac.39.1797013360608;
+ Fri, 11 Dec 2026 10:22:40 -0800 (PST)
+Date: Fri, 11 Dec 2026 18:22:08 +0000
+In-Reply-To: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -104,172 +78,141 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261211022943.4144106-1-irogers@google.com> <20261211022943.4144106-3-irogers@google.com>
- <039d27d9-4385-43eb-ae07-3e903770b198@linaro.org> <CAP-5=fUSb+z0m3_OYt=1GfeiYOo6+Q7J-K5RgcsxnuxGd7Nn9w@mail.gmail.com>
- <38653315-6ee5-4737-95a7-c89722dac5f1@linaro.org>
-In-Reply-To: <38653315-6ee5-4737-95a7-c89722dac5f1@linaro.org>
-From: Ian Rogers <irogers@google.com>
-Date: Fri, 11 Dec 2026 09:44:54 -0800
-X-Gm-Features: Aa3M54pr9BXqc4pYtCNGUXYdN0942oUzY59_6QEzG16tEevSf6os6BrLJvzbUaE
-Message-ID: <CAP-5=fVFFJdb2wcmgQzwAbigE1D71xOf67sJjYc6Nthawk5_JQ@mail.gmail.com>
-Subject: Re: [PATCH v4 02/11] perf pmu-events: Ignore backup and non-event
- JSON files in metric.py
-To: James Clark <james.clark@linaro.org>
-Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
+Mime-Version: 1.0
+References: <20261211182238.2460233-1-coltonlewis@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211182238.2460233-2-coltonlewis@google.com>
+Subject: [PATCH v11 01/31] arm64: cpufeature: Add cpucap for HPMN0
+From: Colton Lewis <coltonlewis@google.com>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Russell King <linux@armlinux.org.uk>, Jonathan Corbet <corbet@lwn.net>, 
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Colton Lewis <coltonlewis@google.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 9:35=E2=80=AFAM James Clark <james.clark@linaro.org=
-> wrote:
->
-> On 11/12/2026 16:40, Ian Rogers wrote:
-> > On Fri, Dec 11, 2026 at 7:07=E2=80=AFAM James Clark <james.clark@linaro=
-.org> wrote:
-> >>
-> >> On 11/12/2026 02:29, Ian Rogers wrote:
-> >>> LoadEvents() in metric.py scans model directories and their parent
-> >>> architecture tree for any filename ending in ".json". Editor lockfile=
-s
-> >>> and backup files ending in ".json", such as Emacs dangling symlinks
-> >>> (".#cache.json"), hidden files (".cache.json"), multi-dot backups
-> >>> ("cache.bak.json"), or git mergetool backups ("cache_BACKUP_*.json"),
-> >>> can crash LoadEvents() with FileNotFoundError or pollute the loaded
-> >>> event set. Likewise, metricgroups.json files contain JSON objects
-> >>> rather than event arrays, and leftover generated files
-> >>> (extra-metrics.json, extra-metricgroups.json, legacy-cache.json) do n=
-ot
-> >>> define raw PMU events.
-> >>>
-> >>> Add reusable IsValidDirName() and IsValidJsonFilename() helpers along
-> >>> with _iter_event_dicts() to filter filenames, check os.path.isfile()
-> >>> before opening, verify parsed JSON is a list of dicts before reading
-> >>> event keys, and prune empty or dotted/hidden subdirectories during
-> >>> os.walk().
-> >>>
-> >>> Fixes: 6bd6c5ef6c7a ("perf jevents: Add load event JSON to verify and=
- allow fallbacks")
-> >>> Fixes: e205952db771 ("perf jevents: Validate that all names given an =
-Event")
-> >>> Signed-off-by: Ian Rogers <irogers@google.com>
-> >>> ---
-> >>>    tools/perf/pmu-events/metric.py | 105 ++++++++++++++++++++++------=
-----
-> >>>    1 file changed, 74 insertions(+), 31 deletions(-)
-> >>>
-> >>> diff --git a/tools/perf/pmu-events/metric.py b/tools/perf/pmu-events/=
-metric.py
-> >>> index 5a8418347fcb..c62d0f10948f 100644
-> >>> --- a/tools/perf/pmu-events/metric.py
-> >>> +++ b/tools/perf/pmu-events/metric.py
-> >>> @@ -6,13 +6,70 @@ import json
-> >>>    import os
-> >>>    import re
-> >>>    from enum import Enum
-> >>> -from typing import Dict, List, Optional, Sequence, Set, Tuple, Union
-> >>> +from typing import Any, Dict, Iterator, List, Optional, Sequence, Se=
-t, Tuple, Union
-> >>>
-> >>>    all_pmus: Set[str] =3D set()
-> >>>    all_events: Set[str] =3D set()
-> >>>    experimental_events: Set[str] =3D set()
-> >>>    all_events_all_models: Set[str] =3D set()
-> >>>
-> >>> +# Generated JSON filenames written into the output tree rather than =
-checked in.
-> >>> +GENERATED_JSON_NAMES =3D frozenset({
-> >>> +    'legacy-cache.json',
-> >>> +    'extra-metrics.json',
-> >>> +    'extra-metricgroups.json',
-> >>> +})
-> >>> +
-> >>> +# Backup files created by git mergetool end in .json and would other=
-wise look
-> >>> +# like valid topic tables.
-> >>> +_MERGETOOL_BACKUP_RE =3D re.compile(r'_(?:BACKUP|BASE|LOCAL|REMOTE)_=
-\d+\.json$')
-> >>
-> >> This is probably ok, but does seem slightly fragile and potentially
-> >> incomplete. Could we not use git to report if the json folder tree is
-> >> dirty? As far as I know we already pretty much require git as part of
-> >> the build.
-> >>
-> >> Practically, I'm sure someone won't add any real metrics like
-> >> "_BASE1...json", but at the same time other things like shell test
-> >> discovery is vulnerable to the same problem, so fixing it here with a
-> >> hard coded list doesn't feel right.
-> >
-> > Good point =E2=80=94 a hardcoded pattern can't catch every possible str=
-ay file.
-> > Two constraints keep us from relying purely on git:
-> >
-> > 1. Tarball/distro builds (including `make tarpkg`) and standalone runs
-> >     like `tests/shell/jevents_bad_key.sh` don't have a `.git` directory
-> >     (similar to how `util/PERF-VERSION-GEN` falls back when `.git` isn'=
-t
-> >     present).
->
-> Isn't it ok to do a bad build in a tarball build where someone has a
-> dirty checkout? Seems like an unlikely scenario. I imagine files dropped
-> in the tree would be mostly from development which implies presence of
-> git. It doesn't have to be perfect.
->
-> > 2. Filtering strictly to tracked files (`git ls-files`) would silently
-> >     skip a newly added untracked `.json` file while developing new PMU
-> >     events before `git add`, and we still need the structural/generated
-> >     checks (`os.path.isfile()`, `isinstance(data, list)`, dotfiles, and
-> >     `GENERATED_JSON_NAMES` for old->new in-tree bisects).
->
-> Yeah that could be annoying, I didn't think of that.
->
-> I don't know how obvious it would be if we added something like a readme
-> in the json root to say "Only checked in files are considered for the
-> build"? It's not such a different requirement than for source files, for
-> those only ones manually added to the Makefiles are actually compiled. I
-> suppose the nuclear option is to have a hardcoded list of json files in
-> a Makefile that's passed to the generator script? That would match the C
-> build rules, and could be less annoying than some of the obvious
-> problems we've had with json file discovery. I don't think agents would
-> have an issue with keeping it up to date. And that also solves a lot of
-> stale build issues when there are deleted files, because you have to
-> explicitly remove them from the list.
->
-> >
-> > How about a compromise: when inside a git worktree, have `jevents.py`
-> > check `git ls-files --others --exclude-standard` under the arch
-> > directory (only when `pmu-events.c` is actually regenerated, so zero
-> > overhead on incremental builds) and emit a warning if untracked files
-> > are present, while keeping the filename check as the fallback for
-> > non-git builds / dangling lockfiles / bisect leftovers? Or if you and
-> > Namhyung prefer keeping v4 as-is (or dropping `_MERGETOOL_BACKUP_RE`
-> > and relying on the git warning), I'm happy to go either way.
->
-> I would say a warning for git worktrees and no fallback at all for
-> non-git. I'd prefer simplicity over other things like speed and
-> completeness, but I'm also not that set on anything in particular.
+Add a capability for FEAT_HPMN0, whether MDCR_EL2.HPMN can specify 0
+counters reserved for the guest.
 
-Thanks for the review and the Reviewed-by! That makes a lot of sense -
-simplifying this is definitely better.
+This required changing HPMN0 to an UnsignedEnum in tools/sysreg
+because otherwise not all the appropriate macros are generated to add
+it to arm64_cpu_capabilities_arm64_features.
 
-For v5 I'll drop the backup-filename regex (`_MERGETOOL_BACKUP_RE`) and
-multi-dot backup heuristics from `metric.py` and `pmu-events/Build`,
-keeping only the minimal structural/bisect checks (dotfiles,
-`os.path.isfile()`, `isinstance(data, list)`, `metricgroups.json`, and
-`GENERATED_JSON_NAMES` so old->new in-tree bisects without `make clean`
-keep working), and add a simple git worktree warning in `jevents.py`
-when untracked JSON/CSV files are present under `pmu-events/arch/` (with
-no fallback outside git).
+Acked-by: Mark Rutland <mark.rutland@arm.com>
+Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+Tested-by: James Clark <james.clark@linaro.org>
+Signed-off-by: Colton Lewis <coltonlewis@google.com>
+---
+ arch/arm64/kernel/cpufeature.c | 11 ++++++++++-
+ arch/arm64/kvm/sys_regs.c      |  5 ++++-
+ arch/arm64/tools/cpucaps       |  1 +
+ arch/arm64/tools/sysreg        |  6 +++---
+ 4 files changed, 18 insertions(+), 5 deletions(-)
 
-An explicit Makefile list of JSONs is an interesting thought too, though
-with ~1,015 files and the write-if-changed source manifest in patch 5
-already handling deleted files, keeping discovery + the git warning
-avoids extra churn here.
+diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
+index 866385b490eb7..afeb4cf9fa470 100644
+--- a/arch/arm64/kernel/cpufeature.c
++++ b/arch/arm64/kernel/cpufeature.c
+@@ -77,7 +77,7 @@
+ #include <linux/percpu.h>
+ #include <linux/sched/isolation.h>
+ 
+-#include <asm/arm_pmuv3.h>
++#include <linux/perf/arm_pmuv3.h>
+ #include <asm/cpu.h>
+ #include <asm/cpufeature.h>
+ #include <asm/cpu_ops.h>
+@@ -566,6 +566,7 @@ static const struct arm64_ftr_bits ftr_id_mmfr0[] = {
+ };
+ 
+ static const struct arm64_ftr_bits ftr_id_aa64dfr0[] = {
++	ARM64_FTR_BITS(FTR_HIDDEN, FTR_NONSTRICT, FTR_LOWER_SAFE, ID_AA64DFR0_EL1_HPMN0_SHIFT, 4, 0),
+ 	S_ARM64_FTR_BITS(FTR_HIDDEN, FTR_STRICT, FTR_LOWER_SAFE, ID_AA64DFR0_EL1_DoubleLock_SHIFT, 4, 0),
+ 	ARM64_FTR_BITS(FTR_HIDDEN, FTR_NONSTRICT, FTR_LOWER_SAFE, ID_AA64DFR0_EL1_PMSVer_SHIFT, 4, 0),
+ 	ARM64_FTR_BITS(FTR_HIDDEN, FTR_STRICT, FTR_LOWER_SAFE, ID_AA64DFR0_EL1_CTX_CMPs_SHIFT, 4, 0),
+@@ -730,6 +731,7 @@ static const struct arm64_ftr_bits ftr_id_dfr0[] = {
+ };
+ 
+ static const struct arm64_ftr_bits ftr_id_dfr1[] = {
++	ARM64_FTR_BITS(FTR_HIDDEN, FTR_NONSTRICT, FTR_LOWER_SAFE, ID_DFR1_EL1_HPMN0_SHIFT, 4, 0),
+ 	S_ARM64_FTR_BITS(FTR_HIDDEN, FTR_STRICT, FTR_LOWER_SAFE, ID_DFR1_EL1_MTPMU_SHIFT, 4, 0),
+ 	ARM64_FTR_END,
+ };
+@@ -2872,6 +2874,13 @@ static const struct arm64_cpu_capabilities arm64_features[] = {
+ 		.matches = has_cpuid_feature,
+ 		ARM64_CPUID_FIELDS(ID_AA64MMFR0_EL1, FGT, FGT2)
+ 	},
++	{
++		.desc = "HPMN0",
++		.type = ARM64_CPUCAP_SYSTEM_FEATURE,
++		.capability = ARM64_HAS_HPMN0,
++		.matches = has_cpuid_feature,
++		ARM64_CPUID_FIELDS(ID_AA64DFR0_EL1, HPMN0, IMP)
++	},
+ #ifdef CONFIG_ARM64_SME
+ 	{
+ 		.desc = "Scalable Matrix Extension",
+diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
+index 5555e17a77107..1c67f0e2bc7a7 100644
+--- a/arch/arm64/kvm/sys_regs.c
++++ b/arch/arm64/kvm/sys_regs.c
+@@ -2218,6 +2218,8 @@ static u64 sanitise_id_aa64dfr0_el1(const struct kvm_vcpu *vcpu, u64 val)
+ 	if (kvm_vcpu_has_pmu(vcpu))
+ 		val |= SYS_FIELD_PREP(ID_AA64DFR0_EL1, PMUVer,
+ 				      kvm_arm_pmu_get_pmuver_limit());
++	else
++		val &= ~ID_AA64DFR0_EL1_HPMN0_MASK;
+ 
+ 	/* Hide SPE from guests */
+ 	val &= ~ID_AA64DFR0_EL1_PMSVer_MASK;
+@@ -3434,7 +3436,8 @@ static const struct sys_reg_desc sys_reg_descs[] = {
+ 		    ID_AA64DFR0_EL1_DoubleLock_MASK |
+ 		    ID_AA64DFR0_EL1_WRPs_MASK |
+ 		    ID_AA64DFR0_EL1_PMUVer_MASK |
+-		    ID_AA64DFR0_EL1_DebugVer_MASK),
++		    ID_AA64DFR0_EL1_DebugVer_MASK |
++		    ID_AA64DFR0_EL1_HPMN0_MASK),
+ 	ID_SANITISED(ID_AA64DFR1_EL1),
+ 	ID_UNALLOCATED(5,2),
+ 	ID_UNALLOCATED(5,3),
+diff --git a/arch/arm64/tools/cpucaps b/arch/arm64/tools/cpucaps
+index a0a0ee33fd097..71a94e7166aac 100644
+--- a/arch/arm64/tools/cpucaps
++++ b/arch/arm64/tools/cpucaps
+@@ -43,6 +43,7 @@ HAS_GIC_PRIO_MASKING
+ HAS_GIC_PRIO_RELAXED_SYNC
+ HAS_ICH_HCR_EL2_TDIR
+ HAS_HCR_NV1
++HAS_HPMN0
+ HAS_HCX
+ HAS_LDAPR
+ HAS_LPA2
+diff --git a/arch/arm64/tools/sysreg b/arch/arm64/tools/sysreg
+index 28d319e63d8f1..13647b1fc751e 100644
+--- a/arch/arm64/tools/sysreg
++++ b/arch/arm64/tools/sysreg
+@@ -1726,9 +1726,9 @@ EndEnum
+ EndSysreg
+ 
+ Sysreg	ID_AA64DFR0_EL1	3	0	0	5	0
+-Enum	63:60	HPMN0
+-	0b0000	UNPREDICTABLE
+-	0b0001	DEF
++UnsignedEnum	63:60	HPMN0
++	0b0000	NI
++	0b0001	IMP
+ EndEnum
+ UnsignedEnum	59:56	ExtTrcBuff
+ 	0b0000	NI
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-I'll carry your Reviewed-by on the unchanged patches in v5 and let you
-take a quick look at the simplified patches (2, 3, 5) once posted.
-
-Thanks,
-Ian
