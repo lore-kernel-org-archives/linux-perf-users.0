@@ -1,111 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003360;
-	b=mP4zLeMigPwCZsOuKQ/BxpfKV19TlFf4dT1saugF1nJB3C7nl1esMx89cBOfCLGZXOc5
-	 XKgx2S3XRnWplvsu4Z+RusLfho9GAbZMVTWTbf29zY0pU7cmDcfyEA9nY5Qvf0WbQnHNo
-	 uTUQFumwHeLG+7c6HQf0G6RD4u3eunUnwnpUs2nlSQyQLMLDi5UisBa7//JZG2T2xy/2q
-	 qKKff3Jnrpc9w9fEH7q0D4e2J6n0dSJAaOzkug/0VxMIotyVbE81e6uaG1kR++W0sXEKS
-	 X8wuQJOTuA5CBbeMorrEp9j7hrxiR2MP3cQhaXAnR0XpdAbwd/gLFaLC9dnln+Ae3qg==
+	t=1797004836;
+	b=y9/C7N+JKNY0xZT0rC0fVio4D7W20fwb0V0KB6E/KXuWaMV7PG4E25K5wrH5t9hU+Cie
+	 4XYjS5MxYGHW7ngaDjv6RzMjj9hL2zO4bj8aiqeqddpn/DQNmOGKNz4gVJgM8czSU5dXV
+	 +qeEMJBHNhpgRax30eUhXihvhjWZIRvW05CynnqzLXxD7XiuhETotTPHdmY20rh/9ZHuf
+	 249gQBlIFFkuMcbSLOMT8xoM16isvA7sGjvWH01q//cWPEcTQ+aAcQNUjxqX1mJo03wTe
+	 UJbVK6KEI7w+fZdEzG2m7wTK5pce+zXG4gR16dxympdvbMMHgJRBKUJ2E8lWvEgDfsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003360;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=G95JVsVyTi5Cbe7ScnFQHrJq5p+KQ+FgerBo7IniFDA=;
-	b=3sQVUwyJHJte5Y4wSGMBnd8DmNhGbsvAwg9xyUKJHUAFZyPsXl0icX/OGK0SFFCZgPa9
-	 T/9fuaM6z2BEbZq2zOMG81PdvjMKprOc4TTwi+ClkbIYf/7RioNHewnluB7CJdOAgs6PS
-	 do35IIj7Nj8yLVa41O3QrYWUOcRiKll9Mv23c2xPLq1XGiVjd5wr+Vcp5vV3cJe84HPc0
-	 mIqG5s7WxWbqFG++xhHUv9w5qbm1sQPLvgNpyRZ6JOZf7L8MLc/BFo05qPO1trqyIDvdJ
-	 OqDcjsJfKajivdr7TmkF+Nt7EWMGh18BPlQCXby5lqlX/pFYhwtETrwskDJfcV7FH0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797004836;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Sfx6ibhiQn9H41ZJ+rHLUaLvzw68UVLJSv9R+/BnR7Q=;
+	b=1MLzn+1uhz/f0z5Tvcmunl6y8hCCqgB4SVJlLT4TWYHAtlLr1Ti7WGmpGuncUJMubRL5
+	 NtRTyF4zYykT+K9PfBniJbd4Hj18O2Gzz/IM5IZ1ToARpZf5ZAoVoNEFQJA1YuPCpKsq1
+	 vlHaFpf4Fn4GygGHNtmbxXfXSCWXY00TWd2uERzT5S4N2uXnUn2e8irHDli628kvgP73+
+	 PXfoWrMegbJeH44sGoG3MAKGGlRhfzrVG5ogLt5Q7oUK6CyXOUK3RTAOY3JG6J7gDu1sS
+	 2s0w1Et61A0FD8LhsGdsVAxdKZfT24J+Q/xc00XdyyO1Kn7bTGyrr3T1LsQgbopnAkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=ekv5uaKa;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zhEez3Ud;
-	arc=none smtp.remote-ip=202.12.124.146
-Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xXkBpXqr;
+	arc=none smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A40606A33C
-	for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 15:35:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7A40606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A92A2606A31A
+	for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 16:00:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A92A2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=ekv5uaKa;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zhEez3Ud
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.stl.internal (Postfix) with ESMTP id 0FF7D1D0030E
-	for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 10:35:58 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 10:35:59 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797003336;
-	 x=1797089736; bh=G95JVsVyTi5Cbe7ScnFQHrJq5p+KQ+FgerBo7IniFDA=; b=
-	ekv5uaKar9J1Ex+HGX953DtdF1ftwRw67Cy6VDRAOiI55UTFCuFjnum4aI+p6y8Y
-	QSwJYggthGuHFiRmGXhpK+2A0C3dwDHbkhbrY0pCTmOHW5bZu6MxzXeGUOl3eJIv
-	7vqSiHxZKlOnxunWsUf8QeF+eEPsW8D6vE59eUtIDlT9dPlJJ7/CNEKEYm32KrH/
-	sMNoyb8WcwtumQcgHWnC3gLMN41fW9a8u28rX4/jnddimEh/kzFipJHCTr9BkIrK
-	pl9XNAoTwSO3/DWso+7Ijzk5l6PeDN0cvA+kd+XGg82IlbNs7mYvwT6nRE4zHb80
-	eLeRkKPL+6vnD5lvOLXDzw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797003336; x=
-	1797089736; bh=G95JVsVyTi5Cbe7ScnFQHrJq5p+KQ+FgerBo7IniFDA=; b=z
-	hEez3Udb9p6vaxFjtFW2eKlldnYb/RIr5/W3EqWVxTTUjc7hSu3qDTpDfSzSmWRl
-	ZZwQvwrAhJ2DYOsF30vk7PvPtBdcIratmq12r6H3yN+7czbVPPbKq1qLysH+rvG9
-	AUci65mdaB5Z4a5jXFsbkRXHvgXgF694EbDUg27+4F9hf1+Ex+WT77wljEHgPyJx
-	71KONlBa1FLIP/ly8y/ZQo6TwUnJJOqXhA4paC67IYPTFZBwbfu1uMyd4yiMKjuQ
-	riokqrr5vDPGL9g53xEUbAw02R7l7Gs/4iO22gExTokR78t5WmAxt3s/bG3P9UfS
-	/DRf2oJu70C2+hQPINl3g==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797003336; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LXBlcmYtdXNlcnNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:QHDcPHx9x5m0V2wx6wcWaBhTme+xezwK7N2X2+qQLpwGo7x
-	qdBdDzEoyl7QzMUeb0l0X2BwLE15ZV574fDKlm0p4tLEBxlDKrkrCCZyAXWpFvy4
-	y7ZylrHAZCimCUpwvgy2IBICk8pJZ6JX29Ixcw5djxR06JcdL0B4N0kpmLhhwqnS
-	agaS2Ng5Lf8K66CrXM5K52oph3vJ8UR3Pmetfn5/5xG3vmbz+0nMk4spR36LbrXt
-	YIxcZ/muePUqveAIPsnvE0uaQBV6vwbgPsttcFxqPlL5qTS/AuqryE7p8tsEgO0v
-	xtAKWtqL5kcSXiaB/rhfx/+hI66P4wA9weDtvQw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:VIrmWrVCNDpG90AnNiK7GSq90cSs/Z5cmP4D6dUVuT0=:EKBzvZ7SOmO978QtM0gS2I60KClhGkYtKunxa1OEBas=;
-X-ME-Sender: <xms:Phgca1HmsvJNn6sqZ1Yv5AjFT2JP3YDSjEFhXOAQrtBxEBxpOvgI1Q>
-    <xme:Phgca1KqU33gHK-LAz7f1KZqDCNqVSzWYpImRreO4Jgf5B44qukIburiypvynL9qv
-    LExn2OaMDr8liHoVrL69WWAIguDmUqW8jwACtMwt5QWnA7VCTSpQiVK>
-X-ME-Proxy-Cause: dmFkZTGeO2WhjtE90leM6zqAOzrl8qBp43vtjMVxFLFe+B8X5PyhYsEW6IXvTkgnG0XYFc
-    PhExiOWJK8nBBNokR6wUINbhtYopyTVcRZqLSZz3cmnd36H/cOWC9+9VF5uPB41cELqfwU
-    v06qbnbudgxO0+uU7m4vto89j5RFLJ1sDSxFcxm4ihgpCOkPXbDN8rwp6f2QPgs272Jo04
-    9kVz1lwxMvP+a4w7kfC9iyrI08U9b3yZ/ZMWhJqs8tu2dveylSltZ7FaXGwOfN2m7Fa+ZX
-    EPLjaJKU9/HHEpPKqHKBiNVxnsjWRYE0epeASEYi42sCkb8+VqWPxnKMNGhfgdwPQ5dJgJ
-    VukOcEEzYG8xgJPDrzN7ybycyJ3nK95cIgp7e381/laKllbfmGEkOwHs6pnfAivfHChGvZ
-    oYXNyUnyuiB96ukaFukTvgcTq2cLlHEWVn88sY84UHt0cz8bF15hzGhhzBRhk0BIm18fE6
-    Sv8CVTdquh32JS52jnYRz4V5Af4sDxNcWbaOib8I70gzA7wDpAHv6/o8sDI1nE84o0kSjM
-    Cx5uN4pg/Ck+4dddhLvYlluhujaxeU2qOVRFHD0teSnqrg2c6B5C8Jhfz5xX43cSsPSA7N
-    3dmTfmiyJhrq7s7v6SDgAniMrwOaUmI50O1n6WhPd8K1Z/DLwjK+KsBwOUFw
-X-ME-Proxy: <xmx:Qxgcaz8pATNsAk3lmY8WG5rkz_G41R7K93sanlsz4VKYtPFW5CIE5A>
-    <xmx:Qxgca5G74Y612v6vcuWtzieRx3gecqeDlfzxA3gtbZTWV7l-XSUKgg>
-    <xmx:Qxgca6Khb1vuSyvMziaeWNgNxKj9A_k5U96tzWYCwTS6UrlzXMIWAg>
-    <xmx:QxgcayeM9PEUG1N8tpo79zxECpJJn4zRi2zJMOrWKkABUTZI0LKHQg>
-    <xmx:SBgca7iSye0haGi1skgdAv1K60I86WgzfZvV8DMOerh6rODJQrWnNVvi>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id CAF3E32A009C; Fri, 11 Dec 2026 10:35:26 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xXkBpXqr
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so1565867a12.2
+        for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 08:00:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797004834; x=1797609634; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Sfx6ibhiQn9H41ZJ+rHLUaLvzw68UVLJSv9R+/BnR7Q=;
+        b=xXkBpXqrLVfwIReYnP9RZdegmk9A0CzZMO5PPgUpNUdkIiie7iRCSIiE5y1Pq2dH/5
+         4YVQznjnfPeimt3U9NXSpgJGS7mbwdXmZ4oOudj8lKsYWwywg43eYfH/JVDmb7QIntMn
+         TFrribgSTFC0JUWgyE1zbVq/H8W5+f5h2xcBelpuY6OCK7YB1+fkwv7OnUuu4OoN9MeZ
+         e+5nbVbzyz1s85pDaPgTcmZoAXQ0jwfgqa/wvCrfksoy68sSKYhsZ7S/iLISM4cqunzP
+         WWgpNYMgx5VuAIdri3MNXpBWFHrmxNvGyfSd2koLguWF15i4556Ie0bOEp72hznRiXzc
+         2r9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797004834; x=1797609634;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Sfx6ibhiQn9H41ZJ+rHLUaLvzw68UVLJSv9R+/BnR7Q=;
+        b=ERUjbF3HIwewxdlQLhm88X27TarfcMesLYICu3w69kcE3XMb3EJ5QVSmzDWg9vpAis
+         ykdHIrLyaUjBSrHlFv0wfSHiXVBYypDDP4FBRRmHyj8Yd/089RivWfjcMn2HG90Pyp4X
+         8tHIffBO5bcabBghrebMjpUg10yA1PyB0NfikuQlQmZ3vRp9ozzMDYanTNAwaOfq4BNx
+         t/xYeTVhsIijqhKUHhqw3n++TTdPEYz3nF0OKa2p2Yt5ThLfBHpc/loE1VeCteqwHqPv
+         RpOsQGKyLPOgDgu5I3HWx3MgtNbFk0UGQg/7BsYi7TzMe/0tDAV7EdkppcHQEXL6nnVo
+         mTjw==
+X-Forwarded-Encrypted: i=1; AL+hErHU7bt3mTKJ7KewjhSOqplyDslP9S4PItzFmb55GqnWiODHJZ9r8az1Jqy06kJ6Scx1WnRUjlEeeYiDmGzBBadN@vger.kernel.org
+X-Gm-Message-State: AB4q+uEVL6jrJjBWKGk8jhfOFlL2NWNm/Wncjsmmk8nESkRGSTC7LOwd
+	IJ0tJgmP1nboIWDvi1+mEsqjhleXo8UmtjH4tzeIEepuLxLNsxWaeCHoO3KGkg0rLvE=
+X-Gm-Gg: AZFdTZeX1Ic18fgV+4mT7fC7PkNLGw/TvP9sN96Lj+e6TdtfQ75BHdYJmlIhLyAIHvM
+	fxxxAoctnN4kGfLykaBZXr7k4XVJ6ZUgiUBSM5r5zRYywRjC5hnZf8QCHNOjFRMj6uvDCSgBM92
+	jQSBpyqZeVp14aJJPETvUzrMeD3eyMfUWIkUfCRYygkg5fx3KDFapD45XODSe+NEOdI1mZc3X0S
+	mhYTyLm9Nsrjb8ncgZiZUuBqKJa+n75Xg4xgQXCg2s33vJ3NwGEpjSR+vWH+0J3yO4FfC08/ilH
+	q0Wc6oa3Lsj13VyyrunrKPiJPe23l+JzqRJYTPAM3VcxbmEt6H2zXCNAETp8tL07ncOuhwT44mI
+	T+X0byA3yynRzr/IQ9z+NZNFTnRzg/DVi3/hn/CQ6GP4tKUF99jauqE8zqdoYZtyQYDT2OR9RJH
+	tKU9hAfrirbK9//ajWYWZiRxGPQHNW+DKrASqDDz2om1u85F2p740AuHkG0ZClvBWGFxqRZS++6
+	EUOcggjlHjR3cvVe6LRJafAhWs2DaAAst1h+nIWLSF88dMYI9fo/4dTaS7sknkWmzUnQMnYloDO
+	ZOlmfuer0y5KsVRx0+pvivtgAau7sLduPeeHu/VvJgRzNK1yfpO3mg9B
+X-Received: by 2002:a05:6402:e8b:b0:6b6:4dcd:967e with SMTP id 4fb4d7f45d1cf-6c16b92ca97mr1868625a12.20.1797004833541;
+        Fri, 11 Dec 2026 08:00:33 -0800 (PST)
+Received: from [192.168.1.3] ([37.18.141.193])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c25c05712bsm345044a12.12.2026.12.11.08.00.32
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 08:00:33 -0800 (PST)
+Message-ID: <b0db4f25-20bd-4dc8-a94d-d166b2c46485@linaro.org>
+Date: Fri, 11 Dec 2026 16:00:32 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -115,88 +92,68 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A3GrfuC-YVK7
-Date: Fri, 11 Dec 2026 16:35:06 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "James Houghton" <jthoughton@google.com>
-Cc: "David Laight" <david.laight.linux@gmail.com>,
- "Andrew Morton" <akpm@linux-foundation.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Sean Christopherson" <seanjc@google.com>,
- "Paolo Bonzini" <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>,
- "Jens Axboe" <axboe@kernel.dk>, "Christophe Leroy" <chleroy@kernel.org>,
- "David Hildenbrand (Red Hat)" <david@kernel.org>,
- "Chris Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>,
- "Dinh Nguyen" <dinguyen@kernel.org>,
- "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
- "David Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>,
- "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>,
- "Eduard Zingerman" <eddyz87@gmail.com>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>,
- "Peter Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Arnaldo Carvalho de Melo" <acme@kernel.org>,
- "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
- "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org,
- linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
- linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-Message-Id: <af2c6268-c084-4d50-9b49-560262d4dd79@app.fastmail.com>
-In-Reply-To: 
- <CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
-References: <20261209163830.476066-1-jthoughton@google.com>
- <20261209163830.476066-8-jthoughton@google.com>
- <20261210100636.08ecfdc4@pumpkin>
- <CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com>
- <a8b39a5e-485a-4c7d-ba32-fb2c04408b44@app.fastmail.com>
- <CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
-Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when current->mm is
- NULL
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 1/1] perf doc: Only warn about missing man page tools
+ when installing
+To: Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>
+Cc: Ingo Molnar <mingo@kernel.org>, Thomas Gleixner <tglx@linutronix.de>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, Clark Williams
+ <williams@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, Arnaldo Carvalho de Melo <acme@redhat.com>
+References: <20261210212206.41116-1-acme@kernel.org>
+Content-Language: en-US
+From: James Clark <james.clark@linaro.org>
+In-Reply-To: <20261210212206.41116-1-acme@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026, at 16:32, James Houghton wrote:
-> On Fri, Dec 11, 2026 at 6:00=E2=80=AFAM Arnd Bergmann <arnd@arndb.de> =
-wrote:
->>
->> On Thu, Dec 10, 2026, at 18:00, James Houghton wrote:
->> >
->> > If we could make "runnable without an mm" compile-time enforceable,
->> > then I could get behind the static analysis argument. might_sleep()=
- is
->> > a useful preexisting analogue. If might_sleep() could be made
->> > compile-time-enforceable, then we could make the current->mm check
->> > compile-time-enforceable too.
->>
->> I think I'd also prefer a compile time option here, but perhaps
->> one that is default-enabled. CONFIG_DEBUG_ATOMIC_SLEEP is usually
->> turned off in distros and mostly used for debugging, while
->> CONFIG_HARDENED_USERCOPY is already turned on by a lot of distros
->> and by kernel/configs/hardening.config, though the default is off.
->>
->> I'd also be fine with making it part of CONFIG_HARDENED_USERCOPY
->> itself, as both the current->mm check and the object size check
->> deal with runtime detection of usercopy bugs that can lead
->> to data corruption.
->
-> Putting the new check behind a Kconfig (that generally =3Dy) makes sen=
-se.
->
-> CONFIG_HARDENED_USERCOPY would be a good fit conceptually, but it BUGs
-> on failure (and its checks are more expensive). I think many
-> production kernels will leave CONFIG_HARDENED_USERCOPY off but would
-> want the new check.
->
-> So I think something like USERCOPY_CHECK_CONTEXT (bool "...." if
-> EXPERT, default y, in security/Kconfig.hardening) is probably best.
->
-> (To be clear: this Kconfig only applies to patches 7-9, *not* patch 6,
-> which adds the current->mm check to the nofault helpers. The nofault
-> helpers are meant to be callable in any context, including without an
-> mm. So the check must be there.)
 
-Sounds good to me.
 
-     Arnd
+On 10/12/2026 21:22, Arnaldo Carvalho de Melo wrote:
+> From: Arnaldo Carvalho de Melo <acme@redhat.com>
+> 
+> try-install-man expands $(DO_INSTALL_MAN) in its prerequisite list, and
+> the "Please install asciidoc xmlto" warning is that expansion, so every
+> make that reads Documentation/Makefile prints it, 'make clean' included.
+> Twice, since the included doc.dep makes make re-execute itself.
+> 
+> Move the warning to a recipe, so it's only printed when try-install-man
+> is actually built.
+> 
+> Fixes: 31f6be65e08d2cbb ("tools/perf: Fix double/triple-build of the feature detection logic during 'make install' et al")
+> Cc: Ingo Molnar <mingo@kernel.org>
+> Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+> ---
+>   tools/perf/Documentation/Makefile | 8 +++++++-
+>   1 file changed, 7 insertions(+), 1 deletion(-)
+> 
+> diff --git a/tools/perf/Documentation/Makefile b/tools/perf/Documentation/Makefile
+> index 4407b106d9772b32..58eec097324287fd 100644
+> --- a/tools/perf/Documentation/Makefile
+> +++ b/tools/perf/Documentation/Makefile
+> @@ -202,13 +202,19 @@ do-install-man: man
+>   install-man: check-man-tools man do-install-man
+>   
+>   ifdef missing_tools
+> -  DO_INSTALL_MAN = $(warning Please install $(missing_tools) to have the man pages installed)
+> +  DO_INSTALL_MAN = warn-missing-man-tools
+>   else
+>     DO_INSTALL_MAN = do-install-man
+>   endif
+>   
+>   try-install-man: $(DO_INSTALL_MAN)
+>   
+> +# A recipe, not an expanded prerequisite, so that a build that does not
+> +# install the man pages, 'make clean' included, doesn't print this.
+> +.PHONY: warn-missing-man-tools
+> +warn-missing-man-tools:
+> +	$(warning Please install $(missing_tools) to have the man pages installed)
+> +
+>   install-info: info
+>   	$(call QUIET_INSTALL, Documentation-info) \
+>   		$(INSTALL) -d -m 755 $(DESTDIR)$(infodir); \
+
+Reviewed-by: James Clark <james.clark@linaro.org>
+
