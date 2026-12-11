@@ -1,75 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013403;
-	b=nuRYFRibPnCszvZ73qUiN700Jq5fQ1qeWd9cV70m8m3IXMP6dKZEaOKsGwJKm4ituIVy
-	 EQjTQysCrrXNDrcT6xq8ZbYO4QHJuckwvRTW1wT02qHBCq1w44OnEXKf88VkvL+bC7DaD
-	 ENCs8Tmq+os2OJCJ8Xtgri/ko7fJP+ci8uzR6nWf/4ptqYnTTLXCIIS/kGHX0jsNQtkHi
-	 kUrcHxydeu0Rvy/+W63OWHAQ0R4qFU55K2bJUaRo2h/iARjHx1t/slbkDtsf9Guyg6xt5
-	 +k4Swv66cl8Wi7XtMZQUEbyjje7oDqVb0y7hPpJbhbgd+E3WwT+147eYBFPa8ooKLAw==
+	t=1797014158;
+	b=RfsB3AJV/3rXAJA0zLjLcUOn70FsCcx2JwOlvuulamgSbZ80dDLDNZJjtYZLn1mIXZkd
+	 Y+5JWzhSC7pQxsRtnUWNr78FUoDzRLr02K9sXN96Oy5bw1vfxMKBPse4Hrk77QYk9ZPmz
+	 8LJ+9McVmI03TpNCUoZn3IS3YwqgSkrfZBdUbtm8EttmPCiZh7mX47bpISQMxWRTvsW6K
+	 h5tjh17gCmgs8gvIEqkx68/DxTLIPc4MJhBYaEJ0U6idEFyGkFSYI6K9CbYyKbfllhHE/
+	 TfnSb6QDUt3s5JT1wWBT23FzD3B7kfKPFahuYbmSQ7Rkd86jirHN3LZR/A4qqUGxvNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013403;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=sTCAo6h0Q7xnIdj9py8Ds9NPC11S7kN6fHjcnKofCXk=;
-	b=V5LDcBlYCjQ8zLI05bhIFdtMruaznFxuyi/FFZmtjSTCCc6mRkxvqe/2N5JrggZr8Lfj
-	 f4UNE3H5+phSbhkcdQJUFQo1V1h/pcWviM9tZ6kaptFj0/HsM7om+TsidfCad6a63ID7I
-	 EHejzeO1jn75eivpRTZL/aHX1tsvd4MDWcIlbzNwc89gKwFe40oCiB4YpNcFX59/CnNDl
-	 1hE6SzTxmE/HxA1fM9b1KDYSFUhW/MUpQ0Q/wHzM2UjQ6cWAP6vy4+hiNDBmIItgx3O1R
-	 6qhkY3jInPK4TK3pq7ghujty7R5ECyLwdes2/OGUcLpL+sHesGS3N6q35/oe8zCbyWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014158;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=jiqHYHeWpEJt1Adb16aePHdzrx/+7zRvYXB42H77eYw=;
+	b=xGXWtUb1WzqyGBy7j0skaITHo8iKRtvR9u8e+RMKXiY5EQFFp1YasdnvMzKlt021VdJ2
+	 gNkWx6vemIuzL2QoBzL3FdgJgP1ghlCe2uY4e7Kgd15xjcxLdP7B8mQIx16EyZ6B5OpO7
+	 nm4wKaziyiS9iDdHHvbVGlWctKn7NL+8++08Ftyfax2JQoQzxUAiAAmsu9VOmbBvKoKVZ
+	 K2rIfcuH2Rcwet4GwboeAeXdFW589/YiB2aup/vZZus+jKSV2c8O17zpQ6uMcSKHb7vb0
+	 Mizx1zVRn3n99vT1i4Mm0axZcmwlu28kk1SH73olKWI2x7HoUsFEchP1YHq8ukbrepQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="J/aAnyE8";
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3l0BLo2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C53196070027
-	for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 18:23:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C53196070027
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 827F1606A331;
+	Fri, 11 Dec 2026 18:35:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J/aAnyE8
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-57eec0f63e8so1408001b6e.2
-        for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 10:23:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797013402; x=1797618202; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sTCAo6h0Q7xnIdj9py8Ds9NPC11S7kN6fHjcnKofCXk=;
-        b=J/aAnyE8hYVb3gKb1I9Sit74KuQGzLDuTqdlmJJrplHOwAWhxjx30oHtaMy/4drP35
-         PzvFEAKVGZ+FwKTb7u9VbojdC6QB+LF7cahMYzQxadbG4/1TIroZfzwAeouXC6ymDeZZ
-         2CjEz4X+MtTk47blIqWcLBwe5KK4506hcUGExroyvd5EWiPxuSn5AbK2ZE4nUjqyfe4H
-         /9Lga/BtvqtaNb9pkuMGMxH50xRZK0znPkPO+xgVnrqdcU7WULXnFUFlG6/0dx7MuoPL
-         iVwMafKeVI889cwgm4NgN+agam4PEJq1en4KmeYiC5giLNDwXR/GjB3X1g0hg8O4/zsF
-         A9Kw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797013402; x=1797618202;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sTCAo6h0Q7xnIdj9py8Ds9NPC11S7kN6fHjcnKofCXk=;
-        b=ZSeH0CYDF7W/3NO+ULcvbhg62Z2OUU1IgrtB6LMneWxNhgeYUTujkvIIVYZpBl2yKD
-         ZPMZOmb5qtJeoTSYl1lu3JhRz7TC3aGtsm0pljDwYZb5a3S97ujXMFzm5gl368i3K+eT
-         9UpiWMlmXj2ItLnDKBVW7TUuD7GTwSZ9Y0YDlAlprEXL704BN1j3skPwds8Ys9YhQc2T
-         Bv9DE1oFr2pOyXayWWlXpEQOeSshRFA2Lpv4Z1TNtKoBgy9B1FYL98RVb5sfTElWv4ya
-         6xsUBKL7WegeDgItR2M+l2Znu2BhHQYyJ52wyo4JMaCFSZCkG8lIBl9CKX6PZJ/+NntR
-         aimA==
-X-Forwarded-Encrypted: i=1; AL+hErHCTNrIjg59pWPELHQxqk/hzUK3LbPVSAkTZ3I0lI4dFMYfo6d73SwWy/UJM0zHfxQ3d9Rd1acTzNHsgYeQnclL@vger.kernel.org
-X-Gm-Message-State: APuU4Z/X3kcn2T3a5ss+3qKbryKh8/BVhacoQybS1KghxbNmVTvvBBsZ
-	4/JSOFtoF87npTK5KU4HBtryVjrnhiT+65YuH0LFW1SNOUBk7CjuT0ex+L9AWej0GCNr1gPNU2/
-	4JP6gexuZ+Aizvlbv2xb6Rv3Igg==
-X-Received: from japq13.prod.google.com ([2002:a05:6638:40d:b0:621:aeff:7855])
- (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:4705:b0:4a1:296:adec with SMTP id 5614622812f47-57fc6289063mr4054142b6e.15.1797013401537;
- Fri, 11 Dec 2026 10:23:21 -0800 (PST)
-Date: Fri, 11 Dec 2026 18:22:38 +0000
-In-Reply-To: <20261211182238.2460233-1-coltonlewis@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3l0BLo2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6EF01F01562;
+	Fri, 11 Dec 2026 18:35:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797014158;
+	bh=jiqHYHeWpEJt1Adb16aePHdzrx/+7zRvYXB42H77eYw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=f3l0BLo2jUQT5Ovxo2GB3CQ6NlCYaVe0cEF2z4f0XJ54xXURp+G4u3cAtmsw2bzld
+	 G8Bk+NlolFRrjipxdKSg8yj4UZMVWVk1c1DXWk5lC40K9TNL//xUNT94BxAW3P4pHn
+	 NPiyw0e1tdRIgjrA8GXSOIpsHVcAbMAi56BpFH6dun7dDUzwXla8tAwABwAHpbAjWi
+	 UcFQ8NhT6Nb84Iq7K+V5vvLPPmrPWAR9pOlFh83YdDZTa2rmmmQCVv2uH72rZwywch
+	 2d+vwGdIQRIyae2bFkhHTPEhFyVkv+al+O9t4rUmThGhCa1tG/hnZD8PeHElL9ZYXQ
+	 jqohY3KS37utg==
+Date: Fri, 11 Dec 2026 10:35:56 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Ian Rogers <irogers@google.com>
+Cc: James Clark <james.clark@linaro.org>, Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>
+Subject: Re: [PATCH v4 02/11] perf pmu-events: Ignore backup and non-event
+ JSON files in metric.py
+Message-ID: <axxCjPTuwT8F7Cee@google.com>
+References: <20261211022943.4144106-1-irogers@google.com>
+ <20261211022943.4144106-3-irogers@google.com>
+ <039d27d9-4385-43eb-ae07-3e903770b198@linaro.org>
+ <CAP-5=fUSb+z0m3_OYt=1GfeiYOo6+Q7J-K5RgcsxnuxGd7Nn9w@mail.gmail.com>
+ <38653315-6ee5-4737-95a7-c89722dac5f1@linaro.org>
+ <CAP-5=fVFFJdb2wcmgQzwAbigE1D71xOf67sJjYc6Nthawk5_JQ@mail.gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -78,424 +66,152 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261211182238.2460233-1-coltonlewis@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211182238.2460233-32-coltonlewis@google.com>
-Subject: [PATCH v11 31/31] KVM: arm64: selftests: Add test case for
- Partitioned PMU
-From: Colton Lewis <coltonlewis@google.com>
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Russell King <linux@armlinux.org.uk>, Jonathan Corbet <corbet@lwn.net>, 
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Colton Lewis <coltonlewis@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAP-5=fVFFJdb2wcmgQzwAbigE1D71xOf67sJjYc6Nthawk5_JQ@mail.gmail.com>
 
-Extend arm64/vpmu_counter_access to run all PMU counter access,
-PMCR.N validation, and overflow interrupt tests against both the
-emulated vPMU and the Partitioned PMU.
+Hello,
 
-Introduce enum pmu_impl (EMULATED vs. PARTITIONED) and thread it
-through the test setup helpers to configure
-KVM_ARM_VCPU_PMU_V3_ENABLE_PARTITION and
-KVM_ARM_VCPU_PMU_V3_SET_NR_COUNTERS when testing the Partitioned PMU.
+On Fri, Dec 11, 2026 at 09:44:54AM -0800, Ian Rogers wrote:
+> On Fri, Dec 11, 2026 at 9:35 AM James Clark <james.clark@linaro.org> wrote:
+> >
+> > On 11/12/2026 16:40, Ian Rogers wrote:
+> > > On Fri, Dec 11, 2026 at 7:07 AM James Clark <james.clark@linaro.org> wrote:
+> > >>
+> > >> On 11/12/2026 02:29, Ian Rogers wrote:
+> > >>> LoadEvents() in metric.py scans model directories and their parent
+> > >>> architecture tree for any filename ending in ".json". Editor lockfiles
+> > >>> and backup files ending in ".json", such as Emacs dangling symlinks
+> > >>> (".#cache.json"), hidden files (".cache.json"), multi-dot backups
+> > >>> ("cache.bak.json"), or git mergetool backups ("cache_BACKUP_*.json"),
+> > >>> can crash LoadEvents() with FileNotFoundError or pollute the loaded
+> > >>> event set. Likewise, metricgroups.json files contain JSON objects
+> > >>> rather than event arrays, and leftover generated files
+> > >>> (extra-metrics.json, extra-metricgroups.json, legacy-cache.json) do not
+> > >>> define raw PMU events.
+> > >>>
+> > >>> Add reusable IsValidDirName() and IsValidJsonFilename() helpers along
+> > >>> with _iter_event_dicts() to filter filenames, check os.path.isfile()
+> > >>> before opening, verify parsed JSON is a list of dicts before reading
+> > >>> event keys, and prune empty or dotted/hidden subdirectories during
+> > >>> os.walk().
+> > >>>
+> > >>> Fixes: 6bd6c5ef6c7a ("perf jevents: Add load event JSON to verify and allow fallbacks")
+> > >>> Fixes: e205952db771 ("perf jevents: Validate that all names given an Event")
+> > >>> Signed-off-by: Ian Rogers <irogers@google.com>
+> > >>> ---
+> > >>>    tools/perf/pmu-events/metric.py | 105 ++++++++++++++++++++++----------
+> > >>>    1 file changed, 74 insertions(+), 31 deletions(-)
+> > >>>
+> > >>> diff --git a/tools/perf/pmu-events/metric.py b/tools/perf/pmu-events/metric.py
+> > >>> index 5a8418347fcb..c62d0f10948f 100644
+> > >>> --- a/tools/perf/pmu-events/metric.py
+> > >>> +++ b/tools/perf/pmu-events/metric.py
+> > >>> @@ -6,13 +6,70 @@ import json
+> > >>>    import os
+> > >>>    import re
+> > >>>    from enum import Enum
+> > >>> -from typing import Dict, List, Optional, Sequence, Set, Tuple, Union
+> > >>> +from typing import Any, Dict, Iterator, List, Optional, Sequence, Set, Tuple, Union
+> > >>>
+> > >>>    all_pmus: Set[str] = set()
+> > >>>    all_events: Set[str] = set()
+> > >>>    experimental_events: Set[str] = set()
+> > >>>    all_events_all_models: Set[str] = set()
+> > >>>
+> > >>> +# Generated JSON filenames written into the output tree rather than checked in.
+> > >>> +GENERATED_JSON_NAMES = frozenset({
+> > >>> +    'legacy-cache.json',
+> > >>> +    'extra-metrics.json',
+> > >>> +    'extra-metricgroups.json',
+> > >>> +})
+> > >>> +
+> > >>> +# Backup files created by git mergetool end in .json and would otherwise look
+> > >>> +# like valid topic tables.
+> > >>> +_MERGETOOL_BACKUP_RE = re.compile(r'_(?:BACKUP|BASE|LOCAL|REMOTE)_\d+\.json$')
+> > >>
+> > >> This is probably ok, but does seem slightly fragile and potentially
+> > >> incomplete. Could we not use git to report if the json folder tree is
+> > >> dirty? As far as I know we already pretty much require git as part of
+> > >> the build.
+> > >>
+> > >> Practically, I'm sure someone won't add any real metrics like
+> > >> "_BASE1...json", but at the same time other things like shell test
+> > >> discovery is vulnerable to the same problem, so fixing it here with a
+> > >> hard coded list doesn't feel right.
+> > >
+> > > Good point — a hardcoded pattern can't catch every possible stray file.
+> > > Two constraints keep us from relying purely on git:
+> > >
+> > > 1. Tarball/distro builds (including `make tarpkg`) and standalone runs
+> > >     like `tests/shell/jevents_bad_key.sh` don't have a `.git` directory
+> > >     (similar to how `util/PERF-VERSION-GEN` falls back when `.git` isn't
+> > >     present).
+> >
+> > Isn't it ok to do a bad build in a tarball build where someone has a
+> > dirty checkout? Seems like an unlikely scenario. I imagine files dropped
+> > in the tree would be mostly from development which implies presence of
+> > git. It doesn't have to be perfect.
+> >
+> > > 2. Filtering strictly to tracked files (`git ls-files`) would silently
+> > >     skip a newly added untracked `.json` file while developing new PMU
+> > >     events before `git add`, and we still need the structural/generated
+> > >     checks (`os.path.isfile()`, `isinstance(data, list)`, dotfiles, and
+> > >     `GENERATED_JSON_NAMES` for old->new in-tree bisects).
+> >
+> > Yeah that could be annoying, I didn't think of that.
+> >
+> > I don't know how obvious it would be if we added something like a readme
+> > in the json root to say "Only checked in files are considered for the
+> > build"? It's not such a different requirement than for source files, for
+> > those only ones manually added to the Makefiles are actually compiled. I
+> > suppose the nuclear option is to have a hardcoded list of json files in
+> > a Makefile that's passed to the generator script? That would match the C
+> > build rules, and could be less annoying than some of the obvious
+> > problems we've had with json file discovery. I don't think agents would
+> > have an issue with keeping it up to date. And that also solves a lot of
+> > stale build issues when there are deleted files, because you have to
+> > explicitly remove them from the list.
+> >
+> > >
+> > > How about a compromise: when inside a git worktree, have `jevents.py`
+> > > check `git ls-files --others --exclude-standard` under the arch
+> > > directory (only when `pmu-events.c` is actually regenerated, so zero
+> > > overhead on incremental builds) and emit a warning if untracked files
+> > > are present, while keeping the filename check as the fallback for
+> > > non-git builds / dangling lockfiles / bisect leftovers? Or if you and
+> > > Namhyung prefer keeping v4 as-is (or dropping `_MERGETOOL_BACKUP_RE`
+> > > and relying on the git warning), I'm happy to go either way.
+> >
+> > I would say a warning for git worktrees and no fallback at all for
+> > non-git. I'd prefer simplicity over other things like speed and
+> > completeness, but I'm also not that set on anything in particular.
+> 
+> Thanks for the review and the Reviewed-by! That makes a lot of sense -
+> simplifying this is definitely better.
+> 
+> For v5 I'll drop the backup-filename regex (`_MERGETOOL_BACKUP_RE`) and
+> multi-dot backup heuristics from `metric.py` and `pmu-events/Build`,
+> keeping only the minimal structural/bisect checks (dotfiles,
+> `os.path.isfile()`, `isinstance(data, list)`, `metricgroups.json`, and
+> `GENERATED_JSON_NAMES` so old->new in-tree bisects without `make clean`
+> keep working), and add a simple git worktree warning in `jevents.py`
+> when untracked JSON/CSV files are present under `pmu-events/arch/` (with
+> no fallback outside git).
+> 
+> An explicit Makefile list of JSONs is an interesting thought too, though
+> with ~1,015 files and the write-if-changed source manifest in patch 5
+> already handling deleted files, keeping discovery + the git warning
+> avoids extra churn here.
+> 
+> I'll carry your Reviewed-by on the unchanged patches in v5 and let you
+> take a quick look at the simplified patches (2, 3, 5) once posted.
 
-Exercise PMCCFILTR_EL0 and live PMCCNTR_EL0 counting before validating
-unimplemented counters so that Partitioned PMU vCPUs transition to
-VCPU_PMU_ACCESS_GUEST_OWNED even when PMCR_EL0.N == 0. On hosts without
-FEAT_HPMN0, allow n == 0 whenever max_counters >= 2 and verify that
-counter 0 (hidden behind traps while physical MDCR_EL2.HPMN == 1) still
-raises UNDEFINED on direct and indirect accesses and is RAZ/WI in the
-bitmap and software-increment registers.
+Actually I've added this (v4) to the tmp branch.  It'd be easier if I
+merge it with James' tag and follow up separately.
 
-Skip out-of-bounds counter access exception tests for other counters
-when the PMU is partitioned, as hardware does not guarantee an UNDEFINED
-exception on accesses to counters >= MDCR_EL2.HPMN.
-
-Tested-by: James Clark <james.clark@linaro.org>
-Signed-off-by: Colton Lewis <coltonlewis@google.com>
----
- .../selftests/kvm/arm64/vpmu_counter_access.c | 217 +++++++++++++++---
- 1 file changed, 181 insertions(+), 36 deletions(-)
-
-diff --git a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c b/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
-index 22223395969e0..9028d08806540 100644
---- a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
-+++ b/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
-@@ -25,12 +25,28 @@
- /* The cycle counter bit position that's common among the PMU registers */
- #define ARMV8_PMU_CYCLE_IDX		31
- 
-+enum pmu_impl {
-+	EMULATED,
-+	PARTITIONED
-+};
-+
-+const char *pmu_impl_str[] = {
-+	"Emulated",
-+	"Partitioned"
-+};
-+
- struct vpmu_vm {
- 	struct kvm_vm *vm;
- 	struct kvm_vcpu *vcpu;
- };
- 
-+struct guest_context {
-+	bool pmu_partitioned;
-+	bool has_hpmn0;
-+};
-+
- static struct vpmu_vm vpmu_vm;
-+static struct guest_context guest_context;
- 
- struct pmreg_sets {
- 	u64 set_reg_id;
-@@ -331,19 +347,78 @@ static void test_access_invalid_pmc_regs(struct pmc_accessor *acc, int pmc_idx)
- 	/*
- 	 * Reading/writing the event count/type registers should cause
- 	 * an UNDEFINED exception.
-+	 *
-+	 * On a Partitioned PMU hardware does not guarantee UNDEFINED for
-+	 * counters >= MDCR_EL2.HPMN. However, when PMCR_EL0.N == 0 on a host
-+	 * without FEAT_HPMN0, KVM programs HPMN = 1 and hides counter 0 behind
-+	 * traps, so accessing counter 0 must still raise UNDEFINED.
- 	 */
--	TEST_EXCEPTION(ESR_ELx_EC_UNKNOWN, acc->read_cntr(pmc_idx));
--	TEST_EXCEPTION(ESR_ELx_EC_UNKNOWN, acc->write_cntr(pmc_idx, 0));
--	TEST_EXCEPTION(ESR_ELx_EC_UNKNOWN, acc->read_typer(pmc_idx));
--	TEST_EXCEPTION(ESR_ELx_EC_UNKNOWN, acc->write_typer(pmc_idx, 0));
-+	if (!guest_context.pmu_partitioned ||
-+	    (!guest_context.has_hpmn0 && pmc_idx == 0)) {
-+		TEST_EXCEPTION(ESR_ELx_EC_UNKNOWN, acc->read_cntr(pmc_idx));
-+		TEST_EXCEPTION(ESR_ELx_EC_UNKNOWN, acc->write_cntr(pmc_idx, 0));
-+		TEST_EXCEPTION(ESR_ELx_EC_UNKNOWN, acc->read_typer(pmc_idx));
-+		TEST_EXCEPTION(ESR_ELx_EC_UNKNOWN, acc->write_typer(pmc_idx, 0));
-+	}
- 	/*
--	 * The bit corresponding to the (unimplemented) counter in
--	 * {PMCNTEN,PMINTEN,PMOVS}{SET,CLR} registers should be RAZ.
-+	 * Software increment on an unimplemented counter should be WI, and the
-+	 * bit corresponding to the counter in {PMCNTEN,PMINTEN,PMOVS}{SET,CLR}
-+	 * registers should be RAZ.
- 	 */
-+	write_sysreg(BIT(pmc_idx), pmswinc_el0);
-+	isb();
- 	test_bitmap_pmu_regs(pmc_idx, 1);
- 	test_bitmap_pmu_regs(pmc_idx, 0);
- }
- 
-+static void test_cycle_counter(u64 expected_pmcr_n)
-+{
-+	u64 filtr = ARMV8_PMU_EXCLUDE_EL0;
-+	u64 pmcr, val;
-+	int i;
-+
-+	if (get_current_el() == 2)
-+		filtr |= ARMV8_PMU_INCLUDE_EL2;
-+
-+	/*
-+	 * Verify PMCCFILTR_EL0 read/write and live PMCCNTR_EL0 counting.
-+	 * On Partitioned PMU this also transitions the vCPU to
-+	 * VCPU_PMU_ACCESS_GUEST_OWNED even when expected_pmcr_n == 0 so
-+	 * subsequent unimplemented counter checks exercise hardware traps.
-+	 */
-+	write_sysreg(filtr, pmccfiltr_el0);
-+	isb();
-+	val = read_sysreg(pmccfiltr_el0);
-+	__GUEST_ASSERT(val == filtr,
-+		       "Unexpected PMCCFILTR_EL0: 0x%lx (expected 0x%lx)",
-+		       val, filtr);
-+
-+	pmcr = read_sysreg(pmcr_el0) & ~ARMV8_PMU_PMCR_E;
-+	write_sysreg(pmcr, pmcr_el0);
-+	write_sysreg(0, pmccntr_el0);
-+	write_sysreg(BIT(ARMV8_PMU_CYCLE_IDX), pmcntenset_el0);
-+	isb();
-+
-+	write_sysreg(pmcr | ARMV8_PMU_PMCR_E, pmcr_el0);
-+	isb();
-+
-+	__GUEST_ASSERT(get_pmcr_n(read_sysreg(pmcr_el0)) == expected_pmcr_n,
-+		       "Expected PMCR.N: 0x%lx, PMCR.N: 0x%lx",
-+		       expected_pmcr_n, get_pmcr_n(read_sysreg(pmcr_el0)));
-+
-+	for (i = 0; i < 10000; i++)
-+		asm volatile("nop");
-+	isb();
-+
-+	val = read_sysreg(pmccntr_el0);
-+	__GUEST_ASSERT(val > 0, "Cycle counter did not advance (0x%lx)", val);
-+
-+	write_sysreg(pmcr, pmcr_el0);
-+	write_sysreg(BIT(ARMV8_PMU_CYCLE_IDX), pmcntenclr_el0);
-+	write_sysreg(BIT(ARMV8_PMU_CYCLE_IDX), pmovsclr_el0);
-+	isb();
-+}
-+
- /*
-  * The guest is configured with PMUv3 with @expected_pmcr_n number of
-  * event counters.
-@@ -386,6 +461,8 @@ static void guest_code(u64 expected_pmcr_n)
- 			test_access_pmc_regs(&pmc_accessors[i], pmc);
- 	}
- 
-+	test_cycle_counter(expected_pmcr_n);
-+
- 	/*
- 	 * Tests for reading/writing PMU registers for unimplemented counters.
- 	 * Use each combination of PMEV{CNTR,TYPER}<n>_EL0 accessor functions.
-@@ -399,7 +476,7 @@ static void guest_code(u64 expected_pmcr_n)
- }
- 
- /* Create a VM that has one vCPU with PMUv3 configured. */
--static void create_vpmu_vm(void *guest_code)
-+static void create_vpmu_vm(void *guest_code, enum pmu_impl impl)
- {
- 	struct kvm_vcpu_init init;
- 	u8 pmuver, ec;
-@@ -409,6 +486,13 @@ static void create_vpmu_vm(void *guest_code)
- 		.attr = KVM_ARM_VCPU_PMU_V3_IRQ,
- 		.addr = (u64)&irq,
- 	};
-+	u32 partition = (impl == PARTITIONED);
-+	struct kvm_device_attr part_attr = {
-+		.group = KVM_ARM_VCPU_PMU_V3_CTRL,
-+		.attr = KVM_ARM_VCPU_PMU_V3_ENABLE_PARTITION,
-+		.addr = (uint64_t)&partition
-+	};
-+	int ret;
- 
- 	/* The test creates the vpmu_vm multiple times. Ensure a clean state */
- 	memset(&vpmu_vm, 0, sizeof(vpmu_vm));
-@@ -434,8 +518,19 @@ static void create_vpmu_vm(void *guest_code)
- 	TEST_ASSERT(pmuver != ID_AA64DFR0_EL1_PMUVer_IMP_DEF &&
- 		    pmuver >= ID_AA64DFR0_EL1_PMUVer_IMP,
- 		    "Unexpected PMUVER (0x%x) on the vCPU with PMUv3", pmuver);
-+	guest_context.has_hpmn0 = FIELD_GET(ID_AA64DFR0_EL1_HPMN0, dfr0) >=
-+				  ID_AA64DFR0_EL1_HPMN0_IMP;
- 
- 	vcpu_ioctl(vpmu_vm.vcpu, KVM_SET_DEVICE_ATTR, &irq_attr);
-+
-+	ret = __vcpu_has_device_attr(vpmu_vm.vcpu, KVM_ARM_VCPU_PMU_V3_CTRL,
-+				     KVM_ARM_VCPU_PMU_V3_ENABLE_PARTITION);
-+	if (!ret) {
-+		vcpu_ioctl(vpmu_vm.vcpu, KVM_SET_DEVICE_ATTR, &part_attr);
-+		guest_context.pmu_partitioned = partition;
-+		pr_debug("Set PMU partitioning: %d\n", partition);
-+	}
-+
- }
- 
- static void destroy_vpmu_vm(void)
-@@ -461,13 +556,15 @@ static void run_vcpu(struct kvm_vcpu *vcpu, u64 pmcr_n)
- 	}
- }
- 
--static void test_create_vpmu_vm_with_nr_counters(unsigned int nr_counters, bool expect_fail)
-+static void test_create_vpmu_vm_with_nr_counters(unsigned int nr_counters,
-+						 enum pmu_impl impl,
-+						 bool expect_fail)
- {
- 	struct kvm_vcpu *vcpu;
- 	unsigned int prev;
- 	int ret;
- 
--	create_vpmu_vm(guest_code);
-+	create_vpmu_vm(guest_code, impl);
- 	vcpu = vpmu_vm.vcpu;
- 
- 	prev = get_pmcr_n(vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_PMCR_EL0)));
-@@ -475,21 +572,24 @@ static void test_create_vpmu_vm_with_nr_counters(unsigned int nr_counters, bool
- 	ret = __vcpu_device_attr_set(vcpu, KVM_ARM_VCPU_PMU_V3_CTRL,
- 				     KVM_ARM_VCPU_PMU_V3_SET_NR_COUNTERS, &nr_counters);
- 
--	if (expect_fail)
-+	if (expect_fail) {
- 		TEST_ASSERT(ret && errno == EINVAL,
--			    "Setting more PMU counters (%u) than available (%u) unexpectedly succeeded",
-+			    "Setting invalid PMU counter count (%u, default %u) unexpectedly succeeded",
- 			    nr_counters, prev);
--	else
--		TEST_ASSERT(!ret, KVM_IOCTL_ERROR(KVM_SET_DEVICE_ATTR, ret));
-+		return;
-+	}
-+
-+	TEST_ASSERT(!ret, KVM_IOCTL_ERROR(KVM_SET_DEVICE_ATTR, ret));
- 
- 	vcpu_device_attr_set(vcpu, KVM_ARM_VCPU_PMU_V3_CTRL, KVM_ARM_VCPU_PMU_V3_INIT, NULL);
-+	sync_global_to_guest(vpmu_vm.vm, guest_context);
- }
- 
- /*
-  * Create a guest with one vCPU, set the PMCR_EL0.N for the vCPU to @pmcr_n,
-  * and run the test.
-  */
--static void run_access_test(u64 pmcr_n)
-+static void run_access_test(u64 pmcr_n, enum pmu_impl impl)
- {
- 	u64 sp;
- 	struct kvm_vcpu *vcpu;
-@@ -497,7 +597,7 @@ static void run_access_test(u64 pmcr_n)
- 
- 	pr_debug("Test with pmcr_n %lu\n", pmcr_n);
- 
--	test_create_vpmu_vm_with_nr_counters(pmcr_n, false);
-+	test_create_vpmu_vm_with_nr_counters(pmcr_n, impl, false);
- 	vcpu = vpmu_vm.vcpu;
- 
- 	/* Save the initial sp to restore them later to run the guest again */
-@@ -531,14 +631,14 @@ static struct pmreg_sets validity_check_reg_sets[] = {
-  * Create a VM, and check if KVM handles the userspace accesses of
-  * the PMU register sets in @validity_check_reg_sets[] correctly.
-  */
--static void run_pmregs_validity_test(u64 pmcr_n)
-+static void run_pmregs_validity_test(u64 pmcr_n, enum pmu_impl impl)
- {
- 	int i;
- 	struct kvm_vcpu *vcpu;
- 	u64 set_reg_id, clr_reg_id, reg_val;
- 	u64 valid_counters_mask, max_counters_mask;
- 
--	test_create_vpmu_vm_with_nr_counters(pmcr_n, false);
-+	test_create_vpmu_vm_with_nr_counters(pmcr_n, impl, false);
- 	vcpu = vpmu_vm.vcpu;
- 
- 	valid_counters_mask = get_counters_mask(pmcr_n);
-@@ -585,14 +685,13 @@ static void run_pmregs_validity_test(u64 pmcr_n)
- 
- /*
-  * Create a guest with one vCPU, and attempt to set the PMCR_EL0.N for
-- * the vCPU to @pmcr_n, which is larger than the host value.
-- * The attempt should fail as @pmcr_n is too big to set for the vCPU.
-+ * the vCPU to an invalid @pmcr_n value.
-  */
--static void run_error_test(u64 pmcr_n)
-+static void run_error_test(u64 pmcr_n, enum pmu_impl impl)
- {
--	pr_debug("Error test with pmcr_n %lu (larger than the host)\n", pmcr_n);
-+	pr_debug("Error test with pmcr_n %lu\n", pmcr_n);
- 
--	test_create_vpmu_vm_with_nr_counters(pmcr_n, true);
-+	test_create_vpmu_vm_with_nr_counters(pmcr_n, impl, true);
- 	destroy_vpmu_vm();
- }
- 
-@@ -600,21 +699,26 @@ static void run_error_test(u64 pmcr_n)
-  * Return the default number of implemented PMU event counters excluding
-  * the cycle counter (i.e. PMCR_EL0.N value) for the guest.
-  */
--static u64 get_pmcr_n_limit(void)
-+static u64 get_pmcr_n_limit(enum pmu_impl impl)
- {
--	u64 pmcr;
-+	u64 pmcr, n;
- 
--	create_vpmu_vm(guest_code);
-+	create_vpmu_vm(guest_code, impl);
- 	pmcr = vcpu_get_reg(vpmu_vm.vcpu, KVM_ARM64_SYS_REG(SYS_PMCR_EL0));
- 	destroy_vpmu_vm();
--	return get_pmcr_n(pmcr);
-+
-+	n = get_pmcr_n(pmcr);
-+	if (impl == PARTITIONED && n > 0)
-+		return n - 1;
-+
-+	return n;
- }
- 
- static bool kvm_supports_nr_counters_attr(void)
- {
- 	bool supported;
- 
--	create_vpmu_vm(NULL);
-+	create_vpmu_vm(NULL, EMULATED);
- 	supported = !__vcpu_has_device_attr(vpmu_vm.vcpu, KVM_ARM_VCPU_PMU_V3_CTRL,
- 					    KVM_ARM_VCPU_PMU_V3_SET_NR_COUNTERS);
- 	destroy_vpmu_vm();
-@@ -622,22 +726,63 @@ static bool kvm_supports_nr_counters_attr(void)
- 	return supported;
- }
- 
--int main(void)
-+static bool kvm_supports_partition_attr(void)
- {
--	u64 i, pmcr_n;
-+	bool supported;
- 
-+	create_vpmu_vm(NULL, EMULATED);
-+	supported = !__vcpu_has_device_attr(vpmu_vm.vcpu, KVM_ARM_VCPU_PMU_V3_CTRL,
-+					    KVM_ARM_VCPU_PMU_V3_ENABLE_PARTITION);
-+	destroy_vpmu_vm();
-+
-+	return supported;
-+}
-+
-+static bool kvm_supports_hpmn0(void)
-+{
-+	u64 dfr0;
-+
-+	create_vpmu_vm(NULL, EMULATED);
-+	dfr0 = vcpu_get_reg(vpmu_vm.vcpu, KVM_ARM64_SYS_REG(SYS_ID_AA64DFR0_EL1));
-+	destroy_vpmu_vm();
-+
-+	return FIELD_GET(ID_AA64DFR0_EL1_HPMN0, dfr0) >= ID_AA64DFR0_EL1_HPMN0_IMP;
-+}
-+
-+void test_pmu(enum pmu_impl impl)
-+{
-+	u64 i, min_n = 0, pmcr_n;
-+
-+	pr_info("Testing PMU: Implementation = %s\n", pmu_impl_str[impl]);
-+
-+	pmcr_n = get_pmcr_n_limit(impl);
-+	pr_debug("PMCR_EL0.N: Limit = %lu\n", pmcr_n);
-+
-+	if (impl == PARTITIONED && !kvm_supports_hpmn0() &&
-+	    get_pmcr_n_limit(EMULATED) < 2) {
-+		run_error_test(0, impl);
-+		min_n = 1;
-+	}
-+
-+	for (i = min_n; i <= pmcr_n; i++) {
-+		run_access_test(i, impl);
-+		run_pmregs_validity_test(i, impl);
-+	}
-+
-+	for (i = pmcr_n + 1; i < ARMV8_PMU_MAX_COUNTERS; i++)
-+		run_error_test(i, impl);
-+}
-+
-+int main(void)
-+{
- 	TEST_REQUIRE(kvm_has_cap(KVM_CAP_ARM_PMU_V3));
- 	TEST_REQUIRE(kvm_supports_vgic_v3());
- 	TEST_REQUIRE(kvm_supports_nr_counters_attr());
- 
--	pmcr_n = get_pmcr_n_limit();
--	for (i = 0; i <= pmcr_n; i++) {
--		run_access_test(i);
--		run_pmregs_validity_test(i);
--	}
-+	test_pmu(EMULATED);
- 
--	for (i = pmcr_n + 1; i < ARMV8_PMU_MAX_COUNTERS; i++)
--		run_error_test(i);
-+	if (kvm_supports_partition_attr() && get_pmcr_n_limit(EMULATED) > 0)
-+		test_pmu(PARTITIONED);
- 
- 	return 0;
- }
--- 
-2.56.1.987.g2ec0ab4260-goog
+Thanks,
+Namhyung
 
