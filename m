@@ -1,56 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796965925;
-	b=b1uKUcaM0VIFGa4Tcva4bf2QB6W3V+x5UAh81k6SKiJD4gwiJZk/rrT6VQL5oUiAvlTy
-	 XYtvV87pnmMVmT9wgcDgp8HsGePHrSV4s+Mf9w9ZuffvEQyqy7HEAHJzhbrxyjCT6mmH/
-	 ZS/Uvwap2GAqEEBITBXCgLPkf7AtgBG/O8iqMxkye3Ch+w/rfI+PgSeKs7FhziZieFXMT
-	 /ZsjF8YHdQWo32YGLXJ/AnNjJHPe8uokBjAzS0n80eWuWQOsAffPs+0Bus/qYbPfq+0QM
-	 BHed5mLRCSKLLNk7TD/ZnXXQxnnqQr4s5O5/RbPlVV0XswnGZU00KThvt5/D0hpAqXA==
+	t=1796966036;
+	b=4k3uorv0CEsSYowEq6b3nAzX3PAGA0O7GldkNYY/UCuQEh12xE6zR4xRaZUKBmhM2GVI
+	 dMzqz0soaph4rKVYdwzXr4neKSgKfgPTs4p/LGNYGU+qCGJ1iEOAWsKVHjW8ESEMlGFc2
+	 DzRVRR0KUOxLHgeK4lmERIFSAfy9vkngaESbKFtOax0ZrYTgQsm5Ri9y6QYIO096buENX
+	 Cw6P7q+VRUzrqv+G/hO5psY2zJDD7tq/8wmps/SNksU0l/mtquuLDLNP+hN0wJsK0ljOG
+	 Sg0JahiHv0/QgbsFad0VG0MfRIkzkvLtwZQP+3+aIGmvjXliOxt3y09xjWkrK+xKnzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796965925;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=PzE5ARsrBoioZ3HrcnwcPdNj20No0hYrWd2ONRYrgk0=;
-	b=TIZUW0Q6GeX5br0CXhRJ1+usQ62NP8NA6t/eer3ZrsTVPpWttOUitGUGBy3EcIffkXwU
-	 EPsdGOUERD3HMI6mRvC0akLXPHF8+F6giPh0ONzginx56KzoHiTTgfTK89ug2u9vdA7md
-	 SYERtThWUHqpoF68ZW3a7eNbulaj1kPR/pMADmlHEczbH0O1aLdDU1CrQACHXaWN49sv3
-	 PCQDY71KpEmo5ARwIrmnNQeNcLpG3+LTK4vqOtgg/Ja9nvcH/PasR9bc8ZVz2oPdEe7Hy
-	 59vvmdlcjsf7QptfZ1Ov1y2nyLBq6+Na9l97nD8bSvNfk8mdSCKFuvlx9h2BOd7tzKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796966036;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ZiScY1v4RcJFerxD72+GypJ26g/G1XGbZI8rdyBWCWY=;
+	b=ftdwNCc5NLjNkiy76iqq16Y+9ig8OkLz/5bxjTvHf9Ot1Kdv531WO+iBMgW00fvqWDM2
+	 W49aAGFqkuTQpYGq+0Tf2o/2IbpfMCxTI9qBvBG30yczpW/oA5PlJ2l1qSpIgjhOfH1hX
+	 F5GTK7OHkzP3YnqxUd/9p1InsnFsNGytlblO9XJH2fcgUKADBC7h7MF2wGW6Zevf0y+SV
+	 e2DysJ2tpM5xbiWfPJbDBoxDz5c9kscwMTH40uyWfs+MBG3QjWx/QFvRLuO1Aso9Y3KGI
+	 9A8YKEMCT+/FAUAAuQbk1WBueDN/6V3wEuiS+T19u596RfwlE2iNzFh1SpZJxc8nuBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhoSgLKC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XeVk+37J;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A76E2606A325
-	for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 05:12:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90329606A31A
+	for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 05:13:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90329606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhoSgLKC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 689CC1F00A04;
-	Fri, 11 Dec 2026 05:12:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796965925;
-	bh=PzE5ARsrBoioZ3HrcnwcPdNj20No0hYrWd2ONRYrgk0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RhoSgLKCi/GM5sISZHhPoOB0azhIxfESaxjjd4J/WN7CxTZdca1Zju/sXG7RgNruq
-	 Zb0Y5RNi2IsXFkr4hxoEsQf4TiF+jPEvDUQPsz7SwtMIymEmtHCPRolDzv9A73sbR/
-	 gMlTkBmrsKamxTdjJtxhOkTX9EyPTIGUzJqn+JVUvigBpmrM5NXnTOoCKqYZzjQPF2
-	 cffSrAvfNN/kXGFaZgcEb/YJhRjezt3tyBYIVrtnUZJHOnyUDaZsWyA8iRoQe2yIh0
-	 gEjTDPc9RHUWw+L4U7WNckJhqvWbIt6Fb2ZjO2a9RcngL7Vf8mil6nK+Ea+1T9YZ1f
-	 3zdFyGrIWp6Iw==
-Message-ID: <sashiko-outbox-262597@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1] perf record: Don't request a callchain for user-only
- LBR call graphs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andi Kleen" <ak@linux.intel.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261211045449.2690082-1-ak@linux.intel.com>
-References: <20261211045449.2690082-1-ak@linux.intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XeVk+37J
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796966036; x=1828502036;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=ZiScY1v4RcJFerxD72+GypJ26g/G1XGbZI8rdyBWCWY=;
+  b=XeVk+37JuAtSceLcBOYdBRgNObxjexXBswMoXOdDgW98HbeYzY4mJgdN
+   n8QnAMeEXS0HJ5escfK7QSXP87Om/sh22A8fN9tuWlB8bZmIf+PLAzd9a
+   teq6S2mQ0pxwhK8ZTcN9IYgri0z+hi9nzkGGK12qlpZml23bjP7CaQWAX
+   WLM5hl7vxsfLe8h0TY32SUPOzRR2kQvFABzcm/k33HYsW5+S1tTVNILok
+   N5I16HwEtr/D4YE4zJvxPA1gDjDC1tPLyC3fv7YK27bbMnbHpg72Q8lqK
+   HzjgHZffUHnaCxcP/w84yG4bBZsbklRHXTOWGzW4nbEDZFKba3w3jnsjw
+   w==;
+X-CSE-ConnectionGUID: vsuFDgdeRbi6Yn4t0kdY5Q==
+X-CSE-MsgGUID: zKrxO/I4QCSPTEttvPCyvQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6055636"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="6055636"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 21:13:55 -0800
+X-CSE-ConnectionGUID: R3Xx/2lMQx+EwJtB2cv5fw==
+X-CSE-MsgGUID: CBaGqiLgSs+VSbMxUV6McA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15655248"
+Received: from tassilo.jf.intel.com ([10.54.38.190])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 21:13:55 -0800
+From: Andi Kleen <ak@linux.intel.com>
+To: acme@kernel.org
+Cc: namhyung@kernel.org,
+	linux-perf-users@vger.kernel.org,
+	Andi Kleen <ak@kernel.org>
+Subject: [PATCH v1 1/2] perf script: Move grab_bb() and perf_insn__fprintf_asm() to util/print_insn.c
+Date: Thu, 10 Dec 2026 21:13:49 -0800
+Message-ID: <20261211051350.2708575-1-ak@linux.intel.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,318 +78,249 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 05:12:05 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issues to consider:
-- [Medium] perf: NULL callchain dereference in callchain__printf() via
-  dump_sample()
-- [Medium] perf: opts->all_user in evsel__config() strips CALLCHAIN too
-  broadly
-- [Medium] perf: synthetic callchain causes data-convert-json to emit
-  empty arrays
-- [Medium] perf: stale TLS callchain cursor reused when branch_stack->nr
-  is 0
-- [Medium] perf: intel_pt_do_synth_pebs_sample() drops callchains and
-  crashes on -D
-- [Medium] perf: evsel__lbr_callstack_without_callchain() misclassifies
-  -j u,stack
-- [Medium] perf: evsel__fallback() leaves PERF_SAMPLE_CALLCHAIN set for
-  user-only LBR
-- [Low] perf: stale synth_sample_type after evsel__reset_callgraph() and
-  resets
-- [Low] perf test: unconditional head on missing file in
-  lbr_user_callgraph_test()
---
+From: Andi Kleen <ak@kernel.org>
 
-commit f0d5484894d6de71f7ff9be1f3af47c858c9bf8e
-Author: Andi Kleen <ak@kernel.org>
+Move MAXBB and grab_bb() out of builtin-script.c into util/print_insn.{h,c},
+and extract the common disassembly/dump_insn fallback from any_dump_insn()
+into perf_insn__fprintf_asm().
 
-perf record: Don't request a callchain for user-only LBR call graphs
+Also guard against end < start in grab_bb() so callers do not wrap the
+unsigned length subtraction.
 
-This commit stops requesting PERF_SAMPLE_CALLCHAIN for user-only
---call-graph lbr events so large PEBS can remain enabled, and synthesizes
-a one-entry PERF_CONTEXT_USER callchain when parsing samples so perf
-report and perf script still reconstruct user stacks from the LBR.
+This allows perf diff --stream --asm to share the basic-block fetch and
+disassembly code with perf script -F +brstackinsn.
 
-> diff --git a/tools/perf/tests/shell/record_lbr.sh b/tools/perf/tests/shel=
-l/record_lbr.sh
-> index 6b6af59db8713..afc4021478e92 100755
-> --- a/tools/perf/tests/shell/record_lbr.sh
-> +++ b/tools/perf/tests/shell/record_lbr.sh
-> @@ -69,6 +69,47 @@ lbr_callgraph_test() {
->    echo "$test [Success]"
->  }
-> =20
-> +# A user-only event records only the LBR call stack (no kernel callchain=
-);
-> +# the callchain must still be reconstructed: test_loop is called from th=
-func.
-> +check_lbr_user_callgraph() {
-> +  # Verify PERF_SAMPLE_CALLCHAIN (0x20) is not set in the recorded sampl=
-e_type
-> +  if perf evlist -v -i "${perfdata}" 2>&1 | grep -q 'CALLCHAIN'
-> +  then
-> +    return 1
-> +  fi
-> +  perf report --stdio -i "${perfdata}" > "${perfdata}".txt 2>&1 || retur=
-n 1
+Signed-off-by: Andi Kleen <ak@kernel.org>
+---
+ tools/perf/builtin-script.c  | 77 +--------------------------------
+ tools/perf/util/print_insn.c | 82 ++++++++++++++++++++++++++++++++++++
+ tools/perf/util/print_insn.h |  7 +++
+ 3 files changed, 91 insertions(+), 75 deletions(-)
 
-[ ... ]
+diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
+index 88aaf9cfd132..4bda08945354 100644
+--- a/tools/perf/builtin-script.c
++++ b/tools/perf/builtin-script.c
+@@ -1175,72 +1175,6 @@ static int perf_sample__fprintf_brstackoff(struct perf_sample *sample,
+ 
+ 	return printed;
+ }
+-#define MAXBB 16384UL
+-
+-static int grab_bb(u8 *buffer, u64 start, u64 end,
+-		    struct machine *machine, struct thread *thread,
+-		    bool *is64bit, u8 *cpumode, bool last)
+-{
+-	long offset, len;
+-	struct addr_location al;
+-	bool kernel;
+-	struct dso *dso;
+-	int ret = 0;
+-
+-	if (!start || !end)
+-		return 0;
+-
+-	kernel = machine__kernel_ip(machine, start);
+-	if (kernel)
+-		*cpumode = PERF_RECORD_MISC_KERNEL;
+-	else
+-		*cpumode = PERF_RECORD_MISC_USER;
+-
+-	/*
+-	 * Block overlaps between kernel and user.
+-	 * This can happen due to ring filtering
+-	 * On Intel CPUs the entry into the kernel is filtered,
+-	 * but the exit is not. Let the caller patch it up.
+-	 */
+-	if (kernel != machine__kernel_ip(machine, end)) {
+-		pr_debug("\tblock %" PRIx64 "-%" PRIx64 " transfers between kernel and user\n", start, end);
+-		return -ENXIO;
+-	}
+-
+-	if (end - start > MAXBB - MAXINSN) {
+-		if (last)
+-			pr_debug("\tbrstack does not reach to final jump (%" PRIx64 "-%" PRIx64 ")\n", start, end);
+-		else
+-			pr_debug("\tblock %" PRIx64 "-%" PRIx64 " (%" PRIu64 ") too long to dump\n", start, end, end - start);
+-		return 0;
+-	}
+-
+-	addr_location__init(&al);
+-	if (!thread__find_map(thread, *cpumode, start, &al) || (dso = map__dso(al.map)) == NULL) {
+-		pr_debug("\tcannot resolve %" PRIx64 "-%" PRIx64 "\n", start, end);
+-		goto out;
+-	}
+-	if (dso__data(dso)->status == DSO_DATA_STATUS_ERROR) {
+-		pr_debug("\tcannot resolve %" PRIx64 "-%" PRIx64 "\n", start, end);
+-		goto out;
+-	}
+-
+-	/* Load maps to ensure dso->is_64_bit has been updated */
+-	map__load(al.map);
+-
+-	offset = map__map_ip(al.map, start);
+-	len = dso__data_read_offset(dso, machine, offset, (u8 *)buffer,
+-				    end - start + MAXINSN);
+-
+-	*is64bit = dso__is_64_bit(dso);
+-	if (len <= 0)
+-		pr_debug("\tcannot fetch code for block at %" PRIx64 "-%" PRIx64 "\n",
+-			start, end);
+-	ret = len;
+-out:
+-	addr_location__exit(&al);
+-	return ret;
+-}
+ 
+ static int map__fprintf_srccode(struct map *map, u64 addr, FILE *fp, struct srccode_state *state)
+ {
+@@ -1308,15 +1242,8 @@ static int any_dump_insn(struct evsel *evsel __maybe_unused,
+ 			 u8 *inbuf, int inlen, int *lenp,
+ 			 FILE *fp)
+ {
+-	if (PRINT_FIELD(BRSTACKDISASM)) {
+-		int printed = fprintf_insn_asm(x->machine, x->thread, x->cpumode, x->is64bit,
+-					       (uint8_t *)inbuf, inlen, ip, lenp,
+-					       PRINT_INSN_IMM_HEX, fp);
+-
+-		if (printed > 0)
+-			return printed;
+-	}
+-	return fprintf(fp, "%s", dump_insn(x, ip, inbuf, inlen, lenp));
++	return perf_insn__fprintf_asm(x, ip, inbuf, inlen, lenp,
++				      PRINT_FIELD(BRSTACKDISASM), fp);
+ }
+ 
+ static int add_padding(FILE *fp, int printed, int padding)
+diff --git a/tools/perf/util/print_insn.c b/tools/perf/util/print_insn.c
+index 4068436f26ea..fd492dcb689f 100644
+--- a/tools/perf/util/print_insn.c
++++ b/tools/perf/util/print_insn.c
+@@ -6,12 +6,14 @@
+  */
+ #include "print_insn.h"
+ 
++#include <errno.h>
+ #include <inttypes.h>
+ #include <stdbool.h>
+ #include <string.h>
+ 
+ #include <dwarf-regs.h>
+ 
++#include "addr_location.h"
+ #include "capstone.h"
+ #include "debug.h"
+ #include "dso.h"
+@@ -70,3 +72,83 @@ size_t sample__fprintf_insn_asm(struct perf_sample *sample, struct thread *threa
+ 
+ 	return printed;
+ }
++
++int grab_bb(u8 *buffer, u64 start, u64 end,
++	    struct machine *machine, struct thread *thread,
++	    bool *is64bit, u8 *cpumode, bool last)
++{
++	long offset, len;
++	struct addr_location al;
++	bool kernel;
++	struct dso *dso;
++	int ret = 0;
++
++	if (!start || !end)
++		return 0;
++
++	kernel = machine__kernel_ip(machine, start);
++	if (kernel)
++		*cpumode = PERF_RECORD_MISC_KERNEL;
++	else
++		*cpumode = PERF_RECORD_MISC_USER;
++
++	/*
++	 * Block overlaps between kernel and user.
++	 * This can happen due to ring filtering
++	 * On Intel CPUs the entry into the kernel is filtered,
++	 * but the exit is not. Let the caller patch it up.
++	 */
++	if (kernel != machine__kernel_ip(machine, end)) {
++		pr_debug("\tblock %" PRIx64 "-%" PRIx64 " transfers between kernel and user\n", start, end);
++		return -ENXIO;
++	}
++
++	if (end < start || end - start > MAXBB - MAXINSN) {
++		if (last)
++			pr_debug("\tbrstack does not reach to final jump (%" PRIx64 "-%" PRIx64 ")\n", start, end);
++		else
++			pr_debug("\tblock %" PRIx64 "-%" PRIx64 " (%" PRIu64 ") too long to dump\n", start, end, end - start);
++		return 0;
++	}
++
++	addr_location__init(&al);
++	if (!thread__find_map(thread, *cpumode, start, &al) || (dso = map__dso(al.map)) == NULL) {
++		pr_debug("\tcannot resolve %" PRIx64 "-%" PRIx64 "\n", start, end);
++		goto out;
++	}
++	if (dso__data(dso)->status == DSO_DATA_STATUS_ERROR) {
++		pr_debug("\tcannot resolve %" PRIx64 "-%" PRIx64 "\n", start, end);
++		goto out;
++	}
++
++	/* Load maps to ensure dso->is_64_bit has been updated */
++	map__load(al.map);
++
++	offset = map__map_ip(al.map, start);
++	len = dso__data_read_offset(dso, machine, offset, (u8 *)buffer,
++				    end - start + MAXINSN);
++
++	*is64bit = dso__is_64_bit(dso);
++	if (len <= 0)
++		pr_debug("\tcannot fetch code for block at %" PRIx64 "-%" PRIx64 "\n",
++			start, end);
++	ret = len;
++out:
++	addr_location__exit(&al);
++	return ret;
++}
++
++int perf_insn__fprintf_asm(struct perf_insn *x, uint64_t ip,
++			   u8 *inbuf, int inlen, int *lenp,
++			   bool disasm, FILE *fp)
++{
++	if (disasm) {
++		int printed = fprintf_insn_asm(x->machine, x->thread, x->cpumode, x->is64bit,
++					       (uint8_t *)inbuf, inlen, ip, lenp,
++					       PRINT_INSN_IMM_HEX, fp);
++
++		if (printed > 0)
++			return printed;
++	}
++	return fprintf(fp, "%s", dump_insn(x, ip, inbuf, inlen, lenp));
++}
+diff --git a/tools/perf/util/print_insn.h b/tools/perf/util/print_insn.h
+index 3de9438af9cd..cde3ca65456b 100644
+--- a/tools/perf/util/print_insn.h
++++ b/tools/perf/util/print_insn.h
+@@ -15,6 +15,7 @@ struct perf_sample;
+ struct thread;
+ 
+ #define PRINT_INSN_IMM_HEX		(1<<0)
++#define MAXBB				16384UL
+ 
+ size_t sample__fprintf_insn_asm(struct perf_sample *sample, struct thread *thread,
+ 				struct machine *machine, FILE *fp, struct addr_location *al);
+@@ -22,5 +23,11 @@ size_t sample__fprintf_insn_raw(struct perf_sample *sample, FILE *fp);
+ ssize_t fprintf_insn_asm(struct machine *machine, struct thread *thread, u8 cpumode,
+ 			 bool is64bit, const uint8_t *code, size_t code_size,
+ 			 uint64_t ip, int *lenp, int print_opts, FILE *fp);
++int grab_bb(u8 *buffer, u64 start, u64 end,
++	    struct machine *machine, struct thread *thread,
++	    bool *is64bit, u8 *cpumode, bool last);
++int perf_insn__fprintf_asm(struct perf_insn *x, uint64_t ip,
++			   u8 *inbuf, int inlen, int *lenp,
++			   bool disasm, FILE *fp);
+ 
+ #endif /* PERF_PRINT_INSN_H */
+-- 
+2.56.0
 
-> +  elif [ $ret -eq 1 ]; then
-> +    head -40 "${perfdata}".txt
-> +    echo "$test [Failed missing callchain]"
-> +    err=3D1
-> +    return
-> +  fi
-
-[Severity: Low]
-Can head -40 fail and abort the rest of record_lbr.sh when the CALLCHAIN
-check fails?
-
-check_lbr_user_callgraph() returns 1 before creating ${perfdata}.txt, and
-lbr_user_callgraph_test() re-enables set -e before running head.  If
-${perfdata}.txt does not exist (for example if lbr_callgraph_test()
-skipped), head exits non-zero and aborts the remaining LBR tests; if it
-exists from the earlier test, it prints stale output.
-
-> diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
-> index d060fca8090f6..00cd9b3e95761 100644
-> --- a/tools/perf/util/evsel.c
-> +++ b/tools/perf/util/evsel.c
-> @@ -467,6 +467,8 @@ static void evsel__init(struct evsel *evsel,
->  	perf_evsel__object.init(evsel);
->  	evsel->sample_size =3D __evsel__sample_size(attr->sample_type);
->  	evsel__calc_id_pos(evsel);
-> +	if (evsel__lbr_callstack_without_callchain(evsel))
-> +		evsel->synth_sample_type |=3D PERF_SAMPLE_CALLCHAIN;
-
-[Severity: Medium]
-Can setting PERF_SAMPLE_CALLCHAIN in synth_sample_type unconditionally
-here cause a NULL pointer dereference in dump_sample()?
-
-evsel__has_callchain() now returns true for every sample of this evsel,
-while __evsel__parse_sample() leaves data->callchain as NULL whenever
-data->branch_stack->nr =3D=3D 0 (such as at thread start or after all calls
-return).  Under perf report -D, dump_sample() checks only
-evsel__has_callchain(evsel) and calls callchain__printf() ->
-callchain__lbr_callstack_printf(), both of which dereference
-sample->callchain->nr unconditionally and crash with SIGSEGV.
-
-[ ... ]
-
-> @@ -1120,6 +1122,19 @@ static void __evsel__config_callchain(struct evsel=
- *evsel, const struct record_o
->  							PERF_SAMPLE_BRANCH_NO_CYCLES |
->  							PERF_SAMPLE_BRANCH_NO_FLAGS |
->  							PERF_SAMPLE_BRANCH_HW_INDEX;
-> +				/*
-> +				 * For a user-only event the callchain is built from
-> +				 * the sample IP and the LBR call stack (see
-> +				 * resolve_lbr_callchain_sample()); a kernel callchain
-> +				 * would only add the frame-pointer user stack that is
-> +				 * discarded, and it prevents large PEBS, forcing a PMI
-> +				 * per sample. Request only the branch stack unless
-> +				 * user callchains are excluded.
-> +				 */
-> +				if (attr->exclude_kernel && !attr->exclude_callchain_user) {
-> +					evsel__reset_sample_bit(evsel, CALLCHAIN);
-> +					evsel->synth_sample_type |=3D PERF_SAMPLE_CALLCHAIN;
-> +				}
-
-[Severity: Low]
-Should PERF_SAMPLE_CALLCHAIN also be cleared from synth_sample_type when
-callgraphs or branch stacks are later disabled?
-
-Later in evsel__config(), evsel__reset_callgraph() (for per-event
-call-graph=3Dno), EVSEL__CONFIG_TERM_BRANCH (branch_type=3Dno), and the
-dummy/offcpu event fixups clear BRANCH_STACK without clearing
-evsel->synth_sample_type.  Live tools such as perf top and perf trace
-then still observe evsel__has_callchain(evsel) as true even after
-callchain collection was disabled.
-
-[ ... ]
-
-> @@ -1815,11 +1830,23 @@ void evsel__config(struct evsel *evsel, const str=
-uct record_opts *opts,
->  	if (opts->all_user) {
->  		attr->exclude_kernel =3D 1;
->  		attr->exclude_user   =3D 0;
-> +		if ((attr->sample_type & PERF_SAMPLE_BRANCH_STACK) &&
-> +		    (attr->branch_sample_type & PERF_SAMPLE_BRANCH_CALL_STACK) &&
-> +		    !attr->exclude_callchain_user) {
-> +			evsel__reset_sample_bit(evsel, CALLCHAIN);
-> +			evsel->synth_sample_type |=3D PERF_SAMPLE_CALLCHAIN;
-> +		}
->  	}
-
-[Severity: Medium]
-Is this check too broad compared to
-evsel__lbr_callstack_without_callchain()?
-
-It resets PERF_SAMPLE_CALLCHAIN without verifying that
-PERF_SAMPLE_CALLCHAIN was set, PERF_SAMPLE_BRANCH_USER is set, and
-PERF_SAMPLE_BRANCH_KERNEL | PERF_SAMPLE_BRANCH_HV are clear.  With
-perf record --all-user -g -j stack, this strips PERF_SAMPLE_CALLCHAIN at
-record time, and on readback evsel__lbr_callstack_without_callchain()
-returns false because PERF_SAMPLE_BRANCH_USER is unset, silently losing
-all callchains.
-
-Without -g or --call-graph, --all-user -j stack also spuriously sets
-PERF_SAMPLE_CALLCHAIN in synth_sample_type even though no callgraph was
-requested.
-
->  	if (opts->all_kernel) {
->  		attr->exclude_kernel =3D 0;
->  		attr->exclude_user   =3D 1;
-> +		if ((attr->sample_type & PERF_SAMPLE_BRANCH_STACK) &&
-> +		    (attr->branch_sample_type & PERF_SAMPLE_BRANCH_CALL_STACK) &&
-> +		    (evsel->synth_sample_type & PERF_SAMPLE_CALLCHAIN)) {
-> +			evsel__set_sample_bit(evsel, CALLCHAIN);
-> +			evsel->synth_sample_type &=3D ~PERF_SAMPLE_CALLCHAIN;
-> +		}
->  	}
-
-[Severity: Medium]
-Does evsel__fallback() need the same handling when it switches an event
-to exclude_kernel =3D 1?
-
-When evsel__open() fails with EACCES under perf_event_paranoid >=3D 2,
-evsel__fallback() sets exclude_kernel =3D 1 after evsel__config() without
-clearing PERF_SAMPLE_CALLCHAIN or updating synth_sample_type.  On a
-fixed-period PEBS event with --user-callchains, the retry succeeds with
-PERF_SAMPLE_CALLCHAIN still set, disabling PERF_X86_EVENT_LARGE_PEBS and
-defeating the optimization; without --user-callchains, the retry fails
-again with EACCES because perf_event_open() still sees
-PERF_SAMPLE_CALLCHAIN with !exclude_callchain_kernel.
-
-If a subsequent fallback to cpu-clock or task-clock clears
-exclude_kernel, PERF_SAMPLE_CALLCHAIN would correspondingly need to be
-restored as done for opts->all_kernel.
-
-[ ... ]
-
-> @@ -3719,6 +3746,22 @@ int __evsel__parse_sample(struct evsel *evsel, uni=
-on perf_event *event,
->  			OVERFLOW_CHECK(array, sz, max_size);
->  			array =3D (void *)array + sz;
->  		}
-> +
-> +		/*
-> +		 * A user-only LBR call stack recorded without a callchain: give
-> +		 * the sample a user-context callchain so that
-> +		 * resolve_lbr_callchain_sample() builds the stack from the IP
-> +		 * and the LBR entries, as when a callchain was recorded.
-> +		 */
-> +		if (evsel__lbr_callstack_without_callchain(evsel) &&
-> +		    data->branch_stack->nr > 0) {
-
-[Severity: Medium]
-Can leaving data->callchain NULL when branch_stack->nr =3D=3D 0 reuse a sta=
-le
-callchain cursor in perf report?
-
-When a sample with branch_stack->nr =3D=3D 0 follows one with
-branch_stack->nr > 0, sample__resolve_callchain() returns early on
-sample->callchain =3D=3D NULL without resetting the TLS cursor, and
-iter_finish_cumulative_entry() did not reset it after the previous
-sample.  In perf report's default cumulative mode (--children),
-iter_prepare_cumulative_entry() then rewinds that stale cursor and
-credits the new sample's period to the previous sample's callers.
-
-> +			static struct {
-> +				u64 nr;
-> +				u64 ips[1];
-> +			} user_callchain =3D { .nr =3D 1, .ips =3D { PERF_CONTEXT_USER } };
-> +
-> +			data->callchain =3D (struct ip_callchain *)&user_callchain;
-> +		}
-
-[Severity: Medium]
-Does this synthetic PERF_CONTEXT_USER-only callchain break perf data
-convert --to-json?
-
-process_sample_event() in tools/perf/util/data-convert-json.c walks
-sample->callchain directly without calling thread__resolve_callchain().
-Because sample->callchain is non-NULL, it skips the fallback branch that
-outputs sample->ip, ignores PERF_CONTEXT_USER (ip >=3D PERF_CONTEXT_MAX),
-and emits an empty "callchain": [] array for every sample with
-branch_stack->nr > 0.
-
-> diff --git a/tools/perf/util/evsel.h b/tools/perf/util/evsel.h
-> index 53f3641b66e18..58f5e193073b1 100644
-> --- a/tools/perf/util/evsel.h
-> +++ b/tools/perf/util/evsel.h
-> @@ -559,6 +559,25 @@ static inline bool evsel__has_branch_callstack(const=
- struct evsel *evsel)
->  	return evsel->core.attr.branch_sample_type & PERF_SAMPLE_BRANCH_CALL_ST=
-ACK;
->  }
-> =20
-> +/*
-> + * perf record --call-graph lbr on a user-only event records the LBR call
-> + * stack without PERF_SAMPLE_CALLCHAIN, so that large PEBS stays enabled=
-; the
-> + * callchain is synthesized from the sample IP and the LBR when parsing.
-> + */
-> +static inline bool evsel__lbr_callstack_without_callchain(const struct e=
-vsel *evsel)
-> +{
-> +	const struct perf_event_attr *attr =3D &evsel->core.attr;
-> +
-> +	return (attr->sample_type & PERF_SAMPLE_BRANCH_STACK) &&
-> +	       !(attr->sample_type & PERF_SAMPLE_CALLCHAIN) &&
-> +	       (attr->branch_sample_type & PERF_SAMPLE_BRANCH_CALL_STACK) &&
-> +	       (attr->branch_sample_type & PERF_SAMPLE_BRANCH_USER) &&
-> +	       !(attr->branch_sample_type & (PERF_SAMPLE_BRANCH_KERNEL |
-> +					     PERF_SAMPLE_BRANCH_HV)) &&
-> +	       attr->exclude_kernel &&
-> +	       !attr->exclude_callchain_user;
-> +}
-
-[Severity: Medium]
-Can evsel__lbr_callstack_without_callchain() misclassify explicit
-branch-only -j u,stack recordings as callgraphs?
-
-A file recorded with perf record -e cycles:u -j u,stack (without -g or
---call-graph) matches every condition here, so evsel__init() sets
-PERF_SAMPLE_CALLCHAIN in synth_sample_type.  That causes perf script
-(setup_output_fields()) to switch from single-line output to multi-line
-callchain output and perf report (report__setup_sample_type()) to enable
-callchain mode even though callgraphs were never requested.
-
-> diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
-> index 8c21c9f52d572..f359e6bb746d5 100644
-> --- a/tools/perf/util/intel-pt.c
-> +++ b/tools/perf/util/intel-pt.c
-> @@ -2580,7 +2580,9 @@ static int intel_pt_do_synth_pebs_sample(struct int=
-el_pt_queue *ptq, struct evse
->  	}
-> =20
->  	ret =3D intel_pt_deliver_synth_event(pt, event, &sample,
-> -					   sample_type | evsel->synth_sample_type);
-> +					   sample_type |
-> +					   (sample.callchain ? evsel->synth_sample_type :
-> +					    (evsel->synth_sample_type & ~PERF_SAMPLE_CALLCHAIN)));
->  	perf_sample__exit(&sample);
->  	return ret;
->  }
-
-[Severity: Medium]
-Does masking PERF_SAMPLE_CALLCHAIN only in the type argument still drop
-LBR callchains and crash under -D for PEBS-via-PT events?
-
-Earlier in intel_pt_do_synth_pebs_sample(), sample.callchain is only
-populated when sample_type & PERF_SAMPLE_CALLCHAIN is set, so it remains
-NULL for user-only LBR callstack events even though sample.branch_stack
-is filled in.  Because intel_pt_deliver_synth_event() delivers &sample
-directly via perf_session__deliver_synth_event() without running
-__evsel__parse_sample(), thread__resolve_callchain_sample() skips
-resolve_lbr_callchain_sample() and drops all LBR callchains, while under
--D dump_sample() still sees evsel__has_callchain(evsel) via
-evsel->synth_sample_type and crashes with SIGSEGV in callchain__printf().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211045449.2690=
-082-1-ak@linux.intel.com?part=3D1
