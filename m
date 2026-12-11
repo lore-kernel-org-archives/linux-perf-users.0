@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013369;
-	b=qodPor2rgp2yrJQ5d+fIWBs5dan2F88gR3T8pkPkKf+W40vhTs55j2I00RTOTB3+RBtN
-	 NX5NqM7yfLyUENTy/icofOEHCWdrXrJeoFgpQ3wRwpRxfHvPN3cpXLV0CIXIy+6eS5uY9
-	 Kl6c8b9fmobOzgNtk1WWki7HVZzPmcc7gZ60B8uKSnob6Z0WtVS2Ua7Bh7LJfxPCx0uv5
-	 uizy7M9lP92pckMompv4N4YigToSb0z8L74TsTTITQ5W9ND8wh1qhmAlheNsbpAb25IrR
-	 vriVjkwlX3qKdPXdJ2D/9WzNI+qjUsYWptwb4N3vExDDv9EZrLOo/Roisqxlfp84gMA==
+	t=1797013370;
+	b=Q65SEF+0LUGPxfF0CrGuK6G9BgWpuPiXwDyZEGVv7Zso+vukerR50YU8KGZd4nREvvBQ
+	 btjA9jQdE6aMLArEvEkJOJFcjRRVZsQp4QJTcLlorGbRCKcM5vhjyYTJKtcAABnKIW3ws
+	 lX48TMa7bzBYwqS3Jx2gM1YGX4OU1PnvIdVzZA982XjNpJdhCOwp4nJ5ejZqSJG9g1JHK
+	 5RP9SGgptrRNM7ALveRxoBtEPjibTiqEvHrRZzH0s/XLfuCf2mDJUdfpP3+KtO4D3yHSS
+	 LoH9gbG3R0WZ6GwaNjXuofiIU5fHHpYwOs3mAsBuMcjsKCumWqtjqNwI+z2GTAE+4sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013370;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=mwNqYQ7P1QXdv3h+pNID0P3brHefb4sAouzZlZl7+rk=;
-	b=XJgRtEPvpeY92o1z1cmFL29otLdV68QpmYAq8buWZPUa/8cX5aeGoxfBBV8Pi3O/ZgZa
-	 IzzxrH4iLqiGaS7fRN32tfVl3ex1e26Xs4eum1gf7cf5/aVvb/e2PR1QHNvpbGeNOl9WM
-	 HMpsAXI+iQxzohs+xqJfhbW+HmKwmAghTZ1mXACNhC+P5xLBa6J3Zow+3a0d4OsWnZcR/
-	 RZYUzMUMAQOcU/LXuH8WE3cslNk7d6Hvcu638TOIVYUiGbvfYOpJE+RP9I8vUrJcb5oZr
-	 nuXgVh68uF38dzSsZosew/VqvE8XlexImOMH71gNMBjgWLNpmVgJtm9fWk6gIKjaX7g==
+	bh=uCdvyckXulzNaJtXwZ+OpIpwvCEsre9WBMKXx3fHfOg=;
+	b=yOkzq+DEKn2uEc0iifLF4qYTl3qVChEXKKAdUbtpKyDgR3ATkuSESRykDGb6wuxkqDpG
+	 6BdotRls/ze+w6Mt/32DYi2O+fqAdERaqUhESfTNxb1XE+o41UQmoQAGKqr8yeoilSDWw
+	 IruuRJ3UaUn5B5AWyde0ES/gxCH6MK8FgTHv40/FarAp5JRgDf6zjq10nUsxGIcIzuJL5
+	 JJZNU5paVfep8jydE/1sswPByjno0VCRPDFoUBCo/eC3A2+vEezgfFITBN3E8Hti4XZ6C
+	 X3BoOpEdZ2P91XvnVhFlis21UmsyqTwqgeZlBBg/+wqmcWOqW+stzcIvTZKlHulIDrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fSPbWsN9;
-	arc=none smtp.remote-ip=209.85.210.72
-Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BU5KZWbs;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F202260A3823
-	for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 18:22:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F202260A3823
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B1D060A5BCE
+	for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 18:22:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B1D060A5BCE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fSPbWsN9
-Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-847e2926d94so2262661a34.0
-        for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 10:22:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BU5KZWbs
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4cbf700ddccso1089741b6e.0
+        for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 10:22:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797013367; x=1797618167; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797013368; x=1797618168; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mwNqYQ7P1QXdv3h+pNID0P3brHefb4sAouzZlZl7+rk=;
-        b=fSPbWsN9d4lOnYmMoGO2qA7do1HIFpudrqXg3SHgz4kY81oqFGrjC6Qf9lUlhsil+X
-         h1nNhiL1qVmL+TO48MUo1GPuUgtygkigDF1g3HeHrvZyknzaup2TOPTQWr8eQnKmnDef
-         mLfccx9hdlgzj/+nQAraP5JynCpUD4VE+nsjtWo9Ivy9YJShlxWfDQlMg4oAPaPAvkNJ
-         bVjHpW+YOdgr+dZbdCbuFZQmCqMOTfWCcUhx/KP1cH5SfQ9lmvdDjt2L7ThQ9U3PMu6e
-         jDgkhuyn3XPzC3JU7wFQCmRA77W7nP0ZbJ6v/3o7CBVqmGfmWsyRQCeaYnu9WJWtfabC
-         Sy6g==
+        bh=uCdvyckXulzNaJtXwZ+OpIpwvCEsre9WBMKXx3fHfOg=;
+        b=BU5KZWbs4nMY3QkIM3E6TRnSI+JTVvLEO/Fdc+2oJNGe3PfFuxSZighEtGlsvWGAIC
+         9UVivN84BtxICs9tU0kVFth+slIQ77XFtkFiGQcYUFVy/Xu1K16+E/Yd48X1ft9YfqAq
+         TdUqwx2mwCeP2RA1hORlB2gR5GmiZz6d+ft63ZlC5RnirY1FMx6HjlnZohutq8nJZPdC
+         s5sCYOlBtQHbkJRmUGtIR8nIwDC9aNd61PsH8Ix9op5STJlIu5902BD+tTF95mOpcc3/
+         sOPtXj2dZ0xXHeN8nKIYeUNpxCeH0S8wh4kCfXgoeuQAtSpkPfmoJ/3O7/7gqAcgUlQ5
+         lemA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797013367; x=1797618167;
+        d=1e100.net; s=20260707; t=1797013368; x=1797618168;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mwNqYQ7P1QXdv3h+pNID0P3brHefb4sAouzZlZl7+rk=;
-        b=J5seEHFDnUDiXc6eVzw4z+lMBRl/pwJII5Lb7SbTTOgk2yHrij/qlAyVD+KgGNL+Re
-         nZ/n05I77R8+vuaFGMgtR0W35Iu7v4LA3Jx51RKjMo2V3kIeOzERDM+k4lWN7JBoIusa
-         JCi5plSyLMvFqMNheB4jaRR6g+qX7H4qXjhuGmHIkFjj2fN6maQHssh7JrXnr1e+P2ch
-         j4Qmnvppf8g+JMjp1XdPfdkGEsnY3K/3bUGaiCABneNYZgeXPQnovRm4lwD8fPcZiVLl
-         zO9L9x34tiPpsQLG4EQyhznewrYUiwl3otVvHoxE/ADnSJdnY4Lj323c3vmnnB+bqpDi
-         +NkQ==
-X-Forwarded-Encrypted: i=1; AL+hErEGSJdvhWhTc4qOGzobzMewX6qGb4in8iOy2rGY8B0h5BdjkMtZ4h+IgPzKC4HfdrdIrsBQVeq0AR6Jr10Fx/ek@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Ve4q8PDB/mRnTGpyZqbC/ZldkYdC8FlyFJe3gGXYhF0SBFGhh
-	bqybNQ7AnoW1tYH1fbtZ4Tp+Um4Avcrqku+9M44XVwYiMlV+KHIXnW9QF9rjPBNBf1Bgz2MIlT4
-	5X9kNfXioMG1NukYBvyuiyQHtiw==
-X-Received: from iodf15.prod.google.com ([2002:a05:6602:62cf:b0:9c7:67b2:21c8])
+        bh=uCdvyckXulzNaJtXwZ+OpIpwvCEsre9WBMKXx3fHfOg=;
+        b=BruuNext2OUMvAiEpEd8NpWkR54Q0W4UuU0iMbLefTEcSvqL02OinBgWzFgww14PVK
+         B78bT3glHWMDMVW4ochDb7j6MvQDp2xjdiTl1PN3elWSJOzL1CW2DxCTipfL001bCzVH
+         y60cNfzjrKNIfZKyqpkg6e0FU+P2TTIBMJF7rxYPnc88LpEO3RT6jJWjK29t5sP1D37i
+         jtOI1FzoJr/9/S3ka396ONLsW0+V8UmuX8bApfn19NJN4EzANU/c/DkxZjuf+hK3fmUG
+         CKFpjDZH2tKrTO2tYvBeRJrkfoN3qfLUWqHEWEo3oDvECyn1x8cZ7vP/Xe+0tUGCfcHy
+         PcrA==
+X-Forwarded-Encrypted: i=1; AL+hErGpqKvm5HCy49VIhxG9XV0s8fERzh3zbVnuIuw6iZiDt+AC4vaYK5d8ZSxkpnY4KbJp1txngD/vfa1Tmfr6MO/0@vger.kernel.org
+X-Gm-Message-State: APuU4Z8JoCsVlhOYKUwiYJDHmj0GHzP6+oWV86PdGbF8QncWoaLkiaPy
+	4cg9zoa+G0X//dBJv3iIQi5ytyI1Yf9RYrygoY7WnRwNR3GVSIIfq+e+gvQIVbcrfmSjp+wzvQK
+	23ooDcmNK5t+DFq2/juyaFCAmhA==
+X-Received: from jagi16-n2.prod.google.com ([2002:a05:6639:50:20b0:624:4bba:8ade])
  (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:1b90:b0:573:b76a:32c8 with SMTP id 5614622812f47-57fc6335684mr3948907b6e.42.1797013366754;
- Fri, 11 Dec 2026 10:22:46 -0800 (PST)
-Date: Fri, 11 Dec 2026 18:22:14 +0000
+ 2002:a05:6808:f07:b0:57f:daa:9b70 with SMTP id 5614622812f47-57fc62bc0c5mr4102304b6e.26.1797013368337;
+ Fri, 11 Dec 2026 10:22:48 -0800 (PST)
+Date: Fri, 11 Dec 2026 18:22:16 +0000
 In-Reply-To: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211182238.2460233-8-coltonlewis@google.com>
-Subject: [PATCH v11 07/31] perf: arm_pmuv3: Move counter allocation mask to
- per-CPU struct pmu_hw_events
+Message-ID: <20261211182238.2460233-10-coltonlewis@google.com>
+Subject: [PATCH v11 09/31] perf: arm_pmuv3: Allocate counter indices from high
+ to low
 From: Colton Lewis <coltonlewis@google.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
 Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
@@ -101,176 +101,72 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
 	Colton Lewis <coltonlewis@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-In preparation for dynamic per-CPU PMU counter reservations when running
-KVM guests with a partitioned PMU, move the counter allocation mask from
-the global struct arm_pmu to per-CPU struct pmu_hw_events.
+MDCR_EL2.HPMN assigns low-index general-purpose counters (0..HPMN-1) to
+the guest and high-index counters (HPMN..N-1) to the host. Allocate host
+event counters from high index to low index to minimize collisions with
+guest counter partitions and avoid rescheduling host perf events on vCPU
+load when enough upper counters are free.
 
-Initialize cpuc->cntr_mask from the static cpu_pmu->cntr_mask during PMU
-probe and CPU hotplug startup, and update event counter allocation
-helpers (armv8pmu_get_single_idx(), armv8pmu_get_chain_idx(), and
-armv8pmu_get_event_idx()) to query the per-CPU mask.
+When allocating a 64-bit chained pair (even counter idx - 1 paired with
+odd counter idx), verify that both idx and idx - 1 are present in
+cpuc->cntr_mask so an odd HPMN boundary cannot allocate a guest-owned
+even counter as the lower half of a host chained event.
 
 Tested-by: James Clark <james.clark@linaro.org>
 Signed-off-by: Colton Lewis <coltonlewis@google.com>
 ---
- drivers/perf/arm_pmu.c       |  9 +++++++--
- drivers/perf/arm_pmuv3.c     | 28 +++++++++++++++++-----------
- include/linux/perf/arm_pmu.h |  1 +
- 3 files changed, 25 insertions(+), 13 deletions(-)
+ drivers/perf/arm_pmuv3.c | 25 ++++++++++++++++---------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/perf/arm_pmu.c b/drivers/perf/arm_pmu.c
-index 1150695653892..b1851d1c594b1 100644
---- a/drivers/perf/arm_pmu.c
-+++ b/drivers/perf/arm_pmu.c
-@@ -408,9 +408,11 @@ validate_group(struct perf_event *event)
- 
- 	/*
- 	 * Initialise the fake PMU. We only need to populate the
--	 * used_mask for the purposes of validation.
-+	 * used_mask and cntr_mask for the purposes of validation.
- 	 */
- 	memset(&fake_pmu.used_mask, 0, sizeof(fake_pmu.used_mask));
-+	bitmap_copy(fake_pmu.cntr_mask, to_arm_pmu(event->pmu)->cntr_mask,
-+		    ARMPMU_MAX_HWEVENTS);
- 
- 	if (!validate_event(event->pmu, &fake_pmu, leader))
- 		return -EINVAL;
-@@ -717,6 +719,7 @@ bool arm_pmu_irq_is_nmi(void)
- static int arm_perf_starting_cpu(unsigned int cpu, struct hlist_node *node)
- {
- 	struct arm_pmu *pmu = hlist_entry_safe(node, struct arm_pmu, node);
-+	struct pmu_hw_events *cpuc = per_cpu_ptr(pmu->hw_events, cpu);
- 	int irq;
- 
- 	if (!cpumask_test_cpu(cpu, &pmu->supported_cpus))
-@@ -724,6 +727,8 @@ static int arm_perf_starting_cpu(unsigned int cpu, struct hlist_node *node)
- 	if (pmu->reset)
- 		pmu->reset(pmu);
- 
-+	bitmap_copy(cpuc->cntr_mask, pmu->cntr_mask, ARMPMU_MAX_HWEVENTS);
-+
- 	irq = armpmu_get_cpu_irq(pmu, cpu);
- 	if (irq)
- 		per_cpu(cpu_irq_ops, cpu)->enable_pmuirq(irq);
-@@ -753,7 +758,7 @@ static void cpu_pm_pmu_setup(struct arm_pmu *armpmu, unsigned long cmd)
- 	struct perf_event *event;
- 	int idx;
- 
--	for_each_set_bit(idx, armpmu->cntr_mask, ARMPMU_MAX_HWEVENTS) {
-+	for_each_set_bit(idx, hw_events->cntr_mask, ARMPMU_MAX_HWEVENTS) {
- 		event = hw_events->events[idx];
- 		if (!event)
- 			continue;
 diff --git a/drivers/perf/arm_pmuv3.c b/drivers/perf/arm_pmuv3.c
-index 4a6c1f3bcea1f..973d4abcb3a6e 100644
+index 9ce915754b0a5..667ce27d2347c 100644
 --- a/drivers/perf/arm_pmuv3.c
 +++ b/drivers/perf/arm_pmuv3.c
-@@ -813,7 +813,7 @@ static void armv8pmu_enable_user_access(struct arm_pmu *cpu_pmu)
- 		write_pmuacr(mask);
- 	} else {
- 		/* Clear any unused counters to avoid leaking their contents */
--		for_each_andnot_bit(i, cpu_pmu->cntr_mask, cpuc->used_mask,
-+		for_each_andnot_bit(i, cpuc->cntr_mask, cpuc->used_mask,
- 				    ARMPMU_MAX_HWEVENTS) {
- 			if (i == ARMV8_PMU_CYCLE_IDX)
- 				write_pmccntr(0);
-@@ -917,7 +917,7 @@ static irqreturn_t armv8pmu_handle_irq(struct arm_pmu *cpu_pmu)
- 	 * to prevent skews in group events.
- 	 */
- 	armv8pmu_stop(cpu_pmu);
--	for_each_set_bit(idx, cpu_pmu->cntr_mask, ARMPMU_MAX_HWEVENTS) {
-+	for_each_set_bit(idx, cpuc->cntr_mask, ARMPMU_MAX_HWEVENTS) {
- 		struct perf_event *event = cpuc->events[idx];
- 		struct hw_perf_event *hwc;
- 
-@@ -953,20 +953,18 @@ static irqreturn_t armv8pmu_handle_irq(struct arm_pmu *cpu_pmu)
- 	return IRQ_HANDLED;
- }
- 
--static int armv8pmu_get_single_idx(struct pmu_hw_events *cpuc,
--				    struct arm_pmu *cpu_pmu)
-+static int armv8pmu_get_single_idx(struct pmu_hw_events *cpuc)
+@@ -957,10 +957,12 @@ static int armv8pmu_get_single_idx(struct pmu_hw_events *cpuc)
  {
  	int idx;
  
--	for_each_set_bit(idx, cpu_pmu->cntr_mask, ARMV8_PMU_MAX_GENERAL_COUNTERS) {
-+	for_each_set_bit(idx, cpuc->cntr_mask, ARMV8_PMU_MAX_GENERAL_COUNTERS) {
- 		if (!test_and_set_bit(idx, cpuc->used_mask))
+-	for_each_set_bit(idx, cpuc->cntr_mask, ARMV8_PMU_MAX_GENERAL_COUNTERS) {
+-		if (!test_and_set_bit(idx, cpuc->used_mask))
++	for (idx = ARMV8_PMU_MAX_GENERAL_COUNTERS - 1; idx >= 0; idx--) {
++		if (test_bit(idx, cpuc->cntr_mask) &&
++		    !test_and_set_bit(idx, cpuc->used_mask))
  			return idx;
  	}
++
  	return -EAGAIN;
  }
  
--static int armv8pmu_get_chain_idx(struct pmu_hw_events *cpuc,
--				   struct arm_pmu *cpu_pmu)
-+static int armv8pmu_get_chain_idx(struct pmu_hw_events *cpuc)
- {
- 	int idx;
- 
-@@ -974,7 +972,7 @@ static int armv8pmu_get_chain_idx(struct pmu_hw_events *cpuc,
+@@ -972,17 +974,22 @@ static int armv8pmu_get_chain_idx(struct pmu_hw_events *cpuc)
  	 * Chaining requires two consecutive event counters, where
  	 * the lower idx must be even.
  	 */
--	for_each_set_bit(idx, cpu_pmu->cntr_mask, ARMV8_PMU_MAX_GENERAL_COUNTERS) {
-+	for_each_set_bit(idx, cpuc->cntr_mask, ARMV8_PMU_MAX_GENERAL_COUNTERS) {
+-	for_each_set_bit(idx, cpuc->cntr_mask, ARMV8_PMU_MAX_GENERAL_COUNTERS) {
++	for (idx = ARMV8_PMU_MAX_GENERAL_COUNTERS - 1; idx >= 0; idx--) {
  		if (!(idx & 0x1))
  			continue;
- 		if (!test_and_set_bit(idx, cpuc->used_mask)) {
-@@ -1042,7 +1040,7 @@ static int armv8pmu_get_event_idx(struct pmu_hw_events *cpuc,
- 	 */
- 	if ((evtype == ARMV8_PMUV3_PERFCTR_INST_RETIRED) &&
- 	    !armv8pmu_event_get_threshold(&event->attr) &&
--	    test_bit(ARMV8_PMU_INSTR_IDX, cpu_pmu->cntr_mask) &&
-+	    test_bit(ARMV8_PMU_INSTR_IDX, cpuc->cntr_mask) &&
- 	    !armv8pmu_event_want_user_access(event)) {
- 		if (!test_and_set_bit(ARMV8_PMU_INSTR_IDX, cpuc->used_mask))
- 			return ARMV8_PMU_INSTR_IDX;
-@@ -1052,9 +1050,9 @@ static int armv8pmu_get_event_idx(struct pmu_hw_events *cpuc,
- 	 * Otherwise use events counters
- 	 */
- 	if (armv8pmu_event_is_chained(event))
--		return	armv8pmu_get_chain_idx(cpuc, cpu_pmu);
-+		return armv8pmu_get_chain_idx(cpuc);
- 	else
--		return armv8pmu_get_single_idx(cpuc, cpu_pmu);
-+		return armv8pmu_get_single_idx(cpuc);
- }
- 
- static void armv8pmu_clear_event_idx(struct pmu_hw_events *cpuc,
-@@ -1426,6 +1424,7 @@ static int armv8pmu_probe_pmu(struct arm_pmu *cpu_pmu)
- 		.present = false,
- 	};
- 	int ret;
-+	int cpu;
- 
- 	ret = smp_call_function_any(&cpu_pmu->supported_cpus,
- 				    __armv8pmu_probe_pmu,
-@@ -1441,6 +1440,13 @@ static int armv8pmu_probe_pmu(struct arm_pmu *cpu_pmu)
- 		if (ret)
- 			return ret;
+-		if (!test_and_set_bit(idx, cpuc->used_mask)) {
+-			/* Check if the preceding even counter is available */
+-			if (!test_and_set_bit(idx - 1, cpuc->used_mask))
+-				return idx;
+-			/* Release the Odd counter */
+-			clear_bit(idx, cpuc->used_mask);
++
++		if (test_bit(idx, cpuc->cntr_mask) &&
++		    test_bit(idx - 1, cpuc->cntr_mask)) {
++			if (!test_and_set_bit(idx, cpuc->used_mask)) {
++				/* Check if the preceding even counter is available */
++				if (!test_and_set_bit(idx - 1, cpuc->used_mask))
++					return idx;
++				/* Release the Odd counter */
++				clear_bit(idx, cpuc->used_mask);
++			}
+ 		}
  	}
 +
-+	for_each_possible_cpu(cpu) {
-+		struct pmu_hw_events *cpuc = per_cpu_ptr(cpu_pmu->hw_events, cpu);
-+
-+		bitmap_copy(cpuc->cntr_mask, cpu_pmu->cntr_mask, ARMPMU_MAX_HWEVENTS);
-+	}
-+
- 	return 0;
+ 	return -EAGAIN;
  }
  
-diff --git a/include/linux/perf/arm_pmu.h b/include/linux/perf/arm_pmu.h
-index 02d2c7f45b527..be1e345e99a77 100644
---- a/include/linux/perf/arm_pmu.h
-+++ b/include/linux/perf/arm_pmu.h
-@@ -62,6 +62,7 @@ struct pmu_hw_events {
- 	 * an event. A 0 means that the counter can be used.
- 	 */
- 	DECLARE_BITMAP(used_mask, ARMPMU_MAX_HWEVENTS);
-+	DECLARE_BITMAP(cntr_mask, ARMPMU_MAX_HWEVENTS);
- 
- 	/*
- 	 * When using percpu IRQs, we need a percpu dev_id. Place it here as we
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
