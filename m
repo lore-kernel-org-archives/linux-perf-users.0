@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001072;
-	b=0slotTq21WiK3cRnYSh+2fuKhRz0ryxj0q4hWDNx6dlTC5uWcrHyEMe5sb7JsDWd90Pf
-	 2QnQ+Fz2mXOds3gIL42rnvvmn1VaMyxKrNzw8hVBBHYRhcwiTb/7+pN65ndWtZ03u0KIf
-	 JJ3VWZcc97IUqtEU8Xfa2xLaqHbs/ZA8p7Yl0dCWpzPxqp962hIRGQwxtUlwhMiY0VROw
-	 rcO8GQ+hfIlFyRZZ9yfjGfsIeRMRehim6sb9ew/oVsrWALeFT0TBAoCGfYvJq3/sks0gG
-	 idNTEWXrx0NzQUxzMwwtVigfz4cU7BiS8GzEPsHMYSx1kebNJGwWqC4TK/hRAtK9NJA==
+	t=1797001658;
+	b=cZeP47WmDvPUAktYVY5cQKO9QPeBIl8o9LFd8R96uRuH9s8ZeQdzitzFVKktCUpCwK2i
+	 IIRA3XrRHU0Rnuei0QviMVoFxogzc19HJyIYIYnjEvfnuOuMfPl6xa5yu+Rveblxx+5zD
+	 XPITZG2vchUInzVBvWAps2MHl1fa0KevIMZ8j6Jc6rsRoFWtODEwp2SPqNqA3/+Z0zpTs
+	 BhfsAH3FMlhN13oXFYj2BnvrIj6xuTzC4/9meswMAildJ1zFL/n2betmd67+EPXJ7GHlN
+	 iidOnz8GJm7CSG//oFDJ6/rTkghBMnb9Opdljw/pCyTKvwgwDrvJPFOQFWuzA+qAN1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001072;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001658;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=bQHr3Bm45zgvk+erg6vhgeUYCh8vMjdW/ytMkyEGQi0=;
-	b=0vOjLcfNl7dT+mKK1ixd07jNpVrrZFwNY1Un/im2eaJ9SVQHoZodpLx8BpYNITCWWHpt
-	 IvrfNKTyZFaH+ChC4yTTvdVwsAl1ea+jJqGrlNa59gaGTd/8PIwCWHFwM1k+bCJWr49/3
-	 TEqresqi0xGDCtxNGahB1V5HmvPVKUUJQTnZBOVwW7qCS65WlJSv0KiI8r73OxGeWVrS3
-	 2gZKID3l0e3hm1sSlqC5AjJgKvWrf+Unh4JE9N2eHqf3Olw2NfBhXRZS2JHRQNbeC/LCu
-	 IgRQJegOkU72uPhK2t83d8JsQS/k7k6hZRCyZmlvBPbsFEX5LhraqwbKCPirXwrL1zw==
+	bh=Mvgo6dqIRbEqhog8bYZP89yzN4n5cFXhzDT76T/pEjY=;
+	b=ntTSNmbgZWE4MnaSCQQEbGVT1pf2Dxz5Xu6q04x1AaCpbfxmfrbCIH7eFRKbwHs3sRod
+	 U7GzT+KlqBnntfX6AMtpv2YikvZHZyWfXcpQbNem47w9jX3vu/aVN2HoqUAuVKKXGPn/M
+	 PkZkTSjmvvYoRt+lgcnZYE1qtVAu0bB2IEjxShNEFWJs+RyyaysgPtpztIUiiOTU3rhoc
+	 XuyVSV2tjisZLw5HctSHp3RaYt1i4v7lEOPsporzGfOZ5bSmV11FE3FpDrGB16P0l7ldz
+	 PMFBfEHIy3F9wFGoYt3pGTNrldlxqnN7Ias9+LAbdAidq5eCqzTU96ijmQIxenb3tnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=oRXbJXIZ;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=efSmb2Qz;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA00606A327
-	for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 14:57:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAA00606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55765606A327
+	for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 15:07:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55765606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=oRXbJXIZ
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso611154f8f.1
-        for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 06:57:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=efSmb2Qz
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so8910825e9.2
+        for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 07:07:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797001069; x=1797605869; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797001656; x=1797606456; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bQHr3Bm45zgvk+erg6vhgeUYCh8vMjdW/ytMkyEGQi0=;
-        b=oRXbJXIZdmCRQ5Z3dTEixSYTBDJtFixtrnexzQ+/edmgRa6gjczQ3K155LvIIuCM+J
-         69u/vNj0+I2CcDNNoAKL/+tRGCRj7buLFNAUYSjZmdUbnKzmA+y+54xQmpst8UrywTLx
-         MxJwqNcq9HowdItxONKQzS2BErZvEfdE8bSpEXIkvnn1qv4Ns14EeuZtyc3fuCu0rjG3
-         tM6EDXvtlsPjSANu99mZZgYP8ArcPcJPRozGIrblFE8XEdl5NiJVUi8dEcJqRZVeZkpA
-         T0wf9l59mLY8xuSO5iPsqW2FI7wcYAMaGrmxYDh0Lbw85SezxC7GdKow4w1q8c11U1Ew
-         QvMA==
+        bh=Mvgo6dqIRbEqhog8bYZP89yzN4n5cFXhzDT76T/pEjY=;
+        b=efSmb2Qzy3cMJkttL+QSgoxgd1RH4H3TglR0oNoUJgtCy4D3Rx79ilDwAD9241Er5w
+         tKOpxgKgYWnEeWswCgbEMbV4mWf/7AyFH/tq7tuKmfS5BTjJzNlSvZ7YgrsKOrBR4jua
+         YdrBx2B/OTz2Kj9kkqhsx/6ygtatPIjTFw1dlHcx/aR5FEO0o2gBCgOQ2uVvCQEG/G7c
+         6F4N/VM/gczbpZDz/eBCJWsmSKjMPdSpcWV3PxmNOy/lN3ruTAVeT/67ezLwZN4XsXQh
+         gAnj4mdOAKYHvUuQc6mclptKeIKUIiE+DAjGptZKpcetoGsoi4A/hCLuPag3rkYCNi5J
+         pZJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797001069; x=1797605869;
+        d=1e100.net; s=20260707; t=1797001656; x=1797606456;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bQHr3Bm45zgvk+erg6vhgeUYCh8vMjdW/ytMkyEGQi0=;
-        b=gjUNzRnkUCuPMNpc7q5rAAn6TUQR5xiVSYkPzvA7GIWH5KpHZwr3oXN41zormHcL7c
-         7qI9Qx+laVX97uCM7wdvgNfDV5RoMJdzqKUGCPONydDwOO+HmsNZALWVl6jpXzkS09MJ
-         hkVUR+EvcRSt60uF2boasYKsJudtoZ4fJ0HqK0rt+bHiLfI5H195sfOQo6IT8jvuXC2e
-         ucRIuxhZmVgRoNa6lOLgIrm1NeQucp97E7jkqgoEhgFWTtQYcagolhPXZPvpEbcMAc/f
-         hirqa0nHH3OcGZABJuQlE4nUSUSpLZPFzQziO9nzHWVS/4muipRJ4aUVPaYgd0eTN1Y6
-         lJbw==
-X-Forwarded-Encrypted: i=1; AL+hErEiDM8ckAUJSSyFSPAkbreVKQ9TUZXAIEOdjwTrYnD5lo5roSR4B7rr5diiQzT3Qqxiv+CwMZDp/rFmCsw6ICI6@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQ0aW7RX7U+W5U3qkTQt2CD7NQia1aUXGq2XO5mimLkVqJOIwL
-	3hyA52CQKNxEgXJmMb3ALI+mzzGeADKzwAYX6NZdvE1th0JnWv5Jfzo4s75/vCP5Qfo=
-X-Gm-Gg: AZFdTZfAgMHgmaRjWfRS7U0xFUVoE4jcphcc1TOEYKo8Y8XnaSZwRSA/SdIkbqyJ7wf
-	MGllalLlGSo0TTxHnMxSjGjcqTTafPtqsZp9vKKiiNMZsSDVErY+ITqk84gUUmUXW8prASdwdmM
-	N3tHMzKG9Il3YMzQkFPZSSBORa+mL5IDjn9uNQvjXNN/xCet+MTAaciE1k2ZvE7eo3h6J4K2Y+V
-	+EuN4SNZZTWzCKG1A8IY14IwYeAVSRNhXQKY6Oaz0Vv6aTGwucRDx6wOnyu5JoMoZizmb4v3OuQ
-	9hU8McWa/0dl+IVmGNIVtPQbyTC3FsA5kjY+IARUR81j+oKDBKqZAgztb6rMTtBbyoVNhPVrN0Q
-	Zcu9Do6gesSuGLBLM1Sztcgx+8GGPskcWeYkaSbe6GQaKeMX+wrLPhWOwtsVnGohQS15APXi0Xp
-	yBDVkAsLApOgaFmB0tejLhMRoYtSexi4l26v6/A7Q7lCimcR1taWnnal0iPjiqb21OGtz+9Yb/A
-	9U/qbfIdnkDDM6Jra8CsrxlIul2hyb+nHZL+oaTHV9NCdSvjB3AG9n27LlIL8NtnF9maeKIruoU
-	Zlgmo0cU5e1WFc/2kcpooBabk3N4nvnT5A==
-X-Received: by 2002:a05:6000:2b85:b0:492:b221:ac38 with SMTP id ffacd0b85a97d-4e33d26617dmr3752597f8f.26.1797001069279;
-        Fri, 11 Dec 2026 06:57:49 -0800 (PST)
+        bh=Mvgo6dqIRbEqhog8bYZP89yzN4n5cFXhzDT76T/pEjY=;
+        b=vQephN3H2TUSrhyH3I82NWKYCvdaCx/43ZXnD6MQN72EvlD81IlfBkyyYSQoSmErHu
+         YolX0ADkmGGxHI/rNBIt1jfI8rLgd9fHxQxxmOMNsw/Df17629GH/GjcIwNRzF7Jws8J
+         02E7FHi7nTkX4wKxdUggBFydkUtBp0x9G/cvbAILmT2gzKRtWrKDZ7pqwp0cPc+ZMkqs
+         2tM+dxuB3DAvxUF2msfteAu0NM/zgpbC0/kh2f+3JXGfl2MyMYr+LShZr+9x8rGL5WPA
+         7g5x79GmeLL+vFugoen63t7zxdm8FB9TiU9v5JYVKWQ78ZvuoOKNgo+QXVwHcBTSO49T
+         /VWw==
+X-Forwarded-Encrypted: i=1; AL+hErFaEsh1vYnCgXsNPUNuNRo3tfRRH1IOVyCONR11IWVfKsM+XeMq86f0vrLJGsgFO8MpCNyJbw3CrU8O2xeYhXq6@vger.kernel.org
+X-Gm-Message-State: APuU4Z+6/tWEBfMg6QYSN8OjWOoJzjrLZOZcwYhyVznwpkZikHqcdu14
+	En/GojCh6UZ7hyWhAmE4AKKKS32PE9ntFWW/m6yVsiAERoLYK1QMysgBczMybuNzL8M=
+X-Gm-Gg: AZFdTZfyZi/EXrhF/nNysR1K/IBDjfSD8S9pYDU+HBCXNx0h2ZjPyYpVvSWliFjQnZn
+	mMHpxor9Ed8twFjDoR8MypMgW/vEaGdexugIX7jAxqkP+WhhDTum7yf5jQAm5Ej54sGsQ61UyfJ
+	FKhmfrKQyhlIZpAdwZlWczNTi/wZM9douNSfp5p+syTx3lrf61/EbS9CUaOxZJdsv1zPahDwvFt
+	6Ggi7ARmL0zmUkApW3VOI4RaNVhQW2Ymk6vGXUZNcS/CQpDEvnVxErTE14NE9mQOcmdZ65RchsO
+	iNisb4rJaiUAmOQKMbDiqdloHF7mNQtjuBt2HJDPBIqNzMD8Im0aun+cyL7/XjhGsSgBVj3EyTT
+	Glvcj/t/T2QSZhsIaa4LF8aJLKOZQhh5H3p+IpQk4ES6OohXoVSEwgBiiSLWGKsykx7ic4/Ouna
+	HSd7BFn3JeeUbHvg/07qJmRpatkAadoVTjb20DJUHt97ZlA5JitbPUCMGPLWPLl3bkKRmiH1ZBq
+	mVeK2nSUABUpF7FBLwOMTyBicKRiiCucJJ+r7T1VDsft966Y4P8QWghqCUh4C7yGSnU//oFCIEP
+	PRqGPXImwPaALyrTU9d23PmEu5hazMP3gw==
+X-Received: by 2002:a05:600c:c104:b0:4bc:2368:13b8 with SMTP id 5b1f17b1804b1-4bc27a3d992mr52682925e9.29.1797001655737;
+        Fri, 11 Dec 2026 07:07:35 -0800 (PST)
 Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342fc23f8sm6489091f8f.51.2026.12.11.06.57.48
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc29f65e3bsm54646955e9.0.2026.12.11.07.07.34
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 06:57:48 -0800 (PST)
-Message-ID: <44d6eb01-0fee-4f42-a4d3-7d7005bd8a72@linaro.org>
-Date: Fri, 11 Dec 2026 14:57:47 +0000
+        Fri, 11 Dec 2026 07:07:35 -0800 (PST)
+Message-ID: <039d27d9-4385-43eb-ae07-3e903770b198@linaro.org>
+Date: Fri, 11 Dec 2026 15:07:34 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -93,87 +93,189 @@ List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] perf/core: Clamp wakeup watermark as unsigned long
-To: Hans Lin <tsehanlin@google.com>
-Cc: Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, linux-perf-users@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+Subject: Re: [PATCH v4 02/11] perf pmu-events: Ignore backup and non-event
+ JSON files in metric.py
+To: Ian Rogers <irogers@google.com>
+Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
  Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
  Arnaldo Carvalho de Melo <acme@kernel.org>,
  Namhyung Kim <namhyung@kernel.org>
-References: <20261211035632.2181390-1-tsehanlin@google.com>
- <20261211035632.2181390-2-tsehanlin@google.com>
+References: <20261211022943.4144106-1-irogers@google.com>
+ <20261211022943.4144106-3-irogers@google.com>
 Content-Language: en-US
 From: James Clark <james.clark@linaro.org>
-In-Reply-To: <20261211035632.2181390-2-tsehanlin@google.com>
+In-Reply-To: <20261211022943.4144106-3-irogers@google.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
-On 11/12/2026 03:56, Hans Lin wrote:
-> In perf_mmap_rb(), event->attr.wakeup_watermark (__u32) is passed
-> unvalidated to rb_alloc(), which currently accepts a signed long
-> watermark and forwards it to ring_buffer_init().
+On 11/12/2026 02:29, Ian Rogers wrote:
+> LoadEvents() in metric.py scans model directories and their parent
+> architecture tree for any filename ending in ".json". Editor lockfiles
+> and backup files ending in ".json", such as Emacs dangling symlinks
+> (".#cache.json"), hidden files (".cache.json"), multi-dot backups
+> ("cache.bak.json"), or git mergetool backups ("cache_BACKUP_*.json"),
+> can crash LoadEvents() with FileNotFoundError or pollute the loaded
+> event set. Likewise, metricgroups.json files contain JSON objects
+> rather than event arrays, and leftover generated files
+> (extra-metrics.json, extra-metricgroups.json, legacy-cache.json) do not
+> define raw PMU events.
 > 
-> On 32-bit kernels, any wakeup_watermark >= 0x80000000 converts to a
-> negative long. ring_buffer_init() then computes min(max_size, watermark)
-> as a signed comparison, storing a negative value in rb->watermark
-> instead of clamping it to max_size.
+> Add reusable IsValidDirName() and IsValidJsonFilename() helpers along
+> with _iter_event_dicts() to filter filenames, check os.path.isfile()
+> before opening, verify parsed JSON is a list of dicts before reading
+> event keys, and prune empty or dotted/hidden subdirectories during
+> os.walk().
 > 
-> Change the watermark parameter of rb_alloc() and ring_buffer_init() (and
-> max_size in ring_buffer_init()) to unsigned long, and clamp rb->watermark
-> to LONG_MAX as well. This keeps the clamping unsigned and ensures
-> rb->watermark is always non-negative (<= min(max_size, LONG_MAX)) on
-> both 32-bit and 64-bit kernels.
-> 
-> Analysis and this changelog were prepared with assistance from an AI
-> coding assistant (Google Gemini).
-> 
-> Fixes: d57e34fdd60b ("perf: Simplify the ring-buffer logic: make perf_buffer_alloc() do everything needed")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hans Lin <tsehanlin@google.com>
+> Fixes: 6bd6c5ef6c7a ("perf jevents: Add load event JSON to verify and allow fallbacks")
+> Fixes: e205952db771 ("perf jevents: Validate that all names given an Event")
+> Signed-off-by: Ian Rogers <irogers@google.com>
 > ---
->   kernel/events/internal.h    |  2 +-
->   kernel/events/ring_buffer.c | 13 ++++++++-----
->   2 files changed, 9 insertions(+), 6 deletions(-)
+>   tools/perf/pmu-events/metric.py | 105 ++++++++++++++++++++++----------
+>   1 file changed, 74 insertions(+), 31 deletions(-)
 > 
-> diff --git a/kernel/events/internal.h b/kernel/events/internal.h
-> index c03c4f2eea57..e9bddd0fea11 100644
-> --- a/kernel/events/internal.h
-> +++ b/kernel/events/internal.h
-> @@ -80,7 +80,7 @@ static inline void rb_toggle_paused(struct perf_buffer *rb, bool pause)
->   }
+> diff --git a/tools/perf/pmu-events/metric.py b/tools/perf/pmu-events/metric.py
+> index 5a8418347fcb..c62d0f10948f 100644
+> --- a/tools/perf/pmu-events/metric.py
+> +++ b/tools/perf/pmu-events/metric.py
+> @@ -6,13 +6,70 @@ import json
+>   import os
+>   import re
+>   from enum import Enum
+> -from typing import Dict, List, Optional, Sequence, Set, Tuple, Union
+> +from typing import Any, Dict, Iterator, List, Optional, Sequence, Set, Tuple, Union
 >   
->   extern struct perf_buffer *
-> -rb_alloc(int nr_pages, long watermark, int cpu, int flags);
-> +rb_alloc(int nr_pages, unsigned long watermark, int cpu, int flags);
->   extern void perf_event_wakeup(struct perf_event *event);
->   extern int rb_alloc_aux(struct perf_buffer *rb, struct perf_event *event,
->   			pgoff_t pgoff, int nr_pages, long watermark, int flags);
-> diff --git a/kernel/events/ring_buffer.c b/kernel/events/ring_buffer.c
-> index 95f4fbdfd276..39448cdf758c 100644
-> --- a/kernel/events/ring_buffer.c
-> +++ b/kernel/events/ring_buffer.c
-> @@ -311,12 +311,13 @@ void perf_output_end(struct perf_output_handle *handle)
->   }
+>   all_pmus: Set[str] = set()
+>   all_events: Set[str] = set()
+>   experimental_events: Set[str] = set()
+>   all_events_all_models: Set[str] = set()
 >   
->   static void
-> -ring_buffer_init(struct perf_buffer *rb, long watermark, int flags)
-> +ring_buffer_init(struct perf_buffer *rb, unsigned long watermark, int flags)
->   {
-> -	long max_size = perf_data_size(rb);
-> +	unsigned long max_size = perf_data_size(rb);
->   
->   	if (watermark)
-> -		rb->watermark = min(max_size, watermark);
-> +		rb->watermark = min3(max_size, watermark,
-> +				     (unsigned long)LONG_MAX);
+> +# Generated JSON filenames written into the output tree rather than checked in.
+> +GENERATED_JSON_NAMES = frozenset({
+> +    'legacy-cache.json',
+> +    'extra-metrics.json',
+> +    'extra-metricgroups.json',
+> +})
+> +
+> +# Backup files created by git mergetool end in .json and would otherwise look
+> +# like valid topic tables.
+> +_MERGETOOL_BACKUP_RE = re.compile(r'_(?:BACKUP|BASE|LOCAL|REMOTE)_\d+\.json$')
 
-Isn't there the same issue for aux_watermark? Probably makes sense to 
-fix both at the same time. But for this patch:
+This is probably ok, but does seem slightly fragile and potentially 
+incomplete. Could we not use git to report if the json folder tree is 
+dirty? As far as I know we already pretty much require git as part of 
+the build.
 
-Reviewed-by: James Clark <james.clark@linaro.org>
+Practically, I'm sure someone won't add any real metrics like 
+"_BASE1...json", but at the same time other things like shell test 
+discovery is vulnerable to the same problem, so fixing it here with a 
+hard coded list doesn't feel right.
+
+> +
+> +
+> +def IsValidDirName(name: str) -> bool:
+> +  """Return True if a directory under arch/ should be traversed."""
+> +  return bool(name) and '.' not in name
+> +
+> +
+> +def IsValidJsonFilename(name: str, skip_generated: bool = False) -> bool:
+> +  """Return True if filename looks like a PMU event/metric JSON table.
+> +
+> +  Skips hidden dotfiles (including Emacs '.#*' lockfiles), multi-dot backup
+> +  copies (e.g. 'cache.bak.json', 'cache.orig.json'), git mergetool backups,
+> +  and optionally generated filenames when scanning checked-in sources.
+> +  """
+> +  if name.startswith('.') or not name.endswith('.json'):
+> +    return False
+> +  if name.count('.') != 1 or _MERGETOOL_BACKUP_RE.search(name):
+> +    return False
+> +  if skip_generated and name in GENERATED_JSON_NAMES:
+> +    return False
+> +  return True
+> +
+> +
+> +def _is_valid_event_json(filename: str) -> bool:
+> +  """Return True if filename is a checked-in PMU event JSON table."""
+> +  return (IsValidJsonFilename(filename, skip_generated=True) and
+> +          not filename.endswith('metricgroups.json'))
+> +
+> +
+> +def _iter_event_dicts(directory: str, filename: str) -> Iterator[Dict[str, Any]]:
+> +  """Yield event dicts from a valid checked-in event JSON file."""
+> +  path = os.path.join(directory, filename)
+> +  if not (_is_valid_event_json(filename) and os.path.isfile(path)):
+> +    return
+> +  try:
+> +    with open(path, encoding="utf-8") as f:
+> +      data = json.load(f)
+> +  except json.decoder.JSONDecodeError:
+> +    # Ignore partially written JSON files if present.
+> +    return
+> +  if not isinstance(data, list):
+> +    return
+> +  for x in data:
+> +    if isinstance(x, dict):
+> +      yield x
+> +
+> +
+>   def LoadEvents(directory: str) -> None:
+>     """Populate a global set of all known events for the purpose of validating Event names"""
+>     global all_events
+> @@ -25,38 +82,24 @@ def LoadEvents(directory: str) -> None:
+>         "instructions",
+>     }
+>     for file in os.listdir(os.fsencode(directory)):
+> -    filename = os.fsdecode(file)
+> -    if filename.endswith(".json"):
+> -      try:
+> -        with open(f"{directory}/{filename}", encoding="utf-8") as f:
+> -          for x in json.load(f):
+> -            if "Unit" in x:
+> -              all_pmus.add(x["Unit"])
+> -            if "EventName" in x:
+> -              all_events.add(x["EventName"])
+> -              if "Experimental" in x and x["Experimental"] == "1":
+> -                experimental_events.add(x["EventName"])
+> -            elif "ArchStdEvent" in x:
+> -              all_events.add(x["ArchStdEvent"])
+> -      except json.decoder.JSONDecodeError:
+> -        # The generated directory may be the same as the input, which
+> -        # causes partial json files. Ignore errors.
+> -        pass
+> +    for x in _iter_event_dicts(directory, os.fsdecode(file)):
+> +      if "Unit" in x:
+> +        all_pmus.add(x["Unit"])
+> +      if "EventName" in x:
+> +        all_events.add(x["EventName"])
+> +        if "Experimental" in x and x["Experimental"] == "1":
+> +          experimental_events.add(x["EventName"])
+> +      elif "ArchStdEvent" in x:
+> +        all_events.add(x["ArchStdEvent"])
+>     all_events_all_models = all_events.copy()
+> -  for root, _, files in os.walk(directory + ".."):
+> +  for root, dirs, files in os.walk(directory + ".."):
+> +    dirs[:] = [d for d in dirs if IsValidDirName(d)]
+>       for filename in files:
+> -      if filename.endswith(".json"):
+> -        try:
+> -          with open(f"{root}/{filename}", encoding="utf-8") as f:
+> -            for x in json.load(f):
+> -              if "EventName" in x:
+> -                all_events_all_models.add(x["EventName"])
+> -              elif "ArchStdEvent" in x:
+> -                all_events_all_models.add(x["ArchStdEvent"])
+> -        except json.decoder.JSONDecodeError:
+> -          # The generated directory may be the same as the input, which
+> -          # causes partial json files. Ignore errors.
+> -          pass
+> +      for x in _iter_event_dicts(root, filename):
+> +        if "EventName" in x:
+> +          all_events_all_models.add(x["EventName"])
+> +        elif "ArchStdEvent" in x:
+> +          all_events_all_models.add(x["ArchStdEvent"])
+>   
+>   
+>   def CheckPmu(name: str) -> bool:
 
