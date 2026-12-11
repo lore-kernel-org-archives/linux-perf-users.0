@@ -1,75 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796961426;
-	b=JFeYbyyFQi5xFCCBsU1X8QEUsc2XBDS6UFcOVykoa95a27loMK9SIPQBHRal5qzpQ0xP
-	 f9J2pH9mE5D/PQcMUQuqUV9PGZ3DqAWE5TmM7MC90dmY0Xe/dWIsjIzDXSNN/ncBXBXoB
-	 cfWfnWg693jGCmGfEb/ANQON+2n5eMh00pcrVPDffAwbJWeZfq1yMdGOfkqSaKz+XA/NO
-	 GqCxc7Zz81GeYHx/5aEsWjY1QUzuM2NM492c0RW4pMlWbwU3vXsMnkcAAO+v7apKt//y/
-	 J13b2WM5REnFT0VFcHipVzGS2VPlwEX0aL9i1BmXUIbzhr5kJECzofIh8N1vFQWY+2w==
+	t=1796962106;
+	b=c8Iu7o7oSuPjFrE2SnF5vWHhXDTWYXRiqSSC8f61ecpYr1mnZniew5FgY/N2gz+MAFA+
+	 FxxJ6Jy307mI1nE0AeZ3zeKFvZMe2StAveNCTqlJ8xoQHBU8aAxtSvIHXc3hFAhaxJHRl
+	 qo6+krSDGdPYUxGXp+drCnnfDqSzLNygYdxUHHAqgZzxyPtcaDm3om5zGG48BS+60Tz/9
+	 Uuxb+OuFYbDIuEGoKMCT2m7okp6Zupeqr5dePJh8knFhZKbv2o893D8H5WNvaCS3YbxLa
+	 85NapvGEwyUy0yHhQqCLmcVzgoWZMtXY7is9lRAseBfnWrel9I7Uadj9xl4smFB9ovQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796961426;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=xGpdwmdI97CdYwNk+ySDjzsx37BxR3svxLp7Cj3A7WE=;
-	b=sz+9DLmIiCs6zSv2/NDA9EDI7wUY5BfgTGnhhOUf1Lfy/u101m3XbiM1n0/pcnXpKqTx
-	 gqnp7/+Gip+UA3f8nsXH/pD8NXckRcRLTKFowgwLyGesExqRPsB4myfmuaIVQ9TjYEUxz
-	 NQ5ldNDDGd9nEIjqSBF43/zJ2V29kOuKu8NVWhYQ8ABtDcxM270pEuNqXlrGJrkBmxl/f
-	 pqccGvpXKQOd7UQSgB0UiJYaUWTRmJX4OTcILR9gCfCtA9p3L/PcGjg8N6ANsbT0bzTTq
-	 DaZpmI6MvCSrgveJR75gxfVcKefxGm8pVr9K0s8FYh9VaSpw55jlFvXj6Wvddff43jQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796962106;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=AaMtqdWgu0I/3OIIaGPTJLwuHr9rHLUI/8g1WCEw3mg=;
+	b=xZlDRtroxkASaI3A07rU+u0aL+/FpqEnyRsJrgYJifEoHIlPpcp/Iv6yZBMI+rUzfpCC
+	 uxmck4nGJztoKqsAXtdnLD4FM5PccO4t9fu92vBXnFtQCYiTryFql+hX3PmcGgHHBjnae
+	 6qbrBE0B2eZh9fzaHNe2avwvQ5y7pYDQGqI0g6HIOmvbXsaLFE0VM+sPSMJEPej4ehXWV
+	 36566LcPnqSONeB9eIGoNvbDK3c3Cb7jpku2JBJ0QYuNpCYJM4pKhZr+Ao7t7S9eWEIaF
+	 sRQdtmi0dPMcze0hbopoa9t3tPi+0iYTCTu2M3+7pokntq1vHygoqIARV+ZrpJi5SEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--tsehanlin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gY+up9py;
-	arc=none smtp.remote-ip=209.85.215.198
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=frbR5U2m;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49054606A687
-	for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 03:57:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49054606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tsehanlin.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B518606A327
+	for <linux-perf-users@vger.kernel.org>; Fri, 11 Dec 2026 04:08:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gY+up9py
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdb8e8bccdeso366494a12.0
-        for <linux-perf-users@vger.kernel.org>; Thu, 10 Dec 2026 19:57:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796961425; x=1797566225; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xGpdwmdI97CdYwNk+ySDjzsx37BxR3svxLp7Cj3A7WE=;
-        b=gY+up9pyXBEsC+AINcyJ94t2wtCwrHzNzfkO4BwRAg+ssSdsgIShvg3NfD8e43uHVm
-         6TmLMP2tVraCNwpwookSaE/8CdUablnJ23gBQ7DJ8vZ3azWIQdxpyI7/7uSPR3a1m9Re
-         kWKtgYms4kW5KNk97e8P8jlqQp4su8UIpGCIJb9C3qcjlo9djrVTgxHj1l9Smx3tfAAX
-         /TpQOGIAAfwg9gtlusHhkwnR5AXtlDVrkNTscMvv3aevxhjqfbUw9kYIxW8dS2n9ibYL
-         mhZqUm/I8LSOIGcCV/Mf7lZqsyjt3FWrIyMV0XrAYi0cN8IbCDFkVjr+sBczjV3g4osP
-         GCNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796961425; x=1797566225;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xGpdwmdI97CdYwNk+ySDjzsx37BxR3svxLp7Cj3A7WE=;
-        b=nBMoL4wozMuW1twGzMzTGjh8/UBQ60pkc8xPJwCK2fgSvpqRR1KBhmE3aP+5wC+cQq
-         Pq7VodJWUjHULZ6MfC5afXKgK/uc7qANL5dQJ9mUAU8RXmXw9AuW8invL6S1028cNOIB
-         l5UsLaPdsxBl0C242WrVBz90msvXbm8f6okiW2UnZkByAb/TTxbNTAHty7I2gCKrkTnx
-         NrMKd748KxFys6bwoNGRqpR/5TPkYGuKogc1mRCiAGMPODfMD4QYRygq6fkEp7pLZWh8
-         loe1gMezVT6PYZX+E2uDiu2HSbQ/cTeYkwRSQ1bO0GpjslvDQyo9slDbzyEJJaFGrCwV
-         qE+g==
-X-Forwarded-Encrypted: i=1; AL+hErEO8tyC70IdYtzQk83MhKMbDH4CcA69OoYZgEfqwHy3q1JqWMkMYp7M2wVG1ff6PYLPzIvdLrWu0gN10IPDwzlg@vger.kernel.org
-X-Gm-Message-State: APuU4Z/S20yqfFx0ybcmqt73WxLUwK+M3i1/Iuh/IXZCwdGhXFOuUY5j
-	dJRK/AA6R/PRpGQKAttJjoRC18MX+Rk3UQYuTousx1It7860EqBM112FD2FT9uMzx9vO4rmR4Xq
-	K254hnn+8JkmRnGy82Q==
-X-Received: from pgby16-n1.prod.google.com ([2002:a05:6a02:6510:10b0:cd8:c6c2:d403])
- (user=tsehanlin job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6300:2189:b0:3f9:a7b4:d09a with SMTP id adf61e73a8af0-41f33dbff52mr1358009637.58.1796961424500;
- Thu, 10 Dec 2026 19:57:04 -0800 (PST)
-Date: Fri, 11 Dec 2026 03:56:32 +0000
-In-Reply-To: <20261211035632.2181390-1-tsehanlin@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=frbR5U2m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 554091F0092B;
+	Fri, 11 Dec 2026 04:08:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796962106;
+	bh=AaMtqdWgu0I/3OIIaGPTJLwuHr9rHLUI/8g1WCEw3mg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=frbR5U2mZKhqlL0Ci2K8/ML6WGJ4p5pOBy4pCzORSdu2Oc2V44wQyJ2y7htRnu2yC
+	 I2qdiNB173T5M6yiOizvaqR6U09GP/mc5mrTspaiZEgHC9YwvvF9NhtFcrDWyWgK91
+	 beNfqFJ5kHG06CxMSvyuiZJRzuRqLe4O22+7ezXx4w3qPi87LiwkH6heg32BJ3T7nh
+	 OtwaOakRcmmUV03CutfyI7bFSf34zze+4AjaIKWPhQOkAT6gHNtZ4k1CHgVZC7pZOs
+	 DS1R7nyXYcIIYWm7GrsmL3k5+GzmUV7urNUA+Wqu/i4lGXk/4Z7adEEx2vzw8Bk00i
+	 JkZH9ByBaVAGQ==
+Message-ID: <sashiko-outbox-262550@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] perf/core: Clamp wakeup watermark as unsigned long
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hans Lin" <tsehanlin@google.com>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261211035632.2181390-2-tsehanlin@google.com>
+References: <20261211035632.2181390-1-tsehanlin@google.com>
+ <20261211035632.2181390-2-tsehanlin@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -78,72 +59,56 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261211035632.2181390-1-tsehanlin@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211035632.2181390-4-tsehanlin@google.com>
-Subject: [PATCH 3/3] perf/core: Prevent rb->wakeup from drifting behind head
-From: Hans Lin <tsehanlin@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Hans Lin <tsehanlin@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Date: Fri, 11 Dec 2026 04:08:26 +0000
 
-When rb->watermark is smaller than individual perf records (for example,
-wakeup_watermark = 1 or a small watermark combined with large user stack
-samples), advancing rb->wakeup by only rb->watermark per sample leaves
-rb->wakeup falling permanently behind head.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] perf/core: Fixes trailer cites refactoring commit instead of
+  2667de81f325
+--
 
-With the signed comparison introduced in the previous patch,
-(long)(head - wakeup) on 32-bit kernels eventually crosses LONG_MAX
-after ~2 GiB of drift and becomes negative, suppressing watermark
-wakeups for the next 2 GiB of output. Even on 64-bit kernels, an
-oversized record (> 2 * rb->watermark) leaves head - wakeup far above
-rb->watermark, causing multiple subsequent small records to trigger
-spurious wakeups until rb->wakeup catches up.
+commit 8fd6436078f003e5a0ffd6cc428c17fdcf4a21ae
+Author: Hans Lin <tsehanlin@google.com>
 
-After computing next = (unsigned long)wakeup + rb->watermark, clamp next
-up to head - rb->watermark if (long)(head - next) still exceeds
-rb->watermark. This preserves the normal wakeup cadence and overshoot
-accounting whenever records are no larger than rb->watermark, while
-keeping head - rb->wakeup bounded by rb->watermark without integer
-division in the NMI path.
+> perf/core: Clamp wakeup watermark as unsigned long
+>
+> In perf_mmap_rb(), event->attr.wakeup_watermark (__u32) is passed
+> unvalidated to rb_alloc(), which currently accepts a signed long
+> watermark and forwards it to ring_buffer_init().
+>
+> On 32-bit kernels, any wakeup_watermark >=3D 0x80000000 converts to a
+> negative long. ring_buffer_init() then computes min(max_size, watermark)
+> as a signed comparison, storing a negative value in rb->watermark
+> instead of clamping it to max_size.
+>
+> Change the watermark parameter of rb_alloc() and ring_buffer_init() (and
+> max_size in ring_buffer_init()) to unsigned long, and clamp rb->watermark
+> to LONG_MAX as well. This keeps the clamping unsigned and ensures
+> rb->watermark is always non-negative (<=3D min(max_size, LONG_MAX)) on
+> both 32-bit and 64-bit kernels.
+>
+> Analysis and this changelog were prepared with assistance from an AI
+> coding assistant (Google Gemini).
+>
+> Fixes: d57e34fdd60b ("perf: Simplify the ring-buffer logic: make perf_buf=
+fer_alloc() do everything needed")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hans Lin <tsehanlin@google.com>
 
-Analysis and this changelog were prepared with assistance from an AI
-coding assistant (Google Gemini).
+[Severity: Low]
+Should the Fixes: tag point to 2667de81f325 ("perf_counter: Allow for a
+wakeup watermark") instead?
 
-Fixes: adb8e118f288 ("perf: Fix wakeup storm for RO mmap()s")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hans Lin <tsehanlin@google.com>
----
- kernel/events/ring_buffer.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+d57e34fdd60b ("perf: Simplify the ring-buffer logic: make perf_buffer_alloc=
+()
+do everything needed") only refactored perf_buffer_init() into
+perf_buffer_alloc(); the signed long min_t() clamping of wakeup_watermark w=
+as
+introduced in 2667de81f325 ("perf_counter: Allow for a wakeup watermark").
 
-diff --git a/kernel/events/ring_buffer.c b/kernel/events/ring_buffer.c
-index c89b98fb9909..81752f0c1ff5 100644
---- a/kernel/events/ring_buffer.c
-+++ b/kernel/events/ring_buffer.c
-@@ -237,9 +237,13 @@ __perf_output_begin(struct perf_output_handle *handle,
- 	 */
- 
- 	wakeup = local_read(&rb->wakeup);
--	if (unlikely((long)(head - wakeup) > rb->watermark))
--		local_cmpxchg(&rb->wakeup, wakeup,
--			      (unsigned long)wakeup + rb->watermark);
-+	if (unlikely((long)(head - wakeup) > rb->watermark)) {
-+		unsigned long next = (unsigned long)wakeup + rb->watermark;
-+
-+		if (unlikely((long)(head - next) > rb->watermark))
-+			next = head - rb->watermark;
-+		local_cmpxchg(&rb->wakeup, wakeup, next);
-+	}
- 
- 	page_shift = PAGE_SHIFT + page_order(rb);
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
+  Fixes: 2667de81f325 ("perf_counter: Allow for a wakeup watermark")
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211035632.2181=
+390-1-tsehanlin@google.com?part=3D1
