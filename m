@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797052668;
-	b=EA7Ru4Jv6/utnYLEzF+OwY8x5PfezTwaeAs2oDwT7ozLFq3kxwkkBoL9xwHyy5z+HEpa
-	 ENx4fuJKx8T9tCQ9KESuxlBOiaopIQ6yXgszct6dQRxzQp+adzZLr1A7B8MbjE4UWaLz3
-	 x8Cp6udkYomlRnMIt+zwFxGK0LUMUZeAlpNf3vldHbipNPkEnGUedv7U95uRGVGhxbZ/g
-	 xASawK/dLzrtyn1LZ+I3SE3eiLHUQDy38lbpBkyMonWz2Nyj67zDqB87B+mwC5kGYq9zi
-	 Nw9pbQ0BV6pdrZnZrCYWKrN6XgBf4UvZwmb7NgY8vkExd2eXnFxxtRk5QOzmr0hMUIw==
+	b=RkbDZLhnoUs7DJenfaKzUrtmBvVWNYkZjgcxj8Ai2J3b+eXS6nENtwrcF8HF90vB8CeD
+	 zEsXJ5eJNxq4PQtfohACwwUcPEjcFEAyJHlrUYwekqkJGfPgVuvIWWlNH0jbUX2k0Z+gG
+	 0HZEUvj6F1l8D4BS4F+DBb++8EF4i5RwCOrGzq1NaAHZq8KeaTqlmUxOKOEdNFcmuI9vn
+	 xpxShwvS8AUXQbliCU+1UrGltVRfwSh0NVh+jjo9u5S38A8/9QRxMzlNebD7v5E3HUWqJ
+	 kwDUVEdXPfzCHNOQT+6KkXMSQvQr8H2HMWMw2yEKBab7WTHHU+XtDhdQ3tosIdcxrPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797052668;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=NrAz5Qa6lrSicQxy3/diZT/JKuxYL0U4pBFbq26gRNY=;
-	b=fYekxAaeQnB78339vU3+xGKPa9ryFF63Pi/NxFPvEefIp/393smxPk/Vx0Ab6D1Q9omW
-	 5wztD9RXV92mvkthc+AE0kwBbXuEgr+RN4Gf4Q9urafMQTvWVH9E4hCAEwa+bKfDS2WQn
-	 efcC7mwuuiFjvNHRot2BUPhwXq8DxcJK9RC6kfimR9wiXx3hk36gKN0Ar2gProcMPkc2x
-	 CrDOvmLyc8W3EVEyrIhaK+foOkvp3G6qUH3xQkzN3cebTB1HrYelgwbp3gtAaSZxTNmwF
-	 C2PWI5f2Iay4yL3MAp3rSm6mTUIYJleh0d946D3qINvkoXa0Rdu4Zh4WbjTuoEhbjTw==
+	bh=bFgsZTJ3gSeZrTfJN/vYLJeM1nUybnLEF7BVVtASwfM=;
+	b=xSzBEmqGIG9WjFnwz5ClDEhcTYfwk7GdqNwRdLRCrpIpM/Ujj4ijlIEQyEQRK4HuZmsE
+	 Vc01mo7Iw5H98RKfrY+O0603wYQ2jqciuLGI/1NoxJYuJweVgzAVN3kfcctsMmPgIjw0r
+	 ZHsc6ITj13yfbWxUK9wuLJy2tsGoc5QJqw5fjVclGbe59o4PACFSR7gaCNOgPX8W+Z+w+
+	 IYaxRbpcbQBTBaXh6BhuahM6dStUDbVjn+ZXHJuPgLGuVs/J5tWkHFJBU7GAEKcGb6nMe
+	 Pb8r6stXN2YYenxtb0tIUtP80XbmneUuwxaDWeFaWOy3g9vGTJYUm8fE3NbDzSKp/TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=afLD3fgH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvolmbqF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 893A2606A6B8;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C890560A2620;
 	Sat, 12 Dec 2026 05:17:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=afLD3fgH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C88931F0157F;
-	Sat, 12 Dec 2026 05:17:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvolmbqF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 514951F01829;
+	Sat, 12 Dec 2026 05:17:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797052668;
-	bh=NrAz5Qa6lrSicQxy3/diZT/JKuxYL0U4pBFbq26gRNY=;
+	bh=bFgsZTJ3gSeZrTfJN/vYLJeM1nUybnLEF7BVVtASwfM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=afLD3fgHZ8mK6O8NrBNgPwtW0XqunpoTIvM6ERhKYRkSaQ3r2sRUjv/DN8i5hrbVg
-	 eB5f0gYNDINfunKQGCQDXwwlgZOlMKIYyTBGI0D6JPPAWEJ5UVdIKWeh0URkB+dSpY
-	 oSYV0vBrCOGEHMS4niQeyAEpm2KrU3X5dO9/I1VxzVSQPiCvAPrsZ2qHl+60FTwxxD
-	 I7asSwqmb3wahFQB9RKUekW0dsWR2MENpYLxaowQGksovBqOtPRvh+8MSVMfBiZjHl
-	 WPQGOQTDZ0zt9Fi90ZqA4JxTQYg1+FzqvIPsnW7AoK0jH4FchiUQKKUov8IgT2Yjo+
-	 Lg+6Ypfm01Hfg==
+	b=dvolmbqFW7PdjTRdG/LOTx8WGYvd2Qe+L1sBd0ksS4OTEbLwmo4rzz3gg04U8W5rH
+	 OQLlf0yMz+yrAumQj9663SVinHho4kbFimLz9yhkIeTLYhD27jLh+QrxCEsGUQeASQ
+	 /X9fC4Xuo5AQGCLagkj9pmKXZyOZFiBwTMYeGgW2Nxn8uQBuVan9rvg6+iln0ox0Di
+	 Wd/5lWX8ahbRCRjYIi8kvZfvvy2kWvc4jdzlos2xGBVAPN1RLBsGBGwhFAdCs9Lvk1
+	 uG3q1mOWcHi5RRE3TG9YgsPCQRyQmQzAGKSlTtg4AT2QL0xH8i3A44ApyovN/KNl1Z
+	 wtI5+tv6caytA==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v3 19/26] perf dso: Allow standalone DSOs in dso__list_add()
-Date: Fri, 11 Dec 2026 21:17:28 -0800
-Message-ID: <20261212051736.195902-20-namhyung@kernel.org>
+Subject: [PATCH v3 20/26] perf dso: Do not mark permanent error on EMFILE
+Date: Fri, 11 Dec 2026 21:17:29 -0800
+Message-ID: <20261212051736.195902-21-namhyung@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261212051736.195902-1-namhyung@kernel.org>
 References: <20261212051736.195902-1-namhyung@kernel.org>
@@ -67,44 +67,120 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-dso__delete() calls dso__data_close() before freeing the struct dso,
-ensuring dso_data is removed from dso__data_open before release even
-when the DSO is not part of a struct dsos list (such as dso__new_map()
-or unit tests).
-
-Drop the assert(dso__dsos(dso)) in dso__list_add() so lazy symbol
-loading and other callers can use the DSO data cache on standalone DSOs.
+Clear errno before dso__get_filename() in __open_dso(), return -err from
+do_open(), and avoid setting DSO_DATA_STATUS_ERROR when open_dso() fails
+with -EMFILE, so transient file descriptor exhaustion does not
+permanently prevent reopening the DSO data file later.
 
 Tested-by: Alireza Haghdoost <haghdoost@uber.com>
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
 ---
- tools/perf/util/dso.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ tools/perf/util/dso.c | 41 +++++++++++++++++++----------------------
+ 1 file changed, 19 insertions(+), 22 deletions(-)
 
 diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index d813288abc40b09e..d5024b0bd9eb02b9 100644
+index d5024b0bd9eb02b9..d62ec354d648c227 100644
 --- a/tools/perf/util/dso.c
 +++ b/tools/perf/util/dso.c
-@@ -544,13 +544,14 @@ static void dso__list_add(struct dso *dso) __must_hold(&dso__data_open_lock)
- {
- 	struct dso_data *dso_data = dso__data(dso);
+@@ -604,9 +604,10 @@ static void close_first_dso(struct dso_data_entry *keep);
  
--	if (list_empty(&dso_data->open_entry)) {
--		/* Assume the dso is part of dsos, holding it live while on dso__data_open. */
--		assert(dso__dsos(dso));
-+	/*
-+	 * dso__delete() calls dso__data_close() before freeing dso, so
-+	 * dso_data stays valid while on dso__data_open.
-+	 */
-+	if (list_empty(&dso_data->open_entry))
- 		list_add_tail(&dso_data->open_entry, &dso__data_open);
--	} else {
-+	else
- 		list_move_tail(&dso_data->open_entry, &dso__data_open);
--	}
- 	dso__data_open_cnt++;
+ static int do_open(char *name) __must_hold(&dso__data_open_lock)
+ {
++	int err = 0;
++
+ 	do {
+ 		int fd = open(name, O_RDONLY|O_CLOEXEC);
+-		int err;
+ 
+ 		if (fd >= 0)
+ 			return fd;
+@@ -619,7 +620,7 @@ static int do_open(char *name) __must_hold(&dso__data_open_lock)
+ 		close_first_dso(NULL);
+ 	} while (1);
+ 
+-	return -1;
++	return err ? -err : -EINVAL;
  }
  
+ char *dso__filename_with_chroot(const struct dso *dso, const char *filename)
+@@ -753,6 +754,7 @@ static int __open_dso(struct dso *dso, struct machine *machine,
+ 
+ 	mutex_lock(dso__lock(dso));
+ 
++	errno = 0;
+ 	name = dso__get_filename(dso, machine ? machine->root_dir : "", &decomp,
+ 				 type);
+ 	if (name) {
+@@ -1081,22 +1083,29 @@ enum dso_binary_type dso__find_binary_type(struct dso *dso)
+ 	return ret;
+ }
+ 
+-static void try_to_open_dso(struct dso *dso, struct machine *machine,
+-			    struct dso_data_entry *entry)
++static int try_to_open_dso(struct dso *dso, struct machine *machine,
++			   struct dso_data_entry *entry)
+ 	__must_hold(&dso__data_open_lock)
+ {
+ 	int fd;
+ 	enum dso_data_status status;
+ 
+ 	if (entry->fd >= 0)
+-		return;
++		return 0;
+ 
+ 	fd = open_dso(dso, machine, entry);
+-	status = fd >= 0 ? DSO_DATA_STATUS_OK : DSO_DATA_STATUS_ERROR;
++	if (fd >= 0)
++		status = DSO_DATA_STATUS_OK;
++	else if (fd == -EMFILE)
++		status = DSO_DATA_STATUS_UNKNOWN;
++	else
++		status = DSO_DATA_STATUS_ERROR;
+ 
+ 	down_write(&dso__data(dso)->lock);
+ 	entry->status = status;
+ 	up_write(&dso__data(dso)->lock);
++
++	return fd >= 0 ? 0 : fd;
+ }
+ 
+ bool dso__data_is_open(struct dso *dso, enum dso_binary_type type)
+@@ -1387,15 +1396,9 @@ static ssize_t file_read(struct dso *dso, struct machine *machine,
+ 	 * entry->fd might be closed if other thread opened another
+ 	 * file (dso) due to open file limit (RLIMIT_NOFILE).
+ 	 */
+-	try_to_open_dso(dso, machine, entry);
+-
+-	if (entry->fd < 0) {
+-		down_write(&dso__data(dso)->lock);
+-		entry->status = DSO_DATA_STATUS_ERROR;
+-		up_write(&dso__data(dso)->lock);
+-		ret = entry->fd;
++	ret = try_to_open_dso(dso, machine, entry);
++	if (ret < 0)
+ 		goto out;
+-	}
+ 
+ 	ret = pread(entry->fd, data, DSO__DATA_CACHE_SIZE, offset);
+ out:
+@@ -1543,15 +1546,9 @@ static int file_size(struct dso *dso, struct machine *machine,
+ 	 * entry->fd might be closed if other thread opened another
+ 	 * file (dso) due to open file limit (RLIMIT_NOFILE).
+ 	 */
+-	try_to_open_dso(dso, machine, entry);
+-
+-	if (entry->fd < 0) {
+-		down_write(&dso__data(dso)->lock);
+-		entry->status = DSO_DATA_STATUS_ERROR;
+-		up_write(&dso__data(dso)->lock);
+-		ret = entry->fd;
++	ret = try_to_open_dso(dso, machine, entry);
++	if (ret < 0)
+ 		goto out;
+-	}
+ 
+ 	if (fstat(entry->fd, &st) < 0) {
+ 		ret = -errno;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
