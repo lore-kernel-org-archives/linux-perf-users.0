@@ -1,48 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.21.254.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797053110;
-	b=Bei0zvU3u2qy6IgQjFFAbuhLIZduvScE9aKhnOp55aCPZpY7U1ZASx38OswndBOROW+1
-	 iHhpIVNoL7qqtViiXQr/F3qWHIIEJ2WZ3oRNMCCHfBdqGyZdTLe25d2gTNu0vsglbmD0T
-	 ia3fBJ9zijOde9J5GvQJ0O2HbQDel8VnUQM+XhVlcIpJ+hfB8YWsi2rn3v0XDaeskSx78
-	 Vs0RNfpOoFsjVidtcmQXyFcF4ZZWKUQ40i5IQkipIOBsxsnbIO7JUZ477qIapUp2+OqFa
-	 tZW7k68zwUwbAUvfYf4xL/b4pX+e1+monOjRYJEoz9MRy0XkOfS2nCJOHDDT38eLdVQ==
+	t=1797053392;
+	b=V8H075ejJZnu/XLdIykLbU8m0QolgRpBT3HQNbI7/FQgLuNPVTDPbJIEzgCSjbjLFKpo
+	 j+nVlO1CaiwuGnS0LYbIouXY3YRryEQxxaLAjF0FtVLxny6V2Xa+XnwivyZbCBnIbdwo3
+	 I8E+2vxRmY77DkWMWl97rsEyyoezII1bCFkbmLFfcdhTdth8t+tmFHXw67u2VTPmsavJQ
+	 sNJ9rIBsbGlyFqQsgePHPdxooDf2EyzPARmSPWXkFFqMPM13YhY21ZffYr11UaSW7GWk6
+	 06LUXKtQIk10cI9cdMf1LsuKAEtNcFxjgiNGRRJgy1une4DVQbFz2JxK35TMGupnWsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797053110;
-	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=XZuxg5cQf5YJDwZCKye+kjSJEYReDOb+Avsnw3fVKjU=;
-	b=d4wzUFYWDMmD+E4vbfAvcqM3/zRAtaxSyJ+1+zc7L/g9ZgR/sDdMYTYOMbrQk9eJMduU
-	 Y/HUifF1FZkEbtByUQB2haeoQMlo7WuQK2hc4mIrkPNI61uYZohtL1Wt7GEz4jiXTSkrr
-	 FNgm7zDFOtVuOAw+J8EwFsdwy7l0AOyDMHTFVNVH5QuXGPpbbOlhDtVuVntd1t8YmG7Gv
-	 B4jLamcD2iwukKhL4H4Iccw6JQqlrI6zNOWgvb/HMYRPA3DkiojXiBcNd2wQo9qMwgDTZ
-	 FYHCAgE7DZEsSt67wUbQ+L4lirCGOsGIITPeotV0MsjMf7SJxA7qKo6F4Rlua8eEydw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797053392;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=0Jgu0d767jJDJdWDy4nK9ujHPYJ7TZlDh1by55fuQUY=;
+	b=OqDzPZssyvW+xeU0szGxerG/EIi6Ulm+7StiB17ne/TXjO0rilfRPgzqEA5lKeI+7gXV
+	 cqeK+svbXSuNaf2IH3ErQ0Cm5sTqlgwsV3Qf70uRiyhAOBz0ccIxmWsXuNyl2zY4mw5xN
+	 EungsFKCpDfLSf3kb1AgttHKw/uCqBTpAa4XEmnrtk3717dbn0VQdVM3VlcaTWSiM0Brp
+	 W42jro6q2f299Myzbei0/6MFrKOgi8CAUWPEZfGmcQCa8qjDwUW8I3Y9YUgsCbYMXi/gc
+	 8iclpNB+mIJjGD6FiRv+Qjwwj3CROmHKXYj16Vut9DztnlfyIfQfO6o9a+Bx7kiTYxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=firstfloor.org;
-	spf=pass smtp.mailfrom=firstfloor.org;
-	dkim=pass header.d=firstfloor.org header.i=@firstfloor.org header.a=rsa-sha256 header.s=mail header.b=D3hxtbrd;
-	arc=none smtp.remote-ip=65.21.254.221
-Received: from one.firstfloor.org (one.firstfloor.org [65.21.254.221])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5Wbgnpv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B955606A31D
-	for <linux-perf-users@vger.kernel.org>; Sat, 12 Dec 2026 05:25:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B955606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=firstfloor.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=firstfloor.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 833AE606A31A
+	for <linux-perf-users@vger.kernel.org>; Sat, 12 Dec 2026 05:29:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=firstfloor.org header.i=@firstfloor.org header.a=rsa-sha256 header.s=mail header.b=D3hxtbrd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=firstfloor.org;
-	s=mail; t=1797053101;
-	bh=MEIBQKonXlWxvK7X0OdBXYweizG1m8ZbY2YBEsS/63g=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=D3hxtbrdEkkzPc85G47Fom1FZxWzdjjcuHvCLViYfd0xjH9fu6kJBnOjnQngf5L88
-	 1daryngnsfCAA2kLMHtzySMN0LBww8ffwg2OvbPMdXOy798BMNdDYyomtO4UI7BHo0
-	 92wRMUkpC7/xkKPbmWipKXzUIkoZHyYULeAH8g0U=
-Received: from www.firstfloor.org (localhost [127.0.0.1])
-	by one.firstfloor.org (Postfix) with ESMTPA id 73FA15D9CF;
-	Sat, 12 Dec 2026 06:25:00 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5Wbgnpv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4DBF1F00936;
+	Sat, 12 Dec 2026 05:29:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797053392;
+	bh=0Jgu0d767jJDJdWDy4nK9ujHPYJ7TZlDh1by55fuQUY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=E5Wbgnpv7pgZpkk6cFx1JyvKYO92hutl8nVdMY2SKt51QKPAaCygua0x0Gb34hbbH
+	 vv8+PQYRFDgR8cQ4eMD0sqo+asG/XfaIaP7sOHcEMG06CdtUXG37j7JDUiyW9fW0Zn
+	 vFS9NwB1nQ0jzh6LgkE+TZ3N7VP+xp3si01kxwVArm0OVYyx4RSt87IHXvvsMqa5Nv
+	 5fsQjuW68sXVgBMIynNE5bQRH7xZgtqwLgJTPW9OztO+pDZ/DXPRAlhZ8F5kYG6pov
+	 6MsaHxKId44zoh8O8p2erBT2CQ1wmDxtMTXBegNe5CuJvamarYEtZf19RuQJB1cuVQ
+	 zpQNn7N60znng==
+Message-ID: <sashiko-outbox-265082@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 11/26] perf dso: Maintain separate fd and cache per
+ binary type
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Namhyung Kim" <namhyung@kernel.org>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261212051736.195902-12-namhyung@kernel.org>
+References: <20261212051736.195902-1-namhyung@kernel.org>
+ <20261212051736.195902-12-namhyung@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -52,37 +61,102 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 21:25:00 -0800
-From: Andi Kleen <andi@firstfloor.org>
-To: Namhyung Kim <namhyung@kernel.org>
-Cc: Andi Kleen <ak@linux.intel.com>, acme@kernel.org,
- linux-perf-users@vger.kernel.org, Andi Kleen <ak@kernel.org>
-Subject: Re: [PATCH v1] perf record: Don't request a callchain for user-only
- LBR call graphs
-In-Reply-To: <axzGOgABGIPfk1-H@google.com>
-References: <20261211045449.2690082-1-ak@linux.intel.com>
- <axzGOgABGIPfk1-H@google.com>
-Message-ID: <085c7198f7ca632b49f853cebf43a1c2@firstfloor.org>
-X-Sender: andi@firstfloor.org
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Sat, 12 Dec 2026 05:29:51 +0000
 
-On 2026-12-11 19:57, Namhyung Kim wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] perf dso: silent allocation failure in dso__data_set_file_size()
+- [Low] perf dso: redundant dso_data rwsem lock cycles in
+  data_read_write_offset()
+--
 
-> 
-> How about using --no-user-callchains to disable it explicitly?  For
-> user-only BRANCH_STACK events, it can turn off the SAMPLE_CALLCHAIN.
-> For normal events including kernels, it can exclude user callchains.
+commit 68a02dd89fc58ea57515c38d44571105e9e5f98e
+Author: Namhyung Kim <namhyung@kernel.org>
 
-What's the advantage of requiring the user to set an extra flag?
-There is no reason in this scenario where the callchain would make
-sense, it is ignored.
+perf dso: Maintain separate fd and cache per binary type
 
-Also I don't think there is any other case when the callchain is
-set but ignored, so I cannot think of a good reason to have such a
-flag.
+This commit moves per-file state (fd, cache rb-tree, status, and
+file_size) from struct dso_data into a per-binary-type list of struct
+dso_data_entry protected by dso_data->lock.  It also updates DSO
+eviction and closing to handle multiple open descriptors per DSO.
 
-Also a lot of the logic would be still needed anyways.
+> diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+> index d3b2061f6e76d..d55a66288333e 100644
+> --- a/tools/perf/util/dso.c
+> +++ b/tools/perf/util/dso.c
 
--Andi
+[ ... ]
+
+> -void dso__data_set_file_size(struct dso *dso, enum dso_binary_type type =
+__maybe_unused,
+> +void dso__data_set_file_size(struct dso *dso, enum dso_binary_type type,
+>  			     u64 size)
+>  {
+> -	dso__data(dso)->file_size =3D size;
+> +	struct dso_data_entry *entry;
+> +
+> +	entry =3D dso_data__get_entry(dso, type);
+> +	if (entry) {
+> +		down_write(&dso__data(dso)->lock);
+> +		entry->file_size =3D size;
+> +		up_write(&dso__data(dso)->lock);
+> +	}
+>  }
+
+[Severity: Low]
+Should dso__data_set_file_size() return an error when
+dso_data__get_entry() fails to allocate the entry?
+
+Its sole caller, machine__process_ksymbol_register(), propagates -ENOMEM
+for every other allocation on that path.  Silently dropping an allocation
+failure leaves the DSO_BINARY_TYPE__OOL DSO marked loaded without a
+file_size, so later cached reads fall through to file_size() and set
+DSO_DATA_STATUS_ERROR.
+
+[ ... ]
+
+>  static ssize_t data_read_write_offset(struct dso *dso, struct machine *m=
+achine,
+>  				      enum dso_binary_type type, u64 offset,
+>  				      u8 *data, ssize_t size, bool out)
+>  {
+> -	if (__dso__data_file_size(dso, machine, type))
+> +	struct dso_data_entry *entry;
+> +	u64 fsize;
+> +
+> +	if (__dso__data_file_size(dso, machine, type, &entry, &fsize))
+>  		return -1;
+> =20
+>  	/* Check the offset sanity. */
+> -	if (offset > dso__data(dso)->file_size)
+> +	if (offset > fsize)
+>  		return -1;
+> =20
+>  	if (offset + size < offset)
+>  		return -1;
+> =20
+> -	return cached_io(dso, machine, type, offset, data, size, out);
+> +	return cached_io(dso, machine, entry, offset, data, size, out);
+>  }
+
+[Severity: Low]
+Can the common read path in data_read_write_offset() avoid acquiring
+dso__data(dso)->lock twice back-to-back?
+
+Every cache hit now takes down_read()/up_read() in __dso__data_file_size()
+and immediately re-acquires the same lock in __dso_cache__find().  In
+multithreaded perf top (e.g. per-word DWARF unwinding in access_dso_mem()),
+this doubles the pthread_rwlock atomic operations per read.
+
+Hot trace-decoding paths such as __cs_etm__mem_access() that call
+dso__data_status() before dso__data_read_offset() incur a third lock cycle
+and a second entries list walk.  __dso__data_get_fd() and file_size() also
+re-acquire down_read() right after dso_data__get_entry().
+
+Holding one down_read() across entry lookup, bounds checks, and the cache
+lookup on the fast path, and returning status/size under the same lock for
+dso_data__get_entry() callers, would eliminate the redundant lock cycles.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212051736.1959=
+02-1-namhyung@kernel.org?part=3D11
