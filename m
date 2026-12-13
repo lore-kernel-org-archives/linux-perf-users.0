@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797194069;
-	b=rB6Bluq58TTu1DCggmM4tWExGb81XFFJ73R37ycCnKjd1eHSTWT1wtvjP9AvgZgXufdz
-	 WcBxCpjs9T16GFG1I2E05LJyAoqW5KwTm19ldXJUOit+DMdfiPneFdbRg9ZyBBVVv3X6c
-	 wmjyt27+nYNkdbL4sPGEzo7oWLYNAPWNO/f1JCsCePlvmTInn6S3mpYxr7KEe5895VG5V
-	 c+5mEVaqzjIq5TH8EaYUz6NGV+ttDD1pEgZ4jdC1oBmXselZjosm0t6I+ry2h4F9WAc32
-	 nQbx0v46zN6cTdPvzW7NmDiMeszukNAryX8F1NZiJ9RWWh75xOOyZvbFnDb/3liUrCw==
+	t=1797194074;
+	b=NsA8LGMTxv1cL3iDQP1ypFnmK8xK625GwzN8yqt3YodSyvbNaQnZaxTZgXyPh3uZLlQR
+	 dZFXFVAkuQyBebfeGIdrRpfCGVTsPSDinQykiyMom0RypdWxuxrOk9KYmui/vzvOI2URJ
+	 Con1sbZgcmaI8ki5BuZ40cx9M7kqXRV9wIX9MS84yNfLo5W2K81C29GdHGMfXOS3Uh8Tg
+	 Cik9sePeVtsPb5G83VjpCfosUHlwYqzamlTaWAvtDDQIK+HkfpZVHUERFHz+A4U3v9DXv
+	 Wug2Vzh3dJcSWbL5of0ux+5zuaq63qHu2QYRy+xzJTWqCnhfxYHFrsi8vUyiLVgcFiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797194069;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797194074;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=fAKfL3wWNncaebP0TaKY1wwyIeDJL1cziSrr3plUT9k=;
-	b=KwCNquIgZ4+9C7y/3/BLzJI8lQTpOmdzc0UZunRQYnWV8m9LmdvL8svXWG0GIgPQD/4c
-	 ew5iuQQcGF60KbpgNCdeKX678GLyEH7OX+9hiDBZ9zlmrvn97XoPU74OJg3t+ny+W1iI0
-	 nJO+SYpqLhDw+pHsF0CYlEBqZsRkzE4yljdDQqlSL//Pqjes95/e7MMjdAd7CwHghuWCV
-	 7j0c4M7iTAtNsAQtZ0aqmOPdbSoOfUgIuR+QtQ3oPBNw9f1skWAwIe4BN2b7lUhiU7KS8
-	 YNzuPsgYnxrQOVZZvT/mr8qEH7M03HGejarL05tTFPrx0KC/85Bv+8cK48wVp3Ugtew==
+	bh=C13wPyKBs67oZ1jiSjI1jYe/nvmR6lQ1Epf+QN6aqL4=;
+	b=V4eLi4x+RoHetF9dJX2WiUN9EwmXZV5GiqrWR6rD1IJ5aBRnMhSdFCG39KYhYRbE9CMt
+	 iVMIms1QtTOHSTTB4HRYoBVXbarU8U6bp7PRdPaow0k0uZ9giuYMpvlUb0XInZlwPNnRX
+	 Jt1T/zoxYzWZtE9ffBtXz1nb/M/nM8JJXtVRY6sDlvEmpdkZBZqO1oZEYkXV2OhDnqBGW
+	 i7RuaZylilwq3C1s5IEvMtICtuxPb30R8JPcbMoL8IdXcwkDnQlN6QsXZtoM56xZiI8Qi
+	 1ZUGF3DNRfaCZaa2YZSnGAuZk/Nu0A5Djzx6P7ChbV/vgeE9CHLFVsmUHsu+dAv/tdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gOO/XvY9";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ReJgl82y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D55606A31D;
-	Sun, 13 Dec 2026 20:34:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E282606A336;
+	Sun, 13 Dec 2026 20:34:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gOO/XvY9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA1541F01562;
-	Sun, 13 Dec 2026 20:34:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ReJgl82y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F3E41F00936;
+	Sun, 13 Dec 2026 20:34:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797194068;
-	bh=fAKfL3wWNncaebP0TaKY1wwyIeDJL1cziSrr3plUT9k=;
+	s=k20260515; t=1797194074;
+	bh=C13wPyKBs67oZ1jiSjI1jYe/nvmR6lQ1Epf+QN6aqL4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gOO/XvY9cuR7poNiP9+iWdoxBB50NE1HjOq1vCoKMq+ZLX/c2MnRlp6ThALTdfDgQ
-	 2zwO35L/DMNargLWovleTG7lwN7w9cBEMZo7HcII4ZIfyzLAV01c8V8o+2kgH5nRt9
-	 9QQaaSCADrroIKZBDzCBxAKJlSQbg8JIpzBZm2KxrukzF8BVjRpbwkAvLOOYm3Pju3
-	 MGp2hdpG7jKbtYGNre2gqlkxri+QuGG3rTZtaK7/3aJwjloRLewQXod1+QLPOdV+B/
-	 aYRIspWj72zrFWNw3c4wAVQWaKN+WnPq+UAF7e8XHremGQaRNZMLE4KT706plWkwlW
-	 z6xMP7KBmDqtg==
+	b=ReJgl82ymkLaO4z0nP4e+PnrQ1eMNrN1HhiAI0jtdBWO4RIhU9kA1Q7CC/AOk8ok6
+	 +HJwgeT1Bo7UDycPXHFqqNRBnw1PVhux747eDdMK/bZjFY062FrU/0hAtYVgtsND1C
+	 A7jy7z9St0tQslMAjUXP9rykWa2L+CgExNisXdGVYhjv1b7GkKxD6PT0iYUq1k0ECn
+	 wu/MYk6jKy+xTUKnCN/umcdR8RQsWDY3L7IWQbhyqeBmww87dEEWZ4nX9W/nwxQiMw
+	 Fs7zBOF98JJq450DbDge6lxVL8t5oFVSGiAZx8LTI/q0bBrrza1y3OT4ujz+9VKCl5
+	 5Y9fOI1Mm+HIg==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
 To: Namhyung Kim <namhyung@kernel.org>,
 	linux-perf-users@vger.kernel.org
@@ -54,9 +54,9 @@ Cc: Ingo Molnar <mingo@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	Thomas Richter <tmricht@linux.ibm.com>,
 	Arnaldo Carvalho de Melo <acme@redhat.com>
-Subject: [PATCH v1 5/8] perf annotate-data: Include stdio.h and stdlib.h in the data type browser
-Date: Sun, 13 Dec 2026 17:33:51 -0300
-Message-ID: <20261213203354.18620-6-acme@kernel.org>
+Subject: [PATCH v1 6/8] perf annotate-data: Free the whole browser entry tree on teardown
+Date: Sun, 13 Dec 2026 17:33:52 -0300
+Message-ID: <20261213203354.18620-7-acme@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261213203354.18620-1-acme@kernel.org>
 References: <20261213203354.18620-1-acme@kernel.org>
@@ -71,32 +71,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-annotate-data.c uses snprintf(), calloc() and free(), but only
-included <inttypes.h>, <string.h>, <linux/zalloc.h> and
-<sys/ttydefaults.h>, getting the rest through transitive glibc
-includes. Include <stdio.h> and <stdlib.h> explicitly so the file
-also builds against a libc that doesn't leak them transitively.
+annotated_data_browser__delete_entries() only walked the top-level
+entries, so every entry add_child_entries() allocated below the
+first level -- one per nested member, plus the closing-bracket
+entries -- leaked on teardown, hists array included. The browser is
+opened per hist entry, so a long session over many types added up.
+Make the teardown recursive; entry->data points into the
+annotated_member tree owned by the annotated_data_type and is not
+freed here.
+
+The get_member_overhead() error path freed the entry without
+freeing its hists; free both there too.
 
 Fixes: d001c7a7f4736743 ("perf annotate-data: Add hist_entry__annotate_data_tui()")
 Cc: Ian Rogers <irogers@google.com>
 Cc: Namhyung Kim <namhyung@kernel.org>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 ---
- tools/perf/ui/browsers/annotate-data.c | 2 ++
- 1 file changed, 2 insertions(+)
+ tools/perf/ui/browsers/annotate-data.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
 diff --git a/tools/perf/ui/browsers/annotate-data.c b/tools/perf/ui/browsers/annotate-data.c
-index e4047e97e8a943a4..fe4eb8c9b3734bbc 100644
+index fe4eb8c9b3734bbc..c1d2a5dcc76e2c1c 100644
 --- a/tools/perf/ui/browsers/annotate-data.c
 +++ b/tools/perf/ui/browsers/annotate-data.c
-@@ -1,5 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <inttypes.h>
-+#include <stdio.h>
-+#include <stdlib.h>
- #include <string.h>
- #include <linux/zalloc.h>
- #include <sys/ttydefaults.h>
+@@ -102,6 +102,7 @@ static int add_child_entries(struct annotated_data_browser *browser,
+ 	entry->parent = parent;
+ 	entry->indent = indent;
+ 	if (get_member_overhead(adt, entry, evsel) < 0) {
++		zfree(&entry->hists);
+ 		free(entry);
+ 		return -1;
+ 	}
+@@ -171,14 +172,26 @@ static int annotated_data_browser__collect_entries(struct annotated_data_browser
+ 	return 0;
+ }
+ 
++static void browser_entry__delete(struct browser_entry *entry)
++{
++	struct browser_entry *pos, *tmp;
++
++	list_for_each_entry_safe(pos, tmp, &entry->children, node) {
++		list_del_init(&pos->node);
++		browser_entry__delete(pos);
++	}
++	/* entry->data points into the annotated_member tree, not owned here. */
++	zfree(&entry->hists);
++	free(entry);
++}
++
+ static void annotated_data_browser__delete_entries(struct annotated_data_browser *browser)
+ {
+ 	struct browser_entry *pos, *tmp;
+ 
+ 	list_for_each_entry_safe(pos, tmp, &browser->entries, node) {
+ 		list_del_init(&pos->node);
+-		zfree(&pos->hists);
+-		free(pos);
++		browser_entry__delete(pos);
+ 	}
+ }
+ 
 -- 
 2.56.0
 
