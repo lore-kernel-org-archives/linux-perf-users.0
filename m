@@ -1,61 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797193005;
-	b=CzRCznsDy7BqgzAftc82mNLMqZuVpTiw8RoYfCxgN6hQZvkb395vfjSipLYVxg+eSGXn
-	 wNwRcbHaTUbwxNMawf5wGia5l8NNwzFTjm8qzyqLlGM7iM4G1rX5uPlEX3tXhG7i3sT2s
-	 0H8kjv+v7qR5QkwOUKu7ov1/VZ4nLaLa13GM6EEnAwPvAPykQuXmFq8w+Uta5TMpHZm3X
-	 Nfd+uKCukONFzk4YlCdW7/uxDjVDYr3jHqpt1i8l4UrqRxkw+TL+y764owwwWWGa5cRZf
-	 Ac20Na7yiJ+vAkeOsHWoJ8nld4hYo0jDlSfHNMcPp/NeX6OlBg5UwU7VN28R+kLyF9Q==
+	t=1797193020;
+	b=28gRv/0zepvGGNkFtc9dFEvdBz55D71QdydUn3iDF0JaoQAUlzlNbGpyNajsccW4LjBH
+	 Ic7LiSpBbt0PMM0Jw9zfpNNn/b/hHCFXFrN9NqoOKoch4Zj0xkuUpVJB3fNCiez3On1WX
+	 EJMKlrB9kN1wEJBPrUjjVfkMQlppu/JoUQWr+qa/gN1suetxY20tJlQCwZ+ROHz6OqTdR
+	 ytu1EMdQxWrRAhBGh9VXEeO5b3YQI3u0WO1wJMRWGJvc383CBlhIVksLWmSfgXT5jRXhR
+	 Ah5twerRBCOceixzOt5UOEH0GbVax/uh+s3Y3YB5/FFAC4lU/oSZ6Qr/1yydhmLi6Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797193005;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193020;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=b5zjLyVIUW54qvrHyLPpXlafF/YEaCWopQ1i7rG0l2w=;
-	b=G9BYhhH3NJwxf6ZED3ydhBqSAMNP96qHIRfWdGcDA2Aa4NXcURLDprd+mGDqv7wxpKRr
-	 1Pl59Xbl7TWm6FCmCOT6HHxD34hLfwckwgneB1OJ1wk149xaumSdgDaM0McCEEgrGAYlN
-	 5YuD26LLjGNtaejLZSdcukAoMyL4PQQ5p5BcheiyL7IH1orJE66POwfha6Ry8HLfmecdB
-	 gzesrBjaOwzNQri+pt4gaDVjV+Sa1MM7E+yXG3fCzB+TuZjmZ/iyRwJJcAPSVbPb+iQku
-	 1lsrp4VzHIImhRIRJN2WJNuQb2zA4SAYwdgIZXthuDm/Mqysf/ykCuhZGOHEp7YKa2w==
+	bh=QVKtjkM2BKrvHiyHNSDo7mHhE2J7vR75PsTmGSnPmVQ=;
+	b=rRP8Qb3TI1h3egqxaDXtVKrqZoKtAIykGyVz21B2S870gQFlYkhev/8YUYwzh7DiEFQZ
+	 OpYKUdkR7hurBG48zjrGrXj+GMk0FNIk/hitqP7ddi6Nrhl41k7zn9j0p1jJaR8iewXB0
+	 fE9t8hjK18jpydsp9hNPk7T+koz0NYwo9KEIskeaRiyZ5EgKJfxnWdTv0JTh6HSeVZeJs
+	 ovP6eJRsUoyOBFm3cG7gHXWuWhx5rYSgRpllnGKytK5bXRE9knfWuMmJu/wyIdewK7l2F
+	 c223SqvLlwLESjJQl3k64J5V+uDS5hrqAZrwUXC/jztUgMNiFawOFo3CVcFxr7sftLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ajrO6BiB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HynSoOJH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80230606A32C;
-	Sun, 13 Dec 2026 20:16:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB880606A31D;
+	Sun, 13 Dec 2026 20:17:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ajrO6BiB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60F2C1F01568;
-	Sun, 13 Dec 2026 20:16:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HynSoOJH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3FA91F01563;
+	Sun, 13 Dec 2026 20:16:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797193005;
-	bh=b5zjLyVIUW54qvrHyLPpXlafF/YEaCWopQ1i7rG0l2w=;
+	s=k20260515; t=1797193020;
+	bh=QVKtjkM2BKrvHiyHNSDo7mHhE2J7vR75PsTmGSnPmVQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ajrO6BiB2dWoH527PHmHCNmzGf7t7ViDEliEj58litWbS82XJnJgCLHkvl6rkhbae
-	 mFDrr2RyFQAJzLKTXFIYvfJ/qhsDiasyRoaoqa+89otN9H5j84lca3lYul5LXIdHaz
-	 +sps/xlTnyVXcCG3opHmyHNIkz1Cg9NJ3o6r34EF0TCyPHZk1Z9gdrPpaOenlEV3p/
-	 5BNP4OO+9WxB+koreMs8FYfBCum8fRzkrK7KLeVIbHIdtgYmriL28LhrhprI7pRcFT
-	 3DYqsiFdEqM2ZmvA7Tr2R4Gz7k9fapDIKrLAsQl4WbMIQnvBjhj+4vCWWSOfZLB1wj
-	 3yJqC0u7BmBMA==
+	b=HynSoOJHNqbCYYA+XyQyIN9CMY+v3bcJ/AvETAdG0ERIeeIffS2DV/NGJI+/GhZnh
+	 9tex5BLn167R5qPv4B2PoHCDXjS8rjgys+HK4hdZh7ZdBS49xNJ+FYjTVfqwi4LHVE
+	 ublZeQk0xhJ+GQbFEZ1D/2fVXC64WGPDnXcVzd+48uEcNDbEBfV/kAAIKJHrsrPT/c
+	 RRe9HN/WfdgTaUOEzOIlP/S1IHzWTGLowmW2yT/fTzugFjieNGAkYHXyq4kk+gMqMO
+	 mdFKbBMuILlgmUld/tqVdoM4hoEuAmxMwPtKhFc7E7ycB1CGaWhfUnlSFplw3/ki2D
+	 eOwJZv8N528FQ==
 From: Will Deacon <will@kernel.org>
 To: mark.rutland@arm.com,
-	agustinv@codeaurora.org,
-	Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+	anshuman.khandual@arm.com,
+	robh@kernel.org,
+	Sawan H N <sawan.n@oss.qualcomm.com>
 Cc: catalin.marinas@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org
-Subject: Re: [PATCH] perf: qcom_l3_pmu: Remove CPU hotplug instances on probe failure
-Date: Sun, 13 Dec 2026 20:15:41 +0000
-Message-ID: <179717290416.1217405.3912579053536192823.b4-ty@kernel.org>
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	ganapatrao.kulkarni@oss.qualcomm.com,
+	trilok.soni@oss.qualcomm.com,
+	ashok.raj@oss.qualcomm.com,
+	jonathan.cameron@oss.qualcomm.com,
+	stable@vger.kernel.org,
+	Leo Yan <leo.yan@arm.com>
+Subject: Re: [PATCH v2] perf/arm_brbe: fix shift-out-of-bounds in brbinf_get_cycles()
+Date: Sun, 13 Dec 2026 20:15:47 +0000
+Message-ID: <179717924356.1329555.16023789613538087943.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261126-a35bb25eb5-u21-0@mail.sdu.edu.cn>
-References: <20261126-a35bb25eb5-u21-0@mail.sdu.edu.cn>
+In-Reply-To: <20261210052104.4141021-1-sawan.n@oss.qualcomm.com>
+References: <20261210052104.4141021-1-sawan.n@oss.qualcomm.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -68,20 +75,22 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Thu, 26 Nov 2026 16:29:25 +0800, Guangshuo Li wrote:
-> If perf PMU registration fails after CPU hotplug setup, the hotplug
-> callbacks retain a pointer to freed device data. A completed probe also
-> lacks a corresponding removal path.
+On Thu, 10 Dec 2026 10:51:04 +0530, Sawan H N wrote:
+> brbinf_get_cycles() computes (mant | 0x100) << (exp - 1) in a u32, but
+> CC_EXP is a 6-bit field, so the shift can reach 62. Shifting by 32 or
+> more is undefined: UBSAN reports it during "perf record -j any", and
+> in practice the shift count wraps, so exp == 33 yields a tiny cycle
+> count instead of a saturated one.
 > 
-> Remove the hotplug instance on failure and detach it before
-> unregistering the PMU on removal.
+>     UBSAN: shift-out-of-bounds in drivers/perf/arm_brbe.c:200:26
+>     shift exponent 62 is too large for 32-bit type 'unsigned int'
 > 
 > [...]
 
 Applied to arm64 (for-next/perf), thanks!
 
-[1/1] perf: qcom_l3_pmu: Remove CPU hotplug instances on probe failure
-      https://git.kernel.org/arm64/c/23a1ed0a30f8
+[1/1] perf/arm_brbe: fix shift-out-of-bounds in brbinf_get_cycles()
+      https://git.kernel.org/arm64/c/1c1db82745b7
 
 Cheers,
 -- 
