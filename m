@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797175073;
-	b=2Ig4tJRzPDvkAkagmEqzmbiBcEY/As6ppaDUHMOjXKvINq+aA5QzrPvt3FxoThXCUvxE
-	 daHDz5omMLoBk+hO5r4WMzpaVm2VZO9ckE7TNEvKkhpwOyOnbQx9nRIRj2xu5a+nCxtMf
-	 Rd+05PcfiQVWMbc6UJX8S0Vnf2mfSUL51fuSzzAALshxjEaizsAkryMfftPIqOxmJV8gS
-	 3JGI2scRNdi8hIavEH870Dq7Rbly5RlAcVf7wI/+mGdCh9/2OS+vS4e6ggziZTeOvT9F2
-	 jygh9HKd+pQSxkkiEEn4WCX8nKMpPx2c6a6A2BDveYeDkSHSwLIOaONXSeEZHe+Qg+g==
+	t=1797180155;
+	b=alNvuufsKZv0B9a5xE0pQ8D+Ht7oW8aKle8/GI10elpinUsF4+DQhioQzqL/eTriynJZ
+	 s4FUET6MvnPaof7F5rNcatb4xqb5TAhSpR5srGi7pJPi7qwKBMkeHQU+9uoACl+Aj+Kdw
+	 TdmgQCceTbp417jKr9dgdoKsGnYq7ZkB10uXmZlTZDqGorC8W0hxkjZyGFHmRDqJbZ//K
+	 5Yzb5GQoACK9X/SeIL1Iu5rG0TejE8E/tkt8BQCcIHdsPp1mWV05djKgBDf8xD43m6luv
+	 zgD2U9d0tEmsR4VqKK8kZRm82iwDM3SZwqW7RL+txG6anNjC/NBjUWRHr/5IPXFyIdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797175073;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797180155;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=B2rV+J7C5u37PXt5yOz7mgrrTGjupRlf4gIP1JcUcT8=;
-	b=UnMVZmLEe5FRLttKXSLrYYQnm+L5Nyf9I+7yVUW+oYsG1nST6N/FyFf+fVFc+XP5YYZc
-	 zIBNateaM88idzeTnPAaVOfCcobyxuhO1bfFzd7YeuaMsNPCV0sDr/zVIukQXqsQ4dG/f
-	 XcWKxR7NU4OUvQcbnOfw2653zNr1GTMO43KAEhwoK21YoQqqIkUhYwZtDGi+ZaTlygYqS
-	 Jt7noEnak0kHrC3EABL7730k4cRSaTFHAsOLohIuVP+X2sivYJzwa4XlBFb6a0kKYoHlm
-	 /vEj9fgm8BOftD4JEeP1hv8v4/xHm4JxQVxo+sd3iBZ8bYnY+N3OUqFw2nPOg2yw6sw==
+	bh=Ebd+i0XkJ6wpP1MR7uPW4BSGP8aCBd6lYFsBaAClYFk=;
+	b=wwKRrtfm76jVqEvqUJXu0yDpJi86HxAIlT2Giqg2bLyw71Z/HyAuKJ66ep2LrqLT5qsD
+	 9jsP+ZktLE7VBZxtRpCftWAVHlbm+6R1EohInpfnYz3k2L3PkSvdO01CNUOcewKHxG7VD
+	 WdWeQ5DgAZQi5n1GPIc5FjuhWNaZULsqAHw6LM6KdVSaBs1S07yPABDI9OBSs/78X0Jx1
+	 i3toxTlnqh6kg88E/95bZjhFPUw28z8Wda9lN5xBZxbRFurSpvnKasbLp1h9bDguQst8E
+	 rF5JXED932k/8pILB5eLc9EOPVjzopt7eqiQQfWDVqSQDn4zNK98w5H36povY6Rgfvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b5FLSU35;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGiOy+Xq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 402DA606A31D;
-	Sun, 13 Dec 2026 15:17:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E78606A330;
+	Sun, 13 Dec 2026 16:42:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b5FLSU35
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 394DD1F00936;
-	Sun, 13 Dec 2026 15:17:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGiOy+Xq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8BFA1F01566;
+	Sun, 13 Dec 2026 16:42:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797175072;
-	bh=B2rV+J7C5u37PXt5yOz7mgrrTGjupRlf4gIP1JcUcT8=;
+	s=k20260515; t=1797180154;
+	bh=Ebd+i0XkJ6wpP1MR7uPW4BSGP8aCBd6lYFsBaAClYFk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=b5FLSU35M/5B50FmJOVIo6oHsZpc3TqOUmGfAHxpej8GZ3hgsTpmkHEPUPtWujhGl
-	 eD0f6TK36zCoWiIaPvVSJPl8OmSAs+FBHUt13JdQbcWLvoZOL9WphjlmXeC7GdHFcP
-	 5Pi/HHMhnvNY36hOK/ggAATA4FrttizxqA4+u9zF6fa7f61Wz+8RjD5h3cvqz+rPby
-	 XSWtUNAXKWRQwBxd4kVyw2LDB/h0eSn92VmYecjKGKxkeJT//h4MlhPE/huGt5KCPb
-	 HvOhwm4JEoXvZwR32WrLvaq33hSDhvZkRr6gIXzcm+fD+M/o4JPkhD+LmSqwU189Mn
-	 yp16bmf8W2RbA==
-Date: Sun, 13 Dec 2026 15:17:46 +0000
+	b=gGiOy+XqTI9ovVY9vuUE01MzLMvM8l82tyDRhCllg2ia/9W++2R4ZXcZwFbpbGAFD
+	 4puizVOAxaBQcQHADpAPxrp1zArGoNVK3D7edT0GlBROCskoJBGFsjIofzQb5CpMSy
+	 DU0K2Id+5tX9Nw0CfzP0J69aADmMAT+BVYTmUsbJ6coEetViKaIR2dnmUQzarSYQmn
+	 3jwzuaQX2+5egOvLk194nE8KtkRg+lDrlV/n/RnlpMh2iQsRr3KnKntXqrn036r1Bb
+	 2ZSCJ9VaqQXbYbPUiZHoITxx+cNF2B0zyXelClOxnAJ8tQilYkFXfPUL2ktIJCVIMz
+	 GcdKKBE5fhZsw==
+Date: Sun, 13 Dec 2026 16:42:28 +0000
 From: Will Deacon <will@kernel.org>
-To: Leo Yan <leo.yan@arm.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Ingo Molnar <mingo@kernel.org>
-Subject: Re: [PATCH] perf/aux: Order padding stores before publishing aux_head
-Message-ID: <ax63Ght3mexg4knL@willie-the-truck>
-References: <20261202-perf-aux-padding-order-v1-1-7c69fb8b43f7@arm.com>
+To: Andrii Nakryiko <andrii@kernel.org>
+Cc: bpf@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	catalin.marinas@arm.com, mark.rutland@arm.com,
+	linux-perf-users@vger.kernel.org, peterz@infradead.org,
+	jolsa@kernel.org, rostedt@goodmis.org,
+	Alexei Starovoitov <ast@kernel.org>
+Subject: Re: [PATCH bpf-next v3 1/3] arm64: perf: Don't report the caller
+ twice in caller-regs callchains
+Message-ID: <ax7K9P47YsNEPQaO@willie-the-truck>
+References: <20261201230247.73877-1-andrii@kernel.org>
+ <20261201230247.73877-2-andrii@kernel.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -66,41 +63,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202-perf-aux-padding-order-v1-1-7c69fb8b43f7@arm.com>
+In-Reply-To: <20261201230247.73877-2-andrii@kernel.org>
 
-On Wed, Dec 02, 2026 at 03:45:11PM +0000, Leo Yan wrote:
-> Drivers commonly fill alignment gaps with CPU stores before calling
-> perf_aux_output_skip(). Put smp_wmb() in the helper so all callers
-> order their padding stores before publishing aux_head. This pairs with
-> the reader's smp_rmb() after loading aux_head.
+On Tue, Dec 01, 2026 at 03:02:45PM -0800, Andrii Nakryiko wrote:
+> perf_arch_fetch_caller_regs() sets regs->pc to the return address of
+> the function it is used in (CALLER_ADDR0) and points regs->regs[29] at
+> that function's own frame record, whose saved LR is that same return
+> address. The arm64 unwinder reports regs->pc and then unwinds from the
+> frame record at x29, so the caller shows up twice at the top of every
+> kernel callchain built from perf_fetch_caller_regs(): tracepoint
+> events, software events emitted by __perf_sw_event_sched()
+> (context-switches, cgroup-switches, cpu-migrations), and
+> bpf_get_stack() and bpf_get_stackid() in tracepoint, raw tracepoint,
+> tp_btf and fentry/fexit programs. E.g., for a tracepoint program
+> attached to sched_process_fork:
 > 
-> Fixes: 1a5941312414 ("perf: Add wakeup watermark control to the AUX area")
-> Signed-off-by: Leo Yan <leo.yan@arm.com>
-> ---
-> Intel BTS, Arm SPE and CoreSight TRBE all use perf_aux_output_skip()
-> after writing padding. Ordering those stores in the helper covers all
-> three callers. Each PMU driver still handles its trace hardware's
-> synchronization requirements.
-> ---
->  kernel/events/ring_buffer.c | 2 ++
->  1 file changed, 2 insertions(+)
+>   __traceiter_sched_process_fork+0x44
+>   __traceiter_sched_process_fork+0x44
+>   kernel_clone+0x250
+>   ...
 > 
-> diff --git a/kernel/events/ring_buffer.c b/kernel/events/ring_buffer.c
-> index 95f4fbdfd2764de5b72d901d778c46302f525fad..b564abb7f1e8f798997683b753ced73fadafdcd3 100644
-> --- a/kernel/events/ring_buffer.c
-> +++ b/kernel/events/ring_buffer.c
-> @@ -558,6 +558,8 @@ int perf_aux_output_skip(struct perf_output_handle *handle, unsigned long size)
+> x86 tells such regs apart in perf_callchain_kernel() with
+> perf_hw_regs(): perf_arch_fetch_caller_regs() sets regs->flags to 0,
+> while hardware-saved RFLAGS always has X86_EFLAGS_FIXED set, and
+> regs->ip is not reported for regs that fail the check.
+> 
+> Mark these regs on arm64 by setting pstate to PSR_MODE_EL1t, which
+> exceptions taken from the kernel never have (the kernel runs in EL1h,
+> or EL2h with VHE). For regs with that mode, kunwind_stack_walk() steps
+> to the frame record at x29 before reporting anything, so the unwind
+> starts from the LR saved there and regs->pc is not reported.
+> 
+> regs->pstate of software events emitted by __perf_sw_event_sched(),
+> which BPF perf_event programs see in bpf_perf_event_data::regs, changes
+> from PSR_MODE_EL1h to PSR_MODE_EL1t.
+> 
+> x86 had the same duplicate entry, fixed by commit 6d08340d1e35
+> ("Revert "perf/x86: Always store regs->ip in perf_callchain_kernel()"").
+> 
+> Fixes: 5b09a094f2fb ("arm64: perf: Fix callchain parse error with kernel tracepoint events")
+> Suggested-by: Alexei Starovoitov <ast@kernel.org>
+> Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
+> ---
+>  arch/arm64/include/asm/perf_event.h | 3 ++-
+>  arch/arm64/kernel/stacktrace.c      | 6 ++++++
+>  2 files changed, 8 insertions(+), 1 deletion(-)
+> 
+> diff --git a/arch/arm64/include/asm/perf_event.h b/arch/arm64/include/asm/perf_event.h
+> index ee45b4e77347..7c5ab65d0590 100644
+> --- a/arch/arm64/include/asm/perf_event.h
+> +++ b/arch/arm64/include/asm/perf_event.h
+> @@ -13,11 +13,12 @@
+>  #define perf_arch_bpf_user_pt_regs(regs) &regs->user_regs
+>  #endif
 >  
->  	rb->aux_head += size;
->  
-> +	/* Order any padding stores before publishing aux_head */
-> +	smp_wmb();
->  	WRITE_ONCE(rb->user_page->aux_head, rb->aux_head);
->  	if (rb_need_aux_wakeup(rb)) {
->  		perf_output_wakeup(handle);
+> +/* PSR_MODE_EL1t marks these regs for kunwind_stack_walk() */
+>  #define perf_arch_fetch_caller_regs(regs, __ip) { \
+>  	(regs)->pc = (__ip);    \
+>  	(regs)->regs[29] = (unsigned long) __builtin_frame_address(0); \
+>  	(regs)->sp = current_stack_pointer; \
+> -	(regs)->pstate = PSR_MODE_EL1h;	\
+> +	(regs)->pstate = PSR_MODE_EL1t;	\
+>  }
 
-Thanks, Leo:
+Sorry, but I strongly oppose this hack. There is architectural significance
+to EL1h vs EL1t and it's likely to matter soon:
 
-Acked-by: Will Deacon <will@kernel.org>
+https://lore.kernel.org/linux-arm-kernel/20260918161407.2300-21-will@kernel.org/
+
+As I said before [1], the unwinder is fine here. Fix perf.
 
 Will
+
+[1] https://lore.kernel.org/linux-arm-kernel/avxJjTWOp250aDYC@willie-the-truck/
