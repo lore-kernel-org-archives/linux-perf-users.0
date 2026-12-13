@@ -1,54 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797194991;
-	b=zgoIjwaAPhNoNryZfYbRMAZsHyT8LTzieXvdyBN0cLMqiM0+sgGTElwgG8XY/qASXyeC
-	 IC1wBZpd+A1Fvdft03mmt2vyxff06QVqnMEpJMAnmTBwx0V4WTgLO2HNytTCrwezkVD1k
-	 1Vley5zKHLZ8kBccNA9zNa0Q0ZaPEMbf2GHuOAVu8vISjRl+OjTCOH2hkZkldj8kYYYQS
-	 n2TjAAdiZOUROb+eRJDMrO8ekJJLp6fn2EiraEYmh+q23U4JuZ/P0s0/fXEvaZuG70AYe
-	 j+yyZgv3QHai4uXxmpHo1Z0gupJQhpg3/teRr70EMgVfWh8W/T4sHkbP5arL66H9bsw==
+	t=1797196375;
+	b=qjcdVF0HlHbUlX1RUwKJ0lJI653bS4JknWzSc49FRAjb5KJD1NPJoXjTTBtSUeNv28G7
+	 N/q4XEsQieIwyI7KHcH39tSNA8fzj3OtRIFByZ9J+H42Re3UNhUVNH+QY142ZcYxuZS8T
+	 NysxT7y0RFR5GoCh0xvdPqZzrrz8871hM0R2bzGT1g4L1UPM2ahHGqTY+ZREM+sva7O1Q
+	 XD2NtCy6q+AtjOxwdkpz4JHKZSXQr2hFNsJ9LsejY5qbR9tO0RJAHlPlvqRZQ/7mwgt1O
+	 CZDUWn1hbO1Y7zyrwhT/5rKsDM6YZBBvOdc9Txz1KvN2XvL65wRkB7368x75LZn3RnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797194991;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=iRX0iccjBei8nzYP59qn9Y6xsqejvQngD3xmrFyxUew=;
-	b=ImvVPiKWe4DtBPW2ZEpiiTtig1L+Ojl40praMNZaTlvx1on7j2/O7v3iX8EKIU/zuJ4p
-	 ZPzQU4R/+HdZEEYeX0FrzJMO9iLIgzaSYhYXmdhM6TMDrmRMy+F2J5+s5mjRP5a7ZMfIq
-	 jIRNz9dK399JMmKc/05hXA91YMnr0axfgkMj0UGjpzcI2kG8/9YdMbyQ4CUoycEk8xIrm
-	 8QMJakBuMkTfz2GEwMq+Sfvx+JDNwtjWpviejp0YopkbggNClmDtiUVRZLdeafUgK81ei
-	 +z5ATEIOleFkegXFCPEvRU3G9VBMuXmZFhC3uorBRi/qjrqSJEhqJ6TNAZw6Hnqgkrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797196375;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=TTUe2QqLJvVAzwAL+ZRXPnWKYi0FUlfWIYZ60Sc7EuY=;
+	b=jDlzDQOdi0UAqiGGGGdKIcrLImDvThB8b2QuV8APR4cgruO316OyY6BpCeuzNseCyU2e
+	 9VDEGvRJZel+ZY/7N7g6a74zQ5z5bXKfg+y9HrijKfFAf816D3gk/GDaWqG+C8wdPH77N
+	 n1FyIQiZKOr48aSy2dyN7yoGTBTMJw1aBAGYlgodVgbTeZKVzrOnWBRXfpssiWptGUrNB
+	 nFYTsL/MLbtT66ZjEEGrv/e+woIqEqet0+b3q3pOvzfwOh/RbxJfG2m/zGkTPPv1/xRVw
+	 bGd7GCX9Tt1KUtviYALYCbsK1wwVqZblDQ7cBA4YatpHeXp4w7FZlMqS1ORM/YNMK8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URePHd6r;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="I/9XLx9T";
+	arc=none smtp.remote-ip=80.241.56.172
+Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B60606A32C
-	for <linux-perf-users@vger.kernel.org>; Sun, 13 Dec 2026 20:49:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7383F606A31D;
+	Sun, 13 Dec 2026 21:12:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7383F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URePHd6r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D256C1F01562;
-	Sun, 13 Dec 2026 20:49:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797194990;
-	bh=iRX0iccjBei8nzYP59qn9Y6xsqejvQngD3xmrFyxUew=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=URePHd6rW7B/lf6DxGW492Kbl2G3JXIvGCoR4YRyyLLAb2yASqS0hqCf0T4Onx5w0
-	 On1yzMVIOmejeKA1QygkAf7qcyPeevzLwB+R/xiwvPXB0IpLTASd0F71s/DgyeBEdY
-	 t499+nwIeENNaaiwDfP+ZxO4cGw7gbGDFosFjM1wGnV6URCEGjSnEGtuWkKjdVajWZ
-	 LKTMw7dvbeMOXuN7cA/KbzrBIPQ2P4jVpUC/luAU9Re5F38dVL2CRp9/2eRR44/8HN
-	 zRTJtdOfEhTXpkpyyHDW3OFUBUS+CfHVqf6yi52kcrY0cnDR2B9x5C8nsk9LCF4bBx
-	 GLmnOTnZGqXig==
-Message-ID: <sashiko-outbox-267248@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 0/8] perf annotate: Data type resolution  fixes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Arnaldo Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org
-In-Reply-To: <20261213203354.18620-1-acme@kernel.org>
-References: <20261213203354.18620-1-acme@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=I/9XLx9T
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jnbcX30tlzMkyq;
+	Sun, 13 Dec 2026 22:12:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797196364;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=TTUe2QqLJvVAzwAL+ZRXPnWKYi0FUlfWIYZ60Sc7EuY=;
+	b=I/9XLx9TDBjGdXpks7mMi1XAk/PBj4KepF3mvKt3C729FEE1gEL4ML9EgJUOnG4ZMihHVt
+	+XE84hDDLzzRaNoMo0q4CwyL5xMIi3TP5L1O2X1ke4hzDFCJ2Lb3HuE47Ckrf05R56p2zC
+	IMpiSNpecgLLqyjJrRmF5DZAVxu5cPeUzJibw3HBZ3HUMmJTFc1QYMnd5puD+ouQ8ZwWiE
+	zcu73rNHilRl+zPCEAJ/mXZhSx2EFb69pUrMLc5Q77KxXVH8x6ZETmOB0p8SvX8R7Xrwa0
+	lWm2vmCCUQbtCMDL0MMeGanXfp7hkr7lhiO38YzcV+DVB8FS6xfVfsmqt4UoUA==
+From: Oancea Catalin <john3@mailbox.org>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+Cc: Kan Liang <kan.liang@linux.intel.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ravi Bangoria <ravi.bangoria@amd.com>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>
+Subject: Re: [PATCH v6 0/5] perf/core: Throttle a group outside the PMU interrupt handler
+Date: Sun, 13 Dec 2026 23:12:41 +0200
+Message-ID: <20261213211241.67712-1-john3@mailbox.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208231707.58243-1-john3@mailbox.org>
+References: <20261208231707.58243-1-john3@mailbox.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -58,23 +87,25 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 20:49:50 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-META: guudognmx4rosgh6osgts1eq9jyf1sys
+X-MBO-RS-ID: e7038625cc1969f099b
 
-Sashiko has finished reviewing this 8-patch series:
+On Wed, 9 Dec 2026 01:17:02 +0200, Oancea Catalin wrote:
+> Patch 5 is for the event which patch 2 stops at once. Stopped ahead
+> of its group, it counts less than its siblings, which is again what
+> Dapeng objected to. With a kernel cycles leader at a period of 2000
+> and one sample per tick, a counting cycles sibling counted 26.2
+> million in 10 seconds in the guest below and its leader 19.5 million.
 
-- Patches 1, 2, 5, and 7: no issues found.
-- Patch 3 ("perf annotate: Pass the annotated map_symbol to the..."): 1
-  potential issue (1 Low)
-- Patch 4 ("perf annotate-data: Split three operand x86 instruct..."): 5
-  potential issues (4 Medium, 1 Low)
-- Patch 6 ("perf annotate-data: Free the whole browser entry tre..."): 1
-  potential issue (1 Low)
-- Patch 8 ("perf test: Skip the data symbol test when recording..."): 1
-  potential issue (1 Medium)
+I will drop patch 5 in v7. It relies on the PMU restarting an event
+from inside its own overflow handler, and the review [1] questions
+that for the AMD handler without PerfMonV2 and for P6. So an event
+which overflows a second time before the irq_work has run will be
+stopped ahead of its group again, until the irq_work stops the rest.
 
-Detailed reviews have been sent as separate replies to patches 3, 4, 6,
-and 8.
+v7 will also address the points raised on patch 2 [2].
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213203354.1862=
-0-1-acme@kernel.org
+[1] https://lore.kernel.org/all/sashiko-outbox-257676@kernel.org/
+[2] https://lore.kernel.org/all/sashiko-outbox-257684@kernel.org/
