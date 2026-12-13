@@ -1,57 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797180155;
-	b=alNvuufsKZv0B9a5xE0pQ8D+Ht7oW8aKle8/GI10elpinUsF4+DQhioQzqL/eTriynJZ
-	 s4FUET6MvnPaof7F5rNcatb4xqb5TAhSpR5srGi7pJPi7qwKBMkeHQU+9uoACl+Aj+Kdw
-	 TdmgQCceTbp417jKr9dgdoKsGnYq7ZkB10uXmZlTZDqGorC8W0hxkjZyGFHmRDqJbZ//K
-	 5Yzb5GQoACK9X/SeIL1Iu5rG0TejE8E/tkt8BQCcIHdsPp1mWV05djKgBDf8xD43m6luv
-	 zgD2U9d0tEmsR4VqKK8kZRm82iwDM3SZwqW7RL+txG6anNjC/NBjUWRHr/5IPXFyIdw==
+	t=1797192975;
+	b=MvQxo6y3h+kygGVhQFZDhiHjxyv5nKWhuCBSLJjPGYUBm84/nJI/D8zMM8S34IWIGw6O
+	 +M3W+uuNRpYckvseBKGKnkomgOAVFW+Slx69pI7Krl1ayKd0af1zk0QuHLnkjWPoBeUJW
+	 IUyp9tGkkK2OgOspoFzJ18RmRjpxBkwVq69fZ+gLtCPSenrPqMWT1QJtN60bun6ewnDDb
+	 KdslBVOcVMbsFz9zGqwRWlrRWncAXsWkN3FsrKk9vbCQu+A4nZ4j4WH8klzsQeGNY3oaS
+	 unkXttGvR1lDgI4c6nyeiXe0VTWEipUBwECrcieztpNiSEcXXYY6AaXH26lDX4ofB2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797180155;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ebd+i0XkJ6wpP1MR7uPW4BSGP8aCBd6lYFsBaAClYFk=;
-	b=wwKRrtfm76jVqEvqUJXu0yDpJi86HxAIlT2Giqg2bLyw71Z/HyAuKJ66ep2LrqLT5qsD
-	 9jsP+ZktLE7VBZxtRpCftWAVHlbm+6R1EohInpfnYz3k2L3PkSvdO01CNUOcewKHxG7VD
-	 WdWeQ5DgAZQi5n1GPIc5FjuhWNaZULsqAHw6LM6KdVSaBs1S07yPABDI9OBSs/78X0Jx1
-	 i3toxTlnqh6kg88E/95bZjhFPUw28z8Wda9lN5xBZxbRFurSpvnKasbLp1h9bDguQst8E
-	 rF5JXED932k/8pILB5eLc9EOPVjzopt7eqiQQfWDVqSQDn4zNK98w5H36povY6Rgfvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797192975;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=oEbvTadVb+ZDHU/slT5Oxxqscth7Speed7JQM9/YJ/8=;
+	b=ffQaFEpo3ETfzhP5Pem8GLjrlAeF4nDbhQ9nb+2+NNgl7z9sZ7NOAvujYDChygyBdr79
+	 vSP6My3PZqMRY447Wi3ZyHiWmNyQdykFUaZnhw4E3Gy903bmyfhv+32ss7fC2CioFozxG
+	 wC/0mUKXshMAHbEUVYlY5b7SyBgcJl6aUJVjY3loy1b/c4Hi/voCmSUKEuaI6BfWUeTmL
+	 2Fjy4U0wkNi2quAeUaQVwHTEPLCAK5KkRaIUvGVmlxyKb+NTQDlfn4OFhBc4LTljZO8zx
+	 npwhowvCYyH5Mj1oR8gf88VoGgABaJjFSVsooeiCZRde/lPU3XytvrzBZjUVfP6ixVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGiOy+Xq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOJYFc2u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E78606A330;
-	Sun, 13 Dec 2026 16:42:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A276606A339;
+	Sun, 13 Dec 2026 20:16:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGiOy+Xq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8BFA1F01566;
-	Sun, 13 Dec 2026 16:42:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOJYFc2u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50BA41F01562;
+	Sun, 13 Dec 2026 20:16:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180154;
-	bh=Ebd+i0XkJ6wpP1MR7uPW4BSGP8aCBd6lYFsBaAClYFk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gGiOy+XqTI9ovVY9vuUE01MzLMvM8l82tyDRhCllg2ia/9W++2R4ZXcZwFbpbGAFD
-	 4puizVOAxaBQcQHADpAPxrp1zArGoNVK3D7edT0GlBROCskoJBGFsjIofzQb5CpMSy
-	 DU0K2Id+5tX9Nw0CfzP0J69aADmMAT+BVYTmUsbJ6coEetViKaIR2dnmUQzarSYQmn
-	 3jwzuaQX2+5egOvLk194nE8KtkRg+lDrlV/n/RnlpMh2iQsRr3KnKntXqrn036r1Bb
-	 2ZSCJ9VaqQXbYbPUiZHoITxx+cNF2B0zyXelClOxnAJ8tQilYkFXfPUL2ktIJCVIMz
-	 GcdKKBE5fhZsw==
-Date: Sun, 13 Dec 2026 16:42:28 +0000
+	s=k20260515; t=1797192975;
+	bh=oEbvTadVb+ZDHU/slT5Oxxqscth7Speed7JQM9/YJ/8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=iOJYFc2uMomrIMqG/htsk8+yKIKfdk/P8/9uxgUtKxnAHz419Q4NMj37WjWbxY3EB
+	 tpASgeWrGLs0bVEntB91I2G+bd/qxq9Mf7OjFwCr0etSR7xJjOmQJ0VbGddlr/vr9m
+	 ycnFYUsT0W68CTuNZUqjBfGbVpAbo79fjexyY2bw8PVRsCSPBEecn0n66mlGe6hMFk
+	 mdf7tqNlnP87ZLa3loyOl7iR7mIEWDOmhe80GeWkcNsXbvkQ5vAZxx6lP3rhLoAt3m
+	 77UUowwvsAhYjZHMsvZoNSJnEZVPdyjCJrJmhA++JQgOq+GOMZ8jeV8bYxE5w499OA
+	 YwIrT65HZ0OqQ==
 From: Will Deacon <will@kernel.org>
-To: Andrii Nakryiko <andrii@kernel.org>
-Cc: bpf@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	catalin.marinas@arm.com, mark.rutland@arm.com,
-	linux-perf-users@vger.kernel.org, peterz@infradead.org,
-	jolsa@kernel.org, rostedt@goodmis.org,
-	Alexei Starovoitov <ast@kernel.org>
-Subject: Re: [PATCH bpf-next v3 1/3] arm64: perf: Don't report the caller
- twice in caller-regs callchains
-Message-ID: <ax7K9P47YsNEPQaO@willie-the-truck>
-References: <20261201230247.73877-1-andrii@kernel.org>
- <20261201230247.73877-2-andrii@kernel.org>
+To: linux-kernel@vger.kernel.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: catalin.marinas@arm.com,
+	mark.rutland@arm.com,
+	kernel-team@android.com,
+	Will Deacon <will@kernel.org>,
+	Hauke Mehrtens <hauke@hauke-m.de>,
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <zajec5@gmail.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Besar Wicaksono <bwicaksono@nvidia.com>,
+	Ilkka Koskinen <ilkka@os.amperecomputing.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-doc@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] Support for BCM5301X AXI trace PMUs
+Date: Sun, 13 Dec 2026 20:15:30 +0000
+Message-ID: <179717813087.1315691.7510570354150056155.b4-ty@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261027175124.3518239-1-florian.fainelli@broadcom.com>
+References: <20261027175124.3518239-1-florian.fainelli@broadcom.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,78 +77,31 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201230247.73877-2-andrii@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 03:02:45PM -0800, Andrii Nakryiko wrote:
-> perf_arch_fetch_caller_regs() sets regs->pc to the return address of
-> the function it is used in (CALLER_ADDR0) and points regs->regs[29] at
-> that function's own frame record, whose saved LR is that same return
-> address. The arm64 unwinder reports regs->pc and then unwinds from the
-> frame record at x29, so the caller shows up twice at the top of every
-> kernel callchain built from perf_fetch_caller_regs(): tracepoint
-> events, software events emitted by __perf_sw_event_sched()
-> (context-switches, cgroup-switches, cpu-migrations), and
-> bpf_get_stack() and bpf_get_stackid() in tracepoint, raw tracepoint,
-> tp_btf and fentry/fexit programs. E.g., for a tracepoint program
-> attached to sched_process_fork:
+On Tue, 27 Oct 2026 10:51:21 -0700, Florian Fainelli wrote:
+> This patch series adds support for the BCM5301x PMUs which are AXI trace
+> engines present in the chip.
 > 
->   __traceiter_sched_process_fork+0x44
->   __traceiter_sched_process_fork+0x44
->   kernel_clone+0x250
->   ...
+> Changes in v2:
 > 
-> x86 tells such regs apart in perf_callchain_kernel() with
-> perf_hw_regs(): perf_arch_fetch_caller_regs() sets regs->flags to 0,
-> while hardware-saved RFLAGS always has X86_EFLAGS_FIXED set, and
-> regs->ip is not reported for regs that fail the check.
+> - addressed Sashiko's review by adding the appropriate title length and
+>   group validation
 > 
-> Mark these regs on arm64 by setting pstate to PSR_MODE_EL1t, which
-> exceptions taken from the kernel never have (the kernel runs in EL1h,
-> or EL2h with VHE). For regs with that mode, kunwind_stack_walk() steps
-> to the frame record at x29 before reporting anything, so the unwind
-> starts from the LR saved there and regs->pc is not reported.
-> 
-> regs->pstate of software events emitted by __perf_sw_event_sched(),
-> which BPF perf_event programs see in bpf_perf_event_data::regs, changes
-> from PSR_MODE_EL1h to PSR_MODE_EL1t.
-> 
-> x86 had the same duplicate entry, fixed by commit 6d08340d1e35
-> ("Revert "perf/x86: Always store regs->ip in perf_callchain_kernel()"").
-> 
-> Fixes: 5b09a094f2fb ("arm64: perf: Fix callchain parse error with kernel tracepoint events")
-> Suggested-by: Alexei Starovoitov <ast@kernel.org>
-> Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
-> ---
->  arch/arm64/include/asm/perf_event.h | 3 ++-
->  arch/arm64/kernel/stacktrace.c      | 6 ++++++
->  2 files changed, 8 insertions(+), 1 deletion(-)
-> 
-> diff --git a/arch/arm64/include/asm/perf_event.h b/arch/arm64/include/asm/perf_event.h
-> index ee45b4e77347..7c5ab65d0590 100644
-> --- a/arch/arm64/include/asm/perf_event.h
-> +++ b/arch/arm64/include/asm/perf_event.h
-> @@ -13,11 +13,12 @@
->  #define perf_arch_bpf_user_pt_regs(regs) &regs->user_regs
->  #endif
->  
-> +/* PSR_MODE_EL1t marks these regs for kunwind_stack_walk() */
->  #define perf_arch_fetch_caller_regs(regs, __ip) { \
->  	(regs)->pc = (__ip);    \
->  	(regs)->regs[29] = (unsigned long) __builtin_frame_address(0); \
->  	(regs)->sp = current_stack_pointer; \
-> -	(regs)->pstate = PSR_MODE_EL1h;	\
-> +	(regs)->pstate = PSR_MODE_EL1t;	\
->  }
+> [...]
 
-Sorry, but I strongly oppose this hack. There is architectural significance
-to EL1h vs EL1t and it's likely to matter soon:
+Applied bindings and driver to arm64 (for-next/perf), thanks!
 
-https://lore.kernel.org/linux-arm-kernel/20260918161407.2300-21-will@kernel.org/
+[1/3] dt-bindings: perf: Describe the Broadcom BCM5301X AXI PMU
+      https://git.kernel.org/arm64/c/246e76ff5257
+[2/3] perf: Add Broadcom BCM5301X AXI Trace Module counters
+      https://git.kernel.org/arm64/c/0cfc11c6c689
 
-As I said before [1], the unwinder is fine here. Fix perf.
-
+Cheers,
+-- 
 Will
 
-[1] https://lore.kernel.org/linux-arm-kernel/avxJjTWOp250aDYC@willie-the-truck/
+https://fixes.arm64.dev
+https://next.arm64.dev
+https://will.arm64.dev
