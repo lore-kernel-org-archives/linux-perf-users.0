@@ -1,66 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797193026;
-	b=VXGpEU8R+4GWF9QS2qXkwDLzIJK4YCtO8wo7H0PP406AtUk+EFockU8bd33Y3vL2OJSk
-	 36rlPY5+OQaa5ftFprdgUNW0UY7+uc9VIJI8efq7G/EpKbdJX+BfeNSrwMOHQck4Qo2Xb
-	 jf9dimEGu+sVutwWTR5Xj90k723//7/mD33Llzd+a47R42/bdckmudRzvgFF/361OFI4d
-	 gtUltYii9En6j1zZQOLjILTk0w2k/Qf9rDiTa624J/jX4apijPUP0iU2mrQsMS2fJHsC3
-	 +KlDmzeAPGT8+BFAlz4BQzqiLyUuJlXWcbrq2CN54ssQv0yDnCYZG7qAukf/hxsi6og==
+	t=1797193027;
+	b=nvBKssE2cAlBzBEAPHG39i8lX9EAXiWzhT7m4sI070UVrg5MZUyeg1rAbECzhxb67Dmw
+	 FpfjHztQGezuaggRLA8RvgAl30LkhuJQI/TGXBy4Ao/ZWbuyJxmQWyaU2stzD67AKHgG5
+	 xp6X9PxGLVS8UP1ftPEQcv4IquzU/rbBJuD7MqABYp8xA9DqfghXiyPI48rx9pmLiltSz
+	 pwA1Hw5Cu1Rjaj9D46xnC++j6xRoYYH81ENANHOMA0vIIxDH3usMI5crTljHeKZrJWVqD
+	 Q8KTziMJp/N4Lkah/6lAdhvE3jpXFWmU7vmFCvzgG+iNiQEGQSLM0wPGyzBr22OErHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797193026;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=xyJwE8SmWYoKMgyxS6iYoDPZD6cIg5J5Vpy/CBei+bA=;
-	b=EKeVhFkAcFNVgKCs9buLBg6CJjj9YJWsko2SdHjU/WckJTxk3RIoFNoUDEaYiRNIZDkz
-	 6ogN0MeK8S3PdSBtIPLz6TjGcovZGtvAxo17Tcom7HYv668TFQ3phEL3oknw2n1GZn9SO
-	 +vQwKpIAcZyYz9Xbv6KxVU0aPhHShf17X4uHDHf1RWWqaZ5YGyDplkh83YJff/fND3zc5
-	 hi/5Nx9shJtP+4Z/0YdnSoQvW6J2AH1tbZTCmhN+i9US1vhs/vrcepwhx4fD1AAXb0Qr2
-	 4csyu4Sh4JvZ2dxKMoOGmctiofme11dZXetvS78za0pfDGB7Hh7xElbAcCNwkf5Nb8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193027;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ocjKXPQtFSOGkIG+eUuqYa5geH+0DskB+k5jjseJcfA=;
+	b=FthbKPVdaaSA7roO2i+CJYPsOdo3pnELpccpR29TG8IMOTbXQOddcJSkZ5/2ZZJqLssd
+	 6rUZKmQlXrqhQ5jsb8fIYNNIPDrZpa1uzGLDFpQCtn8/bEW2ddmjmCZIXW8NqnJNHpWUJ
+	 ZvDKDv9EiNuXMWbK5LEl/ANEnOX5vQ5ZQal56PoJnrpdvdUrPjujgjaRQlxhV+XTyTumB
+	 ohkLUIAqw0UUzfInQFEB4XrjTIsmGPjyuzIbKAgfEmREYKQbcFgl4DhdA3FHhy2LtjfDf
+	 Gk+at9pMfAbxzTxojK4A87d0GLmFHDE4FNKX0XX1moERHlHiIxpHkaa2a+gwmRXuw5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YniW2prZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lttlijNR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58574606A32F;
-	Sun, 13 Dec 2026 20:17:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9738A606A331;
+	Sun, 13 Dec 2026 20:17:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YniW2prZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62B371F00936;
-	Sun, 13 Dec 2026 20:17:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lttlijNR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41FCB1F01568;
+	Sun, 13 Dec 2026 20:17:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797193026;
-	bh=xyJwE8SmWYoKMgyxS6iYoDPZD6cIg5J5Vpy/CBei+bA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YniW2prZojv70UKBFFJAT8rtFaMYz/O360SNhGiCUxkc0qkMwWmo02xrKuyz+EflY
-	 bDf6pku09F3dK88ZgnjgmgF6476ku/TZpvU68I5F/VgtHby8ggnTubFQZMyYekvnZc
-	 lQOok+2F2taGR0y6iG7fVtfe268fpGlNRu8JZyQaFWCEyZtnZITtlZylTQkpX4Rn7Z
-	 eJRAexnjCDErw0xDYxOaLrOH6vo4/DbIXVI4OiY7CegBLmdo3TYxk8mmb5f0NdP9TM
-	 M9voul3KkzGEGYWvnMD7OpjJHGTNxvdKV8Pj2GOltfeoySLu0RlmuzLm/QFZtPcLa6
-	 VbjT3GrWo5y7Q==
+	s=k20260515; t=1797193027;
+	bh=ocjKXPQtFSOGkIG+eUuqYa5geH+0DskB+k5jjseJcfA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lttlijNRZGaR9MW0uHsmHTjRRuD9ebnpwBQIqOhTFf7jiBvr0E7GNtrMwXk+BkGTB
+	 kk4IOdv7YISIRHNMhKbZO7WKJZzCy9Dm40FhyKfX09KK3FxueG8Ai6aLVTKxDKbBVz
+	 hJ7jPdkmu+YBcqAT8TFDFx3BJN5hR6FY6E6dCaqDyeWdZEfvot1sxgUnknQRVscnkt
+	 SmnKwhtqwffo4RAfvz3wwhEqK50jM7xE/BArAPy6J0UpOCEkvIs9Acd5GrfA1Ufm23
+	 5oyS8fojboMt5lLVAlNikFt81arooJKPmYfgcHEV1Cyy6utJwxzR5p0ctwkPKsHCJ7
+	 YerkKG73dt9iw==
+Date: Sun, 13 Dec 2026 20:17:01 +0000
 From: Will Deacon <will@kernel.org>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	TAKANO Mitsuhiro <takano32@gmail.com>
-Cc: mark.rutland@arm.com,
-	kernel-team@android.com,
-	Will Deacon <will@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	James Clark <james.clark@linaro.org>,
+To: Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: linux-kernel@vger.kernel.org, Hauke Mehrtens <hauke@hauke-m.de>,
+	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
 	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] arm64: perf: Drop the example the userspace counter section points at
-Date: Sun, 13 Dec 2026 20:15:49 +0000
-Message-ID: <179717210341.1162557.13528579365801891116.b4-ty@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261125100357.1937729-1-takano32@gmail.com>
-References: <20261111034432.2020955-1-takano32@gmail.com> <20261125100357.1937729-1-takano32@gmail.com>
+	Mark Rutland <mark.rutland@arm.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Besar Wicaksono <bwicaksono@nvidia.com>,
+	Ilkka Koskinen <ilkka@os.amperecomputing.com>,
+	"moderated list:BROADCOM BCM5301X ARM ARCHITECTURE" <linux-arm-kernel@lists.infradead.org>,
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
+	"open list:ARM PMU PROFILING AND DEBUGGING" <linux-perf-users@vger.kernel.org>,
+	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>
+Subject: Re: [PATCH v2 0/3] Support for BCM5301X AXI trace PMUs
+Message-ID: <ax79Pcoc0R1cE241@willie-the-truck>
+References: <20261027175124.3518239-1-florian.fainelli@broadcom.com>
+ <auSHoj46Os6gSEUH@willie-the-truck>
+ <d1436c92-b7a9-4220-a69a-1ec72eb9f5bf@broadcom.com>
+ <763e3242-9d6e-4df0-bf72-6148b071531a@broadcom.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -70,33 +72,41 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <763e3242-9d6e-4df0-bf72-6148b071531a@broadcom.com>
 
-On Wed, 25 Nov 2026 10:03:57 +0000, TAKANO Mitsuhiro wrote:
-> Documentation/arch/arm64/perf.rst points at
-> tools/perf/arch/arm64/tests/user-events.c, in the text and in the link
-> target, but that file is not in the tree and no commit in the history
-> leading to this base has added one.
+On Mon, Dec 07, 2026 at 04:36:29PM -0800, Florian Fainelli wrote:
+> On 10/30/26 10:11, Florian Fainelli wrote:
+> > Hi Will,
+> > 
+> > On 10/30/26 05:03, Will Deacon wrote:
+> > > Hi Florian,
+> > > 
+> > > On Tue, Oct 27, 2026 at 10:51:21AM -0700, Florian Fainelli wrote:
+> > > > This patch series adds support for the BCM5301x PMUs which are AXI trace
+> > > > engines present in the chip.
+> > > 
+> > > Do these replace/interact/support the series from Ian at:
+> > > 
+> > > https://lore.kernel.org/r/20261002175738.3242646-1-irogers@google.com
+> > > 
+> > > ?
+> > 
+> > This is a different piece of hardware, I was initially hoping we could
+> > cover it using Ian's PMU driver for 2835/2711/2712 but it's really much
+> > simpler and different on the BCM5301X SoCs. Thanks for checking though.
 > 
-> The section already describes how to use the libperf helpers and points at
-> tools/lib/perf/tests/test-evsel.c as the example, so the sentence that
-> sends the reader elsewhere is redundant.  Remove it and the link target
-> rather than pointing at another test, and give the commands to build and
-> run that example in the How-to section, next to the reference it belongs
-> to.
-> 
-> [...]
+> Will, anything I should be doing to get this moving forward? Thanks!
 
-Applied to arm64 (for-next/docs), thanks!
+Send beer!
 
-[1/1] arm64: perf: Drop the example the userspace counter section points at
-      https://git.kernel.org/arm64/c/0cd91072f367
+Joking aside, I had to change this driver from tristate to bool when I
+applied it because it otherwise breaks arm64 allmodconfig:
 
-Cheers,
--- 
+  | ERROR: modpost: drivers/perf/bcm5301x_axi_pmu.ko: symbol '__cpuhp_state_add_instance_cpuslocked' undefined!
+
+so please follow-up with a fix for that if you want the thing to be
+modular.
+
 Will
-
-https://fixes.arm64.dev
-https://next.arm64.dev
-https://will.arm64.dev
