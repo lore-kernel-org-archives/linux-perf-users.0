@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797204414;
-	b=B0IUFb0E+PeSOFVuA+tcVnJx3ZED9bk4djpeQeUAyHz2MN5qtBG+QctZLvU5cYnE6iR3
-	 NKwC3c0qVdK8/sKp8p1c9PwOlQURpMkopsgvVIKfki2QC+DkX4gX2MWR4/tO4wqKmJquk
-	 fMzRnmlaNKmDMI2vl3cUiqBGLnf4lgM6Fwr3hrWA7s2dQrswLGGZut4cufs/yM70pYmSX
-	 Jq31cAdxU0D+lbT8j+K+z/y3vvSWvyztkqcr1eKRwv8sIR5164GTlF1htZ/sEF79dMCMv
-	 nASea0HVij5M8KzrUT1msLOjEr849TT5ZPX/H3156/6DKUZJLqVF1bLdL/g+CBxNh2w==
+	t=1797205728;
+	b=Kzg1LSDg1WnFSixEaUbXquj/JUDRl0CWaaZuroP9Od4IGKaMHSnLdc/s6NbjtmM/s7di
+	 AddyeUfcQgGDYpVLGviVQ+c9WblLvfOexfVY3PLI+oebwo5dbQAjK9aiZcsDQJZuToBaV
+	 JztO98tpLuaaw/L7tSZj0uhc/S1rX+w2nX6Jd2361MgJnqsnrGpnWVU6qtjL/xVY0ELRL
+	 KWQljDxatxxl23MyM2phuLQdM9COFkqEpSXhpXQTdAbyrhF1Ur2laKOuRnzxaxs+Dd2q1
+	 zkVzZ9LF7woe8FVAwIQN4s3ndFeBW849RfTcsxfmKvTLUXlqfNHRVaI/zqD15YUq/QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797204414;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=+yu2E/dk0NHgmmD0khUng/i7SImjS582qvjGJ5ri4bQ=;
-	b=SeMcjx1T4SkXZYkOsWdu2R5Xt5W59zyfYm8lTmy1D7IwO1FH3zhnycc0EkOmA+q0moFK
-	 y9blvAD+qG3H5B/Rmn4GwaIWRzAPhKN/4TK9omEl4c1I/japQGZShwsYWOSNyMF7QWCtI
-	 C8sySy9X8UqD32QWCC7kCH3Z02yMaNHs+5KCoFAWQGnF5mPfcujgsBt+Z/OkaheJyBdvG
-	 u9sR64Bcd70u05AojtD7Jl4HED25YP3S+T1UtRjaAIx7uAzSk+xFAVfbcinZr66orZ8Fi
-	 1KrZbWYM9+8WeElzq7rtMJTbJ/XFdnsO24D3zq9vWllYt4Do+9k45VtvIVQwKJXCh0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797205728;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=iyertHdQ8lAghZB8wbfKTV+aR1HSozJ29q8JUVtsbug=;
+	b=FTjlq2NG1FpIrhWPSC/PUAz377e2SoZsDp35ejrfnDmYbXPyVYt8gEtuaCdgeYhLIeLE
+	 f27UqhqWkAoSgYvS20xi7zrTI/wMOHSbUMkgqgxhnnrS8dS8YSDoksxTVHmGKK3BO1Exm
+	 /EBbRENbJG+5zJvRR3+deYMX8cAtmLG7s80uu8qozRqF/qN6DWfgKQSE6bT2fnBTu78DB
+	 Pp+qAYKDdk1KSchcXZ4e1qiD8vWJyvNzm1cyHpiSHzVsX8NgOLSONcKxxuXo30Y226Rd+
+	 jF5yIvpARTPVryu0NTcaQnOBEIapSnztVrcsMzneh+6mWz2U+4swRWFkFljarNIbUvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Euzblyhg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kfy1IGzi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD640606A31D;
-	Sun, 13 Dec 2026 23:26:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 077CD606A31D;
+	Sun, 13 Dec 2026 23:48:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Euzblyhg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C00D51F00936;
-	Sun, 13 Dec 2026 23:26:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kfy1IGzi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FF0B1F01562;
+	Sun, 13 Dec 2026 23:48:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797204414;
-	bh=+yu2E/dk0NHgmmD0khUng/i7SImjS582qvjGJ5ri4bQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EuzblyhgxDaO+gQZU4X3h/Au/EpCq2DUXxZ9tJob0HruJwVE2wzZno6FmNu62I3vW
-	 +R9QF2bfH1RAlhaLgJCLO+MNS/UYZm9JmWb0si8sQ2ff4aeQ5WCSmBcuuTSbmGDNWf
-	 f0rKQDIzFUYw1vc+zHsCVcqoxCn5xQ/rXEpGY242jlEaIzt6q7HqrG/5NVDp0UV/AO
-	 H/xZ3aoleMxzo1dnwJyzHT/7XiissRxhlfPPuPNu1YsNfg190PDsM4R8LNlpsF4kRH
-	 kAt0xjXtpcTuFsS2AXkbuDT4XEPTRCvVSzTWD3+eiVc2Nn9cT8LPnMs76INgHKvSFE
-	 Ue/Np1G8SqHuA==
-Date: Sun, 13 Dec 2026 15:26:51 -0800
+	s=k20260515; t=1797205727;
+	bh=iyertHdQ8lAghZB8wbfKTV+aR1HSozJ29q8JUVtsbug=;
+	h=From:To:Cc:Subject:Date;
+	b=Kfy1IGziArBjzSsV0efFTfUBXuMlBkZmXMb/z9PMfWYUqCu0wqmN6+tHu35z1irQX
+	 XUfv+nuPHcImGYX3hklG8e5wGlXbnNXKHCva5aeaO6IlUfqb62UhKFpJr29X+KywLJ
+	 PXW+t+39rdVpCQdvnje8ngnH9S1dh2m8cGv5pEVzlOsIUjMfFq/bfF9gOiB6FpoVQ0
+	 RpxLwRqs/DumWx4735vOV9DlAUlSRYDUVQF0XEwDAdfQMwkG6WAozW2FRjAKDhe0iJ
+	 EXWOCVWDLaQwaqkJpn9jQj2kaahxGcss+iljZl8QJTXGUaoB+tbH1m7HiogBN5f6xQ
+	 50SBRQQIL6IrA==
 From: Namhyung Kim <namhyung@kernel.org>
-To: Tabby <nyanpasu256@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: Fwd: Inaccurate unwinding/symbol resolution in `perf
- report/script`?
-Message-ID: <ax8pu90R-gKlIFhX@google.com>
-References: <CAL57YxZDQFH4cuv+dRbWwN5rv9K-45XbaznSQTQd9xBZLP9Dew@mail.gmail.com>
- <CAL57YxZ5eVuKC6u0uRN96vx7Hr6Pa+2HgE2mLoj4H087ARoOEQ@mail.gmail.com>
- <axPJa1vWTn0MDFPd@google.com>
- <CAL57YxYkFtsW7adC3WSi5pfLz2FWmsHH4newpmdQ5O-=hwbB9Q@mail.gmail.com>
- <axkBxY4hKwrm6-TQ@google.com>
- <CAL57YxYsV+23Fw6vOZ+XXWv34z0c_pgqwGO4x4KD5V41Ma6KPQ@mail.gmail.com>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: Ian Rogers <irogers@google.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	LKML <linux-kernel@vger.kernel.org>,
+	linux-perf-users@vger.kernel.org,
+	Tabby <nyanpasu256@gmail.com>
+Subject: [PATCH] perf script: Keep exited threads for off-cpu events
+Date: Sun, 13 Dec 2026 15:48:43 -0800
+Message-ID: <20261213234843.393443-1-namhyung@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -64,135 +63,92 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAL57YxYsV+23Fw6vOZ+XXWv34z0c_pgqwGO4x4KD5V41Ma6KPQ@mail.gmail.com>
 
-On Wed, Dec 09, 2026 at 02:42:54PM -0800, Tabby wrote:
-> On Tue, Dec 8, 2026 at 11:22 PM Namhyung Kim <namhyung@kernel.org> wrote:
-> > I'm just curious why frame-based callchains which are already in the
-> > samples are different when you use Samply.  The inlined entries are
-> > added by perf report/script using binary's DWARF data.  But other
-> > entries should be identical.
-> >
-> > Can you run perf script with --no-inline option?
-> >
-> > Thanks,
-> > Namhyung
-> 
-> Hmm for simplicity I'll just paste the `perf script` text output for
-> the `sched:sched_switch` sample (others probably have different
-> properties):
-> 
-> (... kernel frames)
-> ffffffff8240012f entry_SYSCALL_64_after_hwframe+0x76 ([kernel.kallsyms])
->    7fee6d511730 __poll+0x90 (/usr/lib/libc.so.6)
->    7fee6d8f1da2 [unknown] (/usr/lib/libncursesw.so.6.6)
->    7fee6d8f2a9f wgetch+0x3f (/usr/lib/libncursesw.so.6.6)
->    55d48a475934 ScreenManager_run+0x264 (/usr/bin/htop)
->    55d48a45dada CommandLine_run+0xa4a (/usr/bin/htop)
->    7fee6d427781 __libc_start_call_main+0x81 (/usr/lib/libc.so.6)
->    7fee6d4278b9 __libc_start_main@@GLIBC_2.34+0x89 (/usr/lib/libc.so.6)
->    55d48a453075 _start+0x25 (/usr/bin/htop)
-> 
-> - _start -> __libc_start_main@@GLIBC_2.34 -> __libc_start_call_main is
-> unchanged. I suspect a system update added the symbol versioning?
-> 
-> - CommandLine_run -> ScreenManager_run no longer has stray inlined
-> frames in between (but this is just because perf no longer outputs
-> them?)
-> 
-> - wgetch -> [unknown] -> __poll is still retained, missing nc_wgetch
-> and similar (in libncursesw.so).
-> 
-> wgetch+0x3f is the return address from calling _nc_wgetch, but the
-> next frame is [unknown]:
->    0x00007f536761ea9a <+58>:    call   0x7f536761dbc0 <_nc_wgetch>
->    0x00007f536761ea9f <+63>:    cmp    $0xffffffff,%eax
+Off-cpu events collected in BPF maps are synthesized at the end of the
+session with a dummy timestamp (OFF_CPU_TIMESTAMP) after target tasks
+have already exited.  But perf script doesn't set symbol_conf.keep_
+exited_threads to true.  As a result, exited threads and their memory
+maps are removed before the at-the-end off-cpu samples are processed,
+causing perf script to print [unknown] for all stack frames.
 
-Hmm.. I suspect it doesn't use the return address properly.  The return
-address points to the next instruction.  For inlining, it should use the
-address minus 1.
+Check for off-cpu events when it opens a session and set the symbol_conf
+to true so all analysis commands exited threads and can symbolize
+at-the-end off-cpu samples properly.
 
-> 
-> ----
-> 
-> I just tried `samply import` and Firefox Profiler, took a closer look
-> at the "Call Tree" tab instead of "Stack Chart", and found that Samply
-> resolves not only symbols, but *filenames* (eg.
-> `/usr/src/debug/ncurses/ncurses/ncurses/../ncurses/./base/lib_getch.c`,
-> including the rather messy path operators). I'm not sure how it
-> achieves this.
+Also extend the offcpu record test to verify that perf script resolves
+both comm and DSO for the at-the-end samples.
 
-You can use `perf script -F +srcline`.
-
-> 
-> ----
-> 
-> How does gdb resolve the tricky part of the stack?
-
-gdb uses DWARF to unwind the callstack so it's a completely different
-way.  You can use `perf record --call-graph dwarf` to enable DWARF
-unwinding.
-
-> 
-> #2  __GI___poll (fds=fds@entry=0x7fff704df1f0, nfds=1,
-> timeout=timeout@entry=1000) at ../sysdeps/unix/sysv/linux/poll.c:29
-> #3  0x00007f536764d366 in poll (__fds=0x7fff704df1f0,
-> __nfds=<optimized out>, __timeout=1000, __fds=<optimized out>,
-> __nfds=<optimized out>, __timeout=<optimized out>) at
-> /usr/include/bits/poll2.h:44
-> #4  _nc_timed_wait (sp=0x55dd948a31f0, mode=3, milliseconds=1000,
-> timeleft=0x0) at ../ncurses/./tty/lib_twait.c:276
-> #5  0x00007f536761dda2 in check_mouse_activity (sp=0x55dd948a31f0,
-> delay=<optimized out>) at ../ncurses/./base/lib_getch.c:171
-> #6  _nc_wgetch (win=0x55dd9492a6f0,
-> result=result@entry=0x7fff704df354, use_meta=1) at
-> ../ncurses/./base/lib_getch.c:510
-> #7  0x00007f536761ea9f in wgetch (win=0x55dd9492a6f0) at
-> ../ncurses/./base/lib_getch.c:670
-> 
-> - gdb resolves source files properly.
-> 
-> - gdb only prints instruction addresses for wgetch,
-> check_mouse_activity, and poll. In reality, the stack frames were
-> created by _nc_wgetch (with inlined check_mouse_activity) and
-> _nc_timed wait (with inlined poll), as typing `disas` on the inner
-> frames returns the outer frames.
-> 
->   - poll is a wrapper function defined in poll2.h, which invokes
-> __glibc_fortify(poll, ...). gdb says the next frame is __GI___poll
-> with source code __poll.
-> 
-> - Samply resolves _nc_wgetch and the inlined check_mouse_activity, but
-> only resolves a `poll` frame even though it was inlined into
-> _nc_timed_wait.
-> 
-> - There are two compiled functions (and likely stack frames) between
-> wgetch and __poll: _nc_wgetch and _nc_timed_wait. `perf script` only
-> shows one [unknown].
-> 
-> Do I have any conclusions? Not really.
-
-I think we can try the retaddr - 1 for inlining.  Can you please test
-the below patch on top of the perf-tools-next?
-
-Thanks,
-Namhyung
-
+Fixes: 9ffa6c7512ca ("perf machine thread: Remove exited threads by default")
+Reported-by: Tabby <nyanpasu256@gmail.com>
+Closes: https://lore.kernel.org/linux-perf-users/CAL57YxYkFtsW7adC3WSi5pfLz2FWmsHH4newpmdQ5O-=hwbB9Q@mail.gmail.com/
+Signed-off-by: Namhyung Kim <namhyung@kernel.org>
 ---
-diff --git a/tools/perf/util/machine.c b/tools/perf/util/machine.c
-index 25a80a2e721a0741..46b7caf1d2af2aa0 100644
---- a/tools/perf/util/machine.c
-+++ b/tools/perf/util/machine.c
-@@ -2215,7 +2215,7 @@ static int append_inlines(struct callchain_cursor *cursor, struct map_symbol *ms
-        if (!symbol_conf.inline_name || !map || !sym)
-                return ret;
+This patch was generated with AI assistance (Gemini) based on the bug
+report in the thread above.  The root cause analysis, code change, and
+test addition were produced by the assistant, compile-checked with
+clang, and checked with checkpatch.pl.
+
+ tools/perf/tests/shell/record_offcpu.sh | 13 +++++++++++++
+ tools/perf/util/session.c               | 14 ++++++++++++++
+ 2 files changed, 27 insertions(+)
+
+diff --git a/tools/perf/tests/shell/record_offcpu.sh b/tools/perf/tests/shell/record_offcpu.sh
+index ee095df47358b386..cb011f6f86a03181 100755
+--- a/tools/perf/tests/shell/record_offcpu.sh
++++ b/tools/perf/tests/shell/record_offcpu.sh
+@@ -142,6 +142,19 @@ test_offcpu_below_thresh() {
+     err=1
+     return
+   fi
++  if ! perf script --time "${dummy_timestamp}," -i ${perfdata} -F comm | grep -q 'sleep'
++  then
++    echo "${test_below_thresh} [Failed to resolve comm for at-the-end samples]"
++    err=1
++    return
++  fi
++  if ! perf script --time "${dummy_timestamp}," -i ${perfdata} -F dso | \
++       grep -v '\[unknown\]' | grep -q '[[:graph:]]'
++  then
++    echo "${test_below_thresh} [Failed to resolve DSO for at-the-end samples]"
++    err=1
++    return
++  fi
+   # plus there shouldn't be any direct samples
+   if perf script --time "0, ${dummy_timestamp}" -i ${perfdata} -F event | grep -q 'offcpu-time'
+   then
+diff --git a/tools/perf/util/session.c b/tools/perf/util/session.c
+index 4d9450ef5df8e9ce..3fda4946a7029359 100644
+--- a/tools/perf/util/session.c
++++ b/tools/perf/util/session.c
+@@ -56,6 +56,7 @@ static int perf_session__deliver_event(struct perf_session *session,
+ static int perf_session__open(struct perf_session *session)
+ {
+ 	struct perf_data *data = session->data;
++	struct evsel *evsel;
  
--       addr = map__dso_map_ip(map, ip);
-+       addr = map__dso_map_ip(map, ip - 1);
-        addr = map__rip_2objdump(map, addr);
-        dso = map__dso(map);
+ 	if (perf_session__read_header(session) < 0) {
+ 		pr_err("incompatible file format (rerun with -v to learn more)\n");
+@@ -73,6 +74,19 @@ static int perf_session__open(struct perf_session *session)
+ 	if (perf_header__has_feat(&session->header, HEADER_STAT))
+ 		return 0;
  
++	if (session->evlist) {
++		evlist__for_each_entry(session->evlist, evsel) {
++			if (evsel__is_offcpu_event(evsel)) {
++				/*
++				 * Off-cpu events are synthesized at the end of
++				 * the session and may reference exited threads.
++				 */
++				symbol_conf.keep_exited_threads = true;
++				break;
++			}
++		}
++	}
++
+ 	if (!evlist__valid_sample_type(session->evlist)) {
+ 		pr_err("non matching sample_type\n");
+ 		return -1;
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
