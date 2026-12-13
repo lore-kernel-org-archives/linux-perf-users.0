@@ -1,64 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168205;
-	b=JflB+rapS7YsfwcYwrPptgPVlCfPcEYimB5DoPbPgHjobls/Fqocx9IahwM2Of5+IPFq
-	 3d7tf5HMWa9mmW6kH+4I/uP/ntjFmysZzfTR7RgWtZuw3EZKevwxZRG5c0qqvHZXcR9W0
-	 SkFQQbIuEKDxYUyR+dIECJerOufNJ5gOuoeiaf+Vxv9QLzHRwJ977qVSAb/VxIatHLzLw
-	 oee1Ay75wgHlZcjy57ZZu8gpKViArpKpU4s6HZUbnHx0NpD4+oQSp2cdrX7/4K5ra+qfF
-	 d5z6mKBC8DIPzaWgbsMgA2TW7U+UPxjzRUvE3aiIJ125Mb1OJ93lRfeeFGna/6awYZA==
+	t=1797168218;
+	b=mqgXJW33RCfbjUCY78l8h+KjTOt4sChjo9fKzu2YnBGBiC9NZ72MDsXwAGcOfsUCJJqg
+	 yPGOdlAjAdV9CA/nIYOtseA0VT4zbkVlQfiPd+fKWeYq57Z0GrIzg1ycv2oTielagivdw
+	 JpNYJeg3X8B/hyK9vaV8nWekNJxa+VrGUVHYR6oPbgexCDMbPAoE63tmWvGou3mlpsE3L
+	 vXUbQJdI2cB6FNj9Tcj0JndX5t6HfcNkqKGYbKxZTvoBJLVg4MGdDH8QMs0IpQVUdzPgB
+	 V3pXZd/GFzQ+jCGuwuMZ8H1zGwHROtylpD2WXjaV1TN6Ldg7CyQLgsHyt1ujZdhFfWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168205;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168218;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=WMRhRnP7MxTnnsdqYyh0RjCkAcydxczk+6pNl9ausWs=;
-	b=1pycphFghN5xJKLvyewIUJdKCQ7Jrhal4PMUYenQ68JjAquLCWuBCoF6GxTNI+y0V+7I
-	 X72jVqwlCG1TavN6CpuWzucvU367gE+zuZyHwAtdijgvX8rza/5KBmCWC1AjuAKFjSZj5
-	 brQ2ig06XqkLItzxkvNA1nIDqVO4NO4xaIKCPtI1xjdmcm75ot4sfo/8j5NFhf5Tbr8zj
-	 Pj2zptDUxeQBzVgAp8cf5owBpwLaYXJV5mMUpn6OKWNi0YOR1YF6Lg0IxkA/OCwgpGD8l
-	 UN4X8cp05ZifZaiaDcrfZTLjmNWho2hqb7Do0DIWskzW5Pc7YGpwcamTPfbtQrd250w==
+	bh=79olbyLIdtGReBZ+uVCF0/m42lKFLwjsr1mj3k7qYwE=;
+	b=BvCk5ELCEoBQDtXBzFSY9xqnaPjkvm0af57lvh3vUQ1M7ivIiHEKLNGTzItUNXjIqV/x
+	 7xfXIhIpmQvr21bepMr1IX0TfI8A05iq0Pu8LE58ZQCQhhJj3pwb2wfbXlv69WWOb8VuR
+	 fINiTu81/A9iPtw9GbInxC+wSY7stkef5Jf5BVzHIW+CG6a3rPH3qdAKAmgvMI402hmMm
+	 Q2RkBTcN/gPo38xfqBfJD9JXWneG2PnuliQMWqKfIYJ1/ufRvDQ8aCgHU6edF0cskBH/O
+	 Myoh4mwpgZFzNX6uAK7TXho1/iVqxXTgQEbCjtoKM/h+anp/llP+AvA329ILiUMdy5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=if7hbdFm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DA5mJQql;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39CBE606A31D;
-	Sun, 13 Dec 2026 13:23:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E4EB606A689
+	for <linux-perf-users@vger.kernel.org>; Sun, 13 Dec 2026 13:23:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=if7hbdFm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 732501F00936;
-	Sun, 13 Dec 2026 13:23:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DA5mJQql
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 663EB1F01563;
+	Sun, 13 Dec 2026 13:23:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797168204;
-	bh=WMRhRnP7MxTnnsdqYyh0RjCkAcydxczk+6pNl9ausWs=;
+	s=k20260515; t=1797168217;
+	bh=79olbyLIdtGReBZ+uVCF0/m42lKFLwjsr1mj3k7qYwE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=if7hbdFmuK6LxqtEQd0zm1uNMfxI+/6ql5OcQEN87amrwnVZ2alD28BM9olJcgWYH
-	 jJ4G79aCSiNOEJSNZuO8QcbNNO8eMeLV02vzVy/8LjXL0MdgOSl5/4gZKve/rVC05h
-	 YGC0Ywg6Q3rOWaeJC+PWZH2cFaf5u50O36MxeqkIfuIEQdFDKut5Lc0oltyDv+HMWY
-	 6DVbZL1nfok7be8hHJtwIAjr9AOYNB2FnHu1CSAfON2GO4GqANnsFfsyvzXjNOs1/7
-	 J3YQrlubfEzIU3fU8FNxNJUBggjuQeIBmBC02NGLVIbqqPsq/rlT241Aq/T3fXgT66
-	 AvG0IJIsTeKmg==
+	b=DA5mJQql7B5GkqUcmc5P9RJ4lF9UTmbTxNTAnk1yvctrWv47ImAwNoTVsrogKdCDG
+	 e/nRHihyhOT44PPRlhJxlZhgKwYNE5Is7cmACMk7yiv8UFODBhiZKZOThkRSMLnuEl
+	 uElVquea2yuIxfN6Xabl80LgjrFVzkCD/BVBNleXZssHOatiZY2mMHlRVEGlqxJaQK
+	 cZbIVw1e5N0BAqcnGVGKXEnNNtY9qPJ9x/yRCnbTCqSpMUMOGbh+S4NZ3+EwWqZs5P
+	 QBTnV2LZ/OJrugL+u0wASZkfoSiv7B/I+0gaWT/W+6Mbvx7scpJAFG9RTM3zz/K5Ib
+	 24aLstgizI4jw==
 From: Will Deacon <will@kernel.org>
-To: mark.rutland@arm.com,
-	hu.shengming@zte.com.cn
+To: Robin Murphy <robin.murphy@arm.com>
 Cc: catalin.marinas@arm.com,
+	mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	pawel.moll@arm.com,
-	arnd@arndb.de,
 	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	zhang.run@zte.com.cn,
-	he.qifeng1@zte.com.cn
-Subject: Re: [PATCH] perf/arm-ccn: Set up the DT base before requesting the IRQ
-Date: Sun, 13 Dec 2026 13:22:40 +0000
-Message-ID: <179711104667.3139529.9158589590717962036.b4-ty@kernel.org>
+	linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH] perf/arm-cmn: Sanity-check DTC discovery
+Date: Sun, 13 Dec 2026 13:22:45 +0000
+Message-ID: <179710232443.2966193.16442325975787321151.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261113163430071vxN-ZVM94Ib9cZ18HMyHa@zte.com.cn>
-References: <20261113163430071vxN-ZVM94Ib9cZ18HMyHa@zte.com.cn>
+In-Reply-To: <a1abc2ce99b91db64948cfc3b639c878f896858c.1794245895.git.robin.murphy@arm.com>
+References: <a1abc2ce99b91db64948cfc3b639c878f896858c.1794245895.git.robin.murphy@arm.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -71,28 +66,22 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Fri, 13 Nov 2026 16:34:30 +0800, hu.shengming@zte.com.cn wrote:
-> arm_ccn_probe() requests the CCN interrupt before arm_ccn_pmu_init()
-> has initialised ccn->dt.base.  The interrupt is level-triggered, so a
-> pending overflow (for example one left behind by a previous kernel
-> across kexec) is delivered as soon as devm_request_irq() unmasks it.
-> arm_ccn_pmu_overflow_handler() then dereferences the NULL dt->base:
-> 
->   NULL pointer dereference at virtual address 0x198
->   pc : arm_ccn_pmu_overflow_handler+0x20
->   lr : arm_ccn_irq_handler+0x13c
+On Mon, 09 Nov 2026 17:38:15 +0000, Robin Murphy wrote:
+> With the device isolation feature, the control registers reset to
+> the "all ports disabled" value and so require explicit programming
+> by pre-boot firmware. Apparently if firmware forgets to do this,
+> we can end up skipping all leaf nodes in the discovery walk due to
+> the CMN_CHILD_NODE_ISOLATED flag, and thus dereferencing dtc[0]
+> uninitialised in arm_cmn_set_state(). While this should only ever
+> be an "early platform bringup" kind of issue, it's not too hard to
+> fail a bit more politely in this case, so we may as well.
 > 
 > [...]
 
 Applied to arm64 (for-next/perf), thanks!
 
-[1/1] perf/arm-ccn: Set up the DT base before requesting the IRQ
-      https://git.kernel.org/arm64/c/54f966e1f481
-
-I dropped the changes to the comments, as I don't think they're really
-necessary. Sashiko points out that the irq handler can still generate a
-WARN_ON_ONCE() if it fires prematurely, but that's better than a NULL
-deref...
+[1/1] perf/arm-cmn: Sanity-check DTC discovery
+      https://git.kernel.org/arm64/c/010bee81ed07
 
 Cheers,
 -- 
