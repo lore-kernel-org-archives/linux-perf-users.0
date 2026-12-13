@@ -1,60 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797198454;
-	b=fK/GW8TJluamgxP8sYi8ARSZ2r7Jb5a9fUcjUz7eLiD/rvOOsPh3QE9LNJ3aBtctishS
-	 gBCSkhbtEe0+TqB2HvtWb0ZG3Nf0AicG4LnEWktzG5sy5q15FjdluNSeBXpQUJ2z7p+Bq
-	 1ffrw0LbDuF0WByJAYhALr1UVeg5iW0d3w2/w3xw6KI6ms+mQTHMO/8nOl0MyA7AYtJZQ
-	 a/kSVdiPfPG2MPljXGiAGD6NqzKGoTq4M6m1P9rluFt+AW5pR5fBvfE1QHdlmTizMXneB
-	 qF/cRXRmIUeTxCfu38mlcbzhgDGn7iq4xhNDYxT3XMNkdW0BPzyq69MFKqNu8ArXsaA==
+	t=1797198472;
+	b=WsK9+Fn6oYBlIXkCTjU87/a2Q0zEku+nvh7O6x4A5blI3q8va/3r2FX/A/DMmlZ3X2+4
+	 41xPT2hWog2PmxWENHIIXkA/541BuWnxvOZPmpLeC5SQBLm1Ha4M55Cz1JTDl4lZj6pR3
+	 /xj/6oSGf7kihxThGaoWO5k6jGI1FNv19/Db4mRkBETmzDtuzw+3/VA6h7YUhwWXpVWZY
+	 WOaGBqFQBIPBFiDfRygnMEfZ4wVaeQc1P150kXZ5DjrPEivnnXkUevkwsrgEP1sdfU0Cp
+	 a5OVbf4vtwgHDhQ94ahw3x5YXa8KyzwAqSSBgWXKq+HhLQjNYbcLsSaI4Mk7sAMVQxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797198454;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=ra11YUsuM3CbMqQKArKFS/P5WZ9GKpqkqL0HSd4oLIA=;
-	b=aPa7rxPULlQXvznI4ljo6irPhz2InYhxafdoEESlocMzbNqcXCSDqiaoCI036rHrM6qM
-	 uEq6ilRWqU49M9jCVdUF7gRxEu2wowQgnnQaQSrtTaIKQZybK3+7YyOWPKe9jjv3LSOQD
-	 gA1wEoN1M6zTV8u5Ao3P/5bLmkgFI9Fv9nne5nRevlEMfHvWMV71hXOvQTBSImYn7iXyt
-	 IBx/wiro5t2aGy+iVquCgZ3J1hwlLM+cUUZCjL6vcJHB4bR9mc7pmk14XBYepyDi3LruW
-	 0SBv0GkRpBclDYQnLFP+w+1I1k/LMqdpziVmMtkItRitQvlkh8+6bQUeNBNwYla9SlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797198472;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mUQOyiYlCZLW4dTukLfaomnpR8Q9XChCwP0/bRVs4iQ=;
+	b=P4j2f5JRQfu/Ptzw8CVuG/AjZIUpLBCCWxMm08m+wSPoFJ2X/wC36tqdAroiHzGmlfR2
+	 kZ+4szND1w9Z2Y7II3I5IkI656c8fnPB/em7P5PzNke+GNjpNWwBK7A0kidyTGzTeT1P5
+	 UQBKFDfEsue9QfGTG+mI/EI9OdAmUlO4hcGRsZyNKJr/f7aQH25jGwECpMby5W8nUsoRO
+	 NsE3UispoM4XsxmURvT8Gx1LPt9EvYkeZycEo0kLnx3MkbaWz31/mgg4nR8pQ3tpz2CXc
+	 Rzwr8CR7AFU5O+OicKgWt/pDdxAvqKP31gDq16qUqs8jOIhPVF4sBfwO8oRvjKDkQuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEmfdkMx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJXRUx70;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A45F606A32D;
-	Sun, 13 Dec 2026 21:47:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0341606A31D
+	for <linux-perf-users@vger.kernel.org>; Sun, 13 Dec 2026 21:47:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEmfdkMx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6771F1F00936;
-	Sun, 13 Dec 2026 21:47:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJXRUx70
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 521521F00936;
+	Sun, 13 Dec 2026 21:47:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797198454;
-	bh=ra11YUsuM3CbMqQKArKFS/P5WZ9GKpqkqL0HSd4oLIA=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=cEmfdkMxbFfPOBwqmAyiX+CXCGNPe9PHcsP3kjcsNk5Bs5bnEWX9jswiegWuN7kOH
-	 weprFhzNFPlN+V/22y3OM7ubi4PK17mkhmpA3zO4idUIquPF9cIwjsLRnx7+1Ci7o6
-	 ZvzhbiYeNn0YAgoizp9eeCYCrwZXSO44VSUBS2jAiRya+yZgfUYnWt0aey+K4M+hHm
-	 CzDNICvsJ4gzmi4lHLpsKad6JD56pFa3G9JAMP01eDS3c5SFvNDh8JNF1rTFDibMl5
-	 Mqwqkra/LdRJuM1Knt1Mzk4Lsadr2YeCQo2N0Ozr1Sa4JX8341rTWR+qGo9rMjiuuw
-	 es6K8SXjqb33w==
+	s=k20260515; t=1797198472;
+	bh=mUQOyiYlCZLW4dTukLfaomnpR8Q9XChCwP0/bRVs4iQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YJXRUx70NqcCbHEflaMvxlhg76s7i0buV4nIT6tgEz9wKVBONWb4BMxUGHAVa2TCO
+	 2frmYc/iQAdbKVBt9OFAtN6k6D4aDZNLZbDtvoYP31niRaWV/Sr+VS4uhTvufqeqcM
+	 nH+5QYJkzEbuYQDbjLSJgE36Nqwt/e41dyMJOHVQ3d7W6rY8gxMrHmmXp4HE2FSYUQ
+	 g+bG8R+NDhQ2GiwzLBE2WV6oHdYCzAucIVgkObr/JQsHq4rjO5SWAMZL60JogD1AqL
+	 hzs1cg1Z2yyvHh/a5q3E1zfSUv/XdtcNpU6LH7InzyHQscRRyHi/d1LqOCuO3FtWml
+	 xlJHr57D72Nuw==
+Date: Sun, 13 Dec 2026 13:47:51 -0800
 From: Namhyung Kim <namhyung@kernel.org>
-To: acme@kernel.org, will@kernel.org, bwicaksono@nvidia.com, 
- Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Cc: john.garry@linux.dev, james.clark@linaro.org, mike.leach@arm.com, 
- leo.yan@linux.dev, peterz@infradead.org, mingo@redhat.com, 
- mark.rutland@arm.com, alexander.shishkin@linux.intel.com, jolsa@kernel.org, 
- irogers@google.com, adrian.hunter@intel.com, sauravsc@amazon.com, 
- linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261210032150.559129-1-jiangtianfeng@linux.alibaba.com>
-References: <20261210032150.559129-1-jiangtianfeng@linux.alibaba.com>
-Subject: Re: [PATCH] perf vendor events arm64: Fix Tegra410 load average
- latency
-Message-Id: <179719845336.346765.1981018567728153942.b4-ty@b4>
-Date: Sun, 13 Dec 2026 13:47:33 -0800
+To: Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: Ingo Molnar <mingo@kernel.org>, Thomas Gleixner <tglx@linutronix.de>,
+	James Clark <james.clark@linaro.org>, Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Clark Williams <williams@redhat.com>,
+	linux-perf-users@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@redhat.com>
+Subject: Re: [PATCH v9 4/5] perf annotate-data: Cache the per-instruction
+ data type resolution
+Message-ID: <ax8Sh21Evdvo3Z9t@google.com>
+References: <20261209204948.22110-1-acme@kernel.org>
+ <20261209204948.22110-5-acme@kernel.org>
+ <axocgWApEpGBLxDY@google.com>
+ <axsOqa0cv4Qbs1OG@phoenix2>
+ <axsPFL5ErArDzOKt@phoenix2>
+ <axy7hZZjPCladnum@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -64,24 +67,32 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <axy7hZZjPCladnum@google.com>
 
-On Thu, 10 Dec 2026 11:21:49 +0800, Jiangtian Feng wrote:
-> The load_average_latency metric divides the number of outstanding loads per
-> cycle by MEM_ACCESS, which includes both reads and writes. Since the numerator
-> tracks only loads, stores incorrectly reduce the computed load latency.
+On Fri, Dec 11, 2026 at 07:12:05PM -0800, Namhyung Kim wrote:
+> On Thu, Dec 10, 2026 at 05:44:04PM -0300, Arnaldo Carvalho de Melo wrote:
+> > On Thu, Dec 10, 2026 at 05:42:21PM -0300, Arnaldo Carvalho de Melo wrote:
+> > > On Wed, Dec 09, 2026 at 07:29:05PM -0800, Namhyung Kim wrote:
+> > > > On Wed, Dec 09, 2026 at 05:49:47PM -0300, Arnaldo Carvalho de Melo wrote:
+> > > > I don't understand why we need the kind.  Is it just for the fused
+> > > > instructions?  Then maybe you can just look up the previous or next line
+> > > > if it's not found, no?
+> >  
+> > > The kind is mostly for the fused case, plus the two other spots where
+> > > the sample verdict and the instruction verdict at the same address are
+> > > different things:
+> > 
+> > But please take a look at the patches at the start of the series, those
+> > are fixes for problems found while developing the cache, lets continue
+> > discussing the cache merits, but the fixes don't depend on it, so can be
+> > considered on their own merits.
 > 
-> Use MEM_ACCESS_RD as the denominator so the metric divides outstanding loads
-> by the number of load accesses. For example, 100 outstanding-load cycles from
-> 80 loads and 20 stores currently produces 1.0 instead of 1.25 cycles.
-> 
-> [...]
+> Ok, I think I can process the first 3 patches.
 
-Applied to perf-tools-next, thanks!
+Applied 3 patches to perf-tools-next, thanks!
 
 Best regards
 Namhyung
-
 
