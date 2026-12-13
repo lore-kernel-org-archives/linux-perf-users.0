@@ -1,65 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797194083;
-	b=DTrlGJV3g3SfRRsWQ6iT8foMqnr1dNlXxp9BfnDGqUmVUM0j4WYygvI31xyXvIIEBopj
-	 exRHhh6vgpjsj3RJfd7+ATT2svrlJEXJN8tYnNj0KNj5P10qzn6ez4Ixx4OTyrXK1DjnQ
-	 8CdJNSLZNQmVY4R0Ryw/MYfuO47RmhmBuvUZnxrUHPBwUA+i7xy46ftJAt+/g1XwEAnEX
-	 6HnX7MqQ3Hte0rF6MuBtrnnJBtAj/Py/IDMdkNzlWJ8JajK+p+I7E8txX6GxS5TYlA/c+
-	 QccYxyppZMN12yOYNLcXqsdLdhLQu6VyP9xXJHhtch+ZnGe7bXvIe8Jq3XeK7+lRnPg==
+	t=1797194576;
+	b=WpCTL8jaPa6Zayasr91C8FQ0Xk7oyNQoL0R21wrJEh4hdxzZGwRdkMn99x/EQMw3QOZf
+	 iZlOIH8urK0dubvU4XyDLMnWeFxn0JW3icHLiGMydM+wPWrBqFf7GQGOfgkW6kLr3o49D
+	 ENdz7fFNE7+Pz8QFwsenKvQQdLcpv22lS4jFjQoVs/UyL3OxwI3NsMn4Z0l4JauU2BGic
+	 22laG/ePepqh3aEbEVtrdU+4L1u3jKhotOk2ipw6QWIkOREd6Nnl4HMsCoJQT+nwdYxRS
+	 BD4aA9UfHREY/PmEddhh7TdL/d81r2a3Rted5ja6Z8sTKv3YVMYz7/zL7V32Su822rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797194083;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WBOeQlz7TRYaDWjCybBrwXqm9hhdOOD4ocCZLd8zPgA=;
-	b=dr7lBYaTL8H+juxSnbLkfZiShJLok7OV6Wrt8dJkWpyNkwnk2xKUTrMcv0xAtVnynR2Z
-	 sNJTbJ5bDeto6iVAHuTmptXgBli6EJbVhMHdJHAQd0DMzflU3jZNSUuEldnDBhJzHa8VB
-	 3DlnDx/+32yiVCXTrQ66Q6UFmCCfq5JEQprtJpKM9jG4oIMlDBF/qDwqtGf3uNTtl4Lqz
-	 LI3gqlA9TE4MvOJSV+AzkCcDczzc5BS2Xt738oDuaeHPm3YuXIrc6yAoPPOinYzr9WgAH
-	 vgsmk10/5s9L89DfhGzTWvoNBCk35rznrwlO433OdTT4LVY39exO4GfE/rMe6feSF/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797194576;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=YsKASTDbfYZet68fkZ5+V+HE5K9njsbLFTlPzflTkWo=;
+	b=G5KQm2jZe2Ph9UHLiLIeWJVAvE2H/J58CfpIcpLaBcOIlRJnoN0GFayxlMfW6T1CN2Bt
+	 frpSKzdkMHt2CuoO4sw8Z5sZcglXZ3aYcWrzlt8AuOpmQpyh/iuBVNW4OdaVkMuNvIsg4
+	 pc4OJJUuJeTjDkIVTN6sXZaAXZZ+zZMEq9Cj6MMliEfBeNFG7r9hnrOXe/KcZHczGLBud
+	 0Z7GfmCXluCseE89NgZRrkx6niofWdMq9tAy/O4IkoyTwuRLGHmZZLrTN8auL8uN2yQyN
+	 UtriBkdZcQfLS+mu4UYFk0e80bNfJXIHedJzHhIR8x8/BIFHaEdBvpegIN5GC+ndX2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DtmdMdPV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DrJf1Jqw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B688606A327;
-	Sun, 13 Dec 2026 20:34:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE9D8606A31D
+	for <linux-perf-users@vger.kernel.org>; Sun, 13 Dec 2026 20:42:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DtmdMdPV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 370B41F01565;
-	Sun, 13 Dec 2026 20:34:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DrJf1Jqw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 767A41F00936;
+	Sun, 13 Dec 2026 20:42:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797194083;
-	bh=WBOeQlz7TRYaDWjCybBrwXqm9hhdOOD4ocCZLd8zPgA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DtmdMdPVnz9MUEBiTMSJvExv0Si1/4c/edVLsWrNqbDMqVMpHtSl4ePsFq+dKEiIW
-	 jAMo4+qDDXP9J8FsMfXVhXl8Bo/PU6l71e1IsBVCvVygsQ11akzTd7ynN8x+AUGkZm
-	 seWPssPVpm5iJhOg5MfG6ZFhK1ilP21iEuQ5ueuuzImVHAcxOi3hwV7Puqd/K22CDK
-	 BzTWDFepqxK/htbYi/N7vqr8BqxzN76TDcQSZY5F2NDDdC996OsJCMQLoSNOyRVPn7
-	 S6OUVTUcO5A1cdeL6hD/PhWR/cYEu7Azv8pEdbgPAj0criMLXfwj5KNSyOMrAMdHSc
-	 b0tlhIxK/3w/w==
-From: Arnaldo Carvalho de Melo <acme@kernel.org>
-To: Namhyung Kim <namhyung@kernel.org>,
-	linux-perf-users@vger.kernel.org
-Cc: Ingo Molnar <mingo@kernel.org>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	James Clark <james.clark@linaro.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Clark Williams <williams@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Leo Yan <leo.yan@linaro.org>,
-	linux-kernel@vger.kernel.org,
-	Thomas Richter <tmricht@linux.ibm.com>,
-	Arnaldo Carvalho de Melo <acme@redhat.com>
-Subject: [PATCH v1 8/8] perf test: Skip the data symbol test when recording is not permitted
-Date: Sun, 13 Dec 2026 17:33:54 -0300
-Message-ID: <20261213203354.18620-9-acme@kernel.org>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261213203354.18620-1-acme@kernel.org>
+	s=k20260515; t=1797194576;
+	bh=YsKASTDbfYZet68fkZ5+V+HE5K9njsbLFTlPzflTkWo=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=DrJf1Jqw+o+4A2dXVrhxmaC4Sl9SXHuY/qc/sWGt1gR6F1egu3HegQAdjfkG0oHTm
+	 hklxw7XW5mD1lgCW7jKpxRWO9FVkJ96dlAvhnqYcZSpd3fAu31p60SqKJOd7cql1AG
+	 aIyj/BLuYyfcfecxGnggv4YXkouzK1LCLa3qPhcJtSYrT7yk5At7vc6Rx7kncLFnAk
+	 ipN+W+8FdQ7MKlnFoMDwx2Rzxp5HI6iIbumWErMw+/2Bu85CzHB1CMsouL8QaGx0m3
+	 v/3X66+w1DNmIFMVz3aT5RUZBUvSnzvqrIZcJJcNuUmMoSGZuN4KlZwSVLPkLtofYt
+	 lItLg7cpCVevQ==
+Message-ID: <sashiko-outbox-267234@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 6/8] perf annotate-data: Free the whole browser entry
+ tree on teardown
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Arnaldo Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org
+In-Reply-To: <20261213203354.18620-7-acme@kernel.org>
 References: <20261213203354.18620-1-acme@kernel.org>
+ <20261213203354.18620-7-acme@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -69,68 +60,51 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 13 Dec 2026 20:42:56 +0000
 
-The AMD branch records with '-C 0', which needs CPU event access
-denied to unprivileged users with kernel.perf_event_paranoid >= 1,
-and neither branch checked the record's exit status: check_result()
-then ran 'perf mem report' on an empty file and the test reported
-FAILED for an environment that simply cannot record. Exit 2 (skip)
-when the record fails, like data_type_profiling.sh's trivial-record
-guard. Also remove ERR_FILE in cleanup_files; it was created with
-mktemp on every run and never removed.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] perf annotate-data: Fixes trailer cites wrong commit
+  d001c7a7f4736743
+--
 
-Fixes: 60abedb8aa902b06 ("perf test: Introduce script for data symbol testing")
-Cc: Leo Yan <leo.yan@linaro.org>
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
----
- tools/perf/tests/shell/test_data_symbol.sh | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+commit 45694060d369cd7fdd8f3a667029b08d4f1884f2
+Author: Arnaldo Carvalho de Melo <acme@kernel.org>
 
-diff --git a/tools/perf/tests/shell/test_data_symbol.sh b/tools/perf/tests/shell/test_data_symbol.sh
-index 8d47f14a8802728f..ab42fc1842000bf8 100755
---- a/tools/perf/tests/shell/test_data_symbol.sh
-+++ b/tools/perf/tests/shell/test_data_symbol.sh
-@@ -46,13 +46,14 @@ check_result() {
- cleanup_files()
- {
- 	echo "Cleaning up files..."
--	rm -f ${PERF_DATA}
-+	rm -f ${PERF_DATA} ${ERR_FILE}
- }
- 
- trap cleanup_files exit term int
- 
- echo "Recording workload..."
- 
-+record_failed=0
- is_amd=$(grep -E -c 'vendor_id.*AuthenticAMD' /proc/cpuinfo)
- if (($is_amd >= 1)); then
- 	mem_events="$(perf mem record -v -e list 2>&1)"
-@@ -83,9 +84,20 @@ if (($is_amd >= 1)); then
- 	# perf mem/c2c internally uses IBS PMU on AMD CPU which doesn't
- 	# support user/kernel filtering and per-process monitoring on older
- 	# kernels, spin program on specific CPU and test in per-CPU mode.
--	perf mem record -vvv -o ${PERF_DATA} -C 0 -- taskset -c 0 $TEST_PROGRAM 2>"${ERR_FILE}"
-+	perf mem record -vvv -o ${PERF_DATA} -C 0 -- taskset -c 0 $TEST_PROGRAM \
-+		2>"${ERR_FILE}" || record_failed=1
- else
--	perf mem record -vvv --all-user -o ${PERF_DATA} -- $TEST_PROGRAM 2>"${ERR_FILE}"
-+	perf mem record -vvv --all-user -o ${PERF_DATA} -- $TEST_PROGRAM \
-+		2>"${ERR_FILE}" || record_failed=1
-+fi
-+
-+# '-C 0' above needs CPU event access, denied to unprivileged users
-+# with kernel.perf_event_paranoid >= 1: an environment that cannot
-+# record at all is a skip, not a failure of the symbol resolution.
-+if [ ${record_failed} -ne 0 ]
-+then
-+	echo "Skip: cannot record memory events on this system"
-+	exit 2
- fi
- 
- check_result
--- 
-2.56.0
+> perf annotate-data: Free the whole browser entry tree on teardown
+>
+> annotated_data_browser__delete_entries() only walked the top-level
+> entries, so every entry add_child_entries() allocated below the
+> first level -- one per nested member, plus the closing-bracket
+> entries -- leaked on teardown, hists array included. The browser is
+> opened per hist entry, so a long session over many types added up.
+> Make the teardown recursive; entry->data points into the
+> annotated_member tree owned by the annotated_data_type and is not
+> freed here.
+>
+> The get_member_overhead() error path freed the entry without
+> freeing its hists; free both there too.
+>
+> Fixes: d001c7a7f4736743 ("perf annotate-data: Add hist_entry__annotate_da=
+ta_tui()")
+> Cc: Ian Rogers <irogers@google.com>
+> Cc: Namhyung Kim <namhyung@kernel.org>
+> Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 
+[Severity: Low]
+Does the Fixes tag cite the right commit?  In d001c7a7f473 ("perf
+annotate-data: Add hist_entry__annotate_data_tui()"), browser->entries
+was a flat list and browser_entry.hists was embedded inline, so neither
+leak existed there.
 
+The nested-entry teardown leak was introduced when children were moved
+into per-entry lists, and the get_member_overhead() error-path leak was
+introduced when hists became heap-allocated.  Should this cite:
+
+  Fixes: 05fc5b7de395 ("perf annotate-data: Support folding in TUI browser")
+  Fixes: 2b08f219d592 ("perf annotate-data: Support event group display in =
+TUI")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213203354.1862=
+0-1-acme@kernel.org?part=3D6
