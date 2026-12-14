@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260524;
-	b=2mj9FIDbEKwttjGT7OAxXWLfXs6DYA7lPl5btWJCl1hpQJAIMu5RtGOpZXfJcH6o+Y9s
-	 bTMrPWz3iA5rVLrzaSo9WSHQYf25q0Leu+P9W2G3QRwxbfasbjFj89oSVXNsjVAhc9qz5
-	 Pzu1A8Lpc14/b3JQigkeqhpi7lriErU5aY/adNpfMMo84S5VOypwpYBj+FAeqG+UOWkXV
-	 4min+3quTK4tJvaLv31+zN9TwOm8+ycq83XocOQ3AHux62p/CFmuor89705cUXVeIjnWI
-	 vC/dxeQLMPZPQ02BvhP6qAh2GmmNSg4IL4sBRuxiVesFmOg+s+uqSTnboBA9pEebIeA==
+	t=1797260528;
+	b=lBoYyFlxm6SzbQML/IpvrkShwub6IrC/4/PyQeHWtkq3UnKkV9m8ZfLFFbfC+lHxzV3l
+	 S7acxnUkPuPF6DxNCOWrEnzDVqL7hGOa/neiSyJdmQXPBMg/O3ypOX/tbgBieYNn6LksG
+	 xweYtEP96AJDtZoG1YCQO3BZ1JvS3WJCLrfA8YTdGgQZT3Gjmq6IQhTayidpHH7wbTjem
+	 PmdNgSJ49OtRcL0yLvOzwO/SAb6jjJhGNDjupRdKdZVthRbTBQRmYn0RB+9tmGQh1LLhK
+	 cLp76EBdZTkzzrZBR4EWyGi/We9yT+9rEQiKYGaYWuVfsiCJwsJvxHNqSJNdjm1e+qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260524;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260528;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=WLEg8GibMxNf6BsaFwGdGp6LmcEjiFJaAU9Ja/o8vBY=;
-	b=sZ847CgnjR3oZUAwEtLzUC1vye2IBnDGU0oEfjyOAw6Cp6/LUDcAsfjT3P2qaAdy294n
-	 OatZFHHm8HEVc5zD35O7FJJ3IyG7TqHLC9sq5KTf6FEtQDlPL1+wm+8Tz5jvJTfh3pOw3
-	 dKTYHMlCUAwLWgg4ONtQQdPewam+5X5jxUr6wnAS7aEFv51sp+sawHeqM5FYIo5K/BgHz
-	 G+bEPDd4Uh7HdVI9WfK7UhvsPDezZzUUF349OvtKryM9iYoqTVXQwQMTerUblghUNA2dW
-	 h4E/3iiIAVoiKBKPN6+Q+QPy4fP5dB3CSZGEL8po7Dh4T+Z/zaslBgCV1e98LEU/KCg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=dNQDu45hRxK42vQ4yOX5cPIZBkSnKSKiQldYYSn1aqI=;
+	b=lljc6T0j9J9E/QWYCJesGw64XYAdHnMD81aKn/QIljXildVjuqngAV1f9UqHyJvBFd3v
+	 Bido52sUruktRfffgjDfneI7bVgYg+eDGxD8e++S0Y0pbIMxhGYJVxw88n0wM4mFNdLTg
+	 g5sxzVNJtJRgQxiShSCf0YEwUsXGuiS+/g5sYJgNo4nWLaBtfq8b8Ec1O0HWUmgTKOyj0
+	 PSJ7i71fvu4tano5MI/rYATEDJcC/7oumivfJwioVKHBkYis4zlu2EfpupghgJtyrkL8+
+	 CQ8380usjeTcbIHKew9ga0BU3kmo8o8gL8P5DSsC9kkIeTHL4SoQbc8ZvcXWewNp3+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bx0shWxk;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=govAGTkn;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D75B606A32C
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:02:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D75B606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B79606A68F
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:02:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86B79606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bx0shWxk
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a42b34e930so2559933f8f.2
-        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 07:02:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=govAGTkn
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so1041885e9.0
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 07:02:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797260522; x=1797865322; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=WLEg8GibMxNf6BsaFwGdGp6LmcEjiFJaAU9Ja/o8vBY=;
-        b=bx0shWxkIiTvQCFkhbeNCKgKiFEq5henZ8kgsaL9LEdV/3sruECAjxMNn331CKzzbZ
-         VOsjbPV8QMOs2ZP8PWwMR9oncicQAioIWKFVESanBZNVxdMhImYahCOP0Lt4d1EK4tMU
-         bEtJt5i6v59IDCynQTM7CECG3YY8lrEQ8mDfeDJEVWGPJL5Q4BPWD0NUS+KgsJeYhzhA
-         n0Gi5afroaAPULegW0YqfncjWcJpaC4yG2og8/GQKmIjl9bWV/B1Mf1iN/82ywgAmRRE
-         Qwcydr2HA5r+ERi9Mg5ribYMZIiu4LEy4tsJE1wfU8EfeNeAqXA8AoBRiE3WkXD41Umm
-         JBtQ==
+        d=linaro.org; s=google; t=1797260526; x=1797865326; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dNQDu45hRxK42vQ4yOX5cPIZBkSnKSKiQldYYSn1aqI=;
+        b=govAGTknwfUaMlFJoETetLbaOSGWRBfAFlWEurr/aXccSBF/TUMHQfOvgnhGQxFU5l
+         Izgmsz1T7r7EBK8Z2kNMRuN1EIK9vsB+yc+WhdzXyoK5RG5pmZvvjLPrD3KHElfHgCQj
+         3gFE6Fa7QRL6PD+dWb2o8XOjId8Kg0FpLHp9kz49G5tVwjudjDkv4Xv154YtdYlEnyFa
+         uhyOuCpD83Uid2vTnw2OcfODu1g2kPH5jm3nwgJOe3pFj/KL1Dqan0Fi/j7yy04gq+WI
+         WdjSayE4H2+qZxbJov8VpIVG7oRc6uRvshP0SZG7aXYjGGUzi1JB2IiPYj33zO/VDcKG
+         nxEg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797260522; x=1797865322;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=WLEg8GibMxNf6BsaFwGdGp6LmcEjiFJaAU9Ja/o8vBY=;
-        b=USf6r2v3+FgsnQNRzuolH1Dsl6/RYneWMgBb04a2RwvAatDKRGiiLVaLBjBj99+Zu1
-         08mtybF3N1wg2cCmg+7vrMgQ0SxtodzezeP7UaR9uvk5XVt2KwppJ2pJIVPJjGcXozLl
-         SmFtoxTz3XClbNAG+V8U3H42e483/vovwJmp33+jXZltRsvju5Q3OVtzPx18Z4aZYM5x
-         Hj15ASfCdd3wlpO3XgdV4uLtSyZ4uOyxREK5FgeiZRofo68rgKT4MFIIL1fQSa+gBgq7
-         kROanGEUlOQhmf0ef3wYm8CuX+1UXe8EkRr33NgwjoxaW08EKz9JPhXRUGJs0Ta2iclc
-         rH/g==
-X-Gm-Message-State: APuU4Z9aGip0xWPJLQcEDQ7CpPDNShHjiIRKYX8vGlMkhRn2aIoOTDyR
-	0gTrE8E8DJY41/Zjc0bHHGQgkOok06ql7X4vzEK8mB+0di/cQqd+jC7x0oaZBJrJoDNQo8Pj+jq
-	+/8xn
-X-Gm-Gg: AZFdTZf3dlA/WvJNzAR4GT1cPwpw1SlMs7+BbwSp5k7K1351y9mb/4KUDpxKbMKIV3p
-	a4/8fmW9BigB6Z0pDiuXef/dvLomaiwUzuooukYd6HA4iRX0EePKNjf9FlPS1RAtR00ejaynZvx
-	5l72D+a71cLh1dUZpC6InfIi+YJbCnvDLy/gAlzR8BEj1nLvLYXk2Ryp3jEGdBCH3/+7Kw3JLT4
-	AuB7fNXmUnBgiksEMiKgNJ4olS1M9HmmCrLrp88+PsomFalUsaS8faOiK7FsXDcmC5iTQS77AB0
-	y9PcsN9J5HxKRgoNdxaNkEHhA1AeT8qd0jbtGf2s2o1j/GPwWtFzwDsSVQoJMoLiPrEL9b4X3yN
-	LVtT5hzITGIApPB0zJfTpf1p5HOcVbWdyvL5YcyMNUug68bTChmjWHeG73001rkY/iA8Qg9ocjL
-	ec8NOTWhaSbjDS3/LGIaMGh6QgyTucMAGdDzWninn/tiiatERoKvWTblXZO8D1eH/sWu+RBihu/
-	OkY2tn1qHwb9sqSO7zzLak9sIXnVKGDyV4oEbErWmAuRiEcDnM6IJZ9LnwGmz6x+zkJSDuk+v7O
-	3Q+ZtyrxIGSYqfwMwamCPTM2xWII64sD
-X-Received: by 2002:a05:600d:2388:b0:4bd:812a:57e with SMTP id 5b1f17b1804b1-4bd812a0685mr45560065e9.22.1797260522107;
-        Mon, 14 Dec 2026 07:02:02 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797260526; x=1797865326;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dNQDu45hRxK42vQ4yOX5cPIZBkSnKSKiQldYYSn1aqI=;
+        b=Sw1r/eUOkA2A2TZYnk0U75XgcJRvwrM4tAT11Wf8HXFhDXRIrvmKwb9KdW/4jE0hCi
+         YKVMu7EyqznsvUE3COruB+0RpM+b1pJsaDE4YIzKCDiSPjT0Fe4cCsjnGSjePKKLp0ww
+         WeVn1gtm5pc4QB+pGZo9uYodqIOq0kU0P0Qm+2LAIN67STtd9y/jLBPZl2wyVY8NuCIo
+         G6qqvlC5KgQriLuaBiIEPYw1hO4wyGqC0cSgUTh26a8seiv1XQYgrcgqYRNbcmLVPLr0
+         3JFcauNL+lBTmNy1FjiEz0sgOGyF2cXYDsGT7UjlqJPLmYXiPk8oU+DCIbTlJu+hTCkt
+         /cvg==
+X-Gm-Message-State: APuU4Z9YKqko6FB9jkPrAqjBZdbwPJqV14LVI9xMoJviz65bgwZGRgSV
+	eChlU9Tw9ZBXZ8SaShOr2k2FbnYLEnWc2hiaQjx4y49w4ypndiPWnYnKP6ajFmRb3aHI2FgF5EK
+	/XVBz
+X-Gm-Gg: AZFdTZfXX8QtAZoye5KzHOwUmkkpr28HzOgPDgzJl6lEj4/jFcITpvu6/bt/ZS7zB4S
+	OE2Z1gjzeNpElhNtMKw/f1fAaG33tKAS8w5g6vnFBTOclKoJ/Rk4lWf5rQWQ0kzxZGpskskoTtt
+	+Ksl1hVpGMrrpeqBVKK/uGKfhVHS9RPFWOEoh7XirLWLQBld1gBwinflDpifi1uWdYhy+839EY4
+	VWjtel+rVcsSGe0RD2ZRS0eGBeS+T9SyfgCY/38EpoWmt1ltJPU9u/CSyFy39rXaI3LiZWjbTZm
+	BPNqOPdVhqBl1IJRCxEaLBmFC8FNrEY39XLmDPiNKj1Xj6CloXhbtcnLm72MW6XrZBpxui/OPKb
+	HBtKuxpVGxrfIqjFQd00p9lQGf75WLUDLbnva89pfZsdOvxeEy40IKRyBdlj8FSVNxxCEQSC2VU
+	vGy81oJUusMFz15gTCCTmhOr6f/VyX6hSPeYmWu4CgmJ40KHfnvMeKJag2BCLJmyylFDtstZQmn
+	VmOnBPnrKR2ixzEbxqlxHKtcugmHvfgKmW87x25aeBH4K1dP3xc3jlbvS8cfgyE+iqviytCGV+t
+	jY6uIMinWxcbh80B4BAvqEWH0IbW5pRY
+X-Received: by 2002:a05:600c:1d08:b0:4bc:237b:f2aa with SMTP id 5b1f17b1804b1-4bd8969846amr6404645e9.11.1797260523466;
+        Mon, 14 Dec 2026 07:02:03 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm4641255e9.10.2026.12.14.07.02.01
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm4641255e9.10.2026.12.14.07.02.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:02:01 -0800 (PST)
+        Mon, 14 Dec 2026 07:02:02 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Subject: [PATCH v3 00/36] perf cs-etm: JIT decoding support
-Date: Mon, 14 Dec 2026 15:01:05 +0000
-Message-Id: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
+Date: Mon, 14 Dec 2026 15:01:06 +0000
+Subject: [PATCH v3 01/36] perf jit: Add address ranges to DWARF compilation
+ units
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -93,11 +94,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIALIEIGsC/23OTQ6CMBAF4KuQrq1py29deQ/jAugAQ5RqWxoN4
- e4WNCEmLN9k5nszEQsGwZJTNBEDHi3qIYT4EJG6K4cWKKqQiWAiY4VIaF/ewdJaG7DYdo726Kh
- IWcNlzCTEKQmXDwMNvlb1cv1mO1Y91G6hfhsGnmOoc9tah9Zp815/8XyZrrWc82K31nPKqCpVo
- iTLk7zJzjccSqOP2rRkAb3YEMHZPiICIguu6lymCir2h8zz/AHtiDg9IwEAAA==
-X-Change-ID: 20260824-james-coresight-jit-250f19309e35
+Message-Id: <20261214-james-coresight-jit-v3-1-ded477841da5@linaro.org>
+References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
+In-Reply-To: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
  Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
  Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
@@ -108,157 +107,228 @@ Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
  coresight@lists.linaro.org, James Clark <james.clark@linaro.org>
 X-Mailer: b4 0.16.0
 
-Restructure the Coresight decoder to decode trace in order with the Perf
-events. This improves decoding accuracy all workloads, but particularly
-with JIT code when instructions at the same addresses are re-written.
+The JIT ELF writer emits a line table and a compilation unit containing
+only DW_AT_stmt_list. LLVM locates the CU by address before looking up a
+source line, but the CU address range isn't written into the DWARF.
+Therefore it can't resolve these files even though GNU addr2line could
+by reading the line table directly. This means that JIT src line lookups
+when LLVM is used.
 
-The resulting decode loop structure is simplified to
-cs_etm__insert_heap() and cs_etm__pop_heap(), which work in the same way
-for all of the timeless/per-thread/per-cpu etc modes.
+Pass the generated code size to the debug information writer and emit
+DW_AT_low_pc and DW_AT_high_pc address ranges. Also mark the compilation
+unit as childless to match its contents.
 
-For every Perf event, we pop from the heap while the packet's timestamps
-are before the current Perf event. When a packet is popped, the next
-packet is decoded and re-inserted.
+Add a test which writes JIT debug information at a nonzero runtime load
+address and resolves an ELF-relative address through LLVM.
 
-The same path works for timeless mode because we can just assign the
-timestamp of the AUX record to trace from that buffer. This also
-improves timeless decoding accuracy because now we don't use the
-timestamp from the very last AUX record for all samples.
-
-Assisted by Claude and Codex agents and Sashiko. There are no
-regressions in the Perf tests on x86, and all the Coresight tests pass
-20/20+ times on N1SDP and Orion O6 boards.
-
+Fixes: c3f8644c21df ("perf report: Support LLVM for addr2line()")
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
-Changes in v3:
-- Add "perf auxtrace: Add a time field to auxtrace buffers" to pass the
-  AUX record time in when queuing. This copies it to every chunk of a
-  buffer that is split on 32-bit. (Sashiko)
-- Don't pass a kcore to the session in arm-cs-trace-disasm, and
-  disassemble from the file Perf loaded for the kernel DSO. (Sashiko)
-- Fix the Fixes: tags on "Use the exception level to tell kernel from
-  user" and "Don't read past the end of the map". (Sashiko)
-- Only request arch timestamps from the JVMTI agent on arm64, and add a
-  missing stdlib.h include in arm-spe.c. (Sashiko)
-- Ignore switch records with tid -1. (Sashiko)
-- Set PERF_SAMPLE_TIME on all events so they're ordered together.
-  (Sashiko)
-- Free the heap if priming it fails. (Sashiko)
-- Finish renaming queue to tidc in cs-etm-decoder.c. (Sashiko)
-- Return -EINVAL from cs_etm_decoder__invalidate_cache(). (Sashiko)
-- Say libopencsd >= 1.9.0 in the build error. (Sashiko)
-- Explain the heap stall without virtual timestamps in a comment, and
-  per-thread thread lookup in a commit message. (Sashiko)
-- Tests:
-  - per-thread-multi: use sleep as the workload instead of running
-    perf in the background. (Sashiko)
-  - Java: drop the unused timeout check, also look for libperf-jvmti.so
-    in ../lib64 and ../lib, and always remove temp files. (Sashiko)
-  - Context switch: make the ordering check strict. (Sashiko)
-  - Kernel module: probe etm4_enable instead of etm4_enable_trace_unit.
-    (Sashiko)
-  - CPU filter: skip without root. (Sashiko)
-- Link to v2: https://patch.msgid.link/20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org
+ tools/perf/tests/genelf.c      | 70 +++++++++++++++++++++++++++++++++++++++++-
+ tools/perf/util/genelf.c       |  2 +-
+ tools/perf/util/genelf.h       |  3 +-
+ tools/perf/util/genelf_debug.c | 22 +++++++++----
+ 4 files changed, 88 insertions(+), 9 deletions(-)
 
-Changes in v2:
-- Use OpenCSD 1.9.0's ETM4_OPFLG_PKTDEC_CONTEXT_TS option to search
-  ahead for timestamps instead of adding separate packet-only decoders.
-- Use OpenCSD's new cache invalidation API instead of disabling and
-  re-enabling the cache.
-- Push all queues onto the heap once at the start instead of on
-  ITRACE_START, AUX_OUTPUT_HW_ID and AUX events.
-- Fix decoding with -C when a CPU is filtered out and add a test for it.
-- Fix decoding when AUX records don't have PERF_SAMPLE_TIME.
-- Load the map before clamping in "Don't read past the end of the map".
-- Add two kcore fixes in the arm-cs-trace-disasm script.
-- Drop "perf build-id: Cache the vDSO in build ID mmap mode" because it
-  isn't needed for any of the tests.
-- Tests: remove exclusive tags, skip the Java test without libdw,
-  remove HHVM's /tmp/perf-<pid>.map files and record kernel module test
-  with --kcore.
-- Drop per-thread mode fixes dependency now that they're merged.
-- Link to v1: https://patch.msgid.link/20261118-james-coresight-jit-v1-0-dad4d90747f6@linaro.org
+diff --git a/tools/perf/tests/genelf.c b/tools/perf/tests/genelf.c
+index 95f3be1b683a..4d23778c1979 100644
+--- a/tools/perf/tests/genelf.c
++++ b/tools/perf/tests/genelf.c
+@@ -5,6 +5,8 @@
+ #include <string.h>
+ #include <unistd.h>
+ #include <linux/compiler.h>
++#include <linux/kernel.h>
++#include <linux/unaligned.h>
+ 
+ #include "debug.h"
+ #include "tests.h"
+@@ -12,6 +14,8 @@
+ #ifdef HAVE_JITDUMP
+ #include <libelf.h>
+ #include "../util/genelf.h"
++#include "../util/jitdump.h"
++#include "../util/llvm.h"
+ #endif
+ 
+ #define TEMPL "/tmp/perf-test-XXXXXX"
+@@ -50,4 +54,68 @@ static int test__jit_write_elf(struct test_suite *test __maybe_unused,
+ #endif
+ }
+ 
+-DEFINE_SUITE("Test jit_write_elf", jit_write_elf);
++static int test__jit_write_elf_dwarf(struct test_suite *test __maybe_unused,
++				     int subtest __maybe_unused)
++{
++#if defined(HAVE_JITDUMP) && defined(HAVE_LIBDW_SUPPORT) && defined(HAVE_LIBLLVM_SUPPORT)
++	const uint64_t load_addr = 0x12340000;
++	static const char filename[] = "jit.c";
++	unsigned char code[16] = { 0 };
++	unsigned char debug[2 * (sizeof(struct debug_entry) + sizeof(filename))];
++	struct debug_entry *entry = (struct debug_entry *)debug;
++	char path[] = TEMPL;
++	char *file = NULL;
++	unsigned int line = 0;
++	int fd, ret = TEST_FAIL;
++
++	/* The second row terminates the first row's source-line range. */
++	for (int i = 0; i < 2; i++) {
++		put_unaligned(load_addr + i * 8, &entry->addr);
++		put_unaligned(42 + i, &entry->lineno);
++		put_unaligned(0, &entry->discrim);
++		memcpy(entry + 1, filename, sizeof(filename));
++		entry = debug_entry_next(entry);
++	}
++
++	fd = mkstemp(path);
++	if (fd < 0) {
++		perror("mkstemp failed");
++		return TEST_FAIL;
++	}
++
++	if (jit_write_elf(fd, load_addr, "main", code, sizeof(code),
++			  debug, 2, NULL, 0, 0))
++		goto out;
++
++	/* LLVM must find the CU from the ELF address before reading its lines. */
++	if (llvm__addr2line(path, GEN_ELF_TEXT_OFFSET + 4, &file, &line,
++			    NULL, false, NULL, NULL) <= 0) {
++		pr_debug("LLVM could not resolve the JIT source line\n");
++		goto out;
++	}
++	if (!file || strcmp(file, filename) || line != 42) {
++		pr_debug("Unexpected JIT source line: %s:%u\n", file ?: "??", line);
++		goto out;
++	}
++	ret = TEST_OK;
++out:
++	free(file);
++	close(fd);
++	unlink(path);
++	return ret;
++#else
++	return TEST_SKIP;
++#endif
++}
++
++static struct test_case tests__jit_write_elf[] = {
++	TEST_CASE("Write JIT ELF", jit_write_elf),
++	TEST_CASE_REASON("Resolve JIT ELF source line with LLVM", jit_write_elf_dwarf,
++			 "requires JIT dump, libdw and LLVM support"),
++	{ .name = NULL, }
++};
++
++struct test_suite suite__jit_write_elf = {
++	.desc = "Test jit_write_elf",
++	.test_cases = tests__jit_write_elf,
++};
+diff --git a/tools/perf/util/genelf.c b/tools/perf/util/genelf.c
+index 14882def9704..fc145f9401d2 100644
+--- a/tools/perf/util/genelf.c
++++ b/tools/perf/util/genelf.c
+@@ -449,7 +449,7 @@ jit_write_elf(int fd, uint64_t load_addr __maybe_unused, const char *sym,
+ 
+ #ifdef HAVE_LIBDW_SUPPORT
+ 	if (debug && nr_debug_entries) {
+-		retval = jit_add_debug_info(e, load_addr, debug, nr_debug_entries);
++		retval = jit_add_debug_info(e, load_addr, csize, debug, nr_debug_entries);
+ 		if (retval)
+ 			goto error;
+ 	} else
+diff --git a/tools/perf/util/genelf.h b/tools/perf/util/genelf.h
+index 9f0b875d6548..67309794239a 100644
+--- a/tools/perf/util/genelf.h
++++ b/tools/perf/util/genelf.h
+@@ -10,7 +10,8 @@ int jit_write_elf(int fd, uint64_t code_addr, const char *sym,
+ 		  void *unwinding, uint64_t unwinding_header_size, uint64_t unwinding_size);
+ #ifdef HAVE_LIBDW_SUPPORT
+ /* genelf_debug.c */
+-int jit_add_debug_info(Elf *e, uint64_t code_addr, void *debug, int nr_debug_entries);
++int jit_add_debug_info(Elf *e, uint64_t code_addr, int code_size,
++		       void *debug, int nr_debug_entries);
+ #endif
+ 
+ #if   defined(__arm__)
+diff --git a/tools/perf/util/genelf_debug.c b/tools/perf/util/genelf_debug.c
+index 7d9ef43aa6ac..a124ab40f36b 100644
+--- a/tools/perf/util/genelf_debug.c
++++ b/tools/perf/util/genelf_debug.c
+@@ -449,9 +449,13 @@ add_debug_abbrev(struct buffer_ext *be)
+ {
+         emit_unsigned_LEB128(be, 1);
+         emit_unsigned_LEB128(be, DW_TAG_compile_unit);
+-        emit_unsigned_LEB128(be, DW_CHILDREN_yes);
++	emit_unsigned_LEB128(be, DW_CHILDREN_no);
+         emit_unsigned_LEB128(be, DW_AT_stmt_list);
+         emit_unsigned_LEB128(be, DW_FORM_data4);
++	emit_unsigned_LEB128(be, DW_AT_low_pc);
++	emit_unsigned_LEB128(be, DW_FORM_addr);
++	emit_unsigned_LEB128(be, DW_AT_high_pc);
++	emit_unsigned_LEB128(be, DW_FORM_addr);
+         emit_unsigned_LEB128(be, 0);
+         emit_unsigned_LEB128(be, 0);
+         emit_unsigned_LEB128(be, 0);
+@@ -459,9 +463,11 @@ add_debug_abbrev(struct buffer_ext *be)
+ 
+ static void
+ add_compilation_unit(struct buffer_ext *be,
+-		     size_t offset_debug_line)
++		     size_t offset_debug_line, int code_size)
+ {
+ 	struct compilation_unit_header *comp_unit_header;
++	uintptr_t low_pc = GEN_ELF_TEXT_OFFSET;
++	uintptr_t high_pc = low_pc + code_size;
+ 	size_t old_size = buffer_ext_size(be);
+ 
+ 	buffer_ext_add(be, &default_comp_unit_header,
+@@ -469,6 +475,9 @@ add_compilation_unit(struct buffer_ext *be,
+ 
+ 	emit_unsigned_LEB128(be, 1);
+ 	emit_uword(be, offset_debug_line);
++	/* DW_FORM_addr uses the address size declared in the CU header. */
++	buffer_ext_add(be, &low_pc, sizeof(low_pc));
++	buffer_ext_add(be, &high_pc, sizeof(high_pc));
+ 
+ 	comp_unit_header = buffer_ext_addr(be) + old_size;
+ 	comp_unit_header->total_length = (buffer_ext_size(be) - old_size) -
+@@ -476,7 +485,7 @@ add_compilation_unit(struct buffer_ext *be,
+ }
+ 
+ static int
+-jit_process_debug_info(uint64_t code_addr,
++jit_process_debug_info(uint64_t code_addr, int code_size,
+ 		       void *debug, int nr_debug_entries,
+ 		       struct buffer_ext *dl,
+ 		       struct buffer_ext *da,
+@@ -489,7 +498,7 @@ jit_process_debug_info(uint64_t code_addr,
+ 		put_unaligned(get_unaligned(&ent->addr) - code_addr, &ent->addr);
+ 		ent = debug_entry_next(ent);
+ 	}
+-	add_compilation_unit(di, buffer_ext_size(dl));
++	add_compilation_unit(di, buffer_ext_size(dl), code_size);
+ 	add_debug_line(dl, debug, nr_debug_entries, GEN_ELF_TEXT_OFFSET);
+ 	add_debug_abbrev(da);
+ 	if (0) buffer_ext_dump(da, "abbrev");
+@@ -498,7 +507,8 @@ jit_process_debug_info(uint64_t code_addr,
+ }
+ 
+ int
+-jit_add_debug_info(Elf *e, uint64_t code_addr, void *debug, int nr_debug_entries)
++jit_add_debug_info(Elf *e, uint64_t code_addr, int code_size,
++		   void *debug, int nr_debug_entries)
+ {
+ 	Elf_Data *d;
+ 	Elf_Scn *scn;
+@@ -510,7 +520,7 @@ jit_add_debug_info(Elf *e, uint64_t code_addr, void *debug, int nr_debug_entries
+ 	buffer_ext_init(&di);
+ 	buffer_ext_init(&da);
+ 
+-	if (jit_process_debug_info(code_addr, debug, nr_debug_entries, &dl, &da, &di))
++	if (jit_process_debug_info(code_addr, code_size, debug, nr_debug_entries, &dl, &da, &di))
+ 		goto out;
+ 
+ 	/*
 
----
-James Clark (36):
-      perf jit: Add address ranges to DWARF compilation units
-      perf libdw: Don't look up the module by ELF address
-      perf cs-etm: Fix kcore argument in disassembly script
-      perf cs-etm: Disassemble from the same kcore that Perf decoded with
-      perf cs-etm: Use the exception level to tell kernel from user
-      perf cs-etm: Don't read past the end of the map
-      perf jit: Support JITDUMP_USE_ARCH_TIMESTAMP on arm64
-      perf jit: Add name of clock in error message
-      perf cs-etm: arm-spe: Use arch timestamp in HW tracers
-      perf cs-etm: arm-spe: Report error if default clock isn't used
-      perf cs-etm: Remove old pipe mode support
-      perf cs-etm: Track threads in timeless mode
-      perf cs-etm: Track sched out events
-      perf cs-etm: Handle PERF_RECORD_SWITCH events
-      perf cs-etm: Always enable Perf event timestamps
-      perf auxtrace: Add a time field to auxtrace buffers
-      perf cs-etm: Use time from Perf samples
-      perf cs-etm: Don't buffer non-timestamped packets
-      perf cs-etm: Decode in order of Perf samples
-      perf cs-etm: Don't special case per-thread mode
-      perf cs-etm: Decode one packet at a time and don't estimate timestamps
-      perf cs-etm: Remove the packet ring buffer
-      perf cs-etm: Fold packet state into the trace ID queue
-      perf cs-etm: Rename trace ID queues to trace ID contexts
-      perf cs-etm: Rename tidq variables to tidc
-      perf cs-etm: Share the thread ctxt between frontend and backend
-      perf cs-etm: Consume each OpenCSD packet immediately
-      perf cs-etm: Require OpenCSD 1.9.0
-      perf cs-etm: Use OpenCSD's re-ordered timestamps option
-      perf cs-etm: Invalidate OpenCSD's cache on MMAPs
-      perf test cs-etm: Remove exclusive tag from per-thread-multi test
-      perf test cs-etm: Add a Java JIT source-line test
-      perf test cs-etm: Test trace is ordered with context switch records
-      perf test cs-etm: Test decoding of kernel modules
-      perf test cs-etm: Add an HHVM JIT call stack test
-      perf test cs-etm: Test decoding with a CPU filter
-
- tools/build/feature/test-libopencsd.c              |    4 +-
- tools/perf/Makefile.config                         |    2 +-
- tools/perf/Makefile.perf                           |    4 +-
- tools/perf/arch/arm/util/cs-etm.c                  |   23 +-
- tools/perf/arch/arm64/util/arm-spe.c               |   12 +
- tools/perf/jvmti/jvmti_agent.c                     |    5 +
- tools/perf/python/arm-cs-trace-disasm.py           |   14 +-
- tools/perf/tests/genelf.c                          |   70 +-
- .../tests/shell/coresight/context_switch_thread.sh |   19 +-
- tools/perf/tests/shell/coresight/cpu_filter.sh     |   48 +
- tools/perf/tests/shell/coresight/hhvm-jit.sh       |   99 ++
- tools/perf/tests/shell/coresight/java-jit.sh       |   78 +
- tools/perf/tests/shell/coresight/kernel_module.sh  |   59 +
- tools/perf/tests/shell/coresight/lib/PerfJit.java  |   82 ++
- .../perf/tests/shell/coresight/per-thread-multi.sh |   15 +-
- tools/perf/tests/shell/coresight/per-thread.sh     |   45 +-
- .../shell/coresight/test_arm_coresight_disasm.sh   |    2 +-
- tools/perf/tests/workloads/jitdump.c               |    7 +-
- tools/perf/util/arm-spe.c                          |    2 +-
- tools/perf/util/auxtrace.c                         |    5 +-
- tools/perf/util/auxtrace.h                         |    4 +-
- tools/perf/util/cs-etm-decoder/cs-etm-decoder.c    |  450 +++---
- tools/perf/util/cs-etm-decoder/cs-etm-decoder.h    |    9 +-
- tools/perf/util/cs-etm.c                           | 1513 ++++++++------------
- tools/perf/util/cs-etm.h                           |   57 +-
- tools/perf/util/genelf.c                           |    2 +-
- tools/perf/util/genelf.h                           |    3 +-
- tools/perf/util/genelf_debug.c                     |   22 +-
- tools/perf/util/intel-bts.c                        |    2 +-
- tools/perf/util/intel-pt.c                         |    4 +-
- tools/perf/util/jitdump.c                          |    2 +-
- tools/perf/util/libdw.c                            |   16 +-
- tools/perf/util/powerpc-vpadtl.c                   |    2 +-
- tools/perf/util/s390-cpumsf.c                      |    2 +-
- 34 files changed, 1382 insertions(+), 1301 deletions(-)
----
-base-commit: fa2e9e0dc1aa2df3815889cea0307bf73abc50a7
-change-id: 20260824-james-coresight-jit-250f19309e35
-
-Best regards,
---  
-James Clark <james.clark@linaro.org>
+-- 
+2.43.0
 
