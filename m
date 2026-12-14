@@ -1,56 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797228425;
-	b=09HG2jv/azn9ZdIOjsDqc263L3wQ8CgBzMLIxKpn7DHsVzQ5W4/3Q1TIZmgQIW40h95A
-	 eSICWWyH4s3m0LjN0bpQwWX9n9OUJE9VHZkT16HbQGrjqIJPN9EGAxfURRtE9ugIs8fQh
-	 5472py+x98piYJHQc4uLP7GePxewQ+ZdegY/FGfuKziY8MWQGOHl91pkyh1I0Y9TtOXFH
-	 HJfg8aK/l2n6SIET8ihRMeJcMoKOXknWT8JlW2/8323KlGza2yDvamulpCekbhE7qTEfe
-	 K7Nya4qet435YEHkQUSvwVkUm9iwZ8+rtUXz6azZXiZ2+mnSbBCYQpe3U+fYsjvJiPw==
+	t=1797228530;
+	b=fHbuT7rUVGJ7a8ElFMK27ez8sNBVbdrb+31nNNu5yyctRgRslpNLLgJ560EEJ97fVuSC
+	 Byi7JPUGYyZ1pu31s/+cWnRP+wf+xvKMod8+HkAnqlMEwFSJWu0yHMdNl2aYnzvHnJtey
+	 KnMQXZekJ49aQ7WOR1z9ynjnKlAZ1gCkQNeYD9+hR34bdwN3YdYHsv0Cko5nv0qYpIfBh
+	 3xzajmx/kQsonn0KwmK0F51JXUH23WE1K9BHLaAQhUq89dhMRFEQdLnNbGT2gN6L9bUdi
+	 rc0crfVYyeOifQczr5X4/+J5ohcVCoqyX0426IdI9rMsmxmDMrLJ6ily2FSkC6nyOKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797228425;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=W3V5dq6fLCSV93dSu411rLiS8gaWZy1Pz0fn5Sh5OiQ=;
-	b=vVGMvVQnHkI3WtWNGiGhs2cPWXBhJQx8Nl5t6Q9Bn7YLsUCvVtVmA05Gt44ZliWNSrtt
-	 y6cGNQexZFVAZsd1UU24zc1LHnYNzLWqkO8EEDY1XOvHFAjaplsOX6IZwnyibmwyesd3j
-	 YSiLFs0rJVnz8Km0+9nCjuH/MpwH+DJ7IoUoxfsTbgJr7E2j80WY3TXvPtnaN5zgPmPI8
-	 qKA4znx5K2mpf588JioqiPGqGgc2uhr2gEMHtM7GHWNr2Ujj/EPguLlX4hby+GsUQkp1G
-	 77vs6XvaCknAET2A00Q3YsptqdmIVUSdDaBChFMquT1Hm6bq2lYKP13qDhcrXLbh+oQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797228530;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=VAmsUOxA0sWC1EfxnYdqJ2wbsqOMM071LqvKBDFsfgQ=;
+	b=eagn3QXNgY47GL2mxDbIq/M4g6EvC167TjS3tICYgzaSFPkiVJQSdLl/ylYz85d7SUeI
+	 nTkfMCTtKC93SGVfSF1l8qEYAOnqthY8jx67RZmVrSmwEqbBi95xgyM97yEKnwvP0vn2y
+	 pc29ZObVnr0NRli16S4WNeSdq+y8gaxbvvw+KjC+uVJ8paUlQo0/uzOEXaNoPVYueW25m
+	 fMXe2eYzReTIJMUEitCeQ1EJXo4aBGJLDti8KMEcFT21vIrtr7KlRG0/Xzd+F9fQsvCO7
+	 ABLjMJRYuMECqBIWaSY+8ePwG2dmkRFjZAyMlUGmhJW1h9TWus6JMsKCdKdREhpXBtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLvB9Brd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=YbketdiY;
+	arc=none smtp.remote-ip=115.124.30.119
+Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BFB8606A31D
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 06:07:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA072606A31D;
+	Mon, 14 Dec 2026 06:08:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA072606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLvB9Brd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13E5A1F00936;
-	Mon, 14 Dec 2026 06:07:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797228425;
-	bh=W3V5dq6fLCSV93dSu411rLiS8gaWZy1Pz0fn5Sh5OiQ=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=WLvB9BrdzNNkAOF6JGClloagoXJ4Vo+E1yzGKXw8bn6iCofB7DQMDPSP1K+yn2iKi
-	 kL04O35bVIUf3PZQj/MWTjJPMH0rKxrrbbsvNc4MzjpgnrgskbycghCkeulAk5eZ3w
-	 ot9gJaXtKORrwa47QMy37DD1613/NB88bYK6YKrbq7xVFUikh64ZLrlJOcOwJ09JOL
-	 SFp19jGkQBHV6qIHP3mXXnyVkx2A1316TFecA3i6grM0Nq6SNpfDNW21eZs1tMjFcr
-	 RwRfaj0jzYRKJwdgETUZqCDz/I6ILNu1SXrvizpEnvm0bycpHI+K7WtLEYxVujiDSf
-	 6w6M9iZMJjNag==
-Message-ID: <sashiko-outbox-267881@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v17] perf stat: Refuse a group mixing tool and kernel
- events
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "TAKANO Mitsuhiro" <takano32@gmail.com>, linux-perf-users@vger.kernel.org
-In-Reply-To: <20261214054839.3680780-1-takano32@gmail.com>
-References: <20261212235343.2351837-1-takano32@gmail.com>
- <20261214054839.3680780-1-takano32@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=YbketdiY
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797228519; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	bh=VAmsUOxA0sWC1EfxnYdqJ2wbsqOMM071LqvKBDFsfgQ=;
+	b=YbketdiYp86OPsyHKnSjPuhGvED6UYO6pYWxXUsglFw9bMWZfuLqxZZgxYwuL+RiCYh+svGoCwwSuMsCvVs+kY9wOPqYHz41+4hYcPkmnZG03qAOG8qJ8V/0KDgbZXqXmR5Qu0HUurqAi4xDG+z6wJBvFU4+3g7C3TWYG7I8Me0=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XH5k2mN_1797228508;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XH5k2mN_1797228508 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 14 Dec 2026 14:08:38 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: bwicaksono@nvidia.com
+Cc: will@kernel.org,
+	mark.rutland@arm.com,
+	jonathan.cameron@huawei.com,
+	ilkka@os.amperecomputing.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: Re: [PATCH v3 7/8] perf: add NVIDIA Tegra410 C2C PMU
+Date: Mon, 14 Dec 2026 14:08:26 +0800
+Message-ID: <20261214060826.1564381-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20260324012952.1923296-8-bwicaksono@nvidia.com>
+References: <20260324012952.1923296-8-bwicaksono@nvidia.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,122 +68,38 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 06:07:04 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] perf stat: check_unopened_in_group() rescans accepted groups
-  O(K^2)
-- [Low] perf stat: check_unopened_in_group() omits and misclassifies :R
-  events
-- [Low] perf stat: stale nr_members causes O(C^2) scan in
-  check_unopened_in_group()
---
+Hi Besar,
 
-commit 420489b9fb9017921eb719f68261e994e6b7652a
-Author: TAKANO Mitsuhiro <takano32@gmail.com>
+While reviewing the C2C counter definitions in current mainline, I found
+an apparent overlap between IN_WR_REQ and OUT_STATUS:
 
-perf stat: Refuse a group mixing tool and kernel events
+#define C2C_IN_WR_REQ_CNTR 0x88c
+#define C2C_OUT_STATUS     0x890
 
-This commit refuses event groups in perf stat that mix non-perf_event_open()
-events with kernel events, skips NULL fd arrays in evsel enable/disable and
-get_group_fd(), stops record__open() from retrying a weak group more than
-once, and adds documentation and a shell test.
+nv_c2c_pmu_read_counter() passes C2C_IN_WR_REQ_CNTR to
+read_reg64_hilohi(), which reads the high dword from addr + 4. For
+IN_WR_REQ, that is 0x890, which nv_c2c_pmu_check_status() also reads as
+C2C_OUT_STATUS.
 
-Link: https://lore.kernel.org/all/sashiko-outbox-227849@kernel.org/
-Link: https://lore.kernel.org/all/sashiko-outbox-231330@kernel.org/
-Link: https://lore.kernel.org/all/sashiko-outbox-232396@kernel.org/
-Link: https://lore.kernel.org/all/sashiko-outbox-249097@kernel.org/
-Link: https://lore.kernel.org/all/sashiko-outbox-249088@kernel.org/
-Link: https://lore.kernel.org/all/sashiko-outbox-260106@kernel.org/
-Link: https://lore.kernel.org/all/sashiko-outbox-265944@kernel.org/
-Link: https://lore.kernel.org/all/20261111-tool-pmu-leader-v2-1-3faa0fb98c5=
-1@gmail.com/
-Link: https://lore.kernel.org/all/awC_aZXD5FBGu4mO@google.com/
-Link: https://lore.kernel.org/all/awTXdgY38s2bijW5@google.com/
-Link: https://lore.kernel.org/all/20261123071913.653315-7-irogers@google.co=
-m/
-Link: https://lore.kernel.org/all/CAP-5=3DfUOaOWU2bk5tzYGcbbY30-py9een3R7Ai=
-tMw8eTN13+aA@mail.gmail.com/
+Could you please clarify the actual register layout?
 
-> diff --git a/tools/perf/builtin-stat.c b/tools/perf/builtin-stat.c
-> index 37752d6bfef45..db91058aa12f4 100644
-> --- a/tools/perf/builtin-stat.c
-> +++ b/tools/perf/builtin-stat.c
-> @@ -2469,6 +2469,115 @@ static int parse_tpebs_mode(const struct option *=
-opt, const char *str,
->  }
->  #endif // HAVE_ARCH_X86_64_SUPPORT
+1. Is IN_WR_REQ a 32-bit counter, unlike the other event counters?
+2. If it is 64-bit, where is its high dword located?
+3. Is the sharing of 0x890 with OUT_STATUS intentional, or is one of the
+   offsets incorrect?
 
-[ ... ]
+The adjacent event counters are spaced for 64-bit accesses, but IN_WR_REQ
+has only four bytes before OUT_STATUS. Without the hardware register
+specification, it is not clear whether the counter width or one of the
+offsets should be changed.
 
-> +static int check_unopened_in_group(struct evlist *evlist)
-> +{
-> +	struct evsel *evsel, *leader;
+I am not proposing an offset or width change without documentation. If
+the specification cannot be shared, an authoritative confirmation of the
+points above would also be helpful. Once the intended layout is clear,
+I can help prepare a corresponding fix.
 
-[ ... ]
-
-> +	evlist__for_each_entry(evlist, evsel) {
-> +		struct evsel *pos, *unopened =3D NULL;
-> +		bool has_kernel =3D false, weak =3D false;
-> +		int nr_members =3D 0;
-> +
-> +		if (!evsel__is_non_perf_event_open_pmu(evsel))
-> +			continue;
-
-[Severity: Low]
-Does this outer loop still rescan an accepted group quadratically when it
-has multiple non-perf-event-open members?
-
-Every non-perf-event-open member enters the inner walk from leader, so an
-accepted group with K such members (such as an all-hwmon or all-tool
-group) is walked K times.  Driving the outer loop from group leaders
-with nr_members >=3D 2 would visit each group once.
-
-[ ... ]
-
-> +		pos =3D leader;
-> +		evlist__for_each_entry_from(evlist, pos) {
-> +			if (pos !=3D leader && !evsel__has_leader(pos, leader))
-> +				continue;
-> +			if (evsel__is_non_perf_event_open_pmu(pos)) {
-> +				if (!unopened)
-> +					unopened =3D pos;
-> +			} else {
-> +				has_kernel =3D true;
-> +			}
-
-[Severity: Low]
-Should this classification also account for retire-latency (:R) events?
-
-evsel__open_cpu() opens retire-latency events via evsel__tpebs_open()
-without calling perf_event_open() and leaves core.fd NULL, yet
-evsel__is_non_perf_event_open_pmu() returns false for them because they
-belong to core hardware PMUs.
-
-A strong group like {cycles:R,cycles} bypasses this check, fails in
-get_group_fd(), and exits 0 printing <not supported> instead of being
-refused.  Conversely, {user_time,cycles:R} sets has_kernel and is refused
-despite having no perf_event_open() event, contradicting perf-stat.txt.
-
-> +			weak |=3D pos->weak_group;
-> +			if (++nr_members >=3D leader->core.nr_members)
-> +				break;
-> +		}
-
-[Severity: Low]
-Can leader->core.nr_members be stale here, causing this inner loop to
-scan to the end of evlist?
-
-With --for-each-cgroup and -C <core_cpu> on a hybrid system, a group like
-{duration_time,cpu_atom/cycles/} has its empty-CPU-map member unlinked by
-evlist__create_maps() -> __perf_evlist__propagate_maps() via
-perf_evlist__remove(), which does not decrement leader->nr_members.
-
-Because ++nr_members then never reaches leader->core.nr_members, each
-cgroup clone scans the rest of evlist, degrading check_unopened_in_group()
-to O(C^2).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214054839.3680=
-780-1-takano32@gmail.com?part=3D1
+Thanks,
+Jiangtian
