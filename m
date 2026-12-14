@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260980;
-	b=VXWxqTnnzx42+aO2N6HkOey/tvYU2kf8Axesb5bW42bRfThva3vqJ4895ePcQKkAt6M7
-	 SzrDfrAeAqE14X02AiyEJmToAvr2lJL2sFuwKiEWLqZ2OuB+9BezlcMSocFe/znRAdwNG
-	 9kLAMhw7BA7pq3gvX9GzlK75XQnX506a7SXq1u1CIl+87fOHG9kbiiaRVUs5CcM+DN51n
-	 YPfQPYOPZsO4893L3SZuysdzrmmWtcyEn2FBHvkYeDP9FG+bIWE+k90s6QlnUmv+3ly4n
-	 1RkCrRZFvULlWNIKj6v2D9r/Hkv5tNcRAqMxsVTxxcZICMXtPLOxfRh9b3FuycQpjiQ==
+	t=1797261187;
+	b=C9/pn1QcgcZUikCByOQYMAq+wA93x9uvgNZ2GofbPdNMIPKYhs+plnyWyYiT+ZGQGBpA
+	 5Q8EwLZsZiy74w4zJFdsErzVknkqmPBKTXto4/Wnr8nXf/TstaUHm7Riv15zxRYFbgpDO
+	 GKZHH0vbaPIns/br9lUtTmlLDsouNWwJ/XYxxU8dOA02aqUdNh3BfaaFLqLI6xT4+Zlhx
+	 vfv9j3/0WyY98Kwp/UBC5OeOFxBlCdxTGffUk3oDfR9aNBEElvzWwUbneXWnQD39gmHjv
+	 n5fIKTEqSZL1j4vPRqOyFbv2F4+nxi5DuzAJFkBvFDJFhsPjfUi5sz+v4F58YN1bPrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260980;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261187;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=RTWIM6sj6EYnMNM7GuK+znYo18vmOA2+p1bVzLC/hP0=;
-	b=YEbsWExaLRTbMB2r+PFglvYd7vTDkgdfmr223/xAeyqcle4yorOx18l9NWN9FQ4erQ1f
-	 m4Z1sM6BxLJ7jKEsr5PHjANdHhsQBvw+22KVDxIFTGvopmibF+4kThJ6eBsfFx9WA90Aa
-	 Dbw6SKt+U8DijbINfyiVMWRSXKN4h1Yqet6phi28AvQXUebvA3yfCB5iR4/nzEy0bIzOY
-	 YLkw5pPPG7yOHXIwIeEYPbEqxkD29IE2EyP/zXEoB5VczO9+OalZMXRxi9GpX+PyBD88S
-	 jGSb/4YXoMLiGMrm4ZG6HZKyBCjoM+9Ry+xLZLgKc3Zjkbk+9m9ecplMhfU9Zdl71yA==
+	bh=ojnHv9W2CnL5COb3Fk99AB22FI7o/vnOW60CfqrJwtU=;
+	b=GzGzA/IkIqAa4InEROd1wzhHwbziwYJAOtoJpLce2S5uqFIBVW+picmbJS0rDWJcPiEn
+	 l8PTSAPVjng+zBUB8/39RYpxdU+oPBq74hFnMXMLVPMab+JlhZGZmVACGTZDMk7EVP3uk
+	 KJhftAyPuQ0vXszgpd6RGkVH+vImLiNUfYUQhIl5RAPHlwRHi4DS+40VVnzOuYQezAb7O
+	 2JCOYf7xesteqpSgg2TaiRn96eui4kHDeZz2bRLtN+t6TH/WakdrHSUK7/FOkaqkl+NZZ
+	 sRWH0d2IudqIxVQ0+WZgeZr0KN8sZcC3VXexwMFT/Bd2Fqx0iCUzwBQsLx4Q2IiRH6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDZvfNgr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EuBkp02e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB326606A31D
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:09:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85960606A32E
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:13:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDZvfNgr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 866921F00936;
-	Mon, 14 Dec 2026 15:09:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EuBkp02e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3B7E1F00936;
+	Mon, 14 Dec 2026 15:13:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797260979;
-	bh=RTWIM6sj6EYnMNM7GuK+znYo18vmOA2+p1bVzLC/hP0=;
+	s=k20260515; t=1797261187;
+	bh=ojnHv9W2CnL5COb3Fk99AB22FI7o/vnOW60CfqrJwtU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fDZvfNgr6cQHV+P7H64Jy/Hw+2XQ3Ye+NzZyGhJIN3PLy18oIM6hDUOfxsdfKNrI6
-	 f0+1kuOhEgXbhxX9v4FLtblzaLdDsgUpFsM1LfoWAxSoUDS/uL4YOiBe011bH8/wur
-	 OnskOoV/6LAoIA/Qw+UWUB3SomDy90rAiYBrB/Sso7zB4SDzRecP5EUQVl/GoMnHVD
-	 z7mSOmslnOzeFLzjvW7YZpxVkgNUMwLLNitZ6H79sC8ayMykB+FBy/3P2qWDVxDkRD
-	 4ALHZkOg3jD5KiKJ9pvSDmMJ7i0oEm4uORy2ee38AEO9kmVl6/BK1ywl50swY2sWst
-	 9VRAlOSnwP0aw==
-Message-ID: <sashiko-outbox-268816@kernel.org>
+	b=EuBkp02ekgyD8ArUpo0WYw+o5EFDdF5pUtzf6tPCk5IIu7RGgSBoOFN6wyFMTLBL2
+	 LZxqfwscTJ6wO2NBEjUFvFTHM8Jru0u8rdRkQQwB337le1ZsSxbUIm3/ZqlwkNZFg1
+	 7kd7XBdL8SKFgzuUO92WF5cg/2A9nJBM7q9Dvqzta98p34wkF7De6wVYqnbiMXiNfx
+	 RrqgwTs43l6YIIV7UKmi0ZA7nn7CxQDqhohEICOlbibd8j4V/vE7bY9fApN6rqiGI2
+	 nB3siK+XAvKtkRpK0DI7C7ADaMhzQMcrR23UWN/5GppA7ifSN0ma4p/nhcx3fs608D
+	 sJnwPiW0n9gpQ==
+Message-ID: <sashiko-outbox-268823@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 03/36] perf cs-etm: Fix kcore argument in disassembly
- script
+Subject: Re: [PATCH v3 06/36] perf cs-etm: Don't read past the end of the
+ map
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Clark" <james.clark@linaro.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261214-james-coresight-jit-v3-3-ded477841da5@linaro.org>
+In-Reply-To: <20261214-james-coresight-jit-v3-6-ded477841da5@linaro.org>
 References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
- <20261214-james-coresight-jit-v3-3-ded477841da5@linaro.org>
+ <20261214-james-coresight-jit-v3-6-ded477841da5@linaro.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,66 +61,54 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 15:09:39 +0000
+Date: Mon, 14 Dec 2026 15:13:06 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] perf cs-etm: TraceDisasm.run() fails to block
-  PERF_SYMBOL_VMLINUX for kcore
+- [Medium] perf cs-etm: map__end() subtraction in __cs_etm__mem_access()
+  can underflow
 --
 
-commit 39684f243770ed4a3ee6dfa0b63001dbe147bd36
+commit 3b20b70652eaec83a09f4b816dc38c0995bda4b4
 Author: James Clark <james.clark@linaro.org>
 
-perf cs-etm: Fix kcore argument in disassembly script
+perf cs-etm: Don't read past the end of the map
 
-This commit stops TraceDisasm.run() from passing -k/--vmlinux to
-perf.session() when the path points to a kcore file, so perf decodes
-using the recording's kcore_dir instead.
+This commit clamps the read size in __cs_etm__mem_access() to the end of the
+matched map so OpenCSD does not cache unmapped file data past the map
+boundary.
 
-> diff --git a/tools/perf/python/arm-cs-trace-disasm.py b/tools/perf/python=
-/arm-cs-trace-disasm.py
-> index 7cf0af5d27805..c74f42837eb8d 100755
-> --- a/tools/perf/python/arm-cs-trace-disasm.py
-> +++ b/tools/perf/python/arm-cs-trace-disasm.py
-> @@ -381,7 +381,10 @@ class TraceDisasm:
->                  "sample": self.process_event,
->                  "itrace": self.options.itrace,
->              }
-> -            if self.options.vmlinux:
-> +            # Perf can't load kcore as a vmlinux, and it already decodes
-> +            # --kcore recordings with the recorded kcore, so only objdump
-> +            # needs it.
-> +            if self.options.vmlinux and path.basename(self.options.vmlin=
-ux) !=3D "kcore":
->                  session_kwargs["vmlinux"] =3D self.options.vmlinux
->              try:
->                  self.session =3D perf.session(perf.data(input_file), **s=
-ession_kwargs)
+> diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
+> index 0bc54c281ad4f..0cc525e88b06f 100644
+> --- a/tools/perf/util/cs-etm.c
+> +++ b/tools/perf/util/cs-etm.c
+> @@ -1215,6 +1215,12 @@ static u32 __cs_etm__mem_access(struct cs_etm_queu=
+e *etmq,
+> =20
+>  	map__load(al.map);
+> =20
+> +	/*
+> +	 * Clamp to the map size to avoid putting unmapped ELF file data from
+> +	 * the .so into OpenCSD's cache as map data.
+> +	 */
+> +	size =3D min_t(u64, size, map__end(al.map) - address);
 
-[Severity: Low]
-Does omitting the "vmlinux" keyword argument still let pyrf_session__new()
-pick up PERF_SYMBOL_VMLINUX from the environment?
+[Severity: Medium]
+Can map__end(al.map) - address underflow here if map__load() shrinks al.map?
 
-When invoked via perf script -k perf.data/kcore_dir/kcore, cmd_script()
-exports the path into PERF_SYMBOL_VMLINUX before executing the script,
-and pyrf_session__new() falls back to it when vmlinux is omitted:
+On the first kernel lookup, thread__find_map() matches the initial unloaded
+vmlinux_map.  When map__load(al.map) runs, kernel symbol loading (such as
+remap_kernel_cb() or dso__load_kcore()) shrinks al.map in place to .text or
+the _stext segment and splits other sections into separate maps.
 
-tools/perf/util/python.c:pyrf_session__new() {
-	...
-	if (!vmlinux_str)
-		vmlinux_str =3D getenv("PERF_SYMBOL_VMLINUX");
-	if (vmlinux_str && vmlinux_str[0]) {
-		psession->vmlinux_name =3D strdup(vmlinux_str);
-	...
-}
+Because al.map is not re-resolved after map__load(), an address past the new
+map__end(al.map) makes the u64 subtraction underflow and bypasses the clamp,
+while an address equal to map__end(al.map) clamps size to 0 and hits the
+len <=3D 0 error path after dso__data_read_offset().
 
-That still sets symbol_conf.vmlinux_name to kcore, which prevents
-__perf_session__new() from loading the recording's kcore_dir and fails
-kernel trace decoding.  Passing session_kwargs["vmlinux"] =3D "" for kcore
-would skip the getenv() fallback while leaving psession->vmlinux_name
-NULL.
+Re-resolving al.map after map__load() when address falls outside its bounds
+would avoid both cases.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-james-core=
-sight-jit-v3-0-ded477841da5@linaro.org?part=3D3
+sight-jit-v3-0-ded477841da5@linaro.org?part=3D6
