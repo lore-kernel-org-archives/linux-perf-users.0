@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797260568;
-	b=N6zav0xaSydz9O9pOUCq4x9+bpqxuUdqNBWx1yWj0LLqv5an6OWIxn72dDyhvIHIBfFS
-	 o0t+t0XeLOBk9SnwLaU3g5evjdvrxljr8FhhIFcbO3RWGHpk8hNzlinTmyRQIN6DZpU0F
-	 O8m0KguY1vgpDMP8LQ8vW2JnZWF0OwcNyLxP70myLH7XlcyHsJW1Ao1e+BaUpwSwtBkEt
-	 6Wq9KdxOVPQiHMJbeUUPljh2uiTCnA24bmB+YUpbr/f0ocEJkY3GB47GLDjsDSGsqykE3
-	 T8GiaS40EK6ntMxmM93fkZhmOgbdxHL0LmC/uAYvv3Zr0ImjKqf6fxvXWJ6DorZ/m2A==
+	b=1ml+q7e4erMnRQK8tH+cqlxFTy4T9L9SP9ZPb9bRhWBPmoqTjlrFjQGzIJ+5Yj3YKlrp
+	 UgXXKan5A/NJ6fmjpxQ8/Qudrfegcd57LmMFpgT8YvM+4DYnEE76xQptztF838mMt0BP6
+	 jgGEYbJHOpsIPeFAHeqfgBfym1K7R7VxzuKl84f2FlMpUEIucKmGYKysrRiHZf6jwThfv
+	 +Fq19i/at5082b6+wGEosx8e2DFhTLKtg7LherZnpVRhUZSyWZ7MxX5SXb/g47zWR4oRb
+	 hd7icnkOuvSAjs5Rp1AqD7du1ZcjTArnbWdC9Y8jnZtiY+kpPLvPYoxwegfmfq4QQyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797260568;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=zsd+fkHimyXOaHNt1tvHmLzM0oxFWioZr6/bl7EiNi4=;
-	b=ysJzUMkKHI5km78G4SRvoVPqUd5X7AKOykOwVqVO6KEh28KLFKKNC+trfZtvTYm+n+oF
-	 ZSab0GogdDUcaNQ26/1TcUUIvYgHluzKel5oTOgXM74mLwXBgPpHijuYCybFEwANq1kXc
-	 nh7xvQVo54MRGqmC2wrGXuSaDbrn8V0pvkoD+IvdN/0dkxuKXvjDgxxmJOasxgDjHF+nM
-	 UZfXp3JCvofilV5yGeei4jq0qPfgwL0mjJpNP/uzIjlyw5eGE2ZqpmZ1KtXNoKRTbU6KJ
-	 q0cgdNUTMRyrxqhI2v3494ukh5S1AG/l9MhYB+ozV4FPsZBlDLTn1nulzvrXQulTNww==
+	bh=lSrLTRxCVcB0Ye8mD++rCWfaHLoHxGHh0DwZMAULOEU=;
+	b=zGyEchP8ZUjympZRgT0QGdIwLJkYZbtUsh58V4YVsCqRNI6yw88JRuEhrTl/SB/nPHqD
+	 1G06szXHalhLnPCsbcfgQluMnohv2/nwUjVjOEJxpfCCL3YlNlzhmck4f7uu/UhvPwW4Y
+	 1ZfWFpMpizHkVCB7eVgfrMhMu2c5crwkdvYtNGmmRXoUTmaYnFAdokJcoRVLHPV44zWUV
+	 DIry04oQ3uQPjpSmhRYmKuY5IgHXrgWrb3CU+/gpAVnaZD2pI1YuKS4YOdlM93GHWh8gp
+	 eVtVAfIXwhD8nzuYeiRqN3cFBkfdSPYdWXrPXZ+5cJXMMThtrTcRqAFxRgTQM8iUagA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=gA3RJUQS;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=p6JDIaiD;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9668860A382B
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:02:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9668860A382B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79A0360A383D
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:02:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79A0360A383D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=gA3RJUQS
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so29483215e9.1
-        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 07:02:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=p6JDIaiD
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc36889656so16045515e9.0
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 07:02:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797260566; x=1797865366; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797260567; x=1797865367; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zsd+fkHimyXOaHNt1tvHmLzM0oxFWioZr6/bl7EiNi4=;
-        b=gA3RJUQSSZEMDEyoLjZBsYb3WbfLDLrNgJKwsKv6a5UElP7DiO6/0fmPmLzHdx/bAJ
-         +s8qYGutf/Lljzvi5cr0uXI6isCmhEbHJXuv2bgRR1JCTVQDk6VYx78srqBAZhkcW3c3
-         nvP0AmceoX4mOtG1BfuBcveRsrqYna2GeZ+lrPFyHhhrAK/Q6ZGuPJH4wF1aHKK/dsXI
-         OfC2Rahd2Ib3mNvmu6WULJ8/hiMgymjnYLnxetVB+uQyPIRqSJlm0cuSJ78vFpxvE++A
-         Wuov8xKtMMLwWDX+BzFOwbkO3hbQcFxtBJOUCHkJvlbuSrnBDNndmJBQwgYwk8Vd7ZZM
-         NIbw==
+        bh=lSrLTRxCVcB0Ye8mD++rCWfaHLoHxGHh0DwZMAULOEU=;
+        b=p6JDIaiDT2LVtgzBQSRlkyTnoV+DGR1JryqbhidWa8ZHxlMO7f9lpZhB8yOFbc8Nxs
+         uOsO7EUsOpR7T4yP5R04k3pNKWidxAciJAcDjbblnBwmftsjApgpgHyh9I4qMRy1ZRsh
+         VIiwz4abVqWLyivEI3s7FejHG+V1U2FY1pc/RsPfJdE74nYp9JnVh56HZKq6AYjLMIcT
+         uSmLqUH6MjCq7/+0u6WOrm/o4ptYNoayQA/J5p06qF3Vyj2ULHmydDelzGaFXP/Jsvy0
+         tQ+2+tL2AtuuclEnF/qmJmvE9WCeHph+0K9Warq13NrROY74FVw9FD6ybrknNJVMzVWK
+         US8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797260566; x=1797865366;
+        d=1e100.net; s=20260707; t=1797260567; x=1797865367;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zsd+fkHimyXOaHNt1tvHmLzM0oxFWioZr6/bl7EiNi4=;
-        b=NJFxkLjRZ/zwy7/xS4I68kUvgmQ9n4mbvGxpc991cA6utYMc62o8Q6n5EZtB+FevND
-         YK38l8k3PBNzc/+f226h0NLekZ2S5Rj7U9aqVum/xB+ZPdDh7we1LjtfapMfWG/zPojr
-         n4MKa9xP0QkRwV18Vmbcm5E2ZX7r+DyDIYZPX6MlF4j41/BzIhsGweUyBJkC8wh4x6+N
-         HDkIKc6J/bDa2Rdj3IcRg2oaYZAjv7XZ1yF4YnPMdID3HIxQN5W+W6jScETa2e9F7gSh
-         vVgq8wUVZSJzDcZaCcryAbEK6eP8TLg/KmN9Dq5GyrVUwdGtY4FY0PhiCX+StU98MY3t
-         LODQ==
-X-Gm-Message-State: APuU4Z/l+Nwu1z+mDtnNjAhUgt0brSjwRxcoQA8dNNZxOyH0RZEj/CT5
-	z0rfgbE7W10MThUHg4uxfl2qO33qWdeRqz47fFHJu/qrdS8p340OGFOb95cnomhWUaWybPXVSAn
-	0Li2G
-X-Gm-Gg: AZFdTZe5VFkd/TDCLyEiM024mjr9GE8IgEeGYEFS5+0LiQDgXdWv2L+YYxVys9FSuy5
-	kvFhFe2szwwylsCOKm7aR1sdBqNaeXkI2ncCxM9biIB/131QXFX5hXV6otapsVlR0PUy8ilAgsv
-	v+tcc3Ix7HWweMttVekc1mqVFnAN7NsO5Mh+b53x0jivij+oCM4kbns+K7LcAIAkYNW6t/04jZe
-	WtY+Q34iFbjQ/xqbfZAKM5SwIpLi37nqtFMdCCg0LEwv7dwlMxeFQUmdW/uR+zhwdMfkXBTB6UT
-	PuWV5lXpzdPL5/7wIa426tStdBKF/Ae2KcmS8iJoeenCYEPB4Uiu4QtxoD44LudX2jM3sCNBHpw
-	/j5kYYRnhzlCSi3Pov3wAaafhNowTmMtAeDxFH1hIdz6k3rYX2TX3P/kaOChwQIN5XAekv+0U5s
-	iCwJQWspLDpKHELn9mdGJ2RH2ThrA2cuON6C8Sy1MC2HIVzoJ5V9WHywn351AM8H26kXj+tGZGz
-	Y6koiU/lBrftomsW71r4q6GS3jT4RNi2H0GNFhL2nHG9HTMRrHUMR3GD0+cNXQUXSzsR0GTSk1U
-	s7qj1ZLpzVqgs90VLxL4jMVOcLCCgBrn
-X-Received: by 2002:a05:600c:4e01:b0:4bc:290e:3f46 with SMTP id 5b1f17b1804b1-4bc368b910cmr108693985e9.33.1797260565566;
-        Mon, 14 Dec 2026 07:02:45 -0800 (PST)
+        bh=lSrLTRxCVcB0Ye8mD++rCWfaHLoHxGHh0DwZMAULOEU=;
+        b=zZPhNR+W3EC7QvYSf68PW+8/kc4zyet+Afnqi/oeGoZ4jn+2TADw3bE8/qQReIHXS6
+         Hm7oNH2TlsJysijGqbjWjwbZf4/KfW3ILR/R6x5nh+vIvSPiyosJorr+smfbU4Ram2jP
+         81lGQwfsIQO8KJfWVDIJcsrtQKlJJVBKKaOBhrQ9nh7XukplDfjoTXT1Q1OaPNos+WPb
+         PVwM4J8cnZ0OU7u97TrtDUBZRLXvs6Ypri0ui1yDQapA928+2HIAMFkuBdNJAhRtobRM
+         87XoqgPobrCsQfqo8baAcMMomIyd3bU5rSWWBchaD3Du6bz8/KGAXG7xo5/5iu7qeVVQ
+         3ziw==
+X-Gm-Message-State: APuU4Z+r+YeowZg2NHhPlB9OSt0PV1gRs0SKp7SC5QmfcK8KzNRuiwYD
+	Z9d54LE6HLZB/rHfZed/jlUBlSUCWarnd3yk38rrA7PdGKFwAtU7nIyvtYM6Hh76R0PvxoedA0S
+	ToRO6
+X-Gm-Gg: AZFdTZcLjtScVnlS+b7pulHgJoLRZC2wslt1Z8KgXur9OM3X8ydg/scMsEen1y1HkUI
+	KY5r/E1flIpd3l36RhAuFSDruMNG1uGx5wZPKm08UEnIPV+CJZAsOLKfaLs3hRp/li5b3jGyE8G
+	rtcP0TfB/KadUc8MwXSachQ4Gbug0m0nJriLEwvZgqSDDIfuYC/Xy2a2a0o7wBiv8nfcJ2tdJJE
+	2LZkK8+Iuwfs16XMDnUePZ9FpaEk2DXN0pfSuFKh9xiuw1Um1Pi/uoqzHXsjipTm/n3InwePUxG
+	/G5s+v4O1N5JBb5yiwiigA9vptEcCP0TGG821sSM+NH3Osi85+fT/XSXgcbzFFOrft6SsF9om9Y
+	71vNAdM0cjwx9DfVezMrrq1gUIK/k1NFBps36kIuSXYKVYayVYnTawFbI/eiZHu8gruupmzC6M2
+	ryKzccZXdwCDlI51SqQ4w/L/A14HKOFSEQ4pAYhEjJpTtFGY+0axOn1VJcND02bKTm80jkm6c3y
+	/FaKGvGmGRjlunRZIiqt1yOqBpElQMLwtpRVbi5sDgW76wvYlEOSD/i0bepZ6MVDZTm4bD83vFN
+	dKMVpTfgGGwbf43rDDmd+d1DjBB/mfu2
+X-Received: by 2002:a05:600c:3e85:b0:4bc:3a74:5cd4 with SMTP id 5b1f17b1804b1-4bc3a745e7fmr78248565e9.13.1797260567017;
+        Mon, 14 Dec 2026 07:02:47 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm4641255e9.10.2026.12.14.07.02.44
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm4641255e9.10.2026.12.14.07.02.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:02:45 -0800 (PST)
+        Mon, 14 Dec 2026 07:02:46 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Mon, 14 Dec 2026 15:01:40 +0000
-Subject: [PATCH v3 35/36] perf test cs-etm: Add an HHVM JIT call stack test
+Date: Mon, 14 Dec 2026 15:01:41 +0000
+Subject: [PATCH v3 36/36] perf test cs-etm: Test decoding with a CPU filter
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -93,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-james-coresight-jit-v3-35-ded477841da5@linaro.org>
+Message-Id: <20261214-james-coresight-jit-v3-36-ded477841da5@linaro.org>
 References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
 In-Reply-To: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -106,119 +106,71 @@ Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
  coresight@lists.linaro.org, James Clark <james.clark@linaro.org>
 X-Mailer: b4 0.16.0
 
-Record a Hack workload with HHVM's jitdump enabled and compare the
-decode matches the expected order of execution.
+Filtering out a CPU with -C means that no buffer is queued for that
+CPU's AUX records. Test that this is handled by recording trace on only
+one CPU, then checking that decoding the other CPU works and doesn't
+produce any samples, and that decoding the traced CPU only produces
+samples on that CPU.
 
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/tests/shell/coresight/hhvm-jit.sh | 99 ++++++++++++++++++++++++++++
- 1 file changed, 99 insertions(+)
+ tools/perf/tests/shell/coresight/cpu_filter.sh | 48 ++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
 
-diff --git a/tools/perf/tests/shell/coresight/hhvm-jit.sh b/tools/perf/tests/shell/coresight/hhvm-jit.sh
+diff --git a/tools/perf/tests/shell/coresight/cpu_filter.sh b/tools/perf/tests/shell/coresight/cpu_filter.sh
 new file mode 100755
-index 000000000000..a16453c8c618
+index 000000000000..2758b917acb5
 --- /dev/null
-+++ b/tools/perf/tests/shell/coresight/hhvm-jit.sh
-@@ -0,0 +1,99 @@
-+#!/bin/bash
-+# CoreSight HHVM JIT call stacks
++++ b/tools/perf/tests/shell/coresight/cpu_filter.sh
+@@ -0,0 +1,48 @@
++#!/bin/bash -e
++# CoreSight CPU filter (exclusive)
++
 +# SPDX-License-Identifier: GPL-2.0
 +
-+set -e
-+set -o pipefail
++# If CoreSight is not available, skip the test
++perf list pmu | grep -q cs_etm || exit 2
 +
-+perf list pmu | grep cs_etm > /dev/null || exit 2
-+# Require TRBE so that the trace always has virtual timestamps.
-+if ! ls /sys/bus/coresight/devices/trbe* > /dev/null 2>&1; then
-+	echo "No TRBE sinks, skipping"
++if [ "$(id -u)" != 0 ]; then
++	# Requires root for "-C 0" in record command
++	echo "[Skip] No root permission"
 +	exit 2
 +fi
-+command -v hhvm > /dev/null || { echo "SKIP: missing hhvm"; exit 2; }
 +
-+tmpdir=$(mktemp -d /tmp/__perf_test.coresight_hhvm_jit.XXXXX)
-+cleanup() {
-+	ret=$?
-+	# KeepPerfPidMap also leaves /tmp/perf-<pid>.map behind
-+	for dump in "$tmpdir"/jit-*.dump; do
-+		[ -e "$dump" ] || continue
-+		pid=${dump##*/jit-}
-+		rm -f "/tmp/perf-${pid%.dump}.map"
-+	done
-+	[ "$ret" -eq 0 ] && rm -rf "$tmpdir" || echo "HHVM JIT test files retained in $tmpdir"
-+}
-+trap cleanup EXIT
-+trap 'exit 1' TERM INT
++if ! tmpdir=$(mktemp -d /tmp/perf-cs-cpu-filter-test.XXXXXX); then
++	echo "mktemp failed"
++	exit 1
++fi
 +
-+# Use the control pipe to only trace the two call stacks rather than all of HHVM's startup.
-+# Run stacks() twice to test hot and cold versions.
-+cat > "$tmpdir/hello.hack" << 'EOF'
-+function command(resource $ctl, resource $ack, string $cmd): void {
-+  \fwrite($ctl, $cmd."\n");
-+  \fflush($ctl);
-+  // perf writes sizeof("ack\n"), including the trailing NUL.
-+  invariant(\fread($ack, 5) === "ack\n\0", "Missing perf control ack");
++cleanup_files()
++{
++	rm -rf "$tmpdir"
++	trap - EXIT TERM INT
 +}
 +
-+<<__NEVER_INLINE>>
-+function leaf(string $s): void {
-+  echo $s;
-+}
++trap cleanup_files EXIT
++trap 'cleanup_files; exit 1' TERM INT
 +
-+<<__NEVER_INLINE>>
-+function a2(string $s): void {
-+  leaf($s);
-+}
++echo "Recording..."
++taskset --cpu-list 0 perf record -o "$tmpdir/data" -C 0 -e cs_etm//u -- \
++	true > /dev/null 2>&1
 +
-+<<__NEVER_INLINE>>
-+function a1(string $s): void {
-+  a2($s);
-+}
++# Only CPU 0 has trace, so -C 1 filters out every buffer
++echo "Decoding CPU 1..."
++perf script -i "$tmpdir/data" -C 1 -F cpu > "$tmpdir/cpu1"
++if [ -s "$tmpdir/cpu1" ]; then
++	echo "Unexpected samples on CPU 1"
++	exit 1
++fi
 +
-+<<__NEVER_INLINE>>
-+function b1(string $s): void {
-+  leaf($s);
-+}
++echo "Decoding CPU 0..."
++perf script -i "$tmpdir/data" -C 0 -F cpu > "$tmpdir/cpu0"
++if [ ! -s "$tmpdir/cpu0" ] || grep -qv '^ *\[000\] *$' "$tmpdir/cpu0"; then
++	echo "Expected only samples on CPU 0"
++	exit 1
++fi
 +
-+<<__NEVER_INLINE>>
-+function stacks(string $hello, string $world): void {
-+  a1($hello);
-+  b1($world);
-+}
-+
-+<<__EntryPoint>>
-+function main(): void {
-+  $ctl = \fopen(\getenv("PERF_CTL_FIFO") as string, "w");
-+  $ack = \fopen(\getenv("PERF_ACK_FIFO") as string, "r");
-+  command($ctl, $ack, "enable");
-+  stacks("Hello, ", "world\n");
-+  stacks("Hello, ", "world\n");
-+  command($ctl, $ack, "disable");
-+}
-+EOF
-+mkfifo "$tmpdir/ctl" "$tmpdir/ack"
-+export PERF_CTL_FIFO="$tmpdir/ctl" PERF_ACK_FIFO="$tmpdir/ack"
-+export JITDUMP_USE_ARCH_TIMESTAMP=1
-+
-+# HHVM deletes the jitdump on exit unless KeepPerfPidMap is set.
-+perf record \
-+	-o "$tmpdir/data" -e cs_etm//u -D -1 \
-+	--control "fifo:$tmpdir/ctl,$tmpdir/ack" -- \
-+	hhvm -vEval.PerfJitDump=1 -vEval.PerfJitDumpDir="$tmpdir" \
-+	-vEval.KeepPerfPidMap=1 "$tmpdir/hello.hack" > "$tmpdir/out"
-+[ "$(cat "$tmpdir/out")" = "$(printf 'Hello, world\nHello, world')" ]
-+
-+perf inject --jit -b \
-+	-i "$tmpdir/data" -o "$tmpdir/injected.data"
-+
-+perf script -i "$tmpdir/injected.data" \
-+	--itrace=b -F ip,sym > "$tmpdir/script"
-+
-+stacks="stacks a1 a2 leaf a2 a1 stacks b1 leaf b1 stacks"
-+printf '%s\n' main $stacks main $stacks main > "$tmpdir/expected"
-+sed -nE 's/^.*hello\.hack::(main|stacks|a1|a2|b1|leaf)$/\1/p' "$tmpdir/script" |
-+	uniq > "$tmpdir/actual"
-+diff -u "$tmpdir/expected" "$tmpdir/actual"
-+echo "HHVM JIT call stacks match the expected sequence"
++echo "CPU filter test passed"
 
 -- 
 2.43.0
