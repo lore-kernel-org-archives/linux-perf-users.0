@@ -1,96 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797277829;
-	b=clS7m/ORHidiUIsNbxs84LrL7UzVxiCZY5fCeTl0cE9VzJI8oXhQ76RhgDYzWRvvlg2x
-	 hleo9G3f8qbjplzaPBOx1wgSVeO5R4Zz2H8uprgbOGyig70U9lrx1uCDTSoIf1UV1sfea
-	 JovYaWYcCXgAzyZwqd6gLMLlLU5CdYE0nvlm7aKX/JaTHwNtgdhwnr3eEDmcqyuognhFc
-	 OK/uqbrjjsvP7ckaF4vMUEFGWrKikQl26rv9rissNebHXyJFDEPfJibROsLwVNJVfteen
-	 2DWQPdwnW6uNoQlCNP5aQYpfGcRWHhRSYFe8vusRlVuMe8pD+xlWu70rigJtmDN7bKA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277829;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797278191;
+	b=b9DzeDOa52M0y+nfb3oKYGZgU1AzL02pcCGP62zGlYG0yJ50/vC4xNF5yH38kXpCP1t9
+	 lCixgMsISQgZyHAsL+PGFoVGWOWn7KwURbLPMI9XFM0lDKS7LrFSPTxEcvJE8aaVyU7YG
+	 nVKm+w9ZH5UvP8dEBl+v1+dFZaRe7Amu2M146L+BnGlCEdJysUG6xv5Zos5aaCeAWGKDx
+	 eBViIPvKI1AiXDbrPTlBVS38Blj8UcWE7e1o0olhkXqTH6OTpCQyi2x+Ue0EgyXMuV3sI
+	 w+u1V9DE1po/9jG7WT8AdaIDfDV1Q9qhqOTdQH4vz/ABsEfc/tAtDxcD64Wccv6Z83A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278191;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=ATMDWR6CaBPLnzFvgwFxpVzhJkPGhH7weaUUqP6OPtU=;
-	b=kPrfeC4j+y7lRCS1s7+xIqIctvhFu3MRlxZZUbUiBwqx9tP5L7NFKSeW50/3n97BGanU
-	 m2xf7dr/8eWZiEjZ+/6M4/to/YQJL4w6HopCda9ELeT0FaynN9egV2dkS1J7ETCdJiW6e
-	 oehRtpRVC14lC7PMJLFfBR/gMIFOiORtjPjpMwC7mhxYLNB9Enbk8JxP9YBOVixnJGO51
-	 YxtzbSBfIg93AKlY+UiyHFsM8z1Yse7L16yEjYhDFDwHnHL6gskvV5xnEwGq7QjHwh0VM
-	 ZuyOX5B7gRg+kWOxzcC6oVBkOURltdTtSe3xTTL0A15eufmwmYKeZIGkyYRrLC0FnKA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uber.com;
-	spf=fail smtp.mailfrom=uber.com;
-	dkim=pass header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=V1XnKAES;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
-Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=j8FIqHqIZb2oD4SBRIMr4B/v8kZ2sPpH9Ov/p0tOaOc=;
+	b=VA/+30aX6HWez3IOKFuac1akv7fkZakAWliLGgKjg6bzD9/6im+VSh0TMZGFGtPKYIUN
+	 AMZv2zA9n11hfLU6ljfnbs/bZ/R9X2lt1gPwO+U4+SwDHqrkOQe2MQwWj/2cRkaDwNA4C
+	 PQarBQv1Z8oQvNaG718jyTOIIzaDUm9anxvTQNATBVkVrTC7hmFFIxKEhXe8g5TzmiuG6
+	 rRipy6Bfsd4rc6z2fWd2Ed+V7X6Efbh7x46NmydjmexEDHqFbq72fBfq3rx/dpGmG57t1
+	 qK91/u2SpLhIcTRW72pTk+mxgZ/J3FRj9zdqkgHi1GjupK1zNAVFSe3Ij/NAsdVza6w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IHEMNwLu;
+	arc=none smtp.remote-ip=209.85.160.71
+Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A0F606A31D
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 19:50:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57A0F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=uber.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=uber.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72A5C606A31D
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 19:56:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72A5C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=V1XnKAES
-Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b10d24345dso33685157b3.3
-        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 11:50:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797277828; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OsdpgsC6klz+5Qr1Qu/3qNk0TwgKl/Pa2DvKGkZKXOf5/7/ruGfJEt6BSN7NjEc8FM
-         4Ncd+kJR8Jg9BJJIvgX7SkyH80P49YcpAcDRa+VbNdX7zFnkMMKmnIdsIx8KCz5XVqnI
-         WKj1pT9M/JvVshTXnSSrDBMhW58DPlGtr2A4zLw2/T9W5pYUBdlBFQe//w9CV4fPD3LP
-         mSL0zt2YvCbjbMdforj4YzHy88+RhzXi+0N84kAljykxKordu5n8ugg1HLeFETrDCJua
-         fh7i4Gp1yHASctgMez7KIlbyJx0ELSxXO89JogfxniEDmgNs6Mu0gZvw7imDfNag0Vft
-         VJMQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ATMDWR6CaBPLnzFvgwFxpVzhJkPGhH7weaUUqP6OPtU=;
-        fh=4maO2Gm6iQzTgfmsJBrdC3ceguq32M3TlS6dr1aagBQ=;
-        b=KKDd7KLNJh4RUZHjP4imgFCYirxi8edwDIcH0ZjCiXPZynviY+pkEBHhfnOe9a3QmS
-         TLscqjOABdWLsh2NVBT95xiRVxhETSQC6eKwYp/gQ6Y98AoMIqIVNr3p+t9oX21fjTXo
-         6aRm4Dg8CKrqqWrirfuAaFuB6A5Y/J3HXv84Goi85hKZSEuTzeQxtZex3bHoX67U3CVB
-         dc09Ojy2NjY4dqiCw8SLZiFc49wgNyETKTOHJNICH5EStC5uySt/qpfi8LM21Dq+JVgv
-         psPqpBEBX22avAP39Lz5AYCkj0zJevDn467zyT3b8Tz5TcvmH3surNDxPdLFYGopfRy8
-         EvYA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IHEMNwLu
+Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-4a8eeb3386bso559047fac.0
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 11:56:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=uber.com; s=google; t=1797277828; x=1797882628; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ATMDWR6CaBPLnzFvgwFxpVzhJkPGhH7weaUUqP6OPtU=;
-        b=V1XnKAESBaCl8V5GcVME951xBAO5jWYTEG1DoiXMtqJWhzItG3i0tkfbpRpprKWWL/
-         NxUBtM6srLy2UI9V8Ckl6fZG7LNuF6SfJzOmNZZEH2Bv9w1m6iPc39YjKqNexTO5fYJN
-         2OGL2pLcjQ9/ukFg/eEZJKkyBaDez29LWE3V0=
+        d=google.com; s=20260707; t=1797278190; x=1797882990; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=j8FIqHqIZb2oD4SBRIMr4B/v8kZ2sPpH9Ov/p0tOaOc=;
+        b=IHEMNwLu+wCRv2SBA+tyY8bN5dJ105SuDbVmKANzWAUPmlI3YOCGxLPhl/ObVXC317
+         ts2asRDLaGaRUT/dYR5g+KqFLqOLpAoRFMHAiWXWO5hiTOCcscEcOg3hvFFy/fASnS3Z
+         uvYYxiUXbxMvwVBZ8IoJwXP3O9halE4//oP7plVvfFLoVw0j9itj+xCWqbi0Jb3Dl+rn
+         QAWxvi1OoGo9f9QmXlgrWkihEAck4+9pTyqIU1TQYmgekl3GXsA8nqFXXsF+ls6y8TG8
+         ecooF1vO52X54XmNr94fJQAZz+OApc0AgZX7eD7HcCd0rttb0PZq0Nyp75Sw3hV84mXP
+         CQhw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797277828; x=1797882628;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ATMDWR6CaBPLnzFvgwFxpVzhJkPGhH7weaUUqP6OPtU=;
-        b=iZQdhUHeZMCOsDR1hWbg1eCZvVbDmPpoIT4zWsnaMQoiWLveo+Fhp/1cI+bN92NPD2
-         lZoozA5CXHpcZBjKe5aClggO4d8XXwJRjTlC8bRXyqtKR0LixddI3dnKjm3TGohKOINV
-         ZbHIzzvc69rvGYZFJj3SVTNRTf/DFkEAloE5TCe9dBao7GiRreCi+5ZBFuL46U4G7Yig
-         /Z1s5dPLETF0x0ttUNQyiThrz8H1LiRmH1uR9Hpwm7VqY9oBdQWdq63Mkoq2/gnkmqUz
-         bSLYeuUH4fQen6dbTNIZmZlDgalLL2puop4DoOwa89cYvuf4UmHYN72AkbzKo2Azl+56
-         DpFA==
-X-Forwarded-Encrypted: i=1; AL+hErGBhjqhpH2EM4jWktZhH7WFeOfAxhWPZjToz9A+DtvYlTYB/+3FcLb5gx7CXowufJfDQpIyPWYABat61niTieM9@vger.kernel.org
-X-Gm-Message-State: AB4q+uHA6TwTuKbCnHcZMH2hiqs40FUNG7zsfyJ7S3IMWRhDKU/WrEnP
-	n+EUoc1ktJ0d0yXn6/55cYRxL5HB+KweRCeatoNEbeQngcIuxQHwPlAX+2Z4oSBjnS59GprEeRp
-	J2GJSopKvmF8uAjmRrKvNfoTMtKYMEoMkFHgTxXXNqQ==
-X-Gm-Gg: AZFdTZdDz9WctnVcCeupJf5n9it6+szQFan7xVnOpICDfj9ss3zs5EkA9wWv0VnyRMZ
-	qSsrQqEnL7Jkam+yyYjgdzj3yKA6Pl7pwQFGJOrYepOegiyEQhm0ONdGLvAG15h2Syjj2f6bH6L
-	s8mXFRkDBT9i+hko/wc5x559u2zuKNPtG2ctY+3UemtKTZBsvooiCuUcW9n/s/bi7S85QEnk6LF
-	OY6ckuy2n3/1DVDZx3rIKmdzZ5XPM7Jkm/jG2HqNB+fCVbs9+BIgtQRWk0e8TbxzOfoYayW5T1+
-	pwcxKkSNUJFlC7jwCix/OdckU+Qa1aOLwlrv4hNpXcAnuPBRfW2IQL2sCUtWtmC3lygCijZ9O0O
-	K20nDzEZPO900l5J/C4wzeaIx9hcXsOWnJ9zElhvVOveuPh1W7CJD02GDIfE4gfryCSl/wFM=
-X-Received: by 2002:a05:690e:4785:20b0:67d:a4e2:eccd with SMTP id
- 956f58d0204a3-68067e47beemr2072968d50.101.1797277827927; Mon, 14 Dec 2026
- 11:50:27 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797278190; x=1797882990;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=j8FIqHqIZb2oD4SBRIMr4B/v8kZ2sPpH9Ov/p0tOaOc=;
+        b=RCLJxnRrJhFdp21FBeZaDLeobCloDBPKihNuuz/2nYs3qEr1jEOW9U5HjBBa43DNyA
+         bHFWHz4tVlznhuVrWHHWWZRGGMjRGMkYotaZ4KF0K/nOdPQhSDQleHJPjXlX2ZWXfTNP
+         jJg3NS9cbdRXQO9mnOyOTQ2IkhWPPgPw6CaNBb+1icJcaf+p/8EGbhXWmo5ZVGJp+WGO
+         cqZE4fqbm44JXOt/tsue0LN5eZIwvM44dzRMS5tRQ4sFg29RP6GlUuJKZvT35KGlSP/L
+         8iInalkjhJNxQiLu5i05SmpIl9Wc/fX1BKeMW7pr+dtdxie4twwhc+KDgx2bx8ME0i9A
+         ZHrA==
+X-Forwarded-Encrypted: i=1; AL+hErFyFUhllD3g/XU9RXQI2iX/7Gcxw6Evgh5IzGsIpWX4OUftrCI5hzryytO1ie4gWOduCZzerKDYdQVTf8ObX8Fa@vger.kernel.org
+X-Gm-Message-State: AB4q+uExul+ShS+ZGKllc8NdOVvM5WGB704qz08/E7/hRN1IGn1nJ/DA
+	nwqV0ZOUX+WfZy3bdlkwH9UjYMDoJgWP/ALFF68/tWzCofP+aAcbYVBVnqOgw18LwYD0wpUySeU
+	x9RnnDTXlEg==
+X-Received: from oacs15.prod.google.com ([2002:a05:6870:318f:b0:4ad:6687:8fcc])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6871:2ea9:b0:4b6:e043:589a
+ with SMTP id 586e51a60fabf-5064557aeccmr56668fac.1.1797278190220; Mon, 14 Dec
+ 2026 11:56:30 -0800 (PST)
+Date: Mon, 14 Dec 2026 11:56:26 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -99,74 +75,236 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261214182919.602130-1-irogers@google.com> <20261214182919.602130-14-irogers@google.com>
-In-Reply-To: <20261214182919.602130-14-irogers@google.com>
-From: Alireza Haghdoost <haghdoost@uber.com>
-Date: Mon, 14 Dec 2026 11:50:11 -0800
-X-Gm-Features: Aa3M54rwe4IfxvdNh-XFibLpUrNl2qU9ttWhLNSZwkdCdDIviDhsClR4JcZyzcc
-Message-ID: <CA+w=M=Qypn3dR_8CbeNpVZdDgDpBBpvxtyPuTJTL4-Sxfpx1zg@mail.gmail.com>
-Subject: Re: [PATCH v13 13/15] perf symbol: Cache and validate symtab file
- when loading lazy names
-To: Ian Rogers <irogers@google.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214195626.1243825-1-irogers@google.com>
+Subject: [PATCH v4] perf pmu-events: Replace backup filename filters with git warning
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
+Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Hi Ian,
+Commit 16660006a740 ("perf pmu-events: Ignore backup and non-event JSON
+files in metric.py"), commit 2937df2a860c ("perf jevents: Replace ftw()
+with in-memory tree map and ignore backups"), and commit 112d990b7c28
+("perf build: Avoid copying pmu-events JSON files into OUTPUT") added
+hardcoded filename heuristics to skip multi-dot backup copies and git
+mergetool backup files ("*_{BACKUP,BASE,LOCAL,REMOTE}_<pid>.json").
 
-On Mon, Dec 14, 2026 at 10:29 AM Ian Rogers wrote:
-> dso__load_symbol_names() previously rebuilt the path via
-> dso__get_filename() and called open(filename, O_RDONLY | O_CLOEXEC) on
-> every lazy symbol lookup without verifying that the reopened file still
-> matched the ELF binary opened by symsrc__init().
+As James Clark pointed out during review, hardcoded backup-filename
+patterns are fragile and incomplete compared to letting git report
+untracked files in a dirty worktree. Simplify the filtering and replace
+those heuristics with a git worktree warning:
+- Drop _MERGETOOL_BACKUP_RE and the multi-dot filename check from
+  metric.IsValidJsonFilename(), keeping only the minimal structural and
+  bisect guards (hidden dotfiles, os.path.isfile(), isinstance(data,
+  list), metricgroups.json, GENERATED_JSON_NAMES for leftover in-tree
+  generated files, and IsValidDirName()'s dot check so directory names
+  stay valid C identifiers in file_name_to_table_name()).
+- Drop the matching backup-filename -not -name clauses from
+  FIND_SRC_EXPR in tools/perf/pmu-events/Build.
+- Add _warn_untracked_files() in tools/perf/pmu-events/jevents.py to
+  query tracked files from the git index via "git ls-files -z -- <archs>"
+  when starting_dir is inside a git worktree (silently doing nothing
+  outside git or when no files are tracked), and diff the exact set of
+  source JSON files collected by scan_arch_tree() (plus existing
+  mapfile.csv files) against that index set. Diffing against tracked
+  paths avoids a second working-tree walk, catches gitignored files and
+  untracked directory symlinks that scan_arch_tree() still compiles in,
+  matches os.scandir()'s os.fsdecode() encoding, and also warns during
+  arch="none" runs (such as test-empty-pmu-events.c) if stray files are
+  present under common/ or test/.
 
-Thanks for v13 and for dropping lazy-by-default. I ran the perf script
-workload on the 338 MiB binary again, since you asked about the pread64
-count. Here are base, v13, and Namhyung's v4 DSO data cache series [1],
-all with --lazy-load-symbols:
+For example, if an untracked backup file is left in the tree, jevents.py
+emits on stderr (truncating with "(and N more)" past five files):
 
-                    base         v13          Namhyung v4
-  time              1.9-2.2 s    0.78 s       2.0-2.2 s
-  max RSS           182 MiB      170 MiB      182 MiB
-  openat            1,223        3,686        52
-  pread64           891,775      2,444        891,182
+  Warning: untracked files in pmu-events/arch included in pmu-events.c:
+    x86/skylake/cache.bak.json
+    Remove stray/backup files or 'git add' new ones.
 
-Output is identical across all three and matches eager. Eager RSS is
-unchanged at 332 MiB.
+Suggested-by: James Clark <james.clark@linaro.org>
+Link: https://lore.kernel.org/linux-perf-users/039d27d9-4385-43eb-ae07-3e903770b198@linaro.org/
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+Changes in v4 (addressing Sashiko AI review on v3):
+https://lore.kernel.org/linux-perf-users/20261214183601.638975-1-irogers@google.com/
+- Add the missing Signed-off-by trailer directly in the commit message
+  (v3 used git send-email --signoff which placed it after the diff).
+- Drop the arch != "none" guard so stray untracked files under common/
+  or test/ also warn during test-empty-pmu-events.c and direct
+  "jevents.py none none" runs, and include the actual output filename
+  basename in the warning.
 
-The big win is 14/15. Nearly all of those preads came from the alias
-pass. Keeping duplicate exported symbols lazy while reading the
-remaining aliases from the in-memory string tables fixes that and
-drops RSS by 12 MiB.
+Changes in v3 (addressing Sashiko AI review on v2):
+https://lore.kernel.org/linux-perf-users/20261211223254.4134887-1-irogers@google.com/
+- Query tracked paths from the git index via "git ls-files -z -- *archs"
+  (returning early if empty) and diff included_files against tracked
+  rather than running "git ls-files --others --exclude-standard". This
+  avoids re-walking the working tree, catches gitignored files (e.g.
+  *.spdx.json, compile_commands.json, or global *.bak.json excludes) and
+  files reached through untracked directory symlinks, and uses
+  os.fsdecode() for exact matching with os.scandir() (converting via
+  errors='replace' only when formatting stderr).
+- Check os.path.isfile() before adding {arch}/mapfile.csv to
+  included_src_files.
 
-On this workload, though, openat triples from 1,223 to 3,686. 14/15
-keeps more exported symbols lazy, so more distinct symbols trigger
-lazy lookups. 13/15 doubles the opens per lookup: an O_PATH open
-followed by a /proc/self/fd reopen.
+Changes in v2 (addressing Sashiko AI review on v1):
+https://lore.kernel.org/linux-perf-users/20261211201727.3622792-1-irogers@google.com/
+- Collect the exact relative paths selected by scan_arch_tree() (plus
+  {arch}/mapfile.csv) so _warn_untracked_files() stays consistent with
+  depth, --model, os.path.isfile(), and --gen-dir filtering.
+- Keep metric.IsValidDirName()'s '.' check (and FIND_SRC_EXPR's
+  -not -path '$(SRC_DIR)/*.*/*') so dotted directory names cannot
+  produce invalid C identifiers in file_name_to_table_name().
 
-13/15 also rewrites the same function as Namhyung's 24/26 ("perf
-symbols: Use dso data cache in dso__load_symbol_names()"). His patch
-reads through the cached data fd instead of reopening, also avoiding
-repeated DEBUGLINK re-parsing. 13/15 does not apply on top of his v4.
-14/15 conflicts with his 24/26 too, since 24/26 changed
-read_symbol_names() to take a read callback.
+Notes:
+- Per Documentation/process/coding-assistants.rst and
+  Documentation/process/generated-content.rst, this patch was drafted
+  with AI assistance from Jetski under the author's direction and
+  verified locally (libpmu-events.a, mypy-pmu-events,
+  pylint-pmu-events, metric_test.py, jevents_bad_key.sh, checkpatch.pl,
+  and untracked-file warning tests covering gitignored files, untracked
+  directory symlinks, non-UTF-8 filenames, --model filtering, >4-level
+  depth, non-hidden dangling symlinks, dotted directories, --gen-dir
+  vs. standalone extra-metrics.json, untracked copy inside a git repo,
+  arch="none" with stray common/ vs. x86/ files, >5-file truncation,
+  non-git directories, and missing git binary).
 
-In my opinion, the two series complement each other: his 24 removes
-the per-lookup opens and your 14 removes the alias-pass preads. Would
-it make sense to drop 13 (perhaps keeping the is_regular_file() chroot
-fix) and rebase 14 on his series? If you still want the FIFO/symlink
-check, the data cache open might be a good place for it, since it would
-run once per open and cover the other data cache users as well.
+ tools/perf/pmu-events/Build      |  4 +--
+ tools/perf/pmu-events/jevents.py | 50 ++++++++++++++++++++++++++++++++
+ tools/perf/pmu-events/metric.py  | 13 ++-------
+ 3 files changed, 54 insertions(+), 13 deletions(-)
 
-I'd also second the procfs point raised earlier: without procfs
-mounted, the /proc/self/fd reopen fails and lazy names show up as
-[unknown]. Perhaps dso__can_reopen_symtab() could return false when
-procfs__mountpoint() is NULL, so perf falls back to eager loading.
+diff --git a/tools/perf/pmu-events/Build b/tools/perf/pmu-events/Build
+index 8bcf7223ed73..1d5668d527b7 100644
+--- a/tools/perf/pmu-events/Build
++++ b/tools/perf/pmu-events/Build
+@@ -72,9 +72,7 @@ JEVENTS_FLAGS_STR := $(NO_JEVENTS):$(JEVENTS_ARCH):$(JEVENTS_MODEL):$(JEVENTS_CO
+ SRC_DIR		:= pmu-events/arch
+ GEN_DIR		:= $(OUTPUT)pmu-events/gen
+ FIND_SRC_EXPR	:= \( -type f -o -type l \) -not -name '.*' -not -path '*/.*' \
+-		   -not -path '$(SRC_DIR)/*.*/*' -not -name '*.*.json' \
+-		   -not -name '*_BACKUP_*.json' -not -name '*_BASE_*.json' \
+-		   -not -name '*_LOCAL_*.json' -not -name '*_REMOTE_*.json' \
++		   -not -path '$(SRC_DIR)/*.*/*' \
+ 		   -not -name 'legacy-cache.json' -not -name 'extra-metrics.json' \
+ 		   -not -name 'extra-metricgroups.json' \
+ 		   \( -name '*.json' -o -name '*.csv' \)
+diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jevents.py
+index cd3286779799..96969077d0af 100755
+--- a/tools/perf/pmu-events/jevents.py
++++ b/tools/perf/pmu-events/jevents.py
+@@ -8,6 +8,7 @@ import importlib
+ import json
+ import metric
+ import os
++import subprocess
+ import sys
+ from typing import (Callable, Dict, NamedTuple, Optional, Sequence, Set, TextIO,
+                     Tuple)
+@@ -92,6 +93,39 @@ _valid_keys: Set[str] = {
+ }
+ 
+ 
++def _warn_untracked_files(starting_dir: str, archs: Sequence[str],
++                          included_files: Set[str], output_name: str) -> None:
++  """Warn on stderr if any included files under starting_dir are untracked in git."""
++  if not archs or not included_files:
++    return
++  try:
++    result = subprocess.run(
++        ['git', '-C', os.path.abspath(starting_dir), 'ls-files', '-z',
++         '--', *archs],
++        stdout=subprocess.PIPE,
++        stderr=subprocess.DEVNULL,
++        check=False,
++    )
++  except OSError:
++    return
++  if result.returncode != 0 or not result.stdout:
++    return
++  tracked = {os.fsdecode(raw) for raw in result.stdout.split(b'\0') if raw}
++  untracked = sorted(included_files - tracked)
++  if untracked:
++    shown = ', '.join(
++        os.fsencode(p).decode('utf-8', errors='replace') for p in untracked[:5]
++    )
++    extra = f' (and {len(untracked) - 5} more)' if len(untracked) > 5 else ''
++    print(
++        f'Warning: untracked files in {starting_dir} included in '
++        f'{output_name}:\n'
++        f'  {shown}{extra}\n'
++        f"  Remove stray/backup files or 'git add' new ones.",
++        file=sys.stderr,
++    )
++
++
+ def _parents_match_model(parents: Sequence[str], model_arg: str) -> bool:
+   """Return True if directory components match the --model filter."""
+   if model_arg == 'all':
+@@ -2308,6 +2342,22 @@ struct pmu_table_entry {
+   for arch in archs:
+     scan_arch_tree(arch, f'{_args.starting_dir}/{arch}', (), skip_src_generated)
+ 
++  included_src_files: Set[str] = set()
++  for arch in archs:
++    for filename in arch_std_files[arch]:
++      included_src_files.add(f'{arch}/{filename}')
++    for parents, files in arch_model_files[arch].items():
++      prefix = '/'.join((arch,) + parents)
++      for filename in files:
++        included_src_files.add(f'{prefix}/{filename}')
++    if (arch not in ('common', 'test') and
++        os.path.isfile(f'{_args.starting_dir}/{arch}/mapfile.csv')):
++      included_src_files.add(f'{arch}/mapfile.csv')
++  output_name = (os.path.basename(_args.output_file.name)
++                 if _args.output_file is not sys.stdout else 'pmu-events.c')
++  _warn_untracked_files(_args.starting_dir, archs, included_src_files,
++                        output_name)
++
+   if _args.gen_dir:
+     if _args.gen_manifest or _args.gen_file:
+       gen_rel_paths: list[str] = []
+diff --git a/tools/perf/pmu-events/metric.py b/tools/perf/pmu-events/metric.py
+index 3328675a1fb0..e6e5bf506e9b 100644
+--- a/tools/perf/pmu-events/metric.py
++++ b/tools/perf/pmu-events/metric.py
+@@ -21,10 +21,6 @@ GENERATED_JSON_NAMES = frozenset({
+     'extra-metricgroups.json',
+ })
+ 
+-# Backup files created by git mergetool end in .json and would otherwise look
+-# like valid topic tables.
+-_MERGETOOL_BACKUP_RE = re.compile(r'_(?:BACKUP|BASE|LOCAL|REMOTE)_\d+\.json$')
+-
+ 
+ def IsValidDirName(name: str) -> bool:
+   """Return True if a directory under arch/ should be traversed."""
+@@ -32,16 +28,13 @@ def IsValidDirName(name: str) -> bool:
+ 
+ 
+ def IsValidJsonFilename(name: str, skip_generated: bool = False) -> bool:
+-  """Return True if filename looks like a PMU event/metric JSON table.
++  """Return True if filename is a non-hidden PMU event/metric JSON table.
+ 
+-  Skips hidden dotfiles (including Emacs '.#*' lockfiles), multi-dot backup
+-  copies (e.g. 'cache.bak.json', 'cache.orig.json'), git mergetool backups,
+-  and optionally generated filenames when scanning checked-in sources.
++  Skips hidden dotfiles (including Emacs '.#*' lockfiles) and optionally
++  generated filenames when scanning checked-in sources.
+   """
+   if name.startswith('.') or not name.endswith('.json'):
+     return False
+-  if name.count('.') != 1 or _MERGETOOL_BACKUP_RE.search(name):
+-    return False
+   if skip_generated and name in GENERATED_JSON_NAMES:
+     return False
+   return True
 
-[1] https://lore.kernel.org/linux-perf-users/20261214000421.407395-1-namhyung@kernel.org/
+base-commit: fa2e9e0dc1aa2df3815889cea0307bf73abc50a7
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-Thanks
-Alireza
