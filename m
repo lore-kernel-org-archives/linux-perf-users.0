@@ -1,56 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272083;
-	b=od928ZLHAuFuxZe1JsiiL5744xiKuA5TYF/oXS491q8BHi5VUsuJAEryqTJtWZB1uv+m
-	 YRZoLAMsMihZi7TJq4IpJSx5HS45nZIg31ijUthWAvZ364ZX5WCnqnkjyiLvBaeTFyfHu
-	 IUafmxE4/MHuKJoicLMosMhJ/cgoDRAGlDn//ypowN7gp89y/wpcGHPv1kKPtAmqgWYxq
-	 47BZxGviJDdCgc1RUxad92AOyCwYd7SVdhtsIcF03bQ/JCq17n95ipyhbY1DOSF1ntRu0
-	 KkX5VG8iXds+8Qgo9rA3PyzJe5AMq5p6ma+beZne71P2SnecxLwwcGqhBc+7ClUDyvw==
+	t=1797272853;
+	b=mZLQzHKgG/JEHr/NWU+oAmEndEKp9PleSb3P7Ly3Xpfu/siUxb8c5WvEuJq6R826jMI1
+	 VeEvIcdfrBIKDHAOwMNs3h16sqawBz1y0JELJ9OppGM/IXScMd6iQosS9KOJdfuhyZa3q
+	 2LRgKbS60mJVauqZS6sWEUSb7w530J8viDBYHE8IiUfj3zO31LUE9vfT9MVFy+3gy03qK
+	 4tuyyoDva7hIwo+JzPEAfMd7Naf5lPoxZ5/36tRMHsqhAACruoCXTxSFcdC/YtpDDh2gW
+	 SIbFZxXD2TOWU20WEui9vxziRpYGiupRlDtfifXZPOHpF2AXoLyc3z81bhXEeBDP22w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272083;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1x9S0nwKpvkB/EI+WkFlTBzRj9Lp6Jsgpu9G9GP3+JY=;
-	b=fK/RQB8uqjTZpxnElje0U2wv8ShmldgDkMTaOVhFLQEv8MhorTOc3d+u/AYtHOMIDePN
-	 2uC2hcjwUjvPhQMu3fDbUuC7VK0vDYbLicAjF22q/JHKtbDqWDzTrVuT92Gb4S2cr3LM1
-	 DbPiM2Zm2JqynrcgLdutiB/2N5GeLv6EUMP7ZxUP5UCY61HFN0uSQNBdQrhvRTrHk6o+p
-	 i0wnGUrTRsRMu7dni52UEdTWVAmBj3x2Hvba0Q1WNIEp78iQi17c8cd7IHdIhpx3cqZY1
-	 IWDji+PPqWso0ySJc5nWF58v2PsHiZL/WTJ2psuZsVLYdcLYQQJ6V7BuXEqG9omHWPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272853;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=33UfEeWFkOSSuLYvrulEiL08ZXTyJAMtcE9JpUR7wKQ=;
+	b=Q1/lvPVxuI17iDSB0f9Rpz8SgFcDEc3P0kHnXFE1prIt13IVh3G5m9pj5F/ZVFMEadNv
+	 +9Ys11oeD+KOQU/yGZa+9nlEANsN6Q/jr8BtI8NwHdmvOjUGCZS/Q+zRBw+LtqwdVeygI
+	 hdGACRvgrcu55z2bU45C1djoobn5spJdlLPwILN4XE9HjMRvULT9srs/jRt8b4Ut4ITNt
+	 nZCe5T3HQHTZVcexxlPTSmckYohpvBtJckwJOx78XINCCj8CkxO7qTa6UNnRLfEcnbAYY
+	 lZ0XyKUOZRL2JZPEXOOIFALxE0NImFnsDdU+HtPg4Q4STzn+q8/TD5OBXDQ2eikVoKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qmi4DeA6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=WuBqoX4h;
+	arc=none smtp.remote-ip=209.85.215.227
+Received: from mail-pg1-f227.google.com (mail-pg1-f227.google.com [209.85.215.227])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB5E606A31D;
-	Mon, 14 Dec 2026 18:14:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D410606A326
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 18:27:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D410606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qmi4DeA6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B1BC1F00936;
-	Mon, 14 Dec 2026 18:14:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797272082;
-	bh=1x9S0nwKpvkB/EI+WkFlTBzRj9Lp6Jsgpu9G9GP3+JY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Qmi4DeA6ABQthB/0GYweHFe6wYNklQ2EM2IWOe4T+jcoi3YYsO86D97qSX6IMg+26
-	 6sfpesyr10o3eX1vyQ2fFLOKEKbwL5DA1Nv5zBbJSZegIrV1sCs5MbLC9S1wG7hTdG
-	 uBHSon06ZEeKAyLQEIasxlJRojxRJq0aqu6n8IRSZo9VLAhyKyUHfeZWM592ADPEmb
-	 HXhCO1DcQGiLYNbRk7ehT3Yr7pYo8mcjf+2iORIMJMWbq91DnRBS2jMdehfmKDjaJh
-	 X4IKrrkO90k1L4sbarjHX20irtC/e9RXpXAdjQSfU+b1a12XG8HjIjSjxrPUHiNSdb
-	 PFOBTr31Dp1Vw==
-Date: Mon, 14 Dec 2026 18:14:37 +0000
-From: Will Deacon <will@kernel.org>
-To: Ayubjon Qosimov <ayubjon@amazon.de>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org, nh-open-source@amazon.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: hw_breakpoint: Reset the debug registers on all
- CPUs at once
-Message-ID: <ayAyDSul0dkNIYY9@willie-the-truck>
-References: <20261204183014.79514-1-ayubjon@amazon.de>
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=WuBqoX4h
+Received: by mail-pg1-f227.google.com with SMTP id 41be03b00d2f7-ce12248de51so1441979a12.0
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 10:27:33 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797272853; x=1797877653;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=33UfEeWFkOSSuLYvrulEiL08ZXTyJAMtcE9JpUR7wKQ=;
+        b=JW6adVNexpS3lGCiPfijxyflewctiXutP2NkjCDCs6OU5extLsyTZN231OikU2u/GF
+         pHH2NSPQEUuuzcyyiw6+tzwMYT39AJy86Dbq2FsmPPHkWnl5nizPLPGgzCsSVVhrdbzS
+         3iIl4ztHNVOAgpnSp4ddOOXYUXdKg4ajF3TBs6Y3n26ZAvvuoa2jvECFO8jqfOexNLaH
+         k1RMr5AZf6S/C8kt+qGKWy/TlbzC5lk/H0pFB4NDkZagHhGfLbGNxe+hzmNkoeGlPGjW
+         Wnqbuc1UEmt1PRY7UcDx3YvQeYjLWpc0nEKfwSU188BkBspy3Wpr0zOhd2vKeBFdayi0
+         Fsbw==
+X-Forwarded-Encrypted: i=1; AL+hErGQVhp0ailDO3Z4TNuy7q2xXe2ZvC31UzHPqglZHwta7ndWGHITmOimTsKc2CevebRFxUTESWYDn6EVs8eZ5Ksk@vger.kernel.org
+X-Gm-Message-State: AB4q+uEhDYv/7FMiisaP8J0iYIdQS3vVlq1/cV/nqxaWVV57HsCpzM32
+	GrgIDTAgi81KlF0+n+XYuG8iW+RqGy/JNQ68ivF2yoEkEOTe3Bc77sIX3icBjHyOzO0lVJttbFi
+	ylkfG6qI3KRGmGa0+wUGcbh8g4nE2Ue3QJtUMDkOISCGYZNtz/hefuVqaJ1fMFIHvpESAgVsPkl
+	DRgr/a6h3eXWhGzSAGWDM7tRP9bqVkCuN5yLo2AZlQ8SmbnbtFUksOp0xx9VESkfFE9CIklox2H
+	EdfeHWpZe+oKJrYongMjoDNf5kbUw==
+X-Gm-Gg: AZFdTZdrWqZ/a1nf9o0TXSSXN0JnW01Lb7pQCsYp6/I3M0tOHDpQ0J6PvaneewfZOMz
+	75q3tRDFT4v4wB0EersY/dQQIBKZ1WG52wSxtvXEMwtqjKrxvNW0jKem+/ypqvimb1j/vFzgdcX
+	/JV/zRiraVuiqwdK7h5tA9nB2SZMMp9XXmezjB7ecbZbwIDwuWooDHsY5NmaAB/VQxI+RDJ793D
+	c0ALznHiQ1ff/fdr4qg92+Vz4LJzbvYRwoBVlYUem8qJPt4MXLBgYtmLaIGRRIOTHfMvT6G224H
+	OXpLdpFnzHB5jCkn9jzcq5nXcdEPC1p2T7ps6BPL93qjg4DNfAodO0aRhle/aZeHZZ3Iyvp6JcE
+	T5JpQI0YNQZSZ2I+HltetYWhqU/PtY2E+eJZd8sc0OQEbJNUDS7AZS0qmCwAlO8BUFYqtNw6A41
+	IReW3mpQKbwjEeqbDxSUz5fyUxnzdLCiBCyUim7w==
+X-Received: by 2002:a17:90a:1096:b0:3b8:a67f:995e with SMTP id 98e67ed59e1d1-3b8e9d2c24bmr3986455a91.1.1797272852598;
+        Mon, 14 Dec 2026 10:27:32 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8b91484absm3072860a91.0.2026.12.14.10.27.32
+        for <linux-perf-users@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 14 Dec 2026 10:27:32 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cd5fd34fee0so2196549a12.3
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 10:27:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797272850; x=1797877650; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=33UfEeWFkOSSuLYvrulEiL08ZXTyJAMtcE9JpUR7wKQ=;
+        b=WuBqoX4h5u48YDJs0fXuB4Zb96NoVgd4VQLEtYm5inP2+Sv/YF+g1su2gEayc7OL+h
+         1FZRlSHhTfhzsinff314ndIl8j3fUsryvEvmkeIKSoJSNPzgwPjP44WMhG7SZT+kVmV9
+         37CARLFLq3ATc8qClwAong5XkmEvftpaWXk2g=
+X-Forwarded-Encrypted: i=1; AL+hErH/zYW8gUK7Yxnz3XB3PJh9XM+CA8pKFySaCprFv6NyT5BmAHx8qVOtwIHnWMeA9zgoRnaWINeiBeJke3WAai5n@vger.kernel.org
+X-Received: by 2002:a05:6a20:2445:b0:3d3:ae1f:d7f8 with SMTP id adf61e73a8af0-42340b2b7cfmr6358459637.24.1797272850477;
+        Mon, 14 Dec 2026 10:27:30 -0800 (PST)
+X-Received: by 2002:a05:6a20:2445:b0:3d3:ae1f:d7f8 with SMTP id adf61e73a8af0-42340b2b7cfmr6358423637.24.1797272849954;
+        Mon, 14 Dec 2026 10:27:29 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbcd907sm4336407a12.9.2026.12.14.10.27.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 10:27:29 -0800 (PST)
+Message-ID: <2941b630-2514-4453-9d0f-a742a97c426f@broadcom.com>
+Date: Mon, 14 Dec 2026 10:27:26 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,82 +106,96 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204183014.79514-1-ayubjon@amazon.de>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v19 0/3] perf: Add Raspberry Pi AXI PMU driver
+To: Ian Rogers <irogers@google.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>
+Cc: Dom Cobley <popcornmix@gmail.com>,
+ Uwe Kleine-Koenig <u.kleine-koenig@baylibre.com>,
+ Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ bcm-kernel-feedback-list@broadcom.com, Shuah Khan
+ <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ devicetree@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rpi-kernel@lists.infradead.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261109080126.417161-1-irogers@google.com>
+ <CAP-5=fU8BcGXVUW3J-t+XSR8Yes9TOSopgxiHwnxQKABQgeH6A@mail.gmail.com>
+Content-Language: en-US, fr-FR
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
+ xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
+ M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
+ JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
+ PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
+ KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
+ AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
+ IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
+ ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
+ bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
+ Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
+ tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
+ TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
+ zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
+ WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
+ IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
+ U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
+ 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
+ pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
+ MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
+ IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
+ gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
+ obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
+ N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
+ CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
+ C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
+ wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
+ EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
+ fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
+ MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
+ 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
+ 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
+In-Reply-To: <CAP-5=fU8BcGXVUW3J-t+XSR8Yes9TOSopgxiHwnxQKABQgeH6A@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Fri, Dec 04, 2026 at 06:30:14PM +0000, Ayubjon Qosimov wrote:
-> arch_hw_breakpoint_init() runs after SMP bringup, so cpuhp_setup_state()
-> invokes hw_breakpoint_reset() on each online CPU in turn: it kicks that
-> CPU's hotplug thread and waits for it to finish before moving on to the
-> next one. The time grows linearly with the number of CPUs, and most of
-> it is spent where accesses to the debug registers trap to a hypervisor:
-> in a 96-vCPU KVM guest the initcall takes about 1.0 ms, around 10 us
-> per CPU.
-> 
-> This is on the boot path of a kernel started by kexec with Kexec
-> HandOver for a live update (Documentation/core-api/liveupdate.rst),
-> where the preserved workloads stay paused until the new kernel is up.
-> 
-> Reset the online CPUs with a single on_each_cpu() call instead, so that
-> they all run the reset at the same time, with interrupts disabled as in
-> the STARTING callback, and register the callback for CPUs that come up
-> later with cpuhp_setup_state_nocalls_cpuslocked(). With the hotplug
-> lock held across both, no CPU can come up in between and every online
-> CPU is past the STARTING states, so the same CPUs are reset as before.
-> 
-> In the 96-vCPU KVM guest on a Graviton4 host, arch_hw_breakpoint_init()
-> goes from about 1.0 ms to 0.085 ms (13 boots each).
-> 
-> Signed-off-by: Ayubjon Qosimov <ayubjon@amazon.de>
-> ---
-> The same could be done for every STARTING state in the CPU hotplug core,
-> since STARTING callbacks cannot fail. I kept the change local to this
-> file, but can look at kernel/cpu.c instead if that is preferred.
-> ---
->  arch/arm64/kernel/hw_breakpoint.c | 18 +++++++++++++++---
->  1 file changed, 15 insertions(+), 3 deletions(-)
-> 
-> diff --git a/arch/arm64/kernel/hw_breakpoint.c b/arch/arm64/kernel/hw_breakpoint.c
-> index 32b38967433e..7d54e2f35cf7 100644
-> --- a/arch/arm64/kernel/hw_breakpoint.c
-> +++ b/arch/arm64/kernel/hw_breakpoint.c
-> @@ -1003,6 +1003,11 @@ static int hw_breakpoint_reset(unsigned int cpu)
->  	return 0;
->  }
->  
-> +static void __init hw_breakpoint_reset_ipi(void *unused)
-> +{
-> +	hw_breakpoint_reset(smp_processor_id());
-> +}
-> +
->  /*
->   * One-time initialisation.
->   */
-> @@ -1019,10 +1024,17 @@ static int __init arch_hw_breakpoint_init(void)
->  	/*
->  	 * Reset the breakpoint resources. We assume that a halting
->  	 * debugger will leave the world in a nice state for us.
-> +	 *
-> +	 * The online CPUs are reset here, the ones that come up later by the
-> +	 * hotplug callback. Holding the hotplug lock keeps a CPU from coming
-> +	 * up in between.
->  	 */
-> -	ret = cpuhp_setup_state(CPUHP_AP_PERF_ARM_HW_BREAKPOINT_STARTING,
-> -			  "perf/arm64/hw_breakpoint:starting",
-> -			  hw_breakpoint_reset, NULL);
-> +	cpus_read_lock();
-> +	on_each_cpu(hw_breakpoint_reset_ipi, NULL, 1);
-> +	ret = cpuhp_setup_state_nocalls_cpuslocked(CPUHP_AP_PERF_ARM_HW_BREAKPOINT_STARTING,
-> +						   "perf/arm64/hw_breakpoint:starting",
-> +						   hw_breakpoint_reset, NULL);
-> +	cpus_read_unlock();
+Hi Ian,
 
-I don't think drivers should be second-guessing the core hotplug logic
-like this. Maybe you want something more like:
+On 12/13/26 17:38, Ian Rogers wrote:
+> On Mon, Nov 9, 2026 at 12:01 AM Ian Rogers <irogers@google.com> wrote:
+>>
+>> Motivation & Background
+>> =======================
+>> Currently, Linux lacks a standard perf-API compatible driver for the
+>> Broadcom AXI bus-watcher performance monitor blocks on Raspberry Pi
+>> platforms (BCM2835, BCM2711, and BCM2712). Prior out-of-tree vendor
+>> solutions relied on custom debugfs nodes and ad-hoc kthreads, preventing
+>> integration with standard Linux perf tooling (`perf stat`, `perf list`,
+>> etc.).
+> 
+> Hi,
+> 
+> Friendly ping on this v19 series after five weeks:
+> https://lore.kernel.org/linux-perf-users/20261109080126.417161-1-irogers@google.com/
+> 
+> Current status:
+> - Patch 1 (dt-bindings) has Rob Herring's Reviewed-by.
+> - All three patches passed Sashiko review with no issues.
+> - Dom Cobley tested v19 across BCM2837 (Pi 3B+), BCM2711 (Pi 4),
+>    BCM2712 C0 (Pi 5), and BCM2712 D0 (Pi 500) on the Raspberry Pi PR,
+>    and another contributor independently reproduced the v18 multiplexing
+>    timer starvation on BCM2712 D0 and verified the v19 fix restores the
+>    100 ms polling cadence:
+>    https://github.com/raspberrypi/linux/pull/7671
+> 
+> One note: looking at the list archives, Patch 2/3 (145 KB) did not make
+> it through linux-arm-kernel (likely due to lists.infradead.org's 100 KB
+> message limit), though it is archived on linux-perf-users/devicetree:
+> https://lore.kernel.org/linux-perf-users/20261109080126.417161-3-irogers@google.com/
 
-https://lore.kernel.org/r/20261212124607.1623011-9-ssengar@linux.microsoft.com
-
-?
-
-Will
+I am intending to give this a try on the Pi 4 and will let you know how 
+it goes. Would appreciate if you could also submit the DTS patches at 
+some point?
+-- 
+Florian
