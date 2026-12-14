@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255266;
-	b=vsbBvqtU2YlkR1jzY6LS3/8lggkpOUi47N8C40KfomJjpXJSJQ87t+RqSUciPPqgDoMj
-	 uOEcCPPiRBcl5M8POU5LIy4+Ud6Yf7PAWPsNKeTGlH+b7CgUYCTPj4m4uqg48pVFqTKCf
-	 l6am/REna70/72fAJi2oWf9wJhw5unEij/yIMqlfdkEVbgXYi2mv0yzHnZdX9M7YrgSD9
-	 UwLsqmkSPBT89saeNIr16iKcyimfFMArmQSDf6Rqym5GZ7qBpoWiuazcAy4XKrIB65lO4
-	 B3tAdxAG17sXoFMLI9T7s6VGGzySvFFbqPYj0Q5Rh6oXetOTnkrjvIgYwH7AzrjkLrg==
+	t=1797256014;
+	b=S+fJL68WD4UpAr44Ay8nLsdPqto48RIZAs9VUtH7Uv8l0U1QmRbZdRVsgXtSqF4bgKJ0
+	 OHECuTzwqsILYozRmrdNtz+gKPcE+XiNhshlnDqmNHpKiopspP9dmykJRLXVtH3PpedXy
+	 z/pKjvQ3/D5ZGBxi9mL0mFPVfVEQ7xNBOaWDVNCfsWa9TS6TfePXelcyR1AEy319AHoK2
+	 YepaImAx2J7fZsjk5LnzBvR7PJr8BKruEzEcs2FfsbnPrUEd5BTcQpigyOzWLfBr27XCu
+	 jF3G3I2xysWXEVpo4qJgbXPUENvXoF0cb3Vy0rVLSOBujnyT3cg5QcYh5SEUFovSlTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256014;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=+C8y1KQbiND+cGktl71taJng9O81nXrQ4DbGWLBZyZw=;
-	b=fe7Gd0qm+tEAfJxTbks1bsvWgQp+ysqZp+IYuj5m1m9+JMYAUekpzLh5OGwGSCY/QQav
-	 G14flhQ6bFjZsKrJYrIWlaYid+2Wy2ay2/1/0w0KTMgGZwi5QUdCIS/ahigtX2ukdMRRm
-	 SdUnfXgSxh+PBqqKdHxAz0LZp0G0Fi5bH6cz71P7BBd89ZZrr/m6Z+1/VBf6rTiQi4RPK
-	 PRm7NQiQXNOWg2xOvgeEZETfhjE9owGpJD8NW6ODJMfG2qcKGXMpBBRCPxopNeEv5lfv0
-	 NHXX6BV3MJTPOEd0NwKEtPJHZnFSvF6CAQqTY8H3YS6yMqoJuh0QMck2K8mJSozbg9g==
+	bh=EQZkbPhn1SAsjkSc8otZpFTDebGDcwhSsiziSeqkKu8=;
+	b=z9yJfJYWzJzMvHQeRGhSL1pfLNkZv9m5hMZfdb4W5gddGWr3qvCiIkzcEgpHF09PTndZ
+	 j2EZRBVAuGdG0JjvQuS7fLb7myBrvv0kYwOe+qq1pTKYKhlNn6YIC2DjlW/WxRQZDRO26
+	 rREqXu7q+c7bcOM/THDCRCNbjgfz+51fGe4uFZXyY4abkmLB0cfAQQzmyyucnel9Cd/kk
+	 2xcp+EEdZY+aR3//3TGrSbRhGEiA+aZxr/pfcJseFsh+C87bDwNj50yQJTU6x6rojQSIJ
+	 z0qKcungCQfhV4rVas31awjy2KPVP/445+WL9Z9z8q68/DJMwKcW0nmQjx+85ZE9RPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPGc8Flj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lOR/Svky";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C97D0606A32E
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 13:34:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7BAC606A31D
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 13:46:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPGc8Flj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88B4B1F01564;
-	Mon, 14 Dec 2026 13:34:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOR/Svky
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 619631F00936;
+	Mon, 14 Dec 2026 13:46:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797255266;
-	bh=+C8y1KQbiND+cGktl71taJng9O81nXrQ4DbGWLBZyZw=;
+	s=k20260515; t=1797256014;
+	bh=EQZkbPhn1SAsjkSc8otZpFTDebGDcwhSsiziSeqkKu8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jPGc8FljNNIepxFdTb9dY3QYaOeM2dC0mFXmP7Na0tj1wAcy5xR+KZUpAoG9IR3ly
-	 5JcgDwiHVYpzEiLdsuKnQiswgzQrQN6OjNdS96xE4NlwdEHl1fLwJyqryvCu+Xbz1v
-	 f6Mic7BGI7g4Kf9NvV1pwE9WbbPw4WWlhuQRYA/5eDs3mZy2MB3xS+T1JG5XeAavRH
-	 QG/uIESKyWeMg3nebyrWt9rO8PypaD/0B4IhVhSCaGuEmnRLkBlo0Lr0cfo7IW2Pyc
-	 RkhcPuxROEAUh548bB/nQdqlGF3tgNRrMqCXyD5JiiS4+oUyePb8BDG11X2TTqp72F
-	 GWq/UhmJRwRjg==
-Message-ID: <sashiko-outbox-268611@kernel.org>
+	b=lOR/Svky9n0nImtD9iHD09uDBtFze98hUFUcmZl1lEjIi89peJ3giJzJG/j1pEtaT
+	 ZFQWBIjlrB9xKLjTzw5M0A+qHkZGTzjZ/6jbN47DbaZprC6+b4jUTJ4eiIsOMqafUg
+	 ODLdZcguJax0toASICUgbJ5FrHA89pyg+xMUW9BzELdKqOyl4p4Zd1BZKFbolC0MqK
+	 NOAi6d5QhurFmppKdYu7RYRLoq+xCQ52UjGX8JjlO/i37BAsT2CwwgFUBjzoYqJFcS
+	 sjM79mw5q55tpmjhFzfuySpj/UjMS6IsfIdIHD7MyS6Z3AKQdTPTMwQVTM13X/WVf7
+	 rNRIbd2ds8ZvQ==
+Message-ID: <sashiko-outbox-268638@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/5] arm64: hw_breakpoint: End the step-over when its
- instruction completes
+Subject: Re: [PATCH 5/5] arm64: hw_breakpoint: Fix ptrace/perf single-step
+ sharing state machine
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Keno Fischer" <keno@chroniton.ai>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261214-arm64-hwbp-stepover-v1-4-2f2edb5d42d7@chroniton.ai>
+In-Reply-To: <20261214-arm64-hwbp-stepover-v1-5-2f2edb5d42d7@chroniton.ai>
 References: <20261214-arm64-hwbp-stepover-v1-0-2f2edb5d42d7@chroniton.ai>
- <20261214-arm64-hwbp-stepover-v1-4-2f2edb5d42d7@chroniton.ai>
+ <20261214-arm64-hwbp-stepover-v1-5-2f2edb5d42d7@chroniton.ai>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,128 +61,123 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 13:34:26 +0000
+Date: Mon, 14 Dec 2026 13:46:54 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] arm64: hw_breakpoint_step_completed() masks only IRQs instead
-  of DAIF
-- [Low] arm64: user_fastforward_single_step() omits TIF_SINGLESTEP guard
-- [Low] arm64: user_fastforward_single_step() leaves DBG_SPSR_SS set on
-  perf step
+- [Medium] arm64: hw_breakpoint_step_completed() leaves debug exceptions
+  unmasked
+- [Medium] arm64: user_enable_single_step() skips set_regs_spsr_ss() on
+  perf step-over
 --
 
-commit f9343fdecde4a7ad68c486e81ae0bb7def16ea1d
+commit 2a56760d3cfc14e2c4a9eaca91fab95c53e51153
 Author: Keno Fischer <keno@chroniton.ai>
 
-arm64: hw_breakpoint: End the step-over when its instruction completes
+arm64: hw_breakpoint: Fix ptrace/perf single-step sharing state machine
 
-This commit adds hw_breakpoint_step_completed() to re-enable suspended
-hardware breakpoints and watchpoints as soon as a single-stepped
-instruction completes via syscall exit, signal delivery, or kernel
-instruction emulation, rather than waiting for the single-step trap.
-
-[ ... ]
+This commit tracks whether a hardware breakpoint or watchpoint step-over
+is also a user single-step, preventing ptrace from cancelling an active
+step-over or missing a requested single-step.
 
 > diff --git a/arch/arm64/kernel/debug-monitors.c b/arch/arm64/kernel/debug=
 -monitors.c
-> index e271fbac5f827..2223991389025 100644
+> index 2223991389025..f17dad067b19f 100644
 > --- a/arch/arm64/kernel/debug-monitors.c
 > +++ b/arch/arm64/kernel/debug-monitors.c
-> @@ -327,6 +327,8 @@ NOKPROBE_SYMBOL(user_rewind_single_step);
-> =20
->  void user_fastforward_single_step(struct task_struct *task)
+> @@ -382,13 +382,23 @@ void user_enable_single_step(struct task_struct *ta=
+sk)
 >  {
-> +	hw_breakpoint_step_completed(task);
-
-[Severity: Low]
-Should hw_breakpoint_step_completed() be guarded by TIF_SINGLESTEP here,
-matching syscall_trace_exit() and arch_do_signal_or_restart()?
-
-user_fastforward_single_step() runs on every trapped or emulated EL0
-instruction via arm64_skip_faulting_instruction() and do_el0_mops().
-Calling hw_breakpoint_step_completed() unconditionally adds an IRQ
-save/restore and a cold task->thread.debug load for non-stepping tasks.
-
-Under CONFIG_ARM64_PSEUDO_NMI, that IRQ restore writes SYS_ICC_PMR_EL1
-and executes pmr_sync().  Since bps_disabled and wps_disabled can only be
-set while TIF_SINGLESTEP is set, guarding the call avoids this overhead.
-
-> +
->  	if (test_tsk_thread_flag(task, TIF_SINGLESTEP))
->  		clear_regs_spsr_ss(task_pt_regs(task));
+>  	struct thread_info *ti =3D task_thread_info(task);
+> =20
+> -	if (!test_and_set_ti_thread_flag(ti, TIF_SINGLESTEP))
+> +	if (!test_and_set_ti_thread_flag(ti, TIF_SINGLESTEP)) {
+>  		set_regs_spsr_ss(task_pt_regs(task));
+> +	} else if (hw_breakpoint_step_only(task)) {
+> +		/*
+> +		 * We were already stepping over a hardware
+> +		 * break/watchpoint. The handling for that runs
+> +		 * first, so it needs to know that we also want this
+> +		 * single step.
+> +		 */
+> +		hw_breakpoint_step_set_user(task, true);
+> +	}
 >  }
 
-[Severity: Low]
-Can this ordering leave DBG_SPSR_SS set in regs->pstate after a perf-only
-step-over on an emulated instruction?
+[Severity: Medium]
+Should the hw_breakpoint_step_only() branch also call
+set_regs_spsr_ss(task_pt_regs(task))?
 
-When a perf breakpoint or watchpoint step-over traps into
-arm64_skip_faulting_instruction(), finish_user_step_over() calls
-user_disable_single_step(), clearing TIF_SINGLESTEP without clearing
-DBG_SPSR_SS.  The check that follows then skips clear_regs_spsr_ss().
+If a perf breakpoint hits an execve SVC under PTRACE_O_TRACEEXEC,
+do_breakpoint() sets bps_disabled and TIF_SINGLESTEP.
+start_thread_common() then clears DBG_SPSR_SS before exec_binprm() stops
+at PTRACE_EVENT_EXEC.
 
-On an AArch32 compat task, DBG_SPSR_SS aliases COMPAT_PSR_DIT_BIT, so a
-signal delivered on exit from the trap has pstate_to_compat_psr() write a
-spurious COMPAT_PSR_DIT_BIT into uc_mcontext.arm_cpsr, which sigreturn
-turns into PSR_AA32_DIT_BIT.  Clearing DBG_SPSR_SS first avoids this.
+Resuming from that stop with PTRACE_SINGLESTEP enters this branch and
+leaves DBG_SPSR_SS clear.  syscall_trace_exit() then clears bps_disabled
+via hw_breakpoint_step_completed() and queues the syscall-exit SIGTRAP.
+
+On the next PTRACE_SINGLESTEP, TIF_SINGLESTEP is already set and
+hw_breakpoint_step_only() is false, so DBG_SPSR_SS stays 0.  Returning to
+EL0 immediately raises a spurious el0_softstp SIGTRAP at the same PC
+without executing the instruction.
+
+Calling set_regs_spsr_ss(task_pt_regs(task)) here is a no-op when
+DBG_SPSR_SS is already set and matches the non-breakpoint path
+mid-syscall.
+
+[ ... ]
 
 > diff --git a/arch/arm64/kernel/hw_breakpoint.c b/arch/arm64/kernel/hw_bre=
 akpoint.c
-> index 91b2967c71e00..e2b5acb72ec5b 100644
+> index e2b5acb72ec5b..d60d1e65d7af9 100644
 > --- a/arch/arm64/kernel/hw_breakpoint.c
 > +++ b/arch/arm64/kernel/hw_breakpoint.c
-> @@ -908,6 +908,26 @@ static bool finish_user_step_over(struct task_struct=
- *task)
->  }
->  NOKPROBE_SYMBOL(finish_user_step_over);
+
+[ ... ]
+
+> @@ -898,8 +898,8 @@ static bool finish_user_step_over(struct task_struct =
+*task)
+>  	if (!stepping_over)
+>  		return false;
 > =20
-> +/*
-> + * @task's single-stepped instruction has completed without the step
-> + * exception having been taken: an SVC, an instruction the kernel emulat=
-ed,
-> + * or one after which an interrupt was taken first.
-> + * Re-arm the break-/watchpoints.
-> + * Returns true if the step was only to step over a breakpoint or watchp=
-oint.
-> + */
-> +bool hw_breakpoint_step_completed(struct task_struct *task)
-> +{
-> +	unsigned long flags;
-> +	bool step_only;
-> +
-> +	local_irq_save(flags);
-> +	step_only =3D finish_user_step_over(task);
-> +	local_irq_restore(flags);
-> +
-> +	return step_only;
-> +}
-> +NOKPROBE_SYMBOL(hw_breakpoint_step_completed);
+> -	if (debug_info->suspended_step) {
+> -		debug_info->suspended_step =3D 0;
+> +	if (debug_info->also_user_step) {
+> +		debug_info->also_user_step =3D 0;
+>  		return false;
+>  	}
 
 [Severity: Medium]
-Does local_irq_save() leave debug exceptions unmasked while
-finish_user_step_over() updates debug_info and calls
-toggle_bp_registers()?
+Does hw_breakpoint_step_completed() (added in commit "arm64:
+hw_breakpoint: End the step-over when its instruction completes") leave
+debug exceptions unmasked when calling finish_user_step_over()?
 
-All callers run in process context with DAIF.D clear, and local_irq_save()
-masks only I and F (or raises ICC_PMR_EL1 under CONFIG_ARM64_PSEUDO_NMI).
-toggle_bp_registers() requires debug exceptions masked; otherwise an EL1
-watchpoint on the same CPU can nest into the update:
+arch/arm64/kernel/hw_breakpoint.c:hw_breakpoint_step_completed() {
+	local_irq_save(flags);
+	step_only =3D finish_user_step_over(task);
+	local_irq_restore(flags);
+}
+
+local_irq_save() leaves PSTATE.D unmasked, whereas finish_user_step_over()
+calls toggle_bp_registers() to re-enable EL0 BCR/WCR registers, which
+requires debug exceptions to be masked as in commit c889894af777
+("arm64/debug: mask debug exceptions when called from common code").
 
 hw_breakpoint_step_completed()
-  local_irq_save()
-  finish_user_step_over()
+  local_irq_save(flags)
+  finish_user_step_over(current)
     debug_info->wps_disabled =3D 0
-    toggle_bp_registers(AARCH64_DBG_REG_WCR, DBG_ACTIVE_EL0, 1)
+    toggle_bp_registers(..., DBG_ACTIVE_EL0, 1)
     <EL1 watchpoint>
       do_watchpoint()
-        toggle_bp_registers(AARCH64_DBG_REG_WCR, DBG_ACTIVE_EL0, 0)
-        ...  <-- races with RMW of DBGWCR registers
+        toggle_bp_registers(..., DBG_ACTIVE_EL0, 0)  <-- races on WCR
 
-This can corrupt the hardware breakpoint or watchpoint enable state.
-Using local_daif_save() and local_daif_restore(), as sibling callers like
-hw_breakpoint_thread_switch() do, closes the window.
+If an EL1 watchpoint or breakpoint fires here, do_watchpoint() disables
+EL0 watchpoints and races with the interrupted read-modify-write of the
+debug control registers and debug_info->wps_disabled.  Using
+local_daif_save() and local_daif_restore() would mask debug exceptions.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-arm64-hwbp=
--stepover-v1-0-2f2edb5d42d7@chroniton.ai?part=3D4
+-stepover-v1-0-2f2edb5d42d7@chroniton.ai?part=3D5
