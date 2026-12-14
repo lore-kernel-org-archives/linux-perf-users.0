@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272994;
-	b=hRUlJbTDii+0+Reeiloq0AL9ntz6qn+9oa83WEILBtKfhFMpqPSnqYiMPh4XyVsQwm2k
-	 oZhNlNSPzPu46r9eaBitBlwYoFaAMSVBfmTR6k3/scR0s2CqNP2VxeU3XrZr7JzNEhnXU
-	 YVG4ZaR4YJOao7cEk0B2ifG0TlT3vUBhBUEmKkBgDC9zvW4vyIy3onWuwFhBcX0qyI8is
-	 lkzg6/4mlw4ptjyeW00LoQG4wV7JWbO0fyYYiBFgp0OVMJXJs+V7/akEpyuKooLuKjRML
-	 OK+lV3EFEW13ErUxzqzpSGOxJI7Qhg3uzBoSgJOAj5UpZu7bHqLiks3DGRbEcsU9uig==
+	t=1797272996;
+	b=SHkOe95cDvw2ax7EjaMSP1RDFuq5MY4og4o1bOAfH3v4D6D1LxRp/Q2d617hatJUYxYu
+	 P/mJfHQR8Ji7veR4+L3PUhp3quaLWaAqyO2itsiV4d+46k2TAzGsMnBO7tzW0AsucddZM
+	 v6cxVUUJ4hoHlg8q7hcuOjA5Ahg6ksi5zWcmEAmWjdnaxBBmw0dBq0moer7o1j2WgLSrR
+	 ayK+knfT8WINFZqZPhdS/8wWTiYTIcOBTkjfb5yfWjlGbsU5h911L9SQ7meAeIT4cXsQv
+	 tQvJ7MaW616YLSYYaiVJW1dxZgJOVF1QMzYUKr960wenLjG+67Cx1u0CRq6T0flPj2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272994;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272996;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=/LUm0e2PTFEb25U0gqSSHAIkyFhTstmL5yloM5R/HKU=;
-	b=16iGiZ16NmUtX21aw67jlNWIYjjgi1ya+o2MwvgYiOU6tgJ0fzQybSyooIXvLisMoeEV
-	 RB7WfHw0GqlqOzC4Ifj4EdqEhuoBRBI9z4mX7+Y0N2H7JvToTD93NL8p/qYkO4UnjjynK
-	 /39bAtf6cm0hp804xx/KKC4g1Mi0xRKQUM+UCbZ3dWixQyl6bB34rejGmPA54xid0krsQ
-	 TT5gfnO0XSAVgb48XijqQ44sMMdGZlxHkKGPQ/ilETSEXNZzxIVFCM+g0nMhBOurIj/n4
-	 S5SN8+VC0DNBy1MB1NXjnha/9TfKiu7WVWSI8TA/334aEFzt8Kwc25O9iwiV+dSDntg==
+	bh=Hd27IAIuID30mbKrxqz2/29+TFFEndgP2nSQx5ZfI0I=;
+	b=0qw2OXCWzoStSQfGXa5esgjmaazm7I+FPZ457COPTeYLWO9TOzxN3jizteNpbBajJmd4
+	 vJkJ/Ezabyzo4NAjSRHNHK6OBiAYyPET1tDORa/MIzWnCGCkDKXIrNdIRfy2VdkHv1tbV
+	 GocDtscPljYled5DW5YK2wo/i8PAlRqgJ4lyhFgXfZ13IyA+jCVnA026Adt/+AeePFb2/
+	 C4Y7DmX0HYS1kDSgmSe1YNuYU5zVn6t1M74Xt8F4G8jhHfakaob4vH/o59iv5pSANLZcA
+	 WTYe5N8VCguIQaBszNGSmStMGTODyczfRaA23mf0GVuYLO6+yKF67YQcjwv1L6BRrow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kNuCvxwM;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ymr1aXM6;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D78760A2603
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 18:29:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D78760A2603
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F09D860A2603
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 18:29:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F09D860A2603
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kNuCvxwM
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38a3ad5fcb9so181459eec.1
-        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 10:29:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ymr1aXM6
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-384c78aa0dbso5436778eec.0
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 10:29:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797272993; x=1797877793; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797272995; x=1797877795; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/LUm0e2PTFEb25U0gqSSHAIkyFhTstmL5yloM5R/HKU=;
-        b=kNuCvxwMBU5zimtJ+oC4WFQLSUfyZN7HQ8pgVLgFr5xiyfoTth22iTSOZbL6xLA4uO
-         A8IudBcQXEQs4qjq89hEWoRCQ+0IDXqVngWf3sNZgx6udc2y+ThcRGUphvW3ThNgTHHv
-         4klSWQvKyEC3Ldw1HPFqY7GJmbaS7j8tISFTudj0odbvhgNYdtqNQLV57LbxkRPcfvrW
-         Z0NgpBwig98haOE/l6FRnIZi26jldiAgIIE64ijTFNplMj9mN4vCLbatQRy3+ImWHdO5
-         m50JsAZ87J33o6f0Ee6WvtkIYUdDZx99hFsVkYc37JSWFOh51yVwgraxZk0zAlXtXLgR
-         6vaA==
+        bh=Hd27IAIuID30mbKrxqz2/29+TFFEndgP2nSQx5ZfI0I=;
+        b=Ymr1aXM6KtFu2mySjbfRY3WlWilYMOcds3H5LQ1wawcFa3WI98fnF1KWtDrL68/3uR
+         FbnLvl+1Lqrxh6pVFmX5+w2NqNg5QJ1+Eq1A1URrMWhuqbXFWZ8g/6pDbX6fd5DbQ1QY
+         A+01FiHtMzWmOhidOZX8E7HWrs6QdfA3o6YQKonURKlyJ3rITG1wZL1ExAfB+NKO3p4M
+         0iLztt2LAb1YxobsmDtofhRSqOK37/gTLhtOTSeCORuxQGjqLavHBBuqVr3ZPLtJtn1K
+         KSLlM747uflHuh0HZf0pNa8ZVGZWlHxHiaTUPAa65qgV71AvtH7To3Z78Sp4S7D2w2om
+         QRyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272993; x=1797877793;
+        d=1e100.net; s=20260707; t=1797272995; x=1797877795;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/LUm0e2PTFEb25U0gqSSHAIkyFhTstmL5yloM5R/HKU=;
-        b=uOS1wuLwP0WyglzyAsU+9XdVujucyJ+GJmTZbVZzBw23q7FXOqiMT5p7FCsFjt8XFB
-         XFe9yKyVI25+D8e5XZ/HVG6M+9gc5k7wu7VdRSBuiSS77klnZGryS2d3tm9htAsHGHlp
-         M9usGpn3YSMX3uIUVNopbDo7K0bQ6HGwId83nMumDkTur4uQkFLTVLGxgn9F+VNiE/Bx
-         QRM28EHM5zMZX/x2KeklnhM0uV/yBwcqzX18d6P1LIVTwcz7VQ3ChSXYMwc8eyBAHUlw
-         yNztFmH+vooqHD7kT+8B9Wo2uDZp6Fp/qIzYK7PYQyoQ6gRw6NFC/WVMao7aMtCryemc
-         gH+Q==
-X-Gm-Message-State: APuU4Z+WaJ5mLg1skP2FqFeK1LKbTmktvr0mkyl5bHRVA2Si9WLfhfjC
-	712j3Puj4j8qYdJQ4m5HSVpqCe/K+AlP2f0vd5+wIjVPzHHjuu1i6WSkfT+u6zZL6mPhKMCynDp
-	tdEIUroZv3Q==
-X-Received: from dlbay9.prod.google.com ([2002:a05:7022:6609:b0:1b6:1f27:7f68])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:7e85:b0:1b7:8073:c15e
- with SMTP id a92af1059eb24-1b78073c5b6mr314115c88.17.1797272992977; Mon, 14
- Dec 2026 10:29:52 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:29:17 -0800
+        bh=Hd27IAIuID30mbKrxqz2/29+TFFEndgP2nSQx5ZfI0I=;
+        b=X+165LspX8RpEi2DUYiP+1Cib91feqRJFVm/o8H2dxLeAczmhG0RseYXHWU8QVciqy
+         mhOQDd6Kx1muXyVWcvZuSBXVev16sr7mFiggcd+b0c1esuzQ5MxLTpfv+fTahNkA5dov
+         aGPRC2NV1P/+1G/JpyYC6ItOoTy9fVYD2nXhQVRT5KKT/bz4sJiZLqBmQwr8KXD9citP
+         IbAkwf2136N7Fy2F5xzQaCklSxTF4r5qBA/8EWEk2Z+2Fo03oOFLx1e9kbp4v1hjySi7
+         Rrd9Wn/k4vIANnBZWbLwS7J7vcLu3AkyQkbNyx0vBnm7XVDWSbsXqVEsiXD6fC6jttJx
+         jw/w==
+X-Gm-Message-State: AB4q+uH+cmi4YqgG7QTnuW9gRv0W06G8O2OHxOlWOZhBEDphdhq1RVIa
+	r+c+CpfiAXNfnPqJTYtgJ/m/BAg7Ar0uVhR1oCh5/1FMqFiubXsew/7bcqjLtsF23akzMn8AjIt
+	cTc6oqzkIiQ==
+X-Received: from dybun13.prod.google.com ([2002:a05:7300:f3cd:b0:383:9b3f:7909])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:fa08:b0:387:2d4d:596e
+ with SMTP id 5a478bee46e88-389fc99d93fmr8772684eec.38.1797272994699; Mon, 14
+ Dec 2026 10:29:54 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:29:18 -0800
 In-Reply-To: <20261214182919.602130-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -79,9 +79,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261214182919.602130-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214182919.602130-14-irogers@google.com>
-Subject: [PATCH v13 13/15] perf symbol: Cache and validate symtab file when
- loading lazy names
+Message-ID: <20261214182919.602130-15-irogers@google.com>
+Subject: [PATCH v13 14/15] perf symbol: Avoid per-symbol pread() for bulk and
+ alias lazy names
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -91,191 +91,195 @@ Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-dso__load_symbol_names() previously rebuilt the path via
-dso__get_filename() and called open(filename, O_RDONLY | O_CLOEXEC) on
-every lazy symbol lookup without verifying that the reopened file still
-matched the ELF binary opened by symsrc__init(). This caused two
-problems:
-1. For DSO_BINARY_TYPE__DEBUGLINK binaries, dso__get_filename() called
-   filename__read_debuglink() on every distinct symbol lookup, opening,
-   mmapping, and scanning the runtime ELF sections just to rediscover
-   the .debug path.
-2. When profiling an unprivileged binary from a privileged perf session
-   (such as perf top), replacing the path with a symlink to a
-   privileged file, a device node, or a FIFO could read unrelated bytes
-   at stored name_off offsets, trigger open-time device side effects, or
-   block indefinitely while holding dso__lock(dso). In addition,
-   __dso__get_filename() did not verify is_regular_file() on the
-   dso__filename_with_chroot() fallback path.
+Lazy symbol loading previously called read_name_at() (at least one
+pread() syscall and heap allocation per symbol) in three places that
+touch many symbols at once:
+1. Bulk promotion via dso__named_symbols() -> dso__load_symbol_names()
+   (used by dso__sort_by_name(), perf probe --funcs, etc.), causing
+   O(N) pread() syscalls on large binaries.
+2. dso__load_alias_names() during dso__load_sym(), where unstripped
+   shared libraries and -rdynamic binaries insert matching .symtab and
+   .dynsym entries for every exported symbol, triggering two pread()s,
+   heap allocations, and demangle calls per exported symbol and leaving
+   every surviving exported symbol permanently eager in memory.
+3. dso__load_ifunc_names() during dso__load_sym().
 
-Address both issues:
-- Validate is_regular_file() on the chroot fallback in
-  __dso__get_filename().
-- Record (st_dev, st_ino) from fstat() in symsrc__init() when the symbol
-  table comes from a regular file.
-- Cache the opened symtab path and (st_dev, st_ino) in a lazily
-  allocated struct dso_lazy_symtab on struct dso (freed when promoted
-  to eager in dso__named_symbols(), evicted in dso__shrink(), or
-  deleted in __dso__delete()).
-- In dso__load_symbol_names(), reuse the cached path directly and open
-  via O_PATH | O_CLOEXEC first, validate S_ISREG and matching
-  (st_dev, st_ino) via fstat(), then reopen the validated inode via
-  /proc/self/fd/<fd> with O_RDONLY | O_CLOEXEC and re-check fstat()
-  before issuing any pread(), eliminating path-swap TOCTOU races and
-  FIFO/device open hazards without needing O_NONBLOCK.
-- Add a unit test in tools/perf/tests/symbol-lazy.c verifying symlink
-  and FIFO replacements are rejected cleanly without hanging.
+Fix all three:
+- In read_symbol_names(), when more than one lazy symbol needs loading,
+  sort the lazy symbol pointers by ascending name_off and read through
+  a 32 KiB sequential pread() buffer (falling back to read_name_at()
+  for names exceeding 32 KiB or on allocation failure), demangling
+  directly from the buffer without an extra strdup()/free().
+- In dso__load_sym(), collect syms_ss's already-loaded .strtab/.dynstr
+  Elf_Data buffers via symsrc__collect_strtabs():
+  - Deduplicate exact lazy duplicates (matching end, type, binding,
+    arch_sym, and raw ELF name) in place for non-IFUNC groups so
+    surviving exported symbols remain lazy with zero pread(),
+    allocation, or demangling. Groups containing STT_GNU_IFUNC are kept
+    intact so symbols__fixup_duplicate() preserves exact ifunc_alias
+    propagation order.
+  - Resolve true distinct aliases and IFUNC names directly from the
+    in-memory Elf_Data string tables without pread().
+- Add a unit test in tools/perf/tests/symbol-lazy.c exercising bulk
+  reads across multiple 32 KiB refills, non-monotonic offsets, and a
+  >32 KiB symbol name.
 
-Fixes: c8c4b74cabee ("perf symbols: Add lazy symbol names")
+Release-build A/B benchmarks (taskset -c 0, warm page cache, comparing
+this commit against its parent):
+
+1. perf bench internals symbols -i 15 -n 0 (RSS in KB; pread64 over 1
+   load+sort iteration via strace -c):
+
+  Target / Mode           Load      Load RSS  Sort      Sort RSS  pread64
+  ----------------------  --------  --------  --------  --------  -------
+  perf (15k .symtab, 864 .dynsym):
+    eager                  4.02 ms    77,200   1.71 ms    77,264        2
+    lazy before            2.10 ms    77,020  10.31 ms    77,916   13,829
+    lazy after             1.84 ms    77,076   5.01 ms    78,484       18
+  unstripped C++ .so (10k exported syms in both .symtab & .dynsym):
+    eager                 19.01 ms    78,952   3.14 ms    78,952        2
+    lazy before           21.51 ms    78,436   0.67 ms    78,436   40,015
+    lazy after             2.58 ms    77,624   5.01 ms    78,072       20
+  libclang-cpp.so.21.1 (46,844 .dynsym):
+    eager                 42.28 ms    88,160   6.44 ms    88,160        2
+    lazy before           10.48 ms    82,624  99.88 ms    91,136   48,666
+    lazy after             8.64 ms    83,196  35.40 ms    87,440      132
+  libLLVM.so.21.1 (56,234 .dynsym):
+    eager                 50.98 ms    89,596  10.13 ms    90,044        2
+    lazy before           11.59 ms    82,140  71.45 ms    91,772   59,621
+    lazy after             9.47 ms    83,668  45.02 ms    93,972      127
+
+  On the unstripped C++ shared library, in-memory Elf_Data duplicate
+  removal cuts lazy DSO load time by 8.3x (21.51 -> 2.58 ms), reduces
+  load Max RSS by 812 KB, and cuts pread64 calls by 2,000x (40,015 ->
+  20) because exported symbols stay lazy instead of being eagerly
+  pread() and demangled twice in dso__load_alias_names().
+
+2. perf probe --no-pager -x <bin> --funcs --filter '*' (9-run median):
+
+  Target / Mode           Median    pread64
+  ----------------------  --------  -------
+  perf (14,027 funcs):
+    eager                  26.5 ms        2
+    lazy before            34.1 ms   13,343
+    lazy after             27.4 ms       19
+  libLLVM.so.21.1 (56,175 funcs):
+    eager                 105.5 ms        2
+    lazy before           129.5 ms   56,105
+    lazy after            101.5 ms      127
+
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/tests/symbol-lazy.c | 126 +++++++++++++++++++++++++++++++++
- tools/perf/util/dso.c          |  31 +++++++-
- tools/perf/util/dso.h          |  20 ++++++
- tools/perf/util/symbol-elf.c   |  90 ++++++++++++++++++++---
- tools/perf/util/symbol.c       |   1 +
- tools/perf/util/symsrc.h       |   4 ++
- 6 files changed, 261 insertions(+), 11 deletions(-)
+ tools/perf/tests/symbol-lazy.c |  72 ++++++-
+ tools/perf/util/symbol-elf.c   | 331 ++++++++++++++++++++++++++++++---
+ 2 files changed, 371 insertions(+), 32 deletions(-)
 
 diff --git a/tools/perf/tests/symbol-lazy.c b/tools/perf/tests/symbol-lazy.c
-index 8bba54bf345b..b98fe604098f 100644
+index b98fe604098f..c5217340ffb9 100644
 --- a/tools/perf/tests/symbol-lazy.c
 +++ b/tools/perf/tests/symbol-lazy.c
-@@ -10,9 +10,11 @@
- #include <string.h>
- #include <sys/mman.h>
- #include <sys/resource.h>
-+#include <sys/stat.h>
- #include <unistd.h>
- #include <linux/kernel.h>
+@@ -91,7 +91,8 @@ static void lazy_fixture__exit(struct lazy_fixture *f)
+  * whose symbol table file is that file. Name i is @len[i] characters long,
+  * or has no terminating NUL before the end of the file if @len[i] is 0.
+  */
+-static int lazy_fixture__init(struct lazy_fixture *f, const size_t *len, size_t nr)
++static int lazy_fixture__init_opts(struct lazy_fixture *f, const size_t *len,
++				   size_t nr, bool reverse_addrs)
+ {
+ 	u64 off = 1;
+ 	size_t i;
+@@ -119,24 +120,25 @@ static int lazy_fixture__init(struct lazy_fixture *f, const size_t *len, size_t
+ 	dso__set_symtab_type(f->dso, DSO_BINARY_TYPE__SYSTEM_PATH_DSO);
  
-+#include "copyfile.h"
- #include "debug.h"
- #include "dso.h"
- #include "env.h"
-@@ -628,6 +630,129 @@ static int test__symbol_lazy_parity(struct test_suite *test __maybe_unused,
+ 	for (i = 0; i < nr; i++) {
+-		size_t n = len[i] ?: 32;
++		size_t idx = reverse_addrs ? (nr - 1 - i) : i;
++		size_t n = len[idx] ?: 32;
+ 		struct symbol *sym;
+ 
+-		f->names[i] = malloc(n + 1);
+-		if (!f->names[i])
++		f->names[idx] = malloc(n + 1);
++		if (!f->names[idx])
+ 			goto out_close;
+ 		for (size_t j = 0; j < n; j++)
+-			f->names[i][j] = 'a' + (i + j) % 26;
+-		f->names[i][n] = '\0';
+-		if (fwrite(f->names[i], 1, n + !!len[i], fp) != n + !!len[i])
++			f->names[idx][j] = 'a' + (idx + j) % 26;
++		f->names[idx][n] = '\0';
++		if (fwrite(f->names[idx], 1, n + !!len[idx], fp) != n + !!len[idx])
+ 			goto out_close;
+ 
+-		sym = symbol__new_lazy(LAZY_SYM_START + i * LAZY_SYM_SIZE,
++		sym = symbol__new_lazy(LAZY_SYM_START + idx * LAZY_SYM_SIZE,
+ 				       LAZY_SYM_SIZE, STB_GLOBAL, STT_FUNC, off);
+ 		if (!sym)
+ 			goto out_close;
+ 		symbols__insert(dso__symbols(f->dso), sym);
+-		off += n + !!len[i];
++		off += n + !!len[idx];
+ 	}
+ 	dso__set_lazy_names(f->dso, DSO_LAZY_NAMES__PENDING);
+ 	dso__set_loaded(f->dso);
+@@ -152,6 +154,11 @@ static int lazy_fixture__init(struct lazy_fixture *f, const size_t *len, size_t
+ 	return -1;
+ }
+ 
++static int lazy_fixture__init(struct lazy_fixture *f, const size_t *len, size_t nr)
++{
++	return lazy_fixture__init_opts(f, len, nr, /*reverse_addrs=*/false);
++}
++
+ /* Add a lazy symbol at index @i whose name is past the end of the file. */
+ static int lazy_fixture__add_unreadable(struct lazy_fixture *f, size_t i)
+ {
+@@ -753,6 +760,52 @@ static int test__symbol_lazy_reopen_validation(struct test_suite *test __maybe_u
  	return ret;
  }
  
-+struct pick_lazy_addrs {
-+	u64 addrs[3];
-+	size_t nr;
-+};
-+
-+static int pick_lazy_addrs_cb(struct symbol *sym, void *data)
-+{
-+	struct pick_lazy_addrs *p = data;
-+
-+	if (p->nr >= ARRAY_SIZE(p->addrs))
-+		return 1;
-+	if (!symbol__needs_lazy_name(sym) || sym->end <= sym->start)
-+		return 0;
-+	for (size_t i = 0; i < p->nr; i++) {
-+		if (p->addrs[i] == sym->start)
-+			return 0;
-+	}
-+	p->addrs[p->nr++] = sym->start;
-+	return p->nr >= ARRAY_SIZE(p->addrs);
-+}
-+
 +/*
-+ * Verify dso__load_symbol_names() caches the opened symtab path and validates
-+ * (st_dev, st_ino) + S_ISREG via O_PATH so replacing a binary with a symlink
-+ * to another file or with a FIFO is rejected without reading unrelated data or
-+ * hanging.
++ * Exercise buffered bulk read_symbol_names() across multiple 32 KiB read
++ * refills, non-monotonic file offsets, and a name exceeding the 32 KiB buffer.
 + */
-+static int test__symbol_lazy_reopen_validation(struct test_suite *test __maybe_unused,
-+					       int subtest __maybe_unused)
++static int test__symbol_lazy_bulk_read(struct test_suite *test __maybe_unused,
++				       int subtest __maybe_unused)
 +{
 +	bool saved_lazy = symbol_conf.lazy_load_symbols;
-+	char tmpdir[] = "/tmp/perf-test-lazy-reopen-XXXXXX";
-+	char src_path[PATH_MAX], target_path[PATH_MAX], decoy_path[PATH_MAX];
-+	struct pick_lazy_addrs pick = {};
-+	struct sym_loader l;
-+	struct dso *dso;
-+	struct symbol *sym;
-+	FILE *fp;
++	const size_t nr = 600;
++	size_t *len = NULL;
++	struct lazy_fixture f;
++	struct lazy_walk walk = { .nr_ok = nr, };
 +	int ret = TEST_FAIL;
 +
-+	if (!mkdtemp(tmpdir))
++	len = calloc(nr, sizeof(*len));
++	if (!len)
 +		return TEST_FAIL;
 +
-+	perf_exe(src_path, sizeof(src_path));
-+	snprintf(target_path, sizeof(target_path), "%s/target", tmpdir);
-+	snprintf(decoy_path, sizeof(decoy_path), "%s/decoy", tmpdir);
++	for (size_t i = 0; i < nr; i++)
++		len[i] = 100 + (i * 37) % 150;
++	/* Include one symbol name larger than the 32 KiB bulk read buffer (and <= UINT16_MAX). */
++	len[nr / 2] = 40000;
 +
-+	if (copyfile(src_path, target_path) < 0) {
-+		pr_debug("copyfile %s -> %s failed\n", src_path, target_path);
-+		goto out_rmdir;
-+	}
++	symbol_conf.lazy_load_symbols = true;
++	if (lazy_fixture__init_opts(&f, len, nr, /*reverse_addrs=*/true))
++		goto out_free;
 +
-+	ret = sym_loader__init(&l, target_path, true);
-+	if (ret != TEST_OK)
-+		goto out_unlink;
-+
-+	ret = TEST_FAIL;
-+	dso = map__dso(l.map);
-+	if (dso__symtab_type(dso) != DSO_BINARY_TYPE__SYSTEM_PATH_DSO) {
-+		pr_debug("symtab loaded from non-system path (type=%d), skipping\n",
-+			 dso__symtab_type(dso));
-+		ret = TEST_SKIP;
-+		goto out_loader;
-+	}
-+
-+	symbols__visit(dso__symbols(dso), pick_lazy_addrs_cb, &pick);
-+	if (pick.nr < 3) {
-+		pr_debug("only found %zu lazy symbols in %s\n", pick.nr, target_path);
-+		ret = TEST_SKIP;
-+		goto out_loader;
-+	}
-+
-+	if (!dso__lazy_symtab(dso) || strcmp(dso__lazy_symtab(dso)->path, target_path) != 0) {
-+		pr_debug("lazy_symtab not cached for %s\n", target_path);
-+		goto out_loader;
-+	}
-+
-+	/* Baseline lookup succeeds while original file is in place. */
-+	sym = dso__find_symbol_nocache(dso, pick.addrs[0]);
-+	if (!sym || symbol__needs_lazy_name(sym)) {
-+		pr_debug("baseline lazy symbol lookup failed\n");
-+		goto out_loader;
-+	}
-+
-+	/* Replace target with a symlink to a different regular file (new inode). */
-+	fp = fopen(decoy_path, "wb");
-+	if (!fp)
-+		goto out_loader;
-+	for (int i = 0; i < 4096; i++)
-+		fputs("DECOY_SECRET_DATA\n", fp);
-+	fclose(fp);
-+
-+	if (unlink(target_path) || symlink(decoy_path, target_path))
-+		goto out_loader;
-+
-+	sym = dso__find_symbol_nocache(dso, pick.addrs[1]);
-+	if (sym) {
-+		pr_debug("symlink replacement unexpectedly resolved symbol %s\n", sym->name);
-+		goto out_loader;
-+	}
-+
-+	/* Replace target with a FIFO: O_PATH + S_ISREG must reject without hanging. */
-+	if (unlink(target_path) || mkfifo(target_path, 0600))
-+		goto out_loader;
-+
-+	sym = dso__find_symbol_nocache(dso, pick.addrs[2]);
-+	if (sym) {
-+		pr_debug("FIFO replacement unexpectedly resolved symbol %s\n", sym->name);
-+		goto out_loader;
++	/* Trigger bulk promotion via dso__sort_by_name(). */
++	dso__sort_by_name(f.dso);
++	walk.f = &f;
++	dso__for_each_symbol(f.dso, lazy_walk_cb, &walk);
++	if (walk.failed || walk.i != nr) {
++		pr_debug("bulk lazy read verification failed (walk.i=%zu, failed=%d)\n",
++			 walk.i, walk.failed);
++		goto out_exit;
 +	}
 +
 +	ret = TEST_OK;
-+out_loader:
-+	sym_loader__exit(&l);
-+out_unlink:
-+	unlink(target_path);
-+	unlink(decoy_path);
-+out_rmdir:
-+	rmdir(tmpdir);
++out_exit:
++	lazy_fixture__exit(&f);
++out_free:
++	free(len);
 +	symbol_conf.lazy_load_symbols = saved_lazy;
 +	return ret;
 +}
@@ -283,328 +287,401 @@ index 8bba54bf345b..b98fe604098f 100644
  #endif
  
  static struct test_case tests__symbol_lazy[] = {
-@@ -637,6 +762,7 @@ static struct test_case tests__symbol_lazy[] = {
- 	TEST_CASE("Lazy symbol names loaded concurrently", symbol_lazy_race),
+@@ -763,6 +816,7 @@ static struct test_case tests__symbol_lazy[] = {
  	TEST_CASE("Lazy and eager symbol parity", symbol_lazy_parity),
  	TEST_CASE("Lazy symbol names after a failed open", symbol_lazy_open_failed),
-+	TEST_CASE("Lazy symbol reopen file validation", symbol_lazy_reopen_validation),
+ 	TEST_CASE("Lazy symbol reopen file validation", symbol_lazy_reopen_validation),
++	TEST_CASE("Lazy symbol bulk read", symbol_lazy_bulk_read),
  #endif
  	{ .name = NULL, }
  };
-diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index 9253ff4cb31a..d2c762cfab07 100644
---- a/tools/perf/util/dso.c
-+++ b/tools/perf/util/dso.c
-@@ -626,8 +626,10 @@ static char *__dso__get_filename(struct dso *dso, const char *root_dir,
- 			goto out;
- 
- 		new_name = dso__filename_with_chroot(dso, name);
--		if (!new_name)
-+		if (!new_name || !is_regular_file(new_name)) {
-+			free(new_name);
- 			goto out;
-+		}
- 
- 		free(name);
- 		name = new_name;
-@@ -1968,6 +1970,7 @@ static void __dso__delete(struct dso *dso, bool close_data, bool unannotated)
- 	dso__free_a2l_libbfd(dso);
- 	dso__free_libdw(dso);
- 	dso__free_symsrc_filename(dso);
-+	dso__free_lazy_symtab(dso);
- 	nsinfo__zput(RC_CHK_ACCESS(dso)->nsinfo);
- 	mutex_destroy(dso__lock(dso));
- 	RC_CHK_FREE(dso);
-@@ -2145,6 +2148,7 @@ size_t dso__shrink(struct dso *dso)
- 		    symbols__try_delete_unannotated(dso__symbols(dso),
- 						    dso__delete_inlines_and_srclines, dso)) {
- 			dso__set_lazy_names(dso, DSO_LAZY_NAMES__NONE);
-+			dso__free_lazy_symtab(dso);
- 			atomic_store_explicit(&RC_CHK_ACCESS(dso)->loaded, false,
- 					      memory_order_release);
- 			freed++;
-@@ -2536,6 +2540,31 @@ void dso__set_symsrc_filename(struct dso *dso, char *val)
- 	dso__set_a2l_fails(dso, 0);
+diff --git a/tools/perf/util/symbol-elf.c b/tools/perf/util/symbol-elf.c
+index a3d453958714..82b71ad62b34 100644
+--- a/tools/perf/util/symbol-elf.c
++++ b/tools/perf/util/symbol-elf.c
+@@ -1670,7 +1670,23 @@ static char *read_name_at(int fd, u64 off)
+ 	return NULL;
  }
  
-+int dso__set_lazy_symtab(struct dso *dso, const char *path, dev_t dev, ino_t ino)
+-static int read_symbol_names(struct dso *dso, int fd, struct symbol **syms, size_t nr)
++#define LAZY_NAME_READ_BUF_SIZE	(32 * 1024)
++
++static int load_raw_symbol_name(struct dso *dso, struct symbol *sym, const char *raw)
 +{
-+	struct dso_lazy_symtab *cur = RC_CHK_ACCESS(dso)->lazy_symtab;
-+	struct dso_lazy_symtab *ls;
-+	size_t len;
++	char *name = dso__demangle_sym(dso, /*kmodule=*/0, raw);
 +
-+	if (!path)
-+		return -EINVAL;
-+
-+	if (cur && cur->dev == dev && cur->ino == ino && !strcmp(cur->path, path))
-+		return 0;
-+
-+	len = strlen(path) + 1;
-+	ls = malloc(sizeof(*ls) + len);
-+	if (!ls)
-+		return -ENOMEM;
-+
-+	ls->dev = dev;
-+	ls->ino = ino;
-+	memcpy(ls->path, path, len);
-+	free(cur);
-+	RC_CHK_ACCESS(dso)->lazy_symtab = ls;
++	if (!name) {
++		name = strdup(raw);
++		if (!name)
++			return -1;
++	}
++	symbol__set_loaded_name(sym, name);
 +	return 0;
 +}
 +
- void dso__find_dbginfo_type(struct dso *dso)
++static int read_symbol_names_unbuffered(struct dso *dso, int fd,
++					struct symbol **syms, size_t nr)
  {
- 	static const enum dso_binary_type dbginfo_types[] = {
-diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-index 3940bcafe99d..2d9f3561d0f5 100644
---- a/tools/perf/util/dso.h
-+++ b/tools/perf/util/dso.h
-@@ -326,6 +326,12 @@ struct dso_bpf_prog {
- 	struct perf_env	*env;
- };
+ 	int err = 0;
  
-+struct dso_lazy_symtab {
-+	dev_t		dev;
-+	ino_t		ino;
-+	char		path[];
-+};
-+
- struct auxtrace_cache;
- 
- DECLARE_RC_STRUCT(dso) {
-@@ -349,6 +355,8 @@ DECLARE_RC_STRUCT(dso) {
- 	void		 *libdw;
- #endif
- 	char		 *symsrc_filename;
-+	/* Cached symtab source for lazy symbol name loading, under dso__lock. */
-+	struct dso_lazy_symtab *lazy_symtab;
- 	struct nsinfo	*nsinfo;
- 	struct auxtrace_cache *auxtrace_cache;
- 	union { /* Tool specific area */
-@@ -660,6 +668,18 @@ static inline void dso__set_lazy_names(struct dso *dso, enum dso_lazy_names lazy
- 	RC_CHK_ACCESS(dso)->lazy_names = lazy_names;
- }
- 
-+static inline const struct dso_lazy_symtab *dso__lazy_symtab(const struct dso *dso)
-+{
-+	return RC_CHK_ACCESS(dso)->lazy_symtab;
-+}
-+
-+int dso__set_lazy_symtab(struct dso *dso, const char *path, dev_t dev, ino_t ino);
-+
-+static inline void dso__free_lazy_symtab(struct dso *dso)
-+{
-+	zfree(&RC_CHK_ACCESS(dso)->lazy_symtab);
-+}
-+
- static inline struct mutex *dso__lock(struct dso *dso)
- 	__returns_ctx_lock(&RC_CHK_ACCESS(dso)->lock)
- {
-diff --git a/tools/perf/util/symbol-elf.c b/tools/perf/util/symbol-elf.c
-index e623fb04cfba..a3d453958714 100644
---- a/tools/perf/util/symbol-elf.c
-+++ b/tools/perf/util/symbol-elf.c
-@@ -4,9 +4,11 @@
- #include <errno.h>
- #include <stdlib.h>
- #include <string.h>
-+#include <sys/stat.h>
- #include <unistd.h>
- #include <inttypes.h>
- 
-+#include <api/fs/fs.h>
- #include "compress.h"
- #include "dso.h"
- #include "libbfd.h"
-@@ -1296,6 +1298,8 @@ int symsrc__init(struct symsrc *ss, struct dso *dso, const char *name,
- 	GElf_Ehdr ehdr;
- 	Elf *elf;
- 	int fd;
-+	struct stat st;
-+	bool decompressed = false;
- 
- 	if (dso__needs_decompress(dso)) {
- 		fd = dso__decompress_kmodule_fd(dso, name);
-@@ -1303,6 +1307,7 @@ int symsrc__init(struct symsrc *ss, struct dso *dso, const char *name,
- 			return -1;
- 
- 		type = dso__symtab_type(dso);
-+		decompressed = true;
- 	} else {
- 		fd = open(name, O_RDONLY | O_CLOEXEC);
- 		if (fd < 0) {
-@@ -1398,6 +1403,15 @@ int symsrc__init(struct symsrc *ss, struct dso *dso, const char *name,
- 	ss->ehdr   = ehdr;
- 	ss->type   = type;
- 	ss->chroot = false;
-+	ss->stat_valid = false;
-+	ss->dev    = 0;
-+	ss->ino    = 0;
-+	if (!decompressed && type != DSO_BINARY_TYPE__GNU_DEBUGDATA &&
-+	    fstat(fd, &st) == 0 && S_ISREG(st.st_mode)) {
-+		ss->dev = st.st_dev;
-+		ss->ino = st.st_ino;
-+		ss->stat_valid = true;
-+	}
- 
- 	return 0;
- 
-@@ -1682,15 +1696,62 @@ static int read_symbol_names(struct dso *dso, int fd, struct symbol **syms, size
+@@ -1696,6 +1712,101 @@ static int read_symbol_names(struct dso *dso, int fd, struct symbol **syms, size
  	return err;
  }
  
-+static int open_validated_symtab(const char *path,
-+				 const struct dso_lazy_symtab *lazy_symtab)
++static int cmp_sym_name_off(const void *a, const void *b)
 +{
-+	const char *procfs = procfs__mountpoint();
-+	char proc_fd[PATH_MAX];
-+	struct stat st;
-+	int path_fd, fd;
++	const struct symbol *sa = *(const struct symbol *const *)a;
++	const struct symbol *sb = *(const struct symbol *const *)b;
 +
-+	/*
-+	 * Open with O_PATH first so a concurrent swap to a FIFO or device node
-+	 * cannot invoke f_op->open() before we verify S_ISREG and (dev, ino).
-+	 */
-+	path_fd = open(path, O_PATH | O_CLOEXEC);
-+	if (path_fd < 0)
++	if (sa->name_off < sb->name_off)
 +		return -1;
++	if (sa->name_off > sb->name_off)
++		return 1;
++	return 0;
++}
 +
-+	if (fstat(path_fd, &st) != 0 || !S_ISREG(st.st_mode) ||
-+	    (lazy_symtab &&
-+	     (st.st_dev != lazy_symtab->dev || st.st_ino != lazy_symtab->ino))) {
-+		close(path_fd);
-+		return -1;
++static int load_buffered_lazy_name(struct dso *dso, int fd, struct symbol *sym,
++				   char *buf, u64 *buf_off, size_t *buf_len)
++{
++	u64 off;
++	const char *raw = NULL;
++
++	if (!symbol__needs_lazy_name(sym))
++		return 0;
++	off = sym->name_off;
++
++	if (*buf_len > 0 && off >= *buf_off && off - *buf_off < *buf_len) {
++		size_t pos = off - *buf_off;
++
++		if (memchr(buf + pos, '\0', *buf_len - pos))
++			raw = buf + pos;
++	}
++	if (!raw) {
++		ssize_t n = pread(fd, buf, LAZY_NAME_READ_BUF_SIZE, off);
++
++		if (n <= 0) {
++			*buf_len = 0;
++			pr_debug("%s: cannot read the symbol name at %#" PRIx64 "\n",
++				 dso__long_name(dso), off);
++			return -1;
++		}
++		*buf_off = off;
++		*buf_len = n;
++		if (!memchr(buf, '\0', *buf_len)) {
++			if (*buf_len == LAZY_NAME_READ_BUF_SIZE)
++				return read_symbol_names_unbuffered(dso, fd, &sym, 1);
++
++			pr_debug("%s: cannot read the symbol name at %#" PRIx64 "\n",
++				 dso__long_name(dso), off);
++			return -1;
++		}
++		raw = buf;
 +	}
 +
-+	if (snprintf(proc_fd, sizeof(proc_fd), "%s/self/fd/%d",
-+		     procfs ?: "/proc", path_fd) >= (int)sizeof(proc_fd)) {
-+		close(path_fd);
-+		return -1;
++	return load_raw_symbol_name(dso, sym, raw);
++}
++
++static int read_symbol_names(struct dso *dso, int fd, struct symbol **syms, size_t nr)
++{
++	struct symbol **sorted;
++	char *buf;
++	size_t lazy_cnt = 0, idx = 0, buf_len = 0;
++	u64 buf_off = 0;
++	int err = 0;
++
++	for (size_t i = 0; i < nr; i++) {
++		if (symbol__needs_lazy_name(syms[i]))
++			lazy_cnt++;
++	}
++	if (lazy_cnt == 0)
++		return 0;
++	if (lazy_cnt == 1)
++		return read_symbol_names_unbuffered(dso, fd, syms, nr);
++
++	sorted = malloc(lazy_cnt * sizeof(*sorted));
++	buf = malloc(LAZY_NAME_READ_BUF_SIZE);
++	if (!sorted || !buf) {
++		free(sorted);
++		free(buf);
++		return read_symbol_names_unbuffered(dso, fd, syms, nr);
 +	}
 +
-+	fd = open(proc_fd, O_RDONLY | O_CLOEXEC);
-+	close(path_fd);
-+	if (fd < 0)
-+		return -1;
++	for (size_t i = 0; i < nr; i++) {
++		if (symbol__needs_lazy_name(syms[i]))
++			sorted[idx++] = syms[i];
++	}
++	qsort(sorted, lazy_cnt, sizeof(*sorted), cmp_sym_name_off);
 +
-+	if (fstat(fd, &st) != 0 || !S_ISREG(st.st_mode) ||
-+	    (lazy_symtab &&
-+	     (st.st_dev != lazy_symtab->dev || st.st_ino != lazy_symtab->ino))) {
-+		close(fd);
-+		return -1;
++	for (size_t i = 0; i < lazy_cnt; i++) {
++		if (load_buffered_lazy_name(dso, fd, sorted[i], buf,
++					    &buf_off, &buf_len) < 0)
++			err = -1;
 +	}
 +
-+	return fd;
++	free(buf);
++	free(sorted);
++	return err;
++}
++
+ static int open_validated_symtab(const char *path,
+ 				 const struct dso_lazy_symtab *lazy_symtab)
+ {
+@@ -1783,38 +1894,205 @@ void dso__load_symbol_names(struct dso *dso, struct symbol **syms, size_t nr)
+ 	}
+ }
+ 
++struct symsrc_strtab {
++	u64         offset;
++	size_t      size;
++	const char *buf;
++};
++
++struct symsrc_strtabs {
++	struct symsrc_strtab tables[2];
++	size_t nr;
++};
++
++static void symsrc__add_strtab(struct symsrc *ss, u32 sh_link, struct symsrc_strtabs *st)
++{
++	Elf_Scn *sec;
++	GElf_Shdr shdr;
++	Elf_Data *data;
++
++	if (st->nr >= ARRAY_SIZE(st->tables))
++		return;
++
++	sec = elf_getscn(ss->elf, sh_link);
++	if (!sec || !gelf_getshdr(sec, &shdr) ||
++	    shdr.sh_type != SHT_STRTAB || (shdr.sh_flags & SHF_COMPRESSED))
++		return;
++
++	for (size_t i = 0; i < st->nr; i++) {
++		if (st->tables[i].offset == shdr.sh_offset)
++			return;
++	}
++
++	data = elf_getdata(sec, NULL);
++	if (!data || !data->d_buf || !data->d_size)
++		return;
++
++	st->tables[st->nr++] = (struct symsrc_strtab) {
++		.offset = shdr.sh_offset,
++		.size   = data->d_size,
++		.buf    = data->d_buf,
++	};
++}
++
++static void symsrc__collect_strtabs(struct symsrc *ss, struct symsrc_strtabs *st)
++{
++	st->nr = 0;
++	if (ss->symtab)
++		symsrc__add_strtab(ss, ss->symshdr.sh_link, st);
++	if (ss->dynsym)
++		symsrc__add_strtab(ss, ss->dynshdr.sh_link, st);
++}
++
++static const char *symsrc_strtabs__name(const struct symsrc_strtabs *st, u64 off)
++{
++	for (size_t i = 0; i < st->nr; i++) {
++		const struct symsrc_strtab *t = &st->tables[i];
++
++		if (off >= t->offset && off - t->offset < t->size) {
++			size_t pos = off - t->offset;
++
++			if (memchr(t->buf + pos, '\0', t->size - pos))
++				return t->buf + pos;
++			return NULL;
++		}
++	}
++	return NULL;
++}
++
++static int load_lazy_sym_from_strtabs(struct dso *dso, int fd,
++				      const struct symsrc_strtabs *st,
++				      struct symbol *sym)
++{
++	const char *raw;
++
++	if (!symbol__needs_lazy_name(sym))
++		return 0;
++
++	raw = symsrc_strtabs__name(st, sym->name_off);
++	if (raw)
++		return load_raw_symbol_name(dso, sym, raw);
++
++	return read_symbol_names_unbuffered(dso, fd, &sym, 1);
++}
++
++static bool lazy_syms_identical_raw_name(const struct symsrc_strtabs *st,
++					 const struct symbol *a,
++					 const struct symbol *b)
++{
++	const char *raw_a, *raw_b;
++
++	if (!symbol__needs_lazy_name(a) || !symbol__needs_lazy_name(b))
++		return false;
++	if (a->end != b->end ||
++	    symbol__type(a) != symbol__type(b) ||
++	    symbol__binding(a) != symbol__binding(b) ||
++	    a->arch_sym != b->arch_sym)
++		return false;
++
++	raw_a = symsrc_strtabs__name(st, a->name_off);
++	raw_b = symsrc_strtabs__name(st, b->name_off);
++	return raw_a && raw_b && strcmp(raw_a, raw_b) == 0;
++}
++
++static bool group_has_ifunc(struct symbol **syms, unsigned int start, unsigned int end)
++{
++	for (unsigned int k = start; k < end; k++) {
++		if (symbol__type(syms[k]) == STT_GNU_IFUNC)
++			return true;
++	}
++	return false;
++}
++
++static bool group_contains_identical_lazy(const struct symsrc_strtabs *st,
++					struct symbol **syms,
++					unsigned int start, unsigned int end,
++					const struct symbol *sym)
++{
++	for (unsigned int p = start; p < end; p++) {
++		if (lazy_syms_identical_raw_name(st, syms[p], sym))
++			return true;
++	}
++	return false;
 +}
 +
  /*
-- * A name that cannot be read becomes "[unknown]". The file name is built
-- * again and opened in perf's mount namespace, so lazy names must only be
-- * created for a symbol table file that perf opened there by that name.
-+ * A name that cannot be read becomes "[unknown]". For ELF DSOs loaded via
-+ * symsrc__init(), reuse the cached symtab path and verify via fstat() that the
-+ * reopened file is still the same regular file (matching st_dev and st_ino)
-+ * opened at load time, avoiding both per-lookup debuglink ELF re-parsing and
-+ * path-replacement hazards (such as symlinks or FIFOs).
+- * symbols__fixup_duplicate() compares the names of symbols at the same
+- * address only when their size, type and binding tie. Load those names.
++ * Deduplicate identical lazy symbols appearing in both .symtab and .dynsym
++ * directly from the in-memory ELF string tables without demangling or forcing
++ * their names resident, and load names from memory only for distinct aliases
++ * whose size, type, and binding tie in symbols__fixup_duplicate().
   */
- void dso__load_symbol_names(struct dso *dso, struct symbol **syms, size_t nr)
+-static int dso__load_alias_names(struct dso *dso, int fd)
++static int dso__load_alias_names(struct dso *dso, int fd,
++				 const struct symsrc_strtabs *st)
  {
--	char *filename;
--	bool decomp;
-+	const struct dso_lazy_symtab *lazy_symtab = dso__lazy_symtab(dso);
-+	char *filename = NULL;
-+	bool decomp = false;
- 	int fd = -1;
- 	size_t i;
+ 	struct symbols *symbols = dso__symbols(dso);
+-	unsigned int i, end, a, b;
++	unsigned int i, end, write_idx = 0;
+ 	int err = 0;
  
-@@ -1700,9 +1761,13 @@ void dso__load_symbol_names(struct dso *dso, struct symbol **syms, size_t nr)
- 	if (i == nr)
- 		return;
- 
--	filename = dso__get_filename(dso, "", &decomp, dso__symtab_type(dso));
--	if (filename)
--		fd = open(filename, O_RDONLY | O_CLOEXEC);
-+	if (lazy_symtab) {
-+		fd = open_validated_symtab(lazy_symtab->path, lazy_symtab);
-+	} else {
-+		filename = dso__get_filename(dso, "", &decomp, dso__symtab_type(dso));
-+		if (filename)
-+			fd = open_validated_symtab(filename, NULL);
-+	}
- 	if (fd >= 0) {
- 		read_symbol_names(dso, fd, syms, nr);
- 		close(fd);
-@@ -1775,7 +1840,7 @@ static bool dso__can_reopen_symtab(struct dso *dso, struct symsrc *ss)
- {
- 	struct nsinfo *nsi = dso__nsinfo(dso);
- 
--	if (ss->chroot)
-+	if (ss->chroot || !ss->stat_valid || !ss->name)
- 		return false;
- 	return (ss->type == DSO_BINARY_TYPE__BUILD_ID_CACHE ||
- 		ss->type == DSO_BINARY_TYPE__BUILD_ID_CACHE_DEBUGINFO ||
-@@ -1853,7 +1918,8 @@ dso__load_sym_internal(struct dso *dso, struct map *map, struct symsrc *syms_ss,
- 
- 	/* Names are read with pread(), so the string table must be stored as is. */
- 	if (lazy_allowed && gelf_getshdr(sec, &strshdr) &&
--	    strshdr.sh_type == SHT_STRTAB && !(strshdr.sh_flags & SHF_COMPRESSED))
-+	    strshdr.sh_type == SHT_STRTAB && !(strshdr.sh_flags & SHF_COMPRESSED) &&
-+	    dso__set_lazy_symtab(dso, syms_ss->name, syms_ss->dev, syms_ss->ino) == 0)
- 		lazy_names = true;
- 
- 	sec_strndx = elf_getscn(runtime_ss->elf, runtime_ss->ehdr.e_shstrndx);
-@@ -2128,6 +2194,8 @@ dso__load_sym_internal(struct dso *dso, struct map *map, struct symsrc *syms_ss,
- 		dso__set_lazy_names(dso, DSO_LAZY_NAMES__PENDING);
- 		pr_debug2("%s: %d %s symbols with lazy names\n", dso__long_name(dso),
- 			  nr_lazy, dynsym ? ".dynsym" : ".symtab");
-+	} else if (dso__lazy_names(dso) != DSO_LAZY_NAMES__PENDING) {
-+		dso__free_lazy_symtab(dso);
+ 	symbols__sort_read_lock(symbols);
+-	for (i = 0; i < symbols->cnt && !err; i = end) {
++	up_read(&symbols->lock);
++
++	down_write(&symbols->lock);
++	for (i = 0; i < symbols->cnt; i = end) {
++		unsigned int group_start = write_idx;
++		bool has_ifunc;
++
+ 		for (end = i + 1; end < symbols->cnt &&
+ 		     symbols->symbols[end]->start == symbols->symbols[i]->start; end++)
+ 			;
+-		for (a = i; a < end && !err; a++) {
+-			for (b = a + 1; b < end && !err; b++) {
+-				struct symbol *pair[2] = {
+-					symbols->symbols[a], symbols->symbols[b]
+-				};
+-
+-				if (symbol__choice_needs_names(pair[0], pair[1]))
+-					err = read_symbol_names(dso, fd, pair, 2);
++
++		if (end - i == 1 || err) {
++			for (unsigned int k = i; k < end; k++)
++				symbols->symbols[write_idx++] = symbols->symbols[k];
++			continue;
++		}
++
++		/*
++		 * Drop exact duplicates (e.g. an exported symbol present in
++		 * both .symtab and .dynsym with identical attributes and raw
++		 * name) so the surviving symbol stays lazy. Skip groups
++		 * containing an STT_GNU_IFUNC symbol because duplicate
++		 * selection order determines ifunc_alias propagation.
++		 */
++		has_ifunc = group_has_ifunc(symbols->symbols, i, end);
++		for (unsigned int k = i; k < end; k++) {
++			struct symbol *sym = symbols->symbols[k];
++
++			if (!has_ifunc &&
++			    group_contains_identical_lazy(st, symbols->symbols,
++							  group_start, write_idx, sym))
++				symbol__delete(sym);
++			else
++				symbols->symbols[write_idx++] = sym;
++		}
++
++		/* Load names for any remaining aliases that tie on attributes. */
++		for (unsigned int a = group_start; a < write_idx && !err; a++) {
++			for (unsigned int b = a + 1; b < write_idx && !err; b++) {
++				if (!symbol__choice_needs_names(symbols->symbols[a],
++								symbols->symbols[b]))
++					continue;
++				err = load_lazy_sym_from_strtabs(dso, fd, st, symbols->symbols[a]);
++				if (!err)
++					err = load_lazy_sym_from_strtabs(dso, fd, st,
++									 symbols->symbols[b]);
+ 			}
+ 		}
  	}
- 	return nr;
- out_elf_end:
-@@ -2136,6 +2204,8 @@ dso__load_sym_internal(struct dso *dso, struct map *map, struct symsrc *syms_ss,
- 	/* The symbols inserted before the error stay in the DSO. */
- 	if (nr_lazy)
- 		dso__set_lazy_names(dso, DSO_LAZY_NAMES__PENDING);
-+	else if (dso__lazy_names(dso) != DSO_LAZY_NAMES__PENDING)
-+		dso__free_lazy_symtab(dso);
- 	return -1;
+-	up_read(&symbols->lock);
++
++	if (write_idx < symbols->cnt) {
++		symbols->cnt = write_idx;
++		symbols->sorted_cnt = write_idx;
++		symbols->sorted_tail_cnt = 0;
++		zfree(&symbols->symbols_by_name);
++	}
++	up_write(&symbols->lock);
+ 	return err;
  }
  
-diff --git a/tools/perf/util/symbol.c b/tools/perf/util/symbol.c
-index d468daf50ef2..209a3e072b4a 100644
---- a/tools/perf/util/symbol.c
-+++ b/tools/perf/util/symbol.c
-@@ -1317,6 +1317,7 @@ struct symbols *dso__named_symbols(struct dso *dso)
- 			up_read(&symbols->lock);
- 		}
- 		dso__set_lazy_names(dso, DSO_LAZY_NAMES__EAGER);
-+		dso__free_lazy_symtab(dso);
- 		mutex_unlock(dso__lock(dso));
+ /* PLT synthesis names IRELATIVE slots after IFUNC symbols. Load those names. */
+-static int dso__load_ifunc_names(struct dso *dso, int fd)
++static int dso__load_ifunc_names(struct dso *dso, int fd,
++				 const struct symsrc_strtabs *st)
+ {
+ 	struct symbols *symbols = dso__symbols(dso);
+ 	int err = 0;
+@@ -1824,7 +2102,7 @@ static int dso__load_ifunc_names(struct dso *dso, int fd)
+ 		struct symbol *pos = symbols->symbols[i];
+ 
+ 		if (symbol__type(pos) == STT_GNU_IFUNC || symbol__ifunc_alias(pos))
+-			err = read_symbol_names(dso, fd, &pos, 1);
++			err = load_lazy_sym_from_strtabs(dso, fd, st, pos);
  	}
- 	return symbols;
-diff --git a/tools/perf/util/symsrc.h b/tools/perf/util/symsrc.h
-index 94f51dfaef64..22889e3f7080 100644
---- a/tools/perf/util/symsrc.h
-+++ b/tools/perf/util/symsrc.h
-@@ -4,6 +4,7 @@
+ 	up_read(&symbols->lock);
+ 	return err;
+@@ -2276,12 +2554,19 @@ int dso__load_sym(struct dso *dso, struct map *map, struct symsrc *syms_ss,
+ 		bool lazy = (dso__lazy_names(dso) == DSO_LAZY_NAMES__PENDING);
  
- #include <stdbool.h>
- #include <stddef.h>
-+#include <sys/types.h>
- #include "dso.h"
- 
- #ifdef HAVE_LIBELF_SUPPORT
-@@ -37,6 +38,9 @@ struct symsrc {
- 
- 	bool		     adjust_symbols;
- 	bool		     is_64_bit;
-+	bool		     stat_valid;
-+	dev_t		     dev;
-+	ino_t		     ino;
- #endif
- };
- 
+ 		symbols__fixup_end(dso__symbols(dso), false);
+-		if (lazy && !symbol_conf.allow_aliases &&
+-		    dso__load_alias_names(dso, syms_ss->fd))
+-			return -1;
+-		symbols__fixup_duplicate(dso__symbols(dso));
+-		if (lazy && dso__load_ifunc_names(dso, syms_ss->fd))
+-			return -1;
++		if (lazy) {
++			struct symsrc_strtabs strtabs = {};
++
++			symsrc__collect_strtabs(syms_ss, &strtabs);
++			if (!symbol_conf.allow_aliases &&
++			    dso__load_alias_names(dso, syms_ss->fd, &strtabs))
++				return -1;
++			symbols__fixup_duplicate(dso__symbols(dso));
++			if (dso__load_ifunc_names(dso, syms_ss->fd, &strtabs))
++				return -1;
++		} else {
++			symbols__fixup_duplicate(dso__symbols(dso));
++		}
+ 		if (kmap) {
+ 			/*
+ 			 * We need to fixup this here too because we create new
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
