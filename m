@@ -1,102 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797283949;
-	b=ivMt9nOCCpc5RQoQSyEH8pORwlqsQYrRPnqldC6Fbp0zFhbmZp2sOnqX5DPWS0p1MQW1
-	 CdxFel/wj6+Cl9FhKm7XM5NigBRlcGmrHlq7IAxn2HaEoC2tqm8fLpjK+5WAlq0Z1PFwv
-	 996XIGvJnsY92aVJSuGE1fjQ5EOrwuKtI8RGKFjLgaR46yFEobqLgVfL9jfCdfRDrzDR+
-	 ifneFvfdexLekSHIvuLd3o1//zSNGs/AVLyvxDk/+u6PVW6zz+ztn/TZn9xiogYOL+cr0
-	 TflfSG8YwgdfBLWeH3QEDGEDK0XvT/oFM73Zgp75M4+fc6SjBcC4Z8PlagJVhDHIRKQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283949;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797285291;
+	b=YXUCuXzK1jgZACh6XsiZud9aGk4OmrCGy7zIFzkJg8TuhLaeTrJpvS9w00JeJp5bD8FQ
+	 ZawY8bsorYQlX58LNAgXuFlpukuG0B0J89crcxz/BL5sL1HtNlGGPz5UTVWxDo12k6Q1K
+	 7Wg7fjzbTLeuTnNNK2SlGaFryZVWyhEbozgrUHb/gUL7ckiQ4vs0/u2PuoIPk8yF6DrEW
+	 DtL1N/MX8y60a2LwaOYZwtGjqH2DGk8/IHUhHaRRTj24Cgb1u/hBHt8JTNLUfInsNjwpP
+	 7TLu3ZtK5TYOlWBzQAIPe0Ra4EbibS0fNDQs4rn2Ay3n61b/9aEykfBS9krIzYNzVrQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797285291;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Q9zwPd1MZ+cagm6BdwB+Aurmp6NU4gxHFDf0LHZVWEU=;
-	b=QTheRglRv4J2fl1DiCoN0GY6Jj3vPRUGjd1ZbVl5TUSQJFfVCPvW5jbjr32Cpzj+PgJf
-	 Ys2I+hU3bDo/yJQzSIvoWbrqd4nXe/5UceKNguRVZXO+lX6gmWI96tt/ZmWqj1SDGXNmy
-	 XDEFoRIZrM0+NU3OoY2z3Qbi5oAvnVLzFI9c3XTg/0ds6+mDpIznfC0Wwpde2ReDwZRq4
-	 mQuGVG/3GFGkkoJ/rW/UxGpWE+VTesDhVzBhIIHFwyeToJY++seTBwE5icyUTZdSL2N77
-	 sR0A5jQmHzjhsGFGOx6IwpiAqQ0q9ePGVsLK98R+eaJEyV6tSm58ovm80BursWGXFiw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=znU5bF0v;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=bQtdtRYOaCplSlCRbGIT8g7Y3BX/NrM7vlcNG0G2JLA=;
+	b=rGJ+R8tkLmHFzVvKwCKhDUeGEnol3lpE//3PVfqgvQ2ynzq/Xs6Q3qNOpGj9Q5knUUkx
+	 WsPTXzlbQd4qxy12V4tF1ZLmtOylVAKwjbUT/3m15iVOfGuKMMyEOyBRTGMwjEWNAteMW
+	 U5V2B/eaNJgT2f6rsDoFF3Fbl0Dl8N/CjHgOCcwY3sx0gzRwzrWPPFRbNZOwfNKyfAaLa
+	 QN3WZH4G+s6RXBW1F0RDSyC2EQbr6IC1irsOb00hEszJ/flhVHSwQ+R7eX7BlaH+K+gGF
+	 Satj9/B0Rx7tEX4M8PyWg4vvhmMa+zChYpBWg3DjgojCWR/Ha6XXXTdUifYKoU0/2MQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gres4yKO;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07968606A31D
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 21:32:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07968606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEE8A606A326
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 21:54:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEE8A606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=znU5bF0v
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so338724f8f.0
-        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 13:32:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797283947; cv=none;
-        d=google.com; s=arc-20260327;
-        b=O00yItOmqbU3opkodcGYUIA+ZdNoajylsSQJHo+x/Ft+1qhp64ecjmmdQc/d9r3mml
-         EquJuLnJE1/JGgUoTadiCmvsMkapQsC430SbaMT1tYvPA3zz3g2VusPNf9adzxk4J/2w
-         YYySGLfGoAiZNRIVRxqBQXiTJQKCfBMdVzJUathuXPHIZ+EtwWxiis4t5zN14wGzRAdF
-         n7xfcMtg/3ZjAqHj72qEcyXVhIkS6eq2cefeRl6R6jGTH78N09Kv3OYOYM1XZULKGa0C
-         ElAkDDUaaWcF035DS9g5DHCkDyglrzKVXIzrqdWIutKyq8soaLA4/CB2Wh7K/f3xhNqe
-         eALQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Q9zwPd1MZ+cagm6BdwB+Aurmp6NU4gxHFDf0LHZVWEU=;
-        fh=3RmIqJDSVEtZLnQ3JxB3zeOhuEA1c6iG5SoGoj19oo8=;
-        b=WjSy1OvbArDY68INEVhi60n08yXLA82t0IloZFX+WJFGaOAHcubDPhGTP4SB/9yXYO
-         ZuHnQHLMfS6Hx97fhbRuGLYPFGUh2ivvOeFxaObeVQlFnsHLn1i43MKBOcD36IJZ3bjV
-         tF4aEP6N8gECqVofqUaojiHvChTQUF/+18P0cCyPN9DYXIrRlogMp/c19jPdM/ORbKA8
-         mZcmmBmQxgm19IKsQaajuZMFkc1UEfYIR3hbcQEbZIZ+aioavgryCsNI2mac4W/YmnQ0
-         +WZPuWHseTBRRQQfHXNANFqsCXn3ayQ9iyCLq1+KogjwzWgWx9CV/85HHeWAwSIQXJx/
-         xyWw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gres4yKO
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso13492eec.1
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 13:54:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797283947; x=1797888747; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Q9zwPd1MZ+cagm6BdwB+Aurmp6NU4gxHFDf0LHZVWEU=;
-        b=znU5bF0vGOcw25g8FCQlIEd/EVfomO0dkWm3z2C9bmopIiZKcjImcJcnCHgXtr2y8w
-         M5p6R/Ns43oAK/F/fgGo3Ja2WUjxOsJA2sTZMFkH+v2iAXzI2TTVjC4YQLIYHZZvMckT
-         kldZb+tDHQ+8j4rhsAgACNiiVBvHhKz6LZ//jlzJ8V7Q2XhWBIWcTpZIP+cM2lEi9Det
-         Pa0ZVh7VC3HL0q+lcotRyXAaJAxhqF5PnVqhsdC2hcPm7fljz4AC4PRZdWRNj973u01X
-         KKrN5jtwFJGtu0ITFpNjvjmnkzQMd8hRZRiE8xQruC36AiQDi37qUnlUV27tjti6xsl3
-         HrGg==
+        d=google.com; s=20260707; t=1797285290; x=1797890090; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bQtdtRYOaCplSlCRbGIT8g7Y3BX/NrM7vlcNG0G2JLA=;
+        b=gres4yKOeMYG6pPVAbJkHVcvkJpvb29hXcacbgtBiEIAj4OZj7UWeMJ3wRyuUS2BEf
+         uQKkFdo0eLUTytntw+NgcCXUx063wJXuQtzPF31DY6Vp687bcoJDTq+M/1+p99PfHJDR
+         o3j8MssYDY/wsLChGpwPzn6hY/MPzKb8TAKILOhoqj/3psc/1g4tLJ0WawvejpNrueIY
+         s+yFSo13X/G0DKvZcpbu49ucCOeJz6CNqhzEhLoguAvWQczmG6lOuEjQqd9hqwczJZ1D
+         bcneBBAB7yeGqU/zPwa0rcKBIBfeA7vD0drJsvI8XzWi06Iohn5VFJx2GMNxZmDG8QPX
+         Q7Mg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797283947; x=1797888747;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797285290; x=1797890090;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Q9zwPd1MZ+cagm6BdwB+Aurmp6NU4gxHFDf0LHZVWEU=;
-        b=etsU9a/npBbcDq4u6OZSu5Nw3T4YEJ9uUWqqIoJtiUSDLeEwGTgkZHhHqwmWKv2ChW
-         e6W3NORYqNCRW4d3fFSt3HkZDBSoVvfhdIOpxrZsLj36TCpmKO6dG2c1A32VRCG5PHmZ
-         e9qEWsyHVmLSBnkwaP5mAUCjq+nPCZzdCEmaOh6BrKpRQF6zZr9xs4qPfS8Z49W+hEJL
-         i+6o7vZI60CGLWu8NJrzVfxA9wSIksOZekQpkdBxkvmPsCgcZJh/z5rGi1vC7439R1Ni
-         lSxj3Y/rYabE8I4AT/x+zYtqPRH7aFQ6xO5GHLZeL/dAqpBUlcQCgktnHGauEGrBJeEQ
-         xrgw==
-X-Forwarded-Encrypted: i=1; AL+hErH8sFTCKjVgekXlZ6P9ixk5D91ePCDYDTDCCQYSEaDHeIUAzh2D4gdixR41SMXE5w9HKOQYSm2yBBswSWLwpto5@vger.kernel.org
-X-Gm-Message-State: AB4q+uHoDKfursTvAL2oZxnn+Qh6XXJ9JYukzpx2iJwq9zeYGJ9KmrUl
-	F1a264DhXaPaApuUvWOsXaRddfLSrjQE5mCFasPHfIh8oqHPh9BOfb+vVanmiy4VonmZeYtqkEQ
-	T7oRcCbVzoCV5dIVUezi9alQiFNsYvXenaA==
-X-Gm-Gg: AZFdTZcwpCWBOW0GTEJz8/dRl+ndeFjJ0vjehdtjT509dKkYnH5g9KQ1IPLE/UUGamW
-	y46ZnTnfb8OBN1Xyva0DJdQ2JacBVkh7ZOPxUXVNfXfS0PSsXWQIwEGjszJpvSlYXCUUNTeqcwU
-	haU0Xf/faoJIoFzlsTHWY6wqk6eIds+ZideZqqaSzJmclyxjCWLzwI5spXHf5b1poL1zvaj2uPE
-	lWndJHn7BGD2++GwOqHtpiX6otElp9rptMF1SeZ9u6l8BZ0dLMg6eyryU0ntoB70t67zah43Y+K
-	kxPNwevZPa241n+3QtFmJW0zj6t6V4hGxk4/EiwMOccXb3ODjTW9esML1xugSmCCExz8paXRPLz
-	mTRWNfRm5qTNIJKO6eBAiVXrpB9Fdfv4T0BbXwpE5oq0WY0I5uCJ72KcCV6vcdk/we1uOV5VvH8
-	xRmKbl7NLCyeld16WismfZ535PhLHSwojH83yXIlcG8ZJQDkcszS3QmeGnE/btxesjhG4UlKXi/
-	/2d
-X-Received: by 2002:adf:e98a:0:b0:4e9:211:4f3e with SMTP id
- ffacd0b85a97d-4e90946cde2mr287019f8f.5.1797283947169; Mon, 14 Dec 2026
- 13:32:27 -0800 (PST)
+        bh=bQtdtRYOaCplSlCRbGIT8g7Y3BX/NrM7vlcNG0G2JLA=;
+        b=XrZ+wyvy5nN5T5WYFQ6flIlJikk+GRGkkSde4mnAAP1H8B4/nYRV8pE1S+iq3EvRbD
+         8/jZO98b0HeJk9VfPRPBhqqaWbuTt6z/Y2sxqddPFECjP3RHYaqTsKLNmZDn/uCqRquY
+         Xv5VOVK7jnPisqwZb3XLvlEEEnw3WETg0B8y09p3rUOhonTFoNUcOpksDmvMQ2TUbced
+         TLot5aoHjM3I3YFzNmp7LnyoGewu3d3ISdAoRkojrNIeQhw0GUNiiGOq4yen4dzj6y4v
+         uDmE79yAyHAsNAPEJBRrNluC9ca97DMLtM9oL95CNJmw5JMRAVuxUEYFm95uGBmavhP2
+         AxCw==
+X-Forwarded-Encrypted: i=1; AL+hErE2rCQMEtGqB252EDJzow4L+PfQ7M0pj9axARmkMxbAn1SoB3WWyUYZH7vrdb/agaEkI2I9PxNhl0VgsgLe8CYF@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpjAeQB9wYVtIwKQGqp/LONvn0l2USZK0Moox6OPTaqLAYHIvG
+	os/de/e8fADKudoe6QkOtY/wwmjtqoMLf8TEpBFm5JT3/0NGMrGl4UOy3jOFDUibwkIkLk9gHaK
+	1zDHg6KU2tg==
+X-Received: from dybpn10.prod.google.com ([2002:a05:7301:438a:b0:369:fbca:f649])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:a144:b0:386:e571:4bb4
+ with SMTP id 5a478bee46e88-38a40b2cc54mr45920eec.13.1797285289433; Mon, 14
+ Dec 2026 13:54:49 -0800 (PST)
+Date: Mon, 14 Dec 2026 13:54:42 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -105,105 +75,201 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261201230247.73877-1-andrii@kernel.org> <20261201230247.73877-2-andrii@kernel.org>
- <ax7K9P47YsNEPQaO@willie-the-truck>
-In-Reply-To: <ax7K9P47YsNEPQaO@willie-the-truck>
-From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Date: Mon, 14 Dec 2026 13:32:15 -0800
-X-Gm-Features: Aa3M54qgRx3x5jxbPKH7iZA31EETa1mY7EnUPx2tsvIlu601u1-6a88zc7Zq3PQ
-Message-ID: <CAEf4BzYKO7VrOWs1r5EW0qqxaaThBihhK+9-KZ9Ge_itRJyosw@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v3 1/3] arm64: perf: Don't report the caller
- twice in caller-regs callchains
-To: Will Deacon <will@kernel.org>
-Cc: Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, catalin.marinas@arm.com, 
-	mark.rutland@arm.com, linux-perf-users@vger.kernel.org, peterz@infradead.org, 
-	jolsa@kernel.org, rostedt@goodmis.org, Alexei Starovoitov <ast@kernel.org>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214215445.1896086-1-irogers@google.com>
+Subject: [PATCH v4 0/3] perf pmu: Add tool-provided NVMe PMU
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>
+Cc: Christoph Hellwig <hch@infradead.org>, Daniel Wagner <dwagner@suse.de>, Yuzhuo Jing <yuzhuo@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Tomas Glozar <tglozar@redhat.com>, Michael Jeanson <mjeanson@efficios.com>, 
+	Dmitrii Dolgov <9erthalion6@gmail.com>, Alexandre Chartre <alexandre.chartre@oracle.com>, 
+	Leo Yan <leo.yan@arm.com>, German Gomez <german.gomez@arm.com>, 
+	Anubhav Shelat <ashelat@redhat.com>, linux-perf-users@vger.kernel.org, 
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 13, 2026 at 8:42=E2=80=AFAM Will Deacon <will@kernel.org> wrote=
-:
->
-> On Tue, Dec 01, 2026 at 03:02:45PM -0800, Andrii Nakryiko wrote:
-> > perf_arch_fetch_caller_regs() sets regs->pc to the return address of
-> > the function it is used in (CALLER_ADDR0) and points regs->regs[29] at
-> > that function's own frame record, whose saved LR is that same return
-> > address. The arm64 unwinder reports regs->pc and then unwinds from the
-> > frame record at x29, so the caller shows up twice at the top of every
-> > kernel callchain built from perf_fetch_caller_regs(): tracepoint
-> > events, software events emitted by __perf_sw_event_sched()
-> > (context-switches, cgroup-switches, cpu-migrations), and
-> > bpf_get_stack() and bpf_get_stackid() in tracepoint, raw tracepoint,
-> > tp_btf and fentry/fexit programs. E.g., for a tracepoint program
-> > attached to sched_process_fork:
-> >
-> >   __traceiter_sched_process_fork+0x44
-> >   __traceiter_sched_process_fork+0x44
-> >   kernel_clone+0x250
-> >   ...
-> >
-> > x86 tells such regs apart in perf_callchain_kernel() with
-> > perf_hw_regs(): perf_arch_fetch_caller_regs() sets regs->flags to 0,
-> > while hardware-saved RFLAGS always has X86_EFLAGS_FIXED set, and
-> > regs->ip is not reported for regs that fail the check.
-> >
-> > Mark these regs on arm64 by setting pstate to PSR_MODE_EL1t, which
-> > exceptions taken from the kernel never have (the kernel runs in EL1h,
-> > or EL2h with VHE). For regs with that mode, kunwind_stack_walk() steps
-> > to the frame record at x29 before reporting anything, so the unwind
-> > starts from the LR saved there and regs->pc is not reported.
-> >
-> > regs->pstate of software events emitted by __perf_sw_event_sched(),
-> > which BPF perf_event programs see in bpf_perf_event_data::regs, changes
-> > from PSR_MODE_EL1h to PSR_MODE_EL1t.
-> >
-> > x86 had the same duplicate entry, fixed by commit 6d08340d1e35
-> > ("Revert "perf/x86: Always store regs->ip in perf_callchain_kernel()"")=
-.
-> >
-> > Fixes: 5b09a094f2fb ("arm64: perf: Fix callchain parse error with kerne=
-l tracepoint events")
-> > Suggested-by: Alexei Starovoitov <ast@kernel.org>
-> > Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
-> > ---
-> >  arch/arm64/include/asm/perf_event.h | 3 ++-
-> >  arch/arm64/kernel/stacktrace.c      | 6 ++++++
-> >  2 files changed, 8 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/arch/arm64/include/asm/perf_event.h b/arch/arm64/include/a=
-sm/perf_event.h
-> > index ee45b4e77347..7c5ab65d0590 100644
-> > --- a/arch/arm64/include/asm/perf_event.h
-> > +++ b/arch/arm64/include/asm/perf_event.h
-> > @@ -13,11 +13,12 @@
-> >  #define perf_arch_bpf_user_pt_regs(regs) &regs->user_regs
-> >  #endif
-> >
-> > +/* PSR_MODE_EL1t marks these regs for kunwind_stack_walk() */
-> >  #define perf_arch_fetch_caller_regs(regs, __ip) { \
-> >       (regs)->pc =3D (__ip);    \
-> >       (regs)->regs[29] =3D (unsigned long) __builtin_frame_address(0); =
-\
-> >       (regs)->sp =3D current_stack_pointer; \
-> > -     (regs)->pstate =3D PSR_MODE_EL1h; \
-> > +     (regs)->pstate =3D PSR_MODE_EL1t; \
-> >  }
->
-> Sorry, but I strongly oppose this hack. There is architectural significan=
-ce
-> to EL1h vs EL1t and it's likely to matter soon:
->
-> https://lore.kernel.org/linux-arm-kernel/20260918161407.2300-21-will@kern=
-el.org/
->
-> As I said before [1], the unwinder is fine here. Fix perf.
+This series adds a tool-provided PMU for NVMe controllers using libnvme,
+following the same pattern as the existing tool, hwmon, and drm PMUs.
+Each discovered controller is exposed as an 'nvme_<ctrl>' PMU (with
+alias '<ctrl>', e.g. 'nvme_nvme0' and 'nvme0') providing events from
+standard NVMe log pages: SMART / Health Information, Endurance Group
+Information, Flexible Data Placement (FDP) Statistics, Error
+Information, and Zoned Namespaces (ZNS) Changed Zones.
 
-ok, sent v4, let's see what perf folks think
+v3 received no further reviewer comments and appeared ready to merge
+aside from a few Sashiko review items and minor context drift in
+tools/perf/tests/Build; v4 rebases cleanly onto perf-tools-next and
+folds in those minor fixes.
 
->
-> Will
->
-> [1] https://lore.kernel.org/linux-arm-kernel/avxJjTWOp250aDYC@willie-the-=
-truck/
+Motivation / Use Cases
+======================
+While standalone tools such as nvme-cli can dump individual log pages on
+demand, exposing NVMe controller log metrics as a perf tool PMU allows
+storage metrics (host/media bytes written, write amplification and FDP
+efficiency, read/write command counts, controller busy time, error
+counters, and device temperature) to be sampled on a unified timeline
+alongside CPU hardware counters, kernel/block events, uncore counters,
+and hwmon/drm sensors in 'perf stat' (including interval mode '-I', CSV
+'-x', JSON '-j', and perf metric formulas), without custom wrapper
+scripts. Discovery and log-page probing are gated behind
+PERF_TOOL_PMU_TYPE_NVME_MASK so commands that do not request NVMe events
+incur zero overhead.
+
+Example Output
+==============
+Listing available NVMe events (unsupported log pages on the controller
+are marked deprecated and hidden from default 'perf list'):
+
+ $ perf list nvme
+
+ List of pre-defined events (to be used in -e or -M):
+
+ nvme:
+   smart_crit_comp_time
+        [Critical composite temperature time. Unit: nvme_nvme0]
+   smart_ctrl_busy_time
+        [Controller busy time. Unit: nvme_nvme0]
+   smart_data_units_read
+        [Data units read (in 1000s of 512-byte units). Unit: nvme_nvme0]
+   smart_data_units_written
+        [Data units written (in 1000s of 512-byte units). Unit: nvme_nvme0]
+   smart_host_read_commands
+        [Host read commands. Unit: nvme_nvme0]
+   smart_host_write_commands
+        [Host write commands. Unit: nvme_nvme0]
+   smart_media_errors
+        [Media errors. Unit: nvme_nvme0]
+   smart_num_err_log_entries
+        [Number of error log entries. Unit: nvme_nvme0]
+   smart_power_cycles
+        [Power cycles. Unit: nvme_nvme0]
+   smart_power_on_hours
+        [Power on hours. Unit: nvme_nvme0]
+   smart_temperature
+        [Temperature. Unit: nvme_nvme0]
+   smart_unsafe_shutdowns
+        [Unsafe shutdowns. Unit: nvme_nvme0]
+   smart_warning_temp_time
+        [Warning temperature time. Unit: nvme_nvme0]
+
+ $ perf list --details nvme_nvme0/smart_temperature/
+
+ List of pre-defined events (to be used in -e or -M):
+
+ nvme:
+   smart_temperature
+        [Temperature. Unit: nvme_nvme0]
+     nvme_nvme0/config=0x20001/
+
+Interval 'perf stat' output (captured with mocked libnvme SMART log
+responses on /dev/nvme0):
+
+ $ perf stat -a -I 500 -e smart_temperature,smart_data_units_read,\
+   smart_data_units_written,smart_host_read_commands,\
+   smart_host_write_commands -- sleep 1
+ #           time             counts unit events
+      0.500432960                311 K    smart_temperature
+      0.500432960         36,864,000 B    smart_data_units_read
+      0.500432960         12,288,000 B    smart_data_units_written
+      0.500432960                900      smart_host_read_commands
+      0.500432960                270      smart_host_write_commands
+      1.001068028                311 K    smart_temperature
+      1.001068028         36,864,000 B    smart_data_units_read
+      1.001068028         12,288,000 B    smart_data_units_written
+      1.001068028                900      smart_host_read_commands
+      1.001068028                270      smart_host_write_commands
+
+Changes in v4:
+- Rebase cleanly onto perf-tools-next (resolving context drift in
+  tools/perf/tests/Build).
+- Address Sashiko feedback on v3:
+  - Handle evsel__is_nvme() in evsel__enable*()/evsel__disable*() so
+    PERF_EVENT_IOC_ENABLE/DISABLE ioctls are not issued on /dev/nvmeX
+    fds, and avoid treating NVMe fds as perf_event_open group leaders or
+    setting PERF_FORMAT_GROUP on non-NVMe members in mixed groups.
+  - Preserve errno across all error paths in evsel__nvme_pmu_open() and
+    avoid setting threads->err_thread on controller-wide errors.
+  - Provide TEST_CASE_REASON("not compiled in") / TEST_SKIP stub test
+    cases when built without libnvme, and add unit test coverage for
+    open error handling, enable/disable, and mixed groups.
+
+Changes in v3:
+https://lore.kernel.org/linux-perf-users/20261113191234.2509964-1-irogers@google.com/
+- Remove accidental internal tracking tags from commit messages
+  (Christoph Hellwig).
+- Document use cases and include actual 'perf list' and 'perf stat'
+  example output in the cover letter and Patch 2 commit message, and
+  document NVMe events in Documentation/perf-list.txt (Christoph
+  Hellwig, Namhyung Kim).
+- Rely on $(FEATURE_CHECK_LDFLAGS-libnvme) from pkg-config when building
+  test-libnvme.bin instead of hardcoding -lnvme, and add test-libnvme.bin
+  to FILES in tools/build/feature/Makefile.
+- Report smart_temperature in native Kelvins ('1K') to avoid unsigned
+  uint64_t underflow on sub-zero Celsius or 0 K readings; metrics can
+  convert Kelvin to Celsius.
+- Support advertised 'config=0x...' raw encodings, 'event=<name>', and
+  standard event qualifiers ('name=', 'metric-id=', 'cpu='), and guard
+  NULL term->config when formatting parse errors.
+- Check xyarray__new() allocation failure (-ENOMEM), propagate initial
+  log read errors (-EPERM / -EOPNOTSUPP) in evsel__nvme_pmu_open(), and
+  bound incremental open error unwind by start_cpu_map_idx.
+- Use an aligned union of NVMe log structures in nvme_pmu__read_val(),
+  use valid Endurance Group ID 1 (0 is reserved in NVMe) for Endurance
+  Group and FDP logs, fix Endurance Group data/media unit scaling to
+  billions of bytes ('1000000000B') per NVMe Base Spec, wire up
+  perf_pmus__find_by_type() for NVMe PMU types, and propagate
+  nvme_pmu__check_alias() errors in perf_pmu__check_alias().
+- Expand unit tests to cover alias PMUs, 'event=', 'config=0x...',
+  'name=' qualifiers, unit/scale checks, and invalid term rejection.
+
+Changes in v2:
+https://lore.kernel.org/linux-perf-users/20260609165726.786694-1-irogers@google.com/
+- Include test-libnvme.c in test-all.c and add libnvme to
+  FEATURE_PKG_CONFIG.
+- Use get_unaligned_le*() helpers when reading NVMe log fields.
+- Move baseline initial_values xyarray from tool-owned evsel->priv into
+  struct evsel's tool union (evsel->nvme.initial_values) and free it in
+  evsel__exit().
+
+v1:
+https://lore.kernel.org/linux-perf-users/20260609070348.541964-1-irogers@google.com/
+
+Ian Rogers (3):
+  perf build: Add libnvme feature detection
+  perf pmu: Implement tool-provided NVMe PMU
+  perf tests: Add NVMe PMU event parsing test
+
+ tools/build/Makefile.feature           |   5 +-
+ tools/build/feature/Makefile           |   4 +
+ tools/build/feature/test-all.c         |   5 +
+ tools/build/feature/test-libnvme.c     |  11 +
+ tools/perf/Documentation/perf-list.txt |  10 +-
+ tools/perf/Makefile.config             |  12 +
+ tools/perf/builtin-stat.c              |   6 +-
+ tools/perf/tests/Build                 |   1 +
+ tools/perf/tests/builtin-test.c        |   1 +
+ tools/perf/tests/nvme_pmu.c            | 444 ++++++++++++++++
+ tools/perf/tests/tests.h               |   1 +
+ tools/perf/util/Build                  |   1 +
+ tools/perf/util/evsel.c                |  34 +-
+ tools/perf/util/evsel.h                |   4 +
+ tools/perf/util/nvme_pmu.c             | 693 +++++++++++++++++++++++++
+ tools/perf/util/nvme_pmu.h             | 146 ++++++
+ tools/perf/util/parse-events.c         |  10 +-
+ tools/perf/util/pmu.c                  |  17 +
+ tools/perf/util/pmu.h                  |   8 +-
+ tools/perf/util/pmus.c                 |  24 +
+ tools/perf/util/pmus.h                 |   1 +
+ 21 files changed, 1423 insertions(+), 15 deletions(-)
+ create mode 100644 tools/build/feature/test-libnvme.c
+ create mode 100644 tools/perf/tests/nvme_pmu.c
+ create mode 100644 tools/perf/util/nvme_pmu.c
+ create mode 100644 tools/perf/util/nvme_pmu.h
+
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
