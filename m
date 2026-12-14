@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797206664;
-	b=XPPhOTPosCcIaWk9bflol3rcCIKKl+zjTK39ZKVSNBA/jgNEEoadqJdQexmgrwEg/Hb8
-	 4GXuw7MhnBOagBEdyHQ908hef24eREu7avU98MhPbofR2+/UgoD5Nl2uZOaUh3R1/QoSQ
-	 I9ldtsWbf3gycxCyf52QO9s1gsS3JMCuGmtu2M5fwh0uCCBCU+wNWaGe1OI1gpmVnWZuq
-	 sd6PW5EjrtLoct25fs+msDZgltEQt7ARo3cOb+M/MtDnUYekVq+PEbQv/S/mEe2M15F6a
-	 H8bO/G4+O3+XUXoh+gveM+XLlr43FShuzusDkQlmYxpeyFVVWNgl7mo3s4138ksaa2w==
+	t=1797206668;
+	b=2ZGjNn3+gd2XSOUGrJUFEQBkj1FMsBp6IsaHhp+kShW1XAtc3JVcKprMd5GNWBhFT2do
+	 sh8bxfIrKM16ah04B7OmPy8VhfI9udPL+SFYccKzYYrMb8k+6MqAAif6FpClQ40KjjgRA
+	 OtcihglTV2/9CxuK++NR26vEbucT+UtxIlZbFbCwhlip46mv8VqN++o1KYUzbq9Be4+Pu
+	 v3r9tfzfX2CTTEAy56pcU/uD0k4fg/OrxI/x3GNrIYHboYcy3i6fzjAN3vYFUWBjpfA/S
+	 GU8N0WXkFg8sIFpEI0wCFLPIdLrW2GKmWMyRRLrRlWnQKBW/nhWxu5Kg4mi7O+AM6MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797206664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797206668;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=DaFrFlC77Us046xNmfgt6zuPfhH2YmMMntYb6A7achI=;
-	b=NXz24AVyFUI09KDwNh5RAwY4iZCNQf2Afgj2V8MaQWYGrPVSUTGiDbEASMqf/SeLP/Yt
-	 2UykQc7rKcfSOrqWlctD76SwTKSwJtQlq7I2EJY5F6ETdupAh+/hUO/cYB97WHX13nWNL
-	 uEj/IkjUQg6U45Hd/OF7PRg7VH2lGF97q+7dySUch8Qn+BPoA0qXzUdv3Ciuqo/DDgnlt
-	 /dY0YLxRU11WmDjx0JIzW5Rj7vX+28q9C90SnC3w4cCx86IXtlc57BniAw0QmaP4wcCt6
-	 uXG9JF96o6wmw3NJsT/mwZquPgiZYA7WdKCdybScvnPiAwlzMB4S8o/iAOP6EgoaLbg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=wsyq+1Cjza/6vmRLhzjCgAWjdQGhBgj8AUpuIsD97eo=;
+	b=Lfb5g7TME3ZE0dstRSflINtuqmXhwEwTekEUD27mhUjpe96sXlBWz/GI2sLd7eJEUUc4
+	 eW8n7YnF5/IMWOfVh+eCErXg3YfPBXrTQqR8uBBbPEnO2uSot05eKDIFGxkk68eW2ViXc
+	 qofmy1zvaUKU8cyrRj4jf1LzSDJ86B6i+qdZRauz9ea8UJxMreXpV1NgZ0CBjBF6pXVpw
+	 2hZHVqm1lacBeWA7HvflYR3usoaBa4RFcPX6dglYEUIwCLQVDC7CK1vlzAqNzK4qRZWBW
+	 ls55E4TusZZhCsR5sq1iwGsoPtv7d+SB5UN6eqMCwdgJE6WCCTnUBURkgbmAiarZ1Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1DY2ovG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j8rcYQ+E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE7A4606A31D;
-	Mon, 14 Dec 2026 00:04:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00EF0606A32E;
+	Mon, 14 Dec 2026 00:04:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1DY2ovG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03DDF1F00936;
-	Mon, 14 Dec 2026 00:04:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j8rcYQ+E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43E711F01566;
+	Mon, 14 Dec 2026 00:04:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797206664;
-	bh=DaFrFlC77Us046xNmfgt6zuPfhH2YmMMntYb6A7achI=;
-	h=From:To:Cc:Subject:Date;
-	b=E1DY2ovG+AuPxI2m0xW/rX0J2unQTAiWXH+RCaVl7HqVm7YPNdYErfdXYMWITfxes
-	 8aiuual73iXe4GV9DkefJi0izpjnrRFmD6WTKMu7fMgJ14KoyDAHskWZCras8GLhJl
-	 48fO4FrVNzY6TeFdqo9Hq19gikL2ksgz5r/IythTMRN5/1MTtFVh2ilQafsGjGxkni
-	 3d5tIlDrpqG3ysw0vjzhu1TrQmoMf62mssxtXYMemtGCLHSc1uWg4HzWTTJ09WzUmt
-	 IrK7Hx3192E0JWWS6mXMhT6qEvfHcczk81eYAaHceEGdL9lf0hdUqWdEqmuFkDSByc
-	 PNyaMmu6ZNHgw==
+	s=k20260515; t=1797206667;
+	bh=wsyq+1Cjza/6vmRLhzjCgAWjdQGhBgj8AUpuIsD97eo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=j8rcYQ+Ef5wByr4ZuqHzuiQaTYVGnaNPBG1IG2Y03bC55g51ofL5lzCaVYxL5CaS1
+	 uxhau+yacbYbMJZOMP11uHEESQ1slI1SXIT2SFSB2lrewoz6kjb05LtLCUv4B1hTg+
+	 OTMan5/yMNUELIR60O87atIv1dsZn/ps3wM0AJDcEsZcXh/W+OfFuTnLUkDKPG+VAx
+	 TQaTKnz1Az/NhiA/fBQr6SnbCrqik6MtF8/MU29uaQ1GHC3tzXpFmkYqj+yoQVDrPF
+	 t6h4oG/AUi4BR7qIXgyDIc2LxmXgKpweCb+TF7fTVJlLhBEOtpNBooVIJp3io47fE+
+	 ASksSWn6OtXPA==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,10 +50,12 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v4 00/26] perf dso: Per-binary-type DSO data cache for lazy symbols
-Date: Sun, 13 Dec 2026 16:03:54 -0800
-Message-ID: <20261214000421.407395-1-namhyung@kernel.org>
+Subject: [PATCH v4 02/26] perf intel-pt: Defer auxtrace cache allocation until cache add
+Date: Sun, 13 Dec 2026 16:03:56 -0800
+Message-ID: <20261214000421.407395-3-namhyung@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261214000421.407395-1-namhyung@kernel.org>
+References: <20261214000421.407395-1-namhyung@kernel.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -65,148 +67,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hello,
+intel_pt_cache_lookup() and intel_pt_cache_invalidate() currently call
+intel_pt_cache(), which allocates the auxtrace hash table via
+intel_pt_cache_size() even before any entry exists.  In
+intel_pt_walk_next_insn(), that runs on the first access to a DSO before
+map__load() has resolved the DSO's binary type and file size.
 
-The DSO data cache currently keeps a single file descriptor, page cache,
-file size, and error state per DSO, assuming all reads target the same
-binary type.  In practice, a DSO may need cached access to more than one
-backing file -- for example, the runtime binary for annotation or trace
-decoding alongside a separate debuginfo/symtab file for lazy symbol name
-loading.
+Check dso__auxtrace_cache(dso) directly in intel_pt_cache_lookup() and
+intel_pt_cache_invalidate(), and drop the unused machine parameter.
+Cache allocation now only happens in intel_pt_cache_add() after
+map__load() has run.
 
-To avoid interfering with the cached runtime binary, lazy symbol loading
-previously reopened, read, and closed the symbol table file on every
-lookup.
+Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+---
+ tools/perf/util/intel-pt.c | 22 ++++++++++------------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
 
-This series generalizes the DSO data cache to track independent state
-per binary type and switches lazy symbol loading to use it:
-
-1. Lockless type lookup and lighter cache locking (patches 1-4):
-   Make binary-type lookups lockless once resolved, switch DSO data
-   locking to a reader-writer lock to reduce contention, and include
-   related prep fixes.
-
-2. Data cache state encapsulation (patches 5-9):
-   Hide DSO data status, size, and open state behind helper interfaces
-   so callers do not reach into internal fields directly.
-
-3. Per-binary-type data cache (patches 10-18):
-   Split cached descriptors, pages, sizes, and error states by binary
-   type, thread the type through the data cache APIs, add multi-type
-   cache tests, and reuse resolved binary types in existing callers.
-
-4. Lazy symbol loading over the DSO data cache (patches 19-26):
-   Handle standalone DSOs and transient fd exhaustion cleanly, establish
-   a single lock order between the DSO lock and the global open-file
-   lock (avoiding an extra per-DSO mutex), reuse the cached symbol table
-   file for lazy lookups, release its cached pages once all names are
-   loaded, and add corresponding tests.
-
-Changes in v4:
-
-* Addressed Sashiko v3 feedback: propagated entry allocation failure when
-  recording preset DSO sizes, added a single-lock read fast path for
-  cache hits, simplified DSO opening to reuse the locked open path under
-  canonical lock ordering (avoiding duplicate opens, repeated retries,
-  and stale retry snapshots), retried debuglink filename resolution on
-  EMFILE, and avoided permanently caching an unresolved binary type on
-  transient EMFILE races.
-
-* Intentionally left two previously reported items in patch 24 unchanged
-  for this series: cached symbol-table pages remaining live until DSO
-  deletion on single-symbol lookup paths that do not transition through
-  dso__named_symbols(), and the corner case where a host and container
-  binary sharing a build-ID overwrites dso->nsinfo.
-
-v3: https://lore.kernel.org/r/20261212051736.195902-1-namhyung@kernel.org
-
-* Addressed Sashiko v2 review feedback: tightened lockless binary-type
-  and fallback handling, simplified DSO opening to a single mount
-  namespace cycle per attempt with bounded EMFILE retries and proper
-  error propagation, cleaned up a redundant retry check, resolved
-  uninitialized-variable warnings with gcc, and updated commit metadata.
-* Applied Reviewed-by and Tested-by tags from Alireza Haghdoost.
-
-v2: https://lore.kernel.org/r/20261210074926.84472-1-namhyung@kernel.org
-
-* Addressed Sashiko v1 feedback by adding a lockless binary-type lookup
-  path, moving DSO data locking to a reader-writer lock, fixing fd
-  self-eviction and errno handling, avoiding 64-bit atomics, and
-  tightening the new tests.
-* Addressed mailing list feedback from Ian Rogers and Alireza Haghdoost
-  by removing the extra per-DSO lazy lock via consistent lock ordering,
-  reading the symtab type once per batch, and freeing cached symtab
-  pages after full name loading.
-
-v1: https://lore.kernel.org/r/20261206224731.3306351-1-namhyung@kernel.org
-
-Testing:
-* checkpatch.pl: 0 errors (two pre-existing conditional-indent warnings
-  around HAVE_LIBBPF_SUPPORT in dso.c).
-* Builds: clang (WARN_CONTEXT_ANALYSIS=1), gcc, and NO_LIBELF=1.
-* perf test: "DSO data", "lazy", "Namespace", and "dwarf unwind" passed
-  (3 main tests, 17 subtests, 0 failed/skipped).
-
-AI assistance disclosure:
-Developed and revised with Gemini under my direction (refactoring,
-addressing review feedback, updating tests, and drafting commit
-messages and this cover letter).  I reviewed the changes and ran the
-builds and tests above.
-
-Thanks,
-Namhyung
-
-
-Namhyung Kim (26):
-  perf dso: Add lockless fast path in dso__find_binary_type()
-  perf intel-pt: Defer auxtrace cache allocation until cache add
-  perf dso: Save errno before pr_debug() in do_open()
-  perf dso: Use rw_semaphore for dso_data locking
-  perf dso: Add dso__data_status() helper
-  perf auxtrace: Use dso__data_size() in addr_filter__entire_dso()
-  perf dso: Make dso__data_file_size() static
-  perf dso: Add dso__data_set_file_size() helper
-  perf dso: Add dso__data_is_open() helper
-  perf dso: Pass binary type to internal dso data helpers
-  perf dso: Maintain separate fd and cache per binary type
-  perf dso: Pass binary type to dso__data_get_fd()
-  perf dso: Pass binary type to dso__data_size()
-  perf dso: Pass binary type to dso__data_read_offset()
-  perf dso: Pass binary type to dso__data_read_addr()
-  perf dso: Pass binary type to dso__data_write_cache_*()
-  perf test: Add tests for multiple binary types in DSO data cache
-  perf dso: Reuse resolved binary_type in unwind and intel-pt
-  perf dso: Allow standalone DSOs in dso__list_add()
-  perf dso: Do not mark permanent error on EMFILE
-  perf dso: Order dso__lock() before dso__data_open_lock
-  perf dso: Add locked variants of dso__data_size() and
-    dso__data_read_offset()
-  perf test: Lower RLIMIT_NOFILE before first lookup in lazy open_failed
-    test
-  perf symbols: Use dso data cache in dso__load_symbol_names()
-  perf dso: Free symtab data cache in dso__named_symbols()
-  perf test: Add lazy symbol DSO data cache test
-
- tools/perf/builtin-script.c        |   6 +-
- tools/perf/tests/code-reading.c    |   1 +
- tools/perf/tests/dso-data.c        | 439 +++++++++++++-
- tools/perf/tests/namespaces.c      |   3 +-
- tools/perf/tests/symbol-lazy.c     | 120 +++-
- tools/perf/util/auxtrace.c         |   6 +-
- tools/perf/util/cs-etm.c           |   5 +-
- tools/perf/util/disasm.c           |   7 +-
- tools/perf/util/dlfilter.c         |   4 +-
- tools/perf/util/dso.c              | 929 ++++++++++++++++++++---------
- tools/perf/util/dso.h              |  65 +-
- tools/perf/util/intel-pt.c         |  40 +-
- tools/perf/util/machine.c          |   6 +-
- tools/perf/util/symbol-elf.c       |  79 ++-
- tools/perf/util/symbol.c           |   1 +
- tools/perf/util/thread.c           |   7 +-
- tools/perf/util/unwind-libdw.c     |   4 +-
- tools/perf/util/unwind-libunwind.c |  30 +-
- 18 files changed, 1361 insertions(+), 391 deletions(-)
-
+diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
+index 9b7d315ca391f7c4..0543bb790b3801b9 100644
+--- a/tools/perf/util/intel-pt.c
++++ b/tools/perf/util/intel-pt.c
+@@ -645,25 +645,24 @@ static int intel_pt_cache_add(struct dso *dso, struct machine *machine,
+ }
+ 
+ static struct intel_pt_cache_entry *
+-intel_pt_cache_lookup(struct dso *dso, struct machine *machine, u64 offset)
++intel_pt_cache_lookup(struct dso *dso, u64 offset)
+ {
+-	struct auxtrace_cache *c = intel_pt_cache(dso, machine);
++	struct auxtrace_cache *c = dso__auxtrace_cache(dso);
+ 
+ 	if (!c)
+ 		return NULL;
+ 
+-	return auxtrace_cache__lookup(dso__auxtrace_cache(dso), offset);
++	return auxtrace_cache__lookup(c, offset);
+ }
+ 
+-static void intel_pt_cache_invalidate(struct dso *dso, struct machine *machine,
+-				      u64 offset)
++static void intel_pt_cache_invalidate(struct dso *dso, u64 offset)
+ {
+-	struct auxtrace_cache *c = intel_pt_cache(dso, machine);
++	struct auxtrace_cache *c = dso__auxtrace_cache(dso);
+ 
+ 	if (!c)
+ 		return;
+ 
+-	auxtrace_cache__remove(dso__auxtrace_cache(dso), offset);
++	auxtrace_cache__remove(c, offset);
+ }
+ 
+ static inline bool intel_pt_guest_kernel_ip(uint64_t ip)
+@@ -834,7 +833,7 @@ static int intel_pt_walk_next_insn(struct intel_pt_insn *intel_pt_insn,
+ 		if (!to_ip && one_map) {
+ 			struct intel_pt_cache_entry *e;
+ 
+-			e = intel_pt_cache_lookup(dso, machine, offset);
++			e = intel_pt_cache_lookup(dso, offset);
+ 			if (e &&
+ 			    (!max_insn_cnt || e->insn_cnt <= max_insn_cnt)) {
+ 				*insn_cnt_ptr = e->insn_cnt;
+@@ -925,7 +924,7 @@ static int intel_pt_walk_next_insn(struct intel_pt_insn *intel_pt_insn,
+ 	if (to_ip) {
+ 		struct intel_pt_cache_entry *e;
+ 
+-		e = intel_pt_cache_lookup(map__dso(al.map), machine, start_offset);
++		e = intel_pt_cache_lookup(map__dso(al.map), start_offset);
+ 		if (e)
+ 			goto out_ret;
+ 	}
+@@ -3695,7 +3694,6 @@ static int intel_pt_text_poke(struct intel_pt *pt, union perf_event *event)
+ 	int cnt = 4096 + event->text_poke.new_len;
+ 	struct thread *thread = pt->unknown_thread;
+ 	struct addr_location al;
+-	struct machine *machine = pt->machine;
+ 	struct intel_pt_cache_entry *e;
+ 	u64 offset;
+ 	int ret = 0;
+@@ -3719,7 +3717,7 @@ static int intel_pt_text_poke(struct intel_pt *pt, union perf_event *event)
+ 
+ 		offset = map__map_ip(al.map, addr);
+ 
+-		e = intel_pt_cache_lookup(dso, machine, offset);
++		e = intel_pt_cache_lookup(dso, offset);
+ 		if (!e)
+ 			continue;
+ 
+@@ -3732,7 +3730,7 @@ static int intel_pt_text_poke(struct intel_pt *pt, union perf_event *event)
+ 			if (e->branch != INTEL_PT_BR_NO_BRANCH)
+ 				goto out;
+ 		} else {
+-			intel_pt_cache_invalidate(dso, machine, offset);
++			intel_pt_cache_invalidate(dso, offset);
+ 			intel_pt_log("Invalidated instruction cache for %s at %#"PRIx64"\n",
+ 				     dso__long_name(dso), addr);
+ 		}
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
