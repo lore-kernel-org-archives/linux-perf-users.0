@@ -1,67 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245645;
-	b=y1zzJpT8B/FWAMAQ/U6yN/JIdyGBk/UB4v6jjBVVJ26ANF5+CY+nUXouM5CjXVlYkH7G
-	 prfwHXxTlHoHEXafv3fSIAEnTAeLXTynSi/Xz/+oSFwspGxaqUhViDz18C50k/zGmhE2d
-	 YOcX2lQSMvbMIuUbhoMk2GFvMxJW86nCzzqvkRB/CY7chUNOlbOm4en+PPsyptER2gu/6
-	 JNRp2MW5hkVEIRKfmdGAUkXJPuu2aXdYU86X3D5W50vqwPNFwfcvN56sAK1w9DvYGUjmr
-	 dDQ4UQ8t2xq0iwcPkv+lcxz971g5ZdM/XYeXWsOXTaWtB/nmXBbKektEciEl2oStV2A==
+	t=1797246102;
+	b=MaLEUE/ANmfnsyt7A0vTvHDdPqVwvERzjyVCKJSauGsms8KXdR4ouDqY5Pqtnc36jL0y
+	 h8bDCiRYo+1F2AnC3WX7n+S7X2eEBSwwZQUtnHMWjCKm7qw2waxNdwPcIUKD+ibG/nLdt
+	 Dfl0flMlnOUP3YpBiNVCA78NIEO5dVQShpnzJTyMW1VDfblzvuGaJX53y37rMvvTnYZ1g
+	 DP6wQgVH9sYYdjPsws/r15FBIYpP6ytGBEfdO1hVZR5ITgiCF/A42zU2UuFOiwIvfvzzj
+	 P5yVwDLVVtW5kSD61MxkL0OpXjtP+SyGqHUu7iN0sVCQ0caS1412SU/0yGSQtgg7F7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245645;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=hwkhL1nu+NLfSDoK187KU1Ou0chZlvi9Ea4j2utOg20=;
-	b=4m+t5yxMnKf6eAbwRHa3LCpthGqtC6fJC7xDkUolkJn6TDGs/2zor4JYym3M8ZI6i8sb
-	 cr4MXS0LyghkSy6lAYzHYuutV95nUqM3P+xWnKPxi111zxq5UKiwgt5IP3cbtzIOgBfRM
-	 f/ysDVws1CWYt43edVphQrtQcTX7fyu1aGm6a+EULTFihcPNtU5fmWW5PZfqfIFkeGJLI
-	 TjLmq6MbFKGy0RgNRjfLIBhuVx8FYAiOZEkInPBSAqs1EV/TjZ7GLBFeauQS3J6gkjjvB
-	 Xid485Tgx8nrpeDVrcrPDq6ukjzxwcxKIlSNDAhmFHburitTjdt3K4ONCPPFpumg3FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246102;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=lwTWdMyr64ODRrjcna4d/Zf+wCCURsLdji1Dnf8MRoY=;
+	b=hf3/4jeqjlVsFjMqFHeFXNMWZR24ssp39x5AICVK90fmDzE37cGcI+bN6yeMzvuPO6rM
+	 QDGx3Jyz1Q2qyKPV2nHNdZdv1XMntb+xSSIRh2j8roBJ235dR/LD3bSKF89ZxtsCQYu6H
+	 hPu/zMAoGwNrs+Bd4s1QFgsusKs0xEURLK3HUoeWBH+7oAmmaqJNSVEAtweMp/1ECNDRQ
+	 Mp8/3Ohhmi3DBrZkjxBPOpb75752aof201bzqfYcfqPQv5ejLoEaTDO4a+d99FLwOJYBR
+	 /iKQzqozvhay51eZU0ZfiwdjP8MGjUV6MMmeZ8GnDDBtNi5znkmnhvyW6tk8/kA0nbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=HZ7eUSyp;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bT9tOKvj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE82C606A338;
-	Mon, 14 Dec 2026 10:54:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE82C606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CFD4606A31D
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 11:01:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=HZ7eUSyp
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=hwkhL1nu+NLfSDoK187KU1Ou0chZlvi9Ea4j2utOg20=; b=HZ7eUSypzk2CTsnUnbaM5TB40p
-	mHIEb6P+UQyj6n6IbzV1SYZDxbqC+Jj44+oOyP2RKv38woxkv1+j9+AOc7S76BG71VS2OxOLPf906
-	GI+pDQasHDbAq+emuPCvpP8PfD+5rlRMlm74cvttWX3lWExzv2mGC6KjyQoqg3FCead9DcD7t0Obw
-	8xmA/+Xv5mYXSFx6TbIu9cxsgI2oOnUSgpLCq1d1vUQZaDxWhpaK+l5AkfdS7WQuwakaw1CGaIG8w
-	riadm6uQB1MTCt9m6JPP6sVe8tpGUCMSHooquFTYC1f7GTy619XRla5NNjzZL4dEUq6nU6hgcycA+
-	4Auop5Jg==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3gv-0000000FYPv-20Zt;
-	Mon, 14 Dec 2026 10:54:01 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 0C029300454; Mon, 14 Dec 2026 11:54:01 +0100 (CET)
-Date: Mon, 14 Dec 2026 11:54:01 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] perf/core: Fix stuck rotate_disable on fork()
- inheritance error
-Message-ID: <20261214105401.GN2668804@noisy.programming.kicks-ass.net>
-References: <20261214012919.263101-1-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bT9tOKvj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D944D1F00936;
+	Mon, 14 Dec 2026 11:01:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797246102;
+	bh=lwTWdMyr64ODRrjcna4d/Zf+wCCURsLdji1Dnf8MRoY=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=bT9tOKvjlt2ox3QY1gZqrVviJPrljxnHnxzmbMm2zCv1XFCZsZQnbGdIefCMWGBJX
+	 A7xVNrJOi7Kg3Qp4h3yNezLX3udSZXW/0NnOXqrWpd0Ua8bQ/3yS8Vdm/QTVMRGCAR
+	 9jNtPeQUIbiA/e9883rWpNRIuGpnlTwaHdtvERl1zjZBBy1us91Mvex4uz35x9UP0k
+	 HjnGD+9iE+IGBk3kPwJMkh4WFKslARcxdpCnFaYqd7ZxxrR6HOimezqDfxNz9l87wG
+	 uM1rUqu+AEvzd7tonbSKHYiI3Nkh3A7WxT9fonJyXEmjwHQpqAI0sdNEK6xm9Q/BvF
+	 APHLlzvRz9EMg==
+Message-ID: <sashiko-outbox-268365@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v20] perf stat: Refuse a group mixing tool and kernel
+ events
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "TAKANO Mitsuhiro" <takano32@gmail.com>, linux-perf-users@vger.kernel.org
+In-Reply-To: <20261214103822.4062332-1-takano32@gmail.com>
+References: <20261214093243.3941497-1-takano32@gmail.com>
+ <20261214103822.4062332-1-takano32@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -71,57 +60,205 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214012919.263101-1-irogers@google.com>
+Date: Mon, 14 Dec 2026 11:01:41 +0000
 
-On Sun, Dec 13, 2026 at 05:29:19PM -0800, Ian Rogers wrote:
-> Before iterating parent_ctx->flexible_groups in
-> perf_event_init_context(), parent_ctx->rotate_disable is set to 1 so
-> rotate_ctx() will not modify the flexible_groups tree from interrupt
-> context while sleeping allocations run in inherit_task_group().
-> 
-> If inherit_task_group() returns an error while iterating
-> flexible_groups, jumping directly to out_unlock skips resetting
-> parent_ctx->rotate_disable to 0. Because the parent task survives the
-> failed fork(), rotate_ctx() permanently returns early for parent_ctx
-> until a subsequent fork() succeeds, starving overcommitted flexible
-> events on the parent while perf_rotate_context() continues to trigger
-> on every multiplexing tick.
-> 
-> Break out of the flexible_groups loop on error instead of jumping to
-> out_unlock so parent_ctx->rotate_disable is always cleared under
-> parent_ctx->lock, and guard the child_ctx cloning block with !ret.
-> 
-> Fixes: e7cc4865f0f3 ("perf/core: Fix event inheritance on fork()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ian Rogers <irogers@google.com>
-> ---
->  kernel/events/core.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index 0b015a868df6..daf710d8cda1 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
-> @@ -15311,7 +15311,7 @@ static int perf_event_init_context(struct task_struct *child, u64 clone_flags)
->  		ret = inherit_task_group(event, parent, parent_ctx,
->  					 child, clone_flags, &inherited_all);
->  		if (ret)
-> -			goto out_unlock;
-> +			break;
->  	}
->  
->  	raw_spin_lock_irqsave(&parent_ctx->lock, flags);
-> @@ -15319,7 +15319,7 @@ static int perf_event_init_context(struct task_struct *child, u64 clone_flags)
->  
->  	child_ctx = child->perf_event_ctxp;
->  
-> -	if (child_ctx && inherited_all) {
-> +	if (!ret && child_ctx && inherited_all) {
->  		/*
->  		 * Mark the child context as a clone of the parent
->  		 * context, or of whatever the parent is a clone of.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] perf test: stat+tool_group.sh {cycles:R,cycles} refusal fails
+  on x86
+- [Medium] perf test: refused_unopened() regex fails on hybrid
+  uniquified names
+- [Low] perf evsel: get_group_fd() hybrid CPU check runs before unopened
+  leader checks
+- [Low] perf stat: check_unopened_in_group() aggregates weak_group from
+  leader
+--
 
-afaict inherit_task_group() already sets inherited_all to 0 if it fails.
+commit 52963dd59c942f5cc3ead64c299b1d58519d90fc
+Author: TAKANO Mitsuhiro <takano32@gmail.com>
 
+perf stat: Refuse a group mixing tool and kernel events
+
+This commit rejects event groups in perf stat that mix kernel events with
+non-perf_event_open events or a retire-latency leader, skips unopened group
+members during enable and disable, and guards get_group_fd() against leaders
+without a perf_event_open descriptor.  It also adds a shell test and updates
+perf-stat documentation.
+
+Link: https://lore.kernel.org/all/sashiko-outbox-227849@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-231330@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-232396@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-249097@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-249088@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-260106@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-265944@kernel.org/
+Link: https://lore.kernel.org/all/20261111-tool-pmu-leader-v2-1-3faa0fb98c5=
+1@gmail.com/
+Link: https://lore.kernel.org/all/awC_aZXD5FBGu4mO@google.com/
+Link: https://lore.kernel.org/all/awTXdgY38s2bijW5@google.com/
+Link: https://lore.kernel.org/all/20261123071913.653315-7-irogers@google.co=
+m/
+Link: https://lore.kernel.org/all/CAP-5=3DfUOaOWU2bk5tzYGcbbY30-py9een3R7Ai=
+tMw8eTN13+aA@mail.gmail.com/
+
+> diff --git a/tools/perf/builtin-stat.c b/tools/perf/builtin-stat.c
+> index 37752d6bfef45..b1fdf092fd0d9 100644
+> --- a/tools/perf/builtin-stat.c
+> +++ b/tools/perf/builtin-stat.c
+> @@ -2469,6 +2469,135 @@ static int parse_tpebs_mode(const struct option *=
+opt, const char *str,
+>  }
+>  #endif // HAVE_ARCH_X86_64_SUPPORT
+> =20
+
+[ ... ]
+
+> +			if (evsel__is_non_perf_event_open_pmu(pos) ||
+> +			    (pos =3D=3D leader && evsel__is_retire_lat(pos))) {
+> +				if (!unopened)
+> +					unopened =3D pos;
+> +			} else if (!evsel__is_retire_lat(pos)) {
+> +				has_kernel =3D true;
+> +			}
+> +			weak |=3D pos->weak_group;
+
+[ ... ]
+
+> +		if (weak && (evsel__is_non_perf_event_open_pmu(leader) ||
+> +			     evsel__is_retire_lat(leader)))
+> +			continue;
+
+[Severity: Low]
+Can aggregating weak from the leader skip the refusal when no kernel member
+is actually weak?
+
+On x86 systems with Intel perf metrics,
+parse_events__sort_events_and_fix_groups() merges force-grouped topdown
+events under slots without propagating weak_group.  For an input such as
+perf stat -e '{cycles,topdown-retiring},{slots:R}:W' -- true,
+arch_evlist__cmp() sorts slots:R first as the weak leader while the kernel
+members keep weak_group false.
+
+Because weak is set from leader, check_unopened_in_group() lets the group
+through, but __run_perf_stat() only calls evlist__reset_weak_group() when
+counter->weak_group is true on the failing non-leader member.  The group is
+never split and perf stat exits 0 printing <not supported> instead of
+refusing with -EINVAL.  Setting weak only inside the kernel-member branch
+would match __run_perf_stat().
+
+> diff --git a/tools/perf/tests/shell/stat+tool_group.sh b/tools/perf/tests=
+/shell/stat+tool_group.sh
+> new file mode 100755
+> index 0000000000000..737aaf61e79df
+> --- /dev/null
+> +++ b/tools/perf/tests/shell/stat+tool_group.sh
+
+[ ... ]
+
+> +refused_unopened() {
+> +  local group=3D"$1" name=3D"$2" rc=3D0 pattern
+> +
+> +  pattern=3D"^An event perf does not open cannot be grouped with kernel =
+events: "
+> +  pattern=3D"${pattern}(${name})([/:][^ ]*)?\$"
+
+[Severity: Medium]
+Will this regex fail on hybrid systems with multiple core PMUs?
+
+When unqualified '{cycles:R,cycles}' expands across core PMUs,
+__parse_events() calls evlist__uniquify_evsel_names() and
+evsel__uniquify_counter() rewrites cycles:R to <pmu>/cycles/R.  Because
+pattern anchors (${name}) directly after ': ' and expects a literal colon,
+refused_unopened() rejects the uniquified name.
+
+[ ... ]
+
+> +refused_unopened '{cycles:R,cycles}' cycles:R
+
+[Severity: Medium]
+Does this test case fail unconditionally on x86?
+
+On x86, parse_events__sort_events_and_fix_groups() sorts group members with
+arch_evlist__cmp(), which moves retire-latency events out of the leader
+position:
+
+tools/perf/arch/x86/util/evlist.c:arch_evlist__cmp() {
+    ...
+	/* Retire latency event should not be group leader*/
+	if (lhs->retire_lat && !rhs->retire_lat)
+		return 1;
+	if (!lhs->retire_lat && rhs->retire_lat)
+		return -1;
+    ...
+}
+
+As a result, cycles becomes the group leader and check_unopened_in_group()
+accepts the group, exiting 0 instead of 22 unless :X is used to prevent
+regrouping.  tools/perf/Documentation/perf-stat.txt also states that a group
+led by :R is refused without noting this x86 regrouping behavior.
+
+> diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
+> index d060fca8090f6..555904141baa2 100644
+> --- a/tools/perf/util/evsel.c
+> +++ b/tools/perf/util/evsel.c
+
+[ ... ]
+
+> @@ -2371,23 +2418,52 @@ static int get_group_fd(struct evsel *evsel, int =
+cpu_map_idx, int thread)
+>  		return -1;
+> =20
+>  	/*
+> -	 * Leader must be already processed/open,
+> -	 * if not it's a bug.
+> +	 * Leader must already be processed/open, unless it is one of the
+> +	 * events perf reads itself: a tool event keeps a procfs descriptor
+> +	 * or none, and a retire-latency event keeps none.  Both are refused
+> +	 * below rather than treated as a bug.
+>  	 */
+> -	BUG_ON(!leader->core.fd);
+> -
+>  	cpu_map_idx =3D evsel__hybrid_group_cpu_map_idx(evsel, cpu_map_idx);
+>  	if (cpu_map_idx =3D=3D -1)
+>  		return -1;
+> =20
+> +	if (evsel__is_non_perf_event_open_pmu(leader)) {
+> +		/*
+> +		 * A tool event has no perf_event_open() descriptor, or has
+> +		 * only a procfs one (user_time, system_time); hwmon keeps a
+> +		 * sysfs one and drm keeps none.  None of them can be a group
+> +		 * fd for the members.  builtin-stat.c decides on the weak
+> +		 * group split from errno.
+> +		 */
+> +		errno =3D EINVAL;
+> +		return -2;
+> +	}
+> +	/*
+> +	 * A leader that was never opened, or whose open freed its
+> +	 * descriptor, has no group fd to hand out.  A retire-latency
+> +	 * leader is read by the TPEBS reader rather than opened, and a
+> +	 * weak group keeps it, so report it the way the open loop
+> +	 * expects instead of reading the NULL array.
+> +	 */
+> +	if (!leader->core.fd) {
+> +		errno =3D EINVAL;
+> +		return -2;
+> +	}
+
+[Severity: Low]
+Can returning -1 from evsel__hybrid_group_cpu_map_idx() bypass the new
+unopened-leader checks?
+
+In callers that do not run evlist__check_cpu_maps(), such as
+perf record -a -e '{duration_time,cpu_atom/cycles/}:W' on a hybrid system
+where CPU 0 is a P-core, duration_time uses CPU 0 while cpu_atom/cycles/
+uses E-core CPUs.  evsel__hybrid_group_cpu_map_idx() returns -1 before
+either leader check runs, so cpu_atom/cycles/ opens standalone without
+triggering evlist__reset_weak_group() and remains attached to the removed
+duration_time leader.  Moving both leader checks ahead of
+evsel__hybrid_group_cpu_map_idx() would reject unopened leaders consistentl=
+y.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214103822.4062=
+332-1-takano32@gmail.com?part=3D1
