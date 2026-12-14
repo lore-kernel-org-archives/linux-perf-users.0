@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261952;
-	b=rCXtMudGNBgMF9DTWcwVuOM7j64W+s7ybctgBRWYznv0jILw5gsadzIlLv9iRsp+/sbd
-	 ymcJh2Sq9936ObWsPKgNcMQG+afXtKATu/WJCjq6hFnpO3r+xVsdelgyJJQznbAyr1Tkb
-	 GSen7ErdIs3VI2PfWMpwA2Zd+IsHzCqjuFcMfttkhDUVE7wyUb4/ChqnUUYsPs0AVHzmq
-	 PvI6Arw258Ofo2NVlO+2IdbpM5iZ0Mah/x/eyeRjqC6Ah3A5mAyGUwEVJsuX3A8Vr0JLF
-	 rpDGCMVDgk3idIezoEUTKSdaxm1r29xzqCXPsZJEg6RBHHg9COsEjx8C0pFgAqc2KLw==
+	t=1797261989;
+	b=JsogeFpEmiy9/hclAggiiqJH194KhJO1pcTje9Npjwcz8LMjDB4rKWcCPKCgitC0oZiS
+	 +aWk3ob/uTjfqgkvNd8tjzaX3zKVBXquSs/O6AKXESwl+55wAYZlC2U5JiF2K4q8nYpmE
+	 5GeEmZZw8QTiPDVCxwZgSWGjJs2MMWa+IkkPjC5BlwByd9SzsLCCnTjqf7g8TsBsf6ITg
+	 6CKfeop0oYeJOxdNYy0gfhEcjmU5BxysyPL+Nw5xRqcWbIp4UtbAwKJaIkNlklnI+MUt8
+	 owVJo6j7MxxVNS4U46hecQibm8HlOzVoj3GR/E+pUUjlG7MCysMVuHgbuAuOjNlwBCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261952;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261989;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=stJbvlWWmvBbM1FRTiWbzniMPCLpI2Thh3ooYmRGDmE=;
-	b=PQW2avSFwvohtHUx/vMIubPFrksBAPP2W9YjerIszkN9UbmHUxS7eq6dBKciRLbMuNtx
-	 BkoGyX8LUgQ8HhAniTwqgIAkpRmdbr5Ri8Cq6TH2pQC8jq8MySUHZOY5Py7nrY+rCSxHC
-	 5lfBbQQSWneb4AgFQZZLrsSYyWnZ7CbAdaoivTf58mnEhLUmvjWHif/x+Is3w/S2IgbC6
-	 yxsPp1/uf1HbuaR47KCtmYFFRhQktUpYYQWNVuVEx7N8qNl3FouC0KEXeRKhYqh0Xrmib
-	 EiDYNpiX6EtjuyA0p97wO4UKABvu+Lv7O0scpG4H9llSESyBk5Ma95cy8CAz+BPsjWg==
+	bh=WanXMuuKNqjhvyFw+MmW77e2piGzEL+DHBUhWsbMw/w=;
+	b=5gjwT71Cmzq3YUftlREm7uRcv+/eEK7X2xDYTM7GjUsY/Ep0sCkj3HK+OGDZJkRJdWfw
+	 jIQOtOdWeRrbz4UW5NRuypWSnqpHwO/rP2XghEhHkXtoHGqWcBov0i7/G5BDUwNgf/C7O
+	 NI1Z/p157V1HdG/t8/YMFjaoviGUsywnyw4mYBsvcBfBMYmBOxsjNwTDUAdFUMuc78i6m
+	 eM2n7euNCqXc9nR8S5ylMwx0DIvoR9teyCgNXymPKlAqs06GYUeLAnwYEvP1nhB9goOUX
+	 /JpZ0hWcNJYJAOwbU+y000/q5slrWvHpUzn1ZPDXn/1t9xIcaRkLlxTW0556+iwdW5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGj7z7w8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmCWBdUP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB81606A31D
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:25:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7717A606A31D
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:26:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGj7z7w8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3596A1F01563;
-	Mon, 14 Dec 2026 15:25:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmCWBdUP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B96E1F01563;
+	Mon, 14 Dec 2026 15:26:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261952;
-	bh=stJbvlWWmvBbM1FRTiWbzniMPCLpI2Thh3ooYmRGDmE=;
+	s=k20260515; t=1797261989;
+	bh=WanXMuuKNqjhvyFw+MmW77e2piGzEL+DHBUhWsbMw/w=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZGj7z7w8zUVPD7fxRgWZ1vwTIpYBO3kRouUimclLBLXyivquxrjvlrmgX2EVsc+eT
-	 uDKmYRp6SNsZpI/k+PbRZWaw+sGD6ZC3tw/hTV0hHbcL0AwZOHiCnOyvQN3vtvzrC4
-	 uYlUMQmOZC7BgP1qIyAI0iSrilN6kYzDtXaDvz/+Go+n+dXwvKXyS5WVdmBXt2Oe/a
-	 b8rOYtn45VcuoUvZlDZFI4B2gWTn/bioU6uAIlSFR3IMS3OjMCsXYPFxieuf4roDys
-	 VFvLSwMGUqnQhYosPvfmjCEwrGxuhY5qn63rMglpzNUE3wtnygIyYyEQi3NRNed2hH
-	 HYPW5l75IguLQ==
-Message-ID: <sashiko-outbox-268862@kernel.org>
+	b=TmCWBdUPWdq5b/O5fUu2GyKVVBcvACXj+7VuAElnvAFoi9dbAEZ8imdbgvN2n9ldm
+	 4k5lDuK08qkKQxVYW6aXrxe/lbtPCopKx2fSvLPIq5awwSBzrUUhVA1LXSLul5ngc2
+	 kJf/CXI4s5k6dllNr4D9O3S6o0itNpVJXkN/sDExyXy0O8vt7e8TtZybGlcp+FLYVx
+	 PnBPA64BTgkFlhk+/LTPk3yJ2prywCpymtVVMeO22OnBEoR/t5M07Zwx+36qPtWGBk
+	 8q8pBPhfxrMZiyT4eCGFY3zFsiybc0UK9XhuSpTfDz0U+SFPoVhTaDqMk3bqivD+t0
+	 rBaT/dol6Ue+g==
+Message-ID: <sashiko-outbox-268863@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 17/36] perf cs-etm: Use time from Perf samples
+Subject: Re: [PATCH v3 20/36] perf cs-etm: Don't special case per-thread
+ mode
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Clark" <james.clark@linaro.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261214-james-coresight-jit-v3-17-ded477841da5@linaro.org>
+In-Reply-To: <20261214-james-coresight-jit-v3-20-ded477841da5@linaro.org>
 References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
- <20261214-james-coresight-jit-v3-17-ded477841da5@linaro.org>
+ <20261214-james-coresight-jit-v3-20-ded477841da5@linaro.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -60,63 +61,88 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 15:25:51 +0000
+Date: Mon, 14 Dec 2026 15:26:28 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] perf cs-etm: cs_etm__synth_events() unconditionally sets
-  PERF_SAMPLE_TIME
+- [Medium] perf cs-etm: cs_etm__get_data_block() skips TID seeding for
+  other CPUs
 --
 
-commit f9a68ac805c2ba22aabe976158ee183f299479fd
+commit 73d06ad848371b6f5f040efbf239514d09b6a46d
 Author: James Clark <james.clark@linaro.org>
 
-perf cs-etm: Use time from Perf samples
+perf cs-etm: Don't special case per-thread mode
 
-This commit uses the timestamp from AUX records for synthesized samples
-when virtual trace timestamps are unavailable, replacing
-latest_kernel_timestamp.  It also replaces timeless_decoding with
-has_timestamps and initializes both timestamp flags together while
-respecting --itrace=3DZ.
+This commit removes the CS_ETM_PER_THREAD_TRACEID redirection so per-thread
+decoding uses per-trace-ID queues instead of aggregating all trace IDs onto
+trace ID 0. It updates cs_etm__get_data_block() to refresh thread contexts
+from etmq->buffer->tid by iterating etmq->traceid_list.
 
 > diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
-> index 374375b7c55a1..80fcdda324a5b 100644
+> index 9c0dcf29bcdad..debc23bf8b28a 100644
 > --- a/tools/perf/util/cs-etm.c
 > +++ b/tools/perf/util/cs-etm.c
 
 [ ... ]
 
-> @@ -1905,10 +1925,7 @@ static int cs_etm__synth_events(struct cs_etm_auxt=
-race *etm,
->  	attr.sample_type =3D evsel->core.attr.sample_type & PERF_SAMPLE_MASK;
->  	attr.sample_type |=3D PERF_SAMPLE_IP | PERF_SAMPLE_TID |
->  			    PERF_SAMPLE_PERIOD;
-> -	if (etm->timeless_decoding)
-> -		attr.sample_type &=3D ~(u64)PERF_SAMPLE_TIME;
-> -	else
-> -		attr.sample_type |=3D PERF_SAMPLE_TIME;
-> +	attr.sample_type |=3D PERF_SAMPLE_TIME;
+> @@ -2198,17 +2185,27 @@ static int cs_etm__get_data_block(struct cs_etm_q=
+ueue *etmq)
+>  	cs_etm__flush_all_stack(etmq);
 > =20
->  	attr.exclude_user =3D evsel->core.attr.exclude_user;
->  	attr.exclude_kernel =3D evsel->core.attr.exclude_kernel;
+>  	/*
+> -	 * Per-thread mode still uses a queue for each CPU, but that CPU can run
+> -	 * different threads. When the TID from the AUX record on a CPU changes,
+> -	 * re-initialize the thread using the AUX record/buffer fragment TID so
+> -	 * we can start decoding even if the context ID packet was cropped or
+> -	 * they're disabled.
+> +	 * When the TID on the trace buffer changes in per-thread mode, use it
+> +	 * to re-initialise the thread on the context associated with that CPU.
+> +	 * This allows us to decode accurately even if the context ID packet was
+> +	 * cropped or they're disabled.
+>  	 */
+>  	if (etm->per_thread_decoding) {
+> -		struct cs_etm_traceid_queue *tidq =3D cs_etm__etmq_get_traceid_queue(e=
+tmq,
+> -							CS_ETM_PER_THREAD_TRACEID);
+> +		struct int_node *inode;
+> +
+> +		intlist__for_each_entry(inode, etmq->traceid_list) {
+> +			struct cs_etm_traceid_queue *tidq;
+> +			u64 *cpu_metadata =3D inode->priv;
+> +
+> +			if (cpu_metadata[CS_ETM_CPU] !=3D etmq->queue_nr)
+> +				continue;
+> +
+> +			tidq =3D cs_etm__etmq_get_traceid_queue(etmq, inode->i);
+> +			if (!tidq)
+> +				return -ENOMEM;
+> +			if (thread__tid(tidq->decode_thread) =3D=3D etmq->buffer->tid)
+> +				continue;
+> =20
+> -		if (thread__tid(tidq->decode_thread) !=3D etmq->buffer->tid) {
+>  			thread__zput(tidq->frontend_thread);
+>  			thread__zput(tidq->decode_thread);
+>  			tidq->frontend_thread =3D machine__findnew_thread(
 
-[Severity: Low]
-Should PERF_SAMPLE_TIME only be forced when etm->has_virtual_ts is set?
+[Severity: Medium]
+Does the cpu_metadata[CS_ETM_CPU] !=3D etmq->queue_nr filter skip updating
+decode_thread and frontend_thread for other CPUs' trace IDs present in this
+queue's buffer?
 
-For older per-thread perf.data files recorded without -T (before commit
-"perf cs-etm: Always enable Perf event timestamps") and without virtual
-trace timestamps, cs_etm__resolve_sample_time() maps the missing AUX
-time to 0 and perf script prints 0.000000 instead of omitting the time.
+For pre-v6.4 per-thread files, cs_etm__get_queue() maps AUX events with
+cpu =3D=3D -1 onto queue 0, and shared CoreSight sinks such as TMC-ETR can =
+also
+flush multi-CPU trace frames into a single queue's AUX buffer.
 
-Since attr.sample_type already copies evsel->core.attr.sample_type &
-PERF_SAMPLE_MASK, setting PERF_SAMPLE_TIME only when etm->has_virtual_ts
-is true would keep timestamps whenever either source is present.
+Any skipped trace ID stays pinned to queue->tid from the first buffer
+queued instead of etmq->buffer->tid.  Without context ID packets, decoding
+then reads the wrong process maps and attributes samples to the wrong threa=
+d.
 
-At this commit (before commit "perf cs-etm: Decode in order of Perf
-samples"), cs_etm__flush_events() also still walks !etm->has_timestamps
-queues sequentially via cs_etm__process_timeless_queues(), so enabling
-PERF_SAMPLE_TIME here emits non-monotonic timestamps across CPU queues.
+Removing the CS_ETM_CPU check seeds every trace ID in etmq->traceid_list on
+this queue, matching the commit message.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-james-core=
-sight-jit-v3-0-ded477841da5@linaro.org?part=3D17
+sight-jit-v3-0-ded477841da5@linaro.org?part=3D20
