@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268751;
-	b=Jn/VeABDBWOluCN6pPtzU23ZdgO5N0w/kgwrsRP+tJ5OdRmSJkhHPg56Igdh6giTZOP4
-	 ytNPtiFny12rnILSYJfjMIckjvD2nyViRmitz2EBEYA/I3k6Rpa+VQ8LufYIPoBCPfQVx
-	 Dd/wh2zUS8ddNcIO2sLKkVMb7lEmGazLqnO4PsF3Oogl4GQMAqRwTlWo9U8uNqTx9Jxpq
-	 IP/PNlDzXOP6nqWt8qENeBT+5IlAczSXUyOlCEs9iHJass/xdbGAnWjmGgu7BBvY8q8jY
-	 w9l0Fey3XfZzGGYpA7js6n9R40hwUQMxPtugnLzAhCZaKK1UMR2xF7lyZWpIjVOB9cw==
+	t=1797268753;
+	b=TNIqObaEVwumji8qNCeZ+8+KdrEnNTTZ6VExWASMGDip+JHs2JV5KdeUnS4rFP8ty/6c
+	 YEPQ1IDLIuzL355qXv9N7zIY82WEeno4eI4SICshMm0IqpQmcuQAomBOFbpanSrj9FYcy
+	 oJG1gFp2P6myPrlDstG3Mm4ZUmHx8YUCeAz0EuBpT88eQFtDjnMhttoYhiCxMGv2x04K/
+	 7bwK6N8Z0QH4F+Fltndgwrb5bFCom5G6YagQtqT5uemaUO+N+/XQXkRmW0qOF8xMF3pwN
+	 0GE/i1icNAEz+muarOWIJf8uDfrMi5ef4qsNjxnesSsOrlKtbsd+gWYb2yaalcp1qDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268751;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268753;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=j8fkotVCU92LeVg8bZhCmBO7b8Wtzrl4GqXkao0uxCE=;
-	b=NLlBdbr9GJ8aiWG2w3vDATZmwCbIeDOlfp2BpufC44GJt07ls8cUqf/DwMPgLUPtOAhf
-	 E0Xsr8XWFiDijaSa0A+HNsfWHs3XTMPPtcEOcWH3tI/RDn7fF5+a/YEZTezoT/w6esSmK
-	 JD+NnB5LbnOdHrwWIYf6qmCKXqAPbBpgn2VRn0AzDONGSLKxKpEiS7hCsAbm+MdRqQi3e
-	 jcTxArK5B/9gDFUG13Mmi/kgsxUe9GFRkdkSBUkuYwpAwzf7uZ/LRYEa/F6boOCLlWPoS
-	 NgfhXJOFfxnsWA+LuShTwTERdkUcz/hftvaC8a6rHnWjlPKpFXNkSdDvVhtVkU/Hf5w==
+	bh=4xMi3swQS9B/uewtlOdRfS/zW56FCO6wXZmSfLYIfaY=;
+	b=yvrapv39SE0tEp0Zux6ZI85Ef/clDgfU4W437itafu47g7RgjehrbfPfjTh5nKYZ4B5F
+	 fa9n/sxGw7h0PjD2MuRdjBcQEUykMj3D1q+0gHSB44xXHC4XF3Yx4q1AfumgsC8lM5JcH
+	 rdCi5bTlBaNP5QIyExWx5mPYcY/hV5+FbeHk97PY1bzTNuGiHW0y+qA1CWF2F/ifnclxD
+	 sMIwmTnXt4XILqMKPX3TvtcqKhVDHGJEeFBL8aZ6+1hfjvooH/DOl+uVKsG+vwiD+ReKc
+	 ihslbOM/4wZZqSneCn/1LQaHAliyA2BNTfkBiupNElCferbPWMLKfPeVDaR8H9zi7sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LOLQ2eDx;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c14pw6Wj;
+	arc=none smtp.remote-ip=74.125.82.71
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AF1D60A260A
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 17:19:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AF1D60A260A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1249760A261A
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 17:19:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1249760A261A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LOLQ2eDx
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386a0f79047so4525640eec.1
-        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 09:19:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c14pw6Wj
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b620482f57so2658530c88.1
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 09:19:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797268750; x=1797873550; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797268752; x=1797873552; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=j8fkotVCU92LeVg8bZhCmBO7b8Wtzrl4GqXkao0uxCE=;
-        b=LOLQ2eDxgg3l1Yo6nA4AGfEDmI4sEQJQ6AzKat9J98fgjZ/PFrUvDROdkfpuavp3op
-         BW2q2SnLHs5jlmWafekDTxTMyfibukFWljhZp2kFBhfSFJkdloK8hrT5L68U0MLIQ72i
-         jXgnsK5+OPn0uP4Ub7DfX1KdnTL/SMXcwhrpZDInYT+IB0LQ8Ld6bZmquuQs40n8/JUL
-         YvxLFUDUrkmGHOVuIjqf414oOaiHEDKPSDdg8N5UBAqJTfE7KMnqJFojKzoM77ted161
-         EDLbFd7RhZJ8Jzs5cGi1INObO+utoOptWPg9UkbaN+dQivMQBtUvPZwUcFiGtSTdhcdO
-         0lwA==
+        bh=4xMi3swQS9B/uewtlOdRfS/zW56FCO6wXZmSfLYIfaY=;
+        b=c14pw6WjJoLa4RkLj9bw61ZQe01nTx4efd2YeAAf3vSsa1Iz7ifyT8oF/RiMKnToXo
+         ZlvGJhJ0UguTWhZ6rV8JURPgcGjikDcykbNi6byjYJ4gRlKP0hnPLgFdvgtb2VPaSvIX
+         MbQdxTs6oM75/j+5NoKXtybKBClqmm1J0WdYWm5Jge5ZAwRf04M0QAAAWyvlqyWFJBZK
+         U/Xgmd+FA+5lWDH7E5mdhVGrJaenrF7BI/DzrxJUewxf3TwRnMvLrjbl0QP3TvbSY2aE
+         q2ni8NgAFYZZkOxNDznKrS7KVRkIJ9jfVFuUuD8aVWEeTcimgQf9oGahJ9nlH/UeZ7XF
+         ndeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797268750; x=1797873550;
+        d=1e100.net; s=20260707; t=1797268752; x=1797873552;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=j8fkotVCU92LeVg8bZhCmBO7b8Wtzrl4GqXkao0uxCE=;
-        b=bTYsHFTkWe5AYlKQqeADmzKVFII4QvStubTDfN//e86wZTztamqHNIneui1EjWRz4n
-         0BY6uIErwk+V5/k3LqF1RXX4p4x4BUMwHN/FJvJQ9z5DRMoTDwoeijs6K6MkT1Z+pUW3
-         62otxLSuj5aWBWFvfHskPo4znGjxnL1c9kTrNBxs8/AZViA5BoN+rGt5UQ90g/4PQ9ly
-         qBNKAG5MZpeVIh495alCk+XnAjbyVaKbFEye1f4w0mg3vTTyw3oWsYi1+gAHs5L8aEeY
-         YsfXmiMUlp+Fc3ltrnCN/Z/rAMFGo9APZA+PGGRW97y8arn+bcTMvQa5mVR6Kl1wfV8z
-         Z82g==
-X-Forwarded-Encrypted: i=1; AL+hErHADdr5SR8PxyzLwR8cDU3Of1lkvEFErVFPuhOgEMnuM5/E5gLIlwyZmMlG0urHXnNw+REiJo88X1hcCJ1HRPuD@vger.kernel.org
-X-Gm-Message-State: AB4q+uH1WYUrnP7TThEUdTuAIhp804e+wnON5jwH+tgipV744vktfBW1
-	rjw3gWZ3NHYy7quCRuX+f11Q8E1XrR1XSBLAigKurST6OwzjtVn8Ntko5RK4ZMNv36vWZRAck1T
-	huw9/a2BOcw==
-X-Received: from dyboe17.prod.google.com ([2002:a05:7301:3d11:b0:387:13e7:d0de])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:7f9f:b0:36d:4560:dd38
- with SMTP id 5a478bee46e88-389f643ff62mr8761893eec.37.1797268750118; Mon, 14
- Dec 2026 09:19:10 -0800 (PST)
-Date: Mon, 14 Dec 2026 09:18:37 -0800
+        bh=4xMi3swQS9B/uewtlOdRfS/zW56FCO6wXZmSfLYIfaY=;
+        b=QpdLErjZ3HmMfW7k5UokGqZnTbXTqkad9B0H1mAeiblHAukovUITlqgqFYx915/znI
+         aVQfP+U5dLSvvGcDuM5vk48qTObWGFfShaNvj6jLRss1kSfKHUIy44gRBQcKItCpOC7S
+         0J/jAJiZWmnomOEvpE8x+X/h+nf/ZqTe07ZMFmkvDI1Va35YFoiaaBRQh6HKw5JQe912
+         8Z+O+yHPI2TfRBxjjd7U4arc76XiCRLNmhhwczgFon1V7y0wbrKD7tcoEVZ7kG8IUvZx
+         73RFTam/SegsJi6vYoGr8NB6P27V+Kwg/5h3AfbIqpSz1U8ANtS+7sWOsHClGxeUkE/C
+         PTDg==
+X-Forwarded-Encrypted: i=1; AL+hErEF63DDsIUpDrWC6Jd9uTwxnbFPchHxlJsdeJcqeFeeByyXnV2ifhBz96qCDD8SbR48A3C6qcsOlBdul7pDJdcf@vger.kernel.org
+X-Gm-Message-State: APuU4Z8fCjgCCzgSHeOiU6svgZCPFQDTeASeVSGoJzD7bVYMLgN5CTu7
+	yIu5Y48smlH7c9wSNwBskKUG9rhj2foWK3vy8QGPdVf6WyTkYTj/quZnnJLH9IbvY1oDmKJP60a
+	BjynEahaChw==
+X-Received: from dlbtx1.prod.google.com ([2002:a05:7022:fc01:b0:1b7:7d72:9188])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:4184:10b0:1b2:366a:e7d1
+ with SMTP id a92af1059eb24-1b62536db64mr5467879c88.32.1797268751939; Mon, 14
+ Dec 2026 09:19:11 -0800 (PST)
+Date: Mon, 14 Dec 2026 09:18:38 -0800
 In-Reply-To: <20261214171845.152676-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261214171845.152676-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214171845.152676-9-irogers@google.com>
-Subject: [PATCH v3 08/16] perf metricgroup: Pass struct perf_pmus to metricgroup__for_each_metric()
+Message-ID: <20261214171845.152676-10-irogers@google.com>
+Subject: [PATCH v3 09/16] perf dwarf-regs: Add e_machine__same_arch()
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -92,234 +92,114 @@ Cc: John Garry <john.garry@linux.dev>, Leo Yan <leo.yan@arm.com>,
 	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-metricgroup__sys_event_iter() matched system metrics against uncore
-PMUs using the live host's PMUs, so when processing a perf.data file
-from another machine system metrics were matched against the wrong PMU
-topology. Add a struct perf_pmus * argument to
-metricgroup__for_each_metric() and use it to match the metric's compat
-identifier. Callers pass the PMUs of the environment they are working
-on.
+The 32-bit and 64-bit variants of some architectures have different ELF
+machines, such as EM_386 and EM_X86_64, while others, such as RISC-V,
+MIPS and PA-RISC, use one ELF machine for both. Code wanting to know if
+two ELF machines are the same architecture either normalized the ELF
+machine itself or compared the strings from perf_env__arch().
+perf_env__arch() maps EM_386 and EM_X86_64 to "x86", but distinguishes
+"riscv" and "riscv64", "mips" and "mips64", and "parisc" and "parisc64"
+by whether the kernel is 64-bit, and computing it requires string lookups.
 
-Also propagate evlist__session() onto the temporary evlists created by
-script_find_metrics() and parse_ids() so metric group parsing, event
-parsing, and metric event setup all stay on the session's environment
-rather than falling back to host_env(), and check whether @pmu is a
-core PMU in setup_metric_events() via perf_pmus__scan_core(pmus, ...)
-instead of querying live host sysfs via is_pmu_core().
+Add e_machine__64bit(), giving the ELF machine of the 64-bit variant of
+an architecture, and e_machine__same_arch() next to EM_HOST. EM_ARM and
+EM_AARCH64 remain distinct architectures. Also provide fallback
+definitions of EM_NDS32 and EM_RISCV for older <elf.h> headers. Use
+e_machine__same_arch() in is_pmu_core_len(), which compares a perf_env's
+architecture with the host's.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/builtin-script.c    | 12 ++++++++--
- tools/perf/util/metricgroup.c  | 43 ++++++++++++++++++++++++----------
- tools/perf/util/metricgroup.h  | 14 +++++++++--
- tools/perf/util/print-events.c |  3 ++-
- 4 files changed, 55 insertions(+), 17 deletions(-)
+ tools/perf/util/include/dwarf-regs.h | 45 ++++++++++++++++++++++++++++
+ tools/perf/util/pmu.c                |  5 +++-
+ 2 files changed, 49 insertions(+), 1 deletion(-)
 
-diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
-index 88aaf9cfd132..2a9a12a87881 100644
---- a/tools/perf/builtin-script.c
-+++ b/tools/perf/builtin-script.c
-@@ -2390,7 +2390,13 @@ static int script_find_metrics(const struct pmu_metric *pm,
- 	struct evlist *script_evlist = args->evlist;
- 	struct evlist *metric_evlist = evlist__new();
- 	struct evsel *metric_evsel;
--	int ret = metricgroup__parse_groups(metric_evlist,
-+	int ret;
+diff --git a/tools/perf/util/include/dwarf-regs.h b/tools/perf/util/include/dwarf-regs.h
+index 1da915c2683a..40f9d3f16b0e 100644
+--- a/tools/perf/util/include/dwarf-regs.h
++++ b/tools/perf/util/include/dwarf-regs.h
+@@ -22,6 +22,14 @@
+ #define EM_LOONGARCH	258 /* LoongArch */
+ #endif
+ 
++#ifndef EM_NDS32
++#define EM_NDS32	167 /* Andes Technology compact code size embedded RISC */
++#endif
 +
-+	if (!metric_evlist)
-+		return -ENOMEM;
++#ifndef EM_RISCV
++#define EM_RISCV	243 /* RISC-V */
++#endif
 +
-+	evlist__set_session(metric_evlist, evlist__session(script_evlist));
-+	ret = metricgroup__parse_groups(metric_evlist,
- 					/*pmu=*/"all",
- 					/*cputype_filter=*/false,
- 					pm->metric_name,
-@@ -2528,6 +2534,7 @@ static void perf_sample__fprint_metric(struct thread *thread,
+ /* EM_HOST gives the ELF machine for host, EF_HOST gives additional flags. */
+ #if defined(__x86_64__)
+   #define EM_HOST EM_X86_64
+@@ -85,6 +93,43 @@
+   #define EF_HOST 0
+ #endif
  
- 	if (!init_metrics) {
- 		/* One time initialization of stat_config and metric data. */
-+		struct perf_env *env = evlist__env(evsel->evlist) ?: host_env();
- 		struct script_find_metrics_args args = {
- 			.evlist = evsel->evlist,
- 			.system_wide = perf_thread_map__pid(evsel->core.threads, /*idx=*/0) == -1,
-@@ -2546,7 +2553,8 @@ static void perf_sample__fprint_metric(struct thread *thread,
- 						  /*needs_sort=*/false);
- 		}
- 
--		metricgroup__for_each_metric(pmu_metrics_table__find(), script_find_metrics, &args);
-+		metricgroup__for_each_metric(perf_env__pmus(env), pmu_metrics_table__find(),
-+					     script_find_metrics, &args);
- 		init_metrics = true;
- 	}
- 
-diff --git a/tools/perf/util/metricgroup.c b/tools/perf/util/metricgroup.c
-index d75a78e18207..335ad3bec628 100644
---- a/tools/perf/util/metricgroup.c
-+++ b/tools/perf/util/metricgroup.c
-@@ -298,9 +298,20 @@ static int setup_metric_events(const char *pmu, struct hashmap *ids,
- 	struct evsel *ev;
- 	size_t ids_size, matched_events, i;
- 	struct perf_pmus *pmus = perf_env__pmus(evlist__env(metric_evlist) ?: host_env());
--	bool all_pmus = !strcmp(pmu, "all") || !strcmp(pmu, "default_core") ||
--			perf_pmus__num_core_pmus(pmus) == 1 ||
--			!is_pmu_core(pmu);
-+	const char *core_pmu_name = NULL;
-+
-+	if (strcmp(pmu, "all") && strcmp(pmu, "default_core") &&
-+	    perf_pmus__num_core_pmus(pmus) > 1) {
-+		struct perf_pmu *core_pmu = NULL;
-+
-+		while ((core_pmu = perf_pmus__scan_core(pmus, core_pmu)) != NULL) {
-+			if (!strcmp(core_pmu->name, pmu) ||
-+			    (core_pmu->alias_name && !strcmp(core_pmu->alias_name, pmu))) {
-+				core_pmu_name = core_pmu->name;
-+				break;
-+			}
-+		}
-+	}
- 
- 	*out_metric_events = NULL;
- 	ids_size = hashmap__size(ids);
-@@ -314,8 +325,8 @@ static int setup_metric_events(const char *pmu, struct hashmap *ids,
- 		struct expr_id_data *val_ptr;
- 
- 		/* Don't match events for the wrong hybrid PMU. */
--		if (!all_pmus && ev->pmu && evsel__is_hybrid(ev) &&
--		    strcmp(ev->pmu->name, pmu))
-+		if (core_pmu_name && ev->pmu && evsel__is_hybrid(ev) &&
-+		    strcmp(ev->pmu->name, core_pmu_name))
- 			continue;
- 		/*
- 		 * Check for duplicate events with the same name. For
-@@ -406,6 +417,7 @@ static bool match_pm_metric_or_groups(struct perf_pmus *pmus, const struct pmu_m
- }
- 
- struct metricgroup_iter_data {
-+	struct perf_pmus *pmus;
- 	pmu_metric_iter_fn fn;
- 	void *data;
- };
-@@ -421,14 +433,15 @@ static int metricgroup__sys_event_iter(const struct pmu_metric *pm,
- 		return 0;
- 
- 	/* Only process with the iterator if there is a a PMU that matches the ID. */
--	pmu = perf_pmus__scan_for_uncore_id(perf_env__pmus(host_env()), pmu, pm->compat);
-+	pmu = perf_pmus__scan_for_uncore_id(d->pmus, pmu, pm->compat);
- 	return pmu ? d->fn(pm, table, d->data) : 0;
- }
- 
--int metricgroup__for_each_metric(const struct pmu_metrics_table *table, pmu_metric_iter_fn fn,
--				 void *data)
-+int metricgroup__for_each_metric(struct perf_pmus *pmus, const struct pmu_metrics_table *table,
-+				 pmu_metric_iter_fn fn, void *data)
- {
- 	struct metricgroup_iter_data sys_data = {
-+		.pmus = pmus,
- 		.fn = fn,
- 		.data = data,
- 	};
-@@ -1125,7 +1138,7 @@ static int metricgroup__add_metric(struct perf_pmus *pmus, const char *pmu,
- 	 * Iterate over all metrics seeing if metric matches either the
- 	 * name or group. When it does add the metric to the list.
- 	 */
--	ret = metricgroup__for_each_metric(table, metricgroup__add_metric_callback, &data);
-+	ret = metricgroup__for_each_metric(pmus, table, metricgroup__add_metric_callback, &data);
- 	if (!ret && !data.has_match)
- 		ret = -ENOENT;
- 
-@@ -1287,6 +1300,7 @@ static int build_combined_expr_ctx(const struct list_head *metric_list,
-  *             evlist. The encoded metric_ids are decoded.
-  * @metric_no_merge: is metric sharing explicitly disabled.
-  * @fake_pmu: use a fake PMU when testing metrics not supported by the current CPU.
-+ * @session: optional perf session whose environment is used for parsing.
-  * @ids: the event identifiers parsed from a metric.
-  * @modifier: any modifiers added to the events.
-  * @group_events: should events be placed in a weak group.
-@@ -1295,6 +1309,7 @@ static int build_combined_expr_ctx(const struct list_head *metric_list,
-  * @out_evlist: the created list of events.
-  */
- static int parse_ids(bool metric_no_merge, bool fake_pmu,
-+		     struct perf_session *session,
- 		     struct expr_parse_ctx *ids, const char *modifier,
- 		     bool group_events, const bool tool_events[TOOL_PMU__EVENT_MAX],
- 		     struct evlist **out_evlist,
-@@ -1351,6 +1366,7 @@ static int parse_ids(bool metric_no_merge, bool fake_pmu,
- 		ret = -ENOMEM;
- 		goto err_out;
- 	}
-+	evlist__set_session(parsed_evlist, session);
- 	pr_debug("Parsing metric events '%s'\n", events.buf);
- 	parse_events_error__init(&parse_error);
- 	ret = __parse_events(parsed_evlist, events.buf, filter_pmu,
-@@ -1456,7 +1472,8 @@ static int parse_groups(struct evlist *perf_evlist,
- 		ret = build_combined_expr_ctx(&metric_list, &combined);
- 
- 		if (!ret && combined && hashmap__size(combined->ids)) {
--			ret = parse_ids(metric_no_merge, fake_pmu, combined,
-+			ret = parse_ids(metric_no_merge, fake_pmu,
-+					evlist__session(perf_evlist), combined,
- 					/*modifier=*/NULL,
- 					/*group_events=*/false,
- 					tool_events,
-@@ -1516,7 +1533,9 @@ static int parse_groups(struct evlist *perf_evlist,
- 			}
- 		}
- 		if (!metric_evlist) {
--			ret = parse_ids(metric_no_merge, fake_pmu, m->pctx, m->modifier,
-+			ret = parse_ids(metric_no_merge, fake_pmu,
-+					evlist__session(perf_evlist),
-+					m->pctx, m->modifier,
- 					m->group_events, tool_events, &m->evlist,
- 					(pmu && strcmp(pmu, "all") == 0) ? NULL : pmu,
- 					cputype_filter);
-@@ -1661,7 +1680,7 @@ bool metricgroup__has_metric_or_groups(struct perf_pmus *pmus, const char *pmu,
- 		.metric_or_groups = metric_or_groups,
- 	};
- 
--	return metricgroup__for_each_metric(table,
-+	return metricgroup__for_each_metric(pmus, table,
- 					    metricgroup__has_metric_or_groups_callback,
- 					    &data)
- 		? true : false;
-diff --git a/tools/perf/util/metricgroup.h b/tools/perf/util/metricgroup.h
-index bc5d3d21f405..2cc28b3eb983 100644
---- a/tools/perf/util/metricgroup.h
-+++ b/tools/perf/util/metricgroup.h
-@@ -85,8 +85,18 @@ int metricgroup__parse_groups_test(struct evlist *evlist,
- 				   const char *str,
- 				   bool cputype_filter);
- 
--int metricgroup__for_each_metric(const struct pmu_metrics_table *table, pmu_metric_iter_fn fn,
--				 void *data);
 +/**
-+ * metricgroup__for_each_metric() - Iterate over metrics in @table and system
-+ *                                  metrics matching @pmus.
-+ * @pmus: The PMUs used to match system metric compat identifiers.
-+ * @table: Optional CPU metrics table to iterate over.
-+ * @fn: Callback invoked for each metric.
-+ * @data: User data passed to @fn.
++ * e_machine__64bit() - The ELF machine of the 64-bit variant of an architecture.
++ * @e_machine: An ELF machine, such as EM_386.
 + *
-+ * Return: 0 on success or the non-zero return value from @fn.
++ * The 32-bit and 64-bit variants of some architectures have different ELF
++ * machines, for example EM_386 and EM_X86_64, whereas others, like RISC-V,
++ * MIPS and PA-RISC, use the same ELF machine for both. EM_ARM and EM_AARCH64
++ * are considered distinct architectures.
++ *
++ * Return: The 64-bit ELF machine, or @e_machine if there isn't one.
 + */
-+int metricgroup__for_each_metric(struct perf_pmus *pmus, const struct pmu_metrics_table *table,
-+				 pmu_metric_iter_fn fn, void *data);
- bool metricgroup__has_metric_or_groups(struct perf_pmus *pmus, const char *pmu,
- 				       const char *metric_or_groups);
- unsigned int metricgroups__topdown_max_level(void);
-diff --git a/tools/perf/util/print-events.c b/tools/perf/util/print-events.c
-index fe48efe9aefb..6145367d2184 100644
---- a/tools/perf/util/print-events.c
-+++ b/tools/perf/util/print-events.c
-@@ -297,7 +297,8 @@ void metricgroup__print(const struct print_callbacks *print_cb, void *print_stat
- 	groups.node_cmp = mep_cmp;
- 	groups.node_delete = mep_delete;
++static inline uint16_t e_machine__64bit(uint16_t e_machine)
++{
++	switch (e_machine) {
++	case EM_386:
++		return EM_X86_64;
++	case EM_PPC:
++		return EM_PPC64;
++	case EM_SPARC:
++	case EM_SPARC32PLUS:
++		return EM_SPARCV9;
++	default:
++		return e_machine;
++	}
++}
++
++/**
++ * e_machine__same_arch() - Are two ELF machines the same architecture,
++ *                          ignoring differences in word size?
++ * @a: An ELF machine.
++ * @b: Another ELF machine.
++ */
++static inline bool e_machine__same_arch(uint16_t a, uint16_t b)
++{
++	return e_machine__64bit(a) == e_machine__64bit(b);
++}
++
+ #define DWARF_REG_PC  0xd3af9c /* random number */
+ #define DWARF_REG_FB  0xd3affb /* random number */
  
--	metricgroup__for_each_metric(table, metricgroup__add_to_mep_groups_callback, &groups);
-+	metricgroup__for_each_metric(perf_env__pmus(host_env()), table,
-+				     metricgroup__add_to_mep_groups_callback, &groups);
- 
- 	for (node = rb_first_cached(&groups.entries); node; node = next) {
- 		struct mep *me = container_of(node, struct mep, nd);
+diff --git a/tools/perf/util/pmu.c b/tools/perf/util/pmu.c
+index 6d7f4b011f1b..52b0f500c651 100644
+--- a/tools/perf/util/pmu.c
++++ b/tools/perf/util/pmu.c
+@@ -34,6 +34,8 @@
+ #include "print-events.h"
+ #include "hashmap.h"
+ #include "header.h"
++#include "dwarf-regs.h"
++#include "env.h"
+ #include "string2.h"
+ #include "strbuf.h"
+ #include "fncache.h"
+@@ -2104,7 +2106,8 @@ bool is_pmu_core_len(struct perf_env *env, const char *name, size_t len)
+ 	 * isn't portable, for example, big.LITTLE ARM and Apple core PMUs are
+ 	 * named after their CPU rather than "cpu_core" and "cpu_atom".
+ 	 */
+-	if (env && strcmp(perf_env__arch(env), perf_env__arch(/*env=*/NULL))) {
++	if (env && !e_machine__same_arch(perf_env__e_machine(env, /*e_flags=*/NULL),
++					 perf_env__e_machine(host_env(), /*e_flags=*/NULL))) {
+ 		pr_debug("Can't identify core PMUs of a %s perf.data file recorded without hybrid topology\n",
+ 			 perf_env__arch(env));
+ 		return false;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
