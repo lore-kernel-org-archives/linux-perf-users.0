@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260537;
-	b=qqpFtbc6yo7Rbzm+fB7wA2yauk+rrPHHLrxxrammIkJuG+eBTD2DaiHI+s/NJq1ru+AA
-	 y6cKmD0crAdk3MKltxkN/ypiSaycB3HjCf+MsQyWG7xRgqaV6d77HSUfEEwznPVyJVGDH
-	 Gexkwq7BSPRGDVmUvUqYkmmroqWUilwYGm/mXdCS+yPhadHGaYKfySIPEVF7LdMbPG7OY
-	 hr2EwlVEsUyVPkzmAdMBeSJChcRbtlSMYOzdZyyd5RYrPv+v3Q5lbjjQXY0WeIXx3vUXK
-	 Dwv8AgpSzgqLE45A7m+0Rsql2m4B2Tr0n2gjUDuM8Dn+XROwtQKuqPy8/AG6r/SZ+hw==
+	t=1797260539;
+	b=ABmFuPuAF/Lfc2FOL1P9VpWUsq2KgpRU0Fjc+2W3LB8UlsqiouWQJ6+mDcKjdLD1XjiB
+	 glL4m+F2q6LgmKL4EnMFvEWUtaAyLoiEdxCaskricOFMmiSynz9eMp+C1poF3Kuq/3cpY
+	 +1uZ7wv67ZKrpCh7XvgRqg/Vm4lXkJOxvpU6qtKyLCBsT+HiF+QpfZ9PhgnaD2b18LRgS
+	 +VbuwXEFWf/QGf1g9+Ftkoa+E85kZGwJQ+rFRjEPNwZvmxqTf/qv4P8R13bZAWstq9AMb
+	 4lSa0tyXA9H2WGbc5Tdrld4pRv8oEBIqYQNpXSEeD9vlEq75DlAyhD+E0yVqEBoo+/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260539;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=mRQFE3aLG2vOYAv/DebZLXBcmMcQfJOm2mDN6CGtfCc=;
-	b=5VPwZA+dclpJDrz5szO44a0tn5cP4QMrOARKKH+sdWSWtWy5Jgx8xwNNr+t4PACkA3av
-	 8BSYrCwgdjgpzgNBz6xicRguPZ85Lo1Xug2/c2YI1521yi3NwDZIEv0T4gaQ5I/QzQ4+2
-	 S7x+mYZdq4p6L3rsWftVdgzRl8+PEEnaiCQG0AyXUv9jnDNQkbVAcAfJnigeKdZK+JyPX
-	 LGZT1kMEZNJLOO+P5lLBAHeBlFOfYMJRTw+EOhnDNjuRGQm5lq5Jt5N4fioFcz8eW5SO5
-	 zX5d3Wef01cKbdIl0rcOLm2RIXKhRMBnyXox4JvzPu6fEy5qB9chEEK4zs2fYLp1A3Q==
+	bh=df+XjEytOQL8LlzkHPStC7zMlrS5lWc6l1BCEPgyfKY=;
+	b=OY69vo8XmixFRhG4L9krSutTHHkvaeIRbHdZokZmiQw3v+TJIBNvNMbDGAZ5bHzW2PGa
+	 lKBKex2GHS9RnqDjv2nJsh7Mudk+TPX4h/XpJtiwLppJmGN1639nMNbGKLc25pMLegR7Y
+	 fhX++nxRc8ikV2EaMK4VR9VHXSvcF1xwSOvO/d1sSZ9cAhyHUqTgHqQorJ1B/PjFqYpWz
+	 zICCnKMSo3SBIM6gj5JYYbmK39VjEkiBPDVYzGmtOvKW2pwFFriih4X43MAdVHhX8F97K
+	 vVFUdfc8UX2gn74QEBvWCFqNtMnzXAudd3+sdRWK5ZtO3zqPKtovP26wzrA4VdcYQxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DNUp5wM6;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qr2rPRl2;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7F8360A3825
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:02:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7F8360A3825
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3955560A383B
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:02:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3955560A383B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DNUp5wM6
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso2650112f8f.3
-        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 07:02:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qr2rPRl2
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd86ee2b3cso5358945e9.1
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 07:02:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797260535; x=1797865335; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797260537; x=1797865337; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mRQFE3aLG2vOYAv/DebZLXBcmMcQfJOm2mDN6CGtfCc=;
-        b=DNUp5wM6IdSyttSWdozXVC+vPaZ6xU0Qhvs4O5eOiZhqn16zot73UCXQgF1qf0tHfB
-         k2QPiJwKEntbjW3mdrSfDK6AkwdMyWtZCEWOwit1C/+8yC0NLyg+rbVXxtJZnt4RLUYQ
-         elNxuRHhO7V1UhjellT/6r8oW7imreu5X5zqWR6uk5CpjQRg0eHbbYtAhvdLFq3nJrmn
-         6+0gswoWe4dYCin4ObsPEpRCI+DEMBTh4Oc5eG34UwvCWKHtdyQkjU/Z+MMFVicHzG3M
-         Mk5nc/3Jo5Llzwhvxxlm/65ef87laeModg3ZvUti4KxdK+3ZnrPXc2zLXZOH4n9KDeck
-         1XuQ==
+        bh=df+XjEytOQL8LlzkHPStC7zMlrS5lWc6l1BCEPgyfKY=;
+        b=qr2rPRl28JCYtojbz5U/lMSvadRAU9gC/ckX1N/OHLRQ2QcaxmRjo0ZfCeUKrkb+64
+         n7FNLRTaRUr23YYSvUT9wR0mUFpLWMJsBLYQBp69HLDkwQUm02MSMdLi9YTeL1FoGbd/
+         1p2XJYqtpExuF2XS9h/G1UGU2xH+HtiewdqeuOKMmgBPdQX42fe85oXNpNf1QmZBy3yE
+         J4xYoPsE9bxUZQLBg73wJJcAQzYgabTBox1hSf8neuIVTKEmoux3f6wiWw4XxSw5zCQc
+         X4+66wjIaqDIVw6rr5d65S2WhzHbXEr1HS8mjRoHadT//+SKgfIIrJw6QpjB182eOvph
+         OmNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797260535; x=1797865335;
+        d=1e100.net; s=20260707; t=1797260537; x=1797865337;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mRQFE3aLG2vOYAv/DebZLXBcmMcQfJOm2mDN6CGtfCc=;
-        b=w3YfYbawxgPosS+8HQnaATkf+fWc8Y04dpy4W+oTWP6GT1jC3ewwSThxoP++hvjq6e
-         hYXHfz/o9Ytp902S4cUnw+x0rOXaOXLuKwjHdUe7U93Tz6wfyaTejGjnSMkOw9Jd28uZ
-         Vh48YIZuINjDdKFKMuyNjAR34pKxMxTMNRVWF4i+igOu00b9t+/JRa1lxAkJO7YSmSem
-         hyu+ScHm1TG2etgFtM9/cckWOMubyCLBWIpvgvCru/igEBggm+NxzK5jhuB3FV+H8fL3
-         1DrCde8KvKkohOr2SJGaH5WWQ2i1XDx0Hd2m2lzckuViZrZJSf0NBG5oE4OxPB/XBpnB
-         T/ZQ==
-X-Gm-Message-State: APuU4Z9wpBMTE7rdz/jHzuo0JoBsSkPAcCUOHSdYkaB9i5JQq0111UWl
-	8ey51HqATsKPLAEdIFl4+afFIXrlr7o3kuiWPDHUPuRly5XiWPR/5HoievH7PAIa7rJWhZm48nZ
-	2/9Pp
-X-Gm-Gg: AZFdTZd7IJ8rQYER7bmAjypizM6U6A8kSv2UB8OyChBrXJDBP2zbrb4vIeDcd7qSo9P
-	ySCrAlS+V2KISmrIPso5wC9D287doEBUv1r8DdoisChAShUVlZVHboZiP5U4VVeRsi4BzTCNOXG
-	979BtiOWm5za6zN07Iuo3lNqIKMPqTIpLxk4b7mqmOhFd6tJOmfb1Qm4krPGD/KODRfGtNhnExy
-	qwqoB5gjMzvJ+Hs0q6ucIsti4LfGAG2ILJPcgrGiJiZJYflUO2AWUwfcrGxu9sXw5U2nd4QOn5n
-	oDO72S4dFG7MqxM44IJrtm5bxCzj5pDIIgcECGOOmN84LKOfzhHsWJ36xDTZDNRYAmeyycKbz5k
-	e6E9LNaMuHzdN1oKA4xoaCd13y8p2/1CaLzuKm5AYAl6ppnK6zdbFwRefh5lMovQQBdC/lx0B/d
-	LOxyGB1qdqcXrslZSiSahy6GpDuz3ZD8FlmBNAEqYENCLPcAAcZbX28UvG8NP6SFuYYxqQRr03C
-	yTi404HHiGkfW0bd9C9k1RJWgrA94MhfnGtvSa7ZH8GCPegiM8heCd4CD3px9Ngw2AANuw05zSe
-	GEpq6//WIzJqeYYZ4AiQ3Co+mWlFRrKc
-X-Received: by 2002:a05:600c:8012:b0:4bc:3209:9983 with SMTP id 5b1f17b1804b1-4bc36817ed3mr118340315e9.3.1797260535264;
-        Mon, 14 Dec 2026 07:02:15 -0800 (PST)
+        bh=df+XjEytOQL8LlzkHPStC7zMlrS5lWc6l1BCEPgyfKY=;
+        b=aXBnhvYsKnrqVlFVcVGkcyEEXkqJDi2kx+CEWmsiVgCpcToc7pjeorjdhgzJLw1jVy
+         GuHVN3NwgKfcCPFWp5JbbJGNv6SQxsbZhMWukltnjd82+d6piroojpMPUj/C1XNKiWtL
+         SQxl1n+9V4hXL1QiSSiTw0226LJZTqxvHbU855L2P1GmN+CfZs7ehxTw+9Tncqbd+zyn
+         sSZk+675aP23P5wOLq1ohuYZtyDprixkl6/6o3BCmQ3s6PZ3F5lxBfHUu6/1FFbeiMnY
+         1gkxZuVY1+P5ZJy53vNcECP/HnJTN1TjWtSZknURUllQ2LDiKBYk+IyYAkNZi999fKhk
+         pn9w==
+X-Gm-Message-State: APuU4Z+J6Q9dHAAjYUgXecK1C6o4Pv9eCC6ERyK3yRb5ga9aj9SKYzXb
+	0MRq3WgotKoVk879R99U6Y29dAnwykXpadjZ37w6VNGdSrivxxLfFBT3cszthz9+li+1sQXI+fe
+	vcSQI
+X-Gm-Gg: AZFdTZdDUP/RKluTZ5IRIS7JQkrMzRVK2coMZDWeZiO8L2Z3P3o1zXYqkfb048fXdfi
+	++B8HuhKKvx9ezCPr1WdATBujovM1pNSJZdQ4EaZZCBVPaoLS3cP4R5XQshi/defzs3baCnBxzG
+	K5N28vhfwPYmnKCl/jVAGAn7EUhQ8HRoAXv0NPLNUdyG+t0g+B7t+5Hdwvk5vOHVsE2WkNkcjRw
+	izcldQZ/x7erS6gW5UMUIPznEr7k0anzmhWlHzw7SsjpE9zEi5/mDxeOVw6MSTOwVj76hexPpTC
+	Bd1uUs2xMsknTvv0s5Zt1OLQdbI4wdw/hBYbbrp7tvyDXdKBFL2hj+6rSaTLc6+/Kh+6jdzExJM
+	3e9oIZuRXXpBWIMfZPpwhbbTJgv4gq1uhWPBRnVl8gI4Hx+QhabOmpigFAGt4bmXBzezGUtv/1h
+	kzcRa5mnaQVb93VG0AnSR0aMJFAI4xreTRXqWTYcXk5hfrIsxIk7FGb5abHpY5HpE4zkCRr/706
+	d4m+rPclyY/903QEE3mIL1X80cmSECBoQp89g7GhZ+3bP/MJ+oYHn6W9g6c0qH9JbEpaXcAX7sC
+	J/NopWPz/h+blddvkUS59ymF94d/8Z3K
+X-Received: by 2002:a05:600c:3490:b0:4bc:9068:fc43 with SMTP id 5b1f17b1804b1-4bc9068fce8mr82631565e9.20.1797260536320;
+        Mon, 14 Dec 2026 07:02:16 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm4641255e9.10.2026.12.14.07.02.14
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm4641255e9.10.2026.12.14.07.02.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:02:14 -0800 (PST)
+        Mon, 14 Dec 2026 07:02:15 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Mon, 14 Dec 2026 15:01:16 +0000
-Subject: [PATCH v3 11/36] perf cs-etm: Remove old pipe mode support
+Date: Mon, 14 Dec 2026 15:01:17 +0000
+Subject: [PATCH v3 12/36] perf cs-etm: Track threads in timeless mode
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -93,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-james-coresight-jit-v3-11-ded477841da5@linaro.org>
+Message-Id: <20261214-james-coresight-jit-v3-12-ded477841da5@linaro.org>
 References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
 In-Reply-To: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -106,88 +106,106 @@ Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
  coresight@lists.linaro.org, James Clark <james.clark@linaro.org>
 X-Mailer: b4 0.16.0
 
-Pipe mode hasn't been supported since we added several peeks to
-cs_etm__process_auxtrace_info_full() that require random access. Even if
-it was supported, we would have to buffer the whole file anyway to make
-fully ordered decoding work. You don't know if one core stopped tracing
-for good or whether to wait till very end of the file for its next
-buffer. IntelPT has the same issue, see 'perf-intel-pt.txt#Pipe mode'.
+Associating TIDs with PIDs is useful with and without timestamps. This
+is an old assumption from when timeless == per-thread mode so remove it.
+
+Update the comment to say exactly why this needs to be done and move it
+to a single function so it's not repeated.
 
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/util/cs-etm.c | 38 +++-----------------------------------
- 1 file changed, 3 insertions(+), 35 deletions(-)
+ tools/perf/util/cs-etm.c | 53 +++++++++++++++++-------------------------------
+ 1 file changed, 19 insertions(+), 34 deletions(-)
 
 diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
-index 0cc525e88b06..a2df3801b280 100644
+index a2df3801b280..016629325b3f 100644
 --- a/tools/perf/util/cs-etm.c
 +++ b/tools/perf/util/cs-etm.c
-@@ -66,7 +66,6 @@ struct cs_etm_auxtrace {
- 	 */
- 	bool per_thread_decoding;
- 	bool snapshot_mode;
--	bool data_queued;
- 	bool has_virtual_ts; /* Virtual/Kernel timestamps in the trace. */
- 	bool use_thread_stack;
- 	bool use_callchain;
-@@ -3145,33 +3144,7 @@ static int cs_etm__process_auxtrace_event(struct perf_session *session,
- 	struct cs_etm_auxtrace *etm = container_of(session->auxtrace,
- 						   struct cs_etm_auxtrace,
- 						   auxtrace);
--	if (!etm->data_queued) {
--		struct auxtrace_buffer *buffer;
--		off_t  data_offset;
--		int fd = perf_data__fd(session->data);
--		bool is_pipe = perf_data__is_pipe(session->data);
--		int err;
--		int idx = event->auxtrace.idx;
--
--		if (is_pipe)
--			data_offset = 0;
--		else {
--			data_offset = lseek(fd, 0, SEEK_CUR);
--			if (data_offset == -1)
--				return -errno;
--		}
--
--		err = auxtrace_queues__add_event(&etm->queues, session,
--						 event, data_offset, &buffer);
--		if (err)
--			return err;
--
--		if (dump_trace)
--			if (auxtrace_buffer__get_data(buffer, fd)) {
--				cs_etm__dump_event(etm->queues.queue_array[idx].priv, buffer);
--				auxtrace_buffer__put_data(buffer);
--			}
--	} else if (dump_trace)
-+	if (dump_trace)
- 		dump_queued_data(etm, &event->auxtrace);
+@@ -3003,23 +3003,22 @@ static int cs_etm__process_timestamped_queues(struct cs_etm_auxtrace *etm)
+ 	return ret;
+ }
  
- 	return 0;
-@@ -3473,12 +3446,8 @@ static int cs_etm__queue_aux_records(struct perf_session *session)
- 						 cs_etm__queue_aux_records_cb, NULL);
+-static int cs_etm__process_itrace_start(struct cs_etm_auxtrace *etm,
+-					union perf_event *event)
++static int cs_etm__associate_tid(struct cs_etm_auxtrace *etm, pid_t pid,
++				 pid_t tid)
+ {
+ 	struct thread *th;
  
+-	if (etm->timeless_decoding)
+-		return 0;
+-
  	/*
--	 * We would get here if there are no entries in the index (either no auxtrace
--	 * buffers or no index at all). Fail silently as there is the possibility of
--	 * queueing them in cs_etm__process_auxtrace_event() if etm->data_queued is still
--	 * false.
--	 *
--	 * In that scenario, buffers will not be split by AUX records.
-+	 * No entries in the index (either no auxtrace buffers or no index at
-+	 * all).
+-	 * Add the tid/pid to the log so that we can get a match when we get a
+-	 * contextID from the decoder. Only track for the host: only kernel
+-	 * trace is supported for guests which wouldn't need pids so this should
+-	 * be fine.
++	 * TIDs share their maps with their PID, but the association between the
++	 * two is only tracked by Perf on COMM, FORK and SAMPLE records.
++	 * Trace doesn't generate normal samples, and COMM and FORK may be
++	 * missed when attaching so pass the relationship using other record
++	 * types.
++	 *
++	 * Only track for the host: only kernel trace is supported for guests
++	 * which wouldn't need pids so this should be fine.
  	 */
+-	th = machine__findnew_thread(&etm->session->machines.host,
+-				     event->itrace_start.pid,
+-				     event->itrace_start.tid);
++	th = machine__findnew_thread(&etm->session->machines.host, pid, tid);
+ 	if (!th)
+ 		return -ENOMEM;
+ 
+@@ -3028,19 +3027,18 @@ static int cs_etm__process_itrace_start(struct cs_etm_auxtrace *etm,
  	return 0;
  }
-@@ -3886,7 +3855,6 @@ int cs_etm__process_auxtrace_info_full(union perf_event *event,
- 	if (err)
- 		goto err_free_queues;
  
--	etm->data_queued = etm->queues.populated;
- 	return 0;
++static int cs_etm__process_itrace_start(struct cs_etm_auxtrace *etm,
++					union perf_event *event)
++{
++	return cs_etm__associate_tid(etm, event->itrace_start.pid,
++				     event->itrace_start.tid);
++}
++
+ static int cs_etm__process_switch_cpu_wide(struct cs_etm_auxtrace *etm,
+ 					   union perf_event *event)
+ {
+-	struct thread *th;
+ 	bool out = event->header.misc & PERF_RECORD_MISC_SWITCH_OUT;
  
- err_free_queues:
+-	/*
+-	 * Context switch in per-thread mode are irrelevant since perf
+-	 * will start/stop tracing as the process is scheduled.
+-	 */
+-	if (etm->timeless_decoding)
+-		return 0;
+-
+ 	/*
+ 	 * SWITCH_IN events carry the next process to be switched out while
+ 	 * SWITCH_OUT events carry the process to be switched in.  As such
+@@ -3049,21 +3047,8 @@ static int cs_etm__process_switch_cpu_wide(struct cs_etm_auxtrace *etm,
+ 	if (!out)
+ 		return 0;
+ 
+-	/*
+-	 * Add the tid/pid to the log so that we can get a match when we get a
+-	 * contextID from the decoder. Only track for the host: only kernel
+-	 * trace is supported for guests which wouldn't need pids so this should
+-	 * be fine.
+-	 */
+-	th = machine__findnew_thread(&etm->session->machines.host,
+-				     event->context_switch.next_prev_pid,
++	return cs_etm__associate_tid(etm, event->context_switch.next_prev_pid,
+ 				     event->context_switch.next_prev_tid);
+-	if (!th)
+-		return -ENOMEM;
+-
+-	thread__put(th);
+-
+-	return 0;
+ }
+ 
+ static int cs_etm__process_event(struct perf_session *session,
 
 -- 
 2.43.0
