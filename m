@@ -1,60 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258751;
-	b=ZltFIIGl95K257fBRk6Z/+g5MIafy2OIKTZcUPeD5g5zlaaeM4iPdPqu4zqxyi3J6jPx
-	 Gn2lCoA9aPlvZH+O4ktj3IsjtLaUQW3r0xLo05OmcQ5RtKs/Q29tvWHJuo65sfC1msR+6
-	 2OG+7zgWb5SR+OrTsi2iL/GT84YJ+qgSKSF4G1bx5+f3b/h/G14uLUVPMW6OJtQVpQLmK
-	 tDIsssJhzEHC3h+hcvZbVbKhhStTeYUHXqF7ZNfmrYJKIiErCvwM37k7mdIhcsDDI/Hem
-	 E2aijhIHX/xOaljJt4+wDysEezcqX8URG8LX/o5UNwyxlyeMWgQbaDJV2XN7cXFwHfA==
+	t=1797258899;
+	b=QJD/2QsyEGa+GZ5VdTjD0apcxqkhofnYiALoMpIO0QhMXWDFXTyLN22O+O5Xq4yeECR0
+	 hMGwbrCYhZyWmDHkLbQFVh7b1E14Vb/KtNLV1sH8n0KUq44sPKHL7cS3KfZ3RWqqBYix2
+	 ZcgHCwnhLm1L4OSfVeY6s+u9ce+2qP8L1Uul6P3U3XB8QE6rgz1vwKjqa7X77MOIFV/8U
+	 PxDaAZ5lR0DVdTsx86PbJ3P7CO+MwS/v/9YjY8DouJA1a9AqgBeeNKBWHWsf4DQz0Bndv
+	 Q92PBsNA0IDjZoAY70oUA2zNZWm9MCA7XHuTjsCO5VNkqAi/5CR6PmBiq23pN9l6J4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258751;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=LQkd60TQRmAJkmk5Uu86k561oPiq7BnwesoNhBkcdKA=;
-	b=U9d+B86UO3RkbL0S7GMlVXzsBJdzo3bpAFYCKmyavPV5YqnLyG1ocUwPwh79v/hVxBV2
-	 agydGpL87tkh+E33MDZ9/dH5QBrbg7hdtmCs7blAa/8qaEKbkPBKCohqIbHJjdRK/i76w
-	 obs5YG3N+FDN7uE4l6Uaq/4upmmj70Wkhw5Puj56elCA4OhToHTRTirEYQBaI18/tRj2n
-	 2msc6bx5rkXCA16FJs14eqGK53HuJAz13CMfdUx/F+qyeITaUiLhb6SFOsNBCmmoQyTeL
-	 I+wfZ6TBRhkuIzFYeR0RuJgERO6Dz+roP07l6QrQ99mhRKnfk207jT8jzDn3/BTx/Xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258899;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=/Hj3GUGbZx5z1xGPaUFcYP69xaBft9cqoPjosGofTH4=;
+	b=rErbkWAPODu/QwO1hylI/GjS35b/RmkeAxVQc7wJxF+re3bD3bMBhkplHhz9g9JT8Z7A
+	 WtUnPBc1ppD2fFDgQCh/DIyewZD0DpaFC8iHxIdzIxJoNkoZVhQWgB67rwyt5N7hsMh7p
+	 MatADQI9TcFuMhJmJJpMxzoBiebwtqymHsIjfDOc/zfu4isQLHqfUNEt/2AII8e+r3rhx
+	 WGEfVKhDlA+XQrF1V55IzykvJbYV0CFJ6IAFXSyzZQ9hun06uWBcIXTCOzb+Kea1D6EFJ
+	 jR+AkchNKoaiqveve8iZ57dwmqNBNXJ/QVNVx8vANqBfV80xScUfk3DNiE8eom5J4kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H65JX3HA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oeTJ9G1y;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3867606A32E;
-	Mon, 14 Dec 2026 14:32:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE4F7606A682
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 14:34:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE4F7606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H65JX3HA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ABF01F00936;
-	Mon, 14 Dec 2026 14:32:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797258751;
-	bh=LQkd60TQRmAJkmk5Uu86k561oPiq7BnwesoNhBkcdKA=;
-	h=From:To:Cc:Subject:Date;
-	b=H65JX3HAaPyWG3e6C535FWvlq1OX1eRbILuTk2Ip7HB7Z5xTdpDQHb9ykhAzyOOms
-	 KyN7iRVz5VTXjVx0H4q5MT9s1Jo9/eFEcJLEvK7VPJ7sYL4ByZ51Z29eu2vur0lCVi
-	 jXUHV+iajiABHTyMdJikk4wAzmzdhfBy5K/zp9s/alLe7DDb8c8BCpQTdvuPPzuFQi
-	 idiwKn8i3AY+wDse+K6iCV/u0Zvw7/TwbMihWTTi++CflaIt0jwD7wDSvjZlPRBnGA
-	 ws2bnWD7rYRm6zELB5oVn1R8rfLguaxgYoB6ggoBqPrmI3iOjf0KvGTvEK1oFHkP7Y
-	 ALzHqH9t6c2dg==
-From: Puranjay Mohan <puranjay@kernel.org>
-To: Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>
-Cc: Puranjay Mohan <puranjay@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	James Clark <james.clark@linaro.org>,
-	Kunal Pathak <kupathak@meta.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] perf: arm_brbe: Freeze on PMU overflow only when kernel branches are recorded
-Date: Mon, 14 Dec 2026 06:32:14 -0800
-Message-ID: <20261214143216.238361-1-puranjay@kernel.org>
-X-Mailer: git-send-email 2.53.1
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oeTJ9G1y
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-389f9109379so3848072eec.0
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 06:34:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797258896; x=1797863696; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/Hj3GUGbZx5z1xGPaUFcYP69xaBft9cqoPjosGofTH4=;
+        b=oeTJ9G1y7NoavZO9vl3jQ97Ul6Z9a4njNGi+bkV7FNfhv5myZaeSAE45CBg7zajAr9
+         n4bc6DEtIJ+iV6oUrScuV/5fQbZ6mpBTtWRzfS9eSmHUnWDwO+858SaT2xCm7SGV8+4B
+         vigp6zpGHeiZKrYQeUlNByreMRhg8zR25SBB8OuyXhMPRR2Rzy8o+iqnHcj3KebeL4oG
+         5GdTV8f1RtY278diViSyDMTR3/3JezdrYlPYG60XIoEAjzatgsCepc/NG1DkgrJiqFyx
+         7nwbhD2pCQkvvCC1OYQ5rJKDbsvDpWXYNIdBuOQZkKN+WJ1hU9UGYP41YNfwTKw5whbs
+         u9Eg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797258896; x=1797863696;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/Hj3GUGbZx5z1xGPaUFcYP69xaBft9cqoPjosGofTH4=;
+        b=G6ILVR4G9eVsjVuU+IBPLrh3VnEwnsS/6+t241rkwtiiNFCV9po8JTyh/PluLhupch
+         FacjAxU62Jdsb3tKFNQpl6ZVS1WQ3q6ZZPkcp63YXnMMfagR2PXPBA6lKpGu5yL1Tbec
+         0p2LLuB2/y+/ALyPGPjf5lqtUi5EBHLqcRAd7hdLQODP16rXjmpumcJCyCN354JYBRbu
+         dMK9YV384YaD6GPTB98MYjNntz1I8RYIGC8D9MRlSnMTxIbttYToZ1Adqpj1tBhtQEkm
+         2ZMMd8xUfnGwzUdat+gvcO/5UhEXrxACFulMP/1PMDGkaaKN+up6g+vUUnn5hb/QPaWM
+         0BTw==
+X-Forwarded-Encrypted: i=1; AL+hErF3KIxkpz3Vglvh9hJmwgV1Nn29ohB8LGwGxhP1mhN7b1qvomcEMTaYLkDFSeMjR6ucO6MXSgqZmzR7Uykp7yys@vger.kernel.org
+X-Gm-Message-State: APuU4Z/bUxmrosG4SWd6IEKLTxGRKOhKkksI1uJvn1NUhFeG0SHiEUlL
+	3KlyxvEx0YkiTuu03KBayOkOmgkwLXiu/AIUd7fy229Ekikj4thtgzP4I043xSnvMxD1n9VoaLr
+	nniFhoZf/+w==
+X-Received: from dycmc21-n1.prod.google.com ([2002:a05:693c:2215:10b0:383:7f56:6996])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:2d94:b0:387:6822:49c
+ with SMTP id 5a478bee46e88-389fc97ad67mr8383907eec.31.1797258895630; Mon, 14
+ Dec 2026 06:34:55 -0800 (PST)
+Date: Mon, 14 Dec 2026 06:34:51 -0800
+In-Reply-To: <20261214105401.GN2668804@noisy.programming.kicks-ass.net>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -63,72 +78,81 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261214105401.GN2668804@noisy.programming.kicks-ass.net>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214143451.3517877-1-irogers@google.com>
+Subject: [PATCH v2] perf/core: Fix stuck rotate_disable on fork() inheritance error
+From: Ian Rogers <irogers@google.com>
+To: peterz@infradead.org
+Cc: acme@kernel.org, adrian.hunter@intel.com, irogers@google.com, 
+	james.clark@linaro.org, jolsa@kernel.org, linux-kernel@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, mingo@redhat.com, namhyung@kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-BRBCR_ELx.FZP is set for every branch stack event, so the branch records
-stop at the counter overflow, while the sampled IP and callchain are
-taken when the interrupt is taken. Branches in between make the newest
-branch record disagree with the callchain leaf.
+Before iterating parent_ctx->flexible_groups in
+perf_event_init_context(), parent_ctx->rotate_disable is set to 1 so
+rotate_ctx() will not modify the flexible_groups tree from interrupt
+context while sleeping allocations run in inherit_task_group().
 
-The freeze keeps the overflow handler's branches out of the records,
-which only matters when EL1/EL2 branches are recorded. With only EL0
-recording enabled, neither the handler's branches nor the exception into
-it and the return from it are recorded, since exception and exception
-return records are only enabled together with kernel branches.
+If inherit_task_group() returns an error while iterating
+flexible_groups, jumping directly to out_unlock skips resetting
+parent_ctx->rotate_disable to 0. Because the parent task survives the
+failed fork(), rotate_ctx() permanently returns early for parent_ctx
+until a subsequent fork() succeeds, starving overcommitted flexible
+events on the parent while perf_rotate_context() continues to trigger
+on every multiplexing tick.
 
-Set FZP only when the merged BRBCR value, which is shared by all events
-on the CPU, enables EL1/EL2 recording. With FZP clear, BRBE is no longer
-already paused when the interrupt handler calls brbe_disable(), but the
-ISB in the PMCR write that follows it still orders the pause before the
-records are read, so only the comment needs updating.
+Break out of the flexible_groups loop on error instead of jumping to
+out_unlock so parent_ctx->rotate_disable is always cleared under
+parent_ctx->lock. On error, inherit_task_group() either leaves
+child->perf_event_ctxp NULL or clears inherited_all, so the child_ctx
+cloning block is still skipped.
 
-On a Neoverse V3AE system, with system-wide perf record -e br_retired:u
--j any,u --call-graph fp, llvm-profgen rejects 76% of the samples as
-bogus traces with the freeze, and none without it.
-
-Suggested-by: Kunal Pathak <kupathak@meta.com>
-Signed-off-by: Puranjay Mohan <puranjay@kernel.org>
+Fixes: e7cc4865f0f3 ("perf/core: Fix event inheritance on fork()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- drivers/perf/arm_brbe.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/perf/arm_brbe.c b/drivers/perf/arm_brbe.c
-index 2ee0d8e0c5327..974707f05283c 100644
---- a/drivers/perf/arm_brbe.c
-+++ b/drivers/perf/arm_brbe.c
-@@ -376,7 +376,7 @@ static u64 branch_type_to_brbfcr(int branch_type)
-  */
- static u64 branch_type_to_brbcr(int branch_type)
- {
--	u64 brbcr = BRBCR_ELx_FZP | BRBCR_ELx_DEFAULT_TS;
-+	u64 brbcr = BRBCR_ELx_DEFAULT_TS;
- 
- 	if (branch_type & PERF_SAMPLE_BRANCH_USER)
- 		brbcr |= BRBCR_ELx_E0BRE;
-@@ -511,6 +511,10 @@ void brbe_enable(const struct arm_pmu *arm_pmu)
- 		}
+Changes in v2:
+- Drop the redundant !ret check in if (child_ctx && inherited_all) per
+  Peter Zijlstra's review, keeping only the one-line break fix.
+
+Fuller explanation of the error paths and verification:
+When inherit_task_group() fails in the flexible_groups loop:
+1. If alloc_perf_context(child) fails, it returns -ENOMEM without
+   clearing *inherited_all, but child->perf_event_ctxp remains NULL so
+   if (child_ctx && inherited_all) evaluates false.
+2. If inherit_group() fails, inherit_task_group() explicitly sets
+   *inherited_all = 0 before returning the error, so
+   if (child_ctx && inherited_all) again evaluates false.
+
+Verified in QEMU with an out-of-tree 1-slot mock task PMU opening 3
+inherited flexible events (all rotating ~1/3 time each before fork()):
+after forcing an -ENOMEM failure in inherit_task_group() during fork(),
+2 of the 3 events got 0 ns running time over a 120 ms spin on the
+unpatched kernel, whereas with this fix all 3 events continued rotating
+evenly (~40 ms each over 120 ms) with zero lockdep/atomic-sleep warnings.
+
+v1: https://lore.kernel.org/all/20261214012919.263101-1-irogers@google.com/
+
+ kernel/events/core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 0b015a868df6..e8eb9f18e311 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -15311,7 +15311,7 @@ static int perf_event_init_context(struct task_struct *child, u64 clone_flags)
+ 		ret = inherit_task_group(event, parent, parent_ctx,
+ 					 child, clone_flags, &inherited_all);
+ 		if (ret)
+-			goto out_unlock;
++			break;
  	}
  
-+	/* Freeze only if the overflow handler's branches can be recorded */
-+	if (brbcr & BRBCR_ELx_ExBRE)
-+		brbcr |= BRBCR_ELx_FZP;
-+
- 	/*
- 	 * In VHE mode with MDCR_EL2.HPMN equal to PMCR_EL0.N, BRBCR_EL1.FZP
- 	 * controls freezing the branch records on counter overflow rather than
-@@ -536,8 +540,7 @@ void brbe_disable(void)
- {
- 	/*
- 	 * No need for synchronization here as synchronization in PMCR write
--	 * ensures ordering and in the interrupt handler this is a NOP as
--	 * we're already paused.
-+	 * ensures ordering.
- 	 */
- 	write_sysreg_s(BRBFCR_EL1_PAUSED, SYS_BRBFCR_EL1);
- 	write_sysreg_s(0, SYS_BRBCR_EL1);
-
-base-commit: 1fb5bfd9ccd2b50ce6476f1a6a663342b9f36ce3
+ 	raw_spin_lock_irqsave(&parent_ctx->lock, flags);
 -- 
-2.53.1-Meta
+2.56.1.987.g2ec0ab4260-goog
 
