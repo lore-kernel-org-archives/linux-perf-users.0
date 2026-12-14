@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797206253;
-	b=z0eoLF0SyjuPHvqqwiZDICsO3D3TDwLuw4BxBl13vs3vOnFz6xwBdyU0+E0xTk4N7EUX
-	 51T81gwuIMlAgYbme/byE1ZtGysddMH4AQNcT826pIpN7g858BuCAP5d0aF3CdnlwDJEH
-	 xvmRV+/APHyjbdsUAae/FME5fiQUKWQcpT9DLiFa5jEXvdJUHLasTnvQdzhuwr46XLIUJ
-	 IRACw36j8z6eaG3c2F4eGZCn1o/hh9ix6od/6P9NquSDbLRdlKlt+vyLLRT9kebSgLjRk
-	 +aMdPkhH3LxkdFywVR+O0eMsya+3gCm2eS8aEzOsMo5KnbmDFmcY61OsRaI784UxG8g==
+	t=1797206664;
+	b=XPPhOTPosCcIaWk9bflol3rcCIKKl+zjTK39ZKVSNBA/jgNEEoadqJdQexmgrwEg/Hb8
+	 4GXuw7MhnBOagBEdyHQ908hef24eREu7avU98MhPbofR2+/UgoD5Nl2uZOaUh3R1/QoSQ
+	 I9ldtsWbf3gycxCyf52QO9s1gsS3JMCuGmtu2M5fwh0uCCBCU+wNWaGe1OI1gpmVnWZuq
+	 sd6PW5EjrtLoct25fs+msDZgltEQt7ARo3cOb+M/MtDnUYekVq+PEbQv/S/mEe2M15F6a
+	 H8bO/G4+O3+XUXoh+gveM+XLlr43FShuzusDkQlmYxpeyFVVWNgl7mo3s4138ksaa2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797206253;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=j4dUdt5J7BYcbvaj652tXD0KeXNCsvcLx4pFKA94vHQ=;
-	b=I9Y+ZmrEQ8sssWIG9MCsfQVuUPvWgvKDcR2EihX9jVukh9qxQJBpA9twUNIN1yCpGjCt
-	 FfUo02+vYfcb/BZWDa3DWJe7C0QID0v8HPD/WRXJH6oF6sDv/3Zlrh5TkFmLcYihiHOBM
-	 8SgXjMrobQspx4s54nsSlFdJu0JgEHCI7xCHX3HHB5lLWHxyfkpDXocq7Ww1guMcuHibV
-	 w1RwAt1yHAfFQwRWALWWIoNTrkI8AutkCmzISGrSVHVo97enD/soJR4C5XQjeUpiI44at
-	 Lu/yhLU5blc3h0KcdQccgmRfwNRHFNh0IVBRfcR4JxnbuVLvupvj9lijie6O/q1kTbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797206664;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=DaFrFlC77Us046xNmfgt6zuPfhH2YmMMntYb6A7achI=;
+	b=NXz24AVyFUI09KDwNh5RAwY4iZCNQf2Afgj2V8MaQWYGrPVSUTGiDbEASMqf/SeLP/Yt
+	 2UykQc7rKcfSOrqWlctD76SwTKSwJtQlq7I2EJY5F6ETdupAh+/hUO/cYB97WHX13nWNL
+	 uEj/IkjUQg6U45Hd/OF7PRg7VH2lGF97q+7dySUch8Qn+BPoA0qXzUdv3Ciuqo/DDgnlt
+	 /dY0YLxRU11WmDjx0JIzW5Rj7vX+28q9C90SnC3w4cCx86IXtlc57BniAw0QmaP4wcCt6
+	 uXG9JF96o6wmw3NJsT/mwZquPgiZYA7WdKCdybScvnPiAwlzMB4S8o/iAOP6EgoaLbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hYZCKEcN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1DY2ovG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F1E606A327
-	for <linux-perf-users@vger.kernel.org>; Sun, 13 Dec 2026 23:57:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE7A4606A31D;
+	Mon, 14 Dec 2026 00:04:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hYZCKEcN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 825851F01562;
-	Sun, 13 Dec 2026 23:57:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1DY2ovG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03DDF1F00936;
+	Mon, 14 Dec 2026 00:04:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797206252;
-	bh=j4dUdt5J7BYcbvaj652tXD0KeXNCsvcLx4pFKA94vHQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hYZCKEcNFQkbIzb907O25cD0eDeUTsfXyuAYfnHKX/ikPygiKcXtdixGodTrt0UTg
-	 IZYbXGqQy9sv+c+RVLjloJadjB7mKIi7/R6CD9NpRKOSD3loAEHV6JM3ZcSf5EprQp
-	 E8nhc/8o0gPIIgDzFFhHq6XjQBHBwmsiotDtOkZbXw93K8HsQM5RUirLn52A9nOV7r
-	 tO0mYJM7lyJQcENvo2eUAdUyFyK1ba8RO7HnlTn+1Jqvhz5pEr0xhR5gOIeVMR+bd7
-	 JeoMMBflQyNakk08SL9C+9DjlsfZbmr9qwQ/HpD3hgpirYV5xJ2gsyb0E0zwd0E8BE
-	 67r9IvF7bD+Kg==
-Message-ID: <sashiko-outbox-267461@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] perf script: Keep exited threads for off-cpu events
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Namhyung Kim" <namhyung@kernel.org>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261213234843.393443-1-namhyung@kernel.org>
-References: <20261213234843.393443-1-namhyung@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797206664;
+	bh=DaFrFlC77Us046xNmfgt6zuPfhH2YmMMntYb6A7achI=;
+	h=From:To:Cc:Subject:Date;
+	b=E1DY2ovG+AuPxI2m0xW/rX0J2unQTAiWXH+RCaVl7HqVm7YPNdYErfdXYMWITfxes
+	 8aiuual73iXe4GV9DkefJi0izpjnrRFmD6WTKMu7fMgJ14KoyDAHskWZCras8GLhJl
+	 48fO4FrVNzY6TeFdqo9Hq19gikL2ksgz5r/IythTMRN5/1MTtFVh2ilQafsGjGxkni
+	 3d5tIlDrpqG3ysw0vjzhu1TrQmoMf62mssxtXYMemtGCLHSc1uWg4HzWTTJ09WzUmt
+	 IrK7Hx3192E0JWWS6mXMhT6qEvfHcczk81eYAaHceEGdL9lf0hdUqWdEqmuFkDSByc
+	 PNyaMmu6ZNHgw==
+From: Namhyung Kim <namhyung@kernel.org>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: Ian Rogers <irogers@google.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	LKML <linux-kernel@vger.kernel.org>,
+	linux-perf-users@vger.kernel.org,
+	Alireza Haghdoost <haghdoost@uber.com>
+Subject: [PATCH v4 00/26] perf dso: Per-binary-type DSO data cache for lazy symbols
+Date: Sun, 13 Dec 2026 16:03:54 -0800
+Message-ID: <20261214000421.407395-1-namhyung@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -59,61 +63,150 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 23:57:32 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] perf test: perf script -F dso prints only blank lines in
-  record_offcpu.sh
---
+Hello,
 
-commit 8a87272edfec4aa5b2bf23cba1cfe80220b98c3c
-Author: Namhyung Kim <namhyung@kernel.org>
+The DSO data cache currently keeps a single file descriptor, page cache,
+file size, and error state per DSO, assuming all reads target the same
+binary type.  In practice, a DSO may need cached access to more than one
+backing file -- for example, the runtime binary for annotation or trace
+decoding alongside a separate debuginfo/symtab file for lazy symbol name
+loading.
 
-perf script: Keep exited threads for off-cpu events
+To avoid interfering with the cached runtime binary, lazy symbol loading
+previously reopened, read, and closed the symbol table file on every
+lookup.
 
-This commit sets symbol_conf.keep_exited_threads when opening a perf session
-that contains off-cpu events, so exited threads remain available when
-symbolizing at-the-end off-cpu samples.  It also extends record_offcpu.sh to
-verify comm and DSO resolution for those samples.
+This series generalizes the DSO data cache to track independent state
+per binary type and switches lazy symbol loading to use it:
 
-> diff --git a/tools/perf/tests/shell/record_offcpu.sh b/tools/perf/tests/s=
-hell/record_offcpu.sh
-> index ee095df47358b..cb011f6f86a03 100755
-> --- a/tools/perf/tests/shell/record_offcpu.sh
-> +++ b/tools/perf/tests/shell/record_offcpu.sh
-> @@ -142,6 +142,19 @@ test_offcpu_below_thresh() {
->      err=3D1
->      return
->    fi
-> +  if ! perf script --time "${dummy_timestamp}," -i ${perfdata} -F comm |=
- grep -q 'sleep'
-> +  then
-> +    echo "${test_below_thresh} [Failed to resolve comm for at-the-end sa=
-mples]"
-> +    err=3D1
-> +    return
-> +  fi
-> +  if ! perf script --time "${dummy_timestamp}," -i ${perfdata} -F dso | \
-> +       grep -v '\[unknown\]' | grep -q '[[:graph:]]'
-> +  then
-> +    echo "${test_below_thresh} [Failed to resolve DSO for at-the-end sam=
-ples]"
-> +    err=3D1
-> +    return
-> +  fi
+1. Lockless type lookup and lighter cache locking (patches 1-4):
+   Make binary-type lookups lockless once resolved, switch DSO data
+   locking to a reader-writer lock to reduce contention, and include
+   related prep fixes.
 
-[Severity: Medium]
-Does perf script -F dso without ip print any DSO names here?
+2. Data cache state encapsulation (patches 5-9):
+   Hide DSO data status, size, and open state behind helper interfaces
+   so callers do not reach into internal fields directly.
 
-In tools/perf/builtin-script.c, parse_output_fields() clears PERF_OUTPUT_IP
-when -F is used without a + or - prefix.  Since process_event() only calls
-sample__fprintf_sym() when PRINT_FIELD(IP) is set, -F dso alone prints only
-blank lines and causes grep -q '[[:graph:]]' to always fail.
+3. Per-binary-type data cache (patches 10-18):
+   Split cached descriptors, pages, sizes, and error states by binary
+   type, thread the type through the data cache APIs, add multi-type
+   cache tests, and reuse resolved binary types in existing callers.
 
-Passing -F ip,dso sets PRINT_FIELD(IP) so sample__fprintf_sym() prints the
-DSO names.
+4. Lazy symbol loading over the DSO data cache (patches 19-26):
+   Handle standalone DSOs and transient fd exhaustion cleanly, establish
+   a single lock order between the DSO lock and the global open-file
+   lock (avoiding an extra per-DSO mutex), reuse the cached symbol table
+   file for lazy lookups, release its cached pages once all names are
+   loaded, and add corresponding tests.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213234843.3934=
-43-1-namhyung@kernel.org?part=3D1
+Changes in v4:
+
+* Addressed Sashiko v3 feedback: propagated entry allocation failure when
+  recording preset DSO sizes, added a single-lock read fast path for
+  cache hits, simplified DSO opening to reuse the locked open path under
+  canonical lock ordering (avoiding duplicate opens, repeated retries,
+  and stale retry snapshots), retried debuglink filename resolution on
+  EMFILE, and avoided permanently caching an unresolved binary type on
+  transient EMFILE races.
+
+* Intentionally left two previously reported items in patch 24 unchanged
+  for this series: cached symbol-table pages remaining live until DSO
+  deletion on single-symbol lookup paths that do not transition through
+  dso__named_symbols(), and the corner case where a host and container
+  binary sharing a build-ID overwrites dso->nsinfo.
+
+v3: https://lore.kernel.org/r/20261212051736.195902-1-namhyung@kernel.org
+
+* Addressed Sashiko v2 review feedback: tightened lockless binary-type
+  and fallback handling, simplified DSO opening to a single mount
+  namespace cycle per attempt with bounded EMFILE retries and proper
+  error propagation, cleaned up a redundant retry check, resolved
+  uninitialized-variable warnings with gcc, and updated commit metadata.
+* Applied Reviewed-by and Tested-by tags from Alireza Haghdoost.
+
+v2: https://lore.kernel.org/r/20261210074926.84472-1-namhyung@kernel.org
+
+* Addressed Sashiko v1 feedback by adding a lockless binary-type lookup
+  path, moving DSO data locking to a reader-writer lock, fixing fd
+  self-eviction and errno handling, avoiding 64-bit atomics, and
+  tightening the new tests.
+* Addressed mailing list feedback from Ian Rogers and Alireza Haghdoost
+  by removing the extra per-DSO lazy lock via consistent lock ordering,
+  reading the symtab type once per batch, and freeing cached symtab
+  pages after full name loading.
+
+v1: https://lore.kernel.org/r/20261206224731.3306351-1-namhyung@kernel.org
+
+Testing:
+* checkpatch.pl: 0 errors (two pre-existing conditional-indent warnings
+  around HAVE_LIBBPF_SUPPORT in dso.c).
+* Builds: clang (WARN_CONTEXT_ANALYSIS=1), gcc, and NO_LIBELF=1.
+* perf test: "DSO data", "lazy", "Namespace", and "dwarf unwind" passed
+  (3 main tests, 17 subtests, 0 failed/skipped).
+
+AI assistance disclosure:
+Developed and revised with Gemini under my direction (refactoring,
+addressing review feedback, updating tests, and drafting commit
+messages and this cover letter).  I reviewed the changes and ran the
+builds and tests above.
+
+Thanks,
+Namhyung
+
+
+Namhyung Kim (26):
+  perf dso: Add lockless fast path in dso__find_binary_type()
+  perf intel-pt: Defer auxtrace cache allocation until cache add
+  perf dso: Save errno before pr_debug() in do_open()
+  perf dso: Use rw_semaphore for dso_data locking
+  perf dso: Add dso__data_status() helper
+  perf auxtrace: Use dso__data_size() in addr_filter__entire_dso()
+  perf dso: Make dso__data_file_size() static
+  perf dso: Add dso__data_set_file_size() helper
+  perf dso: Add dso__data_is_open() helper
+  perf dso: Pass binary type to internal dso data helpers
+  perf dso: Maintain separate fd and cache per binary type
+  perf dso: Pass binary type to dso__data_get_fd()
+  perf dso: Pass binary type to dso__data_size()
+  perf dso: Pass binary type to dso__data_read_offset()
+  perf dso: Pass binary type to dso__data_read_addr()
+  perf dso: Pass binary type to dso__data_write_cache_*()
+  perf test: Add tests for multiple binary types in DSO data cache
+  perf dso: Reuse resolved binary_type in unwind and intel-pt
+  perf dso: Allow standalone DSOs in dso__list_add()
+  perf dso: Do not mark permanent error on EMFILE
+  perf dso: Order dso__lock() before dso__data_open_lock
+  perf dso: Add locked variants of dso__data_size() and
+    dso__data_read_offset()
+  perf test: Lower RLIMIT_NOFILE before first lookup in lazy open_failed
+    test
+  perf symbols: Use dso data cache in dso__load_symbol_names()
+  perf dso: Free symtab data cache in dso__named_symbols()
+  perf test: Add lazy symbol DSO data cache test
+
+ tools/perf/builtin-script.c        |   6 +-
+ tools/perf/tests/code-reading.c    |   1 +
+ tools/perf/tests/dso-data.c        | 439 +++++++++++++-
+ tools/perf/tests/namespaces.c      |   3 +-
+ tools/perf/tests/symbol-lazy.c     | 120 +++-
+ tools/perf/util/auxtrace.c         |   6 +-
+ tools/perf/util/cs-etm.c           |   5 +-
+ tools/perf/util/disasm.c           |   7 +-
+ tools/perf/util/dlfilter.c         |   4 +-
+ tools/perf/util/dso.c              | 929 ++++++++++++++++++++---------
+ tools/perf/util/dso.h              |  65 +-
+ tools/perf/util/intel-pt.c         |  40 +-
+ tools/perf/util/machine.c          |   6 +-
+ tools/perf/util/symbol-elf.c       |  79 ++-
+ tools/perf/util/symbol.c           |   1 +
+ tools/perf/util/thread.c           |   7 +-
+ tools/perf/util/unwind-libdw.c     |   4 +-
+ tools/perf/util/unwind-libunwind.c |  30 +-
+ 18 files changed, 1361 insertions(+), 391 deletions(-)
+
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
