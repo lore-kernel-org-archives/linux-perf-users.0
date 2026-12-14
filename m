@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262577;
-	b=NoqjmUSHXSejaI4daUtJt9IXKNM+BCJfrsAOB0EwsSs20L2Bchixopr4AKY0cRXq2xkp
-	 XYa7BLiXlAcRgn3J6fxpH52ZT3XHQ3dwwxXSAOKwzpJLN2r1TtfW5qXryaAKo9O9MQCwM
-	 1k/oK+zcVcuLOdR2DnEJ7E9NVCEbvzYuuYSCGsaRFbpgSuBBOXMGANJGQdT8wRd73xReX
-	 h0nFkpiheZvZn8h+wV7isMNEjWoh/e9kEYsCkhBbQMAG+tQDvW41xLO05QkI4wzgDt0Vn
-	 efoC+T+TDvd7l/B51ekq0RISL1YVdLo8uysJGrSdGPSEhtpxYLwRpBd4QLj+WubjJdQ==
+	t=1797262682;
+	b=cCS9PDxPy3EdATWyGGsRU2dfVdu/GeLgCq11sW5kTUk1nwasLpSan/aGMCyurIfGlDvq
+	 cGbeKSvaZvzvSAflGv9ikDiRW3oMZLG3hzofb8jWrqtcSvNqcS6j7+cVmvFxMN/j8/uOv
+	 Flx9qozlQGsPx9uZel7Z+cRbYyEJjo84Qqb5JYas7/wOCbbUi3x6qvG7DIRkYM+seYMnF
+	 ZnonSY0P0vxbzu0lGj5bD9hRruajLpwnlPIss/SFB3avZKrZK6pHxPCZbJ34rmH1i6iVS
+	 Abwi2/oFvAckIcp3ViH+gDxsxircqmsG0O6BvdY4iv36XnFynV7zoIuV0xn+DzmAyLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262682;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=qUiT9SnkCbqdVUg4bwpFwZ53J2khVPA6/wMJFNxAFfU=;
-	b=m8Yf4i6ce++xRteo5UWeyrqmpopCurpa0kA5GXa8oSdPC9RRXECZ1cNhW8NgPR44AJon
-	 Ij/Wn2Hw3R6x3+KCsbflsn+3GeYor+J/2TID4n9+8cueNr0xC1NduA1p/v4QmKhOeJccZ
-	 +79mPZRMyFAs5XaRaG3FZDR13nb2voxd1WjaYU9JSrP9PUe86XcDHJ4A59GOrMtihbCiC
-	 8eq50WSx+EGAk5HcdfmLSJUUB2keLw/dZOUgqBX2LAQSJbKTZngAnehjly6MM+URFgTuo
-	 lhbtAEQCexTLCgGNxSuktQlpLJXnh5glBo+f3HMspb1a1j68bW7omD4myT/1VBOViHw==
+	bh=bBIgZeN8s59fSw9T+kDWH13g4Yn+UiggWCQvu3iPqJU=;
+	b=WKGNVwJp9xHXqSn9DaS1sGnIXlOiDubpnAJzwXXhlzC724cEWbej+GCWbqBP09duaLlW
+	 U+5wLCCWP4CAIJ0GwMLhZ/LspVTzeJ+fYHVqo9DQwarX3eHBpk3wSD6mCx4aPYrnBHxmK
+	 tYsrIrP+jCc3pYmYLWVGwKp8lD6z/U9DZtwvymNs2Pc0CDPEUuCXLSlr5ISWm3XCD/jg1
+	 4t0LCjtvndLOljsoYrKP2JprbH/rtgx1OcGItiXX6MViF4pruOT8O3fB9ZNEhnYx+NLfw
+	 c1HVBnufiKJ3hmdahQOkx/2Kv7xHNMZ5QChJzHq7hjFDC3LxXWmi+Ht00krZc6eHuaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOHvJBo7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwIzcpMa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BAA2606A31D
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:36:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00BB2606A329
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:38:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOHvJBo7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C91E81F01564;
-	Mon, 14 Dec 2026 15:36:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwIzcpMa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77DF71F01564;
+	Mon, 14 Dec 2026 15:38:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797262576;
-	bh=qUiT9SnkCbqdVUg4bwpFwZ53J2khVPA6/wMJFNxAFfU=;
+	s=k20260515; t=1797262681;
+	bh=bBIgZeN8s59fSw9T+kDWH13g4Yn+UiggWCQvu3iPqJU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NOHvJBo7fRdRfMnLsuwiAuESg/N/7g8QA253LFCizltNaRxAOIs0e0zw32o5cT8t7
-	 D9rkTT+oFBojdHyt5ZF7R6lCLxhqhYxdaG7DkaA79yM6hlhuPjvj/u/PRyHGK+g73H
-	 L7pbTxe056k4ROZ68Y1dv2qvXdA4URi2Gp+27l9McWB38uSuy4JmvVTCkyLRMhwHwW
-	 yz0NmAbL3PcoVgnejP+400cp08IsCBE5AqjxjQqQnKnp3bpXk7PIfl0SjjpgwPmLhS
-	 Imm7PUiBO5UIk71LW4z1ToP+VIFJEZ5qHaS/qqNJHN9oeIrFB7TUv6TaiQ4Vlke70y
-	 iItQNvil0GV3Q==
-Message-ID: <sashiko-outbox-268894@kernel.org>
+	b=XwIzcpMaILVvmczKb/UfvN5LI8+in5KOxz9scGKNBUU3Ppe6BPj4/vehNh6PvGpj/
+	 hR1J5XnXEsk87eihjNThFkgiTV1ndEqLqNBozjNXW0i8TtaySOFdt33C1i6Eh/eC8b
+	 qf7s754kZ60cgCl7Sr5/8Tf+qNJwqxMD+JO9SAvPjFhuTptvhML2nRiH61Y3etTc9j
+	 bzk+mfSo6VLSCh1nLCvibgpHx1JZWNKDe7TEcVVInHdDYQBoNqV6FiJK4Bd1RJ2paq
+	 cvgJD7E4vba78JPYuj+A9zpz/5ioU4QeDQFW2+oAnL4LATyQW8LlNYiTfBH0rVq+Th
+	 tRw5Po0ECR+5Q==
+Message-ID: <sashiko-outbox-268899@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 30/36] perf cs-etm: Invalidate OpenCSD's cache on
- MMAPs
+Subject: Re: [PATCH v3 34/36] perf test cs-etm: Test decoding of kernel
+ modules
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Clark" <james.clark@linaro.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261214-james-coresight-jit-v3-30-ded477841da5@linaro.org>
+In-Reply-To: <20261214-james-coresight-jit-v3-34-ded477841da5@linaro.org>
 References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
- <20261214-james-coresight-jit-v3-30-ded477841da5@linaro.org>
+ <20261214-james-coresight-jit-v3-34-ded477841da5@linaro.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,131 +61,99 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 15:36:16 +0000
+Date: Mon, 14 Dec 2026 15:38:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] perf cs-etm: missing cache invalidation for kernel
-  code-modifying events
-- [Medium] perf cs-etm: redundant cache invalidations in
-  cs_etm__process_event()
-- [Low] perf cs-etm: cs_etm__process_event() gates MMAP cache flush on
-  has_virtual_ts
-- [Low] perf cs-etm: cs_etm__process_event() flushes cache on MMAP_DATA
-  events
+- [Medium] perf test: kernel_module.sh fails without libopencsd instead
+  of skipping
+- [Low] perf test: kernel_module.sh perf probe gate causes spurious
+  skips
+- [Low] perf test: kernel_module.sh [ -r /proc/kcore ] misses
+  CAP_SYS_RAWIO/lockdown
 --
 
-commit d864f02c4f22dca364dff0faea458f245a50aee2
+commit ae39aa3eef554c872310c6706c9b09161e45ba1d
 Author: James Clark <james.clark@linaro.org>
 
-perf cs-etm: Invalidate OpenCSD's cache on MMAPs
+perf test cs-etm: Test decoding of kernel modules
 
-This commit adds cs_etm_decoder__invalidate_cache() and calls it across all
-active queues in cs_etm__process_event() on PERF_RECORD_MMAP and
-PERF_RECORD_MMAP2 events when virtual timestamps are enabled.
+This commit adds a shell test that records a kernel CoreSight ETM trace
+with --kcore and verifies that etm4_enable and etm4_disable symbols are
+decoded.
 
-> diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
-> index a77a48c22396d..3d5d8b1aacc24 100644
-> --- a/tools/perf/util/cs-etm.c
-> +++ b/tools/perf/util/cs-etm.c
-> @@ -2682,6 +2682,25 @@ static int cs_etm__process_switch(struct cs_etm_au=
-xtrace *etm,
->  	return cs_etm__associate_tid(etm, sample->pid, sample->tid);
->  }
-> =20
-> +static int cs_etm__invalidate_cache(struct cs_etm_auxtrace *etm)
-> +{
-> +	unsigned int i;
-> +	int ret;
+> diff --git a/tools/perf/tests/shell/coresight/kernel_module.sh b/tools/pe=
+rf/tests/shell/coresight/kernel_module.sh
+> new file mode 100755
+> index 0000000000000..e1de96a06e7ae
+> --- /dev/null
+> +++ b/tools/perf/tests/shell/coresight/kernel_module.sh
+> @@ -0,0 +1,59 @@
+> +#!/bin/bash -e
+> +# CoreSight kernel module decode (exclusive)
 > +
-> +	for (i =3D 0; i < etm->queues.nr_queues; i++) {
-> +		struct cs_etm_queue *etmq =3D etm->queues.queue_array[i].priv;
+> +# SPDX-License-Identifier: GPL-2.0
 > +
-> +		if (!etmq || !etmq->decoder)
-> +			continue;
-> +
-> +		ret =3D cs_etm_decoder__invalidate_cache(etmq->decoder);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
->  static int cs_etm__process_event(struct perf_session *session,
->  				 union perf_event *event,
->  				 struct perf_sample *sample,
-> @@ -2723,8 +2742,21 @@ static int cs_etm__process_event(struct perf_sessi=
-on *session,
->  		break;
->  	}
-> =20
-> -	if (sample->time && sample->time !=3D (u64)-1)
-> -		return cs_etm__pop_heap(etm, sample->time);
-> +	if (sample->time && sample->time !=3D (u64)-1) {
-> +		ret =3D cs_etm__pop_heap(etm, sample->time);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	/*
-> +	 * Invalidate _after_ popping and decoding. Perf only updates the map
-> +	 * after returning from this function, so that way decoding doesn't pull
-> +	 * the old map back into the cache again.
-> +	 */
-> +	if (etm->has_virtual_ts &&
-> +	    (event->header.type =3D=3D PERF_RECORD_MMAP ||
-> +	     event->header.type =3D=3D PERF_RECORD_MMAP2))
-> +		return cs_etm__invalidate_cache(etm);
+> +# If CoreSight is not available, skip the test
+> +perf list pmu | grep -q cs_etm || exit 2
 
 [Severity: Medium]
-Should this also invalidate OpenCSD's cache on PERF_RECORD_TEXT_POKE,
-PERF_RECORD_KSYMBOL, and PERF_RECORD_BPF_EVENT?
+Should this also skip when perf is built without libopencsd?
 
-machine__process_text_poke() overwrites kernel instructions in place via
-dso__data_write_cache_addr(), and PERF_RECORD_KSYMBOL /
-PERF_RECORD_BPF_EVENT add or replace executable BPF JIT and trampoline maps
-without emitting MMAP/MMAP2 records or a context switch.  Without
-invalidating on those events, OpenCSD can continue decoding stale cached
-kernel instructions.
+OpenCSD decoding is opt-in via CORESIGHT=3D1, while cs_etm recording is
+built unconditionally on arm64.  Without libopencsd, perf record succeeds
+but perf script hits the stub cs_etm__process_auxtrace_info_full() and
+exits non-zero under bash -e, failing silently instead of skipping.
 
-[Severity: Low]
-Is gating cache invalidation on etm->has_virtual_ts safe when AUX buffers
-are ordered by etmq->buffer->time?
+Checking "perf check feature -q libopencsd || exit 2" (as in
+tools/perf/tests/shell/lib/coresight_exception.sh) would skip cleanly.
 
-When etm->has_virtual_ts is false, cs_etm__pop_heap() still orders buffers
-against MMAP timestamps via etmq->buffer->time.  If an address-reusing MMAP
-lands between two buffers without a context switch, cs_etm_decoder__reset()
-only sends OCSD_OP_RESET, so OpenCSD can serve stale cached instructions for
-the next buffer if OCSD_OP_RESET does not flush its memory-access cache.
+[ ... ]
 
-[Severity: Medium]
-Does this trigger redundant O(MMAPs * CPUs) cache invalidations during
-startup synthesis and MMAP bursts?
-
-Synthesized startup MMAP/MMAP2 records arrive after
-cs_etm__process_auxtrace_info() allocates all CPU decoders, with
-sample->time =3D=3D 0.  Because cs_etm__invalidate_cache() sits outside the
-sample->time guard, every synthesized MMAP loops over all nr_queues decoders
-to invalidate empty caches.
-
-In addition, cs_etm__invalidate_cache() does not track whether a queue has
-decoded since the last flush, and cs_etm__end_queue() leaves etmq->decoder
-non-NULL, so back-to-back MMAPs and post-EOF MMAPs keep invalidating clean
-or finished decoders.  Moving invalidation inside the sample->time block and
-tracking a per-queue dirty flag cleared on flush and in cs_etm__end_queue()
-would avoid this regression.
+> +if [ ! -r /proc/kcore ]; then
+> +	echo "[Skip] /proc/kcore is not available"
+> +	exit 2
+> +fi
 
 [Severity: Low]
-Can this skip non-executable mappings marked with
-PERF_RECORD_MISC_MMAP_DATA?
+Can [ ! -r /proc/kcore ] pass even when /proc/kcore cannot be opened?
 
-When tracing with attr.mmap_data enabled (for example --call-graph dwarf),
-frequent data mappings carry PERF_RECORD_MISC_MMAP_DATA while executable and
-jitdump mappings do not.  Filtering out PERF_RECORD_MISC_MMAP_DATA avoids
-flushing every queue's instruction cache and forcing unnecessary
-__cs_etm__mem_access() refills on data maps.
+The -r check only tests DAC permissions, which pass for uid 0 without
+calling open().  open_kcore() enforces CAP_SYS_RAWIO and LOCKDOWN_KCORE
+at open() time, so perf record --kcore will fail instead of skipping in
+a container without CAP_SYS_RAWIO or under kernel lockdown.
+
+Opening /proc/kcore directly (matching record__kcore_readable()) would
+skip cleanly when open() is denied.
+
+> +
+> +if ! perf probe --dry-run --module coresight_etm4x \
+> +	--add etm4_enable > /dev/null 2>&1 &&
+> +   ! perf probe --dry-run --add etm4_enable > /dev/null 2>&1; then
+> +	echo "[Skip] Kernel debug symbols for Coresight aren't available"
+> +	exit 2
+> +fi
+
+[Severity: Low]
+Does gating on perf probe --dry-run --add cause spurious skips when
+symbols are already available in /proc/kallsyms?
+
+Even with --dry-run, perf_add_probe_events() calls
+apply_perf_probe_events() -> open_trace_file(), which opens
+<tracefs>/kprobe_events and fails if CONFIG_KPROBE_EVENTS is disabled or
+tracefs is not mounted.
+
+Without -f, get_new_event_name() also fails with -EEXIST if
+probe:etm4_enable already exists.
+
+When coresight_etm4x is a module with stripped or absent .ko files,
+dso__load() skips dso__load_kernel_sym() for kernel modules, so
+perf probe --module cannot fall back to /proc/kallsyms even though
+perf record --kcore and perf script can decode those symbols.
+
+Checking /proc/kallsyms or perf kallsyms directly would avoid these
+spurious skips.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-james-core=
-sight-jit-v3-0-ded477841da5@linaro.org?part=3D30
+sight-jit-v3-0-ded477841da5@linaro.org?part=3D34
