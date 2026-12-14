@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274327;
-	b=a+etbDzsXFxMcxtQKSnGqz/tb/AttbVkLqEOXlMWwq234kn5hJdyvjXKp3BTkhw9B/qX
-	 HzTEJ/QYhucOTDr9ZNcG93ugYKW3fSx8gz4lyEu7e9EXghh+eag67rrIWBGlHmQ6v/hKR
-	 xEwwhKvLziHxteCxaF+ER1N3o3pXpsVOfvAaW03eY2JJZ9MRhXtGicFqZ97X+8BL2dsIm
-	 46dpfX+xWe72lDEbJAk1YOaPAXTjwTlTNByKjvZ0L3ndFiODE0oxzBLZ/SQYOmlcHrT+D
-	 ZOoqm2G74iZ7yVXaVBeAIjqtJGGweaxMFUU5WHO/TWomi6uU13yiIYLUDjvcG8DX0Fg==
+	t=1797274437;
+	b=CBjr0meQNpXOOGUSehXp1K/A2oLoU+jaS3tSEZmuOZ5DMcekJDo/sdKwlV7JbuFeHx4M
+	 yxsAj+ZB7HtEJzIPgBLyq+SRgiVYHxQjt2OGQsf/SW44yAyRQE8G5Gf4w5FQK50XgtEmq
+	 L/khyorruFHre09BslAm/gXwLInC/kjq5Het2vM/6iBwn6qc1sFxODkyQV4Ip9DgKy0MN
+	 Ui88+RRwRD35biJT6k3hRs86R5prdPs6U94Mt+C5AuAPDIVLR0cG3tSieOAnbZ8tD9Icg
+	 wcf4lflKng7CwqLijEoTRhxJM6Hs67Vu8fuhSemZ5YsEY+nNv7ewXmfcFvHVhDVg6sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274327;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274437;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=8beqeXIIsQhUiNAqycpcqHqWp1PXgiSvSD6ld4EpjfQ=;
-	b=LZ26Frn7Kjszn/HUqroQZdcOPoqnnP3Cm5eOITEuI4np6xubCd1ibv0fHb0X8KCxDnXr
-	 jKWYVG/NDfWSMOXyQUOKdIvzujgKd4iAQipCExIGiRY1Pu46QtFH54yfyEzFmfs3lj1lI
-	 dW2isBrztklHG1wUhe7t5WKQF3svuzYDhhAbdufhjuxAPqsf9sW6Hwy9h1ywCKfRL8IU4
-	 U0ykFvMoTNtURmsCKo/bzDYJJWPnaEFCTHXAPVKRsDK9pyd31QUics9EkHZj3BjlBfV8B
-	 ikGsjEBCVY3ekwBue4snZRxXnzJKBgT3mvyDuzZo1iXHX3wJU/xji1zFjkTSXw9EHAw==
+	bh=iWknCDPFR8H/yQHz1zIM7EQEVDG4F7Hd/tscWAqXYic=;
+	b=Z6OdvjhDq8mN/0S6b9tKD0tyToOPBw+NIAFsYASeBUdZkhXp5ME8nrETg9ioNhQxS5D5
+	 iFcy8iQtKmQoHuKzoOAITtCpW37/sp91yNO22qmjFWdgZfL3U0tbJAhoHq7HoYDrtayqe
+	 DSfyXb1doTjeUaB+92dLJAtvk+wxK089vuB7TIBqZkTzuQvCvXxKFzlA+ZP4VbxkQAlIg
+	 p8bSmrz1nyFaQwahMiy89axxguDL7QqS3S+QQPKEWyMlu2x6w/SDQYzHZwWyW1wFhBG6G
+	 b/nv+N3uUkgw8TYi1DIUH3zzcwv/sbpTJzGAaG8sB/DGQ/jvqJrsWO1kI6Soeb5Dwmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhDZWnK1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FIl7Ze/L";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F363606A31D
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 18:52:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B56606A31D
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 18:53:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhDZWnK1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C59B31F00936;
-	Mon, 14 Dec 2026 18:52:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FIl7Ze/L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33D6E1F00936;
+	Mon, 14 Dec 2026 18:53:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797274326;
-	bh=8beqeXIIsQhUiNAqycpcqHqWp1PXgiSvSD6ld4EpjfQ=;
+	s=k20260515; t=1797274437;
+	bh=iWknCDPFR8H/yQHz1zIM7EQEVDG4F7Hd/tscWAqXYic=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jhDZWnK1ZQh2VwblfQMLeDoBofkMW1GO1drErQCuULWATSSY0O9cpGdoZU6iA+svC
-	 DzlaChRR3xaU7r+/f2eHelFqZBsz9EmXLFMdWAvLPRzj6qFmSETaUqM7+0tx6HbNRY
-	 MGOnuskYEVcuYzmwdDp0OdXqXUOR43jP1eSh2p+NCZ18mKyuSBOdUNs/4oZPA5N3U3
-	 eus+ySUbiYMqOY575lbdqjqcoLYi9DGkzstfxPJzeaOnXi5acJZ3WiRAGQXcpiw1Ze
-	 oN8EJwDXW7Oi44gqcOnWR8UvtqMeKMO7cpAIi57z04+3ImwKipZImkXzBcVWb9Xj8N
-	 pIZPiYSQUz8ug==
-Message-ID: <sashiko-outbox-269303@kernel.org>
+	b=FIl7Ze/L1MZOlGC9/BwLBwrlpMkzQb1Alg9UjYi9j2KVgL0z5yMDr1kTfKsACqgBg
+	 OZ4mljUD4b6Sf589BLqatUojpVy9aDrsFORG01X9iWzOyQTDYMbU/FbE4zQC3emoyO
+	 7eFNAPDPKy735sTNx2Ii841GfSZjUIGRUSHmsS5K9nnh9sx+wATREOjuEtZc9NsgGm
+	 aflVgb7SMiPnE7JduEjlettKStj7LD/l1UUmwP6buge77QhSoH0WtLwbK1noiSSZw2
+	 eMWbNdadTX9PirbLyMTVzmM1qTfES/XglHOxEsll3N1+7gQS1ahwWbNAY6zjwmwN21
+	 GBpgXb822khNg==
+Message-ID: <sashiko-outbox-269310@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 14/15] perf symbol: Avoid per-symbol pread() for
- bulk and alias lazy names
+Subject: Re: [PATCH v13 13/15] perf symbol: Cache and validate symtab file
+ when loading lazy names
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261214182919.602130-15-irogers@google.com>
+In-Reply-To: <20261214182919.602130-14-irogers@google.com>
 References: <20261214182919.602130-1-irogers@google.com>
- <20261214182919.602130-15-irogers@google.com>
+ <20261214182919.602130-14-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,103 +61,178 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 18:52:06 +0000
+Date: Mon, 14 Dec 2026 18:53:56 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] perf symbol: O(K^2 * L) strtab scan in
-  dso__load_alias_names()
-- [Low] perf test: test__symbol_lazy_bulk_read() never tests
-  non-monotonic offsets
+- [Medium] perf symbol: dso__can_reopen_symtab() omits procfs mount
+  check
+- [Medium] perf test: symlink check in
+  test__symbol_lazy_reopen_validation() is vacuous
+- [Low] perf symbol: Syscall overhead and extra fstat() in
+  open_validated_symtab()
 --
 
-commit 4ef8f6a491d6f5821f01612804c636a1b4b765aa
+commit e52efe3d1f7e62c28f35353d9fd015ca092b86c8
 Author: Ian Rogers <irogers@google.com>
 
-perf symbol: Avoid per-symbol pread() for bulk and alias lazy names
+perf symbol: Cache and validate symtab file when loading lazy names
 
-This commit buffers bulk lazy symbol name reads through a 32 KiB
-sequential pread() window after sorting by name offset, and resolves
-alias and IFUNC names directly from in-memory ELF string tables while
-deduplicating identical lazy symbols in place.
+This commit caches the symtab file path along with its st_dev and st_ino in
+struct dso, and reopens it via O_PATH and /proc/self/fd/ in
+dso__load_symbol_names() to validate the file before reading lazy symbol
+names.  It also checks is_regular_file() on the chroot fallback in
+__dso__get_filename() and adds a unit test for symlink and FIFO replacement.
 
 > diff --git a/tools/perf/tests/symbol-lazy.c b/tools/perf/tests/symbol-laz=
 y.c
-> index b98fe604098f0..c5217340ffb92 100644
+> index 8bba54bf345b2..b98fe604098f0 100644
 > --- a/tools/perf/tests/symbol-lazy.c
 > +++ b/tools/perf/tests/symbol-lazy.c
 
 [ ... ]
 
-> +/*
-> + * Exercise buffered bulk read_symbol_names() across multiple 32 KiB read
-> + * refills, non-monotonic file offsets, and a name exceeding the 32 KiB =
-buffer.
-> + */
-> +static int test__symbol_lazy_bulk_read(struct test_suite *test __maybe_u=
-nused,
-> +				       int subtest __maybe_unused)
-> +{
+> @@ -628,6 +630,129 @@ static int test__symbol_lazy_parity(struct test_sui=
+te *test __maybe_unused,
 
 [ ... ]
 
-> +	symbol_conf.lazy_load_symbols =3D true;
-> +	if (lazy_fixture__init_opts(&f, len, nr, /*reverse_addrs=3D*/true))
-> +		goto out_free;
+> +	/* Replace target with a symlink to a different regular file (new inode=
+). */
+> +	fp =3D fopen(decoy_path, "wb");
+> +	if (!fp)
+> +		goto out_loader;
+> +	for (int i =3D 0; i < 4096; i++)
+> +		fputs("DECOY_SECRET_DATA\n", fp);
+> +	fclose(fp);
 > +
-> +	/* Trigger bulk promotion via dso__sort_by_name(). */
-> +	dso__sort_by_name(f.dso);
+> +	if (unlink(target_path) || symlink(decoy_path, target_path))
+> +		goto out_loader;
+> +
+> +	sym =3D dso__find_symbol_nocache(dso, pick.addrs[1]);
+> +	if (sym) {
+> +		pr_debug("symlink replacement unexpectedly resolved symbol %s\n", sym-=
+>name);
+> +		goto out_loader;
+> +	}
 
-[Severity: Low]
-Does test__symbol_lazy_bulk_read() actually exercise non-monotonic file
-offsets?
+[Severity: Medium]
+Does this symlink check actually test the (st_dev, st_ino) validation?
 
-lazy_fixture__init_opts() writes names at increasing offsets and appends
-each symbol via symbols__insert(), keeping symbols->symbols in insertion
-order.  dso__sort_by_name() -> dso__named_symbols() passes that unsorted
-array straight to read_symbol_names(), so qsort() is always a no-op.
+decoy_path is written as 73,728 bytes of "DECOY_SECRET_DATA\n" with no NUL
+bytes, and in perf's own binary sym->name_off typically lies past that size
+anyway.  Because read_name_at() returns NULL whenever pread() hits EOF or
+finds no NUL terminator, dso__find_symbol_nocache() returns NULL here even
+if inode validation in open_validated_symtab() is disabled.
 
-Sorting symbols by address before calling dso__sort_by_name() (or
-writing names in reverse order relative to insertion) would make the
-test cover the offset-sorting path.
+Copying src_path to decoy_path (so it has a distinct inode with valid
+.strtab data) or writing a NUL-terminated string at sym->name_off would
+actually exercise the rejection path.
+
+[ ... ]
 
 > diff --git a/tools/perf/util/symbol-elf.c b/tools/perf/util/symbol-elf.c
-> index a3d4539587141..82b71ad62b34e 100644
+> index e623fb04cfbac..a3d4539587141 100644
 > --- a/tools/perf/util/symbol-elf.c
 > +++ b/tools/perf/util/symbol-elf.c
 
 [ ... ]
 
-> +		has_ifunc =3D group_has_ifunc(symbols->symbols, i, end);
-> +		for (unsigned int k =3D i; k < end; k++) {
-> +			struct symbol *sym =3D symbols->symbols[k];
+> @@ -1682,15 +1696,62 @@ static int read_symbol_names(struct dso *dso, int=
+ fd, struct symbol **syms, size
+>  	return err;
+>  }
+> =20
+> +static int open_validated_symtab(const char *path,
+> +				 const struct dso_lazy_symtab *lazy_symtab)
+> +{
+> +	const char *procfs =3D procfs__mountpoint();
+> +	char proc_fd[PATH_MAX];
+> +	struct stat st;
+> +	int path_fd, fd;
 > +
-> +			if (!has_ifunc &&
-> +			    group_contains_identical_lazy(st, symbols->symbols,
-> +							  group_start, write_idx, sym))
-> +				symbol__delete(sym);
-> +			else
-> +				symbols->symbols[write_idx++] =3D sym;
-> +		}
+> +	/*
+> +	 * Open with O_PATH first so a concurrent swap to a FIFO or device node
+> +	 * cannot invoke f_op->open() before we verify S_ISREG and (dev, ino).
+> +	 */
+> +	path_fd =3D open(path, O_PATH | O_CLOEXEC);
+> +	if (path_fd < 0)
+> +		return -1;
+> +
+> +	if (fstat(path_fd, &st) !=3D 0 || !S_ISREG(st.st_mode) ||
+> +	    (lazy_symtab &&
+> +	     (st.st_dev !=3D lazy_symtab->dev || st.st_ino !=3D lazy_symtab->in=
+o))) {
+> +		close(path_fd);
+> +		return -1;
+> +	}
+> +
+> +	if (snprintf(proc_fd, sizeof(proc_fd), "%s/self/fd/%d",
+> +		     procfs ?: "/proc", path_fd) >=3D (int)sizeof(proc_fd)) {
+> +		close(path_fd);
+> +		return -1;
+> +	}
+> +
+> +	fd =3D open(proc_fd, O_RDONLY | O_CLOEXEC);
+> +	close(path_fd);
+> +	if (fd < 0)
+> +		return -1;
+> +
+> +	if (fstat(fd, &st) !=3D 0 || !S_ISREG(st.st_mode) ||
+> +	    (lazy_symtab &&
+> +	     (st.st_dev !=3D lazy_symtab->dev || st.st_ino !=3D lazy_symtab->in=
+o))) {
+> +		close(fd);
+> +		return -1;
+> +	}
+> +
+> +	return fd;
+> +}
+
+[Severity: Low]
+Is the second fstat(fd, &st) necessary here, and is the extra per-lookup
+syscall overhead acceptable for regular binaries?
+
+dso__resolve_symbol_name() calls dso__load_symbol_names() for one symbol at
+a time while holding dso__lock(dso).  On regular binaries
+(DSO_BINARY_TYPE__SYSTEM_PATH_DSO), this increases each distinct symbol
+lookup from 4 syscalls (stat, open, pread, close) to 7 syscalls (open with
+O_PATH, fstat, open of /proc/self/fd, close, fstat, pread, close) plus a
+procfs magic-link traversal, increasing lookup latency and dso__lock(dso)
+hold time.
+
+When procfs__mountpoint() returns a verified procfs mount, path_fd stays
+open across open(proc_fd, O_RDONLY | O_CLOEXEC) and pins the already
+validated inode, so the second fstat(fd, &st) is redundant in the common
+case.
+
+[ ... ]
+
+> @@ -1775,7 +1840,7 @@ static bool dso__can_reopen_symtab(struct dso *dso,=
+ struct symsrc *ss)
+>  {
+>  	struct nsinfo *nsi =3D dso__nsinfo(dso);
+> =20
+> -	if (ss->chroot)
+> +	if (ss->chroot || !ss->stat_valid || !ss->name)
+>  		return false;
+>  	return (ss->type =3D=3D DSO_BINARY_TYPE__BUILD_ID_CACHE ||
+>  		ss->type =3D=3D DSO_BINARY_TYPE__BUILD_ID_CACHE_DEBUGINFO ||
 
 [Severity: Medium]
-Can this deduplication pre-pass become quadratic on large same-address
-symbol groups?
+Should dso__can_reopen_symtab() also check procfs__mountpoint()?
 
-When K distinct lazy symbols share start, end, type, binding, and
-arch_sym (as with Identical Code Folding, -Wl,--icf=3Dall, in large C++
-or Rust binaries), none are deleted here.
+When procfs is not mounted (such as offline perf report in a minimal chroot
+or container), symsrc__init() still opens the ELF binary directly and
+dso__load_sym_internal() creates lazy symbols.  Every later lookup then
+fails in open_validated_symtab() because procfs__mountpoint() returns NULL
+(having already probed /proc) and open("/proc/self/fd/...", ...) fails with
+ENOENT, leaving every symbol permanently "[unknown]" and causing
+dso__find_symbol() to return NULL.
 
-Every pair then calls lazy_syms_identical_raw_name() ->
-symsrc_strtabs__name(), re-scanning both raw names with memchr() and
-strcmp() for O(K^2 * L) work, or O(K^2 * strtab_size) if an entry lacks
-a NUL terminator.
-
-Eager loading handles the same group in O(K) time in
-symbols__fixup_duplicate(), so this can stall lazy DSO loading on
-heavily folded binaries.  Resolving each symbol's raw name pointer once
-and sorting or hashing larger groups would avoid the quadratic scan.
+Returning false here when procfs__mountpoint() is NULL would fall back to
+eager loading while syms_ss->fd is already open.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214182919.6021=
-30-1-irogers@google.com?part=3D14
+30-1-irogers@google.com?part=3D13
