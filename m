@@ -1,54 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797209341;
-	b=KKTEWwmN5ZoyexN9JCCPECkqwkH+R6CtjmsrRzhr9xX8W4kepw1DicMRY2g213g6aq7f
-	 kX4+DZBbIrGq2R0G8IJ0pz90GvrWFXl3yy+2dstGSl9Vtvdgd+wMf0uOP3v97EmZ11WTy
-	 dPDQh/eRiH1aw1NMJrzqTVwZuEpz98u879MbLkVW4NSCeheuyETb0jF8aPEiVbEguW6k6
-	 zzpuOzb5kaZ2bPZ7RdTt/6EfvIormzacpzG+pxehqGhhpALfLXFE21IXzbFZniRxNaC2r
-	 5RZHXPtEJZFwfcWM15FKGBJdYHB2RycnGHfK0+qiVPr6nLuXKnnbzBIyjz1QhHuJ2WA==
+	t=1797210458;
+	b=DfldScQEBZzPu4UvWyDtvuKPzx0xCkOR26SQvBDqjJxJEVd8bhygXn+g7gIvPwVwY45+
+	 0BUyVtuwQA4wz/e5WKIP9jCaRDJRDJth5NeD32qIzYMlF2TSfgXJ0sQRCWNf+hL3/X47t
+	 yRjBFyifaI5fxlWaPvKQ5bKtiw6fPrq/LkR9mDywmFt2unZzOvAeAVtNTmgYC1RejGqzh
+	 1B/hXlLsr4Q13G3SXpKLjmBZZL/au6y/+RD7GZHbfrXQEZvo/MecDm/QQiKAM2fJTJZMW
+	 QsKAdMMEnhrImCCsHfdCOIZZtAb3MxnsOKYttkUeaOIF/4K7hzoxSt4unFiWCBrYmeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797209341;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=NPGDQV1QGJcbLeySgaME5UInKSFQrzWMNFTY91SrR9Y=;
-	b=S1OdyOG3HRwOuISqAcfSGOJw9kXpckeuilgWzZh5dCe+a2waSGBfzFDIkrB+5HTu5rAW
-	 LoFMhg6kja+lEd7HKXvHSgpoRxkBo50htqL0IJp3+iFH9slutR/zF5Y9i2N9cV35mGBDu
-	 eEF+fUlZ/uv69Y2G9cvmc6Ona5qMSgsrAGxJI9WwpTZa31F9Vj9PH29eW0uz8u6XzVp/H
-	 e+9AoVez6tjo6RUuOY0uSi1euQO7psRxl+KS810As//ShPB4J3vSvXoGGhkJLMQG4Y3hq
-	 VGJpMjL28rHZ3Ukptkl4eGQW+f9RH5RZq0EIojlIYA4wH6PguI50Hc1IbIXgr7t5Img==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797210458;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Content-Type;
+	bh=Ner1nScAe9FUAu1cL5ZNVqXSkq0TQ5yY4M9lAiA9yNw=;
+	b=MVQZf6frNbkmI2GJy9KZF2tY4Kghsobw9gPwoxqXoObXGT7IcYjJE1UDX6LqHbmJN7Ez
+	 O+5oTj4r0tSe9wrxdF+CIvD4lcjUImX70+d4NRYRnQsozYCoFJXqgcXQq+Tin+nGAwkRv
+	 gltItCYRiMNFc3ylmHNOqHuZQqbMMNVC7oxmJDCk1wZ3Q6w/qjhvDrtAZHTuJOsv7WZD0
+	 JSJyDhrTz983P8hPbFqyxVUcUGYzApyKR8I+dtCUqjnxMQSeb6gIbP1hg5yZBMRE78nVB
+	 J/sqa8gznM9tpQBSRxqMWchEIsk5e8/m4NGq4K73vvISiFlzASQ/eNohl/3OBWpsVPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VdkqWu/G";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aCf5afUv;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8357606A31D
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 00:49:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C77606A31D
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 01:07:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5C77606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VdkqWu/G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3771D1F01563;
-	Mon, 14 Dec 2026 00:49:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797209341;
-	bh=NPGDQV1QGJcbLeySgaME5UInKSFQrzWMNFTY91SrR9Y=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=VdkqWu/GJqsZUkMT/vUVfbBBMwHEWdsvpYAd22nYSzzf7fOPxhIHiy5P4U3uQO9GO
-	 u3+J4nHJpLhBe1sAE5du41LrBQ6QpnWDA8ft/13G5auqHhG+Xk84KloGTkH8l+jAjw
-	 CjxT4K7Cgl266LnUkBAJim1UmqcpZj2fbVwtsd0Xrd7073tHv0EzUfLjJBnmPDMELR
-	 RTpvOPwQZhTT/EPyuhlKJicDLJLy+LSOyqPj52Dx+j/yyHAyY8xTFVpjkKefryQC5h
-	 jRZkbwuwnDmOqg+DvnYULM8dU5IPw0PDg0et9zpCv3uxxcHyIgjtEvvsaiRS4mzk2z
-	 ckUBARoS+CvGQ==
-Message-ID: <sashiko-outbox-267540@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 0/5] perf annotate: Data type resolution  fixes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Arnaldo Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org
-In-Reply-To: <20261214003305.17578-1-acme@kernel.org>
-References: <20261214003305.17578-1-acme@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aCf5afUv
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-383ec96a7deso5252776eec.1
+        for <linux-perf-users@vger.kernel.org>; Sun, 13 Dec 2026 17:07:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797210457; x=1797815257; darn=vger.kernel.org;
+        h=content-type:to:from:subject:message-id:mime-version:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Ner1nScAe9FUAu1cL5ZNVqXSkq0TQ5yY4M9lAiA9yNw=;
+        b=aCf5afUvHXdN448NPsuF5pech32F2Mq1VvpoyEP3pHGZcP5IAis/Dq6sXhFkVv/Om8
+         sOgVhSHATXG8jb5vVIQwWBE4sy34MzsK2Y8zTPpeGlyRrm7Vjr44Sqdpp5yaomrkAwOx
+         MPNMOmvOs5UIjacTJKSLpVaEvqwmGkZB54qOb+naYtVCmfuoNLBhnAxxFlXllY4T08Iy
+         w92gTVf71iKqsckrlhCBf7zIBDwrnSvOsHv2Wfec+AOTSG/Qaymydl7HPrFKdOPzjU2M
+         ImtOMBMvep44RWfboCIsqIcgQk8Obk9on4W+StH94yoJHBySa7yUmMUVq2sgphkoKxVu
+         EeRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797210457; x=1797815257;
+        h=content-type:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ner1nScAe9FUAu1cL5ZNVqXSkq0TQ5yY4M9lAiA9yNw=;
+        b=O3tbYPqwVnZ8vB3zl2QRejanwGPw4ASt2ongQamzcOrcIv0GpKvvzM4FYT8hhYduIb
+         doUDzgUFKVkpi/A+NOmdR6UPqtspEaqK16aJeBXq+MlyxMywOk1Vrlho/8X1QmVDvOlS
+         jreV3NUq+fuBtvM3zXir5OfpJOMBKLuYw2Dw5V74PBzJLVV1f7dez1AD3dRXhVnlJEds
+         /ZB8Nxz4H48Rk1UONWt0Afp1zKoefuzdURrS7qAqR3R0NVszrGVHDa7vbxYEL2n/UjJM
+         NyoBts6EcMNK6TKhoAtnb+SngprDKatHYhNIWb/MaOnNS6b18/2+W9R//cpu7IUE6YPj
+         l9YA==
+X-Forwarded-Encrypted: i=1; AL+hErHk0bjY0ftlYn0sCQI7DQh2MpRdIlLtoYFbXib3OMQzZXYxFMbowSwP7/UvRTT+3JxO3HrEX0XO5cHb5geoealW@vger.kernel.org
+X-Gm-Message-State: AB4q+uEOx1mZBcuYLvs3m8h+qRh5pEKFWUwiq5edb+XyKKa7xvc7G4eU
+	VE0fMv1Qvw9rYd8/dDlwcJP2gTkiaWsLLA4EHTAUr7E5mut2Yh1dDzJiQPHHJtVno6fFdwsOiWf
+	CVJxoF7thJg==
+X-Received: from dybgv17.prod.google.com ([2002:a05:7301:2311:b0:387:69ff:6e29])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:1922:b0:385:cbc5:7eeb
+ with SMTP id 5a478bee46e88-389f634056dmr6804389eec.15.1797210456637; Sun, 13
+ Dec 2026 17:07:36 -0800 (PST)
+Date: Sun, 13 Dec 2026 17:07:33 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -57,17 +75,71 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 00:49:00 +0000
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214010733.183032-1-irogers@google.com>
+Subject: [PATCH v1] perf python: Route libperf logging through perf's veprintf
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Sashiko has finished reviewing this 5-patch series:
+libperf initializes its print callback to __base_pr(), which prints all
+messages (including LIBPERF_DEBUG) unconditionally to stderr. While
+tools/perf/perf.c overrides this via libperf_init(), the Python extension
+module only called perf_debug_setup(), causing noisy "libperf:
+mmap_per_cpu" and "libperf: idx N: mmapping fd ..." debug output
+whenever a Python script calls evlist.mmap().
 
-- Patches 2-5: no issues found.
-- Patch 1 ("perf annotate-data: Split three operand x86 instruct..."): 1
-  potential issue (1 Low)
+Register pyrf_libperf_print() with libperf_init() in PyInit_perf() so
+libperf messages respect perf's verbosity setting via veprintf().
 
-A detailed review has been sent as a separate reply to patch 1.
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+ tools/perf/util/python.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214003305.1757=
-8-1-acme@kernel.org
+diff --git a/tools/perf/util/python.c b/tools/perf/util/python.c
+index 7adf914da646..c43d97590519 100644
+--- a/tools/perf/util/python.c
++++ b/tools/perf/util/python.c
+@@ -13,10 +13,12 @@
+ 
+ #include <linux/err.h>
+ #include <poll.h>
++#include <stdarg.h>
+ #include <sys/stat.h>
+ #include <unistd.h>
+ 
+ #include <internal/lib.h>
++#include <perf/core.h>
+ #include <perf/cpumap.h>
+ #include <perf/mmap.h>
+ #include <structmember.h>
+@@ -5500,6 +5502,12 @@ static PyMethodDef perf__methods[] = {
+ 	{ .ml_name = NULL, }
+ };
+ 
++static int pyrf_libperf_print(enum libperf_print_level level,
++			      const char *fmt, va_list ap)
++{
++	return veprintf(level, verbose, fmt, ap);
++}
++
+ PyMODINIT_FUNC PyInit_perf(void)
+ {
+ 	PyObject *obj;
+@@ -5540,6 +5548,7 @@ PyMODINIT_FUNC PyInit_perf(void)
+ 	/* The page_size is placed in util object. */
+ 	page_size = sysconf(_SC_PAGE_SIZE);
+ 	perf_debug_setup();
++	libperf_init(pyrf_libperf_print);
+ 
+ 	Py_INCREF(&pyrf_evlist__type);
+ 	PyModule_AddObject(module, "evlist", (PyObject *)&pyrf_evlist__type);
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
