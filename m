@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243741;
-	b=5myHpJ6ratsHkZy5jUKyN+q1RDyWCCsaC+V5wbwJwHc3Mmw4oExjNgAvxk4A+0Zw1j+W
-	 U1FPsZqB1ifymNHaQiLK4j0pLm0OVHCJNc79RkcuBMwNlPrZ99IVlJRSWksKngSvPx5HQ
-	 LJbb7KcEPjVeDXkLKidm1ujIEUZl1HFBQOur3tqzyYXDZYEStP0GeAVAGupPnBEOLoUYx
-	 0maiDAiCOtW1rlnHAe/7Yc1GwPz2OsrBIc2D27cQ/Om6n7X76QypHKfVBqHJfKRPCBQjC
-	 zGODFfrKzG8eu0rBMHot1ChiB5ATOX2OHb7Odum+Xn792cvR+WJI4VLQlScGW3ueO/Q==
+	t=1797244000;
+	b=VlaJtxtIGdaQ4mUSX0PfGbRy5+F+cKFCcLSbCRDYegwAngFXoOL9XoTHv1v95z/3yLfP
+	 iMIFLtmgjhe0TOGkZDFtuKkGec2IbMggcFBY6zMD/xHWmADGrvBIwqXH/tB4mVl9Ui1lg
+	 a9QiWbCsrjCpkl6mSzmveLSlk7a2NHqJy99NCqtzuRkRgi8bmtIsIJuyVGD70dTS5LyzO
+	 oWKOFot2sS3jKpXYbMhb+fxepzxwclxqMSx5ej4huTxBAKclZ2NpPA3qnd4vooyrfdH+E
+	 QdLZXRI/cb2n8vkkOXJROu9/kGzJBhc+VWNTToAvIpSNUyh4BWwVuZCkH3rUC2V4jpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244000;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=QaV5ul26vZ5ZoditLHtXG6L9DFE0d3oHJkQyub5Baic=;
-	b=jdeJwAp0+Gyj9FqWk5/CdMkeDFSa2JV6q3JE1WM4oqeVtoLebEu9wDToqd5NRW6+7HGA
-	 tHL9jt3ZrYrG7z5jv68wEpNsrSvZCX93QD+2VPY+pYylY0kf9F9leI49JsJpiJg/rY3ZV
-	 JUK9DA77N2gF5yLnas02FvWHsW32cX4Cr5j5+dkLhq49x7JjuEInXJFNhHlMfGAUA/ciI
-	 /xsuZDrzgsWgVzz5xiwMW4fUVMoQ6NwFApnPxwWjlrlXAnyO+xXQXjPlTEDPCgbyWN+8X
-	 Dnt/oENmsgxgTxAkCqLhedivjVv05inI37Uj2sk+2AQUuqjeQLy86ID8+b8m+ffo5UA==
+	bh=jtdQ+LaJJK3Dc9VchSX2CsZwl/cDj2nWleKWMtRgPOQ=;
+	b=Q1ULP1g3VAYUWTH51clWqP1XHHxvMwbFO2jjEhgMiq2DFFTHYuo6Lf1iegaAuXF0If5K
+	 mxDo2vsZrbdtAHRVQx+yY158aDMVbF+RYFBIfbK39NLtvv0pkrW2rpdhH1TCiXjCCO8Rq
+	 e2QTsIlls3BCaduriOR2PQAMP3XcUKAMm/X64+q1g94Uecp1tV+DsDtUmckbo1G5nNy96
+	 pJhogzvWrHKG5k24tWzm4eI4Vi8GLfhqd5wlX+z87lZDOuNGkq29rASD829PVc8ALIV59
+	 kg31OPq6YHu+aNbOWLe7oBkQlbI76TEzv3/6yrgW29qa6buruiiGVAwJRyl4HYMqG4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=fJpdRPVJ;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Tf6vGtU0;
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ABCD606A31D;
-	Mon, 14 Dec 2026 10:22:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ABCD606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE550606A32E;
+	Mon, 14 Dec 2026 10:26:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE550606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=fJpdRPVJ
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Tf6vGtU0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
 	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=QaV5ul26vZ5ZoditLHtXG6L9DFE0d3oHJkQyub5Baic=; b=fJpdRPVJndhnkJAEJOVphmrfvf
-	l83J86XjizEEIXHnCWfLSYk4GsnmtMN9U7PiZOzESJFGUZy54C/YQvVONTJYH6UVYPk8ztd/7/5tB
-	fqaaGcdDZ3apDupyVJvgursWdQESsUsglABq4v2cAmya2j0HDUCgL8hD/WVqQj2iIryGtYLAbw+uc
-	U6Eo9PsdP+0Rwk1YQTeO2jHg+PF2Gb8p0NCMEtAvUtN3syjYFljh5r3Jy1siPOCI+2+KxitHLzXWF
-	XvoxGUZ/D5xgAB6BPQ2yb8FTDvqpn5ULuX0ounJPGsExPWMawulBSjwHCDv1Ed4rNuXD+pxsY80Nz
-	liaNQoAA==;
+	bh=jtdQ+LaJJK3Dc9VchSX2CsZwl/cDj2nWleKWMtRgPOQ=; b=Tf6vGtU0w02fT7llXzx80Pmu98
+	VCJ00CWM+Z8jbEEyMXUnEpOhc2FLNicezT54nh7Oscm0SjtYHXr0XqrP1KVDn2gyq0HN9NeJyvxmd
+	zl1z9bg4o51cbTiCSZ6AqpusCdsen8wMCFnPGRD9VwdIFOoOyB4/Hpx5OuSWWAMGYBCAzPrjNSfN8
+	C/cVTM3NVD1q1B/50I2T1Kn87TNMOJzeG2xyWXqUwAdMancC91stmKv1MRzRAN8fzC4EvSTgih/q7
+	Es9GgrjboRKvMXB8me8DTVUwSBGkeSZndiZdlfbiKfDqzb1RV1L9ItseEw7Ofe7W5UvepKP/C4nzJ
+	g2rPHtjg==;
 Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3C6-00000004XH7-1RnF;
-	Mon, 14 Dec 2026 10:22:10 +0000
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd3GM-0000000ErCC-2QhG;
+	Mon, 14 Dec 2026 10:26:34 +0000
 Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id A56C9300454; Mon, 14 Dec 2026 11:22:08 +0100 (CET)
-Date: Mon, 14 Dec 2026 11:22:08 +0100
+	id 839EB300454; Mon, 14 Dec 2026 11:26:33 +0100 (CET)
+Date: Mon, 14 Dec 2026 11:26:33 +0100
 From: Peter Zijlstra <peterz@infradead.org>
-To: JunYoung Lee <ljyoung04@gmail.com>
+To: Thaumy Cheng <thaumy.love@gmail.com>
 Cc: Ingo Molnar <mingo@redhat.com>,
 	Arnaldo Carvalho de Melo <acme@kernel.org>,
 	Namhyung Kim <namhyung@kernel.org>,
@@ -60,14 +60,11 @@ Cc: Ingo Molnar <mingo@redhat.com>,
 	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
 	Adrian Hunter <adrian.hunter@intel.com>,
 	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
-	david@kernel.org, jgg@ziepe.ca, jhubbard@nvidia.com,
-	peterx@redhat.com
-Subject: Re: [PATCH v3 2/2] perf/core: Don't loop forever on a bad pmd in
- perf_get_pgtable_size()
-Message-ID: <20261214102208.GL2668804@noisy.programming.kicks-ass.net>
-References: <20261214043722.109440-1-ljyoung04@gmail.com>
- <20261214043722.109440-3-ljyoung04@gmail.com>
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RESEND] perf/core: Preserve the hardware index field for
+ missing branch stacks
+Message-ID: <20261214102633.GM2668804@noisy.programming.kicks-ass.net>
+References: <20261214030749.1724864-1-thaumy.love@gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -79,96 +76,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214043722.109440-3-ljyoung04@gmail.com>
+In-Reply-To: <20261214030749.1724864-1-thaumy.love@gmail.com>
 
-On Mon, Dec 14, 2026 at 01:37:22PM +0900, JunYoung Lee wrote:
-> perf_get_pgtable_size() hands pte_offset_map() a copy of the pmd. For a
-> bad pmd, such as an x86-64 espfix entry, pte_offset_map() fails and only
-> clears the copy, so the walk reads the same entry again and retries
-> forever with interrupts disabled. A PERF_SAMPLE_CODE_PAGE_SIZE sample
-> with an IP in the espfix area hangs the CPU this way.
+On Mon, Dec 14, 2026 at 11:07:49AM +0800, Thaumy Cheng wrote:
+> PERF_SAMPLE_BRANCH_HW_INDEX selects a branch-stack layout containing a
+> hardware index after nr, including when nr is zero. The generic fallback
+> for a missing branch stack currently emits only nr, unlike the non-NULL
+> stack path and the layout expected by perf's sample parser.
 > 
-> Return 0 for a bad pmd instead.
+> Emit an unknown hardware index (-1ULL) when the field is requested and
+> account for it when preparing the sample. Events without HW_INDEX and
+> samples with a supplied branch stack retain their existing layout.
 > 
-> Fixes: a92cbb82c8d3 ("perf/core: allow pte_offset_map() to fail")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: JunYoung Lee <ljyoung04@gmail.com>
+> This makes the fallback consistent with the ABI; no reproducer for reaching
+> this fallback with HW_INDEX enabled is claimed here.
+> 
+> Signed-off-by: Thaumy Cheng <thaumy.love@gmail.com>
+
+I'm thinking this here needs a Fixes tag?
+
+Is bbfd5e4fab63 ("perf/core: Add new branch sample type for HW index of raw branch records")
+
+Correct?
+
 > ---
-> Changes in v3:
-> - None.
-> 
-> Changes in v2:
-> - Split out of v1 into its own patch (Peter).
-> 
-> Tested on 693c2e04e3f1 (kernelCTF LTS config, KVM guest, AMD host) with
-> a root exclude_kernel=0 breakpoint event probing the 128 espfix slots:
-> - Without this patch (patch 1 only): the probe of the populated slot
->   never returns, the console fills with "bad pmd" messages and the
->   guest stops answering.
-> - With both patches: all probes return with code_page_size=0 and no
->   "bad pmd" message appears.
-> 
->  kernel/events/core.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
+>  kernel/events/core.c | 9 ++++++++-
+>  1 file changed, 8 insertions(+), 1 deletion(-)
 > 
 > diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index b8f6f81e7..2ba548dc3 100644
+> index e870f12c3ad8..9c51c7a1ae80 100644
 > --- a/kernel/events/core.c
 > +++ b/kernel/events/core.c
-> @@ -8709,6 +8709,14 @@ static u64 perf_get_pgtable_size(struct mm_struct *mm, unsigned long addr)
->  	if (pmd_leaf(pmd))
->  		return pmd_leaf_size(pmd);
->  
-> +	/*
-> +	 * pte_offset_map() fails on a bad pmd and only clears our local
-> +	 * copy, so retrying would read the same entry again and loop
-> +	 * forever with interrupts disabled.
-> +	 */
-> +	if (pmd_bad(pmd))
-> +		return 0;
+> @@ -8499,11 +8499,16 @@ void perf_output_sample(struct perf_output_handle *handle,
+>  				perf_output_copy(handle, data->br_stack_cntr, size);
+>  			}
+>  		} else {
+> +			u64 nr = 0;
+> +			u64 hw_idx = -1ULL;
 > +
->  	ptep = pte_offset_map(&pmd, addr);
->  	if (!ptep)
->  		goto again;
-
-Does it make sense to generalize and write it like so?
-
----
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -8709,7 +8709,7 @@ static u64 perf_get_pgtable_size(struct
- 
- 	pgdp = pgd_offset(mm, addr);
- 	pgd = pgdp_get(pgdp);
--	if (pgd_none(pgd))
-+	if (pgd_none(pgd) || pgd_bad(pgd))
- 		return 0;
- 
- 	if (pgd_leaf(pgd))
-@@ -8717,7 +8717,7 @@ static u64 perf_get_pgtable_size(struct
- 
- 	p4dp = p4d_offset_lockless(pgdp, pgd, addr);
- 	p4d = p4dp_get(p4dp);
--	if (!p4d_present(p4d))
-+	if (!p4d_present(p4d) || p4d_bad(p4d))
- 		return 0;
- 
- 	if (p4d_leaf(p4d))
-@@ -8725,7 +8725,7 @@ static u64 perf_get_pgtable_size(struct
- 
- 	pudp = pud_offset_lockless(p4dp, p4d, addr);
- 	pud = pudp_get(pudp);
--	if (!pud_present(pud))
-+	if (!pud_present(pud) || pud_bad(pud))
- 		return 0;
- 
- 	if (pud_leaf(pud))
-@@ -8734,7 +8734,7 @@ static u64 perf_get_pgtable_size(struct
- 	pmdp = pmd_offset_lockless(pudp, pud, addr);
- again:
- 	pmd = pmdp_get_lockless(pmdp);
--	if (!pmd_present(pmd))
-+	if (!pmd_present(pmd) || pmd_bad(pmd))
- 		return 0;
- 
- 	if (pmd_leaf(pmd))
+>  			/*
+>  			 * we always store at least the value of nr
+>  			 */
+> -			u64 nr = 0;
+>  			perf_output_put(handle, nr);
+> +
+> +			if (branch_sample_hw_index(event))
+> +				perf_output_put(handle, hw_idx);
+>  		}
+>  	}
+> 
+> @@ -8837,6 +8842,8 @@ void perf_prepare_sample(struct perf_sample_data *data,
+>  	if (filtered_sample_type & PERF_SAMPLE_BRANCH_STACK) {
+>  		data->br_stack = NULL;
+>  		data->dyn_size += sizeof(u64);
+> +		if (branch_sample_hw_index(event))
+> +			data->dyn_size += sizeof(u64);
+>  		data->sample_flags |= PERF_SAMPLE_BRANCH_STACK;
+>  	}
+> 
+> --
+> 2.56.0
+> 
