@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797255166;
-	b=eJBHZeDSMXFvBm2Nbms60+SAqUttJFnMGgWjXXjqRufz5zQFBd3Lw48i/1So+CZi9+9+
-	 i7L6mISXy2mXPSjLl1Nylh41rkzR92994EkvgdEAfIypmxw4l+VqyL8kC9kIA2tYmr67p
-	 z9t0Wn8Ht/uoSsZ404saA02t8r6ymHas91pPhVc5ZtDqBBAz1U9n9L54lULcm4V+nJErF
-	 Au+8W3BQA144V8eJVEK3RWmkzMYRad/8Aw//rIvLJUW7jQFU8hNpeIciXBbHdcEITmJl+
-	 9BLBLR3w37R8Y0ccmT8EJU/NzCR1RDqU7L7Ncl7bRXFjECY1NDTDGp949qNCp0xkhXQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255166;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=h3jSgLjIO96oRS1acd082WAQRCwxot5tIlOgfttbQ6s=;
-	b=PEtPoFnp1GfCDhFcher+qJF8scqIqCslo6d2owPNezPbU1qFgoFQl2QGLuqpRxiWfcGT
-	 cGsPpqypoNIUnpGuBo8BKDN00vP6n9baulaWLMZd/6PX5TQ9unSwlr5CblaT9O+pJAuTN
-	 5zLaxAFaHbglypBSRpU4DbBxJOD4CHFB4mgZ2N2KKvR3zdfRVfdiWg+Ur4i5SKvAVEIwx
-	 Gzonnsjxu/yBi3rIIfSeN+8LoObmrGz/j+u+E/9rKLtXgJqAi5HgoHQCcafkBOT+iev5h
-	 dfTGbR4gtL/oBK7ux903/3r1dkzx4TRm/3a3ITlqkAlCUnUP+WB5/o+54MFUgLv8llw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=ivSR0inu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
-Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797255266;
+	b=vsbBvqtU2YlkR1jzY6LS3/8lggkpOUi47N8C40KfomJjpXJSJQ87t+RqSUciPPqgDoMj
+	 uOEcCPPiRBcl5M8POU5LIy4+Ud6Yf7PAWPsNKeTGlH+b7CgUYCTPj4m4uqg48pVFqTKCf
+	 l6am/REna70/72fAJi2oWf9wJhw5unEij/yIMqlfdkEVbgXYi2mv0yzHnZdX9M7YrgSD9
+	 UwLsqmkSPBT89saeNIr16iKcyimfFMArmQSDf6Rqym5GZ7qBpoWiuazcAy4XKrIB65lO4
+	 B3tAdxAG17sXoFMLI9T7s6VGGzySvFFbqPYj0Q5Rh6oXetOTnkrjvIgYwH7AzrjkLrg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255266;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=+C8y1KQbiND+cGktl71taJng9O81nXrQ4DbGWLBZyZw=;
+	b=fe7Gd0qm+tEAfJxTbks1bsvWgQp+ysqZp+IYuj5m1m9+JMYAUekpzLh5OGwGSCY/QQav
+	 G14flhQ6bFjZsKrJYrIWlaYid+2Wy2ay2/1/0w0KTMgGZwi5QUdCIS/ahigtX2ukdMRRm
+	 SdUnfXgSxh+PBqqKdHxAz0LZp0G0Fi5bH6cz71P7BBd89ZZrr/m6Z+1/VBf6rTiQi4RPK
+	 PRm7NQiQXNOWg2xOvgeEZETfhjE9owGpJD8NW6ODJMfG2qcKGXMpBBRCPxopNeEv5lfv0
+	 NHXX6BV3MJTPOEd0NwKEtPJHZnFSvF6CAQqTY8H3YS6yMqoJuh0QMck2K8mJSozbg9g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPGc8Flj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7BD0606A327
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 13:32:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7BD0606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C97D0606A32E
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 13:34:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=ivSR0inu
-Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-862b76e3c8cso1584614a34.1
-        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 05:32:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797255165; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WIqpDeEJ2ClTrNLiNyvzJ07Rsn/PfhNr4umQj4QvnM9tXDQPUWWKPHDafqqr0gJxJP
-         Ht7rt5oGudKY8co2qSbi9wUkepEedMmWT5z+6yO2Ek73aRmKm/1ojE3sSyQcAxdorIko
-         1z3g5HWpRS2cm7jAanTbOlcJCQRrpF1QV9++lcfXw7qyoKb7i8SQmqhAQOdf4AtaDiwt
-         /kXn8YQwb95WUjNqpxTl8zOOyMLq+2yxBlk5x8vrVz5zZRch64LRFW7Gohm0i6T1YX4a
-         kjCKTc/GVc5aA7J0kCn8Sw+/vniXQz6/qXUjqy1voOW7OD8K98NE08GGRm+ZIDTLd5rp
-         FpSg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=h3jSgLjIO96oRS1acd082WAQRCwxot5tIlOgfttbQ6s=;
-        fh=1CsMxq/yK5FRGnr+Ntnai5LQ9UdOeJsl+kGaVslDPPM=;
-        b=lTJquc9ewEwYcyx5sNrG2A8UQeGaHrxVaVkCS9AwDBLsrnb3c/2PxvY+TjLb7AAhgL
-         10jtfIvswX8TJ20610/WP/Ynnox1B8yt2t3zF7Orc0X66DDQPDSphM4CFjNQCGmIv89E
-         d3H4aS7EYydu4DfKwemkolAyAjPiBBmK++L6cR29i639ho9LEeFlwH5FyEneyqFGl5vU
-         AYYRJJLCzMoPfxgVhq0vvBCNrMF41a2D8YR9UilZIUNxHhhuJ7IUHooJ/9pUStOqxRDV
-         d/VDUYzEeXFuL+xrdv3fn4lvz7Y9g7m/hNCG3HA552BpY7zDKoGt4c/XnbZFUv7ho98F
-         laSA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797255165; x=1797859965; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=h3jSgLjIO96oRS1acd082WAQRCwxot5tIlOgfttbQ6s=;
-        b=ivSR0inu7LGOzC+YRyNnddVIUy9q0WsyF9A0xRtA9u+/TIty0NQ+EBxaEKUz3+gUtI
-         4IriEYIipRU6rmsjzKgNQsNgNZrLbtHe/ATSouSLFIIunskkSFJhoaLTeVtxJNG9M+mS
-         aT6C9vCgfd6hvgRBPXCzIZKdAf5uUMZuYJVCFwqBdbWOMKSTTBft80gFs5H0N14c/m3c
-         UrfjAD4x24s3gbObDBtAIf7DxkOWCZudyPm8hti0Ew+M3brxFKD8ECZt0dlhXMIL1T0S
-         ysBGgcvg+8OwoZ1YWW7D6fAVaXXqOUpITY/lnxarXX8PU+ulW77qhmzWGxrZx24crc5q
-         048Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797255165; x=1797859965;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=h3jSgLjIO96oRS1acd082WAQRCwxot5tIlOgfttbQ6s=;
-        b=Ee72wMzOuY5b3xIJ44Mxl1c7hABh7DB/qDF7VXKG8/Z2AszIpfWWccMwNTpOkWg8UB
-         Z6RoRuwfvxhsjo2I4rLjmYJVBGJPhcXESG+1LyO9HnhNlPg0qhZ/nhEoO1hPieauv4Bv
-         rRVVpTn3b6IwMFHSKbRqBqDZKBlT056XqHKRLgeeKVVQ30kHURUqxkH0c5fxJL62pI6U
-         oyXV5fHMok6YyzVHML/SS8NaKHBS00RmcrLVyBtO5gDJIdanIiAfuasMV+2Wdc8vCb/5
-         KwiBpfwf2ocmiZRxRntUhUBTFJl2e36sD+0vaLHqKmCq55JI2sLQSuEZmDRx0mLWAln/
-         8jzg==
-X-Forwarded-Encrypted: i=1; AL+hErH8Ol3nNw4VH/oxjlwW/zBP9XfZOI2pEZLAW5SHgt/uPY49tJFckMZtlsT0QXBIIHJop3sDb3QHROegisNlApS9@vger.kernel.org
-X-Gm-Message-State: APuU4Z/mRc6YjfvTllrcCQd79sdtqvtTj/j/G9x67V9GqGlnk2TVlXHR
-	lZmBx+QN+Vj4CZQfEkVc+2A30ZxeLzkLNrClJNetk5huVZp49KOc7ei+njnrrk7AT0MExkfL9uu
-	VqBHlG1x/4eMhF6URx023u1BXIlr5oUs7/2lz9p0yLQ==
-X-Gm-Gg: AZFdTZe1i/zyYu2fhuKOOMx3WkmDhhflj/qxDoSFvODKplIawlH5yJQV88I9Suj/1/b
-	lShx0Yhn7i+r69Uh1TKYNeMlMiN0nFyeEHES38ZrsJ+7AWVUNkgPdGsF8qLJIe5+JhzEKoSTx+z
-	qjMUaf8cz76bUoZCAKmw54Rkafkn4CJnGG/3L80QksdLAWUpgx/3x7U/OfB8E6iT7iN4KPcHGif
-	Ytj+mlA37tHXcNpHzGYZcOHtVOk/UThDmROpKkuNUBoRaXad9PbqNDBJWGo9her4SPNoFasKza5
-	JlSfzgt62vL6e07CzyDQfY4R5oix7AlJ7i2vOQUDalq3Dpo9JQzOTJr3jUXlHY38076TlG8XE6w
-	PDE0lQzAgU1N1qQ5JJnQEqlSybf0WX63mDiqb/0P3b8UufAXWjysFoZw++XJp
-X-Received: by 2002:a05:6830:4120:b0:864:49c0:eaab with SMTP id
- 46e09a7af769-8646f5983c0mr7759950a34.4.1797255164578; Mon, 14 Dec 2026
- 05:32:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPGc8Flj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88B4B1F01564;
+	Mon, 14 Dec 2026 13:34:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797255266;
+	bh=+C8y1KQbiND+cGktl71taJng9O81nXrQ4DbGWLBZyZw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jPGc8FljNNIepxFdTb9dY3QYaOeM2dC0mFXmP7Na0tj1wAcy5xR+KZUpAoG9IR3ly
+	 5JcgDwiHVYpzEiLdsuKnQiswgzQrQN6OjNdS96xE4NlwdEHl1fLwJyqryvCu+Xbz1v
+	 f6Mic7BGI7g4Kf9NvV1pwE9WbbPw4WWlhuQRYA/5eDs3mZy2MB3xS+T1JG5XeAavRH
+	 QG/uIESKyWeMg3nebyrWt9rO8PypaD/0B4IhVhSCaGuEmnRLkBlo0Lr0cfo7IW2Pyc
+	 RkhcPuxROEAUh548bB/nQdqlGF3tgNRrMqCXyD5JiiS4+oUyePb8BDG11X2TTqp72F
+	 GWq/UhmJRwRjg==
+Message-ID: <sashiko-outbox-268611@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/5] arm64: hw_breakpoint: End the step-over when its
+ instruction completes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Keno Fischer" <keno@chroniton.ai>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261214-arm64-hwbp-stepover-v1-4-2f2edb5d42d7@chroniton.ai>
+References: <20261214-arm64-hwbp-stepover-v1-0-2f2edb5d42d7@chroniton.ai>
+ <20261214-arm64-hwbp-stepover-v1-4-2f2edb5d42d7@chroniton.ai>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -104,87 +61,128 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com>
- <179680500590.1711737.8437743032289997375.git-patchwork-notify@kernel.org>
- <1a89bc07-b216-4a0b-90cb-2d3275d8a451@linux.dev> <b1c518a0-837b-27fd-78e4-875360d4a9ff@kernel.org>
- <4ea46c9f-8b54-4d53-925a-ca541548366d@linux.dev>
-In-Reply-To: <4ea46c9f-8b54-4d53-925a-ca541548366d@linux.dev>
-From: yunhui cui <cuiyunhui@bytedance.com>
-Date: Mon, 14 Dec 2026 21:32:33 +0800
-X-Gm-Features: Aa3M54qRtLYA--2w0y-EBC9oXKoU8tEGHCXNGTWCLI8krHQRPmmu6B_ZPdPFoA0
-Message-ID: <CAEEQ3w=LcsYmOX-NRdj-_ximD+TpQzMb2+1iwTbDkGDDu=Swrw@mail.gmail.com>
-Subject: Re: [External] Re: [PATCH v9 00/20] Add Counter delegation ISA
- extension support
-To: Atish Patra <atish.patra@linux.dev>
-Cc: Paul Walmsley <pjw@kernel.org>, patchwork-bot+linux-riscv@kernel.org, 
-	linux-riscv@lists.infradead.org, will@kernel.org, acme@kernel.org, 
-	anup@brainfault.org, irogers@google.com, robh@kernel.org, 
-	mark.rutland@arm.com, jolsa@kernel.org, krzk+dt@kernel.org, 
-	james.clark@linaro.org, namhyung@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, conor@kernel.org, 
-	linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	devicetree@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Mon, 14 Dec 2026 13:34:26 +0000
 
-Hi Atish,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] arm64: hw_breakpoint_step_completed() masks only IRQs instead
+  of DAIF
+- [Low] arm64: user_fastforward_single_step() omits TIF_SINGLESTEP guard
+- [Low] arm64: user_fastforward_single_step() leaves DBG_SPSR_SS set on
+  perf step
+--
 
-On Mon, Dec 14, 2026 at 5:24=E2=80=AFPM Atish Patra <atish.patra@linux.dev>=
- wrote:
->
->
-> On 12/11/26 7:40 PM, Paul Walmsley wrote:
-> > Hi Atish,
-> >
-> > On Fri, 11 Dec 2026, Atish Patra wrote:
-> >
-> >> Hi Paul,
-> >> I have sent a v10 based on riscv/for-next that you can apply directly =
-after
-> >> dropping the existing patches.
-> >> If it is too much hassle, please let me know. I can send the fix commi=
-ts for
-> >> appropriate original commits that
-> >> you can squash as well. Please let me know whatever you prefer.
-> >>
-> >> Thanks for rebase and queuing the patches!
-> > Thank you for updating the series so quickly.  I went ahead and replace=
-d
-> > the rebased v9 with your v10 in riscv/for-next.
-> >
-> Thanks. Sashiko found couple of minor regression against mainline this ti=
-me
-> due to previous rebase errors. I will send a separate fix for that. If
-> you can squash
-> it, that would be great.
->
-> The other sashiko review comment/proposed fixes are new corner case bugs
-> that I will
-> send a separate series that can be merged later.
->
+commit f9343fdecde4a7ad68c486e81ae0bb7def16ea1d
+Author: Keno Fischer <keno@chroniton.ai>
 
-Thanks for the update and for working on the fixes.
+arm64: hw_breakpoint: End the step-over when its instruction completes
 
-Sashiko review:
-https://sashiko.dev/#/patchset/20261211-counter_delegation-v10-0-f1cf3eba83=
-ab%40meta.com
+This commit adds hw_breakpoint_step_completed() to re-enable suspended
+hardware breakpoints and watchpoints as soon as a single-stepped
+instruction completes via syscall exit, signal delivery, or kernel
+instruction emulation, rather than waiting for the single-step trap.
 
-Some of these are real functional issues, including:
+[ ... ]
 
-- Patches 6/10 and 8/10: with perf_user_access=3D2, a cycles event can be
-assigned to hpmcounter3 and advertised as readable from userspace,
-but reading it causes SIGILL.
+> diff --git a/arch/arm64/kernel/debug-monitors.c b/arch/arm64/kernel/debug=
+-monitors.c
+> index e271fbac5f827..2223991389025 100644
+> --- a/arch/arm64/kernel/debug-monitors.c
+> +++ b/arch/arm64/kernel/debug-monitors.c
+> @@ -327,6 +327,8 @@ NOKPROBE_SYMBOL(user_rewind_single_step);
+> =20
+>  void user_fastforward_single_step(struct task_struct *task)
+>  {
+> +	hw_breakpoint_step_completed(task);
 
-...
+[Severity: Low]
+Should hw_breakpoint_step_completed() be guarded by TIF_SINGLESTEP here,
+matching syscall_trace_exit() and arch_do_signal_or_restart()?
 
-Personally, I'd suggest sending a v11 incorporating the functional
-fixes along with the rebase corrections, so the complete series can
-be reviewed and tested together before it is sent upstream.
+user_fastforward_single_step() runs on every trapped or emulated EL0
+instruction via arm64_skip_faulting_instruction() and do_el0_mops().
+Calling hw_breakpoint_step_completed() unconditionally adds an IRQ
+save/restore and a cold task->thread.debug load for non-stepping tasks.
 
-Thanks,
-Yunhui
+Under CONFIG_ARM64_PSEUDO_NMI, that IRQ restore writes SYS_ICC_PMR_EL1
+and executes pmr_sync().  Since bps_disabled and wps_disabled can only be
+set while TIF_SINGLESTEP is set, guarding the call avoids this overhead.
 
+> +
+>  	if (test_tsk_thread_flag(task, TIF_SINGLESTEP))
+>  		clear_regs_spsr_ss(task_pt_regs(task));
+>  }
 
->
-> > - Paul
->
+[Severity: Low]
+Can this ordering leave DBG_SPSR_SS set in regs->pstate after a perf-only
+step-over on an emulated instruction?
+
+When a perf breakpoint or watchpoint step-over traps into
+arm64_skip_faulting_instruction(), finish_user_step_over() calls
+user_disable_single_step(), clearing TIF_SINGLESTEP without clearing
+DBG_SPSR_SS.  The check that follows then skips clear_regs_spsr_ss().
+
+On an AArch32 compat task, DBG_SPSR_SS aliases COMPAT_PSR_DIT_BIT, so a
+signal delivered on exit from the trap has pstate_to_compat_psr() write a
+spurious COMPAT_PSR_DIT_BIT into uc_mcontext.arm_cpsr, which sigreturn
+turns into PSR_AA32_DIT_BIT.  Clearing DBG_SPSR_SS first avoids this.
+
+> diff --git a/arch/arm64/kernel/hw_breakpoint.c b/arch/arm64/kernel/hw_bre=
+akpoint.c
+> index 91b2967c71e00..e2b5acb72ec5b 100644
+> --- a/arch/arm64/kernel/hw_breakpoint.c
+> +++ b/arch/arm64/kernel/hw_breakpoint.c
+> @@ -908,6 +908,26 @@ static bool finish_user_step_over(struct task_struct=
+ *task)
+>  }
+>  NOKPROBE_SYMBOL(finish_user_step_over);
+> =20
+> +/*
+> + * @task's single-stepped instruction has completed without the step
+> + * exception having been taken: an SVC, an instruction the kernel emulat=
+ed,
+> + * or one after which an interrupt was taken first.
+> + * Re-arm the break-/watchpoints.
+> + * Returns true if the step was only to step over a breakpoint or watchp=
+oint.
+> + */
+> +bool hw_breakpoint_step_completed(struct task_struct *task)
+> +{
+> +	unsigned long flags;
+> +	bool step_only;
+> +
+> +	local_irq_save(flags);
+> +	step_only =3D finish_user_step_over(task);
+> +	local_irq_restore(flags);
+> +
+> +	return step_only;
+> +}
+> +NOKPROBE_SYMBOL(hw_breakpoint_step_completed);
+
+[Severity: Medium]
+Does local_irq_save() leave debug exceptions unmasked while
+finish_user_step_over() updates debug_info and calls
+toggle_bp_registers()?
+
+All callers run in process context with DAIF.D clear, and local_irq_save()
+masks only I and F (or raises ICC_PMR_EL1 under CONFIG_ARM64_PSEUDO_NMI).
+toggle_bp_registers() requires debug exceptions masked; otherwise an EL1
+watchpoint on the same CPU can nest into the update:
+
+hw_breakpoint_step_completed()
+  local_irq_save()
+  finish_user_step_over()
+    debug_info->wps_disabled =3D 0
+    toggle_bp_registers(AARCH64_DBG_REG_WCR, DBG_ACTIVE_EL0, 1)
+    <EL1 watchpoint>
+      do_watchpoint()
+        toggle_bp_registers(AARCH64_DBG_REG_WCR, DBG_ACTIVE_EL0, 0)
+        ...  <-- races with RMW of DBGWCR registers
+
+This can corrupt the hardware breakpoint or watchpoint enable state.
+Using local_daif_save() and local_daif_restore(), as sibling callers like
+hw_breakpoint_thread_switch() do, closes the window.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-arm64-hwbp=
+-stepover-v1-0-2f2edb5d42d7@chroniton.ai?part=3D4
