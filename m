@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797223996;
-	b=Vq5iVu+LH8gagqbpWFeKahs5csyQTo56icEnKKZuYjK0oI8erQcZgaduSW5capUKPF4S
-	 z+nS78n+8KAB2JTslUvvMZhq+3lnOCymR/0130RIM2+mKKMBEGsEaJnuXIlBCxH1mVbiI
-	 hBjK9N8aXbEhItND+0ooDb0gIUxy+4PBo52c8P5hbxUWPQvUnmTbkEYW2CP5/nm5NuLdu
-	 bAkZM7EphyQnPHzgaL7c9ai+U2fhOZ709keEt1P7v3S3zhq6vaXEgPIx8jS5XpNQGI66+
-	 Z7qNSxPueIQ+HhLDB6GTO7R5fowsxmkPT2SNW4pk5mFSWRlmuw10fR9igFg7bXxTmsg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797223996;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=wFo/5Vg/Pe9HBWkRUe3XArBJJ9C/W4NTeUC2LQMEraA=;
-	b=oe5Vx/pqaOv0RfDqMjcfJPNC1HUn3iXC+IYrlKmJX7c4WCl3wZkUxW5zkClsrutdt7iP
-	 C28Lc7dKX9N9tsgTmSSnxIXfRxLvBnQ8R0swB1sorTy4tRpjD3AIJGd8QiRhOgcXLsFsZ
-	 dGTHpohhxmcP760jTQvg80BwAhKmnSWCyVI+S4CyPEoeJ3m0UKq9ILjEKXYyZAC0R1wBR
-	 0JBwVxRE/nIuQzPKyn14XrXAgXe5dop6lG4ZshZY1PypJ4XNSB1X4Mvhn3sgFhgxx84CE
-	 9TIqlALd3ggk5WsMsKDdcvs56erwk02oyQi1ba60kyn2CnF976ARasKONR5LCxvw8Lg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtr44MXI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.82.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797226890;
+	b=1kf3tfUafHisA/VjeKFT1aTkTADREcPA/ZeHOsyJb7/Trk6R8kF+K6Uear2m94/2+sWa
+	 uC+rjIb1UJOSgdG7UN+03QbtiJnldH73nmI+h90uuti/75c97Glk5FDF34zo9m7OP981t
+	 buFP2bTPR35WQITaujAyA8r8vwrUoZqUGv34rWbIfi8dThXWMRVhcp5bjqZrU4JgefOWv
+	 uLsK1V+wlAidj/47K8WWVIlK8yY6lMeLs0Bkwswmg+QHDGQqRZN+2DmC7n4GDM0LjNOfy
+	 A+ErGMSbuYSL40bQW8IABVO+acQZiDPKgOwAoT53Xd/tihRMsUz/raDKj7hG8QSSIiQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797226890;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:MIME-Version:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=CEu43mfmAl2qXqCcMAhhMQwmwE8E43Y1E0R1S5vRzDg=;
+	b=XP0HQYbuM8znVSeqPNY29x/GXIPgad6xnxu+/38nusRpkw46WSJpUMagKd0DIKBhwRl5
+	 7DFmdkcZ0QZJC8AdnkuVNVNdSzNddO/svsMC71aU9TOWHKlsLjUQYbbEcqBaoEoST/VWG
+	 0XeJcqo+lDSFk0CC6U4Q7sfwEO1XGpThyxdiUar08BQWazHGCzfOSCF+ilLqt/okAQYrk
+	 fPFNrwHrrHRwKB3zpNuHlnb4xIqa9EQn1QcQQ0Ck9LyFNXmja26uEm5OoEF9Sx11oMxqb
+	 nYNRUPM+xoIYrGoCbTi4y1iqjU3FE7RpnoJW6FN6LITO3HJuxEy51NU/okKT92QNB6A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kw8AtCu2;
+	arc=fail smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF227606A31D
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 04:53:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F76606A31D
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 05:41:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53F76606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtr44MXI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A42EE1F00936;
-	Mon, 14 Dec 2026 04:53:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797223996;
-	bh=wFo/5Vg/Pe9HBWkRUe3XArBJJ9C/W4NTeUC2LQMEraA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gtr44MXI1ZvIN5EjlmJff4RDW95/j6Goo3WpMu6Vci9TWytiNXwM1LhNWxFmpzXk4
-	 osRt9Khkl3MYwtwF7w9yhT0EGr4mjgmHxragenk7mvUVN8O3qbkaWC9SHu0gx+3aFI
-	 LabYhDzEYt5zV50Mj2Ho/W0EqhoRXVBV59NXUmxsUCZMJzO+G49GKQAs8/89ve9r0y
-	 FqquY+rPD5+IhC5dJKWLIEZWspw42lm+nN1sDbPcWFKUx7g0f8vhHVl8CThax+3/FV
-	 OlO133Z3GruCWPIng4sL05pOFPFZFTHTuiZ8dH+Q52jGqQlavC8GQfBDwOnCBcPIrD
-	 tVtHDa/QB5+FQ==
-Message-ID: <sashiko-outbox-267810@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/2] perf/core: Don't report a kernel IP for
- exclude_kernel events
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "JunYoung Lee" <ljyoung04@gmail.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261214043722.109440-2-ljyoung04@gmail.com>
-References: <20261214043722.109440-1-ljyoung04@gmail.com>
- <20261214043722.109440-2-ljyoung04@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kw8AtCu2
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b62e916f9dso2366844c88.1
+        for <linux-perf-users@vger.kernel.org>; Sun, 13 Dec 2026 21:41:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797226889; cv=none;
+        d=google.com; s=arc-20260327;
+        b=G8+eVh0wsoKA3YgIL3BKXbZrTja7C9W/lbJxyrIrbKwM2hP3A2evD3H0HAwuoGIu9A
+         d1cHUcLBDG9uT1geVwt9w9mZ1rMbKTAk+dNI3E9wB3xuV2oHNL+vFUP+vZj22KAseN6s
+         CagticnJ2WTrYFEZ3Sy88uoWmFwaqet/FieU/4Uf/CWG3J6ODUwvmhRWEh8PlKJTtdQc
+         vCHlghhYaWbY4u/+NU8mppqKl4qJwObrA5jLKK15GGlZXotU1o8j1nToAa2IE5smb3vy
+         NToe2Jnb0WCUj8FS1p6pJ0CAhrtPrbzA1ZJUwrCaMp+sdII/8TjOBIZkYXElfpfTWlLs
+         /KbQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=CEu43mfmAl2qXqCcMAhhMQwmwE8E43Y1E0R1S5vRzDg=;
+        fh=ONFyWNqcXdp028Su7bKyygHC66A32vPy3tJn1i+RRwA=;
+        b=H61Ne1ZYhNmdUqvIl0VFK0vyo2FMli+eZH9LoWRZQyzCETQqzpn+IPuf4XTzy/2EhS
+         VPncCXqiED8uTkBLDVDRHFOZuYmk1NPM03YvCBAMLEAUAWJY/bkoQt7P/tt+k4sJqA6k
+         nb/1BTh9BsPuk2CTysh8aqo6+etW9YexMTqgL/QYKlotTTbuhTDz3wftEExAbqbOITER
+         eit9caw8iMSXzASIGuK33HGsB1lNVuJqy9Vra3SQ5CHRsjCbqHe09P/lIvdvoYjgwnoV
+         EYqqRDhFonJC/juIPu1aQWfGg+ixmglj8civHhhw7zB3qshbcliJHkVv4zAl+jvGcOVA
+         aMJA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797226889; x=1797831689; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CEu43mfmAl2qXqCcMAhhMQwmwE8E43Y1E0R1S5vRzDg=;
+        b=Kw8AtCu2/pIItlz8RbBBVtMh4puyvwFBROkoq1cm8tJX1j3NN4RUHT3v3uQ1tOTj9y
+         Bk2nxj5sMZDc7vsp8nd+d9AgYn8S1OIbwOc5QfYEXs3zRTbm9NnOFZEytdBWgdsltH/f
+         PU0ZxC0OfaPHWT5UQkD0F+caIHzx2tbVw9U5r+v4G4YT+j1U2tinsNjzxsMd9ZBxJovz
+         QuwZ7hLgG2YftMA1bqkHrTv1JjsbsDVydXvbUb8SOEg6lpD6Mtb+0PP7FjMBEFeulz3o
+         4B6429+GrCOKGCLXJln1s4uMxti15SgHKSZGuIQ80lPxOWjjOszrU11YW2rKK3bwHUgE
+         +aEg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797226889; x=1797831689;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=CEu43mfmAl2qXqCcMAhhMQwmwE8E43Y1E0R1S5vRzDg=;
+        b=u/hiThrVVoj2+2sBKjHzUeKrtHQwCpXIxTk2a7xRCbSn3c7gMxexvn3ipBQWtYj8C9
+         AbDJF8vbZknd6ZfyCHJu4B7WPu5vgvuEBmGxiEYIj9+leq44YscPPSJSyGQIuk3FMiw2
+         DvilVUfvYhUbh6sTKSPcWuE934/E+v3SUyfWr2dw2BjmIShn1EEqn4iWL4dCXJxlswTf
+         RRsqfbUmrnXDFdv3vlnS6AbseMyIVKzM++ClSwFlFKF32v+RoAgZlaVJZs3R73CvR4UZ
+         Wj5CIFpVm0vZfL51ihOz5/1Ek0jLS9EaRTrR1WxcUITFty8TGb2cnjbOSWtmrtVxVfVz
+         PlEQ==
+X-Gm-Message-State: APuU4Z9LZlCWvy9t0XwOA4Pkh0MPVa6FJNMIxrsiKrYXl8/8MHc9YYLQ
+	XQ8uJOhUVx9YiTov/wR17R33eHhimiJAYB1d0l03DdXf/IJ3Oa7p/y/Mw0Nsdi/RNLoxfsOjKBz
+	FPy1t6NhDacgDY7p/JzR2LdSBR4/nA8JtATHuYqHkKg==
+X-Gm-Gg: AZFdTZcDoh3b3PFBpLBJakXEwJrqLE/hdbUPcGP95hiNShqSudpjUbkxuF5v0MJfOxf
+	uk3KgwiWc6QArzgtc8cYGPsnJlL/aOY2/6ymt6KmHyWvuZ75B00wmyVMxQVSwD5QtK3rj+O99m2
+	2ZVQugheHvAmYIY9nkQX8746IGs+qOkPaowF+t52xn2zt5CEy8xL9G8axUho6h9zh76gOOmRIK/
+	9ZFoasgr+CzIiD30/bznFBJnH8fHIPpiqqIir5165tErQMYp59pcsQsqWUTnrvQb1gd7HGQJjN5
+	3Ve4UOs2NrLfOm8kg24mE1JJfLGFsWhG5hiFC/Z8ZtPLHJUlNG+vTHR60tTCU+XLD6tIvhhVu8j
+	+sjsvsV4gJ+i2LDChSa23Z1H0KfCLFxYGfnj3KG4ZKyoJq2R4vwY5NGcWJSI5AsLItXBDd64Gy/
+	jlT/3ScIA=
+X-Received: by 2002:a05:701b:4187:10b0:1b6:15cc:b7ef with SMTP id
+ a92af1059eb24-1b62532c05amr4351287c88.25.1797226889449; Sun, 13 Dec 2026
+ 21:41:29 -0800 (PST)
+Received: from 407408718192 named unknown by gmailapi.google.com with
+ HTTPREST; Sun, 13 Dec 2026 23:41:28 -0600
+From: Uphold Justice <justiceupholdyqm@gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,113 +103,71 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 04:53:14 +0000
+Date: Sun, 13 Dec 2026 23:41:28 -0600
+X-Gm-Features: Aa3M54qaEKuYCfDUa5eL-NKTLckA9ZOIjGekuop_ZnGeyKoslF0Z5Ax6iuydGr4
+Message-ID: <CA+TLk-4W+GznSHwrKKRXvQ-U8rqax290BCoJ=Qa7WwuykbTvpA@mail.gmail.com>
+Subject: perf/core: PERF_SAMPLE_RAW can overflow the 16-bit perf_event_header.size
+To: linux-perf-users@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, bpf@vger.kernel.org, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] perf/core: conflated guest/host VA filtering in
-  perf_instruction_pointer()
-- [Medium] perf/core: unconditional IP/state reads in
-  perf_instruction_pointer()
-- [Low] perf/core: perf_instruction_pointer() zeroes ARM32 kuser helper
-  IPs
---
+Hi,
 
-commit f8c9fd078793c9955602eefec80e5ee9d5604b42
-Author: JunYoung Lee <ljyoung04@gmail.com>
+struct perf_event_header.size is a 16-bit field. perf_prepare_sample()
+adds the PERF_SAMPLE_RAW payload size to it without checking the
+remaining space, while PERF_SAMPLE_STACK_USER and PERF_SAMPLE_AUX
+explicitly clamp to U16_MAX.
 
-perf/core: Don't report a kernel IP for exclude_kernel events
+bpf_perf_event_output() passes an arbitrary size from the BPF program
+to perf_prepare_sample(). The generic helper path has no
+PERF_MAX_TRACE_SIZE check; tracepoint raw output does have that check
+(8192), so the BPF helper bypasses it. The verifier bounds the size by
+the referenced memory, which can exceed 64 KB.
 
-This patch refactors perf_instruction_pointer() to also return 0 when an
-exclude_kernel event samples a user-mode IP at or above TASK_SIZE_MAX,
-for both host and guest samples.
+Reproduced on Linux 5.15.0-198 x86_64, root with CAP_BPF/CAP_PERFMON:
 
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index 4ab3919ac78e9..b8f6f81e7397e 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
-> @@ -7858,20 +7858,31 @@ unsigned long perf_misc_flags(struct perf_event *=
-event,
->  unsigned long perf_instruction_pointer(struct perf_event *event,
->  				       struct pt_regs *regs)
->  {
-> +	unsigned long ip;
-> +	bool user;
-> +
-> +	if (should_sample_guest(event)) {
-> +		ip =3D perf_guest_get_ip();
-> +		user =3D perf_guest_state() & PERF_GUEST_USER;
-> +	} else {
-> +		ip =3D perf_arch_instruction_pointer(regs);
-> +		user =3D user_mode(regs);
-> +	}
+1. BPF_MAP_TYPE_ARRAY with a 70,000-byte value.
+2. PERF_TYPE_SOFTWARE/PERF_COUNT_SW_BPF_OUTPUT event with
+   sample_type = PERF_SAMPLE_RAW.
+3. Socket-filter program calls
+   bpf_perf_event_output(ctx, perf_map, BPF_F_CURRENT_CPU,
+                         map_value, 70000).
+4. Loopback UDP packet triggers the filter.
 
-[Severity: Medium]
-Does calling perf_guest_get_ip(), perf_guest_state(), and
-perf_arch_instruction_pointer() unconditionally here regress the PMI hot
-path?
+Observed:
 
-Previously, exclude_kernel and user mode were checked before reading the
-IP.  On Intel VMX, VCPU_REG_RIP is invalidated before NMI handling, so
-unconditionally calling perf_guest_get_ip() now forces a VMREAD of
-GUEST_RIP in vmx_cache_reg() on discarded guest-kernel PMIs.
+    raw_size=70000 data_head=4480 data_offset=4096
+    header.type=9 header.misc=1 header.size=4480
+    expected raw payload=70000; header.size is smaller
 
-The second perf_guest_state() call also runs even when exclude_kernel is
-0, doubling hardware GCSR reads in kvm_arch_vcpu_in_kernel() on LoongArch
-KVM.  On PowerPC Book3S, perf_arch_instruction_pointer() now executes
-mfspr(SPRN_SIAR) on discarded host kernel-skid samples.
+header.size=4480 is 8 + header_size + (70000 mod 65536), and
+data_head=4480 shows that perf_output_begin() reserved only the
+wrapped length while perf_output_sample() wrote the full 70,000-byte
+payload. Userspace parsers then desync and may skip or corrupt
+subsequent records.
 
-Reading perf_guest_state() once when !event->attr.exclude_guest and
-checking exclude_kernel and user mode before fetching the IP would avoid
-all three.
+The page-masked __output_copy() keeps the write inside the ring data
+pages, so this is not a kernel out-of-bounds write. The trigger is
+local and requires BPF/perf privileges; it is a correctness/DoS issue
+for the BPF program's own consumer, not a remote or unprivileged
+vulnerability.
 
->  	/*
->  	 * Hardware skid can lead to a scenario where a PMI is
->  	 * delivered after the CPU has already entered kernel mode.
->  	 * In that case, user-space sampling must not expose kernel
->  	 * register state.
-> +	 *
-> +	 * A user mode IP can still be a kernel address: a debug trap
-> +	 * can be taken right after a jump to a kernel address, and a
-> +	 * guest picks its own IPs.  Hide those as well.
->  	 */
-> -	if (should_sample_guest(event)) {
-> -		return event->attr.exclude_kernel &&
-> -		       !(perf_guest_state() & PERF_GUEST_USER) ?
-> -			0 : perf_guest_get_ip();
-> -	}
-> +	if (event->attr.exclude_kernel && (!user || ip >=3D TASK_SIZE_MAX))
-> +		return 0;
+Options:
 
-[Severity: Medium]
-Should guest virtual IPs be compared against the host TASK_SIZE_MAX here?
+A. In perf_prepare_sample(), clamp or drop oversized RAW samples the
+   same way AUX is handled, and mark the record.
+B. In bpf_perf_event_output(), reject size > PERF_MAX_TRACE_SIZE (or a
+   dedicated PERF_MAX_RAW_SIZE that fits the 16-bit header budget).
+   This restricts the existing BPF output API, so it needs discussion.
+C. Add a final header->size <= U16_MAX check in perf_prepare_sample()
+   as defense in depth.
 
-A guest's own user-mode IP reveals no host kernel state, and guest kernel
-IPs are already filtered by PERF_GUEST_USER.  Checking host TASK_SIZE_MAX
-zeroes valid guest user IPs in PERF_SAMPLE_IP on a 5-level guest running
-on a 4-level host, even when PERF_SAMPLE_CODE_PAGE_SIZE is not enabled.
+I can test a patch on the 5.15 setup above. I used AI assistance to
+identify this issue; the numbers above are from the runtime harness.
+I am not subscribed to the lists, so please Cc me on replies.
 
-Meanwhile, perf_prepare_sample() still passes guest virtual addresses to
-perf_get_page_size(), which walks host page tables and reports bogus host
-page sizes for guest code whenever ip < TASK_SIZE_MAX or exclude_kernel is
-0.
-
-Skipping perf_get_page_size() and reporting code_page_size as 0 when
-should_sample_guest(event) is true would stop the guest-to-host leak at
-its source while preserving guest user IPs.
-
-[Severity: Low]
-Does the ip >=3D TASK_SIZE_MAX check zero valid user-mode IPs in the 32-bit
-ARM kuser helpers page?
-
-On 32-bit ARM with CONFIG_KUSER_HELPERS=3Dy, TASK_SIZE_MAX is TASK_SIZE
-(below CONFIG_PAGE_OFFSET), while gate_vma_init() maps the user-executable
-kuser helpers at 0xffff0000..0xffff1000.  Samples landing in those helpers
-now report IP 0, losing profiling attribution for user helper calls.
-
-Allowing addresses where in_gate_area_no_mm(ip) is true would keep kuser
-helper IPs intact without exposing kernel mappings.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214043722.1094=
-40-1-ljyoung04@gmail.com?part=3D1
+Thanks,
+Hanyang Zhou
