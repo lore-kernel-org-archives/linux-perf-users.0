@@ -1,69 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797276991;
-	b=f3wem/idgOSZsHoWHsH9QRhKPawe6vBROVOhQUcG/6ItEgqwgKQ63+K6rw4j158m87qa
-	 /a1ST+Jz4bP8b+42bUhQ60xkENqnTTgqJFYtfBBT/zzn46r5PB7LZToWK/501VzDLsHOQ
-	 fPBKQ4BdGMK8Cg0YVfqwHtFZtGmEjZ02jRjK4VrZg3m9tNW0HCQ0CXQ25KElImyqR9uL2
-	 03T8oPa7PyarV/Dr01goG7PXXZzKV6TZW3MMqKAGV7PPnNnhafXFBeXj1NFbdXPtzgxCS
-	 Pr9VWUXE2QNtBMUpmf32NY8Y3m1tdPPz+R6jgkjWjylSFg9Kqnd3vg82aZbF6okEG2A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276991;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=x3bBVgTzYjyIZ8OKDrPl7rXhWin/djnCIIAKJrBivxE=;
-	b=Qpp3+VCrfnMUuhjemByg0lQkY4rsfn/8qcE8NQEoehL19gLKGtJT5ewo37fX0LpSSwtH
-	 e5bysZjxl6gAp6cfzMNT/Rx0JjNQxsbXIX/YGyED80s0a2hWjzp5sYFpYEMwHSDvPFqQ/
-	 kFgAfxmwUyoBzFZAo8ioEDSmE79cSuAFgmtmCd/nGVefLnhh1xOm0xY5w5+Ql429xmnuw
-	 MI8wL/SjklTTVuJ4d4/LhFwE7oOKn+2xxij/upAWssD1+Re7Ct3zRKM50jIPS22MkiaQH
-	 iDGjX2rp2jgEiAjt0X1amVktkf0TXNWmDQmfs1raWZ3lOVLZnJ/jXW5NBhm0Uxqclpg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=djEDtUMH;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797277829;
+	b=clS7m/ORHidiUIsNbxs84LrL7UzVxiCZY5fCeTl0cE9VzJI8oXhQ76RhgDYzWRvvlg2x
+	 hleo9G3f8qbjplzaPBOx1wgSVeO5R4Zz2H8uprgbOGyig70U9lrx1uCDTSoIf1UV1sfea
+	 JovYaWYcCXgAzyZwqd6gLMLlLU5CdYE0nvlm7aKX/JaTHwNtgdhwnr3eEDmcqyuognhFc
+	 OK/uqbrjjsvP7ckaF4vMUEFGWrKikQl26rv9rissNebHXyJFDEPfJibROsLwVNJVfteen
+	 2DWQPdwnW6uNoQlCNP5aQYpfGcRWHhRSYFe8vusRlVuMe8pD+xlWu70rigJtmDN7bKA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277829;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=ATMDWR6CaBPLnzFvgwFxpVzhJkPGhH7weaUUqP6OPtU=;
+	b=kPrfeC4j+y7lRCS1s7+xIqIctvhFu3MRlxZZUbUiBwqx9tP5L7NFKSeW50/3n97BGanU
+	 m2xf7dr/8eWZiEjZ+/6M4/to/YQJL4w6HopCda9ELeT0FaynN9egV2dkS1J7ETCdJiW6e
+	 oehRtpRVC14lC7PMJLFfBR/gMIFOiORtjPjpMwC7mhxYLNB9Enbk8JxP9YBOVixnJGO51
+	 YxtzbSBfIg93AKlY+UiyHFsM8z1Yse7L16yEjYhDFDwHnHL6gskvV5xnEwGq7QjHwh0VM
+	 ZuyOX5B7gRg+kWOxzcC6oVBkOURltdTtSe3xTTL0A15eufmwmYKeZIGkyYRrLC0FnKA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=uber.com;
+	spf=fail smtp.mailfrom=uber.com;
+	dkim=pass header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=V1XnKAES;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41643606A31D;
-	Mon, 14 Dec 2026 19:36:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41643606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A0F606A31D
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 19:50:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57A0F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=uber.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=uber.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=djEDtUMH
+	dkim=pass (1024-bit key, unprotected) header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=V1XnKAES
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b10d24345dso33685157b3.3
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 11:50:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797277828; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OsdpgsC6klz+5Qr1Qu/3qNk0TwgKl/Pa2DvKGkZKXOf5/7/ruGfJEt6BSN7NjEc8FM
+         4Ncd+kJR8Jg9BJJIvgX7SkyH80P49YcpAcDRa+VbNdX7zFnkMMKmnIdsIx8KCz5XVqnI
+         WKj1pT9M/JvVshTXnSSrDBMhW58DPlGtr2A4zLw2/T9W5pYUBdlBFQe//w9CV4fPD3LP
+         mSL0zt2YvCbjbMdforj4YzHy88+RhzXi+0N84kAljykxKordu5n8ugg1HLeFETrDCJua
+         fh7i4Gp1yHASctgMez7KIlbyJx0ELSxXO89JogfxniEDmgNs6Mu0gZvw7imDfNag0Vft
+         VJMQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=ATMDWR6CaBPLnzFvgwFxpVzhJkPGhH7weaUUqP6OPtU=;
+        fh=4maO2Gm6iQzTgfmsJBrdC3ceguq32M3TlS6dr1aagBQ=;
+        b=KKDd7KLNJh4RUZHjP4imgFCYirxi8edwDIcH0ZjCiXPZynviY+pkEBHhfnOe9a3QmS
+         TLscqjOABdWLsh2NVBT95xiRVxhETSQC6eKwYp/gQ6Y98AoMIqIVNr3p+t9oX21fjTXo
+         6aRm4Dg8CKrqqWrirfuAaFuB6A5Y/J3HXv84Goi85hKZSEuTzeQxtZex3bHoX67U3CVB
+         dc09Ojy2NjY4dqiCw8SLZiFc49wgNyETKTOHJNICH5EStC5uySt/qpfi8LM21Dq+JVgv
+         psPqpBEBX22avAP39Lz5AYCkj0zJevDn467zyT3b8Tz5TcvmH3surNDxPdLFYGopfRy8
+         EvYA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797276991; x=1828812991;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=x3bBVgTzYjyIZ8OKDrPl7rXhWin/djnCIIAKJrBivxE=;
-  b=djEDtUMHgL7V8pwb46xlSqROhMSw4zaFqHHoOiSs/r7tOqMgK9vxn+9F
-   /KGAMacGvhbSvVWztlKdIvzS+jyMmKw3TN8wCeZ6outDxQoS9dttpKFZD
-   AKCr/atsWtfKkOr3cRx5IjPGlPwAzrA04yF7MIgk886DK8xLJuBu9S05b
-   pGb9igddK0f1Xd9zZ216N6+HtLRgZ2jJx/7zAfO44g4xCaIBXlT5yYXLK
-   UepLi8h4Wxc2yHzcuztAT9h6OUqjGEbfRObh5UfvhqknDceBf+penGcdt
-   bCFQyIpp3EHyC261guL30KG5EwoRKX6iT0lZ/bGeIHVlnvDquJsq5jI8J
-   w==;
-X-CSE-ConnectionGUID: 2Z508cI0TIStWffenrhjKg==
-X-CSE-MsgGUID: Jak6FjpGQHGp3jdV9mHkxw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6231581"
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6231581"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:36:31 -0800
-X-CSE-ConnectionGUID: bFbd1+ofRDe8u58i1f3LTg==
-X-CSE-MsgGUID: YDyO8EkXSg2OfHr9QTMYnw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="16839577"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.235]) ([10.125.109.235])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:36:29 -0800
-Message-ID: <6351bad5-ef88-427a-948f-9cb629491913@intel.com>
-Date: Mon, 14 Dec 2026 11:36:27 -0800
+        d=uber.com; s=google; t=1797277828; x=1797882628; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ATMDWR6CaBPLnzFvgwFxpVzhJkPGhH7weaUUqP6OPtU=;
+        b=V1XnKAESBaCl8V5GcVME951xBAO5jWYTEG1DoiXMtqJWhzItG3i0tkfbpRpprKWWL/
+         NxUBtM6srLy2UI9V8Ckl6fZG7LNuF6SfJzOmNZZEH2Bv9w1m6iPc39YjKqNexTO5fYJN
+         2OGL2pLcjQ9/ukFg/eEZJKkyBaDez29LWE3V0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797277828; x=1797882628;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ATMDWR6CaBPLnzFvgwFxpVzhJkPGhH7weaUUqP6OPtU=;
+        b=iZQdhUHeZMCOsDR1hWbg1eCZvVbDmPpoIT4zWsnaMQoiWLveo+Fhp/1cI+bN92NPD2
+         lZoozA5CXHpcZBjKe5aClggO4d8XXwJRjTlC8bRXyqtKR0LixddI3dnKjm3TGohKOINV
+         ZbHIzzvc69rvGYZFJj3SVTNRTf/DFkEAloE5TCe9dBao7GiRreCi+5ZBFuL46U4G7Yig
+         /Z1s5dPLETF0x0ttUNQyiThrz8H1LiRmH1uR9Hpwm7VqY9oBdQWdq63Mkoq2/gnkmqUz
+         bSLYeuUH4fQen6dbTNIZmZlDgalLL2puop4DoOwa89cYvuf4UmHYN72AkbzKo2Azl+56
+         DpFA==
+X-Forwarded-Encrypted: i=1; AL+hErGBhjqhpH2EM4jWktZhH7WFeOfAxhWPZjToz9A+DtvYlTYB/+3FcLb5gx7CXowufJfDQpIyPWYABat61niTieM9@vger.kernel.org
+X-Gm-Message-State: AB4q+uHA6TwTuKbCnHcZMH2hiqs40FUNG7zsfyJ7S3IMWRhDKU/WrEnP
+	n+EUoc1ktJ0d0yXn6/55cYRxL5HB+KweRCeatoNEbeQngcIuxQHwPlAX+2Z4oSBjnS59GprEeRp
+	J2GJSopKvmF8uAjmRrKvNfoTMtKYMEoMkFHgTxXXNqQ==
+X-Gm-Gg: AZFdTZdDz9WctnVcCeupJf5n9it6+szQFan7xVnOpICDfj9ss3zs5EkA9wWv0VnyRMZ
+	qSsrQqEnL7Jkam+yyYjgdzj3yKA6Pl7pwQFGJOrYepOegiyEQhm0ONdGLvAG15h2Syjj2f6bH6L
+	s8mXFRkDBT9i+hko/wc5x559u2zuKNPtG2ctY+3UemtKTZBsvooiCuUcW9n/s/bi7S85QEnk6LF
+	OY6ckuy2n3/1DVDZx3rIKmdzZ5XPM7Jkm/jG2HqNB+fCVbs9+BIgtQRWk0e8TbxzOfoYayW5T1+
+	pwcxKkSNUJFlC7jwCix/OdckU+Qa1aOLwlrv4hNpXcAnuPBRfW2IQL2sCUtWtmC3lygCijZ9O0O
+	K20nDzEZPO900l5J/C4wzeaIx9hcXsOWnJ9zElhvVOveuPh1W7CJD02GDIfE4gfryCSl/wFM=
+X-Received: by 2002:a05:690e:4785:20b0:67d:a4e2:eccd with SMTP id
+ 956f58d0204a3-68067e47beemr2072968d50.101.1797277827927; Mon, 14 Dec 2026
+ 11:50:27 -0800 (PST)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -73,107 +100,73 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/4] mm: Generalize page fault trace points
-To: Nam Cao <namcao@linutronix.de>, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
- James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org,
- David Hildenbrand <david@kernel.org>, "Liam R . Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
- linux-mm@kvack.org
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Justinien Bouron <jbouron@amazon.com>, Balbir Singh <balbirs@nvidia.com>
-References: <cover.1796911662.git.namcao@linutronix.de>
- <3b14a1e19d418ecbb9ffe01c45f7b638bf374727.1796911662.git.namcao@linutronix.de>
- <70c10e69-cd2f-4d33-ac16-08b5aee8ef6c@intel.com> <8733s5t4oi.fsf@yellow.woof>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <8733s5t4oi.fsf@yellow.woof>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261214182919.602130-1-irogers@google.com> <20261214182919.602130-14-irogers@google.com>
+In-Reply-To: <20261214182919.602130-14-irogers@google.com>
+From: Alireza Haghdoost <haghdoost@uber.com>
+Date: Mon, 14 Dec 2026 11:50:11 -0800
+X-Gm-Features: Aa3M54rwe4IfxvdNh-XFibLpUrNl2qU9ttWhLNSZwkdCdDIviDhsClR4JcZyzcc
+Message-ID: <CA+w=M=Qypn3dR_8CbeNpVZdDgDpBBpvxtyPuTJTL4-Sxfpx1zg@mail.gmail.com>
+Subject: Re: [PATCH v13 13/15] perf symbol: Cache and validate symtab file
+ when loading lazy names
+To: Ian Rogers <irogers@google.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/10/26 09:40, Nam Cao wrote:
-> Dave Hansen <dave.hansen@intel.com> writes:
->> On 12/10/26 06:31, Nam Cao wrote:
->>> This slightly changes the tracepoints' semantic. For instance, before, the
->>> tracepoints are also triggered on erroneous faults; now they are only
->>> triggered for successfully-resolved faults. But it is unlikely that anyone
->>> cares about that.
->>
->> I *really* care about these.
->>
->> This means that if the architecture code screws up, we can't see it on
->> traces any more. Things like errata handling, spurious faults, or wild
->> user accesses no longer get caught by tracing.
->>
->> To me, an an architecture maintainer, that's basically all the good
->> stuff. It's exactly what I need tracing *for*. I need tracing as close
->> as possible to the hardware event delivery.
->>
->> I can't tell you how many times I've used this mechanism and the
->> *current* (before this patch) tracepoint placement to find and fix
->> things.
->>
->> I guess we can go back and add a new tracepoint to replace the
->> old one of this goes in.
-> 
-> There is plan to add tracepoints for exceptions entry & exit. I trust
-> that will satisfy your use case?
-> https://lore.kernel.org/lkml/87o6avj02k.fsf@yellow.woof/
+Hi Ian,
 
-No, sorry, it won't. Those don't provide the page fault address, which
-is kinda important.
+On Mon, Dec 14, 2026 at 10:29 AM Ian Rogers wrote:
+> dso__load_symbol_names() previously rebuilt the path via
+> dso__get_filename() and called open(filename, O_RDONLY | O_CLOEXEC) on
+> every lazy symbol lookup without verifying that the reopened file still
+> matched the ELF binary opened by symsrc__init().
 
-This series addresses a real problem. But it does it in the wrong way
-and causes collateral damage along the way. I really hope it doesn't get
-applied.
+Thanks for v13 and for dropping lazy-by-default. I ran the perf script
+workload on the 338 MiB binary again, since you asked about the pread64
+count. Here are base, v13, and Namhyung's v4 DSO data cache series [1],
+all with --lazy-load-symbols:
+
+                    base         v13          Namhyung v4
+  time              1.9-2.2 s    0.78 s       2.0-2.2 s
+  max RSS           182 MiB      170 MiB      182 MiB
+  openat            1,223        3,686        52
+  pread64           891,775      2,444        891,182
+
+Output is identical across all three and matches eager. Eager RSS is
+unchanged at 332 MiB.
+
+The big win is 14/15. Nearly all of those preads came from the alias
+pass. Keeping duplicate exported symbols lazy while reading the
+remaining aliases from the in-memory string tables fixes that and
+drops RSS by 12 MiB.
+
+On this workload, though, openat triples from 1,223 to 3,686. 14/15
+keeps more exported symbols lazy, so more distinct symbols trigger
+lazy lookups. 13/15 doubles the opens per lookup: an O_PATH open
+followed by a /proc/self/fd reopen.
+
+13/15 also rewrites the same function as Namhyung's 24/26 ("perf
+symbols: Use dso data cache in dso__load_symbol_names()"). His patch
+reads through the cached data fd instead of reopening, also avoiding
+repeated DEBUGLINK re-parsing. 13/15 does not apply on top of his v4.
+14/15 conflicts with his 24/26 too, since 24/26 changed
+read_symbol_names() to take a read callback.
+
+In my opinion, the two series complement each other: his 24 removes
+the per-lookup opens and your 14 removes the alias-pass preads. Would
+it make sense to drop 13 (perhaps keeping the is_regular_file() chroot
+fix) and rebase 14 on his series? If you still want the FIFO/symlink
+check, the data cache open might be a good place for it, since it would
+run once per open and cover the other data cache users as well.
+
+I'd also second the procfs point raised earlier: without procfs
+mounted, the /proc/self/fd reopen fails and lazy names show up as
+[unknown]. Perhaps dso__can_reopen_symtab() could return false when
+procfs__mountpoint() is NULL, so perf falls back to eager loading.
+
+[1] https://lore.kernel.org/linux-perf-users/20261214000421.407395-1-namhyung@kernel.org/
+
+Thanks
+Alireza
