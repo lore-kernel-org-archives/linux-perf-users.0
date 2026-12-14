@@ -1,75 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258899;
-	b=QJD/2QsyEGa+GZ5VdTjD0apcxqkhofnYiALoMpIO0QhMXWDFXTyLN22O+O5Xq4yeECR0
-	 hMGwbrCYhZyWmDHkLbQFVh7b1E14Vb/KtNLV1sH8n0KUq44sPKHL7cS3KfZ3RWqqBYix2
-	 ZcgHCwnhLm1L4OSfVeY6s+u9ce+2qP8L1Uul6P3U3XB8QE6rgz1vwKjqa7X77MOIFV/8U
-	 PxDaAZ5lR0DVdTsx86PbJ3P7CO+MwS/v/9YjY8DouJA1a9AqgBeeNKBWHWsf4DQz0Bndv
-	 Q92PBsNA0IDjZoAY70oUA2zNZWm9MCA7XHuTjsCO5VNkqAi/5CR6PmBiq23pN9l6J4w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258899;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.135
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797258956;
+	b=tr6I5ZmD/OT4qeDmZwx8xWrfOBKf8DBS0zo4pl7MgDXdBvEEQtkgDUY7oj0TgCuaFoBn
+	 gbpvEJKc8owFNP07BIvaVD/B1wZzuNHUApJKFDcA/u/euk5GNhSIZ0INfiC66tMuspSzP
+	 sgo7jXB42ddCJ8OlrKXa7oxutOYYNaZc4Kxym48NAVcCulqTixIen7FrgU4e05w2Q2i2a
+	 o6oG6TdmqCE5TmotfVyAL7ZAJ67CLfccBsbmd0Mi0hAOXLmV6rlfTizfGSm0k52987OH2
+	 Ec4jXGDeXzp3iXoQcKvlpjaTg88PCvhNKN6r/Ay2136EOQwvhHOSL51Vl1oihfXHNig==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258956;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=/Hj3GUGbZx5z1xGPaUFcYP69xaBft9cqoPjosGofTH4=;
-	b=rErbkWAPODu/QwO1hylI/GjS35b/RmkeAxVQc7wJxF+re3bD3bMBhkplHhz9g9JT8Z7A
-	 WtUnPBc1ppD2fFDgQCh/DIyewZD0DpaFC8iHxIdzIxJoNkoZVhQWgB67rwyt5N7hsMh7p
-	 MatADQI9TcFuMhJmJJpMxzoBiebwtqymHsIjfDOc/zfu4isQLHqfUNEt/2AII8e+r3rhx
-	 WGEfVKhDlA+XQrF1V55IzykvJbYV0CFJ6IAFXSyzZQ9hun06uWBcIXTCOzb+Kea1D6EFJ
-	 jR+AkchNKoaiqveve8iZ57dwmqNBNXJ/QVNVx8vANqBfV80xScUfk3DNiE8eom5J4kA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oeTJ9G1y;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=91ejeMVeGuJJNLodepNH87UzY90q6XDnU6ceac2xs5w=;
+	b=e4+TMWp53aR+eiVi9pHRWdrmjeG7ncGhNdJPjB8D0Q3J/dEMeWq6xhjjxVDqi3x1WR6R
+	 4SmGshXfrq/jluktZ2sVAPjvkCKw/GFAUBbfcMZEsAO5foqWHM/Kqs6gQB913xgR4lZ3C
+	 2vWv+nqu4jALPeYPUc8CPRGIXfcSge9BM5+zj+ac9SqKZb3vjbk41xv8S3I1dlDko9uGV
+	 cLhAR/hVlEYultI29y9hlByan9A5P1DEqheImfG4+uyM1X2xRA4eFI+2bF53jjh+GCVuM
+	 2mSKoFQcV0qAlC291TZm4cfx0kp2yDCLMHch9psB0uvh5qp/uQymZFX23lmteGDcqHg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="l82UV/3n";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.135
+Received: from mail-qv2-f7.google.com (mail-qv2-f7.google.com [74.125.230.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE4F7606A682
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 14:34:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE4F7606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B00FF60A2610
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 14:35:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B00FF60A2610
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oeTJ9G1y
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-389f9109379so3848072eec.0
-        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 06:34:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l82UV/3n
+Received: by mail-qv2-f7.google.com with SMTP id 6a1803df08f44-9211e21135cso9646776d6.0
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 06:35:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797258955; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ZQkUcjT+lDEAXwgqiTXVHSKJDsuVJbfcW5jmjcCjpu/rzcG0AtgiKpCylyvojrwrl5
+         IDJ+XTmkp9DQ/KEFIHuL0NCh6afSrHJL4C5jTG97ex4U95W+uXPnthWTsELJN7smYOt8
+         xtU5nAlJy2ZtM1xe4ho4Ouv8u+ibszA1LLZvKtjoW55tPHL1vbEMuwD4lpTjb+jUo+Nw
+         lQ+6AbM9rzfWUk5INSd8Y6mJmCc0LuV45Ow5g6qY7pWVV4PMy6wCXuvq3qHnCk9eU+e+
+         qPXbnRRkr5pJuIhEuetiucZgl/s69PuTgGTIG2uqbTM7c0u+Raba058pVR6YaWweJYgz
+         HwDg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=91ejeMVeGuJJNLodepNH87UzY90q6XDnU6ceac2xs5w=;
+        fh=8BWKtewX5KUKq22lG5TTy76/YrGgAlkIrFGW4jvTV+I=;
+        b=jMCbkqWNELeUPOdQbdqKrUtgnhwnmaIn256j7LWkRCT5gN3Tz4Dc1fxgZGBuUxrPQL
+         3EmIpgN29Iz/1Opvbmjf9AgVDlr4+ERKeCFWBrBV4FwlqrwjXZ1GH3tkbFUMmhtuUayN
+         xInjZvVqARgUT3KU6w1zDfn1gBBK9VbHNTYYuDi95Of9ormG3CToPnXrGSZVle1j4pcE
+         NfjXaELrL5+uIQC4rBe1dj0Ak+93PKueaspFDngrVvCfaDpoQ6YoP5qC8A1y+p219VsO
+         L5RoKv1cu8s32s/5PYOISyPp5LfW9D03fxrmeJaN3PxjnLdb/djpvju88k5CaxaLblWD
+         OucA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797258896; x=1797863696; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/Hj3GUGbZx5z1xGPaUFcYP69xaBft9cqoPjosGofTH4=;
-        b=oeTJ9G1y7NoavZO9vl3jQ97Ul6Z9a4njNGi+bkV7FNfhv5myZaeSAE45CBg7zajAr9
-         n4bc6DEtIJ+iV6oUrScuV/5fQbZ6mpBTtWRzfS9eSmHUnWDwO+858SaT2xCm7SGV8+4B
-         vigp6zpGHeiZKrYQeUlNByreMRhg8zR25SBB8OuyXhMPRR2Rzy8o+iqnHcj3KebeL4oG
-         5GdTV8f1RtY278diViSyDMTR3/3JezdrYlPYG60XIoEAjzatgsCepc/NG1DkgrJiqFyx
-         7nwbhD2pCQkvvCC1OYQ5rJKDbsvDpWXYNIdBuOQZkKN+WJ1hU9UGYP41YNfwTKw5whbs
-         u9Eg==
+        d=gmail.com; s=20260707; t=1797258955; x=1797863755; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=91ejeMVeGuJJNLodepNH87UzY90q6XDnU6ceac2xs5w=;
+        b=l82UV/3nQb/49fpB/MIqdcmtAIZDgT/qpb2m3Wj0LbcOdLYNHr1l5jCI2JnXlcXcLJ
+         hT8V1v+IfDvXQWgeXwwhvej6TUIBWO4i6Oq8XxPvWQ/V00fYe1+wp7DzwjzCEvHUkeRI
+         ZHFVluvtnvu8EFHmXDnjiAiXEPOZttzWnAvhJUsmXzsPGRQlc+mCrh+c+BMNHfFoWaTc
+         ReenPa+xkRmPEB+CNoZlvijYYTTJpi4hzAIPSedUq97WbXLa8BvnUprPNqsMUmJs5Yci
+         dQO0cGwfhtqXWNJdEKiCP7FRvK3hG0l2Vas4oyHKsrbEGgmxASUEf+ApRwkjq1Hqjjfx
+         8hAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797258896; x=1797863696;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/Hj3GUGbZx5z1xGPaUFcYP69xaBft9cqoPjosGofTH4=;
-        b=G6ILVR4G9eVsjVuU+IBPLrh3VnEwnsS/6+t241rkwtiiNFCV9po8JTyh/PluLhupch
-         FacjAxU62Jdsb3tKFNQpl6ZVS1WQ3q6ZZPkcp63YXnMMfagR2PXPBA6lKpGu5yL1Tbec
-         0p2LLuB2/y+/ALyPGPjf5lqtUi5EBHLqcRAd7hdLQODP16rXjmpumcJCyCN354JYBRbu
-         dMK9YV384YaD6GPTB98MYjNntz1I8RYIGC8D9MRlSnMTxIbttYToZ1Adqpj1tBhtQEkm
-         2ZMMd8xUfnGwzUdat+gvcO/5UhEXrxACFulMP/1PMDGkaaKN+up6g+vUUnn5hb/QPaWM
-         0BTw==
-X-Forwarded-Encrypted: i=1; AL+hErF3KIxkpz3Vglvh9hJmwgV1Nn29ohB8LGwGxhP1mhN7b1qvomcEMTaYLkDFSeMjR6ucO6MXSgqZmzR7Uykp7yys@vger.kernel.org
-X-Gm-Message-State: APuU4Z/bUxmrosG4SWd6IEKLTxGRKOhKkksI1uJvn1NUhFeG0SHiEUlL
-	3KlyxvEx0YkiTuu03KBayOkOmgkwLXiu/AIUd7fy229Ekikj4thtgzP4I043xSnvMxD1n9VoaLr
-	nniFhoZf/+w==
-X-Received: from dycmc21-n1.prod.google.com ([2002:a05:693c:2215:10b0:383:7f56:6996])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:2d94:b0:387:6822:49c
- with SMTP id 5a478bee46e88-389fc97ad67mr8383907eec.31.1797258895630; Mon, 14
- Dec 2026 06:34:55 -0800 (PST)
-Date: Mon, 14 Dec 2026 06:34:51 -0800
-In-Reply-To: <20261214105401.GN2668804@noisy.programming.kicks-ass.net>
+        d=1e100.net; s=20260707; t=1797258955; x=1797863755;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=91ejeMVeGuJJNLodepNH87UzY90q6XDnU6ceac2xs5w=;
+        b=oyIIXGdqFUM8Dc0lDU9KDNx/Znhuseh7Cl3zX2YgpCVvwW4psqSluMiKhd362hyJVj
+         3tb/oLh0ACsTOQY7my9A/t+ThttEU5O/V3uWlxbclXLWeFd4B5ks7fKTJf8+RRiXiSaL
+         i0b+gHCFGyqOTTPriSny0Jo1MCHEcvAAe8+KOgrKSxo89M6KCwpwsvvLS0cBcK8sLCRD
+         H1yNZVtTwECfoVvsfaYn3j3fwbgZElBA0D7WsUyMvdvhBdK4XeIw7dalj93UzAqEcSSW
+         1SlwGzL38Nx2OJfASqRWbzGdzC1zW0I5/zxDdEP9gvrcqR96J+BN7w3lfuiZAB3VHM0X
+         nNiQ==
+X-Forwarded-Encrypted: i=1; AL+hErE4KJ/yhiEcTZOjIopJMPIpx8a5O4f/VZUptjv74VShqPp2fxlkGhz4dv+AZbMMRREHKXZE8v1GQPCDbmies8R9@vger.kernel.org
+X-Gm-Message-State: AB4q+uFIy7g4eHWizZy6edqt2ekW16SoqgmUe8YOdCVVU64uMv2KQxJI
+	5Vhn9sQkMi6C1/5qzONVpFqMs/e+bZ2CiSqxEL6nVn0TwgdewUPLAViLMR+njNv3g/YZPSCu0YJ
+	6I2dt1vNjUsQgHPR+/bIOO4vDLmRPJsg=
+X-Gm-Gg: AZFdTZdx9Ag5nziqh9+RH3XswExbfLlOfsY3lyIn6jFXy/PueKi/rMyNjOhIy4sZdwc
+	JXec5+BtzolxOozm1+4gSx0794szFos76QiwyIshqya/2RESfXp00JdDVcVRWdYytgyHID0+1ZR
+	D4qtarCZHYMTnTVxuexWm/1Apa99/ScIQ0uJ0XGTk4g7EU00ACOIAjL08dj5w2hwId4WyWnt0tF
+	ypgnC3dRkmhVsYJS33G9T9pU61WqYJPB/AIbnQCTAI5gCp0XBra5ZaWRtAxOtxqAAHUTYwWxNB3
+	CxTa+srIklB8LjkZxXRnA1tyxCE1h59mPnsHnJw57YjobV1+lraXbLp6uekEvuuYLR0HobV+XmU
+	EP3y/JRH9RQluwp0m5FzsImOOQOHnQ3G4iAD+shxMaIqTYGgOIa2K75sqY2JU
+X-Received: by 2002:ad4:5c66:0:b0:923:d170:c3b8 with SMTP id
+ 6a1803df08f44-9241e29f4bbmr3423976d6.18.1797258954630; Mon, 14 Dec 2026
+ 06:35:54 -0800 (PST)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -78,81 +103,37 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261214105401.GN2668804@noisy.programming.kicks-ass.net>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214143451.3517877-1-irogers@google.com>
-Subject: [PATCH v2] perf/core: Fix stuck rotate_disable on fork() inheritance error
-From: Ian Rogers <irogers@google.com>
-To: peterz@infradead.org
-Cc: acme@kernel.org, adrian.hunter@intel.com, irogers@google.com, 
-	james.clark@linaro.org, jolsa@kernel.org, linux-kernel@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, mingo@redhat.com, namhyung@kernel.org, 
-	stable@vger.kernel.org
+MIME-Version: 1.0
+References: <20261214030749.1724864-1-thaumy.love@gmail.com> <20261214102633.GM2668804@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261214102633.GM2668804@noisy.programming.kicks-ass.net>
+From: Thaumy <thaumy.love@gmail.com>
+Date: Mon, 14 Dec 2026 22:35:42 +0800
+X-Gm-Features: Aa3M54r-dtL9Uab-BUsor9BlGzwwOS9j6DqLxEppygscNls90nRLx5jpLyLENhY
+Message-ID: <CAKTNovFvkwed-9BBPBb4ST1V2hqXwqOXrENU7HyRUxV3qLXgTQ@mail.gmail.com>
+Subject: Re: [PATCH RESEND] perf/core: Preserve the hardware index field for
+ missing branch stacks
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Before iterating parent_ctx->flexible_groups in
-perf_event_init_context(), parent_ctx->rotate_disable is set to 1 so
-rotate_ctx() will not modify the flexible_groups tree from interrupt
-context while sleeping allocations run in inherit_task_group().
+On Mon, Dec 14, 2026 at 6:26=E2=80=AFPM Peter Zijlstra <peterz@infradead.or=
+g> wrote:
+> I'm thinking this here needs a Fixes tag?
+>
+> Is bbfd5e4fab63 ("perf/core: Add new branch sample type for HW index of r=
+aw branch records")
+>
+> Correct?
 
-If inherit_task_group() returns an error while iterating
-flexible_groups, jumping directly to out_unlock skips resetting
-parent_ctx->rotate_disable to 0. Because the parent task survives the
-failed fork(), rotate_ctx() permanently returns early for parent_ctx
-until a subsequent fork() succeeds, starving overcommitted flexible
-events on the parent while perf_rotate_context() continues to trigger
-on every multiplexing tick.
+Yes, that's correct. Please add:
 
-Break out of the flexible_groups loop on error instead of jumping to
-out_unlock so parent_ctx->rotate_disable is always cleared under
-parent_ctx->lock. On error, inherit_task_group() either leaves
-child->perf_event_ctxp NULL or clears inherited_all, so the child_ctx
-cloning block is still skipped.
+Fixes: bbfd5e4fab63 ("perf/core: Add new branch sample type for HW
+index of raw branch records")
 
-Fixes: e7cc4865f0f3 ("perf/core: Fix event inheritance on fork()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ian Rogers <irogers@google.com>
----
-
-Changes in v2:
-- Drop the redundant !ret check in if (child_ctx && inherited_all) per
-  Peter Zijlstra's review, keeping only the one-line break fix.
-
-Fuller explanation of the error paths and verification:
-When inherit_task_group() fails in the flexible_groups loop:
-1. If alloc_perf_context(child) fails, it returns -ENOMEM without
-   clearing *inherited_all, but child->perf_event_ctxp remains NULL so
-   if (child_ctx && inherited_all) evaluates false.
-2. If inherit_group() fails, inherit_task_group() explicitly sets
-   *inherited_all = 0 before returning the error, so
-   if (child_ctx && inherited_all) again evaluates false.
-
-Verified in QEMU with an out-of-tree 1-slot mock task PMU opening 3
-inherited flexible events (all rotating ~1/3 time each before fork()):
-after forcing an -ENOMEM failure in inherit_task_group() during fork(),
-2 of the 3 events got 0 ns running time over a 120 ms spin on the
-unpatched kernel, whereas with this fix all 3 events continued rotating
-evenly (~40 ms each over 120 ms) with zero lockdep/atomic-sleep warnings.
-
-v1: https://lore.kernel.org/all/20261214012919.263101-1-irogers@google.com/
-
- kernel/events/core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 0b015a868df6..e8eb9f18e311 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -15311,7 +15311,7 @@ static int perf_event_init_context(struct task_struct *child, u64 clone_flags)
- 		ret = inherit_task_group(event, parent, parent_ctx,
- 					 child, clone_flags, &inherited_all);
- 		if (ret)
--			goto out_unlock;
-+			break;
- 	}
- 
- 	raw_spin_lock_irqsave(&parent_ctx->lock, flags);
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Thanks.
