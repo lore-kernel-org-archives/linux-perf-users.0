@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274437;
-	b=CBjr0meQNpXOOGUSehXp1K/A2oLoU+jaS3tSEZmuOZ5DMcekJDo/sdKwlV7JbuFeHx4M
-	 yxsAj+ZB7HtEJzIPgBLyq+SRgiVYHxQjt2OGQsf/SW44yAyRQE8G5Gf4w5FQK50XgtEmq
-	 L/khyorruFHre09BslAm/gXwLInC/kjq5Het2vM/6iBwn6qc1sFxODkyQV4Ip9DgKy0MN
-	 Ui88+RRwRD35biJT6k3hRs86R5prdPs6U94Mt+C5AuAPDIVLR0cG3tSieOAnbZ8tD9Icg
-	 wcf4lflKng7CwqLijEoTRhxJM6Hs67Vu8fuhSemZ5YsEY+nNv7ewXmfcFvHVhDVg6sw==
+	t=1797274483;
+	b=Rsc3d3NCy2LCXk23yM+cPsRmt7ePUse5Ia0d+XhI3Q1jou2jvMeNaixUiJUfxZXvW9/D
+	 ls+G8SfZ+HXynpA3ZPBKvpI5TYaL5jdKDLvwCfPPBc/594bYvFs8uRgBnYNyn/G/SIe6I
+	 63DDffGAvxc70V483xGLuIkTc1bZZzeAzbjvd9Qae/DJLeYxbr8omGKO6evrbeyTL6hWp
+	 jeN2hqhn3FR61VqrXoRi/7+Xof/99rO+PZvhfy/LA3rpBLkBfifd+z5F65tOZbMHTNrS+
+	 Oit0C3tN/cvDFN/e0lon7+/X+kN/JImcCMgeESGEYh0aQzmKSaJuSJFgFcHe2B082fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274437;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274483;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=iWknCDPFR8H/yQHz1zIM7EQEVDG4F7Hd/tscWAqXYic=;
-	b=Z6OdvjhDq8mN/0S6b9tKD0tyToOPBw+NIAFsYASeBUdZkhXp5ME8nrETg9ioNhQxS5D5
-	 iFcy8iQtKmQoHuKzoOAITtCpW37/sp91yNO22qmjFWdgZfL3U0tbJAhoHq7HoYDrtayqe
-	 DSfyXb1doTjeUaB+92dLJAtvk+wxK089vuB7TIBqZkTzuQvCvXxKFzlA+ZP4VbxkQAlIg
-	 p8bSmrz1nyFaQwahMiy89axxguDL7QqS3S+QQPKEWyMlu2x6w/SDQYzHZwWyW1wFhBG6G
-	 b/nv+N3uUkgw8TYi1DIUH3zzcwv/sbpTJzGAaG8sB/DGQ/jvqJrsWO1kI6Soeb5Dwmw==
+	bh=u3mKjB2g9w2Acce2UI8SwK39rrrxQltzxsoHKqgPWw8=;
+	b=AQCKnHBeiwbkJvIYa6zlt2km7uo94u04hCyvqQq1jTICbByP4Zf627KmGXWbqdlkc3cC
+	 bX5lCa/qjP1pp+rBq+TG/0pmaONpZjHafG7yaQzGmgoiv4yU330/CGXF8fOiBoGQ1cKGG
+	 I+8TTx9h5s1ME75uMjU018Okw47Qi8GsOQTHyA1dqj0sRTzSS68DeRAyE4zVrbaAQ229j
+	 F/+w5crpEU2wMxiElNN7srMa+UxU+O4dSbHEr2sQXfbtCxhrYhwR1KmbODHsB647m5K30
+	 VMloLxcHLLPw/bAtZfiXXn3Kn7E9n+Zj94QYd4lDny6W4u97Tpns8FUsAWdIOmYy8TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FIl7Ze/L";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQrwWSbv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B56606A31D
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 18:53:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6575C606A31D
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 18:54:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FIl7Ze/L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33D6E1F00936;
-	Mon, 14 Dec 2026 18:53:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQrwWSbv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4B731F00936;
+	Mon, 14 Dec 2026 18:54:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797274437;
-	bh=iWknCDPFR8H/yQHz1zIM7EQEVDG4F7Hd/tscWAqXYic=;
+	s=k20260515; t=1797274482;
+	bh=u3mKjB2g9w2Acce2UI8SwK39rrrxQltzxsoHKqgPWw8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FIl7Ze/L1MZOlGC9/BwLBwrlpMkzQb1Alg9UjYi9j2KVgL0z5yMDr1kTfKsACqgBg
-	 OZ4mljUD4b6Sf589BLqatUojpVy9aDrsFORG01X9iWzOyQTDYMbU/FbE4zQC3emoyO
-	 7eFNAPDPKy735sTNx2Ii841GfSZjUIGRUSHmsS5K9nnh9sx+wATREOjuEtZc9NsgGm
-	 aflVgb7SMiPnE7JduEjlettKStj7LD/l1UUmwP6buge77QhSoH0WtLwbK1noiSSZw2
-	 eMWbNdadTX9PirbLyMTVzmM1qTfES/XglHOxEsll3N1+7gQS1ahwWbNAY6zjwmwN21
-	 GBpgXb822khNg==
-Message-ID: <sashiko-outbox-269310@kernel.org>
+	b=RQrwWSbvsQCzIeAeq7KNmkSf13N3/mGWVtr6IQt4qs5XaPCZ70D7bIk0Y4b0P7wBi
+	 frDcFKvb9/qyewBiwqivdOGEsFu84cyN5D1hoQhsRUuDnp9zNlAwLJ2lL911MFiuDp
+	 EoKwrvKBp6uAIZQqVbFSTiZ9bQ55P+wCvOMxFi/MC0uehjGw2v3oKI9wqf33HNdhMi
+	 wQTF2D6GmCTdwiR7EO5giEaJW212UuJAZBq23QkSjQeMY4SyW2zysrR30CRkYBGA/D
+	 71WSIVOLMWTSdJ7LqoQSr7U2wsf84Ewz0YOggYdXgN3rWMzN6ut0kPF1hK2IXlnMm1
+	 7AxZqfziUf8Wg==
+Message-ID: <sashiko-outbox-269311@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 13/15] perf symbol: Cache and validate symtab file
- when loading lazy names
+Subject: Re: [PATCH v13 11/15] perf session: Use session allocation wrappers
+ in unlocked paths
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261214182919.602130-14-irogers@google.com>
+In-Reply-To: <20261214182919.602130-12-irogers@google.com>
 References: <20261214182919.602130-1-irogers@google.com>
- <20261214182919.602130-14-irogers@google.com>
+ <20261214182919.602130-12-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,178 +61,199 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 18:53:56 +0000
+Date: Mon, 14 Dec 2026 18:54:42 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] perf symbol: dso__can_reopen_symtab() omits procfs mount
-  check
-- [Medium] perf test: symlink check in
-  test__symbol_lazy_reopen_validation() is vacuous
-- [Low] perf symbol: Syscall overhead and extra fstat() in
-  open_validated_symtab()
+- [Medium] perf dsos: __dsos__addnew_id() discards -ENOMEM, bypassing
+  shrink-and-retry
+- [Medium] perf session: sustained OOM repeats O(N_dsos) shrink and
+  malloc_trim() stalls
+- [Low] perf: avoid shrink_gen() acquire load on
+  machine__findnew_thread() hits
+- [Low] perf: unsynchronized dso->dsos read in dso__session() races with
+  dsos__add()
 --
 
-commit e52efe3d1f7e62c28f35353d9fd015ca092b86c8
+commit 46809f3c446d72019043d98984b38be85ca42eae
 Author: Ian Rogers <irogers@google.com>
 
-perf symbol: Cache and validate symtab file when loading lazy names
+perf session: Use session allocation wrappers in unlocked paths
 
-This commit caches the symtab file path along with its st_dev and st_ino in
-struct dso, and reopens it via O_PATH and /proc/self/fd/ in
-dso__load_symbol_names() to validate the file before reading lazy symbol
-names.  It also checks is_regular_file() on the chroot fallback in
-__dso__get_filename() and adds a unit test for symlink and FIFO replacement.
-
-> diff --git a/tools/perf/tests/symbol-lazy.c b/tools/perf/tests/symbol-laz=
-y.c
-> index 8bba54bf345b2..b98fe604098f0 100644
-> --- a/tools/perf/tests/symbol-lazy.c
-> +++ b/tools/perf/tests/symbol-lazy.c
+This commit wires perf_session__try_shrink_since() and the session
+allocation wrappers into unlocked allocation paths in
+dso_cache__populate(), dsos__findnew_id_build_id(), hist_entry__new(),
+hist_entry__init(), and machine__findnew_thread().
 
 [ ... ]
 
-> @@ -628,6 +630,129 @@ static int test__symbol_lazy_parity(struct test_sui=
-te *test __maybe_unused,
+> diff --git a/tools/perf/util/dsos.c b/tools/perf/util/dsos.c
+> index dd347d67988be..6118a456bb83d 100644
+> --- a/tools/perf/util/dsos.c
+> +++ b/tools/perf/util/dsos.c
 
 [ ... ]
 
-> +	/* Replace target with a symlink to a different regular file (new inode=
-). */
-> +	fp =3D fopen(decoy_path, "wb");
-> +	if (!fp)
-> +		goto out_loader;
-> +	for (int i =3D 0; i < 4096; i++)
-> +		fputs("DECOY_SECRET_DATA\n", fp);
-> +	fclose(fp);
+> @@ -375,10 +377,21 @@ struct dso *dsos__findnew_id_build_id(struct dsos *=
+dsos, const char *name,
+>  	up_read(&dsos->lock);
+>  	dso__put(dso);
+> =20
+> -	down_write(&dsos->lock);
+> -	dso =3D __dsos__findnew_id(dsos, name, id);
+> -	dso__copy_build_id(dso, bid);
+> -	up_write(&dsos->lock);
+> +	{
+> +		struct perf_session *session =3D dsos->machine ? machine__session(dsos=
+->machine) : NULL;
+> +		unsigned long shrink_gen =3D perf_session__shrink_gen(session);
 > +
-> +	if (unlink(target_path) || symlink(decoy_path, target_path))
-> +		goto out_loader;
-> +
-> +	sym =3D dso__find_symbol_nocache(dso, pick.addrs[1]);
-> +	if (sym) {
-> +		pr_debug("symlink replacement unexpectedly resolved symbol %s\n", sym-=
->name);
-> +		goto out_loader;
+> +		down_write(&dsos->lock);
+> +		dso =3D __dsos__findnew_id(dsos, name, id);
+> +		dso__copy_build_id(dso, bid);
+> +		up_write(&dsos->lock);
+> +		if (!dso && perf_session__try_shrink_since(session, shrink_gen)) {
+> +			down_write(&dsos->lock);
+> +			dso =3D __dsos__findnew_id(dsos, name, id);
+> +			dso__copy_build_id(dso, bid);
+> +			up_write(&dsos->lock);
+> +		}
 > +	}
+>  	return dso;
+>  }
 
 [Severity: Medium]
-Does this symlink check actually test the (st_dev, st_ino) validation?
+Can __dsos__addnew_id() bypass this shrink-and-retry path when growing
+dsos->dsos fails?
 
-decoy_path is written as 73,728 bytes of "DECOY_SECRET_DATA\n" with no NUL
-bytes, and in perf's own binary sym->name_off typically lies past that size
-anyway.  Because read_name_at() returns NULL whenever pread() hits EOF or
-finds no NUL terminator, dso__find_symbol_nocache() returns NULL here even
-if inode validation in open_validated_symtab() is disabled.
+When __dsos__findnew_id() creates a new entry, __dsos__addnew_id() calls
+__dsos__add(dsos, dso) without checking its return value.  If realloc()
+fails on dsos->dsos, __dsos__add() returns -ENOMEM without inserting dso
+or setting dso->dsos, yet __dsos__addnew_id() still returns the non-NULL
+detached dso.
 
-Copying src_path to decoy_path (so it has a distinct inode with valid
-.strtab data) or writing a NUL-terminated string at sym->name_off would
-actually exercise the rejection path.
+As a result, dsos__findnew_id_build_id() skips the shrink-and-retry path
+and returns an orphaned dso whose dso__session() is NULL and which
+dsos__shrink() will never reclaim.  Checking __dsos__add() < 0 in
+__dsos__addnew_id(), calling dso__put(dso), and returning NULL would let
+the retry path run after evicting unreferenced DSOs.
 
-[ ... ]
-
-> diff --git a/tools/perf/util/symbol-elf.c b/tools/perf/util/symbol-elf.c
-> index e623fb04cfbac..a3d4539587141 100644
-> --- a/tools/perf/util/symbol-elf.c
-> +++ b/tools/perf/util/symbol-elf.c
-
-[ ... ]
-
-> @@ -1682,15 +1696,62 @@ static int read_symbol_names(struct dso *dso, int=
- fd, struct symbol **syms, size
->  	return err;
->  }
+> diff --git a/tools/perf/util/hist.c b/tools/perf/util/hist.c
+> index 3b5d4e13a96bd..3df60a6a52de7 100644
+> --- a/tools/perf/util/hist.c
+> +++ b/tools/perf/util/hist.c
+> @@ -524,16 +524,26 @@ struct hist_entry *hists__get_entry(struct hists *h=
+ists, int idx)
+>   * histogram, sorted on item, collects periods
+>   */
 > =20
-> +static int open_validated_symtab(const char *path,
-> +				 const struct dso_lazy_symtab *lazy_symtab)
+> +static struct perf_session *hist_entry__session(const struct hist_entry =
+*he)
 > +{
-> +	const char *procfs =3D procfs__mountpoint();
-> +	char proc_fd[PATH_MAX];
-> +	struct stat st;
-> +	int path_fd, fd;
+> +	if (!he || !he->ms.map)
+> +		return NULL;
 > +
-> +	/*
-> +	 * Open with O_PATH first so a concurrent swap to a FIFO or device node
-> +	 * cannot invoke f_op->open() before we verify S_ISREG and (dev, ino).
-> +	 */
-> +	path_fd =3D open(path, O_PATH | O_CLOEXEC);
-> +	if (path_fd < 0)
-> +		return -1;
-> +
-> +	if (fstat(path_fd, &st) !=3D 0 || !S_ISREG(st.st_mode) ||
-> +	    (lazy_symtab &&
-> +	     (st.st_dev !=3D lazy_symtab->dev || st.st_ino !=3D lazy_symtab->in=
-o))) {
-> +		close(path_fd);
-> +		return -1;
-> +	}
-> +
-> +	if (snprintf(proc_fd, sizeof(proc_fd), "%s/self/fd/%d",
-> +		     procfs ?: "/proc", path_fd) >=3D (int)sizeof(proc_fd)) {
-> +		close(path_fd);
-> +		return -1;
-> +	}
-> +
-> +	fd =3D open(proc_fd, O_RDONLY | O_CLOEXEC);
-> +	close(path_fd);
-> +	if (fd < 0)
-> +		return -1;
-> +
-> +	if (fstat(fd, &st) !=3D 0 || !S_ISREG(st.st_mode) ||
-> +	    (lazy_symtab &&
-> +	     (st.st_dev !=3D lazy_symtab->dev || st.st_ino !=3D lazy_symtab->in=
-o))) {
-> +		close(fd);
-> +		return -1;
-> +	}
-> +
-> +	return fd;
+> +	return dso__session(map__dso(he->ms.map));
 > +}
 
 [Severity: Low]
-Is the second fstat(fd, &st) necessary here, and is the extra per-lookup
-syscall overhead acceptable for regular binaries?
+Can the lockless dso->dsos read in dso__session() race with dsos__add()?
 
-dso__resolve_symbol_name() calls dso__load_symbol_names() for one symbol at
-a time while holding dso__lock(dso).  On regular binaries
-(DSO_BINARY_TYPE__SYSTEM_PATH_DSO), this increases each distinct symbol
-lookup from 4 syscalls (stat, open, pread, close) to 7 syscalls (open with
-O_PATH, fstat, open of /proc/self/fd, close, fstat, pread, close) plus a
-procfs magic-link traversal, increasing lookup latency and dso__lock(dso)
-hold time.
+display_thread                    process_thread
+dso__process_kernel_symbol()
+  maps__insert(kmaps, curr_map)
+                                  perf_event__process_sample()
+                                    ... -> maps__find(kmaps, ...)
+                                    hist_entry__new()
+                                      hist_entry__session()
+  dsos__add(..., curr_dso)              dso__session(curr_dso)
+    dso__set_dsos(curr_dso, dsos)         read curr_dso->dsos
+                                          <-- data race on dso->dsos
 
-When procfs__mountpoint() returns a verified procfs mount, path_fd stays
-open across open(proc_fd, O_RDONLY | O_CLOEXEC) and pins the already
-validated inode, so the second fstat(fd, &st) is redundant in the common
-case.
+In perf top, Capstone kernel annotation in display_thread reaches
+dso__process_kernel_symbol() via find_symbol_from_addr() ->
+map__find_symbol() and publishes curr_map into kmaps before calling
+dsos__add().  Because dso->dsos is a plain pointer written under
+dsos->lock and read locklessly in dso__session() under only hists->lock,
+this is a C11 data race and can also observe NULL during the window,
+skipping OOM shrink recovery.
+
+Calling dsos__add() before maps__insert() in dso__process_kernel_symbol(),
+or accessing dso->dsos with atomic acquire/release operations, would avoid
+the race.
 
 [ ... ]
 
-> @@ -1775,7 +1840,7 @@ static bool dso__can_reopen_symtab(struct dso *dso,=
- struct symsrc *ss)
->  {
->  	struct nsinfo *nsi =3D dso__nsinfo(dso);
+> @@ -652,7 +662,14 @@ static struct hist_entry *hist_entry__new(struct his=
+t_entry *template,
+>  	if (symbol_conf.use_callchain)
+>  		callchain_size =3D sizeof(struct callchain_root);
 > =20
-> -	if (ss->chroot)
-> +	if (ss->chroot || !ss->stat_valid || !ss->name)
->  		return false;
->  	return (ss->type =3D=3D DSO_BINARY_TYPE__BUILD_ID_CACHE ||
->  		ss->type =3D=3D DSO_BINARY_TYPE__BUILD_ID_CACHE_DEBUGINFO ||
+> -	he =3D ops->new(callchain_size);
+> +	{
+> +		struct perf_session *session =3D hist_entry__session(template);
+> +		unsigned long shrink_gen =3D perf_session__shrink_gen(session);
+> +
+> +		he =3D ops->new(callchain_size);
+> +		if (!he && perf_session__try_shrink_since(session, shrink_gen))
+> +			he =3D ops->new(callchain_size);
+> +	}
 
 [Severity: Medium]
-Should dso__can_reopen_symtab() also check procfs__mountpoint()?
+Can sustained OOM cause repeated full-session shrink and malloc_trim()
+stalls here?
 
-When procfs is not mounted (such as offline perf report in a minimal chroot
-or container), symsrc__init() still opens the ELF binary directly and
-dso__load_sym_internal() creates lazy symbols.  Every later lookup then
-fails in open_validated_symtab() because procfs__mountpoint() returns NULL
-(having already probed /proc) and open("/proc/self/fd/...", ...) fails with
-ENOENT, leaving every symbol permanently "[unknown]" and causing
-dso__find_symbol() to return NULL.
+In perf top, perf_event__process_sample() holds hists->lock across
+hist_entry_iter__add() -> hist_entry__new(), logs an error on failure,
+and continues to the next sample.  Because perf_session__try_shrink_since()
+has no cooldown or empty-shrink backoff when machines__shrink() returns 0,
+every subsequent failed sample loads the newly incremented shrink_gen and
+runs another O(N_dsos) scan under dsos->lock plus an unconditional
+malloc_trim(0).
 
-Returning false here when procfs__mountpoint() is NULL would fall back to
-eager loading while syms_ss->fd is already open.
+Once reclaimable DSO caches are empty under sustained memory exhaustion,
+this turns O(1) fast-fail into repeated O(N_dsos) stalls while holding
+hists->lock, starving perf top's display thread.
+
+> diff --git a/tools/perf/util/machine.c b/tools/perf/util/machine.c
+> index 23c924be7587d..79e06882a13f4 100644
+> --- a/tools/perf/util/machine.c
+> +++ b/tools/perf/util/machine.c
+
+[ ... ]
+
+> @@ -616,7 +617,14 @@ static struct thread *__machine__findnew_thread(stru=
+ct machine *machine,
+> =20
+>  struct thread *machine__findnew_thread(struct machine *machine, pid_t pi=
+d, pid_t tid)
+>  {
+> -	return __machine__findnew_thread(machine, pid, tid, /*create=3D*/true);
+> +	struct perf_session *session =3D machine__session(machine);
+> +	unsigned long shrink_gen =3D perf_session__shrink_gen(session);
+> +	struct thread *th =3D __machine__findnew_thread(machine, pid, tid, /*cr=
+eate=3D*/true);
+> +
+> +	if (!th && perf_session__try_shrink_since(session, shrink_gen))
+> +		th =3D __machine__findnew_thread(machine, pid, tid, /*create=3D*/true);
+> +
+> +	return th;
+>  }
+
+[Severity: Low]
+Can machine__findnew_thread() avoid the perf_session__shrink_gen() acquire
+load on the thread lookup hit path?
+
+machine__findnew_thread() runs on every sample via machine__resolve(), and
+__machine__findnew_thread() returns immediately on a threads__find() hit
+without allocating.  Chasing machine__session() and calling out-of-line
+perf_session__shrink_gen() beforehand adds an atomic acquire load to every
+sample even when no allocation occurs.
+
+Checking threads__find() before reading shrink_gen, matching the
+__dsos__find_id() fast path in dsos__findnew_id_build_id(), would keep the
+hit path unchanged.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214182919.6021=
-30-1-irogers@google.com?part=3D13
+30-1-irogers@google.com?part=3D11
