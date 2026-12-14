@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797253996;
-	b=MuJ0J+DTVNovpnFN+Dn6ydFVQYwCZY59/g1d2Tw2nOwFQXNQNZPv9MzMAoeRMvB1qHkT
-	 5aPQ7bxry5nGHUgZ6wBHy87opXnkavv24wkiRU9zT15JjLmx8NH+v74FwuSno/5xIrvHl
-	 +iFhxv82YITcMusOOVJ3mjpPMjrJZ2m0zVHPGyDDFwF/VSsKS0q954VWPHxvcvXo19c2u
-	 r5c2+cGWp72BQlVFh8GGW9l+xmEurgo2Lowobf55zVX2eRhzMSnVmmygtxKIMuRTx5otu
-	 gX2DJw7ivZ/6BS5tpWsFhEfrqcevy0iIs8/dk8MQGYulTMlf0QVz2jKgvCQzchaNQDg==
+	t=1797253994;
+	b=2DVA84LKuyIl5iNBMAhjR7HX6r7Qwf36fCDHs3g1eGyEIdDdlsVGVR9FN96ZRiwLIcz3
+	 HcJL9rCbMFPAxbFQev6COm0I9StQr0pRbTL6KE0L+lEr46PRLltB7kX9kVH7Qn56pDYSF
+	 xSKXmTbdtHk0x56p+K3umXxySPNxtpmoZJNXNKjtbaQEuLnnL0ABiM2BsxgC1jy1tUb9p
+	 mNmyLFUgFLT3KAIkZJF5SMS1JfgixVSDVGN7RaE7z0+S+BNJ3HxP2PZnpJHa1WL66zJ5T
+	 iDnyedy9dyPkN+abKrayqN2cSO0vZuClzobH6SNqHyMxKDMcw8wGJQhvM8PWHk7guwA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253996;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253994;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zknqhPfFzOVyVPD8Z5csLwTdicFDgEE5T2ZDH6Nidu4=;
-	b=fhvVW86J0eJyr41jQMqXJ1d6ueay2Q4+dFBWb/DpEqzi4dKjBRoSaPuFIXjSWBoSGo16
-	 zR0m9zvqGAT+H8uOzzayflfpAbhAjtqegBbd3uBlhRmLRXFjD53PMLad00HfmlSuCMAaD
-	 oXl7trIsL1XElJdECS0dLKtmGf15vMWfizFu9P+rsPluJ3oy/HrjglAh+mZ/5SL5nSyDm
-	 NP8GvScdzXi8ovKTjGC8pKAQ9wbO5B1VUy010FHjpY6UAQKVC9VNdAKFUmHOrzQ0oeLJE
-	 Bm1n45OWh2PjfjOrW5JUfqLkL3bkfklyMY52by5ZuHuEoYd5DsOXqVpXbdoF8Ktp6MQ==
+	bh=00QiLqGiGi72qZ5p1kvCufJBhi6f7957Ll1/haDcArg=;
+	b=Zi3lBaA/S0jhiQSBJrOLjQl1hz5+R2glXVrwQQH8/DbnAWfa0F9R6CBGHTY7nF67yHET
+	 lzdo7OLCzWuFOWESvJiGtXGaXkzCvU6lr4NtI2rBf6sucSHiy4Ueg13B3N8hpZF6qHwjt
+	 pKWSuFHskDesiQbkiIQZoHaU6s9NKY//3uKMyi9cH9zch9dVhXg6QXTRtueaI+/1cV60j
+	 m8/HMHsR2HBjALBetEGT0QW+bEhwC8F10s0suyh/IKrHd8v5sD4b7qefCxmwLjTKo1Afy
+	 vYyVaqsGBtY3LeOdGTGociZPa1rEDBT0ZhtCB4X8AldVForJilv/eHD76qp86XLJHcA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VfMB8g4u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IOpYP/wI";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5553E606A693;
-	Mon, 14 Dec 2026 13:13:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEB23606A32D;
+	Mon, 14 Dec 2026 13:13:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VfMB8g4u
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IOpYP/wI
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797253996;
-	b=VRy11yJozXN5jjke9KS555wmLtWfAdpsnbu9Rsrh0ZwfJBKs1y8C3JTy5HuTz98kdnxW
-	 CIaYaHJbiKy7MURdk3QGZL1tDZzAUqzMnqSYmxWxCHHQ7h88csTUziBP3wNG4VQGsN+OM
-	 3dE+3OOBd14U0lCav6aJyHjjb6+sEJEO0898ZHqTwlbHcWa7oZq4kpDdrT/KRFb/7eyTY
-	 p4YB4345b39jdpl9TJZVUm18fjctaNI3SaCeEMMcTL54NM8DHMtZpPVtB7A5o5CjTHZcw
-	 wDdy1DEcck+QA7/p3SJ5cSBvsw5D5b5qOPvsQeWiF+QAGhWS3I9bF+QEMbdt4gXttMA==
+	t=1797253994;
+	b=zefrNrF+cvU7KzOzdketd+fbVOK8MfrI3Ck9bgB2SiK/jB38TxlKKy0XtKs4C7hIa4/c
+	 UXEYEwByQRS7yAele1xmycnjGumLuO0NMgUdCVqMaD3szQpIoL1uiAD/lll679q8QriB/
+	 iWacYBXQpjeER3zGYiW7P7UhtXox+2fQV3XzeVL8umBRUeCQI7bqnfMc8ZFbXY36pAWQ1
+	 cBwxDimaYWH1kQ6hSR085IilD0ioIFPeRHS6Xj1Bh+/zRw/Jc7c0MnGpQUSvObMMvK4An
+	 sPaNJbEkolGoOloVd6FuFsWwO+v0dpD7NTLdp9JJYhejwa+N1O+s8m2lgPV/VZu2tiw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797253996;
+	c=relaxed/relaxed; t=1797253994;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zknqhPfFzOVyVPD8Z5csLwTdicFDgEE5T2ZDH6Nidu4=;
-	b=ehzPOKd1dLoAP2DnT958VSsPIi991D5Qru9+BZs2na2IwsjfVc8ObTf8ljk7IY1m2I6A
-	 fZNsehsXODSskK1vdn0bzt3nOlFsiomiBoLtP3gPF8s2XXwI9ssdg5Q2lKoSlA6GOlURh
-	 6fGLgmdCAqRQ7DdbbBkLkAUBmR4XQmfdin5a7t9+aPgB1Gk3yIJc8xfdwtoRApUc09E0E
-	 nfflzRnxKO3N7bHrb+D/MWVXYlwPg9+YQqTn6q6npODAoxRriK7F53XB5vQOcICFGH9nj
-	 Rmq8krWbkWNZS1HGlSnN99XJAj5vYcG3K7rtPk/913lOb27Yh2ESI07/S7XNjGakXsA==
+	bh=00QiLqGiGi72qZ5p1kvCufJBhi6f7957Ll1/haDcArg=;
+	b=LUOqXvWm+5aT/xTBmy9lb1Z7Da6Pz1UWQZKZwoxB2PveVRwC0daZjWbjCXoXtVNOZ96I
+	 Xlnm4w4cB03FlUF/Hw+BU03WKtkaPbI/YCyC1zsr6pyx6th8q5J8yqcq+KZvuGKuAlsqG
+	 prq6DEx2jk3QtWcGY9blye6Vrw/s/Pdj+frmmH98CzMTxwK2xRc69CaOSPAO/iV6RyYcF
+	 iIaTSkXSVnj5D28VCpzQEd/ou3CrIH1zzIjj0IHXzVMEe4cG9n3+ILX7l8cAUdxIjCqfp
+	 SSIy9lGh9D4bItvsNSnO6ZmleQAoHjM8eLzd75nWf9Q6AAAQyp97r5SY+qaphAn8y6A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B5E761F01565;
+	by smtp.kernel.org (Postfix) with ESMTPS id 1C6E61F01563;
 	Mon, 14 Dec 2026 13:13:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797253996;
-	bh=zknqhPfFzOVyVPD8Z5csLwTdicFDgEE5T2ZDH6Nidu4=;
+	s=k20260515; t=1797253994;
+	bh=00QiLqGiGi72qZ5p1kvCufJBhi6f7957Ll1/haDcArg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=VfMB8g4u70AmI8CGRz9xFEoFaKzmEbzhIQmoHIvKHza/AHQ+XmjKmoHP0P+S8kf+9
-	 0uOK81iVXJ0kJJH5mD/FxwmL5ZxDvNzRS5vXCXY8wIDMsNV1e9k4MGtopVgNVbp0Rr
-	 eHIKPAZLe1/UJdqV/k+ayix9vrX82Zfa9aG2qQmggsFmEYWpn1TQFFWa0DJMcU5XrZ
-	 KogH5AGcoOQMInAOA+PcVtybTTxC2awAPJiZZP4b5KQO37aEXBy84cvmiCNvvnQtkE
-	 jHEw6o385MxU7IBdLa/BddVv4SJseTcJXzIFy3UrhyOpPaRJdBSl22hprP01iJMSjb
-	 5g5vE7RaL/jYg==
+	b=IOpYP/wIH9NLdvtKy04HcRPl1Em6DUMSnv2j0h/ZE65pihedoLHmAGLJlj/u8oySD
+	 LRGIahX2pbl9mPSyHPPvXG2o/0lfz2rXQtoLhkaeoMok84Omk5eD9l5vKA45gwwhq6
+	 bwZl4ZFunE8IAJ41+noEgQhflffmx/MLIlCq4F4PPtsFET2UosojXKWGFm6s0zADaa
+	 ZcrWH2hzTCM3gOC3jx3aLAPDED6/juXcTQK79LPmx/70S7ZB3GkSw7qLnM6MHdPQq7
+	 aeUmfs+ZmdEAplqNF7OVpwN590WyAs+0z7dMDX2DDi6m8U/ZrOXOBoBjq0D9HXsHZp
+	 d259c0wbDYPkA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3E7D053BAA;
-	Mon, 14 Dec 2026 13:13:14 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 9B02A53B8F;
+	Mon, 14 Dec 2026 13:13:13 +0000 (UTC)
 From: Keno Fischer via B4 Relay <devnull+keno.chroniton.ai@kernel.org>
-Date: Mon, 14 Dec 2026 14:12:53 +0100
-Subject: [PATCH 4/5] arm64: hw_breakpoint: End the step-over when its
- instruction completes
+Date: Mon, 14 Dec 2026 14:12:50 +0100
+Subject: [PATCH 1/5] arm64: ptrace: Split the pseudo-step out of
+ report_syscall_exit()
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-arm64-hwbp-stepover-v1-4-2f2edb5d42d7@chroniton.ai>
+Message-Id: <20261214-arm64-hwbp-stepover-v1-1-2f2edb5d42d7@chroniton.ai>
 References: <20261214-arm64-hwbp-stepover-v1-0-2f2edb5d42d7@chroniton.ai>
 In-Reply-To: <20261214-arm64-hwbp-stepover-v1-0-2f2edb5d42d7@chroniton.ai>
 To: Oleg Nesterov <oleg@redhat.com>, 
@@ -96,11 +96,11 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org,
  =?utf-8?q?=E6=AF=9B=E5=87=A1?= <tybb1992@gmail.com>, 
  Keno Fischer <keno@chroniton.ai>, stable@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797253992; l=4944;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797253992; l=1961;
  i=keno@chroniton.ai; s=20261214; h=from:subject:message-id;
- bh=uOs/v3C1GKY5kdPQx2BLkee3rcOKpzU2i3ZDTiKzYeA=;
- b=r9wcUFiFQqtHCPaPsD+s3NTu0luLwJSsKCJO0+5pX2NI1IQncs2Z0x/4ajeK8SInOGN9GbnGn
- ZVlAUWR1MozCcwqPaDMuQzNRPPXG++eXgKgOqneedyK8Ifk3qJgTo+q
+ bh=gIh3BPXG8BzT/MOyeKtcS0jaFc4fd/RcAuFSkwCEHSQ=;
+ b=h4MgZsuznqLCJD3b9hhojCSr0g2h4hVZl0i/Qyx3qAytSYqjvun/h0/ap0HvZKDcrvRsqqQ9X
+ TVcYRU/Nsf/DeQd8fkWXAZZtdeffmpLi63ezFPpc2vrotGLAXM+qFKc
 X-Developer-Key: i=keno@chroniton.ai; a=ed25519;
  pk=KjEiwaNJgeWLS1gEXqQYLmnszRyj3qni2eUBY9tlSNo=
 X-Endpoint-Received: by B4 Relay for keno@chroniton.ai/20261214 with
@@ -111,131 +111,63 @@ Content-Transfer-Encoding: 7bit
 
 From: Keno Fischer <keno@chroniton.ai>
 
-perf steps over break/watchpoints by single-stepping over them with
-the corresponding break/watchpoints disabled, re-enabling them in the
-next single-step trap. However, it is possible to take a ptrace trap
-after the instruction completes, but before the single-step handler
-runs to re-enable the break/watchpoints. If this writes registers
-and PTRACE_CONT's (which for complicated reasons resets SS and thus skips
-the trap for the current instruction), then we will never take a
-single-step trap for the instruction we're stepping over.
-If the next instruction were to trigger a break or watchpoint,
-we would miss it.
+Preparatory commit. The pseudo-step does not need the register save and
+the `TIF_SINGLESTEP` check is repeated. Later commits will modify that
+condition, so it's better for it to be in one place.
+No functional change.
 
-Fix that by re-enabling break/watchpoints as soon as
-we know the instruction is complete, so any later ptrace
-stepping cannot interfere.
-
-Signed-off-by: Keno Fischer <keno@chroniton.ai>
-Fixes: 478fcb2cdb23 ("arm64: Debugging support")
 Cc: stable@vger.kernel.org
+Signed-off-by: Keno Fischer <keno@chroniton.ai>
 ---
- arch/arm64/include/asm/debug-monitors.h |  6 ++++++
- arch/arm64/kernel/debug-monitors.c      |  2 ++
- arch/arm64/kernel/hw_breakpoint.c       | 20 ++++++++++++++++++++
- arch/arm64/kernel/ptrace.c              |  2 +-
- arch/arm64/kernel/signal.c              |  7 +++++++
- 5 files changed, 36 insertions(+), 1 deletion(-)
+ arch/arm64/kernel/ptrace.c | 27 ++++++++++++++-------------
+ 1 file changed, 14 insertions(+), 13 deletions(-)
 
-diff --git a/arch/arm64/include/asm/debug-monitors.h b/arch/arm64/include/asm/debug-monitors.h
-index 64c6a1d4f20c..d9ff9fe47167 100644
---- a/arch/arm64/include/asm/debug-monitors.h
-+++ b/arch/arm64/include/asm/debug-monitors.h
-@@ -79,6 +79,7 @@ void kernel_fastforward_single_step(struct pt_regs *regs);
- 
- #ifdef CONFIG_HAVE_HW_BREAKPOINT
- bool try_step_suspended_breakpoints(struct pt_regs *regs);
-+bool hw_breakpoint_step_completed(struct task_struct *task);
- bool hw_breakpoint_step_only(struct task_struct *tsk);
- #else
- static inline bool try_step_suspended_breakpoints(struct pt_regs *regs)
-@@ -86,6 +87,11 @@ static inline bool try_step_suspended_breakpoints(struct pt_regs *regs)
- 	return false;
- }
- 
-+static inline bool hw_breakpoint_step_completed(struct task_struct *task)
-+{
-+	return false;
-+}
-+
- static inline bool hw_breakpoint_step_only(struct task_struct *tsk)
- {
- 	return false;
-diff --git a/arch/arm64/kernel/debug-monitors.c b/arch/arm64/kernel/debug-monitors.c
-index e271fbac5f82..222399138902 100644
---- a/arch/arm64/kernel/debug-monitors.c
-+++ b/arch/arm64/kernel/debug-monitors.c
-@@ -327,6 +327,8 @@ NOKPROBE_SYMBOL(user_rewind_single_step);
- 
- void user_fastforward_single_step(struct task_struct *task)
- {
-+	hw_breakpoint_step_completed(task);
-+
- 	if (test_tsk_thread_flag(task, TIF_SINGLESTEP))
- 		clear_regs_spsr_ss(task_pt_regs(task));
- }
-diff --git a/arch/arm64/kernel/hw_breakpoint.c b/arch/arm64/kernel/hw_breakpoint.c
-index 91b2967c71e0..e2b5acb72ec5 100644
---- a/arch/arm64/kernel/hw_breakpoint.c
-+++ b/arch/arm64/kernel/hw_breakpoint.c
-@@ -908,6 +908,26 @@ static bool finish_user_step_over(struct task_struct *task)
- }
- NOKPROBE_SYMBOL(finish_user_step_over);
- 
-+/*
-+ * @task's single-stepped instruction has completed without the step
-+ * exception having been taken: an SVC, an instruction the kernel emulated,
-+ * or one after which an interrupt was taken first.
-+ * Re-arm the break-/watchpoints.
-+ * Returns true if the step was only to step over a breakpoint or watchpoint.
-+ */
-+bool hw_breakpoint_step_completed(struct task_struct *task)
-+{
-+	unsigned long flags;
-+	bool step_only;
-+
-+	local_irq_save(flags);
-+	step_only = finish_user_step_over(task);
-+	local_irq_restore(flags);
-+
-+	return step_only;
-+}
-+NOKPROBE_SYMBOL(hw_breakpoint_step_completed);
-+
- /*
-  * Handle single-step exception.
-  */
 diff --git a/arch/arm64/kernel/ptrace.c b/arch/arm64/kernel/ptrace.c
-index 5951b87ec19e..0471d4cf45e8 100644
+index 6a0b3a9b6125..673db7aa0141 100644
 --- a/arch/arm64/kernel/ptrace.c
 +++ b/arch/arm64/kernel/ptrace.c
-@@ -2494,7 +2494,7 @@ void syscall_trace_exit(struct pt_regs *regs)
+@@ -2447,19 +2447,18 @@ static void report_syscall_exit(struct pt_regs *regs)
+ 	int regno;
+ 
+ 	saved_reg = ptrace_save_reg(regs, PTRACE_SYSCALL_EXIT, &regno);
+-	if (!test_thread_flag(TIF_SINGLESTEP)) {
+-		ptrace_report_syscall_exit(regs, 0);
+-		regs->regs[regno] = saved_reg;
+-	} else {
+-		regs->regs[regno] = saved_reg;
++	ptrace_report_syscall_exit(regs, 0);
++	regs->regs[regno] = saved_reg;
++}
+ 
+-		/*
+-		 * Signal a pseudo-step exception since we are stepping but
+-		 * tracer modifications to the registers may have rewound the
+-		 * state machine.
+-		 */
+-		ptrace_report_syscall_exit(regs, 1);
+-	}
++static void report_syscall_exit_step(struct pt_regs *regs)
++{
++	/*
++	 * Signal a pseudo-step exception since we are stepping but
++	 * tracer modifications to the registers may have rewound the
++	 * state machine.
++	 */
++	ptrace_report_syscall_exit(regs, 1);
+ }
+ 
+ int syscall_trace_enter(struct pt_regs *regs)
+@@ -2495,7 +2494,9 @@ void syscall_trace_exit(struct pt_regs *regs)
  	if (flags & _TIF_SYSCALL_TRACEPOINT)
  		trace_sys_exit(regs, syscall_get_return_value(current, regs));
  
--	if ((flags & _TIF_SINGLESTEP) && !hw_breakpoint_step_only(current))
-+	if ((flags & _TIF_SINGLESTEP) && !hw_breakpoint_step_completed(current))
- 		report_syscall_exit_step(regs);
- 	else if (flags & _TIF_SYSCALL_TRACE)
+-	if (flags & (_TIF_SYSCALL_TRACE | _TIF_SINGLESTEP))
++	if (flags & _TIF_SINGLESTEP)
++		report_syscall_exit_step(regs);
++	else if (flags & _TIF_SYSCALL_TRACE)
  		report_syscall_exit(regs);
-diff --git a/arch/arm64/kernel/signal.c b/arch/arm64/kernel/signal.c
-index b8f736cb39d1..bcbeee9417ce 100644
---- a/arch/arm64/kernel/signal.c
-+++ b/arch/arm64/kernel/signal.c
-@@ -1618,6 +1618,13 @@ void arch_do_signal_or_restart(struct pt_regs *regs)
- 	struct ksignal ksig;
- 	bool syscall = in_syscall(regs);
  
-+	/*
-+	 * An interrupt can be taken after a single-stepped instruction has
-+	 * completed and before the step exception (SPSR.SS clear).
-+	 */
-+	if (test_thread_flag(TIF_SINGLESTEP) && !(regs->pstate & DBG_SPSR_SS))
-+		hw_breakpoint_step_completed(current);
-+
- 	/*
- 	 * If we were from a system call, check for system call restarting...
- 	 */
+ 	rseq_syscall(regs);
 
 -- 
 2.53.0
