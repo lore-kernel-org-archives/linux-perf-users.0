@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797228345;
-	b=WYtsWfmFKy4u44vSzUrpuwhlE0RTVA+aRaVDP/AyyzkGy98ppwtytW1qMVr3pBTBc3LC
-	 VYZl6GXtBKNgo+NeztqOMuBENHkBIj6PQRbiPivLJL0tsF4aSPWBpTlCyO6XNQVmN9xBB
-	 u1QnJJzHkEYrJI45QOiCVsg1IM4MYWN8Py2y/iqu6YkiPqBxiKc8b6q3FNNTMcCJYhSbP
-	 TjbHT/XsH0vkMLp+uHkuXQtEKPujunQ6+V15dEwio+GIOI3Sz+n+YpmuIq7D+CCINlKoP
-	 1NQ/MDw3uZgvJdqmXJXqDiLqjtrqwp/keuAXrsWF18arTU4oZ9IwfUiFYGpDNOegQ/Q==
+	t=1797228425;
+	b=09HG2jv/azn9ZdIOjsDqc263L3wQ8CgBzMLIxKpn7DHsVzQ5W4/3Q1TIZmgQIW40h95A
+	 eSICWWyH4s3m0LjN0bpQwWX9n9OUJE9VHZkT16HbQGrjqIJPN9EGAxfURRtE9ugIs8fQh
+	 5472py+x98piYJHQc4uLP7GePxewQ+ZdegY/FGfuKziY8MWQGOHl91pkyh1I0Y9TtOXFH
+	 HJfg8aK/l2n6SIET8ihRMeJcMoKOXknWT8JlW2/8323KlGza2yDvamulpCekbhE7qTEfe
+	 K7Nya4qet435YEHkQUSvwVkUm9iwZ8+rtUXz6azZXiZ2+mnSbBCYQpe3U+fYsjvJiPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797228345;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797228425;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=kW+b9vSR2B0Wt8fSmKckT54Fs34C7Y5px8HdR/3rT60=;
-	b=mw+BDpFjKuOJ5u3f8LskG5YBYXrnulZKtYXbur4UDhWM4uLmP4b+9bajQ6CfsukrXIMb
-	 8mkiOcjUc5VaRk7hsOByXbGkahcU9MsaeXZ7t5t64jAVfUUUnW2OcgKqSsf6I2UqPlfvW
-	 Cz5a2UG5qtzCrUEok6w+DfUBRNH7uwJiITZS1drA3P737AMJwgT6neZTzQXS7CPe2lpIX
-	 g1eEgwJhpQUdRMmdSK5oDvPZ10CCznbB7s5Dw2wHA69Eay2O3dZGuTdn5uqa2VD6Q/uhB
-	 Rjz5oIlYRrGTtsiTH+KoqdqJTTE2kKclazOrQF+XMslukppc7Znar14gKe+wNVz/XEg==
+	bh=W3V5dq6fLCSV93dSu411rLiS8gaWZy1Pz0fn5Sh5OiQ=;
+	b=vVGMvVQnHkI3WtWNGiGhs2cPWXBhJQx8Nl5t6Q9Bn7YLsUCvVtVmA05Gt44ZliWNSrtt
+	 y6cGNQexZFVAZsd1UU24zc1LHnYNzLWqkO8EEDY1XOvHFAjaplsOX6IZwnyibmwyesd3j
+	 YSiLFs0rJVnz8Km0+9nCjuH/MpwH+DJ7IoUoxfsTbgJr7E2j80WY3TXvPtnaN5zgPmPI8
+	 qKA4znx5K2mpf588JioqiPGqGgc2uhr2gEMHtM7GHWNr2Ujj/EPguLlX4hby+GsUQkp1G
+	 77vs6XvaCknAET2A00Q3YsptqdmIVUSdDaBChFMquT1Hm6bq2lYKP13qDhcrXLbh+oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TiHhVj7j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLvB9Brd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E66ED606A31D
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 06:05:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BFB8606A31D
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 06:07:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TiHhVj7j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65B421F00936;
-	Mon, 14 Dec 2026 06:05:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLvB9Brd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13E5A1F00936;
+	Mon, 14 Dec 2026 06:07:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797228344;
-	bh=kW+b9vSR2B0Wt8fSmKckT54Fs34C7Y5px8HdR/3rT60=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TiHhVj7jGT5zgDvDagoY0vx/TeBEE8tdmzqTVIls/rfE2C3sPnFSd5i9dhXTc9wWd
-	 gvD2UnES7uT5jNnqNQpDcrLElLOFy9Ru2CSpzpiQGQIbfhACBpqFKbX64mH7Hij3HJ
-	 HPR9GzfWkVhyjqa7vA8wSzqden9f9DZBrTinIIFNfFL1ZB2WoAS7QwqEqt/AFyRtP7
-	 BixBM7Xb6aDVu3PLivELqxtoyOwseKJFLVVD6IS4X4Q6e1toGDx7rNx1JHW+084juQ
-	 Pys11wH0SXOh1cU3lO7V4eKulzMefrgcT8w8mAnTBvUrWOg1tspImXJMAMyXGhd4kK
-	 H44DSvXgCsKxQ==
-Message-ID: <sashiko-outbox-267878@kernel.org>
+	s=k20260515; t=1797228425;
+	bh=W3V5dq6fLCSV93dSu411rLiS8gaWZy1Pz0fn5Sh5OiQ=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=WLvB9BrdzNNkAOF6JGClloagoXJ4Vo+E1yzGKXw8bn6iCofB7DQMDPSP1K+yn2iKi
+	 kL04O35bVIUf3PZQj/MWTjJPMH0rKxrrbbsvNc4MzjpgnrgskbycghCkeulAk5eZ3w
+	 ot9gJaXtKORrwa47QMy37DD1613/NB88bYK6YKrbq7xVFUikh64ZLrlJOcOwJ09JOL
+	 SFp19jGkQBHV6qIHP3mXXnyVkx2A1316TFecA3i6grM0Nq6SNpfDNW21eZs1tMjFcr
+	 RwRfaj0jzYRKJwdgETUZqCDz/I6ILNu1SXrvizpEnvm0bycpHI+K7WtLEYxVujiDSf
+	 6w6M9iZMJjNag==
+Message-ID: <sashiko-outbox-267881@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 3/6] perf stat bperf cgroup: Cache leaf-to-ancestor
- cgroup mappings per CPU
+Subject: Re: [PATCH v17] perf stat: Refuse a group mixing tool and kernel
+ events
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ian Rogers" <irogers@google.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261214055428.1575757-4-irogers@google.com>
-References: <20261214055428.1575757-1-irogers@google.com>
- <20261214055428.1575757-4-irogers@google.com>
+To: "TAKANO Mitsuhiro" <takano32@gmail.com>, linux-perf-users@vger.kernel.org
+In-Reply-To: <20261214054839.3680780-1-takano32@gmail.com>
+References: <20261212235343.2351837-1-takano32@gmail.com>
+ <20261214054839.3680780-1-takano32@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,99 +60,122 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 06:05:43 +0000
+Date: Mon, 14 Dec 2026 06:07:04 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] perf: ABA task migration race can poison cgroup v2 ancestor
-  cache
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] perf stat: check_unopened_in_group() rescans accepted groups
+  O(K^2)
+- [Low] perf stat: check_unopened_in_group() omits and misclassifies :R
+  events
+- [Low] perf stat: stale nr_members causes O(C^2) scan in
+  check_unopened_in_group()
 --
 
-commit 57dd42bef414cd3cb9d0d475e1bec94b01c727fb
-Author: Ian Rogers <irogers@google.com>
+commit 420489b9fb9017921eb719f68261e994e6b7652a
+Author: TAKANO Mitsuhiro <takano32@gmail.com>
 
-perf stat bperf cgroup: Cache leaf-to-ancestor cgroup mappings per CPU
+perf stat: Refuse a group mixing tool and kernel events
 
-This commit adds a per-CPU 2-way set-associative array cache (cgrp_ancestor=
-s)
-in bperf_cgroup to map leaf cgroup IDs to their monitored ancestor indices,
-avoiding repeated ancestor walks and cgrp_idx hash lookups on cache hits.
+This commit refuses event groups in perf stat that mix non-perf_event_open()
+events with kernel events, skips NULL fd arrays in evsel enable/disable and
+get_group_fd(), stops record__open() from retrying a weak group more than
+once, and adds documentation and a shell test.
 
-> diff --git a/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c b/tools/perf/uti=
-l/bpf_skel/bperf_cgroup.bpf.c
-> index db1593c27e808..6d2ef9cc9f436 100644
-> --- a/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c
-> +++ b/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c
+Link: https://lore.kernel.org/all/sashiko-outbox-227849@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-231330@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-232396@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-249097@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-249088@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-260106@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-265944@kernel.org/
+Link: https://lore.kernel.org/all/20261111-tool-pmu-leader-v2-1-3faa0fb98c5=
+1@gmail.com/
+Link: https://lore.kernel.org/all/awC_aZXD5FBGu4mO@google.com/
+Link: https://lore.kernel.org/all/awTXdgY38s2bijW5@google.com/
+Link: https://lore.kernel.org/all/20261123071913.653315-7-irogers@google.co=
+m/
+Link: https://lore.kernel.org/all/CAP-5=3DfUOaOWU2bk5tzYGcbbY30-py9een3R7Ai=
+tMw8eTN13+aA@mail.gmail.com/
+
+> diff --git a/tools/perf/builtin-stat.c b/tools/perf/builtin-stat.c
+> index 37752d6bfef45..db91058aa12f4 100644
+> --- a/tools/perf/builtin-stat.c
+> +++ b/tools/perf/builtin-stat.c
+> @@ -2469,6 +2469,115 @@ static int parse_tpebs_mode(const struct option *=
+opt, const char *str,
+>  }
+>  #endif // HAVE_ARCH_X86_64_SUPPORT
 
 [ ... ]
 
-> +static __noinline __u32 get_cgroup_ancestors(struct bperf_cgrp_ancestors=
- *out)
+> +static int check_unopened_in_group(struct evlist *evlist)
 > +{
-> +	struct bperf_cgrp_cache_set *set;
-> +	struct task_struct *p;
-> +	struct cgroup *cgrp;
-> +	__u64 leaf_id;
-> +	int level;
-> +	__u32 cnt;
+> +	struct evsel *evsel, *leader;
+
+[ ... ]
+
+> +	evlist__for_each_entry(evlist, evsel) {
+> +		struct evsel *pos, *unopened =3D NULL;
+> +		bool has_kernel =3D false, weak =3D false;
+> +		int nr_members =3D 0;
 > +
-> +	if (use_cgroup_v2) {
-> +		leaf_id =3D bpf_get_current_cgroup_id();
-> +		if (leaf_id =3D=3D 0)
-> +			return 0;
-> +
-> +		set =3D lookup_cgrp_cache_set(leaf_id);
-> +		if (cgrp_cache_lookup(set, leaf_id, out, &cnt))
-> +			return cnt;
-> +
-> +		{
-> +			struct bperf_cgrp_ancestors tmp =3D {};
-> +
-> +			/*
-> +			 * Use bpf_get_current_ancestor_cgroup_id() rather than
-> +			 * BPF_CORE_READ() so cgroup v2 stays compatible with
-> +			 * lockdown=3Dconfidentiality (which denies
-> +			 * bpf_probe_read_kernel()). Re-check leaf_id before
-> +			 * caching so concurrent task migration via
-> +			 * css_set_move_task() cannot poison the entry.
-> +			 */
-> +			tmp.cnt =3D get_cgroup_v2_idx(tmp.idx,
-> +						    BPERF_CGROUP__MAX_LEVELS);
-> +			if (bpf_get_current_cgroup_id() =3D=3D leaf_id)
-> +				cgrp_cache_insert(set, leaf_id, &tmp);
-> +			*out =3D tmp;
-> +			return tmp.cnt;
-> +		}
-> +	}
+> +		if (!evsel__is_non_perf_event_open_pmu(evsel))
+> +			continue;
 
 [Severity: Low]
-Can an A -> B -> A task migration still poison the cgrp_ancestors cache her=
-e?
+Does this outer loop still rescan an accepted group quadratically when it
+has multiple non-perf-event-open members?
 
-get_cgroup_v2_idx() calls bpf_get_current_ancestor_cgroup_id() on each
-iteration, re-reading task_dfl_cgroup(current) every time.  During
-trigger_read(), rq->lock is not held and interrupts are enabled on the local
-CPU, so css_set_move_task() can update task->cgroups concurrently:
+Every non-perf-event-open member enters the inner walk from leader, so an
+accepted group with K such members (such as an all-hwmon or all-tool
+group) is walked K times.  Driving the outer loop from group leaders
+with nr_members >=3D 2 would visit each group once.
 
-CPU0                                 CPU1
-trigger_read()
-  ...
-    get_cgroup_ancestors()
-      leaf_id =3D A
-      get_cgroup_v2_idx()
-        level 0..k: ancestors of A
-                                     css_set_move_task(): A -> B
-        level k+1: ancestor of B
-                                     css_set_move_task(): B -> A
-      bpf_get_current_cgroup_id() =3D=3D A
-      cgrp_cache_insert(set, A, &tmp) <-- caches torn ancestor list
+[ ... ]
 
-The post-loop check only verifies that bpf_get_current_cgroup_id() still
-equals leaf_id, so an A -> B -> A migration caches the torn ancestor list
-under A.  Unlike the uncached walk, that poisoned entry persists on the CPU
-until evicted, misattributing or dropping deltas for later tasks in cgroup =
-A.
+> +		pos =3D leader;
+> +		evlist__for_each_entry_from(evlist, pos) {
+> +			if (pos !=3D leader && !evsel__has_leader(pos, leader))
+> +				continue;
+> +			if (evsel__is_non_perf_event_open_pmu(pos)) {
+> +				if (!unopened)
+> +					unopened =3D pos;
+> +			} else {
+> +				has_kernel =3D true;
+> +			}
+
+[Severity: Low]
+Should this classification also account for retire-latency (:R) events?
+
+evsel__open_cpu() opens retire-latency events via evsel__tpebs_open()
+without calling perf_event_open() and leaves core.fd NULL, yet
+evsel__is_non_perf_event_open_pmu() returns false for them because they
+belong to core hardware PMUs.
+
+A strong group like {cycles:R,cycles} bypasses this check, fails in
+get_group_fd(), and exits 0 printing <not supported> instead of being
+refused.  Conversely, {user_time,cycles:R} sets has_kernel and is refused
+despite having no perf_event_open() event, contradicting perf-stat.txt.
+
+> +			weak |=3D pos->weak_group;
+> +			if (++nr_members >=3D leader->core.nr_members)
+> +				break;
+> +		}
+
+[Severity: Low]
+Can leader->core.nr_members be stale here, causing this inner loop to
+scan to the end of evlist?
+
+With --for-each-cgroup and -C <core_cpu> on a hybrid system, a group like
+{duration_time,cpu_atom/cycles/} has its empty-CPU-map member unlinked by
+evlist__create_maps() -> __perf_evlist__propagate_maps() via
+perf_evlist__remove(), which does not decrement leader->nr_members.
+
+Because ++nr_members then never reaches leader->core.nr_members, each
+cgroup clone scans the rest of evlist, degrading check_unopened_in_group()
+to O(C^2).
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214055428.1575=
-757-1-irogers@google.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214054839.3680=
+780-1-takano32@gmail.com?part=3D1
