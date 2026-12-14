@@ -1,55 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797216169;
-	b=GudgjW3Je/IlyN3ufkoQ6uUOo204QVZ7xvAfZs053OUZDLQ2JKv6N0v4QArEh2OiUTJO
-	 0Uliyl+yi6Is8RTxWQ7dq/U1/FwTHYWB7vrUZIGyrULRujsyV7/5He6PIbzHR435+/7XM
-	 Rx1Gz0Y2kaZSsPdRx4FyWITVe2W3a3YH7VZnbN8rZTHSv1g1UzitA1XUsbsmb32hzmI2m
-	 uMH96d8sDiG2pWWnagdTFUXo8p+bPb9ue3MuS4xzimAf4aEcOf5xL518lyPPs0Oq9mZjs
-	 Ma3JZBBcbxzkeqfJBxJWZe/mML7/RLEUAije5YKVGSl8VOIqAQyORzJYRKyTth+3L+w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797216169;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Rh4g6Tx7VvxP+bqgd7eQwxqAtVAYuu/W12cnZYSvtx0=;
-	b=zehWW594/Y+BoPbQ4P0YYSjoz+16eQlyjRoyID22HxEubIJOYz1uTHV5mtGbbuZbNarK
-	 i+ru0fhuOF+M9kIywCiu70NYHOGGIvzKi21wNCWC+5lxmBCdS21pUVbbqVh6n9hdeGv+o
-	 +8pe5ZPrrhOdWtCmVcTBUVIGD6YiCb3K/NqvBUWsy7GQ7C5+n0aKq8pdqtwkejhikfYDx
-	 PAn8dPhaeWJopymSGJ++8EgzssOaSLFeLW3y2L4Rj5qPgTl85QOJlisPNsHOAC5Z9mIaM
-	 RR2wNK7Z2K8F9fRpVLXYindrlDZqWGE5PIru1Ao0MkixipoPhL/qlyCMSr2O0An/LdA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eyZTtBfv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797216907;
+	b=azYxKWRZPS6bWNs+TkGLNWZ3VQCAoWQxubp2cNkDRcYMfWmL5+Rk1zsf7iFqZJ0KCEAM
+	 LpB+d/fomxraU9oJZaN/HO9gj8szch3FR6xOGpc65x3iTGprquvzn+o7tPyOhgS4EszGO
+	 dNrp11uxMzRa8Hy2z0PQlFUPzZN8mI7jS30DJ1ceKnlshR/6iOvhkq8V6MMPgY45g3iiu
+	 uP6lBzS574fC1s65JEtNwmHOOHsdppANDwck0CmLrAXuUI62+PS0vekfrcDw5zUOtMI3k
+	 MKhTnCYzYDZiCg+RhgnozZ8971Cvawy2Dq8S2dy26mGorKUat1ws6/M/f5z38/SShGw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797216907;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=UwWo9/5ucD0ny2kWE+cxvYe5shERW7bybOTqqGqs3fY=;
+	b=xPR/WRR53lhL47DbnDH1Yg6iv5oey/8o8mPyg87a1/s6HwQpzrmHGeFQHPdFLQ92/JZ4
+	 +rScA28lrJ/yXeqbTAl2xbfXbBR0yayMB4K31pCf4Ux8Qc2RH/BV9TiszqyumCG2KziBn
+	 E4BWvbgVO0CnBZzzvCMzXjCA2LVEw7BH8G+Ir5jcSklpGLYtuouDEWPQERhj1ZP/H//wg
+	 R6PETdp1LxsZCMNYiWtoRi8LNQuUmMaG9WRwqoHgi+18YAiv7hiqxPawLBlwQJD6u9LEt
+	 ZJDhVMXD+kkHGgZz2QPx9Vsa1NRAU8Q61O1N6h2t7FXu/5sKo5IyNlHVy7Fp/DfYCmQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=L61kCyIC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.181
+Received: from mail-oi1-f181.google.com (mail-oi1-f181.google.com [209.85.167.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99FAA606A31D
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 02:42:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D579606A329
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 02:55:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D579606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eyZTtBfv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61A741F00936;
-	Mon, 14 Dec 2026 02:42:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797216169;
-	bh=Rh4g6Tx7VvxP+bqgd7eQwxqAtVAYuu/W12cnZYSvtx0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eyZTtBfvIyWe8k57hHtnadb9IJ53PCLq71kgq1nh+4NB6a9FbBsCuJV/hkxLAc25r
-	 0YqkwaYiyxX4XcQW4/JPNUVacpHmtfqmM0RWYDM5bUXjVdW5g+y5rV3ia3JoRDme4/
-	 uiOmXFh7Vi5gYxkEZy31nVBFpqv6mN96RAvBEAl4NGZLAwfxITbmagSrl4ChjBspNq
-	 Uv5mxjl/qa7LFcCBllAtHnlQiuzWUwJPcrBL2LGsqvUvmMa2xBEz/8Lm/wztvUp73V
-	 GHTKvA5Np8hg3z5dOtvEe761COkKW6NqKHRsuzvs9JouMnk9T+ystvt26nANTm2pz6
-	 SIZwyfAaDFZPg==
-Message-ID: <sashiko-outbox-267694@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] perf: Retry unsupported implicit guest filtering
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiangtian Feng" <jiangtianfeng@linux.alibaba.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261214023222.613168-1-jiangtianfeng@linux.alibaba.com>
-References: <20261214023222.613168-1-jiangtianfeng@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=L61kCyIC
+Received: by mail-oi1-f181.google.com with SMTP id 5614622812f47-4b190cdc9feso1741631b6e.0
+        for <linux-perf-users@vger.kernel.org>; Sun, 13 Dec 2026 18:55:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797216906; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GlV/Mae90rBWNenr9A8FVwFr1EJk4fgHFYjpFFCDakrafDu96hwA7wZ88vzhzFT+wC
+         INtn3qg6Ww6RTDRhfcLa/BxOsejMHODnkMdKT37Khwv71ECHxj/2zTvv7/ZJb1046r+S
+         X9gde9lMyP2HHoLhhqFt4xGgkJjejPGJMHe3j4pfLqtg4iV7+/o4nGwlOG/K67FBT08R
+         t1Zj+V5wzlCy9WvntYAI6J6H9SYCpKvOGCaci57tp9GkkSAnIDtZQsyEt0PfAo18vXzQ
+         1a/4O20jcDn36t4FXUMvtc5G5ADc+XajK48iL9zWyBZvqEixJ27KpEe8umxyTGMnk0hb
+         UCrQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:references
+         :in-reply-to:dkim-signature;
+        bh=UwWo9/5ucD0ny2kWE+cxvYe5shERW7bybOTqqGqs3fY=;
+        fh=kp/p7sIrF+4DIrPmEfXa8a94FI3W34RmPHGsqfWnvT8=;
+        b=czLJCErVOF4NFoTCOJqwdpXDFx+zFT+kWQBk08IS5m09Om5FPN2O++8vbJehOgfhCI
+         MZhTeU1++PWdF678khG1c8bqI2UgdVJYAHKj0FU4M9Qheb4OfMYmfBjT9dISdA4UdWHi
+         DcRm6SSKzR4LGOYwjuq8BsiTSk1ydYyk2k4mbDecUo7z0pD/PO7yWreqOS7cYCXdZdEL
+         3nTakJxPkVflYJrZ97mpZlmkAFfl6LlS7dUTOh8wVRm+Hu7N82/J38n/WZbYkWjNwN5j
+         dlFjmUeviV5mhxjp8ZZ4noIybEjxn7HN2wTAMEtho85cDAbCjMB13Loqw+dVhEtw0nNj
+         IQdQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797216906; x=1797821706; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UwWo9/5ucD0ny2kWE+cxvYe5shERW7bybOTqqGqs3fY=;
+        b=L61kCyIC+QGqreBIbnvTsdimfd7DL98vVAY96l9bQPdQtuxuKAxdc9tS832kiu9yiH
+         R7gFqwe6UoxQv23KzzNR+q9D7UooFiy8Saw7RiLOu4CwUxqKFINPJPuUWuAeI+jPrbAP
+         tHPy057sgA377b3qAuC15+UoLRB4UIgd/LgG9g4hms4EwLMYIPVryZQB7OpWZ01VbLIV
+         zCMNc5ZLAhfTyUAHS1FtLyDyfAC+f2THSgLd9e0fFYYds6Kc3TwLygglkSziR75fZH2X
+         uEjXnXZoiccHS36Gb2Lj0iBfN9WOYZxdvUKkZOHxp7Vbt4aB+R9Glh6HCOZPsAmn6VN/
+         6oEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797216906; x=1797821706;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=UwWo9/5ucD0ny2kWE+cxvYe5shERW7bybOTqqGqs3fY=;
+        b=1QN6dgbQQct2gMYHAhgPXGViPZoEUj3FzKj6WR8xWZwPke9RydwRO/fQNt3sGFrHiu
+         axm9lFDn1AdVKp6lSvyrjPi1BHQstaRawYA3bHVtftQ6x79gmFGNyFgiFyP4mpJhwdfo
+         D7OTseuNNDdalhjozpEJgBtFW2b+KZD+coUZfsxBnHrGmYq7RrdSlSaRJwT5e/Zy0Bm5
+         6tuqN2PUbzhfkK01JNGOVOyHJR56sjMpBv34JaIfl/ti8XItmuSA4NyDjmVmino6oZbV
+         JS6/8RxwA23PtGebkZ2uEDOWduptc3sAGsPKCVSRF100OTfJwO3lrNe2RmhEoA08nzzn
+         zoLA==
+X-Forwarded-Encrypted: i=1; AL+hErFIJochee6sfwv4E8JYDncBhvgGVuT2LkIJvXk6rsz3KK/qCvH1ksqi45sNe9Mu1m4tbNIIa0xB2gLJroZAXGOP@vger.kernel.org
+X-Gm-Message-State: APuU4Z/oZljzfP0PuRo9GrOxJsl9hcE/9Pdu3vruZ/U20LH+FpQCrI/I
+	N6HWCx9p8ouDoHbheRWwau+7nRty1xzlfp+zmPGuRd1iiRhyjL/xkpGBQ+SlRCsk9CpOdhnHl+/
+	aGCDg/YhmODX9qbr/H13SaGaAG1LMBjgCKy92zsE+
+X-Gm-Gg: AZFdTZdu3KnNTJSPBUNgxcucofTOmEQzwaNxnf566rNxoV8p4aAqwHI4C3oSIxq/4Ku
+	agE26Iqe+HwKzvNQiCp2ys7FZD16wFWV9Pft9Y3QXE0dkvrLvs+g8qG6F6itQ1/FehVCkxJ6Cdc
+	AiQ4D6iCkXN+hw/qm7/+DM8XGDdHsNixjm3ui5RSzw9snK8QWgtoDHvOtLSv9SveSKZCLt1DWDJ
+	4B9GOzacT0KzIb0QAQn+TQ2eImh+Rm8dYM0rqYWDsW8jEeuutR250CCLEzUnp6qdDxcFCmTWhEu
+	0ek4RTI5RopTP6A6n3ipvNW3gFw5PfVrwQgUxdaNq0CrXSbw74D2inRWrlsEbIHipyzgqH6gcP5
+	ry1gD50gqy/gfkbe+Zt6bhdOiZ1B4kGRHeKQQGS+Yqp0xYyl2h+9Z8ocGDK0J5yB4agThUc59Ji
+	pfkjPRXlup0Q==
+X-Received: by 2002:a05:6808:6612:b0:571:c073:748a with SMTP id
+ 5614622812f47-57fe97ce4c6mr6958209b6e.4.1797216905692; Sun, 13 Dec 2026
+ 18:55:05 -0800 (PST)
+Received: from 913411032810 named unknown by gmailapi.google.com with
+ HTTPREST; Sun, 13 Dec 2026 21:55:05 -0500
+In-Reply-To: <20261211170344.192f0297@pumpkin>
+References: <20261211035632.2181390-1-tsehanlin@google.com>
+ <20261211035632.2181390-2-tsehanlin@google.com> <20261211170344.192f0297@pumpkin>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -59,214 +109,41 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 02:42:48 +0000
+From: Hans Lin <tsehanlin@google.com>
+Date: Sun, 13 Dec 2026 21:55:05 -0500
+X-Gm-Features: Aa3M54qiNqyBEt-30C-xU8mFcfrcoL2DJk7A0N1kOhSdJvK55DU-MHBmFJ8fY3w
+Message-ID: <CACwAPhOpE=xRA_jQqyECDgRmvh1gPLJJRA18+szq8DA4MsKL_A@mail.gmail.com>
+Subject: Re: [PATCH 1/3] perf/core: Clamp wakeup watermark as unsigned long
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] perf: infinite retry loop between evsel__fallback() and
-  missing-feature retry
-- [Low] perf: test__implicit_gh() misses hybrid PMUs and
-  test__gh_events[] duplicates
-- [Low] perf: missing Fixes trailer for dcbe6e51a0bb in commit message
---
+On Fri, 11 Dec 2026 17:03:44 +0000
+David Laight <david.laight.linux@gmail.com> wrote:
 
-commit 00b60be918f570f99beefcfa9ca1ac41707d8e8b
-Author: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-
-> perf: Retry unsupported implicit guest filtering
+> >  	if (watermark)
+> > -		rb->watermark = min(max_size, watermark);
+> > +		rb->watermark = min3(max_size, watermark,
+> > +				     (unsigned long)LONG_MAX);
 >
-> When a PMU does not support guest exclusion, the PMU feature probe sets
-> missing_features.exclude_guest and evsel__disable_missing_features()
-> clears exclude_guest and exclude_host. However,
-> evsel__detect_missing_features() does not check this flag, so an affected
-> event can fail with EINVAL without using the existing fallback.
->
-> Check the PMU flag in the retry condition and clear only implicit
-> host/guest exclusions. The cleared attributes bound the fallback to one
-> retry. Preserve explicit :G/:H/:GH requests even when another missing
-> feature triggers the retry, so fallback cannot silently change the
-> requested measurement scope.
->
-> Keep exclude_GH tied to explicit event modifiers so implicit GH defaults
-> combined with other modifiers cannot suppress the fallback.
->
-> Qoder, an AI coding assistant, identified the missing retry and helped
-> prepare and validate this fix.
->
-> Fixes: 3b193a57baf1 ("perf tools: Detect missing kernel features properly=
-")
-> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+> I don't think you need the cast.
 
-[Severity: Low]
-The parse_events__modifier_list() change also fixes a regression introduced
-by dcbe6e51a0bb ("perf parse-events: Set default GH modifier properly").
-Should the commit message also include:
+Good catch, thanks. Indeed, min3() already handles the non-negative
+signed constant, so the cast is unnecessary.
 
-  Fixes: dcbe6e51a0bb ("perf parse-events: Set default GH modifier properly=
-")
+In v2 I will also tighten the upper bound to LONG_MAX / 2 (so strict
+signed '>' checks never break even on a 32-bit 2 GiB ring buffer):
 
-> diff --git a/tools/perf/tests/parse-events.c b/tools/perf/tests/parse-eve=
-nts.c
-> index 5f6f95c8a5b40..4b1ecbfb8d097 100644
-> --- a/tools/perf/tests/parse-events.c
-> +++ b/tools/perf/tests/parse-events.c
+  if (watermark)
+          rb->watermark = min3(max_size, watermark, LONG_MAX / 2);
 
-[ ... ]
+I'll wait a day or two for any further feedback before sending v2.
 
-> @@ -415,10 +417,44 @@ static int test__checkevent_exclude_guest_modifier(=
-struct evlist *evlist)
->  	evlist__for_each_entry(evlist, evsel) {
->  		TEST_ASSERT_EVSEL("wrong exclude guest", evsel->core.attr.exclude_gues=
-t, evsel);
->  		TEST_ASSERT_EVSEL("wrong exclude host", !evsel->core.attr.exclude_host=
-, evsel);
-> +		TEST_ASSERT_EVSEL("wrong exclude_GH", evsel->exclude_GH, evsel);
->  	}
->  	return test__checkevent_symbolic_name(evlist);
->  }
-> =20
-> +static int test__implicit_gh(struct evlist *evlist)
-> +{
-> +	struct evsel *evsel =3D evlist__first(evlist);
-> +
-> +	TEST_ASSERT_EVSEL("wrong implicit exclude_GH", !evsel->exclude_GH, evse=
-l);
-> +	TEST_ASSERT_EVSEL("wrong implicit exclude guest",
-> +			  !evsel->core.attr.exclude_guest, evsel);
-> +	TEST_ASSERT_EVSEL("wrong implicit exclude host",
-> +			  evsel->core.attr.exclude_host, evsel);
-> +	return test__checkevent_symbolic_name(evlist);
-> +}
-
-[ ... ]
-
-> @@ -2532,6 +2579,43 @@ static const struct evlist_test test__events_pmu[]=
- =3D {
->  	},
->  };
-> =20
-> +static const struct evlist_test test__gh_events[] =3D {
-> +	{
-> +		.name =3D "instructions:u",
-> +		.check =3D test__implicit_gh,
-> +		.implicit_gh =3D true,
-> +	},
-> +	{
-> +		.name =3D "{cpu-cycles,instructions}:u",
-> +		.check =3D test__group_implicit_gh,
-> +		.implicit_gh =3D true,
-> +	},
-> +	{
-> +		.name =3D "instructions:G",
-> +		.check =3D test__checkevent_exclude_host_modifier,
-> +	},
-> +	{
-> +		.name =3D "instructions:H",
-> +		.check =3D test__checkevent_exclude_guest_modifier,
-> +	},
-> +	{
-> +		.name =3D "{cpu-cycles,cache-misses:G}:H",
-> +		.check =3D test__group_gh1,
-> +	},
-> +	{
-> +		.name =3D "{cpu-cycles,cache-misses:H}:G",
-> +		.check =3D test__group_gh2,
-> +	},
-> +	{
-> +		.name =3D "{cpu-cycles:G,cache-misses:H}:u",
-> +		.check =3D test__group_gh3,
-> +	},
-> +	{
-> +		.name =3D "{cpu-cycles:G,cache-misses:H}:uG",
-> +		.check =3D test__group_gh4,
-> +	},
-> +};
-
-[Severity: Low]
-Does test__implicit_gh() miss additional core PMU evsels on hybrid systems?
-Unlike test__group_implicit_gh() and the sibling modifier tests, it checks
-only evlist__first(evlist) instead of asserting evlist__nr_entries(evlist) =
-=3D=3D
-num_core_entries(evlist) and iterating with evlist__for_each_entry().
-
-Also, the six non-implicit entries in test__gh_events[] duplicate cases
-already run in test__events[], while explicit :G/:H group modifiers with
-implicit_gh =3D true are not tested.
-
-> diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
-> index d060fca8090f6..bed5927912685 100644
-> --- a/tools/perf/util/evsel.c
-> +++ b/tools/perf/util/evsel.c
-> @@ -2572,7 +2572,8 @@ static void evsel__disable_missing_features(struct =
-evsel *evsel)
->  		evsel->open_flags &=3D ~(unsigned long)PERF_FLAG_FD_CLOEXEC;
->  	if (perf_missing_features.mmap2)
->  		evsel->core.attr.mmap2 =3D 0;
-> -	if (evsel->pmu && evsel->pmu->missing_features.exclude_guest)
-> +	if (!evsel->exclude_GH && evsel->pmu &&
-> +	    evsel->pmu->missing_features.exclude_guest)
->  		evsel->core.attr.exclude_guest =3D evsel->core.attr.exclude_host =3D 0;
->  	if (perf_missing_features.lbr_flags)
->  		evsel->core.attr.branch_sample_type &=3D ~(PERF_SAMPLE_BRANCH_NO_FLAGS=
- |
-> @@ -2943,6 +2944,11 @@ static bool evsel__detect_missing_features(struct =
-evsel *evsel, struct perf_cpu
->  	errno =3D old_errno;
-> =20
->  check:
-> +	if ((evsel->core.attr.exclude_guest || evsel->core.attr.exclude_host) &&
-> +	    !evsel->exclude_GH && evsel->pmu &&
-> +	    evsel->pmu->missing_features.exclude_guest)
-> +		return true;
-> +
->  	if ((evsel->core.attr.defer_callchain || evsel->core.attr.defer_output)=
- &&
->  	    perf_missing_features.defer_callchain)
->  		return true;
-
-[Severity: Medium]
-Can this trigger an infinite retry loop between evsel__fallback() and
-evsel__detect_missing_features()?
-
-On a PMU advertising both PERF_PMU_CAP_NO_EXCLUDE and
-PERF_PMU_CAP_NO_INTERRUPT (for example AMD uncore DF in amd_uncore_df_init(=
-)),
-opening a sampling event with exclude_guest=3D0 and exclude_GH=3D0 in perf =
-record
-fails with -EOPNOTSUPP.  record__open() calls evsel__fallback(), which leav=
-es
-exclude_GH at 0 and does not check fallenback_eopnotsupp:
-
-tools/perf/util/evsel.c:evsel__fallback() {
-    ...
-	} else if (err =3D=3D EOPNOTSUPP && !evsel->core.attr.exclude_guest &&
-		   !evsel->exclude_GH) {
-		...
-		if (asprintf(&new_name, "%s%sH", name, sep) < 0)
-			goto no_fallback;
-
-		free(evsel->name);
-		evsel->name =3D new_name;
-		/* Apple M1 requires exclude_guest */
-		scnprintf(msg, msgsize, "Trying to fall back to excluding guest samples");
-		evsel->core.attr.exclude_guest =3D 1;
-		evsel->fallenback_eopnotsupp =3D true;
-		return true;
-	}
-    ...
-}
-
-On the retry, perf_try_init_event() returns -EINVAL for exclude_guest=3D1 on
-the PERF_PMU_CAP_NO_EXCLUDE PMU.  With this change,
-evsel__detect_missing_features() now returns true and
-evsel__disable_missing_features() clears exclude_guest back to 0, so the
-inner retry fails with -EOPNOTSUPP again.  record__open() then re-enters
-evsel__fallback() indefinitely, appending "H" to evsel->name on every
-iteration until OOM.
-
-Guarding evsel__fallback() with !evsel->fallenback_eopnotsupp (or checking
-it in the missing-feature retry path) would break the cycle.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214023222.6131=
-68-1-jiangtianfeng@linux.alibaba.com?part=3D1
+Thanks,
+Hans
