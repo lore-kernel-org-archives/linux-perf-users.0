@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797206698;
-	b=lv1MuGr6dBGrHiCF13dr4DuuPzmWlxi3cZIgj55CD27GaROjdme54Kp2VoJ1ZeKyws9D
-	 o3AxxpebcvRvgEUcpiLQLyjJ8m/Al/Spk+Y+37D5TZnnC+XryaGsd0Za7PTpB+ddpCj7E
-	 Har1bWFpItDKUe8eLZ6qEHd1cT6hK7+iO1lk8RI8B+efQc3rQvrsF3iZo8mSg677qRtDw
-	 Ndb6qKrRDQbhtJPBZ8zN6GznUDoxEwkh/PZj4HyiBDvfGaxc2Ki5lvx6LJjtRVj5KNJXe
-	 2t+FXE0qnMexbs90aOn+aEex6jGAu+CD+IoBflKtlL43YOJTDBCtYgD0573AyAw9LhQ==
+	t=1797207118;
+	b=T1hoUemkuxZcEh2LOh85coH5vUC7O68ZtmW1hC65MdNR+5KHcCR6q2Bu4jEtg2txMvD3
+	 HUilMt9ARYRMj52cHg8VDRiRLKXwDb/dTqikaGKU9kFXkULF/WxRdyXzlGf3Dve5VIX3k
+	 p01xNG/hhReCGUfNOXRXD3/k7Vpc42F6mZX8IWrV8rb5HMORcvwTClBp2mC5t3oPxlv+F
+	 arJpJzSmkZcqsRTz9msjxJaNR+RT5KZJE3zetVKcahKK7eSLwG6CcAonwFrJ/m1rOwhTa
+	 2YIkEle/nu1Wa+jQj5cVeU2UAz5d+CUd6SZreYMuKYlQtE9RFNrzlziTo/CoJ7S2Lzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797206698;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GyoHsg4Yvz8kEU6I7iJbyXVX6TJWZCfT6TwZK7RLw8s=;
-	b=Lk9Dh6EuZsDdQTONZ7YD1fuaKMYpGd9IEJboBQPcocZNUdinOACNxCeL/OzbcSleigq7
-	 fyfngzP3GseBjpU6+SNKNB9W75mMc8ly1WwB76SDLz/kvQD3Ugwl6lWqrHCn+UBMX4ZJO
-	 R5W4Vol7xPUXMEiQgVz+vOj2CWMcUnRN033ELG302fnM0DcAAuIGsMyLl3FI9TnCFQ3rT
-	 TTXVQK3vCZFRVyS9Emx9BPdbZUPtzaTecQZ2AOSRtAuxaeNwgcY6qHWv1WV+jwQtTn/uJ
-	 TKBWKoYea7ANvzfv+5nhmj+I3N6LoaiyFME9JtwwLIOXMuwTvBCzty9yYCQZLFn30ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797207118;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=PFcQSELYQIVjfQZEtNsNXKlXjfNJLl34c3QkEdznSqI=;
+	b=tKfqpyVOcmAdW8xA2Nfr2+9ZRsYxeuQy3QAa9aJLJaUN5gAosUCybAYUvTw2Mp4YJIDu
+	 Yk7aKO6P4MMGaUBkZVb7i9U/Ap/rFez4bFKYRoRscr5cXML20DtU3NpYyEDk9PPj5IL+U
+	 NQ/c/hqUv3kwIGEn30tWFTzPTDLe5TTwDEBfJwOc+YoX3BK0ZnL5SvEbK0BMAxXNbj08a
+	 dpcLnq3lPRknbIzaAPG6DVyJZUiTny8FkS0Gl6GBX+2n7aHq6RmUXE3tIar35lg7kwmpI
+	 3dOvgWY/Th5I5SWHWLEawcyshomoGAEsUX7OX4yGoUDnOAhfuz+8n8WujPTM3UzVzzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPmXqKYg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d90rrB8B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70486606A334;
-	Mon, 14 Dec 2026 00:04:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48417606A31D
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 00:11:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPmXqKYg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BB981F01569;
-	Mon, 14 Dec 2026 00:04:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d90rrB8B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EB4C1F01563;
+	Mon, 14 Dec 2026 00:11:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797206698;
-	bh=GyoHsg4Yvz8kEU6I7iJbyXVX6TJWZCfT6TwZK7RLw8s=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aPmXqKYgxrWVzcvN6apvtySy6TuJW/Odaze/3bHakFop28lWa9JW9bnnEMoJnorSf
-	 fZoeN0qZs0UCyTDbm8l+rl0s7mRF84+C3oInGkvACk96g7V1rJ4F/B5SrlKdo1mW4n
-	 xGSMqsQ96FGWRadwAhRRhCfft5McdDtTWtNZ/a/ZqFDhYxYkaVh2D9V093dyErf7z0
-	 CCylnugK3p4Je6VhhZR26Qp8f/5W8vULsCMR2rNfwKbapPK9T7NgZPIRPG+1nyGhiI
-	 aQn81tmRStG0Ly6m2ydDxS/r1GsZ1atMVmos2xcfDWTS39RguuJWlZp4WvOC6aRTJ6
-	 nfjeukqAMd4Qg==
-From: Namhyung Kim <namhyung@kernel.org>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>
-Cc: Ian Rogers <irogers@google.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
-	LKML <linux-kernel@vger.kernel.org>,
-	linux-perf-users@vger.kernel.org,
-	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v4 24/26] perf symbols: Use dso data cache in dso__load_symbol_names()
-Date: Sun, 13 Dec 2026 16:04:18 -0800
-Message-ID: <20261214000421.407395-25-namhyung@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261214000421.407395-1-namhyung@kernel.org>
+	s=k20260515; t=1797207118;
+	bh=PFcQSELYQIVjfQZEtNsNXKlXjfNJLl34c3QkEdznSqI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=d90rrB8Bu98gWqHCYPSINrYlIPx49ghJ1csqnqgGqc06/L+x6XRw9PkKskQe79vvI
+	 +61HjL9zglmay7Fq7ClQlBgf7IFS2OaeBLGLIrcb1acsodnmbc1a9R3JikmozwenNp
+	 P2ATRZat1TN7KxBvowOhLNqACb2+ehiErOXEYDsbDsLWBe7nEmwrmgLkDvX1RkK9LR
+	 b3wpxdPjh/xuhm3BnySE58nkWIHiaksJocqRCLqzP90VWQjyxt8DDqNvvyWpUIOxli
+	 7zvQ1z4Vzua0mbloZV+7HqnY6G72IxIf567CwJ8vcqdU5OM8enphpIedam4zphDXXl
+	 nM8KRFs59mIDg==
+Message-ID: <sashiko-outbox-267488@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 09/26] perf dso: Add dso__data_is_open() helper
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Namhyung Kim" <namhyung@kernel.org>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261214000421.407395-10-namhyung@kernel.org>
 References: <20261214000421.407395-1-namhyung@kernel.org>
+ <20261214000421.407395-10-namhyung@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -65,202 +60,46 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 14 Dec 2026 00:11:57 +0000
 
-Replace the per-lookup open(), pread(), close() sequence in
-dso__load_symbol_names() with dso__data_read_offset_locked(), reading
-dso__symtab_type(dso) once and passing it down.  Check
-dso__data_size_locked() once upfront so an open failure does not retry
-across all symbols.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] perf: dso__data_is_open() omits
+  __must_not_hold(&dso__data_open_lock)
+--
 
-Because callers of dso__load_symbol_names() hold dso__lock(dso), using
-the locked DSO data helpers keeps dso__symtab_type(dso) protected
-without adding a separate mutex to struct dso, while keeping the symbol
-table file descriptor and read pages cached per binary type without
-interfering with dso__binary_type(dso).
+commit ceb4a25c422c6de46a24a15491fbc017db0ef3b1
+Author: Namhyung Kim <namhyung@kernel.org>
 
-Reviewed-by: Alireza Haghdoost <haghdoost@uber.com>
-Tested-by: Alireza Haghdoost <haghdoost@uber.com>
-Signed-off-by: Namhyung Kim <namhyung@kernel.org>
----
- tools/perf/util/symbol-elf.c | 79 +++++++++++++++++++++++-------------
- 1 file changed, 50 insertions(+), 29 deletions(-)
+perf dso: Add dso__data_is_open() helper
 
-diff --git a/tools/perf/util/symbol-elf.c b/tools/perf/util/symbol-elf.c
-index e623fb04cfbacaa6..21eaffc5522f7304 100644
---- a/tools/perf/util/symbol-elf.c
-+++ b/tools/perf/util/symbol-elf.c
-@@ -1633,11 +1633,31 @@ static int dso__process_kernel_symbol(struct dso *dso, struct map *map,
- 	return 0;
- }
- 
--static char *read_name_at(int fd, u64 off)
-+typedef ssize_t (*read_name_fn)(struct dso *dso, enum dso_binary_type type,
-+				int fd, u64 off, char *buf, size_t size);
-+
-+static ssize_t read_name_bytes_fd(struct dso *dso __maybe_unused,
-+				  enum dso_binary_type type __maybe_unused,
-+				  int fd, u64 off, char *buf, size_t size)
-+{
-+	return pread(fd, buf, size, off);
-+}
-+
-+static ssize_t read_name_bytes_cache(struct dso *dso, enum dso_binary_type type,
-+				     int fd __maybe_unused, u64 off,
-+				     char *buf, size_t size)
-+	__must_hold(dso__lock(dso))
-+{
-+	return dso__data_read_offset_locked(dso, /*machine=*/NULL, type, off,
-+					    (u8 *)buf, size);
-+}
-+
-+static char *read_name_at(struct dso *dso, enum dso_binary_type type, int fd,
-+			  u64 off, read_name_fn read_name)
- {
- 	char small[256], *buf = NULL, *tmp;
- 	size_t size = sizeof(small);
--	ssize_t n = pread(fd, small, size, off);
-+	ssize_t n = read_name(dso, type, fd, off, small, size);
- 
- 	if (n > 0 && memchr(small, '\0', n))
- 		return strdup(small);
-@@ -1648,7 +1668,7 @@ static char *read_name_at(int fd, u64 off)
- 		if (!tmp)
- 			break;
- 		buf = tmp;
--		n = pread(fd, buf, size, off);
-+		n = read_name(dso, type, fd, off, buf, size);
- 		if (n > 0 && memchr(buf, '\0', n))
- 			return buf;
- 	}
-@@ -1656,7 +1676,9 @@ static char *read_name_at(int fd, u64 off)
- 	return NULL;
- }
- 
--static int read_symbol_names(struct dso *dso, int fd, struct symbol **syms, size_t nr)
-+static int read_symbol_names(struct dso *dso, enum dso_binary_type type, int fd,
-+			     struct symbol **syms, size_t nr,
-+			     read_name_fn read_name)
- {
- 	int err = 0;
- 
-@@ -1665,7 +1687,7 @@ static int read_symbol_names(struct dso *dso, int fd, struct symbol **syms, size
- 
- 		if (!symbol__needs_lazy_name(syms[i]))
- 			continue;
--		name = read_name_at(fd, syms[i]->name_off);
-+		name = read_name_at(dso, type, fd, syms[i]->name_off, read_name);
- 		if (!name) {
- 			pr_debug("%s: cannot read the symbol name at %#" PRIx64 "\n",
- 				 dso__long_name(dso), syms[i]->name_off);
-@@ -1683,15 +1705,14 @@ static int read_symbol_names(struct dso *dso, int fd, struct symbol **syms, size
- }
- 
- /*
-- * A name that cannot be read becomes "[unknown]". The file name is built
-- * again and opened in perf's mount namespace, so lazy names must only be
-- * created for a symbol table file that perf opened there by that name.
-+ * A name that cannot be read becomes "[unknown]". Reading via the DSO data
-+ * cache opens the file in perf's mount namespace unless dso_binary_type
-+ * requires nsenter, so lazy names must only be created for a symbol table
-+ * file that perf opened there by that name.
-  */
- void dso__load_symbol_names(struct dso *dso, struct symbol **syms, size_t nr)
- {
--	char *filename;
--	bool decomp;
--	int fd = -1;
-+	enum dso_binary_type type;
- 	size_t i;
- 
- 	/* Another thread can load the names before the caller takes the lock. */
-@@ -1700,17 +1721,11 @@ void dso__load_symbol_names(struct dso *dso, struct symbol **syms, size_t nr)
- 	if (i == nr)
- 		return;
- 
--	filename = dso__get_filename(dso, "", &decomp, dso__symtab_type(dso));
--	if (filename)
--		fd = open(filename, O_RDONLY | O_CLOEXEC);
--	if (fd >= 0) {
--		read_symbol_names(dso, fd, syms, nr);
--		close(fd);
--	} else {
-+	type = dso__symtab_type(dso);
-+	if (dso__data_size_locked(dso, /*machine=*/NULL, type) < 0)
- 		pr_debug("%s: cannot open the symbol table file\n", dso__long_name(dso));
--	}
--	if (filename)
--		dso__put_filename(dso, filename, decomp);
-+	else
-+		read_symbol_names(dso, type, /*fd=*/-1, syms, nr, read_name_bytes_cache);
- 
- 	for (i = 0; i < nr; i++) {
- 		if (symbol__needs_lazy_name(syms[i]))
-@@ -1722,7 +1737,8 @@ void dso__load_symbol_names(struct dso *dso, struct symbol **syms, size_t nr)
-  * symbols__fixup_duplicate() compares the names of symbols at the same
-  * address only when their size, type and binding tie. Load those names.
-  */
--static int dso__load_alias_names(struct dso *dso, int fd)
-+static int dso__load_alias_names(struct dso *dso, enum dso_binary_type type,
-+				 int fd)
- {
- 	struct symbols *symbols = dso__symbols(dso);
- 	unsigned int i, end, a, b;
-@@ -1740,7 +1756,9 @@ static int dso__load_alias_names(struct dso *dso, int fd)
- 				};
- 
- 				if (symbol__choice_needs_names(pair[0], pair[1]))
--					err = read_symbol_names(dso, fd, pair, 2);
-+					err = read_symbol_names(dso, type, fd,
-+								pair, 2,
-+								read_name_bytes_fd);
- 			}
- 		}
- 	}
-@@ -1749,7 +1767,8 @@ static int dso__load_alias_names(struct dso *dso, int fd)
- }
- 
- /* PLT synthesis names IRELATIVE slots after IFUNC symbols. Load those names. */
--static int dso__load_ifunc_names(struct dso *dso, int fd)
-+static int dso__load_ifunc_names(struct dso *dso, enum dso_binary_type type,
-+				 int fd)
- {
- 	struct symbols *symbols = dso__symbols(dso);
- 	int err = 0;
-@@ -1759,15 +1778,17 @@ static int dso__load_ifunc_names(struct dso *dso, int fd)
- 		struct symbol *pos = symbols->symbols[i];
- 
- 		if (symbol__type(pos) == STT_GNU_IFUNC || symbol__ifunc_alias(pos))
--			err = read_symbol_names(dso, fd, &pos, 1);
-+			err = read_symbol_names(dso, type, fd, &pos, 1,
-+						read_name_bytes_fd);
- 	}
- 	up_read(&symbols->lock);
- 	return err;
- }
- 
- /*
-- * dso__load_symbol_names() builds the file name again and opens it in perf's
-- * mount namespace. At load time, perf opened the same file there if it is in
-+ * dso__load_symbol_names() reads through the DSO data cache, which opens
-+ * the file in perf's mount namespace unless dso_binary_type requires
-+ * nsenter.  At load time, perf opened the same file there if it is in
-  * the build-id cache or if the DSO needs no namespace switch, unless perf
-  * found it through the chroot fallback.
-  */
-@@ -2207,10 +2228,10 @@ int dso__load_sym(struct dso *dso, struct map *map, struct symsrc *syms_ss,
- 
- 		symbols__fixup_end(dso__symbols(dso), false);
- 		if (lazy && !symbol_conf.allow_aliases &&
--		    dso__load_alias_names(dso, syms_ss->fd))
-+		    dso__load_alias_names(dso, syms_ss->type, syms_ss->fd))
- 			return -1;
- 		symbols__fixup_duplicate(dso__symbols(dso));
--		if (lazy && dso__load_ifunc_names(dso, syms_ss->fd))
-+		if (lazy && dso__load_ifunc_names(dso, syms_ss->type, syms_ss->fd))
- 			return -1;
- 		if (kmap) {
- 			/*
--- 
-2.56.1.987.g2ec0ab4260-goog
+This commit adds the dso__data_is_open() helper taking enum dso_binary_type
+and updates tests/dso-data.c to call it instead of checking
+dso__data(dso)->fd directly.
 
+> diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
+> index d6feeedb2df59..562f0e849463a 100644
+> --- a/tools/perf/util/dso.h
+> +++ b/tools/perf/util/dso.h
+> @@ -939,6 +939,7 @@ void dso__set_module_info(struct dso *dso, struct kmo=
+d_path *m,
+>   *
+>   * TODO
+>  */
+> +bool dso__data_is_open(struct dso *dso, enum dso_binary_type type);
+>  bool dso__data_get_fd(struct dso *dso, struct machine *machine, int *fd)
+>  	__cond_acquires(true, &dso__data_open_lock);
+>  void dso__data_put_fd(struct dso *dso) __releases(&dso__data_open_lock);
+
+[Severity: Low]
+Should dso__data_is_open() be annotated with
+__must_not_hold(&dso__data_open_lock)?
+
+dso__data_is_open() unconditionally locks dso__data_open_lock, just like
+dso__data_close() right below it.  Without the annotation, -Wthread-safety
+will not catch a self-deadlock if a caller invokes dso__data_is_open()
+between dso__data_get_fd() and dso__data_put_fd().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214000421.4073=
+95-1-namhyung@kernel.org?part=3D9
