@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260556;
-	b=eoR6Rk+UHX9cJm+niMXm65mmTOYYtwQ9aYFwgZvkvCUsF5GoASdlG1svW0N0hmKC7pjV
-	 yRYJbPjnkoIaYhGv7v8+09qXszUSsA/v8Y51D+a9sozC4+Dcrmr/r1vUOSlkJxTsaRbol
-	 SV94M5VvGCkyi9WjNmoVIk+RBmL63GspalwdmVtYD58shQ0BTnO/BRY9z35O/gsCpdZNH
-	 Tmr4PaGP+kgEmYmuAxoiXc2UgldBkcD+rbN4qfGMP/tdsOXHVdU07yg+hQWMZbI7P/SIJ
-	 NnTRvlaDuJ4RjAP8FPiKC6RZfimOqO85fJftWQiBLs74DtSG3p8EwdVs4EjZt1JnbOQ==
+	t=1797260562;
+	b=0OaF5Cq8EnjlaUqpwoVmenfSGRIngh8+XmARFS9UknYMj/3DNNZvr2ihX3zhCCrF0kB/
+	 hrFc3jb7PYvZP4mhwTBnAsU93zbQ4ZF5sqm+okHC+K6EQ0qCep2oPlog7CyadkNweSsMp
+	 ShbPcVq/e4a+k9S6icv9oi0toM9wcvNe+wvhYS2Q07JXBr5Aq5azqOWYIRo5Y+ambLAV1
+	 wHlSb4DrRDVildnGsUDdIEwcSDxUhpvelm1muxl2YKTU0BFiLrNaDCKi2ZJ+xV1k07+j8
+	 6Jt/+PVv0cAkMwjJ/BLVPh9A/86V0i0yw1noglW/+GTnyVpB95RRkWmWyk5Eoy4W+Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260556;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260562;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=7MInQe36JGHwGLde7w882mklZjcgCZAnBEKPRtZfhf8=;
-	b=GlZj8qjDWi7g7IjYO1rIixU/MCvuD1XQDY5CR4uB6Fdf4fUhLeA/KqLFMXFsNjYvWQhl
-	 mMZ89EWOleaaRK4iwnBZD1V710TmoI1OzoHIzOOBzIrVj7oha+lsd49C81BjMf97+LeDI
-	 gtzybDM72wU/CUUsmlt0APJcbpFqVHwyUyU4bnErE/0NhrvsqTXPQCKwAUYF/XcOledMN
-	 nR25iXsln/R8OL56SFB60Z88XcgjjQrjIhxd2OUfD4p5PD4hwo0wSzVEsxVlSw5Y0lECU
-	 3DQgkVZamf3fQkQAZEpzVCDOL6nI0aAvYlvNj98FFocq8ap+kRSB+gIVBwK2RJJrqcQ==
+	bh=l7e7ZLynLobWNwbZDQWwu7Ca33veweIi/IrouW7L9zE=;
+	b=muYX0fRFk0XppvumY+Lf2TvNvVM3vJUYWQemjWxSJohN7EG1QjRFO9UBhMtm9xKTWE6X
+	 Lr4r+e3/KraFMf30oGfjxG1QoS0QA8/MnG09RReewbwKgL/3GRoUtmlLf2tBFNFFArN+t
+	 4Vfm8cf+EuWx9bAuGUgnHPkWbzQGlkbtygwJQKJuSqaZBhhg7PLZHMcv/22oO4YhukvJy
+	 eyycGGFQIJV4HKDtVMdwR3CBpAoJfnBQDkThmmI8UHyZqfCHxzRXhWzYm3aBvKEVVsZGE
+	 WcVK2i4w/dlS7VCEeEdfjY2o3VLuhbfE/W6VpPbb3paWW9Rhj5L6IzWSxWA3shJ/GDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pMGAwQZB;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="uN/ceX6L";
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E719606A327
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:02:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E719606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD3AC606A6A4
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:02:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD3AC606A6A4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pMGAwQZB
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso2260530f8f.1
-        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 07:02:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=uN/ceX6L
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so35363215e9.3
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 07:02:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797260555; x=1797865355; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797260560; x=1797865360; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7MInQe36JGHwGLde7w882mklZjcgCZAnBEKPRtZfhf8=;
-        b=pMGAwQZBdSeS7LRwMBNyDmjCDVa4M2dr5rolV/fGmVq3psYgUvNuoFScr+zykj+W4L
-         kFVPuaBF3xCmN381AtYpVm01CMk9XCUO7OGnW3wf43BApMcavrK0xsPPMa8JzEjtThZi
-         ncz42hgXCtMWhbv8ns999qU7TMu5NIFbSyQSQqf+3eBui3jc4RtmGOGQXyertPqUbrTB
-         vTfRZl7dKvJTGlqUpfPhxzXrjy84EDgfolqsKByP/Qk+czO09XyhEf/s91vgMgsSB/SL
-         EO0WWnJJ68beZhzGkjafJ4Fw122ywnUrlmrcNLt2aziyjpmM1FekB7tAuHFQDgF21A7U
-         Gm/g==
+        bh=l7e7ZLynLobWNwbZDQWwu7Ca33veweIi/IrouW7L9zE=;
+        b=uN/ceX6LtrRwmrO/I/qvckXc94tMg6kKQIvzerk4WTAeJ8vGRbi8YI/FjF4WrjZ/Nj
+         zeDARmjWGxAhuWaxSCbjqAYzg44q70LWrSH0Ke2faRN6O62FtofpbiCIDRSiga9jNxfJ
+         p0b9Os9dUU1UIEDGxlSDQh7JWCys9LOe6+ekUL4w0anAEOz7SkCKVv9+FVwQKFoeEVmx
+         1dtzs3Xy7aHJVwZsjp1+c5F/x8u721Y5TV8bNRanRpZIbWklgl6m2bN+q/FDyclZ6qNY
+         rBINUoyK4ulJg+OKF5URveUK3HdrN1lx1YaXEjISLxlCz8WaoBJagtxBCtQWsoQ4y2xU
+         F9dQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797260555; x=1797865355;
+        d=1e100.net; s=20260707; t=1797260560; x=1797865360;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7MInQe36JGHwGLde7w882mklZjcgCZAnBEKPRtZfhf8=;
-        b=feQ+8s5K0zJ3m3zb433m8RQA917z4chPg2/7NZSOAyqFjXvTZJ1ZCuq5e1nJZfEHKH
-         FWDxD5bGBq8KVlvA6z5HCYZ8Pwcwr4qq+bZ3QVDQfePsuRAIcEWP35bBQTcWu0zbIRSF
-         VLtE9PFNWkg5/PhIbvxBZHzsmnQyCpgVRynpkTR78x31B0XBq9aInI/L3vPbDvnQIFfr
-         hJLBZEqCn5PYU9DmwiX4GIPx0jSWSAPSaRBmr+wCTopKeoJmDtwewla0u0UW52IbkhHn
-         X8O7sjlk/8TQWtt60mKdxTXFBopbf0Ldj6psZvUBOTubmYsXlWZgHwbt1/Nyx2UmF2dI
-         o2dg==
-X-Gm-Message-State: APuU4Z9Iz9RzQFZEP+eTI4muoIa/C/E32fkoxEy0u4nRDqeZwmJw/WxT
-	NcJrAhdUpgFjqBC4kJs4/ceLk0y9HU860QI1agoNhRNhPGPWmyctbuEZssGGbeUqPABzibSAWWP
-	FDdPh
-X-Gm-Gg: AZFdTZfo+qNpYGEWKIThVPug0ZczeeFE8sxH/MXjSdFK35zhQ99RZ1iDjqGH6sBa/Fl
-	O6LF7VZK1bA8a9W3hmLSaQPJaV+BJQBZNKp8ayHLDWAvVY/5d6hBNjJ3EJ9UXE4FEiHZFqjswkd
-	F+IrEWXi1ilhTAK7lO5BGw23Frocck96CBJgmWSitGJ1LqrAaw2ZWftJYhgK4TAly7XsI5/7XC/
-	qGtKJFAsIsT0iccfSe6P/7wBL0XeEyP8H/OxQKzDWDZuz0fIzeV7o7ORgijojhYoVqVwv8IGva6
-	dsSvzr1e4RNmTWcjET3CITqKejYAofAA2q+Mxk8lkQgx3MZuXH/Lm067YHZ8NaYvM88AIsbDDMt
-	uqdU9P/9xr71cX/fvlx4pgLbFKZ7WoEIU4gluIIfY2gRO7A1yywG1wH9XghlVlY2sAdO8z6ilat
-	YWFxzfRYck8Un5Zjvz940B7JJmRDJ7HKXuy+ekn2oB+JlAkSNeOHF0R6ZvsvZ+pvDxxNI4Ygdjo
-	OGN4eqlgnE7jGI9WyWJGeOYEKxYIxNqpbCefLyuAXjVsn8y7gS7uaia3+ZvlQEKpxirrCBcsH6g
-	9OC21x9D7kw3JDc7m37cNSnfAe6u6FT6
-X-Received: by 2002:a05:600c:8b85:b0:4bd:813f:5585 with SMTP id 5b1f17b1804b1-4bd813f5866mr59648145e9.6.1797260554748;
-        Mon, 14 Dec 2026 07:02:34 -0800 (PST)
+        bh=l7e7ZLynLobWNwbZDQWwu7Ca33veweIi/IrouW7L9zE=;
+        b=pXEZ7hbLTEwoE2nAmXH4cV62mwp+R7k+dE+D/oZRpVVnVyPczqtNWAMeJJaKnj7R5A
+         EjcavbQEKc2N9QxcNSb1dm4KWb5knum8PjFL2m71Kzuft6U1vMcrvOK2dqfgdeW5evB8
+         Y+FkTLi0M3Hsgne5+KTvHMWJjYaQE6agci/rI26+Ny0IzAEEyyy2NIHykc2j3mwwFmAD
+         bTvY9ClfQsUDYnvEKUxPG4ru4xGR7yqJRkjMOXTAnNkFSbrGMPjzjpNihfkJuiyNlKhS
+         +AngamN1E9KdCOrb4DVFs3q+juAPlmrnitFa9EZe6jGFA936dHSz1WPuTAnL8FUCho/Q
+         10+A==
+X-Gm-Message-State: APuU4Z9MfeVVOQTu5Fr98Vd20TvaJly7w+5RfkSzrf6Ywi7QId9GDgMX
+	4sK/va+kWRwsKuNw383voaQ5uZ1iL6DG51OMJC3YVAe2O2xm7gnysc+C0mskSsDGhoXZFx3tOwp
+	LQAN/
+X-Gm-Gg: AZFdTZdwLX95y5HxC6fRJYZ3ebQ+x//ZAkfiyKiMzvbfun/iBJQyhCerxaNleNpRVgu
+	ZV1wnycZ1RLjO3Bw08mnV9mLMlph6pmeqhInrnkxVLTSofIEuEDSv0Wl0lADff7JRGoGNa7mgGR
+	/6AOkGJXWYTwxi+YdsN0z2iXTPipz2RsDVX6YqCTr3q5GJ6/eAsHUZa3svZkpa3sUTful8wKhQi
+	IhXS7ejDqOUy555lQv8h5RQjle0OIo97fyPcGlrp6K0kbM+E2yNlSfMO2QX5ycVPOuN3lfiCc0t
+	jpdmOmPHZ5A633RDdamMrvCi8mW9UgoUwl/Aq4xD2zFZ0kwyJCVgwoh8Ck/okydS51b16Dz7B+2
+	+hLdccO9fq2YIPfB4WlPOo8iutlicIM7jIxFmRBAWsrF61NXfKjXhpCz7FBpmXj7PshWTrdGJxF
+	UMj1diSetSvk5W6LKwzdwOUfoMr4tZRbs5bSwJzxZ6i83gkrW50WoJL15nDj02d8QvRcEOK1eJ3
+	Qsh7joneA8f8XQlsY2BtQXYDWzsl2ppPmrBEJ0aCAXRV8YICSrDd/lKzHjw1aSqNnyQ8r2NRKCA
+	ew3M9yTxuk/Yr+BqxLR7SHA6KGYbok4c
+X-Received: by 2002:a05:600c:310f:b0:4a7:9006:b176 with SMTP id 5b1f17b1804b1-4bc3686ed96mr115996655e9.7.1797260560254;
+        Mon, 14 Dec 2026 07:02:40 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm4641255e9.10.2026.12.14.07.02.33
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm4641255e9.10.2026.12.14.07.02.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:02:34 -0800 (PST)
+        Mon, 14 Dec 2026 07:02:39 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Mon, 14 Dec 2026 15:01:33 +0000
-Subject: [PATCH v3 28/36] perf cs-etm: Require OpenCSD 1.9.0
+Date: Mon, 14 Dec 2026 15:01:35 +0000
+Subject: [PATCH v3 30/36] perf cs-etm: Invalidate OpenCSD's cache on MMAPs
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -93,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-james-coresight-jit-v3-28-ded477841da5@linaro.org>
+Message-Id: <20261214-james-coresight-jit-v3-30-ded477841da5@linaro.org>
 References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
 In-Reply-To: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -106,49 +106,111 @@ Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
  coresight@lists.linaro.org, James Clark <james.clark@linaro.org>
 X-Mailer: b4 0.16.0
 
-The new version has the ETM4_OPFLG_PKTDEC_CONTEXT_TS option which
-re-orders timestamps to come before context packets. This is needed in
-Perf because the context must be processed after the Perf events for
-that process.
+OpenCSD caches instruction bytes, but with a JIT runtime a new jitdump
+mmap can replace code at a cached address without changing the context,
+so subsequent decoding can use stale instructions.
 
-There is also the new API to clear the program image cache which we will
-use in a later commit.
+Invalidate the decoder's caches on MMAPs when virtual timestamps
+are enabled. Without virtual timestamps there's no proper ordering so
+this wouldn't increase accuracy. This is unlikely to cause any
+significant increase in overhead because MMAPs should be relatively rare
+and OpenCSD invalidates the cache on context switches anyway.
+
+Use the cache invalidation operation that was added in OpenCSD 1.9.0.
 
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/build/feature/test-libopencsd.c | 4 ++--
- tools/perf/Makefile.config            | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ tools/perf/util/cs-etm-decoder/cs-etm-decoder.c |  9 +++++++
+ tools/perf/util/cs-etm-decoder/cs-etm-decoder.h |  1 +
+ tools/perf/util/cs-etm.c                        | 36 +++++++++++++++++++++++--
+ 3 files changed, 44 insertions(+), 2 deletions(-)
 
-diff --git a/tools/build/feature/test-libopencsd.c b/tools/build/feature/test-libopencsd.c
-index 4cfcef9da3e4..cf4f086960f3 100644
---- a/tools/build/feature/test-libopencsd.c
-+++ b/tools/build/feature/test-libopencsd.c
-@@ -4,9 +4,9 @@
- /*
-  * Check OpenCSD library version is sufficient to provide required features
-  */
--#define OCSD_MIN_VER ((1 << 16) | (2 << 8) | (1))
-+#define OCSD_MIN_VER ((1 << 16) | (9 << 8) | (0))
- #if !defined(OCSD_VER_NUM) || (OCSD_VER_NUM < OCSD_MIN_VER)
--#error "OpenCSD >= 1.2.1 is required"
-+#error "OpenCSD >= 1.9.0 is required"
- #endif
+diff --git a/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c b/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c
+index 35a607b4cff3..a3932d86952b 100644
+--- a/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c
++++ b/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c
+@@ -74,6 +74,15 @@ int cs_etm_decoder__add_mem_access_cb(struct cs_etm_decoder *decoder,
+ 	return 0;
+ }
  
- int main(void)
-diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
-index 576afb8ebfb6..45f6d54197b5 100644
---- a/tools/perf/Makefile.config
-+++ b/tools/perf/Makefile.config
-@@ -534,7 +534,7 @@ ifdef CORESIGHT
-       endif
-     endif
-   else
--    $(error Error: No libopencsd library found or the version is not up-to-date. Please install recent libopencsd to build with CORESIGHT=1)
-+    $(error Error: No libopencsd library found or the version is not up-to-date. Please install libopencsd >= 1.9.0 to build with CORESIGHT=1)
-   endif
- endif
++int cs_etm_decoder__invalidate_cache(struct cs_etm_decoder *decoder)
++{
++	if (ocsd_dt_set_mem_acc_cacheing(decoder->dcd_tree,
++					 OCSD_MEM_ACC_CACHE_INVALIDATE, 0, 0))
++		return -EINVAL;
++
++	return 0;
++}
++
+ static int cs_etm_decoder__reset(struct cs_etm_decoder *decoder)
+ {
+ 	ocsd_datapath_resp_t dp_ret;
+diff --git a/tools/perf/util/cs-etm-decoder/cs-etm-decoder.h b/tools/perf/util/cs-etm-decoder/cs-etm-decoder.h
+index 663e3bbb2e2c..f058bd9b5ef7 100644
+--- a/tools/perf/util/cs-etm-decoder/cs-etm-decoder.h
++++ b/tools/perf/util/cs-etm-decoder/cs-etm-decoder.h
+@@ -103,6 +103,7 @@ int cs_etm_decoder__add_mem_access_cb(struct cs_etm_decoder *decoder,
+ 				      u64 start, u64 end,
+ 				      cs_etm_mem_cb_type cb_func);
  
++int cs_etm_decoder__invalidate_cache(struct cs_etm_decoder *decoder);
+ 
+ const char *cs_etm_decoder__get_name(struct cs_etm_decoder *decoder);
+ 
+diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
+index a77a48c22396..3d5d8b1aacc2 100644
+--- a/tools/perf/util/cs-etm.c
++++ b/tools/perf/util/cs-etm.c
+@@ -2682,6 +2682,25 @@ static int cs_etm__process_switch(struct cs_etm_auxtrace *etm,
+ 	return cs_etm__associate_tid(etm, sample->pid, sample->tid);
+ }
+ 
++static int cs_etm__invalidate_cache(struct cs_etm_auxtrace *etm)
++{
++	unsigned int i;
++	int ret;
++
++	for (i = 0; i < etm->queues.nr_queues; i++) {
++		struct cs_etm_queue *etmq = etm->queues.queue_array[i].priv;
++
++		if (!etmq || !etmq->decoder)
++			continue;
++
++		ret = cs_etm_decoder__invalidate_cache(etmq->decoder);
++		if (ret)
++			return ret;
++	}
++
++	return 0;
++}
++
+ static int cs_etm__process_event(struct perf_session *session,
+ 				 union perf_event *event,
+ 				 struct perf_sample *sample,
+@@ -2723,8 +2742,21 @@ static int cs_etm__process_event(struct perf_session *session,
+ 		break;
+ 	}
+ 
+-	if (sample->time && sample->time != (u64)-1)
+-		return cs_etm__pop_heap(etm, sample->time);
++	if (sample->time && sample->time != (u64)-1) {
++		ret = cs_etm__pop_heap(etm, sample->time);
++		if (ret)
++			return ret;
++	}
++
++	/*
++	 * Invalidate _after_ popping and decoding. Perf only updates the map
++	 * after returning from this function, so that way decoding doesn't pull
++	 * the old map back into the cache again.
++	 */
++	if (etm->has_virtual_ts &&
++	    (event->header.type == PERF_RECORD_MMAP ||
++	     event->header.type == PERF_RECORD_MMAP2))
++		return cs_etm__invalidate_cache(etm);
+ 
+ 	return 0;
+ }
 
 -- 
 2.43.0
