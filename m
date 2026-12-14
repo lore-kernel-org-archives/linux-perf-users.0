@@ -1,73 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797291602;
-	b=4127MlQf8gTgyVjOg7MLqPRdlJDNqQgbqPK1faaMHRYOUDTIa3iku6pWId811sPhc25w
-	 k3ZMdpiPm1+8tZ9r8TEAejF1tBSry10W9kqdG2crthaorC7OnobRVW3EpPgKb5te2C+My
-	 STZaWcbMhGeTbsk8rkT1DYgPNj5Xu6QcbTtmCe0PQzrxOjNiROQ12xhvmEh9y0a0ffXmA
-	 ixjH0ICfdsaHcUTkr1Q1SpJczVtS2q2Tu6vjFI9SzDt8RxIueTmzGi8V09Awqm+uIlPlO
-	 Z6O76sGqjhCMSR1lApF1Rm+CYKOaw55Z/Dl0UXhCRiG+1GVyMHn4zM32RAC4Nw1Jixw==
+	t=1797291880;
+	b=zuxWPwpQe6mrRUZVlrNHsV64Vo7evGlz3NsCKaD+QdDw/Cq87OVWSR7BD1jw24UWgtg0
+	 HKKHMff2yivyTPGPOLrWCN0MPNNnbQgFv1Usv3Wc8LYe3Z4eHIdAWf7xuvEYJW3e2Rotc
+	 lxDzyLU35+643zGdXlEXxlW/1mHEfhpOFO3sYws5j3uqV5BF/m3KpHitp1ePVOCIqE2c9
+	 u9B22Rxk9dyO97MGoXALV+oyhMgAc32bAUMlrbuAhrRi2kJheXV8n0w0Pyd2JD0RmImbJ
+	 v0bPOeDUH2JGumgBvgwthFRcqIDqPEdstr/kpvWUJY1aGEPUgFNlCFkoBbtQJ6TbA3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291602;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291880;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=/3c4rd4En0kdZYOPqqUEazwgS609f5LOoyjezWe28XU=;
-	b=oRhTPDspL1db80ZU4wjtV7gfKW4A5wcNNz3Yss6Wed0aZXMzkdMQnKGZrtkMn5LeSNYG
-	 wS5OFLNNlrF44a8/STn1Sv1fbu6/pbspOVfb2nHUL9lbvObPuCObEfpaRWWeT5Hjz0E5R
-	 VA4z2N0Q6Z015ynz4YqbQRJ+K+E68Fe5MNsSQVn6vG5Hc1MHPkv1/C1jCi3MGVViGi4hq
-	 5nS2bACcZ/7BEWk07IUKDyvp4ray72035pjMkaABEHpBf/S/qcMpeDCf1R3iqRfokb7d2
-	 ubhyvSIi7MJLoYtB/tJL0c1vQeiC4Bh6Xwajvfqfq3of2KVkkW1jy6ytTbdzjy0p6Mg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=0vz54CkcYtmL0LZDZOM4yZRsqY4VXKrcSN40axecF7Y=;
+	b=2JuILFc6u5pjwIhQFXiZ6WPviMVcKJINYf1WuKAhpv/Aa+8ZQXaRdKgQ2cUHp4NJlDnz
+	 kgh5h9TzWi4Ucidq3iB6H05+GHgQcuX5vCliW9fKxfpFnO0i2C8ZFQWvhE5Kil7Q7hom0
+	 znI8A90KpROQMsxrejc8/M0An3Uk16H+HRlAVa5GddR8cRQs2o9JyFZK5rAc0XEgjBcyl
+	 JXcuv07zFEkFAVosy8Frp2ZZ+U9mmIY6mwbIKJaFNzJ/MqkzhLaCqDIcTF2vPwZV58GxM
+	 iCSUbihS+ZD/NqxetSXcx28/OHHpZX+N/FT6L3vvbH9yk1a/X6cyaMD49BAF8mGGY5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fFB2lKtg;
-	arc=none smtp.remote-ip=209.85.210.72
-Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TBNAWHbS;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4733B606A6AA
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 23:40:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4733B606A6AA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA93A606A31F
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 23:44:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA93A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fFB2lKtg
-Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-847e2926d94so118322a34.0
-        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:40:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TBNAWHbS
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-863475627f7so97493a34.0
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:44:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797291601; x=1797896401; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/3c4rd4En0kdZYOPqqUEazwgS609f5LOoyjezWe28XU=;
-        b=fFB2lKtgA1P4IdsLmqZnzjeSeWkmFDN6Eo9HGR6W2vl8lNQe3naX3p3THyZ5idblfQ
-         0lhk6lXTqik771ITlF5nP8VjxWxYkfyaUCach7jszWXYf8di8Ec+2G+vkfsv5oUfD4DA
-         7zmG9StO5+tnEILkacmHpi8sHc/JTGGrT55ybLDpXXnLh9dkVy68f9vuIp9lyoTs70Qx
-         CpEBNwVQ1Dndx1Udr93fBBCdwH22GZ12ofWgSubAX6x1Fdy1kZTCK0QSPWv7i4JSFGoA
-         TI1ATdH+tPmypbodEZO81xl8HB3iJLlGNtEnbdkEireriyPUHXkLpXyU6c8693Zdpn+s
-         ZbCw==
+        d=google.com; s=20260707; t=1797291878; x=1797896678; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0vz54CkcYtmL0LZDZOM4yZRsqY4VXKrcSN40axecF7Y=;
+        b=TBNAWHbSpOwIyGFJPZgXqaapPJrfL4tnJ/7BoaZs+rbP4ddmJkNdwNlV5bETMbT18M
+         vqnIMPYgs3x02/Mzdsa9LbVGjNpB8RHJXZyiPqe2r1uIS/o+jpZZp/MWCnGAFjVyBvyp
+         5t0EgRuVJjqg3ufetwbfPyG4E8Wfc0b2UAQQUh601O6jd6+z68A8wuY/U4nvY9n0QcXI
+         ouZCmgswg7DJv19NEayHPE5oEHbZHDSwyu+TwmLIapqyeyszKdvkt7/gltMFMmvxCHzf
+         rHxorwfShUU5IrqtiPibfw4gUVR0OGzYs1edaaGLqlMDMjCi70xKVUSuNOEBZqwOKNva
+         0F1A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797291601; x=1797896401;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/3c4rd4En0kdZYOPqqUEazwgS609f5LOoyjezWe28XU=;
-        b=dVY0DsmOsh6xiEs+672N+iBe15uy1mSdePT6LPwt76azp8VGz2XlePPPN4PRO18c/O
-         WBAQDRvshJkiY83D3smnPioaw4bTwrggFyywq+P95hMIA5jx2BO9snptG4U8y5zlFoMm
-         +C+DK2i7MTYeVs1miL07qD93iFp4mGRyaipkrN5A+zcQ8Lj4HNynhC2+oCLAyEInWtjz
-         Di9xp9/HOSAHlyMxvYhWWLHhxOwg5mNE2i2+Jscq4aP5rbOPgR1nCTkMTtbs8m+dcH4V
-         PltWQ4Gsw7Y1MVdVPyB2xXtzUvjb0r6bTPsn35IdNZCE42DGNrttNFkOyiyLlU1NTh22
-         zQqA==
-X-Gm-Message-State: APuU4Z+d7zvBEZFe8jx7TSvbR6DUzSJ4znBbR9RV4gJzfOlgvrny4nCB
-	l5vWTTSEDorfJmUaQ/0vC2oDvIsvqVP4kDNaQgDyFfRtxLeGeMt1D/PedeA2FpIDRdIfrXgQXPN
-	3RtAo7OFIug==
-X-Received: from otjp24-n1.prod.google.com ([2002:a05:6830:a198:10b0:863:e498:e0cf])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6830:411a:b0:863:fba4:2e89
- with SMTP id 46e09a7af769-865799247d4mr407311a34.19.1797291601043; Mon, 14
- Dec 2026 15:40:01 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:39:29 -0800
-In-Reply-To: <20261214233929.2816999-1-irogers@google.com>
+        d=1e100.net; s=20260707; t=1797291878; x=1797896678;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0vz54CkcYtmL0LZDZOM4yZRsqY4VXKrcSN40axecF7Y=;
+        b=tNf8kMt2MELnhkzKr7GPZqw14OgokwOwovwKFxemHTjdYlWaTZKI6xic6z/jjEY5Lj
+         Nm6ORlVXzb7UyIHPIgCczdyb8zlRXnTAkD6yAk9QelpjDdnoMfA13+kifsqB11ruk/Pq
+         sk+4x8vqnXYluxjv/8hw0RIyyOHEz/0XimWF4eSC4ro/t1glnFQN2e7FMBqgJkKKpZvM
+         MNVBWXXCbgRbuOEcyWXAFz8Jjk3R88Vf0Jd1Xcw2EuVBTol87wzQjwFrWUy1KRx4RXZT
+         ujFJqR1hWytb50H22n/y+MyXLAQISdiliUdkwlA4Vs9t6D0uBBWoLTmUdaK53wsj1iKF
+         mXRQ==
+X-Forwarded-Encrypted: i=1; AL+hErHrACNEWTLq8FT6yKDHiQZrKn5G318xfvjtW486FpTyz9OtkXs/xTDonDjiKAKN2ucVHQOldLu5vSHb6cYCWA0N@vger.kernel.org
+X-Gm-Message-State: APuU4Z9HfgsaUugP1f6sz8GZfUlZ1PxBwQM/AlXrLw5nCV+uF9UwSE5O
+	9iXcMrsHwc93bMmum36rcEPbLMwz/d1/cZjQOlRJZehrMY6gf5xRUl7vIWCfFRXCpD5lsQemft1
+	tUk60CR1dVA==
+X-Received: from ooel18.prod.google.com ([2002:a05:6820:312:b0:71d:9e4c:1a24])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:80c6:b0:71d:fad1:5d69
+ with SMTP id 006d021491bc7-71dfad15eb5mr145597eaf.30.1797291878328; Mon, 14
+ Dec 2026 15:44:38 -0800 (PST)
+Date: Mon, 14 Dec 2026 15:44:32 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -77,471 +76,239 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261214233929.2816999-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214233929.2816999-12-irogers@google.com>
-Subject: [RFC PATCH v2 11/11] tools/unwind: Add SystemZ target and symbolic
- lifter to verify_unwind
+Message-ID: <20261214234435.2843203-1-irogers@google.com>
+Subject: [PATCH v5 0/3] perf pmu: Add tool-provided NVMe PMU
 From: Ian Rogers <irogers@google.com>
-To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	jremus@linux.ibm.com, dylanbhatch@google.com
-Cc: linux-perf-users@vger.kernel.org, peterz@infradead.org, 
-	jpoimboe@kernel.org, rostedt@goodmis.org, mingo@redhat.com, acme@kernel.org, 
-	namhyung@kernel.org, mark.rutland@arm.com, alexander.shishkin@linux.intel.com, 
-	jolsa@kernel.org, adrian.hunter@intel.com, james.clark@linaro.org, 
-	nathan@kernel.org, ndesaulniers@google.com, morbo@google.com, 
-	justinstitt@google.com, llvm@lists.linux.dev, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	linux-riscv@lists.infradead.org, hca@linux.ibm.com, gor@linux.ibm.com, 
-	agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com, 
-	linux-s390@vger.kernel.org, wnliu@google.com, Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>
+Cc: Christoph Hellwig <hch@infradead.org>, Daniel Wagner <dwagner@suse.de>, Yuzhuo Jing <yuzhuo@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Tomas Glozar <tglozar@redhat.com>, Michael Jeanson <mjeanson@efficios.com>, 
+	Dmitrii Dolgov <9erthalion6@gmail.com>, Alexandre Chartre <alexandre.chartre@oracle.com>, 
+	Leo Yan <leo.yan@arm.com>, German Gomez <german.gomez@arm.com>, 
+	Anubhav Shelat <ashelat@redhat.com>, linux-perf-users@vger.kernel.org, 
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-From: Jens Remus <jremus@linux.ibm.com>
+This series adds a tool-provided PMU for NVMe controllers using libnvme,
+following the same pattern as the existing tool, hwmon, and drm PMUs.
+Each discovered controller is exposed as an 'nvme_<ctrl>' PMU (with
+alias '<ctrl>', e.g. 'nvme_nvme0' and 'nvme0') providing events from
+standard NVMe log pages: SMART / Health Information, Endurance Group
+Information, Flexible Data Placement (FDP) Statistics, Error
+Information, and Zoned Namespaces (ZNS) Changed Zones.
 
-Teach verify_unwind about s390 64-bit (s390x / SystemZ).
+Motivation / Use Cases
+======================
+While standalone tools such as nvme-cli can dump individual log pages on
+demand, exposing NVMe controller log metrics as a perf tool PMU allows
+storage metrics (host/media bytes written, write amplification and FDP
+efficiency, read/write command counts, controller busy time, error
+counters, and device temperature) to be sampled on a unified timeline
+alongside CPU hardware counters, kernel/block events, uncore counters,
+and hwmon/drm sensors in 'perf stat' (including interval mode '-I', CSV
+'-x', JSON '-j', and perf metric formulas), without custom wrapper
+scripts. As with hwmon_pmu and drm_pmu, NVMe controller discovery is
+gated behind PERF_TOOL_PMU_TYPE_NVME_MASK so targeted event lookups skip
+NVMe scanning, and Admin Get Log Page probing is deferred until NVMe
+events are actually enumerated or opened.
 
-getArchSpec() now recognizes Triple::systemz and maps the s390 64-bit
-(s390x) ELF ABI: r15 is the stack pointer, r11 the preferred frame
-pointer, and r14 the return address.  The CFA is defined as the stack
-pointer at the call site plus 160, the size of the caller-provided
-register save area.  Consequently the CFA offset at function entry is
-160 and the caller's stack pointer is recovered as SP = CFA - 160.
+Example Output
+==============
+Listing available NVMe events (unsupported log pages on the controller
+are marked deprecated and hidden from default 'perf list'):
 
-LLVM only decodes SystemZ instructions that the selected CPU supports,
-and its default "generic" CPU cannot handle instructions that are
-common in s390 64-bit (s390x) userspace.  Examples are the IBM z196
-distinct-operand (e.g. ARK) and load-on-condition instructions
-(e.g. LOCGR) and the IBM z13 vector instructions (e.g. VL).  To cope
-with this, struct ArchSpec gains a "cpu" member that is passed to
-createMCSubtargetInfo() instead of an empty string, and SystemZ uses
-"z17", the newest CPU level supported by both LLVM 21 and 22.
-Binaries that use instructions of a newer CPU level are reported as
-decode errors.  The other targets (x86-64, arm64 and riscv64) set "cpu"
-to "" and behave as before.
+ $ perf list nvme
 
-For the symbolic lifter, clobberGenericDefs() now keeps the callee-saved
-registers of the s390 64-bit (s390x) ELF ABI (r6..r13, r15 and f8..f15)
-intact across calls.  A new stepInstructionSystemZ() in
-verify_insn_arch.cpp models stack frame allocation and deallocation
-(AGHI, AGFI, LAY, LA), register moves (LGR, LDGR, LGDR) and register
-spills and restores (STMG, LMG, STG, LG).  Everything else is handled
-by the generic register-def clobbering.
+ List of pre-defined events (to be used in -e or -M):
 
-Two special cases need care.  The first is SVC.  LLVM flags it as a
-call, which would clobber all call-saved registers, for instance f0,
-which GCC may use to save the entry stack pointer across a syscall.  The
-Linux s390 syscall ABI preserves everything except the return value in
-r2.  SVC is therefore no longer treated as a call in verify_insn.cpp and
-is modeled in stepInstructionSystemZ() as clobbering only r2.
+ nvme:
+   smart_crit_comp_time
+        [Critical composite temperature time. Unit: nvme_nvme0]
+   smart_ctrl_busy_time
+        [Controller busy time. Unit: nvme_nvme0]
+   smart_data_units_read
+        [Data units read (in 1000s of 512-byte units). Unit: nvme_nvme0]
+   smart_data_units_written
+        [Data units written (in 1000s of 512-byte units). Unit: nvme_nvme0]
+   smart_host_read_commands
+        [Host read commands. Unit: nvme_nvme0]
+   smart_host_write_commands
+        [Host write commands. Unit: nvme_nvme0]
+   smart_media_errors
+        [Media errors. Unit: nvme_nvme0]
+   smart_num_err_log_entries
+        [Number of error log entries. Unit: nvme_nvme0]
+   smart_power_cycles
+        [Power cycles. Unit: nvme_nvme0]
+   smart_power_on_hours
+        [Power on hours. Unit: nvme_nvme0]
+   smart_temperature
+        [Temperature. Unit: nvme_nvme0]
+   smart_unsafe_shutdowns
+        [Unsafe shutdowns. Unit: nvme_nvme0]
+   smart_warning_temp_time
+        [Warning temperature time. Unit: nvme_nvme0]
 
-The second is the undecodable opcode 0x0000.  It is architecturally
-illegal and used on purpose as a trap after a syscall that must not
-return, such as in the vDSO __kernel_sigreturn() and in glibc abort().
-On SystemZ it is no longer reported as a decode error and simply ends
-the path.
+ $ perf list --details nvme_nvme0/smart_temperature/
 
-Signed-off-by: Jens Remus <jremus@linux.ibm.com>
-[irogers: require Obj.is64Bit() for Triple::systemz so 32-bit s390 ELFs
- are rejected, and add normalizeSystemZControlFlow() so conditional
- indirect branches/returns (BRAsm*/BAsm*), bcr 15,%r0 NOPs, and
- mask-encoded BCR/BRC/BRCL branches preserve CFG fallthrough properly]
+ List of pre-defined events (to be used in -e or -M):
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- tools/unwind/verify_insn.cpp      |  19 ++-
- tools/unwind/verify_insn.hpp      |   6 +
- tools/unwind/verify_insn_arch.cpp | 204 +++++++++++++++++++++++++++++-
- tools/unwind/verify_unwind.cpp    |  17 ++-
- tools/unwind/verify_unwind.hpp    |  10 +-
- 5 files changed, 245 insertions(+), 11 deletions(-)
+ nvme:
+   smart_temperature
+        [Temperature. Unit: nvme_nvme0]
+     nvme_nvme0/config=0x20001/
 
-diff --git a/tools/unwind/verify_insn.cpp b/tools/unwind/verify_insn.cpp
-index 141ac8eb4ee3..bca170163940 100644
---- a/tools/unwind/verify_insn.cpp
-+++ b/tools/unwind/verify_insn.cpp
-@@ -329,6 +329,15 @@ void verifyOracle2Instructions(
- 			auto DStat = Disasm.getInstruction(MI, InsnSize, slice,
- 							   pc, nulls());
- 			if (DStat == MCDisassembler::Fail || InsnSize == 0) {
-+				/*
-+				 * s390: Opcode 0x0000 is architecturally
-+				 * illegal and used as deliberate trap, e.g.
-+				 * after a syscall that must not return.
-+				 */
-+				if (AS.llvm_arch == Triple::systemz &&
-+				    slice.size() >= 2 && slice[0] == 0 &&
-+				    slice[1] == 0)
-+					continue;
- 				func_ok = false;
- 				char loc_buf[160];
- 				snprintf(loc_buf, sizeof(loc_buf),
-@@ -345,12 +354,20 @@ void verifyOracle2Instructions(
- 				Desc.isReturn() || Desc.isIndirectBranch();
- 			bool is_uncond_branch = Desc.isUnconditionalBranch();
- 			bool is_cond_branch = Desc.isConditionalBranch();
-+			bool is_barrier = Desc.isBarrier();
- 			bool is_call = Desc.isCall();
- 			if (AS.llvm_arch == Triple::riscv64)
- 				normalizeRiscvControlFlow(MI, OpName, MCRI,
- 							  is_ret_or_ind_jump,
- 							  is_uncond_branch,
- 							  is_call);
-+			else if (AS.llvm_arch == Triple::systemz)
-+				normalizeSystemZControlFlow(MI, OpName, Desc,
-+							    is_ret_or_ind_jump,
-+							    is_uncond_branch,
-+							    is_cond_branch,
-+							    is_barrier,
-+							    is_call);
- 
- 			if (is_ret_or_ind_jump || Desc.isTrap() ||
- 			    OpName == "UD2" || OpName == "BRK" ||
-@@ -398,7 +415,7 @@ void verifyOracle2Instructions(
- 					enqueue(BranchTarget);
- 				if (is_cond_branch)
- 					enqueue(next_pc);
--			} else if (!Desc.isBarrier()) {
-+			} else if (!is_barrier) {
- 				enqueue(next_pc);
- 			}
- 		}
-diff --git a/tools/unwind/verify_insn.hpp b/tools/unwind/verify_insn.hpp
-index c5ce31d46535..393e0505d782 100644
---- a/tools/unwind/verify_insn.hpp
-+++ b/tools/unwind/verify_insn.hpp
-@@ -101,4 +101,10 @@ void normalizeRiscvControlFlow(const llvm::MCInst &MI, llvm::StringRef OpName,
- 			       bool &is_ret_or_ind_jump, bool &is_uncond_branch,
- 			       bool &is_call);
- 
-+void normalizeSystemZControlFlow(const llvm::MCInst &MI, llvm::StringRef OpName,
-+				 const llvm::MCInstrDesc &Desc,
-+				 bool &is_ret_or_ind_jump,
-+				 bool &is_uncond_branch, bool &is_cond_branch,
-+				 bool &is_barrier, bool &is_call);
-+
- #endif /* _TOOLS_UNWIND_VERIFY_INSN_H */
-diff --git a/tools/unwind/verify_insn_arch.cpp b/tools/unwind/verify_insn_arch.cpp
-index 21046148879a..30cb0f627b62 100644
---- a/tools/unwind/verify_insn_arch.cpp
-+++ b/tools/unwind/verify_insn_arch.cpp
-@@ -1,7 +1,8 @@
- // SPDX-License-Identifier: GPL-2.0-only OR MIT
- /*
-- * Per-architecture Tier-2 symbolic instruction lifters (x86_64, arm64, riscv64)
-- * and Tier-1 generic MCInstrDesc register-def clobber fallback for verify_unwind.
-+ * Per-architecture Tier-2 symbolic instruction lifters (x86_64, arm64, riscv64,
-+ * s390x) and Tier-1 generic MCInstrDesc register-def clobber fallback for
-+ * verify_unwind.
-  */
- 
- #include "verify_insn.hpp"
-@@ -141,6 +142,11 @@ void clobberGenericDefs(AbsState &st, const MCInst &MI, const MCInstrDesc &Desc,
- 				    d == 8 || d == 9 || (d >= 18 && d <= 27))
- 					continue;
- 				st.regs[d] = {VK_UNKNOWN, 0};
-+			} else if (AS.llvm_arch == Triple::systemz) {
-+				if ((d >= 6 && d <= 13) || d == 15 ||
-+				    (d >= 24 && d <= 31))
-+					continue;
-+				st.regs[d] = {VK_UNKNOWN, 0};
- 			}
- 		}
- 	}
-@@ -836,6 +842,140 @@ static bool stepInstructionRiscv(AbsState &st, StringRef OpName,
- 	return false;
- }
- 
-+/**
-+ * stepInstructionSystemZ() - Tier-2 symbolic lifter for s390 64-bit (s390x / SystemZ)
-+ * @st: Abstract register/stack state updated in place.
-+ * @OpName: LLVM MC opcode name (e.g. "AGHI", "LAY", "STMG", "LMG", "LDGR").
-+ * @ctx: Disassembled instruction context.
-+ *
-+ * Models s390 64-bit (s390x / SystemZ) prologue, epilogue, register saves
-+ * (STG/STMG), restores (LG/LMG), frame-pointer setups, GPR<->FPR leaf register
-+ * spills (LDGR/LGDR), and stack clash probe loops (LAY r14/r15 / LGR r15, r14).
-+ *
-+ * Return: true if @OpName was modeled; false to trigger generic clobbering.
-+ */
-+static bool stepInstructionSystemZ(AbsState &st, StringRef OpName,
-+				   const InsnStepCtx &ctx)
-+{
-+	const MCInst &MI = ctx.MI;
-+
-+	auto evalBDX = [&](unsigned base_idx, unsigned disp_idx,
-+			   unsigned index_idx) -> SymVal {
-+		int base = ctx.regD(base_idx);
-+		int index = ctx.regD(index_idx);
-+		int64_t disp = (disp_idx < MI.getNumOperands() &&
-+				MI.getOperand(disp_idx).isImm())
-+				   ? MI.getOperand(disp_idx).getImm()
-+				   : 0;
-+
-+		if (base >= 0 && index >= 0)
-+			return addSymImm(addSymVals(ctx.getRegVal(st, base),
-+						    ctx.getRegVal(st, index)),
-+					 disp);
-+		if (base >= 0)
-+			return addSymImm(ctx.getRegVal(st, base), disp);
-+		if (index >= 0)
-+			return addSymImm(ctx.getRegVal(st, index), disp);
-+		return {VK_CONST, disp};
-+	};
-+
-+	if (OpName == "AGHI" || OpName == "AGFI") {
-+		int dst = ctx.regD(0);
-+		if (MI.getNumOperands() >= 3 && MI.getOperand(2).isImm()) {
-+			int src = ctx.regD(1);
-+			ctx.setRegVal(st, dst,
-+				      addSymImm(ctx.getRegVal(st, src),
-+						MI.getOperand(2).getImm()));
-+			return true;
-+		}
-+		if (MI.getNumOperands() >= 2 && MI.getOperand(1).isImm()) {
-+			ctx.setRegVal(st, dst,
-+				      addSymImm(ctx.getRegVal(st, dst),
-+						MI.getOperand(1).getImm()));
-+			return true;
-+		}
-+	}
-+	if (OpName == "LAY" || OpName == "LA") {
-+		if (MI.getNumOperands() >= 4) {
-+			int dst = ctx.regD(0);
-+			ctx.setRegVal(st, dst, evalBDX(1, 2, 3));
-+			return true;
-+		}
-+	}
-+	if (OpName == "LGR" || OpName == "LDGR" || OpName == "LGDR") {
-+		if (MI.getNumOperands() >= 2) {
-+			int dst = ctx.regD(0), src = ctx.regD(1);
-+			ctx.setRegVal(st, dst, ctx.getRegVal(st, src));
-+			return true;
-+		}
-+	}
-+	if (OpName == "STG") {
-+		if (MI.getNumOperands() >= 4) {
-+			int src = ctx.regD(0);
-+			SymVal addr = evalBDX(1, 2, 3);
-+			st.store(addr, ctx.getRegVal(st, src));
-+			return true;
-+		}
-+	}
-+	if (OpName == "LG") {
-+		if (MI.getNumOperands() >= 4) {
-+			int dst = ctx.regD(0);
-+			SymVal addr = evalBDX(1, 2, 3);
-+			ctx.setRegVal(st, dst, st.load(addr));
-+			return true;
-+		}
-+	}
-+	if (OpName == "STMG") {
-+		if (MI.getNumOperands() >= 4 && MI.getOperand(3).isImm()) {
-+			int rL = ctx.regD(0), rH = ctx.regD(1);
-+			int base = ctx.regD(2);
-+			int64_t disp = MI.getOperand(3).getImm();
-+			SymVal base_val = ctx.getRegVal(st, base);
-+			if (rL >= 0 && rH >= 0 && rL < 16 && rH < 16) {
-+				int cur = rL;
-+				int64_t off = disp;
-+				while (true) {
-+					st.store(addSymImm(base_val, off),
-+						 ctx.getRegVal(st, cur));
-+					off += 8;
-+					if (cur == rH)
-+						break;
-+					cur = (cur + 1) % 16;
-+				}
-+				return true;
-+			}
-+		}
-+	}
-+	if (OpName == "LMG") {
-+		if (MI.getNumOperands() >= 4 && MI.getOperand(3).isImm()) {
-+			int rL = ctx.regD(0), rH = ctx.regD(1);
-+			int base = ctx.regD(2);
-+			int64_t disp = MI.getOperand(3).getImm();
-+			SymVal base_val = ctx.getRegVal(st, base);
-+			if (rL >= 0 && rH >= 0 && rL < 16 && rH < 16) {
-+				int cur = rL;
-+				int64_t off = disp;
-+				while (true) {
-+					ctx.setRegVal(st, cur,
-+						      st.load(addSymImm(base_val, off)));
-+					off += 8;
-+					if (cur == rH)
-+						break;
-+					cur = (cur + 1) % 16;
-+				}
-+				return true;
-+			}
-+		}
-+	}
-+	/* The Linux syscall ABI only modifies the return value in %r2. */
-+	if (OpName == "SVC") {
-+		st.regs[2] = {VK_UNKNOWN, 0};
-+		return true;
-+	}
-+
-+	return false;
-+}
-+
- bool stepInstruction(AbsState &st, const MCInst &MI, StringRef OpName,
- 		     const MCInstrDesc &Desc, const MCRegisterInfo &MCRI,
- 		     const ArchSpec &AS, bool is_call, uint64_t NextPC,
-@@ -851,6 +991,8 @@ bool stepInstruction(AbsState &st, const MCInst &MI, StringRef OpName,
- 		handled = stepInstructionArm64(st, OpName, ctx);
- 	else if (AS.llvm_arch == Triple::riscv64)
- 		handled = stepInstructionRiscv(st, OpName, ctx);
-+	else if (AS.llvm_arch == Triple::systemz)
-+		handled = stepInstructionSystemZ(st, OpName, ctx);
- 
- 	if (!handled)
- 		clobberGenericDefs(st, MI, Desc, MCRI, AS, is_call);
-@@ -893,3 +1035,61 @@ void normalizeRiscvControlFlow(const MCInst &MI, StringRef OpName,
- 		is_call = true;
- 	}
- }
-+
-+/**
-+ * normalizeSystemZControlFlow() - Classify SystemZ SVC and mask-based branches
-+ */
-+void normalizeSystemZControlFlow(const MCInst &MI, StringRef OpName,
-+				 const MCInstrDesc &Desc,
-+				 bool &is_ret_or_ind_jump,
-+				 bool &is_uncond_branch, bool &is_cond_branch,
-+				 bool &is_barrier, bool &is_call)
-+{
-+	/*
-+	 * LLVM flags SVC as call, but the Linux syscall ABI preserves all
-+	 * registers except the return value in %r2 (see stepInstructionSystemZ).
-+	 */
-+	if (OpName == "SVC") {
-+		is_call = false;
-+		return;
-+	}
-+
-+	/*
-+	 * Conditional indirect branches/returns (e.g. BRAsmE/ber %r14, BAsmE)
-+	 * set isIndirectBranch() without isBarrier(); they fall through when
-+	 * not taken, so do not terminate the CFG walk.
-+	 */
-+	if (Desc.isIndirectBranch() && !Desc.isBarrier())
-+		is_ret_or_ind_jump = false;
-+
-+	/*
-+	 * bcr 15, %r0 (0x07 0xf0) decodes as BR with Reg == 0 and is a NOP.
-+	 */
-+	if (OpName == "BR" && MI.getNumOperands() >= 1 &&
-+	    MI.getOperand(0).isReg() && MI.getOperand(0).getReg() == 0) {
-+		is_ret_or_ind_jump = false;
-+		is_barrier = false;
-+		return;
-+	}
-+
-+	/*
-+	 * Handle mask-encoded BCR / BRC / BRCL opcodes directly if decoded.
-+	 */
-+	if ((OpName == "BCR" || OpName == "BCRAsm") &&
-+	    MI.getNumOperands() >= 2 && MI.getOperand(0).isImm() &&
-+	    MI.getOperand(1).isReg()) {
-+		int64_t m1 = MI.getOperand(0).getImm();
-+		bool r2_zero = MI.getOperand(1).getReg() == 0;
-+
-+		is_ret_or_ind_jump = (m1 == 15 && !r2_zero);
-+		is_barrier = is_ret_or_ind_jump;
-+	} else if ((OpName == "BRC" || OpName == "BRCAsm" ||
-+		    OpName == "BRCL" || OpName == "BRCLAsm") &&
-+		   MI.getNumOperands() >= 1 && MI.getOperand(0).isImm()) {
-+		int64_t m1 = MI.getOperand(0).getImm();
-+
-+		is_uncond_branch = (m1 == 15);
-+		is_cond_branch = (m1 > 0 && m1 < 15);
-+		is_barrier = (m1 == 15);
-+	}
-+}
-diff --git a/tools/unwind/verify_unwind.cpp b/tools/unwind/verify_unwind.cpp
-index 0cc8d364e5b7..0a7c869eb641 100644
---- a/tools/unwind/verify_unwind.cpp
-+++ b/tools/unwind/verify_unwind.cpp
-@@ -47,28 +47,33 @@ using namespace llvm::object;
-  * @Obj: Parsed LLVM ObjectFile under inspection.
-  * @Out: Output &struct ArchSpec populated on success.
-  *
-- * Return: true if @Obj targets a supported architecture (x86_64, aarch64, or
-- * riscv64); false otherwise.
-+ * Return: true if @Obj targets a supported architecture (x86_64, aarch64,
-+ * riscv64, or systemz); false otherwise.
-  */
- static bool getArchSpec(const ObjectFile &Obj, ArchSpec &Out)
- {
- 	auto A = Obj.getArch();
- 	if (A == Triple::x86_64) {
--		Out = {Triple::x86_64, "x86_64-unknown-linux-gnu", "",
-+		Out = {Triple::x86_64, "x86_64-unknown-linux-gnu", "", "",
- 		       {0, 8, 7, 6, 16}, 8, true};
- 		return true;
- 	}
- 	if (A == Triple::aarch64) {
--		Out = {Triple::aarch64, "aarch64-unknown-linux-gnu",
-+		Out = {Triple::aarch64, "aarch64-unknown-linux-gnu", "",
- 		       "+all", {0, 8, 31, 29, 30}, 0, false};
- 		return true;
- 	}
- 	if (A == Triple::riscv64) {
--		Out = {Triple::riscv64, "riscv64-unknown-linux-gnu",
-+		Out = {Triple::riscv64, "riscv64-unknown-linux-gnu", "",
- 		       "+m,+a,+f,+d,+c,+zicsr,+zifencei",
- 		       {0, 8, 2, 8, 1}, 0, false};
- 		return true;
- 	}
-+	if (A == Triple::systemz && Obj.is64Bit()) {
-+		Out = {Triple::systemz, "s390x-unknown-linux-gnu", "z17", "",
-+		       {-160, 8, 15, 11, 14}, 160, false};
-+		return true;
-+	}
- 	return false;
- }
- 
-@@ -726,7 +731,7 @@ static int verifyFile(const char *path, const VerifyOptions &opts)
- 	std::unique_ptr<MCAsmInfo> MAI(
- 		TheTarget->createMCAsmInfo(*MCRI, AS.triple_str, MCOpts));
- 	std::unique_ptr<MCSubtargetInfo> STI(
--		TheTarget->createMCSubtargetInfo(AS.triple_str, "",
-+		TheTarget->createMCSubtargetInfo(AS.triple_str, AS.cpu,
- 						 AS.features));
- 	std::unique_ptr<MCInstrInfo> MCII(TheTarget->createMCInstrInfo());
- 	if (!MAI || !STI || !MCII) {
-diff --git a/tools/unwind/verify_unwind.hpp b/tools/unwind/verify_unwind.hpp
-index 192d5487a28f..1927cb36ea6a 100644
---- a/tools/unwind/verify_unwind.hpp
-+++ b/tools/unwind/verify_unwind.hpp
-@@ -45,17 +45,23 @@ struct VerifyOptions {
-  * struct ArchSpec - Target architecture parameters for LLVM MC and kernel CFI
-  * @llvm_arch: LLVM Triple::ArchType identifier.
-  * @triple_str: Target triple passed to LLVM TargetRegistry / MCDisassembler.
-+ * @cpu: Subtarget CPU name passed to LLVM MC (e.g. "z17" on s390x, which
-+ *       decodes only instructions supported by the selected CPU level); empty
-+ *       for the generic CPU.
-  * @features: Subtarget feature string enabling ISA extensions in disassembly
-  *            (e.g. PAC/BTI on AArch64, compressed RVC on RISC-V).
-  * @karch: Kernel DWARF register mapping passed to kernel/unwind/dwarf_cfi.c.
-- * @entry_cfa_off: Byte offset from entry SP to caller's SP (8 on x86_64 where
-- *                 CALL pushes the 8-byte return address; 0 on arm64/riscv64).
-+ * @entry_cfa_off: Byte offset from entry SP to the CFA (8 on x86_64 where
-+ *                 CALL pushes the 8-byte return address; 160 on s390x, the
-+ *                 size of the caller-provided register save area; 0 on
-+ *                 arm64/riscv64).
-  * @ra_on_entry_stack: True if the return address starts at *(entry_SP + 0)
-  *                     rather than in @karch.ra_reg.
-  */
- struct ArchSpec {
- 	llvm::Triple::ArchType llvm_arch;
- 	const char *triple_str;
-+	const char *cpu;
- 	const char *features;
- 	dwarf_cfi_arch karch;
- 	int32_t entry_cfa_off;
+Interval 'perf stat' output (captured with mocked libnvme SMART log
+responses on /dev/nvme0):
+
+ $ perf stat -a -I 500 -e smart_temperature,smart_data_units_read,\
+   smart_data_units_written,smart_host_read_commands,\
+   smart_host_write_commands -- sleep 1
+ #           time             counts unit events
+      0.500432960                311 K    smart_temperature
+      0.500432960         36,864,000 B    smart_data_units_read
+      0.500432960         12,288,000 B    smart_data_units_written
+      0.500432960                900      smart_host_read_commands
+      0.500432960                270      smart_host_write_commands
+      1.001068028                311 K    smart_temperature
+      1.001068028         36,864,000 B    smart_data_units_read
+      1.001068028         12,288,000 B    smart_data_units_written
+      1.001068028                900      smart_host_read_commands
+      1.001068028                270      smart_host_write_commands
+
+Changes in v5:
+- Address Sashiko feedback on v4 across all three patches:
+  - Build / feature detection: move libnvme to FEATURE_TESTS_EXTRA +
+    FEATURE_DUMP_EXTRA (preserving test-all.bin fast path), use
+    --static-aware $(PKG_CONFIG) in tools/build/feature/Makefile and
+    tools/perf/Makefile.config, include <stddef.h> and probe libnvme
+    1.4+ FDP/ZNS APIs in test-libnvme.c, and wire libnvme/NO_LIBNVME
+    into builtin-check.c, Documentation/perf-check.txt, Makefile.perf,
+    tests/make, and scripts/install-build-deps.sh.
+  - Fix Endurance Group data_units_read, data_units_written, and
+    media_units_written scale back to 512000B (1000s of 512-byte units)
+    matching NVMe log page 09h and nvmet_execute_get_log_page_endgrp().
+  - Check evsel__is_retire_lat() before evsel__is_nvme() in
+    evsel__read_counter() and NULL-guard evsel->core.fd in
+    evsel__nvme_pmu_read() to avoid crashing on :R modifiers.
+  - Set pmu.is_uncore = true and evsel->core.system_wide = true for NVMe
+    events (and use counter->core.threads in builtin-stat.c's
+    read_counter_cpu()), fixing -C event drops, -p multi-thread count
+    inflation, and per-thread FD/ioctl fan-out; handle EMFILE with
+    rlimit__increase_nofile().
+  - Implement enable/disable snapshotting and monotonic accumulated
+    state in evsel->nvme.state (handling --delay, --control,
+    enable_on_exec, disable read errors, <not counted> when never
+    enabled, and controller counter resets without interval underflow).
+  - Auto-discover the controller's ZNS namespace ID (NVME_CSI_ZNS)
+    instead of querying namespace-scoped ZNS log page 0xBF with
+    NVME_NSID_ALL.
+  - Remove #include <libnvme.h> from nvme_pmu.h, skip non-matching NVMe
+    PMUs in perf list before Admin ioctl probing (via skip_pmu
+    callback), leave events visible when probing fails with
+    -EACCES/-EPERM, propagate broken NVMe group leader failures, skip
+    evsel__fallback() for NVMe PMUs, and share short-window log-page
+    snapshots across sibling events.
+  - Update unit tests for 512000B endurance scaling, REFCNT_CHECKING=1,
+    CPU/thread scoping, NULL core.fd reads, never-enabled reads, disable
+    error propagation, evsel__fallback(), and broken group leaders.
+
+Changes in v4:
+https://lore.kernel.org/linux-perf-users/20261214215445.1896086-1-irogers@google.com/
+- Rebase cleanly onto perf-tools-next (resolving context drift in
+  tools/perf/tests/Build).
+- Address Sashiko feedback on v3:
+  - Handle evsel__is_nvme() in evsel__enable*()/evsel__disable*() so
+    PERF_EVENT_IOC_ENABLE/DISABLE ioctls are not issued on /dev/nvmeX
+    fds, and avoid treating NVMe fds as perf_event_open group leaders or
+    setting PERF_FORMAT_GROUP on non-NVMe members in mixed groups.
+  - Preserve errno across all error paths in evsel__nvme_pmu_open() and
+    avoid setting threads->err_thread on controller-wide errors.
+  - Provide TEST_CASE_REASON("not compiled in") / TEST_SKIP stub test
+    cases when built without libnvme, and add unit test coverage for
+    open error handling, enable/disable, and mixed groups.
+
+Changes in v3:
+https://lore.kernel.org/linux-perf-users/20261113191234.2509964-1-irogers@google.com/
+- Remove accidental internal tracking tags from commit messages
+  (Christoph Hellwig).
+- Document use cases and include actual 'perf list' and 'perf stat'
+  example output in the cover letter and Patch 2 commit message, and
+  document NVMe events in Documentation/perf-list.txt (Christoph
+  Hellwig, Namhyung Kim).
+- Rely on $(FEATURE_CHECK_LDFLAGS-libnvme) from pkg-config when building
+  test-libnvme.bin instead of hardcoding -lnvme, and add test-libnvme.bin
+  to FILES in tools/build/feature/Makefile.
+- Report smart_temperature in native Kelvins ('1K') to avoid unsigned
+  uint64_t underflow on sub-zero Celsius or 0 K readings; metrics can
+  convert Kelvin to Celsius.
+- Support advertised 'config=0x...' raw encodings, 'event=<name>', and
+  standard event qualifiers ('name=', 'metric-id=', 'cpu='), and guard
+  NULL term->config when formatting parse errors.
+- Check xyarray__new() allocation failure (-ENOMEM), propagate initial
+  log read errors (-EPERM / -EOPNOTSUPP) in evsel__nvme_pmu_open(), and
+  bound incremental open error unwind by start_cpu_map_idx.
+- Use an aligned union of NVMe log structures in nvme_pmu__read_val(),
+  use valid Endurance Group ID 1 (0 is reserved in NVMe) for Endurance
+  Group and FDP logs, wire up perf_pmus__find_by_type() for NVMe PMU
+  types, and propagate nvme_pmu__check_alias() errors in
+  perf_pmu__check_alias().
+- Expand unit tests to cover alias PMUs, 'event=', 'config=0x...',
+  'name=' qualifiers, unit/scale checks, and invalid term rejection.
+
+Changes in v2:
+https://lore.kernel.org/linux-perf-users/20260609165726.786694-1-irogers@google.com/
+- Include test-libnvme.c in test-all.c and add libnvme to
+  FEATURE_PKG_CONFIG.
+- Use get_unaligned_le*() helpers when reading NVMe log fields.
+- Move baseline initial_values xyarray from tool-owned evsel->priv into
+  struct evsel's tool union (evsel->nvme.initial_values) and free it in
+  evsel__exit().
+
+v1:
+https://lore.kernel.org/linux-perf-users/20260609070348.541964-1-irogers@google.com/
+
+Ian Rogers (3):
+  perf build: Add libnvme feature detection
+  perf pmu: Implement tool-provided NVMe PMU
+  perf tests: Add NVMe PMU event parsing test
+
+ tools/build/Makefile.feature             |    2 +
+ tools/build/feature/Makefile             |    4 +
+ tools/build/feature/test-libnvme.c       |   24 +
+ tools/perf/Documentation/perf-check.txt  |    1 +
+ tools/perf/Documentation/perf-list.txt   |   10 +-
+ tools/perf/Makefile.config               |   16 +-
+ tools/perf/Makefile.perf                 |    2 +
+ tools/perf/builtin-check.c               |    1 +
+ tools/perf/builtin-list.c                |   22 +
+ tools/perf/builtin-stat.c                |   11 +-
+ tools/perf/scripts/install-build-deps.sh |    6 +
+ tools/perf/tests/Build                   |    1 +
+ tools/perf/tests/builtin-test.c          |    1 +
+ tools/perf/tests/make                    |    4 +-
+ tools/perf/tests/nvme_pmu.c              |  596 ++++++++++++
+ tools/perf/tests/tests.h                 |    1 +
+ tools/perf/util/Build                    |    1 +
+ tools/perf/util/evsel.c                  |   44 +-
+ tools/perf/util/evsel.h                  |    4 +
+ tools/perf/util/nvme_pmu.c               | 1069 ++++++++++++++++++++++
+ tools/perf/util/nvme_pmu.h               |  161 ++++
+ tools/perf/util/parse-events.c           |   12 +-
+ tools/perf/util/pmu.c                    |   17 +
+ tools/perf/util/pmu.h                    |    8 +-
+ tools/perf/util/pmus.c                   |   31 +-
+ tools/perf/util/pmus.h                   |    1 +
+ tools/perf/util/print-events.h           |    2 +
+ 27 files changed, 2030 insertions(+), 22 deletions(-)
+ create mode 100644 tools/build/feature/test-libnvme.c
+ create mode 100644 tools/perf/tests/nvme_pmu.c
+ create mode 100644 tools/perf/util/nvme_pmu.c
+ create mode 100644 tools/perf/util/nvme_pmu.h
+
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
