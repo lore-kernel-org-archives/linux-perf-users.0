@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272987;
-	b=aYTwZkFZeJltz9/NJa1vgBkwKHNv6gvVlyuzUILWYoP5Nj6JWgb2STMdtyweEFIQ5Q9W
-	 DCUG74ps0dV4TEQlgR6s6piANQ+YUjbe0wj7Ma36JkoLCHBeAf+tRvGg2IWxq1fQFQVFW
-	 OGozftnCTbr9nADWmVHHc9QPn9o/svfm3EBWukd5sZ2Gl+70lipPfGJBGthGVyzxDVIJ9
-	 8JBI4y0hrtcnooXomYWeJLUbHSQqUgGzgWSZz/XA8xMm5l2Ufp1fOUNl9tVSbD04FHQsW
-	 oTXMTkq66vAYlllnrdsV73aQdj67Lygz0l1ciB7GJNo7eT+o4t9cORIfHCZYZzo7KEA==
+	t=1797272988;
+	b=Cui2AGQkYzocJ4aaZLAIUdXG4QOqLCpLauRGYtB1z6EYKtH/o7VR2eq6+7uwHTp7/VYn
+	 ABPsU8JWPncjFAFO7s9hohN/BUffz3xqUIUBTGiqTOrx/7EX52HMZb87vCLu7araL2t2g
+	 nYndvGS3ckG6oKI1GwrcFbSEAqaNHXxEBBRcyDIa+9GmaCW6egeKQ6QFf+hQTo2Ra6IHC
+	 vsehwrgNvcufbFrWrQE6+DUn/a69MYmjM0pLnj61JyG9e23tcLKMHGkaI5cEXwvBRifCI
+	 2qnAw3AnsBr8dN+rBlKfeVYG8uWp2rKRY8pHmbVdsMCrq9X0+dP8HPTwoKfigBv6ZGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272987;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272988;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=3AS1cog1MBz7/lZAsjd8gnSoWYYs6C2yTjpChYWscRQ=;
-	b=dXmfv/LcK5d6uPj24TsTJDUscgm0KM7U0JAx/l2xincMzrIv1wGJpFZ4xfL2l2Z6W25x
-	 YZwqI+aiShG74VfQCu1h36NXQ52Utb6eIhSklyNRq/2LNHwi8Kprs64r51FmZsXWUEEV4
-	 ZuM9c3I1qlYDK8kW/w5XeOj5eLdZTHx7a+1VOoeV4sf7o1f7FugfYXdM5OUtiJRXSU1Q+
-	 /FGNXPGvZBEQjGhu8mm9aFSL20gGSPfW0Qv1pFkH8pz9AlkqFcI7WXV1dsINTtGieuaNA
-	 RRhpU1vHhG8xtMtVxts1RMl7DFkQYzfSdMGhIUa7wQt9+FYc2tmV7b9qd2c/8Az3eTw==
+	bh=k+i4eHJc7kZZrLo1e210267OB3V2Q3v3URDtA2waE08=;
+	b=0C9hlj05em9dvY6clsZvLt7AiuL6pBPhauQ+SGVbNfLY5IXjry6huN3X5g6hMD/6r7S9
+	 acGoR5gKmP4/y4qrstEKUBbp2G5bevDmHSSNi2nachADPsLSmeu/TzWZQ7wgS3ZHbFn12
+	 G9ioSvthAF0NrZAs+OWQJ5++IP8XigaT2RTtXlEOVt4TFbgjysifXXQczqEGG8e/88nZo
+	 UN5/7tOkbgFsj/CnRw5UVx/8GkCPvExbp5qcsSqwriZJ94b6UCiCOjUp2HLHOxxjcJ6Cz
+	 awTDzwUuvyK/PDOX8hHpNGOIQvhybExv+L6Gal0NPGf3ggyuOgn2ONPsOKhoTeIRCNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AGxy5zRX;
-	arc=none smtp.remote-ip=209.85.167.199
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cyLuR9hX;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A29606A33F
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 18:29:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69A29606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 289FB606A68C
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 18:29:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 289FB606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AGxy5zRX
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4ea2c058e67so4906564b6e.1
-        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 10:29:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cyLuR9hX
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386c3309469so6976126eec.0
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 10:29:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797272985; x=1797877785; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797272987; x=1797877787; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3AS1cog1MBz7/lZAsjd8gnSoWYYs6C2yTjpChYWscRQ=;
-        b=AGxy5zRXZM+gmCb7bpfHXLccPhV2WtlgFgtEQeLk6vZ7ItVJHolvoQqN+uFYJGmK80
-         Nq10B6SQTw+QNxAiRyCNcR+BoBFWQzSUVx7I0xBpcCRVlTg2iFxMIkFGHljZPwaqDvW6
-         fIWt8OwqaKYHCq268two/li5HouvB6MSolWdtzhXbhnh61rScJF7pHlrkQhHHfbJBwdQ
-         nMsPrpwR/OLe4yX8f6Z9tPTX9XKHAyZ6bcVPeTZK0jdHcC/NAg3PPFyiLc4hyv6YEAqh
-         SdpQwz+lPeKtufwD6QhIEnFNnkUPsO4lhjeg2HStLUJjwJ4xpF2gxtu2HUogF3Xq6OY7
-         /vig==
+        bh=k+i4eHJc7kZZrLo1e210267OB3V2Q3v3URDtA2waE08=;
+        b=cyLuR9hXkcyuTV5p3NOB1npnRWMAQ23whtRn+gfe2QzTGvbuLXpGkbBYupuHVyewZh
+         5eJ2zYqsaXxfqXZUpldqNKG8aJkJgXwYjIBih7T6zYoGcM3QlXSTBLLS64EGpGI6peTs
+         blEL/Jybjh0WywspeBhIiJOi3tZxQYD9ME3gYC8gju/0EJgzsO/5I3gDU0gXKpdgTBKz
+         mY3h49DlMVzPFgDivow5au/5OLU0oC6P1EkdsZ1OJbMVImskZOstQkVK9MY3231YFTdH
+         cgYQKvSBdB6i0m0d8/eqwBEUmtdE8CBUNrLu4+0fDk8t1Qbqn7uN5Ih0DOI9tglt+qtx
+         /w2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272985; x=1797877785;
+        d=1e100.net; s=20260707; t=1797272987; x=1797877787;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3AS1cog1MBz7/lZAsjd8gnSoWYYs6C2yTjpChYWscRQ=;
-        b=qzuAVZYVP8W4otCuMQtJCMAduSNCWX8OQAYPkBVSH7FJRbIMYu2crV+8dOga3RGRY1
-         sOASYH2S4PC+uuSS25NcBwib9usMV79de3h8inSu0qaBfNMJJ+3eg3psmAUqXbNlrST/
-         paa1Mmlc+NoAgBcBAfPkfeJgDQbIH+g3ueKZ3pjV0oc08nWHnzcSfQ+QiuVOqTnBKqgb
-         uerPmS0i8zL0oY75axfHZ8EKWXybl6Wysdd7oXmP6eCzuGijrtkczAiagNv4FPxfzVBt
-         ZRR5Iy/oFDIB7QkxCo6+KLo8EzZaLCCbWEcCLQPBNcFED+huSJZ6b14MGTtdroKdMYM+
-         OnxQ==
-X-Gm-Message-State: APuU4Z/iuzmyxWBMw5Syfp7Xhl7uUZH1I3Xba95ogDZ0WLlpA+IKJuKK
-	4cFQ+jHiBOFxYseczbDb5ciMiu4hk7zVHUoLF7nLy44ULatnuhqxRDhpuAAwNT8lachD0URxeD1
-	PdJon/3VFMQ==
-X-Received: from oicuj16-n1.prod.google.com ([2002:a05:6809:22d0:10b0:57e:8f1c:d9c])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:c168:b0:4f6:5279:5c75
- with SMTP id 5614622812f47-57fedcd9d3cmr8122482b6e.28.1797272985043; Mon, 14
- Dec 2026 10:29:45 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:29:13 -0800
+        bh=k+i4eHJc7kZZrLo1e210267OB3V2Q3v3URDtA2waE08=;
+        b=lyxR3hwibYZjrAGKE7FSR/xDn9IgOcNsLTqt0HaTzBWoibwMnUo7bP299u7NYA78mc
+         zQt6pEWRujHpAjOrd8rEiWf8ajY4rFb7Rvnh8TF7Hv3lNQHrBMd54xZcooVHaDCo77Ol
+         UYlzkMiEFjHQdd76ZtGh2XhpRNAR+U2Hx/67juyh66gUEJoE7rvGOA/oAebkpImBYfkv
+         56pJ4MoTVPx4rPkYuqr57EjweGmLdTka04po/pX9HPVFQKViogeYCwTtA81aMlQcuzoP
+         D/22j0VcpTRPEeV7A6NboGDoLvpBuUfB+le5Gp5KfwPKmXvT5WrtlBrPe9g5FqTXseV9
+         VfaA==
+X-Gm-Message-State: AB4q+uEN4/WVQmeQL/AXs0NVpHfyv9lGywJKLZy1HDDs3MjeyvDXzwSJ
+	7khwif3C2rhEfzRDA1rn4dVOacJvljgQgTNMEMl03TovsF3RWvVGXENa0KurlH+ahqaWgF7gB06
+	RKeKyL9YCcA==
+X-Received: from dybpn10.prod.google.com ([2002:a05:7301:438a:b0:369:fbca:f649])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:188b:b0:386:959c:11ac
+ with SMTP id 5a478bee46e88-389f63158d3mr9098980eec.6.1797272986906; Mon, 14
+ Dec 2026 10:29:46 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:29:14 -0800
 In-Reply-To: <20261214182919.602130-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -79,8 +79,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261214182919.602130-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214182919.602130-10-irogers@google.com>
-Subject: [PATCH v13 09/15] perf test symbols: Add symbol and DSO shrinking tests
+Message-ID: <20261214182919.602130-11-irogers@google.com>
+Subject: [PATCH v13 10/15] perf session: Add dso__session() and session-scoped
+ allocation wrappers
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -90,616 +91,333 @@ Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Extend tools/perf/tests/symbols.c with unit tests exercising symbol
-table shrinking, DSO shrinking, and unreferenced DSO eviction:
-- Verify dso__shrink() on a referenced DSO reclaims auxiliary data
-  (symbols_by_name, open DSO data fds, cached pages) while keeping the
-  symbol table intact and preserving existing struct symbol pointers.
-- Verify dso__next_symbol_by_name() transparently rebuilds
-  symbols_by_name after shrinking.
-- Verify dso__shrink() on an unreferenced (refcnt == 1) reloadable DSO
-  deletes unannotated symbols and transparently reloads them on demand,
-  including when lazy symbol loading is enabled.
-- Verify dso__shrink() preserves annotated symbols and inline/srcline
-  teardown ordering, and verify dso__try_evict() evicts eligible
-  unreferenced DSOs while retaining hit, kernel, and build-id DSOs.
+Add explicit session-scoped memory allocation wrappers and a coordinated
+shrink helper:
+- perf_session__try_shrink(session)
+- perf_session__malloc(session, size)
+- perf_session__zalloc(session, size)
+- perf_session__calloc(session, nmemb, size)
+- perf_session__realloc(session, ptr, size)
+- perf_session__strdup(session, s)
+
+When an allocation fails and returns NULL, if a non-NULL struct
+perf_session is provided, perf_session__try_shrink() invokes
+machines__shrink() to evict unreferenced symbols, DSOs, and cached
+debuginfo across the session's machines and retries the allocation once.
+This avoids the thrashing overhead of periodic heuristic shrinking while
+allowing perf to recover from memory exhaustion.
+
+Serialize and coalesce concurrent OOM shrink attempts per session using
+machines->shrink_lock and a generation counter (shrink_gen /
+shrink_freed_gen) so waiting threads reuse a concurrent shrink's outcome
+instead of repeating scans over already-shrunk DSOs or skipping their
+allocation retry. Guard against same-thread recursion via a thread-local
+flag, and document the unlocked-caller precondition shared with
+perf_session__shrink() (callers must not hold machines->lock for write,
+dsos->lock, dso__lock(), dso__cache_lock(), or symbols->lock; callers
+holding machines->lock for read are safe via down_read_trylock()).
+
+Also plumb a back-pointer from struct dsos to its owning struct machine
+so machine__session(machine) and dso__session(dso) can resolve the
+active perf_session.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/tests/symbols.c | 538 +++++++++++++++++++++++++++++++++++++
- 1 file changed, 538 insertions(+)
+ tools/perf/util/dso.c     |   7 +++
+ tools/perf/util/dso.h     |   2 +
+ tools/perf/util/dsos.c    |   1 +
+ tools/perf/util/dsos.h    |   1 +
+ tools/perf/util/machine.c |   5 ++
+ tools/perf/util/machine.h |   9 +++
+ tools/perf/util/session.c | 115 ++++++++++++++++++++++++++++++++++++++
+ tools/perf/util/session.h |  20 +++++++
+ 8 files changed, 160 insertions(+)
 
-diff --git a/tools/perf/tests/symbols.c b/tools/perf/tests/symbols.c
-index dfda71fc8a70..2b28851f0aeb 100644
---- a/tools/perf/tests/symbols.c
-+++ b/tools/perf/tests/symbols.c
-@@ -1,20 +1,31 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <linux/compiler.h>
-+#include <linux/list.h>
- #include <linux/string.h>
-+#include <linux/zalloc.h>
- #include <sys/mman.h>
- #include <elf.h>
-+#include <errno.h>
- #include <inttypes.h>
- #include <limits.h>
-+#include <stdbool.h>
-+#include <stddef.h>
-+#include <stdio.h>
- #include <stdlib.h>
-+#include <string.h>
- #include <unistd.h>
-+#include "annotate.h"
- #include "debug.h"
- #include "dso.h"
- #include "env.h"
- #include "machine.h"
-+#include "srcline.h"
- #include "thread.h"
- #include "symbol.h"
- #include "map.h"
-+#include "map_symbol.h"
- #include "util.h"
-+#include "vdso.h"
- #include "tests.h"
- 
- struct test_info {
-@@ -182,6 +193,511 @@ static int process_subdivided_dso(struct machine *machine, struct dso *dso)
- 	return ret < 0 ? TEST_FAIL : TEST_OK;
+diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+index e5b4b6261074..9c4a7ed62727 100644
+--- a/tools/perf/util/dso.c
++++ b/tools/perf/util/dso.c
+@@ -1976,6 +1976,13 @@ void dso__delete(struct dso *dso)
+ 	__dso__delete(dso, /*close_data=*/true, /*unannotated=*/false);
  }
  
-+static int noop_visit_cb(struct symbol *sym __maybe_unused, void *data __maybe_unused)
++struct perf_session *dso__session(const struct dso *dso)
 +{
-+	return 0;
++	struct dsos *dsos = dso ? RC_CHK_ACCESS(dso)->dsos : NULL;
++
++	return dsos ? machine__session(dsos->machine) : NULL;
 +}
 +
-+static int test_symbols_shrink(void)
-+	__context_unsafe(/* single-threaded white-box test */)
+ bool dso__can_shrink_symbols(const struct dso *dso)
+ {
+ 	const char *name;
+diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
+index 8dff6b05a3bd..3940bcafe99d 100644
+--- a/tools/perf/util/dso.h
++++ b/tools/perf/util/dso.h
+@@ -20,6 +20,7 @@
+ struct machine;
+ struct map;
+ struct perf_env;
++struct perf_session;
+ 
+ #define DSO__NAME_KALLSYMS	"[kernel.kallsyms]"
+ #define DSO__NAME_KCORE		"[kernel.kcore]"
+@@ -859,6 +860,7 @@ static inline refcount_t *dso__refcnt(struct dso *dso)
+ bool dso__can_shrink_symbols(const struct dso *dso);
+ bool dso__try_evict(struct dso *dso);
+ size_t dso__shrink(struct dso *dso);
++struct perf_session *dso__session(const struct dso *dso);
+ 
+ char *dso__filename_with_chroot(const struct dso *dso, const char *filename);
+ 
+diff --git a/tools/perf/util/dsos.c b/tools/perf/util/dsos.c
+index 5f49e581be21..dd347d67988b 100644
+--- a/tools/perf/util/dsos.c
++++ b/tools/perf/util/dsos.c
+@@ -16,6 +16,7 @@ void dsos__init(struct dsos *dsos)
+ {
+ 	init_rwsem(&dsos->lock);
+ 
++	dsos->machine = NULL;
+ 	dsos->cnt = 0;
+ 	dsos->allocated = 0;
+ 	dsos->dsos = NULL;
+diff --git a/tools/perf/util/dsos.h b/tools/perf/util/dsos.h
+index 9f676eda2848..1c6c1062d924 100644
+--- a/tools/perf/util/dsos.h
++++ b/tools/perf/util/dsos.h
+@@ -20,6 +20,7 @@ struct machine;
+  */
+ struct dsos {
+ 	struct rw_semaphore lock;
++	struct machine *machine;
+ 	struct dso **dsos __pt_guarded_by(&lock) __guarded_by(&lock);
+ 	unsigned int cnt __guarded_by(&lock);
+ 	unsigned int allocated __guarded_by(&lock);
+diff --git a/tools/perf/util/machine.c b/tools/perf/util/machine.c
+index 50667f110d9f..23c924be7587 100644
+--- a/tools/perf/util/machine.c
++++ b/tools/perf/util/machine.c
+@@ -85,6 +85,7 @@ int machine__init(struct machine *machine, const char *root_dir, pid_t pid)
+ 	memset(machine, 0, sizeof(*machine));
+ 	RB_CLEAR_NODE(&machine->rb_node);
+ 	dsos__init(&machine->dsos);
++	machine->dsos.machine = machine;
+ 	threads__init(&machine->threads);
+ 
+ 	machine->kmaps = maps__new(machine);
+@@ -243,6 +244,9 @@ int machines__init(struct machines *machines, struct perf_session *session)
+ 	int err = machine__init(&machines->host, "", HOST_KERNEL_ID);
+ 
+ 	init_rwsem(&machines->lock);
++	mutex_init(&machines->shrink_lock);
++	atomic_init(&machines->shrink_gen, 0);
++	machines->shrink_freed_gen = 0;
+ 	machines->session = session;
+ 	machines->host.machines = machines;
+ 	machines->guests = RB_ROOT_CACHED;
+@@ -253,6 +257,7 @@ void machines__exit(struct machines *machines)
+ {
+ 	machine__exit(&machines->host);
+ 	/* XXX exit guest */
++	mutex_destroy(&machines->shrink_lock);
+ 	exit_rwsem(&machines->lock);
+ }
+ 
+diff --git a/tools/perf/util/machine.h b/tools/perf/util/machine.h
+index b42c363723c9..dd57b32464cd 100644
+--- a/tools/perf/util/machine.h
++++ b/tools/perf/util/machine.h
+@@ -2,6 +2,7 @@
+ #ifndef __PERF_MACHINE_H
+ #define __PERF_MACHINE_H
+ 
++#include <stdatomic.h>
+ #include <sys/types.h>
+ #include <linux/compiler-context-analysis.h>
+ #include <linux/rbtree.h>
+@@ -153,6 +154,9 @@ struct machines {
+ 	/** @session: back link to owning session if there is one. */
+ 	struct perf_session *session;
+ 	struct rw_semaphore lock;
++	struct mutex shrink_lock;
++	atomic_ulong shrink_gen;
++	unsigned long shrink_freed_gen __guarded_by(&shrink_lock);
+ 	struct machine host;
+ 	struct rb_root_cached guests __guarded_by(&lock);
+ };
+@@ -165,6 +169,11 @@ static inline struct perf_session *machines__session(struct machines *machines)
+ 	return machines->session;
+ }
+ 
++static inline struct perf_session *machine__session(const struct machine *machine)
 +{
-+	struct symbols symbols;
-+	struct symbol *sym1, *sym2, *sym3;
-+	int ret = TEST_FAIL;
-+
-+	symbols__init(&symbols);
-+
-+	sym1 = symbol__new(0x100, 0x50, STB_GLOBAL, STT_FUNC, "sym1");
-+	sym2 = symbol__new(0x200, 0x50, STB_GLOBAL, STT_FUNC, "sym2");
-+	sym3 = symbol__new(0x300, 0x50, STB_GLOBAL, STT_FUNC, "sym3");
-+	if (!sym1 || !sym2 || !sym3) {
-+		symbol__delete(sym1);
-+		symbol__delete(sym2);
-+		symbol__delete(sym3);
-+		goto out;
-+	}
-+
-+	symbols__insert(&symbols, sym1);
-+	symbols__insert(&symbols, sym2);
-+	symbols__insert(&symbols, sym3);
-+	symbols__visit_by_name(&symbols, noop_visit_cb, NULL);
-+	if (!symbols.symbols_by_name || symbols.allocated <= symbols.cnt) {
-+		pr_debug("Expected populated symbols_by_name and excess capacity!\n");
-+		goto out;
-+	}
-+
-+	/*
-+	 * First shrink: reclaims symbols_by_name and trims excess capacity in
-+	 * symbols.symbols while keeping all 3 symbols intact.
-+	 */
-+	if (symbols__shrink(&symbols) != 2 || symbols.cnt != 3 ||
-+	    symbols.allocated != 3 || symbols.symbols_by_name != NULL) {
-+		pr_debug("First symbols__shrink failed (cnt=%u, allocated=%u)!\n",
-+			 symbols.cnt, symbols.allocated);
-+		goto out;
-+	}
-+
-+	/*
-+	 * Second shrink with no symbols_by_name and no excess capacity is a no-op.
-+	 */
-+	if (symbols__shrink(&symbols) != 0 || symbols.cnt != 3) {
-+		pr_debug("Second symbols__shrink failed (cnt=%u)!\n", symbols.cnt);
-+		goto out;
-+	}
-+
-+	/*
-+	 * Verify symbols__try_delete_unannotated() skips deletion when any
-+	 * symbol has an entry in the annotations hashmap and deletes all
-+	 * symbols once unannotated.
-+	 */
-+	if (!symbol__annotation(sym1) || !symbol__annotated(sym1)) {
-+		pr_debug("symbol__annotation(sym1) failed!\n");
-+		goto out;
-+	}
-+	if (symbols__try_delete_unannotated(&symbols, NULL, NULL) || symbols.cnt != 3) {
-+		pr_debug("symbols__try_delete_unannotated deleted annotated table!\n");
-+		goto out;
-+	}
-+	symbol__annotation_delete(sym1);
-+	if (symbol__annotated(sym1) ||
-+	    !symbols__try_delete_unannotated(&symbols, NULL, NULL) ||
-+	    symbols.cnt != 0) {
-+		pr_debug("symbols__try_delete_unannotated failed after clearing annotation!\n");
-+		goto out;
-+	}
-+
-+	ret = TEST_OK;
-+out:
-+	symbols__exit(&symbols);
-+	return ret;
++	return machine && machine->machines ? machine->machines->session : NULL;
 +}
 +
-+static int test_dsos_shrink(void)
-+	__context_unsafe(/* single-threaded white-box test */)
+ void machines__process_guests(struct machines *machines,
+ 			      machine__process_t process, void *data);
+ 
+diff --git a/tools/perf/util/session.c b/tools/perf/util/session.c
+index 3af3e1196340..a196730ed1d5 100644
+--- a/tools/perf/util/session.c
++++ b/tools/perf/util/session.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0
+ #include <stdio.h>
+ #include <stdlib.h>
++#include <stdatomic.h>
+ #include <stdbool.h>
+ #include <string.h>
+ #include <assert.h>
+@@ -4279,3 +4280,117 @@ size_t perf_session__shrink(struct perf_session *session)
+ 
+ 	return machines__shrink(&session->machines);
+ }
++
++static __thread bool perf_session__in_shrink;
++
++unsigned long perf_session__shrink_gen(struct perf_session *session)
 +{
-+	struct dsos dsos;
-+	struct dso *dso1 = NULL, *dso2 = NULL, *vdso = NULL;
-+	struct dso *hit_dso = NULL, *kern_dso = NULL, *bid_dso = NULL, *ann_dso = NULL;
-+	struct symbol *ann_sym = NULL;
-+	int ret = TEST_FAIL;
-+
-+	dsos__init(&dsos);
-+
-+	dso1 = dsos__findnew_id(&dsos, "/tmp/perf_test_dso1", NULL);
-+	dso2 = dsos__findnew_id(&dsos, "/tmp/perf_test_dso2", NULL);
-+	vdso = dsos__findnew_id(&dsos, DSO__NAME_VDSO, NULL);
-+	hit_dso = dsos__findnew_id(&dsos, "/tmp/perf_test_dso_hit", NULL);
-+	kern_dso = dsos__findnew_id(&dsos, "/tmp/perf_test_dso_kern", NULL);
-+	bid_dso = dsos__findnew_id(&dsos, "/tmp/perf_test_dso_bid", NULL);
-+	ann_dso = dsos__findnew_id(&dsos, "/tmp/perf_test_dso_ann", NULL);
-+	if (!dso1 || !dso2 || !vdso || !hit_dso || !kern_dso || !bid_dso || !ann_dso)
-+		goto out_put_all;
-+
-+	dso__set_hit(hit_dso);
-+	dso__set_kernel(kern_dso, DSO_SPACE__KERNEL);
-+	dso__set_header_build_id(bid_dso, true);
-+
-+	dso__set_binary_type(ann_dso, DSO_BINARY_TYPE__SYSTEM_PATH_DSO);
-+	dso__set_symtab_type(ann_dso, DSO_BINARY_TYPE__SYSTEM_PATH_DSO);
-+	dso__set_loaded(ann_dso);
-+	ann_sym = symbol__new(0x1000, 0x100, STB_GLOBAL, STT_FUNC, "ann_sym");
-+	if (!ann_sym || !symbol__annotation(ann_sym)) {
-+		symbol__delete(ann_sym);
-+		goto out_put_all;
-+	}
-+	symbols__insert(dso__symbols(ann_dso), ann_sym);
-+
-+	/*
-+	 * Keep the caller's active reference on dso1; drop caller references on
-+	 * all other DSOs so only dsos holds them (refcnt == 1).
-+	 */
-+	dso__zput(dso2);
-+	dso__zput(vdso);
-+	dso__zput(hit_dso);
-+	dso__zput(kern_dso);
-+	dso__zput(bid_dso);
-+	dso__zput(ann_dso);
-+
-+	/*
-+	 * First shrink: dso2 has refcnt == 1 and no symbols, so it is evicted;
-+	 * dso1 (refcnt == 2), vdso, hit, kernel, header_build_id, and ann_dso
-+	 * (annotated symbol preserved by dso__shrink()) are all retained.
-+	 */
-+	if (dsos__shrink(&dsos) < 1 || dsos.cnt != 6) {
-+		pr_debug("First dsos__shrink failed (cnt=%u)!\n", dsos.cnt);
-+		goto out_put_all;
-+	}
-+
-+	ann_dso = dsos__find(&dsos, "/tmp/perf_test_dso_ann", false);
-+	if (!ann_dso || !dso__has_symbols(ann_dso) || !dso__loaded(ann_dso)) {
-+		pr_debug("dso__shrink did not preserve annotated DSO symbols!\n");
-+		goto out_put_all;
-+	}
-+
-+	/* Drop annotation and remaining caller references; both dso1 and ann_dso must evict. */
-+	symbol__annotation_delete(ann_sym);
-+	dso__zput(ann_dso);
-+	dso__zput(dso1);
-+
-+	if (dsos__shrink(&dsos) < 2 || dsos.cnt != 4) {
-+		pr_debug("Second dsos__shrink failed (cnt=%u)!\n", dsos.cnt);
-+		goto out_put_all;
-+	}
-+	vdso = dsos__find(&dsos, DSO__NAME_VDSO, false);
-+	hit_dso = dsos__find(&dsos, "/tmp/perf_test_dso_hit", false);
-+	kern_dso = dsos__find(&dsos, "/tmp/perf_test_dso_kern", false);
-+	bid_dso = dsos__find(&dsos, "/tmp/perf_test_dso_bid", false);
-+	if (!vdso || !hit_dso || !kern_dso || !bid_dso) {
-+		pr_debug("Expected retained DSO missing after dsos__shrink!\n");
-+		goto out_put_all;
-+	}
-+
-+	ret = TEST_OK;
-+out_put_all:
-+	dso__put(dso1);
-+	dso__put(dso2);
-+	dso__put(vdso);
-+	dso__put(hit_dso);
-+	dso__put(kern_dso);
-+	dso__put(bid_dso);
-+	dso__put(ann_dso);
-+	dsos__exit(&dsos);
-+	return ret;
-+}
-+
-+struct shrink_reload_find_args {
-+	struct symbol *kept;
-+	u64 first_start;
-+	u64 second_start;
-+	char *second_name;
-+	u64 max_end;
-+};
-+
-+static int shrink_reload_find_cb(struct symbol *sym, void *data)
-+{
-+	struct shrink_reload_find_args *args = data;
-+
-+	if (!args->kept) {
-+		args->kept = sym;
-+		args->first_start = sym->start;
-+		args->max_end = sym->end;
++	if (!session)
 +		return 0;
-+	}
-+	if (!args->second_name && sym->start >= args->max_end) {
-+		args->second_start = sym->start;
-+		args->second_name = strdup(sym->name);
-+		if (!args->second_name)
-+			return -ENOMEM;
-+	}
-+	if (sym->end > args->max_end)
-+		args->max_end = sym->end;
-+	return 0;
++
++	return atomic_load_explicit(&session->machines.shrink_gen,
++				    memory_order_acquire);
 +}
 +
-+static int test_dso_shrink_and_reload(struct test_info *ti, char *filename, struct map **map_p)
-+	__context_unsafe(/* single-threaded white-box test */)
++bool perf_session__try_shrink_since(struct perf_session *session, unsigned long gen)
 +{
-+	struct shrink_reload_find_args args = {
-+		.kept = NULL,
-+		.first_start = 0,
-+		.second_start = 0,
-+		.second_name = NULL,
-+		.max_end = 0,
-+	};
-+	struct map *map = *map_p;
-+	struct dso *dso = map__dso(map);
-+	struct symbols *syms = dso__symbols(dso);
-+	struct symbol *sym, *reloaded;
-+	unsigned int initial_cnt;
++	struct machines *machines;
++	unsigned long cur_gen;
++	bool ret;
 +
-+	if (!dso__can_shrink_symbols(dso) || dso__kernel(dso))
-+		return TEST_SKIP;
-+	initial_cnt = syms->cnt;
-+	if (dso__for_each_symbol(dso, shrink_reload_find_cb, &args) < 0)
-+		return TEST_FAIL;
-+	if (!args.second_name)
-+		return TEST_SKIP;
++	if (!session || perf_session__in_shrink)
++		return false;
 +
-+	/*
-+	 * While dso is referenced by map (refcnt > 1), dso__shrink() reclaims
-+	 * auxiliary buffers (such as symbols_by_name) while keeping all symbols
-+	 * and their pointers valid.
-+	 */
-+	dso__sort_by_name(dso);
-+	if (!syms->symbols_by_name || syms->cnt < 2) {
-+		free(args.second_name);
-+		return TEST_FAIL;
-+	}
-+	{
-+		size_t idx = 0;
-+		struct symbol *expected_next = syms->symbols_by_name[1];
-+		u8 hdr_byte = 0;
++	machines = &session->machines;
 +
-+		/* Populate dso data fd and cache so dso__shrink() reclaims them too. */
-+		(void)dso__data_read_offset(dso, ti->machine, 0, &hdr_byte, 1);
-+
-+		if (dso__shrink(dso) == 0 || syms->cnt != initial_cnt ||
-+		    syms->symbols_by_name != NULL || dso__data(dso)->fd >= 0) {
-+			pr_debug("dso__shrink on referenced DSO failed!\n");
-+			free(args.second_name);
-+			return TEST_FAIL;
-+		}
-+		if (dso__next_symbol_by_name(dso, &idx) != expected_next || idx != 1) {
-+			pr_debug("dso__next_symbol_by_name failed to rebuild symbols_by_name!\n");
-+			free(args.second_name);
-+			return TEST_FAIL;
-+		}
-+		dso__shrink(dso);
-+	}
-+
-+	sym = dso__find_symbol(dso, args.first_start);
-+	if (sym != args.kept) {
-+		pr_debug("Symbol pointer changed after dso__shrink on referenced DSO!\n");
-+		free(args.second_name);
-+		return TEST_FAIL;
-+	}
-+
-+	/*
-+	 * Verify struct dso_symbol retains a reference on its owning DSO even
-+	 * after the map reference is dropped, preventing dsos__shrink() from
-+	 * evicting the DSO's symbol table until dso_symbol__exit() is called.
-+	 */
-+	dso__set_hit(dso);
-+	{
-+		struct dso_symbol src = {
-+			.dso = dso,
-+			.sym = args.kept,
-+		};
-+		struct dso_symbol pinned;
-+		struct inline_node *inode;
-+		struct symbol *inlined_sym;
-+		char *srcline;
-+
-+		dso_symbol__copy(&pinned, &src);
-+		map__zput(*map_p);
-+		dsos__shrink(&ti->machine->dsos);
-+		if (!dso__loaded(pinned.dso) ||
-+		    dso__symbols(pinned.dso)->cnt != initial_cnt ||
-+		    dso__find_symbol(pinned.dso, args.first_start) != pinned.sym) {
-+			pr_debug("dso_symbol failed to pin DSO symbols across dsos__shrink!\n");
-+			dso_symbol__exit(&pinned);
-+			free(args.second_name);
-+			return TEST_FAIL;
-+		}
++	perf_session__in_shrink = true;
++	mutex_lock(&machines->shrink_lock);
++	cur_gen = atomic_load_explicit(&machines->shrink_gen, memory_order_relaxed);
++	if (cur_gen != gen) {
++		unsigned long diff = machines->shrink_freed_gen - gen;
 +
 +		/*
-+		 * Populate dso->inlined_nodes (referencing both a base symbol
-+		 * from dso->symbols and an owned inlined symbol) and
-+		 * dso->srclines so dsos__shrink() exercises freeing inlines
-+		 * before freeing the underlying symbol table.
++		 * Another thread completed a shrink pass since @gen;
++		 * retry if any pass since @gen reclaimed heap memory.
 +		 */
-+		inode = zalloc(sizeof(*inode));
-+		inlined_sym = new_inline_sym(pinned.dso, pinned.sym, "inlined_helper");
-+		srcline = strdup("test.c:1");
-+		if (!inode || !inlined_sym || !srcline) {
-+			free(inode);
-+			if (inlined_sym && symbol__inlined(inlined_sym))
-+				symbol__delete(inlined_sym);
-+			free(srcline);
-+			dso_symbol__exit(&pinned);
-+			free(args.second_name);
-+			return TEST_FAIL;
-+		}
-+		inode->addr = args.first_start;
-+		INIT_LIST_HEAD(&inode->val);
-+		if (inline_list__append(inlined_sym, SRCLINE_UNKNOWN, inode) < 0) {
-+			if (symbol__inlined(inlined_sym))
-+				symbol__delete(inlined_sym);
-+			inline_node__delete(inode);
-+			free(srcline);
-+			dso_symbol__exit(&pinned);
-+			free(args.second_name);
-+			return TEST_FAIL;
-+		}
-+		if (inline_list__append(pinned.sym, SRCLINE_UNKNOWN, inode) < 0) {
-+			inline_node__delete(inode);
-+			free(srcline);
-+			dso_symbol__exit(&pinned);
-+			free(args.second_name);
-+			return TEST_FAIL;
-+		}
-+		inlines__tree_insert(dso__inlined_nodes(pinned.dso), inode);
-+		srcline__tree_insert(dso__srclines(pinned.dso), args.first_start, srcline);
-+		dso_symbol__exit(&pinned);
++		ret = (long)diff > 0;
++	} else {
++		unsigned long next_gen = cur_gen + 1;
++
++		ret = machines__shrink(machines) > 0;
++		if (ret)
++			machines->shrink_freed_gen = next_gen;
++		atomic_store_explicit(&machines->shrink_gen, next_gen,
++				      memory_order_release);
 +	}
++	mutex_unlock(&machines->shrink_lock);
++	perf_session__in_shrink = false;
 +
-+	if (dsos__shrink(&ti->machine->dsos) == 0) {
-+		pr_debug("dsos__shrink did not reclaim unreferenced DSO symbols!\n");
-+		free(args.second_name);
-+		return TEST_FAIL;
-+	}
-+
-+	if (create_map(ti, filename, map_p) != TEST_OK) {
-+		free(args.second_name);
-+		return TEST_FAIL;
-+	}
-+	map = *map_p;
-+	dso = map__dso(map);
-+	syms = dso__symbols(dso);
-+	if (!dso__hit(dso) || syms->cnt != 0 || dso__loaded(dso) ||
-+	    inlines__tree_find(dso__inlined_nodes(dso), args.first_start) != NULL ||
-+	    srcline__tree_find(dso__srclines(dso), args.first_start) != NULL) {
-+		pr_debug("Unreferenced hit DSO state mismatch after dsos__shrink!\n");
-+		free(args.second_name);
-+		return TEST_FAIL;
-+	}
-+
-+	/* Lookup via map__find_symbol transparently reloads the DSO. */
-+	reloaded = map__find_symbol(map, args.second_start);
-+	if (!reloaded || strcmp(reloaded->name, args.second_name) != 0) {
-+		pr_debug("Failed to reload evicted symbol %s!\n", args.second_name);
-+		free(args.second_name);
-+		return TEST_FAIL;
-+	}
-+
-+	if (syms->cnt != initial_cnt || syms->sorted_cnt != syms->cnt || !dso__loaded(dso)) {
-+		pr_debug("Reloaded symbol table state mismatch (cnt=%u vs %u, sorted_cnt=%u, loaded=%d)!\n",
-+			 syms->cnt, initial_cnt, syms->sorted_cnt, dso__loaded(dso));
-+		free(args.second_name);
-+		return TEST_FAIL;
-+	}
-+	for (unsigned int i = 1; i < syms->cnt; i++) {
-+		if (syms->symbols[i - 1]->start > syms->symbols[i]->start) {
-+			pr_debug("Reloaded symbols out of order at %u!\n", i);
-+			free(args.second_name);
-+			return TEST_FAIL;
-+		}
-+	}
-+
-+	free(args.second_name);
-+	return TEST_OK;
-+}
-+
-+static int test_dso_lazy_shrink_and_reload(char *filename)
-+	__context_unsafe(/* single-threaded white-box test */)
-+{
-+	bool saved_lazy = symbol_conf.lazy_load_symbols;
-+	struct test_info ti;
-+	struct map *map = NULL;
-+	struct dso *dso;
-+	struct symbols *syms;
-+	struct symbol *sym = NULL, *reloaded;
-+	unsigned int initial_cnt;
-+	u64 addr = 0;
-+	char *expected_name = NULL;
-+	int ret = TEST_FAIL;
-+
-+	symbol_conf.lazy_load_symbols = true;
-+
-+	ret = init_test_info(&ti);
-+	if (ret != TEST_OK) {
-+		symbol_conf.lazy_load_symbols = saved_lazy;
-+		return ret;
-+	}
-+
-+	ret = create_map(&ti, filename, &map);
-+	if (ret != TEST_OK)
-+		goto out;
-+
-+	dso = map__dso(map);
-+	if (dso__load(dso, map) <= 0 || !dso__can_shrink_symbols(dso) ||
-+	    dso__kernel(dso) || dso__lazy_names(dso) != DSO_LAZY_NAMES__PENDING) {
-+		ret = TEST_SKIP;
-+		goto out;
-+	}
-+
-+	syms = dso__symbols(dso);
-+	initial_cnt = syms->cnt;
-+	for (unsigned int i = 0; i < syms->cnt; i++) {
-+		addr = syms->symbols[i]->start;
-+		sym = map__find_symbol(map, addr);
-+		if (sym)
-+			break;
-+	}
-+	if (!sym) {
-+		ret = TEST_SKIP;
-+		goto out;
-+	}
-+
-+	expected_name = strdup(sym->name);
-+	if (!expected_name) {
-+		ret = TEST_FAIL;
-+		goto out;
-+	}
-+
-+	/* Shrinking while referenced keeps lazy_names pending. */
-+	dso__shrink(dso);
-+	if (syms->cnt != initial_cnt || dso__lazy_names(dso) != DSO_LAZY_NAMES__PENDING) {
-+		pr_debug("Lazy DSO shrink while referenced changed state unexpectedly!\n");
-+		ret = TEST_FAIL;
-+		goto out;
-+	}
-+
-+	/*
-+	 * Evicting an unreferenced hit DSO resets dso->lazy_names to
-+	 * DSO_LAZY_NAMES__NONE along with dso->loaded = false.
-+	 */
-+	dso__set_hit(dso);
-+	map__zput(map);
-+	if (dsos__shrink(&ti.machine->dsos) == 0) {
-+		pr_debug("dsos__shrink did not reclaim lazy DSO symbols!\n");
-+		ret = TEST_FAIL;
-+		goto out;
-+	}
-+
-+	ret = create_map(&ti, filename, &map);
-+	if (ret != TEST_OK)
-+		goto out;
-+
-+	dso = map__dso(map);
-+	syms = dso__symbols(dso);
-+	if (dso__loaded(dso) || syms->cnt != 0 ||
-+	    dso__lazy_names(dso) != DSO_LAZY_NAMES__NONE) {
-+		pr_debug("Evicted lazy DSO state mismatch (loaded=%d, cnt=%u, lazy=%d)!\n",
-+			 dso__loaded(dso), syms->cnt, dso__lazy_names(dso));
-+		ret = TEST_FAIL;
-+		goto out;
-+	}
-+
-+	/* Transparent reload restores lazy loading and resolves the symbol name. */
-+	reloaded = map__find_symbol(map, addr);
-+	if (!reloaded || strcmp(reloaded->name, expected_name) != 0 ||
-+	    !dso__loaded(dso) || syms->cnt != initial_cnt ||
-+	    dso__lazy_names(dso) != DSO_LAZY_NAMES__PENDING) {
-+		pr_debug("Lazy DSO reload mismatch for %s (loaded=%d, cnt=%u/%u, lazy=%d)!\n",
-+			 expected_name, dso__loaded(dso), syms->cnt, initial_cnt,
-+			 dso__lazy_names(dso));
-+		ret = TEST_FAIL;
-+		goto out;
-+	}
-+
-+	/*
-+	 * Calling dso__next_symbol_by_name() directly on a lazily loaded DSO
-+	 * after dso__shrink() must promote lazy names via dso__named_symbols().
-+	 */
-+	if (syms->cnt >= 2) {
-+		size_t idx = 0;
-+		struct symbol *next;
-+
-+		dso__shrink(dso);
-+		next = dso__next_symbol_by_name(dso, &idx);
-+		if (!next || !next->name || idx != 1 ||
-+		    dso__lazy_names(dso) != DSO_LAZY_NAMES__EAGER) {
-+			pr_debug("dso__next_symbol_by_name failed on lazy DSO!\n");
-+			ret = TEST_FAIL;
-+			goto out;
-+		}
-+	}
-+
-+	ret = TEST_OK;
-+out:
-+	free(expected_name);
-+	map__put(map);
-+	exit_test_info(&ti);
-+	symbol_conf.lazy_load_symbols = saved_lazy;
 +	return ret;
 +}
 +
- static int test_file(struct test_info *ti, char *filename)
- {
- 	struct map *map = NULL;
-@@ -213,6 +729,13 @@ static int test_file(struct test_info *ti, char *filename)
- 	/* Module dso is split into many dsos by section */
- 	if (ret == TEST_OK && dso__kernel(dso) != DSO_SPACE__USER)
- 		ret = process_subdivided_dso(ti->machine, dso);
++bool perf_session__try_shrink(struct perf_session *session)
++{
++	return perf_session__try_shrink_since(session, perf_session__shrink_gen(session));
++}
 +
-+	if (ret == TEST_OK) {
-+		int shrink_ret = test_dso_shrink_and_reload(ti, filename, &map);
++void *perf_session__malloc(struct perf_session *session, size_t size)
++{
++	unsigned long gen = perf_session__shrink_gen(session);
++	void *ptr = malloc(size);
 +
-+		if (shrink_ret != TEST_SKIP)
-+			ret = shrink_ret;
-+	}
- out_put:
- 	map__put(map);
++	if (unlikely(!ptr && size != 0) && perf_session__try_shrink_since(session, gen))
++		ptr = malloc(size);
++
++	return ptr;
++}
++
++void *perf_session__zalloc(struct perf_session *session, size_t size)
++{
++	unsigned long gen = perf_session__shrink_gen(session);
++	void *ptr = zalloc(size);
++
++	if (unlikely(!ptr && size != 0) && perf_session__try_shrink_since(session, gen))
++		ptr = zalloc(size);
++
++	return ptr;
++}
++
++void *perf_session__calloc(struct perf_session *session, size_t nmemb, size_t size)
++{
++	unsigned long gen = perf_session__shrink_gen(session);
++	void *ptr = calloc(nmemb, size);
++
++	if (unlikely(!ptr && nmemb != 0 && size != 0) &&
++	    perf_session__try_shrink_since(session, gen))
++		ptr = calloc(nmemb, size);
++
++	return ptr;
++}
++
++void *perf_session__realloc(struct perf_session *session, void *ptr, size_t size)
++{
++	unsigned long gen = perf_session__shrink_gen(session);
++	void *new_ptr = realloc(ptr, size);
++
++	if (unlikely(!new_ptr && size != 0) && perf_session__try_shrink_since(session, gen))
++		new_ptr = realloc(ptr, size);
++
++	return new_ptr;
++}
++
++char *perf_session__strdup(struct perf_session *session, const char *s)
++{
++	unsigned long gen;
++	char *dup;
++
++	if (!s)
++		return NULL;
++
++	gen = perf_session__shrink_gen(session);
++	dup = strdup(s);
++	if (unlikely(!dup) && perf_session__try_shrink_since(session, gen))
++		dup = strdup(s);
++
++	return dup;
++}
+diff --git a/tools/perf/util/session.h b/tools/perf/util/session.h
+index 78672a1a2986..2ccff587d266 100644
+--- a/tools/perf/util/session.h
++++ b/tools/perf/util/session.h
+@@ -226,4 +226,24 @@ uint16_t perf_session__e_machine(struct perf_session *session, uint32_t *e_flags
+  */
+ size_t perf_session__shrink(struct perf_session *session);
  
-@@ -461,6 +984,14 @@ static int test__symbols(struct test_suite *test __maybe_unused, int subtest __m
- 	if (ret != TEST_OK)
- 		return ret;
- 
-+	ret = test_symbols_shrink();
-+	if (ret != TEST_OK)
-+		return ret;
++/*
++ * Coordinated shrink helper and session-scoped allocation wrappers that invoke
++ * perf_session__shrink(@session) once and retry on allocation failure.
++ * Concurrent OOM callers on the same session are coalesced via
++ * machines->shrink_lock and a generation counter so waiting threads reuse a
++ * concurrent shrink's outcome instead of repeating scans or skipping retries.
++ *
++ * Must follow the same unlocked-caller rules as perf_session__shrink(): do not
++ * call while holding machines->lock for write, dsos->lock, dso__lock(),
++ * dso__cache_lock(), or symbols->lock.
++ */
++unsigned long perf_session__shrink_gen(struct perf_session *session);
++bool perf_session__try_shrink_since(struct perf_session *session, unsigned long gen);
++bool perf_session__try_shrink(struct perf_session *session);
++void *perf_session__malloc(struct perf_session *session, size_t size);
++void *perf_session__zalloc(struct perf_session *session, size_t size);
++void *perf_session__calloc(struct perf_session *session, size_t nmemb, size_t size);
++void *perf_session__realloc(struct perf_session *session, void *ptr, size_t size);
++char *perf_session__strdup(struct perf_session *session, const char *s);
 +
-+	ret = test_dsos_shrink();
-+	if (ret != TEST_OK)
-+		return ret;
-+
- 	ret = init_test_info(&ti);
- 	if (ret != TEST_OK)
- 		return ret;
-@@ -471,6 +1002,13 @@ static int test__symbols(struct test_suite *test __maybe_unused, int subtest __m
- 
- 	exit_test_info(&ti);
- 
-+	if (ret == TEST_OK) {
-+		int lazy_ret = test_dso_lazy_shrink_and_reload(filename);
-+
-+		if (lazy_ret != TEST_SKIP)
-+			ret = lazy_ret;
-+	}
-+
- 	return ret;
- }
- 
+ #endif /* __PERF_SESSION_H */
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
