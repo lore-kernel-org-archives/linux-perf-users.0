@@ -1,161 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797268213;
-	b=yigI05AK9tdx2uiG7Izw2itInii/IJwD0xDgTQlzJ9A2GMhtZ0i+z+cvhn7YyR57rmgg
-	 kSIaTs6ioWKVZg7q7xiUCN7+p3zI1k67YE33iteP+/zNQ6jL26QK5qzBTVhYDhgKCJZ8s
-	 ++4UJIpEA3uZNaG02FLIRV/9mMz6trnOQAt60Syh9fQ/CK9raGSEcLsT9ir9RZc6zy50l
-	 5iBf784UkxbC+njs1uTcqcH2JYxcgBYPOX7hcop8ccfaepsWgF0vElS77XdP6b+a/lL3d
-	 ilaYYx7Rg4Xi18OBBa8Psfr3DxfVnS7o+NfHj5JfN9kX4RwaDhYNm6hcVP1lZ6R+t8g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268213;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=DYhd/LyueRthOxRKm/hmvpxdfe47qjQj0OX+3M8bAN4=;
-	b=XuiDRKC/vimHGT23dUtngZC8+EIQO0fWlWUQR79teFVBvhCZrNxv5VTC9pqINvpT3gjP
-	 +Xdvj01c4bBDuG9ZYWtKnSFd1Om/N6yaxcX4qbr+tARQE/2X8KekzTUY+PL+G9ItueAkS
-	 IfQuGEAEpWUsDhcJ2HbVwoQ8TiGG/JVZA0pz42Xz62/Gd9oVBgbZ22lDwbHAHMLlFF1rd
-	 9IsCBswilVaBLC/2ZdpBb25SzG3GBeKjS0Sa18EL+fb5EXHFA5e8aLUbmx7gsIxB/P5Bd
-	 +GVtQ63ubJsVpYVJqDJHm2mCj1KGU4Af8ND35n4Dc37rAX/zPn0hb1icnxqc9Qs+uPA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=XAQz9b4X;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.44
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013044.outbound.protection.outlook.com [40.93.196.44])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797268735;
+	b=B43Y6voBAS16sxBeygm9dZ3armjRef/OPEnv3VzgGVChfFUIcn0p+O4eTu7C9K7vZaYX
+	 nnp+RNyvYgIPiD67GSfiPwTwKuzCY/PoHrWJxdviq2H7knwj1sJBJszK76rs3YYI3tWsi
+	 PfWC+NeDYMppamlGdPcY02yewB5L4HHlSM56tpwP492tqGmx4mV5JeU2BGDWfgOkB60ud
+	 guh36Iz6jbBpK91K8sXdi36yuhccxSTi/W3HlIREi76ILSoFnLYemSy021W6U9xT/9j5U
+	 dy6S8Mdx0BKUJTXHqrT/uxouUWPltHQocwPvjBRd0I8gawHDo+CNqKKZvi6q8E+HqPg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268735;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=eOmL11NmxEOXe1Tk+aoD/SH6vvHg/BVoxynqHZFdL44=;
+	b=aXV/bHLI224k5mbWrxZbJXm2UH8/pAEX6o9yqT7uFeCz3Lh3eXH69cpTHwKhv8GVdlGR
+	 Z+/YFUU5X/+V5FOX7Yr3GeFOYCDswT7c51VsgdV2C0cewaiATrcM6YmpiTdmuwmI8/Gue
+	 1kTT3pgWQfLkoBnLdN/abNjzDPUkwC6lEvRMZoWhxvN9kU1BqT1ArXZJz8cVcxX+XN1yA
+	 vP4gBtCtxuROLFoviE1RwO7q5kVLLqTwFm2lr0nw0wjKh9qVtQscHKYmW856lzgNRuRJu
+	 fZtOifHr2uXEuJQA7S5qcO28/cY8x+wUN8jTn8f+RKTNQZbVOL4L+RGp/jsW9WZa4HA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FpaBhSX9;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E8C0606A31D;
-	Mon, 14 Dec 2026 17:10:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E8C0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A628606A336
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 17:18:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A628606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=XAQz9b4X
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GQ4KHoklP9iN4vlVs6Qk0LxIu4IO/c+TIqdItWXqi/dVAuY1oBMfp6sliHIpvO33djUxOnT3QfYyv094zP8GS0T9X28BzNJZYgYgzEvXnYKotu9VljLdKW7Z8j+AnlptNMlIGmZWNDlqcuJXq2OYOsbG2bhnnswxaO6QG/2uE26G8iyt35m5I/1M768OptseH3E8NY5vuzfDqkqLD4f+RxurtF5Jfgm0YGlIWNFiR5CSMpqDJLuaHyD4uaJ+/tL8vKqmgiO3PWvX2pKalh8rrEDchAcrSJrmjhNoSDjYJf4WqfvsKCktVN0Ay/YqUhGO/f14TTCeGGh2enCUPi/EIw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DYhd/LyueRthOxRKm/hmvpxdfe47qjQj0OX+3M8bAN4=;
- b=vmG6L99n7FShb4M6wiMG5Ak75dGP2xu56VA++cA+xqZY7L1SDG7gdVkRKZK9DzmdFsc5KGYNLIfAl+fRdW44ecgNn2NfX4IBGuoq8jqPnnkjeWN8vqCO2SPU6YLxKdCakZQCiFdpKZVlxLqzZm1cjH5w+jx6Csa1ox0Tn4GPcvxVO0AAxbMoG0EiFMKDK6Byf0v/nilLpTS9CRTpuJM5hsMU7BxC5ulpd1nCBLofUrkD22Vs0E276v6+mnZ7Xp40ii/U4DwiCEZ1hMAfxf97QqlDdXqlNhp0tBgtHkun49CnqEeGXvAnI9SBy4Pdm/99blekTblZGStIUEGA++dyPQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=DYhd/LyueRthOxRKm/hmvpxdfe47qjQj0OX+3M8bAN4=;
- b=XAQz9b4XzQf+HuxrbVEm+tv55UBdoZmmbid+afiC3CWqWh9L8b14IAE2WH8+7KGiSki0++UELHoMnOlevfMbmlKpe80ggh5MLBY77nZXfZ0RW2d+9oJSKUJAp0UI2aNrmOvYqr2s1mIr0lGmX3NpYma18t9aMYMpAPwDXMN2QOioD5vbLm9VNM/0SPSMOipzS4Jie6WY6kSaSFu2T0unqUXY9WjlFUvfibrDvfBvfO2+maN6gHdnrCftS9LEsZ1KWwo9kyy8TwiPEhC2thpID4E4OmvH2S7IkeIYk/hhwmthM/QC6OIpaAAbhnoSgt4oC1rmAdM31Sd4j69GNhPqtQ==
-Received: from MW4PR12MB6777.namprd12.prod.outlook.com (2603:10b6:303:1e9::17)
- by DS6PR12MB519164.namprd12.prod.outlook.com (2603:10b6:8:52b::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Mon, 14 Dec
- 2026 17:10:08 +0000
-Received: from MW4PR12MB6777.namprd12.prod.outlook.com
- ([fe80::2833:3b27:7d07:763c]) by MW4PR12MB6777.namprd12.prod.outlook.com
- ([fe80::2833:3b27:7d07:763c%4]) with mapi id 15.21.0709.009; Mon, 14 Dec 2026
- 17:10:08 +0000
-From: Besar Wicaksono <bwicaksono@nvidia.com>
-To: Chun-Tse Shao <ctshao@google.com>
-CC: Stephane Eranian <eranian@google.com>, Mark Rutland
-	<mark.rutland@arm.com>, Alexander Shishkin
-	<alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Adrian
- Hunter <adrian.hunter@intel.com>, John Garry <john.garry@linux.dev>, Will
- Deacon <will@kernel.org>, James Clark <james.clark@linaro.org>, Mike Leach
-	<mike.leach@arm.com>, Leo Yan <leo.yan@linux.dev>,
-	"linux-perf-users@vger.kernel.org" <linux-perf-users@vger.kernel.org>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, Peter Zijlstra <peterz@infradead.org>, Ingo
- Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>, Matt
- Ochs <mochs@nvidia.com>
-Subject: RE: [PATCH] perf vendor events arm64: Add Tegra410 UCF SLC read
- hit/miss metrics
-Thread-Topic: [PATCH] perf vendor events arm64: Add Tegra410 UCF SLC read
- hit/miss metrics
-Thread-Index: AQHdhquiprZnx2bJSEymsYRqAfzttLdcv/kA
-Date: Mon, 14 Dec 2026 17:10:08 +0000
-Message-ID:
- <MW4PR12MB6777AD04945DDCFFD7B6530FA0502@MW4PR12MB6777.namprd12.prod.outlook.com>
-References: <20261208003233.2129953-1-ctshao@google.com>
-In-Reply-To: <20261208003233.2129953-1-ctshao@google.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MW4PR12MB6777:EE_|DS6PR12MB519164:EE_
-x-ms-office365-filtering-correlation-id: 5aa6fe9d-a9ef-4610-fcf7-08df5a051b04
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|18002099003|22082099003|38070700021|10067099003|261021121427099003|261022075727099003|261026121527099003|261009223027099003|261102123227099003|6133799003|11063799006|56012099006;
-x-microsoft-antispam-message-info:
- FC4lQOIEK97SLItORS7obSp4C4o7sC7xnZyrwkkitc/p1k8FahhMAdBbDJcrk3TmWd93ssmCCSPTmlgVT2rwX7rHxAY36HUm8WtJn7FvQqqnxb/SxoiLWRsJvRMg3N6/QPH2QCOd6oeAhK8zq04C8a2Ip7h2zPoJqOGyJmN72l/t6G/og13bqvuBWIHgLcyXE/6Ekuune2wdMb2RzsOAGkowuAwa796v5chSfMArr/mn9Q1bdBJnCBUgC8LpxH0cISXppH6mnYUrbcALTMY/x111ZCZWX1MCvAQo+0olK4Be73sAQKmRepd2QmRTCMOrS+m0h+rjSJWf/hgaEIz4bGIBZkZjRXYROEwo/D+1xa0NM2QQWCJpqHn8HuhAn72CS0XxsJ2oW5qdrvymge/InonFezaP+vr9f6sAWkD8HGWMX8OiZls7R5aZw1cRD+K1TiTWCKwZ5vqpS8k8QBegX/HDZp16THamPNUlvyj+BCXUThDhbavhh/HrHsIyURl50bUw+b6iTv+Xs/rijJidRLwf1eLuSby+gJfSO9WOWDPr89qcDZA7CYlks8WjM3Q+sImHspDwgyaDIctmymWzgmcr6atGsMKDWnIlnnVakoAK/6hV8uDr6E5/xwSZdUW9wPt00LeggXKYt23ZGugA+ZX8UBv0eJCxeJm/svcepzzwgly1/u85Fn7wYhJ5QEa39mTt+qJl2pJqXt0Gug3WLZAYige24MlBTr0Vph+XPes=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6777.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(18002099003)(22082099003)(38070700021)(10067099003)(261021121427099003)(261022075727099003)(261026121527099003)(261009223027099003)(261102123227099003)(6133799003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?c3Ruek96T211bUIzL2hpT043Q3l2citrMVNCSEhHSFE5eHVENnNpekZWVmU3?=
- =?utf-8?B?NEQ1SnV2dWNvcjIwSTNBUi91cEo5QXBEdkpMVnNCWExScVVuOW9xb0phUG1z?=
- =?utf-8?B?cFhlMDM4OXRQZGJ4N3djdVVVTTJVOHBsbzdKSzRNZFJQbzVMSU9wR25TTjlr?=
- =?utf-8?B?dlorbnBzZHpoMlZ0WXR2V0dGeGF6OTRjUnk3S20xSldDZUNVaEhnanJOVEc3?=
- =?utf-8?B?Mkh4V2NKMWFWUGwwNCtXV0lkUStkSGVtM3NGR0ZSUFRYWU1RdFI1VUpjMXFC?=
- =?utf-8?B?T1AxVm5YY0YrMW00eWlZdzhNSS96SWkwd3VXbkVCbThIV2pmaEJ1QzlVRHpO?=
- =?utf-8?B?QW1MZmxOUXN1WnpVUnFSM29WQW9aNnMzMUUwc0dsWGxrcFJVZDZCREQ4S0Zy?=
- =?utf-8?B?SS9BTVh2TVlUYzl5ZWI0WCtxajg3b1Q0VHBpejN6cG9JT2JtQitqOE5oMmg0?=
- =?utf-8?B?elFNT2J5Y2J3b2hVaXdxYXl2Y245UzFraDRKYzluZDQyUGR6dGp2TzVhdUZp?=
- =?utf-8?B?T0ViTG9SVmw1NnViRDFNYnhxMGVZMFpiQkUwTEErSGJyRFlZSlcxU2dwcDV1?=
- =?utf-8?B?VmJ6V2xFMUI5TmpZaUFpRnZDQkE2ekFtRlFIeDdiTnJoeFU3eUd4Yi9nTHV0?=
- =?utf-8?B?TVZRdzZrbTgyZXNYQ21MTVY0NjByZm5GRzU4bmdwQk1MQTdvK0FGUTQzTUFK?=
- =?utf-8?B?Nzg5T2haU0pMMFBhN2x0bHlGRGhoWlBjWXYydDI2KzdjNTNCY0lKT2czYU5Y?=
- =?utf-8?B?YVdjUjNaaW1ncEdRQXRNck92SC9wYTg1NWhwelZ5eGUyS0NVQ3VGT3NKNjhZ?=
- =?utf-8?B?RmJjdmJvdE1FbjJqemovOVAvdkE5R0dmZjVFbGk1Mit6R2FleDZmaENpcito?=
- =?utf-8?B?Y3F6QzVNNCtYWVQ2QlBGMzB0aU5zbFM3dXZYa21BVkcrUzk0TnQ5cnZFL0Zn?=
- =?utf-8?B?SDMzYXJsdmRPNUd4K296aVVWK0Z3d05WZDhmOE9yVVYwLzRVU2ptdWpodGd0?=
- =?utf-8?B?dytuWUo2OTRYZHpwa0x6ZEdjUTQxNTdTVVl0dmpFa2l0VXcweGJOUHhUdWp5?=
- =?utf-8?B?QmROMzJ5Z1NIaHVtcXNEbG0zT1J4QVBnd0szcWh5eEFuU3hsb3FqbHh6Qmgy?=
- =?utf-8?B?SjhGYXUwWVVaNjZHalB1NEl6YmJEcFZuNlNYOFk3MXlaODFlVzYwa3pUUmQ4?=
- =?utf-8?B?WDJZQmFyZmVyNWdYcVpWcVFSUHMwbHRNdWUyS1paQUkrSGR1NEtqNXBOSDlt?=
- =?utf-8?B?NlJFV01qb1Q1Vzk5RnFORE1BZisvdVhnSVNvVHZwU1d6TVgwVFpTRmsrbDBq?=
- =?utf-8?B?OC9NNWxubzZjNUJvRGgrRzM3T20wNUp3SEdSbFFnNzR2b2JxWUpDM0M0dnF6?=
- =?utf-8?B?UWlxTUwwRFk1Y01rd2NlSU9sSGVsYlZ4SXBpQkhGY0dwdnZJV1BOeDNPdC96?=
- =?utf-8?B?SGI5WmFNTHAxdFZ4NnJLYmJCQjFJTFg1N0JkeW95ejBVclpRZzFjd2FBSUhr?=
- =?utf-8?B?WFgxWWFPMkI5OU5LcE1ULzlNYnV6cFdKZWU4NVJueUQ0a2FrMUpheEZQQi9k?=
- =?utf-8?B?Q0ZMOTZFWXV4VWdBcGlIYzRTd1BEUUVaMStKRS9vYW00SG1PamVnLzc0Ky84?=
- =?utf-8?B?aWhzZllaOTBoWFB3NGlEeUJzWnpsVEpSeHJURXllTVZveE4rVUtNR1lCRzVY?=
- =?utf-8?B?TERLUHlBZHUzMzg2M3NnVERtaUc1UjNLSytuZ0xXZFlOSUV0MmpnWWhaNXQ1?=
- =?utf-8?B?KytrYkh5ZlpNZGxEZ3dOL29rMzZJK0NoZEJNbWtOckdIL0RtNUh1VWxYU1Ji?=
- =?utf-8?B?L1dLcnluMVZBcElhT2hwQmc3cVd4VXFDeXZSOEpUeklkQlNSRExiS3drQU1l?=
- =?utf-8?B?KzJ0eHZlbWwvOUxFWVFYZnNKNlVGKzNPZGNWUEV4elUwd3drcnZnUmRwWUVK?=
- =?utf-8?B?c2IrVW0wVUE0cVJyc09yaUlJa2hqVG5kMnNpZTJDS2FzdWt5UFdXWUVSc3I5?=
- =?utf-8?B?QUhJY0UwUDFUYU9BUll5UXFvRDcxNWR5Mk4weTd1WGNXbGRudGpzV3BLV0Ru?=
- =?utf-8?B?OGM1MGpaeG9VVzJZUlpSVWk2TjJoU2JKWTlqRm1ycDY4KzRhL1FrMlRWV3dK?=
- =?utf-8?B?RmdhdkhOR0Y1dFF1RFBOcTUrR1o2SEI1NWlDVVhIRDIwTUVEbW9VWWZQckVP?=
- =?utf-8?B?ME4vYWFRd1NoTVEzNHJIR1pwL3c5L3Y5anduanRmS0FiWmJlVThJVUdyQkxj?=
- =?utf-8?B?Y04vcEEwUEt2bFpZQ29oOEJ0UjMwRFF6ZGFqVjBuQVpBMW1WU01RUWhvQjNl?=
- =?utf-8?B?aURsWStJTjBvNTNLVEltYUFYMTN4N09IQlluWWR2STRhdXFrZUZZUT09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FpaBhSX9
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-341eff9e381so8494279eec.1
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 09:18:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797268734; x=1797873534; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eOmL11NmxEOXe1Tk+aoD/SH6vvHg/BVoxynqHZFdL44=;
+        b=FpaBhSX9v1Vi4/Eo18mD+8dTO9J/VuUzk5XcIqpVwKA6X0MVU6izXliM80QJmIC3V1
+         gO3xY/I9a82kZ30Swg48VCaI807dyV3vAn5I/NTCYSf8uQjte3ACAUO5j2RfkfWVnrSC
+         nyMLUIC+IKxlty1EwM0lGf1EkXqFFQbhHpQPYMPX+HBIoWJcF5lDBATzMwRy1yFVhwHe
+         JOozh5SOcRTItrkiBOekDX9JCybCzTTxYZbtWR3c5biV/n2VhqiZYOQ4Mj2uzTQXl/fp
+         BTciqU9qq8vKQ8KZx+JmRwNe3zDSDLzZgFry9Cat3hGEXUldhzDBQiChGNE2KrRcsnQ+
+         MTig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797268734; x=1797873534;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eOmL11NmxEOXe1Tk+aoD/SH6vvHg/BVoxynqHZFdL44=;
+        b=qimVjWk9qpNxcUbupoxAMWn2Mocr2o1AQ0O5DgRHWkxGGHYOrx0hfU3e3z2OUyy/bK
+         HHZx5syPbkc294U3QEE8IRzcIT4M68CGQs7UFbvVKjW/TUk8ldH83rL3xtPrafLF9//O
+         kQ2zNZckfKdZo+GPkkrOc8PeVpM35N/m75FRmhYMkecf2FwJewgHdxH80kqfO0lUKcUD
+         cziR89BOv9Y8MOePke8n58gZ+Y35jemyMpwB2tbD77D9NGJfJ5Ka6YWnJqtKK2fhQWvi
+         SM5RfelwcOs5yCSYJov9IuEB8Ao+XVe9u14otNw3gGzFPORlnkjDNz6QBF/PqA7SZneD
+         Du1A==
+X-Forwarded-Encrypted: i=1; AL+hErG9hP//KkQO0AXTDYLRDMlNapN9DP8xe+PHRtwOtzkxclCnYW+Ilwvqo8Yp55WsbHNyb+ppGspNo0RAyIu0vsxW@vger.kernel.org
+X-Gm-Message-State: AB4q+uFEWVBgdVQDZ8+du9em+SzNa/L7dZ3sYTGHZtUjiC0qLlN0iCaL
+	8/cT67P2ux2l37ypfjEytH6D+3GS77hf0JGrWZDq/1p7EdHvvJcZ3GFqqzjOFk93nCI1CJ5DsVt
+	+LSdq3Xy9tw==
+X-Received: from dycez10.prod.google.com ([2002:a05:7301:578a:b0:386:b4f1:dab3])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:4346:b0:386:9ffb:33b4
+ with SMTP id 5a478bee46e88-389fc98c7c6mr8558493eec.33.1797268733163; Mon, 14
+ Dec 2026 09:18:53 -0800 (PST)
+Date: Mon, 14 Dec 2026 09:18:29 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -164,112 +75,307 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6777.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5aa6fe9d-a9ef-4610-fcf7-08df5a051b04
-X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 17:10:08.4252
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: ihYxHQ0LppFuhn+UIUmSq1v5nrA6sDZicf6hbvh79jqp/Ab19rJpbKH8j3jYf/iDV/a77NzUWdtjtP4KpK0/vQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR12MB519164
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214171845.152676-1-irogers@google.com>
+Subject: [PATCH v3 00/16] perf: Per-env PMUs, cross-arch CPUID matching, and
+ perf_pmu_event cleanup
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>
+Cc: John Garry <john.garry@linux.dev>, Leo Yan <leo.yan@arm.com>, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogQ2h1bi1Uc2UgU2hhbyA8
-Y3RzaGFvQGdvb2dsZS5jb20+DQo+IFNlbnQ6IFR1ZXNkYXksIERlY2VtYmVyIDgsIDIwMjYgMTI6
-MzMgQU0NCj4gVG86IFBldGVyIFppamxzdHJhIDxwZXRlcnpAaW5mcmFkZWFkLm9yZz47IEluZ28g
-TW9sbmFyDQo+IDxtaW5nb0ByZWRoYXQuY29tPjsgQXJuYWxkbyBDYXJ2YWxobyBkZSBNZWxvIDxh
-Y21lQGtlcm5lbC5vcmc+Ow0KPiBOYW1oeXVuZyBLaW0gPG5hbWh5dW5nQGtlcm5lbC5vcmc+OyBJ
-YW4gUm9nZXJzDQo+IDxpcm9nZXJzQGdvb2dsZS5jb20+DQo+IENjOiBCZXNhciBXaWNha3Nvbm8g
-PGJ3aWNha3Nvbm9AbnZpZGlhLmNvbT47IFN0ZXBoYW5lIEVyYW5pYW4NCj4gPGVyYW5pYW5AZ29v
-Z2xlLmNvbT47IE1hcmsgUnV0bGFuZCA8bWFyay5ydXRsYW5kQGFybS5jb20+Ow0KPiBBbGV4YW5k
-ZXIgU2hpc2hraW4gPGFsZXhhbmRlci5zaGlzaGtpbkBsaW51eC5pbnRlbC5jb20+OyBKaXJpIE9s
-c2ENCj4gPGpvbHNhQGtlcm5lbC5vcmc+OyBBZHJpYW4gSHVudGVyIDxhZHJpYW4uaHVudGVyQGlu
-dGVsLmNvbT47IEpvaG4gR2FycnkNCj4gPGpvaG4uZ2FycnlAbGludXguZGV2PjsgV2lsbCBEZWFj
-b24gPHdpbGxAa2VybmVsLm9yZz47IEphbWVzIENsYXJrDQo+IDxqYW1lcy5jbGFya0BsaW5hcm8u
-b3JnPjsgTWlrZSBMZWFjaCA8bWlrZS5sZWFjaEBhcm0uY29tPjsgTGVvIFlhbg0KPiA8bGVvLnlh
-bkBsaW51eC5kZXY+OyBsaW51eC1wZXJmLXVzZXJzQHZnZXIua2VybmVsLm9yZzsgbGludXgtYXJt
-LQ0KPiBrZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZzsgbGludXgta2VybmVsQHZnZXIua2VybmVs
-Lm9yZzsgQ2h1bi1Uc2UgU2hhbw0KPiA8Y3RzaGFvQGdvb2dsZS5jb20+DQo+IFN1YmplY3Q6IFtQ
-QVRDSF0gcGVyZiB2ZW5kb3IgZXZlbnRzIGFybTY0OiBBZGQgVGVncmE0MTAgVUNGIFNMQyByZWFk
-DQo+IGhpdC9taXNzIG1ldHJpY3MNCj4gDQo+IA0KPiBBZGQgTDMgKFN5c3RlbSBMZXZlbCBDYWNo
-ZSwgU0xDKSByZWFkIGFjY2VzcyByYXRlLCBoaXQgcmF0ZSwgYW5kIG1pc3MNCj4gcmF0ZSBtZXRy
-aWNzIHRvIE5WSURJQSBUZWdyYTQxMCdzIHVuY29yZS11Y2YuanNvbiB1c2luZw0KPiBVQ0ZfU0xD
-X0FDQ0VTU19SRA0KPiBhbmQgVUNGX1NMQ19ISVRfUkQuIE9uIFRlZ3JhNDEwLCB0aGUgU0xDIGlu
-IHRoZSBVbmlmaWVkIENvaGVyZW5jZSBGYWJyaWMNCj4gKFVDRikgc2VydmVzIGFzIHRoZSBwZXIt
-c29ja2V0IHVuaWZpZWQgTDMgY2FjaGUuDQo+IA0KPiBUaGUgbWV0cmljcyBhcmUgcGxhY2VkIGlu
-IE1ldHJpY0dyb3VwICJVQ0ZfU0xDO2wzIjoNCj4gDQo+ICAgdWNmX3NsY19yZF9hY2Nlc3Nlczog
-TDMgKFNMQykgcmVhZCBhY2Nlc3NlcyBwZXIgc2Vjb25kLg0KPiAgIHVjZl9zbGNfcmRfaGl0X3Jh
-dGU6IEwzIChTTEMpIHJlYWQgaGl0IHJhdGUgKCUpLg0KPiAgIHVjZl9zbGNfcmRfbWlzc19yYXRl
-OiBMMyAoU0xDKSByZWFkIG1pc3MgcmF0ZSAoJSkuDQo+IA0KPiBDbGFtcCB0aGUgZGVub21pbmF0
-b3Igb2YgdWNmX3NsY19yZF9oaXRfcmF0ZSBhbmQgdWNmX3NsY19yZF9taXNzX3JhdGUgdG8NCj4g
-bWF4KFVDRl9TTENfQUNDRVNTX1JELCBVQ0ZfU0xDX0hJVF9SRCkgc28gaGl0IHJhdGUgc3RheXMg
-PD0gMTAwJSBhbmQNCj4gbWlzcw0KPiByYXRlIHN0YXlzID49IDAlIHVuZGVyIGNvdW50ZXIgbXVs
-dGlwbGV4aW5nIG9yIGJvdW5kYXJ5IHNrZXcsIHdoaWxlDQo+IGtlZXBpbmcgdWNmX3NsY19yZF9h
-Y2Nlc3NlcyBvbiB0aGUgc2luZ2xlIGV2ZW50IFVDRl9TTENfQUNDRVNTX1JELg0KPiANCj4gU2ln
-bmVkLW9mZi1ieTogQ2h1bi1Uc2UgU2hhbyA8Y3RzaGFvQGdvb2dsZS5jb20+DQo+IC0tLQ0KPiAg
-Li4uL2FyY2gvYXJtNjQvbnZpZGlhL3Q0MTAvdW5jb3JlLXVjZi5qc29uICAgIHwgMjcNCj4gKysr
-KysrKysrKysrKysrKysrKw0KPiAgMSBmaWxlIGNoYW5nZWQsIDI3IGluc2VydGlvbnMoKykNCj4g
-DQo+IGRpZmYgLS1naXQgYS90b29scy9wZXJmL3BtdS1ldmVudHMvYXJjaC9hcm02NC9udmlkaWEv
-dDQxMC91bmNvcmUtDQo+IHVjZi5qc29uIGIvdG9vbHMvcGVyZi9wbXUtZXZlbnRzL2FyY2gvYXJt
-NjQvbnZpZGlhL3Q0MTAvdW5jb3JlLQ0KPiB1Y2YuanNvbg0KPiBpbmRleCA5Y2I5NjRmN2M1M2Qu
-LjhkZjI0OThkYTQ5YiAxMDA2NDQNCj4gLS0tIGEvdG9vbHMvcGVyZi9wbXUtZXZlbnRzL2FyY2gv
-YXJtNjQvbnZpZGlhL3Q0MTAvdW5jb3JlLXVjZi5qc29uDQo+ICsrKyBiL3Rvb2xzL3BlcmYvcG11
-LWV2ZW50cy9hcmNoL2FybTY0L252aWRpYS90NDEwL3VuY29yZS11Y2YuanNvbg0KPiBAQCAtNzYw
-LDUgKzc2MCwzMiBAQA0KPiAgICAgICAgICAiQnJpZWZEZXNjcmlwdGlvbiI6ICJBdmVyYWdlIFNM
-Qy10by1tZW1vcnkgd3JpdGUgYmFuZHdpZHRoIGZvcg0KPiByZW1vdGUgbWVtb3J5LCBmb3IgdHJh
-ZmZpYyBpbml0aWF0ZWQgYnkgYSByZW1vdGUgc29ja2V0LiIsDQo+ICAgICAgICAgICJQdWJsaWNE
-ZXNjcmlwdGlvbiI6ICJBdmVyYWdlIFNMQy10by1tZW1vcnkgd3JpdGUgYmFuZHdpZHRoIGZvcg0K
-PiByZW1vdGUgbWVtb3J5LCBmb3IgdHJhZmZpYyBpbml0aWF0ZWQgYnkgYSByZW1vdGUgc29ja2V0
-LiBJbmNsdWRlcyB3cml0ZS0NCj4gYmFja3MsIGF0dHJpYnV0ZWQgYXMgZGVzY3JpYmVkIGZvciBV
-Q0ZfU0xDX1dCLiBEYXRhLWJlYXJpbmcgc25vb3ANCj4gcmVzcG9uc2VzIHRvIGV2aWN0aW9ucyBi
-eSBhIGhvbWUgU0xDIGluIGFub3RoZXIgc29ja2V0IG9yIGEgY29ubmVjdGVkDQo+IEdQVSdzIEdM
-MiBhcmUgbm90IGNvdW50ZWQgKHNlZSBVQ0ZfU0xDX1dCKS4iLA0KPiAgICAgICAgICAiVW5pdCI6
-ICJudmlkaWFfdWNmX3BtdV8iDQo+ICsgICAgfSwNCj4gKyAgICB7DQo+ICsgICAgICAgICJNZXRy
-aWNOYW1lIjogInVjZl9zbGNfcmRfYWNjZXNzZXMiLA0KDQpUaGlzIGNhbiBiZSByZWFkIGFzIGEg
-Y291bnQuIEhvdyBhYm91dCB1Y2Zfc2xjX3JkX2FjY2Vzc19yYXRlPw0KDQo+ICsgICAgICAgICJN
-ZXRyaWNHcm91cCI6ICJVQ0ZfU0xDO2wzIiwNCj4gKyAgICAgICAgIk1ldHJpY0V4cHIiOiAiZF9y
-YXRpbyhVQ0ZfU0xDX0FDQ0VTU19SRCwgZHVyYXRpb25fdGltZSkiLA0KPiArICAgICAgICAiU2Nh
-bGVVbml0IjogIjFhY2Nlc3NlcyBwZXIgc2VjIiwNCg0KQ291bGQgd2UgdXNlICIxcmVxdWVzdHMg
-cGVyIHNlYyIgdG8gbWF0Y2ggdGhlIGRlc2NyaXB0aW9uIGJlbG93Pw0KDQo+ICsgICAgICAgICJC
-cmllZkRlc2NyaXB0aW9uIjogIkF2ZXJhZ2UgTDMgKFNMQykgcmVhZCBhY2Nlc3NlcyBwZXIgc2Vj
-b25kLiIsDQo+ICsgICAgICAgICJQdWJsaWNEZXNjcmlwdGlvbiI6ICJBdmVyYWdlIEwzIChTeXN0
-ZW0gTGV2ZWwgQ2FjaGUsIFNMQykgcmVhZA0KPiBhY2Nlc3NlcyBwZXIgc2Vjb25kIGFjcm9zcyBh
-bGwgc291cmNlcyBhbmQgZGVzdGluYXRpb25zLiBPbiBUZWdyYTQxMCwgdGhlDQo+IFNMQyBpbiB0
-aGUgVUNGIHNlcnZlcyBhcyB0aGUgcGVyLXNvY2tldCB1bmlmaWVkIEwzIGNhY2hlLiIsDQoNCkJv
-dGggZGVzY3JpcHRpb25zIGNhbiBiZSByZWFkIGFzIGFjY2Vzc2VzIG1hZGUgYnkgdGhlIFNMQy4g
-TWF5IEkgc3VnZ2VzdDoNCg0KICBCcmllZjogIkF2ZXJhZ2UgcmF0ZSBvZiBpbmJvdW5kIHJlYWQg
-cmVxdWVzdHMgdG8gdGhlIFNMQyAoTDMgY2FjaGUpLiINCiAgUHVibGljOiAiQXZlcmFnZSByYXRl
-IG9mIGluYm91bmQgcmVhZCByZXF1ZXN0cyB0byB0aGUgU0xDIChMMyBjYWNoZSksIGluDQogIHJl
-cXVlc3RzIHBlciBzZWNvbmQsIGFjcm9zcy4uLg0KDQpUaGUgb3RoZXIgdHdvIG1ldHJpY3MgaGF2
-ZSB0aGUgc2FtZSBhbWJpZ3VpdHkuIE1heWJlIHJlcGhyYXNlIGl0IHdpdGg6DQoiUGVyY2VudGFn
-ZSBvZiBpbmJvdW5kIHJlYWQgcmVxdWVzdHMgYWNyb3NzIGFsbCBzb3VyY2VzIGFuZA0KZGVzdGlu
-YXRpb25zIHRoYXQgaGl0L21pc3MgdGhlIFNMQyAoTDMgY2FjaGUpIC4uLiINCg0KPiArICAgICAg
-ICAiVW5pdCI6ICJudmlkaWFfdWNmX3BtdV8iDQo+ICsgICAgfSwNCj4gKyAgICB7DQo+ICsgICAg
-ICAgICJNZXRyaWNOYW1lIjogInVjZl9zbGNfcmRfaGl0X3JhdGUiLA0KPiArICAgICAgICAiTWV0
-cmljR3JvdXAiOiAiVUNGX1NMQztsMyIsDQo+ICsgICAgICAgICJNZXRyaWNFeHByIjogImRfcmF0
-aW8oVUNGX1NMQ19ISVRfUkQsIG1heChVQ0ZfU0xDX0FDQ0VTU19SRCwNCj4gVUNGX1NMQ19ISVRf
-UkQpKSIsDQo+ICsgICAgICAgICJTY2FsZVVuaXQiOiAiMTAwJSIsDQo+ICsgICAgICAgICJCcmll
-ZkRlc2NyaXB0aW9uIjogIkwzIChTTEMpIHJlYWQgaGl0IHJhdGUuIiwNCj4gKyAgICAgICAgIlB1
-YmxpY0Rlc2NyaXB0aW9uIjogIlBlcmNlbnRhZ2Ugb2YgTDMgKFN5c3RlbSBMZXZlbCBDYWNoZSwg
-U0xDKSByZWFkDQo+IHJlcXVlc3RzIGFjcm9zcyBhbGwgc291cmNlcyBhbmQgZGVzdGluYXRpb25z
-IHRoYXQgaGl0IGluIHRoZSBTTEMncyBMMyBjYWNoZSBvcg0KPiBpbiBhIHBlZXIgcmVxdWVzdGVy
-IGNhY2hlLiIsDQo+ICsgICAgICAgICJVbml0IjogIm52aWRpYV91Y2ZfcG11XyINCj4gKyAgICB9
-LA0KPiArICAgIHsNCj4gKyAgICAgICAgIk1ldHJpY05hbWUiOiAidWNmX3NsY19yZF9taXNzX3Jh
-dGUiLA0KPiArICAgICAgICAiTWV0cmljR3JvdXAiOiAiVUNGX1NMQztsMyIsDQo+ICsgICAgICAg
-ICJNZXRyaWNFeHByIjogImRfcmF0aW8obWF4KFVDRl9TTENfQUNDRVNTX1JELCBVQ0ZfU0xDX0hJ
-VF9SRCkgLQ0KPiBVQ0ZfU0xDX0hJVF9SRCwgbWF4KFVDRl9TTENfQUNDRVNTX1JELCBVQ0ZfU0xD
-X0hJVF9SRCkpIiwNCj4gKyAgICAgICAgIlNjYWxlVW5pdCI6ICIxMDAlIiwNCj4gKyAgICAgICAg
-IkJyaWVmRGVzY3JpcHRpb24iOiAiTDMgKFNMQykgcmVhZCBtaXNzIHJhdGUuIiwNCj4gKyAgICAg
-ICAgIlB1YmxpY0Rlc2NyaXB0aW9uIjogIlBlcmNlbnRhZ2Ugb2YgTDMgKFN5c3RlbSBMZXZlbCBD
-YWNoZSwgU0xDKSByZWFkDQo+IHJlcXVlc3RzIGFjcm9zcyBhbGwgc291cmNlcyBhbmQgZGVzdGlu
-YXRpb25zIHRoYXQgbWlzcyBpbiB0aGUgU0xDJ3MgTDMgY2FjaGUNCj4gYW5kIHBlZXIgcmVxdWVz
-dGVyIGNhY2hlcy4iLA0KPiArICAgICAgICAiVW5pdCI6ICJudmlkaWFfdWNmX3BtdV8iDQo+ICAg
-ICAgfQ0KDQpTaW5jZSBoaXQvbWlzcyBhcmUgcGVyY2VudGFnZXMsIGhvdyBhYm91dCByZXBsYWNp
-bmcgInJhdGUiIHdpdGggInJhdGlvIiwgaS5lDQp1Y2Zfc2xjX3JkX2hpdF9yYXRpbyBhbmQgdWNm
-X3NsY19yZF9taXNzX3JhdGlvPw0KQW5kIG9uIHRoZSBicmllZiBkZXNjcmlwdGlvbiwgZS5nOiAi
-SGl0IHJhdGlvIG9mIGluYm91bmQgcmVhZCByZXF1ZXN0cyB0byB0aGUgU0xDLi4uIg0KDQpSZWdh
-cmRzLA0KQmVzYXINCg0KPiAgXQ0KPiAtLQ0KPiAyLjU2LjEuOTg3LmcyZWMwYWI0MjYwLWdvb2cN
-Cg0K
+This series collects the shared foundational prerequisites for upcoming
+perf work -- including per-env PMU reconstruction for recorded perf.data
+metrics / 'perf sysinfo' and layered PMU event/metric support -- into a
+self-contained series that can be reviewed and applied independently.
+
+Prior versions:
+  v2: https://lore.kernel.org/all/20261209035943.18788-1-irogers@google.com/
+  v1: https://lore.kernel.org/all/20261208215047.2349040-1-irogers@google.com/
+
+Earlier history (Patches 1-15 were previously part of v1-v4 of
+"perf: Per-env PMUs, metric event sharing, and recorded event metrics"):
+  v4: https://lore.kernel.org/all/20261207043316.1158103-1-irogers@google.com/
+  v3: https://lore.kernel.org/all/20261120221332.2245191-1-irogers@google.com/
+  v2: https://lore.kernel.org/all/20261113195335.2865725-1-irogers@google.com/
+  v1: https://lore.kernel.org/all/20261103234502.1008382-1-irogers@google.com/
+
+Patch 16 is the mechanical perf_pmu_alias -> perf_pmu_event rename split
+out from the upcoming layered PMU events/metrics series so both
+follow-up series can rebase onto this common base without conflicting on
+pmu.[ch], pmus.[ch], jevents.py, and header.c.
+
+The series is structured into four parts:
+
+1. Core PMU deduplication fix (Patch 1)
+=======================================
+
+  - Patch 1 stops perf_pmus__scan_skip_duplicates() from skipping core
+    PMUs whose names share a prefix and differ by a numeric suffix (such
+    as armv8_pmuv3_0 and armv8_pmuv3_1), which previously hid all but
+    the first core PMU in 'perf list'.
+
+2. Per-perf_env PMU state (Patches 2-8)
+=======================================
+
+Previously, core_pmus, other_pmus, and sysfs scanning state were global
+variables in tools/perf/util/pmus.c, preventing perf from maintaining
+both the live host's PMUs and a recorded perf.data session's PMUs at the
+same time.
+
+  - Patch 2 makes lazy perf_env initialization thread-safe with
+    env->lock and C11 <stdatomic.h> acquire/release fast paths for
+    cached fields.
+  - Patch 3 introduces the host_env() singleton to represent the live
+    host environment explicitly, replacing the global perf_env variable
+    and session->header.env fallbacks.
+  - Patch 4 adds a from_env parameter to perf_pmu__init() to distinguish
+    PMUs reconstructed from perf_env headers from live host PMUs so they
+    never query host sysfs or get cast via container_of() to
+    struct hwmon_pmu or struct drm_pmu.
+  - Patches 5-8 embed struct perf_pmus inside struct perf_env (accessed
+    via perf_env__pmus()) and pass struct perf_pmus explicitly to PMU
+    find helpers, PMU scan helpers, and metricgroup__for_each_metric() /
+    pmu_metrics_table__find().
+
+3. Architecture-independent e_machine & CPUID matching (Patches 9-15)
+=====================================================================
+
+Now that JEVENTS_ARCH defaults to all, pmu_events_map[] contains tables
+for every architecture. Previously, map_for_cpu() compared the host
+CPUID against every architecture's mapfile.csv entries, find_core_*()
+matched by architecture directory name strings, and strcmp_cpuid_str()
+relied on host-architecture-only __weak overrides in
+arch/{arm64,x86}/util/header.c.
+
+  - Patch 9 adds e_machine__64bit() and e_machine__same_arch() in
+    dwarf-regs.h (normalizing 32/64-bit pairs such as EM_386/EM_X86_64,
+    EM_PPC/EM_PPC64, and EM_SPARC*/EM_SPARCV9 while keeping EM_ARM and
+    EM_AARCH64 distinct, plus EM_NDS32/EM_RISCV fallbacks for older
+    <elf.h>), and uses e_machine__same_arch() in is_pmu_core_len().
+  - Patch 10 records the ELF machine (e_machine) in struct
+    pmu_events_map (EM_NONE for test and common tables), limits normal
+    host map_for_cpu() lookups to non-EM_NONE tables matching EM_HOST
+    via e_machine__same_arch(), and falls back to the remaining
+    non-common tables when PERF_CPUID is set in the environment (with
+    cache invalidation when PERF_CPUID changes) so PERF_CPUID=testcpu
+    and cross-architecture overrides continue to work without rescanning
+    host-architecture entries.
+  - Patch 11 passes e_machine to find_core_events_table() and
+    find_core_metrics_table() instead of an architecture string.
+  - Patch 12 passes e_machine to strcmp_cpuid_str() and adds
+    pmu_metrics_table__find_e_machine() so expr__strcmp_cpuid_str() uses
+    the active CPUID map's e_machine (including cross-architecture
+    PERF_CPUID overrides).
+  - Patch 13 consolidates architecture-specific CPUID matching from
+    arch/{arm64,x86}/util/header.c into common util/header.c dispatched
+    by e_machine: exact comparison for EM_NONE, strict hex MIDR parsing
+    and variant/revision comparison for EM_AARCH64, stepping-aware
+    matching for EM_386/EM_X86_64 (limiting the incomplete-CPUID
+    pr_info() diagnostic to matching vendor prefixes), regex matching
+    for other architectures, and HEADER_CPUID conversion for x86 and
+    PowerPC.
+  - Patches 14-15 move the arm64 CPUID matching test from
+    arch/arm64/tests/ to tests/cpuid-match.c so it runs on every
+    architecture, and add test cases for EM_NONE, x86, PowerPC, RISC-V,
+    s390, and non-hex/malformed arm64 and x86 CPUIDs.
+
+4. PMU event naming cleanup (Patch 16)
+======================================
+
+  - Patch 16 renames struct perf_pmu_alias to struct perf_pmu_event and
+    associated fields/helpers (aliases, sysfs_aliases, cpu_json_aliases,
+    pmu_aliases_parse(), etc.) to their *_events* equivalents, keeping
+    PMU alias_name and external *_pmu__check_alias() intact. No
+    functional change.
+
+Changes since v2
+================
+- Rebased onto perf-tools-next (fa2e9e0dc1aa).
+- Patch 1: Updated Fixes: trailer to 3241d46f5f54 ("perf pmus:
+  Sort/merge/aggregate PMUs like mrvl_ddr_pmu") (Sashiko review).
+- Patches 2, 3, and 5: Replaced all new __atomic_load_n() /
+  __atomic_store_n() calls with standard C11 <stdatomic.h> (_Atomic
+  fields/statics, atomic_init(), atomic_load_explicit(),
+  atomic_store_explicit(), and atomic_exchange_explicit()), including
+  publishing env.e_machine via atomic_store_explicit() in
+  process_e_machine() and loading env->nr_cpus_avail explicitly in
+  perf_session__cpu_bitmap().
+- Patch 8: Replaced host-sysfs is_pmu_core(pmu) in setup_metric_events()
+  with perf_pmus__scan_core(pmus, core_pmu) matching both
+  core_pmu->name and core_pmu->alias_name, and filter hybrid evsels
+  against the canonical core_pmu->name (Sashiko review).
+- Patch 12: Added pmu_metrics_table__find_e_machine() in pmu-events.h,
+  jevents.py, and empty-pmu-events.c, and used it in
+  expr__strcmp_cpuid_str() instead of hardcoded EM_HOST so
+  cross-architecture PERF_CPUID overrides match properly (Sashiko
+  review).
+
+Changes since v1
+================
+Addressed all 5 findings from Sashiko review:
+- Patch 5: Have perf_env__pmus() return &host_env()->pmus when @env is
+  NULL, host_env(), or has no populated PMUs of its own
+  (read_pmu_types == 0, paired with an acquire/release store in
+  pmu_read_sysfs()), avoiding redundant sysfs scans and split
+  evsel->pmu identity on live sessions (such as 'perf top' or recording
+  sessions).
+- Patch 8: Propagate evlist__session() onto the temporary evlists
+  created in script_find_metrics() (with a NULL check) and parse_ids()
+  so metric group parsing, event parsing, and metric event setup stay on
+  the session's environment instead of falling back to host_env().
+- Patch 10: Add pmu_events_map__is_host_arch() checking
+  map->e_machine != EM_NONE && pmu_events_map__e_machine_matches(map, EM_HOST)
+  in both jevents.py and empty-pmu-events.c, so hosts where EM_HOST
+  defaults to EM_NONE do not match the common table in the first pass
+  and the PERF_CPUID fallback pass skips host-architecture entries
+  already checked in the first pass.
+
+Testing
+=======
+Built cleanly (0 warnings) with both GCC and Clang (DEBUG=1, including
+thread-safety analysis, mypy, pylint, shellcheck, python/perf module,
+and empty-pmu-events.log checks). Verified with 'perf test' ("Sysfs PMU
+tests", "PMU JSON event tests", "CPUID matching", "Simple expression
+parser", "Parse and process metrics", "Session topology", "perf list",
+"perf script tests") and cross-architecture
+PERF_CPUID=0x00000000410fd490 'perf list --details bad_speculation' on
+x86_64.
+
+This patch series was prepared with the assistance of Gemini (code
+refactoring, review-feedback fixes, and cover letter drafting).
+
+Ian Rogers (16):
+  perf pmus: Don't skip core PMUs as duplicates
+  perf env: Make lazy perf_env initialization thread-safe
+  perf env: Add host_env() singleton
+  perf pmu: Add from_env parameter to perf_pmu__init()
+  perf pmus: Introduce struct perf_pmus and perf_env__pmus()
+  perf pmus: Pass struct perf_pmus to find helpers
+  perf pmus: Pass struct perf_pmus to scan helpers
+  perf metricgroup: Pass struct perf_pmus to
+    metricgroup__for_each_metric()
+  perf dwarf-regs: Add e_machine__same_arch()
+  perf pmu-events: Add e_machine to struct pmu_events_map
+  perf pmu-events: Pass e_machine to find_core_*_table()
+  perf header: Pass e_machine to strcmp_cpuid_str()
+  perf header: Support CPUID matching across all architectures
+  perf test: Make the CPUID matching test architecture independent
+  perf test: Add CPUID matching tests for other architectures
+  perf pmu: Rename perf_pmu_alias to perf_pmu_event
+
+ tools/perf/arch/arm/util/auxtrace.c           |   9 +-
+ tools/perf/arch/arm/util/cs-etm.c             |   3 +-
+ tools/perf/arch/arm64/include/arch-tests.h    |   1 -
+ tools/perf/arch/arm64/tests/Build             |   1 -
+ tools/perf/arch/arm64/tests/arch-tests.c      |   4 -
+ tools/perf/arch/arm64/tests/cpuid-match.c     |  37 --
+ tools/perf/arch/arm64/util/header.c           |  48 --
+ tools/perf/arch/arm64/util/pmu.c              |   3 +-
+ tools/perf/arch/x86/tests/amd-ibs-period.c    |   5 +-
+ .../arch/x86/tests/amd-ibs-via-core-pmu.c     |   3 +-
+ tools/perf/arch/x86/tests/hybrid.c            |   6 +-
+ tools/perf/arch/x86/tests/topdown.c           |   6 +-
+ tools/perf/arch/x86/util/auxtrace.c           |   9 +-
+ tools/perf/arch/x86/util/evsel.c              |   6 +-
+ tools/perf/arch/x86/util/header.c             |  64 ---
+ tools/perf/arch/x86/util/intel-bts.c          |   4 +-
+ tools/perf/arch/x86/util/intel-pt.c           |   4 +-
+ tools/perf/arch/x86/util/pmu.c                |  10 +-
+ tools/perf/arch/x86/util/topdown.c            |   3 +-
+ tools/perf/bench/maps.c                       |  11 +-
+ tools/perf/bench/pmu-scan.c                   |  16 +-
+ tools/perf/bench/synthesize.c                 |  29 +-
+ tools/perf/builtin-buildid-list.c             |   5 +-
+ tools/perf/builtin-inject.c                   |   3 +-
+ tools/perf/builtin-kallsyms.c                 |  12 +-
+ tools/perf/builtin-kvm.c                      |   8 +-
+ tools/perf/builtin-list.c                     |  19 +-
+ tools/perf/builtin-lock.c                     |   6 +-
+ tools/perf/builtin-record.c                   |   2 +-
+ tools/perf/builtin-script.c                   |  12 +-
+ tools/perf/builtin-stat.c                     |  10 +-
+ tools/perf/builtin-top.c                      |  17 +-
+ tools/perf/builtin-trace.c                    |  18 +-
+ tools/perf/perf.c                             |   9 +-
+ tools/perf/pmu-events/empty-pmu-events.c      |  67 ++-
+ tools/perf/pmu-events/jevents.py              |  78 ++-
+ tools/perf/pmu-events/pmu-events.h            |  14 +-
+ tools/perf/tests/Build                        |   1 +
+ tools/perf/tests/builtin-test.c               |   1 +
+ tools/perf/tests/code-reading.c               |   5 +-
+ tools/perf/tests/cpuid-match.c                | 144 +++++
+ tools/perf/tests/dlfilter-test.c              |   5 +-
+ tools/perf/tests/dwarf-unwind.c               |   5 +-
+ tools/perf/tests/event_groups.c               |   4 +-
+ tools/perf/tests/expand-cgroup.c              |   3 +-
+ tools/perf/tests/hwmon_pmu.c                  |   4 +-
+ tools/perf/tests/maps.c                       |  21 +-
+ tools/perf/tests/mmap-basic.c                 |   6 +-
+ tools/perf/tests/mmap-thread-lookup.c         |   5 +-
+ tools/perf/tests/namespaces.c                 |   6 +-
+ tools/perf/tests/parse-events.c               |  38 +-
+ tools/perf/tests/parse-metric.c               |   3 +-
+ tools/perf/tests/pmu-events.c                 |  33 +-
+ tools/perf/tests/pmu.c                        |   3 +-
+ tools/perf/tests/symbol-lazy.c                |   6 +-
+ tools/perf/tests/symbols.c                    |   7 +-
+ tools/perf/tests/tests.h                      |   1 +
+ tools/perf/tests/uncore-event-sorting.c       |   6 +-
+ tools/perf/trace/beauty/perf_event_open.c     |   4 +-
+ tools/perf/util/aslr.c                        |   7 +-
+ tools/perf/util/cputopo.c                     |   5 +-
+ tools/perf/util/debug.c                       |   6 +-
+ tools/perf/util/drm_pmu.c                     |  16 +-
+ tools/perf/util/env.c                         | 362 ++++++++----
+ tools/perf/util/env.h                         |  32 +-
+ tools/perf/util/evlist.c                      |  16 +-
+ tools/perf/util/evlist.h                      |   2 +
+ tools/perf/util/evsel.c                       |  20 +-
+ tools/perf/util/evsel_fprintf.c               |   6 +-
+ tools/perf/util/evsel_fprintf.h               |   4 +-
+ tools/perf/util/expr.c                        |   3 +-
+ tools/perf/util/header.c                      | 216 ++++++-
+ tools/perf/util/header.h                      |   6 +-
+ tools/perf/util/hwmon_pmu.c                   |  20 +-
+ tools/perf/util/include/dwarf-regs.h          |  45 ++
+ .../util/kvm-stat-arch/kvm-stat-powerpc.c     |   3 +-
+ tools/perf/util/machine.c                     |  16 +-
+ tools/perf/util/machine.h                     |  28 +-
+ tools/perf/util/mem-events.c                  |   5 +-
+ tools/perf/util/metricgroup.c                 |  96 +++-
+ tools/perf/util/metricgroup.h                 |  18 +-
+ tools/perf/util/parse-events.c                |  99 ++--
+ tools/perf/util/parse-events.h                |   3 +
+ .../perf/util/perf-regs-arch/perf_regs_x86.c  |  11 +-
+ tools/perf/util/perf_api_probe.c              |   3 +-
+ tools/perf/util/perf_event_attr_fprintf.c     |   7 +-
+ tools/perf/util/pfm.c                         |   6 +-
+ tools/perf/util/pmu.c                         | 529 +++++++++---------
+ tools/perf/util/pmu.h                         |  48 +-
+ tools/perf/util/pmus.c                        | 367 +++++++-----
+ tools/perf/util/pmus.h                        | 262 ++++++++-
+ tools/perf/util/print-events.c                |  10 +-
+ tools/perf/util/probe-event.c                 |   5 +-
+ tools/perf/util/python.c                      |   4 +-
+ tools/perf/util/rwsem.h                       |   6 +
+ tools/perf/util/s390-sample-raw.c             |  16 +-
+ tools/perf/util/session.c                     |  42 +-
+ tools/perf/util/session.h                     |  22 +-
+ tools/perf/util/stat-display.c                |   4 +-
+ tools/perf/util/stat-shadow.c                 |   3 +-
+ tools/perf/util/tool_pmu.c                    |   5 +-
+ 101 files changed, 2151 insertions(+), 1106 deletions(-)
+ delete mode 100644 tools/perf/arch/arm64/tests/cpuid-match.c
+ create mode 100644 tools/perf/tests/cpuid-match.c
+
+
+base-commit: fa2e9e0dc1aa2df3815889cea0307bf73abc50a7
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
