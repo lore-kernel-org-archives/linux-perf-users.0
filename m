@@ -1,56 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246102;
-	b=MaLEUE/ANmfnsyt7A0vTvHDdPqVwvERzjyVCKJSauGsms8KXdR4ouDqY5Pqtnc36jL0y
-	 h8bDCiRYo+1F2AnC3WX7n+S7X2eEBSwwZQUtnHMWjCKm7qw2waxNdwPcIUKD+ibG/nLdt
-	 Dfl0flMlnOUP3YpBiNVCA78NIEO5dVQShpnzJTyMW1VDfblzvuGaJX53y37rMvvTnYZ1g
-	 DP6wQgVH9sYYdjPsws/r15FBIYpP6ytGBEfdO1hVZR5ITgiCF/A42zU2UuFOiwIvfvzzj
-	 P5yVwDLVVtW5kSD61MxkL0OpXjtP+SyGqHUu7iN0sVCQ0caS1412SU/0yGSQtgg7F7g==
+	t=1797246987;
+	b=2sXnUZqTGobGX/NXLLC3kfZModfq8ejdo5cR3x2zpFZSIRuVJ4Ll6S1ZhsmYa7BZQmXw
+	 gbW8iJ5KACOE0ywKwaIYyo2AI0giQHlbMNbzm4WX+2yWLI8A+LhXED1U60dnhL9J64S/R
+	 jVROEBYGUGfod7W7OQ8CXYw5lSLq1VGZKfTq4Lr6YhIiNALB1RnTdgnPP7h9q4Rwg8g3C
+	 cw898hkwyWVZrzhjpEVv4W44JbbuWKlf8N+4rjY8joPh9hvKvc+OcSdau7ru7tjBshZGr
+	 ji1fy9iieBKOiNDRwfsyTcIYC42AHzg0kmNczTpSPiLDfmTc1PoOxeUQklcZDhoC63A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246102;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=lwTWdMyr64ODRrjcna4d/Zf+wCCURsLdji1Dnf8MRoY=;
-	b=hf3/4jeqjlVsFjMqFHeFXNMWZR24ssp39x5AICVK90fmDzE37cGcI+bN6yeMzvuPO6rM
-	 QDGx3Jyz1Q2qyKPV2nHNdZdv1XMntb+xSSIRh2j8roBJ235dR/LD3bSKF89ZxtsCQYu6H
-	 hPu/zMAoGwNrs+Bd4s1QFgsusKs0xEURLK3HUoeWBH+7oAmmaqJNSVEAtweMp/1ECNDRQ
-	 Mp8/3Ohhmi3DBrZkjxBPOpb75752aof201bzqfYcfqPQv5ejLoEaTDO4a+d99FLwOJYBR
-	 /iKQzqozvhay51eZU0ZfiwdjP8MGjUV6MMmeZ8GnDDBtNi5znkmnhvyW6tk8/kA0nbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246987;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ozK5H2nvCcodCqi3ofiPe02U+B8WH3/Fj3h6+84kNfU=;
+	b=on2pnxVsTSZn44AwSyxnN8Ed2fYOsZ9YVz6sRdaeGuyLc3izVeLpij3P829WURiM+irm
+	 uqhNBGPN9Iw5nlVnayjTvetSOwl4Q4sEu/2kx9RuokWl501EO4rplqHwYklJDX7EgKZNN
+	 uWINXp92y4pc6qY0lW6dii/+ycxHM4S7JCZ/BCMpPLW0XXf3o+Qjfu1f+8cLTVKrMTKiO
+	 jtiCMf7BL8DW4zPTHBl0ozrtVngiXcOzaLEyjUUyD9JXKflz3ndZb/fofqYseOK3RNbJR
+	 ZD2Ixs16Sgf77DqHGYzZU5SphrPp1CXY7Z2/2+7hhm4CDhM7/gYv+tzKNGmyC/tF6sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bT9tOKvj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="T6/CQ9Fn";
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CFD4606A31D
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 11:01:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB6D1606A691
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 11:16:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB6D1606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bT9tOKvj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D944D1F00936;
-	Mon, 14 Dec 2026 11:01:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797246102;
-	bh=lwTWdMyr64ODRrjcna4d/Zf+wCCURsLdji1Dnf8MRoY=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=bT9tOKvjlt2ox3QY1gZqrVviJPrljxnHnxzmbMm2zCv1XFCZsZQnbGdIefCMWGBJX
-	 A7xVNrJOi7Kg3Qp4h3yNezLX3udSZXW/0NnOXqrWpd0Ua8bQ/3yS8Vdm/QTVMRGCAR
-	 9jNtPeQUIbiA/e9883rWpNRIuGpnlTwaHdtvERl1zjZBBy1us91Mvex4uz35x9UP0k
-	 HjnGD+9iE+IGBk3kPwJMkh4WFKslARcxdpCnFaYqd7ZxxrR6HOimezqDfxNz9l87wG
-	 uM1rUqu+AEvzd7tonbSKHYiI3Nkh3A7WxT9fonJyXEmjwHQpqAI0sdNEK6xm9Q/BvF
-	 APHLlzvRz9EMg==
-Message-ID: <sashiko-outbox-268365@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v20] perf stat: Refuse a group mixing tool and kernel
- events
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "TAKANO Mitsuhiro" <takano32@gmail.com>, linux-perf-users@vger.kernel.org
-In-Reply-To: <20261214103822.4062332-1-takano32@gmail.com>
-References: <20261214093243.3941497-1-takano32@gmail.com>
- <20261214103822.4062332-1-takano32@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T6/CQ9Fn
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3866a784546so4245691eec.0
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 03:16:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797246986; x=1797851786; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ozK5H2nvCcodCqi3ofiPe02U+B8WH3/Fj3h6+84kNfU=;
+        b=T6/CQ9FnbRthyjKOmy4ovBog0YmqvxWIj+xHJNQWLMMmGYuCYIj741/0IdFdzJQzZL
+         b/6+pXEEkDs9PiHzsZt2eNkt1HK2MC6HErFwaLXfu2If4kf1H8ubP7ZLrUL7GWk207NM
+         g2o2KIv6RnvhkdJFGz8CgzJFVjEngaaPVCOsI0z8fk51JkBRCoyrnD3o0F9RtTknhBxl
+         FxilppueHNjdmJKyqqq/JHGUnftymBPpKUlOcEDjCAmZTMZdbMUFCalWpTM3gfCPWvwz
+         pnANo0BgJG03LgK01JAnkNQoc85DPpaxsa+us4ES9YJJtWSPoEpWlqmCT8bn5Jo7k8Bj
+         gt2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797246986; x=1797851786;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ozK5H2nvCcodCqi3ofiPe02U+B8WH3/Fj3h6+84kNfU=;
+        b=ZpeBsOJk9wBL8fM0ToUtOX9MJJAHa9SIP6QX2CnAnoE/lcDvSOIbplM+MwpSlY9Lmz
+         gqXwNkc4YYoZQprzkSQfmQY9yAlja9/E3wYW0CyAFjTacazbjhjkU4Ta1Lf4T6ErXYx3
+         qeD20r/qeeIhVv+i6aFM2KcQA8f1Ex8ndrCkJxJFytFPJ9K3O3jS26Lvq6SljCipq86t
+         1U+e+UOw3aJ5fsg0g6xs5VjRleRZ0o7am2vc+bbMLuGahxyaP4WOBdXxNLFkbffbTJDA
+         3RmKKQa9cMfPi2D1a5gaJbAQuqDpKzbzMAXhQVocavmk8O/4B0hrjU1xBTUGmDsWSe47
+         cnYw==
+X-Forwarded-Encrypted: i=1; AL+hErFAsRxpA4SRGLEsvDC7G724wcR0kPTRJwxkolZM6dRQFgGJGPLx60OCXfX4AOUHW+XCssUI2DuFsvVR/RKDUWoI@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAaWX8noO6o4tgTup3/KlREmdmGSJ3KtJXCNX2092MxGXHtXIZ
+	53W4B07kf4v5B/2/c3Clf1kTmjn39zqDlzdc4RDGvg6zCrbNaoa++/+P
+X-Gm-Gg: AZFdTZeJZWiADwdbUDFO0c4c5nZdeJEz429WYe08G4MPe6rJsiphddnDYEz/xcczlRd
+	6XTbYEMfu40syHTvDjYKsvda4UZKU3ozfnqreEAfzd/pzb4UpdjtUMrmDl9hmU7MbJUIE8MYXJR
+	3RIBWCE8pfbDSP2RCaWc2Z2BC0lvHqyFFcgusSBealTCK0xlVG5JhUZLlIik8Jr/Mqutc325v5O
+	3g0affMVIecQmoDvZ74HjbbS0IHhpLoQdRchK+nmhYteU1O1sB8j1cFDwPZWCLWtKWuTisv4HGB
+	3resj2nmBhxA9W5cRwhmDsL/lb6OtTyk4Ik5ts7r3Um7PzbUFVsjf3iA0HLBp9/ho8H6vmr+VOP
+	3fC4BM2vA3Dan44MvUHobpUo7nRPh2xXLbpjNYC7jrepStb4kx2lviWRlPZZgmopDHWid5jHNci
+	RzXcwmvwRJ9M7GOjkLwRm+h5CkeIp6UN/1l3IApZLH5Pr7payRJt6zvAwS50zSH3hAmcTQ2+BL6
+	aR4M7NXAc2OaRWWfC709EvKQ7phWYpxnAe00Re3/Vhxn3R5GnMEdQ6qHKz0+hiTYIqL6bepCx7h
+	/D6oB03uvQqzI8CnUAflYcBpJyYQ54/AsHJDXJUDFc9gE2eChbIJcv7Gsf3H+w906+gCxMxM1Tg
+	Dpg==
+X-Received: by 2002:a05:7300:8188:b0:389:f269:35dd with SMTP id 5a478bee46e88-389f63ee605mr9187617eec.36.1797246985983;
+        Mon, 14 Dec 2026 03:16:25 -0800 (PST)
+Received: from Desktop ([182.161.246.158])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f7aesm41833048eec.6.2026.12.14.03.16.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 03:16:25 -0800 (PST)
+From: JunYoung Lee <ljyoung04@gmail.com>
+To: peterz@infradead.org
+Cc: acme@kernel.org,
+	adrian.hunter@intel.com,
+	alexander.shishkin@linux.intel.com,
+	david@kernel.org,
+	irogers@google.com,
+	james.clark@linaro.org,
+	jgg@ziepe.ca,
+	jhubbard@nvidia.com,
+	jolsa@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	ljyoung04@gmail.com,
+	mark.rutland@arm.com,
+	mingo@redhat.com,
+	namhyung@kernel.org,
+	peterx@redhat.com
+Subject: Re: [PATCH v3 2/2] perf/core: Don't loop forever on a bad pmd in perf_get_pgtable_size()
+Date: Mon, 14 Dec 2026 20:16:20 +0900
+Message-ID: <20261214111620.762626-1-ljyoung04@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214102208.GL2668804@noisy.programming.kicks-ass.net>
+References: <20261214102208.GL2668804@noisy.programming.kicks-ass.net>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,205 +112,45 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 11:01:41 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] perf test: stat+tool_group.sh {cycles:R,cycles} refusal fails
-  on x86
-- [Medium] perf test: refused_unopened() regex fails on hybrid
-  uniquified names
-- [Low] perf evsel: get_group_fd() hybrid CPU check runs before unopened
-  leader checks
-- [Low] perf stat: check_unopened_in_group() aggregates weak_group from
-  leader
---
+On Mon, Dec 14, 2026, Peter Zijlstra wrote:
+> Does it make sense to generalize and write it like so?
 
-commit 52963dd59c942f5cc3ead64c299b1d58519d90fc
-Author: TAKANO Mitsuhiro <takano32@gmail.com>
+Yes, checking every level makes sense. v4 will do that.
 
-perf stat: Refuse a group mixing tool and kernel events
+One change against your diff: the bad checks have to come after the
+leaf checks. A leaf entry also counts as bad on several architectures:
+x86 (pmd_bad() and pud_bad() reject _PAGE_PSE), arm64 (!pmd_table()),
+riscv (_PAGE_LEAF) and 32-bit ARM (pmd_bad() is pmd_leaf() on 2-level,
+!PMD_TABLE_BIT on LPAE).
 
-This commit rejects event groups in perf stat that mix kernel events with
-non-perf_event_open events or a retire-latency leader, skips unopened group
-members during enable and disable, and guards get_group_fd() against leaders
-without a perf_event_open descriptor.  It also adds a shell test and updates
-perf-stat documentation.
+With the checks in front of the leaf checks, as in your diff, every 2M
+and 1G mapping reports a page size of 0. I tried both orders on x86-64
+(v7.4-rc7, root, exclude_kernel=0):
 
-Link: https://lore.kernel.org/all/sashiko-outbox-227849@kernel.org/
-Link: https://lore.kernel.org/all/sashiko-outbox-231330@kernel.org/
-Link: https://lore.kernel.org/all/sashiko-outbox-232396@kernel.org/
-Link: https://lore.kernel.org/all/sashiko-outbox-249097@kernel.org/
-Link: https://lore.kernel.org/all/sashiko-outbox-249088@kernel.org/
-Link: https://lore.kernel.org/all/sashiko-outbox-260106@kernel.org/
-Link: https://lore.kernel.org/all/sashiko-outbox-265944@kernel.org/
-Link: https://lore.kernel.org/all/20261111-tool-pmu-leader-v2-1-3faa0fb98c5=
-1@gmail.com/
-Link: https://lore.kernel.org/all/awC_aZXD5FBGu4mO@google.com/
-Link: https://lore.kernel.org/all/awTXdgY38s2bijW5@google.com/
-Link: https://lore.kernel.org/all/20261123071913.653315-7-irogers@google.co=
-m/
-Link: https://lore.kernel.org/all/CAP-5=3DfUOaOWU2bk5tzYGcbbY30-py9een3R7Ai=
-tMw8eTN13+aA@mail.gmail.com/
+                          bad first    bad after leaf
+  kernel text (2M)        0            2M
+  direct map (2M)         0            2M
+  direct map (1G)         0            1G
+  vmemmap (2M)            0            2M
+  vmalloc (4K)            4K           4K
+  espfix                  0            0
 
-> diff --git a/tools/perf/builtin-stat.c b/tools/perf/builtin-stat.c
-> index 37752d6bfef45..b1fdf092fd0d9 100644
-> --- a/tools/perf/builtin-stat.c
-> +++ b/tools/perf/builtin-stat.c
-> @@ -2469,6 +2469,135 @@ static int parse_tpebs_mode(const struct option *=
-opt, const char *str,
->  }
->  #endif // HAVE_ARCH_X86_64_SUPPORT
-> =20
+espfix is 0 either way because its PUD/PMD entries are built with
+(_KERNPG_TABLE & ~_PAGE_RW) | _PAGE_NX, so pud_bad()/pmd_bad() are
+true for them. Without any bad check, that pmd makes pte_offset_map()
+return NULL and the walk spins on "goto again".
 
-[ ... ]
+So v4 has, at each level:
 
-> +			if (evsel__is_non_perf_event_open_pmu(pos) ||
-> +			    (pos =3D=3D leader && evsel__is_retire_lat(pos))) {
-> +				if (!unopened)
-> +					unopened =3D pos;
-> +			} else if (!evsel__is_retire_lat(pos)) {
-> +				has_kernel =3D true;
-> +			}
-> +			weak |=3D pos->weak_group;
+        if (pmd_leaf(pmd))
+                return pmd_leaf_size(pmd);
 
-[ ... ]
+        if (pmd_bad(pmd))
+                return 0;
 
-> +		if (weak && (evsel__is_non_perf_event_open_pmu(leader) ||
-> +			     evsel__is_retire_lat(leader)))
-> +			continue;
-
-[Severity: Low]
-Can aggregating weak from the leader skip the refusal when no kernel member
-is actually weak?
-
-On x86 systems with Intel perf metrics,
-parse_events__sort_events_and_fix_groups() merges force-grouped topdown
-events under slots without propagating weak_group.  For an input such as
-perf stat -e '{cycles,topdown-retiring},{slots:R}:W' -- true,
-arch_evlist__cmp() sorts slots:R first as the weak leader while the kernel
-members keep weak_group false.
-
-Because weak is set from leader, check_unopened_in_group() lets the group
-through, but __run_perf_stat() only calls evlist__reset_weak_group() when
-counter->weak_group is true on the failing non-leader member.  The group is
-never split and perf stat exits 0 printing <not supported> instead of
-refusing with -EINVAL.  Setting weak only inside the kernel-member branch
-would match __run_perf_stat().
-
-> diff --git a/tools/perf/tests/shell/stat+tool_group.sh b/tools/perf/tests=
-/shell/stat+tool_group.sh
-> new file mode 100755
-> index 0000000000000..737aaf61e79df
-> --- /dev/null
-> +++ b/tools/perf/tests/shell/stat+tool_group.sh
-
-[ ... ]
-
-> +refused_unopened() {
-> +  local group=3D"$1" name=3D"$2" rc=3D0 pattern
-> +
-> +  pattern=3D"^An event perf does not open cannot be grouped with kernel =
-events: "
-> +  pattern=3D"${pattern}(${name})([/:][^ ]*)?\$"
-
-[Severity: Medium]
-Will this regex fail on hybrid systems with multiple core PMUs?
-
-When unqualified '{cycles:R,cycles}' expands across core PMUs,
-__parse_events() calls evlist__uniquify_evsel_names() and
-evsel__uniquify_counter() rewrites cycles:R to <pmu>/cycles/R.  Because
-pattern anchors (${name}) directly after ': ' and expects a literal colon,
-refused_unopened() rejects the uniquified name.
-
-[ ... ]
-
-> +refused_unopened '{cycles:R,cycles}' cycles:R
-
-[Severity: Medium]
-Does this test case fail unconditionally on x86?
-
-On x86, parse_events__sort_events_and_fix_groups() sorts group members with
-arch_evlist__cmp(), which moves retire-latency events out of the leader
-position:
-
-tools/perf/arch/x86/util/evlist.c:arch_evlist__cmp() {
-    ...
-	/* Retire latency event should not be group leader*/
-	if (lhs->retire_lat && !rhs->retire_lat)
-		return 1;
-	if (!lhs->retire_lat && rhs->retire_lat)
-		return -1;
-    ...
-}
-
-As a result, cycles becomes the group leader and check_unopened_in_group()
-accepts the group, exiting 0 instead of 22 unless :X is used to prevent
-regrouping.  tools/perf/Documentation/perf-stat.txt also states that a group
-led by :R is refused without noting this x86 regrouping behavior.
-
-> diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
-> index d060fca8090f6..555904141baa2 100644
-> --- a/tools/perf/util/evsel.c
-> +++ b/tools/perf/util/evsel.c
-
-[ ... ]
-
-> @@ -2371,23 +2418,52 @@ static int get_group_fd(struct evsel *evsel, int =
-cpu_map_idx, int thread)
->  		return -1;
-> =20
->  	/*
-> -	 * Leader must be already processed/open,
-> -	 * if not it's a bug.
-> +	 * Leader must already be processed/open, unless it is one of the
-> +	 * events perf reads itself: a tool event keeps a procfs descriptor
-> +	 * or none, and a retire-latency event keeps none.  Both are refused
-> +	 * below rather than treated as a bug.
->  	 */
-> -	BUG_ON(!leader->core.fd);
-> -
->  	cpu_map_idx =3D evsel__hybrid_group_cpu_map_idx(evsel, cpu_map_idx);
->  	if (cpu_map_idx =3D=3D -1)
->  		return -1;
-> =20
-> +	if (evsel__is_non_perf_event_open_pmu(leader)) {
-> +		/*
-> +		 * A tool event has no perf_event_open() descriptor, or has
-> +		 * only a procfs one (user_time, system_time); hwmon keeps a
-> +		 * sysfs one and drm keeps none.  None of them can be a group
-> +		 * fd for the members.  builtin-stat.c decides on the weak
-> +		 * group split from errno.
-> +		 */
-> +		errno =3D EINVAL;
-> +		return -2;
-> +	}
-> +	/*
-> +	 * A leader that was never opened, or whose open freed its
-> +	 * descriptor, has no group fd to hand out.  A retire-latency
-> +	 * leader is read by the TPEBS reader rather than opened, and a
-> +	 * weak group keeps it, so report it the way the open loop
-> +	 * expects instead of reading the NULL array.
-> +	 */
-> +	if (!leader->core.fd) {
-> +		errno =3D EINVAL;
-> +		return -2;
-> +	}
-
-[Severity: Low]
-Can returning -1 from evsel__hybrid_group_cpu_map_idx() bypass the new
-unopened-leader checks?
-
-In callers that do not run evlist__check_cpu_maps(), such as
-perf record -a -e '{duration_time,cpu_atom/cycles/}:W' on a hybrid system
-where CPU 0 is a P-core, duration_time uses CPU 0 while cpu_atom/cycles/
-uses E-core CPUs.  evsel__hybrid_group_cpu_map_idx() returns -1 before
-either leader check runs, so cpu_atom/cycles/ opens standalone without
-triggering evlist__reset_weak_group() and remains attached to the removed
-duration_time leader.  Moving both leader checks ahead of
-evsel__hybrid_group_cpu_map_idx() would reject unopened leaders consistentl=
-y.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214103822.4062=
-332-1-takano32@gmail.com?part=3D1
+pte_offset_map() is given the local copy of pmd, so once that copy has
+passed the present, leaf and bad checks it cannot fail, and the
+"goto again" retry is dead. v4 drops the retry and turns the NULL
+check into a plain "return 0".
