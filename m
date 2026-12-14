@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260529;
-	b=W0FLcv48ixPlCyerfLwctNNnIITRnhC7SSacfywTd2RD13RWt1u9nnaCpbf0/lo/PC5a
-	 QgJGueOJ1DgODbFMhhFwIh52vq0qZq53rsvVPW+D/Rlkk+MWB/5BqhPXwl8dFSSqnMCBe
-	 NjF+n1voFOoLcMYbXb6jQTy7q20cvc1iByJurUUSQaxon9AdxBTUKycp69vuKcuvBjpdw
-	 VO6NoVDcIli2zxDQ4imORGVpOdqt3mRdPBhJ6RqhoUFMjBnseVlMLUz8KXwqKxbtaHN2T
-	 zwpuW108/ZgT6p8lqC0Tuu2kGoLXM+cZRwR3J5oN5mRzKS70Jht8uukHV84wMxgp4/w==
+	t=1797260531;
+	b=vTZ3oAMKAURKU5Rqzr1MFqRyZmAtffqdsqFKE8bx9XmX6TIlPXNtKlNjsM5LA6cy7M0t
+	 YjQ7PPJ5ClfW0byMpQSR8huTJ90c9KbwF5on6S/5kEOC+a3OghcAPrq4Jsz3hwabQmosQ
+	 rbL8Wo98JzI+oDA+90XG/twivMu1N72myukEW7/n2/UMd6XVdpez2USVvT6yTvexM6q9Q
+	 Srz57RDdBGH7lir2Fm5qLu9zqr3106h4E26V53B/dB5uI5uZF3takjUpvL1X+3wJKNJ7l
+	 wOth+vAhkRCE8RzRa47ypZHo3hfugjEkmz+akGfjbqOTTWyYJgJcNlEtXXAAdQwizjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260529;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260531;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=PVoPT7m0nDpfolvA42Q4lUP/tawHFelgWyzWUE2nmE4=;
-	b=vNaiktZyEWGcunxJFwIo1D+9xpIXbxRwJhzdPrK9WIOxiMcTOXKqza2aqSmFMh+8JsJq
-	 SjkxeZcIWGc/k6NMYtQ+5NSPS5ge7yCEnVUG5qJxI0SF+ZqB0Tt6TSo1Y28V0SzLRIPT5
-	 EFgTrTM4t9SUuF3k174Mn2VC1jf/bB4BI1QJAzP8PgXJJGr8e45tncmEkSvIXkQ2EyOdG
-	 rPRcYgOvymNT9gnXLudlFfM1PXpsVtGbXdPs7yalCa6EckUxyauFa0K8sQW0ZZLKE60kE
-	 KLDmSNX5Q3k4/Q+G2SCLp037Jbbizrqi5D55dymgzpAPCIMcVEdIQ7BzmerV5qWNwUg==
+	bh=eYO4cqXDHkrN5M8dTSemM9Eg4CuhPUrlhvdmiJxlvys=;
+	b=nGhHbsLadMH+MFrs/+dlaEeNK7/nyMiSHFYy0GGRP7pYcF43CGO+Yb4pp3iLPMDhULfk
+	 zP6Gm9b8juM+XASUbHKdoO8oHYLsz/bUupJ9AaY7YLXgbmyBeRpRp24zq01YhK6nByogD
+	 4859P1ZilIcOdnX/lTUPJvl673cZUnCqMIiQM45i1ALo19Qj4KY3/nEcniHyOWwd+KS3k
+	 2CldU2Bhq1/uMu52UE8fag2YS7O6kt45qw/BtQm8qhMHB4pGtLstN3jprxS923czMfKku
+	 2G3Kuf+78fI/O5VtIG28zu7MMX2SYmE6zK00IVmNvKrv6v7KpO7JjiXnxSpCr0XRnIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zUHrqF6J;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AMMFvITZ;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91475606A698
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:02:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91475606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A910B606A6BD
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:02:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A910B606A6BD
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zUHrqF6J
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso3050545e9.0
-        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 07:02:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AMMFvITZ
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc28257948so33737485e9.3
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 07:02:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797260528; x=1797865328; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797260529; x=1797865329; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PVoPT7m0nDpfolvA42Q4lUP/tawHFelgWyzWUE2nmE4=;
-        b=zUHrqF6J/q3IMIJAi4vCylIsTKaIZffkQVm2GAfwbTkvA9QrsKUY9RND/YaSgMmoCE
-         O3Wj38njZlkqwWR2k+UF5WD8kC1EwjTfZoTDXx8T2XHGCxFCXd1Su30nI7xYZNkNoD9O
-         yHSQfMlQEej1R0DBaU8dw4aVRSQIxLAnSZVsdRKeZdAjYPwwEa56omM+bXZs2w0TKf31
-         bCJqvQMZo6T2bxlLlP/l0lV2QpgSNxqJCHJ/2v0M2Gp84+If2LLDK0OZz/LEzYKg6qYi
-         tRP9hLrNHenAKvCcoLDDduQkApAmL8+zzYTePh8E1phkxixIL7pMgSTuRhkWKigNT96h
-         fJ2g==
+        bh=eYO4cqXDHkrN5M8dTSemM9Eg4CuhPUrlhvdmiJxlvys=;
+        b=AMMFvITZ//7AYvj3xbnqmWCDIqV+6k2LIY2HaQLwSzbStDd7UfnLtd2fsQoXxN6Vz3
+         lcViy31jZwVQ+bm5BfMrDiuujgg1RLIrf15ZbkkUC2TXgEvgtnGq1wZD+fqxxqZY1Z6c
+         IrvZawmqVn9KWhBBz3LN6ntVdOMmUYQRe1v6eKW8x+E+8vc2moCpwIcdT9GDwrHFcze3
+         joyYp0JaY4qYQXhVJn6HYBVoMT01pQ06Ey0uObWIHQNb/8Q2gxwf7cQm+BZSWKKGfhEY
+         Cu6Qn92gBL14EYBtZTKI5RqzBvyh3tg6/Hqym9GuYciSB05ghf5eurfc8nUQDXkL4wKa
+         iv6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797260528; x=1797865328;
+        d=1e100.net; s=20260707; t=1797260529; x=1797865329;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PVoPT7m0nDpfolvA42Q4lUP/tawHFelgWyzWUE2nmE4=;
-        b=Q2AJDjbbAqX+qLs6FatnELW6AsiQMHiombckqiAMki0dAMceo99w3g5Ln9KPCfqjG3
-         J0/Nc6ea+2YZ0WkbQeVzSSrm8JVriD566kphH8Rnc4PxRmBzqFRWJCewP66/8gNUVjGV
-         hUPOKOsB37zFgPOW4seX77340HqKPOaz4sIaRHuQqTXI2RQfwtYU2xVZDxmzn/T6mPRo
-         Eo9/9wuOM6diqQMAME0UrFug+F5Eyg6SazTnxjcC/q+BN3Tm1USVc/QO6zC1RKRKVifB
-         kP77YlYX7OEw0W/v0wlqCTSfnKnp6Jv0uVZG4T0KdZBnY4AJhY31MH9Gt/an3p7RLiZX
-         Hc1A==
-X-Gm-Message-State: APuU4Z9/9Oi7TpQDISdxNTIe2F80G9z+oT70vBM4+i8SuK0i3xMy8bTC
-	AiISswuZCj2FDPJceQLSBDGw8tDqq5zItPIDL49ZU0oC2SI/zUaw8iWXjYxIT2rPBcvfsO1rTzh
-	1Qi8X
-X-Gm-Gg: AZFdTZdzjiZAUvkL+STGAONxLMeGDcpCDj5wtjUqBM/9GxAXW1L98AeCiaG1gPoQAW5
-	BV37z1XkBCCh+BM9iHz7Vvl9Gw2e1fLfCNkiw52gnD6uB3JVeU9OEK759lX9SPi7JsMwap0DlzK
-	ZwT+qrKybSxqv4Pm+syJj0m0/Nve6j18JuybbHBZsXxp7GtJjZ3aZdJLEta545sRCkQq6ry8Q7f
-	w97iLzJhh8bYfYdBLmwI8yNWtVkx5zxnC/Sis3zVQZYC7ecFgT9yw20r5HcYST4pDblAZJKIiRn
-	GEfli6R52o8w117dFZRRZdDHsD7ZHciY+6VJiI3xejWyNH6+5bl6AFMeD8eAGeoA6WcYHZX2bqA
-	3aGYf7xXlfeiszvejqTxblf2pX8VR/nYozknDTTjAnXNgTj8N6VQQRBwPEYc3R/H8epg1teGGxT
-	JUGTw0Fcndeh/4bnW0aj0A5ZdVkBLBjLTQcLX/4maV4KU38qxRuKHCWKQa89zm2ORrFRWBrBG8L
-	d6yiRSMXfJBhF1zUTFrOnnqMws3PMyx3bQfYr2PjjHl+JeoFdJ+Z86ioF66rueoVKJU6fm0dgBN
-	hGUc0BeiOv5G+gUGl/Pop9MqY+ipcDI0
-X-Received: by 2002:a05:600d:82d3:b0:4a4:4d57:8487 with SMTP id 5b1f17b1804b1-4bc3686ef7dmr124823615e9.5.1797260527941;
-        Mon, 14 Dec 2026 07:02:07 -0800 (PST)
+        bh=eYO4cqXDHkrN5M8dTSemM9Eg4CuhPUrlhvdmiJxlvys=;
+        b=VtpI23I/tutcA06Zay0Gz5gXVgCCPSih+9quKvKBwE2+g8AxR00q4fA8SALctPpD0W
+         APRAvEN8L6EmgU/3yzHRWWLzAczqX1xsvLCVOqMVz9vkVypVjD/XjS22wHmX/Z7+eAmG
+         KcrjzzNjJbYtwxX4OyrsT7V7RotcIvlbMfUhj7pbjwYDTbO+xhvXyuYGZiEQaDFd2dzq
+         ZuXg1WZs0Reui/tZSPWX729wJ797r6V4XObcuKYWAHGH2AWE5zElkLgVFC77N9eNpO6B
+         132YKSPBKrfAqOKTsCQuSWrE63dxtBFNx8BSe95oZYu0wj1PvFRvSSpGyIlCNU2YtzDt
+         otAQ==
+X-Gm-Message-State: APuU4Z8CLH0B0tuja8uAs+phGsxxTkCkPwQLS2ghAQc69SuOutN2XveB
+	2qu28ZbIQmiPS3UsyzmkgoL9mgDodWnKw2itfNpiYbNMpUwTwNRLrzwj0wueI9b42bkbOYB4EOq
+	lXBLL
+X-Gm-Gg: AZFdTZeR2YV09mVOfFVR7CEpBGXSL0wCAuIBAjtyMi1R8Bx+egxPWXQdbgzGpoD35Z0
+	1nArsOo1HbMZV5X8zamNMZ7CuWeAez3eP2mznTQTxiOUI5EUHxo1GaJ7lTY929OzDJKj2DMjvYR
+	NFbA19hN+F6KiNPNtzWQBa6HqEclZUlEOQOivM2RcqPY8Z89dTUqA3RJKXmUaw3RlXJLFlqt1vV
+	zRl2l/0fb8BCcQNj29CoZAxKDRHslLGS4FU/bBuOF8IFzoOnpTyexLk3Z1emB8DSc9+Ol8EAetp
+	SJMgpRCfZXQOzTK5/kCNIRYGqFlJ+Y4DmRy4hmkfvx7myo6bIl6D+36ahTaZKa83RP22mBCvWWA
+	ddzQgponRQcCXIYUAnuHtVAduEDhoS3h0f3xzzQQv7rX/9yvN+N9JUJuPaZLIxdj9lHnjLS6MOu
+	bkxXGnOr2sjJ97+ZeLhLf2MeYk0qnuueoVwJ+gDaMQr4hnMWPK9a36T2w+OL4PIfGtUuUZA5Pwi
+	UlSXXwNiNdSdgMKnXafTxIDTUY3vJiAf39ok4nTaHV4qci4Wq+j41OoKq4ArIthjH53Mxzx8z/V
+	odyJDC2NEkfUEVxu3A00GrCw8830cbHF1n9RbrJOSLe1a2eTeCllTw==
+X-Received: by 2002:a05:600c:8b76:b0:4bb:7347:d5df with SMTP id 5b1f17b1804b1-4bc34d4f2a8mr132481495e9.13.1797260528981;
+        Mon, 14 Dec 2026 07:02:08 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm4641255e9.10.2026.12.14.07.02.07
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm4641255e9.10.2026.12.14.07.02.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:02:07 -0800 (PST)
+        Mon, 14 Dec 2026 07:02:08 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Mon, 14 Dec 2026 15:01:09 +0000
-Subject: [PATCH v3 04/36] perf cs-etm: Disassemble from the same kcore that
- Perf decoded with
+Date: Mon, 14 Dec 2026 15:01:10 +0000
+Subject: [PATCH v3 05/36] perf cs-etm: Use the exception level to tell
+ kernel from user
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-james-coresight-jit-v3-4-ded477841da5@linaro.org>
+Message-Id: <20261214-james-coresight-jit-v3-5-ded477841da5@linaro.org>
 References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
 In-Reply-To: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -107,62 +107,70 @@ Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
  coresight@lists.linaro.org, James Clark <james.clark@linaro.org>
 X-Mailer: b4 0.16.0
 
-When a recording was made with --kcore, Perf decodes using
-perf.data/kcore_dir/kcore, but get_dso_file_path() in the disassembly
-script ignores it and uses a vmlinux from the build-id cache or the
-standard vmlinux paths. Fix it by using the kernel DSO's path when Perf
-loaded a file for it, which is the kcore for a --kcore recording.
+cs_etm__cpu_mode() decides whether an address is in the kernel by
+comparing it with the kernel start address. On arm64, modules are loaded
+below that, so module code is looked up in the thread's user maps which
+results in a decode failure.
 
-The test already used --kcore, and now that this works automatically,
-drop the unnecessary -k from the perf script part of the test. Also
-update the script's usage documentation to remove it.
+The exception level of the trace is known for ETMv4 and ETE, so use that
+instead and only fall back to the address when it's unknown. This
+enables the ability to decode trace from kernel modules.
 
+Fixes: 20d9c478b01a ("pert tools: Add queue management functionality")
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/python/arm-cs-trace-disasm.py                      | 9 +++++++--
- tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh | 2 +-
- 2 files changed, 8 insertions(+), 3 deletions(-)
+ tools/perf/util/cs-etm-decoder/cs-etm-decoder.c |  6 ++++--
+ tools/perf/util/cs-etm.c                        | 12 +++++++++++-
+ 2 files changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/tools/perf/python/arm-cs-trace-disasm.py b/tools/perf/python/arm-cs-trace-disasm.py
-index c74f42837eb8..edc375b97c98 100755
---- a/tools/perf/python/arm-cs-trace-disasm.py
-+++ b/tools/perf/python/arm-cs-trace-disasm.py
-@@ -28,8 +28,9 @@ Output disassembly with objdump and auto detect vmlinux
- Output disassembly with llvm-objdump:
-  perf script arm-cs-trace-disasm -- -d llvm-objdump-11 -k path/to/vmlinux
+diff --git a/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c b/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c
+index b9397151748b..f133e11ccc7b 100644
+--- a/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c
++++ b/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c
+@@ -462,7 +462,8 @@ cs_etm_decoder__buffer_range(struct cs_etm_queue *etmq,
+ 	packet->last_instr_type = elem->last_i_type;
+ 	packet->last_instr_subtype = elem->last_i_subtype;
+ 	packet->last_instr_cond = elem->last_instr_cond;
+-	packet->el = elem->context.exception_level;
++	if (elem->context.el_valid)
++		packet->el = elem->context.exception_level;
  
--Output accurate disassembly by passing kcore to script:
-- perf script arm-cs-trace-disasm -- -d -k perf.data/kcore_dir/kcore
-+Output accurate disassembly of a --kcore recording (the recorded
-+kcore is used automatically):
-+ perf script arm-cs-trace-disasm -- -d
+ 	if (elem->last_i_type == OCSD_INSTR_BR || elem->last_i_type == OCSD_INSTR_BR_INDIRECT)
+ 		packet->last_instr_taken_branch = elem->last_instr_exec;
+@@ -607,7 +608,8 @@ cs_etm_decoder__set_tid(struct cs_etm_queue *etmq,
  
- Output only source line and symbols:
-  perf script arm-cs-trace-disasm
-@@ -105,6 +106,10 @@ def get_dso_file_path(dso_name: str, dso_build_id: str, vmlinux: Optional[str])
-             or dso_name.endswith("/vmlinux") or dso_name.endswith("/kcore")):
-         if vmlinux:
-             return vmlinux
-+        # Use the same file that Perf loaded for decoding, e.g. the recorded
-+        # kcore. The name is only a path once Perf has loaded a file for it.
-+        if os.path.isfile(dso_name) and os.access(dso_name, os.R_OK):
-+            return dso_name
-         if dso_build_id and dso_build_id != "[unknown]" and len(dso_build_id) > 2:
-             bid_candidate = os.path.join(
-                 buildid_dir, ".build-id", dso_build_id[:2], dso_build_id[2:], "elf"
-diff --git a/tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh b/tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh
-index 404317c2b96f..bd207507da30 100755
---- a/tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh
-+++ b/tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh
-@@ -50,7 +50,7 @@ if [ "$(id -u)" == 0 ] && [ -e /proc/kcore ]; then
- 	echo "Testing kernel disassembly"
- 	perf record -o ${perfdata} -e cs_etm//k --kcore -Se -m,128K -- touch $file > /dev/null 2>&1
- 	perf script -i ${perfdata} arm-cs-trace-disasm -- \
--		-d --stop-sample=6 -k ${perfdata}/kcore_dir/kcore 2> /dev/null > ${file}
-+		-d --stop-sample=6 2> /dev/null > ${file}
- 	grep -q -E ${branch_search} ${file}
- 	echo "Found kernel branches"
- else
+ 	packet = &packet_queue->packet_buffer[packet_queue->tail];
+ 	packet->tid = tid;
+-	packet->el = elem->context.exception_level;
++	if (elem->context.el_valid)
++		packet->el = elem->context.exception_level;
+ 
+ 	/*
+ 	 * A timestamp is generated after a PE_CONTEXT element so make sure
+diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
+index a75b550f1267..0bc54c281ad4 100644
+--- a/tools/perf/util/cs-etm.c
++++ b/tools/perf/util/cs-etm.c
+@@ -1134,8 +1134,18 @@ static u8 cs_etm__cpu_mode(struct cs_etm_queue *etmq, u64 address,
+ 			   ocsd_ex_level el)
+ {
+ 	struct machine *machine = cs_etm__get_machine(etmq, el);
++	bool kernel;
+ 
+-	if (address >= machine__kernel_start(machine)) {
++	/*
++	 * Prefer the exception level when it's known, because arm64 modules are
++	 * below the kernel start address.
++	 */
++	if (el == ocsd_EL_unknown)
++		kernel = address >= machine__kernel_start(machine);
++	else
++		kernel = el != ocsd_EL0;
++
++	if (kernel) {
+ 		if (machine__is_host(machine))
+ 			return PERF_RECORD_MISC_KERNEL;
+ 		else
 
 -- 
 2.43.0
