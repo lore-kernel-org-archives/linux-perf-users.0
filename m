@@ -1,57 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269493;
-	b=v3FUi/oifM8/Cfqsnv+/wHW9voFnRorK1frdyrc1UZWgmmgVs9tYmnR2GuV9qgLRWEsJ
-	 zDZ/CnU37DhY3enttVGcDjVqBZ/BhCCDtcR0AxPl/Lns6F3Tentx/xaHQiBnOF8ywpp16
-	 tl0Q5xa02k+u1uDgi19Gk7diE9+bVwNShnzTygRUWQbV+ihdrKOrxSAJyvzQdXX16BmH1
-	 w3Gq81Ny2aKdRhhUK+G0rVvvCbn337vfs+E31ragl38J4A4nqDHb9CY/7nE0W+pXvScKH
-	 SenTNVcJSOr6m3hvolTCe0Ao2qigNgzxLUZBTjf3s2Sm7TL1sZMkF9M64r/hECgqF1Q==
+	t=1797269667;
+	b=zXCQwG59TTlR0MFpS/KcNKGYLEVdG/fGHyIHppFtSHmTzBU/nNA6OCLu1C4EsuWLb7As
+	 X8KZ0uYX5ZNQJclY7VNZr5I/4ojp7P9h1QWQ86PWhYjpWSVQ93CsogLlteumE60mOC72z
+	 tVaZumxR3UX/FclqMc32nemH7qZrX+obgkKRjlP8D0THjNSTiy0A6twy+kII1GhCbxquR
+	 TZleo2z1i0U36QkmRcRIk+Q/0Nrru+hfp0U2reKEeScWRDXO0a0xiEpuJJvLJf+wz8ymi
+	 PLBbRT42BVPoPK2wy0X1Qu1vCrKfSeBulp/rhCG5UEtIbyapW0QjNL1pK9OjQmC+lUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269493;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ZarAWF198x60fxOy1erFqt4aRS4nJVS3Pygm1DyrD08=;
-	b=VkpbKQpoCuZrEcLzLPSYP/9iznstGrpMzSRRaHkN82+NSkMDFeZxkVQrgmWPgISnOpzX
-	 SUzcWAORthdB2Xu+2wZiH9AsywNoDqNa6+lcWdmCJtUxXjMUrfZB/p0PhRZMhLx+j7gJo
-	 MQ6BP4dQY4E6G6mboMFm9s6dJDCT1OE4U6EwwkFaRl65uZH80Wwy5+IvGxTR3JgX/5qhT
-	 nWN4A9itLIuIdvy5tLiZJVwQcBLW1ZGll7hVjJJ3nO3cdWfBXsNynwZAJFeKkNsC47vG0
-	 03UaH/juT8kMfnr5EmPVpAYN2hg4oTtpvwn86ZMCoKqAZfXlgsN4J6PtHMwmxR0ikow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269667;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=bhszOkyao41iYzVlzoQHIW7r8UdxnbjHIdK4TugKBr0=;
+	b=yEYRN3ef8H3sMkaMXUdiRVz1Ja4sIapDipqP6guL/571EgSuC7SNW+LV+/CbbiD0dvNA
+	 E3+7H0mTThjNSaaLhab4X3U2jD6uk0cBLdYztmBCevYJGC6PHVR9z8yIAZc8fE4IgDt66
+	 HcpzQaQjaXw93sUsPLczKzqAm+JKnV2PAmPxkROn7iGCUPbJBTrE3FXDDDbODOHFzS8dq
+	 UtqceCN82m5NZUpaWNQWb6g4viufyHARxOY2ZnMTgAu+OBXrfPSBCZya4dUXukt2YyXmu
+	 VOynFEUDSHIEFLIZqKeetFha3RRsZb2ejrBSjx0fHqnrFCEiUVHAHLBHBuH4829tthw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDDfQOg9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=REkZ75pV;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E26FD606A31D
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 17:31:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB544606A31D;
+	Mon, 14 Dec 2026 17:34:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB544606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDDfQOg9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB4261F01564;
-	Mon, 14 Dec 2026 17:31:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797269492;
-	bh=ZarAWF198x60fxOy1erFqt4aRS4nJVS3Pygm1DyrD08=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MDDfQOg9ycSlqo+ld3HkIW8C36mCfFKZMXeIOPp3ieVvPZzh9iMU2GkzlhJqv5th4
-	 LqMjBEHF3DKCcIktOwFiTmyLRA5PyIAXiCdeXjAlukmni3KxG3j/3TFe9joSIAseEy
-	 s/xg6avWN1S2oelLBlzGU44jyc9KOY0iEHFdWQ9LDGj3aYl42MOI137a2bMfXczZGD
-	 HeNBPwIPx6aGoYeNThT/nUTX6bTNItbes2674pVvTZA6DCGj1+Fw1/vG/CYQbbSLth
-	 plI5c+KVYHRM8eRAjDSCiGBBFmX/xe4xH3FfrNsEBIUOjIxYrmfCSoDmTAzFyfhTCY
-	 Q4tMeeMwrAMKg==
-Message-ID: <sashiko-outbox-269159@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 04/16] perf pmu: Add from_env parameter to
- perf_pmu__init()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ian Rogers" <irogers@google.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261214171845.152676-5-irogers@google.com>
-References: <20261214171845.152676-1-irogers@google.com>
- <20261214171845.152676-5-irogers@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=REkZ75pV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=bh
+	szOkyao41iYzVlzoQHIW7r8UdxnbjHIdK4TugKBr0=; b=REkZ75pVbbGczNchpj
+	q5636vGYWFhl31HBMGM7iry8iNmQKpt60Wif9uF1Qs9KFWtJx5rv3elfyRRh8yDk
+	ETGeprsch0sef8uZT5GcaRYOlZ1Qi4p+P5cZOOC9RPGHEKlM0huzw0lIKnCZUEqV
+	Hz6Mxu8K8Ntk7vyezzIRajtXk=
+Received: from iymb-virtual-machine.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDHl_xsKCBrt2u7OA--.13278S4;
+	Tue, 15 Dec 2026 01:33:33 +0800 (CST)
+From: iymbai@163.com
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bai Yuanming <iymbai@163.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] arm64: hw_breakpoint: Fix single-stepping for per-cpu events
+Date: Tue, 15 Dec 2026 01:33:32 +0800
+Message-Id: <20261214173332.7-1-iymbai@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,107 +67,123 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 17:31:32 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDHl_xsKCBrt2u7OA--.13278S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Gr45KF1ktr15CFy8JF47urg_yoW7Zrykpr
+	ZIvrnYyr4DGry29wnIvw1jyF13Cws7ZrW5KF1kt3yFy34Y9ry3WF4kW345JrW5Cr97Xa4Y
+	yrWjqFy8ZFWUZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEv38UUUUUU=
+X-CM-SenderInfo: xl1putrl6rljoofrz/xtbC+g0I12sgKG3yVQAA3B
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] perf pmu: size_t underflow in perf_pmu__num_events() for
-  from_env tool PMUs
-- [Medium] perf pmu: from_env PMUs still access live host sysfs via
-  unguarded helpers
---
+From: Bai Yuanming <iymbai@163.com>
 
-commit aefd6ac7a18db2d7e5dbe33ab980d4d5691ebf31
-Author: Ian Rogers <irogers@google.com>
+Per-cpu kernel watchpoints (hw.target == NULL), created via
+perf_event_create_kernel_counter() with a custom overflow handler, receive
+no single-step recovery: every hit re-executes the watched instruction,
+pinning the task in an exception storm. perf_event_alloc() sets hw.target
+only when a task is supplied, so a NULL target marks a per-cpu event.
 
-perf pmu: Add from_env parameter to perf_pmu__init()
+do_breakpoint() and watchpoint_report() only take a step for
+is_default_overflow_handler() -- the default overflow handler path, used
+by perf_event_open() and kernel counters without a custom callback.
+watchpoint_report() also steps when a kernel-mode uaccess hits an EL0
+watchpoint, since userspace cannot step that access. A custom overflow
+handler cannot perform the step itself: recovery needs private
+hw_breakpoint.c helpers, and perf core does not single-step breakpoint
+events.
 
-This commit adds a from_env boolean to struct perf_pmu initialized via
-perf_pmu__init() to mark PMUs reconstructed from perf_env headers, and
-guards tracepoint, hwmon, and drm PMU callbacks against accessing live
-host state or casting plain struct perf_pmu allocations.
+The in-tree samples/hw_breakpoint/data_breakpoint.c registers a per-cpu
+watchpoint via register_wide_hw_breakpoint() with a custom handler. On
+v6.19 (qemu-system-aarch64 TCG, -M virt, 2 CPUs), loading it with
+"insmod data_breakpoint.ko ksym=dirty_writeback_interval" (the default
+ksym=jiffies fails because __symbol_get() only accepts GPL-only symbols)
+and writing the watched kernel unsigned int via
+"echo 600 > /proc/sys/vm/dirty_writeback_centisecs" freezes PID 1: at
+least 14,640 handler reports were visible while printk dropped 6,799,364
+messages; the host timeout reaped the VM at 239.6 s, 208 s after the
+first hit. With the patch, the same write produces 3 hits, each followed
+by a managed single step, and returns.
 
-> diff --git a/tools/perf/util/pmu.c b/tools/perf/util/pmu.c
-> index adf85d0c26c2e..ff2b33b45c738 100644
-> --- a/tools/perf/util/pmu.c
-> +++ b/tools/perf/util/pmu.c
-> @@ -1200,9 +1200,10 @@ static bool aliases__equal(long key1, long key2, v=
-oid *ctx __maybe_unused)
->  	return strcasecmp((const char *)key1, (const char *)key2) =3D=3D 0;
->  }
-> =20
-> -int perf_pmu__init(struct perf_pmu *pmu, __u32 type, const char *name)
-> +int perf_pmu__init(struct perf_pmu *pmu, __u32 type, const char *name, b=
-ool from_env)
->  {
->  	pmu->type =3D type;
-> +	pmu->from_env =3D from_env;
->  	INIT_LIST_HEAD(&pmu->format);
->  	INIT_LIST_HEAD(&pmu->caps);
+A per-cpu counter module quantifies this. Unpatched, 1,738,484 watchpoint
+hits make no store progress, and the first "alive" marker appears only
+37.8 s after start--after our harness left its test sequence and entered
+teardown, so it is an artifact rather than recovery. Patched, 100,000
+stores complete in 3.3 s with 100,449 watchpoint hits (about 1.004 per
+store), each followed by a framework-managed single step. The unpatched
+PASS line is likewise a teardown artifact; the userspace default-handler
+control passes in both runs.
 
-[Severity: Medium]
-Can a from_env PMU still read live host sysfs files for core or uncore PMUs?
+The fix extends the default handler's stepping policy to per-cpu events:
+per-cpu events have no userspace/ptrace consumer to manage stepping, so the
+framework steps them. Per-task events (notably ptrace/GDB custom-handler
+breakpoints) keep their existing semantics, and default-handler events are
+unaffected.
 
-perf_pmu__init() leaves sysfs_aliases_loaded and caps_initialized false, and
-pmu_aliases_parse(), perf_pmu__caps_parse(), and perf_pmu__open_file() do n=
-ot
-check pmu->from_env.  Calling perf_pmu__num_events() or perf_pmu__caps_pars=
-e()
-on a from_env PMU opens live paths under /sys/bus/event_source/devices/.
+do_breakpoint() has the same gate and gets the same change, though it was
+not separately reproduced: hw_breakpoint_arch_parse() rejects per-task EL1
+breakpoints, so for custom-handler EL1 execute breakpoints the per-cpu case
+is the only reachable one and needs the same stepping. In
+do_watchpoint(), a later match overwrites step with '=' rather than OR-ing
+it; that pre-existing limitation is out of scope for this patch.
 
-This mixes host sysfs events and caps into cross-platform perf.data analysi=
-s.
-Because process_pmu_mappings() reads PMU names from perf.data without
-rejecting '/' or '..', an untrusted perf.data file can also traverse outside
-/sys/bus/event_source/devices/.
+A 2017 series by Pratyush Anand gated stepping on
+is_default_overflow_handler(bp) ||
+(!user_mode(regs) && bp->overflow_handler). It was not merged because
+changing the handler policy breaks userspace such as GDB, and Mark
+Rutland objected to keying on regs, suggesting an event flag. Keying on
+!hw.target instead keeps GDB's per-task events out of scope. A 2023
+BPF-only fix (d11a69873d9a, "hw_breakpoint: fix single-stepping when
+using bpf_overflow_handler") added uses_default_overflow_handler(),
+removed in 2024 by 76f6d5884582; current kernels are back to the gate
+whose current form (1879445dfa7b, v4.7) is an equivalent rename of the
+original !bp->overflow_handler test.
 
-Setting sysfs_aliases_loaded and caps_initialized to from_env here and
-guarding the sysfs file helpers on pmu->from_env would keep reconstructed
-PMUs isolated from host sysfs.
+For custom overflow handlers the gate is unchanged since v3.7. This patch
+is arm64-only; arch/arm has the same gate but is not addressed or
+reproduced here. It applies directly to v6.1 and v6.12; v6.6 still uses
+uses_default_overflow_handler() from the BPF fix, so its backport must
+replace is_default_overflow_handler() with that helper to avoid
+regressing BPF single-stepping.
 
-[ ... ]
+Fixes: 478fcb2cdb23 ("arm64: Debugging support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bai Yuanming <iymbai@163.com>
+---
+ arch/arm64/kernel/hw_breakpoint.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-> @@ -2151,11 +2152,11 @@ size_t perf_pmu__num_events(struct perf_pmu *pmu)
->  	size_t nr;
-> =20
->  	if (perf_pmu__is_tracepoint(pmu))
-> -		return tp_pmu__num_events(pmu);
-> +		return pmu->from_env ? 0 : tp_pmu__num_events(pmu);
->  	if (perf_pmu__is_hwmon(pmu))
-> -		return hwmon_pmu__num_events(pmu);
-> +		return pmu->from_env ? 0 : hwmon_pmu__num_events(pmu);
->  	if (perf_pmu__is_drm(pmu))
-> -		return drm_pmu__num_events(pmu);
-> +		return pmu->from_env ? 0 : drm_pmu__num_events(pmu);
-> =20
->  	pmu_aliases_parse(pmu);
->  	nr =3D pmu->sysfs_aliases + pmu->sys_json_aliases;
+diff --git a/arch/arm64/kernel/hw_breakpoint.c b/arch/arm64/kernel/hw_breakpoint.c
+index ab76b36..5f6f2e5 100644
+--- a/arch/arm64/kernel/hw_breakpoint.c
++++ b/arch/arm64/kernel/hw_breakpoint.c
+@@ -655,7 +655,12 @@ void do_breakpoint(unsigned long esr, struct pt_regs *regs)
+ 		perf_bp_event(bp, regs);
+ 
+ 		/* Do we need to handle the stepping? */
+-		if (is_default_overflow_handler(bp))
++		/*
++		 * Per-cpu events (no task target) have no userspace/ptrace
++		 * consumer to manage stepping, so the framework must step
++		 * them as it does for the default handler.
++		 */
++		if (is_default_overflow_handler(bp) || !bp->hw.target)
+ 			step = 1;
+ unlock:
+ 		rcu_read_unlock();
+@@ -732,7 +737,12 @@ static u64 get_distance_from_watchpoint(unsigned long addr, u64 val,
+ static int watchpoint_report(struct perf_event *wp, unsigned long addr,
+ 			     struct pt_regs *regs)
+ {
+-	int step = is_default_overflow_handler(wp);
++	/*
++	 * Per-cpu events (no task target) have no userspace/ptrace
++	 * consumer to manage stepping, so the framework must step
++	 * them as it does for the default handler.
++	 */
++	int step = is_default_overflow_handler(wp) || !wp->hw.target;
+ 	struct arch_hw_breakpoint *info = counter_arch_bp(wp);
+ 
+ 	info->trigger = addr;
+-- 
+1.8.3.1
 
-[Severity: Medium]
-Does perf_pmu__num_events() underflow nr for a from_env tool PMU?
-
-A tool PMU reconstructed via perf_pmu__init() has no events_table, so nr is=
- 0
-when perf_pmu__num_events() reaches the tool PMU check below:
-
-tools/perf/util/pmu.c:perf_pmu__num_events() {
-    ...
-	if (perf_pmu__is_tool(pmu))
-		nr -=3D tool_pmu__num_skip_events();
-    ...
-}
-
-Since tool_pmu__num_skip_events() returns 1 or 2, size_t nr wraps to SIZE_M=
-AX
-or SIZE_MAX - 1.  In perf_pmus__print_pmu_events(), adding that to int len
-decrements len; if len turns negative, calloc() fails out of memory.
-Guarding perf_pmu__is_tool(pmu) on !pmu->from_env avoids the underflow.
-
-Separately, evsel__tool_pmu_open() and evsel__tool_pmu_read() lack
-evsel->pmu->from_env checks unlike the hwmon and drm callbacks, so they wou=
-ld
-still read host /proc/stat or clocks on a from_env tool PMU.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214171845.1526=
-76-1-irogers@google.com?part=3D4
