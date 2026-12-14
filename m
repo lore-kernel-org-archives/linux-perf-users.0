@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270119;
-	b=2sQ2yooJQw+xFNQOqOR+d6aGMQ90Rm8AxHygwMrmWisUFw1l4EOLZ8wspkIMFWhrVM41
-	 HD4VCtx9tzwkQS3ptcCDaBHjE/VOb3UCNwKMpEWBuEXa0Wqp7uV753ANPyyfJ6K8V96Hh
-	 JdZ7pngZn0NCBeFwyi2u0pzVCA2gSwB2ByOaSThox8WVqpW4Ec9Je8oS3kVe1wfSgLCWU
-	 HuEZL/79+cD/YcH6hGvmZbTgPhNVcsi/Wsx2lU0PuD/wxdmsTGOT8pUkUPgPEpvNZJBqE
-	 GuMan9GrAvqsy4Nm+WPVnnuaKmqSwBWZsWocNGPZ7f6O8TEe3+cZlHpC8fiNUIY4g7Q==
+	t=1797270344;
+	b=fJwTxMdnXw2t4VavObsIzRqN1EgW4aBahGO/Zl5mTSpVEYIOwhgdtUN+HWhucsbJVEV9
+	 dw8gTtTaSe9AyIIEc+XKQZpEz+tVtYv8ua8daVV04aySiHTJLH83QD16XleZfrL1k2+Yy
+	 8t1jb61k6Edz7IIDPo3PdKoxfMT4Qrmxf27zmPV/gmT2S2sBL4O5Xeu+EIK5kU/kr5pbi
+	 qTSPOClaFVwCDfFTAB8k2Q11f/HhsApPxwMquy329npgWA9Bvf79eV8qDF+Kr3kHAOahm
+	 9/Zr1g5NeyUaBKf8cgr7Xqxnuk9viw41D02qtpyyRmb3PkTlL88oF/gsbL7cHS9Q0EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270119;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=tAI3ELJb9YL8YxDG1ZvTycJ5b6ah/2L9xF6JJvJfzs0=;
-	b=0Xd/wtFXA2swzm/g1QV/K66WRDzqSM6cQ5mfLl+quIokSZ/JhnLyIIlG+jmkaXNx5ZI9
-	 2TOlq4FVonKQejqvFZT1Br2KtX+BFfn0oUzPO3W0du98GMxHVbN4DACestKiVwjt5V8J3
-	 X87kiIPWJNHt/PDE635qMVaQk83xsnF31GOnngsdjEdqJ7m99nTKfcJuStgoTzR/WTIF+
-	 9COBc9DxpQrP5zBUekfxna8f6EyzHwSHyNh039u7Gbrw2fp5Gfc8e4/XXRly+HFbSTfsA
-	 0F3ehP/PYmIzFVUsZo3NMu83pePsSIArmh7Cd4PhqnaHcNkApb3Ctv1pqOnwkPphsYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270344;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=4iUaAknu2LLKSafcLUzA/BnY0b9fmEe5Dx1IypHnUEM=;
+	b=D+HKmwlneTA4acbR9G+HPIfSEqitv+3VOUROvUxMoD+dXt2xHP/rDdNoYfCzRhxRZYC4
+	 J7zLi6G6V7ySQ1jt/gQ/X54abHYzpji/7zANttaJUwz3WMobKfBP374aUG0GKiy0FyJpX
+	 QMnM4aa40R6Nzw4fNjlivlO4B2mQlmMtJWO9vYW458E0sesiBthxCurkxwPGV5lC7wNIv
+	 0ZK6pD6Z5S+x2N4Hh74M1X2vVUr1GLw81P2U7ZdxLpVmy/ei+HiIfepeFadcDWWMUrawd
+	 UU5ckrJnUcjBKMFjdtTtVKw3ziIsVdGE6Hu3A8t3yPMAs1nTcGgZr3FeYEmzBwgC+Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i/3vkp7r";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C88C606A33C
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 17:41:59 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=C+qAgjoa;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7946A606A321;
+	Mon, 14 Dec 2026 17:45:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7946A606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/3vkp7r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D55961F01567;
-	Mon, 14 Dec 2026 17:41:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797270118;
-	bh=tAI3ELJb9YL8YxDG1ZvTycJ5b6ah/2L9xF6JJvJfzs0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i/3vkp7rycISntClZqJMsmAEIMw9N4IQmNkrWkwYWiiZMH0McoQxeL6FnVgDbDqq+
-	 +03TaBWxB31WF1rKQHm02TSGTlhcZtJyDn1Drth8MbQOog1yQ0tX+TTBmgCnjD5lsp
-	 axn0WY+hZwJmnvX8nU722GB/lhuV+jZZupXzt2w+P4HewzM5kVZWJ1kyIxbVbtuMbj
-	 TPPeYvN3/0hWepllU16HBW+FjaxYFkCKfdTFDVqzM/7UaP98CuWacFjCM73wzc2VYe
-	 RM4aiQXjvt99akr5dSRY78Aiw8q7KMbcQ+MGf7SqvItLU4Q9BobcYcOLJhSQKEJM7y
-	 HB+2fhRIqIgCQ==
-Message-ID: <sashiko-outbox-269182@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 06/16] perf pmus: Pass struct perf_pmus to find
- helpers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ian Rogers" <irogers@google.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261214171845.152676-7-irogers@google.com>
-References: <20261214171845.152676-1-irogers@google.com>
- <20261214171845.152676-7-irogers@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=C+qAgjoa
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 36D3E143D;
+	Mon, 14 Dec 2026 09:45:40 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 782223F632;
+	Mon, 14 Dec 2026 09:45:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797270342; bh=pD1oHvKG5NROmZ8B4lrvS3m0ujQ0nOvIWjX0qLtKUCI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=C+qAgjoaYTSD3UPAx4jtQkODOPmHEJlxsXmnl7URJOJ4Z9Z6hDjI+qN1H32FyI8iW
+	 3itpeUtF9dyJ4YMPlE8+0yZLJxgMsid8eFTXre5Tj47IU/NFc/EVNLh7akq7Bot9IM
+	 MxGGtiIkjkYPSuZMl+3rge2nfkTeJrYgw7j6wtSA=
+Date: Mon, 14 Dec 2026 17:45:40 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Guanglei Zhu <zhugl3@xiaopeng.com>
+Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] perf: arm-ccn: validate the comparison mask index of
+ a watchpoint
+Message-ID: <20261214174540.GH7232@e132581.arm.com>
+References: <20261211101653.1859825-1-zhugl3@xiaopeng.com>
+ <20261214082235.52808-1-zhugl3@xiaopeng.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,53 +61,32 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 17:41:58 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214082235.52808-1-zhugl3@xiaopeng.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] perf header: perf_event__fprintf_attr() hardcodes host_env()
---
+On Mon, Dec 14, 2026 at 04:22:35PM +0800, Guanglei Zhu wrote:
 
-commit d559c9ed9bf030ca251c8268430ff3b6de5c2321
-Author: Ian Rogers <irogers@google.com>
+[...]
 
-perf pmus: Pass struct perf_pmus to find helpers
+> @@ -743,6 +743,15 @@ static int arm_ccn_pmu_event_init(struct perf_event *event)
+>  	type = CCN_CONFIG_TYPE(event->attr.config);
+>  	event_id = CCN_CONFIG_EVENT(event->attr.config);
+>  
+> +	/* A watchpoint event names one of the comparison masks of the DT */
 
-This commit updates perf_pmus__find(), perf_pmus__find_by_type(), and
-perf_pmus__find_core_pmu() to take a struct perf_pmus * argument and updates
-callers to pass the appropriate environment's PMUs.
+Could we describe the bounds check directly?
 
-> diff --git a/tools/perf/util/header.c b/tools/perf/util/header.c
-> index ac39ae07f9ff3..3d68a51c2ac57 100644
-> --- a/tools/perf/util/header.c
-> +++ b/tools/perf/util/header.c
+        /* Check that the watchpoint mask index is in range */
 
-[ ... ]
+Otherwise, looks good to me.
 
-> @@ -5766,7 +5767,8 @@ size_t perf_event__fprintf_event_update(union perf_=
-event *event, FILE *fp)
-> =20
->  size_t perf_event__fprintf_attr(union perf_event *event, FILE *fp)
->  {
-> -	return perf_event_attr__fprintf(fp, &event->attr.attr, __desc_attr__fpr=
-intf, NULL);
-> +	return perf_event_attr__fprintf(fp, &event->attr.attr, __desc_attr__fpr=
-intf, NULL,
-> +					perf_env__pmus(host_env()));
->  }
+Reviewed-by: Leo Yan <leo.yan@arm.com>
 
-[Severity: Low]
-Should perf_event__fprintf_attr() take a struct perf_pmus * instead of
-hardcoding perf_env__pmus(host_env())?
-
-When dumping a cross-machine perf.data stream with -D,
-PERF_RECORD_HEADER_ATTR events resolve dynamic PMU types against the local
-host instead of the session environment.
-
-Its only caller, perf_event__process_attr(), already has the evlist in scope
-and could pass perf_env__pmus(evlist__env(evlist) ?: host_env()), matching
-print_event_desc() and evsel__fprintf().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214171845.1526=
-76-1-irogers@google.com?part=3D6
+> +	if (event_id == CCN_EVENT_WATCHPOINT &&
+> +	    CCN_CONFIG_MASK(event->attr.config) >=
+> +	    ARRAY_SIZE(ccn->dt.cmp_mask)) {
+> +		dev_dbg(ccn->dev, "Invalid cmp mask index %llu\n",
+> +			CCN_CONFIG_MASK(event->attr.config));
+> +		return -EINVAL;
+> +	}
