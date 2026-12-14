@@ -1,102 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272853;
-	b=mZLQzHKgG/JEHr/NWU+oAmEndEKp9PleSb3P7Ly3Xpfu/siUxb8c5WvEuJq6R826jMI1
-	 VeEvIcdfrBIKDHAOwMNs3h16sqawBz1y0JELJ9OppGM/IXScMd6iQosS9KOJdfuhyZa3q
-	 2LRgKbS60mJVauqZS6sWEUSb7w530J8viDBYHE8IiUfj3zO31LUE9vfT9MVFy+3gy03qK
-	 4tuyyoDva7hIwo+JzPEAfMd7Naf5lPoxZ5/36tRMHsqhAACruoCXTxSFcdC/YtpDDh2gW
-	 SIbFZxXD2TOWU20WEui9vxziRpYGiupRlDtfifXZPOHpF2AXoLyc3z81bhXEeBDP22w==
+	t=1797272967;
+	b=M45F/5DaLwyLqod4LXlC9dcVbFg//k3W2UdHSwtentQ2RQKoKOAQMfRpmFpYMEyR379a
+	 TTW6tojd2Fm45BDrW+x1A+jTuspSysgDODoVlimziCez6hREzLxNZYEzDoRgM6T1SJU7z
+	 NbZOK5BRSW8Il7B/Sq3zqMZsEZ5Er+mehKnT9S8Yf1yYC1YDhZaLu60kx0YGlOFZW+V6R
+	 DjsfIJooUp8g2qFM1LOvznJrA5tkh4o2pul5PjQpOVMCIaYH+wYpDr/XCFK1XAgFRlIEA
+	 QLJYWdVfpwk9kaBlvIw/L/e3Pr/KEPYO+KGclWrsaW1cBddcWC29sFmtp6nANra74+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272853;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=33UfEeWFkOSSuLYvrulEiL08ZXTyJAMtcE9JpUR7wKQ=;
-	b=Q1/lvPVxuI17iDSB0f9Rpz8SgFcDEc3P0kHnXFE1prIt13IVh3G5m9pj5F/ZVFMEadNv
-	 +9Ys11oeD+KOQU/yGZa+9nlEANsN6Q/jr8BtI8NwHdmvOjUGCZS/Q+zRBw+LtqwdVeygI
-	 hdGACRvgrcu55z2bU45C1djoobn5spJdlLPwILN4XE9HjMRvULT9srs/jRt8b4Ut4ITNt
-	 nZCe5T3HQHTZVcexxlPTSmckYohpvBtJckwJOx78XINCCj8CkxO7qTa6UNnRLfEcnbAYY
-	 lZ0XyKUOZRL2JZPEXOOIFALxE0NImFnsDdU+HtPg4Q4STzn+q8/TD5OBXDQ2eikVoKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272967;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=aZaPSqlVokkH2A9x9m27vzoWhhlyX8W/ftUAi+AfwWo=;
+	b=duLu8TM2xfrNhfmYm1JS1qDCBf6Gj6MaoGMGP9OeP9Jq1AVXzI5d8C9YvS+1A9jkbmo/
+	 t2ByDJDUt40HuPyRDzpHwGHyODAv4YTOqJVB7Fr7wkiq5YttwUMFFGP+ipSd+OqMAfwxh
+	 FJhfqBS9U4zFPtmiHROhX0IMchWizOJQmZ+T2fHRzB2313ATZN5KW/4uSSjBx2u4/WVwZ
+	 JxK0L35p+yJ+VutN2LBzfJ5n0/lPEa+MShajmb/Fq7M/rg9Tgu8m6lqB1t9WKb3LMDOkE
+	 HxdyOwfu1B43rp6juN9RFldlI2Pi5Cfy0TPSPIIl74N/cZsDWM09mqa0TxzEA72bmKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=WuBqoX4h;
-	arc=none smtp.remote-ip=209.85.215.227
-Received: from mail-pg1-f227.google.com (mail-pg1-f227.google.com [209.85.215.227])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AhAFhQk7;
+	arc=none smtp.remote-ip=74.125.82.72
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D410606A326
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 18:27:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D410606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A9F9606A32E
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 18:29:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A9F9606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=WuBqoX4h
-Received: by mail-pg1-f227.google.com with SMTP id 41be03b00d2f7-ce12248de51so1441979a12.0
-        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 10:27:33 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272853; x=1797877653;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=33UfEeWFkOSSuLYvrulEiL08ZXTyJAMtcE9JpUR7wKQ=;
-        b=JW6adVNexpS3lGCiPfijxyflewctiXutP2NkjCDCs6OU5extLsyTZN231OikU2u/GF
-         pHH2NSPQEUuuzcyyiw6+tzwMYT39AJy86Dbq2FsmPPHkWnl5nizPLPGgzCsSVVhrdbzS
-         3iIl4ztHNVOAgpnSp4ddOOXYUXdKg4ajF3TBs6Y3n26ZAvvuoa2jvECFO8jqfOexNLaH
-         k1RMr5AZf6S/C8kt+qGKWy/TlbzC5lk/H0pFB4NDkZagHhGfLbGNxe+hzmNkoeGlPGjW
-         Wnqbuc1UEmt1PRY7UcDx3YvQeYjLWpc0nEKfwSU188BkBspy3Wpr0zOhd2vKeBFdayi0
-         Fsbw==
-X-Forwarded-Encrypted: i=1; AL+hErGQVhp0ailDO3Z4TNuy7q2xXe2ZvC31UzHPqglZHwta7ndWGHITmOimTsKc2CevebRFxUTESWYDn6EVs8eZ5Ksk@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhDYv/7FMiisaP8J0iYIdQS3vVlq1/cV/nqxaWVV57HsCpzM32
-	GrgIDTAgi81KlF0+n+XYuG8iW+RqGy/JNQ68ivF2yoEkEOTe3Bc77sIX3icBjHyOzO0lVJttbFi
-	ylkfG6qI3KRGmGa0+wUGcbh8g4nE2Ue3QJtUMDkOISCGYZNtz/hefuVqaJ1fMFIHvpESAgVsPkl
-	DRgr/a6h3eXWhGzSAGWDM7tRP9bqVkCuN5yLo2AZlQ8SmbnbtFUksOp0xx9VESkfFE9CIklox2H
-	EdfeHWpZe+oKJrYongMjoDNf5kbUw==
-X-Gm-Gg: AZFdTZdrWqZ/a1nf9o0TXSSXN0JnW01Lb7pQCsYp6/I3M0tOHDpQ0J6PvaneewfZOMz
-	75q3tRDFT4v4wB0EersY/dQQIBKZ1WG52wSxtvXEMwtqjKrxvNW0jKem+/ypqvimb1j/vFzgdcX
-	/JV/zRiraVuiqwdK7h5tA9nB2SZMMp9XXmezjB7ecbZbwIDwuWooDHsY5NmaAB/VQxI+RDJ793D
-	c0ALznHiQ1ff/fdr4qg92+Vz4LJzbvYRwoBVlYUem8qJPt4MXLBgYtmLaIGRRIOTHfMvT6G224H
-	OXpLdpFnzHB5jCkn9jzcq5nXcdEPC1p2T7ps6BPL93qjg4DNfAodO0aRhle/aZeHZZ3Iyvp6JcE
-	T5JpQI0YNQZSZ2I+HltetYWhqU/PtY2E+eJZd8sc0OQEbJNUDS7AZS0qmCwAlO8BUFYqtNw6A41
-	IReW3mpQKbwjEeqbDxSUz5fyUxnzdLCiBCyUim7w==
-X-Received: by 2002:a17:90a:1096:b0:3b8:a67f:995e with SMTP id 98e67ed59e1d1-3b8e9d2c24bmr3986455a91.1.1797272852598;
-        Mon, 14 Dec 2026 10:27:32 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8b91484absm3072860a91.0.2026.12.14.10.27.32
-        for <linux-perf-users@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 14 Dec 2026 10:27:32 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cd5fd34fee0so2196549a12.3
-        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 10:27:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AhAFhQk7
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b77be1cc6dso554183c88.0
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 10:29:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797272850; x=1797877650; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797272966; x=1797877766; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aZaPSqlVokkH2A9x9m27vzoWhhlyX8W/ftUAi+AfwWo=;
+        b=AhAFhQk7anXNtwU9bBngJ4Bu3eSPX0b1xHUWEZXogu7hQ5zvlNExo//84UzIsBz8qH
+         CGV12txz9VoRT2fSqHbRS34KWQiJ0GFFf4EbfV6Y+m+cuM8365kKHkN6zciBIGJsMxTk
+         4ktaRx1SKvxK6SZJE9gZxyXX/PJq9Kq0Yczet9E6BkhCuu2YtgusTj7ZOjxyUs6REgnc
+         y5EgIdOS9V3OLfyaghh9RdrHFpyx/TAhR9MYGvW/fwkyJ04+HiAJcCFphRx8EULFRhCG
+         DfpGbSmUYyaCB6bYQ0zPawQy/mAsHjIK8sSdy2nJ9ot4q2J77Z00goDhTDaK1SjcXCwY
+         Bk+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797272966; x=1797877766;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=33UfEeWFkOSSuLYvrulEiL08ZXTyJAMtcE9JpUR7wKQ=;
-        b=WuBqoX4h5u48YDJs0fXuB4Zb96NoVgd4VQLEtYm5inP2+Sv/YF+g1su2gEayc7OL+h
-         1FZRlSHhTfhzsinff314ndIl8j3fUsryvEvmkeIKSoJSNPzgwPjP44WMhG7SZT+kVmV9
-         37CARLFLq3ATc8qClwAong5XkmEvftpaWXk2g=
-X-Forwarded-Encrypted: i=1; AL+hErH/zYW8gUK7Yxnz3XB3PJh9XM+CA8pKFySaCprFv6NyT5BmAHx8qVOtwIHnWMeA9zgoRnaWINeiBeJke3WAai5n@vger.kernel.org
-X-Received: by 2002:a05:6a20:2445:b0:3d3:ae1f:d7f8 with SMTP id adf61e73a8af0-42340b2b7cfmr6358459637.24.1797272850477;
-        Mon, 14 Dec 2026 10:27:30 -0800 (PST)
-X-Received: by 2002:a05:6a20:2445:b0:3d3:ae1f:d7f8 with SMTP id adf61e73a8af0-42340b2b7cfmr6358423637.24.1797272849954;
-        Mon, 14 Dec 2026 10:27:29 -0800 (PST)
-Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbcd907sm4336407a12.9.2026.12.14.10.27.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 10:27:29 -0800 (PST)
-Message-ID: <2941b630-2514-4453-9d0f-a742a97c426f@broadcom.com>
-Date: Mon, 14 Dec 2026 10:27:26 -0800
+        bh=aZaPSqlVokkH2A9x9m27vzoWhhlyX8W/ftUAi+AfwWo=;
+        b=25S4rYaIMdLLPCoA4Y2JuyFgOSTTcF+7LXXmFo4aHvAhHBWYGSbuEd6BKIUy8teAyQ
+         BFkwabEL6ghvx4mkc72t3p5byoKBQ4Y/unMPTmnpj3aSNwzlx3uXsnAmpX73WNPCmhpY
+         4ew5Z+8tV/6h+MfCndp/HcSrm/pgWVwkJMEc9lKTiRpFrxvqyYnkYRou0TfdFf+l4dgk
+         QVtXFtbW4sEoisPW7I1fcIlLNW1kA0TLpLxUtKTt2+d1GaRLeMitYoRv7HBAOxc3eUwQ
+         MIdsfQkc6J6lvIcW54HFRWJUnNDTeVTz/sJptvaAu6/0RpSIVqWCTu/PlkjcwTodg0xS
+         a8iw==
+X-Gm-Message-State: APuU4Z8SEzVtJXkqun2/OMsI4UBA5mJL7DOVwjZnSwzM1WsTveKQ4zcU
+	XzShMG7pF0VzXVlcOn7L2VRXYy+Tu0J6w+EdGftEx8b23M/qsTCg68yPAWhd9Wamuwz+jLXU+7c
+	daDL5kf1SBA==
+X-Received: from dlbtu13.prod.google.com ([2002:a05:7022:3c0d:b0:1b6:2dfa:f9f])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:b1a2:20b0:1b6:2f81:a99f
+ with SMTP id a92af1059eb24-1b62f81b010mr3843214c88.12.1797272966028; Mon, 14
+ Dec 2026 10:29:26 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:29:04 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -105,97 +74,272 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v19 0/3] perf: Add Raspberry Pi AXI PMU driver
-To: Ian Rogers <irogers@google.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>
-Cc: Dom Cobley <popcornmix@gmail.com>,
- Uwe Kleine-Koenig <u.kleine-koenig@baylibre.com>,
- Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- bcm-kernel-feedback-list@broadcom.com, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- devicetree@vger.kernel.org, linux-perf-users@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rpi-kernel@lists.infradead.org,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261109080126.417161-1-irogers@google.com>
- <CAP-5=fU8BcGXVUW3J-t+XSR8Yes9TOSopgxiHwnxQKABQgeH6A@mail.gmail.com>
-Content-Language: en-US, fr-FR
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <CAP-5=fU8BcGXVUW3J-t+XSR8Yes9TOSopgxiHwnxQKABQgeH6A@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214182919.602130-1-irogers@google.com>
+Subject: [PATCH v13 00/15] perf symbol: Add DSO/symbol shrinking and
+ lazy-loading improvements
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Alireza Haghdoost <haghdoost@uber.com>
+Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Ian,
+Following v12 and human/automated review feedback on LKML:
+- Dropped the final patch enabling lazy symbol loading by default per
+  Alireza's feedback so eager loading stays the default for now while
+  lazy loading gains wider production use.
+- Placed four standalone bug fixes first for easy cherry-picking
+  (Patches 1-4), including Reviewed-by tags from Alireza on Patches 1-3
+  and a new fix in Patch 4 avoiding cross-DSO symbol pointer UAFs in
+  struct ins_operands.
+- Hardened the symbol/DSO memory shrinking and session-scoped allocation
+  infrastructure (Patches 5-12) against bitfield data races, lock
+  contention, annotation lock inversions, TOCTOU races, and concurrent
+  OOM retry drops.
+- Added three standalone lazy symbol loading improvements (Patches 13-15)
+  addressing symtab reopen validation (O_PATH + fstat + /proc/self/fd),
+  eliminating per-symbol pread() in both bulk dso__named_symbols() walks
+  and load-time .symtab/.dynsym alias deduplication via in-memory
+  Elf_Data buffers, and adding core.lazy-load-symbols in perfconfig plus
+  --[no-]lazy-load-symbols CLI options across subcommands.
 
-On 12/13/26 17:38, Ian Rogers wrote:
-> On Mon, Nov 9, 2026 at 12:01 AM Ian Rogers <irogers@google.com> wrote:
->>
->> Motivation & Background
->> =======================
->> Currently, Linux lacks a standard perf-API compatible driver for the
->> Broadcom AXI bus-watcher performance monitor blocks on Raspberry Pi
->> platforms (BCM2835, BCM2711, and BCM2712). Prior out-of-tree vendor
->> solutions relied on custom debugfs nodes and ad-hoc kthreads, preventing
->> integration with standard Linux perf tooling (`perf stat`, `perf list`,
->> etc.).
-> 
-> Hi,
-> 
-> Friendly ping on this v19 series after five weeks:
-> https://lore.kernel.org/linux-perf-users/20261109080126.417161-1-irogers@google.com/
-> 
-> Current status:
-> - Patch 1 (dt-bindings) has Rob Herring's Reviewed-by.
-> - All three patches passed Sashiko review with no issues.
-> - Dom Cobley tested v19 across BCM2837 (Pi 3B+), BCM2711 (Pi 4),
->    BCM2712 C0 (Pi 5), and BCM2712 D0 (Pi 500) on the Raspberry Pi PR,
->    and another contributor independently reproduced the v18 multiplexing
->    timer starvation on BCM2712 D0 and verified the v19 fix restores the
->    100 ms polling cadence:
->    https://github.com/raspberrypi/linux/pull/7671
-> 
-> One note: looking at the list archives, Patch 2/3 (145 KB) did not make
-> it through linux-arm-kernel (likely due to lists.infradead.org's 100 KB
-> message limit), though it is archived on linux-perf-users/devicetree:
-> https://lore.kernel.org/linux-perf-users/20261109080126.417161-3-irogers@google.com/
+Overview:
+- Patches 1-4 (standalone bug fixes):
+  - Patch 1 updates dso__next_symbol_by_name() to call
+    dso__named_symbols() for consistency with dso__find_symbol_by_name()
+    and dso__sort_by_name() (Reviewed-by: Alireza Haghdoost).
+  - Patch 2 updates match_chain_dso_addresses() to compare DSOs with
+    RC_CHK_EQUAL() and deterministic dso__name() ordering instead of raw
+    pointer inequality/comparison (Reviewed-by: Alireza Haghdoost).
+  - Patch 3 normalizes per-invocation /tmp/perf-vdso.so-XXXXXX temp
+    filenames in lazy_load_symbols.sh when perf report -vv prints long
+    DSO names for [vdso] frames, and prints diff -u on mismatch
+    (Reviewed-by: Alireza Haghdoost).
+  - Patch 4 avoids storing raw cross-DSO struct symbol * pointers in
+    struct ins_operands (checking RC_CHK_EQUAL(src_dso, target_dso)) so
+    cross-DSO disassembly targets cannot become dangling pointers if the
+    target DSO is shrunk or evicted without introducing DSO refcount
+    cycles.
+- Patches 5-9 (DSO/symbol shrinking and tests):
+  - Patch 5 adds down_write_trylock() to rwsem, introduces a dedicated
+    rw_semaphore (dso->data.cache_lock) to synchronize dso->data.cache
+    in a single critical section (preserving the perf_singlethreaded
+    fast path and avoiding stalling hot instruction decoders behind
+    dso__load() / addr2line), and makes dso->loaded, dso->binary_type,
+    and dso->bintype_searched atomic (with a lockless acquire fast path
+    in dso__find_binary_type()).
+  - Patch 6 adds down_read_trylock(), non-blocking symbols__shrink() and
+    symbols__try_delete_unannotated() using batched non-blocking
+    symbols__any_annotated() and symbol__delete_unannotated() (avoiding
+    annotations_lock() contention in shrink paths).
+  - Patch 7 moves dso->kernel out of the shared bitfield into _Atomic u8,
+    and adds non-blocking dso__shrink() and dso__try_evict() with
+    inline_nodes__any_annotated() / inlines__tree_delete_unannotated(),
+    acquire-fence ordering after refcount_read() == 1 prior to bitfield
+    and table reads, lazy_names reset on symbol eviction, and accurate
+    heap-freed accounting.
+  - Patch 8 adds dsos__shrink(), machine__shrink(), machines__shrink()
+    (using down_read_trylock(&machines->lock) and calling malloc_trim(0)
+    once after dropping locks), and perf_session__shrink().
+  - Patch 9 adds unit tests covering symbol shrinking, DSO eviction
+    (including hit, kernel, header_build_id, and annotated DSOs),
+    dso_symbol pinning, inline/srcline teardown ordering, and lazy-symbol
+    shrink + transparent reload.
+- Patches 10-12 (session allocation wrappers and tests):
+  - Patch 10 adds dso__session(), perf_session__shrink_gen(),
+    perf_session__try_shrink_since(), perf_session__try_shrink(),
+    perf_session__{malloc,zalloc,calloc,realloc,strdup}(), and
+    machines->shrink_lock + 32-bit-safe atomic_ulong shrink_gen
+    serialization so concurrent OOM callers coalesce and close the
+    concurrent-shrink TOCTOU window.
+  - Patch 11 wires perf_session__*alloc() and
+    perf_session__try_shrink_since() into verified unlocked allocation
+    paths (dso_cache__populate, dsos__findnew_id_build_id,
+    hist_entry__new/init, machine__findnew_thread) without
+    unsynchronized thread__maps() reads.
+  - Patch 12 adds session allocation, perf_session__try_shrink(), and
+    multithreaded lock contention / perf_session__e_machine() regression
+    tests using private mkdtemp() temp directories.
+- Patches 13-15 (lazy symbol loading improvements):
+  - Patch 13 caches the validated symtab path and (st_dev, st_ino) on
+    struct dso so lazy name reloads avoid repeated DEBUGLINK ELF
+    re-parsing, validates is_regular_file() on the chroot fallback, and
+    reopens via O_PATH | O_CLOEXEC -> fstat() -> /proc/self/fd/<fd>
+    (O_RDONLY | O_CLOEXEC) -> fstat() to eliminate path-swap TOCTOU and
+    symlink/FIFO hazards without O_NONBLOCK (with unit tests).
+  - Patch 14 eliminates per-symbol pread() calls during bulk lazy-name
+    loading (sorting by ascending name_off and reading through a 32 KiB
+    sequential pread() buffer -- cutting perf probe --funcs --filter '*'
+    on 14k-symbol perf from 13,343 pread64() / 34.1 ms to 19 pread64() /
+    27.4 ms vs 26.5 ms eager, and on 56k-symbol libLLVM.so.21.1 from
+    56,105 pread64() / 129.5 ms to 127 pread64() / 101.5 ms vs 105.5 ms
+    eager) and eliminates per-symbol pread() and eager demangling for
+    identical .symtab/.dynsym duplicates in dso__load_alias_names() by
+    inspecting syms_ss's already-loaded .strtab/.dynstr Elf_Data buffers
+    directly (cutting lazy load time 8.3x from 21.51 ms to 2.58 ms and
+    pread64 calls 2,000x from 40,015 to 20 on a 10k-symbol unstripped
+    C++ .so, preserving STT_GNU_IFUNC alias propagation, with unit tests
+    covering non-monotonic offsets and >32 KiB symbol names).
+  - Patch 15 adds core.lazy-load-symbols in perfconfig (defaulting to
+    false) and --[no-]lazy-load-symbols CLI options and documentation to
+    perf annotate, c2c report, diff, probe, trace, and bench internals
+    symbols, and isolates perf test from ~/.perfconfig.
 
-I am intending to give this a try on the Pi 4 and will let you know how 
-it goes. Would appreciate if you could also submit the DTS patches at 
-some point?
+Changes since v12:
+- Dropped v12 Patch 12 (enabling lazy symbol loading by default) per
+  Alireza's feedback.
+- Patch 1: Updated commit description to frame the change as consistency
+  with dso__find_symbol_by_name() and dso__sort_by_name(); added
+  Alireza's Reviewed-by.
+- Patch 2: Added Alireza's Reviewed-by.
+- Patch 3: Updated commit description to cite machine__findnew_vdso(),
+  get_file(), __machine__addnew_vdso(), and dso__set_long_name(); added
+  Alireza's Reviewed-by.
+- Patch 4 (new): Avoid storing raw cross-DSO struct symbol * pointers in
+  struct ins_operands (checking RC_CHK_EQUAL() against the source DSO).
+- Patch 5: Added down_write_trylock(), dedicated dso->data.cache_lock
+  rw_semaphore, single-critical-section dso_cache__populate(), and atomic
+  dso->loaded, dso->binary_type, and dso->bintype_searched with a
+  lockless acquire fast path in dso__find_binary_type().
+- Patches 6-8: Made all shrink/eviction paths non-blocking across
+  dso__data_open_lock, dso__lock(), dso__cache_lock(), annotations_lock(),
+  symbols->lock, and machines->lock; moved dso->kernel to _Atomic u8;
+  added acquire fences after refcount_read() == 1; hoisted
+  malloc_trim(0) out of dsos__shrink() into machine__shrink() and
+  machines__shrink() (running unconditionally once after dropping
+  locks); excluded fd-only closes from heap freed accounting.
+- Patch 9: Expanded test_dsos_shrink() to verify hit, kernel,
+  header_build_id, and annotated DSO retention/eviction.
+- Patches 10-12: Added machines->shrink_lock and 32-bit-safe atomic_ulong
+  shrink_gen + perf_session__shrink_gen() /
+  perf_session__try_shrink_since(); removed unsafe unsynchronized
+  thread__maps() reads; rebased dsos__findnew_id_build_id() retry onto
+  perf-tools-next; used private mkdtemp() directories and deterministic
+  last_match shard setup in tests/symbols.c.
+- Patches 13-15 (new): Added O_PATH/fstat-validated lazy symtab reopen
+  caching, bulk 32 KiB pread() + in-memory Elf_Data alias deduplication,
+  and core.lazy-load-symbols config + CLI options.
+
+Testing:
+- Bisect-built all 15 commits with Clang (DEBUG=1 WERROR=1
+  WARN_CONTEXT_ANALYSIS=1) and ran forked perf test ("DSO data",
+  "Symbols", "Lazy symbol loading", "Namespace", "Test dwarf unwind",
+  "Lazy symbol loading parity", "Lazy symbol loading tests"): 0 failures.
+- Rebased onto perf-tools-next (fa2e9e0dc1aa) and verified with Clang
+  ASan + REFCNT_CHECKING=1 + WARN_CONTEXT_ANALYSIS=1, Clang TSan
+  (halt_on_error=1, 0 data races), GCC (DEBUG=1 WERROR=1), NO_LIBDW=1,
+  and NO_LIBELF=1, plus root perf test runs covering mountns_and_chroot
+  and mount-namespace lazy symbol loading parity.
+- Checked all 15 patches with scripts/checkpatch.pl (only known parser
+  false positives on _Atomic, Elf_Scn, __cond_acquires, and
+  ->shrink_gen - since) and internal Sashiko review (15/15 reviewed,
+  0 findings).
+
+Previous versions:
+v12: https://lore.kernel.org/linux-perf-users/20261206190053.3584-1-irogers@google.com/
+v11: https://lore.kernel.org/linux-perf-users/20261130220437.4099852-1-irogers@google.com/
+v10: https://lore.kernel.org/linux-perf-users/20261124223109.820609-1-irogers@google.com/
+v9: https://lore.kernel.org/linux-perf-users/20261124032902.3859564-1-irogers@google.com/
+v8: https://lore.kernel.org/linux-perf-users/20261122050405.80335-1-irogers@google.com/
+v7: https://lore.kernel.org/linux-perf-users/20261121071651.67118-1-irogers@google.com/
+v6: https://lore.kernel.org/linux-perf-users/20261117185305.108003-1-irogers@google.com/
+v5: https://lore.kernel.org/linux-perf-users/20261116063435.2817923-1-irogers@google.com/
+v4: https://lore.kernel.org/linux-perf-users/20261113171734.2188066-1-irogers@google.com/
+v3: https://lore.kernel.org/linux-perf-users/20261110220803.2503416-1-irogers@google.com/
+v2: https://lore.kernel.org/linux-perf-users/20261027231513.816148-1-irogers@google.com/
+v1: https://lore.kernel.org/lkml/20260928075237.3055101-1-irogers@google.com/
+
+AI Assistance Disclosure (per Documentation/process/coding-assistants.rst
+and Documentation/process/generated-content.rst):
+- Tools used: Google Antigravity (Gemini) coding assistant and Sashiko
+  automated patch review.
+- Summary of prompts and assistance: Interactive pair-programming session
+  to address human and Sashiko review feedback across the symbol/DSO
+  shrinking series and lazy symbol loading improvements (avoiding
+  cross-DSO symbol pointers in ins_operands, dedicated
+  dso->data.cache_lock rwsem and atomic binary_type/kernel, non-blocking
+  trylock shrinking and batched annotation checks, acquire-fence ordering
+  and refcount-first eviction checks, concurrent OOM shrink coalescing,
+  O_PATH/fstat symtab path/inode caching and validation, sorted buffered
+  bulk pread and in-memory Elf_Data alias deduplication,
+  core.lazy-load-symbols config and CLI flags, and unit/shell tests).
+- Review and verification: All patches were reviewed by the submitter,
+  bisect-built with Clang (DEBUG=1 WERROR=1 WARN_CONTEXT_ANALYSIS=1),
+  tested under Clang ASan (REFCNT_CHECKING=1), Clang TSan, GCC,
+  NO_LIBDW=1, and NO_LIBELF=1, and checked with scripts/checkpatch.pl and
+  Sashiko.
+
+Ian Rogers (15):
+  perf symbol: Use dso__named_symbols() in dso__next_symbol_by_name()
+  perf callchain: Use deterministic DSO comparison in
+    match_chain_dso_addresses()
+  perf test lazy_load_symbols: Normalize vDSO temp path in report diff
+  perf disasm: Avoid storing cross-DSO symbol pointers in ins_operands
+  perf dso: Synchronize dso_cache access and make loaded and binary_type
+    atomic
+  perf symbol: Add symbols__shrink() and
+    symbols__try_delete_unannotated()
+  perf dso: Add dso__shrink() and dso__try_evict()
+  perf session: Add dsos, machine, and perf_session shrinking
+  perf test symbols: Add symbol and DSO shrinking tests
+  perf session: Add dso__session() and session-scoped allocation
+    wrappers
+  perf session: Use session allocation wrappers in unlocked paths
+  perf test symbols: Add session allocation wrapper and lock contention
+    tests
+  perf symbol: Cache and validate symtab file when loading lazy names
+  perf symbol: Avoid per-symbol pread() for bulk and alias lazy names
+  perf config: Add core.lazy-load-symbols config and CLI options
+
+ tools/perf/Documentation/perf-annotate.txt    |   5 +
+ tools/perf/Documentation/perf-c2c.txt         |   5 +
+ tools/perf/Documentation/perf-config.txt      |   6 +
+ tools/perf/Documentation/perf-diff.txt        |   5 +
+ tools/perf/Documentation/perf-probe.txt       |   5 +
+ tools/perf/Documentation/perf-trace.txt       |   5 +
+ tools/perf/bench/symbols.c                    |   9 +-
+ tools/perf/builtin-annotate.c                 |   2 +
+ tools/perf/builtin-c2c.c                      |   2 +
+ tools/perf/builtin-diff.c                     |   2 +
+ tools/perf/builtin-probe.c                    |   2 +
+ tools/perf/builtin-trace.c                    |   2 +
+ tools/perf/tests/builtin-test.c               |   7 +-
+ tools/perf/tests/shell/lazy_load_symbols.sh   |  13 +-
+ tools/perf/tests/symbol-lazy.c                | 198 ++++-
+ tools/perf/tests/symbols.c                    | 784 ++++++++++++++++++
+ .../perf/util/annotate-arch/annotate-alpha.c  |   2 +-
+ .../util/annotate-arch/annotate-loongarch.c   |   4 +-
+ tools/perf/util/annotate-arch/annotate-s390.c |   2 +-
+ tools/perf/util/annotate.c                    |  52 ++
+ tools/perf/util/annotate.h                    |   2 +
+ tools/perf/util/callchain.c                   |  16 +-
+ tools/perf/util/config.c                      |   3 +
+ tools/perf/util/disasm.c                      |  61 +-
+ tools/perf/util/disasm.h                      |   4 +
+ tools/perf/util/dso.c                         | 407 +++++++--
+ tools/perf/util/dso.h                         |  65 +-
+ tools/perf/util/dsos.c                        |  63 +-
+ tools/perf/util/dsos.h                        |   7 +
+ tools/perf/util/hist.c                        |  29 +-
+ tools/perf/util/machine.c                     |  58 +-
+ tools/perf/util/machine.h                     |  12 +
+ tools/perf/util/rwsem.c                       |  20 +
+ tools/perf/util/rwsem.h                       |   2 +
+ tools/perf/util/session.c                     | 123 +++
+ tools/perf/util/session.h                     |  35 +
+ tools/perf/util/srcline.c                     |  32 +-
+ tools/perf/util/srcline.h                     |   1 +
+ tools/perf/util/symbol-elf.c                  | 421 +++++++++-
+ tools/perf/util/symbol.c                      |  92 +-
+ tools/perf/util/symbol.h                      |  17 +
+ tools/perf/util/symsrc.h                      |   4 +
+ 42 files changed, 2434 insertions(+), 152 deletions(-)
+
+
+base-commit: fa2e9e0dc1aa2df3815889cea0307bf73abc50a7
 -- 
-Florian
+2.56.1.987.g2ec0ab4260-goog
