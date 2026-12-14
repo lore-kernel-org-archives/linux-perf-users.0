@@ -1,59 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797292509;
-	b=hZtvH0WQhFBxRS4x5YHkfGulg2VzCKMqfbbJTEYEK2jqAwTMgN5XFaA2j/y16v2BScpv
-	 qu0mNU/ZJdR3eD0eRv0+41pZ8j8gX+0w6et0zNsjh1aNcipTxHYZ4vJ3f9SZr2bPUeI+G
-	 mKYlsageTIAYKakX2MtwFagzrlxjQzAtZ4wYs5AQ03owp+yV8dtpOzPdsss0QXTrhxl6v
-	 Apgw78CZc8FkQbZk4P52z+r38QkYOpqvbzcRWubJXFIRroJ3ZEYqhkg3o7IL3E5guH4T7
-	 bXUUMQXsNTuoI91YZGav1NPzN68Rdkt3kMdiq/RJCbgrq+x0Xo0NptEvK+03OzxQzwg==
+	t=1797292632;
+	b=izziVw2dV/Ss3wOtGX6T5nK3vh6yR+8RRYvYQECjcWoq0WnDmqYINDLxreooWqAgR7sK
+	 A9jq2Pla7u7kfOgewR7ip+cUGpz8CyeBEqCNSxnyKW7RUf+9SqkUbAHPea54N00EDsG8K
+	 7+hsSuYkKAMm5s0bpiLEQ4vxxpKkDLboZSeO/m0e6CVgDNP4m13ypxCEB/kbcKoCOA30R
+	 laF/z+wu9e2dczHDEQ83UOCAM4lQrmpSNh4tnVi9lv67fEmjtIL2JxuFtpCbFWRQkzHSG
+	 TsALlHvrG0vr5NqqEEFprcknAQ9n9zrjqcdbbYWJrPTOElegygAuCR2zKvUZVM6yudg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797292509;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=3mOy2yMgcZkZDBy8x6i+KWiePxPnzaWHsyPPVSQpExA=;
-	b=nxjX4N6wmJJ+Bt8LevrXV3C8Uxs8Uu4qqyO4gZotqnRcLqJGlXvmrAsqSeVMC9oNHRGU
-	 YEkjQjyXe9Zj6S1FqzCUmg8n4Yi1fVSRtyaMLKSDc9RH8nJavImTnY++t7wJJoFwbme+r
-	 ECt4+GgYpUf5Yx2izC0HsbWPBLauKXe4IPS5o76NdsbFOPd7NmwwZDcnxiYD972+jkZxR
-	 39vQ9pDdKITFgtp/zvQZqP25l5srK8UVFSMdFPRY7eh0MUr2v3nkjJ4+Jr8Nm+HvnDjLu
-	 zha7/TRlcB/G8ffobuvtZxUkWJ5cyxH5Wfq8mFl02URzTZl379mSuME9gEY7XkqGxHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797292632;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=ZGLAqrnrnngvc62Ya7l3phxZTKobt8gVvBEIB+puKBA=;
+	b=kCHPOp/d6QQCY3zRE9fj4tkAd8ku7BLGRmy2WeiQjpjFHCK57Oz+xTasNy6SIr2dus0Z
+	 UVXdEqh91MDqUscHQgNvg20+rbHO2ZxnCD8KWe3q86/b5KJxNscmlrGeCkMghZKhOpprD
+	 TqfEWI1AsnlIXdWkidh5pXcxEqFT98liDidiWLm/TbXGHnsThKA7fD4u1GdhojcfUh2tQ
+	 h2L89mbAAe6jTRALZX6VewPXE7Rw+a20JUNBH4qlsOJK23e9YkEBA3Oc7rU4QavMI+NYf
+	 d0DCjL+Az8YezrHlVTtQZq3gIUeVqE4o08CCA1tADHQer4ajwv/hKFT6bJg9AUNnVvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i3p8ERIu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U8p0X01O;
+	arc=none smtp.remote-ip=209.85.214.199
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D223E606A31D;
-	Mon, 14 Dec 2026 23:55:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C721E606A31D
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 23:57:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C721E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i3p8ERIu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CF331F00936;
-	Mon, 14 Dec 2026 23:55:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797292509;
-	bh=3mOy2yMgcZkZDBy8x6i+KWiePxPnzaWHsyPPVSQpExA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i3p8ERIu/ODxuVq68o1Vlu64mA70H6waofga1wPo8+g3n83AO9LkM48n3KjHXHPcG
-	 +Z2L9VB6aIjj2lVua5fOPgZgJvboPn2cB0AD77KubCHYgxMpbJUJGFXsRkFf03EfCn
-	 bz0HlHQ29MbJgBVtA6vwVPGVHcVEdUotudsGK1EmseHUkpZUIr8VvhHzWNFDu0VYLe
-	 VrRyKnBU0ua1HseGDoWo3DHQ3rsmbLq9xxjeEO6JsxQd9Y80RyVv4mvNgAl2uYDQV2
-	 SBDj6qZv/uMQx8S58Erq5OhLS0oOHzaz2MtXUAWaTzWOQg+JL4N4/6wt04qEynCSx9
-	 DwK1IJwDBS/bA==
-Message-ID: <sashiko-outbox-269650@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v4 03/15] unwind_user: Support Minimal DWARF CFI
- user-space unwinding
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ian Rogers" <irogers@google.com>, linux-trace-kernel@vger.kernel.org
-Cc: linux-s390@vger.kernel.org, linux-perf-users@vger.kernel.org, "Heiko
- Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261214233628.2800829-4-irogers@google.com>
-References: <20261214233628.2800829-1-irogers@google.com>
- <20261214233628.2800829-4-irogers@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U8p0X01O
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f3fd180b58so2921245ad.0
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:57:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797292631; x=1797897431; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZGLAqrnrnngvc62Ya7l3phxZTKobt8gVvBEIB+puKBA=;
+        b=U8p0X01OPRNgb6gDHQe45+CRM1OLhpnqt8lK5lH2U7EfPDss3dCIzLSsGRsNGvkSfH
+         GiPOGMJmeyar7tcPvbM2HKIWTZSAIMR50Msv/9UaA0J+OfjfhphJfnArN2yKOMFL4BaK
+         YSAG2A4PrBBMZLslkk8de+5Hiw5gDOhu3y66KrrN6wLf17dxn0GLq/SKDlnelpdfbNdi
+         0ejYMYht9/gkL5NoOq1pY8rk/DqyrUlQSbFnGZul1gDR2pRImplWzK0oXf82F6imH4xe
+         s0IufoudprGGE6ShAfcnKr20dmj5XB3hgdUkiBU8hl126Bw8BeorP8tbyrPEJdOncfIB
+         LUZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797292631; x=1797897431;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZGLAqrnrnngvc62Ya7l3phxZTKobt8gVvBEIB+puKBA=;
+        b=qtmjgDC9rF7rCABqK4t3stb119qm4ioUZntAzs4Y1dppX6ALWW9nRscB8ZcAo8ZYNF
+         CKV0UsbB9OS+FnGPnla5sidCV58d5P38rCf2VQYnfpg/1S2pVy3huBaejcOzRQYeSDH5
+         diL/T2RtxPiROj9PG2itVLw2HEdfMQcZG+XONgyIZzBuOB7WtRA5jDjcG6S4aJqtvAZZ
+         Sr8KdUnHAyn4iKR/sE/yY6Z/N42IiUK8E3gMRbtfoknIXW0t7x+Cd7+NeRQPzRgfhim+
+         y5UoK3Lemo++8rgtj2Z+VjNs3oPjhKJcpGHVGWxeBJN/vw27vJ+mbaI0Z4RIi2XcwLIx
+         M2dg==
+X-Forwarded-Encrypted: i=1; AL+hErHOJQhyD7mWbNLSMLde/sR7BwdwC1mJoyuKeWk9phgBTwOeSsXVeNgn98kRWsnYg7B6YzfiidHW2mRxClnHSWNS@vger.kernel.org
+X-Gm-Message-State: AB4q+uG5Sha9zUaavXKVFpJUBxk142dkZRywJgubGGZoK7IRU5o/CzRZ
+	QHXFWmsC9OEsFmEdLZGjPxZu2vu73q6+ahbIFv6wdxWhGz9o2SOvrv8NI8s2tO6tVnj+Pf2p6yR
+	6t7XgoclmyA==
+X-Received: from plev19.prod.google.com ([2002:a17:903:31d3:b0:2eb:337a:cac])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:ccc8:b0:2ed:1b02:f6f2
+ with SMTP id d9443c01a7336-2f4a91f553fmr61702965ad.6.1797292630963; Mon, 14
+ Dec 2026 15:57:10 -0800 (PST)
+Date: Mon, 14 Dec 2026 15:56:57 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -62,173 +75,131 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 23:55:08 +0000
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214235702.2992429-1-irogers@google.com>
+Subject: [PATCH v3 0/4] perf tool_pmu: Add procfs memory, network and
+ schedstat events
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, Thomas Falcon <thomas.falcon@intel.com>, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: Andi Kleen <ak@linux.intel.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] unwind_user: lookup_vma_elf_base() aborts on anonymous
-  PROT_NONE VMA gaps
-- [Medium] unwind_user: find_user_eh_frame_hdr() flushes cfi_cache on
-  any mm_lock_seq
-- [Low] unwind_user: add_user_off()/get_user_word() gate ws=3D=3D4 on
-  CONFIG_COMPAT
-- [Low] unwind_user: FIFO eviction in find_user_eh_frame_hdr() drops hot
-  ELF VMAs
---
+Add tool PMU events for memory usage, network activity, and scheduler
+runqueue statistics based on procfs data in /proc/<pid>/statm,
+/proc/<pid>/smaps_rollup, /proc/net/dev, and /proc/schedstat:
 
-commit 68b08e1b79dbc64287b60e8eb69c6bcd688c42c4
-Author: Ian Rogers <irogers@google.com>
+- Patch 1 adds 26 memory_* events (such as memory_rss, memory_pss,
+  memory_uss, memory_size, memory_swap) aggregated across processes in
+  system-wide mode or read per-process. Per-process mode holds a
+  /proc/<pid> directory descriptor and opens statm/smaps_rollup on each
+  read (observing post-exec address spaces without PID-reuse races),
+  deduplicates sibling threads sharing a Tgid, handles vanished threads
+  via -ESRCH / ignore_missing_thread, and falls back to wait4 rusage
+  ru_maxrss for memory_rss when a forked workload has already exited.
+- Patch 2 adds 16 system-wide net_rx_* and net_tx_* events from
+  /proc/net/dev, tracking deltas across enable/disable transitions and
+  handling mixed CPU-map event groups safely. Per-process and cgroup
+  modes are rejected with -EINVAL since /proc/<pid>/net/dev reports
+  statistics for the entire network namespace rather than an individual
+  process.
+- Patch 3 adds 8 per-CPU schedstat_* events from /proc/schedstat,
+  tracking per-CPU deltas across enable/disable transitions.
+- Patch 4 extends the 'Tool PMU' unit test suite with tests for memory
+  events (including multi-threaded Tgid deduplication and vanished-thread
+  handling), network events, schedstat events, and mixed CPU-map tool
+  groups.
 
-unwind_user: Support Minimal DWARF CFI user-space unwinding
+Because these events are exposed on tool_pmu with JSON descriptions,
+they can be used in metrics, listed via 'perf list', and inspected in
+the Python ilist application.
 
-This commit adds Minimal DWARF CFI user-space unwinding
-(UNWIND_USER_TYPE_CFI) to the generic user-space unwinder, resolving ELF
-PT_GNU_EH_FRAME headers across executable VMAs and caching parsed
-.eh_frame_hdr descriptors per task.
+This series was developed and reviewed with assistance from an AI coding
+agent (Gemini 3.1 Pro) and reviewed with Sashiko.
 
-> diff --git a/kernel/unwind/user.c b/kernel/unwind/user.c
-> index 90ab3c1a205ef..8e2d4193cabf5 100644
-> --- a/kernel/unwind/user.c
-> +++ b/kernel/unwind/user.c
+v3:
+  - Rebase onto perf-tools-next (regenerating empty-pmu-events.c for the
+    updated jevents.py format; note commit 0228a8013de2 ("perf stat:
+    Start tool events when enable_on_exec is used") also addresses the v2
+    Sashiko review comment regarding grouped tool events with
+    enable_on_exec).
+  - Guard the wait4 rusage fallback in read_single_counter() with
+    target__none(&target) so a bounding workload's rusage is never
+    substituted for an exited -p/-t target (Sashiko v2 review).
+  - Return -ESRCH (instead of -ENOENT/-EINVAL) when a task vanishes
+    during open_memory_pid_dir() / read_pid_tgid() and invoke
+    evsel__ignore_missing_thread() in evsel__tool_pmu_open() so
+    --per-thread and multi-threaded -p runs prune vanished threads
+    instead of skipping the memory counter (Sashiko v2 review).
+  - Add vanished-thread (-ESRCH and ignore_missing_thread) regression
+    tests in tools/perf/tests/tool_pmu.c.
+  - Address additional Sashiko review findings across the series:
+    * Use WNOHANG in reap_workload() when child_pid == -1 (after
+      skip_signal()), bound update_fds() per-evsel by xyarray__max_x(),
+      retry -EMFILE with rlimit__increase_nofile() in
+      evsel__tool_pmu_open(), open /proc/<tgid> with O(1) hash-set Tgid
+      deduplication in open_memory_pid_dir(), route memory_rss through
+      O(1) /proc/<pid>/statm, and batch single-pass statm/smaps_rollup
+      reads across read_tool_counters() using a dynamically-sized per-PID
+      hash cache and race-safe pre-I/O timestamps.
+    * Mark group leaders disabled early in create_perf_stat_counter() for
+      grouped tool members (avoiding hybrid/high-CPU open-order races),
+      toggle orphaned tool members directly in evlist__enable()/disable()
+      if their group leader failed to open, enable/disable non-overlapping
+      member CPUs in evsel__group_member_cpu_action() for partially
+      overlapping groups, and distinguish EOF from 0xff bytes in
+      /proc/net/dev parsing.
+    * Open a single /proc/schedstat FD per event with lock-serialized
+      single-pass per-CPU caching (geometric buffer reuse, offline-CPU
+      cache hits, and phase-aware invalidation avoiding duplicate-evsel
+      thrashing), and handle 32-bit/unsigned-long wraparound on schedstat
+      counters.
+    * Harden unit tests (pipe ownership & EINTR retries, smaps_rollup
+      availability guard and uss <= pss check) and add regression tests
+      for 0xff interface bytes, 32-bit schedstat wraparound, single-FD
+      schedstat open, duplicate schedstat evsels, partially overlapping
+      tool groups, and orphaned tool group members.
 
-[ ... ]
+v2: https://lore.kernel.org/lkml/20261113233739.3626499-1-irogers@google.com/
+  - Rebase onto perf-tools-next (adapting to reads_only_on_cpu_idx0 and
+    tool_pmu enable/disable support).
+  - Restrict net_* events to system-wide mode (-EINVAL on per-process or
+    cgroup open) and report deltas over the enabled interval rather than
+    cumulative boot totals (Namhyung Kim).
+  - Fix unpadded /proc/net/dev column parsing after ':' and fix memory
+    unit scaling and statm field offsets.
+  - Open /proc/<pid> with O_DIRECTORY for per-process memory_* events so
+    post-exec mm_struct changes are observed, deduplicate threads sharing
+    a Tgid, and refine the wait4 ru_maxrss fallback for memory_rss.
+  - Handle non-leader attr.disabled and mismatched CPU maps when single-
+    CPU and per-CPU tool events are grouped.
+  - Add per-CPU schedstat_* tool PMU events and 'Tool PMU' unit tests.
 
-> +static inline bool add_user_off(unsigned long base, s32 off, unsigned in=
-t ws,
-> +				unsigned long *out)
-> +{
+v1: https://lore.kernel.org/linux-perf-users/20260104011738.475680-1-irogers@google.com/
 
-[ ... ]
+Ian Rogers (4):
+  perf tool_pmu: Add memory events
+  perf tool_pmu: Add network events
+  perf tool_pmu: Add schedstat events
+  perf test tool_pmu: Add memory, network and schedstat tests
 
-> +#ifdef CONFIG_COMPAT
-> +	if (ws =3D=3D sizeof(u32) && res > U32_MAX)
-> +		return false;
-> +#endif
-> +
-> +	*out =3D res;
-> +	return true;
-> +}
+ tools/perf/builtin-stat.c                          |   92 +-
+ tools/perf/pmu-events/arch/common/common/tool.json |  300 ++++
+ tools/perf/pmu-events/empty-pmu-events.c           |  754 ++++++----
+ tools/perf/tests/tool_pmu.c                        | 1003 ++++++++++++++
+ tools/perf/util/evlist.c                           |   46 +-
+ tools/perf/util/evsel.c                            |   93 +-
+ tools/perf/util/evsel.h                            |    4 +
+ tools/perf/util/pmu.c                              |    4 +-
+ tools/perf/util/stat-display.c                     |    8 +-
+ tools/perf/util/tool_pmu.c                         | 1441 +++++++++++++++++++-
+ tools/perf/util/tool_pmu.h                         |   54 +
+ 11 files changed, 3400 insertions(+), 399 deletions(-)
 
-[ ... ]
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
->  static inline int
-> -get_user_word(unsigned long *word, unsigned long base, int off, unsigned=
- int ws)
-> +get_user_word(unsigned long *word, unsigned long base, s32 off, unsigned=
- int ws)
->  {
-> -	unsigned long __user *addr =3D (void __user *)base + off;
-> +	unsigned long addr;
-> +
-> +	if (!add_user_off(base, off, ws, &addr))
-> +		return -EFAULT;
-> +
->  #ifdef CONFIG_COMPAT
->  	if (ws =3D=3D sizeof(int)) {
->  		unsigned int data;
->  		int ret =3D get_user(data, (unsigned int __user *)addr);
-> +
->  		*word =3D data;
->  		return ret;
->  	}
->  #endif
-> -	return get_user(*word, addr);
-> +	return get_user(*word, (unsigned long __user *)addr);
->  }
-
-[Severity: Low]
-Should the ws =3D=3D 4 checks in add_user_off() and get_user_word() be gated
-on CONFIG_64BIT rather than CONFIG_COMPAT?
-
-On x86_64 with CONFIG_COMPAT=3Dn, gdt_page still installs __USER32_CS, so a
-64-bit task that enters 32-bit compatibility mode gets ws =3D=3D 4 from
-unwind_user_word_size() and is handled as 32-bit by
-find_user_eh_frame_hdr().  With #ifdef CONFIG_COMPAT, add_user_off() skips
-the U32_MAX check and get_user_word() falls through to an 8-byte
-get_user(), corrupting the upper 32 bits of recovered stack words.
-
-> diff --git a/kernel/unwind/user_cfi.c b/kernel/unwind/user_cfi.c
-> new file mode 100644
-> index 0000000000000..1716ed80b020d
-> --- /dev/null
-> +++ b/kernel/unwind/user_cfi.c
-
-[ ... ]
-
-> +	while (steps++ < USER_CFI_MAX_VMA_STEPS &&
-> +	       (prev =3D vma_prev(&vmi)) !=3D NULL) {
-> +		if (!vma_spec_read(prev->vm_ops) ||
-> +		    vma_spec_read(prev->vm_file) !=3D target_file)
-> +			break;
-> +		if (vma_spec_read(prev->vm_pgoff) =3D=3D 0 &&
-> +		    (vma_spec_read(prev->vm_flags) & VM_READ)) {
-> +			*elf_base =3D vma_spec_read(prev->vm_start);
-> +			return true;
-> +		}
-> +	}
-
-[Severity: Medium]
-Won't breaking on !prev->vm_ops or prev->vm_file !=3D target_file abort
-lookup_vma_elf_base() at anonymous PROT_NONE gaps between ELF segments?
-
-Dynamic linkers such as Android Bionic reserve address space with an
-anonymous PROT_NONE mapping before overlaying PT_LOAD segments, leaving a
-gap (vm_ops =3D=3D NULL, vm_file =3D=3D NULL) between the RO header VMA and=
- the RX
-VMA on 64 KiB MAXPAGESIZE binaries.
-
-When lookup_vma_elf_base() returns false here, find_user_eh_frame_hdr()
-negatively caches the executable VMA and CFI unwinding fails for it.
-Skipping anonymous PROT_NONE guard VMAs within USER_CFI_MAX_VMA_STEPS
-would let the walk reach the ELF header mapping.
-
-[ ... ]
-
-> +	seq_valid =3D mmap_lock_speculate_try_begin(mm, &seq);
-> +	if (cache) {
-> +		if (!seq_valid) {
-> +			cfi_cache_reset(cache, /*mm=3D*/NULL, 0, 0, 0);
-> +		} else if (cache->mm !=3D mm || cache->exec_id !=3D exec_id ||
-> +			   cache->mm_seq !=3D seq || cache->ws !=3D state->ws) {
-> +			cfi_cache_reset(cache, mm, exec_id, seq, state->ws);
-> +		} else {
-
-[Severity: Medium]
-Does keying cfi_cache on mm->mm_lock_seq flush the entire 16-entry cache
-on every unrelated VMA change in the process?
-
-Every mmap_write_lock() bumps mm->mm_lock_seq across all threads sharing
-mm, including routine brk(), anonymous mmap()/munmap(), and mprotect()
-calls that do not touch executable ELF mappings.
-
-In multi-threaded workloads with frequent allocator or thread-stack churn,
-cfi_cache_reset() will repeatedly zero all cached entries, forcing
-repeated VMA tree walks and copy_from_user() re-parsing of ELF and
-.eh_frame_hdr headers.
-
-[ ... ]
-
-> +		slot =3D cache->next++ % ARRAY_SIZE(cache->entries);
-> +		cache->entries[slot] =3D (struct unwind_user_cfi_cache){
-> +			.vma_start	=3D vma_start,
-> +			.vma_end	=3D vma_end,
-> +			.hdr		=3D err ? (struct dwarf_cfi_user_hdr){} : parsed_hdr,
-> +		};
-
-[Severity: Low]
-Can strict FIFO replacement here evict hot core ELF mappings once a task
-unwinds through more than 16 executable VMAs?
-
-Cache hits in find_user_eh_frame_hdr() do not record recency, so
-frequently hit mappings (such as the main binary, libc, and vdso) are
-overwritten every 16 misses in applications with many shared libraries,
-forcing redundant VMA lookups and ELF header parsing.
-
-Tracking a u16 second-chance bitmask in the existing padding after ws in
-struct unwind_user_cfi_table would protect hot slots without growing the
-struct.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214233628.2800=
-829-1-irogers@google.com?part=3D3
