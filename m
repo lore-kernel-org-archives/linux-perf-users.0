@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797227695;
-	b=IVAbHhX15U3I6oARg8ZFwDBioiNR90kwf1QA//c52ojO/9Hgy4LOI3ttgtS9wyseZ4sU
-	 n7y6uZmKrWs0mFGW8/dOnmoJz2Yaup0EQdpPcE811fXk2WHUp794xUhT60of8wfDnrUSO
-	 5SFpcHoaLerDoJuNlGP2OHytOBsgdL2apr6kuYNHxcvrUOntbDF4dUaoX2FI7xv18IHlD
-	 +cwGXypUPX9uNAkDs17BoadXb56zkVW9yoJ2Tdlc+x+s8DJPI+UBEadKBkwV3cr5lLimA
-	 VbsVLQlcuDMmvoXITZzWQlTbtauGWW3IrTk6Ol9MQ9W1PjSTxRzKvvXPTvUJoCtPzFg==
+	t=1797228345;
+	b=WYtsWfmFKy4u44vSzUrpuwhlE0RTVA+aRaVDP/AyyzkGy98ppwtytW1qMVr3pBTBc3LC
+	 VYZl6GXtBKNgo+NeztqOMuBENHkBIj6PQRbiPivLJL0tsF4aSPWBpTlCyO6XNQVmN9xBB
+	 u1QnJJzHkEYrJI45QOiCVsg1IM4MYWN8Py2y/iqu6YkiPqBxiKc8b6q3FNNTMcCJYhSbP
+	 TjbHT/XsH0vkMLp+uHkuXQtEKPujunQ6+V15dEwio+GIOI3Sz+n+YpmuIq7D+CCINlKoP
+	 1NQ/MDw3uZgvJdqmXJXqDiLqjtrqwp/keuAXrsWF18arTU4oZ9IwfUiFYGpDNOegQ/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797227695;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=hJo6dlIhPMOLGgOlMHNkiyfW5/M+pn7V9tL4hg4eWnI=;
-	b=HfPBzIiquVkARK+dH0CsalFd6X6C/hKkiHJ59vJd/DdjYTarwP2L24MV5p4yU/pM/BZU
-	 VMytPKOmc5sLEX0ZkxpJPitco5bN12+uv+C0V8ULlFRYMHNIO2ckxoXbNDWikEEMdu1y5
-	 pzN2ntFqEI6iWreppD+wnEzKvKlIEyhan9qCSDKlK0avcmx2AOPNPqoDCm29Vq/CSl5BS
-	 V8RuwE0k7suNky/YZZz6DG8qTYu6EZqPa0KRRQM9SkAMyEyi98dPZERL/ID13jb6zIplj
-	 AeJvwxaCExI60aUPFUxksmr04HoEWsWSwW40NTxhInRHr2IChrN0j2J+Mta6K3gerhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797228345;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=kW+b9vSR2B0Wt8fSmKckT54Fs34C7Y5px8HdR/3rT60=;
+	b=mw+BDpFjKuOJ5u3f8LskG5YBYXrnulZKtYXbur4UDhWM4uLmP4b+9bajQ6CfsukrXIMb
+	 8mkiOcjUc5VaRk7hsOByXbGkahcU9MsaeXZ7t5t64jAVfUUUnW2OcgKqSsf6I2UqPlfvW
+	 Cz5a2UG5qtzCrUEok6w+DfUBRNH7uwJiITZS1drA3P737AMJwgT6neZTzQXS7CPe2lpIX
+	 g1eEgwJhpQUdRMmdSK5oDvPZ10CCznbB7s5Dw2wHA69Eay2O3dZGuTdn5uqa2VD6Q/uhB
+	 Rjz5oIlYRrGTtsiTH+KoqdqJTTE2kKclazOrQF+XMslukppc7Znar14gKe+wNVz/XEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ldRJAjHD;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TiHhVj7j;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 631BF606A327
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 05:54:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 631BF606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E66ED606A31D
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 06:05:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ldRJAjHD
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4ea2c058e67so4154890b6e.1
-        for <linux-perf-users@vger.kernel.org>; Sun, 13 Dec 2026 21:54:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797227694; x=1797832494; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hJo6dlIhPMOLGgOlMHNkiyfW5/M+pn7V9tL4hg4eWnI=;
-        b=ldRJAjHDZoT0h9SLmPuNTteRC6UbjaYVNi2S18BbO2/Y9GoxG8w/DI7PReDOzQ3h08
-         gHf+VFVgIo6xcJP+6FSXok85ZtSDmD6CjMtmB8++k2M2RvGMHss5MQt5lAlqWp7atOQs
-         38lw4D9E148bjrO/Eh2xXlAZ2EyQT7hh33nkl7RsnQVC1khm5f/jq9+masEMHK/6fgk8
-         Ypx3ydvBeHjHPe9mFi5xNoNQEJFzAJByJrbODKT8Cfm5qFZ7rHYfl7NeAurWdigKv6cx
-         bliRaoss+7aFJT6+BkWH8lYu0CoMiGwQxDLKrfsCxKXwZai1wbzeOfLLa3j+vqi2YRWn
-         02xA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797227694; x=1797832494;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hJo6dlIhPMOLGgOlMHNkiyfW5/M+pn7V9tL4hg4eWnI=;
-        b=2n023qbA+BlcMeehawQ3gdTc91N7HmYZ7t1s3o5/ls/IopI+FDl+FRDIFpgbtMX7Sr
-         Asi4xIMFc7NglJdT/ts2ohOZMBHx1fP6cynt/9Av1AGrpYUSlJmnht+GcRjguLYjgD8H
-         sy4Cqoy7WRYXIr/7EcoG6pdEIz/HpaCnIOyzTj3k2k8FL8h8Xu/BDGafB2l+FgZa3EkC
-         If61ZfyZB/i72/OBFlQoSpqhG/JLqa/sbfHXR4uIYPXygWyXW94t+tHH/1gsEJM7VzKi
-         0CtJ3Yfm9kolDG4NppenlzK4R6U3vxvHQSyutBv2yc31fR326C9S8liATSKXjSut05r5
-         K7SQ==
-X-Forwarded-Encrypted: i=1; AL+hErHh5yuJOJ79yHj+wwlCe48EclgzsBYNx7Qty4j44ocW4KK+PTnexW2IiCG3U32+KahTmjie1dwloo3fpM9lQGjb@vger.kernel.org
-X-Gm-Message-State: APuU4Z+GagHSOuf4XtvvMWBkNGuKiio+EJIVWtGV2tVvth4gATQitVOH
-	Qsux8F50L9ejz8RVRFPBjOpftQzIOL9onF8QFMnkfUzmMj87J/YBz56im0uDpppeUgh9sDrPyxK
-	DeC5kaDJ84A==
-X-Received: from oacqa17.prod.google.com ([2002:a05:6871:e711:b0:4b0:22af:a8bf])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:13c6:b0:575:39f9:df7c
- with SMTP id 5614622812f47-57fed857f68mr7054105b6e.2.1797227694218; Sun, 13
- Dec 2026 21:54:54 -0800 (PST)
-Date: Sun, 13 Dec 2026 21:54:28 -0800
-In-Reply-To: <20261214055428.1575757-1-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TiHhVj7j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65B421F00936;
+	Mon, 14 Dec 2026 06:05:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797228344;
+	bh=kW+b9vSR2B0Wt8fSmKckT54Fs34C7Y5px8HdR/3rT60=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TiHhVj7jGT5zgDvDagoY0vx/TeBEE8tdmzqTVIls/rfE2C3sPnFSd5i9dhXTc9wWd
+	 gvD2UnES7uT5jNnqNQpDcrLElLOFy9Ru2CSpzpiQGQIbfhACBpqFKbX64mH7Hij3HJ
+	 HPR9GzfWkVhyjqa7vA8wSzqden9f9DZBrTinIIFNfFL1ZB2WoAS7QwqEqt/AFyRtP7
+	 BixBM7Xb6aDVu3PLivELqxtoyOwseKJFLVVD6IS4X4Q6e1toGDx7rNx1JHW+084juQ
+	 Pys11wH0SXOh1cU3lO7V4eKulzMefrgcT8w8mAnTBvUrWOg1tspImXJMAMyXGhd4kK
+	 H44DSvXgCsKxQ==
+Message-ID: <sashiko-outbox-267878@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 3/6] perf stat bperf cgroup: Cache leaf-to-ancestor
+ cgroup mappings per CPU
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ian Rogers" <irogers@google.com>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261214055428.1575757-4-irogers@google.com>
+References: <20261214055428.1575757-1-irogers@google.com>
+ <20261214055428.1575757-4-irogers@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -78,114 +60,100 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261214055428.1575757-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214055428.1575757-7-irogers@google.com>
-Subject: [PATCH v1 6/6] perf test: Expand stat_bpf_counters_cgrp.sh for
- multiplexed and >128 events
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
-Cc: Song Liu <song@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Date: Mon, 14 Dec 2026 06:05:43 +0000
 
-Add two checks to tools/perf/tests/shell/stat_bpf_counters_cgrp.sh:
-- check_multiplexed_events: when hardware cycles are supported, verify
-  16 multiplexed cycles events under --bpf-counters --for-each-cgroup /
-  are all counted and scaled without <not counted>.
-- check_many_events: on Linux 6.4+ with readable vmlinux BTF, verify
-  150 cpu-clock events (> legacy 128 limit) stay on BPF counters and
-  produce 150 counted lines.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] perf: ABA task migration race can poison cgroup v2 ancestor
+  cache
+--
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- .../tests/shell/stat_bpf_counters_cgrp.sh     | 65 +++++++++++++++++++
- 1 file changed, 65 insertions(+)
+commit 57dd42bef414cd3cb9d0d475e1bec94b01c727fb
+Author: Ian Rogers <irogers@google.com>
 
-diff --git a/tools/perf/tests/shell/stat_bpf_counters_cgrp.sh b/tools/perf/tests/shell/stat_bpf_counters_cgrp.sh
-index d1b4632c17a3..e6c5fbe9eeae 100755
---- a/tools/perf/tests/shell/stat_bpf_counters_cgrp.sh
-+++ b/tools/perf/tests/shell/stat_bpf_counters_cgrp.sh
-@@ -72,10 +72,75 @@ check_evlist_expand()
- 	fi
- }
- 
-+# Verify multiplexed hardware counters are properly scaled (not <not counted>).
-+check_multiplexed_events()
-+{
-+	if ! multiplex_probe=$(perf stat -a --bpf-counters --for-each-cgroup / \
-+		-e cycles -x, true 2>&1); then
-+		return 0
-+	fi
-+	if echo "${multiplex_probe}" | grep -q -F "<not "; then
-+		return
-+	fi
-+
-+	# Request 16 hardware events on root cgroup to force PMC multiplexing.
-+	# 200ms spans ~50 multiplexing ticks so every event is scheduled.
-+	multiplex_events=$(printf 'cycles,%.0s' {1..15})cycles
-+	multiplex_output=$(perf stat -a --bpf-counters --for-each-cgroup / \
-+		-e "${multiplex_events}" -x, sleep 0.2 2>&1)
-+	if echo "${multiplex_output}" | grep -q -F "<not "; then
-+		echo "Some multiplexed events were not counted"
-+		if [ "${verbose}" = "1" ]; then
-+			echo "${multiplex_output}"
-+		fi
-+		exit 1
-+	fi
-+}
-+
-+# Verify >128 events stay on BPF counters when bpf_for is supported.
-+check_many_events()
-+{
-+	if [ ! -r /sys/kernel/btf/vmlinux ]; then
-+		return 0
-+	fi
-+	IFS='.-' read -r kmaj kmin _ <<< "$(uname -r)"
-+	if [ "${kmaj}" -lt 6 ] || { [ "${kmaj}" -eq 6 ] && [ "${kmin}" -lt 4 ]; }; then
-+		return 0
-+	fi
-+
-+	many_events=$(printf 'cpu-clock,%.0s' {1..149})cpu-clock
-+	many_output=$(perf stat -a --bpf-counters --for-each-cgroup / \
-+		-e "${many_events}" -x, true 2>&1)
-+	if echo "${many_output}" | grep -q -F "Disabling BPF counters"; then
-+		echo "BPF counters were disabled for 150-event cgroup run"
-+		if [ "${verbose}" = "1" ]; then
-+			echo "${many_output}"
-+		fi
-+		exit 1
-+	fi
-+	if echo "${many_output}" | grep -q -F "<not "; then
-+		echo "Some events in 150-event cgroup run were not counted"
-+		if [ "${verbose}" = "1" ]; then
-+			echo "${many_output}"
-+		fi
-+		exit 1
-+	fi
-+	many_lines=$(echo "${many_output}" | grep -c "cpu-clock" || true)
-+	if [ "${many_lines}" != "150" ]; then
-+		echo "Expected 150 cpu-clock lines, got ${many_lines}"
-+		if [ "${verbose}" = "1" ]; then
-+			echo "${many_output}"
-+		fi
-+		exit 1
-+	fi
-+}
-+
- check_bpf_counter
- find_cgroups
- 
- check_system_wide_counted
- check_evlist_expand
-+check_multiplexed_events
-+check_many_events
- 
- exit 0
--- 
-2.56.1.987.g2ec0ab4260-goog
+perf stat bperf cgroup: Cache leaf-to-ancestor cgroup mappings per CPU
 
+This commit adds a per-CPU 2-way set-associative array cache (cgrp_ancestor=
+s)
+in bperf_cgroup to map leaf cgroup IDs to their monitored ancestor indices,
+avoiding repeated ancestor walks and cgrp_idx hash lookups on cache hits.
+
+> diff --git a/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c b/tools/perf/uti=
+l/bpf_skel/bperf_cgroup.bpf.c
+> index db1593c27e808..6d2ef9cc9f436 100644
+> --- a/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c
+> +++ b/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c
+
+[ ... ]
+
+> +static __noinline __u32 get_cgroup_ancestors(struct bperf_cgrp_ancestors=
+ *out)
+> +{
+> +	struct bperf_cgrp_cache_set *set;
+> +	struct task_struct *p;
+> +	struct cgroup *cgrp;
+> +	__u64 leaf_id;
+> +	int level;
+> +	__u32 cnt;
+> +
+> +	if (use_cgroup_v2) {
+> +		leaf_id =3D bpf_get_current_cgroup_id();
+> +		if (leaf_id =3D=3D 0)
+> +			return 0;
+> +
+> +		set =3D lookup_cgrp_cache_set(leaf_id);
+> +		if (cgrp_cache_lookup(set, leaf_id, out, &cnt))
+> +			return cnt;
+> +
+> +		{
+> +			struct bperf_cgrp_ancestors tmp =3D {};
+> +
+> +			/*
+> +			 * Use bpf_get_current_ancestor_cgroup_id() rather than
+> +			 * BPF_CORE_READ() so cgroup v2 stays compatible with
+> +			 * lockdown=3Dconfidentiality (which denies
+> +			 * bpf_probe_read_kernel()). Re-check leaf_id before
+> +			 * caching so concurrent task migration via
+> +			 * css_set_move_task() cannot poison the entry.
+> +			 */
+> +			tmp.cnt =3D get_cgroup_v2_idx(tmp.idx,
+> +						    BPERF_CGROUP__MAX_LEVELS);
+> +			if (bpf_get_current_cgroup_id() =3D=3D leaf_id)
+> +				cgrp_cache_insert(set, leaf_id, &tmp);
+> +			*out =3D tmp;
+> +			return tmp.cnt;
+> +		}
+> +	}
+
+[Severity: Low]
+Can an A -> B -> A task migration still poison the cgrp_ancestors cache her=
+e?
+
+get_cgroup_v2_idx() calls bpf_get_current_ancestor_cgroup_id() on each
+iteration, re-reading task_dfl_cgroup(current) every time.  During
+trigger_read(), rq->lock is not held and interrupts are enabled on the local
+CPU, so css_set_move_task() can update task->cgroups concurrently:
+
+CPU0                                 CPU1
+trigger_read()
+  ...
+    get_cgroup_ancestors()
+      leaf_id =3D A
+      get_cgroup_v2_idx()
+        level 0..k: ancestors of A
+                                     css_set_move_task(): A -> B
+        level k+1: ancestor of B
+                                     css_set_move_task(): B -> A
+      bpf_get_current_cgroup_id() =3D=3D A
+      cgrp_cache_insert(set, A, &tmp) <-- caches torn ancestor list
+
+The post-loop check only verifies that bpf_get_current_cgroup_id() still
+equals leaf_id, so an A -> B -> A migration caches the torn ancestor list
+under A.  Unlike the uncached walk, that poisoned entry persists on the CPU
+until evicted, misattributing or dropping deltas for later tasks in cgroup =
+A.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214055428.1575=
+757-1-irogers@google.com?part=3D3
