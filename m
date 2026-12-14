@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272975;
-	b=iX4jUmZNrSpkbRMR5gL0RoLtdNteueNeNfZ07N8Q1LYBZv+/D20ybVMb2xwgl4PG+AAA
-	 kO2iXaj28BRKA53AtZ8GQiq9K/L2vtNoPQw3vKxKjwDIXXKdiOgp7R5HW76f1G14mHwm2
-	 4cEfgekMvy0wuijZiPVVAklDhJiPKNlTdMLhmpJDObVZ1cedYpnE0ejAMeIVFyyfUQ0nV
-	 06IihRzKmbcKr8TDETXp8Hq4lXdpUV7R+ZR/W81J/vK3Gvjla4XX+85c3lkIRCouynyB0
-	 MlwM13FB7ZNCwd+XFjgCjnOZS5kJs3j7/MpDJd19O6Mr8oMVvcaF9ogU/SsZWag8otw==
+	t=1797272978;
+	b=uAqL7ZKnfYGyzKP0veI9oZD2AtlEp7jRrlmebMfDLK3qFwMkgW6rBhXzNBLjz+KSedeG
+	 I2PYWBP6RcODh5fIjooTMStoRbPw3MdSA7QFajd4O/O4ADyzgGblb+KEJoOCE/9ToZB/L
+	 PfZIR9iXFvirPGWaqv6WxvDKVO30arDc2giHr2msmJ7mrXszVkXmfdzmErQXfgkuJK2Zz
+	 k8KkkZf8ANs1oCooVsV6ky1xzxu+M2r39z6OZQw8qizP2u8b46hg4134g62IVMRtcaaUh
+	 k9NyVOIzdB86m+qPz1j2jBaQmsIYwz1BedWDHkSngTrFpYZeLZ50tk920LShOI5QmCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272978;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=c2v2yJ43qcV++goZw5OmXV4oBUkge66gkD9MSlPXYhA=;
-	b=h607ZryCuf4xd2VSFVP9srZgPphRynpMHTSW8dCk88zfne2bXTubddaJvbcmfvBAZe2k
-	 hZ0uhi/Y6DZNKpIU4hd6gyj07lSN+HNSl8KptN8KyrCOnisYbYLsN6FNlwTrkg8zhyuwT
-	 /h8xWe5jALwvgerGfV+oI+3a8lBbK5P/m/c22osKs4/VlbBd70PcHV4GmWU5dpXcW6LDL
-	 iWGrYHyornuTKWG6Bq8WJFRxxbtwPdO98dxeanz7HQYjaVNHI8Z2LYQ6EYNGZgjeqhy9y
-	 Z+vr4OyRuU8qOb/0Peq8AjR6wmMc0rEohE3l4Xpm41JiUkr/S594mHurSCqpYog1bSA==
+	bh=Wt0aX3b16QqzRZBLYNU5nhWGdcIeXR+s6b5K2PUZAFw=;
+	b=CERpRcnC7zWrxKIfH2++cWZksdNgau2YWm4ScVppn7Rw0xN+cGd2nxj7NXI+GNhWYmLj
+	 REBLyvMp8129XdKYlu47booP0sgoPLgl1rDQKoF1jdL0OEkd78PtWnvR+cm2TMLHL956a
+	 XAVWLgkToAhJyJ1w3HsvkvrXybeaCyDXvMtqpZrbbO2vximkxxqm1bGgAYfnlPcsyUhHp
+	 SSWLoqLxaeR7xKYg7RzuKKj2c6sBi/EqyfHi0N9fZzcv+HeHJST/WRsDAm0Ghjn5ZMc3O
+	 oKsz1oR6NQX2e0OfWdLaBTJPPe0nJc+09b+lAWw4dPsKTjkRaHLbZqtvv1QYo6CHejg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ii6W1HEC;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QTo47ExX;
+	arc=none smtp.remote-ip=74.125.82.70
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E170D606A682
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 18:29:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E170D606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3587606A321
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 18:29:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3587606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ii6W1HEC
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-3869accaac2so222074eec.1
-        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 10:29:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QTo47ExX
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5fdc87a7eso4423590c88.1
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 10:29:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797272974; x=1797877774; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797272977; x=1797877777; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=c2v2yJ43qcV++goZw5OmXV4oBUkge66gkD9MSlPXYhA=;
-        b=ii6W1HECJU5OHX8VTcjRTGhtYiwbMhJqDZzJfeStvCB0bQJbi2nJyTFURrk4gRYcrd
-         /6vC9wnWGtkug1Nw5iLAF8aQ5tOKeF21bjTpYRZpFdy5lEJQJVuc5dyG74QyyrCxvjTQ
-         rL4tLr0GsZCqHqZ1RxvixwwbjGJW8fF1NYaTXfgncgHZBSU6KagkVu+myZIPz4HRioad
-         IeWdX/G9I+TP5EAvCTrIAXwlD5gYuryL4ZWUg1nk9qdN02F6SKBPzHxCu3CgS/e1VRS4
-         eBIGvg/pVC4WiEVlW95zk0FbCqNnaOokNQdTsiiNjOdpUYMDZl9+HxhicZpEJgb+VSDI
-         SdDw==
+        bh=Wt0aX3b16QqzRZBLYNU5nhWGdcIeXR+s6b5K2PUZAFw=;
+        b=QTo47ExXBPMgo6vg7SxtZ5wklrnj6aABMaOBJQWKA3XiNpciXm+yGQTooXNnEvkXwW
+         jZa2rKgEu182SN/rxfyPi7dM6z7FizQax8U7KUP2Bi8Ky9JcdjaWiA82yFgLnNmNFgNZ
+         WhnwnDIYuS3PnZzUwdKwERTb3S4A/p3S+o7XgQIhVw0VRhdavoQYLt7468p8cosHM5WV
+         PTRfRGkRIMxsZ2OUW1Zc3lLIfQeaBDBYcGEHVvskcr4c6/jYcAuyc3j1OA2wrVacEMPC
+         9MhwMyIQjinlOSNa5S4/XfLw06oDxpA2vxZtn5A5b7M+k49WgZ9zGcICVf/dk2/87UaL
+         pxDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272974; x=1797877774;
+        d=1e100.net; s=20260707; t=1797272977; x=1797877777;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=c2v2yJ43qcV++goZw5OmXV4oBUkge66gkD9MSlPXYhA=;
-        b=H045+9g/FYtyzI/8VwCoUIu5D9N8t4adkW3VNxHcYkDzxtOqU6iVU80cYbon0ZP2JC
-         6hqrCA2xPejlMK+6kumw5EqzM1AW6+KdsDQaq/Xt1GnTaYbOMZxpsjpLh74B1oj0xkuf
-         m8Au3WooBxrzIS6ddjQd7pSi36X4rVG2y1pZ035MuVbYHBH5Dyjq9MPQASau+9FIGzPX
-         NsWgWIP7w3gNnsvZSRRxAet7k5oqyqMGkVTdG75PuI0kyJAeRh1/LFRm7FTViAttU359
-         MIIZ4BlV5P4Zw3KW2kq6PZLw3KAHeB3C0NqAEr6OiWS8aKMKohZ95Zkxardv5YFCgdzB
-         Uawg==
-X-Gm-Message-State: APuU4Z85dY3dnPwQB2kgtjtZF4mG8aQHBpY3U/yrS99qVKUkrqlJYf3k
-	58/wET7csEzV0afQL0QlzM04pJzi+KBJaPuR6t0XtsaZ5zMNvfhEQidaRNl8wyPKm6GgLFmt7jO
-	T9Lw2+cv0nA==
-X-Received: from dyvj18-n2.prod.google.com ([2002:a05:693c:87d2:20b0:387:717e:6b6f])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:38a4:b0:386:6c8e:b4f7
- with SMTP id 5a478bee46e88-38a371c8771mr807944eec.12.1797272973717; Mon, 14
- Dec 2026 10:29:33 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:29:08 -0800
+        bh=Wt0aX3b16QqzRZBLYNU5nhWGdcIeXR+s6b5K2PUZAFw=;
+        b=WijXUnqy+9+ZD7LkWxv95fBaToEoHciUaw2mTf22FgsZsutL9iJz2Q4Eq4dSH9olzb
+         H8CyyBCFxP26qJIz4R9KHPK31kn/jLs+38efj6eZENfimQFLQYZpVmSiSrMvPOzVPkP1
+         GKip1FNaQvox78VqqOQBOamoDh5pRgZ2wylJQgAs4gAhNCd/Mq9+pS98gIcj7baCPNuH
+         zNxmLKpLl88if1MZo9yy9UNU43qUpwfHvKCducmYIkyR+8y4yZ1fp1fbIX9GPrF+lPT2
+         N8+0/HMH6bZVVxnuDhxnqWc8rcFM/+dZkN4m+jai9/wyiBQrXh2iaV8GbJJbvASaD+n/
+         PWaQ==
+X-Gm-Message-State: APuU4Z+MA9xxr5fKszkrgrWaXj6LGP6B0G3vYXo775i2YJRNXd0HLTLW
+	3EN+wxxSLKJOHwqNIy+m0V4IcwxfAx6WEPZA6xdmx2CaHrFnFbmQfsELC9ZYwZO6fYR/XDhh2Fz
+	oZqaNBzkWMw==
+X-Received: from dlbay9.prod.google.com ([2002:a05:7022:6609:b0:1b6:1f27:7f68])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:4582:20b0:1b6:21ea:e5b4
+ with SMTP id a92af1059eb24-1b6252f0297mr4391661c88.40.1797272976631; Mon, 14
+ Dec 2026 10:29:36 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:29:09 -0800
 In-Reply-To: <20261214182919.602130-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -79,9 +79,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261214182919.602130-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214182919.602130-5-irogers@google.com>
-Subject: [PATCH v13 04/15] perf disasm: Avoid storing cross-DSO symbol
- pointers in ins_operands
+Message-ID: <20261214182919.602130-6-irogers@google.com>
+Subject: [PATCH v13 05/15] perf dso: Synchronize dso_cache access and make
+ loaded and binary_type atomic
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -91,230 +91,521 @@ Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-call__parse(), jump__parse(), symbol__parse_objdump_line(), and the
-arch-specific call/jump parsers resolve branch targets via
-maps__find_ams(), store the raw target.ms.sym pointer in
-ops->target.sym, and immediately release the target map/DSO reference
-with addr_map_symbol__exit().
-
-When a target resolves to a symbol in another DSO, nothing keeps that
-DSO's symbol table alive for the lifetime of the struct disasm_line.
-If that target DSO later has its symbol table shrunk or evicted once
-its remaining references drop, later disassembly formatting
-(call__scnprintf(), jump__scnprintf()), TUI navigation
-(annotate_browser__callq()), or data type annotation
-(update_insn_state()) can dereference a freed struct symbol. Taking a
-strong dso__get() reference on the target DSO from struct disasm_line
-would instead introduce intra-DSO and cross-DSO reference count cycles
-that leak unpurged annotations on dsos__purge().
-
-Introduce ins_operands__set_target_sym() to only store ops->target.sym
-when the target symbol belongs to the same DSO as the annotated symbol
-(which stays pinned while annotated and matches annotate_browser__callq()'s
-assumption that target_ms.map == ms->map). For cross-DSO targets, clear
-ops->target.sym and copy sym->name into ops->target.name instead, update
-jump__scnprintf() and jump__delete() to print and free ops->target.name,
-and free locked ops/ins names on lock__parse()'s error path.
+Prepare struct dso for concurrent cache and symbol shrinking:
+- Add down_write_trylock() to rwsem and a dedicated rw_semaphore
+  (dso->data.cache_lock) to synchronize dso->data.cache instead of
+  overloading dso__lock(dso). This preserves the perf_singlethreaded
+  fast path on hot dso_cache_io() callers (such as Intel PT and
+  CoreSight instruction decoding), allows concurrent multi-threaded
+  cache reads, and avoids stalling cache hits behind dso__load() or
+  addr2line subprocesses.
+- Split __dso_cache__free() and __dso_cache__insert() with
+  __must_hold(dso__cache_lock(dso)), returning the populated node from
+  dso_cache__populate() so dso_cache_io() takes cache_lock once across
+  insert and dso_cache__memcpy() without an unlocked gap or retry loop.
+- Make dso->loaded an _Atomic bool accessed with acquire/release
+  ordering, and avoid redundant dso__set_loaded() writes when
+  dso__load() finds the DSO already loaded under dso__lock(dso).
+- Move dso->binary_type and dso->bintype_searched out of the shared
+  bitfield into _Atomic fields, publish binary_type before
+  bintype_searched with release ordering in
+  dso__find_binary_type_locked() (passing is_kallsyms=false explicitly
+  via __dso__build_id_filename() for DSO_BINARY_TYPE__BUILD_ID_CACHE*
+  instead of relying on speculative binary_type mutation during the
+  probe loop, and checking that binary_type/bintype_searched were not
+  updated concurrently on EMFILE retry exit), and add a lockless acquire
+  fast path in dso__find_binary_type(). This eliminates C11 bitfield
+  data races against sibling fields (such as annotate_warned,
+  debuginfo_warned, dbginfo_type, and has_srcline) and removes
+  steady-state dso__data_open_lock / dso__lock(dso) acquisitions from
+  hot trace-decoding and unwinding paths.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- .../perf/util/annotate-arch/annotate-alpha.c  |  2 +-
- .../util/annotate-arch/annotate-loongarch.c   |  4 +-
- tools/perf/util/annotate-arch/annotate-s390.c |  2 +-
- tools/perf/util/disasm.c                      | 61 ++++++++++++++++---
- tools/perf/util/disasm.h                      |  4 ++
- 5 files changed, 62 insertions(+), 11 deletions(-)
+ tools/perf/util/dso.c    | 129 ++++++++++++++++++++++++---------------
+ tools/perf/util/dso.h    |  28 ++++++---
+ tools/perf/util/rwsem.c  |  10 +++
+ tools/perf/util/rwsem.h  |   1 +
+ tools/perf/util/symbol.c |   3 +-
+ 5 files changed, 112 insertions(+), 59 deletions(-)
 
-diff --git a/tools/perf/util/annotate-arch/annotate-alpha.c b/tools/perf/util/annotate-arch/annotate-alpha.c
-index ccb13e2338a2..284abf3449c0 100644
---- a/tools/perf/util/annotate-arch/annotate-alpha.c
-+++ b/tools/perf/util/annotate-arch/annotate-alpha.c
-@@ -89,7 +89,7 @@ static int alpha_call__parse(const struct arch *arch, struct ins_operands *ops,
- 	if (maps__find_ams(thread__maps(ms->thread), &target) == 0 &&
- 	    map__rip_2objdump(target.ms.map,
- 			      map__map_ip(target.ms.map, target.addr)) == ops->target.addr)
--		ops->target.sym = target.ms.sym;
-+		ins_operands__set_target_sym(ops, map, target.ms.map, target.ms.sym);
+diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+index 5a549c7feca6..93f328eea0a1 100644
+--- a/tools/perf/util/dso.c
++++ b/tools/perf/util/dso.c
+@@ -3,6 +3,7 @@
  
- 	addr_map_symbol__exit(&target);
- 	return 0;
-diff --git a/tools/perf/util/annotate-arch/annotate-loongarch.c b/tools/perf/util/annotate-arch/annotate-loongarch.c
-index a949b4392dd4..2ccdb0508ae9 100644
---- a/tools/perf/util/annotate-arch/annotate-loongarch.c
-+++ b/tools/perf/util/annotate-arch/annotate-loongarch.c
-@@ -57,7 +57,7 @@ static int loongarch_call__parse(const struct arch *arch, struct ins_operands *o
+ #include <assert.h>
+ #include <errno.h>
++#include <stdatomic.h>
+ #include <stdlib.h>
  
- 	if (maps__find_ams(thread__maps(ms->thread), &target) == 0 &&
- 	    map__rip_2objdump(target.ms.map, map__map_ip(target.ms.map, target.addr)) == ops->target.addr)
--		ops->target.sym = target.ms.sym;
-+		ins_operands__set_target_sym(ops, map, target.ms.map, target.ms.sym);
+ #include <asm/bug.h>
+@@ -165,12 +166,12 @@ int dso__read_binary_type_filename(const struct dso *dso,
+ 		break;
+ 	}
+ 	case DSO_BINARY_TYPE__BUILD_ID_CACHE:
+-		if (dso__build_id_filename(dso, filename, size, false) == NULL)
++		if (__dso__build_id_filename(dso, filename, size, false, false) == NULL)
+ 			ret = -1;
+ 		break;
  
- 	addr_map_symbol__exit(&target);
- 	return 0;
-@@ -101,7 +101,7 @@ static int loongarch_jump__parse(const struct arch *arch, struct ins_operands *o
+ 	case DSO_BINARY_TYPE__BUILD_ID_CACHE_DEBUGINFO:
+-		if (dso__build_id_filename(dso, filename, size, true) == NULL)
++		if (__dso__build_id_filename(dso, filename, size, true, false) == NULL)
+ 			ret = -1;
+ 		break;
  
- 	if (maps__find_ams(thread__maps(ms->thread), &target) == 0 &&
- 	    map__rip_2objdump(target.ms.map, map__map_ip(target.ms.map, target.addr)) == ops->target.addr)
--		ops->target.sym = target.ms.sym;
-+		ins_operands__set_target_sym(ops, map, target.ms.map, target.ms.sym);
+@@ -855,6 +856,7 @@ static int dso__find_binary_type_locked(struct dso *dso)
+ 		dso__symtab_type(dso),
+ 		DSO_BINARY_TYPE__NOT_FOUND,
+ 	};
++	enum dso_binary_type type;
+ 	int i = 0;
+ 	char *path;
+ 	bool found = false;
+@@ -863,9 +865,9 @@ static int dso__find_binary_type_locked(struct dso *dso)
  
- 	if (!ops->target.outside) {
- 		ops->target.offset = target.addr - start;
-diff --git a/tools/perf/util/annotate-arch/annotate-s390.c b/tools/perf/util/annotate-arch/annotate-s390.c
-index af9cabd0a586..4f706fdbf93b 100644
---- a/tools/perf/util/annotate-arch/annotate-s390.c
-+++ b/tools/perf/util/annotate-arch/annotate-s390.c
-@@ -52,7 +52,7 @@ static int s390_call__parse(const struct arch *arch, struct ins_operands *ops,
+ 	if (dso__bintype_searched(dso))
+ 		return dso__binary_type(dso);
+-	dso__set_bintype_searched(dso);
  
- 	if (maps__find_ams(thread__maps(ms->thread), &target) == 0 &&
- 	    map__rip_2objdump(target.ms.map, map__map_ip(target.ms.map, target.addr)) == ops->target.addr)
--		ops->target.sym = target.ms.sym;
-+		ins_operands__set_target_sym(ops, map, target.ms.map, target.ms.sym);
+-	switch (dso__binary_type(dso)) {
++	type = dso__binary_type(dso);
++	switch (type) {
+ 	case DSO_BINARY_TYPE__KALLSYMS:
+ 	case DSO_BINARY_TYPE__GUEST_KALLSYMS:
+ 	case DSO_BINARY_TYPE__VMLINUX:
+@@ -874,13 +876,15 @@ static int dso__find_binary_type_locked(struct dso *dso)
+ 	case DSO_BINARY_TYPE__GUEST_KCORE:
+ 		/* Nothing to do with kernel images */
+ 		WARN_ON(!dso__kernel(dso));
+-		return dso__binary_type(dso);
++		dso__set_bintype_searched(dso);
++		return type;
+ 	case DSO_BINARY_TYPE__BPF_PROG_INFO:
+ 	case DSO_BINARY_TYPE__BPF_IMAGE:
+ 	case DSO_BINARY_TYPE__OOL:
+ 	case DSO_BINARY_TYPE__JAVA_JIT:
+ 		/* Same for the special DSOs */
+-		return dso__binary_type(dso);
++		dso__set_bintype_searched(dso);
++		return type;
+ 	case DSO_BINARY_TYPE__GUEST_KMODULE:
+ 	case DSO_BINARY_TYPE__GUEST_KMODULE_COMP:
+ 	case DSO_BINARY_TYPE__SYSTEM_PATH_KMODULE:
+@@ -906,10 +910,9 @@ static int dso__find_binary_type_locked(struct dso *dso)
  
- 	addr_map_symbol__exit(&target);
- 	return 0;
-diff --git a/tools/perf/util/disasm.c b/tools/perf/util/disasm.c
-index 724e819f9320..16a683c5d95f 100644
---- a/tools/perf/util/disasm.c
-+++ b/tools/perf/util/disasm.c
-@@ -221,6 +221,40 @@ bool arch__is_arm64(const struct arch *arch)
- 	return arch->id.e_machine == EM_AARCH64;
+ 	do {
+ 		struct nscookie nsc;
+-		enum dso_binary_type type = binary_type_data[i++];
+ 		bool nsenter = false;
+ 
+-		dso__set_binary_type(dso, type);
++		type = binary_type_data[i++];
+ 
+ 		errno = 0;
+ 		path = __dso__get_filename(dso, "", &decomp, type, &nsc, &nsenter);
+@@ -928,18 +931,18 @@ static int dso__find_binary_type_locked(struct dso *dso)
+ 			nsinfo__mountns_exit(&nsc);
+ 
+ 		if (found)
+-			return type;
++			break;
+ 		else if (saved_errno == EMFILE)
+ 			goto open_err;
+ 
+-	} while (dso__binary_type(dso) != DSO_BINARY_TYPE__NOT_FOUND);
++	} while (type != DSO_BINARY_TYPE__NOT_FOUND);
+ 
+-	return dso__binary_type(dso);
++	dso__set_binary_type(dso, type);
++	dso__set_bintype_searched(dso);
++	return type;
+ 
+ open_err:
+ 	/* Too many open files.  Allow retry after closing one. */
+-	RC_CHK_ACCESS(dso)->bintype_searched = 0;
+-	dso__set_binary_type(dso, DSO_BINARY_TYPE__NOT_FOUND);
+ 	return -1;
  }
  
-+void ins_operands__set_target_sym(struct ins_operands *ops,
-+				  struct map *src_map,
-+				  struct map *target_map,
-+				  struct symbol *sym)
-+{
-+	if (!sym) {
-+		ops->target.sym = NULL;
-+		return;
-+	}
-+
-+	if (src_map && target_map && map__dso(src_map) &&
-+	    RC_CHK_EQUAL(map__dso(src_map), map__dso(target_map))) {
-+		ops->target.sym = sym;
-+		return;
-+	}
-+
-+	/*
-+	 * Cross-DSO targets must not store a raw struct symbol * (the target
-+	 * DSO's symbol table may be shrunk or evicted once target_map is put,
-+	 * and taking a strong dso__get() here would create reference cycles).
-+	 * Copy the target name instead; formatting and data-type analysis fall
-+	 * back to ops->target.name, and TUI navigation only targets src_map.
-+	 */
-+	ops->target.sym = NULL;
-+	if (sym->name) {
-+		char *name = strdup(sym->name);
-+
-+		if (name) {
-+			free(ops->target.name);
-+			ops->target.name = name;
+@@ -947,11 +950,13 @@ static int dso__find_binary_type_locked(struct dso *dso)
+ static int __dso__find_binary_type(struct dso *dso)
+ 	__must_hold(&dso__data_open_lock)
+ {
++	enum dso_binary_type orig_type = DSO_BINARY_TYPE__NOT_FOUND;
+ 	int ret;
+ 	int retry = 0;
+ 
+ again:
+ 	mutex_lock(dso__lock(dso));
++	orig_type = dso__binary_type(dso);
+ 	ret = dso__find_binary_type_locked(dso);
+ 	mutex_unlock(dso__lock(dso));
+ 
+@@ -964,8 +969,12 @@ static int __dso__find_binary_type(struct dso *dso)
+ 
+ 	if (ret == -1) {
+ 		mutex_lock(dso__lock(dso));
++		if (!dso__bintype_searched(dso) &&
++		    dso__binary_type(dso) == orig_type) {
++			dso__set_binary_type(dso, DSO_BINARY_TYPE__NOT_FOUND);
++			dso__set_bintype_searched(dso);
 +		}
-+	}
+ 		ret = dso__binary_type(dso);
+-		dso__set_bintype_searched(dso);
+ 		mutex_unlock(dso__lock(dso));
+ 	}
+ 
+@@ -977,6 +986,9 @@ enum dso_binary_type dso__find_binary_type(struct dso *dso)
+ {
+ 	int ret;
+ 
++	if (dso__bintype_searched(dso))
++		return dso__binary_type(dso);
++
+ 	mutex_lock(&dso__data_open_lock);
+ 	ret = __dso__find_binary_type(dso);
+ 	mutex_unlock(&dso__data_open_lock);
+@@ -1094,12 +1106,12 @@ static int bpf_size(struct dso *dso)
+ #endif // HAVE_LIBBPF_SUPPORT
+ 
+ static void
+-dso_cache__free(struct dso *dso)
++__dso_cache__free(struct dso *dso)
++	__must_hold(dso__cache_lock(dso))
+ {
+ 	struct rb_root *root = &dso__data(dso)->cache;
+ 	struct rb_node *next = rb_first(root);
+ 
+-	mutex_lock(dso__lock(dso));
+ 	while (next) {
+ 		struct dso_cache *cache;
+ 
+@@ -1108,10 +1120,18 @@ dso_cache__free(struct dso *dso)
+ 		rb_erase(&cache->rb_node, root);
+ 		free(cache);
+ 	}
+-	mutex_unlock(dso__lock(dso));
 +}
 +
- static void ins_ops__delete(struct ins_operands *ops)
++static void
++dso_cache__free(struct dso *dso)
++{
++	down_write(dso__cache_lock(dso));
++	__dso_cache__free(dso);
++	up_write(dso__cache_lock(dso));
+ }
+ 
+ static struct dso_cache *__dso_cache__find(struct dso *dso, u64 offset)
++	__must_hold_shared(dso__cache_lock(dso))
  {
- 	if (ops == NULL)
-@@ -291,7 +325,7 @@ static int call__parse(const struct arch *arch, struct ins_operands *ops, struct
+ 	const struct rb_root *root = &dso__data(dso)->cache;
+ 	struct rb_node * const *p = &root->rb_node;
+@@ -1137,7 +1157,8 @@ static struct dso_cache *__dso_cache__find(struct dso *dso, u64 offset)
+ }
  
- 	if (maps__find_ams(thread__maps(ms->thread), &target) == 0 &&
- 	    map__rip_2objdump(target.ms.map, map__map_ip(target.ms.map, target.addr)) == ops->target.addr)
--		ops->target.sym = target.ms.sym;
-+		ins_operands__set_target_sym(ops, map, target.ms.map, target.ms.sym);
+ static struct dso_cache *
+-dso_cache__insert(struct dso *dso, struct dso_cache *new)
++__dso_cache__insert(struct dso *dso, struct dso_cache *new)
++	__must_hold(dso__cache_lock(dso))
+ {
+ 	struct rb_root *root = &dso__data(dso)->cache;
+ 	struct rb_node **p = &root->rb_node;
+@@ -1145,7 +1166,6 @@ dso_cache__insert(struct dso *dso, struct dso_cache *new)
+ 	struct dso_cache *cache;
+ 	u64 offset = new->offset;
  
- 	addr_map_symbol__exit(&target);
- 	return 0;
-@@ -431,7 +465,7 @@ static int jump__parse(const struct arch *arch, struct ins_operands *ops, struct
- 	 */
- 	if (maps__find_ams(thread__maps(ms->thread), &target) == 0 &&
- 	    map__rip_2objdump(target.ms.map, map__map_ip(target.ms.map, target.addr)) == ops->target.addr)
--		ops->target.sym = target.ms.sym;
-+		ins_operands__set_target_sym(ops, map, target.ms.map, target.ms.sym);
+-	mutex_lock(dso__lock(dso));
+ 	while (*p != NULL) {
+ 		u64 end;
  
- 	if (!ops->target.outside) {
- 		ops->target.offset = target.addr - start;
-@@ -451,8 +485,12 @@ int jump__scnprintf(const struct ins *ins, char *bf, size_t size,
- 	if (!ops->target.addr || ops->target.offset < 0)
- 		return ins__raw_scnprintf(ins, bf, size, ops, max_ins_name);
+@@ -1158,16 +1178,12 @@ dso_cache__insert(struct dso *dso, struct dso_cache *new)
+ 		else if (offset >= end)
+ 			p = &(*p)->rb_right;
+ 		else
+-			goto out;
++			return cache;
+ 	}
  
--	if (ops->target.outside && ops->target.sym != NULL)
--		return scnprintf(bf, size, "%-*s %s", max_ins_name, ins->name, ops->target.sym->name);
-+	if (ops->target.outside) {
-+		const char *name = ops->target.sym ? ops->target.sym->name : ops->target.name;
-+
-+		if (name != NULL)
-+			return scnprintf(bf, size, "%-*s %s", max_ins_name, ins->name, name);
+ 	rb_link_node(&new->rb_node, parent, p);
+ 	rb_insert_color(&new->rb_node, root);
+-
+-	cache = NULL;
+-out:
+-	mutex_unlock(dso__lock(dso));
+-	return cache;
++	return NULL;
+ }
+ 
+ static ssize_t dso_cache__memcpy(struct dso_cache *cache, u64 offset, u8 *data,
+@@ -1227,7 +1243,6 @@ static struct dso_cache *dso_cache__populate(struct dso *dso,
+ {
+ 	u64 cache_offset = offset & DSO__DATA_CACHE_MASK;
+ 	struct dso_cache *cache;
+-	struct dso_cache *old;
+ 
+ 	cache = zalloc(sizeof(*cache) + DSO__DATA_CACHE_SIZE);
+ 	if (!cache) {
+@@ -1251,38 +1266,49 @@ static struct dso_cache *dso_cache__populate(struct dso *dso,
+ 
+ 	cache->offset = cache_offset;
+ 	cache->size   = *ret;
+-
+-	old = dso_cache__insert(dso, cache);
+-	if (old) {
+-		/* we lose the race */
+-		free(cache);
+-		cache = old;
+-	}
+-
+ 	return cache;
+ }
+ 
+-static struct dso_cache *dso_cache__find(struct dso *dso,
+-					 struct machine *machine,
+-					 u64 offset,
+-					 ssize_t *ret)
+-{
+-	struct dso_cache *cache = __dso_cache__find(dso, offset);
+-
+-	return cache ? cache : dso_cache__populate(dso, machine, offset, ret);
+-}
+-
+ static ssize_t dso_cache_io(struct dso *dso, struct machine *machine,
+ 			    u64 offset, u8 *data, ssize_t size, bool out)
+ {
+-	struct dso_cache *cache;
++	struct dso_cache *cache, *old;
+ 	ssize_t ret = 0;
+ 
+-	cache = dso_cache__find(dso, machine, offset, &ret);
++	if (out) {
++		down_read(dso__cache_lock(dso));
++		cache = __dso_cache__find(dso, offset);
++		if (cache) {
++			ret = dso_cache__memcpy(cache, offset, data, size, true);
++			up_read(dso__cache_lock(dso));
++			return ret;
++		}
++		up_read(dso__cache_lock(dso));
++	} else {
++		down_write(dso__cache_lock(dso));
++		cache = __dso_cache__find(dso, offset);
++		if (cache) {
++			ret = dso_cache__memcpy(cache, offset, data, size, false);
++			up_write(dso__cache_lock(dso));
++			return ret;
++		}
++		up_write(dso__cache_lock(dso));
 +	}
++
++	cache = dso_cache__populate(dso, machine, offset, &ret);
+ 	if (!cache)
+ 		return ret;
  
- 	c = strchr(ops->raw, ',');
- 	c = validate_comma(c, ops);
-@@ -476,12 +514,15 @@ int jump__scnprintf(const struct ins *ins, char *bf, size_t size,
- 			 ops->target.offset);
+-	return dso_cache__memcpy(cache, offset, data, size, out);
++	down_write(dso__cache_lock(dso));
++	old = __dso_cache__insert(dso, cache);
++	if (old) {
++		/* we lose the race */
++		free(cache);
++		cache = old;
++	}
++	ret = dso_cache__memcpy(cache, offset, data, size, out);
++	up_write(dso__cache_lock(dso));
++	return ret;
  }
  
--void jump__delete(struct ins_operands *ops __maybe_unused)
-+void jump__delete(struct ins_operands *ops)
+ /*
+@@ -1841,7 +1867,7 @@ int dso__name_len(const struct dso *dso)
+ 
+ bool dso__loaded(const struct dso *dso)
  {
- 	/*
- 	 * The ops->jump.raw_comment and ops->jump.raw_func_start belong to the
- 	 * raw string, don't free them.
+-	return RC_CHK_ACCESS(dso)->loaded;
++	return atomic_load_explicit(&RC_CHK_ACCESS(dso)->loaded, memory_order_acquire);
+ }
+ 
+ bool dso__sorted_by_name(const struct dso *dso)
+@@ -1876,10 +1902,11 @@ struct dso *dso__new_id(const char *name, const struct dso_id *id)
+ 		dso->data_types = RB_ROOT;
+ 		dso->global_vars = RB_ROOT;
+ 		dso->symtab_type = DSO_BINARY_TYPE__NOT_FOUND;
+-		dso->binary_type = DSO_BINARY_TYPE__NOT_FOUND;
++		atomic_init(&dso->binary_type, DSO_BINARY_TYPE__NOT_FOUND);
++		atomic_init(&dso->bintype_searched, false);
+ 		dso->dbginfo_type = DSO_BINARY_TYPE__NOT_FOUND;
+ 		dso->is_64_bit = (sizeof(void *) == 8);
+-		dso->loaded = 0;
++		atomic_init(&dso->loaded, false);
+ 		dso->rel = 0;
+ 		dso->has_srcline = 1;
+ 		dso->a2l_fails = 1;
+@@ -1890,6 +1917,7 @@ struct dso *dso__new_id(const char *name, const struct dso_id *id)
+ 		mutex_init(&dso->lock);
+ 		refcount_set(&dso->refcnt, 1);
+ 		data = &dso->data;
++		init_rwsem(&data->cache_lock);
+ 		data->cache = RB_ROOT;
+ 		data->fd = -1;
+ 		data->status = DSO_DATA_STATUS_UNKNOWN;
+@@ -1928,6 +1956,7 @@ void dso__delete(struct dso *dso)
+ 	dso__data_close(dso);
+ 	auxtrace_cache__free(RC_CHK_ACCESS(dso)->auxtrace_cache);
+ 	dso_cache__free(dso);
++	exit_rwsem(dso__cache_lock(dso));
+ 	dso__free_a2l(dso);
+ 	dso__free_a2l_libbfd(dso);
+ 	dso__free_libdw(dso);
+diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
+index 75483598e093..b92f7e54e968 100644
+--- a/tools/perf/util/dso.h
++++ b/tools/perf/util/dso.h
+@@ -6,6 +6,7 @@
+ #include <linux/types.h>
+ #include <linux/rbtree.h>
+ #include <sys/types.h>
++#include <stdatomic.h>
+ #include <stdbool.h>
+ #include <stdio.h>
+ #include <linux/bitops.h>
+@@ -303,6 +304,7 @@ struct dso_cache {
+ };
+ 
+ struct dso_data {
++	struct rw_semaphore cache_lock;
+ 	struct rb_root	 cache;
+ 	struct list_head open_entry;
+ 	int		 fd;
+@@ -369,7 +371,6 @@ DECLARE_RC_STRUCT(dso) {
+ 	 * the binary or the debug file.  Let's separate them.
  	 */
-+	if (ops == NULL)
-+		return;
-+	zfree(&ops->target.name);
+ 	enum dso_binary_type	symtab_type:8;
+-	enum dso_binary_type	binary_type:8;
+ 	enum dso_binary_type	dbginfo_type:8;
+ 	enum dso_space_type	kernel:2;
+ 	enum dso_swap_type	needs_swap:2;
+@@ -384,9 +385,10 @@ DECLARE_RC_STRUCT(dso) {
+ 	u8		 short_name_allocated:1;
+ 	u8		 long_name_allocated:1;
+ 	u8		 is_64_bit:1;
+-	u8		 bintype_searched:1;
+ 	u8		 debuginfo_searched:1;
+-	bool		 loaded;
++	_Atomic u8	 binary_type;
++	_Atomic bool	 bintype_searched;
++	_Atomic bool	 loaded;
+ 	/* Under the DSO lock. */
+ 	enum dso_lazy_names lazy_names;
+ 	u8		 rel;
+@@ -644,7 +646,7 @@ static inline enum dso_load_errno *dso__load_errno(struct dso *dso)
+ 
+ static inline void dso__set_loaded(struct dso *dso)
+ {
+-	RC_CHK_ACCESS(dso)->loaded = true;
++	atomic_store_explicit(&RC_CHK_ACCESS(dso)->loaded, true, memory_order_release);
  }
  
- const struct ins_ops jump_ops = {
-@@ -545,7 +586,12 @@ static int lock__parse(const struct arch *arch, struct ins_operands *ops, struct
- 	return 0;
- 
- out_free_ops:
-+	if (ops->locked.ins.ops && ops->locked.ins.ops->free)
-+		ops->locked.ins.ops->free(ops->locked.ops);
-+	else
-+		ins_ops__delete(ops->locked.ops);
- 	zfree(&ops->locked.ops);
-+	zfree(&ops->locked.ins.name);
- 	return 0;
+ static inline enum dso_lazy_names dso__lazy_names(const struct dso *dso)
+@@ -663,6 +665,12 @@ static inline struct mutex *dso__lock(struct dso *dso)
+ 	return &RC_CHK_ACCESS(dso)->lock;
  }
  
-@@ -1117,7 +1163,8 @@ static int symbol__parse_objdump_line(struct symbol *sym,
++static inline struct rw_semaphore *dso__cache_lock(struct dso *dso)
++	__returns_ctx_lock(&RC_CHK_ACCESS(dso)->data.cache_lock)
++{
++	return &RC_CHK_ACCESS(dso)->data.cache_lock;
++}
++
+ static inline const char *dso__long_name(const struct dso *dso)
+ {
+ 	return RC_CHK_ACCESS(dso)->long_name;
+@@ -979,22 +987,26 @@ enum dso_binary_type dso__find_binary_type(struct dso *dso);
+ 
+ static inline enum dso_binary_type dso__binary_type(const struct dso *dso)
+ {
+-	return RC_CHK_ACCESS(dso)->binary_type;
++	return atomic_load_explicit(&RC_CHK_ACCESS(dso)->binary_type,
++				    memory_order_relaxed);
+ }
+ 
+ static inline void dso__set_binary_type(struct dso *dso, enum dso_binary_type bt)
+ {
+-	RC_CHK_ACCESS(dso)->binary_type = bt;
++	atomic_store_explicit(&RC_CHK_ACCESS(dso)->binary_type, bt,
++			      memory_order_relaxed);
+ }
+ 
+ static inline bool dso__bintype_searched(const struct dso *dso)
+ {
+-	return RC_CHK_ACCESS(dso)->bintype_searched;
++	return atomic_load_explicit(&RC_CHK_ACCESS(dso)->bintype_searched,
++				    memory_order_acquire);
+ }
+ 
+ static inline void dso__set_bintype_searched(struct dso *dso)
+ {
+-	RC_CHK_ACCESS(dso)->bintype_searched = 1;
++	atomic_store_explicit(&RC_CHK_ACCESS(dso)->bintype_searched, true,
++			      memory_order_release);
+ }
+ 
+ static inline bool dso__is_vmlinux(const struct dso *dso)
+diff --git a/tools/perf/util/rwsem.c b/tools/perf/util/rwsem.c
+index cc720b482333..ee0af897d135 100644
+--- a/tools/perf/util/rwsem.c
++++ b/tools/perf/util/rwsem.c
+@@ -59,6 +59,16 @@ int down_write(struct rw_semaphore *sem)
+ #endif
+ }
+ 
++bool down_write_trylock(struct rw_semaphore *sem)
++	__no_context_analysis
++{
++#if RWS_ERRORCHECK
++	return mutex_trylock(&sem->mtx);
++#else
++	return perf_singlethreaded ? true : (pthread_rwlock_trywrlock(&sem->lock) == 0);
++#endif
++}
++
+ int up_write(struct rw_semaphore *sem)
+ 	__no_context_analysis
+ {
+diff --git a/tools/perf/util/rwsem.h b/tools/perf/util/rwsem.h
+index 235bb63c92d0..a777408c0400 100644
+--- a/tools/perf/util/rwsem.h
++++ b/tools/perf/util/rwsem.h
+@@ -25,6 +25,7 @@ int down_read(struct rw_semaphore *sem) __acquires_shared(sem);
+ int up_read(struct rw_semaphore *sem) __releases_shared(sem);
+ 
+ int down_write(struct rw_semaphore *sem) __acquires(sem);
++bool down_write_trylock(struct rw_semaphore *sem) __cond_acquires(true, sem);
+ int up_write(struct rw_semaphore *sem) __releases(sem);
+ 
+ #endif /* _PERF_RWSEM_H */
+diff --git a/tools/perf/util/symbol.c b/tools/perf/util/symbol.c
+index c5f4b6ef0af0..f1a9a3250cfd 100644
+--- a/tools/perf/util/symbol.c
++++ b/tools/perf/util/symbol.c
+@@ -2474,7 +2474,7 @@ int dso__load(struct dso *dso, struct map *map)
+ 	/* check again under the dso->lock */
+ 	if (dso__loaded(dso)) {
+ 		ret = 1;
+-		goto out;
++		goto out_unlock;
  	}
  
- 	/* kcore has no symbols, so add the call target symbol */
--	if (dl->ins.ops && ins__is_call(&dl->ins) && !dl->ops.target.sym) {
-+	if (dl->ins.ops && ins__is_call(&dl->ins) &&
-+	    !dl->ops.target.sym && !dl->ops.target.name) {
- 		struct addr_map_symbol target = {
- 			.addr = dl->ops.target.addr,
- 			.ms = { .map = map__get(map), },
-@@ -1125,7 +1172,7 @@ static int symbol__parse_objdump_line(struct symbol *sym,
+ 	kmod = dso__is_kmod(dso);
+@@ -2655,6 +2655,7 @@ int dso__load(struct dso *dso, struct map *map)
+ 		ret = 0;
+ out:
+ 	dso__set_loaded(dso);
++out_unlock:
+ 	mutex_unlock(dso__lock(dso));
  
- 		if (!maps__find_ams(thread__maps(args->ms->thread), &target) &&
- 		    target.ms.sym->start == target.al_addr)
--			dl->ops.target.sym = target.ms.sym;
-+			ins_operands__set_target_sym(&dl->ops, map, target.ms.map, target.ms.sym);
- 
- 		addr_map_symbol__exit(&target);
- 	}
-diff --git a/tools/perf/util/disasm.h b/tools/perf/util/disasm.h
-index 7a1c889f2c50..6e45a716ba30 100644
---- a/tools/perf/util/disasm.h
-+++ b/tools/perf/util/disasm.h
-@@ -167,6 +167,10 @@ int jump__scnprintf(const struct ins *ins, char *bf, size_t size,
- int mov__scnprintf(const struct ins *ins, char *bf, size_t size,
- 		   struct ins_operands *ops, int max_ins_name);
- 
-+void ins_operands__set_target_sym(struct ins_operands *ops,
-+				  struct map *src_map,
-+				  struct map *target_map,
-+				  struct symbol *sym);
- void jump__delete(struct ins_operands *ops);
- 
- int symbol__disassemble(struct symbol *sym, struct annotate_args *args);
+ 	return ret;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
