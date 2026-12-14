@@ -1,65 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797208424;
-	b=ttRB1vjdxblYv6ilvrhsFa91GvBduZa0yBlFhL9JQxinCaO71VdY4xv3K91Cpp5DlRRf
-	 m7CUDwzQg/HUyn3GBHmA+KCD0C48gVtfIFQPdKwpzYjsrqfO6EwSgQA0xURoskbxEtkOO
-	 HAA298IBsEIivMw6Sz5KG0OkKA1mwb4kFwTO4CUw2dfpULAMGq8jg8cxs3HM3CcJyfXAy
-	 UIdio2Fsw3dsYOfhztTUkCWgCNn7JYQMFlksW3SqIuhuLQ3EpAGrFh1BiVsJL3WtFBydG
-	 wE6blhzfBNYS3Vjf7JYPXCrgxLovhIeTg+xUCJe+3LqTHi8il03NQlreBggQf2q5APw==
+	t=1797209335;
+	b=j0gZheLKOYplUFY+b7bRpfGUVr7/J6/UU0FHY2gV8HbsDBALWC59ikPucNbrOj3QLZgD
+	 KDhmEIjrOxNHNDDgndzsJwBHAiQw0IDGDcVkrQtGoBvqTv6Z01wv2G2ezhXBCX2PFXquD
+	 x6dVsriSnjzVE6a06HtkpFEBpmjh5FZ3+lK1H6BHjaxwMat2OgxzIUWANYHRbMRqsFpJv
+	 DgnbZWHDKx9O1P4FWISzSjRPmXy3Ellox5kF6JQuRBNwkh5O7x8A8YiplyMA6N2coXTzg
+	 r+2VELrLaq85V8CHNFhwnx8ZAqKfuQTVH2rf//2b4g0DHQPGfF3+J61jUE+xAkZlc5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797208424;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=nzysRBb/8IWn6MnTOBPb3rZ/fw0aJOlH8e1MjNTuFLA=;
-	b=KroR4Z/AnXFGRUkmeMd+x/s1dcAfItUtXfa/GSiCeuBNu6vxdMv+GmBPY2BpJMyi47Jf
-	 Tgz73AICGLl2JrpDI90IDNBVvzuwToAf5N18hLQEdKSDm9quEWq1wzTTjT6UbACVA+WJS
-	 GKEHoJYK+5QUYkKvXcVofPN3W0fZ7mor0Iz2ZuCXqf4NIxDG8ibHyWblDBxyQnrTm+OO0
-	 esEXwKfByaoZo7uqkFO8DIiiyLKBpU6K74tWPg+lmBG1d7d8lvBI6r8LUA1poxh/QHAth
-	 PkTxnemmxFou+1ag7iUDsFk/NkI8HBmlOX1PpwcIO3lG661EmZKPHvjErlxECotziQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797209335;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=7Pq5LQDrCc9U4dZJwNq4TKm+udIVhVaOkGqd094wsoA=;
+	b=J5N5KIjMxSFKkEcFiEMppfBOr9tAeESKhXxrApMNi3bUDh5vwkKcQWsEf/m+qAlVpx6q
+	 wgc6L4QKjeZi+AQAuFI5R9Jxv/f+YnlbVpnbmlMK0Y1AjPAB5Uy5ke9E8hq6tksLtOgBx
+	 msYiOwkOHWcXwfzu5ilaBIlJZBdFDUexSKIdErI5yR5jxjzOOnhwpZ8nDmr0RGSrr1uml
+	 0MdQ8NtREctuelsRtaZWiCyN+v69iVeMd7laZYyH8+kHelh1DrUk58FKQzfh7ept+zOb1
+	 rCFbPDR23aowlm1uahqTbU9+bfkrJ2kNPmiFzu8ii7tR3pa7bVU3WenyTu/kvLm6Wjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PGioxSV1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Rfm7/Q6Z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF204606A330;
-	Mon, 14 Dec 2026 00:33:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D255606A31D
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 00:48:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PGioxSV1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 683521F00936;
-	Mon, 14 Dec 2026 00:33:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rfm7/Q6Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 036411F00936;
+	Mon, 14 Dec 2026 00:48:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797208424;
-	bh=nzysRBb/8IWn6MnTOBPb3rZ/fw0aJOlH8e1MjNTuFLA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PGioxSV1qsT2PXJPTceEsqrBCkXWOY2vnSAKSns9TXO1i+Pno9+xlLpqhs+fwZNma
-	 gCskKsHY2tVHqffDP2fJY7Pqcr7f5dUSHd+G3+0UKsTvx19aqy0Hj2yBLAay2gY3EO
-	 I3yirOgdNHVp1/kuWTRRkkaBb3j7kqxRzg85zDK/BOXJoQZvvFi77Ti5cwR2riadvo
-	 xg0evkDqp6eZHr4NvVL09idqQ17lUlb6ruVmmxsYWLFcfPCZBx7sf2G3sLqJKhDmpf
-	 tfsiaQNJONvVb5X6czLsOZezyG4OKDo2nKTsoOZib2/gShQ9Ngftj/39KV8n5qv1i1
-	 oLqFOuPnTGqlQ==
-From: Arnaldo Carvalho de Melo <acme@kernel.org>
-To: Namhyung Kim <namhyung@kernel.org>,
-	linux-perf-users@vger.kernel.org
-Cc: Ingo Molnar <mingo@kernel.org>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	James Clark <james.clark@linaro.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Clark Williams <williams@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Leo Yan <leo.yan@linaro.org>,
-	linux-kernel@vger.kernel.org,
-	Thomas Richter <tmricht@linux.ibm.com>,
-	Arnaldo Carvalho de Melo <acme@redhat.com>
-Subject: [PATCH v2 5/5] perf test: Skip the data symbol test when recording is not permitted
-Date: Sun, 13 Dec 2026 21:33:05 -0300
-Message-ID: <20261214003305.17578-6-acme@kernel.org>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261214003305.17578-1-acme@kernel.org>
+	s=k20260515; t=1797209335;
+	bh=7Pq5LQDrCc9U4dZJwNq4TKm+udIVhVaOkGqd094wsoA=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=Rfm7/Q6ZC0PyygMaqX4GIcYFZpxPJJPE8kp3Oiwv/+rTYzcHe1C+9deP+LHYVo0ib
+	 NivDOndeMYgcWYLwLw1FbjWlraqQnIr+D+uaG7uWFlPU/+vytnRYFnLwLVExysA2V8
+	 6B5np4fiiWkrCqFEhLtrPtMLtOzoEEqC1Xc62Jd0948n6kenHos4LI9rO2tsmoe78u
+	 SEZK5bQTyFJsmXtQSGq5wz29fIPBpYDYt1vgJGduBkAU/9jsv+rhW7czbCq4Zzo64x
+	 m8edtZUs3TO8dWTcmsALNHvAN49bnOYZw7Qa2AglFszV90lRkWc0fWY1kvd0M8svhI
+	 AqiBM1bqhyA+A==
+Message-ID: <sashiko-outbox-267539@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/5] perf annotate-data: Split three operand x86
+ instructions on their last operand
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Arnaldo Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org
+In-Reply-To: <20261214003305.17578-2-acme@kernel.org>
 References: <20261214003305.17578-1-acme@kernel.org>
+ <20261214003305.17578-2-acme@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -69,78 +60,60 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 14 Dec 2026 00:48:54 +0000
 
-The AMD branch records with '-C 0', which needs CPU event access
-denied to unprivileged users with kernel.perf_event_paranoid >= 1,
-and neither branch checked the record's exit status: check_result()
-then ran 'perf mem report' on an empty file and the test reported
-FAILED for an environment that simply cannot record.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] perf tests: leak of struct arch on early return in
+  test__mov_ops_gs_segment()
+--
 
-Probe with a trivial record using the same flags first, like
-data_type_profiling.sh, and exit 2 (skip) if it fails. If recording
-the workload itself fails, print the record's stderr and fail:
-perf record propagates the workload's exit status, so skipping on
-any record failure would mask a crashing workload. Also remove
-ERR_FILE in cleanup_files; it was created with mktemp on every run
-and never removed.
+commit 07a8680049af0ea621c54b14c2dff44ab85bfffc
+Author: Arnaldo Carvalho de Melo <acme@kernel.org>
 
-Fixes: 60abedb8aa902b06 ("perf test: Introduce script for data symbol testing")
-Cc: Leo Yan <leo.yan@linaro.org>
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
----
- tools/perf/tests/shell/test_data_symbol.sh | 26 +++++++++++++++++++---
- 1 file changed, 23 insertions(+), 3 deletions(-)
+perf annotate-data: Split three operand x86 instructions on their last oper=
+and
 
-diff --git a/tools/perf/tests/shell/test_data_symbol.sh b/tools/perf/tests/shell/test_data_symbol.sh
-index 8d47f14a8802728f..f26a1ec864a1d76f 100755
---- a/tools/perf/tests/shell/test_data_symbol.sh
-+++ b/tools/perf/tests/shell/test_data_symbol.sh
-@@ -46,7 +46,7 @@ check_result() {
- cleanup_files()
- {
- 	echo "Cleaning up files..."
--	rm -f ${PERF_DATA}
-+	rm -f ${PERF_DATA} ${ERR_FILE}
- }
- 
- trap cleanup_files exit term int
-@@ -80,12 +80,32 @@ if (($is_amd >= 1)); then
- 		fi
- 	fi
- 
-+	# Probe with a trivial workload, with the same flags as the real
-+	# record below: '-C 0' needs CPU event access, denied to
-+	# unprivileged users with kernel.perf_event_paranoid >= 1. An
-+	# environment that cannot record at all is a skip, not a failure
-+	# of the symbol resolution; failing to record the workload
-+	# itself, checked below, is a failure.
-+	if ! perf mem record -o /dev/null -C 0 -- true 2>/dev/null
-+	then
-+		echo "Skip: cannot record memory events on this system"
-+		exit 2
-+	fi
-+
- 	# perf mem/c2c internally uses IBS PMU on AMD CPU which doesn't
- 	# support user/kernel filtering and per-process monitoring on older
- 	# kernels, spin program on specific CPU and test in per-CPU mode.
--	perf mem record -vvv -o ${PERF_DATA} -C 0 -- taskset -c 0 $TEST_PROGRAM 2>"${ERR_FILE}"
-+	perf mem record -vvv -o ${PERF_DATA} -C 0 -- taskset -c 0 $TEST_PROGRAM \
-+		2>"${ERR_FILE}" || { cat "${ERR_FILE}" >&2; exit 1; }
- else
--	perf mem record -vvv --all-user -o ${PERF_DATA} -- $TEST_PROGRAM 2>"${ERR_FILE}"
-+	if ! perf mem record --all-user -o /dev/null -- true 2>/dev/null
-+	then
-+		echo "Skip: cannot record memory events on this system"
-+		exit 2
-+	fi
-+
-+	perf mem record -vvv --all-user -o ${PERF_DATA} -- $TEST_PROGRAM \
-+		2>"${ERR_FILE}" || { cat "${ERR_FILE}" >&2; exit 1; }
- fi
- 
- check_result
--- 
-2.56.0
+This patch updates mov__parse() and x86 operand extraction to split
+three-operand AT&T instructions on their last operand so source memory
+references stay in the source slot, and adds unit tests in
+annotate-parse.c.
 
+> diff --git a/tools/perf/tests/annotate-parse.c b/tools/perf/tests/annotat=
+e-parse.c
+> new file mode 100644
+> index 0000000000000..49f947c27f2df
+> --- /dev/null
+> +++ b/tools/perf/tests/annotate-parse.c
+> @@ -0,0 +1,231 @@
 
+[ ... ]
+
+> +static int test__mov_ops_gs_segment(struct test_suite *t __maybe_unused,=
+ int subtest __maybe_unused)
+> +{
+> +	struct e_machine_and_e_flags id =3D { .e_machine =3D EM_X86_64 };
+> +	const struct arch *arch =3D arch__new_x86(&id, NULL);
+> +	struct disasm_line dl;
+> +	struct annotated_insn_loc loc;
+> +	struct annotated_op_loc *src;
+> +	int err;
+> +
+> +	TEST_ASSERT_VAL("no x86 arch", arch !=3D NULL);
+> +	TEST_ASSERT_VAL("no extract_op_location", arch->extract_op_location !=
+=3D NULL);
+> +
+> +	memset(&dl, 0, sizeof(dl));
+> +	dl.ins.name =3D "imul";
+> +	dl.ins.ops =3D &mov_ops;
+> +	dl.ops.raw =3D strdup("$0x3e8,%gs:0x1234,%rax");
+> +	TEST_ASSERT_VAL("out of memory", dl.ops.raw !=3D NULL);
+
+[Severity: Low]
+Does this leak arch if strdup() fails or arch->extract_op_location is NULL?
+TEST_ASSERT_VAL() returns TEST_FAIL immediately, bypassing the
+free((void *)arch) call later in test__mov_ops_gs_segment().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214003305.1757=
+8-1-acme@kernel.org?part=3D1
