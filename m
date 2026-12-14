@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797260528;
-	b=pCMOzlVqpCvejJeuzsAFI1fblAS3jdMK3ykJxj1Yp81vkkCnw0dDoAE3TLccqKxvE5X1
-	 TRCOt8SNVvPbM/QqPuVBK0xUiUtD9LxIlxEP4UK8tKHc6dkXM6dntNFdLzzVK29n2ZA3P
-	 yNOPZHNmQfZJsyoKOgzD03CEP4i3tZy0mi9emzDLaLdegAh7ws99La/91JLNK0papp9Wk
-	 suZkXbsdHOLGDJDCzbZEPvBPMiU97LNLOiGHdKer3QOlB8nol14HctaSgAStyDCtRGTSx
-	 nafKxkL306uqkGIZUeKt9FvbJ03yoHG22NbGLLpzOPwVXVxSQ5U8LSD+fZ3kwFV+Tww==
+	b=ApYCp0tUFsUdfhsHzCQ9KOpU8LbX1rj51A27TCZ9OXLlTKAl56+AjyIJsc6BDxXvDHMG
+	 u4a7GK61U5d0DLQHqWTM3M3rD1/URihRH7PA8Gm7qBsQC+FKObVaKZiwNEgRKGfASzXDQ
+	 dcOZxVg7bHs3Wk2HouBQPxghgFbJ11sQbAc5pe7NwWo9rG9FIG910azjwbMANEUhkq15K
+	 gkcMcqLDQI/g1xEei1BKw0PcO/oPaq/r2LW7Dx70+RAZvQcE2eblTS0Ds2hpiU0Zm1z/A
+	 oWGPIzAnZ2vhqU3Xyxs23aApveK7xzrEL2zzZb4yDhfg6c/Bx19Hu4ymF+Y/p74wZqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797260528;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=7HY3Xyy42ADU9ACuHgExJQX2qZxHihPnkeqAIQZiRGg=;
-	b=h04c9LDHF8pjOSP69oi8yFwL9rysKVjjE8vFuV7CYjQ874BWlDVjp8EacaRBcrPXek0b
-	 seKgKCAHm8UGyq5GWjbvMtd/LU3h8i50XsDTYAbvN+imQmeqjlYxLuVRfwct8eMa8xj2n
-	 cKsA6O6NI4UrrnAFKYSBpOo0my+k2kQpfG5Noev7/tgqTF/mdWuyrMrx+n6CD+el/YAtO
-	 /9K86oyDWUbr2nkc++PN1+OVVG6A9EFSrvlkLluCkwgVs44R2iMUGNsmcJO7DYBM/vlj1
-	 yvetywrlycV1Nz65sPJ4D9H70/ERmOp16WlYN7GO9J+VZb0ILcCq5+lnIN5NBIcOmVw==
+	bh=p6cNgXZSACWXhGj+zDNUF3XVd/uWvbqZX0jGWmaTp7I=;
+	b=KKdAqSg2k7bSDYS2rtfRVq4vRoIH/3eqxJ6IHp4iQ0dFT524dTODoMHl/yOTmKZ3fuqx
+	 VCHc+fb2OvsyqX7gbwtBOhx426tMZWd2AoR0cBpTAa6JCoOTGJgXPn9sgmFBtdpcAGXGK
+	 wMuj3GX5zcdo/fgZTZMmJ52BDGUd2kGTUYGoHZ4mBXp6kHwIFLu+doRgzNFPqo7ViYJan
+	 LCqe5rJaNLODwMGesp5udPKfbUuby2RgBhahQo17boTy+aGIXb71UKP0Dtr0kew1OHA9c
+	 BUorwnLUEbtlrmpkAsjMune5oub5+ZW2FbOj5t3semGpSjc3KZKsOXgACGFFe6mGCdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="spTn2/Vs";
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=M1llaypu;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F5E606A68A
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:02:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68F5E606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91160606A698
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:02:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91160606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=spTn2/Vs
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so14834995e9.0
-        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 07:02:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=M1llaypu
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so29813535e9.2
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 07:02:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797260526; x=1797865326; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797260527; x=1797865327; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7HY3Xyy42ADU9ACuHgExJQX2qZxHihPnkeqAIQZiRGg=;
-        b=spTn2/VsaLI4i3WHTRrMBBabeBjLgn6dkfhkTRuc2570+DuQoLUSohdaCpmqgSBc4t
-         +beqqETC/k0aObH5m6xnfljgiRBvy27anbMfdHjmtMdYTFRgU1cIQI8YfNtcrH8gIGL4
-         fEdbJOXh3Uo7z8xFZV54krdbKLJ54mXsG5T1QANXcloHoWFuLizBnLgBrPrGmJT3C7jr
-         8nr6uHAXtCdWCIL5mIrdMe/KsT3JC4ihux67W3TYfcXpzg98aU5PYl1PjEJ2DrIaB7eS
-         ajVrqLM/Zo94yq3uQ2VSPJrQgmDvfTexA07Yx2bO4kWz/m93sfKhihOEFgMbhUDdHwSl
-         EUpw==
+        bh=p6cNgXZSACWXhGj+zDNUF3XVd/uWvbqZX0jGWmaTp7I=;
+        b=M1llaypu67EHABNsbPcbseqkJmi8lpZqHbymG+UsYj7RPpsVtF3dQi3OQAIzgJTNke
+         IWSkYEpAHNvEofFXBVwUBo8SPp656orxwEsdE69eLRd+rIQX5hb/AYvgpZSndRBpJtd2
+         Y9cX0uCwzPBk18ISr6/FD/yXr6/lori32lykLPLMs+eCwrDfkMI3dzR72comLBWnz4Ip
+         s7AM1Y91bKXjm0G1F6EvFlqhX2Hp/fdnFC6qjsEztXnFiO6yY+w+2Iw4hsuBUbGtsTIV
+         CYpJa1Qw7QrLNvEw9vd4am0wZ8q1pjPwEcu6JTRZPVGVlCbW5AZOQazgLFe4kVifs0ir
+         MKRQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797260526; x=1797865326;
+        d=1e100.net; s=20260707; t=1797260527; x=1797865327;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7HY3Xyy42ADU9ACuHgExJQX2qZxHihPnkeqAIQZiRGg=;
-        b=pGcIoo4dAPYvyudks3dchY/W2xAAGLAuRzCq70HfTQHyi25KXrG2aJrpTPkQdTbBQf
-         gaBtG2w+X4k4gPk+972dSc/DcRq3CQkeSTVCTEwFyuqapp2akRfel2RH3+iabKUykQEt
-         tCzdYUhsEXobK++3PSa3AwyLyreHrLQXxh6x5QdxP47mwalfXXOyso355kdhOmcxAvfB
-         ZXTaS3Wz7qP+fE5knSadTfydDPbSDLAWnAjjADfZmvEpgknCHtfQ5cdIYAKkuNoxzyYj
-         ++904iO4nGcyDe/xPaPiJV8JNXfW4Eea6zmAJ8+jzMo5mQtYixe1nASVRg/M8Dxqrht6
-         pDFQ==
-X-Gm-Message-State: APuU4Z99XNQwYtGSWZuJZqrXnVgtLoFFECyqmr4/N1zJw5Eaj450jknu
-	xfo5OUVz4NTmz4KivzqN/4ZHWMPEUYeIzxMMD0kuSZR9xhq1h/iLnnteFOEjPwTC6kZur61PaCI
-	yl/T9
-X-Gm-Gg: AZFdTZdW3qECnWZ5CGfzSgVezBcLw1qCkbjEkg5VyJQasvRB+b0knbotxKz74K3OfEE
-	E9138TquU1Cpql+fmUtqXdmfbwZJMZqJfRwOSRnheniNBmb5scrVtmvCwE5QErPHTSYpkC56OLw
-	uqMsG7++KtK6WQG8o0GHIqQG3OPA2rY6j5f5nK6R7Mt25ePqCFLKSTKqH9H8MbXYN99Q0WYT88H
-	hRClWdz4zwL+yBI26rLmCMvOd1h5FOsy93r8RRK31KavEGNb1exZiLun1oeXugG+IjFEMqm6inW
-	uBVBhGnGfE+NuTwvppVbUI5QcdYs7sOeBkQTagpq5SOTie/5Yt7zYq6vVNoTbU9xTgZoD0phWd2
-	ZMQRYdtGTO5dso07IoMGP+BKtzpDzVw5Sy294PJSpW1vYLw0n9/eigp+9VqA+2JZMl5zWOUBklL
-	rOqRD+Pk5MhnGluKWv1Hbk3YlboZF25yDPrVdE7LVopJrD7MAiEost4nscm9X+02+xFGeSnPbOr
-	wwzkDIKWxxKTHodhkTwLfaT8sJGosf1/WD9EXvKvopHJSaJa+VkvDX5F42yv7FZ1U2ovYdkSqoL
-	OXwvSh/yewm0WJO1jd+eXWrhZ0hyX3Hh
-X-Received: by 2002:a05:600c:b8d:b0:4bc:30d2:eaba with SMTP id 5b1f17b1804b1-4bc36818386mr116461465e9.3.1797260525750;
-        Mon, 14 Dec 2026 07:02:05 -0800 (PST)
+        bh=p6cNgXZSACWXhGj+zDNUF3XVd/uWvbqZX0jGWmaTp7I=;
+        b=DD7qFbueA3f7yscnpxdJITehUMUplegHJK2EXrCjJBobfbM4VcvKMK39z2XxeG4Ic5
+         49QccPWtH4Dnn/grwiP9cOvB2i820wqaqDQ3kGCIJXRSsRB8Hc2+Deh6xKgAUD5nmts7
+         KVMPfw3BZMivwtUiFtZojwWQSnr+AwwQbmdrHKpsWZ+L8gV5yYtL8qXudLLO3LuRtaZ0
+         vgQijCLxGAgGx+Wyw9yNeUvoM2+swFn0gy/zZUlehKKfOUzDVhDznkaPMK3aLnD3Iy9y
+         m9YkpofBn2573ApAiZU9VSw4ejFf3YJh4BEvVp3M/2NMtuxXPw+RQrev0BgfCvI8k8rh
+         Zp2g==
+X-Gm-Message-State: APuU4Z86XO+tKpYoo6zwpl/JMgPb5vY3iaqpEYIUlW658VlxsfJD36a2
+	PfDV+/mq953pOmZonepU6JCa/3dYhHzUqywHtgexqQ7O5HFTRElmQfr7Ugi9eEvRoSG7Qz99peT
+	mKRBH
+X-Gm-Gg: AZFdTZfmqQ6YmENdUpV4ta5aRZtJcHTenWye2ZRDObn0Dp95JFo1Kb+xd4eSf9Me7kk
+	I5xXz3s4K7EzdzJ3+nMW9+XGqYFwxeo+l+g4oT8Q/6lKOO/N53WyPIrgEQdjqUtT1WuKJHQ4YD1
+	5DDQSBy7jhsgOCBBA8NI3mlTPKnU7E/NaQx4KfKQer9dhSMQIZS+pnoWrd8lgNyVrt1K1OjhVLk
+	0qrPB4t85WbvcA1RE1Xy4JlLoTgx0MTQTbkXXn5m4dA2Mwj+GoY96YQXhvRSCO7OCJhBWlkvxCP
+	yc9sr4WWcHuoL5OiMKVjgl2anqVD0OfQjwhGgN+DvWveogXlamJ+kR5Ho7eRJITT3Pr+lJo+G2t
+	RHWAEZ7TNAJ1sMXmwz67pQU1zr2UsOypVGj3jIdHCaBKragHiyLGmfcbkkQFRsmxCWDlvxIKYey
+	QxvJyrOHILcTW9dhJEE6KyNnVmtpZZK7rFt63zlXKh7VeWJEINXIPON00aIY911vcb6ZHjtzuSc
+	lHVQNGiDgvcyRETcb7xUPDIEu9wmNfFfYMRPRmLQPsKDFIB92LEw44lQ+OW8sA1EdFlR9iGK0GU
+	jenMG0TWlaATiotl+/ILPNxjJjHxkWbnK5S9PL5GIWfavvQ0zRUeyw==
+X-Received: by 2002:a05:600c:83c3:b0:4bd:811d:582a with SMTP id 5b1f17b1804b1-4bd811d5c36mr67253775e9.25.1797260526896;
+        Mon, 14 Dec 2026 07:02:06 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm4641255e9.10.2026.12.14.07.02.03
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm4641255e9.10.2026.12.14.07.02.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:02:04 -0800 (PST)
+        Mon, 14 Dec 2026 07:02:06 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Mon, 14 Dec 2026 15:01:07 +0000
-Subject: [PATCH v3 02/36] perf libdw: Don't look up the module by ELF
- address
+Date: Mon, 14 Dec 2026 15:01:08 +0000
+Subject: [PATCH v3 03/36] perf cs-etm: Fix kcore argument in disassembly
+ script
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-james-coresight-jit-v3-2-ded477841da5@linaro.org>
+Message-Id: <20261214-james-coresight-jit-v3-3-ded477841da5@linaro.org>
 References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
 In-Reply-To: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -107,61 +107,44 @@ Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
  coresight@lists.linaro.org, James Clark <james.clark@linaro.org>
 X-Mailer: b4 0.16.0
 
-libdw__addr2line() finds the module with dwfl_addrmodule() using the ELF
-address. However, libdw reports modules loaded from disk at a fixed bias
-of 0x10000, so any ELF address below that isn't considered to be in the
-module. This means that source lines for very small binaries and JIT
-files can't be found by libdw.
+The script documents passing perf.data/kcore_dir/kcore with -k, but
+since it was ported to the perf module it passes that path to the
+session as a vmlinux. Perf can't load kcore as a vmlinux, and setting a
+vmlinux also stops the session from using the recording's kcore_dir.
+Decoding then fails as soon as it reaches kernel code:
 
-This used to be hidden by falling back to the next addr2line style, but
-now missing information stops the fallback since commit (62d7cdc8d587
-"perf libdw: Optimize fallback logic for missing DWARF"). So perf script
-fails to show source line for these addresses.
+  CS ETM Trace: Missing DSO. Use 'perf archive' or debuginfod to export data from the traced system.
+  CS ETM Trace: Debug data not found for address 0xffff8000803f893c in [kernel.kallsyms]
 
-Perf creates a separate Dwfl session for each DSO and only loads that
-DSO's file into it, so take the session's only module instead of looking
-it up by address to fix the issue.
+The CoreSight disassembly test only greps for a branch so it can still
+pass on the few ranges that decode before the error.
 
-Fixes: 88c51002d06f ("perf addr2line: Add a libdw implementation")
+When -k points to a kcore, only use it for objdump and don't pass it to
+the session. Perf already decodes with the recording's kcore_dir, which
+is how it worked before the script was ported.
+
+Fixes: 279b402e5143 ("perf python: Port arm-cs-trace-disasm to perf module")
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/util/libdw.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ tools/perf/python/arm-cs-trace-disasm.py | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/tools/perf/util/libdw.c b/tools/perf/util/libdw.c
-index 90767361f485..4f472ff9f1bf 100644
---- a/tools/perf/util/libdw.c
-+++ b/tools/perf/util/libdw.c
-@@ -164,6 +164,14 @@ static int libdw_a2l_cb(Dwarf_Die *die, void *_args)
- 	return DWARF_CB_ABORT;
- }
- 
-+static int libdw__get_module(Dwfl_Module *mod, void **userdata __maybe_unused,
-+			     const char *name __maybe_unused,
-+			     Dwarf_Addr base __maybe_unused, void *arg)
-+{
-+	*(Dwfl_Module **)arg = mod;
-+	return DWARF_CB_ABORT;
-+}
-+
- int libdw__addr2line(u64 addr, char **file, unsigned int *line_nr,
- 		     struct dso *dso, bool unwind_inlines,
- 		     struct inline_node *node, struct symbol *sym)
-@@ -188,7 +196,13 @@ int libdw__addr2line(u64 addr, char **file, unsigned int *line_nr,
- 		goto out;
- 	}
- 
--	mod = dwfl_addrmodule(dwfl, addr);
-+	/*
-+	 * The session only contains this DSO, but libdw places offline modules
-+	 * away from address 0. Take the module directly rather than looking it
-+	 * up by an ELF address, which isn't a module address.
-+	 */
-+	mod = NULL;
-+	dwfl_getmodules(dwfl, libdw__get_module, &mod, 0);
- 	if (!mod) {
- 		ret = 0;
- 		goto out;
+diff --git a/tools/perf/python/arm-cs-trace-disasm.py b/tools/perf/python/arm-cs-trace-disasm.py
+index 7cf0af5d2780..c74f42837eb8 100755
+--- a/tools/perf/python/arm-cs-trace-disasm.py
++++ b/tools/perf/python/arm-cs-trace-disasm.py
+@@ -381,7 +381,10 @@ class TraceDisasm:
+                 "sample": self.process_event,
+                 "itrace": self.options.itrace,
+             }
+-            if self.options.vmlinux:
++            # Perf can't load kcore as a vmlinux, and it already decodes
++            # --kcore recordings with the recorded kcore, so only objdump
++            # needs it.
++            if self.options.vmlinux and path.basename(self.options.vmlinux) != "kcore":
+                 session_kwargs["vmlinux"] = self.options.vmlinux
+             try:
+                 self.session = perf.session(perf.data(input_file), **session_kwargs)
 
 -- 
 2.43.0
