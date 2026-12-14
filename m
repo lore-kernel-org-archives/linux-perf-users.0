@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.135
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797258956;
-	b=tr6I5ZmD/OT4qeDmZwx8xWrfOBKf8DBS0zo4pl7MgDXdBvEEQtkgDUY7oj0TgCuaFoBn
-	 gbpvEJKc8owFNP07BIvaVD/B1wZzuNHUApJKFDcA/u/euk5GNhSIZ0INfiC66tMuspSzP
-	 sgo7jXB42ddCJ8OlrKXa7oxutOYYNaZc4Kxym48NAVcCulqTixIen7FrgU4e05w2Q2i2a
-	 o6oG6TdmqCE5TmotfVyAL7ZAJ67CLfccBsbmd0Mi0hAOXLmV6rlfTizfGSm0k52987OH2
-	 Ec4jXGDeXzp3iXoQcKvlpjaTg88PCvhNKN6r/Ay2136EOQwvhHOSL51Vl1oihfXHNig==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258956;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=91ejeMVeGuJJNLodepNH87UzY90q6XDnU6ceac2xs5w=;
-	b=e4+TMWp53aR+eiVi9pHRWdrmjeG7ncGhNdJPjB8D0Q3J/dEMeWq6xhjjxVDqi3x1WR6R
-	 4SmGshXfrq/jluktZ2sVAPjvkCKw/GFAUBbfcMZEsAO5foqWHM/Kqs6gQB913xgR4lZ3C
-	 2vWv+nqu4jALPeYPUc8CPRGIXfcSge9BM5+zj+ac9SqKZb3vjbk41xv8S3I1dlDko9uGV
-	 cLhAR/hVlEYultI29y9hlByan9A5P1DEqheImfG4+uyM1X2xRA4eFI+2bF53jjh+GCVuM
-	 2mSKoFQcV0qAlC291TZm4cfx0kp2yDCLMHch9psB0uvh5qp/uQymZFX23lmteGDcqHg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="l82UV/3n";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.135
-Received: from mail-qv2-f7.google.com (mail-qv2-f7.google.com [74.125.230.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797259189;
+	b=mnOPZCUR8MP/Cg140nI5qzpgBKaagHvFX0TRKU6bjFfVG+sX5chsCKVwOsiXBgg38eq2
+	 U4kkKUN4KQmt10cuFQVoHLxXbTHItN1NYUDXiroQCKMdAcSt1mNf6KX9sl9Keqloihec4
+	 oLPpT7SVO4Nrs1idGeHnxHfgQMTcL0DWAx47W37QZhbBCX6ywEhPaXMBjUY0SE4d6wIKa
+	 op2xoF/p01jGLMHmy1YuqXD9R9iV+lJRa51SQ74hPYN0FBC/AEu6NzUQRwLIPvlnKb68K
+	 i1zmE3SlXlF2kxhfvkaZqbDFN+vaMs4jPRUjbusvlsRhnVclklyjlQtesxJx6Z13gKQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259189;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=+9kq+h7b+EwVIl/0isrh7O+f8myVoOfCJfvd1EOZq2I=;
+	b=XcWcKVdV0r7yMzAmUj/h9lLFnW5u48Ou6a9oFL0iB3duiDXM/TR1mtvbdd47+LgnJZUc
+	 IdSpYbWTv/fQQ3aN+rtu3Sr3ucNluA5cPa6hnW7c07rudQQdPgWierHS1gheGy/DmHOcK
+	 Ko7GL03kFD5t96+kNjYiuxGy7D3jcT4Kkm723eG4KHl7JDq26D2+oO6rmoV0ldmlWf3z9
+	 VH4SirmiaHozflxNO5MRo6ZItTA3kLJH5FHb3nY6IYABykwnEzPVM83nAOrNlwRfIJKtM
+	 Nbf3Xfb9ySYazss5j/kTK9J3DlNcKsTYP9aZm8rAXzy59vkrd+Ko6+GntMT+cxlEwYw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkP4XljD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B00FF60A2610
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 14:35:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B00FF60A2610
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B463606A327
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 14:39:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l82UV/3n
-Received: by mail-qv2-f7.google.com with SMTP id 6a1803df08f44-9211e21135cso9646776d6.0
-        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 06:35:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797258955; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ZQkUcjT+lDEAXwgqiTXVHSKJDsuVJbfcW5jmjcCjpu/rzcG0AtgiKpCylyvojrwrl5
-         IDJ+XTmkp9DQ/KEFIHuL0NCh6afSrHJL4C5jTG97ex4U95W+uXPnthWTsELJN7smYOt8
-         xtU5nAlJy2ZtM1xe4ho4Ouv8u+ibszA1LLZvKtjoW55tPHL1vbEMuwD4lpTjb+jUo+Nw
-         lQ+6AbM9rzfWUk5INSd8Y6mJmCc0LuV45Ow5g6qY7pWVV4PMy6wCXuvq3qHnCk9eU+e+
-         qPXbnRRkr5pJuIhEuetiucZgl/s69PuTgGTIG2uqbTM7c0u+Raba058pVR6YaWweJYgz
-         HwDg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=91ejeMVeGuJJNLodepNH87UzY90q6XDnU6ceac2xs5w=;
-        fh=8BWKtewX5KUKq22lG5TTy76/YrGgAlkIrFGW4jvTV+I=;
-        b=jMCbkqWNELeUPOdQbdqKrUtgnhwnmaIn256j7LWkRCT5gN3Tz4Dc1fxgZGBuUxrPQL
-         3EmIpgN29Iz/1Opvbmjf9AgVDlr4+ERKeCFWBrBV4FwlqrwjXZ1GH3tkbFUMmhtuUayN
-         xInjZvVqARgUT3KU6w1zDfn1gBBK9VbHNTYYuDi95Of9ormG3CToPnXrGSZVle1j4pcE
-         NfjXaELrL5+uIQC4rBe1dj0Ak+93PKueaspFDngrVvCfaDpoQ6YoP5qC8A1y+p219VsO
-         L5RoKv1cu8s32s/5PYOISyPp5LfW9D03fxrmeJaN3PxjnLdb/djpvju88k5CaxaLblWD
-         OucA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797258955; x=1797863755; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=91ejeMVeGuJJNLodepNH87UzY90q6XDnU6ceac2xs5w=;
-        b=l82UV/3nQb/49fpB/MIqdcmtAIZDgT/qpb2m3Wj0LbcOdLYNHr1l5jCI2JnXlcXcLJ
-         hT8V1v+IfDvXQWgeXwwhvej6TUIBWO4i6Oq8XxPvWQ/V00fYe1+wp7DzwjzCEvHUkeRI
-         ZHFVluvtnvu8EFHmXDnjiAiXEPOZttzWnAvhJUsmXzsPGRQlc+mCrh+c+BMNHfFoWaTc
-         ReenPa+xkRmPEB+CNoZlvijYYTTJpi4hzAIPSedUq97WbXLa8BvnUprPNqsMUmJs5Yci
-         dQO0cGwfhtqXWNJdEKiCP7FRvK3hG0l2Vas4oyHKsrbEGgmxASUEf+ApRwkjq1Hqjjfx
-         8hAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797258955; x=1797863755;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=91ejeMVeGuJJNLodepNH87UzY90q6XDnU6ceac2xs5w=;
-        b=oyIIXGdqFUM8Dc0lDU9KDNx/Znhuseh7Cl3zX2YgpCVvwW4psqSluMiKhd362hyJVj
-         3tb/oLh0ACsTOQY7my9A/t+ThttEU5O/V3uWlxbclXLWeFd4B5ks7fKTJf8+RRiXiSaL
-         i0b+gHCFGyqOTTPriSny0Jo1MCHEcvAAe8+KOgrKSxo89M6KCwpwsvvLS0cBcK8sLCRD
-         H1yNZVtTwECfoVvsfaYn3j3fwbgZElBA0D7WsUyMvdvhBdK4XeIw7dalj93UzAqEcSSW
-         1SlwGzL38Nx2OJfASqRWbzGdzC1zW0I5/zxDdEP9gvrcqR96J+BN7w3lfuiZAB3VHM0X
-         nNiQ==
-X-Forwarded-Encrypted: i=1; AL+hErE4KJ/yhiEcTZOjIopJMPIpx8a5O4f/VZUptjv74VShqPp2fxlkGhz4dv+AZbMMRREHKXZE8v1GQPCDbmies8R9@vger.kernel.org
-X-Gm-Message-State: AB4q+uFIy7g4eHWizZy6edqt2ekW16SoqgmUe8YOdCVVU64uMv2KQxJI
-	5Vhn9sQkMi6C1/5qzONVpFqMs/e+bZ2CiSqxEL6nVn0TwgdewUPLAViLMR+njNv3g/YZPSCu0YJ
-	6I2dt1vNjUsQgHPR+/bIOO4vDLmRPJsg=
-X-Gm-Gg: AZFdTZdx9Ag5nziqh9+RH3XswExbfLlOfsY3lyIn6jFXy/PueKi/rMyNjOhIy4sZdwc
-	JXec5+BtzolxOozm1+4gSx0794szFos76QiwyIshqya/2RESfXp00JdDVcVRWdYytgyHID0+1ZR
-	D4qtarCZHYMTnTVxuexWm/1Apa99/ScIQ0uJ0XGTk4g7EU00ACOIAjL08dj5w2hwId4WyWnt0tF
-	ypgnC3dRkmhVsYJS33G9T9pU61WqYJPB/AIbnQCTAI5gCp0XBra5ZaWRtAxOtxqAAHUTYwWxNB3
-	CxTa+srIklB8LjkZxXRnA1tyxCE1h59mPnsHnJw57YjobV1+lraXbLp6uekEvuuYLR0HobV+XmU
-	EP3y/JRH9RQluwp0m5FzsImOOQOHnQ3G4iAD+shxMaIqTYGgOIa2K75sqY2JU
-X-Received: by 2002:ad4:5c66:0:b0:923:d170:c3b8 with SMTP id
- 6a1803df08f44-9241e29f4bbmr3423976d6.18.1797258954630; Mon, 14 Dec 2026
- 06:35:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkP4XljD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3E2B1F01563;
+	Mon, 14 Dec 2026 14:39:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797259188;
+	bh=+9kq+h7b+EwVIl/0isrh7O+f8myVoOfCJfvd1EOZq2I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SkP4XljDmrTBO0tieYE+TJW1Y/hUuNbNPu9d2lTwaR9ZEKsrmC+yaONlazRkvItSW
+	 z9i0+I/dSlIVfW0BR+5Sd8gI34On/pa9+p6oKgvkpAceIdkB7kvD3B50dqFdPUsEzo
+	 OnM0FWWY5zwDjxmCVaP2DSovBAH/Zbdvp4SfjutrHHSzk3Q7+vhtu/+D9WZ/HWrsrQ
+	 8NSLCOXjocbdo+riZbeDgDIohcOEZvyXRPIfsKQeHQE9uxsiUT8PbrpwO2NHa7kqvL
+	 P4NWMzhh1mRiAb/bBRp0TSqpRAMZsV/HoQwABFXyGIebr7S997UL1mUtw+OyWujcKy
+	 ovQMEtLm3mTtg==
+Message-ID: <sashiko-outbox-268729@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] perf: arm_brbe: Freeze on PMU overflow only when kernel
+ branches are recorded
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Puranjay Mohan" <puranjay@kernel.org>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261214143216.238361-1-puranjay@kernel.org>
+References: <20261214143216.238361-1-puranjay@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -104,36 +60,51 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214030749.1724864-1-thaumy.love@gmail.com> <20261214102633.GM2668804@noisy.programming.kicks-ass.net>
-In-Reply-To: <20261214102633.GM2668804@noisy.programming.kicks-ass.net>
-From: Thaumy <thaumy.love@gmail.com>
-Date: Mon, 14 Dec 2026 22:35:42 +0800
-X-Gm-Features: Aa3M54r-dtL9Uab-BUsor9BlGzwwOS9j6DqLxEppygscNls90nRLx5jpLyLENhY
-Message-ID: <CAKTNovFvkwed-9BBPBb4ST1V2hqXwqOXrENU7HyRUxV3qLXgTQ@mail.gmail.com>
-Subject: Re: [PATCH RESEND] perf/core: Preserve the hardware index field for
- missing branch stacks
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Mon, 14 Dec 2026 14:39:48 +0000
 
-On Mon, Dec 14, 2026 at 6:26=E2=80=AFPM Peter Zijlstra <peterz@infradead.or=
-g> wrote:
-> I'm thinking this here needs a Fixes tag?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] perf: arm_brbe: missing Fixes trailer for unconditional
+  BRBCR_ELx_FZP
+--
+
+commit 22fae95781fbcd39e94237dc767d40b65c60d4ca
+Author: Puranjay Mohan <puranjay@kernel.org>
+
+> perf: arm_brbe: Freeze on PMU overflow only when kernel branches are reco=
+rded
 >
-> Is bbfd5e4fab63 ("perf/core: Add new branch sample type for HW index of r=
-aw branch records")
+> BRBCR_ELx.FZP is set for every branch stack event, so the branch records
+> stop at the counter overflow, while the sampled IP and callchain are
+> taken when the interrupt is taken. Branches in between make the newest
+> branch record disagree with the callchain leaf.
 >
-> Correct?
+> The freeze keeps the overflow handler's branches out of the records,
+> which only matters when EL1/EL2 branches are recorded. With only EL0
+> recording enabled, neither the handler's branches nor the exception into
+> it and the return from it are recorded, since exception and exception
+> return records are only enabled together with kernel branches.
+>
+> Set FZP only when the merged BRBCR value, which is shared by all events
+> on the CPU, enables EL1/EL2 recording. With FZP clear, BRBE is no longer
+> already paused when the interrupt handler calls brbe_disable(), but the
+> ISB in the PMCR write that follows it still orders the pause before the
+> records are read, so only the comment needs updating.
+>
+> On a Neoverse V3AE system, with system-wide perf record -e br_retired:u
+> -j any,u --call-graph fp, llvm-profgen rejects 76% of the samples as
+> bogus traces with the freeze, and none without it.
+>
+> Suggested-by: Kunal Pathak <kupathak@meta.com>
+> Signed-off-by: Puranjay Mohan <puranjay@kernel.org>
 
-Yes, that's correct. Please add:
+[Severity: Low]
+This fixes unconditional BRBCR_ELx_FZP setting in branch_type_to_brbcr(),
+which broke user-only branch stack sampling.  Should this include:
 
-Fixes: bbfd5e4fab63 ("perf/core: Add new branch sample type for HW
-index of raw branch records")
+  Fixes: 58074a0fce66 ("perf: arm_pmuv3: Add support for the Branch Record =
+Buffer Extension (BRBE)")
 
-Thanks.
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214143216.2383=
+61-1-puranjay@kernel.org?part=3D1
