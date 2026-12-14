@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797206666;
-	b=dxVI0bUY6NvSoM9WWWOoWFOx7+Kjs3aos/A7X+8FC0/t1uf/Hc56dTXnfXMDL5JqunlN
-	 wwbDtM/SQUmbgOYfbM6xdCxaAFH1dE42CJG2sL5cOP2aOpLjzLuamhfb35Tjv6UmK70S9
-	 2GZ2YLXgFvfAJJ8IZTQiP11Ao6HWWGeBqmiE33EA9rEbkld7foF69qLkKFJP0QgUQXKrS
-	 KTEgzVm1EFgv+JZkeTGzZfkCOm4OSgNnJONPnvD5M+NbdIn+nYwum2X6HP+SgiwHaZ+IS
-	 afMotI1bd8I2avFUhWDsMv2gSpH65TjYXhqoVJxZejVEy/FT8P8fpl9jcm/9uHrhgGA==
+	t=1797206674;
+	b=cotKOoz/pnRlVA96H74S5SicdG2iK084TMOnIxCHhmcyXV5w2oz7byG7o9mBmtyrgPwV
+	 jp0D1EIq4PGsXuUV3OvDbRUFMqLczJ4Q7Y1zb+XP/ObAKkVNK3fYc0VgsDcKHKe05uYlg
+	 pisUKJpSXbSJjF03AYWvsucH7kMKmfOwlmxaoVEnrjUW6xdl8OsiLMj0MmzCuxTX2ba9Z
+	 rtVA9YGTexd15uIetn5HLKHhnNF0tJvSDCLrnKyt80bSLL6vBQrzYyEf4Q3a8+zpLAyYX
+	 6rv63Hw2wOwNlKRCXK1dFwvyMN/LAD4ZlKKUcyEMUsuPhSnZOTaDisDamm2D5aX5TMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797206666;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797206674;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=2YTkEZPCgOA3esch1rnl+zQf+P8fjdWDzJ44YqbXGEo=;
-	b=ka9nWGEGsCJAiwspEaD5qyWPco7yjLSaDUjGACqIZuEZsantPZOkUw6qUVVml7oT8kr5
-	 GUygFGISUzPfAYvp6xv8sRrLzlH1qPR43m/jG8dvlFO8+MDoNGfLj+cJFb8Cbv+U5+jPE
-	 ErSafZsaRo65pzPnILRdaA3GMkyLasPxeY6LswqsXdrlwIkydWmzqJEHqBOyrbiCY0GPZ
-	 +YFEIOsL3CMLpl10NPTaIO3nW+KZsYoIxhzyNNBC/OJbNLqfbrY5wFq/ez0NydWhF8DAj
-	 xZhS2gqj8HoZmDWECiSXIAcRB7sj/pe0/yY2WI7OW8BFYNApK4e9WDi4Wer0mdVQ+/A==
+	bh=kd8QfWfyAIosYz+C8c8UH11feqJAFCDsyPcmF9TRkb0=;
+	b=g1oLa7osFJRVEZX7kqS7WExlq3e+RaBiU/OwFvib+INHLu5qGw1o/vSpTfR2FEbvA6cY
+	 KkWcEcwP73i4hRk5VuYLkGUeFClWAv2GnU0A8A29eQVe+NzN26rn4FKvBMSuXx/ygERGJ
+	 mCFcDp0KII5BPQldSjSs1xdHEWlRwE98FIDskdA43v18NGIZWNGHU026k5CSkTpDHV/Yv
+	 cTfzdl91aVW7zIq8NCEOnZcg+Z8R3qimKCiWueEH1F/yg9QMBYlJi0I9zPTUseQe5q4Ro
+	 CAzzhTEQH8zgbU43D8mnAfpdfBeM3c+zv6eQROAvMicyiHex3Bk1b9//abBODlXagDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZ988+u8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WID1xL3A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27B8C606A334;
-	Mon, 14 Dec 2026 00:04:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FBA6606A31D;
+	Mon, 14 Dec 2026 00:04:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZ988+u8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AEA81F01564;
-	Mon, 14 Dec 2026 00:04:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WID1xL3A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D5061F01563;
+	Mon, 14 Dec 2026 00:04:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797206666;
-	bh=2YTkEZPCgOA3esch1rnl+zQf+P8fjdWDzJ44YqbXGEo=;
+	s=k20260515; t=1797206674;
+	bh=kd8QfWfyAIosYz+C8c8UH11feqJAFCDsyPcmF9TRkb0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bZ988+u8pP/1HuRM5fx/9HlWnF61o4l6DBKf5/cary6pGRS+BLowSYEQ6lLk74Ix2
-	 bKk5KrF7PiH3WdrrWjhYrpydk89d+d6DFxNM+tpZLRe4Bp52RsirvryODl798VVwcI
-	 ZBFIOBeZ0E55xHTLFPa9a2+wa2m9NQhpnzLo2+q9+H1YeZOK3mpPNZxMtMcG0g3HAe
-	 BUZKFf83LLXqGxQgwHmdrh25RgL9VgKn2c77J+7tpZJFQVsI2thLljx2ELNWAOMJsh
-	 6E7DAMnztAJ545hDG3gvumuZWWKSB2nlPks4OuSvcSJHwKQkuTQ+6w9p8AxEvfnZzt
-	 cdtect6HrwmPg==
+	b=WID1xL3AuentiScV40YygqXngIRUUm16axy8fLcLE+60MnngmEyMZmI4mtL8QqX5j
+	 leHOdDq5Nw9d9aH1D42E+FIAUutNgVDMgDFVaOxhDojro3aIfSZ6p+E1cv6lRUFr12
+	 ik8SBAzx3AXELAMRbtR6BD9fp9Mst/j2Vr7kDFVlsaLIdVv76Uurecn2Z3eEkvB0Pi
+	 TVtHSS38dzNqVIfohyyIRN1J8+tjxyxyzjmIJZiRMfYMcHXpRW0hRgiDGJPPsvSKuG
+	 2E8PieMs+aNT+l0xWjpQVlgvEKVvQd97FUUIN6qfEjXm34JSIvypd/rcYVGfaWFlZL
+	 RDLyeweVhL1fQ==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v4 01/26] perf dso: Add lockless fast path in dso__find_binary_type()
-Date: Sun, 13 Dec 2026 16:03:55 -0800
-Message-ID: <20261214000421.407395-2-namhyung@kernel.org>
+Subject: [PATCH v4 05/26] perf dso: Add dso__data_status() helper
+Date: Sun, 13 Dec 2026 16:03:59 -0800
+Message-ID: <20261214000421.407395-6-namhyung@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261214000421.407395-1-namhyung@kernel.org>
 References: <20261214000421.407395-1-namhyung@kernel.org>
@@ -67,195 +67,107 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-dso__find_binary_type() unconditionally acquires dso__data_open_lock and
-dso__lock(dso) before checking whether dso__bintype_searched(dso) is
-already set.  It also marks bintype_searched before the search loop and
-updates dso->binary_type in place during each candidate check, which
-along with sharing the non-atomic bitfield word prevents a lockless
-check from being race-free.
+Add dso__data_status() helper taking enum dso_binary_type and convert
+callers from accessing dso__data(dso)->status directly, passing
+dso__binary_type(dso) before map__load().  This prepares for supporting
+per-binary-type data caches without prematurely latching bintype_searched
+before symbol loading.
 
-Move binary_type (as u8) and bintype_searched out of the bitfield block
-in struct dso, defer setting them until the binary type search
-completes, and use acquire/release ordering on bintype_searched with
-relaxed atomic accesses on binary_type so dso__find_binary_type() can
-return locklessly without racing with post-search dso__load() writes.
-Also pass is_kallsyms=false to __dso__build_id_filename() for build-id
-cache lookups so deferring binary_type does not fall back to kallsyms
-for unloaded kernel DSOs, and guard the EMFILE fallback so it does not
-clobber a concurrently set binary_type.
-
+Tested-by: Alireza Haghdoost <haghdoost@uber.com>
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
 ---
- tools/perf/util/dso.c | 36 ++++++++++++++++++++++--------------
- tools/perf/util/dso.h | 12 ++++++------
- 2 files changed, 28 insertions(+), 20 deletions(-)
+ tools/perf/builtin-script.c | 2 +-
+ tools/perf/util/cs-etm.c    | 2 +-
+ tools/perf/util/dso.c       | 6 ++++++
+ tools/perf/util/dso.h       | 2 ++
+ tools/perf/util/intel-pt.c  | 2 +-
+ tools/perf/util/thread.c    | 4 +++-
+ 6 files changed, 14 insertions(+), 4 deletions(-)
 
+diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
+index 88aaf9cfd132a7aa..0cb78630fe2e1d59 100644
+--- a/tools/perf/builtin-script.c
++++ b/tools/perf/builtin-script.c
+@@ -1220,7 +1220,7 @@ static int grab_bb(u8 *buffer, u64 start, u64 end,
+ 		pr_debug("\tcannot resolve %" PRIx64 "-%" PRIx64 "\n", start, end);
+ 		goto out;
+ 	}
+-	if (dso__data(dso)->status == DSO_DATA_STATUS_ERROR) {
++	if (dso__data_status(dso, dso__binary_type(dso)) == DSO_DATA_STATUS_ERROR) {
+ 		pr_debug("\tcannot resolve %" PRIx64 "-%" PRIx64 "\n", start, end);
+ 		goto out;
+ 	}
+diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
+index a75b550f12677c40..ebe69e107777236b 100644
+--- a/tools/perf/util/cs-etm.c
++++ b/tools/perf/util/cs-etm.c
+@@ -1197,7 +1197,7 @@ static u32 __cs_etm__mem_access(struct cs_etm_queue *etmq,
+ 	if (!dso)
+ 		goto out;
+ 
+-	if (dso__data(dso)->status == DSO_DATA_STATUS_ERROR &&
++	if (dso__data_status(dso, dso__binary_type(dso)) == DSO_DATA_STATUS_ERROR &&
+ 	    dso__data_status_seen(dso, DSO_DATA_STATUS_SEEN_ITRACE))
+ 		goto out;
+ 
 diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index 5a549c7feca6b4cf..c9e946d0061f8466 100644
+index 2734be3b619e3487..f09b86f8d0480426 100644
 --- a/tools/perf/util/dso.c
 +++ b/tools/perf/util/dso.c
-@@ -165,12 +165,14 @@ int dso__read_binary_type_filename(const struct dso *dso,
- 		break;
- 	}
- 	case DSO_BINARY_TYPE__BUILD_ID_CACHE:
--		if (dso__build_id_filename(dso, filename, size, false) == NULL)
-+		if (__dso__build_id_filename(dso, filename, size, false,
-+					     /*is_kallsyms=*/false) == NULL)
- 			ret = -1;
- 		break;
- 
- 	case DSO_BINARY_TYPE__BUILD_ID_CACHE_DEBUGINFO:
--		if (dso__build_id_filename(dso, filename, size, true) == NULL)
-+		if (__dso__build_id_filename(dso, filename, size, true,
-+					     /*is_kallsyms=*/false) == NULL)
- 			ret = -1;
- 		break;
- 
-@@ -855,6 +857,7 @@ static int dso__find_binary_type_locked(struct dso *dso)
- 		dso__symtab_type(dso),
- 		DSO_BINARY_TYPE__NOT_FOUND,
- 	};
-+	enum dso_binary_type type;
- 	int i = 0;
- 	char *path;
- 	bool found = false;
-@@ -863,9 +866,9 @@ static int dso__find_binary_type_locked(struct dso *dso)
- 
- 	if (dso__bintype_searched(dso))
- 		return dso__binary_type(dso);
--	dso__set_bintype_searched(dso);
- 
--	switch (dso__binary_type(dso)) {
-+	type = dso__binary_type(dso);
-+	switch (type) {
- 	case DSO_BINARY_TYPE__KALLSYMS:
- 	case DSO_BINARY_TYPE__GUEST_KALLSYMS:
- 	case DSO_BINARY_TYPE__VMLINUX:
-@@ -874,13 +877,13 @@ static int dso__find_binary_type_locked(struct dso *dso)
- 	case DSO_BINARY_TYPE__GUEST_KCORE:
- 		/* Nothing to do with kernel images */
- 		WARN_ON(!dso__kernel(dso));
--		return dso__binary_type(dso);
-+		goto out;
- 	case DSO_BINARY_TYPE__BPF_PROG_INFO:
- 	case DSO_BINARY_TYPE__BPF_IMAGE:
- 	case DSO_BINARY_TYPE__OOL:
- 	case DSO_BINARY_TYPE__JAVA_JIT:
- 		/* Same for the special DSOs */
--		return dso__binary_type(dso);
-+		goto out;
- 	case DSO_BINARY_TYPE__GUEST_KMODULE:
- 	case DSO_BINARY_TYPE__GUEST_KMODULE_COMP:
- 	case DSO_BINARY_TYPE__SYSTEM_PATH_KMODULE:
-@@ -906,10 +909,9 @@ static int dso__find_binary_type_locked(struct dso *dso)
- 
- 	do {
- 		struct nscookie nsc;
--		enum dso_binary_type type = binary_type_data[i++];
- 		bool nsenter = false;
- 
--		dso__set_binary_type(dso, type);
-+		type = binary_type_data[i++];
- 
- 		errno = 0;
- 		path = __dso__get_filename(dso, "", &decomp, type, &nsc, &nsenter);
-@@ -928,18 +930,19 @@ static int dso__find_binary_type_locked(struct dso *dso)
- 			nsinfo__mountns_exit(&nsc);
- 
- 		if (found)
--			return type;
-+			break;
- 		else if (saved_errno == EMFILE)
- 			goto open_err;
- 
--	} while (dso__binary_type(dso) != DSO_BINARY_TYPE__NOT_FOUND);
-+	} while (type != DSO_BINARY_TYPE__NOT_FOUND);
- 
--	return dso__binary_type(dso);
-+	dso__set_binary_type(dso, type);
-+out:
-+	dso__set_bintype_searched(dso);
-+	return type;
- 
- open_err:
- 	/* Too many open files.  Allow retry after closing one. */
--	RC_CHK_ACCESS(dso)->bintype_searched = 0;
--	dso__set_binary_type(dso, DSO_BINARY_TYPE__NOT_FOUND);
- 	return -1;
+@@ -1055,6 +1055,12 @@ bool dso__data_status_seen(struct dso *dso, enum dso_data_status_seen by)
+ 	return false;
  }
  
-@@ -964,8 +967,10 @@ static int __dso__find_binary_type(struct dso *dso)
- 
- 	if (ret == -1) {
- 		mutex_lock(dso__lock(dso));
-+		if (!dso__bintype_searched(dso) &&
-+		    dso__binary_type(dso) == DSO_BINARY_TYPE__NOT_FOUND)
-+			dso__set_bintype_searched(dso);
- 		ret = dso__binary_type(dso);
--		dso__set_bintype_searched(dso);
- 		mutex_unlock(dso__lock(dso));
- 	}
- 
-@@ -977,6 +982,9 @@ enum dso_binary_type dso__find_binary_type(struct dso *dso)
- {
- 	int ret;
- 
-+	if (dso__bintype_searched(dso))
-+		return dso__binary_type(dso);
++enum dso_data_status dso__data_status(struct dso *dso,
++				      enum dso_binary_type type __maybe_unused)
++{
++	return dso__data(dso)->status;
++}
 +
- 	mutex_lock(&dso__data_open_lock);
- 	ret = __dso__find_binary_type(dso);
- 	mutex_unlock(&dso__data_open_lock);
+ #ifdef HAVE_LIBBPF_SUPPORT
+ static ssize_t bpf_read(struct dso *dso, u64 offset, char *data)
+ {
 diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-index 75483598e093fb1b..1423a7348ae79993 100644
+index ea3294b4fbe6edf2..99b44b298da58fd2 100644
 --- a/tools/perf/util/dso.h
 +++ b/tools/perf/util/dso.h
-@@ -369,7 +369,6 @@ DECLARE_RC_STRUCT(dso) {
- 	 * the binary or the debug file.  Let's separate them.
- 	 */
- 	enum dso_binary_type	symtab_type:8;
--	enum dso_binary_type	binary_type:8;
- 	enum dso_binary_type	dbginfo_type:8;
- 	enum dso_space_type	kernel:2;
- 	enum dso_swap_type	needs_swap:2;
-@@ -384,8 +383,9 @@ DECLARE_RC_STRUCT(dso) {
- 	u8		 short_name_allocated:1;
- 	u8		 long_name_allocated:1;
- 	u8		 is_64_bit:1;
--	u8		 bintype_searched:1;
- 	u8		 debuginfo_searched:1;
-+	u8		 binary_type;
-+	bool		 bintype_searched;
- 	bool		 loaded;
- 	/* Under the DSO lock. */
- 	enum dso_lazy_names lazy_names;
-@@ -979,22 +979,22 @@ enum dso_binary_type dso__find_binary_type(struct dso *dso);
+@@ -964,6 +964,8 @@ ssize_t dso__data_read_addr(struct dso *dso, struct map *map,
+ 			    struct machine *machine, u64 addr,
+ 			    u8 *data, ssize_t size);
+ bool dso__data_status_seen(struct dso *dso, enum dso_data_status_seen by);
++enum dso_data_status dso__data_status(struct dso *dso,
++				      enum dso_binary_type type);
+ ssize_t dso__data_write_cache_offs(struct dso *dso, struct machine *machine,
+ 				   u64 offset, const u8 *data, ssize_t size);
+ ssize_t dso__data_write_cache_addr(struct dso *dso, struct map *map,
+diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
+index 0543bb790b3801b9..95769d0fc8e5afb4 100644
+--- a/tools/perf/util/intel-pt.c
++++ b/tools/perf/util/intel-pt.c
+@@ -822,7 +822,7 @@ static int intel_pt_walk_next_insn(struct intel_pt_insn *intel_pt_insn,
+ 		}
+ 		dso = map__dso(al.map);
  
- static inline enum dso_binary_type dso__binary_type(const struct dso *dso)
- {
--	return RC_CHK_ACCESS(dso)->binary_type;
-+	return __atomic_load_n(&RC_CHK_ACCESS(dso)->binary_type, __ATOMIC_RELAXED);
- }
+-		if (dso__data(dso)->status == DSO_DATA_STATUS_ERROR &&
++		if (dso__data_status(dso, dso__binary_type(dso)) == DSO_DATA_STATUS_ERROR &&
+ 		    dso__data_status_seen(dso, DSO_DATA_STATUS_SEEN_ITRACE)) {
+ 			ret = -ENOENT;
+ 			goto out_ret;
+diff --git a/tools/perf/util/thread.c b/tools/perf/util/thread.c
+index 8fa5fac9a8e7114f..59d16963510802d3 100644
+--- a/tools/perf/util/thread.c
++++ b/tools/perf/util/thread.c
+@@ -685,7 +685,9 @@ int thread__memcpy(struct thread *thread, struct machine *machine,
  
- static inline void dso__set_binary_type(struct dso *dso, enum dso_binary_type bt)
- {
--	RC_CHK_ACCESS(dso)->binary_type = bt;
-+	__atomic_store_n(&RC_CHK_ACCESS(dso)->binary_type, (u8)bt, __ATOMIC_RELAXED);
- }
+ 	dso = map__dso(al.map);
  
- static inline bool dso__bintype_searched(const struct dso *dso)
- {
--	return RC_CHK_ACCESS(dso)->bintype_searched;
-+	return __atomic_load_n(&RC_CHK_ACCESS(dso)->bintype_searched, __ATOMIC_ACQUIRE);
- }
- 
- static inline void dso__set_bintype_searched(struct dso *dso)
- {
--	RC_CHK_ACCESS(dso)->bintype_searched = 1;
-+	__atomic_store_n(&RC_CHK_ACCESS(dso)->bintype_searched, true, __ATOMIC_RELEASE);
- }
- 
- static inline bool dso__is_vmlinux(const struct dso *dso)
+-	if (!dso || dso__data(dso)->status == DSO_DATA_STATUS_ERROR || map__load(al.map) < 0) {
++	if (!dso ||
++	    dso__data_status(dso, dso__binary_type(dso)) == DSO_DATA_STATUS_ERROR ||
++	    map__load(al.map) < 0) {
+ 		addr_location__exit(&al);
+ 		return -1;
+ 	}
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
