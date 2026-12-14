@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797291419;
-	b=dNdhb0td6TJlLTB3umorN8wB7YNiqwdeFsgc4p2Hso8z7hw2z2RQhJ8K/dFPr5757zr1
-	 ZWD2Xpdq+gJjHMWgyEexlWe1A5aN+91guEOgqx3tHx83cm3Z4VBzl5eIxJ5LRnfD0v3fr
-	 DNgFhnWaO/8n7NCQBjXBDE+JG229stDcuVniqDoJBNjgzNmM9pyfBzx58cmEX8C5cv6SJ
-	 IejDNCR06yYh2AMvNS1R96hbp7BK8pSjPq/HwJXb0cExOthGsIAx+NCu6V8VhdJYlhvy2
-	 5HE5x2dyvWOvC/Z0KdYP41WeO+dHiyHVctc5vSEFrK0YGsNmemOGFc6Bkl0CQ4Hc1RA==
+	t=1797291422;
+	b=rRF1/1TC25HL+ep7ynrm0pR0yFhpgiRqJrgWJgGjH7SMEahSEcmWql715d0YyJ7DHyae
+	 DcKGWMcaktu/G5dS+AOM73IBJNivIr2fF6mO2iVi5H6EQkPEMJCfoL5AwIzvL19nFAhHx
+	 Qnr9k6MQVoqDsAijIjlRJewSUu8vyomGhLb24PaI66NT4xyLevTWA8zY/rEA+Zk8/koL9
+	 cqslsx9akICOLc8IAk3rQjbh4cKxt9cgMuwIg73qWQ3UGLALVDhPZapbBY1ifxNsblTey
+	 lrhq368kw4l0zejDJLBozr8Jc+chMhvb0Uj8YiICur9b0514wphemIIRx07PbSFldfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291419;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291422;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=L8juKfG219mW0XBZLYBsvbiHOEfwxISTLVgTAljWT3c=;
-	b=uzVTNx/gA8jI1d8wWyZ4t9yizBnBX9O6yIu8JgIfKalMCfX4YXkiCtHc9BRm02SedCco
-	 h0CwfEXmKWKKghxoMSrbVyefIoUQrDBrtzdHxA5oX51FzPnHwv5LE7Olsfx+HDBvV16rs
-	 m8XxSNYzROAiBrXnJDhI1FPk0XqM8lyJMAHqIU70VkZHiaSUjm1ieqtiCznFBsP0go0Mb
-	 daPXkBEkHqHe/ocgiQIM5tjkpjs/XEpvCqEFlQt1sd0pkGw7+m+gn0bhjbrtf4SSUOG/s
-	 /LwVei2t4zJj+UNPA4+ZSxBgdryMhjXJLPQlM4AtIXlIVsgVVNZdROR/cgjztAH+Ciw==
+	bh=L9vNTe9X3ngmRHP5p7fvwRtM5nAf07G2BsUDvIbasAM=;
+	b=oyRmqCBxA/hd33KeqF6j1Cj9OpAdcguu1Rf+Jy6lU7fptI2/bWUSYXKnU2BpxXLU+o7R
+	 2kW0wvdx61Tc19XTRS5GiJeOGLbAjtZ+DakId6trYr0TZ7Nmc1VuECvrom85zP/7L5rxo
+	 Q23xCL3lqbAWBQpRVjfKsXaiGws2IqaekzSQrMtx2OXCzWnynag1opHmaXyCQ4GpCCtuo
+	 nmK7ejzOq+kLHUqN/Ig0y7gqbUDmPDTz6QiJNSkBSVShf0j8XpJWUT6mtj8zAe1UhWZaY
+	 TiXWs+XN97jP9EwL2+JsWRWlE3IiRz8AcQTUENnvYsOMtGkDXifAzyivkGIKU8rRVmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=leKjXtw9;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UqkPubBf;
+	arc=none smtp.remote-ip=209.85.160.69
+Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com [209.85.160.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC9A606A68B
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 23:36:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AC9A606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFBFA606A6AA
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 23:37:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFBFA606A6AA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=leKjXtw9
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38355b03cb8so100713eec.0
-        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:36:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UqkPubBf
+Received: by mail-oa1-f69.google.com with SMTP id 586e51a60fabf-46dade0d7cdso80066fac.1
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 15:37:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797291418; x=1797896218; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797291421; x=1797896221; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=L8juKfG219mW0XBZLYBsvbiHOEfwxISTLVgTAljWT3c=;
-        b=leKjXtw9c9cV3FB2kVbkwV/r17Wfaqs3O8sk3m6r6v3/ttEtSn6FIMpXc4N0sx5MTZ
-         Twy7pHYlrGg7hkMoM7KGl3BOVYzOKldGQrbEMSyDSuU1jmKiKKwIXgjwG5d3sQNZxTMa
-         l7+XiopFA9DZtNlsGBU039tU4EaisqoRk8/T62+MdePAch2aGmlrKfz0vMWHyKQCmMt1
-         x+DoGmvQlwDrIKfRSb8giYTjUxeUOu6Uxv0V5r1SIDCpgyZu27hq0aYfFoYKa9zhlE8h
-         DLb/fxfvfoerPgogW45NvFc6xMFWyx7MzbFljmOwqJWDY5oD0eKExe1R3szoztlKyPIg
-         VNeg==
+        bh=L9vNTe9X3ngmRHP5p7fvwRtM5nAf07G2BsUDvIbasAM=;
+        b=UqkPubBfHsyJzDNrGrGpSX9/BB6wmz3WUDDwIgYwc0+ROUYIjdJYIxW/m8Y2dy+RO/
+         PlzmSSmzMzra654CDp8whFj437KRX/Gd5Y4FMviNhuuHAciIyUXDRUj9KCoc80aiU4zM
+         MqKQ7SxA4q9jrdG+/Rfh6Go7NBJVkprUS0h4tK75pw5Xeq87JMPYcmgMRvl/SYZRxu+w
+         flK0HeFAxDI8rGBrHJLdcaI51HpNpaHdxW1F+7mm3j6qPZoDFfg8X72I3Xp65v3l95rf
+         ic34ILiKI9xpBN5/E3lfB4DGTnYQG0aO88cPgod4X087yTdgQ4SGLwmw/BVLu1nRKNVe
+         Vcaw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797291418; x=1797896218;
+        d=1e100.net; s=20260707; t=1797291421; x=1797896221;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=L8juKfG219mW0XBZLYBsvbiHOEfwxISTLVgTAljWT3c=;
-        b=aODm7fvaiAMSYlDZzOUuXIag58Vty+FAh2f7N2DPexqaurBJ1LcogyHpxZHyPhvVfz
-         TImcAl6nBdcntVCLTPsZ4PN7Kr/sKm9Rdz18w6wUo+JXmAU3+FkAhrPqSK5s/fNJlcFW
-         UNh2IRKShzGdgZmn5vglMq9fo7cOcFS8OtK2J16at6K9zmJa+0PKGQ8BpKH58QKSJaNL
-         B6jfXbuf6D6BeKu70ucA4dQy6trcUr+dyUak3pdbQ7td1QwRK0AEN/ydrSO3iuPgQsk7
-         y6AHa9KOv+RZ2eHhvXmq5pOtsM22kGRhxDQxfW43g0y1kU4CMDTYDJbL/Mp/W3ktH2vg
-         fVQg==
-X-Forwarded-Encrypted: i=1; AL+hErES/WW/y78QNr8X/spwgV6+O4QtsC7LpzgndmjdpmyuLD06pvs6pVEnTTQHvSoPP7rRN7sEyleUumtTt3ai3eii@vger.kernel.org
-X-Gm-Message-State: APuU4Z9RAtgUXTbfvudLn2BuJ0h7rAJNKhmyq0PWFK941q2SaMvp/pas
-	zY34zV2jNh/8HuYfhlvfuC9jG9BCrd0rYMsAPo1Msu1SfnZfgaOGnMb8uADo7YIiCealx61vp/o
-	tnEYXRRH4mA==
-X-Received: from dycmb9-n2.prod.google.com ([2002:a05:693c:20c9:20b0:387:48a0:a074])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:9c95:b0:387:702a:f166
- with SMTP id 5a478bee46e88-389fc949f5amr8347461eec.18.1797291417714; Mon, 14
- Dec 2026 15:36:57 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:36:19 -0800
+        bh=L9vNTe9X3ngmRHP5p7fvwRtM5nAf07G2BsUDvIbasAM=;
+        b=kk72YpFvhwHfJRaT5n+RqTkD7tIM6qx6sKP5ZpruiDxkGQmJs1v0gJIz6+Ohn2eR+R
+         Yde6vet7cA0rGWC0Xhef+BDczcIL5GgWpcBSScVe9Eu78D+6ifpF19B9HVt24/dFeXLs
+         88oeFwhlLQtQH6LHfzY8ke8yy0C8T/UJUZZvudXmMvc+cSTkciSwpJPLOcfWTEUo7gU8
+         19lRq/pxL6X6WBEhsLoIxKnTLB3/4Xa26ZxWFFqkN6SV3fQzfNaszx6PsPmF3qbP2F0H
+         SMw2dVXoTXWH6nM/QGcuqhBJIyoJ1u1FnQrhUVp7dofnihVELTXd5Ry4B2WimBJ6cdxX
+         1cNA==
+X-Forwarded-Encrypted: i=1; AL+hErGVqy49jG7hVT2jAbIBYHJMfZd8s9KAEUhF5KNUN04H6WTwr4e2Llkbprw9SMzIHALLW0e1B4qbLrUCv6jJ04wa@vger.kernel.org
+X-Gm-Message-State: AB4q+uGiDIKqYCDqnmkXHUEwtKj1RMzgzQIDR8NIre3kQ7NSpNbe0icE
+	cO3gBgzwfs06n4pMOxlkx4NJ+Prx4yG9fi0t6qeaU3e5hUXUK+3tWlI1WkSzOrJquXeM0SVn3hj
+	eRBotBPhUOw==
+X-Received: from oamj19.prod.google.com ([2002:a05:6870:a0b3:b0:4fb:ea71:3e0c])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6871:5312:b0:4ad:5e62:4a16
+ with SMTP id 586e51a60fabf-4fef3ff2216mr7698482fac.28.1797291420392; Mon, 14
+ Dec 2026 15:37:00 -0800 (PST)
+Date: Mon, 14 Dec 2026 15:36:20 -0800
 In-Reply-To: <20261214233628.2800829-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261214233628.2800829-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214233628.2800829-7-irogers@google.com>
-Subject: [RFC PATCH v4 06/15] x86: unwind_user: Support Minimal DWARF CFI user unwinding
+Message-ID: <20261214233628.2800829-8-irogers@google.com>
+Subject: [RFC PATCH v4 07/15] arm64: unwind_user: Support Minimal DWARF CFI
+ and FP user unwinding
 From: Ian Rogers <irogers@google.com>
 To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
 	jremus@linux.ibm.com, acme@kernel.org, namhyung@kernel.org, 
@@ -100,53 +101,162 @@ Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org,
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Provide unwind_user_cfi_arch() in arch/x86/include/asm/unwind_user.h for
-both 64-bit x86-64 (%rsp=7, %rbp=6, %rip=16) and 32-bit IA-32 compat
-(%esp=4, %ebp=5, %eip=8) user tasks, select HAVE_UNWIND_USER_CFI on
-X86_64, and implement unwind_user_cfi_plt_frame() in
-arch/x86/kernel/stacktrace.c to recognize canonical 64-bit and 32-bit
-.plt0, lazy .plt, CET/IBT .plt and .plt.sec, and .plt.got stubs lacking
-linker-synthesized .eh_frame FDEs (e.g. ld.lld).
+Wire up CONFIG_HAVE_UNWIND_USER_CFI and CONFIG_HAVE_UNWIND_USER_FP on
+arm64 by providing arch/arm64/include/asm/unwind_user.h,
+unwind_user_sigreturn(), and unwind_user_cfi_plt_frame():
+
+ - Populate DWARF CFI register mappings for both 64-bit AArch64
+   (ws=8, sp=31, fp=29, lr=30) and 32-bit AArch32 compat tasks
+   (ws=4, sp=13, fp=11, lr=14).
+ - Expose the user frame pointer (x29 / compat_fp) and link register
+   (x30 / compat_lr) via unwind_user_frame_pointer() and
+   unwind_user_link_register(), and override unwind_user_fp_sets_sp() to
+   return false because AArch64 frame records live at the bottom of the
+   callee's stack frame rather than at caller_sp - 16.
+ - Implement unwind_user_sigreturn() in arch/arm64/kernel/signal.c to
+   validate the user rt_sigframe via access_ok() and recover pc, sp, x29,
+   and x30 directly from rt_sigframe.uc.uc_mcontext at
+   __kernel_rt_sigreturn (including sigtramp + 4 on topmost and nested
+   signal frames, reading mm->context.vdso once via READ_ONCE() paired
+   with WRITE_ONCE() in vdso_mremap()) when state->sp_valid is true
+   (falling back to user->next_frame via FP otherwise), preserving
+   interrupted leaf functions and SA_ONSTACK alternate signal stacks.
+ - Implement unwind_user_cfi_plt_frame() in arch/arm64/kernel/stacktrace.c
+   to recognize canonical AArch64 .plt0 / .plt stubs (including BTI and
+   PAC-PLT variants) and AArch32 compat ARM .plt0 / .plt stubs emitted
+   without .eh_frame FDEs (e.g. ld.lld).
+ - Strip user-space pointer authentication codes via
+   ptrauth_strip_user_insn_pac() (and clear Thumb bit 0 for compat user
+   tasks) in unwind_user_strip_pac(), and define ARCH_INIT_USER_FP_FRAME
+   for both 64-bit AArch64 PCS frame records and 32-bit AArch32
+   compat_frame_tail layouts.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- arch/x86/Kconfig                   |   1 +
- arch/x86/include/asm/unwind_user.h |  40 +++++++++
- arch/x86/kernel/stacktrace.c       | 125 +++++++++++++++++++++++++++++
- 3 files changed, 166 insertions(+)
+ arch/arm64/Kconfig                   |   2 +
+ arch/arm64/include/asm/unwind_user.h | 155 +++++++++++++++++++++
+ arch/arm64/kernel/signal.c           |  62 +++++++++
+ arch/arm64/kernel/stacktrace.c       | 193 +++++++++++++++++++++++++++
+ arch/arm64/kernel/vdso.c             |   2 +-
+ 5 files changed, 413 insertions(+), 1 deletion(-)
+ create mode 100644 arch/arm64/include/asm/unwind_user.h
 
-diff --git a/arch/x86/Kconfig b/arch/x86/Kconfig
-index 3159852fd6b3..750aa61fec34 100644
---- a/arch/x86/Kconfig
-+++ b/arch/x86/Kconfig
-@@ -300,6 +300,7 @@ config X86
+diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+index dc4292f29a7f..69bc03664a19 100644
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
+@@ -227,6 +227,8 @@ config ARM64
+ 	select HAVE_STACKPROTECTOR
+ 	select HAVE_STATIC_CALL if CFI
  	select HAVE_SYSCALL_TRACEPOINTS
- 	select HAVE_UACCESS_VALIDATION		if HAVE_OBJTOOL
- 	select HAVE_UNSTABLE_SCHED_CLOCK
-+	select HAVE_UNWIND_USER_CFI		if X86_64
- 	select HAVE_UNWIND_USER_FP		if X86_64
- 	select HAVE_USER_RETURN_NOTIFIER
- 	select VDSO_GETRANDOM			if X86_64
-diff --git a/arch/x86/include/asm/unwind_user.h b/arch/x86/include/asm/unwind_user.h
-index 165f5e250168..e803b131702e 100644
---- a/arch/x86/include/asm/unwind_user.h
-+++ b/arch/x86/include/asm/unwind_user.h
-@@ -4,6 +4,8 @@
- 
- #ifdef CONFIG_UNWIND_USER
- 
++	select HAVE_UNWIND_USER_CFI
++	select HAVE_UNWIND_USER_FP
+ 	select HAVE_KPROBES
+ 	select HAVE_KRETPROBES
+ 	select HOTPLUG_CORE_SYNC_DEAD if HOTPLUG_CPU
+diff --git a/arch/arm64/include/asm/unwind_user.h b/arch/arm64/include/asm/unwind_user.h
+new file mode 100644
+index 000000000000..6660ea1a19da
+--- /dev/null
++++ b/arch/arm64/include/asm/unwind_user.h
+@@ -0,0 +1,155 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef __ASM_ARM64_UNWIND_USER_H
++#define __ASM_ARM64_UNWIND_USER_H
++
++#ifdef CONFIG_UNWIND_USER
++
++#include <linux/sched.h>
++#include <linux/sched/task_stack.h>
 +#include <linux/unwind_dwarf_cfi.h>
 +#include <linux/unwind_user_types.h>
- #include <asm/ptrace.h>
- #include <asm/uprobes.h>
- 
-@@ -15,6 +17,44 @@ static inline int unwind_user_word_size(struct pt_regs *regs)
- 	return user_64bit_mode(regs) ? 8 : 4;
- }
- 
++#include <asm/compiler.h>
++#include <asm/ptrace.h>
++
 +/**
-+ * unwind_user_cfi_arch() - Populate x86/x86-64 DWARF register numbers
-+ * @ws: User word size in bytes (8 for x86-64, 4 for i386).
++ * unwind_user_word_size() - Return the user-space word size in bytes on arm64
++ * @regs: User-mode register state.
++ *
++ * Return: 4 for AArch32 compat user mode, or 8 for AArch64 user mode.
++ */
++static inline int unwind_user_word_size(struct pt_regs *regs)
++{
++	return compat_user_mode(regs) ? 4 : 8;
++}
++
++/**
++ * unwind_user_frame_pointer() - Fetch the user frame pointer from @regs
++ * @regs: User-mode register state.
++ *
++ * Return: r11 (compat_fp) for AArch32 compat tasks, or x29 for AArch64 tasks.
++ */
++static inline unsigned long unwind_user_frame_pointer(struct pt_regs *regs)
++{
++	return compat_user_mode(regs) ? regs->compat_fp : frame_pointer(regs);
++}
++
++#define unwind_user_frame_pointer unwind_user_frame_pointer
++
++/**
++ * unwind_user_fp_sets_sp() - Indicate ARM64 FP records do not recover caller SP
++ *
++ * AArch64 PCS places {x29, x30} at the bottom of the callee's frame rather than
++ * adjacent to the caller's stack pointer, so FP unwinding only yields a lower
++ * bound on the caller's SP.
++ *
++ * Return: Always false on arm64.
++ */
++static inline bool unwind_user_fp_sets_sp(void)
++{
++	return false;
++}
++
++#define unwind_user_fp_sets_sp unwind_user_fp_sets_sp
++
++/**
++ * unwind_user_link_register() - Fetch the user link register from @regs
++ * @regs: User-mode register state.
++ * @ra: Output link register value (r14 for AArch32 compat, x30 for AArch64).
++ *
++ * Return: Always true on arm64 because a link register is architecturally
++ * present in both AArch64 and AArch32 execution states.
++ */
++static inline bool unwind_user_link_register(struct pt_regs *regs,
++					     unsigned long *ra)
++{
++	if (compat_user_mode(regs))
++		*ra = regs->compat_lr;
++	else
++		*ra = procedure_link_pointer(regs);
++	return true;
++}
++
++#define unwind_user_link_register unwind_user_link_register
++
++/**
++ * unwind_user_strip_pac() - Normalize user return address on arm64
++ * @ip: Recovered user return address.
++ * @ra_signed: Whether CFI marked the return address as PAC-signed (unused;
++ *             arm64 strips user instruction PAC bits unconditionally via the
++ *             task's configured pointer authentication mask).
++ *
++ * Return: @ip with Thumb bit 0 cleared for AArch32 compat tasks, or @ip with
++ * user instruction PAC bits stripped for AArch64 tasks.
++ */
++static inline unsigned long unwind_user_strip_pac(unsigned long ip,
++						  bool ra_signed)
++{
++	if (IS_ENABLED(CONFIG_COMPAT) &&
++	    compat_user_mode(task_pt_regs(current)))
++		return ip & ~1UL;
++	return ptrauth_strip_user_insn_pac(ip);
++}
++
++#define unwind_user_strip_pac unwind_user_strip_pac
++
++/**
++ * unwind_user_cfi_arch() - Populate AArch64/AArch32 DWARF register numbers
++ * @ws: User word size in bytes (8 for AArch64, 4 for AArch32 compat).
 + * @arch: Output DWARF CFI architecture descriptor.
 + *
 + * Return: true if @ws is 4 or 8, false otherwise.
@@ -157,23 +267,26 @@ index 165f5e250168..e803b131702e 100644
 +	if (ws == 8) {
 +		*arch = (struct dwarf_cfi_arch){
 +			.ws	= 8,
-+			.sp_reg	= 7,	/* %rsp */
-+			.fp_reg	= 6,	/* %rbp */
-+			.ra_reg	= 16,	/* %rip */
++			.sp_reg	= 31,	/* sp */
++			.fp_reg	= 29,	/* x29 */
++			.ra_reg	= 30,	/* x30 (lr) */
 +		};
 +		return true;
 +	}
 +	if (ws == 4) {
 +		*arch = (struct dwarf_cfi_arch){
 +			.ws	= 4,
-+			.sp_reg	= 4,	/* %esp */
-+			.fp_reg	= 5,	/* %ebp */
-+			.ra_reg	= 8,	/* %eip */
++			.sp_reg	= 13,	/* r13 (sp) */
++			.fp_reg	= 11,	/* r11 (fp) */
++			.ra_reg	= 14,	/* r14 (lr) */
 +		};
 +		return true;
 +	}
 +	return false;
 +}
++
++bool unwind_user_sigreturn(struct unwind_user_state *state);
++#define unwind_user_sigreturn unwind_user_sigreturn
 +
 +#ifdef CONFIG_HAVE_UNWIND_USER_CFI
 +int unwind_user_cfi_plt_frame(struct unwind_user_state *state,
@@ -182,53 +295,295 @@ index 165f5e250168..e803b131702e 100644
 +#define unwind_user_cfi_plt_frame unwind_user_cfi_plt_frame
 +#endif
 +
- #endif /* CONFIG_UNWIND_USER */
- 
- #ifdef CONFIG_HAVE_UNWIND_USER_FP
-diff --git a/arch/x86/kernel/stacktrace.c b/arch/x86/kernel/stacktrace.c
-index 9412ac4ddf46..0e3acbf218e8 100644
---- a/arch/x86/kernel/stacktrace.c
-+++ b/arch/x86/kernel/stacktrace.c
-@@ -9,6 +9,8 @@
- #include <linux/stacktrace.h>
- #include <linux/export.h>
- #include <linux/uaccess.h>
-+#include <linux/unaligned.h>
++#endif /* CONFIG_UNWIND_USER */
++
++#ifdef CONFIG_HAVE_UNWIND_USER_FP
++
++/*
++ * AArch64 PCS stores {fp, lr} at [fp, fp + 16), while 32-bit AArch32 compat
++ * APCS stores struct compat_frame_tail {fp, sp, lr} at [compat_fp - 12, compat_fp).
++ */
++#define ARCH_INIT_USER_FP_FRAME(ws)			\
++	.cfa_rule	= UNWIND_USER_CFA_FP,		\
++	.cfa_off	= (ws) == 8 ? 2 * (ws) : 0,	\
++	.sp_rule	= UNWIND_USER_REG_SAME,		\
++	.ra_rule	= UNWIND_USER_REG_OFFSET,	\
++	.ra_off		= -1 * (ws),			\
++	.fp_rule	= UNWIND_USER_REG_OFFSET,	\
++	.fp_off		= (ws) == 8 ? -2 * (ws) : -3 * (ws),
++
++#endif /* CONFIG_HAVE_UNWIND_USER_FP */
++
++#endif /* __ASM_ARM64_UNWIND_USER_H */
+diff --git a/arch/arm64/kernel/signal.c b/arch/arm64/kernel/signal.c
+index 80398ac83c3b..9e823125aa7a 100644
+--- a/arch/arm64/kernel/signal.c
++++ b/arch/arm64/kernel/signal.c
+@@ -21,6 +21,7 @@
+ #include <linux/rseq.h>
+ #include <linux/syscalls.h>
+ #include <linux/pkeys.h>
 +#include <linux/unwind_user.h>
- #include <asm/stacktrace.h>
- #include <asm/unwind.h>
  
-@@ -127,3 +129,126 @@ void arch_stack_walk_user(stack_trace_consume_fn consume_entry, void *cookie,
- 	}
+ #include <asm/daifflags.h>
+ #include <asm/debug-monitors.h>
+@@ -1705,6 +1706,67 @@ void __init minsigstksz_setup(void)
+ 		16; /* max alignment padding */
  }
  
++#ifdef CONFIG_UNWIND_USER
++/**
++ * unwind_user_sigreturn() - Unwind an AArch64 vDSO rt_sigreturn signal frame
++ * @state: Current user unwind state.
++ *
++ * __kernel_rt_sigreturn intentionally omits .eh_frame directives in the arm64
++ * vDSO so libgcc uses its sigcontext fallback path, and the synthetic
++ * user->next_frame FP record skips the interrupted PC. Recover the interrupted
++ * PC, SP, x29, and x30 directly from &rt_sigframe.uc.uc_mcontext so leaf
++ * functions, -fomit-frame-pointer code, and alternate signal stacks unwind
++ * accurately.
++ *
++ * Return: true if @state was at __kernel_rt_sigreturn and advanced to the
++ * interrupted user context, false otherwise.
++ */
++bool unwind_user_sigreturn(struct unwind_user_state *state)
++{
++	struct mm_struct *mm = current->mm;
++	struct rt_sigframe __user *sf;
++	unsigned long sigtramp;
++	void *vdso;
++	u64 fp_lr[2], sp_pc[2];
++
++	if (!mm || state->ws != 8 || !state->sp_valid)
++		return false;
++
++	vdso = READ_ONCE(mm->context.vdso);
++	if (!vdso)
++		return false;
++
++	sigtramp = (unsigned long)VDSO_SYMBOL(vdso, sigtramp);
++	if (state->ip != sigtramp &&
++	    !((state->topmost || state->signal) && state->ip == sigtramp + 4))
++		return false;
++
++	if (state->sp & 0xfUL)
++		return false;
++
++	sf = (struct rt_sigframe __user *)state->sp;
++	if (!access_ok(sf, sizeof(*sf)))
++		return false;
++	if (copy_from_user(fp_lr, &sf->uc.uc_mcontext.regs[29], sizeof(fp_lr)) ||
++	    copy_from_user(sp_pc, &sf->uc.uc_mcontext.sp, sizeof(sp_pc)))
++		return false;
++
++	sp_pc[1] = ptrauth_strip_user_insn_pac(sp_pc[1]);
++	if ((sp_pc[0] & 7ULL) || !sp_pc[1])
++		return false;
++
++	state->fp = fp_lr[0];
++	state->ra = ptrauth_strip_user_insn_pac(fp_lr[1]);
++	state->sp = sp_pc[0];
++	state->ip = sp_pc[1];
++	state->ra_valid = true;
++	state->sp_valid = true;
++	state->signal = true;
++	state->topmost = false;
++	return true;
++}
++#endif
++
+ /*
+  * Compile-time assertions for siginfo_t offsets. Check NSIG* as well, as
+  * changes likely come with new fields that should be added below.
+diff --git a/arch/arm64/kernel/stacktrace.c b/arch/arm64/kernel/stacktrace.c
+index 3ebcf8c53fb0..a85a12ba7104 100644
+--- a/arch/arm64/kernel/stacktrace.c
++++ b/arch/arm64/kernel/stacktrace.c
+@@ -14,6 +14,8 @@
+ #include <linux/sched/debug.h>
+ #include <linux/sched/task_stack.h>
+ #include <linux/stacktrace.h>
++#include <linux/uaccess.h>
++#include <linux/unwind_user.h>
+ 
+ #include <asm/efi.h>
+ #include <asm/irq.h>
+@@ -619,3 +621,194 @@ void arch_stack_walk_user(stack_trace_consume_fn consume_entry, void *cookie,
+ #endif
+ 	}
+ }
++
 +#if defined(CONFIG_UNWIND_USER) && defined(CONFIG_HAVE_UNWIND_USER_CFI)
-+static bool x86_plt_is_jmp_got(const u8 *p, bool is_64)
++#define A64_INSN_BTI_C		0xd503245fU
++#define A64_INSN_AUTIA1716	0xd503219fU
++#define A64_INSN_STP_X16_X30	0xa9bf7bf0U
++#define A64_INSN_BR_X17		0xd61f0220U
++
++static int arm64_plt_frame_64(struct unwind_user_state *state,
++			      unsigned long vma_start, unsigned long vma_end,
++			      struct unwind_user_frame *out_frame)
 +{
-+	return p[0] == 0xff && (p[1] == 0x25 || (!is_64 && p[1] == 0xa3));
++	unsigned long before = min_t(unsigned long, (state->ip - vma_start) / 4, 5);
++	unsigned long after = min_t(unsigned long, (vma_end - state->ip) / 4, 7);
++	unsigned int n = before + after, ip_idx = before, i, k;
++	__le32 raw[12];
++	u32 insns[12];
++
++	if (!after || n < 4)
++		return -ENOENT;
++
++	if (copy_from_user(raw, (const void __user *)(state->ip - before * 4),
++			   n * sizeof(raw[0])))
++		return -ENOENT;
++
++	for (i = 0; i < n; i++)
++		insns[i] = le32_to_cpu(raw[i]);
++
++	for (k = 0; k + 3 < n; k++) {
++		unsigned int start, end;
++		bool is_plt0;
++
++		/* adrp x16, #page; ldr x17, [x16, #off]; add x16, x16, #off */
++		if ((insns[k] & 0x9f00001fU) != 0x90000010U ||
++		    (insns[k + 1] & 0xffc003ffU) != 0xf9400211U ||
++		    (insns[k + 2] & 0xffc003ffU) != 0x91000210U)
++			continue;
++		if ((((insns[k + 1] >> 10) & 0xfffU) << 3) !=
++		    ((insns[k + 2] >> 10) & 0xfffU))
++			continue;
++
++		if (insns[k + 3] == A64_INSN_BR_X17)
++			end = k + 3;
++		else if (k + 4 < n && insns[k + 3] == A64_INSN_AUTIA1716 &&
++			 insns[k + 4] == A64_INSN_BR_X17)
++			end = k + 4;
++		else
++			continue;
++
++		is_plt0 = k > 0 && insns[k - 1] == A64_INSN_STP_X16_X30;
++		if (is_plt0)
++			start = (k >= 2 && insns[k - 2] == A64_INSN_BTI_C) ?
++				k - 2 : k - 1;
++		else
++			start = (k > 0 && insns[k - 1] == A64_INSN_BTI_C) ?
++				k - 1 : k;
++
++		if (ip_idx < start || ip_idx > end)
++			continue;
++
++		if (is_plt0 && ip_idx >= k) {
++			*out_frame = (struct unwind_user_frame){
++				.cfa_rule	= UNWIND_USER_CFA_SP,
++				.cfa_off	= 16,
++				.sp_rule	= UNWIND_USER_REG_SAME,
++				.ra_rule	= UNWIND_USER_REG_OFFSET,
++				.ra_off		= -8,
++				.fp_rule	= UNWIND_USER_REG_SAME,
++			};
++		} else {
++			*out_frame = (struct unwind_user_frame){
++				.cfa_rule	= UNWIND_USER_CFA_SP,
++				.cfa_off	= 0,
++				.sp_rule	= UNWIND_USER_REG_SAME,
++				.ra_rule	= UNWIND_USER_REG_SAME,
++				.fp_rule	= UNWIND_USER_REG_SAME,
++			};
++		}
++		return 0;
++	}
++
++	return -ENOENT;
 +}
 +
-+static bool x86_plt_is_endbr(const u8 *p, bool is_64)
++#ifdef CONFIG_COMPAT
++static int arm64_plt_frame_32(struct unwind_user_state *state,
++			      unsigned long vma_start, unsigned long vma_end,
++			      struct unwind_user_frame *out_frame)
 +{
-+	return p[0] == 0xf3 && p[1] == 0x0f && p[2] == 0x1e &&
-+	       p[3] == (is_64 ? 0xfa : 0xfb);
-+}
++	unsigned long before, after;
++	unsigned int n, ip_idx, i, k;
++	__le32 raw[7];
++	u32 insns[7];
 +
-+static bool x86_plt_is_pad(u8 b)
-+{
-+	return b == 0x66 || b == 0x90 || b == 0x0f || b == 0xcc;
++	if (state->topmost && compat_thumb_mode(task_pt_regs(current)))
++		return -ENOENT;
++
++	before = min_t(unsigned long, (state->ip - vma_start) / 4, 3);
++	after = min_t(unsigned long, (vma_end - state->ip) / 4, 4);
++	n = before + after;
++	ip_idx = before;
++	if (!after || n < 3)
++		return -ENOENT;
++
++	if (copy_from_user(raw, (const void __user *)(state->ip - before * 4),
++			   n * sizeof(raw[0])))
++		return -ENOENT;
++
++	for (i = 0; i < n; i++)
++		insns[i] = le32_to_cpu(raw[i]);
++
++	/* .plt0: str lr, [sp, #-4]!; add lr, pc, #; add lr, lr, #; ldr pc, [lr, #]! */
++	for (k = 0; k + 3 < n; k++) {
++		if (ip_idx < k || ip_idx > k + 3)
++			continue;
++		if (insns[k] != 0xe52de004U ||
++		    (insns[k + 1] & 0xfffff000U) != 0xe28fe000U ||
++		    (insns[k + 2] & 0xfffff000U) != 0xe28ee000U ||
++		    (insns[k + 3] & 0xfffff000U) != 0xe5bef000U)
++			continue;
++
++		*out_frame = (struct unwind_user_frame){
++			.cfa_rule	= UNWIND_USER_CFA_SP,
++			.cfa_off	= ip_idx > k ? 4 : 0,
++			.sp_rule	= UNWIND_USER_REG_SAME,
++			.ra_rule	= ip_idx > k ? UNWIND_USER_REG_OFFSET :
++						       UNWIND_USER_REG_SAME,
++			.ra_off		= ip_idx > k ? -4 : 0,
++			.fp_rule	= UNWIND_USER_REG_SAME,
++		};
++		return 0;
++	}
++
++	/* .plt: add r12, pc, #; add r12, r12, #; ldr pc, [r12, #]! */
++	for (k = 0; k + 2 < n; k++) {
++		if (ip_idx < k || ip_idx > k + 2)
++			continue;
++		if ((insns[k] & 0xfffff000U) != 0xe28fc000U ||
++		    (insns[k + 1] & 0xfffff000U) != 0xe28cc000U ||
++		    (insns[k + 2] & 0xfffff000U) != 0xe5bcf000U)
++			continue;
++
++		*out_frame = (struct unwind_user_frame){
++			.cfa_rule	= UNWIND_USER_CFA_SP,
++			.cfa_off	= 0,
++			.sp_rule	= UNWIND_USER_REG_SAME,
++			.ra_rule	= UNWIND_USER_REG_SAME,
++			.fp_rule	= UNWIND_USER_REG_SAME,
++		};
++		return 0;
++	}
++
++	return -ENOENT;
 +}
++#else
++static int arm64_plt_frame_32(struct unwind_user_state *state,
++			      unsigned long vma_start, unsigned long vma_end,
++			      struct unwind_user_frame *out_frame)
++{
++	return -ENOENT;
++}
++#endif
 +
 +/**
-+ * unwind_user_cfi_plt_frame() - Match x86/x86-64 PLT stubs lacking CFI FDEs
++ * unwind_user_cfi_plt_frame() - Match AArch64/AArch32 PLT stubs lacking CFI
 + * @state: Current user unwind state (topmost or signal-interrupted).
 + * @vma_start: Start address of the executable ELF VMA containing @state->ip.
 + * @vma_end: End address (exclusive) of the executable ELF VMA.
 + * @out_frame: Output frame recovery rule for unwind_user_next_common().
 + *
-+ * Recognizes canonical 64-bit and 32-bit .plt0, lazy .plt, CET/IBT .plt and
-+ * .plt.sec, and .plt.got stubs emitted by linkers such as ld.lld without
-+ * synthesized .eh_frame FDEs.
++ * Recognizes canonical AArch64 .plt0 / .plt stubs (including BTI and PAC-PLT
++ * variants) and AArch32 compat ARM .plt0 / .plt stubs emitted without
++ * .eh_frame FDEs by linkers such as ld.lld.
 + *
 + * Return: 0 on match, or -ENOENT if @state->ip is not a recognized PLT stub.
 + */
@@ -236,95 +591,31 @@ index 9412ac4ddf46..0e3acbf218e8 100644
 +			      unsigned long vma_start, unsigned long vma_end,
 +			      struct unwind_user_frame *out_frame)
 +{
-+	unsigned long base;
-+	unsigned int ws = state->ws;
-+	unsigned int off;
-+	bool is_64;
-+	s32 cfa_off = 0;
-+	u8 code[16];
-+
-+	if (!state->sp_valid || (ws != 8 && ws != 4) ||
-+	    state->ip < vma_start || state->ip >= vma_end)
++	if (!state->sp_valid || state->ip < vma_start ||
++	    state->ip >= vma_end || (state->ip & 3))
 +		return -ENOENT;
 +
-+	base = ALIGN_DOWN(state->ip, 16);
-+	if (base < vma_start || vma_end - base < sizeof(code))
-+		return -ENOENT;
++	if (state->ws == 8)
++		return arm64_plt_frame_64(state, vma_start, vma_end, out_frame);
++	if (state->ws == 4)
++		return arm64_plt_frame_32(state, vma_start, vma_end, out_frame);
 +
-+	if (copy_from_user(code, (const void __user *)base, sizeof(code)))
-+		return -ENOENT;
-+
-+	off = state->ip - base;
-+	is_64 = (ws == 8);
-+
-+	/*
-+	 * .plt0: pushq GOT+8(%rip); jmpq *GOT+16(%rip) (64-bit / non-PIC 32-bit)
-+	 * or pushl 4(%ebx); jmpl *8(%ebx) (PIC 32-bit).
-+	 */
-+	if ((code[0] == 0xff && code[1] == 0x35 &&
-+	     code[6] == 0xff && code[7] == 0x25 &&
-+	     get_unaligned_le32(&code[8]) ==
-+	     get_unaligned_le32(&code[2]) + (is_64 ? 2U : 4U)) ||
-+	    (!is_64 && code[0] == 0xff && code[1] == 0xb3 &&
-+	     get_unaligned_le32(&code[2]) == 4U &&
-+	     code[6] == 0xff && code[7] == 0xa3 &&
-+	     get_unaligned_le32(&code[8]) == 8U)) {
-+		if (off == 0)
-+			cfa_off = 2 * ws;
-+		else if (off == 6)
-+			cfa_off = 3 * ws;
-+		else
-+			return -ENOENT;
-+	} else if (x86_plt_is_jmp_got(&code[0], is_64) &&
-+		   code[6] == 0x68 && code[11] == 0xe9 &&
-+		   (s32)get_unaligned_le32(&code[12]) < 0) {
-+		/* Standard lazy .plt: jmp *got; push $idx; jmp .plt0 */
-+		if (off == 0 || off == 6)
-+			cfa_off = ws;
-+		else if (off == 11)
-+			cfa_off = 2 * ws;
-+		else
-+			return -ENOENT;
-+	} else if (x86_plt_is_endbr(&code[0], is_64) &&
-+		   code[4] == 0x68 && code[9] == 0xe9 &&
-+		   (s32)get_unaligned_le32(&code[10]) < 0) {
-+		/* CET/IBT lazy .plt: endbr; push $idx; jmp .plt0 */
-+		if (off == 0 || off == 4)
-+			cfa_off = ws;
-+		else if (off == 9)
-+			cfa_off = 2 * ws;
-+		else
-+			return -ENOENT;
-+	} else if (x86_plt_is_endbr(&code[0], is_64) &&
-+		   x86_plt_is_jmp_got(&code[4], is_64)) {
-+		/* CET/IBT .plt.sec or .plt.got: endbr; jmp *got */
-+		if (off == 0 || off == 4)
-+			cfa_off = ws;
-+		else
-+			return -ENOENT;
-+	} else {
-+		/* Non-CET 8-byte aligned .plt.got: jmp *got + NOP/INT3 pad */
-+		unsigned int half = off & 8;
-+		const u8 *p = code + half;
-+
-+		if (off != half || !x86_plt_is_jmp_got(p, is_64) ||
-+		    !x86_plt_is_pad(p[6]))
-+			return -ENOENT;
-+		cfa_off = ws;
-+	}
-+
-+	*out_frame = (struct unwind_user_frame){
-+		.cfa_rule	= UNWIND_USER_CFA_SP,
-+		.cfa_off	= cfa_off,
-+		.sp_rule	= UNWIND_USER_REG_SAME,
-+		.ra_rule	= UNWIND_USER_REG_OFFSET,
-+		.ra_off		= -(s32)ws,
-+		.fp_rule	= UNWIND_USER_REG_SAME,
-+	};
-+	return 0;
++	return -ENOENT;
 +}
 +#endif /* CONFIG_UNWIND_USER && CONFIG_HAVE_UNWIND_USER_CFI */
-+
+diff --git a/arch/arm64/kernel/vdso.c b/arch/arm64/kernel/vdso.c
+index 50596dab23f9..18e9e9d82b13 100644
+--- a/arch/arm64/kernel/vdso.c
++++ b/arch/arm64/kernel/vdso.c
+@@ -59,7 +59,7 @@ static struct vdso_abi_info vdso_info[] __ro_after_init = {
+ static int vdso_mremap(const struct vm_special_mapping *sm,
+ 		struct vm_area_struct *new_vma)
+ {
+-	current->mm->context.vdso = (void *)new_vma->vm_start;
++	WRITE_ONCE(current->mm->context.vdso, (void *)new_vma->vm_start);
+ 
+ 	return 0;
+ }
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
