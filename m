@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797206669;
-	b=ZOmp/U7SEyFU/BG6x9eRHhCZ+NSiQmPkPv5UX/8QquOpgZocx+rJD4OtorLvgH4f+vow
-	 xAqXfzbR1a1OLcS8rc86t/mJsTBFuCoBWlfuD3WAGFFLGkOCDZDMAt4/+HY7iHOHamtZt
-	 IjIdCs0vjxwyoib1Au11Nj4QFYqcRgz9iM12QjWFvmlrHzBd+tinyosyRBkypIW65XR5q
-	 GbbT6H54WzDbyzFkBlJwVHqJs1slSwk2Mw753fmuz85hKhW6hIbTQGQTaZx7+MnbMDQMv
-	 s024MqRthBwf8TX2iXvyJ8kexEOjGHXbOhG/TxkgSu9DhyBviY0rQ+5Nv+0mo4w0iaA==
+	t=1797206675;
+	b=cGNKsqnFbOx6GpedjxYSqWKrt6ImbfXUhIn6bAKeeIExgdtclZnJ9eD3Kcja0ykva9xY
+	 97wku4JCpY3iom3QZBccVs/HlYPqGd12KvpTDgzYToCvr1hTXSSHDAGCNhuRIXYpn7256
+	 85fp0+5f2RvwyaPwEXrytTR7ScayXcn7aT1Zi7Swd+QEn+o+3ADl5oGvV/5o4lsqgrdnf
+	 oGJGLkKpPE8ZFaKNIJ/vXTR2VSa7axU/rSIJZ+34331v0+HDnrFtDhmooEYMNNYo9EfgS
+	 L5SdNlShywbzcPfPDxjONrpacsyC1B9f0Hl+QUmDZxF4qVpDcm0wwiT+wh/XF+3in1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797206669;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797206675;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=162Stc/T/khupMnIU8DVz/98fdaF+lG8AcRiq+iT24E=;
-	b=aprX3g+Ng4WXiLKKtSgwZa/tCBVpL9eT7fAbLuFED4p7yHPGFGFopwjJLz9fyTpgdRsx
-	 ZnE5Y2Feg+Lc3SjUQcmSlTHPQnYp8u6nYJYWoJoOv/DjXTcW1j8MXPs9T1uEjyG5P6xDl
-	 f71gkcRPQRdqb2ORqpkcoxn4YozRPw8l6aiLyrdbc2DyW6HKfXtmzlxlg1KbyVdpK9rVr
-	 Dunmg+L++OgCnaoN55fBxZB0vJj3xbASA4CKsqqpRuJ9fvj3xbgzMAlx55IK7w77cNf+z
-	 bC3G4Vpvx5sH6RMERP1P6xmeMs4VeYukKJEoVlJRGJLQFljJVz/M3eay0Y5ugOvPGZQ==
+	bh=VEyXgaNm4GDTL6SZWivS4DMSvucSgTxHRJi6is1RvFU=;
+	b=JfaoFJrX2JAbzYe4a18D/EdqVs8UhyYo8YVPS0QM1WkkeVjYjbAKfGftmvzbJEGP9XII
+	 vcyf6AYjcILb5Ebem6TwE3nGBNBLN4bR1oyJlO0EHrseZ89n9Cv+353WZ3vBz6eMsNChm
+	 9TKdPDh5ppqFF6Dv+9dwUFh12PoagADATthsjws8y7v1xGBkccNfoUNWpPYJa7JoMGZhM
+	 HAWLQjPGSiyb74ODEm/1XQ5XAEt2kg5W3yihLvr+XCJWlbX821n/IhPv4wKJcqsh+/X3W
+	 ozrVQxty32AdmMIMxcObE0zHKioOaUUDazld+3NvOCzLGuYllcpDseBSZhFjaK7h5bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvVd2APv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EkKzR5Ao;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F0B3606A33A;
-	Mon, 14 Dec 2026 00:04:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 654B4606A338;
+	Mon, 14 Dec 2026 00:04:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvVd2APv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11AEE1F01563;
-	Mon, 14 Dec 2026 00:04:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EkKzR5Ao
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43CCD1F01564;
+	Mon, 14 Dec 2026 00:04:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797206669;
-	bh=162Stc/T/khupMnIU8DVz/98fdaF+lG8AcRiq+iT24E=;
+	s=k20260515; t=1797206675;
+	bh=VEyXgaNm4GDTL6SZWivS4DMSvucSgTxHRJi6is1RvFU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TvVd2APvlNjhKFoGwxQ/c+BQNSjq9ehWb+iC46hCuuvm0Cqwknt1xP18lGZsHBdMM
-	 526Bmr0n8p2e146FDnTKfW+ezt06CdV82a6Rn5ZzZR3ef16F4vqz0jI9pijKH6dygZ
-	 KNyTPbfWtFV9w9dJM/WKLS4M7a6a+/7AMPHWeOenPQ7HZIkCwif+s2Of+3Lav83hY8
-	 71CXrTKvfRqVECecciIZ3j4OKp1Jt0TlabiamHMDGlcuaDylJ2is0CG0VhpWDML2pI
-	 u2PYclfIAaPCp2CIr9BkyMznrEzQ1nXpHPKcyFTHtoMEgrmX99T5ijCdashD0bGTuP
-	 7rXl28Zt9aKbg==
+	b=EkKzR5AoEO6M1ccbQZ+uAdXC48wEZedwcX2D1Cvjiq/s3X8tPJDu4m9DbG7bX8hDA
+	 eALf2eq3lQe4ywmo6gjkdLaKE68ocwsUcTHW6AhEPKzwnS/PY4cOA1sxq3p/w/Nroi
+	 DIREi+KoTnCW9WzowFV6u8LGW8z0hledlkANxD2m7GzD1OB6h81yv75YpF9RyRwbmP
+	 7kWrKzbkjOGyRLMai6LvaNOAZQa5S6P1QzMpSflOhz3gqrnDXawx2ZPUvkc+RTYdSP
+	 qe2F1vRf0U4hX8ZpArr7h58dF3+/NWuitE90QtUzSrBqg528P7EGQMX0AYiOF7Jkai
+	 pt0YHmUM4mxzA==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v4 03/26] perf dso: Save errno before pr_debug() in do_open()
-Date: Sun, 13 Dec 2026 16:03:57 -0800
-Message-ID: <20261214000421.407395-4-namhyung@kernel.org>
+Subject: [PATCH v4 06/26] perf auxtrace: Use dso__data_size() in addr_filter__entire_dso()
+Date: Sun, 13 Dec 2026 16:04:00 -0800
+Message-ID: <20261214000421.407395-7-namhyung@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261214000421.407395-1-namhyung@kernel.org>
 References: <20261214000421.407395-1-namhyung@kernel.org>
@@ -67,37 +67,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In do_open(), pr_debug() can call stdio, time, or UI helpers that modify
-errno when verbose logging is active.  Save errno right after open()
-fails before calling pr_debug(), so the EMFILE retry check is not
-affected by debug logging.
+Use dso__data_size() instead of calling dso__data_file_size() and
+reading dso__data(dso)->file_size directly.
 
-Fixes: a08cae03f430 ("perf tools: Allow to close dso fd in case of open failure")
+Tested-by: Alireza Haghdoost <haghdoost@uber.com>
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
 ---
- tools/perf/util/dso.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ tools/perf/util/auxtrace.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index c9e946d0061f8466..1c96aee0dbdf8ea7 100644
---- a/tools/perf/util/dso.c
-+++ b/tools/perf/util/dso.c
-@@ -553,12 +553,14 @@ static int do_open(char *name) __must_hold(&dso__data_open_lock)
+diff --git a/tools/perf/util/auxtrace.c b/tools/perf/util/auxtrace.c
+index 1a69a102db6cb4c5..a5d87ff05c065db7 100644
+--- a/tools/perf/util/auxtrace.c
++++ b/tools/perf/util/auxtrace.c
+@@ -2962,14 +2962,16 @@ static int find_dso_sym(struct dso *dso, const char *sym_name, u64 *start,
+ 
+ static int addr_filter__entire_dso(struct addr_filter *filt, struct dso *dso)
  {
- 	do {
- 		int fd = open(name, O_RDONLY|O_CLOEXEC);
-+		int err;
+-	if (dso__data_file_size(dso, NULL)) {
++	off_t size = dso__data_size(dso, NULL);
++
++	if (size < 0) {
+ 		pr_err("Failed to determine filter for %s\nCannot determine file size.\n",
+ 		       filt->filename);
+ 		return -EINVAL;
+ 	}
  
- 		if (fd >= 0)
- 			return fd;
+ 	filt->addr = 0;
+-	filt->size = dso__data(dso)->file_size;
++	filt->size = size;
  
-+		err = errno;
- 		pr_debug("dso open failed: %m\n");
--		if (!dso__data_open_cnt || errno != EMFILE)
-+		if (!dso__data_open_cnt || err != EMFILE)
- 			break;
- 
- 		close_first_dso();
+ 	return 0;
+ }
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
