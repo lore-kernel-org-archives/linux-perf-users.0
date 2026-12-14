@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234816;
-	b=ZnWEJov8srVFHiqPLz7SvV95oe0PtndURxN0eszqWFdK2UQgeZsxsyHPn4oqjBRQkqU3
-	 uKPYiszIY7idbntf5iN/jgij2kL7iQGUvnkpUfrKsADVKSM2Rnm7pVS2h+2RFtFVNYJHo
-	 Sj2kMJ1URrP/s91Spb2omm4MfXeKjZbgP03uxod6PGx1XzE6YNbljSEZLj5uTIt6c2Lzw
-	 ryRPMtShyepwFW5gGewW7BgrlQdpJg1GNTKLnrY1W+S89BTwdxHP6VDuIgeI0Gp+xEQXx
-	 ddEPTLQxZhFDjyB6sLOPVoRSJ6WqZ9rxgPL8TCTbk+zvxO6YW6VsCvYZFEMebibkPag==
+	t=1797235204;
+	b=ZBXubbT7A6rWiSxGkhIx/D3fhTSeZyR4ykZXdZX+FigCiZrVIhfjbRujZASNqf2aOriR
+	 sOYKn+ZhzNmtiSndaAkWYJ2BmrM2l1yiga9S76udDLea/N1XSUmwWSI/q1yslXKqkKMYG
+	 p3hdKECykpmQTdqHe9n8t4ups4autUoW97jpeLNtVWPjufinjQMSwAFX+BFAFJVRfhF2b
+	 KsXVHj3kzhD+m/XNW2yHuaCjW1tnUi/Sv+coipoAc5HTco6dO9C7Ce8FCk4RWSdplTIJZ
+	 MMuYL+gDEgfJf9JKyxFpzvuvSI208AOL9Pm3fYukzWup7FIs/QedFaiwQzxKW3sfFAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234816;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797235204;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=aPJ8KtXztHicLWsL9sPhVCfSPywZqFSFz1n4zHeBSBw=;
-	b=3P4j6qX3pwrsTEWEcnItHhhUVHzL0Y3kNE/TzGzrznFLlW72lyLjbgSlk3446B8i2dE0
-	 5g4lXX/19+Qn85c4iXv/fxL2j2eePnz1pN9kGB70zInGtPFfAZrATDibDV4NHkCv7mhL6
-	 oHv7o4qlvFeIcF9Xu8uTaRgbK5JkE/jKiHlTZagWI/PcU9pJo0UW9LUTUP3VSAYqSv8IT
-	 2ZxyfU+t7XeDOPH43IePNxq9r3mMK9Kiw6cKTPxb9vjMVM1WDq2RvCucWoQVemlb/wO43
-	 ORLi1iFCRQ0xJrilh2uYs77rUN1Ldu16JpzRBoLMnkINdTY447r48V6Nt9Wgh3W1Mxw==
+	bh=m2V2ahGdrtQQTKtFCmGLZqhBIGAtOf3eseU26z0x5/k=;
+	b=4JYcM2JP3MvVlSu1jQ4YC3TyQ9R0Q23am5QFx1JmCb07wWEA7V3wwLUKzSRjkeEWXc+A
+	 JRZ+nzasAva5yZ3ZFtg06+K8YVyEJ3urlRzKCVxCmpphRAkUxuA40UxUK8yiFl1vlela5
+	 Hl4TIDKtwRgDlLvOC7FI0344KmVMZ27rtQ5rTlLFZOBqlbbDSP8Eao/hg2UgGm2Lxkrpl
+	 pF7SBqoBp1ibeJdya40G8UDdqkxBIDV8mFFtfSVXJwReG0FtNYfuhOX35RFnYHhomv51t
+	 ouFojh7eTaoonsA5t86nfUM4tooo9SQ0B/hgMcwF/+2meze17M7EVdndwaOatxLeQPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JxihraHT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RufQ9N0M;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A1F2606A31D
-	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 07:53:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFE54606A32D
+	for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 08:00:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JxihraHT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFD241F00936;
-	Mon, 14 Dec 2026 07:53:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RufQ9N0M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4032C1F00936;
+	Mon, 14 Dec 2026 08:00:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797234816;
-	bh=aPJ8KtXztHicLWsL9sPhVCfSPywZqFSFz1n4zHeBSBw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JxihraHT+rrSKIPULsj3HU0+R7RbZYEXB4zmMIvnZwyRJgdG/Pfl1Yll9FAceYIVK
-	 Qk2VXsdg7kZF8YnYCEPYmvSts0XTpmCaIn3LS57oZV9fQcwEuFtK5KXIDBUwyOw6KZ
-	 nRK2LvpHAx2DhqHH9lSmfUuEEpDzU2Kh53G2XenU+hYErEdxw4BydS7WmRH6XFnY5D
-	 gFJqjZbjrX41L2fJHVhU8pIF0ovNsyXguNO5ucUJXDvXWPReC0CU9fo8Iv23CGs3Df
-	 tz/AYq3UUgoqY48EKxX4rG48mMTLzChdGCoU7ZAcERPZm4T6eerJShQ+jTjon0GoCM
-	 diigoi/bwnlHw==
-Message-ID: <sashiko-outbox-268036@kernel.org>
+	s=k20260515; t=1797235204;
+	bh=m2V2ahGdrtQQTKtFCmGLZqhBIGAtOf3eseU26z0x5/k=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=RufQ9N0MGCC+Gjzfi4nXp58S9xLM+j6hiwnf8Z6fqWTs/+PoPYFAhqDcU4R9v/bjw
+	 D2UI/aiJRBN3xLzYfSpTk7G/YjO6efOv/2M0ekJttywpyojXmrA1965JedWYxV+MY7
+	 5aHTgol680n6bIPheiIUV2sjE/uMeANwPWXAxmtenvniTH3EfbY192ix6XBg7kyquO
+	 wUVTumFQqP1fZmqGma63y1oNO/3g0h5eyLII52Q6FNPU4dZNnfoxpXZK3v4G/kHWtw
+	 rhzdascb+W0OBFLgB67g780QMJcBbFmzVmciiK2Y8j7c2+MbzXWHsyspOFmeeT+rzj
+	 fxdtYu0TwSJwA==
+Message-ID: <sashiko-outbox-268051@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] perf/core: Expedite the grace period that enables
- perf_sched_events
+Subject: Re: [PATCH 1/2] perf session: Unmap remaining file mappings on
+ reader exit
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qiliang Yuan" <qiliang.yuan@linux.dev>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261214-feat-perf-sched-events-expedited-v1-1-77080f702c9e@linux.dev>
-References: <20261214-feat-perf-sched-events-expedited-v1-1-77080f702c9e@linux.dev>
+To: dong.hd <sakamotopika@gmail.com>, linux-perf-users@vger.kernel.org
+In-Reply-To: <20261214074734.3343156-2-dong.hd@alibaba-inc.com>
+References: <20261214074734.3343156-1-dong.hd@alibaba-inc.com>
+ <20261214074734.3343156-2-dong.hd@alibaba-inc.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -60,35 +60,40 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 07:53:35 +0000
+Date: Mon, 14 Dec 2026 08:00:03 +0000
 
-> account_event() enables the perf_sched_events static key when the first
-> event that needs the context switch hooks is created, and waits for an
-> RCU grace period so that every CPU runs the hooks before the event is
-> installed. The key is disabled again one second after the last such
-> event is gone.
->=20
-> A perf_event_open() for a task issued after that idle second, as done
-> by every "perf stat <cmd>" run, therefore waits a full grace period of
-> several milliseconds, while an open with the key already enabled takes
-> microseconds.
->=20
-> Use synchronize_rcu_expedited(). The key is enabled at most once per
-> idle period, so the extra IPIs are rare.
->=20
-> Opening a task-clock event on the calling task and running "perf stat
-> -e task-clock true", 20 times each with 1.5 s gaps, on a 32 vCPU VM,
-> three rounds alternating both kernels (median of the round medians,
-> min-max in parentheses):
->=20
->   operation          before (ms)          after (ms)           change
->   perf_event_open()   4.68 (4.64-4.73)     0.76 (0.73-0.78)     -84%
->   perf stat true     41.96 (41.76-42.09)  35.45 (35.04-35.77)   -16%
->=20
-> Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] perf: missing Signed-off-by trailer in commit message
+--
 
-Sashiko has reviewed this patch and found no issues.
+commit 35a676fa6ed93257e9ba5337f38cd694d2129d82
+Author: dong.hd <sakamotopika@gmail.com>
+
+> perf session: Unmap remaining file mappings on reader exit
+>
+> When perf record switches output files, process_buildids() can read
+> the file being rotated. reader__mmap() unmaps a window when reusing its
+> slot, but reader__release_decomp() leaves the remaining windows mapped.
+> With build-ID scanning enabled, five SIGUSR2 switches left five old
+> perf.data files in the recorder's /proc/<pid>/maps.
+>
+> Since --buildid-mmap became the default, perf usually skips the scan.
+> To reproduce, record with --switch-output=3Dsignal --no-buildid-mmap
+> --no-no-buildid --no-buildid-cache and send SIGUSR2 to the recorder.
+>
+> Unmap the remaining windows at reader teardown, after event processing
+> and queue cleanup. Clear the session's cached single mapping before
+> unmapping. Use the same teardown on success and error for both file and
+> directory input.
+>
+> Closes: https://bugzilla.kernel.org/show_bug.cgi?id=3D216995
+
+[Severity: High]
+This commit message is missing a Signed-off-by: trailer, which is
+required to certify the Developer's Certificate of Origin before a patch
+can be applied to the kernel tree.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-feat-perf-=
-sched-events-expedited-v1-1-77080f702c9e@linux.dev?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214074734.3343=
+156-1-dong.hd@alibaba-inc.com?part=3D1
