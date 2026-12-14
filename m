@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797208418;
-	b=WOCnff5akuKywht1TNgDQFfITN8GOj6tfSgSUQeds73u8ubS7NaeT/YESxWVyPncY3+c
-	 O0M2IgqOr6VIKYdOLdF5SFrg1U1kXwvKv00WGvLmiuMJTQ42KuO/UmIxVo5uBNqDSH/7d
-	 5HivVJA7Kq9SS9+Yx/R/wZ9Vboav79tuzj4UluwNcY+aAj61fEs2vl0XBmBRvQm3x/qsY
-	 xieiriot4yIcp7GN+oyHVac4XZm+kwgd/U97iB0J86zWDiXaahI4HP4ahItFvQSmULTvQ
-	 75Xgc0NoHF1gI13WyMkdU0A8qnVeABQuN6fMaKBa4nYJZJxxOxBRs4XjQv3HeIJbBcg==
+	t=1797208424;
+	b=ttRB1vjdxblYv6ilvrhsFa91GvBduZa0yBlFhL9JQxinCaO71VdY4xv3K91Cpp5DlRRf
+	 m7CUDwzQg/HUyn3GBHmA+KCD0C48gVtfIFQPdKwpzYjsrqfO6EwSgQA0xURoskbxEtkOO
+	 HAA298IBsEIivMw6Sz5KG0OkKA1mwb4kFwTO4CUw2dfpULAMGq8jg8cxs3HM3CcJyfXAy
+	 UIdio2Fsw3dsYOfhztTUkCWgCNn7JYQMFlksW3SqIuhuLQ3EpAGrFh1BiVsJL3WtFBydG
+	 wE6blhzfBNYS3Vjf7JYPXCrgxLovhIeTg+xUCJe+3LqTHi8il03NQlreBggQf2q5APw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797208418;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797208424;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=U9Fs8H0nDfWENitsCPvKKJwmRuMFdbImCifAmo3N4Wo=;
-	b=AWom2OJQuExGFTte3SXj86AWrHnB8DxNCNVCJRQdB1HJ4FI1dOumR0dl5EX8YobU2gNF
-	 2+vQdIsJASq7N1rcGCfSi0h6EG3Q+Cdses/JMiqIXmSoo3nH9Z7lkVJy71lO74W7qcBYL
-	 qAyiWu2pp1E8OmE4ZeAj4JjW8PluIE2nlgog1REjOH9vfhRNhMe1Xs3aVuQVZsfyMbKmb
-	 eVmdwp4uoERJXTrXT16hhC9Kj+s7gBSy+spZQJ9LWK5WQHQRgm4W0ZLx3tDboevdywhTy
-	 4GHfIrLobU/C3uAD0XH/3EpvwQun7ewt7eVIEhFt/VS0RoaCbLNkPI4o5oA08rMVPpQ==
+	bh=nzysRBb/8IWn6MnTOBPb3rZ/fw0aJOlH8e1MjNTuFLA=;
+	b=KroR4Z/AnXFGRUkmeMd+x/s1dcAfItUtXfa/GSiCeuBNu6vxdMv+GmBPY2BpJMyi47Jf
+	 Tgz73AICGLl2JrpDI90IDNBVvzuwToAf5N18hLQEdKSDm9quEWq1wzTTjT6UbACVA+WJS
+	 GKEHoJYK+5QUYkKvXcVofPN3W0fZ7mor0Iz2ZuCXqf4NIxDG8ibHyWblDBxyQnrTm+OO0
+	 esEXwKfByaoZo7uqkFO8DIiiyLKBpU6K74tWPg+lmBG1d7d8lvBI6r8LUA1poxh/QHAth
+	 PkTxnemmxFou+1ag7iUDsFk/NkI8HBmlOX1PpwcIO3lG661EmZKPHvjErlxECotziQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7K+ef9n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PGioxSV1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E665606A31D;
-	Mon, 14 Dec 2026 00:33:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF204606A330;
+	Mon, 14 Dec 2026 00:33:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7K+ef9n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B08201F01565;
-	Mon, 14 Dec 2026 00:33:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PGioxSV1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 683521F00936;
+	Mon, 14 Dec 2026 00:33:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797208418;
-	bh=U9Fs8H0nDfWENitsCPvKKJwmRuMFdbImCifAmo3N4Wo=;
+	s=k20260515; t=1797208424;
+	bh=nzysRBb/8IWn6MnTOBPb3rZ/fw0aJOlH8e1MjNTuFLA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K7K+ef9ngaBczNEBhQdWQndsXvX6ZGd2Nb56YswGROddfVmyhdLL9e9gof3rxfn/C
-	 lrkzp0fWin1hCurheuCOybvNlTIqk9aRnpBE6BvjwoJOV/3GVUjHKChQJriGXtu/Hn
-	 ogu9NMQGadVi20kq+XcudV+Ley1L8x2c1bnhoj5134FG8atcpcZkLRKEJct2szawO4
-	 n4q79apmAgePV8D/KlwH7habliEH80nd8XDgtEAyJcVj9yd5r/8zH5VSzShRkwoHFK
-	 5xrGjUZn9R8LDf/aX6QVMlZo1bVomM8R5VLioYIN7E5paw/jo8FB/nPIOEjCA2Cpf3
-	 0O6T9Y706Nrdw==
+	b=PGioxSV1qsT2PXJPTceEsqrBCkXWOY2vnSAKSns9TXO1i+Pno9+xlLpqhs+fwZNma
+	 gCskKsHY2tVHqffDP2fJY7Pqcr7f5dUSHd+G3+0UKsTvx19aqy0Hj2yBLAay2gY3EO
+	 I3yirOgdNHVp1/kuWTRRkkaBb3j7kqxRzg85zDK/BOXJoQZvvFi77Ti5cwR2riadvo
+	 xg0evkDqp6eZHr4NvVL09idqQ17lUlb6ruVmmxsYWLFcfPCZBx7sf2G3sLqJKhDmpf
+	 tfsiaQNJONvVb5X6czLsOZezyG4OKDo2nKTsoOZib2/gShQ9Ngftj/39KV8n5qv1i1
+	 oLqFOuPnTGqlQ==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
 To: Namhyung Kim <namhyung@kernel.org>,
 	linux-perf-users@vger.kernel.org
@@ -54,9 +54,9 @@ Cc: Ingo Molnar <mingo@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	Thomas Richter <tmricht@linux.ibm.com>,
 	Arnaldo Carvalho de Melo <acme@redhat.com>
-Subject: [PATCH v2 4/5] perf tests: Clean up the data type profiling files on the early skips
-Date: Sun, 13 Dec 2026 21:33:04 -0300
-Message-ID: <20261214003305.17578-5-acme@kernel.org>
+Subject: [PATCH v2 5/5] perf test: Skip the data symbol test when recording is not permitted
+Date: Sun, 13 Dec 2026 21:33:05 -0300
+Message-ID: <20261214003305.17578-6-acme@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261214003305.17578-1-acme@kernel.org>
 References: <20261214003305.17578-1-acme@kernel.org>
@@ -71,44 +71,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-data_type_profiling.sh created perfdata/perfout with mktemp before the
-two 'exit 2' skip guards, so every skip on a PMU that can't record
-memory events leaked both files in /tmp. Move the mktemps below the
-guards: skips happen before any file exists, and the existing EXIT trap
-still reports unexpected exits the way it always did.
+The AMD branch records with '-C 0', which needs CPU event access
+denied to unprivileged users with kernel.perf_event_paranoid >= 1,
+and neither branch checked the record's exit status: check_result()
+then ran 'perf mem report' on an empty file and the test reported
+FAILED for an environment that simply cannot record.
 
-Fixes: eb27e1c885ea75c1 ("perf test: Skip perf data type profiling tests for s390")
-Cc: Ian Rogers <irogers@google.com>
-Cc: Namhyung Kim <namhyung@kernel.org>
-Cc: Thomas Richter <tmricht@linux.ibm.com>
+Probe with a trivial record using the same flags first, like
+data_type_profiling.sh, and exit 2 (skip) if it fails. If recording
+the workload itself fails, print the record's stderr and fail:
+perf record propagates the workload's exit status, so skipping on
+any record failure would mask a crashing workload. Also remove
+ERR_FILE in cleanup_files; it was created with mktemp on every run
+and never removed.
+
+Fixes: 60abedb8aa902b06 ("perf test: Introduce script for data symbol testing")
+Cc: Leo Yan <leo.yan@linaro.org>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 ---
- tools/perf/tests/shell/data_type_profiling.sh | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ tools/perf/tests/shell/test_data_symbol.sh | 26 +++++++++++++++++++---
+ 1 file changed, 23 insertions(+), 3 deletions(-)
 
-diff --git a/tools/perf/tests/shell/data_type_profiling.sh b/tools/perf/tests/shell/data_type_profiling.sh
-index 57203e0e5f857540..82ce5bf20cf16451 100755
---- a/tools/perf/tests/shell/data_type_profiling.sh
-+++ b/tools/perf/tests/shell/data_type_profiling.sh
-@@ -12,8 +12,6 @@ testtypes=("# data-type: struct Buf" "# data-type: struct buf" "# data-type: str
- testprogs=("perf test -w code_with_type" "perf test -w datasym" "perf test -w false_sharing")
+diff --git a/tools/perf/tests/shell/test_data_symbol.sh b/tools/perf/tests/shell/test_data_symbol.sh
+index 8d47f14a8802728f..f26a1ec864a1d76f 100755
+--- a/tools/perf/tests/shell/test_data_symbol.sh
++++ b/tools/perf/tests/shell/test_data_symbol.sh
+@@ -46,7 +46,7 @@ check_result() {
+ cleanup_files()
+ {
+ 	echo "Cleaning up files..."
+-	rm -f ${PERF_DATA}
++	rm -f ${PERF_DATA} ${ERR_FILE}
+ }
  
- err=0
--perfdata=$(mktemp /tmp/__perf_test.perf.data.XXXXX)
--perfout=$(mktemp /tmp/__perf_test.perf.out.XXXXX)
+ trap cleanup_files exit term int
+@@ -80,12 +80,32 @@ if (($is_amd >= 1)); then
+ 		fi
+ 	fi
  
- # Check for support of perf mem before trap handler
- perf mem record -o /dev/null -- true  2>&1 | \
-@@ -28,6 +26,9 @@ then
-   exit 2
++	# Probe with a trivial workload, with the same flags as the real
++	# record below: '-C 0' needs CPU event access, denied to
++	# unprivileged users with kernel.perf_event_paranoid >= 1. An
++	# environment that cannot record at all is a skip, not a failure
++	# of the symbol resolution; failing to record the workload
++	# itself, checked below, is a failure.
++	if ! perf mem record -o /dev/null -C 0 -- true 2>/dev/null
++	then
++		echo "Skip: cannot record memory events on this system"
++		exit 2
++	fi
++
+ 	# perf mem/c2c internally uses IBS PMU on AMD CPU which doesn't
+ 	# support user/kernel filtering and per-process monitoring on older
+ 	# kernels, spin program on specific CPU and test in per-CPU mode.
+-	perf mem record -vvv -o ${PERF_DATA} -C 0 -- taskset -c 0 $TEST_PROGRAM 2>"${ERR_FILE}"
++	perf mem record -vvv -o ${PERF_DATA} -C 0 -- taskset -c 0 $TEST_PROGRAM \
++		2>"${ERR_FILE}" || { cat "${ERR_FILE}" >&2; exit 1; }
+ else
+-	perf mem record -vvv --all-user -o ${PERF_DATA} -- $TEST_PROGRAM 2>"${ERR_FILE}"
++	if ! perf mem record --all-user -o /dev/null -- true 2>/dev/null
++	then
++		echo "Skip: cannot record memory events on this system"
++		exit 2
++	fi
++
++	perf mem record -vvv --all-user -o ${PERF_DATA} -- $TEST_PROGRAM \
++		2>"${ERR_FILE}" || { cat "${ERR_FILE}" >&2; exit 1; }
  fi
  
-+perfdata=$(mktemp /tmp/__perf_test.perf.data.XXXXX)
-+perfout=$(mktemp /tmp/__perf_test.perf.out.XXXXX)
-+
- cleanup() {
-   rm -rf "${perfdata}" "${perfout}"
-   rm -rf "${perfdata}".old
+ check_result
 -- 
 2.56.0
 
