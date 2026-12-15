@@ -1,99 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797373505;
-	b=1bgqt/s1lNEanB3fbLXniLRf8Pn7n7paKGU4U9v0oY7JxSvTBBuKij93GRoA4cVP3Ayd
-	 c680W8hDf1sZUHDJiA3WDB+SUa6q+hHgCX6M2jtxRlM7cK+80XimuxJLTnEyGZv4kerl1
-	 oGOE5KuUUjBEiUlkwMkt1Qjr6RnOVIC7WgIwwgSMWeCYqj1CrLPumfZsBuRYRJ+D3Aj4e
-	 zsr+m4qurXlNNXoW3cjEECJvO5WFc/2azHneMnWVx03mPa7U9ERGmVtZAwe9qcPekiONQ
-	 rmLpm/bo2Wyawrp1Pqhl5xPOriXz376F739DJb2QlD6Ea93Fd4DHduBniOhw2RdU0CQ==
+	t=1797374011;
+	b=43OYWyF4p1kExweXi6UQ0MDKjm55FdwOyJK26OcD46clbDj+A+dZJCpmSM9TArcB9l2/
+	 E19y1W+78kpbWjdnUEiLNojtyb+H4ddWO6jsHAd1eenhJA3owUt2P0mY09Lk9Baj9gYa3
+	 ZnKWXR82iumCCFjVz9Xk/CHv0YSR0dCHczkrQb5xB7DQy5YQhgBZPONyU5k1CnRppShV1
+	 g82x2YaAn3evbJef0eYcRu6HrsAtKRwFn1i3ckPFFLWq9Qxn8v2+pvVRoPrAC0ibLyc5O
+	 n1sjD6620HVrPorLKI9okwYSggWGAbxbYy4L+AfbyOVUEjiE3kkVsL1xNyqXQvYhgxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797373505;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374011;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:CC:Subject:User-Agent:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=RUaRQ79oFsP/T3OEdots6wlV65y1VN426iMbJ9VWPbo=;
-	b=eYACktmM0kvTNogQ/rb4LJpaE4JTWq99n5GAdoZw15ise0JU/YAQRbitR+4shy6wVqJm
-	 QTQxhvS2IM3VdG3fDuu2xe4jDvIIYEznC9j31NZpxhb9mi9Itn2Th81v/98XJbL1AdGeW
-	 wOnpdtZ4TD5Vy+6tB7jhRxSgSK4iAmdvHDU//PoeL/G2c2oLYN8/9z6pvOU4GCKfHD4Bu
-	 XV3eQAv1Q8/SKKCb3CrYBVaBxhlkIwS/MfX0/9XvYHE1chJtB+jyPzFj8qde8TB542cIy
-	 jiAkgzXDuhBcGulTIieo0X2pN+HFL9TJqHKV0GAZrj8fRqNeiLEirFXV2ptpxXg9BxA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=+GNrZmYEMO9Qn7Qfoq57UrQonitLkBxqCEg5QJWotGM=;
+	b=Nf3r7bet3HZiP+AsfpWyLM5jnPQBGoa5zmUe+kXWKbefn89VXIoGzGR96Kqi5oapm4Md
+	 qz8lPtXUzBr3jERJKAeQIlK/rkJrfBuxiyrinbxqmWxCJ1PoNgasuvzrBKo8qME2ItoX8
+	 OD5PUwenbKz0oUbygigod1tCWrTWu7QD5q5/iDvd5uMajIDZdX/uNihPJKuThierzVqVe
+	 xUInog1wV9k/q6RlvLwQqcOVGnjx3Q0aL98L17A7za7DXKjFW4ulFYu/FJTRuB8ej9tEt
+	 b5tVFqMteuBY6DKC3ajCJPBnMnKlxNQDY+Qk8eaItokF/x2ub2dbuTITNWBhERnDCiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ENSU07lF;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M7cpEKP8;
+	arc=none smtp.remote-ip=209.85.161.72
+Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAACA606A321
-	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 22:25:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAACA606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F0F2606A31F
+	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 22:33:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F0F2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ENSU07lF
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b589050416so1671769c88.0
-        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 14:25:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M7cpEKP8
+Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-6dd94f8fa25so1426746eaf.2
+        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 14:33:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797373504; x=1797978304; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id
-         :references:in-reply-to:user-agent:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=RUaRQ79oFsP/T3OEdots6wlV65y1VN426iMbJ9VWPbo=;
-        b=ENSU07lFYKWXMdFpdpGintl+nMXxtCyUwLUoBadvYHLTBH4cR4u+q2ga1WHC8ir99I
-         29Fps6Cw/tOurCO8B1piUB5CNQCRUGXwfdhloXp50CjDB/QNR6Bmm8MJz/t8R+vYQlYh
-         JERNXzh0p5ZY5jzmpAGe5+04bw5cbDkzLZrzJOiQ4v2xg3TBzGyV5BlvdPtlT65cWZUe
-         yIQTPdwtIfxv+N/F6rdLtmKBtL/29KGJhBV+2O+iaYPkqfv9t0STqRzwzLB/1BiYZxID
-         1twN9Rpb01xWyQkBfwt0x8F6jhXrsn+wTib/955KH1TuPelW6luh1RcSaIiAQjRkFeFs
-         E14w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797373504; x=1797978304;
-        h=content-transfer-encoding:content-type:mime-version:message-id
-         :references:in-reply-to:user-agent:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797374010; x=1797978810; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RUaRQ79oFsP/T3OEdots6wlV65y1VN426iMbJ9VWPbo=;
-        b=wIbp8faAVm4VTUtQD2hPiJrWSkb165LIVEkpeGGXjwG6P9VjC8RtKK4EYgBFNcwM8e
-         JTdQBH79XuFEaPrfqLuAQqtHCoEkcYXHNyfZ4wZEhHaw2YOiqZEDwhiDiXbFFANpSeGP
-         Jt+2RwTYG43rSRdoFlqwE4av3L2gMNFBWj4V69tUZ5JIBv+KtFQ0i3JGNk0dxGsIp9uU
-         g76Qcn9ZRKICvimiRpqLIcC5GXPJZdZpG1YRAbQCjEm73iQaWdE77423+sYuwMHSraTi
-         pXhIHrsPwcPgIvQzODnUjSZV66Syckkf7hhosIAqiUy0dEntRBgQrh5oAwXiXQV44aH3
-         RlPg==
-X-Forwarded-Encrypted: i=1; AL+hErF28sAqgfyoDkiVxxvKok56+3dREoK5gE2jsxuItPzaruTOeZhgIDbCyUt+RSsRzMVjd+REnUZXJkVFRVYrst8l@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNmPJJd7huRmgWIOE+9X6d4FBklBiQ29zNgLf84QAB/GkqlOgD
-	NAjSypVgnSVaZiHyNnpRL+XT3030OplcQOBn2Ru5NDs4r4HmPHFT1WfP
-X-Gm-Gg: AZFdTZdPNlpX//kj0Slv3z3MFHX7ceewdfEKrFSHusgGev4dPPhFXyLhh2xr9MVF10P
-	5eqYRW0S7H2bmaK5+zb7zEAobAY0bSHYzc0AoZO8qNqsjBdDePfXwcK1NWjx3fjRQpzAlCk/9MD
-	hZrMqbOQHeoRXnlpFGKXLhau1DvZnTZCQf68RgI6mbkz/EcHJ8FX8+QViQKf7Oz4mKVIqKIGBox
-	HO1yctpnj9JwuKVKykBX3hnRAfU33vdDTvmBkka7IjEny+w45/Q70giyoMeI6OmS5OXkYUoWnoz
-	eGVUK9Icm/JfqhU9m9/beC2MhPq1pPNW/ww2HN36Vj3MqhrXAQw+P0vceG9Rb6VlCAZ6L+isZdP
-	O35bahVkU+L9Rg3mu52t8WvarChz9Dgao5V1VpZEGR8BNqaVhqPgiWfA7gXLHWbuKEgABUAyeWP
-	mOzVHQcRmpgw1qUpYgkdDgiUCxvtDRa+0n81pnbwt4kd3eFrSmXDr208zL02egpaxDTA19poQg+
-	V8afYSA4RxFVBLai10FwfBCwHqp27ZwNrt/cc+qfVZ2+Gc2vSuh9tTo2a/v4rKoI5ur3g9Kg9g7
-	b3iqrv1hbcUHPmVl34SGaScltUna6INMd9F8RL1hgPJBs4RtUwDX59QrHfBhUwWN
-X-Received: by 2002:a05:701a:cc01:10b0:185:b157:f271 with SMTP id a92af1059eb24-1b8eddf572bmr162967c88.23.1797373503626;
-        Tue, 15 Dec 2026 14:25:03 -0800 (PST)
-Received: from ehlo.thunderbird.net ([2804:2bf0:60e7:ae00:cb5b:a9d:ad2b:101])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b86sm6374937c88.3.2026.12.15.14.25.02
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 14:25:03 -0800 (PST)
-Date: Tue, 15 Dec 2026 19:24:57 -0300
-From: Arnaldo Melo <arnaldo.melo@gmail.com>
-To: Namhyung Kim <namhyung@kernel.org>, Sasha Levin <sashal@kernel.org>,
- Arnaldo Carvalho de Melo <acme@kernel.org>
-CC: Ian Rogers <irogers@google.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
- James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org,
- linux-kernel@vger.kernel.org, regressions@lists.linux.dev
-Subject: Re: [PATCH] perf build: Do not use the mypy cache
-User-Agent: Thunderbird for Android
-In-Reply-To: <ayFx70vmWfAxqcQJ@google.com>
-References: <20261204164752.853673-1-sashal@kernel.org> <179654151587.3099664.17751006330912880418.b4-ty@b4> <20261214203934.2469454-1-sashal@kernel.org> <ayCrpX097Kxubzhy@google.com> <ayFx70vmWfAxqcQJ@google.com>
-Message-ID: <73011CEC-A367-49AD-BFB2-3C926A184EB4@gmail.com>
+        bh=+GNrZmYEMO9Qn7Qfoq57UrQonitLkBxqCEg5QJWotGM=;
+        b=M7cpEKP85Ip+oHvA8OlsIT/yFFKrhyOwOCQULMq9OzrT0cSuCEe3iFhajpntXd1V19
+         ObmSgw4jv66DQn1gLjt+0KiWWCu+oIAqR5mxmFXVynmUrAJbPbGxeSB+Eq0I9LBegmEI
+         RxRyd2ynWfB18HSw6nmDc8L4LG8C3fkBBlhu5IB7nH+s9RuzlHbEYekmDq5FSyQVnl7j
+         jKLGiZcC/N548lWR+BzrA7kScl4C4wtrp7T1YzbxONDtNn7+8zjO2b2fXy8PBiHHLH5o
+         efGgcy9sedKFK9J6s9sQS4IeU0Pp1x/PgDktsyDDRWSyhAHJ3iBToy436CEW+GofMzUK
+         PvMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797374010; x=1797978810;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+GNrZmYEMO9Qn7Qfoq57UrQonitLkBxqCEg5QJWotGM=;
+        b=vthGU+qlL9i5D+/SuirnnskOz1qAMbr5bfJb8RANp48Fs67HSWvdLSOsnXZxRVUCBL
+         K+wegIvQ1S2G7usD4/iHxT+q+6qZ0IgKiycwr3PdXKIdTl4a5o0qqsDCjZuH8jSMadqv
+         lAwE9z1BunkQv4yjyZ4/P+83n0BfQrKSccCxvMw01XN//GBnOU6fuHWJOmJNejI5sB0s
+         +X7r7VeI5VAi8zAu9/TUaSNnJ7LUVXk9GV3LRaJhv8gJKxOXTAOjjEMOHcPpllXRtGCp
+         UH26R4werNBhd7oKV6WYmJk36zDT97w13C92+3p4zR2B6g92UmSefPNuSr3riteqtqZq
+         2oBg==
+X-Forwarded-Encrypted: i=1; AL+hErGABnqEnV8WoyV0fik3DAqZR2/OLqq5ojjf5Jy4+4mbU0RImu7pFqcJy2S9JOLxGatvoNA+7Tv8C43Wio9bwrRy@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQpc05LYSaIZmmcB66LxN4k1yglrDKB7cMiBj5H4ynEF4qjWdc
+	9GvBmiMQU3vss20yNXZIz2qu60gem4IIcrll1aO1tWrWOya1nrPAVhyqaGt+ZCLpPaTB/hFlVGH
+	nYkgol2AnAcJGzTDrWLfrxY5w1w==
+X-Received: from iloo16-n2.prod.google.com ([2002:a05:6e02:6110:20b0:550:139c:f3a2])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:55d8:10b0:709:f34e:e466 with SMTP id 006d021491bc7-71f6e9ce4admr449846eaf.88.1797374009723;
+ Tue, 15 Dec 2026 14:33:29 -0800 (PST)
+Date: Tue, 15 Dec 2026 22:33:29 +0000
+In-Reply-To: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -102,58 +78,35 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+References: <20261211182238.2460233-1-coltonlewis@google.com>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261215223329.2819879-1-coltonlewis@google.com>
+Subject: Re: [PATCH v11 00/31] ARM64 PMU Partitioning
+From: Colton Lewis <coltonlewis@google.com>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
+Cc: Colton Lewis <coltonlewis@google.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Russell King <linux@armlinux.org.uk>, 
+	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+I see Sashiko got a pickiness upgrade. I went through its v11 findings
+and found several real fixes for v12, including FEAT_PMUv3_ICNTR
+isolation, downgraded guest PMUVer trapping, ACPI hotplug cpumask
+handling, perf ctx_time_freeze, dynamic HDFGWTR trapping for untrapped
+PMINTEN/PMCR_EL0 with pending overflows, and hot-path overhead
+reductions. The FGT indirect-access and HPMD warnings are false
+positives, and the emulated PMU HCCD reload item is pre-existing.
 
+I will queue these fixes for v12.
 
-On December 15, 2026 1:59:27 PM GMT-03:00, Namhyung Kim <namhyung@kernel=
-=2Eorg> wrote:
->On Mon, Dec 14, 2026 at 06:53:25PM -0800, Namhyung Kim wrote:
->> On Mon, Dec 14, 2026 at 03:39:34PM -0500, Sasha Levin wrote:
->> > On Sat, Dec 05, 2026 at 11:18:35PM -0800, Namhyung Kim wrote:
->> > > Applied to perf-tools-next, thanks!
->> >=20
->> > Thanks! Could it go in through perf-tools for 7=2E4 instead?
->> >=20
->> > b3e9c396d0ac ("perf build: Make mypy build test opt-out (NO_MYPY=3D1)=
-")
->> > is new in 7=2E4-rc1, so without this 7=2E4 ships with a perf build th=
-at
->> > fails at random where a recent mypy is installed (2=2E4=2E1 in Kernel=
-CI)=2E
->> > Their arm64 perf build of mainline has failed this way in 21 of 29
->> > builds since December 5, the last one on Sunday:
->> >=20
->> > https://files=2Ekernelci=2Eorg/kbuild-gcc-14-arm64-perf-6b1ed5201849c=
-4b8720d6d9e/build=2Elog=2Egz
->>=20
->> Arnaldo, can you pick it up to perf-tools and send a PR this week?
-
-Sure, I merged it locally, synced a one line CPU features=2Eh patch and th=
-en got distracted with that python bug [1], that I'll not workaround in per=
-f as the options I considered may be a trap in the future, as we discussed =
-it's a matter of distros updating their python packages=2E
-
-I'll publish it today so that it soak for a day or so in linux-next, then =
-send it tomorrow afternoon or the day after=2E
-
-- Arnaldo
-
-[1] https://github=2Ecom/python/cpython/issues/160719
-
-
->> I think we can keep the duplicated patch in perf-tools-next rather
->> than updating the branch at this point=2E
->
->In case you need it,
->
->Acked-by: Namhyung Kim <namhyung@kernel=2Eorg>
->
->Thanks,
->Namhyung
->
-
-- Arnaldo 
+-- Colton
