@@ -1,74 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797313112;
-	b=x2Fhq1YYaqsvr/o0eN33T3zcg0tTpAJM01jNh+lQS9rgWM4dUcqKV8jdbWhiD5+KvEua
-	 Koik6EjzeKj8ftHPP89Euf/XrG0QYWE0uUpSUQrO1ylwrKz2BawXV1ji4MKpyTtXSmxA8
-	 c1xghJC6iKxOhcnZL3bFNrfhdarClxS7KB6nhURWQspbrTrXZCEO97xOrCok6lZ6MluWR
-	 FXQXAk/0BC0GRSdLv15JNc8C0GGfhSR+qduwqRqV1yKWK18HlXRRlkSLQ8x0WM5j4zRTH
-	 FD7L/MrJt4hHtdfRrh3Rc7EhNtPCGMxTDzkGaEycTsSWT1ZBWzwPoLWseYWwQ0TNBDw==
+	t=1797314305;
+	b=Ou3muDa/zkZsdmuUvsmPjtLUBKPm2xr7JZ7lr6dJBMJtHvd6zzP6tTGJ1znHcu/V42Zq
+	 8uCafeuNM/Bak6aovtI+1sngn8iV4COSURlzclT9vyDjS5mnbtxWkM3BPeMdV0IJvbPHG
+	 LUhqr05soXJX650FA15CUGaJ4aB83TywFKSyseC45hPV3YUCwREClOIQ6bWZzW5qHiGd1
+	 s+oExNeGqxrhafAlm6sQbmCmTsvwA5erPx3p+2KnCHmEl/X+p+HnGDb0v88PwtjFzj3so
+	 vTqbbVU8GS0Hq7jxfyOub4glNM0A7ywyHnNheMl60nNp8+0kNwu6Hs3vMZa7b0g/2hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313112;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=wW1J2Df/24iATh7TBz4t6FQe2H3lynAJLEErcczUaco=;
-	b=W2+8swnrf20Rn+G256QuD0ESv26eOYFhcY8fXE0MJszmDUozL6aYBH+nP8IWO+o7llfR
-	 5UFyiDgeLOlU3glX0lNXgh/ZOWhXTddLCK1xrt1aVoxHemFJgSS5WHVwlpy3zKL6PiwU+
-	 t7O7ZcCQsHky4gsLVbmzDHWEPLzL6OaI8a76+5DMswP+L8NHTIOovM1+b/IEbFAnY+RrZ
-	 4GJyBv7/naOmuEHli2eOB0W0jpIQT1AE3SNxCPAg/Rej4AZimH2d0ZankHpSEEHdS/Tk4
-	 LWKi/fVq3vaibTS+yZr15xoBx0p7+Kk8c0TIGvPga532JuV3CldaiXql5N9KCNoIQqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797314305;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=T4DlPz+VzVpHh4SujeD9CoqcM4nXkhRGSK44CBl1il8=;
+	b=38VSduZOCbRm8mFci3Wf35OhvAFiY9GydgkrsqlCWinufEAAwBFx6oHys59m5nF9Vp+B
+	 GOeEys6jhq7q2pdb4fk3atXlN1dp92O7aW0Lk5AwnJfXXYgPaOlVllVdnptao6y2rmym1
+	 OGDuviviJcOM9Q/wDCmuwH+VkOR183QnGkfSzXEGsGuoD/lID9znhBcRoLa4kbyIxb25a
+	 qu8zxfaNblTSXMAZK2iTys9pjpw5jJTLyqeInd0B0N2A6C1OL15ljG4IJ03NzJJi+QSmE
+	 QFb8OXV7JDyEiRtTzBzkd1dMrnhxDkpB4aTYlfeyq+OMNa7uyePsaX3VqyKK5M0Cz4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=lP3Hk32M;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Akj5CFwx;
+	arc=none smtp.remote-ip=115.124.30.124
+Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4632F606A31D;
-	Tue, 15 Dec 2026 05:38:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4632F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A740606A322;
+	Tue, 15 Dec 2026 05:58:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A740606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=lP3Hk32M
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=wW1J2Df/24iATh7TBz4t6FQe2H3lynAJLEErcczUaco=; b=lP3Hk32MHMSPRBEFbMWg0/eVBd
-	5a8wrMuCBPkqTKXw+uKnm4xaSSs6/R/ldlHj27DsoEWC2BUPYD6whFFA8w0KLJBVWO96PLtdQ2Zoy
-	z+sGO9Da5WqcTvNuO9bdICqkxzuKBSFrBvXXdjsANJ3/FLREvadZWnkaUE2bhWpwcaCQfEZanRnAT
-	mVVS5r5y1/9O/4bkfbJ+CPd+78hLpQy02PvPtiDn9eiMce10WfTOPXCJso6JtJ+fzcap9YqehPaXG
-	VWrkncDG2E+nv+ZrgMC4GboS2PVhwkAxg1rExDZBx8jNXxH++x8xpqMf68vjz4FtaRvcEeHqd9XIo
-	RW7vmVdA==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdLF1-0000000AbQH-3rT0;
-	Tue, 15 Dec 2026 05:38:24 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id B7A063003C4; Tue, 15 Dec 2026 06:38:22 +0100 (CET)
-Date: Tue, 15 Dec 2026 06:38:22 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: Uphold Justice <justiceupholdyqm@gmail.com>,
-	linux-perf-users@vger.kernel.org, Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	linux-kernel@vger.kernel.org, bpf@vger.kernel.org,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Yonghong Song <yonghong.song@linux.dev>
-Subject: Re: [PATCH] perf/core: drop oversized PERF_SAMPLE_RAW records
-Message-ID: <20261215053822.GV2668804@noisy.programming.kicks-ass.net>
-References: <CA+TLk-7HHEkMC1cb05PdU0cz+qaxKWZhk4WoNCgeCBFhHeiCzw@mail.gmail.com>
- <DNL12OTQJ15E.27VM0UHT4XN7X@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Akj5CFwx
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797314293; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=T4DlPz+VzVpHh4SujeD9CoqcM4nXkhRGSK44CBl1il8=;
+	b=Akj5CFwx9AwSyfSt8THQX6i2nttXL6J4AOxVDpqHQZWk7oZfrtgdWNAksgf+VSZyyG8iVKlwS02oDv5AAFs4kAt+wuG/e9GNfBI65RZDSy7qE08MzXnPoqb/YFedT4ORSq6fQi6y+tp+nlHy6KiuX4aw5uhhKslosPe/LyaTQXs=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R521e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XHNzI2x_1797314271;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XHNzI2x_1797314271 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 15 Dec 2026 13:58:11 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: peterz@infradead.org,
+	mingo@redhat.com,
+	acme@kernel.org,
+	namhyung@kernel.org
+Cc: mark.rutland@arm.com,
+	alexander.shishkin@linux.intel.com,
+	jolsa@kernel.org,
+	irogers@google.com,
+	adrian.hunter@intel.com,
+	james.clark@linaro.org,
+	alexander.deucher@amd.com,
+	akpm@linux-foundation.org,
+	thomas.falcon@intel.com,
+	tmricht@linux.ibm.com,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v2] perf: Retry unsupported implicit guest filtering
+Date: Tue, 15 Dec 2026 13:57:49 +0800
+Message-ID: <20261215055749.3473615-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261214023222.613168-1-jiangtianfeng@linux.alibaba.com>
+References: <20261214023222.613168-1-jiangtianfeng@linux.alibaba.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -78,15 +75,113 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNL12OTQJ15E.27VM0UHT4XN7X@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 04:39:45AM +0000, Alexei Starovoitov wrote:
-> On Mon, Dec 14, 2026 at 08:17 PM Uphold Justice <justiceupholdyqm@gmail.com> wrote:
-> > Reject raw records larger than PERF_MAX_TRACE_SIZE in the helper.
-> 
-> Nack. This breaks existing progs.
+When a PMU does not support guest exclusion, the PMU feature probe sets
+missing_features.exclude_guest and evsel__disable_missing_features()
+clears exclude_guest and exclude_host. However,
+evsel__detect_missing_features() does not check this flag, so an affected
+event can fail with EINVAL without using the existing fallback.
 
-But those progs are doing nonsensical things. Breaking then is the right
-thing, surely?
+Check the PMU flag in the retry condition and clear only implicit
+host/guest exclusions. The cleared attributes bound the fallback to one
+retry. Preserve explicit :G/:H/:GH requests even when another missing
+feature triggers the retry, so fallback cannot silently change the
+requested measurement scope.
+
+Keep exclude_GH tied to explicit event modifiers so implicit GH defaults
+combined with other modifiers cannot suppress the fallback. Avoid
+re-entering the EOPNOTSUPP fallback after a previous fallback, preventing
+an infinite retry loop.
+
+Qoder, an AI coding assistant, identified the missing retry and helped
+prepare and validate this fix.
+
+Fixes: 3b193a57baf1 ("perf tools: Detect missing kernel features properly")
+Fixes: dcbe6e51a0bb ("perf parse-events: Set default GH modifier properly")
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+---
+ tools/perf/tests/parse-events.c | 23 +++++++++++++++++------
+ tools/perf/util/evsel.c         |  2 +-
+ 2 files changed, 18 insertions(+), 7 deletions(-)
+
+diff --git a/tools/perf/tests/parse-events.c b/tools/perf/tests/parse-events.c
+index 4b1ecbfb8d09..50271db96387 100644
+--- a/tools/perf/tests/parse-events.c
++++ b/tools/perf/tests/parse-events.c
+@@ -424,13 +424,18 @@ static int test__checkevent_exclude_guest_modifier(struct evlist *evlist)
+ 
+ static int test__implicit_gh(struct evlist *evlist)
+ {
+-	struct evsel *evsel = evlist__first(evlist);
++	struct evsel *evsel;
+ 
+-	TEST_ASSERT_EVSEL("wrong implicit exclude_GH", !evsel->exclude_GH, evsel);
+-	TEST_ASSERT_EVSEL("wrong implicit exclude guest",
+-			  !evsel->core.attr.exclude_guest, evsel);
+-	TEST_ASSERT_EVSEL("wrong implicit exclude host",
+-			  evsel->core.attr.exclude_host, evsel);
++	TEST_ASSERT_EVLIST("wrong number of entries",
++			   evlist__nr_entries(evlist) == num_core_entries(evlist),
++			   evlist);
++	evlist__for_each_entry(evlist, evsel) {
++		TEST_ASSERT_EVSEL("wrong implicit exclude_GH", !evsel->exclude_GH, evsel);
++		TEST_ASSERT_EVSEL("wrong implicit exclude guest",
++				  !evsel->core.attr.exclude_guest, evsel);
++		TEST_ASSERT_EVSEL("wrong implicit exclude host",
++				  evsel->core.attr.exclude_host, evsel);
++	}
+ 	return test__checkevent_symbolic_name(evlist);
+ }
+ 
+@@ -2593,26 +2598,32 @@ static const struct evlist_test test__gh_events[] = {
+ 	{
+ 		.name = "instructions:G",
+ 		.check = test__checkevent_exclude_host_modifier,
++		.implicit_gh = true,
+ 	},
+ 	{
+ 		.name = "instructions:H",
+ 		.check = test__checkevent_exclude_guest_modifier,
++		.implicit_gh = true,
+ 	},
+ 	{
+ 		.name = "{cpu-cycles,cache-misses:G}:H",
+ 		.check = test__group_gh1,
++		.implicit_gh = true,
+ 	},
+ 	{
+ 		.name = "{cpu-cycles,cache-misses:H}:G",
+ 		.check = test__group_gh2,
++		.implicit_gh = true,
+ 	},
+ 	{
+ 		.name = "{cpu-cycles:G,cache-misses:H}:u",
+ 		.check = test__group_gh3,
++		.implicit_gh = true,
+ 	},
+ 	{
+ 		.name = "{cpu-cycles:G,cache-misses:H}:uG",
+ 		.check = test__group_gh4,
++		.implicit_gh = true,
+ 	},
+ };
+ 
+diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
+index bed592791268..f1e786e52d87 100644
+--- a/tools/perf/util/evsel.c
++++ b/tools/perf/util/evsel.c
+@@ -4377,7 +4377,7 @@ bool evsel__fallback(struct evsel *evsel, struct target *target, int err,
+ 		evsel->fallenback_eacces = true;
+ 		return true;
+ 	} else if (err == EOPNOTSUPP && !evsel->core.attr.exclude_guest &&
+-		   !evsel->exclude_GH) {
++		   !evsel->exclude_GH && !evsel->fallenback_eopnotsupp) {
+ 		const char *name = evsel__name(evsel);
+ 		char *new_name;
+ 		const char *sep = ":";
+
+base-commit: 844a98d864b61f0624624de4042f140c0b08496a
+-- 
+2.47.3
+
