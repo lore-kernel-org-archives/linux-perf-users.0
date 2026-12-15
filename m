@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351182;
-	b=xekDGtRZiq/7rrH26RnAuId18wXOOOjbQq55x8/an3dsoJWGxLnxIgkhztUMXgj1AK1R
-	 PRpTQBBmP6aUqDJt2yEh/JpvonbIIDekcLAUp4vvqAW410+ZMaHUUBnF7PHZMUodrF91g
-	 XuIUtLEvlr/JWVGeFhaDqGkzTG9hZOrMG6ju9CzuTTHYcV/4QANCMOhTWol6cnkuxYl4n
-	 +LYQKokG3S41GqgCh9DoN1CzZP8LGxOnmGMNdC29Mi/ELlNDh/SAhR1bcAtQJOFM1Zwfz
-	 g/NbjPGJdaVVHNLDU1FBnrUnWHPWRon6wbAq72AFNcLLwCnibgW60jw/RKGHmurNHHQ==
+	t=1797351441;
+	b=kfAdFf2zqjPV1Oj2+hPPyuTvgoYi1QWxqaIMJs/kUZCaqWlCsSDhgC9M+0HcjY/t1dVB
+	 63UwDMUFv1FJNcG1ZjcsUyT2Sd5WSUs5BBxfN7h6uChb2kXLROtbb8YvE2yRMdZP0PoQr
+	 8y1MRD5xcChEQKwf8qlyRO9R0jp/SNw2LRMBzvBXOTAe9YDQcj7WIaewvIBmBqFxWpqb2
+	 fofhMoagV/3s3UKVZla6A09bbWhriLTD3PrSwbh4IFzL3QWrCP5NvDsFun5+nwEynkFHK
+	 jZ0Wg1MrUO3/meB5H7Rtrtq5pxGHbcVUKf6q25+M2dCppZ24cW6MOOy9dgPqk5mpHKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351182;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351441;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=gbe3/y6c8LFFHnZrQWXdQEuYXPrSq0FpIysmBoK4vy4=;
-	b=hp+Z6LpopwmWTc+onTHNmgIoOvN2rNRRn0S++5DBGAfytpeGF5atr54fWBzqoBwARLex
-	 GETjkFrr4X+XusBvP5F9H+olsvBAm0Rj9T2Rp05qDGsbKWraMVYE5YjZUN8syyphm7Qou
-	 VNeerTiaHdurqe3WdSg9KAc0q0gy1Is+gf7k49m+nH3VUeJQtJo+a8wRPad/KNGixqh4A
-	 rk4W30wNo46JI6ngYHDXUeU+YbPe3qWUzHD0q/X3pjUxpeBWGJh+CAbxflvjscLhXuJ1N
-	 YuVScMoCPidq6hWg3iDbOts3tEWEo0DgO9BmBZPUPVsR/AQtrYNEAgKKPBpJAxKWuzg==
+	bh=5HMuUWGriBRU0N9gUCPsxKjUWF72uDJA8dlrZ6kltJo=;
+	b=31qUriOGHnHxj36NPe0lS5bg3dRFl3XZjftm5fI2zTnzK2L4YKxgG/S5P4Adv7Bb9+R6
+	 GsxgMdCsJOs/ErEgCa/icdDDj+ULF/DwGoILfayUSHd9NRFjvp3k/Ugod2+ex1pF1sxxD
+	 i2D8U67t9fPH5XWTOSZDNra1pFWwSyNAkqi/B2mBV8cgUmSAIabF7fC1c/XFWJK8+AoBR
+	 8ToZ6jy31SuO6cwZ21VoMVKdGi1uEVBeJxiF1hwolwKknVixMtW3jgzhtDzV6gBSbuYZT
+	 FTF0jKSfmtYEs7R3jt2t+lnLCsqF0rcwQzBllBSkoV6NIArzPYeU1f1Sm8deA+MQdRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=l3nkDN09;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GA2OR4Md;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8276B606A31F
-	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 16:13:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8276B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D17606A31D
+	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 16:17:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9D17606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=l3nkDN09
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso8793925e9.0
-        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 08:13:01 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GA2OR4Md
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso6096095e9.2
+        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 08:17:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797351180; x=1797955980; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797351439; x=1797956239; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gbe3/y6c8LFFHnZrQWXdQEuYXPrSq0FpIysmBoK4vy4=;
-        b=l3nkDN09ZJqMLseXMF9YGSu3a7bgabC5+45VZC8wSaLOfnNDF/jWumvG56565wBWKK
-         mLHe0yKvjnn5W+0YTojG8ezLBxTFQSjY1qvxET6UdaiHkGMOxp+kbyJ9kxIfy8vnNDUd
-         qO/He/5r+3duTCpj2JTaOLAZkquCwJBzlTrZVraVE97/G50a+OdU44TbvO3ps6ifRh/7
-         qR+DhI3peZnasibRNbnafEGe9UZB/pp0x7bXK0ybeQZVH8+22A+Q3W1CF3b28bgE9fWk
-         blqBq4HSE3bPOHdqO42lGjjhIr4q9C/bLqkfbvLJ+UHf2h+cHjHIoMjSCLZRw35A4kZi
-         241g==
+        bh=5HMuUWGriBRU0N9gUCPsxKjUWF72uDJA8dlrZ6kltJo=;
+        b=GA2OR4MdPofZUoOaxGm2cyQ6VOLjlT3MpgZd/nADC1AWbYzUNkW8ON42qXmKfhDqz8
+         TfEZ4jVA6mEm/t26kxxHHlQ0HiT0Gx6Zf89zX1dGrjoF5B5+jPX0mz8eQnFy+OFmdS3V
+         hM2DN3X9nnlJdzn0H0EFQy3XW5eCwoAY57NPxtj0b6ghxhRhqW22PXk4d81I4Ic9dKAU
+         ydy3d9nlEZrl35a38sXrHmKJf28gBmqodZF+/sPc6KohHs7NUozwUSJdnOfcQKRrPRLE
+         cPcuWVJva4dAenSVHvLlSfC/p0GRorfHNS/CUu+kLmAxmSjNEo3D+kIEfIm8Q8zbwWvS
+         LEsQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797351180; x=1797955980;
+        d=1e100.net; s=20260707; t=1797351439; x=1797956239;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gbe3/y6c8LFFHnZrQWXdQEuYXPrSq0FpIysmBoK4vy4=;
-        b=Y+YqFT9foyvMoVER/Ufb+hJlJVGfUL9Toron4/pb1Lq5zM0YyGjKt56Dn5j2E8j/7f
-         8DJuGZW2zGe3sHhsIXsIjBgEm+ifnKJLSC25gwIe66Uc3ZqrlVbhP+2WNaJ28DqJR+Ry
-         4hWrXZ2EIblVlJwEPd5wRycGZC/etaLH0zO8wHwT//R55wkJ+uFJi/O+o7z3BxOn4iv3
-         dqr1Ew0hF8pE+8LSFvTompUqBagWgRpSu2ESKLEReONtRvXLcVwRHe5pgvI+fi7zqAYS
-         oB6GOumjt33Du7fTmn03iqUS7fS6SnA+TdoeB55YpDQszEH6Xo6bSg7mHHvpEgMEbEw7
-         0Esg==
-X-Forwarded-Encrypted: i=1; AL+hErFRetkPXJUX6TBUBhfqEWgCysRslTUxsniVZ6Xez6+MeJmUvlOimS/CS+jZbl7fNXi0Dynz19EUprAlS9fgWFGh@vger.kernel.org
-X-Gm-Message-State: AB4q+uHVJU+pgw0yHkM0fK80lBCjqMwcV66Ls+TBD00//O3yC2a5Gl8N
-	27JFq4L1vo/Y3KnhkQCRZoNL+ZUW6cHTnI4oVPfmopd2J3bOmSVy0PiSkTIkKANvo4k=
-X-Gm-Gg: AZFdTZcAda4LFbUVLvnNVLP2dKKmDliuNX3mJafoIo4U7QWvuEjGF5/k4qnyMfGtx+J
-	0/TVZgGPnO97/OzRXfaW/V+JSZSL7P6IPc2xsStEWi3GRI2St9c5qkKAfy0EYXMooz3rz4JRkMa
-	/peD+l3KYmtOrXu0LIExFPOYRVMZ/BSx+NLMvLgnrXjkuMKhnjGXS6cZTu6RrXUGWChb/gaEXw2
-	dZTDjlkD5aCLDXghlpxFSqVAztW4sJMcCVHgM0tEXyilGGWiHhvsclk6XFUnAAICPv9+IvESmm7
-	E9MEPZRENKlopZtC1LV77jKxG6YdaSBkGR/wHRO5iW3sc1tUL3TvREl/cbMqmNRhWQit/dqNoxV
-	itHt5REMM6hqt4fXJqW9hiP2mn5Jjt/i6U3YG4pB6eaHYSBSCYowCBNY4AdXZw1TUSB6I5qJPGr
-	qJZYSjan4BsOxVv7DWgTKIJF2d6fRySe03055MF7/x08xzZOa+Q0go7a8IJu1EWWrEz4O1hASYn
-	TqswZMDzR5de6/rPU6FsMNDtf0UUp36dX3LtDAoQjgx01kprlc4fWatnNfuCeSlIv/6LD7hteg1
-	SvGBNkXFxZci1GPmKRRb9IpYK/ez0wTfx9g=
-X-Received: by 2002:a05:600c:83c3:b0:4bd:811d:582a with SMTP id 5b1f17b1804b1-4bd811d5c36mr134279655e9.25.1797351179593;
-        Tue, 15 Dec 2026 08:12:59 -0800 (PST)
+        bh=5HMuUWGriBRU0N9gUCPsxKjUWF72uDJA8dlrZ6kltJo=;
+        b=xOvcQNKckwrua5huUS400wNifUvZvMeNaPEmNRN0Lqgxex9joFxqL51aLfcq7zDFIy
+         dorjL7fQnXzTz3oXcN3Xm+DSae4RLWtTiVcubHsaq8/jA3+uDVjAlxmX39KDbi+a2AXm
+         gma8kPO0wggsHwsP3QrysaTWLU1UHWSxjgASHq3YdwC+1/Cl4EsXiZxcaP5HZoDAUeLA
+         WOvlyktoJHazzbpi4j3r23WHzFfRHafDff2KzHDdS1JEvol0hNSbuozLJXDjropB2raR
+         oj3o/PjsraUOF7MwJTDYWZIOMWcMfGfOP539unsvEjlwaizCcMBoLEEzL/55OBFne8o+
+         lqEA==
+X-Forwarded-Encrypted: i=1; AL+hErF9t8Br8YemdmyBqc/2OAHKm7Pl4r13N68qZUvUwG+RAJWX4Hwjq0qXc0+Jxy5Ne0zBHT9JWpmwUG0v/vehQUjZ@vger.kernel.org
+X-Gm-Message-State: AB4q+uHz1xSau0AUq3VPnh/lmw6gEiImoKMU/hrhOvWW4gzG917rFrdU
+	hA94vRqiA+C3uupgsnTWsERfQk3F+rY/grRuF0ix+7VcWW6X4Z8xoKSdIWXr9RK6T5s=
+X-Gm-Gg: AZFdTZdCq26CLBXt7mlVHgqMR7VdPTFwDtlAfyi2Sknnjf0xui7C4G73egX3WDewP+k
+	jXR/DejJDcUtTGAmmdOweuA9oWYyL9orN/Kp9vdhuLtu1IVOAqQLaYOpV+4hMETBtMIBIYVPZHi
+	BoAWLCPjqAMsLt1zcaoTyjR8jNCBy8ZjZOnUYqFLbr5TsjDrZMQGHNVtsnooYyVqgVGnbJYJiu0
+	+EN2M5se6qx1TfcdIByMjFphgUJWKoAlElD3KWzMXmSl8LSpHRiOAj+jyw4ahFRmrdU1E1JLUz5
+	N9NChflyrhPran2EGhh0sF6AXCkkl9Whp2FsOTm7w3wQ2JJmpRuCefzf5sqk9kfUTtHVfKPCTY5
+	x/FF0rTpTc41LEmsQX8nnXq7RQ1h84/Ifa8AApirvrsTMLq6f/jvFl3axhEel+14+RliKE8/2KZ
+	VQiK1D5wA901cmYC2gvAaahrY8cznyIofcG7T4ekBU0SIMwHBWcqMWeS3xCAoWvzhHpQ6wcvcxf
+	2KuOULwGehjif/8LBzL4Bgd5maWHdezdfC56b1m4ghnGjgDm51ekZgzpoJZ2uxhI0ph0XaaFHQ5
+	9z6jC5LDmQL7pC8IZy1XgKy+ulA0iJWSlQ==
+X-Received: by 2002:a05:600c:64c8:b0:4bc:7c4:2348 with SMTP id 5b1f17b1804b1-4bd8c1a433dmr46012485e9.15.1797351439126;
+        Tue, 15 Dec 2026 08:17:19 -0800 (PST)
 Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e9f09adc8esm1720830f8f.21.2026.12.15.08.12.58
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8968fc11sm78543845e9.0.2026.12.15.08.17.18
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 08:12:59 -0800 (PST)
-Message-ID: <d1dcd1d6-bb27-411b-b451-724f545d5cde@linaro.org>
-Date: Tue, 15 Dec 2026 16:12:58 +0000
+        Tue, 15 Dec 2026 08:17:18 -0800 (PST)
+Message-ID: <aa4b2dd3-0ec4-4f25-9192-b37494c2a942@linaro.org>
+Date: Tue, 15 Dec 2026 16:17:17 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -93,103 +93,97 @@ List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] perf: arm_brbe: Freeze on PMU overflow only when kernel
- branches are recorded
-To: Leo Yan <leo.yan@arm.com>, Puranjay Mohan <puranjay@kernel.org>
-Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Rob Herring <robh@kernel.org>, Anshuman Khandual
- <anshuman.khandual@arm.com>, Kunal Pathak <kupathak@meta.com>,
- Andrii Nakryiko <andrii@kernel.org>, linux-arm-kernel@lists.infradead.org,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261214143216.238361-1-puranjay@kernel.org>
- <20261215160228.GI7232@e132581.arm.com>
+Subject: Re: [PATCH v4 03/16] perf env: Add host_env() singleton
+To: Ian Rogers <irogers@google.com>
+Cc: John Garry <john.garry@linux.dev>, Leo Yan <leo.yan@arm.com>,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+ Adrian Hunter <adrian.hunter@intel.com>
+References: <20261214234747.2858617-1-irogers@google.com>
+ <20261214234747.2858617-4-irogers@google.com>
 Content-Language: en-US
 From: James Clark <james.clark@linaro.org>
-In-Reply-To: <20261215160228.GI7232@e132581.arm.com>
+In-Reply-To: <20261214234747.2858617-4-irogers@google.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
-On 15/12/2026 16:02, Leo Yan wrote:
-> On Mon, Dec 14, 2026 at 06:32:14AM -0800, Puranjay Mohan wrote:
->> BRBCR_ELx.FZP is set for every branch stack event, so the branch records
->> stop at the counter overflow, while the sampled IP and callchain are
->> taken when the interrupt is taken. Branches in between make the newest
->> branch record disagree with the callchain leaf.
+On 14/12/2026 23:47, Ian Rogers wrote:
+> Add host_env() to provide a statically initialized singleton
+> struct perf_env representing the live host environment, replacing
+> ad-hoc stack and static host_env instances across subcommands,
+> utilities, benchmarks, and tests.
 > 
->> The freeze keeps the overflow handler's branches out of the records,
->> which only matters when EL1/EL2 branches are recorded. With only EL0
->> recording enabled, neither the handler's branches nor the exception into
->> it and the return from it are recorded, since exception and exception
->> return records are only enabled together with kernel branches.
->>
->> Set FZP only when the merged BRBCR value, which is shared by all events
->> on the CPU, enables EL1/EL2 recording.
+> Populate and clean up host_env()'s command line in run_builtin() (and
+> route the direct 'trace' alias in main() through
+> handle_internal_command() so it uses run_builtin() too), and always
+> write HEADER_CMDLINE from host_env() so commands such as 'perf inject'
+> record their own invocation rather than duplicating perf_exe() onto an
+> input file's command line.
 > 
-> I agree this improves user-only profiling. The kernel is a prohibited
-> region for BRBE, and the PMUv3 driver already leaves PMCR_EL0.FZO clear,
-> so counting can continue after overflow. Leaving FZP clear as well lets
-> BRBE record branches up to IRQ entry from EL0, consistent with the
-> sampled IP and the FP callchain.
+> Drop the redundant struct perf_env * parameter from
+> machine__new_host(), machine__new_kallsyms(), machine__new_live(),
+> and __perf_session__new().
+> 
+> Signed-off-by: Ian Rogers <irogers@google.com>
+> ---
+>   tools/perf/bench/maps.c               |  11 +--
+>   tools/perf/bench/synthesize.c         |  29 +++----
+>   tools/perf/builtin-buildid-list.c     |   5 +-
+>   tools/perf/builtin-inject.c           |   3 +-
+>   tools/perf/builtin-kallsyms.c         |  12 +--
+>   tools/perf/builtin-kvm.c              |   8 +-
+>   tools/perf/builtin-lock.c             |   6 +-
+>   tools/perf/builtin-top.c              |  17 +---
+>   tools/perf/builtin-trace.c            |  18 +----
+>   tools/perf/perf.c                     |   9 ++-
+>   tools/perf/tests/code-reading.c       |   5 +-
+>   tools/perf/tests/dlfilter-test.c      |   5 +-
+>   tools/perf/tests/dwarf-unwind.c       |   5 +-
+>   tools/perf/tests/maps.c               |  21 +----
+>   tools/perf/tests/mmap-thread-lookup.c |   5 +-
+>   tools/perf/tests/namespaces.c         |   6 +-
+>   tools/perf/tests/symbol-lazy.c        |   6 +-
+>   tools/perf/tests/symbols.c            |   7 +-
+>   tools/perf/util/debug.c               |   6 +-
+>   tools/perf/util/env.c                 | 110 ++++++++++++++++++--------
+>   tools/perf/util/env.h                 |  10 +++
+>   tools/perf/util/header.c              |   2 +-
+>   tools/perf/util/machine.c             |  16 ++--
+>   tools/perf/util/machine.h             |  28 ++++++-
+>   tools/perf/util/parse-events.c        |   9 +--
+>   tools/perf/util/probe-event.c         |   5 +-
+>   tools/perf/util/rwsem.h               |   6 ++
+>   tools/perf/util/session.c             |   6 +-
+>   tools/perf/util/session.h             |  22 +++++-
+>   29 files changed, 199 insertions(+), 199 deletions(-)
 > 
 
-Aren't there use cases where you do want it to stop exactly when the 
-overflow happens though? I thought the whole point of FZP was that there 
-was less skid, unlike taking the IP from the interrupt handler.
+[...]
 
-I'm not sure if we can remove this unconditionally. It also makes the 
-results inconsistent because sometimes its set if someone else is 
-running a kernel event, and sometimes not, but with no transparency 
-about which version you are getting.
+>   
+> +static struct perf_env __host_env = {
+> +#ifdef HAVE_LIBBPF_SUPPORT
+> +	.bpf_progs = {
+> +		.lock = __PERF_RWSEM_INITIALIZER,
+> +		.infos = RB_ROOT,
+> +		.btfs = RB_ROOT,
+> +	},
+> +#endif
+> +	.cgroups = {
+> +		.lock = __PERF_RWSEM_INITIALIZER,
+> +		.tree = RB_ROOT,
+> +	},
+> +	.kernel_is_64_bit = -1,
+> +	.lock = { .lock = __PERF_MUTEX_INITIALIZER },
+> +};
+> +
 
-Should we not have some kind of opt in option, which then causes other 
-incompatible events to be rejected?
+I think some missing fields here give this error on arm64 gcc 9.5:
 
->> With FZP clear, BRBE is no longer
->> already paused when the interrupt handler calls brbe_disable(), but the
->> ISB in the PMCR write that follows it still orders the pause before the
->> records are read, so only the comment needs updating.
->>
->> On a Neoverse V3AE system, with system-wide perf record -e br_retired:u
->> -j any,u --call-graph fp, llvm-profgen rejects 76% of the samples as
->> bogus traces with the freeze, and none without it.
-> 
-> A side topic, could llvm-profgen also check the callers if the leaf
-> doesn't match? This might help with kernel profiling, where FZP
-> stays set.
-> 
->> Suggested-by: Kunal Pathak <kupathak@meta.com>
->> Signed-off-by: Puranjay Mohan <puranjay@kernel.org>
-> 
-> Seems it is good to add a Fixed tag, as Sashiko suggested.
-> 
->> @@ -511,6 +511,10 @@ void brbe_enable(const struct arm_pmu *arm_pmu)
->>   		}
->>   	}
->>   
->> +	/* Freeze only if the overflow handler's branches can be recorded */
->> +	if (brbcr & BRBCR_ELx_ExBRE)
->> +		brbcr |= BRBCR_ELx_FZP;
-> 
-> Could we spell out why leave FZP clear for EL0-only recording?
-> 
->          /*
->           * Set FZP when recording kernel branches to keep the overflow
->           * handler's branches out of the buffer.
->           *
->           * For userspace only recording, leave FZP clear. The kernel is
->           * a prohibited region for BRBE, so recording stops on IRQ entry
->           * from EL0. This keeps the branch history consistent with the
->           * sampled IP.
-
-I think this doesn't get to the end conclusion:
-
-"... consistent with the sampled IP, which is taken later when the 
-interrupt is handled, not when the overflow happened".
-
->           */
-> 
-> Thanks,
-> Leo
+   util/env.c:257:2: error: missing initializer for field 'btfs_cnt' of 
+'struct <anonymous>' [-Werror=missing-field-initializers]
 
