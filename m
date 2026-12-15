@@ -1,75 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797378541;
-	b=Z9UXzGljVr2Og/hzKccv1s4QJYBb26mi8ZBvagDTTZbknEHnDx4+oVhE48m+JnrzQE7P
-	 pvW+QF6DnMWjzf4M1EwUXxakomkQKrqLZh89qV1sdS3VOBoNjVfLC38Ot6ut+p3E72Cd8
-	 rpRocy/1b9P3YcKsx+dIuOxEYlc2k8SNKkdSL9grzM69R9nWkC2w0vAZg7gMx4sRXLt4+
-	 Nc2hqigq0WFCqNFviJx6pmhpLD7L7UVOlMg8+dYkRFSkW3/EwdzU1Tz+aA3gwHIRNKXf2
-	 zcWFQfS95Fzdi/RwfPmXiRNlDjqLekWzsK85RmZzhQM9kYKkTi+FNMPaxLwvVl92AJQ==
+	t=1797378546;
+	b=WXDLQ7RituJGu4KIkNku3H6EVP4ZRt4P+6uYVW5BMbYKIyllNjFvV78F88mdY6/dEiGG
+	 LGkSWobcvS4DRM0ZSshTa+RnO+I89JN1ziKWvYVVGf5d88soqvG8wXcvrjrfJev8g5Ktr
+	 rWT62UtduUWIepahMKmSInJ3Z6SBSRo+61rnDebGTvyff90bmeug7+sMNVkQWY8wVFIB5
+	 n8Cjd4dBNILONKAujgpYAubSL5x7EqenKfTJHlgCyCxfnJPV4Y0d7Bd5uCJvRQsHIjhVO
+	 7bgMgTptLjuiz77Q8FskTuf3q59JWFXVT7eNLcU4P8SE7ly0wWAFofzahZgVk4E/5iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797378541;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797378546;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=mtVOBjTjSZk3jeR28oR8eFdHw68tXSiJv0yEHtWiC+w=;
-	b=J/Sd9N6ifDjyJCsURb4163vxVSMdvbG6PUroi78z9OpgifU21gFXW5ClkvlvqHLdkze9
-	 Jne92aVrG8jfhMQaW0NzsGJ+fehuHIIo4KrY1BqEmpmeZyEhs4nWtNn2HfZrkIuUkiHp6
-	 kGbieLSHoIWJbrOhdOY7gNeozHacQ+o10M2SXwNom+D5r7V9+6uVS1ic2hsIyoiJshcIt
-	 n4sHF/5EXZRYF3RQ8f5u1Pb0Q0TnOomUXoFHkGKzxwMh2ZPhzsoeZvjkvpen0w4SPrZpw
-	 Y8gT8sHAzedWGYLPpLK4TVaiSw5Uw+DAL2j1nG6CRNUVXjGt0acl+7Bx8TmYAFF981w==
+	 Content-Type;
+	bh=HVjykzRv/S7G/94t2LT0LzkJtMhiviiXwrD/1J0B+54=;
+	b=ZcMkdEY6v6EXzHqNKSxAKnLNJI1P80acaZtUENqZJIxJE9vjKoW+d6b0qtoZAf5bbxcC
+	 Und7vvj145SBWY61/us6/lBSBPjyaHPTpAVTAVD0+aZlMHUnfLsv13Yh6ND1EhouteiD/
+	 rnIxohKrf5FWz/K8kXvo4ewhhDREKIwz3LMycJzvKaU+i7eiwcfYddCZ/5owOqphsv41T
+	 CZvFrvh4n7ZIPbdcj8JfrgfoYsR5vTbztxFnV387RQk2bDFpDp38pOlCq0Sg9HXk9g0s/
+	 sKgodCVJXW+LuYocAtenezvhoChNkCWUVl30GuqWqdrdWiULt+tpGNizK+X27dkXXjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OxO9cpxj;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g5DHjpvH;
+	arc=none smtp.remote-ip=209.85.216.69
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 840E3606A32C
-	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 23:49:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 840E3606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE42606A321
+	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 23:49:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BE42606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OxO9cpxj
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4ab4f652f9bso973017b6e.0
-        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 15:49:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g5DHjpvH
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b8eb2422e2so1225626a91.3
+        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 15:49:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797378539; x=1797983339; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=mtVOBjTjSZk3jeR28oR8eFdHw68tXSiJv0yEHtWiC+w=;
-        b=OxO9cpxj5t1XBuGiyCecYvmQrgeP8e4jADUWTQ2ffTwoIIle7ZYAN8DDDhKVqOUFgk
-         3ehkYlExgybYuI8imLbMzZQR5Z6i50qPeUKntjPT1ZkiKDL2tmIMP3HW90fqM4EJMICp
-         oOq9CHQ8CI0mtQUqCF3SD5KXIcaon2zvxqj0kyRR2IpxBlmVm6ldKoRcodx6LTaVzrQr
-         iuCMD8qp3VxUsRPrUPWvgDBADe+rUxntT4+KqMusIsLJI+NwNvqnPKkzn5nbPIXg9z1S
-         /Iqzaga4Fsgx5B+IZmTBOhc01TFq07YwvOD6x0AJIw20rx2RRYPvamCo0D1XzUIjgPoL
-         gbXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797378539; x=1797983339;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797378545; x=1797983345; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mtVOBjTjSZk3jeR28oR8eFdHw68tXSiJv0yEHtWiC+w=;
-        b=eJt2BWVvI+MbrgMR2AZI9oiuP7g0ok2lzFqRWusz2O5dAxlr3nw4DS6nXGDjkfgkVY
-         4JaJLKxhQS3TxKGYXUSLi6QY7Lk6MEjgx0yu+1IHpextxsDc7kXXGfdXNZGa37R+Dh4V
-         ZqHPcqL1sUGzrmpexrIVjbyZsgouEkD5rVHkBd4mk9t0QY5j7jCgioTTl0whfqoW0HZR
-         Iz4nPOAZyyom3Sni+pVZPflUU7IRAiD70rYP/t/EL4eWH7LHzqsv0XFMt2ROBnqwpyl6
-         s9D3vkORWhXEkbhsaxDorl90Ya+7xJw05NSuhpEZNFNHVHSsFlcAwLTVXJSA7w6jQoVz
-         GP4Q==
-X-Forwarded-Encrypted: i=1; AL+hErEEM5OnFdpvowbba2aftlO6L2COcXm5co/3p82w0W13K2HN8Y0Iz6huA4ESY51UZFN3N9y9GWww/pWQ/t08Xmtc@vger.kernel.org
-X-Gm-Message-State: AB4q+uGIHzA63WwEx9Rz9YyRJ7bUzQcOd1T2JY9okBZcaWkLGoIcXhzh
-	21ftFQqpstGhQN9ZCZZ81k6nlEUu3GB8+VzCRMPh0a3Y2cV4V4CY/CB9NF11n5rRBpc+fW81xcU
-	P6BcvWVnIhA==
-X-Received: from oabfp9.prod.google.com ([2002:a05:6870:6589:b0:4f8:1e32:ca61])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:c1c5:b0:574:34da:2992
- with SMTP id 5614622812f47-581e56aca5bmr1480489b6e.27.1797378539073; Tue, 15
- Dec 2026 15:48:59 -0800 (PST)
-Date: Tue, 15 Dec 2026 15:48:23 -0800
+        bh=HVjykzRv/S7G/94t2LT0LzkJtMhiviiXwrD/1J0B+54=;
+        b=g5DHjpvHkDDCaTUv0itVJGx2B7scmrziEBCBRRAUppfWzkOUqXy2vxBxDH9Tge7Fog
+         WS5v9ss8eoG5bWvr0EFVp6tV+jdyINohZ5OfcSdNTT5AAe5YfLOnyATzkNwjvfLCpazG
+         IUTXWAelmcKBV6DclV8/0Z9eCtgoO0C7V0WewD1y3pY/JqoUaC748Hm6xxbFdFZfiWEY
+         oL24ATXFgGWY5LhMAM9SRj0lJxGPGb6ODUYVMevF+WoL3FOQdYJ2O/gwhli8vN3ImYQf
+         C3ZGcU1ftUpZT9/QIQ0J+t3ov8hiQ4UEbm6BL7mGnvczCMOsI0k0sPv0cpvt0/iTv7UC
+         si/w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797378545; x=1797983345;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HVjykzRv/S7G/94t2LT0LzkJtMhiviiXwrD/1J0B+54=;
+        b=jkdove9uLMMCwCq6xFif8zz+dUfAFOmz5gD5W2yygVrL6i2Fdu8iGYW/VTLG/QFm+b
+         0I73T3SNivvmK8ITRGHKMECVwkT7/+PzQ577VJtQJyNS6n3cZu43LgPAdTgfy2XJ2LoA
+         yAOhtI3Omk9Ya0RfEpDOypwjo9lG3CtWON4eeNOADG6gYw3+QaRsjSKsnx4PP/HdYyxI
+         qjXvBzF1WOqDFVm0crDIRUFVX1454MmoUFbuTCUn1Y1AJ9telO3tbJgPVCBFdFtM1XzB
+         J+bxCe5EoBJamTA9peX0DRNBm/n8W2sQKcKKqLoSHIWNIEGL38LF5nRVfCoqAdJMqCgg
+         dffg==
+X-Forwarded-Encrypted: i=1; AL+hErEc3Av0Ks/RHtXe1RYY0kWjYjh52KpvLKQ6TcaBSvO0Hfmixo5cAzYpE/idxOmDnbR1sDc5IQ+I7IajuI6rI8o/@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2/vETIkZpOEleKIfdW+6A3AJYKshYZcSL9K4jPo/q7QnqZV83
+	twvjZP9LS2W7uRql2S2hHIvoCKZN0WC8tUj9m7JbuEbjdXmcndX+1onvUq6lcholWNMy89jYPJ8
+	3s5yKMIVjwQ==
+X-Received: from pjm14.prod.google.com ([2002:a17:90b:2fce:b0:3b8:4a7b:e778])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:1dc8:b0:3b0:aaed:48d0
+ with SMTP id 98e67ed59e1d1-3b94c949b48mr158583a91.37.1797378545315; Tue, 15
+ Dec 2026 15:49:05 -0800 (PST)
+Date: Tue, 15 Dec 2026 15:48:24 -0800
 In-Reply-To: <20261215234834.2625121-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -82,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261215234834.2625121-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261215234834.2625121-7-irogers@google.com>
-Subject: [PATCH v5 06/16] perf pmus: Pass struct perf_pmus to find helpers
+Message-ID: <20261215234834.2625121-8-irogers@google.com>
+Subject: [PATCH v5 07/16] perf pmus: Pass struct perf_pmus to scan helpers
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -92,1365 +91,764 @@ To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 Cc: John Garry <john.garry@linux.dev>, Leo Yan <leo.yan@arm.com>, 
 	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Update perf_pmus__find(), perf_pmus__find_by_type(), and
-perf_pmus__find_core_pmu() to take a struct perf_pmus * argument and
-update callers (including perf_event__fprintf_attr()) to pass the
-appropriate environment's PMUs.
+Update perf_pmus__scan() and perf_pmus__scan_core() to take a
+struct perf_pmus * argument and update callers to pass the appropriate
+environment's PMUs.
+
+In evsel__compute_group_pmu_name(), look up missing evsel->pmu entries
+(including for AUX leader detection) directly against the passed
+struct perf_pmus rather than falling back to host_env() via
+evsel__find_pmu() or evsel__is_aux_event() while evsels are not yet
+spliced into an evlist. Also check arch_is_topdown_metrics() and
+arch_is_topdown_slots() before evsel__sys_has_perf_metrics() in
+x86's arch_evsel__must_be_in_group() so non-topdown events without a
+cached evsel->pmu do not fall back to host_env() during event sorting.
+
+In is_pmu_core_len(), resolve perf_env__pmus(env) before the
+cross-architecture guard so a cross-architecture perf_env with its own
+populated PMUs is still scanned while host fallback remains guarded.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/arch/arm/util/auxtrace.c           |  8 +--
- tools/perf/arch/arm/util/cs-etm.c             |  2 +-
- tools/perf/arch/arm64/util/pmu.c              |  2 +-
- tools/perf/arch/x86/tests/amd-ibs-period.c    |  5 +-
- .../arch/x86/tests/amd-ibs-via-core-pmu.c     |  2 +-
- tools/perf/arch/x86/tests/hybrid.c            |  3 +-
- tools/perf/arch/x86/tests/topdown.c           |  2 +-
- tools/perf/arch/x86/util/auxtrace.c           |  8 ++-
- tools/perf/arch/x86/util/evsel.c              |  6 ++-
- tools/perf/arch/x86/util/intel-bts.c          |  3 +-
- tools/perf/arch/x86/util/intel-pt.c           |  3 +-
- tools/perf/arch/x86/util/topdown.c            |  2 +-
- tools/perf/bench/pmu-scan.c                   |  3 +-
- tools/perf/builtin-stat.c                     |  8 +--
- tools/perf/tests/parse-events.c               | 14 ++---
- tools/perf/trace/beauty/perf_event_open.c     |  4 +-
- tools/perf/util/aslr.c                        |  7 ++-
- tools/perf/util/env.c                         |  2 +-
- tools/perf/util/evsel.c                       |  6 ++-
- tools/perf/util/evsel_fprintf.c               |  6 ++-
- tools/perf/util/evsel_fprintf.h               |  4 +-
- tools/perf/util/header.c                      | 12 +++--
- tools/perf/util/header.h                      |  2 +-
- tools/perf/util/metricgroup.c                 | 51 ++++++++++++-------
- tools/perf/util/metricgroup.h                 |  4 +-
- tools/perf/util/parse-events.c                | 18 ++++---
+ tools/perf/arch/x86/tests/topdown.c           |  3 +-
+ tools/perf/arch/x86/util/evsel.c              |  4 +-
+ tools/perf/bench/pmu-scan.c                   |  6 +-
+ tools/perf/tests/event_groups.c               |  3 +-
+ tools/perf/tests/mmap-basic.c                 |  2 +-
+ tools/perf/tests/parse-events.c               |  9 ++-
+ tools/perf/tests/pmu-events.c                 |  3 +-
+ tools/perf/tests/uncore-event-sorting.c       |  5 +-
+ tools/perf/util/cputopo.c                     |  2 +-
+ tools/perf/util/env.c                         |  7 ++-
+ tools/perf/util/evlist.c                      |  3 +-
+ tools/perf/util/header.c                      | 10 ++--
+ tools/perf/util/mem-events.c                  |  4 +-
+ tools/perf/util/metricgroup.c                 |  2 +-
+ tools/perf/util/parse-events.c                | 55 +++++++++++++------
  .../perf/util/perf-regs-arch/perf_regs_x86.c  |  2 +-
- tools/perf/util/perf_event_attr_fprintf.c     |  7 +--
- tools/perf/util/pfm.c                         |  5 +-
- tools/perf/util/pmus.c                        | 28 ++++------
- tools/perf/util/pmus.h                        | 27 ++++++++--
- tools/perf/util/s390-sample-raw.c             | 16 ++++--
- 32 files changed, 169 insertions(+), 103 deletions(-)
+ tools/perf/util/perf_api_probe.c              |  2 +-
+ tools/perf/util/pmu.c                         | 18 +++---
+ tools/perf/util/pmus.c                        | 33 ++++-------
+ tools/perf/util/pmus.h                        | 19 ++++++-
+ tools/perf/util/python.c                      |  4 +-
+ 21 files changed, 120 insertions(+), 76 deletions(-)
 
-diff --git a/tools/perf/arch/arm/util/auxtrace.c b/tools/perf/arch/arm/util=
-/auxtrace.c
-index 27bb14c8b880..e25440f6aae9 100644
---- a/tools/perf/arch/arm/util/auxtrace.c
-+++ b/tools/perf/arch/arm/util/auxtrace.c
-@@ -22,6 +22,7 @@
-=20
- static struct perf_pmu **find_all_arm_spe_pmus(int *nr_spes, int *err)
- {
-+	struct perf_pmus *pmus =3D host_pmus();
- 	struct perf_pmu **arm_spe_pmus =3D NULL;
- 	int ret, i, nr_cpus =3D sysconf(_SC_NPROCESSORS_CONF);
- 	/* arm_spe_xxxxxxxxx\0 */
-@@ -42,7 +43,7 @@ static struct perf_pmu **find_all_arm_spe_pmus(int *nr_sp=
-es, int *err)
- 			return NULL;
- 		}
-=20
--		arm_spe_pmus[*nr_spes] =3D perf_pmus__find(arm_spe_pmu_name);
-+		arm_spe_pmus[*nr_spes] =3D perf_pmus__find(pmus, arm_spe_pmu_name);
- 		if (arm_spe_pmus[*nr_spes]) {
- 			pr_debug2("%s %d: arm_spe_pmu %d type %d name %s\n",
- 				 __func__, __LINE__, *nr_spes,
-@@ -57,6 +58,7 @@ static struct perf_pmu **find_all_arm_spe_pmus(int *nr_sp=
-es, int *err)
-=20
- static struct perf_pmu **find_all_hisi_ptt_pmus(int *nr_ptts, int *err)
- {
-+	struct perf_pmus *pmus =3D host_pmus();
- 	struct perf_pmu **hisi_ptt_pmus =3D NULL;
- 	struct dirent *dent;
- 	char path[PATH_MAX];
-@@ -89,7 +91,7 @@ static struct perf_pmu **find_all_hisi_ptt_pmus(int *nr_p=
-tts, int *err)
- 	rewinddir(dir);
- 	while ((dent =3D readdir(dir))) {
- 		if (strstr(dent->d_name, HISI_PTT_PMU_NAME) && idx < *nr_ptts) {
--			hisi_ptt_pmus[idx] =3D perf_pmus__find(dent->d_name);
-+			hisi_ptt_pmus[idx] =3D perf_pmus__find(pmus, dent->d_name);
- 			if (hisi_ptt_pmus[idx])
- 				idx++;
- 		}
-@@ -133,7 +135,7 @@ struct auxtrace_record
- 	if (!evlist)
- 		return NULL;
-=20
--	cs_etm_pmu =3D perf_pmus__find(CORESIGHT_ETM_PMU_NAME);
-+	cs_etm_pmu =3D perf_pmus__find(host_pmus(), CORESIGHT_ETM_PMU_NAME);
- 	arm_spe_pmus =3D find_all_arm_spe_pmus(&nr_spes, err);
- 	hisi_ptt_pmus =3D find_all_hisi_ptt_pmus(&nr_ptts, err);
-=20
-diff --git a/tools/perf/arch/arm/util/cs-etm.c b/tools/perf/arch/arm/util/c=
-s-etm.c
-index 84a5d7392a5f..a1589d203b74 100644
---- a/tools/perf/arch/arm/util/cs-etm.c
-+++ b/tools/perf/arch/arm/util/cs-etm.c
-@@ -902,7 +902,7 @@ struct auxtrace_record *cs_etm_record_init(int *err)
- 	struct perf_pmu *cs_etm_pmu;
- 	struct cs_etm_recording *ptr;
-=20
--	cs_etm_pmu =3D perf_pmus__find(CORESIGHT_ETM_PMU_NAME);
-+	cs_etm_pmu =3D perf_pmus__find(host_pmus(), CORESIGHT_ETM_PMU_NAME);
-=20
- 	if (!cs_etm_pmu) {
- 		*err =3D -EINVAL;
-diff --git a/tools/perf/arch/arm64/util/pmu.c b/tools/perf/arch/arm64/util/=
-pmu.c
-index 895fb0d0610c..ba85c4218885 100644
---- a/tools/perf/arch/arm64/util/pmu.c
-+++ b/tools/perf/arch/arm64/util/pmu.c
-@@ -9,7 +9,7 @@ u64 tool_pmu__cpu_slots_per_cycle(void)
- {
- 	char path[PATH_MAX];
- 	unsigned long long slots =3D 0;
--	struct perf_pmu *pmu =3D perf_pmus__find_core_pmu();
-+	struct perf_pmu *pmu =3D perf_pmus__find_core_pmu(host_pmus());
-=20
- 	if (pmu) {
- 		perf_pmu__pathname_scnprintf(path, sizeof(path),
-diff --git a/tools/perf/arch/x86/tests/amd-ibs-period.c b/tools/perf/arch/x=
-86/tests/amd-ibs-period.c
-index 32713f8fcd5c..df218d93875d 100644
---- a/tools/perf/arch/x86/tests/amd-ibs-period.c
-+++ b/tools/perf/arch/x86/tests/amd-ibs-period.c
-@@ -930,6 +930,7 @@ static bool kernel_v6_15_or_newer(void)
- int test__amd_ibs_period(struct test_suite *test __maybe_unused,
- 			 int subtest __maybe_unused)
- {
-+	struct perf_pmus *pmus =3D host_pmus();
- 	char perf[PATH_MAX] =3D {'\0'};
- 	int ret =3D TEST_OK;
-=20
-@@ -940,8 +941,8 @@ int test__amd_ibs_period(struct test_suite *test __mayb=
-e_unused,
- 	 * of the test to fail if kernel changes it after reading it here.
- 	 */
- 	perf_event_max_sample_rate =3D get_perf_event_max_sample_rate();
--	fetch_pmu =3D perf_pmus__find("ibs_fetch");
--	op_pmu =3D perf_pmus__find("ibs_op");
-+	fetch_pmu =3D perf_pmus__find(pmus, "ibs_fetch");
-+	op_pmu =3D perf_pmus__find(pmus, "ibs_op");
-=20
- 	if (!x86__is_amd_cpu() || !fetch_pmu || !op_pmu)
- 		return TEST_SKIP;
-diff --git a/tools/perf/arch/x86/tests/amd-ibs-via-core-pmu.c b/tools/perf/=
-arch/x86/tests/amd-ibs-via-core-pmu.c
-index 78b1902f6f59..c18ed1b7544a 100644
---- a/tools/perf/arch/x86/tests/amd-ibs-via-core-pmu.c
-+++ b/tools/perf/arch/x86/tests/amd-ibs-via-core-pmu.c
-@@ -44,7 +44,7 @@ int test__amd_ibs_via_core_pmu(struct test_suite *test __=
-maybe_unused,
- 	int ret =3D TEST_OK;
- 	int fd, i;
-=20
--	ibs_pmu =3D perf_pmus__find("ibs_op");
-+	ibs_pmu =3D perf_pmus__find(host_pmus(), "ibs_op");
- 	if (!ibs_pmu)
- 		return TEST_SKIP;
-=20
-diff --git a/tools/perf/arch/x86/tests/hybrid.c b/tools/perf/arch/x86/tests=
-/hybrid.c
-index b1c36cc877ad..39fabc7448a4 100644
---- a/tools/perf/arch/x86/tests/hybrid.c
-+++ b/tools/perf/arch/x86/tests/hybrid.c
-@@ -111,10 +111,11 @@ static int test__hybrid_group_modifier1(struct evlist=
- *evlist)
-=20
- static int test__hybrid_raw1(struct evlist *evlist)
- {
-+	struct perf_pmus *pmus =3D host_pmus();
- 	struct perf_evsel *evsel;
-=20
- 	perf_evlist__for_each_evsel(evlist__core(evlist), evsel) {
--		struct perf_pmu *pmu =3D perf_pmus__find_by_type(evsel->attr.type);
-+		struct perf_pmu *pmu =3D perf_pmus__find_by_type(pmus, evsel->attr.type)=
-;
-=20
- 		TEST_ASSERT_VAL("missing pmu", pmu);
- 		TEST_ASSERT_VAL("unexpected pmu", !strncmp(pmu->name, "cpu_", 4));
-diff --git a/tools/perf/arch/x86/tests/topdown.c b/tools/perf/arch/x86/test=
-s/topdown.c
-index 520075329c37..e688d99c8235 100644
+diff --git a/tools/perf/arch/x86/tests/topdown.c b/tools/perf/arch/x86/tests/topdown.c
+index e688d99c8235..8a891739fcf4 100644
 --- a/tools/perf/arch/x86/tests/topdown.c
 +++ b/tools/perf/arch/x86/tests/topdown.c
-@@ -245,7 +245,7 @@ static int test__x86_topdown_metrics_clear(struct test_=
-suite *test __maybe_unuse
+@@ -64,13 +64,14 @@ static int event_cb(void *state, struct pmu_event_info *info)
+ 
+ static int test__x86_topdown(struct test_suite *test __maybe_unused, int subtest __maybe_unused)
+ {
++	struct perf_pmus *pmus = host_pmus();
+ 	int ret = TEST_OK;
+ 	struct perf_pmu *pmu = NULL;
+ 
  	if (!topdown_sys_has_perf_metrics())
  		return TEST_OK;
-=20
--	pmu =3D perf_pmus__find_by_type(PERF_TYPE_RAW);
-+	pmu =3D perf_pmus__find_by_type(host_pmus(), PERF_TYPE_RAW);
- 	if (!pmu || !perf_pmu__has_format(pmu, "metrics_clear"))
- 		return TEST_OK;
-=20
-diff --git a/tools/perf/arch/x86/util/auxtrace.c b/tools/perf/arch/x86/util=
-/auxtrace.c
-index 84fce0b51ccf..ab3805cb4aee 100644
---- a/tools/perf/arch/x86/util/auxtrace.c
-+++ b/tools/perf/arch/x86/util/auxtrace.c
-@@ -20,15 +20,13 @@ static
- struct auxtrace_record *auxtrace_record__init_intel(struct evlist *evlist,
- 						    int *err)
- {
--	struct perf_pmu *intel_pt_pmu;
--	struct perf_pmu *intel_bts_pmu;
-+	struct perf_pmus *pmus =3D host_pmus();
-+	struct perf_pmu *intel_pt_pmu =3D perf_pmus__find(pmus, INTEL_PT_PMU_NAME=
-);
-+	struct perf_pmu *intel_bts_pmu =3D perf_pmus__find(pmus, INTEL_BTS_PMU_NA=
-ME);
- 	struct evsel *evsel;
- 	bool found_pt =3D false;
- 	bool found_bts =3D false;
-=20
--	intel_pt_pmu =3D perf_pmus__find(INTEL_PT_PMU_NAME);
--	intel_bts_pmu =3D perf_pmus__find(INTEL_BTS_PMU_NAME);
--
- 	evlist__for_each_entry(evlist, evsel) {
- 		if (intel_pt_pmu && evsel->core.attr.type =3D=3D intel_pt_pmu->type)
- 			found_pt =3D true;
-diff --git a/tools/perf/arch/x86/util/evsel.c b/tools/perf/arch/x86/util/ev=
-sel.c
-index 23a8e662a912..bed9169283db 100644
+ 
+-	while ((pmu = perf_pmus__scan_core(pmu)) != NULL) {
++	while ((pmu = perf_pmus__scan_core(pmus, pmu)) != NULL) {
+ 		if (perf_pmu__for_each_event(pmu, /*skip_duplicate_pmus=*/false, &ret, event_cb))
+ 			break;
+ 	}
+diff --git a/tools/perf/arch/x86/util/evsel.c b/tools/perf/arch/x86/util/evsel.c
+index bed9169283db..ce82ddb24124 100644
 --- a/tools/perf/arch/x86/util/evsel.c
 +++ b/tools/perf/arch/x86/util/evsel.c
-@@ -132,6 +132,7 @@ static void ibs_l3miss_warn(void)
-=20
- void arch__post_evsel_config(struct evsel *evsel, struct perf_event_attr *=
-attr)
+@@ -46,10 +46,10 @@ bool evsel__sys_has_perf_metrics(const struct evsel *evsel)
+ 
+ bool arch_evsel__must_be_in_group(const struct evsel *evsel)
  {
-+	struct perf_pmus *pmus;
- 	struct perf_pmu *evsel_pmu, *ibs_fetch_pmu, *ibs_op_pmu;
- 	static int warned_once;
-=20
-@@ -142,8 +143,9 @@ void arch__post_evsel_config(struct evsel *evsel, struc=
-t perf_event_attr *attr)
- 	if (!evsel_pmu)
- 		return;
-=20
--	ibs_fetch_pmu =3D perf_pmus__find("ibs_fetch");
--	ibs_op_pmu =3D perf_pmus__find("ibs_op");
-+	pmus =3D host_pmus();
-+	ibs_fetch_pmu =3D perf_pmus__find(pmus, "ibs_fetch");
-+	ibs_op_pmu =3D perf_pmus__find(pmus, "ibs_op");
-=20
- 	if (ibs_fetch_pmu && ibs_fetch_pmu->type =3D=3D evsel_pmu->type) {
- 		if (attr->config & IBS_FETCH_L3MISSONLY) {
-diff --git a/tools/perf/arch/x86/util/intel-bts.c b/tools/perf/arch/x86/uti=
-l/intel-bts.c
-index 2f810ff62a03..8d5ebc1706be 100644
---- a/tools/perf/arch/x86/util/intel-bts.c
-+++ b/tools/perf/arch/x86/util/intel-bts.c
-@@ -308,7 +308,8 @@ static int intel_bts_snapshot_finish(struct auxtrace_re=
-cord *itr)
-=20
- struct auxtrace_record *intel_bts_recording_init(int *err)
- {
--	struct perf_pmu *intel_bts_pmu =3D perf_pmus__find(INTEL_BTS_PMU_NAME);
-+	struct perf_pmu *intel_bts_pmu =3D perf_pmus__find(host_pmus(),
-+							 INTEL_BTS_PMU_NAME);
- 	struct intel_bts_recording *btsr;
-=20
- 	if (!intel_bts_pmu)
-diff --git a/tools/perf/arch/x86/util/intel-pt.c b/tools/perf/arch/x86/util=
-/intel-pt.c
-index 654da508993e..c02f24382cdd 100644
---- a/tools/perf/arch/x86/util/intel-pt.c
-+++ b/tools/perf/arch/x86/util/intel-pt.c
-@@ -1177,7 +1177,8 @@ static int intel_pt_perf_config(const char *var, cons=
-t char *value, void *data)
-=20
- struct auxtrace_record *intel_pt_recording_init(int *err)
- {
--	struct perf_pmu *intel_pt_pmu =3D perf_pmus__find(INTEL_PT_PMU_NAME);
-+	struct perf_pmu *intel_pt_pmu =3D perf_pmus__find(host_pmus(),
-+							INTEL_PT_PMU_NAME);
- 	struct intel_pt_recording *ptr;
-=20
- 	if (!intel_pt_pmu)
-diff --git a/tools/perf/arch/x86/util/topdown.c b/tools/perf/arch/x86/util/=
-topdown.c
-index 64bc64e335a2..b42eebaebfba 100644
---- a/tools/perf/arch/x86/util/topdown.c
-+++ b/tools/perf/arch/x86/util/topdown.c
-@@ -26,7 +26,7 @@ bool topdown_sys_has_perf_metrics(void)
- 	 * The slots event is only available when the core PMU
- 	 * supports the perf metrics feature.
- 	 */
--	pmu =3D perf_pmus__find_by_type(PERF_TYPE_RAW);
-+	pmu =3D perf_pmus__find_by_type(host_pmus(), PERF_TYPE_RAW);
- 	if (pmu && perf_pmu__have_event(pmu, "slots"))
- 		has_perf_metrics =3D true;
-=20
+-	if (!evsel__sys_has_perf_metrics(evsel))
++	if (!arch_is_topdown_metrics(evsel) && !arch_is_topdown_slots(evsel))
+ 		return false;
+ 
+-	return arch_is_topdown_metrics(evsel) || arch_is_topdown_slots(evsel);
++	return evsel__sys_has_perf_metrics(evsel);
+ }
+ 
+ int arch_evsel__hw_name(struct evsel *evsel, char *bf, size_t size)
 diff --git a/tools/perf/bench/pmu-scan.c b/tools/perf/bench/pmu-scan.c
-index 0c1334f46035..2ec113ab7f75 100644
+index 2ec113ab7f75..555524dae390 100644
 --- a/tools/perf/bench/pmu-scan.c
 +++ b/tools/perf/bench/pmu-scan.c
-@@ -76,6 +76,7 @@ static int save_result(void)
-=20
- static int check_result(bool core_only)
- {
-+	struct perf_pmus *pmus =3D host_pmus();
- 	struct pmu_scan_result *r;
- 	struct perf_pmu *pmu;
+@@ -47,7 +47,7 @@ static int save_result(void)
  	struct list_head *list;
-@@ -86,7 +87,7 @@ static int check_result(bool core_only)
- 		if (core_only && !r->is_core)
- 			continue;
-=20
--		pmu =3D perf_pmus__find(r->name);
-+		pmu =3D perf_pmus__find(pmus, r->name);
- 		if (pmu =3D=3D NULL) {
- 			pr_err("Cannot find PMU %s\n", r->name);
- 			return -1;
-diff --git a/tools/perf/builtin-stat.c b/tools/perf/builtin-stat.c
-index e952ea55f0e6..18ae2f6e1fac 100644
---- a/tools/perf/builtin-stat.c
-+++ b/tools/perf/builtin-stat.c
-@@ -1995,6 +1995,7 @@ static int default_evlist_evsel_cmp(void *priv __mayb=
-e_unused,
- static int add_default_events(void)
+ 	struct pmu_scan_result *r;
+ 
+-	while ((pmu = perf_pmus__scan(pmu)) != NULL) {
++	while ((pmu = perf_pmus__scan(pmus, pmu)) != NULL) {
+ 		r = realloc(results, (nr_pmus + 1) * sizeof(*r));
+ 		if (r == NULL)
+ 			return -ENOMEM;
+@@ -152,9 +152,9 @@ static int run_pmu_scan(void)
+ 		for (unsigned int i = 0; i < iterations; i++) {
+ 			gettimeofday(&start, NULL);
+ 			if (core_only)
+-				perf_pmus__scan_core(NULL);
++				perf_pmus__scan_core(pmus, NULL);
+ 			else
+-				perf_pmus__scan(NULL);
++				perf_pmus__scan(pmus, NULL);
+ 			gettimeofday(&end, NULL);
+ 			timersub(&end, &start, &diff);
+ 			runtime_us = diff.tv_sec * USEC_PER_SEC + diff.tv_usec;
+diff --git a/tools/perf/tests/event_groups.c b/tools/perf/tests/event_groups.c
+index c119ff114948..ae5fdea166d0 100644
+--- a/tools/perf/tests/event_groups.c
++++ b/tools/perf/tests/event_groups.c
+@@ -51,10 +51,11 @@ static int event_open(int type, unsigned long config, int group_fd)
+ 
+ static int setup_uncore_event(void)
  {
- 	const char *pmu =3D parse_events_option_args.pmu_filter ?: "all";
-+	struct perf_pmus *pmus =3D host_pmus();
- 	struct parse_events_error err;
- 	struct evlist *evlist =3D evlist__new();
- 	struct evsel *evsel;
-@@ -2015,7 +2016,7 @@ static int add_default_events(void)
- 		 * will use this approach. To determine transaction support
- 		 * on an architecture test for such a metric name.
- 		 */
--		if (!metricgroup__has_metric_or_groups(pmu, "transaction")) {
-+		if (!metricgroup__has_metric_or_groups(pmus, pmu, "transaction")) {
- 			pr_err("Missing transaction metrics\n");
- 			ret =3D -1;
- 			goto out;
-@@ -2050,7 +2051,7 @@ static int add_default_events(void)
- 			smi_reset =3D true;
- 		}
-=20
--		if (!metricgroup__has_metric_or_groups(pmu, "smi")) {
-+		if (!metricgroup__has_metric_or_groups(pmus, pmu, "smi")) {
- 			pr_err("Missing smi metrics\n");
- 			ret =3D -1;
- 			goto out;
-@@ -2126,7 +2127,8 @@ static int add_default_events(void)
- 		for (size_t i =3D 0; i < ARRAY_SIZE(default_metricgroup_names); i++) {
- 			struct evlist *metric_evlist;
-=20
--			if (!metricgroup__has_metric_or_groups(pmu, default_metricgroup_names[i=
-]))
-+			if (!metricgroup__has_metric_or_groups(pmus, pmu,
-+							       default_metricgroup_names[i]))
- 				continue;
-=20
- 			if ((int)i > detailed_run)
-diff --git a/tools/perf/tests/parse-events.c b/tools/perf/tests/parse-event=
-s.c
-index 67fc89f45785..537399b15e74 100644
++	struct perf_pmus *pmus = host_pmus();
+ 	struct perf_pmu *pmu = NULL;
+ 	int i, fd;
+ 
+-	while ((pmu = perf_pmus__scan(pmu)) != NULL) {
++	while ((pmu = perf_pmus__scan(pmus, pmu)) != NULL) {
+ 		for (i = 0; i < NR_UNCORE_PMUS; i++) {
+ 			if (!strcmp(uncore_pmus[i].name, pmu->name)) {
+ 				pr_debug("Using %s for uncore pmu event\n", pmu->name);
+diff --git a/tools/perf/tests/mmap-basic.c b/tools/perf/tests/mmap-basic.c
+index b82226d55264..8799c1872aec 100644
+--- a/tools/perf/tests/mmap-basic.c
++++ b/tools/perf/tests/mmap-basic.c
+@@ -276,7 +276,7 @@ static int test_stat_user_read(u64 event, enum user_read_state enabled)
+ 	}
+ 	perf_thread_map__set_pid(threads, 0, 0);
+ 
+-	while ((pmu = perf_pmus__scan_core(pmu)) != NULL) {
++	while ((pmu = perf_pmus__scan_core(pmus, pmu)) != NULL) {
+ 		enum user_read_state saved_user_read_state = set_user_read(pmu, enabled);
+ 		struct perf_event_attr attr = {
+ 			.type	= PERF_TYPE_HARDWARE,
+diff --git a/tools/perf/tests/parse-events.c b/tools/perf/tests/parse-events.c
+index 537399b15e74..53e0ebb4bf7a 100644
 --- a/tools/perf/tests/parse-events.c
 +++ b/tools/perf/tests/parse-events.c
-@@ -648,7 +648,7 @@ static int test__checkevent_pmu(struct evlist *evlist)
+@@ -141,6 +141,7 @@ static int test__checkevent_tracepoint_multi(struct evlist *evlist)
+ 
+ static int test__checkevent_raw(struct evlist *evlist)
  {
-=20
- 	struct evsel *evsel =3D evlist__first(evlist);
--	struct perf_pmu *core_pmu =3D perf_pmus__find_core_pmu();
-+	struct perf_pmu *core_pmu =3D perf_pmus__find_core_pmu(host_pmus());
-=20
- 	TEST_ASSERT_EVSEL("wrong number of entries", 1 =3D=3D evlist__nr_entries(=
-evlist), evsel);
- 	TEST_ASSERT_EVSEL("wrong type", core_pmu->type =3D=3D evsel->core.attr.ty=
-pe, evsel);
-@@ -712,7 +712,7 @@ static int test__checkevent_list(struct evlist *evlist)
- static int test__checkevent_pmu_name(struct evlist *evlist)
- {
- 	struct evsel *evsel =3D evlist__first(evlist);
--	struct perf_pmu *core_pmu =3D perf_pmus__find_core_pmu();
-+	struct perf_pmu *core_pmu =3D perf_pmus__find_core_pmu(host_pmus());
- 	char buf[256];
-=20
- 	/* default_core/config=3D1,name=3Dkrava/u */
-@@ -736,7 +736,7 @@ static int test__checkevent_pmu_name(struct evlist *evl=
-ist)
- static int test__checkevent_pmu_partial_time_callgraph(struct evlist *evli=
-st)
- {
- 	struct evsel *evsel =3D evlist__first(evlist);
--	struct perf_pmu *core_pmu =3D perf_pmus__find_core_pmu();
-+	struct perf_pmu *core_pmu =3D perf_pmus__find_core_pmu(host_pmus());
-=20
- 	/* default_core/config=3D1,call-graph=3Dfp,time,period=3D100000/ */
- 	TEST_ASSERT_EVLIST("wrong number of entries",
-@@ -769,7 +769,7 @@ static int test__checkevent_pmu_partial_time_callgraph(=
-struct evlist *evlist)
- static int test__checkevent_pmu_events(struct evlist *evlist)
- {
++	struct perf_pmus *pmus __maybe_unused = host_pmus();
  	struct evsel *evsel;
--	struct perf_pmu *core_pmu =3D perf_pmus__find_core_pmu();
-+	struct perf_pmu *core_pmu =3D perf_pmus__find_core_pmu(host_pmus());
-=20
- 	TEST_ASSERT_EVLIST("wrong number of entries", 1 <=3D evlist__nr_entries(e=
-vlist), evlist);
-=20
-@@ -1775,7 +1775,7 @@ static int test__checkevent_config_cache(struct evlis=
-t *evlist)
-=20
- static bool test__pmu_default_core_event_valid(void)
+ 	bool raw_type_match = false;
+ 
+@@ -163,7 +164,7 @@ static int test__checkevent_raw(struct evlist *evlist)
+ 		 */
+ 		type_matched = raw_type_match = true;
+ #else
+-		while ((pmu = perf_pmus__scan(pmu)) != NULL) {
++		while ((pmu = perf_pmus__scan(pmus, pmu)) != NULL) {
+ 			if (pmu->type == evsel->core.attr.type) {
+ 				TEST_ASSERT_EVSEL("PMU type expected once", !type_matched, evsel);
+ 				type_matched = true;
+@@ -1799,9 +1800,10 @@ static int test__intel_pt(struct evlist *evlist)
+ 
+ static bool test__acr_valid(void)
  {
--	struct perf_pmu *pmu =3D perf_pmus__find_core_pmu();
-+	struct perf_pmu *pmu =3D perf_pmus__find_core_pmu(host_pmus());
-=20
- 	if (!pmu)
- 		return false;
-@@ -1785,7 +1785,7 @@ static bool test__pmu_default_core_event_valid(void)
-=20
- static bool test__intel_pt_valid(void)
++	struct perf_pmus *pmus = host_pmus();
+ 	struct perf_pmu *pmu = NULL;
+ 
+-	while ((pmu = perf_pmus__scan_core(pmu)) != NULL) {
++	while ((pmu = perf_pmus__scan_core(pmus, pmu)) != NULL) {
+ 		if (perf_pmu__has_format(pmu, "acr_mask"))
+ 			return true;
+ 	}
+@@ -2710,10 +2712,11 @@ static int test__terms2(struct test_suite *test __maybe_unused, int subtest __ma
+ 
+ static int test__pmu_events(struct test_suite *test __maybe_unused, int subtest __maybe_unused)
  {
--	return !!perf_pmus__find("intel_pt");
-+	return !!perf_pmus__find(host_pmus(), "intel_pt");
- }
-=20
- static int test__intel_pt(struct evlist *evlist)
-@@ -2631,7 +2631,7 @@ static int combine_test_results(int existing, int lat=
-est)
- static int test_events(const struct evlist_test *events, int cnt)
++	struct perf_pmus *pmus = host_pmus();
+ 	struct perf_pmu *pmu = NULL;
+ 	int ret = TEST_OK;
+ 
+-	while ((pmu = perf_pmus__scan(pmu)) != NULL) {
++	while ((pmu = perf_pmus__scan(pmus, pmu)) != NULL) {
+ 		struct stat st;
+ 		char path[PATH_MAX];
+ 		char pmu_event[PATH_MAX];
+diff --git a/tools/perf/tests/pmu-events.c b/tools/perf/tests/pmu-events.c
+index 3f8b8fc5216d..9b479185f318 100644
+--- a/tools/perf/tests/pmu-events.c
++++ b/tools/perf/tests/pmu-events.c
+@@ -731,10 +731,11 @@ static struct perf_pmu_test_pmu test_pmus[] = {
+ static int test__aliases(struct test_suite *test __maybe_unused,
+ 			int subtest __maybe_unused)
  {
- 	int ret =3D TEST_OK;
--	struct perf_pmu *core_pmu =3D perf_pmus__find_core_pmu();
-+	struct perf_pmu *core_pmu =3D perf_pmus__find_core_pmu(host_pmus());
-=20
- 	for (int i =3D 0; i < cnt; i++) {
- 		struct evlist_test e =3D events[i];
-diff --git a/tools/perf/trace/beauty/perf_event_open.c b/tools/perf/trace/b=
-eauty/perf_event_open.c
-index bfdf322c6ede..5977c06f8da2 100644
---- a/tools/perf/trace/beauty/perf_event_open.c
-+++ b/tools/perf/trace/beauty/perf_event_open.c
-@@ -1,6 +1,7 @@
- // SPDX-License-Identifier: LGPL-2.1
- #include <string.h>
- #include "trace/beauty/beauty.h"
-+#include "util/pmus.h"
- #include "util/evsel_fprintf.h"
- #include <linux/perf_event.h>
-=20
-@@ -75,7 +76,8 @@ static size_t perf_event_attr___scnprintf(struct perf_eve=
-nt_attr *attr, char *bf
- 		.bf	 =3D bf,
- 	};
-=20
--	perf_event_attr__fprintf(stdout, attr, attr__fprintf, &args);
-+	perf_event_attr__fprintf(stdout, attr, attr__fprintf, &args,
-+				 host_pmus());
- 	return args.printed + scnprintf(bf + args.printed, size - args.printed, "=
- }");
- }
-=20
-diff --git a/tools/perf/util/aslr.c b/tools/perf/util/aslr.c
-index f9ecb6d3f5fb..fa8356e30f0c 100644
---- a/tools/perf/util/aslr.c
-+++ b/tools/perf/util/aslr.c
-@@ -3,6 +3,7 @@
-=20
- #include "addr_location.h"
- #include "debug.h"
-+#include "env.h"
- #include "event.h"
- #include "evsel.h"
- #include "evlist.h"
-@@ -1257,9 +1258,10 @@ void aslr_tool__strip_attr_event(union perf_event *e=
-vent, struct evlist *evlist)
- 		    attr_size >=3D (offsetof(struct perf_event_attr, bp_addr) + sizeof(u=
-64))) {
- 			event->attr.attr.bp_addr =3D 0;
- 		} else if (type >=3D PERF_TYPE_MAX) {
-+			struct perf_env *env =3D evlist__env(evlist) ?: host_env();
- 			struct perf_pmu *pmu;
-=20
--			pmu =3D perf_pmus__find_by_type(type);
-+			pmu =3D perf_pmus__find_by_type(perf_env__pmus(env), type);
- 			if (pmu && (!strcmp(pmu->name, "kprobe") ||
- 				    !strcmp(pmu->name, "uprobe"))) {
- 				if (attr_size >=3D (offsetof(struct perf_event_attr, config1) + sizeof=
-(u64)))
-@@ -1411,6 +1413,7 @@ int aslr_tool__cache_orig_attrs(struct perf_tool *too=
-l, struct evsel *evsel)
-=20
- void aslr_tool__strip_evlist(const struct perf_tool *tool __maybe_unused, =
-struct evlist *evlist)
- {
-+	struct perf_pmus *pmus =3D evlist__pmus(evlist);
++	struct perf_pmus *pmus = host_pmus();
+ 	struct perf_pmu *pmu = NULL;
+ 	unsigned long i;
+ 
+-	while ((pmu = perf_pmus__scan_core(pmu)) != NULL) {
++	while ((pmu = perf_pmus__scan_core(pmus, pmu)) != NULL) {
+ 		int count = 0;
+ 
+ 		if (list_empty(&pmu->format)) {
+diff --git a/tools/perf/tests/uncore-event-sorting.c b/tools/perf/tests/uncore-event-sorting.c
+index 7756777c54c2..9bc58d86bcc6 100644
+--- a/tools/perf/tests/uncore-event-sorting.c
++++ b/tools/perf/tests/uncore-event-sorting.c
+@@ -84,6 +84,7 @@ static int test__uncore_event_sorting(struct test_suite *test __maybe_unused,
+ 	struct evlist *evlist = NULL;
+ 	struct parse_events_error err;
  	struct evsel *evsel;
-=20
- 	evlist__for_each_entry(evlist, evsel) {
-@@ -1423,7 +1426,7 @@ void aslr_tool__strip_evlist(const struct perf_tool *=
-tool __maybe_unused, struct
- 		if (evsel->core.attr.type =3D=3D PERF_TYPE_BREAKPOINT) {
- 			evsel->core.attr.bp_addr =3D 0;
- 		} else if (evsel->core.attr.type >=3D PERF_TYPE_MAX) {
--			struct perf_pmu *pmu =3D perf_pmus__find_by_type(evsel->core.attr.type)=
-;
-+			struct perf_pmu *pmu =3D perf_pmus__find_by_type(pmus, evsel->core.attr=
-.type);
-=20
- 			if (pmu && (!strcmp(pmu->name, "kprobe") ||
- 				    !strcmp(pmu->name, "uprobe"))) {
++	struct perf_pmus *pmus = host_pmus();
+ 	struct perf_pmu *pmu = NULL;
+ 	char *pmu_prefix = NULL;
+ 	struct match_state m = { NULL, NULL };
+@@ -92,7 +93,7 @@ static int test__uncore_event_sorting(struct test_suite *test __maybe_unused,
+ 
+ 	parse_events_error__init(&err);
+ 
+-	while ((pmu = perf_pmus__scan(pmu)) != NULL) {
++	while ((pmu = perf_pmus__scan(pmus, pmu)) != NULL) {
+ 		size_t len;
+ 		struct perf_pmu *sibling;
+ 
+@@ -104,7 +105,7 @@ static int test__uncore_event_sorting(struct test_suite *test __maybe_unused,
+ 			continue;
+ 
+ 		sibling = pmu;
+-		while ((sibling = perf_pmus__scan(sibling)) != NULL) {
++		while ((sibling = perf_pmus__scan(pmus, sibling)) != NULL) {
+ 			if (sibling->is_core)
+ 				continue;
+ 			if (pmu_name_len_no_suffix(sibling->name) == len &&
+diff --git a/tools/perf/util/cputopo.c b/tools/perf/util/cputopo.c
+index e826f48818fa..2f5c6f6c85f8 100644
+--- a/tools/perf/util/cputopo.c
++++ b/tools/perf/util/cputopo.c
+@@ -483,7 +483,7 @@ struct hybrid_topology *hybrid_topology__new(void)
+ 		return NULL;
+ 
+ 	tp->nr = nr;
+-	while ((pmu = perf_pmus__scan_core(pmu)) != NULL) {
++	while ((pmu = perf_pmus__scan_core(pmus, pmu)) != NULL) {
+ 		if (load_hybrid_node(&tp->nodes[i], pmu)) {
+ 			hybrid_topology__delete(tp);
+ 			return NULL;
 diff --git a/tools/perf/util/env.c b/tools/perf/util/env.c
-index ad19083769ed..bc81e19b9489 100644
+index bc81e19b9489..00803cfa371f 100644
 --- a/tools/perf/util/env.c
 +++ b/tools/perf/util/env.c
-@@ -741,7 +741,7 @@ int perf_env__read_core_pmu_caps(struct perf_env *env)
- 		return -ENODEV;
-=20
- 	if (nr_pmu =3D=3D 1) {
--		pmu =3D perf_pmus__find_core_pmu();
-+		pmu =3D perf_pmus__find_core_pmu(pmus);
- 		if (!pmu)
- 			return -ENODEV;
- 		ret =3D perf_pmu__caps_parse(pmu);
-diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
-index 9e8db7d97a75..fd03ef64a766 100644
---- a/tools/perf/util/evsel.c
-+++ b/tools/perf/util/evsel.c
-@@ -2475,7 +2475,8 @@ static void display_attr(struct perf_event_attr *attr=
-)
- 	if (verbose >=3D 2 || debug_peo_args) {
- 		fprintf(stderr, "%.60s\n", graph_dotted_line);
- 		fprintf(stderr, "perf_event_attr:\n");
--		perf_event_attr__fprintf(stderr, attr, __open_attr__fprintf, NULL);
-+		perf_event_attr__fprintf(stderr, attr, __open_attr__fprintf, NULL,
-+					 host_pmus());
- 		fprintf(stderr, "%.60s\n", graph_dotted_line);
- 	}
- }
-@@ -4332,7 +4333,8 @@ bool evsel__fallback(struct evsel *evsel, struct targ=
-et *target, int err,
- 		 * available even if no PMU support. PPC returned ENXIO rather
- 		 * than ENODEV or ENOENT until 2.6.37.
- 		 */
--		evsel->pmu =3D perf_pmus__find_by_type(PERF_TYPE_SOFTWARE);
-+		evsel->pmu =3D perf_pmus__find_by_type(host_pmus(),
-+						     PERF_TYPE_SOFTWARE);
- 		assert(evsel->pmu); /* software is a "well-known" and can't fail PMU typ=
-e. */
-=20
- 		/* Configure the event. */
-diff --git a/tools/perf/util/evsel_fprintf.c b/tools/perf/util/evsel_fprint=
-f.c
-index 0f7a25500a44..ed7d13461575 100644
---- a/tools/perf/util/evsel_fprintf.c
-+++ b/tools/perf/util/evsel_fprintf.c
-@@ -2,6 +2,7 @@
- #include <inttypes.h>
- #include <stdio.h>
- #include <stdbool.h>
-+#include "util/env.h"
- #include "util/evlist.h"
- #include "evsel.h"
- #include "util/evsel_fprintf.h"
-@@ -66,8 +67,11 @@ int evsel__fprintf(struct evsel *evsel, struct perf_attr=
-_details *details, FILE
- 	printed +=3D fprintf(fp, "%s", evsel__name(evsel));
-=20
- 	if (details->verbose) {
-+		struct perf_env *env =3D evsel__env(evsel) ?: host_env();
-+
- 		printed +=3D perf_event_attr__fprintf(fp, &evsel->core.attr,
--						    __print_attr__fprintf, &first);
-+						    __print_attr__fprintf, &first,
-+						    perf_env__pmus(env));
- 	} else if (details->freq) {
- 		const char *term =3D "sample_freq";
-=20
-diff --git a/tools/perf/util/evsel_fprintf.h b/tools/perf/util/evsel_fprint=
-f.h
-index c8a9fac2f2dd..792437ceb578 100644
---- a/tools/perf/util/evsel_fprintf.h
-+++ b/tools/perf/util/evsel_fprintf.h
-@@ -6,6 +6,7 @@
- #include <stdbool.h>
-=20
- struct evsel;
-+struct perf_pmus;
-=20
- struct perf_attr_details {
- 	bool freq;
-@@ -46,5 +47,6 @@ int sample__fprintf_sym(struct perf_sample *sample, struc=
-t addr_location *al,
- typedef int (*attr__fprintf_f)(FILE *, const char *, const char *, void *)=
-;
-=20
- int perf_event_attr__fprintf(FILE *fp, struct perf_event_attr *attr,
--			     attr__fprintf_f attr__fprintf, void *priv);
-+			     attr__fprintf_f attr__fprintf, void *priv,
-+			     struct perf_pmus *pmus);
- #endif // __PERF_EVSEL_H
+@@ -600,11 +600,12 @@ int perf_env__read_cpu_topology_map(struct perf_env *env)
+ 
+ static int perf_env__read_pmu_mappings(struct perf_env *env)
+ {
++	struct perf_pmus *pmus = host_pmus();
+ 	struct perf_pmu *pmu = NULL;
+ 	u32 pmu_num = 0;
+ 	struct strbuf sb;
+ 
+-	while ((pmu = perf_pmus__scan(pmu)))
++	while ((pmu = perf_pmus__scan(pmus, pmu)))
+ 		pmu_num++;
+ 
+ 	if (!pmu_num) {
+@@ -615,7 +616,7 @@ static int perf_env__read_pmu_mappings(struct perf_env *env)
+ 	if (strbuf_init(&sb, 128 * pmu_num) < 0)
+ 		return -ENOMEM;
+ 
+-	while ((pmu = perf_pmus__scan(pmu))) {
++	while ((pmu = perf_pmus__scan(pmus, pmu))) {
+ 		if (strbuf_addf(&sb, "%u:%s", pmu->type, pmu->name) < 0)
+ 			goto error;
+ 		/* include a NULL character at the end */
+@@ -758,7 +759,7 @@ int perf_env__read_core_pmu_caps(struct perf_env *env)
+ 	if (!pmu_caps)
+ 		return -ENOMEM;
+ 
+-	while ((pmu = perf_pmus__scan_core(pmu)) != NULL) {
++	while ((pmu = perf_pmus__scan_core(pmus, pmu)) != NULL) {
+ 		if (perf_pmu__caps_parse(pmu) <= 0)
+ 			continue;
+ 		ret = __perf_env__read_core_pmu_caps(pmu, &pmu_caps[i].nr_caps,
+diff --git a/tools/perf/util/evlist.c b/tools/perf/util/evlist.c
+index 555b2b2fe244..ac92b1ad77b6 100644
+--- a/tools/perf/util/evlist.c
++++ b/tools/perf/util/evlist.c
+@@ -128,10 +128,11 @@ struct evlist *evlist__new_default(const struct target *target, bool sample_call
+ 		if (err)
+ 			goto out_err;
+ 	} else {
++		struct perf_pmus *pmus = host_pmus();
+ 		struct evsel *leader = NULL;
+ 
+ 		/* Fallback for cross-platform file analysis missing the topology header */
+-		while ((pmu = perf_pmus__scan_core(pmu)) != NULL) {
++		while ((pmu = perf_pmus__scan_core(pmus, pmu)) != NULL) {
+ 			snprintf(buf, sizeof(buf), "%s/cycles/%s", pmu->name,
+ 				can_profile_kernel ? "P" : "Pu");
+ 			err = parse_event(evlist, buf);
 diff --git a/tools/perf/util/header.c b/tools/perf/util/header.c
-index 2b967660e45c..aab68554ecde 100644
+index aab68554ecde..25845cce6dd6 100644
 --- a/tools/perf/util/header.c
 +++ b/tools/perf/util/header.c
-@@ -1722,7 +1722,7 @@ static int __write_pmu_caps(struct feat_fd *ff, struc=
-t perf_pmu *pmu,
- static int write_cpu_pmu_caps(struct feat_fd *ff,
+@@ -873,6 +873,7 @@ static int write_numa_topology(struct feat_fd *ff,
+ static int write_pmu_mappings(struct feat_fd *ff,
  			      struct evlist *evlist __maybe_unused)
  {
--	struct perf_pmu *cpu_pmu =3D perf_pmus__find_core_pmu();
-+	struct perf_pmu *cpu_pmu =3D perf_pmus__find_core_pmu(host_pmus());
++	struct perf_pmus *pmus = host_pmus();
+ 	struct perf_pmu *pmu = NULL;
+ 	u32 pmu_num = 0;
  	int ret;
-=20
- 	if (!cpu_pmu)
-@@ -2518,6 +2518,7 @@ static int __desc_attr__fprintf(FILE *fp, const char =
-*name, const char *val,
-=20
- static void print_event_desc(struct feat_fd *ff, FILE *fp)
+@@ -881,14 +882,14 @@ static int write_pmu_mappings(struct feat_fd *ff,
+ 	 * Do a first pass to count number of pmu to avoid lseek so this
+ 	 * works in pipe mode as well.
+ 	 */
+-	while ((pmu = perf_pmus__scan(pmu)))
++	while ((pmu = perf_pmus__scan(pmus, pmu)))
+ 		pmu_num++;
+ 
+ 	ret = do_write(ff, &pmu_num, sizeof(pmu_num));
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	while ((pmu = perf_pmus__scan(pmu))) {
++	while ((pmu = perf_pmus__scan(pmus, pmu))) {
+ 		ret = do_write(ff, &pmu->type, sizeof(pmu->type));
+ 		if (ret < 0)
+ 			return ret;
+@@ -1738,11 +1739,12 @@ static int write_cpu_pmu_caps(struct feat_fd *ff,
+ static int write_pmu_caps(struct feat_fd *ff,
+ 			  struct evlist *evlist __maybe_unused)
  {
-+	struct perf_pmus *pmus =3D perf_env__pmus(&ff->ph->env);
- 	struct evsel *evsel, *events;
- 	u32 j;
- 	u64 *id;
-@@ -2545,7 +2546,7 @@ static void print_event_desc(struct feat_fd *ff, FILE=
- *fp)
- 			fprintf(fp, " }");
- 		}
-=20
--		perf_event_attr__fprintf(fp, &evsel->core.attr, __desc_attr__fprintf, NU=
-LL);
-+		perf_event_attr__fprintf(fp, &evsel->core.attr, __desc_attr__fprintf, NU=
-LL, pmus);
-=20
- 		fputc('\n', fp);
- 	}
-@@ -5800,9 +5801,9 @@ size_t perf_event__fprintf_event_update(union perf_ev=
-ent *event, FILE *fp)
- 	return ret;
- }
-=20
--size_t perf_event__fprintf_attr(union perf_event *event, FILE *fp)
-+size_t perf_event__fprintf_attr(union perf_event *event, FILE *fp, struct =
-perf_pmus *pmus)
++	struct perf_pmus *pmus = host_pmus();
+ 	struct perf_pmu *pmu = NULL;
+ 	int nr_pmu = 0;
+ 	int ret;
+ 
+-	while ((pmu = perf_pmus__scan(pmu))) {
++	while ((pmu = perf_pmus__scan(pmus, pmu))) {
+ 		if (!strcmp(pmu->name, "cpu")) {
+ 			/*
+ 			 * The "cpu" PMU is special and covered by
+@@ -1768,7 +1770,7 @@ static int write_pmu_caps(struct feat_fd *ff,
+ 	 * of perf_pmus__scan.
+ 	 */
+ 	pmu = NULL;
+-	while ((pmu = perf_pmus__scan(pmu))) {
++	while ((pmu = perf_pmus__scan(pmus, pmu))) {
+ 		if (!strcmp(pmu->name, "cpu")) {
+ 			/* Skip as above. */
+ 			continue;
+diff --git a/tools/perf/util/mem-events.c b/tools/perf/util/mem-events.c
+index 0cdcb47647bd..1b2168a1fb1f 100644
+--- a/tools/perf/util/mem-events.c
++++ b/tools/perf/util/mem-events.c
+@@ -42,7 +42,9 @@ struct perf_mem_event *perf_pmu__mem_events_ptr(struct perf_pmu *pmu, int i)
+ 
+ static struct perf_pmu *perf_pmus__scan_mem(struct perf_pmu *pmu)
  {
--	return perf_event_attr__fprintf(fp, &event->attr.attr, __desc_attr__fprin=
-tf, NULL);
-+	return perf_event_attr__fprintf(fp, &event->attr.attr, __desc_attr__fprin=
-tf, NULL, pmus);
- }
-=20
- int perf_event__process_attr(const struct perf_tool *tool __maybe_unused,
-@@ -5846,7 +5847,8 @@ int perf_event__process_attr(const struct perf_tool *=
-tool __maybe_unused,
+-	while ((pmu = perf_pmus__scan(pmu)) != NULL) {
++	struct perf_pmus *pmus = host_pmus();
++
++	while ((pmu = perf_pmus__scan(pmus, pmu)) != NULL) {
+ 		if (pmu->mem_events)
+ 			return pmu;
  	}
-=20
- 	if (dump_trace)
--		perf_event__fprintf_attr(event, stdout);
-+		perf_event__fprintf_attr(event, stdout,
-+					 evlist__pmus(evlist));
-=20
- 	if (evlist =3D=3D NULL) {
- 		*pevlist =3D evlist =3D evlist__new();
-diff --git a/tools/perf/util/header.h b/tools/perf/util/header.h
-index 5bbf16342b4d..dfd48f3efb90 100644
---- a/tools/perf/util/header.h
-+++ b/tools/perf/util/header.h
-@@ -184,7 +184,7 @@ int perf_event__process_attr(const struct perf_tool *to=
-ol, union perf_event *eve
- int perf_event__process_event_update(const struct perf_tool *tool,
- 				     union perf_event *event,
- 				     struct evlist **pevlist);
--size_t perf_event__fprintf_attr(union perf_event *event, FILE *fp);
-+size_t perf_event__fprintf_attr(union perf_event *event, FILE *fp, struct =
-perf_pmus *pmus);
- size_t perf_event__fprintf_event_update(union perf_event *event, FILE *fp)=
-;
- #ifdef HAVE_LIBTRACEEVENT
- int perf_event__process_tracing_data(const struct perf_tool *tool,
 diff --git a/tools/perf/util/metricgroup.c b/tools/perf/util/metricgroup.c
-index 91660a258f74..1121bff727e8 100644
+index 1121bff727e8..5b1d0f965df9 100644
 --- a/tools/perf/util/metricgroup.c
 +++ b/tools/perf/util/metricgroup.c
-@@ -388,14 +388,14 @@ static bool match_metric_or_groups(const char *metric=
-_or_groups, const char *sou
- 	return m && match_metric_or_groups(m + 1, sought);
- }
-=20
--static bool match_pm_metric_or_groups(const struct pmu_metric *pm, const c=
-har *pmu,
--				      const char *metric_or_groups)
-+static bool match_pm_metric_or_groups(struct perf_pmus *pmus, const struct=
- pmu_metric *pm,
-+				      const char *pmu, const char *metric_or_groups)
- {
- 	const char *pm_pmu =3D pm->pmu ?: "cpu";
- 	struct perf_pmu *perf_pmu =3D NULL;
-=20
- 	if (pm->pmu)
--		perf_pmu =3D perf_pmus__find(pm->pmu);
-+		perf_pmu =3D perf_pmus__find(pmus, pm->pmu);
-=20
- 	if (strcmp(pmu, "all") && strcmp(pm_pmu, pmu) &&
- 	   (perf_pmu && !perf_pmu__name_wildcard_match(perf_pmu, pmu)))
-@@ -697,6 +697,7 @@ struct metricgroup_add_iter_data {
- };
-=20
- static int add_metric(struct list_head *metric_list,
-+		      struct perf_pmus *pmus,
- 		      const struct pmu_metric *pm,
- 		      const char *modifier,
- 		      bool metric_no_group,
-@@ -722,6 +723,7 @@ static int metricgroup__find_metric_callback(const stru=
-ct pmu_metric *pm,
-  * resolve_metric - Locate metrics within the root metric and recursively =
-add
-  *                    references to them.
-  * @metric_list: The list the metric is added to.
-+ * @pmus: The PMUs collection for resolving referenced metrics.
-  * @pmu: The PMU name to resolve metrics on, or "all" for all PMUs.
-  * @modifier: if non-null event modifiers like "u".
-  * @metric_no_group: Should events written to events be grouped "{}" or
-@@ -739,6 +741,7 @@ static int metricgroup__find_metric_callback(const stru=
-ct pmu_metric *pm,
-  *       architecture perf is running upon.
-  */
- static int resolve_metric(struct list_head *metric_list,
-+			  struct perf_pmus *pmus,
- 			  struct perf_pmu *pmu,
- 			  const char *modifier,
- 			  bool metric_no_group,
-@@ -798,7 +801,7 @@ static int resolve_metric(struct list_head *metric_list=
-,
- 	 * context.
- 	 */
- 	for (i =3D 0; i < pending_cnt; i++) {
--		ret =3D add_metric(metric_list, &pending[i].pm, modifier, metric_no_grou=
-p,
-+		ret =3D add_metric(metric_list, pmus, &pending[i].pm, modifier, metric_n=
-o_group,
- 				 metric_no_threshold, user_requested_cpu_list, system_wide,
- 				 fake_pmu, root_metric, visited, table);
- 		if (ret)
-@@ -812,6 +815,7 @@ static int resolve_metric(struct list_head *metric_list=
-,
- /**
-  * __add_metric - Add a metric to metric_list.
-  * @metric_list: The list the metric is added to.
-+ * @pmus: The PMUs collection for resolving referenced metrics.
-  * @pm: The pmu_metric containing the metric to be added.
-  * @modifier: if non-null event modifiers like "u".
-  * @metric_no_group: Should events written to events be grouped "{}" or
-@@ -831,6 +835,7 @@ static int resolve_metric(struct list_head *metric_list=
-,
-  *       architecture perf is running upon.
-  */
- static int __add_metric(struct list_head *metric_list,
-+			struct perf_pmus *pmus,
- 			const struct pmu_metric *pm,
- 			const char *modifier,
- 			bool metric_no_group,
-@@ -934,11 +939,11 @@ static int __add_metric(struct list_head *metric_list=
-,
- 		struct perf_pmu *pmu;
-=20
- 		if (pm->pmu && pm->pmu[0] !=3D '\0')
--			pmu =3D perf_pmus__find(pm->pmu);
-+			pmu =3D perf_pmus__find(pmus, pm->pmu);
+@@ -941,7 +941,7 @@ static int __add_metric(struct list_head *metric_list,
+ 		if (pm->pmu && pm->pmu[0] != '\0')
+ 			pmu = perf_pmus__find(pmus, pm->pmu);
  		else
- 			pmu =3D perf_pmus__scan_core(/*pmu=3D*/ NULL);
-=20
--		ret =3D resolve_metric(metric_list, pmu, modifier, metric_no_group,
-+		ret =3D resolve_metric(metric_list, pmus, pmu, modifier, metric_no_group=
-,
+-			pmu = perf_pmus__scan_core(/*pmu=*/ NULL);
++			pmu = perf_pmus__scan_core(pmus, /*pmu=*/NULL);
+ 
+ 		ret = resolve_metric(metric_list, pmus, pmu, modifier, metric_no_group,
  				     metric_no_threshold, user_requested_cpu_list,
- 				     system_wide, fake_pmu, root_metric, &visited_node,
- 				     table);
-@@ -954,6 +959,7 @@ static int __add_metric(struct list_head *metric_list,
- }
-=20
- static int add_metric(struct list_head *metric_list,
-+		      struct perf_pmus *pmus,
- 		      const struct pmu_metric *pm,
- 		      const char *modifier,
- 		      bool metric_no_group,
-@@ -970,7 +976,7 @@ static int add_metric(struct list_head *metric_list,
- 	pr_debug("metric expr %s for %s\n", pm->metric_expr, pm->metric_name);
-=20
- 	if (!strstr(pm->metric_expr, "?")) {
--		ret =3D __add_metric(metric_list, pm, modifier, metric_no_group,
-+		ret =3D __add_metric(metric_list, pmus, pm, modifier, metric_no_group,
- 				   metric_no_threshold, 0, user_requested_cpu_list,
- 				   system_wide, fake_pmu, root_metric, visited, table);
- 	} else {
-@@ -984,7 +990,7 @@ static int add_metric(struct list_head *metric_list,
- 		 */
-=20
- 		for (j =3D 0; j < count && !ret; j++)
--			ret =3D __add_metric(metric_list, pm, modifier, metric_no_group,
-+			ret =3D __add_metric(metric_list, pmus, pm, modifier, metric_no_group,
- 					   metric_no_threshold, j, user_requested_cpu_list,
- 					   system_wide, fake_pmu, root_metric, visited, table);
- 	}
-@@ -1040,6 +1046,7 @@ static int default_metricgroup_cmp(void *priv __maybe=
-_unused,
-=20
- struct metricgroup__add_metric_data {
- 	struct list_head *list;
-+	struct perf_pmus *pmus;
- 	const char *pmu;
- 	const char *metric_name;
- 	const char *modifier;
-@@ -1058,14 +1065,15 @@ static int metricgroup__add_metric_callback(const s=
-truct pmu_metric *pm,
- 	struct metricgroup__add_metric_data *data =3D vdata;
- 	int ret =3D 0;
-=20
--	if (pm->metric_expr && match_pm_metric_or_groups(pm, data->pmu, data->met=
-ric_name)) {
-+	if (pm->metric_expr && match_pm_metric_or_groups(data->pmus, pm, data->pm=
-u,
-+							 data->metric_name)) {
- 		bool metric_no_group =3D data->metric_no_group ||
- 			match_metric_or_groups(pm->metricgroup_no_group, data->metric_name);
-=20
- 		data->has_match =3D true;
--		ret =3D add_metric(data->list, pm, data->modifier, metric_no_group,
-+		ret =3D add_metric(data->list, data->pmus, pm, data->modifier, metric_no=
-_group,
- 				 data->metric_no_threshold, data->user_requested_cpu_list,
--				data->system_wide, data->fake_pmu, /*root_metric=3D*/NULL,
-+				 data->system_wide, data->fake_pmu, /*root_metric=3D*/NULL,
- 				 /*visited_metrics=3D*/NULL, table);
- 	}
- 	return ret;
-@@ -1073,6 +1081,7 @@ static int metricgroup__add_metric_callback(const str=
-uct pmu_metric *pm,
-=20
- /**
-  * metricgroup__add_metric - Find and add a metric, or a metric group.
-+ * @pmus: The PMUs collection for resolving PMU names and referenced metri=
-cs.
-  * @pmu: The PMU name to search for metrics on, or "all" for all PMUs.
-  * @metric_name: The name of the metric or metric group. For example, "IPC=
-"
-  *               could be the name of a metric and "TopDownL1" the name of=
- a
-@@ -1088,7 +1097,8 @@ static int metricgroup__add_metric_callback(const str=
-uct pmu_metric *pm,
-  * @table: The table that is searched for metrics, most commonly the table=
- for the
-  *       architecture perf is running upon.
-  */
--static int metricgroup__add_metric(const char *pmu, const char *metric_nam=
-e, const char *modifier,
-+static int metricgroup__add_metric(struct perf_pmus *pmus, const char *pmu=
-,
-+				   const char *metric_name, const char *modifier,
- 				   bool metric_no_group, bool metric_no_threshold,
- 				   const char *user_requested_cpu_list,
- 				   bool system_wide, bool fake_pmu,
-@@ -1099,6 +1109,7 @@ static int metricgroup__add_metric(const char *pmu, c=
-onst char *metric_name, con
- 	int ret;
- 	struct metricgroup__add_metric_data data =3D {
- 		.list =3D &list,
-+		.pmus =3D pmus,
- 		.pmu =3D pmu,
- 		.metric_name =3D metric_name,
- 		.modifier =3D modifier,
-@@ -1129,6 +1140,7 @@ static int metricgroup__add_metric(const char *pmu, c=
-onst char *metric_name, con
- /**
-  * metricgroup__add_metric_list - Find and add metrics, or metric groups,
-  *                                specified in a list.
-+ * @pmus: The PMUs collection for resolving PMU names and referenced metri=
-cs.
-  * @pmu: A pmu to restrict the metrics to, or "all" for all PMUS.
-  * @list: the list of metrics or metric groups. For example, "IPC,CPI,TopD=
-ownL1"
-  *        would match the IPC and CPI metrics, and TopDownL1 would match a=
-ll
-@@ -1143,7 +1155,8 @@ static int metricgroup__add_metric(const char *pmu, c=
-onst char *metric_name, con
-  * @table: The table that is searched for metrics, most commonly the table=
- for the
-  *       architecture perf is running upon.
-  */
--static int metricgroup__add_metric_list(const char *pmu, const char *list,
-+static int metricgroup__add_metric_list(struct perf_pmus *pmus, const char=
- *pmu,
-+					const char *list,
- 					bool metric_no_group,
- 					bool metric_no_threshold,
- 					const char *user_requested_cpu_list,
-@@ -1164,7 +1177,7 @@ static int metricgroup__add_metric_list(const char *p=
-mu, const char *list,
- 		if (modifier)
- 			*modifier++ =3D '\0';
-=20
--		ret =3D metricgroup__add_metric(pmu, metric_name, modifier,
-+		ret =3D metricgroup__add_metric(pmus, pmu, metric_name, modifier,
- 					      metric_no_group, metric_no_threshold,
- 					      user_requested_cpu_list,
- 					      system_wide, fake_pmu,
-@@ -1417,6 +1430,7 @@ static int parse_groups(struct evlist *perf_evlist,
- 			bool fake_pmu,
- 			const struct pmu_metrics_table *table)
- {
-+	struct perf_pmus *pmus =3D evlist__pmus(perf_evlist);
- 	struct evlist *combined_evlist =3D NULL;
- 	LIST_HEAD(metric_list);
- 	struct metric *m;
-@@ -1424,7 +1438,7 @@ static int parse_groups(struct evlist *perf_evlist,
- 	bool is_default =3D !strcmp(str, "Default");
- 	int ret;
-=20
--	ret =3D metricgroup__add_metric_list(pmu, str, metric_no_group, metric_no=
-_threshold,
-+	ret =3D metricgroup__add_metric_list(pmus, pmu, str, metric_no_group, met=
-ric_no_threshold,
- 					   user_requested_cpu_list,
- 					   system_wide, fake_pmu,
- 					   &metric_list, table);
-@@ -1623,6 +1637,7 @@ int metricgroup__parse_groups_test(struct evlist *evl=
-ist,
- }
-=20
- struct metricgroup__has_metric_data {
-+	struct perf_pmus *pmus;
- 	const char *pmu;
- 	const char *metric_or_groups;
- };
-@@ -1633,13 +1648,15 @@ static int metricgroup__has_metric_or_groups_callba=
-ck(const struct pmu_metric *p
- {
- 	struct metricgroup__has_metric_data *data =3D vdata;
-=20
--	return match_pm_metric_or_groups(pm, data->pmu, data->metric_or_groups) ?=
- 1 : 0;
-+	return match_pm_metric_or_groups(data->pmus, pm, data->pmu, data->metric_=
-or_groups) ? 1 : 0;
- }
-=20
--bool metricgroup__has_metric_or_groups(const char *pmu, const char *metric=
-_or_groups)
-+bool metricgroup__has_metric_or_groups(struct perf_pmus *pmus, const char =
-*pmu,
-+				       const char *metric_or_groups)
- {
- 	const struct pmu_metrics_table *table =3D pmu_metrics_table__find();
- 	struct metricgroup__has_metric_data data =3D {
-+		.pmus =3D pmus,
- 		.pmu =3D pmu,
- 		.metric_or_groups =3D metric_or_groups,
- 	};
-diff --git a/tools/perf/util/metricgroup.h b/tools/perf/util/metricgroup.h
-index 6a66f14dd01b..bc5d3d21f405 100644
---- a/tools/perf/util/metricgroup.h
-+++ b/tools/perf/util/metricgroup.h
-@@ -10,6 +10,7 @@
- struct evlist;
- struct evsel;
- struct option;
-+struct perf_pmus;
- struct print_callbacks;
- struct rblist;
- struct cgroup;
-@@ -86,7 +87,8 @@ int metricgroup__parse_groups_test(struct evlist *evlist,
-=20
- int metricgroup__for_each_metric(const struct pmu_metrics_table *table, pm=
-u_metric_iter_fn fn,
- 				 void *data);
--bool metricgroup__has_metric_or_groups(const char *pmu, const char *metric=
-_or_groups);
-+bool metricgroup__has_metric_or_groups(struct perf_pmus *pmus, const char =
-*pmu,
-+				       const char *metric_or_groups);
- unsigned int metricgroups__topdown_max_level(void);
- int arch_get_runtimeparam(const struct pmu_metric *pm);
- void metricgroup__rblist_init(struct rblist *metric_events);
-diff --git a/tools/perf/util/parse-events.c b/tools/perf/util/parse-events.=
-c
-index 283a15a0ae67..48f0a47e7acc 100644
+diff --git a/tools/perf/util/parse-events.c b/tools/perf/util/parse-events.c
+index 48f0a47e7acc..c25ca1a87fd4 100644
 --- a/tools/perf/util/parse-events.c
 +++ b/tools/perf/util/parse-events.c
-@@ -85,7 +85,7 @@ static char *get_config_name(const struct parse_events_te=
-rms *head_terms)
+@@ -1008,16 +1008,16 @@ do {											\
  }
-=20
- static struct perf_cpu_map *get_config_cpu(const struct parse_events_terms=
- *head_terms,
--					   bool fake_pmu)
-+					   struct parse_events_state *parse_state)
+ 
+ static bool check_pmu_is_core(__u32 type, const struct parse_events_term *term,
+-			      struct parse_events_error *err)
++			      struct parse_events_state *parse_state)
  {
- 	struct parse_events_term *term;
- 	struct perf_cpu_map *cpus =3D NULL;
-@@ -102,7 +102,8 @@ static struct perf_cpu_map *get_config_cpu(const struct=
- parse_events_terms *head
- 		if (term->type_val =3D=3D PARSE_EVENTS__TERM_TYPE_NUM) {
- 			term_cpus =3D perf_cpu_map__new_int(term->val.num);
- 		} else {
--			struct perf_pmu *pmu =3D perf_pmus__find(term->val.str);
-+			struct perf_pmu *pmu =3D perf_pmus__find(parse_state->pmus,
-+							       term->val.str);
-=20
- 			if (pmu) {
- 				term_cpus =3D pmu->is_core && perf_cpu_map__is_empty(pmu->cpus)
-@@ -110,7 +111,7 @@ static struct perf_cpu_map *get_config_cpu(const struct=
- parse_events_terms *head
- 					    : perf_cpu_map__get(pmu->cpus);
- 			} else {
- 				term_cpus =3D perf_cpu_map__new(term->val.str);
--				if (!term_cpus && fake_pmu) {
-+				if (!term_cpus && parse_state->fake_pmu) {
- 					/*
- 					 * Assume the PMU string makes sense on a different
- 					 * machine and fake a value with all online CPUs.
-@@ -952,7 +953,7 @@ do {											\
- 			break;
+ 	struct perf_pmu *pmu = NULL;
+ 
+ 	/* Avoid loading all PMUs with perf_pmus__find_by_type, just scan the core ones. */
+-	while ((pmu = perf_pmus__scan_core(pmu)) != NULL) {
++	while ((pmu = perf_pmus__scan_core(parse_state->pmus, pmu)) != NULL) {
+ 		if (pmu->type == type)
+ 			return true;
+ 	}
+-	parse_events_error__handle(err, term->err_val,
++	parse_events_error__handle(parse_state->error, term->err_val,
+ 				strdup("needs a core PMU"),
+ 				NULL);
+ 	return false;
+@@ -1036,7 +1036,7 @@ static int config_term_pmu(struct perf_event_attr *attr,
+ 						   NULL);
+ 			return -EINVAL;
  		}
- 		assert(term->type_val =3D=3D PARSE_EVENTS__TERM_TYPE_STR);
--		if (perf_pmus__find(term->val.str) !=3D NULL)
-+		if (perf_pmus__find(parse_state->pmus, term->val.str) !=3D NULL)
- 			break;
-=20
- 		map =3D perf_cpu_map__new(term->val.str);
-@@ -1452,7 +1453,7 @@ static int __parse_events_add_numeric(struct parse_ev=
-ents_state *parse_state,
-=20
- 	name =3D get_config_name(head_config);
- 	metric_id =3D get_config_metric_id(head_config);
--	cpus =3D get_config_cpu(head_config, parse_state->fake_pmu);
-+	cpus =3D get_config_cpu(head_config, parse_state);
- 	ret =3D __add_event(list, &parse_state->idx, &attr, /*init_attr*/true, na=
-me,
- 			metric_id, parse_state->pmus, pmu, &config_terms,
- 			first_wildcard_match, cpus,
-@@ -1494,7 +1495,8 @@ int parse_events_add_numeric(struct parse_events_stat=
-e *parse_state,
- 		if (found_supported)
- 			return 0;
- 	}
--	return __parse_events_add_numeric(parse_state, list, perf_pmus__find_by_t=
-ype(type),
-+	return __parse_events_add_numeric(parse_state, list,
-+					perf_pmus__find_by_type(parse_state->pmus, type),
- 					type, /*extended_type=3D*/0, config, head_config,
- 					/*first_wildcard_match=3D*/NULL);
+-		if (!check_pmu_is_core(attr->type, term, parse_state->error))
++		if (!check_pmu_is_core(attr->type, term, parse_state))
+ 			return -EINVAL;
+ 		attr->config = term->val.num;
+ 		if (perf_pmus__supports_extended_type(parse_state->pmus))
+@@ -1061,7 +1061,7 @@ static int config_term_pmu(struct perf_event_attr *attr,
+ 						   NULL);
+ 			return -EINVAL;
+ 		}
+-		if (!check_pmu_is_core(attr->type, term, parse_state->error))
++		if (!check_pmu_is_core(attr->type, term, parse_state))
+ 			return -EINVAL;
+ 		attr->config = term->val.num;
+ 		if (perf_pmus__supports_extended_type(parse_state->pmus))
+@@ -1475,7 +1475,7 @@ int parse_events_add_numeric(struct parse_events_state *parse_state,
+ 	/* Wildcards on numeric values are only supported by core PMUs. */
+ 	if (wildcard && perf_pmus__supports_extended_type(parse_state->pmus)) {
+ 		struct evsel *first_wildcard_match = NULL;
+-		while ((pmu = perf_pmus__scan_core(pmu)) != NULL) {
++		while ((pmu = perf_pmus__scan_core(parse_state->pmus, pmu)) != NULL) {
+ 			int ret;
+ 
+ 			found_supported = true;
+@@ -2012,13 +2012,33 @@ int parse_events_terms(struct parse_events_terms *terms, const char *str)
+ 	return ret;
  }
-@@ -1617,7 +1619,7 @@ static int parse_events_add_pmu(struct parse_events_s=
-tate *parse_state,
- 		return -EINVAL;
+ 
++static struct perf_pmu *evsel__find_pmu_in(struct evsel *evsel,
++					   struct perf_pmus *pmus)
++{
++	if (!evsel->pmu)
++		evsel->pmu = perf_pmus__find_by_attr(pmus, &evsel->core.attr);
++	return evsel->pmu;
++}
++
++static bool evsel__is_aux_event_in(struct evsel *evsel, struct perf_pmus *pmus)
++{
++	struct perf_pmu *pmu;
++
++	if (evsel->needs_auxtrace_mmap)
++		return true;
++
++	pmu = evsel__find_pmu_in(evsel, pmus);
++	return pmu && pmu->auxtrace;
++}
++
+ static int evsel__compute_group_pmu_name(struct evsel *evsel,
+-					  const struct list_head *head)
++					  const struct list_head *head,
++					  struct perf_pmus *pmus)
+ {
+ 	struct evsel *leader = evsel__leader(evsel);
+ 	struct evsel *pos;
+ 	const char *group_pmu_name;
+-	struct perf_pmu *pmu = evsel__find_pmu(evsel);
++	struct perf_pmu *pmu = evsel__find_pmu_in(evsel, pmus);
+ 
+ 	if (!pmu) {
+ 		/*
+@@ -2026,7 +2046,7 @@ static int evsel__compute_group_pmu_name(struct evsel *evsel,
+ 		 * is a core PMU, but in heterogeneous systems this is
+ 		 * unknown. For now pick the first core PMU.
+ 		 */
+-		pmu = perf_pmus__scan_core(NULL);
++		pmu = perf_pmus__scan_core(pmus, NULL);
  	}
-=20
--	term_cpu =3D get_config_cpu(&parsed_terms, parse_state->fake_pmu);
-+	term_cpu =3D get_config_cpu(&parsed_terms, parse_state);
- 	evsel =3D __add_event(list, &parse_state->idx, &attr, /*init_attr=3D*/tru=
-e,
- 			    get_config_name(&parsed_terms),
- 			    get_config_metric_id(&parsed_terms), parse_state->pmus, pmu,
-@@ -1757,7 +1759,7 @@ int parse_events_multi_pmu_add_or_add_pmu(struct pars=
-e_events_state *parse_state
- 	INIT_LIST_HEAD(*listp);
-=20
- 	/* Attempt to add to list assuming event_or_pmu is a PMU name. */
--	pmu =3D perf_pmus__find(event_or_pmu);
-+	pmu =3D perf_pmus__find(parse_state->pmus, event_or_pmu);
- 	if (pmu && !parse_events_add_pmu(parse_state, *listp, pmu, const_parsed_t=
-erms,
- 					 first_wildcard_match))
- 		return 0;
-diff --git a/tools/perf/util/perf-regs-arch/perf_regs_x86.c b/tools/perf/ut=
-il/perf-regs-arch/perf_regs_x86.c
-index d1dd01ed4f60..9e4c367fdd45 100644
+ 	if (!pmu) {
+ 		pr_debug("No PMU found for '%s'\n", evsel__name(evsel));
+@@ -2041,12 +2061,12 @@ static int evsel__compute_group_pmu_name(struct evsel *evsel,
+ 	 * Aux event leaders, like intel_pt, expect a group with events from
+ 	 * other PMUs, so substitute the AUX event's PMU in this case.
+ 	 */
+-	if (perf_pmu__is_software(pmu) || evsel__is_aux_event(leader)) {
+-		struct perf_pmu *leader_pmu = evsel__find_pmu(leader);
++	if (perf_pmu__is_software(pmu) || evsel__is_aux_event_in(leader, pmus)) {
++		struct perf_pmu *leader_pmu = evsel__find_pmu_in(leader, pmus);
+ 
+ 		if (!leader_pmu) {
+ 			/* As with determining pmu above. */
+-			leader_pmu = perf_pmus__scan_core(NULL);
++			leader_pmu = perf_pmus__scan_core(pmus, NULL);
+ 		}
+ 		/*
+ 		 * Starting with the leader, find the first event with a named
+@@ -2062,10 +2082,10 @@ static int evsel__compute_group_pmu_name(struct evsel *evsel,
+ 
+ 				if (pos == leader || evsel__leader(pos) != leader)
+ 					continue;
+-				pos_pmu = evsel__find_pmu(pos);
++				pos_pmu = evsel__find_pmu_in(pos, pmus);
+ 				if (!pos_pmu) {
+ 					/* As with determining pmu above. */
+-					pos_pmu = perf_pmus__scan_core(NULL);
++					pos_pmu = perf_pmus__scan_core(pmus, NULL);
+ 				}
+ 				if (pos_pmu && !perf_pmu__is_software(pos_pmu)) {
+ 					group_pmu_name = pos_pmu->name;
+@@ -2155,7 +2175,8 @@ int __weak arch_evlist__add_required_events(struct list_head *list __always_unus
+ 	return 0;
+ }
+ 
+-static int parse_events__sort_events_and_fix_groups(struct list_head *list)
++static int parse_events__sort_events_and_fix_groups(struct list_head *list,
++						    struct perf_pmus *pmus)
+ {
+ 	int idx = 0, force_grouped_idx = -1;
+ 	struct evsel *pos, *cur_leader = NULL;
+@@ -2178,7 +2199,7 @@ static int parse_events__sort_events_and_fix_groups(struct list_head *list)
+ 	list_for_each_entry(pos, list, core.node) {
+ 		const struct evsel *pos_leader = evsel__leader(pos);
+ 
+-		ret = evsel__compute_group_pmu_name(pos, list);
++		ret = evsel__compute_group_pmu_name(pos, list, pmus);
+ 		if (ret)
+ 			return ret;
+ 
+@@ -2349,7 +2370,7 @@ int __parse_events(struct evlist *evlist, const char *str,
+ 		return -1;
+ 	}
+ 
+-	ret2 = parse_events__sort_events_and_fix_groups(&parse_state.list);
++	ret2 = parse_events__sort_events_and_fix_groups(&parse_state.list, parse_state.pmus);
+ 	if (ret2 < 0 && !ret)
+ 		ret = ret2;
+ 
+diff --git a/tools/perf/util/perf-regs-arch/perf_regs_x86.c b/tools/perf/util/perf-regs-arch/perf_regs_x86.c
+index 9e4c367fdd45..ef68db9d03d9 100644
 --- a/tools/perf/util/perf-regs-arch/perf_regs_x86.c
 +++ b/tools/perf/util/perf-regs-arch/perf_regs_x86.c
-@@ -533,7 +533,7 @@ __support_simd_reg_class(uint64_t sample_type, uint16_t=
- qwords,
- 	}
-=20
- 	if (perf_pmus__num_core_pmus(pmus) > 1) {
--		__u64 type =3D perf_pmus__find_core_pmu()->type;
-+		__u64 type =3D perf_pmus__find_core_pmu(pmus)->type;
-=20
- 		attr.config |=3D type << PERF_PMU_TYPE_SHIFT;
- 	}
-diff --git a/tools/perf/util/perf_event_attr_fprintf.c b/tools/perf/util/pe=
-rf_event_attr_fprintf.c
-index 2e8be9a357dc..7fd87c0e19f6 100644
---- a/tools/perf/util/perf_event_attr_fprintf.c
-+++ b/tools/perf/util/perf_event_attr_fprintf.c
-@@ -298,9 +298,10 @@ do {									\
- #define PRINT_ATTRf_bf(_f, _p)	PRINT_ATTRn_bf(#_f, _f, _p, false)
-=20
- int perf_event_attr__fprintf(FILE *fp, struct perf_event_attr *attr,
--			     attr__fprintf_f attr__fprintf, void *priv)
-+			     attr__fprintf_f attr__fprintf, void *priv,
-+			     struct perf_pmus *pmus)
- {
--	struct perf_pmu *pmu =3D perf_pmus__find_by_type(attr->type);
-+	struct perf_pmu *pmu =3D perf_pmus__find_by_type(pmus, attr->type);
- 	/*
- 	 * size =3D=3D 0 means ABI0 =E2=80=94 the producer didn't set attr.size.
- 	 * perf_event__fprintf_attr() may pass the raw mmap'd event
-@@ -328,7 +329,7 @@ int perf_event_attr__fprintf(FILE *fp, struct perf_even=
-t_attr *attr,
- 		u32 extended_type =3D attr->config >> PERF_PMU_TYPE_SHIFT;
-=20
- 		if (extended_type)
--			pmu =3D perf_pmus__find_by_type(extended_type);
-+			pmu =3D perf_pmus__find_by_type(pmus, extended_type);
- 	}
-=20
- 	PRINT_ATTRn("type", type, p_type_id, true);
-diff --git a/tools/perf/util/pfm.c b/tools/perf/util/pfm.c
-index ad9bc481da70..8982c674f415 100644
---- a/tools/perf/util/pfm.c
-+++ b/tools/perf/util/pfm.c
-@@ -35,6 +35,7 @@ int parse_libpfm_events_option(const struct option *opt, =
-const char *str,
- 			int unset __maybe_unused)
- {
- 	struct evlist *evlist =3D *(struct evlist **)opt->value;
-+	struct perf_pmus *pmus =3D host_pmus();
- 	struct perf_event_attr attr;
- 	struct perf_pmu *pmu;
- 	struct evsel *evsel, *grp_leader =3D NULL;
-@@ -84,7 +85,7 @@ int parse_libpfm_events_option(const struct option *opt, =
-const char *str,
- 			goto error;
+@@ -267,7 +267,7 @@ static uint64_t __arch__reg_mask(u64 sample_type, u64 mask, bool has_simd_regs)
+ 		 * The same register set is supported among different hybrid PMUs.
+ 		 * Only check the first available one.
+ 		 */
+-		while ((pmu = perf_pmus__scan_core(pmu)) != NULL) {
++		while ((pmu = perf_pmus__scan_core(pmus, pmu)) != NULL) {
+ 			type = pmu->type;
+ 			break;
  		}
-=20
--		pmu =3D perf_pmus__find_by_type((unsigned int)attr.type);
-+		pmu =3D perf_pmus__find_by_type(pmus, (unsigned int)attr.type);
- 		evsel =3D parse_events__add_event(evlist__nr_entries(evlist),
- 						&attr, q, /*metric_id=3D*/NULL,
- 						pmu);
-@@ -135,7 +136,7 @@ static bool is_libpfm_event_supported(const char *name,=
- struct perf_cpu_map *cpu
- 	if (ret !=3D PFM_SUCCESS)
+diff --git a/tools/perf/util/perf_api_probe.c b/tools/perf/util/perf_api_probe.c
+index f61c4ec52827..b92d7ee9a91e 100644
+--- a/tools/perf/util/perf_api_probe.c
++++ b/tools/perf/util/perf_api_probe.c
+@@ -78,7 +78,7 @@ static bool perf_probe_api(setup_probe_fn_t fn)
+ 	if (!ret)
+ 		return true;
+ 
+-	pmu = perf_pmus__scan_core(/*pmu=*/NULL);
++	pmu = perf_pmus__scan_core(host_pmus(), /*pmu=*/NULL);
+ 	if (pmu) {
+ 		const char *try[] = {"cycles", "instructions", NULL};
+ 		char buf[256];
+diff --git a/tools/perf/util/pmu.c b/tools/perf/util/pmu.c
+index 3fac0a658e12..6489771280fa 100644
+--- a/tools/perf/util/pmu.c
++++ b/tools/perf/util/pmu.c
+@@ -2083,6 +2083,7 @@ bool is_pmu_core(const char *name)
+  */
+ bool is_pmu_core_len(struct perf_env *env, const char *name, size_t len)
+ {
++	struct perf_pmus *pmus;
+ 	struct perf_pmu *pmu = NULL;
+ 
+ 	if (env && env->hybrid_nodes) {
+@@ -2095,21 +2096,24 @@ bool is_pmu_core_len(struct perf_env *env, const char *name, size_t len)
  		return false;
-=20
--	pmu =3D perf_pmus__find_by_type((unsigned int)attr.type);
-+	pmu =3D perf_pmus__find_by_type(host_pmus(), (unsigned int)attr.type);
- 	evsel =3D parse_events__add_event(0, &attr, name, /*metric_id=3D*/NULL, p=
-mu);
- 	if (evsel =3D=3D NULL)
+ 	}
+ 
++	pmus = perf_env__pmus(env);
+ 	/*
+ 	 * No hybrid topology, either the machine isn't hybrid or the perf.data
+-	 * file was written by a perf lacking HEADER_HYBRID_TOPOLOGY. Fall back
+-	 * to the PMUs of this machine, which is only meaningful when the data
+-	 * was recorded on this architecture. Guessing PMU names from a prefix
+-	 * isn't portable, for example, big.LITTLE ARM and Apple core PMUs are
+-	 * named after their CPU rather than "cpu_core" and "cpu_atom".
++	 * file was written by a perf lacking HEADER_HYBRID_TOPOLOGY. If @env
++	 * has no populated PMUs of its own, falling back to the PMUs of this
++	 * machine is only meaningful when the data was recorded on this
++	 * architecture. Guessing PMU names from a prefix isn't portable, for
++	 * example, big.LITTLE ARM and Apple core PMUs are named after their
++	 * CPU rather than "cpu_core" and "cpu_atom".
+ 	 */
+-	if (env && strcmp(perf_env__arch(env), perf_env__arch(/*env=*/NULL))) {
++	if (env && env != host_env() && pmus == host_pmus() &&
++	    strcmp(perf_env__arch(env), perf_env__arch(/*env=*/NULL))) {
+ 		pr_debug("Can't identify core PMUs of a %s perf.data file recorded without hybrid topology\n",
+ 			 perf_env__arch(env));
  		return false;
+ 	}
+ 
+-	while ((pmu = perf_pmus__scan_core(pmu)) != NULL) {
++	while ((pmu = perf_pmus__scan_core(pmus, pmu)) != NULL) {
+ 		if (strlen(pmu->name) == len && !strncmp(name, pmu->name, len))
+ 			return true;
+ 	}
 diff --git a/tools/perf/util/pmus.c b/tools/perf/util/pmus.c
-index c0be9b582013..fb894f814497 100644
+index fb894f814497..140d4c5a719c 100644
 --- a/tools/perf/util/pmus.c
 +++ b/tools/perf/util/pmus.c
-@@ -196,7 +196,7 @@ static struct perf_pmu *pmu_find(struct perf_pmus *pmus=
-, const char *name)
- 	return NULL;
- }
-=20
--static struct perf_pmu *__perf_pmus__find(struct perf_pmus *pmus, const ch=
-ar *name)
-+struct perf_pmu *perf_pmus__find(struct perf_pmus *pmus, const char *name)
- {
- 	struct perf_pmu *pmu;
- 	int dirfd;
-@@ -205,7 +205,7 @@ static struct perf_pmu *__perf_pmus__find(struct perf_p=
-mus *pmus, const char *na
- 	unsigned int to_read_pmus =3D 0;
-=20
- 	if (!strcmp(name, "default_core"))
--		return perf_pmus__find_core_pmu();
-+		return perf_pmus__find_core_pmu(pmus);
- 	/*
- 	 * Once PMU is loaded it stays in the list,
- 	 * so we keep us from multiple reading/parsing
-@@ -255,11 +255,6 @@ static struct perf_pmu *__perf_pmus__find(struct perf_=
-pmus *pmus, const char *na
- 	return pmu_find(pmus, name);
- }
-=20
--struct perf_pmu *perf_pmus__find(const char *name)
--{
--	return __perf_pmus__find(host_pmus(), name);
--}
--
- static struct perf_pmu *perf_pmu__find2(struct perf_pmus *pmus, int dirfd,=
- const char *name)
- {
- 	struct perf_pmu *pmu;
-@@ -383,7 +378,7 @@ static struct perf_pmu *__perf_pmus__find_by_type(struc=
-t perf_pmus *pmus, unsign
- 	return NULL;
- }
-=20
--static struct perf_pmu *pmu_find_by_type(struct perf_pmus *pmus, unsigned =
-int type)
-+struct perf_pmu *perf_pmus__find_by_type(struct perf_pmus *pmus, unsigned =
-int type)
- {
- 	unsigned int to_read_pmus;
- 	struct perf_pmu *pmu =3D __perf_pmus__find_by_type(pmus, type);
-@@ -408,11 +403,6 @@ static struct perf_pmu *pmu_find_by_type(struct perf_p=
-mus *pmus, unsigned int ty
- 	return pmu;
- }
-=20
--struct perf_pmu *perf_pmus__find_by_type(unsigned int type)
--{
--	return pmu_find_by_type(host_pmus(), type);
--}
--
- /*
-  * pmu iterator: If pmu is NULL, we start at the begin, otherwise return t=
-he
+@@ -407,7 +407,7 @@ struct perf_pmu *perf_pmus__find_by_type(struct perf_pmus *pmus, unsigned int ty
+  * pmu iterator: If pmu is NULL, we start at the begin, otherwise return the
   * next pmu. Returns NULL on end.
-@@ -897,7 +887,7 @@ void perf_pmus__print_raw_pmu_events(struct perf_pmus *=
-pmus,
-=20
- bool perf_pmus__have_event(struct perf_pmus *pmus, const char *pname, cons=
-t char *name)
+  */
+-static struct perf_pmu *pmu_scan(struct perf_pmus *pmus, struct perf_pmu *pmu)
++struct perf_pmu *perf_pmus__scan(struct perf_pmus *pmus, struct perf_pmu *pmu)
  {
--	struct perf_pmu *pmu =3D __perf_pmus__find(pmus, pname);
-+	struct perf_pmu *pmu =3D perf_pmus__find(pmus, pname);
-=20
- 	return pmu && perf_pmu__have_event(pmu, name);
+ 	bool use_core_pmus = !pmu || pmu->is_core;
+ 
+@@ -427,12 +427,7 @@ static struct perf_pmu *pmu_scan(struct perf_pmus *pmus, struct perf_pmu *pmu)
+ 	return NULL;
  }
-@@ -994,14 +984,14 @@ bool perf_pmus__host_supports_extended_type(void)
- struct perf_pmu *perf_pmus__find_by_attr(struct perf_pmus *pmus,
- 					 const struct perf_event_attr *attr)
+ 
+-struct perf_pmu *perf_pmus__scan(struct perf_pmu *pmu)
+-{
+-	return pmu_scan(host_pmus(), pmu);
+-}
+-
+-static struct perf_pmu *pmu_scan_core(struct perf_pmus *pmus, struct perf_pmu *pmu)
++struct perf_pmu *perf_pmus__scan_core(struct perf_pmus *pmus, struct perf_pmu *pmu)
  {
--	struct perf_pmu *pmu =3D pmu_find_by_type(pmus, attr->type);
-+	struct perf_pmu *pmu =3D perf_pmus__find_by_type(pmus, attr->type);
- 	u32 type =3D attr->type;
- 	bool legacy_core_type =3D type =3D=3D PERF_TYPE_HARDWARE || type =3D=3D P=
-ERF_TYPE_HW_CACHE;
-=20
- 	if (!pmu && legacy_core_type && perf_pmus__supports_extended_type(pmus)) =
-{
- 		type =3D attr->config >> PERF_PMU_TYPE_SHIFT;
-=20
--		pmu =3D pmu_find_by_type(pmus, type);
-+		pmu =3D perf_pmus__find_by_type(pmus, type);
+ 	if (!pmu) {
+ 		pmu_read_sysfs(pmus, PERF_TOOL_PMU_TYPE_PE_CORE_MASK);
+@@ -444,11 +439,6 @@ static struct perf_pmu *pmu_scan_core(struct perf_pmus *pmus, struct perf_pmu *p
+ 	return NULL;
+ }
+ 
+-struct perf_pmu *perf_pmus__scan_core(struct perf_pmu *pmu)
+-{
+-	return pmu_scan_core(host_pmus(), pmu);
+-}
+-
+ struct perf_pmu *perf_pmus__scan_for_event(struct perf_pmus *pmus,
+ 					   struct perf_pmu *pmu, const char *event)
+ {
+@@ -537,7 +527,8 @@ struct perf_pmu *perf_pmus__scan_matching_wildcard(struct perf_pmus *pmus,
+ 	return NULL;
+ }
+ 
+-static struct perf_pmu *pmu_scan_skip_duplicates(struct perf_pmus *pmus, struct perf_pmu *pmu)
++static struct perf_pmu *
++perf_pmus__scan_skip_duplicates(struct perf_pmus *pmus, struct perf_pmu *pmu)
+ {
+ 	bool use_core_pmus = !pmu || pmu->is_core;
+ 	int last_pmu_name_len = 0;
+@@ -594,7 +585,7 @@ const struct perf_pmu *perf_pmus__pmu_for_pmu_filter(struct perf_pmus *pmus, con
+ {
+ 	struct perf_pmu *pmu = NULL;
+ 
+-	while ((pmu = pmu_scan(pmus, pmu)) != NULL) {
++	while ((pmu = perf_pmus__scan(pmus, pmu)) != NULL) {
+ 		if (!strcmp(pmu->name, str))
+ 			return pmu;
+ 		/* Ignore "uncore_" prefix. */
+@@ -727,9 +718,9 @@ void perf_pmus__print_pmu_events(struct perf_pmus *pmus,
+ 	struct perf_pmu *(*scan_fn)(struct perf_pmus *p, struct perf_pmu *cur);
+ 
+ 	if (skip_duplicate_pmus)
+-		scan_fn = pmu_scan_skip_duplicates;
++		scan_fn = perf_pmus__scan_skip_duplicates;
+ 	else
+-		scan_fn = pmu_scan;
++		scan_fn = perf_pmus__scan;
+ 
+ 	pmu = NULL;
+ 	len = 0;
+@@ -839,9 +830,9 @@ void perf_pmus__print_raw_pmu_events(struct perf_pmus *pmus,
+ 	struct perf_pmu *pmu = NULL;
+ 
+ 	if (skip_duplicate_pmus)
+-		scan_fn = pmu_scan_skip_duplicates;
++		scan_fn = perf_pmus__scan_skip_duplicates;
+ 	else
+-		scan_fn = pmu_scan;
++		scan_fn = perf_pmus__scan;
+ 
+ 	while ((pmu = scan_fn(pmus, pmu)) != NULL) {
+ 		struct build_format_string_args format_args = {
+@@ -899,7 +890,7 @@ int perf_pmus__num_core_pmus(struct perf_pmus *pmus)
+ 	if (!num) {
+ 		struct perf_pmu *pmu = NULL;
+ 
+-		while ((pmu = pmu_scan_core(pmus, pmu)) != NULL)
++		while ((pmu = perf_pmus__scan_core(pmus, pmu)) != NULL)
+ 			num++;
+ 		atomic_store_explicit(&pmus->num_core_pmus, num, memory_order_release);
  	}
- 	if (!pmu && (legacy_core_type || type =3D=3D PERF_TYPE_RAW)) {
- 		/*
-@@ -1012,7 +1002,7 @@ struct perf_pmu *perf_pmus__find_by_attr(struct perf_=
-pmus *pmus,
- 		 * PERF_TYPE_RAW, assume the RAW events are going to be handled
- 		 * by the first core PMU.
- 		 */
--		pmu =3D pmu_scan_core(pmus, NULL);
-+		pmu =3D perf_pmus__find_core_pmu(pmus);
+@@ -947,7 +938,7 @@ static bool __perf_pmus__supports_extended_type(struct perf_pmus *pmus)
+ 	if (perf_pmus__num_core_pmus(pmus) <= 1)
+ 		return false;
+ 
+-	while ((pmu = pmu_scan_core(pmus, pmu)) != NULL) {
++	while ((pmu = perf_pmus__scan_core(pmus, pmu)) != NULL) {
+ 		if (!pmu->from_env && !pmu_supports_extended_type(pmu))
+ 			return false;
  	}
- 	return pmu;
- }
-@@ -1030,9 +1020,9 @@ struct perf_pmu *evsel__find_pmu(const struct evsel *=
-evsel)
- 	return pmu;
- }
-=20
--struct perf_pmu *perf_pmus__find_core_pmu(void)
-+struct perf_pmu *perf_pmus__find_core_pmu(struct perf_pmus *pmus)
+@@ -1022,7 +1013,7 @@ struct perf_pmu *evsel__find_pmu(const struct evsel *evsel)
+ 
+ struct perf_pmu *perf_pmus__find_core_pmu(struct perf_pmus *pmus)
  {
--	return perf_pmus__scan_core(NULL);
-+	return pmu_scan_core(pmus, NULL);
+-	return pmu_scan_core(pmus, NULL);
++	return perf_pmus__scan_core(pmus, NULL);
  }
-=20
+ 
  struct perf_pmu *perf_pmus__add_test_pmu(struct perf_pmus *pmus,
 diff --git a/tools/perf/util/pmus.h b/tools/perf/util/pmus.h
-index 097d698c6de2..66f515030723 100644
+index 66f515030723..cb7888cffbd7 100644
 --- a/tools/perf/util/pmus.h
 +++ b/tools/perf/util/pmus.h
-@@ -90,8 +90,23 @@ void perf_pmus__clear(struct perf_pmus *pmus);
-  */
- void perf_pmus__exit(struct perf_pmus *pmus);
-=20
--struct perf_pmu *perf_pmus__find(const char *name);
--struct perf_pmu *perf_pmus__find_by_type(unsigned int type);
+@@ -118,8 +118,23 @@ struct perf_pmu *perf_pmus__find_by_type(struct perf_pmus *pmus, unsigned int ty
+ struct perf_pmu *perf_pmus__find_by_attr(struct perf_pmus *pmus,
+ 					 const struct perf_event_attr *attr);
+ 
+-struct perf_pmu *perf_pmus__scan(struct perf_pmu *pmu);
+-struct perf_pmu *perf_pmus__scan_core(struct perf_pmu *pmu);
 +/**
-+ * perf_pmus__find() - Find a PMU by name in @pmus.
-+ * @pmus: The PMU collection to search.
-+ * @name: Name of the PMU to look up.
++ * perf_pmus__scan() - Iterate over all PMUs (core then other) in @pmus.
++ * @pmus: The PMU collection to scan.
++ * @pmu: Previous PMU returned by perf_pmus__scan(), or NULL to start.
 + *
-+ * Return: Pointer to the matching struct perf_pmu, or NULL if not found.
++ * Return: Next struct perf_pmu in @pmus, or NULL when iteration completes.
 + */
-+struct perf_pmu *perf_pmus__find(struct perf_pmus *pmus, const char *name)=
-;
++struct perf_pmu *perf_pmus__scan(struct perf_pmus *pmus, struct perf_pmu *pmu);
 +
 +/**
-+ * perf_pmus__find_by_type() - Find a PMU by its perf_event_attr type ID.
-+ * @pmus: The PMU collection to search.
-+ * @type: The PMU type identifier (e.g. PERF_TYPE_RAW or dynamic sysfs typ=
-e).
++ * perf_pmus__scan_core() - Iterate over core PMUs in @pmus.
++ * @pmus: The PMU collection to scan.
++ * @pmu: Previous core PMU returned by perf_pmus__scan_core(), or NULL to start.
 + *
-+ * Return: Pointer to the matching struct perf_pmu, or NULL if not found.
++ * Return: Next core struct perf_pmu in @pmus, or NULL when iteration completes.
 + */
-+struct perf_pmu *perf_pmus__find_by_type(struct perf_pmus *pmus, unsigned =
-int type);
-=20
++struct perf_pmu *perf_pmus__scan_core(struct perf_pmus *pmus, struct perf_pmu *pmu);
+ 
  /**
-  * perf_pmus__find_by_attr() - Find the PMU corresponding to @attr.
-@@ -236,6 +251,12 @@ struct perf_pmu *perf_pmus__add_test_hwmon_pmu(struct =
-perf_pmus *pmus,
-  * Return: Pointer to the fake struct perf_pmu.
-  */
- struct perf_pmu *perf_pmus__fake_pmu(void);
--struct perf_pmu *perf_pmus__find_core_pmu(void);
-+/**
-+ * perf_pmus__find_core_pmu() - Return the first core PMU in @pmus.
-+ * @pmus: The PMU collection to search.
-+ *
-+ * Return: Pointer to the first core struct perf_pmu, or NULL if none exis=
-ts.
-+ */
-+struct perf_pmu *perf_pmus__find_core_pmu(struct perf_pmus *pmus);
-=20
- #endif /* __PMUS_H */
-diff --git a/tools/perf/util/s390-sample-raw.c b/tools/perf/util/s390-sampl=
-e-raw.c
-index aaf8838b2cb2..650dfcba794a 100644
---- a/tools/perf/util/s390-sample-raw.c
-+++ b/tools/perf/util/s390-sample-raw.c
-@@ -24,6 +24,7 @@
-=20
- #include "color.h"
- #include "debug.h"
-+#include "env.h"
- #include "evlist.h"
- #include "hashmap.h"
- #include "pmu.h"
-@@ -352,8 +353,11 @@ void evlist__s390_sample_raw(struct evlist *evlist, un=
-ion perf_event *event,
-=20
- 	/* Display raw data on screen */
- 	if (sample->evsel->core.attr.config =3D=3D PERF_EVENT_CPUM_CF_DIAG) {
--		if (!sample->evsel->pmu)
--			sample->evsel->pmu =3D perf_pmus__find("cpum_cf");
-+		if (!sample->evsel->pmu) {
-+			struct perf_env *env =3D evsel__env(sample->evsel) ?: host_env();
-+
-+			sample->evsel->pmu =3D perf_pmus__find(perf_env__pmus(env), "cpum_cf");
-+		}
- 		if (!s390_cpumcfdg_testctr(sample))
- 			pr_err("Invalid counter set data encountered\n");
- 		else
-@@ -375,8 +379,12 @@ void evlist__s390_sample_raw(struct evlist *evlist, un=
-ion perf_event *event,
- 	if (!s390_pai_all_test(sample)) {
- 		pr_err("Invalid %s raw data encountered\n", pai_name);
- 	} else {
--		if (!sample->evsel->pmu)
--			sample->evsel->pmu =3D perf_pmus__find_by_type(sample->evsel->core.attr=
-.type);
-+		if (!sample->evsel->pmu) {
-+			struct perf_env *env =3D evsel__env(sample->evsel) ?: host_env();
-+
-+			sample->evsel->pmu =3D perf_pmus__find_by_type(perf_env__pmus(env),
-+								     sample->evsel->core.attr.type);
-+		}
- 		s390_pai_all_dump(sample);
- 	}
+  * perf_pmus__scan_for_event() - Iterate over candidate PMUs in @pmus for @event.
+diff --git a/tools/perf/util/python.c b/tools/perf/util/python.c
+index 7adf914da646..e0fb20b70289 100644
+--- a/tools/perf/util/python.c
++++ b/tools/perf/util/python.c
+@@ -2156,7 +2156,7 @@ static PyObject *pyrf_pmu_iterator__new(PyTypeObject *type, PyObject *args __may
+ 	struct pyrf_pmu_iterator *itr = (void *)type->tp_alloc(type, 0);
+ 
+ 	if (itr != NULL)
+-		itr->pmu = perf_pmus__scan(/*pmu=*/NULL);
++		itr->pmu = perf_pmus__scan(host_pmus(), /*pmu=*/NULL);
+ 
+ 	return (PyObject *) itr;
  }
---=20
+@@ -2181,7 +2181,7 @@ static PyObject *pyrf_pmu_iterator__iternext(PyObject *self)
+ 	if (ppmu) {
+ 		ppmu->pmu = itr->pmu;
+ 		// Advance iterator.
+-		itr->pmu = perf_pmus__scan(itr->pmu);
++		itr->pmu = perf_pmus__scan(host_pmus(), itr->pmu);
+ 	}
+ 	return (PyObject *)ppmu;
+ }
+-- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
