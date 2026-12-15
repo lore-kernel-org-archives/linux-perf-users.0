@@ -1,87 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797335485;
-	b=JAZ+SMKMXUlG5beJBZGeDFLa+ASEL3PTGfqk8w//OzzCCn3sZKRMoWQlnxtbaaTnw7pd
-	 6KTjTo6RFPmWYUGhK2Vw+LaBPkJjKwL/kUPo1SUSY8RcMrrOtyJezvf5hPpzVvbJNFmA0
-	 7GL//F/NCJK9dILKu2JUgWIggjPXth54X22TXx22KmDNqLMWX4ssVge7UKIzNvavscIKN
-	 lKekR+mOMvoZ9MZuSlTRvTYJCJFhJL2Tpx184/VDBSpWSgO6qssSqkNa3/JxpNv/pOSH0
-	 xqPy3gOpKBVk1He3uXaHNqhWRN/NASQDx4EXOHQlSnkPFEef+zx4HGu6NI5eHXsJa6g==
+	t=1797339190;
+	b=mthwlBH26sb+Y0TKm7fMlbNo1rPApTaKR/CNnBuPaTlSRYIHrecl5yM82+A3zEieKGin
+	 CDzogBlAttpfUyMtprdUWEAn62FyaNy3UZehqzt/uOuiTOV42xFttduRGRmaxKQuO6u4I
+	 adgKybHfAw19OtBVGoK1jfpf7kvKzikzLnEpriwNKIrSUg81u0mraRoZFDKyNDhEb9xDw
+	 JiAuZoDhjSdIstq2E/dd2j7vt1GnR54m68G4uFJp9q516CIoUnD6uhzNWDgoYQsWzktTZ
+	 RCBRkhd5AHaDj7NLdOJRUoYd+Rs00RMcu0DWEPS54La+ExnLBpdmUlgLjMUf5Vg+J0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797335485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339190;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Hv0gvTqJw2YnGavubapaJO13Kdmm9cnZfQBjo5sIKNE=;
-	b=hEKLLkozqrtJywB59y6qnCd51KDE1RiwV9znuupWrx5jDYw+FjtI/KB8FX9sA9y8p6HX
-	 VM9prA91MSZunBnn+ryhFwJXU9gzeqtAiG0ahIvC04B1okPtDxPYdlrOWvTwO7FIYS7Q2
-	 dN8h0K/r2Eco0In69UQbYq1ZRRgn95ceQyVLP/Ff0h6M+uiIlgWdu7hM8T4bDLI12QwRJ
-	 a87MwLV+LfUXzD6D1eYms+X2sdFLRYkFoVLwn/N7j+04i+e6HyCi1+tyTc1ccHabJUSYl
-	 WIbMWNsvVOpIiVRDhda3V7VghYEVaGbCUPqzNDIW+3Y1UmwFLQlj+13Ycb5L/qFJWOQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=YENFki41oftcBOrf4wYkWvo3mrxkgDdR5VQ3zrObOow=;
+	b=bRdXakaJG7Ynp/CCOO4K+cH01KqdKjfP6v0XXYZ1cRKJEtnagtjJdabGwv4CFnD+giRV
+	 JmTJqKVT63uxbL9X9setGJb7R9Nh1Nhtfs0D0mds9MCGvi/b8Sjgk1iHJQGc6S6Vi3QkE
+	 fHfBhEzn8fB//pxNeydJV5E0bjY5v8eLMEBEvqDEeeT8jGZNxJzzpAbsMu70LFTxBYd4l
+	 PslnLJcbxXfGHHEysHbTKXoY89L0D+QJIOhgSvkyW8bj1oIN5VcnUZHEP/ggSwI43/DIN
+	 vx1FQ4P8MMyBvz+9BcaIkvv7EMow3do7ReWdTm152fisapgsRIJuJFufltq8kxWcwFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XsgFhx7k;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g9uaShDW;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B609C606A31D
-	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 11:51:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B609C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED337606A321
+	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 12:53:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED337606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XsgFhx7k
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so543096f8f.1
-        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 03:51:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g9uaShDW
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f0621eec70so6640115ad.2
+        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 04:53:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797335483; x=1797940283; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Hv0gvTqJw2YnGavubapaJO13Kdmm9cnZfQBjo5sIKNE=;
-        b=XsgFhx7kfSHUmRt3ofMii5bczCLlgdy4NdfEckDGidKyoGXfKr05ncP0WAcS32YARA
-         jr4SRE2Lk+255JnWaY5xTRfh+utUNhuCYaPxuT2RPdhMRxCDzA20bEOyL5C6X+nnhig/
-         b9j3dNkduaLu/HDnGzLXZMVu1BbitJogX7DYHUXZuoRXDGxPAHWP4vqlXM0HUXE9XeeP
-         my3KIv7OLs3mHW3mp+ZKu5kGnlK72bZsZDUQIekc75EvBWsmdtwuGAJ9joYicFDfGy6O
-         7v3pZR3cqOTWAvAON/Ad57m7RbGkZE33MAxwA/Vn/egmEaabRB56NrWt9X7fXxk8Bhuv
-         UcdA==
+        d=gmail.com; s=20260707; t=1797339189; x=1797943989; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YENFki41oftcBOrf4wYkWvo3mrxkgDdR5VQ3zrObOow=;
+        b=g9uaShDW8S9aWxC/RVAJo2pE9C7/1/zaPO9hKpIn8AvZlTXNtqWNf+pJ6GP/OG2+79
+         AnCLF5mYuJI2kjFODHS4m2iJOwIsMiXwUo0YwwtxtMngVgMuCLYl4XMp7KH17W50Y6RG
+         8XmJYNUrfUVO8LyO7++oHIKi/Zul/l+GOUiFZNHs0N/fSp9na/uEETkoFY7HRITgFmxI
+         4TCddSk+qfcJdlSciOEyToRfin48q/6/fNW9PMduoP0Fgw771m/iNi9NW3r6hPGAHgHf
+         u/W06GOSYGaBLnLdVOuSAwIdmSTPkfvlIE8aaS9rpP96GsuuN98ZF6hHZ0/gw98Fp+T7
+         uG7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797335483; x=1797940283;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797339189; x=1797943989;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Hv0gvTqJw2YnGavubapaJO13Kdmm9cnZfQBjo5sIKNE=;
-        b=ItS6Zl3Ft2oqyXXAqXQy+8aWXGLnq61TpbuW7VnWTWYGlubgc/sMYwdz4duxlk07Fg
-         cDminx4qfQpt4KleKchz+dVIDLG5iGPSURCr6tx0geq+SvYskfBFGdIaTG4VULg+QJAy
-         abo6xhY7yrN6casEwwkQuvG7ZYVm5AikRpXIpIV513GjPdTliuGqaY+rXVVFj6SYwTO1
-         eP096GWRvRWUM7Qhs5s7Ut1m3TPrBASnyMApmw1HyFG/csB9s/Ol1tadxo6pny2qVH5H
-         pW+U5xGgMlDur6ieUUtiIUXYTefAdec9cBfTiQyF96XvNT3UVASAN2Fij/uEm/K8u/yp
-         huDw==
-X-Gm-Message-State: AB4q+uFK/pyx3KA8gujFNvPzv1KedTZYp+LUO4JhkJpHQjv6chRxUGKQ
-	IiW1Pxe5H2OU8p5GxuCCplMovcWWuUIUJ4s7oyhPIcmdm5fvg0i0o84JngLyry6Jh1/fOcQnx3B
-	XQj+Z4DmSzg==
-X-Gm-Gg: AZFdTZfO8Mgwf7dcVk/ZiAds5WN3VYWh6QtIzl6RLTb5cKhGAi1bgeFzf31Afuny7nM
-	NX/44Fe1nzynodh2JOw1fCpxqAicR9x/5sDsoZOOF6b0vHSAjUFUViimtrxYlIx2ehRvm5C67lw
-	172rRgYqyWmVnWXtGreT/aZuKrLUkew22jTCWNol2xfSCIn/DeCGr+dm1ujBAkRdSy24Ud8KtXi
-	twWgsrjVPx848YA/CVOfeUIbmr0Y87zktl4IqQR+lYLWqf+Bfh/MRiDxZzmcBAfiyLK8IA6mn2l
-	Fm30PbCaGJ5wnQ/Zo94BkUegJAXh98iTUmtNXRC8qmemvMSJOquYg7XiEwq5hdtH2ntS5yX7nqO
-	iFVKpNbOZ32y02ACellXZPocMtDInlbgNW471bRJQhrZQRh6Hb1tLs9r+y/2pQSy7pf0Vvkk373
-	3ohrXdjuwiNJP0xItfGUixerWmzpDolp7j8CvVpkS0uyer0czyn0lib1gFpDweY5McP8NlQMgq6
-	WrJ3rYa/bD3tzlBRUKU3jHNFH5EXoJ0U5CRNqHzP/0Sw4ZRPT4x+UXHCxR0pDVmiVw7utXv5XFr
-	OOf0QPW/c1dOy4uNaoTowIgNJ9OgeOrktA==
-X-Received: by 2002:a05:6000:4210:b0:48c:58d5:30fb with SMTP id ffacd0b85a97d-4e557100464mr15195207f8f.5.1797335483131;
-        Tue, 15 Dec 2026 03:51:23 -0800 (PST)
-Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e8f5a29sm3329791f8f.31.2026.12.15.03.51.22
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 03:51:22 -0800 (PST)
-Message-ID: <dc798c6b-782d-465e-8305-464799608b48@linaro.org>
-Date: Tue, 15 Dec 2026 11:51:21 +0000
+        bh=YENFki41oftcBOrf4wYkWvo3mrxkgDdR5VQ3zrObOow=;
+        b=Zi1W1hZlRwt8NRQ/rRQjliLKSt6mUlX5Lm6JXPk0//Yj+g7Kxy3+gueq69wE7cYNex
+         Qudb9mskqPDxXYSSTr+PRlYAsBLEtn6aZqH68xn1BK9egW4dwWP3TFWfc7PRwCK5ozb8
+         BluueGkPErAAVHQhk96wJrY/wCWRqyYFZmWtZSoNDcY60yc/MBbSGe8KVjpWHR2xACYl
+         9jG7m+17oVLwQzye1ARNt/zHsLgxAsiD1fXEHTq4beHdAJjCeAe5ourcvZHCO+OYmMYT
+         g5m4ROKJuqzmdcrkmJLtS3yDup73wy8MRl1GRnYxvimItt0G0yWd/duQkUddA0STQmfR
+         ETxg==
+X-Forwarded-Encrypted: i=1; AL+hErFzQv2o9q63alQ3Nq7y+AKSMtAYGhrM4d05c6c10xhtd22QwCSGTugEfmAct6wv7lbaMH3Em23LOA/S+hDb9fiO@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLXL5zLKsciSmh+I438vwVelf7+lRVxcyFiBba0tP9G1ZByaRf
+	J04br34QTXVyY15y708iMOUO0dkPjgGgCjjsfvA46Zx+9gXwHjqe/7T9
+X-Gm-Gg: AZFdTZd1nmusjC8CqJo2jbgccBmUQt9EiTy8LlxmVsVx3GpdcVhbgTZBPY4MAVaGx58
+	RXPi9tRYyqVqqMglmHhuqtbW+utPGu9LYMyauVCVyVMcxsGS5GSt8D5R593dS05jgvw8i8bcfDj
+	HHz5auSVOA8qzr6a+N1BvziRe2xsMyNOR/ls4+787NV4oIfmuol0ZTPpy2dpQhoEQJYFiMZxOL1
+	EcO0vGo3jKSV87q9pKoum6NezGrpgtcIyQP5HY4gVNDzcwDQa+v+n5CkGhARtDcih+BBWwDn1oQ
+	LVrQURN0K44RmlPhZaUP7C9nLMcuajBiIOW62Rbw7B5z/0RqxlTuU9TVGarRV7W8G/L2s1veVE/
+	A6OxEfoMjoyN/lP5AllCo951aAlJZ2RJcwoeiPFLb4lltJvya/fInUhIPJHRb/L0NQICN8U4hNN
+	Ui+NNiD5Bq/Ns6kZR3GSmoe29jPmr3wTY2pPFR/aqAKYx4B6TOrWSkuhvAZwxZbHCWe10T46M4y
+	ix6Qkq1XeQ5UTZGBv2OFl0g58PRyPkpZal3yKu7EuUFhWqp1ZmXJ8HZKn3Fu45loiD2ZdLTvSDt
+	EkllSBStdfyHQvJW+F8fOoxPxQATAwl951r8a4HTZlZ1PbIL0U7W+YXV0slhzwmJuwVusODhX5e
+	LNXGYI9SIqQXWRFoxsLeGjJAs7LQESoCiYu+iJLRSk80y6xyMCUati3KRWUJMGNVQA7GOsGFqEJ
+	6kk/Gy0/ndBTBwVVychvwQcOQth45lVbVurDSOfEnCboY=
+X-Received: by 2002:a17:903:28c:b0:2f0:5e4a:deeb with SMTP id d9443c01a7336-2f5049ff613mr19123875ad.47.1797339189039;
+        Tue, 15 Dec 2026 04:53:09 -0800 (PST)
+Received: from localhost.localdomain (ec2-52-221-251-137.ap-southeast-1.compute.amazonaws.com. [52.221.251.137])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cf9fafsm18310155ad.70.2026.12.15.04.52.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 04:53:08 -0800 (PST)
+From: ZhengYuan Huang <gality369@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>
+Cc: baijiaju1990@gmail.com,
+	ZhengYuan Huang <gality369@gmail.com>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] perf/x86/intel/pt: Fix output offset for regions after a smaller chunk
+Date: Tue, 15 Dec 2026 20:52:52 +0800
+Message-ID: <20261215125252.3730949-1-gality369@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -91,104 +113,101 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 20/36] perf cs-etm: Don't special case per-thread mode
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-perf-users@vger.kernel.org
-References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
- <20261214-james-coresight-jit-v3-20-ded477841da5@linaro.org>
- <sashiko-outbox-268863@kernel.org>
-Content-Language: en-US
-From: James Clark <james.clark@linaro.org>
-In-Reply-To: <sashiko-outbox-268863@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+[BUG]
+On a host with fragmented memory, a non-snapshot intel_pt event with a
+256MB AUX buffer, enabled and disabled a few hundred times a second,
+now and then reports a 16ms window of 270806656 bytes of "new" trace,
+more than the whole buffer. The reported range is zero pages that the
+hardware never wrote; the buffer is then "full" and later starts fail
+with PERF_AUX_FLAG_TRUNCATED until the consumer has moved aux_tail past
+the phantom data. Kprobes on topa_insert_pages() and on the return of
+pt_buffer_reset_offsets() over 36 buffers and 730k starts: all 14
+buffers with a smaller chunk before a larger one had wrong starts, the
+22 others had none, and 1607 of 1639 TRUNCATED flags came within 2s of one.
 
+[CAUSE]
+pt_buffer_reset_offsets() programs the hardware to write at
 
-On 14/12/2026 15:26, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] perf cs-etm: cs_etm__get_data_block() skips TID seeding for
->    other CPUs
-> --
-> 
-> commit 73d06ad848371b6f5f040efbf239514d09b6a46d
-> Author: James Clark <james.clark@linaro.org>
-> 
-> perf cs-etm: Don't special case per-thread mode
-> 
-> This commit removes the CS_ETM_PER_THREAD_TRACEID redirection so per-thread
-> decoding uses per-trace-ID queues instead of aggregating all trace IDs onto
-> trace ID 0. It updates cs_etm__get_data_block() to refresh thread contexts
-> from etmq->buffer->tid by iterating etmq->traceid_list.
-> 
->> diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
->> index 9c0dcf29bcdad..debc23bf8b28a 100644
->> --- a/tools/perf/util/cs-etm.c
->> +++ b/tools/perf/util/cs-etm.c
-> 
-> [ ... ]
-> 
->> @@ -2198,17 +2185,27 @@ static int cs_etm__get_data_block(struct cs_etm_queue *etmq)
->>   	cs_etm__flush_all_stack(etmq);
->>   
->>   	/*
->> -	 * Per-thread mode still uses a queue for each CPU, but that CPU can run
->> -	 * different threads. When the TID from the AUX record on a CPU changes,
->> -	 * re-initialize the thread using the AUX record/buffer fragment TID so
->> -	 * we can start decoding even if the context ID packet was cropped or
->> -	 * they're disabled.
->> +	 * When the TID on the trace buffer changes in per-thread mode, use it
->> +	 * to re-initialise the thread on the context associated with that CPU.
->> +	 * This allows us to decode accurately even if the context ID packet was
->> +	 * cropped or they're disabled.
->>   	 */
->>   	if (etm->per_thread_decoding) {
->> -		struct cs_etm_traceid_queue *tidq = cs_etm__etmq_get_traceid_queue(etmq,
->> -							CS_ETM_PER_THREAD_TRACEID);
->> +		struct int_node *inode;
->> +
->> +		intlist__for_each_entry(inode, etmq->traceid_list) {
->> +			struct cs_etm_traceid_queue *tidq;
->> +			u64 *cpu_metadata = inode->priv;
->> +
->> +			if (cpu_metadata[CS_ETM_CPU] != etmq->queue_nr)
->> +				continue;
->> +
->> +			tidq = cs_etm__etmq_get_traceid_queue(etmq, inode->i);
->> +			if (!tidq)
->> +				return -ENOMEM;
->> +			if (thread__tid(tidq->decode_thread) == etmq->buffer->tid)
->> +				continue;
->>   
->> -		if (thread__tid(tidq->decode_thread) != etmq->buffer->tid) {
->>   			thread__zput(tidq->frontend_thread);
->>   			thread__zput(tidq->decode_thread);
->>   			tidq->frontend_thread = machine__findnew_thread(
-> 
-> [Severity: Medium]
-> Does the cpu_metadata[CS_ETM_CPU] != etmq->queue_nr filter skip updating
-> decode_thread and frontend_thread for other CPUs' trace IDs present in this
-> queue's buffer?
-> 
-> For pre-v6.4 per-thread files, cs_etm__get_queue() maps AUX events with
+	head & (pt_buffer_region_size(buf) - 1)
 
-Edge case, will ignore.
+within the ToPA region that contains the AUX head, which assumes that
+every region's position in the AUX buffer is a multiple of its size.
+The regions are the chunks rb_alloc_aux() got from the page allocator:
+each chunk is first tried at max_order and rb_alloc_aux_page() falls
+back to a smaller order only for that chunk, so a buffer can be
+2MB + 4MB + 4MB + ..., with the 4MB regions at 2MB mod 4MB in the
+buffer (their physical bases are still multiples of 4MB, as the
+hardware requires). In such a region the hardware starts
+d = (position % size) bytes away from head. pt_update_head(), which
+computes the region's position correctly, then reports the gap as
+data, or takes a write pointer behind the old head for a wrap and
+advances aux_head by almost the whole buffer.
+Since commit 5768402fd9c6 ("perf/ring_buffer: Use high order allocations
+for AUX buffers optimistically") this can happen on any CPU; before, it
+could on CPUs without multiple-entry ToPA (PERF_PMU_CAP_AUX_NO_SG).
 
-> cpu == -1 onto queue 0, and shared CoreSight sinks such as TMC-ETR can also
-> flush multi-CPU trace frames into a single queue's AUX buffer.
-> 
-> Any skipped trace ID stays pinned to queue->tid from the first buffer
-> queued instead of etmq->buffer->tid.  Without context ID packets, decoding
-> then reads the wrong process maps and attributes samples to the wrong thread.
-> 
-> Removing the CS_ETM_CPU check seeds every trace ID in etmq->traceid_list on
-> this queue, matching the commit message.
-> 
+[FIX]
+Compute the offset from the address of the page that contains head:
+a region's pages are contiguous, so data_pages[pg] minus the region's
+address, plus offset_in_page(head), is head's offset within the region
+wherever the region is in the buffer.
 
-Seeding every trace ID would also cause loads of potentially unused 
-contexts to be allocated by cs_etm__etmq_get_traceid_queue(). The 
-CPU/queue comparison avoids that.
+[REPRODUCE]
+Fail the first order-10 allocation of the AUX buffer, e.g. with
+CONFIG_FAIL_PAGE_ALLOC=y:
 
+  cd /sys/kernel/debug/fail_page_alloc
+  echo 10 > min-order; echo N > ignore-gfp-wait; echo Y > task-filter
+  echo 100 > probability; echo 1 > interval; echo 1 > times
+  sh -c 'echo 1 > /proc/self/make-it-fail; exec perf record \
+      --per-thread -e intel_pt//u -m,16M -- ./sleeper 100'
+
+where ./sleeper does 100 rounds of ~200k loop iterations and
+usleep(100), so every sched-in restarts the trace. The 16MB buffer is
+then 2MB + 3 x 4MB + 2MB and perf record writes 63 PERF_RECORD_AUX of
+260MB in total (272.6MB perf.data), mostly zeroes that decode as PAD
+packets; fixed, 104 records of 6.5MB (6.8MB perf.data).
+
+Fixes: 52ca9ced3f70 ("perf/x86/intel/pt: Add Intel PT PMU driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: ZhengYuan Huang <gality369@gmail.com>
+---
+
+Notes:
+    v1 -> v2:
+    - Reworded subject and changelog per Adrian's review: the regions meet
+      the hardware alignment requirement; the bug is the assumption that a
+      region's position in the AUX buffer is a multiple of its size, which
+      fails when a smaller chunk comes before a larger one.
+    - Adopted Adrian's expression for output_off and dropped the
+      pt_buffer_region_start() helper and the pt_update_head() change; this
+      also removes the loop over the ToPA entries on every start.
+    - Removed the Assisted-by tags.
+    
+    Testing: builds without warnings with W=1 (x86_64_defconfig and
+    i386_defconfig, gcc 13.3), checkpatch --strict clean, applies to
+    linux-next and tip perf/core. The reproducer and the kprobe scripts
+    are available on request.
+
+ arch/x86/events/intel/pt.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/arch/x86/events/intel/pt.c b/arch/x86/events/intel/pt.c
+index 3782af40f0..1efc83d2b0 100644
+--- a/arch/x86/events/intel/pt.c
++++ b/arch/x86/events/intel/pt.c
+@@ -1210,7 +1210,8 @@ static void pt_buffer_reset_offsets(struct pt_buffer *buf, unsigned long head)
+ 		cur_tp = topa_entry_to_page(te);
+ 		buf->cur = &cur_tp->topa;
+ 		buf->cur_idx = te - TOPA_ENTRY(buf->cur, 0);
+-		buf->output_off = head & (pt_buffer_region_size(buf) - 1);
++		buf->output_off = buf->data_pages[pg] - pt_buffer_region(buf) +
++				  offset_in_page(head);
+ 	} else {
+ 		buf->output_off = head;
+ 	}
+-- 
+2.43.0
 
