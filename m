@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797375841;
-	b=fuRTDf237n8y+NumW92WmCBw520QJpH5c8wFbQ6eZCsc5FMEjigt6C+il3nfu1xVe+wq
-	 AqEKVWWRxLEC1Z/W7IYouH6oqHG2Lc/XJKGXHHE9awIicIFjLqCeZu+TrrIx+YGRlYt2t
-	 COot4KNFDN97h2epeMbKdLjAzCyaHgBA4a4rW4hMI4YFrqUvY+yDgog+ue9QXR1Oe/Swb
-	 UMG6j0+Kr+5KhLeQNlQFZcViIKFlt38E3iwJS2HvlkJVl37mudMKpVApmiRYerzoczhss
-	 33FEZ0Y29UN54WW2KBP19fL+3Duks//q9X3xvEo3jbBdLWOjUTd8HO0TGXV4VL98cbA==
+	t=1797378078;
+	b=KCxlbfqaAgGERvNDpzj2gVHtThuGaABGYPT61QamT4w52jlcwsKUkucLxAyO4R8hryrZ
+	 lWb+uraUxAFMO+qTwScYIenAb/2etueLggoqGGdc2+o0AyQ0xr1nPavconD729zNIXyGw
+	 GDEU7oO2+HBaVc3dfauUx8vlwpJwRxWnMMLp6reqhJO6W20EMRPfRS8UowzBDFxXPQ8n4
+	 MNE3cXBe+3rsEbKw+z3t4h6/M0+PzqijWqyS6GsE71K5vRDuyL2KVpbu9oTegu2okkjxx
+	 2uF5tdZVvdQPwHkj85KD809hrduihiK8y0Li3O62Po9kDUhB/MG83l6+te1akdSDSwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797375841;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797378078;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1agvpMnR/3h7lNP1slfNlvYb/PmewqqDT0Q6Dot0WmI=;
-	b=QBZp93A3DbTpGm/356rC7qcnvdKD07rv9/TVtzoe168wxqteCKQI7ehJRGIunWpFPl2O
-	 6A6St3bciaRTgm7pq4p9sh90eE5FJd2qcvnaU5YyJ41pvPydtEl8WghBcL3AG1Le9D5EP
-	 6+4CFbrwQMyYgRGSZe7xS+2RbfxxyS8xoXsmOfbPBqTGPc8YSHMxdHzWVUmnapmZVFbSC
-	 Mdma4Atn9AKWgFPTJll2Y1Ko6XC65uGBDxXHPrBUumGi8KkWsVtbiTZ3e+3WgBabCn9U6
-	 BORNfe95YX5fAugiHYICSdKU4aVwXGkEOC3bM7Miwmd9BKInUp/oKG8uhsVwlCM4gTw==
+	bh=XZxLZa6SLnfYBBCmHhvkf+GcXjFh2QNYKdYa/eqvhho=;
+	b=yPQl0YHpcqodFzJ76DRAJ5zHevIFKfMHCTmwVbndG8vl6YF1sSOJ6cuq5JR80KSWgS4Y
+	 8eKmYcjCeKAADti4SsWSJIyQNZ2aVsD8CZNYeCLnkzXehwJ9GaclyPc/FpCqo1Ev3F+Bn
+	 exGSLwn41ZrCKgtHyOaMm160zMeME2tVByU9LAGvDaB1jDfkWSMl723AAIsQKX9zFweKD
+	 pYm2WPe9xa4T3VyR3AtCI8G+qSdYTcI8v9upEXLwGmzlQogobq+gdFLNvl5SpTZ8jIdJQ
+	 7j+kjfYSrkphXcrK5IPXluLcCDxyrtulgDq8fuMU1l66/BzEK1jGBn/dPAvdnDoCuQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZwJxz6S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjhJiDi5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B32D606A31D;
-	Tue, 15 Dec 2026 23:04:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4F0606A31D;
+	Tue, 15 Dec 2026 23:41:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZwJxz6S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D96941F00936;
-	Tue, 15 Dec 2026 23:04:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjhJiDi5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CD501F00936;
+	Tue, 15 Dec 2026 23:41:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797375841;
-	bh=1agvpMnR/3h7lNP1slfNlvYb/PmewqqDT0Q6Dot0WmI=;
+	s=k20260515; t=1797378077;
+	bh=XZxLZa6SLnfYBBCmHhvkf+GcXjFh2QNYKdYa/eqvhho=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jZwJxz6SS2u1kKE5lcApEnZNwaCFFm4dgl/tVQsrIK9St+cvPt0c4r7EIyXJ0LDUm
-	 yYxxNQXLU8lfu+V6iVvJcKblXv34Q1fL9YAV1awEbU8/xzfJsc1+r9oIG/KaCE1GnO
-	 Vd2qhoXp0AuLEuAcO7F67FaNjhAtybpqax8LM29xRhOcgZHjeYxZIGWF55yqqHAM89
-	 +8Y13gPYygIqLuRjfpw592ZBqMhIMxdjIrUln00TUxCLiTNhCxeEWOTVOjCy5vzhTH
-	 rgh8Sc1IdlB5WJWpLuMKKp/XhqYsykogFy4PjyOhzkOto+IKMbz95IJbySI3CeFmUj
-	 XHeVc7wLzd8GA==
-Date: Tue, 15 Dec 2026 15:03:59 -0800
+	b=BjhJiDi5yHE8eWHxN9828aLpaRmokygrgCU1dpkWyW1ytW1dP5z9tazJfT2kvjyxJ
+	 a9mTUaDi4fzOUy2dC0igyJfVN63W0DzADCB72NvU9KMkiNlJftFoeXHP7XhCy+AWwM
+	 xmcad8RwvmDGoapQ0ocURccbZ3mgtmKsmuPe1IuF5uDIwgde6c3sDg+JDOl96kKGeS
+	 e2E3iXGHrgIo+lAbQfRsTgPqHGiF9XqKYJ+XpDJBIvPxltRugFpjz3z3xp9J4TOf12
+	 2EM6uaJtYBQqK4M+lM2pG20K48mSn+sK/2JdcXM3P+ZTB6vypiyx/hGVfKdGQrD5dP
+	 ztTBqxHWyhdZA==
+Date: Tue, 15 Dec 2026 15:41:15 -0800
 From: Namhyung Kim <namhyung@kernel.org>
 To: James Clark <james.clark@linaro.org>
 Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
@@ -50,10 +50,11 @@ Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
 	Amir Ayupov <aaupov@fb.com>, Suyash Mahar <smahar@meta.com>,
 	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
 	coresight@lists.linaro.org
-Subject: Re: [PATCH v3 28/36] perf cs-etm: Require OpenCSD 1.9.0
-Message-ID: <ayHHX0tHyEpvAlb7@google.com>
+Subject: Re: [PATCH v3 32/36] perf test cs-etm: Add a Java JIT source-line
+ test
+Message-ID: <ayHQG4AHp6PKYiHS@google.com>
 References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
- <20261214-james-coresight-jit-v3-28-ded477841da5@linaro.org>
+ <20261214-james-coresight-jit-v3-32-ded477841da5@linaro.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -65,61 +66,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214-james-coresight-jit-v3-28-ded477841da5@linaro.org>
+In-Reply-To: <20261214-james-coresight-jit-v3-32-ded477841da5@linaro.org>
 
-On Mon, Dec 14, 2026 at 03:01:33PM +0000, James Clark wrote:
-> The new version has the ETM4_OPFLG_PKTDEC_CONTEXT_TS option which
-> re-orders timestamps to come before context packets. This is needed in
-> Perf because the context must be processed after the Perf events for
-> that process.
+On Mon, Dec 14, 2026 at 03:01:37PM +0000, James Clark wrote:
+> Record a deterministic Java workload using the JVMTI agent and check
+> that the decoded source lines match the expected sequence.
 > 
-> There is also the new API to clear the program image cache which we will
-> use in a later commit.
-
-It seems opencsd 1.9.0 was released this month.  Isn't it a too tight
-requirement?  Many users may lose the support with this change.  Are you
-really ok with that?
-
-Thanks,
-Namhyung
-
+> Alternate fresh class loaders and request garbage collection to
+> encourage address re-use so that we can test if trace timestamps match
+> up to jitdump events.
 > 
 > Signed-off-by: James Clark <james.clark@linaro.org>
 > ---
->  tools/build/feature/test-libopencsd.c | 4 ++--
->  tools/perf/Makefile.config            | 2 +-
->  2 files changed, 3 insertions(+), 3 deletions(-)
+>  tools/perf/Makefile.perf                          |  4 +-
+>  tools/perf/tests/shell/coresight/java-jit.sh      | 78 +++++++++++++++++++++
+>  tools/perf/tests/shell/coresight/lib/PerfJit.java | 82 +++++++++++++++++++++++
+>  3 files changed, 163 insertions(+), 1 deletion(-)
 > 
-> diff --git a/tools/build/feature/test-libopencsd.c b/tools/build/feature/test-libopencsd.c
-> index 4cfcef9da3e4..cf4f086960f3 100644
-> --- a/tools/build/feature/test-libopencsd.c
-> +++ b/tools/build/feature/test-libopencsd.c
-> @@ -4,9 +4,9 @@
->  /*
->   * Check OpenCSD library version is sufficient to provide required features
->   */
-> -#define OCSD_MIN_VER ((1 << 16) | (2 << 8) | (1))
-> +#define OCSD_MIN_VER ((1 << 16) | (9 << 8) | (0))
->  #if !defined(OCSD_VER_NUM) || (OCSD_VER_NUM < OCSD_MIN_VER)
-> -#error "OpenCSD >= 1.2.1 is required"
-> +#error "OpenCSD >= 1.9.0 is required"
->  #endif
->  
->  int main(void)
-> diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
-> index 576afb8ebfb6..45f6d54197b5 100644
-> --- a/tools/perf/Makefile.config
-> +++ b/tools/perf/Makefile.config
-> @@ -534,7 +534,7 @@ ifdef CORESIGHT
->        endif
->      endif
->    else
-> -    $(error Error: No libopencsd library found or the version is not up-to-date. Please install recent libopencsd to build with CORESIGHT=1)
-> +    $(error Error: No libopencsd library found or the version is not up-to-date. Please install libopencsd >= 1.9.0 to build with CORESIGHT=1)
->    endif
->  endif
->  
-> 
-> -- 
-> 2.43.0
-> 
+> diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
+> index 8e69c3570644..0eda7b6451aa 100644
+> --- a/tools/perf/Makefile.perf
+> +++ b/tools/perf/Makefile.perf
+> @@ -1065,7 +1065,9 @@ install-tests: all install-gtk
+>  		$(INSTALL) tests/shell/base_report/*.sh '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/base_report'; \
+>  		$(INSTALL) -m 644 tests/shell/base_report/*.txt '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/base_report'; \
+>  		$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/coresight' ; \
+> -		$(INSTALL) tests/shell/coresight/*.sh '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/coresight'
+> +		$(INSTALL) tests/shell/coresight/*.sh '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/coresight'; \
+> +		$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/coresight/lib'; \
+> +		$(INSTALL) tests/shell/coresight/lib/*.java -m 644 '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/coresight/lib'
+
+Nit: `$(INSTALL) -m 644 ...` would be better for POSIX compatibility.
+
+Thanks,
+Namhyung
