@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797379100;
-	b=BrCWdo+aaBROJjXcOQg5ceR7WtV2lAPQxIcLA1IoObvzDazxs0Wj2Ys/tdvS2Q3G2zr4
-	 Uf92FUhLJfg/hXhz/lD/J5bvyNO1YT9DoHmR6m642lcopXVozvdSjGDfuCvsskqXGHLyW
-	 CbwJHOL4YSmr0Oj7pRl8zYj1MZboSFqJpQc8mJFMOHQee4PLpWqfPRlbYWVr3W+pYERy2
-	 bea//l4sbRwlOqwUC/enWjpeGiVM9WL5dI3xO/JoGNst2WVQ2djmD1iW2W1HdDkisn3K5
-	 wavhBWgX528bfWghZeWVxdsrs4hqSB3G5/azLlJBgHvzahmlW/J2rHxSauzXlVstOsQ==
+	t=1797379161;
+	b=1PG/qAAyCADIAWsBmf8sMBdlu3JWfRgYpnv56rl3ywmyh8jC9+3JNCx8/MabHr5P9uCw
+	 XWg985vHpz7tgCYkcnkI1qLCLpuzQ9tCq1afAt+WSRREpc0jJqwygwAn5CdQ9FzzZhh79
+	 Q/PrSIWNDnKK6IJUoag4gy50E4t7M0fr3JCPGiyWhVcttsumNeDRdT9BQADinFPK/EZsi
+	 pygcwIknKKi8AGU5dlY83Wt+e0qXe+HXk+cC5Ztpd993SMhq1uwEN0a/5itgrKQQfS47T
+	 aHHPfCL8fXuaE2ksha/+XvEAfRRTnIVqEXN2c0So5JRM1PpAI8V1urOoQJYcVcLsm8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797379100;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797379161;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=9gEHOmBzJQYSIiIYZA+w/5e13/EgbU6wc5AdwPTPWz4=;
-	b=T3JyPOLvxograDXZlinmLZeRPM2jYxHMqspeD/xqWt5faw9rFXuTChxWGUBqMsq3T2bx
-	 K/ijcHGp7CXBHi/k487Hf+7OIFqrInTbF8kZX2oUF78DFpS44+vJh23hUI50JMI9AoOx4
-	 k9Bm69KAhCaYjwBxwqNq/q43v0HjYQhZafycSTr5fbIhqpOIMvrpWk460nxMNDbA5kNHS
-	 WX+GgbGSNl4gI0TIf3C6pyIxnoCgSfvC8DS+Mafqkumn1KmFvysG9lOsGaorC9ehw3iCn
-	 7k5iNLwoAABYhMX28FbFleXZuhy92PzGgp9CbjJ43YyvU7g775WWODnWkGjFckIhkTw==
+	bh=3RRSfvjQNtrlRY21uYUefZn8dYektULYiWQ+ZFCPHPs=;
+	b=lBN1rPsZG/+p0gLwcRPHfe+V8kJfm8d7P+s+UvAUNzvfbkvklsyAinW14NlJeP/vIjZk
+	 hV06iXToKcbWZ2n3IWc+vft09tISr7cLcepjFiHrblA2gjTlG1JL5tyIp42JmjVP6I5nt
+	 zP+zdlVhOuzVgd7tVbnHMozU1QD5CqvkfLAFbQVO/kGrdA3AmQF20kJS8QLYwEmdTKswv
+	 tXM2bO4eySRiVDVMmZzrDin/JrKZnJqLXNJS50j2Q8llI6XTT8/r13NBupdHZQUziLKNX
+	 vgqfsutpE4Jgz0PzYGoHHOYRyH4Gza31uJ89C+CTTN4wkxUd0R5z9XTLgceBPskUWHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EvpXYNuJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kr322Q/d";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8755606A321
-	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 23:58:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABEA9606A31D
+	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 23:59:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EvpXYNuJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BE7F1F01564;
-	Tue, 15 Dec 2026 23:58:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kr322Q/d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26E3F1F00936;
+	Tue, 15 Dec 2026 23:59:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797379100;
-	bh=9gEHOmBzJQYSIiIYZA+w/5e13/EgbU6wc5AdwPTPWz4=;
+	s=k20260515; t=1797379161;
+	bh=3RRSfvjQNtrlRY21uYUefZn8dYektULYiWQ+ZFCPHPs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EvpXYNuJfdDyQYnLEnQalS9kHoNwzMnF5qn+kphLguH6NYUmwf1McPHHcvNY6ub1B
-	 moI8SatD/v2LciUC5MEfYmGKH0FnjzANVS7uRTfbgOdOTUFmV3Gvdwo+djiRNBJCU2
-	 AEdPDYAfSv1Gty02w+Qw/IqCD3uc5tzuNbNoZqDRF5E2aeCIC6Mt0yCgvGnmscPqvg
-	 rVmHY5PUZguqnxMbcMZ2edB/NCh588ik+gT8MIguoGDola4Jt8RyXPVor2+FYJXwvf
-	 wVp+GtglKwlF/0XZvQ3MEgKasuLg8D6sBpgejXcgUf+yRCr0uG7UHHQ2SXDjJIGX+z
-	 PCqQ5Qx8zE5+A==
-Message-ID: <sashiko-outbox-271647@kernel.org>
+	b=kr322Q/d6z8ejd+UbCcwsTuXkRNZr05xSmvdL+grwIYRfjvSuCBN8OTcVxuyI1uCr
+	 1rffJA9ONieBb8GeZOmIAwYqeF9fNO0tyJwZavzj17YfICjpwXJalkTLSyHnhtSVEA
+	 ssskdlrGM8rMTIbysccV4vMNCX0zy7lRPWXJKfbbpFYDWgAPpbiKYbIrNmUVPh3ggb
+	 ZH3+bA43XHJgs1uEbvPPuurIO54Y3le3kJq9uh4dhj81dMHBd5ntnHVmefGre4yuBw
+	 HKInFQ0FzQfRGaRBwm7uZgnKkAb7tcPh359quBAXiV91omJ9tue2O/26KGPGAh78tL
+	 cG6eWortrRn4Q==
+Message-ID: <sashiko-outbox-271649@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 06/16] perf pmus: Pass struct perf_pmus to find
- helpers
+Subject: Re: [PATCH v5 04/16] perf pmu: Add from_env parameter to
+ perf_pmu__init()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261215234834.2625121-7-irogers@google.com>
+In-Reply-To: <20261215234834.2625121-5-irogers@google.com>
 References: <20261215234834.2625121-1-irogers@google.com>
- <20261215234834.2625121-7-irogers@google.com>
+ <20261215234834.2625121-5-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,57 +61,66 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 23:58:19 +0000
+Date: Tue, 15 Dec 2026 23:59:20 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] perf trace: perf_event_attr___scnprintf() hardcodes host_pmus()
+- [Low] perf evsel: missing from_env guards in prepare_open, enable, and
+  disable
 --
 
-commit a546d783490948fa37b29decadfdd42b05004dce
+commit 25e5b4cf49a7fcada35f2cf076e7fdca49300a91
 Author: Ian Rogers <irogers@google.com>
 
-perf pmus: Pass struct perf_pmus to find helpers
+perf pmu: Add from_env parameter to perf_pmu__init()
 
-This commit updates perf_pmus__find(), perf_pmus__find_by_type(), and
-perf_pmus__find_core_pmu() to accept a struct perf_pmus * argument, and
-updates callers (including perf_event_attr__fprintf() and
-perf_event__fprintf_attr()) to pass the appropriate environment's PMUs.
+This commit adds a from_env flag to struct perf_pmu via perf_pmu__init()
+so PMUs reconstructed from perf_env headers do not probe live host sysfs
+or dispatch to live hardware, hwmon, drm, or tool PMU operations.
 
-> diff --git a/tools/perf/trace/beauty/perf_event_open.c b/tools/perf/trace=
-/beauty/perf_event_open.c
-> index bfdf322c6ede7..5977c06f8da2c 100644
-> --- a/tools/perf/trace/beauty/perf_event_open.c
-> +++ b/tools/perf/trace/beauty/perf_event_open.c
-
-[ ... ]
-
-> @@ -75,7 +76,8 @@ static size_t perf_event_attr___scnprintf(struct perf_e=
-vent_attr *attr, char *bf
->  		.bf	 =3D bf,
->  	};
+> diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
+> index 72f34098e1e56..e8b030438eb88 100644
+> --- a/tools/perf/util/evsel.c
+> +++ b/tools/perf/util/evsel.c
+> @@ -2303,6 +2303,9 @@ bool __evsel__match(const struct evsel *evsel, u32 =
+type, u64 config)
 > =20
-> -	perf_event_attr__fprintf(stdout, attr, attr__fprintf, &args);
-> +	perf_event_attr__fprintf(stdout, attr, attr__fprintf, &args,
-> +				 host_pmus());
->  	return args.printed + scnprintf(bf + args.printed, size - args.printed,=
- " }");
->  }
+>  int evsel__read_counter(struct evsel *evsel, int cpu_map_idx, int thread)
+>  {
+> +	if (evsel->pmu && evsel->pmu->from_env)
+> +		return -EINVAL;
+> +
+>  	if (evsel__is_tool(evsel))
+>  		return evsel__tool_pmu_read(evsel, cpu_map_idx, thread);
+> =20
+> @@ -3027,6 +3030,11 @@ static int evsel__open_cpu(struct evsel *evsel, st=
+ruct perf_cpu_map *cpus,
+>  	enum rlimit_action set_rlimit =3D NO_CHANGE;
+>  	struct perf_cpu cpu;
+> =20
+> +	if (evsel->pmu && evsel->pmu->from_env) {
+> +		err =3D -EINVAL;
+> +		goto out;
+> +	}
+> +
+>  	/*
+>  	 * A failed attempt being retried after evsel__fallback() would
+>  	 * otherwise keep group members out of their group in get_group_fd().
 
 [Severity: Low]
-Should perf_event_attr___scnprintf() use the trace session's PMUs instead of
-hardcoding host_pmus()?
+Should __evsel__prepare_open(), evsel__enable_cpu(), evsel__enable(),
+evsel__disable_cpu(), and evsel__disable() also reject from_env PMUs with
+-EINVAL?
 
-During cross-machine perf trace -i replay, trace__replay() points trace->ho=
-st
-at &session->machines.host (whose env is &session->header.env), so passing
-host_pmus() will resolve dynamic PMU types against the live analysis host
-instead of the recorded environment once perf.data populates env->pmus.
+The tool PMU callbacks for prepare_open, enable, and disable guard on
+pmu->from_env, but these central dispatchers do not.  When evsel->core.fd
+is NULL on a non-tool from_env PMU, xyarray__max_x(NULL) is 0, so
+evsel__enable() and evsel__disable() return 0 and flip evsel->disabled.
 
-Its sole caller, syscall_arg__scnprintf_augmented_perf_event_attr(), already
-has arg->trace and can fetch the machine via trace__host(arg->trace) to pass
-perf_env__pmus(machine ? machine->env : NULL).
+Similarly, __evsel__prepare_open() allocates evsel->core.fd and sets
+evsel->open_flags even for from_env PMUs, and public evsel__prepare_open()
+succeeds and mutates evsel->core.attr for non-tool from_env PMUs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215234834.2625=
-121-1-irogers@google.com?part=3D6
+121-1-irogers@google.com?part=3D4
