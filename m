@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797307037;
-	b=bpEn1ny1tq9sQCl0xTg2OUo37E85hcI0gR2A5xsPjxTZzvLEvayHaGHjRjC6VJxRkRVs
-	 1DS33vKuiLKOlBOPrTLN/l8JIqI5mCAi1pe0nfZBYArZ7iKyQzLdkZuaEPOH/ssvBt/EP
-	 Ok14RWeedbwnwULdpVqZMa8KMV4als1JqVG6NPrxZ8MTku2Oe8HLBcKezl126QoYlDLMF
-	 I7E/T5iHBKdHK7TraXJEgFJ5ZFHB90ae7s+6/HJi6SBgk+DAf2yOrYMVI68xUXyU18ea5
-	 xyXLuPCQuHmoTBRIROL7LuDjh/jpvlt6FQU5pxMg8rO1H9Euh2HUC1yM8ZtduLPuHYQ==
+	t=1797307558;
+	b=3kHXu+5tIrCa+e3U3PjtlhXogcbxXHqGpp2Fs47t1Bmgte0Ze/A+FGVbVauELgx0txov
+	 6hL30Nyt0KHYVeT5WLhUF1C5zu3jgyQGfGX9zkTWGdKjat+SxDtOCyLrZekoobUyE+d81
+	 o9HXCoKmQmY6Y3sYgpIveA0QyZeyl+kfSfdcLPAJYWscNtIRGcJkgSM5/hxlqL307cAyA
+	 t/6FyQ2hQlLUhNPiExVnjcf9SzvLwDJL23LuA6rXyL7SmWPXrSdg9jb9CeZUQukP52h71
+	 rL23fbEk/ik0XaQs3ZrzYcy+MhbglOBecaOraMkm2jKGHUdARtvYsISDxWt0U8nBJjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797307037;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6xWHVAlY1RvXIWhR5oYzOnz21PasmTxFoqQGWk8Ka14=;
-	b=ad4q/eKEQnbanrOjnysdrKlg/dY+Xfuvl/e25ngkZFH5bbOoUmg8uB/jQ4AEuRUUoPwG
-	 XGPdG/9D/NKuB0MpdO44yEhePKcrZdBeFfg8khiQdPTTT1nrx0g7rR50PmWYJoxErFoA8
-	 DiMUaXihtmy5Bw3kyNvPHP/GiIB0EW+igBLfjE5JvSbr3ASBIsRCG63pi0nOgAeKnWsej
-	 emXJZW6HI9nG8N7L4txszjGoYq9MkBCnQ1Hk0yg0nESmitk/8UBegWbb1m3di4rw42RGd
-	 mr3+geojM0z2iYMYgoHulwgiEFAwUw//Hvo+shkbl/wCKLzaElXSH/FWy8CE7+f9dXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797307558;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=XAGa1FiboD+SZLL+fM7UQGrdmtM4ccrazx9QLMH1VFI=;
+	b=VEXsPpQNYHSmWrrE0wN+SZWl27bb286h9dz7DEvsDf2oaP4WE2XQm70cVXwZvrVUnZTG
+	 AEdDnFaZiMB0qF6AU39y4glgZd7OU22u3rSBPZgdDXwB09TIP+MpfZqp3lFy0TgZARpRr
+	 IKO/exVchhPlzeJb8aEVPWY77PMwpAucbEq8aDMowvd0AxpOrikigW3UoHkAqK3Nkk/RR
+	 HtBjiJT7iC76v4foAiX6IhcQ9NonHEUF2nuXLsOy/H/FkX/uX1lJ6nH/YZKAcO3BNNgBE
+	 DY/f+5wc3xieNYBm3pmKx/Ibmtmw978sdeYcwsRo4J4mJ3RR/UAv1xejyRGX7iX0lHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RNle9ouc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NBcQmQHc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 177BB606A31D;
-	Tue, 15 Dec 2026 03:57:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 175D7606A324
+	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 04:05:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RNle9ouc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 757361F01564;
-	Tue, 15 Dec 2026 03:57:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NBcQmQHc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 904361F01564;
+	Tue, 15 Dec 2026 04:05:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797307036;
-	bh=6xWHVAlY1RvXIWhR5oYzOnz21PasmTxFoqQGWk8Ka14=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RNle9oucbCFMSphbDIpN0YWeht3Cj5bwWK79raYiP9yNwbhJqzHAYFeIjWaIkO2TT
-	 Y2FEQ3cJazL3UCCy7d31u6052WvT1/DvSvNNo5aRF8O/UuV3NUkPBcoL+/c/xNzm0b
-	 CtRM2Jl46HgSwaeZe1w2EUCiJN04qgZhFWgvCsns7ayk7I68l7iZgXcSBeKVtMfef6
-	 /G5LJVpseTzdUPSSsvBKIM9US9N85tN+BicqEeWPjFAxsWHSG5s9hrNloNGYWH09WJ
-	 GkDlgSQRpQWz3mFL89Jh/+U03pJGNd94648ce1RZgTIxD9RZzMRmCw3A9Y1oLKom/N
-	 xZQtdHWkRQjow==
-Date: Mon, 14 Dec 2026 19:57:15 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	John Garry <john.garry@linux.dev>, Leo Yan <leo.yan@arm.com>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 00/16] perf: Per-env PMUs, cross-arch CPUID matching,
- and perf_pmu_event cleanup
-Message-ID: <ayC6m81jGwU1MpPO@google.com>
-References: <20261214234747.2858617-1-irogers@google.com>
+	s=k20260515; t=1797307557;
+	bh=XAGa1FiboD+SZLL+fM7UQGrdmtM4ccrazx9QLMH1VFI=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=NBcQmQHcryVd0OpUJUIVCD2qT3pq0a75a5M/tAiW7M7cpWIzttSGQLllANaGmYGO9
+	 FzPrHGePBdVTiq5SjewFXm1+UPZDyIxAAKQiZDMVGrLwSMJSPe9MgHq7Be2WIshlGD
+	 qMnrfVodGTEgk2Wlz35nnxIVNhXHmcuBDr9e5C1uAw896fLE10Z+sPVPZtY/cFvaq8
+	 gEOcxW0Iz+Jiocl698l4YISgHQNCbUeixGZZzJLoLEsFqWGbRuMPSDG1db9Wv0LY2b
+	 ky2UEToiCRskIJveJMRrYcb6mGKHD41XyOZ9srTpMObLK8dRqn48p+pyG8hD1V98cZ
+	 dpeIJPkEEdSRQ==
+Message-ID: <sashiko-outbox-269966@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v17 2/2] iommu/riscv: create a auxiliary device for HPM
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Zong Li" <zong.li@sifive.com>, linux-perf-users@vger.kernel.org
+In-Reply-To: <20261215035156.3008945-3-zong.li@sifive.com>
+References: <20261215035156.3008945-1-zong.li@sifive.com>
+ <20261215035156.3008945-3-zong.li@sifive.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -62,153 +59,179 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261214234747.2858617-1-irogers@google.com>
+Date: Tue, 15 Dec 2026 04:05:57 +0000
 
-Hi Ian,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] iommu/riscv: leak of IDA ID and devres action on HPM auxdev
+  creation failure
+- [Medium] iommu/riscv: riscv_iommu_disable() fails to quiesce HPM
+  counters and PMIP
+- [Medium] perf/riscv_iommu: CPU hotplug race and missing IRQF_NO_THREAD
+  in PMU IRQ path
+- [Low] iommu/riscv: selecting AUXILIARY_BUS only in RISCV_IOMMU breaks
+  bisectability
+--
 
-On Mon, Dec 14, 2026 at 03:47:31PM -0800, Ian Rogers wrote:
-> This series collects the shared foundational prerequisites for upcoming
-> perf work -- including per-env PMU reconstruction for recorded perf.data
-> metrics / 'perf sysinfo' and layered PMU event/metric support -- into a
-> self-contained series that can be reviewed and applied independently.
+commit 27f8f66f65abed4cf6825c3831ddea65e4647bc7
+Author: Zong Li <zong.li@sifive.com>
 
-Thanks for splitting the patch series.  So basically per-env PMUs mean
-cross-arch PMUs, right?  In addition to the machine type check, you may
-check boot-ID in the header to see if it's the same machine and boot
-from perf record, when needed.
+iommu/riscv: create a auxiliary device for HPM
 
-I've got a different set of review comments from my agent.  Please take
-a look as well.
+This commit selects AUXILIARY_BUS for RISCV_IOMMU and creates a
+riscv-iommu.pmu auxiliary device during riscv_iommu_init() when the
+hardware advertises HPM support, tearing it down in riscv_iommu_remove().
 
-* from_env opt-out model (Patch 4):
-  Allocating from_env PMUs as plain struct perf_pmu while still matching
-  perf_pmu__is_hwmon()/is_drm() forces every path to remember from_env
-  checks to avoid bad container_of() casts or sysfs access, which feels
-  error-prone as new helpers get added.
+> diff --git a/drivers/iommu/riscv/Kconfig b/drivers/iommu/riscv/Kconfig
+> index b86e5ab941839..8025bf0fb67f9 100644
+> --- a/drivers/iommu/riscv/Kconfig
+> +++ b/drivers/iommu/riscv/Kconfig
+> @@ -10,6 +10,7 @@ config RISCV_IOMMU
+>  	select GENERIC_PT
+>  	select IOMMU_PT
+>  	select IOMMU_PT_RISCV64
+> +	select AUXILIARY_BUS
+>  	help
+>  	  Support for implementations of the RISC-V IOMMU architecture that
+>  	  complements the RISC-V MMU capabilities, providing similar address
 
-* Thread-safety gaps (Patches 2 & 5):
-  - In patch 2, perf_env__read_cpuid() (still called directly in
-    cmd_top()) frees the previous env->cpuid via atomic_exchange without
-    env->lock, which can UAF lockless perf_env__cpuid() readers and
-    races with perf_env__is_x86_*_cpu().  Making env->cpuid write-once
-    would avoid this.
-  - In patch 5, perf_pmus__num_core_pmus() increments
-    pmus->num_core_pmus++ in-place without a lock, and pmu_read_sysfs()
-    mutates/sorts PMU lists without pmus->lock.  It'd be good to clarify
-    the thread-safety boundary for struct perf_pmus.
+[Severity: Low]
+Does adding select AUXILIARY_BUS only in this patch break git bisect at
+the preceding commit "drivers/perf: riscv-iommu: add risc-v iommu pmu
+driver"?
 
-* Lifetime & boilerplate (Patches 5-7):
-  perf_session__delete() clears evsel->pmu on session->evlist, but can
-  any temporary/detached evlist (e.g. in metricgroup or script) hold a
-  pmu pointer past session teardown?  Also, small helpers like
-  host_pmus() / evlist__pmus() would cut down the repetitive
-  perf_env__pmus(host_env()) boilerplate across patches 5-7.
+That commit adds config RISCV_IOMMU_PMU and an unconditional call to
+auxiliary_driver_register() in riscv_iommu_pmu_init(), without selecting
+AUXILIARY_BUS.  If no other enabled driver selects CONFIG_AUXILIARY_BUS,
+building at that commit fails to link with an undefined reference to
+__auxiliary_driver_register.  Selecting AUXILIARY_BUS under
+RISCV_IOMMU_PMU in that earlier patch would keep the series bisectable.
 
-Thanks,
-Namhyung
+> diff --git a/drivers/iommu/riscv/iommu.c b/drivers/iommu/riscv/iommu.c
+> index fbdca69c436e1..882c676ed2809 100644
+> --- a/drivers/iommu/riscv/iommu.c
+> +++ b/drivers/iommu/riscv/iommu.c
 
-> 
-> Prior versions:
->   v3: https://lore.kernel.org/all/20261214171845.152676-1-irogers@google.com/
->   v2: https://lore.kernel.org/all/20261209035943.18788-1-irogers@google.com/
->   v1: https://lore.kernel.org/all/20261208215047.2349040-1-irogers@google.com/
-> 
-> Earlier history (Patches 1-15 were previously part of v1-v4 of
-> "perf: Per-env PMUs, metric event sharing, and recorded event metrics"):
->   v4: https://lore.kernel.org/all/20261207043316.1158103-1-irogers@google.com/
->   v3: https://lore.kernel.org/all/20261120221332.2245191-1-irogers@google.com/
->   v2: https://lore.kernel.org/all/20261113195335.2865725-1-irogers@google.com/
->   v1: https://lore.kernel.org/all/20261103234502.1008382-1-irogers@google.com/
-> 
-> Patch 16 is the mechanical perf_pmu_alias -> perf_pmu_event rename split
-> out from the upcoming layered PMU events/metrics series so both
-> follow-up series can rebase onto this common base without conflicting on
-> pmu.[ch], pmus.[ch], jevents.py, and header.c.
-> 
-> The series is structured into four parts:
-> 
-> 1. Core PMU deduplication fix (Patch 1)
-> =======================================
-> 
->   - Patch 1 stops perf_pmus__scan_skip_duplicates() from skipping core
->     PMUs whose names share a prefix and differ by a numeric suffix (such
->     as armv8_pmuv3_0 and armv8_pmuv3_1), which previously hid all but
->     the first core PMU in 'perf list'.
-> 
-> 2. Per-perf_env PMU state (Patches 2-8)
-> =======================================
-> 
-> Previously, core_pmus, other_pmus, and sysfs scanning state were global
-> variables in tools/perf/util/pmus.c, preventing perf from maintaining
-> both the live host's PMUs and a recorded perf.data session's PMUs at the
-> same time.
-> 
->   - Patch 2 makes lazy perf_env initialization thread-safe with
->     env->lock and C11 <stdatomic.h> acquire/release fast paths for
->     cached fields.
->   - Patch 3 introduces the host_env() singleton to represent the live
->     host environment explicitly, replacing the global perf_env variable
->     and session->header.env fallbacks.
->   - Patch 4 adds a from_env parameter to perf_pmu__init() to distinguish
->     PMUs reconstructed from perf_env headers from live host PMUs so they
->     never query host sysfs or get cast via container_of() to
->     struct hwmon_pmu or struct drm_pmu.
->   - Patches 5-8 embed struct perf_pmus inside struct perf_env (accessed
->     via perf_env__pmus()) and pass struct perf_pmus explicitly to PMU
->     find helpers, PMU scan helpers, and metricgroup__for_each_metric() /
->     pmu_metrics_table__find().
-> 
-> 3. Architecture-independent e_machine & CPUID matching (Patches 9-15)
-> =====================================================================
-> 
-> Now that JEVENTS_ARCH defaults to all, pmu_events_map[] contains tables
-> for every architecture. Previously, map_for_cpu() compared the host
-> CPUID against every architecture's mapfile.csv entries, find_core_*()
-> matched by architecture directory name strings, and strcmp_cpuid_str()
-> relied on host-architecture-only __weak overrides in
-> arch/{arm64,x86}/util/header.c.
-> 
->   - Patch 9 adds e_machine__64bit() and e_machine__same_arch() in
->     dwarf-regs.h (normalizing 32/64-bit pairs such as EM_386/EM_X86_64,
->     EM_PPC/EM_PPC64, and EM_SPARC*/EM_SPARCV9 while keeping EM_ARM and
->     EM_AARCH64 distinct, rejecting EM_NONE matches, adding EM_NDS32 and
->     EM_RISCV fallbacks for older <elf.h>, and mapping __nds32__ and
->     31-bit __s390__ in EM_HOST plus "nds32" in env.c), and uses
->     e_machine__same_arch() in is_pmu_core_len().
->   - Patch 10 records the ELF machine (e_machine) in struct
->     pmu_events_map (EM_NONE for test and common tables), limits normal
->     host map_for_cpu() lookups to non-EM_NONE tables matching EM_HOST
->     via e_machine__same_arch(), and falls back to the remaining
->     non-common tables when PERF_CPUID is set in the environment (with
->     cache invalidation when PERF_CPUID changes) so PERF_CPUID=testcpu
->     and cross-architecture overrides continue to work without rescanning
->     host-architecture entries.
->   - Patch 11 passes e_machine to find_core_events_table() and
->     find_core_metrics_table() instead of an architecture string.
->   - Patch 12 passes e_machine to strcmp_cpuid_str() and adds
->     pmu_metrics_table__find_e_machine() so expr__strcmp_cpuid_str() uses
->     the active CPUID map's e_machine (including cross-architecture
->     PERF_CPUID overrides).
->   - Patch 13 consolidates architecture-specific CPUID matching from
->     arch/{arm64,x86}/util/header.c into common util/header.c dispatched
->     by e_machine: exact comparison for EM_NONE, strict hex MIDR parsing
->     and variant/revision comparison for EM_AARCH64, stepping-aware
->     matching for EM_386/EM_X86_64 (limiting the incomplete-CPUID
->     pr_info() diagnostic to matching vendor prefixes), regex matching
->     for other architectures, and HEADER_CPUID conversion for x86 and
->     PowerPC.
->   - Patches 14-15 move the arm64 CPUID matching test from
->     arch/arm64/tests/ to tests/cpuid-match.c so it runs on every
->     architecture, and add test cases for EM_NONE, x86, PowerPC, RISC-V,
->     s390, and non-hex/malformed arm64 and x86 CPUIDs.
-> 
-> 4. PMU event naming cleanup (Patch 16)
-> ======================================
-> 
->   - Patch 16 renames struct perf_pmu_alias to struct perf_pmu_event and
->     associated fields/helpers (aliases, sysfs_aliases, cpu_json_aliases,
->     pmu_aliases_parse(), etc.) to their *_events* equivalents, keeping
->     PMU alias_name and external *_pmu__check_alias() intact. No
->     functional change.
+[ ... ]
+
+> @@ -588,6 +592,46 @@ static irqreturn_t riscv_iommu_fltq_process(int irq,=
+ void *data)
+>  	return IRQ_HANDLED;
+>  }
+> =20
+> +/*
+> + * IOMMU Hardware performance monitor
+> + */
+> +static void riscv_iommu_pmu_id_free(void *data)
+> +{
+> +	ida_free(&riscv_iommu_pmu_ida, (unsigned long)data);
+> +}
+> +
+> +static int riscv_iommu_hpm_enable(struct riscv_iommu_device *iommu)
+> +{
+> +	struct auxiliary_device *auxdev;
+> +	int id, ret;
+> +
+> +	id =3D ida_alloc(&riscv_iommu_pmu_ida, GFP_KERNEL);
+> +	if (id < 0)
+> +		return id;
+> +
+> +	ret =3D devm_add_action_or_reset(iommu->dev, riscv_iommu_pmu_id_free,
+> +				       (void *)(unsigned long)id);
+> +	if (ret)
+> +		return ret;
+> +
+> +	auxdev =3D auxiliary_device_create(iommu->dev, "riscv-iommu",
+> +					 "pmu", iommu, id);
+> +	if (!auxdev)
+> +		return -ENODEV;
+
+[Severity: Medium]
+Does this leak the allocated IDA ID and devres action when
+auxiliary_device_create() returns NULL?
+
+Because riscv_iommu_init() treats a failure from riscv_iommu_hpm_enable()
+as non-fatal and returns 0, driver probe succeeds and devres never runs
+riscv_iommu_pmu_id_free().  Registering the devm action only after
+auxiliary_device_create() succeeds (and calling ida_free() directly on
+failure) would avoid pinning both resources on iommu->dev.
+
+> +
+> +	iommu->pmu_dev =3D auxdev;
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Creating this auxiliary device activates the PMU driver from commit
+"drivers/perf: riscv-iommu: add risc-v iommu pmu driver".  Can
+riscv_iommu_pmu_offline_cpu() race with riscv_iommu_pmu_irq_handler()
+during CPU hotplug?
+
+riscv_iommu_pmu_offline_cpu() calls irq_work_sync(&iommu_pmu->work) before
+updating iommu_pmu->on_cpu and without synchronizing against the IRQ
+handler.  A concurrent overflow interrupt on another CPU can still read
+the outgoing CPU from pmu->on_cpu and queue irq_work onto it:
+
+CPU0                                 CPU1
+riscv_iommu_pmu_offline_cpu()
+  irq_work_sync(&pmu->work)
+                                     riscv_iommu_pmu_irq_handler()
+                                       target_cpu =3D READ_ONCE(pmu->on_cpu)
+                                       irq_work_queue_on(&pmu->work, 0)
+  WRITE_ONCE(pmu->on_cpu, target)
+  perf_pmu_migrate_context(..., 0, target)
+<irq_work>
+  riscv_iommu_pmu_process_pending()  <-- races with lockless pmu_read()
+
+Once events are migrated, riscv_iommu_pmu_process_pending() updates the
+hardware counter and hwc->prev_count on CPU0 concurrently with lockless
+riscv_iommu_pmu_read() on the new target CPU, corrupting event counts.  If
+CPU0 clears cpu_online_mask before irq_work_queue_on() runs, it also hits
+WARN_ON_ONCE(cpu_is_offline(cpu)) in irq_work_queue_on() and leaves
+pmu->work stuck pending on the offline CPU.
+
+Additionally, riscv_iommu_pmu_request_irq() omits IRQF_NO_THREAD, so on
+CONFIG_PREEMPT_RT or threadirqs the handler is force-threaded and runs
+preemptibly with interrupts enabled, violating the IRQ_WORK_INIT_HARD
+assumption and allowing preemption between target_cpu =3D=3D smp_processor_=
+id()
+and riscv_iommu_pmu_process_pending().
+
+[ ... ]
+
+> @@ -1648,6 +1693,19 @@ int riscv_iommu_init(struct riscv_iommu_device *io=
+mmu)
+>  		goto err_remove_sysfs;
+>  	}
+> =20
+> +	if (iommu->caps & RISCV_IOMMU_CAPABILITIES_HPM) {
+> +		/*
+> +		 * The IOMMU is fully functional without the PMU, so keep it
+> +		 * operational if the HPM device cannot be created - but do not
+> +		 * leave the failure unreported either.
+> +		 */
+> +		rc =3D riscv_iommu_hpm_enable(iommu);
+> +		if (rc)
+> +			dev_warn(iommu->dev,
+> +				 "cannot create HPM device, PMU unavailable: %d\n",
+> +				 rc);
+> +	}
+
+[Severity: Medium]
+Should riscv_iommu_disable() also inhibit HPM counters and clear
+RISCV_IOMMU_IPSR_PMIP now that HPM counters and overflow interrupts can be
+active?
+
+iommu_pmu_driver defines no .shutdown callback, so shutdown, kexec, and
+kdump recovery (via riscv_iommu_init_check()) rely solely on
+riscv_iommu_disable(), which only resets DDTP and the queue CSRs.  Active
+counters can keep running and leave RISCV_IOMMU_IPSR_PMIP latched across
+kexec or kdump; when the next kernel enables queue IRQs in
+riscv_iommu_queue_enable() before HPM setup (or without
+CONFIG_RISCV_IOMMU_PMU), riscv_iommu_queue_ipsr() ignores PMIP and returns
+IRQ_NONE, causing an unhandled interrupt storm on shared WSI lines until
+genirq disables the line (or stray overflow MSIs on MSI systems).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215035156.3008=
+945-1-zong.li@sifive.com?part=3D2
