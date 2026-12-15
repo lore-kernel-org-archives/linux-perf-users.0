@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797372196;
-	b=khfgyElyXkDxl7HxXteZpRPFt7pvCU86HPsgq03yd4Y5PwEYEWCJtHM06rzGthV/EXC0
-	 wuIe8fxOWo0uzdbOINKlqGkz5uW0063hvIut9DhLVj5ip1CpL+zrOphHXVXN2n6EDq5/w
-	 7hF0KdhDk4tTeozFgSr9nJiuQiRKRRFvE/s9Ee2IrVUITkRjJuuiHJfjwV2bu9DFnTP9q
-	 Rjyw8E8JOBDT6dtkndExQTymgFSVdM5UA72SfKq93x9KoIqoO+VzoM6O6+8M3CEjN/cHJ
-	 nrFS7lLOYVDTck3qs8J5gJIBz+9WUlISkFS8cWfU1NXwWTHdauhF8Ylml6D7vPJ8g+w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797372196;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=UqSQZ87FNkS7SAok78pdwYjfc1TB0YF/bsbqMjHh078=;
-	b=roa71URHJD1DeBggsKgw5Dmimuw3IcuKgOiI1ZxhtYePL/mFJsoAz7v+IERwu1yOQDZP
-	 jEio9qZzyJijvj28IzHye/MHR4gRzY7u2xuABBqWIJ49H1WLu0KFYRxW/esD7zS1DL8jt
-	 k5h6EhJjH2VXtKV7KaJRDdpZJ0kFZcYugm/x8tFuJsXFzMqk7RpTel6WdFVyOGZlQqyde
-	 QIVIzxtui5GbVBltHc6yepHJldySPlm9rUX77WtCkvhy2Exsaqbp2aLJBfhMOclqgCJPe
-	 SYXYi2YC46/TXALC8J55QwCruOTVwtYtPlGXfr2OUVdb/0SHFZ/7a+do9vGgeUFklUw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=og6U16MH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797372392;
+	b=2bYpB+znOS0Urnch/OnxpeUDRfPqhSh5o6i78NsMWjuOjHJ+AKL7Di1bFwh+w1JUivem
+	 ZGVQrLGu4VWegEZmrXYToKrI5K7mUW+JFwOMyVdYsDph70tujS2hzw++1b5eBJg4O4q9Y
+	 x+kdW9oG2zwLVgUYCPCMgnQFK75JBZMowQFrYEtb6OR6BPJKPavNi0DnACmYF3umoNx35
+	 c97sx39TsyQaN2ZiKNmyB62wiCh0MEJxY03+Fuf2rVa8v+4LWuZZnnbXnabKLmQiwalxY
+	 +Phx1PveHDlktBPPqtBf4lLqwkSrKgwBZFIBxPSJ38AxRTOsu1j2UPoQJ7G7ZuSrXWg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797372392;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=blIhUws0KsHVsGRdiS6St54neFbXAeYCKm9dPktcSGw=;
+	b=cxPdihfxRllvnaQUSEVfjII0Nj1/Kw/8OCOWJyQsPbz8Xbtn+1HMPV3/sg/5g0k50UKs
+	 B1+BJ9R/uP1BCDJySbMCO2tinngzJ/N7JTDueqYWvxLHTgkmysRzprqxUb1CqzaChG8Ji
+	 GBQQkpCPSVVML20EH0j7mjGw8K6bL+V9goozLDKxMKEnv5B/7tv0JbIEcGPH9OkIhumr1
+	 yJooD+yO8/xAfaZAln1Qn937my/M994lIdAfi9Np0Wxb9Yz3Po9Ki88renayW4toiJWEL
+	 MkGjmjtjVspf03HBx6LKx8gYsX1SohoQnTrloieFEnYsUEurUxtcAeAPDF1yVx/Tj7A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AiE42rfo;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E450A606A31D;
-	Tue, 15 Dec 2026 22:03:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B9A606A31D
+	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 22:06:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=og6U16MH
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797372195;
-	b=mD+t6eXXC/xfEPEn0AAtRgn2NllEPsrMH+23WWWnaVIyo2iDPy7jqjGkEb2yriD0E+hE
-	 f3RZLXYvvvbQSZmxx7YX56K3uJtiJ/9ScDQcbAXpARJsrrnZ+jvpNKgn9fLKRfKbv+69V
-	 YyquoZulqIdHoVouad3tG0SdLpObSXhOxJA8+42GEs/TdswLvvG1XAFvXTTYiYP4/IVj4
-	 aAOJ4BebRod+qjjtZp876pxYUsTTbMnKucxAIIK9KqQBwu9Dh2NyEHAtLMYuksFqx79Yu
-	 H6/rfV1NpQ0I+KqKeciSD6dngh8CUsqsDw6KIp/VqBnzeWGhmhs4IoTIk1SSTuU13/w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797372195;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=UqSQZ87FNkS7SAok78pdwYjfc1TB0YF/bsbqMjHh078=;
-	b=fZ0hIC+u0S0fwrtDNjArehRJdBrwqZgb3fMeUzCcwipZG9lCfLk+4fUfb1ZaZHUU9zIy
-	 MvYdIGp810G6EuivlUaudiiMsjHKeOVD+ng8rYYqpwS4qlHKGZtKJRBp3j171baJ8Mico
-	 W85ibtCgLycckTvRdNqANuXw/0kFeP6HunH7uEhEFKBxvRLDwP/II6lrjGhpgEKAjba/t
-	 4GtqdbOp/TbEdLCsph/07FFh1GOESoPRHYJmo/K/tTzef1mX9KSl2vQrehsPysRjJOJdB
-	 SwylQxlyhHoF+RTePkhuRwS4is760KMPsrNN0fZWfDIBukcrQu0E9Th4HiV3BBX7oyg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3BB661F00936;
-	Tue, 15 Dec 2026 22:03:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AiE42rfo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C854F1F00936;
+	Tue, 15 Dec 2026 22:06:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797372195;
-	bh=UqSQZ87FNkS7SAok78pdwYjfc1TB0YF/bsbqMjHh078=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=og6U16MHEwIHm3OXgYi8c4KSQmM+b8TcyB7qOjU3Zx7e/10tcxjx2h3REPaFcWfiV
-	 P9RUA2QfG5K3YSi6YMhgqUuhaWMSgAoapEgfbGnULsjusqdq0aqFmzSiLAY/Kn433r
-	 g0w874qlCTHg6eRM/lDIrOR+sSVOWXCJMQ4WuIs1HGDFRrs0BANKErtclk+HzgMQs3
-	 5dwOxjCuEDbj10M64rGPIKiaobFIFuT7xga7AQOl2FhMpPMMx5VVzq4qm+6vsa9qsb
-	 EjKPNofWVUOrChrXrYc81DrDHP2l8wMBBl9Z5Fsd5kpAsqh3FI0f7u2MmYvP9LHZ4g
-	 rDLN6Y1XKA0JQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BFC0F54371;
-	Tue, 15 Dec 2026 22:03:14 +0000 (UTC)
-From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 16:03:15 -0600
-Subject: [PATCH] perf intel-pt: Fix off-by-one in AUX output hardware ID
+	s=k20260515; t=1797372391;
+	bh=blIhUws0KsHVsGRdiS6St54neFbXAeYCKm9dPktcSGw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=AiE42rfojb6iEJ3GW5uUWn/CXwcO8Zr4c80j6pPkn3X83iPy23PvRql2UAiRh5E/8
+	 unyNuHqLqpNLPIFPT43bpyxqFeEH8KeSrnD2wr2CJ+NzQyPMtkxaKoYqZgFuvWpXRv
+	 V3hq60oPl4ZavbbqGj1bqIkfRULLNnqJn0uOUWpBsClplN/5Mduu9QUDe3W+8/ujmP
+	 uIgdenGYvxbI81nCuasUrAyrIl+4BdpogTEQK6H8liZ+/liOOo1vfrvUi4m/6Q0Lq5
+	 dgmWUUfwSBnU+ArdQgpAWo2EXkbmz9Yr6YR3r0XyFAkTU5LGa00F2I0X7LUxSOXhxx
+	 Iu+VPcViOFl/w==
+Message-ID: <sashiko-outbox-271502@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] perf intel-pt: Fix off-by-one in AUX output hardware ID
  check
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Zijie Zhao" <zzjas98@gmail.com>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261215-kbug-l2919-v1-1-c63aca5a7614@gmail.com>
+References: <20261215-kbug-l2919-v1-1-c63aca5a7614@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -83,81 +60,24 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-kbug-l2919-v1-1-c63aca5a7614@gmail.com>
-X-B4-Tracking: v=1; b=H4sIACK5IWsC/yXMTQ5AMBBA4avIrDXp1F+4ilhUDQZBWkQi7q5Yf
- ov3LnBkmRwUwQWWDna8zB4YBmB6PXckuPEGJVWKChMx1nsnJpVjLpCMNjJrEhnF4IPVUsvnNyu
- r326vBzLbe4D7fgB08CVBbgAAAA==
-X-Change-ID: 20261215-kbug-l2919-1ecac07d5034
-To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>
-Cc: Adrian Hunter <adrian.hunter@intel.com>, 
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- James Clark <james.clark@linaro.org>, Andi Kleen <ak@linux.intel.com>, 
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Zijie Zhao <zzjas98@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797372194; l=1670;
- i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
- bh=oLfQl/puu1QcZW75taVF42jSEpxNrmqJTVf2DI9yRjs=;
- b=J0y+11njjwZ+J4m05+Eyoc6g290puaX4/XhWTSEJoM3fUvCGhPha228pLaY8sM5JFoc2F9Wx7
- L6qDN6EmreoB8Q5n1TFzWWfBwGusaydfdSyl9CllgR8t+aEUR32ppcQ
-X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
- pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
-X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
- auth_id=1816
-X-Original-From: Zijie Zhao <zzjas98@gmail.com>
-Reply-To: zzjas98@gmail.com
-Content-Transfer-Encoding: 7bit
+Date: Tue, 15 Dec 2026 22:06:31 +0000
 
-From: Zijie Zhao <zzjas98@gmail.com>
+> From: Zijie Zhao <zzjas98@gmail.com>
+>=20
+> intel_pt_process_aux_output_hw_id() rejects only hw_id values greater
+> than INTEL_PT_MAX_PEBS, but ptq->pebs[] has INTEL_PT_MAX_PEBS entries.
+> A PERF_RECORD_AUX_OUTPUT_HW_ID record with hw_id equal to
+> INTEL_PT_MAX_PEBS writes past the end of the heap-allocated
+> intel_pt_queue. Reject it too.
+>=20
+> Found by a static analysis tool.
+>=20
+> Fixes: dedcc0ea6ddc ("perf intel-pt: Add support for PERF_RECORD_AUX_OUTP=
+UT_HW_ID")
+> Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
 
-intel_pt_process_aux_output_hw_id() rejects only hw_id values greater
-than INTEL_PT_MAX_PEBS, but ptq->pebs[] has INTEL_PT_MAX_PEBS entries.
-A PERF_RECORD_AUX_OUTPUT_HW_ID record with hw_id equal to
-INTEL_PT_MAX_PEBS writes past the end of the heap-allocated
-intel_pt_queue. Reject it too.
+Sashiko has reviewed this patch and found no issues.
 
-Found by a static analysis tool.
-
-Fixes: dedcc0ea6ddc ("perf intel-pt: Add support for PERF_RECORD_AUX_OUTPUT_HW_ID")
-Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
----
-Compiled tools/perf/util/intel-pt.o with the perf build system.
-Not run against a crafted perf.data file.
-
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
-
-Testing:
-- checkpatch.pl --strict: no errors or warnings.
----
- tools/perf/util/intel-pt.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
-index 9b7d315ca391..7a51ab1c08a7 100644
---- a/tools/perf/util/intel-pt.c
-+++ b/tools/perf/util/intel-pt.c
-@@ -3661,7 +3661,7 @@ static int intel_pt_process_aux_output_hw_id(struct intel_pt *pt,
- 
- 	queue = auxtrace_queues__sample_queue(&pt->queues, sample, pt->session);
- 	evsel = evlist__id2evsel_strict(pt->session->evlist, sample->id);
--	if (!queue || !queue->priv || !evsel || hw_id > INTEL_PT_MAX_PEBS) {
-+	if (!queue || !queue->priv || !evsel || hw_id >= INTEL_PT_MAX_PEBS) {
- 		pr_err("Bad AUX output hardware ID\n");
- 		return -EINVAL;
- 	}
-
----
-base-commit: a62bbc1d27d5a2c0a6814307f55ee82a865c416f
-change-id: 20261215-kbug-l2919-1ecac07d5034
-
-Best regards,
---  
-Zijie Zhao <zzjas98@gmail.com>
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-kbug-l2919=
+-v1-1-c63aca5a7614@gmail.com?part=3D1
