@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797294188;
-	b=gfhz/RxVS3LZUP7UEsSYoHqMuZzvyk1X6DESPU6FzWvhTgnUzCv5v3Vr1tSjoptS1yZ1
-	 fOiOoAtdmmvLnr5RbzVUSFCuHOQTa+R0/tvzm/cZS0HF9zeh7SMa6WFmCeDFvxEFVowaG
-	 ho1gy9qkh8D4ZmQr44Vm/CWcMvUM4uluXi8HocGM3HbczG64Jd7h21TUL996atn1rTlLs
-	 +zDTpA70zGNagtCm9jiZnV3h9IJiMvia9plNkeMoKBPCeodNaG+EHbUI112c18+R/z8H7
-	 Fawn1BsHb+OFhx7bCpAnC9iR/xb8onPJlhokoVBRZeFobe20Wv8ojUwoaTH9Avlehfw==
+	t=1797294323;
+	b=yA71cUDkVX/JyfqIAshTOgIcTEMpVOlRWGaCXyA0yJRQBYmNxFd/x5j5AIQO1i6XEbrV
+	 GMHYD+7VbLvs6g4hSlDtRgLkVeYNGXsRWgERTdvo15FKr2eZMzI1IyGhEpnx37Z0q8hPx
+	 sQElvx5WM+x60V69y9NWjTWGW5XNI1XiGm7lMVxgq0HNWmUownpGFLmw6bAlmB2c0ufIi
+	 FDmifTZMNBh0ycK6HnIp3uU6eI20rT/mGOs+/l56fS2AnZrs5WDorqNhYDz0zCAptoTtx
+	 +4Bg1oGwXBkeTmb4uRSMJLh3UQqCsun/lrZfqXUV4G//6Drx9Yw28m0ivMKAPkibsZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797294188;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797294323;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=yRk95A6pIav4EGkHVqNtAaHodu4SzGxuqWBGY95TyuI=;
-	b=LFabEuZcyjWxTKsX5Tr917oUFBWEeZQh93x9H2XxObv13oOO734oT/OWE6uEK/5Zh6XB
-	 DAlpn2AF9Qonmd2gETfnveg4+zmaNCKE7vWY6gYq6URRFWlbERFNGFZL8lqDc8g10QBXi
-	 OcOZnsYrRvCaeyTO4MxRbluOMOphQMgUNYTu1PjPVlTf5MBsgBlj+T1//VHD3PieBNYO5
-	 f/Hb7OVGma86QTTemZHuvxA62lb0fdblnrvuukh7Hk6tjv0KS3wvCKWV+pL4oHwpYmGr5
-	 sAxcApWc0Zh9Nszp5Dd+3p2YtJ0C4479otk/2jnMzZ8L0krvQ/yq5bOBjCR7LvioYEg==
+	bh=IHFNoBB38m0uOHyTcjvma9wWBPmo0HUrKcLJbRomQmc=;
+	b=TV4rsTgpG+L4DwRiRnK129iPbbU1OtxhZ9Z2CyJlXi80xRc4brol+pKvxlSPF0AnVOaC
+	 urbaDLEyFLVHcd3/+fwumRdsxeRJLlos6bvVBoxMRgvLCy5moRkk0cEekZPPiAYoiSt8M
+	 ohxKhq4+FcHE4ucsiOuc6Yw5Y3je8Y6JmW94NjxgLA8p7gTV7MxX8P6ZWo6Oigf51UC8K
+	 Y/oIZR62LX9K3zBX3EkI4gX7wBaA+14aWZRdBcAsr+UxxEk6QFG1v25cYX+CIHWz8xeWs
+	 hjH5J9tlGJFwGYzTtK+5aD9kZW9kSu8Cc2a/RsNHM81K2gB/7VHcRfluKUF1VvRZnlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ByJipUeR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AjRS1sX6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40BF5606A31D
-	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 00:23:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A93E606A31D
+	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 00:25:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ByJipUeR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09C271F00936;
-	Tue, 15 Dec 2026 00:23:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AjRS1sX6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10A061F00936;
+	Tue, 15 Dec 2026 00:25:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797294188;
-	bh=yRk95A6pIav4EGkHVqNtAaHodu4SzGxuqWBGY95TyuI=;
+	s=k20260515; t=1797294323;
+	bh=IHFNoBB38m0uOHyTcjvma9wWBPmo0HUrKcLJbRomQmc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ByJipUeRFuCqhleu36ilKcQka7rKVhrJSeBdjthisNowvhYgejzMZG1Gv5T2fR0RL
-	 zdSEvLu8kpbGtzciOEeADPj/cnH4vpktmf6CK4YWzuNGXZ7jLjIN+60NUl89vyczAR
-	 Og8Td9tDL7O6e982g+0qYUDKyo5sXbwQNAKomfIuAs7Dil559w/bPcpGU7mNBgKCtD
-	 LQrBkOgA7JLgW0StBBFQ602gVlKFXkxg+hheAlUjwD0Iq1GwqCtl3vWqZhP6kiolWM
-	 jcMACYvbhbKr+GmHKcn+4PjFDY9Nz58GbW/h+SVBf8tPLPunzDAX2VS3z7vT/NyimS
-	 BtVxhI3IHUAaQ==
-Message-ID: <sashiko-outbox-269700@kernel.org>
+	b=AjRS1sX6qyDws4QWAypzVBwJ3eoChumuoFychudgIs9cb+hW1ZyWqMrfKX5zXvtkp
+	 sdOPGMy7QkoMVcpdH6KuMoNLEwIqkz3a594CJ8l1LCcvXA8NfYmwpyF0zxkpXaB+U1
+	 0wrYhLVp3fEiOgELAFaZ8UjGNkq+gXhrxb6KP09AIq4mWxoIGYHGweUddcWgl3zoq4
+	 spU9PbYxDNx4s1YWbe3HtHFaxt8O/n0nRwFONpWtpqx3AbINsvYrho9biMunAkHpv2
+	 P9K5Yfs2WRwq/m84ezMiIB1U0ZiMM8jmtQ1msK7QaAtwZTuWT5+cacnSY65p1EG9sA
+	 MPZdm2JkxJ40Q==
+Message-ID: <sashiko-outbox-269704@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 13/16] perf header: Support CPUID matching across all
- architectures
+Subject: Re: [PATCH v4 00/16] perf: Per-env PMUs, cross-arch CPUID matching,
+ and perf_pmu_event cleanup
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261214234747.2858617-14-irogers@google.com>
+In-Reply-To: <20261214234747.2858617-1-irogers@google.com>
 References: <20261214234747.2858617-1-irogers@google.com>
- <20261214234747.2858617-14-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,68 +60,23 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 00:23:07 +0000
+Date: Tue, 15 Dec 2026 00:25:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] perf: strcmp_powerpc_cpuid_str() masks invalid PVR fields to 16
-  bits
---
+Sashiko has finished reviewing this 16-patch series:
 
-commit 2858aa2e869e71f66edff04d9bf2971dd8c43542
-Author: Ian Rogers <irogers@google.com>
+- Patches 1, 3, 5, 6, 8-12, and 14-16: no issues found.
+- Patch 2 ("perf env: Make lazy perf_env initialization thread-safe"): 4
+  potential issues (4 Low)
+- Patch 4 ("perf pmu: Add from_env parameter to perf_pmu__init()"): 3
+  potential issues (1 Medium, 2 Low)
+- Patch 7 ("perf pmus: Pass struct perf_pmus to scan helpers"): 1
+  potential issue (1 Low)
+- Patch 13 ("perf header: Support CPUID matching across all archi..."):
+  1 potential issue (1 Low)
 
-perf header: Support CPUID matching across all architectures
-
-This commit moves the x86 and arm64 strcmp_cpuid_str() implementations
-into util/header.c, dispatches CPUID matching by ELF machine, and
-converts x86 and PowerPC HEADER_CPUID strings to the mapfile.csv format
-before matching.
-
-> diff --git a/tools/perf/util/header.c b/tools/perf/util/header.c
-> index effa7f158c766..85b47c387e9da 100644
-> --- a/tools/perf/util/header.c
-> +++ b/tools/perf/util/header.c
-
-[ ... ]
-
-> @@ -1007,6 +1086,104 @@ int __weak strcmp_cpuid_str(uint16_t e_machine __=
-maybe_unused, const char *mapcp
-
-[ ... ]
-
-> +/* Compare PowerPC PVR CPUIDs, matching @cpuid against the regex @mapcpu=
-id. */
-> +static int strcmp_powerpc_cpuid_str(const char *mapcpuid, const char *cp=
-uid)
-> +{
-> +	unsigned long pvr_ver, pvr_rev;
-> +	char norm_buf[32], extra;
-> +
-> +	/* PowerPC get_cpuid() writes "pvr_ver,pvr_rev" in decimal. */
-> +	if (sscanf(cpuid, "%lu,%lu%c", &pvr_ver, &pvr_rev, &extra) =3D=3D 2) {
-> +		unsigned long pvr =3D ((pvr_ver & 0xffff) << 16) | (pvr_rev & 0xffff);
-> +
-> +		snprintf(norm_buf, sizeof(norm_buf), "0x%.8lx", pvr);
-> +		cpuid =3D norm_buf;
-> +	}
-> +	return strcmp_regex_cpuid_str(mapcpuid, cpuid);
-> +}
-
-[Severity: Low]
-Can this silently mask out-of-range or negative PVR fields into a valid
-32-bit PVR?
-
-In C, sscanf() with "%lu" accepts values above 0xffff as well as negative
-numbers, and masking with 0xffff truncates the upper bits instead of
-rejecting them.  A malformed PERF_CPUID such as "65614,513" or
-"-65458,513" then normalizes to "0x004e0201" and falsely matches the
-Power9 entry in tools/perf/pmu-events/arch/powerpc/mapfile.csv.
-
-Checking that pvr_ver and pvr_rev are non-negative and at most 0xffff
-before formatting norm_buf would avoid aliasing invalid CPUIDs onto valid
-PVRs.
+Detailed reviews have been sent as separate replies to patches 2, 4, 7,
+and 13.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214234747.2858=
-617-1-irogers@google.com?part=3D13
+617-1-irogers@google.com
