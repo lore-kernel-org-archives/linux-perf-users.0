@@ -1,73 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.84
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797325606;
-	b=atyL6YvHSInzekDf3++NfnRDtnI/gF3TdVVW0P/dZ5poiHqFlqD2lADsh2CKj477Ue5E
-	 wOQgLN8FSHfXIouJK0ydiYQuiJRqSp9/l4VRDC9Q+ccIzKK8WcZPkAO54B4JiYIurVRot
-	 bZXBvly84XiNP0a65mToz4BbxV0Wv2X1JwLQ6FUR0TfT327s/Ovog1/5jmHjCSUQzk8zx
-	 ivXxIsjZSkNXOvZ0sKJ6OpmcZ9/wGzDvMcmJoHn8l36Ms2xB2crII2RrsW2P1CMrO7RW5
-	 DCMbU+pgwlb5r0pkkkgiKvG8i29vDJSlQ1MDCP5CGpyMEvnHEwIm4iP2gY+q53nkvDw==
+	t=1797327041;
+	b=mJ1dLZKKpJSxQi8Z4g+UyRqkx40CMNO4CB0sqsnwXn+HEyWm07yBZ+QmP0elX7rWy+sG
+	 XWKLSP9FIGxuDdipIyRVUIQzScGQRAunEQF0fpubj08oEouwWHgTvW1Q4h7OgkJJVyu2L
+	 B7q+GUjhw77h4BrXConMu/zg1hjFttWyES1a2DGloHvxRx4MA/IyjGxOeDPytDk/S9NO5
+	 U9qqaZWwPM1P3HwC9TmJFYMSgDk7urGof16KOy71MXM7KlNAT6+I5+ta0IvsBhAUK5fyh
+	 dG0iOM8uV+8r4U59nA6sAYpqE3q26ZEmktBoSvFz+mclJx114NKJmZCRxfoxHMvgkhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797325606;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=cSNKpa4Ep5Jb84XCYn//zsehoYrnuScCbmUz2ReyM4M=;
-	b=Bv6Q/sTlTkGk8X1Bw53xyEDvMNyaJ/tC4H9JJbI15Xc3fufTxAwWIwpeNeDZc12gdzXs
-	 eMruhH4bNPXO5noI1C8c0H+rGMtAN1ebYJo/tF1NhnIaZUVXaYNB49c+lwoSi9W6h5C/+
-	 ZVyj1HS+1HpCd3S2Siip7EOKxjhX92mLW+vT8SOxAnSPb50T99gBVkWtl5AgJyxsIBDcR
-	 +V7bzGlXXG5dywruRb2OLY0JQotu5Yspmjjen8PjInqsbSjYQNmy4Nv2ST530xFPG75hn
-	 WuGZ2O37KHxVH+F1aazFZv3CqmoAzoCW8BtL03/bHd7/5qvqOfv/eFaKXf7TSNwgeRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797327041;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=1D+zzBMqw39z3dJpXipTVJNUsKfv1hVGJwB9D0er+jU=;
+	b=qeseQHA6hhHj5E1m6FeaNvJylb9yMcMTCalTyLGrsN9Rmtjq5V6uluuLSyjweGNJLZc7
+	 XCJSeVePw7jTEzHOytFiHhKwY8uFTk2b0nRvSkOPCTtdraeXGf238yeo6VXCvcGsvBJ2U
+	 KQOm1TD/iQJOZZs6XraTCa51u8D1FB6SHIrmmRjNLOO0Vw2WXioEDjehqoTa+QL9PrIas
+	 OxXqwHHdn3drO1OX2xOGCBb0Th+fSBtAJfTRGJFiZ/96Yr8nuzHnusab1l1cBMk9uNHga
+	 a6dpvviqGlplpurfHRzWqkGV6XdOv3E2UKV0sVwjoCy92PXAHl38sY9+PLq26bvbPNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=DALGYN5n;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KMWnRXS8;
+	arc=none smtp.remote-ip=95.215.58.84
+Received: from mta1.migadu.com (out-84.mta1.migadu.com [95.215.58.84])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40493606A31D;
-	Tue, 15 Dec 2026 09:06:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40493606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D88606A324
+	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 09:30:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62D88606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=DALGYN5n
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=cSNKpa4Ep5Jb84XCYn//zsehoYrnuScCbmUz2ReyM4M=; b=DALGYN5ng4m8qxO7MSuCr0bmys
-	zH9AaCjluOJUpibCcIafADbHh97uyRNWdnKYGhHAFtFgqDPWp8ZVG9QygFK3BBnaUcgnbBzsib+Pf
-	PBXCjeJ9yErm2jioAPAC9q8zysYBIscVtUc9aVVK9B3ikbWNrsDZwI2fCSpU4XIicCyDVkkHB8yHd
-	8IQfVWUlO9iBgl011xY0Yv04UahUbdIAJz6Lj2k0JUEifad9pU48yolQx9Vj9OLx8gdC3BCaYrdYB
-	Js140sZFfO/tNZ+33vXW4F1GE4UWNE4CTl1CDdAscJph8xgaDHLMwboiX7mcQ1MYuAuxPNydxBwyf
-	Ro8SgPQg==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdOUQ-00000005QzL-3z1u;
-	Tue, 15 Dec 2026 09:06:32 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 1AAD13003D0; Tue, 15 Dec 2026 10:06:29 +0100 (CET)
-Date: Tue, 15 Dec 2026 10:06:29 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Oancea Catalin <john3@mailbox.org>
-Cc: Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Kan Liang <kan.liang@linux.intel.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Ravi Bangoria <ravi.bangoria@amd.com>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>
-Subject: Re: [PATCH v7 2/4] perf/core: Throttle a group from an irq_work
-Message-ID: <20261215090629.GW2668804@noisy.programming.kicks-ass.net>
-References: <20261215064712.2176-1-john3@mailbox.org>
- <20261215064712.2176-3-john3@mailbox.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KMWnRXS8
+X-Envelope-To: linux-perf-users@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=j2kjwuySuN+Cr8az+5zJOUkt+k43woVY8JuAQSi++1k=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797327038; v=1; x=1797931838;
+ b=KMWnRXS81gNgFtxlPw0gpFHAwIC4OBcPEJqkHB2Uj1U3Ov2rp7lK2yidSdWgwlttgW3xnHEV
+ KbFTuTIItIEJjPGZgdE2KXzNJAocB1N54XH8Q2ELmtjCkYEUD1yzCZCIBbpDhR/ha0lvg0lyzbw
+ /2HanZtRm/qUpH1toGIVXsBY=
+X-Envelope-To: linux-perf-users@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 174e90cdbd42ba86;
+	Tue, 15 Dec 2026 09:30:35 +0000
+X-Mizu-Trace-ID: 174e90cdbd42ba86
+X-Migadu-Flow: FLOW_OUT
+From: Atish Patra <atish.patra@linux.dev>
+Date: Tue, 15 Dec 2026 01:30:33 -0800
+Subject: [PATCH] drivers/perf: riscv: Restore SBI PMU fixes lost in a
+ rebase
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -77,36 +60,138 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215064712.2176-3-john3@mailbox.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-riscv-pmu-restore-sbi-fixes-v1-1-c4fb790358e7@meta.com>
+X-B4-Tracking: v=1; b=H4sIALgIIWsC/x3MSwqEQAxF0a1Ixh2wCi3UrUgP/Dw1Az8kKoK4d
+ wuHhwv3JoMKjKrkJsUpJusS4X4JdVOzjGDpo8mnPjjvclax7uRtPlhh+6pga4UHuWDcBxRoQx6
+ yMqN42BRfiIP6/zwvA7Jlzm0AAAA=
+To: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Charlie Jenkins <thecharlesjenkins@gmail.com>, 
+ Anup Patel <anup@brainfault.org>
+Cc: linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Atish Patra <atish.patra@linux.dev>
+X-Mailer: b4 0.13.0
 
-On Tue, Dec 15, 2026 at 08:47:10AM +0200, Oancea Catalin wrote:
+This patch restores some of the behavior that was lost during SBI counter
+delegation revisions from upstream. All of them belong to a single patch
+specified in Fixes tag.
 
->  - The irq_work takes ctx->lock for the group throttle. A disabled
->    sibling can be added to a group from another CPU without an IPI
->    (perf_install_in_context()), so interrupts off do not keep the
->    list still. The group throttle in the overflow path walks the
->    list without the lock, as it does today: it can run in NMI. With
->    a group of two cycles events throttled in every tick on one CPU
->    and a thread on the other CPU which opens a disabled sibling in
->    that group and closes it, 529997 times in 20 seconds, lockdep and
->    KASAN reported nothing.
+This patch is intended for a squash into the commit.
 
-I do not understand. perf_install_in_context() must use IPI if the
-context is active. If the context is not active __perf_pending_disable()
-will see cpu<0 and not do anything, since event_switch_out() has done.
+("RISC-V: perf: Implement supervisor counter delegation support")
 
->  - The leader of a group has a flag, group_throttled, which says
->    that an event of the group is throttled or waits for the
->    irq_work. The tick and the ioctl read it. In v6 the tick walked
->    the siblings of every group to find that out, in every tick which
->    walks the active events. With a group of 8193 counting events
->    and one event in frequency mode,
->    perf_adjust_freq_unthr_context() took 11.3 us on average with
->    v6 1/5 to 4/5 and 0.7 us with this version (mainline:
->    0.8 us).
+Here is a quick summary of the 3 fixes.
 
-This feels like superfluous state. There are a ton of bits available in
-the new throttled word, and it is trivial to set bits on the leader if
-that is so required.
+1. Restore the widened event config space for 0-47 to 0-56
+2. Skip the sbi counter start call if the counter mask is empty
+3. Avoid a duplicate definition of riscv_pmu_sbi_available
+
+All three were reported by Sashiko's AI review of the series on v10.
+
+Fixes: 5d0ace07b6ab ("RISC-V: perf: Implement supervisor counter delegation support")
+Link: https://lore.kernel.org/r/sashiko-outbox-263201@kernel.org
+Signed-off-by: Atish Patra <atish.patra@linux.dev>
+---
+This fixes 5d0ace07b6ab in riscv/for-next, so it can also be folded into
+that commit.
+
+Paul,
+Sorry for the oversight. If you prefer me to send a full series,
+please let me know. The other Sashiko review comments are just corner case
+functional fixes which can be reviewed/taken during rc releases as well.
+But I would go with whatever you prefer.
+---
+ drivers/perf/riscv_pmu_sbi.c | 32 +++++---------------------------
+ 1 file changed, 5 insertions(+), 27 deletions(-)
+
+diff --git a/drivers/perf/riscv_pmu_sbi.c b/drivers/perf/riscv_pmu_sbi.c
+index 546f0912412af..d0973adfddf2c 100644
+--- a/drivers/perf/riscv_pmu_sbi.c
++++ b/drivers/perf/riscv_pmu_sbi.c
+@@ -68,20 +68,7 @@ asm volatile(ALTERNATIVE(						\
+ #define PERF_EVENT_FLAG_USER_ACCESS	BIT(SYSCTL_USER_ACCESS)
+ #define PERF_EVENT_FLAG_LEGACY		BIT(SYSCTL_LEGACY)
+ 
+-#define RVPMU_SBI_PMU_FORMAT_ATTR	"config:0-47"
+-#define RVPMU_CDELEG_PMU_FORMAT_ATTR	"config:0-55"
+-
+-static ssize_t __maybe_unused rvpmu_format_show(struct device *dev, struct device_attribute *attr,
+-						char *buf);
+-
+-#define RVPMU_ATTR_ENTRY(_name, _func, _config)	(			\
+-	&((struct dev_ext_attribute[]) {				\
+-		{ __ATTR(_name, 0444, _func, NULL), (void *)_config }	\
+-	})[0].attr.attr)
+-
+-#define RVPMU_FORMAT_ATTR_ENTRY(_name, _config) \
+-	RVPMU_ATTR_ENTRY(_name, rvpmu_format_show, (char *)_config)
+-
++PMU_FORMAT_ATTR(event, "config:0-55");
+ PMU_FORMAT_ATTR(firmware, "config:62-63");
+ PMU_FORMAT_ATTR(counterid_mask, "config2:0-31");
+ 
+@@ -92,9 +79,6 @@ static DEFINE_STATIC_KEY_FALSE(sbi_pmu_snapshot_available);
+ 	static_branch_unlikely(&sbi_pmu_snapshot_available)
+ 
+ static DEFINE_STATIC_KEY_FALSE(riscv_pmu_sbi_available);
+-#define riscv_pmu_sbi_available() \
+-		static_branch_likely(&riscv_pmu_sbi_available)
+-
+ static DEFINE_STATIC_KEY_FALSE(riscv_pmu_cdeleg_available);
+ 
+ /* Avoid unnecessary code patching in the one time booting path*/
+@@ -110,7 +94,7 @@ static DEFINE_STATIC_KEY_FALSE(riscv_pmu_cdeleg_available);
+ 		static_branch_likely(&riscv_pmu_sbi_available)
+ 
+ static struct attribute *riscv_sbi_pmu_formats_attr[] = {
+-	RVPMU_FORMAT_ATTR_ENTRY(event, RVPMU_SBI_PMU_FORMAT_ATTR),
++	&format_attr_event.attr,
+ 	&format_attr_firmware.attr,
+ 	NULL,
+ };
+@@ -126,7 +110,7 @@ static const struct attribute_group *riscv_sbi_pmu_attr_groups[] = {
+ };
+ 
+ static struct attribute *riscv_cdeleg_pmu_formats_attr[] = {
+-	RVPMU_FORMAT_ATTR_ENTRY(event, RVPMU_CDELEG_PMU_FORMAT_ATTR),
++	&format_attr_event.attr,
+ 	&format_attr_firmware.attr,
+ 	&format_attr_counterid_mask.attr,
+ 	NULL,
+@@ -606,14 +590,6 @@ static void rvpmu_check_std_events(struct work_struct *work)
+ 
+ static DECLARE_WORK(check_std_events_work, rvpmu_check_std_events);
+ 
+-static ssize_t rvpmu_format_show(struct device *dev,
+-				 struct device_attribute *attr, char *buf)
+-{
+-	struct dev_ext_attribute *eattr = container_of(attr,
+-				struct dev_ext_attribute, attr);
+-	return sysfs_emit(buf, "%s\n", (char *)eattr->var);
+-}
+-
+ static int rvpmu_ctr_get_width(int idx)
+ {
+ 	return pmu_ctr_list[idx].width;
+@@ -1427,6 +1403,8 @@ static void rvpmu_start_overflow_mask(struct riscv_pmu *pmu, u64 ctr_ovf_mask)
+ 	} else {
+ 		for (i = 0; i < BITS_TO_LONGS(RISCV_MAX_COUNTERS); i++) {
+ 			ctr_start_mask = cpu_hw_evt->used_hw_ctrs[i] & ~ctr_ovf_mask;
++			if (!ctr_start_mask)
++				continue;
+ 			/* Start all the counters that did not overflow in a single shot */
+ 			sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_START, i * BITS_PER_LONG,
+ 				  ctr_start_mask, 0, 0, 0, 0);
+
+---
+base-commit: 5789f030ad976beaa78f5231fca6a6c0409853ea
+change-id: 20261215-riscv-pmu-restore-sbi-fixes-d6e8eb656494
+
+Best regards,
+-- 
+Atish Patra <atishp@meta.com>
+
