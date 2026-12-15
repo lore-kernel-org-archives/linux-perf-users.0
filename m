@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797316107;
-	b=EFihb83s1BPoEe3DZpwZDi1vaslIExz7IZOH5l/qU7tzMmkNQDzSL/GFTOpowLPJw0sr
-	 2d+gNE0eZDKsVrqjxSak/+GGvvIK3ofZyFNRpo0p2A7xQLMPe14pVfpamQMEYAh5jPsn4
-	 OBMqn4t1jFhJ89vCAzDt0/dF9RrKzsli7uIvOXgEtAAncihQ1eMmuxk1XMyFe/Td1ZRhN
-	 5b9p+ljRmmfBrd7lkjbFW7SbtPLCmkVvV32KLBQD1eqUVqCQdI3irN1Zz+pngyRjgi0iQ
-	 EPO4p82oduXhcOg98HPiu4Gme27tileiBLQTTBjIVjJ3gK7n2UX7b1WfgBkEzb+dPtg==
+	b=TWgbFeLh1c64NQ7qKIE1mBYiN8zPfLgjiyIDHXifUKOy/thp4Q2SRYHVle76QbPz2+gE
+	 lXbo2XmhQBeQGDC2QvlDlRCTXZgvmUnKVGnUujk8y9nr0VVUNaDu35A4oQC4+T36ue0XS
+	 TDN5lqS7YwxOdeQE60DxztKIR587Mge2kPvZMb/2eGIVTRfxzxXLl9BwqrZLqxiFtcDDI
+	 3ObQj8hJvy0UDjvwOt8qMUsQAffQReej1hKmJfERPOxkAI8wy9cQV6R4xovPl7B0auTVz
+	 rgCoWk8s4ESjrsp+LSyJYSCArd78/MLIIF+uFTO0/KxtoBT39qXWmJ1bh5lKpz6m0MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797316107;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=mmULllgFhKoWIrSguU4GI0pb876V/tih5ufIXihptbQ=;
-	b=qvqDau6LBCUeofs0ADyCDjpPmBb2B/e5BvVVsjvQ+dA1skCsMyIRMiS2pN87ImlX2Sn/
-	 pI6TSrpe3/TunSa8fL5b9vTpPKtixoHYanrlo205w9oKZtHFPuLyEVa16hqd0Nc6ZHpLO
-	 zp6zN56uPb+beUlRHzA+IFWq5S9hmhg+lD8tlGum2hgfSFvakx7cw8oyYpogvzb3+xa5v
-	 6ZJd/mJ4T8zOnJCpzB9RNnoDD/e5OXBiThdBTeBBhz6ypD9zBHbBssEkf6po+0ur4VPL+
-	 GL4OYeelYuPg7umSqJiPyqYDEqtjKUoTFH3dLC19DF9cZh+0BWuicU+6cW+MMUkONxQ==
+	bh=MsHgeRZzd0UZg5SnP0DGIwO9QFz7cRDfVRVZn3gsawQ=;
+	b=fgCG33XsziOVO/0DR98JqzrUsKyO8llKGlYQLbtGhGkHUUl9BURsUYjeKcIHRXxZxwHo
+	 fxZx2TADhQxPdgLec7fMjsYqCrC17TWr4a2Pp53B58VdEIik3euer8qEkwjAhg4KeDRck
+	 VLWAWzLs1j1vZNFE9PGE4sthSWrWg8v48dGHsYKUdF8xPyCX+MwS9hszyp9Id0+1nZlw7
+	 yU+TtMkIO1yUwasxMLMxT7BXa67VjXgkivQvAdkiDM2n68NJ8uGTrQHuyu368pzhqt3a0
+	 0+MGdzaHy85XltQ2yirmEx5a2+tHUZnDsZ4bZqz5ZxCESTdjPie0zsGOHeN3W1y2hMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P4Q5CBAF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxpB0ic3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F6C7606A31D
-	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 06:28:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C97D606A321
+	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 06:28:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P4Q5CBAF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B81EC1F00936;
-	Tue, 15 Dec 2026 06:28:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxpB0ic3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47A9D1F01564;
+	Tue, 15 Dec 2026 06:28:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797316106;
-	bh=mmULllgFhKoWIrSguU4GI0pb876V/tih5ufIXihptbQ=;
+	s=k20260515; t=1797316107;
+	bh=MsHgeRZzd0UZg5SnP0DGIwO9QFz7cRDfVRVZn3gsawQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=P4Q5CBAF0+3yIRiLg+lcWGPwO6Pg2aIQA9VrZyLbimx/UuO/FrV1SUN09MMIvGwea
-	 34ntw7jLQaEsZtW72zztXwcBp+lUXK0HkfNZUV+8sSycuBVy5/KF6LcKApwo90zTPf
-	 1xCrke9e8iNzU+pNypBz70+JLm5M05ccM8fyNwbT3jbUSh8NUCUMgGmT2F7E27YFM9
-	 hcXQzGDNqmPKQy1/zHegnvDaxJZeAWh8hji3FF6uUQe22uNQ+lsGEosRHsp2DsLy2d
-	 +EguFWZFbFGkV1EeCFHNRg0qfhKZgWKbiPed3PFeCY75qTSomPidkaUtKci1xJW3ec
-	 DzJ4r/37jSJcw==
-Message-ID: <sashiko-outbox-270054@kernel.org>
+	b=jxpB0ic3uNcXqLsW+p+BY20G2pap4O6yX3Ri9XxOw5YllFIb9JfUC+Y8/3xZIPE4D
+	 7KXsyCu5sEimcJDAADXBJ1XVErKvkyinQTYIgKIrAzL0jb0bpQ1i5VbdZDMR+PKio6
+	 ToQeWkKEhKvt5svC4nS87aqUC6E7QtcumiilFeV6kSAlSdNVsTp7HP1i44A4LQWEzr
+	 KMm/rQWlSIH11LnpUnePkNCYKONrgz8gbWTdjoQGSEn2Mw77sWdsZpVscVdSMRigei
+	 8X1nNNcVCEycARe/hO5Zn5eGyEswBBxSdO1F2Pls1F+I9+qktX8hGYAPJfAQXsQZZ6
+	 1bUjKjOErgaXg==
+Message-ID: <sashiko-outbox-270055@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 05/10] perf vendor events intel: Update diamondrapids
- events to 1.03 and add metrics v1.0
+Subject: Re: [PATCH 00/10] perf vendor events intel: Event updates and
+ Diamond Rapids metrics
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <1fc500c6e9673ceaf2ea8e55c803fd6b87e861bf.1797314884.git.irogers@google.com>
+In-Reply-To: <cover.1797314884.git.irogers@google.com>
 References: <cover.1797314884.git.irogers@google.com>
- <1fc500c6e9673ceaf2ea8e55c803fd6b87e861bf.1797314884.git.irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -63,57 +62,21 @@ Precedence: list
 MIME-Version: 1.0
 Date: Tue, 15 Dec 2026 06:28:26 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] perf: diamondrapids UNC_SNCU_MSG_RCV.VCR_WR UMask 0x100
-  exceeds 8-bit format
---
+Sashiko has finished reviewing this 10-patch series:
 
-commit 30fcb180cb81532724484f313c066a01abd6744c
-Author: Ian Rogers <irogers@google.com>
+- Patches 1, 2, 6, and 8-10: no issues found.
+- Patch 3 ("perf vendor events intel: Update arrowlake events fr..."): 1
+  potential issue (1 Low)
+- Patch 4 ("perf vendor events intel: Update clearwaterforest ev..."): 1
+  potential issue (1 Low)
+- Patch 5 ("perf vendor events intel: Update diamondrapids event..."): 1
+  potential issue (1 Medium)
+- Patch 7 ("perf vendor events intel: Update meteorlake events f..."): 1
+  potential issue (1 Low)
 
-perf vendor events intel: Update diamondrapids events to 1.03 and add metri=
-cs v1.0
-
-This commit updates the Diamond Rapids event tables to v1.03 and adds
-v1.0 platform and uncore metrics regenerated from the Intel perfmon
-repository.
-
-> diff --git a/tools/perf/pmu-events/arch/x86/diamondrapids/uncore-intercon=
-nect.json b/tools/perf/pmu-events/arch/x86/diamondrapids/uncore-interconnec=
-t.json
-> index b5723a69725a9..31601565a120b 100644
-> --- a/tools/perf/pmu-events/arch/x86/diamondrapids/uncore-interconnect.js=
-on
-> +++ b/tools/perf/pmu-events/arch/x86/diamondrapids/uncore-interconnect.js=
-on
-
-[ ... ]
-
-> +    {
-> +        "BriefDescription": "Message received by SNCU: VCR writes",
-> +        "Counter": "0,1,2,3",
-> +        "EventCode": "0x02",
-> +        "EventName": "UNC_SNCU_MSG_RCV.VCR_WR",
-> +        "Experimental": "1",
-> +        "PerPkg": "1",
-> +        "PublicDescription": "UNC_SNCU_MSG_RCV.VCR_WR",
-> +        "UMask": "0x100",
-> +        "Unit": "SNCU"
-> +    },
-
-[Severity: Medium]
-Can perf open UNC_SNCU_MSG_RCV.VCR_WR with a 9-bit UMask of 0x100?
-
-In arch/x86/events/intel/uncore_snbep.c, dmr_uncore_sncu leaves
-.format_group NULL and .event_mask_ext as 0, inheriting the 8-bit umask
-format (config:8-15) from generic_uncore_format_group.
-
-As a result, pmu_config_term() rejects umask=3D0x100 with -EINVAL because
-256 exceeds the 8-bit maximum of 255, making the event unusable on
-Diamond Rapids.  Even if bit 8 were placed in upper config bits,
-uncore_pmu_event_init() masks them out because event_mask_ext is 0.
+Detailed reviews have been sent as separate replies to patches 3-5 and
+7.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797314884.gi=
-t.irogers@google.com?part=3D5
+t.irogers@google.com
