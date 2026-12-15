@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797378559;
-	b=i7I10EyB0HOb+wkdZ3rk1geDKZoZP/i0mzMijpetkXv5uli27ay3WT6lPK/0bL00CG71
-	 bvjfg+PL34Afahqs2K2L8D2kqGNo/Sq0T1kl1PuVyfec0KUxw9EY6UHGmvfNmBAHIzi2e
-	 Vt2dKoVnX7Sp1Gp2gWKqWip1EE3W1kCmThma1dpVX+d+Flqtp4wvi7veMJEwPhA7W9hCA
-	 c7q5Q1XN2wRbiHIcN+E/oZAGIwYQT7diJXIrBsbUtymAfL6FQN6XIOAujJXnw5HZv9ZdW
-	 HdBFg29LGdfHvfPj6Sra2NWY+dUzDIxnioP4xPtF0jGI8DQxyaGFRD33uP6/JNQF2kw==
+	t=1797378561;
+	b=ccgozsr4G35ExxlnE8/kz+9pCLy4rCw61eM3c0SHORBDz1BiG94hyj1Ru+jyxkju3OzT
+	 kDTloUSW21J2YOG0us34OmB2BSPUADfL0k61oAobqYopRL+aY1XG8hSnLaM+AqZH5RFOa
+	 /Q4nv0SMiVfLuKtN4umT0nh2JdbQjgb1h79epXW4XJrUsKUh/1qiCa7p050UnrAXlwsH8
+	 uSMd06xjwtpBNO87xkltW/bKoviBCqz16eyR/2GgKOKGQ2mldgdlaHkWLr1VI6F6kXhHW
+	 ZyZ21T6c3RP8zDJ9NxzAZDTBihq1iNAyOChz4a6uMx/eurNzSdMk3W7m9PNCYD5aU4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797378559;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797378561;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=OsQ+iIIyRpWrEwV7wfW8Fck0gTxEZY0OSHQ8BUmWZOU=;
-	b=5KgXMf4Sbe+T0e3K7Nf6RccHmWzWg4OEw6wJbvwmn0Z0cxn1jaG7qW4NRy/lKXbFmq9b
-	 fW2yjr7Ol4SZmtQbhatfIpfuPQ0tKsrCdS6BHD3rdkALOOzmFqghdXx9vtpG6mj6TRDyZ
-	 PFXrbsLBDi6owBK5bEZiwHNQVMCbBW+D+DsQLvfb8ywZ5SVNNiZdvZ99ydmnLvblYsuCk
-	 UpdOJzGGQzukv1fDzSZxONpnrdND0pz+3+fJCX9QL3ZZmMOe1aP5Kur4ckhFY7X9OD8pZ
-	 Pkxb+FHUYhE4BHC5i44lOl4DDzEJeQWX8lFelWCjHoGk4FpxZxHr+8MtQG+eJshuNqQ==
+	bh=mYOmGRFNdcTfqGuyXmJVGBjR4/+bXcYiXxGwg5ngBP4=;
+	b=VIu+YDXmh2jOIHlssxvFcC4Hq/fze4kmFSUzum/m3afFixATaygpd8LzlzxS1QZuAp6U
+	 JnN7WWZ3BPd7lnAjMYQ5u+DR24i1pLpx/cHvbwP6xCs0/9yxbq61i6ntfzQodo+Ls4wu5
+	 aTZz6k/VcTgWf2qinp3jA2O6jAN02yPB2XQE+J/ujd48Z6Jjo7cvRz6fP4HiQys6omFPi
+	 vMcs9I5sRHW1UinDulUVcH2ZAtGspjxkzQQxCDeQ4hMXmUvANa+U8KCsFSdCZLeYZeZuR
+	 +dR3e3LTL1ZES/TTPTi9x4B/ljAPrr75Ym/8CvMMvm9f7OB7COGW2I9In3oKemGFUCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MwS3fjar;
-	arc=none smtp.remote-ip=209.85.161.72
-Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KoqHs0lv;
+	arc=none smtp.remote-ip=74.125.82.70
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02891606A327
-	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 23:49:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02891606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBDF6606A332
+	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 23:49:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBDF6606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MwS3fjar
-Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71c802b53deso1079681eaf.0
-        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 15:49:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KoqHs0lv
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1383723dfddso1480714c88.0
+        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 15:49:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797378558; x=1797983358; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797378560; x=1797983360; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OsQ+iIIyRpWrEwV7wfW8Fck0gTxEZY0OSHQ8BUmWZOU=;
-        b=MwS3fjarUpaXN7vzUyUPFtKDuamoLKhJr6aQTppmWM0g/4AJv3dL4M4XYHQMiDqRaj
-         lvjMeTqI2wzsT7wxNyw4CduvO7V1bOfuAkcGVdcbKcwXhmUNz1jfX+bkeoKlqDpoSoQ/
-         tsqkqDErNsKRqUcRVMfdT6Yzw6NCFrZPgCR8QLYkutheAdJ1WUctqeRil7XYr3voLcoa
-         jeN5+hJMWOjDSjdhYLArrrhi1VfzBtRv0GnOJNzW4qrumlsyxJF2CLrAaD3msIsqg0QP
-         4evA2NunWkoJQ/O2Gdzinb9NLI6vW5uyKvV4yrN6aOLbGEvax9hiMf9ur9ACi/UbdeKq
-         WSOg==
+        bh=mYOmGRFNdcTfqGuyXmJVGBjR4/+bXcYiXxGwg5ngBP4=;
+        b=KoqHs0lvuxwc+8jyMdRxr/RcZCRdMrHp7rX58gidfvHZwc2K+Zl6MrRRjcwIaBjtoT
+         ttzZTSQAu12xP9zB1N58ISzmQ0rjtBQhe4MJCaBXM7W9vz/49JxsjOer19CEz79TWij5
+         xpbsnwCWhzF63m6dfOqNqiUs9Niuj0ZvEkMBTYSz3q+Dz97H++7KfAZ+qSGV8RXB1HC6
+         yalMYvphCDyCdBzH6YmTTSezd5bQpJfHKHYM150vUrhFJpfrMsBAR7Pgk6uXVFgvaJdv
+         veCKJ5NAlSdB5iRZeH0tDD+SS9f1vHYwsOWRhOcvKPEGSgMQ2LB+XsVcRTbNbGRnGew0
+         af/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797378558; x=1797983358;
+        d=1e100.net; s=20260707; t=1797378560; x=1797983360;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OsQ+iIIyRpWrEwV7wfW8Fck0gTxEZY0OSHQ8BUmWZOU=;
-        b=ubtoW7NrI7NKrYLhF/jJKDBwPVDC+8X2LW6tW/NE4WZxqc+REcxJzAfUXjZT0R1dSG
-         dMR+CKMqURZJ3IAYQh+bwg25WJnWj+OlCnxJFUDn+duzyMSRf02eNmaVKtwNpo2Hffwp
-         xvrqxjRxyJQMZIJsrtU/5e95hzxUeH/+LuoHKu2In3ALCXcXF59JIhKaiaURwhlJAmST
-         82mcX5+vmo1vt4BkuHIrHzH28gpd2ZY/jBhDDpLUD/+RBpYbmpD6znrtGG9/4+P5uXC8
-         t8N9lHUkDG1oSKnWuZPmAkT0gGQIdF3lHyVBB4N+wRM92ZdnkXTEi/0fpfVK12UcGvvV
-         AsGg==
-X-Forwarded-Encrypted: i=1; AL+hErEANWrOONYAPweljAWH0WN0OmoTmbtfes8yWVbrT756xeiZdLF38ZNuAPTWHQgbhltbkv7Ir8Fi1X+ZS4gF9YtW@vger.kernel.org
-X-Gm-Message-State: AB4q+uHa1Lsz1iiOprCYXM8k41gceJeyoNyX9seyoVGmuJ10CzPoCJKs
-	lEMu4rL4goAyNmEYESt+6fGSpgpHumEmM5KR08Dqy2EPCuA27a7uPmr5Gz/0I5CvbrEXyMHL5yX
-	7GbUIIjnNsw==
-X-Received: from ioeq1.prod.google.com ([2002:a5d:8841:0:b0:9c4:2037:88e2])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:c3ca:b0:700:371e:ee02
- with SMTP id 006d021491bc7-71ff5630ff2mr319143eaf.53.1797378557774; Tue, 15
- Dec 2026 15:49:17 -0800 (PST)
-Date: Tue, 15 Dec 2026 15:48:29 -0800
+        bh=mYOmGRFNdcTfqGuyXmJVGBjR4/+bXcYiXxGwg5ngBP4=;
+        b=iUawErbLMAytWEmNkamXFOB1D0VTYmYjjRR3szEbC3llWyPzggvOiS0Nybe6krFKg/
+         GHEO503gIxx8VCVDZtfYeGtWeuKLyHmbx1Fpx7RdBndbUBxT9aNdlTw3HU5OO0oFm2w/
+         SU/lceD9oofNxn4FvJajw3FJiVbvq3uoEgxlRp5ST+72cPHgV/1gfsknKYA7EiCD3SJp
+         7a9H2FDCU/0LW+W05BGLVY9WhDJma2anlEt52sa6dIBkKx924NlxEIISn7f78Sk3oQHV
+         Ei4WVzhpHb27QekjDLnm4OHbZwFRzmNBYEQbjUJ1ClgdUJV5kD5Nbg5NH5XdWnA9bxCy
+         BjPw==
+X-Forwarded-Encrypted: i=1; AL+hErGv/38033mgjqKVZWXnYbFW3QqqZIMe3OASQy9QRo+FbBq1W0d/C/ON3WKcC57JJo3oXD7c2d54rIaG0mjF9rMy@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQsTyHyvT47lYKLLnEyZNeRxHbq9u+GyL6TDALBvRx5/4WGLeU
+	k00S4Gf1ivrwec5beOQB+AY1bnB/audqIv0nln8e38nkdSXOGSaK+jP7j26THzo99tOo3s8dY81
+	AXtRah3JTBg==
+X-Received: from dlbqk6.prod.google.com ([2002:a05:7022:ec86:b0:1b7:8009:6c21])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:c9c3:10b0:1a2:fa1d:1de5
+ with SMTP id a92af1059eb24-1b8ed72c188mr309336c88.20.1797378559612; Tue, 15
+ Dec 2026 15:49:19 -0800 (PST)
+Date: Tue, 15 Dec 2026 15:48:30 -0800
 In-Reply-To: <20261215234834.2625121-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261215234834.2625121-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261215234834.2625121-13-irogers@google.com>
-Subject: [PATCH v5 12/16] perf header: Pass e_machine to strcmp_cpuid_str()
+Message-ID: <20261215234834.2625121-14-irogers@google.com>
+Subject: [PATCH v5 13/16] perf header: Support CPUID matching across all architectures
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -92,332 +92,410 @@ Cc: John Garry <john.garry@linux.dev>, Leo Yan <leo.yan@arm.com>,
 	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-The format of a CPUID depends on its architecture, but
-strcmp_cpuid_str() is only given the two CPUID strings and its
-architecture specific implementations assume the CPUIDs are for the
-architecture perf was built for.
+strcmp_cpuid_str() had architecture specific overrides of a __weak
+regular expression matching implementation in arch/x86/util/header.c
+and arch/arm64/util/header.c, so a CPUID could only be compared using
+the rules of the architecture perf was built for. In addition, the
+HEADER_CPUID strings written by get_cpuid() on x86 ("vendor,family,
+model,step" in decimal) and PowerPC ("pvr_ver,pvr_rev" in decimal)
+differ from the get_cpuid_str() formats ("vendor-family-model-stepping"
+in hex and "0x%.8lx") matched against the pmu-events mapfile.csv
+tables. As a result, finding the core events or metrics table for the
+CPUID of a perf_env, such as from a perf.data file recorded on a
+different architecture, failed.
 
-Pass the ELF machine of the CPUIDs' architecture to strcmp_cpuid_str()
-so that CPUIDs can be compared according to their architecture rather
-than the host's (explicitly including <stdint.h> in util/header.h for
-uint16_t). The pmu-events tables pass their e_machine, comparisons
-against the live host's CPUID pass EM_HOST, the arm64 CPUID matching
-test passes EM_AARCH64, and expr__strcmp_cpuid_str() uses a new
-pmu_metrics_table__find_e_machine() helper so cross-architecture
-PERF_CPUID overrides (including PERF_CPUID=testcpu) use the matched
-table's e_machine instead of EM_HOST. The architecture specific
-implementations don't yet use the argument.
+Move the architecture specific comparisons into util/header.c and
+select them using the ELF machine of the CPUIDs: EM_NONE for the test
+and common tables compares exactly, arm64 strictly parses hex MIDR
+strings and compares part, variant and revision fields, x86 matches
+with an optional stepping (limiting the incomplete-CPUID diagnostic to
+matching vendor prefixes), and other architectures match a regular
+expression. Convert valid x86 and PowerPC (unsigned 16-bit PVR
+version/revision) HEADER_CPUID strings before matching.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
-Reviewed-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/arch/arm64/tests/cpuid-match.c | 17 +++++++++--------
- tools/perf/arch/arm64/util/header.c       |  2 +-
- tools/perf/arch/x86/util/header.c         |  2 +-
- tools/perf/arch/x86/util/pmu.c            | 10 ++++++----
- tools/perf/pmu-events/empty-pmu-events.c  | 16 ++++++++++++----
- tools/perf/pmu-events/jevents.py          | 16 ++++++++++++----
- tools/perf/pmu-events/pmu-events.h        |  5 +++++
- tools/perf/util/expr.c                    |  3 ++-
- tools/perf/util/header.c                  |  3 ++-
- tools/perf/util/header.h                  |  7 ++++++-
- 10 files changed, 56 insertions(+), 25 deletions(-)
+ tools/perf/arch/arm64/util/header.c |  48 -------
+ tools/perf/arch/x86/util/header.c   |  64 ---------
+ tools/perf/util/header.c            | 196 +++++++++++++++++++++++++++-
+ 3 files changed, 191 insertions(+), 117 deletions(-)
 
-diff --git a/tools/perf/arch/arm64/tests/cpuid-match.c b/tools/perf/arch/arm64/tests/cpuid-match.c
-index e8e3947cca18..b073ac33ea9b 100644
---- a/tools/perf/arch/arm64/tests/cpuid-match.c
-+++ b/tools/perf/arch/arm64/tests/cpuid-match.c
-@@ -1,5 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <linux/compiler.h>
-+#include <elf.h>
- 
- #include "arch-tests.h"
- #include "tests/tests.h"
-@@ -9,28 +10,28 @@ int test__cpuid_match(struct test_suite *test __maybe_unused,
- 			     int subtest __maybe_unused)
- {
- 	/* midr with no leading zeros matches */
--	if (strcmp_cpuid_str("0x410fd0c0", "0x00000000410fd0c0"))
-+	if (strcmp_cpuid_str(EM_AARCH64, "0x410fd0c0", "0x00000000410fd0c0"))
- 		return -1;
- 	/* Upper case matches */
--	if (strcmp_cpuid_str("0x410fd0c0", "0x00000000410FD0C0"))
-+	if (strcmp_cpuid_str(EM_AARCH64, "0x410fd0c0", "0x00000000410FD0C0"))
- 		return -1;
- 	/* r0p0 = r0p0 matches */
--	if (strcmp_cpuid_str("0x00000000410fd480", "0x00000000410fd480"))
-+	if (strcmp_cpuid_str(EM_AARCH64, "0x00000000410fd480", "0x00000000410fd480"))
- 		return -1;
- 	/* r0p1 > r0p0 matches */
--	if (strcmp_cpuid_str("0x00000000410fd480", "0x00000000410fd481"))
-+	if (strcmp_cpuid_str(EM_AARCH64, "0x00000000410fd480", "0x00000000410fd481"))
- 		return -1;
- 	/* r1p0 > r0p0 matches*/
--	if (strcmp_cpuid_str("0x00000000410fd480", "0x00000000411fd480"))
-+	if (strcmp_cpuid_str(EM_AARCH64, "0x00000000410fd480", "0x00000000411fd480"))
- 		return -1;
- 	/* r0p0 < r0p1 doesn't match */
--	if (!strcmp_cpuid_str("0x00000000410fd481", "0x00000000410fd480"))
-+	if (!strcmp_cpuid_str(EM_AARCH64, "0x00000000410fd481", "0x00000000410fd480"))
- 		return -1;
- 	/* r0p0 < r1p0 doesn't match */
--	if (!strcmp_cpuid_str("0x00000000411fd480", "0x00000000410fd480"))
-+	if (!strcmp_cpuid_str(EM_AARCH64, "0x00000000411fd480", "0x00000000410fd480"))
- 		return -1;
- 	/* Different CPU doesn't match */
--	if (!strcmp_cpuid_str("0x00000000410fd4c0", "0x00000000430f0af0"))
-+	if (!strcmp_cpuid_str(EM_AARCH64, "0x00000000410fd4c0", "0x00000000430f0af0"))
- 		return -1;
- 
- 	return 0;
 diff --git a/tools/perf/arch/arm64/util/header.c b/tools/perf/arch/arm64/util/header.c
-index 95e71c4f6c78..ee28add836b5 100644
+index ee28add836b5..181836613087 100644
 --- a/tools/perf/arch/arm64/util/header.c
 +++ b/tools/perf/arch/arm64/util/header.c
-@@ -87,7 +87,7 @@ char *get_cpuid_str(struct perf_cpu cpu)
-  *
-  * Return 1 if the CPU type is different or the version of idstr is lower.
-  */
--int strcmp_cpuid_str(const char *mapcpuid, const char *idstr)
-+int strcmp_cpuid_str(uint16_t e_machine __maybe_unused, const char *mapcpuid, const char *idstr)
+@@ -1,5 +1,3 @@
+-#include <linux/bits.h>
+-#include <linux/bitfield.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <perf/cpumap.h>
+@@ -10,8 +8,6 @@
+ 
+ #define MIDR "/regs/identification/midr_el1"
+ #define MIDR_SIZE 19
+-#define MIDR_REVISION_MASK      GENMASK(3, 0)
+-#define MIDR_VARIANT_MASK	GENMASK(23, 20)
+ 
+ static int _get_cpuid(char *buf, size_t sz, struct perf_cpu cpu)
  {
- 	u64 map_id = strtoull(mapcpuid, NULL, 16);
- 	char map_id_variant = FIELD_GET(MIDR_VARIANT_MASK, map_id);
+@@ -79,47 +75,3 @@ char *get_cpuid_str(struct perf_cpu cpu)
+ 
+ 	return buf;
+ }
+-
+-/*
+- * Return 0 if idstr is a higher or equal to version of the same part as
+- * mapcpuid. Therefore, if mapcpuid has 0 for revision and variant then any
+- * version of idstr will match as long as it's the same CPU type.
+- *
+- * Return 1 if the CPU type is different or the version of idstr is lower.
+- */
+-int strcmp_cpuid_str(uint16_t e_machine __maybe_unused, const char *mapcpuid, const char *idstr)
+-{
+-	u64 map_id = strtoull(mapcpuid, NULL, 16);
+-	char map_id_variant = FIELD_GET(MIDR_VARIANT_MASK, map_id);
+-	char map_id_revision = FIELD_GET(MIDR_REVISION_MASK, map_id);
+-	u64 id = strtoull(idstr, NULL, 16);
+-	char id_variant = FIELD_GET(MIDR_VARIANT_MASK, id);
+-	char id_revision = FIELD_GET(MIDR_REVISION_MASK, id);
+-	u64 id_fields = ~(MIDR_VARIANT_MASK | MIDR_REVISION_MASK);
+-
+-	/* Compare without version first */
+-	if ((map_id & id_fields) != (id & id_fields))
+-		return 1;
+-
+-	/*
+-	 * ID matches, now compare version.
+-	 *
+-	 * Arm revisions (like r0p0) are compared here like two digit semver
+-	 * values eg. 1.3 < 2.0 < 2.1 < 2.2.
+-	 *
+-	 *  r = high value = 'Variant' field in MIDR
+-	 *  p = low value  = 'Revision' field in MIDR
+-	 *
+-	 */
+-	if (id_variant > map_id_variant)
+-		return 0;
+-
+-	if (id_variant == map_id_variant && id_revision >= map_id_revision)
+-		return 0;
+-
+-	/*
+-	 * variant is less than mapfile variant or variants are the same but
+-	 * the revision doesn't match. Return no match.
+-	 */
+-	return 1;
+-}
 diff --git a/tools/perf/arch/x86/util/header.c b/tools/perf/arch/x86/util/header.c
-index 412977f8aa83..b65856f3b846 100644
+index b65856f3b846..5203e5cd151c 100644
 --- a/tools/perf/arch/x86/util/header.c
 +++ b/tools/perf/arch/x86/util/header.c
-@@ -91,7 +91,7 @@ static bool is_full_cpuid(const char *id)
- 	return false;
- }
+@@ -5,7 +5,6 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+-#include <regex.h>
  
--int strcmp_cpuid_str(const char *mapcpuid, const char *id)
-+int strcmp_cpuid_str(uint16_t e_machine __maybe_unused, const char *mapcpuid, const char *id)
- {
- 	regex_t re;
- 	regmatch_t pmatch[1];
-diff --git a/tools/perf/arch/x86/util/pmu.c b/tools/perf/arch/x86/util/pmu.c
-index fd4491fda117..37269154e5e7 100644
---- a/tools/perf/arch/x86/util/pmu.c
-+++ b/tools/perf/arch/x86/util/pmu.c
-@@ -22,6 +22,7 @@
- #include "util/debug.h"
- #include "util/env.h"
- #include "util/header.h"
-+#include "dwarf-regs.h"
- 
- #define GENUINE_INTEL_SPR "GenuineIntel-6-8F"
- #define GENUINE_INTEL_EMR "GenuineIntel-6-CF"
-@@ -41,7 +42,8 @@ static void init_snc_support(void)
- 	char *cpuid = get_cpuid_str((struct perf_cpu){0});
- 
- 	for (size_t i = 0; i < ARRAY_SIZE(supported_cpuids); i++) {
--		cached_snc_supported = cpuid && strcmp_cpuid_str(supported_cpuids[i], cpuid) == 0;
-+		cached_snc_supported = cpuid &&
-+			strcmp_cpuid_str(EM_HOST, supported_cpuids[i], cpuid) == 0;
- 		if (cached_snc_supported)
- 			break;
+ #include "../../../util/debug.h"
+ #include "../../../util/header.h"
+@@ -73,66 +72,3 @@ char *get_cpuid_str(struct perf_cpu cpu __maybe_unused)
  	}
-@@ -173,11 +175,11 @@ static void init_snc_map(void)
- 	case 2:
- 		cpuid = get_cpuid_str((struct perf_cpu){ 0 });
- 		if (cpuid) {
--			if (strcmp_cpuid_str(GENUINE_INTEL_SPR, cpuid) == 0 ||
--			    strcmp_cpuid_str(GENUINE_INTEL_EMR, cpuid) == 0) {
-+			if (strcmp_cpuid_str(EM_HOST, GENUINE_INTEL_SPR, cpuid) == 0 ||
-+			    strcmp_cpuid_str(EM_HOST, GENUINE_INTEL_EMR, cpuid) == 0) {
- 				cached_imc_snc_map = spr_emr_snc2_map;
- 				cached_imc_snc_map_len = ARRAY_SIZE(spr_emr_snc2_map);
--			} else if (strcmp_cpuid_str(GENUINE_INTEL_GNR, cpuid) == 0) {
-+			} else if (strcmp_cpuid_str(EM_HOST, GENUINE_INTEL_GNR, cpuid) == 0) {
- 				cached_imc_snc_map = gnr_snc2_map;
- 				cached_imc_snc_map_len = ARRAY_SIZE(gnr_snc2_map);
- 			}
-diff --git a/tools/perf/pmu-events/empty-pmu-events.c b/tools/perf/pmu-events/empty-pmu-events.c
-index 21dd1c9104f7..d36892237062 100644
---- a/tools/perf/pmu-events/empty-pmu-events.c
-+++ b/tools/perf/pmu-events/empty-pmu-events.c
-@@ -5864,7 +5864,7 @@ static const struct pmu_events_map *map_for_cpu(struct perf_cpu cpu)
- 			}
- 
- 			if (pmu_events_map__is_host_arch(map) &&
--			    !strcmp_cpuid_str(map->cpuid, cpuid))
-+			    !strcmp_cpuid_str(map->e_machine, map->cpuid, cpuid))
- 				break;
- 		}
- 		if (!map && from_env) {
-@@ -5879,7 +5879,7 @@ static const struct pmu_events_map *map_for_cpu(struct perf_cpu cpu)
- 
- 				if (strcmp(map->arch, "common") != 0 &&
- 				    !pmu_events_map__is_host_arch(map) &&
--				    !strcmp_cpuid_str(map->cpuid, cpuid))
-+				    !strcmp_cpuid_str(map->e_machine, map->cpuid, cpuid))
- 					break;
- 			}
- 		}
-@@ -5975,13 +5975,21 @@ const struct pmu_metrics_table *pmu_metrics_table__default(void)
- 	return NULL;
+ 	return buf;
  }
- 
-+uint16_t pmu_metrics_table__find_e_machine(void)
-+{
-+	struct perf_cpu cpu = { -1 };
-+	const struct pmu_events_map *map = map_for_cpu(cpu);
-+
-+	return map ? map->e_machine : EM_HOST;
-+}
-+
- const struct pmu_events_table *find_core_events_table(uint16_t e_machine, const char *cpuid)
- {
- 	for (const struct pmu_events_map *tables = &pmu_events_map[0];
- 	     tables->arch;
- 	     tables++) {
- 		if (pmu_events_map__e_machine_matches(tables, e_machine) &&
--		    !strcmp_cpuid_str(tables->cpuid, cpuid))
-+		    !strcmp_cpuid_str(tables->e_machine, tables->cpuid, cpuid))
- 			return &tables->event_table;
- 	}
- 	return NULL;
-@@ -5993,7 +6001,7 @@ const struct pmu_metrics_table *find_core_metrics_table(uint16_t e_machine, cons
- 	     tables->arch;
- 	     tables++) {
- 		if (pmu_events_map__e_machine_matches(tables, e_machine) &&
--		    !strcmp_cpuid_str(tables->cpuid, cpuid))
-+		    !strcmp_cpuid_str(tables->e_machine, tables->cpuid, cpuid))
- 			return &tables->metric_table;
- 	}
- 	return NULL;
-diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jevents.py
-index 07a3acae1a10..b474c28068c2 100755
---- a/tools/perf/pmu-events/jevents.py
-+++ b/tools/perf/pmu-events/jevents.py
-@@ -1963,7 +1963,7 @@ static const struct pmu_events_map *map_for_cpu(struct perf_cpu cpu)
- \t\t\t}
- 
- \t\t\tif (pmu_events_map__is_host_arch(map) &&
--\t\t\t    !strcmp_cpuid_str(map->cpuid, cpuid))
-+\t\t\t    !strcmp_cpuid_str(map->e_machine, map->cpuid, cpuid))
- \t\t\t\tbreak;
- \t\t}
- \t\tif (!map && from_env) {
-@@ -1978,7 +1978,7 @@ static const struct pmu_events_map *map_for_cpu(struct perf_cpu cpu)
- 
- \t\t\t\tif (strcmp(map->arch, "common") != 0 &&
- \t\t\t\t    !pmu_events_map__is_host_arch(map) &&
--\t\t\t\t    !strcmp_cpuid_str(map->cpuid, cpuid))
-+\t\t\t\t    !strcmp_cpuid_str(map->e_machine, map->cpuid, cpuid))
- \t\t\t\t\tbreak;
- \t\t\t}
- \t\t}
-@@ -2074,13 +2074,21 @@ const struct pmu_metrics_table *pmu_metrics_table__default(void)
- \treturn NULL;
- }
- 
-+uint16_t pmu_metrics_table__find_e_machine(void)
-+{
-+\tstruct perf_cpu cpu = { -1 };
-+\tconst struct pmu_events_map *map = map_for_cpu(cpu);
-+
-+\treturn map ? map->e_machine : EM_HOST;
-+}
-+
- const struct pmu_events_table *find_core_events_table(uint16_t e_machine, const char *cpuid)
- {
- \tfor (const struct pmu_events_map *tables = &pmu_events_map[0];
- \t     tables->arch;
- \t     tables++) {
- \t\tif (pmu_events_map__e_machine_matches(tables, e_machine) &&
--\t\t    !strcmp_cpuid_str(tables->cpuid, cpuid))
-+\t\t    !strcmp_cpuid_str(tables->e_machine, tables->cpuid, cpuid))
- \t\t\treturn &tables->event_table;
- \t}
- \treturn NULL;
-@@ -2092,7 +2100,7 @@ const struct pmu_metrics_table *find_core_metrics_table(uint16_t e_machine, cons
- \t     tables->arch;
- \t     tables++) {
- \t\tif (pmu_events_map__e_machine_matches(tables, e_machine) &&
--\t\t    !strcmp_cpuid_str(tables->cpuid, cpuid))
-+\t\t    !strcmp_cpuid_str(tables->e_machine, tables->cpuid, cpuid))
- \t\t\treturn &tables->metric_table;
- \t}
- \treturn NULL;
-diff --git a/tools/perf/pmu-events/pmu-events.h b/tools/perf/pmu-events/pmu-events.h
-index 31fb58d8623a..5a26ea1c8858 100644
---- a/tools/perf/pmu-events/pmu-events.h
-+++ b/tools/perf/pmu-events/pmu-events.h
-@@ -137,6 +137,11 @@ const struct pmu_events_table *perf_pmu__find_events_table(struct perf_pmu *pmu)
- const struct pmu_events_table *perf_pmu__default_core_events_table(void);
- const struct pmu_metrics_table *pmu_metrics_table__find(void);
- const struct pmu_metrics_table *pmu_metrics_table__default(void);
-+/*
-+ * Return the ELF machine of the active CPUID's pmu_events_map (including any
-+ * PERF_CPUID override), or EM_HOST if no map matches.
-+ */
-+uint16_t pmu_metrics_table__find_e_machine(void);
- /*
-  * Find the core events or metrics table for a CPUID of the architecture with
-  * ELF machine @e_machine. The test and common tables use EM_NONE.
-diff --git a/tools/perf/util/expr.c b/tools/perf/util/expr.c
-index f1164c4666b1..f264ddb84f70 100644
---- a/tools/perf/util/expr.c
-+++ b/tools/perf/util/expr.c
-@@ -14,6 +14,7 @@
- #include <util/expr-flex.h>
- #include "util/hashmap.h"
- #include "util/header.h"
-+#include "pmu-events/pmu-events.h"
- #include "util/pmu.h"
- #include <perf/cpumap.h>
- #include <linux/err.h>
-@@ -485,7 +486,7 @@ double expr__strcmp_cpuid_str(const struct expr_parse_ctx *ctx __maybe_unused,
- 	if (!cpuid)
- 		return NAN;
- 
--	ret = !strcmp_cpuid_str(test_id, cpuid);
-+	ret = !strcmp_cpuid_str(pmu_metrics_table__find_e_machine(), test_id, cpuid);
- 
- 	free(cpuid);
- 	return ret;
+-
+-/* Full CPUID format for x86 is vendor-family-model-stepping */
+-static bool is_full_cpuid(const char *id)
+-{
+-	const char *tmp = id;
+-	int count = 0;
+-
+-	while ((tmp = strchr(tmp, '-')) != NULL) {
+-		count++;
+-		tmp++;
+-	}
+-
+-	if (count == 3)
+-		return true;
+-
+-	return false;
+-}
+-
+-int strcmp_cpuid_str(uint16_t e_machine __maybe_unused, const char *mapcpuid, const char *id)
+-{
+-	regex_t re;
+-	regmatch_t pmatch[1];
+-	int match;
+-	bool full_mapcpuid = is_full_cpuid(mapcpuid);
+-	bool full_cpuid = is_full_cpuid(id);
+-
+-	/*
+-	 * Full CPUID format is required to identify a platform.
+-	 * Error out if the cpuid string is incomplete.
+-	 */
+-	if (full_mapcpuid && !full_cpuid) {
+-		pr_info("Invalid CPUID %s. Full CPUID is required, "
+-			"vendor-family-model-stepping\n", id);
+-		return 1;
+-	}
+-
+-	if (regcomp(&re, mapcpuid, REG_EXTENDED) != 0) {
+-		/* Warn unable to generate match particular string. */
+-		pr_info("Invalid regular expression %s\n", mapcpuid);
+-		return 1;
+-	}
+-
+-	match = !regexec(&re, id, 1, pmatch, 0);
+-	regfree(&re);
+-	if (match) {
+-		size_t match_len = (pmatch[0].rm_eo - pmatch[0].rm_so);
+-		size_t cpuid_len;
+-
+-		/* If the full CPUID format isn't required,
+-		 * ignoring the stepping.
+-		 */
+-		if (!full_mapcpuid && full_cpuid)
+-			cpuid_len = strrchr(id, '-') - id;
+-		else
+-			cpuid_len = strlen(id);
+-
+-		/* Verify the entire string matched. */
+-		if (match_len == cpuid_len)
+-			return 0;
+-	}
+-
+-	return 1;
+-}
 diff --git a/tools/perf/util/header.c b/tools/perf/util/header.c
-index 25845cce6dd6..184e1306f677 100644
+index 184e1306f677..114ca969335c 100644
 --- a/tools/perf/util/header.c
 +++ b/tools/perf/util/header.c
-@@ -982,7 +982,8 @@ char *get_cpuid_allow_env_override(struct perf_cpu cpu)
-  * cpuid string generated on this platform.
-  * Otherwise return non-zero.
+@@ -11,7 +11,10 @@
+ 
+ #include <byteswap.h>
+ #include <dirent.h>
++#include <elf.h>
++#include <linux/bitfield.h>
+ #include <linux/bitops.h>
++#include <linux/bits.h>
+ #include <linux/compiler.h>
+ #include <linux/ctype.h>
+ #include <linux/kernel.h>
+@@ -44,6 +47,7 @@
+ #include "data.h"
+ #include "debug.h"
+ #include "dso.h"
++#include "dwarf-regs.h"
+ #include "evlist.h"
+ #include "evsel.h"
+ #include "evsel_fprintf.h"
+@@ -978,12 +982,87 @@ char *get_cpuid_allow_env_override(struct perf_cpu cpu)
+ 	return cpuid;
+ }
+ 
+-/* Return zero when the cpuid from the mapfile.csv matches the
+- * cpuid string generated on this platform.
+- * Otherwise return non-zero.
++#define MIDR_REVISION_MASK	GENMASK_ULL(3, 0)
++#define MIDR_VARIANT_MASK	GENMASK_ULL(23, 20)
++
++/* Is @id a full x86 vendor-family-model-stepping CPUID, with 3 hyphens? */
++static bool is_full_x86_cpuid(const char *id)
++{
++	const char *tmp = id;
++	int count = 0;
++
++	while ((tmp = strchr(tmp, '-')) != NULL) {
++		count++;
++		tmp++;
++	}
++
++	return count == 3;
++}
++
++static bool parse_arm64_midr(const char *s, u64 *val)
++{
++	char *end;
++
++	if (!s || s[0] != '0' || (s[1] != 'x' && s[1] != 'X') || !isxdigit(s[2]))
++		return false;
++
++	errno = 0;
++	*val = strtoull(s, &end, 16);
++	return errno == 0 && *end == '\0';
++}
++
++/*
++ * Compare arm64 MIDR values. Return 0 if @idstr is the same CPU type as
++ * @mapcpuid and its version, the Variant[23:20] and Revision[3:0] fields, is
++ * greater than or equal to that of @mapcpuid. Therefore, if @mapcpuid has 0 for
++ * the revision and variant then any version of @idstr will match as long as
++ * it's the same CPU type.
++ *
++ * Return 1 if the CPU type is different or the version of @idstr is lower.
   */
--int __weak strcmp_cpuid_str(const char *mapcpuid, const char *cpuid)
-+int __weak strcmp_cpuid_str(uint16_t e_machine __maybe_unused, const char *mapcpuid,
-+			    const char *cpuid)
+-int __weak strcmp_cpuid_str(uint16_t e_machine __maybe_unused, const char *mapcpuid,
+-			    const char *cpuid)
++static int strcmp_arm64_cpuid_str(const char *mapcpuid, const char *idstr)
++{
++	u64 map_id, id;
++	char map_id_variant, map_id_revision;
++	char id_variant, id_revision;
++	u64 id_fields = ~(MIDR_VARIANT_MASK | MIDR_REVISION_MASK);
++
++	if (!parse_arm64_midr(mapcpuid, &map_id) || !parse_arm64_midr(idstr, &id))
++		return 1;
++
++	map_id_variant = FIELD_GET(MIDR_VARIANT_MASK, map_id);
++	map_id_revision = FIELD_GET(MIDR_REVISION_MASK, map_id);
++	id_variant = FIELD_GET(MIDR_VARIANT_MASK, id);
++	id_revision = FIELD_GET(MIDR_REVISION_MASK, id);
++
++	/* Compare without version first. */
++	if ((map_id & id_fields) != (id & id_fields))
++		return 1;
++
++	/*
++	 * ID matches, now compare version.
++	 *
++	 * Arm revisions (like r0p0) are compared here like two digit semver
++	 * values eg. 1.3 < 2.0 < 2.1 < 2.2.
++	 *
++	 *  r = high value = 'Variant' field in MIDR
++	 *  p = low value  = 'Revision' field in MIDR
++	 */
++	if (id_variant > map_id_variant)
++		return 0;
++
++	if (id_variant == map_id_variant && id_revision >= map_id_revision)
++		return 0;
++
++	/*
++	 * Variant is less than mapfile variant or variants are the same but
++	 * the revision doesn't match. Return no match.
++	 */
++	return 1;
++}
++
++/* Return 0 if all of @cpuid matches the extended regular expression @mapcpuid. */
++static int strcmp_regex_cpuid_str(const char *mapcpuid, const char *cpuid)
  {
  	regex_t re;
  	regmatch_t pmatch[1];
-diff --git a/tools/perf/util/header.h b/tools/perf/util/header.h
-index dfd48f3efb90..92f3e2a7ff34 100644
---- a/tools/perf/util/header.h
-+++ b/tools/perf/util/header.h
-@@ -7,6 +7,7 @@
- #include <sys/types.h>
- #include <stdio.h> // FILE
- #include <stdbool.h>
-+#include <stdint.h>
- #include <linux/bitmap.h>
- #include <linux/types.h>
- #include "env.h"
-@@ -220,7 +221,11 @@ char *get_cpuid_str(struct perf_cpu cpu);
+@@ -1007,6 +1086,113 @@ int __weak strcmp_cpuid_str(uint16_t e_machine __maybe_unused, const char *mapcp
+ 	return 1;
+ }
  
- char *get_cpuid_allow_env_override(struct perf_cpu cpu);
- 
--int strcmp_cpuid_str(const char *s1, const char *s2);
 +/*
-+ * Compare a CPUID from a pmu-events mapfile.csv, @mapcpuid, with @cpuid for
-+ * the architecture with ELF machine @e_machine. Returns 0 on a match.
++ * Compare x86 CPUIDs of the form vendor-family-model[-stepping]. A full
++ * @mapcpuid is stepping specific and requires a full @cpuid, otherwise the
++ * stepping of a full @cpuid is ignored.
 + */
-+int strcmp_cpuid_str(uint16_t e_machine, const char *mapcpuid, const char *cpuid);
- 
- struct cpu_domain_map **build_cpu_domain_map(u32 *schedstat_version, u32 *max_sched_domains,
- 					     u32 nr);
++static int strcmp_x86_cpuid_str(const char *mapcpuid, const char *cpuid)
++{
++	unsigned int family, model, step;
++	char norm_buf[128], buf[128];
++	char vendor[32], extra;
++	bool full_mapcpuid, full_cpuid;
++
++	/* x86 get_cpuid() writes "vendor,family,model,step" in decimal. */
++	if (sscanf(cpuid, "%31[^,],%u,%u,%u%c", vendor, &family, &model, &step, &extra) == 4) {
++		snprintf(norm_buf, sizeof(norm_buf), "%s-%u-%X-%X", vendor, family, model, step);
++		cpuid = norm_buf;
++	}
++
++	full_mapcpuid = is_full_x86_cpuid(mapcpuid);
++	full_cpuid = is_full_x86_cpuid(cpuid);
++
++	/*
++	 * Full CPUID format is required to identify a stepping specific
++	 * platform. Error out if the cpuid string is incomplete, logging only
++	 * when @cpuid shares @mapcpuid's vendor prefix so non-x86 CPUIDs don't
++	 * spam the output.
++	 */
++	if (full_mapcpuid && !full_cpuid) {
++		const char *dash = strchr(mapcpuid, '-');
++
++		if (dash && !strncmp(cpuid, mapcpuid, dash - mapcpuid + 1))
++			pr_info("Invalid CPUID %s. Full CPUID is required, vendor-family-model-stepping\n",
++				cpuid);
++		return 1;
++	}
++
++	/* If the full CPUID format isn't required, ignore the stepping. */
++	if (!full_mapcpuid && full_cpuid) {
++		size_t len = strrchr(cpuid, '-') - cpuid;
++
++		if (len >= sizeof(buf))
++			return 1;
++		memcpy(buf, cpuid, len);
++		buf[len] = '\0';
++		cpuid = buf;
++	}
++	return strcmp_regex_cpuid_str(mapcpuid, cpuid);
++}
++
++/* Compare PowerPC PVR CPUIDs, matching @cpuid against the regex @mapcpuid. */
++static int strcmp_powerpc_cpuid_str(const char *mapcpuid, const char *cpuid)
++{
++	const char *comma = strchr(cpuid, ',');
++	char norm_buf[32];
++
++	/* PowerPC get_cpuid() writes "pvr_ver,pvr_rev" in decimal. */
++	if (comma && isdigit(cpuid[0]) && isdigit(comma[1])) {
++		unsigned long pvr_ver, pvr_rev;
++		char *end1, *end2;
++
++		errno = 0;
++		pvr_ver = strtoul(cpuid, &end1, 10);
++		pvr_rev = strtoul(comma + 1, &end2, 10);
++		if (errno == 0 && end1 == comma && *end2 == '\0' &&
++		    pvr_ver <= 0xffff && pvr_rev <= 0xffff) {
++			unsigned long pvr = (pvr_ver << 16) | pvr_rev;
++
++			snprintf(norm_buf, sizeof(norm_buf), "0x%.8lx", pvr);
++			cpuid = norm_buf;
++		}
++	}
++	return strcmp_regex_cpuid_str(mapcpuid, cpuid);
++}
++
++/**
++ * strcmp_cpuid_str - Compare a pmu-events mapfile.csv CPUID with a CPUID.
++ * @e_machine: The ELF machine of the CPUIDs' architecture.
++ * @mapcpuid: The CPUID from the mapfile.csv, a regular expression for most
++ *            architectures.
++ * @cpuid: The CPUID from get_cpuid_str() or HEADER_CPUID.
++ *
++ * The test and common tables use EM_NONE and are compared exactly, arm64
++ * compares MIDR values and other architectures match @cpuid against the
++ * regular expression @mapcpuid. HEADER_CPUID values written by get_cpuid() on
++ * x86 and PowerPC differ from the get_cpuid_str() format of the mapfile.csv
++ * and are converted before matching.
++ *
++ * Return: 0 if the CPUIDs match, otherwise 1.
++ */
++int strcmp_cpuid_str(uint16_t e_machine, const char *mapcpuid, const char *cpuid)
++{
++	switch (e_machine) {
++	case EM_NONE:
++		return strcmp(mapcpuid, cpuid) ? 1 : 0;
++	case EM_AARCH64:
++		return strcmp_arm64_cpuid_str(mapcpuid, cpuid);
++	case EM_386:
++	case EM_X86_64:
++		return strcmp_x86_cpuid_str(mapcpuid, cpuid);
++	case EM_PPC:
++	case EM_PPC64:
++		return strcmp_powerpc_cpuid_str(mapcpuid, cpuid);
++	default:
++		return strcmp_regex_cpuid_str(mapcpuid, cpuid);
++	}
++}
++
+ /*
+  * default get_cpuid(): nothing gets recorded
+  * actual implementation must be in arch/$(SRCARCH)/util/header.c
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
