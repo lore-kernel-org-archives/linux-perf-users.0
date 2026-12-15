@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797293512;
-	b=fPFXigyhtkvIDT9ttp1N6n2TblSHOV/N8SG2RIKOtbTvFflVb4Zig1F5PPLr+/+sX4Qq
-	 zFu41iDyZQGxIFnlMcfLS05HlWN1OuuGcNHqwStr3Z1KyqU0aHFcxv4w08sGNxhN4qGxO
-	 pnoTP0zl0el7v7UywPfLo9AenuQaRYs44ZDY/0PtfI75V1Ee8FGXtsC6HN0i+stamfm1B
-	 zIh2ymAUYrx+x2eggsJqKFxRd6Ewe6LPI1KdklYXVzvKSdwxTUQ8ynjkOl36HnMad7R0N
-	 HEANG4Vi/qS/hoCNnFNrIiNxNyd5c8iDGNj8ltodMwpXSocWd/wc9WBsI4wfYWv0TLQ==
+	t=1797293675;
+	b=mS6RgQ24XZiiX1+gUEVdxMoTq0lrgV5CmCKsTbJRL0TTO2g5PsAlZKhf3asdnh+nolNv
+	 bj2Nz9Z8w+jkKjyph6QXBDeWeDBhmepX8mXN3eBbGI1r1pk6VGX9zvkN2l3kgdInAh0X5
+	 B0bK6j1cgCs2d9o3BOo43g4fyoWCKRaRoWhNKJqbCYuxM2Gkm5rGtZ4HwSoNmm2yyDnYL
+	 A/f+j4Wt78t/zl2cmqRE7kKrLkduUlZH4hp5G6HD3Dt6CDCE4+Fenth1FGrOJqwo8jZXt
+	 0H5eV0MTkOSXjABgmMXOxBnb88Xhs2tENz3vKD2Usl83brSAKo9iKRg14AB5HhU6FcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797293512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797293675;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=l7nQzEMgnO4CtbgIFbOS7dzaL76EAHPwiKIMY5b2zx0=;
-	b=Mf3NGprwTI8WAc54LuNLQpW/S79CXvZH+fje04gLHFrvXRBhHya61vUJa1WxLmTjqtX1
-	 JYuhtaewqJaFOoFLZXTZTq15vPK72FSZLCBdQAYgQdp1ucHovMrR/ieRRzGWT1sJakP/f
-	 +H12AIi8ERUYhYoovsRU1J/ZQDSoTFYg1+a+pQLBKpV/Pc07eFagyYqddjiO73jqy2fY9
-	 tH+ViRRijAP2SZXbK8t/TrscYJbnuDNL3XYT0VmFytFP8kYER9u3pcZbT/JBkD0WZAWZG
-	 QOdxTjg2fbxLbYSgByQXFakVwqhMKH41PCznk6rezduTHPgy1LSK8Kb4jN4o2mpDbCA==
+	bh=+rNHWkQK+gTl6BTQmE2EC2DB46UgYs31gXQzTJZzzgc=;
+	b=5Ejf8BCef8tn+sVyl+z7ZT2VVi6+La82T9zCMIXbEqNHb6PP7o/Ir6eLXMVO9eEUU4LA
+	 IYl5StHdBXF0vDHqcOKjawrdZHNSQLaXXQaakdaQkmqOHUNXYBQ+KRkTUeIOGH3G8sNsx
+	 1i0u7em8MkO1WQuqo1ELR1kxsFZKKh+wLRNTwZLIyl2XqfxV0aLk4sJZn5QB7MVGKQ+g0
+	 M1wvbUPWF2s1vozuaGDkG0cazI5F+Dp6sSpbCi5njkfDzxroXaICAEsRspQX2r2dYWoPT
+	 LbG3Kp0sPEFScEd8jqjMi6Ayx6+p2VBVc67g9b6yGOAtcC7wRwHPpNHIuFpXuLyOU0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDqO3QbE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1iwRybS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 637A2606A31D
-	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 00:11:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90CA8606A31D
+	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 00:14:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDqO3QbE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D75C81F00936;
-	Tue, 15 Dec 2026 00:11:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1iwRybS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BB931F00936;
+	Tue, 15 Dec 2026 00:14:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797293512;
-	bh=l7nQzEMgnO4CtbgIFbOS7dzaL76EAHPwiKIMY5b2zx0=;
+	s=k20260515; t=1797293675;
+	bh=+rNHWkQK+gTl6BTQmE2EC2DB46UgYs31gXQzTJZzzgc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LDqO3QbEFeh7r0kFCQzwfLaDtpxVO66luKClIIUlbumFA2PUkWQ1Pavvx45Azdwev
-	 9vGisCMivUYihj8IvPV4/Eslf4iXzkKHH9OGpsRl9szcIII5lbkiovJ6gFEkHyis6K
-	 RlV2k1o8j2JVBu4zHLfU3YCu+LTPkxVw5CGoGUb1CQTYN12q2dL1oKk3pW+GOzB4ae
-	 JuwdEepEOPHWYgBMsaeu8N6VHaQbJAlyAmBZGpSXvmVW+EUqagyeT0vubf/a0sHyHA
-	 rAr3eApoF/PDYP8KPdg1G3k+PzXnI7n5ZfjEit7VTAAug7KoxttYLkTQH4A7m4eC8V
-	 wbvnCeps+r8WA==
-Message-ID: <sashiko-outbox-269680@kernel.org>
+	b=g1iwRybS22lw+PiMwvrPMhSOMpdVbXzcPxqxM/4Sy9L5c4ztRsbuZggkXCVABPH2C
+	 ZywnCEzEhPkIuXhEdI1MLd1zZ0okjhAvpqqKXqGAyS/UllEx2kow0mD4Ssi3/pbS7e
+	 Eq7iBPrfu2OuI8jdB+odXQ6667JUKysPYSvdk5o3oYfTcjwn4obR0YtrmPKbIEZ8wJ
+	 M112lC1RaZkJvtUyJcv2vcJo/JOlJifqPjl1FqIinPe6z+aZ0859hepLKHx1sMwW6G
+	 wJUfQG5Rxu3tcMopAaaTrecpf4IPEZMKTr54AsIj0lx/nxugcuwbKo/5OkHal/U8yF
+	 3n7qaaiuWtSzA==
+Message-ID: <sashiko-outbox-269683@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 6/9] perf stat bperf cgroup: Decouple cgroup enabled
- runtime and skip inactive event updates
+Subject: Re: [PATCH v2 8/9] perf stat bperf cgroup: Use bpf_iter_num to
+ scale beyond 128 events
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261214235301.2946772-7-irogers@google.com>
+In-Reply-To: <20261214235301.2946772-9-irogers@google.com>
 References: <20261214235301.2946772-1-irogers@google.com>
- <20261214235301.2946772-7-irogers@google.com>
+ <20261214235301.2946772-9-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,289 +61,136 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 00:11:51 +0000
+Date: Tue, 15 Dec 2026 00:14:29 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] perf: interval reread amplifies full-CPU lookups and sleeps
-  on busy cgroups
-- [Medium] perf: global reading flag adds per-switch atomics in
-  bperf_cgroup_count()
-- [Medium] perf: pinned group sibling as ref_idx drops enabled time and
-  writes ena_adj
-- [Medium] perf: process_event_val() double-counts coarse ticks for
-  multiplexed events
-- [Medium] perf: mid-pass ref_idx self-healing in bperf_cgroup_count()
-  drops enabled time
+- [Medium] perf stat: 8x per-CPU cpu_state expansion and overlapping
+  startup chunk allocs
+- [Low] perf stat: redundant vmlinux BTF parses and probe skeleton load
+  in cmd_stat()
+- [Low] perf: bperf_cgroup_bpf__load() still requires BTF despite commit
+  claim
 --
 
-commit 9f66d09c72262355e2752e93ea85c7158c443457
+commit 2e5411540cdbc4746c22aff8c52ed33213873fea
 Author: Ian Rogers <irogers@google.com>
 
-perf stat bperf cgroup: Decouple cgroup enabled runtime and skip inactive e=
-vent updates
+perf stat bperf cgroup: Use bpf_iter_num to scale beyond 128 events
 
-This commit tracks per-cgroup enabled runtime and a seqlock in a new
-cgrp_runtime per-CPU array updated once per monitored ancestor from a
-per-CPU reference event, and skips cgrp_readings updates for inactive
-events during cgroup switches.  During live interval reads, it brackets
-per-cgroup lookups with seqlock checks and re-reads dirty CPUs.
+This commit adds open-coded bpf_iter_num support to bperf_cgroup.bpf.c
+to raise the per-cgroup event limit from 128 to 1024, while keeping
+kfunc-free legacy entry points capped at 128 events and probing runtime
+support via bperf_cgroup__max_events().
+
+> Expose bperf_cgroup__max_events() (quietly probing vmlinux BTF plus a
+> minimal program load so kernels without BTF, with bpf_jit_enable=3D0,
+> CONFIG_BPF_JIT=3Dn, or without arch kfunc JIT support fall back cleanly to
+> the kfunc-free legacy programs, with a 0 stub when HAVE_BPF_SKEL is
+> disabled) for builtin-stat.c and test_max_events_program_load().
+
+[Severity: Low]
+Is the commit message accurate in claiming that kernels without BTF fall
+back cleanly to the legacy programs?
+
+On a CONFIG_DEBUG_INFO_BTF=3Dn kernel, bperf_cgrp__probe_iter() selects the
+legacy programs, but bperf_cgroup_bpf__load() still fails with -ESRCH.
+libbpf's obj_needs_vmlinux_btf() unconditionally requires vmlinux BTF
+whenever an object contains CO-RE relocations (already present) or typed
+EXT_KSYM externs (the new bpf_iter_num_* declarations), regardless of
+prog->autoload.  Pre-6.4 kernels with vmlinux BTF enabled do fall back
+cleanly, so the commit message could describe this as kernels lacking
+bpf_iter_num_new in vmlinux BTF rather than kernels without BTF.
 
 > diff --git a/tools/perf/util/bpf_counter_cgroup.c b/tools/perf/util/bpf_c=
 ounter_cgroup.c
-> index d930ba2517282..0e4a8649217a0 100644
+> index 92729c7c6b22b..6491fd475c090 100644
 > --- a/tools/perf/util/bpf_counter_cgroup.c
 > +++ b/tools/perf/util/bpf_counter_cgroup.c
 
 [ ... ]
 
-> @@ -377,7 +387,183 @@ static int bperf_cgrp__disable(struct evsel *evsel)
-
-[ ... ]
-
-> +		for (retry =3D 0; retry < BPERF_CGRP_REREAD_MAX_RETRIES &&
-> +		     remaining > 0; retry++) {
-> +			struct bperf_cgrp_runtime *tmp;
-> +			bool any_odd =3D false, any_even =3D false;
-> +			int slot, err;
-> +
-> +			for (slot =3D 0; slot < nr_possible; slot++) {
-> +				if (pending[slot] && (rt_prev[slot].seq & 1)) {
-> +					any_odd =3D true;
-> +					break;
-> +				}
-> +			}
-> +
-> +			if (any_odd) {
-> +				err =3D bpf_map_lookup_elem(runtime_map_fd,
-> +							  &cgrp_idx, rt_prev);
-> +				if (err)
-> +					return err;
-> +				for (slot =3D 0; slot < nr_possible; slot++) {
-> +					if (pending[slot] &&
-> +					    !(rt_prev[slot].seq & 1)) {
-> +						any_even =3D true;
-> +						break;
-> +					}
-> +				}
-> +				if (!any_even) {
-> +					bperf_cgrp__sleep_us(20);
-> +					continue;
-> +				}
-> +			}
-> +
-> +			__atomic_thread_fence(__ATOMIC_ACQUIRE);
-> +			err =3D bpf_map_lookup_elem(reading_map_fd, &idx, values);
-> +			if (err)
-> +				return err;
-> +			__atomic_thread_fence(__ATOMIC_ACQUIRE);
-> +			err =3D bpf_map_lookup_elem(runtime_map_fd, &cgrp_idx,
-> +						  rt_cur);
-> +			if (err)
-> +				return err;
-
-[ ... ]
-
-> +		if (remaining > 0) {
-> +			if (!ev->prev_raw_counts)
-> +				return -EAGAIN;
-> +			perf_cpu_map__for_each_cpu(cpu, i, ev->core.cpus) {
-> +				int slot =3D bperf_cgrp__cpu_slot(cpu);
-> +
-> +				if (slot < 0 || !pending[slot])
-> +					continue;
-> +				*perf_counts(ev->counts, i, 0) =3D
-> +					*perf_counts(ev->prev_raw_counts, i, 0);
-> +			}
-> +		}
-
-[Severity: Medium]
-Can this retry loop heavily amplify full-CPU map lookups and latency during
-perf stat -I on busy shared ancestor cgroups?
-
-bperf_cgrp__read() checks cgrp_runtime consistency only after reading all
-num_events for a cgroup, so on multi-CPU systems a shared ancestor cgroup
-sees switches across many CPUs during that N-event window.  Each retry in
-bperf_cgrp__reread_dirty() then issues two or three full-CPU
-bpf_map_lookup_elem() calls, which copy every possible CPU's slice in
-bpf_percpu_array_copy(), plus optional 20 us sleeps.
-
-With up to 8 retries per event, a busy cgroup can trigger 3x to 25x more
-full-CPU lookups and milliseconds of stalls, and if a hot CPU switches
-faster than two full-CPU lookups, retry exhaustion restores prev_raw_counts
-and drops the interval update.
-
-> diff --git a/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c b/tools/perf/uti=
-l/bpf_skel/bperf_cgroup.bpf.c
-> index c22af4ec71eda..a0438f9861fdb 100644
-> --- a/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c
-> +++ b/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c
-
-[ ... ]
-
-> @@ -307,47 +326,152 @@ static __noinline __u32 get_cgroup_ancestors(struc=
-t bperf_cgrp_ancestors *out,
-
-[ ... ]
-
-> +		cgrp =3D state->anc.idx[c];
-> +		rt =3D bpf_map_lookup_elem(&cgrp_runtime, &cgrp);
-> +		if (rt) {
-> +			/* Full barrier orders seq (odd) before cgrp_readings */
-> +			__u64 seq =3D __sync_fetch_and_add(&rt->seq, 1);
-> +
-> +			barrier_var(seq);
-> +		}
-> +	}
-> +}
-> +
-> +/*
-> + * Accumulate enabled runtime once per monitored ancestor (O(depth)) and=
- close
-> + * the seqlock write section if begin_cgrp_runtime() opened it.
-> + */
-> +static __always_inline void
-> +end_cgrp_runtime(struct bperf_cpu_state *state, __u32 cgrp_cnt,
-> +		 __u64 d_ena, bool seqlock)
+> +static bool bperf_cgrp__probe_iter(void)
 > +{
-> +	__u32 c;
+> +	struct btf *btf;
+> +	struct bperf_cgroup_bpf *probe_skel =3D NULL;
+> +	libbpf_print_fn_t prev_print;
+> +	bool has_sym, ok =3D false;
+> +	int err;
 > +
-> +	for (c =3D 0; c < BPERF_CGROUP__MAX_LEVELS; c++) {
-> +		struct bperf_cgrp_runtime *rt;
-> +		__u32 cgrp;
+> +	prev_print =3D libbpf_set_print(NULL);
+> +	btf =3D btf__load_vmlinux_btf();
+> +	has_sym =3D !IS_ERR_OR_NULL(btf) &&
+> +		  btf__find_by_name_kind(btf, "bpf_iter_num_new",
+> +					 BTF_KIND_FUNC) > 0;
+> +	if (!IS_ERR_OR_NULL(btf))
+> +		btf__free(btf);
+> +	if (!has_sym)
+> +		goto out;
 > +
-> +		barrier_var(c);
-> +		if (c >=3D cgrp_cnt)
-> +			break;
+> +	set_max_rlimit();
 > +
-> +		cgrp =3D state->anc.idx[c];
-> +		rt =3D bpf_map_lookup_elem(&cgrp_runtime, &cgrp);
-> +		if (rt) {
-> +			if (d_ena)
-> +				rt->enabled +=3D d_ena;
-> +			if (seqlock) {
-> +				/* Full barrier orders updates before seq (even) */
-> +				__u64 seq =3D __sync_fetch_and_add(&rt->seq, 1);
-> +
-> +				barrier_var(seq);
-> +			}
-> +		}
-> +	}
-> +}
-
-[Severity: Medium]
-Should the seqlock atomics in begin_cgrp_runtime() and end_cgrp_runtime() be
-scoped more tightly than a single global reading flag?
-
-bperf_cgrp__read() sets skel->bss->reading =3D 1 across the entire evlist
-readout and dirty-retry loop, while on_cgrp_switch() runs synchronously in
-perf_event_task_sched_out() under rq->__lock with IRQs disabled.  For every
-cross-cgroup switch on every CPU while reading is set, this performs up to
-2 * BPERF_CGROUP__MAX_LEVELS full-barrier __sync_fetch_and_add() operations
-and looks up the same cgrp_runtime entries twice.
-
-When events are not multiplexed, no cgrp_readings updates are skipped to
-offset this cost, extending rq->__lock hold times and widening the odd-seq
-window seen by bperf_cgrp__reread_dirty().
+> +	probe_skel =3D bperf_cgroup_bpf__open();
+> +	if (!probe_skel)
+> +		goto out;
 
 [ ... ]
 
-> +	if (!state->seeded) {
-> +		state->ref_idx =3D idx;
-> +		state->seeded =3D 1;
-> +		state->ref_ok =3D delta_ena_ev > 0;
-> +	} else if (!state->ref_ok && delta_ena_ev) {
-> +		state->ref_idx =3D idx;
-> +		state->ref_ok =3D 1;
-> +	}
+> +	err =3D bperf_cgroup_bpf__load(probe_skel);
 
-[Severity: Medium]
-Can electing a pinned group sibling as state->ref_idx drop enabled time for
-inactive flexible events and waste per-switch ena_adj updates?
+[Severity: Low]
+Can bperf_cgrp__probe_iter() avoid parsing vmlinux BTF and loading the
+skeleton multiple times on every perf stat --bpf-counters
+--for-each-cgroup startup?
 
-parse_events__modifier_list() sets attr.pinned only on group leaders.  When
-a pinned group enters PERF_EVENT_STATE_ERROR, bpf_perf_event_read_value()
-still succeeds for its siblings with frozen val->running =3D=3D val->enable=
-d.
+bperf_cgrp__probe_iter() parses /sys/kernel/btf/vmlinux via
+btf__load_vmlinux_btf() and frees it, then
+bperf_cgroup_bpf__load(probe_skel) parses vmlinux BTF a second time,
+allocates all maps, and verifies on_cgrp_switch before destroying
+probe_skel.  bperf_load_program() then parses vmlinux BTF a third time
+(and a fourth in !NDEBUG builds via test_max_events_program_load()) to
+load skel.
 
-If that sibling is state->ref_idx and its leader errors mid-interval,
-bperf_cgroup_count() sees a partial positive delta_ena and keeps
-state->ref_ok set, so inactive flexible events permanently lose the rest of
-the interval's enabled time.
+cmd_stat() also invokes bperf_cgroup__max_events() unconditionally, even
+when per-cgroup events are <=3D 128 or > 1024 where the probe cannot change
+whether BPF counters remain enabled.  Checking the compile-time bounds in
+cmd_stat() first so probing only runs in (128, 1024] (or attempting the
+iterator load directly in bperf_load_program() and falling back to legacy
+on failure) would avoid the extra BTF parses and verification pass.
 
-Even when the sibling is not state->ref_idx, val->running =3D=3D val->enabl=
-ed
-bypasses the early return below and writes ena_adj across all monitored
-ancestors on every switch, even though bperf_cgrp__store_counts() ignores
-ena_adj for pinned groups.
-
-> +	delta_cnt =3D val->counter - prev_val->counter;
-> +	delta_run =3D val->running - prev_val->running;
-> +
-> +	if (delta_run =3D=3D 0 && delta_cnt =3D=3D 0) {
-> +		/*
-> +		 * Inactive events skip cgrp_readings updates and inherit
-> +		 * cgrp_runtime.enabled. On coarse clocks where a tick fell
-> +		 * between ref_idx and idx on the previous pass, adjust ena_adj
-> +		 * once for an active never-multiplexed event whose enabled time
-> +		 * stayed unchanged so ena =3D=3D running remains exact.
-> +		 */
-> +		if (delta_ena_ev || !delta_ena || !val->enabled ||
-> +		    val->running !=3D val->enabled)
-> +			return;
-> +	}
-
-[Severity: Medium]
-Does checking val->running !=3D val->enabled here double-count coarse clock
-ticks for multiplexed events?
-
-If a coarse perf_clock() tick falls between ref_idx and an active
-multiplexed event idx on pass N, idx adds +tick to ena_adj.  On pass N+1
-before the next tick, ref_idx catches up with delta_ena =3D=3D tick while i=
-dx
-sees delta_ena_ev =3D=3D 0, delta_run =3D=3D 0, and delta_cnt =3D=3D 0.
-
-Because idx is multiplexed, val->running !=3D val->enabled triggers the ear=
-ly
-return without subtracting tick from ena_adj.  end_cgrp_runtime() still adds
-delta_ena to cgrp_runtime.enabled, double-counting the tick and spuriously
-upscaling counts.
+> diff --git a/tools/perf/util/bpf_skel/bperf_cgroup.h b/tools/perf/util/bp=
+f_skel/bperf_cgroup.h
+> index 1d2b1a8e133a3..37ef80a27037e 100644
+> --- a/tools/perf/util/bpf_skel/bperf_cgroup.h
+> +++ b/tools/perf/util/bpf_skel/bperf_cgroup.h
 
 [ ... ]
 
-> @@ -377,26 +502,78 @@ static __always_inline int bperf_cgroup_count(bool =
-allow_insert)
-
-[ ... ]
-
->  	for ( ; idx < BPERF_CGROUP__MAX_EVENTS; idx++) {
->  		barrier_var(idx);
->  		if (idx =3D=3D num_events)
->  			break;
-> +		if (idx =3D=3D ref_idx)
-> +			continue;
-> =20
-> -		bperf_process_event_legacy(state, base, idx);
-> +		bperf_process_event_legacy(state, base, idx, delta_ena);
->  	}
-> +
-> +	if (cgrp_cnt)
-> +		end_cgrp_runtime(state, cgrp_cnt, delta_ena, seqlock);
->  	return 0;
+> +/* max events per cgroup when bpf_iter_num_new is available */
+> +#define BPERF_CGROUP__MAX_EVENTS        1024
 
 [Severity: Medium]
-When state->ref_idx self-heals mid-pass, does passing the stale delta_ena
-value of 0 to end_cgrp_runtime() permanently drop that pass's enabled time?
+Does raising BPERF_CGROUP__MAX_EVENTS to 1024 inflate the per-CPU
+cpu_state map enough to cause overlapping per-CPU chunk allocations
+during startup?
 
-If the reference event fails bpf_perf_event_read_value() or stops advancing,
-delta_ena stays 0 and state->ref_ok is cleared.  In the loop,
-process_event_val() elects the first advancing event as state->ref_idx and
-updates its prev[idx].enabled without propagating delta_ena_ev back here.
+struct bperf_cpu_state embeds prev[BPERF_CGROUP__MAX_EVENTS] directly in
+the single-entry cpu_state PERCPU_ARRAY, growing its value_size 8x from
+3,128 to 24,632 bytes per possible CPU regardless of num_events or legacy
+mode.  At 24,632 bytes (more than half of the 32 KiB PCPU_MIN_UNIT_SIZE
+chunk on 4 KiB-page kernels), two live cpu_state maps cannot share a
+per-CPU chunk.
 
-end_cgrp_runtime() then adds 0 to cgrp_runtime.enabled, and the next switch
-starts from the already-advanced prev[ref_idx].enabled, permanently losing
-that interval's enabled time for cgrp_runtime and all inactive events.
+Because bperf_cgrp__probe_iter() loads the full skeleton right before
+bperf_load_program() loads test_skel (in !NDEBUG builds) and skel, and
+bpf_map_put() defers map freeing asynchronously via RCU or a workqueue,
+two or three cpu_state allocations overlap during startup.  On 256- to
+1024-CPU hosts this transiently reserves 16 to 96 MiB of per-CPU chunk
+space even for small event counts, risking per-CPU chunk pressure or
+memcg ENOMEM failures.  Storing prev[] in a separate PERCPU_ARRAY sized
+to num_events instead of embedding a fixed 1024-element array in
+cpu_state would avoid the unused per-CPU footprint.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214235301.2946=
-772-1-irogers@google.com?part=3D6
+772-1-irogers@google.com?part=3D8
