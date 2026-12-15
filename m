@@ -1,100 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797323707;
-	b=WyPcC2+hmdCUTZB54w/P4dhnCI15IaXi4dCcJSZbAJdQeGZ2A/240KnUgEF7BB4u3MIR
-	 7DYt3pb46JLJFfJ0ICkHOd9gDe/F/RJuawp3iLBsA22sPePQWAV5nsvT5+cmf7CaPLb/R
-	 NwvlXWHHq1iDsLJovIkxnvSY/Ty5/X4PBAU09F5WHX4t1zN7hVE52TDwVZmD99E+Agaq0
-	 KE2Y8yEOjmRpFXtaJs5Ba/Fd/9ZliAxNfe1pqx9v3mRagR2FeZMLIdxwmhvRiX5u8HNAu
-	 F8qc7i/HIF/Petb+m5wvat03pMG2KinwY3RDVRAsQYtwcBZJSFL4xSDSo4N1ZW0DAig==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797323707;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=kQ9PuOMmUob1h0c+8Y/TWdck3KHyBQPgo2X2dkOE5jo=;
-	b=o0I5Ka0Zz56r8k6cd5+VAKPOcPzuTYTg9CxSKknKCGoDUHhxqlD6jvay86HD3uRgLWYx
-	 KOh6QeQOuwuPr/wwMYiY6XITSBS3MAjqVItGzzQLrAcUefsNW3HsiT+zAcSdo/rcu3B/J
-	 NC6rLkcxRqfbYBQMLqD+0SiL3yHWaEmBNqGK0CKCUECbBbqLlMufIBaudkO9gESiRqj3z
-	 ajfPLH0v5cM9he/UhfCSaTB84/JXVIjHyTzwtnVk7Xd/lk90tICbWk0voEF/BuvAGaejx
-	 P/NRTaWMPibAsjQc+XSDzEK2Rgni5wCgus5rvyhYvQzb53hKQwmBG6moK6Kg/acbiVQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XtcqDVTi;
-	arc=fail smtp.remote-ip=209.85.128.169
-Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797324902;
+	b=g1Uj8eOXOrT9RLYnrUCqxbvnB2zQ8HSc7bihNDDsiGxYlNZx3ntqS5Sa75kT2+Im+bh6
+	 v4NO6ax5ywt4kGVoqNbg8HUVjw48p5szMN6Ob8W6YuIaGCfVtGQ0XoBmEC3Hpe0yjqVa7
+	 qloeyd0OeNCucM0+sP1d+jsEyr6dflEI7yReeTAzqlUt+vd72Uw5j4p/EXHIo0mdIcrXE
+	 uOED50cjeWNNvbVW+ANDHaVuEgwJwXXkxOvRiAOA02d41cEM3ijbz2EjC5+UEuLqQhP3e
+	 ZYUSp4+BLTVDGuc8YXp1eUylALT2uLMlndJHW0U68wgxPkgsAA7Rn3YpfLSCuHZ6+rA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324902;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:
+	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Y35j3teAxnmfSyA+25UEXyYCOb6l/I+JgQgjTJv6+J0=;
+	b=w3pcMI2LIz37xkNfdbOCaYeazk28j0VFKTc9wtNn7Ze3kpRE6baH19izzyxIhtLGmuGq
+	 PggHMi/NPhSFc9KOxxU09OwrYxuhjdRadkLBfW+uGFKsjvOvDnB4DA3U/u6JB3dNbbZur
+	 MJ5BswivTkUN5mXsI+CQ4Ln1Nldu0lVwv4ds41SOZzMW38Q2UhTF8tHZvHjrPdGDLU5Jl
+	 ep+j1HjGGJJnNypoZem7FKdZxa9s+rmFWQdu+jOgIBtXetqAtyYc7z9qiT+/JC89c8B8b
+	 Tp641zo+bDpIwJzaPR0jxnGMTpcU7yb3O970Woq70Qhe5xvu3Ht4BV69JdMHB3J/4ug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OCyaqjhW;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75B5C606A31D
-	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 08:35:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75B5C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E6D606A31D;
+	Tue, 15 Dec 2026 08:55:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60E6D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XtcqDVTi
-Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b4c685c751so4266447b3.1
-        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 00:35:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797323706; cv=none;
-        d=google.com; s=arc-20260327;
-        b=c6jbd4F+cUR6GpnMfBkvA6KxonF54gPkxbKVDD8mYkFjyfQs0+TNCNnCxkgtDvFFfF
-         yeknI7zqjAiECzvD5doApV28ru26s0Nahf2Vz7HAoIvQbxu9DiQVpFFpH45cL3pcOWW4
-         jfVflT/PDmcyfJlW0UrjWtw+j71a1SpQh0TzPMa4cQuzrpgTG6UWd9CFLu9wTWotjW33
-         SxcXFuPzG5kqqIcy7P9+xy4cV5mGJiaUBB/9AoK5UfcpV1Bee4ZPZ0TNIZP5zE0LD5Re
-         dxOo1j8EI+hw0bXmXvkwNvJuRVz2768UcA6UOZeja134CJUoTx0XyKzaYS3nksg/IErK
-         gDPg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=kQ9PuOMmUob1h0c+8Y/TWdck3KHyBQPgo2X2dkOE5jo=;
-        fh=kcPvEKMiBQxCejP8zGYzV6QanJnrZiMfBiELUbWjpxk=;
-        b=sbVUwW9UPxlcJuSjgqHpWO7Rju3SoU9KzgEkrCB/wcOPCAz/JorVXtl+CeARh9n8yb
-         C0A7DLCqX5OeL8aiimuDSIRK4TW1a5WUX3mltohC+Q946QC5qv40eRzOi2AgJcXAA+i9
-         oRm/FJHndcINcF0bpaY60gsTXDotNyB4bDIjjfJ8439IhfJs0+l33f97ywatAmYLDBNQ
-         l6r4gtRhkTCvE/RCbIwJrZcHIV+KvmPWS1bwKSTGflolw89ZoMjZKl6gM/KVQl1xSm8K
-         N9/hE7UoR4r36K7nrIr3+G/C27ApvyZHwYPFKe+Z51rLOf8DBnB015vtDAhurI73f6hy
-         Y4Ew==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797323706; x=1797928506; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kQ9PuOMmUob1h0c+8Y/TWdck3KHyBQPgo2X2dkOE5jo=;
-        b=XtcqDVTi3JHS0ztcCwsSOOiJpWSPHvi5jVioTzkT7MvpSH9k24IZT3a7TrNkxQVJl5
-         ShMN+mpHduYKNZZhDFOiGL6VdhaIb16Zx63WsQwGIqisInk00C92qbDHXw/ipDkDzIwU
-         E19Zj5LIBLNrW04nrkbA9wEF7s86F4EcvXyk/fnqxzl1x11lo4qmA86va9NNFk20viLj
-         WvZTwFxMS2jbsZrEykUlq2vqPPSQhidMutnHzPdbxWPS+Nj/8gGwNtiWPMqdWSkQ34/T
-         N8Zl4UIT9LXHcJ9bXnyj0NhAYrxY7OwPRuqB4Hb4DQXancGB1IkWU4WYjjHByrUrFPxd
-         y2eQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797323706; x=1797928506;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kQ9PuOMmUob1h0c+8Y/TWdck3KHyBQPgo2X2dkOE5jo=;
-        b=nvy7F6OIUOCAhv/0R8kKh87tdKgeiWtCYWW1xH3gzB0nLjlN6CjumZhYDUQg4394SH
-         Ot1A4ot0NJul+b75A6x7eVEvJ+huwUvNOf1Ea5CbeWU4lXbjfZgXkWzBEGM6jR50PlVf
-         bYETkUfpunqJ+yc6sYwfcMOqY5GjophOBToB0XctgMPQLwkcNBO5qD8XViM/LtOnwpUZ
-         8VDTWHyzqzKSaSZ1Wz68EnOU01lQK0JzcqjQ31o4gwssEaT8GIVtoxueuqJZ2+qKj62U
-         pU+gKeZsswpT31YvQqdMk5KYWDE9KIPtJFo6k6GBmB/v6eU2LJx7PbRutMqTE0GPPPhR
-         aH4A==
-X-Forwarded-Encrypted: i=1; AL+hErEI3UeApGu8Way4soDPOIKjB28APya93SeZhc0QoV9oT7+DZBcvnBZU/DoE2SpI2+DpvJsAWXTFmVALUI83nAJ9@vger.kernel.org
-X-Gm-Message-State: AB4q+uHHppFMzU6WtzZ0sBENEGV9u6b2VygwJ1hqhY6Yco9DyPrUNaTt
-	Z7YgcBAUXIVdZUKcvpYhqyhOziCzab5PG9txX+HIitiaeTOMYn3bld1A6xhwDMaDAkoySNUmqPh
-	n8FUY8AVt4qcrkYNbVaqdXplNeet9+QlntDj+
-X-Gm-Gg: AZFdTZcLtMeBvlAXq18VMAvnq4uHqoAPrVZz+rLakdw5APtqeGCgi4kxH5j4ZOx/vEe
-	hLpHCLiVc8bYU6sImZU/JzLgNICyw2JbIuUt8wA3UGCRTppZR+Mg7ChxgNSMsY9h4FRUzoub4iY
-	Nr19V+pzgQKt8SXE1FXmqQsJgUxljMv7alEFtOL+i3zxM2AE9GL4gxiO40ml78cmVF0p7lAZ3MK
-	Ies9yIWvGtm0jKEbpyqYAu2JJM8rep4263meOSjrVcRtadZMzFKd/Fu91SxzntfYA3Dr20Fl5re
-	igOkk0camQGGVcbC+bG7+tXuxRqaB6DNunAEb9H36G+hP3HonbaDXzTRQP/Xd2HWb28wKIb4SGB
-	QxVnyF8gOqUpEfOj7tQa3E0u30Oe0aiLmc+teeKpOoPgv/RShKper3qy1Iw==
-X-Received: by 2002:a05:690c:dc7:b0:8b3:47ec:b20a with SMTP id
- 00721157ae682-8b77767425emr43038427b3.43.1797323706510; Tue, 15 Dec 2026
- 00:35:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OCyaqjhW
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3UBdn1815579;
+	Tue, 15 Dec 2026 08:54:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=Y35j3t
+	eAxnmfSyA+25UEXyYCOb6l/I+JgQgjTJv6+J0=; b=OCyaqjhW05p5WznHc59tbh
+	FJVcb0pB7uwlQQafJFY4AZEuis5k8FcAGodReUgx4oKXUpsoXYW9DQMZlQZGje+a
+	SFAtaAwlJ+J01/ymwvkH3bgsXHb5590HMhmFzFZ5+xIfChuW1GP2d80RLcmZj6kQ
+	DAynhMtxSJ5IoMXBz9B8KqSzj2In94QgOYDo1MgaL110vnFxUtxBj9+8daLZMkUw
+	gREpabugN50S7knpu3fLtdDKhaquDahuVSw58Nv0gnQY33BPVZfSxCnVMdLTlhtF
+	4yexjyYVoP4qWVQnj+MxQBSk4E8aIMw7dsNLDnsQi6zWd+ksu0hAFEjLkysZ9lSg
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemecmp-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 08:54:20 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF86O3R1867331;
+	Tue, 15 Dec 2026 08:54:19 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhk9ygd53-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 08:54:19 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BF8sI5T8061364
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 08:54:18 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id F064F5805D;
+	Tue, 15 Dec 2026 08:54:17 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8F9215805A;
+	Tue, 15 Dec 2026 08:54:11 +0000 (GMT)
+Received: from [9.68.10.25] (unknown [9.68.10.25])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 08:54:11 +0000 (GMT)
+Message-ID: <cf578bf2-672f-4e60-93dd-a4b59343d1f4@linux.ibm.com>
+Date: Tue, 15 Dec 2026 09:54:10 +0100
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -104,55 +86,97 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAL57YxZDQFH4cuv+dRbWwN5rv9K-45XbaznSQTQd9xBZLP9Dew@mail.gmail.com>
- <CAL57YxZ5eVuKC6u0uRN96vx7Hr6Pa+2HgE2mLoj4H087ARoOEQ@mail.gmail.com>
- <axPJa1vWTn0MDFPd@google.com> <CAL57YxYkFtsW7adC3WSi5pfLz2FWmsHH4newpmdQ5O-=hwbB9Q@mail.gmail.com>
- <axkBxY4hKwrm6-TQ@google.com> <CAL57YxYsV+23Fw6vOZ+XXWv34z0c_pgqwGO4x4KD5V41Ma6KPQ@mail.gmail.com>
- <ax8pu90R-gKlIFhX@google.com>
-In-Reply-To: <ax8pu90R-gKlIFhX@google.com>
-From: Tabby <nyanpasu256@gmail.com>
-Date: Tue, 15 Dec 2026 00:34:54 -0800
-X-Gm-Features: Aa3M54rehtYx_-XQeo6xtFfy8tLhKIaWNeD-FbktTe8Ow7cUuqnKTG68A-2tSyE
-Message-ID: <CAL57Yxb=qgbNEGP=okBdcPa90eRu5aTeafzYvPQcZLXxV63EDQ@mail.gmail.com>
-Subject: Re: Fwd: Inaccurate unwinding/symbol resolution in `perf report/script`?
-To: Namhyung Kim <namhyung@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v4 06/15] x86: unwind_user: Support Minimal DWARF CFI
+ user unwinding
+To: Ian Rogers <irogers@google.com>, linux-kernel@vger.kernel.org,
+        linux-trace-kernel@vger.kernel.org, acme@kernel.org,
+        namhyung@kernel.org, dylanbhatch@google.com
+Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org,
+        mingo@redhat.com, tglx@kernel.org, bp@alien8.de,
+        dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
+        catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
+        linux-arm-kernel@lists.infradead.org, pjw@kernel.org,
+        palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+        linux-riscv@lists.infradead.org, hca@linux.ibm.com, gor@linux.ibm.com,
+        agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com,
+        linux-s390@vger.kernel.org, arnd@arndb.de, linux-arch@vger.kernel.org,
+        shuah@kernel.org, linux-kselftest@vger.kernel.org,
+        linux-perf-users@vger.kernel.org, wnliu@google.com
+References: <20261214233628.2800829-1-irogers@google.com>
+ <20261214233628.2800829-7-irogers@google.com>
+Content-Language: en-US
+From: Jens Remus <jremus@linux.ibm.com>
+Organization: IBM Deutschland Research & Development GmbH
+In-Reply-To: <20261214233628.2800829-7-irogers@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX176h9VeMTq6p
+ 6SaX1nj2+BK6vKukqJxDLBuhedDtkRiDzmzH6LFVscn0+91rQCdQReaCWmxDW6MTvSImssFG8b/
+ cTUyykJmiN/+6M5zX6OLtF/vqJ6MBJo=
+X-Proofpoint-GUID: anEmqS2gLnxjViRmX1wsqG1bCnS0zeth
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b21003c cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
+ a=1XWaLZrsAAAA:8 a=MqONNTMzmT78Hj8QwZMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: ho2K4tVbQemR2IcWsKBSbUPTNFEeHSDI
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX9KuJ2xog/++l
+ 1DehBwiktgnPsJk8zhjY7767A9EldOnvaTaEEA849wLFSmmR3WBV8Ve6fkD436obKxySYqTqJTt
+ i+lZlV+rDRXeGiX8wSKVkZN8xLsxifnzOQcaTbfasErgEQvERiCWhRlRIgPP3opaISPa76l4ADf
+ u/0/ADWsa9J2ZPrf2x0SueQ6BstRQFE9+OE4zgfaMZqhSvoiI+kvd6tJXKCI2bwZBHx16zTSp/d
+ AikBBmTwDqVbtX4eOQOlwncjaiptgDR6+YTiEkdw/Bjxeai7UwBmODRVQz7hr7jdU9rdQk5GW8x
+ 1ewGvrVyOOXMChJmscqFQbl7H2ULUjg2C3uqbKErG7QVwD1jRRFuna2ubkl53amEnPF/C8X9DZT
+ iNAD9f3WkxO2/2ySSHjay1fB59inNvDq7K6+HOn4GF5GSPCwKKhOSy4csboOKQPE/V2FN5lvUAh
+ 5lpV69z/wnXuK7ZFucg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150033
 
-On Sun, Dec 13, 2026 at 3:26=E2=80=AFPM Namhyung Kim <namhyung@kernel.org> =
-wrote:
-> > I just tried `samply import` and Firefox Profiler, took a closer look
-> > at the "Call Tree" tab instead of "Stack Chart", and found that Samply
-> > resolves not only symbols, but *filenames* (eg.
-> > `/usr/src/debug/ncurses/ncurses/ncurses/../ncurses/./base/lib_getch.c`,
-> > including the rather messy path operators). I'm not sure how it
-> > achieves this.
->
-> You can use `perf script -F +srcline`.
+Hi Ian,
 
-It seems to error out when not using `--call-graph dwarf`:
+just as small nit found running b4 shazam to apply your series.
 
-    Display of source line number requested but sample IP is not
-    selected. Hence, no address to lookup the source line number.
+On 12/15/2026 12:36 AM, Ian Rogers wrote:
+> Provide unwind_user_cfi_arch() in arch/x86/include/asm/unwind_user.h for
+> both 64-bit x86-64 (%rsp=7, %rbp=6, %rip=16) and 32-bit IA-32 compat
+> (%esp=4, %ebp=5, %eip=8) user tasks, select HAVE_UNWIND_USER_CFI on
+> X86_64, and implement unwind_user_cfi_plt_frame() in
+> arch/x86/kernel/stacktrace.c to recognize canonical 64-bit and 32-bit
+> .plt0, lazy .plt, CET/IBT .plt and .plt.sec, and .plt.got stubs lacking
+> linker-synthesized .eh_frame FDEs (e.g. ld.lld).
+> 
+> Signed-off-by: Ian Rogers <irogers@google.com>
 
-In DWARF mode it *works* but Firefox Profiler doesn't properly parse
-filenames in the script .txt file. Oh well.
+> diff --git a/arch/x86/kernel/stacktrace.c b/arch/x86/kernel/stacktrace.c
 
-> I think we can try the retaddr - 1 for inlining.  Can you please test
-> the below patch on top of the perf-tools-next?
->
-> Thanks,
-> Namhyung
+> +int unwind_user_cfi_plt_frame(struct unwind_user_state *state,
+> +			      unsigned long vma_start, unsigned long vma_end,
+> +			      struct unwind_user_frame *out_frame)
+> +{
+...
 
-It appears to fix the specific case of htop's false stack frames, but
-does not fix [unknown]. I do not know if it's generally correct. Also
-is `retaddr - 1` actually correct in cases of, say, {multi-byte
-function call instructions, fake stack frames below main with return
-address eg. exit+0, where exit-1 isn't the right function}? (Perhaps
-multi-byte call instruction tearing is acceptable if you just aim to
-be within *range* of a function, not at a legal instruction.)
+> +	return 0;
+> +}
+> +#endif /* CONFIG_UNWIND_USER && CONFIG_HAVE_UNWIND_USER_CFI */
+> +
 
-Not sure how Samply and friends unwind the stack in this case.
+Nit: Move the tailing empty line before the #endif.
+
+Regards,
+Jens
+-- 
+Jens Remus
+Linux on Z Development (D3303)
+jremus@de.ibm.com / jremus@linux.ibm.com
+
+IBM Deutschland Research & Development GmbH; Vorsitzender des Aufsichtsrats: Wolfgang Wendt; Geschäftsführung: David Faller; Sitz der Gesellschaft: Ehningen; Registergericht: Amtsgericht Stuttgart, HRB 243294
+IBM Data Privacy Statement: https://www.ibm.com/privacy/
+
