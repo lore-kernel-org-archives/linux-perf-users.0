@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797364045;
-	b=4onuOxg+4eH9Oa7CkrqxCR8B+LhjiamCOPUGdRqMc54F3paZ7uwyXGmStE0KiX+PC0Ts
-	 Cch809Kn6K9A155GFylEwSImCFruYsUdN/3MVwDxHOga7RbFd6o3ZZDzQDtKeUjP6TVSC
-	 AdZtolmWTFwYJaR5e5JSC4n/QcIXPCdLgDuSPZWU0hJbWU80aE8mCJ9OmaGpi070n6Wxe
-	 50gLr2N+sJ4f8xVHvf0V0ewC6+zXEgPfxKvisDPdbvJF+fTIdSNo++zUg4C4hWJaINyvi
-	 UH4fUO/dWyUWPIbwdStuONgW/K9t/s5x85ss16vOn3uA/FqMFvmdfoVIepK2H64bqxA==
+	b=egpd//H9xffuKGYfmBm+ARUQ75TP/vQhCmwVJ0JEllGtfBfjfZwWuYOJOKOvlfBMtevl
+	 Npl8Q2+5gq+TBiCPMrst522mJ+8IJxBKzG2ZZ/1gDPDUWkXamW8aXm49UYXDl7efx3R9m
+	 dqmMpRNuz90gY77C824J6lV/2gGhgwStV58JoTqGm/ypF5EF+8dINEmYboG7w231isTOo
+	 /D35Wh7x+VD5KWyRsWxZ1Y5bXnTrKifWfP4t/2QQaOHekzCaJVhGxFPH4jNuMsGmc/Kti
+	 Ri60InlPoKcfboG+4kvtOSkdUTR01k6+swOwvAY8n7wH/JGj+F0iSk9Lth6bJPZBBHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797364045;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,52 +13,52 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=7nzwAo0qldrYt1CoLkO2k+BEoWP5Fm8Wz3D08IKHbls=;
-	b=UuXhHKXrxJExFOS4aeWbwzqoYHpLZavuMQs5fFc+alRotihy7/wcQaOYejliuC/uHgxi
-	 qh/D7JBWw9XeRATHZ4nZVA8OdBY7rQRwF5Xw5qpzgM682EuMfqDYIuouC3HSjJCTGyNhp
-	 q5IfSM8dQMsYNwlomI720sgN3tnBjpItpEfFaYk0sLkJ7NCUIiaXiCzjlLRwUFsApr/Ds
-	 SrAEMQyb6YJjcPPEYgeV43U6gjK8L4Iycfy82usp+vh+cP3SEUqquEI3z6DlUQletLs7n
-	 nyr+b2L1sWTA4vL6QMfdQpgBFpMayon86v/u7guF9RyISiJX/CVBw8kOnLBsc3Y5e2Q==
+	bh=QKLnNhFVsYNfdtzDn99u7mT9/85r/lzdz4GQdYqZPLI=;
+	b=zqlL+jYBwv9lwyGGcyi/hN4JiqI8GzDpmr7c+gE3nyp/dlevclMgmJjIdOeVU9chLVWv
+	 ae0pgdzX2OUgrYPtkgh+uHu2oQIVGwaJBAXUFej/nWN5KwgeiZGf85sU14tEkkaus4vcT
+	 2ccCvKNn+PWZsC8aq70iHUuQUsOBK2PTGRysEdeznQHQXlD7GBAgTi22tMWgULAFZD0iD
+	 XMUPAnxdybB2emk3MKsWj7btd9eYr+q1bdIhAqHGL8nIdDFneQ4DtU8np8/4SaOc6VgRn
+	 4HLi1tmPMYYRHzyaodBmFyfcun8UfWZc5FqEop5PFKuAeSMcGuiPaMFoPU9uvql15Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="jg+PBB/Q";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g7JAOrve;
 	arc=none smtp.remote-ip=192.198.163.6
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD241606A33C;
-	Tue, 15 Dec 2026 19:47:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD241606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3501E606A688;
+	Tue, 15 Dec 2026 19:47:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3501E606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jg+PBB/Q
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g7JAOrve
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797364045; x=1828900045;
+  t=1797364046; x=1828900046;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=DMZTdxASCL0cIaU3Cvs4J7IeTt3zAZBDDPeVOKmt/28=;
-  b=jg+PBB/Qd/xSfmAzAMkZDDjH871S/rdnwg5H1n9XBJu1VueAM2Ib9W1a
-   g82B7rTytMQNxiFC25nVhAN0/B3wiBnh/6hZIbhIJKS1y/tkYA/O52EOu
-   /qSwTYTRfpspOAUL75u6L8g+sVqJe6iXxuR5Y4JnFydqKbSW9A/2pLQnn
-   sjICAF/3E5nRU+HgKM4bQeAwhesfEHBAWVDkIeVqIhodUvx5tfXD94uUc
-   RrLHKbdlJYYnYEr7GFkr1ZxuWRkwUEzcSbb9pD1mP1zG6O31Csn78XjeM
-   ZbXGYXKd+lEkTcFaMnMn1Mzq/gnQ2Yj2AukSt2wEEryjz/ce4HGEZFT44
-   g==;
-X-CSE-ConnectionGUID: 7GM7f0KTSR+OreRgfR2ApA==
-X-CSE-MsgGUID: ZQCx0fZ/SqyGDiFrqaSzAQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="144209"
+  bh=qyuDvEs6Pggjo44BUigS+1LdamuEcAumiz9iBc9Sfw8=;
+  b=g7JAOrveHJlw3Bgfi0ovn4YPZeyiKvRnmXlJ+zovf7hJOX6dSOyf23gM
+   YuF6H0AyfOt1e0RaPMotLhF+g84Sz4WUP6PxDaDwG1G6C73VChzOnPns2
+   aSO/0TX+GXlb806aQgzeCW2YRRZ8f5p14CG6wtPbX1aKWta1U4J5LOzj+
+   x++k+xAu8LsoJggRCfNQrnAXKcivTjRK4mjkFNbo/z1YVWQLhSn0QK6CG
+   tQMnVV2h7Wh5p82i1/9w+d8SHDNAHGCQ74ri7HEYcqn6qzg8ReW+sknnT
+   OMa2zmG4eJRwzloKpfT8EGw6DXYtA7eBlXpdKUX6rYH4fmVWGrwPOYV8M
+   Q==;
+X-CSE-ConnectionGUID: Yhp4r7OeRWSYp6PQZSOvSg==
+X-CSE-MsgGUID: 5QgnydloQYuSHsfzzvaY3w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="144213"
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="144209"
+   d="scan'208";a="144213"
 Received: from orviesa006.jf.intel.com ([10.64.159.146])
   by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 11:47:22 -0800
-X-CSE-ConnectionGUID: UGZUl5y4T2GYEsr+qh6e7g==
-X-CSE-MsgGUID: BJpwfruYTGCdzFoy+sk2kQ==
+X-CSE-ConnectionGUID: l61vWtWWQGWY1gNN3oJydg==
+X-CSE-MsgGUID: KROwNhb8SlCHaAEDgVtwwg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="17056761"
+   d="scan'208";a="17056765"
 Received: from 9cc2c43eec6b.jf.intel.com ([10.54.77.29])
   by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 11:47:21 -0800
 From: Zide Chen <zide.chen@intel.com>
@@ -76,9 +76,9 @@ Cc: Chun-Tse Shao <ctshao@google.com>,
 	linux-perf-users@vger.kernel.org,
 	Dapeng Mi <dapeng1.mi@linux.intel.com>,
 	Zide Chen <zide.chen@intel.com>
-Subject: [PATCH v2 05/14] perf/x86/intel/uncore: Fix DMR MMIO counter control stride
-Date: Tue, 15 Dec 2026 12:35:14 -0700
-Message-ID: <20261215193523.985078-6-zide.chen@intel.com>
+Subject: [PATCH v2 06/14] perf/x86/intel/uncore: Drop spr_uncore_mmio_ops for generic MMIO
+Date: Tue, 15 Dec 2026 12:35:15 -0700
+Message-ID: <20261215193523.985078-7-zide.chen@intel.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215193523.985078-1-zide.chen@intel.com>
 References: <20261215193523.985078-1-zide.chen@intel.com>
@@ -93,61 +93,114 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Unlike Sapphire Rapids and Granite Rapids, where MMIO counter control
-registers are a mix of 32-bit (4-byte stride, e.g. IMC) and 64-bit
-(8-byte stride, e.g. CXL) layouts, all Diamond Rapids MMIO uncore units
-use 64-bit counter control registers spaced 8 bytes apart.
+Under the discovery PMON architecture, programmable counters count as
+long as the box is unfrozen via the box control register and a valid
+event encoding is programmed.
 
-Because DMR MMIO types do not set ctl_offs8, uncore_pci_event_ctl()
-addresses counter control registers with a 4-byte stride instead of 8.
-As a result, counter 1's configuration is written to the upper 32 bits
-of counter 0's control register, leaving counter 1 unprogrammed and
-corrupting counter 0.
+However, fixed counters have no event select or unit mask fields, and
+require the enable bit (GENERIC_PMON_CTL_EN, bit 22) to be set to
+start counting.
 
-Rather than defining dozens of static intel_uncore_type structures
-solely to set .ctl_offs8 = 1, introduce uncore_types_set_ctl_offs8()
-to set the flag across an uncore type array.
+Move fixed counter handling into intel_generic_uncore_mmio_enable_event(),
+making spr_uncore_mmio_enable_event() and spr_uncore_mmio_ops redundant.
+Because GENERIC_PMON_CTL_EN is the same bit (bit 22) as SNBEP_PMON_CTL_EN,
+IMC types behave exactly as before. Drop spr_uncore_mmio_ops and let IMC
+types inherit generic MMIO ops from discovery.
 
-Fixes: 6daf2c35b835 ("perf/x86/intel/uncore: Add IMH PMON support for Diamond Rapids")
-Fixes: 66e2075426f3 ("perf/x86/intel/uncore: Add CBB PMON support for Diamond Rapids")
+No functional change intended.
+
 Signed-off-by: Zide Chen <zide.chen@intel.com>
 Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 ---
 v2:
 - Collected Reviewed-by tag from Dapeng Mi.
 ---
- arch/x86/events/intel/uncore_snbep.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ arch/x86/events/intel/uncore_discovery.c |  5 +++++
+ arch/x86/events/intel/uncore_discovery.h |  1 +
+ arch/x86/events/intel/uncore_snbep.c     | 28 +-----------------------
+ 3 files changed, 7 insertions(+), 27 deletions(-)
 
+diff --git a/arch/x86/events/intel/uncore_discovery.c b/arch/x86/events/intel/uncore_discovery.c
+index 93f5519dc676..438776487d93 100644
+--- a/arch/x86/events/intel/uncore_discovery.c
++++ b/arch/x86/events/intel/uncore_discovery.c
+@@ -703,6 +703,11 @@ void intel_generic_uncore_mmio_enable_event(struct intel_uncore_box *box,
+ 	if (!box->io_addr)
+ 		return;
+ 
++	if (uncore_pmc_fixed(hwc->idx)) {
++		writel(GENERIC_PMON_CTL_EN, box->io_addr + hwc->config_base);
++		return;
++	}
++
+ 	writel(hwc->config, box->io_addr + hwc->config_base);
+ }
+ 
+diff --git a/arch/x86/events/intel/uncore_discovery.h b/arch/x86/events/intel/uncore_discovery.h
+index cececf6ecdc5..b5d55393c1d2 100644
+--- a/arch/x86/events/intel/uncore_discovery.h
++++ b/arch/x86/events/intel/uncore_discovery.h
+@@ -50,6 +50,7 @@
+ #define GENERIC_PMON_CTL_EV_SEL_MASK	0x000000ff
+ #define GENERIC_PMON_CTL_UMASK_MASK	0x0000ff00
+ #define GENERIC_PMON_CTL_EDGE_DET	(1 << 18)
++#define GENERIC_PMON_CTL_EN		(1 << 22)
+ #define GENERIC_PMON_CTL_INVERT		(1 << 23)
+ #define GENERIC_PMON_CTL_TRESH_MASK	0xff000000
+ #define GENERIC_PMON_RAW_EVENT_MASK	(GENERIC_PMON_CTL_EV_SEL_MASK | \
 diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
-index 755876b0dbbd..c543228db841 100644
+index c543228db841..48ee74bc27ec 100644
 --- a/arch/x86/events/intel/uncore_snbep.c
 +++ b/arch/x86/events/intel/uncore_snbep.c
-@@ -7071,6 +7071,15 @@ int dmr_uncore_pci_init(void)
- 	return 0;
- }
+@@ -5918,30 +5918,6 @@ static struct intel_uncore_type spr_uncore_pcu = {
+ 	.attr_update		= uncore_alias_groups,
+ };
  
-+static void uncore_types_set_ctl_offs8(struct intel_uncore_type **types)
-+{
-+	if (!types)
-+		return;
-+
-+	for (; *types; types++)
-+		(*types)->ctl_offs8 = 1;
-+}
-+
- void dmr_uncore_mmio_init(void)
- {
- 	uncore_mmio_uncores = uncore_get_uncores(UNCORE_ACCESS_MMIO,
-@@ -7079,6 +7088,8 @@ void dmr_uncore_mmio_init(void)
- 						UNCORE_DMR_NUM_UNCORE_TYPES,
- 						dmr_uncores);
+-static void spr_uncore_mmio_enable_event(struct intel_uncore_box *box,
+-					 struct perf_event *event)
+-{
+-	struct hw_perf_event *hwc = &event->hw;
+-
+-	if (!box->io_addr)
+-		return;
+-
+-	if (uncore_pmc_fixed(hwc->idx))
+-		writel(SNBEP_PMON_CTL_EN, box->io_addr + hwc->config_base);
+-	else
+-		writel(hwc->config, box->io_addr + hwc->config_base);
+-}
+-
+-static struct intel_uncore_ops spr_uncore_mmio_ops = {
+-	.init_box		= intel_generic_uncore_mmio_init_box,
+-	.exit_box		= uncore_mmio_exit_box,
+-	.disable_box		= intel_generic_uncore_mmio_disable_box,
+-	.enable_box		= intel_generic_uncore_mmio_enable_box,
+-	.disable_event		= intel_generic_uncore_mmio_disable_event,
+-	.enable_event		= spr_uncore_mmio_enable_event,
+-	.read_counter		= uncore_mmio_read_counter,
+-};
+-
+ static struct uncore_event_desc spr_uncore_imc_events[] = {
+ 	INTEL_UNCORE_EVENT_DESC(clockticks,      "event=0x01,umask=0x00"),
+ 	INTEL_UNCORE_EVENT_DESC(cas_count_read,  "event=0x05,umask=0xcf"),
+@@ -5954,8 +5930,7 @@ static struct uncore_event_desc spr_uncore_imc_events[] = {
+ };
  
-+	uncore_types_set_ctl_offs8(uncore_mmio_uncores);
-+
- 	dmr_uncore_iio_free_running.num_boxes =
- 		uncore_type_max_boxes(uncore_mmio_uncores, UNCORE_DMR_ITC);
- }
+ #define SPR_UNCORE_MMIO_COMMON_FORMAT()				\
+-	SPR_UNCORE_COMMON_FORMAT(),				\
+-	.ops			= &spr_uncore_mmio_ops
++	SPR_UNCORE_COMMON_FORMAT()
+ 
+ static struct intel_uncore_type spr_uncore_imc = {
+ 	SPR_UNCORE_MMIO_COMMON_FORMAT(),
+@@ -6719,7 +6694,6 @@ static struct intel_uncore_type dmr_uncore_imc = {
+ 	.fixed_ctr_bits		= 48,
+ 	.fixed_ctr		= DMR_IMC_PMON_FIXED_CTR,
+ 	.fixed_ctl		= DMR_IMC_PMON_FIXED_CTL,
+-	.ops			= &spr_uncore_mmio_ops,
+ 	.format_group		= &dmr_imc_uncore_format_group,
+ 	.attr_update		= uncore_alias_groups,
+ };
 -- 
 2.56.1
 
