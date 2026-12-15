@@ -1,57 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797367498;
-	b=Y0TddglaDVqPY3ezbMGXT5UB0ssxJ0qyvcMsZ4JKW9vyfUpP7+WGsbqRbRxm6LqnyKnP
-	 S/37we93wYngJJOjt+UvHVc6QD33Ux9DAZXSuzRxzS5FXOMd68EvWZggFpwlDa0Or8VB0
-	 BLt3lxEtkb9Z1hAI1rmubxUwa0Reoh6sctSYXyyXLmSzRpho3L+cvVBe6t7T+g0psN2IF
-	 fwA925rCO8yYiLijksDAj1tB3O6uMm07m9HZW4Fwy35sw253Q0rRKhVKhy6eHHu7/mj+1
-	 PYjlaMHNapqMdK3BxQoA3AbBTY1mx7eBkKIvH2BBFt/atJwrlykN68jC9FGZbD9ZoYg==
+	t=1797367823;
+	b=gJAiwhr5vtXrvr9xfp7rHlrwcOxqF88myWa4pEe5VzSRSzPQR8aAoWWKhEQQpcAbSGOb
+	 wOLfbJ2MUecbUwVXAOseS0mCsRkIBU5elZh/p7lNg5oBl7lr/GikKSchrewLpgJziM7aX
+	 lM7KRrPFAOkk3s1EU73JV+wwt3i9GXYwBJDld23QbI+eOYDZGpVh+iuzPzuqjZREhv5eU
+	 V5CkvX8wJ24WpTVO64Nbek/KTs8wCvM96mkbx7BczrmTPGNNEtYhYAcGEmCPgGODGNwLC
+	 OQsnRqqh5jGRicfg5fVSDidouYNIxxic0b0LbDojT7hMocUa7s15Ghc8jAvQ3Ct+sCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797367498;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=yyvi5WURrzPdvFjgtu3rSxPEab7BGzAc4SAB7ttJagA=;
-	b=I7jvpFh2wMLI/A8UgVTZ89XOPadN62jnYTdhdWRCXY1baoNecaOG2+P9iHd0pjkZqFdq
-	 4Yz3ZdaNH0IqSRnfl8zgKX9nMcvsYkkYRlcgHgDPRHEu1MtNtYdUcunU5qaz/5GE59/pV
-	 FLjBGASmE9j1uj9Fji3kZ9wWXstlw8dKaLhHfwI3Hl2illfWkYoiBk46gvItieH9gx627
-	 yFHbmroKp1M7mDXqPSoR1ohgnzuj7WflXlY1tyyPSqFdDDNufNA8d1Y2OndBl+m2IPXMs
-	 vJyBBCCond99c2Ut2OlG7W96EvR0wkbT+cYDuxZ46/XmvWG8hKCJ7M8RJST8dRFUwwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797367823;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=cIYKm2mFOhv5ZVQ6P6BHxBbNwUBm46cGPUMnDM+u7O0=;
+	b=trMXnXd3Bj8ywtpDx64Sftlta/JofzlEBPuGWzx3m0nMT7viObBY/e8nbRcGNeFSj3G0
+	 nI1zenpw26zK1TF8rCjzLqdTP6QOv9P3LnPEXntU43ULMyWbfRELPLCwpu0BZKUg1a+Zr
+	 2StLw3U/TamW8WwOwsQ/I4DkTnus6Vk4BVjddHBSHhOBF+9M2ysdE7RkFEPO2p4aURxY5
+	 AIRmbzZw7xrfem9mJhr0GXEUekXR03trECdww61bFOAGXLdkM+/KY9KzavjYsxBG2tVZx
+	 FtsSEE9i/zU+/jlKG+7Fv8Hd6/ISZUrws6eqlRP8f2yXJm4EzprUEIhDFMWW2W2oZdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eb+ts+Ur;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=x3R29KLv;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69F40606A31D
-	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 20:44:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 162C3606A31F;
+	Tue, 15 Dec 2026 20:50:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 162C3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eb+ts+Ur
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44B4A1F00936;
-	Tue, 15 Dec 2026 20:44:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797367497;
-	bh=yyvi5WURrzPdvFjgtu3rSxPEab7BGzAc4SAB7ttJagA=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=eb+ts+UrIMR18Ct5Ie9M7hLIpN5JZfExBIPQHfamc6BY2CHcgDXaRr0oohyouURj3
-	 06x0J1eiAkP5S6V55RUdjVcLkJNNdqvfsGJq7T6cuU2hBFXRz2keJo89PMCfyn4jkW
-	 5UX8oSi3/qtAi72Mss8mszmjOObq6IjE05fPG6HITvqw/M7FITuTeym1OyZFy0FOeB
-	 SYj2Sy6RmGdoRJBx1pm+BYBjpsH1gIwH80v/Nz2e5HWsjAzJ91wZOdiqZnPNbHRVor
-	 aREMzV7VqGxnpVLgunWGlt/YUc7ExynsX2ZcvP0Qys2WMov/u/SoTVfhH0qtPlU0jO
-	 +hl3TWpAirssg==
-Message-ID: <sashiko-outbox-271445@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v25 1/3] perf evsel: Handle a group leader without a
- descriptor
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "TAKANO Mitsuhiro" <takano32@gmail.com>, linux-perf-users@vger.kernel.org
-In-Reply-To: <20261215202753.1520091-2-takano32@gmail.com>
-References: <20261215160512.1227308-1-takano32@gmail.com>
- <20261215202753.1520091-1-takano32@gmail.com>
- <20261215202753.1520091-2-takano32@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=x3R29KLv
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jpq1c4WnCz8vpW;
+	Tue, 15 Dec 2026 21:50:12 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797367812;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=cIYKm2mFOhv5ZVQ6P6BHxBbNwUBm46cGPUMnDM+u7O0=;
+	b=x3R29KLv1WMB/Hy3r2UeBV86OIuabGIOfu1BfAUisvZ8EUYxFEuI6F0+0R5qrq9fhBO2/x
+	9Gig0vnILWTuPMCLZ+dYOlG3qP/w1pJsyLJFeH+h/N4oNwoK86lgGKBuPC3m2mfOgyfa7S
+	TgPe6JJW+Oaq+C8MPOicPKWzjHMBVBmQT6jRoi295U8vWHW6242NJhEIdnBFsmv3q2QQ9O
+	s4DTLboUQ2wnL/hc9psgC6T9asqN9fbLqugXhBEqf34pk83q35ynAWzcLpHqXgEeOBJZf9
+	tsm6dMqe+d4C46NJA0BVorWTOQKyXbM42Ri85fJ42DHqiYm04oBLioBeneO1fA==
+From: Oancea Catalin <john3@mailbox.org>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Kan Liang <kan.liang@linux.intel.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ravi Bangoria <ravi.bangoria@amd.com>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>
+Subject: Re: [PATCH v7 2/4] perf/core: Throttle a group from an irq_work
+Date: Tue, 15 Dec 2026 22:50:09 +0200
+Message-ID: <20261215205009.53978-1-john3@mailbox.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215090629.GW2668804@noisy.programming.kicks-ass.net>
+References: <20261215064712.2176-1-john3@mailbox.org> <20261215064712.2176-3-john3@mailbox.org> <20261215090629.GW2668804@noisy.programming.kicks-ass.net>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,162 +82,54 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 20:44:56 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: 69a14e35793733a363b
+X-MBO-RS-META: 8768bqn4ksy58k393nc8kmm4qxum3opu
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] perf: early return on NULL core.fd skips group-member
-  enable/disable
-- [Low] perf: missing Fixes trailer for commit 0b18bced5444 in
-  enable/disable fix
-- [Low] perf: get_group_fd() errno contract overwritten on OOM or
-  clobbered by pr_debug
---
+On Tue, Dec 15, 2026 at 10:06:29AM +0100, Peter Zijlstra wrote:
+> I do not understand. perf_install_in_context() must use IPI if the
+> context is active. If the context is not active __perf_pending_disable()
+> will see cpu<0 and not do anything, since event_switch_out() has done.
 
-commit 2420accc18e2228fad5baeb998084de5681be33b
-Author: TAKANO Mitsuhiro <takano32@gmail.com>
+It does for an enabled event. But an event that is opened disabled takes
+the shortcut from db0503e4f675 and never gets that far:
 
-> perf evsel: Handle a group leader without a descriptor
->
-> get_group_fd() required the leader to be already open and asserted
-> BUG_ON(!leader->core.fd).  A tool event keeps at most a procfs
-> descriptor, hwmon keeps a sysfs one and drm keeps none, and a
-> retire-latency event keeps none either: none of them is opened with
-> perf_event_open(), so such a leader has no group fd to hand to the
-> members.
->
-> Return -2 with errno set to EINVAL for a leader perf does not
-> open, and for a leader whose descriptor array is NULL, as the open loop
-> does for a leader that was skipped.  Keep the errno of a leader that was
-> skipped: a strong group whose leader failed with EACCES has to keep
-> reporting the perf_event_paranoid diagnostic, and a weak group whose
-> leader was skipped is not split by an open that never ran.
->
-> evsel__enable*() and evsel__disable*() walk the members of a mixed PMU
-> group in userspace.  A member that was never opened, or whose open
-> failed and freed its descriptor array, has nothing to enable or disable.
-> Return early for a non-tool event without a descriptor array in these
-> four functions, so the check covers leaders and members alike instead
-> of repeating it in each member loop.
->
-> Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
+	if (__perf_effective_state(event) == PERF_EVENT_STATE_OFF &&
+	    ctx->nr_events && !is_cgroup_event(event)) {
+		raw_spin_lock_irq(&ctx->lock);
+		...
+		add_event_to_ctx(event, ctx);
 
-[Severity: Low]
-This fixes the NULL core.fd dereference in the mixed-PMU group member
-walks introduced by commit 0b18bced5444 ("perf tool_pmu: Make tool PMU
-events respect enable/disable").  Should this include:
+Nothing there looks at ctx->is_active, so the new sibling is linked into
+a group which is active on another CPU, under ctx->lock and without an
+IPI.
 
-  Fixes: 0b18bced5444 ("perf tool_pmu: Make tool PMU events respect enable/=
-disable")
+I didn't want to trust my reading of it, so I counted with kprobes on
+09a36f3815fa (7.4-rc6+) in a KVM guest with two vCPUs. One task spins on
+CPU 0 with a group of two cycles events, and a thread on CPU 1 keeps
+opening a disabled sibling in that group and closing it again. After 20
+seconds:
 
-> diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
-> index d060fca8090f6..0837c627ecc15 100644
-> --- a/tools/perf/util/evsel.c
-> +++ b/tools/perf/util/evsel.c
-> @@ -1906,6 +1906,8 @@ int evsel__enable_cpu(struct evsel *evsel, int cpu_=
-map_idx)
-> =20
->  	if (evsel__is_tool(evsel))
->  		err =3D evsel__tool_pmu_enable_cpu(evsel, cpu_map_idx);
-> +	else if (!evsel->core.fd)
-> +		return 0;
->  	else
->  		err =3D perf_evsel__enable_cpu(&evsel->core, cpu_map_idx);
-> =20
-> @@ -1936,6 +1938,11 @@ int evsel__enable(struct evsel *evsel)
->  {
->  	int err;
-> =20
-> +	if (!evsel__is_tool(evsel) && !evsel->core.fd) {
-> +		evsel->disabled =3D false;
-> +		return 0;
-> +	}
-> +
->  	if (evsel__is_tool(evsel))
->  		err =3D evsel__tool_pmu_enable(evsel);
->  	else
-> @@ -1976,6 +1983,8 @@ int evsel__disable_cpu(struct evsel *evsel, int cpu=
-_map_idx)
-> =20
->  	if (evsel__is_tool(evsel))
->  		err =3D evsel__tool_pmu_disable_cpu(evsel, cpu_map_idx);
-> +	else if (!evsel->core.fd)
-> +		return 0;
->  	else
->  		err =3D perf_evsel__disable_cpu(&evsel->core, cpu_map_idx);
-> =20
-> @@ -2005,6 +2014,11 @@ int evsel__disable(struct evsel *evsel)
->  {
->  	int err;
-> =20
-> +	if (!evsel__is_tool(evsel) && !evsel->core.fd) {
-> +		evsel->disabled =3D true;
-> +		return 0;
-> +	}
-> +
->  	if (evsel__is_tool(evsel))
->  		err =3D evsel__tool_pmu_disable(evsel);
->  	else
+  perf_group_attach() on CPU 1               477124
+    with ctx->is_active set                  474648
+  __perf_install_in_context()                     1
+  __perf_remove_from_context() on CPU 0      474670
 
-[Severity: Medium]
-Does returning early here skip the group-member enable/disable loops
-when evsel is a group leader with a NULL core.fd?
+The one __perf_install_in_context() is the first event of the context.
+So the close comes over by IPI and the open doesn't.
 
-In all four functions, the for_each_group_member() walk and
-member->disabled updates run after the leader.  A non-tool leader like
-a retire-latency event in {instructions:R, duration_time} has a NULL
-core.fd with open tool members, leaving them un-enabled or un-disabled.
+That's all the lock in the irq_work is there for. I should say that I
+have no test which makes the walk go wrong without it, and the group
+walks we already do from NMI are no better off today. If you'd rather
+not have the lock there, I'll take it out again.
 
-Setting err =3D 0 instead of returning early would skip the libperf ioctl
-on the NULL-fd event while still running the member loop for leaders.
+> This feels like superfluous state. There are a ton of bits available in
+> the new throttled word, and it is trivial to set bits on the leader if
+> that is so required.
 
-> @@ -2371,10 +2385,33 @@ static int get_group_fd(struct evsel *evsel, int =
-cpu_map_idx, int thread)
->  		return -1;
-> =20
->  	/*
-> -	 * Leader must be already processed/open,
-> -	 * if not it's a bug.
-> +	 * Leader must already be processed/open, unless it is one of the
-> +	 * events perf reads itself: a tool event keeps a procfs descriptor
-> +	 * or none, and a retire-latency event keeps none.  Both are refused
-> +	 * below rather than treated as a bug.
-> +	 */
-> +	if (evsel__is_non_perf_event_open_pmu(leader)) {
-> +		/*
-> +		 * A tool event has no perf_event_open() descriptor, or has
-> +		 * only a procfs one (user_time, system_time); hwmon keeps a
-> +		 * sysfs one and drm keeps none.  None of them can be a group
-> +		 * fd for the members.  builtin-stat.c decides on the weak
-> +		 * group split from errno.
-> +		 */
-> +		errno =3D EINVAL;
-> +		return -2;
-> +	}
-> +	/*
-> +	 * A leader that was never opened, or whose open freed its
-> +	 * descriptor, has no group fd to hand out.  A retire-latency
-> +	 * leader is read by the TPEBS reader rather than opened, and a
-> +	 * weak group keeps it, so report it the way the open loop
-> +	 * expects instead of reading the NULL array.
->  	 */
-> -	BUG_ON(!leader->core.fd);
-> +	if (!leader->core.fd) {
-> +		errno =3D EINVAL;
-> +		return -2;
-> +	}
+Yes, that's nicer. I'll make it a bit in the leader's hw.throttled for
+v8 and the field goes away.
 
-[Severity: Low]
-Can setting errno =3D EINVAL for any NULL leader->core.fd mask an earlier
-failure from __evsel__prepare_open()?  If a regular leader fails before
-perf_evsel__alloc_fd() with ENOMEM, overwriting errno with EINVAL loses
-the OOM error and triggers weak-group splitting.
-
-Also, evsel__open_cpu() calls pr_debug() on group_fd =3D=3D -2 before
-out_close saves old_errno =3D errno, and veprintf() does not preserve
-errno across fprintf_time() and vfprintf(), so verbose logging (such as
-with --debug-file) can clobber errno before callers check it.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215202753.1520=
-091-1-takano32@gmail.com?part=3D1
+Thanks for looking at this,
+Catalin
