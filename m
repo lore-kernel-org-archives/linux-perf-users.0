@@ -1,117 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797333653;
-	b=G7Vz8yED752n/jJe7Th7TdrM0ftuhYXAapw3AgTgpfUs2N+WKNtNAlzPVFjP/TTf23vt
-	 yIhwGSJVbYY7pS39jiX295lwvDvGAm4b8OMQpc8teryJ7Msc2PU6vewHdG9WGKPN2KTFR
-	 DQI9M+6r6pZjLayDeArSKWo2wGhIJI0GN/S2m8xst7o02eZV4jtlA81qDy1GDxfbWa/0G
-	 23Pk1G4wbXdXlJjh9BX3AT6USYhoLlgUq2mfawtN4kR0coP8O2bo23e25Z1rdRp7hIvkv
-	 uGjrbELPorxDwjVQH0XYn3u9fHw7V8Ufrem2Lsis58SGYG9dx+nvcfxhMnrsJOrYqvw==
+	t=1797334491;
+	b=sweLTPV7FNzSdJ6Ig0ZCyL1Os+X2b/lPvfCgUiLJfLZvlCbipVkhX7mLK2de7bSsqgn1
+	 ozFh35iBxeH7B5qFdEd+plGevn8f3xRZowqGU5oe0Gv4P0i850gIsPnQmA5Ia70Io3YDx
+	 YPAdG+DeoRoBM+a7gGHbM3KIqq4yhlyeALHUw/0jCsEbwDF4I23tAbprNr5ieHpHM62bq
+	 lLhtvF2eLZxRjg2QoCEEA29Ri871Bos6hDUToS6q3t+zqpyzhucAO1rD2r2cE48LPuXv/
+	 nieE8zbltwCQtxtCoY9XimbJDKgmRS8RIYkG2yV/bcaxIFGG9B98KPDWBYfpyA1u7mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797333653;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4+RGVEGYwSZXQMEJr5gdorN86uX5mSPK9VzQeP0Gf4c=;
-	b=xyyhxJDYqn8WzXGF3ua8MXLSvOQTOm1rjz+ScBP2z+EcSGgd+jjaWgeqVVdB2k0wj2Tb
-	 M76XA3BkCLGomCcXm09n/09x5IHltGZ/BWZ8oo8h8kPu3dVoB+hwMSXrcI69tI/Tzr6YG
-	 8UQfJivTLqq4H56PUQlL9DV2/0zj005ePunMgijHbBsxXyBxR5MPOt3TY8vXP/bO51NTz
-	 J5L9GRTMSgkXbh24duwOq78YsR4zFxfxhH1inflXOXLT55tbjbzGDQsQ3GeSzJoMSJFG+
-	 4c1aNWo4t0bp/Vno7kvcoUFwk7UFGXODkdHLftl8o2uDXfgvLjHkMi3DIHhxugX+43g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797334491;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=yf8Q5yHG0yfFbYmzlBhenc6FarC6Vh2Z3purXKOPNMI=;
+	b=Bo9MbrKBW5Z3PhO1inKuzycH7CmIzb4UkIMI6geQstBCxA9izb8PyQ2OgFbL/Os5E+7B
+	 uVpAR2eEGlWPG5ymaxYZJ9Mx4CLLfltmslZ1ZIbLcJr4HWHC/4o4+MIYlM/yZ7Ni7mpoJ
+	 xF5VQJCiWpB0UpMnvGiJSX2MCrwkie+kcjkmyBHb4EakjtwN9a/nHV19fhgsh51ZPF87d
+	 yWmXNNUG8cEJb020OiA1PY84tmNsHnG+GzApmxLXshUQUoa+1psxOyROiuyBvKbaYhnz6
+	 Om5r7HRTvaULSa5hrAtpeay42CGHRvSJHS6etUjhxIl2f47mz2xzp1QP8okWD4OSHCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZw8b1Y6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=y05UAMS4;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB6E606A31D;
-	Tue, 15 Dec 2026 11:20:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A58B9606A31D
+	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 11:34:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A58B9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZw8b1Y6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE2D71F00936;
-	Tue, 15 Dec 2026 11:20:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797333652;
-	bh=4+RGVEGYwSZXQMEJr5gdorN86uX5mSPK9VzQeP0Gf4c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IZw8b1Y6ZpXnQHog1FhxqBGGbjpDWT/iNyjqJLvry1cLIuz5IuJeCwoABad1LeMd1
-	 XskC2SJVPS8rWmddfa7ufJZevtFk9/pLQXDu0wqlNnG/oMhvfbw5OjgHaujcsHeaBd
-	 +ruIm1vr9VCiNSIkL83BTt6+R6CVkgkIM+KpjFAqLxL3OFwqBtIdWZu+JW9UCl2Pf+
-	 9rYcu6hfhmA7CVWeb05gV7RnbaRUrZGYPP4MsTrJLOsoel0mZpnrSvEyq7oiXigqVC
-	 n3Sqy7jC2nI41YiDHPIJa2i9HW9aun5xasBC7y/zzyNLAXL9Xu9Agkk06so5R3AhoV
-	 yj0yZTwQIECFg==
-Date: Tue, 15 Dec 2026 11:20:37 +0000
-From: Lee Jones <lee@kernel.org>
-To: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>,
-	Michal Simek <michal.simek@amd.com>,
-	Saeed Nowshadi <saeed.nowshadi@amd.com>,
-	Tanmay Shah <tanmay.shah@amd.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
-	Anup Patel <apatel@ventanamicro.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Caleb James DeLisle <cjd@cjdns.fr>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Herve Codina <herve.codina@bootlin.com>,
-	Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Markus Stockhausen <markus.stockhausen@gmx.de>,
-	Sander Vanheule <sander@svanheule.net>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Christian Loehle <christian.loehle@arm.com>,
-	Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Mike Leach <mike.leach@arm.com>,
-	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
-	=?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@rivosinc.com>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Jens Wiklander <jenswi@kernel.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Zqiang <qiang.zhang@windriver.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>,
-	Mete Durlu <meted@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Palmer Dabbelt <palmer@rivosinc.com>,
-	linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
-	coresight@lists.linaro.org, linux-leds@vger.kernel.org,
-	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
-	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
-	Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
-	Saurabh Sengar <ssengar@linux.microsoft.com>,
-	Thara Gopinath <tgopinath@linux.microsoft.com>
-Subject: Re: [PATCH v2 10/15] leds/trigger/cpu, hotplug: Update name &
- callbacks to match their hotplug states
-Message-ID: <20261215112037.GX4353@kernel.org>
-References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
- <20261208-fix-cpuhp-state-names-v2-10-c358f263e6de@csail.mit.edu>
- <20261208100152.GS12361@kernel.org>
- <ayEcw7JiXovulerM@csail.mit.edu>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=y05UAMS4
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so432338f8f.3
+        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 03:34:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797334489; x=1797939289; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yf8Q5yHG0yfFbYmzlBhenc6FarC6Vh2Z3purXKOPNMI=;
+        b=y05UAMS4Tdi4FCR3VOPtq+WLbgxILuoJztJA8WDFh8z0Z6DObqSxop4XpQ5RPHcMFv
+         UsFeZwBL8tZx9XX6m1OF0IYVfJwG8Sojewj0bJtdpWYZqlmk9NdlEhBGv0W3Jqe5h5iK
+         xnfaRSExfPojyX759hYm5YwaJ5LqCnt4nbcgSGbAMF1dLldhaO50qC3BsjQmpIBCqqcx
+         2afPtRSA/sKqkmK8Ru/oG815RdrQwWrMz+Qv3vluoW4u+5z5E7C2Zn0OSnhAeA3UuPpB
+         qDNGvrreyX8HC0jpDb90n/ilzlXIFbOcVL4+Lq89oAXuTNFwpBVvACGRDaGgEodikgmh
+         G8wQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797334489; x=1797939289;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yf8Q5yHG0yfFbYmzlBhenc6FarC6Vh2Z3purXKOPNMI=;
+        b=X0n3j4Q4iuQChQwKKMrefIGb20ZKIAiZjA/KeUJ7SURK9zGY5ZjLRvsUGOEOF1H+Gt
+         T78y4A7cuXWgcO5fpslHUawL7Nkb7Be/TYqGUG7Wo0LbC8Yxa+6cIbbZcO9m8Tjz8lRz
+         g8cE7rN039VM+HEXgP9bG0yzB41eargxK5nR8y3L5BEpHt4XXyF1r6Wy+u3MJfzl7Cg5
+         bM1hjuY9bF7ixuXzv/YjEksBShM5W/6d6654w8s1QkFRHuHXkVWxvu1OHPw2ip6X8gT/
+         EoVq+u6aJdbKUKFE7qHI714H9BUzjIOM20cdeNHH3RVyHDR3CeiK+HBa/oLynZ2SMFer
+         Fm8A==
+X-Gm-Message-State: AB4q+uGQQEYE/yqZwZ6d5jfc6VsfxsVe6ZwTo6INcBudIlgcFKS/RQ8U
+	IOVos8nwczxEmUvF1mD44KtymkDVmQM5T5yP0XaXr2QvrprGGKAHzcMwhiXOHxS4KUDmKVSZS05
+	vX2dY5vfzLg==
+X-Gm-Gg: AZFdTZcUY8otaQ0/hf1GwX2JLYdsC1xD33ZNWbUkPjXnOEwKuAOyxmrHkw5hza5G2LC
+	tvC4CwlI9Jv6eoqr467eoq6U8M3lta8Z01Zlr5VAt/7sNFGns/O/edttiFVyNAYpvqeic5CwSDL
+	bS5Gr8VQOjWiVNAMFTkdNg1nYDUWVDOT4lrtLLkHwzkA7wIpLxwM31kBtUv+0IWvCztVj0b1+Z9
+	nKuFM3ZinDWBa/8kuvfW2U6uJcGPM1mmNge3QvxdR2SYccNuw2+uq2b4Cg83/WDNucaXkmAf2Xj
+	bhKVTd1fXtrFS093RTyAcC3kaIATLCPXhbr6W6eta7CpJbACRhpcYZRuJpYiIkJJDPqpdaIbY5g
+	8dmabHeVw0bdGtC99KaSwYrkBDW0JFGhmamyuiz1hIFuY8sjrcCYGib+8UCI4q7Ginyq/UUH7+W
+	fea4KjyQ5DvbA/0vjWknFVRPaWRWADNVOBReGNouIVBgx/S7resUJGHQM1Sk3RZEm7Rsk+F7Woz
+	dLSsFMfca+MChzuHlXzTDiN3uTtpAQmOL5RvPiGf66Cv0Jzn9Q2oTXWVZka3nAoJG5s8BoApowa
+	h9zPbjag/T1Lj4s1/FmQoy0blfpRAlI5xQ==
+X-Received: by 2002:a05:6000:1848:b0:4e8:45d6:a605 with SMTP id ffacd0b85a97d-4e92496eec8mr2765146f8f.23.1797334488841;
+        Tue, 15 Dec 2026 03:34:48 -0800 (PST)
+Received: from [192.168.1.3] ([37.18.141.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e8f5815sm2992921f8f.24.2026.12.15.03.34.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 03:34:48 -0800 (PST)
+Message-ID: <14e44283-4bb6-413b-af74-579c0dba0245@linaro.org>
+Date: Tue, 15 Dec 2026 11:34:47 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -121,34 +91,75 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayEcw7JiXovulerM@csail.mit.edu>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 06/36] perf cs-etm: Don't read past the end of the map
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-perf-users@vger.kernel.org
+References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
+ <20261214-james-coresight-jit-v3-6-ded477841da5@linaro.org>
+ <sashiko-outbox-268823@kernel.org>
+Content-Language: en-US
+From: James Clark <james.clark@linaro.org>
+In-Reply-To: <sashiko-outbox-268823@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, 15 Dec 2026, Srivatsa S. Bhat wrote:
 
-> Hi Lee,
+
+On 14/12/2026 15:13, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] perf cs-etm: map__end() subtraction in __cs_etm__mem_access()
+>    can underflow
+> --
 > 
-> On Tue, Dec 08, 2026 at 10:01:52AM +0000, Lee Jones wrote:
-> > I'm not against the patch necessarily, but all of your subject lines are
-> > whack!  Please use Git and align with the subsystems that you're
-> > submitting to:
-> > 
-> > `git log --oneline -- <subsystem>`
-> > 
+> commit 3b20b70652eaec83a09f4b816dc38c0995bda4b4
+> Author: James Clark <james.clark@linaro.org>
 > 
-> Thank you for the review! Even Sashiko suggested using a subject prefix like
-> this for this particular patch: "leds: trigger: ledtrig-cpu:". I'll make that
-> change in the next version.
+> perf cs-etm: Don't read past the end of the map
 > 
-> (However, git log for this particular file does show at least 3 other upstream
-> commits which used the same prefix that I used originally (leds/trigger/cpu),
-> but I guess they were probably the odd ones out rather than representations of
-> the accepted convention for this subsystem).
+> This commit clamps the read size in __cs_etm__mem_access() to the end of the
+> matched map so OpenCSD does not cache unmapped file data past the map
+> boundary.
+> 
+>> diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
+>> index 0bc54c281ad4f..0cc525e88b06f 100644
+>> --- a/tools/perf/util/cs-etm.c
+>> +++ b/tools/perf/util/cs-etm.c
+>> @@ -1215,6 +1215,12 @@ static u32 __cs_etm__mem_access(struct cs_etm_queue *etmq,
+>>   
+>>   	map__load(al.map);
+>>   
+>> +	/*
+>> +	 * Clamp to the map size to avoid putting unmapped ELF file data from
+>> +	 * the .so into OpenCSD's cache as map data.
+>> +	 */
+>> +	size = min_t(u64, size, map__end(al.map) - address);
+> 
+> [Severity: Medium]
+> Can map__end(al.map) - address underflow here if map__load() shrinks al.map?
+> 
+> On the first kernel lookup, thread__find_map() matches the initial unloaded
+> vmlinux_map.  When map__load(al.map) runs, kernel symbol loading (such as
 
-Those are probably old.
 
-Use <subsystem> instead of <file>.
+No because kernel maps are already loaded at this point, so the 
+thread__find_map() is a nop and the map__load() gives the correct result 
+the first time.
 
--- 
-Lee Jones
+> remap_kernel_cb() or dso__load_kcore()) shrinks al.map in place to .text or
+> the _stext segment and splits other sections into separate maps.
+> 
+> Because al.map is not re-resolved after map__load(), an address past the new
+> map__end(al.map) makes the u64 subtraction underflow and bypasses the clamp,
+> while an address equal to map__end(al.map) clamps size to 0 and hits the
+> len <= 0 error path after dso__data_read_offset().
+> 
+> Re-resolving al.map after map__load() when address falls outside its bounds
+> would avoid both cases.
+> 
+
+
+Having to call map__load() twice every time seems like an API issue 
+anyway, and not a usage issue here.
+
