@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797364730;
-	b=jRo1e7aaHTXn6hhJysd2k2fu6DzAFf3tZPg5iw5L0YV8qb6YYX/lBgdwDmG7NS/sV2It
-	 Wezgiq4o60gB9xbBEmvp13DDMz5xo4C/0oivXJUT0I4DOzNVgf0ASKhKtJ4XBEGW9Jivo
-	 cMwDZNjaxCEM3FzsWAwtq0hNCUCQQKWedjrw2VUvwr67skVUDoJzDshIYVdXXvhrbFttw
-	 1KsTbYpKT8tYuKskuydOSvtBXYA2vqUUxsJAD5KnRAMds70QUcFk96t0xnIEunB169BL4
-	 bl2Mp7Q3PgL29l+EO2xydCm9UpwYoF8FWo5gAzbC8iwTsxfZJMFPX/kT4yylXUPjhuQ==
+	t=1797364912;
+	b=HUxG1DOQpbbvr17HOz+D7KLRx0FtDsmUPMfMGKvOghHonRzQgjKpLqJ7yhEgdIqt7yL7
+	 RxsD+hyO3z1hFC6hxGLwn7iCths3hJrBfs+Lg8iZOID03Kwd/NuFkxsXo2uE4RjcVNQ/2
+	 xblf2DUdAM9pc/qmnwDqEABUkgkqu4X50Ef8thx/UUYXR/ZZZg4NdG7O4mg8ThbM4q5vj
+	 xhmjYeBYQpn0zIacYEl/2UnzRfpfepIndIWDznFM/bBBab7Zi6TtWruqc7VAbD6/SlrbW
+	 vGqg05C92DlvCLcxR5IwQkc+SiPJ8Mon/6RkVyPRW7i/RhyTkEHYh3eADrmnt4HIW9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797364730;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364912;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=dIGYrlAmEqc0YCIM+UECkeb5Rhn1XOxtSAirj01TKs0=;
-	b=BmCWvXfjOrvXFhi2s6Rv8t/mNCSCQuclRBF+mufocKoTdSz+qGzcb6+1QjEjeoHRLxia
-	 WsLCnVdAiAOz8I4WLg/qjAjzUwhyIA5KMGDHB4elyA/L3rgkb3FeqNpCdBWr5u9ZCu2ra
-	 79BCo/f4R9qd4TNnDLkG8HCpN7wt/ojilDDdx1VPwcN/WcrH/f2G5eHvNv6I6Hp1b7red
-	 73upxd41cnO2+kv2GVQGqit/CDtjOg+Bg3WHOZDpR/5K4FFBJfCXuniz3zIp9WfB8yczk
-	 na5rCBoszjqBEextCxVo+kz4TofXSK0m2cHzD+I0LT/IPiVsbQY4YvieqZ2XgE8vDFg==
+	bh=L8loXQAs1SXPVdiiy717YbL8LqyBSNIqk1KBKH6+KaY=;
+	b=SbRRN9JQIzKgBJGfDRFk+JeL8UJsPr5c+QvJlXxvIl2ANm9pOwQqrVIWSdu075ReiVt3
+	 56kVVJ54XbiPudxmd1FvXzOAPAU8JiVILm7ZAfZFrIK0nYafh8ZanR4ViP0hklb2nyK6Y
+	 5gkq9ISvdr9rtKuYBtj6PU0BqRjcaTbGqQ/hRbh99ONu3PEu+tDEGMjBddccdycTagscq
+	 F6TZO1Ffs8WhsNkzInwnkvGNywohqD0dXrVgLD6maafbeO3NGjY9pWP8g89uTz9D73kXp
+	 dXUvFT9lr0oxaBu5q11JDxZp0HJ5qiz1bx8UoJtb+raqmq6BpnRVEj1GAM8GwdoMRBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZeguZ75;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCm+OaYp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3FC9606A31D
-	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 19:58:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D251606A31D
+	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 20:01:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZeguZ75
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 269891F00936;
-	Tue, 15 Dec 2026 19:58:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCm+OaYp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 841921F00936;
+	Tue, 15 Dec 2026 20:01:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797364730;
-	bh=dIGYrlAmEqc0YCIM+UECkeb5Rhn1XOxtSAirj01TKs0=;
+	s=k20260515; t=1797364911;
+	bh=L8loXQAs1SXPVdiiy717YbL8LqyBSNIqk1KBKH6+KaY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VZeguZ75hH3HjnWBTW5P4oWjapj+8elrAi5hHJ0Ti6onL6Kyi2JA40gDg/KcequDI
-	 kFEvZMfiD9zFqnYDPFFnGfYQveXmA0stgAxZQ81NWlwJoWC0HVzJCyDJ3pi+gSszpm
-	 cHvCeZeAHanAXiC6Ld5WRd1GLQ0C8ANqHGdQvecIoVIikaQIpoeowQCabNPoaqPIc6
-	 lI51ZCGa2I8aZcl+mlDrtr2RNB5DEhvcTYPvevWysW8RvMoJ6K3RsYijhs0cCFfD6y
-	 lv/kDbQYMfXcJ9o+HQ/5yVoLeTcuv6UKGRdGDbX/cjPA6ifHXCJ9cI/NVNDRSDyk4J
-	 L4p2ejSCbh/SA==
-Message-ID: <sashiko-outbox-271411@kernel.org>
+	b=YCm+OaYpo9Yqgj2bCeCQykD+OoEomc4e2G2ozMmf8fn4WUFxZX/Uibf6xF/qmCH6F
+	 q8utwBFiRa2Ct75KV3jGILlD+Fl+XPHJx71T9X259JJflFveBBy+ZU809zKSXVVyQz
+	 oOjtygBPwrt2JFUWD0JPVdNlbInJi1/suDEzebvb87E5xpZNJEdFjzkTttr5VP2td8
+	 DWUlLAt4RUACpQn9fZyMDYV+syYqclO/x7Q0BNIbSYsNDnPMkHXLDQomEDhJP37rjN
+	 h+4q32N7fnX2IZxC+WiejjMraAww1DoyG0eQ0FJuG1QZLrMaBpbySgaJ0tgmi3l3TT
+	 XKHurjfWvmSZw==
+Message-ID: <sashiko-outbox-271417@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 08/14] perf/x86/intel/uncore: Program upper dword in
- generic ops
+Subject: Re: [PATCH v2 00/14] perf/x86/intel/uncore: Fix 64-bit counter
+ config
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Zide Chen" <zide.chen@intel.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261215193523.985078-9-zide.chen@intel.com>
+In-Reply-To: <20261215193523.985078-1-zide.chen@intel.com>
 References: <20261215193523.985078-1-zide.chen@intel.com>
- <20261215193523.985078-9-zide.chen@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,53 +60,16 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 19:58:46 +0000
+Date: Tue, 15 Dec 2026 20:01:51 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] perf/x86/intel/uncore: missing Fixes trailers for MMIO
-  upper-dword truncation
---
+Sashiko has finished reviewing this 14-patch series:
 
-commit 79809a662badc99a3574e5cb7f24b6b23f0714a7
-Author: Zide Chen <zide.chen@intel.com>
+- Patches 1-7 and 9-14: no issues found.
+- Patch 8 ("perf/x86/intel/uncore: Program upper dword in generi..."): 1
+  potential issue (1 Low)
 
-> perf/x86/intel/uncore: Program upper dword in generic ops
->
-> Generic MMIO and PCI {enable,disable}_event() callbacks only write to
-> the lower 32 bits of counter control registers, truncating DMR MMIO
-> events that use config bits 32 and up, and forcing extra custom ops
-> on other types that support 64-bit registers.
->
-> Add uncore_box_has_ext_event_ctl() to check whether a box supports
-> upper control dwords: event_mask_ext indicates that the type supports
-> it, while ctl_offs8 serves as a safety guard against clobbering
-> neighboring registers on 4-byte stride units.
->
-> Add uncore_{pci,mmio}_{write,clear}_event_ctl() helpers and use them
-> in the generic PCI and MMIO ops to safely write and clear the upper 32
-> bits. Fixed counters keep the plain 32-bit clear in the MMIO disable
-> path, mirroring the fixed counter special case in the MMIO enable path.
->
-> This fixes the truncation on DMR MMIO, allows custom ops like
-> spr_uncore_pci_ops to be dropped, and handles 64-bit control registers
-> in a generic way for any type that sets both ctl_offs8 and event_mask_ext.
->
-> Signed-off-by: Zide Chen <zide.chen@intel.com>
-> Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
-
-[Severity: Low]
-This fixes upper-dword truncation for DMR and SPR/EMR/GNR CXL MMIO uncore
-PMU types that set event_mask_ext while using the 32-bit generic MMIO
-enable callback.  Should this include:
-
-  Fixes: 6daf2c35b835 ("perf/x86/intel/uncore: Add IMH PMON support for Dia=
-mond Rapids")
-  Fixes: 66e2075426f3 ("perf/x86/intel/uncore: Add CBB PMON support for Dia=
-mond Rapids")
-  Fixes: f8a86a9bb5f7 ("perf/x86/intel/uncore: Support HBM and CXL PMON cou=
-nters")
+A detailed review has been sent as a separate reply to patch 8.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215193523.9850=
-78-1-zide.chen@intel.com?part=3D8
+78-1-zide.chen@intel.com
