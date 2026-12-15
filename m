@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797302944;
-	b=IeVDI6wnWjmRmuwjn2pvHKI5Svt91wD/GgiFPPK/4EWY1fjlc0qYeCnI45D+uOVPV/jQ
-	 ksIZqzRV0Kd8mq/SiQ6JOLVRVdQpFrwGO1pxXXDvmjsTioJ0pD0nOk2s/88VEI5qxKEg3
-	 9iURIq2ItO04PvKoksLEfufMt1DGBE33fi3wuTupJSq1UVtB4KnPwT+pO84888t3oqHET
-	 9xpLcrSqgGkexan1MTmR+1KjakD3sa2hEem8ybXJrwiqMRHAFpNfDPQReapgmjY3nG2Hy
-	 KIP+LaIDqGMbPVMTuK8O/pIb92VY9dKr0Ss9Zb1iSZXSGx6foEEmoGJKy1bV/CI2xoA==
+	t=1797303208;
+	b=EVz4C8UJGSgthMWqPMqzvew3L7pR38aoYdYguN7ePhe5Ru+rCpkWoIWjJjCwFDGvPsF/
+	 yIzGSnbUqFhi7hUIUlzHYf/EhOrh0OzqxAkqbz7AxhToXn1topGj5nSwdIV2exzYoSLtV
+	 12Fb7cMI8pR/+OryYZqGUG4gmxzcnS74ShclxXrWWxxMNebFev0lb348laLJTON9DKACq
+	 DbwcZXmfG6X/mxw3GOGMh7XAAxs7iBbx4iZdokWxuCk9y/aE/dLvoS1l8XDxFxLwfX8ci
+	 UMTgKkmP/J3tndBwA2ckhMISaVy4nw75adQ3L+STGqrYJ92TZMNFPAW4dp5mCUeWhKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797302944;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=nXHUnFkEra55ITgEfpenYxHT4bITuxafFfnSDjmVWFw=;
-	b=bfoeRxg/WgNWCdqM8a1r6CDQXcLBK8X7vltWdkNQD6AaV2rRC5GbZAVtCllgC8JVxVC6
-	 2i+L0bE3HyszfMpVKW2/XLxXbaSM9dLATZ9MV4WTruQ1lke1stxJWMygTYtFmfvi8rUWc
-	 +tDecwcFRCdfHDjGPTlR004CobHywriI5cS/UrljDfRDk2myVlFbwnsf1Jrmc1FIsNFO8
-	 wKVxqOp4/sy9hoG2eG+BXB4deagI0okWOeypsKX0wrYnncoBMDBmY6r9xoNhAneCs1YLY
-	 MTBjqDyYAbqnoyTAPsXHWHozRw15uEbrf9R7exoPqENqT+As7+K+/2x6yfv6q1qm4gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303208;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=lt5PDIfm2ahS09a1ayf/ZbBM3mtzKnS/pX0GuCWU+CM=;
+	b=hb/35mCI96kAnN2RT5ycEdhH94MPeyi83wc4+GgVXt86JOtBqM/H/jIuUktdpU+bQ42r
+	 /xFtIvuRpkhOriD3TH31niEF1gTwPlj3JbGZOfUemG3/twMgzpOgNtdLWpvp/84WSKPd7
+	 uo4+BbiRz8k2j34vyPhVrGYKitCPNIzCC2zXkZ3/vCnvKKjWWep1YYrNonN9L9Y1+CEs8
+	 WPYNM03DieZUmw/utr/+gZ0psBhEHTiGpE+WqnFIs8Kg1Md2O7pS2BVVedD0QuINVyPKy
+	 1accK5Bs+DZ61arfmnLwmAgpaNgXCu3TC1toPjwY3aKW39qhPjY0dlvDTt5V8yMmSZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VyWhhpb/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+OpaCRY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9410B606A33B;
-	Tue, 15 Dec 2026 02:49:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AB6F606A31D;
+	Tue, 15 Dec 2026 02:53:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VyWhhpb/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC9301F00936;
-	Tue, 15 Dec 2026 02:49:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+OpaCRY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D95E1F00936;
+	Tue, 15 Dec 2026 02:53:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797302944;
-	bh=nXHUnFkEra55ITgEfpenYxHT4bITuxafFfnSDjmVWFw=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=VyWhhpb/DaBu5J14hHFFcvtx3250Fi2a/ci2PoINVAOfukzZ9oU7TovZNPj/Ap2Im
-	 KWPX9Jx8DglL0w90HeJcgAbZ5LXdWrSAfu1LqFty/JabY3SKT5+RK4+zRF3TGDSIPp
-	 HH9CT4qZtaXJV+yxsd6CAKWfhDnBlNmqi+tviowO7XPHW7SVOfbToaBpevon53SrY+
-	 76VQHw7MLCy6Ddzd2GphDAMMcKNbKJzplIuYjT0Zh62PhSu7vidkCuCn6JmtBIEI1J
-	 sPU/26nkpI+V6kCTqOGRS04goed8A+fgBcG5jl/AaTmt0FI3aSBxjxrWgRe++ZMXMy
-	 Ou9rDTtCEFfPg==
+	s=k20260515; t=1797303208;
+	bh=lt5PDIfm2ahS09a1ayf/ZbBM3mtzKnS/pX0GuCWU+CM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=k+OpaCRYhbVymYcvAvrD2VhbXBP7dHXJwNwVhboamXaiv2UGqaKQ1sxN6fOcmRjUS
+	 EH1KxmR9pkWXtBJUqXjHOJeGooapV6hTULC8BGRNFMnTbE5i7ZRvzsxZQ3fLZzFY6D
+	 5mW0sgRPSXPl1cHgs+kPEgnuuv4kXUOoaEsnhHuBTgcShz0iJFf0t04kVd9xiwquhO
+	 68Z1V+j/WUyRnsWRqJXbN0z/Z4okW5ryorzBp7ioH+U1BIhSAA3ghVc9SuHfs4p8zl
+	 16UxNQM0V+wnOL2WYuarSkDyBj+v/VGFLLGQjF1iCURnhkSb9OmI/+jbTSLYiXeBnt
+	 I0mJ9kpb7axog==
+Date: Mon, 14 Dec 2026 18:53:25 -0800
 From: Namhyung Kim <namhyung@kernel.org>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>
-Cc: Ingo Molnar <mingo@kernel.org>, James Clark <james.clark@linaro.org>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- Clark Williams <williams@redhat.com>, linux-kernel@vger.kernel.org, 
- linux-perf-users@vger.kernel.org, 
- Arnaldo Carvalho de Melo <acme@redhat.com>, 
- Thomas Gleixner <tglx@kernel.org>
-In-Reply-To: <20261210212206.41116-1-acme@kernel.org>
-References: <20261210212206.41116-1-acme@kernel.org>
-Subject: Re: [PATCH v1 1/1] perf doc: Only warn about missing man page
- tools when installing
-Message-Id: <179730294366.615031.14706501072238611741.b4-ty@b4>
-Date: Mon, 14 Dec 2026 18:49:03 -0800
+To: Sasha Levin <sashal@kernel.org>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: Ian Rogers <irogers@google.com>, Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>, Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [PATCH] perf build: Do not use the mypy cache
+Message-ID: <ayCrpX097Kxubzhy@google.com>
+References: <20261204164752.853673-1-sashal@kernel.org>
+ <179654151587.3099664.17751006330912880418.b4-ty@b4>
+ <20261214203934.2469454-1-sashal@kernel.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -64,24 +65,28 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261214203934.2469454-1-sashal@kernel.org>
 
-On Thu, 10 Dec 2026 18:22:06 -0300, Arnaldo Carvalho de Melo wrote:
-> try-install-man expands $(DO_INSTALL_MAN) in its prerequisite list, and
-> the "Please install asciidoc xmlto" warning is that expansion, so every
-> make that reads Documentation/Makefile prints it, 'make clean' included.
-> Twice, since the included doc.dep makes make re-execute itself.
+On Mon, Dec 14, 2026 at 03:39:34PM -0500, Sasha Levin wrote:
+> On Sat, Dec 05, 2026 at 11:18:35PM -0800, Namhyung Kim wrote:
+> > Applied to perf-tools-next, thanks!
 > 
-> Move the warning to a recipe, so it's only printed when try-install-man
-> is actually built.
+> Thanks! Could it go in through perf-tools for 7.4 instead?
 > 
-> [...]
+> b3e9c396d0ac ("perf build: Make mypy build test opt-out (NO_MYPY=1)")
+> is new in 7.4-rc1, so without this 7.4 ships with a perf build that
+> fails at random where a recent mypy is installed (2.4.1 in KernelCI).
+> Their arm64 perf build of mainline has failed this way in 21 of 29
+> builds since December 5, the last one on Sunday:
+> 
+> https://files.kernelci.org/kbuild-gcc-14-arm64-perf-6b1ed5201849c4b8720d6d9e/build.log.gz
 
-Applied to perf-tools-next, thanks!
+Arnaldo, can you pick it up to perf-tools and send a PR this week?
+I think we can keep the duplicated patch in perf-tools-next rather
+than updating the branch at this point.
 
-Best regards
+Thanks,
 Namhyung
-
 
