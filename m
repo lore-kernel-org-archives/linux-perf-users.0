@@ -1,60 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363161;
-	b=b7eC3hkioEc1iMqPKOu87nTmOWsS+VznxK1AEvdTA474vUkj4AbPaRvW7rVD9qDcKHZu
-	 k1A/Q+BQ1hb92iiOqcr0VHOKExuRLnXcxVXYv+fGjJChVGBoXx+L/w8yGiGfBvgsaFDlf
-	 OPp9dKuqAmEp4Fe+6fW0NFyseZZ8m9jXTV3BaDzOilqdwLXkqswu/AkalLAn8SzMI9Ugp
-	 nbr0JoeL588nE/bw+wrZd8t700eAdWYYypBXVes+UeNYxe+C5ttHCPTAKI2X4tfgYub70
-	 +c8ZY1xtprcQxASUNupBbmdCaqFgltkgzfaQdkK6fNC17XZj56+9wEU3zRTxMithdfw==
+	t=1797364044;
+	b=mO8lzr48dC2t6Ezy9X5tcKzhUfv3A3SAuGTygsRWZwsmPZLF0dh5/8ghY4Wqy2NeoOwI
+	 RWqAdvcXz7JnB93qIdsZjJMm2dJBf/f4QM6mHFqgt0m0PE0x6edb+FSFLO15P4IgqcB3p
+	 HdENcVJOQLaRkAQIH124jvRRgf+iajyjvH7YTUbIjkUoivjPkUDvWCZHcmv3KxJsaWn/B
+	 YMBHHBASG4Yk5IQ1Xv55cRDpXA3opn8qvuFgqtmk3FYwdBetPfxjUpKOCvfyXDDtzr53J
+	 yse2U+i5PBEGvmqWgIRjvR3CEkEBrpqJdxtOXLyujQcguNC4+Gf7VBJ86jk97UvvVOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363161;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Kl9sqQ6IFRwUXKNdoZDqT1q4jFPfsFiU5JIc4eaNYdk=;
-	b=i2WKKROeEP8yh/pQ3zJ+u738puynzOf4MnK/k6onOsGBMdgOLtt/YB6rZymzxvtu1teT
-	 KR8FbSEogndX4nkpGGqOdMDbthSFFgNn9OTqENiucaAjhnC0t5tybcKAW/1jxl4/eeJZF
-	 h6XFjlTwd/Pi2fWJfxSRc3VETDXOA7SWaUojdV4fh3i8ccG8Fu7Og3d8DnO/myT3PGAsC
-	 4L08QKGpXvPO5EjdPq4oSiG+KicXzqV0E+fs5BY/EK7b/CANib/6D+grAFQsscAINt6ly
-	 RUnocoAO8KmrRM8Q7gIvyAL3thSdZyq+ozXjuXB708MOJEeXaVqNh18Da9TbTKaZxSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364044;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=0QcSgdnHf8K8Lvb/82DeYhUxXFZ95ytGcIgI1ECAQP0=;
+	b=aS4qqkP0xceIgnFSgQfiQGXHayqb9CTzfp1dTb3GdUrq995AC7YJ7wRrTaiHbfH0mLzP
+	 3oaV++KvDfPC3b6OLQ0v90s4HRjJlS9BdoNpOAHuLoUOxZhysZpzdTXULgSJTD2cSR8fR
+	 8x6eDf42dJlMozLdaL+SiOIoAfjQEhT8XhVcbm4vv4hEzQljD+Yju/pBL46y9nORbzubR
+	 ZZljh3Ho5h3Bh4LlNWHVUvWp6NEiT8fidAimSjsp+JJewQv+UVE4jPmR9NZmbj9kOJ363
+	 gAgYCwuURXSPgKAz+J+oDWgIv+i0ZQAh7q3VJk8pE5miZWI0t/9Izv+gguRHUeTv+EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EujyV5uf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eju0AThn;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D2F1606A31D;
-	Tue, 15 Dec 2026 19:32:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9723B606A31D;
+	Tue, 15 Dec 2026 19:47:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9723B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EujyV5uf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E5661F00936;
-	Tue, 15 Dec 2026 19:32:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797363160;
-	bh=Kl9sqQ6IFRwUXKNdoZDqT1q4jFPfsFiU5JIc4eaNYdk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EujyV5ufmDY8uC11q6/AVl0+ZjUJhjfiRhcUomo3ZPNmecBJS4pRLxQucs8u+QMLQ
-	 NK5rQOVLlltvyw/JedgA3TB3nJdF95qiiTalgw22o20GjCA4V+wR4jEEYVPKjFwCJs
-	 hgX46JSuaz9Dz0B5XuEzlBYZlBmCH1UEnXXqSaDwwFJ98xv9wFoJ6BfD/a6MSqQ8GC
-	 7ZNX1WxwL90VeDQlor9XnpQpcNcvSatmSrJA0PCR1x2oL8iqwYcoPASOH37ScWq8Fl
-	 gTF2mvFF8JYJB7OuqP4ZViskLLqFIbU+AaWDJEc+pJcq+xV4mYoC9tCU8M+Jhz4Aez
-	 PocstRRTVrP+Q==
-Date: Tue, 15 Dec 2026 11:32:39 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: James Clark <james.clark@linaro.org>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eju0AThn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797364042; x=1828900042;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=pdrrmls6VPKVAj1STSI9WebHAr4P0geDsFKcq9UT81A=;
+  b=eju0AThn9HxtNytpdyYoUKIgxEYgnssaStZZGIkWVu+1xMOw4KWtWuOt
+   egDTfd+4FdjSZYqRmwHYFTTXsOfA0QTTHH/nLpDxOcFgLjMERJ5gaIOTH
+   JYTvkmg1Pa0YgmL1G59fXXxB3HqaftiV6l/Kjmt2Esi/Z10Mp7aP8OG6l
+   x1jOibfAkb/ZR+6DzcJxnU9FrZxkkGMjowUkipCWcw9x7it4qUkSR60aA
+   xjGFu72gMbIlJXsrlUBLjAD2VR1Ia5jsnw6WGkDKB1lhkFnvDCmW+POiU
+   MJPh1iJqPacZ2go2vYI+5V0Y1efBGA4f+B9OkMwG41NWzJ8vUR1OBj/Wk
+   w==;
+X-CSE-ConnectionGUID: CpggUOFiTaiNDrvqMe4VWQ==
+X-CSE-MsgGUID: NbzDiGbMQR2KcQXdgqUj0A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="144181"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="144181"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 11:47:21 -0800
+X-CSE-ConnectionGUID: tc5rQR3mQSykRsgjDl7j8g==
+X-CSE-MsgGUID: 1i90QNfJTlC9AuWYsxD+3g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="17056745"
+Received: from 9cc2c43eec6b.jf.intel.com ([10.54.77.29])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 11:47:21 -0800
+From: Zide Chen <zide.chen@intel.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Ian Rogers <irogers@google.com>,
 	Adrian Hunter <adrian.hunter@intel.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Mike Leach <mike.leach@arm.com>, Leo Yan <leo.yan@arm.com>,
-	Amir Ayupov <aaupov@fb.com>, Suyash Mahar <smahar@meta.com>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
-	coresight@lists.linaro.org
-Subject: Re: [PATCH v3 01/36] perf jit: Add address ranges to DWARF
- compilation units
-Message-ID: <ayGV13i1gGFB_9po@google.com>
-References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
- <20261214-james-coresight-jit-v3-1-ded477841da5@linaro.org>
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Andi Kleen <ak@linux.intel.com>,
+	Eranian Stephane <eranian@google.com>
+Cc: Chun-Tse Shao <ctshao@google.com>,
+	linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>,
+	Zide Chen <zide.chen@intel.com>
+Subject: [PATCH v2 00/14] perf/x86/intel/uncore: Fix 64-bit counter config
+Date: Tue, 15 Dec 2026 12:35:09 -0700
+Message-ID: <20261215193523.985078-1-zide.chen@intel.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -64,245 +88,50 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261214-james-coresight-jit-v3-1-ded477841da5@linaro.org>
+Content-Transfer-Encoding: 8bit
 
-Hi James,
+Prerequisites:
+- Patch 01 ("perf/x86/intel/uncore: Add Granite Rapids CMS PMU support")
+  was originally submitted as a standalone patch:
+  https://lore.kernel.org/linux-perf-users/20261013194005.96615-1-zide.chen@intel.com/
+  It is included here as Patch 01 to avoid merge conflicts.
 
-On Mon, Dec 14, 2026 at 03:01:06PM +0000, James Clark wrote:
-> The JIT ELF writer emits a line table and a compilation unit containing
-> only DW_AT_stmt_list. LLVM locates the CU by address before looking up a
-> source line, but the CU address range isn't written into the DWARF.
-> Therefore it can't resolve these files even though GNU addr2line could
-> by reading the line table directly. This means that JIT src line lookups
-> when LLVM is used.
+Changes in v2 (no logical changes):
 
-You mean it fails when LLVM is used, right?
+- Included the Granite Rapids CMS PMU patch as Patch 01.
+- Split Patch 10 from v1 Patch 08 to cleanly separate dropping the
+  redundant SPR_UNCORE_PCI_COMMON_FORMAT() macro from dropping the PCI ops.
+  (Sashiko)
+- Addressed review feedback and cleanup across patches. (Sashiko, Dapeng)
+- Collected Reviewed-by tags from Dapeng Mi on Patches 02-06, 08-09,
+  11-12, 14, and on Patch 01 from Dapeng Mi and Ian Rogers.
 
-> 
-> Pass the generated code size to the debug information writer and emit
-> DW_AT_low_pc and DW_AT_high_pc address ranges. Also mark the compilation
-> unit as childless to match its contents.
-> 
-> Add a test which writes JIT debug information at a nonzero runtime load
-> address and resolves an ELF-relative address through LLVM.
-> 
-> Fixes: c3f8644c21df ("perf report: Support LLVM for addr2line()")
-> Signed-off-by: James Clark <james.clark@linaro.org>
-> ---
->  tools/perf/tests/genelf.c      | 70 +++++++++++++++++++++++++++++++++++++++++-
->  tools/perf/util/genelf.c       |  2 +-
->  tools/perf/util/genelf.h       |  3 +-
->  tools/perf/util/genelf_debug.c | 22 +++++++++----
->  4 files changed, 88 insertions(+), 9 deletions(-)
-> 
-> diff --git a/tools/perf/tests/genelf.c b/tools/perf/tests/genelf.c
-> index 95f3be1b683a..4d23778c1979 100644
-> --- a/tools/perf/tests/genelf.c
-> +++ b/tools/perf/tests/genelf.c
-> @@ -5,6 +5,8 @@
->  #include <string.h>
->  #include <unistd.h>
->  #include <linux/compiler.h>
-> +#include <linux/kernel.h>
-> +#include <linux/unaligned.h>
->  
->  #include "debug.h"
->  #include "tests.h"
-> @@ -12,6 +14,8 @@
->  #ifdef HAVE_JITDUMP
->  #include <libelf.h>
->  #include "../util/genelf.h"
-> +#include "../util/jitdump.h"
-> +#include "../util/llvm.h"
->  #endif
->  
->  #define TEMPL "/tmp/perf-test-XXXXXX"
-> @@ -50,4 +54,68 @@ static int test__jit_write_elf(struct test_suite *test __maybe_unused,
->  #endif
->  }
->  
-> -DEFINE_SUITE("Test jit_write_elf", jit_write_elf);
-> +static int test__jit_write_elf_dwarf(struct test_suite *test __maybe_unused,
-> +				     int subtest __maybe_unused)
-> +{
-> +#if defined(HAVE_JITDUMP) && defined(HAVE_LIBDW_SUPPORT) && defined(HAVE_LIBLLVM_SUPPORT)
-> +	const uint64_t load_addr = 0x12340000;
-> +	static const char filename[] = "jit.c";
-> +	unsigned char code[16] = { 0 };
-> +	unsigned char debug[2 * (sizeof(struct debug_entry) + sizeof(filename))];
-> +	struct debug_entry *entry = (struct debug_entry *)debug;
-> +	char path[] = TEMPL;
-> +	char *file = NULL;
-> +	unsigned int line = 0;
-> +	int fd, ret = TEST_FAIL;
-> +
-> +	/* The second row terminates the first row's source-line range. */
-> +	for (int i = 0; i < 2; i++) {
-> +		put_unaligned(load_addr + i * 8, &entry->addr);
-> +		put_unaligned(42 + i, &entry->lineno);
-> +		put_unaligned(0, &entry->discrim);
-> +		memcpy(entry + 1, filename, sizeof(filename));
-> +		entry = debug_entry_next(entry);
-> +	}
-> +
-> +	fd = mkstemp(path);
-> +	if (fd < 0) {
-> +		perror("mkstemp failed");
-> +		return TEST_FAIL;
-> +	}
-> +
-> +	if (jit_write_elf(fd, load_addr, "main", code, sizeof(code),
-> +			  debug, 2, NULL, 0, 0))
-> +		goto out;
-> +
-> +	/* LLVM must find the CU from the ELF address before reading its lines. */
-> +	if (llvm__addr2line(path, GEN_ELF_TEXT_OFFSET + 4, &file, &line,
-> +			    NULL, false, NULL, NULL) <= 0) {
-> +		pr_debug("LLVM could not resolve the JIT source line\n");
-> +		goto out;
-> +	}
-> +	if (!file || strcmp(file, filename) || line != 42) {
-> +		pr_debug("Unexpected JIT source line: %s:%u\n", file ?: "??", line);
-> +		goto out;
-> +	}
-> +	ret = TEST_OK;
-> +out:
-> +	free(file);
-> +	close(fd);
-> +	unlink(path);
-> +	return ret;
-> +#else
-> +	return TEST_SKIP;
-> +#endif
-> +}
-> +
-> +static struct test_case tests__jit_write_elf[] = {
-> +	TEST_CASE("Write JIT ELF", jit_write_elf),
-> +	TEST_CASE_REASON("Resolve JIT ELF source line with LLVM", jit_write_elf_dwarf,
-> +			 "requires JIT dump, libdw and LLVM support"),
-> +	{ .name = NULL, }
-> +};
-> +
-> +struct test_suite suite__jit_write_elf = {
-> +	.desc = "Test jit_write_elf",
-> +	.test_cases = tests__jit_write_elf,
-> +};
-> diff --git a/tools/perf/util/genelf.c b/tools/perf/util/genelf.c
-> index 14882def9704..fc145f9401d2 100644
-> --- a/tools/perf/util/genelf.c
-> +++ b/tools/perf/util/genelf.c
-> @@ -449,7 +449,7 @@ jit_write_elf(int fd, uint64_t load_addr __maybe_unused, const char *sym,
->  
->  #ifdef HAVE_LIBDW_SUPPORT
->  	if (debug && nr_debug_entries) {
-> -		retval = jit_add_debug_info(e, load_addr, debug, nr_debug_entries);
-> +		retval = jit_add_debug_info(e, load_addr, csize, debug, nr_debug_entries);
->  		if (retval)
->  			goto error;
->  	} else
-> diff --git a/tools/perf/util/genelf.h b/tools/perf/util/genelf.h
-> index 9f0b875d6548..67309794239a 100644
-> --- a/tools/perf/util/genelf.h
-> +++ b/tools/perf/util/genelf.h
-> @@ -10,7 +10,8 @@ int jit_write_elf(int fd, uint64_t code_addr, const char *sym,
->  		  void *unwinding, uint64_t unwinding_header_size, uint64_t unwinding_size);
->  #ifdef HAVE_LIBDW_SUPPORT
->  /* genelf_debug.c */
-> -int jit_add_debug_info(Elf *e, uint64_t code_addr, void *debug, int nr_debug_entries);
-> +int jit_add_debug_info(Elf *e, uint64_t code_addr, int code_size,
-> +		       void *debug, int nr_debug_entries);
->  #endif
->  
->  #if   defined(__arm__)
-> diff --git a/tools/perf/util/genelf_debug.c b/tools/perf/util/genelf_debug.c
-> index 7d9ef43aa6ac..a124ab40f36b 100644
-> --- a/tools/perf/util/genelf_debug.c
-> +++ b/tools/perf/util/genelf_debug.c
-> @@ -449,9 +449,13 @@ add_debug_abbrev(struct buffer_ext *be)
->  {
->          emit_unsigned_LEB128(be, 1);
->          emit_unsigned_LEB128(be, DW_TAG_compile_unit);
-> -        emit_unsigned_LEB128(be, DW_CHILDREN_yes);
-> +	emit_unsigned_LEB128(be, DW_CHILDREN_no);
->          emit_unsigned_LEB128(be, DW_AT_stmt_list);
->          emit_unsigned_LEB128(be, DW_FORM_data4);
-> +	emit_unsigned_LEB128(be, DW_AT_low_pc);
-> +	emit_unsigned_LEB128(be, DW_FORM_addr);
-> +	emit_unsigned_LEB128(be, DW_AT_high_pc);
-> +	emit_unsigned_LEB128(be, DW_FORM_addr);
+v1: https://lore.kernel.org/linux-perf-users/20261205032253.258646-1-zide.chen@intel.com/T/#t
 
-Broken whitespaces.
+Zide Chen (14):
+  perf/x86/intel/uncore: Add Granite Rapids CMS PMU support
+  perf/x86/intel/uncore: Fix PCU filter band mask calculation
+  perf/x86/intel/uncore: Fix ICX UPI and M3UPI box control offset
+  perf/x86/intel/uncore: Replace CTL_OFFS8 box flag with type flag
+  perf/x86/intel/uncore: Fix DMR MMIO counter control stride
+  perf/x86/intel/uncore: Drop spr_uncore_mmio_ops for generic MMIO
+  perf/x86/intel/uncore: Fix SPR/EMR/GNR/SRF IMC and HBM event formats
+  perf/x86/intel/uncore: Program upper dword in generic ops
+  perf/x86/intel/uncore: Drop spr_uncore_pci_ops for generic PCI
+  perf/x86/intel/uncore: Drop redundant SPR_UNCORE_PCI_COMMON_FORMAT()
+  perf/x86/intel/uncore: Fix SKX/SNR/ICX PCI extended umask truncation
+  perf/x86/intel/uncore: Program SNR PCIe3 upper filter before enable
+  perf/x86/intel/uncore: Consolidate SKX, SNR and ICX PCI uncore ops
+  perf/x86/intel/uncore: Fix DMR IMC threshold field
 
-Thanks,
-Namhyung
+ arch/x86/events/intel/uncore.h           |  51 +++-
+ arch/x86/events/intel/uncore_discovery.c |  44 ++--
+ arch/x86/events/intel/uncore_discovery.h |  10 +-
+ arch/x86/events/intel/uncore_snbep.c     | 304 ++++++++++-------------
+ 4 files changed, 209 insertions(+), 200 deletions(-)
 
+base-commit: 9ab83cacdf4ce4e00c2240dd2e748166f6132b89
 
->          emit_unsigned_LEB128(be, 0);
->          emit_unsigned_LEB128(be, 0);
->          emit_unsigned_LEB128(be, 0);
-> @@ -459,9 +463,11 @@ add_debug_abbrev(struct buffer_ext *be)
->  
->  static void
->  add_compilation_unit(struct buffer_ext *be,
-> -		     size_t offset_debug_line)
-> +		     size_t offset_debug_line, int code_size)
->  {
->  	struct compilation_unit_header *comp_unit_header;
-> +	uintptr_t low_pc = GEN_ELF_TEXT_OFFSET;
-> +	uintptr_t high_pc = low_pc + code_size;
->  	size_t old_size = buffer_ext_size(be);
->  
->  	buffer_ext_add(be, &default_comp_unit_header,
-> @@ -469,6 +475,9 @@ add_compilation_unit(struct buffer_ext *be,
->  
->  	emit_unsigned_LEB128(be, 1);
->  	emit_uword(be, offset_debug_line);
-> +	/* DW_FORM_addr uses the address size declared in the CU header. */
-> +	buffer_ext_add(be, &low_pc, sizeof(low_pc));
-> +	buffer_ext_add(be, &high_pc, sizeof(high_pc));
->  
->  	comp_unit_header = buffer_ext_addr(be) + old_size;
->  	comp_unit_header->total_length = (buffer_ext_size(be) - old_size) -
-> @@ -476,7 +485,7 @@ add_compilation_unit(struct buffer_ext *be,
->  }
->  
->  static int
-> -jit_process_debug_info(uint64_t code_addr,
-> +jit_process_debug_info(uint64_t code_addr, int code_size,
->  		       void *debug, int nr_debug_entries,
->  		       struct buffer_ext *dl,
->  		       struct buffer_ext *da,
-> @@ -489,7 +498,7 @@ jit_process_debug_info(uint64_t code_addr,
->  		put_unaligned(get_unaligned(&ent->addr) - code_addr, &ent->addr);
->  		ent = debug_entry_next(ent);
->  	}
-> -	add_compilation_unit(di, buffer_ext_size(dl));
-> +	add_compilation_unit(di, buffer_ext_size(dl), code_size);
->  	add_debug_line(dl, debug, nr_debug_entries, GEN_ELF_TEXT_OFFSET);
->  	add_debug_abbrev(da);
->  	if (0) buffer_ext_dump(da, "abbrev");
-> @@ -498,7 +507,8 @@ jit_process_debug_info(uint64_t code_addr,
->  }
->  
->  int
-> -jit_add_debug_info(Elf *e, uint64_t code_addr, void *debug, int nr_debug_entries)
-> +jit_add_debug_info(Elf *e, uint64_t code_addr, int code_size,
-> +		   void *debug, int nr_debug_entries)
->  {
->  	Elf_Data *d;
->  	Elf_Scn *scn;
-> @@ -510,7 +520,7 @@ jit_add_debug_info(Elf *e, uint64_t code_addr, void *debug, int nr_debug_entries
->  	buffer_ext_init(&di);
->  	buffer_ext_init(&da);
->  
-> -	if (jit_process_debug_info(code_addr, debug, nr_debug_entries, &dl, &da, &di))
-> +	if (jit_process_debug_info(code_addr, code_size, debug, nr_debug_entries, &dl, &da, &di))
->  		goto out;
->  
->  	/*
-> 
-> -- 
-> 2.43.0
-> 
+-- 
+2.56.1
+
