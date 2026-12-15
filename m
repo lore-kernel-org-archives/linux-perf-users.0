@@ -1,87 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344265;
-	b=uboeuNokVx42V6tw914eII+5bCVxHHbsYyg7ZQhRrEIUDWCdpsq7JGgr8yEYbXyInw2P
-	 uVYXPKpEqP4/WnmdzrSqyus+eDCxdk4x9QpuOr+EhipCsX0lcudHCSkShiC1Lqa9nEw5v
-	 QKRF8xzjCHd/bkJPKDGTQVgCQjt6wjmhMPyVEJVneWRvFraVgGAX3IcCBLaJxesOvkmmA
-	 P6y+8tNL6SqSClcbdtRMHKA9gukF8VbRjkuyzZXRxxMdkZGAjsWgPtytQqxoviMtgOetd
-	 zKxxMX6MX1r8Uv+O2Bzqz/H6TzopKr9agTZjVekD00aI6Iv3bPYZgdoN89uMv162J7w==
+	t=1797344287;
+	b=ZWWGHoVzpgo7lVE2Rm+5wn3eccDxJIxp+Omhx/01DJ911blzb6zOmWjF4ENlabTGIHCF
+	 Vw2A1VsuCypu/siTYkexyFlBoeW7DJd3x84YofimgbB3mvl9dgDVMJPzoNj4ndWX8SZEh
+	 WLQ4fk8mmB6zog4HdtUlL0uaQSMf/wUgz+bqcVniDzAb2xY5h7jgkuqYx3Gc81er4V195
+	 za56Q99K5RcTAJ4Kj2+VbLdRY97UrvfYly1/Us+sqySlwuxizCmeWb+y3ayd6CYZlcnvT
+	 UrJXWra0xmMFlKF0LvwiHfPxds6Vi+0tf4m4JMoQtkZYMkCCR4q61BTVRFX2MZeOS8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344265;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344287;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=qGfS+yTIguMRAtVpRo2+HEiZs4vIl/floht/lXV+Pbo=;
-	b=F+YZdMmSt2CA43pdLLIn2EKpq/peYrg2Ez3tGPlQ91o5YKmU0F9uHDRmiNVZ/X8TlpV0
-	 PujcwozgN5DCy4iPnxwW4FPBlPjHanQYyfLpz2Yd3DeFi9pXWrv2tHFZhiQkGZKSIbioZ
-	 Udrzn7ntCdrKQoZ+y9JPvD5WXDNEytizz6TvY8r+JavyJ2YI+j1LKq1BLAT//ekSI9EFg
-	 zO1yR/1uqWxr0SDI5JLopRSLIVuOABJt3hF+7/ChX/YfoxhktWmzR0+M9SVx5Kg4Euu/z
-	 Y/RM3IJxQijlY+Eho/yr06Qotrved80yB7kdmvqmQd+e++Y2OvEX+zKFP770HOsOU4A==
+	bh=sCU0ri6r6s0CWZvRYXm72LR/1B5fepBxdAn9My02Zq4=;
+	b=YUulpRxOBHvMhpUcVvjxEjTIM1YhRXKlqaeLeiwFfiaQlhBtEu8vxsoAfXZXAMNOSz20
+	 ZwHXx8+ZED3RQOeEJIy+qf2ZlddyfN73H1bn04peQiXvPQhXJ8CH6d+NDvlXDLkFNDEhq
+	 9hqvJgh88OO/Hhk6D3fsJ/YIrdh350nNPs+UNZ4J0FmlAOcTomoP42fSWlT3flRU1kPCY
+	 7IRAG/G+MyFcKIaL2h4zXGRc278nAlBleqyAALjIoD2csU5VvBEGpf0l+xGKYGGcyllWx
+	 xs8XWCrlAUztsrNWhhInQfzSX2a1dcV9lSbNDSif7VL9GHYQ5ltWcu3pzLzaSciSz/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lqkFFex+;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WweqHtec;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE29C606A321
-	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 14:17:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE29C606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18E11606A324
+	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 14:18:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18E11606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lqkFFex+
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso7661285e9.1
-        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 06:17:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WweqHtec
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc28257948so8223485e9.3
+        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 06:18:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797344263; x=1797949063; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797344285; x=1797949085; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qGfS+yTIguMRAtVpRo2+HEiZs4vIl/floht/lXV+Pbo=;
-        b=lqkFFex+CQYaw0+0VUB+KqVxQwllyW9H3HsAvz6AoDSr6KxCNMwVb3cJlLSMLvIUI5
-         rcLDPRd0IVezw7eRJhrfYMWc9li7rlyONFCQMFHU0gIEF1pSxYH9Oa6ni8jrjyyAHOIK
-         fumoa3lBu5urpiy6WTwSR1xwwHV/4Bwrv4ScxIYYhfHnsK0sVXsqJXYdyxbWT/fBZVXR
-         pxpxg3Vb2h/COtpagBMXIagZPmZfJ1Zirt/WJ1+SN5VddZbhp9+BWJAsJ2Jc/AeqCtEX
-         5aBn90XYg52YDRWmpiNTxLv52MbNbIJXlkWm9DCxvbFm+KxK529/j1LTymxiZ5+c4VxY
-         7xcQ==
+        bh=sCU0ri6r6s0CWZvRYXm72LR/1B5fepBxdAn9My02Zq4=;
+        b=WweqHtecUFhwdGdr6cIlqT+XReENOlvEFe/dxg4POokIMlA28sb4HdYgdQY4rCr73w
+         Dw0qgVeevWXG8VyLplR1mGwDUat2lYM5TWN/S2979ja1JMy3bno7tdLbN2aho8j1IeYb
+         Igius/nvNdnle4YgVDMK1V1I31Ac1w1QYM+ugj1XiHGNfHQfVFB3tzxJPYSWRkNQnIWw
+         UAIr2EwIuXYWz5QFVmC2gsh9B+aeKEGxDuKb12t28UTmEdAuNeJkvSc+5laekvbroYEm
+         abIj6S8kOyezxSPJhlbzjHTVoid86SvNbRrdlKXiNh0OfuH2doocWAYZP6yJAk+une7g
+         zaFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797344263; x=1797949063;
+        d=1e100.net; s=20260707; t=1797344285; x=1797949085;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qGfS+yTIguMRAtVpRo2+HEiZs4vIl/floht/lXV+Pbo=;
-        b=jVybNxiF7mKiyACg8tXudbBSoaOecqHShLMqoM2+DrIjahkH4lqxxBRkhfZnjGJdXo
-         ii44HRYPnG5eR8tMPaFTgLCX5dvKCiQJX62TnlptfiCQn4epfjNp6XvHLK0EK9Bk6LOp
-         kSpw4qq86vjWyHL1JLMlB25lb5kYiLE6TN70yxge7jm3ZVBHQXmUDLTm1TVZcPCIZeea
-         dXTwRq088RibPpyoARDfUyOF0UZi1QPoOjlsHBESDKKxubH3OwIgUmtXwpf77JLz1dKD
-         YAgOSL//9DN11X4Yf1zh9ngOYzZ7AWaWSiVw9miTa4DCS2ULyeZ85PS5/h8oX6HqNNOb
-         u9xg==
-X-Gm-Message-State: AB4q+uFpJhCzoh/wAPThQfFJFnjf/6/bEB92WSse0ySZKXQtoZsLLT3v
-	LHQWFdIvQKS+4Rxs1Y3Xbh3Yo8ItPSh+DERZVUnxxCGJKbu9TydwkfqoyNDMNlfWtTezIhNopXt
-	Nhj/1WiAn9Q==
-X-Gm-Gg: AZFdTZc2hvpgy/M7QQmwEeeo28XiVn3KHqirHQM2tY1tHrK/lvOVnSgN+D84MJzDdd4
-	tgAQqLBkSmrd334fVHkxrxGedJIXMCBqUbiq+CaELjy8hIFjDgMia+jrK5S1hVXGBXumQqB5Zty
-	CJN6XpBIqQS9dBdApPxVqiTzz8Jn+XjxFxZTrRBc0iHr3HYOs0vgkCP/URcJcNZi6dzCAOAPtZR
-	INeiAliL6ffjeRlDvIDXzQvQLbkwJMQ2kHXrxO8jJQ1ARJHvUe3icdnAxKdd/x951IMs1v3uVKR
-	4mVq3vQC/f8svOIh8A6fnpoZazy3bELQCDAOyewDHaynV5+sryFp5le5nmrIVPFeljXtBnjnzT4
-	g2enubUWIS6FAJxfOz/tgmDx+70ErVpHSetcn546bbKKqmjct2dxNT2mZ5OAvMGaGXB4onCzLxH
-	K5ErPSu0cmYLnBSp8vOTW6e+tQRjxJLp/MShsZWCKvUw19yYjRfNMj8fb7QBugV28T4hszEEDJL
-	dJxvz/kQHzeHNmZqOPUWGstzR+xNtB8bs5ca729eaiscxifxEU9LWUNZAI8cns4Ok1rarGhzRdo
-	ueFdd69TrSUZ1eEt9HjrY9uKuPasU5BPJA==
-X-Received: by 2002:a05:600c:4f15:b0:4bd:9195:981b with SMTP id 5b1f17b1804b1-4bd91959e6fmr4038595e9.33.1797344263090;
-        Tue, 15 Dec 2026 06:17:43 -0800 (PST)
+        bh=sCU0ri6r6s0CWZvRYXm72LR/1B5fepBxdAn9My02Zq4=;
+        b=iP0l5Bfjss+8Rzz/xUZufXW8VD9cAtwiHjbgmqfyXTYV8I6SbWjj4SMfbpDRo0gwbt
+         eiDYHCVf9mFWJ1cGhW+aliANGaEZBFHtbEp0wRBilEB0PvsodcpmWegDKLEl/xU9ny3j
+         e/3ehmDXue9zaedK74y52NkODcAKKDrgKBfLCMAWFTI6SfxiJmajM9XQP2x7/LB3JPSY
+         WwFS/C0TZLVpOCfJPDN03wgmcym4ee9jcohKT7Mf07kV3Bomr4A4HECE4cLwGYMlGZZ7
+         NaMlo/WmHRW5HCgAItpQVGqr3vKHRnxOM7+lyyLKytTG2WO3WUDc8jG660gXEHpyaT3H
+         ateA==
+X-Gm-Message-State: AB4q+uFsil2KrY7oJovTCdwGxAkYqF0PK6QzfvNImvH495y40YvRoIoB
+	TdPg1ZLyexba6kmRi9aPwnuwVROX0KPQtQQXmZ27cQDmJKVyTD/3khiQmQ7Jzi+6rbw=
+X-Gm-Gg: AZFdTZd0UwsR4cmWtkJsIf7wjQUPtLNEDkJPUml5pOk7lW8UGENeskCmyy0GJMtvcuX
+	WSvbRQ5pR8VGOytHfWFfYujPsXr+AX9d6ZqEYcHKKsoOZe5LqedKLpqbL0c3WhNdKOqW2ydoYFN
+	clLFf74j4xS4EeT6PhovB4UATPC4ykdsVrm2/E/Cg7XPs2il5eDjE2RvK4pW+HAGf7W9emX+vtY
+	RcCiAs2RyctGxNvkXjVgdThDiTSQja0gfW35BKz9V6AkIi//ms6hidrCx6cmJ8r81Xx9sIKBfft
+	EPvw7wClEXaOFLa1ynQkHA9GC8lt6FTMmSySvz6qDFH9BRaAVnTIyo8TtYUZfKxhevxknSUOMuT
+	/6nNEGfTi2l14WIIpIJrpzvxHP+QRrj0sAJ0SJMUCC8hejQ6sJbf4bUKcu/mWy4YVoc8ttF8AM2
+	VeColR1ryqy6VgZfwZcRDpYzBf3Y1HlD9a/Aa01064ub4j1Wf9kZnt6NNGZTIUe7sUd6Sj8OAFu
+	DN4FbLgJT99sZKoDUwSemn+YapxRlj6MkunDcxN5r3XLQm0nc6w2M+4pVfxLvnNIOihOMfQFDY4
+	5g1c3EZhdYi/bbbagtkWFLDAFvb6/GgM4w==
+X-Received: by 2002:a05:600c:a04:b0:4bc:3a6a:9578 with SMTP id 5b1f17b1804b1-4bd8c507b4emr41844395e9.33.1797344285504;
+        Tue, 15 Dec 2026 06:18:05 -0800 (PST)
 Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b65sm3988429f8f.12.2026.12.15.06.17.42
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1b24sm83854235e9.11.2026.12.15.06.18.04
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 06:17:42 -0800 (PST)
-Message-ID: <7ee90291-006b-49a3-aec7-0156676ad0b9@linaro.org>
-Date: Tue, 15 Dec 2026 14:17:42 +0000
+        Tue, 15 Dec 2026 06:18:05 -0800 (PST)
+Message-ID: <beb1fbd4-959a-49d2-bf5c-940da1f90089@linaro.org>
+Date: Tue, 15 Dec 2026 14:18:04 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -92,112 +91,73 @@ List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 34/36] perf test cs-etm: Test decoding of kernel
- modules
+Subject: Re: [PATCH v3 35/36] perf test cs-etm: Add an HHVM JIT call stack
+ test
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-perf-users@vger.kernel.org
 References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
- <20261214-james-coresight-jit-v3-34-ded477841da5@linaro.org>
- <sashiko-outbox-268899@kernel.org>
+ <20261214-james-coresight-jit-v3-35-ded477841da5@linaro.org>
+ <sashiko-outbox-268903@kernel.org>
 Content-Language: en-US
 From: James Clark <james.clark@linaro.org>
-In-Reply-To: <sashiko-outbox-268899@kernel.org>
+In-Reply-To: <sashiko-outbox-268903@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
-On 14/12/2026 15:38, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] perf test: kernel_module.sh fails without libopencsd instead
->    of skipping
-> - [Low] perf test: kernel_module.sh perf probe gate causes spurious
->    skips
-> - [Low] perf test: kernel_module.sh [ -r /proc/kcore ] misses
->    CAP_SYS_RAWIO/lockdown
+On 14/12/2026 15:39, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] perf test: hhvm-jit.sh missing libelf and libopencsd feature
+>    skip checks
 > --
 > 
-> commit ae39aa3eef554c872310c6706c9b09161e45ba1d
+> commit f4c9e44ff1ca814d8cae8072e5af0dca27059c9b
 > Author: James Clark <james.clark@linaro.org>
 > 
-> perf test cs-etm: Test decoding of kernel modules
+> perf test cs-etm: Add an HHVM JIT call stack test
 > 
-> This commit adds a shell test that records a kernel CoreSight ETM trace
-> with --kcore and verifies that etm4_enable and etm4_disable symbols are
-> decoded.
+> This commit adds a CoreSight shell test that records a Hack workload
+> under HHVM with jitdump enabled, injects the JIT symbols, and checks
+> that the decoded call stack matches the expected execution order.
 > 
->> diff --git a/tools/perf/tests/shell/coresight/kernel_module.sh b/tools/perf/tests/shell/coresight/kernel_module.sh
+>> diff --git a/tools/perf/tests/shell/coresight/hhvm-jit.sh b/tools/perf/tests/shell/coresight/hhvm-jit.sh
 >> new file mode 100755
->> index 0000000000000..e1de96a06e7ae
+>> index 0000000000000..a16453c8c618e
 >> --- /dev/null
->> +++ b/tools/perf/tests/shell/coresight/kernel_module.sh
->> @@ -0,0 +1,59 @@
->> +#!/bin/bash -e
->> +# CoreSight kernel module decode (exclusive)
->> +
+>> +++ b/tools/perf/tests/shell/coresight/hhvm-jit.sh
+>> @@ -0,0 +1,99 @@
+>> +#!/bin/bash
+>> +# CoreSight HHVM JIT call stacks
 >> +# SPDX-License-Identifier: GPL-2.0
 >> +
->> +# If CoreSight is not available, skip the test
->> +perf list pmu | grep -q cs_etm || exit 2
+>> +set -e
+>> +set -o pipefail
+>> +
+>> +perf list pmu | grep cs_etm > /dev/null || exit 2
+>> +# Require TRBE so that the trace always has virtual timestamps.
+>> +if ! ls /sys/bus/coresight/devices/trbe* > /dev/null 2>&1; then
+>> +	echo "No TRBE sinks, skipping"
+>> +	exit 2
+>> +fi
+>> +command -v hhvm > /dev/null || { echo "SKIP: missing hhvm"; exit 2; }
 > 
 > [Severity: Medium]
-> Should this also skip when perf is built without libopencsd?
+> Should the prerequisite checks also verify that perf was built with
+> libopencsd and libelf support?
 > 
-> OpenCSD decoding is opt-in via CORESIGHT=1, while cs_etm recording is
-> built unconditionally on arm64.  Without libopencsd, perf record succeeds
-> but perf script hits the stub cs_etm__process_auxtrace_info_full() and
-> exits non-zero under bash -e, failing silently instead of skipping.
+> CORESIGHT=1 (libopencsd) is opt-in and off in default perf builds, while
+> perf list pmu still reports cs_etm from sysfs.  On a default build, trace
+> decoding fails in cs_etm__process_auxtrace_info_full() under set -e
+> instead of skipping, leaving tmpdir behind.
 > 
-> Checking "perf check feature -q libopencsd || exit 2" (as in
-> tools/perf/tests/shell/lib/coresight_exception.sh) would skip cleanly.
-> 
-> [ ... ]
-> 
->> +if [ ! -r /proc/kcore ]; then
->> +	echo "[Skip] /proc/kcore is not available"
->> +	exit 2
->> +fi
-> 
-> [Severity: Low]
-> Can [ ! -r /proc/kcore ] pass even when /proc/kcore cannot be opened?
-> 
-> The -r check only tests DAC permissions, which pass for uid 0 without
-> calling open().  open_kcore() enforces CAP_SYS_RAWIO and LOCKDOWN_KCORE
-> at open() time, so perf record --kcore will fail instead of skipping in
-> a container without CAP_SYS_RAWIO or under kernel lockdown.
-> 
-> Opening /proc/kcore directly (matching record__kcore_readable()) would
-> skip cleanly when open() is denied.
-> 
->> +
->> +if ! perf probe --dry-run --module coresight_etm4x \
->> +	--add etm4_enable > /dev/null 2>&1 &&
->> +   ! perf probe --dry-run --add etm4_enable > /dev/null 2>&1; then
->> +	echo "[Skip] Kernel debug symbols for Coresight aren't available"
->> +	exit 2
->> +fi
-> 
-> [Severity: Low]
-> Does gating on perf probe --dry-run --add cause spurious skips when
-> symbols are already available in /proc/kallsyms?
-> 
-> Even with --dry-run, perf_add_probe_events() calls
-> apply_perf_probe_events() -> open_trace_file(), which opens
-> <tracefs>/kprobe_events and fails if CONFIG_KPROBE_EVENTS is disabled or
-> tracefs is not mounted.
-> 
-> Without -f, get_new_event_name() also fails with -EEXIST if
-> probe:etm4_enable already exists.
-> 
-> When coresight_etm4x is a module with stripped or absent .ko files,
-> dso__load() skips dso__load_kernel_sym() for kernel modules, so
-> perf probe --module cannot fall back to /proc/kallsyms even though
-> perf record --kcore and perf script can decode those symbols.
-> 
-> Checking /proc/kallsyms or perf kallsyms directly would avoid these
-> spurious skips.
+> Similarly, perf built with NO_LIBELF=1 omits jitdump support, causing
+> perf inject --jit to fail instead of skipping.  Adding perf check
+> feature -q libopencsd and perf check feature -q libelf guards (exiting
+> with 2) before creating tmpdir would handle both configurations.
 > 
 
-More edge cases to ignore.
+
+Not consistent with the other tests.
 
