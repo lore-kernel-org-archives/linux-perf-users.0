@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797294000;
-	b=XOLcQorVq4pWIl8ZvO3fmPefNaYSIGnp8uC0m1a9pLzqoJK/AP8rb2ArG6A6i9asz0+l
-	 tXoyOlAO3jWMYoSmL2NUoNlibcFivR5b43qnU1kRFSrlCe3bF9YzMmXf1mi6E2RvsZLN8
-	 Rjh0DkLF941SAbfduf2RlPX/99293Lu4jKgIHdtnNrQrZn4rKVQulIWoG7y2DpmhSgw2a
-	 sqbsk0wfb1w9PzyOnWgb9rF8B/iSYx/nriIHH8FyLUInTLByV2oXv6MO+G4kewt8pqu6H
-	 2yuGzgKvrhECg2fE0Fds/9bKoSAhIZb9ngzmsS+a8YrwHSgv6XpS3JGadU+NJSdtEXA==
+	t=1797294018;
+	b=evNLIZUbZhGtBKbilIUAGDo8H72/i1+5dEVatsNtjs5fGoy4DviibDxkq5FGrAH4tr4P
+	 W3crXhm2iPEBfTjO78c4wvVuYUWwTjZK5iGsPfY1Ow2nBNTGISh8FmGJOdVCNdGe6UvQh
+	 zhwHVdh71gLi6kn5TNZGK8HW6vAjjGQnCy+Nk3OVdeWMcWC21TPv5kaMG6vGAjNqsSkko
+	 pNLcUj5LJrI+Y4kDvQ1kCjDVaBy9mZmCx7AdVSZ0lW/Mi6vHklpWRAvN8rNbLdYKTh1oG
+	 vSEB3o9OIwuDz44NjjNLIg7eHHZEIBLEj5o44fwwEb+AVDQpbVfU3pBj42eRLBHNsHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797294000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797294018;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/lCUqO1s8pCz8C7/y+us3XJuO8FSj/oBAf2OkAFIbio=;
-	b=Y77aoiKIUa2JE8+GENr5FvgHikP/MyXEdXDkBSQF+kOC36GmVkBgsW0EcWY5W8JcDvzy
-	 4x0gcRYSw1gmJuNVV3itSfvU1fYg/c7W0ngQOADRI/vOLr7mDpYhtFil9OVKcQ803+jbY
-	 ww8kE7y6ksRIvkCtiaWfwRKj67odU1l234KypKkbbYdA36oLebXNH9dOxwOu/F3nHRghm
-	 aNlOGuNC/kxzzgRseeR08fPdfYyYX6fIWvF7kzVf4qhwP/+hSaAGnarSSWj8yOYDR08tu
-	 6lDzTFu1gqzwEL9ihaOM05LrO1P4qp6w4Kl2iPDxE9zCCghNG4P8Ikoz1SOPEOEPvlg==
+	bh=sadcvpR5cbA7IXhLEGdgR345nAAO1TfPGTBj0wuiwPk=;
+	b=wxBHctZxHVOEKY5sdDKXonWLjSIWcfGNh/M+STPexi+YzfyxbLbQNeqk4yUy/7xEA4J8
+	 Nd2ntc/ZzhK1t777flzg+pg9WeiXeY67u9eOT3J1XDNhO3ZF3xX81tdiOkI8X0JODBf/r
+	 Jcyfzb1EUygT32I+ovyLUMEaSUAEsM9NLsWUjI2fGqpdjZi/Dj962MIAyqdRSaQhjyXWs
+	 TVESyWJN5oSZVcfoDvynpIbPB5dSoU08tkzqFyxsGDTanK8DwNYSSavZ+GYxbwQZn8eev
+	 Oq3PWxJXzWBHzgZEeCZurLFiwZT25baL1SWaOPsO+xxvE03YpRYXG3WfF1vt9q4f21A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5QIjq2j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n0ecGUch;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18276606A31D
-	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 00:19:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21415606A31F
+	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 00:20:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5QIjq2j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28ACC1F00936;
-	Tue, 15 Dec 2026 00:19:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n0ecGUch
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 936971F01564;
+	Tue, 15 Dec 2026 00:20:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797293999;
-	bh=/lCUqO1s8pCz8C7/y+us3XJuO8FSj/oBAf2OkAFIbio=;
+	s=k20260515; t=1797294017;
+	bh=sadcvpR5cbA7IXhLEGdgR345nAAO1TfPGTBj0wuiwPk=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=k5QIjq2jMdsd7SEJedDiBjKq0Tm+j1MgfBQmT15126Plkh0la5A28bz33Mr8sccr5
-	 4h7W0APVQ/VHjhZ5kCm+CBb+4CNcyJYYMa/tl0sk8mrNOvn9TaSEkfMnIOdi/69aGu
-	 sEn23+pbqQgKybzdGbyS1z1wNsYaxNstAdDuzvfam5adEj1J3cp1xQuvGOsB9TdTVc
-	 dcjLKAEpZD6kRb5hItNpOPDIaBTUf+J/rAnl1hP8nZDH4541IcuyDgGvPd2QhLW+Ln
-	 hG37oLfd0w8TKva+AlIM+ZyRbqvH/HVVDb/GPjd9RRniQ/iAkOXNR7euKrNzxtCJqs
-	 lyoy7HWoDVqnA==
-Message-ID: <sashiko-outbox-269691@kernel.org>
+	b=n0ecGUchmN51ldplkm0kTtqlvY+VzAslK89ERNsGM/zDXG0CNJUHurXaKdUrBQlvF
+	 dcNGj9lGXH4r68mIPECRZzO2/fbt1PwW4e3KmglK4ac7jBFiARKm1KGdAN+61XVGPl
+	 4Cdweqe+3tYej8W7pvK2CbR9z8wUqkouqzuYo/Z/Q/bpuW08pgp6EEOoa5LqiFgqWg
+	 TA4jSIYm4vAA+KNO+yg8V9Ej7KiY7YHNcEGFh3dL5jDybNHLj/FijTmBDJHd61FGJb
+	 11IFchODVGE+5mHVA+0RdKyjxt6yvQ6J2CPFu8cKOgxs3RDpZCYa+D9gOKAoxFIO9S
+	 gNAAGa4t/gQaA==
+Message-ID: <sashiko-outbox-269692@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/4] perf tool_pmu: Add schedstat events
+Subject: Re: [PATCH v3 2/4] perf tool_pmu: Add network events
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>, linux-perf-users@vger.kernel.org
-In-Reply-To: <20261214235702.2992429-4-irogers@google.com>
+In-Reply-To: <20261214235702.2992429-3-irogers@google.com>
 References: <20261214235702.2992429-1-irogers@google.com>
- <20261214235702.2992429-4-irogers@google.com>
+ <20261214235702.2992429-3-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -59,294 +59,175 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 00:19:58 +0000
+Date: Tue, 15 Dec 2026 00:20:17 +0000
 
-Thank you for your contribution! Sashiko AI review found 9 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] perf: five schedstat tool events silently report 0 when
-  sched_schedstats=3D0
-- [Medium] perf tool_pmu: stale schedstat snapshot reuse within 10 ms
-  TTL in read_sched_stat()
-- [Medium] perf tool_pmu: 32-bit schedstat wraparound underflows
-  evsel__compute_deltas()
-- [Medium] perf tool_pmu: CPU hot-unplug permanently poisons schedstat
-  counts->scaled
-- [Medium] perf tool_pmu: read_sched_stat() pre-scan TTL and missing
-  batch pin collapse cache
-- [Low] perf: read_sched_stat_all() ignores /proc/schedstat version
-  header
-- [Low] perf tool_pmu: broken line resync after io__get_dec() consumes
-  newline
-- [Low] perf tool_pmu: unconditional per-lookup fstat() syscall in
-  read_sched_stat()
-- [Low] perf tool_pmu: evsel__tool_pmu_exit() does not clear
-  schedstat_cache
+- [Medium] perf tool_pmu: 64-bit underflow in net_* interval reads on
+  interface removal
+- [Low] perf evsel: O(C^2) CPU-map equality scan in
+  evsel__group_member_cpu_action()
+- [Low] perf tool_pmu: uncached /proc/net/dev reads amplify multi-event
+  overhead
+- [Low] perf: evsel__tool_pmu_open_one() opens /proc/net/dev without
+  O_CLOEXEC
 --
 
-commit adc99910958d8882bdeb859596fd9d8b7da6fa33
+commit ca93c1e703a902c67fcfc4624871f2941df80fe7
 Author: Ian Rogers <irogers@google.com>
 
-perf tool_pmu: Add schedstat events
+perf tool_pmu: Add network events
 
-This commit adds eight per-CPU tool PMU events backed by /proc/schedstat,
-using a single-pass snapshot cache and delta tracking across enable/disable
-transitions.
+This commit adds system-wide network tool PMU events backed by /proc/net/dev
+and updates group enable/disable and CPU-map handling for grouped tool even=
+ts.
+
+> diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
+> index 6cfe26a5d7782..4d06095d1d6be 100644
+> --- a/tools/perf/util/evsel.c
+> +++ b/tools/perf/util/evsel.c
+> @@ -1899,6 +1899,68 @@ int evsel__append_addr_filter(struct evsel *evsel,=
+ const char *filter)
+>  	return evsel__append_filter(evsel, "%s,%s", filter);
+>  }
+> =20
+> +static int evsel__group_member_cpu_action(struct evsel *leader, struct e=
+vsel *member,
+> +					  int cpu_map_idx, bool enable)
+> +{
+> +	struct perf_cpu cpu;
+> +	int m_idx, err =3D 0;
+> +
+> +	if (perf_cpu_map__equal(leader->core.cpus, member->core.cpus))
+> +		return enable ? evsel__enable_cpu(member, cpu_map_idx)
+> +			      : evsel__disable_cpu(member, cpu_map_idx);
+
+[Severity: Low]
+Can perf_cpu_map__equal() here turn group enable/disable into O(C^2) over
+C CPUs?
+
+In system-wide mode (-a without -C), __perf_evlist__propagate_maps()
+allocates a separate online CPU map for tool events with empty pmu_cpus.
+For per-CPU tool members like user_time or system_time in a mixed group
+such as {cycles,user_time}, leader->core.cpus and member->core.cpus hold
+the same CPUs in distinct allocations, so perf_cpu_map__equal() misses
+the pointer fast path and scans all C CPUs on every cpu_map_idx.
+
+[ ... ]
 
 > diff --git a/tools/perf/util/tool_pmu.c b/tools/perf/util/tool_pmu.c
-> index ee45f9157d7ff..8ffab4c16033d 100644
+> index ea4edb6864763..ee45f9157d7ff 100644
 > --- a/tools/perf/util/tool_pmu.c
 > +++ b/tools/perf/util/tool_pmu.c
 
 [ ... ]
 
-> @@ -214,6 +222,245 @@ static int read_stat_field(int fd, struct perf_cpu =
-cpu, int field, __u64 *val)
->  	return -EINVAL;
->  }
-
-[ ... ]
-
-> +static int parse_sched_stat_cpu_line(struct io *io, __u64 vals[NR_SCHEDS=
-TAT_EVENTS])
+> +static int read_net_dev(int fd, enum tool_pmu_event ev, __u64 *val)
 > +{
-> +	__u64 v;
-> +	int sep;
-> +
-> +	for (int i =3D 1; i <=3D 9; i++) {
-> +		sep =3D io__get_dec(io, &v);
-> +		if (sep < 0 || (sep !=3D ' ' && sep !=3D '\n')) {
-> +			if (!(sep =3D=3D -1 && io->eof))
-> +				read_until_char(io, '\n');
-> +			return -EINVAL;
-> +		}
-
-[Severity: Low]
-Can this line-resync skip the next valid cpuN line when a malformed line en=
-ds
-with a newline where a digit is expected?
-
-In tools/lib/api/io.h, io__get_dec() consumes the first character even if it
-is '\n' and returns -2 instead of '\n'.  Calling read_until_char(io, '\n') =
-on
--2 then discards the following line; the same check after
-io__get_dec(&io, &cpu_num) in read_sched_stat_all() has the same problem on=
- a
-line like "cpu\n".
-
-[ ... ]
-
-> +static int read_sched_stat_all(int fd, struct schedstat_cache *cache)
-> +{
-> +	size_t max_cpu =3D 0;
-> +	char buf[8192];
 > +	struct io io;
-> +	int ch;
-> +
-> +	for (size_t i =3D 0; i < cache->cap; i++)
-> +		cache->cpus[i].present =3D false;
+> +	char buf[4096];
+> +	int index =3D ev - TOOL_PMU__EVENT_NET_RX_BYTES;
 > +
 > +	io__init(&io, fd, buf, sizeof(buf));
 > +	lseek(fd, 0, SEEK_SET);
-> +
-> +	while (!((ch =3D io__get_char(&io)) =3D=3D -1 && io.eof)) {
-> +		__u64 cpu_num, vals[NR_SCHEDSTAT_EVENTS];
-> +		int c;
-> +
-> +		if (ch !=3D 'c') {
-> +			if (ch !=3D '\n')
-> +				read_until_char(&io, '\n');
-> +			continue;
-> +		}
 
 [Severity: Low]
-Should read_sched_stat_all() validate the /proc/schedstat version header
-before parsing cpu lines?
+Should /proc/net/dev reads be cached across net_* events within a read
+batch?
 
-Right now every line not starting with 'c' is skipped and
-parse_sched_stat_cpu_line() assumes the v15-v17 nine-field layout, discardi=
-ng
-any trailing columns.  Unlike perf_event__synthesize_schedstat() in
-tools/perf/util/synthetic-events.c, an incompatible schedstat version would
-silently map unrelated fields to the wrong events instead of failing.
+Each net_* event currently rewinds and parses the entire /proc/net/dev
+file only to keep one column and discard the other 15.  Monitoring
+multiple net_* events together in perf stat -a -I repeats the kernel's
+dev_get_stats() per-device, per-CPU aggregation up to 16 times per
+interval and introduces snapshot skew between sibling counters, unlike
+memory_* events which read_tool_counters() batches via
+tool_pmu__memory_cache_begin() and tool_pmu__memory_cache_end().
 
 [ ... ]
 
-> +static int read_sched_stat(const struct evsel *evsel, int fd,
-> +			   struct perf_cpu cpu, enum tool_pmu_event ev,
-> +			   enum schedstat_read_phase phase, __u64 *val)
-> +{
-> +	int ev_idx =3D ev - TOOL_PMU__EVENT_SCHEDSTAT_YIELD;
-> +	u64 now, read_start;
-> +	struct stat st;
-> +	int ret;
-> +
-> +	if (!tool_pmu__is_sched_stat_event(ev) || cpu.cpu < 0)
-> +		return -EINVAL;
-> +
-> +	if (fstat(fd, &st) < 0)
-> +		return -errno;
-
-[Severity: Low]
-Is it necessary to call fstat(fd, &st) on every per-CPU lookup?
-
-Every cpu_map_idx for a schedstat evsel shares the same fd stored at slot
-(0, 0), and on procfs st_size is 0 so mtim is not checked anyway.  On
-high-CPU-count systems this adds O(N_events * N_cpus) redundant fstat()
-syscalls per enable, disable, and interval read pass.
-
-> +	pthread_mutex_lock(&schedstat_cache.lock);
-> +	now =3D rdclock();
-> +	if (schedstat_cache.nr_cpus &&
-> +	    schedstat_cache.phase =3D=3D phase &&
-> +	    schedstat_cache.dev =3D=3D st.st_dev &&
-> +	    schedstat_cache.ino =3D=3D st.st_ino &&
-> +	    schedstat_cache.size =3D=3D st.st_size &&
-> +	    (st.st_size =3D=3D 0 ||
-> +	     (schedstat_cache.mtim.tv_sec =3D=3D st.st_mtim.tv_sec &&
-> +	      schedstat_cache.mtim.tv_nsec =3D=3D st.st_mtim.tv_nsec)) &&
-> +	    now >=3D schedstat_cache.time_ns &&
-> +	    now - schedstat_cache.time_ns <=3D TOOL_PMU_CACHE_TTL_NS &&
-> +	    !(schedstat_cache.first_evsel =3D=3D evsel &&
-> +	      schedstat_cache.first_cpu =3D=3D cpu.cpu) &&
-> +	    !(schedstat_cache.last_evsel =3D=3D evsel &&
-> +	      schedstat_cache.last_cpu =3D=3D cpu.cpu)) {
-
-[Severity: Medium]
-Can this cache-hit check serve stale snapshots to a different schedstat evs=
-el
-enabled or disabled separately within 10 ms?
-
-In perf stat --control, evlist__ctlfd_enable() enables or disables individu=
-al
-evsels one at a time.  Enabling a second schedstat event within
-TOOL_PMU_CACHE_TTL_NS sees the same phase and a different evsel pointer, so
-it reuses the earlier event's /proc/schedstat snapshot as its baseline (and
-similarly drops counts on separate disables).
-
-> +		schedstat_cache.last_evsel =3D evsel;
-> +		schedstat_cache.last_cpu =3D cpu.cpu;
-> +		if ((size_t)cpu.cpu >=3D schedstat_cache.nr_cpus ||
-> +		    !schedstat_cache.cpus[cpu.cpu].present) {
-> +			pthread_mutex_unlock(&schedstat_cache.lock);
-> +			return -EINVAL;
-> +		}
-
-[Severity: Medium]
-What happens when a monitored CPU is hot-unplugged during a perf stat -I ru=
-n?
-
-/proc/schedstat omits offline CPUs, so read_sched_stat() returns -EINVAL and
-evsel__tool_pmu_read() propagates it to read_counter_cpu().  There, any
-non-zero error sets counter->counts->scaled =3D -1 and aborts reads for the
-remaining online CPUs, permanently reporting <not counted> for the entire
-evsel across all subsequent intervals even if the CPU comes back online.
+> @@ -842,40 +963,58 @@ static int open_memory_pid_dir(enum tool_pmu_event =
+ev, int pid,
 
 [ ... ]
 
-> +	read_start =3D rdclock();
-> +	ret =3D read_sched_stat_all(fd, &schedstat_cache);
-> +	if (ret) {
-> +		pthread_mutex_unlock(&schedstat_cache.lock);
-> +		return ret;
-> +	}
-> +
-> +	schedstat_cache.phase =3D phase;
-> +	schedstat_cache.dev =3D st.st_dev;
-> +	schedstat_cache.ino =3D st.st_ino;
-> +	schedstat_cache.size =3D st.st_size;
-> +	schedstat_cache.mtim =3D st.st_mtim;
-> +	schedstat_cache.time_ns =3D read_start;
-
-[Severity: Medium]
-Will recording the pre-scan timestamp and relying only on a 10 ms TTL defeat
-the snapshot cache on large systems?
-
-Because /proc/schedstat scales with O(N_cpus * N_domains), a scan that takes
-more than 10 ms publishes an entry that is already expired when the next CPU
-lookup runs, collapsing back to O(N_events * N_cpus^2) rescans.  Unlike the
-memory tool caches pinned by tool_pmu__memory_cache_begin()/end() across
-read_tool_counters(), schedstat_cache has no batch pin, so interleaved
-memory_* reads or CPU-major enable/disable sweeps can also expire it mid-pa=
-ss.
-
-> +	schedstat_cache.first_evsel =3D evsel;
-> +	schedstat_cache.first_cpu =3D cpu.cpu;
-> +	schedstat_cache.last_evsel =3D evsel;
-> +	schedstat_cache.last_cpu =3D cpu.cpu;
-
-[Severity: Low]
-Does evsel__tool_pmu_exit() need to invalidate schedstat_cache when a
-schedstat evsel is destroyed?
-
-evsel__put() frees the evsel without clearing first_evsel or last_evsel,
-leaving dangling pointers in process-global state.  In callers that create
-and destroy evsels within one process (such as the perf Python bindings), a
-new schedstat evsel allocated at a different address within 10 ms will not
-match either saved pointer and can receive stale counts from the destroyed
-evsel.
-
-[ ... ]
-
-> @@ -989,6 +1251,15 @@ static int evsel__tool_pmu_open_one(struct evsel *e=
-vsel, enum tool_pmu_event ev,
->  				if (fd < 0)
->  					return -errno;
->  			}
-> +		} else if (tool_pmu__is_sched_stat_event(ev)) {
+> +		if (tool_pmu__is_net_event(ev)) {
 > +			if (pid > -1 || evsel->cgrp)
 > +				return -EINVAL;
 > +			if (idx =3D=3D 0 && thread =3D=3D 0) {
-> +				snprintf(buf, sizeof(buf), "%s/schedstat", procfs__mountpoint());
+> +				snprintf(buf, sizeof(buf), "%s/net/dev", procfs__mountpoint());
 > +				fd =3D open(buf, O_RDONLY);
 > +				if (fd < 0)
 > +					return -errno;
 > +			}
->  		} else {
 
-[Severity: Medium]
-Should opening schedstat_yield, schedstat_schedule, schedstat_schedule_idle,
-schedstat_wake, or schedstat_wake_local check
-/proc/sys/kernel/sched_schedstats?
+[Severity: Low]
+Is O_CLOEXEC missing on this open() of /proc/net/dev?
 
-Those five runqueue counters are gated on the sched_schedstats static key,
-which defaults to 0 in the kernel.  Without checking or enabling that sysctl
-(as enable_sched_schedstats() in tools/perf/builtin-sched.c does) or
-documenting the requirement in tool.json, perf stat silently reports 0 for
-all five events on default kernels, as seen in the commit message example.
+In perf stat record with --post, __run_perf_stat() leaves evsel_list open
+while run_perf_stat() executes system(post_cmd), so the child inherits
+the /proc/net/dev descriptor across exec() and pins a struct net
+reference.
 
 [ ... ]
 
-> @@ -1635,11 +1926,12 @@ int evsel__tool_pmu_read(struct evsel *evsel, int=
+> @@ -1442,11 +1606,29 @@ int evsel__tool_pmu_read(struct evsel *evsel, int=
  cpu_map_idx, int thread)
->  							   cpu_map_idx, thread);
->  			__u64 cur_time;
+>  		}
+>  		break;
+>  	case TOOL_PMU__EVENT_USER_TIME:
+> -	case TOOL_PMU__EVENT_SYSTEM_TIME: {
+> -		__u64 accumulated =3D *(__u64 *)xyarray__entry(evsel->process_time.acc=
+umulated_times,
+> -							     cpu_map_idx, thread);
+> -
+> -		if (evsel->disabled) {
+> +	case TOOL_PMU__EVENT_SYSTEM_TIME:
+> +	case TOOL_PMU__EVENT_NET_RX_BYTES:
+
+[ ... ]
+
+> +	case TOOL_PMU__EVENT_NET_TX_COMPRESSED: {
+> +		__u64 *accumulated_ptr =3D evsel->process_time.accumulated_times ?
+> +			xyarray__entry(evsel->process_time.accumulated_times, cpu_map_idx, th=
+read) :
+> +			NULL;
+> +		__u64 accumulated =3D accumulated_ptr ? *accumulated_ptr : 0;
+> +
+> +		if (!accumulated_ptr || evsel->disabled) {
+>  			delta_start =3D accumulated;
+>  		} else {
+>  			__u64 *start_time =3D xyarray__entry(evsel->process_time.start_times,
+> @@ -1455,13 +1637,14 @@ int evsel__tool_pmu_read(struct evsel *evsel, int=
+ cpu_map_idx, int thread)
 > =20
-> -			err =3D tool_pmu__read_stat(evsel, cpu_map_idx, thread, &cur_time);
-> +			err =3D tool_pmu__read_stat(evsel, cpu_map_idx, thread,
-> +						  SCHEDSTAT_PHASE_READ, &cur_time);
+>  			err =3D tool_pmu__read_stat(evsel, cpu_map_idx, thread, &cur_time);
 >  			if (!err) {
-> -				if (start_time && *start_time !=3D INVALID_START_TIME &&
-> -				    cur_time >=3D *start_time)
-> -					delta_start =3D accumulated + (cur_time - *start_time);
-> +				if (start_time && *start_time !=3D INVALID_START_TIME)
-> +					delta_start =3D accumulated +
-> +						tool_pmu__counter_delta(ev, cur_time, *start_time);
+> -				if (*start_time !=3D INVALID_START_TIME && cur_time >=3D *start_time)
+> +				if (start_time && *start_time !=3D INVALID_START_TIME &&
+> +				    cur_time >=3D *start_time)
+>  					delta_start =3D accumulated + (cur_time - *start_time);
 >  				else
 >  					delta_start =3D accumulated;
 >  			}
+>  		}
+> -		adjust =3D true;
+> +		adjust =3D (ev =3D=3D TOOL_PMU__EVENT_USER_TIME || ev =3D=3D TOOL_PMU_=
+_EVENT_SYSTEM_TIME);
+>  		break;
+>  	}
 
 [Severity: Medium]
-Can 32-bit schedstat counters wrap and underflow evsel__compute_deltas()
-during long perf stat -I runs?
+Can removing a network interface between intervals cause an unsigned
+64-bit underflow in net_* counts?
 
-tool_pmu__counter_delta() truncates (cur - start) to __u32 for the five
-32-bit schedstat counters, and evsel__tool_pmu_read() never folds the delta
-into *accumulated_ptr or advances *start_time.  Once cumulative events since
-enable reach 2^32, delta_start wraps back near 0 and the 64-bit unsigned
-subtraction in evsel__compute_deltas() underflows to ~0xffffffff00000000ULL;
-folding each read's delta into *accumulated_ptr and updating
-*start_time =3D cur_time would keep the total monotonic.
+read_net_dev() sums counters across all interfaces currently present in
+/proc/net/dev, so deleting an interface (such as a container veth)
+causes delta_start to drop below the previously recorded old_count->val.
+Because perf_counts__update() is called with raw=3Dtrue, count->val is
+stored directly without clamping, and evsel__compute_deltas() then
+computes count->val - tmp.val in unsigned 64-bit arithmetic, wrapping
+the reported interval count to ~2^64.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214235702.2992=
-429-1-irogers@google.com?part=3D3
+429-1-irogers@google.com?part=3D2
