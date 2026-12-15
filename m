@@ -1,78 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797367823;
-	b=gJAiwhr5vtXrvr9xfp7rHlrwcOxqF88myWa4pEe5VzSRSzPQR8aAoWWKhEQQpcAbSGOb
-	 wOLfbJ2MUecbUwVXAOseS0mCsRkIBU5elZh/p7lNg5oBl7lr/GikKSchrewLpgJziM7aX
-	 lM7KRrPFAOkk3s1EU73JV+wwt3i9GXYwBJDld23QbI+eOYDZGpVh+iuzPzuqjZREhv5eU
-	 V5CkvX8wJ24WpTVO64Nbek/KTs8wCvM96mkbx7BczrmTPGNNEtYhYAcGEmCPgGODGNwLC
-	 OQsnRqqh5jGRicfg5fVSDidouYNIxxic0b0LbDojT7hMocUa7s15Ghc8jAvQ3Ct+sCw==
+	t=1797370396;
+	b=f5uYYVqaqGUDrHSYcgIQSaDOEj5IHWVthXQYU692AR+c8bfc7JqjwRUKMV/7FXUU14B5
+	 T3Hrfzl4jt8Mk97rXepK63z7rVAQtaCjIh9ry/OJVz0Wa9mrVLLgbmh5mGxS2J6buogN1
+	 lUxKztrxPH9dy7hC2EEgaE2UBpLDRR8I1xTxrCHXs3k4hn2uCgar4GxvMoY9z4wURi3t6
+	 Et/3N5SRY6pgZIpdbSQbUhgvbMNXk4EB6xEwN9xU8wokeW/QJedRqkT2J1XAlLL6VI+PX
+	 YOGqJe7S01d8sPjWr3VmQPbOTcS02JsbIdI/iMqrJJ5BiOoMD/eDbYcgw+6EHFDbB5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797367823;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=cIYKm2mFOhv5ZVQ6P6BHxBbNwUBm46cGPUMnDM+u7O0=;
-	b=trMXnXd3Bj8ywtpDx64Sftlta/JofzlEBPuGWzx3m0nMT7viObBY/e8nbRcGNeFSj3G0
-	 nI1zenpw26zK1TF8rCjzLqdTP6QOv9P3LnPEXntU43ULMyWbfRELPLCwpu0BZKUg1a+Zr
-	 2StLw3U/TamW8WwOwsQ/I4DkTnus6Vk4BVjddHBSHhOBF+9M2ysdE7RkFEPO2p4aURxY5
-	 AIRmbzZw7xrfem9mJhr0GXEUekXR03trECdww61bFOAGXLdkM+/KY9KzavjYsxBG2tVZx
-	 FtsSEE9i/zU+/jlKG+7Fv8Hd6/ISZUrws6eqlRP8f2yXJm4EzprUEIhDFMWW2W2oZdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797370396;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=jF/gouO3XLLIfZQ0Cps1rHNa4M++rD0GmPC1CbrljeU=;
+	b=hqj/oEfdEtHf+/gBwcYLDMMQziApJQSeMhCcFhbsucwyRnY6wF1cp7aY70ofrly2dGGx
+	 nlJkS9yT8PX2iE+y+AyByevyln1YdPTyyWgFw0ugQtWA2CguLnd4acdSTT+b8Ii2N1F/Z
+	 hS8J7Mac2phgd6TZt5gDmucuJ0Qr6uXRBpttDmiQjLamGJeT0co4kH9FQxzvZ2tnka52D
+	 PkpBOrghUxpKwB245KolaVGBFRXtR9JsGeIw1j1w4M41Tn+qIXJt7G3XxtH0vNYgrRKY9
+	 vDgz0zejM9dgYaWUQ4XIB6xOf0BGOTLU/4konfjciJDuL9JIfK1DXlpMFUbtBddaKLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=x3R29KLv;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iALiXn6F;
+	arc=none smtp.remote-ip=74.125.82.71
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 162C3606A31F;
-	Tue, 15 Dec 2026 20:50:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 162C3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27095606A31F
+	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 21:33:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27095606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=x3R29KLv
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jpq1c4WnCz8vpW;
-	Tue, 15 Dec 2026 21:50:12 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797367812;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=cIYKm2mFOhv5ZVQ6P6BHxBbNwUBm46cGPUMnDM+u7O0=;
-	b=x3R29KLv1WMB/Hy3r2UeBV86OIuabGIOfu1BfAUisvZ8EUYxFEuI6F0+0R5qrq9fhBO2/x
-	9Gig0vnILWTuPMCLZ+dYOlG3qP/w1pJsyLJFeH+h/N4oNwoK86lgGKBuPC3m2mfOgyfa7S
-	TgPe6JJW+Oaq+C8MPOicPKWzjHMBVBmQT6jRoi295U8vWHW6242NJhEIdnBFsmv3q2QQ9O
-	s4DTLboUQ2wnL/hc9psgC6T9asqN9fbLqugXhBEqf34pk83q35ynAWzcLpHqXgEeOBJZf9
-	tsm6dMqe+d4C46NJA0BVorWTOQKyXbM42Ri85fJ42DHqiYm04oBLioBeneO1fA==
-From: Oancea Catalin <john3@mailbox.org>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Kan Liang <kan.liang@linux.intel.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ravi Bangoria <ravi.bangoria@amd.com>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>
-Subject: Re: [PATCH v7 2/4] perf/core: Throttle a group from an irq_work
-Date: Tue, 15 Dec 2026 22:50:09 +0200
-Message-ID: <20261215205009.53978-1-john3@mailbox.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215090629.GW2668804@noisy.programming.kicks-ass.net>
-References: <20261215064712.2176-1-john3@mailbox.org> <20261215064712.2176-3-john3@mailbox.org> <20261215090629.GW2668804@noisy.programming.kicks-ass.net>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iALiXn6F
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b5d5f0e191so941109c88.0
+        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 13:33:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797370394; x=1797975194; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jF/gouO3XLLIfZQ0Cps1rHNa4M++rD0GmPC1CbrljeU=;
+        b=iALiXn6FaiyVGqDcS7jyjsTcojf/YKFg9ocxOciR9YeuLgVJJyAyRv04ETYjAe75KN
+         tHDKVQQPklrdI3TMC/+oLN17fcyfjvdOhVmcsk6kesiaUTtp2Phl+94ucvZM8J/cpCuz
+         1D4kGnVb3RC4BmR1MtEGxA6nOxY6B8ymPdakuwTvTnT3AmQR/zuTgZCuFIZSqj7SVb4a
+         4vYr6ij6efVItfZ0b7kMjxErlIhvAgz/nv9laxx1yqIK+N2t8ZY/zx+UpWHlhrCf6Vbf
+         9PsnDGNXOUUYci7NFx2zCeMaTysR6aO7NDmucwtfIxAohdd9tQfi+iuhZQKIZ+42X0Vu
+         AV6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797370394; x=1797975194;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jF/gouO3XLLIfZQ0Cps1rHNa4M++rD0GmPC1CbrljeU=;
+        b=lsMkUsEttuFUrhwUBStKhPL36/cI/UQmSKlphwEuWaVnyQhXi0PJWVQ7X/qLc+sO8a
+         3LdOxA231OWiC+OsIsDUXitRRrds7AMJhHk7CVEuzFh16NFJxLkhpJo0GlB7+vl9vxvy
+         OXPGYP/xRsq3r/jmst9w37OAOzOv9haouk7Z0iHPwwJ7K+8TBUjOPFggqoPyR82YhkQL
+         6KLK5wleQKDekL7R2tC3P5MFJoyYzDoXJFBSe2rprOwxQQU/gd2+atRyH2fcNi9lg17b
+         6BZpeusJiD0NxI9aiffa6j2Gvl+5uiFYWN/Ux3giZgGFy2mDaQqR++AJOXKgqkq9bW2i
+         NNHg==
+X-Forwarded-Encrypted: i=1; AL+hErEyxijtit+QFhuGTRTRSqFU1SW831m7ZtmW8Td6Ggi9dfprzu3JkJGkpmVPrdcjYeJGSOG68/ZLQq+LUOkzLgqX@vger.kernel.org
+X-Gm-Message-State: AB4q+uFVMLFjNMMHi4+Rmsnu0z4ZYYAvlBzYIYyPwPChEAaizyVMLMna
+	0VzTIGErizrqKvpfUbeYqxN/L5lEq089yHIdgRH43hfRDREt6hAGkeWSbZjfQo4ZpYWZk4txTLC
+	xK63A6+C5og==
+X-Received: from dlgw30-n1.prod.google.com ([2002:a05:701a:cc9e:10b0:1b6:27e8:4716])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:6981:20b0:1b3:8814:8383
+ with SMTP id a92af1059eb24-1b857c08696mr717322c88.9.1797370393912; Tue, 15
+ Dec 2026 13:33:13 -0800 (PST)
+Date: Tue, 15 Dec 2026 13:32:19 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -81,55 +75,123 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-MBO-RS-ID: 69a14e35793733a363b
-X-MBO-RS-META: 8768bqn4ksy58k393nc8kmm4qxum3opu
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <cover.1797367001.git.irogers@google.com>
+Subject: [PATCH v2 00/11] perf vendor events intel: Event updates and Diamond
+ Rapids metrics
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Dapeng Mi <dapeng1.mi@linux.intel.com>, Zide Chen <zide.chen@intel.com>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: Thomas Falcon <thomas.falcon@intel.com>, Perry Taylor <perry.taylor@intel.com>, 
+	Ed Baker <edward.baker@intel.com>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 15, 2026 at 10:06:29AM +0100, Peter Zijlstra wrote:
-> I do not understand. perf_install_in_context() must use IPI if the
-> context is active. If the context is not active __perf_pending_disable()
-> will see cpu<0 and not do anything, since event_switch_out() has done.
+Update Intel vendor events for 10 models to the latest intel/perfmon
+releases and add the Diamond Rapids v1.0 metrics. The JSON is
+re-generated with create_perf_json.py from:
 
-It does for an enabled event. But an event that is opened disabled takes
-the shortcut from db0503e4f675 and never gets that far:
+  https://github.com/captain5050/perfmon/tree/pdist-spelling-fixes
 
-	if (__perf_effective_state(event) == PERF_EVENT_STATE_OFF &&
-	    ctx->nr_events && !is_cgroup_event(event)) {
-		raw_spin_lock_irq(&ctx->lock);
-		...
-		add_event_to_ctx(event, ctx);
+which is intel/perfmon commit fb294c22fb5b ("Merge pull request #406
+from captain5050/create-perf-json-fixes"), containing the converter
+fixes from the TMA 5.32 series [1], plus the PDIST counter and spelling
+fixes pending upstream review in PR #411.
 
-Nothing there looks at ctx->is_active, so the new sibling is linked into
-a group which is active on another CPU, under ctx->lock and without an
-IPI.
+Changes in v2 (v1: [2]), addressing the Sashiko AI review:
+- Correct the arrowlake commit message: BR_INST_RETIRED.{FAR_BRANCH,TAKEN}
+  weren't added, while cpu_lowpower
+  MEM_LOAD_UOPS_MISC_RETIRED.L3_HIT_SNOOP_HITM was.
+- List MEM_BOUND_STALLS_LOAD.ALL in the clearwaterforest commit message.
+- Only advertise PDIST counters within an event's Counter list. The
+  MEM_TRANS_RETIRED.LOAD_LATENCY* events advertised PDIST counters they
+  can't be scheduled on, such as counter 0 on meteorlake whose counter
+  mask for event 0x01cd is 0xfe in intel_glc_{,pebs_}event_constraints.
+  This fixes the diamondrapids, meteorlake, novalake and pantherlake
+  updates and adds a graniterapids fix (patch 6), with Fixes tags.
+- Keep diamondrapids UNC_SNCU_MSG_RCV.VCR_WR (UMask 0x100): rather than
+  dropping the event from the JSON, dmr_uncore_sncu in
+  arch/x86/events/intel/uncore_snbep.c needs extended umask support
+  (following up separately with Intel on the kernel driver).
+- Describe each patch's changes from the per-model event deltas.
 
-I didn't want to trust my reading of it, so I counted with kprobes on
-09a36f3815fa (7.4-rc6+) in a KVM guest with two vCPUs. One task spins on
-CPU 0 with a group of two cycles events, and a thread on CPU 1 keeps
-opening a disabled sibling in that group and closing it again. After 20
-seconds:
+Event updates:
+- alderlake/alderlaken 1.41 -> 1.42, arrowlake 1.21 -> 1.23,
+  clearwaterforest 1.04 -> 1.05, lunarlake 1.27 -> 1.28,
+  meteorlake 1.23 -> 1.24, novalake 1.05 -> 1.06,
+  pantherlake 1.08 -> 1.13 and sierraforest 1.18 -> 1.20.
 
-  perf_group_attach() on CPU 1               477124
-    with ctx->is_active set                  474648
-  __perf_install_in_context()                     1
-  __perf_remove_from_context() on CPU 0      474670
+Diamond Rapids:
+- Update events from 1.00 to 1.03, substantially extending the uncore
+  event tables with unit names matching the dmr_uncores[] PMUs in
+  arch/x86/events/intel/uncore_snbep.c.
+- Add the v1.0 platform metrics (memory/IO/CXL/UPI bandwidth, LLC miss
+  latency using aggr_nr(), TLB and cache MPI metrics).
 
-The one __perf_install_in_context() is the first event of the context.
-So the close comes over by IPI and the open doesn't.
+Tested with `perf test` (all 193 PMU JSON event subtests and the
+jevents.py unknown key test pass) and checkpatch.pl.
 
-That's all the lock in the irq_work is there for. I should say that I
-have no test which makes the walk go wrong without it, and the group
-walks we already do from NMI are no better off today. If you'd rather
-not have the lock there, I'll take it out again.
+[1] https://lore.kernel.org/linux-perf-users/cover.1796231664.git.irogers@google.com/
+[2] https://lore.kernel.org/linux-perf-users/cover.1797314884.git.irogers@google.com/
 
-> This feels like superfluous state. There are a ton of bits available in
-> the new throttled word, and it is trivial to set bits on the leader if
-> that is so required.
+Ian Rogers (11):
+  perf vendor events intel: Update alderlake events from 1.41 to 1.42
+  perf vendor events intel: Update alderlaken events from 1.41 to 1.42
+  perf vendor events intel: Update arrowlake events from 1.21 to 1.23
+  perf vendor events intel: Update clearwaterforest events from 1.04 to
+    1.05
+  perf vendor events intel: Update diamondrapids events to 1.03 and add
+    metrics v1.0
+  perf vendor events intel: Fix graniterapids PDIST counter descriptions
+  perf vendor events intel: Update lunarlake events from 1.27 to 1.28
+  perf vendor events intel: Update meteorlake events from 1.23 to 1.24
+  perf vendor events intel: Update novalake events from 1.05 to 1.06
+  perf vendor events intel: Update pantherlake events from 1.08 to 1.13
+  perf vendor events intel: Update sierraforest events from 1.18 to 1.20
 
-Yes, that's nicer. I'll make it a bit in the leader's hw.throttled for
-v8 and the field goes away.
+ .../pmu-events/arch/x86/alderlake/cache.json  |    2 +-
+ .../pmu-events/arch/x86/alderlake/memory.json |   27 +-
+ .../arch/x86/alderlake/pipeline.json          |    8 +
+ .../arch/x86/alderlaken/pipeline.json         |    7 +
+ .../pmu-events/arch/x86/arrowlake/cache.json  |   69 +-
+ .../pmu-events/arch/x86/arrowlake/memory.json |   27 +-
+ .../arch/x86/arrowlake/pipeline.json          |   40 +-
+ .../arch/x86/clearwaterforest/cache.json      |   78 +-
+ .../arch/x86/clearwaterforest/pipeline.json   |   18 +
+ .../arch/x86/diamondrapids/counter.json       |   45 +
+ .../arch/x86/diamondrapids/dmr-metrics.json   |  284 ++++
+ .../arch/x86/diamondrapids/memory.json        |   24 +-
+ .../arch/x86/diamondrapids/pipeline.json      |    4 +-
+ .../arch/x86/diamondrapids/uncore-cache.json  | 1340 ++++++++++++++++-
+ .../diamondrapids/uncore-interconnect.json    | 1255 ++++++++++++++-
+ .../arch/x86/diamondrapids/uncore-io.json     |  305 ++++
+ .../arch/x86/diamondrapids/uncore-memory.json | 1197 ++++++++++++++-
+ .../arch/x86/diamondrapids/uncore-other.json  |   89 ++
+ .../arch/x86/diamondrapids/uncore-power.json  |   11 +
+ .../arch/x86/graniterapids/memory.json        |   20 +-
+ .../pmu-events/arch/x86/lunarlake/cache.json  |    4 +-
+ .../arch/x86/lunarlake/pipeline.json          |    4 +-
+ tools/perf/pmu-events/arch/x86/mapfile.csv    |   20 +-
+ .../pmu-events/arch/x86/meteorlake/cache.json |   11 +-
+ .../arch/x86/meteorlake/memory.json           |   47 +-
+ .../pmu-events/arch/x86/novalake/cache.json   |    4 +-
+ .../pmu-events/arch/x86/novalake/memory.json  |   24 +-
+ .../arch/x86/novalake/pipeline.json           |    5 +-
+ .../arch/x86/pantherlake/cache.json           |   71 +-
+ .../arch/x86/pantherlake/memory.json          |   47 +-
+ .../arch/x86/pantherlake/pipeline.json        |   60 +-
+ .../arch/x86/sierraforest/cache.json          |   16 +
+ 32 files changed, 4965 insertions(+), 198 deletions(-)
+ create mode 100644 tools/perf/pmu-events/arch/x86/diamondrapids/uncore-other.json
+ create mode 100644 tools/perf/pmu-events/arch/x86/diamondrapids/uncore-power.json
 
-Thanks for looking at this,
-Catalin
+
+base-commit: a62bbc1d27d5a2c0a6814307f55ee82a865c416f
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
+
