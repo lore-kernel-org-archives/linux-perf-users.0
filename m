@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797379161;
-	b=1PG/qAAyCADIAWsBmf8sMBdlu3JWfRgYpnv56rl3ywmyh8jC9+3JNCx8/MabHr5P9uCw
-	 XWg985vHpz7tgCYkcnkI1qLCLpuzQ9tCq1afAt+WSRREpc0jJqwygwAn5CdQ9FzzZhh79
-	 Q/PrSIWNDnKK6IJUoag4gy50E4t7M0fr3JCPGiyWhVcttsumNeDRdT9BQADinFPK/EZsi
-	 pygcwIknKKi8AGU5dlY83Wt+e0qXe+HXk+cC5Ztpd993SMhq1uwEN0a/5itgrKQQfS47T
-	 aHHPfCL8fXuaE2ksha/+XvEAfRRTnIVqEXN2c0So5JRM1PpAI8V1urOoQJYcVcLsm8A==
+	t=1797379167;
+	b=Is9OntQNyPvrVumyQawITtT0hNeVNVL66KKn9OabaXUxYubrQx2ggzUKzBzmMt/fVQH+
+	 1UQmcyzoHShRnlWr3SurC4f+St3NwfZYlkvKuXFoDaC9EBOjET9mWPHEexkVcXog0O5aH
+	 FOpRQrIqCdjUQ34aBQPaWTpWR8y8lC4UhxDJ9xR/K/Gl8PtaqpVDntM0JJENJUxrpToiX
+	 o8e/iVIHYBvNicbuysgorpUN2GZpesHODSYtxmEd6fjpFCJIiVQmQf534i4yMNZgpk/DD
+	 z9f3XSaCXb/0kYZZ7DVOlZcoiscbZDRIzpCxhbHSdzWW/CEz7cKw3QouA4AOvoJ1MPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797379161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797379167;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=3RRSfvjQNtrlRY21uYUefZn8dYektULYiWQ+ZFCPHPs=;
-	b=lBN1rPsZG/+p0gLwcRPHfe+V8kJfm8d7P+s+UvAUNzvfbkvklsyAinW14NlJeP/vIjZk
-	 hV06iXToKcbWZ2n3IWc+vft09tISr7cLcepjFiHrblA2gjTlG1JL5tyIp42JmjVP6I5nt
-	 zP+zdlVhOuzVgd7tVbnHMozU1QD5CqvkfLAFbQVO/kGrdA3AmQF20kJS8QLYwEmdTKswv
-	 tXM2bO4eySRiVDVMmZzrDin/JrKZnJqLXNJS50j2Q8llI6XTT8/r13NBupdHZQUziLKNX
-	 vgqfsutpE4Jgz0PzYGoHHOYRyH4Gza31uJ89C+CTTN4wkxUd0R5z9XTLgceBPskUWHw==
+	bh=P1X+bWRB6d+oEJg7eEVDiujX0rX3IbsygllFg8hkD2o=;
+	b=metOlEk7Nh+/VBaKtwnSFdlXqQIdVyUZ7jDAvd6hQaRxrdOUvp5CPS+8Rjfbb8AMBvma
+	 TnmHIq36Hu9UyLe1KQQ+E/0SgADhqeAIz1hrb17PxIkHyekxkYvrVUifahKhI2gy2t6hz
+	 2Hkw29IRA4eVPxhPz3w/TEuz1WS5/pLdaP7YE6jR+5y6GWkmkWLM53qJLD/Tfkkkv0YDy
+	 DkjsojXATOor8Yogpu/4AnEC0+7VQXBU/WUZrqLHZa8cUG4OKqifVBqvP6hpykPuG8KUL
+	 Amhb+rmSd4r9gbgsYFxB2pQGwaqXt3sQHMXE47+7SQrxQeCEITYGrpTBf9uT2ixJBjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kr322Q/d";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZFFlWxB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABEA9606A31D
-	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 23:59:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 359B2606A31D
+	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 23:59:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kr322Q/d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26E3F1F00936;
-	Tue, 15 Dec 2026 23:59:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZFFlWxB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE7341F01564;
+	Tue, 15 Dec 2026 23:59:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797379161;
-	bh=3RRSfvjQNtrlRY21uYUefZn8dYektULYiWQ+ZFCPHPs=;
+	s=k20260515; t=1797379166;
+	bh=P1X+bWRB6d+oEJg7eEVDiujX0rX3IbsygllFg8hkD2o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kr322Q/d6z8ejd+UbCcwsTuXkRNZr05xSmvdL+grwIYRfjvSuCBN8OTcVxuyI1uCr
-	 1rffJA9ONieBb8GeZOmIAwYqeF9fNO0tyJwZavzj17YfICjpwXJalkTLSyHnhtSVEA
-	 ssskdlrGM8rMTIbysccV4vMNCX0zy7lRPWXJKfbbpFYDWgAPpbiKYbIrNmUVPh3ggb
-	 ZH3+bA43XHJgs1uEbvPPuurIO54Y3le3kJq9uh4dhj81dMHBd5ntnHVmefGre4yuBw
-	 HKInFQ0FzQfRGaRBwm7uZgnKkAb7tcPh359quBAXiV91omJ9tue2O/26KGPGAh78tL
-	 cG6eWortrRn4Q==
-Message-ID: <sashiko-outbox-271649@kernel.org>
+	b=FZFFlWxBHOElGCOP512JTI1KLhotA4sl09E+QnWP3xKkC4ar5mJUDJ4TuWkY++9t5
+	 B6/fdsFQLTkJZ5rj09BGEINHcSqyuARH7731kpJO9Pn/uCVWVwKZJiljVXSDG3B6Pq
+	 BrNLsTrCvvGZfkHNNjnrXfRcRlybHVQVvL1EVMRBRSNoP4YtlxkhQikGAtCE1uVGDg
+	 0sRDVb9f/l3bC2qeeJOZXX3PX6Am+UcyhepY67tgnPwMpRCRp4di5reVNajhwcLT66
+	 9mfmJ4Fz3RrN9x4Ls8x9cE3JXhsiqM+lMC80Rryf46NEbLFSWPNY16o90N4rvnV3p/
+	 REY2HVlPdw0QQ==
+Message-ID: <sashiko-outbox-271650@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 04/16] perf pmu: Add from_env parameter to
- perf_pmu__init()
+Subject: Re: [PATCH v2] uprobes: Fix 32-bit aliasing in valid_ref_ctr_vma()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ian Rogers" <irogers@google.com>
+To: "Nikolai Dokutovich" <ndokutovich@gmail.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261215234834.2625121-5-irogers@google.com>
-References: <20261215234834.2625121-1-irogers@google.com>
- <20261215234834.2625121-5-irogers@google.com>
+In-Reply-To: <20261215234716.26-1-ndokutovich@gmail.com>
+References: <20261215221652.95-1-ndokutovich@gmail.com>
+ <20261215234716.26-1-ndokutovich@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,66 +60,33 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 23:59:20 +0000
+Date: Tue, 15 Dec 2026 23:59:26 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] perf evsel: missing from_env guards in prepare_open, enable, and
-  disable
---
+> valid_ref_ctr_vma() uses offset_to_vaddr().  offset_to_vaddr()
+> evaluates the address in 64-bit loff_t, but returns unsigned long, so on
+> 32-bit kernels the result is truncated modulo 4 GiB.  A private writable
+> VMA mapping the same inode at a file offset 4 GiB away from
+> ref_ctr_offset can therefore alias into the VMA address range:
+> valid_ref_ctr_vma() returns true for the wrong VMA, and update_ref_ctr()
+> or delayed_ref_ctr_inc() updates an unrelated short in the wrong mapping
+> instead of accounting the real reference-counter VMA.
+>=20
+> Compare the page offset of ref_ctr_offset against the VMA page-offset
+> range instead of forming a byte address.  Shifting vma_start_pgoff() into
+> loff_t can overflow on 64-bit: a high-pgoff VMA can be created with
+> mmap(), grown with mremap() and split with munmap() so that vm_pgoff
+> reaches 2^51, wrapping the shift to LLONG_MIN.  Reject non-positive
+> ref_ctr_offset values and compare u64 page offsets, which avoids both the
+> [ ... ]
+> enabling the event succeeds.
+>=20
+> Fixes: 1cc33161a83d ("uprobes: Support SDT markers having reference count=
+ (semaphore)")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 
-commit 25e5b4cf49a7fcada35f2cf076e7fdca49300a91
-Author: Ian Rogers <irogers@google.com>
-
-perf pmu: Add from_env parameter to perf_pmu__init()
-
-This commit adds a from_env flag to struct perf_pmu via perf_pmu__init()
-so PMUs reconstructed from perf_env headers do not probe live host sysfs
-or dispatch to live hardware, hwmon, drm, or tool PMU operations.
-
-> diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
-> index 72f34098e1e56..e8b030438eb88 100644
-> --- a/tools/perf/util/evsel.c
-> +++ b/tools/perf/util/evsel.c
-> @@ -2303,6 +2303,9 @@ bool __evsel__match(const struct evsel *evsel, u32 =
-type, u64 config)
-> =20
->  int evsel__read_counter(struct evsel *evsel, int cpu_map_idx, int thread)
->  {
-> +	if (evsel->pmu && evsel->pmu->from_env)
-> +		return -EINVAL;
-> +
->  	if (evsel__is_tool(evsel))
->  		return evsel__tool_pmu_read(evsel, cpu_map_idx, thread);
-> =20
-> @@ -3027,6 +3030,11 @@ static int evsel__open_cpu(struct evsel *evsel, st=
-ruct perf_cpu_map *cpus,
->  	enum rlimit_action set_rlimit =3D NO_CHANGE;
->  	struct perf_cpu cpu;
-> =20
-> +	if (evsel->pmu && evsel->pmu->from_env) {
-> +		err =3D -EINVAL;
-> +		goto out;
-> +	}
-> +
->  	/*
->  	 * A failed attempt being retried after evsel__fallback() would
->  	 * otherwise keep group members out of their group in get_group_fd().
-
-[Severity: Low]
-Should __evsel__prepare_open(), evsel__enable_cpu(), evsel__enable(),
-evsel__disable_cpu(), and evsel__disable() also reject from_env PMUs with
--EINVAL?
-
-The tool PMU callbacks for prepare_open, enable, and disable guard on
-pmu->from_env, but these central dispatchers do not.  When evsel->core.fd
-is NULL on a non-tool from_env PMU, xyarray__max_x(NULL) is 0, so
-evsel__enable() and evsel__disable() return 0 and flip evsel->disabled.
-
-Similarly, __evsel__prepare_open() allocates evsel->core.fd and sets
-evsel->open_flags even for from_env PMUs, and public evsel__prepare_open()
-succeeds and mutates evsel->core.attr for non-tool from_env PMUs.
+Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215234834.2625=
-121-1-irogers@google.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215234716.26-1=
+-ndokutovich@gmail.com?part=3D1
