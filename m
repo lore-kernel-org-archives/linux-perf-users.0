@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797293039;
-	b=4bKDmrDqBrC2raXHJQXpQ2n2/Zwpk7N7ZoDa9Yqc68f4Ybi+77wOh77AIAiM723BvGgY
-	 I/I14NMdVU6SBcFHo3/ch9WkegaB6i11W3SCgzS5mKDCXRgS5aZjfnGa9LQCdi+i62CCA
-	 0WIm59mo60dCvVjGhyb5Zk6f6uPTe3Ap7lZ+qW2xcp5EREGJjSx1k6YHt/zaBYv7cXdSL
-	 LdKhjA61/7F/lB2oRm0T2H8UDej6ZcFUUHXL438XKPdvCfajc3uxIIi9FMNfeFMJdUlrs
-	 9Y1Bkkz2Xp8FtMggAjggWvi8y/d3z6f+qxvNKWhf53S36TQRXfnFwIy1tWcJsZAWzhA==
+	t=1797293506;
+	b=TxkmOSdAHG3QJWIxwAaPsZ1myDNrXjT6YF3GFQWfWGZdWSmzOwAozMl9oGD1WtyjIkq0
+	 8xSbtSPDrkVMeNimqG/Tb0NiMXvQNwdIPSR/u4nWGbaebETOi7oXfW/HqXuwvdBRBZH5z
+	 XXWH6do0MrzkQEtywXCNAL909K5mGI2/OtOaG1FAhcV6FY5IvxL1ghYlkwgzoy6CrbsXq
+	 iB8U+RNasg40GhZ5biIymkLlJNpA2WBuUDSNnN6ls9b8Ahke2Xo3nousotMovLgRPf142
+	 t9ovC+mGNI154ot2tGFhGGsvFJcMU/6nmuBWlf/ITOJy0+oHjefnft+oBBtjyHvm+Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797293039;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797293506;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=wMTIJTHgH9xySbeH4GSkRCATnaF0AIqLnk+WITXFuU0=;
-	b=Ypck0HaW2kvFLcslCArdwayiUcZP7sEF0leGb3xWdf1wmfdWpBev8ZrfTHR9bP6h/FqQ
-	 YBA22kRONTHkXbxTOhucY9ws4AnzgnbdjaxqaRx7aD+Dl4BBd6VDmmRQc45IqJMuWlCqa
-	 iiUGAZSOJAYF3CgPCeHehV4/mOsrMzM2j85SScBdA/XF7F5n3iIjpq3wguINibLdMvd7b
-	 r5CGOUtjmLPhmHKdxnsQ6lNR18nRS5kjo6bxXXvIM9uqckUb+lyGkQ4fYcfRFCk0yB9tk
-	 tH7k9K3C9afHzSFptcoSISyYATWepP7331rssTcZA6iBbt+n132t92tQMzJeyg+qhHQ==
+	bh=Vxcre0hbtBHlvQgIzzAV2OxNIuSbvPnxcTi2e2j3zgQ=;
+	b=MHPSG8TDG/C9jgbOOZBiC+uLOcJAys9x0o5+Ne1WB4OChO2blLf3w1SlUrG9F6TcuGrA
+	 kpTEWzpyARh8iiaIHdfYOxs4OH93zP/PMt3JmG1oi4qNV8KtlbDdtvhvyIXO5i7ftBTat
+	 TsTuUjvTbkGjr8vd6mrnge4DJiYwRQqlU1/vvpt/WryAi/Bkqmzolkf3kzj9jHv5d0+Vj
+	 U1jZ4yBiTkRJHPS6hGQTYO0bpxnY7OLKSFURgEvTsnohxlrbVmROrOdkm07f3+6tvPpbm
+	 jAes88qGka3kNOqTq1vCtXCuNyiBaiqL8epcWc+aCLL6Y5ngkmq8ZubTY0ZLBhYM/+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bvvHY1AC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cWoWxBvx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C48C8606A31D
-	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 00:03:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C61606A32C
+	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 00:11:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bvvHY1AC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D5A11F00936;
-	Tue, 15 Dec 2026 00:03:59 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cWoWxBvx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DA311F00936;
+	Tue, 15 Dec 2026 00:11:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797293039;
-	bh=wMTIJTHgH9xySbeH4GSkRCATnaF0AIqLnk+WITXFuU0=;
+	s=k20260515; t=1797293506;
+	bh=Vxcre0hbtBHlvQgIzzAV2OxNIuSbvPnxcTi2e2j3zgQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bvvHY1ACsFJcJLGnLeIxfRM7FNIdSZIgKLyQtlqFg64DEHNcNdcjGb9N40qNAO+OW
-	 z02jXkuqb3zrzabqJu7johT3p+pMUGD5XqNmyO7fufWUfsEYcybrzf13YFld5Ai7b1
-	 PUZzFnuh6hJ5k/8iQmOvuTVSon0uQwdx/jhCedb73UrX/XTaHWlUFWMNaPqq6g7SpM
-	 gsxA5lcRp/cJO9Kfyu8SgZhOxrBw8lgwjCqBcJ+zERhEJzVw47BUU0+YSJss+FORMQ
-	 GrPs2g8S7EzvxNC7uHSQhBu9Go15l77VneGU3XUF3DU1vLWmXq7PTLfBFn7H1HoyT2
-	 VEsfWV4kA0AvQ==
-Message-ID: <sashiko-outbox-269667@kernel.org>
+	b=cWoWxBvx/NLupRAq+jyiWU81cz9dcbqGJvuVQc1eUEJU+5QatO+kBo0Up4fa5Mvyt
+	 Xmu0U5YBtpV0bmgoWFtiNZdGSWhtrjw8vNt2qdxSjDPFe6+GvHCS9e/t3BlNHl+Oq6
+	 T29kx3XII0Zo3UDjJfetfEFL5jPq7PKgpoGM7c0BTYHR5Z6KlKDdw8728XqbBPY7bf
+	 nNFrEJhOebaHQGC1I+uSCa+X82VqnwJJzeZYGA+bShb8hpQPN8iAIKloavd0J+hxOH
+	 OMhDa/fsPV6LhwtmKHZGosHF3MYe7OQ5fmp+sGHTn/N6mX6hqYlmIv3SSQeGkVoFJ7
+	 nKHhLQwxNGLUQ==
+Message-ID: <sashiko-outbox-269679@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/9] perf stat bperf cgroup: Map per-CPU array slots
- via possible CPUs
+Subject: Re: [PATCH v4 07/16] perf pmus: Pass struct perf_pmus to scan
+ helpers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261214235301.2946772-5-irogers@google.com>
-References: <20261214235301.2946772-1-irogers@google.com>
- <20261214235301.2946772-5-irogers@google.com>
+In-Reply-To: <20261214234747.2858617-8-irogers@google.com>
+References: <20261214234747.2858617-1-irogers@google.com>
+ <20261214234747.2858617-8-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,89 +61,72 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 00:03:58 +0000
+Date: Tue, 15 Dec 2026 00:11:45 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] perf stat: bperf_cgrp__init_cpu_slots() skips fallback on empty
-  sysfs read
+- [Low] perf tools: host_env() fallback in
+  arch_evsel__must_be_in_group() during sort
 --
 
-commit 2c8bff21626862d527ce73ade0d8a6980e72e9f4
+commit 5005468f20e956f05c5aa68224b8e483c0205cce
 Author: Ian Rogers <irogers@google.com>
 
-perf stat bperf cgroup: Map per-CPU array slots via possible CPUs
+perf pmus: Pass struct perf_pmus to scan helpers
 
-This commit caches the possible-CPU map from sysfs along with a
-logical-CPU-to-slot table so bperf_cgrp__read() indexes PERCPU_ARRAY
-buffers by dense possible-CPU slot rather than logical CPU ID.
+This commit updates perf_pmus__scan() and perf_pmus__scan_core() to take a
+struct perf_pmus * argument and converts callers to pass the appropriate
+PMUs.  It also looks up missing evsel->pmu entries directly against the
+passed struct perf_pmus in evsel__compute_group_pmu_name() instead of
+falling back to host_env().
 
-> diff --git a/tools/perf/util/bpf_counter_cgroup.c b/tools/perf/util/bpf_c=
-ounter_cgroup.c
-> index 93936e5cc8d59..7132c4c0b5d18 100644
-> --- a/tools/perf/util/bpf_counter_cgroup.c
-> +++ b/tools/perf/util/bpf_counter_cgroup.c
+> diff --git a/tools/perf/util/parse-events.c b/tools/perf/util/parse-event=
+s.c
+> index 4b795aeefa90b..f36590c25f5ae 100644
+> --- a/tools/perf/util/parse-events.c
+> +++ b/tools/perf/util/parse-events.c
 
 [ ... ]
 
-> @@ -40,6 +43,86 @@ static struct perf_event_attr cgrp_switch_attr =3D {
+> @@ -2178,7 +2199,7 @@ static int parse_events__sort_events_and_fix_groups=
+(struct list_head *list)
+>  	list_for_each_entry(pos, list, core.node) {
+>  		const struct evsel *pos_leader =3D evsel__leader(pos);
 > =20
->  static struct evsel *cgrp_switch;
->  static struct bperf_cgroup_bpf *skel;
-
-[ ... ]
-
-> +static int bperf_cgrp__init_cpu_slots(void)
-> +{
-> +	struct perf_cpu_map *cpus =3D NULL;
-> +	struct perf_cpu cpu;
-> +	char *buf =3D NULL;
-> +	size_t size;
-> +	int max_cpu =3D -1, slot;
-> +	unsigned int idx;
-> +
-> +	bperf_cgrp__free_cpu_slots();
-> +
-> +	if (!sysfs__read_str("devices/system/cpu/possible", &buf, &size)) {
-> +		cpus =3D perf_cpu_map__new(buf);
-> +		free(buf);
-> +	}
-> +	if (!cpus) {
-> +		char fallback[32];
-> +		int nr =3D cpu__max_cpu().cpu;
-> +
-> +		if (nr > 0) {
-> +			snprintf(fallback, sizeof(fallback), "0-%d", nr - 1);
-> +			cpus =3D perf_cpu_map__new(fallback);
-> +		}
-> +	}
-> +	if (!cpus || perf_cpu_map__nr(cpus) <=3D 0) {
-> +		perf_cpu_map__put(cpus);
-> +		return -ENOMEM;
-> +	}
-> +
-> +	perf_cpu_map__for_each_cpu(cpu, idx, cpus) {
-> +		if (cpu.cpu > max_cpu)
-> +			max_cpu =3D cpu.cpu;
-> +	}
-> +	if (max_cpu < 0) {
-> +		perf_cpu_map__put(cpus);
-> +		return -EINVAL;
-> +	}
+> -		ret =3D evsel__compute_group_pmu_name(pos, list);
+> +		ret =3D evsel__compute_group_pmu_name(pos, list, pmus);
+>  		if (ret)
+>  			return ret;
 
 [Severity: Low]
-Can an empty read from devices/system/cpu/possible bypass the
-cpu__max_cpu() fallback?
+Can parse_events__sort_events_and_fix_groups() still fall back to host_env()
+and cache a host struct perf_pmu in pos->pmu via
+arch_evsel__must_be_in_group()?
 
-When read() returns 0 bytes or fails after open(), sysfs__read_str() ->
-filename__read_str() -> io__getdelim() still returns 0 with buf set to
-an empty string.  perf_cpu_map__new("") then returns a non-NULL any-CPU
-map containing {-1} instead of NULL, so the !cpus fallback is skipped,
-max_cpu stays -1, and bperf_cgrp__init_cpu_slots() fails with -EINVAL.
+If perf_pmus__find_by_attr(pmus, &pos->core.attr) returns NULL for a
+non-host pmus (for example, a software event absent from that pmus),
+evsel__find_pmu_in() leaves pos->pmu as NULL while
+evsel__compute_group_pmu_name() still succeeds via perf_pmus__scan_core().
 
-Checking buf[0] !=3D '\0' before calling perf_cpu_map__new() would let
-the fallback run.
+Later in the same loop, parse_events__sort_events_and_fix_groups() calls
+arch_evsel__must_be_in_group(pos) before __parse_events() splices the list
+into evlist, so pos->evlist is still NULL.
+
+On x86 with topdown perf metrics, arch_evsel__must_be_in_group() ->
+evsel__sys_has_perf_metrics() calls evsel__find_pmu(pos), which falls back
+to host_env() and caches a host struct perf_pmu pointer into pos->pmu:
+
+tools/perf/arch/x86/util/evsel.c:arch_evsel__must_be_in_group() {
+	if (!evsel__sys_has_perf_metrics(evsel))
+		return false;
+
+	return arch_is_topdown_metrics(evsel) || arch_is_topdown_slots(evsel);
+}
+
+Checking arch_is_topdown_metrics(evsel) || arch_is_topdown_slots(evsel)
+before evsel__sys_has_perf_metrics(evsel), or passing pmus, would avoid
+this host_env() fallback.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214235301.2946=
-772-1-irogers@google.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214234747.2858=
+617-1-irogers@google.com?part=3D7
