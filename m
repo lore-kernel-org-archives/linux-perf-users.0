@@ -1,75 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797315317;
-	b=tmbML35TbIpbkUYPbiOme65ZraLSr6jPlK/2EE4aUZZHcVT8fEb06+7yk/ZXjhLVmax1
-	 /vlqGoh0+XS1tWaQ5RQsRbKfqA41QBwOG4C2ViznCLw0ZFrF7JEbQaxnISdrHY0aU+HA8
-	 WIHqEC8dUFw5PtZ9EM1wwZ8vdf8JogZrB/XJ0Bq+c4VR1iRzTXR0hkBs9EJ1QAM51giMr
-	 eqoQjcB3eOjj/8bZMshJrjx/U9E0Jv0kKChQh/r/UbZMzPI5BnVyq6VlTON4SPf+KdOg6
-	 CNfqK6c9wkv3u1s3glHqnJm1oHggoIQkOI92/n36MALB2YuoOlQpa934hmu19FM6BTQ==
+	t=1797315319;
+	b=KY2fGFXEp+EPf3wZfn2sWW8XEmqCNzzBOFI1PmB/cl/MCjvK/wubc89r7irw6Uc/QzEN
+	 4aX5RW7c5y98HR8IgdbscX3FyfBBUSqW2zc3Mbs5LT1FwiBcbIMiR5tsxXULGeAepU4+I
+	 tyD8gjvIyXQwgTfYxC4PnnIVtkND3mNDGql7rMJ4RXBQS64/Yc9jppbshD77xqD4rUI0O
+	 ct6QieCnTRqlO3IghFOY+IahEZ9gRcyJOZP5EN9y9EdMRWDVm82xMI736ZWX6ZWsCC5bG
+	 PhrEfNGR9tr/oFESMj8OzTXk1SOfrAC6kKEKjE5nSZ27DPpnSV3fMyfARClSuP5nRjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797315317;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797315319;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=h7QpyvNBJ5D9/pglROkpuKCzBlsHT9f+SUA4pODqctA=;
-	b=1ChRuUPUxe7YlOkW8k9aZjt09MTiBFwy5PZGiDOUnrzOkNlq7yzUgCXawMbUmdH2WiUA
-	 XPkB4/LNVlelZIWBdCBzhYnxvnUsJDt3jFwrgB7lvw3cZwC5qLHIGRrf6UDiOa1lMh0tp
-	 /8kwiHxPz+1Bidi6508BXpXlG9GVwLNnvrYeOSzVwEwNKFcxWnxpIgHQJ265M8mgasqcm
-	 AyJwLbPHaa8aIoo+0sCyZJs7upiQwE1HL0fCNEX+YsKzo5n44ZNJO1b9CX45fp2/4QD3V
-	 2AdEJQ+5GTsG5BF21kqrJbLN/RKPrCmNbspJ5tHH0FIcsQ439B0WcTDfBFKhdlFZYhA==
+	 Content-Type;
+	bh=pC3tQ7i9UcPvUTAbjoN+wfc+FB2KeEEf2s6BzA+9vbE=;
+	b=ddIrLRbJfQat8O48xaqXytKnMnyzaxui0JZcmKYEu4TbjOp1acy8LZmD6G7va6ls3YgP
+	 O88FUcxHsQ38osQHhqD6RVzz6nyKWmLnfQjatLk5BqfcKdYwZxr6GG1afrLLCuhuTjGfw
+	 D9RS9rJa44VdVroZHqMr8P3nbuExpWeNJZZeHXF0r8Nwo7zDKNKeEQ956kmGGweHN/mJS
+	 P1lTfR6wJWcfH7L8QFOE+hpvUB3TbpWvD5K5Yt6OBXh/zbJRD5RnEnjM59KnOmOd1th11
+	 Al/4FdL8b4h8GpFvwfXi0yqHzLqsQvYYUbI76cZVHn/VACoY0S/XmZf9CyQP5aK2+tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SiXx8JNC;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gIj2FEon;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98DE9606A329
-	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 06:15:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98DE9606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB775606A32D
+	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 06:15:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB775606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SiXx8JNC
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386df943355so538300eec.1
-        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 22:15:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gIj2FEon
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386a0f79047so438663eec.1
+        for <linux-perf-users@vger.kernel.org>; Mon, 14 Dec 2026 22:15:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797315316; x=1797920116; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=h7QpyvNBJ5D9/pglROkpuKCzBlsHT9f+SUA4pODqctA=;
-        b=SiXx8JNCsar5Lia7Jecgok33M1S+yv5wNVtyttyhcGv+/JRr1rIJUA7PkOdmLbabyS
-         k2egF1owUnub2CgC6/vL/01Vn/NmeRTc7j3Z+aU89KTH/r9ipwGgdBw7pr+CQbMWFV94
-         tycdYcrhWqILAQIPir8hkVAmB+0rKNr1qDDlA71Bz/pcr/E5R47Jk1OkJ4cC46To143K
-         bJWt1KgfAy5DhXg4l7nk1zENCEnsfy0DchXJ6BLuTUYJG21yaweTbiws80C/HC5hCTWy
-         W8N7DEAqVz5jippMuw6fGubVPccpqq0wjqI3iufHpU+nCnK0KhwRBSLpksrTdEKpZ1lc
-         oPIg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797315316; x=1797920116;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797315318; x=1797920118; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=h7QpyvNBJ5D9/pglROkpuKCzBlsHT9f+SUA4pODqctA=;
-        b=XGceyqcztxSTza5amgPnRQtFIgFKkISXFhot6TMMGf6VIbSMpahASK4QgxhXRF2zv7
-         OQlrb44oZpgNivsuKCG2Uv4DXGVfP4ETKxcQIdfUGQ0Rnn+luJRMFB6qzRuC4aqE06GG
-         mPxy8vSexNDhB+gccfjlJXa+rpkDI89g1mnU1dFMv5D/GWw4ml6OeYmrVAVyVCbSzL5U
-         uYCB56LYa6+vmvNGD3PB0Xn7nEoaww0HdtNJ7bP3Hws1DW+AbazQh90OR4ZjW5Ktx7CA
-         7GBCByMwKbvv1ZrdYBN4umi0+KoqMP5TOLLCxqXYiDuhg5JbEsuCzVzwQ3/0MiaL0Mo3
-         g03A==
-X-Forwarded-Encrypted: i=1; AL+hErGPubySyfIFWAbksMT7ZUKLIoNpPKxFOJUN0xf3j34m5Nk1FbIKc+7pbnDZUqwrYlXfw73KOB+Zs7bCf5S77BwX@vger.kernel.org
-X-Gm-Message-State: APuU4Z8NL9A03MlulL2xWMj9WBOgDtzSWW+OqgMMZCgQXAC0CBVsXeSF
-	88UAl5oYXPsuBbBjiMd+LnzFBSJVUFUIv4cd6dQM2ui+86ENMyXLjqyxKeW41sdDHo4sqcwrh/z
-	y4AduoTnihg==
-X-Received: from dldyr5-n2.prod.google.com ([2002:a05:701b:4505:20b0:1b7:770a:fdf7])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:4249:10b0:1b7:7a07:a1d0
- with SMTP id a92af1059eb24-1b78604d7f2mr547032c88.15.1797315315349; Mon, 14
- Dec 2026 22:15:15 -0800 (PST)
-Date: Mon, 14 Dec 2026 22:14:48 -0800
+        bh=pC3tQ7i9UcPvUTAbjoN+wfc+FB2KeEEf2s6BzA+9vbE=;
+        b=gIj2FEon7IWKJ+Yx4kfXtA9/biI2fxL/uWUgHQ14/GNYNXyRbSYGDkZE8kxvS8QbiH
+         u624QXpAQ5w+Cq1FFkWtD3ZbkNVgqwh20eJfJ5fAc94afQSNpV7MdRRWKILfxvgDs+4p
+         Oqu/XbST9MOtPWQDlDRe9XkBzVefII1nbSag2l8k5o+nkOGnjeWgoGfbl0Zh/oN9V3Uj
+         uyu7P3CbKuAmIVlFKKR4N/fEFpCKTka8U2ABSw8yIZeeJP9uqoWtvAN1Irb9abTuZkw9
+         i/EyyYkxYz2cQQWbfTjEoXJmGsfDrnKM3lp5yIjyO/4I11M8nVjHRKqxd5ksEBeWte6K
+         yZdA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797315318; x=1797920118;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pC3tQ7i9UcPvUTAbjoN+wfc+FB2KeEEf2s6BzA+9vbE=;
+        b=ULRx7ROjSFCW6HOa7PpkT+GiJgwCUlAkgF4HVh6n8tsalKEeN0K4jm4v7USVz0gBB6
+         EzmVmA5a6V0y4GzvuF/FPh7IilXeKCAgBhJw3xOzmmSj09SfnX1acFxUxISgxh53qL/u
+         IngK5Z4SXnOQSbPEQuEUjYBFB5xGELWut1qM0iYjZ1sYmPP9wxWWzq78+XoDghFKlzoC
+         3T3dBUnmHwMUj3C3eXbObCD4AWejlQnLYV1yGDRPe5jsftNE+8KRh1lGYwq60t9DVutm
+         sTA6Pz3Yk9z3U+nsvCZ15wxfl/UCyNfnpEVxKyAQVsxQ/znjTSFJlvPV8eQzFNFLu624
+         3/iA==
+X-Forwarded-Encrypted: i=1; AL+hErG8oIg/dzuXWQnC6jg5CwoiPz9KlFcarXCBGA0EeXilVxCKfrE+mtfDU9ALIoCGFqwgORpNdgRty4ckigEWceWN@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0FnQl78r1dFFcqq9wuZQ+pTEMdMS8ZG2xNTU5eIv11TyDNvyf
+	S862LvcTEvCqixoK/0k8faC3gdDyF7am1OQtnyATpVX9Pst3cJ9o7G6dXxRQfQtapUrSqtIqyic
+	jC1kJJq7Nxw==
+X-Received: from dyba20.prod.google.com ([2002:a05:693c:63d4:b0:385:6092:b1e0])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:608:b0:387:58bf:9f57
+ with SMTP id 5a478bee46e88-38a40ab5611mr1405266eec.17.1797315317564; Mon, 14
+ Dec 2026 22:15:17 -0800 (PST)
+Date: Mon, 14 Dec 2026 22:14:49 -0800
 In-Reply-To: <cover.1797314884.git.irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -82,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <cover.1797314884.git.irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <71b5a86fc6d12ba65f25d27fdf93ce1b2ccbacde.1797314884.git.irogers@google.com>
-Subject: [PATCH 01/10] perf vendor events intel: Update alderlake events from
+Message-ID: <19c5cd8bc517e96b17f82ba5831cc0a0249b0403.1797314884.git.irogers@google.com>
+Subject: [PATCH 02/10] perf vendor events intel: Update alderlaken events from
  1.41 to 1.42
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
@@ -96,149 +95,51 @@ Cc: Thomas Falcon <thomas.falcon@intel.com>, Perry Taylor <perry.taylor@intel.co
 	Ed Baker <edward.baker@intel.com>, linux-perf-users@vger.kernel.org, 
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
 The updated events were published in:
 
-  https://github.com/intel/perfmon/commit/9a84868c0e145d9dca4a1bcac4d0e170f=
-803d61e
+  https://github.com/intel/perfmon/commit/9a84868c0e145d9dca4a1bcac4d0e170f803d61e
 
-Re-generate alderlake events with create_perf_json.py:
+Re-generate alderlaken events with create_perf_json.py:
 
-- Add cpu_core MEM_TRANS_RETIRED.LOAD_LATENCY and
-  MEM_TRANS_RETIRED.LOAD_LATENCY_GT_2 events.
-- Add cpu_atom MACHINE_CLEARS.ANY event.
-- Update SQ_MISC.BUS_LOCK SampleAfterValue and fix typo in
-  MACHINE_CLEARS.MEMORY_ORDERING description.
+- Add MACHINE_CLEARS.ANY event.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- .../pmu-events/arch/x86/alderlake/cache.json  |  2 +-
- .../pmu-events/arch/x86/alderlake/memory.json | 27 ++++++++++++++++++-
- .../arch/x86/alderlake/pipeline.json          |  8 ++++++
- tools/perf/pmu-events/arch/x86/mapfile.csv    |  2 +-
- 4 files changed, 36 insertions(+), 3 deletions(-)
+ tools/perf/pmu-events/arch/x86/alderlaken/pipeline.json | 7 +++++++
+ tools/perf/pmu-events/arch/x86/mapfile.csv              | 2 +-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/tools/perf/pmu-events/arch/x86/alderlake/cache.json b/tools/pe=
-rf/pmu-events/arch/x86/alderlake/cache.json
-index 45c4df7a17e1..9f7792859b62 100644
---- a/tools/perf/pmu-events/arch/x86/alderlake/cache.json
-+++ b/tools/perf/pmu-events/arch/x86/alderlake/cache.json
-@@ -1620,7 +1620,7 @@
-         "EventCode": "0x2c",
-         "EventName": "SQ_MISC.BUS_LOCK",
-         "PublicDescription": "Counts the more expensive bus lock needed to=
- enforce cache coherency for certain memory accesses that need to be done a=
-tomically.  Can be created by issuing an atomic instruction (via the LOCK p=
-refix) which causes a cache line split or accesses uncacheable memory.",
--        "SampleAfterValue": "100003",
-+        "SampleAfterValue": "503",
-         "UMask": "0x10",
-         "Unit": "cpu_core"
-     },
-diff --git a/tools/perf/pmu-events/arch/x86/alderlake/memory.json b/tools/p=
-erf/pmu-events/arch/x86/alderlake/memory.json
-index a8d5470b1b47..62f39ff4a375 100644
---- a/tools/perf/pmu-events/arch/x86/alderlake/memory.json
-+++ b/tools/perf/pmu-events/arch/x86/alderlake/memory.json
-@@ -142,7 +142,7 @@
-         "Counter": "0,1,2,3,4,5,6,7",
-         "EventCode": "0xc3",
-         "EventName": "MACHINE_CLEARS.MEMORY_ORDERING",
--        "PublicDescription": "Counts the number of Machine Clears detected=
- dye to memory ordering. Memory Ordering Machine Clears may apply when a me=
-mory read may not conform to the memory ordering rules of the x86 architect=
-ure",
-+        "PublicDescription": "Counts the number of Machine Clears detected=
- due to memory ordering. Memory Ordering Machine Clears may apply when a me=
-mory read may not conform to the memory ordering rules of the x86 architect=
-ure",
-         "SampleAfterValue": "100003",
-         "UMask": "0x2",
-         "Unit": "cpu_core"
-@@ -189,6 +189,18 @@
-         "UMask": "0x9",
-         "Unit": "cpu_core"
+diff --git a/tools/perf/pmu-events/arch/x86/alderlaken/pipeline.json b/tools/perf/pmu-events/arch/x86/alderlaken/pipeline.json
+index ad3acb109bd8..f9c7884e0137 100644
+--- a/tools/perf/pmu-events/arch/x86/alderlaken/pipeline.json
++++ b/tools/perf/pmu-events/arch/x86/alderlaken/pipeline.json
+@@ -416,6 +416,13 @@
+         "SampleAfterValue": "1000003",
+         "UMask": "0x1"
      },
 +    {
-+        "BriefDescription": "Counts randomly selected loads when the laten=
-cy from first dispatch to completion is greater than any number of cycles."=
-,
-+        "Counter": "1,2,3,4,5,6,7",
-+        "Data_LA": "1",
-+        "EventCode": "0xcd",
-+        "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY",
-+        "MSRIndex": "0x3F6",
-+        "PublicDescription": "Counts randomly selected loads when the late=
-ncy from first dispatch to completion is greater than any number of cycles.=
- Reported latency may be longer than just the memory latency.",
-+        "SampleAfterValue": "100003",
-+        "UMask": "0x1",
-+        "Unit": "cpu_core"
-+    },
-     {
-         "BriefDescription": "Counts randomly selected loads when the laten=
-cy from first dispatch to completion is greater than 1024 cycles.",
-         "Counter": "1,2,3,4,5,6,7",
-@@ -228,6 +240,19 @@
-         "UMask": "0x1",
-         "Unit": "cpu_core"
-     },
-+    {
-+        "BriefDescription": "Counts randomly selected loads when the laten=
-cy from first dispatch to completion is greater than 2 cycles.",
-+        "Counter": "1,2,3,4,5,6,7",
-+        "Data_LA": "1",
-+        "EventCode": "0xcd",
-+        "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_2",
-+        "MSRIndex": "0x3F6",
-+        "MSRValue": "0x2",
-+        "PublicDescription": "Counts randomly selected loads when the late=
-ncy from first dispatch to completion is greater than 2 cycles. Reported la=
-tency may be longer than just the memory latency.",
-+        "SampleAfterValue": "100003",
-+        "UMask": "0x1",
-+        "Unit": "cpu_core"
-+    },
-     {
-         "BriefDescription": "Counts randomly selected loads when the laten=
-cy from first dispatch to completion is greater than 2048 cycles.",
-         "Counter": "1,2,3,4,5,6,7",
-diff --git a/tools/perf/pmu-events/arch/x86/alderlake/pipeline.json b/tools=
-/perf/pmu-events/arch/x86/alderlake/pipeline.json
-index 1b9482b02bc5..f3e71c1598f2 100644
---- a/tools/perf/pmu-events/arch/x86/alderlake/pipeline.json
-+++ b/tools/perf/pmu-events/arch/x86/alderlake/pipeline.json
-@@ -1220,6 +1220,14 @@
-         "UMask": "0x1",
-         "Unit": "cpu_core"
-     },
-+    {
-+        "BriefDescription": "Counts the total number of machine clears for=
- any reason including, but not limited to, memory ordering, memory disambig=
-uation, SMC, and FP assist.",
++        "BriefDescription": "Counts the total number of machine clears for any reason including, but not limited to, memory ordering, memory disambiguation, SMC, and FP assist.",
 +        "Counter": "0,1,2,3,4,5",
 +        "EventCode": "0xc3",
 +        "EventName": "MACHINE_CLEARS.ANY",
-+        "SampleAfterValue": "20003",
-+        "Unit": "cpu_atom"
++        "SampleAfterValue": "20003"
 +    },
      {
-         "BriefDescription": "Number of machine clears (nukes) of any type.=
-",
-         "Counter": "0,1,2,3,4,5,6,7",
-diff --git a/tools/perf/pmu-events/arch/x86/mapfile.csv b/tools/perf/pmu-ev=
-ents/arch/x86/mapfile.csv
-index aba6574b3abd..f58f0d34757d 100644
+         "BriefDescription": "Counts the number of machine clears due to memory ordering in which an internal load passes an older store within the same CPU.",
+         "Counter": "0,1,2,3,4,5",
+diff --git a/tools/perf/pmu-events/arch/x86/mapfile.csv b/tools/perf/pmu-events/arch/x86/mapfile.csv
+index f58f0d34757d..83d55c0e7d61 100644
 --- a/tools/perf/pmu-events/arch/x86/mapfile.csv
 +++ b/tools/perf/pmu-events/arch/x86/mapfile.csv
-@@ -1,5 +1,5 @@
+@@ -1,6 +1,6 @@
  Family-model,Version,Filename,EventType
--GenuineIntel-6-(97|9A|B7|BA|BF),v1.41,alderlake,core
-+GenuineIntel-6-(97|9A|B7|BA|BF),v1.42,alderlake,core
- GenuineIntel-6-BE,v1.41,alderlaken,core
+ GenuineIntel-6-(97|9A|B7|BA|BF),v1.42,alderlake,core
+-GenuineIntel-6-BE,v1.41,alderlaken,core
++GenuineIntel-6-BE,v1.42,alderlaken,core
  GenuineIntel-6-C[56],v1.21,arrowlake,core
  GenuineIntel-6-(1C|26|27|35|36),v5,bonnell,core
---=20
+ GenuineIntel-6-(3D|47),v30,broadwell,core
+-- 
 2.56.1.987.g2ec0ab4260-goog
 
