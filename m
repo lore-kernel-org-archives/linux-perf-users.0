@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797379167;
-	b=Is9OntQNyPvrVumyQawITtT0hNeVNVL66KKn9OabaXUxYubrQx2ggzUKzBzmMt/fVQH+
-	 1UQmcyzoHShRnlWr3SurC4f+St3NwfZYlkvKuXFoDaC9EBOjET9mWPHEexkVcXog0O5aH
-	 FOpRQrIqCdjUQ34aBQPaWTpWR8y8lC4UhxDJ9xR/K/Gl8PtaqpVDntM0JJENJUxrpToiX
-	 o8e/iVIHYBvNicbuysgorpUN2GZpesHODSYtxmEd6fjpFCJIiVQmQf534i4yMNZgpk/DD
-	 z9f3XSaCXb/0kYZZ7DVOlZcoiscbZDRIzpCxhbHSdzWW/CEz7cKw3QouA4AOvoJ1MPQ==
+	t=1797379516;
+	b=FVRNf0xV1cjsHO7tQq9BNSNahnkY0qgu+q33syGf1qDvP9WVTTMXFFyV+rj6ZQgvix9k
+	 ufasxYWdAyVG/TH0M0eBJ+fS8XWyp1hri3JNn1yZtXm8EqCL7jHw6fNe3lfKDnaUOJHIM
+	 4UbglmZwuB4gwbK/WNJMzdNE//MQj/jjubXCrcGCSDZA1a2Uh2X785F+TR49NGTMxP6+a
+	 tao+lO8YO338VQpCnWM28u1ZoAG4OAr9XeWO8yG46Axcce3wAtUN8nwXJ8slOJhQcE6JU
+	 nhzQvkFI5EIqv5Dzl1fXgo2rEWqKI0oNLECTSZ/iIRKIKXGXYIdJ35JbcQdM5uhw6TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797379167;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797379516;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=P1X+bWRB6d+oEJg7eEVDiujX0rX3IbsygllFg8hkD2o=;
-	b=metOlEk7Nh+/VBaKtwnSFdlXqQIdVyUZ7jDAvd6hQaRxrdOUvp5CPS+8Rjfbb8AMBvma
-	 TnmHIq36Hu9UyLe1KQQ+E/0SgADhqeAIz1hrb17PxIkHyekxkYvrVUifahKhI2gy2t6hz
-	 2Hkw29IRA4eVPxhPz3w/TEuz1WS5/pLdaP7YE6jR+5y6GWkmkWLM53qJLD/Tfkkkv0YDy
-	 DkjsojXATOor8Yogpu/4AnEC0+7VQXBU/WUZrqLHZa8cUG4OKqifVBqvP6hpykPuG8KUL
-	 Amhb+rmSd4r9gbgsYFxB2pQGwaqXt3sQHMXE47+7SQrxQeCEITYGrpTBf9uT2ixJBjw==
+	bh=q6BMHj3UM+REvGSooLMcNfV76YQsE9NWUAq/KnWB7JI=;
+	b=boyJMug9PxBOvOlFaml80/CKUmxKv0jxYI5MaRkuZ2o6xhSc2eN73LIVrfP8KXUV9bH3
+	 wtT0pbkxpfcg1zOo630f9s1+bsEX9kLPr0HATfNGKm8lC3iSXxredrnNQtr6UOPwocjOQ
+	 aQxBaBD8HYYNRmJEFSOPZ5rG9SC4KIxifsgsF6s2bi/hWw02Jk9wiifwp3eTf+b6xpkRu
+	 iV+0VSPtbpMsWvbMSNAgTHjY8MSrcCdFnRtDFLcIBf/8vNQtUA+SHKlX44Q1Ram4ibwU2
+	 YKH3ElQIwDpQbqiOMoGE3OXizuTaR5vz8dtRbB7GjYs1ERPif9vYBW0430AB7xiQseQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZFFlWxB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PX9XD6Ae;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 359B2606A31D
-	for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 23:59:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41F1A606A31D
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 00:05:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZFFlWxB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE7341F01564;
-	Tue, 15 Dec 2026 23:59:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PX9XD6Ae
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C7981F00936;
+	Wed, 16 Dec 2026 00:05:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797379166;
-	bh=P1X+bWRB6d+oEJg7eEVDiujX0rX3IbsygllFg8hkD2o=;
+	s=k20260515; t=1797379516;
+	bh=q6BMHj3UM+REvGSooLMcNfV76YQsE9NWUAq/KnWB7JI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FZFFlWxBHOElGCOP512JTI1KLhotA4sl09E+QnWP3xKkC4ar5mJUDJ4TuWkY++9t5
-	 B6/fdsFQLTkJZ5rj09BGEINHcSqyuARH7731kpJO9Pn/uCVWVwKZJiljVXSDG3B6Pq
-	 BrNLsTrCvvGZfkHNNjnrXfRcRlybHVQVvL1EVMRBRSNoP4YtlxkhQikGAtCE1uVGDg
-	 0sRDVb9f/l3bC2qeeJOZXX3PX6Am+UcyhepY67tgnPwMpRCRp4di5reVNajhwcLT66
-	 9mfmJ4Fz3RrN9x4Ls8x9cE3JXhsiqM+lMC80Rryf46NEbLFSWPNY16o90N4rvnV3p/
-	 REY2HVlPdw0QQ==
-Message-ID: <sashiko-outbox-271650@kernel.org>
+	b=PX9XD6AeHj+3wj3FGGJ+VvCmjMJL/izjnW/tbdVeN8Yih497gQtJLD4f+mqDGB/Q6
+	 mWj086Eanqa2STX6UFpFSdk8/8AVf3clkC7vLvJatfl929p39zq3uGazr8w49UIYGi
+	 0y9HPWlB8m2a4GePqQrp61iIjWkayqc6jIeuvVIiKImjgrt1i9HPEmwzpqIATFPt/X
+	 a1XQiWWDBgwdxjbUTriMJ9oG1Bn2A5wLCd3yhvgIlHuswl/7qjKjZIWovgpP+EYxLx
+	 RL3a3CrnNcC6u6hDkD1u5LQvWYcBcIjicE5EriTvyIGgQ9dK/Z3WFB8gGG/MxVpSYP
+	 XSoztXNY4fl2g==
+Message-ID: <sashiko-outbox-271665@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] uprobes: Fix 32-bit aliasing in valid_ref_ctr_vma()
+Subject: Re: [PATCH v5 00/16] perf: Per-env PMUs, cross-arch CPUID matching,
+ and perf_pmu_event cleanup
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nikolai Dokutovich" <ndokutovich@gmail.com>
+To: "Ian Rogers" <irogers@google.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261215234716.26-1-ndokutovich@gmail.com>
-References: <20261215221652.95-1-ndokutovich@gmail.com>
- <20261215234716.26-1-ndokutovich@gmail.com>
+In-Reply-To: <20261215234834.2625121-1-irogers@google.com>
+References: <20261215234834.2625121-1-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -60,33 +60,18 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 23:59:26 +0000
+Date: Wed, 16 Dec 2026 00:05:15 +0000
 
-> valid_ref_ctr_vma() uses offset_to_vaddr().  offset_to_vaddr()
-> evaluates the address in 64-bit loff_t, but returns unsigned long, so on
-> 32-bit kernels the result is truncated modulo 4 GiB.  A private writable
-> VMA mapping the same inode at a file offset 4 GiB away from
-> ref_ctr_offset can therefore alias into the VMA address range:
-> valid_ref_ctr_vma() returns true for the wrong VMA, and update_ref_ctr()
-> or delayed_ref_ctr_inc() updates an unrelated short in the wrong mapping
-> instead of accounting the real reference-counter VMA.
->=20
-> Compare the page offset of ref_ctr_offset against the VMA page-offset
-> range instead of forming a byte address.  Shifting vma_start_pgoff() into
-> loff_t can overflow on 64-bit: a high-pgoff VMA can be created with
-> mmap(), grown with mremap() and split with munmap() so that vm_pgoff
-> reaches 2^51, wrapping the shift to LLONG_MIN.  Reject non-positive
-> ref_ctr_offset values and compare u64 page offsets, which avoids both the
-> [ ... ]
-> enabling the event succeeds.
->=20
-> Fixes: 1cc33161a83d ("uprobes: Support SDT markers having reference count=
- (semaphore)")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+Sashiko has finished reviewing this 16-patch series:
 
-Sashiko has reviewed this patch and found no issues.
+- Patches 1-3, 5, and 7-16: no issues found.
+- Patch 4 ("perf pmu: Add from_env parameter to perf_pmu__init()"): 1
+  potential issue (1 Low)
+- Patch 6 ("perf pmus: Pass struct perf_pmus to find helpers"): 1
+  potential issue (1 Low)
+
+Detailed reviews have been sent as separate replies to patches 4 and 6.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215234716.26-1=
--ndokutovich@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215234834.2625=
+121-1-irogers@google.com
