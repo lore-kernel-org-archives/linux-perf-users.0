@@ -1,68 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797405962;
-	b=Uq0xvezPrTuMtGrWwNwFL21B6H3JlrFqT5tC1ypxTnCVCIjv+IPuEMwi9EhPqOqHTaZK
-	 gMYo6/w6qWHT00EU36BlsTgOK9xaJjbP0pBR9nd6osHXMz3gTg3Yg+uhHdcxfUmLGHqCP
-	 Z+X5rbjFaVX7x/tzNUfij8YX8eVCTMYzZMKAWJowy3K0poIrNd9YxdWgtG6wFWCmfEwEH
-	 +YnJvQiOQE+bZ5/o5EAsBsALFAks6MVIOldHwX6l5ZSNzVBDqILyx5qfEf28W+4LjeH71
-	 i5hknJhDAkTDE/+C0VS1HhL8b0cSpVSJRmUNJ+lKs+izuPAuEBGTkRhS7tlISqtAbZg==
+	t=1797407102;
+	b=wb1DEwGrYpyPzyBy5vdrXaUR+G1Q2LrTtGpFia/gyrk2xGdbXRMxcgFt3HtJ8czSmu+J
+	 lpS4KAo3NKK51IKpuXLRjwfynG3ERncAZHiraOuap7EZgYTf6LYpOGt3HYFJ/dAVHsAFT
+	 OfLKeaxM9XL1i5UHVgq3DkgdyA3Xpzw9Xh9hmdTmg6d6WOGugQwwE0jRCznNfpVDbs6Rq
+	 AJQlimcQ6GCNrrVxWgE4wYeCnSDOH6CsNiPgCp1cC5YFgERy2ZDR1kmW3kElraikbVRwT
+	 OeFC7d160wGB6mqwOQb5CtMSK14xOwB76wafTDq+NnFEPQ88+0pMAquRP6fw2fvF9DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797405962;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=hHspg5+chO+WunxbU9LCNiIDAGtqIJnyCO1Tvt1r7GA=;
-	b=G5of+WvOlpHMceZvDl6IjiZHSyh7Zk+Mqz5Ysf0kBGFp2OYYCQO2578aJOCBkL/8QYvb
-	 qjhN7n51k3S0u+dmAwK79FpmdtbT9Jhaf1Ta8+WWFgun9fUIEwlnxnpqNGE4dS9KMKpKk
-	 w/24ZqNHQcOaDJK2UB2DqlZ3Awu/nOtoG4e0g2lXBTWFjtEiZXafe04rF7nLr/hbUPRgE
-	 bL5VO2B6oSzzt+ywdvV6/Da4A3Xp9RE8GpNvDFkj+zl6XMVRJvDv8SdUkpKfIX2FBtoJm
-	 exuL2nAg2rDFCgSyQS0Wvs6waOJjr9RGVPkLKn8nTZpemYu1JcS4rwBaN/0ZqimlZgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407102;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=UvWcYAwA1JCgq7Dd7mkKKUstVOpDkUictZVR+R385Uc=;
+	b=OQFhbis+9KN3PQb480tkVudhoTM3c22bskFRs8eYaYiZH6dO+9JJZCL0tvUEpi8GpfIt
+	 5tc44tjuqIEe3jBBLcHaHXiZRbudg2JoKS/TtBHLJkJMq7DlyfWu9bUU0t70Tmo+l6BGU
+	 J7Q9K4UMQD1hjEwTIS/ztKHvuuCCKci0FbMkRSB4tzEqD+otLKnOac6miTmZiBxwedpUe
+	 eahw8eZDoP9xSOp6Ppn5wIwrDpaPUkyI9qhR4Q6DZwu3eKZYctnf5lcfQqAR0rZ2oCb3J
+	 2sdev7EBNjH/6SXmp18XUlv5W/2kKfD3Zss1gy0H14Y4MXewgpqQh4+5FqmdHD0e3Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kljHsUd0;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mXd0wiwS;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DF82606A31D;
-	Wed, 16 Dec 2026 07:26:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DF82606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB0E2606A31D
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 07:45:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB0E2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kljHsUd0
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mXd0wiwS
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38355b03cb8so1749054eec.0
+        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 23:45:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797405962; x=1828941962;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=hHspg5+chO+WunxbU9LCNiIDAGtqIJnyCO1Tvt1r7GA=;
-  b=kljHsUd0BmGGr3XPAkA2di6eGQx4T6V3DXZ61sWtQbVdqhTmyLdgN18F
-   yBCK7TOBYt/pL/sVacQG+tZyOGO83xLgLZGz9YVHGoKmEVYCGjb1VsHr4
-   3EMYQYBs7ln1Jau7aGlWsD2MN7Byg9uU//PlAxvfACbFPYVmz8yI7lqza
-   f20QRqPH+UN2qcsZhKXO5Imq3D2HofkiQsIHwCBXjkIoJ96Z8i8NDBHFA
-   KRifFseHZi/a+QX0txIXiVddGL/ZHERNCRdYITz96PGIC0WVOfz2Z8aTf
-   Nm+PzLh+XTX2cIC/6f7tSID+JyGJFeVQK2f24TCGvMT2Bmy4QOKTZoD4T
-   Q==;
-X-CSE-ConnectionGUID: +0Js41vxRl+JSvOShIdCuw==
-X-CSE-MsgGUID: XdCT8bADS8mcJB9lWpEisA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6405573"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6405573"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:26:01 -0800
-X-CSE-ConnectionGUID: aT/9eLW/TpiCo65KsScv3g==
-X-CSE-MsgGUID: sQHn7VGzRzGALOwFh6fqMg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="19253601"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:25:57 -0800
-Message-ID: <7a6a137d-27d3-4b08-a8be-39e332d3a782@linux.intel.com>
-Date: Wed, 16 Dec 2026 15:25:53 +0800
+        d=google.com; s=20260707; t=1797407101; x=1798011901; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UvWcYAwA1JCgq7Dd7mkKKUstVOpDkUictZVR+R385Uc=;
+        b=mXd0wiwSbMeat9LEYJwFdfdVdbqEgWpW/E1G5Hw7Qw42eFMOAQbf57H9uQfyaHbeMb
+         MVAGFL4Rl+BxO4KXaPUrPFwDiZ98VQMf69C6q1qjMkGf2vri9nJ8b1TU6kDycIy9O8t8
+         SUkW+oGcHoIggsTvms1H2RWNgNCGYmuythNfzLamlUxtoJFYIkT7tj5cfTIex4dtSXUc
+         QX16ijRmFVaqpaUNo19FjhC/jajj8Y6D0oTap64pUgFcVNBB1R2ts6uiHFrkKJFV6Ifq
+         0lqDNwAzpb8cjMReAlwQeYuDvZH291waMwjyn8JWo7pHhvMtc3auDcu+f8e4fPYF09fC
+         AiQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797407101; x=1798011901;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UvWcYAwA1JCgq7Dd7mkKKUstVOpDkUictZVR+R385Uc=;
+        b=sIos0gQcybvcIUwY3c+bs9Pgb9MqhDKusm5ZbH5iN9lkzrZtn7l3cn16KxZXDaR9N8
+         cVH6+ws/Tu0mcTVylWpyhq0wEOfrSnOhC4YZQ3KGP4qE53gMvasmMD+xY/6c3ufmuz05
+         n6CYQwJuE3HnGPcH9B55JQBi73gqmXoemrzFE90AUg72Ab9p24jgAbvDMu7lCWeKaqSh
+         SMF3cnAFNCHJTYxI6ttXGtX8rrui3Oy6NaIj1atzl6FLqPHkkobAbPYGiAtlqUbBEIhY
+         FAbwKnU+mGeUrduDXGYtQ/fO8+Ela9/1H079Q6FIVvql4pHDc+XWtQdWdLsJeQU4G1Oq
+         NM1g==
+X-Forwarded-Encrypted: i=1; AL+hErGpDW5xnoOcsQ73F26MkL9q6J1/B0t24fpUigPXCzKSo8hBmu/1vo85qEZTErXYCXdBSBPph45yQ8f9GjuXe5rr@vger.kernel.org
+X-Gm-Message-State: AB4q+uGSkddW43aq7E/42uvnvteotDQWa7SNzvFCxFxkyJcNMea/sQAC
+	eM1I/56XHaiau3IuFQKzBgOJdZwDKYzzF9imljgxUbwoiqJ1kRSuqA341fmcsbp0YuBi123DMeg
+	tmU4GJVWHJQ==
+X-Received: from dydn4.prod.google.com ([2002:a05:7300:7304:b0:386:2134:b328])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:2296:b0:387:db0:ed7d
+ with SMTP id 5a478bee46e88-38a57661c32mr1677366eec.15.1797407100413; Tue, 15
+ Dec 2026 23:45:00 -0800 (PST)
+Date: Tue, 15 Dec 2026 23:44:41 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -71,129 +75,134 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 3/4] perf/core: Do not start a throttled event from
- perf_adjust_period()
-To: Oancea Catalin <john3@mailbox.org>, Peter Zijlstra
- <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>
-Cc: Kan Liang <kan.liang@linux.intel.com>, Mark Rutland
- <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, linux-perf-users@vger.kernel.org,
- linux-kernel@vger.kernel.org, Ravi Bangoria <ravi.bangoria@amd.com>
-References: <20261215064712.2176-1-john3@mailbox.org>
- <20261215064712.2176-4-john3@mailbox.org>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261215064712.2176-4-john3@mailbox.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261216074458.971558-1-irogers@google.com>
+Subject: [PATCH 00/16] perf parse-events: Add core, cluster, die, socket, and
+ node topology modifiers
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
+Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, Thomas Falcon <thomas.falcon@intel.com>, 
+	Chun-Tse Shao <ctshao@google.com>, Perry Taylor <perry.taylor@intel.com>, 
+	Dapeng Mi <dapeng1.mi@intel.com>, Sandipan Das <sandipan.das@amd.com>, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
+
+This series adds CPU topology event modifiers (core, cluster, die,
+socket, and node) modeled on the existing cpu= modifier, together with
+the supporting group-splitting, x86 topdown slots, perf stat metric
+display, and unit test changes needed to use them safely in event
+groups and metrics.
+
+Each new modifier accepts a numeric ID or range/list (for example
+amd_df/config=0x7,socket=0/, instructions/socket=0,core=0/, or
+cycles/node=0-1/) and filters the CPUs an event is opened on by
+matching core_id, cluster_id, die_id, physical_package_id, or NUMA
+node. Repeated modifiers of the same dimension are unioned, while
+distinct dimensions are intersected with each other and with the PMU's
+CPU mask (or any cpu= modifier). If a PMU defines its own sysfs format
+attribute or event alias with the same name (such as hv_24x7's "core"
+format and "core=?" parameterized aliases, arm-ccn's "node" format, or
+legacy "cpu/node/"), the PMU's definition takes precedence so existing
+events and modifiers are never shadowed or replaced.
+
+Overview of the patches:
+
+- Patches 1-2 (cpumap helpers):
+  Add cpu_map__filter() for predicate-based CPU map filtering, and make
+  cpu__setup_cpunode_map() idempotent and lazily initialized from
+  cpu__get_node() so event parsing can query NUMA nodes without prior
+  explicit setup.
+
+- Patches 3-6 (per-event CPU maps, group splitting, and topdown slots):
+  Intersect user_cpus with non-uncore pmu_cpus in __add_event() so
+  parse-time passes see effective CPUs; ensure
+  __perf_evlist__propagate_maps() initializes empty pmu_cpus even when
+  evsel->cpus is already set; track group_cpus so hardware groups split
+  when event CPUs differ; and insert x86 topdown slots events per PMU
+  and CPU map.
+
+- Patches 7-10 (parse-events plumbing and topology modifiers):
+  Isolate parse errors across multi-PMU probing; support cpu= on
+  breakpoints and reject missing values; support PE_TERM values and
+  fallback term names in PMU config; and implement core, cluster, die,
+  socket, and node modifiers with PMU format/event precedence and
+  perf-list.txt documentation.
+
+- Patches 11-12 (perf stat display for split-CPU metrics):
+  Gate the NMI watchdog hint on counters actually monitoring the queried
+  aggr_cpu_id, and cache per-evsel monitored aggregation bitmaps on
+  struct perf_stat_evsel so should_skip_zero_counter() preserves a
+  metric's primary display counter when constituent metric events
+  monitored the queried bucket without repeated evlist scans.
+
+- Patches 13-16 (tests):
+  Add unit tests for CPU-based group splitting, topology modifier
+  parsing, synthetic-sysfs PMU modifier precedence, and split-CPU
+  metric display.
+
+Testing:
+- Verified with normal and ASAN WERROR=1 builds, per-commit bisect
+  builds, checkpatch.pl, kernel-doc -none, ASAN/LSAN unit tests, and
+  perf test as root on a single-socket hybrid x86 machine (cpu_core +
+  cpu_atom).
+- Live multi-socket hardware (e.g. perf stat -a --per-socket on a 2P+
+  system) was not directly tested; multi-socket metric display behavior
+  is covered via synthetic aggregation unit tests in
+  tools/perf/tests/parse-metric.c.
+
+Tool-assisted development (Documentation/process/generated-content.rst):
+- Drafted and iterated with an AI coding assistant across the
+  implementation, kernel-doc comments, unit tests, and cover letter,
+  following design review and testing by the author.
+
+Ian Rogers (16):
+  perf cpumap: Add cpu_map__filter()
+  perf cpumap: Make cpu__setup_cpunode_map() idempotent and call lazily
+  perf parse-events: Intersect user CPUs with non-uncore PMU CPUs in
+    __add_event()
+  libperf evlist: Populate empty pmu_cpus even when evsel->cpus is set
+  perf parse-events: Split hardware groups when event CPUs differ
+  perf x86 evlist: Insert topdown slots per PMU and CPU map
+  perf parse-events: Isolate parse errors across multi-PMU probing
+  perf parse-events: Support cpu= on breakpoints and check missing
+    values
+  perf parse-events: Support PE_TERM values and fallback term names in
+    PMU config
+  perf parse-events: Add core, cluster, die, socket, and node modifiers
+  perf stat: Gate NMI watchdog hint on counter matching aggr id
+  perf stat: Check metric constituent events in
+    should_skip_zero_counter()
+  perf tests parse-events: Add tests for CPU-based group splitting
+  perf tests parse-events: Add tests for topology modifiers
+  perf tests pmu: Add tests for PMU topology modifier precedence
+  perf tests parse-metric: Test metric display with split-CPU events
+
+ tools/lib/perf/evlist.c                |  15 +-
+ tools/perf/Documentation/perf-list.txt |  20 +
+ tools/perf/arch/x86/util/evlist.c      |  64 ++-
+ tools/perf/tests/parse-events.c        | 547 ++++++++++++++++++
+ tools/perf/tests/parse-metric.c        | 220 ++++++++
+ tools/perf/tests/pmu.c                 | 308 +++++++++-
+ tools/perf/util/cpumap.c               |  85 ++-
+ tools/perf/util/cpumap.h               |   3 +
+ tools/perf/util/evsel.c                |   4 +
+ tools/perf/util/evsel.h                |   2 +
+ tools/perf/util/parse-events.c         | 754 ++++++++++++++++++++++---
+ tools/perf/util/parse-events.h         |   6 +
+ tools/perf/util/parse-events.l         |   5 +
+ tools/perf/util/parse-events.y         |  19 +
+ tools/perf/util/pmu.c                  |  26 +-
+ tools/perf/util/stat-display.c         | 339 ++++++++++-
+ tools/perf/util/stat.c                 |   8 +
+ tools/perf/util/stat.h                 |  32 +-
+ 18 files changed, 2302 insertions(+), 155 deletions(-)
 
 
-On 12/15/2026 2:47 PM, Oancea Catalin wrote:
-> __perf_event_account_interrupt() can throttle an event, which stops
-> it, and then adjusts the period of an event in frequency mode. When
-> the period left is more than eight times the new period,
-> perf_adjust_period() stops the event and starts it again. The event
-> then runs and takes samples while it is throttled, and the unthrottle
-> of its group starts it a second time.
->
-> Tell perf_adjust_period() that the event is stopped already, as the
-> tick does for an event which it has stopped itself. The period is
-> still adjusted.
->
-> This was found in review. The x86 drivers do not get there: they set
-> the period up before they report the overflow, so the period left is
-> not above the period, and one adjustment lowers the period by an
-> eighth at most. Judging by the code, s390 cf_diag events do get
-> there, because they keep the period left at the value given at open.
-> That was not tested.
->
-> With the condition forced by a test-only change, in a KVM guest on a
-> Ryzen 9 7945HX at one sample per tick: without the fix a cycles event
-> took 240 samples while it was throttled, and as the sibling of
-> another event it made x86_pmu_start() warn at the next unthrottle.
-> With the fix it took no such sample and there was no warning.
->
-> An AI coding assistant (Claude Code) was used in the analysis and in
-> writing the patch.
->
-> Fixes: 9734e25fbf5a ("perf: Fix the throttle logic for a group")
-> Reported-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
-> Closes: https://lore.kernel.org/all/ce0ace09-9e77-4082-9909-1d59e987401b@linux.intel.com/
-> Signed-off-by: Oancea Catalin <john3@mailbox.org>
-> Cc: stable@vger.kernel.org
-> ---
-> No change since v6. Dapeng found this in his review of v5 2/8.
->
-> I could not reach it on x86. All x86 handlers, PEBS and IBS included,
-> set the period up before perf_event_overflow(), software events keep
-> the period left at or below zero, and hrtimer events are not in
-> frequency mode.
->
-> Of the other architectures, s390 cf_diag gets there by the code:
-> cfdiag_event_init2() sets the period left once, from
-> attr.sample_period, frequency mode is not rejected, and each
-> adjustment lowers the period by an eighth. I have no s390 machine and
-> did not test that.
->
-> The test of the changelog, on 09a36f3815fa with patches 1 and 2 and
-> with patches 1 to 3: for every third event which was just throttled,
-> the period left is set far above eight periods before the adjustment.
-> A cycles event in frequency mode is opened again every 100 ms, for 8
-> seconds.
->
->  - Without a group: 160 forced cases and 240 samples between a
->    THROTTLE record and its UNTHROTTLE without the fix; 318 forced
->    cases and no such sample with it.
->  - As the sibling of a counting leader, counting the kernel too, so
->    that it overflows again before the irq_work and is stopped at
->    once: 146 forced cases and the warning in x86_pmu_start() without
->    the fix; 79 forced cases and no warning with it.
->
-> Stable trees which do not have 67b34211a9eb ("perf/core: Use the
-> elapsed period for frequency-mode period adjustment") have
-> hwc->last_period as the third argument of that call. Nothing else
-> differs.
->
-> The fix covers the event which was throttled in this call. A sibling
-> which a group throttle stopped earlier would get here with a return
-> value of 0, if its driver still reported an overflow for it. The x86
-> handlers skip a counter which is not active.
->
->  kernel/events/core.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
->
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index ffb52184a65c..bc8e55d23fbe 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
-> @@ -10959,8 +10959,12 @@ __perf_event_account_interrupt(struct perf_event *event, int throttle,
->  
->  		hwc->freq_time_stamp = now;
->  
-> +		/*
-> +		 * An event which was throttled above is stopped. Tell that to
-> +		 * perf_adjust_period(), which would stop it and start it again.
-> +		 */
->  		if (delta > 0 && delta < 2*TICK_NSEC)
-> -			perf_adjust_period(event, delta, period, true);
-> +			perf_adjust_period(event, delta, period, !ret);
+base-commit: 8b2841121e9c8b4a69d4e2c2527a287c95ee7453
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
-It works in the previous implementation since the events have already
-really stopped. But in the new approach which defers the throttle in
-irq_work, if perf_adjust_period() is called before the throttle, then
-skipping the stop()/start() and only updating the hwc->sample_period may
-corrupt the subsequent event count update.
-
-Thanks.
-
-
->  	}
->  
->  	return ret;
