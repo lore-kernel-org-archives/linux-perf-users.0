@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385651;
-	b=guYUvl2sLEQDTUKCNC/aFsC3KuUgwmQlrCWDeWU6UOIJ26rhma7By1yH+ZJQAkZd79ji
-	 dNLYDdnaWRO7x0eFGiExkxjUkLg1uR/koeOyZ5MpU0X0vj7AKGQk9kzwu2DaIMT6Tg/gK
-	 J20yYo/VAI1/dOY1uHPJfp/Ou/aoBV+6sLKxYtNsyMq8ujRifT+KEF2/XZjbWYAQ6REZ5
-	 6wDn8Tv7iFvpUCSXjm7vrei3tBj2OkjUx7Sn1rhsCraY3bNlymB+cTGvNH41itwYMqiAg
-	 0BsQkUWCH3Y16oppHWWbRVcrSPF0Fgk2YKYw//cYMkvJUyq7/uUOK+Nf3OSVUurHAJg==
+	t=1797385656;
+	b=OWZtJgAKZQM3i0AecvxeHE952E+G0dEM7EvAcG9nsLVvzhzMAHBtLkAdkBCDeL1MmsSe
+	 4nQiOliZbadG3oswfMsdsrrNJxEdVSZCWOLwt9cCD2SpvCXKq/X1hqPrQqquTLlLlOcJm
+	 I8qt2hm2zCjFTF/fbmk/0kd8fiKT7Vi9dBeKitQSia46gcZFDBndWdCNLe+o2yHdbkPwV
+	 euf9KJbd375I+8mqDU23/kNGNB4QHsPG4+Gqhr3ua/9Xtlerv6FRFUca5Yfs7oZZt1L7R
+	 K6t5q/D+tuZdWdOiGsxzmfl0mP37JXl/JPrmCzvC67uM6ai4mZwws68uEOPi+fO6nwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385651;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385656;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MPO1Oop+fvQ77MqwYN7q0h4jwrY6zoC8iwuk8mpNDfE=;
-	b=zIVmEW5392ZAq/NuhZ44np8lp55mesOo94eC4zPK6s2MKtFOOnyyTqaQEHTEFMFzIKOi
-	 eyheC+LXDhEP9lShRVArcKPL/G4k639Abq8jRRuTg4WlA/zmbNtUbXeWsQugfAY9KEAV6
-	 eACpSVUIZ32Jb44t9/PhLybarzO0Jdu9jyfJzn3Cwoz/c+IkHjQS6/ejnvD3mYGIGEHEM
-	 S6nxYkhGaA33tqBGVZMA768SQi35FG26gGjNBTCtXWkPYVuWQxnpGQeZltabXzectaZFd
-	 J/TjD75TGB94iaT9yd4mCu7CYvG1Bkczf43c2iW8TzpMKfX6/3irgkCNdiN5Ksumabg==
+	bh=/0Soi3sdp/QdropHWo9v3QTxwUPvG9/orcKU6UC1QGM=;
+	b=3WgnqsmLcd2oy1AtiWmJZddCsfBYi4EdfcuqCCoucdF/okY2GIcY/O/Rl8wGaz5AfB30
+	 jFOPIMu4EFDu/nXF1q6K+YETcQWBmhXILE3zGBtXQsazUiRXnO3em4RDlxqJxmhQUoN2R
+	 d3pXdImCw1MmzrAMXzVKjsqYwveyB34jwUwLdKcv1srkiqI+FGhxFiWsw4sSdd6znRW2T
+	 wrbKRhypgSeu7z5rsGBa9RALk6NeElQQLwi6rXAlEhA3268MQFcsR1L0o2++GJRAGoDPN
+	 s5DKVqY27m7H8IgMWKTmnB60DcNaYhyoB1U1v4MpMPP9PBH7ZayqTLuBlc3eXX5qAaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqoLQHrX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3+16EjI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9065606A31D
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 01:47:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70921606A31D
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 01:47:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqoLQHrX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8605F1F00936;
-	Wed, 16 Dec 2026 01:47:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3+16EjI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1EE11F01565;
+	Wed, 16 Dec 2026 01:47:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797385651;
-	bh=MPO1Oop+fvQ77MqwYN7q0h4jwrY6zoC8iwuk8mpNDfE=;
+	s=k20260515; t=1797385655;
+	bh=/0Soi3sdp/QdropHWo9v3QTxwUPvG9/orcKU6UC1QGM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hqoLQHrXjZyGJwwkjHlELIxhqR0sgwkzCqtY2rvsak5+/ETRSxnDKIJey+09qa+TG
-	 1C2KXllaEBR82gMCNk8BjN9MJ5SdLUzxd/EiTmbI/ngJShVaopmfCpKNL30wiNOuiw
-	 S3+CchaKVYcs3A/78OTzl/QRUgMggaGbEiTqgDzXvA85JcHOR5o3/63qhGydCC33mR
-	 gM4txb1jqNm1kw9v1crPeqWgGdhNphvDUrx3lTbywcIKwXfRl/m6w18162Gk7NJynp
-	 NTu6cK7SC8vjZMBP2ZDE7CLWGggmlUVfToeXAc1U55xCeV4tvpvNwWfWsz9VC7hZQW
-	 b4Vq743beXCUA==
+	b=c3+16EjIiNM0EZrR/ohavHpQAVSLaVeMMuVGagTFwXyAtYroINpp+Xoh31ZYpLuj3
+	 WHiqZnj9ura8oroQHvxWu2DTesMLUOKd1CZ0zPBdYc5A+ZhgJTNzx5ALL6lTXED93L
+	 +NLFEdRtN2hyX+oDXekhkasOQ9N6kTKZe/ROF/fYnl96mrAoTrc9XOJAgF9LSkYd9+
+	 Qwy+RNSZgfePcmv1WfZdLceqA1A2TjsLgUxYbfPZ78fxuMc4lQGIejbdWMoKKe11q9
+	 GV/owUjlvaP+dWZNobG9jgYOHgMXPCjJrRVRXjvM4Dt1dusHoBk2Uk2b03udbOHWT4
+	 0mltBvXVBuzlw==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
 To: Namhyung Kim <namhyung@kernel.org>,
 	linux-perf-users@vger.kernel.org
@@ -52,9 +52,9 @@ Cc: Ingo Molnar <mingo@kernel.org>,
 	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Leo Yan <leo.yan@linux.dev>,
 	Thomas Richter <tmricht@linux.ibm.com>
-Subject: [PATCH v4 5/6] perf tests: Clean up the data type profiling files on the early skips
-Date: Tue, 15 Dec 2026 22:46:54 -0300
-Message-ID: <20261216014655.26066-6-acme@kernel.org>
+Subject: [PATCH v4 6/6] perf test: Skip the data symbol test when recording is not permitted
+Date: Tue, 15 Dec 2026 22:46:55 -0300
+Message-ID: <20261216014655.26066-7-acme@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261216014655.26066-1-acme@kernel.org>
 References: <20261216014655.26066-1-acme@kernel.org>
@@ -71,46 +71,88 @@ Content-Transfer-Encoding: 8bit
 
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-data_type_profiling.sh created perfdata/perfout with mktemp before the
-two 'exit 2' skip guards, so every skip on a PMU that can't record
-memory events leaked both files in /tmp.
+The AMD branch records with '-C 0', which needs CPU event access denied
+to unprivileged users with kernel.perf_event_paranoid >= 1, and neither
+branch checked the record's exit status: check_result() then ran 'perf
+mem report' on an empty file and the test reported FAILED for an
+environment that simply cannot record.
 
-Move the mktemps below the guards: skips happen before any file exists,
-and the existing EXIT trap still reports unexpected exits the way it
-always did.
+Probe with a trivial record using the same flags first, and exit 2
+(skip) only if it fails with a permission refusal, matched under
+LC_ALL=C so a localized strerror cannot hide it; other probe failures
+fall through so the real record below reports them.
 
-Fixes: eb27e1c885ea75c1 ("perf test: Skip perf data type profiling tests for s390")
-Cc: Ian Rogers <irogers@google.com>
-Cc: Namhyung Kim <namhyung@kernel.org>
-Cc: Thomas Richter <tmricht@linux.ibm.com>
+The probe runs with -v, so the record fallback message
+(kernel.perf_event_paranoid=<n>, trying to fall back...) is matched
+too: on AMD IBS without swfilt the fallback retry fails with EINVAL,
+and the final error alone has no permission text. A bare
+perf_event_paranoid match is not used: the kptr_restrict warning
+contains it even when recording is permitted.
+
+Fixes: 60abedb8aa902b06 ("perf test: Introduce script for data symbol testing")
+Cc: Leo Yan <leo.yan@linux.dev>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 ---
- tools/perf/tests/shell/data_type_profiling.sh | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ tools/perf/tests/shell/test_data_symbol.sh | 31 +++++++++++++++++++---
+ 1 file changed, 28 insertions(+), 3 deletions(-)
 
-diff --git a/tools/perf/tests/shell/data_type_profiling.sh b/tools/perf/tests/shell/data_type_profiling.sh
-index 57203e0e5f857540..82ce5bf20cf16451 100755
---- a/tools/perf/tests/shell/data_type_profiling.sh
-+++ b/tools/perf/tests/shell/data_type_profiling.sh
-@@ -12,8 +12,6 @@ testtypes=("# data-type: struct Buf" "# data-type: struct buf" "# data-type: str
- testprogs=("perf test -w code_with_type" "perf test -w datasym" "perf test -w false_sharing")
+diff --git a/tools/perf/tests/shell/test_data_symbol.sh b/tools/perf/tests/shell/test_data_symbol.sh
+index 8d47f14a8802728f..0f868a17ac8ee9a4 100755
+--- a/tools/perf/tests/shell/test_data_symbol.sh
++++ b/tools/perf/tests/shell/test_data_symbol.sh
+@@ -46,11 +46,28 @@ check_result() {
+ cleanup_files()
+ {
+ 	echo "Cleaning up files..."
+-	rm -f ${PERF_DATA}
++	rm -f ${PERF_DATA} ${ERR_FILE}
+ }
  
- err=0
--perfdata=$(mktemp /tmp/__perf_test.perf.data.XXXXX)
--perfout=$(mktemp /tmp/__perf_test.perf.out.XXXXX)
+ trap cleanup_files exit term int
  
- # Check for support of perf mem before trap handler
- perf mem record -o /dev/null -- true  2>&1 | \
-@@ -28,6 +26,9 @@ then
-   exit 2
++# Probe with a trivial workload using the real record's flags: only a
++# permission refusal skips (LC_ALL=C, -v so the paranoid fallback
++# message shows on AMD IBS without swfilt, whose retry fails EINVAL
++# with no permission text in the final error).
++probe_record_skip()
++{
++	if ! probe_out=$(LC_ALL=C perf mem record -v "$@" -o /dev/null -- true \
++		2>&1 >/dev/null); then
++		case "$probe_out" in
++		*ermission*|*"Access to performance monitoring"*|*"kernel.perf_event_paranoid="*)
++			echo "Skip: cannot record memory events on this system"
++			exit 2
++			;;
++		esac
++	fi
++}
++
+ echo "Recording workload..."
+ 
+ is_amd=$(grep -E -c 'vendor_id.*AuthenticAMD' /proc/cpuinfo)
+@@ -80,12 +97,20 @@ if (($is_amd >= 1)); then
+ 		fi
+ 	fi
+ 
++	# '-C 0' needs CPU event access, denied to unprivileged users
++	# with kernel.perf_event_paranoid >= 1.
++	probe_record_skip -C 0
++
+ 	# perf mem/c2c internally uses IBS PMU on AMD CPU which doesn't
+ 	# support user/kernel filtering and per-process monitoring on older
+ 	# kernels, spin program on specific CPU and test in per-CPU mode.
+-	perf mem record -vvv -o ${PERF_DATA} -C 0 -- taskset -c 0 $TEST_PROGRAM 2>"${ERR_FILE}"
++	perf mem record -vvv -o ${PERF_DATA} -C 0 -- taskset -c 0 $TEST_PROGRAM \
++		2>"${ERR_FILE}" || { cat "${ERR_FILE}" >&2; exit 1; }
+ else
+-	perf mem record -vvv --all-user -o ${PERF_DATA} -- $TEST_PROGRAM 2>"${ERR_FILE}"
++	probe_record_skip --all-user
++
++	perf mem record -vvv --all-user -o ${PERF_DATA} -- $TEST_PROGRAM \
++		2>"${ERR_FILE}" || { cat "${ERR_FILE}" >&2; exit 1; }
  fi
  
-+perfdata=$(mktemp /tmp/__perf_test.perf.data.XXXXX)
-+perfout=$(mktemp /tmp/__perf_test.perf.out.XXXXX)
-+
- cleanup() {
-   rm -rf "${perfdata}" "${perfout}"
-   rm -rf "${perfdata}".old
+ check_result
 -- 
 2.56.1
 
