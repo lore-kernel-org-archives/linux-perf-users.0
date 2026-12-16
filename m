@@ -1,86 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417220;
-	b=VgGHivGLx9XKyfRTSnf1Jw28Ptp+57faB7e+7+CssdRzZyq3dazCW4pvrCb5JuNHNLR2
-	 TKwFJvi8PWAGhxqoEufae6wS5JTkf8W/GaJKyvlYi51CWh4FWYwGFce87vB93Xbtk/HpO
-	 vzoL0Qd+CHUQ52vIKG5fONh42wlx8vTfpe1mFNABL+GUb8rK63FJuFtj0s7q3TVX0AjLO
-	 FTIcs6IQuRzUh+T1VM6Ql1BydTvYep7PFFbDIxgD3gRd9bmZZ+liXF3pFtuVdUqQtX6jP
-	 ImENr/QUf4OTPYWP00aiV8YfAmKskNatTAKreh5JcXSRxxNTACSnJ4K11yLUuV0hZsg==
+	t=1797417563;
+	b=zJStnhYsOUyt/SOaA1ANksGR7v31jsKwgXBQ3VoheMTBLkeDfgXvGuAkt/Oh7eFjHoRd
+	 /kqWWC0olKqjIUtnOq4NPQBm/D8MR0m1Hm4myTmEy1bOSrURoLkFnYnfngqs2A8S4HDvE
+	 BdjhRg5PdGQpMDh+z8OiRo1OTmGEOMOQ+B+UH3wAC9hUMvkct6IWh5HcRIL2M+zs3vEqA
+	 zv5k+j5cUSMivP9USx/mFJiN92vbyi3uk/ZJG4tEqQcVuvPgQ6Fz3DkqhJ9gFduXMbPGU
+	 r1BMYCGumy0P1z/8xJ+siX7ZSjT0QCEOUvhH1wEjQwYju0tOt8clmVphYQ7rHm9ulVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417220;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417563;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=xK6+h76d+fTiPOd40MGftR/Fl2hc+lOz4q61OLPia/I=;
-	b=3097Zp1uNC9TMIvY5XKfYUwsx22U37lt4qogGp9E+o6nYZxfFM7wvJQJ92YckVtLcrea
-	 p1gRL9G3EiHqYKU5yWXOmOJkfWmNgk6Ery4hCFKXrjeExlZkT2d8xHtOtKxnp+pwodBIF
-	 ZRmEDGgdEHJfCYg6c6iAHUOWrTzmdN2sTLGrdOlgMo9qbgkkChJohEXnpQTmoBqBeZUCV
-	 T74HgaElDfuBdFRgI5onycynKD3S5Q8EqOpkmpqMDApeb/qSlDKt/wyXrJlWtkpdpVwUf
-	 fmaudDJymVzOyMjZV+wxfpxcn7yajOqXCgcv9pmCKAgi9RaT0+iUT9rsuOGlJwQ1YIA==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kzGH9+IfXKe8rCGm7TxrMFstqsbZjvJaIFQOGQrO8Ec=;
+	b=ECaD1ePT11XTVhRtPbtOJLjcyYk4CqV59PNtmK/Yhy8nCoU6TawVLdBPQbJCi/gkHv2Z
+	 dE9S8P8woL8uFrVV4zfpElgkRWH4BEbT1oXqtMDsATnMp0nY8N8HXGNHDV2Gf9ET7FazE
+	 ZEvk5+JzGDnamUD0hvhiTTsyPZ1X4cLGlS6tPgklIFY4HungdF4sUAqR7v3XsYTHD3JQb
+	 f2S7OkPnw5WtwlZ5in6MJYkZJITJgqBy37WgQP2QWBWkhylPqGobth4ih6wPZWLB5EXK9
+	 fYY6a5icJC1TEvvR+JpDaIRKNq5/VyVgD5AO+i7I2tV94GWkUcCJsLbXRwlMaOUx2rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qIrUHVCh;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=At3CJzTn;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0FAD606A32F
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 10:33:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0FAD606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9595B606A320
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 10:39:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9595B606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qIrUHVCh
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-48e09aa5264so1175338f8f.2
-        for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 02:33:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=At3CJzTn
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so18070555e9.1
+        for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 02:39:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797417218; x=1798022018; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xK6+h76d+fTiPOd40MGftR/Fl2hc+lOz4q61OLPia/I=;
-        b=qIrUHVChR1igztgOzhZJcW4pEE3O+Ka5i50tf6yFRh8UYQ7jxnU3uz9q+0lX9B3nWS
-         mhpYGy93hQL+91gqt7Rr/x/2WqCFv/SQ8+PwSs0lnlHQxnLJoSFB6QhiyM6gPYfsguRU
-         cWYIfUXOUZ/DMe6vyD2Lfko89x/bI7mcNbeV/PDmnY04hA8UXMKVWEqPqxMRgZ2O1Gbr
-         JPg4okyhhew1BAW1ynHQiDWlQ87yBcDHc314E2SWi5YdYfOGONQwjueM4yBH6NLNRjCA
-         NnOOp8IQ4kyWAr4AcOOVekCdhDyPT3o6se8XrFqprRdrrCYIvyhZ4rVtLAi1tPAOjDU7
-         huAw==
+        d=linaro.org; s=google; t=1797417561; x=1798022361; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kzGH9+IfXKe8rCGm7TxrMFstqsbZjvJaIFQOGQrO8Ec=;
+        b=At3CJzTnnqSRtXIiEuwKYROgO0wLBnrdjTqa+Gw7V1zxYJA5T9PBuzuuRUPGiO8fwX
+         N2EWyW7TBMayB4lM9l/AaJ7SWnNG97twSXioMLNZe+JOE2GQl/5FJbhYbjJWVLL1J0W8
+         9gBADmAc01XYRRyeghXd7nFxLIFvkJSktFYqDfjaSJPtjBTGv8aW1QsE1qAeISJ8Hk2J
+         J/0PQ9TA9QZqPjLKRKMYQIG1LVyqdbEdGhnwNm3+m5epUdCOHsMdaLy+ldip408cpwEt
+         +LvQicC4u9DDxSQePmHyVZzUoShNTR4TH7fZZ5k8DC4vu92zrMpProl+zueDQcZNIohw
+         ZNSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797417218; x=1798022018;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797417561; x=1798022361;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xK6+h76d+fTiPOd40MGftR/Fl2hc+lOz4q61OLPia/I=;
-        b=zaueuxIKhlMZ4IH9kPrSe5+GiHLyE+yB4VRxkoZd/GYKajtaC35aF9CoAr/cnTH2kM
-         sMBGRnnFzDkJb4dgP50/UJ915a++ic9nM54VjiM46SC24177Lsjc+pWVA+FXRrKll9t7
-         CTDMEyjtVQd4yVPCLmwVFNHQao6l4NKl8U1nusO1qWhfpj+pE3Vpzwdk1KgHbDirx5Zx
-         i/QJQRWEt8zlGhUxCPNukwW0ETdzgNrCYFwG1UmcluQlVavrix0mf/mK1v6RZMMI/TiU
-         aN8DbSTNWfIZL7Yx+l81Yz9yBN6ypuJpXbEh+JLrieTvzy5GVvBRIUaAn22QFMolR4cg
-         RdOg==
-X-Forwarded-Encrypted: i=1; AL+hErEGqZdyBcShv+waHVid0nnXQmawUMjkk5LTmaM++CvTSYos5bKCDDnkAyTOs/0lXNKPUnyTXFyENF55BaLF2JYV@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0VomK07rN3aPjUEflBXn5QAYjN5bbex1dYfCfWNpI4hxgJ1cq
-	P5xKlWtu8Weo7g1T4CG1cjVvw8jyl79aGt99ZWK/AljQ8ciVpSFHIstRUKotpbUS9Ms=
-X-Gm-Gg: AZFdTZfqRDNYsxNeuaaD47qEPfrJFeoRWWEt2cg3pvHHhGBLX94DK8gaSG94UQ4MjTj
-	D0zkA5xqvaZbg3k3kzOruI3IyvM5eqvgcZzdXUdQXQzQZiwaPRR8Y1AxO9hXG+oZGgSxDM8AjfD
-	pwnbni/VPtrUqL3mp1oBU1WEPDGwrbTwL7TGOguUvLNXKxt564V1vc2KHrQjKFRjd6SBUtEe6HY
-	wg702x2l9iY9XPalZCqoipuOJxdhW0eHx09T98xDc7GzF6t2Czt+J/+MJRMftJLVQmM6IbcEGUj
-	B3XKL7NAgce15ORWTI/TcIoiNI8Nm1m1O0A70Lw1BANGZqFDmtEOizXOedmjBGpTnbxgipnhTWn
-	jpqPyCa1JYFGpnLQUKTfqn2QJfBlmyQHx44o7tUKPPe15vcSWsvU6nLfErkJZ5TFSVJ57jr62u8
-	a/IRksIm8lE3dWIIHLdyYZKbaqGhVzu6lhxDfEfM8ovZYx1pD+lZqHpIGEYRwywqpq7Qh0h/Mkx
-	De014zNXPzNBsZK0U9NC3iVeQamJbhkHSbY10h/ppf80Jh00s3ch25ZbZ7PD3715aGBl5ZpQ4Nr
-	B7LHq+d6sEKJZ2gE1jxuTs+pwZ/Yduy2GgNBC/JGmwIHbaTZhXNsdtE=
-X-Received: by 2002:a05:6000:2f85:b0:492:b221:ac38 with SMTP id ffacd0b85a97d-4ea7f0a8421mr4061560f8f.26.1797417218100;
-        Wed, 16 Dec 2026 02:33:38 -0800 (PST)
+        bh=kzGH9+IfXKe8rCGm7TxrMFstqsbZjvJaIFQOGQrO8Ec=;
+        b=whMSIlhM96MVLC+A3VXynJJkDn0Sh5S0eCUOtjNoV2/01uya9rIUbXziMiQ2V0zgGY
+         rku5/IvF5d52upkLqvd7r/wX6oCQp+qFcrZUjJVCcxAlzxQRHF9jnDecI0claaeUOQli
+         6YioNNQr/i3S5RCF9K/HxScHo7AXsRDWuxcznDI1efdH6p3PeAphA2fSvSxovfyi741K
+         YeOx77dgNSvDOQ1l5y1/fEJRRwbetTD9zxCCIKQWsCXgyacE8x15eLYs1xSUGOKm7FXi
+         4Y9FeiVnQ81swYXO/TcQtRG1I3rWLzgYibTZ0cJkx49XtGywpog09q48oypAk3BNlJUe
+         qbKA==
+X-Forwarded-Encrypted: i=1; AL+hErF7gP61Gu5rtaTTnsAKzhm0krAf3QMKB9Um6GIrRaN/hvISOYcCQ+B2bzvk6N6+mY2pm3wUp5f4TfNFkk9cZdqA@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdFUdxHZ6UYgd6yvIHvirdNVBeD1eZzkdg2LQDQj5lrkUsnJ9X
+	VSe/YDFsWR0MxBnRKudITWOFRF1ZKbUTmuTprjVCcRBApP0IcTeUOSon6Qlrt5nAqWg=
+X-Gm-Gg: AZFdTZeFwnenQG90MCfUZgtY1CgP3Tzi9UwKBO+6Zn6100MusTtkJ2iYYM1yKYigGtt
+	5cN0ZGzAqhgt8H2TIMBfW9D18zBwyD7OABFQ+6LfCSPZQoTnxTyMQKjjgye3kM62AYHzWUwPU9S
+	WPR2FZ2FMMPFH1e6gjT43isDvGNBlbrkSTnd2Hj179YduYHnOHvnhEvVlnstRbvbv87rlotrAgF
+	anIzHkIT7I85tASS/FiZckSnroRjBn2PQ8Vg3aglp7ZRAc0C7S16UaiaMETRP65e9CcNchlXcV4
+	5ipvBCh5Y9JIskcHc6g3HA1ZHvPQZhVi7ysao4d6MnnDfesECPDadWqApzUqbAX8n1gEtjdC2SZ
+	uzfH5uVQE5FyZ1qvK/EslvArIDl+bOABIhP+ip6m823EYHeJg7ko+mUAzx3XfmOzHwufdAehDI6
+	q3ezzLg4alnYA493x/ZMI7eBTEXXncGLX34OpmKcuQNSKUYY6DpOalCXGB+KX/87sbB199oVb3t
+	KbAhYdm1MBLB0ImqL+/d3THTKiJb4/zrgjGujRWDuv3jjimGK2Q/+ku9f3k/yZo4k1iOcSxJngk
+	+1Q3JYig/1HKDS3nLWAmUFedwotT8vJeaq10fHDEcK7ohL7HMSVLXH4=
+X-Received: by 2002:a05:600d:8401:b0:4a1:f377:5c68 with SMTP id 5b1f17b1804b1-4bd936cfba0mr28873735e9.34.1797417560947;
+        Wed, 16 Dec 2026 02:39:20 -0800 (PST)
 Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c32805bsm4563307f8f.41.2026.12.16.02.33.37
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897b5d08sm133344785e9.14.2026.12.16.02.39.19
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 02:33:37 -0800 (PST)
-Message-ID: <10ed8317-98b2-49d9-990c-df7d0a67769f@linaro.org>
-Date: Wed, 16 Dec 2026 10:33:36 +0000
+        Wed, 16 Dec 2026 02:39:20 -0800 (PST)
+Message-ID: <fb764421-5998-445e-b700-3410c8c699b0@linaro.org>
+Date: Wed, 16 Dec 2026 10:39:19 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -91,106 +93,59 @@ List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 28/36] perf cs-etm: Require OpenCSD 1.9.0
-From: James Clark <james.clark@linaro.org>
-To: Namhyung Kim <namhyung@kernel.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
- Leo Yan <leo.yan@arm.com>
+Subject: Re: [PATCH v3 32/36] perf test cs-etm: Add a Java JIT source-line
+ test
+To: Namhyung Kim <namhyung@kernel.org>
 Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
  Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>,
- Amir Ayupov <aaupov@fb.com>, Suyash Mahar <smahar@meta.com>,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- coresight@lists.linaro.org
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
+ Leo Yan <leo.yan@arm.com>, Amir Ayupov <aaupov@fb.com>,
+ Suyash Mahar <smahar@meta.com>, linux-perf-users@vger.kernel.org,
+ linux-kernel@vger.kernel.org, coresight@lists.linaro.org
 References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
- <20261214-james-coresight-jit-v3-28-ded477841da5@linaro.org>
- <ayHHX0tHyEpvAlb7@google.com>
- <77da8cfa-a121-4486-8675-78aa95be013c@linaro.org>
+ <20261214-james-coresight-jit-v3-32-ded477841da5@linaro.org>
+ <ayHQG4AHp6PKYiHS@google.com>
 Content-Language: en-US
-In-Reply-To: <77da8cfa-a121-4486-8675-78aa95be013c@linaro.org>
+From: James Clark <james.clark@linaro.org>
+In-Reply-To: <ayHQG4AHp6PKYiHS@google.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
 
 
-On 16/12/2026 10:18, James Clark wrote:
-> 
-> 
-> On 15/12/2026 23:03, Namhyung Kim wrote:
->> On Mon, Dec 14, 2026 at 03:01:33PM +0000, James Clark wrote:
->>> The new version has the ETM4_OPFLG_PKTDEC_CONTEXT_TS option which
->>> re-orders timestamps to come before context packets. This is needed in
->>> Perf because the context must be processed after the Perf events for
->>> that process.
->>>
->>> There is also the new API to clear the program image cache which we will
->>> use in a later commit.
+On 15/12/2026 23:41, Namhyung Kim wrote:
+> On Mon, Dec 14, 2026 at 03:01:37PM +0000, James Clark wrote:
+>> Record a deterministic Java workload using the JVMTI agent and check
+>> that the decoded source lines match the expected sequence.
 >>
->> It seems opencsd 1.9.0 was released this month.  Isn't it a too tight
->> requirement?  Many users may lose the support with this change.  Are you
->> really ok with that?
+>> Alternate fresh class loaders and request garbage collection to
+>> encourage address re-use so that we can test if trace timestamps match
+>> up to jitdump events.
 >>
->> Thanks,
->> Namhyung
+>> Signed-off-by: James Clark <james.clark@linaro.org>
+>> ---
+>>   tools/perf/Makefile.perf                          |  4 +-
+>>   tools/perf/tests/shell/coresight/java-jit.sh      | 78 +++++++++++++++++++++
+>>   tools/perf/tests/shell/coresight/lib/PerfJit.java | 82 +++++++++++++++++++++++
+>>   3 files changed, 163 insertions(+), 1 deletion(-)
 >>
+>> diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
+>> index 8e69c3570644..0eda7b6451aa 100644
+>> --- a/tools/perf/Makefile.perf
+>> +++ b/tools/perf/Makefile.perf
+>> @@ -1065,7 +1065,9 @@ install-tests: all install-gtk
+>>   		$(INSTALL) tests/shell/base_report/*.sh '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/base_report'; \
+>>   		$(INSTALL) -m 644 tests/shell/base_report/*.txt '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/base_report'; \
+>>   		$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/coresight' ; \
+>> -		$(INSTALL) tests/shell/coresight/*.sh '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/coresight'
+>> +		$(INSTALL) tests/shell/coresight/*.sh '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/coresight'; \
+>> +		$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/coresight/lib'; \
+>> +		$(INSTALL) tests/shell/coresight/lib/*.java -m 644 '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/coresight/lib'
 > 
-> I think no distro is compiling with OpenCSD, people are only making 
-> their own builds of Perf, so they should be able to pull and build the 
-> new version pretty easily. If it was in distros, I agree we'd have to 
-> wait for the OpenCSD package to be updated there first. Unless there is 
-> one distro or Perf release that I'm not aware of doing it?
+> Nit: `$(INSTALL) -m 644 ...` would be better for POSIX compatibility.
 > 
-> We did discuss a fallback for old versions, but after the refactor it 
-> would basically be broken. The only way to fix it would be to have both 
-> refactored and old versions of the decoder in Perf at the same time.
-> 
-> It might be an annoyance but this is a one off big change, and it's 
-> worth the temporary pain IMO.
-> 
+> Thanks,
+> Namhyung
 
-Sorry Debian does link with it. We might have to add a fallback.
-
->>>
->>> Signed-off-by: James Clark <james.clark@linaro.org>
->>> ---
->>>   tools/build/feature/test-libopencsd.c | 4 ++--
->>>   tools/perf/Makefile.config            | 2 +-
->>>   2 files changed, 3 insertions(+), 3 deletions(-)
->>>
->>> diff --git a/tools/build/feature/test-libopencsd.c b/tools/build/ 
->>> feature/test-libopencsd.c
->>> index 4cfcef9da3e4..cf4f086960f3 100644
->>> --- a/tools/build/feature/test-libopencsd.c
->>> +++ b/tools/build/feature/test-libopencsd.c
->>> @@ -4,9 +4,9 @@
->>>   /*
->>>    * Check OpenCSD library version is sufficient to provide required 
->>> features
->>>    */
->>> -#define OCSD_MIN_VER ((1 << 16) | (2 << 8) | (1))
->>> +#define OCSD_MIN_VER ((1 << 16) | (9 << 8) | (0))
->>>   #if !defined(OCSD_VER_NUM) || (OCSD_VER_NUM < OCSD_MIN_VER)
->>> -#error "OpenCSD >= 1.2.1 is required"
->>> +#error "OpenCSD >= 1.9.0 is required"
->>>   #endif
->>>   int main(void)
->>> diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
->>> index 576afb8ebfb6..45f6d54197b5 100644
->>> --- a/tools/perf/Makefile.config
->>> +++ b/tools/perf/Makefile.config
->>> @@ -534,7 +534,7 @@ ifdef CORESIGHT
->>>         endif
->>>       endif
->>>     else
->>> -    $(error Error: No libopencsd library found or the version is not 
->>> up-to-date. Please install recent libopencsd to build with CORESIGHT=1)
->>> +    $(error Error: No libopencsd library found or the version is not 
->>> up-to-date. Please install libopencsd >= 1.9.0 to build with 
->>> CORESIGHT=1)
->>>     endif
->>>   endif
->>>
->>> -- 
->>> 2.43.0
->>>
-> 
+Fixed
 
