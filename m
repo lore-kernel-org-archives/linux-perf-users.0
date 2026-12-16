@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400407;
-	b=LBEaA40ibbq67ZIyQPbK5Mct0ssm3nR6wHxdEGb7s+pb/rZujip2CIMy3s6+s/q2/Z51
-	 Ix/H65O7aflGBTRgzxg8ru1hxZ4lDxX2cjAnkH4k+qlXbppHUeayV/jcq3sZmj/4bB0m9
-	 k0tDdUkJnuIe1c1P69yjLSxcf8rtIt/LOpCBRFqvM1Jj3UW+LozU1c+gGKHxcA396hfJ/
-	 pz2Djq0CUgNj14whLfMp9aLf+CYCEURHE7aZ5nd9N1MBz1S82wtgDKtVCzI6YoHlX6z++
-	 V8e2RmKeB4IFhnLtIGLdcE8dhXyImQDYsJMDLQiaceV56tIFw7mW0tDgzEeBtLfd3cw==
+	t=1797400410;
+	b=R7Juf1za52aYLfBt6Fims13Pq5xpX2e4ZgsU830vPN1qyXCzXethFu/pV7coCapgij27
+	 Xi/DLAsO1mlKVx1VT3AreoNCTRHQ9eFzg5+COdMi5lpRvc3RzHnfc0Ch7lHPKu/5CUBWC
+	 UVhy4NGvWy2tHDN5LhRnsLVwfFFs77LQW4Aru9rANi9BlN3ZVRsFOdqfdmwUWXOwVvzm1
+	 0n7IgH1VeF9iYgpYKdEyTuFS7XsvCCcLgq9yc2OC7PQKlxl8FBxAjZ1wQs9Iyspj0pwWk
+	 bfvCKAktnreyTIehVxRTGwIMZdl9kRC727YekQlrR5CUQ0+tFNoTcvY3NSs/0VVLuiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400410;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=r9OPQqgLuvP4HShUn9Nvu6oTn5PfPR6PgDQT3B0+7/E=;
-	b=Xu10Rsmv+l1h9JhpFMMSEaWdXr6wuVwde4lfZUZgS776LnpHTzY0jUMk6mcPDMeM7VYi
-	 Zoksfesar42WaFRDygmmosBQ4AmyQDFioveTscPf/MxeGA82VEZ/KY+kqQjbSx/QI0SHl
-	 3zJijxXY8RtiHlOwgF1lSeVxjrolWbRUBbrUo6bHo3QR+QH5h/YlNOisOmJ/USv0PDDF7
-	 k4K8BRER5oqbbdJqFJMx14cf5bON6CE1PQjM+tTsrL1CwDt5PO7/fcBWCg3QV+WlK5thr
-	 vdm5+5pR+UiWzwKNzi+E6iMghqSoMFVHFD8Cs+pL6yyJr6mh64A/zaKvkSfjfxitrkA==
+	bh=E67b+eVUZnOlIFN4PPKgh7OuK0IYxaEwjFvkFbW9Oas=;
+	b=VsrhyokNoRYgowxE1NU+Vac3kJYwdSgsEqmTNB85Y6c24sPKqIYwiRRl/IOWWeygWA5b
+	 CSt+L24YG/5wSj8HGFL7Qmv98GwyQ3wNZZLh2qTb6ir7Hg83BqDCAyJwL5hbE+1HcnVVy
+	 1kcaA343Y9ldEu0O6k5Icr9YMSoS8lPaPb7biJjMYRjYyBh+mmOgdu1lXNJ2HcE0OmVzD
+	 ZQOCan1BeEbpUR+ojC3qEreo562X+Fp7+IDLJqfk/v/7ghAx64iuuMhAmj7f8dLEDaT5E
+	 TcOMknQhd/rVueMRkeEM2oQPcSMR37nBPudoro3FPY1iki8wZZw9cWODbwGzKz5g0sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="oAgE9/W8";
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ETBtHwAV;
 	arc=none smtp.remote-ip=74.125.82.197
 Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42C2D606A326
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 05:53:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42C2D606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FA16606A31F
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 05:53:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FA16606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oAgE9/W8
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38355b03cb8so1648819eec.0
-        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 21:53:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ETBtHwAV
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38a486ff73aso3558891eec.0
+        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 21:53:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797400405; x=1798005205; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797400409; x=1798005209; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=r9OPQqgLuvP4HShUn9Nvu6oTn5PfPR6PgDQT3B0+7/E=;
-        b=oAgE9/W8r9gMuHUK/yfKetJGDDYM2sw98DzFXk5sX/0XIxGmtCVdvGRSbBUcXEen50
-         1DZOnaJHQMwHazHU2tqMeQD6WeFHPzxdDOdHBpvL6SDxzJAtzlg8gGOp2qfU+D7TaJrv
-         fZ+FvU+4MgROPOyE/kL4OT60wGxdPiBgsNsu9fk6JTc/uHLhm6XLrVcXyFloiZeXj2Sj
-         6KsPNfqBkk21c6UlUoT0svTIi6rSkLgpEmbGO3NdKEncWpNo0AZNu4z/M0K3L8nqBA8/
-         /Bgqm/vtIqQ6tPaIKSVDwDWrF2I2pGc9Qbm2Tp+lq7cND30Tv25S6ewaNaAdAacXgwsY
-         cynA==
+        bh=E67b+eVUZnOlIFN4PPKgh7OuK0IYxaEwjFvkFbW9Oas=;
+        b=ETBtHwAVSJJAJH9MD+cnpL9NG1gUxotFOzxq8vov7YCj/e/q2sog6ygwnRZQ8GFcoZ
+         8/9k9jrt2Bpg4vmtNxHc1wWPyKbBp5ATr5rXnEjD6tDDiwYrWLwW0cRF+yC7FosbmRhU
+         VGe76FE4f3EjDrMbX7uaIP0GzGcftnaE0C3GcZL9cH2szglefpLBjKho3wKix5dEk+yT
+         RPTuqvXPfewkMVnodwKgy0R5fJAnRvgOYH3FXIJkew62QvFvluzM/B29XMX6NfaXwVlX
+         6Cz6QrcjAlphFBsKgitPUCGfmjRojt6b9ZQoDFbnH3Q80U/eg2LjbG39VSxNVLM9IJsv
+         TISg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797400405; x=1798005205;
+        d=1e100.net; s=20260707; t=1797400409; x=1798005209;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=r9OPQqgLuvP4HShUn9Nvu6oTn5PfPR6PgDQT3B0+7/E=;
-        b=ytCFaWHuF1JtdoFbCpKkgmASClCzYqbGimDz/tvU0uzqta8ormh0E+GKR1/8EGrSPv
-         PNY8fRCetmqF4ABAkz0qTD9A8wTpaoNl3dXZ5tUSoBr+CnyAPsOfOOesQi4mEjrtoiUR
-         rvLXWVBk9KIX1oXSWHMv8GdW6/8Cv6qOIugaHPUkrIV5lcdQAxMef9TwwS8XbGeOnySi
-         pAfAx40PmJDxQtCKu/Jn8XhD1ZpLeHbILlzdNzqSkuedEmdGl2y/8DAMZ3bsfBz1pdFA
-         m1tzXoY8mlOBvdJ4UbHREaVbTt0yYaO/s00Iv+veBllnqf+oXYQWc6C2gpOPIRObVMFa
-         pVUA==
-X-Gm-Message-State: AB4q+uEjMvMcDlJ8Es7lchJ5uYTTU6e0gi2d7lyeTpGOisfG5kSgbZFv
-	/oaaTXccnRAxSnQA/jisJzTLDKFcb5alAC2kqxY7VoqsfoZuBvbfY7oZ7ma7/mMZ3fexe33P6hd
-	Qrm3b1A2LTQ==
-X-Received: from dybml48.prod.google.com ([2002:a05:7301:1530:b0:387:f63:1a9e])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:a796:20b0:369:1401:c5c2
- with SMTP id 5a478bee46e88-38a577c62bfmr976002eec.26.1797400404992; Tue, 15
- Dec 2026 21:53:24 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:52:52 -0800
+        bh=E67b+eVUZnOlIFN4PPKgh7OuK0IYxaEwjFvkFbW9Oas=;
+        b=GKGjqUNJ/BHC/ws4iWNBJIh2BanLdlHcwyR+KDuxZ7idKxvgtixtk9Ea39oNH1LHf3
+         SfH4haNQ+EfbYgnzNNV1uLaXCcCiZGcb42yL+YqRyBBssTW1FXApdfEgwdct/qgP4S5H
+         P9+cZifTCPu5yFGb0//EPluIqMQg2wUzURZFCZT4tWbhD3a0/cqCD8u4mAwaeauSmVV4
+         oAfocRaci6AM7BE/uoqMJmRGNhfOTlk4j70GsEJk9uLuBNsQPfm0nIcOrXS7FkFECXgs
+         5EvRrF9gY1ZI1Vo1I8M8ScHj+qjfVZL69Ffn5txsIO9DOf9oqPkNZC1Wu7L+YO9KdKtH
+         NzfA==
+X-Gm-Message-State: AB4q+uFCEV7QFAI05j7y39cd1ciJmtHBtMOTyyIKlbkVt+C48etLBKsE
+	+zM7zVb1JNXIr35uc/dKHTIj8gKr9LuO6Z/Rru5C93SIGwmq/n96MnE6eufYnNgflTeN/ZdEyMp
+	k3J5wxylmDg==
+X-Received: from dycqv10.prod.google.com ([2002:a05:7300:df4a:b0:38a:4162:1231])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:fe04:b0:377:678:2309
+ with SMTP id 5a478bee46e88-38a5766cb17mr1598225eec.15.1797400409067; Tue, 15
+ Dec 2026 21:53:29 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:52:53 -0800
 In-Reply-To: <20261216055313.281856-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -79,9 +79,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216055313.281856-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216055313.281856-4-irogers@google.com>
-Subject: [PATCH v14 03/24] perf callchain: Fix RC_CHK comparison and make
- equal-hit tie-breaking deterministic
+Message-ID: <20261216055313.281856-5-irogers@google.com>
+Subject: [PATCH v14 04/24] perf test lazy_load_symbols: Normalize vDSO temp
+ path in report diff
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -92,291 +92,53 @@ To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-match_chain_dso_addresses() compared map__dso() pointers directly with
-left_dso != right_dso and ordered distinct DSOs by raw pointer address
-(left_dso < right_dso). This has two problems:
-1. Under REFCNT_CHECKING=1 (e.g. ASan/LSan builds), map__dso() returns a
-   reference-checking wrapper handle rather than the underlying struct
-   dso pointer, so two distinct maps referencing the same DSO fail to
-   match in callchains.
-2. When two sibling branches in a callchain have equal hits and belong
-   to different DSOs, rb_insert_callchain() preserves rb_root_in order,
-   making perf report --children output depend on allocator heap order
-   (which can differ across runs or between eager and lazy symbol
-   loading).
+test_lazy_load_report() runs perf report with -vv so stderr prints
+lazy-name debug lines, and then compares stdout between eager and lazy
+runs. With verbose > 0, _hist_entry__dso_snprintf() prints
+dso__long_name(dso) instead of dso__short_name(dso). When a sample or
+--children callchain frame hits [vdso], machine__findnew_vdso() obtains
+a per-invocation mkstemp() path (/tmp/perf-vdso.so-XXXXXX) via get_file()
+and passes it to __machine__addnew_vdso(), which calls
+dso__set_long_name(), causing consecutive perf report -vv runs to differ
+even when both use the eager loader.
 
-Keep match_chain_dso_addresses() fast on the hot sample-ingestion and
-chain_match() paths by using RC_CHK_EQUAL() and RC_CHK_ACCESS() pointer
-comparisons (avoiding strcmp() on every sample frame), and break
-equal-hit ties deterministically at sort time in O(N log N) without
-O(D) ancestor walks:
-- Compare direct sibling callchain frames via srcline (under
-  CCKEY_SRCLINE), immutable dso__name() (plus long name, struct dso_id
-  fields, and short name when perf_singlethreaded is true, avoiding
-  unlocked reads of mutable fields against concurrent dsos->lock
-  writers in perf top, before a pointer fallback), symbol start address
-  or raw IP, and inlined symbol name. Because append_chain() merges
-  shared prefixes, distinct siblings differ on their first frame (O(1)
-  depth).
-- In CHAIN_GRAPH_ABS/CHAIN_GRAPH_REL, use sibling frame comparison in
-  rb_insert_callchain() on equal cumulative hits.
-- In CHAIN_FLAT/CHAIN_FOLDED, prune subtrees below min_hit in
-  __sort_chain_flat() (checking node->children_hit and
-  callchain_cumul_hits(child)) and only build a temporary
-  sibling-ordered rbtree when at least two qualifying children exist, so
-  cold subtrees pay no sorting cost while equal-hit nodes enter the flat
-  output tree in deterministic order using a single u64 hit comparison
-  per rbtree step.
+Normalize /tmp/perf-vdso.so-XXXXXX paths before cmp -s (preserving the
+24-character column width) and print a short diff -u snippet if a real
+mismatch occurs.
 
-Fixes: ee756ef7491e ("perf dso: Add reference count checking and accessor functions")
+Fixes: 801c7c455acf ("perf test: Add lazy symbol loading shell tests")
+Reviewed-by: Alireza Haghdoost <haghdoost@uber.com>
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/callchain.c | 207 ++++++++++++++++++++++++++++++++++--
- 1 file changed, 196 insertions(+), 11 deletions(-)
+ tools/perf/tests/shell/lazy_load_symbols.sh | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/tools/perf/util/callchain.c b/tools/perf/util/callchain.c
-index c904302f9683..9e78456b4e8f 100644
---- a/tools/perf/util/callchain.c
-+++ b/tools/perf/util/callchain.c
-@@ -433,6 +433,154 @@ int perf_callchain_config(const char *var, const char *value)
- 	return 0;
- }
- 
-+static int callchain_dso_id__cmp(const struct dso_id *a, const struct dso_id *b)
-+{
-+	if (a->mmap2_valid != b->mmap2_valid)
-+		return a->mmap2_valid < b->mmap2_valid ? -1 : 1;
-+	if (a->mmap2_valid) {
-+		if (a->maj != b->maj)
-+			return a->maj < b->maj ? -1 : 1;
-+		if (a->min != b->min)
-+			return a->min < b->min ? -1 : 1;
-+		if (a->ino != b->ino)
-+			return a->ino < b->ino ? -1 : 1;
-+	}
-+	if (a->mmap2_ino_generation_valid != b->mmap2_ino_generation_valid)
-+		return a->mmap2_ino_generation_valid < b->mmap2_ino_generation_valid ? -1 : 1;
-+	if (a->mmap2_ino_generation_valid && a->ino_generation != b->ino_generation)
-+		return a->ino_generation < b->ino_generation ? -1 : 1;
-+	if (a->build_id.size != b->build_id.size)
-+		return a->build_id.size < b->build_id.size ? -1 : 1;
-+	if (a->build_id.size)
-+		return memcmp(a->build_id.data, b->build_id.data, a->build_id.size);
-+	return 0;
-+}
-+
-+static int callchain_list__cmp(const struct callchain_list *left,
-+			       const struct callchain_list *right)
-+{
-+	struct dso *left_dso = left->ms.map ? map__dso(left->ms.map) : NULL;
-+	struct dso *right_dso = right->ms.map ? map__dso(right->ms.map) : NULL;
-+	bool left_has_sym, right_has_sym;
-+	bool left_inlined, right_inlined;
-+	u64 left_ip, right_ip;
-+	int cmp;
-+
-+	if (callchain_param.key == CCKEY_SRCLINE && (left->srcline || right->srcline)) {
-+		if (left->srcline && right->srcline)
-+			cmp = strcmp(left->srcline, right->srcline);
-+		else
-+			cmp = left->srcline ? -1 : 1;
-+		if (cmp != 0)
-+			return cmp;
-+	}
-+
-+	if (!RC_CHK_EQUAL(left_dso, right_dso)) {
-+		if (!left_dso || !right_dso)
-+			return !left_dso ? -1 : 1;
-+
-+		/*
-+		 * dso__name() is the immutable embedded name[] set in
-+		 * dso__new_id() and safe to read without dsos->lock even in
-+		 * multithreaded perf top. Only inspect mutable long_name,
-+		 * struct dso_id, and short_name (updated under dsos->lock)
-+		 * when single-threaded (e.g. perf report/diff).
-+		 */
-+		cmp = strcmp(dso__name(left_dso), dso__name(right_dso));
-+		if (cmp != 0)
-+			return cmp;
-+
-+		if (perf_singlethreaded) {
-+			cmp = strcmp(dso__long_name(left_dso), dso__long_name(right_dso));
-+			if (cmp != 0)
-+				return cmp;
-+
-+			cmp = callchain_dso_id__cmp(dso__id_const(left_dso),
-+						    dso__id_const(right_dso));
-+			if (cmp != 0)
-+				return cmp;
-+
-+			cmp = strcmp(dso__short_name(left_dso), dso__short_name(right_dso));
-+			if (cmp != 0)
-+				return cmp;
-+		}
-+
-+		return RC_CHK_ACCESS(left_dso) < RC_CHK_ACCESS(right_dso) ? -1 : 1;
-+	}
-+
-+	left_has_sym = callchain_param.key != CCKEY_ADDRESS && left->ms.sym != NULL;
-+	right_has_sym = callchain_param.key != CCKEY_ADDRESS && right->ms.sym != NULL;
-+	if (left_has_sym != right_has_sym)
-+		return left_has_sym ? -1 : 1;
-+
-+	left_ip = left_has_sym ? left->ms.sym->start : left->ip;
-+	right_ip = right_has_sym ? right->ms.sym->start : right->ip;
-+	if (left_ip != right_ip)
-+		return left_ip < right_ip ? -1 : 1;
-+
-+	left_inlined = left_has_sym && symbol__inlined(left->ms.sym);
-+	right_inlined = right_has_sym && symbol__inlined(right->ms.sym);
-+	if (left_inlined != right_inlined)
-+		return left_inlined ? 1 : -1;
-+	if (left_inlined) {
-+		cmp = strcmp(left->ms.sym->name, right->ms.sym->name);
-+		if (cmp != 0)
-+			return cmp;
-+	}
-+
-+	return 0;
-+}
-+
-+/*
-+ * Compare two sibling callchain nodes under the same parent. Because
-+ * append_chain() merges shared prefixes, distinct siblings normally differ on
-+ * their very first callchain_list entry, making each comparison O(1) in depth.
-+ */
-+static int callchain_node__cmp_val(const struct callchain_node *left,
-+				   const struct callchain_node *right)
-+{
-+	const struct list_head *l = left->val.next;
-+	const struct list_head *r = right->val.next;
-+
-+	while (l != &left->val && r != &right->val) {
-+		const struct callchain_list *lc = list_entry(l, struct callchain_list, list);
-+		const struct callchain_list *rc = list_entry(r, struct callchain_list, list);
-+		int cmp = callchain_list__cmp(lc, rc);
-+
-+		if (cmp != 0)
-+			return cmp;
-+		l = l->next;
-+		r = r->next;
-+	}
-+
-+	if (l != &left->val)
-+		return 1;
-+	if (r != &right->val)
-+		return -1;
-+	return 0;
-+}
-+
-+static void
-+rb_insert_callchain_sibling(struct rb_root *root, struct callchain_node *chain)
-+{
-+	struct rb_node **p = &root->rb_node;
-+	struct rb_node *parent = NULL;
-+	struct callchain_node *rnode;
-+
-+	while (*p) {
-+		parent = *p;
-+		rnode = rb_entry(parent, struct callchain_node, rb_node);
-+
-+		if (callchain_node__cmp_val(chain, rnode) < 0)
-+			p = &(*p)->rb_left;
-+		else
-+			p = &(*p)->rb_right;
-+	}
-+
-+	rb_link_node(&chain->rb_node, parent, p);
-+	rb_insert_color(&chain->rb_node, root);
-+}
-+
- static void
- rb_insert_callchain(struct rb_root *root, struct callchain_node *chain,
- 		    enum chain_mode mode)
-@@ -459,7 +607,9 @@ rb_insert_callchain(struct rb_root *root, struct callchain_node *chain,
- 			break;
- 		case CHAIN_GRAPH_ABS: /* Falldown */
- 		case CHAIN_GRAPH_REL:
--			if (rnode_cumul < chain_cumul)
-+			if (rnode_cumul < chain_cumul ||
-+			    (rnode_cumul == chain_cumul &&
-+			     callchain_node__cmp_val(rnode, chain) > 0))
- 				p = &(*p)->rb_left;
- 			else
- 				p = &(*p)->rb_right;
-@@ -478,15 +628,46 @@ static void
- __sort_chain_flat(struct rb_root *rb_root, struct callchain_node *node,
- 		  u64 min_hit)
- {
--	struct rb_node *n;
--	struct callchain_node *child;
-+	struct rb_node *root_in = node->rb_root_in.rb_node;
- 
--	n = rb_first(&node->rb_root_in);
--	while (n) {
--		child = rb_entry(n, struct callchain_node, rb_node_in);
--		n = rb_next(n);
-+	if (root_in && node->children_hit && node->children_hit >= min_hit) {
-+		struct callchain_node *first = NULL;
-+		struct rb_root sorted_children = RB_ROOT;
-+		struct rb_node *n;
- 
--		__sort_chain_flat(rb_root, child, min_hit);
-+		/*
-+		 * Skip subtrees below @min_hit. Only build a temporary
-+		 * sibling-ordered rbtree when at least two qualifying children
-+		 * exist, so equal-hit nodes enter @rb_root in deterministic
-+		 * order without O(D) walks during rb_insert_callchain().
-+		 */
-+		for (n = rb_first(&node->rb_root_in); n; n = rb_next(n)) {
-+			struct callchain_node *child =
-+				rb_entry(n, struct callchain_node, rb_node_in);
-+			u64 child_hits = callchain_cumul_hits(child);
-+
-+			if (!child_hits || child_hits < min_hit)
-+				continue;
-+			if (!first) {
-+				first = child;
-+			} else {
-+				if (RB_EMPTY_ROOT(&sorted_children))
-+					rb_insert_callchain_sibling(&sorted_children, first);
-+				rb_insert_callchain_sibling(&sorted_children, child);
-+			}
-+		}
-+
-+		if (!RB_EMPTY_ROOT(&sorted_children)) {
-+			while ((n = rb_first(&sorted_children)) != NULL) {
-+				struct callchain_node *child =
-+					rb_entry(n, struct callchain_node, rb_node);
-+
-+				rb_erase(n, &sorted_children);
-+				__sort_chain_flat(rb_root, child, min_hit);
-+			}
-+		} else if (first) {
-+			__sort_chain_flat(rb_root, first, min_hit);
-+		}
- 	}
- 
- 	if (node->hit && node->hit >= min_hit)
-@@ -772,11 +953,15 @@ static enum match_result match_chain_dso_addresses(struct map *left_map, u64 lef
- 	struct dso *left_dso = left_map ? map__dso(left_map) : NULL;
- 	struct dso *right_dso = right_map ? map__dso(right_map) : NULL;
- 
--	if (left_dso != right_dso)
--		return left_dso < right_dso ? MATCH_LT : MATCH_GT;
-+	if (!RC_CHK_EQUAL(left_dso, right_dso)) {
-+		if (!left_dso || !right_dso)
-+			return !left_dso ? MATCH_LT : MATCH_GT;
-+
-+		return RC_CHK_ACCESS(left_dso) < RC_CHK_ACCESS(right_dso) ? MATCH_LT : MATCH_GT;
-+	}
- 
- 	if (left_ip != right_ip)
-- 		return left_ip < right_ip ? MATCH_LT : MATCH_GT;
-+		return left_ip < right_ip ? MATCH_LT : MATCH_GT;
- 
- 	return MATCH_EQ;
- }
+diff --git a/tools/perf/tests/shell/lazy_load_symbols.sh b/tools/perf/tests/shell/lazy_load_symbols.sh
+index 19f0b3c0e9f1..79d04442191d 100755
+--- a/tools/perf/tests/shell/lazy_load_symbols.sh
++++ b/tools/perf/tests/shell/lazy_load_symbols.sh
+@@ -136,11 +136,18 @@ test_lazy_load_report() {
+ 			return
+ 		fi
+ 		# -q would turn off the debug output, so drop the header,
+-		# which has a random tip.
+-		if ! cmp -s <(grep -v '^#' "${eager_report}") \
+-			    <(grep -v '^#' "${lazy_report}")
++		# which has a random tip, and normalize random vDSO temp
++		# filenames printed when -vv shows long DSO names.
++		grep -v '^#' "${eager_report}" |
++			sed 's|/tmp/perf-vdso\.so-[^[:space:]]\{6\}|/tmp/perf-vdso.so-XXXXXX|g' \
++			> "${eager_report}.norm"
++		grep -v '^#' "${lazy_report}" |
++			sed 's|/tmp/perf-vdso\.so-[^[:space:]]\{6\}|/tmp/perf-vdso.so-XXXXXX|g' \
++			> "${lazy_report}.norm"
++		if ! cmp -s "${eager_report}.norm" "${lazy_report}.norm"
+ 		then
+ 			echo "Lazy-load report [Failed ${mode} output differs from eager]"
++			diff -u "${eager_report}.norm" "${lazy_report}.norm" | head -n 40 || true
+ 			err=1
+ 			return
+ 		fi
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
