@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797455054;
-	b=eU+z8RJT57dREz4YkBBOaC5DJuNLfzdEQmC7bnD1pA6E1fbsa5enlO3E0jI3Kh9J3UVy
-	 5F0zB0K2hZw0DZqbCqId/wccAaPs8dM+fDAhm6m4R7Jql4/3uJE2PVxCjC14Y16p3QBJf
-	 iCn/M2TwEt0oZaP4/5cU7GlhjLBdclcz9nSPZuAM6wcBDEBXNy6QUJsDMN+46PY9apL/p
-	 eiKbdLPttExrEtuYFNMqevBVkOQMZA49DPbsRIvVs0sGsM5s8dmhkDtuXMrYeIGOJMb+t
-	 3ugIBOgqycgOnZ3u/0xp8Q9C5r5/PQglhzie2Hosc++/U0RUaSvtgWlhHHsbF2+BJEA==
+	t=1797455049;
+	b=IqE2kk3xH9hbz6jxK/nNIT3YacJtnBvAJk+PIN6MWFiwbEkKPObaqAC6gVtQwseCaM1e
+	 jU8QJfCo09slAZCCWDGxIaL8U+nCHm2E29Zgw+vTaUrZAXwZTKm8ZceGeMreiW4kWhh85
+	 VG9bpRwA1eAQ687UeZxumkMkjKE/fozPSWC5SFdOyyIzVh2lD6m9Z8jsVrw9cpPE94G21
+	 oldZovEBHBl+dJvO0Os1goS4+KIaGpvm0J8cCjXAY6LI/pT2Fb73fn38BDAbol5nKQpAs
+	 5fM1XXbDaooxT2juYb4fGoCvKT0wq71EhDPoou0nkvOJl9swWbTcYAQoFbktz3Gh9dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797455054;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455049;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=X5nplSEg2UYKhgNB5hM44dQT32DhsXJwkf3UXIhpOwU=;
-	b=np7HqJeX6CTnXJ/0J2Tnj7o0vjvRPqpMNsfXD11BZX2zdgAH/j6vs5noSLowRNt781j9
-	 nJHUnQecohLlVafiL63WUNjRzw6km3xJnBb8e2MhlLEZ1AYG86hscUQJkpGlx/10VgerW
-	 8TMCAx6inkQn3oirP68o8KPPQ/yC645uhErffaqgGC2OV6hpahMUATW74VD4Sje0y3PvT
-	 t7xsXQXCS6l/saetwCntSJTCjDmKVWBo7Q+iIdS8bGeSLR0KnN2xPqMw3le9yYzXloH2c
-	 np6Ep1Jy0rDPJeXrgA948A4GMVPMBVJnOOuZShTLVJW3frBzPd4SdkjK6LhAF2I9tOQ==
+	bh=yjYfgDlY/upLTYAQE01b6X0fqyJBrGjgSrrxlka4/X8=;
+	b=ZQ2g8d2i6qocj1pXs2ue9eReCSbYL0vO8tV0mpLl2g0yeXX8yB4zSFP5T8sP9BYV6YzU
+	 2wcbYtRR2OyfMbAMc9qDUoaMgESsFbcqg4ykaJhGnhzfJdKsQRU1CWnrfhvXFS9zPx72v
+	 /TdhJFeaVNmgwvCQbT8gRgT2Ve1K/Rnj6x//yk8EBrvhHBc55N4eRyHFMUwUhdvTxjUKI
+	 4iRgzUf8CnRMrcsKck5CasJmDWO8wAPYFWfiqFJyBUg1Dvl0g51mDaikdsljXZPDbalKM
+	 dwYJPvL4h7VmaSJXWEAAvR2m+TvnH/z4wAWZC7I9cxScRVifXZLRIfen5GW3n3XA4zA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0WDacle;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kINiXBt/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49BB1607632D;
-	Wed, 16 Dec 2026 21:04:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B5546074378;
+	Wed, 16 Dec 2026 21:04:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0WDacle
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B90F1F01570;
-	Wed, 16 Dec 2026 21:04:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kINiXBt/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3A0D1F01809;
+	Wed, 16 Dec 2026 21:04:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797455053;
-	bh=X5nplSEg2UYKhgNB5hM44dQT32DhsXJwkf3UXIhpOwU=;
+	s=k20260515; t=1797455049;
+	bh=yjYfgDlY/upLTYAQE01b6X0fqyJBrGjgSrrxlka4/X8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V0WDaclezY5VcKMi8Z9aM3gaFKRkBnOCNOUgqzcBEP7d6PI/IdUsHBm0dMG+G4OHj
-	 aEPemzhugGvdhCekmHyrdrtMZ1rwQbhv78ca7ZjsZ1cTCyPl1tR43oZIZpzyknN3Z+
-	 siswGYNL5UvUOnUblc2Yja7WmJlSeSlghtChs5QSEnfWTQZy4RwyYShtMF5RJAF2AS
-	 +bTt9JF0W559VqDhyPAsN/DmruaWQKxtTKqGMS9OUJGUPVNWTNgtD90KNl+D1zPseO
-	 MlNCvxi1j5RFb3DRbNjLHxT/Fu3vTLhCheD7qErTiIx46jjSKwhKrxAp5QuIUNAWou
-	 HTCNnXWfbErNw==
+	b=kINiXBt/10doQHIH+jUovaGjRZYxN6qJ5Ic7mlMXEmPz7Cn+/NV2PIdH2gXLFR9a3
+	 uRaUHOR413yQ1J/4hMyqXY8HXkBlY8/agV1W9hPtXGJS0gPFlaQ8xWtJhatvpzc86e
+	 6pAhf86u02SPPvCQjMJiFt/PEFTSsOWbIaJ43PqMdqODUnYl20mhF7+NYthhY2ml/8
+	 TSShN0dRM9HETubrmEbOOqMlJNnSvtmsnMA0jR0JNI/4my2KeglNf/f2eGpJ4OKVbS
+	 3Rj3xRtJS6fmBFxJOeZWUTg5xT99zWECuswKu/TtxPKHqY8heUl+6Cr5/qiq5GVOkw
+	 Jw48/aBmUorcg==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v7 26/29] perf test: Lower RLIMIT_NOFILE before first lookup in lazy open_failed test
-Date: Wed, 16 Dec 2026 13:03:54 -0800
-Message-ID: <20261216210357.1287996-27-namhyung@kernel.org>
+Subject: [PATCH v7 17/29] perf dso: Pass binary type to dso__data_read_addr()
+Date: Wed, 16 Dec 2026 13:03:45 -0800
+Message-ID: <20261216210357.1287996-18-namhyung@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 In-Reply-To: <20261216210357.1287996-1-namhyung@kernel.org>
 References: <20261216210357.1287996-1-namhyung@kernel.org>
@@ -67,89 +67,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Lower RLIMIT_NOFILE before the first lazy symbol lookup in
-test__symbol_lazy_open_failed(), so the failure is exercised cleanly
-even when subsequent lookups keep the DSO data fd and page cached.
+Add an enum dso_binary_type parameter to dso__data_read_addr() instead
+of assuming dso__find_binary_type(dso), and update existing callers.
 
 Tested-by: Alireza Haghdoost <haghdoost@uber.com>
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
 ---
- tools/perf/tests/symbol-lazy.c | 48 +++++++++++++++++++++++++++++-----
- 1 file changed, 41 insertions(+), 7 deletions(-)
+ tools/perf/util/dso.c              | 10 ++++++----
+ tools/perf/util/dso.h              |  4 ++--
+ tools/perf/util/unwind-libdw.c     |  4 +++-
+ tools/perf/util/unwind-libunwind.c |  2 +-
+ 4 files changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/tools/perf/tests/symbol-lazy.c b/tools/perf/tests/symbol-lazy.c
-index 0e182838948b98e9..820b455a6703cb83 100644
---- a/tools/perf/tests/symbol-lazy.c
-+++ b/tools/perf/tests/symbol-lazy.c
-@@ -300,8 +300,7 @@ static int test__symbol_lazy_open_failed(struct test_suite *test __maybe_unused,
- 	symbol_conf.lazy_load_symbols = true;
- 	if (lazy_fixture__init(&f, len, ARRAY_SIZE(len)))
- 		goto out;
--	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START);
--	if (!lazy_symbol_ok(sym, &f, 0) || getrlimit(RLIMIT_NOFILE, &saved_limit))
-+	if (getrlimit(RLIMIT_NOFILE, &saved_limit))
- 		goto out_exit;
- 	/* Lower the limit to the lowest free file descriptor, so open() fails. */
- 	fd = open("/dev/null", O_RDONLY);
-@@ -312,18 +311,53 @@ static int test__symbol_lazy_open_failed(struct test_suite *test __maybe_unused,
- 	limit.rlim_cur = fd;
- 	if (setrlimit(RLIMIT_NOFILE, &limit))
- 		goto out_exit;
--	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START + LAZY_SYM_SIZE);
-+	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START);
- 	if (setrlimit(RLIMIT_NOFILE, &saved_limit))
- 		goto out_exit;
- 	if (sym) {
--		pr_debug("name 1 read while no file could be opened: %s\n", sym->name);
-+		pr_debug("name 0 read while no file could be opened: %s\n", sym->name);
-+		goto out_exit;
-+	}
-+	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START + LAZY_SYM_SIZE);
-+	if (!lazy_symbol_ok(sym, &f, 1)) {
-+		pr_debug("name 1 not read after the file could be opened again\n");
- 		goto out_exit;
+diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+index 868a840ea7c6137b..3508f1d638475f27 100644
+--- a/tools/perf/util/dso.c
++++ b/tools/perf/util/dso.c
+@@ -1879,20 +1879,22 @@ uint16_t dso__e_machine_endian(struct dso *dso, struct machine *machine, uint32_
+ /**
+  * dso__data_read_addr - Read data from dso address
+  * @dso: dso object
++ * @map: map object
+  * @machine: machine object
+- * @add: virtual memory address
++ * @type: binary type of DSO data file
++ * @addr: virtual memory address
+  * @data: buffer to store data
+  * @size: size of the @data buffer
+  *
+  * External interface to read data from dso address.
+  */
+ ssize_t dso__data_read_addr(struct dso *dso, struct map *map,
+-			    struct machine *machine, u64 addr,
+-			    u8 *data, ssize_t size)
++			    struct machine *machine, enum dso_binary_type type,
++			    u64 addr, u8 *data, ssize_t size)
+ {
+ 	u64 offset = map__map_ip(map, addr);
+ 
+-	return dso__data_read_offset(dso, machine, dso__find_binary_type(dso),
++	return dso__data_read_offset(dso, machine, type,
+ 				     offset, data, size);
+ }
+ 
+diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
+index 770a245c049dc573..c6f7d79347e702af 100644
+--- a/tools/perf/util/dso.h
++++ b/tools/perf/util/dso.h
+@@ -965,8 +965,8 @@ static inline uint16_t dso__e_machine(struct dso *dso, struct machine *machine,
+ 	return dso__e_machine_endian(dso, machine, e_flags, NULL);
+ }
+ ssize_t dso__data_read_addr(struct dso *dso, struct map *map,
+-			    struct machine *machine, u64 addr,
+-			    u8 *data, ssize_t size);
++			    struct machine *machine, enum dso_binary_type type,
++			    u64 addr, u8 *data, ssize_t size);
+ bool dso__data_status_seen(struct dso *dso, enum dso_data_status_seen by);
+ enum dso_data_status dso__data_status(struct dso *dso,
+ 				      enum dso_binary_type type);
+diff --git a/tools/perf/util/unwind-libdw.c b/tools/perf/util/unwind-libdw.c
+index d49901b1571e9063..6edc4d53b9085250 100644
+--- a/tools/perf/util/unwind-libdw.c
++++ b/tools/perf/util/unwind-libdw.c
+@@ -222,7 +222,9 @@ static int access_dso_mem(struct unwind_info *ui, Dwarf_Addr addr,
+ 	if (!dso)
+ 		goto out_fail;
+ 
+-	size = dso__data_read_addr(dso, al.map, ui->machine, addr, (u8 *)&u, len);
++	size = dso__data_read_addr(dso, al.map, ui->machine,
++				   dso__find_binary_type(dso),
++				   addr, (u8 *)&u, len);
+ 
+ 	addr_location__exit(&al);
+ 	if (size != (ssize_t)len)
+diff --git a/tools/perf/util/unwind-libunwind.c b/tools/perf/util/unwind-libunwind.c
+index ed1a5c89ff707fc4..e936414d69053b6d 100644
+--- a/tools/perf/util/unwind-libunwind.c
++++ b/tools/perf/util/unwind-libunwind.c
+@@ -492,7 +492,7 @@ static int access_dso_mem(struct unwind_info *ui, uint64_t addr, void *data_word
  	}
- 	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START + 2 * LAZY_SYM_SIZE);
--	if (lazy_symbol_ok(sym, &f, 2))
--		ret = TEST_OK;
--	else
-+	if (!lazy_symbol_ok(sym, &f, 2)) {
- 		pr_debug("name 2 not read after the file could be opened again\n");
-+		goto out_exit;
-+	}
-+
-+	/* Bounded -EMFILE retries should fall back to DSO_DATA_STATUS_ERROR. */
-+	dso__data_close(f.dso);
-+	fd = open("/dev/null", O_RDONLY);
-+	if (fd < 0)
-+		goto out_exit;
-+	close(fd);
-+	limit.rlim_cur = fd;
-+	if (setrlimit(RLIMIT_NOFILE, &limit))
-+		goto out_exit;
-+	for (int i = 0; i < 4; i++) {
-+		enum dso_binary_type type = dso__symtab_type(f.dso);
-+		enum dso_data_status want = i < 3 ? DSO_DATA_STATUS_UNKNOWN :
-+						    DSO_DATA_STATUS_ERROR;
-+
-+		if (dso__data_size(f.dso, /*machine=*/NULL, type) >= 0) {
-+			setrlimit(RLIMIT_NOFILE, &saved_limit);
-+			pr_debug("dso__data_size unexpectedly succeeded under -EMFILE\n");
-+			goto out_exit;
-+		}
-+		if (dso__data_status(f.dso, type) != want) {
-+			setrlimit(RLIMIT_NOFILE, &saved_limit);
-+			pr_debug("unexpected status %d on -EMFILE attempt %d\n",
-+				 dso__data_status(f.dso, type), i);
-+			goto out_exit;
-+		}
-+	}
-+	if (setrlimit(RLIMIT_NOFILE, &saved_limit))
-+		goto out_exit;
-+	ret = TEST_OK;
- out_exit:
- 	lazy_fixture__exit(&f);
- out:
+ 
+ 	size = dso__data_read_addr(dso, map, ui->machine,
+-				   addr,
++				   dso__find_binary_type(dso), addr,
+ 				   (u8 *) data_word,
+ 				   ui->unw_word_t_size);
+ 	map__put(map);
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
