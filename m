@@ -1,75 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409037;
-	b=HwpyOgrY26/OABO5XfE7ymXCqiAGmdwaL54NgQ856yla3TQHfnyIrRMGgiP7i86rS3iC
-	 vnNeJPIcfZkUDtqg3/t8CS2DKuSjBOlba8h1UUfVUe1+PlgxhIZJJXtb0nAxrwqBu2bTp
-	 73Zs3gXy5QC3O70Djjng9loru1bIFtZma26TF5ken7L+hypRIbai9cRkP9Noiau3r7OTY
-	 XTsY4JHlRW5w6qkFCGtAsG1XBCdAupsFPZbKxd5zwsg/j6s3JPTQJFWX+ZaKcYUFN7w+a
-	 ElCmfWIYYTEFUhbrnAVr3QcVr//8GnLKwYYlnMA9iBPF+W4N99K0nEU9Dys3/d1+VXw==
+	t=1797409038;
+	b=H2vHk4FsGVrk15OXxxlORv/yG2NvgshR3SNBRTGhA5Mu0hGZwnmsxLL8yVStiIwH7hZG
+	 xJngRdbyzJpl8gdTI+6zRWxvXPHV3WQdc94I04U1Kjm7zNfZIAmxzJh9PETC4n6pp8y6F
+	 SVPjsoammjwhXZnLHonpIbmqy3otEfVMrXTSgwkcrZKxq7WxU7rB8rajIhmKYSN3IRxqx
+	 MujaNV0vUY1rd2q5bhN6rxczTkMAV2w5HTkLS8YejvU4TK1AcAr+1sVjtB8hB1kFgs0dn
+	 6WciXy6yoNL00//z9xHgofFQ3ZYXCPxJIBEGTNxWvnBDl7cMjZ3jnN+UKYWzsh8hPOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409037;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409038;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Bg7okGcKE4cOOrGolExUvWkpfI/Lx7A9aHhMvV444jQ=;
-	b=kfp+YFqmup+7ZD4OISN+CjOuCAKO+rQaYbvZhfo+5UNdVVNdINQLnpp+oia1o07r2rBn
-	 UUzl6Na0RzWy6HhauOovwV1OACjArFPE5tPqu9LwRF3TiVLgcjUf1nZzF9GM/YeOzdiCB
-	 VOsJqM3nMV58FaV3uS08tI+wDVJJlgE63gkyRiRj0fBNHYWVLUULMrIuioUGtf605pZ+v
-	 kw/waJZwiziisstPgkrjCE0CLUBKwH7BVTc2cVlXTmqds9r/jGU13C7nHH9odLwjCd/DE
-	 ko0/zGahMxedgmzNzk8XKpI46rAqCt6TpHzpoN/rfhwdoR5jq+dOO4z6wV2lPdhUNKg==
+	 Content-Type;
+	bh=vf0jX8fsw/I2GLThvnTdlRPCIsK+4Vq3QEwNGUYBVRk=;
+	b=KkkaRPkqv5zjrd7Pd2TdPaUAojQtMdV48QNLM1VkhCKMMoezn6S8XvamFc/DhCt4UuhG
+	 mXWZrHWm3Vt6r1NC8rOgvM3SU2Nyizk34RUtYWRgUoKa33IeTruukR2Ffm9OnhtoM3IlB
+	 Nt5Vwa+pF8ax8+X72w0+KoB6Y5/MHYzhyIfGPBa5Us9Ioq49uqsbw869vjJP1NvHHBjjc
+	 N7iLyt2v7U6koD4oY6fQIW5mS3TT67xlw7OuPRqs1T3It54ab4D00SC99sQJT6RVxUdMU
+	 Qyl1mNSaTmGLWPGF3DCbNS7ffknhCfK4m6TIZAm7QJ1Vubg+dSI1ZgcvkI1eQCa6NEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=exwByXEC;
-	arc=none smtp.remote-ip=209.85.160.69
-Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com [209.85.160.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mAxr1Tm4;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC95606A32D
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 08:17:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FC95606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 051AD606A326
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 08:17:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 051AD606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=exwByXEC
-Received: by mail-oa1-f69.google.com with SMTP id 586e51a60fabf-4566537e644so1713718fac.0
-        for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 00:17:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mAxr1Tm4
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-382af5cfc58so4077296eec.0
+        for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 00:17:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797409034; x=1798013834; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Bg7okGcKE4cOOrGolExUvWkpfI/Lx7A9aHhMvV444jQ=;
-        b=exwByXEClzi3tjFVtpTevDFKzZhRckcIv0WrnCaJLaChyyQ6y30ykGuJPjckb0R9C/
-         8+NaMVYet6ioSvZJHzZeveEfMCF9ET5cG0d0A5Coue/aMtq65CfKsA2MZd0rMPPb0tii
-         1yhyXSgII/G3yCaq0dmSDwNPtxhx2K37QCMzAAg7vER9A+bZCdkM08bOTTRkETkmFySw
-         xtn3wO81+2wmGs70e5QPgdkdb7mtkCGsA6Zm3S5Q+OIYf9oAdhefUa/3c+VKJHhg/qVr
-         9ehK3t+WY1EsMvhyD3A9odz7vC+JZJWihphOCAvegSwmTujQIUT2pOyDGdIjFXc0sH1Y
-         zpEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797409034; x=1798013834;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797409036; x=1798013836; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Bg7okGcKE4cOOrGolExUvWkpfI/Lx7A9aHhMvV444jQ=;
-        b=oT/ziSqBFK9JGyhwnUOdsxjqrIlJdL4dfOz9/n9ki8S3L1k/AOUWuHTh0H1IdXTgyp
-         7XbyUf0oOnXPqGbNmhz4wrHdcwpRJZF3oQAvU64eC5e/98EvNUFgw5e7H6Vbvg9xbhTd
-         lohcPXioBa+ZT0ky0OR2YjVP3Ztkws1DeVkswmhVHDyU16sc2BTMa4AG2QDLPNd30Njn
-         8J3w+EINqlv3H5WlhAcwluR/BPassLdcT0IzeNos4fN7nis2jMVUjRzN9f5YHiV5N2vb
-         0NQpsq4egN2W4V8WlpUeS/WehdSHPHt1KMfSVkf64efAHXsyrPwHIi0JVt21wgu6LaIf
-         vt/g==
-X-Forwarded-Encrypted: i=1; AL+hErHSNuvL0/H9Y7HI3GcryDIRmkHk2bVotaZqkl1hBa4/4MPnmCFOaWSowgCylERrP3ZjpjcxcdL/YpeZ2AGK8XXP@vger.kernel.org
-X-Gm-Message-State: AB4q+uHPItAzFklok6Tzc5mC2KxCLhNLdWnz4lbHa0wx6PzZBBrFiAdo
-	SkcQ+LUOo1UklIplgx1ob+S/y9C7oyg4JV5rNKK0FPPIbGoyjbbCRb58G5gDVJHLTJ9OF3K/ufy
-	gGvPQDSh10Q==
-X-Received: from oobem5.prod.google.com ([2002:a05:6820:e85:b0:71a:ee1a:e2e4])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:c307:20b0:71a:f082:3c7b
- with SMTP id 006d021491bc7-71ff5061a85mr956071eaf.52.1797409033734; Wed, 16
- Dec 2026 00:17:13 -0800 (PST)
-Date: Wed, 16 Dec 2026 00:16:57 -0800
+        bh=vf0jX8fsw/I2GLThvnTdlRPCIsK+4Vq3QEwNGUYBVRk=;
+        b=mAxr1Tm4Aq1n5LoYpGpsyv9mzmiKlLXnT0Kxc4nJq3IeOXrOlGz5J/4713VpF7yutY
+         d71Ul6TwstPIHOVBSsSK7pne4C2pohQ/Rih+wMq3hW5Am609zA3BcFDbed9HmN91djZN
+         8SIAERUn/i3w9C60GTNUOh2XIXAHEaY+j6JV/90gddflC4FTQKtTz2Y+sFNDWHjMpQNq
+         yLJRGoe0q40puuJALHbigxdI1slrq+6Y/AIP9Hvgjr9vfxyFbHpl5fgtaPhjDyDGAg8q
+         sIsaRhaGoHIM0QQOk4a/UkWwAFJ1AT/d+f4t3zY4gYYw83mhCKfyZ9M5CRrdplHERVtm
+         4exA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797409036; x=1798013836;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vf0jX8fsw/I2GLThvnTdlRPCIsK+4Vq3QEwNGUYBVRk=;
+        b=O2/STXsVM/KSDMsCAiwQe/tispJ7ec8bI/y7j9BSQ1/6O8/QsFL7SiCRhecfBFXl4y
+         tCbCguoVS/4Dxu9YqSXAVaAnDaqu0aXVtZwW+6ivOXJKD7BrKK9D1FJ5Urc7cfl4WkTj
+         0W0KzCtqKBWtVURf7c0V6Du4n+RqBpk9kC6ci2ehAcufa/Cj78JFz317cDec2FcV09w3
+         6EOLzKY9CLYmtkuSTw2fAQ1Z1R/Q17uzAAPoM3aC6SdssaZ/p0YO1T7IoaqepsS5jvR1
+         Bb41ibS2e/hmsh5jmyJCJ0KB1AAu0yM94JHXnu+ZOOswn/em3A4k4IRsGGd9Q0AqVjhZ
+         Qa1w==
+X-Forwarded-Encrypted: i=1; AL+hErFLYFMi/+0ZfT0ZLz4hrfYNBjNhCOx77DoW3JCaQyyJkjJB6NHGgzYzjcyxMTSZ5Gf7RA2+cdQKs8HgpZJFAXbt@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBnxYJwMeGuNS7JRuaOc0tCaL56syWLp20LVlP7LLrAcG8sT2h
+	zhFlr+J8HzUK0WCn2hxw5qkYCZhJXEVfmQBPiyFN7xutqN4ZxJhUZZpNi2TqiB63bkMbHhAJ/3o
+	kyO86Y2ptMQ==
+X-Received: from dyp10.prod.google.com ([2002:a05:693c:65ca:b0:38a:45f3:4911])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:2287:b0:386:688:7f25
+ with SMTP id 5a478bee46e88-38a546494fbmr2856483eec.18.1797409035374; Wed, 16
+ Dec 2026 00:17:15 -0800 (PST)
+Date: Wed, 16 Dec 2026 00:16:58 -0800
 In-Reply-To: <20261216081658.1172967-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -82,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216081658.1172967-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216081658.1172967-4-irogers@google.com>
-Subject: [PATCH v5 3/4] perf tool_pmu: Add schedstat events
+Message-ID: <20261216081658.1172967-5-irogers@google.com>
+Subject: [PATCH v5 4/4] perf test tool_pmu: Add memory, network and schedstat tests
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -93,1600 +92,1945 @@ To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 	linux-kernel@vger.kernel.org
 Cc: Andi Kleen <ak@linux.intel.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Add per-CPU tool PMU events backed by /proc/schedstat runqueue
-statistics:
-- schedstat_yield: Calls to sched_yield() (requires
-  kernel.sched_schedstats=3D1).
-- schedstat_schedule: Calls to schedule() (requires
-  kernel.sched_schedstats=3D1).
-- schedstat_schedule_idle: Calls to schedule() leaving the CPU idle
-  (requires kernel.sched_schedstats=3D1).
-- schedstat_wake: Calls to try_to_wake_up() (requires
-  kernel.sched_schedstats=3D1).
-- schedstat_wake_local: Calls to try_to_wake_up() for the local CPU
-  (requires kernel.sched_schedstats=3D1).
-- schedstat_runtime: Task runtime on this CPU in nanoseconds.
-- schedstat_wait: Task runqueue wait time on this CPU in nanoseconds.
-- schedstat_timeslices: Number of timeslices run on this CPU.
-
-Because /proc/schedstat reports per-CPU runqueue counters, reject
-per-process and cgroup modes, exclude schedstat events from
-perf_pmu__reads_only_on_cpu_idx0(), and update should_skip_zero_counter()
-so zero-valued per-CPU tool events are not suppressed on CPUs > 0. Open
-a single /proc/schedstat file descriptor per event with O_CLOEXEC,
-validate the /proc/schedstat version header (v15-v17), warn once if
-kernel.sched_schedstats is 0 when opening the five sysctl-gated events,
-and parse all CPUs in a single pass per open, enable/disable sweep, and
-read pass: reading CPU index 0 pre-loads the remaining CPUs via
-perf_counts__set_loaded(), and when schedstat events are grouped
-(PERF_FORMAT_GROUP), all CPUs of subsequent compatible group siblings are
-also pre-loaded and synchronized across enable/disable transitions in a
-single pass so multi-CPU, multi-event operations avoid
-O(N_events * N_cpus^2) rescans without global state or stale snapshots.
-Track initial and accumulated values across enable/disable transitions,
-folding deltas into accumulated_times on live reads so 32-bit and
-unsigned long wraparounds remain monotonic in 64-bit, and treat offline
-(hot-unplugged) CPUs gracefully without poisoning online CPUs.
-
-Example system-wide and per-CPU output:
-
-  $ perf stat -a -e schedstat_yield,schedstat_schedule \
-      -e schedstat_runtime,schedstat_wait,schedstat_timeslices sleep 0.1
-
-   Performance counter stats for 'system wide':
-
-                   0      schedstat_yield
-                   0      schedstat_schedule
-         455,566,105      schedstat_runtime
-             348,262      schedstat_wait
-              63,336      schedstat_timeslices
-
-         0.112807668 seconds time elapsed
-
-  $ perf stat -A -C 0,1 -e schedstat_schedule,schedstat_runtime \
-      -e schedstat_wait,schedstat_timeslices sleep 0.1
-
-   Performance counter stats for 'CPU(s) 0,1':
-
-  CPU0                    0      tool/schedstat_schedule/
-  CPU1                    0      tool/schedstat_schedule/
-  CPU0            6,217,341      tool/schedstat_runtime/
-  CPU1           25,243,949      tool/schedstat_runtime/
-  CPU0               11,005      tool/schedstat_wait/
-  CPU1               20,921      tool/schedstat_wait/
-  CPU0                  115      tool/schedstat_timeslices/
-  CPU1                3,535      tool/schedstat_timeslices/
-
-         0.101808548 seconds time elapsed
+Extend the Tool PMU unit test suite with subtests covering:
+- Per-process grouped statm/smaps_rollup reads verifying forward-only
+  perf_counts__is_loaded() pre-loading per procfs source without
+  cross-loading, disabled-group snapshot capture and pause semantics,
+  overflow-free interval --summary averaging via
+  evlist__copy_prev_raw_counts(), multi-threaded Tgid deduplication,
+  zombie thread-group leader skipping, deduplicated directory fd
+  transfer when pruning a vanished thread across evsels, vanished-thread
+  -ESRCH and ignore_missing_thread pruning, and system-wide reading of
+  memory events.
+- Per-process open rejection (-EINVAL), synthetic /proc/net/dev parsing
+  (including space-padded, unpadded, and 0xff-byte interface names)
+  across grouped enable/disable transitions, and forward-only grouped
+  live reads pre-loading siblings across interface removal and
+  subsequent traffic without 64-bit underflow.
+- Per-process open rejection (-EINVAL), single-FD opening, malformed
+  line resync, forward-only grouped multi-CPU pre-loading and
+  enable/disable, multi-interval 32-bit counter wraparound past 2^32,
+  CPU hot-unplug/re-online handling, unsupported version header
+  rejection (-EINVAL), and per-CPU synthetic /proc/schedstat delta
+  accumulation.
+- Mixed and partially overlapping CPU-map tool groups
+  ({schedstat_yield,net_rx_bytes}, {net_rx_bytes,schedstat_yield},
+  subset-CPU {schedstat_yield,schedstat_runtime}, and orphaned tool
+  members) across evlist__enable() and evlist__disable().
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- .../pmu-events/arch/common/common/tool.json   |  48 ++
- tools/perf/pmu-events/empty-pmu-events.c      | 242 ++++---
- tools/perf/util/pmu.c                         |   4 +-
- tools/perf/util/stat-display.c                |   8 +-
- tools/perf/util/tool_pmu.c                    | 620 +++++++++++++++++-
- tools/perf/util/tool_pmu.h                    |   9 +
- 6 files changed, 817 insertions(+), 114 deletions(-)
+ tools/perf/tests/tool_pmu.c | 1877 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 1877 insertions(+)
 
-diff --git a/tools/perf/pmu-events/arch/common/common/tool.json b/tools/per=
-f/pmu-events/arch/common/common/tool.json
-index a332cbf842f7..9d4b9fdcb019 100644
---- a/tools/perf/pmu-events/arch/common/common/tool.json
-+++ b/tools/perf/pmu-events/arch/common/common/tool.json
-@@ -334,5 +334,53 @@
-     "EventName": "net_tx_compressed",
-     "BriefDescription": "System-wide network transmitted compressed packet=
-s",
-     "ConfigCode": "56"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "schedstat_yield",
-+    "BriefDescription": "Number of times sched_yield() was called (require=
-s kernel.sched_schedstats=3D1)",
-+    "ConfigCode": "57"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "schedstat_schedule",
-+    "BriefDescription": "Number of times schedule() was called (requires k=
-ernel.sched_schedstats=3D1)",
-+    "ConfigCode": "58"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "schedstat_schedule_idle",
-+    "BriefDescription": "Number of times schedule() left the processor idl=
-e (requires kernel.sched_schedstats=3D1)",
-+    "ConfigCode": "59"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "schedstat_wake",
-+    "BriefDescription": "Number of times try_to_wake_up() was called (requ=
-ires kernel.sched_schedstats=3D1)",
-+    "ConfigCode": "60"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "schedstat_wake_local",
-+    "BriefDescription": "Number of times try_to_wake_up() was called to wa=
-ke up the local cpu (requires kernel.sched_schedstats=3D1)",
-+    "ConfigCode": "61"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "schedstat_runtime",
-+    "BriefDescription": "Sum of all time spent running by tasks on this pr=
-ocessor (in nanoseconds)",
-+    "ConfigCode": "62"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "schedstat_wait",
-+    "BriefDescription": "Sum of all time spent waiting to run by tasks on =
-this processor (in nanoseconds)",
-+    "ConfigCode": "63"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "schedstat_timeslices",
-+    "BriefDescription": "Number of timeslices run on this cpu",
-+    "ConfigCode": "64"
-   }
- ]
-diff --git a/tools/perf/pmu-events/empty-pmu-events.c b/tools/perf/pmu-even=
-ts/empty-pmu-events.c
-index 65cc263d1729..a42f74218308 100644
---- a/tools/perf/pmu-events/empty-pmu-events.c
-+++ b/tools/perf/pmu-events/empty-pmu-events.c
-@@ -2627,112 +2627,128 @@ static const char big_c_string[] =3D
- /* offset=3D129613 */
- "ref-cycles\000legacy hardware\000Total cycles; not affected by CPU freque=
-ncy scaling\000legacy-hardware-config=3D9\000\00000\000\000\000\000\000"
- /* offset=3D129725 */
-+"schedstat_runtime\000tool\000Sum of all time spent running by tasks on th=
-is processor (in nanoseconds)\000config=3D0x3e\000\00000\000\000\000\000\00=
-0"
-+/* offset=3D129842 */
-+"schedstat_schedule\000tool\000Number of times schedule() was called (requ=
-ires kernel.sched_schedstats=3D1)\000config=3D0x3a\000\00000\000\000\000\00=
-0\000"
-+/* offset=3D129961 */
-+"schedstat_schedule_idle\000tool\000Number of times schedule() left the pr=
-ocessor idle (requires kernel.sched_schedstats=3D1)\000config=3D0x3b\000\00=
-000\000\000\000\000\000"
-+/* offset=3D130098 */
-+"schedstat_timeslices\000tool\000Number of timeslices run on this cpu\000c=
-onfig=3D0x40\000\00000\000\000\000\000\000"
-+/* offset=3D130181 */
-+"schedstat_wait\000tool\000Sum of all time spent waiting to run by tasks o=
-n this processor (in nanoseconds)\000config=3D0x3f\000\00000\000\000\000\00=
-0\000"
-+/* offset=3D130302 */
-+"schedstat_wake\000tool\000Number of times try_to_wake_up() was called (re=
-quires kernel.sched_schedstats=3D1)\000config=3D0x3c\000\00000\000\000\000\=
-000\000"
-+/* offset=3D130423 */
-+"schedstat_wake_local\000tool\000Number of times try_to_wake_up() was call=
-ed to wake up the local cpu (requires kernel.sched_schedstats=3D1)\000confi=
-g=3D0x3d\000\00000\000\000\000\000\000"
-+/* offset=3D130575 */
-+"schedstat_yield\000tool\000Number of times sched_yield() was called (requ=
-ires kernel.sched_schedstats=3D1)\000config=3D0x39\000\00000\000\000\000\00=
-0\000"
-+/* offset=3D130694 */
- "segment_reg_loads.any\000other\000Number of segment register loads\000eve=
-nt=3D6,period=3D200000,umask=3D0x80\000\00000\000\000\000\000\000"
--/* offset=3D129827 */
-+/* offset=3D130796 */
- "slots\000tool\000Number of functional units that in parallel can execute =
-parts of an instruction\000config=3D0xa\000\00000\000\000\000\000\000"
--/* offset=3D129937 */
-+/* offset=3D130906 */
- "smt_on\000tool\0001 if simultaneous multithreading (aka hyperthreading) i=
-s enable otherwise 0\000config=3D0xb\000\00000\000\000\000\000\000"
--/* offset=3D130044 */
-+/* offset=3D131013 */
- "stalled-cycles-backend\000legacy hardware\000Stalled cycles during retire=
-ment [This event is an alias of idle-cycles-backend]\000legacy-hardware-con=
-fig=3D8\000\00000\000\000\000\000\000"
--/* offset=3D130197 */
-+/* offset=3D131166 */
- "stalled-cycles-frontend\000legacy hardware\000Stalled cycles during issue=
- [This event is an alias of idle-cycles-frontend]\000legacy-hardware-config=
-=3D7\000\00000\000\000\000\000\000"
--/* offset=3D130347 */
-+/* offset=3D131316 */
- "sys_ccn_pmu.read_cycles\000uncore\000ccn read-cycles event\000config=3D0x=
-2c\0000x01\00000\000\000\000\000\000"
--/* offset=3D130424 */
-+/* offset=3D131393 */
- "sys_cmn_pmu.hnf_cache_miss\000uncore\000Counts total cache misses in firs=
-t lookup result (high priority)\000eventid=3D1,type=3D5\000(434|436|43c|43a=
-).*\00000\000\000\000\000\000"
--/* offset=3D130567 */
-+/* offset=3D131536 */
- "sys_ddr_pmu.write_cycles\000uncore\000ddr write-cycles event\000event=3D0=
-x2b\000v8\00000\000\000\000\000\000"
--/* offset=3D130643 */
-+/* offset=3D131612 */
- "system_time\000tool\000System/kernel time in nanoseconds\000config=3D3\00=
-0\00000\000\000\000\000\000"
--/* offset=3D130711 */
-+/* offset=3D131680 */
- "system_tsc_freq\000tool\000The amount a Time Stamp Counter (TSC) increase=
-s per second\000config=3D0xc\000\00000\000\000\000\000\000"
--/* offset=3D130810 */
-+/* offset=3D131779 */
- "target_cpu\000tool\0001 if CPUs being analyzed, 0 if threads/processes\00=
-0config=3D0xe\000\00000\000\000\000\000\000"
--/* offset=3D130894 */
-+/* offset=3D131863 */
- "task-clock\000software\000Per-task high-resolution timer based event\000c=
-onfig=3D1\000\000001e-6msec\000\000\000\000\000"
--/* offset=3D130982 */
-+/* offset=3D131951 */
- "unc_cbo_xsnp_response.miss_eviction\000uncore\000A cross-core snoop resul=
-ted from L3 Eviction which misses in some processor core\000event=3D0x22,um=
-ask=3D0x81\000\00000\000\000\000\000\000"
--/* offset=3D131136 */
-+/* offset=3D132105 */
- "uncore_hisi_ddrc.flux_wcmd\000uncore\000DDRC write commands\000event=3D2\=
-000\00000\000\000\000\000\000"
--/* offset=3D131206 */
-+/* offset=3D132175 */
- "uncore_hisi_l3c.rd_hit_cpipe\000uncore\000Total read hits\000event=3D7\00=
-0\00000\000\000\000\000\000"
--/* offset=3D131274 */
-+/* offset=3D132243 */
- "uncore_imc.cache_hits\000uncore\000Total cache hits\000event=3D0x34\000\0=
-0000\000\000\000\000\000"
--/* offset=3D131339 */
-+/* offset=3D132308 */
- "uncore_imc_free_running.cache_miss\000uncore\000Total cache misses\000eve=
-nt=3D0x12\000\00000\000\000\000\000\000"
--/* offset=3D131419 */
-+/* offset=3D132388 */
- "user_time\000tool\000User (non-kernel) time in nanoseconds\000config=3D2\=
-000\00000\000\000\000\000\000"
--/* offset=3D131489 */
-+/* offset=3D132458 */
- "CPI\000\0001 / IPC\000\000\000\000\000\000\000\000000"
--/* offset=3D131512 */
-+/* offset=3D132481 */
- "CPUs_utilized\000Default\000(software@cpu\\-clock\\,name\\=3Dcpu\\-clock@=
- if #target_cpu else software@task\\-clock\\,name\\=3Dtask\\-clock@) / (dur=
-ation_time * 1e9)\000\000Average CPU utilization\000\0001CPUs\000\000\000\0=
-00011"
--/* offset=3D131698 */
-+/* offset=3D132667 */
- "DCache_L2_All\000\000DCache_L2_All_Hits + DCache_L2_All_Miss\000\000\000\=
-000\000\000\000\000000"
--/* offset=3D131763 */
-+/* offset=3D132732 */
- "DCache_L2_All_Hits\000\000l2_rqsts.demand_data_rd_hit + l2_rqsts.pf_hit +=
- l2_rqsts.rfo_hit\000\000\000\000\000\000\000\000000"
--/* offset=3D131858 */
-+/* offset=3D132827 */
- "DCache_L2_All_Miss\000\000max(l2_rqsts.all_demand_data_rd - l2_rqsts.dema=
-nd_data_rd_hit, 0) + l2_rqsts.pf_miss + l2_rqsts.rfo_miss\000\000\000\000\0=
-00\000\000\000000"
--/* offset=3D131993 */
-+/* offset=3D132962 */
- "DCache_L2_Hits\000\000d_ratio(DCache_L2_All_Hits, DCache_L2_All)\000\000\=
-000\000\000\000\000\000000"
--/* offset=3D132062 */
-+/* offset=3D133031 */
- "DCache_L2_Misses\000\000d_ratio(DCache_L2_All_Miss, DCache_L2_All)\000\00=
-0\000\000\000\000\000\000000"
--/* offset=3D132133 */
-+/* offset=3D133102 */
- "Frontend_Bound_SMT\000\000idq_uops_not_delivered.core / (4 * (cpu_clk_unh=
-alted.thread / 2 * (1 + cpu_clk_unhalted.one_thread_active / cpu_clk_unhalt=
-ed.ref_xclk)))\000\000\000\000\000\000\000\000000"
--/* offset=3D132300 */
-+/* offset=3D133269 */
- "IPC\000group1\000inst_retired.any / cpu_clk_unhalted.thread\000\000\000\0=
-00\000\000\000\000000"
--/* offset=3D132364 */
-+/* offset=3D133333 */
- "L1D_Cache_Fill_BW\000\00064 * l1d.replacement / 1e9 / duration_time\000\0=
-00\000\000\000\000\000\000000"
--/* offset=3D132436 */
-+/* offset=3D133405 */
- "M1\000\000ipc + M2\000\000\000\000\000\000\000\000000"
--/* offset=3D132459 */
-+/* offset=3D133428 */
- "M2\000\000ipc + M1\000\000\000\000\000\000\000\000000"
--/* offset=3D132482 */
-+/* offset=3D133451 */
- "M3\000\0001 / M3\000\000\000\000\000\000\000\000000"
--/* offset=3D132503 */
-+/* offset=3D133472 */
- "Test metricgroup 1\000"
--/* offset=3D132522 */
-+/* offset=3D133491 */
- "Test metricgroup 1A\000"
--/* offset=3D132542 */
-+/* offset=3D133511 */
- "backend_cycles_idle\000Default\000(stalled\\-cycles\\-backend / cpu\\-cyc=
-les if has_event(stalled\\-cycles\\-backend) else 0)\000backend_cycles_idle=
- > 0.2\000Backend stalls per cycle\000\000\000\000\000\000001"
--/* offset=3D132716 */
-+/* offset=3D133685 */
- "branch_frequency\000Default\000branches / (software@cpu\\-clock\\,name\\=
-=3Dcpu\\-clock@ if #target_cpu else software@task\\-clock\\,name\\=3Dtask\\=
--clock@)\000\000Branches per CPU second\000\0001000M/sec\000\000\000\000011=
-"
--/* offset=3D132896 */
-+/* offset=3D133865 */
- "branch_miss_rate\000Default\000branch\\-misses / branches\000branch_miss_=
-rate > 0.05\000Branch miss rate\000\000100%\000\000\000\000001"
--/* offset=3D133000 */
-+/* offset=3D133969 */
- "cache_miss_cycles\000group1\000dcache_miss_cpi + icache_miss_cycles\000\0=
-00\000\000\000\000\000\000000"
--/* offset=3D133072 */
-+/* offset=3D134041 */
- "cs_per_second\000Default\000software@context\\-switches\\,name\\=3Dcontex=
-t\\-switches@ * 1e9 / (software@cpu\\-clock\\,name\\=3Dcpu\\-clock@ if #tar=
-get_cpu else software@task\\-clock\\,name\\=3Dtask\\-clock@)\000\000Context=
- switches per CPU second\000\0001cs/sec\000\000\000\000011"
--/* offset=3D133305 */
-+/* offset=3D134274 */
- "cycles_frequency\000Default\000cpu\\-cycles / (software@cpu\\-clock\\,nam=
-e\\=3Dcpu\\-clock@ if #target_cpu else software@task\\-clock\\,name\\=3Dtas=
-k\\-clock@)\000\000Cycles per CPU second\000\0001GHz\000\000\000\000011"
--/* offset=3D133481 */
-+/* offset=3D134450 */
- "dcache_miss_cpi\000\000l1d\\-loads\\-misses / inst_retired.any\000\000\00=
-0\000\000\000\000\000000"
--/* offset=3D133546 */
-+/* offset=3D134515 */
- "dtlb_miss_rate\000Default3\000dTLB\\-load\\-misses / dTLB\\-loads\000dtlb=
-_miss_rate > 0.05\000dTLB miss rate\000\000100%\000\000\000\000001"
--/* offset=3D133652 */
-+/* offset=3D134621 */
- "frontend_cycles_idle\000Default\000(stalled\\-cycles\\-frontend / cpu\\-c=
-ycles if has_event(stalled\\-cycles\\-frontend) else 0)\000frontend_cycles_=
-idle > 0.1\000Frontend stalls per cycle\000\000\000\000\000\000001"
--/* offset=3D133831 */
-+/* offset=3D134800 */
- "group1\000"
--/* offset=3D133838 */
-+/* offset=3D134807 */
- "group1A\000"
--/* offset=3D133846 */
-+/* offset=3D134815 */
- "icache_miss_cycles\000\000l1i\\-loads\\-misses / inst_retired.any\000\000=
-\000\000\000\000\000\000000"
--/* offset=3D133914 */
-+/* offset=3D134883 */
- "insn_per_cycle\000Default\000instructions / cpu\\-cycles\000insn_per_cycl=
-e < 1\000Instructions Per Cycle\000\0001instructions\000\000\000\000001"
--/* offset=3D134027 */
-+/* offset=3D134996 */
- "itlb_miss_rate\000Default3\000iTLB\\-load\\-misses / iTLB\\-loads\000itlb=
-_miss_rate > 0.05\000iTLB miss rate\000\000100%\000\000\000\000001"
--/* offset=3D134133 */
-+/* offset=3D135102 */
- "l1_prefetch_miss_rate\000Default4\000L1\\-dcache\\-prefetch\\-misses / L1=
-\\-dcache\\-prefetches\000l1_prefetch_miss_rate > 0.05\000L1 prefetch miss =
-rate\000\000100%\000\000\000\000001"
--/* offset=3D134281 */
-+/* offset=3D135250 */
- "l1d_miss_rate\000Default2\000L1\\-dcache\\-load\\-misses / L1\\-dcache\\-=
-loads\000l1d_miss_rate > 0.05\000L1D  miss rate\000\000100%\000\000\000\000=
-001"
--/* offset=3D134397 */
-+/* offset=3D135366 */
- "l1i_miss_rate\000Default3\000L1\\-icache\\-load\\-misses / L1\\-icache\\-=
-loads\000l1i_miss_rate > 0.05\000L1I miss rate\000\000100%\000\000\000\0000=
-01"
--/* offset=3D134512 */
-+/* offset=3D135481 */
- "llc_miss_rate\000Default2\000LLC\\-load\\-misses / LLC\\-loads\000llc_mis=
-s_rate > 0.05\000LLC miss rate\000\000100%\000\000\000\000001"
--/* offset=3D134613 */
-+/* offset=3D135582 */
- "migrations_per_second\000Default\000software@cpu\\-migrations\\,name\\=3D=
-cpu\\-migrations@ * 1e9 / (software@cpu\\-clock\\,name\\=3Dcpu\\-clock@ if =
-#target_cpu else software@task\\-clock\\,name\\=3Dtask\\-clock@)\000\000Pro=
-cess migrations to a new CPU per CPU second\000\0001migrations/sec\000\000\=
-000\000011"
--/* offset=3D134873 */
-+/* offset=3D135842 */
- "page_faults_per_second\000Default\000software@page\\-faults\\,name\\=3Dpa=
-ge\\-faults@ * 1e9 / (software@cpu\\-clock\\,name\\=3Dcpu\\-clock@ if #targ=
-et_cpu else software@task\\-clock\\,name\\=3Dtask\\-clock@)\000\000Page fau=
-lts per CPU second\000\0001faults/sec\000\000\000\000011"
--/* offset=3D135104 */
-+/* offset=3D136073 */
- "stalled_cycles_per_instruction\000Default\000(max(stalled\\-cycles\\-fron=
-tend, stalled\\-cycles\\-backend) / instructions if has_event(stalled\\-cyc=
-les\\-frontend) & has_event(stalled\\-cycles\\-backend) else (stalled\\-cyc=
-les\\-frontend / instructions if has_event(stalled\\-cycles\\-frontend) els=
-e (stalled\\-cycles\\-backend / instructions if has_event(stalled\\-cycles\=
-\-backend) else 0)))\000\000Max front or backend stalls per instruction\000=
-\000\000\000\000\000001"
- ;
-=20
-@@ -5199,9 +5215,9 @@ static const struct compact_pmu_event pmu_events__com=
-mon_default_core[] =3D {
- 	/* ref-cycles\000legacy hardware\000Total cycles; not affected by CPU fre=
-quency sca... */
- 	{ 129613 },
- 	/* stalled-cycles-backend\000legacy hardware\000Stalled cycles during ret=
-irement [T... */
--	{ 130044 },
-+	{ 131013 },
- 	/* stalled-cycles-frontend\000legacy hardware\000Stalled cycles during is=
-sue [This ... */
--	{ 130197 },
-+	{ 131166 },
- };
- static const struct compact_pmu_event pmu_events__common_software[] =3D {
- 	/* alignment-faults\000software\000Number of kernel handled memory alignm=
-ent faults... */
-@@ -5233,7 +5249,7 @@ static const struct compact_pmu_event pmu_events__com=
-mon_software[] =3D {
- 	/* page-faults\000software\000Number of page faults [This event is an ali=
-as of faul... */
- 	{ 129518 },
- 	/* task-clock\000software\000Per-task high-resolution timer based event\0=
-00config=3D1... */
--	{ 130894 },
-+	{ 131863 },
- };
- static const struct compact_pmu_event pmu_events__common_tool[] =3D {
- 	/* core_wide\000tool\0001 if not SMT, if SMT are events being gathered on=
- all SMT t... */
-@@ -5336,18 +5352,34 @@ static const struct compact_pmu_event pmu_events__c=
-ommon_tool[] =3D {
- 	{ 129356 },
- 	/* num_packages\000tool\000Number of packages. Each package has 1 or more=
- die\000co... */
- 	{ 129432 },
-+	/* schedstat_runtime\000tool\000Sum of all time spent running by tasks on=
- this proc... */
-+	{ 129725 },
-+	/* schedstat_schedule\000tool\000Number of times schedule() was called (r=
-equires ke... */
-+	{ 129842 },
-+	/* schedstat_schedule_idle\000tool\000Number of times schedule() left the=
- processor... */
-+	{ 129961 },
-+	/* schedstat_timeslices\000tool\000Number of timeslices run on this cpu\0=
-00config=3D0... */
-+	{ 130098 },
-+	/* schedstat_wait\000tool\000Sum of all time spent waiting to run by task=
-s on this ... */
-+	{ 130181 },
-+	/* schedstat_wake\000tool\000Number of times try_to_wake_up() was called =
-(requires ... */
-+	{ 130302 },
-+	/* schedstat_wake_local\000tool\000Number of times try_to_wake_up() was c=
-alled to w... */
-+	{ 130423 },
-+	/* schedstat_yield\000tool\000Number of times sched_yield() was called (r=
-equires ke... */
-+	{ 130575 },
- 	/* slots\000tool\000Number of functional units that in parallel can execu=
-te parts o... */
--	{ 129827 },
-+	{ 130796 },
- 	/* smt_on\000tool\0001 if simultaneous multithreading (aka hyperthreading=
-) is enabl... */
--	{ 129937 },
-+	{ 130906 },
- 	/* system_time\000tool\000System/kernel time in nanoseconds\000config=3D3=
-\000\00000\0... */
--	{ 130643 },
-+	{ 131612 },
- 	/* system_tsc_freq\000tool\000The amount a Time Stamp Counter (TSC) incre=
-ases per s... */
--	{ 130711 },
-+	{ 131680 },
- 	/* target_cpu\000tool\0001 if CPUs being analyzed, 0 if threads/processes=
-\000config... */
--	{ 130810 },
-+	{ 131779 },
- 	/* user_time\000tool\000User (non-kernel) time in nanoseconds\000config=
-=3D2\000\00000... */
--	{ 131419 },
-+	{ 132388 },
-=20
- };
-=20
-@@ -5371,39 +5403,39 @@ static const struct pmu_table_entry pmu_events__com=
-mon[] =3D {
-=20
- static const struct compact_pmu_event pmu_metrics__common_default_core[] =
-=3D {
- 	/* CPUs_utilized\000Default\000(software@cpu\\-clock\\,name\\=3Dcpu\\-clo=
-ck@ if #targ... */
--	{ 131512 },
-+	{ 132481 },
- 	/* backend_cycles_idle\000Default\000(stalled\\-cycles\\-backend / cpu\\-=
-cycles if ... */
--	{ 132542 },
-+	{ 133511 },
- 	/* branch_frequency\000Default\000branches / (software@cpu\\-clock\\,name=
-\\=3Dcpu\\-c... */
--	{ 132716 },
-+	{ 133685 },
- 	/* branch_miss_rate\000Default\000branch\\-misses / branches\000branch_mi=
-ss_rate > ... */
--	{ 132896 },
-+	{ 133865 },
- 	/* cs_per_second\000Default\000software@context\\-switches\\,name\\=3Dcon=
-text\\-switc... */
--	{ 133072 },
-+	{ 134041 },
- 	/* cycles_frequency\000Default\000cpu\\-cycles / (software@cpu\\-clock\\,=
-name\\=3Dcpu... */
--	{ 133305 },
-+	{ 134274 },
- 	/* dtlb_miss_rate\000Default3\000dTLB\\-load\\-misses / dTLB\\-loads\000d=
-tlb_miss_r... */
--	{ 133546 },
-+	{ 134515 },
- 	/* frontend_cycles_idle\000Default\000(stalled\\-cycles\\-frontend / cpu\=
-\-cycles i... */
--	{ 133652 },
-+	{ 134621 },
- 	/* insn_per_cycle\000Default\000instructions / cpu\\-cycles\000insn_per_c=
-ycle < 1\0... */
--	{ 133914 },
-+	{ 134883 },
- 	/* itlb_miss_rate\000Default3\000iTLB\\-load\\-misses / iTLB\\-loads\000i=
-tlb_miss_r... */
--	{ 134027 },
-+	{ 134996 },
- 	/* l1_prefetch_miss_rate\000Default4\000L1\\-dcache\\-prefetch\\-misses /=
- L1\\-dcac... */
--	{ 134133 },
-+	{ 135102 },
- 	/* l1d_miss_rate\000Default2\000L1\\-dcache\\-load\\-misses / L1\\-dcache=
-\\-loads\0... */
--	{ 134281 },
-+	{ 135250 },
- 	/* l1i_miss_rate\000Default3\000L1\\-icache\\-load\\-misses / L1\\-icache=
-\\-loads\0... */
--	{ 134397 },
-+	{ 135366 },
- 	/* llc_miss_rate\000Default2\000LLC\\-load\\-misses / LLC\\-loads\000llc_=
-miss_rate ... */
--	{ 134512 },
-+	{ 135481 },
- 	/* migrations_per_second\000Default\000software@cpu\\-migrations\\,name\\=
-=3Dcpu\\-mig... */
--	{ 134613 },
-+	{ 135582 },
- 	/* page_faults_per_second\000Default\000software@page\\-faults\\,name\\=
-=3Dpage\\-faul... */
--	{ 134873 },
-+	{ 135842 },
- 	/* stalled_cycles_per_instruction\000Default\000(max(stalled\\-cycles\\-f=
-rontend, s... */
--	{ 135104 },
-+	{ 136073 },
-=20
- };
-=20
-@@ -5427,15 +5459,15 @@ static const struct compact_pmu_event pmu_events__t=
-est_soc_cpu_default_core[] =3D
- 	/* l3_cache_rd\000cache\000L3 cache access, read\000event=3D0x40\000\0000=
-0\000\000\00... */
- 	{ 110272 },
- 	/* segment_reg_loads.any\000other\000Number of segment register loads\000=
-event=3D6,pe... */
--	{ 129725 },
-+	{ 130694 },
- };
- static const struct compact_pmu_event pmu_events__test_soc_cpu_hisi_sccl_d=
-drc[] =3D {
- 	/* uncore_hisi_ddrc.flux_wcmd\000uncore\000DDRC write commands\000event=
-=3D2\000\00000... */
--	{ 131136 },
-+	{ 132105 },
- };
- static const struct compact_pmu_event pmu_events__test_soc_cpu_hisi_sccl_l=
-3c[] =3D {
- 	/* uncore_hisi_l3c.rd_hit_cpipe\000uncore\000Total read hits\000event=3D7=
-\000\00000\0... */
--	{ 131206 },
-+	{ 132175 },
- };
- static const struct compact_pmu_event pmu_events__test_soc_cpu_uncore_cbox=
-[] =3D {
- 	/* event-hyphen\000uncore\000UNC_CBO_HYPHEN\000event=3D0xe0\000\00000\000=
-\000\000\000... */
-@@ -5443,15 +5475,15 @@ static const struct compact_pmu_event pmu_events__t=
-est_soc_cpu_uncore_cbox[] =3D {
- 	/* event-two-hyph\000uncore\000UNC_CBO_TWO_HYPH\000event=3D0xc0\000\00000=
-\000\000\000... */
- 	{ 37126 },
- 	/* unc_cbo_xsnp_response.miss_eviction\000uncore\000A cross-core snoop re=
-sulted fro... */
--	{ 130982 },
-+	{ 131951 },
- };
- static const struct compact_pmu_event pmu_events__test_soc_cpu_uncore_imc[=
-] =3D {
- 	/* uncore_imc.cache_hits\000uncore\000Total cache hits\000event=3D0x34\00=
-0\00000\000\... */
--	{ 131274 },
-+	{ 132243 },
- };
- static const struct compact_pmu_event pmu_events__test_soc_cpu_uncore_imc_=
-free_running[] =3D {
- 	/* uncore_imc_free_running.cache_miss\000uncore\000Total cache misses\000=
-event=3D0x12... */
--	{ 131339 },
-+	{ 132308 },
-=20
- };
-=20
-@@ -5490,35 +5522,35 @@ static const struct pmu_table_entry pmu_events__tes=
-t_soc_cpu[] =3D {
-=20
- static const struct compact_pmu_event pmu_metrics__test_soc_cpu_default_co=
-re[] =3D {
- 	/* CPI\000\0001 / IPC\000\000\000\000\000\000\000\000000 */
--	{ 131489 },
-+	{ 132458 },
- 	/* DCache_L2_All\000\000DCache_L2_All_Hits + DCache_L2_All_Miss\000\000\0=
-00\000\000... */
--	{ 131698 },
-+	{ 132667 },
- 	/* DCache_L2_All_Hits\000\000l2_rqsts.demand_data_rd_hit + l2_rqsts.pf_hi=
-t + l2_rqs... */
--	{ 131763 },
-+	{ 132732 },
- 	/* DCache_L2_All_Miss\000\000max(l2_rqsts.all_demand_data_rd - l2_rqsts.d=
-emand_data... */
--	{ 131858 },
-+	{ 132827 },
- 	/* DCache_L2_Hits\000\000d_ratio(DCache_L2_All_Hits, DCache_L2_All)\000\0=
-00\000\000... */
--	{ 131993 },
-+	{ 132962 },
- 	/* DCache_L2_Misses\000\000d_ratio(DCache_L2_All_Miss, DCache_L2_All)\000=
-\000\000\0... */
--	{ 132062 },
-+	{ 133031 },
- 	/* Frontend_Bound_SMT\000\000idq_uops_not_delivered.core / (4 * (cpu_clk_=
-unhalted.t... */
--	{ 132133 },
-+	{ 133102 },
- 	/* IPC\000group1\000inst_retired.any / cpu_clk_unhalted.thread\000\000\00=
-0\000\000\... */
--	{ 132300 },
-+	{ 133269 },
- 	/* L1D_Cache_Fill_BW\000\00064 * l1d.replacement / 1e9 / duration_time\00=
-0\000\000\... */
--	{ 132364 },
-+	{ 133333 },
- 	/* M1\000\000ipc + M2\000\000\000\000\000\000\000\000000 */
--	{ 132436 },
-+	{ 133405 },
- 	/* M2\000\000ipc + M1\000\000\000\000\000\000\000\000000 */
--	{ 132459 },
-+	{ 133428 },
- 	/* M3\000\0001 / M3\000\000\000\000\000\000\000\000000 */
--	{ 132482 },
-+	{ 133451 },
- 	/* cache_miss_cycles\000group1\000dcache_miss_cpi + icache_miss_cycles\00=
-0\000\000\... */
--	{ 133000 },
-+	{ 133969 },
- 	/* dcache_miss_cpi\000\000l1d\\-loads\\-misses / inst_retired.any\000\000=
-\000\000\0... */
--	{ 133481 },
-+	{ 134450 },
- 	/* icache_miss_cycles\000\000l1i\\-loads\\-misses / inst_retired.any\000\=
-000\000\00... */
--	{ 133846 },
-+	{ 134815 },
-=20
- };
-=20
-@@ -5532,15 +5564,15 @@ static const struct pmu_table_entry pmu_metrics__te=
-st_soc_cpu[] =3D {
-=20
- static const struct compact_pmu_event pmu_events__test_soc_sys_uncore_sys_=
-ccn_pmu[] =3D {
- 	/* sys_ccn_pmu.read_cycles\000uncore\000ccn read-cycles event\000config=
-=3D0x2c\0000x0... */
--	{ 130347 },
-+	{ 131316 },
- };
- static const struct compact_pmu_event pmu_events__test_soc_sys_uncore_sys_=
-cmn_pmu[] =3D {
- 	/* sys_cmn_pmu.hnf_cache_miss\000uncore\000Counts total cache misses in f=
-irst looku... */
--	{ 130424 },
-+	{ 131393 },
- };
- static const struct compact_pmu_event pmu_events__test_soc_sys_uncore_sys_=
-ddr_pmu[] =3D {
- 	/* sys_ddr_pmu.write_cycles\000uncore\000ddr write-cycles event\000event=
-=3D0x2b\000v8... */
--	{ 130567 },
-+	{ 131536 },
-=20
- };
-=20
-@@ -5569,8 +5601,8 @@ struct pmu_metricgroup_entry {
- };
-=20
- static const struct pmu_metricgroup_entry pmu_metricgroups__test_soc_cpu[]=
- =3D {
--	{ 133831, 132503 }, /* group1\000 =3D> Test metricgroup 1\000 */
--	{ 133838, 132522 }, /* group1A\000 =3D> Test metricgroup 1A\000 */
-+	{ 134800, 133472 }, /* group1\000 =3D> Test metricgroup 1\000 */
-+	{ 134807, 133491 }, /* group1A\000 =3D> Test metricgroup 1A\000 */
- };
-=20
- /* Struct used to make the PMU event table implementation opaque to caller=
-s. */
-diff --git a/tools/perf/util/pmu.c b/tools/perf/util/pmu.c
-index adf85d0c26c2..b975390df60d 100644
---- a/tools/perf/util/pmu.c
-+++ b/tools/perf/util/pmu.c
-@@ -2842,5 +2842,7 @@ bool perf_pmu__reads_only_on_cpu_idx0(const struct pe=
-rf_event_attr *attr)
- 		return false;
-=20
- 	event =3D (enum tool_pmu_event)attr->config;
--	return event !=3D TOOL_PMU__EVENT_USER_TIME && event !=3D TOOL_PMU__EVENT=
-_SYSTEM_TIME;
-+	return event !=3D TOOL_PMU__EVENT_USER_TIME &&
-+	       event !=3D TOOL_PMU__EVENT_SYSTEM_TIME &&
-+	       !tool_pmu__is_sched_stat_event(event);
- }
-diff --git a/tools/perf/util/stat-display.c b/tools/perf/util/stat-display.=
-c
-index 493ed6c88685..0bad73f61ff7 100644
---- a/tools/perf/util/stat-display.c
-+++ b/tools/perf/util/stat-display.c
-@@ -930,9 +930,13 @@ static bool should_skip_zero_counter(struct perf_stat_=
-config *config,
- 	 * system_time, but for many the first index is the only one used, for
- 	 * example num_cores. Don't skip for the first index.
- 	 */
--	if (evsel__is_tool(counter)) {
-+	if (evsel__is_tool(counter) &&
-+	    (counter->core.reads_only_on_cpu_idx0 || counter->pid_stat)) {
-+		struct perf_cpu first_cpu =3D perf_cpu_map__cpu(counter->core.cpus, 0);
- 		struct aggr_cpu_id own_id =3D
--			config->aggr_get_id(config, (struct perf_cpu){ .cpu =3D 0 });
-+			config->aggr_get_id(config,
-+					    first_cpu.cpu >=3D 0 ? first_cpu
-+							       : (struct perf_cpu){ .cpu =3D 0 });
-=20
- 		return !aggr_cpu_id__equal(id, &own_id);
- 	}
-diff --git a/tools/perf/util/tool_pmu.c b/tools/perf/util/tool_pmu.c
-index c2e73b379f2b..8fadc9cc5174 100644
---- a/tools/perf/util/tool_pmu.c
-+++ b/tools/perf/util/tool_pmu.c
-@@ -2,6 +2,7 @@
- #include "cgroup.h"
- #include "counts.h"
- #include "cputopo.h"
-+#include "debug.h"
- #include "evlist.h"
- #include "evsel.h"
- #include "pmu.h"
-@@ -21,6 +22,7 @@
+diff --git a/tools/perf/tests/tool_pmu.c b/tools/perf/tests/tool_pmu.c
+index 667160f9e2cd..d52730dc0125 100644
+--- a/tools/perf/tests/tool_pmu.c
++++ b/tools/perf/tests/tool_pmu.c
+@@ -1,14 +1,25 @@
+ // SPDX-License-Identifier: (LGPL-2.1 OR BSD-2-Clause)
  #include <errno.h>
  #include <fcntl.h>
- #include <limits.h>
++#include <limits.h>
 +#include <pthread.h>
- #include <stdint.h>
- #include <stdio.h>
- #include <stdlib.h>
-@@ -93,6 +95,14 @@ static const char *const tool_pmu__event_names[TOOL_PMU_=
-_EVENT_MAX] =3D {
- 	"net_tx_colls",
- 	"net_tx_carrier",
- 	"net_tx_compressed",
-+	"schedstat_yield",
-+	"schedstat_schedule",
-+	"schedstat_schedule_idle",
-+	"schedstat_wake",
-+	"schedstat_wake_local",
-+	"schedstat_runtime",
-+	"schedstat_wait",
-+	"schedstat_timeslices",
- };
-=20
- bool tool_pmu__skip_event(const char *name __maybe_unused)
-@@ -214,6 +224,246 @@ static int read_stat_field(int fd, struct perf_cpu cp=
-u, int field, __u64 *val)
- 	return -EINVAL;
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
+ #include <string.h>
++#include <sys/syscall.h>
++#include <sys/types.h>
++#include <sys/wait.h>
+ #include <unistd.h>
+ #include <internal/xyarray.h>
++#include "counts.h"
+ #include "cpumap.h"
+ #include "debug.h"
+ #include "evlist.h"
+ #include "evsel.h"
+ #include "parse-events.h"
++#include "stat.h"
++#include "target.h"
+ #include "tests.h"
+ #include "thread_map.h"
+ #include "tool_pmu.h"
+@@ -178,10 +189,1876 @@ static int test__tool_pmu_incremental_open_unwind(struct test_suite *test __mayb
+ 	return ret;
  }
-=20
-+#define NR_SCHEDSTAT_EVENTS \
-+	(TOOL_PMU__EVENT_SCHEDSTAT_TIMESLICES - TOOL_PMU__EVENT_SCHEDSTAT_YIELD +=
- 1)
-+#define SCHEDSTAT_MAX_CPU 65536
+ 
++static int write_temp_file(int fd, const char *contents)
++{
++	size_t len = strlen(contents);
 +
-+struct schedstat_cpu_entry {
-+	__u64 vals[NR_SCHEDSTAT_EVENTS];
-+	bool present;
++	if (ftruncate(fd, 0) < 0)
++		return -1;
++	if (lseek(fd, 0, SEEK_SET) < 0)
++		return -1;
++	if (write(fd, contents, len) != (ssize_t)len)
++		return -1;
++	return 0;
++}
++
++struct sleeper_thread_args {
++	int ready_fd;
++	int stop_fd;
++	bool exit_process;
 +};
 +
-+struct schedstat_snapshot {
-+	size_t nr_cpus;
-+	size_t cap;
-+	struct schedstat_cpu_entry *cpus;
-+};
-+
-+static void schedstat_snapshot__exit(struct schedstat_snapshot *snap)
++static void *sleeper_thread_fn(void *arg)
 +{
-+	free(snap->cpus);
-+	snap->cpus =3D NULL;
-+	snap->nr_cpus =3D 0;
-+	snap->cap =3D 0;
-+}
-+
-+bool tool_pmu__is_sched_stat_event(enum tool_pmu_event ev)
-+{
-+	return ev >=3D TOOL_PMU__EVENT_SCHEDSTAT_YIELD &&
-+	       ev <=3D TOOL_PMU__EVENT_SCHEDSTAT_TIMESLICES;
-+}
-+
-+static bool tool_pmu__schedstat_needs_sysctl(enum tool_pmu_event ev)
-+{
-+	return ev >=3D TOOL_PMU__EVENT_SCHEDSTAT_YIELD &&
-+	       ev <=3D TOOL_PMU__EVENT_SCHEDSTAT_WAKE_LOCAL;
-+}
-+
-+static void tool_pmu__warn_schedstat_disabled(const char *procfs)
-+{
-+	static pthread_mutex_t lock =3D PTHREAD_MUTEX_INITIALIZER;
-+	static bool warned;
-+	char path[PATH_MAX], val[4];
-+	ssize_t n;
-+	int fd;
-+
-+	pthread_mutex_lock(&lock);
-+	if (warned) {
-+		pthread_mutex_unlock(&lock);
-+		return;
-+	}
-+	snprintf(path, sizeof(path), "%s/sys/kernel/sched_schedstats", procfs);
-+	fd =3D open(path, O_RDONLY | O_CLOEXEC);
-+	if (fd >=3D 0) {
-+		n =3D read(fd, val, sizeof(val) - 1);
-+		close(fd);
-+		if (n > 0 && val[0] =3D=3D '0') {
-+			warned =3D true;
-+			pr_warning("Warning: kernel.sched_schedstats is 0; schedstat yield/sche=
-dule/wake events will report 0 (enable with: sysctl kernel.sched_schedstats=
-=3D1)\n");
-+		}
-+	}
-+	pthread_mutex_unlock(&lock);
-+}
-+
-+static __u64 tool_pmu__counter_delta(enum tool_pmu_event ev, __u64 cur, __=
-u64 start)
-+{
-+	if (ev >=3D TOOL_PMU__EVENT_SCHEDSTAT_YIELD &&
-+	    ev <=3D TOOL_PMU__EVENT_SCHEDSTAT_WAKE_LOCAL)
-+		return (__u32)(cur - start);
-+	if (ev =3D=3D TOOL_PMU__EVENT_SCHEDSTAT_TIMESLICES) {
-+		if (cur >=3D start)
-+			return cur - start;
-+		if (start <=3D UINT_MAX && cur <=3D UINT_MAX)
-+			return (__u32)(cur - start);
-+		return cur - start;
-+	}
-+	return cur >=3D start ? cur - start : 0;
-+}
-+
-+static int read_u64_dec(struct io *io, __u64 *val, int *term)
-+{
-+	int ch =3D io__get_char(io);
-+
-+	if (ch < '0' || ch > '9') {
-+		*term =3D ch;
-+		return -EINVAL;
-+	}
-+
-+	*val =3D ch - '0';
-+	while (true) {
-+		ch =3D io__get_char(io);
-+		if (ch >=3D '0' && ch <=3D '9') {
-+			*val =3D (*val * 10) + (ch - '0');
-+		} else {
-+			*term =3D ch;
-+			return 0;
-+		}
-+	}
-+}
-+
-+static int read_sched_stat_version(struct io *io, __u64 *version)
-+{
-+	static const char prefix[] =3D "version ";
-+	int term;
-+
-+	for (size_t i =3D 0; i < sizeof(prefix) - 1; i++) {
-+		if (io__get_char(io) !=3D prefix[i])
-+			return -EINVAL;
-+	}
-+	if (read_u64_dec(io, version, &term) || term !=3D '\n')
-+		return -EINVAL;
-+	return (*version >=3D 15 && *version <=3D 17) ? 0 : -EINVAL;
-+}
-+
-+static int tool_pmu__validate_schedstat_version(int fd)
-+{
-+	char buf[64];
-+	struct io io;
-+	__u64 version;
-+
-+	io__init(&io, fd, buf, sizeof(buf));
-+	lseek(fd, 0, SEEK_SET);
-+	return read_sched_stat_version(&io, &version);
-+}
-+
-+static int parse_sched_stat_cpu_line(struct io *io, __u64 vals[NR_SCHEDSTA=
-T_EVENTS])
-+{
-+	__u64 v;
-+	int sep, ret;
-+
-+	for (int i =3D 1; i <=3D 9; i++) {
-+		ret =3D read_u64_dec(io, &v, &sep);
-+		if (ret || (sep !=3D ' ' && sep !=3D '\n' && !(sep =3D=3D -1 && io->eof)=
-)) {
-+			if (sep !=3D '\n' && !(sep =3D=3D -1 && io->eof))
-+				read_until_char(io, '\n');
-+			return -EINVAL;
-+		}
-+		if (i =3D=3D 1)
-+			vals[0] =3D v;
-+		else if (i >=3D 3)
-+			vals[i - 2] =3D v;
-+		if (sep =3D=3D '\n' || (sep =3D=3D -1 && io->eof))
-+			return i =3D=3D 9 ? 0 : -EINVAL;
-+	}
-+	read_until_char(io, '\n');
-+	return 0;
-+}
-+
-+static int read_sched_stat_all(int fd, struct schedstat_snapshot *snap)
-+{
-+	size_t max_cpu =3D 0;
-+	char buf[8192];
-+	struct io io;
-+	__u64 version;
-+	int ch;
-+
-+	for (size_t i =3D 0; i < snap->cap; i++)
-+		snap->cpus[i].present =3D false;
-+
-+	io__init(&io, fd, buf, sizeof(buf));
-+	lseek(fd, 0, SEEK_SET);
-+
-+	if (read_sched_stat_version(&io, &version)) {
-+		snap->nr_cpus =3D 0;
-+		return -EINVAL;
-+	}
-+
-+	while (!((ch =3D io__get_char(&io)) =3D=3D -1 && io.eof)) {
-+		__u64 cpu_num, vals[NR_SCHEDSTAT_EVENTS];
-+		int c, ret;
-+
-+		if (ch !=3D 'c') {
-+			if (ch !=3D '\n')
-+				read_until_char(&io, '\n');
-+			continue;
-+		}
-+		c =3D io__get_char(&io);
-+		if (c !=3D 'p') {
-+			if (c !=3D '\n' && !(c =3D=3D -1 && io.eof))
-+				read_until_char(&io, '\n');
-+			continue;
-+		}
-+		c =3D io__get_char(&io);
-+		if (c !=3D 'u') {
-+			if (c !=3D '\n' && !(c =3D=3D -1 && io.eof))
-+				read_until_char(&io, '\n');
-+			continue;
-+		}
-+		ret =3D read_u64_dec(&io, &cpu_num, &c);
-+		if (ret || c !=3D ' ' || cpu_num >=3D SCHEDSTAT_MAX_CPU) {
-+			if (c !=3D '\n' && !(c =3D=3D -1 && io.eof))
-+				read_until_char(&io, '\n');
-+			continue;
-+		}
-+		if (parse_sched_stat_cpu_line(&io, vals))
-+			continue;
-+
-+		if (cpu_num >=3D snap->cap) {
-+			size_t new_cap =3D snap->cap ? snap->cap : 64;
-+			struct schedstat_cpu_entry *tmp;
-+
-+			while (new_cap <=3D cpu_num)
-+				new_cap *=3D 2;
-+			if (new_cap > SCHEDSTAT_MAX_CPU)
-+				new_cap =3D SCHEDSTAT_MAX_CPU;
-+			tmp =3D realloc(snap->cpus, new_cap * sizeof(*tmp));
-+			if (!tmp) {
-+				snap->nr_cpus =3D 0;
-+				return -ENOMEM;
-+			}
-+			memset(tmp + snap->cap, 0,
-+			       (new_cap - snap->cap) * sizeof(*tmp));
-+			snap->cpus =3D tmp;
-+			snap->cap =3D new_cap;
-+		}
-+		memcpy(snap->cpus[cpu_num].vals, vals, sizeof(vals));
-+		snap->cpus[cpu_num].present =3D true;
-+		if (cpu_num + 1 > max_cpu)
-+			max_cpu =3D cpu_num + 1;
-+	}
-+
-+	if (!max_cpu) {
-+		snap->nr_cpus =3D 0;
-+		return -EINVAL;
-+	}
-+	snap->nr_cpus =3D max_cpu;
-+	return 0;
-+}
-+
-+static int schedstat_snapshot__lookup(const struct schedstat_snapshot *sna=
-p,
-+				      struct perf_cpu cpu,
-+				      enum tool_pmu_event ev, __u64 *val)
-+{
-+	int ev_idx =3D ev - TOOL_PMU__EVENT_SCHEDSTAT_YIELD;
-+
-+	if (!tool_pmu__is_sched_stat_event(ev) || cpu.cpu < 0)
-+		return -EINVAL;
-+	if ((size_t)cpu.cpu >=3D snap->nr_cpus || !snap->cpus[cpu.cpu].present)
-+		return -ENOENT;
-+	*val =3D snap->cpus[cpu.cpu].vals[ev_idx];
-+	return 0;
-+}
-+
- static int read_pid_stat_field(int fd, int field, __u64 *val)
- {
- 	char buf[256];
-@@ -573,7 +823,8 @@ static bool tool_pmu__has_start_times(enum tool_pmu_eve=
-nt ev)
- {
- 	return ev =3D=3D TOOL_PMU__EVENT_USER_TIME ||
- 	       ev =3D=3D TOOL_PMU__EVENT_SYSTEM_TIME ||
--	       tool_pmu__is_net_event(ev);
-+	       tool_pmu__is_net_event(ev) ||
-+	       tool_pmu__is_sched_stat_event(ev);
- }
-=20
- static int read_net_dev_col(struct io *io, __u64 *val, int *term)
-@@ -714,7 +965,8 @@ int evsel__tool_pmu_prepare_open(struct evsel *evsel,
-=20
- #define FD(e, x, y) (*(int *)xyarray__entry(e->core.fd, x, y))
-=20
--static int tool_pmu__read_stat(struct evsel *evsel, int cpu_map_idx, int t=
-hread, __u64 *val)
-+static int tool_pmu__read_stat(struct evsel *evsel, int cpu_map_idx, int t=
-hread,
-+			       __u64 *val)
- {
- 	enum tool_pmu_event ev =3D evsel__tool_event(evsel);
- 	bool system =3D ev =3D=3D TOOL_PMU__EVENT_SYSTEM_TIME;
-@@ -1082,10 +1334,45 @@ static bool tool_pmu__is_initially_disabled(const s=
-truct evsel *evsel)
- 	return evsel->core.attr.disabled || (leader && leader->core.attr.disabled=
-);
- }
-=20
-+static int tool_pmu__schedstat_open_start_time(struct evsel *evsel,
-+					       enum tool_pmu_event ev,
-+					       int idx, int thread,
-+					       struct schedstat_snapshot *snap,
-+					       bool *snap_loaded,
-+					       __u64 *start_time)
-+{
-+	int sfd =3D (evsel->core.fd && xyarray__max_x(evsel->core.fd) > 0 &&
-+		   xyarray__max_y(evsel->core.fd) > 0) ? FD(evsel, 0, 0) : -1;
-+	int err;
-+
-+	if (thread !=3D 0 || sfd < 0 || idx < 0 ||
-+	    (unsigned int)idx >=3D perf_cpu_map__nr(evsel->core.cpus)) {
-+		*start_time =3D 0;
-+		return 0;
-+	}
-+
-+	if (!*snap_loaded) {
-+		err =3D read_sched_stat_all(sfd, snap);
-+		if (err)
-+			return err;
-+		*snap_loaded =3D true;
-+	}
-+
-+	err =3D schedstat_snapshot__lookup(snap, perf_cpu_map__cpu(evsel->core.cp=
-us, idx),
-+					 ev, start_time);
-+	if (err =3D=3D -ENOENT) {
-+		*start_time =3D INVALID_START_TIME;
-+		return 0;
-+	}
-+	return err;
-+}
-+
- static int evsel__tool_pmu_open_one(struct evsel *evsel, enum tool_pmu_eve=
-nt ev,
- 				    int pid, int idx, int thread,
- 				    struct perf_thread_map *threads,
--				    int *seen_tgids, size_t seen_tgids_cap)
-+				    int *seen_tgids, size_t seen_tgids_cap,
-+				    struct schedstat_snapshot *schedstat_snap,
-+				    bool *schedstat_snap_loaded)
- {
- 	if (evsel->core.attr.sample_period) /* no sampling */
- 		return -EINVAL;
-@@ -1095,7 +1382,7 @@ static int evsel__tool_pmu_open_one(struct evsel *evs=
-el, enum tool_pmu_event ev,
- 		__u64 *start_time =3D NULL;
- 		__u64 *accumulated_time =3D NULL;
- 		char buf[PATH_MAX];
--		int fd =3D -1, err;
-+		int fd =3D -1, err =3D 0;
-=20
- 		if (!procfs)
- 			return -ENOENT;
-@@ -1108,6 +1395,22 @@ static int evsel__tool_pmu_open_one(struct evsel *ev=
-sel, enum tool_pmu_event ev,
- 				if (fd < 0)
- 					return -errno;
- 			}
-+		} else if (tool_pmu__is_sched_stat_event(ev)) {
-+			if (pid > -1 || evsel->cgrp)
-+				return -EINVAL;
-+			if (idx =3D=3D 0 && thread =3D=3D 0) {
-+				snprintf(buf, sizeof(buf), "%s/schedstat", procfs);
-+				fd =3D open(buf, O_RDONLY | O_CLOEXEC);
-+				if (fd < 0)
-+					return -errno;
-+				err =3D tool_pmu__validate_schedstat_version(fd);
-+				if (err) {
-+					close(fd);
-+					return err;
-+				}
-+				if (tool_pmu__schedstat_needs_sysctl(ev))
-+					tool_pmu__warn_schedstat_disabled(procfs);
-+			}
- 		} else {
- 			if (pid > -1) {
- 				snprintf(buf, sizeof(buf), "%s/%d/stat", procfs, pid);
-@@ -1132,7 +1435,14 @@ static int evsel__tool_pmu_open_one(struct evsel *ev=
-sel, enum tool_pmu_event ev,
- 		} else {
- 			evsel->disabled =3D false;
- 			evsel->process_time.synced_disabled =3D false;
--			err =3D tool_pmu__read_stat(evsel, idx, thread, start_time);
-+			if (tool_pmu__is_sched_stat_event(ev)) {
-+				err =3D tool_pmu__schedstat_open_start_time(evsel, ev, idx, thread,
-+									  schedstat_snap,
-+									  schedstat_snap_loaded,
-+									  start_time);
-+			} else {
-+				err =3D tool_pmu__read_stat(evsel, idx, thread, start_time);
-+			}
- 			if (err) {
- 				if (fd >=3D 0)
- 					close(fd);
-@@ -1195,6 +1505,8 @@ int evsel__tool_pmu_open(struct evsel *evsel,
- 	int pid =3D -1, idx =3D 0, thread =3D 0, nthreads, err =3D 0;
- 	int *seen_tgids =3D NULL;
- 	size_t seen_tgids_cap =3D 0;
-+	struct schedstat_snapshot schedstat_snap =3D {};
-+	bool schedstat_snap_loaded =3D false;
-=20
- 	if (ev =3D=3D TOOL_PMU__EVENT_NUM_CPUS) {
- 		if (evsel->core.attr.sample_period) { /* no sampling */
-@@ -1252,7 +1564,9 @@ int evsel__tool_pmu_open(struct evsel *evsel,
- 				pid =3D perf_thread_map__pid(threads, thread);
-=20
- 			err =3D evsel__tool_pmu_open_one(evsel, ev, pid, idx, thread,
--						       threads, seen_tgids, seen_tgids_cap);
-+						       threads, seen_tgids, seen_tgids_cap,
-+						       &schedstat_snap,
-+						       &schedstat_snap_loaded);
- 			if (err) {
- 				if (evsel__ignore_missing_thread(evsel, end_cpu_map_idx,
- 								 idx, threads, thread,
-@@ -1270,9 +1584,11 @@ int evsel__tool_pmu_open(struct evsel *evsel,
- 			set_rlimit =3D NO_CHANGE;
- 		}
- 	}
-+	schedstat_snapshot__exit(&schedstat_snap);
- 	free(seen_tgids);
- 	return 0;
- out_close:
-+	schedstat_snapshot__exit(&schedstat_snap);
- 	free(seen_tgids);
- 	if (err)
- 		threads->err_thread =3D thread;
-@@ -1463,6 +1779,14 @@ bool tool_pmu__read_event(enum tool_pmu_event ev,
- 	case TOOL_PMU__EVENT_NET_TX_COLLS:
- 	case TOOL_PMU__EVENT_NET_TX_CARRIER:
- 	case TOOL_PMU__EVENT_NET_TX_COMPRESSED:
-+	case TOOL_PMU__EVENT_SCHEDSTAT_YIELD:
-+	case TOOL_PMU__EVENT_SCHEDSTAT_SCHEDULE:
-+	case TOOL_PMU__EVENT_SCHEDSTAT_SCHEDULE_IDLE:
-+	case TOOL_PMU__EVENT_SCHEDSTAT_WAKE:
-+	case TOOL_PMU__EVENT_SCHEDSTAT_WAKE_LOCAL:
-+	case TOOL_PMU__EVENT_SCHEDSTAT_RUNTIME:
-+	case TOOL_PMU__EVENT_SCHEDSTAT_WAIT:
-+	case TOOL_PMU__EVENT_SCHEDSTAT_TIMESLICES:
- 	case TOOL_PMU__EVENT_NONE:
- 	case TOOL_PMU__EVENT_DURATION_TIME:
- 	case TOOL_PMU__EVENT_USER_TIME:
-@@ -1752,6 +2076,175 @@ static void tool_pmu__net_load_group(struct evsel *=
-evsel, int fd,
- 	}
- }
-=20
-+static bool tool_pmu__schedstat_events_compatible(struct evsel *evsel,
-+						  struct evsel *member,
-+						  const struct stat *evsel_st)
-+{
-+	struct stat m_st;
-+	int m_fd;
-+
-+	if (member =3D=3D evsel || !evsel__is_tool(member) ||
-+	    !tool_pmu__is_sched_stat_event(evsel__tool_event(member)) ||
-+	    !member->core.fd || !evsel_st ||
-+	    xyarray__max_x(member->core.fd) <=3D 0 ||
-+	    xyarray__max_y(member->core.fd) <=3D 0)
-+		return false;
-+
-+	m_fd =3D FD(member, 0, 0);
-+	if (m_fd < 0 || fstat(m_fd, &m_st) < 0)
-+		return false;
-+
-+	return m_st.st_dev =3D=3D evsel_st->st_dev &&
-+	       m_st.st_ino =3D=3D evsel_st->st_ino;
-+}
-+
-+static void tool_pmu__schedstat_apply_enable(struct evsel *evsel,
-+					     const struct schedstat_snapshot *snap,
-+					     int parse_err)
-+{
-+	enum tool_pmu_event ev =3D evsel__tool_event(evsel);
-+	int nr_cpus, idx;
-+
-+	if (!evsel->process_time.start_times ||
-+	    xyarray__max_y(evsel->process_time.start_times) <=3D 0)
-+		return;
-+
-+	nr_cpus =3D perf_cpu_map__nr(evsel->core.cpus);
-+	if (xyarray__max_x(evsel->process_time.start_times) < nr_cpus)
-+		nr_cpus =3D xyarray__max_x(evsel->process_time.start_times);
-+
-+	for (idx =3D 0; idx < nr_cpus; idx++) {
-+		__u64 *start_time =3D xyarray__entry(evsel->process_time.start_times, id=
-x, 0);
-+		__u64 val;
-+
-+		if (!parse_err &&
-+		    !schedstat_snapshot__lookup(snap,
-+						perf_cpu_map__cpu(evsel->core.cpus, idx),
-+						ev, &val))
-+			*start_time =3D val;
-+		else
-+			*start_time =3D INVALID_START_TIME;
-+	}
-+	evsel->process_time.synced_disabled =3D false;
-+}
-+
-+static void tool_pmu__schedstat_apply_disable(struct evsel *evsel,
-+					      const struct schedstat_snapshot *snap,
-+					      int parse_err)
-+{
-+	enum tool_pmu_event ev =3D evsel__tool_event(evsel);
-+	int nr_cpus, idx;
-+
-+	if (!evsel->process_time.start_times || !evsel->process_time.accumulated_=
-times ||
-+	    xyarray__max_y(evsel->process_time.start_times) <=3D 0 ||
-+	    xyarray__max_y(evsel->process_time.accumulated_times) <=3D 0)
-+		return;
-+
-+	nr_cpus =3D perf_cpu_map__nr(evsel->core.cpus);
-+	if (xyarray__max_x(evsel->process_time.start_times) < nr_cpus)
-+		nr_cpus =3D xyarray__max_x(evsel->process_time.start_times);
-+	if (xyarray__max_x(evsel->process_time.accumulated_times) < nr_cpus)
-+		nr_cpus =3D xyarray__max_x(evsel->process_time.accumulated_times);
-+
-+	for (idx =3D 0; idx < nr_cpus; idx++) {
-+		__u64 *start_time =3D xyarray__entry(evsel->process_time.start_times, id=
-x, 0);
-+		__u64 *accumulated =3D xyarray__entry(evsel->process_time.accumulated_ti=
-mes, idx, 0);
-+		__u64 val;
-+
-+		if (!parse_err && *start_time !=3D INVALID_START_TIME &&
-+		    !schedstat_snapshot__lookup(snap,
-+						perf_cpu_map__cpu(evsel->core.cpus, idx),
-+						ev, &val))
-+			*accumulated +=3D tool_pmu__counter_delta(ev, val, *start_time);
-+		*start_time =3D INVALID_START_TIME;
-+	}
-+	evsel->process_time.synced_disabled =3D true;
-+}
-+
-+static void tool_pmu__schedstat_apply_read_cpu(struct evsel *evsel, int id=
-x,
-+					       const struct schedstat_snapshot *snap,
-+					       bool set_loaded)
-+{
-+	enum tool_pmu_event ev =3D evsel__tool_event(evsel);
-+	struct perf_counts_values *count, *old_count =3D NULL;
-+	__u64 *acc_ptr, *start_ptr, cur_val;
-+
-+	if (!evsel->counts ||
-+	    idx < 0 || idx >=3D xyarray__max_x(evsel->counts->values) ||
-+	    xyarray__max_y(evsel->counts->values) <=3D 0)
-+		return;
-+
-+	if (set_loaded && perf_counts__is_loaded(evsel->counts, idx, 0))
-+		return;
-+
-+	if (!evsel->process_time.accumulated_times ||
-+	    idx >=3D xyarray__max_x(evsel->process_time.accumulated_times) ||
-+	    xyarray__max_y(evsel->process_time.accumulated_times) <=3D 0)
-+		return;
-+
-+	acc_ptr =3D xyarray__entry(evsel->process_time.accumulated_times, idx, 0)=
-;
-+	start_ptr =3D (evsel->process_time.start_times &&
-+		     idx < xyarray__max_x(evsel->process_time.start_times) &&
-+		     xyarray__max_y(evsel->process_time.start_times) > 0) ?
-+		xyarray__entry(evsel->process_time.start_times, idx, 0) : NULL;
-+
-+	if (!schedstat_snapshot__lookup(snap,
-+					perf_cpu_map__cpu(evsel->core.cpus, idx),
-+					ev, &cur_val)) {
-+		if (start_ptr) {
-+			if (*start_ptr !=3D INVALID_START_TIME)
-+				*acc_ptr +=3D tool_pmu__counter_delta(ev, cur_val, *start_ptr);
-+			*start_ptr =3D cur_val;
-+		}
-+	} else if (start_ptr) {
-+		/* CPU offline / hot-unplugged: preserve accumulated count. */
-+		*start_ptr =3D INVALID_START_TIME;
-+	}
-+
-+	count =3D perf_counts(evsel->counts, idx, 0);
-+	if (evsel->prev_raw_counts &&
-+	    idx < xyarray__max_x(evsel->prev_raw_counts->values) &&
-+	    xyarray__max_y(evsel->prev_raw_counts->values) > 0)
-+		old_count =3D perf_counts(evsel->prev_raw_counts, idx, 0);
-+
-+	perf_counts__update(count, old_count, /*raw=3D*/true, *acc_ptr);
-+	if (set_loaded)
-+		perf_counts__set_loaded(evsel->counts, idx, 0, true);
-+}
-+
-+static void tool_pmu__schedstat_load_group(struct evsel *evsel, int fd,
-+					   const struct schedstat_snapshot *snap)
-+{
-+	struct evsel *leader =3D evsel__leader(evsel);
-+	struct evsel *member;
-+	struct stat st;
-+	bool seen_self =3D false;
-+
-+	if (!(evsel->core.attr.read_format & PERF_FORMAT_GROUP) ||
-+	    !leader || !leader->evlist || leader->core.nr_members <=3D 1 ||
-+	    fstat(fd, &st) < 0)
-+		return;
-+
-+	for_each_group_evsel(member, leader) {
-+		int m_nr_cpus, m_idx;
-+
-+		if (!seen_self) {
-+			if (member =3D=3D evsel)
-+				seen_self =3D true;
-+			continue;
-+		}
-+
-+		if (member->disabled ||
-+		    !tool_pmu__schedstat_events_compatible(evsel, member, &st))
-+			continue;
-+
-+		m_nr_cpus =3D perf_cpu_map__nr(member->core.cpus);
-+		for (m_idx =3D 0; m_idx < m_nr_cpus; m_idx++)
-+			tool_pmu__schedstat_apply_read_cpu(member, m_idx, snap,
-+							   /*set_loaded=3D*/true);
-+	}
-+}
-+
- int evsel__tool_pmu_enable_cpu(struct evsel *evsel, int cpu_map_idx)
- {
- 	enum tool_pmu_event ev =3D evsel__tool_event(evsel);
-@@ -1828,6 +2321,39 @@ int evsel__tool_pmu_enable_cpu(struct evsel *evsel, =
-int cpu_map_idx)
- 		return 0;
- 	}
-=20
-+	if (tool_pmu__is_sched_stat_event(ev)) {
-+		struct evsel *leader =3D evsel__leader(evsel);
-+		struct schedstat_snapshot snap =3D {};
-+		struct stat st;
-+		int fd, err;
-+
-+		if (!evsel->process_time.synced_disabled)
-+			return 0;
-+
-+		fd =3D (evsel->core.fd && xyarray__max_x(evsel->core.fd) > 0 &&
-+		      xyarray__max_y(evsel->core.fd) > 0) ? FD(evsel, 0, 0) : -1;
-+		if (fd < 0)
-+			return 0;
-+
-+		err =3D read_sched_stat_all(fd, &snap);
-+		tool_pmu__schedstat_apply_enable(evsel, &snap, err);
-+
-+		if (leader && leader->evlist && leader->core.fd &&
-+		    leader->core.nr_members > 1 && fstat(fd, &st) =3D=3D 0) {
-+			struct evsel *member;
-+
-+			for_each_group_evsel(member, leader) {
-+				if (!member->disabled ||
-+				    !tool_pmu__schedstat_events_compatible(evsel, member, &st) ||
-+				    !member->process_time.synced_disabled)
-+					continue;
-+				tool_pmu__schedstat_apply_enable(member, &snap, err);
-+			}
-+		}
-+		schedstat_snapshot__exit(&snap);
-+		return 0;
-+	}
-+
- 	if (tool_pmu__has_start_times(ev)) {
- 		if (!evsel->process_time.start_times || cpu_map_idx < 0 ||
- 		    cpu_map_idx >=3D xyarray__max_x(evsel->process_time.start_times))
-@@ -2034,6 +2560,39 @@ int evsel__tool_pmu_disable_cpu(struct evsel *evsel,=
- int cpu_map_idx)
- 		return 0;
- 	}
-=20
-+	if (tool_pmu__is_sched_stat_event(ev)) {
-+		struct evsel *leader =3D evsel__leader(evsel);
-+		struct schedstat_snapshot snap =3D {};
-+		struct stat st;
-+		int fd, err;
-+
-+		if (evsel->process_time.synced_disabled)
-+			return 0;
-+
-+		fd =3D (evsel->core.fd && xyarray__max_x(evsel->core.fd) > 0 &&
-+		      xyarray__max_y(evsel->core.fd) > 0) ? FD(evsel, 0, 0) : -1;
-+		if (fd < 0)
-+			return 0;
-+
-+		err =3D read_sched_stat_all(fd, &snap);
-+		tool_pmu__schedstat_apply_disable(evsel, &snap, err);
-+
-+		if (leader && leader->evlist && leader->core.fd &&
-+		    leader->core.nr_members > 1 && fstat(fd, &st) =3D=3D 0) {
-+			struct evsel *member;
-+
-+			for_each_group_evsel(member, leader) {
-+				if (member->disabled ||
-+				    !tool_pmu__schedstat_events_compatible(evsel, member, &st) ||
-+				    member->process_time.synced_disabled)
-+					continue;
-+				tool_pmu__schedstat_apply_disable(member, &snap, err);
-+			}
-+		}
-+		schedstat_snapshot__exit(&snap);
-+		return 0;
-+	}
-+
- 	if (tool_pmu__has_start_times(ev)) {
- 		if (!evsel->process_time.start_times || !evsel->process_time.accumulated=
-_times ||
- 		    cpu_map_idx < 0 ||
-@@ -2153,6 +2712,55 @@ int evsel__tool_pmu_read(struct evsel *evsel, int cp=
-u_map_idx, int thread)
- 		adjust =3D true;
- 		break;
- 	}
-+	case TOOL_PMU__EVENT_SCHEDSTAT_YIELD:
-+	case TOOL_PMU__EVENT_SCHEDSTAT_SCHEDULE:
-+	case TOOL_PMU__EVENT_SCHEDSTAT_SCHEDULE_IDLE:
-+	case TOOL_PMU__EVENT_SCHEDSTAT_WAKE:
-+	case TOOL_PMU__EVENT_SCHEDSTAT_WAKE_LOCAL:
-+	case TOOL_PMU__EVENT_SCHEDSTAT_RUNTIME:
-+	case TOOL_PMU__EVENT_SCHEDSTAT_WAIT:
-+	case TOOL_PMU__EVENT_SCHEDSTAT_TIMESLICES: {
-+		__u64 *accumulated_ptr =3D (evsel->process_time.accumulated_times &&
-+					  cpu_map_idx >=3D 0 &&
-+					  cpu_map_idx < xyarray__max_x(
-+						evsel->process_time.accumulated_times) &&
-+					  thread >=3D 0 &&
-+					  thread < xyarray__max_y(
-+						evsel->process_time.accumulated_times)) ?
-+			xyarray__entry(evsel->process_time.accumulated_times, cpu_map_idx, thre=
-ad) :
-+			NULL;
-+		__u64 accumulated =3D accumulated_ptr ? *accumulated_ptr : 0;
-+		int fd =3D (evsel->core.fd && xyarray__max_x(evsel->core.fd) > 0 &&
-+			  xyarray__max_y(evsel->core.fd) > 0) ? FD(evsel, 0, 0) : -1;
-+
-+		if (!accumulated_ptr || evsel->disabled || thread !=3D 0 || fd < 0 ||
-+		    cpu_map_idx < 0 ||
-+		    (unsigned int)cpu_map_idx >=3D perf_cpu_map__nr(evsel->core.cpus)) {
-+			delta_start =3D accumulated;
++	struct sleeper_thread_args *args = arg;
++	pid_t tid = syscall(SYS_gettid);
++	const char *p = (const char *)&tid;
++	size_t done = 0;
++	ssize_t n = 0;
++	char ch;
++
++	while (done < sizeof(tid)) {
++		n = write(args->ready_fd, p + done, sizeof(tid) - done);
++		if (n < 0) {
++			if (errno == EINTR)
++				continue;
 +			break;
 +		}
-+		{
-+			struct schedstat_snapshot snap =3D {};
++		done += n;
++	}
++	close(args->ready_fd);
 +
-+			err =3D read_sched_stat_all(fd, &snap);
-+			if (err) {
-+				schedstat_snapshot__exit(&snap);
-+				return err;
-+			}
-+			tool_pmu__schedstat_apply_read_cpu(evsel, cpu_map_idx, &snap,
-+							   /*set_loaded=3D*/false);
-+			if (cpu_map_idx =3D=3D 0) {
-+				int nr_cpus =3D perf_cpu_map__nr(evsel->core.cpus);
++	if (done == sizeof(tid)) {
++		while (read(args->stop_fd, &ch, 1) < 0 && errno == EINTR)
++			;
++	}
++	if (args->exit_process)
++		_exit(0);
++	return NULL;
++}
 +
-+				for (int idx =3D 1; idx < nr_cpus; idx++)
-+					tool_pmu__schedstat_apply_read_cpu(evsel, idx, &snap,
-+									   /*set_loaded=3D*/true);
++static int read_full_tid(int fd, pid_t *tid)
++{
++	char *p = (char *)tid;
++	size_t done = 0;
++
++	while (done < sizeof(*tid)) {
++		ssize_t n = read(fd, p + done, sizeof(*tid) - done);
++
++		if (n < 0) {
++			if (errno == EINTR)
++				continue;
++			return -1;
++		}
++		if (n == 0)
++			return -1;
++		done += n;
++	}
++	return 0;
++}
++
++static int check_multithread_memory_dedup(struct perf_cpu_map *cpus)
++{
++	struct evlist *evlist = NULL;
++	struct perf_thread_map *mt_threads = NULL;
++	struct parse_events_error err;
++	struct sleeper_thread_args args;
++	struct evsel *evsel;
++	int ready_pipe[2] = { -1, -1 }, stop_pipe[2] = { -1, -1 };
++	pthread_t th;
++	bool th_started = false;
++	int nthreads, non_zero = 0, ret = TEST_FAIL;
++	u64 total_rss = 0;
++	pid_t worker_tid = 0;
++
++	if (pipe(ready_pipe) < 0 || pipe(stop_pipe) < 0)
++		goto out;
++
++	args.ready_fd = ready_pipe[1];
++	args.stop_fd = stop_pipe[0];
++	args.exit_process = false;
++	if (pthread_create(&th, NULL, sleeper_thread_fn, &args) != 0)
++		goto out;
++	th_started = true;
++	/* Ownership of ready_pipe[1] transferred to worker thread. */
++	ready_pipe[1] = -1;
++
++	if (read_full_tid(ready_pipe[0], &worker_tid) < 0)
++		goto out;
++
++	mt_threads = thread_map__new_by_pid(getpid());
++	if (!mt_threads)
++		goto out;
++	nthreads = perf_thread_map__nr(mt_threads);
++	if (nthreads < 2) {
++		pr_debug("Expected >= 2 threads for getpid(), got %d\n", nthreads);
++		goto out;
++	}
++
++	evlist = evlist__new();
++	if (!evlist)
++		goto out;
++
++	parse_events_error__init(&err);
++	if (parse_events(evlist, "memory_rss", &err)) {
++		parse_events_error__exit(&err);
++		goto out;
++	}
++	parse_events_error__exit(&err);
++
++	if (evlist__empty(evlist))
++		goto out;
++	perf_evlist__set_maps(evlist__core(evlist), cpus, mt_threads);
++	evsel = evlist__first(evlist);
++	if (evsel__alloc_counts(evsel) < 0 ||
++	    evsel__open(evsel, cpus, mt_threads) < 0)
++		goto out;
++
++	for (int t = 0; t < nthreads; t++) {
++		u64 val;
++
++		if (evsel__read_counter(evsel, 0, t) < 0)
++			goto out;
++		val = perf_counts(evsel->counts, 0, t)->val;
++		if (val > 0)
++			non_zero++;
++		total_rss += val;
++	}
++
++	if (non_zero != 1 || total_rss == 0) {
++		pr_debug("Expected 1 non-zero thread slot for memory_rss, got %d (sum=%llu)\n",
++			 non_zero, (unsigned long long)total_rss);
++		goto out;
++	}
++
++	ret = TEST_OK;
++out:
++	if (stop_pipe[1] >= 0) {
++		close(stop_pipe[1]);
++		stop_pipe[1] = -1;
++	}
++	if (th_started)
++		pthread_join(th, NULL);
++	if (ready_pipe[0] >= 0)
++		close(ready_pipe[0]);
++	if (ready_pipe[1] >= 0)
++		close(ready_pipe[1]);
++	if (stop_pipe[0] >= 0)
++		close(stop_pipe[0]);
++	if (evlist) {
++		evlist__for_each_entry(evlist, evsel)
++			evsel__close(evsel);
++		evlist__put(evlist);
++	}
++	perf_thread_map__put(mt_threads);
++	return ret;
++}
++
++static int check_missing_thread_memory(struct perf_cpu_map *cpus)
++{
++	struct evlist *evlist = NULL;
++	struct perf_thread_map *dead_threads = NULL, *mixed_threads = NULL;
++	struct parse_events_error err;
++	struct evsel *evsel;
++	pid_t dead_pid, pids[2];
++	int status, open_ret, ret = TEST_FAIL;
++
++	dead_pid = fork();
++	if (dead_pid < 0)
++		return TEST_FAIL;
++	if (dead_pid == 0)
++		_exit(0);
++	while (waitpid(dead_pid, &status, 0) < 0 && errno == EINTR)
++		;
++
++	evlist = evlist__new();
++	if (!evlist)
++		goto out;
++
++	parse_events_error__init(&err);
++	if (parse_events(evlist, "memory_rss", &err)) {
++		parse_events_error__exit(&err);
++		goto out;
++	}
++	parse_events_error__exit(&err);
++
++	/* Vanished single thread must return -ESRCH (not -ENOENT). */
++	if (evlist__empty(evlist))
++		goto out;
++	dead_threads = thread_map__new_by_tid(dead_pid);
++	if (!dead_threads)
++		goto out;
++
++	evsel = evlist__first(evlist);
++	errno = 0;
++	open_ret = evsel__open(evsel, cpus, dead_threads);
++	if (open_ret != -ESRCH || errno != ESRCH) {
++		pr_debug("Expected -ESRCH opening memory_rss on dead pid %d, got %d (errno=%d)\n",
++			 dead_pid, open_ret, errno);
++		goto out;
++	}
++	evsel__close(evsel);
++
++	/* With ignore_missing_thread, vanished thread is pruned and live thread succeeds. */
++	pids[0] = dead_pid;
++	pids[1] = getpid();
++	mixed_threads = perf_thread_map__new_array(2, pids);
++	if (!mixed_threads)
++		goto out;
++
++	perf_evlist__set_maps(evlist__core(evlist), cpus, mixed_threads);
++	evsel->ignore_missing_thread = true;
++	if (evsel__alloc_counts(evsel) < 0 ||
++	    evsel__open(evsel, cpus, mixed_threads) < 0) {
++		pr_debug("Failed to ignore vanished thread %d when opening memory_rss\n", dead_pid);
++		goto out;
++	}
++
++	if (perf_thread_map__nr(mixed_threads) != 1 ||
++	    perf_thread_map__pid(mixed_threads, 0) != getpid()) {
++		pr_debug("Unexpected thread map after pruning vanished thread: nr=%d pid=%d\n",
++			 perf_thread_map__nr(mixed_threads),
++			 perf_thread_map__pid(mixed_threads, 0));
++		goto out;
++	}
++
++	if (evsel__read_counter(evsel, 0, 0) < 0 ||
++	    perf_counts(evsel->counts, 0, 0)->val == 0) {
++		pr_debug("Failed to read memory_rss for remaining live thread\n");
++		goto out;
++	}
++
++	ret = TEST_OK;
++out:
++	if (evlist) {
++		evlist__for_each_entry(evlist, evsel)
++			evsel__close(evsel);
++		evlist__put(evlist);
++	}
++	perf_thread_map__put(mixed_threads);
++	perf_thread_map__put(dead_threads);
++	return ret;
++}
++
++/*
++ * Verify that a zombie thread-group leader (main thread exited via
++ * pthread_exit() while a worker thread stays alive) is skipped without
++ * recording its tgid, so both statm and smaps_rollup events open the live
++ * worker thread and report non-zero memory.
++ */
++static int check_zombie_leader_memory(struct perf_cpu_map *cpus, bool has_smaps_rollup)
++{
++	struct evlist *evlist = NULL;
++	struct perf_thread_map *mt_threads = NULL;
++	struct parse_events_error err;
++	struct evsel *evsel;
++	int ready_pipe[2] = { -1, -1 }, stop_pipe[2] = { -1, -1 };
++	pid_t child = -1, worker_tid = 0;
++	char statm_path[64], buf[32];
++	bool leader_zombie = false;
++	int nthreads, status, ret = TEST_FAIL;
++
++	if (pipe(ready_pipe) < 0 || pipe(stop_pipe) < 0)
++		goto out;
++
++	child = fork();
++	if (child < 0)
++		goto out;
++	if (child == 0) {
++		static struct sleeper_thread_args cargs;
++		pthread_t th;
++
++		close(ready_pipe[0]);
++		close(stop_pipe[1]);
++		cargs.ready_fd = ready_pipe[1];
++		cargs.stop_fd = stop_pipe[0];
++		cargs.exit_process = true;
++		if (pthread_create(&th, NULL, sleeper_thread_fn, &cargs) != 0)
++			_exit(1);
++		pthread_exit(NULL);
++	}
++
++	close(ready_pipe[1]);
++	ready_pipe[1] = -1;
++	close(stop_pipe[0]);
++	stop_pipe[0] = -1;
++
++	if (read_full_tid(ready_pipe[0], &worker_tid) < 0)
++		goto out;
++
++	/* Wait until the main thread finishes pthread_exit() (statm size == 0). */
++	snprintf(statm_path, sizeof(statm_path), "/proc/%d/statm", child);
++	for (int i = 0; i < 200; i++) {
++		int fd = open(statm_path, O_RDONLY);
++
++		if (fd >= 0) {
++			ssize_t n = read(fd, buf, sizeof(buf) - 1);
++
++			close(fd);
++			if (n > 0) {
++				buf[n] = '\0';
++				if (buf[0] == '0' && (buf[1] == ' ' || buf[1] == '\n')) {
++					leader_zombie = true;
++					break;
++				}
 +			}
-+			tool_pmu__schedstat_load_group(evsel, fd, &snap);
-+			schedstat_snapshot__exit(&snap);
-+			return 0;
++		}
++		usleep(10000);
++	}
++	if (!leader_zombie) {
++		pr_debug("Child %d main thread did not enter zombie state\n", child);
++		goto out;
++	}
++
++	mt_threads = thread_map__new_by_pid(child);
++	if (!mt_threads)
++		goto out;
++	nthreads = perf_thread_map__nr(mt_threads);
++	if (nthreads < 2) {
++		pr_debug("Expected >= 2 threads for zombie-leader child %d, got %d\n",
++			 child, nthreads);
++		goto out;
++	}
++
++	evlist = evlist__new();
++	if (!evlist)
++		goto out;
++
++	parse_events_error__init(&err);
++	if (parse_events(evlist, has_smaps_rollup ? "memory_rss,memory_pss" : "memory_rss",
++			 &err)) {
++		parse_events_error__exit(&err);
++		goto out;
++	}
++	parse_events_error__exit(&err);
++
++	if (evlist__empty(evlist))
++		goto out;
++
++	perf_evlist__set_maps(evlist__core(evlist), cpus, mt_threads);
++	/* Mirror perf stat -p: only first evsel sets ignore_missing_thread. */
++	evlist__first(evlist)->ignore_missing_thread = true;
++
++	evlist__for_each_entry(evlist, evsel) {
++		int non_zero = 0;
++		u64 total = 0;
++
++		if (evsel__alloc_counts(evsel) < 0 ||
++		    evsel__open(evsel, cpus, mt_threads) < 0) {
++			pr_debug("Failed to open %s on zombie-leader process %d\n",
++				 evsel__name(evsel), child);
++			goto out;
++		}
++		nthreads = perf_thread_map__nr(mt_threads);
++		for (int t = 0; t < nthreads; t++) {
++			u64 val;
++
++			if (evsel__read_counter(evsel, 0, t) < 0)
++				goto out;
++			val = perf_counts(evsel->counts, 0, t)->val;
++			if (val > 0)
++				non_zero++;
++			total += val;
++		}
++		if (non_zero != 1 || total == 0) {
++			pr_debug("Expected 1 non-zero slot for %s on zombie-leader child, got %d (total=%llu)\n",
++				 evsel__name(evsel), non_zero, (unsigned long long)total);
++			goto out;
 +		}
 +	}
- 	case TOOL_PMU__EVENT_NET_RX_BYTES:
- 	case TOOL_PMU__EVENT_NET_RX_PACKETS:
- 	case TOOL_PMU__EVENT_NET_RX_ERRORS:
-diff --git a/tools/perf/util/tool_pmu.h b/tools/perf/util/tool_pmu.h
-index 0674f4d83130..cf8c9c7aaa49 100644
---- a/tools/perf/util/tool_pmu.h
-+++ b/tools/perf/util/tool_pmu.h
-@@ -66,6 +66,14 @@ enum tool_pmu_event {
- 	TOOL_PMU__EVENT_NET_TX_COLLS,
- 	TOOL_PMU__EVENT_NET_TX_CARRIER,
- 	TOOL_PMU__EVENT_NET_TX_COMPRESSED,
-+	TOOL_PMU__EVENT_SCHEDSTAT_YIELD,
-+	TOOL_PMU__EVENT_SCHEDSTAT_SCHEDULE,
-+	TOOL_PMU__EVENT_SCHEDSTAT_SCHEDULE_IDLE,
-+	TOOL_PMU__EVENT_SCHEDSTAT_WAKE,
-+	TOOL_PMU__EVENT_SCHEDSTAT_WAKE_LOCAL,
-+	TOOL_PMU__EVENT_SCHEDSTAT_RUNTIME,
-+	TOOL_PMU__EVENT_SCHEDSTAT_WAIT,
-+	TOOL_PMU__EVENT_SCHEDSTAT_TIMESLICES,
-=20
- 	TOOL_PMU__EVENT_MAX,
++
++	ret = TEST_OK;
++out:
++	if (evlist) {
++		evlist__for_each_entry(evlist, evsel)
++			evsel__close(evsel);
++		evlist__put(evlist);
++	}
++	perf_thread_map__put(mt_threads);
++	if (stop_pipe[1] >= 0)
++		close(stop_pipe[1]);
++	if (stop_pipe[0] >= 0)
++		close(stop_pipe[0]);
++	if (ready_pipe[0] >= 0)
++		close(ready_pipe[0]);
++	if (ready_pipe[1] >= 0)
++		close(ready_pipe[1]);
++	if (child > 0) {
++		while (waitpid(child, &status, 0) < 0 && errno == EINTR)
++			;
++	}
++	return ret;
++}
++
++/*
++ * Verify that removing a vanished thread in update_fds() transfers or reopens
++ * an earlier memory evsel's deduplicated /proc directory fd to a surviving
++ * sibling in the same thread group instead of leaking it and leaving -1.
++ */
++static int check_remove_dedup_thread_memory(struct perf_cpu_map *cpus)
++{
++	struct evlist *evlist = NULL;
++	struct perf_thread_map *threads = NULL;
++	struct parse_events_error err;
++	struct sleeper_thread_args args[2];
++	struct evsel *evsel, *leader, *member;
++	int ready_pipe[2][2] = { { -1, -1 }, { -1, -1 } };
++	int stop_pipe[2][2] = { { -1, -1 }, { -1, -1 } };
++	pthread_t th[2];
++	bool th_started[2] = { false, false };
++	pid_t tids[2] = { 0, 0 };
++	int ret = TEST_FAIL;
++
++	for (int i = 0; i < 2; i++) {
++		if (pipe(ready_pipe[i]) < 0 || pipe(stop_pipe[i]) < 0)
++			goto out;
++		args[i].ready_fd = ready_pipe[i][1];
++		args[i].stop_fd = stop_pipe[i][0];
++		args[i].exit_process = false;
++		if (pthread_create(&th[i], NULL, sleeper_thread_fn, &args[i]) != 0)
++			goto out;
++		th_started[i] = true;
++		ready_pipe[i][1] = -1;
++		if (read_full_tid(ready_pipe[i][0], &tids[i]) < 0)
++			goto out;
++	}
++
++	threads = perf_thread_map__new_array(2, tids);
++	if (!threads)
++		goto out;
++
++	evlist = evlist__new();
++	if (!evlist)
++		goto out;
++
++	parse_events_error__init(&err);
++	if (parse_events(evlist, "{memory_rss,memory_data}", &err)) {
++		parse_events_error__exit(&err);
++		goto out;
++	}
++	parse_events_error__exit(&err);
++
++	if (evlist__nr_entries(evlist) < 2)
++		goto out;
++
++	perf_evlist__set_maps(evlist__core(evlist), cpus, threads);
++	leader = evlist__first(evlist);
++	member = evsel__next(leader);
++	leader->core.attr.read_format |= PERF_FORMAT_ID | PERF_FORMAT_GROUP;
++	member->core.attr.read_format |= PERF_FORMAT_ID | PERF_FORMAT_GROUP;
++	member->ignore_missing_thread = true;
++
++	if (evsel__alloc_counts(leader) < 0 || evsel__alloc_counts(member) < 0 ||
++	    evsel__open(leader, cpus, threads) < 0)
++		goto out;
++
++	/* Slot 0 holds the /proc dir fd; sibling slot 1 is deduplicated to -1. */
++	if (*(int *)xyarray__entry(leader->core.fd, 0, 0) < 0 ||
++	    *(int *)xyarray__entry(leader->core.fd, 0, 1) != -1) {
++		pr_debug("Unexpected initial dedup FDs: (%d, %d)\n",
++			 *(int *)xyarray__entry(leader->core.fd, 0, 0),
++			 *(int *)xyarray__entry(leader->core.fd, 0, 1));
++		goto out;
++	}
++
++	/* Exit thread 0 before opening member so member prunes it via update_fds(). */
++	close(stop_pipe[0][1]);
++	stop_pipe[0][1] = -1;
++	pthread_join(th[0], NULL);
++	th_started[0] = false;
++
++	/*
++	 * pthread_join() can return before exit_notify() unhashes /proc/<tid>.
++	 * Wait for procfs teardown so evsel__open(member) reliably hits -ESRCH.
++	 */
++	{
++		char proc_path[64];
++		bool vanished = false;
++
++		snprintf(proc_path, sizeof(proc_path), "/proc/%d", tids[0]);
++		for (int i = 0; i < 200; i++) {
++			if (access(proc_path, F_OK) < 0 && errno == ENOENT) {
++				vanished = true;
++				break;
++			}
++			usleep(10000);
++		}
++		if (!vanished) {
++			pr_debug("Exited sibling /proc/%d did not disappear\n", tids[0]);
++			goto out;
++		}
++	}
++
++	if (evsel__open(member, cpus, threads) < 0) {
++		pr_debug("Failed to open memory_data after first sibling exited\n");
++		goto out;
++	}
++
++	if (perf_thread_map__nr(threads) != 1 ||
++	    perf_thread_map__pid(threads, 0) != tids[1]) {
++		pr_debug("Unexpected thread map after sibling exit: nr=%d pid=%d\n",
++			 perf_thread_map__nr(threads), perf_thread_map__pid(threads, 0));
++		goto out;
++	}
++
++	/* Leader must have transferred its fd to slot 0 and cleared trailing slot 1. */
++	if (*(int *)xyarray__entry(leader->core.fd, 0, 0) < 0 ||
++	    *(int *)xyarray__entry(leader->core.fd, 0, 1) != -1) {
++		pr_debug("Unexpected leader FDs after thread removal: (%d, %d)\n",
++			 *(int *)xyarray__entry(leader->core.fd, 0, 0),
++			 *(int *)xyarray__entry(leader->core.fd, 0, 1));
++		goto out;
++	}
++
++	/* Reading leader must succeed and pre-load compatible group member. */
++	if (evsel__read_counter(leader, 0, 0) < 0 ||
++	    !perf_counts__is_loaded(member->counts, 0, 0) ||
++	    perf_counts(leader->counts, 0, 0)->val == 0 ||
++	    perf_counts(member->counts, 0, 0)->val == 0) {
++		pr_debug("Group read failed after sibling removal: loaded=%d rss=%llu data=%llu\n",
++			 perf_counts__is_loaded(member->counts, 0, 0),
++			 (unsigned long long)perf_counts(leader->counts, 0, 0)->val,
++			 (unsigned long long)perf_counts(member->counts, 0, 0)->val);
++		goto out;
++	}
++
++	ret = TEST_OK;
++out:
++	for (int i = 0; i < 2; i++) {
++		if (stop_pipe[i][1] >= 0) {
++			close(stop_pipe[i][1]);
++			stop_pipe[i][1] = -1;
++		}
++		if (th_started[i])
++			pthread_join(th[i], NULL);
++		if (ready_pipe[i][0] >= 0)
++			close(ready_pipe[i][0]);
++		if (ready_pipe[i][1] >= 0)
++			close(ready_pipe[i][1]);
++		if (stop_pipe[i][0] >= 0)
++			close(stop_pipe[i][0]);
++	}
++	if (evlist) {
++		evlist__for_each_entry(evlist, evsel)
++			evsel__close(evsel);
++		evlist__put(evlist);
++	}
++	perf_thread_map__put(threads);
++	return ret;
++}
++
++/*
++ * Memory events must not sample /proc while disabled: an initially disabled
++ * group reports nothing, disabling captures one snapshot per group member
++ * that is reported once, and later reads while still disabled hold the
++ * previous value.
++ */
++static int check_disabled_memory(struct perf_cpu_map *cpus)
++{
++	struct evlist *evlist = evlist__new();
++	struct perf_thread_map *threads = NULL;
++	struct parse_events_error err;
++	struct evsel *evsel, *leader, *member;
++	int ret = TEST_FAIL;
++	u64 rss_snap, data_snap;
++
++	if (!evlist)
++		return TEST_FAIL;
++
++	parse_events_error__init(&err);
++	if (parse_events(evlist, "{memory_rss,memory_data}", &err)) {
++		parse_events_error__exit(&err);
++		goto out;
++	}
++	parse_events_error__exit(&err);
++
++	threads = thread_map__new_by_tid(getpid());
++	if (!threads)
++		goto out;
++	perf_evlist__set_maps(evlist__core(evlist), cpus, threads);
++	if (evlist__alloc_stats(NULL, evlist, /*alloc_raw=*/true) < 0)
++		goto out;
++
++	if (evlist__nr_entries(evlist) < 2)
++		goto out;
++	leader = evlist__first(evlist);
++	member = evsel__next(leader);
++
++	leader->core.attr.disabled = 1;
++	evlist__for_each_entry(evlist, evsel) {
++		evsel->core.attr.read_format |= PERF_FORMAT_ID | PERF_FORMAT_GROUP;
++		if (evsel__open(evsel, cpus, threads) < 0 || !evsel->disabled)
++			goto out;
++	}
++
++	/* Initially disabled: no /proc sample, no run accounted. */
++	evlist__for_each_entry(evlist, evsel) {
++		struct perf_counts_values *count = perf_counts(evsel->counts, 0, 0);
++
++		if (evsel__read_counter(evsel, 0, 0) < 0 || count->val != 0 || count->run != 0) {
++			pr_debug("%s sampled while initially disabled: val=%llu run=%llu\n",
++				 evsel__name(evsel),
++				 (unsigned long long)count->val,
++				 (unsigned long long)count->run);
++			goto out;
++		}
++	}
++
++	/* Enable and read leader: compatible sibling must be pre-loaded. */
++	if (evsel__enable(leader) < 0 || evsel__read_counter(leader, 0, 0) < 0 ||
++	    !perf_counts__is_loaded(member->counts, 0, 0) ||
++	    perf_counts(leader->counts, 0, 0)->val == 0 ||
++	    perf_counts(leader->counts, 0, 0)->run != 1 ||
++	    perf_counts(member->counts, 0, 0)->val == 0 ||
++	    perf_counts(member->counts, 0, 0)->run != 1)
++		goto out;
++	perf_counts__set_loaded(member->counts, 0, 0, false);
++	*perf_counts(leader->prev_raw_counts, 0, 0) = *perf_counts(leader->counts, 0, 0);
++	*perf_counts(member->prev_raw_counts, 0, 0) = *perf_counts(member->counts, 0, 0);
++
++	/* Disable captures snapshots across the group that are reported once. */
++	if (evsel__disable(leader) < 0 ||
++	    evsel__read_counter(leader, 0, 0) < 0 ||
++	    evsel__read_counter(member, 0, 0) < 0 ||
++	    perf_counts(leader->counts, 0, 0)->val == 0 ||
++	    perf_counts(leader->counts, 0, 0)->run != 2 ||
++	    perf_counts(member->counts, 0, 0)->val == 0 ||
++	    perf_counts(member->counts, 0, 0)->run != 2)
++		goto out;
++	rss_snap = perf_counts(leader->counts, 0, 0)->val;
++	data_snap = perf_counts(member->counts, 0, 0)->val;
++	*perf_counts(leader->prev_raw_counts, 0, 0) = *perf_counts(leader->counts, 0, 0);
++	*perf_counts(member->prev_raw_counts, 0, 0) = *perf_counts(member->counts, 0, 0);
++
++	/* Further reads while disabled hold the previous value. */
++	if (evsel__read_counter(leader, 0, 0) < 0 ||
++	    evsel__read_counter(member, 0, 0) < 0 ||
++	    perf_counts(leader->counts, 0, 0)->val != rss_snap ||
++	    perf_counts(leader->counts, 0, 0)->run != 2 ||
++	    perf_counts(member->counts, 0, 0)->val != data_snap ||
++	    perf_counts(member->counts, 0, 0)->run != 2) {
++		pr_debug("memory group sampled while disabled: rss=(%llu,%llu) data=(%llu,%llu)\n",
++			 (unsigned long long)perf_counts(leader->counts, 0, 0)->val,
++			 (unsigned long long)perf_counts(leader->counts, 0, 0)->run,
++			 (unsigned long long)perf_counts(member->counts, 0, 0)->val,
++			 (unsigned long long)perf_counts(member->counts, 0, 0)->run);
++		goto out;
++	}
++
++	ret = TEST_OK;
++out:
++	evlist__for_each_entry(evlist, evsel)
++		evsel__close(evsel);
++	evlist__free_stats(evlist);
++	evlist__put(evlist);
++	perf_thread_map__put(threads);
++	return ret;
++}
++
++static int test__tool_pmu_memory_events(struct test_suite *test __maybe_unused,
++					int subtest __maybe_unused)
++{
++	bool has_smaps_rollup = access("/proc/self/smaps_rollup", R_OK) == 0;
++	struct evlist *evlist = evlist__new();
++	struct parse_events_error err;
++	struct perf_cpu_map *cpus = NULL;
++	struct perf_thread_map *threads = NULL, *sys_threads = NULL;
++	struct evsel *evsel;
++	u64 pid_rss = 0, pid_pss = 0, pid_uss = 0, pid_size = 0, pid_text = 0, pid_data = 0;
++	u64 sys_size = 0;
++	const char *events = has_smaps_rollup ?
++		"{memory_uss,memory_pss,memory_rss,memory_size,memory_text,memory_data}" :
++		"{memory_rss,memory_size,memory_text,memory_data}";
++	int ret = TEST_FAIL;
++
++	if (!evlist)
++		return TEST_FAIL;
++
++	parse_events_error__init(&err);
++	if (parse_events(evlist, events, &err)) {
++		parse_events_error__exit(&err);
++		evlist__put(evlist);
++		return TEST_FAIL;
++	}
++	parse_events_error__exit(&err);
++
++	cpus = perf_cpu_map__new_int(0);
++	threads = thread_map__new_by_tid(getpid());
++	if (!cpus || !threads)
++		goto out;
++	perf_evlist__set_maps(evlist__core(evlist), cpus, threads);
++	if (evlist__alloc_stats(NULL, evlist, /*alloc_raw=*/true) < 0)
++		goto out;
++
++	evlist__for_each_entry(evlist, evsel) {
++		evsel->core.attr.read_format |= PERF_FORMAT_ID | PERF_FORMAT_GROUP;
++		if (evsel__open(evsel, cpus, threads) < 0) {
++			pr_debug("Failed to open %s per-process\n",
++				 evsel__name(evsel));
++			goto out;
++		}
++	}
++
++	/*
++	 * Verify counter-group reads pre-load compatible siblings from each
++	 * procfs source (smaps_rollup and statm) without cross-loading them.
++	 */
++	for (int round = 0; round < 2; round++) {
++		evlist__for_each_entry(evlist, evsel) {
++			enum tool_pmu_event ev = evsel__tool_event(evsel);
++			bool expect_loaded = (ev != TOOL_PMU__EVENT_MEMORY_USS &&
++					      ev != TOOL_PMU__EVENT_MEMORY_RSS);
++			struct perf_counts_values *count;
++
++			if (perf_counts__is_loaded(evsel->counts, 0, 0) != expect_loaded) {
++				pr_debug("Unexpected loaded state for %s: got %d, expected %d\n",
++					 evsel__name(evsel),
++					 perf_counts__is_loaded(evsel->counts, 0, 0),
++					 expect_loaded);
++				goto out;
++			}
++			if (!expect_loaded && evsel__read_counter(evsel, 0, 0) < 0) {
++				pr_debug("Failed to read %s per-process\n", evsel__name(evsel));
++				goto out;
++			}
++			perf_counts__set_loaded(evsel->counts, 0, 0, false);
++			count = perf_counts(evsel->counts, 0, 0);
++			if (ev == TOOL_PMU__EVENT_MEMORY_RSS)
++				pid_rss = count->val;
++			else if (ev == TOOL_PMU__EVENT_MEMORY_PSS)
++				pid_pss = count->val;
++			else if (ev == TOOL_PMU__EVENT_MEMORY_USS)
++				pid_uss = count->val;
++			else if (ev == TOOL_PMU__EVENT_MEMORY_SIZE)
++				pid_size = count->val;
++			else if (ev == TOOL_PMU__EVENT_MEMORY_TEXT)
++				pid_text = count->val;
++			else if (ev == TOOL_PMU__EVENT_MEMORY_DATA)
++				pid_data = count->val;
++			else
++				goto out;
++		}
++	}
++
++	/*
++	 * Verify reading a later sibling only pre-loads members after it and
++	 * never revisits or sets loaded on earlier group members.
++	 */
++	{
++		struct evsel *rss_evsel = NULL, *data_evsel = NULL;
++		u64 rss_run_before;
++
++		evlist__for_each_entry(evlist, evsel) {
++			if (evsel__tool_event(evsel) == TOOL_PMU__EVENT_MEMORY_RSS)
++				rss_evsel = evsel;
++			else if (evsel__tool_event(evsel) == TOOL_PMU__EVENT_MEMORY_DATA)
++				data_evsel = evsel;
++		}
++		if (!rss_evsel || !data_evsel)
++			goto out;
++		rss_run_before = perf_counts(rss_evsel->counts, 0, 0)->run;
++		if (evsel__read_counter(data_evsel, 0, 0) < 0 ||
++		    perf_counts__is_loaded(rss_evsel->counts, 0, 0) ||
++		    perf_counts(rss_evsel->counts, 0, 0)->run != rss_run_before) {
++			pr_debug("Reading later memory_data corrupted earlier memory_rss\n");
++			goto out;
++		}
++	}
++
++	/*
++	 * Verify interval --summary averages instantaneous memory gauges,
++	 * including multi-interval sums that wrap 64-bit arithmetic.
++	 */
++	evlist__for_each_entry(evlist, evsel) {
++		struct perf_counts_values *prev, *count;
++
++		if (evsel__tool_event(evsel) != TOOL_PMU__EVENT_MEMORY_RSS)
++			continue;
++		prev = perf_counts(evsel->prev_raw_counts, 0, 0);
++		prev->val = 600;
++		prev->run = 3;
++		prev->ena = 3;
++		evlist__copy_prev_raw_counts(evlist);
++		if (perf_counts(evsel->counts, 0, 0)->val != 200) {
++			pr_debug("Expected mean 200 for memory_rss summary, got %llu\n",
++				 (unsigned long long)perf_counts(evsel->counts, 0, 0)->val);
++			goto out;
++		}
++		evlist__reset_prev_raw_counts(evlist);
++
++		count = perf_counts(evsel->counts, 0, 0);
++		count->val = UINT64_MAX;
++		count->run = 1;
++		count->ena = 1;
++		evsel__compute_deltas(evsel, 0, 0, count);
++		if (count->val != UINT64_MAX)
++			goto out;
++
++		count->val = perf_counts(evsel->prev_raw_counts, 0, 0)->val + (UINT64_MAX - 2);
++		count->run = 2;
++		count->ena = 2;
++		evsel__compute_deltas(evsel, 0, 0, count);
++		if (count->val != UINT64_MAX - 2)
++			goto out;
++
++		evlist__copy_prev_raw_counts(evlist);
++		if (perf_counts(evsel->counts, 0, 0)->val != UINT64_MAX - 1) {
++			pr_debug("Expected overflow-free mean %llu, got %llu\n",
++				 (unsigned long long)(UINT64_MAX - 1),
++				 (unsigned long long)perf_counts(evsel->counts, 0, 0)->val);
++			goto out;
++		}
++	}
++	evlist__reset_prev_raw_counts(evlist);
++
++	evlist__for_each_entry(evlist, evsel)
++		evsel__close(evsel);
++
++	if (pid_rss == 0 || pid_size < pid_rss || pid_text == 0 || pid_data == 0 ||
++	    (has_smaps_rollup && (pid_pss == 0 || pid_uss > pid_pss))) {
++		pr_debug("Unexpected per-pid memory values: rss=%llu pss=%llu uss=%llu size=%llu text=%llu data=%llu\n",
++			 (unsigned long long)pid_rss, (unsigned long long)pid_pss,
++			 (unsigned long long)pid_uss, (unsigned long long)pid_size,
++			 (unsigned long long)pid_text, (unsigned long long)pid_data);
++		goto out;
++	}
++
++	/* Verify system-wide aggregation on memory_size. */
++	sys_threads = perf_thread_map__new_dummy();
++	if (!sys_threads)
++		goto out;
++
++	evlist__for_each_entry(evlist, evsel) {
++		if (evsel__tool_event(evsel) != TOOL_PMU__EVENT_MEMORY_SIZE)
++			continue;
++		evsel->pid_stat = false;
++		evsel->core.system_wide = true;
++		if (evsel__open(evsel, cpus, sys_threads) < 0)
++			goto out;
++		if (evsel__read_counter(evsel, 0, 0) < 0)
++			goto out;
++		sys_size = perf_counts(evsel->counts, 0, 0)->val;
++		evsel__close(evsel);
++	}
++
++	if (sys_size < pid_size) {
++		pr_debug("System-wide memory_size (%llu) < pid memory_size (%llu)\n",
++			 (unsigned long long)sys_size, (unsigned long long)pid_size);
++		goto out;
++	}
++
++	if (check_multithread_memory_dedup(cpus) != TEST_OK)
++		goto out;
++
++	if (check_missing_thread_memory(cpus) != TEST_OK)
++		goto out;
++
++	if (check_zombie_leader_memory(cpus, has_smaps_rollup) != TEST_OK)
++		goto out;
++
++	if (check_remove_dedup_thread_memory(cpus) != TEST_OK)
++		goto out;
++
++	if (check_disabled_memory(cpus) != TEST_OK)
++		goto out;
++
++	ret = TEST_OK;
++out:
++	evlist__for_each_entry(evlist, evsel)
++		evsel__close(evsel);
++	evlist__free_stats(evlist);
++	perf_thread_map__put(sys_threads);
++	perf_thread_map__put(threads);
++	perf_cpu_map__put(cpus);
++	evlist__put(evlist);
++	return ret;
++}
++
++static int test__tool_pmu_net_events(struct test_suite *test __maybe_unused,
++				     int subtest __maybe_unused)
++{
++	static const char snap1[] =
++		"Inter-|   Receive |  Transmit\n"
++		" face |bytes packets errs drop fifo frame compressed multicast|bytes packets...\n"
++		"    lo:    1000   10  0  0  0  0  0  0    2000   20  0  0  0  0  0   5\n"
++		"  if\xff:     200    2  0  0  0  0  0  0     400    4  0  0  0  0  0   1\n"
++		"  eth0:123456789012  100  0  0  0  0  0  0    3000   30  0  0  0  0  0   7\n";
++	static const char snap2[] =
++		"Inter-|   Receive |  Transmit\n"
++		" face |bytes packets errs drop fifo frame compressed multicast|bytes packets...\n"
++		"    lo:    1500   12  0  0  0  0  0  0    2250   20  0  0  0  0  0   8\n"
++		"  if\xff:     250    3  0  0  0  0  0  0     500    5  0  0  0  0  0   2\n"
++		"  eth0:123456789612  105  0  0  0  0  0  0    3750   30  0  0  0  0  0  11\n";
++	static const char snap3[] =
++		"Inter-|   Receive |  Transmit\n"
++		" face |bytes packets errs drop fifo frame compressed multicast|bytes packets...\n"
++		"    lo:    9999   99  0  0  0  0  0  0    9999   99  0  0  0  0  0  99\n"
++		"  if\xff:    9999   99  0  0  0  0  0  0    9999   99  0  0  0  0  0  99\n"
++		"  eth0:123456799999  999  0  0  0  0  0  0    9999   99  0  0  0  0  0  99\n";
++	/* Interface removal (eth0 gone) must not underflow interval reads. */
++	static const char snap4[] =
++		"Inter-|   Receive |  Transmit\n"
++		" face |bytes packets errs drop fifo frame compressed multicast|bytes packets...\n"
++		"    lo:   10100  100  0  0  0  0  0  0   10000  100  0  0  0  0  0  99\n"
++		"  if\xff:    9999   99  0  0  0  0  0  0    9999   99  0  0  0  0  0  99\n";
++	static const char snap5[] =
++		"Inter-|   Receive |  Transmit\n"
++		" face |bytes packets errs drop fifo frame compressed multicast|bytes packets...\n"
++		"    lo:   10350  105  0  0  0  0  0  0   10200  102  0  0  0  0  0  99\n"
++		"  if\xff:   10049  100  0  0  0  0  0  0   10050  101  0  0  0  0  0  99\n";
++	const char *events =
++		"{net_rx_bytes,net_rx_packets,net_tx_bytes,net_tx_compressed}";
++	char tmp_path[] = "/tmp/perf-tool-net-XXXXXX";
++	struct evlist *evlist = evlist__new();
++	struct parse_events_error err;
++	struct perf_cpu_map *cpus = NULL;
++	struct perf_thread_map *pid_threads = NULL, *sys_threads = NULL;
++	struct evsel *evsel, *leader;
++	int ret = TEST_FAIL, tmp_fd = -1;
++
++	if (!evlist)
++		return TEST_FAIL;
++
++	parse_events_error__init(&err);
++	if (parse_events(evlist, events, &err)) {
++		parse_events_error__exit(&err);
++		evlist__put(evlist);
++		return TEST_FAIL;
++	}
++	parse_events_error__exit(&err);
++
++	cpus = perf_cpu_map__new_int(0);
++	pid_threads = thread_map__new_by_tid(getpid());
++	sys_threads = perf_thread_map__new_dummy();
++	if (!cpus || !pid_threads || !sys_threads)
++		goto out;
++
++	/* Per-process open must fail with EINVAL. */
++	if (evlist__nr_entries(evlist) < 4)
++		goto out;
++	leader = evlist__first(evlist);
++	errno = 0;
++	if (evsel__open(leader, cpus, pid_threads) != -EINVAL || errno != EINVAL) {
++		pr_debug("Expected -EINVAL opening net_rx_bytes per-process\n");
++		goto out;
++	}
++
++	if (access("/proc/net/dev", R_OK) != 0) {
++		ret = TEST_SKIP;
++		goto out;
++	}
++
++	tmp_fd = mkstemp(tmp_path);
++	if (tmp_fd < 0)
++		goto out;
++	unlink(tmp_path);
++
++	if (write_temp_file(tmp_fd, snap1) < 0)
++		goto out;
++
++	evlist__for_each_entry(evlist, evsel) {
++		perf_cpu_map__put(evsel->core.pmu_cpus);
++		evsel->core.pmu_cpus = perf_cpu_map__get(cpus);
++	}
++	evlist__core(evlist)->has_user_cpus = true;
++	perf_evlist__set_maps(evlist__core(evlist), cpus, sys_threads);
++	leader->core.attr.disabled = 1;
++	evlist__for_each_entry(evlist, evsel) {
++		int fd;
++
++		evsel->supported = true;
++		evsel->core.system_wide = true;
++		evsel->core.attr.read_format |= PERF_FORMAT_ID | PERF_FORMAT_GROUP;
++		if (evsel__alloc_counts(evsel) < 0)
++			goto out;
++		if (evsel__open(evsel, cpus, sys_threads) < 0 || !evsel->disabled)
++			goto out;
++		fd = *(int *)xyarray__entry(evsel->core.fd, 0, 0);
++		if (fd < 0 || dup2(tmp_fd, fd) < 0)
++			goto out;
++
++		/* Reading while initially disabled must return 0. */
++		if (evsel__read_counter(evsel, 0, 0) < 0 ||
++		    perf_counts(evsel->counts, 0, 0)->val != 0)
++			goto out;
++	}
++
++	evlist__enable(evlist);
++
++	if (write_temp_file(tmp_fd, snap2) < 0)
++		goto out;
++
++	evlist__disable(evlist);
++
++	/* Traffic occurring while disabled must not change accumulated counts. */
++	if (write_temp_file(tmp_fd, snap3) < 0)
++		goto out;
++
++	evlist__for_each_entry(evlist, evsel) {
++		enum tool_pmu_event ev = evsel__tool_event(evsel);
++		u64 got, expected;
++
++		if (evsel__read_counter(evsel, 0, 0) < 0)
++			goto out;
++		got = perf_counts(evsel->counts, 0, 0)->val;
++		if (ev == TOOL_PMU__EVENT_NET_RX_BYTES)
++			expected = 1150;
++		else if (ev == TOOL_PMU__EVENT_NET_RX_PACKETS)
++			expected = 8;
++		else if (ev == TOOL_PMU__EVENT_NET_TX_BYTES)
++			expected = 1100;
++		else if (ev == TOOL_PMU__EVENT_NET_TX_COMPRESSED)
++			expected = 8;
++		else
++			goto out;
++		if (got != expected) {
++			pr_debug("Mismatch for %s: got %llu, expected %llu\n",
++				 evsel__name(evsel), (unsigned long long)got,
++				 (unsigned long long)expected);
++			goto out;
++		}
++	}
++
++	/*
++	 * Re-enable the group on snap3, then drop eth0 in snap4 and advance
++	 * remaining interfaces in snap5; reading the leader must pre-load all
++	 * siblings monotonically without 64-bit underflow.
++	 */
++	evlist__enable(evlist);
++
++	if (write_temp_file(tmp_fd, snap4) < 0 ||
++	    evsel__read_counter(leader, 0, 0) < 0)
++		goto out;
++
++	evlist__for_each_entry(evlist, evsel) {
++		enum tool_pmu_event ev = evsel__tool_event(evsel);
++		u64 got;
++
++		if (evsel != leader && !perf_counts__is_loaded(evsel->counts, 0, 0)) {
++			pr_debug("Expected %s to be pre-loaded by group read\n",
++				 evsel__name(evsel));
++			goto out;
++		}
++		perf_counts__set_loaded(evsel->counts, 0, 0, false);
++		got = perf_counts(evsel->counts, 0, 0)->val;
++		if ((ev == TOOL_PMU__EVENT_NET_RX_BYTES && got != 1150) ||
++		    (ev == TOOL_PMU__EVENT_NET_TX_BYTES && got != 1100)) {
++			pr_debug("Unexpected count after interface removal for %s: %llu\n",
++				 evsel__name(evsel), (unsigned long long)got);
++			goto out;
++		}
++	}
++
++	if (write_temp_file(tmp_fd, snap5) < 0 ||
++	    evsel__read_counter(leader, 0, 0) < 0)
++		goto out;
++
++	evlist__for_each_entry(evlist, evsel) {
++		enum tool_pmu_event ev = evsel__tool_event(evsel);
++		u64 got;
++
++		if (evsel != leader && !perf_counts__is_loaded(evsel->counts, 0, 0)) {
++			pr_debug("Expected %s to be pre-loaded by group read\n",
++				 evsel__name(evsel));
++			goto out;
++		}
++		perf_counts__set_loaded(evsel->counts, 0, 0, false);
++		got = perf_counts(evsel->counts, 0, 0)->val;
++		if ((ev == TOOL_PMU__EVENT_NET_RX_BYTES && got != 1450) ||
++		    (ev == TOOL_PMU__EVENT_NET_TX_BYTES && got != 1351)) {
++			pr_debug("Unexpected count after post-removal traffic for %s: %llu\n",
++				 evsel__name(evsel), (unsigned long long)got);
++			goto out;
++		}
++	}
++
++	/*
++	 * Verify reading a later sibling only pre-loads subsequent siblings
++	 * and does not set loaded on earlier siblings.
++	 */
++	{
++		struct evsel *tx_bytes = NULL, *tx_comp = NULL;
++
++		evlist__for_each_entry(evlist, evsel) {
++			if (evsel__tool_event(evsel) == TOOL_PMU__EVENT_NET_TX_BYTES)
++				tx_bytes = evsel;
++			else if (evsel__tool_event(evsel) == TOOL_PMU__EVENT_NET_TX_COMPRESSED)
++				tx_comp = evsel;
++		}
++		if (!tx_bytes || !tx_comp || evsel__read_counter(tx_bytes, 0, 0) < 0 ||
++		    perf_counts__is_loaded(leader->counts, 0, 0) ||
++		    !perf_counts__is_loaded(tx_comp->counts, 0, 0)) {
++			pr_debug("Unexpected net group forward-only pre-load state\n");
++			goto out;
++		}
++		perf_counts__set_loaded(tx_comp->counts, 0, 0, false);
++	}
++
++	ret = TEST_OK;
++out:
++	if (tmp_fd >= 0)
++		close(tmp_fd);
++	evlist__for_each_entry(evlist, evsel)
++		evsel__close(evsel);
++	perf_thread_map__put(sys_threads);
++	perf_thread_map__put(pid_threads);
++	perf_cpu_map__put(cpus);
++	evlist__put(evlist);
++	return ret;
++}
++
++static int test__tool_pmu_schedstat_events(struct test_suite *test __maybe_unused,
++					   int subtest __maybe_unused)
++{
++	static const char snap1[] =
++		"version 17\n"
++		"timestamp 4295733968\n"
++		"cpu0 4294967294 0 100 50 80 40 1000000 200000 300\n"
++		"domain0 SMT 0000003 0 0 0\n"
++		"cpu1 20 0 200 60 90 45 5000000 400000 700\n";
++	static const char snap2[] =
++		"version 17\n"
++		"timestamp 4295734068\n"
++		"cpu\n"
++		"cpu99 1 0\x20\n"
++		"cpu0 5 0 110 55 85 42 1250000 210000 315\n"
++		"domain0 SMT 0000003 0 0 0\n"
++		"cpu1 20 0 220 70 95 48 5750000 420000 725\n";
++	static const char snap3[] =
++		"version 17\n"
++		"timestamp 4295734168\n"
++		"cpu0 1000 0 110 55 85 42 1250000 210000 315\n"
++		"cpu1 20 0 220 70 95 48 5750000 420000 725\n";
++	static const char snap4[] =
++		"version 17\n"
++		"timestamp 4295734268\n"
++		"cpu0 4294967000 0 110 55 85 42 1250000 210000 315\n"
++		"cpu1 30 0 220 70 95 48 5750000 420000 725\n";
++	static const char snap5[] =
++		"version 17\n"
++		"timestamp 4295734368\n"
++		"cpu0 5000 0 110 55 85 42 1250000 210000 315\n"
++		"cpu1 35 0 220 70 95 48 5750000 420000 725\n";
++	static const char snap6_offline[] =
++		"version 17\n"
++		"timestamp 4295734468\n"
++		"cpu0 5010 0 110 55 85 42 1250000 210000 315\n";
++	static const char snap7_reonline[] =
++		"version 17\n"
++		"timestamp 4295734568\n"
++		"cpu0 5015 0 110 55 85 42 1250000 210000 315\n"
++		"cpu1 50 0 220 70 95 48 5750000 420000 725\n";
++	static const char snap8_after_reonline[] =
++		"version 17\n"
++		"timestamp 4295734668\n"
++		"cpu0 5015 0 110 55 85 42 1250000 210000 315\n"
++		"cpu1 62 0 220 70 95 48 5750000 420000 725\n";
++	static const char snap_bad_ver[] =
++		"version 99\n"
++		"timestamp 4295734768\n"
++		"cpu0 5020 0 110 55 85 42 1250000 210000 315\n";
++	char tmp_path[] = "/tmp/perf-tool-sched-XXXXXX";
++	struct evlist *evlist = evlist__new();
++	struct parse_events_error err;
++	struct perf_cpu_map *cpus = NULL;
++	struct perf_thread_map *pid_threads = NULL, *sys_threads = NULL;
++	struct evsel *evsel, *leader;
++	const char *events =
++		"{schedstat_yield,schedstat_yield,schedstat_runtime,schedstat_timeslices}";
++	int ret = TEST_FAIL, tmp_fd = -1;
++
++	if (!evlist)
++		return TEST_FAIL;
++
++	parse_events_error__init(&err);
++	if (parse_events(evlist, events, &err)) {
++		parse_events_error__exit(&err);
++		evlist__put(evlist);
++		return TEST_FAIL;
++	}
++	parse_events_error__exit(&err);
++
++	cpus = perf_cpu_map__new("0,1");
++	pid_threads = thread_map__new_by_tid(getpid());
++	sys_threads = perf_thread_map__new_dummy();
++	if (!cpus || !pid_threads || !sys_threads)
++		goto out;
++
++	/* Per-process open must fail with EINVAL. */
++	if (evlist__nr_entries(evlist) < 4)
++		goto out;
++	leader = evlist__first(evlist);
++	errno = 0;
++	if (evsel__open(leader, cpus, pid_threads) != -EINVAL || errno != EINVAL) {
++		pr_debug("Expected -EINVAL opening schedstat_yield per-process\n");
++		goto out;
++	}
++
++	if (access("/proc/schedstat", R_OK) != 0) {
++		ret = TEST_SKIP;
++		goto out;
++	}
++
++	tmp_fd = mkstemp(tmp_path);
++	if (tmp_fd < 0)
++		goto out;
++	unlink(tmp_path);
++
++	if (write_temp_file(tmp_fd, snap1) < 0)
++		goto out;
++
++	evlist__for_each_entry(evlist, evsel) {
++		perf_cpu_map__put(evsel->core.pmu_cpus);
++		evsel->core.pmu_cpus = perf_cpu_map__get(cpus);
++	}
++	evlist__core(evlist)->has_user_cpus = true;
++	perf_evlist__set_maps(evlist__core(evlist), cpus, sys_threads);
++	leader->core.attr.disabled = 1;
++	evlist__for_each_entry(evlist, evsel) {
++		int fd;
++
++		evsel->supported = true;
++		evsel->core.system_wide = true;
++		evsel->core.attr.read_format |= PERF_FORMAT_ID | PERF_FORMAT_GROUP;
++		if (evsel__alloc_counts(evsel) < 0)
++			goto out;
++		if (evsel__open(evsel, cpus, sys_threads) < 0 || !evsel->disabled)
++			goto out;
++		fd = *(int *)xyarray__entry(evsel->core.fd, 0, 0);
++		if (fd < 0 || dup2(tmp_fd, fd) < 0)
++			goto out;
++		if (*(int *)xyarray__entry(evsel->core.fd, 1, 0) != -1)
++			goto out;
++	}
++
++	evlist__enable(evlist);
++
++	if (write_temp_file(tmp_fd, snap2) < 0)
++		goto out;
++
++	evlist__disable(evlist);
++
++	evlist__for_each_entry(evlist, evsel) {
++		enum tool_pmu_event ev = evsel__tool_event(evsel);
++		u64 c0, c1, exp0, exp1;
++
++		if (evsel__read_counter(evsel, 0, 0) < 0 ||
++		    evsel__read_counter(evsel, 1, 0) < 0)
++			goto out;
++		c0 = perf_counts(evsel->counts, 0, 0)->val;
++		c1 = perf_counts(evsel->counts, 1, 0)->val;
++		if (ev == TOOL_PMU__EVENT_SCHEDSTAT_YIELD) {
++			exp0 = 7;
++			exp1 = 0;
++		} else if (ev == TOOL_PMU__EVENT_SCHEDSTAT_RUNTIME) {
++			exp0 = 250000;
++			exp1 = 750000;
++		} else if (ev == TOOL_PMU__EVENT_SCHEDSTAT_TIMESLICES) {
++			exp0 = 15;
++			exp1 = 25;
++		} else {
++			goto out;
++		}
++		if (c0 != exp0 || c1 != exp1) {
++			pr_debug("Mismatch for %s: got (%llu, %llu), expected (%llu, %llu)\n",
++				 evsel__name(evsel),
++				 (unsigned long long)c0, (unsigned long long)c1,
++				 (unsigned long long)exp0, (unsigned long long)exp1);
++			goto out;
++		}
++	}
++
++	/*
++	 * Verify multi-interval 32-bit wraparound past 2^32 stays monotonic,
++	 * reading CPU 0 of the leader pre-loads CPU 1 and all group siblings,
++	 * CPU hot-unplug/re-online preserves counts without poisoning online
++	 * CPUs, and unsupported /proc/schedstat versions fail with -EINVAL.
++	 */
++	if (write_temp_file(tmp_fd, snap3) < 0)
++		goto out;
++	evlist__enable(evlist);
++
++	if (write_temp_file(tmp_fd, snap4) < 0 ||
++	    evsel__read_counter(leader, 0, 0) < 0)
++		goto out;
++	evlist__for_each_entry(evlist, evsel) {
++		if ((evsel != leader && !perf_counts__is_loaded(evsel->counts, 0, 0)) ||
++		    !perf_counts__is_loaded(evsel->counts, 1, 0)) {
++			pr_debug("Expected %s CPUs to be pre-loaded by group read\n",
++				 evsel__name(evsel));
++			goto out;
++		}
++		perf_counts__set_loaded(evsel->counts, 0, 0, false);
++		perf_counts__set_loaded(evsel->counts, 1, 0, false);
++	}
++	if (perf_counts(leader->counts, 0, 0)->val != 4294966007ULL ||
++	    perf_counts(leader->counts, 1, 0)->val != 10 ||
++	    perf_counts(evsel__next(leader)->counts, 0, 0)->val != 4294966007ULL ||
++	    perf_counts(evsel__next(leader)->counts, 1, 0)->val != 10) {
++		pr_debug("Unexpected pre-wrap schedstat_yield: (%llu, %llu)\n",
++			 (unsigned long long)perf_counts(leader->counts, 0, 0)->val,
++			 (unsigned long long)perf_counts(leader->counts, 1, 0)->val);
++		goto out;
++	}
++
++	if (write_temp_file(tmp_fd, snap5) < 0 ||
++	    evsel__read_counter(leader, 0, 0) < 0)
++		goto out;
++	evlist__for_each_entry(evlist, evsel) {
++		perf_counts__set_loaded(evsel->counts, 0, 0, false);
++		perf_counts__set_loaded(evsel->counts, 1, 0, false);
++	}
++	if (perf_counts(leader->counts, 0, 0)->val != 4294971303ULL ||
++	    perf_counts(leader->counts, 1, 0)->val != 15) {
++		pr_debug("Unexpected post-wrap schedstat_yield: (%llu, %llu)\n",
++			 (unsigned long long)perf_counts(leader->counts, 0, 0)->val,
++			 (unsigned long long)perf_counts(leader->counts, 1, 0)->val);
++		goto out;
++	}
++
++	if (write_temp_file(tmp_fd, snap6_offline) < 0 ||
++	    evsel__read_counter(leader, 0, 0) < 0)
++		goto out;
++	evlist__for_each_entry(evlist, evsel) {
++		perf_counts__set_loaded(evsel->counts, 0, 0, false);
++		perf_counts__set_loaded(evsel->counts, 1, 0, false);
++	}
++	if (perf_counts(leader->counts, 0, 0)->val != 4294971313ULL ||
++	    perf_counts(leader->counts, 1, 0)->val != 15) {
++		pr_debug("Unexpected hot-unplug schedstat_yield: (%llu, %llu)\n",
++			 (unsigned long long)perf_counts(leader->counts, 0, 0)->val,
++			 (unsigned long long)perf_counts(leader->counts, 1, 0)->val);
++		goto out;
++	}
++
++	if (write_temp_file(tmp_fd, snap7_reonline) < 0 ||
++	    evsel__read_counter(leader, 0, 0) < 0)
++		goto out;
++	evlist__for_each_entry(evlist, evsel) {
++		perf_counts__set_loaded(evsel->counts, 0, 0, false);
++		perf_counts__set_loaded(evsel->counts, 1, 0, false);
++	}
++	if (perf_counts(leader->counts, 0, 0)->val != 4294971318ULL ||
++	    perf_counts(leader->counts, 1, 0)->val != 15) {
++		pr_debug("Unexpected re-online schedstat_yield: (%llu, %llu)\n",
++			 (unsigned long long)perf_counts(leader->counts, 0, 0)->val,
++			 (unsigned long long)perf_counts(leader->counts, 1, 0)->val);
++		goto out;
++	}
++
++	if (write_temp_file(tmp_fd, snap8_after_reonline) < 0 ||
++	    evsel__read_counter(leader, 1, 0) < 0 ||
++	    perf_counts(leader->counts, 1, 0)->val != 27) {
++		pr_debug("Unexpected post-reonline schedstat_yield cpu1: %llu\n",
++			 (unsigned long long)perf_counts(leader->counts, 1, 0)->val);
++		goto out;
++	}
++	evlist__for_each_entry(evlist, evsel) {
++		perf_counts__set_loaded(evsel->counts, 0, 0, false);
++		perf_counts__set_loaded(evsel->counts, 1, 0, false);
++	}
++
++	/* Reading a later sibling must not set loaded on earlier siblings. */
++	{
++		struct evsel *runtime_ev = NULL, *ts_ev = NULL;
++
++		evlist__for_each_entry(evlist, evsel) {
++			if (evsel__tool_event(evsel) == TOOL_PMU__EVENT_SCHEDSTAT_RUNTIME)
++				runtime_ev = evsel;
++			else if (evsel__tool_event(evsel) == TOOL_PMU__EVENT_SCHEDSTAT_TIMESLICES)
++				ts_ev = evsel;
++		}
++		if (!runtime_ev || !ts_ev || evsel__read_counter(runtime_ev, 0, 0) < 0 ||
++		    perf_counts__is_loaded(leader->counts, 0, 0) ||
++		    perf_counts__is_loaded(leader->counts, 1, 0) ||
++		    !perf_counts__is_loaded(ts_ev->counts, 0, 0) ||
++		    !perf_counts__is_loaded(ts_ev->counts, 1, 0)) {
++			pr_debug("Unexpected schedstat group forward-only pre-load state\n");
++			goto out;
++		}
++		evlist__for_each_entry(evlist, evsel) {
++			perf_counts__set_loaded(evsel->counts, 0, 0, false);
++			perf_counts__set_loaded(evsel->counts, 1, 0, false);
++		}
++	}
++
++	if (write_temp_file(tmp_fd, snap_bad_ver) < 0 ||
++	    evsel__read_counter(leader, 0, 0) != -EINVAL) {
++		pr_debug("Expected -EINVAL for unsupported /proc/schedstat version\n");
++		goto out;
++	}
++
++	ret = TEST_OK;
++out:
++	if (tmp_fd >= 0)
++		close(tmp_fd);
++	evlist__for_each_entry(evlist, evsel)
++		evsel__close(evsel);
++	perf_thread_map__put(sys_threads);
++	perf_thread_map__put(pid_threads);
++	perf_cpu_map__put(cpus);
++	evlist__put(evlist);
++	return ret;
++}
++
++static int run_mixed_group_case(const char *group_str, const char *cpu_list,
++				int c0, int c1, int net_fd, int sched_fd)
++{
++	static const char net_snap1[] =
++		"Inter-|   Receive |  Transmit\n"
++		" face |bytes packets errs drop fifo frame compressed multicast|bytes packets...\n"
++		"    lo:    1000   10  0  0  0  0  0  0    2000   20  0  0  0  0  0   0\n";
++	static const char net_snap2[] =
++		"Inter-|   Receive |  Transmit\n"
++		" face |bytes packets errs drop fifo frame compressed multicast|bytes packets...\n"
++		"    lo:    1600   15  0  0  0  0  0  0    2000   20  0  0  0  0  0   0\n";
++	struct target target = {
++		.system_wide = true,
++		.cpu_list = cpu_list,
++	};
++	struct evlist *evlist = evlist__new();
++	struct parse_events_error err;
++	struct evsel *evsel, *net_evsel = NULL, *sched_evsel = NULL;
++	char sched_snap1[256], sched_snap2[256];
++	int ret = TEST_FAIL;
++
++	if (!evlist)
++		return TEST_FAIL;
++
++	snprintf(sched_snap1, sizeof(sched_snap1),
++		 "version 17\ncpu%d 10 0 0 0 0 0 0 0 0\ncpu%d 20 0 0 0 0 0 0 0 0\n",
++		 c0, c1);
++	snprintf(sched_snap2, sizeof(sched_snap2),
++		 "version 17\ncpu%d 13 0 0 0 0 0 0 0 0\ncpu%d 27 0 0 0 0 0 0 0 0\n",
++		 c0, c1);
++
++	parse_events_error__init(&err);
++	if (parse_events(evlist, group_str, &err)) {
++		parse_events_error__exit(&err);
++		goto out;
++	}
++	parse_events_error__exit(&err);
++
++	if (evlist__create_maps(evlist, &target) < 0)
++		goto out;
++
++	if (write_temp_file(net_fd, net_snap1) < 0 ||
++	    write_temp_file(sched_fd, sched_snap1) < 0)
++		goto out;
++
++	evlist__for_each_entry(evlist, evsel) {
++		enum tool_pmu_event ev = evsel__tool_event(evsel);
++
++		evsel->supported = true;
++		evsel->core.system_wide = true;
++		/* Only group leaders set attr.disabled = 1 in perf stat/evsel__config. */
++		if (evsel__is_group_leader(evsel))
++			evsel->core.attr.disabled = 1;
++		if (evsel__alloc_counts(evsel) < 0 ||
++		    evsel__open(evsel, evsel->core.cpus, evsel->core.threads) < 0)
++			goto out;
++		if (!evsel->disabled)
++			goto out;
++
++		if (ev == TOOL_PMU__EVENT_NET_RX_BYTES) {
++			int fd;
++
++			net_evsel = evsel;
++			if (perf_cpu_map__nr(evsel->core.cpus) != 1)
++				goto out;
++			fd = *(int *)xyarray__entry(evsel->core.fd, 0, 0);
++			if (fd < 0 || dup2(net_fd, fd) < 0)
++				goto out;
++		} else if (ev == TOOL_PMU__EVENT_SCHEDSTAT_YIELD) {
++			int fd;
++
++			sched_evsel = evsel;
++			if (perf_cpu_map__nr(evsel->core.cpus) != 2)
++				goto out;
++			fd = *(int *)xyarray__entry(evsel->core.fd, 0, 0);
++			if (fd < 0 || dup2(sched_fd, fd) < 0)
++				goto out;
++			if (*(int *)xyarray__entry(evsel->core.fd, 1, 0) != -1)
++				goto out;
++		} else {
++			goto out;
++		}
++	}
++
++	if (!net_evsel || !sched_evsel)
++		goto out;
++
++	/* Both leader and member must read 0 while the group is still disabled. */
++	if (evsel__read_counter(net_evsel, 0, 0) < 0 ||
++	    evsel__read_counter(sched_evsel, 0, 0) < 0 ||
++	    evsel__read_counter(sched_evsel, 1, 0) < 0 ||
++	    perf_counts(net_evsel->counts, 0, 0)->val != 0 ||
++	    perf_counts(sched_evsel->counts, 0, 0)->val != 0 ||
++	    perf_counts(sched_evsel->counts, 1, 0)->val != 0)
++		goto out;
++
++	evlist__enable(evlist);
++
++	if (write_temp_file(net_fd, net_snap2) < 0 ||
++	    write_temp_file(sched_fd, sched_snap2) < 0)
++		goto out;
++
++	evlist__disable(evlist);
++
++	if (evsel__read_counter(net_evsel, 0, 0) < 0 ||
++	    evsel__read_counter(sched_evsel, 0, 0) < 0 ||
++	    evsel__read_counter(sched_evsel, 1, 0) < 0)
++		goto out;
++
++	if (perf_counts(net_evsel->counts, 0, 0)->val != 600 ||
++	    perf_counts(sched_evsel->counts, 0, 0)->val != 3 ||
++	    perf_counts(sched_evsel->counts, 1, 0)->val != 7) {
++		pr_debug("Unexpected mixed group counts for %s: net=%llu sched=(%llu, %llu)\n",
++			 group_str,
++			 (unsigned long long)perf_counts(net_evsel->counts, 0, 0)->val,
++			 (unsigned long long)perf_counts(sched_evsel->counts, 0, 0)->val,
++			 (unsigned long long)perf_counts(sched_evsel->counts, 1, 0)->val);
++		goto out;
++	}
++
++	ret = TEST_OK;
++out:
++	evlist__for_each_entry(evlist, evsel)
++		evsel__close(evsel);
++	evlist__put(evlist);
++	return ret;
++}
++
++static int run_partial_overlap_group_case(const char *cpu_list, int c0, int c1,
++					  int leader_cpu)
++{
++	char sched_path[] = "/tmp/perf-tool-grp-partial-XXXXXX";
++	struct target target = {
++		.system_wide = true,
++		.cpu_list = cpu_list,
++	};
++	struct evlist *evlist = evlist__new();
++	struct parse_events_error err;
++	struct evsel *evsel, *leader_evsel = NULL, *member_evsel = NULL;
++	char sched_snap1[256], sched_snap2[256];
++	int sched_fd = -1, ret = TEST_FAIL;
++	u64 exp_leader = leader_cpu == c0 ? 3 : 7;
++
++	if (!evlist)
++		return TEST_FAIL;
++
++	sched_fd = mkstemp(sched_path);
++	if (sched_fd < 0)
++		goto out;
++	unlink(sched_path);
++
++	snprintf(sched_snap1, sizeof(sched_snap1),
++		 "version 17\n"
++		 "cpu%d 10 0 0 0 0 0 1000 0 0\n"
++		 "cpu%d 20 0 0 0 0 0 2000 0 0\n",
++		 c0, c1);
++	snprintf(sched_snap2, sizeof(sched_snap2),
++		 "version 17\n"
++		 "cpu%d 13 0 0 0 0 0 1400 0 0\n"
++		 "cpu%d 27 0 0 0 0 0 2900 0 0\n",
++		 c0, c1);
++
++	parse_events_error__init(&err);
++	if (parse_events(evlist, "{schedstat_yield,schedstat_runtime}", &err)) {
++		parse_events_error__exit(&err);
++		goto out;
++	}
++	parse_events_error__exit(&err);
++
++	if (evlist__create_maps(evlist, &target) < 0)
++		goto out;
++
++	if (write_temp_file(sched_fd, sched_snap1) < 0)
++		goto out;
++
++	evlist__for_each_entry(evlist, evsel) {
++		enum tool_pmu_event ev = evsel__tool_event(evsel);
++		int fd;
++
++		evsel->supported = true;
++		evsel->core.system_wide = true;
++		if (evsel__is_group_leader(evsel)) {
++			struct perf_cpu_map *subset = perf_cpu_map__new_int(leader_cpu);
++
++			if (!subset)
++				goto out;
++			perf_cpu_map__put(evsel->core.cpus);
++			evsel->core.cpus = subset;
++			evsel->core.attr.disabled = 1;
++			leader_evsel = evsel;
++		} else {
++			member_evsel = evsel;
++		}
++		if (evsel__alloc_counts(evsel) < 0 ||
++		    evsel__open(evsel, evsel->core.cpus, evsel->core.threads) < 0)
++			goto out;
++		if (!evsel->disabled)
++			goto out;
++		if (ev != TOOL_PMU__EVENT_SCHEDSTAT_YIELD &&
++		    ev != TOOL_PMU__EVENT_SCHEDSTAT_RUNTIME)
++			goto out;
++		fd = *(int *)xyarray__entry(evsel->core.fd, 0, 0);
++		if (fd < 0 || dup2(sched_fd, fd) < 0)
++			goto out;
++	}
++
++	if (!leader_evsel || !member_evsel)
++		goto out;
++
++	evlist__enable(evlist);
++
++	if (write_temp_file(sched_fd, sched_snap2) < 0)
++		goto out;
++
++	evlist__disable(evlist);
++
++	if (evsel__read_counter(leader_evsel, 0, 0) < 0 ||
++	    evsel__read_counter(member_evsel, 0, 0) < 0 ||
++	    evsel__read_counter(member_evsel, 1, 0) < 0)
++		goto out;
++
++	if (perf_counts(leader_evsel->counts, 0, 0)->val != exp_leader ||
++	    perf_counts(member_evsel->counts, 0, 0)->val != 400 ||
++	    perf_counts(member_evsel->counts, 1, 0)->val != 900) {
++		pr_debug("Unexpected partial-overlap counts (leader_cpu=%d): leader=%llu member=(%llu, %llu)\n",
++			 leader_cpu,
++			 (unsigned long long)perf_counts(leader_evsel->counts, 0, 0)->val,
++			 (unsigned long long)perf_counts(member_evsel->counts, 0, 0)->val,
++			 (unsigned long long)perf_counts(member_evsel->counts, 1, 0)->val);
++		goto out;
++	}
++
++	ret = TEST_OK;
++out:
++	if (sched_fd >= 0)
++		close(sched_fd);
++	evlist__for_each_entry(evlist, evsel)
++		evsel__close(evsel);
++	evlist__put(evlist);
++	return ret;
++}
++
++static int run_orphaned_tool_member_case(const char *cpu_list, int net_fd)
++{
++	static const char net_snap1[] =
++		"Inter-|   Receive |  Transmit\n"
++		" face |bytes packets errs drop fifo frame compressed multicast|bytes packets...\n"
++		"    lo:    1000   10  0  0  0  0  0  0    2000   20  0  0  0  0  0   0\n";
++	static const char net_snap2[] =
++		"Inter-|   Receive |  Transmit\n"
++		" face |bytes packets errs drop fifo frame compressed multicast|bytes packets...\n"
++		"    lo:    1600   15  0  0  0  0  0  0    2000   20  0  0  0  0  0   0\n";
++	struct target target = {
++		.system_wide = true,
++		.cpu_list = cpu_list,
++	};
++	struct evlist *evlist = evlist__new();
++	struct parse_events_error err;
++	struct evsel *evsel, *net_evsel = NULL;
++	int ret = TEST_FAIL;
++
++	if (!evlist)
++		return TEST_FAIL;
++
++	parse_events_error__init(&err);
++	if (parse_events(evlist, "{schedstat_yield,net_rx_bytes}", &err)) {
++		parse_events_error__exit(&err);
++		goto out;
++	}
++	parse_events_error__exit(&err);
++
++	if (evlist__create_maps(evlist, &target) < 0)
++		goto out;
++
++	if (write_temp_file(net_fd, net_snap1) < 0)
++		goto out;
++
++	evlist__for_each_entry(evlist, evsel) {
++		if (evsel__is_group_leader(evsel)) {
++			/* Simulate a leader that failed to open (core.fd == NULL). */
++			evsel->core.attr.disabled = 1;
++			evsel->supported = false;
++			continue;
++		}
++		net_evsel = evsel;
++		evsel->supported = true;
++		evsel->core.system_wide = true;
++		if (evsel__alloc_counts(evsel) < 0 ||
++		    evsel__open(evsel, evsel->core.cpus, evsel->core.threads) < 0)
++			goto out;
++		if (!evsel->disabled)
++			goto out;
++		if (dup2(net_fd, *(int *)xyarray__entry(evsel->core.fd, 0, 0)) < 0)
++			goto out;
++	}
++
++	if (!net_evsel)
++		goto out;
++
++	evlist__enable(evlist);
++	if (net_evsel->disabled)
++		goto out;
++
++	if (write_temp_file(net_fd, net_snap2) < 0)
++		goto out;
++
++	evlist__disable(evlist);
++	if (!net_evsel->disabled)
++		goto out;
++
++	if (evsel__read_counter(net_evsel, 0, 0) < 0 ||
++	    perf_counts(net_evsel->counts, 0, 0)->val != 600) {
++		pr_debug("Unexpected orphaned tool member count: %llu\n",
++			 (unsigned long long)perf_counts(net_evsel->counts, 0, 0)->val);
++		goto out;
++	}
++
++	ret = TEST_OK;
++out:
++	evlist__for_each_entry(evlist, evsel)
++		evsel__close(evsel);
++	evlist__put(evlist);
++	return ret;
++}
++
++/*
++ * Verify grouping memory_*, net_*, or schedstat_* with duration_time does not
++ * confuse struct evsel's anonymous tool-event union across enable/disable/read.
++ */
++static int run_duration_time_group_case(const char *group_str, const char *cpu_list)
++{
++	struct target target = {
++		.system_wide = true,
++		.cpu_list = cpu_list,
++	};
++	struct evlist *evlist = evlist__new();
++	struct parse_events_error err;
++	struct evsel *evsel, *leader;
++	int ret = TEST_FAIL;
++
++	if (!evlist)
++		return TEST_FAIL;
++
++	parse_events_error__init(&err);
++	if (parse_events(evlist, group_str, &err)) {
++		parse_events_error__exit(&err);
++		goto out;
++	}
++	parse_events_error__exit(&err);
++
++	if (evlist__create_maps(evlist, &target) < 0)
++		goto out;
++
++	if (evlist__empty(evlist))
++		goto out;
++	leader = evlist__first(evlist);
++	leader->core.attr.disabled = 1;
++	evlist__for_each_entry(evlist, evsel) {
++		evsel->supported = true;
++		evsel->core.system_wide = true;
++		evsel->core.attr.read_format |= PERF_FORMAT_ID | PERF_FORMAT_GROUP;
++		if (evsel__alloc_counts(evsel) < 0 ||
++		    evsel__open(evsel, evsel->core.cpus, evsel->core.threads) < 0)
++			goto out;
++	}
++
++	evlist__enable(evlist);
++	evlist__for_each_entry(evlist, evsel) {
++		if (evsel__read_counter(evsel, 0, 0) < 0)
++			goto out;
++		perf_counts__set_loaded(evsel->counts, 0, 0, false);
++	}
++	evlist__disable(evlist);
++	evlist__for_each_entry(evlist, evsel) {
++		if (evsel__read_counter(evsel, 0, 0) < 0)
++			goto out;
++	}
++	/* Re-enable after duration_time has non-zero accumulated_time. */
++	evlist__enable(evlist);
++	evlist__disable(evlist);
++
++	ret = TEST_OK;
++out:
++	evlist__for_each_entry(evlist, evsel)
++		evsel__close(evsel);
++	evlist__put(evlist);
++	return ret;
++}
++
++static int test__tool_pmu_mixed_group_events(struct test_suite *test __maybe_unused,
++					     int subtest __maybe_unused)
++{
++	char net_path[] = "/tmp/perf-tool-grp-net-XXXXXX";
++	char sched_path[] = "/tmp/perf-tool-grp-sched-XXXXXX";
++	struct perf_cpu_map *online = NULL;
++	char cpu_list[64];
++	int net_fd = -1, sched_fd = -1, c0, c1, ret = TEST_FAIL;
++
++	if (access("/proc/net/dev", R_OK) != 0 ||
++	    access("/proc/schedstat", R_OK) != 0)
++		return TEST_SKIP;
++
++	online = cpu_map__online();
++	if (!online || perf_cpu_map__nr(online) < 2) {
++		perf_cpu_map__put(online);
++		return TEST_SKIP;
++	}
++	c0 = perf_cpu_map__cpu(online, 0).cpu;
++	c1 = perf_cpu_map__cpu(online, 1).cpu;
++	perf_cpu_map__put(online);
++	snprintf(cpu_list, sizeof(cpu_list), "%d,%d", c0, c1);
++
++	net_fd = mkstemp(net_path);
++	if (net_fd < 0)
++		goto out;
++	unlink(net_path);
++
++	sched_fd = mkstemp(sched_path);
++	if (sched_fd < 0)
++		goto out;
++	unlink(sched_path);
++
++	if (run_mixed_group_case("{schedstat_yield,net_rx_bytes}",
++				 cpu_list, c0, c1, net_fd, sched_fd) != TEST_OK)
++		goto out;
++	if (run_mixed_group_case("{net_rx_bytes,schedstat_yield}",
++				 cpu_list, c0, c1, net_fd, sched_fd) != TEST_OK)
++		goto out;
++	if (run_partial_overlap_group_case(cpu_list, c0, c1, c0) != TEST_OK)
++		goto out;
++	if (run_partial_overlap_group_case(cpu_list, c0, c1, c1) != TEST_OK)
++		goto out;
++	if (run_orphaned_tool_member_case(cpu_list, net_fd) != TEST_OK)
++		goto out;
++	if (run_duration_time_group_case("{memory_rss,duration_time}", cpu_list) != TEST_OK)
++		goto out;
++	if (run_duration_time_group_case("{net_rx_bytes,duration_time}", cpu_list) != TEST_OK)
++		goto out;
++	if (run_duration_time_group_case("{schedstat_yield,duration_time}", cpu_list) != TEST_OK)
++		goto out;
++
++	ret = TEST_OK;
++out:
++	if (net_fd >= 0)
++		close(net_fd);
++	if (sched_fd >= 0)
++		close(sched_fd);
++	return ret;
++}
++
+ static struct test_case tests__tool_pmu[] = {
+ 	TEST_CASE("Parsing without PMU name", tool_pmu_without_pmu),
+ 	TEST_CASE("Parsing with PMU name", tool_pmu_with_pmu),
+ 	TEST_CASE("Incremental open error unwind boundary", tool_pmu_incremental_open_unwind),
++	TEST_CASE("Memory events", tool_pmu_memory_events),
++	TEST_CASE("Network events", tool_pmu_net_events),
++	TEST_CASE("Schedstat events", tool_pmu_schedstat_events),
++	TEST_CASE("Mixed CPU-map tool groups", tool_pmu_mixed_group_events),
+ 	{	.name = NULL, }
  };
-@@ -78,6 +86,7 @@ enum tool_pmu_event tool_pmu__str_to_event(const char *st=
-r);
- bool tool_pmu__skip_event(const char *name);
- int tool_pmu__num_skip_events(void);
- bool tool_pmu__is_memory_event(enum tool_pmu_event ev);
-+bool tool_pmu__is_sched_stat_event(enum tool_pmu_event ev);
-=20
- bool tool_pmu__read_event(enum tool_pmu_event ev,
- 			  struct evsel *evsel,
---=20
+ 
+-- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
