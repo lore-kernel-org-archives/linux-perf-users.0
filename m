@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457899;
-	b=16VYo88I//fyPN6InMqixKcPY7lgWFvSrTqSnraFoOAdIILKlthUPBUr3hMtjrx7EvU1
-	 lhDjkFU4EO/W4vKrYTXWjpMBFlb4Rk6gRZ77qi2MKEPh7c56DQOHSkqvNJXbv38TFWnw/
-	 Ycf5mJaijWWDgx4OLOhTjiB5kg+Uyovzq6aLAHCgXuv17YrxFk/iGYpptilG7rTs6L140
-	 VVd3ct7mpF9IfdSHyG4GBMOTIXcra1JQ5xF0SRy5PW6FEIJmpg2/cnnmpD/OqzZxeKWF9
-	 tdb/Ln+V3BEFGU1f8N63gqvy4aO9+M7Clt4y0wpCFFnK0x5E/2mO4+Bfj7904eBf+Ow==
+	t=1797458161;
+	b=tuK4ARTl5S5keqvpqmwgGnD2A/wbmq5BZ8qOPbxQI27aFoTxW7BlPTOCljm0sVfQ2CCA
+	 tQbQK6GOR5z3FPcuM0hXmbniymmC7pCyIt/2INybeSUkhoTPSjShTDEWic+4eVkEc8CMM
+	 t7l7nceUrU00f0kjimNjg+LnFCI+ciYIHxW0/icsje1TtdHXiwLMdQdf4fkgS8wPUSt2k
+	 H62PJEqah/8J+lbPNGhPOcFdSliAXe5C3o4E8xwwaOw/42BUfm8v74jiZVnqEynSMoJiv
+	 +J7eD8p77sWL9IhfGEJ9zlkl0kUmq+848pyPik3ktw+1QSDZ3SyvV4I9QRNtMwxW+ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457899;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797458161;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=CI/wNvX8lmXWkNcgnRt8w35ytgYCJEG66JCaljLeAdQ=;
-	b=TFlaYDg6HF/7E4qwvTw0GEax/12xHXEVQHDZRVChF3tDcHaiI6ml5XyGv6E4IXSL49s2
-	 34VzeMXv/DA89FWfdBcuAmdMiFVNe9+UZZwiuEeW4IRftj6sUBuRciDw4TbImo7Np10/7
-	 Yqg8vBZohv17KORUoU5Obv4XN6B6YRhHoNguFwvYWDyc6zNFEQRlRcd2m+y6DVwP/kGME
-	 ZboJuFxWDbHYzAgqmbMhVByAJma0Q91q25W+pPmZeER56HTDu1c2+xVJxkZpBRn8UwIkL
-	 yv/3RCWWcIRfSkYU4Es18yAmo02Mvao4NiLFDRzU22dkGWN1vMc0+1j/DyS2Vq/RVZg==
+	bh=YWRRBfZBrK+fcrXSKzVqQ7z+6uHgzSbHRoRWt5DmUT4=;
+	b=gQ/Zaqs51/R62KiseWhQLXrth7UgyZAsZkGBq35zMVr2dh8jTfHkMZ8+fa3RsnJpk+69
+	 UVs139l64JtzlZq5U7GVX1jITxm5q/Ai7USYI9z6B1T3f6xAQCtNoIoXB/Hp8lg6DaB62
+	 08HFexuaQG17vNDQB5k4kHqqzUOaZWOQhx/phX1jw6Re9YY0shpnbV5ZobsKWXLg831h5
+	 Rc1kJkURKgKDNfLL1XH5tVMaL8l0BDFO05ay/3f+d+T97RjJR2tNXIac0trMVuj2o0cSd
+	 pMcJeiD1jTWDP7aBEN6StYTBAv0ILPT4C38qhT4SA0fvoefuOi7CAXRMCRfqF0z2AkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Pl/HO+ND";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nP5ZwCfy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79F6F606A31D
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 21:51:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7299F606A33A
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 21:56:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pl/HO+ND
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 007781F00936;
-	Wed, 16 Dec 2026 21:51:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nP5ZwCfy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23B5A1F00936;
+	Wed, 16 Dec 2026 21:56:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797457899;
-	bh=CI/wNvX8lmXWkNcgnRt8w35ytgYCJEG66JCaljLeAdQ=;
+	s=k20260515; t=1797458161;
+	bh=YWRRBfZBrK+fcrXSKzVqQ7z+6uHgzSbHRoRWt5DmUT4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Pl/HO+NDeMx4VOc0t4h/YTEZnsRk1Nvs5deqkjDhs5X04liZAj3mQUUttKzbxrQq+
-	 NscUe4afd3V8m8bgrbE2mD2lx5mT79G5arjj3wE5llv5yXDgH2OiyrSZDqYd044o8c
-	 zkQ8n30zSAmWOzSDuhT2YRtv9VxM2i6MatmMS26SV7Hl52TPc9PL+oHFdZSMLFAmaW
-	 YbJqN34CDaYXKjnHT6k+oYrswQUMRU/RDwzDQnVKhEmnFr1t7RxD36/xFm33fTFVLc
-	 nhd5IRwp2DDofSFSlLkav8bPgCSlJWSUUTkE3ZxKZN2mzLkHghdJNTsWFXtrRqCp53
-	 4i5VzrNVVvw9A==
-Message-ID: <sashiko-outbox-274027@kernel.org>
+	b=nP5ZwCfyvDiFwcjQaVlajAnw80H4iJItVSoh8aIltB21+49YoBK1WIHMhaOmDFh3o
+	 Ei9QnBxb9TzDRYz7JX7LO3OGd5XWge1VDClje5ZDzgmCYjVGfuHIkQRKZ1tWrcDNnf
+	 Y66SUqxT6VNn8Afk9fzo/klDLKdKmgQHOjJo8gvLRwIAz3NKupnfehQV/vwD1SyCOa
+	 CGW1aEfpBPXgPlYs51GQ1mGSmaejNtpadK4o95FeXi5R6u88Clv/W0dJV9DYJHQKXB
+	 yIgrJyejFdoPG5M8+SYuG/dQovb/Qs+qknZrB6COe8TpeIsg5N2+iwPhhXDPjBZyvu
+	 D+sc83LHPukig==
+Message-ID: <sashiko-outbox-274041@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 19/29] perf test: Add tests for multiple binary types
- in DSO data cache
+Subject: Re: [PATCH v7 23/29] perf dso: Order dso__lock() before
+ dso__data_open_lock
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Namhyung Kim" <namhyung@kernel.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261216210357.1287996-20-namhyung@kernel.org>
+In-Reply-To: <20261216210357.1287996-24-namhyung@kernel.org>
 References: <20261216210357.1287996-1-namhyung@kernel.org>
- <20261216210357.1287996-20-namhyung@kernel.org>
+ <20261216210357.1287996-24-namhyung@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,66 +61,104 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 21:51:38 +0000
+Date: Wed, 16 Dec 2026 21:56:00 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] perf test: test__dso_data_multi_type() lacks RLIMIT_NOFILE
-  isolation
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] perf dso: NOT_FOUND status poisoning blocks
+  __dso__find_binary_type() retries
+- [Medium] perf dso: unbounded __dso__find_binary_type() retries thrash
+  FD cache on EMFILE
 --
 
-commit 3b2d24c34b52e1e52c9291d09c1a80950ef3a94d
+commit e7287f5f86f212b3e7072f0b719537e081f24280
 Author: Namhyung Kim <namhyung@kernel.org>
 
-perf test: Add tests for multiple binary types in DSO data cache
+perf dso: Order dso__lock() before dso__data_open_lock
 
-This commit adds two unit tests in tests/dso-data.c covering multiple binary
-types on a single DSO, including separate sizes, file descriptors, caches,
-error statuses, and eviction at the open file descriptor limit.
+This commit establishes a canonical dso__lock() -> dso__data_open_lock
+ordering by re-acquiring both locks in order inside try_to_open_dso() and
+extracting try_to_open_dso_locked().  It also narrows dso__data_open_lock
+in __dso__find_binary_type() to EMFILE retries and stops setting
+bintype_searched on transient EMFILE failures.
 
-> diff --git a/tools/perf/tests/dso-data.c b/tools/perf/tests/dso-data.c
-> index 5f1f379abc144..0c45a1528cf5f 100644
-> --- a/tools/perf/tests/dso-data.c
-> +++ b/tools/perf/tests/dso-data.c
-
-[ ... ]
-
-> @@ -413,10 +418,412 @@ static int test__dso_data_reopen(struct test_suite=
- *test __maybe_unused, int sub
+> diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+> index 661dc2aa0fd4b..3de636379aab6 100644
+> --- a/tools/perf/util/dso.c
+> +++ b/tools/perf/util/dso.c
 
 [ ... ]
 
-> +static int test__dso_data_multi_type(struct test_suite *test __maybe_unu=
-sed,
-> +				     int subtest __maybe_unused)
-> +{
+> @@ -1042,17 +967,17 @@ static int __dso__find_binary_type(struct dso *dso)
+>  	mutex_unlock(dso__lock(dso));
+> =20
+>  	if (ret =3D=3D -1 && retry++ < FIND_MAX_RETRY) {
+> +		mutex_lock(&dso__data_open_lock);
+>  		if (dso__data_open_cnt) {
+>  			close_first_dso();
+> +			mutex_unlock(&dso__data_open_lock);
+>  			goto again;
+>  		}
+> +		mutex_unlock(&dso__data_open_lock);
+>  	}
+> =20
+>  	if (ret =3D=3D -1) {
+>  		mutex_lock(dso__lock(dso));
+> -		if (!dso__bintype_searched(dso) &&
+> -		    dso__binary_type(dso) =3D=3D DSO_BINARY_TYPE__NOT_FOUND)
+> -			dso__set_bintype_searched(dso);
+>  		ret =3D dso__binary_type(dso);
+>  		mutex_unlock(dso__lock(dso));
+>  	}
+
+[Severity: Medium]
+Can leaving bintype_searched unset here still permanently block retries
+because callers pass the returned DSO_BINARY_TYPE__NOT_FOUND to
+dso__data_read_offset()?
+
+When __dso__find_binary_type() hits EMFILE, callers like thread__memcpy()
+pass the returned DSO_BINARY_TYPE__NOT_FOUND to dso__data_read_offset().
+try_to_open_dso_locked() maps it to -ENOENT and set_open_status()
+permanently sets DSO_DATA_STATUS_ERROR for DSO_BINARY_TYPE__NOT_FOUND.
+
+Once that bit is set, thread__memcpy() and similar callers check
+dso__data_status(dso, dso__binary_type(dso)) =3D=3D DSO_DATA_STATUS_ERROR
+upfront and bail out before calling dso__find_binary_type() again, even
+after fd pressure clears.  Avoiding status_error updates for
+DSO_BINARY_TYPE__NOT_FOUND would let those callers retry.
 
 [ ... ]
 
-> +	if (!mkdtemp(symfs)) {
-> +		perror("mkdtemp failed");
-> +		return TEST_FAIL;
-> +	}
-> +
-> +	reset_fd_limit();
+> @@ -1063,16 +988,10 @@ static int __dso__find_binary_type(struct dso *dso)
+> =20
+>  enum dso_binary_type dso__find_binary_type(struct dso *dso)
+>  {
+> -	int ret;
+> -
+>  	if (dso__bintype_searched(dso))
+>  		return dso__binary_type(dso);
+> =20
+> -	mutex_lock(&dso__data_open_lock);
+> -	ret =3D __dso__find_binary_type(dso);
+> -	mutex_unlock(&dso__data_open_lock);
+> -
+> -	return ret;
+> +	return __dso__find_binary_type(dso);
+>  }
 
-[Severity: Low]
-Can test__dso_data_multi_type() fail when test__dso_data_reopen() leaves
-RLIMIT_NOFILE lowered?
+[Severity: Medium]
+Under persistent EMFILE, does removing dso__set_bintype_searched() without
+a cross-call retry cap thrash the global DSO fd cache?
 
-Under perf test -F, subtests run in the same process and
-test__dso_data_reopen() lowers RLIMIT_NOFILE to new_limit(3) without
-restoring it.  With only two open fds (e.g. stdout closed), rlim_cur is
-left at 5, so reset_fd_limit() makes get_fd_limit() compute fd_limit =3D 2.
+Hot-path callers without a dso__data_status() guard, such as
+find_proc_info() during DWARF unwinding, will miss the lockless fast path
+on every call.  Each call then re-runs __dso__find_binary_type() and evicts
+up to FIND_MAX_RETRY cached DSO fds via close_first_dso().
 
-Opening DSO_BINARY_TYPE__FEDORA_DEBUGINFO while
-DSO_BINARY_TYPE__SYSTEM_PATH_DSO is open then hits may_cache_fd()
-returning false and evicts the DSO, failing the dso__data_is_open()
-check.
-
-Saving and restoring RLIMIT_NOFILE in test__dso_data_reopen(), or
-ensuring a sufficient limit here, would avoid this false failure.
+Tracking a per-DSO EMFILE retry count across calls, like
+entry->emfile_retries, would bound both the slow-path work and cache
+evictions.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216210357.1287=
-996-1-namhyung@kernel.org?part=3D19
+996-1-namhyung@kernel.org?part=3D23
