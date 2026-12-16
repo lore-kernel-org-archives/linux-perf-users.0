@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.251
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444466;
-	b=wDBobmgyE/Y/Z2QjtoxKBGxyumTfKCIViDL3kFid8WEC1nq224ahrOR6s/utRXulKBaA
-	 UdAwaxiVL8I71EAG1WPbuRt14wvztvMOIuTMW6YIaFaBHNT9pviigIbKyyHGB5tF+oeZw
-	 jEcnsPNHNGkB+3hJrouRdDXS+OoLmZwKGMRgJfRzXc3JyLETSOOedWbEJrP0MYZd2qims
-	 b9t4H4LALASQGUu9Ymw71bNxip0jdFIRnSJfze5Zw+hHeF7rTgbTghBGmiLW/2TjlhNv5
-	 YKBf2VGfnf7/W6fyuGS7aAzRc949a/NYk7EZrj1vTk3e7rB39vyKVQCoi88kh7U5uUg==
+	t=1797444569;
+	b=edwPsmdkWDVvimHPbqHNjzHrsRwm2D9tsSE88eVrjgHdXTWx7lRORtM6DztHn87/Z4eF
+	 XInKEBX+mJYbRdpPoCFbgdm2Bxr5gy9fIihrT27UtOhLaIY1KYNIu9uPDWA4J5XW1O9wq
+	 J3PYOp/yCA0uz5zUfJhmYdwopRX7k1+hIBonz53p6LfcekU1r9nODGKXl+15136AXD2GY
+	 LywaTMGTNwPWXCTmqo6MoN8OyXizHWPTatiqeYItUJGuiygcWZassBUnDM5uXJlvy6qKk
+	 Hc88UNftxuNmeJkaVg0GrEHqR5bpY71/B89DGk2fi+GElonRUV/CtH9E3TL9dumy67w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444466;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=yLTnAUtSpXMzQdgNqL6ppaF+sDu6zlPyHX8MFPWylNs=;
-	b=I5pstkrKCUzNubxQFLpoziZAtBSydvtpwkjMttPIP7tLgaSBrYuzKHpkuSOp1IQG5XKx
-	 IQLuKRQ3WK2VFI8fhQbViffR3n17a+wBGX36ek2NrNI9yB3RAycNvFwBxyaBYvrurfHmQ
-	 s8RwRytOXRFmC3r5DErnnLwni7cauIfvUrmEjrawUkVHIxMqK/C8Q9JcphkkzZ+csLt8A
-	 ZZmfT/MkJxZ2RKSSe3UNm/ontjuQqO0B6Tm3urymQxt84FPRyF86ERsQ7POI2IcvJGvuL
-	 8W3BfG95VyxCd+v91vyEfULGo3JrHCe+IyNB3oyGFuFV/awiGS035neyukSaglfvKFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444569;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ODr4iAie/beSG0zc3i8P+16PSU5iWBUfaKsu3Fs97UE=;
+	b=wxWI04ayGNfnjvKSs9bprnrofh4roDDbmA2O8RNoeczoIf9DhiU05ChU7Yyj4XRmUq1l
+	 N1Y8YYAhTiKAR0LhvKJbjrh4ftGrxt7L23YvErrAgmrVEtnu2MWTcFv24V6dJClbZYmjp
+	 aGlZ+ztUCezmiZyES33xoZoomNacyEP9/pvjuCWCBo8CU9d3hGixN0uEPOxofkXROY5Ym
+	 fiXpl4EPWqHthqrauBDC93uOrDOutEiSLqeXZ6b+Fob+h0aLUYCkaXLf/WzjNVtXW1+qu
+	 QaUkQcZ5UQl3fYWjFKU5FQ2yf+iP2mFKxWRhLIESW5i+Wtvfgkc2ogFg3qUR7ae174Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KOcZaoTX;
-	arc=none smtp.remote-ip=95.215.58.251
-Received: from mta1.migadu.com (out-251.mta1.migadu.com [95.215.58.251])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DaFf646r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4367B606A68A
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 18:07:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4367B606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81D27606A684
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 18:09:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KOcZaoTX
-X-Envelope-To: linux-perf-users@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=DpFDTE34fwgOHSn7F/NQK4PUSxu0d9SG9VPtPNXvNes=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797444463; v=1; x=1798049263;
- b=KOcZaoTXjeq8Y4rvzAHQkg2bYbHtww1450+v/xvvJ7fiKeaST46tEJTHU40YFEoHCgNFyU/y
- lmDYgzdN6E/V3xcJl/zKIUjbbBcNDeGgFESVUQL0mzvwcxtNPUMWr3DaFTIm7pJhgidjItaG9kw
- lsDFR67dbWEdj4vRnaXyrF14=
-X-Envelope-To: linux-perf-users@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4333eb7bca931d25;
-	Wed, 16 Dec 2026 18:07:42 +0000
-X-Mizu-Trace-ID: 4333eb7bca931d25
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <46e59c49-9b97-4a82-934c-944022e82c00@linux.dev>
-Date: Wed, 16 Dec 2026 10:07:36 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DaFf646r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CC1A1F00936;
+	Wed, 16 Dec 2026 18:09:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797444569;
+	bh=ODr4iAie/beSG0zc3i8P+16PSU5iWBUfaKsu3Fs97UE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DaFf646rqB3MVLNR2w+ztiX0vT6Q/euhf8fJNwQgtjjtXzaiK1Hbx4S7tUnI+90QH
+	 SodAqxkBLFUJpdWI8qCr0bH7oOT+X7fAVTfH6/bInhptFi8Oone8bxsAmDVk+6ihEs
+	 ANRvhqahkb86kk/a2/nLKIxCXOIu7DAP253nAlLYannJ9CycJZBHiod39FIp9YVn27
+	 fDBLZaDjicVL813B3+MMTavG0hIH5ijh8VP5zUizUG0useGJjfUvvUxrarosp6Bdpm
+	 tVtyy8X+hb38x/jwWxDtmhdjBK9LwgY2tGErqH5tVtyyqmdeG5i+NzHhQEpAmaSiAE
+	 vi4be9wCcpxyw==
+Message-ID: <sashiko-outbox-273639@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH V2 14/14] perf/core: Stop task events at reboot
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Adrian Hunter" <adrian.hunter@intel.com>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261216173958.102826-15-adrian.hunter@intel.com>
+References: <20261216173958.102826-1-adrian.hunter@intel.com>
+ <20261216173958.102826-15-adrian.hunter@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -58,301 +60,95 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 3/4] uprobes: Replace dup_mmap_sem with
- per-file synchronization
-To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org, ast@kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com,
- peterz@infradead.org, ljs@kernel.org, jannh@google.com
-Cc: alexei.starovoitov@gmail.com, eddyz87@gmail.com, memxor@gmail.com,
- mhiramat@kernel.org, jolsa@kernel.org, akpm@linux-foundation.org,
- liam@infradead.org, surenb@google.com, david@kernel.org, vbabka@kernel.org,
- hughd@google.com, kees@kernel.org, mingo@redhat.com, tglx@kernel.org,
- x86@kernel.org, gourry@gourry.net, martin.kelly@crowdstrike.com,
- andrey.grodzovsky@crowdstrike.com, linux-open-source@crowdstrike.com,
- linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-perf-users@vger.kernel.org
-References: <20261216034126.786115-1-jp.kobryn@linux.dev>
- <20261216034126.786115-4-jp.kobryn@linux.dev>
- <sashiko-outbox-272025@kernel.org>
-Content-Language: en-US
-From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
-In-Reply-To: <sashiko-outbox-272025@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Wed, 16 Dec 2026 18:09:28 +0000
 
-On 12/15/26 8:00 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 7 potential
-> issues to consider:
-> - [High] uprobes: unguarded remove_breakpoint() in
->   uprobe_flush_pending_mm()
-> - [High] uprobes: unaccounted GFP_KERNEL fixup amplification in
->   dup_mmap()
-> - [Medium] uprobes: O(M) COW breaks for active probes in
->   uprobe_flush_pending_mm()
-> - [Medium] uprobes: 13-bucket mutex contention in dup_mmap() via
->   uprobe_queue_fixup()
-> - [Low] uprobes: bitwise OR of negative errnos in
->   register_for_each_vma()
-> - [Low] uprobes: packed uprobes_fork_deferred in __read_mostly causes
->   false sharing
-> - [Low] fork: dead if (!err) branch left in dup_mm() error path
-> --
-> 
-> commit 3d961b2087af6c834d2768fa2e734a774962a0fb
-> Author: JP Kobryn (CrowdStrike) <jp.kobryn@linux.dev>
-> 
-> uprobes: Replace dup_mmap_sem with per-file synchronization
-> 
-> This commit removes the global dup_mmap_sem rwsem and replaces it with a
-> per-mapping counter table and per-mm deferred fixup list to synchronize
-> uprobe registration/unregistration with fork().
-> 
->> diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
->> index c47b1ee266d51..0cfc65242e1a4 100644
->> --- a/kernel/events/uprobes.c
->> +++ b/kernel/events/uprobes.c
->> @@ -51,7 +50,21 @@ static seqcount_rwlock_t uprobes_seqcount = SEQCNT_RWLOCK_ZERO(uprobes_seqcount,
->>  static struct mutex uprobes_mmap_mutex[UPROBES_HASH_SZ];
->>  #define uprobes_mmap_hash(v)	(&uprobes_mmap_mutex[((unsigned long)(v)) % UPROBES_HASH_SZ])
->>  
->> -DEFINE_STATIC_PERCPU_RWSEM(dup_mmap_sem);
->> +atomic_t uprobes_fork_deferred[1 << UPROBES_FORK_DEFERRED_BITS] __read_mostly;
-> 
-> [Severity: Low]
-> Should uprobes_fork_deferred be kept out of __read_mostly and cacheline
-> aligned?
-> 
-> Putting 256 mutable 4-byte counters in __read_mostly without alignment
-> shares boundary cachelines with unrelated read-mostly globals and packs
-> 16 buckets per 64-byte line.  During a uprobe toggle, atomic_inc() and
-> atomic_dec() bounce those cachelines against concurrent fork() callers
-> checking uprobes_fork_deferred_check() inside i_mmap_lock_write().
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] perf/core: missing cpus_read_lock() or smp_mb() in
+  perf_reboot()
+--
 
-The thought was fork() being the frequent reader, while
-register_for_each_vma() was the less frequent writer. I can add
-alignment though so it won't share cachelines, and make sure
-to comment as well.
+commit b29eb758ebd87d9177552410f1bd749f422a906b
+Author: Adrian Hunter <adrian.hunter@intel.com>
 
-> 
-> [ ... ]
-> 
->> +/* Queue the fixup in the associated mm-specific uprobes_state. */
->> +static int __queue_uprobe_fixup(struct uprobe *uprobe,
->> +		struct vm_area_struct *vma, unsigned long vaddr)
->> +{
->> +	struct uprobe_fixup *fixup;
->> +
->> +	mmap_assert_write_locked(vma->vm_mm);
->> +
->> +	fixup = kmalloc_obj(*fixup);
->> +	if (!fixup)
->> +		return -ENOMEM;
->> +
->> +	fixup->uprobe = get_uprobe(uprobe);
->> +	fixup->file = get_file(vma->vm_file);
->> +	fixup->vaddr = vaddr;
->> +	list_add_tail(&fixup->list,
->> +		&vma->vm_mm->uprobes_state.pending_fixups);
->> +
->> +	return 0;
->> +}
-> 
-> [Severity: High]
-> Can an unprivileged user pin gigabytes of unaccounted kernel memory here
-> during fork()?
-> 
-> kmalloc_obj(*fixup) uses GFP_KERNEL instead of GFP_KERNEL_ACCOUNT, so
-> these allocations are not charged to the forking task's memory cgroup.
-> If a shared library has many uprobes attached and a toggle is in flight,
-> a task mapping that file up to vm.max_map_count times allocates one
-> uprobe_fixup per (VMA, uprobe) pair in dup_mmap() -> uprobe_queue_fixup()
-> with no deduplication and no fatal_signal_pending() check, holding all of
-> them until uprobe_flush_pending_mm() runs.
-> 
-> With 65,530 VMAs and 1,000 uprobes, a single fork() pins around 4 GB of
-> unaccounted slab memory, bypassing cgroup limits and risking host OOM.
+perf/core: Stop task events at reboot
 
-Agreed. I'll pursue an alternative deferral mechanism that doesn't
-involve allocation.
+This commit sets a perf_shutting_down flag in perf_reboot() so
+ctx_sched_in() stops scheduling events onto the hardware, then sends an
+IPI to each online CPU to reschedule its contexts and take active task
+events off the hardware before exiting CPU contexts.
 
-> 
-> [ ... ]
-> 
->> @@ -1312,7 +1363,9 @@ register_for_each_vma(struct uprobe *uprobe, struct uprobe_consumer *new)
->>  		    vaddr_to_offset(vma, info->vaddr) != uprobe->offset)
->>  			goto unlock;
->>  
->> -		if (is_register) {
->> +		if (mm->uprobes_state.in_fork) {
->> +			err |= __queue_uprobe_fixup(uprobe, vma, info->vaddr);
->> +		} else if (is_register) {
-> 
-> [Severity: Low]
-> Can bitwise-ORing __queue_uprobe_fixup()'s return value into err corrupt
-> the errno returned by register_for_each_vma()?
-> 
-> When is_register is false, the loop does not stop on the first error, so
-> an -ENOMEM here ORed with an earlier failure such as -EFAULT produces an
-> unrelated errno (-ECHILD) that propagates out of uprobe_apply().
-> Preserving the first error instead of using |= avoids this.
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> index 3f66e3184d809..7af1f8ef92d0d 100644
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
 
-Will fix.
+[ ... ]
 
-> 
-> [ ... ]
-> 
->> +int uprobe_queue_fixup(struct vm_area_struct *vma)
->> +{
->> +	struct list_head candidate_uprobes;
->> +	struct uprobe *uprobe, *u;
->> +	struct inode *inode;
->> +	int ret = 0;
->> +
->> +	if (!valid_vma(vma, false))
->> +		return 0;
->> +
->> +	inode = file_inode(vma->vm_file);
->> +	if (!inode)
->> +		return 0;
->> +
->> +	mutex_lock(uprobes_mmap_hash(inode));
->> +	build_probe_list(inode, vma, vma->vm_start, vma->vm_end, &candidate_uprobes);
-> 
-> [Severity: Medium]
-> Can acquiring uprobes_mmap_hash(inode) here stall fork() and the parent's
-> mmap_lock behind unrelated uprobe_mmap() calls?
-> 
-> dup_mmap() calls uprobe_queue_fixup() while holding both oldmm->mmap_lock
-> and mm->mmap_lock for write, even on a 1-in-256 hash collision for a file
-> with no uprobes attached.  uprobes_mmap_mutex[] has only 13 buckets, and
-> uprobe_mmap() holds the same bucket mutex across install_breakpoint()
-> disk I/O and get_user_pages_remote().
-> 
-> While register_for_each_vma() is stalled on another process's busy
-> mmap_lock, uprobes_fork_deferred stays non-zero, so concurrent forks can
-> block on that mutex while holding oldmm->mmap_lock for write.
+> @@ -15582,11 +15589,32 @@ int perf_event_exit_cpu(unsigned int cpu)
+>  	return 0;
+>  }
+> =20
+> +/*
+> + * Reschedule this CPU's CPU context and current task context, for all P=
+MUs.
+> + * With perf_shutting_down set, this takes all their events off the hard=
+ware,
+> + * but still leaves the contexts scheduled in, so their state stays as u=
+sual:
+> + * the contexts are active and the task context is cpuctx->task_ctx.
+> + */
+> +static void __perf_reboot_resched(void *info)
+> +{
+> +	perf_pmu_resched(NULL);
+> +}
+> +
+>  static int
+>  perf_reboot(struct notifier_block *notifier, unsigned long val, void *v)
+>  {
+>  	int cpu;
+> =20
+> +	/*
+> +	 * Tasks keep running until the end, so removing CPU events is not
+> +	 * enough. Stop all events from being scheduled in, then reschedule
+> +	 * every CPU, which takes whatever is active off the hardware, including
+> +	 * task events. A sched-in already in progress on a CPU completes before
+> +	 * the IPI there, and any later one sees the flag.
+> +	 */
+> +	WRITE_ONCE(perf_shutting_down, true);
+> +	on_each_cpu(__perf_reboot_resched, NULL, 1);
+> +
+>  	for_each_online_cpu(cpu)
+>  		perf_event_exit_cpu(cpu);
 
-This should go away with a different deferral mechanism.
+[Severity: Medium]
+Can a concurrently onlining CPU miss the __perf_reboot_resched IPI and
+still see perf_shutting_down as false in ctx_sched_in()?
 
-> 
-> [ ... ]
-> 
->> +/* Use after fork to drain pending fixups for given mm. */
->> +void uprobe_flush_pending_mm(struct mm_struct *mm)
->> +{
->> +	struct uprobes_state *state = &mm->uprobes_state;
->> +	struct list_head *fixup_list = &state->pending_fixups;
->> +	struct uprobe_fixup *fixup, *f;
->> +
->> +	mmap_write_lock(mm);
->> +
->> +	list_for_each_entry_safe(fixup, f, fixup_list, list) {
->> +		struct vm_area_struct *vma;
->> +
->> +		vma = find_vma(mm, fixup->vaddr);
->> +		if (!vma || (fixup->vaddr < vma->vm_start) || !valid_vma(vma, false))
->> +			goto loop_discard;
->> +		if (file_inode(vma->vm_file) != fixup->uprobe->inode)
->> +			goto loop_discard;
->> +		if (vaddr_to_offset(vma, fixup->vaddr) != fixup->uprobe->offset)
->> +			goto loop_discard;
->> +
->> +		if (filter_chain(fixup->uprobe, mm)) {
->> +			if (valid_vma(vma, true))
->> +				install_breakpoint(fixup->uprobe, vma, fixup->vaddr);
-> 
-> [Severity: Medium]
-> Does calling install_breakpoint() on every queued fixup break COW for all
-> already-installed uprobes in the forked child?
-> 
-> When uprobes_fork_deferred_check() hits (including on a hash collision),
-> uprobe_queue_fixup() queues every uprobe overlapping the VMA.  During
-> flush, install_breakpoint() -> uprobe_write() passes
-> FOLL_WRITE | FOLL_SPLIT_PMD to get_user_pages_remote() before
-> verify_opcode() checks whether the breakpoint is already present.
-> 
-> Because fork() cleared PageAnonExclusive on the shared probed pages, GUP
-> forces a write fault and 4 KB page copy for every already-active probe in
-> the child, duplicating anonymous RSS even though no opcode changes.
+perf_reboot() runs from reboot_notifier_list before
+migrate_to_reboot_cpu() calls cpu_hotplug_disable().  on_each_cpu() reads
+cpu_online_mask in smp_call_function_many_cond() after only get_cpu(),
+with no barrier ordering it after WRITE_ONCE(perf_shutting_down, true).
 
-I'll have to add a check on the child's page to see if the breakpoint is
-already installed. Then only call install_breakpoint() if not present.
+CPU0                               CPU1 (coming online)
+perf_reboot()
+  WRITE_ONCE(perf_shutting_down,
+             true)
+  on_each_cpu(...)
+    reads cpu_online_mask (cpu1=3D0)
+                                   set_cpu_online(cpu1, true)
+                                   ctx_sched_in()
+                                     READ_ONCE(perf_shutting_down) =3D=3D 0
+                                     <-- programs PMU hardware
 
-> 
->> +		} else if (remove_breakpoint(fixup->uprobe, vma, fixup->vaddr) &&
->> +				!fatal_signal_pending(current)) {
->> +			uprobe_warn(current, "remove after fork, leaking uprobe");
->> +			get_uprobe(fixup->uprobe);
->> +		}
->> +
->> +loop_discard:
->> +		free_uprobe_fixup(fixup);
->> +	}
-> 
-> [Severity: High]
-> Is it safe to call remove_breakpoint() here without checking
-> MMF_HAS_UPROBES or synchronizing with prepare_uprobe()?
-> 
-> Because build_map_info() prepends VMAs LIFO and dup_mmap() inserts the
-> child VMA after the parent, register_for_each_vma() can queue a fixup on
-> the child before prepare_uprobe() has initialized uprobe->arch on the
-> parent:
-> 
-> CPU0 (register_for_each_vma)        CPU1 (uprobe_flush_pending_mm)
-> build_map_info()
-> mmap_write_lock(newmm)
->   __queue_uprobe_fixup(...)
-> mmap_write_unlock(newmm)
->                                     mmap_write_lock(newmm)
-> mmap_write_lock(oldmm)                filter_chain() -> false
->   install_breakpoint()                remove_breakpoint()
->     prepare_uprobe()                    set_orig_insn()
->       copy_insn() -> arch.insn            reads arch.flags / arch.insn
->       arch_uprobe_analyze_insn()            <-- data race / reads 0x00
-> 
-> Without checking UPROBE_COPY_INSN (with smp_rmb()) and MMF_HAS_UPROBES,
-> set_orig_insn() races with prepare_uprobe() and can pass zeroed or torn
-> bytes to uprobe_write_opcode().  If the child page contains a ptrace or
-> gdb breakpoint, verify_opcode() treats it as ours and overwrites it with
-> 0x00 (or removes a debugger breakpoint in an mm that never had uprobes).
-> 
-> In addition, if remove_breakpoint() fails (for example from an SDT
-> ref_ctr underflow on an mm without uprobes, or a truncated file),
-> get_uprobe() permanently leaks the uprobe in uprobes_tree while
-> free_uprobe_fixup() immediately calls fput(fixup->file), leaving a
-> dangling uprobe->inode pointer once the file is closed.
-> 
-> Similarly, in register_for_each_vma(), the in_fork branch queues fixups
-> without checking MMF_HAS_UPROBES on unregister, so an -ENOMEM there can
-> cause uprobe_unregister_nosync() to leak the uprobe even when the child
-> has no uprobes.
+Without ordering, Store-Load reordering allows CPU0 to skip CPU1 in
+on_each_cpu() while CPU1 still observes perf_shutting_down as false and
+schedules hardware events onto its PMU, leaving them active across kexec.
 
-Good points. I'll add the check for MMF_HAS_UPROBES to avoid
-interfering with non-uprobe breakpoints. Also on the removal path, I'll
-call prepare_uprobe() before remove_breakpoint() to avoid the race with
-register_for_each_vma().
+Wrapping perf_reboot() in cpus_read_lock()/cpus_read_unlock() would
+serialize both on_each_cpu() and for_each_online_cpu() against CPU
+hotplug and order the perf_shutting_down store before any later bringup.
 
-> 
-> [ ... ]
-> 
->> diff --git a/kernel/fork.c b/kernel/fork.c
->> index 120a56756abcc..de8f997e7f74d 100644
->> --- a/kernel/fork.c
->> +++ b/kernel/fork.c
->> @@ -1566,8 +1566,6 @@ static struct mm_struct *dup_mm(struct task_struct *tsk,
->>  	mmput(mm);
->>  	if (!err)
->>  		return NULL;
->> -fail_uprobe:
->> -	uprobe_end_dup_mmap();
->>  fail_nomem:
->>  	return NULL;
->>  }
-> 
-> [Severity: Low]
-> Can the "if (!err) return NULL;" check be removed now that the
-> fail_uprobe label is gone?  Both branches immediately return NULL.
-> 
-
-Yes, will remove.
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216173958.1028=
+26-1-adrian.hunter@intel.com?part=3D14
