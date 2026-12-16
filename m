@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407138;
-	b=4pInXjoACvm/CrJEuFyBGfPYgEryXgwRIt+6jVufVLMlRB7UiodCfCgBHs3IPsmPy02F
-	 fHzw45b5jovklmWobJCwiYAvGSJ9EMWZtWMHkURhledQQV0UwAlbZXJVtFhw6v25UMCbv
-	 w+NZNfUA8h67NkQAuhb98gncSAf441E1zx3WCdPptHBiQdSItubAtvGteBQDN45/NZWdO
-	 D15jI5yX+Xp8js0b51BuH2AFwEPwRWdBzgSd8jMTfEtAbB/O6y/MLLaDSGzl42C+lox+Y
-	 PO3bfFOKWeLuPqHeHY0ZWDFFPGQYXsiH38tNmvj2Hxb/rT6lQY4oXf1qg2XYQj8ykqQ==
+	t=1797407139;
+	b=J9DbE+um1vz/QgT1OCYu6DPfVzAtziq+bY+E43rKQO4fJumX70GNodzGzc2eLs7wAe/Q
+	 l8sMegh83jMsSgFNY1xGVru1ebS4k463iDcFHr8Z7CDlhpcgwAvk7jI/5hr1sY/Q8dVqf
+	 PR8sKQI+eBJtXWP3WSMUSZI3ZsD9UEJ9AFifU9lHrlPqL/E3ri93z/aYp97hSPHJ2idBP
+	 zRqcWfSYW3YES0c5aJGoAqO2qJWO+FykF7ez+u3ZxRO1/ivgGdl4Y7Kc8U6ytpbRRUEG/
+	 cEwh9NprQ9sosgW4aPwSdLoiJlkk9IifzK0B1WDXCx4QkRQGYJyyy/dfG3/H7vfnt+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407139;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=qgp0RBjE5DGlZvwpP02dRZJBd2bJkmN3Bh4qF0l9V/4=;
-	b=u3vXCAozrjHPaZpNz6pbMfbKB7TK6SDAGx6btitqGJT1wsASK29VRdGq043S6OhAlYu3
-	 X4yVIaZkK7B6NgSeNo4GwDpJm9hzBq+YqHuVvlya4XiPIWW89vcjX5wmEnowq2DT1zSlB
-	 ihz5dhbPh8ARuo2NMzIKsP11gXglrBITmKtet3V7Hs+IA6jeUEGdBBxUs9EKxXqY5be8g
-	 38Dhvj1Agyvdo+BjTuzvVw5MX5k6woo2vVrDhpoabauWVz/fPn8gMIt0c25qzF2wqG/1G
-	 okQiQSV09plpdbeJ5XBYM8st7RLKNg6TPXvOC+4i8tN7kIu1QUZ/Nr2OomOPz+xWsGw==
+	bh=3ZY6Nk0L6omGqtSmhJpXP7moM5gMxYpIib8tO6rJMHU=;
+	b=E9YkAyd4i5mNy/8oiE7/aAZ2syeveZon49AbDCeFti/LzhnQ5ZJ8JZA/aw0TxGds4rPt
+	 fUftW90Z/ph1QG2R6Lfcsqx9cFXrYNBsffz0TlkimPO3lBt/1IgON0aDpssc9m50yMEbr
+	 zKOXOl6SqY/m2kXElrKs+3FCcRKrGTak0LRa2hFQ+BfusmiWp2Uoq1z7Cco3TiCCYlCUF
+	 TghuwdFtSRCr2jHVgKbteDbSdeAiOAMQ98Rlf69CMDueAvxpNWJl/OOnrNiTUoTH44akO
+	 8Ygr+5Py5NPEI/fD5ddgFCQla1nRSzNj6XHfAqWVuWdIqRfiGeDdtTklW/vp3tlWsjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bFzuX+bS;
-	arc=none smtp.remote-ip=74.125.82.69
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="VT/tKuVe";
+	arc=none smtp.remote-ip=74.125.82.70
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B842606A329
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 07:45:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B842606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77BF6606A326
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 07:45:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77BF6606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bFzuX+bS
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-139b62317d0so4253813c88.0
-        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 23:45:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VT/tKuVe
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5f0e191so1254792c88.0
+        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 23:45:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797407137; x=1798011937; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797407139; x=1798011939; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qgp0RBjE5DGlZvwpP02dRZJBd2bJkmN3Bh4qF0l9V/4=;
-        b=bFzuX+bSjs9be9GM2/URbbjX6xgXPLJ9mKGI87rH0RbRnJm519/ur1BM744XUv2voe
-         01dhGoS+AtK42+N4gMQ6yGLK/01jan/FNeSHNmwbvYMCifCHQY0oYjqkMRRTVfWvci5a
-         4qrXcv2kXye6OqxOJYE8kzyka2BuEmUuA/j9nZgu1KOEghexBU4O9axH/GnEjMMMXVZ1
-         6muM9KVpvA02TyQvJWOXwLOGDV0bnylLbdNe+yLTbxgyKkXQ8v/WObP9gVGd2ooJKf8j
-         OSpV1ciW4PjmNfokw7KkO1oQRpgCtFHzUkXx1fyTKM7UTrZbhvmFq+WsYcba4HWvYEr5
-         eL7g==
+        bh=3ZY6Nk0L6omGqtSmhJpXP7moM5gMxYpIib8tO6rJMHU=;
+        b=VT/tKuVeD7FFGN9jXyqzXOzw8SdzNsvLwJ5H0OuIsWbaKYXaIzwX52WMYDeXvrQFUd
+         TTn3wIeRG9TIb16TF+8VIl8zkAPTM+PUw2fxfEYeOC5k83FwO2IkmuiBdW1RyYCfNfm9
+         qg6ly7HB/xkX1kouH62XJPRSMRBBiTxAxxIjNmQin6dU/W+mSHnjRQRpukUYv3NMQ9ki
+         2IgFzf75jHIOndmS2ugXGeoU9raefsq7mzNvTU+dp3w07bCHlr/GlbhRuPDQHpSk5aAE
+         nC/SV30W1xt+JHbpwGFAKsRPBbsmqyXv5sJZaP2DBInR9cmFEZjvxZfXr/kfFAbgkMwR
+         NfuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797407137; x=1798011937;
+        d=1e100.net; s=20260707; t=1797407139; x=1798011939;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qgp0RBjE5DGlZvwpP02dRZJBd2bJkmN3Bh4qF0l9V/4=;
-        b=zyYrbqLcXdC8feoU32MUKZlTmTexOJzi4NbZEuARHR7aJEwDar4ia0PqXl4z8oYbFl
-         SdjYsl2qIODFU0Ra8sGt0/nu4ECI4FnKXvnIQPL//mVswZ8XJVW5wHgPevTJ58Gb0vB9
-         2wNsQh0uQOYpwtXzJ4dp08c2DgXdCCk/6dkqClB+8pMgO+VFqoPnXjatkz4IJC7817em
-         u+hgB2RFhztg/cjd+JCUL1Hice0/Fe3dSujXBNzwsqbp+aegm9RfLSnOPUvKCNlxDE83
-         OmI4gusnjUECqfAZPqOa+q/+EDKDHLSwS/VTB22VMt09R0+iFA0PpTbxjjRi4tCGumzy
-         0h6g==
-X-Forwarded-Encrypted: i=1; AL+hErH/dg+ebN1EkRseCEQKWe43o6kL60w6qy0K0dz2Ue+bze/D10JstcYO935fFlmumbi2ICGBdjRZDjVC2dYmKaho@vger.kernel.org
-X-Gm-Message-State: AB4q+uEG53JVLD8HikqUUHN2r7fymcyviTiHl5uxzCnQtaZq2L5PW31c
-	BzbOTClq0sOFx6ZaIG0XioWkhhLCn/kH+HCm3UHpMzv1NZ/wLEITjB5KQmoUqo8x/fsvDaUD44v
-	Twm8hvhLY6A==
-X-Received: from dlbem11.prod.google.com ([2002:a05:7022:100b:b0:1b6:68fb:e550])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7023:d21c:10b0:1b7:71dc:8d7c
- with SMTP id a92af1059eb24-1b8e7ed6bcbmr1603580c88.1.1797407136436; Tue, 15
- Dec 2026 23:45:36 -0800 (PST)
-Date: Tue, 15 Dec 2026 23:44:54 -0800
+        bh=3ZY6Nk0L6omGqtSmhJpXP7moM5gMxYpIib8tO6rJMHU=;
+        b=L1VAEui6eAV1/egrSf/CBNGQui96dtr1csQu7uHp+W674cBwlvMdS6R2n5nuC5dmwf
+         ENxBYDzUzP/azuxLQrqw3zDArlHWVHnP79CwKas7NYb8yKarx355YhkdGpzkSfFewcfI
+         a/u4olq8Dtlk74N7db3EjPIc51JvyH81NAyOqyNrlaQ68+r3FwBVdwcjzOaCj41Duw2H
+         K7V2tawnkXSoqO/AMNO5B7R+djfoOgBQhVgNFD+f7oLHgFrB2G05AImjB7clTOIg0KhU
+         RH7Nz7GBc17jPD0Ck5Z3ie5Rjc0D/qQL5P8UcNsNC6LNc/I/Rarl5hdpnHCC2UnGrYWm
+         sdpA==
+X-Forwarded-Encrypted: i=1; AL+hErGlEANU8t36WDiG1nsTNxMPtfmsThHgp0F28365mp8OM0bdX1Hb1DG+E2WcUtjXbt97qDkZaICL3ZQ4k5dkMXiU@vger.kernel.org
+X-Gm-Message-State: AB4q+uENKX80jhyz0iCkb2wzp4/y2/ESpAvzjOblT04/kKCYk+b9iHJK
+	u2zORiYHRh+LjOkNd+R86R516a/0m9kaeHQ6KgtqIxmarlgzXkN0LygrUYoqQ9TIQL9q7YSDzch
+	E9UDhKX7lMQ==
+X-Received: from dlbqd24.prod.google.com ([2002:a05:7023:b18:b0:1b6:1a01:22a6])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cc60:10b0:1b7:8093:dd49
+ with SMTP id a92af1059eb24-1b859add89amr1968182c88.22.1797407138189; Tue, 15
+ Dec 2026 23:45:38 -0800 (PST)
+Date: Tue, 15 Dec 2026 23:44:55 -0800
 In-Reply-To: <20261216074458.971558-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216074458.971558-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216074458.971558-14-irogers@google.com>
-Subject: [PATCH 13/16] perf tests parse-events: Add tests for CPU-based group splitting
+Message-ID: <20261216074458.971558-15-irogers@google.com>
+Subject: [PATCH 14/16] perf tests parse-events: Add tests for topology modifiers
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -94,90 +94,101 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Add a parse_to_evlist() helper and a new "Group splitting for differing
-event CPUs" subtest verifying that grouped events split when effective
-CPU maps differ while keeping matching-CPU groups, core-PMU superset
-CPU masks, unrestricted software+hardware groups, and matched-CPU
-software+hardware groups intact.
+Extend the event term parsing test to cover core, cluster, die, socket,
+and node terms including ranges, and add a "Parsing of topology
+modifiers" subtest verifying:
+- Filtering by socket, die, cluster, core, and node IDs and ranges.
+- Combining distinct topology dimensions via intersection and repeated
+  modifiers (core=A,core=B) via union.
+- Rejecting non-existent topology IDs and malformed/valueless terms on
+  real PMUs while accepting valid IDs under fake_pmu.
+- Preserving legacy cache events (cpu/node/, cpu/event=node/) and
+  splitting grouped events across distinct core= modifiers.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/tests/parse-events.c | 206 ++++++++++++++++++++++++++++++++
- 1 file changed, 206 insertions(+)
+ tools/perf/tests/parse-events.c | 341 ++++++++++++++++++++++++++++++++
+ 1 file changed, 341 insertions(+)
 
 diff --git a/tools/perf/tests/parse-events.c b/tools/perf/tests/parse-events.c
-index d5f0f4ca7ccd..6b02c63e8c91 100644
+index 6b02c63e8c91..e02174fd8752 100644
 --- a/tools/perf/tests/parse-events.c
 +++ b/tools/perf/tests/parse-events.c
-@@ -1,5 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0
- #include "parse-events.h"
-+#include "cpumap.h"
- #include "evsel.h"
- #include "evsel_fprintf.h"
- #include "evlist.h"
-@@ -11,6 +12,7 @@
- #include "strbuf.h"
- #include <dirent.h>
- #include <errno.h>
-+#include <stdio.h>
- #include "fncache.h"
- #include <sys/types.h>
- #include <sys/stat.h>
-@@ -2946,6 +2948,209 @@ static int test__pmu_events_alias2(struct test_suite *test __maybe_unused,
+@@ -914,6 +914,39 @@ static int test__checkterms_simple(struct parse_events_terms *terms)
+ 	return TEST_OK;
+ }
+ 
++static int test__checkterms_topology(struct parse_events_terms *terms)
++{
++	static const struct {
++		enum parse_events__term_type type_term;
++		enum parse_events__term_val_type type_val;
++		u64 num;
++		const char *str;
++	} expected[] = {
++		{ PARSE_EVENTS__TERM_TYPE_CPU, PARSE_EVENTS__TERM_TYPE_NUM, 0, NULL },
++		{ PARSE_EVENTS__TERM_TYPE_CORE, PARSE_EVENTS__TERM_TYPE_NUM, 1, NULL },
++		{ PARSE_EVENTS__TERM_TYPE_CLUSTER, PARSE_EVENTS__TERM_TYPE_NUM, 2, NULL },
++		{ PARSE_EVENTS__TERM_TYPE_DIE, PARSE_EVENTS__TERM_TYPE_NUM, 3, NULL },
++		{ PARSE_EVENTS__TERM_TYPE_SOCKET, PARSE_EVENTS__TERM_TYPE_NUM, 4, NULL },
++		{ PARSE_EVENTS__TERM_TYPE_NODE, PARSE_EVENTS__TERM_TYPE_NUM, 5, NULL },
++		{ PARSE_EVENTS__TERM_TYPE_SOCKET, PARSE_EVENTS__TERM_TYPE_STR, 0, "0-1" },
++	};
++	struct parse_events_term *term;
++	size_t i = 0;
++
++	list_for_each_entry(term, &terms->terms, list) {
++		TEST_ASSERT_VAL("too many terms", i < ARRAY_SIZE(expected));
++		TEST_ASSERT_VAL("wrong type term", term->type_term == expected[i].type_term);
++		TEST_ASSERT_VAL("wrong type val", term->type_val == expected[i].type_val);
++		if (expected[i].type_val == PARSE_EVENTS__TERM_TYPE_NUM)
++			TEST_ASSERT_VAL("wrong num val", term->val.num == expected[i].num);
++		else
++			TEST_ASSERT_VAL("wrong str val", !strcmp(term->val.str, expected[i].str));
++		i++;
++	}
++	TEST_ASSERT_VAL("too few terms", i == ARRAY_SIZE(expected));
++	return TEST_OK;
++}
++
+ static int test__group1(struct evlist *evlist)
+ {
+ 	struct evsel *evsel = NULL, *leader;
+@@ -2552,6 +2585,10 @@ static const struct terms_test test__terms[] = {
+ 		.str   = "config=10,config1,config2=3,config3=4,config4=5,umask=1,read,r0xead",
+ 		.check = test__checkterms_simple,
+ 	},
++	[1] = {
++		.str   = "cpu=0,core=1,cluster=2,die=3,socket=4,node=5,socket=0-1",
++		.check = test__checkterms_topology,
++	},
+ };
+ 
+ static int test_event(const struct evlist_test *e)
+@@ -3151,6 +3188,309 @@ static int test__group_cpu_splitting(struct test_suite *test __maybe_unused,
  	return ret;
  }
  
 +/**
-+ * parse_to_evlist() - Parse an event string into a freshly allocated evlist.
-+ * @str: Event specification string to parse.
-+ * @fake_pmu: Whether to enable fake PMU mode during parsing.
-+ * @out: Output pointer receiving the parsed &struct evlist on success.
-+ *
-+ * Return: %0 on success, or a non-zero error code on parse or allocation failure.
-+ */
-+static int parse_to_evlist(const char *str, bool fake_pmu, struct evlist **out)
-+{
-+	struct parse_events_error err;
-+	struct evlist *evlist;
-+	int ret;
-+
-+	*out = NULL;
-+	evlist = evlist__new();
-+	if (!evlist)
-+		return -ENOMEM;
-+
-+	parse_events_error__init(&err);
-+	ret = __parse_events(evlist, str, /*pmu_filter=*/NULL,
-+			     /*cputype_filter=*/false, &err, fake_pmu,
-+			     /*warn_if_reordered=*/false, /*fake_tp=*/true);
-+	parse_events_error__exit(&err);
-+	if (ret) {
-+		evlist__put(evlist);
-+		return ret;
-+	}
-+	*out = evlist;
-+	return 0;
-+}
-+
-+/**
-+ * test__group_cpu_splitting() - Verify event group splitting for differing CPUs.
++ * test__topology_modifiers() - Verify parsing and filtering of topology terms.
 + * @test: Test suite descriptor (unused).
 + * @subtest: Subtest index (unused).
 + *
-+ * Return: %TEST_OK on success, %TEST_SKIP if fewer than two online CPUs exist
-+ *         on a core PMU, or %TEST_FAIL on mismatch.
++ * Return: %TEST_OK on success, %TEST_SKIP if no online core PMU CPUs exist,
++ *         or %TEST_FAIL on mismatch.
 + */
-+static int test__group_cpu_splitting(struct test_suite *test __maybe_unused,
-+				     int subtest __maybe_unused)
++static int test__topology_modifiers(struct test_suite *test __maybe_unused,
++				    int subtest __maybe_unused)
 +{
 +	struct perf_pmu *core_pmu = perf_pmus__find_core_pmu();
 +	struct perf_cpu_map *online = NULL, *pmu_cpus = NULL;
-+	struct perf_cpu cpu0, cpu1;
++	struct perf_cpu cpu0, cpu;
 +	struct evlist *evlist = NULL;
-+	struct evsel *e0, *e1, *e2, *e3;
++	struct evsel *evsel;
 +	char buf[512];
-+	int max_cpu;
++	int socket_id, die_id, cluster_id, core_id, node_id;
++	int other_core_id = -1;
++	unsigned int idx;
 +	int ret = TEST_FAIL;
 +
 +	if (!core_pmu)
@@ -187,141 +198,271 @@ index d5f0f4ca7ccd..6b02c63e8c91 100644
 +	pmu_cpus = perf_cpu_map__is_empty(core_pmu->cpus)
 +		   ? perf_cpu_map__get(online)
 +		   : perf_cpu_map__intersect(core_pmu->cpus, online);
-+	if (perf_cpu_map__nr(pmu_cpus) < 2) {
-+		ret = TEST_SKIP;
-+		goto out;
++	if (perf_cpu_map__is_empty(pmu_cpus)) {
++		perf_cpu_map__put(pmu_cpus);
++		perf_cpu_map__put(online);
++		return TEST_SKIP;
 +	}
 +
 +	cpu0 = perf_cpu_map__cpu(pmu_cpus, 0);
-+	cpu1 = perf_cpu_map__cpu(pmu_cpus, 1);
-+	max_cpu = perf_cpu_map__max(online).cpu;
-+	if (!perf_cpu_map__is_empty(core_pmu->cpus))
-+		max_cpu = max_t(int, max_cpu,
-+				perf_cpu_map__max(core_pmu->cpus).cpu);
 +
-+	/* Mixed-CPU group splits by effective CPU while keeping matching CPUs together. */
-+	snprintf(buf, sizeof(buf),
-+		 "{%s/cycles,cpu=%d/,%s/instructions,cpu=%d/,%s/cache-references,cpu=%d/,%s/cache-misses,cpu=%d/}",
-+		 core_pmu->name, cpu0.cpu, core_pmu->name, cpu1.cpu,
-+		 core_pmu->name, cpu0.cpu, core_pmu->name, cpu1.cpu);
-+	if (parse_to_evlist(buf, /*fake_pmu=*/false, &evlist)) {
-+		pr_debug("Failed to parse mixed-CPU group '%s'\n", buf);
-+		goto out;
-+	}
-+	if (evlist__nr_entries(evlist) != 4 || evlist__nr_groups(evlist) != 2) {
-+		pr_debug("Expected 4 events in 2 groups for '%s'\n", buf);
-+		goto out;
-+	}
-+	e0 = evlist__first(evlist);
-+	e1 = evsel__next(e0);
-+	e2 = evsel__next(e1);
-+	e3 = evsel__next(e2);
-+	if (e0->core.nr_members != 2 || !evsel__has_leader(e1, e0) ||
-+	    !perf_cpu_map__equal(e0->core.cpus, e1->core.cpus) ||
-+	    e2->core.nr_members != 2 || !evsel__has_leader(e3, e2) ||
-+	    !perf_cpu_map__equal(e2->core.cpus, e3->core.cpus) ||
-+	    perf_cpu_map__equal(e0->core.cpus, e2->core.cpus)) {
-+		pr_debug("Mixed-CPU group split mismatch for '%s'\n", buf);
-+		goto out;
-+	}
-+	evlist__put(evlist);
-+	evlist = NULL;
++	socket_id = cpu__get_socket_id(cpu0);
++	die_id = cpu__get_die_id(cpu0);
++	if (die_id < 0)
++		die_id = 0;
++	cluster_id = cpu__get_cluster_id(cpu0);
++	if (cluster_id < 0)
++		cluster_id = 0;
++	core_id = cpu__get_core_id(cpu0);
++	node_id = cpu__get_node(cpu0);
 +
-+	/* Same CPU stays in a single group. */
-+	snprintf(buf, sizeof(buf), "{%s/cycles,cpu=%d/,%s/instructions,cpu=%d/}",
-+		 core_pmu->name, cpu0.cpu, core_pmu->name, cpu0.cpu);
-+	if (parse_to_evlist(buf, /*fake_pmu=*/false, &evlist)) {
-+		pr_debug("Failed to parse same-CPU group '%s'\n", buf);
-+		goto out;
-+	}
-+	if (evlist__nr_groups(evlist) != 1 ||
-+	    evlist__first(evlist)->core.nr_members != 2) {
-+		pr_debug("Expected 1 group of 2 members for '%s'\n", buf);
-+		goto out;
-+	}
-+	evlist__put(evlist);
-+	evlist = NULL;
++	/* Find a second distinct core_id on the PMU, if available. */
++	if (core_id >= 0) {
++		perf_cpu_map__for_each_cpu_skip_any(cpu, idx, pmu_cpus) {
++			int c = cpu__get_core_id(cpu);
 +
-+	/* Superset CPU mask on a core PMU stays grouped with unrestricted sibling. */
-+	if (max_cpu >= 0) {
-+		snprintf(buf, sizeof(buf), "{%s/cycles,cpu=0-%d/,%s/instructions/}",
-+			 core_pmu->name, max_cpu, core_pmu->name);
++			if (c >= 0 && c != core_id) {
++				other_core_id = c;
++				break;
++			}
++		}
++	}
++
++	/* 1. socket=<N> filters CPUs to matching socket. */
++	if (socket_id >= 0) {
++		snprintf(buf, sizeof(buf), "%s/cycles,socket=%d/", core_pmu->name, socket_id);
 +		if (parse_to_evlist(buf, /*fake_pmu=*/false, &evlist)) {
-+			pr_debug("Failed to parse superset-CPU group '%s'\n", buf);
++			pr_debug("Failed to parse '%s'\n", buf);
 +			goto out;
 +		}
-+		if (evlist__nr_groups(evlist) != 1 ||
-+		    evlist__first(evlist)->core.nr_members != 2) {
-+			pr_debug("Expected superset group to stay intact for '%s'\n", buf);
++		evsel = evlist__first(evlist);
++		if (perf_cpu_map__is_empty(evsel->core.cpus) ||
++		    !perf_cpu_map__has(evsel->core.cpus, cpu0)) {
++			pr_debug("cpu0 missing from socket '%s'\n", buf);
++			goto out;
++		}
++		perf_cpu_map__for_each_cpu_skip_any(cpu, idx, evsel->core.cpus) {
++			if (cpu__get_socket_id(cpu) != socket_id) {
++				pr_debug("CPU %d has socket %d, expected %d\n",
++					 cpu.cpu, cpu__get_socket_id(cpu), socket_id);
++				goto out;
++			}
++		}
++		evlist__put(evlist);
++		evlist = NULL;
++
++		/* Range syntax socket=<N>-<N+1>. */
++		snprintf(buf, sizeof(buf), "%s/cycles,socket=%d-%d/",
++			 core_pmu->name, socket_id, socket_id + 1);
++		if (parse_to_evlist(buf, /*fake_pmu=*/false, &evlist)) {
++			pr_debug("Failed to parse range '%s'\n", buf);
++			goto out;
++		}
++		evsel = evlist__first(evlist);
++		if (!perf_cpu_map__has(evsel->core.cpus, cpu0)) {
++			pr_debug("cpu0 missing from socket range '%s'\n", buf);
++			goto out;
++		}
++		evlist__put(evlist);
++		evlist = NULL;
++
++		/* Combining cpu= and socket= intersects them. */
++		snprintf(buf, sizeof(buf), "%s/cycles,cpu=%d,socket=%d/",
++			 core_pmu->name, cpu0.cpu, socket_id);
++		if (parse_to_evlist(buf, /*fake_pmu=*/false, &evlist)) {
++			pr_debug("Failed to parse '%s'\n", buf);
++			goto out;
++		}
++		evsel = evlist__first(evlist);
++		if (perf_cpu_map__nr(evsel->core.cpus) != 1 ||
++		    perf_cpu_map__cpu(evsel->core.cpus, 0).cpu != cpu0.cpu) {
++			pr_debug("Expected single cpu0 for '%s'\n", buf);
++			goto out;
++		}
++		evlist__put(evlist);
++		evlist = NULL;
++
++		/* 2. die=<N> and cluster=<N>. */
++		snprintf(buf, sizeof(buf), "%s/cycles,die=%d,cluster=%d/",
++			 core_pmu->name, die_id, cluster_id);
++		if (parse_to_evlist(buf, /*fake_pmu=*/false, &evlist)) {
++			pr_debug("Failed to parse '%s'\n", buf);
++			goto out;
++		}
++		evsel = evlist__first(evlist);
++		if (!perf_cpu_map__has(evsel->core.cpus, cpu0)) {
++			pr_debug("cpu0 missing from die/cluster '%s'\n", buf);
 +			goto out;
 +		}
 +		evlist__put(evlist);
 +		evlist = NULL;
 +	}
 +
-+	/* Unrestricted software + unrestricted hardware stays grouped. */
-+	snprintf(buf, sizeof(buf), "{software/cpu-clock/,%s/cycles/}", core_pmu->name);
++	/* 3. core=<N> (intersection with socket=<N> and repeated union). */
++	if (core_id >= 0 && socket_id >= 0) {
++		snprintf(buf, sizeof(buf), "%s/cycles,socket=%d,core=%d/",
++			 core_pmu->name, socket_id, core_id);
++		if (parse_to_evlist(buf, /*fake_pmu=*/false, &evlist)) {
++			pr_debug("Failed to parse '%s'\n", buf);
++			goto out;
++		}
++		evsel = evlist__first(evlist);
++		if (!perf_cpu_map__has(evsel->core.cpus, cpu0)) {
++			pr_debug("cpu0 missing from socket+core '%s'\n", buf);
++			goto out;
++		}
++		perf_cpu_map__for_each_cpu_skip_any(cpu, idx, evsel->core.cpus) {
++			if (cpu__get_socket_id(cpu) != socket_id ||
++			    cpu__get_core_id(cpu) != core_id) {
++				pr_debug("CPU %d didn't match socket=%d core=%d\n",
++					 cpu.cpu, socket_id, core_id);
++				goto out;
++			}
++		}
++		evlist__put(evlist);
++		evlist = NULL;
++	}
++
++	if (core_id >= 0 && other_core_id >= 0) {
++		bool saw_core0 = false, saw_core1 = false;
++
++		snprintf(buf, sizeof(buf), "%s/cycles,core=%d,core=%d/",
++			 core_pmu->name, core_id, other_core_id);
++		if (parse_to_evlist(buf, /*fake_pmu=*/false, &evlist)) {
++			pr_debug("Failed to parse repeated core '%s'\n", buf);
++			goto out;
++		}
++		evsel = evlist__first(evlist);
++		perf_cpu_map__for_each_cpu_skip_any(cpu, idx, evsel->core.cpus) {
++			int c = cpu__get_core_id(cpu);
++
++			if (c == core_id)
++				saw_core0 = true;
++			else if (c == other_core_id)
++				saw_core1 = true;
++			else {
++				pr_debug("Unexpected core %d for '%s'\n", c, buf);
++				goto out;
++			}
++		}
++		if (!saw_core0 || !saw_core1) {
++			pr_debug("Repeated core union missing expected core for '%s'\n", buf);
++			goto out;
++		}
++		evlist__put(evlist);
++		evlist = NULL;
++	}
++
++	/* 4. node=<N> and legacy cache event 'node' is not shadowed. */
++	snprintf(buf, sizeof(buf), "%s/node/", core_pmu->name);
 +	if (parse_to_evlist(buf, /*fake_pmu=*/false, &evlist)) {
-+		pr_debug("Failed to parse unrestricted sw+hw group '%s'\n", buf);
++		pr_debug("Failed to parse legacy event '%s'\n", buf);
 +		goto out;
 +	}
-+	if (evlist__nr_groups(evlist) != 1) {
-+		pr_debug("Expected unrestricted sw+hw in 1 group for '%s'\n", buf);
++	evsel = evlist__first(evlist);
++	if (evsel->core.attr.type != PERF_TYPE_HW_CACHE) {
++		pr_debug("Wrong type %u for legacy node event\n", evsel->core.attr.type);
 +		goto out;
 +	}
 +	evlist__put(evlist);
 +	evlist = NULL;
 +
-+	/* Software and hardware with matching explicit CPU stay grouped. */
-+	snprintf(buf, sizeof(buf), "{software/cpu-clock,cpu=%d/,%s/cycles,cpu=%d/}",
-+		 cpu0.cpu, core_pmu->name, cpu0.cpu);
++	snprintf(buf, sizeof(buf), "%s/event=node/", core_pmu->name);
 +	if (parse_to_evlist(buf, /*fake_pmu=*/false, &evlist)) {
-+		pr_debug("Failed to parse matched-CPU sw+hw group '%s'\n", buf);
-+		goto out;
-+	}
-+	if (evlist__nr_groups(evlist) != 1) {
-+		pr_debug("Expected matched-CPU sw+hw in 1 group for '%s'\n", buf);
++		pr_debug("Failed to parse legacy event '%s'\n", buf);
 +		goto out;
 +	}
 +	evlist__put(evlist);
 +	evlist = NULL;
 +
-+	/* Unrestricted software (all CPUs) splits from single-CPU hardware event. */
-+	snprintf(buf, sizeof(buf), "{software/cpu-clock/,%s/cycles,cpu=%d/}",
-+		 core_pmu->name, cpu0.cpu);
-+	if (parse_to_evlist(buf, /*fake_pmu=*/false, &evlist)) {
-+		pr_debug("Failed to parse mismatched sw+hw group '%s'\n", buf);
++	if (node_id >= 0) {
++		snprintf(buf, sizeof(buf), "%s/node,node=%d/", core_pmu->name, node_id);
++		if (parse_to_evlist(buf, /*fake_pmu=*/false, &evlist)) {
++			pr_debug("Failed to parse '%s'\n", buf);
++			goto out;
++		}
++		evsel = evlist__first(evlist);
++		if (evsel->core.attr.type != PERF_TYPE_HW_CACHE ||
++		    !perf_cpu_map__has(evsel->core.cpus, cpu0)) {
++			pr_debug("Unexpected result for '%s'\n", buf);
++			goto out;
++		}
++		perf_cpu_map__for_each_cpu_skip_any(cpu, idx, evsel->core.cpus) {
++			if (cpu__get_node(cpu) != node_id) {
++				pr_debug("CPU %d has node %d, expected %d\n",
++					 cpu.cpu, cpu__get_node(cpu), node_id);
++				goto out;
++			}
++		}
++		evlist__put(evlist);
++		evlist = NULL;
++	}
++
++	/* 5. Nonexistent socket/core/node rejected when !fake_pmu. */
++	snprintf(buf, sizeof(buf), "%s/cycles,socket=99999/", core_pmu->name);
++	if (!parse_to_evlist(buf, /*fake_pmu=*/false, &evlist)) {
++		pr_debug("Expected failure for '%s'\n", buf);
 +		goto out;
 +	}
-+	if (evlist__nr_groups(evlist) != 0) {
-+		pr_debug("Expected mismatched sw+hw group to split for '%s'\n", buf);
++	snprintf(buf, sizeof(buf), "%s/cycles,socket=bad/", core_pmu->name);
++	if (!parse_to_evlist(buf, /*fake_pmu=*/false, &evlist)) {
++		pr_debug("Expected failure for '%s'\n", buf);
++		goto out;
++	}
++	snprintf(buf, sizeof(buf), "%s/cycles,socket=2-1/", core_pmu->name);
++	if (!parse_to_evlist(buf, /*fake_pmu=*/false, &evlist)) {
++		pr_debug("Expected failure for '%s'\n", buf);
++		goto out;
++	}
++	snprintf(buf, sizeof(buf), "%s/cycles,socket/", core_pmu->name);
++	if (!parse_to_evlist(buf, /*fake_pmu=*/false, &evlist)) {
++		pr_debug("Expected failure for valueless '%s'\n", buf);
++		goto out;
++	}
++
++	/* 6. fake_pmu accepts valid numeric topology IDs even if nonexistent on host. */
++	if (parse_to_evlist("fake_uncore/config=1,socket=99999/", /*fake_pmu=*/true, &evlist)) {
++		pr_debug("Expected fake_pmu success for nonexistent socket\n");
++		goto out;
++	}
++	evsel = evlist__first(evlist);
++	if (perf_cpu_map__is_empty(evsel->core.cpus)) {
++		pr_debug("Expected non-empty cpus with fake_pmu\n");
 +		goto out;
 +	}
 +	evlist__put(evlist);
 +	evlist = NULL;
 +
-+	/* Software follower with explicit CPU stays grouped with matching non-leader member. */
-+	snprintf(buf, sizeof(buf),
-+		 "{%s/cycles,cpu=%d/,%s/instructions,cpu=%d/,software/task-clock,cpu=%d/}",
-+		 core_pmu->name, cpu0.cpu, core_pmu->name, cpu1.cpu, cpu1.cpu);
-+	if (parse_to_evlist(buf, /*fake_pmu=*/false, &evlist)) {
-+		pr_debug("Failed to parse sw follower matched-member group '%s'\n", buf);
++	if (!parse_to_evlist("fake_uncore/config=1,socket=bad/", /*fake_pmu=*/true, &evlist)) {
++		pr_debug("Expected fake_pmu failure for invalid socket syntax\n");
 +		goto out;
 +	}
-+	if (evlist__nr_entries(evlist) != 3 || evlist__nr_groups(evlist) != 1) {
-+		pr_debug("Expected sw follower to stay grouped with cpu1 member for '%s'\n", buf);
-+		goto out;
++
++	/* 7. Distinct core= modifiers split grouped events across cores. */
++	if (core_id >= 0 && other_core_id >= 0) {
++		struct evsel *e0, *e1;
++
++		snprintf(buf, sizeof(buf), "{%s/cycles,core=%d/,%s/instructions,core=%d/}",
++			 core_pmu->name, core_id, core_pmu->name, other_core_id);
++		if (parse_to_evlist(buf, /*fake_pmu=*/false, &evlist)) {
++			pr_debug("Failed to parse mixed-core group '%s'\n", buf);
++			goto out;
++		}
++		if (evlist__nr_entries(evlist) != 2 || evlist__nr_groups(evlist) != 0) {
++			pr_debug("Expected 2 ungrouped events for '%s'\n", buf);
++			goto out;
++		}
++		e0 = evlist__first(evlist);
++		e1 = evsel__next(e0);
++		if (!evsel__is_group_leader(e0) || e0->core.nr_members != 1 ||
++		    !evsel__is_group_leader(e1) || e1->core.nr_members != 1 ||
++		    perf_cpu_map__equal(e0->core.cpus, e1->core.cpus)) {
++			pr_debug("Distinct core groups did not split cleanly for '%s'\n", buf);
++			goto out;
++		}
++		evlist__put(evlist);
++		evlist = NULL;
 +	}
-+	e0 = evlist__first(evlist);
-+	e1 = evsel__next(e0);
-+	e2 = evsel__next(e1);
-+	if (e0->core.nr_members != 1 || e1->core.nr_members != 2 ||
-+	    !evsel__has_leader(e2, e1)) {
-+		pr_debug("Unexpected group layout for '%s'\n", buf);
-+		goto out;
-+	}
-+	evlist__put(evlist);
-+	evlist = NULL;
 +
 +	ret = TEST_OK;
 +out:
@@ -334,11 +475,11 @@ index d5f0f4ca7ccd..6b02c63e8c91 100644
  static struct test_case tests__parse_events[] = {
  	TEST_CASE_REASON("Test event parsing",
  			 events2,
-@@ -2960,6 +3165,7 @@ static struct test_case tests__parse_events[] = {
- 			 "no aliases in sysfs"),
+@@ -3166,6 +3506,7 @@ static struct test_case tests__parse_events[] = {
  	TEST_CASE("Parsing of aliased events", pmu_events_alias2),
  	TEST_CASE("Parsing of terms (event modifiers)", terms2),
-+	TEST_CASE("Group splitting for differing event CPUs", group_cpu_splitting),
+ 	TEST_CASE("Group splitting for differing event CPUs", group_cpu_splitting),
++	TEST_CASE("Parsing of topology modifiers", topology_modifiers),
  	{	.name = NULL, }
  };
  
