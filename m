@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410256;
-	b=zOyxGdfRmzQTf65t2DsZ1sgfVxvvrHkJcORbJ40OqCNuOd/cYzvZDjtmQ1lsgR/x+nzX
-	 l6l+CgIPfglxuDpHIJ3RKXrymB5ZDv8M/amLlQ+1EKYoJdKj2qPAAZYtiURjssuDXqxG2
-	 DjlFL/ERCZjNYK7zmCmOHVgTtJfrzdZM0x76J4qwZ4TdkgtP+ttjy5lu2bCi5KR4r3IIU
-	 A8aRoVRinY8dkYgshkzVLnP9baOT2skmyMlNOENcG1oP3WFLN2hjWRu77Z9HtFy54ANy4
-	 ekKW/slKbyF7QwCSWsmVF6NtVOZ5YMfTvQBN8nyvCg4btaCis9ZfUJBxsKdw3ErZbpA==
+	t=1797410355;
+	b=QMtkMn131iXmzG0qsQdvqMEjvYJOOiuYK/FAlOWbWmTVYKVAZPOLoQRK4hD0OY90g16y
+	 1kKnr1Abyk3pmRWeRqxpp14nKkRmDLquc9/OcuFJAzo/1ygqpneYwqHgGAevwFXZW3XtH
+	 rRR7A3Ub9N+gAT2UuIs+/Y01hdtAcUEAWcZmMbvatWCIL3EJu+2U8sd9lGews1q+XFhqk
+	 byc7z9fE+J6rwsgIXoHowHFLdtYGI16/zEPcGOaWr/8yxjSuF8IgvkWN20UYWdcu34Ffu
+	 TKOQMnEAEPSqVbZqoXbYwhyeFz3tJpE/t0vF0kcmAZFLFMEd9KglWFx+cgVxxxuneRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410256;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=MZoq75uIviMS/uvvKd+iScOr7MW+Vp2dkfN+Gzzd3tE=;
-	b=RIK7AwDC+EQU7hNs6jTCt66HOvZUjX4B9o8h18jCFlCFRNi/r9X/2Kfxl0XygM28z2UR
-	 IKuSx+yEA59t/c37LuGU97hRCyzCZYT1mOnL3z9Ldc9JxaFWxKF/RDEU6IK6RhAbO74KF
-	 uxH+bb6Rwrtja1rPeGc1afmYbwCVRJsgJHEJNy4fyxHbf4K7XOH0NtdzQrr6E6vkR8r+Q
-	 u6TGJtx6JZ7MCtm4JVkh3VFOssDHvcSthhkZCludhaK742KzU3WAfx0rgDVi7ON8eTE/H
-	 wNW1FtrUv8DfcUfIdURCM82gXhg/tStwWKu4iHe11W8Q5e1YuPkQ43ASA/Y5JMHr56Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410355;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=BBhJX7t22QAxsKWskTndpJStJNsAza64wkICB1j1wQc=;
+	b=XzMH3DGVGnTsA4ZXB+e6hG5qmoNZj+DisjjuXoudMpSwwVKqLXDU3ttwf4ifFuty7Ji9
+	 u0s4wVh+K6bp76dnfBawpbLG6C6yAJh2Z1Ct3URgfgT5aHI7tnEOIpNlT1W84iyWt5kxC
+	 7E76ajnh0syarNG/nB/oJsY6pkAuDyBBxK8qoX2FP2QSxlpV8Quk/yB/Ke4ExPO1Q1gyP
+	 VYv0+uDrMauIVfyOh3E0e8tSS7lfh0Hg7s9wlk+LN2yWv69vrK2Had4zwYM0PCI4chvwA
+	 NfpQJZdQi6x6vKekNGb1443ABFAd2j0N0qaCUsqjJY6BKLXj1hR6uSDm/7kdDmz1EcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aJhbLCxo;
-	arc=none smtp.remote-ip=91.218.175.56
-Received: from mta0.migadu.com (out-56.mta0.migadu.com [91.218.175.56])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WoSySJ9O;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A24D606A31F
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 08:37:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A24D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB588606A321
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 08:39:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aJhbLCxo
-X-Envelope-To: linux-perf-users@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=XYIeME+Yw0o0kbLCyjAfAUB9tNBFzG5GWNqcATYWTtA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797410251; v=1; x=1798015051;
- b=aJhbLCxoCKUiKBZlX3URuSjRdLbXgMUsnm+fXkuwSLEoXXFw8lAAfuaOIsiF1eMidg2Gi9Hd
- sKU89lht2uMMO/VlG1VyAcM9CxuOMjb80L3b3mrQFyE/HjYHVcI9fAt609YzSWbnBCsxhFRL+Wi
- Fq4RaNBHjvS1Gew9wMxkyCpI=
-X-Envelope-To: linux-perf-users@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 85fbae40607bdecd;
-	Wed, 16 Dec 2026 08:37:31 +0000
-X-Mizu-Trace-ID: 85fbae40607bdecd
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <69a037b4-95ac-40fa-8f63-1f9e6b2b82ba@linux.dev>
-Date: Wed, 16 Dec 2026 00:37:24 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WoSySJ9O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D00F1F00936;
+	Wed, 16 Dec 2026 08:39:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797410355;
+	bh=BBhJX7t22QAxsKWskTndpJStJNsAza64wkICB1j1wQc=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=WoSySJ9OUKK209tTpBdtU+OczFYhc+ZfB+WrrvVM8TBYBtMSDdO/ZcPOfCFy1aple
+	 HD9RlMo/EWX6xBhiiiEf6sxypOgFZIJWc3ggCQwOgJWY3cXlgSaotwIpNGiahBp/bS
+	 swBGnATysnZenD2TR6+z2TIaOpAPg5UnUbW48r6ij+u7D+/nUn9wjuS2tUDEAP+s0q
+	 P8IJXf85dAfSlxOV78GsjFpoldjmt83o7+FMef7nYYfn+ikQdld95SkDZ3//b64nad
+	 XlgENs/QqS2N2Bk5NgYzYtcrEMRDLbv1D+xSyH+GPJGAcwWHqQwnckgG3VanOtke8a
+	 psNxP66a6t4cA==
+Message-ID: <sashiko-outbox-272528@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 1/4] perf tool_pmu: Add memory events
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ian Rogers" <irogers@google.com>, linux-perf-users@vger.kernel.org
+In-Reply-To: <20261216081658.1172967-2-irogers@google.com>
+References: <20261216081658.1172967-1-irogers@google.com>
+ <20261216081658.1172967-2-irogers@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -58,92 +59,158 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [External] Re: [PATCH v9 00/20] Add Counter delegation ISA
- extension support
-To: yunhui cui <cuiyunhui@bytedance.com>, Paul Walmsley <pjw@kernel.org>
-Cc: patchwork-bot+linux-riscv@kernel.org, linux-riscv@lists.infradead.org,
- will@kernel.org, acme@kernel.org, anup@brainfault.org, irogers@google.com,
- robh@kernel.org, mark.rutland@arm.com, jolsa@kernel.org, krzk+dt@kernel.org,
- james.clark@linaro.org, namhyung@kernel.org,
- linux-arm-kernel@lists.infradead.org, conor@kernel.org,
- linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- devicetree@vger.kernel.org
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com>
- <179680500590.1711737.8437743032289997375.git-patchwork-notify@kernel.org>
- <1a89bc07-b216-4a0b-90cb-2d3275d8a451@linux.dev>
- <b1c518a0-837b-27fd-78e4-875360d4a9ff@kernel.org>
- <4ea46c9f-8b54-4d53-925a-ca541548366d@linux.dev>
- <CAEEQ3w=LcsYmOX-NRdj-_ximD+TpQzMb2+1iwTbDkGDDu=Swrw@mail.gmail.com>
-Content-Language: en-US
-From: Atish Patra <atish.patra@linux.dev>
-In-Reply-To: <CAEEQ3w=LcsYmOX-NRdj-_ximD+TpQzMb2+1iwTbDkGDDu=Swrw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 08:39:14 +0000
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] perf tool_pmu: smaps_rollup events fail with ESRCH on kernel
+  threads
+- [Low] perf tool_pmu: unverified PID-reuse reopen in
+  tool_pmu__transfer_memory_fd()
+--
 
-On 12/14/26 5:32 AM, yunhui cui wrote:
-> Hi Atish,
->
-> On Mon, Dec 14, 2026 at 5:24 PM Atish Patra <atish.patra@linux.dev> wrote:
->>
->> On 12/11/26 7:40 PM, Paul Walmsley wrote:
->>> Hi Atish,
->>>
->>> On Fri, 11 Dec 2026, Atish Patra wrote:
->>>
->>>> Hi Paul,
->>>> I have sent a v10 based on riscv/for-next that you can apply directly after
->>>> dropping the existing patches.
->>>> If it is too much hassle, please let me know. I can send the fix commits for
->>>> appropriate original commits that
->>>> you can squash as well. Please let me know whatever you prefer.
->>>>
->>>> Thanks for rebase and queuing the patches!
->>> Thank you for updating the series so quickly.  I went ahead and replaced
->>> the rebased v9 with your v10 in riscv/for-next.
->>>
->> Thanks. Sashiko found couple of minor regression against mainline this time
->> due to previous rebase errors. I will send a separate fix for that. If
->> you can squash
->> it, that would be great.
->>
->> The other sashiko review comment/proposed fixes are new corner case bugs
->> that I will
->> send a separate series that can be merged later.
->>
-> Thanks for the update and for working on the fixes.
->
-> Sashiko review:
-> https://sashiko.dev/#/patchset/20261211-counter_delegation-v10-0-f1cf3eba83ab%40meta.com
->
-> Some of these are real functional issues, including:
->
-> - Patches 6/10 and 8/10: with perf_user_access=2, a cycles event can be
-> assigned to hpmcounter3 and advertised as readable from userspace,
-> but reading it causes SIGILL.
-Yes. I am working on all the functional fixes and will try to send it 
-tomorrow.
+commit 1d10661a06ed55cda91dbdb914de0bc2425257bb
+Author: Ian Rogers <irogers@google.com>
 
-> ...
->
-> Personally, I'd suggest sending a v11 incorporating the functional
-> fixes along with the rebase corrections, so the complete series can
-> be reviewed and tested together before it is sent upstream.
+perf tool_pmu: Add memory events
 
-IMO, these are just fixes and can go in separately. Some of them exist 
-mainline while some present in v10.
-I could group together the fixes based on various esoteric use cases 
-Sashiko comes up
-so that it would be easier to review and we can land everything before 
-7.5 release.
-If squashed into the v11, it would be just lost in the big series.
+This commit adds 26 tool PMU events backed by /proc/<pid>/statm and
+/proc/<pid>/smaps_rollup, supporting both per-process tracking with
+thread-group deduplication and system-wide aggregation.
 
-But I would go with whatever Paul prefers as I suggested in the other 
-thread.
+> diff --git a/tools/perf/util/tool_pmu.c b/tools/perf/util/tool_pmu.c
+> index d2f7591747d94..a026d243fa06c 100644
+> --- a/tools/perf/util/tool_pmu.c
+> +++ b/tools/perf/util/tool_pmu.c
 
-> Thanks,
-> Yunhui
->
->
->>> - Paul
+[ ... ]
+
+> @@ -258,19 +607,436 @@ static int tool_pmu__read_stat(struct evsel *evsel=
+, int cpu_map_idx, int thread,
+
+[ ... ]
+
+> +static int open_memory_pid_dir(enum tool_pmu_event ev, int pid,
+> +			       struct perf_thread_map *threads, int thread,
+> +			       int *seen_tgids, size_t seen_tgids_cap,
+> +			       int *out_fd, int *out_tgid)
+> +{
+
+[ ... ]
+
+> +	if (!redirected) {
+> +		int probe =3D memory_dir_probe_mm(dir_fd, file);
+> +
+> +		if (probe < 0) {
+> +			close(dir_fd);
+> +			return probe;
+> +		}
+> +		if (probe =3D=3D 0) {
+> +			/*
+> +			 * Skip a NULL-mm thread (such as a zombie thread-group
+> +			 * leader after pthread_exit()) without recording its
+> +			 * tgid so a live sibling later in @threads opens it.
+> +			 */
+> +			if (seen_tgids && seen_tgids_cap && tgid > 0 &&
+> +			    memory_dir_has_sibling_after(dir_fd, threads, thread)) {
+> +				close(dir_fd);
+> +				return 0;
+> +			}
+> +			if (!tool_pmu__is_statm_event(ev)) {
+> +				int test_fd =3D openat(dir_fd, file, O_RDONLY | O_CLOEXEC);
+> +
+> +				if (test_fd < 0) {
+> +					int err =3D -errno;
+> +
+> +					if (err =3D=3D -ENOENT &&
+> +					    faccessat(dir_fd, "stat", F_OK, 0) < 0)
+> +						err =3D -ESRCH;
+> +					close(dir_fd);
+> +					return err;
+> +				}
+> +				close(test_fd);
+> +			}
+> +		}
+> +	}
+
+[Severity: Medium]
+Will this break smaps_rollup-backed memory events under
+perf stat -a --per-thread?
+
+Under -a --per-thread, evsel_list->core.threads includes every single-threa=
+ded
+kernel thread (task->mm =3D=3D NULL) and ignore_missing_thread is false.  H=
+ere
+probe is 0 and memory_dir_has_sibling_after() returns false, so openat() on
+smaps_rollup always fails with -ESRCH from smaps_rollup_open().
+
+evsel__tool_pmu_open() then unwinds and sets threads->err_thread, causing
+stat_handle_error() to remove the kernel thread from the shared
+evsel_list->core.threads without shifting core.fd or memory_stat.snapshots =
+in
+earlier already-opened evsels (such as cycles or memory_size).  That
+permanently misaligns thread indices in earlier events, misattributing coun=
+ts
+to user processes and dropping trailing threads, and also triggers an O(K*N)
+open-close-retry loop across all kernel threads.
+
+[ ... ]
+
+> +static void tool_pmu__transfer_memory_fd(struct evsel *evsel,
+> +					 struct perf_thread_map *threads,
+> +					 int fd_nr, int snap_nr,
+> +					 int thread_idx, int old_fd)
+> +{
+
+[ ... ]
+
+> +	for (int t =3D 0; t < limit; t++) {
+> +		int t_tgid =3D -1, pid_t, new_fd =3D -1;
+> +		int tmp_seen[2] =3D { 0, 0 };
+> +		char buf[64];
+> +
+> +		if (t =3D=3D thread_idx || FD(evsel, 0, t) >=3D 0)
+> +			continue;
+> +		if (evsel->memory_stat.snapshots && t < snap_nr) {
+> +			struct tool_pmu_memory_snapshot *t_snap =3D
+> +				xyarray__entry(evsel->memory_stat.snapshots, 0, t);
+> +
+> +			t_tgid =3D t_snap->tgid;
+> +		}
+> +		if (t_tgid !=3D old_tgid)
+> +			continue;
+> +
+> +		pid_t =3D perf_thread_map__pid(threads, t);
+> +		if (pid_t <=3D 0)
+> +			continue;
+> +
+> +		if (old_fd_live) {
+> +			snprintf(buf, sizeof(buf), "task/%d", pid_t);
+> +			if (faccessat(old_fd, buf, F_OK, 0) =3D=3D 0) {
+> +				FD(evsel, 0, t) =3D old_fd;
+> +				return;
+> +			}
+> +		}
+> +		if (open_memory_pid_dir(ev, pid_t, threads, t, tmp_seen,
+> +					ARRAY_SIZE(tmp_seen), &new_fd, NULL) =3D=3D 0 &&
+> +		    new_fd >=3D 0) {
+> +			FD(evsel, 0, t) =3D new_fd;
+> +			break;
+> +		}
+> +	}
+
+[Severity: Low]
+Can this fallback open_memory_pid_dir() call bind FD(evsel, 0, t) to an
+unrelated process if pid_t exited and its TID was recycled?
+
+Because out_tgid is NULL, tool_pmu__transfer_memory_fd() never verifies that
+the reopened /proc/<pid_t> still has tgid =3D=3D old_tgid, leaving snap->tg=
+id set
+to old_tgid while reading memory from the recycled process.  Passing &new_t=
+gid
+and checking new_tgid =3D=3D old_tgid before installing new_fd would avoid =
+this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216081658.1172=
+967-1-irogers@google.com?part=3D1
