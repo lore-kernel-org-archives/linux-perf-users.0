@@ -1,45 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797395281;
-	b=To2MQg0h6LXIGDKT6tJ1grq1Z+/O+Mf1uoDBMDzpFpZJS5VTRqUop6oPTRa6ajv2KDCZ
-	 USaWEiwgvLRd0yIeJtVmEZCJA2opF1rkYC4nUAm7jJixIGlGB+dOHnkOArPlNcAp3em36
-	 wSSy4aSyhkWQbawPbBQFT5VMpHYK5J5nGgz/zr/iVO03ArGsGoYeRkOZBmAbJV0tc+ePV
-	 Mjs8mZWw0Qoo3bjSFa3CS/HAD7HJrg7RAy8moRoybiVePbkxEblRGHfuUPON8SIrJGYn4
-	 tOf1s0y8iNO3y7M6bd8nqy9JhuClO5e2Xh3R9UiGNsU7LH79db9vv9zH01+pLq9np9A==
+	t=1797395343;
+	b=yk0znl1ot1dT/MmTBFe6zBL4XyomI+WrkiGez5c+HNj1RMLPz+/ovIae3gddgEFjw73I
+	 AUWRN1JXx5CPkHqYFkoO+GTeZBBqPKYCjrTOaTEIQjU8LA3V74QCA3yy0HV3626jEoopM
+	 KeCpDh3kRgTfHdCD5aGE4GGGUxLTVmNcjyZdR+fppXvhC+/n/B2TslqRIet7EuAIoq00J
+	 NCYGBA5nUdN+5GMgnvJEQBe+7uPd5LwXS0tp6B89C9mRy4rej93/rBAo1WOY+sIfFQ8qS
+	 CJ8qHEuGUlr7GsREa8fIPYrymM66WSPGpPszzry/i4KwAZXmaUQGWKHxQ4LI42i3EVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797395281;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=5M6hDJmhjfAcKvomAfTVd12AYbedCfqPE0ZOj0bz5Z8=;
-	b=yWINeiJySxwK+vdk7MnpMc4LRhFbXjwWO+Cl7iid48DK17W7v2YK6lpTcvYZNcy395js
-	 vgYhh/RXhfAToc6ygaHm+nKkCy5hjindnzc0sOhifI8WUrvl01yEwWucfADDrpBn6l02Z
-	 tLHOdwAa8K+9J7oonYIqrZVNsftYnIwcj2dmjNBxiPgrZZqRm/kXEsgaDD/8jK8DseXt0
-	 ZtNqXRpEKJi5Bu+6OdBVmDoxbIKPmNmsZBUEuQ8nSQ7MduKcQgNmYWAyeUaUVReJvm1Ck
-	 DIpnvuTu/RRB5I+OojtqVOf6NfOetFw+yKsiB0wjbsDWeNy50UQu2fS3XBzTjRw8evA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797395343;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jwOcKcI6Q3YfjuEZmqJbNmAwEDmE7yDEHlQV/1pwRm8=;
+	b=nwW+zmyfnWAB8mjXO3QekNfLjtSeEVHd/ClwHI+NbFYhoAeHdX1RGok/HqggPVe/0+zQ
+	 Cs0sj81++j8rwXA0Ujvfp+KdHQ8i4SdNKed1UAIeATlUi3fwJMRgsf5AUwy5APA3FCUoE
+	 f4XwnTLtLFlJdgaI+T33iK10XPyK4yWMeLysedB0rAOTnrgGY6x3xfG631i9dSo13iCO9
+	 q2L7wkLUhuNCocqmDMn6U0aOGu7rCmMLWYo3U23A7vsjrSZ9MU07DQhC5a1HWvo9S1RX0
+	 1HXBU7pZxbRc6A9Or1Tw1BlFA6HrjGXkDld8C9ca4NXatgJfdCGYTqWQP2jDjJ3Fkhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fi3rr0nd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WZ5B3h3T;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBF38606A31D;
-	Wed, 16 Dec 2026 04:28:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0889C606A31F
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 04:29:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0889C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fi3rr0nd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7BBB1F00936;
-	Wed, 16 Dec 2026 04:27:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797395281;
-	bh=5M6hDJmhjfAcKvomAfTVd12AYbedCfqPE0ZOj0bz5Z8=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=Fi3rr0ndFXatbpvVGgLcbinZM7kIulet+coMDYdWqSXf6ijx9GJAuKy0SI+BHgII+
-	 Z7XuQXMdzqvbbvHxpFWSfCJp9PaniSqJOFi84uoXe6vFuqh0znGDlwEG4f/YoQ228V
-	 jSvZUF6FkdIkPQUBi7vFrCi5VB4qlaF7XFLGkSqkjC1XtWZhSe4Uv1kRnPud2cRuKk
-	 BAW88kUWfXkfolh1w1RJbaMPorN5JaJ5JBhB8IjN6EgyA10/H9pOB2s1MPwYtaDuhL
-	 73ojSmIopja1cwMS4XD3oOoAULrbOoDYL2T6aG8lH7+ac/F1UGwOXc1hP8yj+3iaND
-	 4Z6/UHjzeXrCQ==
-Content-Type: multipart/mixed; boundary="===============5806181763994620647=="
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WZ5B3h3T
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38a2dca7d39so2494331eec.0
+        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 20:29:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797395342; x=1798000142; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jwOcKcI6Q3YfjuEZmqJbNmAwEDmE7yDEHlQV/1pwRm8=;
+        b=WZ5B3h3T+trTgE8d7mxWMinw68Q1d+nVsqdyHcQx12DxJyLn2cJi+195EWCwU9YZPT
+         VwQaxPo7F66QvYqlllYKWOPcTjABF4Fjn8lo2tJ6qRqZxJDCsjXaPGWbeoYkZ7owcT+6
+         aQEuq2u/agcWGSeVx5BI57/YjPlVE0A/dAGTxrHB8YglekuSSaN1f84+pdSuSxcNGfAs
+         +663Thd/fLIRpn/bZdIPy/nf4SNNI2L+OASPvHXzmVHQ33koCXUd+3lt8jNhdXZ6RPAI
+         gRuhHEIn4WQPBlHBvMSRjOv6dXUDOrZ9phJKzQohfUslDWBy7E2sCDA5+d/B0XuwL3xl
+         hMJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797395342; x=1798000142;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jwOcKcI6Q3YfjuEZmqJbNmAwEDmE7yDEHlQV/1pwRm8=;
+        b=xhF/EQ91RA57KKHWNfjwgIylgEQc9PWzYPJNWij4BMFaQADwYdQsx2AXdY+QgrUIzm
+         enfQWzrb5WHoB43DYg22JIXq325SpXCmnoXQ1tiRAtLl1BfudQPD+r65m6nCJnfDCX1K
+         KwkMak5Z9J8mbkhmRHFexYRobn61t3B2B7a7BPirJm0EqJTd38mgXVA0Iw9qyMlzi9xH
+         U5k5wCExn0OZVnGfu3/sX4Jhx1y/dAxG0U0c4Vh1WZMHaoZKB6PI7/wbO5a+l4seKjlX
+         D/iRFTlIw7PnSJpTUt8aMX/bXeVOINntducfIlfCypynSS8L8zlevBuEvl9Sh9eDzmGG
+         pVOg==
+X-Gm-Message-State: AB4q+uGyCGwVX7HFkDxsgpS21QO5bTjbRR2pABE2Ed5RSRsuS35WiFFz
+	keMLYVNEE5AJjapi/kvYZpx6ag6z+USQfLTM8j4Xa+n1kPFlef6oyezk0O/xLFykX2E=
+X-Gm-Gg: AZFdTZfMwmZxNTG8rlRwxCAX8YzqUzPLTNSWAz5FhM20T7t2JtjHyKU/CXxdumrBkC+
+	LB9sTjCDMQ3wlxua33W1C8ZSxpyfDZ6EQWm5b4a2k23XJx7aiL/ovjaEMUbGjZcjTKa77KMbRen
+	ynRK+H29sVIdknrvPIt5oKiQy8Zz6DYNXitpuI3R7YfN635cn0fp7oILMPIbLjNI7B9XyWxsvbY
+	lCxUcd4THO6t2M1jU8xYgdBhVG3Pwl6UG+3m8pacxElDHmNyz/TXTSIQqQ7t391UUQiBCcznFyF
+	LzsI+BfkXfg4+N22XOBaMyrjCk68P/saIUQZ4mMynjERBa2Q19UQeaVH6nFkaECqDGm1syH0v7b
+	GxA1lb0UTpvwMAREQF6uhorM1CVrwDx84bVzzPw/88g8Mn5mp99sJSOJQWUubANtkmmjLgPk0ea
+	XYSF+jN1RuOHImPq1f/PlFf+1RIJglwaG9qEl65IWSeG0EkTM3hIUxuABn8HfNwTfFPlR0WqlnM
+	AUttZurwPNxFMKQB1lyn/1kf/WUvIyRWdomxyummWLZKEOZS5wte7N9xwO6PnLmRem4jS6zfQ93
+	VXjW51GgDaGqkDSNffG23SZS7XolPvVwn2ZJQ1DvgQ==
+X-Received: by 2002:a05:7301:4b15:b0:387:717a:9086 with SMTP id 5a478bee46e88-38a5769a668mr1165896eec.21.1797395341908;
+        Tue, 15 Dec 2026 20:29:01 -0800 (PST)
+Received: from a1-free ([2603:c021:8021:f000:0:1865:8c38:18fc])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a99329sm8969952eec.29.2026.12.15.20.28.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 20:29:01 -0800 (PST)
+From: TAKANO Mitsuhiro <takano32@gmail.com>
+To: linux-perf-users@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+Cc: Ian Rogers <irogers@google.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Hang Zhengyang <hang.zhengyang1010@gmail.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-kernel@vger.kernel.org,
+	TAKANO Mitsuhiro <takano32@gmail.com>
+Subject: [PATCH v26 0/3] perf stat: Refuse a group mixing tool and kernel events
+Date: Wed, 16 Dec 2026 04:28:55 +0000
+Message-ID: <20261216042858.1914294-1-takano32@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261215202753.1520091-1-takano32@gmail.com>
+References: <20261215202753.1520091-1-takano32@gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -49,107 +107,49 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <c1a3d948f48c2ec42be7d6660a154da9360b47d5ae63367659974878e086468a@mail.kernel.org>
-In-Reply-To: <20261216034126.786115-5-jp.kobryn@linux.dev>
-References: <20261216034126.786115-5-jp.kobryn@linux.dev>
-Subject: Re: [PATCH bpf-next v2 4/4] selftests/bpf: Test uprobes and fork() with busy mmap_lock
-From: bot+bpf-ci@kernel.org
-To: jp.kobryn@linux.dev,bpf@vger.kernel.org,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,oleg@redhat.com,peterz@infradead.org,ljs@kernel.org,jannh@google.com
-Cc: alexei.starovoitov@gmail.com,eddyz87@gmail.com,memxor@gmail.com,mhiramat@kernel.org,jolsa@kernel.org,akpm@linux-foundation.org,liam@infradead.org,surenb@google.com,david@kernel.org,vbabka@kernel.org,hughd@google.com,kees@kernel.org,mingo@redhat.com,tglx@kernel.org,x86@kernel.org,gourry@gourry.net,martin.kelly@crowdstrike.com,andrey.grodzovsky@crowdstrike.com,linux-open-source@crowdstrike.com,linux-trace-kernel@vger.kernel.org,linux-mm@kvack.org,linux-perf-users@vger.kernel.org,linux-kernel@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed, 16 Dec 2026 04:27:57 +0000 (UTC)
+Content-Transfer-Encoding: 8bit
 
---===============5806181763994620647==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+perf stat: Refuse a group mixing tool and kernel events
 
-> selftests/bpf: Test uprobes and fork() with busy mmap_lock
+A tool event such as user_time or duration_time has no event in the
+kernel: perf reads it itself.  hwmon reads a sysfs file and drm reads
+/proc/<pid>/fdinfo, so none of them is opened with perf_event_open().
+A strong group that mixes one of them with an event perf opens cannot
+be counted, but perf stat printed the events and left part of the group
+uncounted; it stays a refusal now.  A weak group (:W) that mixes them
+is split so the events are counted separately.
 
-TL;DR: Test issue: the fork_inherit subtest may deadlock, freezing fork()
-system-wide, on kernels without the dup_mmap_sem fix, and rarely on fixed
-ones, instead of failing cleanly.
+This is a small series: the first patch lets get_group_fd() and the
+enable/disable paths handle an event without a descriptor, the second
+fixes a retry loop in perf record when a weak group leader was
+unlinked, and the third adds the perf stat check, its documentation
+and the shell test.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c b/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
-> new file mode 100644
-> index 000000000000..b82f80d17e99
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
+The text was written with the help of an LLM assistant (Hermes Agent);
+I reviewed it and am responsible for it.
 
-[ ... ]
+v26 addresses the Sashiko review of v25: the perf stat check runs
+before the CPU map check, a weak group is split in a linear pass over
+the evlist, a weak group holding an event that must stay in it is
+refused, and the enable/disable paths treat an event without a
+descriptor as a no-op so the member walk still runs.
 
-> +static void test_fork_inherit(struct uprobe_busy_mm *skel)
-> +{
+TAKANO Mitsuhiro (3):
+  perf evsel: Handle a group leader without a descriptor
+  perf record: Avoid looping on a weak group that was reset
+  perf stat: Refuse a group mixing tool and kernel events
 
-[ ... ]
-
-> +	detacher = fork();
-> +	if (detacher == 0) {
-> +		struct uffd_msg msg;
-> +
-> +		struct pollfd pfd = {
-> +			.fd = uffd,
-> +			.events = POLLIN
-> +		};
-> +
-> +		/* Wait for fork() to stop at UFFD_EVENT_FORK. */
-> +		poll(&pfd, 1, TIMEOUT_NS / 1000000);
-> +		bpf_link__destroy(link);
-> +		/* Resume fork(). */
-> +		_exit(read(uffd, &msg, sizeof(msg)) != sizeof(msg));
-> +	}
-
-[ ... ]
-
-> +	child = fork();
-> +	if (child == 0) {
-> +		uprobe_busy_mm_func();
-> +		_exit(0);
-> +	}
-
-On a kernel that does not have 2df4875c5ca8 ("uprobes: Replace
-dup_mmap_sem with per-file synchronization"), for example an older kernel
-or one with that commit reverted, can this subtest deadlock instead of
-failing?
-
-The parent's fork() runs dup_mm(), which takes percpu_down_read(&dup_mmap_sem)
-via uprobe_start_dup_mmap().  Before the old dup_mm() reaches
-uprobe_end_dup_mmap(), dup_mmap() ends in dup_userfaultfd_complete(), which
-sleeps in userfaultfd_event_wait_completion() until the UFFD_EVENT_FORK
-message is read.
-
-Only the detacher reads it, and it first calls bpf_link__destroy(link):
-
-bpf_link__destroy()
-  bpf_uprobe_multi_link_release()
-    uprobe_unregister_nosync()
-      register_for_each_vma()
-        percpu_down_write(&dup_mmap_sem)
-
-That waits uninterruptibly for the parent's read hold, so the
-read(uffd, &msg, sizeof(msg)) that would resume fork() is never reached.
-
-The pending writer also blocks every later fork() on the machine in
-percpu_down_read().  The test_progs watchdog sends SIGSEGV to the main
-thread on WD_KILL, but main() installs crash_handler for SIGSEGV, and the
-TASK_KILLABLE wait in userfaultfd_event_wait_completion() is not woken.
-The run hangs until something sends SIGKILL to test_progs.
-
-The same structure can also hang on a fixed kernel in an unlikely case.
-If the detacher's poll() times out before the fork event is queued, its
-read() returns EAGAIN and it exits.  The parent's uffd keeps the context
-alive, so the later fork() waits forever.
-
-The fork_not_blocked and attach_not_blocked subtests fail cleanly when the
-behaviour is wrong.  Should fork_inherit also resume fork() regardless of
-what the detach does?  For example, the detacher could run
-bpf_link__destroy() in a thread and read the uffd message after a bounded
-wait, so that an unfixed kernel gives a failed assertion rather than a
-system-wide fork() freeze.
+ tools/perf/Documentation/perf-stat.txt    |  10 ++
+ tools/perf/builtin-record.c               |   2 +-
+ tools/perf/builtin-stat.c                 | 195 ++++++++++++++++++++++
+ tools/perf/tests/shell/stat+tool_group.sh | 162 ++++++++++++++++++
+ tools/perf/util/evlist.c                  |  16 +-
+ tools/perf/util/evsel.c                   |  51 +++++-
+ 6 files changed, 429 insertions(+), 7 deletions(-)
+ create mode 100755 tools/perf/tests/shell/stat+tool_group.sh
 
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+-- 
+2.53.0
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49714871859
---===============5806181763994620647==--
