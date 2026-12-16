@@ -1,56 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426383;
-	b=lC06GmB698dV4h74Aievt1CcPixSMU59ObTr2pKUk2q1S1H3VkwSRoZU6+zVcWX4vK8W
-	 Nnb1+sEPAxYaKbEdwptkDjue7mZBdJKV5YPlry6u/aJnnGdSqKq9mYNWDaT9CinQTt9Ow
-	 6+M9uUZYZ8X6S6uvPiYHkDDlGD2NhN/M3TRZALTmkGaGnTRkOFvrG3X66glLa4bDKXJp9
-	 RgVH3ap9FEMY1eu65yhgDCf8BtPPi24oFauj6QLQSK7ru30VZfceLIP/uV/UH0g9nVFRr
-	 UnE4k9S/U7CPiBpN9aXRXl7fNVZ05n7Mz+ivh0ns4al4h7BoDpfzBQMvcjVP/iqLMxQ==
+	t=1797426823;
+	b=XlYNEQKx+1LyuD+SoS42FU4QYuUWy46nwQdkNW0EHHotj7MwoDlGAXX36mn9ZkP3ojN0
+	 KZxYnqMj1RVk/l+JGXWwxWB+DzxslGCcXulvqkoUw15OZBspMf/pFwbzOQiyq5/AqjjZE
+	 t0L+ioYM0DcEOQFqii3nOnlnjriHDLQHlYRb5bJxz41UlMDFnm+3mtV0XqcbTnMXIGOk0
+	 IILih7HHF/qIqEU91Zjk0qxd24fJ1xAXfmm+Erm4kLCw18eIiuUA8iJ/gJ31oN+g2rIsq
+	 PTKYWnwFLMpf9OdJwCFHUq7GDaAuIY7beHsnsJ3m+g6B93zWwvLL06sdlP9yphjij7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426383;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426823;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WCwulDLcybD8TGDz6TlEDBKCCkFrGLFW7UMBqGSMhAs=;
-	b=xEGdHLmaqbZ+Xsoc6HS0fKR52WRTWs93x6bzJU6JqABnv25lkquybCYu41eN9LZ6t1T+
-	 Z31ZvvFcjwsc1A3PdZut3xOJ5RLs4R+Upeqhq+Sf/MHcwxgoIN5dNtHPZH894R63NV4JT
-	 mX5KHUB1hoohGj2rgT9O+blAqMN7IHpsJROU7tx0oY7wXz4TMg3sd/29sICg+fcep1Ldf
-	 JdmNC5d07aS9h1yrPIaBJ6iOz13HsfoFLee1YEH9V9mEztBjTyz1FyZlUqIlJDZaK5quJ
-	 YhD9ffvAovmT7o7eBQuv0y76gFZGa6aowNKiP0P0cdk9YJfc0nPejeSmi7RZMzXT1Hg==
+	bh=ZNND4K2/7JIgZC6Fn78R4PumQn1a6RrZ/RKfbMO1GmA=;
+	b=RRomhDMvAhW8qk6WnDz/QOApRnBYpZS3tyYI7q3WKGkTSGAJNFi4Wd6sH4HADZBYy6n5
+	 0TVOiIamY1tGCkGdJEhNq3iletvFJ2BK/h+9uLbkfOtwj6HOQD5Qnts6duVHNNZzQ2URL
+	 zcWdKXnOJNdftIQ/X66CfZFJ2A2fUK8hfIrANiOBaZKVnSvDsWODVyJQ1AgGQOZRzKH8n
+	 0QEPP2np5h1ucn0l9nlDrMr3GvCQAKVFPmnvKWzXEF/ep5PoA+VHpf6D7PfWqkT5miLBR
+	 AgWT4W+CLe7d7EvqFHsIzhEErGjyhxi3NG+SuEzvSHuDzDEhp2dVyyS0wB/cR4MoyEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMLqzvL3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCNSIlIA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD45C606A31D;
-	Wed, 16 Dec 2026 13:06:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B50A606A33C;
+	Wed, 16 Dec 2026 13:13:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMLqzvL3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6CEF1F00936;
-	Wed, 16 Dec 2026 13:06:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCNSIlIA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2609A1F01568;
+	Wed, 16 Dec 2026 13:13:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797426383;
-	bh=WCwulDLcybD8TGDz6TlEDBKCCkFrGLFW7UMBqGSMhAs=;
+	s=k20260515; t=1797426823;
+	bh=ZNND4K2/7JIgZC6Fn78R4PumQn1a6RrZ/RKfbMO1GmA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mMLqzvL3aiHXvtpdglyphALv5Nm6+FkAI9ekwRW9aqOMVx+f82VGPOmpvFGn0o9Dd
-	 p4kPaBvL34l72TDwMIqAyZtmtz7vGFAymr0IsJQ+8Mx7aDh/czJCJWAe/3x4n6EqFn
-	 hCCe2Hxy8/CnaIdYFDVEg7S47096FU4XpOfv9jRtRwhRgSPyO/yGhSu8YJaYNffJZA
-	 5xM8na6pcZfUiQ/1UF88drldYagg3ZDleMIX2P70T5aMAa7U3hiJ4gQX5BJ/wZWCQE
-	 +8aMSCUidCrYJSELfPLPLgM7HmczRj6WHaFV7xUHgTr6yobvqyis8en4EgDORpnqiR
-	 16W9sfHetYn/A==
-Date: Wed, 16 Dec 2026 13:06:16 +0000
+	b=CCNSIlIA5dtWmaaxNDbFgreBMiOzxjYn8HXG1yNbS5fRYtKm5jrz4JPxdYsVRYheg
+	 qy5JpbK6eZNh4JVNawWP4VLpHMXvfi871MVH9lgC21WCcBI+zfWMJKlQz5kKDtONPH
+	 jk4WLP96NVmw9ZF+T6KGessQ8M4N97tIx6OcN74Za5CwkBfYVQxwoeGyrs++5b87K4
+	 tHk49fIEmjp/uNY0nOfCxZdeODKpRmmpJ/Jz/DJEEGk0AzEXD+qZEVOmi/oNBYPFHm
+	 FVKNY1SbncRsPsUfG8dMF+SQznSMoyRQt2ZDiBQFsy8KGWV6YW2FAIib1w6qohtNSw
+	 bImn+H91dJQqA==
+Date: Wed, 16 Dec 2026 13:13:34 +0000
 From: Will Deacon <will@kernel.org>
-To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Cc: bwicaksono@nvidia.com, mark.rutland@arm.com,
-	ilkka@os.amperecomputing.com, jonathan.cameron@huawei.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-tegra@vger.kernel.org
-Subject: Re: [PATCH] perf: nvidia: Fix C2C OUT_STATUS register offset
-Message-ID: <ayKMyEXokCsWObqI@willie-the-truck>
-References: <MW4PR12MB67772B1F1F463C4FD5EA83EAA0502@MW4PR12MB6777.namprd12.prod.outlook.com>
- <20261215022658.3011165-1-jiangtianfeng@linux.alibaba.com>
+To: Tomohiro Misono <misono.tomohiro@fujitsu.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Marc Zyngier <maz@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Vladimir Murzin <vladimir.murzin@arm.com>,
+	Kohei Enju <enju.kohei@fujitsu.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-perf-users@vger.kernel.org,
+	kvmarm@lists.linux.dev
+Subject: Re: [PATCH v4 2/5] arm64: tlb: Add tlbi workaround for
+ FUJITSU-MONAKA Erratum E#030001
+Message-ID: <ayKOftiBboFbiEgj@willie-the-truck>
+References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
+ <20261127-monaka-fix-for-upstream-v4-2-3395c415bbe4@fujitsu.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -62,45 +74,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261215022658.3011165-1-jiangtianfeng@linux.alibaba.com>
+In-Reply-To: <20261127-monaka-fix-for-upstream-v4-2-3395c415bbe4@fujitsu.com>
 
-On Tue, Dec 15, 2026 at 10:26:58AM +0800, Jiangtian Feng wrote:
-> C2C_IN_WR_REQ_CNTR is a 64-bit counter whose low and high halves are at
-> 0x88c and 0x890. The current OUT_STATUS offset aliases the counter high
-> half, so status reads return counter data instead of the output status.
+On Fri, Nov 27, 2026 at 02:36:31PM +0900, Tomohiro Misono wrote:
+> FUJITSU-MONAKA Erratum E#030001 affects FUJITSU-MONAKA CPU
+> when using TLBI range operations.
 > 
-> Set C2C_OUT_STATUS to its actual 0x894 offset. Leave the IN_WR_REQ
-> counter layout and 64-bit hi-lo-hi reads unchanged.
+> On affected FUJITSU-MONAKA CPUs, range-based TLBI operations
+> targeting a VA or IPA may fail to invalidate TLB entries when
+> addr[34:29] == all 1 && addr[28:0] == 0 for 512MB mappings.
+> The affected instructions are:
+>   RVA[L]E{1,2,3}*, RVAA[L]E1*, and RIPAS2[L]E1*.
 > 
-> Qoder, an AI coding assistant, identified the register overlap and helped
-> prepare and validate the fix. Besar Wicaksono confirmed the register layout
-> and the original offset mistake.
+> Work around the erratum by dropping TLB range capability from
+> ID_AA64ISAR0_EL1 before detecting system capability. This means
+> TLB range operations are disabled on both host and guest.
 > 
-> Fixes: 2f89b7f78c50 ("perf: add NVIDIA Tegra410 C2C PMU")
+> Signed-off-by: Tomohiro Misono <misono.tomohiro@fujitsu.com>
 > 
-> Link: https://lore.kernel.org/MW4PR12MB67772B1F1F463C4FD5EA83EAA0502@MW4PR12MB6777.namprd12.prod.outlook.com/
-> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 > ---
->  drivers/perf/nvidia_t410_c2c_pmu.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/perf/nvidia_t410_c2c_pmu.c b/drivers/perf/nvidia_t410_c2c_pmu.c
-> index 1fc2adeb7195..8130dac67154 100644
-> --- a/drivers/perf/nvidia_t410_c2c_pmu.c
-> +++ b/drivers/perf/nvidia_t410_c2c_pmu.c
-> @@ -48,7 +48,7 @@
->  #define C2C_IN_RD_REQ_CNTR          0x87c
->  #define C2C_IN_WR_CUM_OUTS_CNTR     0x884
->  #define C2C_IN_WR_REQ_CNTR          0x88c
-> -#define C2C_OUT_STATUS              0x890
-> +#define C2C_OUT_STATUS              0x894
->  #define C2C_OUT_RD_CUM_OUTS_CNTR    0x898
->  #define C2C_OUT_RD_REQ_CNTR         0x8a0
->  #define C2C_OUT_WR_CUM_OUTS_CNTR    0x8a8
+> Changes in v4:
+>  - rework patch to drop TLB range capability from ID_AA64ISAR0_EL1
+>    before detecting system capability so that both KVM/pKVM sees
+>    the sanitized reg value
+> Changes in v3:
+>  - disable TLB range operations on both host and guest
+>  - use ERRATA_MIDR_ALL_VERSIONS macro
+> ---
+>  Documentation/arch/arm64/silicon-errata.rst |  2 ++
+>  arch/arm64/Kconfig                          | 18 ++++++++++++++++++
+>  arch/arm64/include/asm/cpucaps.h            |  2 ++
+>  arch/arm64/kernel/cpu_errata.c              |  7 +++++++
+>  arch/arm64/kernel/cpufeature.c              | 17 +++++++++++++++++
+>  arch/arm64/tools/cpucaps                    |  1 +
+>  6 files changed, 47 insertions(+)
 
-b4 can't deal with this being in reply to the series, so I'll apply it
-manually.
+[...]
 
-Thanks.
+> diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
+> index a8a1a73ba1b8..caeb72935f2c 100644
+> --- a/arch/arm64/kernel/cpufeature.c
+> +++ b/arch/arm64/kernel/cpufeature.c
+> @@ -3998,8 +3998,25 @@ void __init setup_boot_cpu_features(void)
+>  	setup_boot_cpu_capabilities();
+>  }
+>  
+> +static void __init apply_fujitsu_030001_workaround(void)
+> +{
+> +	struct arm64_ftr_reg *regp;
+> +	u64 val;
+> +
+> +	if (!cpus_have_cap(ARM64_WORKAROUND_FUJITSU_030001))
+> +		return;
+> +
+> +	regp = get_arm64_ftr_reg(SYS_ID_AA64ISAR0_EL1);
+> +	/* disable TLBI range operation */
+> +	val = regp->sys_val & ~ID_AA64ISAR0_EL1_TLB_MASK;
+> +	val |= SYS_FIELD_PREP_ENUM(ID_AA64ISAR0_EL1, TLB, OS);
+> +	update_cpu_ftr_reg(regp, val);
+> +}
+
+I think we should do this with an erratum entry that is checked when
+probing for range invalidation support. See how has_useable_cnp() checks
+for ARM64_WORKAROUND_DISABLE_CNP.
 
 Will
