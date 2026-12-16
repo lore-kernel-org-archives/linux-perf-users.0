@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797397086;
-	b=jMbVsG+ufJ8o9THw9BqFkA4LAU0R6iNIXzHfkxnwR5P4+SY692fBLH0N3a+we8tFfOW0
-	 MahA5MXGkr9wdx2n6DocqZ+Eol31LiEwpl1388Q+XJ9LX7RQUHNLd6rne6u6D7sBKsBJL
-	 ahUtrY3QkRXMk5pjBnZB+zjdPA86tSUw7fpMF5VMviF1o4B+CnU/X0tKgCEnOtvTFdWX6
-	 cdVQlZCVljB4IhDYLsMVPoLDjJrIURLIqndgIrWFphX7Cdw7LLGe4EyMLKl/H5Qgerexm
-	 rnuF5waXxoS7bulqyGKiLNlDUDdF9uOXtorW5HnX0IHQgwJP/qCE9K4y8flZPNSdCFA==
+	t=1797397091;
+	b=RRYvReMCaHbBoXJ7Z+GIDLYcZTMQx8qwGUJZG1hgnuJadRYJXPPzHtagQoSncpUj9afo
+	 xJny3+fMVDHM5lKSUcbPxZrzJpP1BVSZOJncp+1osTQEkCk6X8OtRq8nX6zlZmzjdv6yj
+	 Uu19LjlIQZIRqY1ko0gzr2Q5XFjwFMyjFKoUS7kfp3ChB1PFEgnE9+amYiUzLULZnngXu
+	 uzaWKgfpB4r5GuZn8pCMSJyKD9GaujuvV+BEKjGjFg8Ca9u1NLXMSyXTWBvVq4HQi4TSX
+	 BYUNtotJjSMYJ62qCMdKrE94avEWZ64XFn7Pq01hb3lGxH31wNEr6DShuL2lLNBDzVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797397086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797397091;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=qFbR/xfOQ9klyUtP5Gx/KktTbteHUkMIiokUxzyIexU=;
-	b=wLwsqo8bOu9hLAl2K9pIou8RsuXac4f0Nh8HEPGKApqNp1abOnCPE4nQVcPL0TSqAdjh
-	 QUMNQ84n6mCT3SaBJ9xiizkutJZFlCAQc0WKjRJRilccYpc2+SALydhPL+nAJvXUDATlJ
-	 yudbJyQtwgd9XM+MTdehJCZ8eGfPx7aUdd2mgKe8ZgmqpzPmbrjIi5Y++zAZNE8Fqhor/
-	 J7HmiFXls7m1cmSPyeHvIOcJAmdpO8M1j3lAmDgpnKlGiavsLl6h/fZL+fC4PY9OKMUaG
-	 jfYxR+KOXaoIalsyvxcSVZXTa4yPQpUc1UnDxGeTschkl+Eu5KWIUae5eVxgnlmXwRQ==
+	bh=2kWEoidcxncCFbl1yP96lweVuhXjy3tHv+k3XS1xeQw=;
+	b=wTjWPWOf9TiamSvF54nn6PvmUs2sllTkCOhQcBBhwnYc+Hnx9MIC1syWqZ7CLxYzMCEr
+	 VonyHpyk+QGcsgYyt51u8RXi1Kp/VRFc9jyJJs3n5Na75A/gxw1bTyIykwMkEj19TX+wt
+	 SP6ek0g4WGRKEcZGqYYCUyYpruDdvbQR6SqUcw/EiAdw9dQPWIBkDRiv0b/Ou6hQ+Uxth
+	 tqoPv4vN/l+0Mx/jUqoNreRCOtptVVxH8tIFblWR91vlV/tdbHa9wn3tw7I2/xtxaA3ub
+	 b29rufBf7nm9i2bfuvDMQgXCjeAMa9M/RhefgLLeTSeYMZySn30Jxl4OMGt1/IWTolg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JgSB1+JN;
-	arc=none smtp.remote-ip=209.85.215.198
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lTXXXqHz;
+	arc=none smtp.remote-ip=209.85.161.71
+Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DAA7606A32C
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 04:58:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DAA7606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A750606A326
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 04:58:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A750606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JgSB1+JN
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdebc913d7cso737167a12.1
-        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 20:58:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lTXXXqHz
+Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71acf48ae14so2002836eaf.0
+        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 20:58:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797397085; x=1798001885; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797397089; x=1798001889; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=qFbR/xfOQ9klyUtP5Gx/KktTbteHUkMIiokUxzyIexU=;
-        b=JgSB1+JNEcut0mK7fb3XenmlVWG3rdwnk5rfbgni25U6RajiJWgYUa/ysu1P/BTbXD
-         mUW0rovMdsbqhe6GWAxDYjEhUbKptc77eGrLcAf1IF6WGbfC745NzHYQLwmDLXetIfww
-         e1xBk+Vs86a7gmekbFj+TfvVbcFfo6TCjxYzlsDIYxtXgFOXg7Sa35ZRPgsKrSacjGC8
-         0gcjvOEMq9uzLQnHNEjD1PKICmDx3gLEYWJWPaT9w+SYEMMrDe21n9Ebmkb6YYE5GeR4
-         wEf5YTfLze+oUSlxYNFVE9Vif56hQFep6JScBlUmaznW+tUvaSNQHmekpaCsbZElQByY
-         FyTQ==
+        bh=2kWEoidcxncCFbl1yP96lweVuhXjy3tHv+k3XS1xeQw=;
+        b=lTXXXqHzWy7ioeOR2p4aVQg/rWmZfxKV73G8nQITEHCpJDzOUw26UCceFscO3DNAZ4
+         L2aQEFpGYoKmvDcDsqZ+3VL5K6JrN/pp5IGy0lJIC2dNMQiasjhfPiUM2tvtT9ppwH36
+         oa6/NqjHFvKHaH7uLp92M8tyVbLDz09o9mOr8oLqYXsiSCKfANipE3/7BQ4qiObEAEZO
+         D4MEw9Y54Z9uE4YJgJzcKJJmdIx6olpI96njP3+YYdR/URHmkAAiGuAGogGx3j3KvZ8A
+         9rnQ8QGKQTCT3xeIxrvpBTlRdVcgDXV70GN8S+jH/LDsov06YPgOzrauRr3uewa4cOpa
+         igyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797397085; x=1798001885;
+        d=1e100.net; s=20260707; t=1797397089; x=1798001889;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qFbR/xfOQ9klyUtP5Gx/KktTbteHUkMIiokUxzyIexU=;
-        b=l7BCkkGp3t8bEMxMURmWfctwe/9MiQhG0K8Z6Fukc92MLYQ+c3vo2Tkf2zFA3iLdI0
-         qOPgrDEnLCxsOAhBSnZPXBIX1DCRrAb3Iq2aJQDo5aqGBAOlU0MJ7S0WoW2dEccS+ccy
-         8jghfLqxkTTnFoMyBvGwyhQVHnTtILuFTlKU+CmUhaVijTa82P/rtv32WuGiaE3O717q
-         2IxIrYbxWRZS9WSWoQzJsAY/axS0BkzdKXxSTn9ncKrDbxwD8/TkDdlbhGgp6HVijY2X
-         CQJ+cdYLZa0h/fssdlgOpqvgn2Hyzt8+KHSUDjtDmtaSnlhtmCCOtjZIeN/UACqFPGoS
-         /iaQ==
-X-Forwarded-Encrypted: i=1; AL+hErGuvqGAbuusLguRZ/GzSsyumcfxkRGutWMsrnMPWmTwiZ4R4byGkSWUHcQcSDXYQvuLgoX6WIBzvNwvwmHBaqxr@vger.kernel.org
-X-Gm-Message-State: AB4q+uEfAgj91len7cVl6l/yeHVK9Wt/d9H80P1D7BjcYHtrSDYIE5gA
-	2XVadHU45gvg6f5PP7q8irtO7XTh86NhueUYcPX72lXqLy+fTM9bjkUeHjcQnuS3qYPaoo6gimp
-	VLWa1U593qg==
-X-Received: from pgdo12-n2.prod.google.com ([2002:a05:6a02:620c:20b0:cc7:52da:b682])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:7fa4:b0:426:5005:f8dd
- with SMTP id adf61e73a8af0-428313cd84cmr1354556637.82.1797397084101; Tue, 15
- Dec 2026 20:58:04 -0800 (PST)
-Date: Tue, 15 Dec 2026 20:57:49 -0800
+        bh=2kWEoidcxncCFbl1yP96lweVuhXjy3tHv+k3XS1xeQw=;
+        b=oiw4+UkS603zae3EQdWpKXZrftiJgj+3QtvSXOeVxalG8b9mUYDlKk0FfZs1+tdZ1B
+         +1Iwrb3gw7+/rv8woTDmF/fS4e1bbhCDDk7YgRORr6k46sVGRcI9EsULOAbCsllvOSpw
+         H+V5XxZfu/w9m+wLjLWJNjQMmeNKC6E0bPrFn5C3yN0bPhnwudbcXiWgqCoJe8xfaH3c
+         uSS9IggciGYnX+h/njIU0q7CTgrA7W9jqmhmIEQUGaIKtqlVSVIZBRzBnRx8AneZsNUD
+         WQ+0V3tKlTjMQ96db6qBM6JnFMByRWHYj4oY9rkuOnUpRulkxlRgM4muDpoNiTF/Vczq
+         xowQ==
+X-Forwarded-Encrypted: i=1; AL+hErFwxc4I3ypcY0MNMIh77aGD/Fhv78hxc/EOuXDudn7Y4xkZP/lo6NGTI8oHfTW0Mkmkat+LIi+/J9UY/9owpPMI@vger.kernel.org
+X-Gm-Message-State: AB4q+uHniGuCzL8PuT83Tqzu1AhqzuYmXaWY24fgTm1nmJslB6mN/t6j
+	7I/7XCxC+lx8UolgpAJjUgTBNZwXlH+dUUSfkCBH3FBg78kkUDQGeDZxo7o3UOcnHvhgDfWXTw2
+	cvvzT5of6ZQ==
+X-Received: from ilbej12-n2.prod.google.com ([2002:a05:6e02:4e0c:20b0:54f:e34c:ecb])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a4a:e916:0:b0:6cd:3fdc:5ff9
+ with SMTP id 006d021491bc7-71f6c7bc546mr1329392eaf.74.1797397088659; Tue, 15
+ Dec 2026 20:58:08 -0800 (PST)
+Date: Tue, 15 Dec 2026 20:57:50 -0800
 In-Reply-To: <20261216045751.4034164-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -82,8 +82,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216045751.4034164-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216045751.4034164-3-irogers@google.com>
-Subject: [PATCH v4 2/4] perf tool_pmu: Add network events
+Message-ID: <20261216045751.4034164-4-irogers@google.com>
+Subject: [PATCH v4 3/4] perf tool_pmu: Add schedstat events
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -95,812 +95,417 @@ Cc: Andi Kleen <ak@linux.intel.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Add system-wide tool PMU events to report network statistics from
-/proc/net/dev. Since /proc/pid/net/dev reports statistics for the entire
-network namespace rather than an individual process, reject opening
-these events in per-process or cgroup mode.
+Add per-CPU tool PMU events backed by /proc/schedstat runqueue
+statistics:
+- schedstat_yield: Calls to sched_yield() (requires
+  kernel.sched_schedstats=3D1).
+- schedstat_schedule: Calls to schedule() (requires
+  kernel.sched_schedstats=3D1).
+- schedstat_schedule_idle: Calls to schedule() leaving the CPU idle
+  (requires kernel.sched_schedstats=3D1).
+- schedstat_wake: Calls to try_to_wake_up() (requires
+  kernel.sched_schedstats=3D1).
+- schedstat_wake_local: Calls to try_to_wake_up() for the local CPU
+  (requires kernel.sched_schedstats=3D1).
+- schedstat_runtime: Task runtime on this CPU in nanoseconds.
+- schedstat_wait: Task runqueue wait time on this CPU in nanoseconds.
+- schedstat_timeslices: Number of timeslices run on this CPU.
 
-The following events are added for both RX (receive) and TX (transmit):
-- bytes
-- packets
-- errors
-- drop
-- fifo
-- frame (RX only) / colls (TX only)
-- compressed
-- multicast (RX only) / carrier (TX only)
+Because /proc/schedstat reports per-CPU runqueue counters, reject
+per-process and cgroup modes, exclude schedstat events from
+perf_pmu__reads_only_on_cpu_idx0(), and update should_skip_zero_counter()
+so zero-valued per-CPU tool events are not suppressed on CPUs > 0. Open
+a single /proc/schedstat file descriptor per event with O_CLOEXEC,
+validate the /proc/schedstat version header (v15-v17), warn once if
+kernel.sched_schedstats is 0 when opening the five sysctl-gated events,
+and parse all CPUs in a single pass per open, enable/disable sweep, and
+read pass: reading CPU index 0 pre-loads the remaining CPUs via
+perf_counts__set_loaded(), and when schedstat events are grouped
+(PERF_FORMAT_GROUP), all CPUs of compatible group siblings are also
+pre-loaded and synchronized across enable/disable transitions in a single
+pass so multi-CPU, multi-event operations avoid O(N_events * N_cpus^2)
+rescans without global state or stale snapshots. Track initial and
+accumulated values across enable/disable transitions, folding deltas into
+accumulated_times on live reads so 32-bit and unsigned long wraparounds
+remain monotonic in 64-bit, and treat offline (hot-unplugged) CPUs
+gracefully without poisoning online CPUs.
 
-Parse all 16 /proc/net/dev columns in a single pass. When network events
-are grouped (PERF_FORMAT_GROUP), read /proc/net/dev once per group and
-pre-load compatible group siblings via perf_counts__set_loaded(), and
-synchronize enable/disable transitions across the group in one pass to
-avoid repeated /proc/net/dev traversals and snapshot skew between sibling
-net_* counters. Track initial and accumulated values across enable/disable
-transitions and fold deltas into accumulated_times on live reads so perf
-stat reports monotonic deltas even if a network interface is removed
-between intervals. Also honor the group leader's attr.disabled state when
-opening grouped tool events and map CPU indices in evsel__enable_cpu(),
-evsel__disable_cpu(), and tool_pmu xyarray lookups when single-CPU tool
-events are grouped with per-CPU events.
+Example system-wide and per-CPU output:
 
-Example output:
-
-  $ perf stat -a -e net_rx_bytes,net_rx_packets,net_tx_bytes \
-      -e net_tx_packets -- sleep 0.02
+  $ perf stat -a -e schedstat_yield,schedstat_schedule \
+      -e schedstat_runtime,schedstat_wait,schedstat_timeslices sleep 0.1
 
    Performance counter stats for 'system wide':
 
-              16,971      net_rx_bytes
-                  10      net_rx_packets
-              17,214      net_tx_bytes
-                  10      net_tx_packets
+                   0      schedstat_yield
+                   0      schedstat_schedule
+         455,566,105      schedstat_runtime
+             348,262      schedstat_wait
+              63,336      schedstat_timeslices
 
-         0.017721776 seconds time elapsed
+         0.112807668 seconds time elapsed
+
+  $ perf stat -A -C 0,1 -e schedstat_schedule,schedstat_runtime \
+      -e schedstat_wait,schedstat_timeslices sleep 0.1
+
+   Performance counter stats for 'CPU(s) 0,1':
+
+  CPU0                    0      tool/schedstat_schedule/
+  CPU1                    0      tool/schedstat_schedule/
+  CPU0            6,217,341      tool/schedstat_runtime/
+  CPU1           25,243,949      tool/schedstat_runtime/
+  CPU0               11,005      tool/schedstat_wait/
+  CPU1               20,921      tool/schedstat_wait/
+  CPU0                  115      tool/schedstat_timeslices/
+  CPU1                3,535      tool/schedstat_timeslices/
+
+         0.101808548 seconds time elapsed
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/builtin-stat.c                     |   8 +
- .../pmu-events/arch/common/common/tool.json   |  96 +++
- tools/perf/pmu-events/empty-pmu-events.c      | 610 ++++++++++--------
- tools/perf/util/evlist.c                      |  46 +-
- tools/perf/util/evsel.c                       |  75 ++-
- tools/perf/util/evsel.h                       |   1 +
- tools/perf/util/tool_pmu.c                    | 515 ++++++++++++++-
- tools/perf/util/tool_pmu.h                    |  16 +
- 8 files changed, 1049 insertions(+), 318 deletions(-)
+ .../pmu-events/arch/common/common/tool.json   |  48 ++
+ tools/perf/pmu-events/empty-pmu-events.c      | 242 ++++---
+ tools/perf/util/pmu.c                         |   4 +-
+ tools/perf/util/stat-display.c                |   8 +-
+ tools/perf/util/tool_pmu.c                    | 613 +++++++++++++++++-
+ tools/perf/util/tool_pmu.h                    |   9 +
+ 6 files changed, 810 insertions(+), 114 deletions(-)
 
-diff --git a/tools/perf/builtin-stat.c b/tools/perf/builtin-stat.c
-index 2647878b8711..b3a8352da610 100644
---- a/tools/perf/builtin-stat.c
-+++ b/tools/perf/builtin-stat.c
-@@ -768,6 +768,14 @@ static int create_perf_stat_counter(struct evsel *evse=
-l,
-=20
- 		if (target__enable_on_exec(&target))
- 			attr->enable_on_exec =3D 1;
-+	} else if (evsel__is_tool(evsel)) {
-+		/*
-+		 * A tool member on an earlier CPU may be opened before a group
-+		 * leader whose CPU map starts on a higher CPU (e.g. hybrid
-+		 * PMUs). Mark the leader disabled early so
-+		 * evsel__tool_pmu_open() sees the group's initial state.
-+		 */
-+		leader->core.attr.disabled =3D 1;
- 	}
-=20
- 	return evsel__open_per_cpu_and_thread(evsel, evsel__cpus(evsel), cpu_map_=
-idx,
 diff --git a/tools/perf/pmu-events/arch/common/common/tool.json b/tools/per=
 f/pmu-events/arch/common/common/tool.json
-index 9e0e89553847..a332cbf842f7 100644
+index a332cbf842f7..9d4b9fdcb019 100644
 --- a/tools/perf/pmu-events/arch/common/common/tool.json
 +++ b/tools/perf/pmu-events/arch/common/common/tool.json
-@@ -238,5 +238,101 @@
-     "EventName": "memory_uss",
-     "BriefDescription": "Unique Set Size (USS) in bytes",
-     "ConfigCode": "40"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "net_rx_bytes",
-+    "BriefDescription": "System-wide network received bytes",
-+    "ConfigCode": "41"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "net_rx_packets",
-+    "BriefDescription": "System-wide network received packets",
-+    "ConfigCode": "42"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "net_rx_errors",
-+    "BriefDescription": "System-wide network received errors",
-+    "ConfigCode": "43"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "net_rx_drop",
-+    "BriefDescription": "System-wide network received dropped packets",
-+    "ConfigCode": "44"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "net_rx_fifo",
-+    "BriefDescription": "System-wide network received fifo overruns",
-+    "ConfigCode": "45"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "net_rx_frame",
-+    "BriefDescription": "System-wide network received framing errors",
-+    "ConfigCode": "46"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "net_rx_compressed",
-+    "BriefDescription": "System-wide network received compressed packets",
-+    "ConfigCode": "47"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "net_rx_multicast",
-+    "BriefDescription": "System-wide network received multicast packets",
-+    "ConfigCode": "48"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "net_tx_bytes",
-+    "BriefDescription": "System-wide network transmitted bytes",
-+    "ConfigCode": "49"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "net_tx_packets",
-+    "BriefDescription": "System-wide network transmitted packets",
-+    "ConfigCode": "50"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "net_tx_errors",
-+    "BriefDescription": "System-wide network transmitted errors",
-+    "ConfigCode": "51"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "net_tx_drop",
-+    "BriefDescription": "System-wide network transmitted dropped packets",
-+    "ConfigCode": "52"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "net_tx_fifo",
-+    "BriefDescription": "System-wide network transmitted fifo overruns",
-+    "ConfigCode": "53"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "net_tx_colls",
-+    "BriefDescription": "System-wide network transmitted collisions",
-+    "ConfigCode": "54"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "net_tx_carrier",
-+    "BriefDescription": "System-wide network transmitted carrier losses",
-+    "ConfigCode": "55"
-+  },
-+  {
-+    "Unit": "tool",
-+    "EventName": "net_tx_compressed",
-+    "BriefDescription": "System-wide network transmitted compressed packet=
+@@ -334,5 +334,53 @@
+     "EventName": "net_tx_compressed",
+     "BriefDescription": "System-wide network transmitted compressed packet=
 s",
-+    "ConfigCode": "56"
+     "ConfigCode": "56"
++  },
++  {
++    "Unit": "tool",
++    "EventName": "schedstat_yield",
++    "BriefDescription": "Number of times sched_yield() was called (require=
+s kernel.sched_schedstats=3D1)",
++    "ConfigCode": "57"
++  },
++  {
++    "Unit": "tool",
++    "EventName": "schedstat_schedule",
++    "BriefDescription": "Number of times schedule() was called (requires k=
+ernel.sched_schedstats=3D1)",
++    "ConfigCode": "58"
++  },
++  {
++    "Unit": "tool",
++    "EventName": "schedstat_schedule_idle",
++    "BriefDescription": "Number of times schedule() left the processor idl=
+e (requires kernel.sched_schedstats=3D1)",
++    "ConfigCode": "59"
++  },
++  {
++    "Unit": "tool",
++    "EventName": "schedstat_wake",
++    "BriefDescription": "Number of times try_to_wake_up() was called (requ=
+ires kernel.sched_schedstats=3D1)",
++    "ConfigCode": "60"
++  },
++  {
++    "Unit": "tool",
++    "EventName": "schedstat_wake_local",
++    "BriefDescription": "Number of times try_to_wake_up() was called to wa=
+ke up the local cpu (requires kernel.sched_schedstats=3D1)",
++    "ConfigCode": "61"
++  },
++  {
++    "Unit": "tool",
++    "EventName": "schedstat_runtime",
++    "BriefDescription": "Sum of all time spent running by tasks on this pr=
+ocessor (in nanoseconds)",
++    "ConfigCode": "62"
++  },
++  {
++    "Unit": "tool",
++    "EventName": "schedstat_wait",
++    "BriefDescription": "Sum of all time spent waiting to run by tasks on =
+this processor (in nanoseconds)",
++    "ConfigCode": "63"
++  },
++  {
++    "Unit": "tool",
++    "EventName": "schedstat_timeslices",
++    "BriefDescription": "Number of timeslices run on this cpu",
++    "ConfigCode": "64"
    }
  ]
 diff --git a/tools/perf/pmu-events/empty-pmu-events.c b/tools/perf/pmu-even=
 ts/empty-pmu-events.c
-index 99671326f060..65cc263d1729 100644
+index 65cc263d1729..a42f74218308 100644
 --- a/tools/perf/pmu-events/empty-pmu-events.c
 +++ b/tools/perf/pmu-events/empty-pmu-events.c
-@@ -2427,280 +2427,312 @@ static const char big_c_string[] =3D
- /* offset=3D120392 */
- "minor-faults\000software\000Number of minor page faults. Minor faults don=
-'t require I/O to handle\000config=3D5\000\00000\000\000\000\000\000"
- /* offset=3D120501 */
-+"net_rx_bytes\000tool\000System-wide network received bytes\000config=3D0x=
-29\000\00000\000\000\000\000\000"
-+/* offset=3D120574 */
-+"net_rx_compressed\000tool\000System-wide network received compressed pack=
-ets\000config=3D0x2f\000\00000\000\000\000\000\000"
-+/* offset=3D120665 */
-+"net_rx_drop\000tool\000System-wide network received dropped packets\000co=
-nfig=3D0x2c\000\00000\000\000\000\000\000"
-+/* offset=3D120747 */
-+"net_rx_errors\000tool\000System-wide network received errors\000config=3D=
-0x2b\000\00000\000\000\000\000\000"
-+/* offset=3D120822 */
-+"net_rx_fifo\000tool\000System-wide network received fifo overruns\000conf=
-ig=3D0x2d\000\00000\000\000\000\000\000"
-+/* offset=3D120902 */
-+"net_rx_frame\000tool\000System-wide network received framing errors\000co=
-nfig=3D0x2e\000\00000\000\000\000\000\000"
-+/* offset=3D120984 */
-+"net_rx_multicast\000tool\000System-wide network received multicast packet=
-s\000config=3D0x30\000\00000\000\000\000\000\000"
-+/* offset=3D121073 */
-+"net_rx_packets\000tool\000System-wide network received packets\000config=
-=3D0x2a\000\00000\000\000\000\000\000"
-+/* offset=3D121150 */
-+"net_tx_bytes\000tool\000System-wide network transmitted bytes\000config=
-=3D0x31\000\00000\000\000\000\000\000"
-+/* offset=3D121226 */
-+"net_tx_carrier\000tool\000System-wide network transmitted carrier losses\=
-000config=3D0x37\000\00000\000\000\000\000\000"
-+/* offset=3D121313 */
-+"net_tx_colls\000tool\000System-wide network transmitted collisions\000con=
-fig=3D0x36\000\00000\000\000\000\000\000"
-+/* offset=3D121394 */
-+"net_tx_compressed\000tool\000System-wide network transmitted compressed p=
-ackets\000config=3D0x38\000\00000\000\000\000\000\000"
-+/* offset=3D121488 */
-+"net_tx_drop\000tool\000System-wide network transmitted dropped packets\00=
-0config=3D0x34\000\00000\000\000\000\000\000"
-+/* offset=3D121573 */
-+"net_tx_errors\000tool\000System-wide network transmitted errors\000config=
-=3D0x33\000\00000\000\000\000\000\000"
-+/* offset=3D121651 */
-+"net_tx_fifo\000tool\000System-wide network transmitted fifo overruns\000c=
-onfig=3D0x35\000\00000\000\000\000\000\000"
-+/* offset=3D121734 */
-+"net_tx_packets\000tool\000System-wide network transmitted packets\000conf=
-ig=3D0x32\000\00000\000\000\000\000\000"
-+/* offset=3D121814 */
- "node\000legacy cache\000Local memory read accesses\000legacy-cache-config=
-=3D6\000\00010\000\000\000\000\000"
--/* offset=3D120576 */
-+/* offset=3D121889 */
- "node-access\000legacy cache\000Local memory read accesses\000legacy-cache=
--config=3D6\000\00010\000\000\000\000\000"
--/* offset=3D120658 */
-+/* offset=3D121971 */
- "node-load\000legacy cache\000Local memory read accesses\000legacy-cache-c=
-onfig=3D6\000\00010\000\000\000\000\000"
--/* offset=3D120738 */
-+/* offset=3D122051 */
- "node-load-access\000legacy cache\000Local memory read accesses\000legacy-=
-cache-config=3D6\000\00010\000\000\000\000\000"
--/* offset=3D120825 */
-+/* offset=3D122138 */
- "node-load-miss\000legacy cache\000Local memory read misses\000legacy-cach=
-e-config=3D0x10006\000\00010\000\000\000\000\000"
--/* offset=3D120914 */
-+/* offset=3D122227 */
- "node-load-misses\000legacy cache\000Local memory read misses\000legacy-ca=
-che-config=3D0x10006\000\00000\000\000\000\000\000"
--/* offset=3D121005 */
-+/* offset=3D122318 */
- "node-load-ops\000legacy cache\000Local memory read accesses\000legacy-cac=
-he-config=3D6\000\00010\000\000\000\000\000"
--/* offset=3D121089 */
-+/* offset=3D122402 */
- "node-load-reference\000legacy cache\000Local memory read accesses\000lega=
-cy-cache-config=3D6\000\00010\000\000\000\000\000"
--/* offset=3D121179 */
-+/* offset=3D122492 */
- "node-load-refs\000legacy cache\000Local memory read accesses\000legacy-ca=
-che-config=3D6\000\00010\000\000\000\000\000"
--/* offset=3D121264 */
-+/* offset=3D122577 */
- "node-loads\000legacy cache\000Local memory read accesses\000legacy-cache-=
-config=3D6\000\00000\000\000\000\000\000"
--/* offset=3D121345 */
-+/* offset=3D122658 */
- "node-loads-access\000legacy cache\000Local memory read accesses\000legacy=
--cache-config=3D6\000\00010\000\000\000\000\000"
--/* offset=3D121433 */
-+/* offset=3D122746 */
- "node-loads-miss\000legacy cache\000Local memory read misses\000legacy-cac=
-he-config=3D0x10006\000\00010\000\000\000\000\000"
--/* offset=3D121523 */
-+/* offset=3D122836 */
- "node-loads-misses\000legacy cache\000Local memory read misses\000legacy-c=
-ache-config=3D0x10006\000\00010\000\000\000\000\000"
--/* offset=3D121615 */
-+/* offset=3D122928 */
- "node-loads-ops\000legacy cache\000Local memory read accesses\000legacy-ca=
-che-config=3D6\000\00010\000\000\000\000\000"
--/* offset=3D121700 */
-+/* offset=3D123013 */
- "node-loads-reference\000legacy cache\000Local memory read accesses\000leg=
-acy-cache-config=3D6\000\00010\000\000\000\000\000"
--/* offset=3D121791 */
-+/* offset=3D123104 */
- "node-loads-refs\000legacy cache\000Local memory read accesses\000legacy-c=
-ache-config=3D6\000\00010\000\000\000\000\000"
--/* offset=3D121877 */
-+/* offset=3D123190 */
- "node-miss\000legacy cache\000Local memory read misses\000legacy-cache-con=
-fig=3D0x10006\000\00010\000\000\000\000\000"
--/* offset=3D121961 */
-+/* offset=3D123274 */
- "node-misses\000legacy cache\000Local memory read misses\000legacy-cache-c=
-onfig=3D0x10006\000\00010\000\000\000\000\000"
--/* offset=3D122047 */
-+/* offset=3D123360 */
- "node-ops\000legacy cache\000Local memory read accesses\000legacy-cache-co=
-nfig=3D6\000\00010\000\000\000\000\000"
--/* offset=3D122126 */
-+/* offset=3D123439 */
- "node-prefetch\000legacy cache\000Local memory prefetch accesses\000legacy=
--cache-config=3D0x206\000\00010\000\000\000\000\000"
--/* offset=3D122218 */
-+/* offset=3D123531 */
- "node-prefetch-access\000legacy cache\000Local memory prefetch accesses\00=
-0legacy-cache-config=3D0x206\000\00010\000\000\000\000\000"
--/* offset=3D122317 */
-+/* offset=3D123630 */
- "node-prefetch-miss\000legacy cache\000Local memory prefetch misses\000leg=
-acy-cache-config=3D0x10206\000\00010\000\000\000\000\000"
--/* offset=3D122414 */
-+/* offset=3D123727 */
- "node-prefetch-misses\000legacy cache\000Local memory prefetch misses\000l=
-egacy-cache-config=3D0x10206\000\00000\000\000\000\000\000"
--/* offset=3D122513 */
-+/* offset=3D123826 */
- "node-prefetch-ops\000legacy cache\000Local memory prefetch accesses\000le=
-gacy-cache-config=3D0x206\000\00010\000\000\000\000\000"
--/* offset=3D122609 */
-+/* offset=3D123922 */
- "node-prefetch-reference\000legacy cache\000Local memory prefetch accesses=
-\000legacy-cache-config=3D0x206\000\00010\000\000\000\000\000"
--/* offset=3D122711 */
-+/* offset=3D124024 */
- "node-prefetch-refs\000legacy cache\000Local memory prefetch accesses\000l=
-egacy-cache-config=3D0x206\000\00010\000\000\000\000\000"
--/* offset=3D122808 */
-+/* offset=3D124121 */
- "node-prefetches\000legacy cache\000Local memory prefetch accesses\000lega=
-cy-cache-config=3D0x206\000\00000\000\000\000\000\000"
--/* offset=3D122902 */
-+/* offset=3D124215 */
- "node-prefetches-access\000legacy cache\000Local memory prefetch accesses\=
-000legacy-cache-config=3D0x206\000\00010\000\000\000\000\000"
--/* offset=3D123003 */
-+/* offset=3D124316 */
- "node-prefetches-miss\000legacy cache\000Local memory prefetch misses\000l=
-egacy-cache-config=3D0x10206\000\00010\000\000\000\000\000"
--/* offset=3D123102 */
-+/* offset=3D124415 */
- "node-prefetches-misses\000legacy cache\000Local memory prefetch misses\00=
-0legacy-cache-config=3D0x10206\000\00010\000\000\000\000\000"
--/* offset=3D123203 */
-+/* offset=3D124516 */
- "node-prefetches-ops\000legacy cache\000Local memory prefetch accesses\000=
-legacy-cache-config=3D0x206\000\00010\000\000\000\000\000"
--/* offset=3D123301 */
-+/* offset=3D124614 */
- "node-prefetches-reference\000legacy cache\000Local memory prefetch access=
-es\000legacy-cache-config=3D0x206\000\00010\000\000\000\000\000"
--/* offset=3D123405 */
-+/* offset=3D124718 */
- "node-prefetches-refs\000legacy cache\000Local memory prefetch accesses\00=
-0legacy-cache-config=3D0x206\000\00010\000\000\000\000\000"
--/* offset=3D123504 */
-+/* offset=3D124817 */
- "node-read\000legacy cache\000Local memory read accesses\000legacy-cache-c=
-onfig=3D6\000\00010\000\000\000\000\000"
--/* offset=3D123584 */
-+/* offset=3D124897 */
- "node-read-access\000legacy cache\000Local memory read accesses\000legacy-=
-cache-config=3D6\000\00010\000\000\000\000\000"
--/* offset=3D123671 */
-+/* offset=3D124984 */
- "node-read-miss\000legacy cache\000Local memory read misses\000legacy-cach=
-e-config=3D0x10006\000\00010\000\000\000\000\000"
--/* offset=3D123760 */
-+/* offset=3D125073 */
- "node-read-misses\000legacy cache\000Local memory read misses\000legacy-ca=
-che-config=3D0x10006\000\00010\000\000\000\000\000"
--/* offset=3D123851 */
-+/* offset=3D125164 */
- "node-read-ops\000legacy cache\000Local memory read accesses\000legacy-cac=
-he-config=3D6\000\00010\000\000\000\000\000"
--/* offset=3D123935 */
-+/* offset=3D125248 */
- "node-read-reference\000legacy cache\000Local memory read accesses\000lega=
-cy-cache-config=3D6\000\00010\000\000\000\000\000"
--/* offset=3D124025 */
-+/* offset=3D125338 */
- "node-read-refs\000legacy cache\000Local memory read accesses\000legacy-ca=
-che-config=3D6\000\00010\000\000\000\000\000"
--/* offset=3D124110 */
-+/* offset=3D125423 */
- "node-reference\000legacy cache\000Local memory read accesses\000legacy-ca=
-che-config=3D6\000\00010\000\000\000\000\000"
--/* offset=3D124195 */
-+/* offset=3D125508 */
- "node-refs\000legacy cache\000Local memory read accesses\000legacy-cache-c=
-onfig=3D6\000\00010\000\000\000\000\000"
--/* offset=3D124275 */
-+/* offset=3D125588 */
- "node-speculative-load\000legacy cache\000Local memory prefetch accesses\0=
-00legacy-cache-config=3D0x206\000\00010\000\000\000\000\000"
--/* offset=3D124375 */
-+/* offset=3D125688 */
- "node-speculative-load-access\000legacy cache\000Local memory prefetch acc=
-esses\000legacy-cache-config=3D0x206\000\00010\000\000\000\000\000"
--/* offset=3D124482 */
-+/* offset=3D125795 */
- "node-speculative-load-miss\000legacy cache\000Local memory prefetch misse=
-s\000legacy-cache-config=3D0x10206\000\00010\000\000\000\000\000"
--/* offset=3D124587 */
-+/* offset=3D125900 */
- "node-speculative-load-misses\000legacy cache\000Local memory prefetch mis=
-ses\000legacy-cache-config=3D0x10206\000\00010\000\000\000\000\000"
--/* offset=3D124694 */
-+/* offset=3D126007 */
- "node-speculative-load-ops\000legacy cache\000Local memory prefetch access=
-es\000legacy-cache-config=3D0x206\000\00010\000\000\000\000\000"
--/* offset=3D124798 */
-+/* offset=3D126111 */
- "node-speculative-load-reference\000legacy cache\000Local memory prefetch =
-accesses\000legacy-cache-config=3D0x206\000\00010\000\000\000\000\000"
--/* offset=3D124908 */
-+/* offset=3D126221 */
- "node-speculative-load-refs\000legacy cache\000Local memory prefetch acces=
-ses\000legacy-cache-config=3D0x206\000\00010\000\000\000\000\000"
--/* offset=3D125013 */
-+/* offset=3D126326 */
- "node-speculative-read\000legacy cache\000Local memory prefetch accesses\0=
-00legacy-cache-config=3D0x206\000\00010\000\000\000\000\000"
--/* offset=3D125113 */
-+/* offset=3D126426 */
- "node-speculative-read-access\000legacy cache\000Local memory prefetch acc=
-esses\000legacy-cache-config=3D0x206\000\00010\000\000\000\000\000"
--/* offset=3D125220 */
-+/* offset=3D126533 */
- "node-speculative-read-miss\000legacy cache\000Local memory prefetch misse=
-s\000legacy-cache-config=3D0x10206\000\00010\000\000\000\000\000"
--/* offset=3D125325 */
-+/* offset=3D126638 */
- "node-speculative-read-misses\000legacy cache\000Local memory prefetch mis=
-ses\000legacy-cache-config=3D0x10206\000\00010\000\000\000\000\000"
--/* offset=3D125432 */
-+/* offset=3D126745 */
- "node-speculative-read-ops\000legacy cache\000Local memory prefetch access=
-es\000legacy-cache-config=3D0x206\000\00010\000\000\000\000\000"
--/* offset=3D125536 */
-+/* offset=3D126849 */
- "node-speculative-read-reference\000legacy cache\000Local memory prefetch =
-accesses\000legacy-cache-config=3D0x206\000\00010\000\000\000\000\000"
--/* offset=3D125646 */
-+/* offset=3D126959 */
- "node-speculative-read-refs\000legacy cache\000Local memory prefetch acces=
-ses\000legacy-cache-config=3D0x206\000\00010\000\000\000\000\000"
--/* offset=3D125751 */
-+/* offset=3D127064 */
- "node-store\000legacy cache\000Local memory write accesses\000legacy-cache=
--config=3D0x106\000\00010\000\000\000\000\000"
--/* offset=3D125837 */
-+/* offset=3D127150 */
- "node-store-access\000legacy cache\000Local memory write accesses\000legac=
-y-cache-config=3D0x106\000\00010\000\000\000\000\000"
--/* offset=3D125930 */
-+/* offset=3D127243 */
- "node-store-miss\000legacy cache\000Local memory write misses\000legacy-ca=
-che-config=3D0x10106\000\00010\000\000\000\000\000"
--/* offset=3D126021 */
-+/* offset=3D127334 */
- "node-store-misses\000legacy cache\000Local memory write misses\000legacy-=
-cache-config=3D0x10106\000\00000\000\000\000\000\000"
--/* offset=3D126114 */
-+/* offset=3D127427 */
- "node-store-ops\000legacy cache\000Local memory write accesses\000legacy-c=
-ache-config=3D0x106\000\00010\000\000\000\000\000"
--/* offset=3D126204 */
-+/* offset=3D127517 */
- "node-store-reference\000legacy cache\000Local memory write accesses\000le=
-gacy-cache-config=3D0x106\000\00010\000\000\000\000\000"
--/* offset=3D126300 */
-+/* offset=3D127613 */
- "node-store-refs\000legacy cache\000Local memory write accesses\000legacy-=
-cache-config=3D0x106\000\00010\000\000\000\000\000"
--/* offset=3D126391 */
-+/* offset=3D127704 */
- "node-stores\000legacy cache\000Local memory write accesses\000legacy-cach=
-e-config=3D0x106\000\00000\000\000\000\000\000"
--/* offset=3D126478 */
-+/* offset=3D127791 */
- "node-stores-access\000legacy cache\000Local memory write accesses\000lega=
-cy-cache-config=3D0x106\000\00010\000\000\000\000\000"
--/* offset=3D126572 */
-+/* offset=3D127885 */
- "node-stores-miss\000legacy cache\000Local memory write misses\000legacy-c=
-ache-config=3D0x10106\000\00010\000\000\000\000\000"
--/* offset=3D126664 */
-+/* offset=3D127977 */
- "node-stores-misses\000legacy cache\000Local memory write misses\000legacy=
--cache-config=3D0x10106\000\00010\000\000\000\000\000"
--/* offset=3D126758 */
-+/* offset=3D128071 */
- "node-stores-ops\000legacy cache\000Local memory write accesses\000legacy-=
-cache-config=3D0x106\000\00010\000\000\000\000\000"
--/* offset=3D126849 */
-+/* offset=3D128162 */
- "node-stores-reference\000legacy cache\000Local memory write accesses\000l=
-egacy-cache-config=3D0x106\000\00010\000\000\000\000\000"
--/* offset=3D126946 */
-+/* offset=3D128259 */
- "node-stores-refs\000legacy cache\000Local memory write accesses\000legacy=
--cache-config=3D0x106\000\00010\000\000\000\000\000"
--/* offset=3D127038 */
-+/* offset=3D128351 */
- "node-write\000legacy cache\000Local memory write accesses\000legacy-cache=
--config=3D0x106\000\00010\000\000\000\000\000"
--/* offset=3D127124 */
-+/* offset=3D128437 */
- "node-write-access\000legacy cache\000Local memory write accesses\000legac=
-y-cache-config=3D0x106\000\00010\000\000\000\000\000"
--/* offset=3D127217 */
-+/* offset=3D128530 */
- "node-write-miss\000legacy cache\000Local memory write misses\000legacy-ca=
-che-config=3D0x10106\000\00010\000\000\000\000\000"
--/* offset=3D127308 */
-+/* offset=3D128621 */
- "node-write-misses\000legacy cache\000Local memory write misses\000legacy-=
-cache-config=3D0x10106\000\00010\000\000\000\000\000"
--/* offset=3D127401 */
-+/* offset=3D128714 */
- "node-write-ops\000legacy cache\000Local memory write accesses\000legacy-c=
-ache-config=3D0x106\000\00010\000\000\000\000\000"
--/* offset=3D127491 */
-+/* offset=3D128804 */
- "node-write-reference\000legacy cache\000Local memory write accesses\000le=
-gacy-cache-config=3D0x106\000\00010\000\000\000\000\000"
--/* offset=3D127587 */
-+/* offset=3D128900 */
- "node-write-refs\000legacy cache\000Local memory write accesses\000legacy-=
-cache-config=3D0x106\000\00010\000\000\000\000\000"
--/* offset=3D127678 */
-+/* offset=3D128991 */
- "num_cores\000tool\000Number of cores. A core consists of 1 or more thread=
-, with each thread being associated with a logical Linux CPU\000config=3D5\=
-000\00000\000\000\000\000\000"
--/* offset=3D127823 */
-+/* offset=3D129136 */
- "num_cpus\000tool\000Number of logical Linux CPUs. There may be multiple s=
-uch CPUs on a core\000config=3D6\000\00000\000\000\000\000\000"
--/* offset=3D127926 */
-+/* offset=3D129239 */
- "num_cpus_online\000tool\000Number of online logical Linux CPUs. There may=
- be multiple such CPUs on a core\000config=3D7\000\00000\000\000\000\000\00=
-0"
--/* offset=3D128043 */
-+/* offset=3D129356 */
- "num_dies\000tool\000Number of dies. Each die has 1 or more cores\000confi=
-g=3D8\000\00000\000\000\000\000\000"
--/* offset=3D128119 */
-+/* offset=3D129432 */
- "num_packages\000tool\000Number of packages. Each package has 1 or more di=
-e\000config=3D9\000\00000\000\000\000\000\000"
--/* offset=3D128205 */
-+/* offset=3D129518 */
- "page-faults\000software\000Number of page faults [This event is an alias =
-of faults]\000config=3D2\000\00000\000\000\000\000\000"
--/* offset=3D128300 */
-+/* offset=3D129613 */
+@@ -2627,112 +2627,128 @@ static const char big_c_string[] =3D
+ /* offset=3D129613 */
  "ref-cycles\000legacy hardware\000Total cycles; not affected by CPU freque=
 ncy scaling\000legacy-hardware-config=3D9\000\00000\000\000\000\000\000"
--/* offset=3D128412 */
-+/* offset=3D129725 */
+ /* offset=3D129725 */
++"schedstat_runtime\000tool\000Sum of all time spent running by tasks on th=
+is processor (in nanoseconds)\000config=3D0x3e\000\00000\000\000\000\000\00=
+0"
++/* offset=3D129842 */
++"schedstat_schedule\000tool\000Number of times schedule() was called (requ=
+ires kernel.sched_schedstats=3D1)\000config=3D0x3a\000\00000\000\000\000\00=
+0\000"
++/* offset=3D129961 */
++"schedstat_schedule_idle\000tool\000Number of times schedule() left the pr=
+ocessor idle (requires kernel.sched_schedstats=3D1)\000config=3D0x3b\000\00=
+000\000\000\000\000\000"
++/* offset=3D130098 */
++"schedstat_timeslices\000tool\000Number of timeslices run on this cpu\000c=
+onfig=3D0x40\000\00000\000\000\000\000\000"
++/* offset=3D130181 */
++"schedstat_wait\000tool\000Sum of all time spent waiting to run by tasks o=
+n this processor (in nanoseconds)\000config=3D0x3f\000\00000\000\000\000\00=
+0\000"
++/* offset=3D130302 */
++"schedstat_wake\000tool\000Number of times try_to_wake_up() was called (re=
+quires kernel.sched_schedstats=3D1)\000config=3D0x3c\000\00000\000\000\000\=
+000\000"
++/* offset=3D130423 */
++"schedstat_wake_local\000tool\000Number of times try_to_wake_up() was call=
+ed to wake up the local cpu (requires kernel.sched_schedstats=3D1)\000confi=
+g=3D0x3d\000\00000\000\000\000\000\000"
++/* offset=3D130575 */
++"schedstat_yield\000tool\000Number of times sched_yield() was called (requ=
+ires kernel.sched_schedstats=3D1)\000config=3D0x39\000\00000\000\000\000\00=
+0\000"
++/* offset=3D130694 */
  "segment_reg_loads.any\000other\000Number of segment register loads\000eve=
 nt=3D6,period=3D200000,umask=3D0x80\000\00000\000\000\000\000\000"
--/* offset=3D128514 */
-+/* offset=3D129827 */
+-/* offset=3D129827 */
++/* offset=3D130796 */
  "slots\000tool\000Number of functional units that in parallel can execute =
 parts of an instruction\000config=3D0xa\000\00000\000\000\000\000\000"
--/* offset=3D128624 */
-+/* offset=3D129937 */
+-/* offset=3D129937 */
++/* offset=3D130906 */
  "smt_on\000tool\0001 if simultaneous multithreading (aka hyperthreading) i=
 s enable otherwise 0\000config=3D0xb\000\00000\000\000\000\000\000"
--/* offset=3D128731 */
-+/* offset=3D130044 */
+-/* offset=3D130044 */
++/* offset=3D131013 */
  "stalled-cycles-backend\000legacy hardware\000Stalled cycles during retire=
 ment [This event is an alias of idle-cycles-backend]\000legacy-hardware-con=
 fig=3D8\000\00000\000\000\000\000\000"
--/* offset=3D128884 */
-+/* offset=3D130197 */
+-/* offset=3D130197 */
++/* offset=3D131166 */
  "stalled-cycles-frontend\000legacy hardware\000Stalled cycles during issue=
  [This event is an alias of idle-cycles-frontend]\000legacy-hardware-config=
 =3D7\000\00000\000\000\000\000\000"
--/* offset=3D129034 */
-+/* offset=3D130347 */
+-/* offset=3D130347 */
++/* offset=3D131316 */
  "sys_ccn_pmu.read_cycles\000uncore\000ccn read-cycles event\000config=3D0x=
 2c\0000x01\00000\000\000\000\000\000"
--/* offset=3D129111 */
-+/* offset=3D130424 */
+-/* offset=3D130424 */
++/* offset=3D131393 */
  "sys_cmn_pmu.hnf_cache_miss\000uncore\000Counts total cache misses in firs=
 t lookup result (high priority)\000eventid=3D1,type=3D5\000(434|436|43c|43a=
 ).*\00000\000\000\000\000\000"
--/* offset=3D129254 */
-+/* offset=3D130567 */
+-/* offset=3D130567 */
++/* offset=3D131536 */
  "sys_ddr_pmu.write_cycles\000uncore\000ddr write-cycles event\000event=3D0=
 x2b\000v8\00000\000\000\000\000\000"
--/* offset=3D129330 */
-+/* offset=3D130643 */
+-/* offset=3D130643 */
++/* offset=3D131612 */
  "system_time\000tool\000System/kernel time in nanoseconds\000config=3D3\00=
 0\00000\000\000\000\000\000"
--/* offset=3D129398 */
-+/* offset=3D130711 */
+-/* offset=3D130711 */
++/* offset=3D131680 */
  "system_tsc_freq\000tool\000The amount a Time Stamp Counter (TSC) increase=
 s per second\000config=3D0xc\000\00000\000\000\000\000\000"
--/* offset=3D129497 */
-+/* offset=3D130810 */
+-/* offset=3D130810 */
++/* offset=3D131779 */
  "target_cpu\000tool\0001 if CPUs being analyzed, 0 if threads/processes\00=
 0config=3D0xe\000\00000\000\000\000\000\000"
--/* offset=3D129581 */
-+/* offset=3D130894 */
+-/* offset=3D130894 */
++/* offset=3D131863 */
  "task-clock\000software\000Per-task high-resolution timer based event\000c=
 onfig=3D1\000\000001e-6msec\000\000\000\000\000"
--/* offset=3D129669 */
-+/* offset=3D130982 */
+-/* offset=3D130982 */
++/* offset=3D131951 */
  "unc_cbo_xsnp_response.miss_eviction\000uncore\000A cross-core snoop resul=
 ted from L3 Eviction which misses in some processor core\000event=3D0x22,um=
 ask=3D0x81\000\00000\000\000\000\000\000"
--/* offset=3D129823 */
-+/* offset=3D131136 */
+-/* offset=3D131136 */
++/* offset=3D132105 */
  "uncore_hisi_ddrc.flux_wcmd\000uncore\000DDRC write commands\000event=3D2\=
 000\00000\000\000\000\000\000"
--/* offset=3D129893 */
-+/* offset=3D131206 */
+-/* offset=3D131206 */
++/* offset=3D132175 */
  "uncore_hisi_l3c.rd_hit_cpipe\000uncore\000Total read hits\000event=3D7\00=
 0\00000\000\000\000\000\000"
--/* offset=3D129961 */
-+/* offset=3D131274 */
+-/* offset=3D131274 */
++/* offset=3D132243 */
  "uncore_imc.cache_hits\000uncore\000Total cache hits\000event=3D0x34\000\0=
 0000\000\000\000\000\000"
--/* offset=3D130026 */
-+/* offset=3D131339 */
+-/* offset=3D131339 */
++/* offset=3D132308 */
  "uncore_imc_free_running.cache_miss\000uncore\000Total cache misses\000eve=
 nt=3D0x12\000\00000\000\000\000\000\000"
--/* offset=3D130106 */
-+/* offset=3D131419 */
+-/* offset=3D131419 */
++/* offset=3D132388 */
  "user_time\000tool\000User (non-kernel) time in nanoseconds\000config=3D2\=
 000\00000\000\000\000\000\000"
--/* offset=3D130176 */
-+/* offset=3D131489 */
+-/* offset=3D131489 */
++/* offset=3D132458 */
  "CPI\000\0001 / IPC\000\000\000\000\000\000\000\000000"
--/* offset=3D130199 */
-+/* offset=3D131512 */
+-/* offset=3D131512 */
++/* offset=3D132481 */
  "CPUs_utilized\000Default\000(software@cpu\\-clock\\,name\\=3Dcpu\\-clock@=
  if #target_cpu else software@task\\-clock\\,name\\=3Dtask\\-clock@) / (dur=
 ation_time * 1e9)\000\000Average CPU utilization\000\0001CPUs\000\000\000\0=
 00011"
--/* offset=3D130385 */
-+/* offset=3D131698 */
+-/* offset=3D131698 */
++/* offset=3D132667 */
  "DCache_L2_All\000\000DCache_L2_All_Hits + DCache_L2_All_Miss\000\000\000\=
 000\000\000\000\000000"
--/* offset=3D130450 */
-+/* offset=3D131763 */
+-/* offset=3D131763 */
++/* offset=3D132732 */
  "DCache_L2_All_Hits\000\000l2_rqsts.demand_data_rd_hit + l2_rqsts.pf_hit +=
  l2_rqsts.rfo_hit\000\000\000\000\000\000\000\000000"
--/* offset=3D130545 */
-+/* offset=3D131858 */
+-/* offset=3D131858 */
++/* offset=3D132827 */
  "DCache_L2_All_Miss\000\000max(l2_rqsts.all_demand_data_rd - l2_rqsts.dema=
 nd_data_rd_hit, 0) + l2_rqsts.pf_miss + l2_rqsts.rfo_miss\000\000\000\000\0=
 00\000\000\000000"
--/* offset=3D130680 */
-+/* offset=3D131993 */
+-/* offset=3D131993 */
++/* offset=3D132962 */
  "DCache_L2_Hits\000\000d_ratio(DCache_L2_All_Hits, DCache_L2_All)\000\000\=
 000\000\000\000\000\000000"
--/* offset=3D130749 */
-+/* offset=3D132062 */
+-/* offset=3D132062 */
++/* offset=3D133031 */
  "DCache_L2_Misses\000\000d_ratio(DCache_L2_All_Miss, DCache_L2_All)\000\00=
 0\000\000\000\000\000\000000"
--/* offset=3D130820 */
-+/* offset=3D132133 */
+-/* offset=3D132133 */
++/* offset=3D133102 */
  "Frontend_Bound_SMT\000\000idq_uops_not_delivered.core / (4 * (cpu_clk_unh=
 alted.thread / 2 * (1 + cpu_clk_unhalted.one_thread_active / cpu_clk_unhalt=
 ed.ref_xclk)))\000\000\000\000\000\000\000\000000"
--/* offset=3D130987 */
-+/* offset=3D132300 */
+-/* offset=3D132300 */
++/* offset=3D133269 */
  "IPC\000group1\000inst_retired.any / cpu_clk_unhalted.thread\000\000\000\0=
 00\000\000\000\000000"
--/* offset=3D131051 */
-+/* offset=3D132364 */
+-/* offset=3D132364 */
++/* offset=3D133333 */
  "L1D_Cache_Fill_BW\000\00064 * l1d.replacement / 1e9 / duration_time\000\0=
 00\000\000\000\000\000\000000"
--/* offset=3D131123 */
-+/* offset=3D132436 */
+-/* offset=3D132436 */
++/* offset=3D133405 */
  "M1\000\000ipc + M2\000\000\000\000\000\000\000\000000"
--/* offset=3D131146 */
-+/* offset=3D132459 */
+-/* offset=3D132459 */
++/* offset=3D133428 */
  "M2\000\000ipc + M1\000\000\000\000\000\000\000\000000"
--/* offset=3D131169 */
-+/* offset=3D132482 */
+-/* offset=3D132482 */
++/* offset=3D133451 */
  "M3\000\0001 / M3\000\000\000\000\000\000\000\000000"
--/* offset=3D131190 */
-+/* offset=3D132503 */
+-/* offset=3D132503 */
++/* offset=3D133472 */
  "Test metricgroup 1\000"
--/* offset=3D131209 */
-+/* offset=3D132522 */
+-/* offset=3D132522 */
++/* offset=3D133491 */
  "Test metricgroup 1A\000"
--/* offset=3D131229 */
-+/* offset=3D132542 */
+-/* offset=3D132542 */
++/* offset=3D133511 */
  "backend_cycles_idle\000Default\000(stalled\\-cycles\\-backend / cpu\\-cyc=
 les if has_event(stalled\\-cycles\\-backend) else 0)\000backend_cycles_idle=
  > 0.2\000Backend stalls per cycle\000\000\000\000\000\000001"
--/* offset=3D131403 */
-+/* offset=3D132716 */
+-/* offset=3D132716 */
++/* offset=3D133685 */
  "branch_frequency\000Default\000branches / (software@cpu\\-clock\\,name\\=
 =3Dcpu\\-clock@ if #target_cpu else software@task\\-clock\\,name\\=3Dtask\\=
 -clock@)\000\000Branches per CPU second\000\0001000M/sec\000\000\000\000011=
 "
--/* offset=3D131583 */
-+/* offset=3D132896 */
+-/* offset=3D132896 */
++/* offset=3D133865 */
  "branch_miss_rate\000Default\000branch\\-misses / branches\000branch_miss_=
 rate > 0.05\000Branch miss rate\000\000100%\000\000\000\000001"
--/* offset=3D131687 */
-+/* offset=3D133000 */
+-/* offset=3D133000 */
++/* offset=3D133969 */
  "cache_miss_cycles\000group1\000dcache_miss_cpi + icache_miss_cycles\000\0=
 00\000\000\000\000\000\000000"
--/* offset=3D131759 */
-+/* offset=3D133072 */
+-/* offset=3D133072 */
++/* offset=3D134041 */
  "cs_per_second\000Default\000software@context\\-switches\\,name\\=3Dcontex=
 t\\-switches@ * 1e9 / (software@cpu\\-clock\\,name\\=3Dcpu\\-clock@ if #tar=
 get_cpu else software@task\\-clock\\,name\\=3Dtask\\-clock@)\000\000Context=
  switches per CPU second\000\0001cs/sec\000\000\000\000011"
--/* offset=3D131992 */
-+/* offset=3D133305 */
+-/* offset=3D133305 */
++/* offset=3D134274 */
  "cycles_frequency\000Default\000cpu\\-cycles / (software@cpu\\-clock\\,nam=
 e\\=3Dcpu\\-clock@ if #target_cpu else software@task\\-clock\\,name\\=3Dtas=
 k\\-clock@)\000\000Cycles per CPU second\000\0001GHz\000\000\000\000011"
--/* offset=3D132168 */
-+/* offset=3D133481 */
+-/* offset=3D133481 */
++/* offset=3D134450 */
  "dcache_miss_cpi\000\000l1d\\-loads\\-misses / inst_retired.any\000\000\00=
 0\000\000\000\000\000000"
--/* offset=3D132233 */
-+/* offset=3D133546 */
+-/* offset=3D133546 */
++/* offset=3D134515 */
  "dtlb_miss_rate\000Default3\000dTLB\\-load\\-misses / dTLB\\-loads\000dtlb=
 _miss_rate > 0.05\000dTLB miss rate\000\000100%\000\000\000\000001"
--/* offset=3D132339 */
-+/* offset=3D133652 */
+-/* offset=3D133652 */
++/* offset=3D134621 */
  "frontend_cycles_idle\000Default\000(stalled\\-cycles\\-frontend / cpu\\-c=
 ycles if has_event(stalled\\-cycles\\-frontend) else 0)\000frontend_cycles_=
 idle > 0.1\000Frontend stalls per cycle\000\000\000\000\000\000001"
--/* offset=3D132518 */
-+/* offset=3D133831 */
+-/* offset=3D133831 */
++/* offset=3D134800 */
  "group1\000"
--/* offset=3D132525 */
-+/* offset=3D133838 */
+-/* offset=3D133838 */
++/* offset=3D134807 */
  "group1A\000"
--/* offset=3D132533 */
-+/* offset=3D133846 */
+-/* offset=3D133846 */
++/* offset=3D134815 */
  "icache_miss_cycles\000\000l1i\\-loads\\-misses / inst_retired.any\000\000=
 \000\000\000\000\000\000000"
--/* offset=3D132601 */
-+/* offset=3D133914 */
+-/* offset=3D133914 */
++/* offset=3D134883 */
  "insn_per_cycle\000Default\000instructions / cpu\\-cycles\000insn_per_cycl=
 e < 1\000Instructions Per Cycle\000\0001instructions\000\000\000\000001"
--/* offset=3D132714 */
-+/* offset=3D134027 */
+-/* offset=3D134027 */
++/* offset=3D134996 */
  "itlb_miss_rate\000Default3\000iTLB\\-load\\-misses / iTLB\\-loads\000itlb=
 _miss_rate > 0.05\000iTLB miss rate\000\000100%\000\000\000\000001"
--/* offset=3D132820 */
-+/* offset=3D134133 */
+-/* offset=3D134133 */
++/* offset=3D135102 */
  "l1_prefetch_miss_rate\000Default4\000L1\\-dcache\\-prefetch\\-misses / L1=
 \\-dcache\\-prefetches\000l1_prefetch_miss_rate > 0.05\000L1 prefetch miss =
 rate\000\000100%\000\000\000\000001"
--/* offset=3D132968 */
-+/* offset=3D134281 */
+-/* offset=3D134281 */
++/* offset=3D135250 */
  "l1d_miss_rate\000Default2\000L1\\-dcache\\-load\\-misses / L1\\-dcache\\-=
 loads\000l1d_miss_rate > 0.05\000L1D  miss rate\000\000100%\000\000\000\000=
 001"
--/* offset=3D133084 */
-+/* offset=3D134397 */
+-/* offset=3D134397 */
++/* offset=3D135366 */
  "l1i_miss_rate\000Default3\000L1\\-icache\\-load\\-misses / L1\\-icache\\-=
 loads\000l1i_miss_rate > 0.05\000L1I miss rate\000\000100%\000\000\000\0000=
 01"
--/* offset=3D133199 */
-+/* offset=3D134512 */
+-/* offset=3D134512 */
++/* offset=3D135481 */
  "llc_miss_rate\000Default2\000LLC\\-load\\-misses / LLC\\-loads\000llc_mis=
 s_rate > 0.05\000LLC miss rate\000\000100%\000\000\000\000001"
--/* offset=3D133300 */
-+/* offset=3D134613 */
+-/* offset=3D134613 */
++/* offset=3D135582 */
  "migrations_per_second\000Default\000software@cpu\\-migrations\\,name\\=3D=
 cpu\\-migrations@ * 1e9 / (software@cpu\\-clock\\,name\\=3Dcpu\\-clock@ if =
 #target_cpu else software@task\\-clock\\,name\\=3Dtask\\-clock@)\000\000Pro=
 cess migrations to a new CPU per CPU second\000\0001migrations/sec\000\000\=
 000\000011"
--/* offset=3D133560 */
-+/* offset=3D134873 */
+-/* offset=3D134873 */
++/* offset=3D135842 */
  "page_faults_per_second\000Default\000software@page\\-faults\\,name\\=3Dpa=
 ge\\-faults@ * 1e9 / (software@cpu\\-clock\\,name\\=3Dcpu\\-clock@ if #targ=
 et_cpu else software@task\\-clock\\,name\\=3Dtask\\-clock@)\000\000Page fau=
 lts per CPU second\000\0001faults/sec\000\000\000\000011"
--/* offset=3D133791 */
-+/* offset=3D135104 */
+-/* offset=3D135104 */
++/* offset=3D136073 */
  "stalled_cycles_per_instruction\000Default\000(max(stalled\\-cycles\\-fron=
 tend, stalled\\-cycles\\-backend) / instructions if has_event(stalled\\-cyc=
 les\\-frontend) & has_event(stalled\\-cycles\\-backend) else (stalled\\-cyc=
@@ -910,996 +515,487 @@ e (stalled\\-cycles\\-backend / instructions if has_event(stalled\\-cycles\=
 \000\000\000\000\000001"
  ;
 =20
-@@ -5011,165 +5043,165 @@ static const struct compact_pmu_event pmu_events_=
-_common_default_core[] =3D {
- 	/* llc-write-refs\000legacy cache\000Last level cache write accesses\000l=
-egacy-cach... */
- 	{ 117684 },
- 	/* node\000legacy cache\000Local memory read accesses\000legacy-cache-con=
-fig=3D6\000\... */
--	{ 120501 },
-+	{ 121814 },
- 	/* node-access\000legacy cache\000Local memory read accesses\000legacy-ca=
-che-config... */
--	{ 120576 },
-+	{ 121889 },
- 	/* node-load\000legacy cache\000Local memory read accesses\000legacy-cach=
-e-config=3D6... */
--	{ 120658 },
-+	{ 121971 },
- 	/* node-load-access\000legacy cache\000Local memory read accesses\000lega=
-cy-cache-c... */
--	{ 120738 },
-+	{ 122051 },
- 	/* node-load-miss\000legacy cache\000Local memory read misses\000legacy-c=
-ache-confi... */
--	{ 120825 },
-+	{ 122138 },
- 	/* node-load-misses\000legacy cache\000Local memory read misses\000legacy=
--cache-con... */
--	{ 120914 },
-+	{ 122227 },
- 	/* node-load-ops\000legacy cache\000Local memory read accesses\000legacy-=
-cache-conf... */
--	{ 121005 },
-+	{ 122318 },
- 	/* node-load-reference\000legacy cache\000Local memory read accesses\000l=
-egacy-cach... */
--	{ 121089 },
-+	{ 122402 },
- 	/* node-load-refs\000legacy cache\000Local memory read accesses\000legacy=
--cache-con... */
--	{ 121179 },
-+	{ 122492 },
- 	/* node-loads\000legacy cache\000Local memory read accesses\000legacy-cac=
-he-config=3D... */
--	{ 121264 },
-+	{ 122577 },
- 	/* node-loads-access\000legacy cache\000Local memory read accesses\000leg=
-acy-cache-... */
--	{ 121345 },
-+	{ 122658 },
- 	/* node-loads-miss\000legacy cache\000Local memory read misses\000legacy-=
-cache-conf... */
--	{ 121433 },
-+	{ 122746 },
- 	/* node-loads-misses\000legacy cache\000Local memory read misses\000legac=
-y-cache-co... */
--	{ 121523 },
-+	{ 122836 },
- 	/* node-loads-ops\000legacy cache\000Local memory read accesses\000legacy=
--cache-con... */
--	{ 121615 },
-+	{ 122928 },
- 	/* node-loads-reference\000legacy cache\000Local memory read accesses\000=
-legacy-cac... */
--	{ 121700 },
-+	{ 123013 },
- 	/* node-loads-refs\000legacy cache\000Local memory read accesses\000legac=
-y-cache-co... */
--	{ 121791 },
-+	{ 123104 },
- 	/* node-miss\000legacy cache\000Local memory read misses\000legacy-cache-=
-config=3D0x1... */
--	{ 121877 },
-+	{ 123190 },
- 	/* node-misses\000legacy cache\000Local memory read misses\000legacy-cach=
-e-config=3D0... */
--	{ 121961 },
-+	{ 123274 },
- 	/* node-ops\000legacy cache\000Local memory read accesses\000legacy-cache=
--config=3D6\... */
--	{ 122047 },
-+	{ 123360 },
- 	/* node-prefetch\000legacy cache\000Local memory prefetch accesses\000leg=
-acy-cache-... */
--	{ 122126 },
-+	{ 123439 },
- 	/* node-prefetch-access\000legacy cache\000Local memory prefetch accesses=
-\000legacy... */
--	{ 122218 },
-+	{ 123531 },
- 	/* node-prefetch-miss\000legacy cache\000Local memory prefetch misses\000=
-legacy-cac... */
--	{ 122317 },
-+	{ 123630 },
- 	/* node-prefetch-misses\000legacy cache\000Local memory prefetch misses\0=
-00legacy-c... */
--	{ 122414 },
-+	{ 123727 },
- 	/* node-prefetch-ops\000legacy cache\000Local memory prefetch accesses\00=
-0legacy-ca... */
--	{ 122513 },
-+	{ 123826 },
- 	/* node-prefetch-reference\000legacy cache\000Local memory prefetch acces=
-ses\000leg... */
--	{ 122609 },
-+	{ 123922 },
- 	/* node-prefetch-refs\000legacy cache\000Local memory prefetch accesses\0=
-00legacy-c... */
--	{ 122711 },
-+	{ 124024 },
- 	/* node-prefetches\000legacy cache\000Local memory prefetch accesses\000l=
-egacy-cach... */
--	{ 122808 },
-+	{ 124121 },
- 	/* node-prefetches-access\000legacy cache\000Local memory prefetch access=
-es\000lega... */
--	{ 122902 },
-+	{ 124215 },
- 	/* node-prefetches-miss\000legacy cache\000Local memory prefetch misses\0=
-00legacy-c... */
--	{ 123003 },
-+	{ 124316 },
- 	/* node-prefetches-misses\000legacy cache\000Local memory prefetch misses=
-\000legacy... */
--	{ 123102 },
-+	{ 124415 },
- 	/* node-prefetches-ops\000legacy cache\000Local memory prefetch accesses\=
-000legacy-... */
--	{ 123203 },
-+	{ 124516 },
- 	/* node-prefetches-reference\000legacy cache\000Local memory prefetch acc=
-esses\000l... */
--	{ 123301 },
-+	{ 124614 },
- 	/* node-prefetches-refs\000legacy cache\000Local memory prefetch accesses=
-\000legacy... */
--	{ 123405 },
-+	{ 124718 },
- 	/* node-read\000legacy cache\000Local memory read accesses\000legacy-cach=
-e-config=3D6... */
--	{ 123504 },
-+	{ 124817 },
- 	/* node-read-access\000legacy cache\000Local memory read accesses\000lega=
-cy-cache-c... */
--	{ 123584 },
-+	{ 124897 },
- 	/* node-read-miss\000legacy cache\000Local memory read misses\000legacy-c=
-ache-confi... */
--	{ 123671 },
-+	{ 124984 },
- 	/* node-read-misses\000legacy cache\000Local memory read misses\000legacy=
--cache-con... */
--	{ 123760 },
-+	{ 125073 },
- 	/* node-read-ops\000legacy cache\000Local memory read accesses\000legacy-=
-cache-conf... */
--	{ 123851 },
-+	{ 125164 },
- 	/* node-read-reference\000legacy cache\000Local memory read accesses\000l=
-egacy-cach... */
--	{ 123935 },
-+	{ 125248 },
- 	/* node-read-refs\000legacy cache\000Local memory read accesses\000legacy=
--cache-con... */
--	{ 124025 },
-+	{ 125338 },
- 	/* node-reference\000legacy cache\000Local memory read accesses\000legacy=
--cache-con... */
--	{ 124110 },
-+	{ 125423 },
- 	/* node-refs\000legacy cache\000Local memory read accesses\000legacy-cach=
-e-config=3D6... */
--	{ 124195 },
-+	{ 125508 },
- 	/* node-speculative-load\000legacy cache\000Local memory prefetch accesse=
-s\000legac... */
--	{ 124275 },
-+	{ 125588 },
- 	/* node-speculative-load-access\000legacy cache\000Local memory prefetch =
-accesses\0... */
--	{ 124375 },
-+	{ 125688 },
- 	/* node-speculative-load-miss\000legacy cache\000Local memory prefetch mi=
-sses\000le... */
--	{ 124482 },
-+	{ 125795 },
- 	/* node-speculative-load-misses\000legacy cache\000Local memory prefetch =
-misses\000... */
--	{ 124587 },
-+	{ 125900 },
- 	/* node-speculative-load-ops\000legacy cache\000Local memory prefetch acc=
-esses\000l... */
--	{ 124694 },
-+	{ 126007 },
- 	/* node-speculative-load-reference\000legacy cache\000Local memory prefet=
-ch accesse... */
--	{ 124798 },
-+	{ 126111 },
- 	/* node-speculative-load-refs\000legacy cache\000Local memory prefetch ac=
-cesses\000... */
--	{ 124908 },
-+	{ 126221 },
- 	/* node-speculative-read\000legacy cache\000Local memory prefetch accesse=
-s\000legac... */
--	{ 125013 },
-+	{ 126326 },
- 	/* node-speculative-read-access\000legacy cache\000Local memory prefetch =
-accesses\0... */
--	{ 125113 },
-+	{ 126426 },
- 	/* node-speculative-read-miss\000legacy cache\000Local memory prefetch mi=
-sses\000le... */
--	{ 125220 },
-+	{ 126533 },
- 	/* node-speculative-read-misses\000legacy cache\000Local memory prefetch =
-misses\000... */
--	{ 125325 },
-+	{ 126638 },
- 	/* node-speculative-read-ops\000legacy cache\000Local memory prefetch acc=
-esses\000l... */
--	{ 125432 },
-+	{ 126745 },
- 	/* node-speculative-read-reference\000legacy cache\000Local memory prefet=
-ch accesse... */
--	{ 125536 },
-+	{ 126849 },
- 	/* node-speculative-read-refs\000legacy cache\000Local memory prefetch ac=
-cesses\000... */
--	{ 125646 },
-+	{ 126959 },
- 	/* node-store\000legacy cache\000Local memory write accesses\000legacy-ca=
-che-config... */
--	{ 125751 },
-+	{ 127064 },
- 	/* node-store-access\000legacy cache\000Local memory write accesses\000le=
-gacy-cache... */
--	{ 125837 },
-+	{ 127150 },
- 	/* node-store-miss\000legacy cache\000Local memory write misses\000legacy=
--cache-con... */
--	{ 125930 },
-+	{ 127243 },
- 	/* node-store-misses\000legacy cache\000Local memory write misses\000lega=
-cy-cache-c... */
--	{ 126021 },
-+	{ 127334 },
- 	/* node-store-ops\000legacy cache\000Local memory write accesses\000legac=
-y-cache-co... */
--	{ 126114 },
-+	{ 127427 },
- 	/* node-store-reference\000legacy cache\000Local memory write accesses\00=
-0legacy-ca... */
--	{ 126204 },
-+	{ 127517 },
- 	/* node-store-refs\000legacy cache\000Local memory write accesses\000lega=
-cy-cache-c... */
--	{ 126300 },
-+	{ 127613 },
- 	/* node-stores\000legacy cache\000Local memory write accesses\000legacy-c=
-ache-confi... */
--	{ 126391 },
-+	{ 127704 },
- 	/* node-stores-access\000legacy cache\000Local memory write accesses\000l=
-egacy-cach... */
--	{ 126478 },
-+	{ 127791 },
- 	/* node-stores-miss\000legacy cache\000Local memory write misses\000legac=
-y-cache-co... */
--	{ 126572 },
-+	{ 127885 },
- 	/* node-stores-misses\000legacy cache\000Local memory write misses\000leg=
-acy-cache-... */
--	{ 126664 },
-+	{ 127977 },
- 	/* node-stores-ops\000legacy cache\000Local memory write accesses\000lega=
-cy-cache-c... */
--	{ 126758 },
-+	{ 128071 },
- 	/* node-stores-reference\000legacy cache\000Local memory write accesses\0=
-00legacy-c... */
--	{ 126849 },
-+	{ 128162 },
- 	/* node-stores-refs\000legacy cache\000Local memory write accesses\000leg=
-acy-cache-... */
--	{ 126946 },
-+	{ 128259 },
- 	/* node-write\000legacy cache\000Local memory write accesses\000legacy-ca=
-che-config... */
--	{ 127038 },
-+	{ 128351 },
- 	/* node-write-access\000legacy cache\000Local memory write accesses\000le=
-gacy-cache... */
--	{ 127124 },
-+	{ 128437 },
- 	/* node-write-miss\000legacy cache\000Local memory write misses\000legacy=
--cache-con... */
--	{ 127217 },
-+	{ 128530 },
- 	/* node-write-misses\000legacy cache\000Local memory write misses\000lega=
-cy-cache-c... */
--	{ 127308 },
-+	{ 128621 },
- 	/* node-write-ops\000legacy cache\000Local memory write accesses\000legac=
-y-cache-co... */
--	{ 127401 },
-+	{ 128714 },
- 	/* node-write-reference\000legacy cache\000Local memory write accesses\00=
-0legacy-ca... */
--	{ 127491 },
-+	{ 128804 },
- 	/* node-write-refs\000legacy cache\000Local memory write accesses\000lega=
-cy-cache-c... */
--	{ 127587 },
-+	{ 128900 },
+@@ -5199,9 +5215,9 @@ static const struct compact_pmu_event pmu_events__com=
+mon_default_core[] =3D {
  	/* ref-cycles\000legacy hardware\000Total cycles; not affected by CPU fre=
 quency sca... */
--	{ 128300 },
-+	{ 129613 },
+ 	{ 129613 },
  	/* stalled-cycles-backend\000legacy hardware\000Stalled cycles during ret=
 irement [T... */
--	{ 128731 },
-+	{ 130044 },
+-	{ 130044 },
++	{ 131013 },
  	/* stalled-cycles-frontend\000legacy hardware\000Stalled cycles during is=
 sue [This ... */
--	{ 128884 },
-+	{ 130197 },
+-	{ 130197 },
++	{ 131166 },
  };
  static const struct compact_pmu_event pmu_events__common_software[] =3D {
  	/* alignment-faults\000software\000Number of kernel handled memory alignm=
 ent faults... */
-@@ -5199,9 +5231,9 @@ static const struct compact_pmu_event pmu_events__com=
+@@ -5233,7 +5249,7 @@ static const struct compact_pmu_event pmu_events__com=
 mon_software[] =3D {
- 	/* minor-faults\000software\000Number of minor page faults. Minor faults =
-don't requ... */
- 	{ 120392 },
  	/* page-faults\000software\000Number of page faults [This event is an ali=
 as of faul... */
--	{ 128205 },
-+	{ 129518 },
+ 	{ 129518 },
  	/* task-clock\000software\000Per-task high-resolution timer based event\0=
 00config=3D1... */
--	{ 129581 },
-+	{ 130894 },
+-	{ 130894 },
++	{ 131863 },
  };
  static const struct compact_pmu_event pmu_events__common_tool[] =3D {
  	/* core_wide\000tool\0001 if not SMT, if SMT are events being gathered on=
  all SMT t... */
-@@ -5262,28 +5294,60 @@ static const struct compact_pmu_event pmu_events__c=
+@@ -5336,18 +5352,34 @@ static const struct compact_pmu_event pmu_events__c=
 ommon_tool[] =3D {
- 	{ 120107 },
- 	/* memory_uss\000tool\000Unique Set Size (USS) in bytes\000config=3D0x28\=
-000\00000\00... */
- 	{ 120193 },
-+	/* net_rx_bytes\000tool\000System-wide network received bytes\000config=
-=3D0x29\000\00... */
-+	{ 120501 },
-+	/* net_rx_compressed\000tool\000System-wide network received compressed p=
-ackets\000... */
-+	{ 120574 },
-+	/* net_rx_drop\000tool\000System-wide network received dropped packets\00=
-0config=3D0x... */
-+	{ 120665 },
-+	/* net_rx_errors\000tool\000System-wide network received errors\000config=
-=3D0x2b\000\... */
-+	{ 120747 },
-+	/* net_rx_fifo\000tool\000System-wide network received fifo overruns\000c=
-onfig=3D0x2d... */
-+	{ 120822 },
-+	/* net_rx_frame\000tool\000System-wide network received framing errors\00=
-0config=3D0x... */
-+	{ 120902 },
-+	/* net_rx_multicast\000tool\000System-wide network received multicast pac=
-kets\000co... */
-+	{ 120984 },
-+	/* net_rx_packets\000tool\000System-wide network received packets\000conf=
-ig=3D0x2a\00... */
-+	{ 121073 },
-+	/* net_tx_bytes\000tool\000System-wide network transmitted bytes\000confi=
-g=3D0x31\000... */
-+	{ 121150 },
-+	/* net_tx_carrier\000tool\000System-wide network transmitted carrier loss=
-es\000conf... */
-+	{ 121226 },
-+	/* net_tx_colls\000tool\000System-wide network transmitted collisions\000=
-config=3D0x3... */
-+	{ 121313 },
-+	/* net_tx_compressed\000tool\000System-wide network transmitted compresse=
-d packets\... */
-+	{ 121394 },
-+	/* net_tx_drop\000tool\000System-wide network transmitted dropped packets=
-\000config... */
-+	{ 121488 },
-+	/* net_tx_errors\000tool\000System-wide network transmitted errors\000con=
-fig=3D0x33\0... */
-+	{ 121573 },
-+	/* net_tx_fifo\000tool\000System-wide network transmitted fifo overruns\0=
-00config=3D0... */
-+	{ 121651 },
-+	/* net_tx_packets\000tool\000System-wide network transmitted packets\000c=
-onfig=3D0x32... */
-+	{ 121734 },
- 	/* num_cores\000tool\000Number of cores. A core consists of 1 or more thr=
-ead, with ... */
--	{ 127678 },
-+	{ 128991 },
- 	/* num_cpus\000tool\000Number of logical Linux CPUs. There may be multipl=
-e such CPU... */
--	{ 127823 },
-+	{ 129136 },
- 	/* num_cpus_online\000tool\000Number of online logical Linux CPUs. There =
-may be mul... */
--	{ 127926 },
-+	{ 129239 },
- 	/* num_dies\000tool\000Number of dies. Each die has 1 or more cores\000co=
-nfig=3D8\000... */
--	{ 128043 },
-+	{ 129356 },
+ 	{ 129356 },
  	/* num_packages\000tool\000Number of packages. Each package has 1 or more=
  die\000co... */
--	{ 128119 },
-+	{ 129432 },
+ 	{ 129432 },
++	/* schedstat_runtime\000tool\000Sum of all time spent running by tasks on=
+ this proc... */
++	{ 129725 },
++	/* schedstat_schedule\000tool\000Number of times schedule() was called (r=
+equires ke... */
++	{ 129842 },
++	/* schedstat_schedule_idle\000tool\000Number of times schedule() left the=
+ processor... */
++	{ 129961 },
++	/* schedstat_timeslices\000tool\000Number of timeslices run on this cpu\0=
+00config=3D0... */
++	{ 130098 },
++	/* schedstat_wait\000tool\000Sum of all time spent waiting to run by task=
+s on this ... */
++	{ 130181 },
++	/* schedstat_wake\000tool\000Number of times try_to_wake_up() was called =
+(requires ... */
++	{ 130302 },
++	/* schedstat_wake_local\000tool\000Number of times try_to_wake_up() was c=
+alled to w... */
++	{ 130423 },
++	/* schedstat_yield\000tool\000Number of times sched_yield() was called (r=
+equires ke... */
++	{ 130575 },
  	/* slots\000tool\000Number of functional units that in parallel can execu=
 te parts o... */
--	{ 128514 },
-+	{ 129827 },
+-	{ 129827 },
++	{ 130796 },
  	/* smt_on\000tool\0001 if simultaneous multithreading (aka hyperthreading=
 ) is enabl... */
--	{ 128624 },
-+	{ 129937 },
+-	{ 129937 },
++	{ 130906 },
  	/* system_time\000tool\000System/kernel time in nanoseconds\000config=3D3=
 \000\00000\0... */
--	{ 129330 },
-+	{ 130643 },
+-	{ 130643 },
++	{ 131612 },
  	/* system_tsc_freq\000tool\000The amount a Time Stamp Counter (TSC) incre=
 ases per s... */
--	{ 129398 },
-+	{ 130711 },
+-	{ 130711 },
++	{ 131680 },
  	/* target_cpu\000tool\0001 if CPUs being analyzed, 0 if threads/processes=
 \000config... */
--	{ 129497 },
-+	{ 130810 },
+-	{ 130810 },
++	{ 131779 },
  	/* user_time\000tool\000User (non-kernel) time in nanoseconds\000config=
 =3D2\000\00000... */
--	{ 130106 },
-+	{ 131419 },
+-	{ 131419 },
++	{ 132388 },
 =20
  };
 =20
-@@ -5307,39 +5371,39 @@ static const struct pmu_table_entry pmu_events__com=
+@@ -5371,39 +5403,39 @@ static const struct pmu_table_entry pmu_events__com=
 mon[] =3D {
 =20
  static const struct compact_pmu_event pmu_metrics__common_default_core[] =
 =3D {
  	/* CPUs_utilized\000Default\000(software@cpu\\-clock\\,name\\=3Dcpu\\-clo=
 ck@ if #targ... */
--	{ 130199 },
-+	{ 131512 },
+-	{ 131512 },
++	{ 132481 },
  	/* backend_cycles_idle\000Default\000(stalled\\-cycles\\-backend / cpu\\-=
 cycles if ... */
--	{ 131229 },
-+	{ 132542 },
+-	{ 132542 },
++	{ 133511 },
  	/* branch_frequency\000Default\000branches / (software@cpu\\-clock\\,name=
 \\=3Dcpu\\-c... */
--	{ 131403 },
-+	{ 132716 },
+-	{ 132716 },
++	{ 133685 },
  	/* branch_miss_rate\000Default\000branch\\-misses / branches\000branch_mi=
 ss_rate > ... */
--	{ 131583 },
-+	{ 132896 },
+-	{ 132896 },
++	{ 133865 },
  	/* cs_per_second\000Default\000software@context\\-switches\\,name\\=3Dcon=
 text\\-switc... */
--	{ 131759 },
-+	{ 133072 },
+-	{ 133072 },
++	{ 134041 },
  	/* cycles_frequency\000Default\000cpu\\-cycles / (software@cpu\\-clock\\,=
 name\\=3Dcpu... */
--	{ 131992 },
-+	{ 133305 },
+-	{ 133305 },
++	{ 134274 },
  	/* dtlb_miss_rate\000Default3\000dTLB\\-load\\-misses / dTLB\\-loads\000d=
 tlb_miss_r... */
--	{ 132233 },
-+	{ 133546 },
+-	{ 133546 },
++	{ 134515 },
  	/* frontend_cycles_idle\000Default\000(stalled\\-cycles\\-frontend / cpu\=
 \-cycles i... */
--	{ 132339 },
-+	{ 133652 },
+-	{ 133652 },
++	{ 134621 },
  	/* insn_per_cycle\000Default\000instructions / cpu\\-cycles\000insn_per_c=
 ycle < 1\0... */
--	{ 132601 },
-+	{ 133914 },
+-	{ 133914 },
++	{ 134883 },
  	/* itlb_miss_rate\000Default3\000iTLB\\-load\\-misses / iTLB\\-loads\000i=
 tlb_miss_r... */
--	{ 132714 },
-+	{ 134027 },
+-	{ 134027 },
++	{ 134996 },
  	/* l1_prefetch_miss_rate\000Default4\000L1\\-dcache\\-prefetch\\-misses /=
  L1\\-dcac... */
--	{ 132820 },
-+	{ 134133 },
+-	{ 134133 },
++	{ 135102 },
  	/* l1d_miss_rate\000Default2\000L1\\-dcache\\-load\\-misses / L1\\-dcache=
 \\-loads\0... */
--	{ 132968 },
-+	{ 134281 },
+-	{ 134281 },
++	{ 135250 },
  	/* l1i_miss_rate\000Default3\000L1\\-icache\\-load\\-misses / L1\\-icache=
 \\-loads\0... */
--	{ 133084 },
-+	{ 134397 },
+-	{ 134397 },
++	{ 135366 },
  	/* llc_miss_rate\000Default2\000LLC\\-load\\-misses / LLC\\-loads\000llc_=
 miss_rate ... */
--	{ 133199 },
-+	{ 134512 },
+-	{ 134512 },
++	{ 135481 },
  	/* migrations_per_second\000Default\000software@cpu\\-migrations\\,name\\=
 =3Dcpu\\-mig... */
--	{ 133300 },
-+	{ 134613 },
+-	{ 134613 },
++	{ 135582 },
  	/* page_faults_per_second\000Default\000software@page\\-faults\\,name\\=
 =3Dpage\\-faul... */
--	{ 133560 },
-+	{ 134873 },
+-	{ 134873 },
++	{ 135842 },
  	/* stalled_cycles_per_instruction\000Default\000(max(stalled\\-cycles\\-f=
 rontend, s... */
--	{ 133791 },
-+	{ 135104 },
+-	{ 135104 },
++	{ 136073 },
 =20
  };
 =20
-@@ -5363,15 +5427,15 @@ static const struct compact_pmu_event pmu_events__t=
+@@ -5427,15 +5459,15 @@ static const struct compact_pmu_event pmu_events__t=
 est_soc_cpu_default_core[] =3D
  	/* l3_cache_rd\000cache\000L3 cache access, read\000event=3D0x40\000\0000=
 0\000\000\00... */
  	{ 110272 },
  	/* segment_reg_loads.any\000other\000Number of segment register loads\000=
 event=3D6,pe... */
--	{ 128412 },
-+	{ 129725 },
+-	{ 129725 },
++	{ 130694 },
  };
  static const struct compact_pmu_event pmu_events__test_soc_cpu_hisi_sccl_d=
 drc[] =3D {
  	/* uncore_hisi_ddrc.flux_wcmd\000uncore\000DDRC write commands\000event=
 =3D2\000\00000... */
--	{ 129823 },
-+	{ 131136 },
+-	{ 131136 },
++	{ 132105 },
  };
  static const struct compact_pmu_event pmu_events__test_soc_cpu_hisi_sccl_l=
 3c[] =3D {
  	/* uncore_hisi_l3c.rd_hit_cpipe\000uncore\000Total read hits\000event=3D7=
 \000\00000\0... */
--	{ 129893 },
-+	{ 131206 },
+-	{ 131206 },
++	{ 132175 },
  };
  static const struct compact_pmu_event pmu_events__test_soc_cpu_uncore_cbox=
 [] =3D {
  	/* event-hyphen\000uncore\000UNC_CBO_HYPHEN\000event=3D0xe0\000\00000\000=
 \000\000\000... */
-@@ -5379,15 +5443,15 @@ static const struct compact_pmu_event pmu_events__t=
+@@ -5443,15 +5475,15 @@ static const struct compact_pmu_event pmu_events__t=
 est_soc_cpu_uncore_cbox[] =3D {
  	/* event-two-hyph\000uncore\000UNC_CBO_TWO_HYPH\000event=3D0xc0\000\00000=
 \000\000\000... */
  	{ 37126 },
  	/* unc_cbo_xsnp_response.miss_eviction\000uncore\000A cross-core snoop re=
 sulted fro... */
--	{ 129669 },
-+	{ 130982 },
+-	{ 130982 },
++	{ 131951 },
  };
  static const struct compact_pmu_event pmu_events__test_soc_cpu_uncore_imc[=
 ] =3D {
  	/* uncore_imc.cache_hits\000uncore\000Total cache hits\000event=3D0x34\00=
 0\00000\000\... */
--	{ 129961 },
-+	{ 131274 },
+-	{ 131274 },
++	{ 132243 },
  };
  static const struct compact_pmu_event pmu_events__test_soc_cpu_uncore_imc_=
 free_running[] =3D {
  	/* uncore_imc_free_running.cache_miss\000uncore\000Total cache misses\000=
 event=3D0x12... */
--	{ 130026 },
-+	{ 131339 },
+-	{ 131339 },
++	{ 132308 },
 =20
  };
 =20
-@@ -5426,35 +5490,35 @@ static const struct pmu_table_entry pmu_events__tes=
+@@ -5490,35 +5522,35 @@ static const struct pmu_table_entry pmu_events__tes=
 t_soc_cpu[] =3D {
 =20
  static const struct compact_pmu_event pmu_metrics__test_soc_cpu_default_co=
 re[] =3D {
  	/* CPI\000\0001 / IPC\000\000\000\000\000\000\000\000000 */
--	{ 130176 },
-+	{ 131489 },
+-	{ 131489 },
++	{ 132458 },
  	/* DCache_L2_All\000\000DCache_L2_All_Hits + DCache_L2_All_Miss\000\000\0=
 00\000\000... */
--	{ 130385 },
-+	{ 131698 },
+-	{ 131698 },
++	{ 132667 },
  	/* DCache_L2_All_Hits\000\000l2_rqsts.demand_data_rd_hit + l2_rqsts.pf_hi=
 t + l2_rqs... */
--	{ 130450 },
-+	{ 131763 },
+-	{ 131763 },
++	{ 132732 },
  	/* DCache_L2_All_Miss\000\000max(l2_rqsts.all_demand_data_rd - l2_rqsts.d=
 emand_data... */
--	{ 130545 },
-+	{ 131858 },
+-	{ 131858 },
++	{ 132827 },
  	/* DCache_L2_Hits\000\000d_ratio(DCache_L2_All_Hits, DCache_L2_All)\000\0=
 00\000\000... */
--	{ 130680 },
-+	{ 131993 },
+-	{ 131993 },
++	{ 132962 },
  	/* DCache_L2_Misses\000\000d_ratio(DCache_L2_All_Miss, DCache_L2_All)\000=
 \000\000\0... */
--	{ 130749 },
-+	{ 132062 },
+-	{ 132062 },
++	{ 133031 },
  	/* Frontend_Bound_SMT\000\000idq_uops_not_delivered.core / (4 * (cpu_clk_=
 unhalted.t... */
--	{ 130820 },
-+	{ 132133 },
+-	{ 132133 },
++	{ 133102 },
  	/* IPC\000group1\000inst_retired.any / cpu_clk_unhalted.thread\000\000\00=
 0\000\000\... */
--	{ 130987 },
-+	{ 132300 },
+-	{ 132300 },
++	{ 133269 },
  	/* L1D_Cache_Fill_BW\000\00064 * l1d.replacement / 1e9 / duration_time\00=
 0\000\000\... */
--	{ 131051 },
-+	{ 132364 },
+-	{ 132364 },
++	{ 133333 },
  	/* M1\000\000ipc + M2\000\000\000\000\000\000\000\000000 */
--	{ 131123 },
-+	{ 132436 },
+-	{ 132436 },
++	{ 133405 },
  	/* M2\000\000ipc + M1\000\000\000\000\000\000\000\000000 */
--	{ 131146 },
-+	{ 132459 },
+-	{ 132459 },
++	{ 133428 },
  	/* M3\000\0001 / M3\000\000\000\000\000\000\000\000000 */
--	{ 131169 },
-+	{ 132482 },
+-	{ 132482 },
++	{ 133451 },
  	/* cache_miss_cycles\000group1\000dcache_miss_cpi + icache_miss_cycles\00=
 0\000\000\... */
--	{ 131687 },
-+	{ 133000 },
+-	{ 133000 },
++	{ 133969 },
  	/* dcache_miss_cpi\000\000l1d\\-loads\\-misses / inst_retired.any\000\000=
 \000\000\0... */
--	{ 132168 },
-+	{ 133481 },
+-	{ 133481 },
++	{ 134450 },
  	/* icache_miss_cycles\000\000l1i\\-loads\\-misses / inst_retired.any\000\=
 000\000\00... */
--	{ 132533 },
-+	{ 133846 },
+-	{ 133846 },
++	{ 134815 },
 =20
  };
 =20
-@@ -5468,15 +5532,15 @@ static const struct pmu_table_entry pmu_metrics__te=
+@@ -5532,15 +5564,15 @@ static const struct pmu_table_entry pmu_metrics__te=
 st_soc_cpu[] =3D {
 =20
  static const struct compact_pmu_event pmu_events__test_soc_sys_uncore_sys_=
 ccn_pmu[] =3D {
  	/* sys_ccn_pmu.read_cycles\000uncore\000ccn read-cycles event\000config=
 =3D0x2c\0000x0... */
--	{ 129034 },
-+	{ 130347 },
+-	{ 130347 },
++	{ 131316 },
  };
  static const struct compact_pmu_event pmu_events__test_soc_sys_uncore_sys_=
 cmn_pmu[] =3D {
  	/* sys_cmn_pmu.hnf_cache_miss\000uncore\000Counts total cache misses in f=
 irst looku... */
--	{ 129111 },
-+	{ 130424 },
+-	{ 130424 },
++	{ 131393 },
  };
  static const struct compact_pmu_event pmu_events__test_soc_sys_uncore_sys_=
 ddr_pmu[] =3D {
  	/* sys_ddr_pmu.write_cycles\000uncore\000ddr write-cycles event\000event=
 =3D0x2b\000v8... */
--	{ 129254 },
-+	{ 130567 },
+-	{ 130567 },
++	{ 131536 },
 =20
  };
 =20
-@@ -5505,8 +5569,8 @@ struct pmu_metricgroup_entry {
+@@ -5569,8 +5601,8 @@ struct pmu_metricgroup_entry {
  };
 =20
  static const struct pmu_metricgroup_entry pmu_metricgroups__test_soc_cpu[]=
  =3D {
--	{ 132518, 131190 }, /* group1\000 =3D> Test metricgroup 1\000 */
--	{ 132525, 131209 }, /* group1A\000 =3D> Test metricgroup 1A\000 */
-+	{ 133831, 132503 }, /* group1\000 =3D> Test metricgroup 1\000 */
-+	{ 133838, 132522 }, /* group1A\000 =3D> Test metricgroup 1A\000 */
+-	{ 133831, 132503 }, /* group1\000 =3D> Test metricgroup 1\000 */
+-	{ 133838, 132522 }, /* group1A\000 =3D> Test metricgroup 1A\000 */
++	{ 134800, 133472 }, /* group1\000 =3D> Test metricgroup 1\000 */
++	{ 134807, 133491 }, /* group1A\000 =3D> Test metricgroup 1A\000 */
  };
 =20
  /* Struct used to make the PMU event table implementation opaque to caller=
 s. */
-diff --git a/tools/perf/util/evlist.c b/tools/perf/util/evlist.c
-index c2402e4791b6..4ae91b61fc19 100644
---- a/tools/perf/util/evlist.c
-+++ b/tools/perf/util/evlist.c
-@@ -69,6 +69,7 @@
- #include "string2.h"
- #include "target.h"
- #include "thread_map.h"
-+#include "tool_pmu.h"
- #include "units.h"
- #include "util.h"
+diff --git a/tools/perf/util/pmu.c b/tools/perf/util/pmu.c
+index adf85d0c26c2..b975390df60d 100644
+--- a/tools/perf/util/pmu.c
++++ b/tools/perf/util/pmu.c
+@@ -2842,5 +2842,7 @@ bool perf_pmu__reads_only_on_cpu_idx0(const struct pe=
+rf_event_attr *attr)
+ 		return false;
 =20
-@@ -748,14 +749,28 @@ static int evsel__strcmp(struct evsel *pos, char *evs=
-el_name)
- 	return !evsel__name_is(pos, evsel_name);
+ 	event =3D (enum tool_pmu_event)attr->config;
+-	return event !=3D TOOL_PMU__EVENT_USER_TIME && event !=3D TOOL_PMU__EVENT=
+_SYSTEM_TIME;
++	return event !=3D TOOL_PMU__EVENT_USER_TIME &&
++	       event !=3D TOOL_PMU__EVENT_SYSTEM_TIME &&
++	       !tool_pmu__is_sched_stat_event(event);
  }
+diff --git a/tools/perf/util/stat-display.c b/tools/perf/util/stat-display.=
+c
+index 493ed6c88685..0bad73f61ff7 100644
+--- a/tools/perf/util/stat-display.c
++++ b/tools/perf/util/stat-display.c
+@@ -930,9 +930,13 @@ static bool should_skip_zero_counter(struct perf_stat_=
+config *config,
+ 	 * system_time, but for many the first index is the only one used, for
+ 	 * example num_cores. Don't skip for the first index.
+ 	 */
+-	if (evsel__is_tool(counter)) {
++	if (evsel__is_tool(counter) &&
++	    (counter->core.reads_only_on_cpu_idx0 || counter->pid_stat)) {
++		struct perf_cpu first_cpu =3D perf_cpu_map__cpu(counter->core.cpus, 0);
+ 		struct aggr_cpu_id own_id =3D
+-			config->aggr_get_id(config, (struct perf_cpu){ .cpu =3D 0 });
++			config->aggr_get_id(config,
++					    first_cpu.cpu >=3D 0 ? first_cpu
++							       : (struct perf_cpu){ .cpu =3D 0 });
 =20
-+static bool evsel__is_orphaned_tool_member(struct evsel *evsel)
-+{
-+	struct evsel *leader =3D evsel__leader(evsel);
-+
-+	return evsel__is_tool(evsel) && !evsel__is_group_leader(evsel) &&
-+	       (!leader || !leader->core.fd);
-+}
-+
-+static bool evsel__should_toggle_directly(struct evsel *evsel)
-+{
-+	if (!evsel->core.fd)
-+		return false;
-+	return evsel__is_group_leader(evsel) || evsel->merged_hybrid_group ||
-+	       evsel__is_orphaned_tool_member(evsel);
-+}
-+
- static bool evlist__is_enabled(struct evlist *evlist)
- {
- 	struct evsel *pos;
-=20
- 	evlist__for_each_entry(evlist, pos) {
--		if (!pos->core.fd)
--			continue;
--		if (!evsel__is_group_leader(pos) && !pos->merged_hybrid_group)
-+		if (!evsel__should_toggle_directly(pos))
- 			continue;
- 		/* If at least one event is enabled, evlist is enabled. */
- 		if (!pos->disabled)
-@@ -776,12 +791,13 @@ static void __evlist__disable(struct evlist *evlist, =
-char *evsel_name, bool excl
- 		evlist__for_each_cpu(evlist_cpu_itr, evlist) {
- 			pos =3D evlist_cpu_itr.evsel;
- 			match =3D !evsel__strcmp(pos, evsel_name);
--			if (!match && pos->merged_hybrid_group && evsel__leader(pos))
-+			if (!match && (pos->merged_hybrid_group ||
-+				       evsel__is_orphaned_tool_member(pos)) &&
-+			    evsel__leader(pos))
- 				match =3D !evsel__strcmp(evsel__leader(pos), evsel_name);
- 			if (!match)
- 				continue;
--			if (pos->disabled || (!evsel__is_group_leader(pos) &&
--					      !pos->merged_hybrid_group) || !pos->core.fd)
-+			if (pos->disabled || !evsel__should_toggle_directly(pos))
- 				continue;
- 			if (excl_dummy && evsel__is_dummy_event(pos))
- 				continue;
-@@ -797,11 +813,13 @@ static void __evlist__disable(struct evlist *evlist, =
-char *evsel_name, bool excl
-=20
- 	evlist__for_each_entry(evlist, pos) {
- 		match =3D !evsel__strcmp(pos, evsel_name);
--		if (!match && pos->merged_hybrid_group && evsel__leader(pos))
-+		if (!match && (pos->merged_hybrid_group ||
-+			       evsel__is_orphaned_tool_member(pos)) &&
-+		    evsel__leader(pos))
- 			match =3D !evsel__strcmp(evsel__leader(pos), evsel_name);
- 		if (!match)
- 			continue;
--		if ((!evsel__is_group_leader(pos) && !pos->merged_hybrid_group) || !pos-=
->core.fd)
-+		if (!evsel__should_toggle_directly(pos))
- 			continue;
- 		if (excl_dummy && evsel__is_dummy_event(pos))
- 			continue;
-@@ -842,11 +860,13 @@ static void __evlist__enable(struct evlist *evlist, c=
-har *evsel_name, bool excl_
- 	evlist__for_each_cpu(evlist_cpu_itr, evlist) {
- 		pos =3D evlist_cpu_itr.evsel;
- 		match =3D !evsel__strcmp(pos, evsel_name);
--		if (!match && pos->merged_hybrid_group && evsel__leader(pos))
-+		if (!match && (pos->merged_hybrid_group ||
-+			       evsel__is_orphaned_tool_member(pos)) &&
-+		    evsel__leader(pos))
- 			match =3D !evsel__strcmp(evsel__leader(pos), evsel_name);
- 		if (!match)
- 			continue;
--		if ((!evsel__is_group_leader(pos) && !pos->merged_hybrid_group) || !pos-=
->core.fd)
-+		if (!evsel__should_toggle_directly(pos))
- 			continue;
- 		if (excl_dummy && evsel__is_dummy_event(pos))
- 			continue;
-@@ -854,11 +874,13 @@ static void __evlist__enable(struct evlist *evlist, c=
-har *evsel_name, bool excl_
+ 		return !aggr_cpu_id__equal(id, &own_id);
  	}
- 	evlist__for_each_entry(evlist, pos) {
- 		match =3D !evsel__strcmp(pos, evsel_name);
--		if (!match && pos->merged_hybrid_group && evsel__leader(pos))
-+		if (!match && (pos->merged_hybrid_group ||
-+			       evsel__is_orphaned_tool_member(pos)) &&
-+		    evsel__leader(pos))
- 			match =3D !evsel__strcmp(evsel__leader(pos), evsel_name);
- 		if (!match)
- 			continue;
--		if ((!evsel__is_group_leader(pos) && !pos->merged_hybrid_group) || !pos-=
->core.fd)
-+		if (!evsel__should_toggle_directly(pos))
- 			continue;
- 		if (excl_dummy && evsel__is_dummy_event(pos))
- 			continue;
-diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
-index 8b0f36999ac1..c8408e886690 100644
---- a/tools/perf/util/evsel.c
-+++ b/tools/perf/util/evsel.c
-@@ -39,6 +39,7 @@
- #include <api/fs/fs.h>
- #include <api/fs/tracing_path.h>
- #include <byteswap.h>
-+#include <internal/cpumap.h>
- #include <internal/lib.h>
- #include <internal/threadmap.h>
- #include <internal/xyarray.h>
-@@ -1899,6 +1900,74 @@ int evsel__append_addr_filter(struct evsel *evsel, c=
-onst char *filter)
- 	return evsel__append_filter(evsel, "%s,%s", filter);
- }
-=20
-+static int evsel__group_member_cpu_action(struct evsel *leader, struct evs=
-el *member,
-+					  int cpu_map_idx, bool enable)
-+{
-+	struct perf_cpu cpu;
-+	int m_idx, err =3D 0;
-+
-+	if (leader->core.cpus =3D=3D member->core.cpus)
-+		return enable ? evsel__enable_cpu(member, cpu_map_idx)
-+			      : evsel__disable_cpu(member, cpu_map_idx);
-+
-+	if (member->core.reads_only_on_cpu_idx0) {
-+		if (cpu_map_idx =3D=3D 0 && perf_cpu_map__nr(member->core.cpus) > 0)
-+			return enable ? evsel__enable_cpu(member, 0)
-+				      : evsel__disable_cpu(member, 0);
-+		return 0;
-+	}
-+
-+	if (leader->core.reads_only_on_cpu_idx0) {
-+		if (cpu_map_idx =3D=3D 0) {
-+			int nr =3D perf_cpu_map__nr(member->core.cpus);
-+
-+			for (m_idx =3D 0; m_idx < nr; m_idx++) {
-+				err =3D enable ? evsel__enable_cpu(member, m_idx)
-+					     : evsel__disable_cpu(member, m_idx);
-+				if (err)
-+					return err;
-+			}
-+		}
-+		return 0;
-+	}
-+
-+	cpu =3D perf_cpu_map__cpu(leader->core.cpus, cpu_map_idx);
-+	if (!perf_cpu_map__is_empty(member->core.cpus) && cpu_map_idx >=3D 0 &&
-+	    (unsigned int)cpu_map_idx < perf_cpu_map__nr(member->core.cpus) &&
-+	    perf_cpu_map__cpu(member->core.cpus, cpu_map_idx).cpu =3D=3D cpu.cpu)
-+		m_idx =3D cpu_map_idx;
-+	else
-+		m_idx =3D perf_cpu_map__idx(member->core.cpus, cpu);
-+	if (m_idx >=3D 0) {
-+		err =3D enable ? evsel__enable_cpu(member, m_idx)
-+			     : evsel__disable_cpu(member, m_idx);
-+		if (err)
-+			return err;
-+	}
-+
-+	/*
-+	 * When the leader covers only a subset of the member's CPUs (e.g.
-+	 * hybrid or uncore leader with a system-wide tool event member),
-+	 * also act on member CPUs outside the leader's map once on idx 0.
-+	 */
-+	if (cpu_map_idx =3D=3D 0 &&
-+	    !perf_cpu_map__is_subset(leader->core.cpus, member->core.cpus)) {
-+		int nr =3D perf_cpu_map__nr(member->core.cpus);
-+
-+		for (m_idx =3D 0; m_idx < nr; m_idx++) {
-+			struct perf_cpu m_cpu =3D perf_cpu_map__cpu(member->core.cpus, m_idx);
-+
-+			if (perf_cpu_map__idx(leader->core.cpus, m_cpu) >=3D 0)
-+				continue;
-+			err =3D enable ? evsel__enable_cpu(member, m_idx)
-+				     : evsel__disable_cpu(member, m_idx);
-+			if (err)
-+				return err;
-+		}
-+	}
-+	return 0;
-+}
-+
- /* Caller has to clear disabled after going through all CPUs. */
- int evsel__enable_cpu(struct evsel *evsel, int cpu_map_idx)
- {
-@@ -1922,7 +1991,8 @@ int evsel__enable_cpu(struct evsel *evsel, int cpu_ma=
-p_idx)
- 				 * group leader. We must manually enable them in
- 				 * userspace.
- 				 */
--				int mem_err =3D evsel__enable_cpu(member, cpu_map_idx);
-+				int mem_err =3D evsel__group_member_cpu_action(evsel, member,
-+									     cpu_map_idx, true);
-=20
- 				if (mem_err)
- 					return mem_err;
-@@ -1991,7 +2061,8 @@ int evsel__disable_cpu(struct evsel *evsel, int cpu_m=
-ap_idx)
- 				 * kernel when disabling the group leader. We must
- 				 * manually disable them in userspace.
- 				 */
--				int mem_err =3D evsel__disable_cpu(member, cpu_map_idx);
-+				int mem_err =3D evsel__group_member_cpu_action(evsel, member,
-+									     cpu_map_idx, false);
-=20
- 				if (mem_err)
- 					return mem_err;
-diff --git a/tools/perf/util/evsel.h b/tools/perf/util/evsel.h
-index e91358a02208..d802d79dd469 100644
---- a/tools/perf/util/evsel.h
-+++ b/tools/perf/util/evsel.h
-@@ -207,6 +207,7 @@ struct evsel {
- 		struct {
- 			struct xyarray *start_times;
- 			struct xyarray *accumulated_times;
-+			bool synced_disabled;
- 		} process_time;
- 		/* Snapshot captured on disable for memory tool events. */
- 		struct {
 diff --git a/tools/perf/util/tool_pmu.c b/tools/perf/util/tool_pmu.c
-index 97846f36411b..d66e7489b498 100644
+index d66e7489b498..3911313ab87c 100644
 --- a/tools/perf/util/tool_pmu.c
 +++ b/tools/perf/util/tool_pmu.c
-@@ -32,6 +32,8 @@
- #define INVALID_START_TIME ~0ULL
- #define NR_MEMORY_EVENTS \
- 	(TOOL_PMU__EVENT_MEMORY_USS - TOOL_PMU__EVENT_MEMORY_ANON_HUGE_PAGES + 1)
-+#define NR_NET_EVENTS \
-+	(TOOL_PMU__EVENT_NET_TX_COMPRESSED - TOOL_PMU__EVENT_NET_RX_BYTES + 1)
-=20
- static const char *const tool_pmu__event_names[TOOL_PMU__EVENT_MAX] =3D {
- 	NULL,
-@@ -75,6 +77,22 @@ static const char *const tool_pmu__event_names[TOOL_PMU_=
+@@ -2,6 +2,7 @@
+ #include "cgroup.h"
+ #include "counts.h"
+ #include "cputopo.h"
++#include "debug.h"
+ #include "evlist.h"
+ #include "evsel.h"
+ #include "pmu.h"
+@@ -21,6 +22,7 @@
+ #include <errno.h>
+ #include <fcntl.h>
+ #include <limits.h>
++#include <pthread.h>
+ #include <stdint.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+@@ -93,6 +95,14 @@ static const char *const tool_pmu__event_names[TOOL_PMU_=
 _EVENT_MAX] =3D {
- 	"memory_swap_pss",
- 	"memory_text",
- 	"memory_uss",
-+	"net_rx_bytes",
-+	"net_rx_packets",
-+	"net_rx_errors",
-+	"net_rx_drop",
-+	"net_rx_fifo",
-+	"net_rx_frame",
-+	"net_rx_compressed",
-+	"net_rx_multicast",
-+	"net_tx_bytes",
-+	"net_tx_packets",
-+	"net_tx_errors",
-+	"net_tx_drop",
-+	"net_tx_fifo",
-+	"net_tx_colls",
-+	"net_tx_carrier",
-+	"net_tx_compressed",
+ 	"net_tx_colls",
+ 	"net_tx_carrier",
+ 	"net_tx_compressed",
++	"schedstat_yield",
++	"schedstat_schedule",
++	"schedstat_schedule_idle",
++	"schedstat_wake",
++	"schedstat_wake_local",
++	"schedstat_runtime",
++	"schedstat_wait",
++	"schedstat_timeslices",
  };
 =20
  bool tool_pmu__skip_event(const char *name __maybe_unused)
-@@ -463,22 +481,141 @@ struct tool_pmu_memory_snapshot {
- 	bool valid;
- };
+@@ -214,6 +224,246 @@ static int read_stat_field(int fd, struct perf_cpu cp=
+u, int field, __u64 *val)
+ 	return -EINVAL;
+ }
 =20
-+static bool tool_pmu__is_net_event(enum tool_pmu_event ev)
++#define NR_SCHEDSTAT_EVENTS \
++	(TOOL_PMU__EVENT_SCHEDSTAT_TIMESLICES - TOOL_PMU__EVENT_SCHEDSTAT_YIELD +=
+ 1)
++#define SCHEDSTAT_MAX_CPU 65536
++
++struct schedstat_cpu_entry {
++	__u64 vals[NR_SCHEDSTAT_EVENTS];
++	bool present;
++};
++
++struct schedstat_snapshot {
++	size_t nr_cpus;
++	size_t cap;
++	struct schedstat_cpu_entry *cpus;
++};
++
++static void schedstat_snapshot__exit(struct schedstat_snapshot *snap)
 +{
-+	return ev >=3D TOOL_PMU__EVENT_NET_RX_BYTES &&
-+	       ev <=3D TOOL_PMU__EVENT_NET_TX_COMPRESSED;
++	free(snap->cpus);
++	snap->cpus =3D NULL;
++	snap->nr_cpus =3D 0;
++	snap->cap =3D 0;
 +}
 +
-+static int tool_pmu__net_event_idx(enum tool_pmu_event ev)
++bool tool_pmu__is_sched_stat_event(enum tool_pmu_event ev)
 +{
-+	return ev - TOOL_PMU__EVENT_NET_RX_BYTES;
++	return ev >=3D TOOL_PMU__EVENT_SCHEDSTAT_YIELD &&
++	       ev <=3D TOOL_PMU__EVENT_SCHEDSTAT_TIMESLICES;
 +}
 +
-+static bool tool_pmu__has_start_times(enum tool_pmu_event ev)
++static bool tool_pmu__schedstat_needs_sysctl(enum tool_pmu_event ev)
 +{
-+	return ev =3D=3D TOOL_PMU__EVENT_USER_TIME ||
-+	       ev =3D=3D TOOL_PMU__EVENT_SYSTEM_TIME ||
-+	       tool_pmu__is_net_event(ev);
++	return ev >=3D TOOL_PMU__EVENT_SCHEDSTAT_YIELD &&
++	       ev <=3D TOOL_PMU__EVENT_SCHEDSTAT_WAKE_LOCAL;
 +}
 +
-+static int read_net_dev_col(struct io *io, __u64 *val, int *term)
++static void tool_pmu__warn_schedstat_disabled(const char *procfs)
 +{
-+	int ch;
++	static pthread_mutex_t lock =3D PTHREAD_MUTEX_INITIALIZER;
++	static bool warned;
++	char path[PATH_MAX], val[4];
++	ssize_t n;
++	int fd;
 +
-+	do {
-+		ch =3D io__get_char(io);
-+		if ((ch =3D=3D -1 && io->eof) || ch =3D=3D '\n') {
-+			*term =3D ch;
-+			return -EINVAL;
++	pthread_mutex_lock(&lock);
++	if (warned) {
++		pthread_mutex_unlock(&lock);
++		return;
++	}
++	snprintf(path, sizeof(path), "%s/sys/kernel/sched_schedstats", procfs);
++	fd =3D open(path, O_RDONLY | O_CLOEXEC);
++	if (fd >=3D 0) {
++		n =3D read(fd, val, sizeof(val) - 1);
++		close(fd);
++		if (n > 0 && val[0] =3D=3D '0') {
++			warned =3D true;
++			pr_warning("Warning: kernel.sched_schedstats is 0; schedstat yield/sche=
+dule/wake events will report 0 (enable with: sysctl kernel.sched_schedstats=
+=3D1)\n");
 +		}
-+	} while (ch =3D=3D ' ' || ch =3D=3D '\t');
++	}
++	pthread_mutex_unlock(&lock);
++}
++
++static __u64 tool_pmu__counter_delta(enum tool_pmu_event ev, __u64 cur, __=
+u64 start)
++{
++	if (ev >=3D TOOL_PMU__EVENT_SCHEDSTAT_YIELD &&
++	    ev <=3D TOOL_PMU__EVENT_SCHEDSTAT_WAKE_LOCAL)
++		return (__u32)(cur - start);
++	if (ev =3D=3D TOOL_PMU__EVENT_SCHEDSTAT_TIMESLICES) {
++		if (cur >=3D start)
++			return cur - start;
++		if (start <=3D UINT_MAX && cur <=3D UINT_MAX)
++			return (__u32)(cur - start);
++		return cur - start;
++	}
++	return cur >=3D start ? cur - start : 0;
++}
++
++static int read_u64_dec(struct io *io, __u64 *val, int *term)
++{
++	int ch =3D io__get_char(io);
 +
 +	if (ch < '0' || ch > '9') {
 +		*term =3D ch;
@@ -1918,280 +1014,340 @@ _EVENT_MAX] =3D {
 +	}
 +}
 +
-+static int read_net_dev_all(int fd, __u64 vals[NR_NET_EVENTS])
++static int read_sched_stat_version(struct io *io, __u64 *version)
 +{
-+	struct io io;
-+	char buf[4096];
++	static const char prefix[] =3D "version ";
++	int term;
 +
-+	memset(vals, 0, sizeof(__u64) * NR_NET_EVENTS);
++	for (size_t i =3D 0; i < sizeof(prefix) - 1; i++) {
++		if (io__get_char(io) !=3D prefix[i])
++			return -EINVAL;
++	}
++	if (read_u64_dec(io, version, &term) || term !=3D '\n')
++		return -EINVAL;
++	return (*version >=3D 15 && *version <=3D 17) ? 0 : -EINVAL;
++}
++
++static int tool_pmu__validate_schedstat_version(int fd)
++{
++	char buf[64];
++	struct io io;
++	__u64 version;
++
 +	io__init(&io, fd, buf, sizeof(buf));
 +	lseek(fd, 0, SEEK_SET);
++	return read_sched_stat_version(&io, &version);
++}
 +
-+	/*
-+	 * Drop two header lines:
-+	 * Inter-|   Receive                                                |  Tr=
-ansmit
-+	 *  face |bytes    packets errs drop fifo frame compressed multicast|byte=
-s ...
-+	 */
-+	if (!read_until_char(&io, '\n'))
-+		return -EINVAL;
-+	if (!read_until_char(&io, '\n'))
-+		return -EINVAL;
++static int parse_sched_stat_cpu_line(struct io *io, __u64 vals[NR_SCHEDSTA=
+T_EVENTS])
++{
++	__u64 v;
++	int sep, ret;
 +
-+	while (true) {
-+		int ch =3D io__get_char(&io);
-+		int i, term =3D 0;
-+		__u64 v;
-+
-+		if (ch =3D=3D -1 && io.eof)
-+			break;
-+		while (ch =3D=3D ' ' || ch =3D=3D '\t')
-+			ch =3D io__get_char(&io);
-+		if (ch =3D=3D -1 && io.eof)
-+			break;
-+		while (ch !=3D ':' && !(ch =3D=3D -1 && io.eof) && ch !=3D '\n')
-+			ch =3D io__get_char(&io);
-+		if (ch !=3D ':') {
-+			if (ch =3D=3D '\n')
-+				continue;
-+			if (ch =3D=3D -1 && io.eof)
-+				break;
-+			read_until_char(&io, '\n');
-+			continue;
++	for (int i =3D 1; i <=3D 9; i++) {
++		ret =3D read_u64_dec(io, &v, &sep);
++		if (ret || (sep !=3D ' ' && sep !=3D '\n' && !(sep =3D=3D -1 && io->eof)=
+)) {
++			if (sep !=3D '\n' && !(sep =3D=3D -1 && io->eof))
++				read_until_char(io, '\n');
++			return -EINVAL;
 +		}
-+		for (i =3D 0; i < NR_NET_EVENTS; i++) {
-+			if (read_net_dev_col(&io, &v, &term))
-+				break;
-+			if (vals[i] > UINT64_MAX - v)
-+				vals[i] =3D UINT64_MAX;
-+			else
-+				vals[i] +=3D v;
-+			if (term =3D=3D '\n' || (term =3D=3D -1 && io.eof))
-+				break;
-+		}
-+		if (term !=3D '\n' && !(term =3D=3D -1 && io.eof))
-+			read_until_char(&io, '\n');
-+		if (term =3D=3D -1 && io.eof)
-+			break;
++		if (i =3D=3D 1)
++			vals[0] =3D v;
++		else if (i >=3D 3)
++			vals[i - 2] =3D v;
++		if (sep =3D=3D '\n' || (sep =3D=3D -1 && io->eof))
++			return i =3D=3D 9 ? 0 : -EINVAL;
 +	}
++	read_until_char(io, '\n');
 +	return 0;
 +}
 +
- int evsel__tool_pmu_prepare_open(struct evsel *evsel,
- 				 struct perf_cpu_map *cpus,
- 				 int nthreads)
- {
- 	enum tool_pmu_event ev =3D evsel__tool_event(evsel);
-=20
--	if (ev =3D=3D TOOL_PMU__EVENT_SYSTEM_TIME || ev =3D=3D TOOL_PMU__EVENT_US=
-ER_TIME) {
-+	if (tool_pmu__has_start_times(ev)) {
-+		int nr_cpus =3D perf_cpu_map__nr(cpus);
++static int read_sched_stat_all(int fd, struct schedstat_snapshot *snap)
++{
++	size_t max_cpu =3D 0;
++	char buf[8192];
++	struct io io;
++	__u64 version;
++	int ch;
 +
-+		if (evsel->process_time.start_times &&
-+		    (xyarray__max_x(evsel->process_time.start_times) < nr_cpus ||
-+		     xyarray__max_y(evsel->process_time.start_times) < nthreads)) {
-+			xyarray__delete(evsel->process_time.start_times);
-+			evsel->process_time.start_times =3D NULL;
++	for (size_t i =3D 0; i < snap->cap; i++)
++		snap->cpus[i].present =3D false;
++
++	io__init(&io, fd, buf, sizeof(buf));
++	lseek(fd, 0, SEEK_SET);
++
++	if (read_sched_stat_version(&io, &version)) {
++		snap->nr_cpus =3D 0;
++		return -EINVAL;
++	}
++
++	while (!((ch =3D io__get_char(&io)) =3D=3D -1 && io.eof)) {
++		__u64 cpu_num, vals[NR_SCHEDSTAT_EVENTS];
++		int c, ret;
++
++		if (ch !=3D 'c') {
++			if (ch !=3D '\n')
++				read_until_char(&io, '\n');
++			continue;
 +		}
- 		if (!evsel->process_time.start_times) {
- 			evsel->process_time.start_times =3D
--				xyarray__new(perf_cpu_map__nr(cpus), nthreads, sizeof(__u64));
-+				xyarray__new(nr_cpus, nthreads, sizeof(__u64));
- 			if (!evsel->process_time.start_times)
- 				return -ENOMEM;
- 		}
-+		if (evsel->process_time.accumulated_times &&
-+		    (xyarray__max_x(evsel->process_time.accumulated_times) < nr_cpus ||
-+		     xyarray__max_y(evsel->process_time.accumulated_times) < nthreads)) =
-{
-+			xyarray__delete(evsel->process_time.accumulated_times);
-+			evsel->process_time.accumulated_times =3D NULL;
++		c =3D io__get_char(&io);
++		if (c !=3D 'p') {
++			if (c !=3D '\n' && !(c =3D=3D -1 && io.eof))
++				read_until_char(&io, '\n');
++			continue;
 +		}
- 		if (!evsel->process_time.accumulated_times) {
- 			evsel->process_time.accumulated_times =3D
--				xyarray__new(perf_cpu_map__nr(cpus), nthreads, sizeof(__u64));
-+				xyarray__new(nr_cpus, nthreads, sizeof(__u64));
- 			if (!evsel->process_time.accumulated_times)
- 				return -ENOMEM;
- 		}
-@@ -504,7 +641,8 @@ static int tool_pmu__read_stat(struct evsel *evsel, int=
- cpu_map_idx, int thread,
++		c =3D io__get_char(&io);
++		if (c !=3D 'u') {
++			if (c !=3D '\n' && !(c =3D=3D -1 && io.eof))
++				read_until_char(&io, '\n');
++			continue;
++		}
++		ret =3D read_u64_dec(&io, &cpu_num, &c);
++		if (ret || c !=3D ' ' || cpu_num >=3D SCHEDSTAT_MAX_CPU) {
++			if (c !=3D '\n' && !(c =3D=3D -1 && io.eof))
++				read_until_char(&io, '\n');
++			continue;
++		}
++		if (parse_sched_stat_cpu_line(&io, vals))
++			continue;
++
++		if (cpu_num >=3D snap->cap) {
++			size_t new_cap =3D snap->cap ? snap->cap : 64;
++			struct schedstat_cpu_entry *tmp;
++
++			while (new_cap <=3D cpu_num)
++				new_cap *=3D 2;
++			if (new_cap > SCHEDSTAT_MAX_CPU)
++				new_cap =3D SCHEDSTAT_MAX_CPU;
++			tmp =3D realloc(snap->cpus, new_cap * sizeof(*tmp));
++			if (!tmp) {
++				snap->nr_cpus =3D 0;
++				return -ENOMEM;
++			}
++			memset(tmp + snap->cap, 0,
++			       (new_cap - snap->cap) * sizeof(*tmp));
++			snap->cpus =3D tmp;
++			snap->cap =3D new_cap;
++		}
++		memcpy(snap->cpus[cpu_num].vals, vals, sizeof(vals));
++		snap->cpus[cpu_num].present =3D true;
++		if (cpu_num + 1 > max_cpu)
++			max_cpu =3D cpu_num + 1;
++	}
++
++	if (!max_cpu) {
++		snap->nr_cpus =3D 0;
++		return -EINVAL;
++	}
++	snap->nr_cpus =3D max_cpu;
++	return 0;
++}
++
++static int schedstat_snapshot__lookup(const struct schedstat_snapshot *sna=
+p,
++				      struct perf_cpu cpu,
++				      enum tool_pmu_event ev, __u64 *val)
++{
++	int ev_idx =3D ev - TOOL_PMU__EVENT_SCHEDSTAT_YIELD;
++
++	if (!tool_pmu__is_sched_stat_event(ev) || cpu.cpu < 0)
++		return -EINVAL;
++	if ((size_t)cpu.cpu >=3D snap->nr_cpus || !snap->cpus[cpu.cpu].present)
++		return -ENOENT;
++	*val =3D snap->cpus[cpu.cpu].vals[ev_idx];
++	return 0;
++}
++
+ static int read_pid_stat_field(int fd, int field, __u64 *val)
+ {
+ 	char buf[256];
+@@ -496,7 +746,8 @@ static bool tool_pmu__has_start_times(enum tool_pmu_eve=
+nt ev)
+ {
+ 	return ev =3D=3D TOOL_PMU__EVENT_USER_TIME ||
+ 	       ev =3D=3D TOOL_PMU__EVENT_SYSTEM_TIME ||
+-	       tool_pmu__is_net_event(ev);
++	       tool_pmu__is_net_event(ev) ||
++	       tool_pmu__is_sched_stat_event(ev);
+ }
+=20
+ static int read_net_dev_col(struct io *io, __u64 *val, int *term)
+@@ -637,7 +888,8 @@ int evsel__tool_pmu_prepare_open(struct evsel *evsel,
+=20
+ #define FD(e, x, y) (*(int *)xyarray__entry(e->core.fd, x, y))
+=20
+-static int tool_pmu__read_stat(struct evsel *evsel, int cpu_map_idx, int t=
+hread, __u64 *val)
++static int tool_pmu__read_stat(struct evsel *evsel, int cpu_map_idx, int t=
+hread,
++			       __u64 *val)
  {
  	enum tool_pmu_event ev =3D evsel__tool_event(evsel);
  	bool system =3D ev =3D=3D TOOL_PMU__EVENT_SYSTEM_TIME;
--	int fd =3D FD(evsel, cpu_map_idx, thread);
-+	int *fd_ptr =3D evsel->core.fd ? xyarray__entry(evsel->core.fd, cpu_map_i=
-dx, thread) : NULL;
-+	int fd =3D fd_ptr ? *fd_ptr : -1;
- 	int err =3D 0;
+@@ -786,9 +1038,44 @@ static bool tool_pmu__is_initially_disabled(const str=
+uct evsel *evsel)
+ 	return evsel->core.attr.disabled || (leader && leader->core.attr.disabled=
+);
+ }
 =20
- 	if (fd < 0) {
-@@ -512,6 +650,20 @@ static int tool_pmu__read_stat(struct evsel *evsel, in=
-t cpu_map_idx, int thread,
- 		return 0;
- 	}
-=20
-+	if (tool_pmu__is_net_event(ev)) {
-+		__u64 vals[NR_NET_EVENTS];
++static int tool_pmu__schedstat_open_start_time(struct evsel *evsel,
++					       enum tool_pmu_event ev,
++					       int idx, int thread,
++					       struct schedstat_snapshot *snap,
++					       bool *snap_loaded,
++					       __u64 *start_time)
++{
++	int sfd =3D (evsel->core.fd && xyarray__max_x(evsel->core.fd) > 0 &&
++		   xyarray__max_y(evsel->core.fd) > 0) ? FD(evsel, 0, 0) : -1;
++	int err;
 +
-+		if (cpu_map_idx !=3D 0 || thread !=3D 0) {
-+			*val =3D 0;
-+			return 0;
-+		}
-+		err =3D read_net_dev_all(fd, vals);
-+		if (err)
-+			return err;
-+		*val =3D vals[tool_pmu__net_event_idx(ev)];
++	if (thread !=3D 0 || sfd < 0 || idx < 0 ||
++	    (unsigned int)idx >=3D perf_cpu_map__nr(evsel->core.cpus)) {
++		*start_time =3D 0;
 +		return 0;
 +	}
 +
- 	lseek(fd, 0, SEEK_SET);
- 	if (evsel->pid_stat) {
- 		if (cpu_map_idx =3D=3D 0)
-@@ -627,6 +779,13 @@ static int open_memory_pid_dir(enum tool_pmu_event ev,=
- int pid,
- 	return 0;
- }
-=20
-+static bool tool_pmu__is_initially_disabled(const struct evsel *evsel)
-+{
-+	const struct evsel *leader =3D evsel__leader(evsel);
++	if (!*snap_loaded) {
++		err =3D read_sched_stat_all(sfd, snap);
++		if (err)
++			return err;
++		*snap_loaded =3D true;
++	}
 +
-+	return evsel->core.attr.disabled || (leader && leader->core.attr.disabled=
-);
++	err =3D schedstat_snapshot__lookup(snap, perf_cpu_map__cpu(evsel->core.cp=
+us, idx),
++					 ev, start_time);
++	if (err =3D=3D -ENOENT) {
++		*start_time =3D INVALID_START_TIME;
++		return 0;
++	}
++	return err;
 +}
 +
  static int evsel__tool_pmu_open_one(struct evsel *evsel, enum tool_pmu_eve=
 nt ev,
  				    int pid, int idx, int thread,
- 				    int *seen_tgids, size_t seen_tgids_cap)
-@@ -634,39 +793,52 @@ static int evsel__tool_pmu_open_one(struct evsel *evs=
-el, enum tool_pmu_event ev,
+-				    int *seen_tgids, size_t seen_tgids_cap)
++				    int *seen_tgids, size_t seen_tgids_cap,
++				    struct schedstat_snapshot *schedstat_snap,
++				    bool *schedstat_snap_loaded)
+ {
  	if (evsel->core.attr.sample_period) /* no sampling */
  		return -EINVAL;
-=20
--	if (ev =3D=3D TOOL_PMU__EVENT_USER_TIME || ev =3D=3D TOOL_PMU__EVENT_SYST=
-EM_TIME) {
-+	if (tool_pmu__has_start_times(ev)) {
- 		const char *procfs =3D procfs__mountpoint();
+@@ -798,7 +1085,7 @@ static int evsel__tool_pmu_open_one(struct evsel *evse=
+l, enum tool_pmu_event ev,
  		__u64 *start_time =3D NULL;
  		__u64 *accumulated_time =3D NULL;
  		char buf[PATH_MAX];
--		int fd, err;
-+		int fd =3D -1, err;
+-		int fd =3D -1, err;
++		int fd =3D -1, err =3D 0;
 =20
  		if (!procfs)
  			return -ENOENT;
--		if (pid > -1) {
--			snprintf(buf, sizeof(buf), "%s/%d/stat", procfs, pid);
--			evsel->pid_stat =3D true;
-+		if (tool_pmu__is_net_event(ev)) {
+@@ -811,6 +1098,22 @@ static int evsel__tool_pmu_open_one(struct evsel *evs=
+el, enum tool_pmu_event ev,
+ 				if (fd < 0)
+ 					return -errno;
+ 			}
++		} else if (tool_pmu__is_sched_stat_event(ev)) {
 +			if (pid > -1 || evsel->cgrp)
 +				return -EINVAL;
 +			if (idx =3D=3D 0 && thread =3D=3D 0) {
-+				snprintf(buf, sizeof(buf), "%s/net/dev", procfs);
++				snprintf(buf, sizeof(buf), "%s/schedstat", procfs);
 +				fd =3D open(buf, O_RDONLY | O_CLOEXEC);
 +				if (fd < 0)
 +					return -errno;
++				err =3D tool_pmu__validate_schedstat_version(fd);
++				if (err) {
++					close(fd);
++					return err;
++				}
++				if (tool_pmu__schedstat_needs_sysctl(ev))
++					tool_pmu__warn_schedstat_disabled(procfs);
 +			}
  		} else {
--			snprintf(buf, sizeof(buf), "%s/stat", procfs);
-+			if (pid > -1) {
-+				snprintf(buf, sizeof(buf), "%s/%d/stat", procfs, pid);
-+				evsel->pid_stat =3D true;
-+			} else {
-+				snprintf(buf, sizeof(buf), "%s/stat", procfs);
-+			}
-+			fd =3D open(buf, O_RDONLY | O_CLOEXEC);
-+			if (fd < 0)
-+				return -errno;
- 		}
--		fd =3D open(buf, O_RDONLY | O_CLOEXEC);
- 		FD(evsel, idx, thread) =3D fd;
--		if (fd < 0)
--			return -errno;
--
- 		start_time =3D xyarray__entry(evsel->process_time.start_times, idx, thre=
-ad);
- 		accumulated_time =3D xyarray__entry(evsel->process_time.accumulated_time=
-s,
- 						  idx, thread);
- 		*accumulated_time =3D 0;
-=20
--		if (evsel->core.attr.disabled) {
-+		if (tool_pmu__is_initially_disabled(evsel)) {
- 			evsel->disabled =3D true;
-+			evsel->process_time.synced_disabled =3D true;
- 			*start_time =3D INVALID_START_TIME;
+ 			if (pid > -1) {
+ 				snprintf(buf, sizeof(buf), "%s/%d/stat", procfs, pid);
+@@ -835,7 +1138,14 @@ static int evsel__tool_pmu_open_one(struct evsel *evs=
+el, enum tool_pmu_event ev,
  		} else {
  			evsel->disabled =3D false;
-+			evsel->process_time.synced_disabled =3D false;
- 			err =3D tool_pmu__read_stat(evsel, idx, thread, start_time);
+ 			evsel->process_time.synced_disabled =3D false;
+-			err =3D tool_pmu__read_stat(evsel, idx, thread, start_time);
++			if (tool_pmu__is_sched_stat_event(ev)) {
++				err =3D tool_pmu__schedstat_open_start_time(evsel, ev, idx, thread,
++									  schedstat_snap,
++									  schedstat_snap_loaded,
++									  start_time);
++			} else {
++				err =3D tool_pmu__read_stat(evsel, idx, thread, start_time);
++			}
  			if (err) {
--				close(fd);
-+				if (fd >=3D 0)
-+					close(fd);
- 				FD(evsel, idx, thread) =3D -1;
- 				return err;
- 			}
-@@ -677,7 +849,7 @@ static int evsel__tool_pmu_open_one(struct evsel *evsel=
-, enum tool_pmu_event ev,
- 		if (evsel->cgrp)
- 			return -EINVAL;
+ 				if (fd >=3D 0)
+ 					close(fd);
+@@ -889,6 +1199,8 @@ int evsel__tool_pmu_open(struct evsel *evsel,
+ 	int pid =3D -1, idx =3D 0, thread =3D 0, nthreads, err =3D 0;
+ 	int *seen_tgids =3D NULL;
+ 	size_t seen_tgids_cap =3D 0;
++	struct schedstat_snapshot schedstat_snap =3D {};
++	bool schedstat_snap_loaded =3D false;
 =20
--		evsel->disabled =3D evsel->core.attr.disabled;
-+		evsel->disabled =3D tool_pmu__is_initially_disabled(evsel);
- 		if (idx =3D=3D 0 && evsel->memory_stat.snapshots &&
- 		    thread < xyarray__max_y(evsel->memory_stat.snapshots)) {
- 			struct tool_pmu_memory_snapshot *snap =3D
-@@ -732,7 +904,7 @@ int evsel__tool_pmu_open(struct evsel *evsel,
- 			return -EINVAL;
+ 	if (ev =3D=3D TOOL_PMU__EVENT_NUM_CPUS) {
+ 		if (evsel->core.attr.sample_period) { /* no sampling */
+@@ -946,7 +1258,9 @@ int evsel__tool_pmu_open(struct evsel *evsel,
+ 				pid =3D perf_thread_map__pid(threads, thread);
+=20
+ 			err =3D evsel__tool_pmu_open_one(evsel, ev, pid, idx, thread,
+-						       seen_tgids, seen_tgids_cap);
++						       seen_tgids, seen_tgids_cap,
++						       &schedstat_snap,
++						       &schedstat_snap_loaded);
+ 			if (err) {
+ 				if (evsel__ignore_missing_thread(evsel, end_cpu_map_idx,
+ 								 idx, threads, thread,
+@@ -964,9 +1278,11 @@ int evsel__tool_pmu_open(struct evsel *evsel,
+ 			set_rlimit =3D NO_CHANGE;
  		}
- 		evsel->duration_time.accumulated_time =3D 0;
--		if (evsel->core.attr.disabled) {
-+		if (tool_pmu__is_initially_disabled(evsel)) {
- 			evsel->disabled =3D true;
- 			evsel->duration_time.start_time =3D INVALID_START_TIME;
- 		} else {
-@@ -969,6 +1141,22 @@ bool tool_pmu__read_event(enum tool_pmu_event ev,
- 	case TOOL_PMU__EVENT_MEMORY_LOCKED:
- 	case TOOL_PMU__EVENT_MEMORY_DATA:
- 	case TOOL_PMU__EVENT_MEMORY_TEXT:
-+	case TOOL_PMU__EVENT_NET_RX_BYTES:
-+	case TOOL_PMU__EVENT_NET_RX_PACKETS:
-+	case TOOL_PMU__EVENT_NET_RX_ERRORS:
-+	case TOOL_PMU__EVENT_NET_RX_DROP:
-+	case TOOL_PMU__EVENT_NET_RX_FIFO:
-+	case TOOL_PMU__EVENT_NET_RX_FRAME:
-+	case TOOL_PMU__EVENT_NET_RX_COMPRESSED:
-+	case TOOL_PMU__EVENT_NET_RX_MULTICAST:
-+	case TOOL_PMU__EVENT_NET_TX_BYTES:
-+	case TOOL_PMU__EVENT_NET_TX_PACKETS:
-+	case TOOL_PMU__EVENT_NET_TX_ERRORS:
-+	case TOOL_PMU__EVENT_NET_TX_DROP:
-+	case TOOL_PMU__EVENT_NET_TX_FIFO:
-+	case TOOL_PMU__EVENT_NET_TX_COLLS:
-+	case TOOL_PMU__EVENT_NET_TX_CARRIER:
-+	case TOOL_PMU__EVENT_NET_TX_COMPRESSED:
+ 	}
++	schedstat_snapshot__exit(&schedstat_snap);
+ 	free(seen_tgids);
+ 	return 0;
+ out_close:
++	schedstat_snapshot__exit(&schedstat_snap);
+ 	free(seen_tgids);
+ 	if (err)
+ 		threads->err_thread =3D thread;
+@@ -1157,6 +1473,14 @@ bool tool_pmu__read_event(enum tool_pmu_event ev,
+ 	case TOOL_PMU__EVENT_NET_TX_COLLS:
+ 	case TOOL_PMU__EVENT_NET_TX_CARRIER:
+ 	case TOOL_PMU__EVENT_NET_TX_COMPRESSED:
++	case TOOL_PMU__EVENT_SCHEDSTAT_YIELD:
++	case TOOL_PMU__EVENT_SCHEDSTAT_SCHEDULE:
++	case TOOL_PMU__EVENT_SCHEDSTAT_SCHEDULE_IDLE:
++	case TOOL_PMU__EVENT_SCHEDSTAT_WAKE:
++	case TOOL_PMU__EVENT_SCHEDSTAT_WAKE_LOCAL:
++	case TOOL_PMU__EVENT_SCHEDSTAT_RUNTIME:
++	case TOOL_PMU__EVENT_SCHEDSTAT_WAIT:
++	case TOOL_PMU__EVENT_SCHEDSTAT_TIMESLICES:
  	case TOOL_PMU__EVENT_NONE:
  	case TOOL_PMU__EVENT_DURATION_TIME:
  	case TOOL_PMU__EVENT_USER_TIME:
-@@ -1167,6 +1355,83 @@ static void tool_pmu__memory_load_group(struct evsel=
- *evsel, int cpu_map_idx,
+@@ -1432,6 +1756,168 @@ static void tool_pmu__net_load_group(struct evsel *=
+evsel, int fd,
  	}
  }
 =20
-+static bool tool_pmu__net_events_compatible(struct evsel *evsel,
-+					    struct evsel *member,
-+					    const struct stat *evsel_st)
++static bool tool_pmu__schedstat_events_compatible(struct evsel *evsel,
++						  struct evsel *member,
++						  const struct stat *evsel_st)
 +{
 +	struct stat m_st;
 +	int m_fd;
 +
 +	if (member =3D=3D evsel || !evsel__is_tool(member) ||
-+	    !tool_pmu__is_net_event(evsel__tool_event(member)) ||
++	    !tool_pmu__is_sched_stat_event(evsel__tool_event(member)) ||
 +	    !member->core.fd || !evsel_st ||
 +	    xyarray__max_x(member->core.fd) <=3D 0 ||
 +	    xyarray__max_y(member->core.fd) <=3D 0)
@@ -2205,8 +1361,128 @@ s,
 +	       m_st.st_ino =3D=3D evsel_st->st_ino;
 +}
 +
-+static void tool_pmu__net_load_group(struct evsel *evsel, int fd,
-+				     const __u64 vals[NR_NET_EVENTS])
++static void tool_pmu__schedstat_apply_enable(struct evsel *evsel,
++					     const struct schedstat_snapshot *snap,
++					     int parse_err)
++{
++	enum tool_pmu_event ev =3D evsel__tool_event(evsel);
++	int nr_cpus, idx;
++
++	if (!evsel->process_time.start_times ||
++	    xyarray__max_y(evsel->process_time.start_times) <=3D 0)
++		return;
++
++	nr_cpus =3D perf_cpu_map__nr(evsel->core.cpus);
++	if (xyarray__max_x(evsel->process_time.start_times) < nr_cpus)
++		nr_cpus =3D xyarray__max_x(evsel->process_time.start_times);
++
++	for (idx =3D 0; idx < nr_cpus; idx++) {
++		__u64 *start_time =3D xyarray__entry(evsel->process_time.start_times, id=
+x, 0);
++		__u64 val;
++
++		if (!parse_err &&
++		    !schedstat_snapshot__lookup(snap,
++						perf_cpu_map__cpu(evsel->core.cpus, idx),
++						ev, &val))
++			*start_time =3D val;
++		else
++			*start_time =3D INVALID_START_TIME;
++	}
++	evsel->process_time.synced_disabled =3D false;
++}
++
++static void tool_pmu__schedstat_apply_disable(struct evsel *evsel,
++					      const struct schedstat_snapshot *snap,
++					      int parse_err)
++{
++	enum tool_pmu_event ev =3D evsel__tool_event(evsel);
++	int nr_cpus, idx;
++
++	if (!evsel->process_time.start_times || !evsel->process_time.accumulated_=
+times ||
++	    xyarray__max_y(evsel->process_time.start_times) <=3D 0 ||
++	    xyarray__max_y(evsel->process_time.accumulated_times) <=3D 0)
++		return;
++
++	nr_cpus =3D perf_cpu_map__nr(evsel->core.cpus);
++	if (xyarray__max_x(evsel->process_time.start_times) < nr_cpus)
++		nr_cpus =3D xyarray__max_x(evsel->process_time.start_times);
++	if (xyarray__max_x(evsel->process_time.accumulated_times) < nr_cpus)
++		nr_cpus =3D xyarray__max_x(evsel->process_time.accumulated_times);
++
++	for (idx =3D 0; idx < nr_cpus; idx++) {
++		__u64 *start_time =3D xyarray__entry(evsel->process_time.start_times, id=
+x, 0);
++		__u64 *accumulated =3D xyarray__entry(evsel->process_time.accumulated_ti=
+mes, idx, 0);
++		__u64 val;
++
++		if (!parse_err && *start_time !=3D INVALID_START_TIME &&
++		    !schedstat_snapshot__lookup(snap,
++						perf_cpu_map__cpu(evsel->core.cpus, idx),
++						ev, &val))
++			*accumulated +=3D tool_pmu__counter_delta(ev, val, *start_time);
++		*start_time =3D INVALID_START_TIME;
++	}
++	evsel->process_time.synced_disabled =3D true;
++}
++
++static void tool_pmu__schedstat_apply_read_cpu(struct evsel *evsel, int id=
+x,
++					       const struct schedstat_snapshot *snap,
++					       bool set_loaded)
++{
++	enum tool_pmu_event ev =3D evsel__tool_event(evsel);
++	struct perf_counts_values *count, *old_count =3D NULL;
++	__u64 *acc_ptr, *start_ptr, cur_val;
++
++	if (!evsel->counts ||
++	    idx < 0 || idx >=3D xyarray__max_x(evsel->counts->values) ||
++	    xyarray__max_y(evsel->counts->values) <=3D 0)
++		return;
++
++	if (set_loaded && perf_counts__is_loaded(evsel->counts, idx, 0))
++		return;
++
++	if (!evsel->process_time.accumulated_times ||
++	    idx >=3D xyarray__max_x(evsel->process_time.accumulated_times) ||
++	    xyarray__max_y(evsel->process_time.accumulated_times) <=3D 0)
++		return;
++
++	acc_ptr =3D xyarray__entry(evsel->process_time.accumulated_times, idx, 0)=
+;
++	start_ptr =3D (evsel->process_time.start_times &&
++		     idx < xyarray__max_x(evsel->process_time.start_times) &&
++		     xyarray__max_y(evsel->process_time.start_times) > 0) ?
++		xyarray__entry(evsel->process_time.start_times, idx, 0) : NULL;
++
++	if (!schedstat_snapshot__lookup(snap,
++					perf_cpu_map__cpu(evsel->core.cpus, idx),
++					ev, &cur_val)) {
++		if (start_ptr) {
++			if (*start_ptr !=3D INVALID_START_TIME)
++				*acc_ptr +=3D tool_pmu__counter_delta(ev, cur_val, *start_ptr);
++			*start_ptr =3D cur_val;
++		}
++	} else if (start_ptr) {
++		/* CPU offline / hot-unplugged: preserve accumulated count. */
++		*start_ptr =3D INVALID_START_TIME;
++	}
++
++	count =3D perf_counts(evsel->counts, idx, 0);
++	if (evsel->prev_raw_counts &&
++	    idx < xyarray__max_x(evsel->prev_raw_counts->values) &&
++	    xyarray__max_y(evsel->prev_raw_counts->values) > 0)
++		old_count =3D perf_counts(evsel->prev_raw_counts, idx, 0);
++
++	perf_counts__update(count, old_count, /*raw=3D*/true, *acc_ptr);
++	if (set_loaded)
++		perf_counts__set_loaded(evsel->counts, idx, 0, true);
++}
++
++static void tool_pmu__schedstat_load_group(struct evsel *evsel, int fd,
++					   const struct schedstat_snapshot *snap)
 +{
 +	struct evsel *leader =3D evsel__leader(evsel);
 +	struct evsel *member;
@@ -2218,69 +1494,34 @@ s,
 +		return;
 +
 +	for_each_group_evsel(member, leader) {
-+		struct perf_counts_values *m_count, *m_old_count =3D NULL;
-+		__u64 *m_acc, *m_start, cur_val;
++		int m_nr_cpus, m_idx;
 +
 +		if (member->disabled ||
-+		    !tool_pmu__net_events_compatible(evsel, member, &st))
++		    !tool_pmu__schedstat_events_compatible(evsel, member, &st))
 +			continue;
 +
-+		if (!member->counts ||
-+		    xyarray__max_x(member->counts->values) <=3D 0 ||
-+		    xyarray__max_y(member->counts->values) <=3D 0 ||
-+		    perf_counts__is_loaded(member->counts, 0, 0))
-+			continue;
-+
-+		if (!member->process_time.accumulated_times ||
-+		    xyarray__max_x(member->process_time.accumulated_times) <=3D 0 ||
-+		    xyarray__max_y(member->process_time.accumulated_times) <=3D 0)
-+			continue;
-+
-+		m_acc =3D xyarray__entry(member->process_time.accumulated_times, 0, 0);
-+		m_start =3D (member->process_time.start_times &&
-+			   xyarray__max_x(member->process_time.start_times) > 0 &&
-+			   xyarray__max_y(member->process_time.start_times) > 0) ?
-+			xyarray__entry(member->process_time.start_times, 0, 0) : NULL;
-+		cur_val =3D vals[tool_pmu__net_event_idx(evsel__tool_event(member))];
-+
-+		if (m_start) {
-+			if (*m_start !=3D INVALID_START_TIME && cur_val >=3D *m_start)
-+				*m_acc +=3D cur_val - *m_start;
-+			*m_start =3D cur_val;
-+		}
-+
-+		m_count =3D perf_counts(member->counts, 0, 0);
-+		if (member->prev_raw_counts &&
-+		    xyarray__max_x(member->prev_raw_counts->values) > 0 &&
-+		    xyarray__max_y(member->prev_raw_counts->values) > 0)
-+			m_old_count =3D perf_counts(member->prev_raw_counts, 0, 0);
-+
-+		perf_counts__update(m_count, m_old_count, /*raw=3D*/true, *m_acc);
-+		perf_counts__set_loaded(member->counts, 0, 0, true);
++		m_nr_cpus =3D perf_cpu_map__nr(member->core.cpus);
++		for (m_idx =3D 0; m_idx < m_nr_cpus; m_idx++)
++			tool_pmu__schedstat_apply_read_cpu(member, m_idx, snap,
++							   /*set_loaded=3D*/true);
 +	}
 +}
 +
  int evsel__tool_pmu_enable_cpu(struct evsel *evsel, int cpu_map_idx)
  {
  	enum tool_pmu_event ev =3D evsel__tool_event(evsel);
-@@ -1195,7 +1460,58 @@ int evsel__tool_pmu_enable_cpu(struct evsel *evsel, =
+@@ -1508,6 +1994,39 @@ int evsel__tool_pmu_enable_cpu(struct evsel *evsel, =
 int cpu_map_idx)
  		return 0;
  	}
 =20
--	if (ev =3D=3D TOOL_PMU__EVENT_USER_TIME || ev =3D=3D TOOL_PMU__EVENT_SYST=
-EM_TIME) {
-+	if (tool_pmu__is_net_event(ev)) {
++	if (tool_pmu__is_sched_stat_event(ev)) {
 +		struct evsel *leader =3D evsel__leader(evsel);
-+		__u64 vals[NR_NET_EVENTS];
-+		__u64 *start_time;
++		struct schedstat_snapshot snap =3D {};
 +		struct stat st;
 +		int fd, err;
 +
-+		if (cpu_map_idx !=3D 0 || !evsel->process_time.start_times ||
-+		    xyarray__max_x(evsel->process_time.start_times) <=3D 0 ||
-+		    xyarray__max_y(evsel->process_time.start_times) <=3D 0 ||
-+		    !evsel->process_time.synced_disabled)
++		if (!evsel->process_time.synced_disabled)
 +			return 0;
 +
 +		fd =3D (evsel->core.fd && xyarray__max_x(evsel->core.fd) > 0 &&
@@ -2288,76 +1529,40 @@ EM_TIME) {
 +		if (fd < 0)
 +			return 0;
 +
-+		err =3D read_net_dev_all(fd, vals);
-+		start_time =3D xyarray__entry(evsel->process_time.start_times, 0, 0);
-+		*start_time =3D err ? INVALID_START_TIME : vals[tool_pmu__net_event_idx(=
-ev)];
-+		evsel->process_time.synced_disabled =3D false;
++		err =3D read_sched_stat_all(fd, &snap);
++		tool_pmu__schedstat_apply_enable(evsel, &snap, err);
 +
 +		if (leader && leader->evlist && leader->core.fd &&
 +		    leader->core.nr_members > 1 && fstat(fd, &st) =3D=3D 0) {
 +			struct evsel *member;
 +
 +			for_each_group_evsel(member, leader) {
-+				__u64 *m_start;
-+
 +				if (!member->disabled ||
-+				    !tool_pmu__net_events_compatible(evsel, member, &st) ||
-+				    !member->process_time.synced_disabled ||
-+				    !member->process_time.start_times ||
-+				    xyarray__max_x(member->process_time.start_times) <=3D 0 ||
-+				    xyarray__max_y(member->process_time.start_times) <=3D 0)
++				    !tool_pmu__schedstat_events_compatible(evsel, member, &st) ||
++				    !member->process_time.synced_disabled)
 +					continue;
-+
-+				m_start =3D xyarray__entry(member->process_time.start_times, 0, 0);
-+				*m_start =3D err ? INVALID_START_TIME
-+					       : vals[tool_pmu__net_event_idx(
-+							evsel__tool_event(member))];
-+				member->process_time.synced_disabled =3D false;
++				tool_pmu__schedstat_apply_enable(member, &snap, err);
 +			}
 +		}
++		schedstat_snapshot__exit(&snap);
 +		return 0;
 +	}
 +
-+	if (tool_pmu__has_start_times(ev)) {
-+		if (!evsel->process_time.start_times || cpu_map_idx < 0 ||
-+		    cpu_map_idx >=3D xyarray__max_x(evsel->process_time.start_times))
-+			return 0;
- 		nthreads =3D xyarray__max_y(evsel->process_time.start_times);
- 		for (thread =3D 0; thread < nthreads; thread++) {
- 			__u64 *start_time =3D xyarray__entry(evsel->process_time.start_times,
-@@ -1291,7 +1607,8 @@ int evsel__tool_pmu_disable_cpu(struct evsel *evsel, =
-int cpu_map_idx)
-=20
- 			tool_pmu__memory_store_snapshot(snap, ret, vals, present_mask, idx);
-=20
--			if (leader && leader->evlist && leader->core.nr_members > 1) {
-+			if (leader && leader->evlist && leader->core.fd &&
-+			    leader->core.nr_members > 1) {
- 				struct evsel *member;
- 				struct stat st;
- 				const struct stat *evsel_st =3D NULL;
-@@ -1329,7 +1646,79 @@ int evsel__tool_pmu_disable_cpu(struct evsel *evsel,=
+ 	if (tool_pmu__has_start_times(ev)) {
+ 		if (!evsel->process_time.start_times || cpu_map_idx < 0 ||
+ 		    cpu_map_idx >=3D xyarray__max_x(evsel->process_time.start_times))
+@@ -1714,6 +2233,39 @@ int evsel__tool_pmu_disable_cpu(struct evsel *evsel,=
  int cpu_map_idx)
  		return 0;
  	}
 =20
--	if (ev =3D=3D TOOL_PMU__EVENT_USER_TIME || ev =3D=3D TOOL_PMU__EVENT_SYST=
-EM_TIME) {
-+	if (tool_pmu__is_net_event(ev)) {
++	if (tool_pmu__is_sched_stat_event(ev)) {
 +		struct evsel *leader =3D evsel__leader(evsel);
-+		__u64 vals[NR_NET_EVENTS];
-+		__u64 *start_time, *accumulated_time;
++		struct schedstat_snapshot snap =3D {};
 +		struct stat st;
 +		int fd, err;
 +
-+		if (cpu_map_idx !=3D 0 || !evsel->process_time.start_times ||
-+		    !evsel->process_time.accumulated_times ||
-+		    xyarray__max_x(evsel->process_time.start_times) <=3D 0 ||
-+		    xyarray__max_y(evsel->process_time.start_times) <=3D 0 ||
-+		    xyarray__max_x(evsel->process_time.accumulated_times) <=3D 0 ||
-+		    xyarray__max_y(evsel->process_time.accumulated_times) <=3D 0 ||
-+		    evsel->process_time.synced_disabled)
++		if (evsel->process_time.synced_disabled)
 +			return 0;
 +
 +		fd =3D (evsel->core.fd && xyarray__max_x(evsel->core.fd) > 0 &&
@@ -2365,123 +1570,42 @@ EM_TIME) {
 +		if (fd < 0)
 +			return 0;
 +
-+		err =3D read_net_dev_all(fd, vals);
-+		start_time =3D xyarray__entry(evsel->process_time.start_times, 0, 0);
-+		accumulated_time =3D xyarray__entry(evsel->process_time.accumulated_time=
-s, 0, 0);
-+		if (!err && *start_time !=3D INVALID_START_TIME) {
-+			__u64 val =3D vals[tool_pmu__net_event_idx(ev)];
-+
-+			if (val >=3D *start_time)
-+				*accumulated_time +=3D val - *start_time;
-+		}
-+		*start_time =3D INVALID_START_TIME;
-+		evsel->process_time.synced_disabled =3D true;
++		err =3D read_sched_stat_all(fd, &snap);
++		tool_pmu__schedstat_apply_disable(evsel, &snap, err);
 +
 +		if (leader && leader->evlist && leader->core.fd &&
 +		    leader->core.nr_members > 1 && fstat(fd, &st) =3D=3D 0) {
 +			struct evsel *member;
 +
 +			for_each_group_evsel(member, leader) {
-+				__u64 *m_start, *m_acc;
-+
 +				if (member->disabled ||
-+				    !tool_pmu__net_events_compatible(evsel, member, &st) ||
-+				    member->process_time.synced_disabled ||
-+				    !member->process_time.start_times ||
-+				    !member->process_time.accumulated_times ||
-+				    xyarray__max_x(member->process_time.start_times) <=3D 0 ||
-+				    xyarray__max_y(member->process_time.start_times) <=3D 0 ||
-+				    xyarray__max_x(member->process_time.accumulated_times) <=3D 0 ||
-+				    xyarray__max_y(member->process_time.accumulated_times) <=3D 0)
++				    !tool_pmu__schedstat_events_compatible(evsel, member, &st) ||
++				    member->process_time.synced_disabled)
 +					continue;
-+
-+				m_start =3D xyarray__entry(member->process_time.start_times, 0, 0);
-+				m_acc =3D xyarray__entry(member->process_time.accumulated_times,
-+						       0, 0);
-+				if (!err && *m_start !=3D INVALID_START_TIME) {
-+					__u64 val =3D vals[tool_pmu__net_event_idx(
-+						evsel__tool_event(member))];
-+
-+					if (val >=3D *m_start)
-+						*m_acc +=3D val - *m_start;
-+				}
-+				*m_start =3D INVALID_START_TIME;
-+				member->process_time.synced_disabled =3D true;
++				tool_pmu__schedstat_apply_disable(member, &snap, err);
 +			}
 +		}
++		schedstat_snapshot__exit(&snap);
 +		return 0;
 +	}
 +
-+	if (tool_pmu__has_start_times(ev)) {
-+		if (!evsel->process_time.start_times || !evsel->process_time.accumulated=
+ 	if (tool_pmu__has_start_times(ev)) {
+ 		if (!evsel->process_time.start_times || !evsel->process_time.accumulated=
 _times ||
-+		    cpu_map_idx < 0 ||
-+		    cpu_map_idx >=3D xyarray__max_x(evsel->process_time.start_times))
-+			return 0;
- 		nthreads =3D xyarray__max_y(evsel->process_time.start_times);
- 		for (thread =3D 0; thread < nthreads; thread++) {
- 			__u64 *start_time =3D xyarray__entry(evsel->process_time.start_times,
-@@ -1416,27 +1805,91 @@ int evsel__tool_pmu_read(struct evsel *evsel, int c=
-pu_map_idx, int thread)
- 		break;
- 	case TOOL_PMU__EVENT_USER_TIME:
- 	case TOOL_PMU__EVENT_SYSTEM_TIME: {
--		__u64 accumulated =3D *(__u64 *)xyarray__entry(evsel->process_time.accum=
-ulated_times,
--							     cpu_map_idx, thread);
-+		__u64 *accumulated_ptr =3D evsel->process_time.accumulated_times ?
-+			xyarray__entry(evsel->process_time.accumulated_times, cpu_map_idx, thre=
-ad) :
-+			NULL;
-+		__u64 accumulated =3D accumulated_ptr ? *accumulated_ptr : 0;
-=20
--		if (evsel->disabled) {
-+		if (!accumulated_ptr || evsel->disabled) {
- 			delta_start =3D accumulated;
- 		} else {
--			__u64 *start_time =3D xyarray__entry(evsel->process_time.start_times,
--							   cpu_map_idx, thread);
-+			__u64 *start_time =3D evsel->process_time.start_times ?
-+				xyarray__entry(evsel->process_time.start_times,
-+					       cpu_map_idx, thread) :
-+				NULL;
- 			__u64 cur_time;
-=20
- 			err =3D tool_pmu__read_stat(evsel, cpu_map_idx, thread, &cur_time);
- 			if (!err) {
--				if (*start_time !=3D INVALID_START_TIME && cur_time >=3D *start_time)
--					delta_start =3D accumulated + (cur_time - *start_time);
--				else
--					delta_start =3D accumulated;
-+				if (start_time) {
-+					if (*start_time !=3D INVALID_START_TIME &&
-+					    cur_time >=3D *start_time)
-+						*accumulated_ptr +=3D cur_time - *start_time;
-+					*start_time =3D cur_time;
-+				}
-+				delta_start =3D *accumulated_ptr;
- 			}
- 		}
+ 		    cpu_map_idx < 0 ||
+@@ -1833,6 +2385,55 @@ int evsel__tool_pmu_read(struct evsel *evsel, int cp=
+u_map_idx, int thread)
  		adjust =3D true;
  		break;
  	}
-+	case TOOL_PMU__EVENT_NET_RX_BYTES:
-+	case TOOL_PMU__EVENT_NET_RX_PACKETS:
-+	case TOOL_PMU__EVENT_NET_RX_ERRORS:
-+	case TOOL_PMU__EVENT_NET_RX_DROP:
-+	case TOOL_PMU__EVENT_NET_RX_FIFO:
-+	case TOOL_PMU__EVENT_NET_RX_FRAME:
-+	case TOOL_PMU__EVENT_NET_RX_COMPRESSED:
-+	case TOOL_PMU__EVENT_NET_RX_MULTICAST:
-+	case TOOL_PMU__EVENT_NET_TX_BYTES:
-+	case TOOL_PMU__EVENT_NET_TX_PACKETS:
-+	case TOOL_PMU__EVENT_NET_TX_ERRORS:
-+	case TOOL_PMU__EVENT_NET_TX_DROP:
-+	case TOOL_PMU__EVENT_NET_TX_FIFO:
-+	case TOOL_PMU__EVENT_NET_TX_COLLS:
-+	case TOOL_PMU__EVENT_NET_TX_CARRIER:
-+	case TOOL_PMU__EVENT_NET_TX_COMPRESSED: {
++	case TOOL_PMU__EVENT_SCHEDSTAT_YIELD:
++	case TOOL_PMU__EVENT_SCHEDSTAT_SCHEDULE:
++	case TOOL_PMU__EVENT_SCHEDSTAT_SCHEDULE_IDLE:
++	case TOOL_PMU__EVENT_SCHEDSTAT_WAKE:
++	case TOOL_PMU__EVENT_SCHEDSTAT_WAKE_LOCAL:
++	case TOOL_PMU__EVENT_SCHEDSTAT_RUNTIME:
++	case TOOL_PMU__EVENT_SCHEDSTAT_WAIT:
++	case TOOL_PMU__EVENT_SCHEDSTAT_TIMESLICES: {
 +		__u64 *accumulated_ptr =3D (evsel->process_time.accumulated_times &&
 +					  cpu_map_idx >=3D 0 &&
 +					  cpu_map_idx < xyarray__max_x(
@@ -2496,74 +1620,65 @@ ad) :
 +		int fd =3D (evsel->core.fd && xyarray__max_x(evsel->core.fd) > 0 &&
 +			  xyarray__max_y(evsel->core.fd) > 0) ? FD(evsel, 0, 0) : -1;
 +
-+		if (!accumulated_ptr || evsel->disabled ||
-+		    cpu_map_idx !=3D 0 || thread !=3D 0 || fd < 0) {
++		if (!accumulated_ptr || evsel->disabled || thread !=3D 0 || fd < 0 ||
++		    cpu_map_idx < 0 ||
++		    (unsigned int)cpu_map_idx >=3D perf_cpu_map__nr(evsel->core.cpus)) {
 +			delta_start =3D accumulated;
 +			break;
 +		}
 +		{
-+			__u64 vals[NR_NET_EVENTS];
-+			__u64 *start_time =3D (evsel->process_time.start_times &&
-+					     xyarray__max_x(evsel->process_time.start_times) > 0 &&
-+					     xyarray__max_y(evsel->process_time.start_times) > 0) ?
-+				xyarray__entry(evsel->process_time.start_times, 0, 0) : NULL;
++			struct schedstat_snapshot snap =3D {};
 +
-+			err =3D read_net_dev_all(fd, vals);
-+			if (!err) {
-+				__u64 cur_val =3D vals[tool_pmu__net_event_idx(ev)];
-+
-+				if (start_time) {
-+					if (*start_time !=3D INVALID_START_TIME &&
-+					    cur_val >=3D *start_time)
-+						*accumulated_ptr +=3D cur_val - *start_time;
-+					*start_time =3D cur_val;
-+				}
-+				delta_start =3D *accumulated_ptr;
-+				tool_pmu__net_load_group(evsel, fd, vals);
++			err =3D read_sched_stat_all(fd, &snap);
++			if (err) {
++				schedstat_snapshot__exit(&snap);
++				return err;
 +			}
++			tool_pmu__schedstat_apply_read_cpu(evsel, cpu_map_idx, &snap,
++							   /*set_loaded=3D*/false);
++			if (cpu_map_idx =3D=3D 0) {
++				int nr_cpus =3D perf_cpu_map__nr(evsel->core.cpus);
++
++				for (int idx =3D 1; idx < nr_cpus; idx++)
++					tool_pmu__schedstat_apply_read_cpu(evsel, idx, &snap,
++									   /*set_loaded=3D*/true);
++			}
++			tool_pmu__schedstat_load_group(evsel, fd, &snap);
++			schedstat_snapshot__exit(&snap);
++			return 0;
 +		}
-+		break;
 +	}
- 	case TOOL_PMU__EVENT_MEMORY_SIZE:
- 	case TOOL_PMU__EVENT_MEMORY_RSS:
- 	case TOOL_PMU__EVENT_MEMORY_PSS:
-@@ -1541,7 +1994,7 @@ void evsel__tool_pmu_exit(struct evsel *evsel)
- {
- 	enum tool_pmu_event ev =3D evsel__tool_event(evsel);
-=20
--	if (ev =3D=3D TOOL_PMU__EVENT_SYSTEM_TIME || ev =3D=3D TOOL_PMU__EVENT_US=
-ER_TIME) {
-+	if (tool_pmu__has_start_times(ev)) {
- 		xyarray__delete(evsel->process_time.start_times);
- 		xyarray__delete(evsel->process_time.accumulated_times);
- 		evsel->process_time.start_times =3D NULL;
+ 	case TOOL_PMU__EVENT_NET_RX_BYTES:
+ 	case TOOL_PMU__EVENT_NET_RX_PACKETS:
+ 	case TOOL_PMU__EVENT_NET_RX_ERRORS:
 diff --git a/tools/perf/util/tool_pmu.h b/tools/perf/util/tool_pmu.h
-index 1d941d7c3bbd..0b9ed6903bc1 100644
+index 0b9ed6903bc1..a806d49fd303 100644
 --- a/tools/perf/util/tool_pmu.h
 +++ b/tools/perf/util/tool_pmu.h
-@@ -50,6 +50,22 @@ enum tool_pmu_event {
- 	TOOL_PMU__EVENT_MEMORY_SWAP_PSS,
- 	TOOL_PMU__EVENT_MEMORY_TEXT,
- 	TOOL_PMU__EVENT_MEMORY_USS,
-+	TOOL_PMU__EVENT_NET_RX_BYTES,
-+	TOOL_PMU__EVENT_NET_RX_PACKETS,
-+	TOOL_PMU__EVENT_NET_RX_ERRORS,
-+	TOOL_PMU__EVENT_NET_RX_DROP,
-+	TOOL_PMU__EVENT_NET_RX_FIFO,
-+	TOOL_PMU__EVENT_NET_RX_FRAME,
-+	TOOL_PMU__EVENT_NET_RX_COMPRESSED,
-+	TOOL_PMU__EVENT_NET_RX_MULTICAST,
-+	TOOL_PMU__EVENT_NET_TX_BYTES,
-+	TOOL_PMU__EVENT_NET_TX_PACKETS,
-+	TOOL_PMU__EVENT_NET_TX_ERRORS,
-+	TOOL_PMU__EVENT_NET_TX_DROP,
-+	TOOL_PMU__EVENT_NET_TX_FIFO,
-+	TOOL_PMU__EVENT_NET_TX_COLLS,
-+	TOOL_PMU__EVENT_NET_TX_CARRIER,
-+	TOOL_PMU__EVENT_NET_TX_COMPRESSED,
+@@ -66,6 +66,14 @@ enum tool_pmu_event {
+ 	TOOL_PMU__EVENT_NET_TX_COLLS,
+ 	TOOL_PMU__EVENT_NET_TX_CARRIER,
+ 	TOOL_PMU__EVENT_NET_TX_COMPRESSED,
++	TOOL_PMU__EVENT_SCHEDSTAT_YIELD,
++	TOOL_PMU__EVENT_SCHEDSTAT_SCHEDULE,
++	TOOL_PMU__EVENT_SCHEDSTAT_SCHEDULE_IDLE,
++	TOOL_PMU__EVENT_SCHEDSTAT_WAKE,
++	TOOL_PMU__EVENT_SCHEDSTAT_WAKE_LOCAL,
++	TOOL_PMU__EVENT_SCHEDSTAT_RUNTIME,
++	TOOL_PMU__EVENT_SCHEDSTAT_WAIT,
++	TOOL_PMU__EVENT_SCHEDSTAT_TIMESLICES,
 =20
  	TOOL_PMU__EVENT_MAX,
  };
+@@ -78,6 +86,7 @@ enum tool_pmu_event tool_pmu__str_to_event(const char *st=
+r);
+ bool tool_pmu__skip_event(const char *name);
+ int tool_pmu__num_skip_events(void);
+ bool tool_pmu__is_memory_event(enum tool_pmu_event ev);
++bool tool_pmu__is_sched_stat_event(enum tool_pmu_event ev);
+=20
+ bool tool_pmu__read_event(enum tool_pmu_event ev,
+ 			  struct evsel *evsel,
 --=20
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
