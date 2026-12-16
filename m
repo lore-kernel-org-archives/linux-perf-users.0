@@ -1,68 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381916;
-	b=Njq+uH5eSYgjN++ntHtfAmDaAKnOB5Hn7vg4e7sJHv5KhvjiIpwuCvgs1e4ZPlS7crPS
-	 jDDRMuxyadprNacuhR91m5BwZT5aqYuvVYLKKEuRQhE86eUrm2FnvQEkZCNrQUZld2Dba
-	 nZIY00CyXBDkNU5Bbwk/SmD8WgoZeQ4kUrQ15yYfRwCkznQJVIwYZCDe4tOR6jIchkhjR
-	 VxPKdNs7pQ14zu039O9xQ6ov9wucaYNWMhfiY8dPPrx7bzLn8Xv8q23NbOxWpIxjZIKwB
-	 eW6/UQcK/8DnWmHO+zL0ygz4excOOM5OQ8SmodLgUSuHdfuqcm/+Hjc2FlWV8DMHs5Q==
+	t=1797383293;
+	b=2FHgLlu9u1h7VH1N/Kpts/qQWF1p4EpFa1pBt8H4N5Bg/wp11OTS4QAC8Zhj09h8Krre
+	 Yy+58KC0ZMJ/90wQgknGcaSH9EwV71XsVRgQfd7PnMyn5nY5fvn74IaLK1W6m9rxMLFQJ
+	 Ni4tZNl2FalmYONWuQE2lL2LiPYwSY5NF54BR5Gx0FT7QHMKYOmfCz0r0w0Ic3qEqJScv
+	 v04mCmFrMeYmlSqzKk8LmCnXzR1N63O+nuG6MCiu81qqFQYrOsDHNRrBUgU7rNnulauol
+	 +b3TFHnWzlcrXLZBrTgArIRSmanwYh9o1i0PcSj+kNeu7dAFcx1YMiAoVgS8VqWxJxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381916;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797383293;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=18fkJ2XfS5leCMw7+ieGp0XuAJVrfFT1YPhB5e9MDJc=;
-	b=dSxTuQcJV2O+w/vEN2V2yM8qb76ozWVw7JqDoLFbbn5n5mG3zNYQdiVrzdi02r7iTI3U
-	 bC01sCmZli4TXva3THXRN5VK2nS6wvDt98+jyqvh14PwxejBfsAY9/5Wpt8U+sST1TVvp
-	 BXulFhZgLEGU7O4KXG+THBTABmZAqHpXM/uHDgkJLutVuARQkk14ulz3vR/qeM0AyGrf8
-	 1Tvmrk9lpoU7GPFd4JbVEwrE+iwI+zoJkx8gvBUHmjnnqac/CtybiBLjDZ12smLFULyuQ
-	 onZb3J6toGJge2flVnO0mhhAv1vhe2/lkMpEImUD2u+tMpq0gbDCb7LAp9jZ1NT5mKg==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=5+p16ToUXJi5mXm2wvN2spLK4Fk8rGL11+dFXvzIy6o=;
+	b=jw2dmkmciaSXR7M9jXWD0YrLQLc6a9IrnEshm8sMjisK9cNXe5LTmJTW/vCwig4zgGXN
+	 6fLr7BGCgtLLwo47Vhvwfdup4iHeR36reqss9xXVNDfJOi3HyD5UkRcRaKkdEdevmq0EJ
+	 aabrOodNfLShLzNlfllx8ErbutTKU62ekbs5FPORhrUxPMucIrYbjMjGnCsZX/J2UT1OF
+	 XYt8wle1bSlLX7VtaYq8bgyRXaWLWyNPv5pHRjxB5R+wWowt/o7Kmb5iWNUoacbqm5XQg
+	 NhX1aRGKsdPMIclPt3bJhO6WTgRdz6pI4qE6/azxwoClcAeKtTLoZEYaNRMiSa3lJKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Szdl3S7h;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QLNa37Og;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1625606A31D;
-	Wed, 16 Dec 2026 00:45:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1625606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81D10606A31D;
+	Wed, 16 Dec 2026 01:08:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81D10606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Szdl3S7h
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QLNa37Og
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797381916; x=1828917916;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=18fkJ2XfS5leCMw7+ieGp0XuAJVrfFT1YPhB5e9MDJc=;
-  b=Szdl3S7hsD5mVIG1TbgHc5DVlVWb1vZ//GZexV4rgsdmgGl/n7nejXKV
-   sXF0Q328+JtI+PA2VIJSyR7f4Xe4E9pQFjruPKElwVYbKQVrrjFRMkPbj
-   xjyyYyhQK9Uj1GUp4XyoUwiNtzbT6dVOSOvknqe0wdNphh4POLhnCdIfE
-   TF/VGV2dgn8YvLmwuepPUnQajubAnWnKiVsuN73ukWbr+qd1Ce/Zph9ha
-   okmiF9avCWLmEJx/J1snI+vfMI0W7BbYXVktNL2qAS9je1tKiGBzs28lx
-   OvQToTuLtAPdd/VdWz7LNcotfuRmSp7yiVgDW6+2mnNQu0Fb/TiRZlwIH
+  t=1797383293; x=1828919293;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=5+p16ToUXJi5mXm2wvN2spLK4Fk8rGL11+dFXvzIy6o=;
+  b=QLNa37OgqupsZrLp6Ctl4jHrfmoCDt904Zk1kye8no13v0ZhZjHrGFhi
+   k2xuzEvs2sAK3y15Qs5NE8XuZsYIJu7Onc3iibnUQR7hbc9rbit0p+d4D
+   4uSDcFRqs/qf1trskRRia9ivROUu9kHi9mhIJg1w0k7Vr8fGDQyAE/V9G
+   TVWEyDfU+tyfTrgyfbGn/BnMNyw9ytxBaoGY1DdNhqiHfEeWT6DaAADts
+   cHXnyoGwCFc5J0F4E3OhxnAvo4kmwk2/amFAA4JRFxfcid4OYGSVXoQ07
+   isHzFYc35UXTyTAMzqooueGZxbKpfhJ9UeNENBM5NcTt0gGIB9YtRTqml
    Q==;
-X-CSE-ConnectionGUID: aqcgNeM8T8u7sxuRRlRwhw==
-X-CSE-MsgGUID: ToOs1rneTduEDuQIPQRZ/g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6479492"
+X-CSE-ConnectionGUID: byQKAIHvRnasO9ua+aKGSQ==
+X-CSE-MsgGUID: Tw7JrD7KSG+Z0lB6jVnhNg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6587112"
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6479492"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:44:59 -0800
-X-CSE-ConnectionGUID: UdhFfSBKSS210p+xjk1Hpg==
-X-CSE-MsgGUID: 3Ty9ZY0kTWOQgtEbsf3/iQ==
+   d="scan'208";a="6587112"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 17:08:12 -0800
+X-CSE-ConnectionGUID: RSzIWAKDQImmwOdBZIi0Xg==
+X-CSE-MsgGUID: yKOyLLYwQKqKshg0VJz5CA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17084249"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:44:54 -0800
-Message-ID: <265271a2-9562-4e1b-b164-91ac71dc4e35@linux.intel.com>
-Date: Wed, 16 Dec 2026 08:44:51 +0800
+   d="scan'208";a="17427072"
+Received: from spr.sh.intel.com ([10.112.230.239])
+  by fmviesa009.fm.intel.com with ESMTP; 15 Dec 2026 17:08:07 -0800
+From: Dapeng Mi <dapeng1.mi@linux.intel.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Andi Kleen <ak@linux.intel.com>,
+	Eranian Stephane <eranian@google.com>
+Cc: linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	Dapeng Mi <dapeng1.mi@intel.com>,
+	Zide Chen <zide.chen@intel.com>,
+	Falcon Thomas <thomas.falcon@intel.com>,
+	Xudong Hao <xudong.hao@intel.com>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>,
+	Michael Petlan <mpetlan@redhat.com>
+Subject: [PATCH] perf/x86/intel: Require PMU v6+ for Auto Counter Reload (ACR)
+Date: Wed, 16 Dec 2026 09:00:00 +0800
+Message-Id: <20261216010000.687194-1-dapeng1.mi@linux.intel.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -72,162 +91,50 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 13/14] perf/x86/intel/uncore: Consolidate SKX, SNR and
- ICX PCI uncore ops
-To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
-Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org
-References: <20261215193523.985078-1-zide.chen@intel.com>
- <20261215193523.985078-14-zide.chen@intel.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261215193523.985078-14-zide.chen@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Auto Counter Reload (ACR) relies on the PMU v6 *_CFG_B and *_CFG_C MSRs
+as well as PMU v6+ infrastructure (dynamic constraints, late_setup, and
+v6 MSR aliasing/address offsets).
 
+Currently, ACR enumeration only checks the CPUID ACR sub-leaf without
+checking the PMU version. On ArrowLake-H (ARL-H), which reports PMU v5
+while enumerating ACR only on E-cores, ACR is enabled even though the PMU
+v6 infrastructure is never initialized. This can cause a kernel crash
+when ACR events are created and scheduled on E-cores.
 
-On 12/16/2026 3:35 AM, Zide Chen wrote:
-> Now that ivbep_uncore_pci_init_box() uses uncore_pci_box_ctl() and
-> the counter control stride is tracked via ctl_offs8 in struct
-> intel_uncore_type, customized PCI ops for SKX, SNR and ICX become
-> redundant with ivbep_uncore_pci_ops.
->
-> Switch the SKX UPI/M2M, SNR M2M and ICX UPI/M2M types to
-> ivbep_uncore_pci_ops and drop their custom init_box and ops.
->
-> No functional change intended.
->
-> Signed-off-by: Zide Chen <zide.chen@intel.com>
-> ---
->  arch/x86/events/intel/uncore_snbep.c | 61 +++-------------------------
->  1 file changed, 5 insertions(+), 56 deletions(-)
->
-> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
-> index cacc36a9512a..aab7abfa69b8 100644
-> --- a/arch/x86/events/intel/uncore_snbep.c
-> +++ b/arch/x86/events/intel/uncore_snbep.c
-> @@ -4172,23 +4172,6 @@ static const struct attribute_group skx_upi_uncore_format_group = {
->  	.attrs = skx_upi_uncore_formats_attr,
->  };
->  
-> -static int skx_upi_uncore_pci_init_box(struct intel_uncore_box *box)
-> -{
-> -	struct pci_dev *pdev = box->pci_dev;
-> -
-> -	return pci_write_config_dword(pdev, uncore_pci_box_ctl(box),
-> -				      IVBEP_PMON_BOX_CTL_INT);
-> -}
-> -
-> -static struct intel_uncore_ops skx_upi_uncore_pci_ops = {
-> -	.init_box	= skx_upi_uncore_pci_init_box,
-> -	.disable_box	= snbep_uncore_pci_disable_box,
-> -	.enable_box	= snbep_uncore_pci_enable_box,
-> -	.disable_event	= snbep_uncore_pci_disable_event,
-> -	.enable_event	= snbep_uncore_pci_enable_event,
-> -	.read_counter	= snbep_uncore_pci_read_counter,
-> -};
-> -
->  static umode_t
->  skx_upi_mapping_visible(struct kobject *kobj, struct attribute *attr, int die)
->  {
-> @@ -4326,7 +4309,7 @@ static struct intel_uncore_type skx_uncore_upi = {
->  	.event_mask_ext = SKX_UPI_CTL_UMASK_EXT,
->  	.box_ctl	= SKX_UPI_PCI_PMON_BOX_CTL,
->  	.ctl_offs8	= 1,
-> -	.ops		= &skx_upi_uncore_pci_ops,
-> +	.ops		= &ivbep_uncore_pci_ops,
->  	.format_group	= &skx_upi_uncore_format_group,
->  	.attr_update	= skx_upi_attr_update,
->  	.get_topology	= skx_upi_get_topology,
-> @@ -4334,23 +4317,6 @@ static struct intel_uncore_type skx_uncore_upi = {
->  	.cleanup_mapping = skx_upi_cleanup_mapping,
->  };
->  
-> -static int skx_m2m_uncore_pci_init_box(struct intel_uncore_box *box)
-> -{
-> -	struct pci_dev *pdev = box->pci_dev;
-> -
-> -	return pci_write_config_dword(pdev, SKX_M2M_PCI_PMON_BOX_CTL,
-> -				      IVBEP_PMON_BOX_CTL_INT);
-> -}
-> -
-> -static struct intel_uncore_ops skx_m2m_uncore_pci_ops = {
-> -	.init_box	= skx_m2m_uncore_pci_init_box,
-> -	.disable_box	= snbep_uncore_pci_disable_box,
-> -	.enable_box	= snbep_uncore_pci_enable_box,
-> -	.disable_event	= snbep_uncore_pci_disable_event,
-> -	.enable_event	= snbep_uncore_pci_enable_event,
-> -	.read_counter	= snbep_uncore_pci_read_counter,
-> -};
-> -
->  static struct intel_uncore_type skx_uncore_m2m = {
->  	.name		= "m2m",
->  	.num_counters   = 4,
-> @@ -4361,7 +4327,7 @@ static struct intel_uncore_type skx_uncore_m2m = {
->  	.event_mask	= SNBEP_PMON_RAW_EVENT_MASK,
->  	.box_ctl	= SKX_M2M_PCI_PMON_BOX_CTL,
->  	.ctl_offs8	= 1,
-> -	.ops		= &skx_m2m_uncore_pci_ops,
-> +	.ops		= &ivbep_uncore_pci_ops,
->  	.format_group	= &skx_uncore_format_group,
->  };
->  
-> @@ -4844,23 +4810,6 @@ void snr_uncore_cpu_init(void)
->  	uncore_msr_uncores = snr_msr_uncores;
->  }
->  
-> -static int snr_m2m_uncore_pci_init_box(struct intel_uncore_box *box)
-> -{
-> -	struct pci_dev *pdev = box->pci_dev;
-> -	int box_ctl = uncore_pci_box_ctl(box);
-> -
-> -	return pci_write_config_dword(pdev, box_ctl, IVBEP_PMON_BOX_CTL_INT);
-> -}
-> -
-> -static struct intel_uncore_ops snr_m2m_uncore_pci_ops = {
-> -	.init_box	= snr_m2m_uncore_pci_init_box,
-> -	.disable_box	= snbep_uncore_pci_disable_box,
-> -	.enable_box	= snbep_uncore_pci_enable_box,
-> -	.disable_event	= snbep_uncore_pci_disable_event,
-> -	.enable_event	= snbep_uncore_pci_enable_event,
-> -	.read_counter	= snbep_uncore_pci_read_counter,
-> -};
-> -
->  static struct attribute *snr_m2m_uncore_formats_attr[] = {
->  	&format_attr_event.attr,
->  	&format_attr_umask_ext3.attr,
-> @@ -4886,7 +4835,7 @@ static struct intel_uncore_type snr_uncore_m2m = {
->  	.event_mask_ext	= SNR_M2M_PCI_PMON_UMASK_EXT,
->  	.box_ctl	= SNR_M2M_PCI_PMON_BOX_CTL,
->  	.ctl_offs8	= 1,
-> -	.ops		= &snr_m2m_uncore_pci_ops,
-> +	.ops		= &ivbep_uncore_pci_ops,
->  	.format_group	= &snr_m2m_uncore_format_group,
->  };
->  
-> @@ -5435,7 +5384,7 @@ static struct intel_uncore_type icx_uncore_m2m = {
->  	.event_mask_ext	= SNR_M2M_PCI_PMON_UMASK_EXT,
->  	.box_ctl	= SNR_M2M_PCI_PMON_BOX_CTL,
->  	.ctl_offs8	= 1,
-> -	.ops		= &snr_m2m_uncore_pci_ops,
-> +	.ops		= &ivbep_uncore_pci_ops,
->  	.format_group	= &snr_m2m_uncore_format_group,
->  };
->  
-> @@ -5535,7 +5484,7 @@ static struct intel_uncore_type icx_uncore_upi = {
->  	.event_mask_ext = ICX_UPI_CTL_UMASK_EXT,
->  	.box_ctl	= ICX_UPI_PCI_PMON_BOX_CTL,
->  	.ctl_offs8	= 1,
-> -	.ops		= &skx_upi_uncore_pci_ops,
-> +	.ops		= &ivbep_uncore_pci_ops,
->  	.format_group	= &icx_upi_uncore_format_group,
->  	.attr_update	= icx_upi_attr_update,
->  	.get_topology	= icx_upi_get_topology,
+Since perf currently cannot enable the PMU v6 MSRs selectively per core
+type, restrict ACR enumeration to PMU v6 and later.
+
+Fixes: 1856c6c2f841 ("perf/x86/intel: Add CPUID enumeration for the auto counter reload")
+Reported-by: Michael Petlan <mpetlan@redhat.com>
+Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+---
+ arch/x86/events/intel/core.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
+index 4004ff31ddc4..0f353beab045 100644
+--- a/arch/x86/events/intel/core.c
++++ b/arch/x86/events/intel/core.c
+@@ -6339,7 +6339,14 @@ static void update_pmu_cap_from_perfmonext(struct pmu *pmu)
+ 		cntrs_mask = counter_mask(eax, ebx);
+ 	}
+ 
+-	if (eax_0.split.acr_subleaf) {
++	/*
++	 * ACR needs the *_CFG_B and *_CFG_C MSRs, which only exist from
++	 * PMU v6 on. ARL-H reports PMU v5 but enumerates ACR on its
++	 * Skymont E-cores, while its Crestmont low-power E-cores lack
++	 * these MSRs. Perf currently cannot enable the PMU v6 MSRs
++	 * selectively per core type, so ignore ACR on pre-v6 PMUs.
++	 */
++	if (x86_pmu.version >= 6 && eax_0.split.acr_subleaf) {
+ 		cpuid_count(ARCH_PERFMON_EXT_LEAF, ARCH_PERFMON_ACR_LEAF,
+ 			    &eax, &ebx, &ecx, &edx);
+ 		/* The mask of the counters which can be reloaded */
+
+base-commit: 9ab83cacdf4ce4e00c2240dd2e748166f6132b89
+-- 
+2.34.1
+
