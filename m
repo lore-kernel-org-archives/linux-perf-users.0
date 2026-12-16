@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797379853;
-	b=fLc1RkmBmWgDaJMcNypHOKuNVrQz/K5ND1gxl9gey9ClhHQ8CgPCgEbZmbXVnGIUhS3o
-	 qR348WfR7txPnNqo/YzsmGKm/fh6YcIjzltUG+6y0g4ORxWOSU6x8uJPPX0swR36ZjeCx
-	 grotDIh/LInsvVX2EAGF1GaGI6FUjzCacWDvS529Rj5Hdx6qnKPtYa6t+aS4UaJsO3uki
-	 12jGhP09i+6i1kf2FH3xxNgxi3NyaJ9pon4QDFu9uC7/NyS1IUe3YYApMznGkR5lWJ3Wu
-	 OS+ovhSkV/33NPMa25qEGOlkODQDK7OTob69unAPbakyEVOQra5/uiwifohqUYEnEOw==
+	t=1797379850;
+	b=MyhtEy8QsDNvMYWp1YBLX1ei02JHiq6EMJjVGEc1qLC1Ok2XDu/RaUMhtc5eUQW+lVTD
+	 SeCfwRvj6BRgE1CcDAPwzlqAWVCXSR83MLuPDThB6EVJ53XyPYDOISGBTHmULyDedAHAP
+	 vn4hYgIdm8ObSuVVYkilDIS/38lXx64qjt70TiJKJrYtP8ldwlDQgq/hk0gHRjBcXYBXk
+	 BGoCCnNEQtMt1KUf/HPP6+L4YAqZcJXbWRXRJ9KkR6VkSYhLvYriyiB4kszI3aHqZf9Wp
+	 +NAxyD3MmN5RtdHC/yAmC2LC1vDumA3PX6MjuXRflUaQaY+FWjgqaIqlCl1ytNRhg6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797379853;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797379850;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=I498Z7TB65QNv1XWC3NDkheJdtnMYgL8xi5Mxq2W6S8=;
-	b=a/AECOPYS3jx5RfISypf++y4IjLY3dA44M2RdHJNvxurtuzT2pKOhbrWm1BZ+MOf/gd4
-	 NlwcV8QgsyBVwVD5WSPw/IgsMvqgFwrcPphx5Gcc5U4ApeoCr7tCEG2xWkrOBFrSNQRpa
-	 qIbSVnvQCjPTvm0q1SLtG6Qn3+/tzmBspMojaEhyX6jY1rHF8kiUWHBj5r2Uvs5K6Y4rN
-	 dDtQBWvcJkRX/kO3Vi6bY2z8X4cmwN6rREnkSo9DtwD0kaPvMT+vhZuCqJMBkXEXkliN4
-	 zvh6YgXxKLlE0yOsU9csYfRUvn061/OnJLKS3evPaEksCSfH3SnVfA/TAeKdtuv/84Q==
+	bh=r+P0cFOXH/WPgx7LpCH8OSGOPrAoUyWf7kLKvIrF6FY=;
+	b=0HcjkD+ALFoYtY2c0MfLMdFt5/OCE5MR7leSxMxRwBWkw3XYhaeAjRwQxIheu+6r+5Jm
+	 pkeqylQ2pDZ+ubo3QaLivda2LOa7pjg0m7xtABXVB9QInNsGAaDuaGMeTsopmXgbEQZUz
+	 12tDYT2HpKEm08srcBbVzF4ErWVFNG52PL+LvwYNOPmvm4diOvjfCNFcEIIezT4nD8L3u
+	 TEW/O0evCieWqZzzkwUzgh8WgNmv9ciOlzEQ5wS5A45/Y9v6Wp5rIYsymw3lUlp6pGvx0
+	 RW4LrpYg+JoNwUqjQ6lIb3Nv01dSDxYjxiamTQDbLkUs69KEtc/YNMGjrC+UFEqBjxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Wa/UOwbp";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1dwa2pz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F77D606A322;
-	Wed, 16 Dec 2026 00:10:53 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wa/UOwbp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7439F1F01566;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA8A606A31D;
 	Wed, 16 Dec 2026 00:10:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1dwa2pz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB9551F01568;
+	Wed, 16 Dec 2026 00:10:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797379853;
-	bh=I498Z7TB65QNv1XWC3NDkheJdtnMYgL8xi5Mxq2W6S8=;
+	s=k20260515; t=1797379850;
+	bh=r+P0cFOXH/WPgx7LpCH8OSGOPrAoUyWf7kLKvIrF6FY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Wa/UOwbpQDi8Q8kNgGn22Vo4FtR3HTuhynHK4VvVFGb63BteQ5XOA1j16cGklVTU4
-	 t2XNAfNkQiier/74RYYjuz6XO11JAXjkrabo3H9eBPFFNZbh87O1Bgv5aVZtbuNjo7
-	 Wdcqt2k3qpuWPPAUupHeekbDaOBwI+l2YHpzX7mW1hMcWzdtE9eBYoQe7HlFH4eg3P
-	 +FzldW7doBrLd6T4tcrkkBfqT4+l9FRO2bkf2MFUv6k6mhUcdgGmrimqPLuIJac5dK
-	 ZNmUjrNtRECiCJpCd+rdIcf3kiBUMuvqqH2/jG+UsyFvYJDAW9pnocgKVc5YXY8nVP
-	 792BubvMdFk+A==
+	b=P1dwa2pzXiqj8Lle9ahyxiHTbCpfHm5Ne+rCDgYvvmdCDKE4/1ow/Yp7UTPzlkMOy
+	 GAoCJ76/jra94kWIEzN2BgJTNG2KZDAHHzzowpDp9yp8nR0u/opGXRYxf1D7czU/az
+	 8xZlUV/K+04incyaAiibke/DjOV94dCveuhvYgYVMoL6fGKYAi6Jxa64h3NQVP7xys
+	 lcWmO4Xk1zK21Tb7lH6AUnXKW/cqU8BxKCofY/khnYKLWrjCPE2iRhqKJbIADRFqJy
+	 QTb1jMYNvZsPCD85qTdDYP6If5D2uhO1iaZEhV6dBivG658yClUfH2YowIP1jEdO2I
+	 maUcW0kebY7fQ==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
 To: Namhyung Kim <namhyung@kernel.org>
 Cc: Ingo Molnar <mingo@kernel.org>,
@@ -53,9 +53,9 @@ Cc: Ingo Molnar <mingo@kernel.org>,
 	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Leo Yan <leo.yan@linux.dev>,
 	Thomas Richter <tmricht@linux.ibm.com>
-Subject: [PATCH v3 3/6] perf annotate-data: Include stdio.h and stdlib.h in the data type browser
-Date: Tue, 15 Dec 2026 21:10:32 -0300
-Message-ID: <20261216001035.571700-4-acme@kernel.org>
+Subject: [PATCH v3 2/6] perf test: Exercise the x86 operand parser
+Date: Tue, 15 Dec 2026 21:10:31 -0300
+Message-ID: <20261216001035.571700-3-acme@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216001035.571700-1-acme@kernel.org>
 References: <20261216001035.571700-1-acme@kernel.org>
@@ -72,28 +72,401 @@ Content-Transfer-Encoding: 8bit
 
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-annotate-data.c uses snprintf(), calloc() and free(), getting the
-declarations through unrelated headers: fix it.
+Add tests/annotate-parse.c for the operand parser behind perf annotate
+(mov_ops): the split of the operand list, the printed form, multi-reg
+detection inside a memory reference, a non-first %gs: operand,
+unbalanced-parens refusal, and that a non-x86 arch sharing mov_ops keeps
+the plain two-operand split.
 
-Cc: Ian Rogers <irogers@google.com>
+The three-operand cases come first, verbatim from vmlinux: the parser
+assumes a "source, target" pair, so a memory source that is not the
+first operand must still land in the source slot.  (The parser fix is
+the previous commit; this commit is tests only, placed after it so no
+bisect step runs a known-failing suite. No PMU needed -- mov_ops is
+exported.)
+
+The vmlinux used is kernel 7.1.3-200.fc44.x86_64,
+BuildID[sha1]=dd1a91e1fbce7bc4c3135a70028cb0cc1ccc3fdb;
+fetch it by build-id and call the result vmlinux:
+
+  $ debuginfod-find debuginfo dd1a91e1fbce7bc4c3135a70028cb0cc1ccc3fdb
+
+Reproduce the failure the previous commit fixes, on the pre-fix
+parser (commit fa2e9e0dc1aa2df3 ("perf vendor events arm64: Fix
+Tegra410 load average latency") with only these tests applied):
+
+  $ objdump -d vmlinux --start-address=0xffffffff8129d2d6 \
+        --stop-address=0xffffffff8129d2e1
+  ffffffff8129d2d6 <tpm1_get_timeouts.cold>:
+  ffffffff8129d2d6: 48 69 83 a8 08 00 00  imul $0x3e8,0x8a8(%rbx),%rax
+  ffffffff8129d2dd: e8 03 00 00
+  $
+  $ addr2line -e vmlinux -f -C 0xffffffff8129d2d6
+  tpm1_get_timeouts
+  .../drivers/char/tpm/tpm1-cmd.c:452
+
+That shape is not rare: 433 `imul $imm,mem,%reg` instructions in this
+vmlinux:
+
+  $ objdump -d vmlinux | grep -E 'imul.*\$.*,.*\([^)]*\).*%' | wc -l
+
+The RIP-relative shape in hibernation_debug_sleep
+(.../kernel/power/hibernate.c:160) is pinned the same way.
+
+  $ tools/perf/perf test -v 'annotate instruction operand parsing'
+  FAILED $0x3e8,0x8a8(%rbx),%rax: source "$0x3e8" != "$0x3e8,0x8a8(%rbx)"
+  74.1: x86 mov_ops operand parsing: FAILED!
+  74.2: x86 mov_ops %gs segment operand: FAILED!
+
+Expected: source "$0x3e8,0x8a8(%rbx)", target "%rax". The pre-fix parser
+splits on the first separator, leaving the memory source in the target
+slot. 74.3 (the non-x86 gate case) passes there -- no re-split exists
+yet -- and fails if the re-split is ungated.
+
 Cc: Namhyung Kim <namhyung@kernel.org>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 ---
- tools/perf/ui/browsers/annotate-data.c | 2 ++
- 1 file changed, 2 insertions(+)
+ tools/perf/tests/Build            |   1 +
+ tools/perf/tests/annotate-parse.c | 292 ++++++++++++++++++++++++++++++
+ tools/perf/tests/builtin-test.c   |   1 +
+ tools/perf/tests/tests.h          |   1 +
+ 4 files changed, 295 insertions(+)
+ create mode 100644 tools/perf/tests/annotate-parse.c
 
-diff --git a/tools/perf/ui/browsers/annotate-data.c b/tools/perf/ui/browsers/annotate-data.c
-index e4047e97e8a943a4..fe4eb8c9b3734bbc 100644
---- a/tools/perf/ui/browsers/annotate-data.c
-+++ b/tools/perf/ui/browsers/annotate-data.c
-@@ -1,5 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <inttypes.h>
-+#include <stdio.h>
+diff --git a/tools/perf/tests/Build b/tools/perf/tests/Build
+index ce36ee23a5e9816d..ce66775ec853ca79 100644
+--- a/tools/perf/tests/Build
++++ b/tools/perf/tests/Build
+@@ -76,6 +76,7 @@ perf-test-y += hwmon_pmu.o
+ perf-test-y += tool_pmu.o
+ perf-test-y += subcmd-help.o
+ perf-test-y += kallsyms-split.o
++perf-test-y += annotate-parse.o
+ perf-test-y += namespaces.o
+ 
+ ifeq ($(SRCARCH),$(filter $(SRCARCH),x86 arm arm64 powerpc riscv))
+diff --git a/tools/perf/tests/annotate-parse.c b/tools/perf/tests/annotate-parse.c
+new file mode 100644
+index 0000000000000000..24b2be3087cac389
+--- /dev/null
++++ b/tools/perf/tests/annotate-parse.c
+@@ -0,0 +1,292 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Tests for the instruction operand parser behind 'perf annotate'.
++ */
++#include "tests.h"
++#include "util/annotate.h"
++#include "util/debug.h"
++#include "util/disasm.h"
++
++#include <elf.h>
++#include <linux/compiler.h>
++#include <linux/kernel.h>
++#include <linux/zalloc.h>
 +#include <stdlib.h>
- #include <string.h>
- #include <linux/zalloc.h>
- #include <sys/ttydefaults.h>
++#include <string.h>
++
++/* Just enough of an x86 arch for the parser: its e_machine and
++ * the objdump syntax chars.
++ */
++static struct arch arch_x86 = {
++	.name = "x86",
++	.id.e_machine = EM_X86_64,
++	.insn_suffix = "bwlq",
++	.objdump = {
++		.comment_char	= '#',
++		.register_char	= '%',
++		.memory_ref_char = '(',
++		.imm_char	= '$',
++	},
++};
++
++struct operand_case {
++	const char *raw;
++	const char *source;
++	const char *target;
++	bool source_multi_regs;
++	bool target_multi_regs;
++	const char *printed;
++};
++
++/* mov__scnprintf() renders source and target joined by a comma. */
++#define OPS(_raw, _source, _target, _src_multi, _tgt_multi)		\
++	{ .raw = _raw, .source = _source, .target = _target,		\
++	  .source_multi_regs = _src_multi,				\
++	  .target_multi_regs = _tgt_multi,				\
++	  .printed = "mov  " _source "," _target }
++
++#define OPS_P(_raw, _source, _target, _src_multi, _tgt_multi, _printed)	\
++	{ .raw = _raw, .source = _source, .target = _target,		\
++	  .source_multi_regs = _src_multi,				\
++	  .target_multi_regs = _tgt_multi,				\
++	  .printed = _printed }
++
++static const struct operand_case mov_ops_cases[] = {
++	/*
++	 * Verbatim three-operand shapes from vmlinux first: the test
++	 * aborts at the first failing case, so a pre-fix run prints the
++	 * kernel failure. tpm1_get_timeouts.cold (tpm1-cmd.c) and
++	 * hibernation_debug_sleep (hibernate.c, RIP-relative).
++	 */
++	OPS("$0x3e8,0x8a8(%rbx),%rax",	"$0x3e8,0x8a8(%rbx)",	"%rax",	false, false),
++	OPS_P("$0x3e8,0x2a7366e(%rip),%ebx # 83c889c0 <pm_test_delay>",
++	      "$0x3e8,0x2a7366e(%rip)", "%ebx", false, false,
++	      "mov  $0x3e8,pm_test_delay,%ebx"),
++	/* Two operands: split on the only separator. */
++	OPS("%rax,%rbx",		"%rax",		"%rbx",			false, false),
++	OPS("0x8(%rdx),%rax",		"0x8(%rdx)",	"%rax",			false, false),
++	OPS("%rax,0x8(%rdx)",		"%rax",		"0x8(%rdx)",		false, false),
++	/* SIB separators are not operand separators. */
++	OPS("0x8(%rax,%rcx,4),%rdx",	"0x8(%rax,%rcx,4)",	"%rdx",		true,  false),
++	OPS("%rdx,0x8(%rax,%rcx,4)",	"%rdx",		"0x8(%rax,%rcx,4)",	false, true),
++	/*
++	 * Three operands: the memory reference is a source even though it is
++	 * not the first operand, and stays in the source slot with the others.
++	 */
++	OPS("$0x3e8,0x8(%rdx),%rax",		"$0x3e8,0x8(%rdx)",	"%rax",	false, false),
++	OPS("$0x3e8,0x8(%rdx,%rcx,4),%rax",	"$0x3e8,0x8(%rdx,%rcx,4)", "%rax", true, false),
++	/*
++	 * A register operand after the memory reference is not part of its
++	 * addressing mode: multi_regs counts only the regs inside the parens.
++	 */
++	OPS("0x8(%rdx),%xmm1,%xmm0",	"0x8(%rdx),%xmm1",	"%xmm0",	false, false),
++	/* The symbol replaces only the RIP-relative operand. */
++	OPS_P("0x1234(%rip),%xmm1,%xmm0 # 405000 <foo>",
++	      "0x1234(%rip),%xmm1", "%xmm0", false, false,
++	      "mov  foo,%xmm1,%xmm0"),
++	OPS_P("$0x3e8,0x1234(%rip),%rax # 405000 <foo>",
++	      "$0x3e8,0x1234(%rip)", "%rax", false, false,
++	      "mov  $0x3e8,foo,%rax"),
++	/*
++	 * No memory reference, so multi_regs stays false even though the
++	 * re-split left a comma here.
++	 */
++	OPS("$0x3e8,%rdx,%rax",		"$0x3e8,%rdx",	"%rax",			false, false),
++	OPS("%ymm1,%ymm2,%ymm3",	"%ymm1,%ymm2",	"%ymm3",		false, false),
++	/* Here the memory operand really is the destination: stays a store. */
++	OPS("$0x4,%rax,0x8(%rbx)",	"$0x4,%rax",	"0x8(%rbx)",		false, false),
++	/*
++	 * GNU objdump and llvm-objdump differ on the space after the comma,
++	 * both spellings parse the same.
++	 */
++	OPS("$0x3e8, 0x8(%rdx), %rax",	"$0x3e8,0x8(%rdx)",	"%rax",		false, false),
++	OPS("0x8(%rdx), %rax",		"0x8(%rdx)",		"%rax",		false, false),
++};
++
++static int test__mov_ops_parse(struct test_suite *t __maybe_unused, int subtest __maybe_unused)
++{
++	for (size_t i = 0; i < ARRAY_SIZE(mov_ops_cases); i++) {
++		const struct operand_case *c = &mov_ops_cases[i];
++		struct ins_operands ops = { .raw = strdup(c->raw) };
++		int err;
++
++		TEST_ASSERT_VAL("out of memory", ops.raw != NULL);
++
++		err = mov_ops.parse(&arch_x86, &ops, NULL, NULL);
++
++		if (err == 0 && (!ops.source.raw || !ops.target.raw)) {
++			pr_debug("FAILED %s: unparsed operand\n", c->raw);
++			err = -1;
++		}
++
++		if (err == 0 && strcmp(ops.source.raw, c->source)) {
++			pr_debug("FAILED %s: source \"%s\" != \"%s\"\n",
++				 c->raw, ops.source.raw, c->source);
++			err = -1;
++		}
++
++		if (err == 0 && strcmp(ops.target.raw, c->target)) {
++			pr_debug("FAILED %s: target \"%s\" != \"%s\"\n",
++				 c->raw, ops.target.raw, c->target);
++			err = -1;
++		}
++
++		if (err == 0 && ops.source.multi_regs != c->source_multi_regs) {
++			pr_debug("FAILED %s: source multi_regs %d != %d\n",
++				 c->raw, ops.source.multi_regs, c->source_multi_regs);
++			err = -1;
++		}
++
++		if (err == 0 && ops.target.multi_regs != c->target_multi_regs) {
++			pr_debug("FAILED %s: target multi_regs %d != %d\n",
++				 c->raw, ops.target.multi_regs, c->target_multi_regs);
++			err = -1;
++		}
++
++		/* Printing must not depend on where the operand list was split. */
++		if (err == 0) {
++			char bf[256];
++			struct ins ins = { .name = "mov" };
++
++			mov__scnprintf(&ins, bf, sizeof(bf), &ops, 4);
++
++			if (strcmp(bf, c->printed)) {
++				pr_debug("FAILED %s: printed \"%s\" != \"%s\"\n",
++					 c->raw, bf, c->printed);
++				err = -1;
++			}
++		}
++
++		zfree(&ops.source.raw);
++		zfree(&ops.source.name);
++		zfree(&ops.target.raw);
++		zfree(&ops.target.name);
++		free(ops.raw);
++
++		TEST_ASSERT_VAL("wrong operand split", err == 0);
++	}
++
++	/* Unbalanced parens must fail the parse, not crash it. */
++	{
++		struct ins_operands ops = { .raw = strdup("((a),b,c") };
++		int err;
++
++		TEST_ASSERT_VAL("out of memory", ops.raw != NULL);
++		err = mov_ops.parse(&arch_x86, &ops, NULL, NULL);
++		zfree(&ops.source.raw);
++		zfree(&ops.source.name);
++		zfree(&ops.target.raw);
++		zfree(&ops.target.name);
++		free(ops.raw);
++		TEST_ASSERT_VAL("unbalanced parens must not crash", err != 0);
++	}
++
++	return 0;
++}
++
++/*
++ * A %gs: per-CPU operand that is not the first source operand must still
++ * be located as a segment access, as it was when the re-split put it in
++ * the target slot.
++ */
++static int test__mov_ops_gs_segment(struct test_suite *t __maybe_unused, int subtest __maybe_unused)
++{
++	struct e_machine_and_e_flags id = { .e_machine = EM_X86_64 };
++	const struct arch *arch = arch__new_x86(&id, NULL);
++	struct disasm_line dl;
++	struct annotated_insn_loc loc;
++	struct annotated_op_loc *src;
++	int err;
++
++	memset(&dl, 0, sizeof(dl));
++	dl.ins.name = "imul";
++	dl.ins.ops = &mov_ops;
++	dl.ops.raw = strdup("$0x3e8,%gs:0x1234,%rax");
++
++	/*
++	 * Setup failures must not return early: TEST_ASSERT_VAL() would
++	 * bypass the free((void *)arch) cleanup below.
++	 */
++	err = arch != NULL && arch->extract_op_location != NULL &&
++	      dl.ops.raw != NULL ? 0 : -1;
++	if (err == 0) {
++		err = mov_ops.parse(arch, &dl.ops, NULL, NULL);
++		if (err == 0)
++			err = annotate_get_insn_location(arch, &dl, &loc);
++	} else {
++		pr_debug("FAILED no x86 arch, extract_op_location or out of memory\n");
++	}
++
++	/* arch__new_x86() with cpuid == NULL allocates only the struct. */
++	free((void *)arch);
++
++	src = &loc.ops[INSN_OP_SOURCE];
++	if (err == 0 && (src->segment != INSN_SEG_X86_GS ||
++			 src->offset != 0x1234 || !src->imm)) {
++		pr_debug("FAILED %%gs segment: segment %d offset %#x imm %d\n",
++			 src->segment, src->offset, src->imm);
++		err = -1;
++	}
++
++	zfree(&dl.ops.source.raw);
++	zfree(&dl.ops.source.name);
++	zfree(&dl.ops.target.raw);
++	zfree(&dl.ops.target.name);
++	free(dl.ops.raw);
++
++	TEST_ASSERT_VAL("wrong %gs segment location", err == 0);
++	return 0;
++}
++
++/*
++ * The three-operand re-split is x86-only: a non-x86 arch sharing
++ * mov_ops (alpha/sparc) keeps the plain two-operand split. Give
++ * the stub the x86 syntax chars under a sparc name so the test
++ * pins the arch gate, not just the syntax chars.
++ */
++static struct arch arch_nonx86 = {
++	.name = "sparc",
++	.id.e_machine = EM_SPARCV9,
++	.objdump = {
++		.comment_char	= '#',
++		.register_char	= '%',
++		.memory_ref_char = '(',
++		.imm_char	= '$',
++	},
++};
++
++static int test__mov_ops_no_resplit_non_x86(struct test_suite *t __maybe_unused,
++					    int subtest __maybe_unused)
++{
++	struct ins_operands ops = { .raw = strdup("$0x3e8,0x8(%rdx),%rax") };
++	int err;
++
++	TEST_ASSERT_VAL("out of memory", ops.raw != NULL);
++	err = mov_ops.parse(&arch_nonx86, &ops, NULL, NULL);
++	if (err == 0 && (strcmp(ops.source.raw, "$0x3e8") ||
++			 strcmp(ops.target.raw, "0x8(%rdx),%rax"))) {
++		pr_debug("FAILED non-x86 re-split: source \"%s\" target \"%s\"\n",
++			 ops.source.raw, ops.target.raw);
++		err = -1;
++	}
++	zfree(&ops.source.raw);
++	zfree(&ops.source.name);
++	zfree(&ops.target.raw);
++	zfree(&ops.target.name);
++	free(ops.raw);
++
++	TEST_ASSERT_VAL("non-x86 arch must not re-split", err == 0);
++	return 0;
++}
++
++static struct test_case tests__annotate_parse[] = {
++	TEST_CASE("x86 mov_ops operand parsing", mov_ops_parse),
++	TEST_CASE("x86 mov_ops %gs segment operand", mov_ops_gs_segment),
++	TEST_CASE("non-x86 mov_ops keeps two-operand split", mov_ops_no_resplit_non_x86),
++	{ .name = NULL, }
++};
++
++struct test_suite suite__annotate_parse = {
++	.desc = "annotate instruction operand parsing",
++	.test_cases = tests__annotate_parse,
++};
+diff --git a/tools/perf/tests/builtin-test.c b/tools/perf/tests/builtin-test.c
+index 26e608167d9f468f..e468393d10543859 100644
+--- a/tools/perf/tests/builtin-test.c
++++ b/tools/perf/tests/builtin-test.c
+@@ -192,6 +192,7 @@ static struct test_suite *generic_tests[] = {
+ 	&suite__symbols,
+ 	&suite__symbol_lazy,
+ 	&suite__util,
++	&suite__annotate_parse,
+ 	&suite__subcmd_help,
+ 	&suite__kallsyms_split,
+ 	&suite__namespaces,
+diff --git a/tools/perf/tests/tests.h b/tools/perf/tests/tests.h
+index 1cef7de18183cf45..b3583218d8c533ca 100644
+--- a/tools/perf/tests/tests.h
++++ b/tools/perf/tests/tests.h
+@@ -204,6 +204,7 @@ DECLARE_SUITE(hybrid_merge);
+ DECLARE_SUITE(symbols);
+ DECLARE_SUITE(symbol_lazy);
+ DECLARE_SUITE(util);
++DECLARE_SUITE(annotate_parse);
+ DECLARE_SUITE(uncore_event_sorting);
+ DECLARE_SUITE(subcmd_help);
+ DECLARE_SUITE(kallsyms_split);
 -- 
 2.56.1
 
