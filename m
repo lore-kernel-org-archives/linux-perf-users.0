@@ -1,102 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797396398;
-	b=b15Aa8pNrcMMqoS9PPSNLqc1VJBbe4u5Mtjp5AX+NPSQCuwb2CwNN0JBflIDRnYQA7nG
-	 4kNGqvNXczHHqOuP7uVEO6Plou9+e9C5ubAiY2Yulo2VHmKaeevWYGVOO0/fJ5or/qvNB
-	 7F+LmyWH3K1O1PFBpq28i0zDwMONdsCWEiEb5u7psNaabkqDpMpS1cLQeMlpEMOG8kMS1
-	 BpYR5A0VBbuedThv0vtAaWzy4TGXCyHsbxatcXuTx29U9C2n32Ut3Zo+x/xbeLT+RWXlm
-	 Qn+K75SEwqgGl9NfAlN/EklmAFIevjyVxrnZjMbvIIG2j8QM6yU4v/XwhAc1fu9s7cg==
+	t=1797397034;
+	b=xdASJMLK729J8bYZCaFCYJ2GYgtB+KMfaUVVvazG9LtHDd3spd8/gK9bGFNLAvDuyYli
+	 5Bqo9j9aCtXke8nhCZNrHBybY4qNLxBZl/PBsWwPlm3eFyboBrXfBTK2gWWefe8PVDxM1
+	 dzR8aF4XUdgvbw7KRxapAd5QWbBoL6qY4iaonMf1UDiZGqiTQs+6XATalnpw643Wcqa17
+	 N41UBs0HEF+1pMzyVrMu3QCABMiy8v8yByM0CTOylthWT6xtQDegE0thc+frJ9Kq9cVlD
+	 TuLr8MhSO6y1rHq39fTjnClGY8A/H6OSRQluu4hWpBsGkNGNdflPWXC9dWLVBBGxulw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797396398;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZaY8mXTPDEoAqRtsC6N8ORJwTojK+/jq4ejBb2WvEmY=;
-	b=ZifYhVHyQQY23+ziLe1X0BoCn8d3Y4/BXhUb0asvJYurHqVoTyes3QtpNRz7zhG03ja2
-	 maJB9tP5ro+iU+gcXOzXCN2LZ7+h5vZoSt6lBuJ3Jf/LKqWPm1Ex5BPnDqCKF02Iy514n
-	 FFUxllFtFGegFZnxjkuHiVlaumptsAIay/hk1zVldyfnbgo8oRxE7fJ3g2x/12wGeB0f2
-	 18Tv1IC3J+nqvE+yAIUAhNoDTbxdEOyq/Hi+bnrBeIsSzMD76ppU1XRS0H/kwDRMhVCsm
-	 l8HYjL1PzhcEczqMPp4syTEIiECyHWutA9Ns+gcwTAYbFf4y7Hv/TJsr+qTtwGtLRvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797397034;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=K2RUNOqlC9EPfcFfWtwMZJ4avdRq1z6ZjLmdIhgmrNk=;
+	b=0vpfkeLZq1/1tL0B/mf6s4x3jRN6k4/yinvEOlju7wBDO4+6erUun914lfKLXDTsihIf
+	 4XCGXAQzGSx9UDdfxuzZ9aTXd7wVTU4x1uycZMWrjO6xBYjThjU+rFXYxbc5aLl/M3+vm
+	 F1ihpy1j8VAco3TL+lzO0Yu5iC1R7ubpsCb/+hiYgeSfFR8aMgUP4GpCx1uJyfBZ0Rez0
+	 iWbqnllKWiEzHXDWRWyyPsJQI236NZch/n0MdcDJzIk/B1aP0mYDOfMJHrpq7/HkAOdY0
+	 dzSn9Hdsa4hST0B4hmgMeiE59slnUtUqUHQyk/YHxe6qiN9LxnecVaH7jb3qvPttlcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uwem9gzM;
-	arc=none smtp.remote-ip=74.125.224.44
-Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UTTwd+dg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D84606A31D
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 04:46:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1D84606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FAE606A31D
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 04:57:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uwem9gzM
-Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67db763cec7so1365432d50.1
-        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 20:46:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797396397; x=1798001197; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZaY8mXTPDEoAqRtsC6N8ORJwTojK+/jq4ejBb2WvEmY=;
-        b=Uwem9gzM4g2o74MXsE6/bdfdB2ZErleBJoD+O43OagDoa+Sc7maADCDocoADOWrBXc
-         p0D1Sxro2v1UTmyAJs20mcJU3CL4S0UcyDrFOHUXLMhPcJL8m2cgstQfO3zQfn1fq8mv
-         d+M22ohvsuyERfQL++LAEBPGaHVf91lVjo13AYCcizE+VALrGu1Ztg8BwIJegHYqpdIY
-         HaBH/tGCB+5G11FeUyy/zXrT6FmH+FDS+jwAeG9BdT15hHRUK5AfLMov9um6Je1/mwHb
-         gni5BvD5y+QOPw9EpcnjszgMv0mGfXm/m30ynpoG9349mT2wIpZAnmGBDLJEj0ubfYD9
-         nD2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797396397; x=1798001197;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZaY8mXTPDEoAqRtsC6N8ORJwTojK+/jq4ejBb2WvEmY=;
-        b=oUpbvMpCD7iGlBtRkGw9PL3Cu1hLHrZaCzH+A1XT5zUJhe380yEI4FK0wjunjuGvDA
-         Q7XryGyvBlfrPVGVcRosbAs+RBs/Pfh9+k9S6vL3hpHrhbfYNn2s3q6JREubh1S9wafv
-         855L7fh3UfZ9wjnEAh59Sc+ShcQ7/w5ckDuc3d6rWx0GZYEDtI7Edq8cvbgNMEBavont
-         4OuV9+VdlItgRDLvcreASHh4hqNZ8u3Bh38ntjuxvecTfSKvFJe0k/xIpRe78u4Th57z
-         TiUrn3wlr1nvIq3v0h/Kc6OxyTl7Nyf6ntkZttxUBHyMpFKeFDvEPeMYKy2KbZy7Aj49
-         FfTQ==
-X-Forwarded-Encrypted: i=1; AL+hErEPxAgh0M+rWr/tffjoiF/7mrANlfLhyztTGffRqeZkFeZ7VmhI3KMEKsN3jDTFIKuK2ml7xWRPT115tQZUpvWa@vger.kernel.org
-X-Gm-Message-State: AB4q+uH/cBUp+1pkUuLjBa/qNvSir2oH2dh7lGShJWhLNEGaYbGRSS21
-	dS15Nd9l4bx2kQBIKiilVCluhGu0vHyPUFPkmMYiJiW8/stU6NVaeLI/
-X-Gm-Gg: AZFdTZf5We1cnfiYdpi7DKlvbfzmmiMapnNF0LpeUkhoY3TIteUbURrDQghEQNsYf3z
-	XBqxQFh1ngXcm3/kwehoOkLymvvIwKHEenVf+Ohntmrgn0sE8L66LMhjW48n3AkJMDLOZa3Qmra
-	L7HLXlFoihwww74mj25wlaYuxhZbTyK7a8XBQokpO01c82sz7VItESw+OZEUdrYJbWibs1LHXFt
-	yqdJsuQ6nUzwOV/ArqQkwU4SFyhWPNDRhb/YLdrOF8vuz+QoIxhHIErxiRWtSRvFXAnspyTcZtO
-	d7xbAhemFA10/yEQ4aDzrYl+vWbQAK8HFffauHd3LgCCGxfYW++LDhvvNA1jcN2H5s+679BE/Vc
-	KaK1lGb3UZf5UtuYn2zWVQasYAxDo4frVADYM9uZpOYj1a5vvLRKV3Et5dmNkWTLxsZCzDkey2v
-	PQZmuV2ZN1PQh62ZsoB3QaWepNuWuXLcugFhCTM0gnQwnGUey+qEKv4k8fRyFkBPZUMaToqy4xU
-	V5YMElUeLSTH5ynDXeZK2ItEdlteS7fZcr1SCW/K0WiDBZu6Ua5dn0MzA+BTZke2nVE1CyNjJGk
-	ED/9dv+j5ISfm0KfXeMem8mWjWplJKXGJsY5PNnmJ8JCPq2YHghxiJwocHVuj/jl0Kd6hirIOiu
-	9y03D7yB1dygk5CW7AF0vNHSGFp6gMaqhz9plZ3kZX73Gq0GXdiDkw45Zp0tZyEEw
-X-Received: by 2002:a05:690e:43d7:b0:67c:54a6:90cb with SMTP id 956f58d0204a3-680a44562dbmr308661d50.73.1797396396690;
-        Tue, 15 Dec 2026 20:46:36 -0800 (PST)
-Received: from codey.elf-ladon.ts.net ([2600:1700:22f5:3930::a])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-680aa6071e2sm157184d50.14.2026.12.15.20.46.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 20:46:36 -0800 (PST)
-From: Lalit Maganti <lalitmaganti@gmail.com>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-Cc: Ian Rogers <irogers@google.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Samuel Wu <wusamuel@google.com>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Lalit Maganti <lalitmaganti@gmail.com>
-Subject: [PATCH v3 0/4] perf python: Add a script to open profiles in the Perfetto UI
-Date: Wed, 16 Dec 2026 04:46:28 +0000
-Message-ID: <20261216044632.519985-1-lalitmaganti@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UTTwd+dg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59BE61F0156C;
+	Wed, 16 Dec 2026 04:57:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797397034;
+	bh=K2RUNOqlC9EPfcFfWtwMZJ4avdRq1z6ZjLmdIhgmrNk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UTTwd+dgj3pfCLF1cQ+I/0N2p8/wfmr+WN605OIWWo1BB+aqBfytwDYy7N+P3/5qZ
+	 ID8JcDBbZXYByqHkgBBRigybEGZStntEK6xqM8T1L8kqh74kf9kRReG58Ejdc3BX+d
+	 wYNFVAMGj5y+hoMH+HGUA3e8K9ys186IKeQZUa6rWf11GYN/sONAL34azIOM5F58q5
+	 n5Kbkr0QTiAUtGROr5SMPJh6B64IyJ17arWsr06y5J03JGwRpo3iFicImPRVUmfJeW
+	 sAkjN4SMg5xyNiEj1fPWV1U/KHZ9LiHubIDjqAh0SKk70IHMvfrC2Y1VY2kB67IB1C
+	 v93N6zPhaSMbg==
+Message-ID: <sashiko-outbox-272115@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 4/4] perf python: Compress the traces of the perfetto
+ script
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lalit Maganti" <lalitmaganti@gmail.com>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261216044632.519985-5-lalitmaganti@gmail.com>
+References: <20261216044632.519985-1-lalitmaganti@gmail.com>
+ <20261216044632.519985-5-lalitmaganti@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -106,88 +61,126 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 04:57:14 +0000
 
-This series adds a perf script that converts the samples in a perf.data
-file to a Perfetto trace and opens it in the Perfetto UI
-(https://ui.perfetto.dev):
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] perf python: mypy rejects TemporaryFile() passed to convert()
+  BufferedIOBase
+- [Low] perf python: convert() leaves compressor unclosed on
+  input/session error
+--
 
-  $ perf record -g -- ./workload
-  $ perf script perfetto
+commit 384286541f1f848aec9f1f61a6e9ba00e1f66961
+Author: Lalit Maganti <lalitmaganti@gmail.com>
 
-Unlike a flame graph, the trace keeps the time of every sample, so you
-can see what each thread was running over time, get a flame graph for
-any time range, thread or process, and query the samples with SQL.
+perf python: Compress the traces of the perfetto script
 
-The samples are written as Perfetto StackSample packets [1]. The few
-protobuf messages needed are encoded by hand, so the script only needs
-the Python standard library.
+This commit adds zstd and gzip compression support to perfetto.py via a
+-c/--compression option (defaulting to auto), appends a matching extension
+to the default output file name, and extends script_perfetto.sh to test
+each supported compression mode.
 
- - Patches 1 and 2 add what the script needs from the perf module:
-   whether a frame is in the kernel, and the clock from perf record -k.
- - Patch 3 adds the script and a shell test.
- - Patch 4 compresses the trace (zstd, or gzip on Python < 3.14), which
-   makes it 3-4x smaller.
+> diff --git a/tools/perf/python/perfetto.py b/tools/perf/python/perfetto.py
+> index a955213b6f162..12ef67db8e12f 100755
+> --- a/tools/perf/python/perfetto.py
+> +++ b/tools/perf/python/perfetto.py
 
-I compared the output with perf report and perf script --no-inline
-(the perf module doesn't expand inlined frames). The samples, their
-periods and their callchains match for:
- - cpu-clock, cycles and {cycles,instructions} groups
- - recordings with and without callchains
- - perf record -k CLOCK_MONOTONIC and CLOCK_BOOTTIME
- - pipe mode (perf record -o - | perf script perfetto -i -)
- - system-wide recordings
- - --call-graph dwarf recordings, with and without pipe mode
-v1 was tested on x86 and arm64, v2 and v3 again on x86.
+[ ... ]
 
-Changes in v3, all from sashiko's review of v2:
- - Convert to a temporary file and only write the output once that has
-   succeeded. A failed conversion no longer deletes an existing file, and
-   a recording without samples leaves no empty file behind.
- - Serve the trace at a random path, as gecko.py does, and stream it
-   instead of reading it into memory
- - Update the process and thread names on every sample, so a process
-   that renames itself or a reused pid gets the latest name
- - Print an error instead of a traceback when port 9001 is in use or on
-   Ctrl-C
- - Build the process tree in a bytearray
- - Test: check that the trace has the compression asked for, and
-   decompress it to a file instead of piping it into grep -q, which can
-   make Python fail with BrokenPipeError
- - Rebase on perf-tools-next, which now has the DWARF fix
+> @@ -527,10 +549,24 @@ class PerfettoWriter:
+>                             varint_field(TracePacketField.TIMESTAMP_CLOCK=
+_ID, clock))
+> =20
+> =20
+> -def convert(input_path: str, out: BinaryIO) -> Tuple[int, int]:
+> -    """Converts a perf.data file to a Perfetto trace written to out.
+> +def open_output(raw: io.BufferedIOBase, compression: str) -> io.Buffered=
+IOBase:
+> +    """Returns a file that compresses what is written to it into raw."""
+> +    if compression =3D=3D 'zstd':
+> +        assert ZSTD is not None
+> +        out: io.BufferedIOBase =3D ZSTD.ZstdFile(raw, mode=3D'wb', level=
+=3DZSTD_LEVEL)
+> +        return out
+> +    if compression =3D=3D 'gzip':
+> +        # No file name or time in the header, so the output is reproduci=
+ble.
+> +        return gzip.GzipFile(filename=3D'', mode=3D'wb', fileobj=3Draw,
+> +                             compresslevel=3DGZIP_LEVEL, mtime=3D0)
+> +    return raw
+> +
+> +
+> +def convert(input_path: str, raw: io.BufferedIOBase, compression: str) -=
+> Tuple[int, int]:
+> +    """Converts a perf.data file to a Perfetto trace written to raw.
+> =20
+>      Returns the number of samples written and the number skipped."""
+> +    out =3D open_output(raw, compression)
+>      writer =3D PerfettoWriter(out)
+>      session =3D perf.session(perf.data(input_path), sample=3Dwriter.proc=
+ess_sample)
+>      writer.session =3D session
+> @@ -540,6 +576,9 @@ def convert(input_path: str, out: BinaryIO) -> Tuple[=
+int, int]:
+>      finally:
+>          # Break the reference cycle through the bound method callback.
+>          writer.session =3D None
+> +        if out is not raw:
+> +            # Flushes the compressor, without closing raw.
+> +            out.close()
+>      return writer.nr_samples, writer.nr_skipped
 
-Ian: I kept encoding the protobuf messages by hand so that the script,
-like the other scripts in tools/perf/python, only needs the Python
-standard library. It only writes a handful of message types.
+[Severity: Low]
+Can convert() leave the compressor wrapper unclosed when perf.data() or
+perf.session() raises?
 
-Changes in v2:
- - Rename the new callchain_node attribute to is_kernel (Namhyung)
- - Treat a pid or tid of -1 as missing: the perf module reports them as
-   signed, so the 0xffffffff check never matched (sashiko)
- - Drop the Assisted-by tags (Namhyung)
- - Rebase on perf-tools-next
+open_output() runs before perf.session(perf.data(input_path), ...) and
+outside the try/finally block, so an exception there skips out.close().
 
-v2: https://lore.kernel.org/linux-perf-users/20261207161601.1483420-1-lalitmaganti@gmail.com/
-v1: https://lore.kernel.org/linux-perf-users/20261115003916.1873857-1-lalitmaganti@gmail.com/
+If an exception not caught inside main()'s with block propagates (such as
+RuntimeError from an already-active perf.session), tmp closes before the
+traceback releases convert()'s frame.  IOBase.__del__() then tries to flush
+out into the closed tmp stream and raises an ignored ValueError.
 
-[1] https://github.com/google/perfetto/blob/main/protos/perfetto/trace/profiling/stack_sample.proto
+Creating perf.data() and perf.session() before open_output(), or starting
+the try/finally block right after open_output(), would ensure out is always
+closed before raw.
 
-Lalit Maganti (4):
-  perf python: Add is_kernel attribute to callchain_node
-  perf python: Add clockid attribute to session
-  perf python: Add perfetto script to open profiles in the Perfetto UI
-  perf python: Compress the traces of the perfetto script
+[ ... ]
 
- tools/perf/python/perf.pyi                |   2 +
- tools/perf/python/perfetto.py             | 699 ++++++++++++++++++++++
- tools/perf/tests/shell/script_perfetto.sh | 116 ++++
- tools/perf/util/python.c                  |  17 +
- 4 files changed, 834 insertions(+)
- create mode 100755 tools/perf/python/perfetto.py
- create mode 100755 tools/perf/tests/shell/script_perfetto.sh
+>      # Convert to a temporary file, so that the output is only written on=
+ce the
+>      # conversion has succeeded.
+>      with tempfile.TemporaryFile() as tmp:
+>          try:
+> -            nr_samples, nr_skipped =3D convert(args.input, tmp)
+> +            nr_samples, nr_skipped =3D convert(args.input, tmp, compress=
+ion)
+>          except (OSError, TypeError, ValueError) as err:
+>              # The perf module reports events it cannot handle as TypeErr=
+or or ValueError.
+>              print(f'Failed to convert {args.input}: {err}', file=3Dsys.s=
+tderr)
 
+[Severity: Medium]
+Does narrowing convert()'s raw parameter to io.BufferedIOBase break mypy
+builds on older typeshed stubs?
 
-base-commit: 8b2841121e9c8b4a69d4e2c2527a287c95ee7453
--- 
-2.56.1
+In typeshed shipped with older mypy releases (such as mypy 1.0 on Debian 12
+and mypy 1.9 on Ubuntu 24.04), tempfile.TemporaryFile() in binary mode is
+typed as returning typing.IO[bytes], which is not a subtype of
+io.BufferedIOBase.
 
+Because tools/perf/Makefile.perf runs mypy by default whenever mypy is
+installed and tools/perf/Build fails the build on any type error in
+tools/perf/python/*.py, this causes an arg-type build failure on those
+systems.
+
+Typing the stream as Union[IO[bytes], io.BufferedIOBase] or a minimal
+typing.Protocol with write() and close() would type-check on both older and
+newer typeshed versions.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216044632.5199=
+85-1-lalitmaganti@gmail.com?part=3D4
