@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444424;
-	b=LSvn/YoCfP8iJnk00BA50UigtmJiuTiIUet2vdVI8XvCrPvQNdkvUWSaruNzxL2KHKIZ
-	 pE99aKBOVOKS36WfnGMvCI60jpzZuHN5Zlu+Xozio6CwMzcQFSqPpYFE60H6wgr/b1YRc
-	 tzG72bmFQ/JAaAEtYU9a1pTgCShPT+Yx8uVu9HXmMs97SImV3cWnmBvmD7zP4ec0cAAXB
-	 6vX71hE5+mpNoCO7sdK32CMudRz45mkoAjuho7D/6mTfeaqBg9FktC+ri6ufNcYV667s7
-	 RHkdZkgVqO7Zt3ka61RYGGf1GMDsXb7y7bh2o9ZQQAOxSGZKaU75NwJ7fMEKNrlvgFg==
+	t=1797444450;
+	b=wsS/EAxPkWMaYpzEwLDXwJesRHUNFqOYTQRzRZ8/PDWfKqqCK91EkH/qiKP+DH5Anqc0
+	 Nw3wgfY73jlui0TP/Thh1kWdp0gP9pzvEuOJLbOXnIONCn9ow7R+/KcEk0F/3ZeWxBfj0
+	 mKos6WvHey+oXtWJOunaUJRasOxk76OZZ/fySEoidXqYVNnp31pcJFysr3IAiuUmFIiSg
+	 c42ckjQKEabyepOGgE9qBb+M3FZJukAM4h9yEdXvlBobtT3t62c5XGpHjwht4sLwqLNqK
+	 d+xspa6eEwDUQiFJQz3Tis575xqJ3pRTd7zxZCSGMb8J4F0p6d3oyvMhvskhNJUsEuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444450;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=MOdTBS34gJXq0uS6t43Rm48Oeaa0r4OdwK7o8DK+NEc=;
-	b=v5rJx317raeXfmeZGHYwQMJgVZ0/xjXe7qP0W2FnZV6JA+14tc0qVj8uBb25Ojfh2GvP
-	 zTebUJUeqJ5jUXyKSYeQvESKDw9GKcx9hdgkBL6VF2juqLuwTiaCqJaUP9KEfnLWm298m
-	 zH5RD//Lt3j+zQCcDKvX2R0g7j/9yZ4y/rExtbw35Ud2KdXlsGr5h6PpJo0Ydqj38sVmK
-	 vvcy4HQwM3bHAp23mp/CH1+zxBLb29pdabJzjA5Vx9OO7Um28ZycNnlTkSJQhAoLPUG9O
-	 7yKP83BxpfRNpcGzzTUoejpAyQXP04yEtWa/Fe95xrvHsErhWkI4E2KCyohPRqMliUA==
+	bh=ZhXt0TNbeVo6S5/EnZzGWUuomOyfvQLWlAefHPMmCO0=;
+	b=Ny22maVbqPt8p4VdKjErIdKKPrO7KwZZqbIwkKN/Tw+a+gV1uSvbuIBjgF3Q96In/cCl
+	 lBF/BMX85kEYBJJRL6H1ercfRsXvWY9iO4nF+Uik5pteiGjMeTwW/6JRPT86kEP2Kjf5I
+	 KeTsb100zrTauvJQ9IyeiPn/oaEFlqCYgiXUXnyeVyHvbRXoFQYlSkuQn4RK8f5UYDXfP
+	 k5GTX89as9robuan3/63NwVD9Se+wNVUU791AQQ2qwAM5qYaiIjNlIYAy/Aou+nJd8wpY
+	 MaUFig/FIjZlRneA82SnnLSceHr9MEx89FQRunq1Muo4oaWTm0hxQPnpTUr799Yfs3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ldRzKdQ8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNk1F6r3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33DDE606A332
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 18:07:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DFF6606A32C
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 18:07:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ldRzKdQ8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AC131F00936;
-	Wed, 16 Dec 2026 18:07:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNk1F6r3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C561F1F00936;
+	Wed, 16 Dec 2026 18:07:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797444423;
-	bh=MOdTBS34gJXq0uS6t43Rm48Oeaa0r4OdwK7o8DK+NEc=;
+	s=k20260515; t=1797444449;
+	bh=ZhXt0TNbeVo6S5/EnZzGWUuomOyfvQLWlAefHPMmCO0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ldRzKdQ8aDCLNOJQhwPMQteei6hLIN4iLWwmYcfcC9ciuxYxRT/LQ2Ucnyy3tCnkW
-	 yryMvJWowLVeBbzBR7fk8cog2klqpmPEFs18V6ax7TUF7n4qumE51Ea6dghYw0H97D
-	 +6QFH2+D6hSY6um3Z75L8b+PqfgBG3diqFeQ0li9b3I46NxMwxYzFBvMW0LQyiCWvW
-	 2O6+DRAeVHJudt/ArH7L5Y4Yr5bUT3UindttHGF5Md246py7474MsfG0+6tVBVcY2s
-	 peQzfgw1F7cswRP0vKyB69eOu2PmTMgXhVxAIAeqKIEp7IN2Pv5+Tu/JhWUK1+j3vi
-	 9l7vomnqjEAjg==
-Message-ID: <sashiko-outbox-273636@kernel.org>
+	b=cNk1F6r3mCNLTyicRQ1em32QL8q4oCtcSmE36v4rM4mVYdnGp9MTTtdryz127UdvH
+	 vU7q1t7VunpAdhw8W/pooP//U99Fvlt2sGY5gkFJPScG24F5qRF8NNDkPeNYp/I50c
+	 cLzB/U/tzILz3BeQ5XoTwDon8dSeb9ELYfs7CN7eWlb+C8nMxGLey+qRqvnn2HElwY
+	 TsDTOTRKI14qykeqObvZaSYpJgtat7Z8gGjukZt5JN3xQeqdqhN9TYNYzwmYWgTX0s
+	 YRipy31EUzqlDcgpox6zhD2dAm0r2eb/bJgHzzkJ9IUvZMUaLcgQu+hlXhQ6F3jUvK
+	 iG+ZsuOEayWkg==
+Message-ID: <sashiko-outbox-273638@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH V2 06/14] perf/x86/intel/pt: Fix throttle NMI racing
- with event start and stop
+Subject: Re: [PATCH V2 04/14] perf/x86/intel/pt: Do not enable tracing for a
+ stopped event
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Adrian Hunter" <adrian.hunter@intel.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261216173958.102826-7-adrian.hunter@intel.com>
+In-Reply-To: <20261216173958.102826-5-adrian.hunter@intel.com>
 References: <20261216173958.102826-1-adrian.hunter@intel.com>
- <20261216173958.102826-7-adrian.hunter@intel.com>
+ <20261216173958.102826-5-adrian.hunter@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,109 +61,73 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 18:07:03 +0000
+Date: Wed, 16 Dec 2026 18:07:29 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] perf/x86/intel/pt: pt_event_start() drops ToPA PMIs on
-  already-running event
-- [Medium] perf/x86/intel/pt: pt_event_start() leaves
-  pause/resume_allowed set across start
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] perf/x86/intel/pt: pt_config_start() rollback leaves
+  RTIT_STATUS sticky bits
 --
 
-commit 801351e2887b205d038f4a00a05d0403ad85eae1
+commit 361b36cae3d44cd42a1333467bd8526e5adf940f
 Author: Adrian Hunter <adrian.hunter@intel.com>
 
-perf/x86/intel/pt: Fix throttle NMI racing with event start and stop
+perf/x86/intel/pt: Do not enable tracing for a stopped event
 
-This commit clears pt->handle_nmi at the start of pt_event_start() and
-makes pt_event_stop() return early on a throttle without PERF_EF_UPDATE
-when pt->handle_nmi is clear, so a throttle NMI cannot race with an
-in-progress start or stop.
+This commit checks in pt_config_start() whether an NMI stopped the event
+before tracing was enabled, disables tracing again and invalidates the
+cached output MSRs if so, and marks the event stopped when
+pt_buffer_reset_markers() fails in intel_pt_interrupt().
 
 > diff --git a/arch/x86/events/intel/pt.c b/arch/x86/events/intel/pt.c
-> index a2386f62fabca..9ec21b4cf2c30 100644
+> index 331d8ee12295d..51b96af3b52ac 100644
 > --- a/arch/x86/events/intel/pt.c
 > +++ b/arch/x86/events/intel/pt.c
-> @@ -1670,11 +1670,21 @@ static void pt_event_start(struct perf_event *eve=
-nt, int mode)
+
+[ ... ]
+
+> @@ -425,10 +440,17 @@ static void pt_config_start(struct perf_event *even=
+t)
 >  		return;
->  	}
 > =20
-> +	/*
-> +	 * Starting the event is not NMI-safe, so clear handle_nmi to make a
-> +	 * PMI or a throttle do nothing until pt_config_enable(). handle_nmi
-> +	 * is not always clear at this point, for example if the event is
-> +	 * already running.
-> +	 */
-> +	WRITE_ONCE(pt->handle_nmi, 0);
-> +	barrier();
-> +
->  	/*
->  	 * Re-start subsequent to a call to pt_event_stop() without the
->  	 * PERF_EF_UPDATE flag. Absence of PERF_HES_UPTODATE indicates that
-> -	 * perf_aux_output_begin() has already been called. This path can
-> -	 * come about only in snapshot/overwrite mode - see pt_event_stop().
-> +	 * perf_aux_output_begin() has already been called. This path comes
-> +	 * about in snapshot/overwrite mode - see pt_event_stop() - or if the
-> +	 * event is running when it is unthrottled.
->  	 */
->  	if (!(hwc->state & PERF_HES_UPTODATE)) {
->  		hwc->state &=3D ~PERF_HES_STOPPED;
+>  	ctl |=3D RTIT_CTL_TRACEEN;
+> -	if (READ_ONCE(pt->vmx_on))
+> +	if (READ_ONCE(pt->vmx_on)) {
+>  		perf_aux_output_flag(&pt->handle, PERF_AUX_FLAG_PARTIAL);
+> -	else
+> +	} else {
+>  		wrmsrq(MSR_IA32_RTIT_CTL, ctl);
+> +		/* An NMI may have stopped tracing before the wrmsr */
+> +		if (READ_ONCE(event->hw.state) & PERF_HES_STOPPED) {
+> +			ctl &=3D ~RTIT_CTL_TRACEEN;
+> +			wrmsrq(MSR_IA32_RTIT_CTL, ctl);
+> +			pt_invalidate_output_msrs(pt);
+> +		}
+> +	}
+> =20
+>  	WRITE_ONCE(event->hw.aux_config, ctl);
+>  }
 
 [Severity: Medium]
-Can clearing pt->handle_nmi here permanently drop a ToPA PMI on an
-already-running full-trace event?
+Can this rollback path leave sticky RTIT_STATUS_STOPPED or
+RTIT_STATUS_ERROR bits set in MSR_IA32_RTIT_STATUS?
 
-When an earlier throttle NMI is ignored by pt_event_stop(), the event
-keeps tracing in hardware with event->hw.interrupts set to MAX_INTERRUPTS.
-On the next tick, perf_event_unthrottle() calls pt_event_start(event, 0)
-while RTIT_CTL_TRACEEN is still enabled:
+If intel_pt_interrupt() fires right before the first wrmsrq() and fails
+to restart tracing, it sets PERF_HES_UPTODATE | PERF_HES_STOPPED and
+leaves the output MSRs pointing near the ToPA STOP entry.  The brief
+trace before tracing is disabled again can hit STOP=3D1 and set
+RTIT_STATUS_STOPPED (or hit a fault and set RTIT_STATUS_ERROR).
 
-pt_event_start(event, 0)
-  WRITE_ONCE(pt->handle_nmi, 0)
-  <NMI: ToPA PMI>
-    intel_pmu_handle_irq()
-      intel_pmu_ack_status()     /* acks TRACE_TOPAPMI in OVF_CTRL */
-      intel_pt_interrupt()
-        if (!READ_ONCE(pt->handle_nmi))
-          return;                <-- ToPA PMI lost
-  pt_config_enable(event)
+Because PERF_HES_UPTODATE is already set, pt_event_stop() returns early
+without running pt_handle_status().  On subsequent starts of this or
+another already-configured event on the same CPU, pt_config() also skips
+clearing MSR_IA32_RTIT_STATUS because event->hw.aux_config is non-zero.
 
-Because intel_pmu_ack_status() has already cleared the overflow bit and
-the !(hwc->state & PERF_HES_UPTODATE) path does not call
-pt_handle_status(), the PMI is never redelivered.  This drops consumer
-wakeup and ToPA marker advancement, or leaves RTIT_STATUS_STOPPED set and
-stalls tracing until the event is stopped or scheduled out.
-
-[Severity: Medium]
-Should pt_event_start() also clear pt->pause_allowed and
-pt->resume_allowed alongside pt->handle_nmi?
-
-pt_config_enable() defers setting pt->pause_allowed until after
-pt_config_start() so a PERF_EF_PAUSE NMI cannot race with it.  When
-unthrottling an already-running event (or restarting after an
-intel_pt_interrupt() error path that only clears pt->resume_allowed),
-pt->pause_allowed is still 1 entering pt_config_start():
-
-pt_event_start(event, 0)         /* pause_allowed is still 1 */
-  pt_config_enable(event)
-    pt_config_start(event)
-      if (READ_ONCE(event->hw.aux_paused))  /* false */
-      <NMI: aux_pause sibling>
-        __perf_event_aux_pause()
-          event->hw.aux_paused =3D 1
-          pt_event_stop(event, PERF_EF_PAUSE)
-            pt_config_stop()     /* clears RTIT_CTL_TRACEEN */
-      wrmsrq(MSR_IA32_RTIT_CTL, ctl)  <-- re-enables tracing while paused
-
-pt_config_start() only rechecks PERF_HES_STOPPED after the wrmsrq, not
-event->hw.aux_paused, so hardware tracing stays enabled indefinitely while
-aux_paused is 1 and subsequent aux_pause overflows are skipped.
-
-Leaving pt->resume_allowed set while pt->handle_nmi is 0 also lets a
-PERF_EF_RESUME NMI call pt_config_start() before handle_nmi is restored.
+Those stale status bits cause pt_event_start() with PERF_EF_RESUME to
+silently skip resuming tracing, and on single-entry ToPA CPUs the next
+pt_handle_status() falsely flags PERF_AUX_FLAG_TRUNCATED and advances the
+buffer region.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216173958.1028=
-26-1-adrian.hunter@intel.com?part=3D6
+26-1-adrian.hunter@intel.com?part=3D4
