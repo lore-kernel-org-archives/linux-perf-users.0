@@ -1,68 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797380232;
-	b=fTBv6PX6F403LGPgknMi5klBubymBz3opH1t8N/BFK2y+AuMM5V6gPmPO/ncbKj0Ghkn
-	 4MWktZSfRwlO7/8Dmw642kBJnMv6YyMfKVUs2wpLbx/FrEVW7d0zzIAG7n7WponOF6ZaV
-	 Buj1ufPOB2LPeqzQTzDOnsQBlEHDzlHa4rletitJL/mOw7DG3SCqfDUPL81LWZqlZIqkI
-	 Y8kxLCNiiRaxCq/QHuelIMPFEm1buZuC4eStuyzjL7svVJJ7DcqkCSxbjt3bSWUTtFy7P
-	 QW42Y8jDdphlgnjwz9M5bsepUrRECqnmaNxHC0bDoeqTvIvoseFc4HzF+RzGP/a7WwQ==
+	t=1797380416;
+	b=XCEoxWSft63FayfX5i/rRxzAmknTTNAD7QiMqN5ODhB8SW/NTch+ECqkqyQRDRy2nL1C
+	 WW6GYWlcg/dsbNRqujXcnHVLb7mp3j2yYJZLLtj0F1s+ZqubNWOIg0BCU8iyiMctjzO7D
+	 HvxrN2jREyn8mwZpV8rv30sMzj6rBWRMX3dl8nv8cqsofzu0626RH/VZmjd1gKVsAv6LQ
+	 crzLUFnY+NLtjMUaZ3mZh0zwyMza/3lIti4tjyK1qfy1xl7Nj0ix+ADMs3yTw0zrD1rsI
+	 Wgfv0JBBx/Xz61dBz9zc/fQI7AJ659jtQ2l3Pyq0gTUQ9/DdXvxhJdhP9BUih1sk/YA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797380232;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ivesytxXgyoeP0QAHOlzSN0XAdOzpZyDl5MfAVJ4sXM=;
-	b=ejUX6/5YnkXcd7CedhU9VwU/J43/QNi5bYlUUeCvRI+IJxsDL1R5N3FKuQb0WjlxifrS
-	 npt8Bz7Ls5qtZtMWees7GS8FgezEfMykGPqQAMNobGIkol0YrQyQR/hIpw0iRiNN3Umuk
-	 A3PEYtefALaG4U4VLAsp387nNOtY1aq36FpwQpyOb3Ul+LX+R5fhkdZtFTpJwlbQH1Gsu
-	 QeTUijaDGlhJA9P4coRMMjdTxo+qMPAb2pGir9njYo3HsRv8q0W7ZiC/+R6OKaVWVm4Yt
-	 UTFV80+6u15bLGpVAdBsRWf5X5dhYGZ6RmBvW1SQiAhXyCAY6m76u99NUIRqP5TqAHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797380416;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=dhPvtQAOM4UJ/pjlYicdNeQffAHN6gKtxVHe6CISnmI=;
+	b=B9LqnrGL7H9V6KWnDfO9BnrgxV9eXBN5evn0z/ya4JvPObt6T7lwZgcQM8wH9jfgZZdE
+	 aVwqTwAwfYkjWAOs35WH5XhS5c4eCG5eXmGV96ynsznw8ikV3OuqJi1JX3nVaHJ/q3blR
+	 c0wK1Q2MH5HSFCCOqSmCyrNLkoAA0v273G6VTWpg+5YfekiqDua2XJkkeCoUTTcKk2X1Z
+	 BJ+UgC9N7SH+LZ5EEci7LNulZCcszmWOdZIzlDjQJSu6OlCC0rordtmo2k3BmoacL+TqL
+	 3YkESYzAceJJuEPWkF55L3+AwWmv7VjAcSTFhW1vL4iEzW/yVhYeqpH9BNlRWmJrx6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Jf93/gIL";
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nq35rNkT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5700C606A31D
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 00:17:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5700C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFCA9606A31D
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 00:20:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jf93/gIL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797380231; x=1828916231;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=ivesytxXgyoeP0QAHOlzSN0XAdOzpZyDl5MfAVJ4sXM=;
-  b=Jf93/gILFunjewTev6pHnO/lSMov0+lkS2jzGzL1BBM74oYkSVRv3tRt
-   bRqfhhKN4P3/zWBXA+2g0xIubWCpGUT0c84ikNor9fvQB4+19Mt5JMwzu
-   5OxfTnE1yJhWLUCkdlx8iodD7gxzgJ2GbvnYkKQkdnZp1FZSveXVJOEXT
-   YTF5pistl51WAF6NWLvxTRGDKHTJtiaQKf7L7zBdxG/hxMtw0Qjg2sxsC
-   YStqbNUJGHr0ELilExamL4grIRQGOpHtYyW1dPbc6n5oNcKkA0zfGHj86
-   33ZAydP4UAIXomrLQQt/xjrB/Hy7PFFIwVhQWpSIsPUTHVyqldufoGKZb
-   g==;
-X-CSE-ConnectionGUID: 4jw+6WPJR0e1yiD6eHYfIg==
-X-CSE-MsgGUID: k/TwRJJMRjmh4X2d3eUtfA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6406249"
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6406249"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:17:10 -0800
-X-CSE-ConnectionGUID: DdhUUQn3TbCJctV0zPJCKw==
-X-CSE-MsgGUID: y7QsG255Rf2as0aXG7hg2w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17415014"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:17:09 -0800
-Message-ID: <c34d8196-4ece-48d0-b6b0-78345bd74604@linux.intel.com>
-Date: Wed, 16 Dec 2026 08:17:07 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nq35rNkT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C9CE1F00936;
+	Wed, 16 Dec 2026 00:20:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797380416;
+	bh=dhPvtQAOM4UJ/pjlYicdNeQffAHN6gKtxVHe6CISnmI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Nq35rNkTeiceU8X0IyTm8e+xyq1yVsXid2e6u1dXGq53PtwIa8EVsZ9dE8rdTMirK
+	 8YReS3chleHJI9nqCQ/XVdKLGSrnYTDmnaaTKWq9x7d0kUBCjkoSKBIEmdnXf9BoSL
+	 o8BpcQMSjB0JRYr8f2pxWAAKVl2aBwz8wxfQRd33WJC6+yheQRa4TR8upHm8GS9qaA
+	 dBCzQhqbgicMz2XL3Zh4FwwRPaVXDRAoqYXcRklD9pY+u/vJ/Q100zzTq4NsVD/Rhp
+	 TyaPo3NGtp+qtVmfAIbKQTBvLNwyvodVsvZSHTylcKc8uRR5FBqPMG5ho2pR7C10vE
+	 d4ey+DuSv1ZTA==
+Message-ID: <sashiko-outbox-271694@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 6/6] perf test: Skip the data symbol test when
+ recording is not permitted
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Arnaldo Carvalho de Melo" <acme@kernel.org>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261216001035.571700-7-acme@kernel.org>
+References: <20261216001035.571700-1-acme@kernel.org>
+ <20261216001035.571700-7-acme@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -72,76 +61,126 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 05/11] perf vendor events intel: Update diamondrapids
- events to 1.03 and add metrics v1.0
-To: sashiko-reviews@lists.linux.dev, Ian Rogers <irogers@google.com>,
- "Chen, Zide" <zide.chen@intel.com>
-Cc: linux-perf-users@vger.kernel.org
-References: <cover.1797367001.git.irogers@google.com>
- <8c98118864f162d6f24a0a99d88541ba0f7e5006.1797367001.git.irogers@google.com>
- <sashiko-outbox-271488@kernel.org>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <sashiko-outbox-271488@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Wed, 16 Dec 2026 00:20:15 +0000
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] perf test: AMD probe misses skip under perf_event_paranoid >=3D
+  2
+- [Medium] perf test: broad perf_event_paranoid glob skips
+  non-permission AMD failures
+- [Low] perf test: duplicated permission probe logic across AMD and
+  non-AMD branches
+--
 
-On 12/16/2026 5:43 AM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] perf: diamondrapids UNC_SNCU_MSG_RCV.VCR_WR UMask 0x100
->   exceeds 8-bit format
-> --
->
-> commit b4f1d4e2e50b5fac6f6903bf480cb2fc87bed3dc
-> Author: Ian Rogers <irogers@google.com>
->
-> perf vendor events intel: Update diamondrapids events to 1.03 and add metrics v1.0
->
-> This commit updates the Intel Diamond Rapids PMU event tables to v1.03,
-> adding uncore events and counter definitions across several PMUs as well
-> as v1.0 platform metrics.
->
->> diff --git a/tools/perf/pmu-events/arch/x86/diamondrapids/uncore-interconnect.json b/tools/perf/pmu-events/arch/x86/diamondrapids/uncore-interconnect.json
->> index b5723a69725a9..31601565a120b 100644
->> --- a/tools/perf/pmu-events/arch/x86/diamondrapids/uncore-interconnect.json
->> +++ b/tools/perf/pmu-events/arch/x86/diamondrapids/uncore-interconnect.json
-> [ ... ]
->
->> @@ -117,6 +932,125 @@
-> [ ... ]
->
->> +    {
->> +        "BriefDescription": "Message received by SNCU: VCR writes",
->> +        "Counter": "0,1,2,3",
->> +        "EventCode": "0x02",
->> +        "EventName": "UNC_SNCU_MSG_RCV.VCR_WR",
->> +        "Experimental": "1",
->> +        "PerPkg": "1",
->> +        "PublicDescription": "UNC_SNCU_MSG_RCV.VCR_WR",
->> +        "UMask": "0x100",
->> +        "Unit": "SNCU"
->> +    },
-> [Severity: Medium]
-> Can perf parse or program UNC_SNCU_MSG_RCV.VCR_WR with a 9-bit UMask of
-> 0x100?
->
-> dmr_uncore_sncu in arch/x86/events/intel/uncore_snbep.c leaves
-> .format_group unset and .event_mask_ext at 0, so uncore_sncu inherits
-> generic_uncore_format_group where umask is config:8-15 (max 0xff).
->
-> When perf parses this event, pmu_config_term() rejects umask=0x100 with
-> -EINVAL (or silently truncates bit 8 to 0x00 when err is NULL).  Even if
-> bit 8 were encoded in the upper config bits, uncore_pmu_event_init()
-> would mask it out while event_mask_ext is 0.
+commit 535fbd7c2e8189e3f7f5f3ae9d8f449111da482c
+Author: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-Zide, I see your 64-bit patchset adds the extra event_mask_ext for IMC, but
-I didn't see there is similar event_mask_ext for SNCU (maybe I missed it in
-somewhere). Could you please double check?
+perf test: Skip the data symbol test when recording is not permitted
 
-Thanks.
+This patch probes 'perf mem record' before running the data symbol
+workload so the test skips when recording is denied, checks the record
+exit status, and removes the temporary stderr file on cleanup.
 
+> diff --git a/tools/perf/tests/shell/test_data_symbol.sh b/tools/perf/test=
+s/shell/test_data_symbol.sh
+> index 8d47f14a88027..22fe8f438f41f 100755
+> --- a/tools/perf/tests/shell/test_data_symbol.sh
+> +++ b/tools/perf/tests/shell/test_data_symbol.sh
 
->
+[ ... ]
+
+> @@ -80,12 +80,40 @@ if (($is_amd >=3D 1)); then
+>  		fi
+>  	fi
+> =20
+> +	# Probe with a trivial workload, with the same flags as the real
+> +	# record below: '-C 0' needs CPU event access, denied to
+> +	# unprivileged users with kernel.perf_event_paranoid >=3D 1. Only a
+> +	# permission refusal is a skip, not a failure of the symbol
+> +	# resolution; other probe failures fall through so the real
+> +	# record below reports them (a broken record must not skip).
+> +	# LC_ALL=3DC keeps the text match locale-independent.
+> +	if ! probe_out=3D$(LC_ALL=3DC perf mem record -o /dev/null -C 0 -- true=
+ 2>&1 >/dev/null); then
+
+[Severity: Medium]
+Can this AMD probe miss the skip under kernel.perf_event_paranoid >=3D 2?
+
+On AMD CPUs without IBS_CAPS_BIT63_FILTER running kernels without the
+IBS swfilt format term, the first perf_event_open() fails with -EACCES
+in perf_allow_kernel().  record__open() calls evsel__fallback(), which
+retries with exclude_kernel set and drops its warning when verbose =3D=3D 0.
+
+On the retry, perf_event_alloc() -> perf_ibs_init() runs before
+find_get_context() checks perf_allow_cpu() and returns -EINVAL.  The
+resulting error string does not match the case patterns below, so the
+probe falls through and the test fails instead of skipping.
+
+> +		case "$probe_out" in
+> +		*ermission*|*perf_event_paranoid*|*"Access to performance monitoring"*)
+> +			echo "Skip: cannot record memory events on this system"
+> +			exit 2
+> +			;;
+> +		esac
+> +	fi
+
+[Severity: Medium]
+Can matching *perf_event_paranoid* turn unrelated AMD record failures
+into skips?
+
+Because the AMD probe omits --all-user, record__open() prints a
+non-fatal warning after evsel__open() succeeds whenever
+symbol_conf.kptr_restrict is active (for example, as root with
+kptr_restrict >=3D 2 or with CAP_PERFMON and kptr_restrict >=3D 1):
+
+tools/perf/builtin-record.c:record__open() {
+    ...
+	if (symbol_conf.kptr_restrict && !evlist__exclude_kernel(evlist)) {
+		pr_warning(
+"WARNING: Kernel address maps (/proc/{kallsyms,modules}) are restricted,\n"
+"check /proc/sys/kernel/kptr_restrict and /proc/sys/kernel/perf_event_paran=
+oid.\n\n"
+    ...
+}
+
+If a later step such as record__mmap() fails for a non-permission
+reason, probe_out still contains perf_event_paranoid and the test skips
+instead of failing.  evsel__open_strerror() already prints "Access to
+performance monitoring" for EPERM and EACCES, making this glob too broad.
+
+>  	# perf mem/c2c internally uses IBS PMU on AMD CPU which doesn't
+>  	# support user/kernel filtering and per-process monitoring on older
+>  	# kernels, spin program on specific CPU and test in per-CPU mode.
+> -	perf mem record -vvv -o ${PERF_DATA} -C 0 -- taskset -c 0 $TEST_PROGRAM=
+ 2>"${ERR_FILE}"
+> +	perf mem record -vvv -o ${PERF_DATA} -C 0 -- taskset -c 0 $TEST_PROGRAM=
+ \
+> +		2>"${ERR_FILE}" || { cat "${ERR_FILE}" >&2; exit 1; }
+>  else
+> -	perf mem record -vvv --all-user -o ${PERF_DATA} -- $TEST_PROGRAM 2>"${E=
+RR_FILE}"
+> +	if ! probe_out=3D$(LC_ALL=3DC perf mem record --all-user -o /dev/null -=
+- true \
+> +		2>&1 >/dev/null); then
+> +		case "$probe_out" in
+> +		*ermission*|*perf_event_paranoid*|*"Access to performance monitoring"*)
+> +			echo "Skip: cannot record memory events on this system"
+> +			exit 2
+> +			;;
+> +		esac
+> +	fi
+> +
+> +	perf mem record -vvv --all-user -o ${PERF_DATA} -- $TEST_PROGRAM \
+> +		2>"${ERR_FILE}" || { cat "${ERR_FILE}" >&2; exit 1; }
+>  fi
+
+[Severity: Low]
+Can the permission probe and record error handling be factored into a
+helper?  Both branches duplicate the same probe, case patterns, and
+stderr reporting, differing only in -C 0 versus --all-user (and taskset
+-c 0), which risks the two copies drifting out of sync.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216001035.5717=
+00-1-acme@kernel.org?part=3D6
