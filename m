@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797455055;
-	b=JYiaCsBiIWNz7HFITUEpv0nHOKThFON7DXy2+mV138nOhtM5wA+ao7NFZY09odQIPoJf
-	 zOf1QvFkOCLiXABmJ+nY+DA2sL7K+0wVx/OUYDJDmULQQyKWyyGgHTF4vApnuHpGjzOm7
-	 8oAKfir5jAK31/cxvrsP/iTgqfvX/PKkgU/oeZsazncZZYR8kRNkPjHGXRLBgEkbxvhFZ
-	 FzfH7TLSwoSnW+sKIVrMMpNYgioUwpjytVvRqZG4L3Y7ro33EIsMpUFcJ9CBQ92l7AlAL
-	 IVTTMn8txm1WxEBoTLHr7up8/EiHps/LgiJLdUkeOg+TW7Nwk2zYS/BRSbn7X7n55Rg==
+	t=1797455053;
+	b=T3/IcNTb7HadwcNqxCo+mX8hoMinwuvmpicvRO8zHLUN7bGtEkJ01JlgxQJ2xsLtX4Vz
+	 KQ6uI+bIdy4qSyR4P1Bp40RFcPu+TP084+xpbNLj73LLpKlsjNCovAEwGGLXsFYcnfBsT
+	 VNMkpfqP6dyIddjhubdPyzSvSwjdBNMXDLn9sKQ0J4K85YrmBTdXVEqNbKG84vjrhq9Nd
+	 bCzOE6Hl2oxZuRcIPOwUZxLGdVJKB/NLQ0ks3Yxmwdwg9JTVpQV6Byt0RPJhugRfIgvPe
+	 EbgVR4R3DOX1Y5putkZxxqke6TjuzrBTfgzNpckpnFhME3DvmSlntumpgYInrnFJsnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797455055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455053;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mbTPA4U1PNFK6dr5FJ+CVLA+eRMBnTLlvVXf5V2HdEA=;
-	b=SyoSQdyGgnv/KI8vLg/UE+4aYM8q8ZnhASdLRMmwqx9UbLDEfh7bOyj1g/jRP8UNgRgA
-	 yKdv3L81IAa/9CcvEGAWPvlgF/2W2TL8H86x0jv6YfRrZhgSXzFacb9az6x+eVR1Kd+gN
-	 G5+a0BOL6neyUiR7t4Ijxe6MeMAFjGWw8Zxctq5hyMWEWywM43XLguO8xi12HU6EFzHlc
-	 WsmzBoIWBvX/1x28UICcewDOxGyustQbHwXI0l0KpYcUGIEsxTFdoae6uduZf/SXydo0w
-	 Q5ekMDrtF6aC2qt9Jcwysnr9VEPOeQ5RAI0JT9czGhynY6fC9rAq2+KHb961bP6/sJA==
+	bh=AUQDgmip4TuJc70BIMx8zcJ2+ejmexQ2E7YY9On1t9c=;
+	b=lqrh4uYZY0/NtjB8DT0hd0wagWvxhz+s2p4SbPQl9WLaEZedgei+nI/ibcp+NrTHO0Jf
+	 Qa8Y3KybtURtS6H/w0W2gpdc1yGgQ46wtPB6c7sGBbJXscTtd920hyHRdLpMHUp9U41TI
+	 ZBClQQf4IKxljmIOYWKD3XieUSzE+WAmpKNBqCHHFPj16LD20bnYYwsvdyJZeOAXmEJWB
+	 L0RnGY0tq1WsASYS4JGra+hsdy9OpBXmqipPasF6J2qEDOuLyDev+ZyeZ87b9+Pltjyha
+	 cF461utqnyGaX1YQLxuM4eBJpHEpXVlCVflyuyfvz3Tw+EctKmU/qvNaOsPJxBBMGww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ER7gLT9v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YxYcibWC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E116077026;
-	Wed, 16 Dec 2026 21:04:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 755B76077010;
+	Wed, 16 Dec 2026 21:04:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ER7gLT9v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 112931F01562;
-	Wed, 16 Dec 2026 21:04:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YxYcibWC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F143F1F01569;
+	Wed, 16 Dec 2026 21:04:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797455055;
-	bh=mbTPA4U1PNFK6dr5FJ+CVLA+eRMBnTLlvVXf5V2HdEA=;
+	s=k20260515; t=1797455053;
+	bh=AUQDgmip4TuJc70BIMx8zcJ2+ejmexQ2E7YY9On1t9c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ER7gLT9viO6xVnKnQpV9Je5tawN9RR40c7+QMoM5P92xIRPnoEJIScu6j2l7MTXfg
-	 zP+r3EZv7ZzGQ49VSM8n+XC2p0UIn8KiqOmCghIP0tpE1oOxpJqgoyvMt6AoiTe2hh
-	 22NfnvsgADV9//PKygRPiDFmPJfb+DQ2dRM2BnrfPzm57tZR3/cpCw40udDNxBLlAT
-	 4veCuBZC5x0rXDk1ZGQyYczIxp1x7nDxIB7ldmAHKyWh4du9FM+cjHbInnRLWs6Hop
-	 9VIwSWtCXYOjCDUB4VMEYRanbZP2/MswNUZUDjuitzmaPL0Z4cFNFZxyH32YuvXB45
-	 CGx5g6mMLgFsw==
+	b=YxYcibWCj7Z4is2O5SPJT3Wxg2WWuBP7QnJkSvW3HNe+H+cTDbk+B5A6pLul3p29l
+	 RaKscQpZonekfvhC11vKk/UdHyQ7jspiaRd0C+AG7XBmW4v/93bc6cbxraArXV5V6m
+	 D7RZ/YRyd+ShkxsCTzRnAM2MFYPTcYpu+WJJpJUE9In89rqy/e6z+DMruTaRuWeM6U
+	 4IHVQ3lgyvFu9Ja0a1B8cf+ULdOXSRMePzQl3fLxt98U4ULrzYPA24xnS0ybHTlshM
+	 I9K7PWnxqshNgEAHfKthjnzq8h/SNiHS55i87pyIYj5yYdTlRcUTJQmrdIPomfTSP4
+	 sOiojkhuBkeBg==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v7 29/29] perf test: Add lazy symbol DSO data cache test
-Date: Wed, 16 Dec 2026 13:03:57 -0800
-Message-ID: <20261216210357.1287996-30-namhyung@kernel.org>
+Subject: [PATCH v7 25/29] perf dso: Preserve file size on LRU fd eviction
+Date: Wed, 16 Dec 2026 13:03:53 -0800
+Message-ID: <20261216210357.1287996-26-namhyung@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 In-Reply-To: <20261216210357.1287996-1-namhyung@kernel.org>
 References: <20261216210357.1287996-1-namhyung@kernel.org>
@@ -67,145 +67,175 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add test__symbol_lazy_cache() to verify that lazy symbol loading caches
-the symtab_type fd, reopens it cleanly after dso__data_close(), serves
-cached pages even after truncating the backing file, and frees the
-symtab_type page cache (while keeping the fd open) when
-dso__named_symbols() runs.
+When close_first_dso() evicts an open DSO fd due to RLIMIT_NOFILE
+pressure, close_entry_fd() previously cleared entry->file_size to 0 even
+though entry->cache still kept its cached pages.  Because the fast paths
+in __dso__data_file_size() and data_read_write_offset() require a
+non-zero entry->file_size, subsequent reads of already-cached pages
+fell back to file_size(), acquired dso__data_open_lock, reopened and
+fstat()ed the backing file, and evicted another active DSO.
 
-Reviewed-by: Alireza Haghdoost <haghdoost@uber.com>
-Tested-by: Alireza Haghdoost <haghdoost@uber.com>
+Pass reset_size to close_data_fd()/close_entry_fd() so explicit
+dso__data_close() continues to reset regular-file entry->file_size while
+close_first_dso() preserves it.  Extend test__dso_data_multi_type_cache()
+to verify that cached reads on an evicted DSO succeed without reopening
+its fd while uncached reads still reopen it.
+
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
 ---
- tools/perf/tests/symbol-lazy.c | 108 +++++++++++++++++++++++++++++++++
- 1 file changed, 108 insertions(+)
+ tools/perf/tests/dso-data.c | 46 +++++++++++++++++++++++++++++++++----
+ tools/perf/util/dso.c       | 17 +++++++++-----
+ 2 files changed, 53 insertions(+), 10 deletions(-)
 
-diff --git a/tools/perf/tests/symbol-lazy.c b/tools/perf/tests/symbol-lazy.c
-index 820b455a6703cb83..1aa59d299f26b58d 100644
---- a/tools/perf/tests/symbol-lazy.c
-+++ b/tools/perf/tests/symbol-lazy.c
-@@ -736,6 +736,113 @@ static int test__symbol_lazy_bulk_read(struct test_suite *test __maybe_unused,
- 	return ret;
+diff --git a/tools/perf/tests/dso-data.c b/tools/perf/tests/dso-data.c
+index 0c45a1528cf5f8e7..e565b681bda4136e 100644
+--- a/tools/perf/tests/dso-data.c
++++ b/tools/perf/tests/dso-data.c
+@@ -691,10 +691,11 @@ static int test__dso_data_multi_type_cache(struct test_suite *test __maybe_unuse
+ 	for (i = 0; i < dso_cnt; i++) {
+ 		struct dso *dso;
+ 		char name[64];
++		size_t fsize = i == 0 ? 2 * DSO__DATA_CACHE_SIZE : DSO__DATA_CACHE_SIZE;
+ 
+ 		scnprintf(name, sizeof(name), "/bin/dso_%d", i);
+ 		scnprintf(path, sizeof(path), "%s%s", symfs, name);
+-		if (write_test_file(path, DSO__DATA_CACHE_SIZE, i))
++		if (write_test_file(path, fsize, i))
+ 			goto out_cleanup;
+ 
+ 		if (i == 0) {
+@@ -715,13 +716,25 @@ static int test__dso_data_multi_type_cache(struct test_suite *test __maybe_unuse
+ 		dso__put(dso);
+ 	}
+ 
+-	/* Open two binary types on dsos[0] (uses 2 fds). */
++	/* Open two binary types on dsos[0] (uses 2 fds) and cache EOF page of binary. */
+ 	if (!dso__data_get_fd(machine.dsos.dsos[0], &machine,
+ 			      DSO_BINARY_TYPE__SYSTEM_PATH_DSO, &fd)) {
+ 		pr_debug("failed to open binary type on dsos[0]\n");
+ 		goto out_cleanup;
+ 	}
+ 	dso__data_put_fd(machine.dsos.dsos[0]);
++	{
++		u8 buf[16];
++
++		if (dso__data_read_offset(machine.dsos.dsos[0], &machine,
++					  DSO_BINARY_TYPE__SYSTEM_PATH_DSO,
++					  2 * DSO__DATA_CACHE_SIZE - 8,
++					  buf, sizeof(buf)) != 8 ||
++		    buf[0] != (u8)((2 * DSO__DATA_CACHE_SIZE - 8) % 251)) {
++			pr_debug("failed to cache initial binary data on dsos[0]\n");
++			goto out_cleanup;
++		}
++	}
+ 	if (!dso__data_get_fd(machine.dsos.dsos[0], &machine,
+ 			      DSO_BINARY_TYPE__FEDORA_DEBUGINFO, &fd)) {
+ 		pr_debug("failed to open debuginfo type on dsos[0]\n");
+@@ -763,20 +776,45 @@ static int test__dso_data_multi_type_cache(struct test_suite *test __maybe_unuse
+ 		goto out_cleanup;
+ 	}
+ 
+-	/* Reopening both types on dsos[0] must work cleanly. */
++	/*
++	 * Cached reads (including crossing a 4 KiB-aligned EOF) on evicted
++	 * dsos[0] must succeed without reopening the fd, while uncached reads
++	 * and uncached types reopen cleanly.
++	 */
+ 	{
+ 		u8 buf[16];
+ 
++		if (dso__data_read_offset(machine.dsos.dsos[0], &machine,
++					  DSO_BINARY_TYPE__SYSTEM_PATH_DSO,
++					  2 * DSO__DATA_CACHE_SIZE - 8,
++					  buf, sizeof(buf)) != 8) {
++			pr_debug("failed to read cached dsos[0] binary\n");
++			goto out_cleanup;
++		}
++		if (buf[0] != (u8)((2 * DSO__DATA_CACHE_SIZE - 8) % 251)) {
++			pr_debug("wrong cached binary data\n");
++			goto out_cleanup;
++		}
++		if (dso__data_is_open(machine.dsos.dsos[0],
++				      DSO_BINARY_TYPE__SYSTEM_PATH_DSO)) {
++			pr_debug("cached read should not reopen evicted fd\n");
++			goto out_cleanup;
++		}
+ 		if (dso__data_read_offset(machine.dsos.dsos[0], &machine,
+ 					  DSO_BINARY_TYPE__SYSTEM_PATH_DSO,
+ 					  0, buf, sizeof(buf)) != sizeof(buf)) {
+-			pr_debug("failed to reread dsos[0] binary\n");
++			pr_debug("failed to reread uncached dsos[0] binary\n");
+ 			goto out_cleanup;
+ 		}
+ 		if (buf[0] != 0) {
+ 			pr_debug("wrong reopened binary data\n");
+ 			goto out_cleanup;
+ 		}
++		if (!dso__data_is_open(machine.dsos.dsos[0],
++				       DSO_BINARY_TYPE__SYSTEM_PATH_DSO)) {
++			pr_debug("uncached read should reopen evicted fd\n");
++			goto out_cleanup;
++		}
+ 		if (dso__data_read_offset(machine.dsos.dsos[0], &machine,
+ 					  DSO_BINARY_TYPE__FEDORA_DEBUGINFO,
+ 					  0, buf, sizeof(buf)) != sizeof(buf)) {
+diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+index bb547ff4d358eaf3..1b1a21a7f09e9068 100644
+--- a/tools/perf/util/dso.c
++++ b/tools/perf/util/dso.c
+@@ -741,25 +741,29 @@ void dso__put_filename(struct dso *dso __maybe_unused, char *filename, bool deco
  }
  
-+/*
-+ * Verify lazy symbol name loading uses the DSO data cache (keeping the fd open
-+ * for symtab_type, reopening after dso__data_close(), serving cached pages
-+ * after truncating the backing file, and freeing the symtab_type page cache
-+ * when dso__named_symbols() runs).
-+ */
-+static int test__symbol_lazy_cache(struct test_suite *test __maybe_unused,
-+				   int subtest __maybe_unused)
-+{
-+	static const size_t len[] = { 10, 20, 30 };
-+	bool saved_lazy = symbol_conf.lazy_load_symbols;
-+	enum dso_binary_type type;
-+	struct lazy_fixture f;
-+	struct symbol *sym;
-+	u64 off;
-+	u8 byte;
-+	int ret = TEST_FAIL;
-+
-+	symbol_conf.lazy_load_symbols = true;
-+	if (lazy_fixture__init(&f, len, ARRAY_SIZE(len)))
-+		goto out;
-+
-+	type = dso__symtab_type(f.dso);
-+	if (dso__data_is_open(f.dso, type)) {
-+		pr_debug("symtab fd should not be open before lookup\n");
-+		goto out_exit;
-+	}
-+
-+	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START);
-+	if (!lazy_symbol_ok(sym, &f, 0)) {
-+		pr_debug("lookup of name 0 failed\n");
-+		goto out_exit;
-+	}
-+
-+	if (!dso__data_is_open(f.dso, type)) {
-+		pr_debug("symtab fd should be cached open after lookup\n");
-+		goto out_exit;
-+	}
-+
-+	if (dso__data_is_open(f.dso, DSO_BINARY_TYPE__FEDORA_DEBUGINFO)) {
-+		pr_debug("unrelated binary type should not be open\n");
-+		goto out_exit;
-+	}
-+
-+	/*
-+	 * Close the cached fd and verify a subsequent lookup reopens it and
-+	 * resolves name 1.
-+	 */
-+	dso__data_close(f.dso);
-+	if (dso__data_is_open(f.dso, type)) {
-+		pr_debug("symtab fd should be closed after dso__data_close\n");
-+		goto out_exit;
-+	}
-+
-+	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START + LAZY_SYM_SIZE);
-+	if (!lazy_symbol_ok(sym, &f, 1)) {
-+		pr_debug("lookup of name 1 failed after dso__data_close\n");
-+		goto out_exit;
-+	}
-+	if (!dso__data_is_open(f.dso, type)) {
-+		pr_debug("symtab fd should be open again after lookup\n");
-+		goto out_exit;
-+	}
-+
-+	/* Name 2 is in the same cached page and resolves even after truncate. */
-+	sym = symbols__find(dso__symbols(f.dso), LAZY_SYM_START + 2 * LAZY_SYM_SIZE);
-+	if (!sym || !symbol__needs_lazy_name(sym)) {
-+		pr_debug("name 2 should still be lazy\n");
-+		goto out_exit;
-+	}
-+	off = sym->name_off;
-+	if (truncate(f.path, 0) < 0) {
-+		pr_debug("truncate failed\n");
-+		goto out_exit;
-+	}
-+	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START + 2 * LAZY_SYM_SIZE);
-+	if (!lazy_symbol_ok(sym, &f, 2)) {
-+		pr_debug("lookup of cached name 2 failed\n");
-+		goto out_exit;
-+	}
-+
-+	/*
-+	 * Before dso__named_symbols(), the cached page still serves @off even
-+	 * though the backing file is truncated.  Afterwards the page cache for
-+	 * symtab_type is freed (leaving the fd open), so reading @off hits EOF.
-+	 */
-+	if (dso__data_read_offset(f.dso, /*machine=*/NULL, type, off, &byte, 1) != 1) {
-+		pr_debug("cached page should still serve offset before named_symbols\n");
-+		goto out_exit;
-+	}
-+	dso__named_symbols(f.dso);
-+	if (!dso__data_is_open(f.dso, type)) {
-+		pr_debug("symtab fd should remain open after dso__named_symbols\n");
-+		goto out_exit;
-+	}
-+	if (dso__data_read_offset(f.dso, /*machine=*/NULL, type, off, &byte, 1) != 0) {
-+		pr_debug("symtab page cache should be freed after dso__named_symbols\n");
-+		goto out_exit;
-+	}
-+	ret = TEST_OK;
-+out_exit:
-+	lazy_fixture__exit(&f);
-+out:
-+	symbol_conf.lazy_load_symbols = saved_lazy;
-+	return ret;
-+}
-+
- #endif
+ static void check_data_close(void);
+-static void close_entry_fd(struct dso_data_entry *entry) __must_hold(&dso__data_open_lock)
++static void close_entry_fd(struct dso_data_entry *entry, bool reset_size)
++	__must_hold(&dso__data_open_lock)
+ {
+ 	if (entry->fd >= 0) {
+ 		close(entry->fd);
+ 		entry->fd = -1;
+-		entry->file_size = 0;
+ 		WARN_ONCE(dso__data_open_cnt <= 0,
+ 			  "DSO data fd counter out of bounds.");
+ 		dso__data_open_cnt--;
+ 	}
++	if (reset_size && entry->type != DSO_BINARY_TYPE__OOL &&
++	    entry->type != DSO_BINARY_TYPE__BPF_PROG_INFO)
++		entry->file_size = 0;
+ }
  
- static struct test_case tests__symbol_lazy[] = {
-@@ -746,6 +853,7 @@ static struct test_case tests__symbol_lazy[] = {
- 	TEST_CASE("Lazy and eager symbol parity", symbol_lazy_parity),
- 	TEST_CASE("Lazy symbol names after a failed open", symbol_lazy_open_failed),
- 	TEST_CASE("Lazy symbol bulk read", symbol_lazy_bulk_read),
-+	TEST_CASE("Lazy symbol names use DSO data cache", symbol_lazy_cache),
- #endif
- 	{ .name = NULL, }
- };
+-static void close_data_fd(struct dso_data *dso_data) __must_hold(&dso__data_open_lock)
++static void close_data_fd(struct dso_data *dso_data, bool reset_size)
++	__must_hold(&dso__data_open_lock)
+ {
+ 	struct dso_data_entry *entry;
+ 
+ 	down_write(&dso_data->lock);
+ 	list_for_each_entry(entry, &dso_data->entries, node)
+-		close_entry_fd(entry);
++		close_entry_fd(entry, reset_size);
+ 	up_write(&dso_data->lock);
+ 
+ 	list_del_init(&dso_data->open_entry);
+@@ -774,7 +778,7 @@ static void close_data_fd(struct dso_data *dso_data) __must_hold(&dso__data_open
+  */
+ static void close_dso(struct dso *dso) __must_hold(&dso__data_open_lock)
+ {
+-	close_data_fd(dso__data(dso));
++	close_data_fd(dso__data(dso), /*reset_size=*/true);
+ }
+ 
+ static void close_first_dso(void) __must_hold(&dso__data_open_lock)
+@@ -785,7 +789,8 @@ static void close_first_dso(void) __must_hold(&dso__data_open_lock)
+ 		return;
+ 
+ 	dso_data = list_first_entry(&dso__data_open, struct dso_data, open_entry);
+-	close_data_fd(dso_data);
++	/* Keep entry->file_size so cached pages stay reachable without reopen. */
++	close_data_fd(dso_data, /*reset_size=*/false);
+ }
+ 
+ static rlim_t get_fd_limit(void)
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
