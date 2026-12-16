@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443851;
-	b=yrIz8TlEYgJdTujzC0NawsKCtwUaTNHdIBfd6I9liDtkR3i5KzBCrApgSa9VBu35E7W5
-	 8i1mDw9JvdbFmYElfw/pajmwKB326IHan4lGBIwTH+kVaBppDySKyNYZCl3Fv37EaseSV
-	 kpgmyNL0CNkb3Vv2s0mBZDxwjAAcT6oYX9j3otUqyNSGc7pSHu34bqo55P+m1/zxvbkLm
-	 mzK+rWeAg09H5SOra9uo+yqQbYtPtAJnKrsueoIlObnGWg1bVkYY/ncpvGs89VU4hGDCY
-	 Dk4A18/D+DGmbXcJGVN2Rk8H4afmMEDubMyQxDGeVOglNX7+avLuNA14DnoV8919w6A==
+	t=1797443874;
+	b=EJRuRITNlRpGg53zjNwe3S+vp6Al6PPYQ76a5TbT1g4NLifNwstNgBPCzDmjtXcYunFc
+	 ZHrnufQ8+flQQoybzshbLqiyxUf5rry8wYfgwFAQmoV0EJ/L1oYUnjndmFOQlpXmZ86/F
+	 poeFlnMKjc/4QMGLOjo82eXvOHzPZ48qp1nozyxVIKumrvM5qdryZ/rIJM/QS99h4fs1x
+	 Lt5codY2im/PFq/Zi4St1K6j6jMmvO2rQWUN6fP7+nK7KP0xi2mS+5YiWOwSXJt4Xr04y
+	 wpev4P6AL/baLDJpG9npleXdkyZaqrBDIMIC5pvA+Q1KGbWs/V5zz3mRIELjhdCYJuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443851;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443874;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=TUBMm04rEY9XIzKOTiS+RaOJ1FERX9XRsc8KeQjFFvk=;
-	b=qwaVCi7OaRBFCpUmAz0lm1aZOb/dQ63LJ21Tnh+OLq7OA+UNNWJ84XS2lJnakSB8SfMu
-	 S5tA9sHtP5hDVpz0HYyC/dVS+iWFObgRtese5uEFOP8O6o0NMQQw1Jd/6tAV40Yix0vBe
-	 LTPe4YcbN/GZqsHdi4QDyaHu5CeZy6I40Rb9G672qoE3FFkuJ3Ayr2Y1W5mRPGK1L5Ezx
-	 87FaHO6Kon9cMf53aE6tNK8uVFyO9VCUhFLmWtdKLbr5u94gWOjnJeH6IyvuRcL0Va1L5
-	 P2fUZMzAKHF0MxKNvldkPqVPiXUJz0DCmZibbRqoS7n6sYM6xRB73z21v1BUbhDuglA==
+	bh=clUE9al9b/ZpEN+V7RB0bKHqF6u5FgDmqAbfXs9oqGs=;
+	b=AwXCFtkyHJFcTu6XTCQz5Zxqub3ibBsXtuX0NEExdWxxAEmWJQYF9xqkUgEtDw3fAFXI
+	 qOcC5xWOpx2AgFU/jZBXJne2RKkagX96VC3FvzeaOX/AC1XF6d4ihPn60C6EAl3oE4Z/N
+	 3nEtoLwlCjRwyj7nqxj7ADJMiLTDXG9wOkIN1LKavdwJ0tUbPnwi/goqd0SkGg9GsZrTj
+	 2f6rQBTj8XImvXKq1YQ1nEbUlLGYqIsC2NVnWE8BHbJJCTPaQ9YiTYT03w6SRWnrEXZS4
+	 Vbd+ffrntnBmWPkFIQOtsMfjb8iWU+gs/ZnHTLPa+TuJtI8Gy6YfYmS9FuxGrpx3/qA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPv+94VI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VBS/np7i";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FC80606A68A
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 17:57:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D49FA606A331
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 17:57:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPv+94VI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 183AB1F00936;
-	Wed, 16 Dec 2026 17:57:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBS/np7i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5458C1F01562;
+	Wed, 16 Dec 2026 17:57:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797443851;
-	bh=TUBMm04rEY9XIzKOTiS+RaOJ1FERX9XRsc8KeQjFFvk=;
+	s=k20260515; t=1797443874;
+	bh=clUE9al9b/ZpEN+V7RB0bKHqF6u5FgDmqAbfXs9oqGs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oPv+94VIFzLng73j6cliYyeg9/3zIsclX3qVwdYHeG/oL/q5qj08XdwDU1cLBoSYX
-	 6GH8C7G8k57yJJBaQq4amCqSYE2q6OVMpok0vSmgzYELu4OmnYpkH6XcStg52/N1dC
-	 BQfER7XlxQOLxBRvIxMp3EgKroNQ7DZUCOHxVpx1teo5LdQGs/9zHh71EBzFMMVVZK
-	 g/ArOiI+DjzLy9tk+h+/kjQ70ut/Bb67YethncS0XPw6gfqohZ7x43B4c7mYCeKT1w
-	 GA9v7JInAjMJ5TSH/6G9uXakudFbiJ/ef87LQcGFYIup8hBJi143m+AFO4yq3hdgO+
-	 0sEl7KPT6QfEQ==
-Message-ID: <sashiko-outbox-273620@kernel.org>
+	b=VBS/np7iT28mXRqdMvR1PBMgIGMy4ih18qBzOeGZzKG+lpHYXKfburuS2aqVJsCQl
+	 L8yhXxO5S0X6D3peZp76KRBGZo9Jydfhszv/IfL2Z0M4RY4ABFsbif2J8Mt43Rde8z
+	 A9IPxVB9liC8/tqb1yUg2RPJycLaH2uabvIfL+Yjdb3PzEAM6qgpiwWvcNJMdE5I+G
+	 7wgeO/e2uXMExkXVMnTkRvp4Ch3rZSStCJyCqqkFfBgYZ0WfV+LJL33YMKelt9GW5e
+	 rPHnHfBB+MLnB2B4lKf0O550pP4SWoNK5U+ngyfPLou+WFjJ18fCJwvUhCyjBqgYea
+	 5gGSX4dhQ76Gw==
+Message-ID: <sashiko-outbox-273623@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH V2 05/14] perf/x86/intel/pt: Do not restore tracing
- after VMXOFF if it was stopped
+Subject: Re: [PATCH V2 01/14] irq_work: Re-raise pending irq_work after
+ system resume
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Adrian Hunter" <adrian.hunter@intel.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261216173958.102826-6-adrian.hunter@intel.com>
+In-Reply-To: <20261216173958.102826-2-adrian.hunter@intel.com>
 References: <20261216173958.102826-1-adrian.hunter@intel.com>
- <20261216173958.102826-6-adrian.hunter@intel.com>
+ <20261216173958.102826-2-adrian.hunter@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,168 +61,90 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 17:57:30 +0000
+Date: Wed, 16 Dec 2026 17:57:53 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] perf/x86/intel/pt: rollback in intel_pt_handle_vmx() races
-  with aux_resume
-- [Medium] perf/x86/intel/pt: intel_pt_handle_vmx() rollback leaves
-  RTIT_STATUS dirty
-- [Low] perf/x86/intel/pt: missing Fixes tag for ee368428aac9
-- [Low] perf/x86/intel/pt: double read of aux_config in
-  intel_pt_handle_vmx()
+- [Medium] irq_work: irq_work_resend() is a no-op on ipi-mux platforms
+- [Medium] irq_work: irq_work_resend() is a no-op on LoongArch KVM
+  guests
 --
 
-commit c228a0156467272a6ef62641b4d3aacbf6365638
+commit 6a6f1e6d4589ddfb5fec034ed7e39abb647e4dfc
 Author: Adrian Hunter <adrian.hunter@intel.com>
 
-> perf/x86/intel/pt: Do not restore tracing after VMXOFF if it was stopped
->
-> On CPUs that do not support Intel PT in VMX operation, VMXON turns
-> tracing off.  After VMXOFF, intel_pt_handle_vmx() turns it back on,
-> whenever an AUX transaction is open, by writing the event's control
-> value, event->hw.aux_config, to IA32_RTIT_CTL.  But that can turn
-> tracing on when it should stay off:
->
->   - aux_config is not the only thing that decides whether tracing
->     should be on.  Its trace enable bit can still be set while the
->     event is paused, for example because it was opened with
->     aux_start_paused, or stopped, for example by a throttle that raced
->     with tracing being started.
->
->   - An NMI can stop or pause the event after intel_pt_handle_vmx() has
->     read aux_config but before it has written it.
->
-> So turn tracing back on only if aux_config has it enabled and the event
-> is neither stopped nor paused.  After turning it on, check again, and
-> turn it off if an NMI has stopped or paused the event in the meantime.
-> Tracing can then run only briefly, for a few instructions plus any NMI
-> that arrives in between.  As with the similar check in
-> pt_config_start(), that brief tracing can leave the cached output
-> position out of date, so invalidate it in the same way.
->
-> Also read pt->handle.event with READ_ONCE(), because an NMI can clear
-> it.
->
-> Fixes: 08c7454ceb94 ("perf/x86/intel/pt: Add support for pause / resume")
-> Fixes: 9734e25fbf5a ("perf: Fix the throttle logic for a group")
-> Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
-> Cc: stable@vger.kernel.org
+irq_work: Re-raise pending irq_work after system resume
 
-[Severity: Low]
-Should this also include:
+This commit adds irq_work_resend() to re-raise a pending irq_work
+self-interrupt if raised_list is non-empty, and calls it from
+syscore_resume() and the syscore_suspend() error path.
 
-  Fixes: ee368428aac9 ("perf/x86/intel/pt: Handle VMX better")
-
-That commit introduced both the plain pt->handle.event load and the
-unconditional MSR_IA32_RTIT_CTL write in intel_pt_handle_vmx().  Even
-before pause/resume and group throttling, a PT PMI that failed to restart
-in intel_pt_interrupt() could race with intel_pt_handle_vmx(0) and have
-tracing re-enabled after the AUX transaction had ended.
-
-> diff --git a/arch/x86/events/intel/pt.c b/arch/x86/events/intel/pt.c
-> index 51b96af3b52ac..a2386f62fabca 100644
-> --- a/arch/x86/events/intel/pt.c
-> +++ b/arch/x86/events/intel/pt.c
-> @@ -1590,6 +1590,13 @@ void intel_pt_interrupt(void)
->  	}
+> diff --git a/kernel/irq_work.c b/kernel/irq_work.c
+> index 0969f62d94c71..f25d9a5771cff 100644
+> --- a/kernel/irq_work.c
+> +++ b/kernel/irq_work.c
+> @@ -274,6 +274,18 @@ void irq_work_run_cpu(unsigned int cpu)
+>  	irq_work_run_list(per_cpu_ptr(&lazy_list, cpu));
 >  }
 > =20
-> +static bool pt_event_should_trace(struct perf_event *event)
+> +/*
+> + * Raise the self-interrupt again if irq_work is queued, because it may =
+have
+> + * been lost across system suspend.
+> + */
+> +void irq_work_resend(void)
 > +{
-> +	return (READ_ONCE(event->hw.aux_config) & RTIT_CTL_TRACEEN) &&
-> +	       !(READ_ONCE(event->hw.state) & PERF_HES_STOPPED) &&
-> +	       !READ_ONCE(event->hw.aux_paused);
+> +	lockdep_assert_preemption_disabled();
+> +
+> +	if (!llist_empty(this_cpu_ptr(&raised_list)))
+> +		arch_irq_work_raise();
 > +}
-> +
->  void intel_pt_handle_vmx(int on)
->  {
->  	struct pt *pt =3D this_cpu_ptr(&pt_ctx);
-
-[ ... ]
-
->  	/* Turn PTs back on */
-> -	if (!on && event)
-> -		wrmsrq(MSR_IA32_RTIT_CTL, event->hw.aux_config);
-> +	if (!on && event && pt_event_should_trace(event)) {
-> +		u64 ctl =3D READ_ONCE(event->hw.aux_config);
-> +
-> +		wrmsrq(MSR_IA32_RTIT_CTL, ctl);
-
-[Severity: Low]
-Can reading event->hw.aux_config twice allow intel_pt_handle_vmx(0) to
-disable a resumed event?
-
-intel_pt_handle_vmx(0)
-  WRITE_ONCE(pt->vmx_on, 0)
-  pt_event_should_trace(event)          /* aux_config TraceEn=3D1 */
-  <NMI: aux_pause>
-    pt_config_stop(event)               /* aux_paused=3D1, TraceEn=3D0 */
-  ctl =3D READ_ONCE(event->hw.aux_config) /* loads TraceEn=3D0 */
-  <NMI: aux_resume>
-    pt_config_start(event)              /* aux_paused=3D0, TraceEn=3D1 */
-  wrmsrq(MSR_IA32_RTIT_CTL, ctl)        /* <-- writes TraceEn=3D0 */
-
-Because the second NMI cleared aux_paused and restored RTIT_CTL_TRACEEN in
-event->hw.aux_config, the follow-up pt_event_should_trace() check passes
-while hardware tracing stays off, silently dropping trace until the event
-is restarted.  Reading aux_config once and validating that same value
-avoids writing a stale value with TraceEn cleared.
-
-> +		/* An NMI may have stopped or paused tracing before the wrmsr */
-> +		if (!pt_event_should_trace(event)) {
-> +			wrmsrq(MSR_IA32_RTIT_CTL, ctl & ~RTIT_CTL_TRACEEN);
 
 [Severity: Medium]
-Can the rollback path race with aux_resume and permanently disable tracing?
+Does calling arch_irq_work_raise() actually re-send the hardware IPI on
+ipi-mux platforms?
 
-Unlike pt_config_start(), intel_pt_handle_vmx(0) runs with pause_allowed
-and resume_allowed set and post-checks non-monotonic aux_paused and
-aux_config state.  If a sibling msr:write_msr tracepoint has aux_resume
-set (or a second NMI arrives), it can run right after the hardware wrmsr:
+On SMP RISC-V and ARM64 Apple Silicon, arch_irq_work_raise() routes
+IPI_IRQ_WORK through ipi_mux_send_mask(), which suppresses the hardware
+IPI when the software pending bit is already set in per-CPU RAM:
 
-intel_pt_handle_vmx(0)
-  ctl =3D READ_ONCE(event->hw.aux_config) /* TraceEn=3D1 */
-  <NMI: aux_pause>
-    pt_config_stop(event)               /* aux_paused=3D1, cfg TraceEn=3D0 =
-*/
-  wrmsrq(MSR_IA32_RTIT_CTL, ctl)        /* TraceEn=3D1, TRIGGEREN=3D1 */
-    do_trace_write_msr()                /* or NMI: aux_resume */
-      __perf_event_aux_pause(event, 0)  /* aux_paused=3D0 */
-        pt_event_start(..., RESUME)     /* TRIGGEREN=3D1, skips start */
-  if (!pt_event_should_trace(event))    /* true: cfg TraceEn=3D0 */
-    wrmsrq(..., ctl & ~RTIT_CTL_TRACEEN) /* <-- disables tracing */
+kernel/irq/ipi-mux.c:ipi_mux_send_mask() {
+    ...
+	pending =3D atomic_fetch_or_release(ibit, &icpu->bits);
+    ...
+	if (!(pending & ibit) && (atomic_read(&icpu->enable) & ibit))
+		ipi_mux_send(cpu);
+    ...
+}
 
-Because RTIT_STATUS_TRIGGEREN is already set by the first wrmsrq(),
-pt_event_start(PERF_EF_RESUME) skips pt_config_start() and leaves
-RTIT_CTL_TRACEEN clear in aux_config, so the rollback turns tracing off.
-The same happens if an aux_resume NMI arrives between the post-check and
-the rollback wrmsrq().  With aux_paused cleared to 0, later aux_resume
-triggers become no-ops in __perf_event_aux_pause() and tracing stays off.
-
-> +			pt_invalidate_output_msrs(pt);
-> +		}
-> +	}
+When irq_work_queue() raised the IPI before suspend with IRQs disabled,
+ibit remained set in icpu->bits while the hardware pending IPI was lost.
+On resume, !(pending & ibit) is false, so ipi_mux_send() is skipped and
+callers in irq_work_sync() still spin forever.
 
 [Severity: Medium]
-Does the rollback leave stale RTIT_STATUS_STOPPED or RTIT_STATUS_ERROR bits
-in MSR_IA32_RTIT_STATUS?
+Will arch_irq_work_raise() re-inject the self-IPI in LoongArch KVM
+guests?
 
-If an NMI stops the event near a STOP-marked ToPA boundary (for example on
-single-entry ToPA CPUs like Broadwell) just before the first wrmsrq(), the
-hardware output MSRs still point at that boundary while pt->handle.event is
-NULL or pt->handle_nmi is 0.  The brief tracing window can latch
-RTIT_STATUS_STOPPED or RTIT_STATUS_ERROR with any resulting PMI dropped by
-intel_pt_interrupt().
+When KVM_FEATURE_IPI is enabled, arch_irq_work_raise() dispatches to
+pv_send_ipi_single(), which skips the hypercall if info->message is
+already non-zero:
 
-pt_invalidate_output_msrs() only resets the cached output base and mask,
-and pt_config() only clears MSR_IA32_RTIT_STATUS when !event->hw.aux_config
-on the event's first start.  Stale STOPPED or ERROR bits therefore persist
-across restarts, suppressing packet generation, preventing PERF_EF_RESUME
-from restarting tracing, and triggering spurious PERF_AUX_FLAG_TRUNCATED
-flags on the next pt_handle_status().
+arch/loongarch/kernel/paravirt.c:pv_send_ipi_single() {
+    ...
+	old =3D atomic_fetch_or(BIT(action), &info->message);
+	if (old)
+		return;
+
+	min =3D cpu_logical_map(cpu);
+	kvm_hypercall3(KVM_HCALL_FUNC_IPI, 1, 0, min);
+}
+
+Because info->message retains BIT(ACTION_IRQ_WORK) across suspend after
+the pending INT_SWI0 interrupt is lost, irq_work_resend() returns early
+without issuing kvm_hypercall3().  Since arch_irq_work_has_interrupt()
+is true, irq_work_tick() skips raised_list and irq_work_sync() hangs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216173958.1028=
-26-1-adrian.hunter@intel.com?part=3D5
+26-1-adrian.hunter@intel.com?part=3D1
