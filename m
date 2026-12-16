@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400434;
-	b=j4+LN+7WOMPWonH27Pa4/1m/KBOXramiAnH/Dw4bMo2cKK8zpTc78UR031aEoYrYMtKu
-	 z9HRsgtzxgOa7rVsYSxWBTUhC7XQR2ZEnU1a1EGARq3moRY5xXDjTHZqTjz+F6eQhrDi5
-	 s7kmOL7qdThIbfGF6bB34F5LZgGOzqaIzQyN6KibUVmF9/sjqabvfYhN+yl1eEUEPGItE
-	 ypTar1vtGP4LsjNFPvJpxPU2C1fHmOiiNmFkVSXcDjh9HFPAPSUJP+sTmDAlmrQcHVKAh
-	 OHPaP4LsnAAput3ZDRQ/zzQApf2TZKM7GJMBdfDKilQTuQuSe22KNRZbFZSk5MwRQKA==
+	t=1797400437;
+	b=AMuSdotM7wsk8eOLZLWtcxU7tL8mTYKJbPwOzwH3ZhOrJpaZR1/0MOqx7amp8jNA0piC
+	 U/pqzgfmv5ZAHjRiwV6+458X2CdWZtKrxYmVKx1JL4zEuYe/AESH9BR2XsNPmIEbzyOCa
+	 j9suFnvFXP26z0pTCyuIp/4s7upILG3xuPCRnsB8s1jrwuXKjyye+y+Z5RXGfAGMNhIw6
+	 m9jhRmgCprMrlP1iLFHmIXWYtQVzQhDdaO/bwFLUaz+8MewacyzAIMyndCHHjgUjAux6Y
+	 4m0/jXPmQAp4gDRTUycDa3N9meAM65iHKa0PTNxv52sZPEla2gxFHwrLBHVfeja+Jeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400434;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400437;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=eszuCMlMZgk+PxZIP+jolQmzFAfUAl98nmXM/WEwqVM=;
-	b=oTz0ksjSmT5+KodGDNT2bybxMHs/Q7DnrtWGc8v+qmfbJnZ/dBkILyHF+NNBhfLwWCrj
-	 7BMkKFdwaaASpvMoI3xvIN9pHr1ExZlhC/33IU9EQ2VDulZuD9sg9q2iAspJX4Kpz5Eba
-	 +7sEy6swAvzi9J5RQ/PiE9gTXH9eYKACkKh40hT4JcpUTnTXKumX2nQO4Iz8TuGgqOQ6+
-	 sFHtPbGdYSttCDlAKH9xTSvbihkM1veb+4brQ5HmPSlaKcANVe6w7n1OQvF6XJaqwkDcD
-	 MHTkUmQiHw24PFWndzUg30Qs4gO5aiU2HE28Pb0Ix8LqS+4hw7Wpr7KVKp8S5FUSryg==
+	bh=hvoKK1s0yakBIS2Otxq2JJ0NoYnMJtpIbJOIa7bxpiI=;
+	b=iN6hckMqZWdpsC6kB1oOUR4DSxmUNdkBWvzjiURL3pbBhY60/AxzJkOGXb+4tEnWHove
+	 dxtHLaH7xOmuURPos10+N13X8Yhalo3lbgrJBbKeJapfF2pVSp4O8LRhsaZwCkZNzakM+
+	 LqNzO7XWZnwchxrXZgBrJZYEdffcc9LO9yD0oxBNpyIaHW+YwEEQxgjKZVDIkIb2ntN7x
+	 NIVVa6LDlfIh+BjKapHQeU8oEgmZlRCH3/oT1WYw4D1RXsalrBy4XDOYxK7ilaY0T9b2C
+	 kPPpeVzoM5+uAM+4oAL40+zu7KXfd9Z6TRBirVCE/1owsPPuhDaaHKNRjSUiuWM4TQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jSqopxmj;
-	arc=none smtp.remote-ip=209.85.210.71
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YoJME9g2;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D9E4606A332
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 05:53:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D9E4606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC639606A32C
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 05:53:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC639606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jSqopxmj
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-86621a65739so143163a34.3
-        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 21:53:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YoJME9g2
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-30bcb065bfdso1874712eec.0
+        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 21:53:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797400433; x=1798005233; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797400436; x=1798005236; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=eszuCMlMZgk+PxZIP+jolQmzFAfUAl98nmXM/WEwqVM=;
-        b=jSqopxmjhhnscQqTQaJWSpPdCoaAPg5s9iGV0Y42vpyZuLNuIS3CU0TZZW845G26Pz
-         KHuUTf6naqi0KbuOAetYV0zRvROFyLZRgOSa3TkN1dOjJ8XjEkgYBjpoCZCypuwfrdvY
-         dpkPtKqauKYuIg4QbMgsOlaLffXl8IDzwc0eVCidu2Nfa3i5JA8bFJ9QiVqMbD94lZFS
-         a7um33Pko67ymHR1BgheRP7xPBLltWXuI3v7hYEe9y+RTs1K7rNlXRrws7HdXgCMCIko
-         Otl1ab1T39MKwg+wPmuAKHo6sBSSqu27Ci9X4/SYsahXijihSGTbBCegAIALtmOfpYcU
-         c3Sg==
+        bh=hvoKK1s0yakBIS2Otxq2JJ0NoYnMJtpIbJOIa7bxpiI=;
+        b=YoJME9g2/SP1R5XpHReqGeLX6Y7+gTTAQaTKJdn6J5EtzdR+AklLDWpWHj51Y/a4XE
+         ZpLZAtjpxIzMuGcEo+yUm5vaRKHC0+Znofdt6zLLrT6oVsIW0PwseFCVg0KuvlQvqmwN
+         CMWrHkYzxr5+7wpiBKU6YmV2/SfkgrhL65LLzfcPgMvv0mDLwtVJ3kFfhqeXxM2Y2alX
+         gEP5cn1ds+lgXpVFU6ouk0sj36u5/xfUbYp/5B535b0hU8ufAnG7rq4RKYrVI3wb3wbI
+         aM4zV6TGwos12FKsg1ZvPUfyPhYq3S+M998/wfPS/ZfpaTFBZO8Acc4Xqj6RcuLHcvPJ
+         VwEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797400433; x=1798005233;
+        d=1e100.net; s=20260707; t=1797400436; x=1798005236;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eszuCMlMZgk+PxZIP+jolQmzFAfUAl98nmXM/WEwqVM=;
-        b=E5B5n8WEYMAXSZldPjQKVVfJdIBxmVKhHY9va4V21uSZzYHZ1DRG2Dg+XEOpsn+dmJ
-         7UqA2IMauihOdLL4bSrj3AOst/126ZLPJoz6TyCuK8RCONF2aAAe0boxIzByw2HGiexb
-         CS+I9vXwUk+VYYH9EPK2MSk+8r1ZAf8qlOSct1Ogpz38wx51BxJjg4uUl4sk/35hDrGU
-         rAwxqH8aX80UqPxxOFxPoSgcGkBhXVKXpiGFliT0HlaS6rxFdo+Ugx1+vAjikQX/aEZj
-         FCJ/cXbqXIX/O7pSF54ZUMjY3eRCVyGDWA0+YkCneJHTdLqcAoteeuOErGuFLpKqOFem
-         w8lg==
-X-Gm-Message-State: AB4q+uHqM3LZQXRn+JU37tBabdtuiizu4n0A8oDkRg8d3bpXYAphnWUA
-	HLvwpqvS91oIYMf1yHv9noNoXkPiTRf2ukBZ/Ae7jfvEnlHdJiireEC/wn02oKJYBMX5NWsJxfh
-	CivJErQ8s5w==
-X-Received: from oobhj14.prod.google.com ([2002:a05:6820:608e:b0:71d:ffcd:85de])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:338e:10b0:71b:d4fd:542b
- with SMTP id 006d021491bc7-71ff80b1c27mr721970eaf.85.1797400433184; Tue, 15
- Dec 2026 21:53:53 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:53:02 -0800
+        bh=hvoKK1s0yakBIS2Otxq2JJ0NoYnMJtpIbJOIa7bxpiI=;
+        b=Eaze9KzN0+L9o6+bTe9Ly4o3S0IOKNoRl3I71O9x2dJCTosfiziQeW7qOrayIeBOnv
+         olydavzW9Fza33e63RsTNtJsQkunO1w8Nl0heiV649a9JecGuEQ0MErfpufNRgwMVjC9
+         uqOBj0PApUD0DJxivzFCiYlNbAnmp4lRtriQ/pNMHBlT56WAc6wP9vUxvsHLXBgLIUUy
+         getuoBj0xsGQ7Jg1q9RkbfFzxuBdPmTaBZ8HL4UaGQxxuaPis04oxO8FMYSmaJfBFTNH
+         9kIaJz0N6jQS9/VpwJckc9En0ODVAZO0DuTlegSil3wyxB+YG6bzEQLPSFkRPJ9bhdhY
+         ZR5g==
+X-Gm-Message-State: AB4q+uEdGTw5751nhlgl9/2HELK110oL7J0Me7Pg8VysgkXlGpbq8bcx
+	4nLVgusLWqoA1cNVUxaWWKxFBzcg2ZNQnSiXeTuJDGzoFarWfLqzRJfvPRyfvlq6+HPgeGJCqCj
+	CYGyDSJcsRw==
+X-Received: from dybuo22.prod.google.com ([2002:a05:7301:c016:b0:38a:2acc:28c2])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:1913:b0:36f:551:2bd5
+ with SMTP id 5a478bee46e88-38a54367d13mr2354792eec.32.1797400435575; Tue, 15
+ Dec 2026 21:53:55 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:53:03 -0800
 In-Reply-To: <20261216055313.281856-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -79,9 +79,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216055313.281856-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216055313.281856-14-irogers@google.com>
-Subject: [PATCH v14 13/24] perf dso: Make loaded, binary_type, and
- bintype_searched atomic
+Message-ID: <20261216055313.281856-15-irogers@google.com>
+Subject: [PATCH v14 14/24] perf dso: Synchronize dso->data.file_size and avoid
+ TOCTOU in readers
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -92,287 +92,289 @@ To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Convert dso->loaded, dso->binary_type, and dso->bintype_searched to
-_Atomic fields with acquire/release ordering so they do not share a
-non-atomic bitfield with sibling flags (such as annotate_warned,
-debuginfo_warned, dbginfo_type, and has_srcline) and can be read
-locklessly:
-- Make dso->loaded an _Atomic bool accessed with acquire/release
-  ordering, and avoid redundant dso__set_loaded() writes when
-  dso__load() finds the DSO already loaded under dso__lock(dso).
-- Move dso->binary_type and dso->bintype_searched out of the shared
-  bitfield into _Atomic fields, publish binary_type before
-  bintype_searched with release ordering in
-  dso__find_binary_type_locked() (passing is_kallsyms=false explicitly
-  via __dso__build_id_filename() for DSO_BINARY_TYPE__BUILD_ID_CACHE*
-  instead of relying on speculative binary_type mutation during the
-  probe loop, and checking that binary_type/bintype_searched were not
-  updated concurrently on EMFILE retry exit), and add a lockless acquire
-  fast path in dso__find_binary_type().
+close_data_fd() resets dso->data.file_size = 0 while holding
+dso__data_open_lock (for example via close_first_dso() under
+RLIMIT_NOFILE pressure or dso__data_close()), while
+dso__data_file_size(), dso__data_size(), data_read_write_offset(), and
+addr_filter__entire_dso() read dso->data.file_size locklessly without
+synchronization.
 
+This causes two issues under concurrent file-descriptor closing:
+1. Plain 64-bit loads/stores race on dso->data.file_size (and can tear
+   on 32-bit targets).
+2. A reader can observe file_size != 0 in dso__data_file_size() and
+   then re-read file_size == 0 after a concurrent close_data_fd(),
+   causing spurious -1 failures in dso__data_read_offset() or spurious
+   0 sizes in dso__data_size() and addr_filter__entire_dso().
+
+Guard dso->data.file_size with the per-DSO dso->data.cache_lock
+(annotated with __guarded_by(&cache_lock) and accessed via
+RC_CHK_ACCESS(dso)->data.file_size under dso__cache_lock(dso) so Clang
+thread-safety analysis matches the lock expression directly, keeping
+cached reads concurrent without touching global dso__data_open_lock and
+avoiding 64-bit atomics that require -latomic on 32-bit targets; lock
+order is strictly dso__data_open_lock -> leaf cache_lock). Add a
+single-lock fast path in data_read_write_offset() so cached reads
+validate file_size and copy the first cached chunk from dso->data.cache
+under one down_read(dso__cache_lock(dso)) acquisition (falling through
+to cached_io() only for any remaining bytes), add
+dso__data_set_file_size() for external/BPF writers, return the observed
+size via an out-parameter from __dso__data_file_size(), switch
+addr_filter__entire_dso() to dso__data_size(), and remove the now-unused
+dso__data_file_size() helper whose return convention encouraged TOCTOU
+re-reads.
+
+Fixes: c3fbd2a606c5 ("perf tools: Add file size check and factor dso__data_read_offset")
+Fixes: 33bdedcea2d7 ("perf tools: Protect dso cache fd with a mutex")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/dso.c    | 47 +++++++++++++++++++++++++---------------
- tools/perf/util/dso.h    | 21 +++++++++++-------
- tools/perf/util/symbol.c |  3 ++-
- 3 files changed, 45 insertions(+), 26 deletions(-)
+ tools/perf/util/auxtrace.c |   6 ++-
+ tools/perf/util/dso.c      | 108 ++++++++++++++++++++++++++++++-------
+ tools/perf/util/dso.h      |   4 +-
+ tools/perf/util/machine.c  |   2 +-
+ 4 files changed, 96 insertions(+), 24 deletions(-)
 
+diff --git a/tools/perf/util/auxtrace.c b/tools/perf/util/auxtrace.c
+index 1a69a102db6c..a5d87ff05c06 100644
+--- a/tools/perf/util/auxtrace.c
++++ b/tools/perf/util/auxtrace.c
+@@ -2962,14 +2962,16 @@ static int find_dso_sym(struct dso *dso, const char *sym_name, u64 *start,
+ 
+ static int addr_filter__entire_dso(struct addr_filter *filt, struct dso *dso)
+ {
+-	if (dso__data_file_size(dso, NULL)) {
++	off_t size = dso__data_size(dso, NULL);
++
++	if (size < 0) {
+ 		pr_err("Failed to determine filter for %s\nCannot determine file size.\n",
+ 		       filt->filename);
+ 		return -EINVAL;
+ 	}
+ 
+ 	filt->addr = 0;
+-	filt->size = dso__data(dso)->file_size;
++	filt->size = size;
+ 
+ 	return 0;
+ }
 diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index 2246cdd541d7..b3f52471cb3c 100644
+index b3f52471cb3c..cf883e452f2f 100644
 --- a/tools/perf/util/dso.c
 +++ b/tools/perf/util/dso.c
-@@ -3,6 +3,7 @@
- 
- #include <assert.h>
- #include <errno.h>
-+#include <stdatomic.h>
- #include <stdlib.h>
- 
- #include <asm/bug.h>
-@@ -165,12 +166,12 @@ int dso__read_binary_type_filename(const struct dso *dso,
- 		break;
+@@ -755,7 +755,9 @@ static void close_data_fd(struct dso_data *dso_data) __must_hold(&dso__data_open
+ 	if (dso_data->fd >= 0) {
+ 		close(dso_data->fd);
+ 		dso_data->fd = -1;
++		down_write(&dso_data->cache_lock);
+ 		dso_data->file_size = 0;
++		up_write(&dso_data->cache_lock);
+ 		dso__list_del(dso_data);
  	}
- 	case DSO_BINARY_TYPE__BUILD_ID_CACHE:
--		if (dso__build_id_filename(dso, filename, size, false) == NULL)
-+		if (__dso__build_id_filename(dso, filename, size, false, false) == NULL)
- 			ret = -1;
- 		break;
- 
- 	case DSO_BINARY_TYPE__BUILD_ID_CACHE_DEBUGINFO:
--		if (dso__build_id_filename(dso, filename, size, true) == NULL)
-+		if (__dso__build_id_filename(dso, filename, size, true, false) == NULL)
- 			ret = -1;
- 		break;
- 
-@@ -857,6 +858,7 @@ static int dso__find_binary_type_locked(struct dso *dso)
- 		dso__symtab_type(dso),
- 		DSO_BINARY_TYPE__NOT_FOUND,
- 	};
-+	enum dso_binary_type type;
- 	int i = 0;
- 	char *path;
- 	bool found = false;
-@@ -865,9 +867,9 @@ static int dso__find_binary_type_locked(struct dso *dso)
- 
- 	if (dso__bintype_searched(dso))
- 		return dso__binary_type(dso);
--	dso__set_bintype_searched(dso);
- 
--	switch (dso__binary_type(dso)) {
-+	type = dso__binary_type(dso);
-+	switch (type) {
- 	case DSO_BINARY_TYPE__KALLSYMS:
- 	case DSO_BINARY_TYPE__GUEST_KALLSYMS:
- 	case DSO_BINARY_TYPE__VMLINUX:
-@@ -876,13 +878,15 @@ static int dso__find_binary_type_locked(struct dso *dso)
- 	case DSO_BINARY_TYPE__GUEST_KCORE:
- 		/* Nothing to do with kernel images */
- 		WARN_ON(!dso__kernel(dso));
--		return dso__binary_type(dso);
-+		dso__set_bintype_searched(dso);
-+		return type;
- 	case DSO_BINARY_TYPE__BPF_PROG_INFO:
- 	case DSO_BINARY_TYPE__BPF_IMAGE:
- 	case DSO_BINARY_TYPE__OOL:
- 	case DSO_BINARY_TYPE__JAVA_JIT:
- 		/* Same for the special DSOs */
--		return dso__binary_type(dso);
-+		dso__set_bintype_searched(dso);
-+		return type;
- 	case DSO_BINARY_TYPE__GUEST_KMODULE:
- 	case DSO_BINARY_TYPE__GUEST_KMODULE_COMP:
- 	case DSO_BINARY_TYPE__SYSTEM_PATH_KMODULE:
-@@ -908,10 +912,9 @@ static int dso__find_binary_type_locked(struct dso *dso)
- 
- 	do {
- 		struct nscookie nsc;
--		enum dso_binary_type type = binary_type_data[i++];
- 		bool nsenter = false;
- 
--		dso__set_binary_type(dso, type);
-+		type = binary_type_data[i++];
- 
- 		errno = 0;
- 		path = __dso__get_filename(dso, "", &decomp, type, &nsc, &nsenter);
-@@ -930,18 +933,18 @@ static int dso__find_binary_type_locked(struct dso *dso)
- 			nsinfo__mountns_exit(&nsc);
- 
- 		if (found)
--			return type;
-+			break;
- 		else if (saved_errno == EMFILE)
- 			goto open_err;
- 
--	} while (dso__binary_type(dso) != DSO_BINARY_TYPE__NOT_FOUND);
-+	} while (type != DSO_BINARY_TYPE__NOT_FOUND);
- 
--	return dso__binary_type(dso);
-+	dso__set_binary_type(dso, type);
-+	dso__set_bintype_searched(dso);
-+	return type;
- 
- open_err:
- 	/* Too many open files.  Allow retry after closing one. */
--	RC_CHK_ACCESS(dso)->bintype_searched = 0;
--	dso__set_binary_type(dso, DSO_BINARY_TYPE__NOT_FOUND);
- 	return -1;
+ }
+@@ -1091,10 +1093,11 @@ static ssize_t bpf_read(struct dso *dso, u64 offset, char *data)
+ 	return size;
  }
  
-@@ -949,11 +952,13 @@ static int dso__find_binary_type_locked(struct dso *dso)
- static int __dso__find_binary_type(struct dso *dso)
- 	__must_hold(&dso__data_open_lock)
+-static int bpf_size(struct dso *dso)
++static int bpf_size(struct dso *dso, u64 *size_out)
  {
-+	enum dso_binary_type orig_type = DSO_BINARY_TYPE__NOT_FOUND;
- 	int ret;
- 	int retry = 0;
+ 	struct bpf_prog_info_node *node;
+ 	struct dso_bpf_prog *dso_bpf_prog = dso__bpf_prog(dso);
++	u64 len;
  
- again:
- 	mutex_lock(dso__lock(dso));
-+	orig_type = dso__binary_type(dso);
- 	ret = dso__find_binary_type_locked(dso);
- 	mutex_unlock(dso__lock(dso));
- 
-@@ -966,8 +971,12 @@ static int __dso__find_binary_type(struct dso *dso)
- 
- 	if (ret == -1) {
- 		mutex_lock(dso__lock(dso));
-+		if (!dso__bintype_searched(dso) &&
-+		    dso__binary_type(dso) == orig_type) {
-+			dso__set_binary_type(dso, DSO_BINARY_TYPE__NOT_FOUND);
-+			dso__set_bintype_searched(dso);
-+		}
- 		ret = dso__binary_type(dso);
--		dso__set_bintype_searched(dso);
- 		mutex_unlock(dso__lock(dso));
+ 	node = perf_env__find_bpf_prog_info(dso_bpf_prog->env, dso_bpf_prog->id);
+ 	if (!node || !node->info_linear) {
+@@ -1102,7 +1105,9 @@ static int bpf_size(struct dso *dso)
+ 		return -1;
  	}
  
-@@ -979,6 +988,9 @@ enum dso_binary_type dso__find_binary_type(struct dso *dso)
- {
- 	int ret;
+-	dso__data(dso)->file_size = node->info_linear->info.jited_prog_len;
++	len = node->info_linear->info.jited_prog_len;
++	dso__data_set_file_size(dso, len);
++	*size_out = len;
+ 	return 0;
+ }
+ #endif // HAVE_LIBBPF_SUPPORT
+@@ -1347,13 +1352,44 @@ static ssize_t cached_io(struct dso *dso, struct machine *machine,
+ 	return r;
+ }
  
-+	if (dso__bintype_searched(dso))
-+		return dso__binary_type(dso);
+-static int file_size(struct dso *dso, struct machine *machine)
++static int __dso__data_file_size(struct dso *dso, struct machine *machine,
++				 u64 *size_out)
+ {
+ 	int ret = 0;
+ 	struct stat st;
+ 
++	/*
++	 * Fast path: read cached file_size under the per-DSO cache_lock so
++	 * cached reads stay concurrent and never stall on the global
++	 * dso__data_open_lock.
++	 */
++	down_read(dso__cache_lock(dso));
++	if (RC_CHK_ACCESS(dso)->data.file_size) {
++		*size_out = RC_CHK_ACCESS(dso)->data.file_size;
++		up_read(dso__cache_lock(dso));
++		return 0;
++	}
++	up_read(dso__cache_lock(dso));
 +
  	mutex_lock(&dso__data_open_lock);
- 	ret = __dso__find_binary_type(dso);
- 	mutex_unlock(&dso__data_open_lock);
-@@ -1857,7 +1869,7 @@ int dso__name_len(const struct dso *dso)
++	down_read(dso__cache_lock(dso));
++	if (RC_CHK_ACCESS(dso)->data.file_size) {
++		*size_out = RC_CHK_ACCESS(dso)->data.file_size;
++		up_read(dso__cache_lock(dso));
++		goto out;
++	}
++	up_read(dso__cache_lock(dso));
  
- bool dso__loaded(const struct dso *dso)
- {
--	return RC_CHK_ACCESS(dso)->loaded;
-+	return atomic_load_explicit(&RC_CHK_ACCESS(dso)->loaded, memory_order_acquire);
++	if (dso__data(dso)->status == DSO_DATA_STATUS_ERROR) {
++		ret = -1;
++		goto out;
++	}
++#ifdef HAVE_LIBBPF_SUPPORT
++	if (dso__binary_type(dso) == DSO_BINARY_TYPE__BPF_PROG_INFO) {
++		mutex_unlock(&dso__data_open_lock);
++		return bpf_size(dso, size_out);
++	}
++#endif
+ 	/*
+ 	 * dso__data(dso)->fd might be closed if other thread opened another
+ 	 * file (dso) due to open file limit (RLIMIT_NOFILE).
+@@ -1372,25 +1408,21 @@ static int file_size(struct dso *dso, struct machine *machine)
+ 		dso__data(dso)->status = DSO_DATA_STATUS_ERROR;
+ 		goto out;
+ 	}
+-	dso__data(dso)->file_size = st.st_size;
++	down_write(dso__cache_lock(dso));
++	RC_CHK_ACCESS(dso)->data.file_size = (u64)st.st_size;
++	up_write(dso__cache_lock(dso));
++	*size_out = (u64)st.st_size;
+ 
+ out:
+ 	mutex_unlock(&dso__data_open_lock);
+ 	return ret;
  }
  
- bool dso__sorted_by_name(const struct dso *dso)
-@@ -1892,10 +1904,11 @@ struct dso *dso__new_id(const char *name, const struct dso_id *id)
- 		dso->data_types = RB_ROOT;
- 		dso->global_vars = RB_ROOT;
- 		dso->symtab_type = DSO_BINARY_TYPE__NOT_FOUND;
--		dso->binary_type = DSO_BINARY_TYPE__NOT_FOUND;
-+		atomic_init(&dso->binary_type, DSO_BINARY_TYPE__NOT_FOUND);
-+		atomic_init(&dso->bintype_searched, false);
- 		dso->dbginfo_type = DSO_BINARY_TYPE__NOT_FOUND;
- 		dso->is_64_bit = (sizeof(void *) == 8);
--		dso->loaded = 0;
-+		atomic_init(&dso->loaded, false);
- 		dso->rel = 0;
- 		dso->has_srcline = 1;
- 		dso->a2l_fails = 1;
+-int dso__data_file_size(struct dso *dso, struct machine *machine)
++void dso__data_set_file_size(struct dso *dso, u64 file_size)
+ {
+-	if (dso__data(dso)->file_size)
+-		return 0;
+-
+-	if (dso__data(dso)->status == DSO_DATA_STATUS_ERROR)
+-		return -1;
+-#ifdef HAVE_LIBBPF_SUPPORT
+-	if (dso__binary_type(dso) == DSO_BINARY_TYPE__BPF_PROG_INFO)
+-		return bpf_size(dso);
+-#endif
+-	return file_size(dso, machine);
++	down_write(dso__cache_lock(dso));
++	RC_CHK_ACCESS(dso)->data.file_size = file_size;
++	up_write(dso__cache_lock(dso));
+ }
+ 
+ /**
+@@ -1402,22 +1434,60 @@ int dso__data_file_size(struct dso *dso, struct machine *machine)
+  */
+ off_t dso__data_size(struct dso *dso, struct machine *machine)
+ {
+-	if (dso__data_file_size(dso, machine))
++	u64 sz = 0;
++
++	if (__dso__data_file_size(dso, machine, &sz))
+ 		return -1;
+ 
+ 	/* For now just estimate dso data size is close to file size */
+-	return dso__data(dso)->file_size;
++	return sz;
+ }
+ 
+ static ssize_t data_read_write_offset(struct dso *dso, struct machine *machine,
+ 				      u64 offset, u8 *data, ssize_t size,
+ 				      bool out)
+ {
+-	if (dso__data_file_size(dso, machine))
++	u64 sz = 0;
++
++	/*
++	 * Fast path: validate offset against cached file_size and serve the
++	 * first cached chunk under one dso__cache_lock(dso) acquisition,
++	 * falling back to cached_io() only for any remaining bytes.
++	 */
++	if (out && size > 0 && offset + (u64)size >= offset) {
++		down_read(dso__cache_lock(dso));
++		sz = RC_CHK_ACCESS(dso)->data.file_size;
++		if (sz) {
++			struct dso_cache *cache;
++
++			if (offset > sz) {
++				up_read(dso__cache_lock(dso));
++				return -1;
++			}
++			cache = __dso_cache__find(dso, offset);
++			if (cache) {
++				ssize_t r = dso_cache__memcpy(cache, offset, data,
++							      size, true);
++				ssize_t rest;
++
++				up_read(dso__cache_lock(dso));
++				if (r <= 0 || r == size)
++					return r;
++				rest = cached_io(dso, machine, offset + r,
++						 data + r, size - r, out);
++				return rest < 0 ? rest : r + rest;
++			}
++			up_read(dso__cache_lock(dso));
++			return cached_io(dso, machine, offset, data, size, out);
++		}
++		up_read(dso__cache_lock(dso));
++	}
++
++	if (__dso__data_file_size(dso, machine, &sz))
+ 		return -1;
+ 
+ 	/* Check the offset sanity. */
+-	if (offset > dso__data(dso)->file_size)
++	if (offset > sz)
+ 		return -1;
+ 
+ 	if (offset + size < offset)
 diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-index bbdf3318e8db..128f8adad6b5 100644
+index 128f8adad6b5..a9c37744f9d4 100644
 --- a/tools/perf/util/dso.h
 +++ b/tools/perf/util/dso.h
-@@ -6,6 +6,7 @@
- #include <linux/types.h>
- #include <linux/rbtree.h>
- #include <sys/types.h>
-+#include <stdatomic.h>
- #include <stdbool.h>
- #include <stdio.h>
- #include <linux/bitops.h>
-@@ -371,7 +372,6 @@ DECLARE_RC_STRUCT(dso) {
- 	 * the binary or the debug file.  Let's separate them.
- 	 */
- 	enum dso_binary_type	symtab_type:8;
--	enum dso_binary_type	binary_type:8;
- 	enum dso_binary_type	dbginfo_type:8;
- 	enum dso_space_type	kernel:2;
- 	enum dso_swap_type	needs_swap:2;
-@@ -386,9 +386,10 @@ DECLARE_RC_STRUCT(dso) {
- 	u8		 short_name_allocated:1;
- 	u8		 long_name_allocated:1;
- 	u8		 is_64_bit:1;
--	u8		 bintype_searched:1;
- 	u8		 debuginfo_searched:1;
--	bool		 loaded;
-+	_Atomic u8	 binary_type;
-+	_Atomic bool	 bintype_searched;
-+	_Atomic bool	 loaded;
- 	/* Under the DSO lock. */
- 	enum dso_lazy_names lazy_names;
- 	u8		 rel;
-@@ -646,7 +647,7 @@ static inline enum dso_load_errno *dso__load_errno(struct dso *dso)
+@@ -311,7 +311,7 @@ struct dso_data {
+ 	int		 fd;
+ 	int		 status;
+ 	u32		 status_seen;
+-	u64		 file_size;
++	u64		 file_size __guarded_by(&cache_lock);
+ #ifdef HAVE_LIBUNWIND_SUPPORT
+ 	u64		 elf_base_addr;
+ 	u64		 debug_frame_offset;
+@@ -951,7 +951,7 @@ bool dso__data_get_fd(struct dso *dso, struct machine *machine, int *fd)
+ void dso__data_put_fd(struct dso *dso) __releases(&dso__data_open_lock);
+ void dso__data_close(struct dso *dso) __must_not_hold(&dso__data_open_lock);
  
- static inline void dso__set_loaded(struct dso *dso)
- {
--	RC_CHK_ACCESS(dso)->loaded = true;
-+	atomic_store_explicit(&RC_CHK_ACCESS(dso)->loaded, true, memory_order_release);
- }
- 
- static inline enum dso_lazy_names dso__lazy_names(const struct dso *dso)
-@@ -987,22 +988,26 @@ enum dso_binary_type dso__find_binary_type(struct dso *dso);
- 
- static inline enum dso_binary_type dso__binary_type(const struct dso *dso)
- {
--	return RC_CHK_ACCESS(dso)->binary_type;
-+	return atomic_load_explicit(&RC_CHK_ACCESS(dso)->binary_type,
-+				    memory_order_relaxed);
- }
- 
- static inline void dso__set_binary_type(struct dso *dso, enum dso_binary_type bt)
- {
--	RC_CHK_ACCESS(dso)->binary_type = bt;
-+	atomic_store_explicit(&RC_CHK_ACCESS(dso)->binary_type, bt,
-+			      memory_order_relaxed);
- }
- 
- static inline bool dso__bintype_searched(const struct dso *dso)
- {
--	return RC_CHK_ACCESS(dso)->bintype_searched;
-+	return atomic_load_explicit(&RC_CHK_ACCESS(dso)->bintype_searched,
-+				    memory_order_acquire);
- }
- 
- static inline void dso__set_bintype_searched(struct dso *dso)
- {
--	RC_CHK_ACCESS(dso)->bintype_searched = 1;
-+	atomic_store_explicit(&RC_CHK_ACCESS(dso)->bintype_searched, true,
-+			      memory_order_release);
- }
- 
- static inline bool dso__is_vmlinux(const struct dso *dso)
-diff --git a/tools/perf/util/symbol.c b/tools/perf/util/symbol.c
-index d0c99b9a1eed..54394a0a03a2 100644
---- a/tools/perf/util/symbol.c
-+++ b/tools/perf/util/symbol.c
-@@ -2494,7 +2494,7 @@ int dso__load(struct dso *dso, struct map *map)
- 	/* check again under the dso->lock */
- 	if (dso__loaded(dso)) {
- 		ret = 1;
--		goto out;
-+		goto out_unlock;
- 	}
- 
- 	kmod = dso__is_kmod(dso);
-@@ -2675,6 +2675,7 @@ int dso__load(struct dso *dso, struct map *map)
- 		ret = 0;
- out:
- 	dso__set_loaded(dso);
-+out_unlock:
- 	mutex_unlock(dso__lock(dso));
- 
- 	return ret;
+-int dso__data_file_size(struct dso *dso, struct machine *machine);
++void dso__data_set_file_size(struct dso *dso, u64 file_size);
+ off_t dso__data_size(struct dso *dso, struct machine *machine);
+ ssize_t dso__data_read_offset(struct dso *dso, struct machine *machine,
+ 			      u64 offset, u8 *data, ssize_t size);
+diff --git a/tools/perf/util/machine.c b/tools/perf/util/machine.c
+index 5fbc5941a2bc..1bf1838e3f1b 100644
+--- a/tools/perf/util/machine.c
++++ b/tools/perf/util/machine.c
+@@ -799,7 +799,7 @@ static int machine__process_ksymbol_register(struct machine *machine,
+ 		}
+ 		if (event->ksymbol.ksym_type == PERF_RECORD_KSYMBOL_TYPE_OOL) {
+ 			dso__set_binary_type(dso, DSO_BINARY_TYPE__OOL);
+-			dso__data(dso)->file_size = event->ksymbol.len;
++			dso__data_set_file_size(dso, event->ksymbol.len);
+ 			dso__set_loaded(dso);
+ 		} else if (event->ksymbol.ksym_type == PERF_RECORD_KSYMBOL_TYPE_BPF &&
+ 			   is_bpf_image(event->ksymbol.name)) {
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
