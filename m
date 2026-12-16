@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797408602;
-	b=DkvCk0FB6UUmD/0NGndLPzc5D6mXT6zpefiXT/pokgcbWHD3qil3Eb0J7L/rYARWSuqr
-	 SR5fekPZ9MCD/k5DLspgoRQeF+lUOHVO2ITd5wKnqR30MjFOVYGe5yGIkX5HcQd+fKlPX
-	 VVoFDVNCrxqa3pJmiaPV0H5wHg+D5LFWRioCyqxs3iJdHWkr5zQzAc2bzSnxLubPgZ8Wn
-	 jiF8agiUfR9yS/a3VXXyOyke7bwFHM5sldEum9ZnIwxEyWMZUvj/0b5B0hfLD3h08a+jb
-	 aTVwK0jU0tbqhDay7HHchsPFe7BkJaH1+eUE3Z6qBS6qGSl6QpXZHehmGvfmIX9qjLg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408602;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zgN4TLb6cLash2dlZJKFctd2qsMoH5/UkvHh1bzRoRs=;
-	b=PPylbESkCv+CFzYbmkj8oulfYMogU8q13vBDao5v5QzYLzhOGE3cJpcBNO/xa4t3f5v/
-	 DYjqIovK2vgbAeHD21CTM9/+MXBYPUopHUnJaf/GteLYQqT+Hx03OwJGbxYU3jCC/o4zV
-	 BvpRt/xDt0nLjLu+DzULnVC6FCCklb+IojgxNq9MnotlLzRmo4KWHf9fkexDp/STa0oVX
-	 NXkJ68/pC7vY//O9lQw2vZ9SBgqpksS99QL+gwNEX0ksMuyoohs+jXjir91mNh40EuMRK
-	 xb9PV6ra2ngwAs2fsNUSv8lKXxX6X/3AiF+Mp98wEm3NzQNHEtAif4O3Tge+zV70eeA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UgEWmM1G;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797408665;
+	b=GcrN4gdLad8Yg9h79/+PCbTGj9IA8p0m4LHxgO+J/61ve0PutFnUOx9DfInyLz08vQqt
+	 qf7oyOI/9n56sDxiTZ+Pq1VgE4nGoqPmMDpGd4AixJBrC40GWt0p4G+iVr2hWVU2eVoj1
+	 uF96roQ8j8XaisZaERsl10eB+PrCMwN5aP9gY/5uYoKaNO9FOfQL9kscm+YZVJm80lYSj
+	 DMnI/k3LLIPlqsezL4t9F8y5OAV/eQOpmLUS4KlYJZB2RNpSrFnn2u+G4UL9onOY6HSzy
+	 1nHr5BRfcG96VWC7S2DU/vZ8eWtbYN2I9e/61CgzpPmCt+awo7EiIJmuf93PfSJC47A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408665;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=H8+5u93ahbggeYjG20zM8KODwOHJnNIeE7TGO1yN6h0=;
+	b=lP6aALq0zCr7lqs8+J3KP5nBE9sdP1D7eb7XEN4cwh2TBFgbyWc3VKDzMMq3SZ5FrXkK
+	 tVopC1q8vX6MzoiIk1zlATAObO0xkaVuCnQH7cJLrsVRH8g9CXICfDlBpaunM7tqmpjQg
+	 0FesY4672C2TYFL0l8eng//pVw82nbxTF6ByTdu10NHNrxVj10LxlHghHNHAxOyS5qXBG
+	 XA79uM4d2nVBNYgLb6KjpUOwO0H5AbaSr+9YoTt/dNA9cMG95DVrsPmL2WSz+kRFRpSOO
+	 boocAbtqfhULOummxtdYqn3NrudQt8ITfvY940amAAMaDqWXZo6897ObFQ4jiq6L0Mg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVpFrPsH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE57606A31D
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 08:10:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CE57606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EEB6606A31F
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 08:11:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UgEWmM1G
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-56020306a65so146341cf.1
-        for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 00:10:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797408600; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SkglNmTwOzKsRLndRhgpi0cSpxXYh4w+SQlu1gUcIShddQHhr+Qvr3/aMt8/aK2rIz
-         CRBscjyBRSJhnN0kEPhzoTM9307Aj8LqCYEbJFcMMo2WXgT99Ktil578c6hjAzByJKKb
-         4DWvPg88VWG4964dIQV4EC5xUSY+nO1C/UeH2QBacfC3MJOL3+WVSTZJM5eG056I8ptI
-         5BANHA/TELHbhktKRgjpN0BeOG4tLn8ZoDFVNAj3uaDG4jO5t9a8q0XW5vppbuZfLXie
-         yEgejfgKb7xRtt+jVxQJlvieSyGlgPxyVgQzO9UfKjsLFZUYaSyH9p1zm7lc4XNauTRW
-         3B9A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zgN4TLb6cLash2dlZJKFctd2qsMoH5/UkvHh1bzRoRs=;
-        fh=U3BQPTBhl/wJ4NsO8xsWOqOD+WlcwnTXVDQ3GMvMn3c=;
-        b=XFQyHW++R/MzI/v3SvmE70F6cm8J9FazyzVmB4RHQUgFpKIO7ZRLeueY3DRNeBBmjL
-         +xhCXAzJCroB/lr8nxqz4CTtGP0gkUbmfW/2xcNr3V3eBAM6fwdY0q1vq9EBbZ5S9srZ
-         0X9EZiihfmm/5+v1mBGw1Owy2KhejLroo61z7pQlr6J8s4E8Oa6SRVI+kMe3gE0MMHhv
-         uG4IhMPsuj0M2xWG8wItRiPcXDy23wslwCmpV1t111ZbvLKiXTrcURHoHkdDuYvvX4cZ
-         SYtPGr3KcgbEd+qnQk8QKyUgXMzXdm/o/Ck+cOuXDsXji2tS6hZPW7DrE0yUCQgrxGo/
-         NgpA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797408600; x=1798013400; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zgN4TLb6cLash2dlZJKFctd2qsMoH5/UkvHh1bzRoRs=;
-        b=UgEWmM1GjPwn3DUCfEhtYx1YauahZ01K6qfm2ukpZuCkFdnBO/k3dlvt9SsUbnXh82
-         1bYopk4kc0IKgJJ5r3JFynVhWEiAiJvgyBYUAfU7mZqXOqpHvQIv6GfLX1WV0mBcPUxV
-         wIxi9qAUGlqWSUFCqQ/4rm7tuRt9zntm+EqrA5OVNX0mtXkQiEdoVdUdZIJZxnVmu/u3
-         r44RlsfZnChPLX4dod4l2TwBlRworLWfmmo6BO/aaoF2sgPE0AIA9iIM4Y/zbe33J5br
-         WW06glJekTVXOb0ojuwV/5lDf4nVtu/QKXX0BdXKX3Lj6T7f++O4t7gUInbZFy2b0ftv
-         puug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797408600; x=1798013400;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zgN4TLb6cLash2dlZJKFctd2qsMoH5/UkvHh1bzRoRs=;
-        b=C41M5buHlSTYjJN/dAuidkxyX9tJBRWb5/m3sRGnMM48BhBSAGapJ3I6cCqi2NieLb
-         iuFcOm1BBjZXbRpYCRpUxffwvQ4jPNl3AoI9e0+QuIcTMyZdg31+wy3kGQ+xEx5VmL71
-         wloEzh+xB56K3s6Ww3E5VJ8Hif84dG9gBz7CUdEa8/9L3D3spbzFSpT62pVGiCPFbPji
-         swuRMFCInCllH7iD6rfspde06GCOeL1eWCmnZyH9ikntUhhJ3B0Q0vVa3ABtrhGK6g21
-         zrk6HsPrKDj7o6jwOlvn+L6l8aEN0xj3L5DoU1+IPcio7zBBJR/agPjA5eXpF0Zq2g4P
-         qLDQ==
-X-Forwarded-Encrypted: i=1; AL+hErGodvWZ10nVD7gAYVIe7LHePtz4d+RjxpRWR/lSW2NwllIctY2qK6WkGaD/iORQGtbkua5aWYvLZBMM/J9YrRSM@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDqZ136sYEuOALGyerw0rK+rkumKJXWRuacsEwJm7NaGZ1t8oz
-	vHEMWa0hudMt1xk1znG7K58OU6iik8cuB1ppVciJ5JYGYAbHMio0BjasVe5S5YqcflWqPh4XWkG
-	5jBuKo4/l+SaUwLgR3p4q8Q0wxqpVHIfuLJG4CXVMJ+UjZpfzg9Wgpkkb
-X-Gm-Gg: AZFdTZexHv9jV8XiYRPT46sbmyxPgUoXRWJZqft0RiZbHYjdadotrKcJZDEb7144Jjx
-	Ma7mwVDPTj4ul9LKAJRMDs8fXgN1dJFnXzRtY83lF7xsnbHB9BPOlGYKeMsx2TCYnhJaeEvqZe3
-	ai0cHJFJelgoU3oiyX72oB1YeXX1AGZpSJVZd4xaO1ixvryUksVZKNNCKIXj+Alvih8Uwh45XvR
-	1l3iQjM2Bks1mec6KFJuucvI2lj8ZLR/6mcG4gNcy4OZG1A5shMdfNNnyUY3M6OFyk15cbMnPsB
-	pDE9NlDI8166vAAEDALPR+KtFgLc/gbuK3Vg2WnkL8o/wM9Yr/TeNcj33U2coVEslz1T/gdEtyO
-	5mVXZaB11F5DSovU1+C5DVBryDnUk+i5KYoiodC/IhkMaYvZ1FmOcGBa/mUF13hCcWweIlUPrbO
-	ZB4N4o
-X-Received: by 2002:a05:622a:6d02:20b0:560:2907:1a80 with SMTP id
- d75a77b69052e-5603d7d74d2mr8834761cf.8.1797408600077; Wed, 16 Dec 2026
- 00:10:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVpFrPsH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31F0C1F00936;
+	Wed, 16 Dec 2026 08:11:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797408665;
+	bh=H8+5u93ahbggeYjG20zM8KODwOHJnNIeE7TGO1yN6h0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=RVpFrPsHkmQLZ3sRy7OdY5vcQtJGH+swyw+HZvKWVfAcrEC/LlNisDFYwmQJNv59a
+	 jMQUAgxHukAeMmTIz8FzVjT/IVz6C2Btt2jGYSKs9tV0QYhS2hDMXc+lKmNDPP4coS
+	 3xEKqHzM11KJw0Nk/0so24AnpQf2NKjuADc0fONxtIqfB4OxkqqVGy5ul8JjKdhJyP
+	 Un/VjvNG1gFUepc23BWjwpkh+vIqZTOHf+S5dU48LT8tXhKjTHpb5isSWgd06UgS5S
+	 GAkKzRvRf6UnLPajZ+NA7FVitXWwdALiM/IVzJCrHqJlqkLeoO6M67qDRHyfxizpF5
+	 iQNFzDHh/9YAQ==
+Message-ID: <sashiko-outbox-272456@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 6/9] perf stat bperf cgroup: Decouple cgroup enabled
+ runtime and skip inactive event updates
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ian Rogers" <irogers@google.com>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261216075243.1039370-7-irogers@google.com>
+References: <20261216075243.1039370-1-irogers@google.com>
+ <20261216075243.1039370-7-irogers@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -105,82 +61,185 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216055313.281856-1-irogers@google.com> <20261216055313.281856-12-irogers@google.com>
- <sashiko-outbox-272356@kernel.org> <ayJGEuN2NDvVMWUO@google.com>
-In-Reply-To: <ayJGEuN2NDvVMWUO@google.com>
-From: Ian Rogers <irogers@google.com>
-Date: Wed, 16 Dec 2026 00:09:48 -0800
-X-Gm-Features: Aa3M54rzEhhoxfGOMZK8rUT4EIHuNRjlrKzNbmgB0E6XvwMVi6bc0ugBfgEMA3E
-Message-ID: <CAP-5=fWXy4Xi-GmFQJ03-jiDhrJcFrriQetwLXFFNfw8cdLc1Q@mail.gmail.com>
-Subject: Re: [PATCH v14 11/24] perf config: Add core.lazy-load-symbols config
- and CLI options
-To: Namhyung Kim <namhyung@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, linux-perf-users@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 08:11:04 +0000
 
-On Wed, Dec 16, 2026 at 12:04=E2=80=AFAM Namhyung Kim <namhyung@kernel.org>=
- wrote:
->
-> On Wed, Dec 16, 2026 at 07:10:16AM +0000, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [Low] perf bench: unreachable lazy_load_symbols restore in
-> >   bench_symbols()
-> > --
-> >
-> > commit 36965c61691284292f8b7443b8370ed60c64e835
-> > Author: Ian Rogers <irogers@google.com>
-> >
-> > perf config: Add core.lazy-load-symbols config and CLI options
-> >
-> > This commit adds the core.lazy-load-symbols configuration option and ex=
-poses
-> > --[no-]lazy-load-symbols on several perf subcommands and the internals/=
-symbols
-> > benchmark.
-> >
-> > > diff --git a/tools/perf/bench/symbols.c b/tools/perf/bench/symbols.c
-> > > index c5043fc081982..0dcdd09762117 100644
-> > > --- a/tools/perf/bench/symbols.c
-> > > +++ b/tools/perf/bench/symbols.c
-> >
-> > [ ... ]
-> >
-> > > @@ -238,17 +240,21 @@ int bench_symbols(int argc, const char **argv)
-> > >     char exe_buf[PATH_MAX];
-> > >     const char *path;
-> > >     bool orig_demangle;
-> > > +   bool orig_lazy =3D symbol_conf.lazy_load_symbols;
-> > >     bool skipped =3D false;
-> > >     int err;
-> > >
-> > >     argc =3D parse_options(argc, argv, options, bench_usage, 0);
-> > >     if (argc) {
-> > >             usage_with_options(bench_usage, options);
-> > > +           symbol_conf.lazy_load_symbols =3D orig_lazy;
-> > >             exit(EXIT_FAILURE);
-> > >     }
-> >
-> > [Severity: Low]
-> > Is the restore of symbol_conf.lazy_load_symbols after usage_with_option=
-s()
-> > unreachable?  usage_with_options() is declared __noreturn in
-> > tools/lib/subcmd/parse-options.h and terminates the process directly, s=
-o
-> > this assignment can never execute.
->
-> Ok, I can delete it while processing the series.
->
-> Ian, I think it's ready up to this patch and the later would conflict
-> with my changes.  I plan to merge 1-11 first and rebase my series on
-> top.  I'll drop the first 4 of the v13 from the tmp branch.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] perf stat: global reading flag adds per-switch atomics in
+  bperf_cgroup_count()
+- [Medium] perf stat: interval reread amplifies full-CPU lookups and
+  sleeps on busy cgroups
+--
 
-Sgtm. I can rebase the shrinking changes afterwards.
+commit 89395f8a61cf6ad1d5398c8caad1e6eebf5d9764
+Author: Ian Rogers <irogers@google.com>
 
-Thanks,
-Ian
+perf stat bperf cgroup: Decouple cgroup enabled runtime and skip inactive e=
+vent updates
 
-> Thanks,
-> Namhyung
->
+This commit tracks per-cgroup enabled runtime in a separate cgrp_runtime
+per-CPU map with a seqlock so on_cgrp_switch() can skip cgrp_readings
+updates for inactive flexible events while keeping enabled/running ratios
+accurate during perf stat -I interval reads.
+
+> diff --git a/tools/perf/util/bpf_counter_cgroup.c b/tools/perf/util/bpf_c=
+ounter_cgroup.c
+> index 1b0504486ff3c..882c609094691 100644
+> --- a/tools/perf/util/bpf_counter_cgroup.c
+> +++ b/tools/perf/util/bpf_counter_cgroup.c
+
+[ ... ]
+
+> @@ -383,7 +463,187 @@ static int bperf_cgrp__disable(struct evsel *evsel)
+
+[ ... ]
+
+> +		for (retry =3D 0; retry < BPERF_CGRP_REREAD_MAX_RETRIES &&
+> +		     remaining > 0; retry++) {
+
+[ ... ]
+
+> +			__atomic_thread_fence(__ATOMIC_ACQUIRE);
+> +			err =3D bpf_map_lookup_elem(reading_map_fd, &idx, values);
+> +			if (err)
+> +				return err;
+> +			__atomic_thread_fence(__ATOMIC_ACQUIRE);
+> +			err =3D bpf_map_lookup_elem(runtime_map_fd, &cgrp_idx,
+> +						  rt_cur);
+> +			if (err)
+> +				return err;
+
+[ ... ]
+
+> @@ -424,19 +737,100 @@ static int bperf_cgrp__read(struct evsel *evsel)
+
+[ ... ]
+
+> +		if (live && (batch_count =3D=3D BPERF_CGRP_SEQ_BATCH ||
+> +			     ev_in_cgrp + 1 =3D=3D num_events)) {
+> +			bool any_dirty =3D false;
+> +			int slot;
+> +
+> +			__atomic_thread_fence(__ATOMIC_ACQUIRE);
+> +			err =3D bpf_map_lookup_elem(runtime_map_fd, &cgrp_idx,
+> +						  rt_end);
+> +			if (err) {
+> +				pr_err("bpf runtime lookup failed: cgrp_idx=3D%u, cgrp=3D%s\n",
+> +				       cgrp_idx, evsel->cgrp->name);
+> +				goto out;
+> +			}
+> +
+> +			for (slot =3D 0; slot < nr_possible; slot++) {
+> +				dirty_cpus[slot] =3D !bperf_cgrp__rt_consistent(rt_start,
+> +									      rt_end,
+> +									      slot);
+> +				if (dirty_cpus[slot])
+> +					any_dirty =3D true;
+> +			}
+> +
+> +			if (any_dirty) {
+> +				err =3D bperf_cgrp__reread_dirty(reading_map_fd,
+> +							       runtime_map_fd,
+> +							       batch_first,
+> +							       batch_count,
+> +							       cgrp_idx,
+> +							       nr_possible,
+> +							       values, rt_end,
+> +							       rt_start,
+> +							       dirty_cpus,
+> +							       pending);
+
+[Severity: Medium]
+Can the per-batch dirty check and reread loop amplify full-CPU map lookups
+and drop interval counts on busy shared ancestor cgroups?
+
+Each bpf_map_lookup_elem() without BPF_F_CPU copies every possible CPU's
+slice in bpf_percpu_array_copy().  On a 64- to 256-CPU host running perf
+stat -I on a busy ancestor like system.slice, switches during a 16-event
+batch mark CPUs dirty and send all 16 events into bperf_cgrp__reread_dirty(=
+).
+
+That retries each event up to 8 times with 2 to 3 full-CPU lookups per retry
+(up to 24x syscall amplification per batch) and 20 us sleeps on odd-seq
+retries.  If a busy CPU invalidates all 8 retries, bperf_cgrp__reread_dirty=
+()
+restores prev_raw_counts and drops the interval update.
+
+Limiting the dirty check to CPUs in ev->core.cpus and using single-CPU
+BPF_F_CPU lookups where supported would avoid full-CPU cacheline snooping
+during rereads.
+
+[ ... ]
+
+> diff --git a/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c b/tools/perf/uti=
+l/bpf_skel/bperf_cgroup.bpf.c
+> index 8140c0e8c882d..7c1e63d19eb9c 100644
+> --- a/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c
+> +++ b/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c
+
+[ ... ]
+
+> @@ -313,52 +383,216 @@ static __noinline __u32 get_cgroup_ancestors(struc=
+t bperf_cgrp_ancestors *out,
+
+[ ... ]
+
+> +		cgrp =3D state->anc.idx[c];
+> +		rt =3D bpf_map_lookup_elem(&cgrp_runtime, &cgrp);
+> +		if (rt) {
+> +			/* Full barrier orders seq (odd) before cgrp_readings */
+> +			__u64 seq =3D __sync_fetch_and_add(&rt->seq, 1);
+> +
+> +			barrier_var(seq);
+> +		}
+
+[ ... ]
+
+> +		cgrp =3D state->anc.idx[c];
+> +		rt =3D bpf_map_lookup_elem(&cgrp_runtime, &cgrp);
+> +		if (rt) {
+> +			if (d_ena)
+> +				rt->enabled +=3D d_ena;
+> +			if (do_seq) {
+> +				/* Full barrier orders updates before seq (even) */
+> +				__u64 seq =3D __sync_fetch_and_add(&rt->seq, 1);
+> +
+> +				barrier_var(seq);
+> +			}
+> +		}
+
+[ ... ]
+
+> @@ -388,26 +622,75 @@ static __always_inline int bperf_cgroup_count(bool =
+allow_insert)
+
+[ ... ]
+
+> +	/* Snapshot once so begin/end seqlock increments always stay paired. */
+> +	do_seq =3D (cgrp_cnt && reading) ? 1 : 0;
+> +	barrier_var(do_seq);
+> +
+> +	if (do_seq)
+> +		begin_cgrp_runtime(state, cgrp_cnt);
+
+[Severity: Medium]
+Does gating the seqlock on the single global reading flag add excessive
+atomic overhead to context switches across all CPUs and cgroups?
+
+bperf_cgrp__read() sets skel->bss->reading =3D 1 before syncing counters and
+keeps it set across the entire nr_cgroups * num_events readout loop,
+including any reread retries and sleeps.  With many cgroups and events,
+reading stays set for tens to hundreds of milliseconds per interval.
+
+While reading is non-zero, on_cgrp_switch() runs begin_cgrp_runtime() and
+end_cgrp_runtime() on every cross-cgroup switch on every CPU, even for
+cgroups not currently being read.
+
+Because on_cgrp_switch() runs synchronously in perf_event_task_sched_out()
+under the runqueue lock with IRQs disabled, this injects up to
+2 * BPERF_CGROUP__MAX_LEVELS (20) full-barrier __sync_fetch_and_add()
+atomics and duplicate cgrp_runtime lookups into the scheduler fast path.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216075243.1039=
+370-1-irogers@google.com?part=3D6
