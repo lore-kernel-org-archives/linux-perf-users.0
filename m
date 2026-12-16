@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443517;
-	b=B7oKmekvgAxZ0yN8NAS9JLjmxXkcLk7xEkmc6A50H3CXC1QvJXENfx0ZgR1p3o7ZdNOS
-	 fiA0RHySmJFczaZ59P/rcQoZEaFlYAwyD7HhSioPLMn3nyqd9BEjsYD3gfRPwqwGFHklS
-	 JCP+ZjuVhXrx5XByjXq1XFnOwPcU6TCGAK8M1vo152AR/bFl9w+zzpSWWz50u/sb/U9o/
-	 iGMfAa5nvopFZF1LPWQGEMXor0k1jb0JwLWzCyMMx84UqvfJrUlgpslSss7SIlDMjL/NA
-	 m1R0BUA1gm8+idgUXBLvnQwnXP1tynu73xyloBRiFSzRDv8vZ03QXRoUKJCjpnMI87g==
+	t=1797443516;
+	b=lPHGSlp+jkZLVcCvPcMWoETLfwovguoK36oF2REjB8ezao8T/JhBvpkk1zwQbKZDMn/s
+	 pojAyDtXX/KND1K4WRiFA9JlnUaKZFfV4P+sV9sYlTS+APzKNdOAN1Plp0BlXySHt4BmS
+	 WibHsLCv/x/oA5kEwSIRp0PPRzb3KCKgWBI6N9KzPff6FRR1S9tm2fnIgzCC79vY6F1wh
+	 Inrrl/UWs/hBCZx6ZeXLFnPZx0ah6FVmklgGYcf8KqrSa6xAQW1hE/Hv3n59X6p7gpdNR
+	 XDPc68Q3y85Ugmr54TtefS74HMkZtZJwaohe+XF2PX/PC4SBK/njyZV9Rb9EJIhuG+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443516;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SeGr/+4HzNLeFPkHk+FsCIud9BUuJtSCCupO8cp34oo=;
-	b=hD6U0lpEIExxiIxam5V+Ead15Nl801h8t9yfeQhBE/1F1IpVLUcYu3gjy1uBmaGR2qBL
-	 vhunXYwKgVa88HNp4tAxiTXj/yqFean3mu3FVVq63g5Mb8C15mBxCvwm9dDeGUzFtnHOa
-	 af9jCv9crlYbY1EQcADdoXCcKmuJ24EBXZZR7VHdjffWIOOFL1bu7JqFvrAjlno0kcNOY
-	 lM0mSq/pXKsr3ONOYj5tQm8oiZozot02ttaxqfu4KFO9KE8+yJBIKe+xDcSoPO5E2LP9d
-	 h2ojkLcW5vqXG39OOYszsWxhI9VP8KcouiQj+b9l45+Xldw/Bs5/HEokQGt0jB8sA+A==
+	bh=X5nplSEg2UYKhgNB5hM44dQT32DhsXJwkf3UXIhpOwU=;
+	b=K/5xWDnUxpw10yahP6INvwMRpDYpwi59KPkVRWSIB+jyKr7AAtB42fzWRiY1F4dOoVus
+	 IY5/FsmE9JhHXyeBOluvCy0DvdxI+qf63LhAKOsjllRvIGqBx1lvgsnU1GQEKvCHixysB
+	 O2Jxslu67KU5WGdDOHhgjWx94yzGMUmFPhrGEDgo4Zm8aJkH5XC4zDl6OfTKTyQIwF7XW
+	 awz9Y/7S1GO2wyyjDhr7i6Oa+CTMVzzt7oUiY+i5h+ttY+Toa1ZBpXZMtvbM8O5camy7C
+	 dgprayuCAFgmOgps0GU2chqfwtbIdjUnsiabQ5J40/KpWsQxk3G8cUHydYPQ8b9Uyyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=adRebnh6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNG3nI+E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87011606B8C8;
-	Wed, 16 Dec 2026 17:51:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B51606A680;
+	Wed, 16 Dec 2026 17:51:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=adRebnh6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1144C1F0156D;
-	Wed, 16 Dec 2026 17:51:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNG3nI+E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 100461F0156D;
+	Wed, 16 Dec 2026 17:51:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797443517;
-	bh=SeGr/+4HzNLeFPkHk+FsCIud9BUuJtSCCupO8cp34oo=;
+	s=k20260515; t=1797443516;
+	bh=X5nplSEg2UYKhgNB5hM44dQT32DhsXJwkf3UXIhpOwU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=adRebnh6/N/L+LGO0S/zgUr6unYcJyv7VQjVE3ejtlkQx/lWVmdJdfHOkm/Ci5ALT
-	 TKjVU2XSo7P84wSnTWj4E+q0mg/BFDklEo8tM1nc2+Ob39h6dKVcwVRA1qCrNAHT4l
-	 XcQFnDJXA0UpAU+wVbJDXdDl5nj/Idg0tm1MZ1CF8jDGvtdfMg9uQCIs5pEWAplsrh
-	 cwgPgivwrPEyXv+8Pkg/hiovG0yk+QEPwyMYY10qZ8ior4Kf7mcT+iVXXtUgAzkhhO
-	 nNmmvBfRfiyGKijUQ0Fg4J9SpZFjv5fqFKLBvznyU14n1gsc0kMjC1n0HeuUfGcAhb
-	 2GrS1R7OkNhfA==
+	b=XNG3nI+EZCYggc5vM3TTVzJ/T4TMH0FSK8TEynp6BrQTDvqwOEEEbc5eGOwSQusfU
+	 Ni+AMPeBMgB9UxIVYknuCVg7EAVhOx/D1nVj6TtcrB7kx9955Ul+ZYFNu00CwhfPn2
+	 xforyL2NvcyJ/LnXID9MmPToqoYeGO6CfOZPZIzu/MS+t8H3ivXMBsHBKMLf6KY+6y
+	 AnQo4W+A2Eq4VH18yrUFENXMw6ObTV+AY7t6u8zkcMUWoOT97Zw4MBA2BLoKF4xxoT
+	 yv/QLe3OV/+gG40EuuNvjlotR5eu7UkrcEIcYZS5cmTcZoTKgKF3NpvtQugcf3Y6Yv
+	 C257qBZedz6uQ==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v6 28/29] perf dso: Free symtab data cache in dso__named_symbols()
-Date: Wed, 16 Dec 2026 09:51:39 -0800
-Message-ID: <20261216175141.1175133-29-namhyung@kernel.org>
+Subject: [PATCH v6 26/29] perf test: Lower RLIMIT_NOFILE before first lookup in lazy open_failed test
+Date: Wed, 16 Dec 2026 09:51:37 -0800
+Message-ID: <20261216175141.1175133-27-namhyung@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 In-Reply-To: <20261216175141.1175133-1-namhyung@kernel.org>
 References: <20261216175141.1175133-1-namhyung@kernel.org>
@@ -67,353 +67,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Once dso__named_symbols() loads all pending lazy symbol names and
-transitions the DSO to DSO_LAZY_NAMES__EAGER, the cached 4 KiB string
-table pages are no longer needed for symbol lookups and would otherwise
-stay pinned until dso__delete().
+Lower RLIMIT_NOFILE before the first lazy symbol lookup in
+test__symbol_lazy_open_failed(), so the failure is exercised cleanly
+even when subsequent lookups keep the DSO data fd and page cached.
 
-Add dso__data_free_cache() to release the cached pages for a given
-binary type while keeping its entry and fd intact; detach the rbtree
-under the write lock and free the nodes afterward via postorder traversal
-so freeing does not stall concurrent readers.  Hold dso__data(dso)->lock
-across dso_cache__memcpy() (read lock on read hits, write lock on write
-hits and insert) so freeing cache nodes cannot race with concurrent
-readers or writers, and call dso__data_free_cache() for
-dso__symtab_type(dso) at the end of dso__named_symbols().
-
-Reviewed-by: Alireza Haghdoost <haghdoost@uber.com>
+Tested-by: Alireza Haghdoost <haghdoost@uber.com>
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
 ---
- tools/perf/util/dso.c    | 210 ++++++++++++++++++++-------------------
- tools/perf/util/dso.h    |   1 +
- tools/perf/util/symbol.c |   1 +
- 3 files changed, 111 insertions(+), 101 deletions(-)
+ tools/perf/tests/symbol-lazy.c | 48 +++++++++++++++++++++++++++++-----
+ 1 file changed, 41 insertions(+), 7 deletions(-)
 
-diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index 1b1a21a7f09e9068..3a753027a7e8a3fa 100644
---- a/tools/perf/util/dso.c
-+++ b/tools/perf/util/dso.c
-@@ -1287,19 +1287,13 @@ static int bpf_size(struct dso *dso, enum dso_binary_type type,
- }
- #endif // HAVE_LIBBPF_SUPPORT
- 
--static void dso_cache__free_entry(struct dso_data_entry *entry)
-+static void dso_cache__free_root(struct rb_root *root)
- {
--	struct rb_root *root = &entry->cache;
--	struct rb_node *next = rb_first(root);
--
--	while (next) {
--		struct dso_cache *cache;
-+	struct dso_cache *cache, *tmp;
- 
--		cache = rb_entry(next, struct dso_cache, rb_node);
--		next = rb_next(&cache->rb_node);
--		rb_erase(&cache->rb_node, root);
-+	rbtree_postorder_for_each_entry_safe(cache, tmp, root, rb_node)
- 		free(cache);
--	}
-+	*root = RB_ROOT;
- }
- 
- static void dso_cache__free(struct dso *dso)
-@@ -1308,15 +1302,39 @@ static void dso_cache__free(struct dso *dso)
- 
- 	down_write(&dso__data(dso)->lock);
- 	list_for_each_entry_safe(entry, tmp, &dso__data(dso)->entries, node) {
--		dso_cache__free_entry(entry);
-+		dso_cache__free_root(&entry->cache);
- 		list_del(&entry->node);
- 		free(entry);
- 	}
- 	up_write(&dso__data(dso)->lock);
- }
- 
--static struct dso_cache *
--__dso_cache__find_locked(struct dso_data_entry *entry, u64 offset)
-+/**
-+ * dso__data_free_cache - Free cached data pages for a binary type
-+ * @dso: dso object
-+ * @type: binary type of DSO data cache to free
-+ *
-+ * Free all cached DSO data pages for @type while keeping its entry and file
-+ * descriptor intact.
-+ */
-+void dso__data_free_cache(struct dso *dso, enum dso_binary_type type)
-+{
-+	struct dso_data_entry *entry;
-+	struct rb_root root = RB_ROOT;
-+
-+	down_write(&dso__data(dso)->lock);
-+	entry = dso_data__find_entry(dso, type);
-+	if (entry) {
-+		root = entry->cache;
-+		entry->cache = RB_ROOT;
+diff --git a/tools/perf/tests/symbol-lazy.c b/tools/perf/tests/symbol-lazy.c
+index 0e182838948b98e9..820b455a6703cb83 100644
+--- a/tools/perf/tests/symbol-lazy.c
++++ b/tools/perf/tests/symbol-lazy.c
+@@ -300,8 +300,7 @@ static int test__symbol_lazy_open_failed(struct test_suite *test __maybe_unused,
+ 	symbol_conf.lazy_load_symbols = true;
+ 	if (lazy_fixture__init(&f, len, ARRAY_SIZE(len)))
+ 		goto out;
+-	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START);
+-	if (!lazy_symbol_ok(sym, &f, 0) || getrlimit(RLIMIT_NOFILE, &saved_limit))
++	if (getrlimit(RLIMIT_NOFILE, &saved_limit))
+ 		goto out_exit;
+ 	/* Lower the limit to the lowest free file descriptor, so open() fails. */
+ 	fd = open("/dev/null", O_RDONLY);
+@@ -312,18 +311,53 @@ static int test__symbol_lazy_open_failed(struct test_suite *test __maybe_unused,
+ 	limit.rlim_cur = fd;
+ 	if (setrlimit(RLIMIT_NOFILE, &limit))
+ 		goto out_exit;
+-	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START + LAZY_SYM_SIZE);
++	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START);
+ 	if (setrlimit(RLIMIT_NOFILE, &saved_limit))
+ 		goto out_exit;
+ 	if (sym) {
+-		pr_debug("name 1 read while no file could be opened: %s\n", sym->name);
++		pr_debug("name 0 read while no file could be opened: %s\n", sym->name);
++		goto out_exit;
 +	}
-+	up_write(&dso__data(dso)->lock);
-+
-+	dso_cache__free_root(&root);
-+}
-+
-+static struct dso_cache *__dso_cache__find_locked(struct dso_data_entry *entry,
-+						  u64 offset)
- {
- 	const struct rb_root *root = &entry->cache;
- 	struct rb_node * const *p = &root->rb_node;
-@@ -1340,27 +1358,44 @@ __dso_cache__find_locked(struct dso_data_entry *entry, u64 offset)
- 	return NULL;
- }
- 
--static struct dso_cache *__dso_cache__find(struct dso *dso,
--					   struct dso_data_entry *entry,
--					   u64 offset)
-+static ssize_t dso_cache__memcpy(struct dso_cache *cache, u64 offset, u8 *data,
-+				 u64 size, bool out)
- {
--	struct dso_cache *cache;
-+	u64 cache_offset = offset - cache->offset;
-+	u64 cache_size;
- 
--	down_read(&dso__data(dso)->lock);
--	cache = __dso_cache__find_locked(entry, offset);
--	up_read(&dso__data(dso)->lock);
--	return cache;
-+	/*
-+	 * The RB tree matches using DSO__DATA_CACHE_SIZE, but a short
-+	 * pread may leave cache->size smaller.  For a regular file a
-+	 * short pread only happens at end-of-file, so an offset past
-+	 * the valid data is EOF: return 0, matching what a direct
-+	 * pread() at that offset would return, and cached_io() then
-+	 * stops its read loop.
-+	 */
-+	if (cache_offset >= cache->size)
-+		return 0;
-+
-+	cache_size = min(cache->size - cache_offset, size);
-+
-+	if (out)
-+		memcpy(data, cache->data + cache_offset, cache_size);
-+	else
-+		memcpy(cache->data + cache_offset, data, cache_size);
-+	return cache_size;
- }
- 
--static struct dso_cache *
--dso_cache__insert(struct dso *dso, struct dso_data_entry *entry,
--		  struct dso_cache *new)
-+static ssize_t dso_cache__insert_and_io(struct dso *dso,
-+					struct dso_data_entry *entry,
-+					struct dso_cache *new,
-+					u64 offset, u8 *data, ssize_t size,
-+					bool out)
- {
- 	struct rb_root *root = &entry->cache;
- 	struct rb_node **p = &root->rb_node;
- 	struct rb_node *parent = NULL;
- 	struct dso_cache *cache;
--	u64 offset = new->offset;
-+	u64 new_offset = new->offset;
-+	ssize_t ret;
- 
- 	down_write(&dso__data(dso)->lock);
- 	while (*p != NULL) {
-@@ -1370,47 +1405,23 @@ dso_cache__insert(struct dso *dso, struct dso_data_entry *entry,
- 		cache = rb_entry(parent, struct dso_cache, rb_node);
- 		end = cache->offset + DSO__DATA_CACHE_SIZE;
- 
--		if (offset < cache->offset)
-+		if (new_offset < cache->offset)
- 			p = &(*p)->rb_left;
--		else if (offset >= end)
-+		else if (new_offset >= end)
- 			p = &(*p)->rb_right;
- 		else
--			goto out;
-+			goto found;
++	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START + LAZY_SYM_SIZE);
++	if (!lazy_symbol_ok(sym, &f, 1)) {
++		pr_debug("name 1 not read after the file could be opened again\n");
+ 		goto out_exit;
  	}
- 
- 	rb_link_node(&new->rb_node, parent, p);
- 	rb_insert_color(&new->rb_node, root);
--
--	cache = NULL;
--out:
-+	cache = new;
-+	new = NULL;
-+found:
-+	ret = dso_cache__memcpy(cache, offset, data, size, out);
- 	up_write(&dso__data(dso)->lock);
--	return cache;
--}
--
--static ssize_t dso_cache__memcpy(struct dso_cache *cache, u64 offset, u8 *data,
--				 u64 size, bool out)
--{
--	u64 cache_offset = offset - cache->offset;
--	u64 cache_size;
--
--	/*
--	 * The RB tree matches using DSO__DATA_CACHE_SIZE, but a short
--	 * pread may leave cache->size smaller.  For a regular file a
--	 * short pread only happens at end-of-file, so an offset past
--	 * the valid data is EOF: return 0, matching what a direct
--	 * pread() at that offset would return, and cached_io() then
--	 * stops its read loop.
--	 */
--	if (cache_offset >= cache->size)
--		return 0;
--
--	cache_size = min(cache->size - cache_offset, size);
--
--	if (out)
--		memcpy(data, cache->data + cache_offset, cache_size);
+ 	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START + 2 * LAZY_SYM_SIZE);
+-	if (lazy_symbol_ok(sym, &f, 2))
+-		ret = TEST_OK;
 -	else
--		memcpy(cache->data + cache_offset, data, cache_size);
--	return cache_size;
-+	free(new);
-+	return ret;
- }
- 
- static ssize_t file_read(struct dso *dso, struct machine *machine,
-@@ -1435,61 +1446,41 @@ static ssize_t file_read(struct dso *dso, struct machine *machine,
- 	return ret;
- }
- 
--static struct dso_cache *dso_cache__populate(struct dso *dso,
--					     struct machine *machine,
--					     struct dso_data_entry *entry,
--					     u64 offset, ssize_t *ret,
--					     try_open_fn try_open)
-+static ssize_t dso_cache__populate_and_io(struct dso *dso,
-+					  struct machine *machine,
-+					  struct dso_data_entry *entry,
-+					  u64 offset, u8 *data, ssize_t size,
-+					  bool out, try_open_fn try_open)
- {
- 	u64 cache_offset = offset & DSO__DATA_CACHE_MASK;
- 	struct dso_cache *cache;
--	struct dso_cache *old;
-+	ssize_t ret;
- 
- 	cache = zalloc(sizeof(*cache) + DSO__DATA_CACHE_SIZE);
--	if (!cache) {
--		*ret = -ENOMEM;
--		return NULL;
--	}
-+	if (!cache)
-+		return -ENOMEM;
-+
- #ifdef HAVE_LIBBPF_SUPPORT
- 	if (entry->type == DSO_BINARY_TYPE__BPF_PROG_INFO)
--		*ret = bpf_read(dso, entry, cache_offset, cache->data);
-+		ret = bpf_read(dso, entry, cache_offset, cache->data);
- 	else
- #endif
- 	if (entry->type == DSO_BINARY_TYPE__OOL)
--		*ret = DSO__DATA_CACHE_SIZE;
-+		ret = DSO__DATA_CACHE_SIZE;
- 	else
--		*ret = file_read(dso, machine, entry, cache_offset, cache->data,
--				 try_open);
-+		ret = file_read(dso, machine, entry, cache_offset, cache->data,
-+				try_open);
- 
--	if (*ret <= 0) {
-+	if (ret <= 0) {
- 		free(cache);
--		return NULL;
-+		return ret;
- 	}
- 
- 	cache->offset = cache_offset;
--	cache->size   = *ret;
--
--	old = dso_cache__insert(dso, entry, cache);
--	if (old) {
--		/* we lose the race */
--		free(cache);
--		cache = old;
--	}
--
--	return cache;
--}
--
--static struct dso_cache *dso_cache__find(struct dso *dso,
--					 struct machine *machine,
--					 struct dso_data_entry *entry,
--					 u64 offset,
--					 ssize_t *ret,
--					 try_open_fn try_open)
--{
--	struct dso_cache *cache = __dso_cache__find(dso, entry, offset);
-+	cache->size   = ret;
- 
--	return cache ? cache : dso_cache__populate(dso, machine, entry, offset,
--						   ret, try_open);
-+	return dso_cache__insert_and_io(dso, entry, cache, offset, data, size,
-+					out);
- }
- 
- static ssize_t dso_cache_io(struct dso *dso, struct machine *machine,
-@@ -1498,13 +1489,30 @@ static ssize_t dso_cache_io(struct dso *dso, struct machine *machine,
- 			    try_open_fn try_open)
- {
- 	struct dso_cache *cache;
--	ssize_t ret = 0;
-+	ssize_t ret;
- 
--	cache = dso_cache__find(dso, machine, entry, offset, &ret, try_open);
--	if (!cache)
--		return ret;
-+	if (out) {
-+		down_read(&dso__data(dso)->lock);
-+		cache = __dso_cache__find_locked(entry, offset);
-+		if (cache) {
-+			ret = dso_cache__memcpy(cache, offset, data, size, true);
-+			up_read(&dso__data(dso)->lock);
-+			return ret;
-+		}
-+		up_read(&dso__data(dso)->lock);
-+	} else {
-+		down_write(&dso__data(dso)->lock);
-+		cache = __dso_cache__find_locked(entry, offset);
-+		if (cache) {
-+			ret = dso_cache__memcpy(cache, offset, data, size, false);
-+			up_write(&dso__data(dso)->lock);
-+			return ret;
-+		}
-+		up_write(&dso__data(dso)->lock);
++	if (!lazy_symbol_ok(sym, &f, 2)) {
+ 		pr_debug("name 2 not read after the file could be opened again\n");
++		goto out_exit;
 +	}
- 
--	return dso_cache__memcpy(cache, offset, data, size, out);
-+	return dso_cache__populate_and_io(dso, machine, entry, offset, data,
-+					  size, out, try_open);
- }
- 
- /*
-diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-index 01c7265d25d63774..4b85fed76a7427b0 100644
---- a/tools/perf/util/dso.h
-+++ b/tools/perf/util/dso.h
-@@ -947,6 +947,7 @@ bool dso__data_get_fd(struct dso *dso, struct machine *machine,
- 	__cond_acquires(true, &dso__data_open_lock);
- void dso__data_put_fd(struct dso *dso) __releases(&dso__data_open_lock);
- void dso__data_close(struct dso *dso) __must_not_hold(&dso__data_open_lock);
-+void dso__data_free_cache(struct dso *dso, enum dso_binary_type type);
- 
- int dso__data_set_file_size(struct dso *dso, enum dso_binary_type type, u64 size);
- off_t dso__data_size(struct dso *dso, struct machine *machine,
-diff --git a/tools/perf/util/symbol.c b/tools/perf/util/symbol.c
-index d0c99b9a1eed8571..91ecf01441661f5b 100644
---- a/tools/perf/util/symbol.c
-+++ b/tools/perf/util/symbol.c
-@@ -1259,6 +1259,7 @@ struct symbols *dso__named_symbols(struct dso *dso)
- 			down_read(&symbols->lock);
- 			dso__load_symbol_names(dso, symbols->symbols, symbols->cnt);
- 			up_read(&symbols->lock);
-+			dso__data_free_cache(dso, dso__symtab_type(dso));
- 		}
- 		dso__set_lazy_names(dso, DSO_LAZY_NAMES__EAGER);
- 		mutex_unlock(dso__lock(dso));
++
++	/* Bounded -EMFILE retries should fall back to DSO_DATA_STATUS_ERROR. */
++	dso__data_close(f.dso);
++	fd = open("/dev/null", O_RDONLY);
++	if (fd < 0)
++		goto out_exit;
++	close(fd);
++	limit.rlim_cur = fd;
++	if (setrlimit(RLIMIT_NOFILE, &limit))
++		goto out_exit;
++	for (int i = 0; i < 4; i++) {
++		enum dso_binary_type type = dso__symtab_type(f.dso);
++		enum dso_data_status want = i < 3 ? DSO_DATA_STATUS_UNKNOWN :
++						    DSO_DATA_STATUS_ERROR;
++
++		if (dso__data_size(f.dso, /*machine=*/NULL, type) >= 0) {
++			setrlimit(RLIMIT_NOFILE, &saved_limit);
++			pr_debug("dso__data_size unexpectedly succeeded under -EMFILE\n");
++			goto out_exit;
++		}
++		if (dso__data_status(f.dso, type) != want) {
++			setrlimit(RLIMIT_NOFILE, &saved_limit);
++			pr_debug("unexpected status %d on -EMFILE attempt %d\n",
++				 dso__data_status(f.dso, type), i);
++			goto out_exit;
++		}
++	}
++	if (setrlimit(RLIMIT_NOFILE, &saved_limit))
++		goto out_exit;
++	ret = TEST_OK;
+ out_exit:
+ 	lazy_fixture__exit(&f);
+ out:
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
