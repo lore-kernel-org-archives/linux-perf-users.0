@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457311;
-	b=QD0Yv9lls/xQhUBRJy2/8LVYfaVqJzMlW2exic/RIueXoEWjLzvhcneZ7C+9VRBysgqe
-	 XivfBMd14MeMq5zRHEuDSf2xQdsHU9kjx7ZMETeSqlcHvkw//L4H9yDLkTGa0YBRv8skz
-	 mg/oLsZMDSq6acewZ276NnXpI3wHlYMlw5f/6V0ATeLUD0dQMAQOWKqjAN/IC7iyicxqR
-	 Y0Sa8UHQ/2vvGX8ovUX2NKbGZIkG0rXuXT7LRA+UsbqN/GkWee8iJ0rDVndax2s6AUAZD
-	 WUjku0dFboU6DXRTEYed+ogeR4Z1MOQDK6SVNPepHnDGKgaP54ttRZAd0BMIBY6qTQQ==
+	t=1797457899;
+	b=16VYo88I//fyPN6InMqixKcPY7lgWFvSrTqSnraFoOAdIILKlthUPBUr3hMtjrx7EvU1
+	 lhDjkFU4EO/W4vKrYTXWjpMBFlb4Rk6gRZ77qi2MKEPh7c56DQOHSkqvNJXbv38TFWnw/
+	 Ycf5mJaijWWDgx4OLOhTjiB5kg+Uyovzq6aLAHCgXuv17YrxFk/iGYpptilG7rTs6L140
+	 VVd3ct7mpF9IfdSHyG4GBMOTIXcra1JQ5xF0SRy5PW6FEIJmpg2/cnnmpD/OqzZxeKWF9
+	 tdb/Ln+V3BEFGU1f8N63gqvy4aO9+M7Clt4y0wpCFFnK0x5E/2mO4+Bfj7904eBf+Ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457311;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797457899;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Hp4cBiySM3GC/bWBY8mPCvSpyE7Wum2jjBfCkUnN4mA=;
-	b=UToxj5gby2e3k5vyYXeo3oRum/p0d+iuZmx9uhyv0KM+YTBz6anbg3rlDcAzMtyWz1UM
-	 kyJF+YvSNSiHsw3rpmOcsOPVrjE5pKZ5Z+/QKO8Bk/cR8o8H5aZEVwM9mNASj8y0Xb6JA
-	 zMr8iXRADuFu0cYf2ZZk6D6+XdfWbhNWGM+NoOOIoRFOskQ1p7GyDbi0NOkPEcKjUVba5
-	 aZWqUN/lbblbWneXZEWIb/MjYY8YSVWfVs2/OgL5J6UnXOuDjfzr6S+U1XyTCe7SieQ1Q
-	 OhcL+VAp0OOo48PeMeMgDJrPitKfJPvFFdM/qI2+Gw87cbDrLYW6afrH1iuqpSuiKcw==
+	bh=CI/wNvX8lmXWkNcgnRt8w35ytgYCJEG66JCaljLeAdQ=;
+	b=TFlaYDg6HF/7E4qwvTw0GEax/12xHXEVQHDZRVChF3tDcHaiI6ml5XyGv6E4IXSL49s2
+	 34VzeMXv/DA89FWfdBcuAmdMiFVNe9+UZZwiuEeW4IRftj6sUBuRciDw4TbImo7Np10/7
+	 Yqg8vBZohv17KORUoU5Obv4XN6B6YRhHoNguFwvYWDyc6zNFEQRlRcd2m+y6DVwP/kGME
+	 ZboJuFxWDbHYzAgqmbMhVByAJma0Q91q25W+pPmZeER56HTDu1c2+xVJxkZpBRn8UwIkL
+	 yv/3RCWWcIRfSkYU4Es18yAmo02Mvao4NiLFDRzU22dkGWN1vMc0+1j/DyS2Vq/RVZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGXJOlvG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Pl/HO+ND";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08ABF606A686
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 21:41:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79F6F606A31D
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 21:51:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGXJOlvG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 986691F00936;
-	Wed, 16 Dec 2026 21:41:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pl/HO+ND
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 007781F00936;
+	Wed, 16 Dec 2026 21:51:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797457310;
-	bh=Hp4cBiySM3GC/bWBY8mPCvSpyE7Wum2jjBfCkUnN4mA=;
+	s=k20260515; t=1797457899;
+	bh=CI/wNvX8lmXWkNcgnRt8w35ytgYCJEG66JCaljLeAdQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KGXJOlvGFu+HZBb0a5rtyb4ajr/aowz87JRMiTcXxh2nzdT9BUofXnafadMVbCRPa
-	 goMUOZ21SRuuY0YRATSZUz+ssAuKN6GdwAtnZubZS0CX8VOJp3uu6JgENMGtMi2YSE
-	 CrsRrnTH1OfkGwgV17FE4ldJIw680XIEbIf3UmzKkMy47Q3oDk56PvRfzn8KqtFK0x
-	 Wp6J+P1yhh13FRgZr22N1JsXNwXznKwRH5ZhpHN9oKc1F9dTgPrWl3sDh8zEJLf+t5
-	 n5Ph4gsQ3V4vfxKD1uzyVqb5NBFMFzICY7a4Uwd2FCZ2zmsYtb6hl9IxCiSkFDCY3F
-	 /xtu373kPBfzQ==
-Message-ID: <sashiko-outbox-273985@kernel.org>
+	b=Pl/HO+NDeMx4VOc0t4h/YTEZnsRk1Nvs5deqkjDhs5X04liZAj3mQUUttKzbxrQq+
+	 NscUe4afd3V8m8bgrbE2mD2lx5mT79G5arjj3wE5llv5yXDgH2OiyrSZDqYd044o8c
+	 zkQ8n30zSAmWOzSDuhT2YRtv9VxM2i6MatmMS26SV7Hl52TPc9PL+oHFdZSMLFAmaW
+	 YbJqN34CDaYXKjnHT6k+oYrswQUMRU/RDwzDQnVKhEmnFr1t7RxD36/xFm33fTFVLc
+	 nhd5IRwp2DDofSFSlLkav8bPgCSlJWSUUTkE3ZxKZN2mzLkHghdJNTsWFXtrRqCp53
+	 4i5VzrNVVvw9A==
+Message-ID: <sashiko-outbox-274027@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 12/29] perf dso: Maintain separate fd and cache per
- binary type
+Subject: Re: [PATCH v7 19/29] perf test: Add tests for multiple binary types
+ in DSO data cache
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Namhyung Kim" <namhyung@kernel.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261216210357.1287996-13-namhyung@kernel.org>
+In-Reply-To: <20261216210357.1287996-20-namhyung@kernel.org>
 References: <20261216210357.1287996-1-namhyung@kernel.org>
- <20261216210357.1287996-13-namhyung@kernel.org>
+ <20261216210357.1287996-20-namhyung@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,81 +61,66 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 21:41:50 +0000
+Date: Wed, 16 Dec 2026 21:51:38 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] perf dso: close_data_fd() holds write lock across close()
-  syscalls
+- [Low] perf test: test__dso_data_multi_type() lacks RLIMIT_NOFILE
+  isolation
 --
 
-commit b88320c1c12e41309a958a710e3780119d076c82
+commit 3b2d24c34b52e1e52c9291d09c1a80950ef3a94d
 Author: Namhyung Kim <namhyung@kernel.org>
 
-perf dso: Maintain separate fd and cache per binary type
+perf test: Add tests for multiple binary types in DSO data cache
 
-This commit moves per-file DSO data state (fd, cache rb-tree, and file_size)
-into a list of struct dso_data_entry keyed by binary type and protected by
-dso_data->lock.  It also updates fd eviction to close all open entries on a
-DSO and propagates allocation errors from dso__data_set_file_size().
+This commit adds two unit tests in tests/dso-data.c covering multiple binary
+types on a single DSO, including separate sizes, file descriptors, caches,
+error statuses, and eviction at the open file descriptor limit.
 
-> diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-> index 749eebfb09943..368ac76a56858 100644
-> --- a/tools/perf/util/dso.c
-> +++ b/tools/perf/util/dso.c
+> diff --git a/tools/perf/tests/dso-data.c b/tools/perf/tests/dso-data.c
+> index 5f1f379abc144..0c45a1528cf5f 100644
+> --- a/tools/perf/tests/dso-data.c
+> +++ b/tools/perf/tests/dso-data.c
 
 [ ... ]
 
-> -static void close_data_fd(struct dso_data *dso_data) __must_hold(&dso__d=
-ata_open_lock)
-> +static void close_entry_fd(struct dso_data_entry *entry) __must_hold(&ds=
-o__data_open_lock)
->  {
-> -	if (dso_data->fd >=3D 0) {
-> -		close(dso_data->fd);
-> -		dso_data->fd =3D -1;
-> -		dso_data->file_size =3D 0;
-> -		dso__list_del(dso_data);
-> +	if (entry->fd >=3D 0) {
-> +		close(entry->fd);
-> +		entry->fd =3D -1;
-> +		entry->file_size =3D 0;
-> +		WARN_ONCE(dso__data_open_cnt <=3D 0,
-> +			  "DSO data fd counter out of bounds.");
-> +		dso__data_open_cnt--;
->  	}
->  }
-> =20
-> +static void close_data_fd(struct dso_data *dso_data) __must_hold(&dso__d=
-ata_open_lock)
+> @@ -413,10 +418,412 @@ static int test__dso_data_reopen(struct test_suite=
+ *test __maybe_unused, int sub
+
+[ ... ]
+
+> +static int test__dso_data_multi_type(struct test_suite *test __maybe_unu=
+sed,
+> +				     int subtest __maybe_unused)
 > +{
-> +	struct dso_data_entry *entry;
+
+[ ... ]
+
+> +	if (!mkdtemp(symfs)) {
+> +		perror("mkdtemp failed");
+> +		return TEST_FAIL;
+> +	}
 > +
-> +	down_write(&dso_data->lock);
-> +	list_for_each_entry(entry, &dso_data->entries, node)
-> +		close_entry_fd(entry);
-> +	up_write(&dso_data->lock);
-> +
-> +	list_del_init(&dso_data->open_entry);
-> +}
+> +	reset_fd_limit();
 
 [Severity: Low]
-Does close_data_fd() need to hold dso_data->lock across the close() syscalls
-in close_entry_fd()?
+Can test__dso_data_multi_type() fail when test__dso_data_reopen() leaves
+RLIMIT_NOFILE lowered?
 
-In multithreaded sessions such as perf top, cache hits do not refresh
-dso__data_open order, so close_first_dso() can evict a hot cached DSO once
-open descriptors reach RLIMIT_NOFILE / 2.  Previously close_data_fd() did
-not take dso_data->lock, so eviction never blocked __dso_cache__find().
+Under perf test -F, subtests run in the same process and
+test__dso_data_reopen() lowers RLIMIT_NOFILE to new_limit(3) without
+restoring it.  With only two open fds (e.g. stdout closed), rlim_cur is
+left at 5, so reset_fd_limit() makes get_fd_limit() compute fd_limit =3D 2.
 
-Holding down_write(&dso_data->lock) across close() blocks concurrent cache
-readers on down_read(&dso_data->lock), and waiting for the write lock under
-dso__data_open_lock stalls unrelated DSO opens across threads.
+Opening DSO_BINARY_TYPE__FEDORA_DEBUGINFO while
+DSO_BINARY_TYPE__SYSTEM_PATH_DSO is open then hits may_cache_fd()
+returning false and evicts the DSO, failing the dso__data_is_open()
+check.
 
-Since accesses to entry->fd are already serialized by dso__data_open_lock,
-close_data_fd() could collect and reset the open fds under dso_data->lock
-and call close() after up_write(&dso_data->lock).
+Saving and restoring RLIMIT_NOFILE in test__dso_data_reopen(), or
+ensuring a sufficient limit here, would avoid this false failure.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216210357.1287=
-996-1-namhyung@kernel.org?part=3D12
+996-1-namhyung@kernel.org?part=3D19
