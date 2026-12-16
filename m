@@ -1,103 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797414612;
-	b=3rZPOJopMlWjtJwGqzqnQflHdrafN/Noblx/53mjR5LjBNPtJy5BeN32whCnmFo60aWY
-	 4kctsE0+WUiOJvGeo1saq6cx1cNtlE+HugBhUf3U6VlBOXn2TWhUvoBnfgLnHhWcfx/6i
-	 T3fJnEFLkqZdq5CJCM6I4Dos3MUKx1Yd8tD/DKPFNTQAB6xvPTErOxUULWTIeBI38G73B
-	 FZGFFky4Wq9Fc1gAbaQUOcODqjjCYLlCDck/ufNGont/c4LD3cl4n9IU+9F243DvS6DnE
-	 mhyVp6T2Fzrb5QC0S4BVc4WAdIfhC1LEdGclXVNzD9Ks2nTl+6btpYeStQZVWiXPw1g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414612;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797414659;
+	b=qoWQ4azhKPCwNLxc0KJZPO6bzgDmIGUgvbx04WIE76i8797GkAZ5u7YP46KHb4BjzuqN
+	 uCLn64gQ/0gjUGDFGRoKcb0cbLnZ0joh69iBRP4wx6LcmGBVqGoKHhY/wh1De/Xpcdq0w
+	 Xd8ANCZcXKIXI54IT5yjzKVYClennl366+6gpeUNGY9NXWYMleRyOgX8llxW6BxZoW7Nv
+	 GvwEdnUzQtnojB87dHSPrzexDMBFVCKbr2+KCy7aVscIJ0LYgwR4Ph05N20PYZEBZvCNV
+	 MhkaUMsGzsSPqevPu5mlQVjyzKddJ1hQ/BZLQAYu3mspNWhCz0bMiV7YifCCOjkWkOw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414659;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:In-Reply-To:References:From:User-Agent:X-Original-From:
-	 Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=OmfG12IxVggjD0zLWhdH9HD7udKEV6LFHgb9DbLx8y0=;
-	b=gyGMEFGwgLpgk6mOIBv/CeTQec4SWTfeZOOQdiUSiws00uH3wAbG9nkkIoYYqiXk/c+w
-	 hhbRV4tDfLnneqAOkvY0oVXRIKbpbqFiqehDMeSKEVHerswRz7EfFxQrVXvaPmK6hk9qQ
-	 qUZb1BFUcLW0AGjLtgo8IQ2BF/thgsVaHMQKOWfkXqahKjnvIkq0Et0NeJ/ckRVm7y+vm
-	 n86VWI2fiT+LbJ5YOrsI3EfQrVCz6FWovbHkhsf+kuRI0GAodhIXE7RlHfoqHM2hb2OFj
-	 5g5Gb3GshN64bzkeqw14kRw5oOq5nXdiqoWLo9bdxAVebk9BE9PN6L5EzxanVHc/Sog==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=eZKa3pwn;
-	arc=fail smtp.remote-ip=209.85.128.169
-Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
+	bh=HkYZavQigCR6Vy0itWEZIWaIDVMyC4/Oj2/QZxB2enE=;
+	b=eJLIdP1pRcpD571sfg15ycZ6/dSvfNQXPAO4aW7qevvVfOIV196aFagnBx+MNggVmycn
+	 RYizIi2udF7KnN24r1MgxyGfLvMeOwH/SqFiFEpsUmbxW5enQubPjQyaUiLUaMYt7Xxoq
+	 4NFyqnRbIbzartsxj4NreMdBsRNfti/N0SL+beQxdAo1TQe8HwsRZyondhNgbZLuIGUNF
+	 KJD8H1Hg5qJcpNOP2+IM/VWg3tKfGukNb9tWn/Du4hysaP4gRjczlBB8lPqnC7ow0jG6e
+	 jhKdkI/qpUF+ODkSwXJN6DPfZyAvghBjL0Mz4Fp9YtYwu4G6L4h0mBDuEAqVCPf3XIQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=RZEM6KxO;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D05A606A324
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 09:50:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D05A606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63AC3606A321
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 09:50:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63AC3606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=eZKa3pwn
-Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b30cbfa628so13247427b3.0
-        for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 01:50:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797414611; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ihmxF4JGteCrlT7kNIKFe21KNIiZM8xCtPQO01Osfkk25s6Z/lKS9PapZmv1euN6ge
-         qEnrB6kYzDmD3JLimvHtfltTRYIwRPDGPw6JX1WVvmT0NVw1FS6W9DvPv3ylP8ASF6kg
-         oKFvJDnjSHYbqCBAHAIfNxZqCUc5loRlq5Yd0McFA/tTirCaokWmvjClyu4vh5sK6bH+
-         +p277AHL+Q6Mb0p4wdL2VM3lBy4zmTGDLq0AklLOE9m4dc86eWwMhX5Bam/cu9DiK8YM
-         aWqp7man5IcK0vTwOq2QqnZ+8wh23V/4+nR0VvcvMjLTgqLlCN1GlM1x0uvbpYb5YPYH
-         guXQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:user-agent
-         :from:references:in-reply-to:mime-version:dkim-signature;
-        bh=OmfG12IxVggjD0zLWhdH9HD7udKEV6LFHgb9DbLx8y0=;
-        fh=IMAcxc1tc5mcnKAAehMFY+QW+Ku3moZdVxpKHNo7vEo=;
-        b=cpDeVmKN1fS+kQzh5EAOqg4nRzZJIgrec7TCKlT8KdFXutddmSz0wFIgXDhoI93CP1
-         VDVg5VlnTLonbZmD5yV1SRfANfp96F9D/UiIcA9b9nKnMWhZA4UF6LwqizB9znzYlITi
-         zz5Dau0Gu9ORfIOnsxqlkMjahLqGIMW49JQtS7IU3We47JJ8ZGmQynDZrfymNz9pMKws
-         Kei/x9de2lVy8P60NaxGO/RdwzBKkht/7tG+I9S+ULBJO661DkpGKeS5t8T1kFcWnwBO
-         N7q0ViqFcFEZcZJmzoekljUSMQTr0AiM1ZpObCS1UociZPE2SzJW2vRhacdp5TDDPpt0
-         bNLA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=RZEM6KxO
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso15510185e9.0
+        for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 01:50:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797414611; x=1798019411; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:user-agent:from:references:in-reply-to:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=OmfG12IxVggjD0zLWhdH9HD7udKEV6LFHgb9DbLx8y0=;
-        b=eZKa3pwncl3e0AARSw7sl17L6oR7ijQuWU9Y0kZW6bDn5NbpPRHyLW67o5fpAlUpEr
-         E5SeGrEP5o7XBlv1YEWzB5968YBiuttGm2lF0loxnKiLKjK0BLNAm3pymvZDffmjnDvS
-         cFqVUOB3VkJ6DleALlV3rXkKvg6ykQ3BLaIvrC0apPFGQGTEbXjbnT8rQw4fGFtMRA5a
-         zj/2zox5X14YWEAdJz5QHhvrfwenV1pk7LokDzTPOM182aDfPGufmoL7GBMCooi5cVg8
-         AG6h0BPxrTvFYGDl7esb3snKr0oqIL2Fq9rBpmingt8HAykmzP5Am6mhKIRLj0roul6a
-         zNfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797414611; x=1798019411;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:user-agent:from:references:in-reply-to:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=linaro.org; s=google; t=1797414656; x=1798019456; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OmfG12IxVggjD0zLWhdH9HD7udKEV6LFHgb9DbLx8y0=;
-        b=UW204d5VQdAmPQSckJMfbuQZ/L1cDIeXvLPByFHpnEg9tc5udGaxRW9NEORaXfdcuK
-         0NkD7jZiqAEBR+bNQ0yTdoOQUNRg8v7b8d/SO+WljKTqX0gEjtx7hn010VNKq5i3hsAx
-         m/owFyDMhQb++c5Eo1pT7qzYDuosrsf8GzWGcxAVE4H90NVUSAPljqBTY64b34Wukvjn
-         FASgaT1aeeM6rHRxCurW+ZmT6uP3ZqGD6F95LxTc/qMUsEYcJ/9cllxTuHyNHdvsuqbP
-         veerBaJfrBrhvCc3wB1XYpsLhHK/uHe2oT+SZbaxuM7m31XEDJa5fHBCdaa4e6NT3R2h
-         2sCg==
-X-Forwarded-Encrypted: i=1; AL+hErHC0VpHcAI0B1npdj6MXLLhqL9EHqxB43B70tQXFadpnBh4RprT/BIuUXxkXM1X+7oNzH+k6BoJnzz2DlRGmcLl@vger.kernel.org
-X-Gm-Message-State: AB4q+uFmZNjUXVzGhytWGsqHROGauzzacs9KyAxWjWgR3/C4AzG2cCv7
-	fDl8birMJMqfIOoJZGPtrZfwsqwQ3On/Aw9CuHxW4+SglifU6lvIXxJUPPhKcSDd4O5OUQTN93g
-	LYfRAAJBqQh+QJnSCgzDmYc8XX+21k50bR+p0HPLyJA==
-X-Gm-Gg: AZFdTZcPWZrRpFWUTZOg6sTDDSHf+3f6vma8v6u7wZHQ/CSTHvvbzd87w1PzPZcjbXv
-	7TVzQrsT5rKZwAmE5Ysyt1sYM9UmpbbqqCtDNknV1uk2pRoH8c3ECF0XdyVgPQPFidWgSiPJtNs
-	n0ifP5yGbaJR4Qt/1ddLXgwZN+O3V85WfbO/pMoWW3jfe1Emj52amWfOGE6u+DmvQnARZZZVsHV
-	IBSgrd5n5RfdDL3xYa7x/AUo8uozFxqvXiwh6Kp22WH+By71P0oCMRVNRsJ48VjgK9f4JQlm8nx
-	KaE1t322oqN5Ho+FI7QqN8hiEYX7mLoEQ+HDjr2KD5KtnpFGgIpAUR1a+KRVpw3QFz5tlBpRCTg
-	2w4gx3ySo9PhP5gqYWC1NM8ZOc3BbJZedAGTRL2KaMjPbRNsJX5CP49ZOsR7W
-X-Received: by 2002:a05:690c:a213:10b0:8b4:ccfc:e38b with SMTP id
- 00721157ae682-8b7bb0fc5b1mr5770027b3.24.1797414610871; Wed, 16 Dec 2026
- 01:50:10 -0800 (PST)
-Received: from 44278815321 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 16 Dec 2026 01:50:08 -0800
+        bh=HkYZavQigCR6Vy0itWEZIWaIDVMyC4/Oj2/QZxB2enE=;
+        b=RZEM6KxOyF80T4u7kU6d0casnS1F2Ud/aJnO7fKaj018pxcAuRo1rHfDkJbuksAz0T
+         KdjJ5vwxsh0SP9DJMgoyggsVY4QBBIDd2NAPz3l3Juf4W9ouogaSsNSVdUUQDsuDPlYg
+         m/sZGydjlApvDPWQft+SDzGjQsfuyNSFIcS7y8qMx/GBKJ7PM57Msn6rFABICPohrPfx
+         3shK0M4a1BYfq7PnxTsXrynne/R/2P7sC0YA3ujNYddeJSqepmqxHHrPAdXQGA8Cmpbt
+         kf1QG6LSbfwsLdLQ+IF3w/YbuTU856HK8Sl+XiKbPwlDgxORl1lnNuB1vvlJ01FRh7Iz
+         F4SA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797414656; x=1798019456;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HkYZavQigCR6Vy0itWEZIWaIDVMyC4/Oj2/QZxB2enE=;
+        b=tK/SgOS6lAhdIosQnGK0Z22CMfTuaTptEE0I9jXCXuJRNCmqVJK1seaIkjuuZxmYrS
+         o0DvtH8ghKkkq/yga0OeykuYYkaBjWpkvSrKo/x+ajpuUA42Yxt6E+TCZZoMkR/e4j+8
+         tPiHk30usZH8oyGaoXdQATVqySZxXQs+zGJmQVpo3XHwV8fbyZzUFPm3wj1+e0Mh5pKw
+         IQsqPgyhLeQxvMxs0TcgV42Lp9kMFwpy//alfykMMfnS1jXQasHCbGR1q0dbitGjw/+x
+         Iid97wXMz893/2C8ZgSIq9DREK9S/qIwobJynMVQu9sUDhbi6pFUcIAAKK0Wmqs36Tzv
+         UKPw==
+X-Forwarded-Encrypted: i=1; AL+hErHnWw6L3fwdPVklQ2NbM4FMljduxejb9Dv/vtkdXrn5WnpijkZwEpydgF+g822TPJQjIUa1UuHBO3X+3f3V6YLw@vger.kernel.org
+X-Gm-Message-State: AB4q+uHa8BeVe6mTN+Q8RCHIOyyNi2O0zDt0ePl2OWj1Ee67pOKv8B46
+	MXiTf6kn+SkucY2JizjvOkSQZL1iZOKyWkltIrmwSqF4cZknYdShxWTt+YsHN88VKNs=
+X-Gm-Gg: AZFdTZcbR+hp9V7vY9kpS1WG2cw8X5m0O0T7NLHEBWmM7XxY724FduwdGzKbWKaSiep
+	u1xW2a7rQInpjYrx7YZKU5Q5B7cxOJvaBOBzCvKpWvy8qVj9mFNc8qAaOJba9s+gx//fVXgqL3t
+	oYxOLPf1e+X61vCnmr/ZlVWXGPhK6OsfjkmJBdE47QYT6Qc/ZSsuFSx+mOluax0lKfnVZfyLt+y
+	LtDTFDKHVZQd+BYUSExMEvXq3rdUhc2yqr7rPlIK1cZLscDT14jpGwctV4RUGXU8ZtWiOnE6Q0L
+	oZuO1EFylkenmCpYJCNiJ9vK24lcBG8G71mykFGA7OQoXlf6kP/s0kae5ACbQBbQhB3O45WkMLP
+	7QRiYWKFLP37hLMjSvg4+NrrNNPJf5flLsVbbjTATsAZqTcEyPK+yTVPrQV3S+PPCh1xiEYL+/T
+	4zf/sU5GfRczMG4Q45oSZT8GwwEkL7Nd9GPkHlfOpP/BVJ+gOWZuItdGQkogwnCZU81KGKiIHbo
+	wWPIb/uDLfJO5nsMQurXKuicpYCctbeqBsOOxFt8gkPF0VjDit7JR2XaxhklElINabT1t76HGs4
+	wg3QbETyjEX/lN3kpk+BRJRN0AZamfnuWZambCg+o4aisM//CvKHXvw=
+X-Received: by 2002:a05:600c:a10f:b0:4bc:6f51:e8cd with SMTP id 5b1f17b1804b1-4bd938cbd8amr26649335e9.1.1797414656394;
+        Wed, 16 Dec 2026 01:50:56 -0800 (PST)
+Received: from [192.168.1.3] ([37.18.141.193])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9348a0basm32628225e9.2.2026.12.16.01.50.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 01:50:55 -0800 (PST)
+Message-ID: <3857a0bc-99c2-45d6-a602-e7bc6f6d1463@linaro.org>
+Date: Wed, 16 Dec 2026 09:50:54 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -106,93 +91,272 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-In-Reply-To: <9bb9b397-71a7-4e9c-9c21-977edf0ccf5b@linux.dev>
-References: <20261202070003.42491-12-zhangzhanpeng.jasper@bytedance.com>
- <20261202070003.42491-14-zhangzhanpeng.jasper@bytedance.com> <9bb9b397-71a7-4e9c-9c21-977edf0ccf5b@linux.dev>
-From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
+MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-X-Original-From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
-Date: Wed, 16 Dec 2026 01:50:08 -0800
-X-Gm-Features: Aa3M54o_dyr64SMpUSK84_YJdOqQJZ4_4mlvZnputBR6KtGNhYmXyWUtC8w64Gc
-Message-ID: <CACnXVncQZxm1PovnN2D8sV2WL+eos_cCh-NW1vurc+iO5uKCoA@mail.gmail.com>
-Subject: Re: [PATCH v14 02/10] riscv: add support for SBI Supervisor Software
- Events extension
-To: Clement Leger <clement.leger@linux.dev>, pjw@kernel.org, 
-	himanshu.chauhan@oss.qualcomm.com
-Cc: cuiyunhui@bytedance.com, atish.patra@linux.dev, peterz@infradead.org, 
-	aou@eecs.berkeley.edu, mingo@redhat.com, acme@kernel.org, namhyung@kernel.org, 
-	mark.rutland@arm.com, alexander.shishkin@linux.intel.com, jolsa@kernel.org, 
-	alex@ghiti.fr, irogers@google.com, adrian.hunter@intel.com, 
-	palmer@dabbelt.com, james.clark@linaro.org, will@kernel.org, tglx@kernel.org, 
-	corbet@lwn.net, rdunlap@infradead.org, shuah@kernel.org, 
-	yuanzhu@bytedance.com, yang.susheng@zte.com.cn, conor@kernel.org, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, anup.patel@oss.qualcomm.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v3 01/36] perf jit: Add address ranges to DWARF
+ compilation units
+To: Namhyung Kim <namhyung@kernel.org>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+ Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
+ Leo Yan <leo.yan@arm.com>, Amir Ayupov <aaupov@fb.com>,
+ Suyash Mahar <smahar@meta.com>, linux-perf-users@vger.kernel.org,
+ linux-kernel@vger.kernel.org, coresight@lists.linaro.org
+References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
+ <20261214-james-coresight-jit-v3-1-ded477841da5@linaro.org>
+ <ayGV13i1gGFB_9po@google.com>
+Content-Language: en-US
+From: James Clark <james.clark@linaro.org>
+In-Reply-To: <ayGV13i1gGFB_9po@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Cl=C3=A9ment,
 
-On 12/16/26 4:51 PM, Clement Leger wrote:
->
->
->[...]
->
-> Hey Zhanpeng,
->
-> While developnig tghe KVM SSE support, I encountered some crash when VS-
-> mode is interrupted and an SSE event is delivered. The problem comes
-> from the fact that hstatus.SPV is set by the SBI when interrupting Virt
-> mode. By doing so, if the SSE assembly handler doesn't clear SPV, if a
-> trap happens while in the=C2=A0 handler (page fault or whatever), upon tr=
-ap
-> returning (sret), the execution will resume in virt mode and it will cras=
-h.
->
-> The fix is to clear SPV when entering the handler:
->
->  =C2=A0 li s5, 0
->  =C2=A0 li t0, HSTATUS_SPV
->  =C2=A0 ALTERNATIVE("nop", "csrrc s5, hstatus, t0", 0, RISCV_ISA_EXT_H, 1=
-)
->
-> Also, try to do that as early as possible (ie right after saving the
-> registers so that any trap happening early in this section behaves
-> correctly.
->
-Thanks for catching this!
 
-Since the PMU counter delegation series has landed in
-riscv/for-next, I'll rebase the SSE series and post v15 before next
-weekend. I'll include your suggested change to clear SPV early on entry.
+On 15/12/2026 19:32, Namhyung Kim wrote:
+> Hi James,
+> 
+> On Mon, Dec 14, 2026 at 03:01:06PM +0000, James Clark wrote:
+>> The JIT ELF writer emits a line table and a compilation unit containing
+>> only DW_AT_stmt_list. LLVM locates the CU by address before looking up a
+>> source line, but the CU address range isn't written into the DWARF.
+>> Therefore it can't resolve these files even though GNU addr2line could
+>> by reading the line table directly. This means that JIT src line lookups
+>> when LLVM is used.
+> 
+> You mean it fails when LLVM is used, right?
+> 
 
-While reviewing the entry path, I also noticed that we don't
-preserve `htval` and `htinst` across SSE handling.
+Yes it should say that, will fix.
 
-If an SSE interrupts the KVM guest exit path before KVM has saved
-these CSRs, a nested trap into HS-mode could overwrite the original
-trap information.
-
-I'm inclined to preserve both CSRs as well, along these lines:
-
-     /* Entry */
-     ALTERNATIVE("nop", "csrr s1, htval", 0, RISCV_ISA_EXT_H, 1)
-     ALTERNATIVE("nop", "csrr s2, htinst", 0, RISCV_ISA_EXT_H, 1)
-
-     /* Exit */
-     ALTERNATIVE("nop", "csrw htval, s1", 0, RISCV_ISA_EXT_H, 1)
-     ALTERNATIVE("nop", "csrw htinst, s2", 0, RISCV_ISA_EXT_H, 1)
-
-I've run some basic tests with both changes, and it looks good.
-
-Thanks,
-Zhanpeng
-
+>>
+>> Pass the generated code size to the debug information writer and emit
+>> DW_AT_low_pc and DW_AT_high_pc address ranges. Also mark the compilation
+>> unit as childless to match its contents.
+>>
+>> Add a test which writes JIT debug information at a nonzero runtime load
+>> address and resolves an ELF-relative address through LLVM.
+>>
+>> Fixes: c3f8644c21df ("perf report: Support LLVM for addr2line()")
+>> Signed-off-by: James Clark <james.clark@linaro.org>
+>> ---
+>>   tools/perf/tests/genelf.c      | 70 +++++++++++++++++++++++++++++++++++++++++-
+>>   tools/perf/util/genelf.c       |  2 +-
+>>   tools/perf/util/genelf.h       |  3 +-
+>>   tools/perf/util/genelf_debug.c | 22 +++++++++----
+>>   4 files changed, 88 insertions(+), 9 deletions(-)
+>>
+>> diff --git a/tools/perf/tests/genelf.c b/tools/perf/tests/genelf.c
+>> index 95f3be1b683a..4d23778c1979 100644
+>> --- a/tools/perf/tests/genelf.c
+>> +++ b/tools/perf/tests/genelf.c
+>> @@ -5,6 +5,8 @@
+>>   #include <string.h>
+>>   #include <unistd.h>
+>>   #include <linux/compiler.h>
+>> +#include <linux/kernel.h>
+>> +#include <linux/unaligned.h>
+>>   
+>>   #include "debug.h"
+>>   #include "tests.h"
+>> @@ -12,6 +14,8 @@
+>>   #ifdef HAVE_JITDUMP
+>>   #include <libelf.h>
+>>   #include "../util/genelf.h"
+>> +#include "../util/jitdump.h"
+>> +#include "../util/llvm.h"
+>>   #endif
+>>   
+>>   #define TEMPL "/tmp/perf-test-XXXXXX"
+>> @@ -50,4 +54,68 @@ static int test__jit_write_elf(struct test_suite *test __maybe_unused,
+>>   #endif
+>>   }
+>>   
+>> -DEFINE_SUITE("Test jit_write_elf", jit_write_elf);
+>> +static int test__jit_write_elf_dwarf(struct test_suite *test __maybe_unused,
+>> +				     int subtest __maybe_unused)
+>> +{
+>> +#if defined(HAVE_JITDUMP) && defined(HAVE_LIBDW_SUPPORT) && defined(HAVE_LIBLLVM_SUPPORT)
+>> +	const uint64_t load_addr = 0x12340000;
+>> +	static const char filename[] = "jit.c";
+>> +	unsigned char code[16] = { 0 };
+>> +	unsigned char debug[2 * (sizeof(struct debug_entry) + sizeof(filename))];
+>> +	struct debug_entry *entry = (struct debug_entry *)debug;
+>> +	char path[] = TEMPL;
+>> +	char *file = NULL;
+>> +	unsigned int line = 0;
+>> +	int fd, ret = TEST_FAIL;
+>> +
+>> +	/* The second row terminates the first row's source-line range. */
+>> +	for (int i = 0; i < 2; i++) {
+>> +		put_unaligned(load_addr + i * 8, &entry->addr);
+>> +		put_unaligned(42 + i, &entry->lineno);
+>> +		put_unaligned(0, &entry->discrim);
+>> +		memcpy(entry + 1, filename, sizeof(filename));
+>> +		entry = debug_entry_next(entry);
+>> +	}
+>> +
+>> +	fd = mkstemp(path);
+>> +	if (fd < 0) {
+>> +		perror("mkstemp failed");
+>> +		return TEST_FAIL;
+>> +	}
+>> +
+>> +	if (jit_write_elf(fd, load_addr, "main", code, sizeof(code),
+>> +			  debug, 2, NULL, 0, 0))
+>> +		goto out;
+>> +
+>> +	/* LLVM must find the CU from the ELF address before reading its lines. */
+>> +	if (llvm__addr2line(path, GEN_ELF_TEXT_OFFSET + 4, &file, &line,
+>> +			    NULL, false, NULL, NULL) <= 0) {
+>> +		pr_debug("LLVM could not resolve the JIT source line\n");
+>> +		goto out;
+>> +	}
+>> +	if (!file || strcmp(file, filename) || line != 42) {
+>> +		pr_debug("Unexpected JIT source line: %s:%u\n", file ?: "??", line);
+>> +		goto out;
+>> +	}
+>> +	ret = TEST_OK;
+>> +out:
+>> +	free(file);
+>> +	close(fd);
+>> +	unlink(path);
+>> +	return ret;
+>> +#else
+>> +	return TEST_SKIP;
+>> +#endif
+>> +}
+>> +
+>> +static struct test_case tests__jit_write_elf[] = {
+>> +	TEST_CASE("Write JIT ELF", jit_write_elf),
+>> +	TEST_CASE_REASON("Resolve JIT ELF source line with LLVM", jit_write_elf_dwarf,
+>> +			 "requires JIT dump, libdw and LLVM support"),
+>> +	{ .name = NULL, }
+>> +};
+>> +
+>> +struct test_suite suite__jit_write_elf = {
+>> +	.desc = "Test jit_write_elf",
+>> +	.test_cases = tests__jit_write_elf,
+>> +};
+>> diff --git a/tools/perf/util/genelf.c b/tools/perf/util/genelf.c
+>> index 14882def9704..fc145f9401d2 100644
+>> --- a/tools/perf/util/genelf.c
+>> +++ b/tools/perf/util/genelf.c
+>> @@ -449,7 +449,7 @@ jit_write_elf(int fd, uint64_t load_addr __maybe_unused, const char *sym,
+>>   
+>>   #ifdef HAVE_LIBDW_SUPPORT
+>>   	if (debug && nr_debug_entries) {
+>> -		retval = jit_add_debug_info(e, load_addr, debug, nr_debug_entries);
+>> +		retval = jit_add_debug_info(e, load_addr, csize, debug, nr_debug_entries);
+>>   		if (retval)
+>>   			goto error;
+>>   	} else
+>> diff --git a/tools/perf/util/genelf.h b/tools/perf/util/genelf.h
+>> index 9f0b875d6548..67309794239a 100644
+>> --- a/tools/perf/util/genelf.h
+>> +++ b/tools/perf/util/genelf.h
+>> @@ -10,7 +10,8 @@ int jit_write_elf(int fd, uint64_t code_addr, const char *sym,
+>>   		  void *unwinding, uint64_t unwinding_header_size, uint64_t unwinding_size);
+>>   #ifdef HAVE_LIBDW_SUPPORT
+>>   /* genelf_debug.c */
+>> -int jit_add_debug_info(Elf *e, uint64_t code_addr, void *debug, int nr_debug_entries);
+>> +int jit_add_debug_info(Elf *e, uint64_t code_addr, int code_size,
+>> +		       void *debug, int nr_debug_entries);
+>>   #endif
+>>   
+>>   #if   defined(__arm__)
+>> diff --git a/tools/perf/util/genelf_debug.c b/tools/perf/util/genelf_debug.c
+>> index 7d9ef43aa6ac..a124ab40f36b 100644
+>> --- a/tools/perf/util/genelf_debug.c
+>> +++ b/tools/perf/util/genelf_debug.c
+>> @@ -449,9 +449,13 @@ add_debug_abbrev(struct buffer_ext *be)
+>>   {
+>>           emit_unsigned_LEB128(be, 1);
+>>           emit_unsigned_LEB128(be, DW_TAG_compile_unit);
+>> -        emit_unsigned_LEB128(be, DW_CHILDREN_yes);
+>> +	emit_unsigned_LEB128(be, DW_CHILDREN_no);
+>>           emit_unsigned_LEB128(be, DW_AT_stmt_list);
+>>           emit_unsigned_LEB128(be, DW_FORM_data4);
+>> +	emit_unsigned_LEB128(be, DW_AT_low_pc);
+>> +	emit_unsigned_LEB128(be, DW_FORM_addr);
+>> +	emit_unsigned_LEB128(be, DW_AT_high_pc);
+>> +	emit_unsigned_LEB128(be, DW_FORM_addr);
+> 
+> Broken whitespaces.
+> 
 > Thanks,
->
-> Cl=C3=A9ment
->
->
->> [...]
+> Namhyung
+> 
+> 
+
+Oops, this function has spaces for some reason. Will use spaces so it's 
+consistent.
+
+>>           emit_unsigned_LEB128(be, 0);
+>>           emit_unsigned_LEB128(be, 0);
+>>           emit_unsigned_LEB128(be, 0);
+>> @@ -459,9 +463,11 @@ add_debug_abbrev(struct buffer_ext *be)
+>>   
+>>   static void
+>>   add_compilation_unit(struct buffer_ext *be,
+>> -		     size_t offset_debug_line)
+>> +		     size_t offset_debug_line, int code_size)
+>>   {
+>>   	struct compilation_unit_header *comp_unit_header;
+>> +	uintptr_t low_pc = GEN_ELF_TEXT_OFFSET;
+>> +	uintptr_t high_pc = low_pc + code_size;
+>>   	size_t old_size = buffer_ext_size(be);
+>>   
+>>   	buffer_ext_add(be, &default_comp_unit_header,
+>> @@ -469,6 +475,9 @@ add_compilation_unit(struct buffer_ext *be,
+>>   
+>>   	emit_unsigned_LEB128(be, 1);
+>>   	emit_uword(be, offset_debug_line);
+>> +	/* DW_FORM_addr uses the address size declared in the CU header. */
+>> +	buffer_ext_add(be, &low_pc, sizeof(low_pc));
+>> +	buffer_ext_add(be, &high_pc, sizeof(high_pc));
+>>   
+>>   	comp_unit_header = buffer_ext_addr(be) + old_size;
+>>   	comp_unit_header->total_length = (buffer_ext_size(be) - old_size) -
+>> @@ -476,7 +485,7 @@ add_compilation_unit(struct buffer_ext *be,
+>>   }
+>>   
+>>   static int
+>> -jit_process_debug_info(uint64_t code_addr,
+>> +jit_process_debug_info(uint64_t code_addr, int code_size,
+>>   		       void *debug, int nr_debug_entries,
+>>   		       struct buffer_ext *dl,
+>>   		       struct buffer_ext *da,
+>> @@ -489,7 +498,7 @@ jit_process_debug_info(uint64_t code_addr,
+>>   		put_unaligned(get_unaligned(&ent->addr) - code_addr, &ent->addr);
+>>   		ent = debug_entry_next(ent);
+>>   	}
+>> -	add_compilation_unit(di, buffer_ext_size(dl));
+>> +	add_compilation_unit(di, buffer_ext_size(dl), code_size);
+>>   	add_debug_line(dl, debug, nr_debug_entries, GEN_ELF_TEXT_OFFSET);
+>>   	add_debug_abbrev(da);
+>>   	if (0) buffer_ext_dump(da, "abbrev");
+>> @@ -498,7 +507,8 @@ jit_process_debug_info(uint64_t code_addr,
+>>   }
+>>   
+>>   int
+>> -jit_add_debug_info(Elf *e, uint64_t code_addr, void *debug, int nr_debug_entries)
+>> +jit_add_debug_info(Elf *e, uint64_t code_addr, int code_size,
+>> +		   void *debug, int nr_debug_entries)
+>>   {
+>>   	Elf_Data *d;
+>>   	Elf_Scn *scn;
+>> @@ -510,7 +520,7 @@ jit_add_debug_info(Elf *e, uint64_t code_addr, void *debug, int nr_debug_entries
+>>   	buffer_ext_init(&di);
+>>   	buffer_ext_init(&da);
+>>   
+>> -	if (jit_process_debug_info(code_addr, debug, nr_debug_entries, &dl, &da, &di))
+>> +	if (jit_process_debug_info(code_addr, code_size, debug, nr_debug_entries, &dl, &da, &di))
+>>   		goto out;
+>>   
+>>   	/*
+>>
+>> -- 
+>> 2.43.0
+>>
+
