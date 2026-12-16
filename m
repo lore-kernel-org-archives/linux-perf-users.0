@@ -1,99 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797429124;
-	b=APPgg1dJxdVK0I3iknX8im5hBwpoI2qeLEPPggDz9sP/gUod0Z21JfCQzO/lG5EbriFc
-	 G7SVXDzvoPl9eBRTY0XJVBiZhTAllOrCTj6udbkxmNpA/iDmWz7CUERo2wNPhha5sfyyO
-	 Bro03dh/S8CUXSWA//BOHtk6LNO5eAXlESCHP8wpHA9EKO8Q2N6hOLVePIFl0nNLHhJ8E
-	 g+m7+fFp7d3u9H5abMa5o6PKI9CgjgnV1s0V/co8MDRMw3QDu8QB9+LCv45T8hRw1E/po
-	 QtYgt1C5gnQt2Nt2A8Mhz67h0nfVQbfwvxWrOM+AIRYBSVRJ81Re/IAqrYSd9jdGhig==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429124;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797432191;
+	b=PZmj1PSsJKkO+kJcvmXsgU9rzhyjvcbQOGvPk0Hq5nexxS8vcMC1f+XAJtrR8/Y6qDkm
+	 FfVtQLfarb47hpEq4c7WPgF7P+DSfdOeMVe5xERF3l7xY8m34QvwlsqFaopzZdZW9s6fV
+	 7c2Eoy3Dmnee88ejSzW8Mq1QY2aPu0HExTIkUkWhkUoe1Pql+63alEqS4JGk/9ZRsAzzC
+	 HRi1sNYEc5IAlx793km/e5jnulx02DbucWqoNGNqtadhfdMKTBffzVbIgnv+BdzbYvfMy
+	 +E2Xha5a3b6xhpTcVHkfRyZV7SemDVUx7BMaGzmdL/O4O7PLh2JkCO9G3QT6NW4WzQQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432191;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
-	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=rGfG5DNIq4Ye2YYhwlhMxibWMnN5HKWUt9E9M8lPB78=;
-	b=ah7zKJwirrzRzPNK/7weg7kuyDFEfosqQakZE1GYNpuCHKwlPlNs8449NKugxmkLNKtw
-	 P7FcWFDlx7gYBX3uEx0Au608+S7pxAFYth+wUAklKeebljT5q7xGFJgcREaAM48FNWH3E
-	 d0Tqlt2e/9TWhU5GusJSJBVId4qzV7x00GDX2YQWK2ktap6BZMA32t2lxP+yJBc7eE2XQ
-	 7VBaDbqEMXTnvQR9L49KAOi2YKHC0GSe1ofBGQy921cTOgk7SUoBZQ98J0sXu+tAU0uc7
-	 +OjWoMI4+myGu9FSjKKrwFw4u72dUhVtj77lmLe02WEXefyHir0QbnLYYVRv/puZZJg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YX7gpf8m;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4hfUh/7wAy9YLdjAg1xMQrMbo+30SymAert3TpAMDr0=;
+	b=UAjHAbQ42thNJmKN95vWRjAH6w9e9evuAOYDRSf5YLASTpSZaXP278Ut+7EmsqCLWDFA
+	 PizHCc5SqWUIKnMzeSrY5ckPc8sz2CxOKmkUNfNLlEsKI1Ov3ex3EI9wvbeLIz7rlTkQT
+	 uP2oDyXhgj/kZq2TV08pE/aq+8CsB9Z9VfJ0iGu1wx0uLobwQC2nLMhxyt+fwA+djyFJs
+	 EmHza3+BYwRxzjUUU2cQVFTELQ1JRdWbSdDgb65sUu9jeK+MIef79QTAwCC3ODv/KtpeC
+	 pp3ecJtytLqEpBBwaws+sbIAfkCZBXs1U+TDe+kZn8luyhdK9BXvMq+/T7lG/IVwv5A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=o8KQH8wh;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F4F9606A31D
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 13:52:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F4F9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27706606A31D
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 14:43:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27706606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YX7gpf8m
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-921d59aa5d2so13486636d6.0
-        for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 05:52:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797429122; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GBgD3iH1mpnQn0hZnjoaoHG92qwTCquhlqtGTQJGQjQZYqJOVxzXnlc59P9Lw5xmni
-         SiaCns3F4Oi1YbJHskXChcUbDzZR7lPRv7PYH48tgxkKLQKzPSCrjhStLDyfgBfqNAXc
-         VcdzpAAluemVXYFjbjWrNj4yB48iGEhqcfVcK+65Q71ZhlQpkmqP/8/Mmz5WYT/aDZxf
-         tg7PeUE/DtuCoWiDfzTJSojz6LIljtkIuxzV+T9z87u9ZK0C7aeHppWbjDvQ8xjHxNbZ
-         uehuwRfZ04DUNAreEdRHCHHhMI7g9WIX63inbp8E7VTmbWfydm8K4kDsJIig28Aclq2T
-         J3kw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=rGfG5DNIq4Ye2YYhwlhMxibWMnN5HKWUt9E9M8lPB78=;
-        fh=QlyaNSKiP1UY/t1GXbZEpxUsSpOzy7lo3hFyznR03D0=;
-        b=AHb3z1IMAfECN2Dz8uQhvadcN2oZLrHVfJugYNmfsxBeKuFH97JuPzCNf7UBLUiQzl
-         AWD0yYg/yMIMTG98irfuwOtZ33Phg/a0OLZXwGusJkFWeH3kYJfCr3jwimOl9DqPkixr
-         o0DptJQhmB31WLzlE/9p5JKDWwXn6CmSKj0VCmh0sECmgCW7TJ2bwx0IE16Ho8a1qyp4
-         xlRyhUhJHjL02znbHBjZMI4NOgVIHs/KvpjzYidYhdwBrt3jMitdIM4R4iXGHhHaFXiw
-         iaQ5q5WXzmK4kRnGxGKaLGefmMMbRNXjISq5cffBGg636wJ5WcMvyntxLa0tkMvpKW/4
-         gnEA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=o8KQH8wh
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-498f5fa5103so1293513f8f.2
+        for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 06:43:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797429122; x=1798033922; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rGfG5DNIq4Ye2YYhwlhMxibWMnN5HKWUt9E9M8lPB78=;
-        b=YX7gpf8mEQZCJG4tqhjgjLimrvHTAaG6BDzBgJ5fVykGw1hVClXwOT9mOHat8pODJy
-         sOd/FqB/Tt7xID1DTz2HvQHI2UwadSxXax1zrgaEkjKzLCxBLMAtPP6f7Pna+nEKV5C5
-         yXiAIsfsjwB+b4Im9sSfHOAGrJrp2/ZQOXgRIfNZm9PXFGrDdwMCAbK4031vYh8kPPen
-         B+ywvo4TEUAZcV0c5gsWdND0SLqqGEtfpp5SIstI3GODhvXrjcx3ySyHesY54x2Zfcd2
-         3+cj8kVjZ3J/XUgFFuSEJLy0amsbqfMyrKSoGF7PFpmHqNRctx1f7VKQnUQBhpl/I8Hu
-         kJ8A==
+        d=linaro.org; s=google; t=1797432189; x=1798036989; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4hfUh/7wAy9YLdjAg1xMQrMbo+30SymAert3TpAMDr0=;
+        b=o8KQH8whMvzOHo611GVPQWh2QyMXhpGAkQpWp2rxE9O6OGZmR4PX4idfp5+UeYGGcY
+         cmVdYyI4WLlSqTcDdWdjOSjol7gUyKp00EQUf6run1puAjumwCb1iY36gV0k4BnEaRDx
+         z90Rfe+F4qyfUe9wpbZBp+9N+lIazX+Im+GgDtPBm+ZnaAmvVrgCOaSUXK6VM9Sqic7U
+         rUZu6+TleBlMZ6FDusk58OfRJP0mKGfm6XOngSN6U+WqOcoIVzQ3IOf9Audfuj1LdY+j
+         /SNcxEmM60dbG9B3rttfWm6DHWwlLA4d3XC0mz3cYI3/XxUH+N+KUHm6xAzhoorSq5Lp
+         YcrA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797429122; x=1798033922;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=rGfG5DNIq4Ye2YYhwlhMxibWMnN5HKWUt9E9M8lPB78=;
-        b=JGVS9AmTfEdzE28gDWMPusQ1svrd/ALzOQ9ULqzdfudDaom6R/QWR9RLZater0ITtf
-         jemPoV7SCUcse+CwGVQEgpavV5j75c5d5BvtL532wOb83g90oL2pgwESm7kSPMDM3LM0
-         paOhZkLE6d9yoCKofxXFXBDpHrlSRhRphVbyRyOoOdfDslUAJPvQXHVb6XnYV8fiVC5N
-         33qlui74xPdO9hj1/YJ/tLcNcLEMYyhS2+5v97ORJh4qb4xCS24gLwMgzBNBiPrNbeEL
-         Ak1W3F1OGwEiq1XiCxpg/vde+M+ZEQH1oQ4zYDlyFzLA8s8gibHPUQ4PCVzzy4neIf5y
-         tvdg==
-X-Gm-Message-State: AB4q+uGuNliOjBJnhDdrcDC+4+WqAWZM8dnb/GN0F7JCRmte45KRFBux
-	+4L7kVezmKLdV/Jeef46e4dmCTwWymYqT4Std6CUeTDJYi2UN7//Bg07/j4pyfPnjiyrss/LsqS
-	ggoxulOcK9jLyzD7Nsx6s3+IvXZelTLw=
-X-Gm-Gg: AZFdTZchYOGLn/TmahjgvXTxLIyyBBuZmOxwutwwrEy8yVcYYpuovbj0FBpcd+f/Jo9
-	2XNTiFhgFW40njdfYG+sibqN2OqvfVdBfX58IheVxszOpYusvMHL8gt/3ZTnXEwj8ZGi8tSbdFx
-	ztDbCRDQHZ1k6ONd9ZJrEsohV1p0UxCf29GIhL5Qh7+s5Q79bsfNLTqoBkE93/dLFh5I4+K5mrI
-	dZe3xISHDoaNQh8O0lyjbXlSyMmFE1RRzYUF9di8VHV8BqyOfZCTTxGh3tfKTr+rFjbWrH9qkEF
-	r3uGQZzcBnX9ZdHpGCbfs+koBr3wYCA+RrUSxmeYzrjMWLDbyy8Of3SJT4Gq9YGFYM1ZWaX5/mE
-	28NSHIRX5ezGXvDM/oUimzugukY69PIY9517YLLfbm6iAx3yfBUOodjhPdQo=
-X-Received: by 2002:ad4:5762:0:b0:924:3044:757e with SMTP id
- 6a1803df08f44-924363c9cf7mr48342166d6.5.1797429122366; Wed, 16 Dec 2026
- 05:52:02 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 16 Dec 2026 05:52:01 -0800
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 16 Dec 2026 05:39:49 -0800
+        d=1e100.net; s=20260707; t=1797432189; x=1798036989;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4hfUh/7wAy9YLdjAg1xMQrMbo+30SymAert3TpAMDr0=;
+        b=PSaQ9jkM5TCq0JID61PyzLPbJdeSz8lh87trnuNZstxW4Fjoi66Nq0+j4im6LMnErO
+         2jzAUG/ndmh/1bJwxQdVrqBEqpc9YgXsC25AZRenUv7HAgjjPN/+EzuQ8BP7KGbQMvTr
+         4V+1LhLrx05+v0t/uam1EXMLHaZnWOKLZKbMDMSFTj5HBeu6xD9FoiSyzaN3F9KDlZGI
+         OBXm6D5+McOS0YsdVftzaKMiul8eaIfZ0eDb3WR9bIvKFPQqCNHDer0dc4VprVRuUyBH
+         hEf8USjQJlvdPIdM47sPlxTnXkYHR0VK8iqcHolwvJ18S0xZPqI0euaLejsdBZbinPxE
+         xaIA==
+X-Forwarded-Encrypted: i=1; AL+hErGkIv8bdSYNgn511srFz7/H5msUPRgJcm59IE13zjBmcy/qEA/7pdTWdTQU4xGqACu36mvDNczoi7IbrwFD+ipE@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVzo37IDJnpCQ5bCFvNaMhXcLnzOy0QkBRMrXxKTvjMyl9RT6L
+	6hwXFV1WKdIshA/Uz0VRdIR5hREk8io8H5CkFqsDuAhp4M1r05UjkkoH7yeJ1SeTaYI=
+X-Gm-Gg: AZFdTZdFpIQTf9CKxadkgriu3Gy1rgUKuOctDpU9KKKRM9SWAh7yvbwlfs4FZBPqgPz
+	7tDATqndX+5T5sc76Zar+jIDn3TiTCWz117SK1lywi/BedJ/liiaFjW6rR82e5cX3rFyN8ap7Au
+	jsc5P5l/qhV5BGEU4mGNRpsvhhyWfB/SzoFIrWEhZr68mNHdAF5/IIBIT3cviVsCQZlmZ7FR57U
+	pNwJC75ZWx9X3QDD8rb1pdAHOQAztejTwEvNzGtsga91+MSkQ1y+XOv/ZRoS1Rlq74COd8zKZLX
+	kiiAcrgrtnU2pmMuvqaQXQKADgDBk/0wY/CVdAZMmCpnUkNNGoPS1M0yDMqdNNCjG6r9c/IIunG
+	GQ/Eeci9aghZX86Jd168a56evVMEkRmcu52FfN8FwOrM/sMSlv607v8L3DI2eTkDbXd1mLfYqa1
+	It7TgBieBu8kC0x0N69KAXBLeId+ZMeuV79I8CDaPmh0ojOinv5NIEMX5/sqAV0WsT5W6ERLrzh
+	hJNcUnAF9m0qOe05SdjZjzCqIeMjGpqqcvGCaJMkLcKTZfeus3t3dyhJZo03Vsf42aLqMmOy0W5
+	Ukj2IaKCzrMbXcn6gQFj+IyvN3sxJI7XjqCYG9hIkB4g7g1D0xFVwls=
+X-Received: by 2002:a05:6000:184f:b0:4eb:8f2a:b4d2 with SMTP id ffacd0b85a97d-4eb8f39f8c2mr66888f8f.41.1797432189388;
+        Wed, 16 Dec 2026 06:43:09 -0800 (PST)
+Received: from [192.168.1.3] ([37.18.141.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb6d1e2187sm910677f8f.45.2026.12.16.06.43.08
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 06:43:08 -0800 (PST)
+Message-ID: <4bdbe905-7413-4e1b-9298-1f4e6b834eef@linaro.org>
+Date: Wed, 16 Dec 2026 14:43:08 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -103,143 +92,119 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Yue Sun <samsun1006219@gmail.com>
-Date: Wed, 16 Dec 2026 05:52:01 -0800
-X-Gm-Features: Aa3M54rNeNeaDEAxm8cK_aUkY3brRBtE-vqeGEHR-mnvtkut4mlc2bAfI41k1LM
-Message-ID: <CAEkJfYPj0S_X0YRwFy0JmeM+GBAk=tGfVJ9hKFL5wTfy4TpEiw@mail.gmail.com>
-Subject: [PATCH] perf/core: Keep the file filter count in sync with the list
-To: peterz@infradead.org, mingo@redhat.com, acme@kernel.org, 
-	namhyung@kernel.org
-Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	mark.rutland@arm.com, alexander.shishkin@linux.intel.com, jolsa@kernel.org, 
-	irogers@google.com, adrian.hunter@intel.com, james.clark@linaro.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/6] perf annotate: Data type resolution fixes
+To: Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, linux-perf-users@vger.kernel.org
+Cc: Ingo Molnar <mingo@kernel.org>, Thomas Gleixner <tglx@linutronix.de>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, Clark Williams
+ <williams@redhat.com>, Leo Yan <leo.yan@linux.dev>,
+ Thomas Richter <tmricht@linux.ibm.com>
+References: <20261216014655.26066-1-acme@kernel.org>
+Content-Language: en-US
+From: James Clark <james.clark@linaro.org>
+In-Reply-To: <20261216014655.26066-1-acme@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-A failed address filter replacement leaves the old list in place but
-resets nr_file_filters to zero. Successful replacements can also
-accumulate counts from earlier lists. The count determines whether
-applying a filter needs to acquire the task's mm.
 
-Count file filters in a local variable. Publish the count together
-with the new list after parsing and PMU validation succeed. Clear
-the count when freeing the active list.
 
-AI-assisted review identified the mismatch. A host-side test of the
-extracted parser and list operations confirmed the old behavior.
-All 19 cases passed with the fix under both Clang 18 and GCC 11.
-Hardware PMU integration was not tested.
+On 16/12/2026 01:46, Arnaldo Carvalho de Melo wrote:
+> Hi,
+> 
+> A set of fixes for the annotation codebase:
+> 
+> - 1/6: split three-operand x86 instructions on their last operand, so a
+>    memory source is not taken as the destination (gated on x86 AT&T
+>    syntax; transcript in the log).
+> 
+> - 2/6: add the x86 operand parser tests, vmlinux three-operand shapes
+>    first (pre-fix failure quoted as history in the log).
+> 
+> - 3/6: include stdio.h/stdlib.h in the data type browser.
+> 
+> - 4/6: free the whole browser entry tree on teardown.
+> 
+> - 5/6: clean up data_type_profiling.sh temp files on the skips.
+> 
+> - 6/6: skip (don't fail) the data symbol test when recording is not
+>    permitted.
+> 
+> What changed from v3:
+> 
+> - 1/6: the log's imul invalidation description corrected
+>    (sashiko-bot Low): for a memory source in the target slot
+>    dst->mem_ref is set, so the !dst->mem_ref-guarded invalidation
+>    is skipped and %rax keeps its stale type; the log now says
+>    that. No code change.
+> 
+> - 6/6: the probe is factored into probe_record_skip()
+>    (sashiko-bot Low) and its matching narrowed: the bare
+>    perf_event_paranoid glob is gone, as the kptr_restrict warning
+>    contains it on permitted records (sashiko-bot Medium); the
+>    probe runs with -v and also matches the specific
+>    kernel.perf_event_paranoid=<n> fallback message, for AMD IBS
+>    without swfilt at paranoid >= 2, where the retry fails EINVAL
+>    with no permission text in the final error (sashiko-bot
+>    Medium).
+> 
+> What changed from v2:
+> 
+> - 2/6: the %gs test no longer leaks the arch struct on its early-exit
+>    paths (sashiko-bot Low on v2 patch 1): setup failures now fall through
+>    to the free instead of returning via TEST_ASSERT_VAL().
+> 
+> - Fix first, tests second: v2's 1/5 is now 1/6 (fix) + 2/6 (tests,
+>    pre-fix failure quoted as history), so no bisect step runs a
+>    known-failing suite.
+> 
+>    The re-split is gated on x86 AT&T syntax (alpha/sparc share mov_ops
+>    and keep the plain split), 3/6 drops its Fixes:, and 6/6's probe skips
+>    only on permission refusals.
+> 
+> What changed from v1:
+> 
+> - v1 patches 1-3 (lock prefix skip, fprintf2 guard, annotated
+>    map_symbol) were merged upstream and are dropped here; the remaining
+>    fixes are rebased onto perf-tools-next.
+> 
+> - 1/6: multi-operand sources stay intact for %gs operands and printing,
+>    the comment symbol replaces only the RIP-relative operand, and
+>    unbalanced parens now fail the parse; 2/6: the tests for it.
+> 
+> - 4/6: Fixes now cites the folding and event-group commits that
+>    introduced the two leaks.
+> 
+> - 6/6: probe with a trivial record first and skip only then; failing to
+>    record the workload itself now fails the test.
+> 
+> Full disclosure: this series was developed with an AI coding
+> assistant (OpenCode) -- collecting the standalone fixes, writing
+> the four new ones and their tests -- under my review.
+> 
+> Arnaldo Carvalho de Melo (6):
+>    perf annotate-data: Split three operand x86 instructions on their last
+>      operand
+>    perf test: Exercise the x86 operand parser
+>    perf annotate-data: Include stdio.h and stdlib.h in the data type
+>      browser
+>    perf annotate-data: Free the whole browser entry tree on teardown
+>    perf tests: Clean up the data type profiling files on the early skips
+>    perf test: Skip the data symbol test when recording is not permitted
+> 
+>   tools/perf/tests/Build                        |   1 +
+>   tools/perf/tests/annotate-parse.c             | 292 ++++++++++++++++++
+>   tools/perf/tests/builtin-test.c               |   1 +
+>   tools/perf/tests/shell/data_type_profiling.sh |   5 +-
+>   tools/perf/tests/shell/test_data_symbol.sh    |  31 +-
+>   tools/perf/tests/tests.h                      |   1 +
+>   tools/perf/ui/browsers/annotate-data.c        |  19 +-
+>   tools/perf/util/annotate-arch/annotate-x86.c  |  44 ++-
+>   tools/perf/util/disasm.c                      | 117 ++++++-
+>   9 files changed, 496 insertions(+), 15 deletions(-)
+>   create mode 100644 tools/perf/tests/annotate-parse.c
+> 
 
-Fixes: 6ce77bfd6ced ("perf/core: Allow kernel filters on CPU events")
-Signed-off-by: Yue Sun <samsun1006219@gmail.com>
----
-AI tools helped review filter replacement and draft the change and
-commit message. Codex also reran the host tests and rebuilt
-kernel/events/core.o with Clang 18 and W=1.
+Reviewed-by: James Clark <james.clark@linaro.org>
 
- kernel/events/core.c | 35 +++++++++++++++++------------------
- 1 file changed, 17 insertions(+), 18 deletions(-)
-
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 0b015a868df6..9b0eabd8fd20 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -12064,7 +12064,8 @@ static void free_filters_list(struct list_head *filters)
-  * Free existing address filters and optionally install new ones
-  */
- static void perf_addr_filters_splice(struct perf_event *event,
--				     struct list_head *head)
-+				     struct list_head *head,
-+				     unsigned int nr_file_filters)
- {
- 	unsigned long flags;
- 	LIST_HEAD(list);
-@@ -12081,6 +12082,7 @@ static void perf_addr_filters_splice(struct
-perf_event *event,
- 	list_splice_init(&event->addr_filters.list, &list);
- 	if (head)
- 		list_splice(head, &event->addr_filters.list);
-+	event->addr_filters.nr_file_filters = nr_file_filters;
-
- 	raw_spin_unlock_irqrestore(&event->addr_filters.lock, flags);
-
-@@ -12095,7 +12097,7 @@ static void perf_free_addr_filters(struct
-perf_event *event)
- 	if (list_empty(&event->addr_filters.list))
- 		return;
-
--	perf_addr_filters_splice(event, NULL);
-+	perf_addr_filters_splice(event, NULL, 0);
- }
-
- /*
-@@ -12231,7 +12233,8 @@ static const match_table_t if_tokens = {
-  */
- static int
- perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
--			     struct list_head *filters)
-+			     struct list_head *filters,
-+			     unsigned int *nr_file_filters)
- {
- 	struct perf_addr_filter *filter = NULL;
- 	char *start, *orig, *filename = NULL;
-@@ -12358,7 +12361,7 @@ perf_event_parse_addr_filter(struct perf_event
-*event, char *fstr,
- 					     ->i_mode))
- 					goto fail;
-
--				event->addr_filters.nr_file_filters++;
-+				(*nr_file_filters)++;
- 			}
-
- 			/* ready to consume more filters */
-@@ -12389,6 +12392,7 @@ perf_event_parse_addr_filter(struct perf_event
-*event, char *fstr,
- static int
- perf_event_set_addr_filter(struct perf_event *event, char *filter_str)
- {
-+	unsigned int nr_file_filters = 0;
- 	LIST_HEAD(filters);
- 	int ret;
-
-@@ -12401,29 +12405,24 @@ perf_event_set_addr_filter(struct perf_event
-*event, char *filter_str)
- 	if (WARN_ON_ONCE(event->parent))
- 		return -EINVAL;
-
--	ret = perf_event_parse_addr_filter(event, filter_str, &filters);
-+	ret = perf_event_parse_addr_filter(event, filter_str, &filters,
-+					   &nr_file_filters);
- 	if (ret)
--		goto fail_clear_files;
-+		return ret;
-
- 	ret = event->pmu->addr_filters_validate(&filters);
--	if (ret)
--		goto fail_free_filters;
-+	if (ret) {
-+		free_filters_list(&filters);
-+		return ret;
-+	}
-
- 	/* remove existing filters, if any */
--	perf_addr_filters_splice(event, &filters);
-+	perf_addr_filters_splice(event, &filters, nr_file_filters);
-
- 	/* install new filters */
- 	perf_event_for_each_child(event, perf_event_addr_filters_apply);
-
--	return ret;
--
--fail_free_filters:
--	free_filters_list(&filters);
--
--fail_clear_files:
--	event->addr_filters.nr_file_filters = 0;
--
--	return ret;
-+	return 0;
- }
-
- static int perf_event_set_filter(struct perf_event *event, void __user *arg)
-
-base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
