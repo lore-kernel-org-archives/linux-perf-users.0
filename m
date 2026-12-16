@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797402343;
-	b=QEx2EIag8NodKqZZc8mJP2HsivVRLBcCaaBm+lXNnSSlnQ2NVcyjWESF7EdGhrda3CCS
-	 tJepBQA1MkKqbegcbB9mPC1MG6CTDVtqt6SIOyRppb+Omfac/7gtp39h+8QPfzMxzeU0h
-	 xwQaNNkxIfMLsge+e63PYVbGbcQ5i3f/WrGN5BF3YvO36Opg1+D9ObdoybH4pLaPybEpY
-	 9BgEdntNZTiJoxbI54gGd5OYFnFVRm4SNfVCVpdoUbMrtriQM7uUjZhUmLWVjzFuma7Hw
-	 T40wOqRG5fMHqKdOhz21flhJF9IAcIxJBxosRFXI0vAWH9ubpKZ98BHPPQPVDhOTnCA==
+	t=1797402810;
+	b=Zgw0YiWwYDJ4kRdPxSctK2lETBUQqQSfrGBFzJVSIIw/QCq0Gznkd3ej4ZOYh8in4yh9
+	 MMCCREZSTyZJw88gNHDNf/8ip8FIcJeL7R9N7I+cG23PXcxZt9OgZwU5wDGhzeAo8mq/D
+	 OHGWPWLG02eNJMXdh590FRLAdsmU+qR+5B3dloXXAiFLGWbKSsE1xnNOaBaE1eG+Adg24
+	 KvCBKTUFq5jfbMSjulT7Vv4LCu19m11Eb1WJQlMVcVlKHrQNkA9V8FIvsjmGQdk+RKr1E
+	 lUd6xGqZanPeunDJnvtHDF6HjITXwRepPDY6lCkar/Bkp7iCJEOsrJb1nK7gMoL1gGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797402343;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=tYLOo75XFI7SyKJ8Vb22kJOaxPIOrkUqlo7rRWbrTvA=;
-	b=HLFvGjhqbDuSEay1Qus86OcS9n1AgsYzKRFX0x98zVJ2zrYStOfZDbcFHNP/gbiDmD72
-	 pnkSMD+/5hpfWfIKCkvLA7D8DGdoYsWkemcwQOWkyuRnSMjvXQNiQU+/w3EGkTPiAdzvY
-	 7V+ELOMQ2TXyHQoTBdP2q6gDcfftAFfsCr9bpQLxfbs7XboQil2Fx24MGaGWIEg5MLdZV
-	 gaEKxmC17e5WZPyVdAmr0EvSU0eMyy9fnwCvdrzqJGrOHWPqCDjvUAH1wnPCCMpjhX8nl
-	 WHMzGwJOEQDZ09Plld73s8s/iRUav+2dPQnojvplPU4u8YSpyggFgq6FTU7arKIHkYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797402810;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=oBimturlFJA9dMtfsm3wzo/0aPHrZfg8M0dxCpfZpWI=;
+	b=adlF5wZXGNNENl3sZVGaaRAYjLpo4CvBtazE71zkzNSao+XqqoNRWP29Tdr9CiJdmHx4
+	 YpCJl8VNQyDEDZCfTxsd2d/NaFjYM0BL8zoTI8NRNUoP1g1fvqZD3EDPQEA/ze9+NdI/k
+	 6ufvHgIdA7odE5m267oppNJ0CdKvADFefv73xr8dSE2B0mTrpDbD5BABSU5oP3p8PoeSR
+	 NXQoQMrPepVXfjTERpD+DoUu2bYa51dKyx8sULP4g+wZMlnuiRm3uk1siL6a/Z/jh/32V
+	 RhnZ6LHbYAi0kzIgG8POK3m7wQ+DLSIK+N9U4uSLNRFmDlyep5mWE/gbKfrBmAUG3FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="X/jkrxGZ";
-	arc=none smtp.remote-ip=74.125.82.72
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CdqCra68;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D70AA606A338
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 06:25:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D70AA606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0487606A31D
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 06:33:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X/jkrxGZ
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d5f27b91so1401798c88.1
-        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 22:25:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797402342; x=1798007142; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tYLOo75XFI7SyKJ8Vb22kJOaxPIOrkUqlo7rRWbrTvA=;
-        b=X/jkrxGZuqKdMY4L5D+xDa29DDdmzz0RrR2rUkpE6Az5GgNcCH0AMgOkGk0bZ7oyeG
-         zenJHJHjVQquQxcWsE/G5wcSdy/qR2VINnNM8Ki3o8yZgK1WpVA07pRumW7na/qaWA/x
-         Du/5BtgkGBdOHD/FqRlbhE7vHO2ZrGTPaxB+MLR1wQIp2Sj2VsirxO3FN1FaAlLOWA5w
-         wl2kAsREq/60UXPRedIb/eeIJuYeGQIPIprNmGrZg/oE7I85/zh6RGh7z56BGFr49Szd
-         wVwWSheP84gnfk7ad5fnJ0GYozPKW2i+BaItm/GZnyWMktDFSuzzL0/FOS/JeTJMh1db
-         OZ3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797402342; x=1798007142;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tYLOo75XFI7SyKJ8Vb22kJOaxPIOrkUqlo7rRWbrTvA=;
-        b=zJo/26NAgMhoRgHt7C9yx5WmnM2daPSG22nx6C/iGrJzwdayEM13/lwG9N72plHcei
-         jP82Ck0CbpYmBSASFpVpk0NbH2O+Pq9yb4upSzxeaIrLmFbW6ipS2l5R3DvZtsJzH796
-         Kb0nHnNruNUeSiOsRXJhGy5YwrpMIS9+7e9/IVqPioXGqnCDkMPENHNLiRaVhKzC+oFo
-         Pur45smnz7tTEdJMFL6P4KxdGw1val519JidvYolqnHYrYF81opJ/oK5unqFVLjMErxd
-         uve8pl+uC95gjAM7IKG/KUPiErfEUC/ZR8qZjTwbRdAy5WWXXTkUPdzmtHjY5E0tbboe
-         K2Qg==
-X-Forwarded-Encrypted: i=1; AL+hErHaDB4PjzQ9br2ngQvrF61+Pg5RMhYc/qpBjp1tXDrzuuQM7cmkMKS2trLKqLnyE7A9C6NDlzI4FXJwrxLPyXv5@vger.kernel.org
-X-Gm-Message-State: AB4q+uF6wXnyi39kO2kxPtsuVqyd8kSBxVVsXJjyu0bx0Rx4IpudIl10
-	NHKWVTm+ZORsfZlE90EmUWRHk95bI5FaTOH8S4XDYs3ZxMPSi4ffkKKPQTehQlNvDV6NWsvKaeq
-	sb1JjNxdSpQ==
-X-Received: from dlgp5-n2.prod.google.com ([2002:a05:7022:b145:20b0:161:df69:3983])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7023:cd0:10b0:1b7:7f36:456a
- with SMTP id a92af1059eb24-1b8eaf72e12mr1135974c88.11.1797402341390; Tue, 15
- Dec 2026 22:25:41 -0800 (PST)
-Date: Tue, 15 Dec 2026 22:25:31 -0800
-In-Reply-To: <20261216062531.488569-1-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CdqCra68
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 831741F00936;
+	Wed, 16 Dec 2026 06:33:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797402810;
+	bh=oBimturlFJA9dMtfsm3wzo/0aPHrZfg8M0dxCpfZpWI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CdqCra68436ej1i4H4y/kIPhb2tWSSUWkh/HLVFEn82G20Ar/Eg42lzpW7NEiJ8Cl
+	 vb6i/JKfepTgGRwjNpjcWhCC8pmjgGzBci/i2W6AySylioR3Fbbj2ErPa7m37WlXV0
+	 5JoKfiOxQLg6LqzHP15e/2AjC8zZRh4raPVCgwqGH6IqNxXVHRUh98wQ6bKmwPKhnQ
+	 ihB3Nmobu8NxGYtqMpQ+Vahycq24QmeN6BV5AT9by9hiSH4HqgWReVGOdT5aZ13VyC
+	 8PcH3v46NQX1BNzT08LlCfTEuAmkYqfONW0R1O+kmRtYkjmQn4wO9UCGDOfomPMY+T
+	 Uw6rRDLAHHhZQ==
+Message-ID: <sashiko-outbox-272315@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 27/29] perf symbols: Use dso data cache in
+ dso__load_symbol_names()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Namhyung Kim" <namhyung@kernel.org>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261216060030.1035826-28-namhyung@kernel.org>
+References: <20261216060030.1035826-1-namhyung@kernel.org>
+ <20261216060030.1035826-28-namhyung@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -78,105 +60,216 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261216062531.488569-1-irogers@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216062531.488569-3-irogers@google.com>
-Subject: [PATCH v2 2/2] perf/bpf: Fix racy event->prog dereference in __perf_event_overflow()
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>, linux-perf-users@vger.kernel.org, 
-	bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Date: Wed, 16 Dec 2026 06:33:30 +0000
 
-__perf_event_overflow() checks event->prog and dereferences
-event->prog->type using plain loads outside an RCU read-side critical
-section before calling bpf_overflow_handler(). When a BPF perf link
-attached to an active sampling event is released concurrently via
-bpf_perf_link_release() -> perf_event_free_bpf_handler(), event->prog
-can be cleared and freed on another CPU between the check and the
-dereference (causing a NULL dereference or use-after-free in IRQ/NMI
-context), or cleared just before bpf_overflow_handler() reads it (causing
-bpf_overflow_handler() to return 0 and silently drop the sample).
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] perf symbols: unbounded DSO cache RSS in
+  dso__load_symbol_names()
+- [Medium] perf symbols: dso__load_symbol_names() may open host symtab
+  in wrong mountns
+- [Low] perf symbols: dso__data_size_locked() bypassed on EMFILE after
+  fd eviction
+- [Low] perf: read_name_at() and data_read_write_offset() overshoot 4
+  KiB-aligned EOF
+--
 
-Guard the fast path in __perf_event_overflow() with
-!perf_event_is_tracing(event) && READ_ONCE(event->prog) without
-dereferencing event->prog outside RCU, and move the
-prog->type == BPF_PROG_TYPE_PERF_EVENT check inside
-bpf_overflow_handler() under rcu_read_lock() using smp_load_acquire().
-If event->prog was cleared before bpf_overflow_handler() reads it, return
-1 so normal overflow sample delivery is not suppressed.
+commit 9fc4d70fc0ddc9ee8204fe7a8a715888bbbd621b
+Author: Namhyung Kim <namhyung@kernel.org>
 
-Fixes: 100bff23818e ("perf/bpf: Don't call bpf_overflow_handler() for tracing events")
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- kernel/events/core.c | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+perf symbols: Use dso data cache in dso__load_symbol_names()
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index ba63fa39ea9b..7be986afeacf 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -10871,13 +10871,16 @@ static int bpf_overflow_handler(struct perf_event *event,
- 	if (unlikely(__this_cpu_inc_return(bpf_prog_active) != 1))
- 		goto out;
- 	rcu_read_lock();
--	prog = READ_ONCE(event->prog);
--	if (prog) {
-+	/* Pairs with smp_store_release() in perf_event_set_bpf_handler() */
-+	prog = smp_load_acquire(&event->prog);
-+	if (prog && prog->type == BPF_PROG_TYPE_PERF_EVENT) {
- 		perf_prepare_sample(data, event, regs);
- 		/* bpf_perf_event_data::addr is readable without PERF_SAMPLE_ADDR */
- 		if (!(data->sample_flags & PERF_SAMPLE_ADDR))
- 			data->addr = 0;
- 		ret = bpf_prog_run(prog, &ctx);
-+	} else {
-+		ret = 1;
- 	}
- 	rcu_read_unlock();
- out:
-@@ -10973,6 +10976,15 @@ static inline void perf_event_free_bpf_handler(struct perf_event *event)
- }
- #endif
- 
-+#ifdef CONFIG_EVENT_TRACING
-+static bool perf_event_is_tracing(struct perf_event *event);
-+#else
-+static inline bool perf_event_is_tracing(struct perf_event *event)
-+{
-+	return false;
-+}
-+#endif
-+
- /*
-  * Generic event overflow handling, sampling.
-  */
-@@ -10996,7 +11008,7 @@ static int __perf_event_overflow(struct perf_event *event,
- 	if (event->attr.aux_pause)
- 		perf_event_aux_pause(event->aux_event, true);
- 
--	if (event->prog && event->prog->type == BPF_PROG_TYPE_PERF_EVENT &&
-+	if (!perf_event_is_tracing(event) && READ_ONCE(event->prog) &&
- 	    !bpf_overflow_handler(event, data, regs))
- 		goto out;
- 
-@@ -11908,7 +11920,7 @@ static void perf_event_free_filter(struct perf_event *event)
-  * returns true if the event is a tracepoint, or a kprobe/upprobe created
-  * with perf_event_open()
-  */
--static inline bool perf_event_is_tracing(struct perf_event *event)
-+static bool perf_event_is_tracing(struct perf_event *event)
- {
- 	if (event->pmu == &perf_tracepoint)
- 		return true;
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+This commit replaces the per-lookup open()/pread()/close() sequence in
+dso__load_symbol_names() with the locked DSO data cache helpers, checking
+dso__data_size_locked() once upfront and capping buffer growth in
+read_name_at() to SSIZE_MAX / 2.
 
+> diff --git a/tools/perf/util/symbol-elf.c b/tools/perf/util/symbol-elf.c
+> index e623fb04cfbac..92f28160c1a1f 100644
+> --- a/tools/perf/util/symbol-elf.c
+> +++ b/tools/perf/util/symbol-elf.c
+
+[ ... ]
+
+> @@ -1633,22 +1634,44 @@ static int dso__process_kernel_symbol(struct dso =
+*dso, struct map *map,
+>  	return 0;
+>  }
+> =20
+> -static char *read_name_at(int fd, u64 off)
+> +typedef ssize_t (*read_name_fn)(struct dso *dso, enum dso_binary_type ty=
+pe,
+> +				int fd, u64 off, char *buf, size_t size);
+> +
+> +static ssize_t read_name_bytes_fd(struct dso *dso __maybe_unused,
+> +				  enum dso_binary_type type __maybe_unused,
+> +				  int fd, u64 off, char *buf, size_t size)
+> +{
+> +	return pread(fd, buf, size, off);
+> +}
+> +
+> +static ssize_t read_name_bytes_cache(struct dso *dso, enum dso_binary_ty=
+pe type,
+> +				     int fd __maybe_unused, u64 off,
+> +				     char *buf, size_t size)
+> +	__must_hold(dso__lock(dso))
+> +{
+> +	return dso__data_read_offset_locked(dso, /*machine=3D*/NULL, type, off,
+> +					    (u8 *)buf, size);
+> +}
+
+[Severity: Medium]
+As reported by Alireza Haghdoost on v1 [1], can routing lazy symbol name
+reads through dso__data_read_offset_locked() cause unbounded private heap
+RSS growth?
+
+Each cache miss in dso_cache__populate() allocates a 4 KiB page in
+entry->cache with no size cap or eviction policy (and a 256-byte read near
+a page boundary populates two pages).  Once a name is duplicated into
+sym->name it is never read from the file again, yet every touched .strtab
+page remains pinned in heap memory until dso__delete(), which undermines
+the RSS savings of --lazy-load-symbols on sparse profiles of large
+binaries.
+
+Later commit "perf dso: Free symtab data cache in dso__named_symbols()"
+frees the cache after bulk loads, but per-symbol lookups under perf script
+--lazy-load-symbols (via dso__resolve_symbol_name()) never call it.
+Caching only the open fd and using pread() (or bounding the page cache)
+would avoid pinning .strtab pages.
+
+> +
+> +static char *read_name_at(struct dso *dso, enum dso_binary_type type, in=
+t fd,
+> +			  u64 off, read_name_fn read_name)
+>  {
+>  	char small[256], *buf =3D NULL, *tmp;
+>  	size_t size =3D sizeof(small);
+> -	ssize_t n =3D pread(fd, small, size, off);
+> +	ssize_t n =3D read_name(dso, type, fd, off, small, size);
+> =20
+>  	if (n > 0 && memchr(small, '\0', n))
+>  		return strdup(small);
+> =20
+>  	while (n =3D=3D (ssize_t)size) {
+> +		if (size > (size_t)SSIZE_MAX / 2)
+> +			break;
+>  		size *=3D 2;
+>  		tmp =3D realloc(buf, size);
+>  		if (!tmp)
+>  			break;
+>  		buf =3D tmp;
+> -		n =3D pread(fd, buf, size, off);
+> +		n =3D read_name(dso, type, fd, off, buf, size);
+>  		if (n > 0 && memchr(buf, '\0', n))
+>  			return buf;
+>  	}
+
+[Severity: Low]
+Can read_name_at() overshoot a 4 KiB-aligned EOF and discard already-cached
+symbol bytes when reading via read_name_bytes_cache()?
+
+read_name_at() requests 256 bytes (doubling on retry) without clamping to
+the file size, and data_read_write_offset() neither clamps size to
+entry->file_size - offset nor stops when offset reaches entry->file_size.
+When a symbol table's size is a multiple of 4096 bytes and a read near EOF
+crosses entry->file_size, the cached fast path copies up to EOF and then
+falls through to cached_io() at offset =3D=3D entry->file_size.
+
+cached_io() then allocates a 4 KiB buffer, reopens an evicted fd if needed,
+and issues a pread() at EOF that returns 0 and is never cached.  If
+entry->fd was evicted by close_first_dso() and reopen fails (or allocation
+fails), data_read_write_offset() returns the negative error instead of the
+already-copied bytes, permanently turning a resolvable cached symbol into
+"[unknown]".  Clamping size to entry->file_size - offset in
+data_read_write_offset() would avoid the overshoot.
+
+[ ... ]
+
+> @@ -1683,15 +1708,14 @@ static int read_symbol_names(struct dso *dso, int=
+ fd, struct symbol **syms, size
+>  }
+> =20
+>  /*
+> - * A name that cannot be read becomes "[unknown]". The file name is built
+> - * again and opened in perf's mount namespace, so lazy names must only be
+> - * created for a symbol table file that perf opened there by that name.
+> + * A name that cannot be read becomes "[unknown]". Reading via the DSO d=
+ata
+> + * cache opens the file in perf's mount namespace unless dso_binary_type
+> + * requires nsenter, so lazy names must only be created for a symbol tab=
+le
+> + * file that perf opened there by that name.
+>   */
+>  void dso__load_symbol_names(struct dso *dso, struct symbol **syms, size_=
+t nr)
+>  {
+> -	char *filename;
+> -	bool decomp;
+> -	int fd =3D -1;
+> +	enum dso_binary_type type;
+>  	size_t i;
+> =20
+>  	/* Another thread can load the names before the caller takes the lock. =
+*/
+> @@ -1700,17 +1724,11 @@ void dso__load_symbol_names(struct dso *dso, stru=
+ct symbol **syms, size_t nr)
+>  	if (i =3D=3D nr)
+>  		return;
+> =20
+> -	filename =3D dso__get_filename(dso, "", &decomp, dso__symtab_type(dso));
+> -	if (filename)
+> -		fd =3D open(filename, O_RDONLY | O_CLOEXEC);
+> -	if (fd >=3D 0) {
+> -		read_symbol_names(dso, fd, syms, nr);
+> -		close(fd);
+> -	} else {
+> +	type =3D dso__symtab_type(dso);
+> +	if (dso__data_size_locked(dso, /*machine=3D*/NULL, type) < 0)
+>  		pr_debug("%s: cannot open the symbol table file\n", dso__long_name(dso=
+));
+> -	}
+> -	if (filename)
+> -		dso__put_filename(dso, filename, decomp);
+> +	else
+> +		read_symbol_names(dso, type, /*fd=3D*/-1, syms, nr, read_name_bytes_ca=
+che);
+
+[Severity: Low]
+Does the upfront dso__data_size_locked() check get bypassed after LRU fd
+eviction?
+
+Because commit "perf dso: Preserve file size on LRU fd eviction" keeps
+entry->file_size non-zero when close_first_dso() closes entry->fd,
+__dso__data_file_size() returns 0 immediately without checking entry->fd or
+reopening the file.  If a bulk dso__load_symbol_names() call (such as
+dso__named_symbols()) runs while RLIMIT_NOFILE is exhausted, it enters
+read_symbol_names(), set_open_status() leaves DSO_DATA_STATUS_UNKNOWN on
+-EMFILE, and every remaining uncached symbol repeats the 4 KiB allocation,
+dso__data_open_lock acquisition, and failing open().
+
+[Severity: Medium]
+As reported by Alireza Haghdoost on v1 [1], can dso__load_symbol_names()
+open a host symbol table in the wrong mount namespace?
+
+dso__can_reopen_symtab() checks dso__nsinfo(dso) only at symbol load time
+and allows lazy names for host binaries and host separate debuginfo.  If a
+container process later maps the same binary and __dso_id__cmp() matches
+the existing host struct dso (for example by build-ID), map__new()
+overwrites dso->nsinfo with the container's nsinfo.
+
+Because try_to_open_dso_locked() enters dso__nsinfo(dso) whenever
+dso_binary_type__needs_ns(entry->type) is true, a later
+dso__load_symbol_names() opens the symtab inside the container's mount
+namespace.  When host separate debuginfo is absent in the container, open()
+fails with -ENOENT and set_open_status() permanently marks
+DSO_DATA_STATUS_ERROR, turning all remaining lazy symbols for that DSO into
+"[unknown]" (or reading wrong bytes from a stripped container copy that
+shares the build-ID).
+
+[1] https://lore.kernel.org/r/CA+w=3DM=3DQWccO=3DP+rEXukugtpz3UmJvSDa3hOtNY=
+WjZ4nvJc=3DxtQ@mail.gmail.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216060030.1035=
+826-1-namhyung@kernel.org?part=3D27
