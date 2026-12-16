@@ -1,86 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420370;
-	b=fvSStxbUWibGYV7Oux/CVBiy4UwKxzuEUQuqQgwUFgVrOFlk9k+LuUYlbuFv7VWKQx0Q
-	 WSxqc15FZv4Hg/99ETrz3cua5Dtj+2sMk+wGbZu4YW6vx+lK0CfVn26hRCctd9G3s2lBn
-	 yaLlS7FuO3GyvywGHC5JdpljqJAidr0HLupexaxFiIe3yOKVEQ0sBHglVQcgHYUf6urnM
-	 Li6kNCqd3cbstw/JxE7FDgBPOHqivQEv1/0iXvtfJkehWrxravv0O3XaQXlm3imptNiG9
-	 qsStqr+ErcdP9hF5bcSCrTOyqiNCTpzKzdYGszWA98RkwUfs3XPQWy+SmaCYjKFEESQ==
+	t=1797426383;
+	b=lC06GmB698dV4h74Aievt1CcPixSMU59ObTr2pKUk2q1S1H3VkwSRoZU6+zVcWX4vK8W
+	 Nnb1+sEPAxYaKbEdwptkDjue7mZBdJKV5YPlry6u/aJnnGdSqKq9mYNWDaT9CinQTt9Ow
+	 6+M9uUZYZ8X6S6uvPiYHkDDlGD2NhN/M3TRZALTmkGaGnTRkOFvrG3X66glLa4bDKXJp9
+	 RgVH3ap9FEMY1eu65yhgDCf8BtPPi24oFauj6QLQSK7ru30VZfceLIP/uV/UH0g9nVFRr
+	 UnE4k9S/U7CPiBpN9aXRXl7fNVZ05n7Mz+ivh0ns4al4h7BoDpfzBQMvcjVP/iqLMxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420370;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=RguhhcqAJG951oZ0tO8dVhNkETpFsgvTXE9on6Cpzhc=;
-	b=OtDwU8GjEUXCSMuRGDHPlfamZdGDTKoX1hmexPQInXl3oiGw5sfrqPDtu6VQkVQ6iyFO
-	 3glHZXfw2+af5mr/WaDj85zfxinTV4DapXe2CP0A3Hq4SfsWvlZ/+ut47nnMQo8EVFY0c
-	 6R/rL56Wq1Y0pkcArZ6h6yUWEdqLdW0k/QU8YdHEOlpEZQa5bNQ+XgD9WvLyGWjt0zo5v
-	 a8fueIuaHaZO58DZNN1gx+prl+ETs4ZOE/+VttKhQ8PjmEvABStV4izixqVEKMVIxkdC5
-	 BwwXbPfrvA5C6ceEx1ooC7vTkKjdXi7ubTjG5Uf9HrxibaSCHWqvowtkZBUTBOXifzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426383;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=WCwulDLcybD8TGDz6TlEDBKCCkFrGLFW7UMBqGSMhAs=;
+	b=xEGdHLmaqbZ+Xsoc6HS0fKR52WRTWs93x6bzJU6JqABnv25lkquybCYu41eN9LZ6t1T+
+	 Z31ZvvFcjwsc1A3PdZut3xOJ5RLs4R+Upeqhq+Sf/MHcwxgoIN5dNtHPZH894R63NV4JT
+	 mX5KHUB1hoohGj2rgT9O+blAqMN7IHpsJROU7tx0oY7wXz4TMg3sd/29sICg+fcep1Ldf
+	 JdmNC5d07aS9h1yrPIaBJ6iOz13HsfoFLee1YEH9V9mEztBjTyz1FyZlUqIlJDZaK5quJ
+	 YhD9ffvAovmT7o7eBQuv0y76gFZGa6aowNKiP0P0cdk9YJfc0nPejeSmi7RZMzXT1Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=j6dlE0fy;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMLqzvL3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7F9606A31D
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 11:26:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A7F9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD45C606A31D;
+	Wed, 16 Dec 2026 13:06:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=j6dlE0fy
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so12984905e9.3
-        for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 03:26:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797420369; x=1798025169; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RguhhcqAJG951oZ0tO8dVhNkETpFsgvTXE9on6Cpzhc=;
-        b=j6dlE0fyjLm0AFEH4y6HJOJq4oFXk3korlHuB0GXXPraWFpk9kT9LbYL7S2MdLhR8V
-         EJUvcm6kuyQyUSmHbsuwEogGjuylDnXIK0pb8N1+J3njISN4ujUPoVHA+Bri99vvNLHH
-         XqQmVnhRMRgYH+GdfDr2mpi1RTszRCq0jGzIfyHakup0OvWTaQw5T6NM6Dz6AfKB9IzE
-         Q9aJc4xUI99IF1dK5n2a7UAPCAVklVOfbrVHovnxG5QO8c6oAvitlMpvFzEPMTY4sVwq
-         cRbjMSI1hohn5UCnYSnX6ePZHCpFHQsaImhwnqoSh9wzt2MU698Y9oiiZBwU1fVLuu//
-         Hs9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797420369; x=1798025169;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RguhhcqAJG951oZ0tO8dVhNkETpFsgvTXE9on6Cpzhc=;
-        b=ZmaAP9UNjes//IBdJFmY6rB3ttYJBYY146yaezsC193HBqMWWKIeqgJLaZdN/j978V
-         A7XmOGp1cZTlzhkV/pjR+d4W742qVw+gBCXIWUo8TW0PDgOynIn97IyjymDO2z9jfp6Y
-         eaf9j2iGxyKsNdeCYa4NPTa96FPy0lIGk/EV8hBkPGl5l8Jr5mxi+ocddv/mlb4VMnm3
-         o0WOsKt423hjmNd5DMF1eLggwKM5MY0b218moZ8c5zbxZQ1On7XM7Sh5dgFnDAE1Q8eg
-         n2RpizM9H1XJwL5AYtQ0+x1Zttc2isURxyun71xLUuS0yT5S5WlQ/1id4YhwEMXieK6e
-         Q2AA==
-X-Forwarded-Encrypted: i=1; AL+hErFpTjI768QzYfiPEgjHo5jA5SKxZDFErmIl0kpHGJqzWTLifruat88GA2U1UViGegji4XDbgnV1l+bKyc6dSDuz@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdefKTKCcDQsaf0RbCubjsrVcSsQ1Oo4Gr+u9yaSInYE2q+/9/
-	ivX+g066+yHgBKTy1chlevsdOQt3DrDn260vSEA/kRhV1e+buOC6hOjKETq25ZLZwXU=
-X-Gm-Gg: AZFdTZffbDwUtfaM5c7wYmyAKM3WIAkuzkvtdUH9YH/iLo3YadIFzWrku/ajR1IOt9B
-	WVNh/JS+2FvfZn0mWdf3i8Ajv34xYyePRX9ukRfPqhw5gJoOaf8M1RpT0BGuyM8iRuX5l8xvuPr
-	HuM5X9UBbF3uZ5GQcPbiRTMYXJRpBNyS/rXYRMPNKqzBA7eLftRW7mcmMcl2IQR6k+op4k6WA1V
-	Wx2OKyqqT9FpiHeLBDQbt4J/Q06AcOU7H96JNRPNntWP6GdIgTLCuOWZJpwuBGG+QLyJdHTo6eO
-	t19IkxjJmMSqP9fIffmvyFPwFxhJ+4W78NRz4hdX3rKKChKOfPK/JEahc99uvfloZPRjXCrHHrG
-	yY6dmgOTJlTPlifPPZ1+Mqc5gte1k/NYaV89M0Y9N0QpTfZIUIlZn+pcOAZ+3BDH+8A9gqUaY6o
-	lYbUCaDSzaMKlmbyZc0o9zBcSSaL5fG/Nn2qPVolM0/rJ2iU+xAhrNhjSrK60zbUnci/0mzb0HE
-	avIXmVYjEw3TvDpzZN40q38SrtiMP96Bvey6+tVTWVbSD9MTkanu7nFgF8XIF9hXmDSw2SvlyT4
-	g/uNCbd5FyCUUAR19mWaq0r2sf6NoAklqsXS0bkxvTiq+zQSkbEeo7Y=
-X-Received: by 2002:a05:600c:8b11:b0:4bc:d9d:530b with SMTP id 5b1f17b1804b1-4bd936b2593mr39756865e9.23.1797420368667;
-        Wed, 16 Dec 2026 03:26:08 -0800 (PST)
-Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327725sm4995740f8f.33.2026.12.16.03.26.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 03:26:08 -0800 (PST)
-Message-ID: <1abe0e70-e690-4d63-862c-dfeccaa4d009@linaro.org>
-Date: Wed, 16 Dec 2026 11:26:07 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMLqzvL3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6CEF1F00936;
+	Wed, 16 Dec 2026 13:06:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797426383;
+	bh=WCwulDLcybD8TGDz6TlEDBKCCkFrGLFW7UMBqGSMhAs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mMLqzvL3aiHXvtpdglyphALv5Nm6+FkAI9ekwRW9aqOMVx+f82VGPOmpvFGn0o9Dd
+	 p4kPaBvL34l72TDwMIqAyZtmtz7vGFAymr0IsJQ+8Mx7aDh/czJCJWAe/3x4n6EqFn
+	 hCCe2Hxy8/CnaIdYFDVEg7S47096FU4XpOfv9jRtRwhRgSPyO/yGhSu8YJaYNffJZA
+	 5xM8na6pcZfUiQ/1UF88drldYagg3ZDleMIX2P70T5aMAa7U3hiJ4gQX5BJ/wZWCQE
+	 +8aMSCUidCrYJSELfPLPLgM7HmczRj6WHaFV7xUHgTr6yobvqyis8en4EgDORpnqiR
+	 16W9sfHetYn/A==
+Date: Wed, 16 Dec 2026 13:06:16 +0000
+From: Will Deacon <will@kernel.org>
+To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Cc: bwicaksono@nvidia.com, mark.rutland@arm.com,
+	ilkka@os.amperecomputing.com, jonathan.cameron@huawei.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-tegra@vger.kernel.org
+Subject: Re: [PATCH] perf: nvidia: Fix C2C OUT_STATUS register offset
+Message-ID: <ayKMyEXokCsWObqI@willie-the-truck>
+References: <MW4PR12MB67772B1F1F463C4FD5EA83EAA0502@MW4PR12MB6777.namprd12.prod.outlook.com>
+ <20261215022658.3011165-1-jiangtianfeng@linux.alibaba.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -90,124 +60,47 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 28/36] perf cs-etm: Require OpenCSD 1.9.0
-From: James Clark <james.clark@linaro.org>
-To: Namhyung Kim <namhyung@kernel.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
- Leo Yan <leo.yan@arm.com>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
- Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>,
- Amir Ayupov <aaupov@fb.com>, Suyash Mahar <smahar@meta.com>,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- coresight@lists.linaro.org
-References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
- <20261214-james-coresight-jit-v3-28-ded477841da5@linaro.org>
- <ayHHX0tHyEpvAlb7@google.com>
- <77da8cfa-a121-4486-8675-78aa95be013c@linaro.org>
- <10ed8317-98b2-49d9-990c-df7d0a67769f@linaro.org>
-Content-Language: en-US
-In-Reply-To: <10ed8317-98b2-49d9-990c-df7d0a67769f@linaro.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215022658.3011165-1-jiangtianfeng@linux.alibaba.com>
 
-
-
-On 16/12/2026 10:33, James Clark wrote:
+On Tue, Dec 15, 2026 at 10:26:58AM +0800, Jiangtian Feng wrote:
+> C2C_IN_WR_REQ_CNTR is a 64-bit counter whose low and high halves are at
+> 0x88c and 0x890. The current OUT_STATUS offset aliases the counter high
+> half, so status reads return counter data instead of the output status.
 > 
+> Set C2C_OUT_STATUS to its actual 0x894 offset. Leave the IN_WR_REQ
+> counter layout and 64-bit hi-lo-hi reads unchanged.
 > 
-> On 16/12/2026 10:18, James Clark wrote:
->>
->>
->> On 15/12/2026 23:03, Namhyung Kim wrote:
->>> On Mon, Dec 14, 2026 at 03:01:33PM +0000, James Clark wrote:
->>>> The new version has the ETM4_OPFLG_PKTDEC_CONTEXT_TS option which
->>>> re-orders timestamps to come before context packets. This is needed in
->>>> Perf because the context must be processed after the Perf events for
->>>> that process.
->>>>
->>>> There is also the new API to clear the program image cache which we 
->>>> will
->>>> use in a later commit.
->>>
->>> It seems opencsd 1.9.0 was released this month.  Isn't it a too tight
->>> requirement?  Many users may lose the support with this change.  Are you
->>> really ok with that?
->>>
->>> Thanks,
->>> Namhyung
->>>
->>
->> I think no distro is compiling with OpenCSD, people are only making 
->> their own builds of Perf, so they should be able to pull and build the 
->> new version pretty easily. If it was in distros, I agree we'd have to 
->> wait for the OpenCSD package to be updated there first. Unless there 
->> is one distro or Perf release that I'm not aware of doing it?
->>
->> We did discuss a fallback for old versions, but after the refactor it 
->> would basically be broken. The only way to fix it would be to have 
->> both refactored and old versions of the decoder in Perf at the same time.
->>
->> It might be an annoyance but this is a one off big change, and it's 
->> worth the temporary pain IMO.
->>
+> Qoder, an AI coding assistant, identified the register overlap and helped
+> prepare and validate the fix. Besar Wicaksono confirmed the register layout
+> and the original offset mistake.
 > 
-> Sorry Debian does link with it. We might have to add a fallback.
+> Fixes: 2f89b7f78c50 ("perf: add NVIDIA Tegra410 C2C PMU")
 > 
-
-So the fallback is not as bad as I thought. With the old version of 
-OpenCSD, it only mis-decodes the first few ranges before a timestamp, 
-and after that it corrects. That's the same as the old behavior that 
-we're fixing so it's no worse. I'll remove the version bump, put some 
-#ifdefs around the new features and add a warning that a newer OpenCSD 
-will give better results.
-
-Thanks for bringing this up.
-
->>>>
->>>> Signed-off-by: James Clark <james.clark@linaro.org>
->>>> ---
->>>>   tools/build/feature/test-libopencsd.c | 4 ++--
->>>>   tools/perf/Makefile.config            | 2 +-
->>>>   2 files changed, 3 insertions(+), 3 deletions(-)
->>>>
->>>> diff --git a/tools/build/feature/test-libopencsd.c b/tools/build/ 
->>>> feature/test-libopencsd.c
->>>> index 4cfcef9da3e4..cf4f086960f3 100644
->>>> --- a/tools/build/feature/test-libopencsd.c
->>>> +++ b/tools/build/feature/test-libopencsd.c
->>>> @@ -4,9 +4,9 @@
->>>>   /*
->>>>    * Check OpenCSD library version is sufficient to provide required 
->>>> features
->>>>    */
->>>> -#define OCSD_MIN_VER ((1 << 16) | (2 << 8) | (1))
->>>> +#define OCSD_MIN_VER ((1 << 16) | (9 << 8) | (0))
->>>>   #if !defined(OCSD_VER_NUM) || (OCSD_VER_NUM < OCSD_MIN_VER)
->>>> -#error "OpenCSD >= 1.2.1 is required"
->>>> +#error "OpenCSD >= 1.9.0 is required"
->>>>   #endif
->>>>   int main(void)
->>>> diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
->>>> index 576afb8ebfb6..45f6d54197b5 100644
->>>> --- a/tools/perf/Makefile.config
->>>> +++ b/tools/perf/Makefile.config
->>>> @@ -534,7 +534,7 @@ ifdef CORESIGHT
->>>>         endif
->>>>       endif
->>>>     else
->>>> -    $(error Error: No libopencsd library found or the version is 
->>>> not up-to-date. Please install recent libopencsd to build with 
->>>> CORESIGHT=1)
->>>> +    $(error Error: No libopencsd library found or the version is 
->>>> not up-to-date. Please install libopencsd >= 1.9.0 to build with 
->>>> CORESIGHT=1)
->>>>     endif
->>>>   endif
->>>>
->>>> -- 
->>>> 2.43.0
->>>>
->>
+> Link: https://lore.kernel.org/MW4PR12MB67772B1F1F463C4FD5EA83EAA0502@MW4PR12MB6777.namprd12.prod.outlook.com/
+> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+> ---
+>  drivers/perf/nvidia_t410_c2c_pmu.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
+> diff --git a/drivers/perf/nvidia_t410_c2c_pmu.c b/drivers/perf/nvidia_t410_c2c_pmu.c
+> index 1fc2adeb7195..8130dac67154 100644
+> --- a/drivers/perf/nvidia_t410_c2c_pmu.c
+> +++ b/drivers/perf/nvidia_t410_c2c_pmu.c
+> @@ -48,7 +48,7 @@
+>  #define C2C_IN_RD_REQ_CNTR          0x87c
+>  #define C2C_IN_WR_CUM_OUTS_CNTR     0x884
+>  #define C2C_IN_WR_REQ_CNTR          0x88c
+> -#define C2C_OUT_STATUS              0x890
+> +#define C2C_OUT_STATUS              0x894
+>  #define C2C_OUT_RD_CUM_OUTS_CNTR    0x898
+>  #define C2C_OUT_RD_REQ_CNTR         0x8a0
+>  #define C2C_OUT_WR_CUM_OUTS_CNTR    0x8a8
 
+b4 can't deal with this being in reply to the series, so I'll apply it
+manually.
+
+Thanks.
+
+Will
