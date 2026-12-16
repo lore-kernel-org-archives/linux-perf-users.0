@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407142;
-	b=BR1skMkVxnRjHx+6+pZp2XuEA6a+QVlHkIMsuVXBFtZxrPwSTgqlSa1Ws2QSwb2u4zYi
-	 AoC30vQWhBBzcJajpSN7extlYHjNgqfL+PXAxwOXDzs8bz9eFT7bqXoyCg4UkwwWpJT2n
-	 y02CTSFVn94HKIIrpQF0EcZXt1M9DeZm7UOAU0kdnFi2JagPeht0rM34bye0gmxs5io4C
-	 LKSE8z8MhfvOkGzJ7si0Rtq1l38ik94Ro8XwretaQKOqBwOGO+C84MAdMVVt2mH/pk+E5
-	 ETUOyO+X/alHq4BIA/0YaK3bylfJZdG5KieK3+OxMXT3DFLDratsE60qOJnHJ9k8zfg==
+	t=1797407268;
+	b=RvdvCMrD3VjSrwEUdA44EBM+pMPIv76Oy+RYNWkejE/1lVprf5JoX9Th0ymrb0L67Px6
+	 d9OzVsKj7T8Np5bji1zG+4/uYb7h1U6q2XdEPFiMpziWmQr0BfkKnD5kFfdmMXR09tUHP
+	 EtUxPnGNN8sbdtbEQ6Vlt6Q2+FP0kBpwSC7d96pD/hzJvgPTHVOwCAwepCWJ758AnGXBu
+	 Khe7PMdEMVj5HYhBxzpS/sYF8eJGk6628D1/qBxjRZAVE0sDiM2GcTDYqz6El6wai/Pxs
+	 L2reUC2U+ZCzPd8M/aRinW7j1QFFs6k0h+JEFT6psLxGyP0zS4eKPgOakfwXarcC+5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407142;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407268;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=70ptIZPei49B/cWXqkkjEcEB0sGFKtQJncG93LCq/g0=;
-	b=CiDgG4JCUUraKF1XO9xAzuEVar0QX8kJUvbfcr2fi+fYupOvn+hXLGsnPbE+z4O3DdFq
-	 C4XyVoxJb4lYUOaJv6PuxCBywYEoLXYUzALlErhfjRW90Kx1NS4RRf2fB1IhUKAJ9vJO1
-	 SXo06pbRSyMU9/A45/JcEZTWZ0O6nRz6OpZCjier0qwJaLBFOi2KT+ZQv49avgvrcQdkz
-	 5PAde7eglQjy2vPEtw0EJR+vM6BdioZqpUmlD4YLvOec1i71LTvpJb+nclRwaVk79p3hf
-	 wY6yPvZrKC1KGFISIc925A1q37Dvlhxfzm1ZnYd8voeiH88pz84yAKzUdwYVZLKSA4w==
+	bh=dzw4v4V6nZz+pnmypOvvIr2Oo6HfS8Jrjqo0DIYFU5U=;
+	b=c3QqFGzcrU1pG0Ewoax4Xcq//sMeS+BWbmGSR6exvsQzuMW16OE1yxSZazPoztzOgPFX
+	 JYDWFCQwdVVBSjZo2WLL8BlYtFt71hI3m5BoKSDGpfvcAf1/eb7ocJFZ5M1eBvIHq98Q5
+	 oIJ+Hq6DJrlOjx9PYbb9/EyosqcVWQstGq5CncditBWWeEuRJrAA/XzJe9j+62+sVW9WN
+	 gItTSC4tddWvDNlWUXATDt94ewIP+Edcir5y4mVREJKNxzsFJ9I/YYwGNOGyMI7I+K7No
+	 x857P6Hpg+JbYYGOr9h462GVyY0+aAOdSx8SaYbP6exZ1RyM9+RE6yGzGH9tToi1FiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FW6i8l7O;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mNgpMaXJ;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B234606A33D
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 07:45:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B234606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D3C606A31D
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 07:47:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02D3C606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FW6i8l7O
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38a3b2cd6aaso4276870eec.1
-        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 23:45:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mNgpMaXJ
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38355b03cb8so1751043eec.0
+        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 23:47:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797407141; x=1798011941; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797407267; x=1798012067; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=70ptIZPei49B/cWXqkkjEcEB0sGFKtQJncG93LCq/g0=;
-        b=FW6i8l7OKCQoGOkle/uveU0eKZkM4YM+yEzkHkx3tuKng/NynFHMo3D+Duz0olEVqR
-         /rNFQf0smLg17a9X530cg8ETX9TmRa71Vnik+EdCmQXcD0ANi4dXlHqJsQxgjM9ZfKpu
-         G55moBkaRN/cxKJPs8mJ99sb2/ZXzw+nZCnIt6eVXs7E0V9yjxeA47nJT5Sl+COekckl
-         HK9aIuhq0PBaShwxrv5RnWUAVU6Ecty3c7qaZhv2NlH1f+4vY/TQkcaGzMiY3sEcXZRr
-         COV+wmFaWgb8RjGqRQsgoUOPv52MfFFGno4cQiT8ZVkQdxyPLyk9yHDdHqA4hq4MBjYX
-         RUeA==
+        bh=dzw4v4V6nZz+pnmypOvvIr2Oo6HfS8Jrjqo0DIYFU5U=;
+        b=mNgpMaXJXKBNVhvvmnt/qRsK2j6Qo9+nW0XVnxOLQIxp8uwpPASylryQJmw7zZoiI2
+         SsEI7wMUoSxazglX3w9jsj+BQPLgD8pc/1UfouxIYiZAo1Hz4U5HTofTXnQXMXHzzDLR
+         mpoRx0gkVaxUjCbGwOs16VKXKh0HVSZ2fhr4rLSvJNZcGm7V9pU6O4m+CJfXUax91TXd
+         3Za2fEBhIz9U+Gz8MUxsZxqU7DHjQEZnAGXr7YYz4AogZZ0eGMTz2iHiXTBVFDWXmYdp
+         Iz+V50WTibm7HO2pAtxYDZMLLMN2P4YCKgC0hLiAhyDe6Fmlpv4dXhcqcAja9K8zlqhl
+         UJ8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797407141; x=1798011941;
+        d=1e100.net; s=20260707; t=1797407267; x=1798012067;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=70ptIZPei49B/cWXqkkjEcEB0sGFKtQJncG93LCq/g0=;
-        b=Xw3oCiiXtjafdD2fqYCg0SLzBatn9Nfx9MRtjHw08wqUxBK+Q9vcWy8YKfxgwce8J7
-         4u33GokivRCGGOcaIaihSFnz6bZxU0VSVVhwZV4I3V5rniKXlRia1nxkhRtMOK/whH7S
-         IA9HrFw+aQLvbFmVd1VEXiQqMxH/jJKu3zl4ZgTFoxIBfSvNkERXlHkzzX+6YULN4yDp
-         Uuc9djYC9LtWnHaxOYlfFomAX7FZ3ecVCbYJ7dwIvIpn3eI+liDK0feHdArLBM/wTNbM
-         +f2uJW4IkjKbiFYljoDpMxGIu65wr0M7ApDB0k3XlDAvZR3s21zMAIYonjOzLKbdvP5W
-         gibw==
-X-Forwarded-Encrypted: i=1; AL+hErF93MU+eypRAEbmFOFNm3JuxAgkz4888R2qJH1Z67C2WTzhi7ckvvtblamySTd9apJA+V6i/YeJxhPkHyXOfSdQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQHSOiSu9tX1+SEzm6MIZSA5Zc33I1STYY1EaaHMeyfDIuYLMI
-	KWKRja/I469qYaubtRNH8jwqlCGgsO+O8Ysj1bHB81Nk/6u9xFJGAOk/ipzZWTvd+U8ADKnicGm
-	GQ4gJuxoCvA==
-X-Received: from dycpw12.prod.google.com ([2002:a05:7300:de4c:b0:383:9b3f:7909])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:2287:b0:386:688:7f25
- with SMTP id 5a478bee46e88-38a546494fbmr2762315eec.18.1797407140325; Tue, 15
- Dec 2026 23:45:40 -0800 (PST)
-Date: Tue, 15 Dec 2026 23:44:56 -0800
+        bh=dzw4v4V6nZz+pnmypOvvIr2Oo6HfS8Jrjqo0DIYFU5U=;
+        b=Zoig2T6fpKtJ/7oNND7DnKp+rJLNtFetpedGZ0n7WonbhZ4SECe0rjeyCJD6QGTF9u
+         7pjjrVEmObeluh2Dy/DAUasLn19DbiTiDdAEUBd0stMn0kD6PnRTUmc24vnDDeZyg3Mw
+         9x/Ua/T7n095b3cv2P6ZhY3m+jvSQvJIV0NzciYCPXRLyMvewwRc9lDPpAQ3gA2ffLSR
+         FzHbgbAJw8mRek/fU2mff9EBvjsOkKLm4tF0enCN3h1nY1UvE/C5dBNke8D4C3xw6AL5
+         ZqIcmCSByzolULaoSk6Mrl31YV6RWo0LcXG0pD6t1qd0M5E8rl+eZ8Zkvoup0HmuOx5t
+         1AeA==
+X-Forwarded-Encrypted: i=1; AL+hErH+13k0SeBAtU2xf451xkUTdY8GZCKMy/JzwhNb8Vcc0zTSicqXLmvufwzryg8G2xZqS/xoz++mKAA9e0tXEltr@vger.kernel.org
+X-Gm-Message-State: AB4q+uGiUTFOR4NHVPV1okgWWg8PtwFKF4n+VtYmFyFiQLj3feh8ZAKV
+	aX4pNvhcln7InGeHl1CjeTQ65QTU+KdyZL0F/6WRpw+o04mvOPENcTObtZwkDImsHxeAOqLXMVH
+	44Gn0/rnFXQ==
+X-Received: from dycnn11.prod.google.com ([2002:a05:7301:140b:b0:381:e4bb:7fb7])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:8192:b0:36e:aa5c:7851
+ with SMTP id 5a478bee46e88-38a577dbe0amr1753786eec.27.1797407266797; Tue, 15
+ Dec 2026 23:47:46 -0800 (PST)
+Date: Tue, 15 Dec 2026 23:44:57 -0800
 In-Reply-To: <20261216074458.971558-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216074458.971558-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216074458.971558-16-irogers@google.com>
-Subject: [PATCH 15/16] perf tests pmu: Add tests for PMU topology modifier precedence
+Message-ID: <20261216074458.971558-17-irogers@google.com>
+Subject: [PATCH 16/16] perf tests parse-metric: Test metric display with
+ split-CPU events
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -94,372 +95,266 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Allow test_pmu_put() to clean up temporary directories when pmu is NULL
-and add a "PMU topology modifier precedence" subtest using synthetic
-sysfs PMUs to verify that:
-- PMU sysfs format attributes named socket, core, node, die, or cluster
-  take precedence over the topology modifiers and populate attr.config
-  without altering the CPU mask.
-- Parameterized aliases (such as core=? and node=?) resolve against
-  user-provided core= and node= values.
-- PMU event aliases named after topology terms (e.g. socket) and
-  assignments such as event=socket continue to resolve to the PMU event.
-- Topology filtering intersects with an uncore PMU's cpumask rather
-  than expanding to all online CPUs on the matching socket.
+Add test_metric_split_cpus_display() to the "Parse and process metrics"
+test using a synthetic per-CPU aggregation callback and online core-PMU
+CPUs to verify that evlist__print_counters() in non---metric-only
+per-CPU aggregation mode does not skip a representative counter whose
+attached metric references a constituent event on another CPU, and does
+not set print_free_counters_hint.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/tests/pmu.c | 308 ++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 305 insertions(+), 3 deletions(-)
+ tools/perf/tests/parse-metric.c | 220 ++++++++++++++++++++++++++++++++
+ 1 file changed, 220 insertions(+)
 
-diff --git a/tools/perf/tests/pmu.c b/tools/perf/tests/pmu.c
-index f208932590df..2fce17640fd7 100644
---- a/tools/perf/tests/pmu.c
-+++ b/tools/perf/tests/pmu.c
-@@ -1,4 +1,5 @@
+diff --git a/tools/perf/tests/parse-metric.c b/tools/perf/tests/parse-metric.c
+index 872d9a7aa72f..1b36c4fd22aa 100644
+--- a/tools/perf/tests/parse-metric.c
++++ b/tools/perf/tests/parse-metric.c
+@@ -1,10 +1,19 @@
  // SPDX-License-Identifier: GPL-2.0
+ #include <linux/compiler.h>
++#include <linux/zalloc.h>
+ #include <errno.h>
++#include <stdio.h>
++#include <stdlib.h>
+ #include <string.h>
+ #include <perf/cpumap.h>
+ #include <perf/evlist.h>
++#include <perf/threadmap.h>
 +#include "cpumap.h"
++#include "evsel.h"
+ #include "metricgroup.h"
++#include "parse-events.h"
++#include "pmu.h"
++#include "target.h"
+ #include "tests.h"
+ #include "pmu-events/pmu-events.h"
  #include "evlist.h"
- #include "evsel.h"
- #include "parse-events.h"
-@@ -14,11 +15,19 @@
- #include <fcntl.h>
- #include <stdio.h>
- #include <stdlib.h>
-+#include <string.h>
- #include <unistd.h>
- #include <sys/stat.h>
- #include <sys/types.h>
- 
--/* Cleanup test PMU directory. */
-+/**
-+ * test_pmu_put() - Remove a synthetic test PMU directory and optional PMU.
-+ * @dir: Temporary sysfs root directory created for the test PMU.
-+ * @pmu: Registered &struct perf_pmu to unlink and free, or %NULL if setup
-+ *       failed before registration.
-+ *
-+ * Return: %0 on success, or non-zero if cleanup failed.
-+ */
- static int test_pmu_put(const char *dir, struct perf_pmu *pmu)
- {
- 	char buf[PATH_MAX + 20];
-@@ -32,8 +41,10 @@ static int test_pmu_put(const char *dir, struct perf_pmu *pmu)
- 	if (ret)
- 		pr_err("Failure to \"%s\"\n", buf);
- 
--	list_del(&pmu->list);
--	perf_pmu__delete(pmu);
-+	if (pmu) {
-+		list_del(&pmu->list);
-+		perf_pmu__delete(pmu);
-+	}
- 	return ret;
- }
- 
-@@ -628,6 +639,296 @@ static int test__pmu_match(struct test_suite *test __maybe_unused, int subtest _
- 	return TEST_OK;
+@@ -291,6 +300,216 @@ static int test_metric_group(void)
+ 	return 0;
  }
  
 +/**
-+ * write_test_file() - Create and write a text file relative to a directory fd.
-+ * @dirfd: Open file descriptor for the parent directory.
-+ * @path: Relative path of the file to create under @dirfd.
-+ * @content: NUL-terminated string written to the file.
++ * test_aggr_cpu_id() - Build a synthetic per-CPU aggregation ID.
++ * @cpu: CPU number to populate in the returned aggregation ID.
++ * @data: Unused callback context.
 + *
-+ * Return: %0 on success, or %-1 on open/write failure.
++ * Avoids reading sysfs topology so the test remains independent of platform
++ * physical_package_id availability.
++ *
++ * Return: An empty &struct aggr_cpu_id with only @cpu populated.
 + */
-+static int write_test_file(int dirfd, const char *path, const char *content)
++static struct aggr_cpu_id test_aggr_cpu_id(struct perf_cpu cpu, void *data __maybe_unused)
 +{
-+	ssize_t len = strlen(content);
-+	int fd = openat(dirfd, path, O_WRONLY | O_CREAT, 0600);
++	struct aggr_cpu_id id = aggr_cpu_id__empty();
 +
-+	if (fd < 0)
-+		return -1;
-+	if (write(fd, content, len) < len) {
-+		close(fd);
-+		return -1;
-+	}
-+	close(fd);
-+	return 0;
++	id.cpu = cpu;
++	return id;
 +}
 +
 +/**
-+ * test__pmu_topology_precedence() - Verify PMU formats/events override topology terms.
-+ * @test: Test suite descriptor (unused).
-+ * @subtest: Subtest index (unused).
++ * test_aggr_get_cpu() - &struct perf_stat_config.aggr_get_id wrapper for tests.
++ * @config: Perf stat configuration (unused).
++ * @cpu: CPU number to convert to an aggregation ID.
 + *
-+ * Creates two synthetic sysfs PMUs to verify that PMU sysfs format attributes
-+ * and event aliases named socket/core/node/die/cluster take precedence over
-+ * the built-in topology modifiers, and that topology filtering intersects with
-+ * an uncore PMU's cpumask.
-+ *
-+ * Return: %TEST_OK on success, %TEST_SKIP if no online CPUs exist, or
-+ *         %TEST_FAIL on failure.
++ * Return: Synthetic &struct aggr_cpu_id from test_aggr_cpu_id().
 + */
-+static int test__pmu_topology_precedence(struct test_suite *test __maybe_unused,
-+					 int subtest __maybe_unused)
++static struct aggr_cpu_id test_aggr_get_cpu(struct perf_stat_config *config __maybe_unused,
++					    struct perf_cpu cpu)
 +{
-+	static const struct {
-+		const char *name;
-+		const char *value;
-+	} formats[] = {
-+		{ "socket", "config:0-3\n" },
-+		{ "core", "config:4-7\n" },
-+		{ "node", "config:8-11\n" },
-+		{ "die", "config:12-15\n" },
-+		{ "cluster", "config:16-19\n" },
-+		{ "event", "config:20-27\n" },
-+	};
-+	char dir1[PATH_MAX] = "", dir2[PATH_MAX] = "";
-+	char path[PATH_MAX], cpumask_buf[64], event_buf[256];
-+	struct perf_pmu *pmu1 = NULL, *pmu2 = NULL;
-+	struct perf_cpu_map *online = NULL;
-+	struct perf_cpu cpu0, cpu1 = { .cpu = -1 };
++	return test_aggr_cpu_id(cpu, /*data=*/NULL);
++}
++
++/**
++ * test_metric_split_cpus_display() - Verify non-metric-only split-CPU display.
++ *
++ * Verifies that when a metric combines events scoped to different CPUs/sockets
++ * and is attached to one event as its display evsel, non---metric-only output
++ * still prints the metric for the other event's CPU instead of skipping it as
++ * a zero counter, without triggering print_free_counters_hint.
++ *
++ * Return: %0 on success (or if fewer than two CPUs exist), or %-1 on failure.
++ */
++static int test_metric_split_cpus_display(void)
++{
++	struct perf_pmu *core_pmu = perf_pmus__find_core_pmu();
++	struct perf_cpu_map *online = NULL, *pmu_cpus = NULL, *two_cpus = NULL;
++	struct perf_thread_map *threads = NULL;
++	struct perf_cpu cpu0, cpu1;
 +	struct evlist *evlist = NULL;
-+	struct evsel *evsel;
++	struct evsel *ev0, *ev1;
++	struct evsel **metric_events = NULL;
++	struct metric_event *me;
++	struct metric_expr *mexp = NULL;
++	struct stats walltime_stats = {};
++	struct perf_stat_config config = {
++		.aggr_mode = AGGR_NONE,
++		.aggr_get_id = test_aggr_get_cpu,
++		.system_wide = true,
++		.run_count = 1,
++		.walltime_nsecs_stats = &walltime_stats,
++	};
++	struct target target = {
++		.system_wide = true,
++	};
 +	struct parse_events_error err;
-+	struct parse_events_terms terms;
-+	struct perf_event_attr attr;
-+	int dirfd1 = -1, dirfd2 = -1;
-+	int socket0;
-+	int ret = TEST_FAIL;
++	char buf[256], expected0[64], expected1[64];
++	char *out_buf = NULL;
++	size_t out_size = 0;
++	FILE *fp = NULL;
++	int ret = -1;
++
++	if (!core_pmu)
++		return 0;
 +
 +	online = cpu_map__online();
-+	if (perf_cpu_map__is_empty(online)) {
-+		ret = TEST_SKIP;
++	pmu_cpus = perf_cpu_map__is_empty(core_pmu->cpus)
++		   ? perf_cpu_map__get(online)
++		   : perf_cpu_map__intersect(core_pmu->cpus, online);
++	if (perf_cpu_map__nr(pmu_cpus) < 2) {
++		ret = 0;
 +		goto out;
 +	}
-+	cpu0 = perf_cpu_map__cpu(online, 0);
-+	if (perf_cpu_map__nr(online) >= 2)
-+		cpu1 = perf_cpu_map__cpu(online, 1);
 +
-+	if (cpu1.cpu >= 0)
-+		snprintf(cpumask_buf, sizeof(cpumask_buf), "%d,%d\n", cpu0.cpu, cpu1.cpu);
-+	else
-+		snprintf(cpumask_buf, sizeof(cpumask_buf), "%d\n", cpu0.cpu);
++	cpu0 = perf_cpu_map__cpu(pmu_cpus, 0);
++	cpu1 = perf_cpu_map__cpu(pmu_cpus, 1);
 +
-+	/*
-+	 * PMU 1: defines its own sysfs format terms named socket, core, node,
-+	 * die, cluster, plus parameterized events referencing core=? and node=?.
-+	 */
-+	scnprintf(dir1, sizeof(dir1), "/tmp/perf-pmu-topo1-XXXXXX");
-+	if (!mkdtemp(dir1)) {
-+		dir1[0] = '\0';
-+		goto out;
-+	}
-+	dirfd1 = open(dir1, O_DIRECTORY);
-+	if (dirfd1 < 0)
-+		goto out;
-+	if (mkdirat(dirfd1, "perf-topo-fmt", 0755) < 0 ||
-+	    mkdirat(dirfd1, "perf-topo-fmt/format", 0755) < 0 ||
-+	    mkdirat(dirfd1, "perf-topo-fmt/events", 0755) < 0 ||
-+	    write_test_file(dirfd1, "perf-topo-fmt/type", "9997\n") < 0 ||
-+	    write_test_file(dirfd1, "perf-topo-fmt/cpumask", cpumask_buf) < 0 ||
-+	    write_test_file(dirfd1, "perf-topo-fmt/events/param-core", "event=0x5,core=?\n") < 0 ||
-+	    write_test_file(dirfd1, "perf-topo-fmt/events/param-node", "event=0x6,node=?\n") < 0)
-+		goto out;
-+
-+	for (size_t i = 0; i < ARRAY_SIZE(formats); i++) {
-+		scnprintf(path, sizeof(path), "perf-topo-fmt/format/%s", formats[i].name);
-+		if (write_test_file(dirfd1, path, formats[i].value) < 0)
-+			goto out;
-+	}
-+
-+	pmu1 = perf_pmus__add_test_pmu(dirfd1, "perf-topo-fmt");
-+	if (!pmu1)
-+		goto out;
-+
-+	/* Existing PMU format modifiers must not be shadowed by topology terms. */
 +	evlist = evlist__new();
 +	if (!evlist)
 +		goto out;
++
++	snprintf(buf, sizeof(buf), "%s/cycles,cpu=%d/,%s/instructions,cpu=%d/",
++		 core_pmu->name, cpu0.cpu, core_pmu->name, cpu1.cpu);
 +	parse_events_error__init(&err);
-+	if (parse_events(evlist, "perf-topo-fmt/socket=3,core=5,node=7,die=2,cluster=4/", &err)) {
-+		parse_events_error__print(&err, "perf-topo-fmt");
++	if (parse_events(evlist, buf, &err)) {
 +		parse_events_error__exit(&err);
 +		goto out;
 +	}
 +	parse_events_error__exit(&err);
-+	evsel = evlist__first(evlist);
-+	if (evsel->core.attr.config !=
-+	    (3ULL | (5ULL << 4) | (7ULL << 8) | (2ULL << 12) | (4ULL << 16))) {
-+		pr_debug("wrong format config %llx\n", evsel->core.attr.config);
-+		goto out;
-+	}
-+	if (!perf_cpu_map__equal(evsel->core.cpus, pmu1->cpus)) {
-+		pr_debug("pmu format terms should not filter cpumask\n");
-+		goto out;
-+	}
-+	evlist__put(evlist);
-+	evlist = NULL;
 +
-+	/* Parameterized alias with core=? (like hv_24x7) and node=? (like arm-ccn). */
-+	evlist = evlist__new();
-+	if (!evlist)
++	if (evlist__nr_entries(evlist) != 2)
 +		goto out;
-+	parse_events_error__init(&err);
-+	if (parse_events(evlist,
-+			 "perf-topo-fmt/param-core,core=9/,perf-topo-fmt/param-node,node=6/",
-+			 &err)) {
-+		parse_events_error__print(&err, "perf-topo-fmt param");
-+		parse_events_error__exit(&err);
-+		goto out;
-+	}
-+	parse_events_error__exit(&err);
-+	evsel = evlist__first(evlist);
-+	if (evsel->core.attr.config != ((0x5ULL << 20) | (9ULL << 4))) {
-+		pr_debug("wrong config %llx for param-core\n", evsel->core.attr.config);
-+		goto out;
-+	}
-+	if (!perf_cpu_map__equal(evsel->core.cpus, pmu1->cpus)) {
-+		pr_debug("param-core should not filter cpumask\n");
-+		goto out;
-+	}
-+	evsel = evsel__next(evsel);
-+	if (evsel->core.attr.config != ((0x6ULL << 20) | (6ULL << 8))) {
-+		pr_debug("wrong config %llx for param-node\n", evsel->core.attr.config);
-+		goto out;
-+	}
-+	if (!perf_cpu_map__equal(evsel->core.cpus, pmu1->cpus)) {
-+		pr_debug("param-node should not filter cpumask\n");
-+		goto out;
-+	}
-+	evlist__put(evlist);
-+	evlist = NULL;
++	ev0 = evlist__first(evlist);
++	ev1 = evsel__next(ev0);
 +
-+	/* Direct perf_pmu__config_terms() also respects PMU formats over topology terms. */
-+	parse_events_terms__init(&terms);
-+	if (parse_events_terms(&terms, "socket=3,core=5,node=7")) {
-+		parse_events_terms__exit(&terms);
++	snprintf(buf, sizeof(buf), "%d,%d", cpu0.cpu, cpu1.cpu);
++	two_cpus = perf_cpu_map__new(buf);
++	threads = perf_thread_map__new_dummy();
++	if (!two_cpus || !threads)
 +		goto out;
-+	}
-+	memset(&attr, 0, sizeof(attr));
-+	if (perf_pmu__config_terms(pmu1, &attr, &terms, /*zero=*/false,
-+				   /*apply_hardcoded=*/false, /*err=*/NULL)) {
-+		parse_events_terms__exit(&terms);
-+		goto out;
-+	}
-+	parse_events_terms__exit(&terms);
-+	if (attr.config != (3ULL | (5ULL << 4) | (7ULL << 8))) {
-+		pr_debug("wrong direct config_terms result %llx\n", attr.config);
-+		goto out;
-+	}
++	perf_evlist__set_maps(evlist__core(evlist), /*cpus=*/NULL, threads);
 +
-+	/*
-+	 * PMU 2: does NOT have format/socket, HAS event named 'socket', and has
-+	 * a cpumask. Verify event alias 'socket' works alongside socket=<N>
-+	 * topology filtering (intersected with pmu->cpus).
-+	 */
-+	scnprintf(dir2, sizeof(dir2), "/tmp/perf-pmu-topo2-XXXXXX");
-+	if (!mkdtemp(dir2)) {
-+		dir2[0] = '\0';
-+		goto out;
-+	}
-+	dirfd2 = open(dir2, O_DIRECTORY);
-+	if (dirfd2 < 0)
-+		goto out;
-+	if (mkdirat(dirfd2, "perf-topo-uncore", 0755) < 0 ||
-+	    mkdirat(dirfd2, "perf-topo-uncore/format", 0755) < 0 ||
-+	    mkdirat(dirfd2, "perf-topo-uncore/events", 0755) < 0 ||
-+	    write_test_file(dirfd2, "perf-topo-uncore/type", "9996\n") < 0 ||
-+	    write_test_file(dirfd2, "perf-topo-uncore/cpumask", cpumask_buf) < 0 ||
-+	    write_test_file(dirfd2, "perf-topo-uncore/format/event", "config:0-7\n") < 0 ||
-+	    write_test_file(dirfd2, "perf-topo-uncore/events/socket", "event=0x42\n") < 0)
++	config.aggr_map = cpu_aggr_map__new(two_cpus, test_aggr_cpu_id, /*data=*/NULL,
++					    /*needs_sort=*/false);
++	if (!config.aggr_map || config.aggr_map->nr != 2)
 +		goto out;
 +
-+	pmu2 = perf_pmus__add_test_pmu(dirfd2, "perf-topo-uncore");
-+	if (!pmu2)
++	if (evlist__alloc_stats(&config, evlist, /*alloc_raw=*/true))
 +		goto out;
 +
-+	/* Event alias named 'socket' works both bare and via event=socket. */
-+	evlist = evlist__new();
-+	if (!evlist)
-+		goto out;
-+	parse_events_error__init(&err);
-+	if (parse_events(evlist, "perf-topo-uncore/socket/,perf-topo-uncore/event=socket/", &err)) {
-+		parse_events_error__print(&err, "perf-topo-uncore/socket/");
-+		parse_events_error__exit(&err);
-+		goto out;
-+	}
-+	parse_events_error__exit(&err);
-+	evsel = evlist__first(evlist);
-+	if (evsel->core.attr.config != 0x42ULL) {
-+		pr_debug("wrong config %llx for bare socket event\n", evsel->core.attr.config);
-+		goto out;
-+	}
-+	evsel = evsel__next(evsel);
-+	if (evsel->core.attr.config != 0x42ULL) {
-+		pr_debug("wrong config %llx for event=socket\n", evsel->core.attr.config);
-+		goto out;
-+	}
-+	evlist__put(evlist);
-+	evlist = NULL;
++	/* ev0 only counted on aggr index 0 (cpu0); ev1 only on index 1 (cpu1). */
++	ev0->supported = true;
++	ev0->stats->aggr[0].counts.val = 100;
++	ev0->stats->aggr[0].counts.ena = 100;
++	ev0->stats->aggr[0].counts.run = 100;
++	ev0->stats->aggr[0].nr = 1;
++	ev0->stats->aggr[1].counts.val = 0;
++	ev0->stats->aggr[1].counts.ena = 0;
++	ev0->stats->aggr[1].counts.run = 0;
++	ev0->stats->aggr[1].nr = 0;
 +
-+	/* socket=<N> intersects pmu->cpus (does not expand to all socket CPUs). */
-+	socket0 = cpu__get_socket_id(cpu0);
-+	if (socket0 >= 0) {
-+		struct perf_cpu c;
-+		unsigned int idx;
++	ev1->supported = true;
++	ev1->stats->aggr[0].counts.val = 0;
++	ev1->stats->aggr[0].counts.ena = 0;
++	ev1->stats->aggr[0].counts.run = 0;
++	ev1->stats->aggr[0].nr = 0;
++	ev1->stats->aggr[1].counts.val = 200;
++	ev1->stats->aggr[1].counts.ena = 100;
++	ev1->stats->aggr[1].counts.run = 100;
++	ev1->stats->aggr[1].nr = 1;
 +
-+		evlist = evlist__new();
-+		if (!evlist)
-+			goto out;
-+		snprintf(event_buf, sizeof(event_buf),
-+			 "perf-topo-uncore/socket,socket=%d/", socket0);
-+		parse_events_error__init(&err);
-+		if (parse_events(evlist, event_buf, &err)) {
-+			parse_events_error__print(&err, event_buf);
-+			parse_events_error__exit(&err);
++	/* Attach a metric referencing both ev0 and ev1 to ev0. */
++	me = metricgroup__lookup(evlist__metric_events(evlist), ev0, /*create=*/true);
++	if (!me)
++		goto out;
++	mexp = zalloc(sizeof(*mexp));
++	metric_events = calloc(3, sizeof(*metric_events));
++	if (!mexp || !metric_events) {
++		free(mexp);
++		free(metric_events);
++		goto out;
++	}
++	metric_events[0] = ev0;
++	metric_events[1] = ev1;
++	mexp->metric_name = strdup("test_split_metric");
++	if (!mexp->metric_name) {
++		free(mexp);
++		free(metric_events);
++		goto out;
++	}
++	mexp->metric_expr = "42";
++	mexp->metric_events = metric_events;
++	list_add_tail(&mexp->nd, &me->head);
++
++	fp = open_memstream(&out_buf, &out_size);
++	if (!fp)
++		goto out;
++	config.output = fp;
++
++	evlist__print_counters(evlist, &config, &target, /*ts=*/NULL, /*argc=*/0, /*argv=*/NULL);
++	fclose(fp);
++	fp = NULL;
++
++	snprintf(expected0, sizeof(expected0), "CPU%d", cpu0.cpu);
++	snprintf(expected1, sizeof(expected1), "CPU%d", cpu1.cpu);
++	if (!out_buf || !strstr(out_buf, expected0) || !strstr(out_buf, expected1)) {
++		pr_debug("Missing expected CPU output in:\n%s\n", out_buf ?: "(null)");
++		goto out;
++	}
++	/* Verify the metric name was printed for both CPUs (at least twice). */
++	{
++		const char *first = strstr(out_buf, "test_split_metric");
++		const char *second = first ? strstr(first + 1, "test_split_metric") : NULL;
++
++		if (!first || !second) {
++			pr_debug("Expected test_split_metric on both CPUs in:\n%s\n", out_buf);
 +			goto out;
 +		}
-+		parse_events_error__exit(&err);
-+		evsel = evlist__first(evlist);
-+		if (evsel->core.attr.config != 0x42ULL) {
-+			pr_debug("wrong config %llx for socket,socket=<N>\n",
-+				 evsel->core.attr.config);
-+			goto out;
-+		}
-+		if (!perf_cpu_map__has(evsel->core.cpus, cpu0)) {
-+			pr_debug("cpu0 should be in filtered cpumask\n");
-+			goto out;
-+		}
-+		perf_cpu_map__for_each_cpu_skip_any(c, idx, evsel->core.cpus) {
-+			if (!perf_cpu_map__has(pmu2->cpus, c) ||
-+			    cpu__get_socket_id(c) != socket0) {
-+				pr_debug("filtered cpu %d invalid for pmu2/socket %d\n",
-+					 c.cpu, socket0);
-+				goto out;
-+			}
-+		}
-+		evlist__put(evlist);
-+		evlist = NULL;
 +	}
 +
-+	ret = TEST_OK;
++	if (config.print_free_counters_hint) {
++		pr_debug("Unexpected free counters hint for split-CPU metric\n");
++		goto out;
++	}
++
++	ret = 0;
 +out:
-+	evlist__put(evlist);
-+	if (dirfd2 >= 0)
-+		close(dirfd2);
-+	if (dirfd1 >= 0)
-+		close(dirfd1);
-+	if (dir2[0])
-+		test_pmu_put(dir2, pmu2);
-+	if (dir1[0])
-+		test_pmu_put(dir1, pmu1);
++	if (fp)
++		fclose(fp);
++	free(out_buf);
++	free(config.aggr_map);
++	if (evlist) {
++		evlist__free_stats(evlist);
++		evlist__put(evlist);
++	}
++	perf_thread_map__put(threads);
++	perf_cpu_map__put(two_cpus);
++	perf_cpu_map__put(pmu_cpus);
 +	perf_cpu_map__put(online);
 +	return ret;
 +}
 +
- static struct test_case tests__pmu[] = {
- 	TEST_CASE("Parsing with PMU format directory", pmu_format),
- 	TEST_CASE("Parsing with PMU event", pmu_events),
-@@ -636,6 +937,7 @@ static struct test_case tests__pmu[] = {
- 	TEST_CASE("PMU name comparison", name_cmp),
- 	TEST_CASE("PMU cmdline match", pmu_match),
- 	TEST_CASE("PMU config helpers", pmu_config_helpers),
-+	TEST_CASE("PMU topology modifier precedence", pmu_topology_precedence),
- 	{	.name = NULL, }
- };
+ static int test__parse_metric(struct test_suite *test __maybe_unused, int subtest __maybe_unused)
+ {
+ 	TEST_ASSERT_VAL("IPC failed", test_ipc() == 0);
+@@ -300,6 +519,7 @@ static int test__parse_metric(struct test_suite *test __maybe_unused, int subtes
+ 	TEST_ASSERT_VAL("Memory bandwidth", test_memory_bandwidth() == 0);
+ 	TEST_ASSERT_VAL("cache_miss_cycles failed", test_cache_miss_cycles() == 0);
+ 	TEST_ASSERT_VAL("test metric group", test_metric_group() == 0);
++	TEST_ASSERT_VAL("split CPUs display failed", test_metric_split_cpus_display() == 0);
+ 	return 0;
+ }
  
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
