@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442854;
-	b=426BzWcQCCt7+WLce0X8dH6xBgA078gLlNY63ImZC9g6qDi/etEGb0xHOXR/HAQb8M6P
-	 aFTKynT3Tr0aBbSm7MAj3lGcGkCG5PBhPvmkV1BDoWfhf195qMBD++tTTrXufQv4jdi6W
-	 hViJtEnCO88JmABoZegiQQxRYoM+5d1D1r7TK1uhjEYqmetruQvDkHRhXdL6ktJozopk/
-	 VqUY45D9Vtoeh7PuMnZ50213A5Bc/hALLq2n5or4Ay+LnbRp4BHCQqvi6NH6rGN2xJz5z
-	 rmvAOIvWdffEN9pWL49sDOoTBgXfDQDV3KtqXlcf5+Kw+LDMoLvmGxq91KyAnw9gaMA==
+	t=1797442861;
+	b=mP/Z3omX9tFScJy2+YI9noGkGvuLQ+a3JwTYHkglRnOMCuDSDv7pxxBMxWStbasRpPHP
+	 O9chr/l3V+0EzX56HP4gz1PS4DfZXAH24TKU4QalCb2mz0va9ZKiR9OtHL9Sbi+7jbUhQ
+	 UkZOgVQdqwPKLhUb808H2UmzGYRk0SjTALyTUMlA4f+nGmc2JT/NOezJvbEmsJv/3Pny7
+	 j864aOgy2kHhNUnbk5LTdjdrx1Du4DhWsQ4WBnjMrCNqfU5s3irSwt8VnMC5xiV4G2B7z
+	 wuUq578VW6KtlxoPaSABMCeRc7DMYZKWO7Chywz7lbxbCvti8ixXeDg2Zl+vW/P4X4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442854;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442861;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Organization:Content-Transfer-Encoding;
-	bh=qIWbYiTd0LtW/H3HlwpcmDlO8wygs+MNtLt3JwtvSsw=;
-	b=zR4yBfvxfPCIdzHwAEY1j0221KUQYYwTXN+pssuXkcvxzLMMhgMqIlYVvVVLFsURuucw
-	 CZnT5JDdawFDZDB4ByF/iw17rA3jB48b5PBuBGOJWR5/HOFPv4xT5VGtyLTjVEzwwT+y7
-	 1k68cJN50qRUCfUF7zZGom+/S1SBpwdDE667D1+CIltQQ5ajOrG6b4m2AyR80QTLGjy+A
-	 O14kl0npCs9shBfxCciKpnw84MZDY7vYhlxx6DuznNaJYuKXvMpftOjsQ1CjugRTyIIKf
-	 5RGMw0kQT1GxNFgMPy94jF/vkw/Q/OvpYXnewes1/T2UMhI1kSjvD9aTNdwxgm3duZQ==
+	bh=bdq3RiqEhFNfYMZF9rhI6uxeND8cneaW4g/TxdSUBbQ=;
+	b=ZEuuaank3kSdzIdiJsVtqWd4yBUFggt+3ell06S25ZTpbpYA1J+JnT917hDnwpsOUmAx
+	 q4I5nSympUwS2gSn8u0aSVZlbzMMVm1JUHgm3EAz+jIsFM1l/qzTeHJZFBPwUQTG3e8DY
+	 r+Jt3Owdkg7XNRgMA1kAA71zTLiwjvExqS0eUmpWWO1uudNK5g3gU1pL1HtJgoV4JTrK2
+	 fH8Tg2gRqE4Q+VzRnRPCQzjlGb5XANZiBCRZ8rMK0EK3ayhvLQTVwaXA8xuZnPmkBE6LK
+	 9tHAACxKgkSKVjMttXibZZiuFiszGVtZhBUxQ29ColybYDQMfHtBQdkrJvTKTxTEnDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jr6DsqSK;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dTcG6CVo;
 	arc=none smtp.remote-ip=198.175.65.15
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2919606A332;
-	Wed, 16 Dec 2026 17:40:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2919606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A84F9606A326;
+	Wed, 16 Dec 2026 17:41:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A84F9606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jr6DsqSK
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dTcG6CVo
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797442854; x=1828978854;
+  t=1797442861; x=1828978861;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=qIWbYiTd0LtW/H3HlwpcmDlO8wygs+MNtLt3JwtvSsw=;
-  b=Jr6DsqSKFEF/pJX0CnfUlH5ufXMCWXMqOx0y8oXCFx1jTTrImpOVxS+I
-   LYtt0S6ZYbHRo12L3Q5DHegN5dR/6kc2qT+TsyCxj+sLpDhPSBhdSJi9W
-   D3cBXm4xkS6iENAsx0TQGg5Hyv9lcoL5ggL1p3SKxjt0mDCd0o9am9Pwj
-   SEqlFXENFKbg0t2VdI0Ap/8XbRumF58541oF28n9Bq8tlyJ0sg2udjUG3
-   UHmeK8kvguD8bRVpGAO3LlTs0Jx8fBCMACjeZd+8xlmguokt1hdroS+Yd
-   7uHVdndIN7OcWpYxbklkJF4wTlPPMDN8On6R4BBE/pQBjJzXRQ6Vw46n/
-   A==;
-X-CSE-ConnectionGUID: o5V/5gyWS0SrZDdG11Ariw==
-X-CSE-MsgGUID: /sm76KWVSj6S15XtWo2cWA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6551110"
+  bh=bdq3RiqEhFNfYMZF9rhI6uxeND8cneaW4g/TxdSUBbQ=;
+  b=dTcG6CVo1GviQfsYYYtV8hrFcAF5Y52/TYvDFOeM2szN8ckT0eNSERDA
+   y8A2kPf/UaP2O4kVC0J5DPv2dIG/UIn7j30EX2VmPbqwFKMKmx0VEbmuI
+   ZLvXIExB8zY4/6yyp/AxFw4Cs3q71Gjl10XldM6H9mxPRylINDS9QT4io
+   DnKvWy3vyXXRoeWli7SBcnSIs6ZAEQr8oOq1e32tskRKx20oEMJmeLVlg
+   neLdpsY3Nerg6+wF/Y4e5im8cZUfxlTRdGz4NtJhcdeP6Kzvh/suskCTX
+   AkvPF9iBBqv3sXeH242B+ZHcvlBXt5lP6On0h+ZGJ01Kb73q/+AkjsdPf
+   g==;
+X-CSE-ConnectionGUID: Yv9NGOPCQ9GFWybQd6qQqg==
+X-CSE-MsgGUID: YKIkRd0uSX6Uye6a8nAUzA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6551144"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6551110"
+   d="scan'208";a="6551144"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:40:53 -0800
-X-CSE-ConnectionGUID: 4/U+DxYOScafU52o5qBJHQ==
-X-CSE-MsgGUID: JDoMu3iZTgGy9XRQn62ybg==
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:00 -0800
+X-CSE-ConnectionGUID: rbuokNfxQierBlrGkyQxLQ==
+X-CSE-MsgGUID: podhuQAHQea0Mxea3TfRVQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17517027"
+   d="scan'208";a="17517085"
 Received: from ettammin-mobl3.ger.corp.intel.com (HELO ahunter6-desk) ([10.245.244.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:40:46 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:40:53 -0800
 From: Adrian Hunter <adrian.hunter@intel.com>
 To: Peter Zijlstra <peterz@infradead.org>
 Cc: Ingo Molnar <mingo@redhat.com>,
@@ -93,9 +93,9 @@ Cc: Ingo Molnar <mingo@redhat.com>,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org,
 	driver-core@lists.linux.dev
-Subject: [PATCH V2 05/14] perf/x86/intel/pt: Do not restore tracing after VMXOFF if it was stopped
-Date: Wed, 16 Dec 2026 19:39:49 +0200
-Message-ID: <20261216173958.102826-6-adrian.hunter@intel.com>
+Subject: [PATCH V2 06/14] perf/x86/intel/pt: Fix throttle NMI racing with event start and stop
+Date: Wed, 16 Dec 2026 19:39:50 +0200
+Message-ID: <20261216173958.102826-7-adrian.hunter@intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216173958.102826-1-adrian.hunter@intel.com>
 References: <20261216173958.102826-1-adrian.hunter@intel.com>
@@ -111,84 +111,106 @@ MIME-Version: 1.0
 Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606 - 4, Domiciled in Helsinki
 Content-Transfer-Encoding: 8bit
 
-On CPUs that do not support Intel PT in VMX operation, VMXON turns
-tracing off.  After VMXOFF, intel_pt_handle_vmx() turns it back on,
-whenever an AUX transaction is open, by writing the event's control
-value, event->hw.aux_config, to IA32_RTIT_CTL.  But that can turn
-tracing on when it should stay off:
+Since commit 9734e25fbf5a ("perf: Fix the throttle logic for a group"),
+throttling a group stops all of its events, so an Intel PT event in the
+group is stopped by calling pt_event_stop() without PERF_EF_UPDATE.  If
+the throttle is caused by a hardware event, it happens in an NMI, which
+can interrupt pt_event_start() or pt_event_stop() for the same event.
+Neither of them is NMI-safe.
 
-  - aux_config is not the only thing that decides whether tracing
-    should be on.  Its trace enable bit can still be set while the
-    event is paused, for example because it was opened with
-    aux_start_paused, or stopped, for example by a throttle that raced
-    with tracing being started.
+For example, in full-trace mode, if perf_event_stop() is stopping the
+event to change its address filters:
 
-  - An NMI can stop or pause the event after intel_pt_handle_vmx() has
-    read aux_config but before it has written it.
+  pt_event_stop(event, PERF_EF_UPDATE)
+    pt_read_offset(buf)
+      NMI: a hardware event overflows and the group is throttled
+        pt_event_stop(event, 0)
+          perf_aux_output_end()            the AUX transaction ends
+    pt_update_head(pt)
+      buf = perf_get_aux(&pt->handle)      returns NULL
+      buf->wrapped                         NULL pointer dereference
 
-So turn tracing back on only if aux_config has it enabled and the event
-is neither stopped nor paused.  After turning it on, check again, and
-turn it off if an NMI has stopped or paused the event in the meantime.
-Tracing can then run only briefly, for a few instructions plus any NMI
-that arrives in between.  As with the similar check in
-pt_config_start(), that brief tracing can leave the cached output
-position out of date, so invalidate it in the same way.
+Depending on where the NMI lands, the result can instead be a WARN, or
+a second perf_aux_output_end(), which drops the buffer references twice.
 
-Also read pt->handle.event with READ_ONCE(), because an NMI can clear
-it.
+The PT PMI handler avoids the same problem by doing nothing if
+handle_nmi is clear: pt_event_stop() clears handle_nmi first, and only
+pt_event_start() sets it again, when it has finished.  Make a throttle
+also do nothing if handle_nmi is clear.  An ignored throttle may leave
+tracing on, but that is harmless.
 
-Fixes: 08c7454ceb94 ("perf/x86/intel/pt: Add support for pause / resume")
+However, pt_event_start() is not always called after pt_event_stop(),
+for example if the event is already running when it is unthrottled, in
+which case handle_nmi is still set.  So also clear handle_nmi at the
+beginning of pt_event_start().
+
 Fixes: 9734e25fbf5a ("perf: Fix the throttle logic for a group")
 Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
+Cc: stable@vger.kernel.org # c6df51779618: perf/x86/intel/pt: Factor out pt_config_enable()
+Cc: stable@vger.kernel.org # 265bb4ef75fa: perf/x86/intel/pt: Use bitwise access for PERF_HES_STOPPED
+Cc: stable@vger.kernel.org # 2e17bf3a469a: perf/x86/intel/pt: Fix stop/start with no update
 Cc: stable@vger.kernel.org
 ---
- arch/x86/events/intel/pt.c | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+ arch/x86/events/intel/pt.c | 22 ++++++++++++++++++++--
+ arch/x86/events/intel/pt.h |  2 +-
+ 2 files changed, 21 insertions(+), 3 deletions(-)
 
 diff --git a/arch/x86/events/intel/pt.c b/arch/x86/events/intel/pt.c
-index 51b96af3b52a..a2386f62fabc 100644
+index a2386f62fabc..9ec21b4cf2c3 100644
 --- a/arch/x86/events/intel/pt.c
 +++ b/arch/x86/events/intel/pt.c
-@@ -1590,6 +1590,13 @@ void intel_pt_interrupt(void)
+@@ -1670,11 +1670,21 @@ static void pt_event_start(struct perf_event *event, int mode)
+ 		return;
  	}
- }
  
-+static bool pt_event_should_trace(struct perf_event *event)
-+{
-+	return (READ_ONCE(event->hw.aux_config) & RTIT_CTL_TRACEEN) &&
-+	       !(READ_ONCE(event->hw.state) & PERF_HES_STOPPED) &&
-+	       !READ_ONCE(event->hw.aux_paused);
-+}
++	/*
++	 * Starting the event is not NMI-safe, so clear handle_nmi to make a
++	 * PMI or a throttle do nothing until pt_config_enable(). handle_nmi
++	 * is not always clear at this point, for example if the event is
++	 * already running.
++	 */
++	WRITE_ONCE(pt->handle_nmi, 0);
++	barrier();
 +
- void intel_pt_handle_vmx(int on)
- {
- 	struct pt *pt = this_cpu_ptr(&pt_ctx);
-@@ -1613,14 +1620,22 @@ void intel_pt_handle_vmx(int on)
- 	 * If an AUX transaction is in progress, it will contain
- 	 * gap(s), so flag it PARTIAL to inform the user.
+ 	/*
+ 	 * Re-start subsequent to a call to pt_event_stop() without the
+ 	 * PERF_EF_UPDATE flag. Absence of PERF_HES_UPTODATE indicates that
+-	 * perf_aux_output_begin() has already been called. This path can
+-	 * come about only in snapshot/overwrite mode - see pt_event_stop().
++	 * perf_aux_output_begin() has already been called. This path comes
++	 * about in snapshot/overwrite mode - see pt_event_stop() - or if the
++	 * event is running when it is unthrottled.
  	 */
--	event = pt->handle.event;
-+	event = READ_ONCE(pt->handle.event);
- 	if (event)
- 		perf_aux_output_flag(&pt->handle,
- 		                     PERF_AUX_FLAG_PARTIAL);
+ 	if (!(hwc->state & PERF_HES_UPTODATE)) {
+ 		hwc->state &= ~PERF_HES_STOPPED;
+@@ -1716,6 +1726,14 @@ static void pt_event_stop(struct perf_event *event, int mode)
+ 		return;
+ 	}
  
- 	/* Turn PTs back on */
--	if (!on && event)
--		wrmsrq(MSR_IA32_RTIT_CTL, event->hw.aux_config);
-+	if (!on && event && pt_event_should_trace(event)) {
-+		u64 ctl = READ_ONCE(event->hw.aux_config);
++	/*
++	 * Do nothing if throttling (no PERF_EF_UPDATE) and handle_nmi is clear,
++	 * because then either the event is already stopped, or this is an NMI
++	 * that has interrupted starting or stopping the event.
++	 */
++	if (!(mode & PERF_EF_UPDATE) && !READ_ONCE(pt->handle_nmi))
++		return;
 +
-+		wrmsrq(MSR_IA32_RTIT_CTL, ctl);
-+		/* An NMI may have stopped or paused tracing before the wrmsr */
-+		if (!pt_event_should_trace(event)) {
-+			wrmsrq(MSR_IA32_RTIT_CTL, ctl & ~RTIT_CTL_TRACEEN);
-+			pt_invalidate_output_msrs(pt);
-+		}
-+	}
- 
- 	local_irq_restore(flags);
- }
+ 	/*
+ 	 * Protect against the PMI racing with disabling wrmsr,
+ 	 * see comment in intel_pt_interrupt().
+diff --git a/arch/x86/events/intel/pt.h b/arch/x86/events/intel/pt.h
+index 700e1a915d25..135a03a21206 100644
+--- a/arch/x86/events/intel/pt.h
++++ b/arch/x86/events/intel/pt.h
+@@ -112,7 +112,7 @@ struct pt_filters {
+  * struct pt - per-cpu pt context
+  * @handle:		perf output handle
+  * @filters:		last configured filters
+- * @handle_nmi:		do handle PT PMI on this cpu, there's an active event
++ * @handle_nmi:		PT PMI or throttle is safe to handle
+  * @vmx_on:		1 if VMX is ON on this cpu
+  * @pause_allowed:	PERF_EF_PAUSE is allowed to stop tracing
+  * @resume_allowed:	PERF_EF_RESUME is allowed to start tracing
 -- 
 2.53.0
 
