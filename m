@@ -1,64 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415895;
-	b=jFak9iARxYDY01aNgOoWlfhbYnRyQYBLoND/a/1n5zTKq+u3SBvv1KYycs6M+bXFMSRh
-	 x6lHxf7nA29MCpzVP0y35U1Mrq/ZgnoFy1Ee9svd3wcsfdz0E4EC9UsEIyw0TkbxPvsW0
-	 qRoBpvhF+w+lZxtA6qCAhtnbVH5cZBTo6b5vMrmk+/upqX7k3Ake+Brc/lkuYxYmSO7mH
-	 7LUwFKeHFkS5mJOU88QcbUuLbtB/RLSCN0qeMvl1QZZqVQy93O2OQTtxZTSiXZoyGlu4L
-	 vKHZ0Zn7fDQYh8r1Cc+6kx5jzxNBYi0KTZpAaRrlP7RvdyAaaZIDkkUH//6+Pgn46Vw==
+	t=1797416343;
+	b=uECzUWtiplejG4oI3qwtCLQgRVMCa3JERugqv7HlvMcWDH2qdRmQqGRp9hZe1uBfQSB6
+	 LgLG3+u93pSH8vrAr+a3E7HaNyBpCoMsppIelxs6Q3V/oaTTPzORl77FHL08p4YTTwtAM
+	 RNoWRaq21t17Equ9A7NskPaxw4P/58ce43MUfZTzwvGvp67peLk5iYbsEhLlGyS1ZjPW6
+	 qr2as2yI4j+mo4wIZDHPegahaThu5QIO0UmIMkgkWj9UiAkAjm5x924xJfff3uNE4SMpt
+	 e8UAz9PxEsgxuepqL/xVGo7PZuIoYTbpCUmzAGmHBD2mNgwj0L+R9VEf/Tg8TdILfuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415895;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416343;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=APhrew8gCym7ngKLJYFucWkLC5ePjRjCIf9VY06Kk04=;
-	b=fR6Aqh2nTRtkg6GW9HGiWOvp6nkKczxQchWKPKGjc+rk0XEq/5UnMfFawKMkqzT5JOSc
-	 qprZtFZDWtlHM27tbqQb+x2P4w1ZEW09kQUEXgC9U/Me6PiGA9eq04oJNJKLhDYPYHQFK
-	 Kqv0/xbgebIeYmhYiGZSTPolbfO+kP4GFJJ1SRJ2DGDPCF5VyklrrF1Kp+QSDsMeDjtmO
-	 lEiGNpohOE3ObQBAQXIz5zJRhsnXHFc3TPEj4nuwbTf+WQjBc33WbbvltRzLNRHIMfGl+
-	 cgofaSK4MVg+bLDaN9M/CWNZzKEgIBbuz2CRVYDXZsLhnLXKCjW2h9GTCMRXFDKSLGA==
+	bh=HaL3nb6jPHFokqlBgRMC4a6fxBeqCc9xysNrHkbi6OA=;
+	b=ZbYr3Ay/JpS7kO08Q31pfpdq3kU8DFRUtWauX2xcRJN8278uz8QeiJvJDPjrShffzzc+
+	 5zDD0NZ3GT63L6g16fOPhUimRzEkErySXZaZRMbRWGsznoeOcWedEUsHoM+7LGib5Ow51
+	 Aj/+wd2sn9ltC3y80hjNNP0ncVZotMKuHKaX8mONl6BUHd9fpBOB2QTU03XdX2H09UKoi
+	 mtiPQNv29OQF8QAc9Y+N/LjUX4PGW9MZZu5kAxL+9pluP6tCbtqWCPvonmjpuCGm70PRl
+	 7l5YkzEGoOxUFLw56M8yUnkJLyYOWriw0MzBr06E/mqAMGa0nlh0giHogC6SWNc2pbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oqFHJULF;
-	arc=none smtp.remote-ip=115.124.30.113
-Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="Ur/Waxml";
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FBCA606A322;
-	Wed, 16 Dec 2026 10:11:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FBCA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F56606A320
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 10:19:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8F56606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oqFHJULF
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797415889; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=APhrew8gCym7ngKLJYFucWkLC5ePjRjCIf9VY06Kk04=;
-	b=oqFHJULF9yYiChQYaFmHNGpe0cNO/I7bAFbOMIZwQrnfSYJUd0h+L1MGcDeexeIf+uryKQeJMG3pOhm7Tf3hZTlcLVnjrX8Bcz9wTeetioqrhY1lHSGWSf7i5g+K7qTv4YeyIvNr0L6/4vWPJTKtHX3d07/qqO0G0qc6iBDqByc=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XHY-z-G_1797415879;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XHY-z-G_1797415879 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 18:11:28 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: bwicaksono@nvidia.com,
-	will@kernel.org,
-	mark.rutland@arm.com
-Cc: ilkka@os.amperecomputing.com,
-	jonathan.cameron@huawei.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [RFC] perf/arm_cspmu: nvidia: Clarify PCIE-V2 BDF filter lifetime
-Date: Wed, 16 Dec 2026 18:11:17 +0800
-Message-ID: <20261216101117.3227408-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20260324012952.1923296-5-bwicaksono@nvidia.com>
-References: <20260324012952.1923296-5-bwicaksono@nvidia.com>
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ur/Waxml
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so1150925f8f.3
+        for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 02:19:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797416341; x=1798021141; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HaL3nb6jPHFokqlBgRMC4a6fxBeqCc9xysNrHkbi6OA=;
+        b=Ur/WaxmlZNQJLnJwQJ0eHafm0bp9hTAxHM7pwBX8JnqROJ39mWktO/ZdGFFZPz16Y4
+         dtvBA3+jPruZWr/CGXdNva7I/iluolmDG9RZteG/KfXVm36KVKmYkTSuFVnQxWLyuZhp
+         7HqNhwSoARGOA5CXp/moscru8tpUlEFgVvTO6Uyi6EZ7wHGlyTUCKKvLlj+o5LLxC+Ml
+         2HVsYz5Sx5R+o5bwTpM9Os0IlBy263fxBkQA7fk/FzYZyZOVddXs36Pq/gU6C5J+dKqd
+         IBlaOTd6XnKvMasyHCjA4l/OL6/NTy1q+uae73+dCSm9smLWApXolMFZbFFoLSescIzj
+         ZO+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797416341; x=1798021141;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HaL3nb6jPHFokqlBgRMC4a6fxBeqCc9xysNrHkbi6OA=;
+        b=IvVaq9zt5O0UQl0B56C6r0R5XUzP+zIq90kDjsfxX19iCOQ6S+JVJB2Rq/rHQudWzf
+         YVwJHWMQDa4NTRo2Kren799V0667RQagrLE9O0ulFBrDaR37g4PZWcQt06gLTFUkwbRB
+         CfkgsnBbHzXdmn/+uBXDR1JQOUtSlLryFSOTk7IYySdXuY+hqIyzhCZGkD46GEvHVhIr
+         dyh6W0ZEHyZyBLrIQMSFd4IDXCyRFXmwLiwvJgupWLHeNesy8odJ4Yw41/gpPOHDUqQO
+         DSj/hLiQwe6m1XzmO1YEq7lGM5FufrwCLhpAYPzoI1emXFphTy1AD4Z7lmupTrRCPpCz
+         fa9w==
+X-Forwarded-Encrypted: i=1; AL+hErHSXGb3YHTlcVrZj0DBNtU0PlVbFADS8u0JaiSjoZFa7Eo/Eu8v0/LH9JpwZEIC7CxwJkpuAYtP+VQLpvps7fzD@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKCWDfgpWim0oILiJIWqmONvfDA5bvePu/JaiPVC/jBohjiRX+
+	ndQDoVWsL6xppTdidmnqYDYlolHBcRFJYZp1Djv270kLYXNv5DIjqGJzttGBawnvSHg=
+X-Gm-Gg: AZFdTZfeo533eFUCGt11V0ApaDKCm3QJhW1+JpzmeWLB+cFs15wAS0l+zBySVlOznSQ
+	qgLTqVEzP2dyQbhnx84+5Sfv9jDfgqz54LipkFB10CydGi2oRT3gKuuCypthnTWXlL5hTrybfHu
+	rQ8ubPwnbwXX1ZWyZvoC4vQ1aH4oWU2wO5JmZiMS0WByZct4u0jGSQv2jQgaIRFdZJqsqoj4s1i
+	R+kIPTLFAC6R3NiGRf3yu/ZxhYF7D/mTthQCHmVKfaeEDAD5/iAgbiuNfa8hEZywRnNjxUEup4s
+	uGVin1zveGHBEn1n0WUfHwWzhy2NdPeeSrDESrbcShLhgwXw72oBEdXltyUyLiIM3QfJVJxTTe2
+	4nYVPup7/Aizj/+2FCvF6ZiMA/Ya5RT485drTpGfOZJbFzr6IHbT0l3fM+Wybqp3ggurhdk5O9u
+	CNFE6Vc+E78QOCF6+fkE4BpT18PtsryQ8gAa62hp1iRzVEDD1uhXKA1MKegXhwXfcAx+jG8fLrq
+	7toJucxR+zv1rc4sc8e0qNDiKCuYaegPI4oGx60wYOca6ZB5oMntpc/eWWMcuDX+eu/jMzSsHS4
+	Tp586ljsbFtxEoBK8PQpVrW7QWcPXMKQSCWz+9bmaJIp3gYqyEoUVpkbaOV/qNSC3Fl8t50TWXf
+	e
+X-Received: by 2002:a5d:64c8:0:b0:4d4:1345:611c with SMTP id ffacd0b85a97d-4ea7ad5ec01mr3420730f8f.2.1797416341062;
+        Wed, 16 Dec 2026 02:19:01 -0800 (PST)
+Received: from [192.168.1.3] ([37.18.141.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e6f9bsm4501217f8f.54.2026.12.16.02.19.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 02:19:00 -0800 (PST)
+Message-ID: <77da8cfa-a121-4486-8675-78aa95be013c@linaro.org>
+Date: Wed, 16 Dec 2026 10:18:59 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -68,48 +93,96 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 28/36] perf cs-etm: Require OpenCSD 1.9.0
+To: Namhyung Kim <namhyung@kernel.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
+ Leo Yan <leo.yan@arm.com>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+ Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>,
+ Amir Ayupov <aaupov@fb.com>, Suyash Mahar <smahar@meta.com>,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+ coresight@lists.linaro.org
+References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
+ <20261214-james-coresight-jit-v3-28-ded477841da5@linaro.org>
+ <ayHHX0tHyEpvAlb7@google.com>
+Content-Language: en-US
+From: James Clark <james.clark@linaro.org>
+In-Reply-To: <ayHHX0tHyEpvAlb7@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Besar,
 
-I have a question about the expected lifetime of an inherited BDF filter
-in the PCIE-V2 PMU driver.
 
-On current mainline, pcie_v2_pmu_event_filter() uses the group leader's
-filter when a sibling has no explicit config1 filter and the leader has
-BDF filtering enabled. Perf promotes each surviving sibling to a
-singleton event when the leader is detached, which sets
-sibling->group_leader to sibling.
+On 15/12/2026 23:03, Namhyung Kim wrote:
+> On Mon, Dec 14, 2026 at 03:01:33PM +0000, James Clark wrote:
+>> The new version has the ETM4_OPFLG_PKTDEC_CONTEXT_TS option which
+>> re-orders timestamps to come before context packets. This is needed in
+>> Perf because the context must be processed after the Perf events for
+>> that process.
+>>
+>> There is also the new API to clear the program image cache which we will
+>> use in a later commit.
+> 
+> It seems opencsd 1.9.0 was released this month.  Isn't it a too tight
+> requirement?  Many users may lose the support with this change.  Are you
+> really ok with that?
+> 
+> Thanks,
+> Namhyung
+> 
 
-The following sequence looks possible from the code:
+I think no distro is compiling with OpenCSD, people are only making 
+their own builds of Perf, so they should be able to pull and build the 
+new version pretty easily. If it was in distros, I agree we'd have to 
+wait for the OpenCSD package to be updated there first. Unless there is 
+one distro or Perf release that I'm not aware of doing it?
 
-1. Open leader L with src_bdf_en=1 and src_bdf=X, and sibling S in the
-   same group without a source filter.
-2. Start both events. S inherits BDF X from L.
-3. Close L while S remains open and active. perf_group_detach() promotes
-   S and sets S->group_leader to S.
-4. pcie_v2_pmu_event_filter(S) now returns the default root-port filter,
-   although S->attr.config1 has not changed. A later schedule-out/in can
-   program this different filter.
+We did discuss a fallback for old versions, but after the refactor it 
+would basically be broken. The only way to fix it would be to have both 
+refactored and old versions of the decoder in Perf at the same time.
 
-Until that rescheduling, validation can also observe a value different
-from the filter still programmed in hardware.
+It might be an annoyance but this is a one off big change, and it's 
+worth the temporary pain IMO.
 
-Is falling back to all root ports intentional when a sibling becomes a
-singleton, or should S retain the BDF it inherited from L?
+>>
+>> Signed-off-by: James Clark <james.clark@linaro.org>
+>> ---
+>>   tools/build/feature/test-libopencsd.c | 4 ++--
+>>   tools/perf/Makefile.config            | 2 +-
+>>   2 files changed, 3 insertions(+), 3 deletions(-)
+>>
+>> diff --git a/tools/build/feature/test-libopencsd.c b/tools/build/feature/test-libopencsd.c
+>> index 4cfcef9da3e4..cf4f086960f3 100644
+>> --- a/tools/build/feature/test-libopencsd.c
+>> +++ b/tools/build/feature/test-libopencsd.c
+>> @@ -4,9 +4,9 @@
+>>   /*
+>>    * Check OpenCSD library version is sufficient to provide required features
+>>    */
+>> -#define OCSD_MIN_VER ((1 << 16) | (2 << 8) | (1))
+>> +#define OCSD_MIN_VER ((1 << 16) | (9 << 8) | (0))
+>>   #if !defined(OCSD_VER_NUM) || (OCSD_VER_NUM < OCSD_MIN_VER)
+>> -#error "OpenCSD >= 1.2.1 is required"
+>> +#error "OpenCSD >= 1.9.0 is required"
+>>   #endif
+>>   
+>>   int main(void)
+>> diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
+>> index 576afb8ebfb6..45f6d54197b5 100644
+>> --- a/tools/perf/Makefile.config
+>> +++ b/tools/perf/Makefile.config
+>> @@ -534,7 +534,7 @@ ifdef CORESIGHT
+>>         endif
+>>       endif
+>>     else
+>> -    $(error Error: No libopencsd library found or the version is not up-to-date. Please install recent libopencsd to build with CORESIGHT=1)
+>> +    $(error Error: No libopencsd library found or the version is not up-to-date. Please install libopencsd >= 1.9.0 to build with CORESIGHT=1)
+>>     endif
+>>   endif
+>>   
+>>
+>> -- 
+>> 2.43.0
+>>
 
-If retaining the inherited BDF is intended, at which point should its
-value be captured: when S is initialized, or when it is first
-successfully scheduled?
-
-This is based on source inspection and a small state model; I have not
-reproduced the sequence on target hardware.
-
-Qoder, an AI coding assistant, helped inspect the perf group lifetime and
-prepare this question. I reviewed the analysis and the validation limit
-above.
-
-Link: https://lore.kernel.org/all/20260324012952.1923296-5-bwicaksono@nvidia.com
-
-Thanks,
-Jiangtian
