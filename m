@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400426;
-	b=ucWTy3cfQM4CG5/OZSprKDCeAM5rbzmb9BoMXW/hBc2grxHfIDQsU6pUk45IsULQbNhk
-	 IS8VFQjzLqX9w6hDHXePU2rHgBcGomvpnFR/LZWsVfWTW0oTd0SIIWamb8W1T/8x9OCgQ
-	 FJFYI4bmhBYrgPW1piNbSavBOhsWJf+1x0HXxf0iNKNYqCi+CaDhVWQdMQceTIEu6UVZj
-	 0j1UnN725rblXMUU8bgHaZozjKfEqAkz8yqyDjxvYUDa0Q1TC0SyUC9zO0/zGG3FoEiEm
-	 F63/L7O1PvG2CHweKrmLcS0NosJTi94I3AsrCfauzaEknB0UhwPj5XETbrJTU/p48sw==
+	t=1797400429;
+	b=telEfrAd29p3hP6JIm30g+yNdHURFRE2pxc7UYnjdoAdvLNL42PhBUoL+yyhCVGsui5b
+	 3kUbvRNiq8Q1ztS0JUMoxzLpUaMc8LZOcgvlFUYH3VEM0O0iAijj+dF2KSOJILvHAl9DD
+	 k/W/bP6SQzMOkkGGONQfZ3piCK3XYYVehsdVb+IBiLE8pAoJCZI3vAl2IihQofTLR3b5X
+	 sk0zXmJhfXQkeNZ2mmh/r0EUcaIBqX/jDsLlr376bKKSEX5T9oEgWledtS35vLdw6NYH6
+	 V+g1LIMKvGmumIL6wpzj95kDp/iXlZNupaMD0qcxfig8h02Avr2RlGm+xbJ0EB5XwKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400426;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400429;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=StzvOSXjo09nuGBk6ih4lXhKffYUh5DDS6lqDG612R4=;
-	b=KUhXxjNXMHVbH6NVovVaYM9+aS1+JnCt312R4qoTjAwgoVPTRp2nnFhiLOA4CA3Kma69
-	 nB6YxD6dWFwgSN5rTuR350brB3APaFEC19DV3Spj9IW2NXfxZhLtOjDogJT6RyY3wvgA+
-	 nLX0KWCVBsMRj8nX0oLuEYNH3kwmT10axi8hQS1RvAFeauGn9LVF8GkBzMAXGeoNgIJPK
-	 1ju0ckZdKBr9PtosfcOeN5aeDfl0Vr0j74xoLJ0VWnzlg1+I2pzq2nh1nr+i2sRLIem6l
-	 e2ryOGLbjXbr1387YXInG121/vZSh5JrIIMiPz/h2QYaBgFa/ad/95EfYzJYAod0dMw==
+	bh=6xxpRl0ZHxDctQHP7Pv/onYhEuqDIuz+qTB9DnJAHkc=;
+	b=4DXciiUqBN2+aC6sKX7MX5Q0H16QbHoqQwm5gAA1YMxnyy9aEqO2YsOw4aNOrZ31h5gU
+	 YjXIwmF3+gLIbly5v1dVBjZ5VvjhREgkCz33K9QR2GQIRNj/ZDkWhVw8ij7I/+ZX40WKV
+	 bWmN8jkB0v+kSGH5F8bf2OtmoPndp9FbyUue4TgpbQu/JtSGGiiwFdfvgLZhyMANEXQny
+	 rQTjvyFL5rd0iVGKJYbxZrdzd4l36ASAR1ej1Won/mTudXcETta8uGtmQgoLglHFRFr5K
+	 73Anae1K6Dm80SMN7FgdppMpC9fAGosAupLM2j5WEUgzRrpcvDu20TgFQTHL9tlhDzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="iY3KYS/B";
-	arc=none smtp.remote-ip=74.125.82.69
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EFQDcqEI;
+	arc=none smtp.remote-ip=209.85.160.72
+Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03870606A31F
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 05:53:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03870606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE91606A33B
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 05:53:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FE91606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iY3KYS/B
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b77be1cc6dso1397168c88.0
-        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 21:53:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EFQDcqEI
+Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-4566537e644so1614790fac.0
+        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 21:53:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797400424; x=1798005224; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797400427; x=1798005227; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=StzvOSXjo09nuGBk6ih4lXhKffYUh5DDS6lqDG612R4=;
-        b=iY3KYS/BjVWre47RqXcwb/TA4Qv8kDTdrrQhUqBRnMnHOzgood25DUZQ1Gnwq0eP5O
-         5OmNumNQprjobbo+pCOVzmWVEfCaI1/CnwxNPC/KFSpy0jnhksZO/elNd8R+7lraJN2y
-         GOE8NXITEPOl8SnXvPs0QDuBHEqvsD+UimRNwP8A6OEG6Dad0RYlNrOh/lwA6wGd67RE
-         jWXxn2Z1sFDkRGyzGAfby3WYCMFOubDXtVZTi9+KxpKLPueCNdO+3l/rUMPhDAZhASKP
-         OxhKmVa8mOZ8ZmuY6BRPEtD8f2hvFuM0Y9tytFkHlh8L9E4O4o8M/sLQ+fhUqHZCKEfg
-         BaSA==
+        bh=6xxpRl0ZHxDctQHP7Pv/onYhEuqDIuz+qTB9DnJAHkc=;
+        b=EFQDcqEI5EXdqhv10fAtYm0yw0DOuBSW180xEi+9cDC3bK1YCEyYlnIWWbSBZt0vvU
+         b+P+XJmKYWdWbABqS/MhuWx1pTEGXmcizbnYcQKPSi0VZ1X+hTzQ5WHVPpszLuLkoB+P
+         cZUzpLoFO71VuPIkkR/s/pTnStsQXWg3rlLO6sHgBd/hNzes62s7yTZMnyrSccOnEglL
+         gP2MK/Kc06sfDvkMqv57rowzmD1Y+Ik7HCX0LfuJ/1Qq6ZgVXRWelNzC+gklKiYGgE7m
+         Smsf7N51GqHzMaJMd+OPktLUEjhE3vcdgPMdO0JaD+mkmeN9T+y8YGZrAEnlrVmBRM0p
+         e1sg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797400424; x=1798005224;
+        d=1e100.net; s=20260707; t=1797400427; x=1798005227;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=StzvOSXjo09nuGBk6ih4lXhKffYUh5DDS6lqDG612R4=;
-        b=iamDy6Qr8T2/efJ5g2IVaWTVIr6tOevsVFxQu1ojGHEl5uvJjAxxm7KlLVcoV8XEU8
-         7PukaT2d/8Is8acaL+kV8NGftAOO4nTvkq0D21SBwsyQPpxd8pV3pasa5noEmIDHrrJj
-         scFy6Y9sKCTWsEQmaQh1cur6CMwWeTCUGHciGSJwngu5cpzDYLCpnTvScxONh+nMriZt
-         89vgevYbOwK6LS7Q0JzxBtU4TCSSTKwNnX7hbr6/i16MeE7ZgGJT4/IhWhafF+9Hldj+
-         qZCRI5G48hm6yPuIgije9Nw7W5BHQ9cS6GvtNF3Lh6+tKEEl2jTj/x31ctGD5vZAYHLu
-         0aJw==
-X-Gm-Message-State: AB4q+uE5ut9eq9v+XhGa+4Uc4JjWu5hhVC7D6tZ+egH45Jb+UPT/+pUU
-	erxAe54wnpYlit44kzTufBos+OAjyA8SgmLXG7SJT2RKTmg2TZfL0gaAX2UzvkMhZwR2TTxcsNs
-	AvNXbKXO8Og==
-X-Received: from dlbpu9.prod.google.com ([2002:a05:7022:e889:b0:1b5:cb18:96e8])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:b148:20b0:185:33ab:4d55
- with SMTP id a92af1059eb24-1b859cca97dmr1648597c88.29.1797400423762; Tue, 15
- Dec 2026 21:53:43 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:52:59 -0800
+        bh=6xxpRl0ZHxDctQHP7Pv/onYhEuqDIuz+qTB9DnJAHkc=;
+        b=uZzojPwAX6Gq5KzPulg67c1QcQ6ozmC+E1SNipUyL+YWAZWNdTW4raf1Uz8W05Zjr5
+         +gneygYdv5W4qyF4T/HxlPv4f3FBQ141W9E4GEAfcnWboM4+6ca7ryCzef+Awj1CQSyY
+         eGXjaaDYd2jOdocwH2UbHIpJvzFI7/esuyWUdJXrGpdGEMce6B1D1XqAX5S02YhAFeOh
+         LvDoUWg7mvQXaSuPQTai1XuEPOhxnl4Ya3Jyj7sK0nR7UyDbUbHZAhUCUKb9DYfjuHiT
+         JtsxaTuU04MVUW/PAMQ10+MMZ51qovE+n9phxCNyAWg58gjUkVNI7YhRnE0mX4FNUDyR
+         rAQg==
+X-Gm-Message-State: AB4q+uFq8M6fPuYM2JkBA7cItMoB6s4WYNMxcNX61cAMjrrG1RMfaNax
+	yxbqztLHn6S4CA+xjRDw+slmtXp8nbRh0gncMj6/VA5jqMb5kTPlkxfuVW4nOt0EyuGkw7Mou6R
+	UxK6wzLUt1w==
+X-Received: from oafa32.prod.google.com ([2002:a05:6870:a1a0:b0:4a6:d38f:a0b2])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6870:c2b3:b0:4a7:c737:5a13
+ with SMTP id 586e51a60fabf-5091d3589b4mr1460513fac.4.1797400427008; Tue, 15
+ Dec 2026 21:53:47 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:53:00 -0800
 In-Reply-To: <20261216055313.281856-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -79,9 +79,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216055313.281856-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216055313.281856-11-irogers@google.com>
-Subject: [PATCH v14 10/24] perf symbol: Deduplicate and load lazy aliases from
- in-memory strtabs
+Message-ID: <20261216055313.281856-12-irogers@google.com>
+Subject: [PATCH v14 11/24] perf config: Add core.lazy-load-symbols config and
+ CLI options
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -92,509 +92,297 @@ To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-During dso__load_sym(), dso__load_alias_names() and
-dso__load_ifunc_names() previously issued pread() syscalls and demangled
-names for aliased symbols even though libelf already holds the .strtab
-and .dynstr sections in memory. In unstripped shared libraries and
--rdynamic binaries, matching .symtab and .dynsym entries exist for every
-exported symbol, triggering two pread()s, heap allocations, and demangle
-calls per exported symbol and leaving every surviving exported symbol
-permanently eager in memory.
+Previously only perf report, perf script, and perf top exposed
+--lazy-load-symbols, and perfconfig had no knob to toggle
+symbol_conf.lazy_load_symbols for other subcommands.
 
-Collect syms_ss's already-loaded .strtab/.dynstr Elf_Data buffers via
-symsrc__collect_strtabs():
-- Deduplicate exact lazy duplicates (matching end, type, binding,
-  arch_sym, and raw ELF name) in place for non-IFUNC groups so surviving
-  exported symbols remain lazy with zero pread(), allocation, or
-  demangling. Resolve each symbol's raw name and length once from the
-  strtabs, using a direct pass for small groups (<= 8) and qsort() for
-  larger same-address groups (such as -Wl,--icf=all) so deduplication
-  stays O(K log K) while preserving survivor order. Skip groups
-  containing STT_GNU_IFUNC so symbols__fixup_duplicate() preserves exact
-  ifunc_alias propagation order.
-- Add symbol__attr_rank() matching choose_best_symbol_by_attrs() (with
-  parity verified in test__symbol_lazy_choice()) and bucket remaining
-  aliases in O(K) instead of O(K^2) to resolve true distinct
-  attribute-tied aliases and IFUNC names directly from the in-memory
-  Elf_Data string tables without pread().
-
-Release-build A/B benchmarks (taskset -c 0, warm page cache, comparing
-this commit together with buffered bulk reads against the prior lazy
-loader):
-
-1. perf bench internals symbols -i 15 -n 0 (RSS in KB; pread64 over 1
-   load+sort iteration via strace -c):
-
-  Target / Mode           Load      Load RSS  Sort      Sort RSS  pread64
-  ----------------------  --------  --------  --------  --------  -------
-  perf (15k .symtab, 864 .dynsym):
-    eager                  4.02 ms    77,200   1.71 ms    77,264        2
-    lazy before            2.10 ms    77,020  10.31 ms    77,916   13,829
-    lazy after             1.84 ms    77,076   5.01 ms    78,484       18
-  unstripped C++ .so (10k exported syms in both .symtab & .dynsym):
-    eager                 19.01 ms    78,952   3.14 ms    78,952        2
-    lazy before           21.51 ms    78,436   0.67 ms    78,436   40,015
-    lazy after             2.58 ms    77,624   5.01 ms    78,072       20
-  libclang-cpp.so.21.1 (46,844 .dynsym):
-    eager                 42.28 ms    88,160   6.44 ms    88,160        2
-    lazy before           10.48 ms    82,624  99.88 ms    91,136   48,666
-    lazy after             8.64 ms    83,196  35.40 ms    87,440      132
-  libLLVM.so.21.1 (56,234 .dynsym):
-    eager                 50.98 ms    89,596  10.13 ms    90,044        2
-    lazy before           11.59 ms    82,140  71.45 ms    91,772   59,621
-    lazy after             9.47 ms    83,668  45.02 ms    93,972      127
-
-  On the unstripped C++ shared library, in-memory Elf_Data duplicate
-  removal cuts lazy DSO load time by 8.3x (21.51 -> 2.58 ms), reduces
-  load Max RSS by 812 KB, and cuts pread64 calls by 2,000x (40,015 ->
-  20) because exported symbols stay lazy instead of being eagerly
-  pread() and demangled twice in dso__load_alias_names().
-
-2. perf --no-pager probe -x <bin> --funcs --filter '*' (9-run median):
-
-  Target / Mode           Median    pread64
-  ----------------------  --------  -------
-  perf (14,027 funcs):
-    eager                  26.5 ms        2
-    lazy before            34.1 ms   13,343
-    lazy after             27.4 ms       19
-  libLLVM.so.21.1 (56,175 funcs):
-    eager                 105.5 ms        2
-    lazy before           129.5 ms   56,105
-    lazy after            101.5 ms      127
+Add:
+- core.lazy-load-symbols in tools/perf/util/config.c (documented in
+  perf-config.txt) so any perf subcommand can enable or disable lazy
+  symbol loading via perfconfig or PERF_CONFIG.
+- --[no-]lazy-load-symbols to perf annotate, perf c2c report, perf
+  diff, perf probe, perf trace, and perf bench internals symbols
+  (along with documentation in perf-{annotate,c2c,diff,probe,trace,
+  bench}.txt).
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/tests/symbol-lazy.c |   3 +-
- tools/perf/util/symbol-elf.c   | 325 ++++++++++++++++++++++++++++++---
- tools/perf/util/symbol.c       |  20 ++
- tools/perf/util/symbol.h       |   1 +
- 4 files changed, 326 insertions(+), 23 deletions(-)
+ tools/perf/Documentation/perf-annotate.txt | 5 +++++
+ tools/perf/Documentation/perf-bench.txt    | 2 ++
+ tools/perf/Documentation/perf-c2c.txt      | 5 +++++
+ tools/perf/Documentation/perf-config.txt   | 6 ++++++
+ tools/perf/Documentation/perf-diff.txt     | 5 +++++
+ tools/perf/Documentation/perf-probe.txt    | 5 +++++
+ tools/perf/Documentation/perf-trace.txt    | 5 +++++
+ tools/perf/bench/symbols.c                 | 9 ++++++++-
+ tools/perf/builtin-annotate.c              | 2 ++
+ tools/perf/builtin-c2c.c                   | 2 ++
+ tools/perf/builtin-diff.c                  | 2 ++
+ tools/perf/builtin-probe.c                 | 2 ++
+ tools/perf/builtin-trace.c                 | 2 ++
+ tools/perf/tests/builtin-test.c            | 7 ++++---
+ tools/perf/util/config.c                   | 3 +++
+ 15 files changed, 58 insertions(+), 4 deletions(-)
 
-diff --git a/tools/perf/tests/symbol-lazy.c b/tools/perf/tests/symbol-lazy.c
-index cb6c891727a5..0e182838948b 100644
---- a/tools/perf/tests/symbol-lazy.c
-+++ b/tools/perf/tests/symbol-lazy.c
-@@ -51,7 +51,8 @@ static int test__symbol_lazy_choice(struct test_suite *test __maybe_unused,
- 				cases[i].type, "b");
- 		if (!b ||
- 		    symbol__choice_needs_names(a, b) != cases[i].needs_names ||
--		    symbol__choice_needs_names(b, a) != cases[i].needs_names) {
-+		    symbol__choice_needs_names(b, a) != cases[i].needs_names ||
-+		    (symbol__attr_rank(a) == symbol__attr_rank(b)) != cases[i].needs_names) {
- 			pr_debug("case %zu\n", i);
- 			ret = TEST_FAIL;
- 		}
-diff --git a/tools/perf/util/symbol-elf.c b/tools/perf/util/symbol-elf.c
-index 1da175ed0536..3aaef6630c53 100644
---- a/tools/perf/util/symbol-elf.c
-+++ b/tools/perf/util/symbol-elf.c
-@@ -1845,38 +1845,312 @@ void dso__load_symbol_names(struct dso *dso, struct symbol **syms, size_t nr)
- 	}
- }
+diff --git a/tools/perf/Documentation/perf-annotate.txt b/tools/perf/Documentation/perf-annotate.txt
+index d27eff28ba4f..48251acf66d3 100644
+--- a/tools/perf/Documentation/perf-annotate.txt
++++ b/tools/perf/Documentation/perf-annotate.txt
+@@ -147,6 +147,11 @@ include::itrace.txt[]
+ --demangle-kernel::
+ 	Demangle kernel symbol names to human readable form (for C++ kernels).
  
-+struct symsrc_strtab {
-+	u64         offset;
-+	size_t      size;
-+	const char *buf;
-+};
++--lazy-load-symbols::
++	Read and demangle userspace ELF symbol names only when perf needs
++	them. Use --no-lazy-load-symbols to read every symbol name eagerly.
++	Can also be configured via core.lazy-load-symbols in perfconfig.
 +
-+struct symsrc_strtabs {
-+	struct symsrc_strtab tables[2];
-+	size_t nr;
-+};
-+
-+static void symsrc__add_strtab(struct symsrc *ss, u32 sh_link, struct symsrc_strtabs *st)
-+{
-+	Elf_Scn *sec;
-+	GElf_Shdr shdr;
-+	Elf_Data *data;
-+
-+	if (st->nr >= ARRAY_SIZE(st->tables))
-+		return;
-+
-+	sec = elf_getscn(ss->elf, sh_link);
-+	if (!sec || !gelf_getshdr(sec, &shdr) ||
-+	    shdr.sh_type != SHT_STRTAB || (shdr.sh_flags & SHF_COMPRESSED))
-+		return;
-+
-+	for (size_t i = 0; i < st->nr; i++) {
-+		if (st->tables[i].offset == shdr.sh_offset)
-+			return;
-+	}
-+
-+	data = elf_getdata(sec, NULL);
-+	if (!data || !data->d_buf || !data->d_size)
-+		return;
-+
-+	st->tables[st->nr++] = (struct symsrc_strtab) {
-+		.offset = shdr.sh_offset,
-+		.size   = data->d_size,
-+		.buf    = data->d_buf,
-+	};
-+}
-+
-+static void symsrc__collect_strtabs(struct symsrc *ss, struct symsrc_strtabs *st)
-+{
-+	st->nr = 0;
-+	if (ss->symtab)
-+		symsrc__add_strtab(ss, ss->symshdr.sh_link, st);
-+	if (ss->dynsym)
-+		symsrc__add_strtab(ss, ss->dynshdr.sh_link, st);
-+}
-+
-+static const char *symsrc_strtabs__name(const struct symsrc_strtabs *st, u64 off,
-+					size_t *len_out)
-+{
-+	for (size_t i = 0; i < st->nr; i++) {
-+		const struct symsrc_strtab *t = &st->tables[i];
-+
-+		if (off >= t->offset && off - t->offset < t->size) {
-+			size_t pos = off - t->offset;
-+			const char *nul = memchr(t->buf + pos, '\0', t->size - pos);
-+
-+			if (nul) {
-+				if (len_out)
-+					*len_out = (size_t)(nul - (t->buf + pos));
-+				return t->buf + pos;
-+			}
-+			return NULL;
-+		}
-+	}
-+	return NULL;
-+}
-+
-+static int load_lazy_sym_from_strtabs(struct dso *dso, int fd,
-+				      const struct symsrc_strtabs *st,
-+				      struct symbol *sym)
-+{
-+	const char *raw;
-+
-+	if (!symbol__needs_lazy_name(sym))
-+		return 0;
-+
-+	raw = symsrc_strtabs__name(st, sym->name_off, NULL);
-+	if (raw)
-+		return load_raw_symbol_name(dso, sym, raw);
-+
-+	return read_symbol_names_unbuffered(dso, fd, &sym, 1);
-+}
-+
-+#define LAZY_ALIAS_STACK_ENTRIES 16
-+#define LAZY_ALIAS_SORT_THRESHOLD 8
-+
-+struct lazy_alias_entry {
-+	struct symbol *sym;
-+	const char    *raw;
-+	size_t	       len;
-+	unsigned int   idx;
-+};
-+
-+static bool lazy_alias_entries_identical(const struct lazy_alias_entry *a,
-+					 const struct lazy_alias_entry *b)
-+{
-+	if (!a->raw || !b->raw || a->len != b->len)
-+		return false;
-+	if (a->sym->end != b->sym->end ||
-+	    symbol__type(a->sym) != symbol__type(b->sym) ||
-+	    symbol__binding(a->sym) != symbol__binding(b->sym) ||
-+	    a->sym->arch_sym != b->sym->arch_sym)
-+		return false;
-+	return memcmp(a->raw, b->raw, a->len) == 0;
-+}
-+
-+static int cmp_lazy_alias_entry(const void *va, const void *vb)
-+{
-+	const struct lazy_alias_entry *a = va;
-+	const struct lazy_alias_entry *b = vb;
-+	bool a_valid = a->raw != NULL;
-+	bool b_valid = b->raw != NULL;
-+	int cmp;
-+
-+	if (a_valid != b_valid)
-+		return a_valid ? -1 : 1;
-+	if (!a_valid)
-+		return a->idx < b->idx ? -1 : (a->idx > b->idx ? 1 : 0);
-+
-+	if (a->sym->end != b->sym->end)
-+		return a->sym->end < b->sym->end ? -1 : 1;
-+	if (symbol__type(a->sym) != symbol__type(b->sym))
-+		return symbol__type(a->sym) < symbol__type(b->sym) ? -1 : 1;
-+	if (symbol__binding(a->sym) != symbol__binding(b->sym))
-+		return symbol__binding(a->sym) < symbol__binding(b->sym) ? -1 : 1;
-+	if (a->sym->arch_sym != b->sym->arch_sym)
-+		return a->sym->arch_sym < b->sym->arch_sym ? -1 : 1;
-+	if (a->len != b->len)
-+		return a->len < b->len ? -1 : 1;
-+
-+	cmp = memcmp(a->raw, b->raw, a->len);
-+	if (cmp != 0)
-+		return cmp;
-+
-+	return a->idx < b->idx ? -1 : (a->idx > b->idx ? 1 : 0);
-+}
-+
-+static bool group_has_ifunc(struct symbol **syms, unsigned int start, unsigned int end)
-+{
-+	for (unsigned int k = start; k < end; k++) {
-+		if (symbol__type(syms[k]) == STT_GNU_IFUNC)
-+			return true;
-+	}
-+	return false;
-+}
-+
-+static unsigned int dedup_lazy_alias_group(const struct symsrc_strtabs *st,
-+					   struct symbol **syms,
-+					   unsigned int start,
-+					   unsigned int end,
-+					   unsigned int write_idx)
-+{
-+	struct lazy_alias_entry stack_entries[LAZY_ALIAS_STACK_ENTRIES];
-+	struct lazy_alias_entry *entries = stack_entries;
-+	unsigned int group_len = end - start;
-+
-+	if (group_len > ARRAY_SIZE(stack_entries)) {
-+		entries = malloc(group_len * sizeof(*entries));
-+		if (!entries) {
-+			for (unsigned int k = start; k < end; k++)
-+				syms[write_idx++] = syms[k];
-+			return write_idx;
-+		}
-+	}
-+
-+	for (unsigned int k = 0; k < group_len; k++) {
-+		struct symbol *sym = syms[start + k];
-+
-+		entries[k].sym = sym;
-+		entries[k].idx = start + k;
-+		entries[k].len = 0;
-+		entries[k].raw = symbol__needs_lazy_name(sym) ?
-+				 symsrc_strtabs__name(st, sym->name_off, &entries[k].len) :
-+				 NULL;
-+	}
-+
-+	if (group_len <= LAZY_ALIAS_SORT_THRESHOLD) {
-+		for (unsigned int k = 0; k < group_len; k++) {
-+			bool dup = false;
-+
-+			if (entries[k].raw) {
-+				for (unsigned int p = 0; p < k; p++) {
-+					if (syms[start + p] &&
-+					    lazy_alias_entries_identical(&entries[p],
-+									 &entries[k])) {
-+						dup = true;
-+						break;
-+					}
-+				}
-+			}
-+			if (dup) {
-+				symbol__delete(entries[k].sym);
-+				syms[start + k] = NULL;
-+			}
-+		}
-+	} else {
-+		unsigned int keeper = 0;
-+
-+		qsort(entries, group_len, sizeof(*entries), cmp_lazy_alias_entry);
-+		for (unsigned int k = 1; k < group_len; k++) {
-+			if (lazy_alias_entries_identical(&entries[keeper], &entries[k])) {
-+				symbol__delete(entries[k].sym);
-+				syms[entries[k].idx] = NULL;
-+			} else {
-+				keeper = k;
-+			}
-+		}
-+	}
-+
-+	for (unsigned int k = start; k < end; k++) {
-+		if (syms[k])
-+			syms[write_idx++] = syms[k];
-+	}
-+
-+	if (entries != stack_entries)
-+		free(entries);
-+	return write_idx;
-+}
-+
- /*
-- * symbols__fixup_duplicate() compares the names of symbols at the same
-- * address only when their size, type and binding tie. Load those names.
-+ * Deduplicate identical lazy symbols appearing in both .symtab and .dynsym
-+ * directly from the in-memory ELF string tables without demangling or forcing
-+ * their names resident, and load names from memory only for distinct aliases
-+ * whose size, type, and binding tie in symbols__fixup_duplicate().
-  */
--static int dso__load_alias_names(struct dso *dso, int fd)
-+static int dso__load_alias_names(struct dso *dso, int fd,
-+				 const struct symsrc_strtabs *st)
- {
- 	struct symbols *symbols = dso__symbols(dso);
--	unsigned int i, end, a, b;
-+	unsigned int i, end, write_idx = 0;
- 	int err = 0;
+ --percent-type::
+ 	Set annotation percent type from following choices:
+ 	  global-period, local-period, global-hits, local-hits
+diff --git a/tools/perf/Documentation/perf-bench.txt b/tools/perf/Documentation/perf-bench.txt
+index ca53d6de2851..9d4056f6eb83 100644
+--- a/tools/perf/Documentation/perf-bench.txt
++++ b/tools/perf/Documentation/perf-bench.txt
+@@ -355,6 +355,8 @@ Suite for evaluating perf's event synthesis performance. The
  
- 	symbols__sort_read_lock(symbols);
--	for (i = 0; i < symbols->cnt && !err; i = end) {
-+	up_read(&symbols->lock);
+ *symbols*::
+ Suite for evaluating ELF symbol loading, sorting, and lookup performance.
++The --[no-]lazy-load-symbols option controls whether symbol names are read
++lazily from the binary only when needed.
+ 
+ *maps*::
+ Suite for evaluating maps insertion, sorting, and lookup performance.
+diff --git a/tools/perf/Documentation/perf-c2c.txt b/tools/perf/Documentation/perf-c2c.txt
+index 7a0cf31be7ed..c6ac619618c2 100644
+--- a/tools/perf/Documentation/perf-c2c.txt
++++ b/tools/perf/Documentation/perf-c2c.txt
+@@ -154,6 +154,11 @@ REPORT OPTIONS
+ --objdump=<path>::
+         Path to objdump binary.
+ 
++--lazy-load-symbols::
++	Read and demangle userspace ELF symbol names only when perf needs
++	them. Use --no-lazy-load-symbols to read every symbol name eagerly.
++	Can also be configured via core.lazy-load-symbols in perfconfig.
 +
-+	down_write(&symbols->lock);
-+	for (i = 0; i < symbols->cnt; i = end) {
-+		unsigned int group_start = write_idx;
-+		bool has_ifunc;
+ C2C RECORD
+ ----------
+ The perf c2c record command setup options related to HITM cacheline analysis
+diff --git a/tools/perf/Documentation/perf-config.txt b/tools/perf/Documentation/perf-config.txt
+index e68d6bfa32c3..9d1e0a8a85f8 100644
+--- a/tools/perf/Documentation/perf-config.txt
++++ b/tools/perf/Documentation/perf-config.txt
+@@ -222,6 +222,12 @@ core.*::
+ 	addr2line-timeout::
+ 		Sets a timeout (in milliseconds) for parsing 'addr2line'
+ 		output.  The default timeout is 5s.
++	lazy-load-symbols::
++		Read and demangle userspace ELF symbol names only when perf
++		needs them, reducing memory use when samples reference only a
++		small fraction of a binary's symbols. Defaults to 'false'. Can
++		be overridden by --[no-]lazy-load-symbols on supported
++		subcommands.
+ 
+ 	hybrid-merge::
+ 		Merge matching events from all hybrid core PMUs into one display
+diff --git a/tools/perf/Documentation/perf-diff.txt b/tools/perf/Documentation/perf-diff.txt
+index 8e4a3f093135..688da8a3ea82 100644
+--- a/tools/perf/Documentation/perf-diff.txt
++++ b/tools/perf/Documentation/perf-diff.txt
+@@ -189,6 +189,11 @@ OPTIONS
+ 	Enable hot streams comparison. Stream can be a callchain which is
+ 	aggregated by the branch records from samples.
+ 
++--lazy-load-symbols::
++	Read and demangle userspace ELF symbol names only when perf needs
++	them. Use --no-lazy-load-symbols to read every symbol name eagerly.
++	Can also be configured via core.lazy-load-symbols in perfconfig.
 +
- 		for (end = i + 1; end < symbols->cnt &&
- 		     symbols->symbols[end]->start == symbols->symbols[i]->start; end++)
- 			;
--		for (a = i; a < end && !err; a++) {
--			for (b = a + 1; b < end && !err; b++) {
--				struct symbol *pair[2] = {
--					symbols->symbols[a], symbols->symbols[b]
--				};
--
--				if (symbol__choice_needs_names(pair[0], pair[1]))
--					err = read_symbol_names(dso, fd, pair, 2);
+ COMPARISON
+ ----------
+ The comparison is governed by the baseline file. The baseline perf.data
+diff --git a/tools/perf/Documentation/perf-probe.txt b/tools/perf/Documentation/perf-probe.txt
+index 2e5790325430..aa47b487f21b 100644
+--- a/tools/perf/Documentation/perf-probe.txt
++++ b/tools/perf/Documentation/perf-probe.txt
+@@ -154,6 +154,11 @@ OPTIONS
+ 	Demangle kernel symbols. --no-demangle-kernel is also available
+ 	for disabling kernel demangling.
+ 
++--lazy-load-symbols::
++	Read and demangle userspace ELF symbol names only when perf needs
++	them. Use --no-lazy-load-symbols to read every symbol name eagerly.
++	Can also be configured via core.lazy-load-symbols in perfconfig.
 +
-+		if (end - i == 1 || err) {
-+			for (unsigned int k = i; k < end; k++)
-+				symbols->symbols[write_idx++] = symbols->symbols[k];
-+			continue;
-+		}
+ In absence of -m/-x options, perf probe checks if the first argument after
+ the options is an absolute path name. If its an absolute path, perf probe
+ uses it as a target module/target user space binary to probe.
+diff --git a/tools/perf/Documentation/perf-trace.txt b/tools/perf/Documentation/perf-trace.txt
+index fabb37258751..92a5b584a626 100644
+--- a/tools/perf/Documentation/perf-trace.txt
++++ b/tools/perf/Documentation/perf-trace.txt
+@@ -237,6 +237,11 @@ the thread executes on the designated CPUs. Default is to monitor all CPUs.
+ 	because the file may be huge. A time out is needed in such cases.
+ 	This option sets the time out limit. The default value is 500 ms.
+ 
++--lazy-load-symbols::
++	Read and demangle userspace ELF symbol names only when perf needs
++	them. Use --no-lazy-load-symbols to read every symbol name eagerly.
++	Can also be configured via core.lazy-load-symbols in perfconfig.
 +
-+		/*
-+		 * Drop exact duplicates (e.g. an exported symbol present in
-+		 * both .symtab and .dynsym with identical attributes and raw
-+		 * name) so the surviving symbol stays lazy. Skip groups
-+		 * containing an STT_GNU_IFUNC symbol because duplicate
-+		 * selection order determines ifunc_alias propagation.
-+		 */
-+		has_ifunc = group_has_ifunc(symbols->symbols, i, end);
-+		if (has_ifunc) {
-+			for (unsigned int k = i; k < end; k++)
-+				symbols->symbols[write_idx++] = symbols->symbols[k];
-+		} else {
-+			write_idx = dedup_lazy_alias_group(st, symbols->symbols,
-+							   i, end, write_idx);
-+		}
-+
-+		/* Load names for any remaining aliases that tie on attributes. */
-+		if (write_idx - group_start > 1 && !err) {
-+			unsigned int rank_cnt[16] = {};
-+			bool has_neg_len = false;
-+
-+			for (unsigned int k = group_start; k < write_idx; k++) {
-+				int rank = symbol__attr_rank(symbols->symbols[k]);
-+
-+				if (rank < 0)
-+					has_neg_len = true;
-+				else
-+					rank_cnt[rank]++;
-+			}
-+			for (unsigned int k = group_start; k < write_idx && !err; k++) {
-+				struct symbol *sym = symbols->symbols[k];
-+				int rank = symbol__attr_rank(sym);
-+
-+				if (rank < 0 || rank_cnt[rank] >= 2 || has_neg_len)
-+					err = load_lazy_sym_from_strtabs(dso, fd, st, sym);
- 			}
- 		}
+ --sort-events::
+ 	Do sorting on batches of events, use when noticing out of order events that
+ 	may happen, for instance, when a thread gets migrated to a different CPU
+diff --git a/tools/perf/bench/symbols.c b/tools/perf/bench/symbols.c
+index c5043fc08198..0dcdd0976211 100644
+--- a/tools/perf/bench/symbols.c
++++ b/tools/perf/bench/symbols.c
+@@ -41,6 +41,8 @@ static const struct option options[] = {
+ 		     "Number of incremental symbol appends per iteration (default: 200)"),
+ 	OPT_BOOLEAN(0, "no-demangle", &no_demangle,
+ 		    "Disable symbol demangling during ELF load"),
++	OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
++		    "Read symbol names only when they are needed"),
+ 	OPT_END()
+ };
+ 
+@@ -238,17 +240,21 @@ int bench_symbols(int argc, const char **argv)
+ 	char exe_buf[PATH_MAX];
+ 	const char *path;
+ 	bool orig_demangle;
++	bool orig_lazy = symbol_conf.lazy_load_symbols;
+ 	bool skipped = false;
+ 	int err;
+ 
+ 	argc = parse_options(argc, argv, options, bench_usage, 0);
+ 	if (argc) {
+ 		usage_with_options(bench_usage, options);
++		symbol_conf.lazy_load_symbols = orig_lazy;
+ 		exit(EXIT_FAILURE);
  	}
--	up_read(&symbols->lock);
-+
-+	if (write_idx < symbols->cnt) {
-+		symbols->cnt = write_idx;
-+		symbols->sorted_cnt = write_idx;
-+		symbols->sorted_tail_cnt = 0;
-+		zfree(&symbols->symbols_by_name);
+ 
+-	if (symbol__init(NULL) < 0)
++	if (symbol__init(NULL) < 0) {
++		symbol_conf.lazy_load_symbols = orig_lazy;
+ 		return -1;
 +	}
-+	up_write(&symbols->lock);
+ 
+ 	orig_demangle = symbol_conf.demangle;
+ 	if (no_demangle)
+@@ -268,6 +274,7 @@ int bench_symbols(int argc, const char **argv)
+ 		err = do_synthetic_symbols_bench();
+ 
+ 	symbol_conf.demangle = orig_demangle;
++	symbol_conf.lazy_load_symbols = orig_lazy;
+ 	symbol__exit();
  	return err;
  }
+diff --git a/tools/perf/builtin-annotate.c b/tools/perf/builtin-annotate.c
+index bbac3d391082..068fac3c6cd6 100644
+--- a/tools/perf/builtin-annotate.c
++++ b/tools/perf/builtin-annotate.c
+@@ -799,6 +799,8 @@ int cmd_annotate(int argc, const char **argv)
+ 		    "Enable symbol demangling"),
+ 	OPT_BOOLEAN(0, "demangle-kernel", &symbol_conf.demangle_kernel,
+ 		    "Enable kernel symbol demangling"),
++	OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
++		    "Read symbol names only when they are needed"),
+ 	OPT_BOOLEAN(0, "show-total-period", &symbol_conf.show_total_period,
+ 		    "Show a column with the sum of periods"),
+ 	OPT_BOOLEAN('n', "show-nr-samples", &symbol_conf.show_nr_samples,
+diff --git a/tools/perf/builtin-c2c.c b/tools/perf/builtin-c2c.c
+index 403cdf06db49..9b57178513aa 100644
+--- a/tools/perf/builtin-c2c.c
++++ b/tools/perf/builtin-c2c.c
+@@ -3324,6 +3324,8 @@ static int perf_c2c__report(int argc, const char **argv)
+ 		   "Specify disassembler style (e.g. -M intel for intel syntax)"),
+ 	OPT_STRING(0, "objdump", &objdump_path, "path",
+ 		   "objdump binary to use for disassembly and annotations"),
++	OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
++		    "Read symbol names only when they are needed"),
+ 	OPT_PARENT(c2c_options),
+ 	OPT_END()
+ 	};
+diff --git a/tools/perf/builtin-diff.c b/tools/perf/builtin-diff.c
+index 9fa8e900637b..3a75b30e5221 100644
+--- a/tools/perf/builtin-diff.c
++++ b/tools/perf/builtin-diff.c
+@@ -1296,6 +1296,8 @@ static const struct option options[] = {
+ 		   "only consider symbols in these tids"),
+ 	OPT_BOOLEAN(0, "stream", &pdiff.stream,
+ 		    "Enable hot streams comparison."),
++	OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
++		    "Read symbol names only when they are needed"),
+ 	OPT_END()
+ };
  
- /* PLT synthesis names IRELATIVE slots after IFUNC symbols. Load those names. */
--static int dso__load_ifunc_names(struct dso *dso, int fd)
-+static int dso__load_ifunc_names(struct dso *dso, int fd,
-+				 const struct symsrc_strtabs *st)
- {
- 	struct symbols *symbols = dso__symbols(dso);
- 	int err = 0;
-@@ -1886,7 +2160,7 @@ static int dso__load_ifunc_names(struct dso *dso, int fd)
- 		struct symbol *pos = symbols->symbols[i];
+diff --git a/tools/perf/builtin-probe.c b/tools/perf/builtin-probe.c
+index a67b565278ae..66b70392bc33 100644
+--- a/tools/perf/builtin-probe.c
++++ b/tools/perf/builtin-probe.c
+@@ -596,6 +596,8 @@ __cmd_probe(int argc, const char **argv)
+ 		    "Enable symbol demangling"),
+ 	OPT_BOOLEAN(0, "demangle-kernel", &symbol_conf.demangle_kernel,
+ 		    "Enable kernel symbol demangling"),
++	OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
++		    "Read symbol names only when they are needed"),
+ 	OPT_BOOLEAN(0, "cache", &probe_conf.cache, "Manipulate probe cache"),
+ 	OPT_CALLBACK(0, "symfs", NULL, "directory[,layout]", SYMFS_HELP,
+ 		     symbol__config_symfs),
+diff --git a/tools/perf/builtin-trace.c b/tools/perf/builtin-trace.c
+index 101511c79c63..56f231afc59a 100644
+--- a/tools/perf/builtin-trace.c
++++ b/tools/perf/builtin-trace.c
+@@ -5883,6 +5883,8 @@ int cmd_trace(int argc, const char **argv)
+ 			"print the PERF_RECORD_SAMPLE PERF_SAMPLE_ info, for debugging"),
+ 	OPT_UINTEGER(0, "proc-map-timeout", &proc_map_timeout,
+ 			"per thread proc mmap processing timeout in ms"),
++	OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
++		    "Read symbol names only when they are needed"),
+ 	OPT_CALLBACK('G', "cgroup", &trace, "name", "monitor event in cgroup name only",
+ 		     trace__parse_cgroups),
+ 	OPT_INTEGER('D', "delay", &trace.opts.target.initial_delay,
+diff --git a/tools/perf/tests/builtin-test.c b/tools/perf/tests/builtin-test.c
+index 26e608167d9f..c88e96988a99 100644
+--- a/tools/perf/tests/builtin-test.c
++++ b/tools/perf/tests/builtin-test.c
+@@ -2468,17 +2468,18 @@ int cmd_test(int argc, const char **argv)
  
- 		if (symbol__type(pos) == STT_GNU_IFUNC || symbol__ifunc_alias(pos))
--			err = read_symbol_names(dso, fd, &pos, 1);
-+			err = load_lazy_sym_from_strtabs(dso, fd, st, pos);
- 	}
- 	up_read(&symbols->lock);
- 	return err;
-@@ -2333,12 +2607,19 @@ int dso__load_sym(struct dso *dso, struct map *map, struct symsrc *syms_ss,
- 		bool lazy = (dso__lazy_names(dso) == DSO_LAZY_NAMES__PENDING);
+ 	/*
+ 	 * Isolate the test suite from the user's ~/.perfconfig to ensure
+-	 * behavior isn't impacted by custom variables (e.g. core.hybrid-merge).
++	 * behavior isn't impacted by custom variables (e.g. core.hybrid-merge
++	 * or core.lazy-load-symbols).
+ 	 * Setting PERF_CONFIG isolates the perf commands run by the shell
+ 	 * tests, config_exclusive_filename does the same for this process.
+-	 * Config values already read by main's perf_config are reset here, so
+-	 * far only the hybrid-merge value is known to alter test output.
++	 * Config values already read by main's perf_config are reset here.
+ 	 */
+ 	if (setenv("PERF_CONFIG", "/dev/null", 1) < 0)
+ 		return -1;
+ 	config_exclusive_filename = "/dev/null";
+ 	perf_config__exit();
+ 	symbol_conf.hybrid_merge = false;
++	symbol_conf.lazy_load_symbols = false;
  
- 		symbols__fixup_end(dso__symbols(dso), false);
--		if (lazy && !symbol_conf.allow_aliases &&
--		    dso__load_alias_names(dso, syms_ss->fd))
--			return -1;
--		symbols__fixup_duplicate(dso__symbols(dso));
--		if (lazy && dso__load_ifunc_names(dso, syms_ss->fd))
--			return -1;
-+		if (lazy) {
-+			struct symsrc_strtabs strtabs = {};
+ 	/* Unbuffered output */
+ 	setvbuf(stdout, NULL, _IONBF, 0);
+diff --git a/tools/perf/util/config.c b/tools/perf/util/config.c
+index 83963e607506..214f3a331b55 100644
+--- a/tools/perf/util/config.c
++++ b/tools/perf/util/config.c
+@@ -493,6 +493,9 @@ static int perf_default_core_config(const char *var, const char *value)
+ 	if (!strcmp(var, "core.addr2line-disable-warn"))
+ 		symbol_conf.addr2line_disable_warn = perf_config_bool(var, value);
+ 
++	if (!strcmp(var, "core.lazy-load-symbols"))
++		symbol_conf.lazy_load_symbols = perf_config_bool(var, value);
 +
-+			symsrc__collect_strtabs(syms_ss, &strtabs);
-+			if (!symbol_conf.allow_aliases &&
-+			    dso__load_alias_names(dso, syms_ss->fd, &strtabs))
-+				return -1;
-+			symbols__fixup_duplicate(dso__symbols(dso));
-+			if (dso__load_ifunc_names(dso, syms_ss->fd, &strtabs))
-+				return -1;
-+		} else {
-+			symbols__fixup_duplicate(dso__symbols(dso));
-+		}
- 		if (kmap) {
- 			/*
- 			 * We need to fixup this here too because we create new
-diff --git a/tools/perf/util/symbol.c b/tools/perf/util/symbol.c
-index c5f4b6ef0af0..d0c99b9a1eed 100644
---- a/tools/perf/util/symbol.c
-+++ b/tools/perf/util/symbol.c
-@@ -201,6 +201,26 @@ static int choose_best_symbol_by_attrs(const struct symbol *syma,
- 	return -1;
- }
- 
-+/*
-+ * Attribute equivalence class for choose_best_symbol_by_attrs() in [0, 15],
-+ * or -1 if (s64)(sym->end - sym->start) < 0 (where negative length does not
-+ * partition cleanly against zero/positive lengths). Two symbols with
-+ * non-negative lengths tie in choose_best_symbol_by_attrs() iff their ranks
-+ * are equal.
-+ */
-+int symbol__attr_rank(const struct symbol *sym)
-+{
-+	s64 len = sym->end - sym->start;
-+
-+	if (len < 0)
-+		return -1;
-+
-+	return ((len > 0) << 3) |
-+	       ((symbol__type(sym) != STT_NOTYPE) << 2) |
-+	       ((symbol__binding(sym) != STB_WEAK) << 1) |
-+	       (symbol__binding(sym) == STB_GLOBAL);
-+}
-+
- bool symbol__choice_needs_names(const struct symbol *syma, const struct symbol *symb)
- {
- 	return choose_best_symbol_by_attrs(syma, symb) < 0;
-diff --git a/tools/perf/util/symbol.h b/tools/perf/util/symbol.h
-index 0e27fa434990..209acb5fe314 100644
---- a/tools/perf/util/symbol.h
-+++ b/tools/perf/util/symbol.h
-@@ -375,6 +375,7 @@ int arch__compare_symbol_names(const char *namea, const char *nameb);
- int arch__compare_symbol_names_n(const char *namea, const char *nameb,
- 				 unsigned int n);
- int arch__choose_best_symbol(struct symbol *syma, struct symbol *symb);
-+int symbol__attr_rank(const struct symbol *sym);
- bool symbol__choice_needs_names(const struct symbol *syma, const struct symbol *symb);
- 
- enum symbol_tag_include {
+ 	if (!strcmp(var, "core.hybrid-merge")) {
+ 		/*
+ 		 * Note, this is for sampling tools like perf report and top.
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
