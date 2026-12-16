@@ -1,62 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444836;
-	b=ojk+N2QYO11cv83SEjMl9K4fHXIU1UUvyg2+n0C8j83zUCWYEscyn2cySOVVkAAClLLI
-	 ibk+vZZwpwX+mo4EN5Ff3Ltb5rpfS0rcMwazm69Z+6KtaeMXKhhH+7CmQnv5DLE8/aFbq
-	 dROAYP2hI0HAw2S/M1SQ+t1DVlcKRKX8O0cz1bvDP80EYPQLibjkC4gLYTeQ7RIbt2FXJ
-	 eD2UnXMDEExYaHHuBROSKrIV49sBNRDJrQJ10swYZW4Ayiqd/DC3+pwpPJkGM8G917GbH
-	 YSbOMLZ4LPCxdfCGcUZgArfXRPJPyNWOPW3Yx0O4NbMs1BHTK5aWrOTWx/bE8gW++ag==
+	t=1797447427;
+	b=pg2Z7QSplCLMig+vkD0hTlSVHYpZSF4be6s06pJuNCl9QFweIamYkaM9TvczP+rC0ZP9
+	 +Dsi4YmGJT+l+imVwJiyjC8GrdCVMA+k2oSMArlUFN0Cpg4Vjoa5SOglu73YXeRYvx3Sx
+	 Y+xB/J1nKus+5tIVAN4DG8+vXOyFVdpLjQzzQ0VcQgaViyoxoUwAczaLGR+RtKZbj+pYD
+	 yejc+yN5IqtC5UBKDf38hhmgUV1SHqzz9vaJAEx4gRpDTfEd3vRrEoxOvrcqo9eb7wrlX
+	 C2JaLczibKj7g23WFIjGJHEkzwIK2KitV2ocPtCbLPLUBEAhxwPo49Tp+44CC56+flg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444836;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=b0EWmbgCvP5RHEzTQZ3gcRKMLaKUutXMALgs0uDeiJY=;
-	b=AD6WlKIUnNTagsHJ/lxUjBaCXpSovMD8gpZ6t7IvEjxeM9lvwzdSE70qBS7+CxRIakhR
-	 SP21tqeNHDNF3Eg1Hiv6oXig2xytGvNbamGS6/vobbK6v01EAulrKuOmRAkbZVlEfNSsw
-	 OJXBf2Wk4S7QxzgWXd4sDBDK3RTlaWyfxxtIi0J6RYu5PQ1d1DGj3NukHPGJl+OETAcgn
-	 IiCUd9amzIMuhLJkF9O6iklt7XlcqCN9Ur2UWQDEA2gZ7LiBPn6ty5IreQu37oRvbvgvb
-	 Kgbbil8Cit974kwyFXLXxJpHv79PB7LRdqFudmdYlQ2WD1aV8PjV3r0kydXk/NlWzzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447427;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ca+UOiGhcDCEuSWqPKYwumyCZqs+KnNlEocSrDCc7Us=;
+	b=wt3cn37Vmiu3h8fM14mJPCN7ECnzVYp/Faiwh5iuN7RQyBYBmtcsOfCXvZLT55+vDbCg
+	 itJ/9H/pujb6ENape0W67eax9BTa7X5SLUy8b2IBLppcnYNgqUCrT/qD9hzLaLvV/C6HA
+	 mXBspQ166Ec5HFjSwuXvsMpz2CGFrzBJFkLfvYSiTjL13iz1nKOUibudQylUqe7Drmu/B
+	 p2YQo3BDEeTaJEgKyXV1aOGWf9yYuKKnI2WWBIBEGVjOrcDe2Dz66MiQ+13M3ujbYwi4I
+	 aLTk48tBS1W+0DD2NlN/wxxGczv+vEgarOqg/AkGD/kfI0VNyc+xRJX6AfBNI6fz0ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGawJ65C;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="WxcXj25/";
+	arc=none smtp.remote-ip=95.215.58.21
+Received: from mta1.migadu.com (out-21.mta1.migadu.com [95.215.58.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6900A606A337;
-	Wed, 16 Dec 2026 18:13:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26823606A321
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 18:57:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26823606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGawJ65C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1A611F00936;
-	Wed, 16 Dec 2026 18:13:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797444836;
-	bh=b0EWmbgCvP5RHEzTQZ3gcRKMLaKUutXMALgs0uDeiJY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QGawJ65CApKmNwJo9Jx9KIvIEZeRRlZ4UJvdmCb0cff1N9j8c8Jkh7ezRHcj4LdqE
-	 9b1EJORuy/Z58eov4UxO8nM0uRu2opiHr+Ez3kORTOL0Xpbndmv3isMaa4FIf4kqxD
-	 +ryytIflxWDCDrT0kqEHdeFCNJUsu/nSm3kByfYSG1lQDTPCB6myS6NPjb0z01jaaA
-	 50vb79+QU9Pj7xkQq+VW7AC4uaAL5/f8muq/Rdpf4D5jOBNs8hzj3iD3IL4yYiczB5
-	 gRnmZT1tu8DNI7xmiGAgguRr9VyFpaM5OEZaHHYI+DMFKPJoGwRgOFxpeKjcaTrAGD
-	 7L9nH27FFAYHQ==
-Date: Wed, 16 Dec 2026 10:13:54 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Thomas Falcon <thomas.falcon@intel.com>,
-	Chun-Tse Shao <ctshao@google.com>,
-	Perry Taylor <perry.taylor@intel.com>,
-	Dapeng Mi <dapeng1.mi@intel.com>,
-	Sandipan Das <sandipan.das@amd.com>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 00/16] perf parse-events: Add core, cluster, die, socket,
- and node topology modifiers
-Message-ID: <ayLU4siZtE4vUEzw@google.com>
-References: <20261216074458.971558-1-irogers@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WxcXj25/
+X-Envelope-To: linux-perf-users@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=eMe4M/zsECeht3u4YWqjbcnX9Pxu2loOOGfvJMEfLvg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797447424; v=1; x=1798052224;
+ b=WxcXj25/2073UTHrEjs+lAB5ptXHGfSwP75XLpkq3LCO4Yg6c/ZwhAGqAEsQpKoNIQIXycav
+ LS0gUAYmWY1J8QlVtSMfO7ZSQ6l1MIC3N2ahJyXqM1dGBwaBdb1I1bb0ckkXpn05W4mqTdzJtok
+ 4mcc+2nj2ABoQIsWPMooArvc=
+X-Envelope-To: linux-perf-users@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 060422fa41b21b2d;
+	Wed, 16 Dec 2026 18:57:03 +0000
+X-Mizu-Trace-ID: 060422fa41b21b2d
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <395d1d72-a90c-4719-ad31-7a3bd136e865@linux.dev>
+Date: Wed, 16 Dec 2026 10:56:56 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -66,133 +58,113 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261216074458.971558-1-irogers@google.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v2 4/4] selftests/bpf: Test uprobes and fork()
+ with busy mmap_lock
+To: bot+bpf-ci@kernel.org, bpf@vger.kernel.org, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com,
+ peterz@infradead.org, ljs@kernel.org, jannh@google.com
+Cc: alexei.starovoitov@gmail.com, eddyz87@gmail.com, memxor@gmail.com,
+ mhiramat@kernel.org, jolsa@kernel.org, akpm@linux-foundation.org,
+ liam@infradead.org, surenb@google.com, david@kernel.org, vbabka@kernel.org,
+ hughd@google.com, kees@kernel.org, mingo@redhat.com, tglx@kernel.org,
+ x86@kernel.org, gourry@gourry.net, martin.kelly@crowdstrike.com,
+ andrey.grodzovsky@crowdstrike.com, linux-open-source@crowdstrike.com,
+ linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+ martin.lau@kernel.org, yonghong.song@linux.dev, mason@kernel.org,
+ ihor.solodrai@linux.dev
+References: <20261216034126.786115-5-jp.kobryn@linux.dev>
+ <c1a3d948f48c2ec42be7d6660a154da9360b47d5ae63367659974878e086468a@mail.kernel.org>
+Content-Language: en-US
+From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
+In-Reply-To: <c1a3d948f48c2ec42be7d6660a154da9360b47d5ae63367659974878e086468a@mail.kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Ian,
+On 12/15/26 8:27 PM, bot+bpf-ci@kernel.org wrote:
+>> selftests/bpf: Test uprobes and fork() with busy mmap_lock
+> 
+> TL;DR: Test issue: the fork_inherit subtest may deadlock, freezing fork()
+> system-wide, on kernels without the dup_mmap_sem fix, and rarely on fixed
+> ones, instead of failing cleanly.
+> 
+>> diff --git a/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c b/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
+>> new file mode 100644
+>> index 000000000000..b82f80d17e99
+>> --- /dev/null
+>> +++ b/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
+> 
+> [ ... ]
+> 
+>> +static void test_fork_inherit(struct uprobe_busy_mm *skel)
+>> +{
+> 
+> [ ... ]
+> 
+>> +	detacher = fork();
+>> +	if (detacher == 0) {
+>> +		struct uffd_msg msg;
+>> +
+>> +		struct pollfd pfd = {
+>> +			.fd = uffd,
+>> +			.events = POLLIN
+>> +		};
+>> +
+>> +		/* Wait for fork() to stop at UFFD_EVENT_FORK. */
+>> +		poll(&pfd, 1, TIMEOUT_NS / 1000000);
+>> +		bpf_link__destroy(link);
+>> +		/* Resume fork(). */
+>> +		_exit(read(uffd, &msg, sizeof(msg)) != sizeof(msg));
+>> +	}
+> 
+> [ ... ]
+> 
+>> +	child = fork();
+>> +	if (child == 0) {
+>> +		uprobe_busy_mm_func();
+>> +		_exit(0);
+>> +	}
+> 
+> On a kernel that does not have 2df4875c5ca8 ("uprobes: Replace
+> dup_mmap_sem with per-file synchronization"), for example an older kernel
+> or one with that commit reverted, can this subtest deadlock instead of
+> failing?
+> 
+> The parent's fork() runs dup_mm(), which takes percpu_down_read(&dup_mmap_sem)
+> via uprobe_start_dup_mmap().  Before the old dup_mm() reaches
+> uprobe_end_dup_mmap(), dup_mmap() ends in dup_userfaultfd_complete(), which
+> sleeps in userfaultfd_event_wait_completion() until the UFFD_EVENT_FORK
+> message is read.
+> 
+> Only the detacher reads it, and it first calls bpf_link__destroy(link):
+> 
+> bpf_link__destroy()
+>   bpf_uprobe_multi_link_release()
+>     uprobe_unregister_nosync()
+>       register_for_each_vma()
+>         percpu_down_write(&dup_mmap_sem)
+> 
+> That waits uninterruptibly for the parent's read hold, so the
+> read(uffd, &msg, sizeof(msg)) that would resume fork() is never reached.
+> 
+> The pending writer also blocks every later fork() on the machine in
+> percpu_down_read().  The test_progs watchdog sends SIGSEGV to the main
+> thread on WD_KILL, but main() installs crash_handler for SIGSEGV, and the
+> TASK_KILLABLE wait in userfaultfd_event_wait_completion() is not woken.
+> The run hangs until something sends SIGKILL to test_progs.
+> 
+> The same structure can also hang on a fixed kernel in an unlikely case.
+> If the detacher's poll() times out before the fork event is queued, its
+> read() returns EAGAIN and it exits.  The parent's uffd keeps the context
+> alive, so the later fork() waits forever.
+> 
+> The fork_not_blocked and attach_not_blocked subtests fail cleanly when the
+> behaviour is wrong.  Should fork_inherit also resume fork() regardless of
+> what the detach does?  For example, the detacher could run
+> bpf_link__destroy() in a thread and read the uffd message after a bounded
+> wait, so that an unfixed kernel gives a failed assertion rather than a
+> system-wide fork() freeze.
 
-On Tue, Dec 15, 2026 at 11:44:41PM -0800, Ian Rogers wrote:
-> This series adds CPU topology event modifiers (core, cluster, die,
-> socket, and node) modeled on the existing cpu= modifier, together with
-> the supporting group-splitting, x86 topdown slots, perf stat metric
-> display, and unit test changes needed to use them safely in event
-> groups and metrics.
-> 
-> Each new modifier accepts a numeric ID or range/list (for example
-> amd_df/config=0x7,socket=0/, instructions/socket=0,core=0/, or
-> cycles/node=0-1/) and filters the CPUs an event is opened on by
-> matching core_id, cluster_id, die_id, physical_package_id, or NUMA
-> node. Repeated modifiers of the same dimension are unioned, while
-> distinct dimensions are intersected with each other and with the PMU's
-> CPU mask (or any cpu= modifier). If a PMU defines its own sysfs format
-> attribute or event alias with the same name (such as hv_24x7's "core"
-> format and "core=?" parameterized aliases, arm-ccn's "node" format, or
-> legacy "cpu/node/"), the PMU's definition takes precedence so existing
-> events and modifiers are never shadowed or replaced.
-
-Can you please share some examples with full command line and output?
-That'd be helpful to understand what is going on.  I think any user
-visible changes should come with examples. :)
-
-Thanks,
-Namhyung
-
-> 
-> Overview of the patches:
-> 
-> - Patches 1-2 (cpumap helpers):
->   Add cpu_map__filter() for predicate-based CPU map filtering, and make
->   cpu__setup_cpunode_map() idempotent and lazily initialized from
->   cpu__get_node() so event parsing can query NUMA nodes without prior
->   explicit setup.
-> 
-> - Patches 3-6 (per-event CPU maps, group splitting, and topdown slots):
->   Intersect user_cpus with non-uncore pmu_cpus in __add_event() so
->   parse-time passes see effective CPUs; ensure
->   __perf_evlist__propagate_maps() initializes empty pmu_cpus even when
->   evsel->cpus is already set; track group_cpus so hardware groups split
->   when event CPUs differ; and insert x86 topdown slots events per PMU
->   and CPU map.
-> 
-> - Patches 7-10 (parse-events plumbing and topology modifiers):
->   Isolate parse errors across multi-PMU probing; support cpu= on
->   breakpoints and reject missing values; support PE_TERM values and
->   fallback term names in PMU config; and implement core, cluster, die,
->   socket, and node modifiers with PMU format/event precedence and
->   perf-list.txt documentation.
-> 
-> - Patches 11-12 (perf stat display for split-CPU metrics):
->   Gate the NMI watchdog hint on counters actually monitoring the queried
->   aggr_cpu_id, and cache per-evsel monitored aggregation bitmaps on
->   struct perf_stat_evsel so should_skip_zero_counter() preserves a
->   metric's primary display counter when constituent metric events
->   monitored the queried bucket without repeated evlist scans.
-> 
-> - Patches 13-16 (tests):
->   Add unit tests for CPU-based group splitting, topology modifier
->   parsing, synthetic-sysfs PMU modifier precedence, and split-CPU
->   metric display.
-> 
-> Testing:
-> - Verified with normal and ASAN WERROR=1 builds, per-commit bisect
->   builds, checkpatch.pl, kernel-doc -none, ASAN/LSAN unit tests, and
->   perf test as root on a single-socket hybrid x86 machine (cpu_core +
->   cpu_atom).
-> - Live multi-socket hardware (e.g. perf stat -a --per-socket on a 2P+
->   system) was not directly tested; multi-socket metric display behavior
->   is covered via synthetic aggregation unit tests in
->   tools/perf/tests/parse-metric.c.
-> 
-> Tool-assisted development (Documentation/process/generated-content.rst):
-> - Drafted and iterated with an AI coding assistant across the
->   implementation, kernel-doc comments, unit tests, and cover letter,
->   following design review and testing by the author.
-> 
-> Ian Rogers (16):
->   perf cpumap: Add cpu_map__filter()
->   perf cpumap: Make cpu__setup_cpunode_map() idempotent and call lazily
->   perf parse-events: Intersect user CPUs with non-uncore PMU CPUs in
->     __add_event()
->   libperf evlist: Populate empty pmu_cpus even when evsel->cpus is set
->   perf parse-events: Split hardware groups when event CPUs differ
->   perf x86 evlist: Insert topdown slots per PMU and CPU map
->   perf parse-events: Isolate parse errors across multi-PMU probing
->   perf parse-events: Support cpu= on breakpoints and check missing
->     values
->   perf parse-events: Support PE_TERM values and fallback term names in
->     PMU config
->   perf parse-events: Add core, cluster, die, socket, and node modifiers
->   perf stat: Gate NMI watchdog hint on counter matching aggr id
->   perf stat: Check metric constituent events in
->     should_skip_zero_counter()
->   perf tests parse-events: Add tests for CPU-based group splitting
->   perf tests parse-events: Add tests for topology modifiers
->   perf tests pmu: Add tests for PMU topology modifier precedence
->   perf tests parse-metric: Test metric display with split-CPU events
-> 
->  tools/lib/perf/evlist.c                |  15 +-
->  tools/perf/Documentation/perf-list.txt |  20 +
->  tools/perf/arch/x86/util/evlist.c      |  64 ++-
->  tools/perf/tests/parse-events.c        | 547 ++++++++++++++++++
->  tools/perf/tests/parse-metric.c        | 220 ++++++++
->  tools/perf/tests/pmu.c                 | 308 +++++++++-
->  tools/perf/util/cpumap.c               |  85 ++-
->  tools/perf/util/cpumap.h               |   3 +
->  tools/perf/util/evsel.c                |   4 +
->  tools/perf/util/evsel.h                |   2 +
->  tools/perf/util/parse-events.c         | 754 ++++++++++++++++++++++---
->  tools/perf/util/parse-events.h         |   6 +
->  tools/perf/util/parse-events.l         |   5 +
->  tools/perf/util/parse-events.y         |  19 +
->  tools/perf/util/pmu.c                  |  26 +-
->  tools/perf/util/stat-display.c         | 339 ++++++++++-
->  tools/perf/util/stat.c                 |   8 +
->  tools/perf/util/stat.h                 |  32 +-
->  18 files changed, 2302 insertions(+), 155 deletions(-)
-> 
-> 
-> base-commit: 8b2841121e9c8b4a69d4e2c2527a287c95ee7453
-> -- 
-> 2.98.0.rc1.278.g4ba0cf19fe-goog
-> 
+Makes sense. I'll adjust so calling destroy can't block the path that
+allows fork() to be resumed.
