@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797408276;
-	b=f0JrRPprg7kCKecTtVnvnOXBmytpmgLg8qQdKzELSE05WssMB2O6dDEVbxHsp7SKcdZO
-	 6Z7Sqw+Dwb458nbyAtrpRf+UZNL5xHrgKVEbU+0PMP18jeHmXfZyK/SE5JQ4+aybFSGZh
-	 g0u8AN5TUXGADCu9kqT9phORSlL04l0ASUgdrlHAYsfki3DIXbY2wy27SQcAS6VsBrRac
-	 gAs3eYMfcGuvgXHyoJwJyOKs8qojCw0FaO1v1WvNVZVX1yyF9g+ksjejz11Wan/Rd2s8m
-	 kIPhQfKjvnmILmo5+btbXczFxV37V9VikC0Nj0zdkoIJ9lKMsyfKv/slXw31FyaevVg==
+	t=1797408519;
+	b=SXrv5La0qzgrG+KyrFTLkkTeiL+Dv2cySLn+xARiBOq8x29IZhCeJDkx+qF5QuhLIqM5
+	 Eh3K4fjyG1f9H39dLVaiqjfUrYkk+UbLG6MjUQBShtIIbu6SUzk8jBn7nlZ8m7py0mnqq
+	 QwBU7HxUM9dGTs1/dE/JANGtswp6Z+Sc1Dr174h+UjUf+F1XOCUdtCgutnQSZO3XwvQa3
+	 OCwDLsJysJVo+SWE9s/Xz1oGJDLfL1emTIk2gVBdLqUtIrUPYuEytTl09LsA+kUx04Cqr
+	 WAl/rq7e24pMwvq0phOJtdWlKu+lKGyXKouLqlW9J+9T2vDaeCz/L1zz1RZ3MxRbErQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408276;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oZjwZWeg75W6+OwuNvefIokr6AxCWe4pcm5f8Hsq3Bg=;
-	b=VneSrIXv0/rpnHco4Z1+/y2s0cTp5LDnZ9ozE1c255tMvIJa7ecXBOTLBTa+Paw//f7X
-	 /tNJSUL+WVBpTsmAlSou8F/0jN938Z+GbT91KGd76VM4Rrf+ocdPqFo+aZX6IzGxzaZ80
-	 C0uOxWGf9qAXJPshwyupfTKC1DsipNNA63Yq34ulRRgJ80I6CzkRcjYDmxBeKF+kQCFZ+
-	 YUP8vQaqlpxQY0NLFm1ko1Slxo/fzu2Bt9Vl5qNbkadjQ41xzVVvf8e4D0YP2mCJmtC1x
-	 exBtvUFNeiXkx1aJJIU4nYeWkE4qF8YrI8pzOcfHsT2ODR9ElMeARxr90jocXlrvfVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408519;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=pRuQBIAPMxHoHyhKgl1ZvTCsAj3qlxIowIdyDz3KcHE=;
+	b=SGp/ZqxPtx95apiARnqImr0FNBw7HmmNIzoDGBf0pBHpk5xv9O7mSP2XCVvibiIg1z0r
+	 sxWHj9ubQKJpGfTT033WAy9pMtkLBTnX1DQ6VPrkopoK/sGqjHonQyW15Igw7d60V2X/O
+	 dk3eE3vUBUQQN56tjROag7yFaSijR0ycVXmP0qQeqpxAaT4NQTSpW1lFK6A8li7z5vl0a
+	 5HKLXdo4+qD6unIJ6Bo9VTcXKNnMbLfQvAc4M4yd9af4OIdFD4WS6U468jvx+N8+YBPM5
+	 JshkuRiweyHcHijHtzlWyxuKzIKb0Wu2FDDTE+B1CPAJllEcsRS88MYA7pzfNoH4jxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpcPv4YA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aa20iitx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDAA8606A326;
-	Wed, 16 Dec 2026 08:04:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CD68606A31D
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 08:08:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpcPv4YA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F8CA1F0156B;
-	Wed, 16 Dec 2026 08:04:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aa20iitx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7FF11F00936;
+	Wed, 16 Dec 2026 08:08:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797408276;
-	bh=oZjwZWeg75W6+OwuNvefIokr6AxCWe4pcm5f8Hsq3Bg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VpcPv4YAXnekYeZJh5jXFQj9dMJaYBxCZxZXeAJSQ0NC4M+1xlyzIwCkesi6blSwJ
-	 0haTv4SXp8PZYZh7QOmqW7ugpPmjYHhtCKMb7COxoIxMWe+lXuXvtHIbdPAlvZgIWk
-	 4UlfJg1I7tRvAXJFzzSMSCJ9nkOxX9ONM2X8cVp2+YDsjtSe/07qAmTGqRZCe+1CT9
-	 1KEbp2bETLH738u21prDQ57pn5HCnMqOArJ2PcnnXWfjukN3DISipOnMm5oHa51JfZ
-	 Ko0uYe6JOhG8iykTTT1tqj8H6QPKM6mVJPq27hasjiqWqW7WiQoouX+mGg7xeAsVBP
-	 3DvnAdAgP7IqA==
-Date: Wed, 16 Dec 2026 00:04:34 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Ian Rogers <irogers@google.com>, linux-perf-users@vger.kernel.org
-Subject: Re: [PATCH v14 11/24] perf config: Add core.lazy-load-symbols config
- and CLI options
-Message-ID: <ayJGEuN2NDvVMWUO@google.com>
-References: <20261216055313.281856-1-irogers@google.com>
- <20261216055313.281856-12-irogers@google.com>
- <sashiko-outbox-272356@kernel.org>
+	s=k20260515; t=1797408518;
+	bh=pRuQBIAPMxHoHyhKgl1ZvTCsAj3qlxIowIdyDz3KcHE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=aa20iitxUDKozUX262EwOAIq/B6menPxOWgf8Rk8sBTmQCimW428ka7IxkcLmh4na
+	 UHeQQ+K6En+USCTgO/QWCoYiFPr+ttYqqSsMgBvRzOVb0YQ2myJ0Qj8Cc/h/A45d96
+	 loCkM3n7hApL5/6lcJxMVy5+YKycjhdJISxcdf40wK0VqJgl8qWd0Ny8pqre/6jCSu
+	 jxWTDTpzcV/TToj7PyaBTWxMr0YIwB/p2eqjqtZ8E3rFIbp1VpOp5DyPCRVy9P0vJk
+	 kf8LZftjgzBNcTAxCBvUAxKSZts8jVP05JEpHDwpgbpvUKJKe2Tm9BmffAJTXAuyin
+	 HSRa1T7oLk5Fw==
+Message-ID: <sashiko-outbox-272451@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 12/16] perf stat: Check metric constituent events in
+ should_skip_zero_counter()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ian Rogers" <irogers@google.com>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261216074458.971558-13-irogers@google.com>
+References: <20261216074458.971558-1-irogers@google.com>
+ <20261216074458.971558-13-irogers@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -58,60 +61,114 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-272356@kernel.org>
+Date: Wed, 16 Dec 2026 08:08:38 +0000
 
-On Wed, Dec 16, 2026 at 07:10:16AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] perf bench: unreachable lazy_load_symbols restore in
->   bench_symbols()
-> --
-> 
-> commit 36965c61691284292f8b7443b8370ed60c64e835
-> Author: Ian Rogers <irogers@google.com>
-> 
-> perf config: Add core.lazy-load-symbols config and CLI options
-> 
-> This commit adds the core.lazy-load-symbols configuration option and exposes
-> --[no-]lazy-load-symbols on several perf subcommands and the internals/symbols
-> benchmark.
-> 
-> > diff --git a/tools/perf/bench/symbols.c b/tools/perf/bench/symbols.c
-> > index c5043fc081982..0dcdd09762117 100644
-> > --- a/tools/perf/bench/symbols.c
-> > +++ b/tools/perf/bench/symbols.c
-> 
-> [ ... ]
-> 
-> > @@ -238,17 +240,21 @@ int bench_symbols(int argc, const char **argv)
-> >  	char exe_buf[PATH_MAX];
-> >  	const char *path;
-> >  	bool orig_demangle;
-> > +	bool orig_lazy = symbol_conf.lazy_load_symbols;
-> >  	bool skipped = false;
-> >  	int err;
-> >  
-> >  	argc = parse_options(argc, argv, options, bench_usage, 0);
-> >  	if (argc) {
-> >  		usage_with_options(bench_usage, options);
-> > +		symbol_conf.lazy_load_symbols = orig_lazy;
-> >  		exit(EXIT_FAILURE);
-> >  	}
-> 
-> [Severity: Low]
-> Is the restore of symbol_conf.lazy_load_symbols after usage_with_options()
-> unreachable?  usage_with_options() is declared __noreturn in
-> tools/lib/subcmd/parse-options.h and terminates the process directly, so
-> this assignment can never execute.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] perf stat: should_skip_zero_counter() unskips primary on
+  secondary PMU buckets
+--
 
-Ok, I can delete it while processing the series.
+commit 81260b742db7250a0f1a9c53d18d7754941e9d36
+Author: Ian Rogers <irogers@google.com>
 
-Ian, I think it's ready up to this patch and the later would conflict
-with my changes.  I plan to merge 1-11 first and rebase my series on
-top.  I'll drop the first 4 of the v13 from the tmp branch.
+perf stat: Check metric constituent events in should_skip_zero_counter()
 
-Thanks,
-Namhyung
+This commit caches per-evsel aggregation map bitmaps and updates
+should_skip_zero_counter() to keep a zero-valued primary metric counter
+when a compatible constituent metric event monitors the queried
+aggregation bucket.
 
+> diff --git a/tools/perf/util/stat-display.c b/tools/perf/util/stat-displa=
+y.c
+> index ec2a77dbe444c..e7e7b50bedba9 100644
+> --- a/tools/perf/util/stat-display.c
+> +++ b/tools/perf/util/stat-display.c
+
+[ ... ]
+
+> @@ -1019,11 +1189,61 @@ static bool should_skip_zero_counter(struct perf_=
+stat_config *config,
+>  		return !aggr_cpu_id__equal(id, &own_id);
+>  	}
+> =20
+> +	if (aggr_idx < 0 || aggr_idx >=3D config->aggr_map->nr)
+> +		return !evsel_or_alias_matches_aggr_id(config, counter, id);
+> +
+> +	if (counter->evlist && counter->stats && !evsel_has_valid_aggr_mask(con=
+fig, counter))
+> +		evlist__ensure_aggr_masks(config, counter->evlist);
+> +
+> +	if (!evsel_has_valid_aggr_mask(config, counter))
+> +		return !evsel_or_alias_matches_aggr_id(config, counter, id);
+> +
+> +	if (test_bit(aggr_idx, counter->stats->aggr_mask))
+> +		return false;
+> +
+>  	/*
+> -	 * Skip value 0 when the counter's cpumask (or any merged alias)
+> -	 * doesn't match the given aggr id.
+> +	 * A metric attached to counter may reference events scoped to a
+> +	 * different CPU/socket (for example via socket=3D or cpu=3D modifiers).
+> +	 * Only check when counter is the primary display evsel (not a
+> +	 * redirected secondary PMU instance) and skip wider-scope events.
+>  	 */
+> -	return !evsel_or_alias_matches_aggr_id(config, counter, id);
+> +	if (counter->evlist &&
+> +	    (!counter->metric_leader || counter->metric_leader =3D=3D counter))=
+ {
+> +		struct metric_event *me =3D
+> +			metricgroup__lookup(evlist__metric_events(counter->evlist),
+> +					    counter, /*create=3D*/false);
+> +
+> +		if (me) {
+> +			bool counter_is_sw =3D counter->pmu &&
+> +				perf_pmu__is_software(counter->pmu);
+> +			int nr =3D config->aggr_map->nr;
+> +			struct metric_expr *mexp;
+> +
+> +			list_for_each_entry(mexp, &me->head, nd) {
+> +				if (!mexp->metric_events)
+> +					continue;
+> +				for (int i =3D 0; mexp->metric_events[i]; i++) {
+> +					struct evsel *mev =3D mexp->metric_events[i];
+> +
+> +					if (mev =3D=3D counter || evsel__is_tool(mev) ||
+> +					    (mev->pmu && perf_pmu__is_software(mev->pmu)))
+> +						continue;
+> +					if (!counter_is_sw && counter->pmu && mev->pmu &&
+> +					    counter->pmu->is_core !=3D mev->pmu->is_core)
+> +						continue;
+> +					if (!evsel_has_valid_aggr_mask(config, mev))
+> +						continue;
+> +					if (!test_bit(aggr_idx, mev->stats->aggr_mask))
+> +						continue;
+> +					if (!bitmap_subset(counter->stats->aggr_mask,
+> +							   mev->stats->aggr_mask, nr))
+> +						return false;
+> +				}
+> +			}
+> +		}
+> +	}
+
+[Severity: Medium]
+Can this unskip the primary counter on buckets already covered by an
+unmerged secondary PMU instance?
+
+When a metric expands a wildcard event across hybrid PMUs without
+--hybrid-merge, evsel_merges_aliases() is false.  The secondary PMU
+instance keeps its own aggr_mask, is printed by print_counter_aggrdata(),
+and redirects via metric_leader to evaluate the metric on its buckets.
+
+If another constituent event mev monitors one of those secondary
+buckets, this loop returns false for the primary counter as well.  That
+prints a spurious <not counted> line with a broken metric value
+alongside the secondary instance's own metric output on the same bucket.
+
+Checking whether an unmerged secondary instance with
+metric_leader =3D=3D counter already has aggr_idx set in its aggr_mask
+before unskipping counter would avoid the duplicate output.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216074458.9715=
+58-1-irogers@google.com?part=3D12
