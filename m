@@ -1,104 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442918;
-	b=Y6h3xJuqIznr1kjhdncCbbI2JPkcCpZyZR3IXl6c4ruAVa8/m/WSK2oUn3xYSkZij6A0
-	 ZMxPsx6rAA2K4aKxRy/YltO7smc/CBxHgftt5oJUxA75P02ZOeu5CW3AaZyVTrbKSX1xA
-	 ++5Wq/ZnOfDK6N4FxdNl0eHbUp4EQ2zNYY7DjnVwNNf873c+qQSIudYo95dIFA0oAoykd
-	 Xi+V81vc0ISXHt6Pu/Z2Bc+EKeHrMLDHkbDgy5t8K0Xhr2oqDpDMJklPikao2Gfh86Ahu
-	 NBN8m1tXUflA3UValkIS0BV4pzL+9NFPd1fem1ouwiWnHXKnlMogJf3elw+pIaH5F3g==
+	t=1797443502;
+	b=vScuNEuXmZO/XAIhu4++m2JYQuzIdHemYxxZvtkEmozHtYkL4YG59+UF74NUHWMTKzYk
+	 dEK1EV3zu6B0HhGC9y6xG/PYZAcqQigBLrqWF13UJYmDcvkB4Hsy/btlUBXIys57ms0g5
+	 oU7KfoHvhymLcjYacR0ATqO58VDGf9++e4XL83VRZ6pQWN05BnK3njVgfCOBW67CeCPBn
+	 sRQGfrM1l0WP6hAplmAllfkCbOCqPQtnB3pS8oa8K7Aje0XoEltizpiW73BYFgXkmpDrG
+	 bsFAf+RNfXfCmCGjD/RYCq+EDPBjdQpftMLMKgg1XstnHOsfyiKOIRLTHge0ngDZuOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442918;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Organization:Content-Transfer-Encoding;
-	bh=UXmOp2RlYtS159AyK7TlbWSI0tXhTL0alb2wEsgexHE=;
-	b=XL6hp43lrOjVr+MothMJraFVBNibz+0GBaHU7y711O95gOBPTDM2BtleFFPbUgTOFWdE
-	 ywCsBtn1Gdc+GiE9X5sMteYYaQO8QAM9dYOsk7+bU97Z1zAdioy01xDkMC16ZDpJAdOmC
-	 xnFoAzvOBEFs0zve1Q61O01QOX5BDYjg7yBE22pcZVFIkk+QICz1Z2ZzJUape8Yz9/nTd
-	 xmRDny4FvyDdfkGA1vR4IVlOGDDzqVNqgtQGlADNvbS+Kzz4IjxclLbBCJ5td1Nqe6zUA
-	 HBfUN0+XL1XEnD8M7QJZRwb9Bz0fdkWmsaUKH14rAJVFrcr2xa5w03axPP/du4qJ8jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443502;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8Zd8eoF6pq1isijhdqBfvhrQbbUOM/EluG1KiO76YY4=;
+	b=0prC1M1euubFDK9vlFiF2Lcevcw1mC3xpXpMHHJ+5gcW4e7ClHTT8KcWy4e7DBdfxH4s
+	 +gNj2+6RaXv4gL9TTYRhQoPNFa5iufbolRWJkqkL9TRY2rtYDjyWzr2+0m+Nyo/qiRWZw
+	 teMZ7JBx0FCcCwCiyNvL0aJfjTicp+PKtL8Etc22mYqrqiwOVgXSrCbEHOPqSFYSjooty
+	 O6Yx8Sq5N6ovxbffNAWjVGplBHQRovncxKjZTqhqzatw5Trle1tW/cKzEPHONbQt8vpbK
+	 q2NsgbFDmZIxyDfMMJxfWwmgdBG0MdOYUZeVJFMbUKdhxoKyFySIXWVMvEO5G9P0tRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DqF+0Wp9;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSdaBNZR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8300D606A32C;
-	Wed, 16 Dec 2026 17:41:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8300D606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5E19606A31D;
+	Wed, 16 Dec 2026 17:51:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DqF+0Wp9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797442917; x=1828978917;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=UXmOp2RlYtS159AyK7TlbWSI0tXhTL0alb2wEsgexHE=;
-  b=DqF+0Wp9YiiVyGhgM0ueCECi/9NHT/en5f+6lXGTnNtyBeidJ1UhVNyl
-   L3m4KAHXk1bmrOtTFndkyK3DuS8HiWc9WJTJCrFCYIuzGHYgzKa0nkbwX
-   bwRtccQXiJyVsWU4P8h8+UBivu2bj9C7290sIXcQcOBoEGYW/6W/O9L0E
-   98/Ehn5QsJ6VgzPfBXil5FcvB2dssVVKFNwTEJ/qz1tdQUlLDksZDkS/K
-   1G08MLJ7cMHZNRoIwPu66A0XYEoTTguiHwmSMf9pjZ+UoHmJz8ItSMRJx
-   bvXdtiTgTl6iNvKZ1CV5mwjJwfgT1jljA0l0nud2dQXDkXag4kXIFZX69
-   w==;
-X-CSE-ConnectionGUID: nqWhYV2nR6OsGGB88j2/AA==
-X-CSE-MsgGUID: Nwz59bS/Ri6ZgfRrZbxgaQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6551364"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6551364"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:57 -0800
-X-CSE-ConnectionGUID: Y31VhBwfSPyNWrXlHa7Oqg==
-X-CSE-MsgGUID: FqGimSiQRXeWGSqmZlWQ/w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17517362"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO ahunter6-desk) ([10.245.244.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:50 -0800
-From: Adrian Hunter <adrian.hunter@intel.com>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSdaBNZR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 131E11F00936;
+	Wed, 16 Dec 2026 17:51:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797443502;
+	bh=8Zd8eoF6pq1isijhdqBfvhrQbbUOM/EluG1KiO76YY4=;
+	h=From:To:Cc:Subject:Date;
+	b=eSdaBNZRLk+Z2NeuYbT33Vfy0ir2IXYdYEJWz5mL70VA/kVsKN9UCEb9JU/BGI/vw
+	 zHnvx82vJ+2XVIbSszM5ijLZIUOxffzDXVk39p+0BQXXCraCiQAH0LcjrZ588OIri/
+	 pUZANauiAcbqvsck1HKsBB5HcaKwJUL8qgzx5j0IzX14OchGWafmu6oyHN4I31SPGO
+	 3BlcFM+sCk0Jiws6ZL3loQYY2/UXmBjKroOfFi4IJUyook2WasYCgQhVodjtzQNnF7
+	 DJpfyomD5r9nqmsoV4YOHkCePOVEkBWMyNZ7iGwJCOkYbf5JOygMVv3SLhX5sXPLDS
+	 a3Nej6/5+fcLg==
+From: Namhyung Kim <namhyung@kernel.org>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: Ian Rogers <irogers@google.com>,
 	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
 	James Clark <james.clark@linaro.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Julian Vetter <julian.vetter@vates.tech>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	"Steven Rostedt (Google)" <rostedt@goodmis.org>,
-	"Vineeth Pillai (Google)" <vineeth@bitbyteword.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Andi Kleen <ak@linux.intel.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	driver-core@lists.linux.dev
-Subject: [PATCH V2 14/14] perf/core: Stop task events at reboot
-Date: Wed, 16 Dec 2026 19:39:58 +0200
-Message-ID: <20261216173958.102826-15-adrian.hunter@intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216173958.102826-1-adrian.hunter@intel.com>
-References: <20261216173958.102826-1-adrian.hunter@intel.com>
+	Alireza Haghdoost <haghdoost@uber.com>
+Subject: [PATCH v6 00/29] erf dso: Per-binary-type DSO data cache for lazy symbols
+Date: Wed, 16 Dec 2026 09:51:11 -0800
+Message-ID: <20261216175141.1175133-1-namhyung@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -108,150 +63,176 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606 - 4, Domiciled in Helsinki
 Content-Transfer-Encoding: 8bit
 
-The perf reboot notifier was added so that kexec does not start the new
-kernel with counters still running.  It removes the events of each CPU's
-CPU context, but leaves task events alone.  Tasks keep running until the
-CPUs are stopped, so their events stay active, and can still be
-scheduled in, enabled, inherited or opened, through device_shutdown(),
-syscore_shutdown() and, for kexec, up to machine_kexec().
+Hello,
 
-PMU state can survive kexec.  For example, an Intel PT event of the task
-calling kexec is still tracing when machine_kexec() jumps to purgatory
-and the new kernel, and can keep writing into its old output buffers
-after the new kernel has taken that memory over.  The other CPUs are
-halted by machine_shutdown() without touching their PMUs, so the events of
-whatever task each was running are likewise left programmed.
+The DSO data cache currently keeps a single file descriptor, page cache,
+file size, and error state per DSO, assuming all reads target the same
+binary type.  In practice, a DSO may need cached access to more than one
+backing file -- for example, the runtime binary for annotation or trace
+decoding alongside a separate debuginfo/symtab file for lazy symbol name
+loading.
 
-The system is going away, so task events do not need to be removed.  It
-is enough that nothing is left on the hardware and nothing can get back
-on.  So make perf_reboot() do the following:
+To avoid interfering with the cached runtime binary, lazy symbol loading
+previously reopened, read, and closed the symbol table file on every
+lookup.
 
- 1. Set a flag that makes ctx_sched_in() return before it schedules in
-    any groups, so that no more events go on the hardware.
+This series generalizes the DSO data cache to track independent state
+per binary type and switches lazy symbol loading to use it:
 
- 2. Send an IPI to each online CPU to reschedule its CPU context and
-    current task context with ctx_resched().  With the flag set, that
-    takes all their events off the hardware.
+1. Lockless type lookup and lighter cache locking (patches 1-4):
+   Make binary-type lookups lockless once resolved, switch DSO data
+   locking to a reader-writer lock to reduce contention, and include
+   related prep fixes.
 
- 3. Remove CPU events, as before.
+2. Data cache state encapsulation (patches 5-10):
+   Hide DSO data status, size, and open state behind helper interfaces
+   so callers do not reach into internal fields directly.
 
-Task events, including software and tracepoint events, now stop counting
-and sampling at the notifier, as CPU events already do.  This applies to
-restart, halt and power-off as well as kexec.
+3. Per-binary-type data cache (patches 11-20):
+   Split cached descriptors, pages, sizes, and error states by binary
+   type, track open/error states locklessly using per-type bitmasks,
+   add a single-lock read fast path, thread the type through the data
+   cache APIs, add multi-type cache tests, and reuse resolved binary
+   types in existing callers.
 
-The rest of this message covers design choices and side effects.
+4. Lazy symbol loading over the DSO data cache (patches 21-29):
+   Handle standalone DSOs and transient fd exhaustion cleanly, establish
+   a single lock order between the DSO lock and the global open-file
+   lock (avoiding an extra per-DSO mutex), preserve cached file sizes
+   across LRU fd eviction so cached pages stay off the global open
+   lock, reuse the cached symbol table file for lazy lookups, release
+   its cached pages once all names are loaded, and add corresponding
+   tests.
 
-Why task events are not removed:
-Walking every task to remove its events would be expensive, and would
-race with fork and with new events being opened.
+Changes in v6:
 
-Why the flag is checked in ctx_sched_in():
-The check comes after the context state has been updated but before any
-groups are scheduled in.  Contexts then stay consistent, they just have
-nothing on the hardware.  All sched-in paths end in ctx_sched_in():
-context switch, ctx_resched() (enable, install, enable-on-exec,
-perf_pmu_resched()), cgroup switch and putting the guest context.  The
-exception is perf_rotate_context(), but that only acts when
-rotate_necessary is set, which scheduling out clears and only
-ctx_sched_in() or the rotation itself sets again.
+* Rebased on top of Ian's lazy-loading fixes and improvements,
+  integrating buffered bulk lazy symbol name reads with the DSO data
+  cache.
 
-Why step 2 reschedules, and does not only schedule out:
-The contexts are still scheduled back in, so their state is as after any
-other sched-in.  Only scheduling them out would leave states that
-nothing else creates while CPUs are running:
+* Addressed Sashiko v5 review feedback:
+  - Clamped cached read sizes to the remaining file size in the read
+    fast path so reads crossing EOF (such as 4 KiB-aligned symbol
+    tables) return cleanly without entering cached_io() at EOF.
+  - Bounded consecutive -EMFILE open retries per entry before falling
+    back to DSO_DATA_STATUS_ERROR, and updated the lazy open_failed
+    test to cover the bounded retry fallback.
 
- - a current task whose context is inactive, for which event_function()
-   warns and runs without ctx->lock
+* Intentionally left unchanged in this series:
+  - Global open-file lock serialization on uncached open/stat/read
+    syscalls, which is an existing property of the DSO data cache and
+    left for separate follow-up work (cache hits already avoid it).
+  - Unbounded per-DSO cached symbol-table pages on single-symbol lookup
+    paths that do not trigger a full name load, as well as purging
+    shared cache pages when symtab and binary types coincide.
+  - The corner case where a host and container binary sharing a build-ID
+    overwrites dso->nsinfo.
 
- - a CPU context with events but no EVENT_TIME, for which ctx_sched_in()
-   warns when putting the guest context
+v5: https://lore.kernel.org/r/20261216060030.1035826-1-namhyung@kernel.org
 
-A sched-in already in progress:
-Sched-in runs with interrupts disabled, so one already in progress on a
-CPU completes before the IPI there, and any later one sees the flag.
+* Addressed Sashiko v4 review feedback on thread-safety annotations,
+  lockless per-type status bitmasks, commit splitting, preserving
+  file sizes across LRU descriptor eviction, and symbol name read
+  bounds.
 
-PMUs with a pmu->scope:
-perf_event_clear_cpumask() migrates their events to another CPU during
-the notifier, possibly one that has already been handled.  The flag stops
-those events from being scheduled in again.
+v4: https://lore.kernel.org/r/20261214000421.407395-1-namhyung@kernel.org
 
-What still works for task events:
-Unlike CPU events, task events are not removed, only left inactive, so
-what does not need them scheduled in carries on.  Side-band records, such
-as mmap, comm, fork, exit and context switch records, are still written
-to their buffers.  And task tracepoint events opened on a specific CPU
-still count tracepoints that name their task with __perf_task(), such as
-sched_waking and sched_stat_sleep, when other tasks hit them on that
-CPU.  Neither involves the hardware.
+* Addressed Sashiko v3 review feedback on size allocation error
+  handling, single-lock cache-hit reads, canonical open locking,
+  debuglink EMFILE retries, and avoiding stale unresolved binary types.
 
-Fixes: c277443cfc29 ("perf: Stop all counters on reboot")
-Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
-Cc: stable@vger.kernel.org
----
- kernel/events/core.c | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
+v3: https://lore.kernel.org/r/20261212051736.195902-1-namhyung@kernel.org
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 3f66e3184d80..7af1f8ef92d0 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -4268,6 +4268,9 @@ static void __pmu_ctx_sched_in(struct perf_event_pmu_context *pmu_ctx,
- 		pmu_groups_sched_in(ctx, &ctx->flexible_groups, pmu_ctx->pmu, event_type);
- }
- 
-+/* Set by perf_reboot() to keep all events off the hardware */
-+static bool perf_shutting_down __read_mostly;
-+
- static void
- ctx_sched_in(struct perf_event_context *ctx, struct pmu *pmu, enum event_type_t event_type)
- {
-@@ -4320,6 +4323,10 @@ ctx_sched_in(struct perf_event_context *ctx, struct pmu *pmu, enum event_type_t
- 		is_active ^= ctx->is_active; /* changed bits */
- 	}
- 
-+	/* No events go on the hardware once perf_reboot() has run */
-+	if (unlikely(READ_ONCE(perf_shutting_down)))
-+		return;
-+
- 	/*
- 	 * First go through the list and put on any pinned groups
- 	 * in order to give them the best chance of going on.
-@@ -15582,11 +15589,32 @@ int perf_event_exit_cpu(unsigned int cpu)
- 	return 0;
- }
- 
-+/*
-+ * Reschedule this CPU's CPU context and current task context, for all PMUs.
-+ * With perf_shutting_down set, this takes all their events off the hardware,
-+ * but still leaves the contexts scheduled in, so their state stays as usual:
-+ * the contexts are active and the task context is cpuctx->task_ctx.
-+ */
-+static void __perf_reboot_resched(void *info)
-+{
-+	perf_pmu_resched(NULL);
-+}
-+
- static int
- perf_reboot(struct notifier_block *notifier, unsigned long val, void *v)
- {
- 	int cpu;
- 
-+	/*
-+	 * Tasks keep running until the end, so removing CPU events is not
-+	 * enough. Stop all events from being scheduled in, then reschedule
-+	 * every CPU, which takes whatever is active off the hardware, including
-+	 * task events. A sched-in already in progress on a CPU completes before
-+	 * the IPI there, and any later one sees the flag.
-+	 */
-+	WRITE_ONCE(perf_shutting_down, true);
-+	on_each_cpu(__perf_reboot_resched, NULL, 1);
-+
- 	for_each_online_cpu(cpu)
- 		perf_event_exit_cpu(cpu);
- 
+* Addressed Sashiko v2 review feedback on lockless type lookup, bounded
+  open namespace switching, error propagation, and gcc warnings; applied
+  Reviewed-by and Tested-by tags from Alireza Haghdoost.
+
+v2: https://lore.kernel.org/r/20261210074926.84472-1-namhyung@kernel.org
+
+* Addressed Sashiko v1, Ian Rogers, and Alireza Haghdoost feedback on
+  lockless binary-type lookup, rwsem locking, canonical lock ordering,
+  batch symtab_type reads, and freeing cached symtab pages.
+
+v1: https://lore.kernel.org/r/20261206224731.3306351-1-namhyung@kernel.org
+
+Testing:
+* checkpatch.pl: 0 errors.
+* Builds: clang (WARN_CONTEXT_ANALYSIS=1), gcc (-Wall -Werror), and
+  NO_LIBELF=1 (-Wall -Werror).
+* perf test: "DSO data" (5 subtests), "Lazy symbol" (7 subtests),
+  "Lazy symbol loading parity with eager loading", "Lazy symbol loading
+  tests", and "dso_needs_ns" passed with clang and gcc; "DSO data",
+  "Duplicate selection without names", and "dso_needs_ns" passed with
+  NO_LIBELF=1 (2 ELF shell tests skipped). "Object code reading" failed
+  unprivileged due to kptr_restrict=1.
+* perf bench internals symbols -i 3 -n 10 --lazy-load-symbols passed
+  with clang.
+
+AI assistance disclosure:
+Developed and revised with Gemini under my direction (rebasing onto
+tmp.perf-tools-next, resolving conflicts, addressing review feedback,
+updating tests, and drafting this cover letter).  I reviewed all changes
+and ran the builds and tests above.
+
+Thanks,
+Namhyung
+
+
+Namhyung Kim (29):
+  perf dso: Add lockless fast path in dso__find_binary_type()
+  perf intel-pt: Defer auxtrace cache allocation until cache add
+  perf dso: Save errno before pr_debug() in do_open()
+  perf dso: Use rw_semaphore for dso_data locking
+  perf dso: Add dso__data_status() helper
+  perf auxtrace: Use dso__data_size() in addr_filter__entire_dso()
+  perf dso: Make dso__data_file_size() static
+  perf dso: Add dso__data_set_file_size() helper
+  perf dso: Add dso__data_is_open() helper
+  perf dso: Pass binary type to internal dso data helpers
+  perf dso: Track DSO data status per binary type using bitmasks
+  perf dso: Maintain separate fd and cache per binary type
+  perf dso: Add read fast path to data_read_write_offset()
+  perf dso: Pass binary type to dso__data_get_fd()
+  perf dso: Pass binary type to dso__data_size()
+  perf dso: Pass binary type to dso__data_read_offset()
+  perf dso: Pass binary type to dso__data_read_addr()
+  perf dso: Pass binary type to dso__data_write_cache_*()
+  perf test: Add tests for multiple binary types in DSO data cache
+  perf dso: Reuse resolved binary_type in unwind and intel-pt
+  perf dso: Allow standalone DSOs in dso__list_add()
+  perf dso: Do not mark permanent error on EMFILE
+  perf dso: Order dso__lock() before dso__data_open_lock
+  perf dso: Add locked variants of dso__data_size() and
+    dso__data_read_offset()
+  perf dso: Preserve file size on LRU fd eviction
+  perf test: Lower RLIMIT_NOFILE before first lookup in lazy open_failed
+    test
+  perf symbols: Use dso data cache in dso__load_symbol_names()
+  perf dso: Free symtab data cache in dso__named_symbols()
+  perf test: Add lazy symbol DSO data cache test
+
+ tools/perf/builtin-script.c        |   6 +-
+ tools/perf/tests/code-reading.c    |   1 +
+ tools/perf/tests/dso-data.c        | 477 +++++++++++++-
+ tools/perf/tests/namespaces.c      |   3 +-
+ tools/perf/tests/symbol-lazy.c     | 156 ++++-
+ tools/perf/util/auxtrace.c         |   6 +-
+ tools/perf/util/cs-etm.c           |   5 +-
+ tools/perf/util/disasm.c           |   7 +-
+ tools/perf/util/dlfilter.c         |   4 +-
+ tools/perf/util/dso.c              | 955 ++++++++++++++++++++---------
+ tools/perf/util/dso.h              |  68 +-
+ tools/perf/util/intel-pt.c         |  40 +-
+ tools/perf/util/machine.c          |   6 +-
+ tools/perf/util/symbol-elf.c       | 125 ++--
+ tools/perf/util/symbol.c           |   1 +
+ tools/perf/util/thread.c           |   7 +-
+ tools/perf/util/unwind-libdw.c     |   4 +-
+ tools/perf/util/unwind-libunwind.c |  30 +-
+ 18 files changed, 1485 insertions(+), 416 deletions(-)
+
 -- 
-2.53.0
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
