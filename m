@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443516;
-	b=lPHGSlp+jkZLVcCvPcMWoETLfwovguoK36oF2REjB8ezao8T/JhBvpkk1zwQbKZDMn/s
-	 pojAyDtXX/KND1K4WRiFA9JlnUaKZFfV4P+sV9sYlTS+APzKNdOAN1Plp0BlXySHt4BmS
-	 WibHsLCv/x/oA5kEwSIRp0PPRzb3KCKgWBI6N9KzPff6FRR1S9tm2fnIgzCC79vY6F1wh
-	 Inrrl/UWs/hBCZx6ZeXLFnPZx0ah6FVmklgGYcf8KqrSa6xAQW1hE/Hv3n59X6p7gpdNR
-	 XDPc68Q3y85Ugmr54TtefS74HMkZtZJwaohe+XF2PX/PC4SBK/njyZV9Rb9EJIhuG+A==
+	t=1797443518;
+	b=gAFKK9ndBMSU+X3ifXT7yNOKNNIbqAUi6/DhlXFK+1b5CDKWXr+NJazM1fBGHRCvhU4G
+	 43Wb5wgvb6NVZ8BiPImLEdTPIj2bipjcB8cLVt7lt/fJzAokteiHWPaYb7JqCmxuzJc2w
+	 TiLGrmLyt32etGH5ycEfSWcFbNGg/+okKTlfNEra+HCwWaOIQgLyga8ACo2IKa40vrv6z
+	 14TpVm0UNVvQnCLOG3ACgJsJ7p3sOnPq3n6nO+iAv+WrNsUN6UWUxSLFf0MyGi5DQ8Khb
+	 n3PAoizZZozL2f3H5q6Qgwykitaxidra06uGHRtAEkxkzDI9ldjp+4VlvBxxwk5oYJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443518;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=X5nplSEg2UYKhgNB5hM44dQT32DhsXJwkf3UXIhpOwU=;
-	b=K/5xWDnUxpw10yahP6INvwMRpDYpwi59KPkVRWSIB+jyKr7AAtB42fzWRiY1F4dOoVus
-	 IY5/FsmE9JhHXyeBOluvCy0DvdxI+qf63LhAKOsjllRvIGqBx1lvgsnU1GQEKvCHixysB
-	 O2Jxslu67KU5WGdDOHhgjWx94yzGMUmFPhrGEDgo4Zm8aJkH5XC4zDl6OfTKTyQIwF7XW
-	 awz9Y/7S1GO2wyyjDhr7i6Oa+CTMVzzt7oUiY+i5h+ttY+Toa1ZBpXZMtvbM8O5camy7C
-	 dgprayuCAFgmOgps0GU2chqfwtbIdjUnsiabQ5J40/KpWsQxk3G8cUHydYPQ8b9Uyyg==
+	bh=mbTPA4U1PNFK6dr5FJ+CVLA+eRMBnTLlvVXf5V2HdEA=;
+	b=Ve6PzWWL2wFBn2BK1du0w7jlb6oLs8DBXy/XQ9GMASX9762octTh8dyQYPuxTbcz/plr
+	 HWFYDfR5pP7RK4f4qISmJ8sqb8rg9vTFo8r/FY+mx+3Sm0UNkHBfhwd2rgRrsvvZ4UKXS
+	 wOmYZ+6AvXo+FVuHo6EQ+9UYNwkUSXGrC2KS+K8tkaHb5aASQW4vjQwWQCb2Ux5xVEtQM
+	 W7Lw7afqRVzZ6c4vnkszAUc2mA8R7L+j3l1sgGAtVi1GujYDNlj0AAAgptSqMsbLte6Al
+	 v9ypyZ+Miq1QTeqLacP32zzxfdmmara8XKjxFs/CEOq5Wp85KfGp8TM5cDx59YADdkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNG3nI+E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NFto/ewx";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B51606A680;
-	Wed, 16 Dec 2026 17:51:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BEE4606B8E1;
+	Wed, 16 Dec 2026 17:51:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNG3nI+E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 100461F0156D;
-	Wed, 16 Dec 2026 17:51:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFto/ewx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B7071F01565;
+	Wed, 16 Dec 2026 17:51:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797443516;
-	bh=X5nplSEg2UYKhgNB5hM44dQT32DhsXJwkf3UXIhpOwU=;
+	s=k20260515; t=1797443517;
+	bh=mbTPA4U1PNFK6dr5FJ+CVLA+eRMBnTLlvVXf5V2HdEA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XNG3nI+EZCYggc5vM3TTVzJ/T4TMH0FSK8TEynp6BrQTDvqwOEEEbc5eGOwSQusfU
-	 Ni+AMPeBMgB9UxIVYknuCVg7EAVhOx/D1nVj6TtcrB7kx9955Ul+ZYFNu00CwhfPn2
-	 xforyL2NvcyJ/LnXID9MmPToqoYeGO6CfOZPZIzu/MS+t8H3ivXMBsHBKMLf6KY+6y
-	 AnQo4W+A2Eq4VH18yrUFENXMw6ObTV+AY7t6u8zkcMUWoOT97Zw4MBA2BLoKF4xxoT
-	 yv/QLe3OV/+gG40EuuNvjlotR5eu7UkrcEIcYZS5cmTcZoTKgKF3NpvtQugcf3Y6Yv
-	 C257qBZedz6uQ==
+	b=NFto/ewxBunZkLKVg3I0meGVM8a/51Xn8ZPVktj98bP4LUO92PV3BwMJSnbQ0QBoC
+	 BfGSBJM+xdl8YjTJA4kV5jYhjUL0y7y+g6HrWI1byGcS0U0yGluv2vKMmk5wTH3TLa
+	 CW76g1ZKbBQUFIuqn5fsbm0lS4zmbQa9+W5AGyo85JcD8z2Hr4uH+deqWsxc77P7/W
+	 S2e+20igppo6dAktZTUTQ3CeiK0snTjCa0rY3FQJU9UgpafVl2YbBIWEn6lHVZCMmf
+	 5/4/A3JgX0P97SnOJNHmLzOUbRlaDqzpdZb8jCOXkhBqYU9dTIxxJd/MY3CdIDEDkI
+	 jxuk+Cyh4KglQ==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v6 26/29] perf test: Lower RLIMIT_NOFILE before first lookup in lazy open_failed test
-Date: Wed, 16 Dec 2026 09:51:37 -0800
-Message-ID: <20261216175141.1175133-27-namhyung@kernel.org>
+Subject: [PATCH v6 29/29] perf test: Add lazy symbol DSO data cache test
+Date: Wed, 16 Dec 2026 09:51:40 -0800
+Message-ID: <20261216175141.1175133-30-namhyung@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 In-Reply-To: <20261216175141.1175133-1-namhyung@kernel.org>
 References: <20261216175141.1175133-1-namhyung@kernel.org>
@@ -67,89 +67,145 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Lower RLIMIT_NOFILE before the first lazy symbol lookup in
-test__symbol_lazy_open_failed(), so the failure is exercised cleanly
-even when subsequent lookups keep the DSO data fd and page cached.
+Add test__symbol_lazy_cache() to verify that lazy symbol loading caches
+the symtab_type fd, reopens it cleanly after dso__data_close(), serves
+cached pages even after truncating the backing file, and frees the
+symtab_type page cache (while keeping the fd open) when
+dso__named_symbols() runs.
 
+Reviewed-by: Alireza Haghdoost <haghdoost@uber.com>
 Tested-by: Alireza Haghdoost <haghdoost@uber.com>
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
 ---
- tools/perf/tests/symbol-lazy.c | 48 +++++++++++++++++++++++++++++-----
- 1 file changed, 41 insertions(+), 7 deletions(-)
+ tools/perf/tests/symbol-lazy.c | 108 +++++++++++++++++++++++++++++++++
+ 1 file changed, 108 insertions(+)
 
 diff --git a/tools/perf/tests/symbol-lazy.c b/tools/perf/tests/symbol-lazy.c
-index 0e182838948b98e9..820b455a6703cb83 100644
+index 820b455a6703cb83..1aa59d299f26b58d 100644
 --- a/tools/perf/tests/symbol-lazy.c
 +++ b/tools/perf/tests/symbol-lazy.c
-@@ -300,8 +300,7 @@ static int test__symbol_lazy_open_failed(struct test_suite *test __maybe_unused,
- 	symbol_conf.lazy_load_symbols = true;
- 	if (lazy_fixture__init(&f, len, ARRAY_SIZE(len)))
- 		goto out;
--	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START);
--	if (!lazy_symbol_ok(sym, &f, 0) || getrlimit(RLIMIT_NOFILE, &saved_limit))
-+	if (getrlimit(RLIMIT_NOFILE, &saved_limit))
- 		goto out_exit;
- 	/* Lower the limit to the lowest free file descriptor, so open() fails. */
- 	fd = open("/dev/null", O_RDONLY);
-@@ -312,18 +311,53 @@ static int test__symbol_lazy_open_failed(struct test_suite *test __maybe_unused,
- 	limit.rlim_cur = fd;
- 	if (setrlimit(RLIMIT_NOFILE, &limit))
- 		goto out_exit;
--	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START + LAZY_SYM_SIZE);
-+	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START);
- 	if (setrlimit(RLIMIT_NOFILE, &saved_limit))
- 		goto out_exit;
- 	if (sym) {
--		pr_debug("name 1 read while no file could be opened: %s\n", sym->name);
-+		pr_debug("name 0 read while no file could be opened: %s\n", sym->name);
+@@ -736,6 +736,113 @@ static int test__symbol_lazy_bulk_read(struct test_suite *test __maybe_unused,
+ 	return ret;
+ }
+ 
++/*
++ * Verify lazy symbol name loading uses the DSO data cache (keeping the fd open
++ * for symtab_type, reopening after dso__data_close(), serving cached pages
++ * after truncating the backing file, and freeing the symtab_type page cache
++ * when dso__named_symbols() runs).
++ */
++static int test__symbol_lazy_cache(struct test_suite *test __maybe_unused,
++				   int subtest __maybe_unused)
++{
++	static const size_t len[] = { 10, 20, 30 };
++	bool saved_lazy = symbol_conf.lazy_load_symbols;
++	enum dso_binary_type type;
++	struct lazy_fixture f;
++	struct symbol *sym;
++	u64 off;
++	u8 byte;
++	int ret = TEST_FAIL;
++
++	symbol_conf.lazy_load_symbols = true;
++	if (lazy_fixture__init(&f, len, ARRAY_SIZE(len)))
++		goto out;
++
++	type = dso__symtab_type(f.dso);
++	if (dso__data_is_open(f.dso, type)) {
++		pr_debug("symtab fd should not be open before lookup\n");
 +		goto out_exit;
 +	}
++
++	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START);
++	if (!lazy_symbol_ok(sym, &f, 0)) {
++		pr_debug("lookup of name 0 failed\n");
++		goto out_exit;
++	}
++
++	if (!dso__data_is_open(f.dso, type)) {
++		pr_debug("symtab fd should be cached open after lookup\n");
++		goto out_exit;
++	}
++
++	if (dso__data_is_open(f.dso, DSO_BINARY_TYPE__FEDORA_DEBUGINFO)) {
++		pr_debug("unrelated binary type should not be open\n");
++		goto out_exit;
++	}
++
++	/*
++	 * Close the cached fd and verify a subsequent lookup reopens it and
++	 * resolves name 1.
++	 */
++	dso__data_close(f.dso);
++	if (dso__data_is_open(f.dso, type)) {
++		pr_debug("symtab fd should be closed after dso__data_close\n");
++		goto out_exit;
++	}
++
 +	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START + LAZY_SYM_SIZE);
 +	if (!lazy_symbol_ok(sym, &f, 1)) {
-+		pr_debug("name 1 not read after the file could be opened again\n");
- 		goto out_exit;
- 	}
- 	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START + 2 * LAZY_SYM_SIZE);
--	if (lazy_symbol_ok(sym, &f, 2))
--		ret = TEST_OK;
--	else
++		pr_debug("lookup of name 1 failed after dso__data_close\n");
++		goto out_exit;
++	}
++	if (!dso__data_is_open(f.dso, type)) {
++		pr_debug("symtab fd should be open again after lookup\n");
++		goto out_exit;
++	}
++
++	/* Name 2 is in the same cached page and resolves even after truncate. */
++	sym = symbols__find(dso__symbols(f.dso), LAZY_SYM_START + 2 * LAZY_SYM_SIZE);
++	if (!sym || !symbol__needs_lazy_name(sym)) {
++		pr_debug("name 2 should still be lazy\n");
++		goto out_exit;
++	}
++	off = sym->name_off;
++	if (truncate(f.path, 0) < 0) {
++		pr_debug("truncate failed\n");
++		goto out_exit;
++	}
++	sym = dso__find_symbol_nocache(f.dso, LAZY_SYM_START + 2 * LAZY_SYM_SIZE);
 +	if (!lazy_symbol_ok(sym, &f, 2)) {
- 		pr_debug("name 2 not read after the file could be opened again\n");
++		pr_debug("lookup of cached name 2 failed\n");
 +		goto out_exit;
 +	}
 +
-+	/* Bounded -EMFILE retries should fall back to DSO_DATA_STATUS_ERROR. */
-+	dso__data_close(f.dso);
-+	fd = open("/dev/null", O_RDONLY);
-+	if (fd < 0)
++	/*
++	 * Before dso__named_symbols(), the cached page still serves @off even
++	 * though the backing file is truncated.  Afterwards the page cache for
++	 * symtab_type is freed (leaving the fd open), so reading @off hits EOF.
++	 */
++	if (dso__data_read_offset(f.dso, /*machine=*/NULL, type, off, &byte, 1) != 1) {
++		pr_debug("cached page should still serve offset before named_symbols\n");
 +		goto out_exit;
-+	close(fd);
-+	limit.rlim_cur = fd;
-+	if (setrlimit(RLIMIT_NOFILE, &limit))
-+		goto out_exit;
-+	for (int i = 0; i < 4; i++) {
-+		enum dso_binary_type type = dso__symtab_type(f.dso);
-+		enum dso_data_status want = i < 3 ? DSO_DATA_STATUS_UNKNOWN :
-+						    DSO_DATA_STATUS_ERROR;
-+
-+		if (dso__data_size(f.dso, /*machine=*/NULL, type) >= 0) {
-+			setrlimit(RLIMIT_NOFILE, &saved_limit);
-+			pr_debug("dso__data_size unexpectedly succeeded under -EMFILE\n");
-+			goto out_exit;
-+		}
-+		if (dso__data_status(f.dso, type) != want) {
-+			setrlimit(RLIMIT_NOFILE, &saved_limit);
-+			pr_debug("unexpected status %d on -EMFILE attempt %d\n",
-+				 dso__data_status(f.dso, type), i);
-+			goto out_exit;
-+		}
 +	}
-+	if (setrlimit(RLIMIT_NOFILE, &saved_limit))
++	dso__named_symbols(f.dso);
++	if (!dso__data_is_open(f.dso, type)) {
++		pr_debug("symtab fd should remain open after dso__named_symbols\n");
 +		goto out_exit;
++	}
++	if (dso__data_read_offset(f.dso, /*machine=*/NULL, type, off, &byte, 1) != 0) {
++		pr_debug("symtab page cache should be freed after dso__named_symbols\n");
++		goto out_exit;
++	}
 +	ret = TEST_OK;
- out_exit:
- 	lazy_fixture__exit(&f);
- out:
++out_exit:
++	lazy_fixture__exit(&f);
++out:
++	symbol_conf.lazy_load_symbols = saved_lazy;
++	return ret;
++}
++
+ #endif
+ 
+ static struct test_case tests__symbol_lazy[] = {
+@@ -746,6 +853,7 @@ static struct test_case tests__symbol_lazy[] = {
+ 	TEST_CASE("Lazy and eager symbol parity", symbol_lazy_parity),
+ 	TEST_CASE("Lazy symbol names after a failed open", symbol_lazy_open_failed),
+ 	TEST_CASE("Lazy symbol bulk read", symbol_lazy_bulk_read),
++	TEST_CASE("Lazy symbol names use DSO data cache", symbol_lazy_cache),
+ #endif
+ 	{ .name = NULL, }
+ };
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
