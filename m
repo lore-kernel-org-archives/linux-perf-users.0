@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385647;
-	b=CEvhqfIKbRbfCeXif5wXJhPmmR+Ne/k38+OFRT5aHubTIVmo5Ypvxo36FxlcqL5W3gB1
-	 OWgOJYPCy+uSlxNZjk20O8Aztmv0Lgwie84tfxpUOCf2uHwAnTvwA0fhevGvF+Z9W1t92
-	 Ryy9+yOBfWtDsWvgmWfLjQrvqke1oeotAnfk2hiYvHjvFRN6Sh3QSz+moiD2wrQd2G67W
-	 01dZuXRDRvUvddowEvRn40kOmW9syU4uU2XfpVp92VhAj92l5bnzmAcmWmjvLg9yd9NAx
-	 CIqMTdBpOzfO+a+lnAhLJQT21fBKLVQ1df4EDMyejEuF+VlzKC7NPPb/Q9dpVAEGG8A==
+	t=1797385651;
+	b=guYUvl2sLEQDTUKCNC/aFsC3KuUgwmQlrCWDeWU6UOIJ26rhma7By1yH+ZJQAkZd79ji
+	 dNLYDdnaWRO7x0eFGiExkxjUkLg1uR/koeOyZ5MpU0X0vj7AKGQk9kzwu2DaIMT6Tg/gK
+	 J20yYo/VAI1/dOY1uHPJfp/Ou/aoBV+6sLKxYtNsyMq8ujRifT+KEF2/XZjbWYAQ6REZ5
+	 6wDn8Tv7iFvpUCSXjm7vrei3tBj2OkjUx7Sn1rhsCraY3bNlymB+cTGvNH41itwYMqiAg
+	 0BsQkUWCH3Y16oppHWWbRVcrSPF0Fgk2YKYw//cYMkvJUyq7/uUOK+Nf3OSVUurHAJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385647;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385651;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ht2XfHr9okIk9Tchreti2i+8v1q73epl7yvl0Xe5w74=;
-	b=0s8ZtUKetAg3DYeJliByYiOjE/KgiaTx2aCE6VWiPEqKr+4GIwh3yFoyzh9CFNQKheJ4
-	 IiOlM/xvJ+aSHbZV7qImcxHrpHMLM0tpmp61J/oOxwbudEEl+97kqhwRwIBGlOGam+OuJ
-	 yPxJOzqFq9HX/4RO5hgdMX22YWQcVvhRA96gAI6WViXPmYliR6u4Xxy5pJe9nfmWWu4VG
-	 76zyvBkcD5VilF2Xlo2F2YLL5z22D1q5TrtDivsyjrHbQ0amVr6p2DPpZZea7k4xAuyWZ
-	 mA+hAOFHOZPLXWN4q6sA1nG+InoJm73Nn7s7IU6ms5Xo7zi+9RTVN2CjUigOHHAO8JA==
+	bh=MPO1Oop+fvQ77MqwYN7q0h4jwrY6zoC8iwuk8mpNDfE=;
+	b=zIVmEW5392ZAq/NuhZ44np8lp55mesOo94eC4zPK6s2MKtFOOnyyTqaQEHTEFMFzIKOi
+	 eyheC+LXDhEP9lShRVArcKPL/G4k639Abq8jRRuTg4WlA/zmbNtUbXeWsQugfAY9KEAV6
+	 eACpSVUIZ32Jb44t9/PhLybarzO0Jdu9jyfJzn3Cwoz/c+IkHjQS6/ejnvD3mYGIGEHEM
+	 S6nxYkhGaA33tqBGVZMA768SQi35FG26gGjNBTCtXWkPYVuWQxnpGQeZltabXzectaZFd
+	 J/TjD75TGB94iaT9yd4mCu7CYvG1Bkczf43c2iW8TzpMKfX6/3irgkCNdiN5Ksumabg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JP5PGPzV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqoLQHrX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65EF9606A31D
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 01:47:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9065606A31D
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 01:47:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JP5PGPzV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 349F71F01562;
-	Wed, 16 Dec 2026 01:47:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqoLQHrX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8605F1F00936;
+	Wed, 16 Dec 2026 01:47:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797385647;
-	bh=ht2XfHr9okIk9Tchreti2i+8v1q73epl7yvl0Xe5w74=;
+	s=k20260515; t=1797385651;
+	bh=MPO1Oop+fvQ77MqwYN7q0h4jwrY6zoC8iwuk8mpNDfE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JP5PGPzV7iVeaWRTDlQUmduUPfB9iS6Q6XUN2cqQBe30GJy+CftD80FdwgNiG90m2
-	 E5htFdH6oQLIVO17MPreBrfVsR/wRy80GvJx2w9uUxB7cvF30+HbDRRYTHvMI6uYeF
-	 uV3t+YdA+TCyfAkFFj/LVkcjQhsV/Lb0YbHyB3taJoLzr02Hg3OCx1CcB19U/A3Q9i
-	 P3ldVW+nVAVt9KijWThC6dvOv7WdhBFelTTaGVtE8gAlzGjooZ7zCDDHKzJgnRYNxf
-	 dwqaWk6DQs0e1fqhN27ciPRiRfhEdIZ29L+uZH2Am3+MmLIDEtCH1156letT3STpfz
-	 bddM6YFXkyYGw==
+	b=hqoLQHrXjZyGJwwkjHlELIxhqR0sgwkzCqtY2rvsak5+/ETRSxnDKIJey+09qa+TG
+	 1C2KXllaEBR82gMCNk8BjN9MJ5SdLUzxd/EiTmbI/ngJShVaopmfCpKNL30wiNOuiw
+	 S3+CchaKVYcs3A/78OTzl/QRUgMggaGbEiTqgDzXvA85JcHOR5o3/63qhGydCC33mR
+	 gM4txb1jqNm1kw9v1crPeqWgGdhNphvDUrx3lTbywcIKwXfRl/m6w18162Gk7NJynp
+	 NTu6cK7SC8vjZMBP2ZDE7CLWGggmlUVfToeXAc1U55xCeV4tvpvNwWfWsz9VC7hZQW
+	 b4Vq743beXCUA==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
 To: Namhyung Kim <namhyung@kernel.org>,
 	linux-perf-users@vger.kernel.org
@@ -52,9 +52,9 @@ Cc: Ingo Molnar <mingo@kernel.org>,
 	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Leo Yan <leo.yan@linux.dev>,
 	Thomas Richter <tmricht@linux.ibm.com>
-Subject: [PATCH v4 4/6] perf annotate-data: Free the whole browser entry tree on teardown
-Date: Tue, 15 Dec 2026 22:46:53 -0300
-Message-ID: <20261216014655.26066-5-acme@kernel.org>
+Subject: [PATCH v4 5/6] perf tests: Clean up the data type profiling files on the early skips
+Date: Tue, 15 Dec 2026 22:46:54 -0300
+Message-ID: <20261216014655.26066-6-acme@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261216014655.26066-1-acme@kernel.org>
 References: <20261216014655.26066-1-acme@kernel.org>
@@ -71,73 +71,46 @@ Content-Transfer-Encoding: 8bit
 
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-annotated_data_browser__delete_entries() only walked the top-level
-entries, so every entry add_child_entries() allocated below the first
-level -- one per nested member, plus the closing-bracket entries, each
-with its hists array -- leaked on teardown.
+data_type_profiling.sh created perfdata/perfout with mktemp before the
+two 'exit 2' skip guards, so every skip on a PMU that can't record
+memory events leaked both files in /tmp.
 
-The browser is opened per hist entry, so a long session over many types
-added up. Make the teardown recursive; entry->data points into the
-annotated_member tree owned by the annotated_data_type and is not freed
-here.
+Move the mktemps below the guards: skips happen before any file exists,
+and the existing EXIT trap still reports unexpected exits the way it
+always did.
 
-The get_member_overhead() error path freed the entry without freeing its
-hists; free both there too.
-
-For a flat three-member struct the old teardown freed only the self
-entry, leaking the 3 member entries, the closing-bracket entry and the 3
-member hists arrays on every browser open.
-
-Fixes: 05fc5b7de395c82a ("perf annotate-data: Support folding in TUI browser")
-Fixes: 2b08f219d592d5b3 ("perf annotate-data: Support event group display in TUI")
+Fixes: eb27e1c885ea75c1 ("perf test: Skip perf data type profiling tests for s390")
 Cc: Ian Rogers <irogers@google.com>
 Cc: Namhyung Kim <namhyung@kernel.org>
+Cc: Thomas Richter <tmricht@linux.ibm.com>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 ---
- tools/perf/ui/browsers/annotate-data.c | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ tools/perf/tests/shell/data_type_profiling.sh | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/tools/perf/ui/browsers/annotate-data.c b/tools/perf/ui/browsers/annotate-data.c
-index fe4eb8c9b3734bbc..c1d2a5dcc76e2c1c 100644
---- a/tools/perf/ui/browsers/annotate-data.c
-+++ b/tools/perf/ui/browsers/annotate-data.c
-@@ -102,6 +102,7 @@ static int add_child_entries(struct annotated_data_browser *browser,
- 	entry->parent = parent;
- 	entry->indent = indent;
- 	if (get_member_overhead(adt, entry, evsel) < 0) {
-+		zfree(&entry->hists);
- 		free(entry);
- 		return -1;
- 	}
-@@ -171,14 +172,26 @@ static int annotated_data_browser__collect_entries(struct annotated_data_browser
- 	return 0;
- }
+diff --git a/tools/perf/tests/shell/data_type_profiling.sh b/tools/perf/tests/shell/data_type_profiling.sh
+index 57203e0e5f857540..82ce5bf20cf16451 100755
+--- a/tools/perf/tests/shell/data_type_profiling.sh
++++ b/tools/perf/tests/shell/data_type_profiling.sh
+@@ -12,8 +12,6 @@ testtypes=("# data-type: struct Buf" "# data-type: struct buf" "# data-type: str
+ testprogs=("perf test -w code_with_type" "perf test -w datasym" "perf test -w false_sharing")
  
-+static void browser_entry__delete(struct browser_entry *entry)
-+{
-+	struct browser_entry *pos, *tmp;
+ err=0
+-perfdata=$(mktemp /tmp/__perf_test.perf.data.XXXXX)
+-perfout=$(mktemp /tmp/__perf_test.perf.out.XXXXX)
+ 
+ # Check for support of perf mem before trap handler
+ perf mem record -o /dev/null -- true  2>&1 | \
+@@ -28,6 +26,9 @@ then
+   exit 2
+ fi
+ 
++perfdata=$(mktemp /tmp/__perf_test.perf.data.XXXXX)
++perfout=$(mktemp /tmp/__perf_test.perf.out.XXXXX)
 +
-+	list_for_each_entry_safe(pos, tmp, &entry->children, node) {
-+		list_del_init(&pos->node);
-+		browser_entry__delete(pos);
-+	}
-+	/* entry->data points into the annotated_member tree, not owned here. */
-+	zfree(&entry->hists);
-+	free(entry);
-+}
-+
- static void annotated_data_browser__delete_entries(struct annotated_data_browser *browser)
- {
- 	struct browser_entry *pos, *tmp;
- 
- 	list_for_each_entry_safe(pos, tmp, &browser->entries, node) {
- 		list_del_init(&pos->node);
--		zfree(&pos->hists);
--		free(pos);
-+		browser_entry__delete(pos);
- 	}
- }
- 
+ cleanup() {
+   rm -rf "${perfdata}" "${perfout}"
+   rm -rf "${perfdata}".old
 -- 
 2.56.1
 
