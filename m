@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407134;
-	b=u/A3NI4FDvDtOJuOX4/FgBnDXWk5iC5yqZOmZ6PAnuWLMB6jOZpLiyhC4hHAGgFnYlW8
-	 wUwt4+0DoE0Lt+huFL/29ZNJ+Q9WfXe2Hdb8EmWYf+lsMgoMj24Bmtr/EX5Mhqf3KBkiQ
-	 +oCvQ+Fka25vpZDlp1r5C8X/fIrEbazIvRMZqj2aJVbtdhQeChGaxH13aaXkgMUH+94zo
-	 qkFMd+WB2a8tAAlrfbMKWAB2R9EvEQ4Fhp6q2gduxmkz8jYoXPFhgW5+nosFjg8scK5j/
-	 3A3lxI/hTvs31wa0bzLcLLgao25QUebJmiR7K678LxGV0hZwcMz2pn2sBiZzKLLQVeg==
+	t=1797407135;
+	b=C4BXe5nr4asDNlU9eLJ1V0JHBZ4X+V6ABJC25RBOW/qNDEKIhShZ++ElbFPXhCiu6SuI
+	 10h3oSxXoIMNOy4iXyqogqMxCWbeZfFL79UEGY2VabQW6LmyUFkLMzf7hFCwM67/bVxkN
+	 BlvlUyar501ceS8c1RFl8ALM8S76PCg9o8CzBdufUvnZZvrNSMNQQPUnXNskQes9rUS7i
+	 nElBdzT2YJwzKgkpDwje22euyn3ztpoo2QuKm5T8oeMY7+0ny+TPABEetS0C8MNk9BZAU
+	 Iyzyrnjy5DWJU1Axi41TCZqwsf1RYz7r7KSxaugG7bplHSuo5Ntm/7FEH9ewwW5coUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407134;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407135;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=QmKd33xFP4+91zCjonKkOF806XS6EJE1/18uvudgj2A=;
-	b=HxURI+F55HzNu6iUiWJWxZJY6MqqI/QDcfYY/QzSwT2nh5N9TWaah/Nf16mS6g5TFlXk
-	 CGKmvz+ip+dAjXK6tuPlAF69fTlBiU5vLCbB6Y6dPE7Kq0AtKwlBtma1GOKZ1XarJMeBf
-	 JxLaEe1Ngv/Ba3X1Utfoq76AVTnqumktk4Y2p5SS9marO9k+DtudyrDH4MnwXWHNnwHb4
-	 ci/RWim/vSuO9ZitRYg0ZgxV/3knwboE8JWhN47p3tUeRXBHhqsoRqfsaHZ9PJa8GSqsi
-	 0tnLz5DimGXQuYUAkChtNjuo8k0p9CMIZ3E4CeK6ekHW5N24YFcsg2dxqWUk9HEaLlA==
+	bh=Pfn61o/izZeH4zDTNE/ppkOGC/FdWdo752Trg0jOzkY=;
+	b=qiqY4+ssgStcAgt8iKZVRe0/e4ldZfvkDLqcArthPDt385S00VpAAeVGR+r1BxuKgI9Y
+	 vtv9SS3yt/8Kwobkdog7mEyLM0D+QMzmHCpva3v/dUL1VPCggQ72Ki/JctNZ1Dih5rWIL
+	 4rAGwLqwTcc/pzdZKbcuRLwU8+vPHWgBWKIpNNCxejDEtfapQ/ruZjIfve9+3qUd0SUa1
+	 kF5jPiQLrE7s6zzIcPjvn3vx1cZZIyRbqw0RtBmgumtC/kz3+D5wJAtouuBApG5RZXCbQ
+	 gcgni825UqzKg/uznV2KMRFVul0wveprPkDT7naB3VkhQWtPdfmYiPyTlrqxAAWzQlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HGIfrUhR;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QZIgvxsj;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7604A606A33D
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 07:45:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7604A606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52EC4606A331
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 07:45:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52EC4606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HGIfrUhR
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-382af5cfc58so4016558eec.0
-        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 23:45:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QZIgvxsj
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38a3b2cd6aaso4276671eec.1
+        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 23:45:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797407132; x=1798011932; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797407134; x=1798011934; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QmKd33xFP4+91zCjonKkOF806XS6EJE1/18uvudgj2A=;
-        b=HGIfrUhRUCAAd+FfO+TvSCJwgw3KLO5fEkG50yQ17cmFnZBU+fR4hMYlYZPzqYmJ6Z
-         95yh90fJGIdW5Az84NyhAT6GD3dOXw8f5NZbGCKvcHVSKMRsPv6qWCwrDRxeAQWX3CAE
-         OoALQ0F5JK3kJwRH0y3msEVf8Q7WXSM54aKvo6M+OMIV0egA3dQwPmF2MymmcDF1BxC9
-         IuBcs/WyC/YP1JtQEIS5enEw2rSh4AynWcR6O9ttnpLIU9ZM/YSre9qjkmhwvgplf9Nr
-         1z1+Q6gSrGVPqm/J8lNbf26JpLTl/gwZFp+wAgXGM7TOrUQABvkrE7k4y/UgMaocyhau
-         MhIA==
+        bh=Pfn61o/izZeH4zDTNE/ppkOGC/FdWdo752Trg0jOzkY=;
+        b=QZIgvxsjkh7lnoDFU/uTvDgDAhZJP7hCB0MA1D0Qpp8aUAqMFhX5OIWk0ndf+z180U
+         N1UZOhTNh840lXmWJ0kFBgdm+P3UVYifGFPb1vnM4UyAmUi0eiJhopf/hJsxPU/P+d0F
+         7ecVXIvTZemDyB6NbjBUFlsuzfESNCo7SNp3+wtNy32vmsolpvPbsd6tKHB7mjupT0LU
+         nO9mUNulvI3J+8DCFyLLETVPSalaQlpcTwNulyVtYVusaqJ24fmBAG0KudTVBMPylyRv
+         Yn7U0DJndH7XvRrfzn/boM+W+pOtL/meHlJXrkzBsuorUcuMyIeIUIs5xMQpAVbzInI6
+         C0cA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797407132; x=1798011932;
+        d=1e100.net; s=20260707; t=1797407134; x=1798011934;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QmKd33xFP4+91zCjonKkOF806XS6EJE1/18uvudgj2A=;
-        b=FzUWyZT5bWtIaqfVvKWM8TezQf6XhFo70ZYZuqtUJ0f6rNLqWzZuBBZBY+yTfLulxe
-         Mf11IP/0jxWYcBJsmpel1oSsLmhKQghuHwX+lV2nvNs/P13V+HP9xy/5JjBMLrgkSR5v
-         8Oi//D7o0TiAsvKsiEsX3PgQ50Z9/IY1qnuvJ5DUVsoZLkGOdTCSGCGJYGDqTo+LjS7C
-         eKScat4cRGMt47mzL9EqFcrWTdHmu4oYjNniH2P/A5ftGX/oPM7kwxHTCpinbFieggxj
-         ibxvVwhIf9wb3paO/QZ3W7fdMg5BXR9vC5F0Ll1bVzMbwYUuyxQdmRPXg5HQQMRJQvgd
-         l0Zg==
-X-Forwarded-Encrypted: i=1; AL+hErH7CGs4uPduq99REBmLvVxHGs5i4mN2bgnbGZbRj8K+FCbXOZMg8NqUFM+fOtNH+ilwEii8LjeP9gOL2ZYSp0+r@vger.kernel.org
-X-Gm-Message-State: AB4q+uFoWSm6TKz64CzZ4X96exUyy2RCZOPnQgvDKw5rdZTRuRw68mFU
-	TQ/NRgPq+Y41afToM2CM10GNrnPrB1wy0vbTrmMNoaErKXdnDWaLherM52GiapPXnOYSYIRt/N8
-	PMCGoWAUnPg==
-X-Received: from dycam4.prod.google.com ([2002:a05:7300:fc04:b0:38a:2499:dc7])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:a189:b0:387:4975:eb1a
- with SMTP id 5a478bee46e88-38a546f2e08mr2899856eec.29.1797407132156; Tue, 15
- Dec 2026 23:45:32 -0800 (PST)
-Date: Tue, 15 Dec 2026 23:44:52 -0800
+        bh=Pfn61o/izZeH4zDTNE/ppkOGC/FdWdo752Trg0jOzkY=;
+        b=PgEB4J/VwjbSzh1Z4QY1Sz5/STw1V4S3zAfy1xD+MRg7A1jBlBbhNgMU/e4fDToaHQ
+         3wtGSX06d/MO1l57xZZ3o8Gno+SQMv5ugTlsBpsF3A23ErbGAoHmXtTDSm/Coh/yhoYk
+         v6zXdic03FHMe3M2Bp4/pA1cyU7PnLnwaQ2j2SjO8KOEwYgxXOezuieVG1N/Y3Wdbqyq
+         l173z7dvHmhW0sEX+68K0c7zhYG5sf7AiXVz85R3fHe7V/zsDcvehV7V1VZP/rPRyfQx
+         yveFlXiULhHr1/lD7a/GOctSkWsOJgzNPTQNYTBgMV1e3adHJz9L2puiAc5uoOsblPP5
+         hN0A==
+X-Forwarded-Encrypted: i=1; AL+hErEQ7bvEx09W1ZeqQM8qe0uLF4APeJeVXtMyKeOqliSb6TYaEqCoP8M2jkN/by81cND2K3Heh3PBvA4k2szctl8w@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUuhIv8YtD+eJ1rGFIzDEzkT+TQeahyWnm6HTsBHDIf6418SH5
+	+5Wi7Id/3rB2dvDZggfA1GxKnPhHHlsVC8c9TvaNNASzOgDVHsazqDLUieHBaM4XD1o/ScK+BF2
+	9Qe+1RjznrA==
+X-Received: from dyvp10.prod.google.com ([2002:a05:693c:884a:b0:38a:51c4:9f12])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:2287:b0:386:8d2:929b
+ with SMTP id 5a478bee46e88-38a5468ba90mr2649157eec.23.1797407134120; Tue, 15
+ Dec 2026 23:45:34 -0800 (PST)
+Date: Tue, 15 Dec 2026 23:44:53 -0800
 In-Reply-To: <20261216074458.971558-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216074458.971558-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216074458.971558-12-irogers@google.com>
-Subject: [PATCH 11/16] perf stat: Gate NMI watchdog hint on counter matching
- aggr id
+Message-ID: <20261216074458.971558-13-irogers@google.com>
+Subject: [PATCH 12/16] perf stat: Check metric constituent events in should_skip_zero_counter()
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -95,192 +94,413 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Factor cpu_map_matches_aggr_id(), evsel_merges_aliases(), and
-evsel_or_alias_matches_aggr_id() out of should_skip_zero_counter() so
-they can be reused in printout() and also cover merged hybrid core
-aliases under --hybrid-merge.
+When a metric combines events scoped to different CPUs or sockets (for
+example via socket= or cpu= modifiers), the metric is attached to a
+single primary display counter in evlist->metric_events. In
+non---metric-only aggregation modes such as --per-socket or --per-core,
+should_skip_zero_counter() previously only checked whether that single
+representative counter (or its merged aliases) matched the queried
+aggr_cpu_id, skipping the counter and suppressing metric output on other
+sockets where constituent events did count.
 
-In printout(), short-circuit on !config->print_free_counters_hint and
-verify that a core counter actually monitors os->id before setting
-config->print_free_counters_hint. This avoids triggering a spurious NMI
-watchdog hint when a zero core counter is displayed for an aggregation
-ID outside its CPU mask (such as for split-CPU metrics).
+Cache a per-evsel bitmap of monitored config->aggr_map indices on
+struct perf_stat_evsel (populated once per aggregation configuration by
+evlist__ensure_aggr_masks() in linear passes, caching CPU-to-bucket
+translations and folding merged uncore and --hybrid-merge wildcard
+aliases via bitmap_or()). This turns per-bucket membership and subset
+checks into O(1) test_bit() and bitmap_subset() operations without
+repeated evlist scans, CPU-map merges, or uncached aggr_get_id() calls
+across buckets and interval ticks.
 
+Extend should_skip_zero_counter() to inspect constituent metric events
+when counter is the primary display counter
+(!counter->metric_leader || counter->metric_leader == counter), while:
+- Preserving existing early-return behavior for tool display counters.
+- Skipping tool and software constituent events.
+- Skipping core/uncore mismatches unless counter is a software counter.
+- Skipping wider-scope constituent events whose monitored aggregation
+  IDs are a superset of counter's via bitmap_subset(), so narrow display
+  counters are not unskipped on unrelated CPUs, cores, or sockets.
+
+Fixes: f60c3f44689a ("perf stat: Use counter cpumask to skip zero values")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/stat-display.c | 127 ++++++++++++++++++++++++---------
- 1 file changed, 92 insertions(+), 35 deletions(-)
+ tools/perf/util/stat-display.c | 230 ++++++++++++++++++++++++++++++++-
+ tools/perf/util/stat.c         |   8 ++
+ tools/perf/util/stat.h         |  32 +++--
+ 3 files changed, 253 insertions(+), 17 deletions(-)
 
 diff --git a/tools/perf/util/stat-display.c b/tools/perf/util/stat-display.c
-index 493ed6c88685..ec2a77dbe444 100644
+index ec2a77dbe444..e7e7b50bedba 100644
 --- a/tools/perf/util/stat-display.c
 +++ b/tools/perf/util/stat-display.c
-@@ -792,6 +792,90 @@ static bool evlist__has_hybrid_pmus(struct evlist *evlist)
- 	return false;
+@@ -1,6 +1,9 @@
+ #include <stdlib.h>
++#include <errno.h>
+ #include <stdio.h>
+ #include <inttypes.h>
++#include <linux/bitmap.h>
++#include <linux/bitops.h>
+ #include <linux/string.h>
+ #include <linux/time64.h>
+ #include <math.h>
+@@ -20,6 +23,7 @@
+ #include <api/fs/fs.h>
+ #include "util.h"
+ #include "iostat.h"
++#include "metricgroup.h"
+ #include "pmu.h"
+ #include "pmus.h"
+ #include "tool_pmu.h"
+@@ -960,10 +964,172 @@ static void printout(struct perf_stat_config *config, struct outstate *os,
+ 	}
  }
  
 +/**
-+ * cpu_map_matches_aggr_id() - Check whether any CPU in @cpus maps to @id.
-+ * @config: Perf stat configuration providing the aggregation callback.
-+ * @cpus: CPU map to inspect.
++ * aggr_map_find_id() - Find the index of @id in @aggr_map.
++ * @aggr_map: Aggregation map to search.
 + * @id: Target aggregation ID.
 + *
-+ * Return: %true if at least one CPU in @cpus maps to @id, %false otherwise.
++ * Return: Index in [0, @aggr_map->nr) if found, or %-1 if absent.
 + */
-+static bool cpu_map_matches_aggr_id(struct perf_stat_config *config,
-+				    const struct perf_cpu_map *cpus,
-+				    const struct aggr_cpu_id *id)
++static int aggr_map_find_id(const struct cpu_aggr_map *aggr_map,
++			    const struct aggr_cpu_id *id)
 +{
-+	struct perf_cpu cpu;
-+	unsigned int idx;
++	int i;
 +
-+	perf_cpu_map__for_each_cpu(cpu, idx, cpus) {
-+		struct aggr_cpu_id own_id = config->aggr_get_id(config, cpu);
-+
-+		if (aggr_cpu_id__equal(id, &own_id))
-+			return true;
++	cpu_aggr_map__for_each_idx(i, aggr_map) {
++		if (aggr_cpu_id__equal(id, &aggr_map->map[i]))
++			return i;
 +	}
-+	return false;
++	return -1;
 +}
 +
 +/**
-+ * evsel_merges_aliases() - Check if @evsel merges wildcard aliases in stat output.
-+ * @config: Perf stat configuration providing aggregation and hybrid-merge settings.
++ * evlist__clear_aggr_masks() - Free all cached per-evsel aggr_map bitmaps.
++ * @evlist: Event list whose cached bitmaps are released.
++ */
++static void evlist__clear_aggr_masks(struct evlist *evlist)
++{
++	struct evsel *evsel;
++
++	evlist__for_each_entry(evlist, evsel) {
++		if (!evsel->stats)
++			continue;
++		bitmap_free(evsel->stats->aggr_mask);
++		evsel->stats->aggr_mask = NULL;
++		evsel->stats->aggr_mask_map = NULL;
++	}
++}
++
++/**
++ * evsel_has_valid_aggr_mask() - Check if @evsel has an up-to-date aggr bitmap.
++ * @config: Perf stat configuration providing current aggregation parameters.
 + * @evsel: Event to inspect.
 + *
-+ * Mirrors evsel__merge_stats() and print_counter_aggrdata(): in aggregated
-+ * modes, non-core events and hybrid core events under --hybrid-merge fold
-+ * wildcard aliases whose @first_wildcard_match points to @evsel.
-+ *
-+ * Return: %true if @evsel merges wildcard aliases, %false otherwise.
++ * Return: %true if @evsel->stats->aggr_mask matches @config's current
++ *         aggregation map, mode, and hybrid-merge setting, %false otherwise.
 + */
-+static bool evsel_merges_aliases(const struct perf_stat_config *config,
-+				 const struct evsel *evsel)
++static bool evsel_has_valid_aggr_mask(const struct perf_stat_config *config,
++				      const struct evsel *evsel)
 +{
-+	if (config->aggr_mode == AGGR_NONE || !evsel->evlist)
-+		return false;
-+	if (!evsel->pmu || !evsel->pmu->is_core)
-+		return true;
-+	return config->hybrid_merge && evsel__is_hybrid(evsel);
++	return evsel->stats && evsel->stats->aggr_mask &&
++	       evsel->stats->aggr_mask_map == config->aggr_map &&
++	       evsel->stats->aggr_mask_mode == config->aggr_mode &&
++	       evsel->stats->aggr_mask_hybrid_merge == config->hybrid_merge;
 +}
 +
 +/**
-+ * evsel_or_alias_matches_aggr_id() - Check if @evsel or a merged alias matches @id.
-+ * @config: Perf stat configuration providing the aggregation mode and callback.
-+ * @evsel: Event to check.
-+ * @id: Target aggregation ID.
++ * evlist__ensure_aggr_masks() - Populate cached per-evsel aggr_map bitmaps.
++ * @config: Perf stat configuration providing @aggr_map and @aggr_get_id.
++ * @evlist: Event list whose per-evsel aggregation bitmaps are populated.
 + *
-+ * In addition to checking @evsel directly, checks any merged uncore or hybrid
-+ * wildcard aliases whose @first_wildcard_match points to @evsel when aggregating.
++ * Builds a bitmap of monitored @config->aggr_map indices for every &struct evsel
++ * in @evlist (folding merged uncore and --hybrid-merge wildcard aliases in a
++ * single linear pass) once per aggregation configuration, caching CPU-to-bucket
++ * lookups so @config->aggr_get_id() is called at most once per unique CPU.
 + *
-+ * Return: %true if @evsel or one of its merged aliases maps to @id,
-+ *         %false otherwise.
++ * Return: %0 on success, %-EINVAL if @evlist or @config lacks an aggregation
++ *         map/callback, or %-ENOMEM if bitmap allocation fails.
 + */
-+static bool evsel_or_alias_matches_aggr_id(struct perf_stat_config *config,
-+					   const struct evsel *evsel,
-+					   const struct aggr_cpu_id *id)
++static int evlist__ensure_aggr_masks(struct perf_stat_config *config,
++				     struct evlist *evlist)
 +{
-+	struct evsel *alias;
++	const struct cpu_aggr_map *aggr_map = config->aggr_map;
++	struct evsel *evsel;
++	int *cpu_to_aggr = NULL;
++	int max_cpu = -1;
++	int nr;
 +
-+	if (cpu_map_matches_aggr_id(config, evsel->core.cpus, id))
-+		return true;
++	if (!evlist || !aggr_map || aggr_map->nr <= 0 || !config->aggr_get_id)
++		return -EINVAL;
 +
-+	if (!evsel_merges_aliases(config, evsel))
-+		return false;
++	nr = aggr_map->nr;
 +
-+	/*
-+	 * A merged uncore or hybrid counter also counts on the CPUs of the
-+	 * other PMU instances merged into it, for example on another socket
-+	 * or core type.
-+	 */
-+	evlist__for_each_entry(evsel->evlist, alias) {
-+		if (alias->first_wildcard_match != evsel)
++	evlist__for_each_entry(evlist, evsel) {
++		if (!evsel->stats)
++			continue;
++		if (!perf_cpu_map__is_empty(evsel->core.cpus)) {
++			int ev_max = perf_cpu_map__max(evsel->core.cpus).cpu;
++
++			if (ev_max > max_cpu)
++				max_cpu = ev_max;
++		}
++		bitmap_free(evsel->stats->aggr_mask);
++		evsel->stats->aggr_mask = bitmap_zalloc(nr);
++		evsel->stats->aggr_mask_map = NULL;
++		if (!evsel->stats->aggr_mask) {
++			evlist__clear_aggr_masks(evlist);
++			return -ENOMEM;
++		}
++	}
++
++	if (max_cpu >= 0 && max_cpu < 65536) {
++		cpu_to_aggr = malloc((size_t)(max_cpu + 1) * sizeof(*cpu_to_aggr));
++		if (cpu_to_aggr) {
++			for (int c = 0; c <= max_cpu; c++)
++				cpu_to_aggr[c] = -2;
++		}
++	}
++
++	evlist__for_each_entry(evlist, evsel) {
++		struct perf_cpu cpu;
++		unsigned int idx;
++
++		if (!evsel->stats || !evsel->stats->aggr_mask ||
++		    perf_cpu_map__is_empty(evsel->core.cpus))
 +			continue;
 +
-+		if (cpu_map_matches_aggr_id(config, alias->core.cpus, id))
-+			return true;
++		perf_cpu_map__for_each_cpu(cpu, idx, evsel->core.cpus) {
++			int aggr_idx;
++
++			if (cpu_to_aggr && cpu.cpu >= 0 && cpu.cpu <= max_cpu) {
++				aggr_idx = cpu_to_aggr[cpu.cpu];
++				if (aggr_idx == -2) {
++					struct aggr_cpu_id own_id =
++						config->aggr_get_id(config, cpu);
++
++					aggr_idx = aggr_map_find_id(aggr_map, &own_id);
++					cpu_to_aggr[cpu.cpu] = aggr_idx;
++				}
++			} else {
++				struct aggr_cpu_id own_id =
++					config->aggr_get_id(config, cpu);
++
++				aggr_idx = aggr_map_find_id(aggr_map, &own_id);
++			}
++			if (aggr_idx >= 0)
++				__set_bit(aggr_idx, evsel->stats->aggr_mask);
++		}
 +	}
-+	return false;
++	free(cpu_to_aggr);
++
++	evlist__for_each_entry(evlist, evsel) {
++		struct evsel *leader = evsel->first_wildcard_match;
++
++		if (!leader || leader == evsel || !evsel_merges_aliases(config, leader))
++			continue;
++		if (!evsel->stats || !evsel->stats->aggr_mask ||
++		    !leader->stats || !leader->stats->aggr_mask)
++			continue;
++		bitmap_or(leader->stats->aggr_mask, leader->stats->aggr_mask,
++			  evsel->stats->aggr_mask, nr);
++	}
++
++	evlist__for_each_entry(evlist, evsel) {
++		if (evsel->stats && evsel->stats->aggr_mask) {
++			evsel->stats->aggr_mask_map = aggr_map;
++			evsel->stats->aggr_mask_mode = config->aggr_mode;
++			evsel->stats->aggr_mask_hybrid_merge = config->hybrid_merge;
++		}
++	}
++
++	return 0;
 +}
 +
- static void printout(struct perf_stat_config *config, struct outstate *os,
- 		     double uval, u64 run, u64 ena, double noise, int aggr_idx)
- {
-@@ -820,9 +904,11 @@ static void printout(struct perf_stat_config *config, struct outstate *os,
- 	if (run == 0 || ena == 0 || counter->counts->scaled == -1) {
- 		ok = false;
- 
--		if (counter->supported) {
-+		if (counter->supported && !config->print_free_counters_hint) {
- 			if (!evlist__has_hybrid_pmus(counter->evlist) &&
--			    counter->pmu && counter->pmu->is_core)
-+			    counter->pmu && counter->pmu->is_core &&
-+			    (!config->aggr_get_id ||
-+			     cpu_map_matches_aggr_id(config, counter->core.cpus, &os->id)))
- 				config->print_free_counters_hint = 1;
- 		}
- 	}
-@@ -875,7 +961,7 @@ static void printout(struct perf_stat_config *config, struct outstate *os,
- }
- 
  /**
-- * should_skip_zero_count() - Check if the event should print 0 values.
-+ * should_skip_zero_counter() - Check if the event should print 0 values.
+  * should_skip_zero_counter() - Check if the event should print 0 values.
   * @config: The perf stat configuration (including aggregation mode).
   * @counter: The evsel with its associated cpumap.
++ * @aggr_idx: Index of @id within @config->aggr_map.
   * @id: The aggregation id that is being queried.
-@@ -894,10 +980,6 @@ static bool should_skip_zero_counter(struct perf_stat_config *config,
+  *
+  * Due to mismatch between the event cpumap or thread-map and the
+@@ -971,13 +1137,17 @@ static void printout(struct perf_stat_config *config, struct outstate *os,
+  * which does not contain any values.
+  *
+  * For example, uncore events have dedicated CPUs to manage them,
+- * result for other CPUs should be zero and skipped.
++ * result for other CPUs should be zero and skipped. When a metric attached to
++ * @counter combines events scoped to different CPUs/sockets (for example via
++ * socket= or cpu= modifiers), also keep @counter if a compatible constituent
++ * metric event monitors @id.
+  *
+  * Return: %true if the value should NOT be printed, %false if the value
+  * needs to be printed like "<not counted>" or "<not supported>".
+  */
+ static bool should_skip_zero_counter(struct perf_stat_config *config,
  				     struct evsel *counter,
++				     int aggr_idx,
  				     const struct aggr_cpu_id *id)
  {
--	struct evsel *alias;
--	struct perf_cpu cpu;
--	unsigned int idx;
--
  	/*
- 	 * Skip unsupported default events when not verbose. (default events
- 	 * are all marked 'skippable').
-@@ -936,37 +1018,12 @@ static bool should_skip_zero_counter(struct perf_stat_config *config,
- 
+@@ -1019,11 +1189,61 @@ static bool should_skip_zero_counter(struct perf_stat_config *config,
  		return !aggr_cpu_id__equal(id, &own_id);
  	}
--	/*
--	 * Skip value 0 when the counter's cpumask doesn't match the given aggr
--	 * id.
--	 */
--
--	perf_cpu_map__for_each_cpu(cpu, idx, counter->core.cpus) {
--		struct aggr_cpu_id own_id = config->aggr_get_id(config, cpu);
--
--		if (aggr_cpu_id__equal(id, &own_id))
--			return false;
--	}
--
--	if (config->aggr_mode == AGGR_NONE || !counter->pmu || counter->pmu->is_core)
--		return true;
  
++	if (aggr_idx < 0 || aggr_idx >= config->aggr_map->nr)
++		return !evsel_or_alias_matches_aggr_id(config, counter, id);
++
++	if (counter->evlist && counter->stats && !evsel_has_valid_aggr_mask(config, counter))
++		evlist__ensure_aggr_masks(config, counter->evlist);
++
++	if (!evsel_has_valid_aggr_mask(config, counter))
++		return !evsel_or_alias_matches_aggr_id(config, counter, id);
++
++	if (test_bit(aggr_idx, counter->stats->aggr_mask))
++		return false;
++
  	/*
--	 * A merged uncore counter also counts on the CPUs of the other PMU
--	 * instances merged into it, for example on another socket.
-+	 * Skip value 0 when the counter's cpumask (or any merged alias)
-+	 * doesn't match the given aggr id.
+-	 * Skip value 0 when the counter's cpumask (or any merged alias)
+-	 * doesn't match the given aggr id.
++	 * A metric attached to counter may reference events scoped to a
++	 * different CPU/socket (for example via socket= or cpu= modifiers).
++	 * Only check when counter is the primary display evsel (not a
++	 * redirected secondary PMU instance) and skip wider-scope events.
  	 */
--	evlist__for_each_entry(counter->evlist, alias) {
--		if (alias->first_wildcard_match != counter)
--			continue;
--
--		perf_cpu_map__for_each_cpu(cpu, idx, alias->core.cpus) {
--			struct aggr_cpu_id own_id = config->aggr_get_id(config, cpu);
--
--			if (aggr_cpu_id__equal(id, &own_id))
--				return false;
--		}
--	}
--	return true;
-+	return !evsel_or_alias_matches_aggr_id(config, counter, id);
+-	return !evsel_or_alias_matches_aggr_id(config, counter, id);
++	if (counter->evlist &&
++	    (!counter->metric_leader || counter->metric_leader == counter)) {
++		struct metric_event *me =
++			metricgroup__lookup(evlist__metric_events(counter->evlist),
++					    counter, /*create=*/false);
++
++		if (me) {
++			bool counter_is_sw = counter->pmu &&
++				perf_pmu__is_software(counter->pmu);
++			int nr = config->aggr_map->nr;
++			struct metric_expr *mexp;
++
++			list_for_each_entry(mexp, &me->head, nd) {
++				if (!mexp->metric_events)
++					continue;
++				for (int i = 0; mexp->metric_events[i]; i++) {
++					struct evsel *mev = mexp->metric_events[i];
++
++					if (mev == counter || evsel__is_tool(mev) ||
++					    (mev->pmu && perf_pmu__is_software(mev->pmu)))
++						continue;
++					if (!counter_is_sw && counter->pmu && mev->pmu &&
++					    counter->pmu->is_core != mev->pmu->is_core)
++						continue;
++					if (!evsel_has_valid_aggr_mask(config, mev))
++						continue;
++					if (!test_bit(aggr_idx, mev->stats->aggr_mask))
++						continue;
++					if (!bitmap_subset(counter->stats->aggr_mask,
++							   mev->stats->aggr_mask, nr))
++						return false;
++				}
++			}
++		}
++	}
++
++	return true;
  }
  
  static void print_counter_aggrdata(struct perf_stat_config *config,
+@@ -1061,7 +1281,7 @@ static void print_counter_aggrdata(struct perf_stat_config *config,
+ 	if (perf_stat__skip_metric_event(counter))
+ 		return;
+ 
+-	if (val == 0 && should_skip_zero_counter(config, counter, &id))
++	if (val == 0 && should_skip_zero_counter(config, counter, aggr_idx, &id))
+ 		return;
+ 
+ 	if (!metric_only) {
+diff --git a/tools/perf/util/stat.c b/tools/perf/util/stat.c
+index 2f3dce698d1f..5d418cc565e9 100644
+--- a/tools/perf/util/stat.c
++++ b/tools/perf/util/stat.c
+@@ -6,6 +6,7 @@
+ #include <math.h>
+ #include <string.h>
+ 
++#include <linux/bitmap.h>
+ #include <linux/err.h>
+ #include <linux/zalloc.h>
+ 
+@@ -105,6 +106,10 @@ static int evsel__alloc_aggr_stats(struct evsel *evsel, int nr_aggr)
+ 	if (ps == NULL)
+ 		return 0;
+ 
++	bitmap_free(ps->aggr_mask);
++	ps->aggr_mask = NULL;
++	ps->aggr_mask_map = NULL;
++
+ 	ps->nr_aggr = nr_aggr;
+ 	ps->aggr = calloc(nr_aggr, sizeof(*ps->aggr));
+ 	if (ps->aggr == NULL)
+@@ -151,6 +156,9 @@ static void evsel__free_stat_priv(struct evsel *evsel)
+ 	if (ps) {
+ 		zfree(&ps->aggr);
+ 		zfree(&ps->group_data);
++		bitmap_free(ps->aggr_mask);
++		ps->aggr_mask = NULL;
++		ps->aggr_mask_map = NULL;
+ 	}
+ 	zfree(&evsel->stats);
+ }
+diff --git a/tools/perf/util/stat.h b/tools/perf/util/stat.h
+index e3598037a6aa..d71c6df9c8a4 100644
+--- a/tools/perf/util/stat.h
++++ b/tools/perf/util/stat.h
+@@ -30,18 +30,6 @@ struct perf_stat_aggr {
+ 	bool				used;
+ };
+ 
+-/* per-evsel event stats */
+-struct perf_stat_evsel {
+-	/* used for repeated runs */
+-	struct stats		 res_stats;
+-	/* number of allocated 'aggr' */
+-	int			 nr_aggr;
+-	/* aggregated event values */
+-	struct perf_stat_aggr	*aggr;
+-	/* used for group read */
+-	u64			*group_data;
+-};
+-
+ enum aggr_mode {
+ 	AGGR_NONE,
+ 	AGGR_GLOBAL,
+@@ -56,6 +44,26 @@ enum aggr_mode {
+ 	AGGR_MAX
+ };
+ 
++/* per-evsel event stats */
++struct perf_stat_evsel {
++	/* used for repeated runs */
++	struct stats		 res_stats;
++	/* number of allocated 'aggr' */
++	int			 nr_aggr;
++	/* aggregated event values */
++	struct perf_stat_aggr	*aggr;
++	/* used for group read */
++	u64			*group_data;
++	/*
++	 * Cached bitmap of config->aggr_map indices monitored by this event
++	 * (and its merged wildcard aliases, if any).
++	 */
++	unsigned long			*aggr_mask;
++	const struct cpu_aggr_map	*aggr_mask_map;
++	enum aggr_mode			 aggr_mask_mode;
++	bool				 aggr_mask_hybrid_merge;
++};
++
+ typedef struct aggr_cpu_id (*aggr_get_id_t)(struct perf_stat_config *config, struct perf_cpu cpu);
+ 
+ struct perf_stat_config {
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
