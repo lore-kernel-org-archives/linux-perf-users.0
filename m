@@ -1,85 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797396406;
-	b=FvssV9W0b5IHGODQ/pNqK+DkgNMoLblvt4GQd34DNsJ+YHwk6jz3nHlZwmMRtdFTPoYA
-	 XIqUjEdjAXCD7eB40GbKvfPC5vCbz65KYkC3XpEVZVWnYV3F3LBewmTX6uSDa+eV9n8eT
-	 2DbXse5hI4kP/4nBCWgb0VRG1WpXyBkGWoOTVuTZIc+LXgCL8qrLaxLZRGbaaBG6rmiOT
-	 kIIhlrlVURc3LjYGPrxvM6AFEPePyzzxbOQ79vZgqjoidCg9Jpb4Ta/PyoyKML3xuwVQu
-	 eef0kAoEI/FozRAF77mgoP26f+pTH/E+TZuGI2KFhsq4xtc5Cfa8IJVJCuY/Iuf6ffA==
+	t=1797396398;
+	b=b15Aa8pNrcMMqoS9PPSNLqc1VJBbe4u5Mtjp5AX+NPSQCuwb2CwNN0JBflIDRnYQA7nG
+	 4kNGqvNXczHHqOuP7uVEO6Plou9+e9C5ubAiY2Yulo2VHmKaeevWYGVOO0/fJ5or/qvNB
+	 7F+LmyWH3K1O1PFBpq28i0zDwMONdsCWEiEb5u7psNaabkqDpMpS1cLQeMlpEMOG8kMS1
+	 BpYR5A0VBbuedThv0vtAaWzy4TGXCyHsbxatcXuTx29U9C2n32Ut3Zo+x/xbeLT+RWXlm
+	 Qn+K75SEwqgGl9NfAlN/EklmAFIevjyVxrnZjMbvIIG2j8QM6yU4v/XwhAc1fu9s7cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797396406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797396398;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=H4pf2EQKBMoD1HrfIm7rSEQ4cmeIHYaJ0CqBjo1Z6Kk=;
-	b=Lo9x0W/yMyscYSjK0zfp+1DwS1lXJr2iKF7+RWt2BauRjVjzdO23ublUaHfpzHyGV+HI
-	 RZ87n2dJDhdNWb/23Envftc4qCP1j4LwDZkpn/W3l1Xbj5n/x24MdgOM9/p6uU4r7UB8n
-	 IBOypu/ZtjgFnP332MjpKAtBAQP4Sa2mzEra82kf6Tmce8bY92rG8FmSDcb55NZoIP1yU
-	 Bs/heCf1A58jMqbnKR5FxCqRdzT963ICEDEKZZCbX9MkhWm9tNTkGaQwcHPR58pGcTy70
-	 G55a5j+f+I+yHhtKDV36vcSAV5zjJJSg9hIdRZ+cp2wy1Fr34bIjH5ov9axDIrD6XBA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ZaY8mXTPDEoAqRtsC6N8ORJwTojK+/jq4ejBb2WvEmY=;
+	b=ZifYhVHyQQY23+ziLe1X0BoCn8d3Y4/BXhUb0asvJYurHqVoTyes3QtpNRz7zhG03ja2
+	 maJB9tP5ro+iU+gcXOzXCN2LZ7+h5vZoSt6lBuJ3Jf/LKqWPm1Ex5BPnDqCKF02Iy514n
+	 FFUxllFtFGegFZnxjkuHiVlaumptsAIay/hk1zVldyfnbgo8oRxE7fJ3g2x/12wGeB0f2
+	 18Tv1IC3J+nqvE+yAIUAhNoDTbxdEOyq/Hi+bnrBeIsSzMD76ppU1XRS0H/kwDRMhVCsm
+	 l8HYjL1PzhcEczqMPp4syTEIiECyHWutA9Ns+gcwTAYbFf4y7Hv/TJsr+qTtwGtLRvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CZD7EzLe;
-	arc=none smtp.remote-ip=74.125.224.47
-Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uwem9gzM;
+	arc=none smtp.remote-ip=74.125.224.44
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAB79606A334
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 04:46:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAB79606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D84606A31D
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 04:46:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1D84606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CZD7EzLe
-Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-68095563e82so1240782d50.0
-        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 20:46:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uwem9gzM
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67db763cec7so1365432d50.1
+        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 20:46:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797396405; x=1798001205; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=H4pf2EQKBMoD1HrfIm7rSEQ4cmeIHYaJ0CqBjo1Z6Kk=;
-        b=CZD7EzLeUnAw5jg4yHwIqocCjqK5rHWw5vhIQ9duvzeoDUFt4qA0vLt1OYBZg4w8M0
-         kBQM7waE3SEOMolewhdoThdzckAHo7mS68Jgb/d/A6G69rPoqU5E02oyf7z6h/ndVNYP
-         yaebIxtbBn/gtSAevhZTvp2JoJhlTrKtosVP+kTyNa0iNqdPV2W51/4TnN4ZJxIYQ4gz
-         6yjuKmwFXe02MY9o93gckB6sPbjvwNqR8nKl+UzLbz0SpHOwY+QsvMsCmjuSLd1g1/0V
-         y2sTxva6ZLWJuB2TaBoEUwccIN7Rg5Ub0D0vsmJznPU2YY7pi/yK3KpxRbgF8Z+UVUAI
-         SLhQ==
+        d=gmail.com; s=20260707; t=1797396397; x=1798001197; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZaY8mXTPDEoAqRtsC6N8ORJwTojK+/jq4ejBb2WvEmY=;
+        b=Uwem9gzM4g2o74MXsE6/bdfdB2ZErleBJoD+O43OagDoa+Sc7maADCDocoADOWrBXc
+         p0D1Sxro2v1UTmyAJs20mcJU3CL4S0UcyDrFOHUXLMhPcJL8m2cgstQfO3zQfn1fq8mv
+         d+M22ohvsuyERfQL++LAEBPGaHVf91lVjo13AYCcizE+VALrGu1Ztg8BwIJegHYqpdIY
+         HaBH/tGCB+5G11FeUyy/zXrT6FmH+FDS+jwAeG9BdT15hHRUK5AfLMov9um6Je1/mwHb
+         gni5BvD5y+QOPw9EpcnjszgMv0mGfXm/m30ynpoG9349mT2wIpZAnmGBDLJEj0ubfYD9
+         nD2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797396405; x=1798001205;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H4pf2EQKBMoD1HrfIm7rSEQ4cmeIHYaJ0CqBjo1Z6Kk=;
-        b=EdyXqw8vpsWwq38NbmMdXEocHlYy68pgUZF+ZIgVV7DAABaPgWd8duXSRCXQG1ZTNL
-         FZW1PSllSqpubYY3HCHEGuses1q+qPIrLT8bUBn/MYILwIXMHLj8y9/3+KHvoNIsh4WW
-         otDnkGG6fZE9KrDQs5QP8nLpKtCr7pKqE1+GE+bb1EOakwVzfHiz2/HEDVoaycnJw72J
-         IZFLCxqLSrGDQJBiZSAc2WuVloQNX9CdZgwFl9+5pmNRkB0kDPXTv/yU5icfI+FxFOEf
-         33AXQbQKJgG4lIOJLEFY/zx7212DjXXxq4KKip+YlhVJDetYnn5UBXky6T9L7CsstjQr
-         yhow==
-X-Forwarded-Encrypted: i=1; AL+hErEW6xvQ5MARRs2WkfOCTLDZoIXlOfQFJKa/UeO88NMqM8VhsBKImnLKSMnxwr0m5uR0AGqfood6Ktn3qZZard3k@vger.kernel.org
-X-Gm-Message-State: AB4q+uHQB260kFiXLHNrhu1HxOaapri8uKbiB9QUgD1b++LpOdITGkuV
-	kiVVr0sraepivBTIumbVQsuoY1lrxK0kU26q5J6mI5O9TZr5lmlqXukF/wXgFUwBWgs=
-X-Gm-Gg: AZFdTZfJl6zPw7dDrnojnZkbPvnZMkNybDM1/lXLKLP3qZyrPy4dncPpPghZb6/JDTQ
-	baPE4Wxmo1si50OWA5/WZn1zpV6R0W8EdDBFz8dlzfK3b5MptIFWsetyqeRlD/dFa7z17kD0rWV
-	pHiCRqHA+B2sqre37Xy/tReYHtW4oPOXjYLvro26UJdZn8N35Jk+v8oP9cwfFK+XV4Ky7ypSlra
-	xhwtYTUZCd2QozOQpt1JH3yEId4QeOHA9EnHItT7+gpK7lK0GN/om5HX9hy62qwN3Az4yOOTyd0
-	ZQdlQAYu4Sfo+4mFGLeT/YPvGA/TTYZs7Kqqp3dKG6twYgqaYu7G5XSX8TcgeTr0+B9br83yKzd
-	6roaWy12gVQMh8q/nFmlPoiYp9ZJqKkSSExRz7nRQhFAaFlIX9A0xZhsyT3zmfNGk8Acr8daIcl
-	n0IH4eQcqdWGa069D8P5FgThI0CXvgniqhQA1R3f32mYT9YE0nQrs8Shuq+QWx0g6BlAzv2uo2l
-	1GTwxINED9iIjKDyrVcfZXFu4Qhn9+Y8jDYKvNE1qbp48AmCyHou6yfgBf3IE7UqXwXCR6gQOzK
-	0Iw4yF6VGJ9/X+TdbEIvaeAYAbgya8el4wmazNqCke4tDAX3yphK6C+tCCfrzC9s2ueimyFRXkg
-	c1kgN0U062RDx+lKV1NTPs/SxPDhsR88lv59uzODIkHI2EvXgVc44W46kwi0u/tR8dI7RTlCXz0
-	jhSdRdWHGmDw==
-X-Received: by 2002:a05:690e:1c1a:b0:67c:1ebe:385e with SMTP id 956f58d0204a3-680a3df1424mr423855d50.7.1797396404297;
-        Tue, 15 Dec 2026 20:46:44 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797396397; x=1798001197;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZaY8mXTPDEoAqRtsC6N8ORJwTojK+/jq4ejBb2WvEmY=;
+        b=oUpbvMpCD7iGlBtRkGw9PL3Cu1hLHrZaCzH+A1XT5zUJhe380yEI4FK0wjunjuGvDA
+         Q7XryGyvBlfrPVGVcRosbAs+RBs/Pfh9+k9S6vL3hpHrhbfYNn2s3q6JREubh1S9wafv
+         855L7fh3UfZ9wjnEAh59Sc+ShcQ7/w5ckDuc3d6rWx0GZYEDtI7Edq8cvbgNMEBavont
+         4OuV9+VdlItgRDLvcreASHh4hqNZ8u3Bh38ntjuxvecTfSKvFJe0k/xIpRe78u4Th57z
+         TiUrn3wlr1nvIq3v0h/Kc6OxyTl7Nyf6ntkZttxUBHyMpFKeFDvEPeMYKy2KbZy7Aj49
+         FfTQ==
+X-Forwarded-Encrypted: i=1; AL+hErEPxAgh0M+rWr/tffjoiF/7mrANlfLhyztTGffRqeZkFeZ7VmhI3KMEKsN3jDTFIKuK2ml7xWRPT115tQZUpvWa@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/cBUp+1pkUuLjBa/qNvSir2oH2dh7lGShJWhLNEGaYbGRSS21
+	dS15Nd9l4bx2kQBIKiilVCluhGu0vHyPUFPkmMYiJiW8/stU6NVaeLI/
+X-Gm-Gg: AZFdTZf5We1cnfiYdpi7DKlvbfzmmiMapnNF0LpeUkhoY3TIteUbURrDQghEQNsYf3z
+	XBqxQFh1ngXcm3/kwehoOkLymvvIwKHEenVf+Ohntmrgn0sE8L66LMhjW48n3AkJMDLOZa3Qmra
+	L7HLXlFoihwww74mj25wlaYuxhZbTyK7a8XBQokpO01c82sz7VItESw+OZEUdrYJbWibs1LHXFt
+	yqdJsuQ6nUzwOV/ArqQkwU4SFyhWPNDRhb/YLdrOF8vuz+QoIxhHIErxiRWtSRvFXAnspyTcZtO
+	d7xbAhemFA10/yEQ4aDzrYl+vWbQAK8HFffauHd3LgCCGxfYW++LDhvvNA1jcN2H5s+679BE/Vc
+	KaK1lGb3UZf5UtuYn2zWVQasYAxDo4frVADYM9uZpOYj1a5vvLRKV3Et5dmNkWTLxsZCzDkey2v
+	PQZmuV2ZN1PQh62ZsoB3QaWepNuWuXLcugFhCTM0gnQwnGUey+qEKv4k8fRyFkBPZUMaToqy4xU
+	V5YMElUeLSTH5ynDXeZK2ItEdlteS7fZcr1SCW/K0WiDBZu6Ua5dn0MzA+BTZke2nVE1CyNjJGk
+	ED/9dv+j5ISfm0KfXeMem8mWjWplJKXGJsY5PNnmJ8JCPq2YHghxiJwocHVuj/jl0Kd6hirIOiu
+	9y03D7yB1dygk5CW7AF0vNHSGFp6gMaqhz9plZ3kZX73Gq0GXdiDkw45Zp0tZyEEw
+X-Received: by 2002:a05:690e:43d7:b0:67c:54a6:90cb with SMTP id 956f58d0204a3-680a44562dbmr308661d50.73.1797396396690;
+        Tue, 15 Dec 2026 20:46:36 -0800 (PST)
 Received: from codey.elf-ladon.ts.net ([2600:1700:22f5:3930::a])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-680aa6071e2sm157184d50.14.2026.12.15.20.46.42
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-680aa6071e2sm157184d50.14.2026.12.15.20.46.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 20:46:43 -0800 (PST)
+        Tue, 15 Dec 2026 20:46:36 -0800 (PST)
 From: Lalit Maganti <lalitmaganti@gmail.com>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>,
 	Namhyung Kim <namhyung@kernel.org>
@@ -95,12 +93,10 @@ Cc: Ian Rogers <irogers@google.com>,
 	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Lalit Maganti <lalitmaganti@gmail.com>
-Subject: [PATCH v3 4/4] perf python: Compress the traces of the perfetto script
-Date: Wed, 16 Dec 2026 04:46:32 +0000
-Message-ID: <20261216044632.519985-5-lalitmaganti@gmail.com>
+Subject: [PATCH v3 0/4] perf python: Add a script to open profiles in the Perfetto UI
+Date: Wed, 16 Dec 2026 04:46:28 +0000
+Message-ID: <20261216044632.519985-1-lalitmaganti@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216044632.519985-1-lalitmaganti@gmail.com>
-References: <20261216044632.519985-1-lalitmaganti@gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -112,267 +108,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Perfetto reads zstd and gzip traces directly, so compress the output by
-default. Add a -c/--compression option:
- - auto (default): zstd if Python has compression.zstd (3.14+), else
-   gzip, so only the standard library is needed
- - zstd: level 9
- - gzip: level 6, with no time or file name in the header so the output
-   is reproducible
- - none
+This series adds a perf script that converts the samples in a perf.data
+file to a Perfetto trace and opens it in the Perfetto UI
+(https://ui.perfetto.dev):
 
-Without -o, the output file gets a matching extension: perf.pftrace.zst,
-perf.pftrace.gz or perf.pftrace.
+  $ perf record -g -- ./workload
+  $ perf script perfetto
 
-For 4496 samples of a two-thread workload, the trace is 127KB
-uncompressed, 37KB with gzip and 30KB with zstd. Compressing takes a few
-milliseconds.
+Unlike a flame graph, the trace keeps the time of every sample, so you
+can see what each thread was running over time, get a flame graph for
+any time range, thread or process, and query the samples with SQL.
 
-The shell test now checks every compression the Python running it
-supports, and that the trace has the compression asked for.
+The samples are written as Perfetto StackSample packets [1]. The few
+protobuf messages needed are encoded by hand, so the script only needs
+the Python standard library.
 
-Signed-off-by: Lalit Maganti <lalitmaganti@gmail.com>
----
- tools/perf/python/perfetto.py             | 68 ++++++++++++++++++--
- tools/perf/tests/shell/script_perfetto.sh | 78 ++++++++++++++++++-----
- 2 files changed, 122 insertions(+), 24 deletions(-)
+ - Patches 1 and 2 add what the script needs from the perf module:
+   whether a frame is in the kernel, and the clock from perf record -k.
+ - Patch 3 adds the script and a shell test.
+ - Patch 4 compresses the trace (zstd, or gzip on Python < 3.14), which
+   makes it 3-4x smaller.
 
-diff --git a/tools/perf/python/perfetto.py b/tools/perf/python/perfetto.py
-index a955213b6f16..12ef67db8e12 100755
---- a/tools/perf/python/perfetto.py
-+++ b/tools/perf/python/perfetto.py
-@@ -10,12 +10,18 @@ The protobuf wire format is simple enough that the few messages needed are
- encoded by hand below, which avoids a dependency on the protobuf package and
- generated bindings. The field numbers in this file are taken from the .proto
- files under protos/perfetto/trace/ in the Perfetto repository and are stable.
-+
-+Perfetto reads zstd and gzip compressed traces natively, so the trace is
-+compressed with whichever the Python standard library has (zstd since 3.14).
- """
- from __future__ import annotations
- 
- import argparse
-+import gzip
- import http
- import http.server
-+import importlib
-+import io
- import os
- import shutil
- import sys
-@@ -27,10 +33,26 @@ import webbrowser
- from collections.abc import Hashable
- from dataclasses import dataclass, field
- from enum import IntEnum
--from typing import BinaryIO, Dict, Optional, Tuple
-+from types import ModuleType
-+from typing import Dict, Optional, Tuple
- 
- import perf
- 
-+# zstd in the standard library, available since Python 3.14. Imported by name so
-+# that the script also type checks with older versions.
-+try:
-+    ZSTD: Optional[ModuleType] = importlib.import_module('compression.zstd')
-+except ImportError:
-+    ZSTD = None
-+
-+# Levels that compress traces close to the maximum at a fraction of its cost.
-+ZSTD_LEVEL = 9
-+GZIP_LEVEL = 6
-+
-+# The default trace file name, extended with the compression's file extension.
-+DEFAULT_OUTPUT = 'perf.pftrace'
-+COMPRESSION_EXTENSIONS = {'zstd': '.zst', 'gzip': '.gz', 'none': ''}
-+
- # The only port that the Content Security Policy of ui.perfetto.dev allows
- # fetching traces from.
- UI_FETCH_PORT = 9001
-@@ -392,7 +414,7 @@ class Sequence:
- class PerfettoWriter:
-     """Writes perf samples to a Perfetto trace file."""
- 
--    def __init__(self, out: BinaryIO) -> None:
-+    def __init__(self, out: io.BufferedIOBase) -> None:
-         self.out = out
-         self.session: Optional[perf.session] = None
-         self.sequences: Dict[str, Sequence] = {}
-@@ -527,10 +549,24 @@ class PerfettoWriter:
-                            varint_field(TracePacketField.TIMESTAMP_CLOCK_ID, clock))
- 
- 
--def convert(input_path: str, out: BinaryIO) -> Tuple[int, int]:
--    """Converts a perf.data file to a Perfetto trace written to out.
-+def open_output(raw: io.BufferedIOBase, compression: str) -> io.BufferedIOBase:
-+    """Returns a file that compresses what is written to it into raw."""
-+    if compression == 'zstd':
-+        assert ZSTD is not None
-+        out: io.BufferedIOBase = ZSTD.ZstdFile(raw, mode='wb', level=ZSTD_LEVEL)
-+        return out
-+    if compression == 'gzip':
-+        # No file name or time in the header, so the output is reproducible.
-+        return gzip.GzipFile(filename='', mode='wb', fileobj=raw,
-+                             compresslevel=GZIP_LEVEL, mtime=0)
-+    return raw
-+
-+
-+def convert(input_path: str, raw: io.BufferedIOBase, compression: str) -> Tuple[int, int]:
-+    """Converts a perf.data file to a Perfetto trace written to raw.
- 
-     Returns the number of samples written and the number skipped."""
-+    out = open_output(raw, compression)
-     writer = PerfettoWriter(out)
-     session = perf.session(perf.data(input_path), sample=writer.process_sample)
-     writer.session = session
-@@ -540,6 +576,9 @@ def convert(input_path: str, out: BinaryIO) -> Tuple[int, int]:
-     finally:
-         # Break the reference cycle through the bound method callback.
-         writer.session = None
-+        if out is not raw:
-+            # Flushes the compressor, without closing raw.
-+            out.close()
-     return writer.nr_samples, writer.nr_skipped
- 
- 
-@@ -599,19 +638,34 @@ def main() -> int:
-         description='Convert perf.data to a Perfetto trace and open it in the Perfetto UI')
-     parser.add_argument('-i', '--input', default='perf.data',
-                         help='perf.data file to read (default: perf.data)')
--    parser.add_argument('-o', '--output', default='perf.pftrace',
--                        help='Perfetto trace file to write (default: perf.pftrace)')
-+    parser.add_argument('-o', '--output',
-+                        help=f'Perfetto trace file to write (default: {DEFAULT_OUTPUT} '
-+                        'with the extension of the compression)')
-+    parser.add_argument('-c', '--compression', default='auto',
-+                        choices=['auto', *COMPRESSION_EXTENSIONS],
-+                        help='compression of the trace; auto is zstd if Python has it '
-+                        '(3.14 or later), else gzip (default: auto)')
-     parser.add_argument('-n', '--no-open', action='store_true',
-                         help='only write the trace, do not open it in the Perfetto UI')
-     parser.add_argument('--origin', default='https://ui.perfetto.dev',
-                         help='Perfetto UI to open the trace in (default: https://ui.perfetto.dev)')
-     args = parser.parse_args()
- 
-+    compression = args.compression
-+    if compression == 'auto':
-+        compression = 'zstd' if ZSTD is not None else 'gzip'
-+    elif compression == 'zstd' and ZSTD is None:
-+        print('zstd compression needs Python 3.14 or later, use --compression gzip',
-+              file=sys.stderr)
-+        return 1
-+    if args.output is None:
-+        args.output = DEFAULT_OUTPUT + COMPRESSION_EXTENSIONS[compression]
-+
-     # Convert to a temporary file, so that the output is only written once the
-     # conversion has succeeded.
-     with tempfile.TemporaryFile() as tmp:
-         try:
--            nr_samples, nr_skipped = convert(args.input, tmp)
-+            nr_samples, nr_skipped = convert(args.input, tmp, compression)
-         except (OSError, TypeError, ValueError) as err:
-             # The perf module reports events it cannot handle as TypeError or ValueError.
-             print(f'Failed to convert {args.input}: {err}', file=sys.stderr)
-diff --git a/tools/perf/tests/shell/script_perfetto.sh b/tools/perf/tests/shell/script_perfetto.sh
-index 87797b377922..6589bf539035 100755
---- a/tools/perf/tests/shell/script_perfetto.sh
-+++ b/tools/perf/tests/shell/script_perfetto.sh
-@@ -22,9 +22,10 @@ fi
- 
- perfdata=$(mktemp /tmp/__perf_test_script_perfetto.perf.data.XXXXX)
- trace=$(mktemp /tmp/__perf_test_script_perfetto.pftrace.XXXXX)
-+decompressed=$(mktemp /tmp/__perf_test_script_perfetto.decompressed.XXXXX)
- 
- cleanup() {
--  rm -f "${perfdata}" "${trace}"
-+  rm -f "${perfdata}" "${trace}" "${decompressed}"
-   trap - EXIT TERM INT
- }
- 
-@@ -47,25 +48,68 @@ if ! perf record -o "${perfdata}" -e cpu-clock -g -- perf test -w noploop > /dev
- fi
- nr_samples=$(perf script -i "${perfdata}" -F tid | wc -l)
- 
--echo "Converting ${nr_samples} samples"
--if ! output=$("${PYTHON}" "${script}" --no-open -i "${perfdata}" -o "${trace}"); then
--  echo "perf script perfetto test [Failed: conversion]"
--  exit 1
--fi
--echo "${output}"
-+# Checks that trace $1 has compression $2 and writes it decompressed to $3.
-+decompress() {
-+  "${PYTHON}" - "$@" <<'PYEOF'
-+import gzip, importlib, sys
-+path, compression, out = sys.argv[1:]
-+try:
-+    zstd = importlib.import_module('compression.zstd')
-+except ImportError:
-+    zstd = None
-+if compression == 'auto':
-+    compression = 'zstd' if zstd else 'gzip'
-+gzip_magic, zstd_magic = b'\x1f\x8b', b'\x28\xb5\x2f\xfd'
-+with open(path, 'rb') as f:
-+    data = f.read()
-+if compression == 'gzip' and data.startswith(gzip_magic):
-+    data = gzip.decompress(data)
-+elif compression == 'zstd' and zstd and data.startswith(zstd_magic):
-+    data = zstd.decompress(data)
-+elif compression != 'none' or data.startswith((gzip_magic, zstd_magic)):
-+    sys.exit(f'{path} does not have {compression} compression')
-+with open(out, 'wb') as f:
-+    f.write(data)
-+PYEOF
-+}
- 
--if ! echo "${output}" | grep -q "Wrote ${nr_samples} samples"; then
--  echo "perf script perfetto test [Failed: expected ${nr_samples} samples]"
--  exit 1
--fi
-+test_compression() {
-+  local compression=$1
-+
-+  echo "Converting ${nr_samples} samples with ${compression} compression"
-+  if ! output=$("${PYTHON}" "${script}" --no-open --compression "${compression}" \
-+                -i "${perfdata}" -o "${trace}"); then
-+    echo "perf script perfetto test [Failed: ${compression} conversion]"
-+    return 1
-+  fi
-+  echo "${output}"
- 
--# Interned strings are stored as is in the trace, so the source of the samples,
--# the event and the symbol of the workload must all be in there.
--for expected in linux.perf cpu-clock noploop; do
--  if ! grep -q "${expected}" "${trace}"; then
--    echo "perf script perfetto test [Failed: no ${expected} in trace]"
--    exit 1
-+  if ! echo "${output}" | grep -q "Wrote ${nr_samples} samples"; then
-+    echo "perf script perfetto test [Failed: expected ${nr_samples} samples]"
-+    return 1
-   fi
-+
-+  if ! decompress "${trace}" "${compression}" "${decompressed}"; then
-+    echo "perf script perfetto test [Failed: ${compression} trace]"
-+    return 1
-+  fi
-+
-+  # Interned strings are stored as is in the trace, so the source of the
-+  # samples, the event and the symbol of the workload must all be in there.
-+  for expected in linux.perf cpu-clock noploop; do
-+    if ! grep -qa "${expected}" "${decompressed}"; then
-+      echo "perf script perfetto test [Failed: no ${expected} in ${compression} trace]"
-+      return 1
-+    fi
-+  done
-+}
-+
-+compressions="none gzip auto"
-+if "${PYTHON}" -c "import compression.zstd" 2> /dev/null; then
-+  compressions="${compressions} zstd"
-+fi
-+for compression in ${compressions}; do
-+  test_compression "${compression}" || exit 1
- done
- 
- echo "perf script perfetto test [Success]"
+I compared the output with perf report and perf script --no-inline
+(the perf module doesn't expand inlined frames). The samples, their
+periods and their callchains match for:
+ - cpu-clock, cycles and {cycles,instructions} groups
+ - recordings with and without callchains
+ - perf record -k CLOCK_MONOTONIC and CLOCK_BOOTTIME
+ - pipe mode (perf record -o - | perf script perfetto -i -)
+ - system-wide recordings
+ - --call-graph dwarf recordings, with and without pipe mode
+v1 was tested on x86 and arm64, v2 and v3 again on x86.
+
+Changes in v3, all from sashiko's review of v2:
+ - Convert to a temporary file and only write the output once that has
+   succeeded. A failed conversion no longer deletes an existing file, and
+   a recording without samples leaves no empty file behind.
+ - Serve the trace at a random path, as gecko.py does, and stream it
+   instead of reading it into memory
+ - Update the process and thread names on every sample, so a process
+   that renames itself or a reused pid gets the latest name
+ - Print an error instead of a traceback when port 9001 is in use or on
+   Ctrl-C
+ - Build the process tree in a bytearray
+ - Test: check that the trace has the compression asked for, and
+   decompress it to a file instead of piping it into grep -q, which can
+   make Python fail with BrokenPipeError
+ - Rebase on perf-tools-next, which now has the DWARF fix
+
+Ian: I kept encoding the protobuf messages by hand so that the script,
+like the other scripts in tools/perf/python, only needs the Python
+standard library. It only writes a handful of message types.
+
+Changes in v2:
+ - Rename the new callchain_node attribute to is_kernel (Namhyung)
+ - Treat a pid or tid of -1 as missing: the perf module reports them as
+   signed, so the 0xffffffff check never matched (sashiko)
+ - Drop the Assisted-by tags (Namhyung)
+ - Rebase on perf-tools-next
+
+v2: https://lore.kernel.org/linux-perf-users/20261207161601.1483420-1-lalitmaganti@gmail.com/
+v1: https://lore.kernel.org/linux-perf-users/20261115003916.1873857-1-lalitmaganti@gmail.com/
+
+[1] https://github.com/google/perfetto/blob/main/protos/perfetto/trace/profiling/stack_sample.proto
+
+Lalit Maganti (4):
+  perf python: Add is_kernel attribute to callchain_node
+  perf python: Add clockid attribute to session
+  perf python: Add perfetto script to open profiles in the Perfetto UI
+  perf python: Compress the traces of the perfetto script
+
+ tools/perf/python/perf.pyi                |   2 +
+ tools/perf/python/perfetto.py             | 699 ++++++++++++++++++++++
+ tools/perf/tests/shell/script_perfetto.sh | 116 ++++
+ tools/perf/util/python.c                  |  17 +
+ 4 files changed, 834 insertions(+)
+ create mode 100755 tools/perf/python/perfetto.py
+ create mode 100755 tools/perf/tests/shell/script_perfetto.sh
+
+
+base-commit: 8b2841121e9c8b4a69d4e2c2527a287c95ee7453
 -- 
 2.56.1
 
