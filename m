@@ -1,57 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797397034;
-	b=xdASJMLK729J8bYZCaFCYJ2GYgtB+KMfaUVVvazG9LtHDd3spd8/gK9bGFNLAvDuyYli
-	 5Bqo9j9aCtXke8nhCZNrHBybY4qNLxBZl/PBsWwPlm3eFyboBrXfBTK2gWWefe8PVDxM1
-	 dzR8aF4XUdgvbw7KRxapAd5QWbBoL6qY4iaonMf1UDiZGqiTQs+6XATalnpw643Wcqa17
-	 N41UBs0HEF+1pMzyVrMu3QCABMiy8v8yByM0CTOylthWT6xtQDegE0thc+frJ9Kq9cVlD
-	 TuLr8MhSO6y1rHq39fTjnClGY8A/H6OSRQluu4hWpBsGkNGNdflPWXC9dWLVBBGxulw==
+	t=1797397082;
+	b=1eGc9H90F8HQmaKelCBlVqIon4r9LUeIu6CzPkwLg7ahQzcrBoFcww9tMtqDW4O/5iX1
+	 hXDXk2/92F8TnRONneBMW/CqqfvJ75m/BMNG+DdEAaaVIcPhX6lrGhP3yCm/zSYsRQGcE
+	 JHq1/4DPdsNVC6EeBpkpSu8UqzuW/k/OoRppde5/4dNbbs8wb4sVcMRN8hL7EZHbyn/yQ
+	 jSpSrbo/lwcTc+X8Xu7Be6AtkkODm7qqMqpVu1oAANbe4AAmZBt3B4hwp3trPoxLnjqSK
+	 vWClR6nUH3SfBZr4pvv7zr4GpvuW8FsA+yiuSa52hLEKsteAwwbEqyKcp77KZZ/7DWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797397034;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=K2RUNOqlC9EPfcFfWtwMZJ4avdRq1z6ZjLmdIhgmrNk=;
-	b=0vpfkeLZq1/1tL0B/mf6s4x3jRN6k4/yinvEOlju7wBDO4+6erUun914lfKLXDTsihIf
-	 4XCGXAQzGSx9UDdfxuzZ9aTXd7wVTU4x1uycZMWrjO6xBYjThjU+rFXYxbc5aLl/M3+vm
-	 F1ihpy1j8VAco3TL+lzO0Yu5iC1R7ubpsCb/+hiYgeSfFR8aMgUP4GpCx1uJyfBZ0Rez0
-	 iWbqnllKWiEzHXDWRWyyPsJQI236NZch/n0MdcDJzIk/B1aP0mYDOfMJHrpq7/HkAOdY0
-	 dzSn9Hdsa4hST0B4hmgMeiE59slnUtUqUHQyk/YHxe6qiN9LxnecVaH7jb3qvPttlcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797397082;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=ltwPfuHst5AAdBks51+Kq1pEDQyoCcX03dYc0H/Cdbc=;
+	b=O3Iw1YAJW9iQY0okE4SXr24w62zLC3a2/O8ZoReGXBBpS5wIgc1Xt+RKHAuG/kjVO8kX
+	 wenSTrWZdK57pUr/WWKIkm1xIPjeq7eyKskzYhbafPq8sfCaHiDQrK8zMJ/ApRxVXzwaT
+	 JSo5ygs0xniZN2ET3x0GCh+v2WACrBEHy7bwRZ1ulQXPlJ5fIFx18A+qq7sbBAessrTYS
+	 3pGkWr3oZ1Uw2IOOYr357EZHmt0FMlx9/Y/hjbAtNFYFZ8d+bZips74Cilpu0Qgjyg986
+	 5ntcYURcFl4ts0u7AzCIZ+BzAvUO9GW6Uu7al4Yg7Cz19n9BceMUt64cen3zXGJfhdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UTTwd+dg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=A+akc9NL;
+	arc=none smtp.remote-ip=209.85.160.72
+Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FAE606A31D
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 04:57:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01087606A321
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 04:58:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01087606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UTTwd+dg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59BE61F0156C;
-	Wed, 16 Dec 2026 04:57:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797397034;
-	bh=K2RUNOqlC9EPfcFfWtwMZJ4avdRq1z6ZjLmdIhgmrNk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UTTwd+dgj3pfCLF1cQ+I/0N2p8/wfmr+WN605OIWWo1BB+aqBfytwDYy7N+P3/5qZ
-	 ID8JcDBbZXYByqHkgBBRigybEGZStntEK6xqM8T1L8kqh74kf9kRReG58Ejdc3BX+d
-	 wYNFVAMGj5y+hoMH+HGUA3e8K9ys186IKeQZUa6rWf11GYN/sONAL34azIOM5F58q5
-	 n5Kbkr0QTiAUtGROr5SMPJh6B64IyJ17arWsr06y5J03JGwRpo3iFicImPRVUmfJeW
-	 sAkjN4SMg5xyNiEj1fPWV1U/KHZ9LiHubIDjqAh0SKk70IHMvfrC2Y1VY2kB67IB1C
-	 v93N6zPhaSMbg==
-Message-ID: <sashiko-outbox-272115@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 4/4] perf python: Compress the traces of the perfetto
- script
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lalit Maganti" <lalitmaganti@gmail.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261216044632.519985-5-lalitmaganti@gmail.com>
-References: <20261216044632.519985-1-lalitmaganti@gmail.com>
- <20261216044632.519985-5-lalitmaganti@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=A+akc9NL
+Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-47b7f5b898aso810673fac.3
+        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 20:58:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797397081; x=1798001881; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ltwPfuHst5AAdBks51+Kq1pEDQyoCcX03dYc0H/Cdbc=;
+        b=A+akc9NL0vevousXAOzCrtdPpG7xlm7/aR+q9Na2PKzLZdYcbvLo+rac6cxiDQYrrg
+         ROBgG1dUysdulA+qM+XHVyej87AgkTcJ2yUEKN476aYdktVxsClFkjtyGWH44bqcCxbM
+         cy/DF8Pr9NluGVOyd6/eiSKLW7UaBcNevSECBMtxa8KOQVHHZ5YZWhI19i6SgAXwbKIk
+         ZQCMgIIA8E6Xzth0B4iQyaSm0QA+KL5bXc66H7YEZV+yZMh5JcKczh/Uq3cNFyAXT+O4
+         hjPAXbVchy16UBQI0Wfa9DyhlKt2FBEH+6tUjHVAIkNa0j0VOBZOPZibzdkJcLGckp99
+         oicw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797397081; x=1798001881;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ltwPfuHst5AAdBks51+Kq1pEDQyoCcX03dYc0H/Cdbc=;
+        b=ctL0Y0AYTjs6GgsZgidOzSexoFx1fOef0T4gYtml+Y7Q9H8udDj3gKOGQKzHaqlF8j
+         agB8UIo3Zt2Bg8pjpiSbio/NRY57gA0f8f/agcRbdLJL0vjwm+cu3YTrIKPGdFQao+JB
+         c9fCd3bymZwEGz7VT67CCZxWo3LZfAbAjyZwaX4njapLBjhbJsJYGsXUbrlGtcy9hycn
+         YH1R1qa7iLFesBk64B0dos0RpcjYEuWNSmiNjicGyxK0ehRJ0O/uteaDQOFNuoyPD8Cp
+         4+AYSGPs35hGL2t59JjCw1WLGu8sL88v01x46h1RMV7vw26f7odBSZrJV8BNr0DvceYE
+         ct8Q==
+X-Forwarded-Encrypted: i=1; AL+hErG4dOyWlcoJf5A4e9MqyFXni3b8oPo1MivzCLFKRakcLE60PJgI/nYLk64ABvKnE+DFMytsAzY25eBnyy06G0Oe@vger.kernel.org
+X-Gm-Message-State: AB4q+uEj2oa3mgHScnHkLU86O0lit6Vw3O5HC0KUHXLuydI+VV6W/N+j
+	1Hpo6drN3czzx90bF1ub2czEVzyoKaT8R6iq57t3pecaqZMhYhYGEHFJa6LIV16S+OgoBwGgM89
+	QgECzIRHzdg==
+X-Received: from oacql20.prod.google.com ([2002:a05:6871:e914:b0:4f3:8144:a13d])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6870:6712:b0:4a7:1d66:1461
+ with SMTP id 586e51a60fabf-508c62545f5mr1919394fac.40.1797397080725; Tue, 15
+ Dec 2026 20:58:00 -0800 (PST)
+Date: Tue, 15 Dec 2026 20:57:47 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,127 +75,144 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 04:57:14 +0000
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261216045751.4034164-1-irogers@google.com>
+Subject: [PATCH v4 0/4] perf tool_pmu: Add procfs memory, network and
+ schedstat events
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, Thomas Falcon <thomas.falcon@intel.com>, 
+	Thomas Richter <tmricht@linux.ibm.com>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Cc: Andi Kleen <ak@linux.intel.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] perf python: mypy rejects TemporaryFile() passed to convert()
-  BufferedIOBase
-- [Low] perf python: convert() leaves compressor unclosed on
-  input/session error
---
+Add tool PMU events for memory usage, network activity, and scheduler
+runqueue statistics based on procfs data in /proc/<pid>/statm,
+/proc/<pid>/smaps_rollup, /proc/net/dev, and /proc/schedstat:
 
-commit 384286541f1f848aec9f1f61a6e9ba00e1f66961
-Author: Lalit Maganti <lalitmaganti@gmail.com>
+- Patch 1 adds 26 memory_* events (such as memory_rss, memory_pss,
+  memory_uss, memory_size, memory_swap) aggregated across processes in
+  system-wide mode or read per-process. Per-process mode holds a
+  /proc/<pid> directory descriptor and opens statm/smaps_rollup on each
+  read (observing post-exec address spaces without PID-reuse races),
+  deduplicates sibling threads sharing a Tgid, and handles vanished
+  threads via -ESRCH / ignore_missing_thread.
+- Patch 2 adds 16 system-wide net_rx_* and net_tx_* events from
+  /proc/net/dev, tracking deltas across enable/disable transitions and
+  handling mixed CPU-map event groups safely. Per-process and cgroup
+  modes are rejected with -EINVAL since /proc/<pid>/net/dev reports
+  statistics for the entire network namespace rather than an individual
+  process.
+- Patch 3 adds 8 per-CPU schedstat_* events from /proc/schedstat,
+  tracking per-CPU deltas across enable/disable transitions.
+- Patch 4 extends the 'Tool PMU' unit test suite with tests for memory,
+  network and schedstat events, and mixed CPU-map tool groups.
 
-perf python: Compress the traces of the perfetto script
+Because these events are exposed on tool_pmu with JSON descriptions,
+they can be used in metrics, listed via 'perf list', and inspected in
+the Python ilist application.
 
-This commit adds zstd and gzip compression support to perfetto.py via a
--c/--compression option (defaulting to auto), appends a matching extension
-to the default output file name, and extends script_perfetto.sh to test
-each supported compression mode.
+This series was developed and reviewed with assistance from an AI coding
+agent (Gemini 3.1 Pro) and reviewed with Sashiko.
 
-> diff --git a/tools/perf/python/perfetto.py b/tools/perf/python/perfetto.py
-> index a955213b6f162..12ef67db8e12f 100755
-> --- a/tools/perf/python/perfetto.py
-> +++ b/tools/perf/python/perfetto.py
+v4: Address the Sashiko v3 review findings and switch from global batch
+    caches to counter-group reads:
+  - Memory events:
+    * Replace the global memory caches and batch begin/end hooks with
+      counter-group reads (PERF_FORMAT_GROUP + perf_counts__set_loaded())
+      so grouped memory events share a single statm or smaps_rollup pass
+      per group read and per group disable snapshot with no global state.
+    * Drop the wait4() ru_maxrss fallback for memory_rss, as fork() +
+      execve() floors ru_maxrss at perf's own pre-exec RSS.
+    * Report the mean, rather than the sum, of instantaneous memory
+      gauges in perf stat -I --summary.
+    * Suppress /proc reads while memory events are disabled (-D,
+      --control), capturing a single snapshot on disable.
+    * Move the sample_period check into evsel__tool_pmu_open_one() so the
+      incremental open unwind test exercises the error path.
+    * Only switch from a thread to /proc/<tgid> when the thread-group
+      leader still has a live mm.
+    * Drop redundant lseek() calls, check procfs__mountpoint() for NULL,
+      open procfs files with O_CLOEXEC, and saturate system-wide sums.
+  - Network events:
+    * Parse all /proc/net/dev columns in one pass and share the snapshot
+      across counter-group reads (PERF_FORMAT_GROUP +
+      perf_counts__set_loaded()) and group enable/disable transitions.
+    * Fold deltas into the accumulated count on each live read so removing
+      an interface (e.g. a container veth) can't underflow interval
+      counts.
+    * Avoid an O(C^2) CPU-map comparison in
+      evsel__group_member_cpu_action().
+  - Schedstat events:
+    * Document the kernel.sched_schedstats=1 requirement of the yield,
+      schedule, schedule_idle, wake and wake_local events and warn once
+      at open if the sysctl is 0.
+    * Validate the /proc/schedstat version header (v15-v17) at open time
+      (including initially disabled opens) and fix a line resync bug that
+      could skip the next cpuN line.
+    * Replace the global snapshot cache with single-pass per-open,
+      enable/disable, and read snapshots that pre-load remaining CPUs and
+      compatible counter-group siblings via perf_counts__set_loaded().
+    * Fold deltas into the accumulated count on each live read so 32-bit
+      counter wraparound stays monotonic in long perf stat -I runs.
+    * Tolerate hot-unplugged CPUs without poisoning the counts of online
+      CPUs, resuming counting when the CPU returns.
+  - Add regression tests for counter-group memory/network/schedstat reads
+    and enable/disable, --summary averaging, disabled memory groups,
+    duration_time mixed groups, interface removal, multi-interval 32-bit
+    wraparound, CPU hot-unplug/re-online, malformed schedstat lines and
+    unsupported schedstat versions.
 
-[ ... ]
+v3: https://lore.kernel.org/r/20261214235702.2992429-1-irogers@google.com
+  - Rebase onto perf-tools-next (regenerating empty-pmu-events.c for the
+    updated jevents.py format).
+  - Guard the wait4 rusage fallback with target__none(&target).
+  - Return -ESRCH when a task vanishes during open and prune vanished
+    threads via evsel__ignore_missing_thread().
+  - Address additional Sashiko v2 review findings across the series and
+    add regression tests.
 
-> @@ -527,10 +549,24 @@ class PerfettoWriter:
->                             varint_field(TracePacketField.TIMESTAMP_CLOCK=
-_ID, clock))
-> =20
-> =20
-> -def convert(input_path: str, out: BinaryIO) -> Tuple[int, int]:
-> -    """Converts a perf.data file to a Perfetto trace written to out.
-> +def open_output(raw: io.BufferedIOBase, compression: str) -> io.Buffered=
-IOBase:
-> +    """Returns a file that compresses what is written to it into raw."""
-> +    if compression =3D=3D 'zstd':
-> +        assert ZSTD is not None
-> +        out: io.BufferedIOBase =3D ZSTD.ZstdFile(raw, mode=3D'wb', level=
-=3DZSTD_LEVEL)
-> +        return out
-> +    if compression =3D=3D 'gzip':
-> +        # No file name or time in the header, so the output is reproduci=
-ble.
-> +        return gzip.GzipFile(filename=3D'', mode=3D'wb', fileobj=3Draw,
-> +                             compresslevel=3DGZIP_LEVEL, mtime=3D0)
-> +    return raw
-> +
-> +
-> +def convert(input_path: str, raw: io.BufferedIOBase, compression: str) -=
-> Tuple[int, int]:
-> +    """Converts a perf.data file to a Perfetto trace written to raw.
-> =20
->      Returns the number of samples written and the number skipped."""
-> +    out =3D open_output(raw, compression)
->      writer =3D PerfettoWriter(out)
->      session =3D perf.session(perf.data(input_path), sample=3Dwriter.proc=
-ess_sample)
->      writer.session =3D session
-> @@ -540,6 +576,9 @@ def convert(input_path: str, out: BinaryIO) -> Tuple[=
-int, int]:
->      finally:
->          # Break the reference cycle through the bound method callback.
->          writer.session =3D None
-> +        if out is not raw:
-> +            # Flushes the compressor, without closing raw.
-> +            out.close()
->      return writer.nr_samples, writer.nr_skipped
+v2: https://lore.kernel.org/lkml/20261113233739.3626499-1-irogers@google.com/
+  - Rebase onto perf-tools-next (adapting to reads_only_on_cpu_idx0 and
+    tool_pmu enable/disable support).
+  - Restrict net_* events to system-wide mode (-EINVAL on per-process or
+    cgroup open) and report deltas over the enabled interval rather than
+    cumulative boot totals (Namhyung Kim).
+  - Fix unpadded /proc/net/dev column parsing after ':' and fix memory
+    unit scaling and statm field offsets.
+  - Open /proc/<pid> with O_DIRECTORY for per-process memory_* events so
+    post-exec mm_struct changes are observed, deduplicate threads sharing
+    a Tgid, and refine the wait4 ru_maxrss fallback for memory_rss.
+  - Handle non-leader attr.disabled and mismatched CPU maps when single-
+    CPU and per-CPU tool events are grouped.
+  - Add per-CPU schedstat_* tool PMU events and 'Tool PMU' unit tests.
 
-[Severity: Low]
-Can convert() leave the compressor wrapper unclosed when perf.data() or
-perf.session() raises?
+v1: https://lore.kernel.org/linux-perf-users/20260104011738.475680-1-irogers@google.com/
 
-open_output() runs before perf.session(perf.data(input_path), ...) and
-outside the try/finally block, so an exception there skips out.close().
+Ian Rogers (4):
+  perf tool_pmu: Add memory events
+  perf tool_pmu: Add network events
+  perf tool_pmu: Add schedstat events
+  perf test tool_pmu: Add memory, network and schedstat tests
 
-If an exception not caught inside main()'s with block propagates (such as
-RuntimeError from an already-active perf.session), tmp closes before the
-traceback releases convert()'s frame.  IOBase.__del__() then tries to flush
-out into the closed tmp stream and raises an ignored ValueError.
+ tools/perf/builtin-stat.c                     |    8 +
+ .../pmu-events/arch/common/common/tool.json   |  300 +++
+ tools/perf/pmu-events/empty-pmu-events.c      |  754 +++---
+ tools/perf/tests/tool_pmu.c                   | 1418 ++++++++++++
+ tools/perf/util/evlist.c                      |   46 +-
+ tools/perf/util/evsel.c                       |  103 +-
+ tools/perf/util/evsel.h                       |    9 +
+ tools/perf/util/pmu.c                         |    4 +-
+ tools/perf/util/stat-display.c                |    8 +-
+ tools/perf/util/stat.c                        |   13 +-
+ tools/perf/util/tool_pmu.c                    | 2031 ++++++++++++++++-
+ tools/perf/util/tool_pmu.h                    |   53 +
+ 12 files changed, 4373 insertions(+), 374 deletions(-)
 
-Creating perf.data() and perf.session() before open_output(), or starting
-the try/finally block right after open_output(), would ensure out is always
-closed before raw.
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
-[ ... ]
-
->      # Convert to a temporary file, so that the output is only written on=
-ce the
->      # conversion has succeeded.
->      with tempfile.TemporaryFile() as tmp:
->          try:
-> -            nr_samples, nr_skipped =3D convert(args.input, tmp)
-> +            nr_samples, nr_skipped =3D convert(args.input, tmp, compress=
-ion)
->          except (OSError, TypeError, ValueError) as err:
->              # The perf module reports events it cannot handle as TypeErr=
-or or ValueError.
->              print(f'Failed to convert {args.input}: {err}', file=3Dsys.s=
-tderr)
-
-[Severity: Medium]
-Does narrowing convert()'s raw parameter to io.BufferedIOBase break mypy
-builds on older typeshed stubs?
-
-In typeshed shipped with older mypy releases (such as mypy 1.0 on Debian 12
-and mypy 1.9 on Ubuntu 24.04), tempfile.TemporaryFile() in binary mode is
-typed as returning typing.IO[bytes], which is not a subtype of
-io.BufferedIOBase.
-
-Because tools/perf/Makefile.perf runs mypy by default whenever mypy is
-installed and tools/perf/Build fails the build on any type error in
-tools/perf/python/*.py, this causes an arg-type build failure on those
-systems.
-
-Typing the stream as Union[IO[bytes], io.BufferedIOBase] or a minimal
-typing.Protocol with write() and close() would type-check on both older and
-newer typeshed versions.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216044632.5199=
-85-1-lalitmaganti@gmail.com?part=3D4
