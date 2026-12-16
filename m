@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797398146;
-	b=N7jB11nG3GdN/eBLsquHeBbUyhZfWYsguWOp/n30dOJ8EVHO5BG78iYj9cc4ALIt5sE6
-	 tHyjMSFTLQPEraKH6iQ166pWLEBWPLUV9zgvPciaKLEqAoa7NXAVr//dpiEkjdF+X2TkY
-	 yz8r841HyJyIyCW9IMLwjeOi5CMJ/v5ixFFwzq4HUqIBiU/Rna6xdfiXj00C6yL8YNF5T
-	 ZOo6xCwxX9cyA0x6kIA3Zgu+uFkL2AWHXPa1h39xPYhCnbEyJRgcMx9x9ZSedFNeVTzgG
-	 SRn+bnL4Wr24FLEXZG7bXJUmNLHKC+Fl1ZayO8i8J7+f4kYr6zK3x+hEC/ASwlTH8qg==
+	t=1797398246;
+	b=dl1MTfor1JfGHsFXYoFn8XHPkz4AY3OTuN/v3y58gV1Ue6qhdTNko+Yf+qquixoFse0l
+	 lYrZZCzYeBNH56xVk5okVlqR2eZ51HyNePyRSZbgjvGr4rg8OUi2inCMHSdgYzkAwUHH/
+	 hTS8rAyaacWG+rlRTzExLUq9Z+h+zM0Erag04sImv4oRzZ88xHUg7bZlAFynmb3timP36
+	 zrPiIlyP6PBmh9/zYzAM6toKHbdcEqolHg6ksuaSJ3tEoAzbANlSC+tjSQj2H39xKSP2j
+	 9V3PWbIhEchYa8io8TJwQ6tVrRq3i8ug7rUb5MSEc0NYrVClaMP5+PM87WPO0DrcuJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797398146;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797398246;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=by+1QdtrU8bF0Ie+j6WJ6HmCZdQ8MyNvOJYA59CYKYw=;
-	b=cxbXBMXO30jJzoqWUDRcNfqPq6vwpJUZ8K4ygGpuYekC8F95vng1ZHmCl8LnWsGuCrLk
-	 lgOCm4zTA+POkdQx6I1ws1o5LaTQBksPSRpoli+7ycEhZZB1enwDOin0l4t8R4cydx2bi
-	 1QjgMP5XqNLkURcSx6lFypChubPBPAekEDywxxMIXL3JIcpDA1hPqAaxlnWYjqCO8eMvx
-	 HVq1B0z2Kh33FHjDRo70YUOFe35GS39FNeeQbA50rvAeETZDb0MsgCif+8Kh7/8jXCJ8l
-	 w2YYmwqNioTitTzyHgfCvS9z9vxQ2EhDPkJPs1WIYMR0PMdMmd/hBD72xITAErp7YjQ==
+	bh=3Qy7rc5XZQhTyfrJr3cw8ASI4PVfsKixUXdvnCol0xg=;
+	b=NYDPlHnpxADUR5V+dn+5+oDBvuxUFRdOS+dvuysceOrP6pUQyIB5EwlFRcRBpAQMYyhd
+	 iv72rCRwEDUZw43gYEfCklDAIubPq8weyxH+42tGWDI/W14iJNbQA4pLI4oWRXeV53yoB
+	 3JmEw3zGGYVHjljmOZKqO+KZM0Xs+T0eHwaVRIEHjutOqSDWzkyso+7To3dUOMb/wHQQS
+	 +zNJFXo3irkAUx8VImtKCx9LzZ29x5g7CN8XSCuaC593HrI5mkuQzJd36Tuotk0+jwvng
+	 PO1cW7RE5J3A2ZtLsIXXfBxKQz4VSU3m8uEMCpJzw5Plq52t0vyFZDirqjvLN9owuCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XIczCaIb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DvDyiKez;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4097E606A31D
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 05:15:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A85F6606A31D
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 05:17:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XIczCaIb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6E221F00936;
-	Wed, 16 Dec 2026 05:15:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DvDyiKez
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CA2F1F00936;
+	Wed, 16 Dec 2026 05:17:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797398145;
-	bh=by+1QdtrU8bF0Ie+j6WJ6HmCZdQ8MyNvOJYA59CYKYw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XIczCaIbBpq2+DX6B7voRq2HCWXz5YikLVuvHfCAG003bz+KiWFaLB3ChlI73M5KT
-	 JqKEYmSq2FIOGM2ZzD1Dn/hES7S2eMNYzv+K2Np5d6vgsLtL2NoxgO7eAucYGfSHxn
-	 /Aag/bT8LVV6lM41iIJ1NUijiay6Y1pSLdiAeGi47ubT58gx96pkC8B7HFKU4oc4h/
-	 9LzaYfGiJFyjkaMWcIGnYrDj76x7QQwn+V2uLI/7r434suh/fGhTEkEKxh7LA6IQzb
-	 XvsPDvEorigGv1LInz8u5tYns6ZprsAAuxNC88EW6W6yKH38dzrubT2Om8NXSHdoYb
-	 zRoXkVWH/R8hg==
-Message-ID: <sashiko-outbox-272147@kernel.org>
+	s=k20260515; t=1797398246;
+	bh=3Qy7rc5XZQhTyfrJr3cw8ASI4PVfsKixUXdvnCol0xg=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=DvDyiKezhzGszVGe9hqBno1UPBBx60uhjoQ2sMBlWGZO+kjerY8VRmVDYfc9BARlc
+	 jBmfWcCZzH/yxWIFbxvXGfZrVujDATXBXtkNd1w2SCwEIonbqtN5pqqocdyBG9zb3T
+	 KOoC5c21G/9+mDJgaUZcqjCDD8jrhCdsRSuzDdsf5eapAGSWTQsle/Iv8tHuEb3dGP
+	 ELZXrWvFYwdLlHeKj9x2JfSAwdH28qQWfq7DCWQgsyfZPFqPlTgpugZfR5MyExOvvv
+	 98K07XsCbAkKlvvzkVAA43wmBdxUbZwHM8IBefbT8F6rCk3kH/SDeGRjJPcrSR0Z3i
+	 Ez36PwFN+W9SA==
+Message-ID: <sashiko-outbox-272148@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 1/3] perf build: Add libnvme feature detection
+Subject: Re: [PATCH v4 2/4] perf tool_pmu: Add network events
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ian Rogers" <irogers@google.com>
-Cc: linux-perf-users@vger.kernel.org, linux-nvme@lists.infradead.org
-In-Reply-To: <20261216050448.4104876-2-irogers@google.com>
-References: <20261216050448.4104876-1-irogers@google.com>
- <20261216050448.4104876-2-irogers@google.com>
+To: "Ian Rogers" <irogers@google.com>, linux-perf-users@vger.kernel.org
+In-Reply-To: <20261216045751.4034164-3-irogers@google.com>
+References: <20261216045751.4034164-1-irogers@google.com>
+ <20261216045751.4034164-3-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -60,59 +59,110 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 05:15:45 +0000
+Date: Wed, 16 Dec 2026 05:17:25 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] perf build: non-override LDFLAGS +=3D drops libnvme -L flags on
-  static builds
+- [Medium] perf tool_pmu: tool_pmu__net_load_group() sets loaded on
+  earlier siblings
 --
 
-commit bdd0a294b2790f7feb12a57c7815bc2136a3145d
+commit d9d4a21a4f80403390f5231d70d3a7bf172685d8
 Author: Ian Rogers <irogers@google.com>
 
-perf build: Add libnvme feature detection
+perf tool_pmu: Add network events
 
-This commit adds a pkg-config based libnvme feature check and wires
-HAVE_LIBNVME_SUPPORT and NO_LIBNVME into the perf build, check
-subcommand, tests, and dependency install script.
+This commit adds system-wide tool PMU events for /proc/net/dev RX and TX
+counters, with single-pass group reading and enable/disable synchronization
+for grouped tool events.
 
-> diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
-> index 576afb8ebfb6e..3a319ac15ecb9 100644
-> --- a/tools/perf/Makefile.config
-> +++ b/tools/perf/Makefile.config
-> @@ -1130,6 +1130,20 @@ ifndef NO_CAPSTONE
->    endif
->  endif
-> =20
-> +ifndef NO_LIBNVME
-> +  $(call feature_check,libnvme)
-> +  ifeq ($(feature-libnvme), 1)
-> +    LIBNVME_PKG_CONFIG_FLAGS :=3D $(if $(findstring -static,${LDFLAGS}),=
---static)
-> +    CFLAGS +=3D -DHAVE_LIBNVME_SUPPORT $(shell $(PKG_CONFIG) $(LIBNVME_P=
-KG_CONFIG_FLAGS) --cflags libnvme 2>/dev/null)
-> +    LDFLAGS +=3D $(shell $(PKG_CONFIG) $(LIBNVME_PKG_CONFIG_FLAGS) --lib=
-s-only-L libnvme 2>/dev/null)
-> +    EXTLIBS +=3D $(shell $(PKG_CONFIG) $(LIBNVME_PKG_CONFIG_FLAGS) --lib=
-s-only-l libnvme 2>/dev/null)
+> diff --git a/tools/perf/util/tool_pmu.c b/tools/perf/util/tool_pmu.c
+> index 97846f36411bf..d66e7489b4980 100644
+> --- a/tools/perf/util/tool_pmu.c
+> +++ b/tools/perf/util/tool_pmu.c
 
-[Severity: Low]
-Does this non-override LDFLAGS +=3D silently drop the libnvme -L search
-paths on static builds?
+[ ... ]
 
-Static perf builds pass LDFLAGS=3D-static on the make command line (as in
-make_static in tools/perf/tests/make), so GNU Make ignores non-override
-LDFLAGS +=3D assignments.
+> @@ -1167,6 +1355,83 @@ static void tool_pmu__memory_load_group(struct evs=
+el *evsel, int cpu_map_idx,
 
-Meanwhile test-libnvme.bin passes pkg-config --libs directly to the
-compiler, so feature detection still succeeds when libnvme or a static
-dependency lives in a non-default prefix.  The final perf link then
-fails without the -L flags.
+[ ... ]
 
-Using override LDFLAGS +=3D or appending --libs-only-L to EXTLIBS would
-preserve the -L paths on static builds.
+> +static void tool_pmu__net_load_group(struct evsel *evsel, int fd,
+> +				     const __u64 vals[NR_NET_EVENTS])
+> +{
+> +	struct evsel *leader =3D evsel__leader(evsel);
+> +	struct evsel *member;
+> +	struct stat st;
+> +
+> +	if (!(evsel->core.attr.read_format & PERF_FORMAT_GROUP) ||
+> +	    !leader || !leader->evlist || leader->core.nr_members <=3D 1 ||
+> +	    fstat(fd, &st) < 0)
+> +		return;
+> +
+> +	for_each_group_evsel(member, leader) {
+> +		struct perf_counts_values *m_count, *m_old_count =3D NULL;
+> +		__u64 *m_acc, *m_start, cur_val;
+> +
+> +		if (member->disabled ||
+> +		    !tool_pmu__net_events_compatible(evsel, member, &st))
+> +			continue;
+> +
+> +		if (!member->counts ||
+> +		    xyarray__max_x(member->counts->values) <=3D 0 ||
+> +		    xyarray__max_y(member->counts->values) <=3D 0 ||
+> +		    perf_counts__is_loaded(member->counts, 0, 0))
+> +			continue;
+> +
+> +		if (!member->process_time.accumulated_times ||
+> +		    xyarray__max_x(member->process_time.accumulated_times) <=3D 0 ||
+> +		    xyarray__max_y(member->process_time.accumulated_times) <=3D 0)
+> +			continue;
+> +
+> +		m_acc =3D xyarray__entry(member->process_time.accumulated_times, 0, 0);
+> +		m_start =3D (member->process_time.start_times &&
+> +			   xyarray__max_x(member->process_time.start_times) > 0 &&
+> +			   xyarray__max_y(member->process_time.start_times) > 0) ?
+> +			xyarray__entry(member->process_time.start_times, 0, 0) : NULL;
+> +		cur_val =3D vals[tool_pmu__net_event_idx(evsel__tool_event(member))];
+> +
+> +		if (m_start) {
+> +			if (*m_start !=3D INVALID_START_TIME && cur_val >=3D *m_start)
+> +				*m_acc +=3D cur_val - *m_start;
+> +			*m_start =3D cur_val;
+> +		}
+> +
+> +		m_count =3D perf_counts(member->counts, 0, 0);
+> +		if (member->prev_raw_counts &&
+> +		    xyarray__max_x(member->prev_raw_counts->values) > 0 &&
+> +		    xyarray__max_y(member->prev_raw_counts->values) > 0)
+> +			m_old_count =3D perf_counts(member->prev_raw_counts, 0, 0);
+> +
+> +		perf_counts__update(m_count, m_old_count, /*raw=3D*/true, *m_acc);
+> +		perf_counts__set_loaded(member->counts, 0, 0, true);
+> +	}
+> +}
+
+[Severity: Medium]
+Can setting perf_counts__set_loaded() on siblings that precede evsel in the
+group permanently desynchronize them in perf stat -I?
+
+read_tool_counters() visits counters in forward order and read_counter_cpu()
+only clears loaded on visit.  If an earlier sibling like net_rx_bytes fails=
+ a
+transient read (such as an unretried EINTR in io__fill_buffer()),
+read_counter_cpu() returns early with loaded still false.
+
+When a later sibling like net_tx_bytes succeeds in the same interval,
+tool_pmu__net_load_group() starts from leader and sets loaded =3D true on
+net_rx_bytes after it was already passed.
+
+On the next interval, read_counter_cpu() sees loaded =3D=3D true on net_rx_=
+bytes,
+skips reading, and reports the stale snapshot; net_tx_bytes then sets
+loaded =3D true on it again, permanently latching net_rx_bytes one interval
+behind.  Only pre-loading siblings after evsel would avoid this.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216050448.4104=
-876-1-irogers@google.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216045751.4034=
+164-1-irogers@google.com?part=3D2
