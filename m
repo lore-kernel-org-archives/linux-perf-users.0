@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442905;
-	b=t5MLRVMZTnfNAFWKSepz9vXt2mNFMFwUgnR1BBK7SV5UvqTX1VVLSPBarv2Qu6XZrRt4
-	 qrBn4mfB1Ml950u0NjcYoCn5Zp+XgCCJxjfcisRyALXNIlDnUKx1JNnroH7wqOfpMVW1J
-	 dS+XhqIV1s74RF0H4eTp0lXW+r88HJgz+gsByWAy6Wp0nct8t/qndceB8f+8/rc2V/Dtt
-	 zyZke9x4+qq+UPm8K2+EBiYyBYc2OAPFdWLc6Ik3m1kSTaocQNCw5+ZwQFznKpzyUSOhY
-	 zPlRUK7yPIr7JUu3BY6qfashD8Vb9ORtG8yHDU4D2vGgEdm3oDDzp2kH0hFHk2yLX2Q==
+	t=1797442910;
+	b=vjRlEvLGIcl3B8QXBDfwME6TkoXCKpmtfC7BeTwz4g0Wr9PoWLblN43B/zcqCFNlXoGu
+	 mD3Y6zygxti9LQ6wd+aO6NuLuOrSAsn61qxKfuxeMBCU+I7hVGCmM5aURA83yFSxoi6bN
+	 SHz9EyhvgvgXm7oqWqMqUj9332EKG5LIpZxvOk+C98KUwbwohie4/CYo5t9BFgOTXm9ZN
+	 ZTJMvkpsZXc2MugViDeloT/GX+yYqiV3xjed3QYHX7nxMxPAbU4I7cM13pg5KjGzP0ZAq
+	 qxJbbLfINZD7LC4nz0RMdoeUNluIUZ7HUZlXMjRfeAskLr7G/AHZtc/MJZlo770BH0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442910;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Organization:Content-Transfer-Encoding;
-	bh=yT4R4ihQnbD5czuoRqoa9DELnWOiZLTxI590+nnhjrw=;
-	b=nTXI7y9xnrHxrSeuSnXUCKcxYD69DkzOMUm21ysOhLdmFB9nZWeL2PcPjzzQRylm4D/l
-	 63N0//aqvAU6UvTRhEWtAAMPRTlZofBlB0zLGJsGZqmblaRpF1r2WxBHSRyTwEC2POBun
-	 +KZmuzh/OUTtyfNKkmJomo9YUUfVkniGjnOAiSZNxb0WCxZLmTVax0IgILtqrePh41TK1
-	 a4CFgVoDetHh43X2i+WRnA7o4AuhcpzJzETJFmplM3OeSdNWdtXAQhD2tKLZ0HhjzQSkI
-	 xk7IckTEvxRGcy5O325kBpPwa22QWwJ6DpKxiXSRMGXWOUup3etJvGsE/IXbj+PWczQ==
+	bh=d2hwEvwGC1HJtxOdcCqPeKqLTLa+4CPk3OfaV7f4qao=;
+	b=tFzLXyHQDkAAC2id0sdtyGSZK3BvFDhJKQqUaHjqqz8+iNmg+HmXuYBC8vs+9dHP63E9
+	 EPLajo8bWNt+UZjt/HB8PeA7/Tv+aai+xztc3I4xC9FwZRZF+xUNtzxnq2IQVnd886gws
+	 n2c5dtG4I0OSbtpibY+dGFL81I9KErUtMfhNe3oPEw89GPRaVIoq30XvMY/5CF2WeemHC
+	 HpuqBTN9zfCbJuv8fUOSn3etIWWhHhM3W1X+aWLuzjneBV6VoH4aOI3mtAAcEFs7nFdj4
+	 FI3KHMnRI/+mfFyGlP+cbL31iHBlpbVilhdVmDUZ5iwwvfyXKrytbzHVXTGXcvVPCcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RQjb3aQt;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JZFMmSEz;
 	arc=none smtp.remote-ip=198.175.65.15
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35584606A320;
-	Wed, 16 Dec 2026 17:41:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35584606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18894606A329;
+	Wed, 16 Dec 2026 17:41:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18894606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RQjb3aQt
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JZFMmSEz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797442903; x=1828978903;
+  t=1797442910; x=1828978910;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=yT4R4ihQnbD5czuoRqoa9DELnWOiZLTxI590+nnhjrw=;
-  b=RQjb3aQtrSrVfETzysOOsyh6zFDmHlphr9WT/NCQfB3/f7OKhkx+2iQS
-   HHfI4dc1Gkqn9YcAGAwGE0bqjYvEDkwtkROeqhJnXZ1D/2QRtr/cYqWhq
-   LmkizYAVk7plGoxf3dDSEqdwVNCLvbvMqHHv1WDWAB1hxlZ/4CG07H+4v
-   5I7Qq0EnGyh9RwVahroJ5/42fK6MxwPds3J7B/iVE1em5dsyVobiRTTZF
-   /8CugXDdCyuEVlGH6u1b/h9mXD9NPPOqbKXCtNaLACmg0UvwExb8bPPnA
-   nSrj3U9+ifJSfa3ckQfA4z+rtw5pgW8t36N9GwtH4RHzwmNEnWX2iEA7w
-   Q==;
-X-CSE-ConnectionGUID: nQ1QsIMiR4+UBH0u7thVfQ==
-X-CSE-MsgGUID: AcH6dxUQROiY/7JtJ/Nabw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6551306"
+  bh=d2hwEvwGC1HJtxOdcCqPeKqLTLa+4CPk3OfaV7f4qao=;
+  b=JZFMmSEztVy2b4URRIQZkkBOmbSSXHU7qkdkeY9PNmXWG17CkAqhc1I0
+   +FObNViOg44VVK1SjmdCmFE7ZK9NQLU/aEq+fln7G9BSnscm0gDJR702U
+   5vUNh9uZ50CNT6m2A+OlJd4+RwNVQjcwq6LweyYclgWeqr/GPlY3giXfU
+   RqsNynK6apHrm9aaihvUsW5z7Zp7vaB7Vt+Fugn9IMkYP0N5lvIDBIRqX
+   4QZoUhpQ76TQCOr3eDOA6Y9VMYulAQGrCLrrC24hCgM6X0r5qnIQgN1ur
+   hZnAuzpWQVUrsf63akUGVxcTW0Yc7Jqlnd9rRsDwOmesnskNo6H/rayfP
+   g==;
+X-CSE-ConnectionGUID: IdAGaPnQRh+m1XqHRlth0w==
+X-CSE-MsgGUID: IVHiu7HNSIKaVKhAGBDdaw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6551329"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6551306"
+   d="scan'208";a="6551329"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:42 -0800
-X-CSE-ConnectionGUID: gd/UCkFKQu6rWTQiBd7lLg==
-X-CSE-MsgGUID: E13lKcctRYSMAV7yGdiq7w==
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:49 -0800
+X-CSE-ConnectionGUID: RiQZNwzzRdy9PTeU047k6w==
+X-CSE-MsgGUID: FCwlQ5QHTTOanHdkvJOtyQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17517301"
+   d="scan'208";a="17517341"
 Received: from ettammin-mobl3.ger.corp.intel.com (HELO ahunter6-desk) ([10.245.244.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:36 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:43 -0800
 From: Adrian Hunter <adrian.hunter@intel.com>
 To: Peter Zijlstra <peterz@infradead.org>
 Cc: Ingo Molnar <mingo@redhat.com>,
@@ -93,9 +93,9 @@ Cc: Ingo Molnar <mingo@redhat.com>,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org,
 	driver-core@lists.linux.dev
-Subject: [PATCH V2 12/14] perf/x86/intel/pt: Reset stale MSR state on CPU start and resume
-Date: Wed, 16 Dec 2026 19:39:56 +0200
-Message-ID: <20261216173958.102826-13-adrian.hunter@intel.com>
+Subject: [PATCH V2 13/14] perf/x86/intel/pt: Stop and restart the event across syscore suspend
+Date: Wed, 16 Dec 2026 19:39:57 +0200
+Message-ID: <20261216173958.102826-14-adrian.hunter@intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216173958.102826-1-adrian.hunter@intel.com>
 References: <20261216173958.102826-1-adrian.hunter@intel.com>
@@ -111,167 +111,196 @@ MIME-Version: 1.0
 Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606 - 4, Domiciled in Helsinki
 Content-Transfer-Encoding: 8bit
 
-The Intel PT driver caches the last values written to
-IA32_RTIT_OUTPUT_BASE, IA32_RTIT_OUTPUT_MASK_PTRS and
-IA32_RTIT_ADDRn_A/B, and skips a WRMSR when the value has not changed.
-However, the cached values are not invalidated when the MSRs change
-outside the driver's control:
+For S3, hibernation and kexec jump, all CPUs except one are taken
+offline, which stops their events.  The CPU that stays online keeps its
+Intel PT event active, even though its Intel PT MSRs may be reset when
+power is removed, or left set by the boot kernel on hibernation restore.
+Tracing has then stopped without the driver knowing.
 
- - After S3, hibernation, or similar events, the MSRs
-   may be reset while the cached copies keep their old values.
+The driver can later restart tracing by setting TraceEn without
+reprogramming the output MSRs, so with IA32_RTIT_OUTPUT_BASE at its
+reset value of 0.  Depending on the output mode, Intel PT then writes
+trace data to page 0, or to wherever the entries of a ToPA table read
+from page 0 point, corrupting physical memory.
 
- - After warm reboot, kexec or kdump, the MSRs may keep values from a
-   previous kernel while the cached copies start at zero.
+The paths that restart tracing that way are:
 
-In either case, the cached state no longer matches the hardware state,
-and the driver can wrongly skip WRMSRs that must be issued.
+ - pt_event_start() with PERF_EF_RESUME
+ - the restart in pt_event_snapshot_aux()
+ - intel_pt_handle_vmx() after VMXOFF
+ - the unthrottle of a snapshot-mode event
 
-In particular, after resume the driver can restart tracing with
-OUTPUT_BASE left at its reset value of 0.  Depending on the output mode,
-this may cause Intel PT to write trace data to unintended physical
-addresses (typically page 0) and corrupt arbitrary physical memory,
-including kernel memory or MMIO.
+pt_event_stop() and pt_event_snapshot_aux() also compute the AUX head
+from the reset output MSRs.
 
-IA32_RTIT_STATUS can be stale too.  It can keep Error or Stopped bits
-from a previous kernel.  The driver clears STATUS on an event's first
-start, and clears those bits whenever it updates the AUX buffer, but
-neither happens when an event that was first started on another CPU
-starts tracing on this one.  Until the first update on this CPU, stale
-bits can suppress packet generation and stop a paused event from
-resuming, and that update then reports a stale Error bit as a spurious
-"ToPA ERROR".
+perf_restore_processor_state() invalidates the cached MSR values, so a
+full pt_event_start() would reprogram the MSRs, but nothing restarts the
+event.
 
-Add intel_pt_reset_cpu_state() to invalidate all cached PT MSR values
-and clear stale STATUS bits.  Call it from:
+Add syscore ops, which run on the CPU that stays online, with interrupts
+disabled, late in suspend and early in resume.  Before suspend, stop the
+event with PERF_EF_UPDATE while the hardware state is still valid, so
+that the trace so far is kept.  On resume, start it again, which
+reprograms the MSRs from software state.
 
- - intel_pmu_cpu_starting(), so that PT state is reinitialized whenever
-   a CPU comes online
+The rest of this message covers design choices and side effects.
 
- - perf_restore_processor_state(), to handle the boot CPU which, unlike
-   the other CPUs, is not hotplugged across suspend
+Throttled snapshot-mode event:
+A throttled snapshot-mode event is stopped, but still has its AUX
+transaction open.  If the transaction stayed open across suspend, the
+unthrottle would restart tracing via pt_config_enable(), without
+reprogramming the output MSRs.  So end the transaction at suspend.  The
+unthrottle then does a full start, which reprograms them.
 
-Mark a cached value invalid with PT_MSR_INVALID, which is BIT_ULL(63),
-because that is not a valid value for any of the affected PT MSRs.
+Ordering against perf_restore_processor_state():
+S3, hibernation and kexec jump all call save_processor_state() and
+restore_processor_state() between syscore_suspend() and
+syscore_resume(), so the restart comes after
+perf_restore_processor_state() has invalidated the cached MSR values.
 
-Notes:
+Ordering against the local APIC, TDX and KVM:
+Register the ops from pt_init(), an arch_initcall.  Syscore suspend
+callbacks run in reverse registration order and resume callbacks in
+order, so this suspends before, and resumes after, the local APIC
+(core_initcall, restores LVTPC).  TDX (subsys_initcall) and KVM (at run
+time) register later, so their VMXOFF comes before the stop, and their
+VMXON after the restart.
 
- - intel_pmu_cpu_starting() runs provided x86 PMU initialization
-   succeeded, which it does on any CPU with Intel PT unless the PMU is
-   broken or, in a guest, not virtualized.
+NMIs while the event is stopped:
+They do nothing, as after any other stop.  pt_event_stop() clears
+handle_nmi, pause_allowed, resume_allowed and snapshot_allowed, and with
+no AUX transaction open, an AUX sample is zero-filled.  A pause or resume
+meanwhile still updates aux_paused, which pt_config_start() honours when
+the event is restarted.
 
- - An event that remains active on the boot CPU across S3 or hibernation
-   is not addressed here.
+irq_work:
+Ending the AUX transaction can queue irq_work, for a wakeup or for a
+deferred disable.  Its self-IPI does not survive S3 or hibernation
+restore, but syscore_resume() raises it again afterwards with
+irq_work_resend(), added by "irq_work: Re-raise pending irq_work after
+system resume".  A deferred disable is then processed after the restart,
+as it would be without suspend.
+
+kexec jump and hibernation restore:
+This also stops the CPU that stays online from tracing the other kernel
+during a kexec jump.  A Linux kernel would otherwise find TraceEn set at
+boot and not use Intel PT.  Likewise, on hibernation restore, an event of
+the boot kernel is stopped before swsusp_arch_resume() copies the image
+into place, so trace data cannot be written over the restored image.
+
+s2idle:
+Not affected.  s2idle does not run syscore ops, and does not lose PMU
+state.
 
 Example showing page 0 corruption with S3:
 
- After S3, when Intel PT is scheduled back in, the MSRs match the
- saved values, so are not updated, but IA32_RTIT_OUTPUT_BASE is 0.
+ After S3, Intel PT event may unthrottle which restarts the trace
+ without amending the configuration - but IA32_RTIT_OUTPUT_BASE is 0.
 
  # cat /sys/power/mem_sleep
  s2idle [deep]
  # dd if=/dev/mem bs=4096 count=1 | od -t x1 -A x
- 1+0 records in
- 1+0 records out
- 4096 bytes (4.1 kB, 4.0 KiB) copied, 0.000237849 s, 4.1 MB/s
  000000 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
  *
  001000
- # perf record -e intel_pt// -- rtcwake -m mem -s 10
- rtcwake: wakeup from "mem" using /dev/rtc0 at Mon Oct 26 18:04:26 2026
- [ perf record: Woken up 1 times to write data ]
- [ perf record: Captured and wrote 5.343 MB perf.data ]
- # dd if=/dev/mem bs=4096 count=1 | od -t x1 -A x
- 1+0 records in
- 1+0 records out
- 4096 bytes (4.1 kB, 4.0 KiB) copied, 0.000236374 s, 4.1 MB/s
- 000000 80 d2 06 59 03 b2 c8 dc be ae ce c0 ec 82 b4 0c
- 000010 59 04 82 9a c0 e8 84 cc e6 92 b8 fc de 04 59 05
- 000020 bc 86 b0 8a d4 82 b4 c0 ac d0 8a d4 82 b4 c0 59
- 000030 06 ac d0 8a d4 82 b4 c0 ac 34 59 07 82 b4 c0 ac
+ # perf record -C 0 --aux-sample -c10000 -e '{intel_pt//,cycles}' -- rtcwake -m mem -s 10
+ rtcwake: wakeup from "mem" using /dev/rtc0 at Mon Oct 26 19:17:35 2026
+ [ perf record: Woken up 6 times to write data ]
+ [ perf record: Captured and wrote 2.781 MB perf.data ]
+ # dd if=/dev/mem bs=4096 count=2 | od -t x1 -A x
+ 000000 bc 9c 1e 59 1e 22 59 1f 08 59 20 06 4d 20 c4 97
+ 000010 96 06 4d b0 9f 56 96 59 21 18 5d 8b c3 5f 96 01
+ 000020 53 8a 77 73 59 11 6d 80 00 20 96 ff ff 02 43 00
+ 000030 30 88 00 00 00 e0 90 80 04 59 12 e0 8c 59 13 de
  ...
 
-Fixes: 295c52ee1485 ("perf/x86/intel/pt: Prevent redundant WRMSRs")
-Fixes: eadf48cab4b6 ("perf/x86/intel/pt: Add support for address range filtering in PT")
-Fixes: 9a6694cfa239 ("perf/x86/intel/pt: Do not force sync packets on every schedule-in")
+Fixes: 52ca9ced3f70 ("perf/x86/intel/pt: Add Intel PT PMU driver")
 Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
-Cc: stable@vger.kernel.org # rdmsrq() needs adjustments for <= 7.4
+Cc: stable@vger.kernel.org
 ---
- arch/x86/events/intel/core.c |  3 +++
- arch/x86/events/intel/pt.c   | 26 ++++++++++++++++++++++++++
- arch/x86/events/perf_event.h |  2 ++
- 3 files changed, 31 insertions(+)
+ arch/x86/events/intel/pt.c | 55 +++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 54 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
-index c7c1bda59146..97759a8b2e8f 100644
---- a/arch/x86/events/intel/core.c
-+++ b/arch/x86/events/intel/core.c
-@@ -6494,6 +6494,8 @@ static void intel_pmu_cpu_starting(int cpu)
- 	int core_id = topology_core_id(cpu);
- 	int i;
- 
-+	intel_pt_reset_cpu_state();
-+
- 	if (is_hybrid() && !init_hybrid_pmu(cpu))
- 		return;
- 
-@@ -6586,6 +6588,7 @@ static void intel_pmu_cpu_starting(int cpu)
- void perf_restore_processor_state(void)
- {
- 	perf_restore_debug_store();
-+	intel_pt_reset_cpu_state();
- }
- 
- static void free_excl_cntrs(struct cpu_hw_events *cpuc)
 diff --git a/arch/x86/events/intel/pt.c b/arch/x86/events/intel/pt.c
-index 5a508b34f621..41ef215ca4cb 100644
+index 41ef215ca4cb..9e1311828ae9 100644
 --- a/arch/x86/events/intel/pt.c
 +++ b/arch/x86/events/intel/pt.c
-@@ -1952,6 +1952,32 @@ void cpu_emergency_stop_pt(void)
- 		pt_event_stop(pt->handle.event, PERF_EF_UPDATE);
+@@ -18,6 +18,7 @@
+ #include <linux/slab.h>
+ #include <linux/device.h>
+ #include <linux/kvm_types.h>
++#include <linux/syscore_ops.h>
+ 
+ #include <asm/cpuid/api.h>
+ #include <asm/perf_event.h>
+@@ -1978,6 +1979,54 @@ void intel_pt_reset_cpu_state(void)
+ 	}
  }
  
++static struct perf_event *pt_suspended_event;
++
 +/*
-+ * Intel PT MSRs may have been reset, or left set by a previous kernel, so
-+ * invalidate the cached copies and clear stale STATUS bits.
++ * For S3, hibernation and kexec jump, the CPU that stays online may lose its
++ * Intel PT MSRs. Stop its event while they are still valid, and start it again
++ * on resume, after perf_restore_processor_state() has invalidated the cached
++ * MSR values, so that the MSRs are reprogrammed.
 + */
-+void intel_pt_reset_cpu_state(void)
++static int pt_syscore_suspend(void *data)
 +{
 +	struct pt *pt = this_cpu_ptr(&pt_ctx);
-+	int i;
++	struct perf_event *event = READ_ONCE(pt->handle.event);
 +
-+	/* Can run before pt_init(), so check the feature bit */
-+	if (!boot_cpu_has(X86_FEATURE_INTEL_PT))
-+		return;
++	if (!event)
++		return 0;
 +
-+	pt->output_base = PT_MSR_INVALID;
-+	pt->output_mask = PT_MSR_INVALID;
-+	for (i = 0; i < PT_FILTERS_NUM; i++) {
-+		pt->addr_a[i] = PT_MSR_INVALID;
-+		pt->addr_b[i] = PT_MSR_INVALID;
-+	}
++	/*
++	 * Restart only a running event. A throttled snapshot-mode event is
++	 * stopped but still has its AUX transaction open, so end that too, and
++	 * leave the restart to the unthrottle, which then does a full start.
++	 */
++	if (!(READ_ONCE(event->hw.state) & PERF_HES_STOPPED))
++		pt_suspended_event = event;
 +
-+	if (rdmsrq(MSR_IA32_RTIT_STATUS) & (RTIT_STATUS_ERROR | RTIT_STATUS_STOPPED)) {
-+		/* Fails if a previous kernel left TraceEn set */
-+		wrmsrq_safe(MSR_IA32_RTIT_STATUS, 0);
-+	}
++	pt_event_stop(event, PERF_EF_UPDATE);
++
++	return 0;
 +}
++
++static void pt_syscore_resume(void *data)
++{
++	struct perf_event *event = pt_suspended_event;
++
++	pt_suspended_event = NULL;
++
++	if (event)
++		pt_event_start(event, 0);
++}
++
++static const struct syscore_ops pt_syscore_ops = {
++	.suspend	= pm_sleep_ptr(pt_syscore_suspend),
++	.resume		= pm_sleep_ptr(pt_syscore_resume),
++};
++
++static struct syscore pt_syscore = {
++	.ops = &pt_syscore_ops,
++};
 +
  int is_intel_pt_event(struct perf_event *event)
  {
  	return event->pmu == &pt_pmu.pmu;
-diff --git a/arch/x86/events/perf_event.h b/arch/x86/events/perf_event.h
-index 9d129f97a42c..e7ddb27dccb8 100644
---- a/arch/x86/events/perf_event.h
-+++ b/arch/x86/events/perf_event.h
-@@ -2037,6 +2037,8 @@ int intel_pmu_setup_lbr_filter(struct perf_event *event);
+@@ -2041,7 +2090,11 @@ static __init int pt_init(void)
+ 		intel_pt_validate_hw_cap(PT_CAP_num_address_ranges);
  
- void intel_pt_interrupt(void);
+ 	ret = perf_pmu_register(&pt_pmu.pmu, "intel_pt", -1);
++	if (ret)
++		return ret;
  
-+void intel_pt_reset_cpu_state(void);
+-	return ret;
++	register_syscore(&pt_syscore);
 +
- int intel_bts_interrupt(void);
- 
- void intel_bts_enable_local(void);
++	return 0;
+ }
+ arch_initcall(pt_init);
 -- 
 2.53.0
 
