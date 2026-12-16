@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400840;
-	b=IFSgPQyHluFlAFUvGsSJvAdkoQr7vlQxFTcEG9+RHRz43B38DDhSeo8Omf9t2+TpdleX
-	 U3bZpaQBoS+E9HVP8xrLLry1lgghIy68FtlQ4qd87TJec28qEAVLTgYXp21ZI2UGraC0o
-	 4ue/SN+JASx2Sf/3My1mO4Di8q2wMVdJyzc5lx6khK71c2xxf15jC34lulHe6bWXWKEtR
-	 LcpVQms0YrrTU9hacCUoGXVOdnYSfzs+GScupKRNtnYqRui/t29xPp7lyWt7N2psadwyu
-	 FVBK/20zUtm/RAfg97wK6Yh7k1IM43sjaiDXqgDxjq+lDdaMYiSN38y0CR+vxRcOX6Q==
+	t=1797402325;
+	b=mjldZwkVlKQxrJYmQLVsui3DhVvrEefR+CazqYlfIrZAA15LBXYydM/h0KP9G7h3pC62
+	 MDpZ7RgviCW4UHtNkvzJOa2QZINgtel+yT2xrxPBKS2zgxsyqVEyQFFzHpQLSss/nbU7U
+	 lUw6cZihTfKzv8KQEI08TW4cLwg15B4K2DFHYqRzpkz9gnXDoc5U0eGX/g/KuWzDnhonC
+	 6+P463B+hQ+i39DCWW+t5801yQdydtVpFHepLFOpN4xmvLhXnySmWYr/xIRNjQzhr+Fpf
+	 CtcoyzVif9N5hGYEplNt/K0Oiqf/uHLsabbocwIyUI3/uA0kH2xghJ1H4N/PEH3WPqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400840;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WNLTZqFNhFkKCIJAjVqD3U/Mr0MwbiY5Bcfi4MqZ9ik=;
-	b=jkM/zJfkFOYgc2RA1JZ7fjj3b/WZiZBKi6VP2plLMiq0WOfPikWLIZITp/CVYtBEEztF
-	 QU+mnhoMTzZCuvZfcpJq4MIrwc6SDvRc23jWnz7oZVJlgKtyBNKG/Vj8OWsXuKvctoQPw
-	 uIVq5RJSZ6pylLEGugLyKzp7IyCcCiigpmBu8wOl8JBeSs+6/sRih/oRjcURW0aASzQr/
-	 +Ehpp0cH0HBboz+26dzLsr9wOvSwpf4ajvR9F2/KOvR60OoC1hN2KLqSo8SQrIChfEs1t
-	 HSe8rinU5sjpQGYl1c1YWQTqZhE6k4eKC7uYygLbMJcDFqX6exaIaKRwFsiqRrtBMLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797402325;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=GImo1ED1qmkHcnFXAg63evxlnUnvG9XVe/xX851SBis=;
+	b=zwaISJX5n1NY939hpxjVl+sFiH9OXEzm/2mPKdQWzYdaI4w99hJKqe7aGki6PAtfja55
+	 KwMc4coRu8ed//JMGwX2ZHA8/miQu3mUp49d8rPBztQuwOOv0Cfg23dXToYesMavD3qkw
+	 Fk4XuaNN6PaizjlwHdtA9RhYkpQ3JjBZuFXPvqHm6+YfTIriES+yAhGCNVIGuTn18rxP+
+	 vSldLDHKJhycjSBFd+m7TFw4nKRpp7e29EJkjscCCuLH+SUT8mtTh2MFoTnJ9eKID0Ybs
+	 boXUr00g+EW7zI/ojSpGtv+bdFap/s8UCQDH161ngbbUnn5ZXXfXu5Y01F8W7iuN5jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hrc9px+a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cS0Dy/tv";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 882AE60A3807;
-	Wed, 16 Dec 2026 06:00:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76220606A31D
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 06:25:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hrc9px+a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1AC91F01576;
-	Wed, 16 Dec 2026 06:00:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cS0Dy/tv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B5A21F00936;
+	Wed, 16 Dec 2026 06:25:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797400840;
-	bh=WNLTZqFNhFkKCIJAjVqD3U/Mr0MwbiY5Bcfi4MqZ9ik=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Hrc9px+a6GV7koC7SEcYT2ntdoI27hNYnlnpeuAECtevZwOaeypPZWGVTpT2rtece
-	 ghTyG+HF1XZAgDZGhKIKM34x2dZavbT/9B7KzfH8mTEcWVzspHrTp1J5Ba0F3ySqDW
-	 aT3+RxyRUT2+Dca/R9FwGc8p+cKCGd44xw1zraO0o2zHadVmS99ZLJ3Ho6tclUP+XG
-	 Dm8AYVGJ0D8/+3WCiRUoNvVLeODz08KUzoDwSSE58C3ghwf+fH5sZf26/LS0ttrRGE
-	 d40hcaF4qR1dUTaKKuolcvofIWEWe5l48qr9P5Y4GSSWee1blpf27Uv38RcV4r2f9B
-	 OXPX6GFaoI2cA==
-From: Namhyung Kim <namhyung@kernel.org>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>
-Cc: Ian Rogers <irogers@google.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
-	LKML <linux-kernel@vger.kernel.org>,
-	linux-perf-users@vger.kernel.org,
-	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v5 14/29] perf dso: Pass binary type to dso__data_get_fd()
-Date: Tue, 15 Dec 2026 22:00:15 -0800
-Message-ID: <20261216060030.1035826-15-namhyung@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261216060030.1035826-1-namhyung@kernel.org>
+	s=k20260515; t=1797402325;
+	bh=GImo1ED1qmkHcnFXAg63evxlnUnvG9XVe/xX851SBis=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cS0Dy/tvfmSlRCQb4/tj9iKdI47dRPU7e/4EgTvULGAcPoSsZQ4oPVA1d6b9Z+oqL
+	 1GeNzqE+aaEBoOGMROf7GJ8gklwC2NETVzMe40VdmUsBzvRxhghwczBfZOkzFQ4IE6
+	 Kr0pE7vyjIAZvpj8mZJ5DdVQsSnFKAgUXQfqBOYiKsMtREiusjSS/tk3nXNBIOQSnY
+	 rU+PMiH7hzOu12sD++VTOwfqsFNVeJEOZcI0YwQk6ePo8TvKA7FQl78c6PBqEeqBB5
+	 2fPpVzBQ5qGnM2SarjjKO0FVeapsv+wP708itinchBp3+ElKH/27lPx0akEylmVX5i
+	 X/ZTVy8dMEe0g==
+Message-ID: <sashiko-outbox-272303@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 22/29] perf dso: Do not mark permanent error on
+ EMFILE
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Namhyung Kim" <namhyung@kernel.org>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261216060030.1035826-23-namhyung@kernel.org>
 References: <20261216060030.1035826-1-namhyung@kernel.org>
+ <20261216060030.1035826-23-namhyung@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -65,143 +61,75 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 06:25:24 +0000
 
-Add an enum dso_binary_type parameter to dso__data_get_fd() instead of
-assuming dso__find_binary_type(dso), and update existing callers.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] perf dso: try_to_open_dso() retries unboundedly under persistent
+  EMFILE
+--
 
-Tested-by: Alireza Haghdoost <haghdoost@uber.com>
-Signed-off-by: Namhyung Kim <namhyung@kernel.org>
----
- tools/perf/tests/dso-data.c        |  2 +-
- tools/perf/util/dso.c              | 33 ++++++++++++++----------------
- tools/perf/util/dso.h              |  3 ++-
- tools/perf/util/unwind-libunwind.c |  6 +++---
- 4 files changed, 21 insertions(+), 23 deletions(-)
+commit 7caab7d2c46daf5aa168584e4e41a13081bb909d
+Author: Namhyung Kim <namhyung@kernel.org>
 
-diff --git a/tools/perf/tests/dso-data.c b/tools/perf/tests/dso-data.c
-index edcecc73235e615c..ad0fb5a904c36fa5 100644
---- a/tools/perf/tests/dso-data.c
-+++ b/tools/perf/tests/dso-data.c
-@@ -108,7 +108,7 @@ static int dso__data_fd(struct dso *dso, struct machine *machine)
- {
- 	int fd = -1;
- 
--	if (dso__data_get_fd(dso, machine, &fd))
-+	if (dso__data_get_fd(dso, machine, dso__find_binary_type(dso), &fd))
- 		dso__data_put_fd(dso);
- 
- 	return fd;
-diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index 328d84a7c47a725d..ce63a90317c9a2dd 100644
---- a/tools/perf/util/dso.c
-+++ b/tools/perf/util/dso.c
-@@ -1127,8 +1127,19 @@ bool dso__data_is_open(struct dso *dso, enum dso_binary_type type)
- 	return open;
- }
- 
--static bool __dso__data_get_fd(struct dso *dso, struct machine *machine,
--			       enum dso_binary_type type, int *fd)
-+/**
-+ * dso__data_get_fd - Get dso's data file descriptor
-+ * @dso: dso object
-+ * @machine: machine object
-+ * @type: binary type of DSO data file
-+ * @fd: pointer to store file descriptor
-+ *
-+ * External interface to find dso's file for @type, open it and
-+ * returns file descriptor.  It should be paired with
-+ * dso__data_put_fd() if it returns true.
-+ */
-+bool dso__data_get_fd(struct dso *dso, struct machine *machine,
-+		      enum dso_binary_type type, int *fd)
- 	__cond_acquires(true, &dso__data_open_lock)
- {
- 	struct dso_data_entry *entry;
-@@ -1157,20 +1168,6 @@ static bool __dso__data_get_fd(struct dso *dso, struct machine *machine,
- 	return false;
- }
- 
--/**
-- * dso__data_get_fd - Get dso's data file descriptor
-- * @dso: dso object
-- * @machine: machine object
-- *
-- * External interface to find dso's file, open it and
-- * returns file descriptor.  It should be paired with
-- * dso__data_put_fd() if it returns non-negative value.
-- */
--bool dso__data_get_fd(struct dso *dso, struct machine *machine, int *fd)
--{
--	return __dso__data_get_fd(dso, machine, dso__find_binary_type(dso), fd);
--}
--
- void dso__data_put_fd(struct dso *dso __maybe_unused)
- {
- 	mutex_unlock(&dso__data_open_lock);
-@@ -1860,7 +1857,7 @@ uint16_t dso__e_machine_endian(struct dso *dso, struct machine *machine, uint32_
- 		return EM_NONE;
- 	}
- 
--	if (__dso__data_get_fd(dso, machine, dbt, &fd)) {
-+	if (dso__data_get_fd(dso, machine, dbt, &fd)) {
- 		e_machine = dso__read_e_machine_endian(dso, fd, e_flags, is_big_endian);
- 		dso__data_put_fd(dso);
- 	} else if (e_flags) {
-@@ -2372,7 +2369,7 @@ enum dso_type dso__type(struct dso *dso, struct machine *machine)
- 	int fd = -1;
- 	enum dso_type type = DSO__TYPE_UNKNOWN;
- 
--	if (dso__data_get_fd(dso, machine, &fd)) {
-+	if (dso__data_get_fd(dso, machine, dso__find_binary_type(dso), &fd)) {
- 		type = dso__type_fd(fd);
- 		dso__data_put_fd(dso);
- 	}
-diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-index 9824649796617b65..dce71154b9ef01d9 100644
---- a/tools/perf/util/dso.h
-+++ b/tools/perf/util/dso.h
-@@ -940,7 +940,8 @@ void dso__set_module_info(struct dso *dso, struct kmod_path *m,
- */
- bool dso__data_is_open(struct dso *dso, enum dso_binary_type type)
- 	__must_not_hold(&dso__data_open_lock);
--bool dso__data_get_fd(struct dso *dso, struct machine *machine, int *fd)
-+bool dso__data_get_fd(struct dso *dso, struct machine *machine,
-+		      enum dso_binary_type type, int *fd)
- 	__cond_acquires(true, &dso__data_open_lock);
- void dso__data_put_fd(struct dso *dso) __releases(&dso__data_open_lock);
- void dso__data_close(struct dso *dso) __must_not_hold(&dso__data_open_lock);
-diff --git a/tools/perf/util/unwind-libunwind.c b/tools/perf/util/unwind-libunwind.c
-index 6052383e862b7c9d..35de6b5780f6f8af 100644
---- a/tools/perf/util/unwind-libunwind.c
-+++ b/tools/perf/util/unwind-libunwind.c
-@@ -245,7 +245,7 @@ static int read_unwind_spec_eh_frame(struct dso *dso, struct unwind_info *ui,
- 	int ret, fd;
- 
- 	if (dso__data(dso)->eh_frame_hdr_offset == 0) {
--		if (!dso__data_get_fd(dso, ui->machine, &fd))
-+		if (!dso__data_get_fd(dso, ui->machine, dso__find_binary_type(dso), &fd))
- 			return -EINVAL;
- 
- 		/* Check the .eh_frame section for unwinding info */
-@@ -295,7 +295,7 @@ static int read_unwind_spec_debug_frame(struct dso *dso,
- 	 *    has to be pointed by symsrc_filename
- 	 */
- 	if (ofs == 0) {
--		if (dso__data_get_fd(dso, machine, &fd)) {
-+		if (dso__data_get_fd(dso, machine, dso__find_binary_type(dso), &fd)) {
- 			ofs = elf_section_offset(fd, ".debug_frame");
- 			dso__data_put_fd(dso);
- 		}
-@@ -442,7 +442,7 @@ int __libunwind__find_proc_info(void *as, uint64_t ip, void *pi, int need_unwind
- 		const char *symfile;
- 		struct libarch_unwind__dyn_info di = {};
- 
--		if (dso__data_get_fd(dso, ui->machine, &fd)) {
-+		if (dso__data_get_fd(dso, ui->machine, dso__find_binary_type(dso), &fd)) {
- 			if (elf_is_exec(fd, dso__name(dso)))
- 				base = 0;
- 			dso__data_put_fd(dso);
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+perf dso: Do not mark permanent error on EMFILE
 
+This commit propagates negative errno values from do_open() and keeps
+DSO_DATA_STATUS_UNKNOWN instead of DSO_DATA_STATUS_ERROR when
+try_to_open_dso() fails with -EMFILE.
+
+> diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+> index 0eabb389bf699..fe46bb045ad9b 100644
+> --- a/tools/perf/util/dso.c
+> +++ b/tools/perf/util/dso.c
+
+[ ... ]
+
+> @@ -1098,19 +1100,27 @@ static void dso_data__set_status(struct dso *dso,=
+ enum dso_binary_type type,
+>  	}
+>  }
+> =20
+> -static void try_to_open_dso(struct dso *dso, struct machine *machine,
+> -			    struct dso_data_entry *entry)
+> +static int try_to_open_dso(struct dso *dso, struct machine *machine,
+> +			   struct dso_data_entry *entry)
+>  	__must_hold(&dso__data_open_lock)
+>  {
+>  	int fd;
+> +	enum dso_data_status status;
+> =20
+>  	if (entry->fd >=3D 0)
+> -		return;
+> +		return 0;
+> =20
+>  	fd =3D open_dso(dso, machine, entry);
+> -	dso_data__set_status(dso, entry->type,
+> -			     fd >=3D 0 ? DSO_DATA_STATUS_OK :
+> -				       DSO_DATA_STATUS_ERROR);
+> +	if (fd >=3D 0)
+> +		status =3D DSO_DATA_STATUS_OK;
+> +	else if (fd =3D=3D -EMFILE)
+> +		status =3D DSO_DATA_STATUS_UNKNOWN;
+> +	else
+> +		status =3D DSO_DATA_STATUS_ERROR;
+> +
+> +	dso_data__set_status(dso, entry->type, status);
+
+[Severity: Low]
+Can leaving the status as DSO_DATA_STATUS_UNKNOWN on -EMFILE cause
+unbounded retries when file descriptor exhaustion persists?
+
+When non-DSO descriptors hold RLIMIT_NOFILE full and dso__data_open_cnt is
+0, no DSO fds can be evicted.  Hot post-processing paths like
+intel_pt_walk_next_insn() rely on DSO_DATA_STATUS_ERROR to fast-fail
+locklessly, so every access instead re-enters try_to_open_dso().
+
+Each retry acquires dso__data_open_lock and dso__lock(dso), allocates a
+filename buffer, and repeats failing stat() and open() syscalls.  Consider
+bounding or rate-limiting -EMFILE retries before falling back to
+DSO_DATA_STATUS_ERROR.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216060030.1035=
+826-1-namhyung@kernel.org?part=3D22
