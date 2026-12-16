@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444569;
-	b=edwPsmdkWDVvimHPbqHNjzHrsRwm2D9tsSE88eVrjgHdXTWx7lRORtM6DztHn87/Z4eF
-	 XInKEBX+mJYbRdpPoCFbgdm2Bxr5gy9fIihrT27UtOhLaIY1KYNIu9uPDWA4J5XW1O9wq
-	 J3PYOp/yCA0uz5zUfJhmYdwopRX7k1+hIBonz53p6LfcekU1r9nODGKXl+15136AXD2GY
-	 LywaTMGTNwPWXCTmqo6MoN8OyXizHWPTatiqeYItUJGuiygcWZassBUnDM5uXJlvy6qKk
-	 Hc88UNftxuNmeJkaVg0GrEHqR5bpY71/B89DGk2fi+GElonRUV/CtH9E3TL9dumy67w==
+	t=1797444718;
+	b=nxaFTnJ89kGhcuB/0gkTwdoE7faIrVwq369tVWcNvOFwm2WDWWj2aXq0Rn5msNRU18aR
+	 odwcU7Eco1/5ZNa6pPAWdRojjJDEuPrDlZQVjZdIesXeUp5o1rrtoNhFIC5sTe41S/8tI
+	 GYSrDI6EzuPgZxdS1raCRYQ25ZY3lvhTDqo28tff7/o64Dn6wRL3tvKEJHXQEu3IeQr8H
+	 U00N0wwyEVB+hWlfhtJnZZjnUJRWYVMhDN2Xn2zcHsf+LHXme+b9TT5sry9WtX8OxZgQh
+	 Mhu8eeUqmjXXpyRC1xIoWzTgwlEXbO9PoaywnJDeFgLFrDmZIVBD3qz/+kFbaWB+/kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444569;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444718;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ODr4iAie/beSG0zc3i8P+16PSU5iWBUfaKsu3Fs97UE=;
-	b=wxWI04ayGNfnjvKSs9bprnrofh4roDDbmA2O8RNoeczoIf9DhiU05ChU7Yyj4XRmUq1l
-	 N1Y8YYAhTiKAR0LhvKJbjrh4ftGrxt7L23YvErrAgmrVEtnu2MWTcFv24V6dJClbZYmjp
-	 aGlZ+ztUCezmiZyES33xoZoomNacyEP9/pvjuCWCBo8CU9d3hGixN0uEPOxofkXROY5Ym
-	 fiXpl4EPWqHthqrauBDC93uOrDOutEiSLqeXZ6b+Fob+h0aLUYCkaXLf/WzjNVtXW1+qu
-	 QaUkQcZ5UQl3fYWjFKU5FQ2yf+iP2mFKxWRhLIESW5i+Wtvfgkc2ogFg3qUR7ae174Q==
+	bh=NkW4CwtQrPzG0dgqrP7qV6Yc5LYWPr15a/d7KYnCG98=;
+	b=4ImWbRaJ6hyq1LDOMubZqTj0gtTcMq2j1bgfwA7JtprsJu0nAScvRsnwEoBTM19/D8Fp
+	 wgZi9LUvauQkz61PuuGxRfuv156su+jtmbF6JTX3Sxr6keBM0PyqCfKp9xOCgEtKzhIuH
+	 BIUxup2gsWj+Rrx9w148jGzejWutFgcvAe26W3QSA3S/I5f34kw3liP5zKRTkwU7769L1
+	 eWagOexOVHcV8yRFAhpst1QQcvOKWAe/VDsxHdPANBUAwgEfQg2F0kfYA7DVaXW1Uz1mv
+	 QBK0PC3nIeOTDCQF/iuAD55CAjVsIbt3whNnHcjBRGJHrJFq8ZgumaJkPedahurvLbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DaFf646r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RgiD9IS3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81D27606A684
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 18:09:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29AD7606A6AA
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 18:11:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DaFf646r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CC1A1F00936;
-	Wed, 16 Dec 2026 18:09:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RgiD9IS3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6C471F01566;
+	Wed, 16 Dec 2026 18:11:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797444569;
-	bh=ODr4iAie/beSG0zc3i8P+16PSU5iWBUfaKsu3Fs97UE=;
+	s=k20260515; t=1797444718;
+	bh=NkW4CwtQrPzG0dgqrP7qV6Yc5LYWPr15a/d7KYnCG98=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DaFf646rqB3MVLNR2w+ztiX0vT6Q/euhf8fJNwQgtjjtXzaiK1Hbx4S7tUnI+90QH
-	 SodAqxkBLFUJpdWI8qCr0bH7oOT+X7fAVTfH6/bInhptFi8Oone8bxsAmDVk+6ihEs
-	 ANRvhqahkb86kk/a2/nLKIxCXOIu7DAP253nAlLYannJ9CycJZBHiod39FIp9YVn27
-	 fDBLZaDjicVL813B3+MMTavG0hIH5ijh8VP5zUizUG0useGJjfUvvUxrarosp6Bdpm
-	 tVtyy8X+hb38x/jwWxDtmhdjBK9LwgY2tGErqH5tVtyyqmdeG5i+NzHhQEpAmaSiAE
-	 vi4be9wCcpxyw==
-Message-ID: <sashiko-outbox-273639@kernel.org>
+	b=RgiD9IS3A6OmZgZM1vCVjd+7xiddGgX+aiYDN/Cz16U/AaOLcG4mReiJIWLFhz2WK
+	 YWci/zw9KxlOactTvEcvWQyvYuX3IdFCr3rnytFUlAzZfJLjFNuj+eqdpV+DVFxprh
+	 ImPiMs2tUMPrcpKsKc7zIEBt9BrlIwWBRNQgwIwa2YT5tluVvV/a+f8bNsSNJcBCV+
+	 FEC80dl4gnD0zCO96zglptCNMm63KvxgFPFHTnukqn7Ig0vHchYkJQbO17dXGoRja+
+	 9cbFQ17PammaWc56t0BktTOePP5h6oMkmDQpNl9p/ooi2qQupiXq0BCs/jR/XX6myM
+	 gmwsRbyoelnzQ==
+Message-ID: <sashiko-outbox-273640@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH V2 14/14] perf/core: Stop task events at reboot
+Subject: Re: [PATCH V2 13/14] perf/x86/intel/pt: Stop and restart the event
+ across syscore suspend
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Adrian Hunter" <adrian.hunter@intel.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261216173958.102826-15-adrian.hunter@intel.com>
+In-Reply-To: <20261216173958.102826-14-adrian.hunter@intel.com>
 References: <20261216173958.102826-1-adrian.hunter@intel.com>
- <20261216173958.102826-15-adrian.hunter@intel.com>
+ <20261216173958.102826-14-adrian.hunter@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -60,95 +61,126 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 18:09:28 +0000
+Date: Wed, 16 Dec 2026 18:11:56 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] perf/core: missing cpus_read_lock() or smp_mb() in
-  perf_reboot()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] perf/x86/intel/pt: NMI PMI and throttle race across
+  pt_syscore suspend/resume
+- [Medium] perf/x86/intel/pt: stale cached MSRs in pt_syscore_resume()
+  without reset
 --
 
-commit b29eb758ebd87d9177552410f1bd749f422a906b
+commit 7e4de7f1e74fea5d6124d851c48ef65772b4616b
 Author: Adrian Hunter <adrian.hunter@intel.com>
 
-perf/core: Stop task events at reboot
+perf/x86/intel/pt: Stop and restart the event across syscore suspend
 
-This commit sets a perf_shutting_down flag in perf_reboot() so
-ctx_sched_in() stops scheduling events onto the hardware, then sends an
-IPI to each online CPU to reschedule its contexts and take active task
-events off the hardware before exiting CPU contexts.
+This commit adds syscore suspend and resume callbacks to stop an active
+Intel PT event on the remaining online CPU before suspend and restart it
+on resume so its MSRs are reprogrammed.
 
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index 3f66e3184d809..7af1f8ef92d0d 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
+> diff --git a/arch/x86/events/intel/pt.c b/arch/x86/events/intel/pt.c
+> index 41ef215ca4cbe..9e1311828ae9d 100644
+> --- a/arch/x86/events/intel/pt.c
+> +++ b/arch/x86/events/intel/pt.c
 
 [ ... ]
 
-> @@ -15582,11 +15589,32 @@ int perf_event_exit_cpu(unsigned int cpu)
->  	return 0;
+> @@ -1978,6 +1979,54 @@ void intel_pt_reset_cpu_state(void)
+>  	}
 >  }
 > =20
+> +static struct perf_event *pt_suspended_event;
+> +
 > +/*
-> + * Reschedule this CPU's CPU context and current task context, for all P=
-MUs.
-> + * With perf_shutting_down set, this takes all their events off the hard=
-ware,
-> + * but still leaves the contexts scheduled in, so their state stays as u=
-sual:
-> + * the contexts are active and the task context is cpuctx->task_ctx.
+> + * For S3, hibernation and kexec jump, the CPU that stays online may los=
+e its
+> + * Intel PT MSRs. Stop its event while they are still valid, and start i=
+t again
+> + * on resume, after perf_restore_processor_state() has invalidated the c=
+ached
+> + * MSR values, so that the MSRs are reprogrammed.
 > + */
-> +static void __perf_reboot_resched(void *info)
+> +static int pt_syscore_suspend(void *data)
 > +{
-> +	perf_pmu_resched(NULL);
-> +}
+> +	struct pt *pt =3D this_cpu_ptr(&pt_ctx);
+> +	struct perf_event *event =3D READ_ONCE(pt->handle.event);
 > +
->  static int
->  perf_reboot(struct notifier_block *notifier, unsigned long val, void *v)
->  {
->  	int cpu;
-> =20
+> +	if (!event)
+> +		return 0;
+> +
 > +	/*
-> +	 * Tasks keep running until the end, so removing CPU events is not
-> +	 * enough. Stop all events from being scheduled in, then reschedule
-> +	 * every CPU, which takes whatever is active off the hardware, including
-> +	 * task events. A sched-in already in progress on a CPU completes before
-> +	 * the IPI there, and any later one sees the flag.
+> +	 * Restart only a running event. A throttled snapshot-mode event is
+> +	 * stopped but still has its AUX transaction open, so end that too, and
+> +	 * leave the restart to the unthrottle, which then does a full start.
 > +	 */
-> +	WRITE_ONCE(perf_shutting_down, true);
-> +	on_each_cpu(__perf_reboot_resched, NULL, 1);
+> +	if (!(READ_ONCE(event->hw.state) & PERF_HES_STOPPED))
+> +		pt_suspended_event =3D event;
 > +
->  	for_each_online_cpu(cpu)
->  		perf_event_exit_cpu(cpu);
+> +	pt_event_stop(event, PERF_EF_UPDATE);
+> +
+> +	return 0;
+> +}
 
 [Severity: Medium]
-Can a concurrently onlining CPU miss the __perf_reboot_resched IPI and
-still see perf_shutting_down as false in ctx_sched_in()?
+Can an NMI race with pt_syscore_suspend() and leave pt_suspended_event
+pointing to an event that should stay stopped or throttled?
 
-perf_reboot() runs from reboot_notifier_list before
-migrate_to_reboot_cpu() calls cpu_hotplug_disable().  on_each_cpu() reads
-cpu_online_mask in smp_call_function_many_cond() after only get_cpu(),
-with no barrier ordering it after WRITE_ONCE(perf_shutting_down, true).
+syscore_suspend() disables IRQs but not NMIs, and runs before
+lapic_suspend() masks APIC_LVTPC.  Because pt_suspended_event is recorded
+before pt_event_stop() clears pt->handle_nmi, an NMI PMI can stop the
+event in between:
 
-CPU0                               CPU1 (coming online)
-perf_reboot()
-  WRITE_ONCE(perf_shutting_down,
-             true)
-  on_each_cpu(...)
-    reads cpu_online_mask (cpu1=3D0)
-                                   set_cpu_online(cpu1, true)
-                                   ctx_sched_in()
-                                     READ_ONCE(perf_shutting_down) =3D=3D 0
-                                     <-- programs PMU hardware
+pt_syscore_suspend()
+  if (!(event->hw.state & PERF_HES_STOPPED))
+    pt_suspended_event =3D event
+  <NMI>
+    intel_pt_interrupt()
+      perf_aux_output_begin() fails
+      event->hw.state |=3D PERF_HES_STOPPED
+  pt_event_stop(event, PERF_EF_UPDATE)
+    WRITE_ONCE(pt->handle_nmi, 0)
+...
+pt_syscore_resume()
+  pt_event_start(event, 0)  <-- restarts stopped event
 
-Without ordering, Store-Load reordering allows CPU0 to skip CPU1 in
-on_each_cpu() while CPU1 still observes perf_shutting_down as false and
-schedules hardware events onto its PMU, leaving them active across kexec.
+A sibling core PMU counter NMI can also throttle the group via
+perf_event_throttle_group() while APIC_LVTPC is unmasked (before
+lapic_suspend() or after lapic_resume()), setting event->hw.interrupts
+to MAX_INTERRUPTS so pt_syscore_resume() restarts a throttled event.
 
-Wrapping perf_reboot() in cpus_read_lock()/cpus_read_unlock() would
-serialize both on_each_cpu() and for_each_online_cpu() against CPU
-hotplug and order the perf_shutting_down store before any later bringup.
+Clearing pt->handle_nmi with a barrier() before checking event->hw.state
+in pt_syscore_suspend(), and skipping the restart in pt_syscore_resume()
+when event->hw.interrupts =3D=3D MAX_INTERRUPTS, would close both windows.
+
+> +
+> +static void pt_syscore_resume(void *data)
+> +{
+> +	struct perf_event *event =3D pt_suspended_event;
+> +
+> +	pt_suspended_event =3D NULL;
+> +
+> +	if (event)
+> +		pt_event_start(event, 0);
+> +}
+
+[Severity: Medium]
+What if syscore_resume() runs without perf_restore_processor_state()
+having invalidated the cached PT MSR values?
+
+Callers like xen_suspend() in drivers/xen/manage.c call syscore_suspend()
+and syscore_resume() without restore_processor_state().  If the hypervisor
+resets the PT MSRs across suspend, pt_config_buffer() sees matching cached
+pt->output_base and pt->output_mask values and skips wrmsrq().
+
+pt_config_start() then sets RTIT_CTL_TRACEEN with hardware
+MSR_IA32_RTIT_OUTPUT_BASE at 0, corrupting physical page 0 or ToPA targets
+read from it, and pt_config_filters() skips restoring address filters.
+
+Calling intel_pt_reset_cpu_state() before pt_event_start() here would
+cover all syscore callers.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216173958.1028=
-26-1-adrian.hunter@intel.com?part=3D14
+26-1-adrian.hunter@intel.com?part=3D13
