@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409752;
-	b=HNxwEf7BwxAQaSiBwn2ttLuf/HtVUo5bnMwTZSq2rKjBk3MnTDmwc/wzjVfHKit04syc
-	 i8TMjCpL3HWcWSSJVMNdz1KS1Ii/GEbTchVamRAc29VT1Li+vMPmKuy84W6TbzxZxE6c+
-	 jmwQWY0NFxLw7REfd6Z0XxOj8ptW5Z7tTdnHbX6wWVZ1Lo+s/HIn/n5N8LSJY/KwIQXaL
-	 Dcu9mVJQ/9tqPjDRWOiYMJlLl+QCLpaz8zNY8MYug/7CdXsUWWD0EmJMo73Sd4SvObNIY
-	 kknJrcO/0xu1JO7zBA7+EJbCozvrWcIFIjydWJQEY0H/KlfTg5bV9aSEIP08FsGsdSA==
+	t=1797410256;
+	b=zOyxGdfRmzQTf65t2DsZ1sgfVxvvrHkJcORbJ40OqCNuOd/cYzvZDjtmQ1lsgR/x+nzX
+	 l6l+CgIPfglxuDpHIJ3RKXrymB5ZDv8M/amLlQ+1EKYoJdKj2qPAAZYtiURjssuDXqxG2
+	 DjlFL/ERCZjNYK7zmCmOHVgTtJfrzdZM0x76J4qwZ4TdkgtP+ttjy5lu2bCi5KR4r3IIU
+	 A8aRoVRinY8dkYgshkzVLnP9baOT2skmyMlNOENcG1oP3WFLN2hjWRu77Z9HtFy54ANy4
+	 ekKW/slKbyF7QwCSWsmVF6NtVOZ5YMfTvQBN8nyvCg4btaCis9ZfUJBxsKdw3ErZbpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409752;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=4/eSrwPZfllOsHrNrbIoXlUW4Ka1Z5N+692I8igjp+E=;
-	b=y6aJGlAOMWk8CrpNNd90JnQkfsYlI4kIt4AxjG3RtXdoQNT02EhD1zp9dJYTvwxYJBv4
-	 oaoup9Pxt+ncijBmuuc1x4AZrS9GTLeuEilxLQaH+le1o0h9YnJe31uZ47JwlJs7OW1Xn
-	 FGB8DxZAYziEI7P+8GE6MjfeGH2F8n8+dAx/51GYVdtfW85ghDt7S50lY0r8L53sOSBxP
-	 WuBgC8aobbryB0HQMDK3R40Q6WXwzj6Rv3qGE4fnpPisWCv+bTOgeMTDHp9kHTfYY9m9P
-	 l4h8dl2TOje1MMdUAALZruFgSxVgk11K9Fs4NGHCYGwbwHVTW0F2O7j4Lk87+Fww66g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410256;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=MZoq75uIviMS/uvvKd+iScOr7MW+Vp2dkfN+Gzzd3tE=;
+	b=RIK7AwDC+EQU7hNs6jTCt66HOvZUjX4B9o8h18jCFlCFRNi/r9X/2Kfxl0XygM28z2UR
+	 IKuSx+yEA59t/c37LuGU97hRCyzCZYT1mOnL3z9Ldc9JxaFWxKF/RDEU6IK6RhAbO74KF
+	 uxH+bb6Rwrtja1rPeGc1afmYbwCVRJsgJHEJNy4fyxHbf4K7XOH0NtdzQrr6E6vkR8r+Q
+	 u6TGJtx6JZ7MCtm4JVkh3VFOssDHvcSthhkZCludhaK742KzU3WAfx0rgDVi7ON8eTE/H
+	 wNW1FtrUv8DfcUfIdURCM82gXhg/tStwWKu4iHe11W8Q5e1YuPkQ43ASA/Y5JMHr56Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=edXI4v+Z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aJhbLCxo;
+	arc=none smtp.remote-ip=91.218.175.56
+Received: from mta0.migadu.com (out-56.mta0.migadu.com [91.218.175.56])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F842606A31F
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 08:29:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A24D606A31F
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 08:37:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A24D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=edXI4v+Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC5221F00936;
-	Wed, 16 Dec 2026 08:29:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797409751;
-	bh=4/eSrwPZfllOsHrNrbIoXlUW4Ka1Z5N+692I8igjp+E=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=edXI4v+Zftn79LJOI2BoF+LGBERvLIn2MW9YWC5vNesZd2ErF7cDyxzn5KclxNxGN
-	 9hSwj501PQ6iCsaBTYOGBnmS66fxpIbBAxprEVN+XDizanaJidQmI90oc6Uu2rYgWV
-	 l/wtQO9bwAWxFx3IIOWBFKt3stzGugeItByyT0VlwMjU4sBsPAlpuBB7Qm0/yNRSGQ
-	 tshzSbg6r0S3sATtJ4LYVtO4xxno8+8LPgMqkYdT0EOfQlBSQNAl4ui9F0nSaOSsFN
-	 sRYZtebuqppyRieIEFMQwqQhsZ8aJuf4thcTSJe79cvsJGPXrodK218FhcaDUDQW04
-	 C54rb5p5W0uOw==
-Message-ID: <sashiko-outbox-272510@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 19/24] perf session: Add dsos, machine, and
- perf_session shrinking
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ian Rogers" <irogers@google.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261216055313.281856-20-irogers@google.com>
-References: <20261216055313.281856-1-irogers@google.com>
- <20261216055313.281856-20-irogers@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aJhbLCxo
+X-Envelope-To: linux-perf-users@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=XYIeME+Yw0o0kbLCyjAfAUB9tNBFzG5GWNqcATYWTtA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797410251; v=1; x=1798015051;
+ b=aJhbLCxoCKUiKBZlX3URuSjRdLbXgMUsnm+fXkuwSLEoXXFw8lAAfuaOIsiF1eMidg2Gi9Hd
+ sKU89lht2uMMO/VlG1VyAcM9CxuOMjb80L3b3mrQFyE/HjYHVcI9fAt609YzSWbnBCsxhFRL+Wi
+ Fq4RaNBHjvS1Gew9wMxkyCpI=
+X-Envelope-To: linux-perf-users@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 85fbae40607bdecd;
+	Wed, 16 Dec 2026 08:37:31 +0000
+X-Mizu-Trace-ID: 85fbae40607bdecd
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <69a037b4-95ac-40fa-8f63-1f9e6b2b82ba@linux.dev>
+Date: Wed, 16 Dec 2026 00:37:24 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,56 +58,92 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:29:11 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [External] Re: [PATCH v9 00/20] Add Counter delegation ISA
+ extension support
+To: yunhui cui <cuiyunhui@bytedance.com>, Paul Walmsley <pjw@kernel.org>
+Cc: patchwork-bot+linux-riscv@kernel.org, linux-riscv@lists.infradead.org,
+ will@kernel.org, acme@kernel.org, anup@brainfault.org, irogers@google.com,
+ robh@kernel.org, mark.rutland@arm.com, jolsa@kernel.org, krzk+dt@kernel.org,
+ james.clark@linaro.org, namhyung@kernel.org,
+ linux-arm-kernel@lists.infradead.org, conor@kernel.org,
+ linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ devicetree@vger.kernel.org
+References: <20260807-counter_delegation-v9-0-58658104e487@meta.com>
+ <179680500590.1711737.8437743032289997375.git-patchwork-notify@kernel.org>
+ <1a89bc07-b216-4a0b-90cb-2d3275d8a451@linux.dev>
+ <b1c518a0-837b-27fd-78e4-875360d4a9ff@kernel.org>
+ <4ea46c9f-8b54-4d53-925a-ca541548366d@linux.dev>
+ <CAEEQ3w=LcsYmOX-NRdj-_ximD+TpQzMb2+1iwTbDkGDDu=Swrw@mail.gmail.com>
+Content-Language: en-US
+From: Atish Patra <atish.patra@linux.dev>
+In-Reply-To: <CAEEQ3w=LcsYmOX-NRdj-_ximD+TpQzMb2+1iwTbDkGDDu=Swrw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] perf: shrink API locking contracts omit dso__data_open_lock
---
 
-commit 00a8d3260beb219953f5aac0d9a1ca62394b0ade
-Author: Ian Rogers <irogers@google.com>
+On 12/14/26 5:32 AM, yunhui cui wrote:
+> Hi Atish,
+>
+> On Mon, Dec 14, 2026 at 5:24 PM Atish Patra <atish.patra@linux.dev> wrote:
+>>
+>> On 12/11/26 7:40 PM, Paul Walmsley wrote:
+>>> Hi Atish,
+>>>
+>>> On Fri, 11 Dec 2026, Atish Patra wrote:
+>>>
+>>>> Hi Paul,
+>>>> I have sent a v10 based on riscv/for-next that you can apply directly after
+>>>> dropping the existing patches.
+>>>> If it is too much hassle, please let me know. I can send the fix commits for
+>>>> appropriate original commits that
+>>>> you can squash as well. Please let me know whatever you prefer.
+>>>>
+>>>> Thanks for rebase and queuing the patches!
+>>> Thank you for updating the series so quickly.  I went ahead and replaced
+>>> the rebased v9 with your v10 in riscv/for-next.
+>>>
+>> Thanks. Sashiko found couple of minor regression against mainline this time
+>> due to previous rebase errors. I will send a separate fix for that. If
+>> you can squash
+>> it, that would be great.
+>>
+>> The other sashiko review comment/proposed fixes are new corner case bugs
+>> that I will
+>> send a separate series that can be merged later.
+>>
+> Thanks for the update and for working on the fixes.
+>
+> Sashiko review:
+> https://sashiko.dev/#/patchset/20261211-counter_delegation-v10-0-f1cf3eba83ab%40meta.com
+>
+> Some of these are real functional issues, including:
+>
+> - Patches 6/10 and 8/10: with perf_user_access=2, a cycles event can be
+> assigned to hpmcounter3 and advertised as readable from userspace,
+> but reading it causes SIGILL.
+Yes. I am working on all the functional fixes and will try to send it 
+tomorrow.
 
-perf session: Add dsos, machine, and perf_session shrinking
+> ...
+>
+> Personally, I'd suggest sending a v11 incorporating the functional
+> fixes along with the rebase corrections, so the complete series can
+> be reviewed and tested together before it is sent upstream.
 
-This commit adds container-level shrinking helpers for struct dsos, struct
-machine, struct machines, and struct perf_session to reclaim unreferenced
-symbols, DSOs, and cached debuginfo handles.
+IMO, these are just fixes and can go in separately. Some of them exist 
+mainline while some present in v10.
+I could group together the fixes based on various esoteric use cases 
+Sashiko comes up
+so that it would be easier to review and we can land everything before 
+7.5 release.
+If squashed into the v11, it would be just lost in the big series.
 
-> diff --git a/tools/perf/util/dsos.h b/tools/perf/util/dsos.h
-> index b3c6a6e9ced5f..6761d73468690 100644
-> --- a/tools/perf/util/dsos.h
-> +++ b/tools/perf/util/dsos.h
+But I would go with whatever Paul prefers as I suggested in the other 
+thread.
 
-[ ... ]
-
-> + * Locking: acquires dsos->lock internally (and trylocks dso__lock(),
-> + * dso__cache_lock(), and symbols->lock). Callers must not hold dsos->lo=
-ck,
-> + * dso__lock(), dso__cache_lock(), or symbols->lock.
-> + */
-> +size_t dsos__shrink_batch(struct dsos *dsos, struct dso_shrink_batch *ba=
-tch,
-> +			  struct dsos_shrink_cursor *cursor,
-> +			  unsigned int *initial_cnt);
-> +size_t dsos__shrink(struct dsos *dsos);
-
-[Severity: Low]
-Should this locking contract also include dso__data_open_lock (and the same
-for machine__shrink(), machines__shrink(), and perf_session__shrink())?
-
-dsos__shrink_batch() takes dsos->lock and calls dso__shrink_defer() and
-dso__try_evict_defer(), which both trylock dso__data_open_lock.
-
-Calling these helpers while holding dso__data_open_lock (e.g. between
-dso__data_get_fd() and dso__data_put_fd()) inverts the dsos->lock ->
-dso__data_open_lock order from dsos__purge() -> dso__put() ->
-dso__data_close(), and prevents fd closure and DSO eviction.
-
-Listing dso__data_open_lock in the locking comments and adding
-__must_not_hold(&dso__data_open_lock) on the declarations, as on dso__put()
-and dso__data_close(), would match the actual lock requirements.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216055313.2818=
-56-1-irogers@google.com?part=3D19
+> Thanks,
+> Yunhui
+>
+>
+>>> - Paul
