@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407642;
-	b=pB8hQkJC9poMdjg8z14x06ZO9t7tee03hT0GdQm++5jqpqZMcIbXdVs627b70N8FI/an
-	 tziPfcAw82yHeD/hXFvA+d1VdqDIZ6jeoVPxj3jdkamnNojF62W9n/cGLWTJP0Th72IeU
-	 5mrzT09bRdOSaVdgeoy5i6wWjJRTzIdY/z/8VIwQA1lBy4c4CUxuCCRhsw2sHFayjrCln
-	 f+Q8T6qFLVgn1XXLAx3ggkT4fX8N//MwndMHsb4tWBLhFuHa0R7KPqamV0zkRr1mh6W9k
-	 ODijoV9r5UB0Rxc6m7elF4tz54rZSHjX08sqcw0Gobv/nWd2zSTH0JgFBAdrIqlYogw==
+	t=1797407645;
+	b=mcuZm6aKKeem3RNowV/Odhs822rF7wCxZdZVSoDhM9HXcW4/QMsNpIH9YoaDXQBvLqkL
+	 ZCk9jFt/aV9BRbI7M9gS2jv4JXGwYvAUHbc1fkMcdck7uPGGrXPwnCuYBj/gaeqaAfi5Q
+	 ptAgCYe3tb2vBVNki6hA4lKo/LgbDo2F6OJ49MvJX1aff01g+GEOLQbBPN30p4b1lQLmq
+	 ukWwzAeUAY2GzPlTjGlGoNVFUahdMcSLRCRuMm4r5s3Lg7VVobsLuKMqw2dIvumjhTXt1
+	 T3kU8tNeLgI3K9gN8PeL/Dn8pvgRlPOxx2E27P8qSrsJLULKB6D6ylvsnHy/nPLOxqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407642;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407645;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=MsN4ekA+SCaQA1/WWV61C/hPQQi5M5Ky3LYJRhAtNIs=;
-	b=VjZw0LyWIjh8ZyiwrMuizIYQa5MTqg0QQCBjgkCsM5TW4GJMuWfFFJT360qAYI91j6Iz
-	 txPVqF7r0K4UVu/WbSGZIG8zwxEWotIAjTcmyBFhOfDv4uCbpCJXeyzcZZPFofov0P/6f
-	 HSKRBVoTkqg95G0mCq4T6Pxo1SuFqBW/V9w9wpTwxHaTgnD074X3dkzaPUbGs5aosHn2D
-	 mg5kcQcjxiIYZKku00j+eWVNiNd4gCYoEu02h39gb4Mg6njMnaHTUdvtVFYQdLr2tkD2z
-	 5adHFd6m/Kqqyj0NFXa6QEGTgXeyxZ63UfMIkGEbtHGw7M0aZDAgwb6hbTUVDL2uQiA==
+	bh=yx9gkDjFT5P7w9Seyp5Rph46RuW9OFP9buDAkZfLf2Y=;
+	b=eG3vBIhXyqpFR2pjVq9WN8nWpkGGXcfDcdbZkhJDyO8xGvqrF703Pj1sSaU2/yuGiX5C
+	 xqFaQoWHY/pv7lkjz7O7IVcQBgLuP3xOX3UsmgsX49d+9zh0S4zmJI+QoLPttuQT6wW9s
+	 Ko/WDDjOb8P7pMel6JVgTA78gRSWsC0nLww7ftx5cJmgBOJnMV6B1rZ+T12l69gkYoDyI
+	 YzzW+1fuvABmVzyXPcmohtjvEtc4sL9k2jy2lP7vCmWFkkO0AFRFVyh8ljifsKjIdaBAO
+	 GrYD27qMbmAPtNl2fBZHdcWuFaBS5wfMUpmRr5kbgOAGJnhU1Un9kiPlxUVNlFJqSwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MFj3Ma2p;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YrDy0Spx;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 521E8606A31F
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 07:54:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 521E8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 181B0606A329
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 07:54:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 181B0606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MFj3Ma2p
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-862b2e1885cso1910256a34.3
-        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 23:54:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YrDy0Spx
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso2227323eec.1
+        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 23:54:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797407641; x=1798012441; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797407644; x=1798012444; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MsN4ekA+SCaQA1/WWV61C/hPQQi5M5Ky3LYJRhAtNIs=;
-        b=MFj3Ma2pgS5xdUN8i6+Ti/no44IjN2rfZwaiY7fsiQmLqZqWIiQ0/XGykTdf/yBFnt
-         Srw44Vnfz01PmX9hWdB+it/KuDFiYqH1IvnEILeccB3AasOasDR0jvd9dxIWimB0cYOx
-         Z1uMhZ27tdl7yGoKzQJx4BIIM6ZNFCJCRL3dblykyBLEqDw2JtNPTE+urq6+YrWT2Pau
-         pFTMDRZrrGa2P8ItQbSeTPtw6RBvghg6SUDncDmjFcFxabvDoMTrvGTeJWL27m6U/uOA
-         K8VaNek7bSpNkK0CiBfKw+N9BDilaaOiL0U8w0FfBXPwgXpsXlJdYrEj5wIQvMtfe0nm
-         aZZw==
+        bh=yx9gkDjFT5P7w9Seyp5Rph46RuW9OFP9buDAkZfLf2Y=;
+        b=YrDy0SpxODIbz1tMv3BIdomuVBoYRFXSoeDr9poZjxcls6HqKA21WLdVuz/TeL87Ni
+         hC6U+ggY71e4J7zk4C0jCLTGzfVuHF5BqO2rT2bvjVBfasLpwkXhjyYjymbvlZJBcA6P
+         wfnwVmhWTq1O44v+kjpdekR04QsRMbggH76wytFl9ay0fsHZuB7S7PFWzqyNQSONaYJ+
+         sLYL7qVNKIF1EdfjlFmfgA+Cr+FLhEEKZOQHt+IjH51MeKSA+mNjFXd4ZCliZRV7LVVT
+         jjF7wsHd0VmAJIBqCmW4tlOPybng4f/oSLJbQeYAeG9hxBPwyLmLOjErAyET+0cJh3ri
+         R/Rw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797407641; x=1798012441;
+        d=1e100.net; s=20260707; t=1797407644; x=1798012444;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MsN4ekA+SCaQA1/WWV61C/hPQQi5M5Ky3LYJRhAtNIs=;
-        b=0CPgZWrfRX7dEFEuSMUPUylmEX7koIke6qndTWUZQ2D+Alb1sgVsz1O9ZT3pqRsrkw
-         iz5Z5rwTQVVChC1y2VLi9IMxZf1MFjOSSJeB01IvCLtOc60X2LXrOw9qjnVgp6G1Q6mK
-         /HHVPmgJNDO7GLDxRmIGPoM1trPzqP3K3f7RoW7q9DJHmcKGXk2RaFMNo/qW2Uy81hVu
-         7Ha8vwtM7aN96E3GXtQ+cJ5UIJXUrQSPJ43UH9viqvL/4rW1WEqLfUTJt64zvK8iOjMf
-         jeDwYK/n0HFhdfHXagk8cfAoMGf9VRF421msHrUHQQxTjLWaTaXCyYQpEQWb5mJwCQ47
-         UcKw==
-X-Forwarded-Encrypted: i=1; AL+hErHzUfnIeRKBId1ZFtjd8Lw66vuZ+1XBqMHsBnMjnXWHZC2gKfXOwx8H3HcboXPb2bci+6O3dQH/2i+O2iZ1SigE@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrhIAkunGP+pW70AyoWzG1z/R9+jjRV8NdUcFMDMnmpQ/pcT/H
-	6ymX2clB61enEQJt+ZITxmPX19fhm0KkR5h7HQgy+L/aognnpK82Mkip3i/U+00zBgqSVREodOr
-	YIOmanll4WQ==
-X-Received: from otdz28.prod.google.com ([2002:a05:6830:6e5c:b0:864:298e:c58e])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6830:2e12:b0:862:bda5:b874
- with SMTP id 46e09a7af769-8661cc1bc8emr1091065a34.10.1797407641012; Tue, 15
- Dec 2026 23:54:01 -0800 (PST)
-Date: Tue, 15 Dec 2026 23:52:41 -0800
+        bh=yx9gkDjFT5P7w9Seyp5Rph46RuW9OFP9buDAkZfLf2Y=;
+        b=No+9FP0XakbcMo7xz64goKY4pZ+ufgybSu3rHS5Gx5lYCaRUsFlq/91B1Z3OnCg2Hk
+         xn2uuQh7+2ByoobNyEUX5Nt1PuBecwZSP0MNJJ5weGZ8Mbe/zPjdex0UItO29JHfO5bq
+         FnYnyzb7Z5GpIN554/ai8d9WwHhVbyo/wzYhzyM/N68Xhfb02v+D6pIxctKOnA+FqEuK
+         4Eny/O6sSIHHeJfWsAayyC48DYzNrH62jMoBk3ia5JX4JEGxMdhSN+O4ZTq/lI2WsHxd
+         RP5SmsSDFB5SymiU2JgfPJRK+6ebau9Q8J0FUGpKfPSjkBMTwEuUxTIuISvJ18BVm+mQ
+         ebKg==
+X-Forwarded-Encrypted: i=1; AL+hErHy07XBVhj6Blj313bWzuqaBUPtS2qRc8OrHCbutYd9BDLFChwX0YEGMGDQ9U0D16cLqO80xh26VAxOEU9i5wOs@vger.kernel.org
+X-Gm-Message-State: AB4q+uErPZCHKHfvUR0MYdscm3yOeDhlrgV3qJtR5SyOxsCPDoP4Elq8
+	4ThMw6r5wOSs4A2A1anxJt5HWUWvB1MmZOPKibZvpdRJbF3kFqg7q+fcf99VrZePabwj6X+UDgs
+	pnVb8cN9ZMg==
+X-Received: from dybhj29.prod.google.com ([2002:a05:7301:281d:b0:386:b61f:b88e])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:f68d:b0:38a:4b1b:19e
+ with SMTP id 5a478bee46e88-38a542fd011mr2641067eec.24.1797407643907; Tue, 15
+ Dec 2026 23:54:03 -0800 (PST)
+Date: Tue, 15 Dec 2026 23:52:42 -0800
 In-Reply-To: <20261216075243.1039370-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216075243.1039370-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216075243.1039370-8-irogers@google.com>
-Subject: [PATCH v3 7/9] perf stat bperf cgroup: Use BPF_F_CPU for per-CPU
- dirty re-reads in interval mode
+Message-ID: <20261216075243.1039370-9-irogers@google.com>
+Subject: [PATCH v3 8/9] perf stat bperf cgroup: Use bpf_iter_num to scale
+ beyond 128 events
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -92,212 +92,502 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-When bperf_cgrp__read() retries dirty CPUs during live interval mode
-(perf stat -I), full-map bpf_map_lookup_elem() copies values for every
-possible CPU on each retry.
+bperf_cgroup.bpf.c was capped at BPERF_CGROUP__MAX_EVENTS = 128 because
+larger bounded loops hit BPF verifier instruction and state limits.
 
-Probe for BPF_F_CPU support (Linux 7.0+) via bpf_map_lookup_elem_flags()
-and use a per-CPU re-read path when a single CPU is dirty on a multi-CPU
-host, or when up to 4 CPUs are dirty on high-CPU systems
-(nr_possible >= nr_dirty * 16), avoiding extra bpf() syscall overhead on
-small-to-medium hosts while reducing per-CPU copy traffic on large
-servers.
+Add open-coded numeric iterator support (bpf_iter_num_new/next/destroy,
+Linux 6.4+) in on_cgrp_switch/trigger_read to raise the cap to 1024 with
+an inlined process_event() loop, alongside separate kfunc-free
+on_cgrp_switch_legacy/trigger_read_legacy entry points capped at 128
+events. Because prev_readings remains a separate PERCPU_ARRAY sized to
+num_events, raising the cap to 1024 keeps cpu_state at a single cache
+line (64 bytes/CPU) and avoids per-CPU chunk bloat at low event counts
+and during startup probes.
+
+Guard iterator compilation with #ifdef bpf_for for LIBBPF_DYNAMIC=1
+builds against libbpf 1.0/1.1, and ensure bpf_skel.mak appends a
+complete struct bpf_iter_num definition when vmlinux.h comes from a
+pre-6.4 kernel (GEN_VMLINUX_H=1) so BTF emits BTF_KIND_STRUCT rather
+than BTF_KIND_FWD and kfunc resolution still succeeds when the binary
+runs on Linux 6.4+.
+
+Expose bperf_cgroup__max_events() (with a 0 stub when HAVE_BPF_SKEL is
+disabled) using a single quiet minimal skeleton load probe so kernels
+lacking bpf_iter_num_new in vmlinux BTF, with bpf_jit_enable=0,
+CONFIG_BPF_JIT=n, or without arch kfunc JIT support fall back cleanly to
+the 128-event cap. Check compile-time bounds in cmd_stat() so probing
+only runs when per-cgroup events are in (128, 1024], and select the
+kfunc-free legacy programs directly in bperf_load_program() whenever
+num_events <= 128 so common <= 128-event runs never need a probe,
+fallback reload, or duplicate map allocation on any kernel.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/bpf_counter_cgroup.c | 143 ++++++++++++++++++++++++++-
- 1 file changed, 138 insertions(+), 5 deletions(-)
+ tools/perf/bpf_skel.mak                     |   4 +
+ tools/perf/builtin-stat.c                   |  20 ++-
+ tools/perf/util/bpf_counter.h               |   7 ++
+ tools/perf/util/bpf_counter_cgroup.c        | 127 +++++++++++++++++++-
+ tools/perf/util/bpf_skel/bperf_cgroup.bpf.c | 100 ++++++++++++---
+ tools/perf/util/bpf_skel/bperf_cgroup.h     |  22 ++--
+ 6 files changed, 245 insertions(+), 35 deletions(-)
 
-diff --git a/tools/perf/util/bpf_counter_cgroup.c b/tools/perf/util/bpf_counter_cgroup.c
-index 882c60909469..dc6d1dca8b9a 100644
---- a/tools/perf/util/bpf_counter_cgroup.c
-+++ b/tools/perf/util/bpf_counter_cgroup.c
-@@ -530,8 +530,125 @@ static bool bperf_cgrp__rt_consistent(const struct bperf_cgrp_runtime *rt_start,
- 	       rt_start[slot].enabled == rt_end[slot].enabled;
+diff --git a/tools/perf/bpf_skel.mak b/tools/perf/bpf_skel.mak
+index d21b84da2e05..fce6fa53e30e 100644
+--- a/tools/perf/bpf_skel.mak
++++ b/tools/perf/bpf_skel.mak
+@@ -94,6 +94,10 @@ ifeq ($(VMLINUX_H_FILE),)
+ else
+ 	$(Q)cp "$(VMLINUX_H_FILE)" $@
+ endif
++	$(Q)if ! grep -q -E 'struct bpf_iter_num \{|#include <linux/bpf\.h>' $@; then \
++		chmod u+w $@ && \
++		printf '\n#ifndef __PERF_BPF_ITER_NUM_H__\n#define __PERF_BPF_ITER_NUM_H__\nstruct bpf_iter_num {\n\tunsigned long long opaque;\n} __attribute__((aligned(8)));\n#endif\n' >> $@; \
++	fi
+ 
+ # Consolidated Pattern rule for $(dir)/bpf_skel/
+ $(SKEL_TMP_OUT)/%.bpf.o: $(srctree)/tools/perf/$(dir)/bpf_skel/%.bpf.c $(LIBBPF_HDRS) $(VMLINUX_H) $(OUTPUT)PERF-VERSION-FILE util/bpf_skel/perf_version.h
+diff --git a/tools/perf/builtin-stat.c b/tools/perf/builtin-stat.c
+index 2647878b8711..2c831be42b03 100644
+--- a/tools/perf/builtin-stat.c
++++ b/tools/perf/builtin-stat.c
+@@ -2923,12 +2923,20 @@ int cmd_stat(int argc, const char **argv)
+ 		}
+ 	}
+ #ifdef HAVE_BPF_SKEL
+-	if (target.use_bpf && nr_cgroups &&
+-	    (evlist__nr_entries(evsel_list) / nr_cgroups) > BPERF_CGROUP__MAX_EVENTS) {
+-		pr_warning("Disabling BPF counters due to more events (%d) than the max (%d)\n",
+-			   evlist__nr_entries(evsel_list) / nr_cgroups,
+-			   BPERF_CGROUP__MAX_EVENTS);
+-		target.use_bpf = false;
++	if (target.use_bpf && nr_cgroups) {
++		int events_per_cgrp = evlist__nr_entries(evsel_list) / nr_cgroups;
++
++		if (events_per_cgrp > BPERF_CGROUP__MAX_EVENTS_LEGACY) {
++			int max_events = events_per_cgrp > BPERF_CGROUP__MAX_EVENTS ?
++					 BPERF_CGROUP__MAX_EVENTS :
++					 bperf_cgroup__max_events();
++
++			if (events_per_cgrp > max_events) {
++				pr_warning("Disabling BPF counters due to more events (%d) than the max (%d)\n",
++					   events_per_cgrp, max_events);
++				target.use_bpf = false;
++			}
++		}
+ 	}
+ #endif // HAVE_BPF_SKEL
+ 	evlist__warn_user_requested_cpus(evsel_list, target.cpu_list);
+diff --git a/tools/perf/util/bpf_counter.h b/tools/perf/util/bpf_counter.h
+index 658d8e7d507e..4a2653c9b265 100644
+--- a/tools/perf/util/bpf_counter.h
++++ b/tools/perf/util/bpf_counter.h
+@@ -33,6 +33,8 @@ int bpf_counter__install_pe(struct evsel *evsel, int cpu_map_idx, int fd);
+ 
+ int bperf_trigger_reading(int prog_fd, int cpu);
+ void set_max_rlimit(void);
++/* Max events per cgroup supported by bperf_cgroup on the running kernel. */
++int bperf_cgroup__max_events(void);
+ 
+ #else /* HAVE_BPF_SKEL */
+ 
+@@ -70,6 +72,11 @@ static inline int bpf_counter__install_pe(struct evsel *evsel __maybe_unused,
+ 	return 0;
  }
  
--#define BPERF_CGRP_REREAD_MAX_RETRIES	8
--#define BPERF_CGRP_SEQ_BATCH		16
-+#define BPERF_CGRP_REREAD_MAX_RETRIES		8
-+#define BPERF_CGRP_SEQ_BATCH			16
-+#define BPERF_CGRP_PERCPU_REREAD_THRESHOLD	4
-+#define BPERF_CGRP_PERCPU_MIN_RATIO		16
-+
-+static bool bperf_cgrp__has_bpf_f_cpu(int runtime_map_fd, int probe_cpu)
++static inline int bperf_cgroup__max_events(void)
 +{
-+	static int supported = -1;
++	return 0;
++}
 +
-+	if (supported < 0) {
-+		struct bperf_cgrp_runtime rt;
-+		__u64 flags = BPF_F_CPU | ((__u64)(__u32)probe_cpu << 32);
-+		__u32 key = 0;
+ #endif /* HAVE_BPF_SKEL */
+ 
+ #endif /* __PERF_BPF_COUNTER_H */
+diff --git a/tools/perf/util/bpf_counter_cgroup.c b/tools/perf/util/bpf_counter_cgroup.c
+index dc6d1dca8b9a..6f16417c2a5a 100644
+--- a/tools/perf/util/bpf_counter_cgroup.c
++++ b/tools/perf/util/bpf_counter_cgroup.c
+@@ -190,6 +190,107 @@ static void setup_rodata(struct bperf_cgroup_bpf *sk, struct evlist *evlist)
+ 	bpf_map__set_max_entries(sk->maps.cgrp_readings, map_size);
+ }
+ 
++static bool bperf_use_iter;
 +
-+		if (bpf_map_lookup_elem_flags(runtime_map_fd, &key, &rt,
-+					      flags) == 0)
-+			supported = 1;
-+		else
-+			supported = 0;
++static void bperf_cgrp__select_progs(struct bperf_cgroup_bpf *sk, bool use_iter)
++{
++	bpf_program__set_autoload(sk->progs.on_cgrp_switch, use_iter);
++	bpf_program__set_autoload(sk->progs.trigger_read, use_iter);
++	bpf_program__set_autoload(sk->progs.on_cgrp_switch_legacy, !use_iter);
++	bpf_program__set_autoload(sk->progs.trigger_read_legacy, !use_iter);
++}
++
++static struct bpf_program *
++bperf_cgrp__on_switch_prog(struct bperf_cgroup_bpf *sk)
++{
++	return bperf_use_iter ? sk->progs.on_cgrp_switch :
++				sk->progs.on_cgrp_switch_legacy;
++}
++
++static struct bpf_program *
++bperf_cgrp__trigger_prog(struct bperf_cgroup_bpf *sk)
++{
++	return bperf_use_iter ? sk->progs.trigger_read :
++				sk->progs.trigger_read_legacy;
++}
++
++/* Kernel-internal errno 524 returned by verifier when kfuncs lack JIT. */
++#define BPERF_BPF_KFUNC_UNSUPP 524
++
++/*
++ * Probe whether bpf_iter_num kfuncs are usable at runtime (requires libbpf
++ * >= 1.2 at build time, Linux 6.4+ vmlinux BTF, BPF JIT enabled, and arch
++ * kfunc JIT support). A single minimal load probe catches missing
++ * bpf_iter_num_new in vmlinux BTF, bpf_jit_enable=0, and architectures where
++ * bpf_add_kfunc_call() rejects kfuncs with -ENOTSUPP.
++ */
++static bool bperf_cgrp__probe_iter(void)
++{
++	struct bperf_cgroup_bpf *probe_skel = NULL;
++	libbpf_print_fn_t prev_print;
++	bool ok = false;
++	int err;
++
++	set_max_rlimit();
++
++	prev_print = libbpf_set_print(NULL);
++	probe_skel = bperf_cgroup_bpf__open();
++	if (!probe_skel)
++		goto out;
++
++	if (!probe_skel->rodata->has_bpf_iter_num) {
++		pr_debug("bperf_cgroup: built without bpf_iter_num support\n");
++		goto out;
 +	}
-+	return supported == 1;
++
++	probe_skel->rodata->num_events = 1;
++	if (cgroup_is_v2("perf_event") > 0)
++		probe_skel->rodata->use_cgroup_v2 = 1;
++
++	bpf_program__set_autoload(probe_skel->progs.on_cgrp_switch, true);
++	bpf_program__set_autoload(probe_skel->progs.trigger_read, false);
++	bpf_program__set_autoload(probe_skel->progs.on_cgrp_switch_legacy,
++				  false);
++	bpf_program__set_autoload(probe_skel->progs.trigger_read_legacy, false);
++
++	err = bperf_cgroup_bpf__load(probe_skel);
++	if (err == 0) {
++		ok = true;
++	} else if (err == -EPERM) {
++		/*
++		 * Unprivileged caller: report iterator cap so cmd_stat() does
++		 * not print a misleading 128-event limit warning and lets the
++		 * main BPF load surface the permission failure.
++		 */
++		pr_debug("bperf_cgroup: bpf_iter_num probe hit permission error (%d)\n",
++			 err);
++		ok = true;
++	} else if (err == -BPERF_BPF_KFUNC_UNSUPP || err == -EOPNOTSUPP) {
++		pr_debug("bperf_cgroup: kernel does not support bpf_iter_num kfuncs (%d)\n",
++			 err);
++	} else {
++		pr_debug("bperf_cgroup: bpf_iter_num probe load failed (%d)\n",
++			 err);
++	}
++
++out:
++	bperf_cgroup_bpf__destroy(probe_skel);
++	libbpf_set_print(prev_print);
++	return ok;
++}
++
++int bperf_cgroup__max_events(void)
++{
++	static int max_events;
++
++	if (!max_events) {
++		max_events = bperf_cgrp__probe_iter() ?
++			     BPERF_CGROUP__MAX_EVENTS :
++			     BPERF_CGROUP__MAX_EVENTS_LEGACY;
++	}
++	return max_events;
++}
++
+ static void test_max_events_program_load(void)
+ {
+ #ifndef NDEBUG
+@@ -202,6 +303,8 @@ static void test_max_events_program_load(void)
+ 	 * leave per-CPU/hash maps at minimal max_entries to avoid large
+ 	 * transient per-CPU allocations when nr_cgroups is high.
+ 	 */
++	int max_per_cgrp = bperf_use_iter ? BPERF_CGROUP__MAX_EVENTS :
++					    BPERF_CGROUP__MAX_EVENTS_LEGACY;
+ 	int err;
+ 	struct bperf_cgroup_bpf *test_skel = bperf_cgroup_bpf__open();
+ 
+@@ -209,13 +312,14 @@ static void test_max_events_program_load(void)
+ 		pr_err("Failed to open cgroup skeleton\n");
+ 		return;
+ 	}
+-	test_skel->rodata->num_events = BPERF_CGROUP__MAX_EVENTS;
++	test_skel->rodata->num_events = max_per_cgrp;
+ 	if (cgroup_is_v2("perf_event") > 0)
+ 		test_skel->rodata->use_cgroup_v2 = 1;
++	bperf_cgrp__select_progs(test_skel, bperf_use_iter);
+ 	err = bperf_cgroup_bpf__load(test_skel);
+ 	if (err) {
+ 		pr_err("Failed to load cgroup skeleton with max events %d.\n",
+-			BPERF_CGROUP__MAX_EVENTS);
++		       max_per_cgrp);
+ 	}
+ 	bperf_cgroup_bpf__destroy(test_skel);
+ #endif
+@@ -280,7 +384,13 @@ static int bperf_load_program(struct evlist *evlist)
+ 	if (err)
+ 		return err;
+ 
+-	test_max_events_program_load();
++	/*
++	 * Use the kfunc-free legacy programs whenever num_events fits within
++	 * BPERF_CGROUP__MAX_EVENTS_LEGACY so <= 128 events never require a
++	 * kfunc probe or fallback reload on any kernel; only use bpf_iter_num
++	 * programs for > 128 events (already probed by cmd_stat()).
++	 */
++	bperf_use_iter = num_events > BPERF_CGROUP__MAX_EVENTS_LEGACY;
+ 
+ 	skel = bperf_cgroup_bpf__open();
+ 	if (!skel) {
+@@ -289,13 +399,18 @@ static int bperf_load_program(struct evlist *evlist)
+ 		goto out;
+ 	}
+ 	setup_rodata(skel, evlist);
++	bperf_cgrp__select_progs(skel, bperf_use_iter);
+ 
+ 	err = bperf_cgroup_bpf__load(skel);
+ 	if (err) {
+ 		pr_err("Failed to load cgroup skeleton\n");
++		bperf_cgroup_bpf__destroy(skel);
++		skel = NULL;
+ 		goto out;
+ 	}
+ 
++	test_max_events_program_load();
++
+ 	/*
+ 	 * Populate global perf events and cgrp_idx before attaching
+ 	 * on_cgrp_switch so early context switches see initialized maps.
+@@ -370,7 +485,7 @@ static int bperf_load_program(struct evlist *evlist)
+ 	}
+ 
+ 	perf_cpu_map__for_each_cpu(cpu, i, evlist__core(evlist)->all_cpus) {
+-		link = bpf_program__attach_perf_event(skel->progs.on_cgrp_switch,
++		link = bpf_program__attach_perf_event(bperf_cgrp__on_switch_prog(skel),
+ 						      FD(cgrp_switch, i));
+ 		if (IS_ERR(link)) {
+ 			pr_err("Failed to attach cgroup program\n");
+@@ -383,7 +498,7 @@ static int bperf_load_program(struct evlist *evlist)
+ 	 * bperf uses BPF_PROG_TEST_RUN to get accurate reading. Check
+ 	 * whether the kernel support it
+ 	 */
+-	prog_fd = bpf_program__fd(skel->progs.trigger_read);
++	prog_fd = bpf_program__fd(bperf_cgrp__trigger_prog(skel));
+ 	err = bperf_trigger_reading(prog_fd, 0);
+ 	if (err) {
+ 		pr_warning("The kernel does not support test_run for raw_tp BPF programs.\n"
+@@ -431,7 +546,7 @@ static int bperf_cgrp__sync_counters(struct evlist *evlist)
+ {
+ 	struct perf_cpu cpu;
+ 	unsigned int idx;
+-	int prog_fd = bpf_program__fd(skel->progs.trigger_read);
++	int prog_fd = bpf_program__fd(bperf_cgrp__trigger_prog(skel));
+ 	int ret = 0;
+ 
+ 	perf_cpu_map__for_each_cpu(cpu, idx, evlist__core(evlist)->all_cpus) {
+diff --git a/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c b/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c
+index 7c1e63d19eb9..3915a65c01ca 100644
+--- a/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c
++++ b/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c
+@@ -116,6 +116,12 @@ const volatile int use_cgroup_v2 = 0;
+ /* Bitmask of pinned events and pinned group siblings (set before load). */
+ const volatile __u64 pinned_mask[BPERF_CGROUP__MASK_WORDS];
+ 
++#ifdef bpf_for
++const int has_bpf_iter_num SEC(".rodata") = 1;
++#else
++const int has_bpf_iter_num SEC(".rodata") = 0;
++#endif
++
+ int enabled __aligned(64);
+ int perf_subsys_id = -1;
+ /*
+@@ -604,7 +610,7 @@ __noinline int bperf_process_event_legacy(struct bperf_cpu_state *state,
+ {
+ 	__u32 cgrp_cnt;
+ 
+-	if (!state || idx >= BPERF_CGROUP__MAX_EVENTS)
++	if (!state || idx >= BPERF_CGROUP__MAX_EVENTS_LEGACY)
+ 		return 0;
+ 
+ 	cgrp_cnt = state->anc.cnt;
+@@ -615,9 +621,51 @@ __noinline int bperf_process_event_legacy(struct bperf_cpu_state *state,
+ 	return 0;
+ }
+ 
+-static __always_inline int bperf_cgroup_count(bool allow_insert)
++static __always_inline void
++bperf_cgroup_loop_legacy(struct bperf_cpu_state *state, __u32 cgrp_cnt,
++			 __u32 base, __u32 skip_idx)
++{
++	__u32 idx;
++
++	state->anc.cnt = cgrp_cnt;
++
++	for (idx = 0; idx < BPERF_CGROUP__MAX_EVENTS_LEGACY; idx++) {
++		barrier_var(idx);
++		if (idx == num_events)
++			break;
++		if (idx == skip_idx)
++			continue;
++
++		bperf_process_event_legacy(state, base, idx);
++	}
++}
++
++#ifdef bpf_for
++static __always_inline void
++bperf_cgroup_loop_iter(struct bperf_cpu_state *state, __u32 cgrp_cnt,
++		       __u32 base, __u32 skip_idx)
++{
++	struct bpf_iter_num it;
++	int *p;
++
++	bpf_iter_num_new(&it, 0, num_events);
++	while ((p = bpf_iter_num_next(&it)) != NULL) {
++		__u32 idx = *p;
++
++		barrier_var(idx);
++		if (idx >= BPERF_CGROUP__MAX_EVENTS)
++			break;
++		if (idx == skip_idx)
++			continue;
++
++		process_event(state, cgrp_cnt, base, idx);
++	}
++	bpf_iter_num_destroy(&it);
++}
++#endif
++
++static __always_inline int bperf_cgroup_count(bool allow_insert, bool use_iter)
+ {
+-	register __u32 idx = 0;  /* to have it in a register to pass BPF verifier */
+ 	__u32 zero = 0;
+ 	__u32 cpu = bpf_get_smp_processor_id();
+ 	__u32 base = cpu * num_events;
+@@ -637,7 +685,6 @@ static __always_inline int bperf_cgroup_count(bool allow_insert)
+ 		if (cgrp_cnt > BPERF_CGROUP__MAX_LEVELS)
+ 			cgrp_cnt = BPERF_CGROUP__MAX_LEVELS;
+ 	}
+-	state->anc.cnt = cgrp_cnt;
+ 	state->delta_ena = 0;
+ 	state->ref_ok = 0;
+ 
+@@ -679,15 +726,14 @@ static __always_inline int bperf_cgroup_count(bool allow_insert)
+ 	if (have_ref)
+ 		process_event_val(state, cgrp_cnt, ref_idx, &ref_val);
+ 
+-	for ( ; idx < BPERF_CGROUP__MAX_EVENTS; idx++) {
+-		barrier_var(idx);
+-		if (idx == num_events)
+-			break;
+-		if (idx == ref_idx)
+-			continue;
+-
+-		bperf_process_event_legacy(state, base, idx);
+-	}
++#ifdef bpf_for
++	if (use_iter)
++		bperf_cgroup_loop_iter(state, cgrp_cnt, base, ref_idx);
++	else
++		bperf_cgroup_loop_legacy(state, cgrp_cnt, base, ref_idx);
++#else
++	bperf_cgroup_loop_legacy(state, cgrp_cnt, base, ref_idx);
++#endif
+ 
+ 	if (cgrp_cnt && (state->delta_ena || do_seq))
+ 		end_cgrp_runtime(state, cgrp_cnt, state->delta_ena, do_seq);
+@@ -698,13 +744,37 @@ static __always_inline int bperf_cgroup_count(bool allow_insert)
+ SEC("perf_event")
+ int BPF_PROG(on_cgrp_switch)
+ {
+-	return bperf_cgroup_count(true);
++#ifdef bpf_for
++	return bperf_cgroup_count(true, true);
++#else
++	return 0;
++#endif
+ }
+ 
+ SEC("raw_tp/sched_switch")
+ int BPF_PROG(trigger_read)
+ {
+-	return bperf_cgroup_count(false);
++#ifdef bpf_for
++	return bperf_cgroup_count(false, true);
++#else
++	return 0;
++#endif
 +}
 +
 +/*
-+ * Per-CPU dirty re-read using BPF_F_CPU (Linux 7.0+) when only a single CPU
-+ * (or a small fraction of a high-CPU host) is dirty, copying single-CPU
-+ * entries for those logical CPUs instead of all CPUs.
++ * Legacy kfunc-free entry points used on pre-6.4 kernels or when BPF JIT /
++ * kfunc calls are unavailable (e.g. bpf_jit_enable=0, 32-bit ARM/MIPS).
 + */
-+static int bperf_cgrp__reread_dirty_percpu(int reading_map_fd,
-+					   int runtime_map_fd,
-+					   struct evsel *batch_first,
-+					   int batch_events, __u32 cgrp_idx,
-+					   int nr_possible,
-+					   const struct bperf_cgrp_runtime *rt_end,
-+					   const bool *dirty_cpus)
++SEC("perf_event")
++int BPF_PROG(on_cgrp_switch_legacy)
 +{
-+	int slot;
-+
-+	for (slot = 0; slot < nr_possible; slot++) {
-+		struct perf_cpu cpu;
-+		__u64 flags;
-+		struct bperf_cgrp_runtime rt0 = rt_end[slot], rt1;
-+		struct evsel *ev = batch_first;
-+		int k;
-+
-+		if (!dirty_cpus[slot])
-+			continue;
-+
-+		cpu = perf_cpu_map__cpu(bperf_possible_cpus, slot);
-+		flags = BPF_F_CPU | ((__u64)(__u32)cpu.cpu << 32);
-+
-+		for (k = 0; k < batch_events; k++) {
-+			__u32 idx = ev->core.idx;
-+			int cpu_map_idx = perf_cpu_map__idx(ev->core.cpus, cpu);
-+			bool ok = false;
-+			int retry;
-+
-+			if (!ev->supported || cpu_map_idx < 0)
-+				goto next_ev;
-+
-+			for (retry = 0; retry < BPERF_CGRP_REREAD_MAX_RETRIES;
-+			     retry++) {
-+				struct bperf_cgroup_val val;
-+				int err;
-+
-+				if (rt0.seq & 1) {
-+					err = bpf_map_lookup_elem_flags(runtime_map_fd,
-+									&cgrp_idx,
-+									&rt0,
-+									flags);
-+					if (err)
-+						return err;
-+					if (rt0.seq & 1) {
-+						bperf_cgrp__reread_backoff(retry);
-+						continue;
-+					}
-+				}
-+
-+				__atomic_thread_fence(__ATOMIC_ACQUIRE);
-+				err = bpf_map_lookup_elem_flags(reading_map_fd,
-+								&idx, &val,
-+								flags);
-+				if (err)
-+					return err;
-+				__atomic_thread_fence(__ATOMIC_ACQUIRE);
-+				err = bpf_map_lookup_elem_flags(runtime_map_fd,
-+								&cgrp_idx, &rt1,
-+								flags);
-+				if (err)
-+					return err;
-+
-+				if (rt0.seq == rt1.seq &&
-+				    rt0.enabled == rt1.enabled) {
-+					bperf_cgrp__store_counts(ev,
-+								 cpu_map_idx,
-+								 &val,
-+								 rt1.enabled);
-+					ok = true;
-+					break;
-+				}
-+				rt0 = rt1;
-+			}
-+
-+			if (!ok) {
-+				if (ev->prev_raw_counts)
-+					*perf_counts(ev->counts, cpu_map_idx, 0) =
-+						*perf_counts(ev->prev_raw_counts,
-+							     cpu_map_idx, 0);
-+				else
-+					return -EAGAIN;
-+			}
-+next_ev:
-+			if (k + 1 < batch_events)
-+				ev = evsel__next(ev);
-+		}
-+	}
-+
-+	return 0;
++	return bperf_cgroup_count(true, false);
 +}
- 
- /*
-  * Re-read a batch of events on CPUs whose cgrp_runtime.seq changed during the
-@@ -541,6 +658,7 @@ static bool bperf_cgrp__rt_consistent(const struct bperf_cgrp_runtime *rt_start,
- static int bperf_cgrp__reread_dirty(int reading_map_fd, int runtime_map_fd,
- 				    struct evsel *batch_first, int batch_events,
- 				    __u32 cgrp_idx, int nr_possible,
-+				    int nr_dirty,
- 				    struct bperf_cgroup_val *values,
- 				    struct bperf_cgrp_runtime *rt_prev,
- 				    struct bperf_cgrp_runtime *rt_cur,
-@@ -549,6 +667,20 @@ static int bperf_cgrp__reread_dirty(int reading_map_fd, int runtime_map_fd,
- 	struct evsel *ev = batch_first;
- 	int k;
- 
-+	if (nr_possible > 1 &&
-+	    (nr_dirty == 1 ||
-+	     (nr_dirty <= BPERF_CGRP_PERCPU_REREAD_THRESHOLD &&
-+	      nr_possible >= nr_dirty * BPERF_CGRP_PERCPU_MIN_RATIO)) &&
-+	    bperf_cgrp__has_bpf_f_cpu(runtime_map_fd,
-+				      perf_cpu_map__cpu(bperf_possible_cpus,
-+							0).cpu))
-+		return bperf_cgrp__reread_dirty_percpu(reading_map_fd,
-+						       runtime_map_fd,
-+						       batch_first,
-+						       batch_events, cgrp_idx,
-+						       nr_possible, rt_prev,
-+						       dirty_cpus);
 +
- 	for (k = 0; k < batch_events; k++) {
- 		__u32 idx = ev->core.idx;
- 		unsigned int i;
-@@ -766,7 +898,7 @@ static int bperf_cgrp__read(struct evsel *evsel)
- 		 */
- 		if (live && (batch_count == BPERF_CGRP_SEQ_BATCH ||
- 			     ev_in_cgrp + 1 == num_events)) {
--			bool any_dirty = false;
-+			int nr_dirty = 0;
- 			int slot;
++SEC("raw_tp/sched_switch")
++int BPF_PROG(trigger_read_legacy)
++{
++	return bperf_cgroup_count(false, false);
+ }
  
- 			__atomic_thread_fence(__ATOMIC_ACQUIRE);
-@@ -783,16 +915,17 @@ static int bperf_cgrp__read(struct evsel *evsel)
- 									      rt_end,
- 									      slot);
- 				if (dirty_cpus[slot])
--					any_dirty = true;
-+					nr_dirty++;
- 			}
+ char LICENSE[] SEC("license") = "Dual BSD/GPL";
+diff --git a/tools/perf/util/bpf_skel/bperf_cgroup.h b/tools/perf/util/bpf_skel/bperf_cgroup.h
+index d500077e9188..a975012810b7 100644
+--- a/tools/perf/util/bpf_skel/bperf_cgroup.h
++++ b/tools/perf/util/bpf_skel/bperf_cgroup.h
+@@ -3,16 +3,22 @@
+ #ifndef __BPERF_CGROUP_H
+ #define __BPERF_CGROUP_H
  
--			if (any_dirty) {
-+			if (nr_dirty > 0) {
- 				err = bperf_cgrp__reread_dirty(reading_map_fd,
- 							       runtime_map_fd,
- 							       batch_first,
- 							       batch_count,
- 							       cgrp_idx,
- 							       nr_possible,
-+							       nr_dirty,
- 							       values, rt_end,
- 							       rt_start,
- 							       dirty_cpus,
+-// These constants impact code size of bperf_cgroup.bpf.c that may result in BPF
+-// verifier issues. They are exposed to control the size and also to disable BPF
+-// counters when the number of user events is too large.
++/*
++ * These constants bound the loop bounds and per-event bitmaps in
++ * bperf_cgroup.bpf.c. Kernels with open-coded BPF numeric iterators
++ * (bpf_iter_num_new, Linux 6.4+) verify up to BPERF_CGROUP__MAX_EVENTS in
++ * O(1) verifier states; older kernels fall back to a bounded loop capped at
++ * BPERF_CGROUP__MAX_EVENTS_LEGACY.
++ */
+ 
+-// max cgroup hierarchy level: arbitrary
+-#define BPERF_CGROUP__MAX_LEVELS  10
+-// max events per cgroup: arbitrary
+-#define BPERF_CGROUP__MAX_EVENTS  128
++/* max cgroup hierarchy level: arbitrary */
++#define BPERF_CGROUP__MAX_LEVELS        10
++/* max events per cgroup when bpf_iter_num_new is available */
++#define BPERF_CGROUP__MAX_EVENTS        1024
++/* max events per cgroup on older kernels using the bounded loop fallback */
++#define BPERF_CGROUP__MAX_EVENTS_LEGACY 128
+ /* 64-bit words needed for per-event bitmaps */
+-#define BPERF_CGROUP__MASK_WORDS  ((BPERF_CGROUP__MAX_EVENTS + 63) / 64)
++#define BPERF_CGROUP__MASK_WORDS        ((BPERF_CGROUP__MAX_EVENTS + 63) / 64)
+ 
+ /**
+  * struct bperf_cgrp_ancestors - Cached monitored ancestor cgroups for a leaf.
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
