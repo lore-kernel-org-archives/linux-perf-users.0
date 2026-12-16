@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400457;
-	b=wJhnixVa+W7UfdKrUlG20QHWpvq2CerX4y99xhbNEcfCCFkBGE++PUyxsRyKl2SgMZSS
-	 IqGkQEadK1TPBhNn8dIQSd/0q2RJLcd+0DnjGet0oDFEJanim3KIqHs8F9x4YpdmDvKfL
-	 wJcOeB5PEuqv8wW7bU/W9dFj/zncyunU18LVf8QTDhmevzJjfI1lXgEGnl1FLkJT8TxNK
-	 vzc7hVCeM6JVT8wywk5mi9NCnuubkVTOFcAwU8q7rkhPD/gIe+QAfAAubY9zYWXVo4sVz
-	 0k5s13TSBawKCpSZSeRKZ1L3gyaUqZG+ErP/fBsdP+fiShwsaneECP4yx9q5wCFvsaA==
+	t=1797400460;
+	b=cHjMJ40hBWooMvtGYPIq/LxqvflArfGEnB7Xew19zbTaYFqslc8Up/k6Ycsl6onYMFRe
+	 wkwdbktTeFHlJLuJZK2JuasKLJrzLx0bzHu6aHAILKV+J/K9TFV6ESLtmzelZlaPN++JD
+	 UD1k4Yy6EAqwF+F6F1SQu2nFUQzd3sHPtx98Iva109UHSKUmHhD4/Hxj7qhRvmg3CwaaL
+	 UxS41ppV2bb9tTLbtjAkRcLr3Tkf8D4UgMfBFaDXFS4bZtro1tT6UPeYeNnFFaa76RjR7
+	 iCFyQg37m31SK7RX701otzmEWDNZpRCk3DEbqDaE72dFtZzNIKV+06kFI8HgWtmgpyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400460;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=J3GxivZpNW64FJ6PPLyYpEyUVVcJIayHIPLX32JKGDA=;
-	b=OWPlGjcBAJ9qaIA+9g7JejfLGh+LIGEzoInn4aN92XJmPz5CWsWwP72FhEgyfoWosHrz
-	 nquM9n59yPgiVw5zW7S208z/UamF65PuMHSRSYVK5bXLlnWJdtcMSBlyaIB2RkTk38Ewz
-	 4epjWJyv7yn30tfR7cOWqwwzvIlXB8U8EAoJzHnq+cRXoLBiZU/OFkjQjkYcGBMzoHVcp
-	 3CBFlaGG9yc7VBipbYwyDEXYE+MfOci7fy4H+7i+6+CYs5oAPuTuADYy2hA8w7xV7oKqD
-	 tR2gEfAdY2WTcvPDwqAlqvGj3AFgHw1QExlxnYi9SGN+HQxNJ98VEjKAJE7dJSuk/QQ==
+	bh=vftvTeD4Zpai/jxnMps5qy8bUoyyO84D0MKaBz2o3ik=;
+	b=H4Mij26jmtEHX0lNcP21XZUps5qWUyLmO/8W4uQ7GQaCbm63ScNDzzsBgAVbv5cFOAvg
+	 in3iLLmA3vu53pUlrIiZp3EtHGndhUDte5DwPsDwi045QZf3tnjXPjGXbmjahjMxfTpWy
+	 5BFTmtfQfwb4W24pHqI5boEN7yTs/UAnZL1mHMe3HyFE7A6M/ayNJXedIdsl/ELb5aKDS
+	 h3Ej6LaB6AbCADv7KD8N0TR0MH4FdWjjJ6Li3kvtRLyNVLNkHad5xPdkcFVaMkKvr32+I
+	 4QSRKqIZvujM3Gln8GW7mKy1T5Pgw/yHdwNUeXxxQxELIatmpxoVU2P1ETyMSYzmutw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=L6TveSXV;
-	arc=none smtp.remote-ip=209.85.214.198
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lMMwSbXt;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E6CB606A682
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 05:54:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E6CB606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACE8606A699
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 05:54:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ACE8606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=L6TveSXV
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f05c68629cso17140385ad.1
-        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 21:54:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lMMwSbXt
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38a3b2cd6aaso4061754eec.1
+        for <linux-perf-users@vger.kernel.org>; Tue, 15 Dec 2026 21:54:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797400456; x=1798005256; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797400459; x=1798005259; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=J3GxivZpNW64FJ6PPLyYpEyUVVcJIayHIPLX32JKGDA=;
-        b=L6TveSXVbts2OtPSTpsWrX0Le/uIoM9hCQACMEikdsxn+WGWkhdgqfhDPW9o8VarOc
-         LBRbuBX2KjEV6kTceE7VvEydcL/uwOVnufdd8560jI1jrOBXaYh9eVyy7FrqTDQ69Xya
-         Vnmd7VZQN551nvzxJ1GE1JbmanqYVHM8SVn+vpIErA6M8Idk89jgbvfjPvkSseW2WYXJ
-         1hBdvx9iv8NT34rlWpeHl/u6kEQvKG3lJ+f+PEduX1ZQvSmkZmjLJwnQVVXWckf45PB0
-         maNCNPw8jY26FND8hjuOe9eYRUepDg6uxDigzhxd1Qyqpm8TywRzpIcWw+A0imSpS6yG
-         9N4g==
+        bh=vftvTeD4Zpai/jxnMps5qy8bUoyyO84D0MKaBz2o3ik=;
+        b=lMMwSbXtouIW9e363gzJ7nB4zo7GbvEeDFZPKGUMmq/KYqltBNjevT/RF2eAFdlSy/
+         dWUwj+rXHkZfXlyLXHv8ROp7R3IExmeQLmSKwkTDZZQH9g0mJdNwmSltHeMinzAexRee
+         IZOg3We/SrQtrqBhoCR0AE39nQUxWzdwbQBM5Rbo2DKL0DIsUmbeUEsQHiuHbrIcF6mY
+         3bk2XAdI1smA5fI1qr+kRn3GU+PE7dH/SwEFHVckb++eBNgwGDtSzMknG6xbB6CvPxVz
+         jCNtRjhtL+pZajOhyvfFCOAGC9qNQ+xT6tywW8WdHlGORYdBzkQOIeMqaS8nIEykE4Xl
+         59kw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797400456; x=1798005256;
+        d=1e100.net; s=20260707; t=1797400459; x=1798005259;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=J3GxivZpNW64FJ6PPLyYpEyUVVcJIayHIPLX32JKGDA=;
-        b=ArH3UpPkVTwSICee/L+UEILl+jGjmPXUIM1YzIuyprlNMLlqdEbJbsGbydDCnY/KrR
-         P+Zt7dRwE4frNihvl37YXUtTHDwUKnbt84302CZv8AsFpkGWBYvcHsRP3OZMFmxcR70M
-         fjXQGGpTsnKyYJ3khT6IYOtZgTVZg3SsgH54pCsmbQM1/hbUOLyRTWwOIRyq4exHHrIV
-         dD4NbeuocQRaWhE6WI1R4leHY+PPCBvmzxqDbGg0In9QOIqNRu97TL+wR+BjFPkt9Gsx
-         YUuGcsf93NYyiJC25MFreKQ+th6ocEVFiuI1D5d+6XZEr9BV1sgXHLmoLSgYNRksoXMC
-         Vj9Q==
-X-Gm-Message-State: AB4q+uGRi+Q0Fv4UXMmCw6r5wnlthnNspJNIsxrKusqWxALiekh8vLNG
-	uQLhNjQZRFJe1WjWE8tvWe4XY+QjKrFMDq6OUWcWasgbNVf5os8Ux9vuwNBXiCQRgX6/QIxxsg+
-	V4l46SwZrkQ==
-X-Received: from plgx17.prod.google.com ([2002:a17:902:ec91:b0:2f0:4522:d39d])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:1988:b0:2f0:4a4f:635
- with SMTP id d9443c01a7336-2f52126b850mr12947145ad.49.1797400456211; Tue, 15
- Dec 2026 21:54:16 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:53:11 -0800
+        bh=vftvTeD4Zpai/jxnMps5qy8bUoyyO84D0MKaBz2o3ik=;
+        b=rUiOCGG9rnAaf0Be3BUdnUxDI/6lcxi10Mk0yb9zYD0IbaQb9po7PVt2JQM9VLJCJj
+         d31jY6IoU9x65oD6sYX2cRBFaILkA+ZQWLS1XWIJaKFwLIQFjieNul+aDiwhVTbLvaEc
+         K8/j8hIwb0Mpi0dPmVQwTwFMp2EuBkKT2bBMDJVROcAYkClnmwlxplgZJt9JTNjxJFpb
+         OwfYVZr6T5h8LQd7fdIa1QTbc5T4fFx14n+SVj5GTeiCqEpn0XUwDE1L86b/vSOmZwjv
+         nuzB9loo9TLW+XXR58nm7x9w2eCLSYDihSdQDakYF5YdbZ3QjymXcKar1awfeKHRhyDO
+         Cw+A==
+X-Gm-Message-State: AB4q+uHh8y+axSCftfpeu9/dybJNwo6wVP/0/WPx7KWgNKlJIRjWVjta
+	l1NRhY+nnx2bFs5NCYZLwD5tp3bNMkmwZILtp6icC1ZBAEmpNmh1yoa5+d8jiyMgJIA4jhnoRcX
+	1mMyrbgwzTQ==
+X-Received: from dybso16.prod.google.com ([2002:a05:7301:6910:b0:387:46b7:3e71])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:6d05:b0:387:5be7:7a7
+ with SMTP id 5a478bee46e88-38a5460c249mr2166301eec.12.1797400458252; Tue, 15
+ Dec 2026 21:54:18 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:53:12 -0800
 In-Reply-To: <20261216055313.281856-1-irogers@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -79,9 +79,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216055313.281856-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216055313.281856-23-irogers@google.com>
-Subject: [PATCH v14 22/24] perf session: Add dso__session() and session-scoped
- allocation wrappers
+Message-ID: <20261216055313.281856-24-irogers@google.com>
+Subject: [PATCH v14 23/24] perf session: Use session allocation wrappers in
+ unlocked paths
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -92,456 +92,277 @@ To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Add explicit session-scoped memory allocation wrappers and a coordinated
-shrink helper:
-- perf_session__shrink_gen(session)
-- perf_session__try_shrink_since(session, gen)
-- perf_session__try_shrink(session)
-- perf_session__malloc(session, size)
-- perf_session__zalloc(session, size)
-- perf_session__calloc(session, nmemb, size)
-- perf_session__realloc(session, ptr, size)
-- perf_session__strdup(session, s)
+Connect perf_session__try_shrink_since() and the session-scoped
+allocation wrappers to unlocked, unambiguous allocation-failure paths
+during sample and DSO processing:
+- dsos__findnew_id_build_id() (called by dsos__findnew_id()): after
+  releasing dsos->lock on NULL return, shrinks the owning session via
+  perf_session__try_shrink_since() and retries once. Also check
+  __dsos__add() < 0 in __dsos__addnew_id() and defer dso__put() until
+  after up_write(&dsos->lock) so realloc() failure triggers the
+  shrink-and-retry path without returning an orphaned DSO or acquiring
+  dso__data_open_lock under dsos->lock.
+- hist_entry__new() and hist_entry__init(): resolves the owning session
+  solely through he->ms.map -> dso__session() (avoiding unsynchronized
+  thread__maps() access against machine__update_thread_pid() in perf
+  top) and uses perf_session__try_shrink_since() and
+  perf_session__{malloc,calloc,strdup}().
+- machine__findnew_thread(): checks the lookup hit path before reading
+  perf_session__shrink_gen(), and on creation failure shrinks the owning
+  session via perf_session__try_shrink_since() and retries once.
 
-When an allocation fails and returns NULL (excluding nmemb * size
-overflow in perf_session__calloc()), if a non-NULL struct perf_session
-is provided, perf_session__try_shrink_since() coordinates a shrink pass
-across the session's machines, preserves errno across the shrink attempt,
-and lets the caller retry the allocation once if either DSO caches or
-malloc_trim(0) reclaimed heap memory. This avoids the thrashing overhead
-of periodic heuristic shrinking while allowing perf to recover from
-memory exhaustion.
-
-Route both perf_session__shrink() and perf_session__try_shrink_since()
-through a shared locked helper serialized by machines->shrink_lock with
-a thread-local recursion guard (perf_session__in_shrink) and a
-word-sized _Atomic(unsigned long) shrink_freed_gen counter incremented
-only when a pass actually reclaims memory (avoiding both 64-bit atomics
-requiring -latomic on 32-bit architectures and empty-shrink wraparound).
-Concurrent OOM callers compare cur_freed_gen != gen to reuse a completed
-reclaim without repeating scans; otherwise they fall through to a 100ms
-empty-shrink cooldown (shrink_empty_until_ns, armed whenever no DSO
-items were reclaimed so trim-only reclaim retries at most once per
-window) so sustained OOM coalesces within 100ms while callers arriving
-after the cooldown expires run a fresh shrink pass.
-
-Also plumb a back-pointer from struct dsos to its owning struct machine
-and make dso->dsos an _Atomic(struct dsos *) accessed with
-acquire/release semantics so machine__session(machine) and
-dso__session(dso) can safely resolve the active perf_session even if
-dsos__add() runs concurrently with lockless lookups.
+dso_cache__populate() is intentionally left on plain zalloc() so
+optional 4KB read-cache misses neither close the active DSO's fd (which
+could poison dso->data.status on a failed reopen under OOM) nor defeat
+the empty-shrink cooldown by thrashing the cache page by page. Locked
+symbol/DSO insertion paths (such as dso__load(), __symbols__insert*(),
+and __dsos__add()) are likewise not wired here so callers always satisfy
+the unlocked precondition of perf_session__shrink().
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/dso.c     |   8 ++
- tools/perf/util/dso.h     |  10 ++-
- tools/perf/util/dsos.c    |   1 +
- tools/perf/util/dsos.h    |   1 +
- tools/perf/util/machine.c |   5 ++
- tools/perf/util/machine.h |   9 ++
- tools/perf/util/session.c | 178 +++++++++++++++++++++++++++++++++++++-
- tools/perf/util/session.h |  22 +++++
- 8 files changed, 229 insertions(+), 5 deletions(-)
+ tools/perf/util/dsos.c    | 46 ++++++++++++++++++++++++++++++++-------
+ tools/perf/util/hist.c    | 29 +++++++++++++++++++-----
+ tools/perf/util/machine.c | 42 ++++++++++++++++++++---------------
+ 3 files changed, 86 insertions(+), 31 deletions(-)
 
-diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index 87c8c041059b..43a12d5e8366 100644
---- a/tools/perf/util/dso.c
-+++ b/tools/perf/util/dso.c
-@@ -1967,6 +1967,7 @@ struct dso *dso__new_id(const char *name, const struct dso_id *id)
- 		strcpy(dso->name, name);
- 		if (id)
- 			dso->id = *id;
-+		atomic_init(&dso->dsos, NULL);
- 		dso__set_long_name_id(res, dso->name, false);
- 		dso__set_short_name(res, dso->name, false);
- 		symbols__init(&dso->symbols);
-@@ -2048,6 +2049,13 @@ void dso__delete(struct dso *dso)
- 	__dso__delete(dso, /*close_data=*/true, /*unannotated=*/false);
- }
- 
-+struct perf_session *dso__session(const struct dso *dso)
-+{
-+	struct dsos *dsos = dso ? dso__dsos(dso) : NULL;
-+
-+	return dsos ? machine__session(dsos->machine) : NULL;
-+}
-+
- bool dso__can_shrink_symbols(const struct dso *dso)
- {
- 	const char *name;
-diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-index 0e968feeaaa9..0464b1fad4e9 100644
---- a/tools/perf/util/dso.h
-+++ b/tools/perf/util/dso.h
-@@ -21,6 +21,7 @@
- struct machine;
- struct map;
- struct perf_env;
-+struct perf_session;
- 
- #define DSO__NAME_KALLSYMS	"[kernel.kallsyms]"
- #define DSO__NAME_KCORE		"[kernel.kcore]"
-@@ -330,7 +331,7 @@ struct auxtrace_cache;
- 
- DECLARE_RC_STRUCT(dso) {
- 	struct mutex	 lock;
--	struct dsos	 *dsos;
-+	_Atomic(struct dsos *) dsos;
- 	struct symbols	 symbols;
- 	struct rb_root_cached inlined_nodes;
- 	struct rb_root_cached srclines;
-@@ -559,14 +560,14 @@ static inline void dso__set_db_id(struct dso *dso, u64 db_id)
- 	RC_CHK_ACCESS(dso)->db_id = db_id;
- }
- 
--static inline struct dsos *dso__dsos(struct dso *dso)
-+static inline struct dsos *dso__dsos(const struct dso *dso)
- {
--	return RC_CHK_ACCESS(dso)->dsos;
-+	return atomic_load_explicit(&RC_CHK_ACCESS(dso)->dsos, memory_order_acquire);
- }
- 
- static inline void dso__set_dsos(struct dso *dso, struct dsos *dsos)
- {
--	RC_CHK_ACCESS(dso)->dsos = dsos;
-+	atomic_store_explicit(&RC_CHK_ACCESS(dso)->dsos, dsos, memory_order_release);
- }
- 
- static inline bool dso__header_build_id(struct dso *dso)
-@@ -926,6 +927,7 @@ bool dso__try_evict_defer(struct dso *dso, struct dso_shrink_batch *batch);
-  * dso__lock(@dso).
-  */
- size_t dso__shrink(struct dso *dso);
-+struct perf_session *dso__session(const struct dso *dso);
- 
- char *dso__filename_with_chroot(const struct dso *dso, const char *filename);
- 
 diff --git a/tools/perf/util/dsos.c b/tools/perf/util/dsos.c
-index 4eb4a1691b97..fcd8a6531745 100644
+index fcd8a6531745..98f40398ce17 100644
 --- a/tools/perf/util/dsos.c
 +++ b/tools/perf/util/dsos.c
-@@ -18,6 +18,7 @@ void dsos__init(struct dsos *dsos)
- {
- 	init_rwsem(&dsos->lock);
- 
-+	dsos->machine = NULL;
- 	dsos->cnt = 0;
- 	dsos->allocated = 0;
- 	dsos->dsos = NULL;
-diff --git a/tools/perf/util/dsos.h b/tools/perf/util/dsos.h
-index 6761d7346869..976281fa5255 100644
---- a/tools/perf/util/dsos.h
-+++ b/tools/perf/util/dsos.h
-@@ -22,6 +22,7 @@ struct machine;
-  */
- struct dsos {
- 	struct rw_semaphore lock;
-+	struct machine *machine;
- 	struct dso **dsos __pt_guarded_by(&lock) __guarded_by(&lock);
- 	unsigned int cnt __guarded_by(&lock);
- 	unsigned int allocated __guarded_by(&lock);
-diff --git a/tools/perf/util/machine.c b/tools/perf/util/machine.c
-index 9b66fe21d4bf..b63869ad1093 100644
---- a/tools/perf/util/machine.c
-+++ b/tools/perf/util/machine.c
-@@ -86,6 +86,7 @@ int machine__init(struct machine *machine, const char *root_dir, pid_t pid)
- 	memset(machine, 0, sizeof(*machine));
- 	RB_CLEAR_NODE(&machine->rb_node);
- 	dsos__init(&machine->dsos);
-+	machine->dsos.machine = machine;
- 	threads__init(&machine->threads);
- 
- 	machine->kmaps = maps__new(machine);
-@@ -249,6 +250,9 @@ int machines__init(struct machines *machines, struct perf_session *session)
- 		return err;
- 
- 	init_rwsem(&machines->lock);
-+	mutex_init(&machines->shrink_lock);
-+	atomic_init(&machines->shrink_freed_gen, 0);
-+	machines->shrink_empty_until_ns = 0;
- 	machines->session = session;
- 	machines->host.machines = machines;
- 	machines->guests = RB_ROOT_CACHED;
-@@ -259,6 +263,7 @@ void machines__exit(struct machines *machines)
- {
- 	machine__exit(&machines->host);
- 	/* XXX exit guest */
-+	mutex_destroy(&machines->shrink_lock);
- 	exit_rwsem(&machines->lock);
- }
- 
-diff --git a/tools/perf/util/machine.h b/tools/perf/util/machine.h
-index d53f00e8ef11..a67de70cc07e 100644
---- a/tools/perf/util/machine.h
-+++ b/tools/perf/util/machine.h
-@@ -2,6 +2,7 @@
- #ifndef __PERF_MACHINE_H
- #define __PERF_MACHINE_H
- 
-+#include <stdatomic.h>
- #include <sys/types.h>
- #include <linux/compiler-context-analysis.h>
- #include <linux/rbtree.h>
-@@ -153,6 +154,9 @@ struct machines {
- 	/** @session: back link to owning session if there is one. */
- 	struct perf_session *session;
- 	struct rw_semaphore lock;
-+	struct mutex shrink_lock;
-+	_Atomic(unsigned long) shrink_freed_gen;
-+	u64 shrink_empty_until_ns __guarded_by(&shrink_lock);
- 	struct machine host;
- 	struct rb_root_cached guests __guarded_by(&lock);
- };
-@@ -165,6 +169,11 @@ static inline struct perf_session *machines__session(struct machines *machines)
- 	return machines->session;
- }
- 
-+static inline struct perf_session *machine__session(const struct machine *machine)
-+{
-+	return machine && machine->machines ? machine->machines->session : NULL;
-+}
-+
- void machines__process_guests(struct machines *machines,
- 			      machine__process_t process, void *data);
- 
-diff --git a/tools/perf/util/session.c b/tools/perf/util/session.c
-index 1eae095b50c0..7907cacb23e6 100644
---- a/tools/perf/util/session.c
-+++ b/tools/perf/util/session.c
-@@ -1,14 +1,18 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <stdio.h>
- #include <stdlib.h>
-+#include <stdatomic.h>
- #include <stdbool.h>
- #include <string.h>
- #include <assert.h>
+@@ -2,6 +2,8 @@
+ #include "debug.h"
+ #include "dsos.h"
+ #include "dso.h"
++#include "machine.h"
++#include "session.h"
+ #include "util.h"
+ #include "vdso.h"
  #include <errno.h>
- #include <signal.h>
- #include <inttypes.h>
-+#include <stdint.h>
-+#include <time.h>
- #include <linux/err.h>
- #include <linux/kernel.h>
-+#include <linux/time64.h>
- #include <linux/zalloc.h>
- #include <api/fs/fs.h>
- 
-@@ -4275,10 +4279,182 @@ uint16_t perf_session__e_machine(struct perf_session *session, uint32_t *e_flags
- 	return perf_env__e_machine_nocache(env, e_flags);
+@@ -318,7 +320,9 @@ static void dso__set_basename(struct dso *dso)
+ 	dso__set_short_name(dso, base, allocated);
  }
  
-+#define SHRINK_EMPTY_COOLDOWN_NS (100ULL * NSEC_PER_MSEC)
-+
-+static __thread bool perf_session__in_shrink;
-+
-+static u64 monotonic_ns(void)
-+{
-+	struct timespec ts;
-+
-+	if (clock_gettime(CLOCK_MONOTONIC, &ts) != 0)
-+		return 0;
-+
-+	return (u64)ts.tv_sec * NSEC_PER_SEC + (u64)ts.tv_nsec;
-+}
-+
-+static size_t __perf_session__shrink_locked(struct machines *machines,
-+					    bool *reclaimed)
-+	__must_hold(&machines->shrink_lock)
-+{
-+	bool trimmed = false;
-+	size_t freed;
-+
-+	freed = __machines__shrink(machines, &trimmed);
-+	if (freed > 0) {
-+		machines->shrink_empty_until_ns = 0;
-+	} else {
-+		u64 now = monotonic_ns();
-+
-+		machines->shrink_empty_until_ns =
-+			now ? now + SHRINK_EMPTY_COOLDOWN_NS : 0;
-+	}
-+	if (freed > 0 || trimmed) {
-+		unsigned long next_gen =
-+			atomic_load_explicit(&machines->shrink_freed_gen,
-+					     memory_order_relaxed) + 1;
-+
-+		atomic_store_explicit(&machines->shrink_freed_gen, next_gen,
-+				      memory_order_release);
-+	}
-+	if (reclaimed)
-+		*reclaimed = freed > 0 || trimmed;
-+	return freed;
-+}
-+
- size_t perf_session__shrink(struct perf_session *session)
-+{
-+	struct machines *machines;
-+	size_t freed;
-+
-+	if (!session || perf_session__in_shrink)
-+		return 0;
-+
-+	machines = &session->machines;
-+
-+	perf_session__in_shrink = true;
-+	mutex_lock(&machines->shrink_lock);
-+	freed = __perf_session__shrink_locked(machines, /*reclaimed=*/NULL);
-+	mutex_unlock(&machines->shrink_lock);
-+	perf_session__in_shrink = false;
-+
-+	return freed;
-+}
-+
-+unsigned long perf_session__shrink_gen(struct perf_session *session)
+-static struct dso *__dsos__addnew_id(struct dsos *dsos, const char *name, const struct dso_id *id)
++static struct dso *__dsos__addnew_id(struct dsos *dsos, const char *name,
++				     const struct dso_id *id,
++				     struct dso **failed_dso)
+ 	__must_hold(&dsos->lock)
  {
- 	if (!session)
- 		return 0;
- 
--	return machines__shrink(&session->machines);
-+	return atomic_load_explicit(&session->machines.shrink_freed_gen,
-+				    memory_order_acquire);
-+}
-+
-+bool perf_session__try_shrink_since(struct perf_session *session, unsigned long gen)
-+{
-+	int saved_errno = errno;
-+	struct machines *machines;
-+	unsigned long cur_freed_gen;
-+	bool ret;
-+
-+	if (!session || perf_session__in_shrink)
-+		return false;
-+
-+	machines = &session->machines;
-+
-+	perf_session__in_shrink = true;
-+	mutex_lock(&machines->shrink_lock);
-+	cur_freed_gen = atomic_load_explicit(&machines->shrink_freed_gen,
-+					     memory_order_relaxed);
-+	if (cur_freed_gen != gen) {
-+		/*
-+		 * Another thread completed a shrink pass since @gen that
-+		 * reclaimed heap memory; let this caller retry once.
-+		 */
-+		ret = true;
-+	} else {
-+		u64 now = machines->shrink_empty_until_ns ? monotonic_ns() : 0;
-+
-+		if (now && now < machines->shrink_empty_until_ns) {
+ 	struct dso *dso = dso__new_id(name, id);
+@@ -330,12 +334,22 @@ static struct dso *__dsos__addnew_id(struct dsos *dsos, const char *name, const
+ 		 * the array isn't sorted.
+ 		 */
+ 		dso__set_basename(dso);
+-		__dsos__add(dsos, dso);
++		if (__dsos__add(dsos, dso) < 0) {
 +			/*
-+			 * A recent shrink pass reclaimed no DSO items; avoid
-+			 * repeated O(N_dsos) scans and malloc_trim() stalls
-+			 * under sustained OOM.
++			 * Defer dso__put() until after releasing dsos->lock so
++			 * dso__delete() -> dso__data_close() does not acquire
++			 * dso__data_open_lock under dsos->lock.
 +			 */
-+			ret = false;
-+		} else {
-+			__perf_session__shrink_locked(machines, &ret);
++			*failed_dso = dso;
++			return NULL;
++		}
+ 	}
+ 	return dso;
+ }
+ 
+-static struct dso *__dsos__findnew_id(struct dsos *dsos, const char *name, const struct dso_id *id)
++static struct dso *__dsos__findnew_id(struct dsos *dsos, const char *name,
++				      const struct dso_id *id,
++				      struct dso **failed_dso)
+ 	__must_hold(&dsos->lock)
+ {
+ 	struct dso *dso = __dsos__find_id(dsos, name, id, false, /*write_locked=*/true);
+@@ -343,7 +357,7 @@ static struct dso *__dsos__findnew_id(struct dsos *dsos, const char *name, const
+ 	if (dso)
+ 		__dso__improve_id(dso, id);
+ 
+-	return dso ? dso : __dsos__addnew_id(dsos, name, id);
++	return dso ? dso : __dsos__addnew_id(dsos, name, id, failed_dso);
+ }
+ 
+ /* Copy the build ID of dso, size 0 if it has none, with dsos->lock held. */
+@@ -380,10 +394,26 @@ struct dso *dsos__findnew_id_build_id(struct dsos *dsos, const char *name,
+ 	up_read(&dsos->lock);
+ 	dso__put(dso);
+ 
+-	down_write(&dsos->lock);
+-	dso = __dsos__findnew_id(dsos, name, id);
+-	dso__copy_build_id(dso, bid);
+-	up_write(&dsos->lock);
++	{
++		struct perf_session *session =
++			dsos->machine ? machine__session(dsos->machine) : NULL;
++		unsigned long shrink_gen = perf_session__shrink_gen(session);
++		struct dso *failed_dso = NULL;
++
++		down_write(&dsos->lock);
++		dso = __dsos__findnew_id(dsos, name, id, &failed_dso);
++		dso__copy_build_id(dso, bid);
++		up_write(&dsos->lock);
++		dso__put(failed_dso);
++		if (!dso && perf_session__try_shrink_since(session, shrink_gen)) {
++			failed_dso = NULL;
++			down_write(&dsos->lock);
++			dso = __dsos__findnew_id(dsos, name, id, &failed_dso);
++			dso__copy_build_id(dso, bid);
++			up_write(&dsos->lock);
++			dso__put(failed_dso);
 +		}
 +	}
-+	mutex_unlock(&machines->shrink_lock);
-+	perf_session__in_shrink = false;
-+
-+	errno = saved_errno;
-+	return ret;
-+}
-+
-+bool perf_session__try_shrink(struct perf_session *session)
+ 	return dso;
+ }
+ 
+diff --git a/tools/perf/util/hist.c b/tools/perf/util/hist.c
+index 3b5d4e13a96b..3df60a6a52de 100644
+--- a/tools/perf/util/hist.c
++++ b/tools/perf/util/hist.c
+@@ -524,16 +524,26 @@ struct hist_entry *hists__get_entry(struct hists *hists, int idx)
+  * histogram, sorted on item, collects periods
+  */
+ 
++static struct perf_session *hist_entry__session(const struct hist_entry *he)
 +{
-+	return perf_session__try_shrink_since(session, perf_session__shrink_gen(session));
-+}
-+
-+void *perf_session__malloc(struct perf_session *session, size_t size)
-+{
-+	unsigned long gen = perf_session__shrink_gen(session);
-+	void *ptr = malloc(size);
-+
-+	if (unlikely(!ptr && size != 0) && perf_session__try_shrink_since(session, gen))
-+		ptr = malloc(size);
-+
-+	return ptr;
-+}
-+
-+void *perf_session__zalloc(struct perf_session *session, size_t size)
-+{
-+	unsigned long gen = perf_session__shrink_gen(session);
-+	void *ptr = zalloc(size);
-+
-+	if (unlikely(!ptr && size != 0) && perf_session__try_shrink_since(session, gen))
-+		ptr = zalloc(size);
-+
-+	return ptr;
-+}
-+
-+void *perf_session__calloc(struct perf_session *session, size_t nmemb, size_t size)
-+{
-+	unsigned long gen = perf_session__shrink_gen(session);
-+	void *ptr = calloc(nmemb, size);
-+
-+	if (unlikely(!ptr && nmemb != 0 && size != 0 && nmemb <= SIZE_MAX / size) &&
-+	    perf_session__try_shrink_since(session, gen))
-+		ptr = calloc(nmemb, size);
-+
-+	return ptr;
-+}
-+
-+void *perf_session__realloc(struct perf_session *session, void *ptr, size_t size)
-+{
-+	unsigned long gen = perf_session__shrink_gen(session);
-+	void *new_ptr = realloc(ptr, size);
-+
-+	if (unlikely(!new_ptr && size != 0) && perf_session__try_shrink_since(session, gen))
-+		new_ptr = realloc(ptr, size);
-+
-+	return new_ptr;
-+}
-+
-+char *perf_session__strdup(struct perf_session *session, const char *s)
-+{
-+	unsigned long gen;
-+	char *dup;
-+
-+	if (!s)
++	if (!he || !he->ms.map)
 +		return NULL;
 +
-+	gen = perf_session__shrink_gen(session);
-+	dup = strdup(s);
-+	if (unlikely(!dup) && perf_session__try_shrink_since(session, gen))
-+		dup = strdup(s);
++	return dso__session(map__dso(he->ms.map));
++}
 +
-+	return dup;
- }
-diff --git a/tools/perf/util/session.h b/tools/perf/util/session.h
-index 78672a1a2986..f677bdcbb96d 100644
---- a/tools/perf/util/session.h
-+++ b/tools/perf/util/session.h
-@@ -226,4 +226,26 @@ uint16_t perf_session__e_machine(struct perf_session *session, uint32_t *e_flags
-  */
- size_t perf_session__shrink(struct perf_session *session);
+ static int hist_entry__init(struct hist_entry *he,
+ 			    struct hist_entry *template,
+ 			    bool sample_self,
+ 			    size_t callchain_size)
+ {
++	struct perf_session *session = hist_entry__session(template);
++
+ 	*he = *template;
+ 	he->callchain_size = callchain_size;
  
-+/*
-+ * Coordinated shrink helper and session-scoped allocation wrappers that invoke
-+ * perf_session__shrink(@session) once and retry on allocation failure.
-+ * Concurrent OOM callers on the same session are coalesced via
-+ * machines->shrink_lock and a generation counter so waiting threads reuse a
-+ * concurrent shrink's outcome instead of repeating scans or skipping retries;
-+ * an empty-shrink cooldown avoids repeated O(N_dsos) scans and malloc_trim()
-+ * stalls under sustained OOM.
-+ *
-+ * Must follow the same unlocked-caller rules as perf_session__shrink(): do not
-+ * call while holding machines->lock for write, dsos->lock, dso__lock(),
-+ * dso__cache_lock(), or symbols->lock.
-+ */
-+unsigned long perf_session__shrink_gen(struct perf_session *session);
-+bool perf_session__try_shrink_since(struct perf_session *session, unsigned long gen);
-+bool perf_session__try_shrink(struct perf_session *session);
-+void *perf_session__malloc(struct perf_session *session, size_t size);
-+void *perf_session__zalloc(struct perf_session *session, size_t size);
-+void *perf_session__calloc(struct perf_session *session, size_t nmemb, size_t size);
-+void *perf_session__realloc(struct perf_session *session, void *ptr, size_t size);
-+char *perf_session__strdup(struct perf_session *session, const char *s);
+ 	if (symbol_conf.cumulate_callchain) {
+-		he->stat_acc = malloc(sizeof(he->stat));
++		he->stat_acc = perf_session__malloc(session, sizeof(he->stat));
+ 		if (he->stat_acc == NULL)
+ 			return -ENOMEM;
+ 		memcpy(he->stat_acc, &he->stat, sizeof(he->stat));
+@@ -551,7 +561,7 @@ static int hist_entry__init(struct hist_entry *he,
+ 		 * sample__resolve_bstack() and will be freed after
+ 		 * adding new entries.  So we need to save a copy.
+ 		 */
+-		he->branch_info = malloc(sizeof(*he->branch_info));
++		he->branch_info = perf_session__malloc(session, sizeof(*he->branch_info));
+ 		if (he->branch_info == NULL)
+ 			goto err;
+ 
+@@ -580,14 +590,14 @@ static int hist_entry__init(struct hist_entry *he,
+ 	}
+ 
+ 	if (he->srcline && he->srcline != SRCLINE_UNKNOWN) {
+-		he->srcline = strdup(he->srcline);
++		he->srcline = perf_session__strdup(session, he->srcline);
+ 		if (he->srcline == NULL)
+ 			goto err_rawdata;
+ 	}
+ 
+ 	if (symbol_conf.res_sample) {
+-		he->res_samples = calloc(symbol_conf.res_sample,
+-					sizeof(struct res_sample));
++		he->res_samples = perf_session__calloc(session, symbol_conf.res_sample,
++						       sizeof(struct res_sample));
+ 		if (!he->res_samples)
+ 			goto err_srcline;
+ 	}
+@@ -652,7 +662,14 @@ static struct hist_entry *hist_entry__new(struct hist_entry *template,
+ 	if (symbol_conf.use_callchain)
+ 		callchain_size = sizeof(struct callchain_root);
+ 
+-	he = ops->new(callchain_size);
++	{
++		struct perf_session *session = hist_entry__session(template);
++		unsigned long shrink_gen = perf_session__shrink_gen(session);
 +
- #endif /* __PERF_SESSION_H */
++		he = ops->new(callchain_size);
++		if (!he && perf_session__try_shrink_since(session, shrink_gen))
++			he = ops->new(callchain_size);
++	}
+ 	if (he) {
+ 		err = hist_entry__init(he, template, sample_self, callchain_size);
+ 		if (err) {
+diff --git a/tools/perf/util/machine.c b/tools/perf/util/machine.c
+index b63869ad1093..23b5d88f800c 100644
+--- a/tools/perf/util/machine.c
++++ b/tools/perf/util/machine.c
+@@ -25,6 +25,7 @@
+ #include "mem-info.h"
+ #include "namespaces.h"
+ #include "path.h"
++#include "session.h"
+ #include "srcline.h"
+ #include "symbol.h"
+ #include "synthetic-events.h"
+@@ -582,22 +583,22 @@ static void machine__update_thread_pid(struct machine *machine,
+  * Caller must eventually drop thread->refcnt returned with a successful
+  * lookup/new thread inserted.
+  */
+-static struct thread *__machine__findnew_thread(struct machine *machine,
+-						pid_t pid,
+-						pid_t tid,
+-						bool create)
++struct thread *machine__find_thread(struct machine *machine, pid_t pid,
++				    pid_t tid)
+ {
+ 	struct thread *th = threads__find(&machine->threads, tid);
+-	bool created;
+ 
+-	if (th) {
++	if (th)
+ 		machine__update_thread_pid(machine, th, pid);
+-		return th;
+-	}
+-	if (!create)
+-		return NULL;
++	return th;
++}
++
++static struct thread *__machine__create_thread(struct machine *machine,
++					       pid_t pid, pid_t tid)
++{
++	bool created;
++	struct thread *th = threads__findnew(&machine->threads, pid, tid, &created);
+ 
+-	th = threads__findnew(&machine->threads, pid, tid, &created);
+ 	if (created) {
+ 		/*
+ 		 * We have to initialize maps separately after rb tree is
+@@ -622,13 +623,20 @@ static struct thread *__machine__findnew_thread(struct machine *machine,
+ 
+ struct thread *machine__findnew_thread(struct machine *machine, pid_t pid, pid_t tid)
+ {
+-	return __machine__findnew_thread(machine, pid, tid, /*create=*/true);
+-}
++	struct thread *th = machine__find_thread(machine, pid, tid);
++	struct perf_session *session;
++	unsigned long shrink_gen;
+ 
+-struct thread *machine__find_thread(struct machine *machine, pid_t pid,
+-				    pid_t tid)
+-{
+-	return __machine__findnew_thread(machine, pid, tid, /*create=*/false);
++	if (th)
++		return th;
++
++	session = machine__session(machine);
++	shrink_gen = perf_session__shrink_gen(session);
++	th = __machine__create_thread(machine, pid, tid);
++	if (!th && perf_session__try_shrink_since(session, shrink_gen))
++		th = __machine__create_thread(machine, pid, tid);
++
++	return th;
+ }
+ 
+ /*
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
