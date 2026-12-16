@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797408121;
-	b=JDDP+i/gojdc1d03v3K73tBX1j1hrRMvrffDm7b4On7BD+35JCVVMp9sKKLLtM6RrYOo
-	 5/pYZuyDMZ+nLA4vc+XqouiPEcGCWrvLpPMT++EbQxh/u7jYinSJ83aiDE0WbbFcPPB5e
-	 eVecHthuI6PbWAnSkJy0bTQcno3PH3pJ7mhryZnt+2Z03oSscon7N2AYEkkAhVF/S3oUk
-	 iTiABe4eXSOJ6WZ0W51C97iYnp8mQAxg/9T0SZnYw21rnibDBb6NeqsrbaEV9rbTLuZtt
-	 hRaKjzafzWJz32lQwhSrcUEut3wqTFnp5/4ipRtsbAuZR2V7imPS8sjxgDLliXiV6RQ==
+	t=1797408200;
+	b=cSHm7lhug2tBlOEzig3/EKHFeXrywG+5IXBKPjLir37zwklJ3FsofVBpppte26SWDZMH
+	 6oflbobNjM1rLuHhMjDQU6j1f91792KWNQ6rStfq+RqhwE/iN1V10LU782VX1SaAjndAd
+	 wN7iSyvZlbH8hmcGglX8ZUXG40stBFXKw12uMiRpBxmVe05GsJed9DqBh46Smkmc02qMV
+	 BZemZIt0hDEdLLy/BW7htzANaTH0bX5GRDm6bX/bRTT+oZ8dxJo87bZXJroBsyJlJHLt0
+	 mHTvZB2xgst3eCDUIkGJMfZKsuhfT8RmpcpWnKQaL13zNfLI09cRBq83m4GIKb2NFcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408121;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408200;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=NFbY3jLYnqWShvlEtEAmnAzfu1ZnkOmU/OeHf4570Vc=;
-	b=kKU3hQwllx84MAzM+JQCV8khaWqOqAoPmJ+z7LDgqeKU0YEXscosQckEKLtyY9U8iARF
-	 WHRPs3ltI7mB1XbYqbt7EcSaLuovG7UTbzcdUVS+Wh7OmLW+edajCZuCO/epnBUAMId+2
-	 ljcOTO+zbwDeY2bwGY8GATVBTILDqnieZz0YdQjscoH4dAQSjVomqfJjJqv9A3Z2A/XiW
-	 LM6KzhLA26hEKhST8fqo5O9Nh7l4zirJqoWgNw2eGtEPMo3kLY7NHBknhPRcdk2ldaZbO
-	 ZFly3ZzBZzWK2Gf5zEQj/jCWzlnCQUXafSZwV3AsLdxbCBsCXRMwPDgv5sbX4oHPvBA==
+	bh=0mOJiPV/JDq6i5jI2RCzvMACRchFMp+q4vwdxoZ6TkE=;
+	b=LMdYPH9zTzMNS7fKwOaaj1u2ZbYy3HR2cF8Ujgijg9248MXRe6kVRAAqSJ3ev9fXHwXI
+	 SZk0G6ItJyQaS+inBDK5FxwuDlihYQj/0J44oocuH4iK5iS7JBlfDTecqXhzkKjkFZ4GG
+	 Nzwp+K2FU4jO8KcTgQ4TKdFuD1BfC3sa/zwWQXLkPE924eq2GPmryClWcN8BLWMPtjb+n
+	 a/eDQAz+fgNXxUEqxp1U0VoqgANvf6cUg/ioSrxpGJVaSbYYgKA3Tjyv3E4HfPu56yOsk
+	 RoADce5d3rhWUS6MMqSo/EH4u04sooEZ4QiIxP6pWZ+AUpaJOOCxGpTvA5OOBxR0qSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RDdaOLFe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VkLnLXWF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F5B9606A31D
-	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 08:02:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2803606A31D
+	for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 08:03:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RDdaOLFe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E977B1F00936;
-	Wed, 16 Dec 2026 08:02:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VkLnLXWF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A973F1F00936;
+	Wed, 16 Dec 2026 08:03:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797408121;
-	bh=NFbY3jLYnqWShvlEtEAmnAzfu1ZnkOmU/OeHf4570Vc=;
+	s=k20260515; t=1797408199;
+	bh=0mOJiPV/JDq6i5jI2RCzvMACRchFMp+q4vwdxoZ6TkE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RDdaOLFeU/eSg8W3z03T/ddUJkMjcHly1fWgMOvdBvStHmTd+urSQssacN2jZrxax
-	 tGncvZKOro7lcxcdOI7S8CgtMAkmQHexBC7XFxorLcml5EXl8BpQAgr07MWsKc2f5v
-	 EUuoX9JIyTyKsfom3JkVqW8X+OAPmUizwTc9GkOdPNFS6vZU2uL81vICZXCORhnnbz
-	 +UHc/P707CW7dqDX3qsYcMKbIqa3/PuxE+CjgFEGg5uUzD32GN6pVvvpXo+7b76hV3
-	 sIULpLOxAAyzjrcgOcPmcpd9H7lZKQAeyMrgcTDEwEGzSrKmbow3Yoei9H5wIF8a42
-	 6mXD5fohcvL7w==
-Message-ID: <sashiko-outbox-272432@kernel.org>
+	b=VkLnLXWFKEjh887e2Lry/KlnAuz+x42vIfiOtKJAcrIA3osPUxS5fuCmntPDqtiJB
+	 wNDttSz+6Uun32KH/R6A4VU8KffMNq32Q83fcp5Np//gMgHGLau3Ss3mpwllBi3PGx
+	 s2FflUUquQHZo7vbYoBMYhnuCcjWF96bdScReEvRHtqGUIK7fnVqIIG/cT8EnpVM69
+	 MtBSxruaH+NHTGN13lUu7aHw6AIsdWRkcbXXJfjBXVMPZf7zffstNlddQAGDX/F4/h
+	 fOjXxjGEEoGDqpd49xvUasCIIX0IivOcXTahIjrE3SgmPI29VQPx2y5EzuWrvNVSL0
+	 CaZWhzsUbDUkQ==
+Message-ID: <sashiko-outbox-272435@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 17/24] perf unwind-libdw: Refcount Dwfl_Module dso
- userdata and synchronize invalidation
+Subject: Re: [PATCH 11/16] perf stat: Gate NMI watchdog hint on counter
+ matching aggr id
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ian Rogers" <irogers@google.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261216055313.281856-18-irogers@google.com>
-References: <20261216055313.281856-1-irogers@google.com>
- <20261216055313.281856-18-irogers@google.com>
+In-Reply-To: <20261216074458.971558-12-irogers@google.com>
+References: <20261216074458.971558-1-irogers@google.com>
+ <20261216074458.971558-12-irogers@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,94 +61,44 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:02:00 +0000
+Date: Wed, 16 Dec 2026 08:03:19 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] perf maps: map__overlap_invalidates_dwfl() thrashes Dwfl on
-  perf map overlaps
-- [Low] perf maps: map__overlap_invalidates_dwfl() misses //, [, and
-  //anon BSS
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] perf stat: missing Fixes trailer for printout() watchdog hint
+  bug fix
 --
 
-commit ad485053ff8f29b4936fe5288faecbed10701f81
+commit 54763e6518133eb095f27c0525ccc2b29c2c72e0
 Author: Ian Rogers <irogers@google.com>
 
-perf unwind-libdw: Refcount Dwfl_Module dso userdata and synchronize invali=
-dation
-
-This commit refcounts the struct dso pointers stored in Dwfl_Module userdat=
-a,
-guards maps->libdw_addr_space_dwfl with maps__lock() and a generation count=
-er,
-and invalidates cached Dwfl state on overlapping map insertions.
-
-> diff --git a/tools/perf/util/maps.c b/tools/perf/util/maps.c
-> index 770ce43a4ce3c..90c8d805e148a 100644
-> --- a/tools/perf/util/maps.c
-> +++ b/tools/perf/util/maps.c
-[ ... ]
-> @@ -238,14 +240,85 @@ void maps__set_e_machine(struct maps *maps, uint16_=
-t e_machine)
-[ ... ]
-> +static bool map__overlap_invalidates_dwfl(const struct map *pos, const s=
-truct map *new)
-> +{
-> +	const struct dso *pos_dso =3D map__dso(pos);
-> +	const struct dso *new_dso =3D map__dso(new);
-> +	const char *name;
-> +
-> +	if (!pos_dso)
-> +		return false;
-> +	name =3D dso__long_name(pos_dso);
-> +	if (!name || (name[0] =3D=3D '[' && !dso__is_vdso(pos_dso)) ||
-> +	    !strncmp(name, "//", 2))
-> +		return false;
+> perf stat: Gate NMI watchdog hint on counter matching aggr id
+>
+> Factor cpu_map_matches_aggr_id(), evsel_merges_aliases(), and
+> evsel_or_alias_matches_aggr_id() out of should_skip_zero_counter() so
+> they can be reused in printout() and also cover merged hybrid core
+> aliases under --hybrid-merge.
+>
+> In printout(), short-circuit on !config->print_free_counters_hint and
+> verify that a core counter actually monitors os->id before setting
+> config->print_free_counters_hint. This avoids triggering a spurious NMI
+> watchdog hint when a zero core counter is displayed for an aggregation
+> ID outside its CPU mask (such as for split-CPU metrics).
+>
+> Signed-off-by: Ian Rogers <irogers@google.com>
 
 [Severity: Low]
-Can this prefix filter skip Dwfl invalidation for mappings that
-__report_module() did report?
+This fixes a spurious NMI watchdog hint in printout() when a core counter
+is displayed for an aggregation ID outside its CPU mask.  Should this
+include:
 
-Under --mmap-data, an ELF shared object's .bss tail is mapped as //anon
-while dwfl_report_elf() covers the full PT_LOAD span including .bss.  If
-the ELF is unmapped and a new ELF is mapped over that //anon VMA, this
-returns false and leaves a stale Dwfl_Module, breaking DWARF unwinding.
+  Fixes: 02d492e5dcb7 ("perf stat: Issue a HW watchdog disable hint")
 
-In addition, !strncmp(name, "//", 2) is broader than is_anon_memory() and
-skips regular-file paths starting with //, and __dso__build_id_filename()
-resolves build-id-backed MMAP2 records without checking the name prefix so
-[ or // names with a build-id also escape invalidation.
+And for the --hybrid-merge alias skipping fix in
+should_skip_zero_counter(), optionally:
 
-> +	if (RC_CHK_EQUAL(pos_dso, new_dso) &&
-> +	    strncmp(name, "/tmp/jitted-", 12) !=3D 0 &&
-> +	    map__start(pos) - map__pgoff(pos) =3D=3D map__start(new) - map__pgo=
-ff(new))
-> +		return false;
-> +	return true;
-> +}
-
-[Severity: Medium]
-Does map__overlap_invalidates_dwfl() still thrash the process Dwfl cache
-on JIT and W^X workloads?
-
-In map__new(), anonymous and no-dso PROT_EXEC mappings (//anon, [heap],
-/dev/zero, /SYSV*) are renamed to /tmp/perf-<pid>.map before creating the
-DSO, bypassing the [ and // checks here.
-
-Under perf inject --jit, each jitted-<pid>-<n>.so MMAP2 overlaps
-/tmp/perf-<pid>.map with a different DSO, flushing the whole process Dwfl
-on every compiled function and regressing the speedup from 6b2658b3f36a
-("perf unwind-libdw: Don't discard loaded ELF/DWARF after every unwind").
-
-On W^X mprotect(..., PROT_EXEC) splits of synthesized anonymous VMAs,
-/proc/<pid>/maps sets pgoff to 0 whereas kernel PERF_RECORD_MMAP2 sets
-pgoff to vm_start, so the start - pgoff comparison mismatches and defeats
-the same-DSO exemption.
-
-Finally, maps__fixup_overlap_and_insert() tears down the entire Dwfl
-without checking whether a Dwfl_Module overlapping [map__start(pos),
-map__end(pos)) is actually cached in maps->libdw_addr_space_dwfl.
+  Fixes: f60c3f44689a ("perf stat: Use counter cpumask to skip zero values")
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216055313.2818=
-56-1-irogers@google.com?part=3D17
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216074458.9715=
+58-1-irogers@google.com?part=3D11
