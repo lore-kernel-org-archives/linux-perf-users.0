@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797538550;
-	b=tx3VihAcckPOWYIgSzCnQ+CYmdMpdsX0Ilh5p7S+YPHMu+ehoWc6FUaXo1q3e5HNlQR2
-	 4kFu6PLBePp71g++0qL/CRy++K/chmrs70q3ux6p0mjm0/HppCFgf4TtU+BU7VCl1XKhD
-	 737MyuE2Eq06hk+//3utkb77NkZ7z16tZroVjtOk0jbp+Qukuwpos2nusKMU9UntJdgo8
-	 4YpgvTS+H+NclDuHleRWWZayHg6QnNlhL3OeKODtf9CnRBIgwaKBEwKUlDiVYdhXKsfAz
-	 21nLvjZTPWf/sqvDJRiSkL7g1PWWjza6RGLZUK+eVDP8zK+ewKC3Xy1hJLS8coK/R3g==
+	b=HAjot+gnowSk+iCePrZ+7h6XosqmIyg5KA4O3LW60m0AGlVWVo3tjluQlo2ghdmarh3m
+	 3iFN/DqcUhVbezK1KSz3rjGxvhJf/wWscVMzV5IkQgqh7xROpBkmWBaOufABN+Q50M/DW
+	 k7opCx++RFxSVRgp0404CVOypcztA4d0msZoVX0RdL6cIdXzhGbrxsXYf5AumBB1PWYqI
+	 vFxZ28YIXJ97y+vEW4wrPq65ZGSBikMaheH+K/Vx8O7XJO7gIde39s+O8/82p62a5F1G5
+	 8H8SEgiomVyLD7vHl6ablc4518DtA574pfvgEmXTNxVwu0FenhEXYfDtJNB3EJBiorg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797538550;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wBIqV3zr4wNtnurXTeYPLIOYQ7fwrhJSv4PdiqcqZ2I=;
-	b=VKaEhHjvcA/O9hznyOmCjZXp372dWzFiUaI2nXKyC34sBHM0g+Ri1t8ehZANzX+34MMC
-	 UNN/lBI/FbUklnL8HnDC4lYm38lit6jZP6igTje57Uehc4bhsBGIWbFqfQ0JzJVzNHIEH
-	 2Gaw59SasozqQlJs3CLnL3tn/hpDpTzJ3s1pPBr/ICaF/JNmWXyfdM8mCs+UBYuhuTqcv
-	 7y2mF5ERTOpB4dopcniqPNiplFM6htJWFDnQgaoxXTd9SbMVpzuzwk+VuVW68VoSBNQca
-	 WxE2CI9jB0JNaVOPZWyCNLqQU0EPTRW2OuGxeOSeADQ8cBzez7uYqN3CF5MsfLwl9ew==
+	bh=vRGKY9cSVBNz7BVu3jpE4UCTzHMFd2JCrJMdyNpSSDk=;
+	b=pNJyDeo2bLFcGjf9TtpCUaXwnktuoU8QPd/V7NBJ3ObBMd3iujZ8h4qrnsHOgwYTwpBZ
+	 cA38HEcGIVmWTx1Ty1DiyMpqf7TlxTt2kcfyV7CgXGw6b0kKpBXsX0F7RH5udFC3njN1E
+	 sX6/3iFKBXlW2mJi+Qcu+TDO/oyrwyCwkw4S6uY1BZRDedYszvFifJ2CyE21Sd3LzRa5J
+	 kgiqIZPI45/5819P+Xumwi6v19saztoe3nLaM6Eq3iRXBYKZGBEuLdWEMYmfcWogtrDZV
+	 Rz1fZifUqLFyCaaa91Aj2hYg+NtvDsoTiUrDmnUWsU9gpq3NNZu2Szh61Np/QLnLowg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DR5X0LJu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1O9cGl9;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA7F606A336;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C8F7606A31D;
 	Thu, 17 Dec 2026 20:15:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DR5X0LJu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1O9cGl9
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797538550;
-	b=fF5IjLso8X3/uhgJEsfQi4rCMGja4ddAi6FDWNAFYwVAWQZ1O56tRNp1j0oz+kho7DqB
-	 AVpn/YB3GYinWzWZlxv/LSLpRmNt7xUb0GtqlNhncLPtl/aDeCClqUrUGIj6YP0SUqSn4
-	 vU21G4JIzkD+rWZXiaviYFI8+v+5MSIZ+wqnu9kF4CoftgtpDD5zq+vpTSrr5I92ihO2p
-	 1pvj5gHNEwdpbryuMUTOgA4rbSd99sWdkH7fW4hUbCQKl3i89qSqlo22yyzHtnUkCxjpw
-	 sC9goLh+aQgoSn0vs1Ia/L1K4oNaYZcU4NAK9nA2mHRfEIHW/MfbWT/t6zdfVy5N+Lw==
+	b=UDKSllI84Y1fWtkVheKa2tPzx2iq65AQ1q+lZIqbksXNcAk97ZSpdUuMQklVKWrFKg8q
+	 tSygvFS8tYUS+MaPPYDwEYOPGFZEpkdZs0uBl9g7qjZ6TOrG716SK2TlTf7VSYX6S6DJ5
+	 qlhh2db/rPlbC6UAbBkdYXL6m5Z7cuWL5P/JUh5h+UVWfOho4h2mJuURIpbHsH+0Oyprm
+	 Qb11MWsA/bubHribZ4+LV9otKqq8diW5VrTlkSkcEn70q8CByQUCLvP1T2JhQ6iKdyJr1
+	 vkMGceuk/8BsgqVOvyD3wxd205gShWIGCHJDP5M55X9JJcdmoaGNIAmU+AaU7R3x3jQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797538550;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wBIqV3zr4wNtnurXTeYPLIOYQ7fwrhJSv4PdiqcqZ2I=;
-	b=Lotf1FSR8dT9mU7JI5GLV0i4Gx/NBZ1TbqZMUbf5irkkY/eTwd6yDZSpOAuGHWdDOYYl
-	 ZMUZbuJbLl2SPRlWL0oDZwY102febwqWJogYZYgBhhgo5HX+KvHp39PCy3KljSQCk15d+
-	 Ay+gxABU3deMotGhf8kekZeRRACxxBE6ekUsGNuaqGnEZUg3wjSrVmLLbvl8rXOznQjHj
-	 Jrcxrumapo+YCvx51ZWA9t3Q3aWSojga/JHOXOiNaHhctf7kM7KVXUpVWL0jvOnUtpBd0
-	 /Nfg1FNXB8o+yWOf4v650qD3CvFmkuLfupvhN69nmzZGjv+bPg9eamRNipAaI5figGg==
+	bh=vRGKY9cSVBNz7BVu3jpE4UCTzHMFd2JCrJMdyNpSSDk=;
+	b=PlyrkzcsEijGHcqVLbaOLjvEeja3weIV7sQcWKoL18SIML7kLnVPw5REa5yiU6dotQ+C
+	 l4NkLw7zsKqTuj+c8N6LHgZ9rz71vUNTjJUKg0r5Hw2jSD//vGYy5a27dqBEOILOANtf0
+	 FRmQuQvJjklbq21Mg23tNjWkqClrI4pgHKBtYFrcmSAjfa/cIrao2+xLIPeDFKeuqI3+c
+	 64jB+xKP3d+0ypkaPaHOVb1dYxV3bIEJu1OQyqs+MdVnaV23O3vm9IB0rIaOw4+KlRHah
+	 KAZZaniR9K3ztTq6kusxNLbAer5mXxLG9NwWK+l0ve7QqOPYB3gx0ajfLSGu9Fmgt7w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BB1E61F000DB;
+	by smtp.kernel.org (Postfix) with ESMTPS id 534711F000E7;
 	Thu, 17 Dec 2026 20:15:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797538550;
-	bh=wBIqV3zr4wNtnurXTeYPLIOYQ7fwrhJSv4PdiqcqZ2I=;
+	bh=vRGKY9cSVBNz7BVu3jpE4UCTzHMFd2JCrJMdyNpSSDk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DR5X0LJunVyAGxP6kdfNpYAAUZaCQnxCe9bPq8Malu3nH3bC14Lo71n+FmyVLDKGU
-	 mJFH1Om+NbRKtZiBVC8VVFl4Qt7u8GcZ2/wJUJHV216VqgKmvKQi/xFTEmwCY+BL1G
-	 0m/f51LCcZ7WZmLmVkm4b2v9N/3thvNPlU7ZKOMhOyNcyOzXreI9rFGN8qIo3jRuEe
-	 zbs50Nzvq/K4mBKAwjy7h430juAOKWftDS07J7sja1xJ4jQOkBfY3nmHX1Xux+atgP
-	 Fe4+q7GnIZKKLZXV2W5OSARNyYALZwFeps/GLm3cWUNwKXe/metAHAP/Z8uYBSi/Sy
-	 u/Ct4FP4j4GDQ==
+	b=L1O9cGl9N3JzbM4Cu+BdhhpyoMLax4DxJ8QJ56me1t5T+N/8Og51qgwnR3a892Alj
+	 SiFNmCPvv+d73cxpdWC84gScrKgic40vRfscxiW5Xy0A9bO7rDJq7j+3k693ShjO0Z
+	 VWY78gnoYRYYBIC9K15WFfET5YDdeITn2Bxhg4dosYi3OoUzaxIljk9DMl5eRtvW7A
+	 ygTAsdrGKQUvfHrQSmB5m9LK6ZY+iMfOOGG1ybU68ShuSBZGRjPtcQ2aaKOZfCy55Z
+	 /9UiRv9KRZX89QZzNfmKDz5VsV94NPa6/S2d2dD/E040BUENxnnEZuR2iP0uMHLpTF
+	 KfBwh3GCePxiA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 487B24127C;
-	Thu, 17 Dec 2026 20:15:49 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D4C1D41258;
+	Thu, 17 Dec 2026 20:15:48 +0000 (UTC)
 From: Jacob Lefkowitz via B4 Relay <devnull+jlefkowi.akamai.com@kernel.org>
-Date: Thu, 17 Dec 2026 20:15:34 +0000
-Subject: [PATCH 3/3] perf jevents: add Zen 5 CXL BW metrics
+Date: Thu, 17 Dec 2026 20:15:32 +0000
+Subject: [PATCH 1/3] perf jevents: add Zen 4/5 PCIe DMA BW metrics
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-b4-pcie-and-cxl-metrics-v1-3-8de65fab1d20@akamai.com>
+Message-Id: <20261217-b4-pcie-and-cxl-metrics-v1-1-8de65fab1d20@akamai.com>
 References: <20261217-b4-pcie-and-cxl-metrics-v1-0-8de65fab1d20@akamai.com>
 In-Reply-To: <20261217-b4-pcie-and-cxl-metrics-v1-0-8de65fab1d20@akamai.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
@@ -97,21 +97,21 @@ Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
  mpelland@akamai.com, bchaney@akamai.com, jacoblefk@gmail.com, 
  Jacob Lefkowitz <jlefkowi@akamai.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3378;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6751;
  i=jlefkowi@akamai.com; h=from:subject:message-id;
- bh=cn5Vyvn9PIPM1AjfrShk7iW4eC/nSvEL4BoC1bmDmtw=;
- b=owEBbQKS/ZANAwAKAdLKfgzjwTS1AcsmYgBrJELyK1LoPv2kQcBUo7hxEkDvNk5qHKGzgAyqy
- mStk3julCOJAjMEAAEKAB0WIQQKFmVpIhg7hFI7scTSyn4M48E0tQUCayRC8gAKCRDSyn4M48E0
- tYY8D/9SHT4sq2QROI9CoFd5iTW0smet+n1J7ZTZlEDpaFZPDAVWqf4RykiCaxmwXyB7+Ij/Dvq
- k0ayqehSIE1X/JC4xU3aauoa58tF73zesztUFlhZX4/d9X86IyYBMRm+zW9SI8p0RPEoxdrY9zr
- jGwWH/TlkaAWzL7aTwQcWh4EGP6yHb4VDtLjF2NbfvQdj3B0fR5w/p+Ak7E1T0/8qdoO0xwAhaj
- 9L/2LwqUxEvdNLBVu9V4TqbTdDWJn3I5Vjx8NKnzmBxVGzZF7yZ8XZkgurXfncj2EJ5ce1RRm0u
- bPFtNmAvotAqe4Uj0LJCsQcrldL3yqjDXBdW7TBKUnyoZUUDJzrvbuAnB4IifZAlymwcFOza23N
- eoZT74gziTiXuPZCxnFtiyEN3asalkEwGbJmdDLcMP5ZPTJj1spA10X6rXG0oskghzFURJKjCps
- U80EsgoFBOPcpqPtxu+SvPWMLIzytZROzdGmaSmQgzYidEEJGQtdm+EWJKXCSXA3ucssGNntXW3
- Gjt+zfgmv/RpzkbYCsVnAUKdtLAWlVpDhUIYC7Yxs3M90Z4Ztfs71GtxxaJD3J09F5QA9AIqGSu
- WEQ3qLzyDGEt5r13uoPXqVBRuh+dMzzg4J93VDy3R+Q4ZE+93ofFw8tblhmywffFOm6Qp+AzaZ1
- zAY/MwiD7AjP+/g==
+ bh=mHBGT1oaep5CkRSUWdqiNMhXLWQDGmGXrNOU+z5zXmE=;
+ b=owEBbQKS/ZANAwAKAdLKfgzjwTS1AcsmYgBrJELyRopcoVPoqlK1oemeV2N4Q1ETu5RQitiK0
+ rNHONApXUaJAjMEAAEKAB0WIQQKFmVpIhg7hFI7scTSyn4M48E0tQUCayRC8gAKCRDSyn4M48E0
+ tQeyD/0eyIS3/N9eANZWrM+dfolo7QPKDNfm4W5A6mMF9mKEo6frYIau3jJiAoetrP/F5uczaSr
+ S6NLUEgZxTQLnm5yx89CZD/+C/Hh3SGoJVNJq13v/jlgx3YfvjZ8KByEAMlEf4W9heowuLwp6N0
+ 8227f/S6ylA6P27y4vCgyr0YyGr3jSuWvcdbY/5nuil5W0ecsN/uU3kAA0Rd2xU/WX0l7JZpq2Y
+ xIBJEGcAIxFSqFaRMAg27HECNRtVe1ifGnQDNAwpx3sqVLj4jkzjmJe98IOjVh2EDaNbjDQ9uMu
+ 1bn/wFqmRRBbbvLb+7yOkeD3pQV89vAG3zcgrCYBzuTgDNq/lCZeTfRrJKaTBa026lkqolxYKZW
+ ESVkN64ogoPMDVJ8mAOZ63/5RCoqvJs5gzd+I8a8F1jiGbvG1bAXx/EowPOTAuaV/C5FNelyptK
+ ngU7jDwB75YEDYvPO24qdg7AbxjtmkQ5Aw8okyOzZgjoTftJ5vkgfCUP3a+2lmfgXyJcNL3Qpn/
+ Bkm1CSEw2lf3TPG+Oya/qFhDJub8jDcncItsoCTWVp7tLuku3KYtaMdwVAXaAyz9M0zDfIHXpE5
+ H5eMx96x81fU4V0d3iSLFedksQHvuS5izb1cZJwmxAZMYpdVWvfph5ZLl60QDaEryfLMjdNIk59
+ Mz311H63mb9YETQ==
 X-Developer-Key: i=jlefkowi@akamai.com; a=openpgp;
  fpr=0A16656922183B84523BB1C4D2CA7E0CE3C134B5
 X-Endpoint-Received: by B4 Relay for jlefkowi@akamai.com/default with
@@ -122,103 +122,183 @@ Content-Transfer-Encoding: 7bit
 
 From: Jacob Lefkowitz <jlefkowi@akamai.com>
 
-Add package-level CXL memory bandwidth metrics to amd_metrics.py,
-targeting specifically Zen 5 processors.
+Add metrics for PCIe DMA bandwidth on Zen 4 and 5, based on the
+Data Fabric read and write data beat events. Reads are device
+reads from host memory and writes are device writes into host memory.
+Each direction is reported in total and split into local-socket and
+remote-socket traffic. Zen 4 and Zen 5 report the same events, though they
+are gathered in a different fashion (same underlying event codes with
+different names but similar descriptions).
 
-The list of metrics added are:
-- lpm_cxl_mem_bw_total_rd
-- lpm_cxl_mem_bw_total_wr
-- lpm_cxl_mem_bw_total
+The exact list of added metrics are broken down below, with Zen 4 and
+Zen 5 sharing some metrics.
 
-Each directional metric sums the four Data Fabric CXL links data beat
-events and divides by the duration_time to report socket-wide bandwidth
-in MB/s.
+Zen 4 and Zen 5:
+- lpm_df_pcie_socket_(total|rd|wr|local|remote)
+- lpm_df_pcie_io(0-3)_(rd|wr)_(local|remote)
 
-The way in which we measure the bandwidth comes from Section 8.1.3.2,
-the beat size comes from Table 172, the measurement procedure comes
-from Section 8.1.4, and the four CXL instances to sum over come
-from Table 169 of PPR for AMD Family 1Ah Model 02h, Revision C1 Processors.
+Zen 4:
+- lpm_df_pcie_socket_(rd|wr)_(local|remote)
 
-The metrics were tested on hardware with no CXL devices installed, but
-they report as they should in that case.
+Zen 5:
+- lpm_df_pcie_io(4-7)_(rd|wr)_(local|remote)
 
-perf stat -M lpm_cxl --per-socket --metric-only -j -a -- sleep 10
+These metrics were tested only on a Zen 5 machine with a pcie-heavy
+workload, where we wrote and read from an nvme driver. The results of
+the test are below.
 
-{"socket" : "S0", "counters" : 1, "MB/s  lpm_cxl_mem_bw_total_wr" : "0.0",
-"MB/s  lpm_cxl_mem_bw_total" : "0.0",
-"MB/s  lpm_cxl_mem_bw_total_rd" : "0.0"}
+perf stat -a --per-socket --metric-only -j -M lpm_df_pcie_socket -- \
+sh -c '
+numactl --interleave=all dd if=/dev/nvme0n1 of=/dev/null bs=1M \
+count=20000 iflag=direct &
+numactl --interleave=all dd if=/dev/zero of=~/pcie_test bs=1M \
+count=10000 oflag=direct &
+wait
+'
 
-{"socket" : "S1", "counters" : 1, "MB/s  lpm_cxl_mem_bw_total_wr" : "0.0",
-"MB/s  lpm_cxl_mem_bw_total" : "0.0",
-"MB/s  lpm_cxl_mem_bw_total_rd" : "0.0"}
+{"socket" : "S0", "counters" : 1,
+"MB/s  lpm_df_pcie_socket_rd" : "0.0",
+"MB/s  lpm_df_pcie_socket_total" : "0.1",
+"MB/s  lpm_df_pcie_socket_wr" : "0.0",
+"MB/s  lpm_df_pcie_socket_remote" : "0.0",
+"MB/s  lpm_df_pcie_socket_local" : "0.0"}
+{"socket" : "S1", "counters" : 1,
+"MB/s  lpm_df_pcie_socket_rd" : "2409.8",
+"MB/s  lpm_df_pcie_socket_total" : "4766.7",
+"MB/s  lpm_df_pcie_socket_wr" : "2356.9",
+"MB/s  lpm_df_pcie_socket_remote" : "2363.4",
+"MB/s  lpm_df_pcie_socket_local" : "2421.3"}
 
 Signed-off-by: Jacob Lefkowitz <jlefkowi@akamai.com>
 ---
- tools/perf/pmu-events/amd_metrics.py | 47 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
+ tools/perf/pmu-events/amd_metrics.py | 110 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 110 insertions(+)
 
 diff --git a/tools/perf/pmu-events/amd_metrics.py b/tools/perf/pmu-events/amd_metrics.py
-index b05a7ae4b1a2..1d57397a3ea0 100755
+index 42569b9153f4..b05a7ae4b1a2 100755
 --- a/tools/perf/pmu-events/amd_metrics.py
 +++ b/tools/perf/pmu-events/amd_metrics.py
-@@ -603,6 +603,52 @@ def AmdDfPcieDma() -> Optional[MetricGroup]:
-     )
+@@ -494,6 +494,115 @@ def UncoreL3():
+     ], description="L3 cache breakdown per CCX")
  
  
-+def AmdCxl() -> Optional[MetricGroup]:
-+    """ Data-Fabric sourced CXL metrics """
-+    if _zen_model != 5:
++def AmdDfPcieDma() -> Optional[MetricGroup]:
++    scale = "6.4e-5MB/s"
++
++    def df_rate(beats):
++        return d_ratio(beats, interval_sec)
++
++    def ev(loc, op, n):
++        return Event(pattern.format(loc=loc, op=op, n=n))
++
++    def df_sum(exprs):
++        return sum(exprs[1:], exprs[0])
++
++    def df_metric(name, desc, beats, where):
++        return Metric(
++            name,
++            f"PCIe DMA {desc} bandwidth {where}.",
++            df_rate(beats), scale
++        )
++
++    def df_split(name, where, rd_l, rd_r, wr_l, wr_r):
++        """ Generate a complete list of local/remote rd/wr metrics """
++        return [
++            df_metric(f"{name}_rd_local", "local-socket read", rd_l, where),
++            df_metric(f"{name}_wr_local", "local-socket write", wr_l, where),
++            df_metric(f"{name}_rd_remote", "remote-socket read", rd_r, where),
++            df_metric(f"{name}_wr_remote", "remote-socket write", wr_r, where),
++        ]
++
++    def resolve(count, prefix, label):
++        """ Normalize the event information for either zen4 or zen 5 """
++        return [
++            (f"{prefix}{n}", label.format(n=n),
++             ev("local", "read", n), ev("remote", "read", n),
++             ev("local", "write", n), ev("remote", "write", n)
++             ) for n in range(count)
++        ]
++
++    # IOM and IO events count the same underlying hardware, they just do so differently per
++    # generation. The exposed metrics will normalize this to expose the same metrics on
++    # Zen 4 and Zen 5.
++    gens = {
++        4: (4, "io", "IO Root Complex {n}", "{loc}_socket_upstream_{op}_beats_iom{n}"),
++        5: (8, "io", "IO Root Complex {n}", "{loc}_socket_upstream_{op}_data_beats_io_{n}")
++    }
++
++    if _zen_model not in gens:
 +        return None
 +
-+    unit = "6.4e-5MB/s"
-+    read_prefix = "local_or_remote_socket_read_data_beats_cxl"
-+    write_prefix = "local_or_remote_socket_write_data_beats_cxl"
++    count, prefix, label, pattern = gens[_zen_model]
++    units = resolve(count, prefix, label)
 +
-+    total_rd = (
-+        Event(f"{read_prefix}_0")
-+        + Event(f"{read_prefix}_1")
-+        + Event(f"{read_prefix}_2")
-+        + Event(f"{read_prefix}_3")
-+    )
++    unit_groups = []
++    for unit, where, rd_l, rd_r, wr_l, wr_r in units:
++        name = f"lpm_df_pcie_{unit}"
++        unit_groups.append(
++            MetricGroup(
++                name,
++                df_split(name, f"at {where}", rd_l, rd_r, wr_l, wr_r),
++                description=f"PCIe DMA bandwidth at {where}",
++            )
++        )
 +
-+    total_wr = (
-+        Event(f"{write_prefix}_0")
-+        + Event(f"{write_prefix}_1")
-+        + Event(f"{write_prefix}_2")
-+        + Event(f"{write_prefix}_3")
++    _, _, rd_ls, rd_rs, wr_ls, wr_rs = zip(*units)
++    all_rd_l, all_rd_r = df_sum(rd_ls), df_sum(rd_rs)
++    all_wr_l, all_wr_r = df_sum(wr_ls), df_sum(wr_rs)
++
++    # Technically, we can have Zen5 use the individual local and remote events and sum then
++    # individually, but that would mean multiple metric groups will multiplex by default, so we
++    # use the combined local_or_remote event to prevent this scenario.
++
++    # Use combined local_or_remote metrics on Zen 5 to prevent multiplexing on:
++    # lpm_df_pcie_socket_rd, lpm_df_pcie_socket_wr, and lpm_df_pcie_socket_total
++    if _zen_model == 5:
++        all_rd = df_sum([ev("local_or_remote", "read", n) for n in range(count)])
++        all_wr = df_sum([ev("local_or_remote", "write", n) for n in range(count)])
++    else:
++        all_rd = all_rd_l + all_rd_r
++        all_wr = all_wr_l + all_wr_r
++
++    name = "lpm_df_pcie_socket"
++    where = "over all units"
++    socket_metrics = [
++        df_metric(f"{name}_total", "read plus write", all_rd + all_wr, where),
++        df_metric(f"{name}_rd", "read", all_rd, where),
++        df_metric(f"{name}_wr", "write", all_wr, where),
++        df_metric(f"{name}_local", "local-socket read plus write",
++                  all_rd_l + all_wr_l, where),
++        df_metric(f"{name}_remote", "remote-socket read plus write",
++                  all_rd_r + all_wr_r, where),
++    ]
++
++    # upstream_dma_{read,write}_bandwidth_for_{local,remote}_socket.
++    # These metrics exist on Zen 5 already.
++    if _zen_model == 4:
++        socket_metrics += df_split(name, where, all_rd_l, all_rd_r, all_wr_l, all_wr_r)
++
++    socket_group = MetricGroup(
++        name,
++        socket_metrics,
++        description="PCIe DMA bandwidth summed over all units",
 +    )
 +
 +    return MetricGroup(
-+        "lpm_cxl",
-+        [
-+            Metric(
-+                "lpm_cxl_mem_bw_total_rd",
-+                "Total CXL read data bandwidth for accesses in local or remote socket",
-+                d_ratio(total_rd, interval_sec), unit
-+            ),
-+            Metric(
-+                "lpm_cxl_mem_bw_total_wr",
-+                "Total CXL write data bandwidth for accesses in local or remote socket",
-+                d_ratio(total_wr, interval_sec), unit
-+            ),
-+            Metric(
-+                "lpm_cxl_mem_bw_total",
-+                "Total CXL data bandwidth for accesses in local or remote socket",
-+                d_ratio(total_rd + total_wr, interval_sec), unit
-+            )
-+        ],
-+        description="CXL Memory Bandwidth"
++        "lpm_df_pcie_dma",
++        [socket_group, *unit_groups],
++        description="PCIe DMA bandwidth",
 +    )
 +
 +
  def main() -> None:
      global _args
      global _zen_model
-@@ -643,6 +689,7 @@ def main() -> None:
+@@ -533,6 +642,7 @@ def main() -> None:
+         Idle(),
          Rapl(),
          UncoreL3(),
-         AmdDfPcieDma(),
-+        AmdCxl(),
++        AmdDfPcieDma(),
      ])
  
      if _args.metricgroups:
