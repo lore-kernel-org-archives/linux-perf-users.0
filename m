@@ -1,134 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797504963;
-	b=Wnk4NxXwS/eFjITvyDFIzsLn0/7qqy06Wbhs779BIscRu5l988bw5Ipejf8mSmKZtOv/
-	 U2HWal3MRm2FhaXECpOKVVLPGy9puS6AahsS9pU4jycfnuG2/FJyb652BurL+S6LCOG4d
-	 QWF8l/90fJrUXLomNNtbQLpqhhFVdgvaqlZH4WYBdYnca7HzrfGNtcCvhYsDa7/BUG18G
-	 nUqJti/MLBKUwERPpf4wQnsKBVO8UYOxh5CNf4mCJPMFMgSlFk8rDjclOxi1IufZ4Rywi
-	 CUKR9dHkY0d1zbuwwJmYsxGvIqiVTmCoD1WP5ByzUR/UmPBlq0972fHopD7B73rYHXQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504963;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=HWic34SE7cJNGpyFMPU2GpluHxPYaNOwPGZFssvAsec=;
-	b=UuvnqqWDoHYpiREytd0HjIPNTcIlJGnchvzFWyVSBp7LcfatGl2dxPZSG9W3yOIyDGza
-	 rDFQLL7AOeRYK6UzeE24h1BwqErc1uW+aQeT5IG1/gvlHG4xg9Y+vBgJpCaG2rn9UGID/
-	 mTPsOHHKvrHBCqIOx6PEVH11/ahAPWlgnUMng1aV70jEkgoUWoceD/ZLBTfObrY3414Xk
-	 q5FM9iVHSv+DI8fu8peSBCPIVP42MlU8mak7Bs27Mx9M65kODKYErP2Xpkgasa6OTB98R
-	 ZhNI9VS63TUwoIRGZWwPVlR+U4rD7EXHRUlaRGGLLEjy+MVkJH1tzV7QGkYWpP2KtvA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N7DMjaYQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797505061;
+	b=sis0SBrzFZiPiVbNL2vDGi8q+xj4TcOWUxUxdibF4JMN8d8O5vR9LlDQP4H2K79Nr+pF
+	 Q/CGtN5S/HOVOO/Uj5h6A3HkFjEL+OP1AtNSa3M70DgQ3LwDF229ub6sx6YAxXNztZBWN
+	 edcLz51mPJ0/qLKGz5noxBQI5hedsUX+rPEtVoBg15dLmgF+c4snpGAzPk/LmUjFjHUhb
+	 9oX9ihroF1q55dWg7V5DRPiDebN1UREAhZ3S7QXWHm2RqlTq4BUcXDCuE1My+JyP6toBZ
+	 O/3Mc6kmtBpaiq2lDAFoPJj6QYCzQGmBRqmoArExJ/8Y6GIjbJSE6YoLh1e0rJPZ4pA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505061;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=g1sFRlqeHJCsbrFvBgm1LKSUM9uHwyNtJDyRoXE5zaY=;
+	b=f3bxce+FqdwUlYgdpAvFGLj5goSyTfzoE1Dp9fKBUmNDSKxUGGBEq6DivS9BOz8UWkYe
+	 if8itPgbKuq4WDQ1S1iA1aRtNvjkZcRfie91HUgwHChDj+NMU/f1jKobd3epNVN8QlKhZ
+	 JtjCOMv7QMujNGWh0s6ehnkVcGCTQeX6oxGluLqqR1i2diZHmZOgIF+nyZVZfuiqovyj1
+	 Q2ztZDt/YOaZDtlqEW/Q6ZwI8JXRO8hRpdjm+mDPqqjtb7gWObI5MwIn1WBb5fbfg84Xx
+	 WFkwgy23u2rAsEg4Zac1Wha3eCB2zZ2sDE9TdyLwHZXvqunMcAtQO21g9rp5GHTI89w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ImCBEjlD;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C013606A332
-	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 10:56:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C013606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED514606A31D
+	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 10:57:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED514606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N7DMjaYQ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ImCBEjlD
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f53ed6a424so4175845ad.2
+        for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 02:57:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797504962; x=1829040962;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=HWic34SE7cJNGpyFMPU2GpluHxPYaNOwPGZFssvAsec=;
-  b=N7DMjaYQrkzEztFN9K+8fpdWc6FTMzuknKO7o/q+TbeNvUrzemhr2JMU
-   KHVvQJL2lhJHwfFQ5KyezM/vQ8IDhKFDT1rPopw6fZuMkNtqib4JS311/
-   5GTBgvJM6H4ZcBj1JJyJqFu6dkm/GhiXhkJKyGdrjbyBBJOCJHpJUTzEO
-   6mOHGqMozGDl3/a6bRQ1am5XlKSsLoixlcfOc0PqwyHkFAuIdbM8ZlGB2
-   7qXXMBYBw3lOmmipi+rx2cSuUpgIbV/Z2xpaUJOqCa4L9GlrdvtQClVFb
-   Lfkjx4Wz3CDJIxou7UBxg+q0WTqaL5BZZHTMO6FwUMc9hOwxyXWUy6ax1
-   w==;
-X-CSE-ConnectionGUID: x+RFjNTESBi6tCvFm0xqVw==
-X-CSE-MsgGUID: MXx5fsCCRaSGWgdCwonqrA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6561773"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6561773"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 02:56:01 -0800
-X-CSE-ConnectionGUID: C4KKOZNoQXaTLaTVbj/Ifg==
-X-CSE-MsgGUID: vEFKPHF/Q5KJwBIIw3uwVg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17573715"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
-  by orviesa003.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 02:56:02 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 02:56:00 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 02:56:00 -0800
-Received: from CH5PR02CU005.outbound.protection.outlook.com (40.107.200.63) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 02:56:00 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=A9EMclEqoYBpeufzt0HuxLAu4SSPppKlNbrDuESnh/Co75IrO/h4yMsK8/A7vEwWpPVYOexJ807UufRmDI+DUrxg8Y8o433cMhUdnwfgBDvXqQ997pklv+m/UcpQeqOeeI1CQ2tuFqnjgn6r+MYCAM72qZtQHlOHQEAZzacJN4gRu2KMsL4Qj+WzRXtBtU/NX0AKLNvcwPMlFa5IhX5rbYkAxiqRotEmzCaBRIv5VroKmhvse45c0GfxXrGvGWMMFT3jm3B63sj63m/a/g+skF/FppoN/y/VpBEbVIyoXjag7YWg0kRXRU27lehV1jWrUlhlYUQXY0ANTaVWtCYKDA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HWic34SE7cJNGpyFMPU2GpluHxPYaNOwPGZFssvAsec=;
- b=R62nHHTewTjTpB+Kr3uW2xa0zzvgzU3dSIJoSHYki0aMjuhTjnkVYweM61kroGoeJJrgEvgb70jZPSFuXurMn5xgaqOAWo2G/AWIrf3INhBrPikeLIlpzoj2XEiU2644OdRCQRh7U0rAROuKTLwZB0vfsgRSmySt69H9LsEd7tSgjR4RKitC9D3FV+QlQDZkS1Y+Y6112Qbqp6Yi7x4ON5Fh0iohPVuuM6nOYd9c7g0JYsRbrt64CyAJIxUl4mogNDONCmutVwduY5qe3fbubQZMytJ5bdCXNTZTXn+nf+3JmtKJMPAgrNhdF00Wi5oyrcKSk1+m6z+EazSEBY23RA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from IA1PR11MB7198.namprd11.prod.outlook.com (2603:10b6:208:419::15)
- by SA2PR11MB4825.namprd11.prod.outlook.com (2603:10b6:806:111::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
- 2026 10:55:56 +0000
-Received: from IA1PR11MB7198.namprd11.prod.outlook.com
- ([fe80::2c4e:e92a:4fa:a456]) by IA1PR11MB7198.namprd11.prod.outlook.com
- ([fe80::2c4e:e92a:4fa:a456%2]) with mapi id 15.21.0688.013; Thu, 17 Dec 2026
- 10:55:49 +0000
-Message-ID: <45c5cfce-e065-4de6-b1e1-4d9db04e4eb3@intel.com>
-Date: Thu, 17 Dec 2026 12:55:46 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH V2 04/14] perf/x86/intel/pt: Do not enable tracing for a
- stopped event
-To: <sashiko-reviews@lists.linux.dev>
-CC: <linux-perf-users@vger.kernel.org>
-References: <20261216173958.102826-1-adrian.hunter@intel.com>
- <20261216173958.102826-5-adrian.hunter@intel.com>
- <sashiko-outbox-273638@kernel.org>
-Content-Language: en-US
-From: Adrian Hunter <adrian.hunter@intel.com>
-Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park,
- 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606-4,
- Domiciled in Helsinki
-In-Reply-To: <sashiko-outbox-273638@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: DUZP250CA0017.EURP250.PROD.OUTLOOK.COM
- (2603:10a6:10:5ba::23) To IA1PR11MB7198.namprd11.prod.outlook.com
- (2603:10b6:208:419::15)
+        d=gmail.com; s=20260707; t=1797505060; x=1798109860; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=g1sFRlqeHJCsbrFvBgm1LKSUM9uHwyNtJDyRoXE5zaY=;
+        b=ImCBEjlD0gDkYOOU5MsuFTuDIzBnlQ0Ag/X5X0SH3z2Ua1x8JOoTPFtFKOVA4Ncf+M
+         4FnE87SIcHd6e7CkQSuUcgmc1v/Iqj0pTNWwkSU8SZpHG1ROjZCUZsbnTrUGssLr+vDn
+         Bqpvq0wW519kT2lnEiTdYr8wFAKpI52LTSIySQDdMDZ4D15Gt/Z+B8LEyIwM67SSPknP
+         UQK5bU4Retg1e17RsjWscVwhigXm9WE1QTuJGbvQorjOns58Nrn9xiGqcp9YgWC/dh2N
+         f79hcry8V6rPZEIhfh3zh+cK1uMFXX/qtRYF1wgeUQFl8+UchR8zhqyx6uvgn8G8H2c6
+         90xA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797505060; x=1798109860;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=g1sFRlqeHJCsbrFvBgm1LKSUM9uHwyNtJDyRoXE5zaY=;
+        b=r25SQM8pxwRoyvIbxpYggAShHBOna5sZX39AqPU3Y4bxJMiTqTP3ja4TFQNu8QN72U
+         ZcviB+GN4ASE0PB13kbqGk5ZDUUs5k4G9S8n/BxhuXrDFuYf7uxhWDpljsYt7Ry7k8eh
+         opD7FxhkWsGfGVUV49ICUTDpVU4XvzzOILVsG1XQOImR8UdqiGeZqEdHJric6R6d55Qo
+         9oAedANFCqOz81lR43Oeg7ng5QfeHziNbaVaIEBLLJPpa1zx1SfCxDvJgXjxktUQuOy0
+         sCmiRsrp93spWMuBwwuv3YfNo/9Dl5rGOF3sBxucEvIwQuA0ZK9P41axp1moq5gc3O7q
+         rZIA==
+X-Gm-Message-State: AB4q+uEMXYUx8YbA26bBYA2kq6ipHgMEduEr+Bfc1C7QQyHd/PW4MRca
+	Hc9BUKhc2hOTOYO4H+EPtFfwgtC7KFqp+5uOmJs1EVZb8UTe4Bu9ygWWPnyM/OPW
+X-Gm-Gg: AZFdTZe9k9EOD2h4LkIi0AXGwGnNL/ZCqvcwKrvXe9bjYX7oF92CMmDi+SBykhk8UO9
+	8iXUEMCWZFESsuqvHnTEmfmeyPI8TlINF6LoNjYJal8+JMELElE+OV6TEzZZFro04BaHOPJETVt
+	fO0DmaM2I47X7nTCrCn2SytRn0VLumJCWiBpJRWg/rTEJ3iTNa7ok3RA07szREX06p86i0vDlT1
+	qBkwBtiZ6bmF48CUNA5bASgOdnZxw3JEyrgW6bzS+7sFJGnyRn1P+HPf/VhmPYg9uGbCNzh5nkJ
+	RK4YQlAufhXE0HuLot+ON3g/JIyrmXJA3L3aAity1wF3t28D7SxiMfytTXsCI/QWB7cbzp1SDjW
+	ofxm8osIUqqWcWjqzUuTsnQJQCWYm9A14DsTQmP5NWAUbqccz/93ZMWnkNLmieSsfccK0Z/OVh7
+	0Polsm92F55+4Sp97Hvcwb/SLH3/aaP7Y6vnoz4Pumk0SJC41xhodcsPfDUafsi2EAlVm/Kk4xD
+	4OUH33SefVzOz9Ljc0qpA4C1E9zLAwKi62uoqIG5OTdDjaxQvi0EtzUuEbEumhuR8jHcfSLbfpV
+	eqFsHPExGOFi1/fml3zOWYnjNzcQThqgWDnXDOKtlnKj+MMFnK8XthseOiRfv2V+hP7APTuEHNE
+	pKYRqnUpKqRyKpuGt3C4EO7iBcWQpDGuVUTJpKJ19T/4sO7XjWSAlftWq5A==
+X-Received: by 2002:a17:902:ef08:b0:2f3:c705:6b18 with SMTP id d9443c01a7336-2f548ed3b40mr13754715ad.63.1797505059822;
+        Thu, 17 Dec 2026 02:57:39 -0800 (PST)
+Received: from C9P9279WY4 (151.240.142.34.bc.googleusercontent.com. [34.142.240.151])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f540212798sm18914295ad.8.2026.12.17.02.57.37
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 17 Dec 2026 02:57:39 -0800 (PST)
+From: Ng Tian Xun <luckilystar08@gmail.com>
+To: linux-perf-users@vger.kernel.org
+Cc: namhyung@kernel.org,
+	acme@kernel.org,
+	irogers@google.com,
+	Ng Tian Xun <tianxun.ng@bytedance.com>
+Subject: [PATCH v2] perf stat: Escape cgroup names in JSON output
+Date: Thu, 17 Dec 2026 18:57:34 +0800
+Message-ID: <179750500531.93986.1552729946860004907@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261217084213.30781-1-luckilystar08@gmail.com>
+References: <20261217084213.30781-1-luckilystar08@gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -138,247 +100,371 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA1PR11MB7198:EE_|SA2PR11MB4825:EE_
-X-MS-Office365-Filtering-Correlation-Id: 27a4b3c0-8cec-4ebc-217a-08df5c2c4fc8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|376014|366016|5023799004|11063799006|4143699003|56012099006|6133799003|3023799007|18002099003|22082099003|261102123227099003|261021121427099003|261022075727099003|261028144727099003|261026121527099003|261022105027099003|261026140227099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: TKV9aeYlSSWI0eC4i9LJh56uwgE5EaZYq4KNDLoRgVJeMaDAHzoR5mzyxmkEZqJu8TK4U9SL1oBaYU0E2a2f14q7BpBNwxZ2BlGpgertRA/dqYZ+9bfWklaYeLKZmPTQeh1ObpN9C5Y0v+UoCEFOAuwnWapp8KnB0DKvHzUwVtUq0FjQjoe1j6xzWL2dqrmToO6udkOTeOAdAw/35NIKw0VnLepEkrfNpfk2sRWEGvzDxpd801MvbmGyWkl1PVY6sYTjqlbELU/edPW87C7YlyccT3WWkrisID5o0avfpmnqPJXDvGi/Sti0vvIxCsz6QkApqI78RVeyNda2yEqjodNo4mSCcqobOXcqq87Iov+rHbVKwCfsyaEjIsLGC7n3ai80nUrSahk9SWmU3TkDNzl8Hi+rIxOAoFMKCLPqSf65oUg5FomqDhoNAzy7PmW+nxvTXKNbj2LxNXdoJiHk9MrMKSlUpwRL17W1qEu3r3sANQNBHA75pL5jxOcGikBc8UjZHp4nKo8TSg21uppRyzNfh7WDB6IGtcOjxigMMW+aLka4hzrXyb2kjNeHAGqr/C65Wff4N5ibRa2N5BIfu/wWoNHrof1P8JV99fkZ1ztHaScm+Y36PGsMxIF2clt4
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR11MB7198.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(5023799004)(11063799006)(4143699003)(56012099006)(6133799003)(3023799007)(18002099003)(22082099003)(261102123227099003)(261021121427099003)(261022075727099003)(261028144727099003)(261026121527099003)(261022105027099003)(261026140227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Y1dLaXpPRkl3SXF3NHd6WnI2QUR6dUJxMDBTZVp0Z0gyWGdXYmozRmtyelNP?=
- =?utf-8?B?eXBBWnYzK3hnR0thQXlxdkpLME5nY0YvaXFVMEN4MmlBakdObzd5aFRza1JX?=
- =?utf-8?B?ZDgwQ2NUS05yUk9RVncvbHlYZGVXTlgzajZaSHNVRlI4QTV6M3hGZWJBUHZn?=
- =?utf-8?B?RnIvcW0yZ2JTSUhFODloNS83YVZFeXdNY3A4RGRLOEUra3FuZUZlMmgweHRt?=
- =?utf-8?B?eEIxQzJKSDRxZkROUDdMdW1QM0NDdFI2M2hyN3NtbGsrQk5jL1BWbm9tQ000?=
- =?utf-8?B?ZDRWV2VPdGloRHNvbnIvMVlTbU4vclNOc2hDdU55QkxKbk0rTnI4ekU3ZGxo?=
- =?utf-8?B?ZW5GOUpOZjJSeHU2VENMOU5wWGNVRnZ5c0hmS1ZpSi92ckxLYzVEV2VMQUhJ?=
- =?utf-8?B?dG9HaDhHT1ozNXRrZTVMYjhHb3pqTURta1MvemIyT1BXVG01djQ5bHFBTGox?=
- =?utf-8?B?SHpHY1VXblQydU80ckQwVTlGQkJNb3pqN3NxUjBWQk82VVJoSHcrdGRkcXF4?=
- =?utf-8?B?QW4wcDFpTzlPZzMvN0owUnllMTRscHN6Z3B2U3ovaE5xanBrMlVGamQxN1U3?=
- =?utf-8?B?UjlnQytTbmswMFdiWFBmcDcwY1ZIRmxLUWpLWnJwTWR1ZW9KVWhKTHJCOVB2?=
- =?utf-8?B?bnBmZmFQU2lwM3NyUVc2Q0NUR1ZYenRiMlorQmtCd2F2dWtHRGlzY0xMRVlP?=
- =?utf-8?B?bHZCVTZsQWROeU9hYWxKaXdaS283ZjA3OXJFcTFZMmxVcDVhS3ZDd1E4dHBF?=
- =?utf-8?B?bzZyS3JtNDFtU3UxeHQxSDk4ODVYTkdPeUtOZkwrVkRkUmZIRVZXQjFJZHpq?=
- =?utf-8?B?b3BQRzQzWHBTVTdQV0xKQnk4clNBQjZWakZNM0pnL3JkbHdkUUQ1R0tlRzc2?=
- =?utf-8?B?Ymp6dzJMRzBtU252TU1oRnV3cXdRWDVOUkVFdU5LclE4aFRHRi96VEVVMFZI?=
- =?utf-8?B?aDMvL1ZtemVIVU1EMU9ocHFJS3BOL1phc0QyZUNRZzZqdlJoVEdwUTVva2hL?=
- =?utf-8?B?L1F3U1ZyZnZrVHhiV3JoandhWUZiOHhsM2xrb0JFR0FzcnB4S09oZ2M3akg3?=
- =?utf-8?B?d0FUTWV0UmFCU1F3emZLTnM2bGZ1Rm10N2FSYWYyQkFENmdUZmZKZndieklZ?=
- =?utf-8?B?SGN3TFVxMEFTRkl6YVBWVmg5NXVCTWhCYVlMOW9zelVaVFFkVmd6V3R6Kzlr?=
- =?utf-8?B?aURFR3ozY1h2V2V1cG94ZzYyc3dYbGdmR2RNdVBiUGtCRkdESnNTRHpvSWVy?=
- =?utf-8?B?cHFLNG0zb0t2ekkzMHhBUnRueUNqdnRzbStTK1E5VVZCNnFaZlFMb1c5ZThY?=
- =?utf-8?B?QlFUSlVxMk9VNXJYaWtrZFM1KzJyamxMWGZsRFMrWXBncHVYQkNJRU9DdXRF?=
- =?utf-8?B?TE43NWpPbERMTTVWMlRhbGhTRUl6NEFxcTRzR1hvUlUxSE92NXU0SjJTRkFK?=
- =?utf-8?B?Z3lSWEM5TjlzbXhyMDI1ajBFMjRoUFBJUm1UK1FhUmhxWWF6RkpQcWdZMlE2?=
- =?utf-8?B?UFlxeTNRN3EzQ096elBEcE9mR2ZRQ2dFQU1YQnlaeGowNGlNU2V1L2dKRTln?=
- =?utf-8?B?OFFZV05KTFNJVDFBLzk2eG93eU9UbWFKTERwMmF4bEh6bEZNN0I4YjNHNDR5?=
- =?utf-8?B?aHhOYzFXYzNMWWlmWXYwUWJwejRVL1U5bWRXV253Yi9WU2tBYmo2dU5nWUlS?=
- =?utf-8?B?ZTVpNmUvalRycTJJTFo5ekVIQ2JJK25rb3JyZ1RwbC9DRDc1alVlbjQrdFcy?=
- =?utf-8?B?MXJDcjQrVDYxNmNjS1lHVWI5WmsyS3ZxOXF4Qi9VSkVPRGNTNUgrdUw1VytM?=
- =?utf-8?B?R01ESXV6VWNiQ3dSMU1EcUFaQW14OVc4UDNCZ3hXNG1DUnM2dzJ6dGs0TzVr?=
- =?utf-8?B?MG0xeDBnTVhDZmxqL2QrK0VNUzBjRGg3ZGVKbWFEd1FWQUY3dHNSVDZ0ZjRT?=
- =?utf-8?B?Nit2ZDJ6SUdIK1F5U29JVWw2S0ZqNXBMZzJ3UUU5OTQxL1ZrRHhxZkg4c2x5?=
- =?utf-8?B?ZWU0U2FLSjUzRkpXbEc2anppT0VLUnNRem5rMVpVMXRuS0FYSVE4bVl6SFVa?=
- =?utf-8?B?Wk9HbGw2d3VWaTczelFXUHV3Vmt2MVdaSFB2SzdKMTdibTY2QmtlUkxpNWxU?=
- =?utf-8?B?cnRCNE11NGVaZDFkbDlab3hKSXlGbGxTemZPNXIxUGk2WTlMai9LZm4xWFpk?=
- =?utf-8?B?TGxkVzFFdWhJWlNaVjYyditWaU5RaHVjWXJ1VGpSVkFFbVVVTCtuOVZqQ1Zp?=
- =?utf-8?B?Y2JRRW5EdVZOc1FSeTd6aDJTTlNvcmwxcHdqME1xWkhackxDdXpacS8xdDBP?=
- =?utf-8?B?VE9RcVp0Zk1iTFdJdkROMldSdHp5N0k0NlJCQlVLMXNSQnUwNm5rNzlkSW84?=
- =?utf-8?Q?CEWLCVl9D5+2B19M=3D?=
-X-Exchange-RoutingPolicyChecked: VFs5hyVQWngfMnonPqPj3eRJSWQBapfjiTwkHPA8DbaShTvGHIY1OWD6QbMLbEWpBSZfgy3TdHSk71DKIhIrbwHVZ/TZQikfwWMKTQbUybdJoObYZyRXFLow6PKdq+atg9Kdz54qjTr+n9aB5tHgWtoueqGdzmkyZrSJ26myAv7jChh/XmqdH+2uNXaZhS6oMLEgYBlZCeUdr4nzWTrAdONZAfqahLzR6o9a/ro0ty0/BXzqcIMSNkRX0bCn90VbbLMepJ6292yJ2zuXeAsOd7xb6pCN8hOz04vVWI6NLKSDQUECZrzqG1bp9xWFM2iWOXc1B/DFmmXPWeYYI6wFTg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 27a4b3c0-8cec-4ebc-217a-08df5c2c4fc8
-X-MS-Exchange-CrossTenant-AuthSource: IA1PR11MB7198.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 10:55:49.9317
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: yGAsqwrEfMc3fZyOFQMzZFaU5qf9UwBt2H3rAaJ43tYkUMqUBMuhJ7j7Znak1lLal5jpQDFcc/YAap41socuag==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA2PR11MB4825
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 16/12/2026 20:07, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] perf/x86/intel/pt: pt_config_start() rollback leaves
->   RTIT_STATUS sticky bits
-> --
-> 
-> commit 361b36cae3d44cd42a1333467bd8526e5adf940f
-> Author: Adrian Hunter <adrian.hunter@intel.com>
-> 
-> perf/x86/intel/pt: Do not enable tracing for a stopped event
-> 
-> This commit checks in pt_config_start() whether an NMI stopped the event
-> before tracing was enabled, disables tracing again and invalidates the
-> cached output MSRs if so, and marks the event stopped when
-> pt_buffer_reset_markers() fails in intel_pt_interrupt().
-> 
->> diff --git a/arch/x86/events/intel/pt.c b/arch/x86/events/intel/pt.c
->> index 331d8ee12295d..51b96af3b52ac 100644
->> --- a/arch/x86/events/intel/pt.c
->> +++ b/arch/x86/events/intel/pt.c
-> 
-> [ ... ]
-> 
->> @@ -425,10 +440,17 @@ static void pt_config_start(struct perf_event *event)
->>  		return;
->>  
->>  	ctl |= RTIT_CTL_TRACEEN;
->> -	if (READ_ONCE(pt->vmx_on))
->> +	if (READ_ONCE(pt->vmx_on)) {
->>  		perf_aux_output_flag(&pt->handle, PERF_AUX_FLAG_PARTIAL);
->> -	else
->> +	} else {
->>  		wrmsrq(MSR_IA32_RTIT_CTL, ctl);
->> +		/* An NMI may have stopped tracing before the wrmsr */
->> +		if (READ_ONCE(event->hw.state) & PERF_HES_STOPPED) {
->> +			ctl &= ~RTIT_CTL_TRACEEN;
->> +			wrmsrq(MSR_IA32_RTIT_CTL, ctl);
->> +			pt_invalidate_output_msrs(pt);
->> +		}
->> +	}
->>  
->>  	WRITE_ONCE(event->hw.aux_config, ctl);
->>  }
-> > [Severity: Medium]
-> Can this rollback path leave sticky RTIT_STATUS_STOPPED or
-> RTIT_STATUS_ERROR bits set in MSR_IA32_RTIT_STATUS?
+The cgroup field in perf stat JSON output prints the name with %s.
+A systemd-style name with a literal backslash-x escape produces
+invalid JSON. A name with a literal backslash-n is valid JSON but
+decodes to a different name.
 
-[...]
+Move the existing JSON string writer out of perf data convert and
+use it for the cgroup field. Treat each byte as unsigned so the
+shared writer escapes control bytes without changing UTF-8.
 
-> Those stale status bits cause pt_event_start() with PERF_EF_RESUME to
-> silently skip resuming tracing, and on single-entry ToPA CPUs the next
-> pt_handle_status() falsely flags PERF_AUX_FLAG_TRUNCATED and advances the
-> buffer region.
+Add a perf test that checks cgroup names round trip through JSON
+with counted CPU-clock events. It fails with an invalid escape on
+an unmodified build and passes with the fix. The existing stat
+JSON tests and JSON data converter tests also pass.
 
-It can happen, but it is extremely unlikely and only costs trace data,
-so I do not plan to change this patch.
+Fixes: df936cadfb58 ("perf stat: Add JSON output option")
+Signed-off-by: Ng Tian Xun <luckilystar08@gmail.com>
+---
+Changes in v2:
+- Read /proc/mounts as bytes and decode only the selected mount path.
+- Own and reap the counted workload and perf separately. Capture JSON
+  on stdout and clean up on timeout, SIGINT and SIGTERM.
+- Validated on x86-64 cgroup v1 and arm64 cgroup v2 with an unrelated
+  non-ASCII mount, forced timeout and interrupted runs.
 
-AI Overview:
+ .../tests/shell/stat+json_output_cgroup.sh    | 163 ++++++++++++++++++
+ tools/perf/util/data-convert-json.c           |  43 +----
+ tools/perf/util/stat-display.c                |   3 +-
+ tools/perf/util/string.c                      |  40 +++++
+ tools/perf/util/string2.h                     |   3 +
+ 5 files changed, 213 insertions(+), 39 deletions(-)
+ create mode 100755 tools/perf/tests/shell/stat+json_output_cgroup.sh
 
-When pt_config_start() undoes a start because an NMI has stopped the
-event, tracing has run for a few instructions.  If that happens to
-fill the last of the free space in the buffer, the CPU sets the
-Stopped status bit.  Nothing clears it before the event next starts,
-so that start produces no trace, until the driver next processes the
-status.
-
-What matters for the importance:
-
- - It is not new.  Before this patch the same race left tracing
-   running until the event was next stopped, so the bit was more
-   likely to be set.  The patch reduces that to a few instructions.
-
- - It needs two coincidences: an NMI in a window of a few
-   instructions, and an output position within a few tens of bytes of
-   the end of the free space.
-
- - The result is lost trace only.  No memory is corrupted and nothing
-   else is affected.
-
- - The one realistic way to get there is an NMI of a hardware event
-   throttling the group.  There is a proposal to throttle a group from
-   an irq_work instead:
-
-   https://lore.kernel.org/all/20261215064712.2176-1-john3@mailbox.org/
-
-   With that, this way is closed, because the code involved runs with
-   interrupts disabled.
-
-The bits could be cleared in the rollback, in a few lines, but that
-code would practically never run and cannot realistically be tested.
-
-AI Analysis:
-
-Sequence:
-
-  Full-trace PT group leader, multi-entry ToPA, a tracepoint sibling
-  with aux_resume, and a hardware sampling sibling.
-
-  __perf_event_overflow()                    tracepoint, IRQs off
-    perf_event_aux_pause(pt_event, false)
-      pt_event_start(event, PERF_EF_RESUME)
-        pt_config_start()
-          <NMI> hardware sibling throttles the group
-            pt_event_stop(event, 0)
-              pt_config_stop()               TraceEn is already 0
-              hw.state |= PERF_HES_STOPPED
-              pt_handle_status()             STATUS is clean
-              perf_aux_output_end()
-              hw.state |= PERF_HES_UPTODATE
-          </NMI>
-          wrmsr(RTIT_CTL, ctl)               TraceEn = 1
-          PERF_HES_STOPPED is set, so:
-          wrmsr(RTIT_CTL, ctl & ~TraceEn)    packets are flushed
-                                             STOP region fills
-                                             STATUS.Stopped = 1
-
-  The paused output position must be within the size of that brief
-  trace of the end of the STOP region.  The brief trace is a few
-  packets, estimated at tens of bytes (not measured).
-
-Why the bit is not cleared:
-
-  - The event is PERF_HES_STOPPED | PERF_HES_UPTODATE, so
-    pt_event_stop() returns before pt_handle_status().
-
-  - pt_config() writes 0 to MSR_IA32_RTIT_STATUS only if
-    event->hw.aux_config is 0, that is, on the first start of an
-    event.
-
-Effect:
-
-  The next start sets TraceEn, but TriggerEn is set only if Stopped
-  and Error are clear, so no packets are generated.  An aux resume is
-  skipped as well, because pt_event_start() tests those bits.  The
-  next pt_handle_status() clears the bit.  For a task event that is
-  one scheduled-in period.  For a CPU-wide event it is until the next
-  throttle or disable.  On single-entry ToPA, pt_handle_status() then
-  also flags PERF_AUX_FLAG_TRUNCATED and advances the buffer.
-
-Other ways to get there were checked and do not leave the bits set:
-
-  - PT PMI that cannot restart tracing, after a ToPA stop: Stopped
-    stays set until the PMI handler runs, and the resume path does not
-    start tracing while it is set.  This is also the only way to the
-    Error bit, which needs tracing enabled at the end of the STOP
-    region with Stopped clear.
-
-  - PT PMI that cannot restart tracing, after an INT-only entry: the
-    output position is at the start of a region, at least 4K from the
-    STOP boundary.
-
-  - Snapshot mode: there are no STOP entries.
-
-With the group throttle moved to an irq_work (v7 of the proposal, not
-merged):
-
-  - A hardware sibling that reaches the limit queues an irq_work,
-    which stops the group in hardirq context.  From the NMI, only the
-    sibling itself can be stopped.
-
-  - Every non-NMI caller of pt_config_start() runs with interrupts
-    disabled: the aux resume (irqsave guard in perf_event_aux_pause()),
-    pt_event_start() from the PMU callbacks, pt_event_snapshot_aux()
-    (local_irq_save() in perf_pmu_snapshot_aux()) and
-    intel_pt_handle_vmx().  So the irq_work cannot run inside them.
-
-  - A software sibling still throttles the group in its own overflow
-    path.  That needs several overflows from one hit of the event.
-    The clock events can do that, but from an hrtimer, in hardirq
-    context.  No software event was found that both does that and
-    runs in NMI context.
-
-Possible fix, not planned:
-
-  In the rollback, after TraceEn is cleared:
-
-            status = rdmsrq(MSR_IA32_RTIT_STATUS);
-            if (status & (RTIT_STATUS_ERROR | RTIT_STATUS_STOPPED))
-                    wrmsrq(MSR_IA32_RTIT_STATUS, status &
-                           ~(RTIT_STATUS_ERROR | RTIT_STATUS_STOPPED));
-
+diff --git a/tools/perf/tests/shell/stat+json_output_cgroup.sh b/tools/perf/tests/shell/stat+json_output_cgroup.sh
+new file mode 100755
+index 0000000000000000000000000000000000000000..90b96a87d263c23a217f2b39d86d2855d3af1d70
+--- /dev/null
++++ b/tools/perf/tests/shell/stat+json_output_cgroup.sh
+@@ -0,0 +1,163 @@
++#!/bin/bash
++# SPDX-License-Identifier: (LGPL-2.1 OR BSD-2-Clause)
++# perf stat JSON output preserves cgroup names (no_mlock)
++
++set -e
++
++shelldir=$(dirname "$0")
++# shellcheck source=lib/setup_python.sh
++. "${shelldir}/lib/setup_python.sh"
++
++exec "$PYTHON" - <<'PY'
++import errno
++import json
++import os
++from pathlib import Path
++import select
++import signal
++import subprocess
++import sys
++import tempfile
++import time
++
++
++class Interrupted(Exception):
++    pass
++
++
++interrupted = 0
++
++
++def interrupt(signum, _frame):
++    global interrupted
++    interrupted = signum
++
++
++def check_interrupted():
++    if interrupted:
++        raise Interrupted
++
++
++def skip(reason):
++    print("Skipping: " + reason)
++    sys.exit(2)
++
++
++def perf_cgroup_mount():
++    unified = None
++    with open("/proc/mounts", "rb") as mounts:
++        for line in mounts:
++            _, path, fs_type, options, *_ = line.split()
++            if fs_type == b"cgroup" and b"perf_event" in options.split(b","):
++                return Path(os.fsdecode(path))
++            if fs_type == b"cgroup2":
++                unified = Path(os.fsdecode(path))
++    return unified
++
++
++workload = """
++import os, sys, time
++os.sched_setaffinity(0, {int(sys.argv[1])})
++with open(sys.argv[2], 'w') as procs:
++    procs.write(str(os.getpid()))
++print('ready', flush=True)
++end = time.monotonic() + 5
++while time.monotonic() < end:
++    pass
++"""
++
++
++def run_stat(cpu, group, node):
++    args = ["perf", "stat", "-j", "-C", cpu, "-e", "cpu-clock", "-G", group,
++            "--log-fd", "1", "--timeout", "100"]
++    # Own the counted process and reap it before removing its cgroup.
++    with subprocess.Popen(
++        [sys.executable, "-c", workload, cpu, str(node / "cgroup.procs")],
++        stdout=subprocess.PIPE, text=True,
++    ) as worker:
++        try:
++            ready, _, _ = select.select([worker.stdout], [], [], 5)
++            check_interrupted()
++            if not ready or worker.stdout.readline() != "ready\n":
++                raise RuntimeError("cgroup workload did not start")
++
++            # perf has no workload child. Keep stdout separate from diagnostics.
++            with subprocess.Popen(
++                args, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
++                text=True, env=dict(os.environ, LC_ALL="C"),
++            ) as perf:
++                try:
++                    deadline = time.monotonic() + 10
++                    while True:
++                        check_interrupted()
++                        remaining = deadline - time.monotonic()
++                        if remaining <= 0:
++                            raise subprocess.TimeoutExpired(args, 10)
++                        try:
++                            stdout, stderr = perf.communicate(timeout=min(0.2, remaining))
++                            check_interrupted()
++                            return subprocess.CompletedProcess(args, perf.returncode,
++                                                               stdout, stderr)
++                        except subprocess.TimeoutExpired:
++                            continue
++                finally:
++                    if perf.poll() is None:
++                        perf.kill()
++        finally:
++            if worker.poll() is None:
++                worker.kill()
++
++
++def main():
++    mount = perf_cgroup_mount()
++    if mount is None:
++        skip("no perf_event cgroup mount")
++    cpu = str(min(os.sched_getaffinity(0)))
++    try:
++        root = Path(tempfile.mkdtemp(prefix="perf-stat-json-", dir=mount))
++    except OSError as err:
++        if err.errno not in (errno.EACCES, errno.EPERM, errno.EROFS):
++            raise
++        skip("cannot create a test cgroup: " + str(err))
++
++    try:
++        for name in ("plain", r"test\x2ddata", r"literal\n", 'quote"tab\t', "café"):
++            check_interrupted()
++            node = root / name
++            node.mkdir()
++            group = str(node.relative_to(mount))
++            try:
++                run = run_stat(cpu, group, node)
++                if name == "plain" and run.returncode and any(error in run.stderr for error in (
++                    "No permission to enable", "Permission denied",
++                    "Operation not permitted", "No supported events found",
++                )):
++                    skip("cgroup software events are unavailable")
++                if run.returncode:
++                    sys.stderr.write(run.stderr)
++                    run.check_returncode()
++                rows = [json.loads(line) for line in run.stdout.split("\n") if line.strip()]
++                if name == "plain" and rows and all(
++                    row["counter-value"] in ("<not counted>", "<not supported>") for row in rows
++                ):
++                    skip("cgroup software events could not be counted")
++                assert rows, "no JSON rows"
++                for row in rows:
++                    assert row["event"] == "cpu-clock", row
++                    assert float(row["counter-value"]) > 0, row
++                    assert row["cgroup"] == group, (row["cgroup"], group)
++            finally:
++                node.rmdir()
++            print("Cgroup name round trip: " + repr(name))
++    finally:
++        root.rmdir()
++
++
++signal.signal(signal.SIGINT, interrupt)
++signal.signal(signal.SIGTERM, interrupt)
++try:
++    main()
++    check_interrupted()
++except Interrupted:
++    sys.exit(128 + interrupted)
++PY
+diff --git a/tools/perf/util/data-convert-json.c b/tools/perf/util/data-convert-json.c
+index 40888b7c446710698d1479021e14daca2dcae54b..d7a2640268dd1436862267df44ea19a97c892e68 100644
+--- a/tools/perf/util/data-convert-json.c
++++ b/tools/perf/util/data-convert-json.c
+@@ -24,6 +24,7 @@
+ #include "util/header.h"
+ #include "util/map.h"
+ #include "util/session.h"
++#include "util/string2.h"
+ #include "util/symbol.h"
+ #include "util/thread.h"
+ #include "util/time-utils.h"
+@@ -45,40 +46,6 @@ struct convert_json {
+ 	u64 skipped;
+ };
+ 
+-// Outputs a JSON-encoded string surrounded by quotes with characters escaped.
+-static void output_json_string(FILE *out, const char *s)
+-{
+-	fputc('"', out);
+-	if (!s)
+-		goto out;
+-
+-	while (*s) {
+-		switch (*s) {
+-
+-		// required escapes with special forms as per RFC 8259
+-		case '"':  fputs("\\\"", out); break;
+-		case '\\': fputs("\\\\", out); break;
+-		case '\b': fputs("\\b", out);  break;
+-		case '\f': fputs("\\f", out);  break;
+-		case '\n': fputs("\\n", out);  break;
+-		case '\r': fputs("\\r", out);  break;
+-		case '\t': fputs("\\t", out);  break;
+-
+-		default:
+-			// all other control characters must be escaped by hex code
+-			if (*s <= 0x1f)
+-				fprintf(out, "\\u%04x", *s);
+-			else
+-				fputc(*s, out);
+-			break;
+-		}
+-
+-		++s;
+-	}
+-out:
+-	fputc('"', out);
+-}
+-
+ // Outputs an optional comma, newline and indentation to delimit a new value
+ // from the previous one in a JSON object or array.
+ static void output_json_delimiters(FILE *out, bool comma, int depth)
+@@ -109,9 +76,9 @@ static void output_json_key_string(FILE *out, bool comma, int depth,
+ 		const char *key, const char *value)
+ {
+ 	output_json_delimiters(out, comma, depth);
+-	output_json_string(out, key);
++	fprint_json_string(out, key);
+ 	fputs(": ", out);
+-	output_json_string(out, value);
++	fprint_json_string(out, value);
+ }
+ 
+ // Outputs a JSON key-value pair where the value is a printf format string.
+@@ -122,7 +89,7 @@ static void output_json_key_format(FILE *out, bool comma, int depth,
+ 	va_list args;
+ 
+ 	output_json_delimiters(out, comma, depth);
+-	output_json_string(out, key);
++	fprint_json_string(out, key);
+ 	fputs(": ", out);
+ 	va_start(args, format);
+ 	vfprintf(out,  format, args);
+@@ -324,7 +291,7 @@ static void output_headers(struct perf_session *session, struct convert_json *c)
+ 	output_json_key_format(out, true, 2, "cmdline", "[");
+ 	for (i = 0; i < env->nr_cmdline; i++) {
+ 		output_json_delimiters(out, i != 0, 3);
+-		output_json_string(c->out, env->cmdline_argv[i]);
++		fprint_json_string(c->out, env->cmdline_argv[i]);
+ 	}
+ 	output_json_format(out, false, 2, "]");
+ }
+diff --git a/tools/perf/util/stat-display.c b/tools/perf/util/stat-display.c
+index b337cc23f413185147a3ca62a1027e5fd523c254..e12fe0fce6237625f12dbbf599ce77287a70c3c2 100644
+--- a/tools/perf/util/stat-display.c
++++ b/tools/perf/util/stat-display.c
+@@ -236,7 +236,8 @@ static void print_cgroup_csv(struct perf_stat_config *config, const char *cgrp_n
+ 
+ static void print_cgroup_json(struct outstate *os, const char *cgrp_name)
+ {
+-	json_out(os, "\"cgroup\" : \"%s\"", cgrp_name);
++	json_out(os, "\"cgroup\" : ");
++	fprint_json_string(os->fh, cgrp_name);
+ }
+ 
+ static void print_cgroup(struct perf_stat_config *config, struct outstate *os,
+diff --git a/tools/perf/util/string.c b/tools/perf/util/string.c
+index c0e927bbadf6ff8e3a75757b375afd089a87da43..2508345f9beae68937d051d78af017b90fd5eb7a 100644
+--- a/tools/perf/util/string.c
++++ b/tools/perf/util/string.c
+@@ -458,3 +458,43 @@ char *strreplace_chars(char needle, const char *haystack, const char *replace)
+ 
+ 	return new_s;
+ }
++
++// Outputs a JSON-encoded string surrounded by quotes with characters escaped.
++void fprint_json_string(FILE *out, const char *str)
++{
++	const unsigned char *s = (const unsigned char *)str;
++
++	fputc('"', out);
++	for (; s && *s; s++) {
++		switch (*s) {
++		case '"':
++			fputs("\\\"", out);
++			break;
++		case '\\':
++			fputs("\\\\", out);
++			break;
++		case '\b':
++			fputs("\\b", out);
++			break;
++		case '\f':
++			fputs("\\f", out);
++			break;
++		case '\n':
++			fputs("\\n", out);
++			break;
++		case '\r':
++			fputs("\\r", out);
++			break;
++		case '\t':
++			fputs("\\t", out);
++			break;
++		default:
++			if (*s < 0x20)
++				fprintf(out, "\\u%04x", (unsigned int)*s);
++			else
++				fputc(*s, out);
++			break;
++		}
++	}
++	fputc('"', out);
++}
+diff --git a/tools/perf/util/string2.h b/tools/perf/util/string2.h
+index 4c8bff47cfd3014d92d3082f642fbf1c14b2ec3d..f04d3e59320ea47dabf1c8ba4bb9030018499a24 100644
+--- a/tools/perf/util/string2.h
++++ b/tools/perf/util/string2.h
+@@ -6,6 +6,7 @@
+ #include <linux/types.h>
+ #include <sys/types.h> // pid_t
+ #include <stddef.h>
++#include <stdio.h>
+ #include <string.h>
+ 
+ extern const char *graph_dotted_line;
+@@ -43,4 +44,6 @@ char *strdup_esq(const char *str);
+ unsigned int hex(char c);
+ char *strreplace_chars(char needle, const char *haystack, const char *replace);
+ 
++void fprint_json_string(FILE *out, const char *s);
++
+ #endif /* PERF_STRING_H */
