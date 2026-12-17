@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797549426;
-	b=GjasTBJYzs8zWl4fatQdzgpElUJhXiiDokeVUeBkTYW11qEK1mdDsDlmqAZ09hL7dszF
-	 iUI6W7dddArDtOuEcw+/XhAMBWCdtHuuMmOyF4Nf2tYERqvNxn+LI3YrtZVHiJhlbWC3K
-	 tCUVu3jesDWCbQQBbs/AsHjOU6LF0KOQ9/Qg4G5oIbwsHn1aMaRcM6BQdWhbR+AJkqT0x
-	 GhyeCj8hfRxQx8HbBM7zujymMXBN3xGL8WqFFPQuKtv8PzvqHIqAuaod5cTiTKAfkqadM
-	 cazRaV18WeNYTOfgBQm46dXlM2eZaYtct9dDu/74WI5ezUoHodpglAnPs1Js4QsCbKw==
+	t=1797549427;
+	b=u/wEB63aH+xOJ8Md8WV1QQ6aAwrmrIw0aJycUyQXEBBdzJgznG+bW4RIT/Tyja3ILdOZ
+	 gxIVX0q2pTorZe/d3tqa8mt5R3crncfVlU8BYRStb2YKAQzppkwJYe476F9wjBaczIyp1
+	 Pi3DGphaqCK6GEyzdG58SolyMS+jBXQjLEKMHxfrqrQpLv5QBPVyHIs0KNeww+kvhtt4B
+	 QuCHgxumCAnDywuUycOWHSfJt6c8om+nkFprZGtoxEAYNjLJ5ddFnAtoFEz8209c+sB3l
+	 99TCgKXjGXmJaICeTHAWUWJb0oHVYbI792PA0K2B0zJYDpRVkJ7KoBrwHeO1SUccteg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797549426;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797549427;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6P2rSz0Ju3B3341kZHds+1jEWAb9Jy6VXVcjU98PJFw=;
-	b=kTT2vQz5x5/ywJEevQ4NH34DNXsEheYfXMMWekIhwiYew6zeyfSM2QXKko4cxG0btpNr
-	 SacKxFX9wd5cTnF6SlRPp6YT6XKLGxt9+iQh1QPL0nquDFexAmZyBCk2aL+stpdm/ZuZa
-	 d6g7mMz9M4dN/R+vKiK3+O9gf3aBqk26Uca0o7Q1RcMuQ+VUaKQNrLp1SETSJwRbJ/GBi
-	 ZHnXWct+fiVBxTyOl9cF1TxvpeU4wZcVUz/coDIZgUJGKq3yqzKQ3qwQu2ujHds4kJmVY
-	 wDDUq7Y2MSL8tlwx4dXuHw3FSE+UXj1Jgvg9YiNkXpxxC8NzoCy7YnKEtE4XBjSQzkQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=E8SUIUytZOfRQc2ObPl3Y8Jd1YQsPMkxoTtgTHIjKJs=;
+	b=BB0uyc2VhdMX8iEJxoQ0u6rONnNLFlOa5dBMq7kCuxQMC/ELfDCxIh5EPHs2hvVX0aRb
+	 3ETBhdKCOvKf9GkiD4IDr3pYUz1nb8Wv7qhFTH6qQjrJiUvQt6R7xq6zFtToe3NfAjw1i
+	 GyhOVf1QNfEhCJPWyjH9EnVskeCsfPOgKlpsF3ty5njz/PHPUUax7lDdZTxX80emM7zGG
+	 zOy58dA6zmng9ufqTH5k7QOimwxeBQbRhj7KMdq7SdhgD+gOTk2nTlFHhBzGL1/VHH2zi
+	 4TL4Bo0K4tEbiWGV80LjqkMZzP90QOqYxlLwDLoKDAMdDvjTN9XIGFMdsjf9C7AIu/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oautuIAf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WPg9YjFU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F82606A31D;
-	Thu, 17 Dec 2026 23:17:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AB90606A331;
+	Thu, 17 Dec 2026 23:17:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oautuIAf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDAAB1F000D9;
-	Thu, 17 Dec 2026 23:17:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WPg9YjFU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6444F1F000DD;
+	Thu, 17 Dec 2026 23:17:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797549426;
-	bh=6P2rSz0Ju3B3341kZHds+1jEWAb9Jy6VXVcjU98PJFw=;
-	h=From:To:Cc:Subject:Date;
-	b=oautuIAfBV4HfvtI/8/H6ZwJU39ZqLuQRROHpJ7/nQSkjRHPIJ3niVnicK0nFuhpt
-	 cgkHwqUdy+Tu7serzphefIwdfZ/UWLxHyxX+E3+31WQ5G41S8fs4L4oFMB4TAarnj2
-	 HHnFrEcbR2biAJ7rN27nGrJMY+juuYYZGQaTkaiLMI/NMlUteXf2enq3zfHIG1VV5l
-	 Hg+eAZnvrBqAV4RwlZFhkJUPMWdU/tFap9E3jIXEMqKPwl9m+cbJaY4O7rSA7UtvDS
-	 mM3JTPKTbstEP7ZVjtqgBXZN8Ra9IEvzwJ4S+MJnhPrsvoXnuR2VLdVfG8+rzBA9VL
-	 iGQJI8u3x1f1w==
+	bh=E8SUIUytZOfRQc2ObPl3Y8Jd1YQsPMkxoTtgTHIjKJs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=WPg9YjFUdUHElhEq36BLZwS+/VOYYER7Hmk8W5CsauKwT5Z+zm+O+5kTyNdgDIz67
+	 DWxPRxys+SL+bbstPh1mWCa27l/J4WM6bAUTza4ur90Y8EAPd211Da+Kvz7YW7sRJr
+	 ZX8CasETjDjH6/L5OYM8nr4bd2waPayDS6xHsDDDCrOgsxQRih32zyTcVtdUVcUf6g
+	 tTgNplnSfghdv3ZcO0GdE8VPH770R+7iTf2uC5LHxH17wQuNjtwDvi6T4cTXmJbNds
+	 5xZQl9Ng1pva9kCS37Pv0MVoO9d01afBk6SeROOuvvsMgtXeEUCa2xY3bQsHYJYLsF
+	 qhR4hC4Oc34oA==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,10 +50,12 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v8 00/19] perf dso: Per-binary-type DSO data cache for lazy symbols
-Date: Thu, 17 Dec 2026 15:16:44 -0800
-Message-ID: <20261217231703.1736290-1-namhyung@kernel.org>
+Subject: [PATCH v8 01/19] perf dso: Track DSO data status per binary type using bitmasks
+Date: Thu, 17 Dec 2026 15:16:45 -0800
+Message-ID: <20261217231703.1736290-2-namhyung@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+In-Reply-To: <20261217231703.1736290-1-namhyung@kernel.org>
+References: <20261217231703.1736290-1-namhyung@kernel.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -65,150 +67,268 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hello,
+Currently struct dso_data stores a single int status field across the
+DSO.  When tracking open/error status independently per enum
+dso_binary_type, a single field can conflate failures on one binary type
+(e.g., runtime binary) with another (e.g., debuginfo or symtab).
 
-The DSO data cache currently keeps a single file descriptor, page cache,
-file size, and error state per DSO, assuming all reads target the same
-binary type.  In practice, a DSO may need cached access to more than one
-backing file -- for example, the runtime binary for annotation or trace
-decoding alongside a separate debuginfo/symtab file for lazy symbol name
-loading.
+Replace dso_data->status with _Atomic u32 status_ok and status_error
+bitmasks indexed by enum dso_binary_type, updated with stdatomic.h
+memory_order_relaxed bit operations in dso_data__set_status() and read
+locklessly in dso__data_status().  Remove the redundant upfront status
+checks in dso__data_read_offset() and dso__data_write_cache_offs(),
+checking per-type status inside data_read_write_offset() and
+dso__data_get_fd() after resolving the binary type instead.
 
-To avoid interfering with the cached runtime binary, lazy symbol loading
-previously reopened, read, and closed the symbol table file on every
-lookup.
+Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+---
+ tools/perf/util/dso.c | 92 ++++++++++++++++++++++++++++++-------------
+ tools/perf/util/dso.h |  4 +-
+ 2 files changed, 67 insertions(+), 29 deletions(-)
 
-The first 10 patches from v7 (lockless binary-type lookup, rwsem
-locking, and data cache state encapsulation helpers) have been applied
-to perf-tools-next.  This remaining series generalizes the DSO data
-cache to track independent state per binary type and switches lazy
-symbol loading to use it:
-
-1. Per-binary-type data cache (patches 1-10):
-   Split cached descriptors, pages, sizes, and error states by binary
-   type, track open/error states locklessly using per-type bitmasks,
-   add a single-lock read fast path, thread the type through the data
-   cache APIs, add multi-type cache tests, and reuse resolved binary
-   types in existing callers.
-
-2. Lazy symbol loading over the DSO data cache (patches 11-19):
-   Keep test fixture DSOs owned by a struct dsos list, handle transient
-   fd exhaustion cleanly, establish a single lock order between the DSO
-   lock and the global open-file lock, preserve cached file sizes
-   across LRU fd eviction so cached pages stay off the global open
-   lock, reuse the cached symbol table file for lazy lookups (bypassing
-   the page cache for bulk reads), protect cache reads/writes under
-   dso_data->lock, and add corresponding tests.
-
-Changes in v8:
-
-* Rebased onto perf-tools-next after the first 10 patches from v7 were
-  applied.
-* Addressed Sashiko v7 feedback: deferred close() outside
-  dso_data->lock, preserved partial reads, rejected NOT_FOUND type,
-  bounded -EMFILE retries, bypassed the page cache for bulk lazy reads
-  (and stopped purging symtab cache in dso__named_symbols()), and
-  restored file limit in the test.
-* Addressed Ian Rogers's v7 feedback: used <stdatomic.h> for status
-  bitmasks, added kernel-doc and __must_hold_shared() annotations, kept
-  assert(dso__dsos(dso)) by adding struct dsos to the lazy symbol test
-  fixture, and clarified try_to_open_dso() semantics.
-
-v7: https://lore.kernel.org/r/20261216210357.1287996-1-namhyung@kernel.org
-
-* Rebased onto perf-tools-next.
-
-v6: https://lore.kernel.org/r/20261216175141.1175133-1-namhyung@kernel.org
-
-* Rebased onto Ian's lazy-loading fixes and improvements and addressed
-  Sashiko v5 feedback on EOF clamping and bounded -EMFILE retries.
-
-v5: https://lore.kernel.org/r/20261216060030.1035826-1-namhyung@kernel.org
-
-* Addressed Sashiko v4 review feedback on thread-safety annotations,
-  lockless per-type status bitmasks, commit splitting, preserving file
-  sizes across LRU eviction, and symbol name read bounds.
-
-v4: https://lore.kernel.org/r/20261214000421.407395-1-namhyung@kernel.org
-
-* Addressed Sashiko v3 review feedback on size allocation error
-  handling, single-lock cache-hit reads, canonical open locking,
-  debuglink EMFILE retries, and avoiding stale unresolved binary types.
-
-v3: https://lore.kernel.org/r/20261212051736.195902-1-namhyung@kernel.org
-
-* Addressed Sashiko v2 review feedback on lockless type lookup, bounded
-  open namespace switching, error propagation, and gcc warnings; applied
-  Reviewed-by and Tested-by tags from Alireza Haghdoost.
-
-v2: https://lore.kernel.org/r/20261210074926.84472-1-namhyung@kernel.org
-
-* Addressed Sashiko v1, Ian Rogers, and Alireza Haghdoost feedback on
-  lockless binary-type lookup, rwsem locking, canonical lock ordering,
-  batch symtab_type reads, and freeing cached symtab pages.
-
-v1: https://lore.kernel.org/r/20261206224731.3306351-1-namhyung@kernel.org
-
-Testing:
-* checkpatch.pl: 0 errors (1 pre-existing warning in patch 2).
-* Builds (clang WARN_CONTEXT_ANALYSIS=1, gcc -Wall -Werror, NO_LIBELF=1):
-  no compiler warnings.
-* Related perf tests (clang, gcc, NO_LIBELF=1) and clang
-  "perf bench internals symbols -i 3 -n 10 --lazy-load-symbols" passed
-  (env-restricted and ELF shell tests skipped).
-
-AI assistance disclosure:
-Developed and revised with Gemini under my direction (rebasing onto
-perf-tools-next, addressing review feedback, updating tests, and
-drafting this cover letter).  I reviewed all changes and ran the builds
-and tests above.
-
-Thanks,
-Namhyung
-
-
-Namhyung Kim (19):
-  perf dso: Track DSO data status per binary type using bitmasks
-  perf dso: Maintain separate fd and cache per binary type
-  perf dso: Add read fast path to data_read_write_offset()
-  perf dso: Pass binary type to dso__data_get_fd()
-  perf dso: Pass binary type to dso__data_size()
-  perf dso: Pass binary type to dso__data_read_offset()
-  perf dso: Pass binary type to dso__data_read_addr()
-  perf dso: Pass binary type to dso__data_write_cache_*()
-  perf test: Add tests for multiple binary types in DSO data cache
-  perf dso: Reuse resolved binary_type in unwind and intel-pt
-  perf test: Add struct dsos to lazy symbol fixture
-  perf dso: Do not mark permanent error on EMFILE
-  perf dso: Order dso__lock() before dso__data_open_lock
-  perf dso: Add locked variants of dso__data_size() and
-    dso__data_read_offset()
-  perf dso: Preserve file size on LRU fd eviction
-  perf test: Lower RLIMIT_NOFILE before first lookup in lazy open_failed
-    test
-  perf symbols: Use dso data cache in dso__load_symbol_names()
-  perf dso: Hold dso_data lock across dso_cache__memcpy()
-  perf test: Add lazy symbol DSO data cache test
-
- tools/perf/builtin-script.c        |    4 +-
- tools/perf/tests/code-reading.c    |    1 +
- tools/perf/tests/dso-data.c        |  491 ++++++++++++-
- tools/perf/tests/namespaces.c      |    3 +-
- tools/perf/tests/symbol-lazy.c     |  161 ++++-
- tools/perf/util/auxtrace.c         |    2 +-
- tools/perf/util/cs-etm.c           |    3 +-
- tools/perf/util/disasm.c           |    7 +-
- tools/perf/util/dlfilter.c         |    4 +-
- tools/perf/util/dso.c              | 1022 ++++++++++++++++++++--------
- tools/perf/util/dso.h              |   87 ++-
- tools/perf/util/intel-pt.c         |   16 +-
- tools/perf/util/machine.c          |    7 +-
- tools/perf/util/symbol-elf.c       |  156 +++--
- tools/perf/util/thread.c           |    3 +-
- tools/perf/util/unwind-libdw.c     |    4 +-
- tools/perf/util/unwind-libunwind.c |   30 +-
- 17 files changed, 1590 insertions(+), 411 deletions(-)
-
+diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+index 47a8182ce26268fa..617604700c25a6aa 100644
+--- a/tools/perf/util/dso.c
++++ b/tools/perf/util/dso.c
+@@ -1000,6 +1000,36 @@ enum dso_binary_type dso__find_binary_type(struct dso *dso)
+ 	return ret;
+ }
+ 
++static void dso_data__set_status(struct dso *dso, enum dso_binary_type type,
++				 enum dso_data_status status)
++{
++	u32 bit;
++
++	_Static_assert(DSO_BINARY_TYPE__NOT_FOUND < 32,
++		       "DSO binary types must fit in 32-bit status masks");
++
++	if ((unsigned int)type >= 32)
++		return;
++
++	bit = 1U << type;
++	if (status == DSO_DATA_STATUS_ERROR) {
++		atomic_fetch_or_explicit(&dso__data(dso)->status_error, bit,
++					 memory_order_relaxed);
++		atomic_fetch_and_explicit(&dso__data(dso)->status_ok, ~bit,
++					  memory_order_relaxed);
++	} else if (status == DSO_DATA_STATUS_OK) {
++		atomic_fetch_or_explicit(&dso__data(dso)->status_ok, bit,
++					 memory_order_relaxed);
++		atomic_fetch_and_explicit(&dso__data(dso)->status_error, ~bit,
++					  memory_order_relaxed);
++	} else {
++		atomic_fetch_and_explicit(&dso__data(dso)->status_ok, ~bit,
++					  memory_order_relaxed);
++		atomic_fetch_and_explicit(&dso__data(dso)->status_error, ~bit,
++					  memory_order_relaxed);
++	}
++}
++
+ static void try_to_open_dso(struct dso *dso, struct machine *machine,
+ 			    enum dso_binary_type type)
+ 	__must_hold(&dso__data_open_lock)
+@@ -1010,11 +1040,9 @@ static void try_to_open_dso(struct dso *dso, struct machine *machine,
+ 		return;
+ 
+ 	dso_data->fd = open_dso(dso, machine, type);
+-
+-	if (dso_data->fd >= 0)
+-		dso_data->status = DSO_DATA_STATUS_OK;
+-	else
+-		dso_data->status = DSO_DATA_STATUS_ERROR;
++	dso_data__set_status(dso, type,
++			     dso_data->fd >= 0 ? DSO_DATA_STATUS_OK :
++						 DSO_DATA_STATUS_ERROR);
+ }
+ 
+ bool dso__data_is_open(struct dso *dso, enum dso_binary_type type __maybe_unused)
+@@ -1042,10 +1070,9 @@ bool dso__data_get_fd(struct dso *dso, struct machine *machine, int *fd)
+ 	enum dso_binary_type type;
+ 
+ 	*fd = -1;
+-	if (dso__data(dso)->status == DSO_DATA_STATUS_ERROR)
+-		return false;
+-
+ 	type = dso__find_binary_type(dso);
++	if (dso__data_status(dso, type) == DSO_DATA_STATUS_ERROR)
++		return false;
+ 
+ 	mutex_lock(&dso__data_open_lock);
+ 
+@@ -1077,13 +1104,26 @@ bool dso__data_status_seen(struct dso *dso, enum dso_data_status_seen by)
+ }
+ 
+ enum dso_data_status dso__data_status(struct dso *dso,
+-				      enum dso_binary_type type __maybe_unused)
++				      enum dso_binary_type type)
+ {
+-	return dso__data(dso)->status;
++	u32 bit;
++
++	if ((unsigned int)type >= 32)
++		return DSO_DATA_STATUS_UNKNOWN;
++
++	bit = 1U << type;
++	if (atomic_load_explicit(&dso__data(dso)->status_error,
++				 memory_order_relaxed) & bit)
++		return DSO_DATA_STATUS_ERROR;
++	if (atomic_load_explicit(&dso__data(dso)->status_ok,
++				 memory_order_relaxed) & bit)
++		return DSO_DATA_STATUS_OK;
++	return DSO_DATA_STATUS_UNKNOWN;
+ }
+ 
+ #ifdef HAVE_LIBBPF_SUPPORT
+-static ssize_t bpf_read(struct dso *dso, u64 offset, char *data)
++static ssize_t bpf_read(struct dso *dso, enum dso_binary_type type,
++			u64 offset, char *data)
+ {
+ 	struct bpf_prog_info_node *node;
+ 	ssize_t size = DSO__DATA_CACHE_SIZE;
+@@ -1093,13 +1133,13 @@ static ssize_t bpf_read(struct dso *dso, u64 offset, char *data)
+ 
+ 	node = perf_env__find_bpf_prog_info(dso_bpf_prog->env, dso_bpf_prog->id);
+ 	if (!node || !node->info_linear) {
+-		dso__data(dso)->status = DSO_DATA_STATUS_ERROR;
++		dso_data__set_status(dso, type, DSO_DATA_STATUS_ERROR);
+ 		return -1;
+ 	}
+ 
+ 	/* jited_prog_insns is only valid if bpil_offs_to_addr() converted it */
+ 	if (!(node->info_linear->arrays & (1UL << PERF_BPIL_JITED_INSNS))) {
+-		dso__data(dso)->status = DSO_DATA_STATUS_ERROR;
++		dso_data__set_status(dso, type, DSO_DATA_STATUS_ERROR);
+ 		return -1;
+ 	}
+ 
+@@ -1114,14 +1154,14 @@ static ssize_t bpf_read(struct dso *dso, u64 offset, char *data)
+ 	return size;
+ }
+ 
+-static int bpf_size(struct dso *dso)
++static int bpf_size(struct dso *dso, enum dso_binary_type type)
+ {
+ 	struct bpf_prog_info_node *node;
+ 	struct dso_bpf_prog *dso_bpf_prog = dso__bpf_prog(dso);
+ 
+ 	node = perf_env__find_bpf_prog_info(dso_bpf_prog->env, dso_bpf_prog->id);
+ 	if (!node || !node->info_linear) {
+-		dso__data(dso)->status = DSO_DATA_STATUS_ERROR;
++		dso_data__set_status(dso, type, DSO_DATA_STATUS_ERROR);
+ 		return -1;
+ 	}
+ 
+@@ -1251,7 +1291,7 @@ static ssize_t file_read(struct dso *dso, struct machine *machine,
+ 	try_to_open_dso(dso, machine, type);
+ 
+ 	if (dso__data(dso)->fd < 0) {
+-		dso__data(dso)->status = DSO_DATA_STATUS_ERROR;
++		dso_data__set_status(dso, type, DSO_DATA_STATUS_ERROR);
+ 		ret = dso__data(dso)->fd;
+ 		goto out;
+ 	}
+@@ -1278,7 +1318,7 @@ static struct dso_cache *dso_cache__populate(struct dso *dso,
+ 	}
+ #ifdef HAVE_LIBBPF_SUPPORT
+ 	if (type == DSO_BINARY_TYPE__BPF_PROG_INFO)
+-		*ret = bpf_read(dso, cache_offset, cache->data);
++		*ret = bpf_read(dso, type, cache_offset, cache->data);
+ 	else
+ #endif
+ 	if (type == DSO_BINARY_TYPE__OOL)
+@@ -1379,7 +1419,7 @@ static int file_size(struct dso *dso, struct machine *machine,
+ 	try_to_open_dso(dso, machine, type);
+ 
+ 	if (dso__data(dso)->fd < 0) {
+-		dso__data(dso)->status = DSO_DATA_STATUS_ERROR;
++		dso_data__set_status(dso, type, DSO_DATA_STATUS_ERROR);
+ 		ret = dso__data(dso)->fd;
+ 		goto out;
+ 	}
+@@ -1387,7 +1427,7 @@ static int file_size(struct dso *dso, struct machine *machine,
+ 	if (fstat(dso__data(dso)->fd, &st) < 0) {
+ 		ret = -errno;
+ 		pr_err("dso cache fstat failed: %m\n");
+-		dso__data(dso)->status = DSO_DATA_STATUS_ERROR;
++		dso_data__set_status(dso, type, DSO_DATA_STATUS_ERROR);
+ 		goto out;
+ 	}
+ 	dso__data(dso)->file_size = st.st_size;
+@@ -1403,11 +1443,11 @@ static int __dso__data_file_size(struct dso *dso, struct machine *machine,
+ 	if (dso__data(dso)->file_size)
+ 		return 0;
+ 
+-	if (dso__data(dso)->status == DSO_DATA_STATUS_ERROR)
++	if (dso__data_status(dso, type) == DSO_DATA_STATUS_ERROR)
+ 		return -1;
+ #ifdef HAVE_LIBBPF_SUPPORT
+ 	if (type == DSO_BINARY_TYPE__BPF_PROG_INFO)
+-		return bpf_size(dso);
++		return bpf_size(dso, type);
+ #endif
+ 	return file_size(dso, machine, type);
+ }
+@@ -1438,6 +1478,9 @@ static ssize_t data_read_write_offset(struct dso *dso, struct machine *machine,
+ 				      enum dso_binary_type type, u64 offset,
+ 				      u8 *data, ssize_t size, bool out)
+ {
++	if (dso__data_status(dso, type) == DSO_DATA_STATUS_ERROR)
++		return -1;
++
+ 	if (__dso__data_file_size(dso, machine, type))
+ 		return -1;
+ 
+@@ -1465,9 +1508,6 @@ static ssize_t data_read_write_offset(struct dso *dso, struct machine *machine,
+ ssize_t dso__data_read_offset(struct dso *dso, struct machine *machine,
+ 			      u64 offset, u8 *data, ssize_t size)
+ {
+-	if (dso__data(dso)->status == DSO_DATA_STATUS_ERROR)
+-		return -1;
+-
+ 	return data_read_write_offset(dso, machine, dso__find_binary_type(dso),
+ 				      offset, data, size, true);
+ }
+@@ -1657,9 +1697,6 @@ ssize_t dso__data_write_cache_offs(struct dso *dso, struct machine *machine,
+ {
+ 	u8 *data = (u8 *)data_in; /* cast away const to use same fns for r/w */
+ 
+-	if (dso__data(dso)->status == DSO_DATA_STATUS_ERROR)
+-		return -1;
+-
+ 	return data_read_write_offset(dso, machine, dso__find_binary_type(dso),
+ 				      offset, data, size, false);
+ }
+@@ -1948,7 +1985,6 @@ struct dso *dso__new_id(const char *name, const struct dso_id *id)
+ 		init_rwsem(&data->lock);
+ 		data->cache = RB_ROOT;
+ 		data->fd = -1;
+-		data->status = DSO_DATA_STATUS_UNKNOWN;
+ 		INIT_LIST_HEAD(&data->open_entry);
+ 	}
+ 	return res;
+diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
+index a46e7ae4cc204df4..c922b0350b090128 100644
+--- a/tools/perf/util/dso.h
++++ b/tools/perf/util/dso.h
+@@ -6,6 +6,7 @@
+ #include <linux/types.h>
+ #include <linux/rbtree.h>
+ #include <sys/types.h>
++#include <stdatomic.h>
+ #include <stdbool.h>
+ #include <stdio.h>
+ #include <linux/bitops.h>
+@@ -308,8 +309,9 @@ struct dso_data {
+ 	struct rb_root	 cache;
+ 	struct list_head open_entry;
+ 	int		 fd;
+-	int		 status;
+ 	u32		 status_seen;
++	_Atomic u32	 status_ok;
++	_Atomic u32	 status_error;
+ 	u64		 file_size;
+ #ifdef HAVE_LIBUNWIND_SUPPORT
+ 	u64		 elf_base_addr;
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
