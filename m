@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.20
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797489292;
-	b=jAoI6ZIJoTfmRlLAlezM81oC3fdumzTQ1lRwMCm13+82nvxp5wIt55KdTK7XWjuDVrRZ
-	 I4i9A/1ZXDpZ0tlvtRG7NvnNsHSzXWimO6xfEKzLKxqIU8WwL20tnYjYxWFfYbz9n9kAO
-	 iZ67jTvS9pPOS029XFPucVpP/JphCRjpGyRGhujf0cVbUTHZGEScl1VZDzJqBcbIYGTk4
-	 +ZvBX5/W8vE6PWvMBDtOk6mJ+sezahrzDX72KaeNpOt/aHGLSGl1GdHG75KK/qcvYH559
-	 bzU9AROpXMrPWSdRki99u6cMskR0ZtyN4bCU55H6Lczo8oN+KEO2TvC/7s5kKxnsZiQ==
+	t=1797491490;
+	b=IVXprvcqSUUdq0LzLrVeF9EqDs27QDphJMz93qQkRrRjMrBDzK6cuakaJM1B0qlWDepZ
+	 j/q6LmYpSC13q5OqEhmQpjGZbwrLutRmPqgcw91EtC+MnD4wMed12YDWp0CuhPCaNanCM
+	 GQdhkqArF7/nU7OIjkC1pVnwyq1pDpVEkvd0k6LTXJQWv3eb6pdoChtUBCLLqMMYZuFFS
+	 jI1MEJGa0TjEr7Tc1VVAQfDrdAKVre7rOWhrWS4Xk36D8jEBtWtZj6hZ6s9wEH/4c38qB
+	 IXELinP/1KZLDluu0aoduPbSCS5O7WTp40NY8IQzE2hQA/J50C0D9NWuuaXJrFsBQQQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797489292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797491490;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
@@ -27,107 +27,107 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=9hunbAyZ39QPQXEq6rdzQsNY/AB3aQOdspv2xNTm02s=;
-	b=DZxgvhkNKjWPSkC6yKF66J7ctbX85W3qE+hPjbIbzuYqmlQB8n1ok0zWvEY/HHDDem5M
-	 FLspxnTPVVNF5lC5jF3wpEfBEXkwbzl2ynXb4DmvLn45tZfKP9WWyVFus4N6RwdmLQpvS
-	 VaxIFF+BLCTDUXGCdR4zpKoWMHJdl1Sr3ueest0P5/GBytZ4/H3wL3Oex5LRH5SZ8dbho
-	 PcjxxL9pytyVCvfMJRoN5Q4h0xLZ710k0KuCa8L3e0+NA5mQYGNiAAyV1cbkyFYrfn0a8
-	 kRh5fCoS2exItgRaBZNXcRbncV1GICcYy3+F7HEyUJ6zAYXJ3QituZJdc4PijyDkYuQ==
+	bh=T15PPkI8FjtMEhbieEaNxqBH6eWdbbjdhy/c5W/2zFs=;
+	b=YM6Avd+iGxOfXAezReAUIWxXBIeCY7CaM5JtdzywRzJ2EaYYg6Pqxc3/tCfJTlaX0Y3E
+	 29B19IAeZOPauRivEAe+wd/31hTlAADv1E8bKAv5KjhuJBdTj8tW+FUR2B99cjwZ6qDBU
+	 cy0nr0pu65QtIAkNLBn7Xghxxijsr2z1rU1tiC1PTzcIEqBtg2e5f+kwsPBPzGkTP+7yD
+	 A0VWEWh4T9dj5MXAzWIHUC+8fPdiig+RIwis6hoIU7sDNr/FKJ+T9UuDMCVoLsm1k9et9
+	 YAXBHWg5kMUnsKGOlJ54/DYACN6D5bnyVn8QhWm/1WQIP7UiP+dL91fgwpSel/j9Okw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TPE9hkBx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ra+Zsudo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7FC7606A320
-	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 06:34:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7FC7606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 032A1606A31D
+	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 07:11:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 032A1606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TPE9hkBx
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ra+Zsudo
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797489290; x=1829025290;
+  t=1797491489; x=1829027489;
   h=message-id:date:subject:to:cc:references:from:
    in-reply-to:content-transfer-encoding:mime-version;
-  bh=9hunbAyZ39QPQXEq6rdzQsNY/AB3aQOdspv2xNTm02s=;
-  b=TPE9hkBxqgaIrklligEZ9FCgv3XXPUthv/gVg0xTgbwgkMUkeao2QHYp
-   Oruqy6pYNG3SzCItwKiU3AMwRnWz5CbUx/MQrs/IUUH7u3Rd3/4lESNIS
-   z0hSZSjWxUlc/rPsfHkTQkXrdhCl4MQn5YW20LPSgiKBnkxBCSO38kqNj
-   fA9gZ4JRw9YElQu0RKJ4d3lTAZhxabs/a2if0b4Syhm4LE0Ubae/Vy9SX
-   cwLQdlepySRAMUgWwi7omHBUbCL13isdK9IjjVvgjnNqOoQc09LGjhIgx
-   mSRE8TYVnkFL+z4jF7hHHXXVvB65s2E2dr8Mi+/1kRYLg0UfM3y5jQZcI
-   g==;
-X-CSE-ConnectionGUID: /hPCmIpsQM2QLZShR5Jzwg==
-X-CSE-MsgGUID: L+2FSQM+Rla1rjtVOR38Kg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6736136"
+  bh=T15PPkI8FjtMEhbieEaNxqBH6eWdbbjdhy/c5W/2zFs=;
+  b=Ra+ZsudoKH1J+zAUNsq3JBfcVdPSRAhif/DSvN4FA5wwigJkfNxAcpm5
+   y6xMhxiPcrhQEOd5aRuY8VW39XePYzI5E68SjJ8xPs+zLKf9d9KiEhCbB
+   UYGnlVuO4JvyHfnxpvJDVgBmNMVV319wVE6KDwvvElLdr8UAmKoGsCHSI
+   lFAx4Agg6AcwQfVHM/M9i5QuXk+XCDCcB6mHDh31Hn4hjCXxsQV13F60U
+   R9ddsx7bdVUGqjOey69f0Lg8JbVFdrEjdy1/J5H3UlaQTBQ0XK3XlLvxM
+   uXSRSXn13nPXabvWM4ytYqEksrDkdMO/McfYHaSu/0Rw2WYAHB3J+yYDV
+   w==;
+X-CSE-ConnectionGUID: 3yjhCEmtTrShmzpCIaDRPQ==
+X-CSE-MsgGUID: LwR2qXWMTES5/3H0CeMMDg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6646287"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6736136"
+   d="scan'208";a="6646287"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 22:34:38 -0800
-X-CSE-ConnectionGUID: 3uThXXeAQ/OXXsRoIHlDlQ==
-X-CSE-MsgGUID: w5yefm0gSH6/gkn8WVUoWA==
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 23:11:29 -0800
+X-CSE-ConnectionGUID: pjdJg9EoSX625bLNutrQXg==
+X-CSE-MsgGUID: S0+S1upPQHqtC0A7oAYDJA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17678789"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 22:34:38 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+   d="scan'208";a="17691565"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+  by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 23:11:29 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 22:34:37 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ 15.2.2562.58; Wed, 16 Dec 2026 23:09:44 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 22:34:37 -0800
-Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.61) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 23:09:44 -0800
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.51)
+ by edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 22:34:37 -0800
+ 15.2.2562.58; Wed, 16 Dec 2026 23:09:42 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cvMqepXSRTKRalLmOf7Xh07SS8B5aPPY6YFhMU90SfBE+5rG27XQl3VyvYJSoLto/7JB7gfDfmJ5PrNMNOut7KpTkNN9d0rW3ZtOIJlixgwUTG+xB5gE0i7q1Eb7TeJhqu7Yj7QaRHBIXPdekLGPzRP725sYGuqqDkWL752+piIUJr5kwyTVBKXrARORl3xPEHAa3z1Sa0Z/W8Ry7xJVhJww0kFjgrvEmK6zlCtrTjRI66Oh1PcCSN/u4eDiW5fvBMhzvfjrBQtbitcyp/XpcVZmkR7BCLHa94JyMzPcEe/u4i2v6hfV+D3Qi1MlN5U0sQZ9dBMqTjTHq4USNLXrPg==
+ b=UQYJhLKgJygase205mfKQaij0U/yI30eZyzt3Ffsw+SZIw3MveWBMtmFTxwZtifBmmkAYBmnNKNDWgtwM1kqYJ028w8uQwe4METmmeciK4dK7MtFOY7gmnowfX5vq5JW+Jx8DUlIT/HMwDLeYe4OHW2Cr9CkhFtw1u7Klh9h+DyWrcks+hMxs6itG/CeqvX5x7v+0yPV4cFYWer6vjkfX4srsJLPSxY2i6Kf+YFQFOr3WV9ZsKrnoROUQf6t9v5EpdW/vKHHP5da+oXLmy8MTVlXU1kUwZ/lEtrX43WGfNWOkqXY6EkADD6dS9f4XxZij4SVxv4kH2wTb3M4MB3p3A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9hunbAyZ39QPQXEq6rdzQsNY/AB3aQOdspv2xNTm02s=;
- b=t1RtO4dGz6OyRTj1VaJST9idpig5nmGoz9s9W3w+Ogo/ZegwIVIezY72DZm5RMLojEmLZtDnWPVJmZR64l3P9b0M8SjzVZzsFtItbWQ/LFojvb+Zw9QGXm8CZXtONOheQftijH2FiROtt2E1dvvewxGOHEEFVtHvDhQxse11jgMTBxMdXGd9zqca5QVTAkl/tmLXf/rV8KpF78jvhPbbuI+rHfLcvkS72/niUvLfEsd+tr0TLm9O9SJhDVglZ0c5DgGTvfXTO3zrfzyEPeVQ2NwVxI23oQvulQxlTHJj2+lMMCDMj+r/m5WL3zNo/94BOnysvPanpQqQ4B96N3oAZw==
+ bh=T15PPkI8FjtMEhbieEaNxqBH6eWdbbjdhy/c5W/2zFs=;
+ b=stfrXyWV+LWr8lgXgIZYg9QRkkTgiktYXR1PXHBFYEvHuJNr5dZrWDF2mwHWJxaq5xVBxxhKMszIWgebcUEWJJg+5DOUL4Ou6XxsJcA2Ol5mWimLUhzk8+JKJ+VTPQVsHqKhzSdaC/nXnkrPV/xeiXNvPfmznHPde6uxWQ3sPt1xUW1u+XQO2LFcbmVDwY4e5vLJ4v6ckD9H0ehiV3rI+XzFA2EeHW0sS8AHVA7Z3dj3K3LQTdJKPDJf7wI0ryRyaUMZ857VViE/cqfislvBEsQIDHVrUxI4ZMqa9kEFUti14ZKL3FuU4i2c3RQbXFLepG7riCgMzc21LWsxhptZcQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 Received: from IA1PR11MB7198.namprd11.prod.outlook.com (2603:10b6:208:419::15)
- by LV8PR11MB8697.namprd11.prod.outlook.com (2603:10b6:408:1fe::17) with
+ by MN0PR11MB6033.namprd11.prod.outlook.com (2603:10b6:208:374::11) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Thu, 17 Dec
- 2026 06:34:30 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Thu, 17 Dec
+ 2026 07:09:39 +0000
 Received: from IA1PR11MB7198.namprd11.prod.outlook.com
  ([fe80::2c4e:e92a:4fa:a456]) by IA1PR11MB7198.namprd11.prod.outlook.com
  ([fe80::2c4e:e92a:4fa:a456%2]) with mapi id 15.21.0688.013; Thu, 17 Dec 2026
- 06:34:30 +0000
-Message-ID: <fd609e3b-e63f-438a-bb23-d4f51ec387ec@intel.com>
-Date: Thu, 17 Dec 2026 08:34:26 +0200
+ 07:09:39 +0000
+Message-ID: <076b3222-1f9a-4532-a0b6-f7b687200678@intel.com>
+Date: Thu, 17 Dec 2026 09:09:34 +0200
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH V2 01/14] irq_work: Re-raise pending irq_work after system
- resume
+Subject: Re: [PATCH V2 02/14] perf/x86/intel/pt: Stop tracing if VMXON has not
+ yet happened
 To: <sashiko-reviews@lists.linux.dev>
 CC: <linux-perf-users@vger.kernel.org>
 References: <20261216173958.102826-1-adrian.hunter@intel.com>
- <20261216173958.102826-2-adrian.hunter@intel.com>
- <sashiko-outbox-273623@kernel.org>
+ <20261216173958.102826-3-adrian.hunter@intel.com>
+ <sashiko-outbox-273615@kernel.org>
 Content-Language: en-US
 From: Adrian Hunter <adrian.hunter@intel.com>
 Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park,
  6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606-4,
  Domiciled in Helsinki
-In-Reply-To: <sashiko-outbox-273623@kernel.org>
+In-Reply-To: <sashiko-outbox-273615@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: DU7P194CA0011.EURP194.PROD.OUTLOOK.COM
- (2603:10a6:10:553::17) To IA1PR11MB7198.namprd11.prod.outlook.com
+X-ClientProxiedBy: DU2PR04CA0078.eurprd04.prod.outlook.com
+ (2603:10a6:10:232::23) To IA1PR11MB7198.namprd11.prod.outlook.com
  (2603:10b6:208:419::15)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
@@ -139,350 +139,183 @@ List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA1PR11MB7198:EE_|LV8PR11MB8697:EE_
-X-MS-Office365-Filtering-Correlation-Id: 61168664-6533-4aeb-73f1-08df5c07cdec
+X-MS-TrafficTypeDiagnostic: IA1PR11MB7198:EE_|MN0PR11MB6033:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9e755697-d4f6-4b2d-11b1-08df5c0cb6fc
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|18002099003|22082099003|10067099003|261021121427099003|261022115727099003|261102123227099003|261009223027099003|261021123027099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|5023799004|4143699003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info: lm8zNzPbo5LL4mz57D4jysX7cba1M1fkutFN4ih9jbDmfTA88XXFXT3Qp00ngPL/VwQ63mI+Q8HOHV4y67mjCLDjyrT97anThHshLymd19O3/vOtJhSh6OGlFMv9PDJU7d663bgvywA8987v5SqzPTS8V7jkdclTzbmCY7CFEy5PLkujmX8WYwuWb9uddm/zvwFUC23Ihp9jeqz44wUeTGm9Vk/GWQEZiZA03bwf+GPdx+nEaBMBU+m63J4ul2yDMEX3jkIFSTZTZ3b4ZVI0jgL6FSZ1nDDBGQIKx7xppTdZ7f96sSmp1OdvCqQ6WkpaQcJ3Bs2ZfVKNqq5mBZZP1vmvL+xTvjmd1huZuq2XApxBcLgRDLzxXsKRvvJ3crXO1oM5nwxhnDPDpaS2cYDW39+6NIS3Ed6qk21iVF4HYvEbIToXZEoJD1kqQsu/pJg/ri7hqF8XFJNct+WqJcFaNO3GrqsdXx0EjXo3+vtZlrb68HZKloxYnXyaato06g7u5dz45OkQ0p6dgcbhP2uYZLRF1U/QtlNMD4mU8Ru5Wj4fGhZ3vFRUWarINXDO+HXtuOfnUdE1eypjDx/EPgokqooTEHRVEuq3XylUz56Ge6JHr1GbvRMKr6ESKLjBrGgR6nT85jCBdqWmeHOOdsUFwDqBX8J8kHrvsAPnbpGEiD4=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR11MB7198.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(18002099003)(22082099003)(10067099003)(261021121427099003)(261022115727099003)(261102123227099003)(261009223027099003)(261021123027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(5023799004)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|22082099003|18002099003|10067099003|261021121427099003|261028144727099003|261009223027099003|261102123227099003|261022105027099003|261026121527099003|261026140227099003|261022075727099003|6133799003|11063799006|4143699003|56012099006|5023799004;
+X-Microsoft-Antispam-Message-Info: el3+f8wGgOFDQEha1bu08M10eDmiuKsdXXFMxyV6GUWKnaT3UMKCzb+tm8FVsS+tN+EzdoR5KxwqdNOOMTa2r8gv8ZFY/RqzTPHnTSjhxjlGDgDTKF50dNuz+cdZxkfW7L54hQ5amVkgGzNYV1l6LCGBgC4akkAJ2aofkPBfTPq7VQ9ycwQDwrwiSM5AFEDm34HooW44AaanXJ9tswEeA+s9WaG2GT4GNUK6uSOPjxNTtJ0Jkj3QCX33OnExF5tepucWzgi2ucB2vm96z5E6NSnyFJAK0I+mQQTzcjVrXQNLB7bYqfud9UYskAh6Qwx03J5/VCm4DamKeVKTI2yk9DI4KmJXdWBK+z7S4fDV+qH+fb6VtmHJQz+G3k2+QSVMyv8DSGV4VP87Y69fAdsVBhWCPf/sWmmHWLERWUN+/aR008MMblp29hAOguMt/Ha6dCzrrF7AArplyGf/ClIgEtpsnwAHm97Db2Gx939NcdTkIhDguRabWUUmgP7Sr3PzX1X826Q+F4DVJS5V6LfbcaOOac/SRl03VHHC3MH2xbL16zFz0ZFjAdxZgu3uPv1KqJdufoh6zVxPFNdvLlkx5/4bzLKWZ1XE+7mjcvYojGeuB6bSJzDJC3V2HaMwpJjc4odxvHW0tKXyyMoTSxXQFMyWvnHpd9XfzWVGoXjpHWo=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR11MB7198.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(261021121427099003)(261028144727099003)(261009223027099003)(261102123227099003)(261022105027099003)(261026121527099003)(261026140227099003)(261022075727099003)(6133799003)(11063799006)(4143699003)(56012099006)(5023799004);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?OVdlL01DU3JCRDZNRXRhQTNMMzR2K0p3ak1YOGZHcjVmWlpOaGVDWThxU0Jw?=
- =?utf-8?B?dVp1bWJGY296S05DUGU4bGxVc0x4L1JsMy8xWG1CTjdnNlNYZTZPZldETm85?=
- =?utf-8?B?SkVzR0MwV2gza3RxMFVrNFcrQ0NBR2pIWWxDK3F6eWM3NEdrcnVSWHV0a3BI?=
- =?utf-8?B?VTZlQjUzQXB1UHVmMkNHWTlvb1N0Y0VRYkR2eHJ0RytwWitxYnIwb3pqMDlM?=
- =?utf-8?B?cFA5RWphdWQ5WWI3SnBTdjAxRTVpQ1J0WUlSbmlOMGpuWmF3RlFSRFEveVVT?=
- =?utf-8?B?MFFrMGxoblNrSzVhbGI1Y2JtYVpVOGFQOHU0SW5ndVJkVE8yR2FVcEJyVHQr?=
- =?utf-8?B?YmMraFFQd1RLcGdaemVjS3hFMitEMkZXQ1NoWURkUUN6TkhtNEE3bXF1STR4?=
- =?utf-8?B?TlBBY3Bsc2lKVDdDd0tpVjNTNzluVTJFc09FTDRCQlFUSVVXL3Flb2FGNkNH?=
- =?utf-8?B?RkJOaXNZcGRyV0JuMi9Cd3BXN2xxT3NmTGFPNzRqd3VudjhzU3ZPWk4vWk4x?=
- =?utf-8?B?SStZQTFiRktTUnpQTGZ6SXZHam5WK1ZqdEx0OU9vSFArWGRmY3gwazV0alFW?=
- =?utf-8?B?RWt5N29GREdHKzhhVDRDU0daR2s0TGFsOWhkUlJpbmlsSVJXbHlJakN6cEVk?=
- =?utf-8?B?OFhMY2o0UmVXWGViZUwyM3lKaGRTUnMwby9UTkh4T0FnTm9ydUp0Z2lhV2Fi?=
- =?utf-8?B?cHhVWGxjRHFBSUxJZ0lUNGswUHZ6K2xQTHQ1Y3ZIY2prd1hady81NlZ5WmJT?=
- =?utf-8?B?ZER3NXA4cUlibmJxMkdCTmtpUWwrZXdMSEczdnIrTGFJQW5QM1ZEV3lCZ1Ny?=
- =?utf-8?B?cG82OVBVcDEyR3d5Q1BzREx5N2JOQlZzSlhVa3UzT2JRSzFBcDFmMGxnUzYy?=
- =?utf-8?B?MmdhL2VZWDBQK25na3Jxb3crQ1RSWTRhY2JCNzQrZytHNnQ2Vzk0WVVuREFt?=
- =?utf-8?B?cVNXRkVkMTc4UFZKK0R3cVZJVlA2R0xud1BFM051NDlNZXZ0L250NEw3Yzlj?=
- =?utf-8?B?cUwwV25DYzNtNm9YM1F1TCs2YUo2NXRNZEZGUzA2R041RHVzVkl6b2M5cW1v?=
- =?utf-8?B?YmhRWnkwN2pnS1oyYncrODRIQWswTG12R1ZDK2ZCM3R0VXZ3SmxneEVSK3M0?=
- =?utf-8?B?SXVJSmpiV3NQVzJJNUxDWmwvM1UvVEdST05FdDMzZkxXWTd1MEsvamN0TVNp?=
- =?utf-8?B?MTJIYVNIWXNHZ0lSTVVKZm5TY2Zzd1ZhUXFDbmZ0Q0xYUk84ZCtZMTJ0MVJJ?=
- =?utf-8?B?WEpMQjJJVWNrYWRzWHZnOHpseEN5WmtXY1p4WVJ6aERTUjF2UjhjSW9qK3JI?=
- =?utf-8?B?MEZxYU5HTGxLdnYvdlpMODNhc1JkSmJYSVFwMlZ4R1B4WkpJVzQ1T2l2UGdN?=
- =?utf-8?B?U081RVlPYzZ6MC8vRDlCQzBxZVVCSU1ybnBGMlIvbkdQc3VXcThXcS9UeDRr?=
- =?utf-8?B?R3Q4ZUYwRlRDN3pFWW81bFR3YlFadXFBc2JFeE0razYyWGsvZGZNenpFVGU1?=
- =?utf-8?B?OUFuQTgxYjdVNktmN3N6QzhWR1poTmY3b2h0bTdrQmpxMkN6OER1L3IzMkp2?=
- =?utf-8?B?UlBzSUdaNDhDMjN3MWRNVUdPNm04QzNvRnRNMkNwNlJjRGxJRWNkK0JNcVVE?=
- =?utf-8?B?bUNtNlA1eS9oTGxnaUlaU21qbEFocVp1LzZZYmNrZGVvZTUyVkN0N3o1Zm9R?=
- =?utf-8?B?ZFZDMkRFNC9WYldwRlZxdW9aUnZoSmgxT2pTdCtRZ21uMDlnQ01lL0l0OFBw?=
- =?utf-8?B?SDA5TU9tSVlsWDFmWjdjSjRPQStHeGMzN1FrTGRPaFlCUXltTk81cjg3U1hB?=
- =?utf-8?B?SEdjVUR3QWRvL29LdHg1OFp3a29xVVcrWVh6dFNqVnF0VGpHUkVvSU42R09o?=
- =?utf-8?B?N3BmUjZ6Z29JclNSWllFYlU1bEx0TDBldTdRUk5YdmlTNU5tMGtUTkxZakhW?=
- =?utf-8?B?a2Rhb1U5a1B1T0JYaUNOb0RGZUQ4dFZXdVpadDJYM0JJL20vVm5XaWx1bS9l?=
- =?utf-8?B?ZHlUVkZJRmhxWE1JQmFEMGRnVTd0UlNDWVhFdnBuL1lHQ0hJTnVSaUdFMmRn?=
- =?utf-8?B?R21OT1RiRENwc24ydHBlRnpiVlBIVi95N1BuS2RLd3ZNdmVXSHlZemZPY08w?=
- =?utf-8?B?ZlVuY2NSU1RlcnNnU3NPYXY3L3NpT2JLNUJNeTFWaXJSVkZ5dTdyT25EbWxT?=
- =?utf-8?B?RFF2U0NDNFF4VS9VcW9ENWJaSjUwdWhMOWdxaHorSXR0U085a1dacmxzdlFi?=
- =?utf-8?B?dGhVTHVXTERnNXhZc3FWajRWYTBEdFBMV3BEdlFBSmc0ZytmZG1wVEZZeS9a?=
- =?utf-8?B?d3BDUExMTWV2V2o3dCt1WEZrRWJwTk9XUURuYll0YVB4bWFrVnE0ekpoRHhI?=
- =?utf-8?Q?dO7MwVYJedoOGo3I=3D?=
-X-Exchange-RoutingPolicyChecked: LMRTsWmsiBnklFmwGW/ADQjtmlifzCgdZVALwonwMj1+H46xCK3T1DNlQIpW4mJzjaURufbGiyYeImv8aO3/zQyIyjS0vI8SZmc8KK4/OCHvlUa7shjrVPaHlRpVrQRN5ZjW6UeH92kYJu7hgWCkSd/C12ab/PSFrkLn4lH3rhXU5FQpSGtifQGRIbyVnsuOcaFhUQ4tUXNwR9d+nhvpGmAdK0EIeLs47+C84SxcsRL2JWyH1uJvOe4VXwtj7T9Fv9LnHZG76uFSJ7WZMe2tYPSVGfiZIEjwyhsINUixmVGTE3Yu99E4wPnmOl5oxvls7mI3abR5US7GqiG0wpZK4g==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 61168664-6533-4aeb-73f1-08df5c07cdec
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Z1NRbFAzdndmYkQ1dm9iL0wrTWkzRWdhR2hnZnV1TXV1KzNaKzFzYTJXZ09V?=
+ =?utf-8?B?QWNHdVlrK05aOGtFOWZWaE5TYXkvdkZOK3kwdTZUQlVoSHl4L29Bb1d3N2VX?=
+ =?utf-8?B?dDRkVlZ4L3c3eWt5Mm1ETXhTSEc3RCtnVUpGVGhZYlp6aXAyRUthT2xsVHVQ?=
+ =?utf-8?B?c1dwdDJ2Z1F1TFF3anYxTjZpNkRyR3pqbW1UeW1PaTBOT1l3RDJJaWp0Tmps?=
+ =?utf-8?B?cG9YQk1nayt5VzRaMUJGZkk2Nk1NUVM1aEU0Mkw1c0h0UzBjbEZQMTZtbUNr?=
+ =?utf-8?B?aEx0b1cxVE5ncXdBa3B5LzUxVm9TYW82czY3R3d2RWJDRHF3aEV3ZDk0dWR3?=
+ =?utf-8?B?cXVzYlBNejlOZExQeEVrYUV1RTI3U3ZPN2dtUWJOZjJRc2xRd2U4c3YrR1pX?=
+ =?utf-8?B?WWF1bmxvZW5lY25jUG4vdVFnVHg5cjY2LzJLR3JNUjltSGl2NzZ5Q3BEVFUz?=
+ =?utf-8?B?Wmo4dC8ydjV4VzVEVG1jU0VTdHUzTENIYlhRTjVtUGpETnI0N0htY2FJVWtS?=
+ =?utf-8?B?Tkp5SjBkbG1JZGtHSWZ2ZzR2a0VPeDBBYUN5RjJJdmxvblJ4dTRDUUZIU0hW?=
+ =?utf-8?B?T2s2aW5sVHFjZUV3UUJ0bnA5M0V5TzlJY0RSOEpvQzJLVUx3TTlWSVdBbGkw?=
+ =?utf-8?B?aWJ0YnJkS1QyaFdENnRVZy9tSzFNTEJYbjhncHlEcDViRmNteVpRN0NWUkNX?=
+ =?utf-8?B?UFp0aVNGT0U4TjNFNHZ0MTcyWUZVdUhFK3Q2ckkzVmRBSjVDSnZKaTl6VHVR?=
+ =?utf-8?B?RG9HWGZqL2FBcVVvRm9FVE5uMnIybGU4cmp4MlVLNkJUWkZJaUdrdkZ2Vi9q?=
+ =?utf-8?B?SXBwN2xuTUMxUXBFOXgyWlU0WURpZkhQbUROQi84M09yc3VGVklPYzYrVjFN?=
+ =?utf-8?B?b3pxK1BoTzJoUzJHWEtoQ3N6UEs0bmd3US9yZjk1MFBQSXovVlFMZEZZcDk0?=
+ =?utf-8?B?N1V2SXVhSTI2ZmtJeTBCdEsrdG53MVp3WE5hcUp6bnRPYkthMzB0ellSc0Q4?=
+ =?utf-8?B?R3Y2aUlrOG1odXYvcmtSVWNmZm5ZZGhaUTl2VDMxVmdIaUxTSFNNQ2tvNGl5?=
+ =?utf-8?B?UEgrNXNwV2ZubFRWQ0NxcXo2YnIwSC9xMjBZMWlwRGtBN2NTNmFXWjUyMXlw?=
+ =?utf-8?B?RDJESDBiZzFrYU1CZ24wQnNuQzVLcXd6ckR2R1UwbkZHOHhCeDlFOXBOU2dw?=
+ =?utf-8?B?MzRBZ3R0TjQvYUNGclp4TDVpU2ZyZXd6UGVzdUcxZDMxMDI4QUdEUWtCT09B?=
+ =?utf-8?B?OXlCR3huUCtRaWJBSzFGRHBiNUd5OFgzSXFHdi8ycC8xS0tYMXVLUnFvSC9G?=
+ =?utf-8?B?RnRUKzZaMVR1YUsyNUlhYWlZSWFxZlNUSmJUNnNzSVBVNTFlRFN2TlRvYjFy?=
+ =?utf-8?B?czNsQnk1a1VVYmtPK1lRR0Nuak9KWlpQbEVyQ05BUForYWhpL2VPRndvbU9v?=
+ =?utf-8?B?U0x0YVIzM0U0V0V6T2FEQ1h5V0JaUGMyazV6bVVmTXp0Q2w5eFFqNVVYb2xO?=
+ =?utf-8?B?cHE1aU5JZTB2K3lTU1NvTlQwV1pKR0hDaHVPRXd0T2tSOEhqUktoV0dxSXN0?=
+ =?utf-8?B?VFR3SGtWa0E0WDZzWFN5VTdqSlBRYjhFK1UxbjYyQzJPbmhzenU4L3FVQ3pF?=
+ =?utf-8?B?ZjJRMjlYdlZWTGlJWG1XOEpjYXY5RWY5YVI2UXZLalBSN3lOeTRMTk56WFE1?=
+ =?utf-8?B?U2dzM2ZUVW5TVThjUWxlNk1VaG1LaFFGMW0wWk9BT3ZsZzZweWhad1JtRUhP?=
+ =?utf-8?B?RTg3bzU0dEZtemg2a3Y4SjMvRXo5VmJaaWpkekNPV3FEQVdGamkvVXBtd00x?=
+ =?utf-8?B?cUFrSGFYWkl5MkdUaHMxcGNiWk5lNnA2Vm45ZUJSZlRvdldNakx4bWJNTlBl?=
+ =?utf-8?B?RUlPTStaajhHalhxVERyOTR2bVFiSWJwb1R5aDc4aitMSVRaYWE4OWtmOU03?=
+ =?utf-8?B?a21sbFRvVldqcWNIaTZGK1MxWldPbEV0OEpCRjRPa2Q5eVlzY2swQXU3R2JJ?=
+ =?utf-8?B?TFFqVW5tbGxIdmd0Rit1dU9jSEdsZEgvb0N6NTRYd1VBcmxNeFQzbkVCeW9K?=
+ =?utf-8?B?ZjVIS1RPMXQzNHNybSs1akxxYXdZQzA4d3l5UHJBZGNycVd1WWVMU2txQ0xU?=
+ =?utf-8?B?VTNtVFRxVEVUQXVKT1VLajJtdW9kZGRSTk41ZndWSENYdzBmUCtYeVNZeGl3?=
+ =?utf-8?B?Vjl6ZzdUU2RCL0dPR0RCaGtVcUh5c04yMFRScUo5THdOakxqdjR1c2hmRllD?=
+ =?utf-8?B?VC8vMWkxZlVXaHY5dWlKOWtDQUZlSGdxNXVrSHNKeFprTkNlTSt6OWF1YUpM?=
+ =?utf-8?B?NnVDbG5OdFgxSU1UY1RpK0IwRk9qRk9sSjg0a3ErSGlCQU5LbGpVbDZYbXk2?=
+ =?utf-8?Q?OAEy0jfDBwRCTbes=3D?=
+X-Exchange-RoutingPolicyChecked: SmpECcJBuOy+ZoF5G+G0JuB7A2bXUd4ru5BhBpynnktG6uJaldTXehYczYoxdELYMpyRtZjWqGSyB5XxpYZ9Y7aLXdjJR/MzKpEEcoXhVRzE5CZIFMlYvavcj9ZDG037IcNRmF3Wq3wdzNF2rjxOTE2E66H+LBFB48hqIvOwYhGFRDTpbmDzjeB33iNS5GEAGJr0MqKY/7Pxd9l7k2OlOOBVNcuz4APqoaWS/Ifqu9voXVCbdyDPbnOEs3gzfa/zJDavi4aBIfJ3pzXbbp8a8s82ZwSBD7autthP0NOlNsi/hZ/nJ/W1y+mfAHssS6nrV85PMCBFyy2Vl3xlrgVr5g==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9e755697-d4f6-4b2d-11b1-08df5c0cb6fc
 X-MS-Exchange-CrossTenant-AuthSource: IA1PR11MB7198.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 06:34:30.2034
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 07:09:39.2744
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: vSG8d9EY5iHWYJsOnYMgi2MRCdsc0ZlULzWp/Dya+qpdPxMYQjFkCrJSFrServGUsyCUSWe7/hxR2l6A8Xb1Xw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR11MB8697
+X-MS-Exchange-CrossTenant-UserPrincipalName: sD1Udvv6G3hSzXPYPz097xLI7aAYFbJ7Klw5U8HEhqJTvZjdEKrKW+U3pDf6OqtkOyOC/2aBoXrnquNMMhG0kg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR11MB6033
 X-OriginatorOrg: intel.com
 
-On 16/12/2026 19:57, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] irq_work: irq_work_resend() is a no-op on ipi-mux platforms
-> - [Medium] irq_work: irq_work_resend() is a no-op on LoongArch KVM
->   guests
+On 16/12/2026 19:53, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] perf/x86/intel/pt: pt_config_stop() uses RDMSR instead of
+>   tracking VMX state
 > --
 > 
-> commit 6a6f1e6d4589ddfb5fec034ed7e39abb647e4dfc
+> commit c9147fe1b9fb2763c6ec9062ea049e6375ef6c85
 > Author: Adrian Hunter <adrian.hunter@intel.com>
 > 
-> irq_work: Re-raise pending irq_work after system resume
+> perf/x86/intel/pt: Stop tracing if VMXON has not yet happened
 > 
-> This commit adds irq_work_resend() to re-raise a pending irq_work
-> self-interrupt if raised_list is non-empty, and calls it from
-> syscore_resume() and the syscore_suspend() error path.
+> This commit updates pt_config_stop() to check MSR_IA32_RTIT_CTL when
+> pt->vmx_on is set and still clear RTIT_CTL_TRACEEN if tracing is active,
+> closing the window between intel_pt_handle_vmx(1) and VMXON.
 > 
->> diff --git a/kernel/irq_work.c b/kernel/irq_work.c
->> index 0969f62d94c71..f25d9a5771cff 100644
->> --- a/kernel/irq_work.c
->> +++ b/kernel/irq_work.c
->> @@ -274,6 +274,18 @@ void irq_work_run_cpu(unsigned int cpu)
->>  	irq_work_run_list(per_cpu_ptr(&lazy_list, cpu));
->>  }
+>> diff --git a/arch/x86/events/intel/pt.c b/arch/x86/events/intel/pt.c
+>> index b81ff0fc3bd09..f3718bc5fb9de 100644
+>> --- a/arch/x86/events/intel/pt.c
+>> +++ b/arch/x86/events/intel/pt.c
+>> @@ -577,7 +577,12 @@ static void pt_config_stop(struct perf_event *event)
+>>  		return;
 >>  
->> +/*
->> + * Raise the self-interrupt again if irq_work is queued, because it may have
->> + * been lost across system suspend.
->> + */
->> +void irq_work_resend(void)
->> +{
->> +	lockdep_assert_preemption_disabled();
->> +
->> +	if (!llist_empty(this_cpu_ptr(&raised_list)))
->> +		arch_irq_work_raise();
->> +}
-> > [Severity: Medium]
-> Does calling arch_irq_work_raise() actually re-send the hardware IPI on
-> ipi-mux platforms?
+>>  	ctl &= ~RTIT_CTL_TRACEEN;
+>> -	if (!READ_ONCE(pt->vmx_on))
+>> +	/*
+>> +	 * vmx_on is set before VMXON clears MSR_IA32_RTIT_CTL, so tracing may
+>> +	 * not have stopped yet. RTIT_CTL can be written until VMXON, and after
+>> +	 * VMXON TraceEn is clear, so still write RTIT_CTL if TraceEn is set.
+>> +	 */
+>> +	if (!READ_ONCE(pt->vmx_on) || (rdmsrq(MSR_IA32_RTIT_CTL) & RTIT_CTL_TRACEEN))
+>>  		wrmsrq(MSR_IA32_RTIT_CTL, ctl);
+> > [Severity: Low]
+> As reported by Peter Zijlstra on v1 [1], can this avoid the
+> rdmsrq(MSR_IA32_RTIT_CTL) by tracking the pre-VMXON state in software?
 >
-> On SMP RISC-V and ARM64 Apple Silicon, arch_irq_work_raise() routes
-> IPI_IRQ_WORK through ipi_mux_send_mask(), which suppresses the hardware
-> IPI when the software pending bit is already set in per-CPU RAM:
+> On CPUs without PT-in-VMX support, this adds an extra MSR read on every
+> pt_config_stop() call while VMX is active, even though the kernel controls
+> TraceEn.
+>
+> Since pt->vmx_on is an int and intel_pt_handle_vmx() runs with local IRQs
+> disabled, intel_pt_handle_vmx(1) could set an intermediate entering state,
+> manually clear TraceEn, and then set the final VMX-on state before
+> x86_virt_cpu_vmxon().
 
 [...]
 
-> When irq_work_queue() raised the IPI before suspend with IRQs disabled,
-> ibit remained set in icpu->bits while the hardware pending IPI was lost.
-> On resume, !(pending & ibit) is false, so ipi_mux_send() is skipped and
-> callers in irq_work_sync() still spin forever.
-
-The observation is correct, but it is not caused by this patch and
-cannot be fixed in it, so I do not plan to change this patch.
+That would work, but I would prefer to keep the RDMSR, because it is
+easier to see that it is correct, and it only affects Broadwell, in a
+case that does not really matter.
 
 AI Overview:
 
-ipi-mux keeps its own pending bit in memory for each virtual IPI, and
-sends the hardware IPI only when that bit goes from 0 to 1.  If the
-hardware IPI is lost across suspend, the bit stays set, so re-raising
-does nothing.  Without this patch nothing re-raises at all, so ipi-mux
-platforms are no worse off.  They just do not benefit.
+No bug is reported here.  The question is only whether to read the MSR
+or to track the state in software.
 
-Two things limit the importance:
+The RDMSR is executed only when all of these are true:
 
- - Only RISC-V is affected.  Apple Silicon, the other ipi-mux user,
-   cannot reach syscore suspend.
+ - the CPU does not support Intel PT in VMX operation
+   (IA32_VMX_MISC[14] = 0), such as Broadwell
+ - VMX is on, or about to be turned on
+ - an Intel PT event is being stopped
 
- - The irq_work is delayed, not stuck forever.  Any other IPI sent to
-   that CPU, for example a reschedule IPI once the other CPUs are back
-   online, runs it too.  It stays stuck only if no other IPI ever
-   arrives, for example with only one CPU online.
+In that state Intel PT cannot produce any trace anyway.  The WRMSR that
+a stop normally does is skipped, so the stop is cheaper than a normal
+one even with the RDMSR.
 
-The place to fix it is ipi-mux: re-send the hardware IPI on resume if a
-virtual IPI is still pending.  That would be a separate patch, and it
-needs testing on RISC-V.
-
-AI Analysis:
-
-Mechanism:
-
-  irq_work_resend()
-    arch_irq_work_raise()
-      send_ipi_single(smp_processor_id(), IPI_IRQ_WORK)
-        __ipi_send_mask()
-          ipi_mux_send_mask()
-            pending = atomic_fetch_or_release(ibit, &icpu->bits);
-            if (!(pending & ibit) && (atomic_read(&icpu->enable) & ibit))
-                    ipi_mux_send(cpu);
-
-  The bit is still set from the original raise, so the parent IPI is
-  not sent.
-
-Not a regression:
-
-  Before the patch, raised_list is non-empty after resume and nothing
-  calls arch_irq_work_raise().  With the patch, it is called and has no
-  effect.  The end state is the same.
-
-Why it is a delay, not a hang:
-
-  ipi_mux_process() handles every enabled pending bit, not only the one
-  that caused the parent IPI:
-
-            en = atomic_read(&icpu->enable);
-            ipis = atomic_fetch_andnot(en, &icpu->bits) & en;
-            for_each_set_bit(hwirq, &ipis, BITS_PER_TYPE(int))
-                    generic_handle_domain_irq(ipi_mux_domain, hwirq);
-
-  So a parent IPI raised for any other virtual IPI (IPI_RESCHEDULE,
-  IPI_CALL_FUNC, ...) also delivers IPI_IRQ_WORK, and irq_work_run()
-  empties raised_list.  It stays stuck only on an SMP kernel where no
-  other CPU sends that CPU an IPI.  A !SMP RISC-V kernel is not
-  affected: arch_irq_work_has_interrupt() is false there, so the tick
-  processes raised_list.
-
-Apple Silicon (irq-apple-aic) cannot reach syscore suspend:
-
-  - Suspend-to-RAM: the only suspend_set_ops() for arm64 is in the PSCI
-    driver, and the Apple device trees do not use PSCI.  That leaves
-    s2idle, where suspend_enter() calls s2idle_loop() and jumps to
-    Platform_wake before arch_suspend_disable_irqs() and
-    syscore_suspend().
-
-  - Hibernation: every Apple device tree uses
-    enable-method = "spin-table", which has no cpu_die, so
-    op_cpu_disable() returns -EOPNOTSUPP and
-    pm_sleep_disable_secondary_cpus() fails before syscore_suspend().
-
-  - Kexec jump: ARCH_SUPPORTS_KEXEC_JUMP is selected only by x86 and
-    sh.
-
-RISC-V (SBI IPI, CLINT, ACLINT SSWI and IMSIC all use ipi-mux):
-
-  - Hibernation: create_image() takes the snapshot after
-    local_irq_disable() and syscore_suspend().  irq_work queued in that
-    window, for example by a perf event on power:suspend_resume as in
-    the commit message, is in the image with raised_list non-empty and
-    the mux bit set.  The pending hardware IPI is not part of the image,
-    and suspend_save_csrs() / suspend_restore_csrs() do not handle SIP,
-    so after restore the parent IPI is gone.
-
-  - Suspend-to-RAM via SBI SUSP: Linux does not save or restore SIP
-    (see the comment in suspend_save_csrs()) or the IMSIC pending bit.
-    Whether the pending IPI survives depends on firmware and hardware.
-    Firmware behaviour was not checked.
-
-Possible fix, untested:
-
-  A syscore resume callback in kernel/irq/ipi-mux.c:
-
-            if (atomic_read(&icpu->bits) & atomic_read(&icpu->enable))
-                    ipi_mux_send(smp_processor_id());
-
-  That would cover every virtual IPI type, not only irq_work.
-
-
-> [Severity: Medium]
-> Will arch_irq_work_raise() re-inject the self-IPI in LoongArch KVM
-> guests?
->
-> When KVM_FEATURE_IPI is enabled, arch_irq_work_raise() dispatches to
-> pv_send_ipi_single(), which skips the hypercall if info->message is
-> already non-zero:
-
-[...]
-
-> Because info->message retains BIT(ACTION_IRQ_WORK) across suspend after
-> the pending INT_SWI0 interrupt is lost, irq_work_resend() returns early
-> without issuing kvm_hypercall3().  Since arch_irq_work_has_interrupt()
-> is true, irq_work_tick() skips raised_list and irq_work_sync() hangs.
-
-As with ipi-mux above, the observation is correct, but it is not caused
-by this patch and cannot be fixed in it, so I do not plan to change
-this patch.
-
-AI Overview:
-
-The LoongArch paravirt IPI code keeps a per-CPU word of pending IPI
-actions in memory, and makes the hypercall that raises the interrupt
-only if that word was zero.  If the interrupt is lost across suspend,
-the word stays non-zero, so re-raising does nothing.  Without this
-patch nothing re-raises at all, so nothing is made worse.
-
-What matters for the importance:
-
- - It affects only LoongArch KVM guests that use paravirt IPIs.  The
-   certain case is a guest resuming from hibernation, with irq_work
-   queued in the short interrupts-off window before the image was
-   taken.
-
- - It is not really an irq_work problem.  Once the word is stuck, every
-   paravirt IPI to that CPU is dropped, not only the irq_work one, and
-   nothing clears it.  That is more serious than a stuck irq_work.
-
-The place to fix it is the LoongArch paravirt IPI code: raise the
-interrupt again on resume if the word is non-zero.  That would be a
-separate patch, and it needs testing on LoongArch.
+Tracking the state does work.  It needs a third state for vmx_on and an
+extra WRMSR before VMXON, and it is correct only if those steps are
+ordered correctly against NMIs.  The RDMSR version depends on one
+hardware rule instead: if TraceEn is set, VMXON has not happened, so
+the write is allowed.
 
 AI Analysis:
 
-Mechanism:
+Why the RDMSR version is correct:
 
-  irq_work_resend()
-    arch_irq_work_raise()
-      mp_ops.send_ipi_single(smp_processor_id(), ACTION_IRQ_WORK)
-        pv_send_ipi_single()
-            old = atomic_fetch_or(BIT(action), &info->message);
-            if (old)
-                    return;
-            min = cpu_logical_map(cpu);
-            kvm_hypercall3(KVM_HCALL_FUNC_IPI, 1, 0, min);
+  - On these CPUs VMXON clears TraceEn, and TraceEn cannot be set again
+    until VMXOFF, because any WRMSR to IA32_RTIT_CTL causes #GP.  So if
+    the RDMSR returns TraceEn = 1, the CPU is not in VMX operation and
+    the WRMSR is legal.
 
-  The word is cleared only by the handler:
+  - VMXON cannot execute between the RDMSR and the WRMSR.
+    pt_config_stop() runs with interrupts disabled or in an NMI, and
+    VMXON is never executed from an NMI.
 
-  pv_ipi_interrupt()
-            action = atomic_xchg(&info->message, 0);
+  - If the RDMSR returns TraceEn = 0, there is nothing to clear and no
+    write is attempted.
 
-  BIT(ACTION_IRQ_WORK) is still set from the original raise, so the
-  hypercall is skipped.
+  That holds in every window: before VMXON, after VMXON, and between
+  VMXOFF and intel_pt_handle_vmx(0).
 
-Not a regression:
+When the RDMSR is executed:
 
-  Before the patch, raised_list is non-empty after resume and nothing
-  calls arch_irq_work_raise().  With the patch, it is called and has no
-  effect.  The end state is the same.
+            if (!READ_ONCE(pt->vmx_on) ||
+                (rdmsrq(MSR_IA32_RTIT_CTL) & RTIT_CTL_TRACEEN))
+                    wrmsrq(MSR_IA32_RTIT_CTL, ctl);
 
-All paravirt IPIs to that CPU are blocked:
+  pt->vmx_on is only ever set if !pt_pmu.vmx, because
+  intel_pt_handle_vmx() returns early otherwise.  On all other CPUs the
+  first condition is true and the RDMSR is not reached.  While vmx_on
+  is set, pt_config_start() does not write IA32_RTIT_CTL and flags the
+  AUX transaction PERF_AUX_FLAG_PARTIAL, so no trace is produced.
 
-  The test is on the whole word, not on the bit for the action being
-  sent, and pv_send_ipi_mask() does the same:
+The tracking alternative:
 
-            old = atomic_fetch_or(action, &info->message);
-            if (old)
-                    continue;
+  intel_pt_handle_vmx(1)
+    vmx_on = ENTERING     NMI start is skipped, NMI stop still writes
+    WRMSR TraceEn = 0
+    vmx_on = ON           NMI stop skips the write, TraceEn is clear
+  VMXON
 
-  With BIT(ACTION_IRQ_WORK) stuck, ACTION_RESCHEDULE,
-  ACTION_CALL_FUNCTION and ACTION_CLEAR_VECTOR sent to that CPU set
-  their bit and skip the hypercall.  No later paravirt IPI makes the
-  hypercall, so the word is never cleared.  Only ACTION_BOOT_CPU is
-  not affected, because it goes through the native ops.
-
-When irq_work itself hangs:
-
-  arch_irq_work_has_interrupt() on LoongArch is
-
-            IS_ENABLED(CONFIG_SMP) && cpu_opt(LOONGARCH_CPU_CSRIPI)
-
-  and CSRIPI comes from the IOCSR feature register, which the VMM
-  emulates for a guest.  With CSRIPI, irq_work_tick() skips raised_list
-  and irq_work_sync() spins, as described.  Without it, the tick
-  processes raised_list, but paravirt IPIs to that CPU stay blocked.
-
-Reachability:
-
-  - Hibernation: create_image() takes the snapshot after
-    local_irq_disable() and syscore_suspend().  irq_work queued in that
-    window, for example by a perf event on power:suspend_resume as in
-    the commit message, is in the image with BIT(ACTION_IRQ_WORK) set
-    in message.  The pending SWI0 is in CSR.ESTAT, which is not part
-    of the image: save_processor_state() / restore_processor_state()
-    handle CRMD, PRMD, EUEN and ECFG, not ESTAT.  After restore the
-    interrupt is gone and the word is still set.
-
-  - Suspend-to-RAM: loongarch_common_suspend() /
-    loongarch_common_resume() do not save or restore ESTAT either.
-    Whether a guest is offered ACPI S3, and whether the pending SWI0
-    survives it, depends on the VMM.  That was not checked.
-
-  - Kexec jump: ARCH_SUPPORTS_KEXEC_JUMP is selected only by x86 and
-    sh.
-
-  - Native LoongArch IPIs are not affected: loongson_send_ipi_single()
-    always writes LOONGARCH_IOCSR_IPI_SEND, with no software check, so
-    the re-raise works there.
-
-Possible fix, untested:
-
-  On resume, in arch/loongarch/kernel/paravirt.c, raise SWI0 again for
-  the current CPU if its message word is non-zero:
-
-            if (atomic_read(&info->message))
-                    kvm_hypercall3(KVM_HCALL_FUNC_IPI, 1, 0,
-                                   cpu_logical_map(smp_processor_id()));
-
-  That would cover every paravirt IPI action, not only irq_work.
+  This was checked for each window (before the manual clear, after it,
+  between the final store and VMXON, and after VMXON) and no hole was
+  found.  The cost is a third state, an extra WRMSR, and about 10 more
+  lines.  Its correctness depends on that ordering, and on every writer
+  of IA32_RTIT_CTL following it, where the RDMSR version is a one-line
+  check of the hardware state.
 
