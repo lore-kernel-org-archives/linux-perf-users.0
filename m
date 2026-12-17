@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797537355;
-	b=sk1Jr6YCguLSeMdVrrnkShjGjAjFZx1YHiDcDZheJ9rDowUBwksARgOrdvZX2cV9zdM6
-	 Z7utFMZWvlU1MyuemFQ+VYr39uXHp/7DAWfr068yXDQCWHRxRli6UwcJ8jbEovhBf27fO
-	 Kt3WCfSJG8Z2c7shZ5+i05vRtbvOvnGgiYthNRFPSYgRMC3anL+p7E05qXBfOno8N0yjY
-	 P/ufHbMq5NGgyNVZMZyYU/ymgiWMQO5jgMxKMNIN0NXODRp0ojt0sDL9ZTPTBAVhF2l2s
-	 aHrSqPwlsjFANhcJpZxVAfqrun5lLHJf7q37ljhc4IosqX7IvvPJIuvr0QxqMse9O5w==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797538549;
+	b=w5Cb7wT9FDRF+VGJiwXNKHOyC6EPANgE4I0RY1zK20ehnTUPlLC0NunIqihyHLRnnyO1
+	 OE2vKjzuIl963Qj1V6Jil1SgFphA63k9WI1YHx9x02wxhflKgmEfaE170sZnEd3hGCHzV
+	 yEAjhmLTX+mKlz6i89gjHhualRsUsbHphoZiKI8C2DCKFon+gJmiOpF/czZ68jvjZes5Q
+	 w5sOe6mlYIkFfXrG+XrJfo/VCrkWu2O20GXDGLQy+Ma4pQs+8sB0EOOSORziJdhmR51wW
+	 N8METTzEf+tPG7/EK2pKfztj8eSPdtdza2vI5+ZnCYF5vu39pXjT8425oliKC0uWpHA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797537355;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4gog31MshX1Jn4V2TxzrKhp/PBV/etFQqMtEgc8MM+Q=;
-	b=tXvQ25mIynQ6UXF/UOjK8Au+h2ScNTnQelaY+znyoH1DQ0fOVMTTGFkxK24QdQtAeonn
-	 SDPuJvOfFAWqEh56eQQ77bIprPR2RJB+XZmRvCfU84Ifb4+VS081VSISqSGr8wDUjN+JN
-	 2snTU+Uz6O1ReD7OjoPHGBaW/xPdx58eJmxF5CAmLktH1ezHxULaXUS3QeCcenNApKqez
-	 wA0XWVwM+Vrxq8DAaMLgAq8Aq2QvY4a48yq7AR+lufYYpv2SCuoAcgoGJ2tYRixPVuV8R
-	 S3xt40nLc0u94JM6wHlag/5r3RiHOdjwydHKcl/6DtF3GF+y9CajmfqQkFpJjTxI6Uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538549;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=tDw887gEGrGtIo0Er0qjKFS1XqfvkQGvGSVaWPjwOnU=;
+	b=cqF8BfO3YY+RD9RY7wBpJ6f3SkfG9HBmkAuUagoElQcqlwZTxEPCpGlpg2aICK49FBMM
+	 cMFVXDV3Ylu+09u7BFumSVa1hCbfalngdrvGKaBLC98aPPeIdJcfnOz/fVw6LK5G4gzvN
+	 H/QvLXfn/SJuLpWBSMMB3hxgM9RoINVhdgX5N1XOIh5RZwjBqaHDJ9fV55fIxUGdCdOxl
+	 tsLpCtbcw1EtuBUuWoyVSZ92sadhqiAF5a99Nru4QxcbCUDoufp8AJBngPD9YLt8ZcMjw
+	 TbRwqhxD9fY18auETlJQYedO0YtEJC1+Lk5S5ujCHKzhJyTDpy+XXBG9Ir6tonpGlCQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="t8lQ/wOa";
-	arc=fail smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fit3SsCe;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46249606A323;
+	Thu, 17 Dec 2026 20:15:49 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fit3SsCe
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797538549;
+	b=MTYDmHP+f7N5JG9xxmQanVT17bO81id4Ai3fENvzBVJdeyjSA32mwOfU/fvs1TG1pfea
+	 dfVkA5XpjOyCspgHo2H7vA6cdGYmnHLTsSEMwikkFcbFDN2lxmYujJFDFlqwa4tQSzHgP
+	 7jCfcELBWHm0vDgl5tgy8s22nySIf/nKVd/ydowjBMqPjjdijIFgH7qRZ9sowVYl/G0+3
+	 Bs7ciGVqEloLJW1CoBJypkL65a4na+BbIOov6cnEFVU179/0C0Pjof1dPnBBVbil9jTiJ
+	 2QGYdDXGnXHZtk0b0+DLamD7i/wX+mVNSdMqgh1p9w1BvhM6gzUZafUbsrjMQMDJSyg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797538549;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=tDw887gEGrGtIo0Er0qjKFS1XqfvkQGvGSVaWPjwOnU=;
+	b=sCEEma15oKc23AUlcBpwIL5ynPnB73CJn+HjRaGq4d0Fw8qDyyL1gu8DJPbqEewWmveO
+	 Miv6IV2d/MDqBIbT4s7TOM9zkyW5pat1r3bJtLKYmimkW6eAKe/iDPo7/FgWlPyiQVDKP
+	 bWHw0uDd8eaIsnQjmOyWBHFzlq7bgrVeJ+aWZSGbFlkU8BLCGhdNsILuyipJqaenUegWW
+	 80oFaArtMYK/oGjBA89yEjpAxpHi11mFWsFcWYUI2TsHlGhR5u2KihTufZywTgd4qY+mB
+	 0UhjruLEcrrh4GKHM4fVL8chGyw8HG3DVhat114YNQgi5EnxKq0n+HVAhHo2gitK5gw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D677606A329
-	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 19:55:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D677606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t8lQ/wOa
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so9555245e9.0
-        for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 11:55:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797537354; cv=none;
-        d=google.com; s=arc-20260327;
-        b=sYLt3MwdOghT4H3riijNz3UvxjvorSRGkaKcB6tx8nx3WnsXsOq5xVpbd+Ar7IP84+
-         34TWf6WlyUOCeyAXPHk3G/xPg8idNMaLvC4DNmYOEr+6fhOV6vkn30XupcoHNCJUtwWc
-         aIDe2bG2ev8JokmO7MPmPYVKM7rkBAoZ+G6IDNU7C8kNKWUjCXbBvYRTaK1QEM5cj1W4
-         UTGuoSVLWQa2/bJNy3B5sIP2cUkp4FCXPO+273ZHr9I4UJAnLFaumIfPcGFuF3gCv4Yj
-         iG6LSI5LV5/lmdzyA1VOuIMn1RFAzwlRdo0TNOKNRt4vjthgWMLDgPsqV5LEUqvpZuoE
-         ZIzQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=4gog31MshX1Jn4V2TxzrKhp/PBV/etFQqMtEgc8MM+Q=;
-        fh=C6V+j89kYmX6mdgsSUAFsXhZS10KIZftKZcIH1mBvlQ=;
-        b=mDLvHZ3m8uXmgpcYdJEIFyVjGitu32rCncJWV1eFPEyLUH9J5SX6q/AM+1tKMnwgNR
-         UW0OoniEOB7LQ7O2S5lgpVLxtxgthjXacNXfGGBYSza1RE9Wd2gETtOk6qhr/c/4lYcR
-         NgSQlvEg1zwCn05O2OW4SqaCj0GYTi8HfWYa0e8b5JFdPEDoeQ8z7SBDP5uDoTnTVlFU
-         Rgkbqye/71MUqprG2bc3truztL1uEmedyNG6nY76f1ITtH1gsR1ZLQIGVZ3kDr0mpYxp
-         syRya45PGwXylIz1v9b3ZmaDBvv4SX3c4wdJkMdT1P9GqCokQ4B92YB14AcFb8gK9WRu
-         zwxg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797537354; x=1798142154; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4gog31MshX1Jn4V2TxzrKhp/PBV/etFQqMtEgc8MM+Q=;
-        b=t8lQ/wOa6A3uRD1Uq1ef/PDm/e0rLK9TOGmt99DhNLK7EwOZqdfeyesNHi4+P0nKe8
-         1+Bg/zxavthEcg8JT3FpFGXScJCU16I6da44ZX3/uvRq3t/uEX446r3iza1LoPydEfV6
-         gPUuchSRLo7xUbbtH8bv4SpA0h/rGRAKXDme3qBV7Y+XWSZu4EyV6aDeBS3YTl4jBXBY
-         7c7wJPiQWfSxb2yoERbno50VE7Wlbwu2fksEeXEOkn9YJw1x8x7o9q82w4ooaX7gD9j7
-         IFtYih8lxdwmDERYCmE1QzOsmJOBkW/thzc8joIyvRdAAUba5gFaMprAXLDWu4znNbhK
-         I0vQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797537354; x=1798142154;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4gog31MshX1Jn4V2TxzrKhp/PBV/etFQqMtEgc8MM+Q=;
-        b=d+DMYZUYfRVT62S8OFYwL2XSzN7EJHPwAvjzoP8UixGK6i3l4CCWcFSEMQNBJi1Ssp
-         kDOkB5V9/NoOKxklYbP9iHfxwFkVvmbYOdzXvo0ku4BNkOVRXcCJQzlxTu90Af37s5N4
-         lANIlZqXwf4Tku0UT84ZPnw2yVMlQ2sC/1GCi9MuUYDajRfD6RjqzgKoTlRqefo1EA1P
-         95VdeKBrlDScm9v5GqPH7GKCYrEJhUoAHbABXK+AA3guOGbeGqxXxL625Grss2so0CFu
-         goIV0b5Uc0AsL9dggMIedd+DNRR3s5ELkoMDiWO2Km3A6Y+rakklVmKGpoC/MYXeovuO
-         OehQ==
-X-Forwarded-Encrypted: i=1; AL+hErFz9Er1+IktwMedN7RJlZ3JPVfmNKjsks7PvsqIuQ4QO4QeZETI8sa54qaYCrXxTfhTP7Zhl2apkTkXcy+fOIr/@vger.kernel.org
-X-Gm-Message-State: AB4q+uFa2fxK/UJnUFtanqAdBXVhoSbmPHEEut7Pz4MOJTChOZgEJr7V
-	PrQfXRx8uuQZinHRBJ02Z21cX//wcMZUgJ3I5p1prTIr94wxt0lES26DRZz3RMWyrWwfIK2NWBt
-	HkN3p5IZGzPm2qiBwK9AZH1ohjOztSnY=
-X-Gm-Gg: AZFdTZfF5L7EmpxRzXX25TFwoQnwwcn58jmsLcP113kbf7RPiUegMKCDIlE01VbccVa
-	1uptjNcLEObkZfw67PKSNgnEDjPES3MNrGEEfxLMqX3reDdUN5KdeaFw2jRCucMDUJtaMKaLPxJ
-	OtuZQgqEUJpJrxxH9O31FO3JhXd44czKuFccxKUIs/f9k3v1uJRonG5FeVQX6xVCwsZ1bVdx64X
-	uOeketiHA0mqU5Vo0+7Z43gpnIkSkQBNYsseE7kbYjQmnKorctXCapSzQ1O2SOpiY4wiFCXH1DJ
-	ZP7s+cboy6ACJBh6JHeao7U8QewpLgFEs/1zeS55f8KcPJa15gjoXOErMHvhWF8lGa6FRqSlAzy
-	3EZ59w36BA1TMwuyocszQJxvaM/spPqICy9tQ8B9lrH06WOpdmWdL9PpRjAqbQkZPa7pUqt6B/n
-	C2GX8ObOLhe54I8eSKNLiNcRTIitsNQFjCKN62sGE=
-X-Received: by 2002:a05:600c:384f:b0:4bb:6814:7391 with SMTP id
- 5b1f17b1804b1-4bd9e116e16mr54811875e9.25.1797537353657; Thu, 17 Dec 2026
- 11:55:53 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7D78F1F000D9;
+	Thu, 17 Dec 2026 20:15:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797538548;
+	bh=tDw887gEGrGtIo0Er0qjKFS1XqfvkQGvGSVaWPjwOnU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Fit3SsCe5ESHmOSv2+lTfNmU+0gIdqbzblyfymL03mnjMYHHxvMKBgQXevSi7x4iG
+	 ZKSmcZVcufKrbtaMQJ5K3Ba4MXlPFqWXXPS92f55Thly2Yg41U2jj8nv71wSs98in3
+	 zvD2iEsMCCO8awlKGzWQZIyOesoe/tyY6xhoTa+kCH9bdyOH/ufmLQtdCwS5DeVYvN
+	 hXfZaJ6Y0cJI2zdA6DxUs370FHEHJVJMZRv2kBmOpujuE1b9tRym3mj0wKMyU6iX9j
+	 hYiNbLTc6gcqiJjzcEaLLmDHNXrj7Xqasqt0tJzUqjaxwbSN/XRHYlYlrtYgr4e5Xf
+	 jPIUqDGumaW2Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0A3024127C;
+	Thu, 17 Dec 2026 20:15:48 +0000 (UTC)
+From: Jacob Lefkowitz via B4 Relay <devnull+jlefkowi.akamai.com@kernel.org>
+Subject: [PATCH 0/3] perf jevents: Add Zen 4/5 DF PCIe & CXL BW metrics
+Date: Thu, 17 Dec 2026 20:15:31 +0000
+Message-Id: <20261217-b4-pcie-and-cxl-metrics-v1-0-8de65fab1d20@akamai.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -105,86 +83,82 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215221644.79-1-ndokutovich@gmail.com>
-In-Reply-To: <20261215221644.79-1-ndokutovich@gmail.com>
-From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Date: Thu, 17 Dec 2026 11:55:42 -0800
-X-Gm-Features: Aa3M54r5yBS3X85RRJkf6I-0-2Zw0IwQIYHxfaIed3v0QX8A-VIEb789nvpN9ks
-Message-ID: <CAEf4BzZ+Nf-p_5rJnU0zTFh6WwpWao-yG9pghiHE5yVX=2NfHw@mail.gmail.com>
-Subject: Re: [PATCH] uprobes: Fix 32-bit offset truncation in find_active_uprobe_speculative()
-To: Nikolai Dokutovich <ndokutovich@gmail.com>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Andrii Nakryiko <andrii@kernel.org>, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MTQrCMBBA4auUWXfAiZr+XKW4iJPRDrRpSEQKI
+ Xc3uPwW7xXIklQyzF2BJF/NeoQG6jvg1YW3oPpmMBdjiWjC5w0jq6ALHvnccJdPUs7oRhrNndh
+ fBwutjkleev7Py6PWH1X5vURpAAAA
+X-Change-ID: 20261119-b4-pcie-and-cxl-metrics-a818251cd376
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, 
+ James Clark <james.clark@linaro.org>
+Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ mpelland@akamai.com, bchaney@akamai.com, jacoblefk@gmail.com, 
+ Jacob Lefkowitz <jlefkowi@akamai.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1491;
+ i=jlefkowi@akamai.com; h=from:subject:message-id;
+ bh=bdPldvibRaTaECdY1rB0U+RZ7FTqOAA/o1DTCumea6E=;
+ b=owEBbQKS/ZANAwAKAdLKfgzjwTS1AcsmYgBrJELxLu1nCDYWd6pQeSwwibdz35G/OLjBsbUTX
+ 5lNVVLMpSSJAjMEAAEKAB0WIQQKFmVpIhg7hFI7scTSyn4M48E0tQUCayRC8QAKCRDSyn4M48E0
+ tQAkD/9QBtwDMCqKKeYfsNBG4tvE6WbyWo+6wOV1cobgE533nevNcMJ8sxWu4sAUq655mevR7UC
+ dhlFySUaDzU1z4+vmkjT+zLGbswZ5iXLDGjqd3o4gbpsBDW0Vao+BveaRBE7NIgKlFqNq9oxYv7
+ KiIXUTkswMa0rxtO5O9a7QtBA4m6WEFDysQiuNkKHr2hua+V614UkmrY/grZDIOlS0ocVBmhUGn
+ H8VY9HRebIO9pvQLQ7yKeiv2PW/zqJCK2vWja+Be9IO3sXVppvRdnop1R0djuovvL/fid5xCNyy
+ 6k/hJ+skVwN6f1E8pFiqoIWyORZUSH2a7xQIjUg/hfhlDT4pJDuQmLvLB9Kyyx5BfAY2o2SbYt9
+ XrDOKqGpUpwc6ytqDBx7LLukr/SrEfgOGFxKyrV+IvMofnBRbGsDIYCG9P0v4AxQxB49Gyb08cT
+ 1I23qzgqyDp4oJkfjqxWbzJZ/VVRsN4tCUoLrHKYQ/x9zKZVd0u5CuFN4bocGRMKJ0nnmJd5ORm
+ 0XgaL2nkWXSJwS8cE8q/T2QEPJfp59fLpp4T9XUxYtm/NtcGBbmOHVvb/fyrrVp3lfabiIJuv7m
+ DlEExYQAhUKlP7ymp/Fbvb3LFP6pyPBbmhA0T0wTekg0FRXlYpc3uk1i9CqHdV7sewZL1+G+JTJ
+ hDtRw5S0qVRi/ZQ==
+X-Developer-Key: i=jlefkowi@akamai.com; a=openpgp;
+ fpr=0A16656922183B84523BB1C4D2CA7E0CE3C134B5
+X-Endpoint-Received: by B4 Relay for jlefkowi@akamai.com/default with
+ auth_id=1357
+X-Original-From: Jacob Lefkowitz <jlefkowi@akamai.com>
+Reply-To: jlefkowi@akamai.com
 
-On Tue, Dec 15, 2026 at 2:16=E2=80=AFPM Nikolai Dokutovich
-<ndokutovich@gmail.com> wrote:
->
-> find_active_uprobe_speculative() computes the probed file offset as:
->
->     offset =3D (loff_t)(vma_start_pgoff(vma) << PAGE_SHIFT) +
->              (bp_vaddr - vma->vm_start);
->
-> The shift is performed in unsigned long before the cast to loff_t.  On
-> 32-bit kernels pgoff_t is 32 bits, so mapping offsets at or above 4 GiB
-> lose their upper bits.  The speculative lookup then searches for a uprobe
-> at the truncated offset: if a uprobe exists there in the same inode,
-> handle_swbp() treats the trap as a hit for that uprobe, runs the wrong
-> consumer, and emulates or single-steps the wrong saved instruction from
-> uprobe->arch instead of delivering SIGTRAP (or handling a real high-offse=
-t
-> uprobe).  If no uprobe exists at the truncated offset, a real high-offset
-> uprobe misses the speculative path and falls back to mmap_read_lock().
->
-> Use vaddr_to_offset(), which casts the page offset to loff_t before
-> shifting and matches find_active_uprobe_rcu().
->
-> Reproduced on a 32-bit i386 kernel with CONFIG_UPROBE_EVENTS=3Dy: a uprob=
-e
-> is registered at file offset 0 (on a nop instruction), the file is mapped
-> at offset 0 and at 4 GiB, and an int3 is executed in the 4 GiB mapping.
-> Before the fix the offset-0 trace event fires and the int3 is skipped
-> (child exits 42); after the fix no event fires and the child is killed by
-> SIGTRAP.
->
-> Fixes: e0925f2dc4de ("uprobes: add speculative lockless VMA-to-inode-to-u=
-probe resolution")
-> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
-> Cc: stable@vger.kernel.org
-> ---
->  kernel/events/uprobes.c | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
->
+Adds Data Fabric based bandwidth metrics for Amd Zen 4 and Zen 5 to
+amd_metrics.py as well as the required CXL events to data-fabric.json on
+Zen 5 processors.
 
-LGTM, I assume it will go through Ingo's tree?
+This patch series is split up into three patches:
 
-Acked-by: Andrii Nakryiko <andrii@kernel.org>
+1. perf jevents: add Zen 4/5 PCIe DMA bandwidth metrics
+- reads are device reads from host memory
+- writes are device writes into host memory
+- each direction is reported in total
+- only Zen 4 splits the local and remote reads as Zen 5 has combined
+  local_or_remote events, which are used to help reduce multiplexing
+
+2. perf jevents: add Zen 5 data fabric CXL bandwidth events
+- adds local_or_remote (combined) read|write data bandwidth events for
+  CXL link 0-3, corresponding to Coherent Station CS12-15
+
+3. perf jevents: add Zen 5 CXL metrics
+- adds cxl link read total, write total, and total bandwidth across all
+  four links to Zen 5 processors
+
+Signed-off-by: Jacob Lefkowitz <jlefkowi@akamai.com>
+---
+Jacob Lefkowitz (3):
+      perf jevents: add Zen 4/5 PCIe DMA BW metrics
+      perf jevents: add Zen 5 data fabric CXL BW events
+      perf jevents: add Zen 5 CXL BW metrics
+
+ tools/perf/pmu-events/amd_metrics.py               | 157 +++++++++++++++++++++
+ .../pmu-events/arch/x86/amdzen5/data-fabric.json   |  64 +++++++++
+ 2 files changed, 221 insertions(+)
+---
+base-commit: b7ff10b9ddec8da75304c40fe4abf1ee4f9f0a43
+change-id: 20261119-b4-pcie-and-cxl-metrics-a818251cd376
+
+Best regards,
+-- 
+Jacob Lefkowitz <jlefkowi@akamai.com>
 
 
-> diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
-> index 747c680b1f6e..5c089c3fc660 100644
-> --- a/kernel/events/uprobes.c
-> +++ b/kernel/events/uprobes.c
-> @@ -2484,8 +2484,7 @@ static struct uprobe *find_active_uprobe_speculativ=
-e(unsigned long bp_vaddr)
->         if (!vm_file)
->                 return NULL;
->
-> -       offset =3D (loff_t)(vma_start_pgoff(vma) << PAGE_SHIFT) +
-> -               (bp_vaddr - vma->vm_start);
-> +       offset =3D vaddr_to_offset(vma, bp_vaddr);
->         uprobe =3D find_uprobe_rcu(vm_file->f_inode, offset);
->         if (!uprobe)
->                 return NULL;
-> --
-> 2.43.0
->
->
