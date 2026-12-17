@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797550312;
-	b=vWoM3z1NMZYVVEBtDcDYem8jnDbVO4vDZfedNsL8U6uLuXj2/dwl4FUyqnPJ0pRDzDv7
-	 PUG4VfEMRXmAYgS6/G5yJZHDFMKoXdgH6TqWP7gXyBLh6+NMvv6lKm66Gw9wdzMBlO36r
-	 DM1Nx7QNyd1+yg9e08SlSM9A5qS+/MsdVgcyjXCmWqbdHM/z/bXA6F7l8XSUikoIiV2ru
-	 ZPV/oBjAhsP8gn+De9wmu1pTjO2nhkdmQIQrG/vqgVpIqi1bVhmWwrls94hiJQJkd5PMt
-	 T5clg9Fs+2Fc3PIv0HfMyAzpy/aSV5yyVGDaOAoTImDa23mGGQnXpBOE07PPUKhFrjQ==
+	t=1797550333;
+	b=mI1MOwkjvbCxikkmKpSBId8U//VA+6Jivux2UJveqV7uXL09SeuEgzRgGCNr1KdeHdRR
+	 gk7N2VMxDWG+ppNS2amhChzsEe/ZsJ0xRANy+TTWmeJG08WbJpRKB35lswIaarfwrUjrt
+	 D9O66cpUrZnly/SDqqahQi3hbN/LJoCu0q2M0FtOcXSRz+LbfkyoKm3XG1QkGWAIISYsJ
+	 +PMhfv3rH7nYlAJ3ikHBANBmV7ToYYtb9oWvr2a8oTDYEk8ysazrAa8D0Y48qLHtltbZc
+	 iJtJLdRDoCbq2gH8RBundp/NkShj1+SUbKRppH+xFY3J9jdTt0kKVZpnu55gtwjCr9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797550312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797550333;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=DxmE8aXGMf0nIIsEzPG9VoXhoOAKpZtepVjRVT9L1FY=;
-	b=nNze1dvGwmu3xKI6FSAj1bAstGghj0+DjCaAIPMfKHe5UP1vuv8r0PHZqTmEHNDWFuXO
-	 5mf0/zjP8imvur1vqLXHUubJxgs+eGzgYqLTqg79ecfMSS2oLUdFtfSq5WwDcXnuoK3UR
-	 eEinWERHmCUeamIPRLZIKNUOeZhp7Toq5tg4RVchnn04jm678y3wdMy8DEKaUV0TRG6BA
-	 CcZjkar34JK4XwTGd1rJ10D2FNAfS6xcxFht5uxV2+ISKdjQkF/AXabAp0+jpYMVVLPLO
-	 3sAr+0m7bYMZ1yPMd71E65Dm5qabORZCF7gBow0QHJrijLyAJipzm7Jh2ls6KYWvthw==
+	bh=gTztmyYkIpbAXjVRV5INjKgJv09YEGAlTcTxsjoAiA4=;
+	b=txy+jYw+X5K9Ye1oSaVYmqmlDKX0V1Qaf1lhE72+UeOgMN3cSuj2woENceKRCcTY7Ti9
+	 SQ16sF5+RWJlIeHcV6VOAE+31kDbjs7ea61f53bwIKpTtF/4BylC3mFEUnjN4TXXmPRBq
+	 BWx3UwZTosASLkp1nxBEghialgs8QITjBsinapNeEY0vYeGR96vJ6QXRDBReIl2RI1eZp
+	 q4RtGOBEiP/xWofOShg7szmEVvLwCEmalZML+4+03/L1RRxj/EskhkxogPAHc/o6vaajX
+	 pzuZuLZ0UPF6h6UOAizFOzZHs4SfjfC44CL662uKparI91fMUHNmVrg39BbTDgu6Yhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XjR+l082;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jj3F0tC7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91403606A31D
-	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 23:31:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F3F7606A337
+	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 23:32:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XjR+l082
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29EC81F000DD;
-	Thu, 17 Dec 2026 23:31:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jj3F0tC7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B42FB1F000DA;
+	Thu, 17 Dec 2026 23:32:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797550312;
-	bh=DxmE8aXGMf0nIIsEzPG9VoXhoOAKpZtepVjRVT9L1FY=;
+	s=k20260515; t=1797550332;
+	bh=gTztmyYkIpbAXjVRV5INjKgJv09YEGAlTcTxsjoAiA4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XjR+l082f9gOho8dleKU5cypjcMXoxGDO4vjYcImPZW1nfGZRIuYNflzmieat1+cP
-	 oot7w06Lac9XUf10d9dUAjTyFxERNBg4O1kI68upSImI+HBZQ8zCVvRzHenx58usjh
-	 6ru81zSIHhRJ45Ns1jyt9h7ytteAS43pgTzi9cfBuWxtEnWl11Yafwou4kqM3xCmo+
-	 Ad1M1ww31trGi7cC2dM22IpU5uIcHOSFMCod1xPD29Jj/PWHaiI1iYUwpX0be4hTk2
-	 DwwgIgwkZTIclC5oUGs05ZaOJH9A1fR2p+KFFQ/IO9KlnuONIsSxqw2aymKcEn8c98
-	 TpIFQI8JjCVZg==
-Message-ID: <sashiko-outbox-276387@kernel.org>
+	b=Jj3F0tC7IdsFfl6RKdAKxThjWeLJdUAEw6dp6ah/4kvDswWKm7ocYg0IGLLXFB1yt
+	 RtsWg6p4u9CPTbulIYxGP+1MhX0guliTj3qRaoX3f5mrlXHzfyIHJMoRuoTEbuPZaK
+	 si+TqmuCh5tvcW9ZtRUpFQDIxFUNDhsaHPW4c8e7WuXNwsChGOame34CEUxazpJkFK
+	 AIe+kCwx4roIiHMzRuadEQWXaXhLrDO8LBJzvEy7Dk4dHZZ8yJt7LpMGlyCNOGjjMN
+	 DyynUR0ifuw0QHuPB7h15OoDbRgCbD9N7hmU6dh7THkh0bA2s2raxJvtUlKj/8POhY
+	 ImATX5MF4JFng==
+Message-ID: <sashiko-outbox-276388@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 12/19] perf dso: Do not mark permanent error on
- EMFILE
+Subject: Re: [PATCH v8 19/19] perf test: Add lazy symbol DSO data cache test
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Namhyung Kim" <namhyung@kernel.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261217231703.1736290-13-namhyung@kernel.org>
+In-Reply-To: <20261217231703.1736290-20-namhyung@kernel.org>
 References: <20261217231703.1736290-1-namhyung@kernel.org>
- <20261217231703.1736290-13-namhyung@kernel.org>
+ <20261217231703.1736290-20-namhyung@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,60 +60,60 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 23:31:51 +0000
+Date: Thu, 17 Dec 2026 23:32:12 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] perf dso: struct dso_data_entry doc misstates lock for
-  emfile_retries
+- [Low] perf test: dso__named_symbols() short-circuits in
+  test__symbol_lazy_cache()
 --
 
-commit 6d8645df42b7f7d6cfd5680120fcd5bd328b03ec
+commit b1a15193701e2bf444bdada25d89a95a41beaa73
 Author: Namhyung Kim <namhyung@kernel.org>
 
-perf dso: Do not mark permanent error on EMFILE
+perf test: Add lazy symbol DSO data cache test
 
-This commit avoids marking DSO data status as a permanent error on -EMFILE
-in try_to_open_dso(), bounding consecutive retries per entry via
-emfile_retries.
+This commit adds test__symbol_lazy_cache() to verify that lazy symbol
+loading caches the symtab_type fd, reopens it after dso__data_close(),
+serves cached pages after truncating the backing file, and keeps the fd
+open across dso__named_symbols().
 
-> diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-> index 261ebecb1136d..2c75698ebd8d0 100644
-> --- a/tools/perf/util/dso.c
-> +++ b/tools/perf/util/dso.c
-> @@ -523,12 +523,15 @@ void dso__set_module_info(struct dso *dso, struct k=
-mod_path *m,
->  	dso__set_short_name(dso, strdup(m->name), true);
->  }
-> =20
-> +#define DSO_DATA_EMFILE_MAX_RETRIES	3
-> +
->  /**
->   * struct dso_data_entry - Per-binary-type file descriptor and data cach=
-e state
->   * @node: List node linking this entry into &struct dso_data.entries
->   * @cache: RB-tree root of cached data blocks (&struct dso_cache) for @t=
-ype
->   * @type: Binary type of the backing file (e.g., executable, debuginfo, =
-symtab)
->   * @fd: Open file descriptor for @type, or -1 if closed
-> + * @emfile_retries: Consecutive -EMFILE open retry count for @type
->   * @file_size: Cached size in bytes of the backing file for @type, or 0 =
-if unset
->   *
->   * Protected by &struct dso_data.lock.
+> diff --git a/tools/perf/tests/symbol-lazy.c b/tools/perf/tests/symbol-laz=
+y.c
+> index f0671cfce3695..81bcd85b8dc87 100644
+> --- a/tools/perf/tests/symbol-lazy.c
+> +++ b/tools/perf/tests/symbol-lazy.c
+> @@ -742,6 +742,112 @@ static int test__symbol_lazy_bulk_read(struct test_=
+suite *test __maybe_unused,
+
+[ ... ]
+
+> +static int test__symbol_lazy_cache(struct test_suite *test __maybe_unuse=
+d,
+> +				   int subtest __maybe_unused)
+> +{
+> +	static const size_t len[] =3D { 10, 20, 30 };
+
+[ ... ]
+
+> +	dso__named_symbols(f.dso);
+> +	if (!dso__data_is_open(f.dso, type)) {
+> +		pr_debug("symtab fd should remain open after dso__named_symbols\n");
+> +		goto out_exit;
+> +	}
 
 [Severity: Low]
-Is the locking comment for struct dso_data_entry accurate for
-emfile_retries?
+Does dso__named_symbols() actually exercise lazy name loading here?
 
-The kernel-doc states that the struct is protected by struct
-dso_data.lock, but try_to_open_dso() reads and updates
-entry->emfile_retries under dso__data_open_lock without holding
-dso__data(dso)->lock.  It may be worth clarifying that fd and
-emfile_retries are protected by dso__data_open_lock while node, cache,
-and file_size are protected by struct dso_data.lock.
+All three symbols in len[] are already resolved by earlier
+dso__find_symbol_nocache() calls, so dso__load_symbol_names() finds no
+pending lazy symbols and returns early.  A regression in that loading
+path that closes the fd or drops cached pages would go undetected.
+
+Adding a fourth symbol to len[] that stays unresolved until
+dso__named_symbols() runs, and checking that it resolves, would cover
+the loading path.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217231703.1736=
-290-1-namhyung@kernel.org?part=3D12
+290-1-namhyung@kernel.org?part=3D19
