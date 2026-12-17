@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524869;
-	b=cPkkRBSxmwt4MCuX8n7OlyOfxeDDcS9dNybYy/nZ2KwUi/ZD68CPtKt2+W+9dfRGYXnh
-	 SvE478V3+s4JPnjloSGsiKWC4szmSXeFB+0VGMbjeKVg2KwuR8Qus9oEDhJK5DkOqh0c4
-	 AwCQ8iqZO7nyIZWhmcXSVKJHkiXNMVWkgE2HtqgGHZHGOfjfvZTb+sGMs5WVDocalzzV4
-	 W42eN9hRfjvmArxNdS+l5YRJFMbGFu2Hj8K0YSOsEYLCq+qe3ntm8aixtm5zKnyE7kxeg
-	 xmZEZmxqI4AHbNYnvTAyJFgrK1CqmdGgI32RCXVz6eomMMMlHiC6j2IaHkVsH2PINvA==
+	t=1797524905;
+	b=Mx39deHK69JRxiXY9RdG3G8Neup7/G3BRYT2r6Y4npsSjBZTYzi4HCCdh5nwe4wKryct
+	 3umGmJ6bWz6GMWgyWlQhrKbN8lh2awBtWCsDE1+uc38fTxlxC2gH9YgCn10Tdlbg/cgus
+	 7JxVpAD8iZc2H4hqgujkufnxm1DUzfFBhzCK7D0Yx1GPxWbPu/Oet8kjv3lfxIgvBIS2u
+	 P+8duxei/6+Q3UNANuK3GCI84kG3HqUaVkEdOVmIynTI5i4h4q217Mfhfc1CVo0StxHsj
+	 cvfJFKWTS68enkJhSGnc2IGryBiE19cWHCSajr37Tpe+UEdAmXHUWIZUKxGtfJyZMjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524869;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=codg/TGx/wef4fBFGxYKdvJuev5TCz3VSoPDPwii+ec=;
-	b=LemLUaszLM6duV4nfaE2746NkdO82rIIP7hRSjwaTakldZPmu0+Cv8+l2Pb3qlCjllie
-	 5x+gHXMzIboMUqOptIILbP1IgfaoUMpjq405auNGPXTo6bg8A3jmABibmuXY57ErKamZj
-	 rFDQJyt+Lrudxw2cA1USOdN5/S1Xa90RnTEgEKsU0cj+FJOCc8K5nsXeXa+Q5P9xxHzKj
-	 k4841ylWTXuZmgQ8lpBEApfy3Gw8W04ZXZ4Fk4LbXeky6Tt3HufOUZog+xIevgBvL8H6h
-	 PPWqKingozg1MqwSxcQ9NLqTt9DanV1h9h+Rgrd+k2Kn6UY/pkcafFv45Nbq9DJZ24g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524905;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=mejEIVbL4yLPZOCYtEMGX4GDmujr2GFzds0qwIVZ19Y=;
+	b=dBIwlOrkF+DhYnUlJnnoCwLGAIXkPEOyNDy/s/fZJw5EBz2WvTmZGF2xCDzeMqAz2lQu
+	 bz/hFHdTe3Zbx7HIzOXoXQn4rXyPLKCoC5eUZsJQ0vhoVMupgXwczFtX4F3lnSvZ0U7Dt
+	 /JDGdrdwgnBU3wDVAT/Gfk+pEf9ipAI95XBRs9BN23DAITLDx9H/38WQi1/5LRq9Yv7T+
+	 gj4qCbEVKbaI+jjwGcwL0ocbIWUl0ti+MJBb8f1bKhQp6ZtV8n3QPs4bZqifGj2WD21vk
+	 QDTK+qneFFGH6yYIXkPIHfWpf/Zj2Uu841EU0lJRDXI4rC92FwEUrd0i5IjLoVGE+Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZujIhCW6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZPvqoyU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09353606A31D
-	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 16:27:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D626E606A31D;
+	Thu, 17 Dec 2026 16:28:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZujIhCW6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63E0B1F000D9;
-	Thu, 17 Dec 2026 16:27:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZPvqoyU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D8E21F000D9;
+	Thu, 17 Dec 2026 16:28:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797524868;
-	bh=codg/TGx/wef4fBFGxYKdvJuev5TCz3VSoPDPwii+ec=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=ZujIhCW6nh3nwJ5LqOJXxG9GUpe5WRdNarwhUhET0VGEuzDV6wwRWh30mxOL9WQDG
-	 fB6rU1J+keUldNIDFQ3QLiYvLPeaQENtfLKx7IjHBy/sxbJTjbU2y1SdeImDwz9Tdx
-	 hx/bM2ghqBlXuRCpVsZxQEgKkCnxm28QeFfZwdpObdULG+OrmN8J7NNtIVlcq9iaja
-	 o8+hO0+6f5RlIovMn8MN3eqnJxTOEIRmhiT5mM05rweqXYJiHtUNhfiNJppzJg6lhz
-	 QlB8x1eR9reGLRRub1R6slnN5SU44t74tB9MtF3pywFl5+iWHXBKoH8iM7QCYaDk6r
-	 43hwFVUtu8tgQ==
+	s=k20260515; t=1797524905;
+	bh=mejEIVbL4yLPZOCYtEMGX4GDmujr2GFzds0qwIVZ19Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PZPvqoyUKDWCMzWmSCtXSI2m/yHn4LmJGEffqbw9QJPVgHz1tjuHMMesOu5NHtPFM
+	 EobRQsntfCrw/0f/RE+FTEQa6+0+qhTPxgFJ4AWqtTug7Q0T3Imr85O4vrEQz8bL1S
+	 /zn4ZfoX7HKoEG9PUx4UvWOpgcQNxJgRN3IUcJhANzUqJUIPvkSwvsd4JQ6zeeh0hl
+	 AkzO2q1egSRly2IkmCfcvGBgRDddDsFA/AdToY/uBHCHooLJ+gvb+fEG8mOi3TUODU
+	 9eWvcv/vt010p9WfZIoPowdOJ+rKb3yj54hEyfHsU40VI8debIu+MipArH6fWCGjNi
+	 nBRGsaxwT2n2Q==
+Date: Thu, 17 Dec 2026 08:28:23 -0800
 From: Namhyung Kim <namhyung@kernel.org>
-To: linux-perf-users@vger.kernel.org, 
- Arnaldo Carvalho de Melo <acme@kernel.org>
-Cc: Ingo Molnar <mingo@kernel.org>, James Clark <james.clark@linaro.org>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- Clark Williams <williams@redhat.com>, Leo Yan <leo.yan@linux.dev>, 
- Thomas Richter <tmricht@linux.ibm.com>, Thomas Gleixner <tglx@kernel.org>
-In-Reply-To: <20261216014655.26066-1-acme@kernel.org>
-References: <20261216014655.26066-1-acme@kernel.org>
-Subject: Re: [PATCH v4 0/6] perf annotate: Data type resolution fixes
-Message-Id: <179752486801.1627322.7487632191695873207.b4-ty@b4>
-Date: Thu, 17 Dec 2026 08:27:48 -0800
+To: Ian Rogers <irogers@google.com>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>, LKML <linux-kernel@vger.kernel.org>,
+	linux-perf-users@vger.kernel.org,
+	Alireza Haghdoost <haghdoost@uber.com>
+Subject: Re: [PATCH v7 00/29] perf dso: Per-binary-type DSO data cache for
+ lazy symbols
+Message-ID: <ayQNpw8gkjS0cEOF@google.com>
+References: <20261216210357.1287996-1-namhyung@kernel.org>
+ <ayM7pgYnAnQ1eLXT@google.com>
+ <CAP-5=fU17B7=ZZX4TDqFR1yVdpZcD1DtAzCqJVeFovdXaRfhxA@mail.gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -62,25 +66,49 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAP-5=fU17B7=ZZX4TDqFR1yVdpZcD1DtAzCqJVeFovdXaRfhxA@mail.gmail.com>
 
-On Tue, 15 Dec 2026 22:46:49 -0300, Arnaldo Carvalho de Melo wrote:
-> A set of fixes for the annotation codebase:
+On Wed, Dec 16, 2026 at 09:02:56PM -0800, Ian Rogers wrote:
+> On Wed, Dec 16, 2026 at 5:32 PM Namhyung Kim <namhyung@kernel.org> wrote:
+> >
+> > On Wed, Dec 16, 2026 at 01:03:28PM -0800, Namhyung Kim wrote:
+> > > Hello,
+> > >
+> > > The DSO data cache currently keeps a single file descriptor, page cache,
+> > > file size, and error state per DSO, assuming all reads target the same
+> > > binary type.  In practice, a DSO may need cached access to more than one
+> > > backing file -- for example, the runtime binary for annotation or trace
+> > > decoding alongside a separate debuginfo/symtab file for lazy symbol name
+> > > loading.
+> > >
+> > > To avoid interfering with the cached runtime binary, lazy symbol loading
+> > > previously reopened, read, and closed the symbol table file on every
+> > > lookup.
+> > >
+> > > This series generalizes the DSO data cache to track independent state
+> > > per binary type and switches lazy symbol loading to use it:
+> > >
+> > > 1. Lockless type lookup and lighter cache locking (patches 1-4):
+> > >    Make binary-type lookups lockless once resolved, switch DSO data
+> > >    locking to a reader-writer lock to reduce contention, and include
+> > >    related prep fixes.
+> > >
+> > > 2. Data cache state encapsulation (patches 5-10):
+> > >    Hide DSO data status, size, and open state behind helper interfaces
+> > >    so callers do not reach into internal fields directly.
+> >
+> > Ok, I think it's ok to merge up to this point.  Will address other
+> > issues in v8.  Please tell me if you have concerns.
 > 
-> - 1/6: split three-operand x86 instructions on their last operand, so a
->   memory source is not taken as the destination (gated on x86 AT&T
->   syntax; transcript in the log).
+> Sgtm. Other than nits, for 1 to 10:
 > 
-> - 2/6: add the x86 operand parser tests, vmlinux three-operand shapes
->   first (pre-fix failure quoted as history in the log).
-> 
-> [...]
+> Reviewed-by: Ian Rogers <irogers@google.com>
 
-Applied to perf-tools-next, thanks!
+Applied 10 patches to perf-tools-next, thanks!
 
 Best regards
 Namhyung
-
 
