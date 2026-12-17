@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797479424;
-	b=0lNVD+KDrNjM4dLD79jQjb01OryxC81VFedIFVbd1q1HWURyI3s0ZrybF9p+9MqU1MLd
-	 zvl297xGeTmq7O2AGhP4f/A8svAj3xGgJZKc4nfdcuas83k9L/skF+Db2MW9swg7S+BIR
-	 3eHygV2ZBu2hskKxkpS1D24hydhRBtymIgm/bjtxM54ZAB1Ur1yRbVbUHcuI41rUbXA41
-	 1DSmvbKW4ZSJCpMG+fFKUCKkfG3r4llUe2bQNMRXQ0syb3SMmKjAFymhRTYexnlqAO8ui
-	 bTZEt8FCxWzGCnC+ZkSRRTVbYv8kKkzDCh96tAbHfua841So3CCKhCexj1DxvsoxgGg==
+	b=N2KCg7gAw6i23Pkuq86MdXlcL8GOz9JvfR4IrE8T1no+fsAr+KCOZn1irlZo4XPaLEmw
+	 zQJOiaA+F+OitszQ9sVPafzLYtJ6pEQSfQu2b7eqZUEHdOiCUl2Q7eGXCFPoGoNaMWe2A
+	 k9uEGUrrnHLRWQ5Y48l331IgiJeKA6angmuQbdhYMJ7YHNlxfVEA23wDEGqVDWvdROKtG
+	 NCp2/tQkAmLi7oD+JLaDI7dwK/5OWTJRkQ0cWvs8AAuHQBBWIBL0OgQveMy2oKVV4AvNt
+	 TdSeSNpd8/7tJtMo6g9aIMFESoRqrf+Wsr1XuhRgYVMPotATbMQPvgzUcxbB8Dc03Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797479424;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Pu0feXpkqmaM0hqwm4gLcKZWBbZryt2ZPEYftD0lUs8=;
-	b=PMnsvQAwMpF4pFRrCArTgFd9Z/o+dhH3OhcILrvHcgkr1bIDLj4r3ggIER5RKCaSWri1
-	 gqRSzpauBtGZ/I6yElaqVLyFJxDvgrrHTmWHOW0DLWsvgFB2E1wYGxcSyQ+A5C7flSFbV
-	 j36dqP43kiqYOv0ymqF54hQ+tNGYcpV1awWm+RBK9HDrvtBvOJYLg49GgMXVyoj6yA1mO
-	 TcWQ4mnkDrQl3JLk2iGR37AxJHRg3ru4X6aczQc1HszQBD9WdNIlHQIfXOI37FNIcckqi
-	 ajAXNkM/+BU3bRm3Yskoo82A97OWfsInhDne5XL1vmAAuUWvIT7AiZJkLTzb+UF+AKA==
+	bh=ktWFBxGJoHGOOAtVzWyxcoIoIOkbYczhPgA6HGrNjF4=;
+	b=xogcvsXySbGFzhQOmICa1bg+GzS5kDKrlMQb0CJQ+b57oCbmvh0FWSaBNW9V3WAzRvzm
+	 uatgPW4R0fKjOmhCBaM2opvvKDjDudXWQdihTSptrnyNgi/kWY0OKnLD0GEgQQXgM0m0j
+	 iGpnWc/y6HQYuHe0550NQVEZcBpR2bu+VJRm3l78SQdjQwZ4dQtNcfX7NLIPPCVXI1n2E
+	 8KVn2bkPH9jRIg3rm6Im9jNHJsP8gAZoGv0xwbgE3SwxAdHqbBRpPBKwxRstuhQdMq5Nb
+	 T/dB5KQM1y0ZNDaTpv6YkujhlbZq12rW+lApUcPzRUHdnUlUVD+HS6FDSLz9vCqJw7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iUuZVy4m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NZxn/nEQ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FB28606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3938606A322
 	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 03:50:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iUuZVy4m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F009E1F00936;
-	Thu, 17 Dec 2026 03:50:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZxn/nEQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A3241F01564;
+	Thu, 17 Dec 2026 03:50:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797479424;
-	bh=Pu0feXpkqmaM0hqwm4gLcKZWBbZryt2ZPEYftD0lUs8=;
+	bh=ktWFBxGJoHGOOAtVzWyxcoIoIOkbYczhPgA6HGrNjF4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iUuZVy4mcBS+BjcToFA3IM7VDB2AKyFLWlAYiqxkCsSjeCiKaM3QLZB1TIqd9AgYB
-	 ihMmeCVyZNhPuNj+8e6q6seM98yz3H+7J9SO9oz/5tmRW7k8Bo6DDZYeuFG134J9u3
-	 Vj9QKtHbioU3fq27RLPj4PTrGJmmeEncic0Cjb0Rhu0K0mn5NrrJFUSIJqQLGu6fbA
-	 UI4/Hs/tHtFaIz4XWmOWSed1za0w2UTTrqCUHmfQ+ijI3xpswOC6MiRp35nYjb5OWH
-	 gV2PoxZlwjKn7EmGffDU1ehN7jKpF4SBSrYky/MGG25enK66RKpO+9T8uTfA/Zsq14
-	 +KecPYR07QSGA==
-Message-ID: <sashiko-outbox-274425@kernel.org>
+	b=NZxn/nEQiEwdi6gGNBaR3nwAZpGjFDegeuvpe22wz4KQKMgXQFuXjNnY07arH97il
+	 FNANkfrNiyg+W2l7v4xdoOGctVBALiBheisOG5TqWSGogLfSZljJsSMCN+bnZm1O5+
+	 MLaaUC+lsr9RPszkt9V8ViW3vd2aPflW+P+2DMNLEMHIVFdhtcs43bTKaMN2WJVAyM
+	 bQFVjMeGs767yslsMvujrGWOrOt35LWN2fHx2lrn/vWSzgzFGoc4jo+Ua+2CNBTOCU
+	 ctx308Bf61l1zV82BSUqZ6V4TI9cyZyq+b6qim7P2H9j0k6ZX/EIARhUDInadnmGIn
+	 aePVhQQzVBtEA==
+Message-ID: <sashiko-outbox-274426@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/4] perf/core: Clamp wakeup watermark as unsigned
- long
+Subject: Re: [PATCH v2 0/4] perf/core: Fix wakeup watermark underflow, race,
+ and drift
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hans Lin" <tsehanlin@google.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261217033839.4044509-2-tsehanlin@google.com>
+In-Reply-To: <20261217033839.4044509-1-tsehanlin@google.com>
 References: <20261217033839.4044509-1-tsehanlin@google.com>
- <20261217033839.4044509-2-tsehanlin@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,62 +60,16 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 03:50:22 +0000
+Date: Thu, 17 Dec 2026 03:50:24 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] perf/core: ring_buffer_init() omits LONG_MAX / 2 cap on default
-  watermark
---
+Sashiko has finished reviewing this 4-patch series:
 
-commit f64c3d72a9bccfaef7c28b70e6b10ab37733d232
-Author: Hans Lin <tsehanlin@google.com>
+- Patches 2-4: no issues found.
+- Patch 1 ("perf/core: Clamp wakeup watermark as unsigned long"): 1
+  potential issue (1 Low)
 
-perf/core: Clamp wakeup watermark as unsigned long
-
-This commit changes the watermark parameter of rb_alloc() and
-ring_buffer_init() (and max_size in ring_buffer_init()) to unsigned long,
-and caps rb->watermark at LONG_MAX / 2.
-
-> diff --git a/kernel/events/ring_buffer.c b/kernel/events/ring_buffer.c
-> index 95f4fbdfd2764..cfb0ab9fe8b52 100644
-> --- a/kernel/events/ring_buffer.c
-> +++ b/kernel/events/ring_buffer.c
-> @@ -311,12 +311,12 @@ void perf_output_end(struct perf_output_handle *han=
-dle)
->  }
-> =20
->  static void
-> -ring_buffer_init(struct perf_buffer *rb, long watermark, int flags)
-> +ring_buffer_init(struct perf_buffer *rb, unsigned long watermark, int fl=
-ags)
->  {
-> -	long max_size =3D perf_data_size(rb);
-> +	unsigned long max_size =3D perf_data_size(rb);
-> =20
->  	if (watermark)
-> -		rb->watermark =3D min(max_size, watermark);
-> +		rb->watermark =3D min3(max_size, watermark, LONG_MAX / 2);
-> =20
->  	if (!rb->watermark)
->  		rb->watermark =3D max_size / 2;
-
-[Severity: Low]
-Does the default watermark path bypass the new LONG_MAX / 2 cap?
-
-When event->attr.watermark or event->attr.wakeup_watermark is 0,
-perf_mmap_rb() passes watermark =3D 0, so ring_buffer_init() skips min3()
-and sets rb->watermark =3D max_size / 2 directly.
-
-Because max_size is unsigned long, max_size / 2 can exceed LONG_MAX / 2
-whenever max_size exceeds LONG_MAX, leaving the default watermark larger
-than an explicitly clamped one (0x40000000 vs 0x3fffffff on a 2 GiB
-32-bit buffer).
-
-Computing the default first (if (!watermark) watermark =3D max_size / 2;)
-before applying min3(max_size, watermark, LONG_MAX / 2) would enforce the
-bound on both paths.
+A detailed review has been sent as a separate reply to patch 1.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217033839.4044=
-509-1-tsehanlin@google.com?part=3D1
+509-1-tsehanlin@google.com
