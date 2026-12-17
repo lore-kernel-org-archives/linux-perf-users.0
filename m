@@ -1,89 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797480519;
-	b=EWsxZH6hSZtrDkUvURpcS0fznC/N0pT2hwaQ/iyAna2TWcO6zyYikahabtA1LNci0FyP
-	 STfESyzdhPoqTAQGSu0Q9My9y99/qi49lE7J/K/VN4KqInhVvwPpRrUCz9sqzqMfx3y2+
-	 9Vko64NgYCg88Nzh9QnRkSufuEyYGzvXVu7fMCHY/pTS5eQ1RfYB6wnOhfD695LfQf64o
-	 Z7BH2PDD+NRHQdjvNK4w8fjKglz4oA7n7+QP5hjjKJZg3zfwHTtjTIyltCnArXV7ywWO0
-	 mD7U8SprH4wIYz0AybMt9YSshgX5UmFGHg8psJ88KG6G5FtkOgj4tlqBz3egBDTsmUQ==
+	t=1797480870;
+	b=fO+aT8FvFPcW4JUPg2+zF+PsH8n8Y4LVFGWjtMrjM0x0WxA8LiOBRxzbpRM3gehU4WVH
+	 VPNSIksAQqqJvGg2s2UhZxqYJI6/WhrpJbeEZoybDnBDrrKtPAKsVmt23zWmlqC94Nr0u
+	 R0qf9les3wYS94cwDwqCusO+NuRw0uuX212Ijpu8PY0aDqDBCNc6kBOlJFvR9nE26VSyy
+	 5Y5IxYSqHhHvxrNc2vX2zEYQ+elGk/xn2f/gez+2nSHxIAkAvhzaF3x/vhsRifUVF5Iap
+	 lLQ0wTFjclAPQqWN3euFvystG/EJ+GNZ4ScrFu6a2wo67yBYYqjlksmDzLE4OHvnpwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797480519;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4plb+CBzloSqVQwNzGnr7UMrTNezOW22EK3b8abYqc8=;
-	b=IE0OjzJKLcN44d7/hdzDcZ5jUun6SgQw7EjCvUmwYzl+1VF6567/aOsIzYpePjrbxfw4
-	 LdSjgR2YyySg8TJb8q/FZxiv/rSBJJg1Fh9hLy5IeZMMzsH2/LsrHWXwwKFnzrtqYE2ao
-	 lAETCrqGeO1Ck+562qFLiIvXTkefvzR/+z82pSVG/MsiBpN70gvHUW5BSb3zSbbOjoROD
-	 vDhlmnm4atLkUF3U33sefZu8kJNZlvif4mQdcqT9wrg7nQCzUGSesLZqtzgcGUiJOlT6i
-	 GoM4GdfoLGX8wCOOaCxQ1Vb54MYCeTsvlzhWfAGy57dZNhiIwqnfzA7Casdz4iJ5X5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797480870;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=WQzD65CXlFwP8fl6bMc7mRN214tV08eGqnh+qhptgVI=;
+	b=HO1IG7mL20Wu89heRlpfQIdwGkgA94w5sM1EgvPAWvvAAXMbvb6GqILFfsd4HAgS178O
+	 zreRq9MgOBXpQTsWh7rPjFYnJKDei5hkEU0r18p7f+Zjk9u4+1Qn32yA0m29MOji8S5l1
+	 Wd+az5F91Oj0lEMfIMCNHfVd92RCCCPjdu9UCxBdvpkrC6xt5eqEDTyIaBa5wfI87CY45
+	 hGJnlw3QetRJ9OkBthIVxKGh/K3AYAQcSSsJO2i2Vpht1+eK8ChMc0Jqzeo3mCAMl0jgi
+	 WTwFLL8r0V+bJH6r33dH7LK7Tq5Zfuzar38VWdnF6E6Jy0DwNvwKiLfh/TCqbtSofCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BeiKpsp5;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeSBiSCl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0076D606A320
-	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 04:08:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0076D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9067E606A31D;
+	Thu, 17 Dec 2026 04:14:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BeiKpsp5
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5d60183f9so246621c88.1
-        for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 20:08:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797480518; x=1798085318; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4plb+CBzloSqVQwNzGnr7UMrTNezOW22EK3b8abYqc8=;
-        b=BeiKpsp5HSauGM6h7gGuLaMZsiI+Tf0VseqVgBCywc6+XZTUCEgEvTzDfIExAxKO6K
-         eyWWd5alAJ3JaQ49MtIVDsPnnZsEXYfodiBxBwEh71JR9tjBPfe873sQIeCEQMTdID5P
-         4R6sckbbamJWu93akH+TdLQXSB0OcwxUrI9vtkbFdNTBe3SyJ5jtODup+3ajjbnnxpDs
-         Cuc6eilDO7cZShFT/rABbdxkXya5dn0Fa0k1BK7toCYBbCpWL9UBe/5cUjyPEXLdIl2X
-         BoQDoqBdHQ0d8uCyk1aVVqRHd6//unO3xpwVQeiV7lu/b7DJbDKgdt7cOhYJOkIXDwsq
-         YebA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797480518; x=1798085318;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4plb+CBzloSqVQwNzGnr7UMrTNezOW22EK3b8abYqc8=;
-        b=WiHL0bjFOj79bZug+gC0gcgfId07ZQNwD/HjxpDGhGhNwX/VOqmUdHVHhnCUeBDEIP
-         IdH+1e8TjZHKT7ercF/Dhcjo4oRiXoguNN+vReE/YRGLQjdf92RtiIB7D653JCzNjcvL
-         wDdM6YZqR9uq1vR0/zzVLOYCS+HOgE1xSutfnhbWWR6vlo380HK4ms+qt2T4UuUKobLB
-         3cuYx4KaDk7Gx73fTFLLTJetyk/MIAzRw2avwl1prlm3hL/J1iosK52TeRYC0Qo5YpXY
-         H2hFCybskdWan5XWIE3CCwKT9lFvIsC7R0RzNje3Q8ieAHl60z5Ok7FSgUzzcprzOIUl
-         wKZw==
-X-Forwarded-Encrypted: i=1; AL+hErFhyOGvLtqW2BmTnVDFAqxLjXP97PR2M8XsSHLg2kTyqjAsDOu+QlUNRNn972y0WYGmioyXalSFKZhx+yBdcQNQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpAYDEJEtPu4U7DiB9wODrafV1kYdkQDIQ0AoG4FKXhuAN+7Li
-	5BUyT5T5vZvqH3D8JLcq0cmChQyJHMbmP52WrIEon5Tgd41PC5CmXYms
-X-Gm-Gg: AZFdTZdJcFERIW+h9HMWjRD2dRMBPUROjpldr1u4oFmgn4/mBmC9M5oGXGw1qI16CL9
-	9I7929iV6uF0aTqQn0FEPFDXOi/fXs7saCLBvzSwNDpkDEM+g5mVFphK+zi0Ln4I+FB9+cZQzDt
-	NYPYn0XeUfdkZJ0d9VH+ES1APigTjRHWKoe2PfBP8VDogGPbEVjca36Olq09ofD7ImhOUqb4ljj
-	1HSfRxlhqtiGiOUygtehY9K0PRqvbDw26V4Qol6npN44ZILt8xnHHojjMhtMV35bV92kCtvh+FY
-	fnYR428/RNg36dGSMBWCbI+QcpkyYA5kzf5DLoJN65g9Wok8wpNTxGQad1T2qY57geTRFoS0UxB
-	EZWd56WTxTtfDxTWe76na/Ud3m/u/3a3216tI8Dx6HhN3CfrByamkaEwySHPcHI04fAwt6lG35W
-	1GRm+msuDuQu8byKRL2oZQD5mLGz6XrSnsay2f/0f3FP5wB03h3sU/5tgKXRd1SKGe6ukjKaPht
-	+lXcPC27tARqs2G/y1Yrs74BW0YvX18FfS7f7wVn6mpeHw2d/kikDGDvu4LvQhath/Cgg0JCb8+
-	d6h2M9RO2f2zP8nH3lcfMYPux8aArdbKUDNONiBb1/VVABNcqEtbRZR8Sm1N+PxCmdIxIQtjrgk
-	zILwI+iCMdnUz6DpNoq/AXVFqpEXz604X+QqVZYYJVb6f0A==
-X-Received: by 2002:a05:7022:b188:20b0:1b6:1eb8:cba6 with SMTP id a92af1059eb24-1bc086fd46cmr514789c88.15.1797480517974;
-        Wed, 16 Dec 2026 20:08:37 -0800 (PST)
-Received: from [192.168.10.126] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b86sm14807371c88.3.2026.12.16.20.08.36
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 20:08:37 -0800 (PST)
-Message-ID: <98e7beaf-9bd2-4127-b015-3d96731fc71a@gmail.com>
-Date: Wed, 16 Dec 2026 20:08:36 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeSBiSCl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D82071F00936;
+	Thu, 17 Dec 2026 04:14:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797480870;
+	bh=WQzD65CXlFwP8fl6bMc7mRN214tV08eGqnh+qhptgVI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XeSBiSClobA8TL1dvxONfVR/Q1xU9uhIAgcvYzB4HGbWerSVUkbruqOKHHI4LHH2s
+	 6mAJYVyrVrSfbri0t8TsKsjt/+LD9zSXTjG55Ku8iXuN9yOpJ7y1qkkiDpECQF9LZc
+	 bq/1a5W4Ev0uCcVA34+b27n4cCm8kGJIPnMR05VX8Pg58oxwC1u8WujnN7sSjSolzL
+	 0ZN9nILyHfEoUiAUm4rHV/H/AmRLIcJapzyBrZB6Cr7Ak0cqwrXZVAbnRohWfq8oq/
+	 eNq/tyfoi6Hx3SKUYKk7nMXXJVffjZpi7JyeX7MUgHjsWENJNZiNMTmoQng+aNRlpZ
+	 R1g9pEO/2Nweg==
+Date: Wed, 16 Dec 2026 20:14:28 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>, LKML <linux-kernel@vger.kernel.org>,
+	linux-perf-users@vger.kernel.org,
+	Alireza Haghdoost <haghdoost@uber.com>
+Subject: Re: [PATCH v7 01/29] perf dso: Add lockless fast path in
+ dso__find_binary_type()
+Message-ID: <ayNhpKjem_g7M1zA@google.com>
+References: <20261216210357.1287996-1-namhyung@kernel.org>
+ <20261216210357.1287996-2-namhyung@kernel.org>
+ <CAP-5=fUeEKw2mHQ8zw6sW29HVsfw0qYy5YVUjVPO6kmcbevC1A@mail.gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -93,79 +66,245 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/3] MIPS: SiByte: Add HW PMU support
-To: linux-mips@vger.kernel.org
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Thomas Gleixner <tglx@kernel.org>,
- "open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
- open list <linux-kernel@vger.kernel.org>,
- "open list:PERFORMANCE EVENTS SUBSYSTEM" <linux-perf-users@vger.kernel.org>,
- "Maciej W. Rozycki" <macro@orcam.me.uk>
-References: <20261116173843.911523-1-f.fainelli@gmail.com>
-Content-Language: en-US
-From: Florian Fainelli <f.fainelli@gmail.com>
-In-Reply-To: <20261116173843.911523-1-f.fainelli@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAP-5=fUeEKw2mHQ8zw6sW29HVsfw0qYy5YVUjVPO6kmcbevC1A@mail.gmail.com>
 
+Hi Ian,
 
+Thanks a lot for your detailed review!
 
-On 11/16/2026 9:38 AM, Florian Fainelli wrote:
-> This patch series resurrects the SiByte HW PMU support which used to be
-> supported with oprofile but was later removed.
+On Wed, Dec 16, 2026 at 07:42:25PM -0800, Ian Rogers wrote:
+> On Wed, Dec 16, 2026 at 1:04 PM Namhyung Kim <namhyung@kernel.org> wrote:
+> >
+> > dso__find_binary_type() unconditionally acquires dso__data_open_lock and
+> > dso__lock(dso) before checking whether dso__bintype_searched(dso) is
+> > already set.  It also marks bintype_searched before the search loop and
+> > updates dso->binary_type in place during each candidate check, which
+> > along with sharing the non-atomic bitfield word prevents a lockless
+> > check from being race-free.
 > 
-> Changes in v3:
-> 
-> - Use boot_cpu_type() when identifying the SB1/SB1A PMU instead of
->    current_cpu_type(), avoiding a preemptible-context processor ID lookup.
-> 
-> Changes in v2:
-> 
-> • Preserve usercopy fault state during callchain unwinding. Save and
->    restore current->thread.cp0_baduaddr so faulting unwinder reads cannot
->    corrupt an interrupted usercopy’s recovery
-> 
-> • Balance PMU event initialization cleanup. Release resources exactly
->    once on initialization failure and install the destroy callback only on
->    success. Also check event type before rejecting unsupported attributes,
->    allowing unrelated events to fall back to another PMU
-> 
-> • Keep disabled PMU interrupts masked after EOI. Add an SB1 IRQ flow
->    wrapper that reapplies the mask when interrupt work disables the last
->    event; the generic CPU IRQ EOI would otherwise unmask IP7 again
-> 
-> • Fix a documentation heading underline in sb1-pmu.rst (Randy, sashiko)
+> Since a dso can later have many binary types it seems strange to have
+> an interface that returns a single binary type. Perhaps the API should
+> be more like this:
+> ```
+> for_each_binary_type(dso) {
+>  ...
+> }
+> ```
 
-Ping? Does this look good enough to be applied through the MIPS tree? 
-Thanks!
+No, I think the naming is confusing.  We have enum dso_binary_type to
+represent what/where the file is.  Probably we need to rename it to
+dso_file_type or something.
+
+And there are 3 types for a DSO:
+ * binary: for raw binary contents (instructions or data)
+ * symtab: for symbol table
+ * debuginfo: for annotate, srcline or unwind
+
+They can be all the same or different.
+
+And we have 3 different accessors for them like:
+ * dso__binary_type()
+ * dso__symtab_type()
+ * dso__dbginfo_type()
+
+So dso__find_binary_type() and bintype_searched are specific to the
+binary type.. but yeah, it's confusing.
+
+Thanks,
+Namhyung
 
 > 
-> Florian Fainelli (3):
->    MIPS: SiByte: Wire up the CPU interrupt controller
->    MIPS: perf: Add SB1 userspace callchain unwinding
->    MIPS: perf: Add SB1 and SB1A performance counter support
+> > Move binary_type (as u8) and bintype_searched out of the bitfield block
+> > in struct dso, defer setting them until the binary type search
+> > completes, and use acquire/release ordering on bintype_searched with
+> > relaxed atomic accesses on binary_type so dso__find_binary_type() can
+> > return locklessly without racing with post-search dso__load() writes.
+> > Also pass is_kallsyms=false to __dso__build_id_filename() for build-id
+> > cache lookups so deferring binary_type does not fall back to kallsyms
+> > for unloaded kernel DSOs, and guard the EMFILE fallback so it does not
+> > clobber a concurrently set binary_type.
+> >
+> > Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+> > ---
+> >  tools/perf/util/dso.c | 36 ++++++++++++++++++++++--------------
+> >  tools/perf/util/dso.h | 12 ++++++------
+> >  2 files changed, 28 insertions(+), 20 deletions(-)
+> >
+> > diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+> > index 56fac827e0d4753d..9ac93fe3ab4e1c34 100644
+> > --- a/tools/perf/util/dso.c
+> > +++ b/tools/perf/util/dso.c
+> > @@ -165,12 +165,14 @@ int dso__read_binary_type_filename(const struct dso *dso,
+> >                 break;
+> >         }
+> >         case DSO_BINARY_TYPE__BUILD_ID_CACHE:
+> > -               if (dso__build_id_filename(dso, filename, size, false) == NULL)
+> > +               if (__dso__build_id_filename(dso, filename, size, false,
+> > +                                            /*is_kallsyms=*/false) == NULL)
+> >                         ret = -1;
+> >                 break;
+> >
+> >         case DSO_BINARY_TYPE__BUILD_ID_CACHE_DEBUGINFO:
+> > -               if (dso__build_id_filename(dso, filename, size, true) == NULL)
+> > +               if (__dso__build_id_filename(dso, filename, size, true,
+> > +                                            /*is_kallsyms=*/false) == NULL)
+> >                         ret = -1;
+> >                 break;
+> >
+> > @@ -857,6 +859,7 @@ static int dso__find_binary_type_locked(struct dso *dso)
+> >                 dso__symtab_type(dso),
+> >                 DSO_BINARY_TYPE__NOT_FOUND,
+> >         };
+> > +       enum dso_binary_type type;
+> >         int i = 0;
+> >         char *path;
+> >         bool found = false;
+> > @@ -865,9 +868,9 @@ static int dso__find_binary_type_locked(struct dso *dso)
+> >
+> >         if (dso__bintype_searched(dso))
+> >                 return dso__binary_type(dso);
+> > -       dso__set_bintype_searched(dso);
+> >
+> > -       switch (dso__binary_type(dso)) {
+> > +       type = dso__binary_type(dso);
+> > +       switch (type) {
+> >         case DSO_BINARY_TYPE__KALLSYMS:
+> >         case DSO_BINARY_TYPE__GUEST_KALLSYMS:
+> >         case DSO_BINARY_TYPE__VMLINUX:
+> > @@ -876,13 +879,13 @@ static int dso__find_binary_type_locked(struct dso *dso)
+> >         case DSO_BINARY_TYPE__GUEST_KCORE:
+> >                 /* Nothing to do with kernel images */
+> >                 WARN_ON(!dso__kernel(dso));
+> > -               return dso__binary_type(dso);
+> > +               goto out;
+> >         case DSO_BINARY_TYPE__BPF_PROG_INFO:
+> >         case DSO_BINARY_TYPE__BPF_IMAGE:
+> >         case DSO_BINARY_TYPE__OOL:
+> >         case DSO_BINARY_TYPE__JAVA_JIT:
+> >                 /* Same for the special DSOs */
+> > -               return dso__binary_type(dso);
+> > +               goto out;
+> >         case DSO_BINARY_TYPE__GUEST_KMODULE:
+> >         case DSO_BINARY_TYPE__GUEST_KMODULE_COMP:
+> >         case DSO_BINARY_TYPE__SYSTEM_PATH_KMODULE:
+> > @@ -908,10 +911,9 @@ static int dso__find_binary_type_locked(struct dso *dso)
+> >
+> >         do {
+> >                 struct nscookie nsc;
+> > -               enum dso_binary_type type = binary_type_data[i++];
+> >                 bool nsenter = false;
+> >
+> > -               dso__set_binary_type(dso, type);
+> > +               type = binary_type_data[i++];
+> >
+> >                 errno = 0;
+> >                 path = __dso__get_filename(dso, "", &decomp, type, &nsc, &nsenter);
+> > @@ -930,18 +932,19 @@ static int dso__find_binary_type_locked(struct dso *dso)
+> >                         nsinfo__mountns_exit(&nsc);
+> >
+> >                 if (found)
+> > -                       return type;
+> > +                       break;
+> >                 else if (saved_errno == EMFILE)
+> >                         goto open_err;
+> >
+> > -       } while (dso__binary_type(dso) != DSO_BINARY_TYPE__NOT_FOUND);
+> > +       } while (type != DSO_BINARY_TYPE__NOT_FOUND);
+> >
+> > -       return dso__binary_type(dso);
+> > +       dso__set_binary_type(dso, type);
+> > +out:
+> > +       dso__set_bintype_searched(dso);
+> > +       return type;
+> >
+> >  open_err:
+> >         /* Too many open files.  Allow retry after closing one. */
+> > -       RC_CHK_ACCESS(dso)->bintype_searched = 0;
+> > -       dso__set_binary_type(dso, DSO_BINARY_TYPE__NOT_FOUND);
+> >         return -1;
+> >  }
+> >
+> > @@ -966,8 +969,10 @@ static int __dso__find_binary_type(struct dso *dso)
+> >
+> >         if (ret == -1) {
+> >                 mutex_lock(dso__lock(dso));
+> > +               if (!dso__bintype_searched(dso) &&
+> > +                   dso__binary_type(dso) == DSO_BINARY_TYPE__NOT_FOUND)
+> > +                       dso__set_bintype_searched(dso);
+> >                 ret = dso__binary_type(dso);
+> > -               dso__set_bintype_searched(dso);
+> >                 mutex_unlock(dso__lock(dso));
+> >         }
+> >
+> > @@ -979,6 +984,9 @@ enum dso_binary_type dso__find_binary_type(struct dso *dso)
+> >  {
+> >         int ret;
+> >
+> > +       if (dso__bintype_searched(dso))
+> > +               return dso__binary_type(dso);
+> > +
+> >         mutex_lock(&dso__data_open_lock);
+> >         ret = __dso__find_binary_type(dso);
+> >         mutex_unlock(&dso__data_open_lock);
+> > diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
+> > index 75483598e093fb1b..1423a7348ae79993 100644
+> > --- a/tools/perf/util/dso.h
+> > +++ b/tools/perf/util/dso.h
+> > @@ -369,7 +369,6 @@ DECLARE_RC_STRUCT(dso) {
+> >          * the binary or the debug file.  Let's separate them.
+> >          */
+> >         enum dso_binary_type    symtab_type:8;
+> > -       enum dso_binary_type    binary_type:8;
+> >         enum dso_binary_type    dbginfo_type:8;
+> >         enum dso_space_type     kernel:2;
+> >         enum dso_swap_type      needs_swap:2;
+> > @@ -384,8 +383,9 @@ DECLARE_RC_STRUCT(dso) {
+> >         u8               short_name_allocated:1;
+> >         u8               long_name_allocated:1;
+> >         u8               is_64_bit:1;
+> > -       u8               bintype_searched:1;
+> >         u8               debuginfo_searched:1;
+> > +       u8               binary_type;
+> > +       bool             bintype_searched;
+> >         bool             loaded;
+> >         /* Under the DSO lock. */
+> >         enum dso_lazy_names lazy_names;
+> > @@ -979,22 +979,22 @@ enum dso_binary_type dso__find_binary_type(struct dso *dso);
+> >
+> >  static inline enum dso_binary_type dso__binary_type(const struct dso *dso)
+> >  {
+> > -       return RC_CHK_ACCESS(dso)->binary_type;
+> > +       return __atomic_load_n(&RC_CHK_ACCESS(dso)->binary_type, __ATOMIC_RELAXED);
 > 
->   Documentation/arch/mips/index.rst       |   1 +
->   Documentation/arch/mips/sb1-pmu.rst     | 162 ++++++++++
->   arch/mips/include/asm/mach-sibyte/irq.h |  10 +
->   arch/mips/kernel/perf_event.c           | 110 ++++++-
->   arch/mips/kernel/perf_event_mipsxx.c    | 397 ++++++++++++++++++++++--
->   arch/mips/sibyte/bcm1480/irq.c          |   7 +-
->   arch/mips/sibyte/sb1250/irq.c           |   3 +
->   include/linux/cpuhotplug.h              |   1 +
->   8 files changed, 666 insertions(+), 25 deletions(-)
->   create mode 100644 Documentation/arch/mips/sb1-pmu.rst
->   create mode 100644 arch/mips/include/asm/mach-sibyte/irq.h
+> nit: Try to avoid compiler atomics and use stdatomic.h.
 > 
-
--- 
-Florian
-
+> Thanks,
+> Ian
+> 
+> >  }
+> >
+> >  static inline void dso__set_binary_type(struct dso *dso, enum dso_binary_type bt)
+> >  {
+> > -       RC_CHK_ACCESS(dso)->binary_type = bt;
+> > +       __atomic_store_n(&RC_CHK_ACCESS(dso)->binary_type, (u8)bt, __ATOMIC_RELAXED);
+> >  }
+> >
+> >  static inline bool dso__bintype_searched(const struct dso *dso)
+> >  {
+> > -       return RC_CHK_ACCESS(dso)->bintype_searched;
+> > +       return __atomic_load_n(&RC_CHK_ACCESS(dso)->bintype_searched, __ATOMIC_ACQUIRE);
+> >  }
+> >
+> >  static inline void dso__set_bintype_searched(struct dso *dso)
+> >  {
+> > -       RC_CHK_ACCESS(dso)->bintype_searched = 1;
+> > +       __atomic_store_n(&RC_CHK_ACCESS(dso)->bintype_searched, true, __ATOMIC_RELEASE);
+> >  }
+> >
+> >  static inline bool dso__is_vmlinux(const struct dso *dso)
+> > --
+> > 2.98.0.rc1.278.g4ba0cf19fe-goog
+> >
