@@ -1,54 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797534028;
-	b=q9gcvYYLnAiZviC+dJpYZ/w0WMIJjftaDiIJ/n6PDUnEFb/waloYoG5p+9Nw2tYVHdEt
-	 +d0UO6i5PQFyA61YiKyO81xJgbfIWbuYkBrfNJBxq8+nzZvHcFaeMrxZ9w3tjQkEQuJQ5
-	 D1l+xpyOlICJsbrpmoZPRQKiNM1Xb9YXCBJ5KyF9ZBEo+xh1t93y9+g9BEhvySTsvDC6s
-	 FmjrsO3AG334X7xuqKsz7NVgXGYQadmckx+BnAHH1/TiEuzZTSgVfp6vox9fkwYlWWa9+
-	 LGOl/ZDpw2OlKDEINQNCYINyILrRcsQHTwCjygRBIgjKnq1AuuMzjdrkBLkv2N3ninw==
+	t=1797534673;
+	b=PHSIVB33AEnwviiJyHVlqYWJcDEx1hFrpP/4qGU31KnU28W3llq1S3d3ACH2qRoOP6mA
+	 YW25RYhM/GMF35oq1Uk3ybw7Wgq8HyKrAsyx8KYRjhal0iMmCZmtXmfYmPlj8a1LX2Riz
+	 t7e9ySb9jZPGE3JJ7fmbZLRy8z6pGHS4AF3e9488qTB2QEhm1gIhkFUCP9vf+YczIlaGq
+	 iPFRr7buwFyhurMgcVQwLw3zA5yz0VQAieFOGN3lPE15GTwLmNhBQyma8s2taQUUyZT08
+	 wQX/xX3iCxhX7c/St4DMxa3ZH1PgBkDfd/WtdE52/jZTz+FxIozh9NnED59FxAR97Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797534028;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=1uFCJ65uv7GwCyWr68CHPN2s8QzHAVzRIR/GXL2SCZ8=;
-	b=05W3Wb8exP9q2r6pd7RkV5BlTCc4Evh3K6cEPPpWld+W2x8MGFm3Ubxqhtw59Gght8RI
-	 HOvnMuUc1Dq/vA/dGT+E9B44wK9t2ywxsub6bW9Vzs3OoHSqUaKrKLPKhaXoDJFhGOl+7
-	 YYWbCd1YJOQAOGE+W+8SFcN932Ey+dFV5RreSOhXq9zRtA9oo2pwbS8WvX2aqRrbE9V5n
-	 Nn1Y4eIpgY7dq1Uv2RA9uS7Dc7AoNBk5G3ZDKiH4IwRxbInxFEj0gLwOMAMn+71M0HLJw
-	 0HCeguzOQV6PsCDBicGl1lAsMMS/VZYnVw6zOZtT56st5IW5BwEScwWYgbzDqLxktRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534673;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=G/BPj8iooAvYgdZc5PFkvQfvgJpgy+2tMXKCzqEjN70=;
+	b=RhUH3c5H1brn9jDk5XWce1fvmORwe8j5XaBjgO8rIOTYBa617NrxvEdXlGwY+KoswTAD
+	 V21l5GIQznmGeAPNXGZCo1dVp2hd2A7/lngEIYmsbs8GYyr7v8HI9prUdSMqXe0iPldnH
+	 t1ixRL3TSt4PHfQVZLDpBf8efbJj5qYzXuva0RIFSSXoje7F0tEnBgfQWU78+iCbWRNCZ
+	 DFgx7z/xpVrZjng4NsZMCzIrv4Vxd7nb5mGP95QW3RDwMrCV9ClH8XMmdUKsS2FSXUgnv
+	 wllrgx+NYHHnixe4vnA/UmCRMHHEn7xfEpSVmyySENrber1FkQydCqu+gjaRbtxJTCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ANG0pipb;
-	arc=none smtp.remote-ip=95.215.58.99
-Received: from mta1.migadu.com (out-99.mta1.migadu.com [95.215.58.99])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FUOmx0LF;
+	arc=none smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B6A6606A323
-	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 19:00:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B6A6606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 481C3606A32D
+	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 19:11:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 481C3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ANG0pipb
-X-Envelope-To: linux-perf-users@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=J52K9dOPdXjxdzhHtTky43Qlo30G+bBuI5P44l8HMa0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797534026; v=1; x=1798138826;
- b=ANG0pipb3NLaWa2n4PJzwMq+5SrX+W4zcXMLKD1PjlfRK0lndCxUrQyDlfbPQhrvt2BQu/Bu
- h/gKFSIcsENdN6ZghOYwzyKz8eRzx/goVNAQX7fw9Tpt9Gd8GF+8DKfoVD3fvOq8HnvStu/bCiO
- NNHDptcJuiKxayySTOJ/cPTQ=
-X-Envelope-To: linux-perf-users@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f09076396ff817b4;
-	Thu, 17 Dec 2026 19:00:20 +0000
-X-Mizu-Trace-ID: f09076396ff817b4
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <e8adfe47-5e35-4e9b-8fc0-cf6fc3001b28@linux.dev>
-Date: Thu, 17 Dec 2026 20:00:19 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FUOmx0LF
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94de109e147so125783885a.1
+        for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 11:11:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797534672; x=1798139472; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G/BPj8iooAvYgdZc5PFkvQfvgJpgy+2tMXKCzqEjN70=;
+        b=FUOmx0LFQb0G/a1qqyUWmXk8otanNz2/PLDWCraPz0p/JWt0y139b3O9QCjqSS3Ygm
+         Baf2yiDMwd3bSFZODj01xqtGHzMBTeMc8sOocg6Op7yeT033KiyzoEiFDoQMocp0CAfu
+         SgSXz0txqVA8VspxmguJYfwQ1Qos4d6yjUK6lK/zKsUlQrW5RdbPjaIYXZUYGHbOPZZU
+         q6HarbXUi6K90GVVwhp2Xm0hKFB7L858VZa4ErxYNgNWsDVzWvW9EGvKHqDY6pANW70J
+         5u+pKTz+auBrEz4vJFS9rQFIDUiJokOkaErJrBPb5vPVXR+U2RCA7loKR56W1q7+btG5
+         V/MQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797534672; x=1798139472;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G/BPj8iooAvYgdZc5PFkvQfvgJpgy+2tMXKCzqEjN70=;
+        b=e6itxfPeDznkNydorrYLwKApdUsaPm2byfQkudmHCA35+TNPPwPjj9AjJX5Pywz6p9
+         BYG0nYXy5gSss53yKM1HpbyT5WIZI0NIVMqftMmeSrO/TbLSsmFdyMd6I0YXmLb7/CxI
+         8rbAPkOfJrFc2/5yL6KRCjTQokXHE+oTf+JofNsWoUcMQjP7wDjIfB2diyFK9CObBTy1
+         uHoBkhhZM40GZQo0FDtIWkvE0KtRVwAWqhfbpuTnqAQvPLc6jHmvXoeHApANDWmNQo0R
+         WXV0/AcXfiNeiCaVsBspASLEnJTRPCWCsM0crEv6WDP4Wn2U8gNFKq81i8ZSz60NZDir
+         c0lw==
+X-Forwarded-Encrypted: i=1; AL+hErHrAvCp/VNf1jb7S5Zz+f5oaJNjwvPfzK6+7B9TSeisb36rID1WulCi+JpwbIbWVFz2NLg846AJeHpD9p2i8qfQ@vger.kernel.org
+X-Gm-Message-State: AB4q+uEYZolR7ivd6+EMB/SsVRPRNS3zirrUMsrYP9pG4EabDSlZ5E3P
+	nlN96jRddIhgj13HeArNT+QGsSaYBANmOAuNMsepQ5mkKJ/pRFu8C0GU
+X-Gm-Gg: AZFdTZefukFJrlrti1+MjYsOVbU8DlSoYpgtsBagtPUFfqt0HSnFFNrJWwWtZ8CtUqJ
+	7lIpwGdW2RJuX1tvUsDwE6qHgpG6eVD0yksJMlrKXdSlAMEy8tC3uTW52e86MFJluIS/EcEtuzN
+	YmbSKRQX9jSc/ixL3rpQq2yYWlSChdsw/y5kUOYcR+R07fqXojF68fGXpLp5DvpVhKcsTQsy9sp
+	pP1wAEljTAn/Dfwtj/YpjyQwhrtkqyXeFL5m40j+6AX+0xTyLaGMV8cR27cM4lNG8E/il66qGS6
+	NLZV89DPg/3n0+Yur95FvPA3aHDnfJBEQpsaPO/vqdodaNPuatMZudL3xA/ZOaTV/ml4LKQTsjY
+	WuyTChwWSQuduvoZ0M0yyQoc+WHyNZP2PpEkegbIomRUVW8D6eMpAi/glwOLyNFn4/ih300iN5g
+	9DK1fjeZ5b182W0UsTSqgDP/Sv80JEjR1r6wkYnuk1RV059Rwo93jjfEcG+0vHXb5WXufMNBeTm
+	sDqX6eI4GiUAX1zInZAvCEhjW6g+NKeC3zc17fw7Px2xUR+3k93tMCee1Fuw4VSNnZ6DRqwKnpc
+	58HqoJezX1uKsdaYFQ/jwe9hueL6lS11IXHwQtL0MdE74Tt+n9k5aDlg39M13d+TeCg31MGdxUv
+	m8b60HDf5mW1rlLSg4aFBPRMVkg==
+X-Received: by 2002:a05:620a:2808:b0:949:c454:291b with SMTP id af79cd13be357-94e6e1faad8mr853709385a.37.1797534672286;
+        Thu, 17 Dec 2026 11:11:12 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94dfe81f958sm369075885a.15.2026.12.17.11.11.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 11:11:11 -0800 (PST)
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] perf/core: Fix 32-bit truncation of address filter file offset
+Date: Thu, 17 Dec 2026 22:11:09 +0300
+Message-ID: <20261217191110.35-1-ndokutovich@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -58,104 +105,85 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v14 02/10] riscv: add support for SBI Supervisor Software
- Events extension
-To: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>, pjw@kernel.org,
- himanshu.chauhan@oss.qualcomm.com
-Cc: cuiyunhui@bytedance.com, atish.patra@linux.dev, peterz@infradead.org,
- aou@eecs.berkeley.edu, mingo@redhat.com, acme@kernel.org,
- namhyung@kernel.org, mark.rutland@arm.com,
- alexander.shishkin@linux.intel.com, jolsa@kernel.org, alex@ghiti.fr,
- irogers@google.com, adrian.hunter@intel.com, palmer@dabbelt.com,
- james.clark@linaro.org, will@kernel.org, tglx@kernel.org, corbet@lwn.net,
- rdunlap@infradead.org, shuah@kernel.org, yuanzhu@bytedance.com,
- yang.susheng@zte.com.cn, conor@kernel.org, linux-riscv@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- anup.patel@oss.qualcomm.com
-References: <20261202070003.42491-12-zhangzhanpeng.jasper@bytedance.com>
- <20261202070003.42491-14-zhangzhanpeng.jasper@bytedance.com>
- <9bb9b397-71a7-4e9c-9c21-977edf0ccf5b@linux.dev>
- <CACnXVncQZxm1PovnN2D8sV2WL+eos_cCh-NW1vurc+iO5uKCoA@mail.gmail.com>
-Content-Language: en-US
-From: Clement Leger <clement.leger@linux.dev>
-In-Reply-To: <CACnXVncQZxm1PovnN2D8sV2WL+eos_cCh-NW1vurc+iO5uKCoA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
+perf_addr_filter_vma_adjust() computes the VMA file offset as:
 
+    unsigned long off = vma_start_pgoff(vma) << PAGE_SHIFT;
 
-On 12/16/26 10:50, Zhanpeng Zhang wrote:
-> Hi Clément,
-> 
-> On 12/16/26 4:51 PM, Clement Leger wrote:
->>
->>
->> [...]
->>
->> Hey Zhanpeng,
->>
->> While developnig tghe KVM SSE support, I encountered some crash when VS-
->> mode is interrupted and an SSE event is delivered. The problem comes
->> from the fact that hstatus.SPV is set by the SBI when interrupting Virt
->> mode. By doing so, if the SSE assembly handler doesn't clear SPV, if a
->> trap happens while in the  handler (page fault or whatever), upon trap
->> returning (sret), the execution will resume in virt mode and it will crash.
->>
->> The fix is to clear SPV when entering the handler:
->>
->>     li s5, 0
->>     li t0, HSTATUS_SPV
->>     ALTERNATIVE("nop", "csrrc s5, hstatus, t0", 0, RISCV_ISA_EXT_H, 1)
->>
->> Also, try to do that as early as possible (ie right after saving the
->> registers so that any trap happening early in this section behaves
->> correctly.
->>
-> Thanks for catching this!
-> 
-> Since the PMU counter delegation series has landed in
-> riscv/for-next, I'll rebase the SSE series and post v15 before next
-> weekend. I'll include your suggested change to clear SPV early on entry.
-> 
-> While reviewing the entry path, I also noticed that we don't
-> preserve `htval` and `htinst` across SSE handling.
-> 
-> If an SSE interrupts the KVM guest exit path before KVM has saved
-> these CSRs, a nested trap into HS-mode could overwrite the original
-> trap information.
-> 
-> I'm inclined to preserve both CSRs as well, along these lines:
-> 
->       /* Entry */
->       ALTERNATIVE("nop", "csrr s1, htval", 0, RISCV_ISA_EXT_H, 1)
->       ALTERNATIVE("nop", "csrr s2, htinst", 0, RISCV_ISA_EXT_H, 1)
-> 
->       /* Exit */
->       ALTERNATIVE("nop", "csrw htval, s1", 0, RISCV_ISA_EXT_H, 1)
->       ALTERNATIVE("nop", "csrw htinst, s2", 0, RISCV_ISA_EXT_H, 1)
-> 
+On 32-bit kernels unsigned long is 32 bits, while a file mapping can
+have a page offset large enough that the shift overflows.  The truncated
+offset is compared with the filter file range in perf_addr_filter_match(),
+so a filter matching the low truncated range can be applied to a VMA
+mapping a different part of the file 4 GiB or more away.  perf_event_mmap()
+in the same file already casts vma_start_pgoff(vma) to u64 before
+shifting.
 
-Hey Zhanpeng,
+Use u64 for off and widen the comparisons in perf_addr_filter_match() so
+the full file offset is matched.  Replace the endpoint-sum range checks
+with subtraction-based half-open overlap tests so that adjacent ranges do
+not match with a zero-length range at the 4 GiB boundary and endpoint
+additions cannot overflow.  Use min_t(u64, ...) for the clipped size.
 
-Is there any specific reason to save these ones ? I mean, did you 
-identified a scenario that involve htval and htinst being clobbered ? ie 
-can some code be executed in SSE context and clobbers these ?
+Fixes: 375637bc5249 ("perf/core: Introduce address range filtering")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+---
+ kernel/events/core.c | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
-Thanks,
-
-Clément
-
-> I've run some basic tests with both changes, and it looks good.
-> 
-> Thanks,
-> Zhanpeng
-> 
->> Thanks,
->>
->> Clément
->>
->>
->>> [...]
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 0b015a868df6..0ea60e68eab6 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -10074,7 +10074,7 @@ static void perf_event_mmap_event(struct perf_mmap_event *mmap_event)
+  * Check whether inode and address range match filter criteria.
+  */
+ static bool perf_addr_filter_match(struct perf_addr_filter *filter,
+-				     struct file *file, unsigned long offset,
++				     struct file *file, u64 offset,
+ 				     unsigned long size)
+ {
+ 	/* d_inode(NULL) won't be equal to any mapped user-space file */
+@@ -10084,13 +10084,10 @@ static bool perf_addr_filter_match(struct perf_addr_filter *filter,
+ 	if (d_inode(filter->path.dentry) != file_user_inode(file))
+ 		return false;
+ 
+-	if (filter->offset > offset + size)
+-		return false;
+-
+-	if (filter->offset + filter->size < offset)
+-		return false;
++	if (filter->offset < offset)
++		return offset - filter->offset < filter->size;
+ 
+-	return true;
++	return filter->offset - offset < size;
+ }
+ 
+ static bool perf_addr_filter_vma_adjust(struct perf_addr_filter *filter,
+@@ -10098,7 +10095,7 @@ static bool perf_addr_filter_vma_adjust(struct perf_addr_filter *filter,
+ 					struct perf_addr_filter_range *fr)
+ {
+ 	unsigned long vma_size = vma->vm_end - vma->vm_start;
+-	unsigned long off = vma_start_pgoff(vma) << PAGE_SHIFT;
++	u64 off = (u64)vma_start_pgoff(vma) << PAGE_SHIFT;
+ 	struct file *file = vma->vm_file;
+ 
+ 	if (!perf_addr_filter_match(filter, file, off, vma_size))
+@@ -10106,9 +10103,10 @@ static bool perf_addr_filter_vma_adjust(struct perf_addr_filter *filter,
+ 
+ 	if (filter->offset < off) {
+ 		fr->start = vma->vm_start;
+-		fr->size = min(vma_size, filter->size - (off - filter->offset));
++		fr->size = min_t(u64, vma_size,
++				 filter->size - (off - filter->offset));
+ 	} else {
+-		fr->start = vma->vm_start + filter->offset - off;
++		fr->start = vma->vm_start + (filter->offset - off);
+ 		fr->size = min(vma->vm_end - fr->start, filter->size);
+ 	}
+ 
+-- 
+2.43.0
 
