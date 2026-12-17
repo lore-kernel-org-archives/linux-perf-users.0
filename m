@@ -1,72 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797523194;
-	b=Fq4L4etE1JCb5D1YOaqG95Dv+J2EQs6V6KhWrA9DybZEGF/m+aZh4HynOEmtK10g4M8s
-	 5Lz0zrL4eaw0+9ukp5+EaEwpu2uHgc9kjnZtxUeylgeFIbJX02FVHeEnxeoepWCIEfL/f
-	 bM7bC/HdNTgG09VvJBOP2GDsKn3otXf0PVJIpyYh5QZSXLu1FEgYqU22I56N8KocSuEoL
-	 xKyxutWFGaUnHczlaXrUIoFXUjDbB3lwXQnsJUkXNnpfoffj9HIAdYlhIF5WJGYD6Lipr
-	 7z8x2SdL/SsvGfYiAtk3p8FHEyrs/akY5TkgdalZNajyiy9XNmcX/jz6/ApZynkfr+A==
+	t=1797524869;
+	b=cPkkRBSxmwt4MCuX8n7OlyOfxeDDcS9dNybYy/nZ2KwUi/ZD68CPtKt2+W+9dfRGYXnh
+	 SvE478V3+s4JPnjloSGsiKWC4szmSXeFB+0VGMbjeKVg2KwuR8Qus9oEDhJK5DkOqh0c4
+	 AwCQ8iqZO7nyIZWhmcXSVKJHkiXNMVWkgE2HtqgGHZHGOfjfvZTb+sGMs5WVDocalzzV4
+	 W42eN9hRfjvmArxNdS+l5YRJFMbGFu2Hj8K0YSOsEYLCq+qe3ntm8aixtm5zKnyE7kxeg
+	 xmZEZmxqI4AHbNYnvTAyJFgrK1CqmdGgI32RCXVz6eomMMMlHiC6j2IaHkVsH2PINvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797523194;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=T06SnPUU9PmRQLF6vXDRDKK0BwJ6CZ7DwB8ahaJY3os=;
-	b=30dlB9W4MIN5UEOIjfRi3W3TqU6crHH5rQrGSSiYZIpAi5uZUnEejS3xArG6kVRzBgje
-	 y5ecmmoImo755H2eT6dGp/GAxZ4mD7nczHRA+bghWfgROnNwQ6A5cfGTmPkEemo+sD5v5
-	 uWm+A37g6fvDtRxXma8l5TglkKfgQ/CkFrCyPbiMLcF9C2ipPbwHUuR7AmnO4flbroolX
-	 Eea5dwofG6yeOEezCb8ZfSuNY93aUtmG0U8jT5tv1tdxqOgOe7ydu3B6y+NGgTps+F5+W
-	 u3o06ZYVILTH82ZQB5H6RFEJCEn/jEJBCdDd/3gzRTTzyYiRbalvBmH03nFgXhQnvCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524869;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=codg/TGx/wef4fBFGxYKdvJuev5TCz3VSoPDPwii+ec=;
+	b=LemLUaszLM6duV4nfaE2746NkdO82rIIP7hRSjwaTakldZPmu0+Cv8+l2Pb3qlCjllie
+	 5x+gHXMzIboMUqOptIILbP1IgfaoUMpjq405auNGPXTo6bg8A3jmABibmuXY57ErKamZj
+	 rFDQJyt+Lrudxw2cA1USOdN5/S1Xa90RnTEgEKsU0cj+FJOCc8K5nsXeXa+Q5P9xxHzKj
+	 k4841ylWTXuZmgQ8lpBEApfy3Gw8W04ZXZ4Fk4LbXeky6Tt3HufOUZog+xIevgBvL8H6h
+	 PPWqKingozg1MqwSxcQ9NLqTt9DanV1h9h+Rgrd+k2Kn6UY/pkcafFv45Nbq9DJZ24g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b="mVv/SrVv";
-	arc=none smtp.remote-ip=216.40.44.16
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZujIhCW6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26E9C606A31D;
-	Thu, 17 Dec 2026 15:59:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26E9C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09353606A31D
+	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 16:27:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=mVv/SrVv
-Received: from omf19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 1CF98C0221;
-	Thu, 17 Dec 2026 15:59:48 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf19.hostedemail.com (Postfix) with ESMTPA id D4FF320026;
-	Thu, 17 Dec 2026 15:59:38 +0000 (UTC)
-Date: Thu, 17 Dec 2026 10:59:37 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Mark Rutland <mark.rutland@arm.com>
-Cc: Ian Rogers <irogers@google.com>, Borislav Petkov <bp@alien8.de>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- jremus@linux.ibm.com, jpoimboe@kernel.org, peterz@infradead.org,
- mingo@redhat.com, tglx@kernel.org, dave.hansen@linux.intel.com,
- x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com, will@kernel.org,
- linux-arm-kernel@lists.infradead.org, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, linux-riscv@lists.infradead.org,
- hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com,
- borntraeger@linux.ibm.com, svens@linux.ibm.com, linux-s390@vger.kernel.org,
- luis.augenstein@tngtech.com, maximilian.huber@tngtech.com,
- gregkh@linuxfoundation.org, arnd@arndb.de, linux-arch@vger.kernel.org,
- shuah@kernel.org, linux-kselftest@vger.kernel.org, acme@kernel.org,
- namhyung@kernel.org, linux-perf-users@vger.kernel.org, wnliu@google.com,
- dylanbhatch@google.com
-Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space
- unwinding
-Message-ID: <20261217105937.13df4392@gandalf.local.home>
-In-Reply-To: <20261217085607.24ae69f8@gandalf.local.home>
-References: <20261217054630.1711222-1-irogers@google.com>
-	<20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
-	<CAP-5=fUxp5agPgMuumbrLWMpNMTJ=0ZTpnMgUjajGhr_rXQiBg@mail.gmail.com>
-	<ayOpryzAxxqZVnWa@J2N7QTR9R3.cambridge.arm.com>
-	<20261217085607.24ae69f8@gandalf.local.home>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZujIhCW6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63E0B1F000D9;
+	Thu, 17 Dec 2026 16:27:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797524868;
+	bh=codg/TGx/wef4fBFGxYKdvJuev5TCz3VSoPDPwii+ec=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ZujIhCW6nh3nwJ5LqOJXxG9GUpe5WRdNarwhUhET0VGEuzDV6wwRWh30mxOL9WQDG
+	 fB6rU1J+keUldNIDFQ3QLiYvLPeaQENtfLKx7IjHBy/sxbJTjbU2y1SdeImDwz9Tdx
+	 hx/bM2ghqBlXuRCpVsZxQEgKkCnxm28QeFfZwdpObdULG+OrmN8J7NNtIVlcq9iaja
+	 o8+hO0+6f5RlIovMn8MN3eqnJxTOEIRmhiT5mM05rweqXYJiHtUNhfiNJppzJg6lhz
+	 QlB8x1eR9reGLRRub1R6slnN5SU44t74tB9MtF3pywFl5+iWHXBKoH8iM7QCYaDk6r
+	 43hwFVUtu8tgQ==
+From: Namhyung Kim <namhyung@kernel.org>
+To: linux-perf-users@vger.kernel.org, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: Ingo Molnar <mingo@kernel.org>, James Clark <james.clark@linaro.org>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, 
+ Clark Williams <williams@redhat.com>, Leo Yan <leo.yan@linux.dev>, 
+ Thomas Richter <tmricht@linux.ibm.com>, Thomas Gleixner <tglx@kernel.org>
+In-Reply-To: <20261216014655.26066-1-acme@kernel.org>
+References: <20261216014655.26066-1-acme@kernel.org>
+Subject: Re: [PATCH v4 0/6] perf annotate: Data type resolution fixes
+Message-Id: <179752486801.1627322.7487632191695873207.b4-ty@b4>
+Date: Thu, 17 Dec 2026 08:27:48 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -76,35 +62,25 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout06
-X-Rspamd-Queue-Id: D4FF320026
-X-Stat-Signature: mkjktukwb5rejhcpbsi8exj43gzywwa1
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+knqOprGFj+vQYnU75okT0oPvum9h6uQ4=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=T06SnPUU9PmRQLF6vXDRDKK0BwJ6CZ7DwB8ahaJY3os=; b=mVv/SrVvJ1e+fxQb9EDqGtpbbqNkz4zfkKCg/adCJtTRZ+jJgxgM3e9IIBDS5PSJHOo3qIUdEKBFjy8YmqVnx9lR5ApspfVScoOKReGfWfxB6F5xx8RrkCtXzewAnXaSP/Z8WoOA33U1GLenppxaMpwEdzNCdvtzmfwqD/72fYA=
-X-HE-Tag: 1797523178-454504
-X-HE-Meta: U2FsdGVkX1+h0UFZvMiL1h9Q5ptJZ5X17nUiiQ0PsSgfFaxWJHBwsjTyHKBlvQd1jcnXWKb6Hlgocy9nxfWRCjE4hOifm3sOEn+4JinzuNNFaTaA31YnaLz4jwnpCfOT7wI9AyNtiJXvGSd28HD53GXq6qoMmj+ASb2BTKKE69z8gzNjgfGNqfm/tpYT+B49WmQM5lWKsVa1LCU/K3X/FuFmeNbvlNB/Hkk5MiLNDCkAl7ujTDvw+f7iY0O0gDr3NZ7enO9igp3RtA6cNCwj92KpFZENF6E0t+AE173IINXPpxwMgE1FK6MNlKsLR9dPO3uX8gVEYGaY6gCa2URFZ7ED+T1CxcZn1xed9//jLK7HTgMeVzFBktSQvy4Fb3gTMHhzGgSCws2TqTt6ZGruCymfbaXh5s3gmWeNDz77CKlbbVt8XhfV8w==
+X-Mailer: b4 0.15.2
 
-On Thu, 17 Dec 2026 08:56:07 -0500
-Steven Rostedt <rostedt@goodmis.org> wrote:
-
-> Ian,
+On Tue, 15 Dec 2026 22:46:49 -0300, Arnaldo Carvalho de Melo wrote:
+> A set of fixes for the annotation codebase:
 > 
-> If you do have changes before Christmas, I'd like you to send another
-> revision. But perhaps trim the Cc list.
+> - 1/6: split three-operand x86 instructions on their last operand, so a
+>   memory source is not taken as the destination (gated on x86 AT&T
+>   syntax; transcript in the log).
+> 
+> - 2/6: add the x86 operand parser tests, vmlinux three-operand shapes
+>   first (pre-fix failure quoted as history in the log).
+> 
+> [...]
 
-If you want, just send them to LKML and linux-trace-kernel@vger.kernel.org
-and leave off everyone else to not bother them. That way they will still get
-reviewed by sashiko and I'll have easy access to them via patchwork.
+Applied to perf-tools-next, thanks!
 
-I'm surprised that the x86 mailing list doesn't have a patchwork component.
-Well, I'm not really surprised, as I know the x86 maintainers hate web
-interfaces ;-)
+Best regards
+Namhyung
 
-But what is really nice about patchwork, is that it only displays the last
-version, so if someone does send 10 versions in one day, only the last one
-is displayed. Hence, I'm more immune to the multi-sends than others are. :-)
 
--- Steve
