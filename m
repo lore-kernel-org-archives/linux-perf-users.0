@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797550194;
-	b=DSAO2MZ0WP/1cq6QrLeOMDwvnMJlVHHHLZQW00lUzk6xJNfRHhUwfSOmExpvnz9Tj2wN
-	 IIef6Ioaf2DHu+3LMgcKCL2KPNG/+L3HcU+UzLkDwMg74zVJHh4suF2wzQEzQ/NzN597O
-	 342tRvcuho2FVxeHIbOeiGsieeavXemUT9X5KUP5bgS/7u8z7R69W6cgpDVK/dWBTAZE5
-	 UV+ePRMBswVlZb6buAx/DSdOfM0+IIvg8KHhjAWvVMTQxVVmgnXeh5+AGARXQKsB2VDD8
-	 C9mxwfAjZ0Ntll4iNkjTmQzvpLXqTIFWHO04aSce7/BhEkS23ln8YS3+HJIQQjxacIA==
+	t=1797550312;
+	b=vWoM3z1NMZYVVEBtDcDYem8jnDbVO4vDZfedNsL8U6uLuXj2/dwl4FUyqnPJ0pRDzDv7
+	 PUG4VfEMRXmAYgS6/G5yJZHDFMKoXdgH6TqWP7gXyBLh6+NMvv6lKm66Gw9wdzMBlO36r
+	 DM1Nx7QNyd1+yg9e08SlSM9A5qS+/MsdVgcyjXCmWqbdHM/z/bXA6F7l8XSUikoIiV2ru
+	 ZPV/oBjAhsP8gn+De9wmu1pTjO2nhkdmQIQrG/vqgVpIqi1bVhmWwrls94hiJQJkd5PMt
+	 T5clg9Fs+2Fc3PIv0HfMyAzpy/aSV5yyVGDaOAoTImDa23mGGQnXpBOE07PPUKhFrjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797550194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797550312;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=QaEZfboHG5V4/gb6kkOKGpZJFiRHawIhAWm8VR8ZVLw=;
-	b=WBb3kaS4+HB1WX3j+7LcGujnGztMIxhypxnzoWYESafIoVSyfPBgsB3bl7OqIZgSqlGF
-	 m5LtDGQRH1rF3MfLoQK0A9pCx4FMkr7kgk3/Bio8kFKG0WePxCjg3bFvpebwtPVYX1Msg
-	 5KkcRkt+GypIWefapEM2o7x/YG95gzny9RkAP+yAeQN8FQEq+u9bMuQBPGPftilr/nR2Q
-	 J++v4cDh5tZDRQCzZ5201JpopGE0Futtc0vVe9/IiCn8EagBsi/kKKeARrBcqtXq32Ia8
-	 8DscWqwohblXRkuCU9+ttekqcIevyNTHpK/I89OxUgq5alh24zC5lOdWaMtae/X/j3g==
+	bh=DxmE8aXGMf0nIIsEzPG9VoXhoOAKpZtepVjRVT9L1FY=;
+	b=nNze1dvGwmu3xKI6FSAj1bAstGghj0+DjCaAIPMfKHe5UP1vuv8r0PHZqTmEHNDWFuXO
+	 5mf0/zjP8imvur1vqLXHUubJxgs+eGzgYqLTqg79ecfMSS2oLUdFtfSq5WwDcXnuoK3UR
+	 eEinWERHmCUeamIPRLZIKNUOeZhp7Toq5tg4RVchnn04jm678y3wdMy8DEKaUV0TRG6BA
+	 CcZjkar34JK4XwTGd1rJ10D2FNAfS6xcxFht5uxV2+ISKdjQkF/AXabAp0+jpYMVVLPLO
+	 3sAr+0m7bYMZ1yPMd71E65Dm5qabORZCF7gBow0QHJrijLyAJipzm7Jh2ls6KYWvthw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZRHS4Az;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XjR+l082;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99382606A31D
-	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 23:29:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91403606A31D
+	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 23:31:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZRHS4Az
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 272531F000D9;
-	Thu, 17 Dec 2026 23:29:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XjR+l082
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29EC81F000DD;
+	Thu, 17 Dec 2026 23:31:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797550194;
-	bh=QaEZfboHG5V4/gb6kkOKGpZJFiRHawIhAWm8VR8ZVLw=;
+	s=k20260515; t=1797550312;
+	bh=DxmE8aXGMf0nIIsEzPG9VoXhoOAKpZtepVjRVT9L1FY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CZRHS4Azh9CESZAf5sWEz8T5Q0LusayNA0an5taupb9nYRcnNVQPZB7e2whX+eqpY
-	 nG5V6ejjOTa3apB8U8NcvHMvL9APsVbLRtyoA4ELszwQEEv/0HzBLHSRIILgfePlU5
-	 Dli/yAmWI1ZArXgurXOiT9+DpK3d3flPrIoZrz7zJx3Zqh3/EBN9wgfTUPqNWS7WAO
-	 nhmfgXn/Hi+3T++cEr1XkSHKdB9iTD4DhLBh6OrtoUW+bkx7FerJAaMnFZ6Afo+iTk
-	 YurRZMHPb/1LXWxe60JrFFc21BS4Fa+oYXyiTc05trck1KZqp0b+79PbsTpTyDc/G1
-	 7O9pGhPpBL7ag==
-Message-ID: <sashiko-outbox-276385@kernel.org>
+	b=XjR+l082f9gOho8dleKU5cypjcMXoxGDO4vjYcImPZW1nfGZRIuYNflzmieat1+cP
+	 oot7w06Lac9XUf10d9dUAjTyFxERNBg4O1kI68upSImI+HBZQ8zCVvRzHenx58usjh
+	 6ru81zSIHhRJ45Ns1jyt9h7ytteAS43pgTzi9cfBuWxtEnWl11Yafwou4kqM3xCmo+
+	 Ad1M1ww31trGi7cC2dM22IpU5uIcHOSFMCod1xPD29Jj/PWHaiI1iYUwpX0be4hTk2
+	 DwwgIgwkZTIclC5oUGs05ZaOJH9A1fR2p+KFFQ/IO9KlnuONIsSxqw2aymKcEn8c98
+	 TpIFQI8JjCVZg==
+Message-ID: <sashiko-outbox-276387@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 16/19] perf test: Lower RLIMIT_NOFILE before first
- lookup in lazy open_failed test
+Subject: Re: [PATCH v8 12/19] perf dso: Do not mark permanent error on
+ EMFILE
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Namhyung Kim" <namhyung@kernel.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261217231703.1736290-17-namhyung@kernel.org>
+In-Reply-To: <20261217231703.1736290-13-namhyung@kernel.org>
 References: <20261217231703.1736290-1-namhyung@kernel.org>
- <20261217231703.1736290-17-namhyung@kernel.org>
+ <20261217231703.1736290-13-namhyung@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,36 +61,60 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 23:29:53 +0000
+Date: Thu, 17 Dec 2026 23:31:51 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] perf test: commit message omits dso__data_size() -EMFILE retry
-  test
+- [Low] perf dso: struct dso_data_entry doc misstates lock for
+  emfile_retries
 --
 
-commit 8743f1c03dbe63723aa35ed596a9c66840a171e3
+commit 6d8645df42b7f7d6cfd5680120fcd5bd328b03ec
 Author: Namhyung Kim <namhyung@kernel.org>
 
-> perf test: Lower RLIMIT_NOFILE before first lookup in lazy open_failed te=
-st
->
-> Lower RLIMIT_NOFILE before the first lazy symbol lookup in
-> test__symbol_lazy_open_failed(), so the failure is exercised cleanly
-> even when subsequent lookups keep the DSO data fd and page cached.
->
-> Tested-by: Alireza Haghdoost <haghdoost@uber.com>
-> Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+perf dso: Do not mark permanent error on EMFILE
+
+This commit avoids marking DSO data status as a permanent error on -EMFILE
+in try_to_open_dso(), bounding consecutive retries per entry via
+emfile_retries.
+
+> diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+> index 261ebecb1136d..2c75698ebd8d0 100644
+> --- a/tools/perf/util/dso.c
+> +++ b/tools/perf/util/dso.c
+> @@ -523,12 +523,15 @@ void dso__set_module_info(struct dso *dso, struct k=
+mod_path *m,
+>  	dso__set_short_name(dso, strdup(m->name), true);
+>  }
+> =20
+> +#define DSO_DATA_EMFILE_MAX_RETRIES	3
+> +
+>  /**
+>   * struct dso_data_entry - Per-binary-type file descriptor and data cach=
+e state
+>   * @node: List node linking this entry into &struct dso_data.entries
+>   * @cache: RB-tree root of cached data blocks (&struct dso_cache) for @t=
+ype
+>   * @type: Binary type of the backing file (e.g., executable, debuginfo, =
+symtab)
+>   * @fd: Open file descriptor for @type, or -1 if closed
+> + * @emfile_retries: Consecutive -EMFILE open retry count for @type
+>   * @file_size: Cached size in bytes of the backing file for @type, or 0 =
+if unset
+>   *
+>   * Protected by &struct dso_data.lock.
 
 [Severity: Low]
-Should the commit message also mention the new bounded -EMFILE retry check
-in test__symbol_lazy_open_failed()?
+Is the locking comment for struct dso_data_entry accurate for
+emfile_retries?
 
-In addition to lowering RLIMIT_NOFILE before the first lookup, the patch
-adds a second test phase calling dso__data_size() four times under
--EMFILE to verify that dso__data_status() stays DSO_DATA_STATUS_UNKNOWN
-for three failures before falling back to DSO_DATA_STATUS_ERROR.
+The kernel-doc states that the struct is protected by struct
+dso_data.lock, but try_to_open_dso() reads and updates
+entry->emfile_retries under dso__data_open_lock without holding
+dso__data(dso)->lock.  It may be worth clarifying that fd and
+emfile_retries are protected by dso__data_open_lock while node, cache,
+and file_size are protected by struct dso_data.lock.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217231703.1736=
-290-1-namhyung@kernel.org?part=3D16
+290-1-namhyung@kernel.org?part=3D12
