@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797481116;
-	b=e1PlJVAYysTYdllA6EtxMSYr1eekyj81DRfwpXtyxNb48QZyAm5+QJ/0pivARfc8vlU+
-	 c+9upK+orlFYDBi/TjGP0zKMJrG0tHNhcfGuUcmWN0SMQy6E21NM09E7QlW4yyHiA79Eh
-	 zwGfIJH+gAIxlhNj8FciY5DLWOiF0ZLeJhKGrgQpunqN9aN+KBlr0/Q75RhZRUPFVfEEF
-	 u8XI2VAy7G/AmElopodSf5MpKeTE4W3wf7VKThoNsXO7dJTHUpydTHb8E9F7mJgXtrfAO
-	 oJ5hRW2EMgTba9a4WdqsLP3DY0n6YpgQp6WW7eVUun3jk99ec1saJg+LJHUTD3X1EoA==
+	t=1797481163;
+	b=Kcf/rlKGriaGrMPcbOUN2DFNaTWmjLtfotFdejHxOqlpKhopvODd4K7QxrsxKEv2nay/
+	 7OkKF+CDUe69a01KHrrc+23Z7+og+YGJaGmzPego6TxXQ8NDpLFmrJdYaI9tx/2yuO4Ae
+	 Cn2FWroQ/zvQxKyTTQjcwyEsl+ZYGuaD6tur4dUEwMqJgVMkT57pY5Z2PTnWpuApD/5+N
+	 HK0V8mI7fqjcd96jK3lb2OkqmyeuvI4thDzQbfaASo6gx7A0+NwYStenNHkjIzJMSNfpl
+	 BkI62aCgfE/b/YszZl5LTogXpV2Wg393PyfXd68Lw80AEogMdJzDoVnvaq3GZFXecaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797481116;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797481163;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=uqaJrC49eFA+FE/EKIKmbsVWCynUM+lv3zXuGxS1EeM=;
-	b=HEEjr0htiAxezOInyD5TeBug9SY2XE3IRr3+gKQEt05VfdQEMTuXLykvb0jYrNUXeYtG
-	 MwC2HPvdoGe/HROtkB4+sny/vvZjEJQR9yMJSEQepES/pVMfDJDdGCz9r+De18eljaQPR
-	 pRLoKOnbeSck9ek1qGw3n2nllUG2nee0IlYyLaVcsswrQZWqMebsu8SeZ06no1M+IV659
-	 1Q26r6QwVS5pnmJrLP9KQMguo+PHtg3WolCMiYFvUliB5NpVAcwh9TalCKVTxHUlqJ33p
-	 Q99sXPDZjG0DVxeWgHvw1A7FhVK2aXkU50cEp9pMl1AvTOvZGsN+LbOXXscjjwMjFxg==
+	bh=aFMrTu2Q7Lk+XhOnj4uEyVPBqkrO06u4guaonkwwIRo=;
+	b=GeAIEiB0+xjEyue6dWxhXMZQfr1atewRpi8cgzw8eoKXIfJDXxDUGGgchwRObU0+yRjG
+	 Mv62rkiMy4vBEY6bjRVoKSgO2ARmhnV4AZFu0hvjx5N3uExcpG+3RsjeWAcjmoixVGhN/
+	 oD1yEL8s96MBd8gl3u+XqZM5aoGQbF12r5ezvcNs8ZhQa/3OIR/P0i6hS1ReBl6uBgePA
+	 YdS5wQ6gkwhbnvc8QokvRKLf6Og28uLQZ3NGiKj8NpVqWNKorBzVdKJdg90gJIDnuhmDV
+	 XrytrWD1RXINFWtDMfIew491lg3EY8M7UYtZ3P/Z1iUi5/bnE9vaJ+k1LjyGUt0xjMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nXNalXcB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HHCxBrtP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83526606A31D;
-	Thu, 17 Dec 2026 04:18:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8DC9606A31D;
+	Thu, 17 Dec 2026 04:19:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nXNalXcB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C00B61F00936;
-	Thu, 17 Dec 2026 04:18:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HHCxBrtP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E8E51F00936;
+	Thu, 17 Dec 2026 04:19:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797481116;
-	bh=uqaJrC49eFA+FE/EKIKmbsVWCynUM+lv3zXuGxS1EeM=;
+	s=k20260515; t=1797481163;
+	bh=aFMrTu2Q7Lk+XhOnj4uEyVPBqkrO06u4guaonkwwIRo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nXNalXcBD3RIusbVYKtwMCxcDyVRYyI7PoJRNK2cmeKxwE0LCv6ky2Zn52+5TCjoT
-	 ocBmbyQt0MNCvJHDAUcUkn8l8M3VcSXBtIjDn9ZOsNyJDXdtURVb2c/wmAuMwlFvRv
-	 rYmrvUW2/DMmOnt1ExHoMxr4NRauwnaSxXG2Z6yKP/tc8vTWM6/jjMNCNFPAj3o4Jn
-	 W/RGsBBleYm6QGvRr21E4/2V/4REwBKCzXeBv2ylUZvwQbgYz5CW2QAzmloNXQS5Hv
-	 IyHXe46wrilu4wfQC/pOvscC0qEl6+4/CCnY9XmsbDSZ7il5qETuv10416B+PGozr7
-	 UQixvUq2aCvmw==
-Date: Wed, 16 Dec 2026 20:18:34 -0800
+	b=HHCxBrtPu0cXlCEOYrL43371KZdJK172/ScWpGNARIIxknI6AnKft7M3zlXaszTmG
+	 LJnwc8pvtGtahXTcR7uk84H5YekfBw5ZGiHOpN9YdlezQCgTFoLEHu4EGhqb0+zzBD
+	 0ZeETS5ilXdhLkQxJFKQ+ik4eMI5dRR+Nc0iLYb/MsB9vRNIaZvAhDj7RBe2kYT9cT
+	 OsJ5zNz2OtSwL84PFw9alwfdQ7FEenT9/KG3Cjik5Ot6l5NyM4MzEWLCDQPY4sUi2w
+	 rvVMFm8n++VkuL5J/S7nBlk30omKY+OQu3yt9NvYn9rRb993rxoqO8FwRdQKyn5uB4
+	 t3tnucKZwJ8aQ==
+Date: Wed, 16 Dec 2026 20:19:21 -0800
 From: Namhyung Kim <namhyung@kernel.org>
 To: Ian Rogers <irogers@google.com>
 Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
@@ -51,11 +51,12 @@ Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
 	Ingo Molnar <mingo@kernel.org>, LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: Re: [PATCH v7 04/29] perf dso: Use rw_semaphore for dso_data locking
-Message-ID: <ayNiml14lDvKvfhl@google.com>
+Subject: Re: [PATCH v7 11/29] perf dso: Track DSO data status per binary type
+ using bitmasks
+Message-ID: <ayNiyexqTcOJ-J3l@google.com>
 References: <20261216210357.1287996-1-namhyung@kernel.org>
- <20261216210357.1287996-5-namhyung@kernel.org>
- <CAP-5=fW8MVNkdv42nc9=5SEaHaSkaK_2qe50x0JqoCaKneG7aA@mail.gmail.com>
+ <20261216210357.1287996-12-namhyung@kernel.org>
+ <CAP-5=fWCyJ8biyKr9ss3z28mTfZrNMc_AKz4=ECb-M9XQ0-yJA@mail.gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -68,28 +69,57 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAP-5=fW8MVNkdv42nc9=5SEaHaSkaK_2qe50x0JqoCaKneG7aA@mail.gmail.com>
+In-Reply-To: <CAP-5=fWCyJ8biyKr9ss3z28mTfZrNMc_AKz4=ECb-M9XQ0-yJA@mail.gmail.com>
 
-On Wed, Dec 16, 2026 at 06:47:01PM -0800, Ian Rogers wrote:
+On Wed, Dec 16, 2026 at 06:59:46PM -0800, Ian Rogers wrote:
 > On Wed, Dec 16, 2026 at 1:04 PM Namhyung Kim <namhyung@kernel.org> wrote:
 > >
-> > Add a dedicated struct rw_semaphore lock to struct dso_data and use it
-> > instead of dso__lock(dso) in dso_cache__free() and dso_cache__insert(),
-> > and add down_read()/up_read() around __dso_cache__find().
+> > Currently struct dso_data stores a single int status field across the
+> > DSO.  When tracking open/error status independently per enum
+> > dso_binary_type, a single field can conflate failures on one binary type
+> > (e.g., runtime binary) with another (e.g., debuginfo or symtab).
 > >
-> > Unlike mutex_lock(), rw_semaphore skips pthread locking when
-> > perf_singlethreaded is true and allows concurrent readers in
-> > multi-threaded mode without contending with dso__lock(dso).
+> > Replace dso_data->status with u32 status_ok and status_error bitmasks
+> > indexed by enum dso_binary_type, updated with __ATOMIC_RELAXED atomic
+> > bit operations in dso_data__set_status() and read locklessly in
+> > dso__data_status().  Remove the redundant upfront status checks in
+> > dso__data_read_offset() and dso__data_write_cache_offs(), checking
+> > per-type status inside data_read_write_offset() and dso__data_get_fd()
+> > after resolving the binary type instead.
+> >
+> > Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+> > ---
+> >  tools/perf/util/dso.c | 90 +++++++++++++++++++++++++++++--------------
+> >  tools/perf/util/dso.h |  3 +-
+> >  2 files changed, 64 insertions(+), 29 deletions(-)
+> >
+> > diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+> > index 47a8182ce26268fa..749eebfb09943d69 100644
+> > --- a/tools/perf/util/dso.c
+> > +++ b/tools/perf/util/dso.c
+> > @@ -1000,6 +1000,36 @@ enum dso_binary_type dso__find_binary_type(struct dso *dso)
+> >         return ret;
+> >  }
+> >
+> > +static void dso_data__set_status(struct dso *dso, enum dso_binary_type type,
+> > +                                enum dso_data_status status)
+> > +{
+> > +       u32 bit;
+> > +
+> > +       _Static_assert(DSO_BINARY_TYPE__NOT_FOUND < 32,
+> > +                      "DSO binary types must fit in 32-bit status masks");
+> > +
+> > +       if ((unsigned int)type >= 32)
+> > +               return;
+> > +
+> > +       bit = 1U << type;
+> > +       if (status == DSO_DATA_STATUS_ERROR) {
+> > +               __atomic_fetch_or(&dso__data(dso)->status_error, bit,
+> > +                                 __ATOMIC_RELAXED);
 > 
-> nit: I think perf_singlethreaded needs to go, so I'm not motivated by
-> increase performance reliance on it :-) Do we have multi-threaded
-> cases needing access to dso_data?
+> Rather than the compiler reserved versions of atomics can we use stdatomic.h?
 
-Probably perf top?
-
-But I agree that we need to measure the impact of lockings/atomics and
-rethink about it.  Unfortunately most of perf commands still run in
-single thread.
+Sure, I'll update.
 
 Thanks,
 Namhyung
