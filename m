@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.177
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797483789;
-	b=ngX9da5/XNgcxMvRjuMBC9jGxi7GxjfU38pSJeLNJnrRq6QaBqAkJxglxWADK9WZfGuw
-	 i+Gk9fiCl2PtVwtdnNrla5+TIDgGH/B8CmBLA2sK3nDy2eN/b+k5jYTeJ4WDXdA4hmZUM
-	 zRZgAPqY9qHZ1ZT++hNn6DX/At0YdRt8Ccr/Okgep54iK5TZs+UuxPcR10goC0pT8SPD5
-	 lNpfimdKi4/DL5Uizwoz0KJAm57KJVlGuY35qEYMCnEpd/rvlrZK6NhqXZPoMMJmNQzOz
-	 i3caSP9vq/VIICbqmR9oJbusUEMUZiBfelYF4gdcW1kVmpCtEdDhvWNr1gWEFPf1BhQ==
+	t=1797486274;
+	b=yKt7eQcLDVdGQnq4THl9svC/x+YUZmtHSqxS6NvPpiwWqSms/aaXAKBy8hCOzpcPLkBu
+	 ly6Rdvc6IOX1VQbiQwfoKt9jyGq8z1CmvEjjvWeBJLuQG39wnuTLhXf/E0lxK3FI7sqVI
+	 kxPzlNxJNHKxgrF03xPJ+zPk3lnG7LqwtJQJrXaR0ckIcuKZy4G1Gpyg/cbMhyCr5M38H
+	 UVssedmH0mbhKH+l7ngPso90I1Xt1BAkRq6hcaiD9+q2gnOW1RNcpHiszWimeGKryPRci
+	 /iHsGiMHLAAbGBRpr8K0BKPbYb/+GHfowFZfs0s1xtIplrLrevmOoAfhOrF8teiDLBA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797483789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486274;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=vY2o60PDi/2OvSyP6ZX4YNlaVToR8wt6EM7pCFLaYYw=;
-	b=YCV5ev/xhZxIiKBwwKrVlUkJt6xlkVviNsUyijM41gnZCOId0zxooF2MkltK6H/kpQcd
-	 0bLPg/W5pC6i3OzDLpuQQql1IxB5Ox/484BVWfGeFiDxKAnDQRsKOF2a0QnuEl2g195mB
-	 zNYjogSDNHPizXOZvJ6xW+0wTpQhR1J1L8YA0n+3dp8q8bwyjct6uGcwTi9KQu/hPiG8Z
-	 dPzEE3eF3oKOMDgMYiZz7a51SUWKWoTrU9u8rhOd+iL7yh4hZcsWDv7IqvTSu6p+6pPlo
-	 dOwqZPuYO+H987y8zJhGXLwJvsIKHrDgxZ32Uyk6s1D36KNAMgMEFQBqVNLDqUD1M7g==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=teyhQOauZts1AIhzg/tNFGj6eOhk0LBxOijlMrzue9w=;
+	b=GykAZ84Knc0k2G+cC7h6DtGr/AyOqYSlToBFStybFsd0K0x1u9O5W+sWvi/FovDRhS+i
+	 Q2+SJB6jpJC45R+7qKMAJxqcXCfGz5J62/ty3TSaQ6Rb6HsinadEFxe5Db4nFUewJgqp6
+	 xBeYL5v29QE6tATpcARLYZHb3mKMiLAFR4VUVuwAyfkvt4BiQNTsql7OK00QqjKBvPONn
+	 p2wMzViW3fT+zNctMJvjI0XBJxHOE+1JVRlHynxoLfEaDCX1JGQbN8g5ZNVINGI6GSz6J
+	 Y+EikMXHVQ26J83FG9GW1wHYPPqNs/tpIJg9J/3qAOxmCppiFQKKm9MuT0m6FySTHUg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ikk6DMn3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tshFeoI1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42DC2606A320
-	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 05:03:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42DC2606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E2B7606A31D
+	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 05:44:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E2B7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ikk6DMn3
-Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-55df91cf1e0so209841cf.0
-        for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 21:03:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797483788; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tshFeoI1
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-387486ad5abso578909eec.0
+        for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 21:44:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797486273; cv=none;
         d=google.com; s=arc-20260327;
-        b=hZgzA+FULZXaU0DkzkaUFaQRyivQdOL7CD8NCDqJzuMv7r5f12SGt7xGO64YhVHEHs
-         W+yR731rUU97KtwMu4yOc93iDGESl+Ovrak9dwfSa+KrbZMvb12zg0sZieCv6PgV9CSk
-         1aUobVI80K9jPOOAAxAsTmM3PGdPrc+4kVMUCEBRh/r4DiSZFZCNyvpX91e6SpAGbA4p
-         HpBssSGkx/Thacs5nWRKHCa/4GqfwNGuCFeIx2omV8EIZaSVr60hfwE0inHUgQ2bbrU9
-         zTqrR4Kb1WmJBNVFwTQ3hqu6hA4QVZoE5Puge22h76QnHbY7oidzc3EMe4RlKLNXOggQ
-         xsrQ==
+        b=CTftkL6+A8NfcDFm6KvD//SonmqxiphxbUTGYmk7gXqnofK1D15PWNuYsCrnZKV8T9
+         kAuVoNbcqLHZJznRcXPaDZEhMSMZyFOkGa4i1MDsNHPbeNGnjO7qPjmOsjmZtjdNQUqP
+         wkeppyftTWN6opy0eqDgtagp0JkV8+yLH39l4vhF93Tc8c/Cvwcn+t7vuIZGLhxHNKgO
+         bvONgUBcikyLnOuV269y1z6i+Vlv9luNYXB8uUwWfpiO8DgAvFOopWS2BrwbaOGoSjKj
+         UD3nyXu2o4PNcmXqJWYaq5Tadz2FcwlHr6iHfS1cbrZdpMMtwhkOL7NSSf1jkJyL3Tcy
+         ENcA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=vY2o60PDi/2OvSyP6ZX4YNlaVToR8wt6EM7pCFLaYYw=;
-        fh=0neoq0mrH+sH/pR8dObuxSETsnjWVCxVJsFpfDO2VXw=;
-        b=MJGYUOEUUUvmGRryitSS2Lskt2ceTtLwKiWmPPAeoOlQgAAr/SS32KIkL0stt+7Y23
-         cb8el065/B1BVY3U8CmyHnnpazFYHrnBinZaqBsKWxs9X/ihibIXozmJMxPy2Ggfo62e
-         Y0wSMVit0PSgMa2dhJOmcaBgWxHWpEQ7/0FdTHIcPv4yFo20lqGDtLLVzKhbJ8aXPOQO
-         UVath0HULfInet81Ftir6z5/1voe2Jv3GmmS7kObpPgv7nWTC2G15FNBcNW9AiWvuZze
-         o1lj9SRHBVPm1eIZpYfy2HQLmhD9ZWrpNrJCPpq1hhYUHQ/orYd77zOydtq5h/8d7RFi
-         dxXg==;
+        bh=teyhQOauZts1AIhzg/tNFGj6eOhk0LBxOijlMrzue9w=;
+        fh=0zVHGC//SC94CWFKHtFt4lnskmkXkJNNy7lE0FDd3Ck=;
+        b=WpZl9nf+JQZjZQs4ZVvAyAI627GXmpBOP/ZggVAHMKxGyM11olhcUn7xIy7aq6Pv5Q
+         luN+qyDiDdHSk9B5/lAwjc/YcfHorle5IeDbD3bJ5tHhXcHUxTUr+DTuGB9/myhPMfvV
+         zXYit9WTxxX3Jv3HRZ+ShE9Szyviy6m6AQM8dV5y7Gi2cjoDw+ewq1omMKf+fWIbBZL2
+         HN+jRXxnthXFm/ECOyTj8ljKjrKYn29gTVjrSOByr2ufha4AKWbo+nHofAyph+2qb4re
+         An0nEy5DNOVhIQT1015CIbWvL1JSOrtsDKJwyz0x/Loj1aolTAUFumY664AGfRbH46nN
+         TL6A==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797483788; x=1798088588; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797486273; x=1798091073; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=vY2o60PDi/2OvSyP6ZX4YNlaVToR8wt6EM7pCFLaYYw=;
-        b=ikk6DMn393md8IfuakvzhZuuphu+q+taCrxaBxy84Q7UvY7XYaCsHz4wybR/bZHEUC
-         7ISy4GS2KCr/AAQtUkVNcNalGdX4ItwNbFjyvh5MhpAtsGVq8o0WNp9Uuoki6zweODaT
-         1VW7Oh3NzVS/xvZN025HiooVxAfIWPQZ6yt4ozg1YBZgkkx1OUrIGDJnwH4K1cF7aUpA
-         +KQAbECb7YcT8zIh1Z0pl77X/xocWc0tML7HOLilb1X6HChwlKxe86vWCfD/K3Yh1Kaw
-         KOWqXbprLqzXXnkKe2ZI6FleYnAHz+HW1t9qFn/tUN4zGc65hfLoPlOOM1g+E1/2dixE
-         WF1A==
+        bh=teyhQOauZts1AIhzg/tNFGj6eOhk0LBxOijlMrzue9w=;
+        b=tshFeoI1aqxUBntGZZNqfxpLrLWX9ggVtJ0yRwZv9P+9VTb3mQ8GFvzJ2kEdmgN41E
+         vXnhj4ssqODjNFpu3Hmx5ee7YVJCI82d6k6cQcAyt1ozz9Tm4g6skwCe19QMpCoDnJSg
+         fZeiMD3jwcTjNrrHPt2FX1ozajr2lGqKc0OuQ8KRkpK5DVczY2Rk2HSJes5pTLVTY1Ta
+         H4R7lP9TIULVee2QdJQ2MWG52I6pKz4TNRWC7/Dhi52LpvpMnXKW3Z4IYcbLNXEJH5hb
+         /Gxc634MgSheabbmzeVweRtw+AtQ5ibJP3wyLLf1clGcUgujpSYQfhE3MdqedcOyuirN
+         1xJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797483788; x=1798088588;
+        d=1e100.net; s=20260707; t=1797486273; x=1798091073;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vY2o60PDi/2OvSyP6ZX4YNlaVToR8wt6EM7pCFLaYYw=;
-        b=xt1aYbWDC92nvjct72E5SA14+O8tCtWKyibwrsk2CHJkS9opPMuFXamyVk3quc4ixF
-         ZaJbMlmLkErIGW0czXpOEKNJRe0EvUkMu9JlDSr9lHkOUGMoqu17DoqlhxA9nJMFRdtj
-         y3Tsut9icjTEemWCSG8kpf0aVzdV3aBDoKzb5nm4UAGz3Ssp/hrqmK4U41sZOTgzt/3D
-         NOi0nYCjUHQeGnfqyM6FnkHxGoUhFjukNf5eBUP6bDFP3ZHcQO6dZEZY51QuxaMGatdF
-         Osvh5MKIHbQ7ajWplwrykvKvTsaSc5EryzZ9OPlHx3beT3HpQr5LFuY8+6DY8Fs6qqNP
-         HjOg==
-X-Forwarded-Encrypted: i=1; AL+hErFwIxVXvwl9ROFUw2FRJjFuaPthdTboVzO2NB8JcwamslDdLIxrSN/6eWlDd4EsW/w0lq450WBUzSN5n9YewHCd@vger.kernel.org
-X-Gm-Message-State: AB4q+uElXBpZ2k4KEllCEv6s98nYepAGgy6pXyI+lhTPb5Uutc7zJzCB
-	KQZAWW9OBMhv+NhoQBHUmQ4ZlRSoPnwnPB57SoDt5jozAML2nI288jI++0ibWWVEjO/fcvtQ7fP
-	L39ysDyeST15eu+YeIx7qrf67f4wYXqN2hD8XsVUW
-X-Gm-Gg: AZFdTZelr3e0nH+DKfW1khzDIFFfXf5wgKfxG7wxWUOIGrydEPIywjiNlsImLUO/n+E
-	upvq5kZdLjYoQ2AiO989o8qSYVS5xLmuSONyIfUPR4ukyoApeh4LXt6bo0rUH5M2YP1UY53QODP
-	sJwRFnYm4OmPDRnPabM8vf3b6+oPvfxcuSUd2ajKxZla7gPdX6ppdYbdzr7QiX8iuDh7GAlUwRf
-	iyZ7fNH19wldsPltrt0I7R8CQT0PqZR5T+FJu4FvMO5mbhI6TD//lzomcsURE7mSWfkegxMKgHv
-	eyCJcn4E5sR0ZYQQhRx2r1lFF1IuYIolFMfsjfd9dEmJ+kcwqOjWeUNU2csI3AhbsnuDp3YQ+Ab
-	qGwjz+fiyaLPQj2NorWyAKi7eFjik2RsH1O04yaanY8mqgA8F6lI6LXbVfA==
-X-Received: by 2002:a05:622a:1f0d:b0:55e:369e:5cd9 with SMTP id
- d75a77b69052e-5604aecf5d5mr6695451cf.16.1797483787332; Wed, 16 Dec 2026
- 21:03:07 -0800 (PST)
+        bh=teyhQOauZts1AIhzg/tNFGj6eOhk0LBxOijlMrzue9w=;
+        b=bK/I6IEbSdN/HpmI/NWfa3KgoeK4VLn2QookxHk4ZGBR38yr9V3jKgf0w7UtYz6kTt
+         vQbci/Dv4VkPF9YSbnOtF7N7wNHTOGW7b2ASj/DYaG8OzF9f+FzqY3JLq3fnZZUX9BmH
+         RncnVdjPmMoWXxCCREGuMUrXzDQdGnK6Cz2lrWq7LveBLdtYt3ZfDlhrHOsO2M44oTZD
+         wt6aZU2omiRPFTKk+4Hjzp6L/9Dggj//2mk8wsxoeCY96MJ/m3o+RUSNgMI5T6MyQzmD
+         fvjYQ7q8tms9XA/H1CLtQESq//gIBIOt1V7hPB81NhmT/kW5Y/4QUwLwxebL8CsL90th
+         qBKA==
+X-Gm-Message-State: AB4q+uE1agTBsLAKmEf1f8bNh4yRQklbTsT73tGyznjthSIAo/eDVujx
+	TnkPNBrhjPr/xgz2AP8sc3bvNt/h96cyjVgCOrQAbBeHcPDmIm+WfBT58GVXFE+/+nme2kUTmb5
+	RRv8nEaYFDEIzMq/CnwYNdTMGhpTf1vAtglQ0
+X-Gm-Gg: AZFdTZcYyMZA3kJ7Axdz0U7n8HhKmntWJaNqVafU/JDj0YnvFDPUHHwxNQhdD86Jj7H
+	tZzv2pusu/U4Czvw+1R7D/+LuynkdaV7QLSPxpGfgpBRn8kduYIgAc9Il7PhIKSCfAEjX4z4Wxn
+	5wHkjyBKvZEWeSOakPvDlPTnqPuoBryIruJkibXfyVknHQQhGesB0m0DQVP4/3q1UHVVFrVkD2C
+	77uXJrZQaWKOZ26c33bSfy+S2WdNdiu70PN8LMeZlpPOAGsx3VaMdjRpkRQLgd+a6wMG+yPzyIA
+	BXH7KwLdiq3SurpiOs39g4dVLg0CbR3T9bdZCwCJ1MQHulUnzuDfgdiR8Rhv7EmfQZU5w7C6/qk
+	feEyTLzIjK32xA4aPwQUDCXRE4TWXyzRcFpk6ShfPtHeHgEWBkm6NnmFtDQ==
+X-Received: by 2002:a05:7301:5781:b0:386:aff0:6109 with SMTP id
+ 5a478bee46e88-38a72209d79mr760281eec.2.1797486273131; Wed, 16 Dec 2026
+ 21:44:33 -0800 (PST)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -104,229 +103,160 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216210357.1287996-1-namhyung@kernel.org> <ayM7pgYnAnQ1eLXT@google.com>
-In-Reply-To: <ayM7pgYnAnQ1eLXT@google.com>
-From: Ian Rogers <irogers@google.com>
-Date: Wed, 16 Dec 2026 21:02:56 -0800
-X-Gm-Features: Aa3M54ozuWKYWTmL2oz5Gz7zsW9zAAtHxDRBo3vgVaFzMqlC2JReW4NMx08dPuw
-Message-ID: <CAP-5=fU17B7=ZZX4TDqFR1yVdpZcD1DtAzCqJVeFovdXaRfhxA@mail.gmail.com>
-Subject: Re: [PATCH v7 00/29] perf dso: Per-binary-type DSO data cache for
- lazy symbols
-To: Namhyung Kim <namhyung@kernel.org>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, 
-	LKML <linux-kernel@vger.kernel.org>, linux-perf-users@vger.kernel.org, 
-	Alireza Haghdoost <haghdoost@uber.com>
+References: <20261217042818.923959-1-sakamotopika@gmail.com>
+ <20261217042818.923959-2-sakamotopika@gmail.com> <sashiko-outbox-274473@kernel.org>
+ <CAB7hY0qwxaHc-9uU7OJaARdzguVBv5kfLDtOzkPpmUWi2gzX-Q@mail.gmail.com>
+In-Reply-To: <CAB7hY0qwxaHc-9uU7OJaARdzguVBv5kfLDtOzkPpmUWi2gzX-Q@mail.gmail.com>
+From: =?UTF-8?B?6Z+p5qCL?= <sakamotopika@gmail.com>
+Date: Thu, 17 Dec 2026 13:44:21 +0800
+X-Gm-Features: Aa3M54pEmAyJyAhVzUG0f_UxNeZDNNutg2dJevJxg9rBjTa0tbBqgbmY8F4vyWw
+Message-ID: <CAB7hY0qZj6JMG1U-692NSg_QTk=tH3AV-wTQ3sPfi7EW871y8Q@mail.gmail.com>
+Subject: Re: [PATCH v3 1/3] perf s390-cpumsf: Drop queued AUX buffers after
+ each scan
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-perf-users@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 5:32=E2=80=AFPM Namhyung Kim <namhyung@kernel.org> =
-wrote:
->
-> On Wed, Dec 16, 2026 at 01:03:28PM -0800, Namhyung Kim wrote:
-> > Hello,
-> >
-> > The DSO data cache currently keeps a single file descriptor, page cache=
-,
-> > file size, and error state per DSO, assuming all reads target the same
-> > binary type.  In practice, a DSO may need cached access to more than on=
-e
-> > backing file -- for example, the runtime binary for annotation or trace
-> > decoding alongside a separate debuginfo/symtab file for lazy symbol nam=
-e
-> > loading.
-> >
-> > To avoid interfering with the cached runtime binary, lazy symbol loadin=
-g
-> > previously reopened, read, and closed the symbol table file on every
-> > lookup.
-> >
-> > This series generalizes the DSO data cache to track independent state
-> > per binary type and switches lazy symbol loading to use it:
-> >
-> > 1. Lockless type lookup and lighter cache locking (patches 1-4):
-> >    Make binary-type lookups lockless once resolved, switch DSO data
-> >    locking to a reader-writer lock to reduce contention, and include
-> >    related prep fixes.
-> >
-> > 2. Data cache state encapsulation (patches 5-10):
-> >    Hide DSO data status, size, and open state behind helper interfaces
-> >    so callers do not reach into internal fields directly.
->
-> Ok, I think it's ok to merge up to this point.  Will address other
-> issues in v8.  Please tell me if you have concerns.
-
-Sgtm. Other than nits, for 1 to 10:
-
-Reviewed-by: Ian Rogers <irogers@google.com>
-
-Thanks,
-Ian
-
-> Thanks,
-> Namhyung
->
-> >
-> > 3. Per-binary-type data cache (patches 11-20):
-> >    Split cached descriptors, pages, sizes, and error states by binary
-> >    type, track open/error states locklessly using per-type bitmasks,
-> >    add a single-lock read fast path, thread the type through the data
-> >    cache APIs, add multi-type cache tests, and reuse resolved binary
-> >    types in existing callers.
-> >
-> > 4. Lazy symbol loading over the DSO data cache (patches 21-29):
-> >    Handle standalone DSOs and transient fd exhaustion cleanly, establis=
-h
-> >    a single lock order between the DSO lock and the global open-file
-> >    lock (avoiding an extra per-DSO mutex), preserve cached file sizes
-> >    across LRU fd eviction so cached pages stay off the global open
-> >    lock, reuse the cached symbol table file for lazy lookups, release
-> >    its cached pages once all names are loaded, and add corresponding
-> >    tests.
-> >
-> > Changes in v7:
-> >
-> > * No changes, just rebased onto the perf-tools-next
-> >
-> > v6: https://lore.kernel.org/r/20261216175141.1175133-1-namhyung@kernel.=
-org
-> >
-> > * Rebased on top of Ian's lazy-loading fixes and improvements,
-> >   integrating buffered bulk lazy symbol name reads with the DSO data
-> >   cache.
-> >
-> > * Addressed Sashiko v5 review feedback:
-> >   - Clamped cached read sizes to the remaining file size in the read
-> >     fast path so reads crossing EOF (such as 4 KiB-aligned symbol
-> >     tables) return cleanly without entering cached_io() at EOF.
-> >   - Bounded consecutive -EMFILE open retries per entry before falling
-> >     back to DSO_DATA_STATUS_ERROR, and updated the lazy open_failed
-> >     test to cover the bounded retry fallback.
-> >
-> > * Intentionally left unchanged in this series:
-> >   - Global open-file lock serialization on uncached open/stat/read
-> >     syscalls, which is an existing property of the DSO data cache and
-> >     left for separate follow-up work (cache hits already avoid it).
-> >   - Unbounded per-DSO cached symbol-table pages on single-symbol lookup
-> >     paths that do not trigger a full name load, as well as purging
-> >     shared cache pages when symtab and binary types coincide.
-> >   - The corner case where a host and container binary sharing a build-I=
-D
-> >     overwrites dso->nsinfo.
-> >
-> > v5: https://lore.kernel.org/r/20261216060030.1035826-1-namhyung@kernel.=
-org
-> >
-> > * Addressed Sashiko v4 review feedback on thread-safety annotations,
-> >   lockless per-type status bitmasks, commit splitting, preserving
-> >   file sizes across LRU descriptor eviction, and symbol name read
-> >   bounds.
-> >
-> > v4: https://lore.kernel.org/r/20261214000421.407395-1-namhyung@kernel.o=
-rg
-> >
-> > * Addressed Sashiko v3 review feedback on size allocation error
-> >   handling, single-lock cache-hit reads, canonical open locking,
-> >   debuglink EMFILE retries, and avoiding stale unresolved binary types.
-> >
-> > v3: https://lore.kernel.org/r/20261212051736.195902-1-namhyung@kernel.o=
-rg
-> >
-> > * Addressed Sashiko v2 review feedback on lockless type lookup, bounded
-> >   open namespace switching, error propagation, and gcc warnings; applie=
-d
-> >   Reviewed-by and Tested-by tags from Alireza Haghdoost.
-> >
-> > v2: https://lore.kernel.org/r/20261210074926.84472-1-namhyung@kernel.or=
-g
-> >
-> > * Addressed Sashiko v1, Ian Rogers, and Alireza Haghdoost feedback on
-> >   lockless binary-type lookup, rwsem locking, canonical lock ordering,
-> >   batch symtab_type reads, and freeing cached symtab pages.
-> >
-> > v1: https://lore.kernel.org/r/20261206224731.3306351-1-namhyung@kernel.=
-org
-> >
-> > Testing:
-> > * checkpatch.pl: 0 errors.
-> > * Builds: clang (WARN_CONTEXT_ANALYSIS=3D1), gcc (-Wall -Werror), and
-> >   NO_LIBELF=3D1 (-Wall -Werror).
-> > * perf test: "DSO data" (5 subtests), "Lazy symbol" (7 subtests),
-> >   "Lazy symbol loading parity with eager loading", "Lazy symbol loading
-> >   tests", and "dso_needs_ns" passed with clang and gcc; "DSO data",
-> >   "Duplicate selection without names", and "dso_needs_ns" passed with
-> >   NO_LIBELF=3D1 (2 ELF shell tests skipped). "Object code reading" fail=
-ed
-> >   unprivileged due to kptr_restrict=3D1.
-> > * perf bench internals symbols -i 3 -n 10 --lazy-load-symbols passed
-> >   with clang.
-> >
-> > AI assistance disclosure:
-> > Developed and revised with Gemini under my direction (rebasing onto
-> > tmp.perf-tools-next, resolving conflicts, addressing review feedback,
-> > updating tests, and drafting this cover letter).  I reviewed all change=
+Thanks for the review. I tested two scans of the same synthetic
+indexed CPU-MSF file on x86. Both the baseline and v3 processed
+AUXTRACE_INFO on each scan and produced the same sample counts. Both
+also left the old decoder=E2=80=99s log fd open and truncated the log when =
+the
+second decoder reopened it. That behavior predates v3. I=E2=80=99d keep thi=
 s
-> > and ran the builds and tests above.
-> >
-> > Thanks,
-> > Namhyung
-> >
-> >
-> > Namhyung Kim (29):
-> >   perf dso: Add lockless fast path in dso__find_binary_type()
-> >   perf intel-pt: Defer auxtrace cache allocation until cache add
-> >   perf dso: Save errno before pr_debug() in do_open()
-> >   perf dso: Use rw_semaphore for dso_data locking
-> >   perf dso: Add dso__data_status() helper
-> >   perf auxtrace: Use dso__data_size() in addr_filter__entire_dso()
-> >   perf dso: Make dso__data_file_size() static
-> >   perf dso: Add dso__data_set_file_size() helper
-> >   perf dso: Add dso__data_is_open() helper
-> >   perf dso: Pass binary type to internal dso data helpers
-> >   perf dso: Track DSO data status per binary type using bitmasks
-> >   perf dso: Maintain separate fd and cache per binary type
-> >   perf dso: Add read fast path to data_read_write_offset()
-> >   perf dso: Pass binary type to dso__data_get_fd()
-> >   perf dso: Pass binary type to dso__data_size()
-> >   perf dso: Pass binary type to dso__data_read_offset()
-> >   perf dso: Pass binary type to dso__data_read_addr()
-> >   perf dso: Pass binary type to dso__data_write_cache_*()
-> >   perf test: Add tests for multiple binary types in DSO data cache
-> >   perf dso: Reuse resolved binary_type in unwind and intel-pt
-> >   perf dso: Allow standalone DSOs in dso__list_add()
-> >   perf dso: Do not mark permanent error on EMFILE
-> >   perf dso: Order dso__lock() before dso__data_open_lock
-> >   perf dso: Add locked variants of dso__data_size() and
-> >     dso__data_read_offset()
-> >   perf dso: Preserve file size on LRU fd eviction
-> >   perf test: Lower RLIMIT_NOFILE before first lookup in lazy open_faile=
-d
-> >     test
-> >   perf symbols: Use dso data cache in dso__load_symbol_names()
-> >   perf dso: Free symtab data cache in dso__named_symbols()
-> >   perf test: Add lazy symbol DSO data cache test
-> >
-> >  tools/perf/builtin-script.c        |   6 +-
-> >  tools/perf/tests/code-reading.c    |   1 +
-> >  tools/perf/tests/dso-data.c        | 477 +++++++++++++-
-> >  tools/perf/tests/namespaces.c      |   3 +-
-> >  tools/perf/tests/symbol-lazy.c     | 156 ++++-
-> >  tools/perf/util/auxtrace.c         |   6 +-
-> >  tools/perf/util/cs-etm.c           |   5 +-
-> >  tools/perf/util/disasm.c           |   7 +-
-> >  tools/perf/util/dlfilter.c         |   4 +-
-> >  tools/perf/util/dso.c              | 955 ++++++++++++++++++++---------
-> >  tools/perf/util/dso.h              |  68 +-
-> >  tools/perf/util/intel-pt.c         |  40 +-
-> >  tools/perf/util/machine.c          |   6 +-
-> >  tools/perf/util/symbol-elf.c       | 125 ++--
-> >  tools/perf/util/symbol.c           |   1 +
-> >  tools/perf/util/thread.c           |   7 +-
-> >  tools/perf/util/unwind-libdw.c     |   4 +-
-> >  tools/perf/util/unwind-libunwind.c |  30 +-
-> >  18 files changed, 1485 insertions(+), 416 deletions(-)
-> >
-> > --
-> > 2.98.0.rc1.278.g4ba0cf19fe-goog
-> >
+series focused on Bugzilla #216995: drop queued AUX buffers before
+unmapping the file at reader exit, and handle the decoder replacement
+issue separately.
+
+
+=E9=9F=A9=E6=A0=8B <sakamotopika@gmail.com> =E4=BA=8E2026=E5=B9=B412=E6=9C=
+=8817=E6=97=A5=E5=91=A8=E5=9B=9B 13:41=E5=86=99=E9=81=93=EF=BC=9A
+>
+> Thanks for the review. I tested two scans of the same synthetic indexed C=
+PU-MSF file on x86. Both the baseline and v3 processed AUXTRACE_INFO on eac=
+h scan and produced the same sample counts. Both also left the old decoder=
+=E2=80=99s log fd open and truncated the log when the second decoder reopen=
+ed it. That behavior predates v3. I=E2=80=99d keep this series focused on B=
+ugzilla #216995: drop queued AUX buffers before unmapping the file at reade=
+r exit, and handle the decoder replacement issue separately.
+>
+> <sashiko-bot@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=8817=E6=97=A5=E5=
+=91=A8=E5=9B=9B 12:41=E5=86=99=E9=81=93=EF=BC=9A
+>>
+>> Thank you for your contribution! Sashiko AI review found 2 potential
+>> issues to consider:
+>> - [Medium] perf s390-cpumsf: re-scan overwrites session->auxtrace and
+>>   leaks logs
+>> - [Low] perf s390-cpumsf: missing Fixes tag for 33d9e1832e52 in
+>>   free_events()
+>> --
+>>
+>> commit 37da993daaea649ef90f941e8618280adc29e3bc
+>> Author: dong.hd <sakamotopika@gmail.com>
+>>
+>> > perf s390-cpumsf: Drop queued AUX buffers after each scan
+>> >
+>> > When the reader maps the entire file, queued AUX buffers can point
+>> > directly into that mapping. The s390 CPU-MSF decoder retains pending
+>> > buffers until session teardown. Unmapping the file at reader exit
+>> > would leave those buffers pointing into the old mapping.
+>> >
+>> > Drop the buffers in free_events(), before the reader releases its
+>> > mapping. Clear the current buffer pointer and reset the heap and queue
+>> > state so the next scan starts with empty queues.
+>> >
+>> > Keep the per-queue log streams open until session teardown. Reopening
+>> > the sample and counter logs with "w" would truncate them. Since the
+>> > private queue object is reused, refresh its CPU at each queue setup.
+>> >
+>> > Signed-off-by: dong.hd <sakamotopika@gmail.com>
+>>
+>> [Severity: Low]
+>> This fixes the empty s390_cpumsf_free_events() stub introduced in commit
+>> 33d9e1832e52 ("perf report: Add GUI report support for s390 auxiliary tr=
+ace").
+>> Should this include:
+>>
+>>   Fixes: 33d9e1832e52 ("perf report: Add GUI report support for s390 aux=
+iliary trace")
+>>
+>> > diff --git a/tools/perf/util/s390-cpumsf.c b/tools/perf/util/s390-cpum=
+sf.c
+>> > index c17dbe232c54e..809bc73245545 100644
+>> > --- a/tools/perf/util/s390-cpumsf.c
+>> > +++ b/tools/perf/util/s390-cpumsf.c
+>>
+>> [ ... ]
+>>
+>> > @@ -995,8 +992,34 @@ s390_cpumsf_process_auxtrace_event(struct perf_se=
+ssion *session,
+>> >       return 0;
+>> >  }
+>> >
+>> > -static void s390_cpumsf_free_events(struct perf_session *session __ma=
+ybe_unused)
+>> > +static void s390_cpumsf_free_events(struct perf_session *session)
+>> >  {
+>> > +     struct s390_cpumsf *sf =3D container_of(session->auxtrace, struc=
+t s390_cpumsf, auxtrace);
+>> > +     struct auxtrace_queues *queues =3D &sf->queues;
+>> > +     unsigned int i;
+>> > +
+>> > +     auxtrace_heap__free(&sf->heap);
+>> > +     for (i =3D 0; i < queues->nr_queues; i++) {
+>> > +             struct auxtrace_queue *queue =3D &queues->queue_array[i]=
+;
+>> > +             struct s390_cpumsf_queue *sfq =3D queue->priv;
+>> > +             struct auxtrace_buffer *buffer, *tmp;
+>> > +
+>> > +             /*
+>> > +              * Drop buffers that may point into the reader's mapping=
+, but
+>> > +              * keep sfq: reopening its logs on the next scan would t=
+runcate them.
+>> > +              */
+>> > +             if (sfq)
+>> > +                     sfq->buffer =3D NULL;
+>> > +             list_for_each_entry_safe(buffer, tmp, &queue->head, list=
+) {
+>> > +                     list_del_init(&buffer->list);
+>> > +                     auxtrace_buffer__free(buffer);
+>> > +             }
+>> > +             queue->set =3D false;
+>> > +     }
+>> > +     queues->new_data =3D false;
+>> > +     queues->populated =3D false;
+>> > +     queues->next_buffer_nr =3D 0;
+>> > +     sf->data_queued =3D false;
+>> >  }
+>>
+>> [Severity: Medium]
+>> Can a second perf_session__process_events() scan overwrite session->auxt=
+race
+>> and leak the retained struct s390_cpumsf and open log streams?
+>>
+>> When a session is scanned again (for example via perf.session.process_ev=
+ents()
+>> in tools/perf/util/python.c), __perf_session__process_events() re-encoun=
+ters
+>> PERF_RECORD_AUXTRACE_INFO and calls s390_cpumsf_process_auxtrace_info().
+>>
+>> That function does not check whether session->auxtrace is already set, s=
+o it
+>> allocates a new decoder and overwrites session->auxtrace.  This leaks th=
+e
+>> retained sf, sfq objects, and open log streams while reopening the log f=
+iles
+>> with "w" and truncating them.
+>>
+>> If a later scan reuses sf without re-processing PERF_RECORD_AUXTRACE_INF=
+O,
+>> clearing sf->data_queued and queues->populated without re-running
+>> auxtrace_queues__process_index() drops index pre-queuing and leaves trai=
+ling
+>> auxtrace records undecoded because s390_cpumsf_flush() is a no-op.
+>>
+>> --
+>> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217042818.9=
+23959-1-sakamotopika@gmail.com?part=3D1
