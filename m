@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797538551;
-	b=X8LRpY/qjwP14Op7J4KOlICjZIGrEj/hYE+osAffEE3Sk5wJh5OitrSrjJz52Er2mVQw
-	 N9gqTgn6/EEkO6K2R0itTCOjVVF2+r1b9vVWo4CXrJeQmJm3T18ltWX74NB+YaqUfWgNr
-	 zRJ3PKLLnrPJrIthFyCPzMoOoLNuJdO/8Ehki7MkgrxrM2FnTP1U65agO6m3+/OXZlfc1
-	 DjjYAJKB+GIjG1td4tevqZzEdhqi1wEbJ8NXH4l/FcV4LQePZBVfhXmvadWqfcowi7Yt6
-	 +FGeHgwpv459Swt6v3P63HLE3YLLefWi9v8UDPnJEAoyYp76aRLq9VNQ1HK4lW6Al3g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538551;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lGnvno9cqSxHBoX/5R/1LcaLSk00tggduQX2tGRvPUs=;
-	b=0IJbVMLEzbgySWcZewAZHULHFDi7RaHaKR+xlgw6f7CPOrISyPYXVgEs+0OJ6sc26bm4
-	 77yKX0wA6Bavj3dy9IbHgbVv34buTcxIraptBQ2RXNABdIxeUPnvx4ol8u2WQtQ0DJ+ZL
-	 CdPdxHa+36thCX3tdvfYlrNl45RKBUZMwIq0Thy7J5oTGVfkm65KgABVUQJGbAWfm+ctq
-	 sNVrOKYhsQzMpWK+JHJniqpxmqNqnPZMesO87YFZ2vT4vMgjkkmo/Y+ZKsrWzPe901Nw+
-	 42d42iJ6XFUdwpnVidN0ENXu4o6WPkvk5ftHzizwA+wyPd6XuH8JTejKMjRSKWdZo0w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4D8BKCV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797539200;
+	b=JK7E6sPo4ud0Pg1gOSDqCN93wsNuruGxE/HY21RrkE8l9mftAX0Kk4MorzOGD2kTpLTM
+	 QhF5mUtSDeJj1UqThVc3yh1bo2uXU2RHrvU/gbMEv7kRSmnBoXikJ39lpkVyBar4qdCON
+	 7CAnIqIwBQQJVT7hf4HTweL/FaZYpxArqWuL8CvXSjrYbAucO3CIKDT5F3+PteT6ko/7p
+	 1ARhDvhHl9Vrhh4LqztG9r2pbxKDABlrO3sfQNym5B5JkN4f1CYmUVfi7jKvWHqz5WCa2
+	 n20Ijm5Ua9GiletnOyu9lp0pH0Deqovb9/YAw7+G+k2ulN+Y8xQMUnOB8s/vr0INqhA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797539200;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=8yqn2Nxw1IhzZWis1QlmSl6/xtTU+yiu4iQ+nLAY7vU=;
+	b=Ujag3iRURWdJntHtLR4EVD7nETIBPzX3/OCLB7Jhj8npb2VFUugdVz0iZ6Gu9edOB9X6
+	 wjepn4QPl1ON36s66WqEANYWh7tAGQ+rnd13odhg21tI4vKlTAk0XCCB8l6G1kO4NyiHI
+	 0O3ltNu72+lJbmw5V3S44NzgjR22a3HzS3j26wie930cFLvj0AiFE+E5fGG94DfZcdoB1
+	 YKh4ikwreSkHPPwF96bRgtOefSdl+7W4QqhubBu1va0MZUt7yQ6Vs3eDM0/maIy4C0zwX
+	 mvyehzAB5cwPhczTzrIRmk+Uqbd2gQhMCo6be75dc8RzcKyoRpRfl8AIsRjLZAGo54Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elesuHuc;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31854606A32E;
-	Thu, 17 Dec 2026 20:15:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78180606A31D
+	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 20:26:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4D8BKCV
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797538550;
-	b=eAwZGh/9Xo3pKt37UL3oRn91XLbu3Ih5aPsRa8pNfP2VOcK/WVujWVin4iAyB9K8JMjm
-	 qnpYripqGsigFFnzCwIkkWJqJEPjJg7Q0nE0DmK+38A6LfxDMqZwpDbLPmRUvjHXJz0Qs
-	 JtInrNgFJ3aHE9AEhBEJ0MjRlCZ49duSBUbO96JqpqAEuyZ6uausnFUQkOKF82wv3zDNn
-	 sAm+Oh9hzlof2qEdJHijeOpybletYn+SdAwcT2JqQB/AvDXguof4x0YhHzxz1oxHEHzKp
-	 YOXOVbWnfC6w39wK8krt8mPX2fiysUNz5li+T0Q9SzOImPDKYGKXqIFt/0dxIDFeTsw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797538550;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lGnvno9cqSxHBoX/5R/1LcaLSk00tggduQX2tGRvPUs=;
-	b=r1xMHyHvuUvElgdTXxLgjm724k+7jBdKi4NoZ9EeH73AY+wG5ZQ5dnroBbT6pRNMW73J
-	 F34+4V494Nj5YRkupYcWGEsMbN+dHCnfknk6bKTi0uc0rKXezQXGE6CxRaa4f9YOfh3kb
-	 SZytzncGN30/fC9BlupGX62xmJV6ZgYlSPnqCPYL/53RRvaqdtBQKLctWleZzLx/DuOIt
-	 J6rtmHeXOUii5Qio6B647RVZT3SHNstt2tC9geW/qahUYRSNm6LElm59IoAwZoOWij3Dr
-	 E9ylYfTcc3kDdI4PU9tc94fX5qjQ6/CjPJ+P2zXqV+MymlehnRbOlUQ6i8MtrDh1mvA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 88C601F000DA;
-	Thu, 17 Dec 2026 20:15:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elesuHuc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E95501F000D9;
+	Thu, 17 Dec 2026 20:26:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538550;
-	bh=lGnvno9cqSxHBoX/5R/1LcaLSk00tggduQX2tGRvPUs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=S4D8BKCVsQ/2JSagEOnQM9PfOd+S8d7rhMfqfU/YUM6QnOgTZWjjo+lP0jmZIjVZy
-	 fiQh9SWvg2oVG5DdnZx5XXXAmDFeh5x4lOwQrcsRUr/6412S9aIBlJSJjXF/te/QP6
-	 DrC73LXCv/YMqpeBu+2+irspQRw+47hkUMekyXaZmDOdqZv9xcykjVywdCxM06V/hX
-	 bFMYJcPjJKYVHxTe6DfhOidWL3Hp0PrfNUV3jc9+e1l+4QsjIXojb9fHsL1SxkRE/i
-	 PlzXbjx3Sjlpl3ieemT1bK0FnpVTRugVLdD3bf+M0qWQHbmn1G8i7oU+byVR4x3Gud
-	 1c2b/iU3KSTpg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 142AE41280;
-	Thu, 17 Dec 2026 20:15:49 +0000 (UTC)
-From: Jacob Lefkowitz via B4 Relay <devnull+jlefkowi.akamai.com@kernel.org>
-Date: Thu, 17 Dec 2026 20:15:33 +0000
-Subject: [PATCH 2/3] perf jevents: add Zen 5 data fabric CXL BW events
+	s=k20260515; t=1797539200;
+	bh=8yqn2Nxw1IhzZWis1QlmSl6/xtTU+yiu4iQ+nLAY7vU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=elesuHucsrBAzQ9CQImh85EcyNaoVwNZ8Xf2uYTqgY9YqIE8rkrIhp3F23WdySDCM
+	 QaRJ+ukiVpXzBd9j5d6LMx7IOQje5e1TYYIanKbCxRYHUwoWbBehoQxifNAB/oTGT+
+	 zD9bBtQlMXTyg376WLHkB8k7KncNJygne4uRXLKAr5wR1/qYj3WQqOKe1FkXc12MJq
+	 XCTdwYeo7Rj6/yg24/rhVIcpDnRL/vPaEq6+WqVdjPFpIXl6jUeWJN69vt9650jHWL
+	 uHrh+ZQO4CtLh7tQ5dd4gL96hWJQMrmAhTx2z/u8EV1lI0UA1rLwetEGvTvq6bP7qV
+	 R9e3dKUSDDavg==
+Message-ID: <sashiko-outbox-276181@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] perf jevents: add Zen 4/5 PCIe DMA BW metrics
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jacob Lefkowitz" <jlefkowi@akamai.com>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261217-b4-pcie-and-cxl-metrics-v1-1-8de65fab1d20@akamai.com>
+References: <20261217-b4-pcie-and-cxl-metrics-v1-0-8de65fab1d20@akamai.com>
+ <20261217-b4-pcie-and-cxl-metrics-v1-1-8de65fab1d20@akamai.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -82,142 +60,71 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-b4-pcie-and-cxl-metrics-v1-2-8de65fab1d20@akamai.com>
-References: <20261217-b4-pcie-and-cxl-metrics-v1-0-8de65fab1d20@akamai.com>
-In-Reply-To: <20261217-b4-pcie-and-cxl-metrics-v1-0-8de65fab1d20@akamai.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>
-Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
- mpelland@akamai.com, bchaney@akamai.com, jacoblefk@gmail.com, 
- Jacob Lefkowitz <jlefkowi@akamai.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3725;
- i=jlefkowi@akamai.com; h=from:subject:message-id;
- bh=n850YsfqTheHTC10Yd6J/5bwpTqaCN8SUtfvdGcpnxU=;
- b=owEBbQKS/ZANAwAKAdLKfgzjwTS1AcsmYgBrJELykUO1LP8ecdi7fKR5B5pQ6Ev96oCnh3boa
- FCzr9ZjNvOJAjMEAAEKAB0WIQQKFmVpIhg7hFI7scTSyn4M48E0tQUCayRC8gAKCRDSyn4M48E0
- tdqKD/9J/wFl2Z155wPLP8X/I67kPyzRMjbJY0Nnzy0bUMGY7T5JX6hNLDP/D8c/0yRE2wWycNF
- u6LjiOpfBtsg2wkT+/1JNw0Eli3aEGqEk+B/9frYGQ4yri3P8AoxCyMD8gtPz+M25AMkacjq3jt
- 6Ox29fSFnvdUwSaD8gWNfWnneMgb/JMcvwshHnXFd5cxyGIIkHwTBOfDpCGo/jNEm1wPOH5inhQ
- 6lTnB+4IE+5hnoqXWQXaYXNeX32AsKGAkpXZnUZZP+iCHNzjvitFr+vuGxCXhzypqly95MsmlK9
- tKbSQGFj1n/sIjhyurfOlzgWlSsb9XNID1YUDlihbA29P62JW3nIuqo1xfBb2HrOn3dWYViooEN
- z0rIsJY+NuotIXztrfTFNcKvXOEvL0kAgV9Sku5ekQ6g32JRu6WvKWWpk0jhJ5nFXzVTU3NWCGF
- PrXJckYBTUCitQI1O897KeGHMJnMNqfwBfbHJ66l/nf0fDmyhZx1mrzIXSWz79oDN6ACW0nbfPX
- urKlTzdRyNqIadyaMAuO35pYyCkYgV5/J9CMXlI+E53+yIwLvXLCE0VyKyhEZaROQSJkUCWMmSZ
- i50rrmzToQuiEnFyuf8PxIuFqMf5GdMS5M+YYhKKJ1Fj8N8Lo1n8edAAz7ZWuQM5+rimp8bcZ7X
- 6gDE2DHKncuNNOQ==
-X-Developer-Key: i=jlefkowi@akamai.com; a=openpgp;
- fpr=0A16656922183B84523BB1C4D2CA7E0CE3C134B5
-X-Endpoint-Received: by B4 Relay for jlefkowi@akamai.com/default with
- auth_id=1357
-X-Original-From: Jacob Lefkowitz <jlefkowi@akamai.com>
-Reply-To: jlefkowi@akamai.com
-Content-Transfer-Encoding: 7bit
+Date: Thu, 17 Dec 2026 20:26:39 +0000
 
-From: Jacob Lefkowitz <jlefkowi@akamai.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] perf jevents: AmdDfPcieDma() omits socket split metrics on Zen 5
+--
 
-Add AMD Zen 5 Data Fabric events for tracking CXL memory read and write
-bandwidth across the four CXL instances.
+commit b047aecc93ad557fee2c8cdb073e28546954db40
+Author: Jacob Lefkowitz <jlefkowi@akamai.com>
 
-The list of events added are:
-- local_or_remote_socket_read_data_beats_cxl_(0|1|2|3),
-- local_or_remote_socket_write_data_beats_cxl_(0|1|2|3)
+perf jevents: add Zen 4/5 PCIe DMA BW metrics
 
-Each event counts 64-byte data beats transferred over a CXL link using
-event codes 0x31f, 0x35f, 0x39f, and 0x3df--representing 0-3,
-respectively--with UMasks 0xffe (read) and 0xfff (write).
+This commit adds PCIe DMA bandwidth metrics for AMD Zen 4 and Zen 5 to
+amd_metrics.py using Data Fabric read and write beat events.
 
-Event descriptions, event codes, and unit masks can be found in Sections
-8.1.1 through 8.1.5.2 of the PPR for AMD Family 1Ah Model 02h, Revision
-C1 Processors.
+> diff --git a/tools/perf/pmu-events/amd_metrics.py b/tools/perf/pmu-events=
+/amd_metrics.py
+> index 42569b9153f45..b05a7ae4b1a22 100755
+> --- a/tools/perf/pmu-events/amd_metrics.py
+> +++ b/tools/perf/pmu-events/amd_metrics.py
+> @@ -494,6 +494,115 @@ def UncoreL3():
+>      ], description=3D"L3 cache breakdown per CCX")
+> =20
+> =20
+> +def AmdDfPcieDma() -> Optional[MetricGroup]:
 
-Signed-off-by: Jacob Lefkowitz <jlefkowi@akamai.com>
----
- .../pmu-events/arch/x86/amdzen5/data-fabric.json   | 64 ++++++++++++++++++++++
- 1 file changed, 64 insertions(+)
+[ ... ]
 
-diff --git a/tools/perf/pmu-events/arch/x86/amdzen5/data-fabric.json b/tools/perf/pmu-events/arch/x86/amdzen5/data-fabric.json
-index fa06569d881d..cfc9eb191092 100644
---- a/tools/perf/pmu-events/arch/x86/amdzen5/data-fabric.json
-+++ b/tools/perf/pmu-events/arch/x86/amdzen5/data-fabric.json
-@@ -1630,5 +1630,69 @@
-     "UMask": "0xf3e",
-     "PerPkg": "1",
-     "Unit": "DFPMC"
-+  },
-+  {
-+    "EventName": "local_or_remote_socket_read_data_beats_cxl_0",
-+    "PublicDescription": "Read data beats (64 bytes) for transactions between local or remote socket and the CXL interface at Link 0.",
-+    "EventCode": "0x31f",
-+    "UMask": "0xffe",
-+    "PerPkg": "1",
-+    "Unit": "DFPMC"
-+  },
-+  {
-+    "EventName": "local_or_remote_socket_read_data_beats_cxl_1",
-+    "PublicDescription": "Read data beats (64 bytes) for transactions between local or remote socket and the CXL interface at Link 1.",
-+    "EventCode": "0x35f",
-+    "UMask": "0xffe",
-+    "PerPkg": "1",
-+    "Unit": "DFPMC"
-+  },
-+  {
-+    "EventName": "local_or_remote_socket_read_data_beats_cxl_2",
-+    "PublicDescription": "Read data beats (64 bytes) for transactions between local or remote socket and the CXL interface at Link 2.",
-+    "EventCode": "0x39f",
-+    "UMask": "0xffe",
-+    "PerPkg": "1",
-+    "Unit": "DFPMC"
-+  },
-+  {
-+    "EventName": "local_or_remote_socket_read_data_beats_cxl_3",
-+    "PublicDescription": "Read data beats (64 bytes) for transactions between local or remote socket and the CXL interface at Link 3.",
-+    "EventCode": "0x3df",
-+    "UMask": "0xffe",
-+    "PerPkg": "1",
-+    "Unit": "DFPMC"
-+  },
-+  {
-+    "EventName": "local_or_remote_socket_write_data_beats_cxl_0",
-+    "PublicDescription": "Write data beats (64 bytes) for transactions between local or remote socket and the CXL interface at Link 0.",
-+    "EventCode": "0x31f",
-+    "UMask": "0xfff",
-+    "PerPkg": "1",
-+    "Unit": "DFPMC"
-+  },
-+  {
-+    "EventName": "local_or_remote_socket_write_data_beats_cxl_1",
-+    "PublicDescription": "Write data beats (64 bytes) for transactions between local or remote socket and the CXL interface at Link 1.",
-+    "EventCode": "0x35f",
-+    "UMask": "0xfff",
-+    "PerPkg": "1",
-+    "Unit": "DFPMC"
-+  },
-+  {
-+    "EventName": "local_or_remote_socket_write_data_beats_cxl_2",
-+    "PublicDescription": "Write data beats (64 bytes) for transactions between local or remote socket and the CXL interface at Link 2.",
-+    "EventCode": "0x39f",
-+    "UMask": "0xfff",
-+    "PerPkg": "1",
-+    "Unit": "DFPMC"
-+  },
-+  {
-+    "EventName": "local_or_remote_socket_write_data_beats_cxl_3",
-+    "PublicDescription": "Write data beats (64 bytes) for transactions between local or remote socket and the CXL interface at Link 3.",
-+    "EventCode": "0x3df",
-+    "UMask": "0xfff",
-+    "PerPkg": "1",
-+    "Unit": "DFPMC"
-   }
- ]
+> +    name =3D "lpm_df_pcie_socket"
+> +    where =3D "over all units"
+> +    socket_metrics =3D [
+> +        df_metric(f"{name}_total", "read plus write", all_rd + all_wr, w=
+here),
+> +        df_metric(f"{name}_rd", "read", all_rd, where),
+> +        df_metric(f"{name}_wr", "write", all_wr, where),
+> +        df_metric(f"{name}_local", "local-socket read plus write",
+> +                  all_rd_l + all_wr_l, where),
+> +        df_metric(f"{name}_remote", "remote-socket read plus write",
+> +                  all_rd_r + all_wr_r, where),
+> +    ]
+> +
+> +    # upstream_dma_{read,write}_bandwidth_for_{local,remote}_socket.
+> +    # These metrics exist on Zen 5 already.
+> +    if _zen_model =3D=3D 4:
+> +        socket_metrics +=3D df_split(name, where, all_rd_l, all_rd_r, al=
+l_wr_l, all_wr_r)
 
--- 
-2.53.0
+[Severity: Low]
+Should df_split() also be included in lpm_df_pcie_socket on Zen 5?
 
+The upstream_dma_{read,write}_bandwidth_for_{local,remote}_socket metrics in
+amdzen5/recommended.json use different names and belong only to the
+data_fabric group.  Guarding df_split() with _zen_model =3D=3D 4 causes
+perf stat -M lpm_df_pcie_socket_rd_local to fail on Zen 5.
 
+It also leaves lpm_df_pcie_socket with 9 metrics on Zen 4 versus 5 on Zen 5,
+unlike other lpm_* groups in amd_metrics.py that emit standardized names
+alongside vendor metrics.
+
+Calling df_split() unconditionally removes the special case and adds no ext=
+ra
+hardware events to lpm_df_pcie_socket on Zen 5, since
+lpm_df_pcie_socket_local and lpm_df_pcie_socket_remote already collect the
+same local and remote events.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-b4-pcie-an=
+d-cxl-metrics-v1-0-8de65fab1d20@akamai.com?part=3D1
