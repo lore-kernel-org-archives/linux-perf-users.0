@@ -1,54 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497420;
-	b=ke//0CYEr2WV5Sg5RozhknxkLGLHxWpLbwGVDILd3ARzz9vDdQJsbw5wdf6NB0/w3xXD
-	 fUfr8yRsgnBSdpRWSM4gYnpR880EWcL4b1w8pyTkio61JxO+LOaPnDu7eDKelYsVZD0J2
-	 YLfjzkRYfEXx+276a2xRBbbMlCErhJ/ItsDPOIRMdwxB29TJYmChnmKFNdZ1KzE4Ja9cf
-	 XDh2zG1ZWMW0Q0uxEMMvMLv2yz4hLGZJXszurQTWYzsefNTgRpj9XTMlEzEtuWBUnkOoq
-	 9hBg2jmAs0wZDu8ID1EJ2/O7oTSTccQTxH0CQLZjkDNImYwTWXP3DdkgyUNegUhq3SA==
+	t=1797499323;
+	b=hv5Sp0AUSy8CjK+4r+iQelAvPiGHvoRRSOfL0B3drXUw/wloR5r1M401iwsOi3PSLSYs
+	 UKZ5NpifeMP5gGbirKUNv/FUmgDsg0+eJ79m6X92j0XW7PRIaFVDY7UHDcdlWb3pq6li3
+	 Z/8MpsHluJtMaSwKATtd7k0k4VeU0Gv1Qo+JBFqgp4kW4JEG3P1pj2jlLDk0egsk/oP+j
+	 EbuVOP2RwFQiS9ZLxoD2HTzhI5eBi4A67QDwS/K68uS8wDQVQ1zr6LMEzDZeAS6QOvyC8
+	 a+xCaXp/piNcxzna44ckFKCdGLnu0aXPsbB7Xd7TzYqK07TdvzbtX2EzgEMXv9bbd5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497420;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=17JqujtAySVZ7n+hlUJaMkbMrfgU/7yjYU/ZGRJyBeU=;
-	b=3erQtUsTVQFTjeK+1yrJcfiefRL6+SsycVWKuHAr1oXmff1G4OXZNbzkW4UUlZkooXiT
-	 Iv1KIGLiPsKWbGYULAsiyEOBnQu+ZzOtdoufRXaTQVbiRgWTFOqjePd7cD10iiOina3De
-	 PrtL1G9ybvVsUyIzQo1k8y8aTvv88uHO6VBoLOYU+AeA5LxRP01vzex2OoPbugSnQMs95
-	 8zlVN3pX5dtvmdObwuR4n+s1RkCDweU06uxsqz+u67fhkuvNTWxiQhiT/rrT2iC0jpyCe
-	 aKAnbH4xXWrczqn6KAlgyct55liLMoc9M+5c3as7paRUWHy753EnpcOU2ggUcasJjWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499323;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=NqXsQn/s3xJaF+8/Moy0kR/X4J4kNToUycF1dUlWBdM=;
+	b=OJS7Fr2BgAuD0QaP97zeYe275LjdGK/2ohIhI/+Ruq9foTMcMmSC1qSW++MOARvin3we
+	 IR4MRGTtiNOKCqG/aFciufMd1U7bkHZzmOlnMRNXd9CJctLWWAn1jMlEtYli/dejmlM5w
+	 7aYJ+JYqv0RBG2ZK19WQSeKYWXM934hWCqsdA7CET0SNmjQPAVcMyvELf1NSZpUr7OMYB
+	 Ul7ejUOQgdwV0qHnXKIs9XtCfuZFkivttL2vGfOrwHPPMnZlqbF7BWUUazrtzzKVz2GnX
+	 R5cydGucBGXOWx0wR86ZgXp0K/lIuOrRMA4rp3KGxfAs0Q2FLSMS1Hf6zfcb4qUxiWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bhWfSE8C;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D8B606A696
-	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 08:50:20 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kOuZ+cZV;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3A590606A31D;
+	Thu, 17 Dec 2026 09:22:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A590606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bhWfSE8C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 111341F00936;
-	Thu, 17 Dec 2026 08:50:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797497420;
-	bh=17JqujtAySVZ7n+hlUJaMkbMrfgU/7yjYU/ZGRJyBeU=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=bhWfSE8CeAQo4HU32HxRk9M8zIbZivxT93DMwIq+G1zXdo9BbetRgZkT8umkoF4rI
-	 y0rZXE/fNvgQpyFFT9dVBrISLwo8l9lc3DiLJG4M+ltWwnOfpeKU/gxt7j+G8jkZjL
-	 vr1H0/JM3Lqy1TozA4j1rKFJyw2xt+44cSYy0x+GlFMFOCH6O3uktdbkv8UD9QbfC4
-	 qqEc0/5qWzdrp2fcg4NGH8fbavgJfwnKRJloyCDVhkZud/0wju3g3xuhe8af3Ak5iZ
-	 SsxVIxvMAEctJJbiXDpjnPs5BTM839QREiyiI+3WxFSLnqLXF6jyosvcQ8ZqWDb0rb
-	 D2OOdeXfDoVIA==
-Message-ID: <sashiko-outbox-274822@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] perf stat: Escape cgroup names in JSON output
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ng Tian Xun" <luckilystar08@gmail.com>, linux-perf-users@vger.kernel.org
-In-Reply-To: <20261217084213.30781-1-luckilystar08@gmail.com>
-References: <20261217084213.30781-1-luckilystar08@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kOuZ+cZV
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 74B141476;
+	Thu, 17 Dec 2026 01:21:59 -0800 (PST)
+Received: from J2N7QTR9R3.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id BA16E3F86F;
+	Thu, 17 Dec 2026 01:21:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797499322; bh=5kQgXnV12jayKpaKjdItCvJTCLJkdEVTKyl2g/HFouw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=kOuZ+cZVVDXdlq99WtC6VU4Lp8MHLRiTK6Z3lT2lDXnt6Kf0JtyYsUfqif4QmFs7s
+	 uVYz2DKO8KtR4k4yJ+TXKGP0Bz/ye3tafdoD00ikkAyJ4mUqKoFJ9xxlmBDQ+lMj0V
+	 OPmft+G78R2K9zyFjqrF4mlmp2hiVcjsuo5RBxFA=
+Date: Thu, 17 Dec 2026 09:21:51 +0000
+From: Mark Rutland <mark.rutland@arm.com>
+To: Ian Rogers <irogers@google.com>
+Cc: Borislav Petkov <bp@alien8.de>, linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, jremus@linux.ibm.com,
+	rostedt@goodmis.org, jpoimboe@kernel.org, peterz@infradead.org,
+	mingo@redhat.com, tglx@kernel.org, dave.hansen@linux.intel.com,
+	x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com,
+	will@kernel.org, linux-arm-kernel@lists.infradead.org,
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu,
+	alex@ghiti.fr, linux-riscv@lists.infradead.org, hca@linux.ibm.com,
+	gor@linux.ibm.com, agordeev@linux.ibm.com,
+	borntraeger@linux.ibm.com, svens@linux.ibm.com,
+	linux-s390@vger.kernel.org, luis.augenstein@tngtech.com,
+	maximilian.huber@tngtech.com, gregkh@linuxfoundation.org,
+	arnd@arndb.de, linux-arch@vger.kernel.org, shuah@kernel.org,
+	linux-kselftest@vger.kernel.org, acme@kernel.org,
+	namhyung@kernel.org, linux-perf-users@vger.kernel.org,
+	wnliu@google.com, dylanbhatch@google.com
+Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space
+ unwinding
+Message-ID: <ayOpryzAxxqZVnWa@J2N7QTR9R3.cambridge.arm.com>
+References: <20261217054630.1711222-1-irogers@google.com>
+ <20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
+ <CAP-5=fUxp5agPgMuumbrLWMpNMTJ=0ZTpnMgUjajGhr_rXQiBg@mail.gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -58,110 +76,78 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 08:50:19 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAP-5=fUxp5agPgMuumbrLWMpNMTJ=0ZTpnMgUjajGhr_rXQiBg@mail.gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] perf stat: missing Signed-off-by trailer in commit message
-- [Low] perf test: ASCII /proc/mounts decoding fails on non-ASCII mounts
-- [Low] perf tests: cgroup directories and tempfile leaked on timeout or
-  SIGTERM
---
+On Wed, Dec 16, 2026 at 09:59:52PM -0800, Ian Rogers wrote:
+> On Wed, Dec 16, 2026 at 9:52 PM Borislav Petkov <bp@alien8.de> wrote:
+> >
+> > On Wed, Dec 16, 2026 at 09:46:15PM -0800, Ian Rogers wrote:
+> > > Overview
+> > > ========
+> >
+> > C Dec 14 Ian Rogers [RFC PATCH v4 00/15] unwind_user: Minimal DWARF CFI user-space unwinding
+> > C Dec 15 Ian Rogers [RFC PATCH v5 00/16] unwind_user: Minimal DWARF CFI user-space unwinding
+> > C Dec 16 Ian Rogers [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space unwinding
+> >
+> > Stop spamming!
+> >
+> > You're sending a new version every day!
+> 
+> This follows up on today's SFrame meeting and was requested by those
+> attending. I'm happy to drop you from future emails.
 
-commit 635711dbeb3b4787288cee121e234c1bba2ffa41
-Author: Ng Tian Xun <luckilystar08@gmail.com>
+Ian, that wasn't a universal sentiment from the people present in that
+meeting.
 
-> perf stat: Escape cgroup names in JSON output
->
-> The cgroup field in perf stat JSON output prints the name with %s.
-> A systemd-style name with a literal backslash-x escape produces
-> invalid JSON. A name with a literal backslash-n is valid JSON but
-> decodes to a different name.
->
-> Move the existing JSON string writer out of perf data convert and
-> use it for the cgroup field. Treat each byte as unsigned so the
-> shared writer escapes control bytes without changing UTF-8.
->
-> Add a perf test that checks cgroup names round trip through JSON
-> with counted CPU-clock events. It fails with an invalid escape on
-> an unmodified build and passes with the fix. The existing stat
-> JSON tests and JSON data converter tests also pass.
->
-> Fixes: df936cadfb58 ("perf stat: Add JSON output option")
+Steven had said that since you planned to delete stuff, it was worth
+sending a new version with that deleted before he would review. That
+didn't need to be *today*.
 
-[Severity: High]
-The commit message is missing a Signed-off-by trailer.
+I requested that you wait until January, given that people needed time
+to ingest the series, and it would trivially take days to go over one
+version of the series.
 
-> diff --git a/tools/perf/tests/shell/stat+json_output_cgroup.sh b/tools/pe=
-rf/tests/shell/stat+json_output_cgroup.sh
-> new file mode 100755
-> index 0000000000000..fc6cb7799ea77
-> --- /dev/null
-> +++ b/tools/perf/tests/shell/stat+json_output_cgroup.sh
-> @@ -0,0 +1,98 @@
+Going forwards, please wait. This is on my queue to look at in January.
 
-[ ... ]
+Mark.
 
-> +def perf_cgroup_mount():
-> +    unified =3D None
-> +    with open("/proc/mounts", encoding=3D"ascii") as mounts:
-> +        for line in mounts:
-> +            _, path, fs_type, options, *_ =3D line.split()
-> +            if fs_type =3D=3D "cgroup" and "perf_event" in options.split=
-(","):
-> +                return Path(path)
-> +            if fs_type =3D=3D "cgroup2":
-> +                unified =3D Path(path)
-> +    return unified
-
-[Severity: Low]
-Can opening /proc/mounts with encoding=3D"ascii" raise UnicodeDecodeError on
-hosts with non-ASCII mount paths?
-
-show_vfsmnt() only escapes space, tab, newline, and backslash, emitting UTF=
--8
-bytes verbatim.  On a cgroup2-only host, perf_cgroup_mount() scans to the e=
-nd
-looking for a v1 perf_event mount, so any unrelated non-ASCII mount fails t=
-he
-test.  Using encoding=3D"utf-8" with errors=3D"surrogateescape" would avoid=
- this.
-
-[ ... ]
-
-> +            with tempfile.NamedTemporaryFile() as stats:
-> +                run =3D subprocess.run(
-> +                    ["perf", "stat", "-j", "-C", cpu, "-e", "cpu-clock",
-> +                     "-G", group, "-o", stats.name, "--", sys.executable,
-> +                     "-c", workload, cpu, str(node / "cgroup.procs")],
-> +                    stdout=3Dsubprocess.DEVNULL, stderr=3Dsubprocess.PIP=
-E,
-> +                    text=3DTrue, env=3Ddict(os.environ, LC_ALL=3D"C"), t=
-imeout=3D10,
-> +                )
-
-[ ... ]
-
-> +        finally:
-> +            node.rmdir()
-> +        print("Cgroup name round trip: " + repr(name))
-> +finally:
-> +    root.rmdir()
-
-[Severity: Low]
-Does a subprocess timeout or SIGTERM leak the test cgroup directories?
-
-When timeout=3D10 expires, subprocess.run() sends SIGKILL only to perf, lea=
-ving
-the workload grandchild in node/cgroup.procs.  node.rmdir() then fails with
-EBUSY and root.rmdir() with ENOTEMPTY, leaking both cgroups and masking
-TimeoutExpired.  Tearing down a process group would stop the workload first.
-
-Also, neither the shell wrapper nor Python handles SIGTERM, which perf test
-forwards on interruption, so the finally blocks and NamedTemporaryFile clea=
-nup
-are skipped and both cgroup directories and the stats file leak.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217084213.3078=
-1-1-luckilystar08@gmail.com?part=3D1
+> 
+> > From: Documentation/process/submitting-patches.rst
+> 
+> You are quoting guidance on resubmitting the same series or pinging
+> reviewers about the same series. This isn't the same series as made
+> clear in the cover letter. Indeed, your quote above shows a differing
+> number of patches. Anyway, don't let the content of a series of
+> changes get in the way of wanting to shout at somebody on LKML. You
+> may want to watch the youtube talks from LPC on AI code review where
+> the expectation of slower feedback was called out as being
+> unreasonable.
+> 
+> Thanks,
+> Ian
+> 
+> > Don't get discouraged - or impatient
+> > ------------------------------------
+> >
+> > After you have submitted your change, be patient and wait.  Reviewers are
+> > busy people and may not get to your patch right away.
+> >
+> > Once upon a time, patches used to disappear into the void without comment,
+> > but the development process works more smoothly than that now.  You should
+> > receive comments within a week or so; if that does not happen, make sure
+> > that you have sent your patches to the right place.  Wait for a minimum of
+> >                                                      ^^^^^^^^^^^^^^^^^^^^^
+> >
+> > one week before resubmitting or pinging reviewers - possibly longer during
+> > ^^^^^^^^
+> >
+> > busy times like merge windows.
+> >
+> > --
+> > Regards/Gruss,
+> >     Boris.
+> >
+> > https://people.kernel.org/tglx/notes-about-netiquette
