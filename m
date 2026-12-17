@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797478154;
-	b=HR30t+OfkZv5akfCJoO4CNF4XsxbbZ7JtEzcYlecnZTA9bDHYzXXDja/fIpo9reJRHX2
-	 3KbP03gzUQPUOJzP10/TlJC/mVNG1SBgIFOtTMRL4MRBTU/SCd7HKAGWqV4SvWdsjoRXG
-	 en6t6lRmi9Cn/kk75rJWcy9PoBQEFFc/UsOnOsE7YnFv2JVJ38HbbeF20jZXJaGVflEiD
-	 +1qR63pxuYts7+eu6AycfJpmk8OKf43NllXen5FOq+w40VxnyjbNidqRCgjZ2t1ZtGyyp
-	 fU2cesA/nI1c/E3AD0UyvGhrzsGuV5oFZ+rNGW191CoivncfbYV/GPjbWmmqHT4FBAA==
+	t=1797478381;
+	b=NgT6JO13fWZPKI8ghIHv6xf6ohFrdkU5PNoAbmZXoNvH/fs1NDyb03raDAC9Xx37Ne37
+	 jHMxN3ZyueI3AITyReaHvVvKRLMhnVnJFp4tPL59xaHoZ3A5FVEvrYC5RlzcXGyyJcVu0
+	 KtRZhY3NzSsKOCerWgjpP3D99RXYwMp6aiTNKd2rBP6ODiQXWHxSq0PasbLTKAge3WD+V
+	 c1nIwJk/jxKEm8/uAqBE1Ky1VhAvdZQBPxHYfmvKcYJ+kpgfBa5E1P0lJCUxHBkDxzkTX
+	 WnWW0gcZ4lMlzhm2LrhE0uUyf8lODpAwbKhQjvAVOrONGV5gCDIRW+KX2IEN+ycMl9Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797478154;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478381;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=84+AurlJkVtiSLRtXtTJnydGKkVm+iJGipOy/aR4tfk=;
-	b=HVGrEp46CpUWd1myl28RpbkoXVrJ46HUQYFSINZtO+OcwQlQ44NLmqmMHSr7GuJMc8/R
-	 UHy9VhCoZclhyDA/YViPduyWyeZv1RFUYafkkkmhQVHsVa6cO90YfeBRtDR5I8MVeU1/r
-	 ZPQN73DzyEXwQGwJZSP56pCqAQUD8cyqaFKS6EJIU3FB6bvZNBi3Ie9/Z+3kVrbewKke/
-	 FOk5qnzjBeewinpzYAvu/DsTjKBYFSvOIA9kJ3oEUNR6ZaPG2tX99/I0xtVbL33Ur7BtM
-	 +6S3DmuJb4Xk4YJR/NMKB/FNNGW2a7zDtWvb3PpPvWYPiZU4EQ1YM+aEFNOo08iW5Yg==
+	bh=iBlgM+qd3Z3wVoT0YqhlsuD8USZNIRDZ7llLRI0sBhY=;
+	b=Ewb2y3+k5x2lWTTITzF8ujb7dlhZ+LCR8ZUKs4SlgaGb1qY8Id80DReb8nM32j9KGwJn
+	 8QxVe8DKEQnt5HLm/4yRQhtnfrMLMUxSmq218HiRegpxuP3Gp5hLu6L6hOALvlpDcDhv8
+	 U6dHgeexpzf9ZqR8gNkb6RRUU7/ho4O0oPdYRGPPxEYQn67bMwEDIzP814USvj4xN6qn1
+	 G3ZSFcVSE20eAsgbrptueb+45ZKP3QvNTUYx4zGANPldNYCL4PMkjt+H0Q1Tle5CBWi8b
+	 FC4cN6TQZZq8XHE2m+CoEXajBIm5Ciu5ErRbtPj9d5/lGC/eIrrfUCnv78C34cBWr+g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EAos0Yzr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kV05lUkG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60B55606A321
-	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 03:29:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60B55606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF42606A320
+	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 03:33:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CF42606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EAos0Yzr
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-560369c1dbbso154021cf.1
-        for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 19:29:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797478153; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kV05lUkG
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-560369c1dbbso158111cf.1
+        for <linux-perf-users@vger.kernel.org>; Wed, 16 Dec 2026 19:33:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797478379; cv=none;
         d=google.com; s=arc-20260327;
-        b=r1KFg+/gyVzW0c5ZmHQzF3L4j4u866qLQnvu/jSgAhANycqFmV61igIPWgC76t34LH
-         6EWfrSsBMzNVm0M/ROlouXCDrdi/aH8hS3NmjhaN/J1PGkvQSzKiNViOcxlSb3YBrUaz
-         MyHQn30AweARRCKky2si3YTO93KnIOX3yg7HtWDhcSEurnAp+CQhDMb/V6Cpkxg28e1P
-         ftITXIVPvBiMWmdFkXeo+cxZ+8TPRwyLZAygvTO0MwYVy1nbbBSnMfglcaHRixfzbAWr
-         WrkpsUzctam2sxt21zjFzLQV5LVZMeeN9cBN5H64M+2sCIEMs7qlCMFyogxVTa/CYR37
-         1/Sw==
+        b=iZ8isohmTWzCFMdFf2+VhdXTHxznKk8p9PJBDyBgLZ2aDzXIVx+oguMYwaEWtg+wxm
+         zD2x8LvnL5tTyLhFu9cZ+oEGffcrTNoLe3s7GYjp4d/62T/aWW9KnChxSnUJKqLg5vua
+         uP0Z85cYj63ahYnE/hqGIGeLQvHUQDvaDDchqvMVj7zx16EjU24QY97pR0x944sOr+HW
+         wRC9IQdLfxLdA9M62/rwFbBmFNP75w4QnbjRPRKURQIKvi8Ad7gDHDYxjMr7+FaTmRdh
+         toh6hDWOojvxbhwkuaju/IzE5pNuFfgEG/141/hLXPXHj8goDtkxEuE5X8kr1zQJbM+o
+         K9Yw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=84+AurlJkVtiSLRtXtTJnydGKkVm+iJGipOy/aR4tfk=;
-        fh=1Ps7meHBb0E1cTE8b1eyUGTZm7tQ1V+8X7tIDu5SxzQ=;
-        b=pWDHIWvGVzC+rMsHzvaZ/mXgXRdJVY7VKvLPfcOLTmKMQ/MUSyEqRZHngqT1gqsTqQ
-         S4al/dK6PlY295KzlW6+HAV1UoCLpH6Ppt7f/cgRo//obQvQsnFU8+Dx7QySsN1MymQE
-         79lfsaUigE+jyWAF8Xy6v0dfHrXQGCyvy8twEkUPiBbgrZ5uouwutuinsGWyFFcvs0CU
-         uwV4k2XfQtvYfcgPMdoeu/+NXXqFiIBhsAG6wj4iXoScaZyDTxBcd0CSnVcLftZvwhJL
-         b0w2o4z3/QIMyCLoPK5g8o97NJeNjjQvCN0jf4PVDRNOg/6iW0Wzfu/zGCCtcTtS8OHN
-         YDZQ==;
+        bh=iBlgM+qd3Z3wVoT0YqhlsuD8USZNIRDZ7llLRI0sBhY=;
+        fh=4BgAY9VXdKbdwiImwao3ndhaAJXaidHvIcK9jMJ+czo=;
+        b=UWwwJj2KgriQ0TpiWIf1X1kionNmwsJF4uNc9sn2xMSf7mOCzrNnlwleWRGGF0Wfiz
+         Nw1ZRb9gVE8GW0wdM/oFw+h3T+exjcjNXeN4VLOzcz4gbiAU35nPu+57wDz7vSDBlZDb
+         E+9Ygdo2H2oSQMdBdL1r8Voje0CA9tgGBHbUuwfX9Wq7o0Fm5loha14FDgeiOZOROdJU
+         W5dd17y+sJJhIl8YAtLm2ll+36GUAHpXZB4BcaeePYGWz5E5sOia3nEdw95Hlxcz8Sla
+         J3AXvc+VRIHWeXxCItqP/UsxzWWzYZv2DXqG9vF68jV2hxjkAxhul6Vl87ynX6uizNFT
+         +jLw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797478153; x=1798082953; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797478379; x=1798083179; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=84+AurlJkVtiSLRtXtTJnydGKkVm+iJGipOy/aR4tfk=;
-        b=EAos0Yzr8lvxB7rg+NxuajGEoh/jQa0Up2+YLddx16ok74D/xVJu2xQKLdQZcqb9v9
-         +tsgWfqeapcchmdFHgimg82fSpc/m15M0jKFm9T1OHCtyVGuG5JP04pXnx8MOOaXUOCb
-         +6xk5GTdwmDPLU8tXYMJv+F+Ze2OXxASVxAVNx6p2U2dHzWRgNFiX+PPv2VWbHfY5kLR
-         KDOu0IqXrslJbBeDbZtlTFMWSmTXRwWBXConQ+A/x8N+5MIURqgKzsT133siGY06N/N1
-         jGwN647+HHsuk6TnRD1jIWbfrQi6TD8nWjIL/pKhS+Mf+ZWS1IGRsxcLLFBjlDGNiT9h
-         4mKQ==
+        bh=iBlgM+qd3Z3wVoT0YqhlsuD8USZNIRDZ7llLRI0sBhY=;
+        b=kV05lUkGD4bl1WJRq/qP1fuNA/bPpfdSro96I5bb5eYj/mx+4wEfJQWmFOwGVetOwy
+         J+SlnE8CNW/LJHetUmks6tljENBATIh1BNNPJ6PeSBX9APjwil3+bdfgFCOY4bGViD1t
+         DA4nDduuBss5vrG3M4sbcm0OC/WMMfEfY/VuUzKur+BKvmyTPvzBILVlpu5IsInGVDFy
+         LFMs0JbwWhtOTSy+2Gp7r3CtYGvNbdlJcAC5FvX/QVC/h6FC18NOF6upyxmtqg5faL2V
+         b3lkMRtnQGGiwuMTZd0KhwI9lYARaZs3VGCU1zpx2XjgToDR4HnJMDzvVfRwbP6cJTJI
+         sXWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797478153; x=1798082953;
+        d=1e100.net; s=20260707; t=1797478379; x=1798083179;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=84+AurlJkVtiSLRtXtTJnydGKkVm+iJGipOy/aR4tfk=;
-        b=0FKHVEk1ZTDd8Fy+WyAAfYpgAixfuKu4j9Ws7FVqwlTKXpBCFIY9NR3G/9fV94m2bm
-         oYSeoofOOTtQefkOPr/lf/st9ovMpI9gofLtd2krvONemNP3u6b0eADBYufE1I1jBiti
-         LTetjOIy7BikYKip9RXbjpPEjONEmgFMEz1UvfMBsbsXlLn3RR/z3NVgNvmOrvyA0s1z
-         o2oRN/vdRBBZbbiVtJnHB6P0de9ffdED548Hqq61OozBbmQsCezFdmbhojbSpdKG4JdQ
-         f8Y+dzErg6kcf53xxLarw/fPCSvUJZ7MsyF8YbiWkuGHczNIzySOkU9vAyZuiPuy8tMS
-         nnOA==
-X-Forwarded-Encrypted: i=1; AL+hErHv0rcrNwqqhRgVt+tsapfDvhp76nCH6RHDQHcR9PaJWLm3dT8VbqDWFRRgZYQ5t9y0OVmdNFpsYQm8KxmUQV5F@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+IdQzFnJWE1jDkBt6C3f8m5AKM2zWBrRzN3Q/0XUE7uZDcml8
-	HAR/yzoPNfdl4W66FS8he/MUEGuTsaq25CtIiBGLp1fpiFfHtQP/+O0YkcN81qrYPdwOxsjupUv
-	sB403I/XYvpow9ji/EkEi37v+hMXHv5QHntpBgw+P
-X-Gm-Gg: AZFdTZdNgTF6bkHCWUh7Q7dTRM6APARoemBaeWlgpQ3SRqZ8BUNOb7jYaMsVH5SJFXR
-	hALa3ir7/o/k16oaP9YPMgVcDjAu3rt35hriOjhwQ8p7Clgoa99GLAEjFU4TJQIH2/Hu+ukUUms
-	YqUpaVUnX3rjdB2sBkP8b7wOSSBvQl9vmXhI3lkU+jXlrOSO+3mWTyuebN2LCIX08zoGeHEZ5sQ
-	TZ1fg/OiilwAUaSgvcrfrGMra3waw1mILWVXUw5cauAKPpD219yC6k6xT0hP7gSWtN82hjq6Ch+
-	6xafpSTBDsHw3L60fhXyQns0whw3PnuIJSScMvzVDhvOuz4mpwFLXvNpIyeR4fPj2iAOG2X+T98
-	EvWcDFWTltEyCvAkldkqU3j0twySgMHiWGi/jL8aETDLeMvFmsJmkJdFBdkzyaZXt3/5eZXaDtH
-	aAM/8=
+        bh=iBlgM+qd3Z3wVoT0YqhlsuD8USZNIRDZ7llLRI0sBhY=;
+        b=obPfUw5tZhY+3VMs1dyoaVL/bzBYspYh61YEbR9YMoc5hEeg5ywomDyDAgqIyMKavl
+         b6Z72be7lH5PXO7jUxf565u3dYJHHRuuwJWA3XxxAn8Zin+i6U3HjejtcO35ulLrgA6I
+         kmUMcrywVRWzHOZXNDFtFEmxBFVgLPqDia3NRKgBEjcgmPOo+uikMu8gwACj9mjC14Jp
+         wzZeMN5NsFZ8LrbqTh+CTdzT8J8qGPko8bzTAtQxa0uqcNbjkS/ok5qsy45uXy5IhhV9
+         QYyuQDpgNLG/SIyD35cuAhd3P8IKQaYt+37D3v0pMtAi9JCte2cZgxgKr/MlmQ9fxsnd
+         m8cw==
+X-Forwarded-Encrypted: i=1; AL+hErFiIaW3055nPjrLvvyVXdtsdUPG+wxIdmeuLQyvFl/GBaZww5N9glUNZfQIywOeeaIydD6soAVOWYwZb+ZLLyTI@vger.kernel.org
+X-Gm-Message-State: AB4q+uGI9rc+u+v1l0ZiYK/dli15ZZ2bW7LuWgPpqDfm5vATt/UwyW/q
+	/o8oC+to+W6zSMxSQqG91JxPohaU3+YY9LPw8PmGLfPt0ViwGHq0KhhZlVVl1pIi7fC2rUndivX
+	7GEVagtVNADYV8PMMZjmDM2Xmt33Plv47TVXe9BIq
+X-Gm-Gg: AZFdTZeSL1zpLv86K7RcSavy17WJbvW3/QJZ2DlSJxlsORPv7QZz4c80SsXMmt8r1zY
+	laEB+gd+fxhK4h1y8kdXHAXRbD00KHdNyHDijGy+6dSLrAFuQIbn/Yjdg6b74NRbgkXAI2YNcov
+	V6eyAMrskv6AskZwnTmGb65XBCOr5cAXzn3UeVGoeACv6OtefqQvi9K1IEOIvkAy2XjU1e6/3/9
+	sxlsmLkHBvyNxIP82du4MRcDqSXTxMUuW/X93GvOTyeOSZkEFvng8x9YoxEtQQpYg84RFinc5FA
+	rc9R2d0/y4UQqRtKUNLDCC99eJNONlM4FU0w05DmEGmm7KszS0oCasMIwNws/0Hv/7OC2HbMfzv
+	WCkaBVds7Sue69uI93buE4nvyeHg+zSBbUEwDbOOych/hUMu3iqyML+G6Ig==
 X-Received: by 2002:a05:622a:5e0e:b0:536:3ee4:81cd with SMTP id
- d75a77b69052e-56049fef42dmr7191531cf.4.1797478152206; Wed, 16 Dec 2026
- 19:29:12 -0800 (PST)
+ d75a77b69052e-56049fef42dmr7216281cf.4.1797478378535; Wed, 16 Dec 2026
+ 19:32:58 -0800 (PST)
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -105,189 +104,167 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216210357.1287996-1-namhyung@kernel.org> <20261216210357.1287996-15-namhyung@kernel.org>
-In-Reply-To: <20261216210357.1287996-15-namhyung@kernel.org>
+References: <20261216074458.971558-1-irogers@google.com> <ayLU4siZtE4vUEzw@google.com>
+In-Reply-To: <ayLU4siZtE4vUEzw@google.com>
 From: Ian Rogers <irogers@google.com>
-Date: Wed, 16 Dec 2026 19:28:59 -0800
-X-Gm-Features: Aa3M54p0Sc5s_t3HHhNNxmiZWu-awQdCrJbdXtGg33xPzYDQ1K3bD7H6snrhBj8
-Message-ID: <CAP-5=fXJg6gGQdu5DW5jP-nU-H9M5t+OKnYAk7u90Ms-8AU0Yw@mail.gmail.com>
-Subject: Re: [PATCH v7 14/29] perf dso: Pass binary type to dso__data_get_fd()
+Date: Wed, 16 Dec 2026 19:32:46 -0800
+X-Gm-Features: Aa3M54rB6vnaBSo7D6gzqo0YYOmAMLM88sPog8yHgnPjNhYHIwmhMtW0gudfFg0
+Message-ID: <CAP-5=fWLHsgdqkdJvvR4q+i+GRkbVrfx4Zw63ZfpcLfyWeg+ig@mail.gmail.com>
+Subject: Re: [PATCH 00/16] perf parse-events: Add core, cluster, die, socket,
+ and node topology modifiers
 To: Namhyung Kim <namhyung@kernel.org>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
 	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, 
-	LKML <linux-kernel@vger.kernel.org>, linux-perf-users@vger.kernel.org, 
-	Alireza Haghdoost <haghdoost@uber.com>
+	Thomas Falcon <thomas.falcon@intel.com>, Chun-Tse Shao <ctshao@google.com>, 
+	Perry Taylor <perry.taylor@intel.com>, Dapeng Mi <dapeng1.mi@intel.com>, 
+	Sandipan Das <sandipan.das@amd.com>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 1:04=E2=80=AFPM Namhyung Kim <namhyung@kernel.org> =
-wrote:
+On Wed, Dec 16, 2026 at 10:13=E2=80=AFAM Namhyung Kim <namhyung@kernel.org>=
+ wrote:
 >
-> Add an enum dso_binary_type parameter to dso__data_get_fd() instead of
-> assuming dso__find_binary_type(dso), and update existing callers.
+> Hi Ian,
 >
-> Tested-by: Alireza Haghdoost <haghdoost@uber.com>
-> Signed-off-by: Namhyung Kim <namhyung@kernel.org>
-> ---
->  tools/perf/tests/dso-data.c        |  2 +-
->  tools/perf/util/dso.c              | 33 ++++++++++++++----------------
->  tools/perf/util/dso.h              |  3 ++-
->  tools/perf/util/unwind-libunwind.c |  6 +++---
->  4 files changed, 21 insertions(+), 23 deletions(-)
+> On Tue, Dec 15, 2026 at 11:44:41PM -0800, Ian Rogers wrote:
+> > This series adds CPU topology event modifiers (core, cluster, die,
+> > socket, and node) modeled on the existing cpu=3D modifier, together wit=
+h
+> > the supporting group-splitting, x86 topdown slots, perf stat metric
+> > display, and unit test changes needed to use them safely in event
+> > groups and metrics.
+> >
+> > Each new modifier accepts a numeric ID or range/list (for example
+> > amd_df/config=3D0x7,socket=3D0/, instructions/socket=3D0,core=3D0/, or
+> > cycles/node=3D0-1/) and filters the CPUs an event is opened on by
+> > matching core_id, cluster_id, die_id, physical_package_id, or NUMA
+> > node. Repeated modifiers of the same dimension are unioned, while
+> > distinct dimensions are intersected with each other and with the PMU's
+> > CPU mask (or any cpu=3D modifier). If a PMU defines its own sysfs forma=
+t
+> > attribute or event alias with the same name (such as hv_24x7's "core"
+> > format and "core=3D?" parameterized aliases, arm-ccn's "node" format, o=
+r
+> > legacy "cpu/node/"), the PMU's definition takes precedence so existing
+> > events and modifiers are never shadowed or replaced.
 >
-> diff --git a/tools/perf/tests/dso-data.c b/tools/perf/tests/dso-data.c
-> index edcecc73235e615c..ad0fb5a904c36fa5 100644
-> --- a/tools/perf/tests/dso-data.c
-> +++ b/tools/perf/tests/dso-data.c
-> @@ -108,7 +108,7 @@ static int dso__data_fd(struct dso *dso, struct machi=
-ne *machine)
->  {
->         int fd =3D -1;
->
-> -       if (dso__data_get_fd(dso, machine, &fd))
-> +       if (dso__data_get_fd(dso, machine, dso__find_binary_type(dso), &f=
-d))
->                 dso__data_put_fd(dso);
->
->         return fd;
-> diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-> index 4b2153a02e42177e..beba06b1ed4a3983 100644
-> --- a/tools/perf/util/dso.c
-> +++ b/tools/perf/util/dso.c
-> @@ -1129,8 +1129,19 @@ bool dso__data_is_open(struct dso *dso, enum dso_b=
-inary_type type)
->         return open;
->  }
->
-> -static bool __dso__data_get_fd(struct dso *dso, struct machine *machine,
-> -                              enum dso_binary_type type, int *fd)
-> +/**
-> + * dso__data_get_fd - Get dso's data file descriptor
-> + * @dso: dso object
-> + * @machine: machine object
-> + * @type: binary type of DSO data file
-> + * @fd: pointer to store file descriptor
-> + *
-> + * External interface to find dso's file for @type, open it and
-> + * returns file descriptor.  It should be paired with
-> + * dso__data_put_fd() if it returns true.
+> Can you please share some examples with full command line and output?
+> That'd be helpful to understand what is going on.  I think any user
+> visible changes should come with examples. :)
 
-nit: It may be clearer to say that true is returned on success with
-the fd being set to the new file descriptor value. Perhaps the API
-would be simpler if the file descriptor were returned, with -1
-indicating an error. It makes the 'get' and then 'put' scoping a bit
-unusual since the put is conditional on the return value of this
-function. Could we just skip inside the put if the fd is -1?
+Hi Namhyung,
+
+That's a good suggestion. My current development machine is single
+core, single socket, single NUMA node, etc. but I can gather an
+example from a larger more complex machine. The intent is that if a
+socket is virtual CPUs 0 to 81, then saying `socket=3D0` will match
+saying `cpu=3D0-81` which is an existing functionality.
 
 Thanks,
 Ian
 
-> + */
-> +bool dso__data_get_fd(struct dso *dso, struct machine *machine,
-> +                     enum dso_binary_type type, int *fd)
->         __cond_acquires(true, &dso__data_open_lock)
->  {
->         struct dso_data_entry *entry;
-> @@ -1159,20 +1170,6 @@ static bool __dso__data_get_fd(struct dso *dso, st=
-ruct machine *machine,
->         return false;
->  }
+> Thanks,
+> Namhyung
 >
-> -/**
-> - * dso__data_get_fd - Get dso's data file descriptor
-> - * @dso: dso object
-> - * @machine: machine object
-> - *
-> - * External interface to find dso's file, open it and
-> - * returns file descriptor.  It should be paired with
-> - * dso__data_put_fd() if it returns non-negative value.
-> - */
-> -bool dso__data_get_fd(struct dso *dso, struct machine *machine, int *fd)
-> -{
-> -       return __dso__data_get_fd(dso, machine, dso__find_binary_type(dso=
-), fd);
-> -}
-> -
->  void dso__data_put_fd(struct dso *dso __maybe_unused)
->  {
->         mutex_unlock(&dso__data_open_lock);
-> @@ -1866,7 +1863,7 @@ uint16_t dso__e_machine_endian(struct dso *dso, str=
-uct machine *machine, uint32_
->                 return EM_NONE;
->         }
->
-> -       if (__dso__data_get_fd(dso, machine, dbt, &fd)) {
-> +       if (dso__data_get_fd(dso, machine, dbt, &fd)) {
->                 e_machine =3D dso__read_e_machine_endian(dso, fd, e_flags=
-, is_big_endian);
->                 dso__data_put_fd(dso);
->         } else if (e_flags) {
-> @@ -2378,7 +2375,7 @@ enum dso_type dso__type(struct dso *dso, struct mac=
-hine *machine)
->         int fd =3D -1;
->         enum dso_type type =3D DSO__TYPE_UNKNOWN;
->
-> -       if (dso__data_get_fd(dso, machine, &fd)) {
-> +       if (dso__data_get_fd(dso, machine, dso__find_binary_type(dso), &f=
-d)) {
->                 type =3D dso__type_fd(fd);
->                 dso__data_put_fd(dso);
->         }
-> diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-> index 9824649796617b65..dce71154b9ef01d9 100644
-> --- a/tools/perf/util/dso.h
-> +++ b/tools/perf/util/dso.h
-> @@ -940,7 +940,8 @@ void dso__set_module_info(struct dso *dso, struct kmo=
-d_path *m,
->  */
->  bool dso__data_is_open(struct dso *dso, enum dso_binary_type type)
->         __must_not_hold(&dso__data_open_lock);
-> -bool dso__data_get_fd(struct dso *dso, struct machine *machine, int *fd)
-> +bool dso__data_get_fd(struct dso *dso, struct machine *machine,
-> +                     enum dso_binary_type type, int *fd)
->         __cond_acquires(true, &dso__data_open_lock);
->  void dso__data_put_fd(struct dso *dso) __releases(&dso__data_open_lock);
->  void dso__data_close(struct dso *dso) __must_not_hold(&dso__data_open_lo=
-ck);
-> diff --git a/tools/perf/util/unwind-libunwind.c b/tools/perf/util/unwind-=
-libunwind.c
-> index 6052383e862b7c9d..35de6b5780f6f8af 100644
-> --- a/tools/perf/util/unwind-libunwind.c
-> +++ b/tools/perf/util/unwind-libunwind.c
-> @@ -245,7 +245,7 @@ static int read_unwind_spec_eh_frame(struct dso *dso,=
- struct unwind_info *ui,
->         int ret, fd;
->
->         if (dso__data(dso)->eh_frame_hdr_offset =3D=3D 0) {
-> -               if (!dso__data_get_fd(dso, ui->machine, &fd))
-> +               if (!dso__data_get_fd(dso, ui->machine, dso__find_binary_=
-type(dso), &fd))
->                         return -EINVAL;
->
->                 /* Check the .eh_frame section for unwinding info */
-> @@ -295,7 +295,7 @@ static int read_unwind_spec_debug_frame(struct dso *d=
-so,
->          *    has to be pointed by symsrc_filename
->          */
->         if (ofs =3D=3D 0) {
-> -               if (dso__data_get_fd(dso, machine, &fd)) {
-> +               if (dso__data_get_fd(dso, machine, dso__find_binary_type(=
-dso), &fd)) {
->                         ofs =3D elf_section_offset(fd, ".debug_frame");
->                         dso__data_put_fd(dso);
->                 }
-> @@ -442,7 +442,7 @@ int __libunwind__find_proc_info(void *as, uint64_t ip=
-, void *pi, int need_unwind
->                 const char *symfile;
->                 struct libarch_unwind__dyn_info di =3D {};
->
-> -               if (dso__data_get_fd(dso, ui->machine, &fd)) {
-> +               if (dso__data_get_fd(dso, ui->machine, dso__find_binary_t=
-ype(dso), &fd)) {
->                         if (elf_is_exec(fd, dso__name(dso)))
->                                 base =3D 0;
->                         dso__data_put_fd(dso);
-> --
-> 2.98.0.rc1.278.g4ba0cf19fe-goog
->
+> >
+> > Overview of the patches:
+> >
+> > - Patches 1-2 (cpumap helpers):
+> >   Add cpu_map__filter() for predicate-based CPU map filtering, and make
+> >   cpu__setup_cpunode_map() idempotent and lazily initialized from
+> >   cpu__get_node() so event parsing can query NUMA nodes without prior
+> >   explicit setup.
+> >
+> > - Patches 3-6 (per-event CPU maps, group splitting, and topdown slots):
+> >   Intersect user_cpus with non-uncore pmu_cpus in __add_event() so
+> >   parse-time passes see effective CPUs; ensure
+> >   __perf_evlist__propagate_maps() initializes empty pmu_cpus even when
+> >   evsel->cpus is already set; track group_cpus so hardware groups split
+> >   when event CPUs differ; and insert x86 topdown slots events per PMU
+> >   and CPU map.
+> >
+> > - Patches 7-10 (parse-events plumbing and topology modifiers):
+> >   Isolate parse errors across multi-PMU probing; support cpu=3D on
+> >   breakpoints and reject missing values; support PE_TERM values and
+> >   fallback term names in PMU config; and implement core, cluster, die,
+> >   socket, and node modifiers with PMU format/event precedence and
+> >   perf-list.txt documentation.
+> >
+> > - Patches 11-12 (perf stat display for split-CPU metrics):
+> >   Gate the NMI watchdog hint on counters actually monitoring the querie=
+d
+> >   aggr_cpu_id, and cache per-evsel monitored aggregation bitmaps on
+> >   struct perf_stat_evsel so should_skip_zero_counter() preserves a
+> >   metric's primary display counter when constituent metric events
+> >   monitored the queried bucket without repeated evlist scans.
+> >
+> > - Patches 13-16 (tests):
+> >   Add unit tests for CPU-based group splitting, topology modifier
+> >   parsing, synthetic-sysfs PMU modifier precedence, and split-CPU
+> >   metric display.
+> >
+> > Testing:
+> > - Verified with normal and ASAN WERROR=3D1 builds, per-commit bisect
+> >   builds, checkpatch.pl, kernel-doc -none, ASAN/LSAN unit tests, and
+> >   perf test as root on a single-socket hybrid x86 machine (cpu_core +
+> >   cpu_atom).
+> > - Live multi-socket hardware (e.g. perf stat -a --per-socket on a 2P+
+> >   system) was not directly tested; multi-socket metric display behavior
+> >   is covered via synthetic aggregation unit tests in
+> >   tools/perf/tests/parse-metric.c.
+> >
+> > Tool-assisted development (Documentation/process/generated-content.rst)=
+:
+> > - Drafted and iterated with an AI coding assistant across the
+> >   implementation, kernel-doc comments, unit tests, and cover letter,
+> >   following design review and testing by the author.
+> >
+> > Ian Rogers (16):
+> >   perf cpumap: Add cpu_map__filter()
+> >   perf cpumap: Make cpu__setup_cpunode_map() idempotent and call lazily
+> >   perf parse-events: Intersect user CPUs with non-uncore PMU CPUs in
+> >     __add_event()
+> >   libperf evlist: Populate empty pmu_cpus even when evsel->cpus is set
+> >   perf parse-events: Split hardware groups when event CPUs differ
+> >   perf x86 evlist: Insert topdown slots per PMU and CPU map
+> >   perf parse-events: Isolate parse errors across multi-PMU probing
+> >   perf parse-events: Support cpu=3D on breakpoints and check missing
+> >     values
+> >   perf parse-events: Support PE_TERM values and fallback term names in
+> >     PMU config
+> >   perf parse-events: Add core, cluster, die, socket, and node modifiers
+> >   perf stat: Gate NMI watchdog hint on counter matching aggr id
+> >   perf stat: Check metric constituent events in
+> >     should_skip_zero_counter()
+> >   perf tests parse-events: Add tests for CPU-based group splitting
+> >   perf tests parse-events: Add tests for topology modifiers
+> >   perf tests pmu: Add tests for PMU topology modifier precedence
+> >   perf tests parse-metric: Test metric display with split-CPU events
+> >
+> >  tools/lib/perf/evlist.c                |  15 +-
+> >  tools/perf/Documentation/perf-list.txt |  20 +
+> >  tools/perf/arch/x86/util/evlist.c      |  64 ++-
+> >  tools/perf/tests/parse-events.c        | 547 ++++++++++++++++++
+> >  tools/perf/tests/parse-metric.c        | 220 ++++++++
+> >  tools/perf/tests/pmu.c                 | 308 +++++++++-
+> >  tools/perf/util/cpumap.c               |  85 ++-
+> >  tools/perf/util/cpumap.h               |   3 +
+> >  tools/perf/util/evsel.c                |   4 +
+> >  tools/perf/util/evsel.h                |   2 +
+> >  tools/perf/util/parse-events.c         | 754 ++++++++++++++++++++++---
+> >  tools/perf/util/parse-events.h         |   6 +
+> >  tools/perf/util/parse-events.l         |   5 +
+> >  tools/perf/util/parse-events.y         |  19 +
+> >  tools/perf/util/pmu.c                  |  26 +-
+> >  tools/perf/util/stat-display.c         | 339 ++++++++++-
+> >  tools/perf/util/stat.c                 |   8 +
+> >  tools/perf/util/stat.h                 |  32 +-
+> >  18 files changed, 2302 insertions(+), 155 deletions(-)
+> >
+> >
+> > base-commit: 8b2841121e9c8b4a69d4e2c2527a287c95ee7453
+> > --
+> > 2.98.0.rc1.278.g4ba0cf19fe-goog
+> >
