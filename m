@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797550363;
-	b=Mma8CTD0mS6QDVWmr8E6j0WPM3ltj6uRdh8O/2afFe88z3AwSdKXcSZYUFVyK917m88I
-	 8JqllYOqDUwXr8PiZE+C4u4bsPFh/i5jYGQtEurGbz0idVe1zfosP0qTWk+FUWFB5jaR1
-	 ybBEek3ZI+XqloXOVutF31trl4+/XDUyOR5x0BBLoTPX13cQ+2o899JzXp+/vDNVf+epH
-	 2CZZ/LSW6UsYZ81zToFQjD+MZ/9KSkGkZ5IIEYaG/7+b2iw0wzCW4Q5//lGzeUQcIJraj
-	 9RFpzb6E4HUXrFFnoAvh/+V7qtZyUbQvt/qGRvP4jEMYjiXkSuKBbi+oOXmG344iLRQ==
+	t=1797550450;
+	b=GdIjIy7ayZ5x1iG55nmI/08vvttMVr0kphX5V2GQ1fmirPvUbG1DHMWgsAsRj7HjI7/z
+	 wFFd+ZBwAqFy4plXNMPVHlrDcZeOeKYnrqPiQ7FK2hUDxFJthBaKP0r3EYs7StM4NcZv+
+	 wUZxL8qSgyDmk87qXVnF0O6TR8D2P/ZJ5PJqOypHzZdr5Nunfou/VA+aL/gof0BwN9I/s
+	 Wg1CY7cz40xXokYCdeCaYdcMse0UgvJxjT4Wj9P2T1kPvgJ7dDtRqA+0nv4QxRaNS3tTs
+	 tv6UTY/S0AJ1hLsf+CMdnPfkBhfTfpnDMK5dwLUc9Tp5c+ZGiG2wVdYO6qirtYu2OLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797550363;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797550450;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=KXywHMPxvBvbA4DnPaonh+YEz6a2lA5KxeydDIcABkc=;
-	b=JTKHy2D/25Bw2/5xTochBnmpK0GC5DUQtV1Jtc1OqveZiWxJm9cGPZyIMJ11kc9fXcRR
-	 /apTy1XdHMEcj57J6PZwnpLdARk7W7YADouh9U9qz9ywXLO3AUJGPrTXkOLotx2S7jSef
-	 /SH95925duQSxW8HSpGk9pQAFUtOOIs6eJ5I4XBNqeP8jz+Okd/r3xIbZnHiHerlN+V9y
-	 xFgSn1KK0li2dPyVjwsk72j8KdqhGUi1YUnOlLdhaINW247QUUq6fqLuP4Y77YbwrPGtA
-	 d0lPlkfqmszDw+UcEpdwXgwyUPN1INKw1HJQQkUf7EdS/TB/9nrVv6HObk33Cx0ymnw==
+	bh=hBtVmUyCwfDAmp6bPxPf78Fe3GCK2NrWuRTuEvVmn4I=;
+	b=P0YACZz/1MnyjYREhRiodmszL2pVZNK5LhT8AuNGkJd3iVU52e0757dFMvzshZArfQfb
+	 gLGpesrby4CFMg8CRMAx8nTaIO8DbX5p3Luypzeldb1SvLhZ9sxFXlKSO3GI3FGQNx1nP
+	 kunKAWYusQ09Ej0wk5llNBtI5udZrJLewqlUljigWzm2SmoNI+0fhTZnVbjrX9p5UwUSk
+	 AD/KFVVXxtiQVS1dJTNYbuKKUd9WioeA6vsP2WkLHWsYTSxhNc7agB5Uq9XwDu+ADbR67
+	 9zUfRE0X5ClEBqMv8ITLS6su+ewDHhwKKH2paGyhoTw7BAyoyTOMo2AedzM1Z/Gdb8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kg/sQZjy";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jy4GsBtX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDCAC60A2623
-	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 23:32:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 087A9606A32D
+	for <linux-perf-users@vger.kernel.org>; Thu, 17 Dec 2026 23:34:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kg/sQZjy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D39E1F01540;
-	Thu, 17 Dec 2026 23:32:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jy4GsBtX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B9131F000E4;
+	Thu, 17 Dec 2026 23:34:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797550363;
-	bh=KXywHMPxvBvbA4DnPaonh+YEz6a2lA5KxeydDIcABkc=;
+	s=k20260515; t=1797550449;
+	bh=hBtVmUyCwfDAmp6bPxPf78Fe3GCK2NrWuRTuEvVmn4I=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kg/sQZjy8yF17g/IyL4GOvNaFsD5f1Rs7URwRur9SFM52m2SonJTfp/z1ZmS9oLRk
-	 O05uQSg9af+j+8Mhik9/KBdNlJZqbTnRd0+opingrEWS58fhbvR9UTZEo+v2sxWqpw
-	 smFk3oSRHiUixXWKhQCxvF+EuT6hSXHf5lYgptMjxpSZMJRYoEC9YdV2SKthWX2BQd
-	 jzA9M6V/RgKXjT0OkzR03LR4RmHLSX9kmImrmOHFu6tJtyddrYjakKH+W7PQfuSoXM
-	 FYxxnFudTFEcvp4Yqwn2jwO3YZ7b2EpbLuby/yt/nFqB2NcKSDuTJ9mY0py/c8Xz20
-	 dhxZAZfHv5pFA==
-Message-ID: <sashiko-outbox-276389@kernel.org>
+	b=Jy4GsBtXU6t5hmlAUPdrnmyr7zxk1mi1dfvdgxWZwue3k0rKiD0X1kmrZ3fTgzO0J
+	 lyNUr+UdheWPynzkcd05EcmYW1f3d1ViLeGanygK2BeIY9FsSIgurHYRktTLXG7Cbr
+	 ZJ7wcQ7lpV00UgaJzw/VvN1Kl6Bny335CyJafMhHeJ+KWq0JSBlt+E6pPWlJW44ZYt
+	 lYLQbD/RenUp6d3uBf5QNYQbpu01v2TOTAU8ox+RbgAKBp01KnxwO55c9hE0g7S0dO
+	 IxO0asNdMwErNRXgL5pa8PIqx42eP3X6ufBkTDZ401xfn0Evnc1j8ynijKfj1ASXJw
+	 91J8ymhmC7xXQ==
+Message-ID: <sashiko-outbox-276390@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 13/19] perf dso: Order dso__lock() before
- dso__data_open_lock
+Subject: Re: [PATCH v8 14/19] perf dso: Add locked variants of
+ dso__data_size() and dso__data_read_offset()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Namhyung Kim" <namhyung@kernel.org>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261217231703.1736290-14-namhyung@kernel.org>
+In-Reply-To: <20261217231703.1736290-15-namhyung@kernel.org>
 References: <20261217231703.1736290-1-namhyung@kernel.org>
- <20261217231703.1736290-14-namhyung@kernel.org>
+ <20261217231703.1736290-15-namhyung@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,124 +61,92 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 23:32:42 +0000
+Date: Thu, 17 Dec 2026 23:34:09 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] perf dso: early NOT_FOUND returns skip DSO_DATA_STATUS_ERROR
-  recording
-- [Low] perf dso: premature NOT_FOUND caching before close_first_dso()
-  retry
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] perf dso: dso__data_pread_locked() holds global lock across
+  blocking pread()
 --
 
-commit 312506a09686ca23e5a3ed72dfcc3652aeff942c
+commit 1a1f231abd1dc1ff9544d9657ff1028b01555796
 Author: Namhyung Kim <namhyung@kernel.org>
 
-perf dso: Order dso__lock() before dso__data_open_lock
+perf dso: Add locked variants of dso__data_size() and dso__data_read_offset=
+()
 
-This commit reorders dso__lock() before dso__data_open_lock in DSO data
-opening and binary-type lookup paths, extracts try_to_open_dso_locked(),
-tracks EMFILE retries for binary-type search, and adds early returns for
-DSO_BINARY_TYPE__NOT_FOUND in DSO data accessors.
+This commit threads a try_open callback through the internal DSO data helpe=
+rs
+to expose dso__data_size_locked() and dso__data_read_offset_locked() for
+callers holding dso__lock(dso).  It also adds dso__data_pread_locked() to
+read directly from the cached file descriptor without populating the DSO da=
+ta
+cache.
 
 > diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-> index 2c75698ebd8d0..3f385ad6b6caf 100644
+> index 3f385ad6b6caf..8e47930fea39e 100644
 > --- a/tools/perf/util/dso.c
 > +++ b/tools/perf/util/dso.c
 
 [ ... ]
 
-> @@ -1070,23 +995,40 @@ static int __dso__find_binary_type(struct dso *dso)
->  again:
->  	mutex_lock(dso__lock(dso));
->  	ret =3D dso__find_binary_type_locked(dso);
-> +	if (ret !=3D -1) {
-> +		RC_CHK_ACCESS(dso)->bintype_emfile_retries =3D 0;
-> +		mutex_unlock(dso__lock(dso));
-> +		return ret;
-> +	}
-> +	if (RC_CHK_ACCESS(dso)->bintype_emfile_retries >=3D FIND_MAX_RETRY) {
-> +		dso__set_binary_type(dso, DSO_BINARY_TYPE__NOT_FOUND);
-> +		dso__set_bintype_searched(dso);
-> +		mutex_unlock(dso__lock(dso));
-> +		return DSO_BINARY_TYPE__NOT_FOUND;
-> +	}
->  	mutex_unlock(dso__lock(dso));
-> =20
-> -	if (ret =3D=3D -1 && retry++ < FIND_MAX_RETRY) {
-> +	if (retry++ < FIND_MAX_RETRY) {
-> +		mutex_lock(&dso__data_open_lock);
->  		if (dso__data_open_cnt) {
->  			close_first_dso();
-> +			mutex_unlock(&dso__data_open_lock);
->  			goto again;
->  		}
-> +		mutex_unlock(&dso__data_open_lock);
->  	}
-> =20
-> -	if (ret =3D=3D -1) {
-> -		mutex_lock(dso__lock(dso));
-> -		if (!dso__bintype_searched(dso) &&
-> -		    dso__binary_type(dso) =3D=3D DSO_BINARY_TYPE__NOT_FOUND)
-> +	mutex_lock(dso__lock(dso));
-> +	if (!dso__bintype_searched(dso)) {
-> +		if (RC_CHK_ACCESS(dso)->bintype_emfile_retries < FIND_MAX_RETRY) {
-> +			RC_CHK_ACCESS(dso)->bintype_emfile_retries++;
-> +		} else {
-> +			dso__set_binary_type(dso, DSO_BINARY_TYPE__NOT_FOUND);
->  			dso__set_bintype_searched(dso);
-> -		ret =3D dso__binary_type(dso);
-> -		mutex_unlock(dso__lock(dso));
-> +		}
->  	}
-> +	ret =3D dso__binary_type(dso);
-> +	mutex_unlock(dso__lock(dso));
-> =20
->  	return ret;
->  }
-
-[Severity: Low]
-Does the early bintype_emfile_retries >=3D FIND_MAX_RETRY check skip the
-close_first_dso() retry loop on the final attempt?
-
-After three prior EMFILE failures, bintype_emfile_retries reaches
-FIND_MAX_RETRY.  On the next call, a -1 from dso__find_binary_type_locked()
-immediately latches DSO_BINARY_TYPE__NOT_FOUND and bintype_searched before
-the close_first_dso() loop can evict a cached DSO fd.
-
-The post-loop else branch already latches DSO_BINARY_TYPE__NOT_FOUND once
-retries are exhausted, so removing this early check lets the final attempt
-evict cached fds first.
+> @@ -1797,8 +1835,80 @@ ssize_t dso__data_read_offset(struct dso *dso, str=
+uct machine *machine,
 
 [ ... ]
 
-> @@ -1196,7 +1211,8 @@ bool dso__data_get_fd(struct dso *dso, struct machi=
-ne *machine,
->  	struct dso_data_entry *entry;
-> =20
->  	*fd =3D -1;
-> -	if (dso__data_status(dso, type) =3D=3D DSO_DATA_STATUS_ERROR)
+> +ssize_t dso__data_pread_locked(struct dso *dso, struct machine *machine,
+> +			       enum dso_binary_type type,
+> +			       u64 offset, u8 *data, ssize_t size)
+> +	__must_hold(dso__lock(dso))
+> +{
+> +	struct dso_data_entry *entry;
+> +	ssize_t ret;
+> +
+> +	if (size <=3D 0)
+> +		return size < 0 ? -1 : 0;
+> +
 > +	if (type =3D=3D DSO_BINARY_TYPE__NOT_FOUND ||
 > +	    dso__data_status(dso, type) =3D=3D DSO_DATA_STATUS_ERROR)
->  		return false;
-> =20
->  	mutex_lock(&dso__data_open_lock);
+> +		return -1;
+> +
+> +	mutex_lock(&dso__data_open_lock);
+> +	if (dso__data_status(dso, type) =3D=3D DSO_DATA_STATUS_ERROR) {
+> +		ret =3D -1;
+> +		goto out;
+> +	}
+> +
+> +	entry =3D dso_data__get_entry(dso, type);
+> +	if (!entry) {
+> +		ret =3D -ENOMEM;
+> +		goto out;
+> +	}
+> +
+> +	ret =3D try_to_open_dso_locked(dso, machine, entry);
+> +	if (ret < 0)
+> +		goto out;
+> +
+> +	ret =3D pread(entry->fd, data, size, offset);
+> +	if (ret < 0)
+> +		ret =3D -errno;
+> +out:
+> +	mutex_unlock(&dso__data_open_lock);
+> +	return ret;
+>  }
 
 [Severity: Medium]
-Do these early returns on DSO_BINARY_TYPE__NOT_FOUND (here and in
-__dso__data_file_size() and data_read_write_offset()) prevent
-DSO_DATA_STATUS_ERROR from ever being recorded for missing DSOs?
+Can holding the global dso__data_open_lock across an unbounded pread()
+stall unrelated DSO operations in other threads?
 
-Previously, those calls fell through to try_to_open_dso() and
-set_open_status(), which marked DSO_BINARY_TYPE__NOT_FOUND with
-DSO_DATA_STATUS_ERROR.  With the early returns, nothing sets the
-status_error bit, so dso__data_status() stays DSO_DATA_STATUS_UNKNOWN.
+dso__data_open_lock serializes all DSO opens, cache-miss reads,
+dso__data_get_fd(), and dso__data_close() from dso__delete().  In
+multithreaded perf top, a slow bulk read on cold cache or slow storage
+stalls process_thread on unrelated DSOs and delays ring-buffer draining.
 
-This breaks callers that check dso__data_status() for
-DSO_DATA_STATUS_ERROR on missing DSOs, such as intel_pt_walk_next_insn(),
-which then stops returning -ENOENT to suppress repeated
-INTEL_PT_ERR_NOINSN errors during Intel PT decoding.
+Pinning or refcounting the open entry fd under dso__data_open_lock so
+close_first_dso() and close_data_fd() defer closing in-use descriptors
+would allow releasing dso__data_open_lock before calling pread().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217231703.1736=
-290-1-namhyung@kernel.org?part=3D13
+290-1-namhyung@kernel.org?part=3D14
