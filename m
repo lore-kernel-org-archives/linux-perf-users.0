@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797563445;
-	b=VgPaMhItMyYb/ePdU/X4gfzUvCHXwnXlt2y10nStTBU7XWGJRMBAFDE2AMlsCFUToKjP
-	 G7zAssr1GlEOmra9t27qjUiL60pEgi02AJSdGoceUqhRupbZmBH4yFZaYjpcqZvqx7nvi
-	 X/40aUNwJ1wSrokCpJrmbOxfGTFmFbgYdZmgixCO5Kj/M8ehP2gcE4PBqvXv8UyhQzex6
-	 0cASI+6GsZXHhiLtZCG6bViunkoAaD1g7EVh00/w9rotP1KhRo48oQV1njjuLRwpMnM9w
-	 HxjNKDDh0TIvZkoQthvhPfI0bsy3K3nJndlKECZXbasi2vavt/e8gDJg41/Bg+4fdAw==
+	t=1797563447;
+	b=elYX7khmNCRuKxhmA1dhYQJHJ1ZFlGSlt198mUFNf0Zx5xLUngkHwzRsbG6mk7chqmvu
+	 DBXzM7XfWPUgYsqHciyW4Ks2ImcII2rnc1Gxtowp+I5EC9biTVrV6bEe8wQ89yPYHeuRQ
+	 4I3PKoUuyvMfRooGzcMi2+qgUAXdhWr6xTpjHbihaqq/WJ0UEHQTKSlMrJCJjz6Fie8yr
+	 gi53cpOM0JihC/tirNen5vZHkC5SzAahTBmuW2BaF9Gnz/MpgNbnSjN5F5P+k4UezF7wx
+	 jgyydcN5AB+LnO1pUOwsoZM0T+S51o5vd8rf7SIuR5YJinugmRfKgYFstxMEL02Y4vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797563445;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797563447;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=9G43EDpuzq/ALPwbLIRpX0nbz4QAysZ5nWLyRCvEwpA=;
-	b=PVCAwA3AKudVDk0EVSgtwpUIaG0nypIsEPnZAHPh5jKfZJBZ0xBQrH/KMlbm+8ro/GG7
-	 UI9PoBX6pDuHZIhrp3pEkk3S1+oBSoZt3ovtZPQYD+rWqegG+hXYTv2DNKNA+C+e9KPl4
-	 z0qCEYMJLsKFsu5+scwwXzIymzu55eNslnfQIq2iVjoUu1mlz0EwMKjv75APZeAcmBti7
-	 4nZZeYsE4o9PYObD69ug0QzHkYc6ayc0Q0BNdS64BMeN8NlCJjgx/5i0uJVsmpw9vic8s
-	 +mIXsP+6jmNK88CKprEDdAjID5DFfe3uBEyEO9EdZjF45bxjHWY9YcgkLXFwgz/GeeQ==
+	bh=a0cfqCrukYfQCPQC110W2JHoHEAJGrbpdNAt3PWLaww=;
+	b=1QFuYvYJbSd3HX6fGW6zk12ZyQY/FVLRC1A5y1lRsQNYoWscSSv1ZZMkaveW4Jd43Nst
+	 BXAxAtO2OPibBudJJJb2py4NDq9rypM6oQu6G8d5Y58vQFXoqrJudPHjxyPp+YcgTvVet
+	 Q8Y6gjPghbNrBuWzpCA0Ln4iTSyAGlSdQ1h5lQUQFaLxYgbhGlDN8QQ8jVw1WiVoeA6FZ
+	 3vufVgX3RXz0IyGWlZw7RAUAITIKtp3c9PEvStmTuw0Q4VnKyqzLSW6W1L8MrYXLrixst
+	 zB1uvHRBXLGXbN62jK8khrWETM4a9gwsRTt6ABMVaKcChW8FVrNCtLxkKo6HrmOUwmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZS5TSLJV;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="gEf/wSKJ";
 	arc=none smtp.remote-ip=198.175.65.21
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D13606A6B1;
-	Fri, 18 Dec 2026 03:10:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3D13606A6B1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF6360A3811;
+	Fri, 18 Dec 2026 03:10:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAF6360A3811
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZS5TSLJV
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gEf/wSKJ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797563445; x=1829099445;
+  t=1797563447; x=1829099447;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=9G43EDpuzq/ALPwbLIRpX0nbz4QAysZ5nWLyRCvEwpA=;
-  b=ZS5TSLJVR9ezZS3ivqol8BLheosj2hqXBhJWUrtN1RnoNcrfRI0UQ71h
-   5RmxO0xHdZO0O32FfWbolLtsBXwLKuKYa1dWnDrjd08XqjBkW5CchIU6+
-   hXsYsqRryCa1pOVM9v9xdg5AtC6zoGzHw07jXtX045FQ2B9S/xb4nft9c
-   qYdTy2eX+s0wGdSu9PMkhyGonX5QJp3kc2pYsB/z6efkL9Lp5S42Br77a
-   jGjzorD9Mi1eB2uNOFRwcSouuZtFes8s2o/EyxeBgKkSnY3rKupPt4EAo
-   jhXYYnyJ7+lCpbcdRwBinPxvUMn6qz3aQ1paykE73Pa26yXlTNo/OhwM1
-   Q==;
-X-CSE-ConnectionGUID: M2+y/j9AQ2yl23aoPF4/rQ==
-X-CSE-MsgGUID: PrOrPGc+SuGPzW7nPcmSzg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6845472"
+  bh=a0cfqCrukYfQCPQC110W2JHoHEAJGrbpdNAt3PWLaww=;
+  b=gEf/wSKJaKyYwyjcCVhFhPzwgHVGagN8fId5XCYsJ3UHfi8H+cfR1enn
+   b+nFJoF9lYENsP7HsyOtYJHEWyq4cG2OOEa0IPvWyRSoohBDW1LjuyPFo
+   WEGDHQwnWVS20JhwMfy9hitUH4rjRfddo9FZly3j/jMyV56ZbYQMDsKJ8
+   11FjbSm7GIu6yjA3Auuz79oFVTI9s3T9XRxacOF7MUu6zFvVNo+6E3oki
+   I8OOrfQFwFxI4N+3iHPDFBvP0t6x5eh9UQ1ONXOc6RPHfCRT31AHTRa9L
+   qQK+b9TBN6dlBBkoQxI9lf8orHAFpaJTlg9f2JRhnxrWxNWNJeS0Cmy0x
+   g==;
+X-CSE-ConnectionGUID: BpUnktIKQb20ugrHRfGhcg==
+X-CSE-MsgGUID: kOWJEqvfTgy40b3jHIz/VQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6845513"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6845472"
+   d="scan'208";a="6845513"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 19:10:36 -0800
-X-CSE-ConnectionGUID: WctH4rk3R2Giy/ZURXjGBQ==
-X-CSE-MsgGUID: iqB2BIcCSqCJ/So3Nx6J8g==
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 19:10:38 -0800
+X-CSE-ConnectionGUID: RiBlGqtqTXqetyTs+9N1nQ==
+X-CSE-MsgGUID: OyHTWY6pQ5uGJqKboJmqJQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18627786"
+   d="scan'208";a="18627817"
 Received: from 9cc2c43eec6b.jf.intel.com ([10.54.77.29])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 19:10:35 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 19:10:37 -0800
 From: Zide Chen <zide.chen@intel.com>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -76,9 +76,9 @@ Cc: Chun-Tse Shao <ctshao@google.com>,
 	linux-perf-users@vger.kernel.org,
 	Dapeng Mi <dapeng1.mi@linux.intel.com>,
 	Zide Chen <zide.chen@intel.com>
-Subject: [PATCH 09/23] perf/x86/intel/uncore: Do not clobber SPR CHA shared filter
-Date: Thu, 17 Dec 2026 19:58:25 -0700
-Message-ID: <20261218025839.6536-10-zide.chen@intel.com>
+Subject: [PATCH 17/23] perf/x86/intel/uncore: Hide unpopulated IIO topology attributes
+Date: Thu, 17 Dec 2026 19:58:33 -0700
+Message-ID: <20261218025839.6536-18-zide.chen@intel.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261218025839.6536-1-zide.chen@intel.com>
 References: <20261218025839.6536-1-zide.chen@intel.com>
@@ -93,84 +93,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When disabling an event with an extra register configured,
-spr_uncore_msr_disable_event() zeroes the filter MSR
-(SPR_C0_MSR_PMON_BOX_FILTER0) without checking whether sibling events
-on the same box are still using it. This silently clobbers the filter
-for active sibling events that are still counting.
+In pmu_iio_mapping_visible(), if an IIO stack or die is unpopulated,
+pmu_topology() should return NULL. However:
 
-Disabling the event control MSR is sufficient to stop the counter.
-Make intel_generic_uncore_msr_disable_event() non-static and reuse
-it, and drop the now redundant spr_uncore_msr_disable_event().
+1. The visibility check evaluates to attr->mode when pmut is NULL,
+   exposing die* files for unpopulated stacks with bogus 0000:00 PCI
+   mappings.
 
-Fixes: 949b11381f81 ("perf/x86/intel/uncore: Add Sapphire Rapids server CHA support")
+2. Zero-initialized topology entries leave pmu_idx == 0, falsely
+   matching uncore_iio_0 on skipped offline dies and exposing die*
+   files reporting 0000:00.
+
+Initialize pmu_idx to -1 in pmu_alloc_topology() so unpopulated entries
+return NULL from pmu_topology(), and hide the attribute when pmut is
+NULL or points to an invalid bus.
+
+Fixes: 4d13be8ab5d4 ("perf/x86/intel/uncore: Generalize IIO topology support")
 Signed-off-by: Zide Chen <zide.chen@intel.com>
 ---
- arch/x86/events/intel/uncore_discovery.c |  4 ++--
- arch/x86/events/intel/uncore_discovery.h |  2 ++
- arch/x86/events/intel/uncore_snbep.c     | 14 +-------------
- 3 files changed, 5 insertions(+), 15 deletions(-)
+ arch/x86/events/intel/uncore_snbep.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/events/intel/uncore_discovery.c b/arch/x86/events/intel/uncore_discovery.c
-index 7790901c10c2..48843c0a5363 100644
---- a/arch/x86/events/intel/uncore_discovery.c
-+++ b/arch/x86/events/intel/uncore_discovery.c
-@@ -523,8 +523,8 @@ static void intel_generic_uncore_msr_enable_event(struct intel_uncore_box *box,
- 	wrmsrq(hwc->config_base, hwc->config);
- }
- 
--static void intel_generic_uncore_msr_disable_event(struct intel_uncore_box *box,
--					     struct perf_event *event)
-+void intel_generic_uncore_msr_disable_event(struct intel_uncore_box *box,
-+					    struct perf_event *event)
- {
- 	struct hw_perf_event *hwc = &event->hw;
- 
-diff --git a/arch/x86/events/intel/uncore_discovery.h b/arch/x86/events/intel/uncore_discovery.h
-index e588694a6c80..828536ee52b6 100644
---- a/arch/x86/events/intel/uncore_discovery.h
-+++ b/arch/x86/events/intel/uncore_discovery.h
-@@ -152,6 +152,8 @@ void intel_uncore_generic_uncore_mmio_init(void);
- int intel_generic_uncore_msr_init_box(struct intel_uncore_box *box);
- void intel_generic_uncore_msr_disable_box(struct intel_uncore_box *box);
- void intel_generic_uncore_msr_enable_box(struct intel_uncore_box *box);
-+void intel_generic_uncore_msr_disable_event(struct intel_uncore_box *box,
-+					    struct perf_event *event);
- extern struct intel_uncore_ops intel_generic_uncore_msr_ops;
- 
- int intel_generic_uncore_mmio_init_box(struct intel_uncore_box *box);
 diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
-index d9eb268a7520..da100234d64a 100644
+index 2096c30ede23..bd63d4071c84 100644
 --- a/arch/x86/events/intel/uncore_snbep.c
 +++ b/arch/x86/events/intel/uncore_snbep.c
-@@ -5696,18 +5696,6 @@ static void spr_uncore_msr_enable_event(struct intel_uncore_box *box,
- 	wrmsrq(hwc->config_base, hwc->config);
+@@ -3691,7 +3691,10 @@ pmu_iio_mapping_visible(struct kobject *kobj, struct attribute *attr,
+ 	struct intel_uncore_pmu *pmu = dev_to_uncore_pmu(kobj_to_dev(kobj));
+ 	struct intel_uncore_topology *pmut = pmu_topology(pmu, die);
+ 
+-	return (pmut && !pmut->iio->pci_bus_no && pmu->pmu_idx != zero_bus_pmu) ? 0 : attr->mode;
++	if (!pmut || (!pmut->iio->pci_bus_no && pmu->pmu_idx != zero_bus_pmu))
++		return 0;
++
++	return attr->mode;
  }
  
--static void spr_uncore_msr_disable_event(struct intel_uncore_box *box,
--					 struct perf_event *event)
--{
--	struct hw_perf_event *hwc = &event->hw;
--	struct hw_perf_event_extra *reg1 = &hwc->extra_reg;
--
--	if (reg1->idx != EXTRA_REG_NONE)
--		wrmsrq(reg1->reg, 0);
--
--	wrmsrq(hwc->config_base, 0);
--}
--
- static int spr_cha_hw_config(struct intel_uncore_box *box, struct perf_event *event)
- {
- 	struct hw_perf_event_extra *reg1 = &event->hw.extra_reg;
-@@ -5729,7 +5717,7 @@ static struct intel_uncore_ops spr_uncore_chabox_ops = {
- 	.init_box		= intel_generic_uncore_msr_init_box,
- 	.disable_box		= intel_generic_uncore_msr_disable_box,
- 	.enable_box		= intel_generic_uncore_msr_enable_box,
--	.disable_event		= spr_uncore_msr_disable_event,
-+	.disable_event		= intel_generic_uncore_msr_disable_event,
- 	.enable_event		= spr_uncore_msr_enable_event,
- 	.read_counter		= uncore_msr_read_counter,
- 	.hw_config		= spr_cha_hw_config,
+ static umode_t
+@@ -3754,6 +3757,7 @@ static int pmu_alloc_topology(struct intel_uncore_type *type, int topology_type)
+ 		if (!topology[die])
+ 			goto clear;
+ 		for (idx = 0; idx < type->num_boxes; idx++) {
++			topology[die][idx].pmu_idx = -1;
+ 			topology[die][idx].untyped = kcalloc(type->num_boxes,
+ 							     topology_size[topology_type],
+ 							     GFP_KERNEL);
 -- 
 2.56.1
 
