@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797563447;
-	b=elYX7khmNCRuKxhmA1dhYQJHJ1ZFlGSlt198mUFNf0Zx5xLUngkHwzRsbG6mk7chqmvu
-	 DBXzM7XfWPUgYsqHciyW4Ks2ImcII2rnc1Gxtowp+I5EC9biTVrV6bEe8wQ89yPYHeuRQ
-	 4I3PKoUuyvMfRooGzcMi2+qgUAXdhWr6xTpjHbihaqq/WJ0UEHQTKSlMrJCJjz6Fie8yr
-	 gi53cpOM0JihC/tirNen5vZHkC5SzAahTBmuW2BaF9Gnz/MpgNbnSjN5F5P+k4UezF7wx
-	 jgyydcN5AB+LnO1pUOwsoZM0T+S51o5vd8rf7SIuR5YJinugmRfKgYFstxMEL02Y4vA==
+	b=M3KhFrZpUeOUGX+zdaNnBF/D0PPjJbOJ0cuwcI6kUyhqjpc20LZ4iJBLSJDtskKOJkeC
+	 PJOByM0Swq6hQgWMS/ZHpoNorlZEm8dsEV0oPmYW6gMkNawuTIheVDdjrHcLRpFaN2/h0
+	 7iX9hqPHz51wXW0uwHBEZERZm7GabFQW7NVsg9dL4gypxGtTSlPlJ8Q3jh3vpqV04QBf5
+	 HCoJkkTmZnpcl4CwBhMfMYjtgjzAtLErKV2TbUfZG2MwifhBmig4z2/UsI0kwmNjwQlsN
+	 G3FyXeBPIpAfElE8jau1Nz352XnxIQzozb/Y6XvLc3HIJiE2CZ7wqVlBvI/pgnxasQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797563447;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,54 +13,54 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=a0cfqCrukYfQCPQC110W2JHoHEAJGrbpdNAt3PWLaww=;
-	b=1QFuYvYJbSd3HX6fGW6zk12ZyQY/FVLRC1A5y1lRsQNYoWscSSv1ZZMkaveW4Jd43Nst
-	 BXAxAtO2OPibBudJJJb2py4NDq9rypM6oQu6G8d5Y58vQFXoqrJudPHjxyPp+YcgTvVet
-	 Q8Y6gjPghbNrBuWzpCA0Ln4iTSyAGlSdQ1h5lQUQFaLxYgbhGlDN8QQ8jVw1WiVoeA6FZ
-	 3vufVgX3RXz0IyGWlZw7RAUAITIKtp3c9PEvStmTuw0Q4VnKyqzLSW6W1L8MrYXLrixst
-	 zB1uvHRBXLGXbN62jK8khrWETM4a9gwsRTt6ABMVaKcChW8FVrNCtLxkKo6HrmOUwmw==
+	bh=7kZREieFlyFe3sAI/lzkjCHvx6ixSpiZibaZQyGxGZw=;
+	b=2GK/aNJNpjXFnj+RUyiSv9n+eS4CbBmKtgUKtX3uEk7axV2O13HAcbiU89imJ20iWCMq
+	 mfopGrZdLlaVNYwXxsW1w+gBAkALQ5Nf01x4+sLJfQnng3HWFsftEFVlLj6XOfN20bz8D
+	 X76H0DvT/8coCKgX37hej9XPQvaThr23sJC4vMYkalW+UIzk79n3pFmc79aA5rIebLXUk
+	 RHQW2H/+nQl3KdQCacGP6PGh6js/Ex2P4O0lXVprXTPD+UcjGHyD7VPjo53I+YSX5NCyD
+	 Wzjaqtr59dR9NEEKm7Z9mcoh8vw1nEHpWKPZgxa1xOCSU262UWWcYURZWm2lNHgvUkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="gEf/wSKJ";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=icRt3Gq4;
 	arc=none smtp.remote-ip=198.175.65.21
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF6360A3811;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5BC760A3819;
 	Fri, 18 Dec 2026 03:10:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAF6360A3811
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5BC760A3819
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gEf/wSKJ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=icRt3Gq4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1797563447; x=1829099447;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=a0cfqCrukYfQCPQC110W2JHoHEAJGrbpdNAt3PWLaww=;
-  b=gEf/wSKJaKyYwyjcCVhFhPzwgHVGagN8fId5XCYsJ3UHfi8H+cfR1enn
-   b+nFJoF9lYENsP7HsyOtYJHEWyq4cG2OOEa0IPvWyRSoohBDW1LjuyPFo
-   WEGDHQwnWVS20JhwMfy9hitUH4rjRfddo9FZly3j/jMyV56ZbYQMDsKJ8
-   11FjbSm7GIu6yjA3Auuz79oFVTI9s3T9XRxacOF7MUu6zFvVNo+6E3oki
-   I8OOrfQFwFxI4N+3iHPDFBvP0t6x5eh9UQ1ONXOc6RPHfCRT31AHTRa9L
-   qQK+b9TBN6dlBBkoQxI9lf8orHAFpaJTlg9f2JRhnxrWxNWNJeS0Cmy0x
-   g==;
-X-CSE-ConnectionGUID: BpUnktIKQb20ugrHRfGhcg==
-X-CSE-MsgGUID: kOWJEqvfTgy40b3jHIz/VQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6845513"
+  bh=7kZREieFlyFe3sAI/lzkjCHvx6ixSpiZibaZQyGxGZw=;
+  b=icRt3Gq4dLBOukT9bkTUpvvu+I5+sB8zUszzqZBoUwhDPr/ZTAQOBxJS
+   Ftumy7jIe8ptkdVgRJIrR42L54xVXXaEmC93LvNDQbCwUGEiPQ/RMkpXC
+   +Mgc3p8Cn2Uk+qxi1A0FzucXvOJlV+0Qn0IMcX+pmrafJt9u/HAscJO3M
+   lcdWhmyOfzA+Fn3B9uVeQhrH4MfOVYKQ+ZT7IEohk1sK5z8Le3dtC+zov
+   x6uBleCxGeHMQerWvQ7cVl9rSyczTiG1iPIQ8hiibQqZwrLDPCSsaiccz
+   QvKOoDNZiUhGSw+TJFT6tU9sfL9xYp8NRAyCm97YQsdptCYRnbobeG0zB
+   Q==;
+X-CSE-ConnectionGUID: joCXXyCiR7ioeYJAPPOCDg==
+X-CSE-MsgGUID: z1etyr2sT7WZAj6f53S39w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6845528"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6845513"
+   d="scan'208";a="6845528"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 19:10:38 -0800
-X-CSE-ConnectionGUID: RiBlGqtqTXqetyTs+9N1nQ==
-X-CSE-MsgGUID: OyHTWY6pQ5uGJqKboJmqJQ==
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 19:10:40 -0800
+X-CSE-ConnectionGUID: 4vJ7fY7iTzuK0EchvPnmkg==
+X-CSE-MsgGUID: DLl8WOmsQI+tsyw5KNK1+A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18627817"
+   d="scan'208";a="18627829"
 Received: from 9cc2c43eec6b.jf.intel.com ([10.54.77.29])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 19:10:37 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 19:10:38 -0800
 From: Zide Chen <zide.chen@intel.com>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -76,9 +76,9 @@ Cc: Chun-Tse Shao <ctshao@google.com>,
 	linux-perf-users@vger.kernel.org,
 	Dapeng Mi <dapeng1.mi@linux.intel.com>,
 	Zide Chen <zide.chen@intel.com>
-Subject: [PATCH 17/23] perf/x86/intel/uncore: Hide unpopulated IIO topology attributes
-Date: Thu, 17 Dec 2026 19:58:33 -0700
-Message-ID: <20261218025839.6536-18-zide.chen@intel.com>
+Subject: [PATCH 20/23] perf/x86/intel/uncore: Reject generic events on fixed-only PMUs
+Date: Thu, 17 Dec 2026 19:58:36 -0700
+Message-ID: <20261218025839.6536-21-zide.chen@intel.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261218025839.6536-1-zide.chen@intel.com>
 References: <20261218025839.6536-1-zide.chen@intel.com>
@@ -93,51 +93,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In pmu_iio_mapping_visible(), if an IIO stack or die is unpopulated,
-pmu_topology() should return NULL. However:
+Fixed-counter-only PMUs do not define event_ctl registers.
 
-1. The visibility check evaluates to attr->mode when pmut is NULL,
-   exposing die* files for unpopulated stacks with bogus 0000:00 PCI
-   mappings.
+When userspace requests UNCORE_FIXED_EVENT (e.g. clockticks), the driver
+follows the dedicated fixed-counter path, which functions properly.
 
-2. Zero-initialized topology entries leave pmu_idx == 0, falsely
-   matching uncore_iio_0 on skipped offline dies and exposing die*
-   files reporting 0000:00.
+However, if a generic event is requested on such a PMU, the driver
+evaluates the control and counter register offsets to 0x0. Depending
+on the access type (MSR, MMIO or PCI), accessing register offset 0
+causes unexpected behavior, and it may misleadingly report a count
+of zero.
 
-Initialize pmu_idx to -1 in pmu_alloc_topology() so unpopulated entries
-return NULL from pmu_topology(), and hide the attribute when pmut is
-NULL or points to an invalid bus.
+Since fixed counters cannot be programmed for generic events, reject
+generic events with -EINVAL on PMUs that have a fixed counter but no
+event_ctl.
 
-Fixes: 4d13be8ab5d4 ("perf/x86/intel/uncore: Generalize IIO topology support")
+With this fix, scheduling a generic event on a fixed-only PMU:
+  # perf stat -e uncore_clock/event=0x01/ -- sleep 1
+  Error:
+  No supported events found.
+
+Fixes: 6e394376ee89 ("perf/x86/intel/uncore: Add Intel Icelake uncore support")
 Signed-off-by: Zide Chen <zide.chen@intel.com>
 ---
- arch/x86/events/intel/uncore_snbep.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ arch/x86/events/intel/uncore.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
-index 2096c30ede23..bd63d4071c84 100644
---- a/arch/x86/events/intel/uncore_snbep.c
-+++ b/arch/x86/events/intel/uncore_snbep.c
-@@ -3691,7 +3691,10 @@ pmu_iio_mapping_visible(struct kobject *kobj, struct attribute *attr,
- 	struct intel_uncore_pmu *pmu = dev_to_uncore_pmu(kobj_to_dev(kobj));
- 	struct intel_uncore_topology *pmut = pmu_topology(pmu, die);
- 
--	return (pmut && !pmut->iio->pci_bus_no && pmu->pmu_idx != zero_bus_pmu) ? 0 : attr->mode;
-+	if (!pmut || (!pmut->iio->pci_bus_no && pmu->pmu_idx != zero_bus_pmu))
-+		return 0;
+diff --git a/arch/x86/events/intel/uncore.c b/arch/x86/events/intel/uncore.c
+index f0cb66a655dd..2b8c64101e69 100644
+--- a/arch/x86/events/intel/uncore.c
++++ b/arch/x86/events/intel/uncore.c
+@@ -811,6 +811,9 @@ static int uncore_pmu_event_init(struct perf_event *event)
+ 		 */
+ 		event->hw.event_base = uncore_freerunning_counter(box, event);
+ 	} else {
++		if (pmu->type->fixed_ctl && !pmu->type->event_ctl)
++			return -EINVAL;
 +
-+	return attr->mode;
- }
- 
- static umode_t
-@@ -3754,6 +3757,7 @@ static int pmu_alloc_topology(struct intel_uncore_type *type, int topology_type)
- 		if (!topology[die])
- 			goto clear;
- 		for (idx = 0; idx < type->num_boxes; idx++) {
-+			topology[die][idx].pmu_idx = -1;
- 			topology[die][idx].untyped = kcalloc(type->num_boxes,
- 							     topology_size[topology_type],
- 							     GFP_KERNEL);
+ 		hwc->config = event->attr.config &
+ 			      (pmu->type->event_mask | ((u64)pmu->type->event_mask_ext << 32));
+ 		if (pmu->type->ops->hw_config) {
 -- 
 2.56.1
 
