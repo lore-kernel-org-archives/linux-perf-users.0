@@ -1,60 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626704;
-	b=4OHhr9eCvspGiEYfSt2o6D5mkRKInnco5yWcCS0mZNWSxnlnGYj5EvrKUCruBT1DWrBd
-	 lXrX+zTingMmbEpq34kVt8z45gC1CG06rZjzG1DDWzO5YPNONLZHE2BAWdKVBFupjMty0
-	 z8+TJR9mFbck8zFxOT2Mo+hPr6alXkQcI828NM0BNGlaCU+PaP4PWHDtmGkCBjMYr+nvF
-	 kzjfANzCVH4jfAM7dWWz0LEDBYPh3iJnKHMSYqBWPMioNHSC1TZJe5R3Z+DPmvKaWKncU
-	 PfEwfAu9l666b0uXxPLuAOEW/4iBGkDWAYyadBzzpHTlUI85wDQ6KJGSnwL0JuuHwvA==
+	t=1797629214;
+	b=I2SuIn78+5HeFteCVNrh2DYEE+X7fAXstojOA4xDHr1ejoQXgRncwMe4RdhBUCE5863i
+	 vUL5IR2LgtCqSvNof2zd/VizYHIx2VMvK+Fz6ZZOdpXNCSpBPJ5HBagoe/f0EVdQG2peU
+	 ntrCeBf5cE4CBe0YWYTYuSipeXQ/gPPbFLw7ANeHnQXZGTxCbgX0MoEWFr11DmNffOYQV
+	 ZZl8OZov3moE3RQuTVEHaxGTBfTMQLUxWD+FPty2FJhag/Jf//lqfikLP1ImE4eQrqZO2
+	 ko0y1UAhUPm2T8Rh6n6zACwiTaCIZ6Brhz5qovRZYjtq68T0RKqUZlC/5F/Iy9OvHeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626704;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=0UFMB7vg/psQFsaUqatu+p4JUydPFKSbhFHb54QwN7g=;
-	b=h/RctvlrrN8iJrpgKCoV8zVnAFYC+5CWY8H3b2EtaspmZ5SOJG4hc3s6lqJoYCxjsdGv
-	 nOQTLVIGqGcFbdtPCtS0T8VZkddydEqDqnnVXySElxSm05oX9u7f+ee84OM5mRpqxGpv2
-	 O7r3iHXCzBsDEcsUcbXp4RTF8bN8CMrYxUIE9fHAoHpmchqTJTUQ2/BTqjYGHdqHawo3Z
-	 GlmjSp5iQrH9alsgzlI2j4a1BZaVAUiH8SR5XKPAUZiLtrEBXnUCyUd8eU9Cysg1/59ZB
-	 pB8AuHtk+oSAROddAxWJ+RtqxIJmcXE0OQQCGpqiWze51hPsoLY0srVvzMjXLUtVQEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797629214;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=rq9SuuNkDzFkASRZlz97K1BCSPFlu8q+n8ThD3OVVrE=;
+	b=z/nA1KQToh6vuOSsGFdN31NTdIBTXcMF/VNVqh4ct6XC4/Z8m//0u2GQ3zIyyOUZ+2EM
+	 BmkAabVnI8gMHlItCpXOfYWHBO6msYU2wzXak5he+BC8CuAbQZ75x68AVplzuJZNgnliV
+	 8G7L1dDnoOKsla7OsKJnpqvsbiNPTO0r5WS66dJJ50i+L8H8sZXmlr2aiwaem5SJV+f4u
+	 lFAMdKOHxOgR36RhUp+yXdrG/xNEd2mYFMW6YHGJJjPY4lkyTPZumFlULuoACzXB68AwQ
+	 Rs8JvsrIQCVvI4o8G2wxUpJPIrWDt6cm2jUrcsBV937//WhlzoPmlDYuxR4vhAfkzJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="RDUn/KTm";
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lcQMMHos;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47A1260A2609
-	for <linux-perf-users@vger.kernel.org>; Fri, 18 Dec 2026 20:45:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47A1260A2609
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF30F606A32E
+	for <linux-perf-users@vger.kernel.org>; Fri, 18 Dec 2026 21:26:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF30F606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RDUn/KTm
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 153751A1B40;
-	Fri, 18 Dec 2026 20:45:02 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2E50E6044E;
-	Fri, 18 Dec 2026 20:45:01 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D9E43103C1167;
-	Fri, 18 Dec 2026 21:44:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797626698; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=0UFMB7vg/psQFsaUqatu+p4JUydPFKSbhFHb54QwN7g=;
-	b=RDUn/KTmkg+KdxD0uSdMVvrlIewX/wrfxNL7HXotjQ8W/DV9M8q9mh2dcY4VOcuAhfndUL
-	w3+FJzpOxTNrYfjNg5iyis8ZmfAA14B5V110ddRJ1y51Q3gUZBLHaypsj6uTjRabqF/Nji
-	0dzG4ZIjWcR5qGR1T/EYMWCWE0IzZxLaXv1e5+zaiZ/kPUpUmpEU2O5Ha7t0BVqXhEmP62
-	cA0IakbO9WTYp2NXBg1pMYJmt68YJ+2TEMBDZPp61Ai2edeNfVxNwxeDxnpYjo9BDBeUhp
-	99boiYcojobS6GM7LzZBeYWHa3MtTHdxjdWS2QRJnCbUAS2TS9kl5pqTFtGQ3A==
-From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Fri, 18 Dec 2026 21:43:02 +0100
-Subject: [PATCH 10/21] MIPS: traps: enable interrupts before sending SIGBUS
- on bus error
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lcQMMHos
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797629214; x=1829165214;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=rq9SuuNkDzFkASRZlz97K1BCSPFlu8q+n8ThD3OVVrE=;
+  b=lcQMMHosTSZfcwLEC0Psh0d9DKc7vyMJMyBG/0ptfNkGw5WoRCHZ4jcS
+   N4tq5432xDMI41BBt/KqYTU5Uhkdid/h8bpwRkfRTr+sPgwye7QwpIsUm
+   /F08ecbpFc6svLc081SpX6XQoDi9kEGnyxYfNapPPiia8vbyJbXGm5Lfa
+   HplkaFDZwzoHLviFUyJMCNfmQrpMKWpoZ6Gw9Qvirh2rFW4EPbCH153gE
+   gAKpuj4aJPFKoUwq0751WJ1d4y0vhfYXT73AsgO6DxhQnKpt5VRyDkURi
+   Upr8abhmeYC7lqdw+TyhsBB5SSuYVJbD3zVhhLkJUgCsPgOwYPJIbPjFK
+   Q==;
+X-CSE-ConnectionGUID: DO4kB/v4Q8qKfxLXHDQ2SA==
+X-CSE-MsgGUID: 0835r459TmaUmRrrmgr2GA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6683818"
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="6683818"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:26:53 -0800
+X-CSE-ConnectionGUID: 1GTN2A/oRriCTuICq5UqWA==
+X-CSE-MsgGUID: qF8Fj41PQ96aP0edYopP1Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="18853482"
+Received: from soc-cp83kr3.clients.intel.com (HELO [10.122.184.203]) ([10.122.184.203])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:26:53 -0800
+Message-ID: <15eb9fa7-ea45-4917-888b-49df036efb8b@intel.com>
+Date: Fri, 18 Dec 2026 15:26:52 -0600
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -64,74 +72,142 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-rt-mips-preempt-rt-v1-10-860f28dc63e9@bootlin.com>
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
-In-Reply-To: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Paul Burton <paulburton@kernel.org>, James Hogan <jhogan@kernel.org>, 
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>, Dengcheng Zhu <dzhu@wavecomp.com>, 
- "Maciej W. Rozycki" <macro@orcam.me.uk>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- Kevin Cernekee <cernekee@gmail.com>, Jonas Gorski <jonas.gorski@gmail.com>, 
- John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>, 
- Jiaxun Yang <jiaxun.yang@flygoat.com>, Wu Zhangjin <wuzhangjin@gmail.com>, 
- David Daney <ddaney@caviumnetworks.com>, 
- Atsushi Nemoto <anemo@mba.ocn.ne.jp>, Huacai Chen <chenhuacai@kernel.org>, 
- Paolo Bonzini <pbonzini@redhat.com>, Sanjay Lal <sanjayl@kymasys.com>, 
- Kevin Brodsky <kevin.brodsky@arm.com>, 
- Alexander Gordeev <agordeev@linux.ibm.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Qi Zheng <qi.zheng@linux.dev>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, 
- kvm@vger.kernel.org, Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- Gregory CLEMENT <gregory.clement@bootlin.com>, 
- =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 13/23] perf/x86/intel/uncore: Fix pci2phy_map for offline
+ dies
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-perf-users@vger.kernel.org
+References: <20261218025839.6536-1-zide.chen@intel.com>
+ <20261218025839.6536-14-zide.chen@intel.com>
+ <sashiko-outbox-276639@kernel.org>
+Content-Language: en-US
+From: "Chen, Zide" <zide.chen@intel.com>
+In-Reply-To: <sashiko-outbox-276639@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-do_be() runs with interrupts disabled and ends by sending a SIGBUS
-signal to userspace if the bus error came from User Mode.
 
-Sending a signal on PREEMPT_RT systems must be done with interrupts
-enabled because of sighand->siglock; re-enable them just before the
-force_sig(SIGBUS) call. Notice this is already done by do_fpe() and
-do_msa_fpe().
 
-local_irq_enable() is put before die_if_kernel() to shrink the
-irqs-off section a tiny bit.
+On 12/17/2026 9:20 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] perf/x86/intel/uncore: -ENODEV sentinel collides in
+>   topology_gidnid_map()
+> - [Low] perf/x86/intel/uncore: Fixes trailer should cite a16d1ec4dd0c
+> --
+> 
+> commit 8af89bb9150125fb35ebc3e25dff069c17bd6c94
+> Author: Zide Chen <zide.chen@intel.com>
+> 
+>> perf/x86/intel/uncore: Fix pci2phy_map for offline dies
+>>
+>> In __find_pci2phy_map(), pbus_to_dieid[] initializes all buses to -1 as
+>> an unassigned sentinel.
+>>
+>> On systems with offline dies, uncore_device_to_die() returns -1.
+>> Storing -1 for an offline die collides with the unassigned sentinel,
+>> causing the subsequent bus propagation loop to treat the offline bus as
+>> unvisited and overwrite it with a preceding online die ID.
+>>
+>> Use -ENODEV as the unassigned sentinel, drop the legacy -ENODEV override
+>> in topology_gidnid_map(), and update the propagation loop condition to
+>> check '!= -ENODEV'. This ensures offline dies (-1) are treated as visited
+>> anchors across both paths.
+>>
+>> Fixes: ba9506be4e40 ("perf/x86/intel/uncore: Store the logical die id instead of the physical die id.")
+>> Fixes: 9a7832ce3d92 ("perf/x86/intel/uncore: With > 8 nodes, get pci bus die id from NUMA info")
+>> Signed-off-by: Zide Chen <zide.chen@intel.com>
+> 
+> [Severity: Low]
+> Should the second Fixes tag cite a16d1ec4dd0c ("perf/x86/intel/uncore: Fix
+> die ID init and look up bugs") instead of 9a7832ce3d92
+> ("perf/x86/intel/uncore: With > 8 nodes, get pci bus die id from NUMA info")?
+> 
+> In the earlier commit, a -1 die ID in the nr_node_ids > 8 branch set
+> err = -EINVAL and broke out of the loop, so the bus propagation loop never
+> ran.  The later commit removed that abort check and allowed -1 to reach the
+> propagation loop.
 
-Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
----
- arch/mips/kernel/traps.c | 1 +
- 1 file changed, 1 insertion(+)
+Good point, agreed.
 
-diff --git a/arch/mips/kernel/traps.c b/arch/mips/kernel/traps.c
-index 19a8946e14ae..868c51b20535 100644
---- a/arch/mips/kernel/traps.c
-+++ b/arch/mips/kernel/traps.c
-@@ -490,6 +490,7 @@ asmlinkage void do_be(struct pt_regs *regs)
- 		       SIGBUS) == NOTIFY_STOP)
- 		goto out;
- 
-+	local_irq_enable();
- 	die_if_kernel("Oops", regs);
- 	force_sig(SIGBUS);
- 
+Commit a16d1ec4dd0c fixed the issue where uncore PMUs completely failed
+to initialize on > 8-node systems with an offline die by dropping that
+-EINVAL abort. However, allowing map->pbus_to_dieid[bus] = die_id = -1 to
+reach the subsequent bus propagation loop caused -1 to collide with the
+unassigned sentinel (-1), overwriting offline buses with the preceding
+online die ID.
 
--- 
-2.56.1
+I will update the Fixes tag in v2:
+
+  Fixes: ba9506be4e40 ("perf/x86/intel/uncore: Store the logical die id
+instead of the physical die id.")
+  Fixes: a16d1ec4dd0c ("perf/x86/intel/uncore: Fix die ID init and look
+up bugs")
+
+
+
+> [ ... ]
+> 
+>> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
+>> index 4573c6902debb..b2a6a0dbc9399 100644
+>> --- a/arch/x86/events/intel/uncore_snbep.c
+>> +++ b/arch/x86/events/intel/uncore_snbep.c
+>> @@ -1403,8 +1403,6 @@ static int topology_gidnid_map(int nodeid, u32 gidnid)
+>>  				die_id = i;
+>>  			else
+>>  				die_id = topology_phys_to_logical_pkg(i);
+>> -			if (die_id < 0)
+>> -				die_id = -ENODEV;
+>>  			break;
+>>  		}
+>>  	}
+> 
+> [Severity: Medium]
+> Can topology_phys_to_logical_pkg() return -ENODEV here and collide with the
+> new unassigned sentinel?
+> 
+> On SMP systems with nr_node_ids <= 8 and topology_max_dies_per_package() <= 1,
+> topology_phys_to_logical_pkg() calls topology_get_logical_id(), which returns
+> -ENODEV rather than -1 for an unregistered package (for example when booting
+> with nr_cpus=1).
+> 
+> Because snbep_pci2phy_map_init() now treats -ENODEV as unvisited, the
+> propagation loop overwrites the offline package's UBOX bus and adjacent buses
+> with the preceding online die ID.
+> 
+> uncore_pci_probe() then maps the offline package's PCI uncore devices to that
+> online die, triggering WARN_ON_ONCE(pmu->boxes[die] != NULL) in
+> uncore_pci_pmu_register() and regressing 4a0e3ff30980 ("perf/x86/intel/uncore:
+> Fix a kernel WARNING triggered by maxcpus=1").
+> 
+> Commit "perf/x86/intel/uncore: Bound die IDs against uncore_max_dies()" later
+> in this series masks this by converting invalid die IDs to -1, but this patch
+> breaks bisection and standalone backports.  Normalizing die_id < 0 to -1 here
+> would keep this commit self-contained.
+
+Great catch. You are right. On systems with nr_node_ids <= 8,
+topology_phys_to_logical_pkg() could returns -ENODEV rather than -1 for
+an unregistered package.
+
+Previously, negative die IDs were mapped to -ENODEV to avoid colliding
+with the old -1 sentinel. Now that -ENODEV is the unassigned sentinel,
+keeping -ENODEV causes offline dies to collide with the new sentinel.
+
+In v2, will this change to refelct the fact that the unassigned sentinel
+has been changed from -1 to -ENODEV:
+
+--- a/arch/x86/events/intel/uncore_snbep.c
++++ b/arch/x86/events/intel/uncore_snbep.c
+@@ -1403,8 +1403,8 @@ static int topology_gidnid_map(int nodeid, u32 gidnid)
+                                die_id = i;
+                        else
+                                die_id = topology_phys_to_logical_pkg(i);
+-                       if (die_id < 0)
+-                               die_id = -ENODEV;
++                       if (die_id < 0)
++                               die_id = -1; /* -1 indicates an offline
+or invalid die. */
+                        break;
+                }
+        }
 
