@@ -1,66 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590813;
-	b=s6w/dTs8FO/mCTz6cWOQ0BZCKzP42WLrf/MS5e+YEpLingMcFkwtyYzpqmwVDJBE3Xjs
-	 QCDSqhod6n/ymxonGnZ2JsR3sJFtwS3bLH6DszVNVjAjRh6fPbHXOklyZi6y3vb0VVf62
-	 pd0ZOBVphrCJPumyidpZsx5XfwfaTqmVbCkZS8NUXyHepXnTu73fbnRxjSSQsHOOjz5Fo
-	 HZxOVAb5QCx9VoAZkusPor3Ojj92XCseIEPwJW/bPOopjq5P0DYLfi16Jf0Em14QAE+q9
-	 1G22DOj5bh85bJSH16Qpkalyq4ATOYjsQvOSY2SlyUxTwXs32xvZO61JOEyVG19/m+A==
+	t=1797595898;
+	b=wARkuBS7rL6vIWupExQd9JMeRC1YAKDP6Zq3c/QHWjQyxTX1NolyOCdEa78SrB71nexs
+	 mhblPVPFpBI6BzDvu38Z9z+Uw9uivOTTpAF6LzZOPmi0IYN5lj+UaVfBpxYqaoNMJmvwR
+	 mkDsuKHUCp2OJU6ajgIlWhQXLoaOh6QJbo1uZi8jH6pPIEw4pYrkoGAe7EaCM0eKiv2PS
+	 XA65z/IiJSZ5z78F9nJ5hAhGUQNR/Eb+PJ4clOChNcaShBjQG6R3ORDygHT5b1ssAyZW2
+	 PxMhq4/vj1pwLtznqOBmUPP6pwAw4wV0lJ5DX3Bx86xLv8zI9beqXnk1jaRcsGNZ6Vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590813;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=LECfFv8me8cYzEbZPe1gN3oNDFX0Yb1ILzS6DWNX3wc=;
-	b=J7NfjK2fw151YnBTwGMeNhL9+PWYC8NMYyJADhWhawBoYdOGCXmq5jowVyvK9i6GrBLL
-	 U5RRHcDc5XE8QlQKJ18AgQAN+9VDJh+3Ee74Dv6PDOsJAnONbjQm/l27TYjbnnREC2RzG
-	 679pFFiazz7tcUw93BM3EAGMnW5GxwunjscE3QPLRsJ4vsqMZSkSPah19tteehEQGTrz7
-	 f7G2xQ0c51AL6xRKOqKw2DXo9bXesQ5TgjzyX6uHygB6X3D3OBY3pjLL9Lg9txCVDhvYT
-	 nzvIbUxAQDlfPtTfiLxnRm6SLIlw1Cs0AS7pfPSp0+X7LtOKFF50ayGKoxmJg7HrROg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595898;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=yS6p8EK+dwkpaXeknnDxFD26USopyMFdfi0gpdDngPo=;
+	b=QDVfdJ9GMV9d99+pFPo/Yuah55q8ax4z1/rYG0RwLZ7iLId9JtSTClg1Usxxuev9r0vL
+	 u8y2y2WN2rCIYmHxDxJLeThiCj5ZzUi6ZBvJD/dsAr1AqQVyUaYpkeFhP5tR7kaOIEqnR
+	 y2zdgzwuUCJdmIEDp5p2/1cQ4+Ilx1eKwoX/kbqMiaG/khO2/5/QlfDmdG7pmHOLKDb2Q
+	 dnsUr1WWLXORiBuY+wRxIdmcdKb0VXbnGbNJzehIGYtJ35ZGoKpbAE6XvkzEPGO0SGq98
+	 ufQrY7dyfzD/g3bgG7cpgsLL3OlYcLw1vWd5Ze3YxhevghahXYzQJSa6jnujFeOM5hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=b5INbmwi;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 12CC0606A32E;
-	Fri, 18 Dec 2026 10:46:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12CC0606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=onMVu94O;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5DCA606A6A7
+	for <linux-perf-users@vger.kernel.org>; Fri, 18 Dec 2026 12:11:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5DCA606A6A7
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=b5INbmwi
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3767C143D;
-	Fri, 18 Dec 2026 02:46:48 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 79D673F86F;
-	Fri, 18 Dec 2026 02:46:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797590810; bh=igKKGoNeOMcC7MbcjB2ytSyyA+6yPgj4/sOxhj4HUgw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=b5INbmwiyr5r3LOZsqx7tht9vuFAd7bxx8HDBUAIiXhJOBhjykE6z6Wd+jLAgUlqI
-	 Bc2ntsI6D37ajrB4RIP4xGyiYfb5RPQDDtetjYutIl7C8y9/LSEkGX092oAuAf1iQV
-	 auFzXjsGl6J6IAGPo9/qG8hF+WtfLBxxZIcL4QQc=
-Date: Fri, 18 Dec 2026 10:46:48 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: James Clark <james.clark@linaro.org>
-Cc: Puranjay Mohan <puranjay12@gmail.com>, Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>, Rob Herring <robh@kernel.org>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	Kunal Pathak <kupathak@meta.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] perf: arm_brbe: Freeze on PMU overflow only when kernel
- branches are recorded
-Message-ID: <20261218104648.GM7232@e132581.arm.com>
-References: <20261214143216.238361-1-puranjay@kernel.org>
- <20261215160228.GI7232@e132581.arm.com>
- <d1dcd1d6-bb27-411b-b451-724f545d5cde@linaro.org>
- <CANk7y0jf4LsnJuiUMDD8A8P_vyen+Dr4TUq8xZp0PahMHqHh0Q@mail.gmail.com>
- <20261215184917.GJ7232@e132581.arm.com>
- <22c51e28-9ed4-4465-9afb-09f1918148e7@linaro.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=onMVu94O
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f3f8e00920so2904815ad.1
+        for <linux-perf-users@vger.kernel.org>; Fri, 18 Dec 2026 04:11:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797595888; x=1798200688; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yS6p8EK+dwkpaXeknnDxFD26USopyMFdfi0gpdDngPo=;
+        b=onMVu94OeHGCGGpZQ8AVrS3FukJOvFlXGkIJh2SdsgD6C9msFV++igmG/3NUD69Xxv
+         jctKVYM1S7MOQrEnsUyuz818FEekmj3w8kzY8M51XO5J8lQ1+PLSq8OplbWOcWsyySoK
+         gLvN6RL5TUkVAgRvubGgUCd5NO/Y9xABKpPg0z5wW4QL5pQl8XJ6qgUv/cyLb5AIgfex
+         7SHJ11RF1Gr99wG0Dgljsu4KPE6Dtd0rgT6JNDeN72KH/76xzUArnlT2dI/BJr8NEbhb
+         WQmOLvf2lLvZOkUZ8YZ9n5J0ypUWuYPtHocJ8AZ74b81jJ1i2wTgQUi6nO1Q3frwxqkP
+         7dnA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797595888; x=1798200688;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yS6p8EK+dwkpaXeknnDxFD26USopyMFdfi0gpdDngPo=;
+        b=y0ud0qoP9ns2inPO3cJcCWtGAw/b38DjlpFg7/g9nddpAHEWi6sIKO7xkOSucpRC6I
+         bA54GoIuWIcuFmFD0ceL1QBStpoXZ9NAqAYQvgYV5mfZb4LnQcXzXMaU/IjO2Z8CPuHb
+         rWkBRb25H6awEvDlQfNLb2XoqNc1v1aA5IiciuQJzPpOLRjWGecaljHxtdDmhwbXtc2J
+         MzJU4JlKlZIux5ezLNm0QIeCgXECJyVRzWE0y/uIvIHT6SaqWGmYvgz7x/896SoA7QaM
+         GS0ogBQumsN3ds3kU8u05m247YSaXekcmGVVADaUcuuD7NbsxJ4Y8i3CmiOB75vcNuEE
+         Rxog==
+X-Gm-Message-State: AB4q+uGJOYawRh0uzbFFpyqlZnqkhX4Ynh1hpH+grtZhVQ1zyGpNAKb1
+	H1i9YGAp/qLw/lsg7ald1p0/ywkeOD9OWooxKr+MeysBM85aYaJdOH64
+X-Gm-Gg: AZFdTZcXnk4naPKKa2EShu49PSQ4yOrLTNIIeiVAh7zvuFSoWY02ZXIpbXhveFdQECf
+	HTH64sz25c3qkBwncSJ/xwsEUSiTKG02PcXYN4IXabfIu4b00YdInxA4zeMd7M/VebbGf+A78VN
+	PFS5Pr4v5JoDEEAXqpQ5lR7tMicYSHub5PEIP+H569j8TGNGHU0QVyI3/BJUVH20iVOTDV9KJbv
+	+RoZzXv7ZIxQeUCL43OfJQUzeDhA9u5izPQXPo4OMKigGw5TU+j20Y1XPnrk6mje4QJWDO0pc/u
+	D1H5YSNTP01WILzHMv6uE8JqaSoZKoKxaH3UVAq6ZbFzzSzf9KODEZF8B1Nig/moEp5kKLJqxx7
+	9Snrwf9Ip4JWlTF3PBlvNnEJyDioiVs8bMCCfgKXCrgT4cdkAi/0rj1n4Mvdfgj68aHjs5FTiE6
+	0Bz+fb9WYIlYAK1UQEDrzD1KTdGP7cWdeRk+ls8l9j9mA+iRFOJFJCBcHJSc8sS1DC+7MvMl4LJ
+	JShbayEeUx44RUe7pDyouuC3H1CNKi/zldOZrQtSGMc030Qeut8p3oxnCj3HvitwpfDGWhTRGhS
+	YbwtPrK0tbdJEt8dhZTd/cn5MRUWEijTyi/vzMMa449DB2xlJo/JZ1oZhBku5MHZMZw4r97zAch
+	WZZGu+Q==
+X-Received: by 2002:a17:903:1b28:b0:2ed:662:e485 with SMTP id d9443c01a7336-2f54888123dmr34640685ad.2.1797595888076;
+        Fri, 18 Dec 2026 04:11:28 -0800 (PST)
+Received: from gmail.com ([159.226.43.7])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509ba4d97sm95466585ad.52.2026.12.18.04.11.24
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 18 Dec 2026 04:11:27 -0800 (PST)
+From: Yue Sun <samsun1006219@gmail.com>
+To: peterz@infradead.org,
+	mingo@redhat.com,
+	acme@kernel.org,
+	namhyung@kernel.org
+Cc: linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mark.rutland@arm.com,
+	alexander.shishkin@linux.intel.com,
+	jolsa@kernel.org,
+	irogers@google.com,
+	adrian.hunter@intel.com,
+	james.clark@linaro.org,
+	dapeng1.mi@linux.intel.com
+Subject: [PATCH v2] perf/core: Keep the file filter count in sync with the list
+Date: Fri, 18 Dec 2026 20:11:21 +0800
+Message-ID: <20261218121121.59708-1-samsun1006219@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -70,48 +103,136 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <22c51e28-9ed4-4465-9afb-09f1918148e7@linaro.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 10:26:38AM +0000, James Clark wrote:
+A failed address filter replacement leaves the old list in place but
+resets nr_file_filters to zero. Successful replacements can also
+accumulate counts from earlier lists. The count determines whether
+applying a filter needs to acquire the task's mm.
 
-[...]
+Count file filters in a local variable. Publish the count together
+with the new list after parsing and PMU validation succeed. Clear
+the count when freeing the active list.
 
-> > > For v2 I can add an opt-in format bit that leaves FZP clear. Asking for
-> > > it together with kernel branches would fail at event init, since the
-> > > handler's own branches would then be recorded. An event with the bit
-> > > would not be scheduled together with branch events without it, the same
-> > > way as differing LBR filters on Intel, and a group mixing the two
-> > > would be rejected at open. Without the bit nothing changes. Does that
-> > > sound right?
-> > 
-> > My take is this patch effectively reduces the rejected samples for user
-> 
-> Only for this specific use case though.
-> 
-> > only recording. When both user and kernel branches are recorded on the
-> > same CPU, this patch keeps FZP set as it is today. Would it be a
-> > reasonable trade-off to avoid adding a new ABI?
-> > 
-> > Another reason is that CPUs with FEAT_EBEP could mitigate skid on CPUs
-> > that support it, potentially reducing the mismatch cases.
-> > 
-> 
-> It's hard to tell. I'm 50/50 whether it makes sense to make this change or
-> add a new flag.
+AI-assisted review identified the mismatch. A host-side test of the
+extracted parser and list operations confirmed the old behavior.
+All 19 cases passed with the fix under both Clang 18 and GCC 11.
+Hardware PMU integration was not tested.
 
-The PMU driver leaves PMCR_EL0.FZO clear, so counting can continue
-after overflow. When BRBE records only userspace branches on a CPU,
-the kernel is a prohibited region for BRBE. With both FZO and FZP
-clear, user-only counting and branch recording can continue up to
-IRQ entry from EL0, consistent with the sampled IP and FP callchain.
+Fixes: 6ce77bfd6ced ("perf/core: Allow kernel filters on CPU events")
+Signed-off-by: Yue Sun <samsun1006219@gmail.com>
+---
+Changes in v2:
+- Rebase onto tip/perf/core (d3d51ef346fb) as Dapeng suggested.
+  No change to the fix.
+- Send with git send-email. Five hunk headers were split across lines
+  in the archived v1, which made git am fail before applying the diff.
 
-I'd also consider whether llvm-profgen could safely recover rejected
-samples by checking callers. We'd need similar support for kernel
-profiling anyway, and it might help us avoid adding a new ABI.
+v1: https://lore.kernel.org/r/CAEkJfYPj0S_X0YRwFy0JmeM+GBAk=tGfVJ9hKFL5wTfy4TpEiw@mail.gmail.com
 
-I lean to this patch, but I'll leave the call to the maintainers.
+AI tools helped review filter replacement and draft the change and
+commit message. Codex also reran the host tests and rebuilt
+kernel/events/core.o with Clang 18 and W=1.
 
-Thanks,
-Leo
+ kernel/events/core.c | 35 +++++++++++++++++------------------
+ 1 file changed, 17 insertions(+), 18 deletions(-)
+
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 4408a62074f3..6ed9929d96cf 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -12060,7 +12060,8 @@ static void free_filters_list(struct list_head *filters)
+  * Free existing address filters and optionally install new ones
+  */
+ static void perf_addr_filters_splice(struct perf_event *event,
+-				     struct list_head *head)
++				     struct list_head *head,
++				     unsigned int nr_file_filters)
+ {
+ 	unsigned long flags;
+ 	LIST_HEAD(list);
+@@ -12077,6 +12078,7 @@ static void perf_addr_filters_splice(struct perf_event *event,
+ 	list_splice_init(&event->addr_filters.list, &list);
+ 	if (head)
+ 		list_splice(head, &event->addr_filters.list);
++	event->addr_filters.nr_file_filters = nr_file_filters;
+ 
+ 	raw_spin_unlock_irqrestore(&event->addr_filters.lock, flags);
+ 
+@@ -12091,7 +12093,7 @@ static void perf_free_addr_filters(struct perf_event *event)
+ 	if (list_empty(&event->addr_filters.list))
+ 		return;
+ 
+-	perf_addr_filters_splice(event, NULL);
++	perf_addr_filters_splice(event, NULL, 0);
+ }
+ 
+ /*
+@@ -12227,7 +12229,8 @@ static const match_table_t if_tokens = {
+  */
+ static int
+ perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
+-			     struct list_head *filters)
++			     struct list_head *filters,
++			     unsigned int *nr_file_filters)
+ {
+ 	struct perf_addr_filter *filter = NULL;
+ 	char *start, *orig, *filename = NULL;
+@@ -12354,7 +12357,7 @@ perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
+ 					     ->i_mode))
+ 					goto fail;
+ 
+-				event->addr_filters.nr_file_filters++;
++				(*nr_file_filters)++;
+ 			}
+ 
+ 			/* ready to consume more filters */
+@@ -12385,6 +12388,7 @@ perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
+ static int
+ perf_event_set_addr_filter(struct perf_event *event, char *filter_str)
+ {
++	unsigned int nr_file_filters = 0;
+ 	LIST_HEAD(filters);
+ 	int ret;
+ 
+@@ -12397,29 +12401,24 @@ perf_event_set_addr_filter(struct perf_event *event, char *filter_str)
+ 	if (WARN_ON_ONCE(event->parent))
+ 		return -EINVAL;
+ 
+-	ret = perf_event_parse_addr_filter(event, filter_str, &filters);
++	ret = perf_event_parse_addr_filter(event, filter_str, &filters,
++					   &nr_file_filters);
+ 	if (ret)
+-		goto fail_clear_files;
++		return ret;
+ 
+ 	ret = event->pmu->addr_filters_validate(&filters);
+-	if (ret)
+-		goto fail_free_filters;
++	if (ret) {
++		free_filters_list(&filters);
++		return ret;
++	}
+ 
+ 	/* remove existing filters, if any */
+-	perf_addr_filters_splice(event, &filters);
++	perf_addr_filters_splice(event, &filters, nr_file_filters);
+ 
+ 	/* install new filters */
+ 	perf_event_for_each_child(event, perf_event_addr_filters_apply);
+ 
+-	return ret;
+-
+-fail_free_filters:
+-	free_filters_list(&filters);
+-
+-fail_clear_files:
+-	event->addr_filters.nr_file_filters = 0;
+-
+-	return ret;
++	return 0;
+ }
+ 
+ static int perf_event_set_filter(struct perf_event *event, void __user *arg)
+
+base-commit: d3d51ef346fbc48a34b08a2e551a1fcb0bff7a52
