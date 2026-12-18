@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626699;
-	b=LJAb54FfGQ3WoY4syifovp+yTDr7rKpsshNDVR6RAx+AbswSgPERCdnWcUT3blNKuu7Q
-	 niwybP8uCSWKlNM5Ca+c2acZkWd3AVatWiGtdw+W8vB58n7M3IVhHwXaFsr3VSm0eCN86
-	 4prsyoGs+pYIucRJ36g+MotG97E8s5uz2a9gum8Z/EyooI4I02b9A0+XoZt/HvKgOoU5M
-	 JgN09WJz4BwvK8xgzWzS7wNOXTHnDlsDgWI04uOhwOM6Ql2aKktUsYQs1h9OPlOpCyszs
-	 vKddc1FO1xOQnMuU6RFFKtejWy1jpz2K7EFHsMXnUQsPZeZ43//VTW+F4ZYi5mVXOzw==
+	t=1797626704;
+	b=4OHhr9eCvspGiEYfSt2o6D5mkRKInnco5yWcCS0mZNWSxnlnGYj5EvrKUCruBT1DWrBd
+	 lXrX+zTingMmbEpq34kVt8z45gC1CG06rZjzG1DDWzO5YPNONLZHE2BAWdKVBFupjMty0
+	 z8+TJR9mFbck8zFxOT2Mo+hPr6alXkQcI828NM0BNGlaCU+PaP4PWHDtmGkCBjMYr+nvF
+	 kzjfANzCVH4jfAM7dWWz0LEDBYPh3iJnKHMSYqBWPMioNHSC1TZJe5R3Z+DPmvKaWKncU
+	 PfEwfAu9l666b0uXxPLuAOEW/4iBGkDWAYyadBzzpHTlUI85wDQ6KJGSnwL0JuuHwvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626699;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626704;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=Vqd/Yy4TDKEmP7xDOw+fSA0h424l0gI/bGwOVrMMsl0=;
-	b=QSD5abTlOTjzQeZi21sC9qfpJYchXdl3kqgqtYg3XjmVtKRzaGIhqPubojdT38BKaD2/
-	 rG/vvyrUQ4ErcBIX7jm+XWiNYHw8AMx6/3Kiv7mdcrkgz03QkcEniY5DJ5VDtTSGy92Q+
-	 HZKLqcaCGVQVlN47OJHsbcQSZKDZ2q7hRat9sEVUQU+YGSI6IeA+/5sOvMgYUePLPSt/o
-	 YQXde3cTX1YYseN2IZQprkgUbeoT2HY9E5IL5OraIu1pBNSCIITJQrefU/fvmbEjyEyvV
-	 uvjKTZJD3gbCvvhzgEJsHjUynlY7NChc3wwsm9VNbpePrGxNQY7sg2ywUKopum1IX8w==
+	bh=0UFMB7vg/psQFsaUqatu+p4JUydPFKSbhFHb54QwN7g=;
+	b=h/RctvlrrN8iJrpgKCoV8zVnAFYC+5CWY8H3b2EtaspmZ5SOJG4hc3s6lqJoYCxjsdGv
+	 nOQTLVIGqGcFbdtPCtS0T8VZkddydEqDqnnVXySElxSm05oX9u7f+ee84OM5mRpqxGpv2
+	 O7r3iHXCzBsDEcsUcbXp4RTF8bN8CMrYxUIE9fHAoHpmchqTJTUQ2/BTqjYGHdqHawo3Z
+	 GlmjSp5iQrH9alsgzlI2j4a1BZaVAUiH8SR5XKPAUZiLtrEBXnUCyUd8eU9Cysg1/59ZB
+	 pB8AuHtk+oSAROddAxWJ+RtqxIJmcXE0OQQCGpqiWze51hPsoLY0srVvzMjXLUtVQEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yvELEefW;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="RDUn/KTm";
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2357606A339
-	for <linux-perf-users@vger.kernel.org>; Fri, 18 Dec 2026 20:44:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2357606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47A1260A2609
+	for <linux-perf-users@vger.kernel.org>; Fri, 18 Dec 2026 20:45:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47A1260A2609
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yvELEefW
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RDUn/KTm
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 9F1EEC10AC1;
-	Fri, 18 Dec 2026 20:45:14 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 153751A1B40;
+	Fri, 18 Dec 2026 20:45:02 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7F58E6044E;
-	Fri, 18 Dec 2026 20:44:56 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D354D103C1AF3;
-	Fri, 18 Dec 2026 21:44:46 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2E50E6044E;
+	Fri, 18 Dec 2026 20:45:01 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D9E43103C1167;
+	Fri, 18 Dec 2026 21:44:53 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797626693; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797626698; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=Vqd/Yy4TDKEmP7xDOw+fSA0h424l0gI/bGwOVrMMsl0=;
-	b=yvELEefWW8vLYh6wfc1jggnIK9+n0z/W2gX4gbUEMPgwIdfq6j0lqUJteHDdFLytA7UdWj
-	xt3fajwuXGi2NMHoUWGnq9y5wRCijnQDABD8rkdjGTa5Hf4r27Hp4+XX2eOnmvL5i6LeXP
-	8dz/btZ8sMBmisKrDg/ItcdWHYKqoMlIh1d+nwEjCIfDVa9gmYtCh2kdFcbpYcCGUGJVta
-	LsKGpy07aHRxn8sIyJrDscahu62NIOrAGwdLmJlnn7QgkmQLZVx6L42scM3b0MDknv9O8I
-	Osr9T5Qjkx1jHuAj9iCw3WuHbQa023DxaVPBPEIeo8ahrWqFyy7Ph9+KWVFQ7Q==
+	bh=0UFMB7vg/psQFsaUqatu+p4JUydPFKSbhFHb54QwN7g=;
+	b=RDUn/KTmkg+KdxD0uSdMVvrlIewX/wrfxNL7HXotjQ8W/DV9M8q9mh2dcY4VOcuAhfndUL
+	w3+FJzpOxTNrYfjNg5iyis8ZmfAA14B5V110ddRJ1y51Q3gUZBLHaypsj6uTjRabqF/Nji
+	0dzG4ZIjWcR5qGR1T/EYMWCWE0IzZxLaXv1e5+zaiZ/kPUpUmpEU2O5Ha7t0BVqXhEmP62
+	cA0IakbO9WTYp2NXBg1pMYJmt68YJ+2TEMBDZPp61Ai2edeNfVxNwxeDxnpYjo9BDBeUhp
+	99boiYcojobS6GM7LzZBeYWHa3MtTHdxjdWS2QRJnCbUAS2TS9kl5pqTFtGQ3A==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Fri, 18 Dec 2026 21:43:01 +0100
-Subject: [PATCH 09/21] MIPS: Loongson2EF: lemote-2f: make the EC locks raw
- spinlocks
+Date: Fri, 18 Dec 2026 21:43:02 +0100
+Subject: [PATCH 10/21] MIPS: traps: enable interrupts before sending SIGBUS
+ on bus error
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-rt-mips-preempt-rt-v1-9-860f28dc63e9@bootlin.com>
+Message-Id: <20261218-rt-mips-preempt-rt-v1-10-860f28dc63e9@bootlin.com>
 References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
 In-Reply-To: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
@@ -103,85 +103,34 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-index_access_lock and port_access_lock serialise accesses to the
-KB3310B embedded controller, acquired from ec_{read,write}() and
-ec_query_seq(). They get called from wakeup_loongson() which runs
-with irqs off while system is off.
+do_be() runs with interrupts disabled and ends by sending a SIGBUS
+signal to userspace if the bus error came from User Mode.
 
-On PREEMPT_RT kernels, a sleeping spinlock_t is not the right lock:
-switch to using raw spinlocks.
+Sending a signal on PREEMPT_RT systems must be done with interrupts
+enabled because of sighand->siglock; re-enable them just before the
+force_sig(SIGBUS) call. Notice this is already done by do_fpe() and
+do_msa_fpe().
 
-Note one critical section is not negligible: ec_query_seq() can spin for
-up to 2048 ms on timeout. This is fine: it can only occur during
-system-wide suspend or at restart, on a single-CPU platform.
+local_irq_enable() is put before die_if_kernel() to shrink the
+irqs-off section a tiny bit.
 
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- arch/mips/loongson2ef/lemote-2f/ec_kb3310b.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ arch/mips/kernel/traps.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/mips/loongson2ef/lemote-2f/ec_kb3310b.c b/arch/mips/loongson2ef/lemote-2f/ec_kb3310b.c
-index d138220e96a2..f0a20ea75e5b 100644
---- a/arch/mips/loongson2ef/lemote-2f/ec_kb3310b.c
-+++ b/arch/mips/loongson2ef/lemote-2f/ec_kb3310b.c
-@@ -13,19 +13,19 @@
+diff --git a/arch/mips/kernel/traps.c b/arch/mips/kernel/traps.c
+index 19a8946e14ae..868c51b20535 100644
+--- a/arch/mips/kernel/traps.c
++++ b/arch/mips/kernel/traps.c
+@@ -490,6 +490,7 @@ asmlinkage void do_be(struct pt_regs *regs)
+ 		       SIGBUS) == NOTIFY_STOP)
+ 		goto out;
  
- #include "ec_kb3310b.h"
++	local_irq_enable();
+ 	die_if_kernel("Oops", regs);
+ 	force_sig(SIGBUS);
  
--static DEFINE_SPINLOCK(index_access_lock);
--static DEFINE_SPINLOCK(port_access_lock);
-+static DEFINE_RAW_SPINLOCK(index_access_lock);
-+static DEFINE_RAW_SPINLOCK(port_access_lock);
- 
- unsigned char ec_read(unsigned short addr)
- {
- 	unsigned char value;
- 	unsigned long flags;
- 
--	spin_lock_irqsave(&index_access_lock, flags);
-+	raw_spin_lock_irqsave(&index_access_lock, flags);
- 	outb((addr & 0xff00) >> 8, EC_IO_PORT_HIGH);
- 	outb((addr & 0x00ff), EC_IO_PORT_LOW);
- 	value = inb(EC_IO_PORT_DATA);
--	spin_unlock_irqrestore(&index_access_lock, flags);
-+	raw_spin_unlock_irqrestore(&index_access_lock, flags);
- 
- 	return value;
- }
-@@ -35,13 +35,13 @@ void ec_write(unsigned short addr, unsigned char val)
- {
- 	unsigned long flags;
- 
--	spin_lock_irqsave(&index_access_lock, flags);
-+	raw_spin_lock_irqsave(&index_access_lock, flags);
- 	outb((addr & 0xff00) >> 8, EC_IO_PORT_HIGH);
- 	outb((addr & 0x00ff), EC_IO_PORT_LOW);
- 	outb(val, EC_IO_PORT_DATA);
- 	/*  flush the write action */
- 	inb(EC_IO_PORT_DATA);
--	spin_unlock_irqrestore(&index_access_lock, flags);
-+	raw_spin_unlock_irqrestore(&index_access_lock, flags);
- }
- EXPORT_SYMBOL_GPL(ec_write);
- 
-@@ -55,7 +55,7 @@ int ec_query_seq(unsigned char cmd)
- 	unsigned long flags;
- 	int ret = 0;
- 
--	spin_lock_irqsave(&port_access_lock, flags);
-+	raw_spin_lock_irqsave(&port_access_lock, flags);
- 
- 	/* make chip goto reset mode */
- 	udelay(EC_REG_DELAY);
-@@ -70,7 +70,7 @@ int ec_query_seq(unsigned char cmd)
- 		udelay(EC_REG_DELAY);
- 	}
- 
--	spin_unlock_irqrestore(&port_access_lock, flags);
-+	raw_spin_unlock_irqrestore(&port_access_lock, flags);
- 
- 	if (timeout <= 0) {
- 		printk(KERN_ERR "%s: deadable error : timeout...\n", __func__);
 
 -- 
 2.56.1
