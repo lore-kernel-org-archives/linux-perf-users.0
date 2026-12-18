@@ -1,99 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598324;
-	b=W5yJ+3UErjsDzE1tERF06puW1OvmXS1+Am4jjnqZoOpW3at3XaSjh8uscfJQyIXlA6VQ
-	 U0IYz3keqT4V06/fgMtjyorT95ElcUrZWICNeW1o5ooKYJy3XEF3S6WKh70fNUW5B5tg3
-	 1YhNElR2D473SbZp1t9xhC7JQsgedHaLhdIWDD7gR4RZyvEuF1913i86NeAtHms27Klcy
-	 ysFtoTSAXunDMIT3J7IZm1c/N0Jzam7USpLk+FBVHH8jnrmWgHqh/a3Jj4LbqsZfOabC7
-	 wt2s6YzisR7qUbqasAA8Yp9BFTjeLTWm1AvQGQIh9iI7c4SyOwLbN6LP2rzTFo8+izA==
+	t=1797602020;
+	b=B3xf979nzQpX/8IxFaokXQ05OqfTCt2Uo84R1jYRaY3OggJz3RL254YhCGzupSi2GiGK
+	 RVLqgFdA/9bHZn4KaZE2b4vfmOQcbc3x8VMOpjbH4vjpUSi80jV13P5tHtLdK4+cHby6X
+	 NFNxM61g6AFjRPqA1V4p+xFeUN8aCc4I7ttwFV3/aAEkvAm9ICHBDKKlkaPGHT7bMnZin
+	 ee6hQ4kuC0fqncN488cWybA5IajmoFlra+EtlZZlswztLkv7YyQiw4/Wc76nREQC89VBq
+	 c07HBzXTSuJgNJoGE7G5hLPq0oc/YokN+mR4ELooxkqJv20A0V5xcpQU7yJa58mk5Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598324;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602020;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=yS00NMBAwPUhB5zuHgIYPxUf89r5ntYWiEollWbJRXw=;
-	b=HrncS6xT7b5obAqBD29zuaPGFhRW3CoNcmFNPQEd2bpcq6ORRZzXGsUqD7TPdH5od4Ol
-	 ErjigUCEf/9MjkQ60Ab3UcRIRRUdTEdi6dXtHuhjBrmWSwaqvTxHbDNHN4w7M/34NHvxQ
-	 GBil3AWKR5cqBXHvqoc5KMs5uhopO7eeoO28xk4mL5vDwxR8UGcOv9hqVcqB54YZOy2oK
-	 iAayZ0xCP55eaIAJa46qTJYgHnlTYeoShUiyHHTzsIUog1NqivNg5tuU/8mIP7zje1kVL
-	 WSYk+VyhzsnB1bvHTjqnZ32gfcp84KEVtBfcZfnbtD3+PxgEJncuHCcC7sXR6MSr6UQ==
+	bh=YmeIExV5RCvDSjUZEON9jLBPfLTXlmzHE52AjXBZaGM=;
+	b=REoA2jofPktl7hWbil3K9buahtjFEZ1I3qL/PAANnv5v8peL14zPWOZdnSbO2ddbi9YT
+	 Dr4F+Z7aEiurut0vBLP4axWpaNvHrBGu2XAOPFr5oCLE21LksSfVuSM77E59tvhRYk4xX
+	 x3pyto2B85hL2zYRCNLe2UpRl4bvY+WkBhhv1ZjHtolEZx6tKuEwzpVdotCiFLi06rdad
+	 7pm4dYIVH7jNosazvwdFgFYv5lcloyczSbFtOlgq1xwu9vNaN8MafYq73ezm8ExWfgpfy
+	 hg2iviRJnzmGb7XCV8nVFvP8N9jHvRy0NEjxsfr+YlDTI56h4sLIdsuJB2S/2tZ0rKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EX8f2P+8;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Qh6lWN+U;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AA8E606A6AB
-	for <linux-perf-users@vger.kernel.org>; Fri, 18 Dec 2026 12:52:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AA8E606A6AB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4432D606A32E
+	for <linux-perf-users@vger.kernel.org>; Fri, 18 Dec 2026 13:53:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4432D606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EX8f2P+8
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b984e34ebaso725244a91.2
-        for <linux-perf-users@vger.kernel.org>; Fri, 18 Dec 2026 04:52:03 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Qh6lWN+U
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so16342225e9.2
+        for <linux-perf-users@vger.kernel.org>; Fri, 18 Dec 2026 05:53:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797598323; x=1798203123; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yS00NMBAwPUhB5zuHgIYPxUf89r5ntYWiEollWbJRXw=;
-        b=EX8f2P+8DoVDO4r8RfrsKNiKBxXef8k68YvKI+B1jOSlzVksIkMdWVPwtWUPKufypR
-         GoXjnwTrTmibLzK+bCmmE51DVJPQN32GlmL4kcTG6Zg5lOMdT6U6I/74yzMohhfUgCXR
-         0AyqdtjKKArYYQt3Nz71ixkXPP/0QI3iPUe+BxalEud+Ch3ac7QbbsNW8+U3ooN2RhmM
-         OdDs0kfi2YOLeTpb4GTokc146DE+5FiE5z0sODqrZcXTfVHK7YMSJ42wZ2WHYSLWv7M9
-         faCVDrE9PdjttwE4ZzRwghJqa/DCxz+gX3fK+qd0lndmJHjoKx+5AQG+/K2Hvh47yH+g
-         iNtw==
+        d=linaro.org; s=google; t=1797602018; x=1798206818; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YmeIExV5RCvDSjUZEON9jLBPfLTXlmzHE52AjXBZaGM=;
+        b=Qh6lWN+UH6a1401I5yx4XERZJxur4OiuKZmbDxwygdbNEqyOmlnMBYf7kaGcOVrGUk
+         vVOG3siEtGr1jGpRU1siYWCp+bWFJrDhT08AQmlHgSpOW0vAheMLrBQr7JaRjYtreJsO
+         F7nULS3uB+Aki6xtm8lsTdvrhYZGvvu8eXdJnTBmA8uLNq1TqVqoTTzGDfIX2aUFQZ+r
+         6TtVSmWs8YxsU8L6ggZdl/GMprVAlICHsdM2ucAKz1YnaFwR/X+HYvKavAe0vyAIGu0a
+         JEDC6ujjVIWsIaGeKPtfoXW8JO75M+JRny4oMGqpK3NlFUvxCuNDDVDUKPBI5w+kmkBs
+         oq3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797598323; x=1798203123;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797602018; x=1798206818;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yS00NMBAwPUhB5zuHgIYPxUf89r5ntYWiEollWbJRXw=;
-        b=rdxYJEt8JqRf9fZyGVcoKgXPxV7OnOVp7jvZM1JUZGUA2dLe/eMZzrLZxQuxhhRzCj
-         QB/ruQ150qplsgn8pTebB/qMkeXaql101eCXvklybIDg3vaSpTyoeS64m6HQApK6rLx+
-         Qsv41q65md7xkbSCwYUx5Jxi5WOZd+ZIZMbDNPR3jJgjCGH/YIwKQLoIZbW9m0j0/4aZ
-         1ObouvCjSkiTdnc37/AL2hOQIiAtuLxCxhCL58kpjgdescH52IdezSFUET7zMvkYRELg
-         4M0Fcyaa2Aip+0UkWhnL3lT6CcEV3IV9coFGC1CYzK12NC4vz/stseEEvS695Lg4Xr4q
-         UPCA==
-X-Forwarded-Encrypted: i=1; AL+hErEntecYhbcCDtl2sKClKgZkT9SmO4Krsn/7o+MykCGjwjA8DMiz838WLswC0MbwpbQGmiPcaxq9ZE+jYfouSmyH@vger.kernel.org
-X-Gm-Message-State: AB4q+uHY3Xsca0LFnZp+Qn7vcaJi/HkHQx5ZwZP2Xy9lYUM2TV4NcHcy
-	pTf9vQQg+v1S7Lc7rYqc6v56g5OcfqgtIIW3EGutesiYd8IR4ZkijwPN
-X-Gm-Gg: AZFdTZdRV/rPIgHUi/TS+7Ug7NjKzvsxKEo6wDBtSZ8yjDuNMgTt3NYe24sGECWAk/I
-	HNeW7MTlPHd67sAVUzD74psAFKou0JsvovIrtW6w79LN8M2RvhE3zVL7YkJ4fRAN4HBao6psiQl
-	EZJxnlNl5i5TaNdH8lDc5LTVKv6VylpeQUq5qScVzv4j1M5w6LSZEuDyc0fgQAHuPxfPyd43h64
-	9V4bk49VVmtaSfyuIGsCUGJRycfhhIFcPUXuQqYSYzFatwkmPfVE/bn4IoQwbGUCKlrdJNxUZh1
-	S2kRXUQ9MxHgFr38dovwkedllWLv3NxHxDiSRHm6gglH96hJPY8W7i8HIRfJG/DfACknr0AaWg9
-	7RNSvgFGF5Krd5ki2JZuPP6OIiVJ8BqOCXdSwFzV3AZ3TU7lAHvlI5Niy2OyYj72wS2Z1fXHEn3
-	Fvxy6kV0XwCil/tpApkNwT42rN9iNz/NnQoO1AzT/eEUlns4dsef356TQmMyWdSwNSxFB4I7zRv
-	P3/Ml+aZrLq8X5avOXiSyEx/sL7AnNvAjS8WgkXiU8vYxDWYxUBZyQEoE8Mt9ps1MMDh3Xb5vsP
-	DYgEWPccosHMt5p1nk3hXOYOBjuM/BWxc/6BcndbKRlSzd08nw==
-X-Received: by 2002:a17:90b:3886:b0:3b4:d22:8600 with SMTP id 98e67ed59e1d1-3b9701cc9fdmr4479568a91.18.1797598323287;
-        Fri, 18 Dec 2026 04:52:03 -0800 (PST)
-Received: from localhost.localdomain ([2a09:bac5:55f0:25af::3c1:10])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9898f1e30sm2473472a91.1.2026.12.18.04.51.57
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 18 Dec 2026 04:52:02 -0800 (PST)
-From: Ding Feng <dingf3ng@gmail.com>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: perf: after a fork, perf_event_open() puts a group member on the wrong task
-Date: Fri, 18 Dec 2026 20:51:48 +0800
-Message-ID: <20261218125148.45867-1-dingf3ng@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        bh=YmeIExV5RCvDSjUZEON9jLBPfLTXlmzHE52AjXBZaGM=;
+        b=vbAls/bohCTkPiycWairHr0vBAiDKZsGMLiBhbJEkf/a7sXUZ35SR2ZOnnLf0HhY/v
+         4Df2uuWIDSgX6JrjgvMCEp/lMGUSmCY6D8iPR6OLghyGOrrjnmGzGcGDYyjtXsZp0VZc
+         rrWIcEwqXpMhKnRLBahijPdkZX8mJTa0HBOz5XSYodZnkvuiyDdM43d6soWEhXgGfIgP
+         Z3hRSij47Uo93rxkd8YHr8TPC1LabAcOaGLSpFva5EK46EsCNIH1DvHCBORVQKwBiMmX
+         WGnRyLDPYP9V+54gWGGUXJ+PWJ7pIf/NTTsq1l4VKCZII2jt2ZgchYfLON9sazrU2rEM
+         U68A==
+X-Forwarded-Encrypted: i=1; AL+hErFeQU6pIKUi4VHEmbPO8dml+sUcc4keXkROywOFrU9JSYnf1jEvOSG6sGu4Vj6yuqHe/Xx3oIPIUIM8d0BgpF76@vger.kernel.org
+X-Gm-Message-State: AB4q+uFaD+Oow922M6+OZ/+ENjPuseC9gkzq4SDUmP1xPFs8QJXCLijJ
+	TOA4bK6+PKDlSPHoNLcwryBbt+ZAcz+a4qDI8WTV9IGckEn/FwyJtHbF/r0WkdBnUCh2yR0ukZN
+	+ZM+euxzong==
+X-Gm-Gg: AZFdTZeHuPdLB58T657SV7bmpvcdUhTFmFc/8yk41vMoUoa9Ws+w7+0/PY/jvDByu9g
+	tJEghl2up+jo7mL2/7v0BtET58cJH4xsMEIq6R+k3kvv8Ly+zM7uDBV+QkgF51cy5X55RkbMsmr
+	U2Gr4xkdbsvzMi/Em9sX8QuHrR7p6PMNN7ZuuZKpPvkwvnMeO1rU9zmjrJQVOQy7wn6Xex6xRmi
+	OEQv/sQ2/Zm1yZsLHDVe6Sd4O/tAs4w1VO/p99gPbwNWsoE9GaNgREbdulMS5zELw+sbL28MbPD
+	+MVP1PyGcSM+yh957Mdbgfmg7Qa59/2WJcIPKvGcz99SFzUOn2p/j465q7lJthIPelExMBuUrpw
+	gx/G8TcG54ud41RUknYhTM6VwgZ74wcbqb8huWlpnolZuFYR3qNjtbBMRJ0mkrOeVlOCHBCKCwK
+	KuWlSF/k9FmuQmw4cvFPlxiX7ly0UzOFoE4nhn+v/m9fg3XRwNDgBfGFAUSMrjo3QtTH75FeF7Y
+	2Zer1+U7BXNeHPSvyOeAzailEB6nlpnvd5Whsg0TOCvBtDGYmxqnxaEfjJPsOYvKt6k6FmTOnbh
+	7c0zGgnduURzRwkI6zEXmFKrz/F/07D5CLyf3A5SLd4O90m33UltyiE=
+X-Received: by 2002:a05:600c:474a:b0:4bd:8c55:bca6 with SMTP id 5b1f17b1804b1-4bd9df4b05fmr96205005e9.3.1797602018559;
+        Fri, 18 Dec 2026 05:53:38 -0800 (PST)
+Received: from [192.168.1.3] ([37.18.141.193])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd92e49c51sm204713105e9.6.2026.12.18.05.53.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 05:53:38 -0800 (PST)
+Message-ID: <0d194756-8d9c-4e1c-9f3c-34c505431ec5@linaro.org>
+Date: Fri, 18 Dec 2026 13:53:37 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -103,98 +93,75 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] perf: arm_brbe: Freeze on PMU overflow only when kernel
+ branches are recorded
+To: Leo Yan <leo.yan@arm.com>
+Cc: Puranjay Mohan <puranjay12@gmail.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Rob Herring <robh@kernel.org>,
+ Anshuman Khandual <anshuman.khandual@arm.com>,
+ Kunal Pathak <kupathak@meta.com>, Andrii Nakryiko <andrii@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261214143216.238361-1-puranjay@kernel.org>
+ <20261215160228.GI7232@e132581.arm.com>
+ <d1dcd1d6-bb27-411b-b451-724f545d5cde@linaro.org>
+ <CANk7y0jf4LsnJuiUMDD8A8P_vyen+Dr4TUq8xZp0PahMHqHh0Q@mail.gmail.com>
+ <20261215184917.GJ7232@e132581.arm.com>
+ <22c51e28-9ed4-4465-9afb-09f1918148e7@linaro.org>
+ <20261218104648.GM7232@e132581.arm.com>
+Content-Language: en-US
+From: James Clark <james.clark@linaro.org>
+In-Reply-To: <20261218104648.GM7232@e132581.arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Peter,
 
-A task opens an event on itself with attr.inherit and forks. If the
-parent then sleeps past the child's first turn, a later
-perf_event_open() with that event as group_fd takes the child for the
-task of the group. On v7.4-rc6 (x86_64, one CPU):
 
-  call                              documented   inherit=1      inherit=0
-  member for the parent             fd           EINVAL 42/50   EINVAL 0/20
-  member for the child              EINVAL       fd 41/50       fd 0/20
-  member for the parent, child
-  exited                            fd           ENODEV 35/50   ENODEV 0/50
+On 18/12/2026 10:46, Leo Yan wrote:
+> On Wed, Dec 16, 2026 at 10:26:38AM +0000, James Clark wrote:
+> 
+> [...]
+> 
+>>>> For v2 I can add an opt-in format bit that leaves FZP clear. Asking for
+>>>> it together with kernel branches would fail at event init, since the
+>>>> handler's own branches would then be recorded. An event with the bit
+>>>> would not be scheduled together with branch events without it, the same
+>>>> way as differing LBR filters on Intel, and a group mixing the two
+>>>> would be rejected at open. Without the bit nothing changes. Does that
+>>>> sound right?
+>>>
+>>> My take is this patch effectively reduces the rejected samples for user
+>>
+>> Only for this specific use case though.
+>>
+>>> only recording. When both user and kernel branches are recorded on the
+>>> same CPU, this patch keeps FZP set as it is today. Would it be a
+>>> reasonable trade-off to avoid adding a new ABI?
+>>>
+>>> Another reason is that CPUs with FEAT_EBEP could mitigate skid on CPUs
+>>> that support it, potentially reducing the mismatch cases.
+>>>
+>>
+>> It's hard to tell. I'm 50/50 whether it makes sense to make this change or
+>> add a new flag.
+> 
+> The PMU driver leaves PMCR_EL0.FZO clear, so counting can continue
 
-The leader's own count stays right.
+Yep clearing FZP makes BRBE consistent with the PMU counters, so I'm 
+also leaning towards V1 of the patch now.
 
-perf_event_context_sched_out() swaps the parent's context with its
-child's clone when they switch directly. After the swap, the context
-that holds the events with a file descriptor belongs to the child, and
-perf_event_open() compares group_leader->ctx with the target task's
-context. When the child exits, that context goes with it, hence ENODEV.
+> after overflow. When BRBE records only userspace branches on a CPU,
+> the kernel is a prohibited region for BRBE. With both FZO and FZP
+> clear, user-only counting and branch recording can continue up to
+> IRQ entry from EL0, consistent with the sampled IP and FP callchain.
+> 
+> I'd also consider whether llvm-profgen could safely recover rejected
+> samples by checking callers. We'd need similar support for kernel
+> profiling anyway, and it might help us avoid adding a new ABI.
+> 
+> I lean to this patch, but I'll leave the call to the maintainers.
+> 
+> Thanks,
+> Leo
 
-The parent-child swap comes from 5a3126d4fe7c ("perf: Fix the perf
-context switch optimization"). Before it, only clones of one parent
-were swapped, and their events "can't be accessed individually with an
-fd", as the old comment above context_equiv() said. In 2014 you kept
-the swap against Jiri's revert because without it pipe-test gets very
-expensive. Dropping it would fix this, but it would undo that.
-
-A fix that keeps the swap would have perf_event_open() give the
-parent's context back to its task when it finds it on another one. I
-know of no way to exchange two tasks' contexts outside a context switch,
-though, and both tasks may be running. Is there a better way?
-
-Reproducer; on v7.4-rc7 it prints 41/50 and 43/50:
-
-#define _GNU_SOURCE
-#include <errno.h>
-#include <linux/perf_event.h>
-#include <sched.h>
-#include <signal.h>
-#include <stdio.h>
-#include <sys/syscall.h>
-#include <sys/wait.h>
-#include <time.h>
-#include <unistd.h>
-
-static long op(int config, pid_t pid, int group)
-{
-	struct perf_event_attr a = { .size = sizeof(a), .type = PERF_TYPE_SOFTWARE,
-				     .config = config, .inherit = 1 };
-	return syscall(SYS_perf_event_open, &a, pid, -1, group, 0);
-}
-
-static void spin(int ms)
-{
-	struct timespec t;
-	clock_gettime(CLOCK_MONOTONIC, &t);
-	long end = t.tv_sec * 1000 + t.tv_nsec / 1000000 + ms;
-	do clock_gettime(CLOCK_MONOTONIC, &t);
-	while (t.tv_sec * 1000 + t.tv_nsec / 1000000 < end);
-}
-
-int main(void)
-{
-	int own_einval = 0, kid_ok = 0;
-	cpu_set_t c;
-
-	CPU_ZERO(&c);
-	CPU_SET(0, &c);
-	sched_setaffinity(0, sizeof(c), &c);
-	for (int i = 0; i < 100; i++) {
-		int l = op(PERF_COUNT_SW_TASK_CLOCK, 0, -1);
-		pid_t p = fork();
-		if (!p) { spin(30); pause(); _exit(0); }
-		usleep(80000);
-		long r = op(PERF_COUNT_SW_PAGE_FAULTS, i % 2 ? 0 : p, l);
-		if (i % 2)
-			own_einval += r < 0 && errno == EINVAL;
-		else
-			kid_ok += r >= 0;
-		if (r >= 0)
-			close(r);
-		close(l);
-		kill(p, SIGKILL);
-		waitpid(p, NULL, 0);
-	}
-	printf("member for the parent: EINVAL %d/50 (expected 0)\n", own_einval);
-	printf("member for the child: fd %d/50 (expected 0)\n", kid_ok);
-	return 0;
-}
-
-Thanks,
-Ding
