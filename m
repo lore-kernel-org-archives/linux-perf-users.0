@@ -1,64 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797572660;
-	b=3YSl57WVYqHzxsL9F0K3G7Z2FqclJNDzKzYNr7qKS5xvk4gIhaWR6OWyrCXbRjNsysDu
-	 Rv5VKIj7ZvLHboKgo65itpdQe+HRvnObGWoev9V/ct2KBDnHLVYOLmZ+F5x7seiAN/B0z
-	 Vd6mXQauYjyMQSS6h7hcIdm/bkYbsrYLkbVPPecBrY7huICD4ldBs0tfagL+Gfm49f3sM
-	 pWI8jVuK8EgVtHI1d0yCKC4Gf3BlaAeegnsfYvt6lyx1WyxdvRuCMpQA80Ke4Pxd1dKAR
-	 T7oSsyFlOKKrDfKMRh+tuXXFxYPlz61/E0QaZdpkGgjrjfPbyKd+y0IN8wpA5T4zsbw==
+	t=1797572941;
+	b=I+i/hVfE1HFPOFf6MaLuMhhVktN2Ab3D2LtsL1OJ3J2+0Su8YpuFWGc8GjUWUBoXjf7K
+	 hflsHLzFCov1dUdi8QqHVe6k0p7wIVPDUEx+Z3q38oPCWt8/J/u00wefj3SrMSDeTdNPU
+	 pYiBbGjI30uWiWvxr41IRinQIOfKj1a0Y6DRaE+cwu/zTUIXsUzLb+HGzTnqfGts+udsN
+	 1atdbLAqbQPepkEHpqhXfeZ4peTHUNelfwwYfNcMd4yXCIlENsQBqFJ8tcP1cq3AkliC5
+	 QYAO5jMHjIuNZlL6HQ8ZrPlxxNhHpzsaOL3eluXbCyia21HR6N28UZdxCqdJUBs0TgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797572660;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5X7QmlcCasNl+GrAhRC/WOR0LnXmGs8C4LipS0mStys=;
-	b=01QF5uVr3rARtNGQNAG7JYl8nCQBE75cIHDcKQnLOPqN9tK4Opx9xZZ/1Dlw+1klwhYO
-	 V4hBeAmhsitrqi2wfih6PWbqOmsvszB/pbCTn52orua5U0YRfJeKYc8pK7/l1L7sdZwxN
-	 bVaJlTa5LrQmJx09KWA3nYtFp+7RwuzzZBL++txvRuBppdsmE7lyI83caDWllDBMUa/X+
-	 L8qsS1vrItg/qlYw3fBiCyrmpewvbXMpbmBWJG9D6Gjw1Vjt2+KYgLgywJTO1sMx3fhZu
-	 GBxZIglspJTdekIul7kVpc4IYfZr1fqdC29YnrRYrH6kmzLm1ifkIxArmWtscadHelQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797572941;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=OsMhHgfFPXE+nXZmLoOkwSomOgKPC6xS65ca49eP0so=;
+	b=TNXNyUyHHPG8diHz8Oo/roxDVhgNn5HwtteStq+ebigNESXSOl+LZzs5ZoUAZSTzRp4S
+	 WCYSIS/y6bQl8HkUMeLhofjjqsT3IY1stO7vaetOuNjWIaZm9/jZ9TKQzylQVhxiyG0NM
+	 zlblhZ7Y/iSLPZAfDpGrS1grkbADVqHTZwr8rHnrNjAFJPtA831UGaR+LbQ1pWHmHsIsy
+	 KPRsA6oTsoWJPITUweKN9sB1CO3RuPgFcxL9RmevYfD6LrwGXQb35fzZYBBH6gXgN8b7L
+	 YzC5Eyqm/84q+b0+ekuBQ4vI7tdLWkNheYgDHmsHft+SFsQcM+SkmgqLhUtNY1842RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sYCMWg9R;
-	arc=none smtp.remote-ip=115.124.30.132
-Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HeebmYqr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6304A606A31D;
-	Fri, 18 Dec 2026 05:44:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6304A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB71A606A31D
+	for <linux-perf-users@vger.kernel.org>; Fri, 18 Dec 2026 05:49:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sYCMWg9R
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797572656; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=5X7QmlcCasNl+GrAhRC/WOR0LnXmGs8C4LipS0mStys=;
-	b=sYCMWg9ReoMhMOwBZey2jN0dswuE8YldTZ2bgusL0S7yyVFwxKAg5+tsriI3SbcRcG48/Iyhe255srzZhi4kmWDblHeCltrYdiqoctHWZWVPYHdQrEDzECdYcoNxEZyA3a/V3++IjO60SEmARGiveodGKbEgjK9mrBs8A0BSr2s=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=12;SR=0;TI=SMTPD_---0XHdVuMy_1797572646;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XHdVuMy_1797572646 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 18 Dec 2026 13:44:15 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>
-Cc: Besar Wicaksono <bwicaksono@nvidia.com>,
-	Ilkka Koskinen <ilkka@os.amperecomputing.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Jon Hunter <jonathanh@nvidia.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	linux-doc@vger.kernel.org,
-	linux-tegra@vger.kernel.org
-Subject: [PATCH] perf/arm_cspmu: nvidia: Fix TGT address mask example
-Date: Fri, 18 Dec 2026 13:44:04 +0800
-Message-ID: <20261218054404.387317-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HeebmYqr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49E641F000D9;
+	Fri, 18 Dec 2026 05:49:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797572941;
+	bh=OsMhHgfFPXE+nXZmLoOkwSomOgKPC6xS65ca49eP0so=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HeebmYqrc2j0OrkxPZizQklPmaZySEdbH7/wWr+LeYfY+pBOPXN9wQu8UEusRvHzu
+	 +loDtaYacmJCDTK6eqg+jsG5M2fhjXYfcV07R4Ut2lW59q8KuFJFELv22rURzRmm9v
+	 iWfA5oslsclg9BF0jOOsO+ULaX/sLgYRVRkicCW/Ad7vivipwKOUV3JeFBKhtxDlME
+	 2cRrkDrsgunxZOZsx8lxFjl4TZnFo+nsGMNXYBxC5XZPp+KZ7uR86AScFc9RYGUyFZ
+	 BeDU2aVFscBn8fqLoQUVI9hFNPn6nDd2Y64HhTjKICgaa4/Rocrk/Potb351Cgsy/j
+	 b3XE8NvGZw1dA==
+Message-ID: <sashiko-outbox-276786@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] perf/arm_cspmu: nvidia: Fix TGT address mask example
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiangtian Feng" <jiangtianfeng@linux.alibaba.com>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261218054404.387317-1-jiangtianfeng@linux.alibaba.com>
+References: <20261218054404.387317-1-jiangtianfeng@linux.alibaba.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -68,42 +59,39 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 18 Dec 2026 05:49:00 +0000
 
-The TGT example uses base 0x10000 and mask 0xfff00 to describe the range
-0x10000 through 0x100ff. With the documented comparison
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] perf/arm_cspmu: missing Signed-off-by trailer in commit message
+--
 
-  (addr & mask) == (base & mask)
+commit cfb05016de445d1374653fcd16ba6e1d231c5120
+Author: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 
-the old mask compares only address bits 8-19 and ignores all other bits,
-so 0x110000 matches too.
+> perf/arm_cspmu: nvidia: Fix TGT address mask example
+>
+> The TGT example uses base 0x10000 and mask 0xfff00 to describe the range
+> 0x10000 through 0x100ff. With the documented comparison
+>
+>   (addr & mask) =3D=3D (base & mask)
+>
+> the old mask compares only address bits 8-19 and ignores all other bits,
+> so 0x110000 matches too.
+>
+> The base and mask formats are config1:0-63 and config2:0-63, and the
+> driver programs both as 64-bit values. Use 0xffffffffffffff00 to compare
+> every address bit above the low eight bits, without high-address aliases.
+>
+> Qoder, an AI coding assistant, helped check the arithmetic and draft this
+> documentation correction. Arithmetic checks are not hardware validation.
+>
+> Fixes: 3dd73022306b ("perf/arm_cspmu: nvidia: Add Tegra410 PCIE-TGT PMU")
 
-The base and mask formats are config1:0-63 and config2:0-63, and the
-driver programs both as 64-bit values. Use 0xffffffffffffff00 to compare
-every address bit above the low eight bits, without high-address aliases.
+[Severity: High]
+This commit is missing a Signed-off-by trailer, which is required for
+Developer Certificate of Origin sign-off before the patch can be accepted.
 
-Qoder, an AI coding assistant, helped check the arithmetic and draft this
-documentation correction. Arithmetic checks are not hardware validation.
-
-Fixes: 3dd73022306b ("perf/arm_cspmu: nvidia: Add Tegra410 PCIE-TGT PMU")
----
-base-commit: d0d767939b4e8d581e6f4947b8b223282b99b8b1
-Validation: five address/mask arithmetic checks passed; the old mask
-reproduces the 0x110000 alias and the new mask rejects it. No hardware
-validation was performed.
- Documentation/admin-guide/perf/nvidia-tegra410-pmu.rst | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/Documentation/admin-guide/perf/nvidia-tegra410-pmu.rst b/Documentation/admin-guide/perf/nvidia-tegra410-pmu.rst
-index 0656223b61d4..a1387bf5e999 100644
---- a/Documentation/admin-guide/perf/nvidia-tegra410-pmu.rst
-+++ b/Documentation/admin-guide/perf/nvidia-tegra410-pmu.rst
-@@ -347,7 +347,7 @@ Example usage:
- * Count event id 0x1 for accesses to PCIE BAR or CXL HDM address range
-   0x10000 to 0x100FF on socket 0's PCIE RC-1::
- 
--    perf stat -a -e nvidia_pcie_tgt_pmu_0_rc_1/event=0x1,dst_addr_base=0x10000,dst_addr_mask=0xFFF00,dst_addr_en=0x1/
-+    perf stat -a -e nvidia_pcie_tgt_pmu_0_rc_1/event=0x1,dst_addr_base=0x10000,dst_addr_mask=0xFFFFFFFFFFFFFF00,dst_addr_en=0x1/
- 
- CPU Memory (CMEM) Latency PMU
- -----------------------------
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218054404.3873=
+17-1-jiangtianfeng@linux.alibaba.com?part=3D1
