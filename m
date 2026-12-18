@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797563447;
-	b=RJvr2fZr4y8TKwku985GcD2R2abuDaKM44B3zMqphLIjz/e7c3ps3GE+M8wQlIsN3QTw
-	 iNneHByMmufwJPLQbb5AamV2pN8EJUjCoBWRr7yyc/OWcfCHn9HnJhmljtTQ0lkwwtmHW
-	 Nhn/RZ4CpVDICpkVzTy/Lo5CMCXpuQEiSv/cli1ryoGhdJdgzh5KwkJXC8vmZD8zfIRf2
-	 2U63qB/dOCyE7WwPG1x/9A9wGelA3Ot6EPJKBm+JWQqgZdA00n+qVgkNST8ab/uY3oSkx
-	 bJm9qfn+eQ4LXTqu/jSHZdilAXRciCECd49a8n8RDhoxWTcF6IwnA/aZmrXmOAfoU/g==
+	b=SU2Y1SK1G231xwR7IIImb0J2neuoxExM/2yoRZTXKbOsGeZgEBYc4zWsT69VKGvdJ3u0
+	 dElsToD8eMdfWUGaYnWGsLQlhhSA+7LLNJk4hsb4IOpJ6lct0drfBimScYje4/wnKScwc
+	 P26DxGN/qOdxd1QCyklYjcByok4R3fM/h6EyoHFMbNjorM1hDy5GYbeHQmfRXDM9aCeSy
+	 4xAS6rH1n3vK+gzURlOpsPDTlmFq971gBOiVZ3x+z99RkfNQPTYenJzaDgzejbh2if6uO
+	 kjqmmNXI/AkbmfxSZc0oAWTdIsHDtlReChVNg4FoYD6TpSGfu0CN/2/isXCy0gnwlBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797563447;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,52 +13,52 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=eEFLsEqtFhBRc9aY8vZKbcdgd0cbbJa3Fg9QXXvVz20=;
-	b=rOBOj+eLq/N8QXlbcStDY3qeBO+sI77AQc28Ogql8xcYEytv7s5sQ4EwTopdwn3Gxt4+
-	 7Z9bskFOnsUsa9pgW1J6mVznzw102siCK5nBgeRwxdnMxUyfhkkeKeq9yetKRsfN/5/oU
-	 spUUSHxJdbheh0EnD38eAh227h8X5U0RuO5jggO+lS7fV7KPxvLY37CKBdJVMKmHVup7S
-	 fYT76hh+8zWP6ktIYlWUWgE589cnIptBlxRytsB7XocCmiJKLPp51LpJT4QDP2dAtd2qO
-	 QlzpCMu4P/XWgbcsnaQVvt4SJTpy7GC99MhzwiCAgrRxYUbnCBd3XoGBHjgq4KfXQOw==
+	bh=HngwBrJ8yjscuhvZHtlrCEV/UqeMQRkx4ex0KcoWuiU=;
+	b=lEe9LG8Te/aPnFSNmDeF0yCT3uZeRvhJImCr+HP4ktCwAPwu1TkRScuNb5qqehb+WFlw
+	 OPXEgIVVD809hUv1uZDoo0ZrC+oXc/PTT9Sue3Ob1W6meqWWjwTkDhr2wX2RN8/SRVE4f
+	 voO0/djIqrMLxvaIlm6qRwBVIVt9oWRE6+WLlsyhiHO9d5CFITllB5t6yVv5NrPEyleS1
+	 B9HG8bTEb1lJfvV2lhjTKSiKvYZ2CS8H1uUfaQoTYOlCGr/OZcdhSUHc8TeowbYCQXDry
+	 +yLSV/g/O9qxBu7g//u3q9lzNtG25LHA42HtuCnt90MgxBsc21Kkdd2ifINUi3B0HVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="YUF/NFDx";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JlQYPBoF;
 	arc=none smtp.remote-ip=198.175.65.21
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E946606A69B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EA2860A3832;
 	Fri, 18 Dec 2026 03:10:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E946606A69B
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EA2860A3832
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YUF/NFDx
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JlQYPBoF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1797563447; x=1829099447;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=eEFLsEqtFhBRc9aY8vZKbcdgd0cbbJa3Fg9QXXvVz20=;
-  b=YUF/NFDxIyq7THZO7P0Nz7H9bpCg/HeYqqpCFE/COr9eiqWAjT288QsM
-   WyE+E9qkCZLTNqscn0beGushYs/jphPkR7+N5uwDmPHNq8n4tujEAXbSh
-   ZV6Qk1t4hIIrhF/rppuBLjoHDhYQwwCM/zD1BCOz1R1ckfUyeLhRuojM7
-   AL62+7Wkn42AmS4n2m0JFWiBZgREKKgk/SuO6p3ljyMna+kwPlL87HZiA
-   826P9kqHinu1b55XL5cP8Q7A8zZWOEolejW5mw7x7KPJN4hA1wpNhw9Yj
-   QlLpJMieZ0/Vh0THZwJqx/dI0l16TcvyJKZdASvlHo2tor4NQRo/OtHgy
-   g==;
-X-CSE-ConnectionGUID: E5fpvSG2QOWlMweFbMNAuQ==
-X-CSE-MsgGUID: SEJhoxY4TeujkMsenWXTnw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6845538"
+  bh=HngwBrJ8yjscuhvZHtlrCEV/UqeMQRkx4ex0KcoWuiU=;
+  b=JlQYPBoFMc0htnzsiLASPr6yquSrBzbyTxqdAdzuZTty2UIdgzX4BA4b
+   UAkvNv8/EV00PNkybJUq7Th76oqw/llLqGteOc6yRVsanF63iiSXjRGiW
+   51TvpDOYxxog+dYNlNNIFkabQ8TV2gFDpEehd1V1Yaue4g7TF0CMETp8B
+   aiwPl1nurEIYTLL6rTCUh/0X64QMWfaRDQZcsmXLu2et9FDLbY+fTmokS
+   Uqh+POIlI1EjygKQrJp8ZXBEgXpfQExZZAA0HPv2Jna7/+zmuMEb8dYkL
+   +fJTGpDB0NDAvjgKgdIgk04F+p42UGxsTUEImnU4dEjPj7mWB8M591QqN
+   Q==;
+X-CSE-ConnectionGUID: cIg5t4X9ToC021Q8JxEK/w==
+X-CSE-MsgGUID: 1XKT7OGJTyW4LHL1E78DEQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6845533"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6845538"
+   d="scan'208";a="6845533"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
   by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 19:10:40 -0800
-X-CSE-ConnectionGUID: WytO4AAXRFqBzcK5WIp6TA==
-X-CSE-MsgGUID: 8rkz1gLFQsO4EFJJejC2DA==
+X-CSE-ConnectionGUID: RfLd2JT6QaOhegAhGfRs9Q==
+X-CSE-MsgGUID: VkJ3quANSb+mzV60UtpHCA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18627836"
+   d="scan'208";a="18627833"
 Received: from 9cc2c43eec6b.jf.intel.com ([10.54.77.29])
   by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 19:10:39 -0800
 From: Zide Chen <zide.chen@intel.com>
@@ -76,9 +76,9 @@ Cc: Chun-Tse Shao <ctshao@google.com>,
 	linux-perf-users@vger.kernel.org,
 	Dapeng Mi <dapeng1.mi@linux.intel.com>,
 	Zide Chen <zide.chen@intel.com>
-Subject: [PATCH 22/23] perf/x86/intel/uncore: Drop redundant CBOX ops for Panther Lake
-Date: Thu, 17 Dec 2026 19:58:38 -0700
-Message-ID: <20261218025839.6536-23-zide.chen@intel.com>
+Subject: [PATCH 21/23] perf/x86/intel/uncore: Initialize global control PMUs first
+Date: Thu, 17 Dec 2026 19:58:37 -0700
+Message-ID: <20261218025839.6536-22-zide.chen@intel.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261218025839.6536-1-zide.chen@intel.com>
 References: <20261218025839.6536-1-zide.chen@intel.com>
@@ -93,31 +93,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Panther Lake lists mtl_uncore_cncu at the beginning of ptl_msr_uncores[],
-whose init callback mtl_uncore_msr_init_box() already enables uncore
-global control through the cNCU box_ctl register (MSR 0x240e).
+Some client platforms have a global enable bit, and no uncore PMU can
+function until the uncore is globally enabled through the box_ctl of a
+designated PMU (such as cNCU or sNCU).
 
-There is no longer a need to rely on lnl_uncore_msr_ops to write the
-global enable bit from CBOX box 0. Drop the redundant CBOX ops override
-in ptl_uncore_cpu_init().
+PMUs are registered in array order. If PMUs without box_ctl are placed
+before the global control PMU, they are exposed to userspace while
+global control is still disabled.
+
+Theoretically, there is a short window during registration where
+perf_event_open() could start an event on an already-registered PMU
+while the hardware counter is still frozen.
+
+Move the cNCU and sNCU global control PMUs to the front of the Meteor
+Lake, Lunar Lake, Panther Lake, and Nova Lake uncore arrays so global
+control is enabled before other PMUs in each array are registered.
+
+Unlike discovery tables where array indices map to hardware unit IDs,
+the order of these static arrays does not otherwise matter because PMUs
+register independently by name.
 
 Signed-off-by: Zide Chen <zide.chen@intel.com>
 ---
- arch/x86/events/intel/uncore_snb.c | 1 -
- 1 file changed, 1 deletion(-)
+ arch/x86/events/intel/uncore_snb.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
 diff --git a/arch/x86/events/intel/uncore_snb.c b/arch/x86/events/intel/uncore_snb.c
-index 15e48b13b568..822497edb141 100644
+index 055131c508ff..15e48b13b568 100644
 --- a/arch/x86/events/intel/uncore_snb.c
 +++ b/arch/x86/events/intel/uncore_snb.c
-@@ -2000,7 +2000,6 @@ static struct intel_uncore_type *ptl_msr_uncores[] = {
- void ptl_uncore_cpu_init(void)
- {
- 	mtl_uncore_cbox.num_boxes = 6;
--	mtl_uncore_cbox.ops = &lnl_uncore_msr_ops;
+@@ -756,13 +756,17 @@ static struct intel_uncore_type mtl_uncore_sncu = {
+ 	.event_descs	= icl_uncore_events,
+ };
  
- 	mtl_uncore_cncu.num_counters = 2;
- 	mtl_uncore_cncu.num_boxes = 2;
++/*
++ * Each uncore array must list its global control PMU (cNCU/sNCU) first
++ * to enable the uncore before other PMUs in the array are registered.
++ */
+ static struct intel_uncore_type *mtl_msr_uncores[] = {
++	&mtl_uncore_cncu,
++	&mtl_uncore_sncu,
+ 	&mtl_uncore_cbox,
+ 	&mtl_uncore_hac_arb,
+ 	&mtl_uncore_arb,
+ 	&mtl_uncore_hac_cbox,
+-	&mtl_uncore_cncu,
+-	&mtl_uncore_sncu,
+ 	NULL
+ };
+ 
+@@ -1879,9 +1883,9 @@ static struct intel_uncore_type lnl_uncore_sncu = {
+ };
+ 
+ static struct intel_uncore_type *lnl_mmio_uncores[] = {
+-	&adl_uncore_imc,
+-	&lnl_uncore_hbo,
+ 	&lnl_uncore_sncu,
++	&adl_uncore_imc,
++	&lnl_uncore_hbo,
+ 	&adl_uncore_imc_free_running,
+ 	NULL
+ };
+@@ -1986,10 +1990,10 @@ static struct intel_uncore_type ptl_uncore_santa = {
+ };
+ 
+ static struct intel_uncore_type *ptl_msr_uncores[] = {
++	&mtl_uncore_cncu,
+ 	&mtl_uncore_cbox,
+ 	&ptl_uncore_ia_core_bridge,
+ 	&ptl_uncore_santa,
+-	&mtl_uncore_cncu,
+ 	NULL
+ };
+ 
+@@ -2011,9 +2015,9 @@ void ptl_uncore_cpu_init(void)
+ /* Nova Lake uncore support */
+ 
+ static struct intel_uncore_type *nvl_msr_uncores[] = {
++	&mtl_uncore_cncu,
+ 	&mtl_uncore_cbox,
+ 	&ptl_uncore_santa,
+-	&mtl_uncore_cncu,
+ 	NULL
+ };
+ 
 -- 
 2.56.1
 
