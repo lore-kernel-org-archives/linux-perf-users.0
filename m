@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797572941;
-	b=I+i/hVfE1HFPOFf6MaLuMhhVktN2Ab3D2LtsL1OJ3J2+0Su8YpuFWGc8GjUWUBoXjf7K
-	 hflsHLzFCov1dUdi8QqHVe6k0p7wIVPDUEx+Z3q38oPCWt8/J/u00wefj3SrMSDeTdNPU
-	 pYiBbGjI30uWiWvxr41IRinQIOfKj1a0Y6DRaE+cwu/zTUIXsUzLb+HGzTnqfGts+udsN
-	 1atdbLAqbQPepkEHpqhXfeZ4peTHUNelfwwYfNcMd4yXCIlENsQBqFJ8tcP1cq3AkliC5
-	 QYAO5jMHjIuNZlL6HQ8ZrPlxxNhHpzsaOL3eluXbCyia21HR6N28UZdxCqdJUBs0TgA==
+	t=1797572953;
+	b=zTWZcZvT9aTye6ytj9XmXuFXnzRTBsv0Xsr7EH1+71VHV8/PUdZB90KHrJjQe+HxdIzB
+	 zYMUdZZOPPfGNNx7Oki813YCWWAsIVnYqELHgXaYdigrO167hqL5k4cOLP9UtLnDHjBSd
+	 CMhgXbWzp3igf9r2W9285RfZQ6ImQUX2OAEV8Dam8lZ3wlWY9YHdN3Gd0lkj82IY/oxmn
+	 f4tGHY5TidqVTZrjUJAjnVeE6Ktk71LuhMUugxc+UX/syNW81x4Ypgdzf3g+kSTshAddF
+	 ZQNSZW4Jw2eMqcR8Rciw5MYpZarTSlgCV5dAaGjcmXMtiez7UrAXU0jwvzwXFq2n90g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797572941;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797572953;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=OsMhHgfFPXE+nXZmLoOkwSomOgKPC6xS65ca49eP0so=;
-	b=TNXNyUyHHPG8diHz8Oo/roxDVhgNn5HwtteStq+ebigNESXSOl+LZzs5ZoUAZSTzRp4S
-	 WCYSIS/y6bQl8HkUMeLhofjjqsT3IY1stO7vaetOuNjWIaZm9/jZ9TKQzylQVhxiyG0NM
-	 zlblhZ7Y/iSLPZAfDpGrS1grkbADVqHTZwr8rHnrNjAFJPtA831UGaR+LbQ1pWHmHsIsy
-	 KPRsA6oTsoWJPITUweKN9sB1CO3RuPgFcxL9RmevYfD6LrwGXQb35fzZYBBH6gXgN8b7L
-	 YzC5Eyqm/84q+b0+ekuBQ4vI7tdLWkNheYgDHmsHft+SFsQcM+SkmgqLhUtNY1842RA==
+	bh=JSoKJJ/d4pR7IvMx2u8bjWrGlFQMIVObgvxInLC2Q8c=;
+	b=ujrUoPXnMj5XkmcboKyIe/uMsmr3iq6wb6Ul9w8/RTwV2QvcYE/asktAw0PM4iI86EVE
+	 2f1P4aCmzYKYrUCb0OnhchZp9gxzDn2AUYzsoZkT2DHxe65kCFMZGbhr1LIhsbirszBcz
+	 zGPP7sdUV3e7oPUdJqXU+L88CR+305x0tjCJ9xFv5u0ByTbWzpDAJTfolFQ+k2Q9swOPL
+	 DU8kk6HU5HCBxX837JPDnTieONbQAY+O8/6KTXdiXILn2z1x09W4i2HB4y6mDfrHjD0ug
+	 mVj+yueeWdrq8KGtZpyviyQ0txFmEGzCMQ7pRr35ebJ/gSz9jFzGVzhVFamYvft3BQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HeebmYqr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hyRvsdn3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB71A606A31D
-	for <linux-perf-users@vger.kernel.org>; Fri, 18 Dec 2026 05:49:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28027606A31D
+	for <linux-perf-users@vger.kernel.org>; Fri, 18 Dec 2026 05:49:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HeebmYqr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49E641F000D9;
-	Fri, 18 Dec 2026 05:49:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hyRvsdn3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A42621F000D9;
+	Fri, 18 Dec 2026 05:49:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797572941;
-	bh=OsMhHgfFPXE+nXZmLoOkwSomOgKPC6xS65ca49eP0so=;
+	s=k20260515; t=1797572952;
+	bh=JSoKJJ/d4pR7IvMx2u8bjWrGlFQMIVObgvxInLC2Q8c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HeebmYqrc2j0OrkxPZizQklPmaZySEdbH7/wWr+LeYfY+pBOPXN9wQu8UEusRvHzu
-	 +loDtaYacmJCDTK6eqg+jsG5M2fhjXYfcV07R4Ut2lW59q8KuFJFELv22rURzRmm9v
-	 iWfA5oslsclg9BF0jOOsO+ULaX/sLgYRVRkicCW/Ad7vivipwKOUV3JeFBKhtxDlME
-	 2cRrkDrsgunxZOZsx8lxFjl4TZnFo+nsGMNXYBxC5XZPp+KZ7uR86AScFc9RYGUyFZ
-	 BeDU2aVFscBn8fqLoQUVI9hFNPn6nDd2Y64HhTjKICgaa4/Rocrk/Potb351Cgsy/j
-	 b3XE8NvGZw1dA==
-Message-ID: <sashiko-outbox-276786@kernel.org>
+	b=hyRvsdn3TfLvGBOmHW7ddaQk41IWl0XEYSs8JpjoYFdk3g/UeAXG2Lx8HBwoPFtmM
+	 H1aQxh5+1tw6o4hEW/fHAHpqVYTGWVYgnZDOocZ9ylz9nyjgC6lG8lfLjKYaBxKibi
+	 ZCuBnQ+Ic5jQioLT9sdk3uOb7tWoStGJZewXeTM7SntF/Rl0HlK0OQvdVDVtV5zLtA
+	 yrEYJ2gLfXITo9sjjsgdG4rQBhLDesk7e8ZtguUz6WnY7vRMgb57x7XVtOztQwhmdu
+	 tToMCDGQtR0Y4bRaPjCiRt0hTjBV8uVqQATbA2b9dB4ZiC8Wf5VyS3cACi3LK/l0kG
+	 /lUfGz7rlSxPQ==
+Message-ID: <sashiko-outbox-276787@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] perf/arm_cspmu: nvidia: Fix TGT address mask example
+Subject: Re: [PATCH] perf: nvidia: Reject invalid CMEM event config bits
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiangtian Feng" <jiangtianfeng@linux.alibaba.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261218054404.387317-1-jiangtianfeng@linux.alibaba.com>
-References: <20261218054404.387317-1-jiangtianfeng@linux.alibaba.com>
+In-Reply-To: <20261218054254.386426-1-jiangtianfeng@linux.alibaba.com>
+References: <20261218054254.386426-1-jiangtianfeng@linux.alibaba.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -59,39 +59,38 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 05:49:00 +0000
+Date: Fri, 18 Dec 2026 05:49:12 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] perf/arm_cspmu: missing Signed-off-by trailer in commit message
+- [High] perf: nvidia: missing Signed-off-by trailer in commit message
 --
 
-commit cfb05016de445d1374653fcd16ba6e1d231c5120
+commit b15d14a8fbcdff954dc4f1200d875213cb6a3458
 Author: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 
-> perf/arm_cspmu: nvidia: Fix TGT address mask example
+> perf: nvidia: Reject invalid CMEM event config bits
 >
-> The TGT example uses base 0x10000 and mask 0xfff00 to describe the range
-> 0x10000 through 0x100ff. With the documented comparison
+> The CMEM event helper masks config to its low two bits before checking
+> the event type. event_init consequently accepts arbitrary upper config
+> bits and silently aliases them to a valid event; for example, 0x6 is
+> accepted as event 0x2.
 >
->   (addr & mask) =3D=3D (base & mask)
+> Validate the raw config against CMEM_LAT_NUM_EVENTS before using the
+> masked value. This rejects both reserved low-bit values and every upper
+> bit, matching the sole config:0-1 event format exposed by the driver.
 >
-> the old mask compares only address bits 8-19 and ignores all other bits,
-> so 0x110000 matches too.
+> Qoder, an AI coding assistant, helped develop this candidate and draft
+> the description. Build and source-model checks are not runtime or
+> hardware validation.
 >
-> The base and mask formats are config1:0-63 and config2:0-63, and the
-> driver programs both as 64-bit values. Use 0xffffffffffffff00 to compare
-> every address bit above the low eight bits, without high-address aliases.
->
-> Qoder, an AI coding assistant, helped check the arithmetic and draft this
-> documentation correction. Arithmetic checks are not hardware validation.
->
-> Fixes: 3dd73022306b ("perf/arm_cspmu: nvidia: Add Tegra410 PCIE-TGT PMU")
+> Fixes: 429b7638b2df ("perf: add NVIDIA Tegra410 CPU Memory Latency PMU")
 
 [Severity: High]
-This commit is missing a Signed-off-by trailer, which is required for
-Developer Certificate of Origin sign-off before the patch can be accepted.
+This commit is missing a Signed-off-by trailer.  Every kernel patch must
+include a valid Signed-off-by line certifying compliance with the
+Developer Certificate of Origin before it can be merged.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218054404.3873=
-17-1-jiangtianfeng@linux.alibaba.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218054254.3864=
+26-1-jiangtianfeng@linux.alibaba.com?part=3D1
