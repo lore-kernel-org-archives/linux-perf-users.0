@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797607575;
-	b=VqO2NVUu9W1uXjK3Owefpte/Wl5iEt8gX4/oUpCqrOMw4dhceR/KSZgAiZE+C4vWvFza
-	 pj/9hAWSJS5apIUix8DN7dfqlieW09JrXuNmsjqWsudVzt4J81b/pZ1CgASrojLxSsUVM
-	 OrqKXNP3CSzoC1LJo1fJuDtF0Q+dmB6N4O6JLPimKC3WmgMmNUUOj9R+wIk0GiXrKpgiO
-	 9R0Bov3ihVOXXh8K2uaFFf3dZvfpxDZxs82ORjb8wrGFwn4Dm/QzKXjPozxduVzRb3XIX
-	 So37PUge6CR1wQBG5OfAkHxASUTt0Tiv4ggYL4Tstivv5xkAOjZOV0MuZWb+UFW8gOA==
+	t=1797611383;
+	b=0VUayEeC0dJFmQvcV5hQVD6BRMrHPzbOpVtGxT9wiIAFeq397Il+Oqr95KhvB2D4ERYf
+	 s+wUcT4wbV+K94qjVDtaSlJ7z1ZCwKpdSBMU/CGDEDbrOBuvTxIeF71h46NPDmps6+cV7
+	 8PJTGdZolXCDA0faBEM+5qREPhGQvKb6uWi80uSYDrEqREQu0r4eyd8E+VJ/B50awoVe6
+	 GLzzcvJRxoTG6W85cVfcQI7Ul5x+en9OKZmF7+D7R/nvEi/SSWXukY8/ghMLPvdMPSSV+
+	 dNtZBkoD5bz7vgUdC1Qc4iQzFq6RX/0hIjLHAlCqGajPrapdB31qy+n3M/QXxgWP0Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607575;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uSJAnjVfu+3yLqF3GlfxX/7lgJ/9njVH6c53w2qKD/0=;
-	b=D8IpLDCj7Qp3KH1vYb78uAcaMfcVvlqmx7t7L8mfemIjDDvIDgK4J9WgS38JmMxlzY2P
-	 J7MLOVSos8g3zo9sJWQWPPapPJIrBpOh67C2uw4ZYIfgGfD19gvztitXUc1j8xHPmg/e5
-	 9HgIGqnyPEuwCwPSofKZGoUaj/XYNObPPQ/OtG68hFruyAXd575fmbDWJpwStHx544/ln
-	 GE9Mw/5WS/5VMRrGjy4VCwXuDss0CJV+3o/dkFVPWg4Ka7yGQsaWI8Os6FTOvzCds4L2I
-	 gSvlTVFOA2FG1WXAVlTDB3q1dE3+R7fiyGrTrDAs4JEocGjq++ZlZP9pX00RusEw1hQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611383;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=MbSEf5j0ndbfhVv6UwWxg7+KqANYZq1m6Nin6hrtP5g=;
+	b=5GqZY2BK0vfd1Yh5AG4RYJYOs3tMM5FLZyUr2PqWN8gVYekR2XHPwuzYgbY7MPF23DzP
+	 yuF6K4+rkA0yUEzSeh/dAaTxwGKyHQY4Msbz8rFE4sw18AqoKWHdYMbBAQ2N+K7GXgQ0C
+	 VUBbn7C3jNGADHcVzbV0Em+LF28WOY9oux0KU7C1Aejfr3wKAF8nMO/MBPHoBnpufk19X
+	 ZE1N8RpXLqka8M6DzhShAERdQj5XrP5Rq1zjf0G1gOe+t8qsEsEknzu5cT9uLHdxwpZMv
+	 dKLvIJygIMeFOoVWoTOwqjxvomtqPc9ufhfAG8MlMTny2LjbX8yxGRaJ9IzFGVMyyEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSMGbLoO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLFPqM8s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78AB0606A692;
-	Fri, 18 Dec 2026 15:26:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 886D2606A32E;
+	Fri, 18 Dec 2026 16:29:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSMGbLoO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72F071F000DB;
-	Fri, 18 Dec 2026 15:26:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLFPqM8s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1EF61F000DB;
+	Fri, 18 Dec 2026 16:29:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797607575;
-	bh=uSJAnjVfu+3yLqF3GlfxX/7lgJ/9njVH6c53w2qKD/0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TSMGbLoOPgXMYZ2uPCNREkbF1UdSXdLYyRo0FkEU8SPL7JYUHgGFA5KLSmjfY9ZLe
-	 cng0wF+LNTfb6n1Wtkcv75QHwkPMOl+CxXadKTVfNk5hatS7s24l40vperkOdGoh83
-	 Q6xov2NWgBChSwTDnbFaprg11nqzEMW95bDbUUm0/mePMb/se1xpQ0CJgE+r51wE5K
-	 e3s+T3hRmPAyxDHQNnh5ONe1EWkg6MGQBRh8bzf7mR+5+wqcvwk+sdLnsM3hOz8h2H
-	 mXQsvyGJdcHcP9SCfr/zqz0s5vDWs1QNUS/gzS7dUN88V6E2acY+mSUX+UGQ2zaljn
-	 k7u1MThwA1ZHQ==
-Date: Fri, 18 Dec 2026 15:26:05 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org, 
-	daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com, peterz@infradead.org, 
-	jannh@google.com, eddyz87@gmail.com, memxor@gmail.com, mhiramat@kernel.org, 
-	jolsa@kernel.org, akpm@linux-foundation.org, liam@infradead.org, surenb@google.com, 
-	david@kernel.org, vbabka@kernel.org, hughd@google.com, kees@kernel.org, 
-	mingo@redhat.com, tglx@kernel.org, x86@kernel.org, gourry@gourry.net, 
-	martin.kelly@crowdstrike.com, andrey.grodzovsky@crowdstrike.com, 
-	linux-open-source@crowdstrike.com, linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH bpf-next v2 0/4] uprobes: Don't stall fork() when
- mmap_lock is busy
-Message-ID: <ayVQdeotgdsx7ZI9@gremlin>
-References: <20261216034126.786115-1-jp.kobryn@linux.dev>
- <DNMI008AK7YW.1EILB8ME2WB5D@gmail.com>
- <af0c8f42-5a02-4c19-9e78-ff5acd6b10af@linux.dev>
+	s=k20260515; t=1797611383;
+	bh=MbSEf5j0ndbfhVv6UwWxg7+KqANYZq1m6Nin6hrtP5g=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=OLFPqM8sSNkGfh8Rurj/eKOXMaJWsGybTOmzqNLrqdDPfD7sliZYT3KU8BsaiB5kB
+	 4cqwZjs+tbw4jhUofKOhRAZn0w42YoUDa3WCQtlk7JEyDI1IHI+LgEXV1rTlW58hFB
+	 Oab9cfDqbUQ89CsFcQwGsrNgclcqOzM+0gG1xqa23QF8QALp8BS2CYk2nNkLjCnDwH
+	 CN3m6kmI8Z2FbIWv2W3uW7FWlOsqWuQ6nvITKRW4QbgrsrikEzJK1u06jfg9dBELPI
+	 P+DZ/k9dwxYcPH/H1r7Ref7jmujIMlIwlb31Zp0uIykhoKnkbv4M7Ifqx9dVvX+ZYh
+	 YTTtw+BxtxQKw==
+From: Namhyung Kim <namhyung@kernel.org>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Chun-Tse Shao <ctshao@google.com>
+Cc: Mark Rutland <mark.rutland@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, 
+ James Clark <james.clark@linaro.org>, 
+ Hang Zhengyang <hang.zhengyang1010@gmail.com>, 
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261111183209.1892421-1-ctshao@google.com>
+References: <20261111183209.1892421-1-ctshao@google.com>
+Subject: Re: [PATCH v8] perf stat: Include PMU name and split uncore events
+ per PMU in metric-only JSON output
+Message-Id: <179761138264.1878657.12808639085597337124.b4-ty@b4>
+Date: Fri, 18 Dec 2026 08:29:42 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -66,25 +66,27 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <af0c8f42-5a02-4c19-9e78-ff5acd6b10af@linux.dev>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-On Wed, Dec 16, 2026 at 05:25:05PM -0800, JP Kobryn (CrowdStrike) wrote:
-> On 12/16/26 2:08 PM, Alexei Starovoitov wrote:
-> > On Tue, Dec 15, 2026 at 07:41 PM JP Kobryn (CrowdStrike) <jp.kobryn@linux.dev> wrote:
-> >> Just as v1, this series targets bpf-next so that BPF CI runs the selftest.
-> >> I can rebase onto another tree if preferred.
-> >
-> > Once you respin the patches 1-3 should probably go via tip tree.
-> > Later selftest/bpf can be applied via bpf-next.
->
-> Ack. Will do.
+On Wed, 11 Nov 2026 10:32:09 -0800, Chun-Tse Shao wrote:
+> When running `perf stat` with `-A` (--no-aggr) and `--metric-only` in
+> JSON output mode (`-j`), `perf stat` evaluates metric expressions
+> across all matching PMUs (including uncore PMUs like `uncore_iio_0`,
+> `uncore_iio_1`, etc.).
+> 
+> However, `perf stat` previously formatted JSON output by printing only
+> "cpu" : "<id>" and grouping all metric values on a single line per CPU
+> without identifying which PMU instance evaluated each metric. As a
+> result, when an uncore event spans multiple PMU boxes, `perf stat`
+> printed repeated, ambiguous metric keys without PMU names.
+> 
+> [...]
 
-Is this targeting 7.5 or 7.6? I'd like to have a glance over before it goes
-forwards.
+Applied to perf-tools-next, thanks!
 
-Thanks!
+Best regards
+Namhyung
 
---
-Cheers, Lorenzo
+
