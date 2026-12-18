@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797571490;
-	b=facT4AfA6Iajdgm+PVg73fJ4EYMGSWrJz70D6vw3ORjU7x7zAvSVyup8QucU+OC905m0
-	 /v+pc4qL6sva+ntxTwa4el6QhP7ltUkv/6hgqIRNae4FNv2SNGfIqn68e+z7pN3OwCZFm
-	 5PuCUTQnhxaX47VRb6weBEXvDomcwml4gWRyJ0zciGaW8rS5lzi8ussv0CmrVOzqLzZH3
-	 48vhk3izIjKL6/BpwVkaPwl1ct0k8CdIIaztTvfRSM1GHE3CKbrIaljPftZ9YslNlbeGm
-	 DqxBeI9m6GUqODzXewMKbhhHRzCAK8JJ+mtQKsi8J+AWyr9jxHDmRYSpzh4us2mGnqw==
+	t=1797572573;
+	b=lITP3agO3+5IYgFM6KAzzzQEj4zb4BEckTN56WZR+nCEpXPgsF+HwxTlAl2E5Sng/mcN
+	 EO4EvKx6z7qB+aqRRBI5uj8+SrRamw4enmruYct/CqcRYvdBfxYCj63uaQD6Cn24ZwtrB
+	 udc4bR5v08pRDqoisZxoquI/iYDlVqiWYebDE4COmXpc2t51CfkpSXTwZD0cEN+0DUPiv
+	 XpgGC+Y/r5YwUKXARlch3/ZxP3iQGtZb+OFrFfLRxyf9dzkkij4haSorL3Vm/P0dHPqyE
+	 mEeGQ42d1t9kMdVDnX4bj/QnGmzk60stL2WoGYcdCveB9buD5ZP+TJnHE0Vzpl2G2KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797571490;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xz43XkKaIOaIOOWajeMTgODWVvmImE7WlkxjMvgJkX4=;
-	b=qG4kSdGs2SMlXXwFKRT0di5wnx5eccmJgi4McyMYhUAEK6Q/wpFBjr7PEmCeY355sSn9
-	 2+URpCBtcJFKUHPsB7IVM+pUyOkoMLi7LPJj0tRJDdDMn84fqoulgUGQn0w1MPu0gQIC8
-	 7+76ucNfE8cKLNqkK54Jv/KoBXuYoU1PVt7CrLtyAoQWt+4DDQaxJKLhy4LnEZxQgL0yZ
-	 N6aVoQb3XJT6FxoiS4d3Zr80tz13u8UL/xXfo/45xTy6txtnek5xHjdriZwICtys8Pxjr
-	 of11nE8EIIde36ar5BKTDsBbsZq7Yuy2/nwpbUObex8r3j5O5pNd+AmSM/O+2uiLn0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797572573;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=NpmIApMZkYcYWCwl1oBixJUtFoIlBJSTwUrTg2PS8Qs=;
+	b=X7HeEy+Dhsxrd3uUeDdy9WDZyJgABoa4rSFZkbR5jlfkjTqCzx86NO4Y15WpHlnGw+qZ
+	 VPK/t5fZiNvj/D5dJJswwI3T5C0+NxLO+nVs9hXx2qF5Mdv9t006ZC65SrW39d2HE+Vzd
+	 WdG5fD3pMAzZPiFPN5SsBx/59WJYyR9ij0V2sT2RgtpKnYBxux4cxOBszjUYtV5rIeE8B
+	 w6/DKqhrQSz6pvD15KsCRHwmMDoRNFXZP99qcMKI6RzBs4XBwj1NDkzZ1LBVZ52HYVjkS
+	 tOHI7jpnWWX0PWEXFCS1BZYSVnGX2cYHn3QlIDfWu0TwhAsGUFxoAbI+VrwNr5kj/XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R99OIZlt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=b2chjx6L;
+	arc=none smtp.remote-ip=115.124.30.112
+Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3490C606A68D;
-	Fri, 18 Dec 2026 05:24:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2F80606A31D;
+	Fri, 18 Dec 2026 05:42:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2F80606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R99OIZlt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A162B1F000D9;
-	Fri, 18 Dec 2026 05:24:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797571489;
-	bh=xz43XkKaIOaIOOWajeMTgODWVvmImE7WlkxjMvgJkX4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=R99OIZltjVkjtOJnB+FLE2pJyDsplzY9AhdpZdyTjMGKUYE2oMZM7o6Tdq3bgdMZD
-	 Ne8EYZ8l8nH4hnGEz2pKwq3VZTr67rBDYwdR8acntmnZoCKu/UQh7IRNC3S8gR2Ma4
-	 BOQxR1O0dJ3etDLUynIHuE8j00lIFvSYig38FqKLOHjh219XT/8kNAq86vJSPASVN6
-	 HcACthV8UI0E2L8wKyoUwtGimM8VibD6rw1tGFa27cu+LhXGP+8SdKWqrC8baqw8aM
-	 0/QV9V2jYFhH6o5Jsl01VZhtCQTVSOxzXpt8KEn35EeUXfgaKZY5K+PN85ObRx2GKC
-	 D3fJb1aMrwYGg==
-Date: Thu, 17 Dec 2026 21:24:46 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-perf-users@vger.kernel.org
-Subject: Re: [PATCH v8 02/19] perf dso: Maintain separate fd and cache per
- binary type
-Message-ID: <ayTDnmsnoio3gTLz@google.com>
-References: <20261217231703.1736290-1-namhyung@kernel.org>
- <20261217231703.1736290-3-namhyung@kernel.org>
- <sashiko-outbox-276383@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=b2chjx6L
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797572568; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=NpmIApMZkYcYWCwl1oBixJUtFoIlBJSTwUrTg2PS8Qs=;
+	b=b2chjx6L1tiYkbDI4fF+SFhozPniqBp7+d49fMMH4qpFE3RhbyasLFcBOO9WqcQxbEYNfSTxRvDYDMZYEqGjj/0raiCYnN2jeSVB5cazpasVTidZHM4lec0ZuPGPqAH/LNRs/jQ+8vyU9N+iTX1cRIcbgtH+N9rcFtQz/QvAwE0=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XHdZC0y_1797572559;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XHdZC0y_1797572559 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Fri, 18 Dec 2026 13:42:48 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>
+Cc: Besar Wicaksono <bwicaksono@nvidia.com>,
+	Ilkka Koskinen <ilkka@os.amperecomputing.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] perf: nvidia: Preserve C2C counts after unstable reads
+Date: Fri, 18 Dec 2026 13:42:36 +0800
+Message-ID: <20261218054236.385999-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -58,70 +63,121 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-276383@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 11:28:56PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] perf dso: struct dso_data_entry doc comment misstates locking
->   for fd
-> --
-> 
-> commit d112dea3c52d86c7eac22b71837510c4044b29ff
-> Author: Namhyung Kim <namhyung@kernel.org>
-> 
-> perf dso: Maintain separate fd and cache per binary type
-> 
-> This commit moves per-file DSO state (fd, cache rb-tree, and file_size) into
-> a list of struct dso_data_entry objects keyed by binary type, allowing a
-> single DSO to maintain separate file descriptors and data caches for
-> different binary types.
-> 
-> > diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-> > index 617604700c25a..f478a9621fe46 100644
-> > --- a/tools/perf/util/dso.c
-> > +++ b/tools/perf/util/dso.c
-> > @@ -523,6 +523,24 @@ void dso__set_module_info(struct dso *dso, struct kmod_path *m,
-> >  	dso__set_short_name(dso, strdup(m->name), true);
-> >  }
-> >  
-> > +/**
-> > + * struct dso_data_entry - Per-binary-type file descriptor and data cache state
-> > + * @node: List node linking this entry into &struct dso_data.entries
-> > + * @cache: RB-tree root of cached data blocks (&struct dso_cache) for @type
-> > + * @type: Binary type of the backing file (e.g., executable, debuginfo, symtab)
-> > + * @fd: Open file descriptor for @type, or -1 if closed
-> > + * @file_size: Cached size in bytes of the backing file for @type, or 0 if unset
-> > + *
-> > + * Protected by &struct dso_data.lock.
-> > + */
-> > +struct dso_data_entry {
-> > +	struct list_head	node;
-> > +	struct rb_root		cache;
-> > +	enum dso_binary_type	type;
-> > +	int			fd;
-> > +	u64			file_size;
-> > +};
-> 
-> [Severity: Low]
-> Does this comment misstate the locking for fd?
-> 
-> open_dso(), try_to_open_dso(), __dso__data_get_fd(), file_read(), and
-> file_size() all read or write entry->fd under dso__data_open_lock without
-> holding dso_data->lock, so a future caller following this comment and
-> accessing entry->fd under dso_data->lock alone would introduce a data race.
-> 
-> Updating the comment to state that node, cache, and file_size are protected
-> by struct dso_data.lock while fd is protected by dso__data_open_lock would
-> match the actual locking rules.
+read_reg64_hilohi() returns zero when the high-low-high sequence does
+not stabilize. nv_c2c_pmu_event_update() treats that value as a valid
+counter, stores it in prev_count and adds the unsigned delta from the
+old value, which can permanently corrupt both states.
 
-Good point, I'll update it like this.
+Return -EIO from the helper and pass the counter value through an output
+parameter. Abort an aggregated read if any instance fails, and leave
+prev_count and event->count unchanged on error. A later successful read
+can then account from the last valid snapshot. The PMU disable path
+still resets prev_count after the update attempt because the hardware
+counters restart from zero, but it no longer adds a false delta.
 
-  Protected by &struct dso_data.lock except for fd which is proctected
-  by dso__data_open_lock.
+Qoder, an AI coding assistant, helped analyze the state transitions,
+develop this candidate, and draft the description. Build and source-model
+checks are not runtime or hardware validation.
 
-Thanks,
-Namhyung
+Fixes: 2f89b7f78c50 ("perf: add NVIDIA Tegra410 C2C PMU")
+---
+base-commit: d0d767939b4e8d581e6f4947b8b223282b99b8b1
+ drivers/perf/nvidia_t410_c2c_pmu.c | 41 ++++++++++++++++--------
+ 1 file changed, 25 insertions(+), 16 deletions(-)
 
+diff --git a/drivers/perf/nvidia_t410_c2c_pmu.c b/drivers/perf/nvidia_t410_c2c_pmu.c
+index 1fc2adeb7195..601d65cb64ba 100644
+--- a/drivers/perf/nvidia_t410_c2c_pmu.c
++++ b/drivers/perf/nvidia_t410_c2c_pmu.c
+@@ -287,25 +287,25 @@ static int nv_c2c_pmu_event_init(struct perf_event *event)
+ /*
+  * Read 64-bit register as a pair of 32-bit registers using hi-lo-hi sequence.
+  */
+-static u64 read_reg64_hilohi(const void __iomem *addr, u32 max_poll_count)
++static int read_reg64_hilohi(const void __iomem *addr, u32 max_poll_count,
++			     u64 *val)
+ {
+ 	u32 val_lo, val_hi;
+-	u64 val;
+ 
+ 	/* Use high-low-high sequence to avoid tearing */
+ 	do {
+ 		if (max_poll_count-- == 0) {
+ 			pr_err("NV C2C PMU: timeout hi-low-high sequence\n");
+-			return 0;
++			return -EIO;
+ 		}
+ 
+ 		val_hi = readl(addr + 4);
+ 		val_lo = readl(addr);
+ 	} while (val_hi != readl(addr + 4));
+ 
+-	val = (((u64)val_hi << 32) | val_lo);
++	*val = (((u64)val_hi << 32) | val_lo);
+ 
+-	return val;
++	return 0;
+ }
+ 
+ static void nv_c2c_pmu_check_status(struct nv_c2c_pmu *c2c_pmu, u32 instance)
+@@ -333,13 +333,14 @@ static u32 nv_c2c_ctr_offset[C2C_NUM_EVENTS] = {
+ 	[C2C_EVENT_OUT_WR_REQ] = C2C_OUT_WR_REQ_CNTR,
+ };
+ 
+-static u64 nv_c2c_pmu_read_counter(struct perf_event *event)
++static int nv_c2c_pmu_read_counter(struct perf_event *event, u64 *count)
+ {
+ 	u32 ctr_id, ctr_offset, filter_mask, filter_idx, inst_idx;
+ 	unsigned long *inst_mask;
+ 	DECLARE_BITMAP(filter_bitmap, C2C_NR_PEER_MAX);
+ 	struct nv_c2c_pmu *c2c_pmu = to_c2c_pmu(event->pmu);
+-	u64 val = 0;
++	u64 val = 0, tmp;
++	int ret;
+ 
+ 	filter_mask = get_filter_mask(event);
+ 	bitmap_from_arr32(filter_bitmap, &filter_mask, c2c_pmu->nr_peer);
+@@ -360,28 +361,36 @@ static u64 nv_c2c_pmu_read_counter(struct perf_event *event)
+ 			if (ctr_id == C2C_EVENT_CYCLES)
+ 				return read_reg64_hilohi(
+ 					c2c_pmu->base[inst_idx] + ctr_offset,
+-					HILOHI_MAX_POLL);
++					HILOHI_MAX_POLL, count);
+ 
+ 			/*
+ 			 * For other events, sum up the counts from all instances.
+ 			 */
+-			val += read_reg64_hilohi(
++			ret = read_reg64_hilohi(
+ 				c2c_pmu->base[inst_idx] + ctr_offset,
+-				HILOHI_MAX_POLL);
++				HILOHI_MAX_POLL, &tmp);
++			if (ret)
++				return ret;
++
++			val += tmp;
+ 		}
+ 	}
+ 
+-	return val;
++	*count = val;
++	return 0;
+ }
+ 
+ static void nv_c2c_pmu_event_update(struct perf_event *event)
+ {
+ 	struct hw_perf_event *hwc = &event->hw;
+ 	u64 prev, now;
++	int ret;
+ 
+ 	do {
+ 		prev = local64_read(&hwc->prev_count);
+-		now = nv_c2c_pmu_read_counter(event);
++		ret = nv_c2c_pmu_read_counter(event, &now);
++		if (ret)
++			return;
+ 	} while (local64_cmpxchg(&hwc->prev_count, prev, now) != prev);
+ 
+ 	local64_add(now - prev, &event->count);
