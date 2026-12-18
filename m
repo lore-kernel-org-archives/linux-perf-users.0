@@ -1,68 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797577793;
-	b=IUsbGK9+vB5W/m3lxP9mfIzDXhwlbMBd/pvseSo7G+L01+3+T6aoIQXfL4Iuk4ZR5ygv
-	 PYkd5W/AxbI8nRLDZurQ8fh/2uRTKBra4Yj6WHeOyuylUXvLgo/1aedw4Oufwh6TjaN6C
-	 iPE1mvENHvLZhYXWX/0aUXALE2Lp7tm0UBIQYxNmDvu5lxSlxDvpii7YwlaHAEPuk1BVi
-	 QlQ6EOlvslO2OSYI5qFzpwZo++s6SO6FS4EsqLrHPKKr9Z2nmavIJ02RVBhRKo78IZYn7
-	 hD1Qun6U1vQu+LzXvJlvTZs295W3TIkPEJQdkLS0ICX+yDeTBlNOojMwVXFV5uVLVpg==
+	t=1797579755;
+	b=GDF6N3H23Uyy/cYxHwvQq7fP/mLBYO/HZ85e3X4rC5fxZ3QTJOYRH//ditFX0fZlq3J9
+	 kKlzBegdy9IFNhsZqd2J6RTEuy77Xuf6qaHqwUOuvW6j+ggqbTKu97UlykMrdRSP/8ilO
+	 KpFFQIY1qdcJzAIRU9Xkiec78xR7W8UqXMydJqGsIUV6ENo4zhUi0V9CLFX6H1WwoZtTP
+	 Y3HPs/4eCMxUXPy1yn4TB1CrwrziBcsbgHI6dflAuHz1LDzyYHRhVNdmdFpCuOqDQxwmZ
+	 JcFjfUcykOcZCdaBm2ArzUpqWwHJG6imGx3D4HtRiE2z5QpbK/1qvzCFayMxXetaD/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797577793;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=vSs9CaHCpJ2cXD1kNLUbmJlmWyVE4w8sbR6+/F0gE/8=;
-	b=Lq8Maln6r/AUHmkaU5SAiM4B7XCdwzaZQp+8uqjqwHHopV5jFr0t0PchWc5MmlCqBXyW
-	 KzUvO9W46yF3IFeprHyHPchxnh4jZxMZf0A/p77OGA3y6iH134YbqjRHCQ2ZgDgQgu+za
-	 mFFmqE8VBFOzvdeZl2J+zDR4X5OzJXSZ8nF/P2+o1uskyz3aGYf5g3MZ6Qe8qEveuFMAi
-	 QnPP2qy3J6UPjvAWbzuIRax/EnWngVk9VU8Apc6R/CtOGj3p3LtFzh3++DHPpVbx8v5fF
-	 JJGeeSIcKPGtI/m+fz2j9omGJIITmOxFs8LVKP1VlqohPFpjrjeRCEvtbis4nMt83mQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797579755;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=rXerwiqMNrZYB59+wQ/xH70Ygp2HbEs3vVDKUfXV6hk=;
+	b=o3mS8CsPSfC3ssdDOZFh7bKbKhI2erOZDPGi5QoqCF/9wzetKQMQc2bjZ2OUf8Gj+GW7
+	 YbrTjPod6B1csx/GqPuQW2cE2jhTmWSDfDt7mIm/61oIgnHsjRqOw2tN62ehnkqZ1v4Io
+	 OVCpaj2szITMtapGaDECIgiNt3CCHPQ5vMnIpnZeiq9uDsBStMuNJbgr6YRdqzWKt37cE
+	 rrFQrqokYtpOYCydwFJcm31ps8dsezPDulBspRi9IS6ZSxRd8Bfrmey4i1bub0uRR9Wna
+	 pzvgBx9KTeGVbL6IX1fXH8ZQZcs7EHdlm9TBJ5Jq8VKgnQAe5AJiHfzxpMjV5S74WHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Blf1JTEH;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1JGqY3b;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AF0B606A32E;
-	Fri, 18 Dec 2026 07:09:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AF0B606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB774606A32D;
+	Fri, 18 Dec 2026 07:42:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Blf1JTEH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797577794; x=1829113794;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=vSs9CaHCpJ2cXD1kNLUbmJlmWyVE4w8sbR6+/F0gE/8=;
-  b=Blf1JTEH0fbP7JuONyMNROvR6hw6+PA54J0lkv8Ume7O9DCR2CCr2dy1
-   +21QEV621AYaKkVdLSXg2cTDjxoh5MrUFkY8juj3SQi6iHvuqbRJEhrQK
-   BuRlMZXUv/l43jKHQvn4cD9EmnVJogX5BdvyxKGZbSCH1x2ipp2yv+4vt
-   ND0uAqsellRLuLe6eT5DwUGucFEyOqK8C3iYxAeMjFgZHOY0MgLGN+isJ
-   5KW8WWg7RJmvBCxFh4mnIY3MZs7G11Z825vI585pr8Ngd/eM0wR9z1qXG
-   sGDx21pwAXPuQmQzxxsAKZSUMu6ckqW3uHx8C/G8m5et3/aFWc3BTf9sz
-   g==;
-X-CSE-ConnectionGUID: i1gOCtJGR9679FuNazccjg==
-X-CSE-MsgGUID: 96KiytkrT8KP6iKWj9KCuw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6796402"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6796402"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 23:09:53 -0800
-X-CSE-ConnectionGUID: KyXtY5C+SjmrSUXZUECdqg==
-X-CSE-MsgGUID: rLIEL/lRT++LTVPPOY7SyA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="19618135"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 23:09:49 -0800
-Message-ID: <f0e8cdcb-fefd-4895-b5a2-3ce480158792@linux.intel.com>
-Date: Fri, 18 Dec 2026 15:09:45 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1JGqY3b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C1E61F000D9;
+	Fri, 18 Dec 2026 07:42:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797579754;
+	bh=rXerwiqMNrZYB59+wQ/xH70Ygp2HbEs3vVDKUfXV6hk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=o1JGqY3bO6psmyJ5HsWP02R2GCkrkRhC/JjQgI2IT/73OtsPbEPxffYnvrkKVShMH
+	 2Ivh028Bjd9JT8He3oF4QFyDksbrYFltjUEJRw6qpAtBdLldg3kHQjxdLq4vFdMcJo
+	 Yrbgb77UPmNg+NONe6jQZ2o/wLNKOlEg/8colRFqH/uVVJGnnuNuJSJQWv3fYk97oD
+	 /vj9+KZoR2uQdNX+9KGIQaoCdc7Z6SPuXoRVE4qjgIKcMe1igK18T4MoTWr0dz8EBw
+	 VUkeVNreTpTaIMC2Yfl69bHsEMVlRzU8OvF/gfSPPuknVmuiZcbGXmnPXXVJRPNUTT
+	 qjzrdYQn2h5dw==
+Date: Thu, 17 Dec 2026 23:42:32 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Ian Rogers <irogers@google.com>, linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH v5 04/16] perf pmu: Add from_env parameter to
+ perf_pmu__init()
+Message-ID: <ayTj6MmztDq4Sp8h@google.com>
+References: <20261215234834.2625121-1-irogers@google.com>
+ <20261215234834.2625121-5-irogers@google.com>
+ <sashiko-outbox-271649@kernel.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -72,95 +59,74 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/3] perf/core: Don't look up a guest IP in the host
- page tables
-To: JunYoung Lee <ljyoung04@gmail.com>, Peter Zijlstra
- <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, linux-perf-users@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261216040332.7195-1-ljyoung04@gmail.com>
- <20261216040332.7195-3-ljyoung04@gmail.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261216040332.7195-3-ljyoung04@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-271649@kernel.org>
 
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+On Tue, Dec 15, 2026 at 11:59:20PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] perf evsel: missing from_env guards in prepare_open, enable, and
+>   disable
+> --
+> 
+> commit 25e5b4cf49a7fcada35f2cf076e7fdca49300a91
+> Author: Ian Rogers <irogers@google.com>
+> 
+> perf pmu: Add from_env parameter to perf_pmu__init()
+> 
+> This commit adds a from_env flag to struct perf_pmu via perf_pmu__init()
+> so PMUs reconstructed from perf_env headers do not probe live host sysfs
+> or dispatch to live hardware, hwmon, drm, or tool PMU operations.
+> 
+> > diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
+> > index 72f34098e1e56..e8b030438eb88 100644
+> > --- a/tools/perf/util/evsel.c
+> > +++ b/tools/perf/util/evsel.c
+> > @@ -2303,6 +2303,9 @@ bool __evsel__match(const struct evsel *evsel, u32 type, u64 config)
+> >  
+> >  int evsel__read_counter(struct evsel *evsel, int cpu_map_idx, int thread)
+> >  {
+> > +	if (evsel->pmu && evsel->pmu->from_env)
+> > +		return -EINVAL;
+> > +
+> >  	if (evsel__is_tool(evsel))
+> >  		return evsel__tool_pmu_read(evsel, cpu_map_idx, thread);
+> >  
+> > @@ -3027,6 +3030,11 @@ static int evsel__open_cpu(struct evsel *evsel, struct perf_cpu_map *cpus,
+> >  	enum rlimit_action set_rlimit = NO_CHANGE;
+> >  	struct perf_cpu cpu;
+> >  
+> > +	if (evsel->pmu && evsel->pmu->from_env) {
+> > +		err = -EINVAL;
+> > +		goto out;
+> > +	}
+> > +
+> >  	/*
+> >  	 * A failed attempt being retried after evsel__fallback() would
+> >  	 * otherwise keep group members out of their group in get_group_fd().
+> 
+> [Severity: Low]
+> Should __evsel__prepare_open(), evsel__enable_cpu(), evsel__enable(),
+> evsel__disable_cpu(), and evsel__disable() also reject from_env PMUs with
+> -EINVAL?
 
+I think it's enough to reject it from open.  Without open, it cannot
+enable or disable the event.
 
-On 12/16/2026 12:03 PM, JunYoung Lee wrote:
-> For a guest sample, data->ip is the IP of the guest.
-> PERF_SAMPLE_CODE_PAGE_SIZE looks it up in the host page tables as if it
-> were a host address, so the reported page size says nothing about the
-> guest code.
->
-> It can also leak host state. A guest can run at any IP, including the
-> address of a host kernel mapping, and a guest in user mode is sampled
-> even with exclude_kernel set. On x86 this lets an unprivileged user who
-> can run a guest (access to /dev/kvm) find the host kernel image and the
-> direct map despite KASLR.
->
-> Report a code page size of 0 for guest samples. The guest IP itself is
-> reported as before.
->
-> The problem was found by the Sashiko AI review of an earlier version of
-> this series.
->
-> Fixes: 995f088efebe ("perf/core: Add support for PERF_SAMPLE_CODE_PAGE_SIZE")
-> Signed-off-by: JunYoung Lee <ljyoung04@gmail.com>
-> Cc: stable@vger.kernel.org
-> ---
-> New in v4. v3 instead hid guest IPs at or above the host TASK_SIZE_MAX
-> in perf_instruction_pointer(). That also hid valid guest IPs (5-level
-> guest on a 4-level host) and still looked up all other guest IPs in the
-> host page tables (Sashiko AI review of v3).
->
-> Tested on v7.4-rc7 (same setup as patch 1/3) with nested KVM, a vCPU at
-> CPL3 and a cycles event with exclude_guest=0:
-> - uid 65534 in the kvm group, exclude_kernel=1: guest IPs equal to the
->   host _stext, the host _stext + 2M, an unmapped host kernel address and
->   a user address are all reported as before, each with
->   code_page_size=0. Without this patch the first two report 2M and the
->   third 0.
-> - root with exclude_kernel=0: guest samples report the guest IP and
->   size 0. Host kernel samples of the same event still report 2M.
->
-> The extra should_sample_guest() call is only made for events that ask
-> for PERF_SAMPLE_CODE_PAGE_SIZE.
->
-> Not covered:
-> - PERF_SAMPLE_DATA_PAGE_SIZE, which this series does not change.
-> - s390, which does not use the guest callbacks: its guest IPs come from
->   perf_arch_instruction_pointer(), are only reported to events without
->   exclude_kernel, and are still looked up.
->
-> should_sample_guest() exists since v6.13. Older stable trees need a
-> backport, which I will send once this is merged.
->
->  kernel/events/core.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
->
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index 6212f9b88..a7b6f42ed 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
-> @@ -9025,7 +9025,9 @@ void perf_prepare_sample(struct perf_sample_data *data,
->  	}
->  
->  	if (filtered_sample_type & PERF_SAMPLE_CODE_PAGE_SIZE) {
-> -		data->code_page_size = perf_get_page_size(data->ip);
-> +		/* A guest IP is not an address in the host page tables. */
-> +		data->code_page_size = should_sample_guest(event) ? 0 :
-> +				       perf_get_page_size(data->ip);
->  		data->sample_flags |= PERF_SAMPLE_CODE_PAGE_SIZE;
->  	}
->  
->
-> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+Thanks,
+Namhyung
+
+> 
+> The tool PMU callbacks for prepare_open, enable, and disable guard on
+> pmu->from_env, but these central dispatchers do not.  When evsel->core.fd
+> is NULL on a non-tool from_env PMU, xyarray__max_x(NULL) is 0, so
+> evsel__enable() and evsel__disable() return 0 and flip evsel->disabled.
+> 
+> Similarly, __evsel__prepare_open() allocates evsel->core.fd and sets
+> evsel->open_flags even for from_env PMUs, and public evsel__prepare_open()
+> succeeds and mutates evsel->core.attr for non-tool from_env PMUs.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261215234834.2625121-1-irogers@google.com?part=4
