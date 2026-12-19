@@ -1,56 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797637043;
-	b=E4lxwjISz89ubJdMTTHxVqQVdQkB8zSXhK1Tvnqg07oCtPRu/hXVWXWwBcN6prMUoSkO
-	 9lT/chqGI1GYdUISByBHPWTVc6ufwZl47QMZmdEsaICTEverISNG11NyQcnlYvxujdibr
-	 Siu/d4NmMk61oJ5Zqlqp31yLAPSGNV6zxOK5RDHEoTfcWzZaux7iD1MmL4whvVVAXEMJp
-	 uRDNhyn8rlTWcZM0D3PGhybQcpG0/98s9Km0h0St9zVHkP0w8c1Em7a82xoNc+ILsC5jE
-	 m6LEQUZT10nEMKW56Hakqbj8AygtbbkliL2CYnunFAqZpjbpiHpamVBllr64dET8IwQ==
+	t=1797641832;
+	b=IMKkLNNLqKAwzwtKUB1tYrpmTaRNz3Ys+mAl+BCVO3mRlEBHwOZPYlRvmeoIT6Rb3AMV
+	 fne0MbFsXZFNwHKYpUj4ssdKTGgUdrtRpLwQDEfMdRSO+PqEIFYnLgHQpauNA19ErATXV
+	 2MxEvU58heQ+o8tSjctatilMHFBqq/vo0Cnxkjwrt5qp6T8IGo/yd7WgdhOiUujXeTn+J
+	 fF5hshgRIZi4WMAnnkp/OLPlYhXtP2fI6UgxgWTFhzFUsvRoADRqsZyYdRtfjvtDsxsRF
+	 ZDI+UHKFNVki0UuYAYE8F69vZCS/o8Ly32oAWlXiXVcg/mLOZ6j17bx1v3lsUu6qmAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797637043;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=kMGlDmP16gZIhHKonfgtrkW8XyxY0WIjE/qulG3fOSM=;
-	b=XbdnpYzpnaxLn9h9VJk4KJLt/stPtyYsCdWBnt5EsIa0c30dYsB1khT/L721OQLHisWz
-	 6PhfM41WaMUtjYkhtSbrDQ2fVb7U5NQMWX7c500oMFFBP68SGi44V9gLMpXaExPQmCqIQ
-	 AWal64AqjOTTdpPw+Uv6t630j5rE0T15WMnKjYtWcwVmOT+MEA80FY3enQT2hoROIEmAZ
-	 ZHfMy2a16WU0NJp644NBs0xkADCycIuLfmJxhyYHDevh2PrxbDQrZiJ7MD0L+pOlBFx9U
-	 q/i/THZVszPqCh27ahOX2JVPcvDRu202Jt8QGkv8hNJvUgTZ7o7YoiXDDsKPMNigzHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797641832;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=z5zfSbI12mrfZ35RSoeaa3NJ7FVSiEk7pahTAVJakcs=;
+	b=zf9mu0IaGQlitbx0g+FBi9gdCHWsO8dOMMBs+L8Wu/0ZElL7AprQ3yH012HI/+90rYQN
+	 QGLIXvTSQmedyLNC/un43WO1BRgeECzmTVJLSOpw8XI3x0H50A1GqDSfjbN29qpQrVzNm
+	 uDNGXICbOn6mbBzAah8My4a3lDjO7a8KiFGkG7hRuXQ4tKnj9tZELsxPvMZnc6FxA0h3q
+	 gYYl4ZzASJazHJcdjxsq7pERI370/EyqfO79gim9Gw38eG1HQXa1XvwAWvOKEXlTftg4z
+	 sA2kGUCYYBkgxbsPP7H7RxyIvBCPqzI2qaJ0T6IkPx3BnMCMfhwj/XhnjlQ9/dL7zIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1Wbu7Tr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0q4JWOG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EAE8606A32D
-	for <linux-perf-users@vger.kernel.org>; Fri, 18 Dec 2026 23:37:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B09B606A32D;
+	Sat, 19 Dec 2026 00:57:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1Wbu7Tr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E51A1F000D9;
-	Fri, 18 Dec 2026 23:37:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0q4JWOG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DCA91F000D9;
+	Sat, 19 Dec 2026 00:57:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797637043;
-	bh=kMGlDmP16gZIhHKonfgtrkW8XyxY0WIjE/qulG3fOSM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=b1Wbu7Trqf9qsbF7oJIlrQwv0YOMEfnmBKpe8aLbFGNjIpIeJJ+Wn1CY589PnDcKG
-	 aKQYnaZ/XToS+ugLck0jyPsaOUxU/03MmQCUdX5ljWEt5R8nrLoYomnpHSPwn3lIR9
-	 KFEI9nyePwjAhvJ/IKyoVWiDXqc4bEjm22W7ZYOne2V7GZr4Z5Al4w8dXKGteciyLC
-	 DNhhtRNBdQgyJtpUp6eRkL7YOYF4ERuTeaRVwsU06urTfelmOZqQ1ukJ+kEvUfKWEt
-	 mnVB7YnAqFghfVTKG127iIECb0TxgMXZIy2wBVZmtpa/vInmEOvSVysVogkhVscXBS
-	 JXh5p3rA6fTnw==
-Message-ID: <sashiko-outbox-278814@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] perf machine: Account for arm64 leaf_frame_caller in
- max_stack limit
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alireza Haghdoost" <haghdoost@uber.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261218-perf-arm64-max-stack-v1-1-3fb0b5854075@uber.com>
-References: <20261218-perf-arm64-max-stack-v1-1-3fb0b5854075@uber.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797641832;
+	bh=z5zfSbI12mrfZ35RSoeaa3NJ7FVSiEk7pahTAVJakcs=;
+	h=From:To:Cc:Subject:Date;
+	b=c0q4JWOG1vadGDPmKlT5HOjpxsAMT6HL9w7ig/eVH6d+n20PXo/XG4/XF6P5UfyEo
+	 TlHIYvMEwNZesjTNFklLLtWx9rIX7SUESLuR0iR7lc2K8vBBgBAVQf/f/X1dBqWZ7E
+	 ocNKAVZqjepWXjiHLAht3h0pQzq7DNqnhnRQeNqDo4WIPLOpamMY199B40PBqk5Oj8
+	 /oyTilZH/UYCS7/QQgnUzb5YdKIB9hszhNJmHtoIConPMfEdAGv7Z4p6jhrV9CNJ0D
+	 ZniU74CPqwgNkfnLoxJySOE/LJ7gr3EE/NMgADwFjJsvghyEu15fK4NG7VU8u+x9B3
+	 EXYq5Jwsp/NCg==
+From: Arnaldo Carvalho de Melo <acme@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Ingo Molnar <mingo@kernel.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Clark Williams <williams@redhat.com>,
+	linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	Arnaldo Carvalho de Melo <acme@redhat.com>
+Subject: [GIT PULL 0/2] perf tools fixes for v7.4: 2nd batch
+Date: Fri, 18 Dec 2026 21:57:01 -0300
+Message-ID: <20261219005701.21443-1-acme@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,37 +67,45 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 23:37:21 +0000
+Content-Transfer-Encoding: 8bit
 
-> From: Alireza Haghdoost <haghdoost@uber.com>
->=20
-> Prevent arm64 frame pointer callchains from exceeding max_stack when
-> the missing leaf caller is injected.
->=20
-> thread__resolve_callchain_sample() caps sampled callchain IPs using
-> nr_entries < max_stack, counting non-context IPs (ip <
-> PERF_CONTEXT_MAX). On arm64, perf record --call-graph fp records
-> PERF_REG_ARM64_LR, and thread__resolve_callchain_sample() injects the
-> missing leaf caller via get_leaf_frame_caller() and add_callchain_ip()
-> without counting it or checking max_stack.
->=20
-> If leaf_frame_caller is injected before nr_entries reaches max_stack,
-> for example when a sample has at least max_stack raw IPs or injection
-> occurs at the max_stack-th slot, perf script --no-inline --max-stack N
-> can emit N + 1 frames.
->=20
-> Count leaf_frame_caller and break when nr_entries >=3D max_stack. Defer
-> counting chain->ips[j] until after it is added. Since leaf_frame_caller
-> always precedes chain->ips[j] in both ORDER_CALLEE and ORDER_CALLER,
-> this caps sampled callchain IPs at max_stack in both modes without
-> dropping leaf_frame_caller at the boundary.
->=20
-> Fixes: 32bfa5bf71db ("perf machine: Add a mechanism to inject stack frame=
-s")
-> Signed-off-by: Alireza Haghdoost <haghdoost@uber.com>
+Hi Linus,
 
-Sashiko has reviewed this patch and found no issues.
+	Please consider applying,
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-perf-arm64=
--max-stack-v1-1-3fb0b5854075@uber.com?part=3D1
+Best regards,
+
+- Arnaldo
+
+The following changes since commit 9e74372f2d5d53703018ea93805f0f3315399193:
+
+  Merge tag 'fsverity-fix-for-linus' of git://git.kernel.org/pub/scm/fs/fsverity/linux (2026-12-15 08:13:42 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/perf/perf-tools.git tags/perf-tools-fixes-for-v7.4-2-2026-12-18
+
+for you to fetch changes up to 545d727dd1579814da5539be83c1c7009815393a:
+
+  perf build: Do not use the mypy cache (2026-12-15 13:40:10 -0300)
+
+----------------------------------------------------------------
+perf tools fixes for v7.4: 2nd batch
+
+- perf build: disable the mypy cache during type checks to avoid parallel
+  build failures from cache contention.
+
+- Sync the tools/ copy of cpufeatures.h with the kernel sources.
+
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+
+----------------------------------------------------------------
+Arnaldo Carvalho de Melo (1):
+      tools arch x86: Sync the cpufeatures.h copy with the kernel sources
+
+Sasha Levin (1):
+      perf build: Do not use the mypy cache
+
+ tools/arch/x86/include/asm/cpufeatures.h | 1 +
+ tools/perf/Makefile.perf                 | 8 +++++++-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
