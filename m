@@ -1,99 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797656771;
-	b=NxaWgTD5NWHnMV+Aa4qDCPI7rPeDH+2YOoFwdvxdgW9OpmKtABRQn7lAXIBjN8TVTHZe
-	 UoZpDYw9bm/fvqg8Dig93CQ9KWfw1vBapqcv6LNRi38iCQYsquGutzKH78SaDw1hYuT83
-	 zDtMNQWuXfhhlXODP0WKVHqlJ0/Kq5hA+w7ihuN+K4aL62NHXTbW/4lNjFJ1izar8TAcY
-	 Kn1dloPk+PCW8ypbz73r+udtzO8RAR3YtAGuCzRZy0i0rWkTk4cJfUwRiX5U7HbK7OTjV
-	 CojhZkL+GjwQLvc6jUyInfyqgAdieUedTn9kph1DnFZeOi0Hnqj2p0XDOVR4XOI6TnQ==
+	t=1797657563;
+	b=gQPJHhAs1+ut2JOwvZUe5u3mcjBUVQwV4ScLyXwK/yyYcOgqqNn2HZvYtuYpxin8ZcUq
+	 rtsogeTLX97mLpRoxtXrbxZQWJi8pccr0KDpxio8AY21EyzjG9ruMo9eO8W3wN4LO/ttZ
+	 tQxMnl1yTsvY/zNuKIA3UmkCTfLikaOlK0G6zSxmn65MJNYFrkUuoF4LMtghol/rG13tm
+	 XGGpfUV+FJt+cCaCIIvLBlDUwpEJvpTgYBooUNrCLBFGKXc22TjeEdE3iK6dUp0lm+w7w
+	 I3zhCH0fRUoMBX6rx0OAwvJufx2fW32IwTCgIUkflCEUOf9/5gQmk3GNYS4+lXFNiWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797656771;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=o7N0IttR84BCvCP/EjkbL/E4C1ofFN3ZBZKmHfY0Otw=;
-	b=YIDpJEuM4wwvlbvk5EcR8n/RrIzbCGz7H05P9npU1xz0TGhvjkmevaRkJQmZSGfgGVOr
-	 Rn+bBX2tPf3YoSqQkMKQFrEbFL/ndMf7rDiAZhdY7GB7zfogECD7p9+F88lxT3YQvpaB6
-	 IQY/SsBaIbBARVy+/CUDgELKNISUNHAEWd7yCorwapY8OkAnHeYFdaVIqJfLgVYnExsnl
-	 FT1R65R8vK1E+zfQIHLXvnyxmj+W7Eo+SlEmlk4L3+i0+pQ+yUrj652l2Thd7Qa20jvFw
-	 HRRovc5U0MFMX63KuAzW6X4B5o0cLzW/tJbN4ZALBFiFYZQVgOxkvEeTk0RSEs6l39A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797657563;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=CoWtkhjq4QN8mRA59plZaXKL7YaGlQOUjc8Ld63A6QQ=;
+	b=b+pl/QOQ8CqC5k1NI/SQgL23mRlhq5eZAx9Xll6SmsY0kzReWFaoI0UPH3iA85M9jq1T
+	 Y79lne1HdqZpjks6Ji0qHhnhDp8d0cQSzhDBPuUif0DwSAnaD53WSfMMC+NKc4U1BqHHE
+	 3+ZHNZGs+gxaJ9Ifyt3bQLR4omLZKEKktKM2a3F9mxjewN30pth4uRkL0DscXKPyG+xT1
+	 5umHB7kUJJbhn9cAeZYc+G926uuYo3NNZD29IZCnJfPey5rJVfREjn+ojBbaESKgECJq4
+	 PgTK+CA2747Be0GLn3xgHQZfC7sZnBtLbqRZY/imHjY3yKXdJyaJMc8RKdzJqX56q4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=heapracer.io;
-	spf=pass smtp.mailfrom=heapracer.io;
-	dkim=pass header.d=heapracer-io.20260707.gappssmtp.com header.i=@heapracer-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hxbsS5B+;
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YnUhT/Q1";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04861606A32D
-	for <linux-perf-users@vger.kernel.org>; Sat, 19 Dec 2026 05:06:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04861606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=heapracer.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=heapracer.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 770CB606A32D
+	for <linux-perf-users@vger.kernel.org>; Sat, 19 Dec 2026 05:19:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=heapracer-io.20260707.gappssmtp.com header.i=@heapracer-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hxbsS5B+
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-949935f5542so27994385a.2
-        for <linux-perf-users@vger.kernel.org>; Fri, 18 Dec 2026 21:06:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=heapracer-io.20260707.gappssmtp.com; s=20260707; t=1797656770; x=1798261570; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=o7N0IttR84BCvCP/EjkbL/E4C1ofFN3ZBZKmHfY0Otw=;
-        b=hxbsS5B+T1ZqPfx9vlgnmecTL5las+lesmnT6HsIVUKUN1NtQzxaTOQspY5GY77TUP
-         tLAzeY308fDgSzlAWWOS2zbzIm3rPaSF4YLcVIuJ1DCasZfxKmbb1FU5x/Oa670c4dCO
-         xXKVqwtiVEKHBjUPOaHeTEHFwNdZie9bhUx1/Z4gpHMUj0VLCSaRTfU1eI6gjqlrH0ca
-         EktkIa/XW40NUynJNQRnPJQLkss46/WCTnzkq740f0NJBdsAKiWltIRkGpjy61YqQa1+
-         QWADL6vdDOPZpowWncNEYrsSvnQe+Ku2xg8YzeRC8SA1yKD1GExQunHWQDSo2mdq7KXZ
-         dj/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797656770; x=1798261570;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=o7N0IttR84BCvCP/EjkbL/E4C1ofFN3ZBZKmHfY0Otw=;
-        b=tJPuPGJol4/P11FR8DC/8ftdbM928t5nC4YGnwY3D4H7G02rLUvB2MqgJ2adkjNsDS
-         /IfQ4zXMD0pweKipDZkjiP05bYeK93SNaTXtmZ1gZyCLBT7JgA5q2XQHtCWJt5JHvnsS
-         467EDPYtXXRIDAOeJ/zY5lgO5HXSI4dD1stms81QD94/9mGdZGKDmi2c99S9yK5p2dj3
-         Z5jM1ySaVjPtZi0SaZcHYQa9zq+zynmXrpw/9InWhtkxCImTH9LC6TAUkm/VixbG3TjS
-         z5EMqwBAHyQd6Z/aZ3Jm1MpHxCrx1uxNXW3vu9M3vEc3DaS5okwjh2UU6HQJqdd6kWZL
-         V6BA==
-X-Forwarded-Encrypted: i=1; AL+hErFqgYfueoirmxEVoqUnYg0JShcv9Io/xoLGstb9Eaz9bVgoxoutgcrf3f+hYLAv5x/p2KzmDceoCisMiCQICJ/P@vger.kernel.org
-X-Gm-Message-State: AB4q+uG51f3gSJUKQ8t9OZNG8sbSvbOsXDx9K/ktWZRKtL5r8TYRVbLY
-	l0s1uP1R8TMb+Iw9Qh0KWmFszBDXtqzhfhYFwKeahuzFIp+QLShZYv3nSteNktZLFNcb
-X-Gm-Gg: AZFdTZc1ffBLq/+rFaplVQnrmGYlwKKgSRXJeOjgudJf0laLCjHkh2xvaLdiTA9VdqU
-	DvjOViCR3gVB294mZBSwN/bSo3tcVpsXi7ZA4PEf4HybOGhJgbVRri8/VgXGZeN+26a6kUOJLG6
-	2rG1pJBinM7ZYQ8xTpmtgWGoYyKqYKZq/buOuLgQP4bUk3hqz3xn4ZPte7FnIKPmROXW6dHfDPZ
-	fTe22i0iv6G9e33WMM0JdlKILkaC6qt9XROoeTT9NjsFMRK+7t3KaFmGXkdikUU7+FYIpHX2EMs
-	B+CXb6lV1qZZifeHPkdiXLI32wvK98yzlCxB9puaQlSrcYXvAaoYvkmhd8YZbZ3psSdzBG3AvK9
-	4fZIDr4UzouM8jU7NjGezREBB9BxgzqcMEbn0Q22Ta/G4Kti6BzP7O7uxHM3+K7DcZxOSvGdLvS
-	UXCxsDeGND0hO+LB1wdvJEyzc2bQa/2b1vwITgyUux0w0Tcz4Vov57WmquVcool0hYb4XGVoq1z
-	86H0gmBJgGTe+1OSn/RaLz4R7ljCUwKQwiqe1+e9E3kE17Q0+V2EnRHKpvpT7UQRTc0wYTsBORW
-	L2jeGZDmws9QI1dF5+Vu1lB+jd8XMAlm
-X-Received: by 2002:a05:620a:230c:20b0:949:6e6a:e85c with SMTP id af79cd13be357-951de57cf90mr120280885a.4.1797656769934;
-        Fri, 18 Dec 2026 21:06:09 -0800 (PST)
-Received: from heapracer.io ([152.232.133.162])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f6b37sm53613485a.25.2026.12.18.21.06.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 21:06:09 -0800 (PST)
-From: Xin Yi Hsu <xy@heapracer.io>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] perf/core: Prevent swevent hrtimer cross-CPU overflow
-Date: Sat, 19 Dec 2026 05:06:08 +0000
-Message-ID: <20261219050608.88375-1-xy@heapracer.io>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YnUhT/Q1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3364B1F000D9;
+	Sat, 19 Dec 2026 05:19:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797657563;
+	bh=CoWtkhjq4QN8mRA59plZaXKL7YaGlQOUjc8Ld63A6QQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YnUhT/Q1EPuIjONyZL/YJ8oRWjk+vKkorT4J5eorN2QKktvJ6U1QLvutke9V5TrAk
+	 6P2ZIpWDjVUXQLsrQMrRe8bZtSC7HxKlS01E5kJFvdubNggcSfGu04Lf6R/2YIYUm3
+	 p8z/iNMxWc/s2uaXb4eEHKdU35eVywDfojuKwAxOSM6W/dUwLhHKQCPgCGJo5SVAE5
+	 tVKUm8BNtnv/Hl1QCwY2V6K2er9b/T8edxXX7Nodw2+Nhv9pH+phXHqzjlIjwHskM+
+	 jTOlbJ98QXFIxNlmXbh/OBrQ6DHTmkMDi6/PHoiYTo9h6ak5xtgO5eeePVn13fCrzV
+	 qa4s0V+6TMi3Q==
+Message-ID: <sashiko-outbox-279034@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] perf/core: Prevent swevent hrtimer cross-CPU overflow
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Xin Yi Hsu" <xy@heapracer.io>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261219050608.88375-1-xy@heapracer.io>
+References: <20261219050608.88375-1-xy@heapracer.io>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -103,105 +59,218 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Date: Sat, 19 Dec 2026 05:19:22 +0000
 
-Two issues in the software-event hrtimer path allow
-perf_swevent_hrtimer() to invoke perf_event_overflow() on a foreign CPU
-after a task migrates:
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Critical] perf/core: NMI self-deadlock in
+  perf_swevent_cancel_hrtimer() on throttle
+- [High] perf/core: recursive cpu_base->lock deadlock in
+  perf_swevent_cancel_hrtimer()
+- [Low] perf/core: unpaired READ_ONCE() in perf_swevent_hrtimer() for
+  hw.state/oncpu
+- [Low] perf/core: Fixes trailer cites eb3182ef0405 instead of
+  bc4394e5e79c
+--
 
-1. perf_swevent_cancel_hrtimer() skips hrtimer_try_to_cancel() whenever
-   hwc->interrupts == MAX_INTERRUPTS. When a sibling event throttles the
-   perf group (perf_event_throttle() sets hwc->interrupts to
-   MAX_INTERRUPTS before calling event->pmu->stop()), the leader's pinned
-   hrtimer is never cancelled on stop or sched-out and remains armed on
-   the old CPU.
+commit bc0ffbfde14e930568d37aacb97a38fcb5972aed
+Author: Xin Yi Hsu <xy@heapracer.io>
 
-2. perf_swevent_hrtimer() checks event->state and PERF_HES_STOPPED, but
-   does not verify that the event is still scheduled on the current CPU
-   (READ_ONCE(event->oncpu) != smp_processor_id()). If the single
-   embedded hwc->hrtimer callback fires or is already executing on the
-   old CPU while the task migrates to another CPU and event_sched_in()
-   unthrottles the event and clears PERF_HES_STOPPED, the callback on the
-   old CPU passes the guard and calls perf_event_overflow() while
-   event->ctx->task is already running on the new CPU.
+> perf/core: Prevent swevent hrtimer cross-CPU overflow
+>
+> Two issues in the software-event hrtimer path allow
+> perf_swevent_hrtimer() to invoke perf_event_overflow() on a foreign CPU
+> after a task migrates:
+>
+> 1. perf_swevent_cancel_hrtimer() skips hrtimer_try_to_cancel() whenever
+>    hwc->interrupts =3D=3D MAX_INTERRUPTS. When a sibling event throttles =
+the
+>    perf group (perf_event_throttle() sets hwc->interrupts to
+>    MAX_INTERRUPTS before calling event->pmu->stop()), the leader's pinned
+>    hrtimer is never cancelled on stop or sched-out and remains armed on
+>    the old CPU.
+>
+> 2. perf_swevent_hrtimer() checks event->state and PERF_HES_STOPPED, but
+>    does not verify that the event is still scheduled on the current CPU
+>    (READ_ONCE(event->oncpu) !=3D smp_processor_id()). If the single
+>    embedded hwc->hrtimer callback fires or is already executing on the
+>    old CPU while the task migrates to another CPU and event_sched_in()
+>    unthrottles the event and clears PERF_HES_STOPPED, the callback on the
+>    old CPU passes the guard and calls perf_event_overflow() while
+>    event->ctx->task is already running on the new CPU.
+>
+> Since commit 34dc983cc162 ("perf: Fix sigtrap vs fast-switch"),
+> __perf_event_overflow() queues event->pending_task onto event->ctx->task
+> before incrementing event->refcount and event->ctx->nr_no_switch_fast.
+> That ordering relies on perf_event_overflow() running on the CPU that
+> owns the context, so task_work_run() cannot execute until the current IRQ
+> handler returns. When perf_swevent_hrtimer() runs on a foreign CPU,
+> task_work_add(event->ctx->task, ...) wakes the CPU running the task,
+> which can execute perf_pending_task() -> put_event(event) before
+> __perf_event_overflow() calls atomic_long_inc_not_zero(&event->refcount).
+> This drops the open file descriptor's sole reference (1 -> 0) and frees
+> the live perf_event via RCU while it remains installed in ctx and
+> referenced by the open fd, causing a slab-use-after-free.
+>
+> Fix both defects in the swevent hrtimer path:
+>
+> - In perf_swevent_cancel_hrtimer(), always invoke hrtimer_try_to_cancel()
+>   for sampling events even when throttled (hwc->interrupts =3D=3D
+>   MAX_INTERRUPTS). Commit eb3182ef0405 ("perf/core: Fix system hang
+>   caused by cpu-clock usage") already replaced hrtimer_cancel() with
+>   non-deadlocking hrtimer_try_to_cancel(), so skipping cancellation when
+>   throttled is no longer needed to avoid self-deadlock (keep the
+>   MAX_INTERRUPTS guard only around saving period_left).
+>
+> - In perf_swevent_hrtimer(), return HRTIMER_NORESTART if
+>   READ_ONCE(event->oncpu) !=3D smp_processor_id(), and use READ_ONCE() for
+>   event->state and event->hw.state. Because migration necessarily runs
+>   event_sched_out() (setting oncpu =3D -1) on the old CPU before
+>   event_sched_in() on the new CPU, a callback executing on the old CPU
+>   always observes oncpu !=3D smp_processor_id() and aborts before calling
+>   perf_event_overflow(). Once overflow is restored to same-CPU execution
+>   with hardirqs disabled, __perf_event_overflow() is serialized with
+>   perf_pending_task() and event teardown.
+>
+> This issue was discovered by an AI-assisted code review agent and
+> validated on an unmodified v7.4-rc7 (c562ba94045a) KASAN kernel in QEMU
+> without kernel modifications or error injection. A standalone reproducer
+> is available and shared separately in private with the maintainers. The
+> fix was verified against the reproducer on a rebuilt v7.4-rc7 KASAN
+> kernel; kernel selftests were not run.
+>
+> Fixes: eb3182ef0405 ("perf/core: Fix system hang caused by cpu-clock usag=
+e")
+> Fixes: 34dc983cc162 ("perf: Fix sigtrap vs fast-switch")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Xin Yi Hsu <xy@heapracer.io>
 
-Since commit 34dc983cc162 ("perf: Fix sigtrap vs fast-switch"),
-__perf_event_overflow() queues event->pending_task onto event->ctx->task
-before incrementing event->refcount and event->ctx->nr_no_switch_fast.
-That ordering relies on perf_event_overflow() running on the CPU that
-owns the context, so task_work_run() cannot execute until the current IRQ
-handler returns. When perf_swevent_hrtimer() runs on a foreign CPU,
-task_work_add(event->ctx->task, ...) wakes the CPU running the task,
-which can execute perf_pending_task() -> put_event(event) before
-__perf_event_overflow() calls atomic_long_inc_not_zero(&event->refcount).
-This drops the open file descriptor's sole reference (1 -> 0) and frees
-the live perf_event via RCU while it remains installed in ctx and
-referenced by the open fd, causing a slab-use-after-free.
+[Severity: Low]
+Does the first Fixes: trailer cite the right commit?  Commit eb3182ef0405
+("perf/core: Fix system hang caused by cpu-clock usage") only switched
+hrtimer_cancel() to hrtimer_try_to_cancel() inside the existing
+hwc->interrupts !=3D MAX_INTERRUPTS check.
 
-Fix both defects in the swevent hrtimer path:
+That guard in perf_swevent_cancel_hrtimer() was introduced by commit
+bc4394e5e79c ("perf: Fix the throttle error of some clock events"), so
+this should cite:
 
-- In perf_swevent_cancel_hrtimer(), always invoke hrtimer_try_to_cancel()
-  for sampling events even when throttled (hwc->interrupts ==
-  MAX_INTERRUPTS). Commit eb3182ef0405 ("perf/core: Fix system hang
-  caused by cpu-clock usage") already replaced hrtimer_cancel() with
-  non-deadlocking hrtimer_try_to_cancel(), so skipping cancellation when
-  throttled is no longer needed to avoid self-deadlock (keep the
-  MAX_INTERRUPTS guard only around saving period_left).
+  Fixes: bc4394e5e79c ("perf: Fix the throttle error of some clock events")
 
-- In perf_swevent_hrtimer(), return HRTIMER_NORESTART if
-  READ_ONCE(event->oncpu) != smp_processor_id(), and use READ_ONCE() for
-  event->state and event->hw.state. Because migration necessarily runs
-  event_sched_out() (setting oncpu = -1) on the old CPU before
-  event_sched_in() on the new CPU, a callback executing on the old CPU
-  always observes oncpu != smp_processor_id() and aborts before calling
-  perf_event_overflow(). Once overflow is restored to same-CPU execution
-  with hardirqs disabled, __perf_event_overflow() is serialized with
-  perf_pending_task() and event teardown.
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> index d9fad65f4c40b..76a799a2466e5 100644
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
+> @@ -12530,8 +12530,9 @@ static enum hrtimer_restart perf_swevent_hrtimer(=
+struct hrtimer *hrtimer)
+> =20
+>  	event =3D container_of(hrtimer, struct perf_event, hw.hrtimer);
+> =20
+> -	if (event->state !=3D PERF_EVENT_STATE_ACTIVE ||
+> -	    event->hw.state & PERF_HES_STOPPED)
+> +	if (READ_ONCE(event->state) !=3D PERF_EVENT_STATE_ACTIVE ||
+> +	    READ_ONCE(event->hw.state) & PERF_HES_STOPPED ||
+> +	    READ_ONCE(event->oncpu) !=3D smp_processor_id())
+>  		return HRTIMER_NORESTART;
+> =20
+>  	event->pmu->read(event);
 
-This issue was discovered by an AI-assisted code review agent and
-validated on an unmodified v7.4-rc7 (c562ba94045a) KASAN kernel in QEMU
-without kernel modifications or error injection. A standalone reproducer
-is available and shared separately in private with the maintainers. The
-fix was verified against the reproducer on a rebuilt v7.4-rc7 KASAN
-kernel; kernel selftests were not run.
+[Severity: Low]
+Should the writers to event->hw.state and event->oncpu use WRITE_ONCE()
+to pair with these READ_ONCE() loads?
 
-Fixes: eb3182ef0405 ("perf/core: Fix system hang caused by cpu-clock usage")
-Fixes: 34dc983cc162 ("perf: Fix sigtrap vs fast-switch")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xin Yi Hsu <xy@heapracer.io>
----
- kernel/events/core.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+cpu_clock_event_start(), cpu_clock_event_stop(), task_clock_event_start(),
+and task_clock_event_stop() update event->hw.state with plain stores, and
+event_sched_out() (as well as the error path in event_sched_in()) clears
+event->oncpu =3D -1 with a plain store.  Without matching WRITE_ONCE(),
+concurrent NMI throttling or cross-CPU sched-out leaves unmarked data
+races under KCSAN.
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 0b015a868df6..08081907960e 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -12482,8 +12482,9 @@
- 
- 	event = container_of(hrtimer, struct perf_event, hw.hrtimer);
- 
--	if (event->state != PERF_EVENT_STATE_ACTIVE ||
--	    event->hw.state & PERF_HES_STOPPED)
-+	if (READ_ONCE(event->state) != PERF_EVENT_STATE_ACTIVE ||
-+	    READ_ONCE(event->hw.state) & PERF_HES_STOPPED ||
-+	    READ_ONCE(event->oncpu) != smp_processor_id())
- 		return HRTIMER_NORESTART;
- 
- 	event->pmu->read(event);
-@@ -12538,10 +12539,12 @@
- 	 * which guarantees that perf_swevent_hrtimer() will stop the
- 	 * hrtimer once it sees the PERF_HES_STOPPED flag.
- 	 */
--	if (is_sampling_event(event) && (hwc->interrupts != MAX_INTERRUPTS)) {
--		ktime_t remaining = hrtimer_get_remaining(&hwc->hrtimer);
--		local64_set(&hwc->period_left, ktime_to_ns(remaining));
-+	if (is_sampling_event(event)) {
-+		if (hwc->interrupts != MAX_INTERRUPTS) {
-+			ktime_t remaining = hrtimer_get_remaining(&hwc->hrtimer);
- 
-+			local64_set(&hwc->period_left, ktime_to_ns(remaining));
-+		}
- 		hrtimer_try_to_cancel(&hwc->hrtimer);
- 	}
- }
+> @@ -12586,10 +12587,12 @@ static void perf_swevent_cancel_hrtimer(struct =
+perf_event *event)
+>  	 * which guarantees that perf_swevent_hrtimer() will stop the
+>  	 * hrtimer once it sees the PERF_HES_STOPPED flag.
+>  	 */
+> -	if (is_sampling_event(event) && (hwc->interrupts !=3D MAX_INTERRUPTS)) {
+> -		ktime_t remaining =3D hrtimer_get_remaining(&hwc->hrtimer);
+> -		local64_set(&hwc->period_left, ktime_to_ns(remaining));
+> +	if (is_sampling_event(event)) {
+> +		if (hwc->interrupts !=3D MAX_INTERRUPTS) {
+> +			ktime_t remaining =3D hrtimer_get_remaining(&hwc->hrtimer);
+> =20
+> +			local64_set(&hwc->period_left, ktime_to_ns(remaining));
+> +		}
+>  		hrtimer_try_to_cancel(&hwc->hrtimer);
+>  	}
+>  }
+
+[Severity: Critical]
+Can calling hrtimer_try_to_cancel() here deadlock on cpu_base->lock or
+base->seq when throttling runs in NMI context?
+
+perf_event_open() lets an unprivileged user (under the default
+sysctl_perf_event_paranoid =3D 2, with exclude_kernel =3D 1) group a sampli=
+ng
+cpu-clock or task-clock event with a hardware PMU event.  When the
+hardware event overflows in NMI context and hits max_samples_per_tick,
+perf_event_throttle_group() calls perf_event_throttle() on every member,
+setting hw.interrupts =3D MAX_INTERRUPTS and calling event->pmu->stop(event,
+0).
+
+hrtimer_start_range_ns()
+  lock_hrtimer_base()            (holds base->cpu_base->lock)
+  <NMI>
+    perf_event_nmi_handler()
+      ...
+        perf_event_throttle_group()
+          perf_event_throttle()
+            cpu_clock_event_stop()
+              perf_swevent_cancel_hrtimer()
+                hrtimer_try_to_cancel()
+                  lock_hrtimer_base()  <-- deadlock
+
+hrtimer_try_to_cancel() is not NMI-safe: lock_hrtimer_base() self-deadlocks
+on base->cpu_base->lock, hrtimer_active() spins forever if the NMI
+interrupted a base->seq writer on the same CPU, and remove_hrtimer() can
+reprogram clockevent hardware from NMI context.  This causes a permanent
+CPU hard lockup.
+
+Only cancelling the hrtimer on teardown paths such as event_sched_out() ->
+pmu->del() -> stop(event, PERF_EF_UPDATE), rather than during throttle
+stop(event, 0), would keep hrtimer_try_to_cancel() out of NMI context.
+
+[Severity: High]
+Can this also recursively deadlock on base->cpu_base->lock when a
+tracepoint or kprobe sibling throttles the group?
+
+perf_tracepoint and perf_kprobe share perf_sw_context, so a sampling
+tracepoint such as timer:hrtimer_start or timer:hrtimer_cancel can be
+grouped with a sampling cpu-clock or task-clock event.  Those tracepoints
+fire while hrtimer_start_range_ns() or hrtimer_try_to_cancel() holds
+base->cpu_base->lock.
+
+When perf_swevent_overflow() reaches overflow >=3D 2 (for example in
+attr.freq =3D 1 mode or after PERF_EVENT_IOC_PERIOD resets period_left to
+0), the second iteration passes throttle =3D 1 into __perf_event_overflow()
+and throttles the group synchronously:
+
+hrtimer_start_range_ns()
+  lock_hrtimer_base()            (holds base->cpu_base->lock)
+  trace_hrtimer_start()
+    perf_tp_event()
+      ...
+        perf_event_throttle_group()
+          perf_event_throttle()
+            cpu_clock_event_stop()
+              perf_swevent_cancel_hrtimer()
+                hrtimer_try_to_cancel()
+                  lock_hrtimer_base()  <-- deadlock
+
+Because hrtimer_try_to_cancel() now runs even when hwc->interrupts =3D=3D
+MAX_INTERRUPTS, it re-enters lock_hrtimer_base() on the same CPU and
+immediately hard-locks the CPU on any architecture, even without hardware
+PMUs or NMIs.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219050608.8837=
+5-1-xy@heapracer.io?part=3D1
