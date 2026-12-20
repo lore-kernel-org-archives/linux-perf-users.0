@@ -1,44 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797734808;
-	b=MXQyzZTRHbEWEF/8O9jT/Ov/kpA4g1CXplfdqPVMgu+l1eax6W1GfhUd0P1XVr3SCA/s
-	 TPDgbll8QFmDj+wGgeVIMy2UL7UZLWaQx7a6l3/0TFSx9vl3ENBcQTN63P3pfCkun2AK/
-	 SSTiTAr6KVO43viMNR6aSD4CQ59Hbmq8Z2csmubGFEJ+IM5Ktgme1gi97l0k2Z+oTlph+
-	 KAffn7TMRMMZy7GDBZJOPOOi2Xqp4RJFQbSaPkCTI7suKqqafZ6sSjnsQkzo3BTJtchDb
-	 CtrkGw8WlqbaCbhZAZGJYSMZ8Y1JUAqIhrv7EFje4Fne93KHrBl+wlK8/rQ/x4Tt2nw==
+	t=1797734810;
+	b=joggNgujt91ooKhU8UzAhitMpDiorFTgdO0XzNU6oK6hyjs8B3dibFZVBElrVAYVetj1
+	 cZhDaOuvZZODKbbYhVpQh5nfQTQJiqYjgkpN8zykCsSLx9KMwAMpf45LqUJ04omiqD6px
+	 D9Q9nu0kBFAp/MUq3IK3oetcgnM3BYUoNzW0ZwaqLtxqzAEdA/BEaXP96pNDJMjKhCQm9
+	 z0WTgAHn+qw+Kmg6lpCdaE4wazXxIP0lL6scsOximeIFg6C3tIdHUhSLjhTZ7HfGRtdjc
+	 CZV7j3Frsz6NemruUgx/6EPXIL0b54WG+ehjPBuduqyT0bDwZ8Oz2f8DgUztuNx3Y7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797734808;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797734810;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=pH/rT7GeIxFT6SB5DWRMO8RG2G3ZDjYHQ0SmdAHmhPw=;
-	b=SnmiGqSmF3ydq51sOvC/QNVjt9gW6ogFEcNUe5nOXPyh+Kd8SAy5u0fbPximlUd6M73T
-	 eD5qUmqYCkHfD0ro3KP5cVjjbjLW1XRKTvT6JRWfKaMq/CthLbwrtY+FBZuLxPT/BWv2B
-	 Z6jdxqKUWLAgP9xKU4Y8kfJrf+VHJBWwDq7ptQW0x5zi+bnPn4xlhC7xaeJ+qXLWG/p8s
-	 qD+AugjYjxoCZ9qb/bR5tPTfD8yPddH2shGmAsSXQ9NYB5tP01Y+OdEZBgfdOjeaDEnHw
-	 JbaFJPyNIgfXxBt3L+uRNrdSBzuC68TwkSdTu/cC5JBk4ortGGD8dXlWcS3qsc8SZEw==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=aYA0eNcFCjumIu6mRibaNfyfRceXh4RbHnTX4ReumoI=;
+	b=TVf8PlgSefv5+YIa3MrRNy9qTEPr/ahDK7KFKkmtknQYVmGXcypwDiDT47iAcCWE0kMa
+	 ysRTQiiMxzOGodhvOn0MBH8f6V7vRV2cI9WV+ZigvgpNGv07EAWDJqbjEUSFOGa8CVTsT
+	 o1BkzLYNnw/dDrCAtZSBr3I77/7o2o8Lio3IZ2JlxuKPFi/xSJjix5zDZgMUTpDOzIM3B
+	 +Vum+rgMLNwvg+boQB0wkJLATYsJETC/F26AXf1dqFPyh/LqXmlNyvFIOFmZ7IwSNiss5
+	 RQcGesXPxLbLA+Yn0s8itlkTZoyqYb9aytu8syZ0VzYw32LeGBuJ2Eq/tDV6/HX2Qww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kD9ijvhV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvmrpmBO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DAA0606A338;
-	Sun, 20 Dec 2026 02:46:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91479606A337;
+	Sun, 20 Dec 2026 02:46:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kD9ijvhV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA3961F000D9;
-	Sun, 20 Dec 2026 02:46:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvmrpmBO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CC6A1F000DE;
+	Sun, 20 Dec 2026 02:46:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797734807;
-	bh=pH/rT7GeIxFT6SB5DWRMO8RG2G3ZDjYHQ0SmdAHmhPw=;
+	s=k20260515; t=1797734810;
+	bh=aYA0eNcFCjumIu6mRibaNfyfRceXh4RbHnTX4ReumoI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kD9ijvhVHJPtl8Y/KqtZKDVSQjhYhsK8H9Q5gHW3gSJneu3Qqr7wio/u9E8elITbJ
-	 gm04yiz0Q5chsgWNklH0ayO7i9YWZy40EXeo+YAyNyU0b1/qlmvCjfmoUgdBT32ozn
-	 GhIIMkKujECC/LP7YFPswvTQK5Rf7xHkqS0OABxS2eX2cecPnovAwNRZRB9ghlNV5P
-	 El+x3i01wFVjDsIm23INqLLiEwAXNhf9czoEnc97EcW+rpfTeiT3JBPjKEtZi7cpd7
-	 zjLBwMwsG6Fm8/YBI0K1kNvYIYIWQ+ohYYVMXB65JBefDWgYdJR3JOj1SP4y/cwXJ+
-	 uTonK0OtsQfTw==
+	b=VvmrpmBOlNHUFa8Gr5Lh3JK4p7T3C2+Xn3t1vuvCPlwyLImHj8VVCP1WJ7h3SQBP5
+	 yKEQm1QlW67jZ7u2vZUO/uoSHjRejtQJpom2gxH8akvacce/f4Umwcg2iHg4Qsl9ka
+	 O0LdnEDZEjtScYPkBvduCOLwksXy6pbv+GarGUtXYkE/UYSOkRKkZcO2wye/GvyEwB
+	 ZUIghulnADNfcw335WJwoZ11+n/VJiha4C4F7XPu2J3J8ibwsplwuGtBTlM9VN5FQJ
+	 jd9pWGKRK5eCO9CRCK1uQwdKr7ZXompF5afZDtsBlEBZfvUfnlDnk+1AhvnQ1G69xw
+	 p6LczFrYC6/xg==
 From: Sasha Levin <sashal@kernel.org>
 To: Nathan Chancellor <nathan@kernel.org>,
 	Nicolas Schier <nsc@kernel.org>,
@@ -61,9 +62,9 @@ Cc: Sasha Levin <sashal@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
 	Thorsten Leemhuis <linux@leemhuis.info>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 2/9] selftests: lib.mk: Do not print the build steps with make -s
-Date: Sat, 19 Dec 2026 21:46:33 -0500
-Message-ID: <20261220024640.1480089-3-sashal@kernel.org>
+Subject: [PATCH v5 3/9] kbuild: factor the userspace ABI flags out into KBUILD_USERABI
+Date: Sat, 19 Dec 2026 21:46:34 -0500
+Message-ID: <20261220024640.1480089-4-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261220024640.1480089-1-sashal@kernel.org>
 References: <20261220024640.1480089-1-sashal@kernel.org>
@@ -76,37 +77,59 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lib.mk prints a line for each program it builds, also when make runs
-with -s:
+KBUILD_USERCFLAGS and KBUILD_USERLDFLAGS pick up the flags that select
+the target ABI for userspace programs: --target= under clang, -m32/-m64,
+or CONFIG_ARCH_USERFLAGS. Collect those in KBUILD_USERABI and export it,
+so programs built outside of kbuild's userprogs can be compiled for the
+same ABI without also inheriting kbuild's warning and language flags.
 
-  $ make -s -C tools/testing/selftests/acct
-    CC       acct_syscall
-    CC       taskstats_fill_stats_tgid
-    CC       cgroupstats
-
-Leave msg empty with -s, so that only warnings and errors are printed.
+No functional change: KBUILD_USERCFLAGS and KBUILD_USERLDFLAGS keep the
+same value.
 
 Signed-off-by: Sasha Levin <sashal@kernel.org>
+Reviewed-by: Thomas Weißschuh <linux@weissschuh.net>
 ---
- tools/testing/selftests/lib.mk | 2 ++
- 1 file changed, 2 insertions(+)
+ Makefile | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/tools/testing/selftests/lib.mk b/tools/testing/selftests/lib.mk
-index ddcd0b65dfb0b..1c71bc25f2347 100644
---- a/tools/testing/selftests/lib.mk
-+++ b/tools/testing/selftests/lib.mk
-@@ -70,7 +70,9 @@ Q =
- msg =
+diff --git a/Makefile b/Makefile
+index f12dc7a087f59..3b274340fa011 100644
+--- a/Makefile
++++ b/Makefile
+@@ -657,7 +657,7 @@ export CPP AR NM STRIP OBJCOPY OBJDUMP READELF PAHOLE RESOLVE_BTFIDS LEX YACC AW
+ export PERL PYTHON3 CHECK CHECKFLAGS MAKE UTS_MACHINE HOSTCXX
+ export KGZIP KPGZIP KBZIP2 KLZOP LZMA LZ4 XZ ZSTD TAR
+ export KBUILD_HOSTCXXFLAGS KBUILD_HOSTLDFLAGS KBUILD_HOSTLDLIBS KBUILD_PROCMACROLDFLAGS LDFLAGS_MODULE
+-export KBUILD_USERCFLAGS KBUILD_USERLDFLAGS
++export KBUILD_USERCFLAGS KBUILD_USERLDFLAGS KBUILD_USERABI
+ 
+ export KBUILD_CPPFLAGS NOSTDINC_FLAGS LINUXINCLUDE OBJCOPYFLAGS KBUILD_LDFLAGS
+ export KBUILD_CFLAGS CFLAGS_KERNEL CFLAGS_MODULE
+@@ -1262,15 +1262,17 @@ endif
+ USERFLAGS_FROM_KERNEL := --target=%
+ 
+ ifdef CONFIG_ARCH_USERFLAGS
+-KBUILD_USERCFLAGS += $(CONFIG_ARCH_USERFLAGS)
+-KBUILD_USERLDFLAGS += $(CONFIG_ARCH_USERFLAGS)
++KBUILD_USERABI := $(CONFIG_ARCH_USERFLAGS)
  else
- Q = @
-+ifeq ($(findstring s,$(firstword -$(MAKEFLAGS))),)
- msg = @printf '  %-8s%s %s%s\n' "$(1)" "$(if $(2), [$(2)])" "$(notdir $(3))" "$(if $(4), $(4))";
-+endif
- MAKEFLAGS += --no-print-directory
++KBUILD_USERABI :=
+ # If not overridden also inherit the bit size
+ USERFLAGS_FROM_KERNEL += -m32 -m64
  endif
  
+-KBUILD_USERCFLAGS  += $(filter $(USERFLAGS_FROM_KERNEL), $(KBUILD_CPPFLAGS) $(KBUILD_CFLAGS))
+-KBUILD_USERLDFLAGS += $(filter $(USERFLAGS_FROM_KERNEL), $(KBUILD_CPPFLAGS) $(KBUILD_CFLAGS))
++KBUILD_USERABI += $(filter $(USERFLAGS_FROM_KERNEL), $(KBUILD_CPPFLAGS) $(KBUILD_CFLAGS))
++
++KBUILD_USERCFLAGS  += $(KBUILD_USERABI)
++KBUILD_USERLDFLAGS += $(KBUILD_USERABI)
+ 
+ # userspace programs are linked via the compiler, use the correct linker
+ ifdef CONFIG_CC_IS_CLANG
 -- 
 2.53.0
 
