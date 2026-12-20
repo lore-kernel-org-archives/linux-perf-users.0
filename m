@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797738045;
-	b=bxcUYl6rN3j3vEJ07Fv/Xr1O4XC1h+NdiPQPbqQe28ZaJX0uTOefvcXfWIONTatOTFYw
-	 Dg3F7QPCLDPL42+ZzagGCEDY8W4gjmtj+aWXdGAVQCizHmpCmzdQEGHMDNsnB30YlbcYa
-	 YIgme204aXzD0PjfJSVoUv1CUbMNSnM7qyHkhpKxrP/BSFzBN0UgcAp3l6IXGFtJAWSAj
-	 +0KPi24qCDQV8yWs09NGBXD3oCdYNUNTJntY0GIMrdfXzmVebn5GPIONc1cePlKfwY92g
-	 8xisnquXTFeZvXK/2KdOP3wjmD1XuzrLVaNnOJI69sXxbfHnZ5Pig0WhbaBHSZWwOow==
+	b=Kal7vsJOU6erPe2nKBvKWJOgWmnCdkynvt78hisvWvXIrjxNC7Uzp6MPvh+R+fNX2vT2
+	 rEUkIivdsy3zFg1YBDOjpcbgH5KiCsGhcOpLjVYkOjJ0s2lgmR6UGsHG+G8bdQAtdcSK0
+	 9DJwvRHzF+zrUzCH+vz0OlyOH8lShysfTYJ/W5DsElDmxd7AYXeYK0vSatrvdZ2rV0aeu
+	 axOCR9PSx6xdT0dNBCbzgHf1Zwid81hAP/LqCJ546DOC3NFjXf0f8wLbEur7jTY5rQdaC
+	 NkzSFsuaTaw4JxR9+hgzBnh41Mv3Tf6ogJzlGRecyeBaghi8pS2O5IBnXTuPaAq3Btg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797738045;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xLXFFGTD1gkRMINesuWbWOhVTp8n216cFuRVOOL9Weg=;
-	b=Z1EZK0zHDL1wAQM2m7023Q0pIGGIZ4BYtWfM6kzzaweWSonDJTlfNDtdRvZQtU+d8hhb
-	 9naL+uje6l6PnJFyE6pHP2D8UWsjnyiKr1jYzMkaeI9hswqlPBNPcUm3SnDujsSyMtnQS
-	 gUeQ+tTzSSKV78jrkUYzKufSN/qKe07rYEXiSwjS5J9zgz32NXpvy2A62hYFJt9+7jc+5
-	 vnJ82qOVZr2Lqts68BvnNf1VLHPucEq2Ez8STZscVCmiKsAhjAcOMicMDWyusuXKmYdF3
-	 keOqeaDqq7I9BxrVDSPYMXgComSidVi40MoWQGFGzC8KKeu2TaEo6p0ULy2LDdoEr8g==
+	bh=cnaPX8oXRRN2JNxqAmmkk1KkOvavquHCRUcvgWytSiQ=;
+	b=1ObYICDE53vu+IiKp01ry9HcXRkkppGLKdmbLxiB0o5Gzgkvxde7SSWTvV96Zn6Vq/qM
+	 oGqq0RWfhNHN2PfA2pFqLXvgbArhACB6PTJqD4jOzp7tIqMDHu0KSuM2gdbUcGMfSNT97
+	 hrteZj5kmY3ggtLk0Lho7GdcVMo1A6tZMF/Vv0+1wWy6AMevMB8GC8vJeuHhpEK8lq4yi
+	 JuyeJGnVfoRzzV49yTSlbHLVdTo8wDmydxweFOLKwNZSxmIvXa0Z1baleFV6w4uMSdyqy
+	 ZNxbckIa1aDiaGYiujVqNsMWIvb01V+L8eMAP0IbK6nlTCTgSi+GiDqSbTv+v9/iHWA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hwAj2GOj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bW+1moUU;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7455A606A688;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A29DD606A68F;
 	Sun, 20 Dec 2026 03:40:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hwAj2GOj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bW+1moUU
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797738045;
-	b=bWpQXloduM+i6IjKL71OIXD73mC5uP9f8pi0UhJLw+T9PvUGu+ZKzbeZKmXYBOkEFLa6
-	 Hzh0VKvIupbmo90R3EpBzhNPwjNgPbY7kuRYQEZhGhrSTcTkryjNXjoLQk58sfeiXdO9X
-	 DSRfval0WntmTWO6xbeY7ncpSizbEku0gFjt7ctGrRFld6s0cP8f83oPAHNV4W/Cdaizz
-	 TTg4swYU4JpaLbBZVQMsStlPtALBsuWFB5lror8ZdCP5NUVJb9fcyRRKSGvqrxCcp/rXs
-	 T5GFcaz4lHgbc6fo7PGsKrDKPmDd5pdc0ZOy+Bk9ldFRoqThvaLrIys/rgtNuoOQkmA==
+	b=ZOivjRohC88dCjOiQ0roc2Tzf9Duzeaz66uXQ4GfHJoa3priu2Z5SpUiS7qmEkiIbott
+	 vQrexNz52LV9smSdvXLQ/9x0Pg1+gVp+7U4QEkPDGWF0BuPZix3BhuXq+kvMx+pdkUrhc
+	 7M/I3F+THVtVqSBiUPjbk/LlZZQ+sn91T3jQFRFZqhwDcDnZg9/cnAzT0LDm9xNN98YSm
+	 +yKt4Zg5+exodvpDlBPW9MM4hBPiriDv72GvF+ZOZpOvnfKVjj3ASwzmhrzH/HUdld9Sc
+	 kzB4ahhiSvSpdMNBy8LEcbvLXY2I9poLCyhJWppEYykdD4byyWiS08SNWzxesrPJhng==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797738045;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xLXFFGTD1gkRMINesuWbWOhVTp8n216cFuRVOOL9Weg=;
-	b=PDHD2QGhlQ39U925MNpbwELQn/33OmuJYMwOD/M+ks66dF0YVYhF2VLsE6uWX8vIuix8
-	 73G3Rd3yTBl/Mp4OIs3/+TDOakL8CU69SImePcGPf+/eIDr5RhO2MNTKPlVRGe8eaFC8S
-	 hz8W/6kY0tETCmR4ru+VnBNw1VqLdIMySkgpvC/odLY6jzuwKFDOi1ZZgLxtgpj1MAfZK
-	 n/9WPIyGAzmRtPC2lREzMVaB1HtJG+yfK9aqKdqF76k3pJC9XVxxCt64g0tcYXYhqO0f/
-	 ryL1DJmObmwZeGlkcGwhf6PLenzPV2ZpFK4a4G93VFWXJPf0/+2qEcBYXzM+K2TyoEg==
+	bh=cnaPX8oXRRN2JNxqAmmkk1KkOvavquHCRUcvgWytSiQ=;
+	b=uNyG+isY56O0tQYPNTjjIz0u2tyA7ucDtaXG8kVuk717BrVoY4uMIgwXI4sanuWZH/+d
+	 G1Gv6y8Ie1SGfzL855Uwu+O4VOC2Iuu2cTdUFmPSukuTXQLmcu68W9+95oMTtj0/Ojkjy
+	 aeSd8rE76NBOaO7gJnUAiTvBzmk7xJ4n0Qe1QDK5PzxKqDIq83Ggq8h5LiKTiacSgrGvl
+	 hZ0dnxvCO4fvJCfYmwZTJvOMJbN8KOftZOHmgBCi/4zQQz5l6FLBTWmK7b3LuIcKJaa57
+	 EvrV1wwYBRt85DZwOO3mVABFiHorlO0IrK8QkB0kb/yImRqxJ2Sgn1h0Jazf2HB4rKg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 571AA1F000DB;
-	Sun, 20 Dec 2026 03:40:43 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4CE261F000D9;
+	Sun, 20 Dec 2026 03:40:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797738045;
-	bh=xLXFFGTD1gkRMINesuWbWOhVTp8n216cFuRVOOL9Weg=;
+	bh=cnaPX8oXRRN2JNxqAmmkk1KkOvavquHCRUcvgWytSiQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hwAj2GOjhzPHRzTTl4Bj2CNg7qtcNl5vQMoZRzgdhFXdZNirnh0A7sYm190nHt0E5
-	 rOoEsU2/oBFCo+3bWAnEELlHikP4vYb98CBLylFoKTU/LhVeeNO/aJz7AAFfnfWfjF
-	 fKS+hNWKKuy270aosp+bjXxTiiyXM5sBf481adxxjbgZAvhpv6EYg+wHpYDE6I9lTh
-	 MDQtm9kPTzzgXhQYLW+AE4KiNB8mWKqGr2LY5/VZSGzG+Otf5+rAK8IjSijsTqmzl5
-	 nrO7ve7XWIc0zOuOSKwIT4Om2Mzizq3aazaoD2MS8h86/V9hMIIiv+KVlpwb6ugj1X
-	 lRLXziLok4KfA==
+	b=bW+1moUUL5hmJfP5gejq2XYvSUnz+Is8IfH9Yq1flOqg1ScEsZYPb4RkB4yg52ML6
+	 bhvKVjjruxiMzThQg7Yz8Ak/yy9LrvF9b5bIepgeJPB8Chi2ptf7rP4lAPIFgUE6r8
+	 Q9jVo1j9jcMMs2jNCsaz1Dpar6CQEc3ae1X3S37Ur+0r+PC7FCJ+LHZJ6re4cC7/rZ
+	 7YK5a/zQ3S4M56KJuwawGdtY1GRiLV862EwJZVHEiMPk+cUqwxwSI4MGOy8nObsFOj
+	 NTaCZiw1hof6dDO+6kAxdZrEApEgKeiKHsAFjquigAWXUXXW9rF5abT9Ru7DGPGcUq
+	 CAPjV0UZlsXgQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D9F0155ADE;
-	Sun, 20 Dec 2026 03:40:42 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 79D0B55AEA;
+	Sun, 20 Dec 2026 03:40:43 +0000 (UTC)
 From: Alireza Haghdoost via B4 Relay <devnull+haghdoost.uber.com@kernel.org>
-Date: Sat, 19 Dec 2026 19:36:11 -0800
-Subject: [PATCH 2/5] perf test: Add unit test for pprof protobuf wire
- writer
+Date: Sat, 19 Dec 2026 19:36:14 -0800
+Subject: [PATCH 5/5] perf test: Add shell test for perf data convert
+ --to-pprof
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-perf-data-pprof-v1-2-c5c33b07f64d@uber.com>
+Message-Id: <20261219-perf-data-pprof-v1-5-c5c33b07f64d@uber.com>
 References: <20261219-perf-data-pprof-v1-0-c5c33b07f64d@uber.com>
 In-Reply-To: <20261219-perf-data-pprof-v1-0-c5c33b07f64d@uber.com>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -97,21 +97,21 @@ Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
  James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Alireza Haghdoost <haghdoost@uber.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8089; i=haghdoost@uber.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4427; i=haghdoost@uber.com;
  h=from:subject:message-id;
- bh=Jv0al1mzArmbe9x2UapCLhy8dW2I3neYV0O+IcYtC6s=;
- b=owEBiQJ2/ZANAwAIAVNlBDxl2ALYAcsmYgBrJ0428oQhdMxt+/fsoPFA67SRI4DJQM+uxNmlR
- UgwJTsn+8WJAk8EAAEIADkWIQS5+sFL3gX/8PrA0S1TZQQ8ZdgC2AUCaydONhsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwwLDMACgkQU2UEPGXYAti8QQ//VjCBS/pG9CB9Wh3pqQG7ZMgV4INWxVt
- 7YMUUEFLXrYV/Y44X4NWiMcF+9zf7Ysu34Wptq7xxg/SMuHS0cwnIrhF3mo4pdXsbub2TJAjSwO
- 00BXDCeGSwoiyPqAXj61WF4HrJK47qWJJUaMLYDjZA+/u15bTkplomyLiDweRZBTdhjW3jYQgBX
- HWmpoAgXlXdD5ZYLWLIMHnt07uYNW7OUkSnGCBQ/vDxjFhu/E8md/Vf36uWwi+9VReq28sZOvSx
- QgqVfLm9VhRy/2TytEN5HyYErVrVZwJ3lq6ody73jyhrIx8AvtMEh7XjsJebTD//p/g4EdidlTN
- e8VMsHmwhEzabDHVti6x5vT7GVDCJ10w2QuO8eQ3EOwi5E7HXeMbHG+uzSBbKccYF0IE4NdKDFo
- sCGm4TYYZ61J9aRa19mq+D+sMx8IFD9z7JaQt+fMdmAw3AV2Y+GhJpX611Xv4LM2TsHkIPP70nq
- s+dtU+9oSkt8lngLXiSmoLF7vRcccfc3J1bm4bbZjZ40VEk7WV3drsEf5rVk/c8gF/SmzuqLsg5
- Y6qyGSSqZS2vcSZ0vTFW8m7OdAQQd6C6TnO7fcRueJf4r4BqdEMrirIjYWHr13ytzMxc02TDsK8
- qsYiFDrtWDTdEwah3wbqA2OzmfD+HjU+aoED2UBzjKypzs2FgH7k=
+ bh=qs6yrSN43AvSM/QUTAr7DxCF4cg04E40mT0b/MiC1yc=;
+ b=owEBiQJ2/ZANAwAIAVNlBDxl2ALYAcsmYgBrJ0435+nA2/u1251BtsMgBQBsDJji/PJoCrNy9
+ 70EYjbe/deJAk8EAAEIADkWIQS5+sFL3gX/8PrA0S1TZQQ8ZdgC2AUCaydONxsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwwLDMACgkQU2UEPGXYAtiSAQ//Yk8f6v7r00FaTolj/nnilT9F72f/Tg3
+ mxFY32Gb6uNazOpycXQqEFZ3V8v1IeA2Op90S7LSxlmBPuxyfiFvu0GG+xK2EDfXujIwdGytZvi
+ vR9g8zoKxTla5MG8UakbeIcE+S+WBFK5r0dLbjdEjvx3dlqUX81fQpnhGsr63+TELnwfqchV7id
+ ZoRdzgQfABpnTXTB3YfEI8rYG6BSXEk6o6gnq8qoo4vhjKrGOF8NZhwiImQT0M/vemOFQ0yAMxz
+ kPhinmitljPFoUB6qN9ScQrzmGbcnW5soTYzEseM+eZkO5XVF9GUSNo7dlvrLAI1B/hj939F9vO
+ jYW7/Dt+V/icya6C3lxfEdyF+JiVn3DQ3iSUSsJg8vf82QGu78f97pu94v39j/Tn1+M+YXzXSEG
+ dtRWeiVt84G1tQcYr9nnWNnNqvtm/M2/BHcIyariC+3GDhqYO5rcGVvrbpctDNjgk3GypFB4253
+ a+uQvyfDFqx3/CQB7A4AgcujitNY2VUTEwHHO4Q08dAPAGwH2Y0fBGzlPFqsnUCrSw0cKcCCrJ5
+ 7kb9UyCNww8hcscVfO0jtRJHE3h2LFy9Zgt0gdFDenG+HLlrmjOTK1z4dN9jeNhWvfXt0vDjXuU
+ IE2p/qb9VtLaeOmywSJWVbzMQ8sVsN+aelBLEIRXpl4CO+TIkz+o=
 X-Developer-Key: i=haghdoost@uber.com; a=openpgp;
  fpr=B9FAC14BDE05FFF0FAC0D12D5365043C65D802D8
 X-Endpoint-Received: by B4 Relay for haghdoost@uber.com/default with
@@ -122,278 +122,153 @@ Content-Transfer-Encoding: 7bit
 
 From: Alireza Haghdoost <haghdoost@uber.com>
 
-Add the `pprof_proto` unit test suite verifying varint encoding,
-10-byte two's-complement negative int64 encoding, proto3 scalar default
-omission, explicit string_table[0] == "" bytes (0x32 0x00), packed
-repeated uint64/int64 fields, empty and non-empty submessage framing,
-and gzip round-trip when built with zlib support.
+Add `test_perf_data_converter_pprof.sh` covering:
+- File-mode `perf data convert --to-pprof` conversion of a recorded
+  callchain workload, checking gzip validity and running `go tool pprof`
+  (`-top` and `-traces`) when `go` is available.
+- `--lazy-load-symbols` byte-for-byte parity against eager symbol
+  loading.
+- DWARF call-graph (`--call-graph dwarf`) conversion (gated on DWARF
+  unwind support) verifying multi-frame user-space stacks are preserved.
+- Pipe-mode end-to-end streaming with both explicit `-i -` and implicit
+  FIFO stdin.
+- Clean SKIP (exit 2) when perf is built without zlib support.
 
 Signed-off-by: Alireza Haghdoost <haghdoost@uber.com>
 ---
- tools/perf/tests/Build          |   1 +
- tools/perf/tests/builtin-test.c |   1 +
- tools/perf/tests/pprof-proto.c  | 216 ++++++++++++++++++++++++++++++++++++++++
- tools/perf/tests/tests.h        |   1 +
- 4 files changed, 219 insertions(+)
+ .../tests/shell/test_perf_data_converter_pprof.sh  | 124 +++++++++++++++++++++
+ 1 file changed, 124 insertions(+)
 
-diff --git a/tools/perf/tests/Build b/tools/perf/tests/Build
-index ce36ee23a5e9..976686a46832 100644
---- a/tools/perf/tests/Build
-+++ b/tools/perf/tests/Build
-@@ -77,6 +77,7 @@ perf-test-y += tool_pmu.o
- perf-test-y += subcmd-help.o
- perf-test-y += kallsyms-split.o
- perf-test-y += namespaces.o
-+perf-test-y += pprof-proto.o
- 
- ifeq ($(SRCARCH),$(filter $(SRCARCH),x86 arm arm64 powerpc riscv))
- perf-test-$(CONFIG_DWARF_UNWIND) += dwarf-unwind.o
-diff --git a/tools/perf/tests/builtin-test.c b/tools/perf/tests/builtin-test.c
-index 26e608167d9f..328114581a0b 100644
---- a/tools/perf/tests/builtin-test.c
-+++ b/tools/perf/tests/builtin-test.c
-@@ -195,6 +195,7 @@ static struct test_suite *generic_tests[] = {
- 	&suite__subcmd_help,
- 	&suite__kallsyms_split,
- 	&suite__namespaces,
-+	&suite__pprof_proto,
- 	NULL,
- };
- 
-diff --git a/tools/perf/tests/pprof-proto.c b/tools/perf/tests/pprof-proto.c
-new file mode 100644
-index 000000000000..e474c4ed808c
+diff --git a/tools/perf/tests/shell/test_perf_data_converter_pprof.sh b/tools/perf/tests/shell/test_perf_data_converter_pprof.sh
+new file mode 100755
+index 000000000000..c2762a1c6f10
 --- /dev/null
-+++ b/tools/perf/tests/pprof-proto.c
-@@ -0,0 +1,216 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <linux/kernel.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
-+#ifdef HAVE_ZLIB_SUPPORT
-+#include <zlib.h>
-+#endif
++++ b/tools/perf/tests/shell/test_perf_data_converter_pprof.sh
+@@ -0,0 +1,124 @@
++#!/bin/sh
++# SPDX-License-Identifier: GPL-2.0
++# 'perf data convert --to-pprof' command test
 +
-+#include "tests.h"
-+#include "util/pprof-proto.h"
++set -e
 +
-+static int check_bytes(const char *label, const struct pprof_buf *buf,
-+		       const u8 *expected, size_t expected_len)
++if ! perf check feature -q zlib; then
++	echo "SKIP: perf built without zlib support"
++	exit 2
++fi
++
++err=0
++perfdata=$(mktemp /tmp/__perf_test.perf.data.XXXXXX)
++result=$(mktemp /tmp/__perf_test.output.pprof.XXXXXX)
++result_lazy=$(mktemp /tmp/__perf_test.output.pprof.lazy.XXXXXX)
++
++cleanup()
 +{
-+	if (buf->err || buf->len != expected_len ||
-+	    (expected_len && memcmp(buf->data, expected, expected_len) != 0)) {
-+		pr_debug("%s: mismatch (err=%d len=%zu expected=%zu)\n",
-+			 label, buf->err, buf->len, expected_len);
-+		return TEST_FAIL;
-+	}
-+	return TEST_OK;
++	rm -f "${perfdata}" "${result}" "${result_lazy}"
++	trap - EXIT TERM INT
++}
++trap cleanup EXIT TERM INT
++
++validate_pprof()
++{
++	file="$1"
++	label="$2"
++
++	if ! gzip -t "$file" 2>/dev/null; then
++		echo "$label: invalid gzip stream [FAILED]"
++		err=1
++		return
++	fi
++
++	raw_size=$(gzip -dc "$file" | wc -c)
++	if [ "$raw_size" -le 0 ]; then
++		echo "$label: empty decompressed payload [FAILED]"
++		err=1
++		return
++	fi
++
++	if command -v go >/dev/null 2>&1; then
++		if ! go tool pprof -top "$file" >/dev/null 2>&1; then
++			echo "$label: go tool pprof -top failed [FAILED]"
++			err=1
++			return
++		fi
++		if ! go tool pprof -traces "$file" >/dev/null 2>&1; then
++			echo "$label: go tool pprof -traces failed [FAILED]"
++			err=1
++			return
++		fi
++	fi
++
++	echo "$label [SUCCESS]"
 +}
 +
-+static int test__varint_and_scalars(struct test_suite *test __maybe_unused,
-+				    int subtest __maybe_unused)
++test_pprof_convert()
 +{
-+	struct pprof_buf buf;
-+	static const u8 exp_varints[] = {
-+		0x00, 0x01, 0x7f, 0x80, 0x01, 0xac, 0x02,
-+		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x01,
-+	};
-+	static const u8 exp_neg1[] = {
-+		0x08,
-+		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x01,
-+	};
-+	static const u8 exp_bool[] = { 0x38, 0x01 };
-+	int ret;
-+
-+	pprof_buf__init(&buf);
-+
-+	pprof_buf__write_varint(&buf, 0);
-+	pprof_buf__write_varint(&buf, 1);
-+	pprof_buf__write_varint(&buf, 127);
-+	pprof_buf__write_varint(&buf, 128);
-+	pprof_buf__write_varint(&buf, 300);
-+	pprof_buf__write_varint(&buf, UINT64_MAX);
-+	ret = check_bytes("varints", &buf, exp_varints, sizeof(exp_varints));
-+	if (ret != TEST_OK)
-+		goto out;
-+
-+	pprof_buf__reset(&buf);
-+	pprof_buf__write_int64(&buf, 1, -1);
-+	ret = check_bytes("neg_int64", &buf, exp_neg1, sizeof(exp_neg1));
-+	if (ret != TEST_OK)
-+		goto out;
-+
-+	pprof_buf__reset(&buf);
-+	pprof_buf__write_uint64(&buf, 1, 0);
-+	pprof_buf__write_int64(&buf, 2, 0);
-+	ret = check_bytes("defaults_omitted", &buf, NULL, 0);
-+	if (ret != TEST_OK)
-+		goto out;
-+
-+	pprof_buf__reset(&buf);
-+	pprof_buf__write_uint64(&buf, 7, 1);
-+	ret = check_bytes("bool_true", &buf, exp_bool, sizeof(exp_bool));
-+
-+out:
-+	pprof_buf__exit(&buf);
-+	return ret;
++	perf record -o "$perfdata" -F 99 -g -- perf test -w noploop
++	perf data convert --to-pprof "$result" --force -i "$perfdata"
++	validate_pprof "$result" "pprof file conversion"
 +}
 +
-+static int test__string_table_and_packed(struct test_suite *test __maybe_unused,
-+					 int subtest __maybe_unused)
++test_pprof_lazy_parity()
 +{
-+	struct pprof_buf buf;
-+	static const u8 exp_strings[] = {
-+		0x32, 0x00,
-+		0x32, 0x07, 's', 'a', 'm', 'p', 'l', 'e', 's',
-+	};
-+	static const u64 uvals[] = { 1, 150, 3 };
-+	static const u8 exp_packed_u64[] = {
-+		0x0a, 0x04, 0x01, 0x96, 0x01, 0x03,
-+	};
-+	static const s64 svals[] = { 42, -1 };
-+	static const u8 exp_packed_s64[] = {
-+		0x12, 0x0b, 0x2a,
-+		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x01,
-+	};
-+	int ret;
++	perf data convert --to-pprof "$result_lazy" --lazy-load-symbols \
++		--force -i "$perfdata"
++	validate_pprof "$result_lazy" "pprof --lazy-load-symbols conversion"
 +
-+	pprof_buf__init(&buf);
-+
-+	pprof_buf__write_string(&buf, 6, "");
-+	pprof_buf__write_string(&buf, 6, "samples");
-+	ret = check_bytes("string_table", &buf, exp_strings, sizeof(exp_strings));
-+	if (ret != TEST_OK)
-+		goto out;
-+
-+	pprof_buf__reset(&buf);
-+	pprof_buf__write_packed_uint64(&buf, 1, uvals, ARRAY_SIZE(uvals));
-+	ret = check_bytes("packed_u64", &buf,
-+			  exp_packed_u64, sizeof(exp_packed_u64));
-+	if (ret != TEST_OK)
-+		goto out;
-+
-+	pprof_buf__reset(&buf);
-+	pprof_buf__write_packed_uint64(&buf, 2, (const u64 *)svals,
-+				       ARRAY_SIZE(svals));
-+	ret = check_bytes("packed_s64", &buf,
-+			  exp_packed_s64, sizeof(exp_packed_s64));
-+	if (ret != TEST_OK)
-+		goto out;
-+
-+	pprof_buf__reset(&buf);
-+	pprof_buf__write_packed_uint64(&buf, 1, uvals, 0);
-+	ret = check_bytes("packed_empty", &buf, NULL, 0);
-+
-+out:
-+	pprof_buf__exit(&buf);
-+	return ret;
++	if ! cmp -s "$result" "$result_lazy"; then
++		echo "pprof eager vs --lazy-load-symbols mismatch [FAILED]"
++		err=1
++		return
++	fi
++	echo "pprof eager vs --lazy-load-symbols parity [SUCCESS]"
 +}
 +
-+static int test__submsg_and_gzip(struct test_suite *test __maybe_unused,
-+				 int subtest __maybe_unused)
++test_pprof_dwarf()
 +{
-+	struct pprof_buf outer, sub;
-+	static const u8 exp_empty[] = { 0x0a, 0x00 };
-+	static const u8 exp_submsg[] = { 0x0a, 0x04, 0x08, 0x01, 0x10, 0x02 };
-+	int ret;
++	if ! perf check feature -q libdw-dwarf-unwind &&
++	   ! perf check feature -q libunwind; then
++		echo "pprof DWARF call-graph skipped (no DWARF unwind support)"
++		return
++	fi
++	if ! perf record -o "$perfdata" -F 99 --call-graph dwarf -- \
++	     perf test -w noploop >/dev/null 2>&1; then
++		echo "pprof DWARF call-graph skipped (record unsupported)"
++		return
++	fi
++	perf data convert --to-pprof "$result" --force -i "$perfdata"
++	validate_pprof "$result" "pprof DWARF call-graph conversion"
 +
-+	pprof_buf__init(&outer);
-+	pprof_buf__init(&sub);
-+
-+	pprof_buf__write_submsg(&outer, 1, &sub);
-+	ret = check_bytes("empty_submsg", &outer, exp_empty, sizeof(exp_empty));
-+	if (ret != TEST_OK)
-+		goto out;
-+
-+	pprof_buf__reset(&outer);
-+	pprof_buf__write_int64(&sub, 1, 1);
-+	pprof_buf__write_int64(&sub, 2, 2);
-+	pprof_buf__write_submsg(&outer, 1, &sub);
-+	ret = check_bytes("submsg", &outer, exp_submsg, sizeof(exp_submsg));
-+	if (ret != TEST_OK)
-+		goto out;
-+
-+#ifdef HAVE_ZLIB_SUPPORT
-+	{
-+		char path[] = "/tmp/__perf_test_pprof_proto.XXXXXX";
-+		struct pprof_gz_writer w;
-+		u8 magic[2] = {}, decoded[sizeof(exp_submsg) + 4] = {};
-+		FILE *fp;
-+		gzFile gz;
-+		int fd, n;
-+
-+		fd = mkstemp(path);
-+		if (fd < 0) {
-+			ret = TEST_FAIL;
-+			goto out;
-+		}
-+		close(fd);
-+
-+		if (pprof_gz_open(&w, path, true) < 0 ||
-+		    pprof_gz_write_buf(&w, &outer) < 0 ||
-+		    pprof_gz_close(&w) < 0) {
-+			pprof_gz_close(&w);
-+			unlink(path);
-+			ret = TEST_FAIL;
-+			goto out;
-+		}
-+
-+		fp = fopen(path, "rb");
-+		n = fp ? (int)fread(magic, 1, 2, fp) : 0;
-+		if (fp)
-+			fclose(fp);
-+
-+		gz = gzopen(path, "rb");
-+		if (n != 2 || magic[0] != 0x1f || magic[1] != 0x8b || !gz) {
-+			if (gz)
-+				gzclose(gz);
-+			unlink(path);
-+			ret = TEST_FAIL;
-+			goto out;
-+		}
-+
-+		n = gzread(gz, decoded, sizeof(decoded));
-+		gzclose(gz);
-+		unlink(path);
-+
-+		if (n != (int)sizeof(exp_submsg) ||
-+		    memcmp(decoded, exp_submsg, sizeof(exp_submsg)) != 0)
-+			ret = TEST_FAIL;
-+	}
-+#endif
-+
-+out:
-+	pprof_buf__exit(&sub);
-+	pprof_buf__exit(&outer);
-+	return ret;
++	if command -v go >/dev/null 2>&1; then
++		# Verify DWARF unwinding produced multi-frame stacks (>1 frame).
++		if ! go tool pprof -traces "$result" | awk '
++			/^---/ { if (n > 1) ok = 1; n = 0; next }
++			/^[[:space:]]+/ { n++ }
++			END { exit !(ok || n > 1) }'; then
++			echo "pprof DWARF call-graph: expected multi-frame stacks [FAILED]"
++			err=1
++			return
++		fi
++	fi
++	echo "pprof DWARF call-graph multi-frame check [SUCCESS]"
 +}
 +
-+static struct test_case tests__pprof_proto[] = {
-+	TEST_CASE("varints and proto3 scalar defaults", varint_and_scalars),
-+	TEST_CASE("string_table and packed repeated fields",
-+		  string_table_and_packed),
-+	TEST_CASE("submessage framing and gzip round-trip", submsg_and_gzip),
-+	{	.name = NULL, }
-+};
++test_pprof_pipe()
++{
++	perf record -o - -F 99 -g -- perf test -w noploop | \
++		perf data convert --to-pprof - -i - > "$result"
++	validate_pprof "$result" "pprof pipe conversion"
 +
-+struct test_suite suite__pprof_proto = {
-+	.desc = "pprof protobuf wire encoder",
-+	.test_cases = tests__pprof_proto,
-+};
-diff --git a/tools/perf/tests/tests.h b/tools/perf/tests/tests.h
-index 1cef7de18183..4516f9349523 100644
---- a/tools/perf/tests/tests.h
-+++ b/tools/perf/tests/tests.h
-@@ -208,6 +208,7 @@ DECLARE_SUITE(uncore_event_sorting);
- DECLARE_SUITE(subcmd_help);
- DECLARE_SUITE(kallsyms_split);
- DECLARE_SUITE(namespaces);
-+DECLARE_SUITE(pprof_proto);
- 
- /*
-  * PowerPC and S390 do not support creation of instruction breakpoints using the
++	perf record -o - -F 99 -g -- perf test -w noploop | \
++		perf data convert --to-pprof "$result" --force
++	validate_pprof "$result" "pprof pipe conversion (implicit stdin)"
++}
++
++test_pprof_convert
++test_pprof_lazy_parity
++test_pprof_dwarf
++test_pprof_pipe
++
++exit ${err}
 
 -- 
 Git-157)
