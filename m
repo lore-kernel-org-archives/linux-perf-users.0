@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797734822;
-	b=uNSzZTK19qjZLhcVMuUZptvliNR3PJ5itR8Ox8l9a1tPkODqAGP+NfZhFBG3ES4ue2Cx
-	 4jSdAmSe2qEEhiefyMBSyB8GJyPBC/DmpRBDFZHZzrjv/rwxJM2NUyfpToq6NNvXY22Dk
-	 X7CDa5YCzQXPsf7u0ccKPxWdTMnX3gHeJI2ea593q2VdsjYtU2DHF/UXq+Nguc6eIr/sG
-	 zKshUKJslgA518G06R08UdMjJ+i+Btr/7kYIzuUDuS9SxiG5OqGiRcVDEMhVDib6d3fGo
-	 UalBwFo6sfvMdIg7BOfSMREK2MjNLOs6SwcVwXSzorbFi7r1MqJGsrYxYaFlShHOyxA==
+	t=1797734824;
+	b=oPhkw+zfYMGVdDb8cqmYKgqafVS8P9ciLLxPDTTkgG2PbkHGZ1nZfKX7J0GLLBqnnAIh
+	 TAy7FeHr4Vx4anWbHqW31x1VrMlhPdFLdqAnGDAPUMLILjB+Vo62oQwo0aFXpnERZC5hn
+	 qiOf/zi25iCy7ETof1TjDGkdqEKs0GUOk7ze/VvQhcLPNubzYVOqSd8AM+E4V0r9bgGFO
+	 /9fYvVK9VFN2+tnKUeG5IDiUxWyI4tFOg/sodiqIP6pVjNVWMFmMMrti8OLocW5wCh1ey
+	 Innb1jtyhMwYkmWrqqDb0NCru9LF59MBGzNBqaNssQ3fb3r9sAED+dqLXQbg/+Nd4BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797734822;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797734824;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=bOFxAEH+ZFyMZuI7EGvq5j1GO9KqNo7OLMLpxBG7sEg=;
-	b=yQuZoFz09fgc6d2THObH+tnm82w03O4DL5ju38r5IGWTFq+0yURNYSa5KJ+ZzVOkOwXK
-	 7aFHDRO6jb3TlQgHJW/j0JBisyajNAj1Q7ih8pvihqDai0lgnUzSVOzLKGSYXkCe50FNO
-	 a9iQQCamjUz3HPftlyo3cxvBOAn5Ii78p6k3tfOqErhJ4CwkS4Jy8iXbsl9mjlONTspNZ
-	 9xAAK6ffwZFsad7jSIEhzT1Z+ZUpjDvj5x8lJ4Z8/7jUkOEAQi5jXCsReezG5DOSHfjob
-	 9+I5AriHFEr7YSrXfVHTRW+5Ax3RKlTX/xE4RbC22kfSK586z4rbknXXJiVokntB2yg==
+	bh=1jz7R042WPf+ica0gHNQWcKNWKk5w/RtIfPlYANH+l4=;
+	b=H9JytjSxr58lRvGKhl+2s5OE+qMKj7vfRwBDt28M92DGMBgXwO1Dic33VUGXoHqBO6QR
+	 CbYtzrg4cJgK68DQDbtcKMummBvjgztGOdkdJfUpa4Y2enH6+1g954yZL7l0922MXSKhg
+	 JZlQ141O2NkN6f/2mL2HHoPKo4W1ZzmGga5AGVo2h5LDTWCPL874fCMhTQkOMxKbSsPsW
+	 sdK1FbPMTsDrCYW/BCHnzpu/f0EvQ/P0yasfJcXxJW1w6C0bbkgNQ70w2+rpurArvQYuN
+	 +OSHdezLz8adICxImIdJ2OZ5ksm7JYb+6/sbsm7lQ9Gaf4jjcWNfaTp7w8SKL1yT0rA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUiZaXGj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfVTFWBB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B142606A68A;
-	Sun, 20 Dec 2026 02:47:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C319E606A332;
+	Sun, 20 Dec 2026 02:47:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUiZaXGj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33E1B1F000D9;
-	Sun, 20 Dec 2026 02:46:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfVTFWBB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 705BE1F000DD;
+	Sun, 20 Dec 2026 02:47:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797734822;
-	bh=bOFxAEH+ZFyMZuI7EGvq5j1GO9KqNo7OLMLpxBG7sEg=;
+	s=k20260515; t=1797734824;
+	bh=1jz7R042WPf+ica0gHNQWcKNWKk5w/RtIfPlYANH+l4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eUiZaXGjOloNfB5qcCor2T7f5/g+qCDL2XlHgpMsi80SZUtWkFhSa3OAwKYf6k7+3
-	 l2XL6EBdpC3xdTNqvF5Zhhjv9HzMxnmYxUxZHO69BR1j/8FtxF/mbMtARCkpV/R+jP
-	 X/5dCA/6BtS/mglpe3oVKbJbmFeS9c/G71yMWlutKSYH8NgRTQ5dtkGXrXcCjs6mPC
-	 HgISFouOZzikp43zyhKRt9X9c/EeRk8Bekmi1USrUVjabeTj9yhtJGq0HJ6HEtLwOT
-	 6GArsNFHsHq8S16J/AJ3ls+tv0BoY7giIqZT2WcMgVAVj3llfllXbGzd+hmNMQHF6L
-	 1iK+qtp0fIATg==
+	b=ZfVTFWBBcR9Zi7LaInxX10iEJ7ftP33Lw+iV5ni3Pgbd6UqN1rpVHJdLUizsZ3nsK
+	 k4S00Wzz5aiCbLWNy8t2QhKVz2EUcrKDgtzTrg6/oBp7F5ndVfj7YydpvERzfMfScQ
+	 wEfWYZsDB4QjYNP1bnkYQXnTkiB85x4N3jAHl7iTCEiCULC4o9FhefDWgGc9z1tIH0
+	 joY+EV3CY7rVOEqCfAuWFdUEgREE9Nb6kFNX+EcI6VDzlrhvFOFTa7nFwMGoxL4DJU
+	 Me5fW/dZKHoUYF/zBlt4jSA2RpcllkpetCly817bV1VnN2cBDtGvjRtuFuhHYAZyf8
+	 yyrQyTE9kz1/Q==
 From: Sasha Levin <sashal@kernel.org>
 To: Nathan Chancellor <nathan@kernel.org>,
 	Nicolas Schier <nsc@kernel.org>,
@@ -61,9 +61,9 @@ Cc: Sasha Levin <sashal@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
 	Thorsten Leemhuis <linux@leemhuis.info>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 8/9] Documentation: describe building tools with the kernel
-Date: Sat, 19 Dec 2026 21:46:39 -0500
-Message-ID: <20261220024640.1480089-9-sashal@kernel.org>
+Subject: [PATCH v5 9/9] kbuild: build the tools selected in tools/Kconfig as part of "make all"
+Date: Sat, 19 Dec 2026 21:46:40 -0500
+Message-ID: <20261220024640.1480089-10-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261220024640.1480089-1-sashal@kernel.org>
 References: <20261220024640.1480089-1-sashal@kernel.org>
@@ -78,68 +78,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Mention CONFIG_TOOLS_BUILD and "make tools_build" in the submit
-checklist, ask for libc-only selftests to be added to tools/Kconfig,
-and note that USERCFLAGS and USERLDFLAGS also apply to the tools.
+With CONFIG_TOOLS_BUILD set, make "all" depend on tools_build, so the
+selected tools are built with every kernel build, and allmodconfig and
+allyesconfig builds catch changes that break them.
+
+"make vmlinux", "make modules", single target and external module
+builds are unaffected.
 
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/dev-tools/kselftest.rst      | 4 ++++
- Documentation/kbuild/kbuild.rst            | 4 +++-
- Documentation/process/submit-checklist.rst | 5 +++++
- 3 files changed, 12 insertions(+), 1 deletion(-)
+ Makefile              | 4 ++++
+ tools/Kconfig         | 7 +++++--
+ tools/Makefile.kbuild | 5 +++--
+ 3 files changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/dev-tools/kselftest.rst b/Documentation/dev-tools/kselftest.rst
-index 0772525cbc627..9dc771ee185fb 100644
---- a/Documentation/dev-tools/kselftest.rst
-+++ b/Documentation/dev-tools/kselftest.rst
-@@ -371,6 +371,10 @@ Contributing new tests (details)
+diff --git a/Makefile b/Makefile
+index 1dabc8f79d26e..9fbdcfc7adf01 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1651,6 +1651,10 @@ tools_build: headers
+ 	$(Q)$(MAKE) -f $(srctree)/tools/Makefile.kbuild; ret=$$?; \
+ 	$(MAKE) -f $(srctree)/tools/Makefile.kbuild __tools_report && exit $$ret
  
-     TARGETS += android
- 
-+ * If the test builds with only a C library, add an entry for it to the
-+   "Kernel selftests" menu in tools/Kconfig and to tools/Makefile.kbuild,
-+   so that it is built together with the kernel.
++ifdef CONFIG_TOOLS_BUILD
++all: tools_build
++endif
 +
-  * All changes should pass::
+ # ---------------------------------------------------------------------------
+ # Kernel selftest
  
-     kselftest-{all,install,clean,gen_tar}
-diff --git a/Documentation/kbuild/kbuild.rst b/Documentation/kbuild/kbuild.rst
-index e71a692a559ac..ea48a11b513e7 100644
---- a/Documentation/kbuild/kbuild.rst
-+++ b/Documentation/kbuild/kbuild.rst
-@@ -131,12 +131,14 @@ of the same name.
+diff --git a/tools/Kconfig b/tools/Kconfig
+index 4188130bbfb94..5764b2992e89a 100644
+--- a/tools/Kconfig
++++ b/tools/Kconfig
+@@ -12,9 +12,12 @@ menuconfig TOOLS_BUILD
+ 	depends on TOOLS_BUILD_ABI
+ 	depends on TOOLS_BUILD_GLIBC
+ 	help
+-	  Build the selected programs under tools/ for the target with
++	  Build the selected programs under tools/ for the target together
++	  with the kernel, as part of "make all", or alone with
+ 	  "make tools_build". Each program is built by its own build system
+-	  into tools-build/ in the object tree.
++	  into tools-build/ in the object tree. The tools then always match
++	  the kernel they were built with, and a change that breaks one of
++	  them shows up in the same build that compiles the kernel.
  
- USERCFLAGS
- ----------
--Additional options used for $(CC) when compiling userprogs.
-+Additional options used for $(CC) when compiling userprogs and the tools
-+selected in tools/Kconfig.
+ 	  This needs a compiler that can link glibc programs for the target,
+ 	  and is currently limited to x86_64 and arm64.
+diff --git a/tools/Makefile.kbuild b/tools/Makefile.kbuild
+index 14a98d21d38dc..a4988bec2e738 100644
+--- a/tools/Makefile.kbuild
++++ b/tools/Makefile.kbuild
+@@ -1,8 +1,9 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ #
+ # Builds the userspace programs selected in tools/Kconfig for the target.
+-# Invoked by "make tools_build". Each program is built by its own build
+-# system, the way it is built standalone, into $(objtree)/tools-build/.
++# Invoked by "make tools_build", which "make all" runs when CONFIG_TOOLS_BUILD
++# is set. Each program is built by its own build system, the way it is built
++# standalone, into $(objtree)/tools-build/.
  
- USERLDFLAGS
- -----------
- Additional options used for $(LD) when linking userprogs. userprogs are linked
- with CC, so $(USERLDFLAGS) should include "-Wl," prefix as applicable.
-+The tools selected in tools/Kconfig get these options in LDFLAGS.
- 
- KBUILD_KCONFIG
- --------------
-diff --git a/Documentation/process/submit-checklist.rst b/Documentation/process/submit-checklist.rst
-index beb7f94279fdb..9857b05824c2d 100644
---- a/Documentation/process/submit-checklist.rst
-+++ b/Documentation/process/submit-checklist.rst
-@@ -91,6 +91,11 @@ Build your code
-      Use ``make htmldocs`` or ``make pdfdocs`` to check the build and
-      fix any issues.
- 
-+  e) Changes to tools/ or to UAPI headers do not break the userspace tools
-+     selected by ``CONFIG_TOOLS_BUILD``. ``allmodconfig`` turns it on when
-+     the compiler can link glibc programs for the target (currently x86_64
-+     and arm64), and ``make tools_build`` builds only the tools.
-+
- 2) Builds on multiple CPU architectures by using local cross-compile tools
-    or some other build farm.
-    Note that testing against architectures of different word sizes
+ PHONY := __tools_build
+ __tools_build:
 -- 
 2.53.0
 
