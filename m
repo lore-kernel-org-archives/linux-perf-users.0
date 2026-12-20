@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797740970;
-	b=LHaRHaauNxJun/ER/zPFGciN52lrt84VjdBSvR33G+HMAC49r3UER5mKt5Gr5Ug9acGV
-	 GacS3YobjQJPsU4HapYJNabYnZXWt4YbpYFVuhDWMWuX+8Ysa1l+Jn1OqtKoyMTApfsox
-	 2AEFLsccRqJsTiGv69gslvnD9kFDDnbm1jAuOrp63A/OO0acp13EFd9zyBXQqVF3NvAo7
-	 2KjOuTD7uROy8BuhanA5p8r+2mneXHmgcWf+DTD9ZMASDpTR0xKXN30knEjDebAf7P68R
-	 zTKLecCe1eQgzTY3DICP9Uwlk2VceJoiGZ78fjdkVNX/39dAdjrkcv/faaFFHL7YNjg==
+	t=1797742212;
+	b=HxZnSwmYCXrw/mbJza0iwyRyXJUPCR4zk2REIpK6C2HUID+yhlxAJdq/n2/kmzGr1WdF
+	 J0JK3mQ3Q1imohwAlnU3otazk+ezpTrKAuRl3XSz9YrXSC7/5OKu7tuyLyUIXL9oh6kg5
+	 CXHCUCVJ8rHg/RuWnlMNm/jjYAufQuitISVyHDH3N2jfSWyvx66yQhtg7gv+6Du0nKpXn
+	 nz0AyJYo5pia3OzVyOZwCl60NXvS/d4J2HPzu2tJtRCiK9JZFnJunEopCHriyezd4mR04
+	 J41nvzuxPXwqniORGByAeFLmDHmbt0zYL/bj7DFhTJNCrWiTbgrewH/yTh+xnGN5gHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797740970;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=104zZjKOxAPR5XI8PcUBkmFcX63TuB7yYA/X2aOHCjw=;
-	b=bSEU/kvEOxwF8p2BbGX/giD0fSJzIkNZ5m2LFd442D5ppIThusG3lKG5Y7C8XB1QMJRS
-	 HnwX/JUooHrTybWwEt8YvgeSur4uMyLodlBNfY/CBRXvpbVZSHMmsd3KK2rXdhYWRXvNM
-	 SeG5W7dJqZeKpZwD+BSKrC7reLtoUWza6D+47waB+tbBEjDRUAE0eBFf/K2ngVW8iLWX1
-	 2n1/0loONSZMPASCZOJ7jKBwYltFbxPNkTacEnd7Cu1MK+upy5qqUumKD+bn37vVE25NH
-	 kyXyIwcwXkZK0wNyZYt3C68KwqpWFQ7rysf+UoqgL40q1RhO+9MHHwh2MY4dAwdKbJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797742212;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=r/ugKy/ek6LhAmA7r5AaSW+CAIDCl5DWnpKlw9NQWOQ=;
+	b=oA1j5GMrxjhJ42F/h0itfNeDvqPDup4MHNIEGpgOy2T98uDjkaZgurMnkHpGokD9ehvN
+	 7gLM0cHiERXcaHUspK0jRsX7UgZVmrS0ua6YolKKmBHtsX1yaz72LayItnwpLYiQBdz4z
+	 dp//p9OMz96Ty3ifw0pSDpSaUtPCfXn4qqSsFqFzFYVWmxNhyASGLYeVSZOR36HSZocCf
+	 YtnyDcBdFPPcgKSbAGvA7J2lqzPxO1qU6Bi3kF24Fz2oKt5FKK8yAAQ8En5PrNc66wFPK
+	 bVY/1qrc4ZVD0RPMxyqRs+RDrfTwA/uFrHXYmYT20QS/YHzqAjPAcSJgW/m5e2FkH4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=a5g0r445;
-	arc=none smtp.remote-ip=115.124.30.119
-Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgpO7vmB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2698F606A31A
-	for <linux-perf-users@vger.kernel.org>; Sun, 20 Dec 2026 04:29:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2698F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63866606A31A
+	for <linux-perf-users@vger.kernel.org>; Sun, 20 Dec 2026 04:50:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=a5g0r445
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797740966; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=104zZjKOxAPR5XI8PcUBkmFcX63TuB7yYA/X2aOHCjw=;
-	b=a5g0r4459jcXvJ7Y1WJQIJoL4xnaOYuUYX9FU8xdlfyfgKZQmIopJu8BcnZyqGk2czsJSgfOWfrzLEuwR4eDWlHqyp8lamrUwMzQDAD9DrxzUeUT0hu6QvcZP/qTLpKX1RSmaDpILq1s3phNDQfDZzj0Fa+fpaonG2sO9QEppFE=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R271e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XHi7QFe_1797740957;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XHi7QFe_1797740957 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Sun, 20 Dec 2026 12:29:25 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: will@kernel.org,
-	mark.rutland@arm.com
-Cc: bwicaksono@nvidia.com,
-	ilkka@os.amperecomputing.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v3] perf/arm_cspmu: nvidia: Preserve inherited BDF filters
-Date: Sun, 20 Dec 2026 12:29:15 +0800
-Message-ID: <20261220042915.1408220-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261220020603.2992731-1-jiangtianfeng@linux.alibaba.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgpO7vmB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B95581F000D9;
+	Sun, 20 Dec 2026 04:50:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797742211;
+	bh=r/ugKy/ek6LhAmA7r5AaSW+CAIDCl5DWnpKlw9NQWOQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hgpO7vmBJjJn8Ite5lw7mApXN0mqerIa162iK+MFIlsfXVyrWMRnqEcwBH2qjp4Qh
+	 +6BykYXTTF49/uUsqccEm60b7nB2pypM8zbdO4h1LCMHljXNyCRWkT+vkb97H3XkML
+	 o3JRMrTnNXgjXTClQeLpKPXqKxPV6tIkOhvDrqERtWyBcpHsbtkn7ENjWkzHgYCb6Q
+	 VJ5HWfGG9oW7pHjlka66IHBPg98nhMDbQgXXnG4bBgrC0A7lFd1rFq2ZqPKF1qQg4v
+	 mG0DOrN6eWdDStyTfpYziht9H1ZQ1E4pQ+BqTcSJMZJQ0CnW/rSlaLL7ytihoefPsE
+	 FP2jAh+BPyXDQ==
+Message-ID: <sashiko-outbox-280106@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] perf/arm_cspmu: nvidia: Preserve inherited BDF
+ filters
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiangtian Feng" <jiangtianfeng@linux.alibaba.com>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261220042915.1408220-1-jiangtianfeng@linux.alibaba.com>
 References: <20261220020603.2992731-1-jiangtianfeng@linux.alibaba.com>
+ <20261220042915.1408220-1-jiangtianfeng@linux.alibaba.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -65,362 +61,239 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 20 Dec 2026 04:50:09 +0000
 
-pcie_v2_pmu_event_filter() resolves an empty sibling filter through its
-group leader. When the leader is closed, perf promotes surviving siblings
-to singleton events. A later reschedule can therefore fall back to the
-default root-port filter, although the sibling was previously programmed
-with the inherited BDF.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] perf/arm_cspmu: unratelimited dev_err() reachable from
+  perf_event_open()
+- [Medium] perf/arm_cspmu: quadratic sibling walk in
+  pcie_v2_pmu_validate_sw_group()
+- [Low] perf/arm_cspmu: missing early exit in occupied counter
+  validation loops
+- [Low] perf: inconsistent struct pmu validate_group API and duplicate
+  validation
+--
 
-Resolve and cache the effective filter in event->hw.config1 when event
-initialization succeeds, after group validation and before hardware
-assignment. Zero means uninitialized; every resolved filter is nonzero,
-including the default root-port mask. Keep validation and filter callbacks
-read-only, with no dynamic state allocation.
+commit b714128061aaa828df32c1505533cc3b2953945d
+Author: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 
-Only inherit through a leader on the same PMU. For a software leader, use
-the event's own filter without reading the leader's hw state. When checking
-resident events, read each event's initialized filter rather than its group
-leader, since that leader may be a software event.
+perf/arm_cspmu: nvidia: Preserve inherited BDF filters
 
-Pass the caller's hw_events to implementation validation. Group creation
-uses a fake assignment context whose events pointer is NULL, so vendor
-validation never reads live assignments in that context. The real add path
-continues to use the live context under its existing lock. This avoids NULL
-dereferences and use-after-free when events are added, removed and released
-concurrently.
+This patch caches resolved PCIe v2 BDF filters in event->hw.config1 at
+event initialization time, passes the caller's hw_events context to
+implementation validation so group creation avoids reading live counter
+assignments, and adds a struct pmu::validate_group hook to revalidate
+groups under ctx->mutex at install time.
 
-For software-led groups, compare the BDF filters of all same-PMU siblings
-while the leader's context mutex is held. Otherwise conflicting siblings
-could be accepted at perf_event_open() and fail only when scheduled.
-Revalidate hardware groups during installation under that same mutex so
-concurrent opens cannot both pass before either sibling is attached. Pure
-software events do not add hardware resource constraints and skip this
-additional validation.
+Link: https://lore.kernel.org/linux-perf-users/20261220020603.2992731-1-jia=
+ngtianfeng@linux.alibaba.com/
 
-Check every occupied logical counter when validating global filters rather
-than only the first counter below the cycle index. Ampere validation
-likewise uses the caller's assignment context and checks all counters. TGT
-skips only its fake resource lookup; real add still validates live filter
-slots.
+> diff --git a/drivers/perf/arm_cspmu/ampere_cspmu.c b/drivers/perf/arm_csp=
+mu/ampere_cspmu.c
+> index 23abeccc3150f..455950f5e00da 100644
+> --- a/drivers/perf/arm_cspmu/ampere_cspmu.c
+> +++ b/drivers/perf/arm_cspmu/ampere_cspmu.c
 
-Fixing every non-cycle event's filter during initialization preserves the
-same value across stop/reset, restart, leader detachment and partial group
-scheduling rollback, including survivors that have not yet been programmed.
-Cycle events and filter2 are unchanged.
+[ ... ]
 
-Qoder, an AI coding assistant, helped analyze the perf group lifetime,
-develop the reproducers and state model, and prepare this candidate.
+> @@ -177,17 +178,22 @@ static int ampere_cspmu_validate_event(struct arm_c=
+spmu *cspmu,
+>  	if (ret)
+>  		return ret;
+> =20
+> -	/* We compare the global filter settings to the existing events */
+> -	idx =3D find_first_bit(cspmu->hw_events.used_ctrs,
+> -			     cspmu->cycle_counter_logical_idx);
+> -
+> -	/* This is the first event, thus any configuration is fine */
+> -	if (idx =3D=3D cspmu->cycle_counter_logical_idx)
+> +	/* Only the locked add path has live event assignments. */
+> +	if (!hw_events->events)
+>  		return 0;
+> =20
+> -	curr =3D cspmu->hw_events.events[idx];
+> +	/* We compare the global filter settings to the existing events */
+> +	for_each_set_bit(idx, hw_events->used_ctrs, cspmu->num_logical_ctrs) {
+> +		if (idx =3D=3D cspmu->cycle_counter_logical_idx)
+> +			continue;
+> =20
+> -	return ampere_cspmu_validate_configs(curr, new);
+> +		curr =3D hw_events->events[idx];
+> +		ret =3D ampere_cspmu_validate_configs(curr, new);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	return 0;
+>  }
 
-Validation: W=1 object, complete ARM64 Image and standard modules builds
-passed. A real perf-core mock-PMU reproducer showed the previous NULL
-dereference and software-led conflicting opens. The fixed kernel rejected
-the conflict during event initialization, preserved a legal software-led
-group and completed 100000 concurrent open/close iterations without error.
-A synchronized dual-opener test rejected the conflicting install, while a
-software sibling in a hardware group remained valid. Direct
-production-function KUnit passed 17/17 cases and the deterministic state
-model passed 34/34 cases. KCSAN and target hardware validation were
-not run. The chosen event-initialization semantics have not yet received
-maintainer consensus.
+[Severity: Low]
+Can this loop return immediately after checking the first occupied non-cycle
+counter instead of scanning all remaining active counters?
 
-Link: https://lore.kernel.org/linux-perf-users/20261220020603.2992731-1-jiangtianfeng@linux.alibaba.com/
-Fixes: bf585ba14726 ("perf/arm_cspmu: nvidia: Add Tegra410 PCIE PMU")
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
----
-Changes since v2:
-- Use the caller's assignment context so fake event initialization never
-  reads live event assignments, closing NULL/UAF and resource races.
-- Check software-led siblings and revalidate hardware groups during install,
-  closing sequential and concurrent open gaps while allowing software siblings.
-- Scan all logical counters and skip only the fake TGT resource lookup.
+Because all active non-cycle events must share the same PMU-wide filter
+settings, checking the first one is sufficient.  The same applies to the
+for_each_set_bit() loop in pcie_v2_pmu_validate_event().  In
+arm_cspmu_add(), which runs with IRQs disabled, scanning every occupied
+counter turns per-add validation from O(1) to O(K) and group schedule-in
+into O(K^2) across up to ARM_CSPMU_MAX_HW_CNTRS (256) counters.
 
- drivers/perf/arm_cspmu/ampere_cspmu.c | 22 ++++---
- drivers/perf/arm_cspmu/arm_cspmu.c    | 10 +++-
- drivers/perf/arm_cspmu/arm_cspmu.h    |  4 ++
- drivers/perf/arm_cspmu/nvidia_cspmu.c | 82 +++++++++++++++++++++++----
- include/linux/perf_event.h            |  3 +
- kernel/events/core.c                  |  4 ++
- 6 files changed, 105 insertions(+), 20 deletions(-)
+[ ... ]
 
-diff --git a/drivers/perf/arm_cspmu/ampere_cspmu.c b/drivers/perf/arm_cspmu/ampere_cspmu.c
-index 23abeccc3150..455950f5e00d 100644
---- a/drivers/perf/arm_cspmu/ampere_cspmu.c
-+++ b/drivers/perf/arm_cspmu/ampere_cspmu.c
-@@ -167,6 +167,7 @@ static int ampere_cspmu_validate_configs(struct perf_event *event,
- }
- 
- static int ampere_cspmu_validate_event(struct arm_cspmu *cspmu,
-+				       struct arm_cspmu_hw_events *hw_events,
- 				       struct perf_event *new)
- {
- 	struct perf_event *curr, *leader = new->group_leader;
-@@ -177,17 +178,22 @@ static int ampere_cspmu_validate_event(struct arm_cspmu *cspmu,
- 	if (ret)
- 		return ret;
- 
--	/* We compare the global filter settings to the existing events */
--	idx = find_first_bit(cspmu->hw_events.used_ctrs,
--			     cspmu->cycle_counter_logical_idx);
--
--	/* This is the first event, thus any configuration is fine */
--	if (idx == cspmu->cycle_counter_logical_idx)
-+	/* Only the locked add path has live event assignments. */
-+	if (!hw_events->events)
- 		return 0;
- 
--	curr = cspmu->hw_events.events[idx];
-+	/* We compare the global filter settings to the existing events */
-+	for_each_set_bit(idx, hw_events->used_ctrs, cspmu->num_logical_ctrs) {
-+		if (idx == cspmu->cycle_counter_logical_idx)
-+			continue;
- 
--	return ampere_cspmu_validate_configs(curr, new);
-+		curr = hw_events->events[idx];
-+		ret = ampere_cspmu_validate_configs(curr, new);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
- }
- 
- static char *ampere_cspmu_format_name(const struct arm_cspmu *cspmu,
-diff --git a/drivers/perf/arm_cspmu/arm_cspmu.c b/drivers/perf/arm_cspmu/arm_cspmu.c
-index d0b29213f451..aa1778e9cb1a 100644
---- a/drivers/perf/arm_cspmu/arm_cspmu.c
-+++ b/drivers/perf/arm_cspmu/arm_cspmu.c
-@@ -636,7 +636,7 @@ static int arm_cspmu_get_event_idx(struct arm_cspmu_hw_events *hw_events,
- 		return -EAGAIN;
- 
- 	if (cspmu->impl.ops.validate_event) {
--		ret = cspmu->impl.ops.validate_event(cspmu, event);
-+		ret = cspmu->impl.ops.validate_event(cspmu, hw_events, event);
- 		if (ret)
- 			return ret;
- 	}
-@@ -730,6 +730,13 @@ static int arm_cspmu_event_init(struct perf_event *event)
- 	if (!arm_cspmu_validate_group(event))
- 		return -EINVAL;
- 
-+	if (cspmu->impl.ops.event_init) {
-+		int ret = cspmu->impl.ops.event_init(event);
-+
-+		if (ret)
-+			return ret;
-+	}
-+
- 	/*
- 	 * The logical counter id is tracked with hw_perf_event.extra_reg.idx.
- 	 * The physical counter id is tracked with hw_perf_event.idx.
-@@ -1294,6 +1301,7 @@ static int arm_cspmu_register_pmu(struct arm_cspmu *cspmu)
- 		.pmu_enable	= arm_cspmu_enable,
- 		.pmu_disable	= arm_cspmu_disable,
- 		.event_init	= arm_cspmu_event_init,
-+		.validate_group	= arm_cspmu_validate_group,
- 		.add		= arm_cspmu_add,
- 		.del		= arm_cspmu_del,
- 		.start		= arm_cspmu_start,
-diff --git a/drivers/perf/arm_cspmu/arm_cspmu.h b/drivers/perf/arm_cspmu/arm_cspmu.h
-index 93d5b062de8b..4ec3e27ba8e8 100644
---- a/drivers/perf/arm_cspmu/arm_cspmu.h
-+++ b/drivers/perf/arm_cspmu/arm_cspmu.h
-@@ -192,8 +192,12 @@ struct arm_cspmu_impl_ops {
- 			      const struct perf_event *event);
- 	void (*reset_ev_filter)(struct arm_cspmu *cspmu,
- 				const struct perf_event *event);
-+	/* Implementation specific event initialization */
-+	int (*event_init)(struct perf_event *event);
-+
- 	/* Implementation specific event validation */
- 	int (*validate_event)(struct arm_cspmu *cspmu,
-+			      struct arm_cspmu_hw_events *hw_events,
- 			      struct perf_event *event);
- 	/* Hide/show unsupported events */
- 	umode_t (*event_attr_is_visible)(struct kobject *kobj,
-diff --git a/drivers/perf/arm_cspmu/nvidia_cspmu.c b/drivers/perf/arm_cspmu/nvidia_cspmu.c
-index af256f662731..0d949184818a 100644
---- a/drivers/perf/arm_cspmu/nvidia_cspmu.c
-+++ b/drivers/perf/arm_cspmu/nvidia_cspmu.c
-@@ -439,6 +439,11 @@ static u32 pcie_v2_pmu_event_filter(const struct perf_event *event)
- 	const struct nv_cspmu_ctx *ctx =
- 		to_nv_cspmu_ctx(to_arm_cspmu(event->pmu));
- 
-+	/* A resolved filter is always nonzero; zero means not initialized yet. */
-+	filter = READ_ONCE(event->hw.config1);
-+	if (filter)
-+		return filter;
-+
- 	filter = event->attr.config1 & ctx->filter_mask;
- 	if (filter != 0)
- 		return filter;
-@@ -446,7 +451,7 @@ static u32 pcie_v2_pmu_event_filter(const struct perf_event *event)
- 	leader = event->group_leader;
- 
- 	/* Use leader's filter value if its BDF filtering is enabled. */
--	if (event != leader) {
-+	if (event != leader && leader->pmu == event->pmu) {
- 		lead_filter = pcie_v2_pmu_event_filter(leader);
- 		lead_bdf = pcie_v2_pmu_bdf_val_en(lead_filter);
- 		if (lead_bdf != 0)
-@@ -457,7 +462,43 @@ static u32 pcie_v2_pmu_event_filter(const struct perf_event *event)
- 	return ctx->filter_default_val;
- }
- 
-+static_assert(NV_PCIE_V2_FILTER_DEFAULT != 0);
-+
-+static int pcie_v2_pmu_event_init(struct perf_event *event)
-+{
-+	if (event->attr.config == ARM_CSPMU_EVT_CYCLES_DEFAULT)
-+		return 0;
-+
-+	WRITE_ONCE(event->hw.config1, pcie_v2_pmu_event_filter(event));
-+	return 0;
-+}
-+
-+static int pcie_v2_pmu_validate_sw_group(struct arm_cspmu *cspmu,
-+					 struct perf_event *event,
-+					 u32 new_bdf)
-+{
-+	struct perf_event *sibling;
-+
-+	/* Group initialization holds the software leader's ctx->mutex. */
-+	for_each_sibling_event(sibling, event->group_leader) {
-+		u32 filter;
-+
-+		if (sibling->pmu != event->pmu ||
-+		    cspmu->impl.ops.is_cycle_counter_event(sibling))
-+			continue;
-+
-+		filter = pcie_v2_pmu_event_filter(sibling);
-+		if (new_bdf != pcie_v2_pmu_bdf_val_en(filter)) {
-+			dev_err(cspmu->dev, "only one BDF value is supported\n");
-+			return -EINVAL;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
- static int pcie_v2_pmu_validate_event(struct arm_cspmu *cspmu,
-+				   struct arm_cspmu_hw_events *hw_events,
- 				   struct perf_event *new_ev)
- {
- 	/*
-@@ -473,9 +514,15 @@ static int pcie_v2_pmu_validate_event(struct arm_cspmu *cspmu,
- 		return 0;
- 
- 	new_leader = new_ev->group_leader;
--
- 	new_filter = pcie_v2_pmu_event_filter(new_ev);
--	new_lead_filter = pcie_v2_pmu_event_filter(new_leader);
-+	if (new_leader->pmu == new_ev->pmu) {
-+		new_lead_filter = pcie_v2_pmu_event_filter(new_leader);
-+	} else if (is_software_event(new_leader)) {
-+		/* Software leaders carry no PCIe filter; use the event's own value. */
-+		new_lead_filter = new_filter;
-+	} else {
-+		return -EINVAL;
-+	}
- 
- 	new_bdf = pcie_v2_pmu_bdf_val_en(new_filter);
- 	new_lead_bdf = pcie_v2_pmu_bdf_val_en(new_lead_filter);
-@@ -494,17 +541,27 @@ static int pcie_v2_pmu_validate_event(struct arm_cspmu *cspmu,
- 		return -EINVAL;
- 	}
- 
-+	if (!hw_events->events) {
-+		if (is_software_event(new_leader))
-+			return pcie_v2_pmu_validate_sw_group(cspmu, new_ev,
-+							     new_bdf);
-+		return 0;
-+	}
-+
- 	/* Compare BDF filter on existing events. */
--	idx = find_first_bit(cspmu->hw_events.used_ctrs,
--			     cspmu->cycle_counter_logical_idx);
-+	for_each_set_bit(idx, hw_events->used_ctrs, cspmu->num_logical_ctrs) {
-+		struct perf_event *existing_event;
-+		u32 existing_filter, existing_bdf;
- 
--	if (idx != cspmu->cycle_counter_logical_idx) {
--		struct perf_event *leader = cspmu->hw_events.events[idx]->group_leader;
-+		if (idx == cspmu->cycle_counter_logical_idx)
-+			continue;
- 
--		const u32 lead_filter = pcie_v2_pmu_event_filter(leader);
--		const u32 lead_bdf = pcie_v2_pmu_bdf_val_en(lead_filter);
-+		existing_event = hw_events->events[idx];
-+		/* The existing event's group leader may be a software event. */
-+		existing_filter = pcie_v2_pmu_event_filter(existing_event);
-+		existing_bdf = pcie_v2_pmu_bdf_val_en(existing_filter);
- 
--		if (new_lead_bdf != lead_bdf) {
-+		if (new_lead_bdf != existing_bdf) {
- 			dev_err(cspmu->dev, "only one BDF value is supported\n");
- 			return -EINVAL;
- 		}
-@@ -640,12 +697,13 @@ static u64 pcie_tgt_pmu_dst_addr_mask(const struct perf_event *event)
- }
- 
- static int pcie_tgt_pmu_validate_event(struct arm_cspmu *cspmu,
-+				   struct arm_cspmu_hw_events *hw_events,
- 				   struct perf_event *new_ev)
- {
- 	u64 base, mask;
- 	int idx;
- 
--	if (!pcie_tgt_pmu_addr_en(new_ev))
-+	if (!pcie_tgt_pmu_addr_en(new_ev) || !hw_events->events)
- 		return 0;
- 
- 	/* Make sure there is a slot available for the address filter. */
-@@ -911,6 +969,7 @@ static const struct nv_cspmu_match nv_cspmu_match[] = {
- 		.get_filter2 = nv_cspmu_event_filter2,
- 	  },
- 	  .ops = {
-+		.event_init = pcie_v2_pmu_event_init,
- 		.validate_event = pcie_v2_pmu_validate_event,
- 		.reset_ev_filter = nv_cspmu_reset_ev_filter,
- 	  }
-@@ -1028,6 +1087,7 @@ static int nv_cspmu_init_ops(struct arm_cspmu *cspmu)
- 	cspmu->impl.ctx = ctx;
- 
- 	/* NVIDIA specific callbacks. */
-+	SET_OP(event_init, impl_ops, match, NULL);
- 	SET_OP(validate_event, impl_ops, match, NULL);
- 	SET_OP(event_type, impl_ops, match, NULL);
- 	SET_OP(is_cycle_counter_event, impl_ops, match, NULL);
-diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-index aa8ce4f29bc8..577c141efe40 100644
---- a/include/linux/perf_event.h
-+++ b/include/linux/perf_event.h
-@@ -384,6 +384,9 @@ struct pmu {
- 	 */
- 	int (*event_init)		(struct perf_event *event);
- 
-+	/* Optional additional group validation under ctx::mutex at install time. */
-+	bool (*validate_group)(struct perf_event *event);
-+
- 	/*
- 	 * Notification that the event was mapped or unmapped.  Called
- 	 * in the context of the mapping task.
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 0b015a868df6..b59fffbe9176 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -14388,6 +14388,10 @@ SYSCALL_DEFINE5(perf_event_open,
- 			    group_leader->pmu_ctx->pmu != pmu)
- 				goto err_locked;
- 		}
-+
-+		if (!is_software_event(event) && pmu->validate_group &&
-+		    !pmu->validate_group(event))
-+			goto err_locked;
- 	}
- 
- 	/*
--- 
-2.47.3
+> diff --git a/drivers/perf/arm_cspmu/nvidia_cspmu.c b/drivers/perf/arm_csp=
+mu/nvidia_cspmu.c
+> index af256f6627310..0d949184818a6 100644
+> --- a/drivers/perf/arm_cspmu/nvidia_cspmu.c
+> +++ b/drivers/perf/arm_cspmu/nvidia_cspmu.c
 
+[ ... ]
+
+> +static int pcie_v2_pmu_validate_sw_group(struct arm_cspmu *cspmu,
+> +					 struct perf_event *event,
+> +					 u32 new_bdf)
+> +{
+> +	struct perf_event *sibling;
+> +
+> +	/* Group initialization holds the software leader's ctx->mutex. */
+> +	for_each_sibling_event(sibling, event->group_leader) {
+> +		u32 filter;
+> +
+> +		if (sibling->pmu !=3D event->pmu ||
+> +		    cspmu->impl.ops.is_cycle_counter_event(sibling))
+> +			continue;
+> +
+> +		filter =3D pcie_v2_pmu_event_filter(sibling);
+> +		if (new_bdf !=3D pcie_v2_pmu_bdf_val_en(filter)) {
+> +			dev_err(cspmu->dev, "only one BDF value is supported\n");
+> +			return -EINVAL;
+> +		}
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+>  static int pcie_v2_pmu_validate_event(struct arm_cspmu *cspmu,
+> +				   struct arm_cspmu_hw_events *hw_events,
+>  				   struct perf_event *new_ev)
+>  {
+>  	/*
+> @@ -473,9 +514,15 @@ static int pcie_v2_pmu_validate_event(struct arm_csp=
+mu *cspmu,
+>  		return 0;
+> =20
+>  	new_leader =3D new_ev->group_leader;
+> -
+>  	new_filter =3D pcie_v2_pmu_event_filter(new_ev);
+> -	new_lead_filter =3D pcie_v2_pmu_event_filter(new_leader);
+> +	if (new_leader->pmu =3D=3D new_ev->pmu) {
+> +		new_lead_filter =3D pcie_v2_pmu_event_filter(new_leader);
+> +	} else if (is_software_event(new_leader)) {
+> +		/* Software leaders carry no PCIe filter; use the event's own value. */
+> +		new_lead_filter =3D new_filter;
+> +	} else {
+> +		return -EINVAL;
+> +	}
+
+[Severity: Medium]
+Can an unprivileged user flood the kernel log through these unratelimited
+dev_err() calls during perf_event_open()?
+
+Under the default sysctl_perf_event_paranoid =3D 2, an unprivileged user can
+open a per-task software leader with exclude_kernel set and loop
+perf_event_open() on the pcie_v2 PMU with exclude_kernel and both RP and
+BDF bits set in config1.  Because perf_try_init_event() runs
+pmu->event_init() before PERF_PMU_CAP_NO_EXCLUDE and perf_allow_cpu() are
+checked, the new software-leader branch lets every syscall reach the
+unratelimited dev_err() for mutually exclusive RP and BDF filters.
+
+pcie_v2_pmu_validate_sw_group() also emits an unratelimited dev_err() on
+invalid userspace filter input, whereas arm_cspmu_event_init() uses
+dev_dbg().  Using dev_dbg() or dev_err_ratelimited() in both paths avoids
+syscall-rate log flooding.
+
+> @@ -494,17 +541,27 @@ static int pcie_v2_pmu_validate_event(struct arm_cs=
+pmu *cspmu,
+>  		return -EINVAL;
+>  	}
+> =20
+> +	if (!hw_events->events) {
+> +		if (is_software_event(new_leader))
+> +			return pcie_v2_pmu_validate_sw_group(cspmu, new_ev,
+> +							     new_bdf);
+> +		return 0;
+> +	}
+
+[Severity: Medium]
+Does calling pcie_v2_pmu_validate_sw_group() here introduce a quadratic
+sibling walk while holding ctx->mutex?
+
+arm_cspmu_validate_group() already iterates for_each_sibling_event() and
+calls pcie_v2_pmu_validate_event() with fake_hw_events for each existing
+sibling plus the new event.  Each of those calls then walks the full
+sibling_list again, and arm_cspmu_validate_group() now runs twice per
+perf_event_open() (in arm_cspmu_event_init() and via pmu->validate_group).
+
+When PERF_FORMAT_GROUP is unset, perf_event_validate_size() does not cap
+nr_siblings beyond RLIMIT_NOFILE, so large software-led groups stall the
+per-CPU ctx->mutex with O(H * (S + H)) traversals per open.  Tracking the
+first validated BDF in fake_hw_events or checking the new event against
+siblings once would keep validation linear.
+
+[ ... ]
+
+> diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
+> index aa8ce4f29bc8b..577c141efe405 100644
+> --- a/include/linux/perf_event.h
+> +++ b/include/linux/perf_event.h
+> @@ -384,6 +384,9 @@ struct pmu {
+>  	 */
+>  	int (*event_init)		(struct perf_event *event);
+> =20
+> +	/* Optional additional group validation under ctx::mutex at install tim=
+e. */
+> +	bool (*validate_group)(struct perf_event *event);
+> +
+>  	/*
+>  	 * Notification that the event was mapped or unmapped.  Called
+>  	 * in the context of the mapping task.
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> index 0b015a868df67..b59fffbe91766 100644
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
+> @@ -14388,6 +14388,10 @@ SYSCALL_DEFINE5(perf_event_open,
+>  			    group_leader->pmu_ctx->pmu !=3D pmu)
+>  				goto err_locked;
+>  		}
+> +
+> +		if (!is_software_event(event) && pmu->validate_group &&
+> +		    !pmu->validate_group(event))
+> +			goto err_locked;
+>  	}
+> =20
+>  	/*
+
+[Severity: Low]
+Should struct pmu::validate_group return an int errno like the other
+fallible struct pmu callbacks (event_init, add, commit_txn,
+addr_filters_validate)?
+
+Returning bool forces SYSCALL_DEFINE5(perf_event_open) to rely implicitly
+on err =3D -EINVAL set earlier in the function and prevents PMUs from
+returning distinct error codes.
+
+The one-line comment in struct pmu also leaves out the caller invariants:
+validate_group is only called from perf_event_open() for non-software
+events with a group_leader (not singletons, software siblings, or
+inherit_event()), event->ctx and event->pmu_ctx are still NULL so
+implementations must inspect group_leader->ctx, and
+group_leader->ctx->mutex is held.
+
+In addition, arm_cspmu_event_init() still calls arm_cspmu_validate_group()
+even though arm_cspmu_register_pmu() now hooks .validate_group, so every
+arm_cspmu sibling open runs the same validation twice (and runs
+pcie_v2_pmu_event_init() before the install-time revalidation).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220042915.1408=
+220-1-jiangtianfeng@linux.alibaba.com?part=3D1
