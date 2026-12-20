@@ -1,72 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797734824;
-	b=oPhkw+zfYMGVdDb8cqmYKgqafVS8P9ciLLxPDTTkgG2PbkHGZ1nZfKX7J0GLLBqnnAIh
-	 TAy7FeHr4Vx4anWbHqW31x1VrMlhPdFLdqAnGDAPUMLILjB+Vo62oQwo0aFXpnERZC5hn
-	 qiOf/zi25iCy7ETof1TjDGkdqEKs0GUOk7ze/VvQhcLPNubzYVOqSd8AM+E4V0r9bgGFO
-	 /9fYvVK9VFN2+tnKUeG5IDiUxWyI4tFOg/sodiqIP6pVjNVWMFmMMrti8OLocW5wCh1ey
-	 Innb1jtyhMwYkmWrqqDb0NCru9LF59MBGzNBqaNssQ3fb3r9sAED+dqLXQbg/+Nd4BQ==
+	t=1797735013;
+	b=clTRPbbmOkrJeoh9LJ30B7B+D6fpWhi+skwCfGcuVWN/r6EUXONmRTzZfZM0WCTx020Z
+	 d9bssCLhWXA/JMO5y5lXwsU5x0uhGqWPNeJ2tnCYJi+HUbGmYjKg0p3+iDjAcOkQHQqbc
+	 kh44qUztRhF/tfGJDZcL+qFdV/5vjv3aw1ChtUIoLFBePC5JldIlS+YPVGht69fY0Wjqr
+	 AgIEIgisMc7EkygphHaFrBJm79N/u2V5ljSY79EJqSV3PhbIoJnaklrOtXvZpt7lenv/T
+	 i1EFvmzCqYY2iRjsH2quXLOVoMXv3oTX1cn1aDGriMJL5xn6a4zNjS5PYSKK+UhFe+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797734824;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=1jz7R042WPf+ica0gHNQWcKNWKk5w/RtIfPlYANH+l4=;
-	b=H9JytjSxr58lRvGKhl+2s5OE+qMKj7vfRwBDt28M92DGMBgXwO1Dic33VUGXoHqBO6QR
-	 CbYtzrg4cJgK68DQDbtcKMummBvjgztGOdkdJfUpa4Y2enH6+1g954yZL7l0922MXSKhg
-	 JZlQ141O2NkN6f/2mL2HHoPKo4W1ZzmGga5AGVo2h5LDTWCPL874fCMhTQkOMxKbSsPsW
-	 sdK1FbPMTsDrCYW/BCHnzpu/f0EvQ/P0yasfJcXxJW1w6C0bbkgNQ70w2+rpurArvQYuN
-	 +OSHdezLz8adICxImIdJ2OZ5ksm7JYb+6/sbsm7lQ9Gaf4jjcWNfaTp7w8SKL1yT0rA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797735013;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=rLr7WnupT7Gf0HOXbkIMnIJfv4zuRy6ieOmSttNtRs0=;
+	b=irDNrUW+8F0yN56dIYqFx8cebMRjaL1P6KN9OYVm3OCSMhglyxipG0RULyXsN/DpiIol
+	 sixH+BiZi6wwhGsPX0aaRdtumAtjbOhyvkA3NMQG+Q6rh0saRvkCZID+WKwVy0d81jelZ
+	 O0PqTUh/LQHJDqeEarDAYcXG0XocffKu1FhN9hmePaPHNgk7cPKe0BJ7dGP7lEpARxfwK
+	 GWgN0q2XKNq9t6nNlDFa2kW25PAQCbnXat9yrEC+kgV1VsDptyQvr9R/+Af9xfYXd8Z3F
+	 aOpBnM2rw8/SUSOXdjdGCcIC1M7sjM6GAJrC/g2Pn5/LBXMAZV4B5dbP3ZOzR+5qbQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfVTFWBB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k76q20f1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C319E606A332;
-	Sun, 20 Dec 2026 02:47:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82A79606A31A
+	for <linux-perf-users@vger.kernel.org>; Sun, 20 Dec 2026 02:50:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfVTFWBB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 705BE1F000DD;
-	Sun, 20 Dec 2026 02:47:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k76q20f1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 076BE1F000D9;
+	Sun, 20 Dec 2026 02:50:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797734824;
-	bh=1jz7R042WPf+ica0gHNQWcKNWKk5w/RtIfPlYANH+l4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZfVTFWBBcR9Zi7LaInxX10iEJ7ftP33Lw+iV5ni3Pgbd6UqN1rpVHJdLUizsZ3nsK
-	 k4S00Wzz5aiCbLWNy8t2QhKVz2EUcrKDgtzTrg6/oBp7F5ndVfj7YydpvERzfMfScQ
-	 wEfWYZsDB4QjYNP1bnkYQXnTkiB85x4N3jAHl7iTCEiCULC4o9FhefDWgGc9z1tIH0
-	 joY+EV3CY7rVOEqCfAuWFdUEgREE9Nb6kFNX+EcI6VDzlrhvFOFTa7nFwMGoxL4DJU
-	 Me5fW/dZKHoUYF/zBlt4jSA2RpcllkpetCly817bV1VnN2cBDtGvjRtuFuhHYAZyf8
-	 yyrQyTE9kz1/Q==
-From: Sasha Levin <sashal@kernel.org>
-To: Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	linux-kbuild@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Thorsten Leemhuis <linux@leemhuis.info>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 9/9] kbuild: build the tools selected in tools/Kconfig as part of "make all"
-Date: Sat, 19 Dec 2026 21:46:40 -0500
-Message-ID: <20261220024640.1480089-10-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261220024640.1480089-1-sashal@kernel.org>
-References: <20261220024640.1480089-1-sashal@kernel.org>
+	s=k20260515; t=1797735013;
+	bh=rLr7WnupT7Gf0HOXbkIMnIJfv4zuRy6ieOmSttNtRs0=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=k76q20f1jgMbvugQ34VZSCh0vIhK5p7F3YkSwTyNlL4AqG4hCn1xmWSCEDFB7IweG
+	 A3wv/IjRTI9MrQEbcFA0i2KZx3vA4vh9GLb/4w99C7Hlzf2aVbcE7X4fPeG65T7zhH
+	 Tea8HOzb79m24srBrQSjs4sVYT5RS3JPVMePGpw+NSIcCmhgxTxVMCdlKuz+qZkQh8
+	 GYCFntk07VBdg4zYv8NthpxWoHjiDo+33NbAky/lA7I6qTrVEOKFmtCwdeMlw5Ab0H
+	 7VRzVY5mQRS0TznjtRdC3m8LgjWVNMh9Sgw5Wocx6JFpAq2WyMffSvT5DaUL3TH/lC
+	 2dTpEAypNX/Qw==
+Message-ID: <sashiko-outbox-280047@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v34 0/3] perf stat: Refuse a group mixing tool and
+ kernel events
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "TAKANO Mitsuhiro" <takano32@gmail.com>, linux-perf-users@vger.kernel.org
+In-Reply-To: <20261220023633.4103163-1-takano32@gmail.com>
+References: <20261219130337.3527051-1-takano32@gmail.com>
+ <20261220023633.4103163-1-takano32@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -76,72 +60,10 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 20 Dec 2026 02:50:12 +0000
 
-With CONFIG_TOOLS_BUILD set, make "all" depend on tools_build, so the
-selected tools are built with every kernel build, and allmodconfig and
-allyesconfig builds catch changes that break them.
+Sashiko has reviewed this 3-patch series and found no issues.
 
-"make vmlinux", "make modules", single target and external module
-builds are unaffected.
-
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- Makefile              | 4 ++++
- tools/Kconfig         | 7 +++++--
- tools/Makefile.kbuild | 5 +++--
- 3 files changed, 12 insertions(+), 4 deletions(-)
-
-diff --git a/Makefile b/Makefile
-index 1dabc8f79d26e..9fbdcfc7adf01 100644
---- a/Makefile
-+++ b/Makefile
-@@ -1651,6 +1651,10 @@ tools_build: headers
- 	$(Q)$(MAKE) -f $(srctree)/tools/Makefile.kbuild; ret=$$?; \
- 	$(MAKE) -f $(srctree)/tools/Makefile.kbuild __tools_report && exit $$ret
- 
-+ifdef CONFIG_TOOLS_BUILD
-+all: tools_build
-+endif
-+
- # ---------------------------------------------------------------------------
- # Kernel selftest
- 
-diff --git a/tools/Kconfig b/tools/Kconfig
-index 4188130bbfb94..5764b2992e89a 100644
---- a/tools/Kconfig
-+++ b/tools/Kconfig
-@@ -12,9 +12,12 @@ menuconfig TOOLS_BUILD
- 	depends on TOOLS_BUILD_ABI
- 	depends on TOOLS_BUILD_GLIBC
- 	help
--	  Build the selected programs under tools/ for the target with
-+	  Build the selected programs under tools/ for the target together
-+	  with the kernel, as part of "make all", or alone with
- 	  "make tools_build". Each program is built by its own build system
--	  into tools-build/ in the object tree.
-+	  into tools-build/ in the object tree. The tools then always match
-+	  the kernel they were built with, and a change that breaks one of
-+	  them shows up in the same build that compiles the kernel.
- 
- 	  This needs a compiler that can link glibc programs for the target,
- 	  and is currently limited to x86_64 and arm64.
-diff --git a/tools/Makefile.kbuild b/tools/Makefile.kbuild
-index 14a98d21d38dc..a4988bec2e738 100644
---- a/tools/Makefile.kbuild
-+++ b/tools/Makefile.kbuild
-@@ -1,8 +1,9 @@
- # SPDX-License-Identifier: GPL-2.0-only
- #
- # Builds the userspace programs selected in tools/Kconfig for the target.
--# Invoked by "make tools_build". Each program is built by its own build
--# system, the way it is built standalone, into $(objtree)/tools-build/.
-+# Invoked by "make tools_build", which "make all" runs when CONFIG_TOOLS_BUILD
-+# is set. Each program is built by its own build system, the way it is built
-+# standalone, into $(objtree)/tools-build/.
- 
- PHONY := __tools_build
- __tools_build:
--- 
-2.53.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220023633.4103=
+163-1-takano32@gmail.com
