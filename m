@@ -1,104 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797734207;
-	b=jZpBgSBK6kPt62imte4DB9gQAt+bdsZz/txedZG/65Q/6w4MAjjk3Ovf7J0KipZqLReV
-	 zi+e9+sqgENUWLOGsImid2BLNE+Eztk/+J9yf5oprA4P/Z+1DHH3Xigx4EjZKQnnkt2gl
-	 63+qMQ3gn1v/MXgrKV0/c1nTit5jbKhK3I8l/2b050C1tKmnEyAjUXE0Fly5yI7idDfM4
-	 pWevQd6sBQwFv6MpVfByMRP7JPc8ZZQ92CIeMdIOKsX94lnbxEMVr2gNAsKDxU1iIuDD8
-	 9uXT1UdCfy7da97yGKUEx/9TnB1GLcrvP7HnwFHw9U0VuWBS0KJaOVnwqsOKimTDIwA==
+	t=1797734803;
+	b=AUeAVAu59ueGVycQtnFn4ESV2Lqbu4yGcpSSRkaozEwwI3N0q6gn+s0zsTg9WYV4JqNw
+	 f5XdXyyR/i3WFpTZn4b1ntqKIwHIb1QIT0tpcRDwTOuv02vdf2urPPXEfVeaBLrlgppg7
+	 wNOhYdPux/hrHOxrrGXHpkFqvKgshCiiAIZTx0J99eW0ZPNWHbDvttgDwYxRR1LSCkLv8
+	 jrjoxGbVYCpI/0QbCgCIrWdzP98d75wEWccBDQvKJ/gZU/x24ywKMqKpfEjB1/43R/dDr
+	 29ncknIqgINpUJTVYsZoIzcFkrVxmsrdB9DxG4d0CGHv2XkQWe0R8CUeqbbhvIRShng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797734207;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=FZlZlRZosepAPcVgGQXXDBnLa7wQ/Scg6ku9T99arSI=;
-	b=WwuaccB5iawGSu/9c4oBAwKxx9bRviMVhMjXsJJaqyg3OgjzrD7bCtgvACr0Gg04l7cL
-	 T99wz3w9JKSt7EH2mbUOAHFnZ6bTnA2xZWHN1gad58SAMr8RIV875WZTXK4bH1W3rmVFT
-	 VrzyDMixr6QA7m34C8Eoy6LGc6RPs8Mzw5qDu+4hPDKAFadS2rNmxrh33WE/asTuOE+dK
-	 vsqJyqXGK1af613oST0GvXEcCGBVDUspz/pp+2DF1My84EUnOJlhAKScwfO9jBi2UALEb
-	 TCK7PYEIV2Hfvx4a93oXv5oUWnGkEmL9cNhw71QkMnkiiYKU4Woeg3rcgGkUjJ3JM5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797734803;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=zz2DrqRs69sMUU7GktcZZgj+hIqPAyCoxakw5Jd43eY=;
+	b=Jr0uz8SH+aq3euecIGnNosuy1mBVXYSCBIPVtbr552svDuR8vOYlLey048mkrcUchakA
+	 hLQAfBoKQ4VMRzSK88tfIrvIgAzyhJe3CB2XOjoS9iME5+9Sh3oMRATb1TlKrgSfq3+2w
+	 4SaPADTfCFrvvP159QYt8QAtaitYq1aTmxrBqa5PLxP6gqr6TnzpGJjDd6Dn49ud77Z8q
+	 6aZDVTC7wELXQBOG2ce/U2xRzpzIK29B7UM1Vzj9ga4HSR6I8SHHxHiDgInDWNaEDjkFk
+	 o8FrSmCrYk0xdUgtld9hRax1YGf5iA+yffHNS4G7B8ZHSq2R+dhuhzy6AKH2X7C32uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ok8jOMbH;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jChf7cP1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3837C606A337
-	for <linux-perf-users@vger.kernel.org>; Sun, 20 Dec 2026 02:36:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3837C606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9927606A31A;
+	Sun, 20 Dec 2026 02:46:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ok8jOMbH
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3282db206d3so8048651eec.0
-        for <linux-perf-users@vger.kernel.org>; Sat, 19 Dec 2026 18:36:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797734206; x=1798339006; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FZlZlRZosepAPcVgGQXXDBnLa7wQ/Scg6ku9T99arSI=;
-        b=Ok8jOMbHwGZ4An5hAsd7k0n3rzrBy3/o3cHe5g++X74gC2KlL2MLMwuWYWRoQ5fFUh
-         KWi2hMEgVAxAXKG/bHD+SEswQU2doMD+gfFGlM7KMyoCKifyd9bv1LwjrA6CDTYeYgZO
-         9t3JwRTAXCKnBcEnjuwMBAbRT4zRtJk7hpiFmZZVPfXibUHiTaC0UnW3vavh/5oEdbQy
-         x2CsU+7gJutGAoIP9ekX4nlCjEgtltgjA287Eh6kavKYWTjnjG9e8BsYW6PRj/16XBH7
-         wUjG/6ByKG/yb5nwn1MgebpbjE9BwtWQOE93dcfgx2DvEm/4SoPsvxnaxo0Eo2bn+Gsh
-         gqzQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797734206; x=1798339006;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FZlZlRZosepAPcVgGQXXDBnLa7wQ/Scg6ku9T99arSI=;
-        b=PRTrRgKaXfVkKdny7N4XMeqtMHrHVwjrIXR80tLMfxi19o9kg5xpPVIizaXuyy7va/
-         qvORvaywBNh8EYhgFPQkYjMG41MC3UHAlndS4BdYvqjr8KP4kdKTtvsxlF0U35rMehnW
-         QuwiTzmKKEqrz0kLasld82nVgqM88mqPrzS2Yy6Zbc+EXuvRw28JHnIg/oF2HSrr4Aff
-         32Cktnl1ux+cFv3Pquo0hpiTdqwM41CFJZzcnFVkVww15Dm30NbjGKqW+94H5H73afBK
-         /EbhQu4Q+koVohNOQPqUEeSEmsq+TSSh77EszCj0niuf9splCo8DdRZWhRIKjGtTJYEZ
-         b6AA==
-X-Gm-Message-State: AB4q+uHTgmLOgcyjKSZpY7feD1/zZWqemEs5/k1f4M1MFXqxBnBMCElu
-	ARTyJ5LJwzBuUg8O6+t3V9s4LTAVFmZthjhEhC3Erdp/Os3BK5Ve+kFkOCeqinj0
-X-Gm-Gg: AZFdTZe2IEE2RJJzd2cxVB/QLsCqUcwmggeDVizhjIXPCpmg/dCpEcemHb1geHbdu0G
-	2PuvfpXy3u0WX7vypoTA5n6aSc7oc2sKQA7pnmut80mNcqnYoIai+jHgEKdTbSKjqCQVtWHkQ9M
-	4gNy+oL/xHjOx4HXxXH5KUD7vI1CqREU8dk2L/NRlVr6gaaJPwDBPLkRLem03bdKi1LQ+QRf3HJ
-	CxD0kMSQIq8znpeN01f/Ycfgi7Tq4BvGPRI+61X0rKoZ9FOVYUXz6VSb+xpotxdjj6ZoMUHDghE
-	SrbUPgadvfGro964Anf0rc+ZyRPLJqR/QWyOKCZ2ArduNbQ8tiHPt2iFaSPGlLPxkAkV4O6bVIv
-	Gf9O9ICz2nwcE1v9oqVAQy4umukVVaErv4pf7YN/7Sk/NcTx3jOHBFIUq83dcoao79G4/HLfqpX
-	FxwPjNM2wmMXwxMTe8BJFSFlJLu5CTZGc75HsNQROB8nzYrcTVsJ9oFRxEZhTE3tW4EcxG6lIrZ
-	vj7PaeKLHOWBgD7W54CXCCYMs6dh2qyLdwJwQEjwvLGozJKE8JnTLxV4OHx4yOFMQaf1tyKpTQR
-	kFauLBfm94jghYblGTj4geCeqv5Ra6VhPhjCUfRLww==
-X-Received: by 2002:a05:7300:a14b:b0:38a:7059:7c67 with SMTP id 5a478bee46e88-38a9a371586mr4551013eec.12.1797734205981;
-        Sat, 19 Dec 2026 18:36:45 -0800 (PST)
-Received: from a1-free ([2603:c021:8021:f000:0:1865:8c38:18fc])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366873sm10927927eec.18.2026.12.19.18.36.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 18:36:45 -0800 (PST)
-From: TAKANO Mitsuhiro <takano32@gmail.com>
-To: linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-Cc: Ian Rogers <irogers@google.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jChf7cP1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 737501F000D9;
+	Sun, 20 Dec 2026 02:46:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797734803;
+	bh=zz2DrqRs69sMUU7GktcZZgj+hIqPAyCoxakw5Jd43eY=;
+	h=From:To:Cc:Subject:Date;
+	b=jChf7cP1H/Q2DHDTTmBH0CRTRQMAeDWUb3NZvgREmXtm2YSaZgoF0n975mz7/5OLS
+	 q0pHSJs8I8mGN5g4BMBSMdgn+2ppQFwbkZvgfH63B8Odl8W81IeP9lFh/ib549UoTl
+	 F+TmAMqIUf8LpPj6B9r+UpXNfI/mnhReU0d1lcozRUVJHzP5+ywuldoBm/t63tOaOD
+	 j6atU1PyPbv87okChaZvm7Nq67Bw0dvEkU0vnDRtTGCGR6aQXE4XaIFD+VzVqAwblb
+	 1lgrNiBzDHG81KIGYik05IM2wplFcjbVP5evYDtPbc6SlRfPhnQEXAVhJqKiV6+EBn
+	 wpQbialFaSydQ==
+From: Sasha Levin <sashal@kernel.org>
+To: Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	linux-kbuild@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
 	Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
 	Mark Rutland <mark.rutland@arm.com>,
-	Hang Zhengyang <hang.zhengyang1010@gmail.com>,
 	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
 	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
 	Adrian Hunter <adrian.hunter@intel.com>,
 	James Clark <james.clark@linaro.org>,
-	linux-kernel@vger.kernel.org,
-	TAKANO Mitsuhiro <takano32@gmail.com>
-Subject: [PATCH v34 3/3] perf stat: Refuse a group mixing tool and kernel events
-Date: Sun, 20 Dec 2026 11:36:33 +0900
-Message-ID: <20261220023633.4103163-4-takano32@gmail.com>
+	linux-perf-users@vger.kernel.org,
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Thorsten Leemhuis <linux@leemhuis.info>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v5 0/9] kbuild: build the userspace tools in tools/ with the kernel
+Date: Sat, 19 Dec 2026 21:46:31 -0500
+Message-ID: <20261220024640.1480089-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261220023633.4103163-1-takano32@gmail.com>
-References: <20261219130337.3527051-1-takano32@gmail.com>
- <20261220023633.4103163-1-takano32@gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -108,467 +74,167 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A tool event has no event in the kernel: user_time and system_time read
-/proc/stat, or /proc/<pid>/stat for a workload, and duration_time keeps
-its value in perf itself.  perf-list(1) says events from different PMUs
-cannot be grouped except for some software events, and the tool PMU
-counts as software, so a tool event stays in the group the user wrote.
-hwmon and drm events are from PMUs perf does not open with
-perf_event_open() either.  A strong group that mixes one of them with an
-event perf opens cannot be counted: perf stat used to print the events,
-and leave part of the group uncounted, and exit 0.  It now
-refuses the group before the workload starts:
+The userspace programs under tools/ are disconnected from the rest of the
+kernel's build system. Each has its own makefiles and build framework, and
+"make" never builds them: apart from the few host tools the build itself needs,
+such as objtool and resolve_btfids, nothing under tools/ is compiled as part of
+a kernel build.
 
-  $ perf stat -e '{user_time,cycles}' -- sleep 0.05
-  A tool event cannot be grouped with kernel events: user_time
-  Put it outside the braces, as in
-  -e '{cycles,instructions},duration_time'.
+That makes them easy to break. Most people, and most of the build bots, check a
+change with "make allmodconfig && make", which doesn't cover tools/ at all. A
+change that breaks a tool passes every build check and is only noticed when
+someone happens to build that tool by hand, often much later.
 
-A weak group (:W) that mixes them is split instead, whatever the order:
-the whole group is detached before the open loop sees it, so the events
-are opened separately.  A weak group holding a member that cannot be
-taken out of it, such as an Intel topdown counter, is refused like a
-strong one.  A group that holds no event perf opens is accepted, and a
-group the parser already splits because its members resolve to
-different PMUs never reaches the check as a mixed group.
+We keep seeing this in tools/testing/: selftests that stop building after a
+change elsewhere in the tree, or after a backport to a stable tree, and stay
+broken until someone tries to build them. Others brought up the same concern at
+LPC.
 
-The check runs before the workload is started and before
-evlist__create_maps(), which removes an event whose PMU CPUs do not
-intersect -C, and before evlist__check_cpu_maps(), so -p, -C and -a take
-the same decision and neither map pass takes an event out before the
-check sees it.
-It classifies the members of every group whose leader is still in the
-evlist in a linear pass, checks the leaders in a second pass, and
-detaches the weak groups marked there in a third, so --for-each-cgroup
-clones do not cost O(N^2).
+This series lets the kernel build also build the tools it is configured for:
 
-Guard the awk command that reads the online CPUs with || true, so a
-missing file takes the Skip branch under set -e instead of failing the
-test.
+- tools/Kconfig adds a "Build userspace tools from tools/" menu
+  (CONFIG_TOOLS_BUILD) with one entry per tool and per selftests
+  directory, so .config records what gets built, and a tool that breaks
+  can be turned off on its own.
 
-perf-stat.txt also notes that the event parser already splits a group
-whose members resolve to different PMUs, as a hwmon or drm event with
-cycles, before the check runs.
+- "make tools_build" builds the selected tools for the target, each with
+  its own build system as it is built standalone, into tools-build/ in
+  the object tree.
 
-Fixes: 6828d6929b76 ("perf evsel: Refactor tool events")
-Suggested-by: Namhyung Kim <namhyung@kernel.org>
-Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
----
-v34: Address the Sashiko review of v33 and a four-way review of the first v34.
+- With CONFIG_TOOLS_BUILD=y, "make all" builds them too. allmodconfig
+  and allyesconfig enable every entry that applies to the target when
+  the compiler can link glibc programs for it (currently x86_64 and
+  arm64), so the usual build test catches tools breakage. Other
+  toolchains are unaffected, as are "make vmlinux", "make modules" and
+  external module builds.
 
-     Skip evsel__fallback() for a group member when its leader failed to open,
-     so the propagated leader error does not rewrite the member's name or PMU.
+This is useful beyond build testing: the tools are built for the same
+target, from the same tree, as the kernel they go with.
 
- tools/perf/Documentation/perf-stat.txt    |  12 ++
- tools/perf/builtin-stat.c                 | 193 ++++++++++++++++++++++
- tools/perf/tests/shell/stat+tool_group.sh | 162 ++++++++++++++++++
- 3 files changed, 367 insertions(+)
- create mode 100755 tools/perf/tests/shell/stat+tool_group.sh
+tools/ does not become part of Kbuild with this. Every tool is still built
+by its own makefile, tools_build only runs "make -C tools/<dir>" for the
+directories enabled in Kconfig, and nothing in the kernel build uses the
+result. The "make all" hook is the last patch, and the rest of the series
+does not depend on it.
 
-diff --git a/tools/perf/Documentation/perf-stat.txt b/tools/perf/Documentation/perf-stat.txt
-index 8ea17da89976..8b4668709357 100644
---- a/tools/perf/Documentation/perf-stat.txt
-+++ b/tools/perf/Documentation/perf-stat.txt
-@@ -65,6 +65,18 @@ report::
- 	Multiple PMU instances are typical for uncore PMUs, so the prefix
- 	'uncore_' is also ignored when performing this match.
- 
-+	Tool events such as duration_time and user_time are read by perf
-+	stat itself and have no event in the kernel; a hwmon event reads a
-+	sysfs file and a drm event reads /proc/<pid>/fdinfo.  None of them
-+	is opened with perf_event_open().  A strong group that mixes one
-+	of them with an event perf opens with perf_event_open() is
-+	refused, whatever the order, as in -e '{user_time,cycles}' and
-+	-e '{cycles,duration_time}'; a weak group (:W) that mixes them is
-+	split, so the events are counted separately.  A group whose
-+	members resolve to different PMUs, as a hwmon or drm event with
-+	cycles, is already split by the event parser, so the events are
-+	counted separately.  Put the event outside the braces instead, as
-+	in -e '{cycles,instructions},duration_time'.
- 
- -i::
- --no-inherit::
-diff --git a/tools/perf/builtin-stat.c b/tools/perf/builtin-stat.c
-index 18ae2f6e1fac..e9c5c785eab7 100644
---- a/tools/perf/builtin-stat.c
-+++ b/tools/perf/builtin-stat.c
-@@ -2484,6 +2484,193 @@ static int parse_tpebs_mode(const struct option *opt, const char *str,
- }
- #endif // HAVE_ARCH_X86_64_SUPPORT
- 
-+/*
-+ * An event perf does not open with perf_event_open has no event in the
-+ * kernel: a tool event like user_time is read from a file such as
-+ * /proc/stat or computed in perf itself, hwmon reads a sysfs file, and
-+ * drm reads /proc/<pid>/fdinfo.  A group that mixes one with an event
-+ * the kernel opens cannot be counted: get_group_fd() has no group fd to
-+ * hand to the members when the leader is such an event, and with a
-+ * kernel event as the leader the members do open but the group read is
-+ * rejected as the kernel knows only the members it opened.  perf stat
-+ * used to leave the rest of the group uncounted in both cases, when the
-+ * CPU maps had not split the group first; refuse the group instead.  A
-+ * group with no event the kernel opens is left alone, as perf reads
-+ * each event in it.  A weak group (:W) says to fall back to opening the
-+ * events separately, so a mixed weak group is split here before the
-+ * open loop sees it.
-+ */
-+struct group_check {
-+	struct evsel *unopened;
-+	struct evsel *leader;
-+	bool has_kernel;
-+	bool weak;
-+	bool must_stay;
-+	bool split;
-+};
-+
-+static int check_unopened_in_group(struct evlist *evlist)
-+{
-+	struct evsel *evsel;
-+	struct group_check *groups;
-+	int nr_entries = evlist__nr_entries(evlist);
-+	int i;
-+
-+	/*
-+	 * Classify the members of every group whose leader is still in the
-+	 * evlist in a single pass, then check the leaders in a second pass.
-+	 * evlist__expand_cgroup() clones every group once per cgroup, so
-+	 * walking from each leader until nr_members are seen would cost
-+	 * O(N^2); the passes over the evlist below are linear and do not
-+	 * use nr_members as a bound or rely on adjacency.
-+	 *
-+	 * The set of events perf does not open is the members from a PMU
-+	 * that is not opened with perf_event_open(), plus a retire-latency
-+	 * event when it is the leader: the TPEBS reader takes it out of
-+	 * the group read and it takes no group fd, so as a member it sits
-+	 * in the group while as a leader it leaves the members without a
-+	 * descriptor to open with.  The check has to look at every group:
-+	 * the parser keeps a tool event in a group led by an event from a
-+	 * PMU that is not a software PMU, as the member then takes the PMU
-+	 * name of the leader, so a group led by an event perf opens can
-+	 * mix them too.  A strong group is refused as a whole with the
-+	 * name of the first member at fault in evlist order; a weak group
-+	 * (:W) is split instead.
-+	 */
-+	if (nr_entries < 2)
-+		return 0;
-+
-+	groups = calloc(nr_entries, sizeof(*groups));
-+	if (!groups) {
-+		pr_err("Failed to allocate memory for the group check\n");
-+		return -ENOMEM;
-+	}
-+
-+	evlist__for_each_entry(evlist, evsel) {
-+		struct evsel *leader = evsel__leader(evsel);
-+		struct group_check *g;
-+
-+		/*
-+		 * __perf_evlist__propagate_maps() keeps core.idx contiguous
-+		 * when it removes an evsel, so a leader still in the evlist
-+		 * has 0 <= core.idx < nr_entries.  A member whose leader was
-+		 * unlinked from the evlist is skipped here; the check only
-+		 * applies to groups whose leader is in the evlist.
-+		 */
-+		if (!leader || leader->core.nr_members < 2)
-+			continue;
-+		if (list_empty(&leader->core.node) ||
-+		    leader->core.idx < 0 || leader->core.idx >= nr_entries)
-+			continue;
-+		g = &groups[leader->core.idx];
-+
-+		/*
-+		 * A retire-latency event is read by the TPEBS reader and
-+		 * takes no group fd, so as a member it sits in the group
-+		 * like any other; as a leader it leaves its members
-+		 * without a descriptor to open with, which is the case to
-+		 * refuse.
-+		 */
-+		if (evsel__is_non_perf_event_open_pmu(evsel) ||
-+		    (evsel == leader && evsel__is_retire_lat(evsel))) {
-+			if (!g->unopened)
-+				g->unopened = evsel;
-+		} else if (!evsel__is_retire_lat(evsel)) {
-+			g->has_kernel = true;
-+			/*
-+			 * Take the weak flag from the kernel members: the
-+			 * x86 sort keeps a group merged under a metric
-+			 * leader from passing weak_group down to them.
-+			 */
-+			g->weak |= evsel->weak_group;
-+		}
-+
-+		/*
-+		 * evsel__remove_from_group() leaves such a member in the
-+		 * group, so a weak group holding one cannot be split.
-+		 */
-+		if (evsel != leader && arch_evsel__must_be_in_group(evsel))
-+			g->must_stay = true;
-+	}
-+
-+	evlist__for_each_entry(evlist, evsel) {
-+		struct group_check *g;
-+
-+		if (!evsel__is_group_leader(evsel) || evsel->core.nr_members < 2)
-+			continue;
-+		if (evsel->core.idx < 0 || evsel->core.idx >= nr_entries)
-+			continue;
-+		g = &groups[evsel->core.idx];
-+		if (!g->has_kernel || !g->unopened)
-+			continue;
-+
-+		/*
-+		 * A weak group (:W) says to fall back to opening the
-+		 * events separately when they cannot be grouped.  Split
-+		 * the whole group here, before the open loop sees it, so
-+		 * the first open pass opens every event on its own and no
-+		 * member is left in the middle of the group's span.
-+		 * reset_group is not set, as the group is not being
-+		 * retried.  A member that must stay in the group, such as
-+		 * an Intel topdown counter, cannot be detached, so such
-+		 * a group is refused like a strong one.
-+		 */
-+		if (g->weak && !g->must_stay) {
-+			g->split = true;
-+			g->leader = evsel;
-+			continue;
-+		}
-+
-+		if (g->weak) {
-+			pr_err("A weak group with an event that must stay in it cannot be split: %s\n",
-+			       evsel__name(g->unopened));
-+			pr_err("Put it outside the braces, as in -e '{cycles,instructions},duration_time'.\n");
-+			free(groups);
-+			return -EINVAL;
-+		}
-+
-+		if (evsel__is_tool(g->unopened)) {
-+			pr_err("A tool event cannot be grouped with kernel events: %s\n",
-+			       evsel__name(g->unopened));
-+		} else {
-+			pr_err("An event perf does not open cannot be grouped with kernel events: %s\n",
-+			       evsel__name(g->unopened));
-+		}
-+		pr_err("Put it outside the braces, as in -e '{cycles,instructions},duration_time'.\n");
-+		free(groups);
-+		return -EINVAL;
-+	}
-+
-+	/*
-+	 * Detach every member of the groups marked for splitting in one
-+	 * linear pass over the evlist: the array is indexed by the leader
-+	 * idx, so --for-each-cgroup clones do not turn this into a
-+	 * nested scan.
-+	 */
-+	evlist__for_each_entry(evlist, evsel) {
-+		struct evsel *leader = evsel__leader(evsel);
-+		struct group_check *g;
-+
-+		if (!leader || evsel == leader)
-+			continue;
-+		if (list_empty(&leader->core.node) ||
-+		    leader->core.idx < 0 || leader->core.idx >= nr_entries)
-+			continue;
-+		g = &groups[leader->core.idx];
-+		if (!g->split)
-+			continue;
-+		evsel__remove_from_group(evsel, leader);
-+	}
-+
-+	for (i = 0; i < nr_entries; i++) {
-+		if (groups[i].split)
-+			groups[i].leader->core.nr_members = 0;
-+	}
-+
-+	free(groups);
-+	return 0;
-+}
-+
- int cmd_stat(int argc, const char **argv)
- {
- 	struct opt_aggr_mode opt_mode = {};
-@@ -2947,6 +3134,12 @@ int cmd_stat(int argc, const char **argv)
- 			counter->core.requires_cpu = true;
- 	}
- 
-+	err = check_unopened_in_group(evsel_list);
-+	if (err) {
-+		status = err;
-+		goto out;
-+	}
-+
- 	if (evlist__create_maps(evsel_list, &target) < 0) {
- 		if (target__has_task(&target)) {
- 			pr_err("Problems finding threads of monitor\n");
-diff --git a/tools/perf/tests/shell/stat+tool_group.sh b/tools/perf/tests/shell/stat+tool_group.sh
-new file mode 100755
-index 000000000000..b056865bdc52
---- /dev/null
-+++ b/tools/perf/tests/shell/stat+tool_group.sh
-@@ -0,0 +1,162 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# perf stat event groups mixing tool events and kernel events (no_mlock)
-+
-+set -e
-+export LC_ALL=C
-+
-+out=
-+stderr=
-+err=0
-+skipped=0
-+
-+cleanup() {
-+  rm -f "${out}" "${stderr}"
-+
-+  trap - EXIT TERM INT
-+}
-+
-+trap_cleanup() {
-+  echo "Unexpected signal in ${FUNCNAME[1]}"
-+  cleanup
-+  exit 1
-+}
-+trap trap_cleanup EXIT TERM INT
-+
-+out=$(mktemp /tmp/__perf_test.stat_tool_group.XXXXXX)
-+stderr=$(mktemp /tmp/__perf_test.stat_tool_group.XXXXXX)
-+
-+# A tool event has no event in the kernel: perf reads it from a file such
-+# as /proc/stat, or computes it in perf itself, so it cannot be counted in
-+# a group that is opened with perf_event_open().  A strong group that
-+# mixes one with an event perf opens is refused, whatever the order; a
-+# weak group (:W) is split and the events are counted separately.
-+
-+counted() {
-+  local name="$1" pattern
-+
-+  pattern="^[[:space:]]*[0-9][0-9,.]*[[:space:]]+([^/ ]+/)?(${name})"
-+  pattern="${pattern}([/:][^ ]*)?([[:space:]]+\\([^)]*%\\))?[[:space:]]*$"
-+  grep -qE "${pattern}" "${out}"
-+}
-+
-+syswide=1
-+if ! perf stat -a -e cycles -o /dev/null -- true 2> /dev/null; then
-+  syswide=0
-+fi
-+
-+refused() {
-+  local group="$1" tool="$2" rc=0
-+  shift 2
-+
-+  echo "Testing that perf stat refuses ${group}"
-+  perf stat "$@" -e "${group}" -o "${out}" -- true 2> "${stderr}" || rc=$?
-+
-+  if [ "${rc}" != 22 ]; then
-+    echo "perf stat did not refuse ${group} (${rc})  [Failed]"
-+    cat "${stderr}"
-+    err=1
-+    return
-+  fi
-+  if ! grep -q "cannot be grouped with kernel events: ${tool}" "${stderr}"; then
-+    echo "perf stat refused ${group} without naming ${tool}  [Failed]"
-+    cat "${stderr}"
-+    err=1
-+  fi
-+  if ! grep -q "Put it outside the braces" "${stderr}"; then
-+    echo "perf stat refused ${group} without the hint  [Failed]"
-+    cat "${stderr}"
-+    err=1
-+  fi
-+}
-+
-+split() {
-+  local group="$1" tool="$2" rc=0
-+  shift 2
-+
-+  echo "Testing that perf stat splits weak ${group}"
-+  perf stat "$@" -e "${group}" -o "${out}" -- true 2> "${stderr}" || rc=$?
-+
-+  if [ "${rc}" != 0 ]; then
-+    echo "perf stat failed on weak ${group} (${rc})  [Failed]"
-+    cat "${stderr}"
-+    err=1
-+    return
-+  fi
-+  if ! counted "${tool}"; then
-+    echo "perf stat did not count ${tool} in weak ${group}  [Failed]"
-+    cat "${out}"
-+    err=1
-+  fi
-+}
-+
-+refused '{user_time,cycles}' user_time
-+refused '{cycles,user_time}' user_time
-+refused '{duration_time,cycles}' duration_time
-+refused '{cycles,duration_time}' duration_time
-+
-+split '{user_time,cycles}:W' user_time
-+split '{cycles,user_time}:W' user_time
-+split '{duration_time,cycles}:W' duration_time
-+split '{cycles,duration_time}:W' duration_time
-+
-+cpu=$(awk -F'[-,]' '{print $1; exit}' /sys/devices/system/cpu/online 2>/dev/null || true)
-+if [ -n "${cpu}" ]; then
-+  refused '{user_time,cycles}' user_time -C "${cpu}"
-+  split '{user_time,cycles}:W' user_time -C "${cpu}"
-+else
-+  echo "No online CPU, cannot test -C  [Skipped]"
-+  skipped=$((skipped + 1))
-+fi
-+
-+refused '{user_time,cycles}' user_time -p $$
-+
-+if [ "${syswide}" = 0 ]; then
-+  echo "perf stat cannot use -a here  [Skipped]"
-+  skipped=$((skipped + 1))
-+else
-+  refused '{user_time,cycles}' user_time -a
-+  split '{user_time,cycles}:W' user_time -a
-+fi
-+
-+echo "Testing that a tool-only group is accepted"
-+if ! perf stat -e '{user_time,system_time}' -o "${out}" -- true 2> "${stderr}"; then
-+  echo "perf stat rejected a tool-only group  [Failed]"
-+  cat "${stderr}"
-+  err=1
-+elif ! counted user_time || ! counted system_time; then
-+  echo "perf stat did not count both tool events  [Failed]"
-+  cat "${out}"
-+  err=1
-+fi
-+
-+echo "Testing that a tool event on its own is accepted"
-+if ! perf stat -e user_time -o "${out}" -- true; then
-+  echo "perf stat rejected a tool event on its own  [Failed]"
-+  err=1
-+elif ! counted user_time; then
-+  echo "perf stat did not print user_time  [Failed]"
-+  cat "${out}"
-+  err=1
-+fi
-+
-+echo "Testing that the default events still work"
-+rc=0
-+perf stat -o "${out}" -- true 2> "${stderr}" || rc=$?
-+if [ "${rc}" != 0 ]; then
-+  echo "perf stat failed on default events (${rc})  [Failed]"
-+  cat "${stderr}"
-+  err=1
-+fi
-+
-+cleanup
-+
-+if [ "${err}" = 0 ] && [ "${skipped}" -gt 0 ]; then
-+  echo "perf stat tool event group test [Success] (${skipped} skipped)"
-+elif [ "${err}" = 0 ]; then
-+  echo "perf stat tool event group test [Success]"
-+else
-+  echo "perf stat tool event group test [Failed]"
-+fi
-+
-+exit "${err}"
+The first two patches are selftests fixes that were posted on their own
+[1] [2] and are not in mainline yet. Without the first, most selftests fail
+to build in tools_build. Without the second, "make -s" still prints a line
+for every selftest program it compiles. They are included so that the
+series applies to mainline as it is.
+
+I used LLM coding assistants to write and review these patches. I reviewed
+and tested every change.
+
+Changes in v5:
+- Rebase onto v7.4-rc7.
+- 1/9, 2/9: New in this series. The two selftests lib.mk patches it
+  needs, so that it no longer has prerequisites.
+- 4/9 (was 2/7): Collect what each tool prints on stderr and show it
+  when the tools are built, one tool after the other, below a line
+  naming the tool's directory. Compilers running in parallel no longer
+  write into each other's warnings, and it is clear which tool a file
+  name belongs to (Nathan). Build the tools with --output-sync=target
+  on GNU make 4.4 and later. Name the tool's directory in the failure
+  message.
+- 5/9 (was 3/7): Move the comment that describes MINIMAL=1, so that the
+  patch does not conflict with perf-tools-next.
+- 6/9 (was 4/7): perf can only be built without MINIMAL=1 when Kconfig
+  also finds a python-config whose Python is 3.9 or later on the build
+  machine, as jevents does not build without one. Follow the change to
+  the build macro in 4/9.
+- 7/9 (was 5/7): Follow the change to the build macro in 4/9.
+- 9/9 (was 6/7): Moved to the end of the series, together with the
+  mentions of "make all" in the Kconfig help text and in
+  tools/Makefile.kbuild.
+
+Changes in v4:
+- 2/7: Check for glibc with the 64-bit flag that CC_CAN_LINK uses, so a
+  compiler that defaults to 32-bit is not taken for one without glibc.
+  Rebuild a tool when the compiler changes. The rebuild check only
+  looks at files, not at directories.
+- 4/7: perf can only be built without MINIMAL=1 when pkg-config, libelf
+  and libtraceevent are found for the target, and never with
+  COMPILE_TEST, so a randconfig build does not fail over a missing
+  library.
+- 5/7: Keep the vDSO selftest from running "make headers" in the kernel
+  build a second time. Leave the headers the kernel build generates out
+  of the rebuild check, which rebuilt the vDSO and x86 selftests on
+  every build in the source tree. Rebuild the selftests when a makefile
+  under tools/scripts or scripts/subarch.include changes.
+
+Changes in v3:
+- Rebase onto v7.4-rc1 and drop the RFC prefix.
+- 3/7: The perf-tools-next changes are in mainline now, so MINIMAL=1 sets
+  NO_PYTHON_MODULE instead of NO_LIBPYTHON and also sets NO_MYPY and
+  NO_PYLINT. This is the version that was posted on its own [3]. Add the
+  Acked-by tags from Namhyung and Arnaldo.
+- 4/7: Add Namhyung's Acked-by.
+- 5/7: Add Shuah's Reviewed-by. Add entries for the selftests new in v7.4
+  that build with only a C library: filesystems/configfs,
+  filesystems/file_stressor, filesystems/freeze and nfsd.
+
+Changes in v2:
+- 1/7: Add Thomas's Reviewed-by.
+- 2/7: Put each "depends on" condition on its own line. Allow UML: the
+  tools are built for the architecture UML runs on (HEADER_ARCH), as
+  their build systems do not know ARCH=um. Drop the
+  PYTHONDONTWRITEBYTECODE export, as 5479e1a13b75 ("perf tools: Put
+  Python bytecode in output directory") in perf-tools-next keeps perf's
+  bytecode in its output directory.
+- 3/7: New. Add MINIMAL=1 to perf, which turns off every optional
+  feature, as Ian suggested.
+- 4/7: Build perf with MINIMAL=1 instead of a list of NO_* variables.
+- 5/7: As with "make kselftest-all", a selftest that fails to build no
+  longer fails the build unless FORCE_TARGETS is set, and
+  kselftest_deps.sh lists the libraries it needs that the compiler
+  cannot link with. Also rebuild the selftests when headers under
+  tools/arch change, the vDSO test when kernel headers change, and the
+  x86 tests when the x86 headers they include change.
+
+v4: https://lore.kernel.org/r/20261112195427.3411746-1-sashal@kernel.org
+v3: https://lore.kernel.org/r/20261102021253.2545235-1-sashal@kernel.org
+v2: https://lore.kernel.org/r/20261016143143.3613501-1-sashal@kernel.org
+v1: https://lore.kernel.org/r/20261011233647.2454648-1-sashal@kernel.org
+
+[1] https://lore.kernel.org/r/20261011223358.2327625-6-sashal@kernel.org
+[2] https://lore.kernel.org/r/20261201180855.740952-3-sashal@kernel.org
+[3] https://lore.kernel.org/r/20261018135321.3986899-1-sashal@kernel.org
+
+Sasha Levin (9):
+  selftests: lib.mk: define LINK.c, COMPILE.S and LINK.S when make has
+    none
+  selftests: lib.mk: Do not print the build steps with make -s
+  kbuild: factor the userspace ABI flags out into KBUILD_USERABI
+  kbuild: add "make tools_build" to build userspace tools from tools/
+  perf build: Add MINIMAL=1 to build without optional features
+  tools: build perf in tools_build
+  tools: build kernel selftests in tools_build
+  Documentation: describe building tools with the kernel
+  kbuild: build the tools selected in tools/Kconfig as part of "make
+    all"
+
+ .gitignore                                 |   5 +
+ Documentation/dev-tools/kselftest.rst      |   4 +
+ Documentation/kbuild/kbuild.rst            |   4 +-
+ Documentation/process/submit-checklist.rst |   5 +
+ Makefile                                   |  25 +-
+ lib/Kconfig.debug                          |   2 +
+ tools/Kconfig                              | 352 +++++++++++++++++++++
+ tools/Makefile.kbuild                      | 245 ++++++++++++++
+ tools/perf/Makefile.config                 |   8 +-
+ tools/perf/Makefile.perf                   |  42 ++-
+ tools/perf/tests/make                      |   8 +-
+ tools/testing/selftests/lib.mk             |  15 +-
+ 12 files changed, 689 insertions(+), 26 deletions(-)
+ create mode 100644 tools/Kconfig
+ create mode 100644 tools/Makefile.kbuild
+
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
 2.53.0
 
