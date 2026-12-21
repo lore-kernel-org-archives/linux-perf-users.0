@@ -1,96 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869409;
-	b=AqWTwWgwEG9m8iAGFpDty38NsGzoHC4Cjp+DasDg1u8/AZ6MgO52O6VTk+gJllHmV32n
-	 JO3OC6nHsUOBa+nI1RauO2A21+XUxiDET4BNy0P4Sad6qoCWRapvAyqBFyEiimoZDW51N
-	 AxdMyuYIjmwQaGSVcgq3gfoslIGIGBUqUwdjKJKHcCQW2zBmY7lPfxETbLHcJvySATyhM
-	 +8bQexTJhAmcViX+1EAA95idulSRP1Uzo8PgKOvtGEmzMkt6/nJLF9sSgQT6B9VCIExha
-	 ze+8vfp1CDslHtmhikvCltTaHvRrU+QLrP0CCtxbNASpsmXTNTUckRb6qhs1lvDCtYg==
+	t=1797869847;
+	b=FgAVXemCuB811JYu6Qhk1Xqtrll+sE8oV3eFqV7TWvmC6X6T5sFxeop1ifgYmhVUAp2M
+	 6L2jUOQodHUM/NHTRg6FXqY0fftzyBpPk7g48wWPTS5ek4Or9FXZ606vvcQdsM4Hmv3bl
+	 Ez4oCgJQL3F36l1y9j7w4E9gnoDWiPD2E9VudhJFNeitLA0wwA+FCjs4m6Txgb1bgSngZ
+	 dYqpSk/N9aP8hSPmLhRBDa8uqMkRgYgkdQhfA4NvlfkawFlc0oTK9mcs3MkfodhrBKD9/
+	 56IMksBLCGAKO6mkJNJUe+DPmcevsLQMlVQkRzoatf8Bkj8TrVmHSrJ1+lw78WdbX2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869409;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=6kqDgIhiyL5ULpeR4Hihy+mMGgLpshJbNlyMbZiHlOY=;
-	b=SL5Hc70hehcotPu1Bhc1HnOInn3OcRC9xwnopRAt+RP4r5vngrFYLjsJqcpPTwn/RqUF
-	 6Ojw5pOxMM8mMEtLh0N0aSvs3vSRNUl6ck4nI/JK5MEPJO7H9Y76d8cVxe96aNAEqt7m6
-	 IfPlgkE+7K1sBAFlcsi46q2qWkEqvZhJj0qOul1H385Y0PR0M1C/2HP58iQujbFUzcUax
-	 9GM2qyYrhC2v9DY6Ex7oodyalfEdxuQ5ZDCFdg9X+hAplptBAzkOBsrcWqBN7RlZT9S//
-	 x4yndazjxN3idsKCDtDi8DUeo7okph6MUMFD+Op8gqMxnuR4SYy457G8U79zuSX9SpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869847;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lokzuDH29vEGPsWQb03oEOJfk1gQ6TdF6n9+9TV7rMU=;
+	b=cRbtOEPAVuDQCAl7SWrRjhBu80talDVZI+ma0kfInwx2WqJM72nSoFjWP5ilT1snPI8V
+	 zJDxfUapkpDryrFeMQ12YvF+azg5dVBQj0QZwy1+jh6wGlPzlpIU17K16SBiKQXQTGC0O
+	 PE3AmFQwKJ2Esb2vuHF0QSeL3TifB9p90Ngr1DQ7OElC5QkOm/aBshBfCF/fvCXI89CiG
+	 GLEFXZSOr8LYyn8wTy3g7/R9P1cR5RWUSP+h91kqmnuPcxIAxG3g0QaThy2tdSIJWxzOp
+	 MHmG3fTAVY8vPqHXTyf/bNh1OBFt2dCV+1U5Gw4/NrnFTfiqlMv+0tNNrm72fa6w0AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PZ0LaAuQ;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=PfaPLCE1;
+	arc=none smtp.remote-ip=115.124.30.99
+Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 792F8606A334;
-	Mon, 21 Dec 2026 16:10:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 792F8606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 468A7606A338;
+	Mon, 21 Dec 2026 16:17:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 468A7606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PZ0LaAuQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797869407; x=1829405407;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=6kqDgIhiyL5ULpeR4Hihy+mMGgLpshJbNlyMbZiHlOY=;
-  b=PZ0LaAuQrynjRY7g59jckeXb5wWEr/nftLCJVwSWsdQhiO3alK4rl+Vd
-   zkOPMnuNzjz07WFabH3Ez2QiF7GbJb6KaFNaoe+DRgVwNBQLeQUWRfuQr
-   8mJu8cIeyJksCLlBBrzIMF/VDwxP+PCYTjyvCzVHe2JnjK60hXJdDnRy8
-   vmXicPzkV7mwK+/6hxAlr1qdI/wqvlsEnOA8LfPszwryt0O1Gpg5a/2MF
-   DcEq9ZLGEG/LlAsm5yNaL3LPjq5JbTmpunzZCYk16ovOANWF/6l2Fggri
-   mwUbMDgUVVTXqywxyKjp2CBVbAglPF1GZ3q1QT0QHQzAOIQGQzcCfKoRK
-   w==;
-X-CSE-ConnectionGUID: powj/skLS6iI0yoHcjzG0A==
-X-CSE-MsgGUID: hJxMw2RfQJei5FuQ+0NWUg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6896875"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6896875"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 08:10:06 -0800
-X-CSE-ConnectionGUID: yGDpbq1YQuiqM4liYuugVA==
-X-CSE-MsgGUID: Gy1EJPuWRuSkTZvEYxZjwQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18863578"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 21 Dec 2026 08:10:01 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xffxX-000000000RD-0QOC;
-	Mon, 21 Dec 2026 16:09:59 +0000
-Date: Mon, 21 Dec 2026 17:09:40 +0100
-From: kernel test robot <lkp@intel.com>
-To: Sasha Levin <sashal@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>, linux-kbuild@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, Sasha Levin <sashal@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	linux-kselftest@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=PfaPLCE1
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797869842; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=lokzuDH29vEGPsWQb03oEOJfk1gQ6TdF6n9+9TV7rMU=;
+	b=PfaPLCE1Jbjd6VUhomNpIfkaEYksyQm+VmOX/BI3t8DJveG2ch9XyykgzP8oU1R5WEIA4KyASfaYRO1sQOgDfCbpfLXFLJGHF4c17Lb6GwROMOvD2ebWgYHbeVKDE3qiNtlFPIIRT4Rl92m6wkHPiHd3tMelUVQ6B2dURJ7h26Y=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R941e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHwxjnu_1797869820;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XHwxjnu_1797869820 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 22 Dec 2026 00:17:22 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: will@kernel.org,
+	mark.rutland@arm.com
+Cc: bwicaksono@nvidia.com,
+	ilkka@os.amperecomputing.com,
+	linux-arm-kernel@lists.infradead.org,
 	linux-perf-users@vger.kernel.org,
-	Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Thorsten Leemhuis <linux@leemhuis.info>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 9/9] kbuild: build the tools selected in tools/Kconfig
- as part of "make all"
-Message-ID: <20261221170532.V1QeQtzu-lkp@intel.com>
-References: <20261220024640.1480089-10-sashal@kernel.org>
+	linux-kernel@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH] perf/arm_cspmu: nvidia: Preserve legacy PMU matching
+Date: Tue, 22 Dec 2026 00:16:58 +0800
+Message-ID: <20261221161658.4036085-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -100,46 +64,158 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220024640.1480089-10-sashal@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-Hi Sasha,
+Commit 82dfd72bfb03 ("perf/arm_cspmu: nvidia: Add revision id
+matching") included variant and revision bits in every match. This
+dropped the existing product-only behavior for legacy PMUs when either
+field is nonzero.
 
-kernel test robot noticed the following build warnings:
+Restore product-only matching for products that have no version-specific
+entries. Do not use this fallback for products with exact entries: an
+unknown version must use the generic implementation rather than the
+events and operations of another implementation sharing the product ID.
+Add the observed SCF variant/revision as an exact entry.
 
-[auto build test WARNING on 0c2bc7e77f8a46125d6da37a048612fe7dd4be24]
+Match exact entries first, use the generic implementation when a product
+has exact entries but none matches, then try product-only legacy entries,
+and finally fall back to the generic implementation.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Sasha-Levin/selftests-lib-mk-define-LINK-c-COMPILE-S-and-LINK-S-when-make-has-none/20261219-214632
-base:   0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-patch link:    https://lore.kernel.org/r/20261220024640.1480089-10-sashal%40kernel.org
-patch subject: [PATCH v5 9/9] kbuild: build the tools selected in tools/Kconfig as part of "make all"
-config: x86_64-randconfig-r2109-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221170532.V1QeQtzu-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221170532.V1QeQtzu-lkp@intel.com/reproduce)
+Fixes: 82dfd72bfb03 ("perf/arm_cspmu: nvidia: Add revision id matching")
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+---
+ drivers/perf/arm_cspmu/nvidia_cspmu.c | 76 ++++++++++++++++++++++-----
+ 1 file changed, 63 insertions(+), 13 deletions(-)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221170532.V1QeQtzu-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
-   coredump_worker_test.c: In function 'find_thread':
->> coredump_worker_test.c:241:61: warning: '%s' directive output may be truncated writing up to 255 bytes into a region of size between 41 and 51 [-Wformat-truncation=]
-     241 |                 snprintf(path, sizeof(path), "/proc/%d/task/%s/comm", pid, de->d_name);
-         |                                                             ^~
-   coredump_worker_test.c:241:17: note: 'snprintf' output between 19 and 284 bytes into a destination of size 64
-     241 |                 snprintf(path, sizeof(path), "/proc/%d/task/%s/comm", pid, de->d_name);
-         |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   coredump_worker_test.c: In function 'log_threads':
-   coredump_worker_test.c:317:61: warning: '%s' directive output may be truncated writing up to 255 bytes into a region of size between 41 and 51 [-Wformat-truncation=]
-     317 |                 snprintf(path, sizeof(path), "/proc/%d/task/%s/status", pid, de->d_name);
-         |                                                             ^~
-   coredump_worker_test.c:317:17: note: 'snprintf' output between 21 and 286 bytes into a destination of size 64
-     317 |                 snprintf(path, sizeof(path), "/proc/%d/task/%s/status", pid, de->d_name);
-         |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+diff --git a/drivers/perf/arm_cspmu/nvidia_cspmu.c b/drivers/perf/arm_cspmu/nvidia_cspmu.c
+index af256f662731..44ab9edf737f 100644
+--- a/drivers/perf/arm_cspmu/nvidia_cspmu.c
++++ b/drivers/perf/arm_cspmu/nvidia_cspmu.c
+@@ -63,6 +63,7 @@
+ #define NV_GENERIC_FILTER_ID_MASK    GENMASK_ULL(31, 0)
+ 
+ #define NV_PRODID_MASK	(PMIIDR_PRODUCTID | PMIIDR_VARIANT | PMIIDR_REVISION)
++#define NV_PRODID_LEGACY_MASK	PMIIDR_PRODUCTID
+ 
+ #define NV_FORMAT_NAME_GENERIC	0
+ 
+@@ -810,7 +811,7 @@ static const struct nv_cspmu_match nv_cspmu_match[] = {
+ 	},
+ 	{
+ 	  .prodid = 0x10400000,
+-	  .prodid_mask = NV_PRODID_MASK,
++	  .prodid_mask = NV_PRODID_LEGACY_MASK,
+ 	  .name_pattern = "nvidia_nvlink_c2c1_pmu_%u",
+ 	  .name_fmt = NAME_FMT_SOCKET,
+ 	  .template_ctx = {
+@@ -828,7 +829,7 @@ static const struct nv_cspmu_match nv_cspmu_match[] = {
+ 	},
+ 	{
+ 	  .prodid = 0x10500000,
+-	  .prodid_mask = NV_PRODID_MASK,
++	  .prodid_mask = NV_PRODID_LEGACY_MASK,
+ 	  .name_pattern = "nvidia_nvlink_c2c0_pmu_%u",
+ 	  .name_fmt = NAME_FMT_SOCKET,
+ 	  .template_ctx = {
+@@ -846,7 +847,7 @@ static const struct nv_cspmu_match nv_cspmu_match[] = {
+ 	},
+ 	{
+ 	  .prodid = 0x10600000,
+-	  .prodid_mask = NV_PRODID_MASK,
++	  .prodid_mask = NV_PRODID_LEGACY_MASK,
+ 	  .name_pattern = "nvidia_cnvlink_pmu_%u",
+ 	  .name_fmt = NAME_FMT_SOCKET,
+ 	  .template_ctx = {
+@@ -880,6 +881,24 @@ static const struct nv_cspmu_match nv_cspmu_match[] = {
+ 		.init_data = NULL
+ 	  },
+ 	},
++	{
++	  .prodid = 0x2CF7B000,
++	  .prodid_mask = NV_PRODID_MASK,
++	  .name_pattern = "nvidia_scf_pmu_%u",
++	  .name_fmt = NAME_FMT_SOCKET,
++	  .template_ctx = {
++		.event_attr = scf_pmu_event_attrs,
++		.format_attr = scf_pmu_format_attrs,
++		.filter_mask = 0x0,
++		.filter_default_val = 0x0,
++		.filter2_mask = 0x0,
++		.filter2_default_val = 0x0,
++		.get_filter = nv_cspmu_event_filter,
++		.get_filter2 = NULL,
++		.data = NULL,
++		.init_data = NULL
++	  },
++	},
+ 	{
+ 	  .prodid = 0x2CF20000,
+ 	  .prodid_mask = NV_PRODID_MASK,
+@@ -1001,26 +1020,57 @@ static char *nv_cspmu_format_name(const struct arm_cspmu *cspmu,
+ 			impl->name = default_op; \
+ 	} while (false)
+ 
++static bool nv_cspmu_product_has_exact_entry(u32 pmiidr)
++{
++	const struct nv_cspmu_match *match;
++
++	for (match = nv_cspmu_match; match->prodid; match++) {
++		if (match->prodid_mask == NV_PRODID_MASK &&
++		    FIELD_GET(PMIIDR_PRODUCTID, match->prodid) ==
++		    FIELD_GET(PMIIDR_PRODUCTID, pmiidr))
++			return true;
++	}
++
++	return false;
++}
++
++static const struct nv_cspmu_match *nv_cspmu_match_get(u32 pmiidr)
++{
++	const struct nv_cspmu_match *match;
++
++	for (match = nv_cspmu_match; match->prodid; match++) {
++		if (match->prodid_mask == NV_PRODID_MASK &&
++		    (match->prodid & NV_PRODID_MASK) ==
++		    (pmiidr & NV_PRODID_MASK))
++			return match;
++	}
++
++	/* Products with exact entries use generic for unknown versions. */
++	if (nv_cspmu_product_has_exact_entry(pmiidr))
++		return match;
++
++	for (match = nv_cspmu_match; match->prodid; match++) {
++		if (match->prodid_mask == NV_PRODID_LEGACY_MASK &&
++		    (match->prodid & NV_PRODID_LEGACY_MASK) ==
++		    (pmiidr & NV_PRODID_LEGACY_MASK))
++			return match;
++	}
++
++	/* The terminating entry is the generic implementation. */
++	return match;
++}
++
+ static int nv_cspmu_init_ops(struct arm_cspmu *cspmu)
+ {
+ 	struct nv_cspmu_ctx *ctx;
+ 	struct device *dev = cspmu->dev;
+ 	struct arm_cspmu_impl_ops *impl_ops = &cspmu->impl.ops;
+-	const struct nv_cspmu_match *match = nv_cspmu_match;
++	const struct nv_cspmu_match *match = nv_cspmu_match_get(cspmu->impl.pmiidr);
+ 
+ 	ctx = devm_kzalloc_obj(dev, struct nv_cspmu_ctx);
+ 	if (!ctx)
+ 		return -ENOMEM;
+ 
+-	/* Find matching PMU. */
+-	for (; match->prodid; match++) {
+-		const u32 prodid_mask = match->prodid_mask;
+-
+-		if ((match->prodid & prodid_mask) ==
+-		    (cspmu->impl.pmiidr & prodid_mask))
+-			break;
+-	}
+-
+ 	/* Initialize the context with the matched template. */
+ 	memcpy(ctx, &match->template_ctx, sizeof(struct nv_cspmu_ctx));
+ 	ctx->name = nv_cspmu_format_name(cspmu, match);
