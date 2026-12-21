@@ -1,110 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870292;
-	b=lsZGbVdC9vGBuBe0pktmt5AADbKmHIFmk4yQbrzx/6v0tqhPbGmHq7ryCxOX2648TVvY
-	 t/QJEYlTZibrtFoxxomyFatpPZO8Uqxs53Srfaen4xGS35kSsCnyx3X2qlvtQHF7TmlsE
-	 qN6CPaZ/wQ4asgn+0FWlDASXdC+iudSvGc9EOuIlA9kctmi1jbXVkNzTAOk/IW17eBj4X
-	 EaTT6l3S+r4GLYNGc19IvHP7wqLVcd2Q/0iOAAR7NHrYmMWn6AsKojfw+rScnqrPtOJzx
-	 VS7RvfBo5XALFDsU6kGUQCDbZARKViZA6808y/LqHDjukXbNeWglVeyaJUyX+tgNqhA==
+	t=1797870345;
+	b=WofXsns04pa3V/ll6VNcUwF31Yh0IC83NWUBon8yAHnOdHiADyTyrDGKxiKhX+GjEGoO
+	 gS1puQm9L3VZYvvOUqSZEURA62sgYVr5lO5+NBhfJb7xwOf1T34dfDqupKNg63pOW60qh
+	 obBhrjCrQrCcbygSEjJEHV8PVmzUZYlMe2jhKPMa19qILu+EhCowZI9kyB5AqLAbC19PH
+	 w5Z9lwWvnykQuWh4LtW7kIweBv0wgghhV1sA+iBDJUFHdtGrdfxtB+G7Ilk7xPwCHaqi8
+	 HP7vOLghM8N1jFvj799ylj4KldIW6VVcFKHZDjcb0zr0QjIV/UKX977tkOaVmXyL5Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870292;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=SNrDYht0xfCkhZ5UoBk0lKN8EweB5hiYb9rAAWZnggE=;
-	b=jjSyKAJC9AGd8/5OoVm012A3htc1NY528avdSH4EI3n+u/O9LphQSq0vFuLMJaCHh/Z2
-	 z/gTEi6yNE6Spc3ucrtAYN/XBxplYfSsUw2aHcsBasuELIQW5IGYpt0aM3b3jaMK6arX2
-	 ZoRAJNESAzJ+KJv2zgyYaGbep6hqLSzTxVsHEqaKMDVXdJPzNLKzY7TSFva2OtcED7TRY
-	 P9yERvkUnivTQn0BoTUyVbIyyWS63xyVEZv66omnulMyiNJDwi6wcMB2TF5+SPEycFs6A
-	 /ufrr/5qSc+HbAjmuVIarFEQrx8mHwAI9KTjwXIO83o9BT2z/frjMAvDB49kKKm6mOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870345;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=wB00UbDSy090Qcv8JIo3YqJUmYNhwt7mnUS2tdQVV5A=;
+	b=4TP3Rimdxt5vFtxMURSVdTdMifPiniP4aLCRgqR9ksRp+mYPkvu7CRH7i5ByDJdMUSfd
+	 +Rfj2q46+jpxXtncpnF8RXTroAHEIIxA9oXka0ew37utIGQG56sP/f189A8WofqSRwg5y
+	 G4IIdV2vYz4DY5dSmbBsw07fbpOSrbCgnsJdhXg8g6h4P839G8oHm2et0SBlfNtmvOeUB
+	 RFwQsWv6APk+3lIHbMkZAnxFaSAbgRTuQ9jM2cSKYxoMti9l+W+jjWJaV8FUwehbIrZSg
+	 JQPLF83AYv3ogU2/pHIjmfjNTAEv7lfqyWecU/3YaUskOScEUQlospgnKRlCEb5repA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=udiuAgst;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=1aGq7vjg;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBSweaVS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DDA9606A333;
-	Mon, 21 Dec 2026 16:24:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DDA9606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64C94606A31A
+	for <linux-perf-users@vger.kernel.org>; Mon, 21 Dec 2026 16:25:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=udiuAgst;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=1aGq7vjg
-Date: Mon, 21 Dec 2026 17:24:46 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797870289;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SNrDYht0xfCkhZ5UoBk0lKN8EweB5hiYb9rAAWZnggE=;
-	b=udiuAgstvB1Sq68vn0tq4zaacUeAXSeKqEcpKIIAm43BWgWH8skuEKCB/eNRTXeEGHu1Oe
-	jWEtd72EFNUK+J129KsTFreqopxtTVlNIflSjQOdCTAFP49inA8MyKZ6a8AEc8BYWiyjRr
-	lHgUH4XWuT8lFEUnLSSGYFRho6+zDDDdZ9+h5UiauBPEqv8TZokEE+lagkLejxKukWkaVd
-	drTRUDUvgzc4TuWWTEl+gifMhDjJHP20hVSsNPnOFhUry9wpyv7gGWHKG9DwsrZNlUNa1Y
-	bRSP1SpRDfRJMi7vQxc0d4qDorRBQK5vXBXvXX8b6+RMcbOpjGQJC3bnLrW2kA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797870289;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SNrDYht0xfCkhZ5UoBk0lKN8EweB5hiYb9rAAWZnggE=;
-	b=1aGq7vjgBrz+u4iZSU375R4DeVbu5Qvmfmshm+x/GJevXWmjV334/CIxvf0M4pFIRi+wU8
-	7dHp9irAKmjzwKBA==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: =?utf-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Paul Burton <paulburton@kernel.org>,
-	James Hogan <jhogan@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Dengcheng Zhu <dzhu@wavecomp.com>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Kevin Cernekee <cernekee@gmail.com>,
-	Jonas Gorski <jonas.gorski@gmail.com>,
-	John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>,
-	Jiaxun Yang <jiaxun.yang@flygoat.com>,
-	Wu Zhangjin <wuzhangjin@gmail.com>,
-	David Daney <ddaney@caviumnetworks.com>,
-	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sanjay Lal <sanjayl@kymasys.com>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Qi Zheng <qi.zheng@linux.dev>, linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
-	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
-	Gregory CLEMENT <gregory.clement@bootlin.com>,
-	=?utf-8?Q?Beno=C3=AEt?= Monin <benoit.monin@bootlin.com>,
-	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH 10/21] MIPS: traps: enable interrupts before sending
- SIGBUS on bus error
-Message-ID: <20261221162446.wvtS_gMZ@linutronix.de>
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
- <20261218-rt-mips-preempt-rt-v1-10-860f28dc63e9@bootlin.com>
- <20261221143248.qYFbdX5B@linutronix.de>
- <DNQJC5565364.301J7IBQB0O4I@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBSweaVS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DE5D1F000DB;
+	Mon, 21 Dec 2026 16:25:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797870345;
+	bh=wB00UbDSy090Qcv8JIo3YqJUmYNhwt7mnUS2tdQVV5A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dBSweaVS2+FEALMgw8WgI+7MAp42wu2+iE5AQu7NDJi3+T85klN/kzhI2UlsSNJdR
+	 fMcwddP2kGp2Tv98L/tuJaWx0M1Xx1RAfMZbmlhwv6+aZOsh9NAAhyoUp5xYJPdD+3
+	 SHCQD1j0j7EV8HNfuippuI67UVq5soFNr6QCTUQMS2Ze7q9ZAFxzyQGQgKvgKKKvFa
+	 jWSM4glI7MHo53iIyT0k4Lta/BQuuvTWpz0d/z+n78oKdXQPrbpU86lVutZ61Oc0sB
+	 dYwQKIYxe/OxF69IDBVCW4bSkYlOTDW1pvaZt+LvcZHRvkhfqvS0BezTJBUNjBMFx5
+	 74FTYgb6RTRuA==
+Message-ID: <sashiko-outbox-281935@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] perf/arm_cspmu: nvidia: Preserve legacy PMU matching
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiangtian Feng" <jiangtianfeng@linux.alibaba.com>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261221161658.4036085-1-jiangtianfeng@linux.alibaba.com>
+References: <20261221161658.4036085-1-jiangtianfeng@linux.alibaba.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -114,51 +59,121 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <DNQJC5565364.301J7IBQB0O4I@bootlin.com>
+Date: Mon, 21 Dec 2026 16:25:44 +0000
 
-On 2026-12-21 17:01:45 [+0100], Th=C3=A9o Lebrun wrote:
-> Hello Sebastian,
-Hi Th=C3=A9o,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] perf/arm_cspmu: redundant 3-pass lookup in nv_cspmu_match_get()
+--
 
-> Reading the code for breakpoints (do_bp), trap (do_tr) and
-> watch (do_watch), they all look safe.
->  - do_bp/do_tr come from user mode so they have irqs on.
->  - do_watch does an explicit local_irq_enable().
+commit 18b70fec0104874da374b1c8d17fc244617029f8
+Author: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 
-So no exception opcode which sends a signal. Good.
+perf/arm_cspmu: nvidia: Preserve legacy PMU matching
 
-> Also tested on EyeQ5 HW.
->=20
-> ---
->=20
-> However, found one more instance of a signal sent with irqs-off: ptrace
-> to edit FCSR (FPU control and status register). See __sanitize_fcr31()
-> which emits the signal. I reproduced it easily on hardware.
+This commit restores product-only matching for legacy NVIDIA PMUs, adds an
+exact match entry for an observed SCF variant/revision, and replaces the
+single-pass lookup in nv_cspmu_init_ops() with nv_cspmu_match_get().
 
-in switch_to(). nice.
+> diff --git a/drivers/perf/arm_cspmu/nvidia_cspmu.c b/drivers/perf/arm_csp=
+mu/nvidia_cspmu.c
+> index 1e9e52cbec097..89c8a11fbb510 100644
+> --- a/drivers/perf/arm_cspmu/nvidia_cspmu.c
+> +++ b/drivers/perf/arm_cspmu/nvidia_cspmu.c
 
-> ---
->=20
-> The ip22_be_interrupt() report by Sashiko [0] looks valid as well: the
-> kernel sends a signal from a hardirq.
->=20
-> I don't want to discriminate by age usually, but here IP22/IP28 are from
-> before the year 2000. I would take a patch in this series if someone
-> wants them supported, but if I get zero comment I'll instead do:
->=20
-> config MIPS
->     select ARCH_SUPPORTS_RT if !MACH_DECSTATION && !PCI_LANTIQ && !SGI_IP=
-22 && !SGI_IP28
+[ ... ]
 
-Sure. At least one spot where to look at if someone gets a IP22 to boot
-:)
-Another thing is that on PREEMPT_RT the kernel will behave like a SMP
-system even if the system has just a single CPU. Therefore the older UP
-systems may run into locking issues in their special drivers (which get
-to exposure otherwise) if they never tested with any lock debugging at
-the time.
+> @@ -1014,26 +1033,57 @@ static char *nv_cspmu_format_name(const struct ar=
+m_cspmu *cspmu,
+>  			impl->name =3D default_op; \
+>  	} while (false)
+> =20
+> +static bool nv_cspmu_product_has_exact_entry(u32 pmiidr)
+> +{
+> +	const struct nv_cspmu_match *match;
+> +
+> +	for (match =3D nv_cspmu_match; match->prodid; match++) {
+> +		if (match->prodid_mask =3D=3D NV_PRODID_MASK &&
+> +		    FIELD_GET(PMIIDR_PRODUCTID, match->prodid) =3D=3D
+> +		    FIELD_GET(PMIIDR_PRODUCTID, pmiidr))
+> +			return true;
+> +	}
+> +
+> +	return false;
+> +}
+> +
+> +static const struct nv_cspmu_match *nv_cspmu_match_get(u32 pmiidr)
+> +{
+> +	const struct nv_cspmu_match *match;
+> +
+> +	for (match =3D nv_cspmu_match; match->prodid; match++) {
+> +		if (match->prodid_mask =3D=3D NV_PRODID_MASK &&
+> +		    (match->prodid & NV_PRODID_MASK) =3D=3D
+> +		    (pmiidr & NV_PRODID_MASK))
+> +			return match;
+> +	}
+> +
+> +	/* Products with exact entries use generic for unknown versions. */
+> +	if (nv_cspmu_product_has_exact_entry(pmiidr))
+> +		return match;
+> +
+> +	for (match =3D nv_cspmu_match; match->prodid; match++) {
+> +		if (match->prodid_mask =3D=3D NV_PRODID_LEGACY_MASK &&
+> +		    (match->prodid & NV_PRODID_LEGACY_MASK) =3D=3D
+> +		    (pmiidr & NV_PRODID_LEGACY_MASK))
+> +			return match;
+> +	}
+> +
+> +	/* The terminating entry is the generic implementation. */
+> +	return match;
+> +}
+> +
+>  static int nv_cspmu_init_ops(struct arm_cspmu *cspmu)
+>  {
+>  	struct nv_cspmu_ctx *ctx;
+>  	struct device *dev =3D cspmu->dev;
+>  	struct arm_cspmu_impl_ops *impl_ops =3D &cspmu->impl.ops;
+> -	const struct nv_cspmu_match *match =3D nv_cspmu_match;
+> +	const struct nv_cspmu_match *match =3D nv_cspmu_match_get(cspmu->impl.p=
+miidr);
+> =20
+>  	ctx =3D devm_kzalloc_obj(dev, struct nv_cspmu_ctx);
+>  	if (!ctx)
+>  		return -ENOMEM;
+> =20
+> -	/* Find matching PMU. */
+> -	for (; match->prodid; match++) {
+> -		const u32 prodid_mask =3D match->prodid_mask;
+> -
+> -		if ((match->prodid & prodid_mask) =3D=3D
+> -		    (cspmu->impl.pmiidr & prodid_mask))
+> -			break;
+> -	}
 
-Sebastian
+[Severity: Low]
+Are nv_cspmu_match_get() and nv_cspmu_product_has_exact_entry() needed here?
+
+In nv_cspmu_match[], the product IDs using NV_PRODID_MASK (0x103, 0x2CF,
+0x107) and NV_PRODID_LEGACY_MASK (0x104, 0x105, 0x106) are disjoint, so the
+original single-pass loop in nv_cspmu_init_ops() produces the same result f=
+or
+every pmiidr value.
+
+Hardcoding checks against NV_PRODID_MASK and NV_PRODID_LEGACY_MASK also
+defeats the per-entry prodid_mask field: any future entry with another mask,
+such as PMIIDR_PRODUCTID | PMIIDR_VARIANT, would be silently skipped and fa=
+ll
+back to the generic entry.
+
+If an exact NV_PRODID_MASK entry is later added for a product that still has
+an NV_PRODID_LEGACY_MASK entry, nv_cspmu_product_has_exact_entry() returns
+true and short-circuits to the generic entry, leaving the legacy entry
+unreachable.
+
+Keeping the original single-pass masked loop (like arm_cspmu_impl_match_get=
+()
+in drivers/perf/arm_cspmu/arm_cspmu.c) avoids both issues with less code.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221161658.4036=
+085-1-jiangtianfeng@linux.alibaba.com?part=3D1
