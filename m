@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797821230;
-	b=YoDEbJIW/bb/5ReMkSZBHgLTJ5xWoC0VkGRTAOwKbtBEYsZ2WXhtxQSyn23tuOukfdGX
-	 RZE0KNyQs49KsS8dd0T/nzhCYm3Eg4ERECPY9loKoSuxoRlhO9RD6X3dfdfaOGxQopazm
-	 WEiA7DJomNomfZdhnIbITzfONeZai5dqgLtt8LVbxEfOrIOOJcE4CCBT+sHYAEsEJuhYl
-	 yrr7ZEH87fk51KdOMjAkaEhgoccuHCw6QQQIZH2XESnzLsa/VtmgdY1tR7SgZFSsYtRyr
-	 lOG4ja/8DiCElNeTaD4UjGDkbAue6wV5l4buR/f0jxW+YyzozvAoklVU5jZESvtt+2g==
+	t=1797821231;
+	b=vJlpuiUTgxoX7Ear6e+NXyqzbb+F0ykbiBl6Mfi/52h+z6zC7Rw3+i24piSZTetr1jyi
+	 XkyIEYYb33JfQzSPaclzJ+2OeD6uEdHI+fCn1vbpdC+XqaU9lG6Tu9849l13uXJ8Q9AQo
+	 ZuUkj+9wsyVMNxP3731S02lANPKae+NIXs60JLQQ0Y259/I1k5NxLvnUUVdv7GUEINMpp
+	 /EC1AOgovjvuCmmmk59DnHDfuKgfXLTwCHqbwMz4KfNxjiKgxEaxvLPM6YaUZSNSguhS8
+	 TabGKaiQ9J00wQMngphScUevozdOfFwU0ThWSD8uze2oKx+RQr1uKysS0Z8hpoUYkOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797821230;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797821231;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=sPcFnkFtWuKkMNenylWiqlaHdjJDGKas4+IizWdYRPw=;
-	b=zlkXCiwOgmI+7hxu8UPHS1K1/Nf3MQ+HbDjhh/R85VeNYI9eBzdAR71AOWFDFW6KNGzs
-	 vEsX2ZVm7nohpU31Q8wPhr+P6JiZdIlqWajPcd2kx9WEtOnpr/gG1bY9MBgYmjh19xEaH
-	 TU/fM0YOufh6hgk0dkPk4cs2dqLb/SLfn5SCm6O15SeFIi04dWO+6wec5zPo8jmGq7jKe
-	 xDvop11mTOhryazEm4W1dL/6EeKiZ4dV5vs2Gd0Ii/Do9lYQWWJNIuPxk3YYdq59z+l8a
-	 gjIhvLL6Iys/a4qDzrVC4yuOLSTcMA+hJMjIhJ0ZIpMaDdNu9Mh0DCpbANEWiDvBrtg==
+	bh=q/tkfrps2Bp6CBLdDYaRLdSui67bmtORabFYmRrZqvc=;
+	b=VNWqNkDriyJgRqm5rHbr9Uqx8+Cypygs7Yma/2FomuuElmtGOTj5gJopycB9uURP2Kky
+	 iCVojqUYR4BhQ2x7aIn4ouinLafGBmumWnwp6U+hpVr4JTVdymrvFbbiFvNScY257vD2c
+	 IHkKacAc0DoMuODglSocgH+N3LiSPWfEy3ws0W/n3H1lyv+HO24+aOo6N+eEWo+/XnPfC
+	 Gw/TD5BfbcTTlCI0mjxfk3rk+sTUmLhlwEcYByRl8UBdlOrmceu/GZGA8bc3ERPoHq3Lh
+	 j4zf4xzAM0aEz+D0wwQgITcbYyWWp0zJzD44VpU9hLwaCc+fPmynVe+0b9GcTav99Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtQa1BjY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cjCbB4ht;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D89D606A31A;
-	Mon, 21 Dec 2026 02:47:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1C09606A31A;
+	Mon, 21 Dec 2026 02:47:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtQa1BjY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E8A81F000DA;
-	Mon, 21 Dec 2026 02:47:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cjCbB4ht
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2F1B1F000D9;
+	Mon, 21 Dec 2026 02:47:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797821230;
-	bh=sPcFnkFtWuKkMNenylWiqlaHdjJDGKas4+IizWdYRPw=;
+	s=k20260515; t=1797821231;
+	bh=q/tkfrps2Bp6CBLdDYaRLdSui67bmtORabFYmRrZqvc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QtQa1BjYT3z6CMWXm3w+G+AmJ+huL9FkMao0ibd+oQnxN0b6brdbcXOgQzs8sXAOK
-	 bde7jZqjL8oB2kLuvIUUG4nTH7nTpTwS9h1KRdGSMqmpzKAq9swePhn98P+RjsFW6B
-	 kci3ZGU1+xT76fsmZZRiVwJaaZDys03kKWM6SWQy0MjeQ186cpkSlH/Id2L2IsGMDu
-	 AyJYx5pEbJ6M3DK4VYBh7bARhiJrJ8sYQSLn+4ed3NqISzhCVFyieXTOczBQuoEF9p
-	 xNYcDglpiEuM1RfNog1N7rPJGMRLB3A7bQWKN7m2TLMW9igvyJSbRNMHi0dwbU9ufi
-	 bKkJ+2rV3qTww==
-Message-ID: <sashiko-outbox-280870@kernel.org>
+	b=cjCbB4htUUH0Ne3IHwABm9iUICnH/E6heH4RqPLDpHDj2KKSLScDyWB6tY6xCW4/i
+	 BiHRpPFP1bEtO4gCEncczAOeGBXKLXkrjKVQzwvdiN85yF1/ZMIAj+Lw5BZlf5Ru2G
+	 2jO6jrRgWM2yJZQ6eFgwJCFJOQ6W78dxQBeI8e0Q2vvfcwuGbsO+xJWkKDd7ItkTZk
+	 ifwn2S2kTUfdCi+VHhL83DAulXGbZMANXonBW+lx4vou1hScEUE9f56ADx4EyYthWf
+	 NV128rNw3nqMI0F8JkNeVSGYYq6g8NoRp/q/wA43ZRpHqYHhaFH31fepqsKPzIy/nx
+	 JwhKRB/TB84Sg==
+Message-ID: <sashiko-outbox-280871@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 4/9] kbuild: add "make tools_build" to build
- userspace tools from tools/
+Subject: Re: [PATCH v5 5/9] perf build: Add MINIMAL=1 to build without
+ optional features
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sasha Levin" <sashal@kernel.org>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
  Schier" <nsc@kernel.org>, linux-kbuild@vger.kernel.org
@@ -54,10 +54,10 @@ Cc: "Shuah Khan" <shuah@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, "I
  Rogers" <irogers@google.com>, "Adrian Hunter" <adrian.hunter@intel.com>, "James
  Clark" <james.clark@linaro.org>, linux-perf-users@vger.kernel.org,
  =?utf-8?b?VGhvbWFzIFdlacOfc2NodWg=?= <linux@weissschuh.net>, "Andrew Morton" <akpm@linux-foundation.org>, "Thorsten
- Leemhuis" <linux@leemhuis.info>
-In-Reply-To: <20261220024640.1480089-5-sashal@kernel.org>
+ Leemhuis" <linux@leemhuis.info>, "Arnaldo Carvalho de Melo" <acme@redhat.com>
+In-Reply-To: <20261220024640.1480089-6-sashal@kernel.org>
 References: <20261220024640.1480089-1-sashal@kernel.org>
- <20261220024640.1480089-5-sashal@kernel.org>
+ <20261220024640.1480089-6-sashal@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -69,184 +69,139 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 02:47:09 +0000
+Date: Mon, 21 Dec 2026 02:47:10 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] tools: dma Makefile omits LDFLAGS and ignores USERLDFLAGS in
-  tools_build
-- [Medium] kbuild: tools/Makefile.kbuild omits --ld-path=3D$(LD) for Clang
-  tool links
-- [Medium] kbuild: tools/Makefile.kbuild leaks CROSS_COMPILE into Clang
-  cross builds
-- [Low] kbuild: TOOLS_BUILD_GLIBC probe fails under Clang with compile
-  USERCFLAGS
-- [Low] kbuild: make -n tools_build creates tools-build directories on
-  disk
-- [Low] kbuild: TOOLS_BUILD_GLIBC evaluates to n under
-  scripts/dummy-tools/gcc
+- [Medium] perf build: MINIMAL=3D1 still runs unconditional
+  PYTHON/PYTHON_CONFIG probing
+- [Low] perf build: MINIMAL=3D1 leaves feature-libopenssl detection
+  unguarded
 --
 
-commit 4227cb069b808e755b0f8194e159394d4938f7d4
+commit 7b5f7b9abc1fc6b3f3c84e5fc7460d343704e0cb
 Author: Sasha Levin <sashal@kernel.org>
 
-kbuild: add "make tools_build" to build userspace tools from tools/
+perf build: Add MINIMAL=3D1 to build without optional features
 
-This commit adds a tools/Kconfig menu and a "make tools_build" target to
-build selected userspace programs under tools/ for the target into
-tools-build/.
+This commit adds a MINIMAL=3D1 option in tools/perf/Makefile.perf to disable
+optional features, BPF skeletons, and lint checks, suppresses related build
+warnings, and switches tests/make's make_minimal target to use it.
 
-> diff --git a/tools/Kconfig b/tools/Kconfig
-> new file mode 100644
-> index 0000000000000..99de0437c14af
-> --- /dev/null
-> +++ b/tools/Kconfig
-> @@ -0,0 +1,70 @@
-> +# SPDX-License-Identifier: GPL-2.0-only
-> +
-> +config TOOLS_BUILD_ABI
-> +	def_bool X86_64 || ARM64
-> +
-> +config TOOLS_BUILD_GLIBC
-> +	def_bool $(success,echo '#include <features.h>' | $(CC) $(CLANG_FLAGS) =
-$(USERCFLAGS) $(m64-flag) -E -dM -x c - | grep -q __GLIBC__)
+Link: https://lore.kernel.org/r/CAP-5=3DfWFY-tpJz2vcBZvurwdZY5gwd8cuTemE9q1=
+rtZ0Vi0dng@mail.gmail.com
 
-[Severity: Low]
-Can TOOLS_BUILD_GLIBC fail under Clang when USERCFLAGS contains compiler
-or debug flags such as -g?
-
-scripts/Makefile.clang appends -Werror=3Dunused-command-line-argument to
-CLANG_FLAGS.  Because this probe runs $(CC) in preprocess-only mode (-E),
-Clang rejects non-preprocessor flags in USERCFLAGS as errors, leaving
-CONFIG_TOOLS_BUILD_GLIBC set to n and hiding TOOLS_BUILD even though
-CC_CAN_LINK succeeded.
-
-Passing -Wno-unused-command-line-argument (or probing with -c) would avoid
-falsely disabling TOOLS_BUILD.
-
-[Severity: Low]
-Will TOOLS_BUILD_GLIBC evaluate to n under scripts/dummy-tools/gcc?
-
-When invoked with -E and stdin (-), scripts/dummy-tools/gcc only passes
-through lines matching ^GCC and __LONG_DOUBLE_128__, so it emits nothing
-for '#include <features.h>'.  That causes grep -q __GLIBC__ to fail and
-hides CONFIG_TOOLS_BUILD when generating configs with
-CROSS_COMPILE=3Dscripts/dummy-tools/.
+> diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
+> index 78423b0dcc73a..31487650a6308 100644
+> --- a/tools/perf/Makefile.config
+> +++ b/tools/perf/Makefile.config
 
 [ ... ]
 
-> diff --git a/tools/Makefile.kbuild b/tools/Makefile.kbuild
-> new file mode 100644
-> index 0000000000000..ff9fa17274bba
-> --- /dev/null
-> +++ b/tools/Makefile.kbuild
-> @@ -0,0 +1,110 @@
-
-[ ... ]
-
-> +# kbuild's state and the user's compiler flags, from the environment or =
-the
-> +# command line, would change how these build
-> +unexport srctree objtree srcroot VPATH building_out_of_srctree sub_make_=
-done
-> +unexport CLANG_FLAGS INSTALL_HDR_PATH O
-> +unexport CFLAGS CPPFLAGS LDFLAGS EXTRA_CFLAGS EXTRA_LDFLAGS USERCFLAGS U=
-SERLDFLAGS
-> +space :=3D $(subst ,, )
-> +overrides :=3D $(subst \$(space),\@space@,$(MAKEOVERRIDES))
-> +MAKEOVERRIDES :=3D $(subst \@space@,\$(space),$(filter-out O=3D% CFLAGS=
-=3D% CPPFLAGS=3D% \
-> +	LDFLAGS=3D% EXTRA_CFLAGS=3D% EXTRA_LDFLAGS=3D% USERCFLAGS=3D% USERLDFLA=
-GS=3D% \
-> +	$(if $(CONFIG_UML),ARCH=3D% SRCARCH=3D%),$(overrides)))
+> @@ -828,7 +830,9 @@ endif
+> =20
+>  PYTHON_EXTENSION_SUFFIX :=3D '.so'
+>  ifdef NO_PYTHON_MODULE
+> -  $(call disable-python,Python support disabled by user)
+> +  ifneq ($(MINIMAL),1)
+> +    $(call disable-python,Python support disabled by user)
+> +  endif
+>  else
 
 [Severity: Medium]
-Should CROSS_COMPILE also be unexported and filtered out (or
-CLANG_CROSS_FLAGS neutralized) for Clang cross builds?
+Does MINIMAL=3D1 still run the unconditional PYTHON and PYTHON_CONFIG probi=
+ng
+in tools/perf/Makefile.config?
 
-The top-level Makefile exports CROSS_COMPILE, and
-tools/scripts/Makefile.include appends CLANG_CROSS_FLAGS (--target=3D and
---sysroot=3D derived from $(CROSS_COMPILE)gcc -print-sysroot) to CFLAGS when
-CC is Clang and CROSS_COMPILE is set.
+Earlier in Makefile.config, PYTHON and PYTHON_CONFIG are resolved before
+MINIMAL, NO_PYTHON_MODULE, or NO_JEVENTS are checked:
 
-Because tool Makefiles run $(CC) $(CFLAGS), those flags come after the
-USERCFLAGS and KBUILD_USERABI embedded in tools-cc and override a custom
---sysroot=3D or --target=3D, breaking tool compilation even though CC_CAN_L=
-INK
-and TOOLS_BUILD_GLIBC passed.
+tools/perf/Makefile.config:
+  ifdef PYTHON
+    ifndef PYTHON_CONFIG
+      PYTHON_CONFIG_AUTO :=3D $(call get-executable,$(PYTHON)-config)
+      PYTHON_CONFIG :=3D $(if $(PYTHON_CONFIG_AUTO),$(PYTHON_CONFIG_AUTO),\
+                            $(call $(error $(PYTHON)-config not found)))
+    endif
+  endif
+
+If PYTHON is set in the environment or command line (such as PYTHON=3Dpytho=
+n3)
+without a matching $(PYTHON)-config installed, make MINIMAL=3D1 aborts with=
+ an
+error even though both Python consumers are disabled.
+
+When python3-config is installed on the host, Makefile.config also still ru=
+ns
+python3-config, invokes $(PYTHON) to compute PYTHON_39_GOOD, and writes host
+PYTHON_EMBED_CCOPTS into .config-detected.
+
+> diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
+> index 4cc5bb3011da4..558d6a389d135 100644
+> --- a/tools/perf/Makefile.perf
+> +++ b/tools/perf/Makefile.perf
 
 [ ... ]
 
-> +# The compiler CONFIG_CC_CAN_LINK was tested with. The tools take linker
-> +# flags from LDFLAGS.
-> +tools-cc :=3D $(CC) $(USERCFLAGS) $(KBUILD_USERABI)
-> +ifneq ($(USERLDFLAGS),)
-> +override LDFLAGS :=3D $(USERLDFLAGS)
-> +export LDFLAGS
+> @@ -174,6 +177,39 @@ endef
+> =20
+>  LD +=3D $(EXTRA_LDFLAGS)
+> =20
+> +# MINIMAL=3D1 is handled here rather than in Makefile.config, which is i=
+ncluded
+> +# after the pkg-config, shellcheck, mypy and pylint setup below
+> +ifeq ($(MINIMAL),1)
+> +  NO_LIBELF :=3D 1
+> +  NO_LIBDW :=3D 1
+> +  NO_LIBTRACEEVENT :=3D 1
+> +  NO_JEVENTS :=3D 1
+> +  NO_PYTHON_MODULE :=3D 1
+> +  NO_LIBBPF :=3D 1
+> +  BUILD_BPF_SKEL :=3D 0
+> +  NO_SLANG :=3D 1
+> +  NO_DEMANGLE :=3D 1
+> +  NO_BACKTRACE :=3D 1
+> +  NO_AIO :=3D 1
+> +  NO_ZLIB :=3D 1
+> +  NO_LZMA :=3D 1
+> +  NO_LIBZSTD :=3D 1
+> +  NO_LIBNUMA :=3D 1
+> +  NO_LIBLLVM :=3D 1
+> +  NO_CAPSTONE :=3D 1
+> +  NO_LIBPFM4 :=3D 1
+> +  NO_LIBDEBUGINFOD :=3D 1
+> +  NO_BABELTRACE2 :=3D 1
+> +  NO_SDT :=3D 1
+> +  NO_JVMTI :=3D 1
+> +  NO_RUST :=3D 1
+> +  NO_PERF_READ_VDSO32 :=3D 1
+> +  NO_PERF_READ_VDSOX32 :=3D 1
+> +  NO_SHELLCHECK :=3D 1
+> +  NO_MYPY :=3D 1
+> +  NO_PYLINT :=3D 1
 > +endif
 
-[Severity: Medium]
-Does LDFLAGS need --ld-path=3D$(LD) when CONFIG_CC_IS_CLANG is enabled?
-
-The top-level Makefile exports LD and adds --ld-path=3D$(LD) to
-KBUILD_USERLDFLAGS for Clang.  Without it here, tools/build/Makefile.build
-uses $(LD) for partial links while final links through $(CC) fall back to
-${target}-ld or host /usr/bin/ld, failing under LLVM=3D1 or custom LD=3D.
-
-[ ... ]
-
-> +# Builds in an empty directory when the make arguments, LDFLAGS or the
-> +# compiler changed, or when one of the files, or a file in one of the
-> +# directories, is newer than the last build. "make -n" only shows the bu=
-ild.
-
-[ ... ]
-
-> +define build
-> +	+$(Q)$(if $(dry-run),,if [ "$$(cat $(2)/.tools_build 2>/dev/null)" !=3D=
- '$(build-key)' ] $(if $(4),|| \
-> +	   [ -n "$$(find $(4) -newer $(2)/.tools_build -type f -print -quit 2>/=
-dev/null)" ]); then \
-> +		rm -rf $(2); \
-> +	fi;) \
-> +	mkdir -p $(2) && \
-> +	$(if $(dry-run),,{ [ -s $(2).tools_build.log ] || echo 'tools_build: to=
-ols/$(1):' > $(2).tools_build.log; } && \
-> +	exec 2>> $(2).tools_build.log &&) \
-> +	$(MAKE) $(output-sync) -C $(toolsdir)/$(1) $(3) && \
-> +	$(if $(dry-run),:,printf '%s' '$(build-key)' > $(2)/.tools_build) || \
-> +	{ echo >&2 "tools_build: tools/$(1) failed to build; set CONFIG_$(5)=3D=
-n to skip it"; false; }
-> +endef
-
 [Severity: Low]
-Wouldn't "make -n tools_build" still create and leave behind
-tools-build/<tool> directories on disk?
+Does MINIMAL=3D1 leave feature-libopenssl detection unguarded in
+tools/perf/Makefile.config?
 
-Because the recipe is prefixed with + and invokes $(MAKE), GNU Make runs
-the shell command even under -n.  Unlike rm -rf, log creation, and writing
-.tools_build, mkdir -p $(2) is not guarded by $(dry-run), so a dry run on
-a clean tree mutates the filesystem and fails on a read-only output tree.
+libopenssl is listed in FEATURE_TESTS_BASIC in tools/build/Makefile.feature,
+and Makefile.config handles it without checking MINIMAL, NO_LIBOPENSSL, or
+BUILD_BPF_SKEL:
 
-[ ... ]
+tools/perf/Makefile.config:
+  ifeq ($(feature-libopenssl), 1)
+    $(call detected,CONFIG_LIBOPENSSL)
+    CFLAGS +=3D -DHAVE_LIBOPENSSL_SUPPORT
+  endif
 
-> +# Programs in tools/<name>, which track their own header dependencies
-> +tools-$(CONFIG_TOOLS_BUILD_BOOTCONFIG)	+=3D bootconfig
-> +tools-$(CONFIG_TOOLS_BUILD_COUNTER)	+=3D counter
-> +tools-$(CONFIG_TOOLS_BUILD_DMA)		+=3D dma
-
-[Severity: Medium]
-Does tools/dma/Makefile honor the LDFLAGS exported here?
-
-The link rule in tools/dma/Makefile runs:
-
-  $(CC) $(CFLAGS) $(DMA_MAP_BENCHMARK).c -o $@
-
-omitting $(LDFLAGS).  When CONFIG_TOOLS_BUILD_DMA=3Dy and USERLDFLAGS
-supplies flags needed to link (such as -fuse-ld=3Dlld or --sysroot=3D...),
-they are silently dropped and dma_map_benchmark can mislink or fail to
-build.
+When OpenSSL development files are installed on the build host (or present =
+in
+a reused FEATURES_DUMP), a MINIMAL=3D1 build still writes CONFIG_LIBOPENSSL=
+=3Dy
+to .config-detected and appends -DHAVE_LIBOPENSSL_SUPPORT to CFLAGS, so the
+build metadata and compiler flags still depend on host packages.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220024640.1480=
-089-1-sashal@kernel.org?part=3D4
+089-1-sashal@kernel.org?part=3D5
