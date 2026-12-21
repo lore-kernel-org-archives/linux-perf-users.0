@@ -1,54 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797828282;
-	b=hsGpiPVCTRdVydQWXvdy2NJCEdsH5KuHklWCv/Ft5UdhdJJEg5u+zxH1uvVcSxgnJarD
-	 Vkh2anhw2mFXTYOkN1+sTc5DS6G5Ry7aELIC1bYGN6mKztiZG6Ft38LkvzUei+C/fgP8m
-	 LOKG46ZVGdhhu5Dkpy/6rwo03x9oHBM7m6hULTvgyl7KbbklikG+cPGwsbU+4XPnRYRMJ
-	 /soOBBOd9ryOz7Us5/ARqSebwj8c1fnmYCmgyXfsC6ApkT6pUuTpxoTzll0iTI+SxixSo
-	 +DbagF1UYyTUodRuE1i/Gr/ckrzy0H03U+G1Wcj8qJhQgCk4OSdmAuG7aSzVpJXvMDQ==
+	t=1797830284;
+	b=rD7PwshwXbMmhcsBaAatXV0S7/eoeHa2HJ6HcmY/x1ikXhR86Lwh0YGarD9G0GROcuKl
+	 FIHb+0XOwTrf309TZAnhA5tu62uQZSIP7V/zIAYglJV/0c9KiCH4w+7FXITffeHhkD5VU
+	 6UH/vDeR2ioaR3LSdbyP3fc16lffESNZdHpogy/HSTY96HmAWxhCYwzSexfhiQstwwm5X
+	 BZ+iHGHzPdJOzD+nl7AcWX5OhUYZEulQTiUA0ZTncaU0qR8a6iPsdFX/gVQTX4FdtWdaE
+	 T3CSgAwzsSkqatKrbVaVOROPaxZLWqQZS/0eLMJU+UencLG2PBVQNCr4V2JRcxgjIdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797828282;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=OKsdi3NdgQGSUs+V8TM6ucB9UzG57Yj1sD94DvnOvNA=;
-	b=cMjOdBDySpaHxyBLsA7GSWV8DyFxkXNn75KBtmyFrn29JPTslPFQYeqoxtxS50ALiStR
-	 O/EZXi1R5f3ajZ4/0W/5+dFNMaIbJAqg4mRFzwA7mBH2vH0Q8gzZ1UOEtYxDhiM71GYS8
-	 FfdJ3LuyYbbStyNmO8gMcWSvfRN+o83tZCdQPcX8Ib9I5cW6/gYO4r0T4Tch28NHhYGbq
-	 9IDfx4nESsrIVnZJI+0NWuilQ9H5U2LBiDOVS03UaaXB81g0vJ5E6af4jO09gwHTT3WIi
-	 OB/MJwK9MoMyofcsFeXk+HRB4b69tfKLwVrOEMKVE/XLfcuqvHPflA55vOtMdrFBYyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797830284;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MXViZ9RlCya8Dw6Ga0Uxxy5aeDI9NuU9Pt9P8aPzd0M=;
+	b=aZ9JjPIK4d2ampWbM6g+8P9cuNB0aysCC9q1seOR0wQSU/ffs7TXWsZ0CrTgkm0zLhlJ
+	 1E0a+MDkCy4bOhnDSd98Ew/K7TwRXI4MyDME66f82EaJ4H9L8Vku6BVMlmGkbo1WulbfT
+	 KpFkab1zQIaDNzvGM62Cz/k+asiHeuY926B5/Wo+tVrA3nsJwSvQ6+ZMWLLn/zOTj4NWS
+	 ptnAB+2NnQSFTyAq8U9M/9thBnT8Fibz9uwnm5F9Z1VamGIAJTvw2KV2ds08hEaaxrrPq
+	 uFySRgfTY7RBwpS/lquvxXkDMYYHOXbB6v+c0V+DtZRunfDZilwm0XoD8XW7fBQAZLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.199
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YK7Vi5qv;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C473606A332
-	for <linux-perf-users@vger.kernel.org>; Mon, 21 Dec 2026 04:44:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C473606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4ab4f652f9bso3451389b6e.0
-        for <linux-perf-users@vger.kernel.org>; Sun, 20 Dec 2026 20:44:42 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D760C606A31A
+	for <linux-perf-users@vger.kernel.org>; Mon, 21 Dec 2026 05:18:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D760C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YK7Vi5qv
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cd69954c755so2940763a12.3
+        for <linux-perf-users@vger.kernel.org>; Sun, 20 Dec 2026 21:18:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797830283; x=1798435083; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MXViZ9RlCya8Dw6Ga0Uxxy5aeDI9NuU9Pt9P8aPzd0M=;
+        b=YK7Vi5qvR/S8gag2SKHrUtbs1UzAx0GkTQtIRbk/AiqlzusaWXyVXhyEA+T0Q7QaMA
+         ydx8iySfWnd4d17OXBC8tbvLpA4hVHHYQPHV2ALq9M4k/XsKLgzj2Sku334GL4a14Iis
+         o7avfNcsnM0qoc/skuVEKapztemXSjqcS8MJv1yt7JqzAX6UIcy/sXCdxkziDl3jSq2R
+         cDJ+4ctnbXJBE9eiMt13N1WaqxJ38ZjvBiVBipYECGZHU/zrNIL0i2jjCsxzGvGNeRXo
+         BTL4Hw6KFr+1BC1Re0++Sh/NqOM0EejE1+hEoQQghmIfZFU1fu3TYxMaCtyB1/GARn31
+         TDQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797828281; x=1798433081;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=OKsdi3NdgQGSUs+V8TM6ucB9UzG57Yj1sD94DvnOvNA=;
-        b=QeLAcRZzoZjrvKOyYydbWECdsZ+GC9G8npEDsseFSaz3XbIQgffopxr5JTZBxH1FOr
-         VcxEK839LGjDAECazdfoQb1JaRBn0In34ns1Bf/JErGmlOYYL6ETnCMRA60XoNqnQul1
-         K7XPuIfrfwn8rPIL6RMXpX9pyfiNHfJxZgx9FASdO8Ga3dROPlPNIeLvyNboIKteh31+
-         k0rBLa3pUIVy+Ja3CknoTziHUTQat2+DAzFiJR/ITLt7yJf3nmhEWsoLdXETCCNmkf8/
-         onSfAnV2yubcmQzQxGgqVSh0tPQFgeTD+U7ZPKkkjur+pilKvx3vcW4n+IP1RgQkWJwt
-         bAbw==
-X-Forwarded-Encrypted: i=1; AL+hErF7KTGFUnLvudC4gZu//HIXipHE6FT3VK1yQzINF1JobRnwZvJLHU2r5ukz2X5VuBhFGX+onK5jIuAgLkaldkhO@vger.kernel.org
-X-Gm-Message-State: AB4q+uHV8955cBTywWvoLvnIv3s2A758ohzYbc50Pnyf6WrBKEY+sF8Q
-	Oxy10xG1oZexhGWKkCG4PzEtKscRSSJ7f7U32+SEiv3mpkFwgb6SjU04pfS1EPJOwtnJEETm0SJ
-	arxXuc0XRd+cA+hJK6zjzA9RKVNf7xdMIqkxYd7ej9nWt2QqY/Hpsj0tnv5g=
+        d=1e100.net; s=20260707; t=1797830283; x=1798435083;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MXViZ9RlCya8Dw6Ga0Uxxy5aeDI9NuU9Pt9P8aPzd0M=;
+        b=0wsOSFMFbPMtjbEGB9bfnTjba6oBC53UFHLQ7f882bf1hppnJm2i9ZObA486ew7ZIX
+         UXAjry2U0vXdcVdk5Bxh59pUY0thVCYDbAzlj9DfWEkr+CKeQ6FWgo4Xqlqm35phXvAR
+         EttTDojfmMs3PO4y/U6rXzpA7nl+SgcWkUEqeZRS7z/rlciYMJAy4DDhkBht7gd0FyoB
+         qh0Cay4ZbmrucVOcK6S6qj+ty842jG+w24hX1HO0VfnxqcSc7Ji0UYjlWjRWI1EN4W8i
+         bQh3YfuM85xh09dlNNuJ/scY0qJXroY6XRJ5NI61X32Ezz3z/sgw8bemX3KdHnSXEteg
+         0Krg==
+X-Gm-Message-State: AB4q+uE9KrNr3P5XKi/c6W8+/hDwWkAFb+cECObdW/oywXiiLrSA42Ts
+	WcMaVUGLgQIhsDA8nhDjdXyaCvAC7nzyXecB9eikZUb7ra4CgSgL3n2LabRj4Q==
+X-Gm-Gg: AZFdTZey5qf5YkaEFVfy3giOi3O90FZ5qO51FJuASmc+NSTAIFzIEO606y/1q3Ai3yg
+	wV4sa3K/AtKbGxeAvAd1RF/IBMWQieavmBtUWVyrQYIkiSprymRV9sgpW2osIQ7lvrZL5DR+iiW
+	sRM/MUnd5p4WIk3e5AYbdzbpAQ1Kh00ndMGrL7+YYdl2HqiOXY0QKtMxf2ySx4O0SDqU0xzwn+j
+	4lUhBbYNPcAkXUKexP7Vlt4lZSo77KouIknRC+/S86kUtUYkYa6em8E1QRnTuWA0ZVWgWDUwIbj
+	bL5MegM80cmhRdB8nmwFZOyZNZK/8zmrQ1375OH2AQqYMuj9YwFGJBoQ0e/MZY3YahVJu9GFtSS
+	JyQFdgD7oHgmDF46rgj4TzoE67DSQ9tO6mizBe80FKy2YD2AZ+dRmjHgYj/gadR/rqhhFRwpcix
+	hiVWtdX7KGcXi88rxv8EvoIbm2GGkwf7bfhI+Tu/40CM1tIkA1WfHweqvVd2BBOgMS93KEEZ3aw
+	jNQtZfYk8XcsKk3PSErFCTDCGUZjJYtpjyCRk+XTBINPhCWDo+0Do9NdQZz/+RDoeR/1JaEv+Gp
+	wvsW4VEtAi4I51YYMXMsyzscUfI31f5XefEIPV3JBVKPq1L2B6K+ns71QNScoh7MuTe15jn67P6
+	DH046bFRtcsBBdZ00x6BDOcn6u1hCBaNSbwtwbw==
+X-Received: by 2002:a17:90b:264b:b0:3b3:b373:6a6a with SMTP id 98e67ed59e1d1-3b9b68f9686mr3830949a91.28.1797830283038;
+        Sun, 20 Dec 2026 21:18:03 -0800 (PST)
+Received: from C9P9279WY4 (151.240.142.34.bc.googleusercontent.com. [34.142.240.151])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c4ed87bsm8282136a91.2.2026.12.20.21.18.01
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 20 Dec 2026 21:18:02 -0800 (PST)
+From: Ng Tian Xun <luckilystar08@gmail.com>
+To: linux-perf-users@vger.kernel.org
+Cc: namhyung@kernel.org,
+	acme@kernel.org,
+	irogers@google.com,
+	Ng Tian Xun <tianxun.ng@bytedance.com>
+Subject: [PATCH v4] perf stat: Escape cgroup names in JSON output
+Date: Mon, 21 Dec 2026 13:17:56 +0800
+Message-ID: <20261221051756.8062-1-luckilystar08@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261218013445.94382-1-luckilystar08@gmail.com>
+References: <20261218013445.94382-1-luckilystar08@gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -58,101 +99,331 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:6717:b0:573:1dfa:f0c6 with SMTP id
- 5614622812f47-5856c721457mr5277830b6e.68.1797828281310; Sun, 20 Dec 2026
- 20:44:41 -0800 (PST)
-Date: Sun, 20 Dec 2026 20:44:41 -0800
-In-Reply-To: <6b287650.17e21be8.380889.01f6.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b28aeb9.32eedea3.a494a.0004.GAE@google.com>
-Subject: Re: [syzbot] [perf?] WARNING in hrtimer_forward (5)
-From: syzbot <syzbot+ef889e7199356cfa917c@syzkaller.appspotmail.com>
-To: acme@kernel.org, anna-maria@linutronix.de, frederic@kernel.org, 
-	irogers@google.com, kan.liang@linux.intel.com, linux-kernel@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, mingo@redhat.com, namhyung@kernel.org, 
-	netdev@vger.kernel.org, peterz@infradead.org, syzkaller-bugs@googlegroups.com, 
-	tglx@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-syzbot has found a reproducer for the following issue on:
+From: Ng Tian Xun <tianxun.ng@bytedance.com>
 
-HEAD commit:    db76e4b3b62c Merge tag 'bpf-fixes' of git://git.kernel.org..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=13131f9b580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=241ed059340ca5cc
-dashboard link: https://syzkaller.appspot.com/bug?extid=ef889e7199356cfa917c
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=14609687580000
+The cgroup field in perf stat JSON output prints the name with %s.
+A systemd-style name with a literal backslash-x escape produces
+invalid JSON. A literal backslash-n is valid JSON but decodes to a
+different name.
 
-The issue was bisected by AI to:
+Share the existing JSON string writer from perf data convert with perf
+stat. Treat input as unsigned bytes to escape ASCII control characters
+without changing UTF-8. Write unescaped runs with fwrite() to avoid one
+write per byte on an unbuffered stream such as stderr.
 
-commit bc4394e5e79cdda1b0997e0be1d65e242f523f02
-Author: Kan Liang <kan.liang@linux.intel.com>
-Date:   Fri Jun 6 19:25:46 2025 +0000
+Test the cgroup field formatter directly using a memory stream. Check
+the field separator and exact output for empty and ordinary names,
+literal backslashes, quotes, control bytes, and UTF-8. This needs no
+cgroup mount, workload, or permission to open perf events.
 
-    perf: Fix the throttle error of some clock events
+On x86-64 and arm64, the unit test fails with the unescaped formatter
+and passes with the fix. The existing stat JSON and data conversion
+tests also pass.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=f195c061-ecd6-49f6-9f61-ee2226d8917b
+Fixes: df936cadfb58 ("perf stat: Add JSON output option")
+Link: https://lore.kernel.org/r/ayZJoOBEPuAhcMhN@google.com
+Signed-off-by: Ng Tian Xun <tianxun.ng@bytedance.com>
+---
+Changes in v4:
+- Replace the cgroup shell test with a direct formatter unit test, as
+  suggested in v3 review. No subprocess decoding or shellcheck
+  annotation remains.
+- Keep the batched JSON string encoder from v3.
+- Verify the unescaped control fails and the fixed unit test passes on
+  x86-64 and arm64. On both, seven supported cgroup names round-trip with
+  positive CPU-clock counts, all 13 stat JSON checks pass, and perf data
+  conversion passes in both file and pipe modes.
 
-AI-generated root cause summary:
-In `kernel/events/core.c`, `perf_swevent_cancel_hrtimer()` skips calling
-`hrtimer_try_to_cancel(&hwc->hrtimer)` whenever `hwc->interrupts ==
-MAX_INTERRUPTS`. If a sampling `task_clock` or per-task `cpu_clock` perf event
-is throttled (for example via `perf_event_throttle_group()`), its hrtimer
-remains queued on the old CPU even after the task schedules out and migrates to
-another CPU. On the new CPU, `event_sched_in()` unthrottles the event, clears
-`PERF_HES_STOPPED`, and calls `perf_swevent_start_hrtimer()` ->
-`hrtimer_start()` concurrently with the stale hrtimer firing
-`perf_swevent_hrtimer()` on the old CPU, causing `hrtimer_start()` to re-enqueue
-the timer (`timer->is_queued = HRTIMER_STATE_ENQUEUED`) before
-`perf_swevent_hrtimer()` calls `hrtimer_forward_now()` and hits
-`WARN_ON(timer->is_queued)`.
+v3: https://lore.kernel.org/r/20261218013445.94382-1-luckilystar08@gmail.com
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=ef889e7199356cfa917c
+ tools/perf/tests/builtin-test.c     |  1 +
+ tools/perf/tests/stat.c             | 44 +++++++++++++++++++++++++++
+ tools/perf/tests/tests.h            |  1 +
+ tools/perf/util/data-convert-json.c | 43 ++++-----------------------
+ tools/perf/util/stat-display.c      |  7 +++--
+ tools/perf/util/stat.h              |  1 +
+ tools/perf/util/string.c            | 46 +++++++++++++++++++++++++++++
+ tools/perf/util/string2.h           |  3 ++
+ 8 files changed, 105 insertions(+), 41 deletions(-)
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+ef889e7199356cfa917c@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: bc4394e5e79c ("perf: Fix the throttle error of some clock events")
-
-------------[ cut here ]------------
-timer->is_queued
-WARNING: kernel/time/hrtimer.c:1099 at hrtimer_forward+0x1c2/0x290 kernel/time/hrtimer.c:1099, CPU#0: syz-executor384/6063
-Modules linked in:
-CPU: 0 UID: 0 PID: 6063 Comm: syz-executor384 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-RIP: 0010:hrtimer_forward+0x1c2/0x290 kernel/time/hrtimer.c:1099
-Code: 4c 89 33 48 8b 04 24 eb 07 e8 0a 17 14 00 31 c0 48 83 c4 08 5b 41 5c 41 5d 41 5e 41 5f 5d c3 cc cc cc cc cc e8 ef 16 14 00 90 <0f> 0b 90 eb df 48 89 e8 4c 09 f8 48 c1 e8 20 74 0a 48 89 e8 31 d2
-RSP: 0000:ffffc900036a7a80 EFLAGS: 00010002
-RAX: ffffffff81b53e81 RBX: ffff88807af7baa8 RCX: ffff88807ec61f40
-RDX: 8000000001000001 RSI: 0000000001000001 RDI: 0000000000000000
-RBP: 0000000000012e2f R08: 0000000001000001 R09: 0000000000000001
-R10: 000000000000000b R11: 8000000001000001 R12: 0000000000017318
-R13: 000000211d99e07a R14: 1ffff1100f5ef75a R15: ffff88807af7bae0
-FS:  00007f7c33c686c0(0000) GS:ffff8881233eb000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007f7c33c68600 CR3: 0000000072dcc000 CR4: 00000000003526f0
-Call Trace:
- <TASK>
- hrtimer_forward_now include/linux/hrtimer.h:331 [inline]
- perf_swevent_hrtimer+0x4dc/0x650 kernel/events/core.c:12501
- __run_hrtimer kernel/time/hrtimer.c:2079 [inline]
- __hrtimer_run_queues+0x371/0xa10 kernel/time/hrtimer.c:2136
- hrtimer_interrupt+0x4cd/0xaa0 kernel/time/hrtimer.c:2255
- local_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1051 [inline]
- __sysvec_apic_timer_interrupt+0x102/0x430 arch/x86/kernel/apic/apic.c:1068
- instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1062 [inline]
- sysvec_apic_timer_interrupt+0x52/0xc0 arch/x86/kernel/apic/apic.c:1062
- asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
-RIP: 0033:0x7f7c33c7d390
-Code: 24 08 48 c7 04 24 01 00 00 00 48 89 d7 48 89 e2 f3 48 ab 31 ff e8 e0 19 02 00 83 f8 ff 75 0b e9 76 ee ff ff 66 0f 1f 44 00 00 <8b> 05 6e 37 0c 00 85 c0 74 f6 31 c0 48 81 c4 88 00 00 00 c3 66 2e
-RSP: 002b:00007f7c33c68190 EFLAGS: 00000246
-RAX: 0000000000000000 RBX: 00007f7c33c68cdc RCX: 00007f7c33c9ed67
-RDX: 00007f7c33c68190 RSI: 0000000000000080 RDI: 0000000000000000
-RBP: 0000000000000021 R08: 0000000000000000 R09: 00007f7c33c686c0
-R10: 0000000000000008 R11: 0000000000000246 R12: ffffffffffffffd0
-R13: 0000000000000000 R14: 00007ffeeddfd4f0 R15: 00007ffeeddfd5d8
- </TASK>
+diff --git a/tools/perf/tests/builtin-test.c b/tools/perf/tests/builtin-test.c
+index 0b8897fd42cace9381981c1e2cf5402be0026c90..f9758a0082063c4b55144c9321c95f4267a55817 100644
+--- a/tools/perf/tests/builtin-test.c
++++ b/tools/perf/tests/builtin-test.c
+@@ -148,6 +148,7 @@ static struct test_suite *generic_tests[] = {
+ 	&suite__synthesize_stat_config,
+ 	&suite__synthesize_stat,
+ 	&suite__synthesize_stat_round,
++	&suite__stat_cgroup_json,
+ 	&suite__event_update,
+ 	&suite__event_times,
+ 	&suite__backward_ring_buffer,
+diff --git a/tools/perf/tests/stat.c b/tools/perf/tests/stat.c
+index d60983657bade253fd3a233d20431a15acdfd973..3b47db475a67e36150555c051fd90214a3d89836 100644
+--- a/tools/perf/tests/stat.c
++++ b/tools/perf/tests/stat.c
+@@ -1,5 +1,8 @@
+ // SPDX-License-Identifier: GPL-2.0
+ #include <linux/compiler.h>
++#include <linux/kernel.h>
++#include <stdlib.h>
++#include <string.h>
+ #include "event.h"
+ #include "tests.h"
+ #include "stat.h"
+@@ -116,6 +119,47 @@ static int test__synthesize_stat_round(struct test_suite *test __maybe_unused, i
+ 	return 0;
+ }
+ 
++static int test__stat_cgroup_json(struct test_suite *test __maybe_unused,
++				 int subtest __maybe_unused)
++{
++	static const struct {
++		const char *sep;
++		const char *name;
++		const char *expected;
++	} cases[] = {
++		{ "", "", "\"cgroup\" : \"\"" },
++		{ ", ", "system.slice/test.service",
++		  ", \"cgroup\" : \"system.slice/test.service\"" },
++		{ ", ", "test\\x2ddata", ", \"cgroup\" : \"test\\\\x2ddata\"" },
++		{ ", ", "literal\\n", ", \"cgroup\" : \"literal\\\\n\"" },
++		{ ", ", "\"\b\f\n\r\t\001\037",
++		  ", \"cgroup\" : \"\\\"\\b\\f\\n\\r\\t\\u0001\\u001f\"" },
++		{ ", ", "caf\xc3\xa9", ", \"cgroup\" : \"caf\xc3\xa9\"" },
++	};
++
++	for (size_t idx = 0; idx < ARRAY_SIZE(cases); idx++) {
++		const char *expected = cases[idx].expected;
++		char *actual = NULL;
++		size_t size;
++		FILE *output = open_memstream(&actual, &size);
++		bool match;
++		int ret;
++
++		TEST_ASSERT_VAL("failed to open JSON stream", output);
++		perf_stat__print_cgroup_json(output, cases[idx].sep, cases[idx].name);
++		ret = fclose(output);
++		match = !ret && size == strlen(expected) && !memcmp(actual, expected, size);
++		if (!ret && !match)
++			pr_debug("expected %s, got %s\n", expected, actual);
++		free(actual);
++		TEST_ASSERT_VAL("failed to close JSON stream", !ret);
++		TEST_ASSERT_VAL("unexpected cgroup JSON", match);
++	}
++
++	return TEST_OK;
++}
++
+ DEFINE_SUITE("Synthesize stat config", synthesize_stat_config);
+ DEFINE_SUITE("Synthesize stat", synthesize_stat);
+ DEFINE_SUITE("Synthesize stat round", synthesize_stat_round);
++DEFINE_SUITE("perf stat JSON cgroup name escaping", stat_cgroup_json);
+diff --git a/tools/perf/tests/tests.h b/tools/perf/tests/tests.h
+index 20ae3609892b612e92bc0881e301d4f295b764ec..8f95a973a1f6a9a916c54d7d17e49b43fe5ec763 100644
+--- a/tools/perf/tests/tests.h
++++ b/tools/perf/tests/tests.h
+@@ -171,6 +171,7 @@ DECLARE_SUITE(cpu_map);
+ DECLARE_SUITE(synthesize_stat_config);
+ DECLARE_SUITE(synthesize_stat);
+ DECLARE_SUITE(synthesize_stat_round);
++DECLARE_SUITE(stat_cgroup_json);
+ DECLARE_SUITE(event_update);
+ DECLARE_SUITE(event_times);
+ DECLARE_SUITE(backward_ring_buffer);
+diff --git a/tools/perf/util/data-convert-json.c b/tools/perf/util/data-convert-json.c
+index 40888b7c446710698d1479021e14daca2dcae54b..d7a2640268dd1436862267df44ea19a97c892e68 100644
+--- a/tools/perf/util/data-convert-json.c
++++ b/tools/perf/util/data-convert-json.c
+@@ -24,6 +24,7 @@
+ #include "util/header.h"
+ #include "util/map.h"
+ #include "util/session.h"
++#include "util/string2.h"
+ #include "util/symbol.h"
+ #include "util/thread.h"
+ #include "util/time-utils.h"
+@@ -45,40 +46,6 @@ struct convert_json {
+ 	u64 skipped;
+ };
+ 
+-// Outputs a JSON-encoded string surrounded by quotes with characters escaped.
+-static void output_json_string(FILE *out, const char *s)
+-{
+-	fputc('"', out);
+-	if (!s)
+-		goto out;
+-
+-	while (*s) {
+-		switch (*s) {
+-
+-		// required escapes with special forms as per RFC 8259
+-		case '"':  fputs("\\\"", out); break;
+-		case '\\': fputs("\\\\", out); break;
+-		case '\b': fputs("\\b", out);  break;
+-		case '\f': fputs("\\f", out);  break;
+-		case '\n': fputs("\\n", out);  break;
+-		case '\r': fputs("\\r", out);  break;
+-		case '\t': fputs("\\t", out);  break;
+-
+-		default:
+-			// all other control characters must be escaped by hex code
+-			if (*s <= 0x1f)
+-				fprintf(out, "\\u%04x", *s);
+-			else
+-				fputc(*s, out);
+-			break;
+-		}
+-
+-		++s;
+-	}
+-out:
+-	fputc('"', out);
+-}
+-
+ // Outputs an optional comma, newline and indentation to delimit a new value
+ // from the previous one in a JSON object or array.
+ static void output_json_delimiters(FILE *out, bool comma, int depth)
+@@ -109,9 +76,9 @@ static void output_json_key_string(FILE *out, bool comma, int depth,
+ 		const char *key, const char *value)
+ {
+ 	output_json_delimiters(out, comma, depth);
+-	output_json_string(out, key);
++	fprint_json_string(out, key);
+ 	fputs(": ", out);
+-	output_json_string(out, value);
++	fprint_json_string(out, value);
+ }
+ 
+ // Outputs a JSON key-value pair where the value is a printf format string.
+@@ -122,7 +89,7 @@ static void output_json_key_format(FILE *out, bool comma, int depth,
+ 	va_list args;
+ 
+ 	output_json_delimiters(out, comma, depth);
+-	output_json_string(out, key);
++	fprint_json_string(out, key);
+ 	fputs(": ", out);
+ 	va_start(args, format);
+ 	vfprintf(out,  format, args);
+@@ -324,7 +291,7 @@ static void output_headers(struct perf_session *session, struct convert_json *c)
+ 	output_json_key_format(out, true, 2, "cmdline", "[");
+ 	for (i = 0; i < env->nr_cmdline; i++) {
+ 		output_json_delimiters(out, i != 0, 3);
+-		output_json_string(c->out, env->cmdline_argv[i]);
++		fprint_json_string(c->out, env->cmdline_argv[i]);
+ 	}
+ 	output_json_format(out, false, 2, "]");
+ }
+diff --git a/tools/perf/util/stat-display.c b/tools/perf/util/stat-display.c
+index b337cc23f413185147a3ca62a1027e5fd523c254..c58fad041a11a0c5866561fa11076d6d600c9162 100644
+--- a/tools/perf/util/stat-display.c
++++ b/tools/perf/util/stat-display.c
+@@ -234,9 +234,10 @@ static void print_cgroup_csv(struct perf_stat_config *config, const char *cgrp_n
+ 	fprintf(config->output, "%s%s", config->csv_sep, cgrp_name);
+ }
+ 
+-static void print_cgroup_json(struct outstate *os, const char *cgrp_name)
++void perf_stat__print_cgroup_json(FILE *output, const char *sep, const char *cgrp_name)
+ {
+-	json_out(os, "\"cgroup\" : \"%s\"", cgrp_name);
++	fprintf(output, "%s\"cgroup\" : ", sep);
++	fprint_json_string(output, cgrp_name);
+ }
+ 
+ static void print_cgroup(struct perf_stat_config *config, struct outstate *os,
+@@ -246,7 +247,7 @@ static void print_cgroup(struct perf_stat_config *config, struct outstate *os,
+ 		const char *cgrp_name = cgrp ? cgrp->name  : "";
+ 
+ 		if (config->json_output)
+-			print_cgroup_json(os, cgrp_name);
++			perf_stat__print_cgroup_json(os->fh, json_sep(os), cgrp_name);
+ 		else if (config->csv_output)
+ 			print_cgroup_csv(config, cgrp_name);
+ 		else
+diff --git a/tools/perf/util/stat.h b/tools/perf/util/stat.h
+index e3598037a6aa8046386a762344a9bb456c0ad623..aa7f5d4a60b7c8acf9bd9bb7dc81103f7cf12d85 100644
+--- a/tools/perf/util/stat.h
++++ b/tools/perf/util/stat.h
+@@ -202,6 +202,7 @@ size_t perf_event__fprintf_stat(union perf_event *event, FILE *fp);
+ size_t perf_event__fprintf_stat_round(union perf_event *event, FILE *fp);
+ size_t perf_event__fprintf_stat_config(union perf_event *event, FILE *fp);
+ 
++void perf_stat__print_cgroup_json(FILE *output, const char *sep, const char *cgrp_name);
+ void evlist__print_counters(struct evlist *evlist, struct perf_stat_config *config,
+ 			    struct target *_target, struct timespec *ts, int argc, const char **argv);
+ 
+diff --git a/tools/perf/util/string.c b/tools/perf/util/string.c
+index c0e927bbadf6ff8e3a75757b375afd089a87da43..9eeee43c200f5d89bbea54eae3e2a1dab2a3257d 100644
+--- a/tools/perf/util/string.c
++++ b/tools/perf/util/string.c
+@@ -458,3 +458,49 @@ char *strreplace_chars(char needle, const char *haystack, const char *replace)
+ 
+ 	return new_s;
+ }
++
++// Outputs a JSON-encoded string surrounded by quotes with characters escaped.
++void fprint_json_string(FILE *out, const char *str)
++{
++	const unsigned char *s = (const unsigned char *)(str ?: "");
++	const unsigned char *start = s;
++
++	fputc('"', out);
++	for (; *s; s++) {
++		if (*s >= 0x20 && *s != '"' && *s != '\\')
++			continue;
++		if (s != start)
++			fwrite(start, 1, s - start, out);
++
++		switch (*s) {
++		case '"':
++			fputs("\\\"", out);
++			break;
++		case '\\':
++			fputs("\\\\", out);
++			break;
++		case '\b':
++			fputs("\\b", out);
++			break;
++		case '\f':
++			fputs("\\f", out);
++			break;
++		case '\n':
++			fputs("\\n", out);
++			break;
++		case '\r':
++			fputs("\\r", out);
++			break;
++		case '\t':
++			fputs("\\t", out);
++			break;
++		default:
++			fprintf(out, "\\u%04x", (unsigned int)*s);
++			break;
++		}
++		start = s + 1;
++	}
++	if (s != start)
++		fwrite(start, 1, s - start, out);
++	fputc('"', out);
++}
+diff --git a/tools/perf/util/string2.h b/tools/perf/util/string2.h
+index 4c8bff47cfd3014d92d3082f642fbf1c14b2ec3d..f04d3e59320ea47dabf1c8ba4bb9030018499a24 100644
+--- a/tools/perf/util/string2.h
++++ b/tools/perf/util/string2.h
+@@ -6,6 +6,7 @@
+ #include <linux/types.h>
+ #include <sys/types.h> // pid_t
+ #include <stddef.h>
++#include <stdio.h>
+ #include <string.h>
+ 
+ extern const char *graph_dotted_line;
+@@ -43,4 +44,6 @@ char *strdup_esq(const char *str);
+ unsigned int hex(char c);
+ char *strreplace_chars(char needle, const char *haystack, const char *replace);
+ 
++void fprint_json_string(FILE *out, const char *s);
++
+ #endif /* PERF_STRING_H */
