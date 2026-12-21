@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797882880;
-	b=lWxpjc2T07nkt1KXNzlD3PacL00EMPYzppAEUGH0geHs1dd+7L99zyGnFnAbaZPWKhZB
-	 p2D1476yquJmn06ijuymI8rdZyqUgP7FAiToh1Y6tDTji86oqnUTIU8CQNqkv1HKss5J4
-	 4sYuUeMq4P3vh81KnbD+LwUBbKG5y8yqJIjvc4ZPj92rBx9JBrncWOJ9zjx2SIAE3n8L+
-	 yHSTL2HeaMrq5RVFVvE5p9x2raWUoKvUlQWI4BplB/R099Bx6GEXszJMPQ9hmMACCOy+N
-	 rq0e/azNYZH4XTYS9pz1WPLioeEgsMXJaSUx96wZWWqOawWUbDbqTKWPmzRrCkZefXQ==
+	t=1797883436;
+	b=jGOGs5guIWf8J8O72mCQDsfBoWHhxNS1ArIyG/OLZ+s5m5LfHAh24rPRUXIAqnfSEX1x
+	 bEepHaPaiFCsb8A92VTffTUDF1MHkWl/MQ27P+IhLlZ+2LlM3IR8ihC4IX9gkNGD+U929
+	 yMn0ybtjcfR5Bp9Zj9/gTkWRTZhiE/GidSjotNUWJ7vHzUU8A1ro+ainBO8aVYbxKjMTC
+	 NnQeD8Jay6Gt57OBVVZ28izp02dJ0JFKL9u0OsUOXxioCAY345C/Du5rZ4nUobl+MXx8O
+	 8WgKkH7HRfHbFt3D9MRogT+R83rHd8VQm3id52JukxDTEdOcLJdBemJLcU2RyCHB/nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797882880;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=54mDGkDYP7WRH9hQ+KVnJoYwGk6EJX74rwQ+1HWU4Ig=;
-	b=EaayyxR7XanyrSFe1rNnXnrRULGM7nmnMzsBQEXKNcJgK+3ol9iLlP8coEXkNTxfbXnj
-	 xVTCAbADh2Nvmyrlc3SfMHjnl2wtuS00m4V3UpS97dp36PKOHMO8XdwQld04B7qv5wF/X
-	 C5HovLtRhWGnIgFinrPwpBLwCK/j4sdSyrTi1tQgGCAogn9QBsAxcLVjd447eojrElazp
-	 TLVc6pTcIYqMyD6JM3dUR+Ts16pQ+42uve8qPYlxr75nU+NJWrG+yHP5e0RFMhpRofjwV
-	 rSBohW0D/yvLT+bAmcPs0GxWF88HszpgV8XFesR4dwngwHnOiQUoANYPoFn3Vgujkwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797883436;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=29wQLBK9lLCjfZmmvXLwHvnM5Y7wnL/cUWNDgpL4ZfE=;
+	b=CWhOmQxeFPj2GxucuOh2k8OFJqa3OPOEfj7UBMbh8bLoVsfDqwiMv5aENYYBF+/d2Zml
+	 bxltvCutbriMh3zP2eiOQU1C+3lpP96rNn61QZQihtwfIz82H6NExg8BBetmErXyXa0K+
+	 t43pnqemhDpCxwN7acXdnzo2tRC//Uiyr+HJDlVwq17cZbFqlp1cc3ICGYHhN0zD++D3j
+	 nmECfbiFyKQd04zCB7jLmR9VlZLbOW4pn4/RtsJ7EUNAA9/572ZEXTg+ik2j7D4MuJGSX
+	 SW5dIGEwEM/N71JCgEQO2qxO+EBHJQqE7zVW5jVTF2FlhJ/G/Cq0IgR5Q+m4fhWNPOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgnieIRw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThOUCSEv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9366B606A31A
-	for <linux-perf-users@vger.kernel.org>; Mon, 21 Dec 2026 19:54:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D87C2606A681;
+	Mon, 21 Dec 2026 20:03:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgnieIRw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 212E01F000D9;
-	Mon, 21 Dec 2026 19:54:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThOUCSEv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7842A1F000DA;
+	Mon, 21 Dec 2026 20:03:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797882880;
-	bh=54mDGkDYP7WRH9hQ+KVnJoYwGk6EJX74rwQ+1HWU4Ig=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NgnieIRwzUv1rBsCkb8tmwW1MmRZnLeQvjjpqgmk+Je+IzHMztg6tZ9pf9qYc+EZT
-	 c6zdWxfcsVsVI3IxZefRK8bdT6nBAv4CY/tu1z21eRZdRM9s8Gios0cqJP0xAlrP/Y
-	 JF3C/3u9LgedljxGebdDnaz5SV9710nviAoxXxHV0bbvbL3duR2OQ02ZdoBU3extr2
-	 MO7D2fBk1/JDkdJxtYGywpip0g/KoAhXd10p7kr/eauvbI3gPKZC7CyBOCPTzzxuGF
-	 jLmxJrWbsjqSbyk3+dd4THKvOiqsDoOCTxoYkofEWpdFeDtP5UTbn2m2auCx7RBgeR
-	 RU2wQlfUtomlA==
-Message-ID: <sashiko-outbox-283072@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3-6.18] perf: Fix refcount_t underflow / UAF
- in detach_task_ctx_data()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sasha Levin" <sashal@kernel.org>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261221171316.1184659-1048-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
- <20261221171316.1184659-1048-sashal@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797883436;
+	bh=29wQLBK9lLCjfZmmvXLwHvnM5Y7wnL/cUWNDgpL4ZfE=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=ThOUCSEvwUXomU6cQ4wZ1lxVLltH4scTHgTvVEyviBCD6RiuSHB0fyFmsXVsYwBo6
+	 0HJA7P14vWhDmWDNXA8cLBwBx0fEQ90RXlowaUSFTY64HD+yZK6pmZGT3gngF4FWgO
+	 0n5gVZmk9q4K8Djo3WL2oOO+waTRFMnHq/b+/GUN4+UZ10NL5TdlXK16jvMNt3Ptbo
+	 h6HLLmtSlZYbF9X7gyJAw2MUsbiJyFwbWyBXR+21//Op5gjBgD3BYWotXmRxGx9rsI
+	 jsK2YJPLZj8iXJTPSwtYyu7Jqmsvuc54rZVy4mQqkK8wXDlD/QLiJi+9WrTxt6afXY
+	 gr7Qj8Bkwwccg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FC353808236;
+	Mon, 21 Dec 2026 20:03:56 +0000 (UTC)
+Subject: Re: [GIT PULL] Performance events updates for v7.5
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <ayZdPLfnzsOB_tVM@gmail.com>
+References: <ayZdPLfnzsOB_tVM@gmail.com>
+X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <ayZdPLfnzsOB_tVM@gmail.com>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git perf-core-2026-12-19
+X-PR-Tracked-Commit-Id: d3d51ef346fbc48a34b08a2e551a1fcb0bff7a52
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: addf1ea39b5c1afaa109646b39a960a8f02fc70f
+Message-Id: <179788343516.374646.3835231568024475117.pr-tracker-bot@kernel.org>
+Date: Mon, 21 Dec 2026 20:03:55 +0000
+To: Ingo Molnar <mingo@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>, Arnaldo Carvalho de Melo <acme@redhat.com>, Jiri Olsa <jolsa@kernel.org>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, Mark Rutland <mark.rutland@arm.com>, Namhyung Kim <namhyung@kernel.org>, linux-perf-users@vger.kernel.org, Sean Christopherson <seanjc@google.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,86 +67,16 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 19:54:39 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Critical] perf: missing prerequisite guard(rcu)() in
-  attach_task_ctx_data() causes UAF
---
+The pull request you sent on Sat, 19 Dec 2026 11:32:28 +0100:
 
-commit 9ae5f5c1d9addd1d40b65a405847448dca3ff643
-Author: Peter Zijlstra <peterz@infradead.org>
+> git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git perf-core-2026-12-19
 
-perf: Fix refcount_t underflow / UAF in detach_task_ctx_data()
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/addf1ea39b5c1afaa109646b39a960a8f02fc70f
 
-This commit changes detach_task_ctx_data() to skip decrementing
-cd->refcount when called for an exiting current task, freeing the
-perf_ctx_data unconditionally instead.
+Thank you!
 
-Link: https://patch.msgid.link/20261208093645.GT2668564@noisy.programming.k=
-icks-ass.net
-
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index c4217c996f5a1..eb44854facb89 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
-> @@ -5557,7 +5557,17 @@ detach_task_ctx_data(struct task_struct *p)
-> =20
->  	scoped_guard (rcu) {
->  		cd =3D rcu_dereference(p->perf_ctx_data);
-> -		if (!cd || !refcount_dec_and_test(&cd->refcount))
-> +		if (!cd)
-> +			return;
-> +
-> +		/*
-> +		 * When called from perf_event_exit_task(); the refcount is
-> +		 * immaterial; simply free the cd.
-> +		 */
-> +		if (p =3D=3D current && p->flags & PF_EXITING)
-> +			break;
-> +
-> +		if (!refcount_dec_and_test(&cd->refcount))
->  			return;
->  	}
-> =20
-
-[Severity: Critical]
-Is this tree missing prerequisite commit 64ea0e8226ed ("perf: Fix UAF in
-attach_task_ctx_data()"), leaving attach_task_ctx_data() exposed to a
-use-after-free on old?
-
-In this tree, attach_task_ctx_data() runs its retry loop without
-guard(rcu)(), and callers such as attach_perf_ctx_data() invoke it outside
-an RCU read-side section.  When a concurrent perf_event_open() races with
-task exit, CPU0 can hold a raw pointer to old across an RCU grace period:
-
-CPU0 (perf_event_open)            CPU1 (task exiting)
-attach_perf_ctx_data()
-  attach_task_ctx_data()
-    try_cmpxchg(..., &old, cd)
-      fails, captures old
-      (no rcu_read_lock)
-                                  perf_event_exit_task()
-                                    detach_task_ctx_data()
-                                      PF_EXITING -> skips refcount dec
-                                      try_cmpxchg(..., &cd, NULL)
-                                      perf_free_ctx_data_rcu(old)
-                                  <RCU grace period elapses>
-                                  __free_perf_ctx_data_rcu(old)
-    refcount_inc_not_zero(
-        &old->refcount)           <-- use-after-free
-
-Because the new PF_EXITING path frees old without zeroing old->refcount,
-refcount_inc_not_zero(&old->refcount) can succeed on the freed or
-reallocated slab object and write old->global =3D true, corrupting heap
-memory or crashing the kernel.
-
-Backporting commit 64ea0e8226ed ("perf: Fix UAF in attach_task_ctx_data()")
-as a prerequisite alongside this patch closes the window by protecting old
-with guard(rcu)().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221171316.1184=
-659-1048-sashal@kernel.org?part=3D1
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
