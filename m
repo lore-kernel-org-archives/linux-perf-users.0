@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797858649;
-	b=n7Vbm0cou+ztMAPuhslH6SJmnzt4YETaHzOpekxr5vpqFJx/lW37tn3+U3SO9CMzQ4HO
-	 Gx2QhD5l2lhuiFEyNJqZUzsXWkV54klpjP6Oj4sxmDf6YMFcd609PFXhCO1sGUqXWOINk
-	 HdKqtJFdqtSuP1vqj7QQO/kvQRCwyhlzetaQGEXo7oMNfkrxSp+5PDUxvl263qgCZ8W2c
-	 XhVCMh64CqXQXB0XyUT5K0jlp5ePCK10sR4Sbl/EdMeAmouJ4HlrqGa+9TSk7MBsOBQs8
-	 MbydzvzgAZ/Dmf8zHtTDLNtDd2B4MOl1GJqQlaoHEgJKvMIafU1ooofR+TxoMqjFpCg==
+	t=1797858811;
+	b=epSHa86JOA/FalCVVFejeqdYJHlwGdhHtAdHFIdWNUnF9FHmaiKQxQ9KayRmj6aP3veP
+	 NfhTt3v/ktWgaqhxU322ee6ZeuHY+I3mpIfcRHdw8OvQy1fhgW3YDsB04c8GgaoC5UDGV
+	 m/axTbPO7fxyO+GzmcAzEv4uN5E+WzJTW20VaKOr8CgcY2/ZTrIveFVJmEJn9ADJ3GOx5
+	 BVBr7N51kqst42hcUxq+7cWFuYwMZIypuD0i8iUoSnBfN5BhoYn7MNtl6wc2yLvS3WrqR
+	 fDFcW+RZYpwOYYeH+ahyr31/c2ZIaVONGHcwDKSBaiP6bob/TngXfYv/IXGNDYt+I0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797858649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858811;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=EvBIUdojE4rg0DenpDuSZYUlifRcxgM0jdg0HJre8/g=;
-	b=f+pfcknrmqYH3zIuzYtDXelntUvJaK2hsT+VbxWbW7/kwvdKXWMj1Iahl83cII7+KwsQ
-	 IT5CoDXp7Ov4FxG8Sf2T/Ximkbj/9tEKxVBVrxzs7qs5f+mKijOBpkbPS7IFH8g4V4Day
-	 00+K0pZpaoidODQFvExN9wn0U1YiYvun+zgvq8r+Zh0pBEUjmbDYag5woY8gl1whAv1yZ
-	 UT9lTy073md8dvmRyWrMu3iwLCohsRmAM0yEh9pfYJQH6iM0OPaSgwzr5QM15y9DHd94D
-	 oTa+ENYEW0K5As4/yOC/3PuFpMoYfjCEU0oDfNPUOxMvpve/5QXnpICT5tzJ4XJXeWw==
+	bh=eax4xID+oZISKiAEfBtkeQcYuIzL6OU057ufbk71dSI=;
+	b=HdFIlZeAsQoWAUIkSTQC3Luoaa98Xc94RpjJ3Kj3hnrpnK5AUWW27PnuWtUgPyqbuU6J
+	 LtEDl/TY5CTIQjFdKq3z26oxFKqMiGeGNRjAKoyQD7NkWhwhM2ymh2jwCZASRo+bIFRci
+	 KEzuwbJgMskx/btH8e+x4ArjiwwpYS+iyOtezOb8vaPUhbeoFaDR84X1yeFVrC42USO+f
+	 1r04S13qYdOTIn6jl5Y1zRs3eZjgOhN97rW2S1Eq5/OFfTzXzZsHv2KhsopJ0jQV7ffKe
+	 ITugnpReXByQ0dJVN2MXhCnnZH9HsQHkk7tbysveiByS1BQvnh448AprBvxNwYHxalg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T55Y6vto;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N3z3SjDv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E27F9606A31A;
-	Mon, 21 Dec 2026 13:10:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82BC4606A333;
+	Mon, 21 Dec 2026 13:13:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T55Y6vto
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4418D1F000D9;
-	Mon, 21 Dec 2026 13:10:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N3z3SjDv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E63E1F000D9;
+	Mon, 21 Dec 2026 13:13:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797858648;
-	bh=EvBIUdojE4rg0DenpDuSZYUlifRcxgM0jdg0HJre8/g=;
+	s=k20260515; t=1797858811;
+	bh=eax4xID+oZISKiAEfBtkeQcYuIzL6OU057ufbk71dSI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=T55Y6vto0lL6kRrSKhXuWhag7X1lJVHKqAhHx1vbkN2TTBH47GJYx7XdwxFwVitQi
-	 Z+KaPXsJE36AT2tcoxD/twGyNM4slr2QyI3OTrxLlz36hju+EWoFaqxXJcCsHcBSCZ
-	 pgZ1OR/UR5MC8SrDIeAoyzomd9eNHKKmvnXnhA9KC5v9Ta1ClXsZfQk0qBsslHC7hq
-	 r4Jz1rEpvUNyBaoMH0kFiBOLH6p24KjR+K8K9xymhXYDTOjcGc1JzvgUz72QQge+tJ
-	 OAOmW5MFI1wh1D99zJzIUgAtINMT/ZzugnhYOWhtDzfU+oN/ib/v9fK8DvfV+LzSqq
-	 hNg5Bm0f6BcGA==
-Message-ID: <sashiko-outbox-281661@kernel.org>
+	b=N3z3SjDvCwpawlAdzwBLiAVRzV+W0hVWpJ5B7DewwNgGxfmi8mdFSsds4TvhpPP6a
+	 Vg4bBrzYw4FD/LtBRkbJ8LbGmVONOXudwhrstFDwgBgE0/pnhSofC6GgwQJulBjI74
+	 Smamji1tDkFEpImXLEn9zo3ycBuDKmKJWeZfx8bHwasStP6JWFM2D/LQElKhDq3Nvs
+	 AlbElqJpTUsuI/9BqYL68QILM7OpJ81UVKnVfTigV47Pde2cnJOCvdpBPqyni3M93T
+	 /ZNSCfYUJbpaDCzoMLM9TmvQly5RD3SG9G0dRL7YwdtAGm0VNgwjP97LXK/ylu85PH
+	 vrXwfh/kYerWA==
+Message-ID: <sashiko-outbox-281667@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 06/21] MIPS: BCM63XX: make the interrupt controller
- locks raw spinlocks
+Subject: Re: [PATCH 07/21] MIPS: lantiq: irq: fix irq_set_handler API misuse
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
 Cc: linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261218-rt-mips-preempt-rt-v1-6-860f28dc63e9@bootlin.com>
+In-Reply-To: <20261218-rt-mips-preempt-rt-v1-7-860f28dc63e9@bootlin.com>
 References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
- <20261218-rt-mips-preempt-rt-v1-6-860f28dc63e9@bootlin.com>
+ <20261218-rt-mips-preempt-rt-v1-7-860f28dc63e9@bootlin.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,36 +60,52 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 13:10:47 +0000
+Date: Mon, 21 Dec 2026 13:13:28 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] MIPS: BCM63XX: missing Fixes trailer for raw spinlock conversion
+- [High] mips: lantiq: ltq_eiu_settype() never restores handle_level_irq
 --
 
-commit 1cc7cd24662eefda6091dcac9ffb5342912d1f6a
+commit 37cb775f33b7a5a8038f765d35f90faad07ec8b6
 Author: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
 
-> MIPS: BCM63XX: make the interrupt controller locks raw spinlocks
->
-> ipic_lock and epic_lock protect the internal and external interrupt
-> controller registers, shared between the low-level interrupt dispatch
-> code, in hard interrupt context, and the irq_chip callbacks, called
-> with irqs off.
->
-> On PREEMPT_RT kernels, a sleeping spinlock_t is not the right lock:
-> switch to using raw spinlocks. Critical sections are tiny: they access
-> a few registers.
->
-> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+MIPS: lantiq: irq: fix irq_set_handler API misuse
 
-[Severity: Low]
-This fixes a wait-context locking bug where ipic_lock and epic_lock were
-defined as sleeping spinlocks despite being taken in hardirq dispatch and
-irq_chip callbacks.  Should this include:
+This commit replaces irq_set_handler(d->hwirq, handle_edge_irq) with
+irq_set_handler_locked(d, handle_edge_irq) in ltq_eiu_settype() to avoid
+relocking irq_desc and passing a hardware IRQ number where a Linux IRQ
+number is expected.
 
-  Fixes: 74b8ca3f3160 ("MIPS: BCM63xx: Protect irq register accesses")
+> diff --git a/arch/mips/lantiq/irq.c b/arch/mips/lantiq/irq.c
+> index 961c55933a6de..f54735653c6f0 100644
+> --- a/arch/mips/lantiq/irq.c
+> +++ b/arch/mips/lantiq/irq.c
+> @@ -190,7 +190,7 @@ static int ltq_eiu_settype(struct irq_data *d, unsign=
+ed int type)
+>  			}
+> =20
+>  			if (edge)
+> -				irq_set_handler(d->hwirq, handle_edge_irq);
+> +				irq_set_handler_locked(d, handle_edge_irq);
+
+[Severity: High]
+Should ltq_eiu_settype() also restore handle_level_irq for level-triggered
+modes?
+
+Now that irq_set_handler_locked() actually updates desc->handle_irq on d,
+an EIU interrupt stays on handle_edge_irq even when reconfigured for level
+triggering.
+
+On an edge-triggered request_irq(), __setup_irq() calls __irq_set_trigger()
+before irq_startup(), and ltq_startup_eiu_irq() then calls
+ltq_eiu_settype(d, IRQF_TRIGGER_LOW).  That leaves the hardware
+level-triggered while handle_edge_irq remains active.
+
+Because handle_edge_irq() only acks without masking before running
+handle_irq_event(), an asserted level-triggered line can continuously
+re-fire into the ICU and cause an interrupt storm or livelock.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-rt-mips-pr=
-eempt-rt-v1-0-860f28dc63e9@bootlin.com?part=3D6
+eempt-rt-v1-0-860f28dc63e9@bootlin.com?part=3D7
