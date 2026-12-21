@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797872212;
-	b=iUZ9+ufJJ8xtWnEG5m+MFsCbFX58EJLv2MtSmxr8LkwBILpW9qvEJ8oKLjfssDRxUBKf
-	 huOfTvOOMeiCrY//FnPf1sOF2sg5irX3i4Hcmu95XZY8AXdbERmVjPt9o/YOJsqW5HNsB
-	 +BEs/cfHiZqfeLcoh8AY0Szb1zPnQuCyGk9+lWzQWYg5W7B+Tnv3A0Q8i+PQr2vyE1Wac
-	 0VCu82MASYx1bcMzJ8tcuLcBV/6VrZh+IIHeJKPoF5/2IbA4qBT3hbMOcFrfLCIebun89
-	 zJXSbzEKVB80KJd3HPY8iw8P+xenQ9q4NkN4bArTdP0IUrVPhAI1I3CcEbXlM5Y6izg==
+	t=1797872483;
+	b=0lAmMv3RLydl3byOMo0Ey2DW5DeVyjcYrANN87wFaJoSSOXgjimh4qJUGMHM6nii5r0S
+	 iJn3GuFeAjlRgSjxsyHCKzFtCYd993P+Rr/UTcj8BhEJXDD0HaXsZTl2qvjlbhU84olgy
+	 A0uz5iRAuwxRNken4Vk5VRIy51ZM+B2HDlwCv1DMi0ypz8YnVocE8I6tlqJC2PzNB/o7l
+	 sW2f263kNPQh9kAr8427mpITzPHm0XjLPhwTeFrv0+0moz3LQTaWjkOsk1lbwc/sKJHs2
+	 CQxHLzg7BOCF2Lc+bZRcswG0GXDieFK7T75gFAFe8SgoC9gM7zHf0HXwdfL6Lo+8Hqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797872212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797872483;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
 	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:Subject:
 	 Cc:To:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=aiBni1oFdMbQi3v4cOjeELuTCmbohEyFmWLb0tG5hfU=;
-	b=oIsg8+2Q5QHJpqZUzjX8P2Y6YXciljlX0Bs9lDzl8k+Eqicy3sZeUaL8v8kiMJAguy4P
-	 dRlHnQFjYpZrooV4hxHB0BkLP1+rb1Od8wIHtpWqFC1hnP8J167El0v4SwLKT1A39Hkqn
-	 WIqrzMCKRu89CZmWYjDbofL56Pk26OOHk9eHWoUg8V7IPRsgWpdh6n7I6sJa23zJEnHBZ
-	 YSzlyeEXKmw8IJ+mWojDBAzFidND7sicZAQjA1zrKRZ8u1ClO2fkgsf2gdDSwinpv/73A
-	 nBCBTgSkM9xjlw6b+jE+1xiD35Xl3w1sucs17bJMfy+S1kItLPIbyuALzNNYO9aWwpA==
+	bh=Zb4j4wbgGq9vicdFqALl+4hiwODmrQQjDpPsSnT2Zgk=;
+	b=blqso9k9L2bwgYhiOhI7LCgGW+WTZEmRwAmfZ6/e3aXRR9Bmk3v8rAg6xSNVIxNA1Dfu
+	 IxryG2gJZnoIfGecPA+oA88HZygxQ+D1PuIRF3Z8mgc+CFRyrDmJGQhfwWs92EYXpRnoB
+	 kr89tl0R5++A3vdedAMItLNihDJycXTnIhC7XzsfTXv8oNANnlnGp1wzNApzj4bIqGQ9R
+	 kUGn/zi0eGoLHN1QZvYLQORrGQ29nNUbOKYJbUhWJsjCOK2E0uZ5lXPEsrOKqOVbvbLW0
+	 3+oUm05Wtzi9tZsv83b8i6HXAuT9R0YwYHzuEgcLp3ubqc6vZVJ7d9p3LtnHeq/XnoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Wnevrggo;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=b5acgl1R;
 	arc=none smtp.remote-ip=185.171.202.116
 Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 624A1606A33A;
-	Mon, 21 Dec 2026 16:56:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 624A1606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2740A606A330;
+	Mon, 21 Dec 2026 17:01:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2740A606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Wnevrggo
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=b5acgl1R
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 1932EC10B74;
-	Mon, 21 Dec 2026 16:57:09 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 0DBAEC10B74;
+	Mon, 21 Dec 2026 17:01:41 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8BEB860360;
-	Mon, 21 Dec 2026 16:56:48 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B7507103C1A6A;
-	Mon, 21 Dec 2026 17:56:26 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A944F60360;
+	Mon, 21 Dec 2026 17:01:21 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E3648103C1963;
+	Mon, 21 Dec 2026 18:01:19 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797872201; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797872481; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=aiBni1oFdMbQi3v4cOjeELuTCmbohEyFmWLb0tG5hfU=;
-	b=WnevrggoEhxualKw2dKOuUmUcrbnrG9mRh6Ef5+DH37N2cAssuk21KTHpMgGj2e/KrzDRy
-	iasngIrL9ufPN9EUJS63MaNwj13MpovlcCLjJFZoPjFTXt07eH2b7i2MpCYg+bE17l+5yh
-	IpS7LkP8IzUjXN7OlU5vcLG7Jmt0zgQwJVrX1bFTMuRoVh7nRrnozIRxEqnGHGkY4uCkF1
-	DnO60a4v9LA78uvRZfuRqQ2cvwHnDz5kJzPbqbvII9ZZy5RSkez73ZZGJeGVMPvHVwNCe6
-	V4eKGh2y9Lknt2plgS/wwwTDJcN7HB+SotXspHVWzhXHFp5tEF7Ho/4nep7Rmg==
+	bh=Zb4j4wbgGq9vicdFqALl+4hiwODmrQQjDpPsSnT2Zgk=;
+	b=b5acgl1RohnJoen4cC6OokXH0jPuOy5o3FukF5GNpDsvXSuBHnNKI35ykXWIHsdAJpnaJW
+	ThjA/ifRg21a2kxsepX2oYd51x5p4Thj8NEeja98I/E3n3BZWD6tPnIJaFHF+XU7yrIVmv
+	ItZYFjXhASeVrzCvmjhT8inRrO4uAxoAFQKj7hZLiHIoCQl9VNERZKdtxl1q7zHzcqH+cj
+	lBYPW+YMW1IJ67i4Pg7a9VnaPOh7I7ih2Ja/IBSV3lbas5a0br1wk31KBKAXCR16cVZcn9
+	1zmfTruNwjIz2hXqc5bzI71BXmK7ckBxNKjirZrPL0aHyN7RrIWBpDVjoZlT4Q==
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,79 +61,54 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Mon, 21 Dec 2026 17:56:25 +0100
-Message-Id: <DNQKI0428HLR.CI08BMALDD4B@bootlin.com>
+Date: Mon, 21 Dec 2026 18:01:19 +0100
+Message-Id: <DNQKLQYH68WT.2Z926ABSFXQ9A@bootlin.com>
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Subject: Re: [PATCH 21/21] MIPS: Allow to enable PREEMPT_RT
-Cc: "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, "Sebastian Andrzej
- Siewior" <bigeasy@linutronix.de>, "Clark Williams" <clrkwllms@kernel.org>,
- "Steven Rostedt" <rostedt@goodmis.org>, "Paul Burton"
- <paulburton@kernel.org>, "James Hogan" <jhogan@kernel.org>, "Peter
- Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Arnaldo Carvalho de Melo" <acme@kernel.org>, "Namhyung Kim"
- <namhyung@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, "Alexander
- Shishkin" <alexander.shishkin@linux.intel.com>, "Jiri Olsa"
- <jolsa@kernel.org>, "Ian Rogers" <irogers@google.com>, "Adrian Hunter"
- <adrian.hunter@intel.com>, "James Clark" <james.clark@linaro.org>,
- "Dengcheng Zhu" <dzhu@wavecomp.com>, "Maciej W. Rozycki"
- <macro@orcam.me.uk>, "Florian Fainelli" <florian.fainelli@broadcom.com>,
- "Broadcom internal kernel review list"
- <bcm-kernel-feedback-list@broadcom.com>, "Kevin Cernekee"
- <cernekee@gmail.com>, "Jonas Gorski" <jonas.gorski@gmail.com>, "John
- Crispin" <john@phrozen.org>, "Petr Cvek" <petrcvekcz@gmail.com>, "Jiaxun
- Yang" <jiaxun.yang@flygoat.com>, "Wu Zhangjin" <wuzhangjin@gmail.com>,
- "David Daney" <ddaney@caviumnetworks.com>, "Atsushi Nemoto"
- <anemo@mba.ocn.ne.jp>, "Paolo Bonzini" <pbonzini@redhat.com>, "Sanjay Lal"
- <sanjayl@kymasys.com>, "Kevin Brodsky" <kevin.brodsky@arm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Andrew Morton"
- <akpm@linux-foundation.org>, "Qi Zheng" <qi.zheng@linux.dev>,
- <linux-mips@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-rt-devel@lists.linux.dev>, <linux-perf-users@vger.kernel.org>,
- <kvm@vger.kernel.org>, "Vladimir Kondratiev"
- <vladimir.kondratiev@mobileye.com>, "Gregory CLEMENT"
- <gregory.clement@bootlin.com>, =?utf-8?q?Beno=C3=AEt_Monin?=
- <benoit.monin@bootlin.com>, "Tawfik Bayouk" <tawfik.bayouk@mobileye.com>,
- "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>
-To: "Huacai Chen" <chenhuacai@kernel.org>
+Subject: Re: [PATCH 06/21] MIPS: BCM63XX: make the interrupt controller
+ locks raw spinlocks
+Cc: <linux-rt-devel@lists.linux.dev>, <linux-perf-users@vger.kernel.org>,
+ <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+To: <sashiko-reviews@lists.linux.dev>
 X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
 References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
- <20261218-rt-mips-preempt-rt-v1-21-860f28dc63e9@bootlin.com>
- <CAAhV-H6xZQA+VT-qE64-bUJoBgVhf2GnK=t22PpEJ=D+dMH37A@mail.gmail.com>
-In-Reply-To: <CAAhV-H6xZQA+VT-qE64-bUJoBgVhf2GnK=t22PpEJ=D+dMH37A@mail.gmail.com>
+ <20261218-rt-mips-preempt-rt-v1-6-860f28dc63e9@bootlin.com>
+ <sashiko-outbox-281661@kernel.org>
+In-Reply-To: <sashiko-outbox-281661@kernel.org>
 X-Last-TLS-Session-Version: TLSv1.3
 
-Hello Huacai,
+Hello sashiko-bot,
 
-On Mon Dec 21, 2026 at 2:48 PM CET, Huacai Chen wrote:
-> On Mon, Dec 21, 2026 at 9:05=E2=80=AFPM Th=C3=A9o Lebrun <theo.lebrun@boo=
-tlin.com> wrote:
->> MIPS meets all requirements in
->> Documentation/core-api/real-time/architecture-porting.rst:
->>
->>  - IRQ_FORCED_THREADING, with clockevent, PMU and IPI interrupts kept in
->>    hard irq context.
->>  - Kernel preemption.
->>  - POSIX CPU timers expire in task context.
->>  - Soft interrupts do not run on a separate stack.
->>  - No FPU or MSA use by the kernel itself.
->>  - Exception handlers enable irqs before sending signals.
->>  - Locks taken in hard irq context are raw spinlocks.
->>
->> Allow to enable PREEMPT_RT, except with MACH_DECSTATION and PCI_LANTIQ.
->> They take a spinlock_t shared with other drivers with irqs disabled:
->> rtc_lock in the DS1287 clockevent callbacks, ebu_lock in the Lantiq PCI
->> configuration space accessors.
->>
->> Lazy preemption is not supported yet, as MIPS does not use the generic
->> entry code.
+On Mon Dec 21, 2026 at 2:10 PM CET,  wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] MIPS: BCM63XX: missing Fixes trailer for raw spinlock conversion
+> --
 >
-> We have tried generic entry code for MIPS:
-> https://lore.kernel.org/linux-mips/cover.1634177547.git.chenfeiyang@loong=
-son.cn/
+> commit 1cc7cd24662eefda6091dcac9ffb5342912d1f6a
+> Author: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+>
+>> MIPS: BCM63XX: make the interrupt controller locks raw spinlocks
+>>
+>> ipic_lock and epic_lock protect the internal and external interrupt
+>> controller registers, shared between the low-level interrupt dispatch
+>> code, in hard interrupt context, and the irq_chip callbacks, called
+>> with irqs off.
+>>
+>> On PREEMPT_RT kernels, a sleeping spinlock_t is not the right lock:
+>> switch to using raw spinlocks. Critical sections are tiny: they access
+>> a few registers.
+>>
+>> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+>
+> [Severity: Low]
+> This fixes a wait-context locking bug where ipic_lock and epic_lock were
+> defined as sleeping spinlocks despite being taken in hardirq dispatch and
+> irq_chip callbacks.  Should this include:
+>
+>   Fixes: 74b8ca3f3160 ("MIPS: BCM63xx: Protect irq register accesses")
 
-Thanks Huacai for the pointer. Honestly, we have no strong motivation
-for this feature. If someone is interested we can talk! Or just CC me,
-some reviewing/testing will be doable.
+NAK. This is a bug fix only on PREEMPT_RT=3Dy kernels. But MIPS doesn't
+support it, so we are not fixing anything here.
 
 Thanks,
 
