@@ -1,56 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797840827;
-	b=pKoiew4u7d0M0N3Xuncv/aONGZiR/X3DYHA9CCxltUUp6Iy8u25ZfZebv0MkTUExQA+Y
-	 y7z1zcBSMFPafLn+toDdGMesfbdaxtOCZVUPLjmr1SZh2d5/zjgtKQmDftYwaZk9/fGPT
-	 WicOspIB3LUknaCqslezzQR85YuvY/6epCn21brSF2h5rysFCl/XKcqzcMMthO5aU16Dy
-	 ETH7Sb8GIIMJ+2gigYRlE/eJnNVKDr5apDNpDAb+dJTP2tmivgnhTPE0wEtJ3Y0VfqjXi
-	 w/ExOXd/u4FfyI0q/UJsyPhX8Z+9k5vu2trJzfGbUt8WSLxsEAf2B/rBbjBisEzhfOA==
+	t=1797841092;
+	b=Max/z27a6U8X/FqyKfNYwblbJwuR7greRHAzB4S43Ek0Wtzvl2CSbmpyu8ShxQ5bg/6W
+	 +Ije4gsJXACkqnZGleNbE1z6TnrWbx3HO1fP4YKh8c9qMGDi1hnslHoiZLJWieh8vbKq3
+	 YQO2TmQCAIguko4M6v1NmeZkfCwJF8Ti5gP2mte7bHZqwKJ6pGAi0FN0N21C0jk5RjMhU
+	 JzcoSdF7gXKzrgfT0TXFnemN0o84sYmVT8BhNksbuOXJ6JRD7oN4gT/k81PMyPrT7Eyef
+	 b5pUpIU2JuJDaP1LyUvx1ndTWPaaZz+Q5pTe2xj/ZJ/F5uSt9bcTKHfutE/6QKlGn8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797840827;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=f46ZnsYgz+4qvL/SqfwI+jh9PMNStC2yVfBZ9fkSBWA=;
-	b=2amObpkEIwtapv/vR3XjGf6cvi+xCxKqw3W8P6SsyFEqunmbzS0tk7tQKmC70n6hZ1pF
-	 P8AutJCG7JLA6fRJYXibvNhZpHLfHCF6w7QpZ4hCh6vBrPx4rEIneZ5RTgRO+XEkzUCfa
-	 6fuL27a12cTod51t/zVmx7os/9NTAnDpFOoBUFVZ7J+lTWnIo9qKaSfcspr3aiL7T+nEe
-	 BvsDwBE+PhMbxdXR1rl+KWXNZn1HCpzilutD1IegLAmp0tY+BD+Lz32UZa/ABcgZ3TxVc
-	 C9mDbmbXP9oc/6tU8xvAAwNjTpSU8JvxxvMY3Ypom6eHstOHMeQC5IYwT8uMGvRgeZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797841092;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=J600rJ0ZeKJtmY/kJn8iC12zEbyi8XlmEL0sBncdd84=;
+	b=o3UjyPJX4XqEytY5zbWvpfBKnWu8iDgrIcctHqGubTyp6UfsiqcEfmcyHw24ObHVPniC
+	 U7Q103FDvR7JLZdKrNlKBaV62tPM6NjKjvSekpMF5wq1JQJKCHECRRmWNhSU8mdVURf+C
+	 Y8jTpHlpYOtdHVjhiqbQo5qKJOAmCqydMaXNp4d2dVu8JjrzdwpkUZ7cWTZXhwxeamxSl
+	 AvzhW8Q/69MJbAgasnS6eopVujn/yp5sOMD2lHstDrH2V/lIi8fya2s/te1/5S1QhcYgA
+	 jmEJE0057+5+P8ROtnHOQEr2/Uc4ZZEc+I+SaMiqSPyQ09VHHLKvQkxQexS0VhFtNLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTp4CXPF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lp2VPRPB;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FE5B606A31A
-	for <linux-perf-users@vger.kernel.org>; Mon, 21 Dec 2026 08:13:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C1EA606A334;
+	Mon, 21 Dec 2026 08:18:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C1EA606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTp4CXPF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC4DD1F000D9;
-	Mon, 21 Dec 2026 08:13:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797840826;
-	bh=f46ZnsYgz+4qvL/SqfwI+jh9PMNStC2yVfBZ9fkSBWA=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=YTp4CXPFdPKRyOKWDMnsI2fAZ71pEpuXNO4Vk7UoQKg4qC0YCBZMffhCIa/sHwNUZ
-	 11j7Y2n8SqDg5OHHGbZfkv3dP4VuvjVMhbPB9d0vgBqt7/GSRvOdkkVP9qgoR6o3tY
-	 Y7tG3GBTv9M0uyRfydWO1uvteDPO6x4/MvrW87I4nurpv9Ek+4+WvBoa4YipVIw+5O
-	 +AO1hR+NFkiIHlZagtWG4EdaFslqv9rQeCbi9c7sUV86VMb/Soh7BoaVY4H2NLcqh8
-	 8d3oud85QDxwJtsN7alPs6EBq5r67o31aPZGmAF+8ekdYutc6pF/1izr/4Bmp9td3s
-	 Bj2cwBGQLsQUg==
-Message-ID: <sashiko-outbox-281189@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] perf stat: Count CPU time for names containing a
- closing parenthesis
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ng Tian Xun" <luckilystar08@gmail.com>, linux-perf-users@vger.kernel.org
-In-Reply-To: <20261221080413.92419-1-luckilystar08@gmail.com>
-References: <20261221065402.13743-1-luckilystar08@gmail.com>
- <20261221080413.92419-1-luckilystar08@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lp2VPRPB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797841093; x=1829377093;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=dmQ39ftHoPXaueX3fH1tleTUZE//Yg/7sxZ+tW24Fkw=;
+  b=lp2VPRPBf0WSVXgf9t0BLSxFsp3kg3d3MySqn68ke4CIk/Ik/jiE3N8t
+   iXYij4Znkh6DwYECh4e2N830mfWe51IfiXKtWosO5W85K2vNUjf0j4TNJ
+   aJrrio6xwVbj/yUGP9CNoGjfPn5gPE1QeQz49+CbOuUtCgnSncl6/rF1h
+   qqHz3y9y1BgRA04t5616aNQ0O/TO+vNcS/UCAVqIkyItsJt3+LV+2KZAc
+   nGrVtWFmkJouDP5mPvy6Zj5s46kDO6/lUM3IgwivoF58XaGUlDNp2aNkY
+   4YCDogHqzbUOmaFlofLOIo5Uh/tk7bEqDW0xrFGqPWP2CS5eLiNecCF0e
+   g==;
+X-CSE-ConnectionGUID: 4k9hCDOXR3mheoZHGbPdgQ==
+X-CSE-MsgGUID: E9j6xxP6RCmmwFgD0sZz1g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="944842"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="944842"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 00:18:12 -0800
+X-CSE-ConnectionGUID: BNbUJDzbSnKjZz1uuugiFA==
+X-CSE-MsgGUID: EaZ5W76XTE2JmjOuyEnrIg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="20318682"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa012.fm.intel.com with ESMTP; 21 Dec 2026 00:18:07 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xfYaq-000000000MJ-3fJS;
+	Mon, 21 Dec 2026 08:18:04 +0000
+Date: Mon, 21 Dec 2026 09:17:53 +0100
+From: kernel test robot <lkp@intel.com>
+To: Sasha Levin <sashal@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>, linux-kbuild@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, Sasha Levin <sashal@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	linux-kselftest@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Thorsten Leemhuis <linux@leemhuis.info>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 9/9] kbuild: build the tools selected in tools/Kconfig
+ as part of "make all"
+Message-ID: <20261221091128.mQKBQFea-lkp@intel.com>
+References: <20261220024640.1480089-10-sashal@kernel.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,99 +100,37 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 08:13:46 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220024640.1480089-10-sashal@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] perf: direct access to private struct io fields in
-  read_pid_stat_field()
-- [Low] perf test: missing INT/TERM traps leak worker in
-  test_stat_pid_comm()
---
+Hi Sasha,
 
-commit 840292fa4520934915a0db0cf1e47dd5d58a9c12
-Author: Ng Tian Xun <tianxun.ng@bytedance.com>
+kernel test robot noticed the following build warnings:
 
-perf stat: Count CPU time for names containing a closing parenthesis
+[auto build test WARNING on 0c2bc7e77f8a46125d6da37a048612fe7dd4be24]
 
-This commit updates read_pid_stat_field() to skip to the last ')' in
-/proc/PID/stat so task names containing a closing parenthesis do not
-break user_time and system_time parsing, and adds a shell test for it.
+url:    https://github.com/intel-lab-lkp/linux/commits/Sasha-Levin/selftests-lib-mk-define-LINK-c-COMPILE-S-and-LINK-S-when-make-has-none/20261219-214632
+base:   0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+patch link:    https://lore.kernel.org/r/20261220024640.1480089-10-sashal%40kernel.org
+patch subject: [PATCH v5 9/9] kbuild: build the tools selected in tools/Kconfig as part of "make all"
+config: um-randconfig-r2302-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221091128.mQKBQFea-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221091128.mQKBQFea-lkp@intel.com/reproduce)
 
-> diff --git a/tools/perf/tests/shell/stat.sh b/tools/perf/tests/shell/stat=
-.sh
-> index 7cd9999fd526b..01234830d262f 100755
-> --- a/tools/perf/tests/shell/stat.sh
-> +++ b/tools/perf/tests/shell/stat.sh
-> @@ -542,6 +542,38 @@ test_stat_delay() {
->    echo "stat -D test [Success]"
->  }
-> =20
-> +test_stat_pid_comm() {
-> +  echo "stat -p tool PMU test with parentheses in comm"
-> +  if ! env LC_ALL=3DC timeout 5s sh -c '
-> +    worker_comm=3D"perf (test)"
-> +    (
-> +      printf "%s\n" "$worker_comm" > /proc/self/comm || exit 1
-> +      while :; do :; done
-> +    ) &
-> +    worker_pid=3D$!
-> +    trap "kill $worker_pid 2>/dev/null || :; wait $worker_pid 2>/dev/nul=
-l || :" EXIT
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261221091128.mQKBQFea-lkp@intel.com/
 
-[Severity: Low]
-Can this leak the background worker when the test is interrupted?
+All warnings (new ones prefixed by >>):
 
-In POSIX sh, an EXIT trap does not run on an uncaught SIGINT or SIGTERM,
-and background jobs in a non-interactive shell ignore SIGINT.  Ctrl-C
-kills sh without running the trap while worker_pid keeps spinning in the
-busy loop.
+   ffs-test.c: In function 'descs_to_legacy':
+>> ffs-test.c:235:40: warning: taking address of packed member of 'struct <anonymous>' may result in an unaligned pointer value [-Waddress-of-packed-member]
+     235 |                 const __le32 *counts = in->counts;
+         |                                        ^~
 
-Trapping INT and TERM alongside EXIT would avoid leaving the worker
-behind.
-
-[ ... ]
-
-> diff --git a/tools/perf/util/tool_pmu.c b/tools/perf/util/tool_pmu.c
-> index 9022d6fe99932..b752c7d3cf016 100644
-> --- a/tools/perf/util/tool_pmu.c
-> +++ b/tools/perf/util/tool_pmu.c
-
-[ ... ]
-
-> @@ -161,6 +162,7 @@ static int read_pid_stat_field(int fd, int field, __u=
-64 *val)
->  {
->  	char buf[256];
->  	struct io io;
-> +	char *comm_end;
->  	int c, i;
-> =20
->  	io__init(&io, fd, buf, sizeof(buf));
-> @@ -170,8 +172,12 @@ static int read_pid_stat_field(int fd, int field, __=
-u64 *val)
->  		return 0;
-> =20
->  	/* Skip comm. */
-> -	if (io__get_char(&io) !=3D '(' || !read_until_char(&io, ')'))
-> +	if (io__get_char(&io) !=3D '(')
->  		return -EINVAL;
-> +	comm_end =3D memrchr(io.data, ')', io.end - io.data);
-> +	if (!comm_end)
-> +		return -EINVAL;
-> +	io.data =3D comm_end + 1;
-
-[Severity: Low]
-Should read_pid_stat_field() avoid reaching into the internal struct io
-cursor fields directly?
-
-Reading io.end and mutating io.data bypasses the api/io.h interface and
-io__fill_buffer(), coupling tool_pmu.c to struct io's buffer layout and
-assuming the PID and comm prefix fit in the initial read.
-
-Using io__getline() or adding a helper in tools/lib/api/io.h would keep
-struct io encapsulated.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221080413.9241=
-9-1-luckilystar08@gmail.com?part=3D1
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
