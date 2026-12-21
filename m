@@ -1,54 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864013;
-	b=FGdKrk03tx2vAC6wt31M591hk+ItyqL7GAFDHF/N3LT/RrZZdovJQPUiZAUPNaPFciPO
-	 1FjvIPSOC/TMx3xE9imtgiLaLqEFGbu7BF5C01FlwdvdUJoDOGhYiE2C7xCkUWQNdEUB9
-	 4KUFl4etheYRodMRp0PXwv9hUCFeVf6a+xPfCNjj8feZ9Wd/stFuyFKAIQbuTsTVUXUPq
-	 UAhNRYBMvSG6Frq08WBs7fP45VOEgkutipwTpWI02GYZPTJdUsNaYwDHOS33BMnF3Wh4R
-	 UMM4w3cU9j1pEYRQ2aIWN1bHu2MkKfrkaSoSvE7t5tvwcQi4p6lDU/L3tGJ0tzazUFQ==
+	t=1797864408;
+	b=LmSHDaecBQqwM6nkYqFf/p0NjVmjf1KTtTeh+pgAEiuT+jfyr5xXaNqycJoORoFjnvwo
+	 EoDmE86lAHgStf9gVPMGn64M3th58xu+ugsmwjh1ojtV8ME7sHibMOjtM/hF14Kg+A05v
+	 z+5VVkq9wph6ltkuSpKW+Ub9n/VsEWW3N8u5cuvxA0PJS2Y6CqYCPNlCx5h4mYOwCdcdt
+	 1XX8AyU/9tP992NMn21khCnHKG1Bzc5ezak4lPkci2qGoI4kEAhjKRtzs1rFY0G35JHXm
+	 NmeRorc+TAP5boqPcF2cgkm9sLSEH7I5aU4nIQB9goQbz/jxu2Vcw10KJ35/VwJcf4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864013;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ZiWYebqKT1Ua6XnlmSeM1K5JJJAXfi0mRvpJ0DwAS+o=;
-	b=ZSZ3x2c1dSuusdyZKH4TgNt1qc56fS8QIQi3Xq+JAujx/NtodAhxQBI3uXqzj8qk4dn7
-	 /vOxnuV8EWrBDKoVS4n7aiYOU7e6FtN1Vys0yzrGrrF3czFpqMhygpQVIZG020ez1itXf
-	 /naDq0lmbxp6gS6byLBekOQ2wTBxd9tMlkm3Qly7xsLwK+o3ovkfW8zxq/Wh2abf+yFGs
-	 adk9Fp8nr179Tusyez3H0GXUSaWw1eKZS3us3/458lxHkIxVs2iPkCOaTkNCYYibk4zW+
-	 xn3vXAvTJRO9kVv5A5iiclswxJd5zdMNyhXtYpaz2zUJY4x2Qj2PVdjPnsq0q/ZyhhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864408;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=Q2475QeXOlYkIRigR9+U2ahBD+8TD5D1FiaR7xHA0Fk=;
+	b=Bx5aq6dVq5O+FZSr6oyLSozI1PTnfr3W5xSX75J8Ev26ZmVNBZWKZwCovgTK0H5T6umU
+	 dmq4oTGf05IabHlPwE25xFApGj5y26evxngB/YnT2i5JNNvpcRn+9AKU/9e+TTlYHjlb0
+	 FAVsGtkVGbCT8Kp0EpU+887FzWR5xJ1eixtffGdczcTtk96v5hz2JG8dpqypdWN1KdcES
+	 4bq4iBKUF8mX9tCuYNvQ3r266pwzCFcx6GbFDL2YUJJJpsLhincvsUoAPxumTz53GHXAe
+	 KN7JwMRQsa0kFpdpTBnL6BqwEzlCpvcQWxDDpa09Jp3uoaq540WK8TnMV1UKHTwWaew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rrbV0gp3;
-	arc=none smtp.remote-ip=91.218.175.135
-Received: from mta0.migadu.com (out-135.mta0.migadu.com [91.218.175.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0XqMBCKL;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=eI1REd6K;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23081606A335
-	for <linux-perf-users@vger.kernel.org>; Mon, 21 Dec 2026 14:40:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23081606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85008606A333;
+	Mon, 21 Dec 2026 14:46:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85008606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rrbV0gp3
-X-Envelope-To: linux-perf-users@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=VtcDOosQ9dxJxDUgvEjpx9TFnMrn8xCU7eETk14WefI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797864010; v=1; x=1798468810;
- b=rrbV0gp3pbELhhSGK1TnRCVTuudIyDGsbDCKmiZegAZaEbIt7ppL5IYl+hcxKtQ2uzHllMx/
- y6Tsu7cuU2pr1N+8cS1PyqJACXs5FYERNpL7rVPNPwQplGFvOSQgAjOUkzdyGn1/f0l7Oqg9Q4d
- +VLE6iWM1pQsv+6ViYv83hAw=
-X-Envelope-To: linux-perf-users@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3c76fb4fee0a9709;
-	Mon, 21 Dec 2026 14:40:07 +0000
-X-Mizu-Trace-ID: 3c76fb4fee0a9709
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <82607541-8901-41ec-8d34-f5d0f5e99d80@linux.dev>
-Date: Mon, 21 Dec 2026 22:39:54 +0800
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0XqMBCKL;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=eI1REd6K
+Date: Mon, 21 Dec 2026 15:46:43 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797864405;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Q2475QeXOlYkIRigR9+U2ahBD+8TD5D1FiaR7xHA0Fk=;
+	b=0XqMBCKLwScLYSh13CTZi7wLpRIr0+DUudC7FOdWJbDKadScSMqyo6qKiIVrzPXfP00DEm
+	mq54Lkj66BZ26aDadlQZI4oFGyKb5vshPZTYegeu6NAxvLQpMp0xisyeMCjH8fFHClVroz
+	PLuxaDIq5vg5v3gfle36iguSRsdqANTFrUe+j96gblUIb6r1dtXEXrBqtOagAaVteWa2TY
+	ot/5u+hzgHg6g/JxcgvD35UPoJX/jrlLyto6GUaVMKQSIBxl0ZU2XAzW0UUbUf14M8IDp+
+	e2jKPbHWqnqgF2bYJFlcS+nMACGUR72FpzBqZNX5w2MrRciSYtPML8wVpyP7Yg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797864405;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Q2475QeXOlYkIRigR9+U2ahBD+8TD5D1FiaR7xHA0Fk=;
+	b=eI1REd6KcW8B4lFnAiSq/SYlUcH9oBRkLu03sMN6BPx1TpMRS1DMnWlpvUrUokpodtxrPd
+	TZh2oGo5uWjBqzBA==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: =?utf-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Paul Burton <paulburton@kernel.org>,
+	James Hogan <jhogan@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Dengcheng Zhu <dzhu@wavecomp.com>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Kevin Cernekee <cernekee@gmail.com>,
+	Jonas Gorski <jonas.gorski@gmail.com>,
+	John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>,
+	Jiaxun Yang <jiaxun.yang@flygoat.com>,
+	Wu Zhangjin <wuzhangjin@gmail.com>,
+	David Daney <ddaney@caviumnetworks.com>,
+	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sanjay Lal <sanjayl@kymasys.com>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Qi Zheng <qi.zheng@linux.dev>, linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+	Gregory CLEMENT <gregory.clement@bootlin.com>,
+	=?utf-8?Q?Beno=C3=AEt?= Monin <benoit.monin@bootlin.com>,
+	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	stable+noautosel@kernel.org
+Subject: Re: [PATCH 12/21] MIPS: SGI-IP28: drop the uninitialised spinlock in
+ prom_cleanup()
+Message-ID: <20261221144643.khk_HvdF@linutronix.de>
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+ <20261218-rt-mips-preempt-rt-v1-12-860f28dc63e9@bootlin.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -58,60 +113,15 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/5] arm64: cputype: Add FUJITSU MONAKA definition
-To: Tomohiro Misono <misono.tomohiro@fujitsu.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Marc Zyngier <maz@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
- Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
- Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
- <yuzenghui@huawei.com>, Vladimir Murzin <vladimir.murzin@arm.com>,
- Kohei Enju <enju.kohei@fujitsu.com>, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-perf-users@vger.kernel.org, kvmarm@lists.linux.dev
-References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
- <20261127-monaka-fix-for-upstream-v4-1-3395c415bbe4@fujitsu.com>
-Content-Language: en-US
-From: Zenghui Yu <zenghui.yu@linux.dev>
-In-Reply-To: <20261127-monaka-fix-for-upstream-v4-1-3395c415bbe4@fujitsu.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261218-rt-mips-preempt-rt-v1-12-860f28dc63e9@bootlin.com>
 
-On 11/27/26 1:36 PM, Tomohiro Misono wrote:
-> Add cpu part definition for FUJITSU-MONAKA.
-> 
-> Acked-by: Mark Rutland <mark.rutland@arm.com>
-> Signed-off-by: Tomohiro Misono <misono.tomohiro@fujitsu.com>
-> ---
->  arch/arm64/include/asm/cputype.h | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/arch/arm64/include/asm/cputype.h b/arch/arm64/include/asm/cputype.h
-> index 6002d1d5f55f..fff0f460f43f 100644
-> --- a/arch/arm64/include/asm/cputype.h
-> +++ b/arch/arm64/include/asm/cputype.h
-> @@ -139,6 +139,7 @@
->  #define NVIDIA_CPU_PART_RIGEL		0x011
->  
->  #define FUJITSU_CPU_PART_A64FX		0x001
-> +#define FUJITSU_CPU_PART_MONAKA		0x003
->  
->  #define HISI_CPU_PART_TSV110		0xD01
->  #define HISI_CPU_PART_HIP09			0xD02
-> @@ -237,6 +238,7 @@
->  #define MIDR_NVIDIA_OLYMPUS MIDR_CPU_MODEL(ARM_CPU_IMP_NVIDIA, NVIDIA_CPU_PART_OLYMPUS)
->  #define MIDR_NVIDIA_RIGEL MIDR_CPU_MODEL(ARM_CPU_IMP_NVIDIA, NVIDIA_CPU_PART_RIGEL)
->  #define MIDR_FUJITSU_A64FX MIDR_CPU_MODEL(ARM_CPU_IMP_FUJITSU, FUJITSU_CPU_PART_A64FX)
-> +#define MIDR_FUJITSU_MONAKA MIDR_CPU_MODEL(ARM_CPU_IMP_FUJITSU, FUJITSU_CPU_PART_MONAKA)
->  #define MIDR_HISI_TSV110 MIDR_CPU_MODEL(ARM_CPU_IMP_HISI, HISI_CPU_PART_TSV110)
->  #define MIDR_HISI_HIP09 MIDR_CPU_MODEL(ARM_CPU_IMP_HISI, HISI_CPU_PART_HIP09)
->  #define MIDR_HISI_HIP12 MIDR_CPU_MODEL(ARM_CPU_IMP_HISI, HISI_CPU_PART_HIP12)
+On 2026-12-21 14:03:37 [+0100], Th=C3=A9o Lebrun wrote:
+> Cc: <stable+noautosel@kernel.org> # did the code even work?
+> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
 
-Acked-by: Zenghui Yu <zenghui.yu@linux.dev>
+It is a UP so unless lockdep was enabled, it will never complain.
 
-Thanks,
-Zenghui
+Sebastian
