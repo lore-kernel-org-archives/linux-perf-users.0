@@ -1,57 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861807;
-	b=jPjhRsmHFcw48uUEt55un3CIZxv3kLjG5b4pDgYctJdhAdlwotCGWstlNbiFZTw8K0yy
-	 AaZ0/YH4zPi47gy4EbZ6kmNiRJo9Kqy82aahbqi2651VMWwb63MhhjHpXxglajQixpBGK
-	 Xx+7ncENyqQLXHvaLjRBtsIB1ga5fj3RPA4jrroxpkMfWcoxiZVa7rptANCnLybtb+mYL
-	 3sdDlIqS9JO066B6arOiKeyexsVbyoRrKtQ1r673RuHBgT+e5cF8RbYiZzeo27MrEW8cA
-	 yeJBUV/eH5GU4QXKAJv/iOLWZ8bxfs7BjbHm05/pvXFR/Po/fgeO6qUPDyuI1zSWceQ==
+	t=1797862857;
+	b=QunKvFtQOo85P3P7wf7nQG8ecL9TioSY8oIvtC5rscq9rC0Mi9EYHtke44KhoOFEU3NG
+	 UPetJY/vgdLEJU8r3J4LD31GReie1BeAl7rqM4rKHt0yTGcfjFMA1cgFswTlVc2MV+3zT
+	 OLJO+4Y6aHbuhrahZ8p/EQZdA5qINcTtOok2I/LWUINrx+mUEEcSNbJ6TaWWLpJlZO/nb
+	 sB76v1b9LiQmBP3DaMzKI39EkjsZYA6N4LfINi8sVaoBfzKxcDhalaDCe4QxyfTXgV2CU
+	 jyjRvBTZQHI1hIJA66rAd5pcLnONHiyzyn3gDmegrkhTJnAZoaKER3F2ZK0oLz16mCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861807;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=xmUQvzTIMlPQjHsruUqqU/39ocfphyqOLh/WvGe62iQ=;
-	b=dMqw0Oy8f1uUGqlLrGxDTe0SLTBhv7MjanSXXoPS9zcNYfv+z74vdsV3IvcyTJBkuwOq
-	 oGBx9woUuiMfyqOeka1hcv/nH/jygTJ5IPIc+9644OwQwHlHRFGMT/SCDKJc4WczxyfD8
-	 ab2VaNoRhSfIRI/uQAUbJ/RlH6fy0wJnhmGYUlR3QITeqR1rKEQBh5PxPbtHAqOmX8xBX
-	 A44sZIMrOmy850gMiM4zz1oc34a4ZnlVyLpq1MXiQ3Ps3aQUL8x5JD2f0I+6Pi7jARx/G
-	 PpLg16s9NWJ1uayu60IDbJiihDTrYFA11hteamdkG39YWNLO4r2SOX8DyQ2fDd/c0vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797862857;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=3V46Y/W08iy5u0xYG1dGomVDpMEHKajDt4rZnrlNHDg=;
+	b=WH8b/K0iMI1QH0tBWoZgT+XGu1Z+AFgV3YIlkAXuvQ+t4uj8mEoJUhLiO6o/q0iBV88g
+	 EdxLUHlUOm4aYZSJyUXgvTT3fmCw1hiF3jIkXOmZcw+aCx3mfW4V2eQCyHDqllkbuevw6
+	 hEdYpy76simN92DO2gbWESj8H+epttW0X3xRue3tUWvwN9DYI7LWXWm6Si2/LPy7cx7GE
+	 pxytR6YCyrUsbPAYSDb/uNMw41957F+VU34XDHdy1OMJAImdTO3umUELI1zC3n895uo/K
+	 /DDs7C+UYO98qWHsGkpaPrONQ/4fmasjoLpqNZ5XWlqHiTBF5RjhvqwBALRFGyrsWZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPeA5uJv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="i8d7UcW/";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Htr7b7dl;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A933D606A33B;
-	Mon, 21 Dec 2026 14:03:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7E2E606A333;
+	Mon, 21 Dec 2026 14:20:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7E2E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPeA5uJv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 513181F008B4;
-	Mon, 21 Dec 2026 14:03:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797861807;
-	bh=xmUQvzTIMlPQjHsruUqqU/39ocfphyqOLh/WvGe62iQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bPeA5uJv6s2IC8Eo+a73Z8lGS97Sx8CLnHmCIhyS3lJ576sxE3r3XT/ZTMfZ1v2h0
-	 kRY4+BagfCZiJMVZL7+BFF5Dm5CEQSwjGFXbfYWgPXEBOZyzKNcYGH3eEKPVyvnkGJ
-	 Re4IHeBmHhI3rv9B9X4P0oH5JVYjjluK6JeAosbcQ4rYp+OcQkd429+RuGJTlYyOuY
-	 Qwn/CszYjzlrIwCMaOSS/hSmpQgW/9dyEIajyAUseVcI1gZblYXOKIcmvGX4rQI8xp
-	 iNyRVgNI9XfYe7P4pTcn60rYiwfV1aJpyoMSX+M5CqycqI6N0evb5bl61OHhbrlov5
-	 VISolepl3NzuA==
-Message-ID: <sashiko-outbox-281766@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 1/2] perf/core: Require PTRACE_MODE_ATTACH for user
- stack and register sampling
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Elvand Lie" <elvandlie@gmail.com>
-Cc: linux-perf-users@vger.kernel.org, linux-security-module@vger.kernel.org
-In-Reply-To: <20261221135102.1770-2-elvandlie@gmail.com>
-References: <20261221135102.1770-1-elvandlie@gmail.com>
- <20261221135102.1770-2-elvandlie@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=i8d7UcW/;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Htr7b7dl
+Date: Mon, 21 Dec 2026 15:20:52 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797862855;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3V46Y/W08iy5u0xYG1dGomVDpMEHKajDt4rZnrlNHDg=;
+	b=i8d7UcW/9lZPgWiYzK8bprPNFw+6e01yyw7+Jxr4WR0kYnhWqByRd2QjGIp4W0nTu3Pe/Q
+	YcBp7KT7vy2Rq9rUyrMFrEgwZ/MB/crpjJxxX5GvWd42mxifYpDw3sA0nUf5fCEXYOsqa3
+	yzd/WMT+6XWVMkMZr/HIbvLHAKvp5ZPuECDsJp1jY1pSpIkzGjPDDp0O1//7lA/Z0XQhyk
+	O8zYkl6K5Rv2FaxjIPG9DCL18wK4WX5S/LagPurBoiI0DAMWtf5n24gn/9Y6c1J3lZFvko
+	pKicQvFl9QSV0TjY+4Qb7Kj3dm2lzOt8dxg1016E1GaBAZSmzTlp8Sh/YOLR4A==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797862855;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3V46Y/W08iy5u0xYG1dGomVDpMEHKajDt4rZnrlNHDg=;
+	b=Htr7b7dlP1kCU/5ADBNzBV6/52R51Kx2BHlQHdasu2YJAOgPXFkurYvXjPm8I6exfsiUuB
+	9yBqGDZ37AJuTTBA==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: =?utf-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Paul Burton <paulburton@kernel.org>,
+	James Hogan <jhogan@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Dengcheng Zhu <dzhu@wavecomp.com>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Kevin Cernekee <cernekee@gmail.com>,
+	Jonas Gorski <jonas.gorski@gmail.com>,
+	John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>,
+	Jiaxun Yang <jiaxun.yang@flygoat.com>,
+	Wu Zhangjin <wuzhangjin@gmail.com>,
+	David Daney <ddaney@caviumnetworks.com>,
+	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sanjay Lal <sanjayl@kymasys.com>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Qi Zheng <qi.zheng@linux.dev>, linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+	Gregory CLEMENT <gregory.clement@bootlin.com>,
+	=?utf-8?Q?Beno=C3=AEt?= Monin <benoit.monin@bootlin.com>,
+	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH 02/21] MIPS: module: make dbe_lock a raw spinlock
+Message-ID: <20261221142052.JW1Pm4ks@linutronix.de>
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+ <20261218-rt-mips-preempt-rt-v1-2-860f28dc63e9@bootlin.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,78 +111,22 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 14:03:26 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261218-rt-mips-preempt-rt-v1-2-860f28dc63e9@bootlin.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] perf/core: perf_check_permission() misses aux_output
-  PEBS-via-PT bypass
---
+On 2026-12-18 21:42:54 [+0100], Th=C3=A9o Lebrun wrote:
+> dbe_lock protects dbe_list, shared between module_finalize(),
+> module_arch_cleanup() and do_be(), the bus error exception handler.
+>=20
+> On PREEMPT_RT kernels, a sleeping spinlock_t is not the right lock:
+> switch to using a raw spinlock. Critical sections are short loops over
+> the dbe_list linked list.
 
-commit 4dbed2c04b015af8ec5028eb0c50582a9ac2f47a
-Author: Elvand Lie <elvandlie@gmail.com>
+I hope this dbe thingy isn't used a lot or else it won't scale well with
+an increased usage of modules.
 
-perf/core: Require PTRACE_MODE_ATTACH for user stack and register sampling
+> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
 
-This commit upgrades perf_check_permission() to require
-PTRACE_MODE_ATTACH_REALCREDS when targeting another task without CAP_PERFMON
-and sampling user stack or registers, and documents the requirement in
-Documentation/admin-guide/perf-security.rst.
-
-Link: https://github.com/KSPP/linux/issues/117
-
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index 466f76ba50a3d..2a3874cae5c3c 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
-> @@ -14112,6 +14112,18 @@ perf_check_permission(struct perf_event_attr *at=
-tr, struct task_struct *task)
->  		ptrace_mode =3D PTRACE_MODE_ATTACH_REALCREDS;
->  	}
-> =20
-> +	if (attr->sample_type & (PERF_SAMPLE_STACK_USER |
-> +				 PERF_SAMPLE_REGS_USER |
-> +				 PERF_SAMPLE_REGS_INTR)) {
-> +		/*
-> +		 * Sampling user stack memory or registers exposes target
-> +		 * process memory and execution state, matching interfaces
-> +		 * such as /proc/pid/mem and process_vm_readv() that require
-> +		 * PTRACE_MODE_ATTACH when CAP_PERFMON is not held.
-> +		 */
-> +		ptrace_mode =3D PTRACE_MODE_ATTACH_REALCREDS;
-> +	}
-
-[Severity: Medium]
-Does this miss attr->aux_output events using Intel PEBS-via-PT, which can
-still capture the target's general-purpose registers under
-PTRACE_MODE_READ_REALCREDS?
-
-An unprivileged same-UID process can open an intel_pt event on a sibling
-task, map its AUX buffer, and attach a grouped PEBS event with
-attr->aux_output =3D 1, attr->precise_ip =3D 1, and attr->sample_type =3D 0.
-
-intel_pmu_hw_config() enables PERF_X86_EVENT_PEBS_VIA_PT for any nonzero
-precise_ip, and pebs_update_adaptive_cfg() unconditionally enables
-PEBS_DATACFG_GP whenever precise_ip < 2:
-
-arch/x86/events/intel/ds.c:pebs_update_adaptive_cfg() {
-    ...
-	if (gprs || (attr->precise_ip < 2) || tsx_weight)
-		pebs_data_cfg |=3D PEBS_DATACFG_GP;
-    ...
-}
-
-intel_pmu_pebs_via_pt_enable() then directs the CPU to write Adaptive PEBS
-general-purpose register snapshots directly into the caller's mapped Intel =
-PT
-AUX buffer.  On Intel platforms with Adaptive PEBS and PEBS-via-PT, this
-bypasses the new PTRACE_MODE_ATTACH_REALCREDS check under yama.ptrace_scope=
-=3D1.
-
-Should perf_check_permission() also upgrade ptrace_mode to
-PTRACE_MODE_ATTACH_REALCREDS when attr->aux_output is set (and update
-Documentation/admin-guide/perf-security.rst accordingly)?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221135102.1770=
--1-elvandlie@gmail.com?part=3D1
+Sebastian
