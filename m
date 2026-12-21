@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870345;
-	b=WofXsns04pa3V/ll6VNcUwF31Yh0IC83NWUBon8yAHnOdHiADyTyrDGKxiKhX+GjEGoO
-	 gS1puQm9L3VZYvvOUqSZEURA62sgYVr5lO5+NBhfJb7xwOf1T34dfDqupKNg63pOW60qh
-	 obBhrjCrQrCcbygSEjJEHV8PVmzUZYlMe2jhKPMa19qILu+EhCowZI9kyB5AqLAbC19PH
-	 w5Z9lwWvnykQuWh4LtW7kIweBv0wgghhV1sA+iBDJUFHdtGrdfxtB+G7Ilk7xPwCHaqi8
-	 HP7vOLghM8N1jFvj799ylj4KldIW6VVcFKHZDjcb0zr0QjIV/UKX977tkOaVmXyL5Bw==
+	t=1797871328;
+	b=UBiwxFpUgH8WbvlkDdvR2FFB+BRtrs9WF3UzrzAJi0wTVDm7hjJNt5IMT2u9Sksn4krD
+	 txAX5zhR3rpIiwB5Cm74xqAomoLiHewBW6BthNYFQWs+WjdxceJgmJfGsjjhLQbrdsvXZ
+	 ++pc+aPkVCuS0XwfD9+9lDE4M7Q+0EEnN4RjCWltLQhe4pSAELVpLJP5dS3jtldPbzUuu
+	 k8YIGiQwiy2R2q7j5R4+6o/hPE1nM+PK4XfQ3u80XtqqWvTGh8CnclJWJOiIcAyNbq/yt
+	 wQ6caGRs6OvSKElYLTzXICYHkCCEs3p/KncxiB/nvU9GP8rIzZsCMrU0Ka1kYbd5NqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870345;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=wB00UbDSy090Qcv8JIo3YqJUmYNhwt7mnUS2tdQVV5A=;
-	b=4TP3Rimdxt5vFtxMURSVdTdMifPiniP4aLCRgqR9ksRp+mYPkvu7CRH7i5ByDJdMUSfd
-	 +Rfj2q46+jpxXtncpnF8RXTroAHEIIxA9oXka0ew37utIGQG56sP/f189A8WofqSRwg5y
-	 G4IIdV2vYz4DY5dSmbBsw07fbpOSrbCgnsJdhXg8g6h4P839G8oHm2et0SBlfNtmvOeUB
-	 RFwQsWv6APk+3lIHbMkZAnxFaSAbgRTuQ9jM2cSKYxoMti9l+W+jjWJaV8FUwehbIrZSg
-	 JQPLF83AYv3ogU2/pHIjmfjNTAEv7lfqyWecU/3YaUskOScEUQlospgnKRlCEb5repA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797871328;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
+	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=vB52N2JxtRWGODoEi4uet5O/R8li1NL+svlGtvkasnY=;
+	b=LiKkhsgHHbBlVfdugDZlc6TOoT4F4KkBEg9V9M+prCmlUI7ERQz1BY7w5KJiSPhEaa5O
+	 jVMR2VH+8tbyk8q12nwPctp2dlCY+T29vEwM3Ldodx6b8PnoEK5PxcmYGEn6mkXp06LHS
+	 50R2NF1d4uZNnDOJc+55BH7SwKJeoxm1Gq8clfgeqqJZw4UNA9y8MyUs4eSYzpqaMAVqU
+	 g62ozLtEPrbLMljErzGdSePub8vekuH/qPEuUZjGDgy2FlDOxZCON0fxcpS9VsrU6k+oZ
+	 UZ9+OhEXT7gQLokr5LG49EcwnAT7kvIo7RDeKDpFiUsNh9V6JhUefM0J9DGHv4s0sXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBSweaVS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ftJtuWAL;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64C94606A31A
-	for <linux-perf-users@vger.kernel.org>; Mon, 21 Dec 2026 16:25:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 692A0606A339
+	for <linux-perf-users@vger.kernel.org>; Mon, 21 Dec 2026 16:42:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 692A0606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBSweaVS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DE5D1F000DB;
-	Mon, 21 Dec 2026 16:25:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797870345;
-	bh=wB00UbDSy090Qcv8JIo3YqJUmYNhwt7mnUS2tdQVV5A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dBSweaVS2+FEALMgw8WgI+7MAp42wu2+iE5AQu7NDJi3+T85klN/kzhI2UlsSNJdR
-	 fMcwddP2kGp2Tv98L/tuJaWx0M1Xx1RAfMZbmlhwv6+aZOsh9NAAhyoUp5xYJPdD+3
-	 SHCQD1j0j7EV8HNfuippuI67UVq5soFNr6QCTUQMS2Ze7q9ZAFxzyQGQgKvgKKKvFa
-	 jWSM4glI7MHo53iIyT0k4Lta/BQuuvTWpz0d/z+n78oKdXQPrbpU86lVutZ61Oc0sB
-	 dYwQKIYxe/OxF69IDBVCW4bSkYlOTDW1pvaZt+LvcZHRvkhfqvS0BezTJBUNjBMFx5
-	 74FTYgb6RTRuA==
-Message-ID: <sashiko-outbox-281935@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] perf/arm_cspmu: nvidia: Preserve legacy PMU matching
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiangtian Feng" <jiangtianfeng@linux.alibaba.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261221161658.4036085-1-jiangtianfeng@linux.alibaba.com>
-References: <20261221161658.4036085-1-jiangtianfeng@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ftJtuWAL
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id BB77AC10B74;
+	Mon, 21 Dec 2026 16:42:24 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 55B2B60360;
+	Mon, 21 Dec 2026 16:42:05 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C9FB3103C1D12;
+	Mon, 21 Dec 2026 17:41:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797871318; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=vB52N2JxtRWGODoEi4uet5O/R8li1NL+svlGtvkasnY=;
+	b=ftJtuWALCHP35zgRSHQFdWK9XfBd26Teo0c5uuksM8g2sXqNwLaQA2wji1v0ZWxemCRurK
+	BP3eyznHqeegOFtH92URyMBWTHP0YN8yzePHMnglGmP8qp9YLMINuA/nfVrArjkkP1ACoM
+	O4jU43cV0BSHjP7o08EbNY1Q4XOIoxMgqOrcV0i+2XH9p7DJ5HOhk/zu1o/xOmz4vttcVQ
+	qLfjNlo6DO8r+G8vUwEAXphc2lMszS4vI97vtDEOo7rMFFKNMIieneK4AvAsuaZO//DV4y
+	OiFs/pTdy7vnNUdE8MjV4NLVaDZSnyImtYvOhi+NVCi8++jRYts08o1i/4XFkQ==
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -58,122 +58,92 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 16:25:44 +0000
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 21 Dec 2026 17:41:39 +0100
+Message-Id: <DNQK6P0PRZ4E.4SXL3K90YULS@bootlin.com>
+Subject: Re: [PATCH 13/21] MIPS: Octeon: mark the PCI MSI demultiplexing
+ interrupts IRQF_NO_THREAD
+Cc: "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, "Clark Williams"
+ <clrkwllms@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Paul
+ Burton" <paulburton@kernel.org>, "James Hogan" <jhogan@kernel.org>, "Peter
+ Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Arnaldo Carvalho de Melo" <acme@kernel.org>, "Namhyung Kim"
+ <namhyung@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, "Alexander
+ Shishkin" <alexander.shishkin@linux.intel.com>, "Jiri Olsa"
+ <jolsa@kernel.org>, "Ian Rogers" <irogers@google.com>, "Adrian Hunter"
+ <adrian.hunter@intel.com>, "James Clark" <james.clark@linaro.org>,
+ "Dengcheng Zhu" <dzhu@wavecomp.com>, "Maciej W. Rozycki"
+ <macro@orcam.me.uk>, "Florian Fainelli" <florian.fainelli@broadcom.com>,
+ "Broadcom internal kernel review list"
+ <bcm-kernel-feedback-list@broadcom.com>, "Kevin Cernekee"
+ <cernekee@gmail.com>, "Jonas Gorski" <jonas.gorski@gmail.com>, "John
+ Crispin" <john@phrozen.org>, "Petr Cvek" <petrcvekcz@gmail.com>, "Jiaxun
+ Yang" <jiaxun.yang@flygoat.com>, "Wu Zhangjin" <wuzhangjin@gmail.com>,
+ "David Daney" <ddaney@caviumnetworks.com>, "Atsushi Nemoto"
+ <anemo@mba.ocn.ne.jp>, "Huacai Chen" <chenhuacai@kernel.org>, "Paolo
+ Bonzini" <pbonzini@redhat.com>, "Sanjay Lal" <sanjayl@kymasys.com>, "Kevin
+ Brodsky" <kevin.brodsky@arm.com>, "Alexander Gordeev"
+ <agordeev@linux.ibm.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Qi
+ Zheng" <qi.zheng@linux.dev>, <linux-mips@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-rt-devel@lists.linux.dev>,
+ <linux-perf-users@vger.kernel.org>, <kvm@vger.kernel.org>, "Vladimir
+ Kondratiev" <vladimir.kondratiev@mobileye.com>, "Gregory CLEMENT"
+ <gregory.clement@bootlin.com>, =?utf-8?q?Beno=C3=AEt_Monin?=
+ <benoit.monin@bootlin.com>, "Tawfik Bayouk" <tawfik.bayouk@mobileye.com>,
+ "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>,
+ <stable+noautosel@kernel.org>, "Thomas Richard"
+ <thomas.richard@bootlin.com>, "Paul Cercueil" <paul.cercueil@bootlin.com>,
+ "Maxime Chevallier" <maxime.chevallier@bootlin.com>
+To: "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>
+From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+ <20261218-rt-mips-preempt-rt-v1-13-860f28dc63e9@bootlin.com>
+ <20261221150220.TautEY8o@linutronix.de>
+In-Reply-To: <20261221150220.TautEY8o@linutronix.de>
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] perf/arm_cspmu: redundant 3-pass lookup in nv_cspmu_match_get()
+Hello Sebastian,
+
+On Mon Dec 21, 2026 at 4:02 PM CET, Sebastian Andrzej Siewior wrote:
+> On 2026-12-21 14:03:38 [+0100], Th=C3=A9o Lebrun wrote:
+>> octeon_msi_interrupt0-3() handlers demultiplex the MSI summary
+>> interrupts: they read the pending MSIs, acknowledge the highest one and
+>> call do_IRQ() on it. That type of irq demultiplexing was designed to be
+>> done in hard irq context, which needs to be explicitly requested using
+>> IRQF_NO_THREAD for PREEMPT_RT systems.
+>>=20
+>> While at it, fix typo "MSI[127:191]" -> "MSI[128:191]".
+>
+> If it works. irqdomain and such might be the proper way to go. If you
+> don't see any issues with threaded-interrupts.
+
+What got sent is the simplest patch that has a chance of working.
+No, I see no issues with threaded irqs.
+
+> I would assume that __octeon_msi_do_interrupt() could report multiple
+> interrupts in a while loop. This looks that if two are active it will
+> return and fire again.
+
+Agreed.
+
+
+Just to make it clear: I won't act on this review. Maybe someone more
+invested in the platform (and with HW access) could send patches to go
+the irqdomain route. Anyone? :-)
+
+That will probably be a long term goal if it ever happens, I hope we
+don't need to make it a dependency for merging MIPS PREEMPT_RT support.
+
+(CCed some colleagues who work on Octeon platforms, with one who's done
+PCI kernel work on it.)
+
+Thanks,
+
 --
+Th=C3=A9o Lebrun, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
-commit 18b70fec0104874da374b1c8d17fc244617029f8
-Author: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-
-perf/arm_cspmu: nvidia: Preserve legacy PMU matching
-
-This commit restores product-only matching for legacy NVIDIA PMUs, adds an
-exact match entry for an observed SCF variant/revision, and replaces the
-single-pass lookup in nv_cspmu_init_ops() with nv_cspmu_match_get().
-
-> diff --git a/drivers/perf/arm_cspmu/nvidia_cspmu.c b/drivers/perf/arm_csp=
-mu/nvidia_cspmu.c
-> index 1e9e52cbec097..89c8a11fbb510 100644
-> --- a/drivers/perf/arm_cspmu/nvidia_cspmu.c
-> +++ b/drivers/perf/arm_cspmu/nvidia_cspmu.c
-
-[ ... ]
-
-> @@ -1014,26 +1033,57 @@ static char *nv_cspmu_format_name(const struct ar=
-m_cspmu *cspmu,
->  			impl->name =3D default_op; \
->  	} while (false)
-> =20
-> +static bool nv_cspmu_product_has_exact_entry(u32 pmiidr)
-> +{
-> +	const struct nv_cspmu_match *match;
-> +
-> +	for (match =3D nv_cspmu_match; match->prodid; match++) {
-> +		if (match->prodid_mask =3D=3D NV_PRODID_MASK &&
-> +		    FIELD_GET(PMIIDR_PRODUCTID, match->prodid) =3D=3D
-> +		    FIELD_GET(PMIIDR_PRODUCTID, pmiidr))
-> +			return true;
-> +	}
-> +
-> +	return false;
-> +}
-> +
-> +static const struct nv_cspmu_match *nv_cspmu_match_get(u32 pmiidr)
-> +{
-> +	const struct nv_cspmu_match *match;
-> +
-> +	for (match =3D nv_cspmu_match; match->prodid; match++) {
-> +		if (match->prodid_mask =3D=3D NV_PRODID_MASK &&
-> +		    (match->prodid & NV_PRODID_MASK) =3D=3D
-> +		    (pmiidr & NV_PRODID_MASK))
-> +			return match;
-> +	}
-> +
-> +	/* Products with exact entries use generic for unknown versions. */
-> +	if (nv_cspmu_product_has_exact_entry(pmiidr))
-> +		return match;
-> +
-> +	for (match =3D nv_cspmu_match; match->prodid; match++) {
-> +		if (match->prodid_mask =3D=3D NV_PRODID_LEGACY_MASK &&
-> +		    (match->prodid & NV_PRODID_LEGACY_MASK) =3D=3D
-> +		    (pmiidr & NV_PRODID_LEGACY_MASK))
-> +			return match;
-> +	}
-> +
-> +	/* The terminating entry is the generic implementation. */
-> +	return match;
-> +}
-> +
->  static int nv_cspmu_init_ops(struct arm_cspmu *cspmu)
->  {
->  	struct nv_cspmu_ctx *ctx;
->  	struct device *dev =3D cspmu->dev;
->  	struct arm_cspmu_impl_ops *impl_ops =3D &cspmu->impl.ops;
-> -	const struct nv_cspmu_match *match =3D nv_cspmu_match;
-> +	const struct nv_cspmu_match *match =3D nv_cspmu_match_get(cspmu->impl.p=
-miidr);
-> =20
->  	ctx =3D devm_kzalloc_obj(dev, struct nv_cspmu_ctx);
->  	if (!ctx)
->  		return -ENOMEM;
-> =20
-> -	/* Find matching PMU. */
-> -	for (; match->prodid; match++) {
-> -		const u32 prodid_mask =3D match->prodid_mask;
-> -
-> -		if ((match->prodid & prodid_mask) =3D=3D
-> -		    (cspmu->impl.pmiidr & prodid_mask))
-> -			break;
-> -	}
-
-[Severity: Low]
-Are nv_cspmu_match_get() and nv_cspmu_product_has_exact_entry() needed here?
-
-In nv_cspmu_match[], the product IDs using NV_PRODID_MASK (0x103, 0x2CF,
-0x107) and NV_PRODID_LEGACY_MASK (0x104, 0x105, 0x106) are disjoint, so the
-original single-pass loop in nv_cspmu_init_ops() produces the same result f=
-or
-every pmiidr value.
-
-Hardcoding checks against NV_PRODID_MASK and NV_PRODID_LEGACY_MASK also
-defeats the per-entry prodid_mask field: any future entry with another mask,
-such as PMIIDR_PRODUCTID | PMIIDR_VARIANT, would be silently skipped and fa=
-ll
-back to the generic entry.
-
-If an exact NV_PRODID_MASK entry is later added for a product that still has
-an NV_PRODID_LEGACY_MASK entry, nv_cspmu_product_has_exact_entry() returns
-true and short-circuits to the generic entry, leaving the legacy entry
-unreachable.
-
-Keeping the original single-pass masked loop (like arm_cspmu_impl_match_get=
-()
-in drivers/perf/arm_cspmu/arm_cspmu.c) avoids both issues with less code.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221161658.4036=
-085-1-jiangtianfeng@linux.alibaba.com?part=3D1
