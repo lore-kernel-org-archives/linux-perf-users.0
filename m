@@ -1,93 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.138.37.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797900563;
-	b=bvJHbRQb+b0tQmU4XyzYgymvAnTOsz651cbAoXtsveaxp+KlIHuYjI4nUGv38OxNtwdm
-	 NxrH2ELM5SK5Jnunc5p/3QAIFSdmgtfW/geGb8KzQ1WcgAkEYuR2eed2FMbfWKgd05oRO
-	 GiCUYwhDA2WEB41qBkouqSd7fCOdUuTdLrCnxQ0z6Dex6whEFncbnnVo0EO4ieZiHC5ag
-	 0XLSVMrkPMCD0aJ9fsySH2ElC+lBxktwi6DRUZsy4bgw1vJ9Pf1bZ11c/GW3I4/gYZ/pE
-	 QkwgLYO4EuGHyj/iXZxMoZsqQGWSUvg9uUJBn/4cCPsPV0Ym0HCoPRPbMQ6ZvhwhRPQ==
+	t=1797904972;
+	b=15FHrh6+MEbNoqDroIE7EgsPEp3X6n9XOa6UDnHAIioTC7hEVs31NcXBqIu2UgMpD+2q
+	 g75+0Jr8dcbn0BTLclgVHqCzIBNEm/f+xgaxTvgcarRIMsMg1Xewy9QWVPYUlwovtrqey
+	 ufgJoeEsHEB1BjjqBBMRDQp58D70IPd1Phw5e1h5C0jSDr5E907hmptkvJKFC26NiBD5n
+	 MbXNExeQrbPmbh97ie4BPfnL2fh9X8fyQBMoXkWRLdv0D6gTjN6Ntgp9bpVR2wSHURx+e
+	 ctehHPsHlBCpkCxsL8PN4vXLoARtULGf2CIwhHVsJF2s72syo02rJcm6RcQPi1f+4Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797900563;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=115jJ14lqOBcHKq0pmOpK+0ljfUqKf5kV7tChE8K93U=;
-	b=qDFX3xPgvGEi4DujQKioo3zvB2w4bQsjvgMIbVU/IJckN7bCUBd8RIeZvn2CxNQMb2oT
-	 dWMz/leOYq8o7i81YnD2HDilbjETUCvT9xesqeRctcmyg/ahntqF5Nk4KYHYvQI3zZ75p
-	 V2MSE1TwttHMs18xGpqpR1coMNwnlMm8olgFp0jcA7AOO7+gOdul5iBLRgi4fvv1LbpQs
-	 wT9ZjiN/gU6jvQzY4+BDYJ6JFn6WqAB+b8zMgp0HyZ1tabap7m03zhvLkDSQVI/tw5LDH
-	 8v3vksMFKeuolyGLq7oxj6EvO7HoSXiXEZLi4NlD2dKVKSmlXJfrvgS3UdCD90iZwbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797904972;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GAgNuo8ny3s/3WgZ08v0U/mZxzvlPwt3wMdmlRbckkQ=;
+	b=loXMNULQ3b5QxEel5aXWAzQi42XDcknMzzD1wyV8lEWU3znSSyRSp8fchi8b8dfIDsMT
+	 Du45w9MjgJ8t3EbrbJhfLqFMOJT876KNtRa4BtFMqTiequzsTOe1591CoaxfGFFEkorzL
+	 eakTKI1E2eGVw174FoSsO9XSDB5MWiXdID3LWfBIYWpxDQoe5uIAfDTK8XEMIyxLHSCqs
+	 /XaCvWf4kI2OD0V2mcwouc0V3NGHRLYi2/b/f/m7t9i874phcCK+P1Cp6vspdBm5VQSxr
+	 JJyef0XGNDF0Wq2XconwEfTA6u78Sv7FVlqYORKwQRqlXS6aKFY+9VTizPLrX7orv8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b="j/KpP44c";
-	arc=none smtp.remote-ip=139.138.37.100
-Received: from esa12.hc1455-7.c3s2.iphmx.com (esa12.hc1455-7.c3s2.iphmx.com [139.138.37.100])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=sifive.com;
+	spf=pass smtp.mailfrom=sifive.com;
+	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=g1M0AXkP;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4982F606A333;
-	Tue, 22 Dec 2026 00:49:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4982F606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E17BB606A31A
+	for <linux-perf-users@vger.kernel.org>; Tue, 22 Dec 2026 02:02:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E17BB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=j/KpP44c
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1797900562; x=1829436562;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=UCNq2/8ILU4T6sD6GS4eWYwK209PnfF4m3Im7mOHtvg=;
-  b=j/KpP44cKnQdLxhaTQR9U6TkWzhK6kAZMZ8BhroFVzrMuvRGWPyotZPe
-   SzsrQzUbX3oYFAiPbXkJdxh93YR1lurcvrr+fiTDdqtn2+1on2r3Pojx8
-   s8lxphRI1pb2X0++CFnBOZem+LEX8PzuW7zvQi40FydmAFlJM2s0o0ULY
-   pMD2n5ndRmDswA/Wvr9NHiocP/vo0DTR/0svz6sgzeTpdTcI6hhanDPBH
-   DRODRb2qctCN69LooktflMp2zbRtPGQEpCqWi1KBEq/K3+zG6K25GNHcY
-   HRtPSksyueOSUcvi0gsXi+eG0mCCoN/VaBpRfXt8x8Ti3egeT5xUSRjxR
-   A==;
-X-CSE-ConnectionGUID: Nzu2mau1QuaQvyn7K3mGKA==
-X-CSE-MsgGUID: SFpUNlu3Td2cW8cxzbGm0A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="243954288"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794841200"; 
-   d="scan'208";a="243954288"
-Received: from gmgwnl01.global.fujitsu.com ([52.143.17.124])
-  by esa12.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 09:49:15 +0900
-Received: from az2nlsmgm1.o.css.fujitsu.com (unknown [10.150.26.203])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by gmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id 3A7661C000DD;
-	Tue, 22 Dec 2026 00:49:15 +0000 (UTC)
-Received: from az2nlsmom2.o.css.fujitsu.com (unknown [10.150.26.200])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2nlsmgm1.o.css.fujitsu.com (Postfix) with ESMTPS id E077BC0128E;
-	Tue, 22 Dec 2026 00:49:14 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.8.124.162])
-	by az2nlsmom2.o.css.fujitsu.com (Postfix) with SMTP id DC3F71800118;
-	Tue, 22 Dec 2026 00:49:05 +0000 (UTC)
-Date: Tue, 22 Dec 2026 09:49:02 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Zenghui Yu <zenghui.yu@linux.dev>
-Cc: Tomohiro Misono <misono.tomohiro@fujitsu.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Marc Zyngier <maz@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
-	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>, 
-	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Vladimir Murzin <vladimir.murzin@arm.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	kvmarm@lists.linux.dev
-Subject: Re: [PATCH v4 4/5] irqchip/gicv3: Add workaround for FUJITSU-MONAKA
- Erratum E#030003
-Message-ID: <aynInJFN82O85Fx-@FCCLS0092175.localdomain>
-References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
- <20261127-monaka-fix-for-upstream-v4-4-3395c415bbe4@fujitsu.com>
- <7c62cdcf-3c25-4b5d-8d79-c55ff76e6567@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=g1M0AXkP
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1aefd1bf74aso312092c88.1
+        for <linux-perf-users@vger.kernel.org>; Mon, 21 Dec 2026 18:02:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sifive.com; s=google; t=1797904971; x=1798509771; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GAgNuo8ny3s/3WgZ08v0U/mZxzvlPwt3wMdmlRbckkQ=;
+        b=g1M0AXkP0GX3e0YNTtXL9vfD06pXNrfuycoeh2qbB/1ZDRJw5tV3pBazGuiugegvZ3
+         N+4x+5g7Rcq8KyG8di/SZbC4mZa20fwZqQUFx1DuwDC4Gg7r2sZcK63rAPRpoKHAsL/q
+         hfL1tWBVC6/eXz3SiKA+h0BOmmUjQ/F4SWG0IO3BvQn3LQZWcuTUHZXuXds8ooSsNzbv
+         g0pZiCFp1AGOrZW1s8LQKhqcXcE/p6Q5E3IGNcz4AAWYJH8mCxzvzBbFEoZbE9zl03Wq
+         /ornghE9Bwrw2KpkOiYkRbDvdzSMD+y9d8+B/7eGsSv/UupERlUXS5Snh6bCQF4QInuK
+         etKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797904971; x=1798509771;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GAgNuo8ny3s/3WgZ08v0U/mZxzvlPwt3wMdmlRbckkQ=;
+        b=zUsKeBdy5QF783wHuEDUxyzTD+vtEvdrNXSofPj59QMF72h6vLmHbtnvuf365Mv13C
+         jdzs5FMsHVNgbF0eT4JsQ3754vK5KBhxgIA88VTYc01KGV3SUeg1EtJDIwwgm76B5KNX
+         D6Yvt8jU54J3ULTHexbetjfedRcFcIozuwQQWaxMieaYo7u7YJiagDz22NBZ78xdVXJf
+         ZeA6wNpaCf9W9+GFSrBOK/XQ0I/ersPPnvkvGPUVHgX9Sw3Adg5IPZUBsfvYzybZkwOx
+         8cCEJqKfoaLTMFLvxcbAaK6+zEVQIAwxi2dv9ZlABG5hMif3workOrQjaoF02bYSF59g
+         vmIQ==
+X-Forwarded-Encrypted: i=1; AL+hErEvnkIZSuR1LYFDhS2x79tWzP55Hm/UyxIy5hAEkKzkyKItrALuGii6djcIsxg1RMEURAAnXIhySpTXw7SWA+E6@vger.kernel.org
+X-Gm-Message-State: AB4q+uEHJY3Fwb//q1BRXqLGEXBArtsOV5KfV1ZwmzQRdl4v6dUpzFW3
+	JUkfNREAlw8vwjIjqaApNGH9L8dDq9wbfVCqwgjVkBDRHZbBX3lMfMJKZtdH4Sv3HD4=
+X-Gm-Gg: AZFdTZfKw0POH7Aubih7SEJUE9Q7qjvA0LnuceoqLvGxD3aW29XJqxnFxsbFaqqgVnZ
+	P9fo6/Ac8O6NKtvXazDBgjT1QsooYcWRlaFgMNShwfjk59ZyjRxAE7+UAOdioqbYg4qCZPtPKYl
+	roOkZXx7P6YHhlPn8oIa4PjK1hD2Zkm4+wv4RELGZCSTwefp/XyAuuzWpL3WjDeARI02nFW9Nl0
+	QJgB+FYTRQj6m/kKK58P6YI4J5Dh4OR78s0IroItO8lfLx6qW8JGB36zmD1Y0sRocPJVNngiplj
+	2rDLuTk5URHG9dZxCvmANE1Wrl/0f/VmfOVPKIX+KV4ha01v10/M/2p7fWT2rytomJI/n+W3QnT
+	21jpUckdONGQbdNAHoIz6YOdAeq7Vwp0sWzl/Cplgevrw5PU3f/FKiwMXpGD8WTysy0HKraFqVx
+	dOkDJ8BOVFWzjnLBr5f5L/PjqhCCz4Z3+KofmCksWAu/mwK60g5rQl4Xap4B8t0zwXoHJOZWza+
+	VMSEnzfW6oxL205rJztLJsTrpW/VRjof3VEpYIkM+MyuUw4rewq7LeezVvKuuQrNAuXQtXnPh4j
+	PF5utjpEY211DTnkuMgJElWC2mqr+CRNiXQhs9VBJ1zMyICtiBbMhY9l4497X/Q=
+X-Received: by 2002:a05:7022:28b:10b0:1b2:6b17:28e6 with SMTP id a92af1059eb24-1c9bb0c06d6mr541739c88.9.1797904970737;
+        Mon, 21 Dec 2026 18:02:50 -0800 (PST)
+Received: from sw04.internal.sifive.com ([4.53.31.132])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb45204sm28502979c88.6.2026.12.21.18.02.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 18:02:50 -0800 (PST)
+From: Zong Li <zong.li@sifive.com>
+To: tomasz.jeznach@linux.dev,
+	joro@8bytes.org,
+	will@kernel.org,
+	robin.murphy@arm.com,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	mark.rutland@arm.com,
+	andrew.jones@oss.qualcomm.com,
+	guoren@kernel.org,
+	david.laight.linux@gmail.com,
+	zhangzhanpeng.jasper@bytedance.com,
+	yang.yicong@picoheart.com,
+	nutty.liu@hotmail.com,
+	iommu@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org
+Cc: Zong Li <zong.li@sifive.com>
+Subject: [PATCH v18 0/2] RISC-V IOMMU HPM support
+Date: Mon, 21 Dec 2026 18:02:45 -0800
+Message-ID: <20261222020248.80240-1-zong.li@sifive.com>
+X-Mailer: git-send-email @GIT_VERSION@
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -97,168 +111,163 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <7c62cdcf-3c25-4b5d-8d79-c55ff76e6567@linux.dev>
+Content-Transfer-Encoding: 8bit
 
-Hi Zenghui,
+This series implements support for the RISC-V IOMMU hardware performance
+monitor.
 
-On 12/21 22:34, Zenghui Yu wrote:
-> On 11/27/26 1:36 PM, Tomohiro Misono wrote:
-> > From: Kohei Enju <enju.kohei@fujitsu.com>
-> > 
-> > On affected FUJITSU-MONAKA CPUs, the erratum may occur when an SGI is
-> > generated by writing to ICC_SGI0R_EL1, ICC_SGI1R_EL1, or ICC_ASGI1R_EL1,
-> > if the operation races with CPU interface processing triggered by the
-> > arrival of a higher-priority interrupt, an update to a pending
-> > interrupt, or a transition of the PE to the Sleep state. When the
-> > erratum occurs, the SGI is lost and the system register write does not
-> > complete, causing the issuing core to hang.
-> > 
-> > Guest accesses to these registers are not affected by this erratum, as
-> > they are trapped to EL2 and handled without issuing the affected system
-> > register write.
-> > 
-> > Work around the erratum by writing 1 to the bit corresponding to the
-> > target SGI INTID in GICR_ISPENDR0 of each target PE's GIC Redistributor,
-> > instead of writing to the affected system registers.
-> > 
-> > Accessing a target PE's GICR_ISPENDR0 requires its Redistributor base to
-> > have been discovered. Affected platforms conform to SBBR, which requires
-> > PSCI for secondary CPU boot. They therefore do not use the ACPI Parking
-> > protocol, which sends an IPI before the secondary CPU has initialized
-> > its Redistributor. With PSCI, a secondary CPU discovers its
-> > Redistributor before becoming an IPI target.
-> > 
-> > Signed-off-by: Kohei Enju <enju.kohei@fujitsu.com>
-> > Signed-off-by: Tomohiro Misono <misono.tomohiro@fujitsu.com>
-> > ---
-> > Changes in v4:
-> > - Fix unused variable 'gic_fujitsu_030003_erratum' warning.
-> > 
-> > Changes in v3:
-> > - Remove the unnecessary DSB after writes to GICR_ISPENDR0.
-> > - Fix build issue when CONFIG_ARM=y.
-> > - Add an SoB of Tomohiro.
-> > 
-> > Changes in v2:
-> > - Clarify the erratum description and document that virtual accesses are
-> >   unaffected.
-> > - Remove the gic_send_sgi_via_rdist() helper.
-> > - Remove the write-count rationale.
-> > - Use the CPU MIDR instead of the SoC ID for filtering.
-> > ---
-> >  Documentation/arch/arm64/silicon-errata.rst |  2 ++
-> >  drivers/irqchip/irq-gic-v3.c                | 35 +++++++++++++++++++++++++++++
-> >  2 files changed, 37 insertions(+)
-> > 
-> > diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
-> > index 01db1b906ba4..e6bbc54208b1 100644
-> > --- a/Documentation/arch/arm64/silicon-errata.rst
-> > +++ b/Documentation/arch/arm64/silicon-errata.rst
-> > @@ -403,6 +403,8 @@ stable kernels.
-> >  +----------------+-----------------+-----------------+-----------------------------+
-> >  | Fujitsu        | MONAKA          | E#030002        | FUJITSU_ERRATUM_030002      |
-> >  +----------------+-----------------+-----------------+-----------------------------+
-> > +| Fujitsu        | MONAKA GICv3/v4 | E#030003        | N/A                         |
-> > ++----------------+-----------------+-----------------+-----------------------------+
-> >  +----------------+-----------------+-----------------+-----------------------------+
-> >  | ASR            | ASR8601         | #8601001        | N/A                         |
-> >  +----------------+-----------------+-----------------+-----------------------------+
-> > diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
-> > index 94873646d46f..c28447966158 100644
-> > --- a/drivers/irqchip/irq-gic-v3.c
-> > +++ b/drivers/irqchip/irq-gic-v3.c
-> > @@ -80,6 +80,8 @@ static DEFINE_STATIC_KEY_FALSE(gic_nvidia_t241_erratum);
-> >  
-> >  static DEFINE_STATIC_KEY_FALSE(gic_arm64_2941627_erratum);
-> >  
-> > +static __maybe_unused DEFINE_STATIC_KEY_FALSE(gic_fujitsu_030003_erratum);
-> > +
-> >  static struct gic_chip_data gic_data __read_mostly;
-> >  static DEFINE_STATIC_KEY_TRUE(supports_deactivate_key);
-> >  
-> > @@ -240,6 +242,9 @@ static DEFINE_PER_CPU(bool, has_rss);
-> >  #define gic_data_rdist()		(this_cpu_ptr(gic_data.rdists.rdist))
-> >  #define gic_data_rdist_rd_base()	(gic_data_rdist()->rd_base)
-> >  #define gic_data_rdist_sgi_base()	(gic_data_rdist_rd_base() + SZ_64K)
-> > +#define gic_data_rdist_cpu(cpu)		(per_cpu_ptr(gic_data.rdists.rdist, cpu))
-> > +#define gic_data_rdist_rd_base_cpu(cpu)	(gic_data_rdist_cpu(cpu)->rd_base)
-> > +#define gic_data_rdist_sgi_base_cpu(cpu)	(gic_data_rdist_rd_base_cpu(cpu) + SZ_64K)
-> 
-> Nitpick: these macros can be better aligned if you write them as:
+The RISC-V IOMMU PMU driver is implemented as an auxiliary device driver
+created by the parent RISC-V IOMMU driver. Therefore, the child driver
+can obtain resources and information from the parent device, such as
+the MMIO base address and IRQ number.
 
-I see. I'll update in the next revision.
+Changed in v17:
+- Rebased onto v7.4
+- Request the PMU interrupt with IRQF_NO_THREAD
+- Select AUXILIARY_BUS from RISCV_IOMMU_PMU
+- Defer the overflow update to the CPU the event was added on rather than
+  on_cpu
+- Fall back to the closest online CPU when irq_set_affinity() fails
+  (e.g. !CONFIG_SMP), and avoid rescanning CPUs on every online callback
+- Inhibit the counter while reprogramming it on overflow
+- Fix counts lost by ->stop() without PERF_EF_UPDATE
+- Skip ->read() when no counter is assigned or the count is up to date
+- Clear stale overflow pending bits in ->start() and ->del()
+- Reset counters, OF bits and ipsr.pmip on probe and on teardown
+- Reject config bit 63, and hardware without IOCOUNTINH.CY
+- Initialise on_cpu before requesting the irq and read it with READ_ONCE()
+- Fix IDA id leak when the HPM auxiliary device cannot be created
+- Quiesce the HPM counters and clear ipsr.pmip in riscv_iommu_disable()
+All of the above reported by sashiko-bot unless stated otherwise.
 
-> 
-> #define gic_data_rdist()		(this_cpu_ptr(gic_data.rdists.rdist))
-> #define gic_data_rdist_rd_base()	(gic_data_rdist()->rd_base)
-> #define gic_data_rdist_sgi_base()	(gic_data_rdist_rd_base() + SZ_64K)
-> 
-> #define gic_data_rdist_cpu(c)		(per_cpu_ptr(gic_data.rdists.rdist, c))
-> #define gic_data_rdist_rd_base_cpu(c)	(gic_data_rdist_cpu(c)->rd_base)
-> #define gic_data_rdist_sgi_base_cpu(c)	(gic_data_rdist_rd_base_cpu(c) + SZ_64K)
-> 
-> >  
-> >  /* Our default, arbitrary priority value. Linux only uses one anyway. */
-> >  #define DEFAULT_PMR_VALUE	0xf0
-> > @@ -1388,6 +1393,16 @@ static void gic_ipi_send_mask(struct irq_data *d, const struct cpumask *mask)
-> >  	 */
-> >  	dsb(ishst);
-> >  
-> > +	if (static_branch_unlikely(&gic_fujitsu_030003_erratum)) {
-> > +		for_each_cpu(cpu, mask) {
-> > +			void __iomem *base = gic_data_rdist_sgi_base_cpu(cpu);
-> > +
-> > +			writel_relaxed(BIT(d->hwirq), base + GICR_ISPENDR0);
-> > +		}
-> > +
-> > +		return;
-> > +	}
-> > +
-> >  	for_each_cpu(cpu, mask) {
-> >  		u64 cluster_id = MPIDR_TO_SGI_CLUSTER_ID(gic_cpu_to_affinity(cpu));
-> >  		u16 tlist;
-> > @@ -1874,6 +1889,18 @@ static bool gic_enable_quirk_rk3399(void *data)
-> >  	return false;
-> >  }
-> >  
-> > +#ifdef CONFIG_ARM64
-> > +static bool gic_enable_quirk_fujitsu_030003(void *data)
-> > +{
-> > +	if (read_cpuid_implementor() != ARM_CPU_IMP_FUJITSU ||
-> > +	    read_cpuid_part_number() != FUJITSU_CPU_PART_MONAKA)
-> > +		return false;
-> > +
-> > +	static_branch_enable(&gic_fujitsu_030003_erratum);
-> > +	return true;
-> > +}
-> > +#endif
-> > +
-> >  static bool rd_set_non_coherent(void *data)
-> >  {
-> >  	struct gic_chip_data *d = data;
-> > @@ -1954,6 +1981,14 @@ static const struct gic_quirk gic_quirks[] = {
-> >  		.mask	= 0xff000fff,
-> >  		.init	= gic_enable_quirk_rk3399,
-> >  	},
-> > +#ifdef CONFIG_ARM64
-> > +	{
-> > +		.desc	= "GICv3: FUJITSU-MONAKA Erratum E#030003",
-> > +		.iidr	= 0x0403043b,
-> > +		.mask	= 0xffffffff,
-> > +		.init	= gic_enable_quirk_fujitsu_030003,
-> > +	},
-> > +#endif
-> >  	{
-> >  	}
-> >  };
-> 
-> Otherwise this looks good,
-> 
-> Reviewed-by: Zenghui Yu <zenghui.yu@linux.dev>
+Changed in v16:
+- Rebased onto v7.4-rc7
+- Add irq_work mechanism for IRQCHIP_MOVE_DEFERRED
 
-Thanks for reviewing.
+Changed in v15:
+- Rebasd onto v7.3-rc6
+- Use devm_add_action() instead of devm_add_action_or_reset() for pmu
+  unregister. Reported by sashiko-bot
+- Move local64_set() before riscv_iommu_pmu_set_counter() in
+  set_period(). Reported by sashiko-bot
 
-Thanks,
-Kohei
+Changed in v14:
+- Rebased onto v7.3-rc5
+- Support sparse counters and the different width of each counter
+- Accecpt custom event ranges
+- Verify IDT supported in event
+- Add warning message if riscv_iommu_hpm_enable is failure
+- Remove raw_spin_lock for ->read() flow
+
+Changed in v13:
+- Reorder the registration of cpuhp action
+
+Changed in v12:
+- Rebased onto v7.3-rc4
+- Add raw_spin_trylock_irqsave for ->read() flow
+
+Changed in v11:
+- Rebased onto v7.3-rc3
+- Add riscv_iommu_hpm_disaable to destroy aux dev before MSI is freed
+- Fix CPU hotplug race risks reported by sashiko-bot as follows
+- Re-validate pre_count after reading hw counter
+- Move hwc-state into atomic critical section (pmu->lock)
+
+Changed in v10:
+- Optimize hi-lo-hi by do while for hypervisor case
+- Add raw spinlock for cpu hotplug race and IRQCHIP_MOVE_DEFERRED
+- Remove irq work mechanism for IRQCHIP_MOVE_DEFERRED
+
+Changed in v9:
+- Clear PMIP in irq handler on wrong CPU for re-triggering IRQ
+- Add a lock in offline_cpu to avoid cpu hotplug race condition
+
+Changed in v8:
+- Rebased onto v7.3-rc2
+- Add irq work mechanism for IRQCHIP_MOVE_DEFERRED case
+- Filter multiple cycle event case
+
+Changed in v7:
+- Rebased onto the v7.3-rc1
+- Remove raw spinlock
+- Check CPU matching at the beginning of irq handler
+- Add PERF_HES_STOPPED check before overflow handling
+
+Changed in v6:
+- Rebased onto the latest v7.3-rc
+- Use sysfs_emit instead of cpumap_print_to_pagebuf
+- Set up on_cpu and irq affinity by cpuhp callbacks
+- Change type of on_cpu from unsigned int to int
+- Reject filter operands of cycle event in event_init
+- Check return value of counter number and  masks in probe
+- Add raw spinlock for race condition (third commit)
+
+Changed in v5:
+- Pick up suggestions from sashiko-bot as follows
+- Fix event group validation for sw event
+- Bind IRQ to aux PMU dev instead of parent IOMMU dev
+- Clear OF bit when event is NULL
+- Improve hi-lo-hi patten
+- Add back IRQF_SHARED flag due to mismatch
+- Manage cpuhp and pmu register by devre
+
+Changed in v4:
+- Rebased onto v7.3-rc
+- Use is_sampling_event() instead of accessing vairable directly
+- Rename the matching name from "iommu.pmu" to "riscv-iommu.pmu"
+- Change the naming of PMU device for avoid ":" in PCIe case
+- Add suppress_bind_attrs attribute
+- Remove IRQF_SHARED flag
+- Set irq affinity to local CPU of IOMMU
+- Allocate ID by IDA for auxiliary device
+- Pick up suggestions from sashiko-bot
+
+Changed in v3:
+- Rebased onto v7.2-rc3
+- Use hi_lo_writeq/readq to access register
+- Pick comments from sashiko-bot as follows
+- Set IRQ CPU affinity
+- Remove IRQF_ONESHOT flag when request irq
+- Adjust cycle event check by checking event_id field only
+- Fix bug for group events verificaiton
+- Fix KASAN issue about casting 32-bit variable to unsigned long pointer
+- Clear IPSR pending bit before starting counter
+- Clear OF bit in event selector register in irq handler
+- Release irq by devm instead of explicit free_irq
+
+Changed in v2:
+- Rebased onto v7.2-rc1
+- Use hi-lo-hi mechanism to read counter.
+  Suggested by Guo Ren and David Laight
+
+Changed in v1:
+- Rebased onto v6.19-rc8
+- Pick all suggestions and feedbacks from v1 series
+- Add cpu hotplug implementation to avoid race enablement
+- Move PMU-related definition from header to c file
+- Change PMU driver to auxiliary device driver
+
+Changed in RFC:
+- Rebase onto v6.13-rc7
+- Clear interrupt pending before handling interrupt
+- Fix the counter value issue caused by OF bit in the cycle counter.
+- Invoke riscv_iommu_hpm_disable() instead of riscv_iommu_pmu_uninit()
+  in riscv_iommu_remove()
+
+Zong Li (2):
+  drivers/perf: riscv-iommu: add risc-v iommu pmu driver
+  iommu/riscv: create a auxiliary device for HPM
+
+ drivers/iommu/riscv/Kconfig      |    1 +
+ drivers/iommu/riscv/iommu-bits.h |   63 +-
+ drivers/iommu/riscv/iommu.c      |   67 ++
+ drivers/iommu/riscv/iommu.h      |    4 +
+ drivers/perf/Kconfig             |   13 +
+ drivers/perf/Makefile            |    1 +
+ drivers/perf/riscv_iommu_pmu.c   | 1296 ++++++++++++++++++++++++++++++
+ 7 files changed, 1387 insertions(+), 58 deletions(-)
+ create mode 100644 drivers/perf/riscv_iommu_pmu.c
+
+-- 
+2.43.7
+
