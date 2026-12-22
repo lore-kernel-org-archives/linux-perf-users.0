@@ -1,115 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797904976;
-	b=en6dqFL52fqwvWiBTH1yDyKzrgml20V7tpIzWPvoxZWpugYnqGR++h6n5It8VKyQ6pwk
-	 Q2P1AsFY3GC4VMglIx61cdWaKajF5SklN9ZrKfzRTvkih9F4qfUmjqCLDzX1cPScRpakh
-	 /bLnos0Damdc7CVQzW+NqFBuJpE6+AflXsJJqhSOlqDdQM7GZ+igG8JlI6XUtWuCJf+sz
-	 xvJ6DvljN8iqgYujTGNKbtvqCO//gBv4SV+mAF8w4Rg4RrK3L3Fg2YYOrOvIymekUksAn
-	 XpM8m8BA+hnOM6XWYttQDBeyTbabIFoAr+pFTriILCyNv3KGxjY8k9c7Hd1wf/esWvg==
+	t=1797905799;
+	b=GT7powSFZGk91zEzOXuf66+2WjB4umrPYWz9ArSDyIiSNQ/5m9aSd127oXjL2KcPsxBX
+	 Q7t5jfohnVK8Gyc5sKsq4dvDT9WdcSXA4maqLTXWP62ABWzoIe1EKJbp2OCwIHhWKMF1v
+	 1sKx1CzaDJWjS9fdehlxxwSM24chyxml+XpEG6JiH58eFpNii3gO6jC9L40LVmf9jY2re
+	 RvGKQUCzjeCLuqAKE4PaMxVHrj9LBYrWVa4WrOEXJpzALay3zNqgy8RvBdNXlYUp8EgHq
+	 xmg5sEFFjsJWm8Qx4oIhPo38BvaaemXFJ0LvF9WYQCdFF+wwmNRO2RY9fjdyprrpqpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797904976;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=89X5EW09sxmf3oIwEelHpbp7ip+7gvlqsPPuWP1reEc=;
-	b=MSeqyaGthxBeSdEk190wCw+5cd5AAnmPwxC+giobUf7ZtYSDOzVWrHWvGcmvffHIORnr
-	 p0xze9vTAR9c84OVHd3S2DlTeyixYctk5tRr9WTgqRMrHSYJD19oDv8s68bbpPUZsF3R5
-	 O6ZF65RVYcD0eJSZM5c5ItEYUh9z1iTFpsUay5sgWYpDuMOeeCayZ7dxpnCFDdQaWJKJz
-	 qAeM22y71MvR06TVkwTwXqYxoV2PZpgMhKajm00bz7uQIQFncP5hL9Gb73WQsSHYbMntE
-	 4RS5wGT6TAgAjg+O/CiCU8MUCz/QwagSdKi1PEH3tJpyW3cWVb8mEf+AuEQzVczVqxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797905799;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=4+R9mor/fa4tU81gZGU80L3HrzwIykn5PqAs2TCozkA=;
+	b=X1/LNH1y1xCXU8uRFRRZgfTnq4Tl/5l9YYoURnq3s/m1XIl4eG9BC/qaQEueala7Ng5v
+	 gbOyTpMlFYPX0DCfayHO9B4qcoC7GWJyCDdqJhFfKfoccxhPAI3VDM9hHLQVCmLTB5P1w
+	 R0zsax02WNMymlnm3Q4kkaQnWWjcfH5Rph6ZMEvMAmiFAHCMC9GcxpzXrCo1MLbxuFwWD
+	 2yIBt5yurJScsgCaE+8H/KBE/+gFBTNORFZ449LpI8NZDXXuIfEB2xTxl7F3FlV2AA52Q
+	 LeMBeseW5F1CAM6Qx7+n1weoB/3MwHqpJBAIzWn7a0luDGQha2zYbld6TA+4UIwBXGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sifive.com;
-	spf=pass smtp.mailfrom=sifive.com;
-	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b="AkYOn/gV";
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDrOaNOu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AE4A606A680
-	for <linux-perf-users@vger.kernel.org>; Tue, 22 Dec 2026 02:02:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AE4A606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E442606A31A
+	for <linux-perf-users@vger.kernel.org>; Tue, 22 Dec 2026 02:16:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=AkYOn/gV
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso592929c88.0
-        for <linux-perf-users@vger.kernel.org>; Mon, 21 Dec 2026 18:02:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1797904975; x=1798509775; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=89X5EW09sxmf3oIwEelHpbp7ip+7gvlqsPPuWP1reEc=;
-        b=AkYOn/gVVtDEjGdhcyD0QnC3TB6ztDuIYRY2wZkf1Dmt08PiuLW/NJi9cbn9rRzkGj
-         +ntHNZMjfmyre6NoUv8Gmo8eupPRt23aoQ4gYkmZdSqZLTSnK71fnfpFMrCi3BbMLJpH
-         GRiqk7UMNm0IcZBRIOvBhxSWJhnimQsXThAJZVyI8um+WPrmnqvgJXix6X+sPHkW7PyT
-         4mSaS+Wuby3+cNpVA0VUh+ylAZ3BtWo4lh3OWy3W2f8pFwyn386I2P+T4KJnwdKD7cGp
-         BfTqBGSNGl4FtWOlS8AcugHZbhf4xaGA+8VhXbQZgCONuQzgsRoy9vA5iH3bC4Xj5i+D
-         iyMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797904975; x=1798509775;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=89X5EW09sxmf3oIwEelHpbp7ip+7gvlqsPPuWP1reEc=;
-        b=LPnGTP2hC49PHEFYqsfQxG4a8CtdLZzoYM/I62ZrofRqoBM0wX8WwQd0QsExUJJ2oL
-         ixqGLfUZJICONyIwyMA8FUwGpALrEp92gEtm/zPi1wc3gCQnRQ3yRSLfGElR3PM2KU/N
-         ESf2wCRy3IQ8U9Sl/Snz1INNPTb2tT57FFkrxdm/tS1+f8WG4mbma5k5t7sfYoyBJ3ON
-         xbU3i95nZHw6tsxM7EC2Z0s6waet7lN3Ef5qbpiDTwOhKORk+cexV8ShOCZxzQl7jl6N
-         AqIgKHf93fmhxuWicdfA6Icn58g3kr93aK2Z7zB8fqxR8mZJ61hY5jPJpifL7b8YxEv8
-         Rxhw==
-X-Forwarded-Encrypted: i=1; AL+hErEx4LVhjxW7ZvlwuzkskA/asEqu0bvZhYGpoQ4lu60yIHMpLWPqLpx4uS62JyB92BGAa0rCC8xd9hTrgO2DG//G@vger.kernel.org
-X-Gm-Message-State: AB4q+uE445lBXYgvAJnxUIQTmtWKzYrT+Lgy/NbKr2wcBwQTZigDWNUK
-	9/W/sdtmd8Pod3y/UVyiogflbWQ1/ma3fuT62+fsbJOg3tiY/aZTWjxhowK4g3UPzZ8iNyEvQ0+
-	crp4sUKM=
-X-Gm-Gg: AZFdTZdM/M1DybGWzDhCNUwet9BBB2H7BDQeb7U2VN9kj/COYXsRL8y42VvIypWbCrr
-	0I1PiWP6+W22PUrFWM6l98Q6DWm2zvHqJfa3tBreWTp3iHTUKblmgD4cPy8O/XHMiYXFXR8+ke0
-	hK84go2bB2vwjNi9IW52pxhBpVzWFLdH2+uk+jTRMcJj1gc6YFZtiWbdkhAMMpvnDk1WRaK+w0e
-	yu6i8XwXMP/T0GTdLS2PJCUN+duAUjj/9Vat8GbqZ07sO/DBfUsoR2x2ZLcKBXxlWb3Fa2tgxHS
-	CDUvpLClW9uWPNlBwbzUzdzvLwP/S+qNGeS6mvxXEZpKaKg9H48cNEVpPuEE+DmCR6vTfnlfRVZ
-	yvdRBB544iIK/pU8ydWOt3fG3l0VDEBjd1NVGk9tdGiM8umgV00pEKWtm5RTZ5la5kDpFvj1sAb
-	aJs/2T3S5DUdKZTjaeFvsO0t8APnd0VrwPXaKMMwO0Akx98mC9gtn+3SrK747qEdpl5amCzWEGW
-	xSEvvrbGVvCnMGIbXnNufSsU6CrSL4fnF5UtsIgB3e1ynV5IxtEHSSEOrkmoISiBe4Z7AO5EP7K
-	wD5lQL1v9S9HAumUhkDszlbjHZVLnvBinNXk4wFzhFfnGos8B7AeurR4s8x4Cno=
-X-Received: by 2002:a05:701a:cc02:10b0:1c7:592a:50a7 with SMTP id a92af1059eb24-1c9b8c2a1c9mr538365c88.23.1797904975132;
-        Mon, 21 Dec 2026 18:02:55 -0800 (PST)
-Received: from sw04.internal.sifive.com ([4.53.31.132])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb45204sm28502979c88.6.2026.12.21.18.02.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 18:02:54 -0800 (PST)
-From: Zong Li <zong.li@sifive.com>
-To: tomasz.jeznach@linux.dev,
-	joro@8bytes.org,
-	will@kernel.org,
-	robin.murphy@arm.com,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	mark.rutland@arm.com,
-	andrew.jones@oss.qualcomm.com,
-	guoren@kernel.org,
-	david.laight.linux@gmail.com,
-	zhangzhanpeng.jasper@bytedance.com,
-	yang.yicong@picoheart.com,
-	nutty.liu@hotmail.com,
-	iommu@lists.linux.dev,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org
-Cc: Zong Li <zong.li@sifive.com>,
-	Joerg Roedel <joerg.roedel@amd.com>,
-	Chen Pei <cp0613@linux.alibaba.com>,
-	Fangyu Yu <fangyu.yu@linux.alibaba.com>,
-	Samuel Holland <samuel.holland@sifive.com>
-Subject: [PATCH v18 2/2] iommu/riscv: create a auxiliary device for HPM
-Date: Mon, 21 Dec 2026 18:02:47 -0800
-Message-ID: <20261222020248.80240-3-zong.li@sifive.com>
-X-Mailer: git-send-email @GIT_VERSION@
-In-Reply-To: <20261222020248.80240-1-zong.li@sifive.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDrOaNOu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D84A1F000D9;
+	Tue, 22 Dec 2026 02:16:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797905798;
+	bh=4+R9mor/fa4tU81gZGU80L3HrzwIykn5PqAs2TCozkA=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=JDrOaNOuDQeyAFtrDE90a3CJKWNv687n/BKYAve5hN6yNR05Yii6TxQsdd16AjHOV
+	 iRrNac7i8KW1U5BvzFsLwn0wXkkmSU5ETL/krtqE3AzsgTpeCO3F6dCciCULCypoEe
+	 aBL4eXIqIq9IQjVHIVvkU2l/fLmSNUASSfPr7g+KuzhMePL4Z1BF+9pNigUTh9Clf7
+	 r3+cMjjNUchn9+1x/Hw97aXbtoUy5DYVLItcihr5JytHfwuOCS0Mf49RvuOU9oNagR
+	 xDpFtlEo4i0JjJGUrUzakFpZuxgOCYaLMmsD+pW/c4Zx7MrVVnCrauGZsL1x2YiTJh
+	 vvTh6G1veXZWg==
+Message-ID: <sashiko-outbox-283619@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v18 2/2] iommu/riscv: create a auxiliary device for HPM
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Zong Li" <zong.li@sifive.com>, linux-perf-users@vger.kernel.org
+In-Reply-To: <20261222020248.80240-3-zong.li@sifive.com>
 References: <20261222020248.80240-1-zong.li@sifive.com>
+ <20261222020248.80240-3-zong.li@sifive.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -119,177 +59,116 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 22 Dec 2026 02:16:38 +0000
 
-Create an auxiliary device for HPM when the IOMMU supports a hardware
-performance monitor.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] iommu/riscv: riscv_iommu_disable() races with active PMU
+  driver on shutdown
+- [Medium] iommu/riscv: riscv_iommu_init_check() skips HPM quiesce when
+  DDTP is OFF/BARE
+--
 
-Make riscv_iommu_disable() inhibit the HPM counters and clear ipsr.pmip.
-Shutdown, kexec and kdump only go through it, and a latched ipsr.pmip
-would otherwise interrupt the next kernel, on a vector it may share with
-the queues, before any PMU driver is there to handle it.
+commit 5971d2d2a101705dc784110a7798fc520f6f2b9c
+Author: Zong Li <zong.li@sifive.com>
 
-Acked-by: Joerg Roedel <joerg.roedel@amd.com>
-Tested-by: Chen Pei <cp0613@linux.alibaba.com>
-Tested-by: Fangyu Yu <fangyu.yu@linux.alibaba.com>
-Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
-Reviewed-by: Guo Ren <guoren@kernel.org>
-Reviewed-by: Yicong Yang <yang.yicong@picoheart.com>
-Suggested-by: Samuel Holland <samuel.holland@sifive.com>
-Signed-off-by: Zong Li <zong.li@sifive.com>
----
- drivers/iommu/riscv/Kconfig |  1 +
- drivers/iommu/riscv/iommu.c | 67 +++++++++++++++++++++++++++++++++++++
- drivers/iommu/riscv/iommu.h |  4 +++
- 3 files changed, 72 insertions(+)
+iommu/riscv: create a auxiliary device for HPM
 
-diff --git a/drivers/iommu/riscv/Kconfig b/drivers/iommu/riscv/Kconfig
-index b86e5ab94183..8025bf0fb67f 100644
---- a/drivers/iommu/riscv/Kconfig
-+++ b/drivers/iommu/riscv/Kconfig
-@@ -10,6 +10,7 @@ config RISCV_IOMMU
- 	select GENERIC_PT
- 	select IOMMU_PT
- 	select IOMMU_PT_RISCV64
-+	select AUXILIARY_BUS
- 	help
- 	  Support for implementations of the RISC-V IOMMU architecture that
- 	  complements the RISC-V MMU capabilities, providing similar address
-diff --git a/drivers/iommu/riscv/iommu.c b/drivers/iommu/riscv/iommu.c
-index fbdca69c436e..cab76364bdf3 100644
---- a/drivers/iommu/riscv/iommu.c
-+++ b/drivers/iommu/riscv/iommu.c
-@@ -14,6 +14,7 @@
- 
- #include <linux/acpi.h>
- #include <linux/acpi_rimt.h>
-+#include <linux/auxiliary_bus.h>
- #include <linux/compiler.h>
- #include <linux/crash_dump.h>
- #include <linux/dma-map-ops.h>
-@@ -49,6 +50,9 @@
- static DEFINE_IDA(riscv_iommu_pscids);
- #define RISCV_IOMMU_MAX_PSCID		(BIT(20) - 1)
- 
-+/* IOMMU PMU auxiliary device id allocation namespace. */
-+static DEFINE_IDA(riscv_iommu_pmu_ida);
-+
- /* Device resource-managed allocations */
- struct riscv_iommu_devres {
- 	void *addr;
-@@ -588,6 +592,43 @@ static irqreturn_t riscv_iommu_fltq_process(int irq, void *data)
- 	return IRQ_HANDLED;
- }
- 
-+/*
-+ * IOMMU Hardware performance monitor
-+ */
-+static int riscv_iommu_hpm_enable(struct riscv_iommu_device *iommu)
-+{
-+	struct auxiliary_device *auxdev;
-+	int id;
-+
-+	id = ida_alloc(&riscv_iommu_pmu_ida, GFP_KERNEL);
-+	if (id < 0)
-+		return id;
-+
-+	auxdev = auxiliary_device_create(iommu->dev, "riscv-iommu",
-+					 "pmu", iommu, id);
-+	if (!auxdev) {
-+		ida_free(&riscv_iommu_pmu_ida, id);
-+		return -ENODEV;
-+	}
-+
-+	iommu->pmu_dev = auxdev;
-+
-+	return 0;
-+}
-+
-+static void riscv_iommu_hpm_disable(struct riscv_iommu_device *iommu)
-+{
-+	int id;
-+
-+	if (!iommu->pmu_dev)
-+		return;
-+
-+	id = iommu->pmu_dev->id;
-+	auxiliary_device_destroy(iommu->pmu_dev);
-+	iommu->pmu_dev = NULL;
-+	ida_free(&riscv_iommu_pmu_ida, id);
-+}
-+
- /* Lookup and initialize device context info structure. */
- static struct riscv_iommu_dc *riscv_iommu_get_dc(struct riscv_iommu_device *iommu,
- 						 unsigned int devid)
-@@ -689,6 +730,18 @@ void riscv_iommu_disable(struct riscv_iommu_device *iommu)
- 	riscv_iommu_writel(iommu, RISCV_IOMMU_REG_CQCSR, 0);
- 	riscv_iommu_writel(iommu, RISCV_IOMMU_REG_FQCSR, 0);
- 	riscv_iommu_writel(iommu, RISCV_IOMMU_REG_PQCSR, 0);
-+
-+	/*
-+	 * Stop the performance monitor as well. Shutdown, kexec and kdump only
-+	 * go through here, and counters left running, or ipsr.pmip left
-+	 * latched, would raise performance monitoring interrupts in the next
-+	 * kernel as soon as it enables the queue interrupts, which may share
-+	 * the vector, before the PMU driver (if any) is there to handle them.
-+	 */
-+	if (iommu->caps & RISCV_IOMMU_CAPABILITIES_HPM) {
-+		riscv_iommu_writel(iommu, RISCV_IOMMU_REG_IOCOUNTINH, U32_MAX);
-+		riscv_iommu_writel(iommu, RISCV_IOMMU_REG_IPSR, RISCV_IOMMU_IPSR_PMIP);
-+	}
- }
- 
- #define riscv_iommu_read_ddtp(iommu) ({ \
-@@ -1582,6 +1635,7 @@ static int riscv_iommu_init_check(struct riscv_iommu_device *iommu)
- 
- void riscv_iommu_remove(struct riscv_iommu_device *iommu)
- {
-+	riscv_iommu_hpm_disable(iommu);
- 	iommu_device_unregister(&iommu->iommu);
- 	iommu_device_sysfs_remove(&iommu->iommu);
- 	riscv_iommu_iodir_set_mode(iommu, RISCV_IOMMU_DDTP_IOMMU_MODE_OFF);
-@@ -1648,6 +1702,19 @@ int riscv_iommu_init(struct riscv_iommu_device *iommu)
- 		goto err_remove_sysfs;
- 	}
- 
-+	if (iommu->caps & RISCV_IOMMU_CAPABILITIES_HPM) {
-+		/*
-+		 * The IOMMU is fully functional without the PMU, so keep it
-+		 * operational if the HPM device cannot be created - but do not
-+		 * leave the failure unreported either.
-+		 */
-+		rc = riscv_iommu_hpm_enable(iommu);
-+		if (rc)
-+			dev_warn(iommu->dev,
-+				 "cannot create HPM device, PMU unavailable: %d\n",
-+				 rc);
-+	}
-+
- 	return 0;
- 
- err_remove_sysfs:
-diff --git a/drivers/iommu/riscv/iommu.h b/drivers/iommu/riscv/iommu.h
-index 5676001548cc..7fcd79fa47c8 100644
---- a/drivers/iommu/riscv/iommu.h
-+++ b/drivers/iommu/riscv/iommu.h
-@@ -19,6 +19,7 @@
- #include "iommu-bits.h"
- 
- struct riscv_iommu_device;
-+struct auxiliary_device;
- 
- struct riscv_iommu_queue {
- 	atomic_t prod;				/* unbounded producer allocation index */
-@@ -62,6 +63,9 @@ struct riscv_iommu_device {
- 	unsigned int ddt_mode;
- 	dma_addr_t ddt_phys;
- 	u64 *ddt_root;
-+
-+	/* PMU auxiliary device; torn down explicitly before MSI teardown */
-+	struct auxiliary_device *pmu_dev;
- };
- 
- int riscv_iommu_init(struct riscv_iommu_device *iommu);
--- 
-2.43.7
+This patch creates an auxiliary device for the RISC-V IOMMU hardware
+performance monitor when supported, and inhibits HPM counters and clears
+ipsr.pmip in riscv_iommu_disable().
 
+> diff --git a/drivers/iommu/riscv/iommu.c b/drivers/iommu/riscv/iommu.c
+> index fbdca69c436e1..cab76364bdf30 100644
+> --- a/drivers/iommu/riscv/iommu.c
+> +++ b/drivers/iommu/riscv/iommu.c
+
+[ ... ]
+
+> @@ -689,6 +730,18 @@ void riscv_iommu_disable(struct riscv_iommu_device *=
+iommu)
+>  	riscv_iommu_writel(iommu, RISCV_IOMMU_REG_CQCSR, 0);
+>  	riscv_iommu_writel(iommu, RISCV_IOMMU_REG_FQCSR, 0);
+>  	riscv_iommu_writel(iommu, RISCV_IOMMU_REG_PQCSR, 0);
+> +
+> +	/*
+> +	 * Stop the performance monitor as well. Shutdown, kexec and kdump only
+> +	 * go through here, and counters left running, or ipsr.pmip left
+> +	 * latched, would raise performance monitoring interrupts in the next
+> +	 * kernel as soon as it enables the queue interrupts, which may share
+> +	 * the vector, before the PMU driver (if any) is there to handle them.
+> +	 */
+> +	if (iommu->caps & RISCV_IOMMU_CAPABILITIES_HPM) {
+> +		riscv_iommu_writel(iommu, RISCV_IOMMU_REG_IOCOUNTINH, U32_MAX);
+> +		riscv_iommu_writel(iommu, RISCV_IOMMU_REG_IPSR, RISCV_IOMMU_IPSR_PMIP);
+> +	}
+>  }
+
+[Severity: Medium]
+Can the active PMU driver undo these IOCOUNTINH and IPSR writes during
+shutdown and kexec?
+
+iommu_pmu_driver in drivers/perf/riscv_iommu_pmu.c has no .shutdown
+callback, and riscv_iommu_pci_shutdown() / riscv_iommu_platform_shutdown()
+call riscv_iommu_disable() while iommu->pmu_dev is still bound and active.
+A concurrent overflow IRQ can overwrite U32_MAX:
+
+CPU0                              CPU1
+riscv_iommu_pci_shutdown()        riscv_iommu_pmu_ack_overflow()
+  riscv_iommu_disable()             inhibit =3D riscv_iommu_pmu_stop_all()
+    writel(IOCOUNTINH, U32_MAX)
+    writel(IPSR, IPSR_PMIP)
+                                    riscv_iommu_pmu_start_all(inhibit)
+                                      <-- re-enables counters
+
+Even without a concurrent IRQ, on kexec machine_shutdown() runs
+smp_shutdown_nonboot_cpus() after device_shutdown(), so
+riscv_iommu_pmu_offline_cpu() migrates active events and clears IOCOUNTINH
+bits via riscv_iommu_pmu_enable_counter().
+
+If those re-enabled counters overflow before handoff, ipsr.pmip stays
+latched into the next kernel and can storm a shared wire-signaled queue
+vector (irqs_count < 4) until the IRQ core disables it.  Adding a
+.shutdown callback to iommu_pmu_driver would keep the PMU stopped.
+
+[ ... ]
+
+> @@ -1648,6 +1702,19 @@ int riscv_iommu_init(struct riscv_iommu_device *io=
+mmu)
+>  		goto err_remove_sysfs;
+>  	}
+> =20
+> +	if (iommu->caps & RISCV_IOMMU_CAPABILITIES_HPM) {
+> +		/*
+> +		 * The IOMMU is fully functional without the PMU, so keep it
+> +		 * operational if the HPM device cannot be created - but do not
+> +		 * leave the failure unreported either.
+> +		 */
+> +		rc =3D riscv_iommu_hpm_enable(iommu);
+> +		if (rc)
+> +			dev_warn(iommu->dev,
+> +				 "cannot create HPM device, PMU unavailable: %d\n",
+> +				 rc);
+> +	}
+> +
+>  	return 0;
+
+[Severity: Medium]
+Does riscv_iommu_init_check() also need to inhibit IOCOUNTINH and clear
+RISCV_IOMMU_IPSR_PMIP unconditionally when RISCV_IOMMU_CAPABILITIES_HPM is
+set?
+
+riscv_iommu_init_check() only calls riscv_iommu_disable() when ddtp mode
+is above BARE on a kdump boot.  If the IOMMU enters riscv_iommu_init() in
+OFF or BARE mode with ipsr.pmip latched (for example, after kexec from an
+older kernel), PMIV is mapped onto CIV or FIV whenever irqs_count < 4.
+
+riscv_iommu_init() then enables cmdq and fltq interrupts before
+riscv_iommu_hpm_enable() runs or any PMU driver binds.  On a wire-signaled
+IOMMU sharing that vector, riscv_iommu_queue_ipsr() returns IRQ_NONE for
+PMIP, causing an unhandled interrupt storm that disables the shared queue
+IRQ line.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222020248.8024=
+0-1-zong.li@sifive.com?part=3D2
