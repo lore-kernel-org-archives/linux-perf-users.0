@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.85
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797932008;
-	b=LJ/wP7DyhKUMfG7sl9jBEFC0SvFaqAtvKbgdFg0pSwz80VncH/MqpKL27LH2fVHkNcbx
-	 PJWP3a1BVDS8BuUF6mbJi0LQPTRsKSEPS4Hwor6wQIG6XX7Eus7bI77ihEpoiSisLifce
-	 vpx95naIYlgwmIi2v0vgunH8r8zbuaEdJykgnT0yJNRckJTZvKaP2fPkXepaDOmhLkNKa
-	 LE3Tb9X+OHe+aA5jpjlMNSqJHtpZXtnlNYSSJpU1qVTVgSm4gpFw2sH/ATWe6eWSZQjpi
-	 wlcjvoFLLbdnJzlrUQK1YngZXareU2I8w6wWugsoKB0V3I5MN6TAcK7hiHvfpm++GZg==
+	t=1797932633;
+	b=c4CGoLSexV1wW4lbZ45ZQ2Zy1KnWxGSC345VUp+mBCtvMN4V/9TA1xjtCcXky6QW9rhN
+	 lN4RGGtPNwUY8ZGcjgr39qSVxlurVrzn0apFAcNUi4vYsoV79smYKm/4ALifpmxlJuXY/
+	 wJEhZPkkC/doSUIv6xOB5ZHcYltKzQ8tZcf367qjykGK3SLrjCD44sHC09SpN+Lljw6bp
+	 c09kPPKkWsT7DzLaIvmc1RMU31SqSJipFGypegPxkpWjFc19CStPCwVNcWyMez2f/wrT2
+	 ZqbI+W6Z8VT09QPcHEf4M6UJx83CLreV6mxid6WAGTrhvsP3YcfuU0w/6Bw5Q7+/bMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797932008;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=OYOLYYnzlcgea4K1jsCuKKfe+XZvm2WOEEIWeiDJTfs=;
-	b=wvLQPxMtdKVWbyd8GR8EhpSI49382GgLa0wyVW6N0WIQN/Q61nIVZp1Ykgo0V8bezdGh
-	 Ya2aoCioLKgNkSAoLnnE01DdyAgRjx7pBlao3hrMvkCubXUIwO1V8ZYKV64XSkkouozlq
-	 H7I/gzVp/CCo6hTH++VsKx9H8TXQS5Psjq0D75mnlZMt8g7oF3fRJzL4xUQkHpdQVAMxl
-	 eSGwmTP9djc4NInaaA9KzlDi+rD7DJI1xcSrntiMeTFQS1ZRI6QbtwkJ6mlSyJXhWCSiU
-	 RZyL91ETJlb1jBsTis/jB81F/7pwuCQRk16hhUiO0aMyjrRHAGYSjXUyTKiqL4sDCxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797932633;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=x6bj53eLOmSgVNXP4IP95Crja2a0WyfA3LnCfKFIjOE=;
+	b=u7PvvaCXWEFZI1aPmE8/9zSykXMsgD26mIFTzBI0gkALfZT+EJhTpaSBVQnReb404Vq1
+	 PdD6tNFiB/yZhAUGHQuJnHn9rYX1NPH645/QkNSjG4ff0/uc56DuylKIbln4FF1eS5MW1
+	 xf1yjacmf8kKR7hn476MbwbgtcAEq3g3YHZfnt4V3jDbAl3tNgJ2UJzYDkItEzl8n9L3S
+	 VZgP1UC1G5tPH7giKGlopNak6pR9w32XJ+Bmxq1xBvupOZac/HV6pJFKhvioJTuWmlT35
+	 w34XQOhGAbuKwDH6LsCsdu8n+Jz05DkN25velEa6dnl3Ot9ZacbfMtN4dyCaGOkOuoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cySCqlXd;
-	arc=none smtp.remote-ip=91.218.175.85
-Received: from mta0.migadu.com (out-85.mta0.migadu.com [91.218.175.85])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xkbekm9a;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8A83606A683
-	for <linux-perf-users@vger.kernel.org>; Tue, 22 Dec 2026 09:33:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8A83606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F8E606A31A
+	for <linux-perf-users@vger.kernel.org>; Tue, 22 Dec 2026 09:43:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cySCqlXd
-X-Envelope-To: linux-perf-users@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=JaBZg0V3q6+LdPQyHsbcfQgVn5PJVW81FLuJuj7Bwao=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797932006; v=1; x=1798536806;
- b=cySCqlXddFdF0mMdhzDbVvmp1mFLlBdiBB/8pxv6+mRa9yTxHEN+Vdl1HRSMyqsKP+WBn5mR
- vP11sZXHIspakLMAP6k1W0NOZbJas3QXO4NyDC4ZFTl5GRgiP+wOFj60Mjv99vGImhV/UobBiu9
- eISvHyE/fVgmJXmNaXvepI2s=
-X-Envelope-To: linux-perf-users@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 32ab027e1604a5cd;
-	Tue, 22 Dec 2026 09:33:25 +0000
-X-Mizu-Trace-ID: 32ab027e1604a5cd
-X-Migadu-Flow: FLOW_OUT
-From: Atish Patra <atish.patra@linux.dev>
-Date: Tue, 22 Dec 2026 01:33:03 -0800
-Subject: [PATCH 7/7] drivers/perf: riscv: Unify counter mask lookup and
- fixed-counter selection
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xkbekm9a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B90D1F000D9;
+	Tue, 22 Dec 2026 09:43:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797932633;
+	bh=x6bj53eLOmSgVNXP4IP95Crja2a0WyfA3LnCfKFIjOE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Xkbekm9alQ2XoxAhc8JNuYOajaHhF6cZsLd0PRNpp3tzJkpCWB8XJWyQ8QlF8PU2z
+	 lMuaDFBs4jS5sxIyzOXzZeGHJ8VVqderaHiqh9LjxkjjD0/Q/gX2q8DXxsFa8jzmVk
+	 kIfmPpkDqSaUhjoC2W4aCPjmic2yJyz4uxZ20DfU5UH36OJI7beHNRjiZBofVTzzW8
+	 ufPqpaU5aBfUtcQEi84XhRMIjFFr6VAbTUYGOcPoa8IGt6eLTU6UuxeEqUClM0kcfI
+	 eCywm3FiWoAKdhyv2g/1kcrFcNo6UKaSuyANQYPZIZ6T5v2fQ8byGX6RKBIKnYf6eR
+	 nHmcwS+Qocomg==
+Message-ID: <sashiko-outbox-284085@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/7] drivers/perf: riscv: Reject raw event codes wider
+ than hpmevent
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Atish Patra" <atish.patra@linux.dev>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261222-riscv-pmu-cdeleg-fixes-v1-3-180055bed085@meta.com>
+References: <20261222-riscv-pmu-cdeleg-fixes-v1-0-180055bed085@meta.com>
+ <20261222-riscv-pmu-cdeleg-fixes-v1-3-180055bed085@meta.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,212 +61,58 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-riscv-pmu-cdeleg-fixes-v1-7-180055bed085@meta.com>
-References: <20261222-riscv-pmu-cdeleg-fixes-v1-0-180055bed085@meta.com>
-In-Reply-To: <20261222-riscv-pmu-cdeleg-fixes-v1-0-180055bed085@meta.com>
-To: Atish Patra <atish.patra@linux.dev>, Anup Patel <anup@brainfault.org>, 
- Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
- Charlie Jenkins <thecharlesjenkins@gmail.com>
-Cc: linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Atish Patra <atishp@meta.com>, Sashiko <sashiko-bot@kernel.org>
-X-Mailer: b4 0.13.0
+Date: Tue, 22 Dec 2026 09:43:52 +0000
 
-With counter delegation get_deleg_fixed_hw_idx() reads counterid_mask
-from config2 even for standard events while get_deleg_next_hpm_hw_idx()
-reads the vendor table. In addition to that, the vendor table maps cycles/
-instructions exclusively to CY/IR if config2=0, resulting in schedule
-failure.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drivers/perf: riscv: sysfs format/event mismatches RV32
+  non-Sscofpmf mask
+--
 
-Simplify the counter lookup functionality by unifying both programmable
-and fixed counter selection mechanism. This resolves all the issues
-in one path while removing the duplicate lookup and branching.
+commit d92e2e5349f0a6eccf6ee48ecd91a474af1a27c2
+Author: Atish Patra <atish.patra@linux.dev>
 
-Fixes: 2dbd6b3bded2 ("RISC-V: perf: Use config2/vendor table for event to counter mapping")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/r/sashiko-outbox-263282@kernel.org
-Link: https://lore.kernel.org/r/sashiko-outbox-263325@kernel.org
-Signed-off-by: Atish Patra <atish.patra@linux.dev>
----
- drivers/perf/riscv_pmu_sbi.c | 136 +++++++++++++------------------------------
- 1 file changed, 39 insertions(+), 97 deletions(-)
+drivers/perf: riscv: Reject raw event codes wider than hpmevent
 
-diff --git a/drivers/perf/riscv_pmu_sbi.c b/drivers/perf/riscv_pmu_sbi.c
-index ef07538381693..102064800a0f6 100644
---- a/drivers/perf/riscv_pmu_sbi.c
-+++ b/drivers/perf/riscv_pmu_sbi.c
-@@ -1676,89 +1676,26 @@ static int rvpmu_deleg_find_ctrs(void)
- 	return num_hw_ctr;
- }
- 
--/*
-- * The fixed counters count cycles/instret whatever the event code is. Thus, a
-- * fixed counter is used only if the counter list in the json (or config2)
-- * names nothing but counter 0 or counter 2. Otherwise, a programmable counter
-- * is picked if available.
-- */
--static int get_deleg_fixed_hw_idx(struct cpu_hw_events *cpuc, struct perf_event *event)
--{
--	bool guest_events = event->attr.config1 & RISCV_PMU_CONFIG1_GUEST_EVENTS;
--	int idx;
--
--	/* event_base is 0 on the delegation path; match via the original perf attrs. */
--	if (guest_events) {
--		if (event->attr.type != PERF_TYPE_HARDWARE)
--			return -EINVAL;
--		if (event->attr.config == PERF_COUNT_HW_CPU_CYCLES)
--			idx = 0; /* CY counter */
--		else if (event->attr.config == PERF_COUNT_HW_INSTRUCTIONS)
--			idx = 2; /* IR counter */
--		else
--			return -EINVAL;
--	} else if (event->attr.config2 & ~GENMASK_ULL(MAX_FIXED_HW_CTR_ID, 0)) {
--		return -EINVAL;
--	} else if (event->attr.config2 & RISCV_PMU_CYCLE_FIXED_CTR_MASK) {
--		idx = 0; /* CY counter */
--	} else if (event->attr.config2 & RISCV_PMU_INSTRUCTION_FIXED_CTR_MASK) {
--		idx = 2; /* IR counter */
--	} else {
--		return -EINVAL;
--	}
--
--	/* Take the fixed counter only if delegated and free, else fall back. */
--	if (!(cmask[0] & BIT(idx)) || test_bit(idx, cpuc->used_hw_ctrs))
--		return -EINVAL;
--
--	return idx;
--}
--
--static int get_deleg_next_hpm_hw_idx(struct cpu_hw_events *cpuc, struct perf_event *event)
-+static u32 get_deleg_counterid_mask(struct perf_event *event)
- {
--	u32 hw_ctr_mask = 0, temp_mask = 0;
--	u32 type = event->attr.type;
- 	u64 config = event->attr.config;
--	int ret;
-+	u32 mask = 0;
- 
--	/* Select only available hpmcounters */
--	hw_ctr_mask = cmask[0] & (~0x7) & ~(cpuc->used_hw_ctrs[0]);
--
--	switch (type) {
-+	switch (event->attr.type) {
- 	case PERF_TYPE_HARDWARE:
--		temp_mask = current_pmu_hw_event_map[config].counterid_mask;
-+		mask = current_pmu_hw_event_map[config].counterid_mask;
- 		break;
- 	case PERF_TYPE_HW_CACHE:
--		ret = cdeleg_pmu_event_find_cache(config, NULL, &temp_mask);
--		if (ret)
--			return ret;
-+		/* Validated at event init */
-+		cdeleg_pmu_event_find_cache(config, NULL, &mask);
- 		break;
- 	case PERF_TYPE_RAW:
--		/*
--		 * Mask off the counters that can't monitor this event (specified via json)
--		 * The counter mask for this event is set in config2 via the property
--		 * 'CounterIDMask' in the json file or manual configuration of config2. If the
--		 * config2 is not set, it is assumed all the available hpmcounters can monitor
--		 * this event.
--		 * Note: This assumption may fail for virtualization use case where they hypervisor
--		 * (e.g. KVM) virtualizes the counter. Any event to counter mapping provided by the
--		 * guest is meaningless from a hypervisor perspective. Thus, the hypervisor doesn't
--		 * set config2 when creating kernel counter and relies default host mapping.
--		 */
--		if (event->attr.config2)
--			temp_mask = event->attr.config2;
--		break;
--	default:
-+		/* KVM passes 0: guest counter masks mean nothing on the host */
-+		mask = event->attr.config2;
- 		break;
- 	}
- 
--	if (temp_mask)
--		hw_ctr_mask &= temp_mask;
--
--	if (!hw_ctr_mask)
--		return -EINVAL;
--
--	return __ffs(hw_ctr_mask);
-+	return mask;
- }
- 
- static void write_deleg_hpmevent(int counter_idx, uint64_t event_value, uint64_t filter_bits)
-@@ -1792,37 +1729,42 @@ static int rvpmu_deleg_ctr_get_idx(struct perf_event *event)
- 	struct cpu_hw_events *cpuc = this_cpu_ptr(rvpmu->hw_events);
- 	u64 priv_filter = get_deleg_priv_filter_bits(event);
- 	u32 avail = cmask[0] & ~cpuc->used_hw_ctrs[0];
-+	u32 ctr_mask = get_deleg_counterid_mask(event);
- 	int idx = -1;
- 
--	if (!is_sampling_event(event)) {
--		/*
--		 * In legacy mode, user space may read CY, TM and IR only
--		 * (scounteren is 0x7), so counting cycles and instructions
--		 * must use the fixed counters for rdpmc to work.
--		 */
--		if ((event->hw.flags & PERF_EVENT_FLAG_LEGACY) &&
--		    event->attr.type == PERF_TYPE_HARDWARE) {
--			if (event->attr.config == PERF_COUNT_HW_CPU_CYCLES)
--				idx = 0; /* CY counter */
--			else if (event->attr.config == PERF_COUNT_HW_INSTRUCTIONS)
--				idx = 2; /* IR counter */
--			if (idx >= 0) {
--				if (!(avail & BIT(idx)))
--					return -ENOENT;
--				goto found;
--			}
--		}
--
--		if (!priv_filter || riscv_isa_extension_available(NULL, SMCNTRPMF)) {
--			idx = get_deleg_fixed_hw_idx(cpuc, event);
--			if (idx == 0 || idx == 2)
--				goto found;
-+	/*
-+	 * In legacy mode, user space may read CY, TM and IR only
-+	 * (scounteren is 0x7), so counting cycles and instructions
-+	 * must use the fixed counters for rdpmc to work.
-+	 */
-+	if (!is_sampling_event(event) &&
-+	    (event->hw.flags & PERF_EVENT_FLAG_LEGACY) &&
-+	    event->attr.type == PERF_TYPE_HARDWARE) {
-+		if (event->attr.config == PERF_COUNT_HW_CPU_CYCLES)
-+			idx = 0; /* CY counter */
-+		else if (event->attr.config == PERF_COUNT_HW_INSTRUCTIONS)
-+			idx = 2; /* IR counter */
-+		if (idx >= 0) {
-+			if (!(avail & BIT(idx)))
-+				return -ENOENT;
-+			goto found;
- 		}
- 	}
- 
--	idx = get_deleg_next_hpm_hw_idx(cpuc, event);
--	if (idx <= MAX_FIXED_HW_CTR_ID)
-+	/*
-+	 * CY and IR ignore the event code, so a counting event uses one
-+	 * only when its mask names that counter alone.
-+	 */
-+	if (is_sampling_event(event) ||
-+	    (ctr_mask != RISCV_PMU_CYCLE_FIXED_CTR_MASK &&
-+	     ctr_mask != RISCV_PMU_INSTRUCTION_FIXED_CTR_MASK) ||
-+	    (priv_filter && !riscv_isa_extension_available(NULL, SMCNTRPMF)))
-+		avail &= ~GENMASK(MAX_FIXED_HW_CTR_ID, 0);
-+	if (ctr_mask)
-+		avail &= ctr_mask;
-+	if (!avail)
- 		return -ENOENT;
-+	idx = __ffs(avail);
- 
- found:
- 	set_bit(idx, cpuc->used_hw_ctrs);
+This commit rejects raw perf event codes with bits outside the supported
+hpmevent width under counter delegation, returning -EINVAL instead of
+silently masking them off.
 
--- 
-2.53.1-Meta
+Link: https://lore.kernel.org/r/sashiko-outbox-263201@kernel.org
 
+> diff --git a/drivers/perf/riscv_pmu_sbi.c b/drivers/perf/riscv_pmu_sbi.c
+> index ff332a6394410..4bc8329954f31 100644
+> --- a/drivers/perf/riscv_pmu_sbi.c
+> +++ b/drivers/perf/riscv_pmu_sbi.c
+
+[ ... ]
+
+> @@ -985,7 +986,13 @@ static int rvpmu_cdeleg_event_map(struct perf_event =
+*event, u64 *econfig)
+>  		 */
+>  		if (event->attr.config2 & ~GENMASK_ULL(31, 0))
+>  			return -EINVAL;
+> -		*econfig =3D config & RISCV_PMU_DELEG_RAW_EVENT_MASK;
+> +		raw_mask =3D RISCV_PMU_DELEG_RAW_EVENT_MASK;
+> +		/* RV32 has no hpmeventh without Sscofpmf */
+> +		if (IS_ENABLED(CONFIG_32BIT) && !riscv_isa_extension_available(NULL, S=
+SCOFPMF))
+> +			raw_mask =3D GENMASK_ULL(31, 0);
+> +		if (config & ~raw_mask)
+> +			return -EINVAL;
+> +		*econfig =3D config;
+
+[Severity: Low]
+Should /sys/bus/event_source/devices/cpu/format/event also report
+config:0-31 on RV32 without Sscofpmf?
+
+rvpmu_devinit() enables counter delegation without requiring Sscofpmf,
+and riscv_cdeleg_pmu_formats_attr[] binds format/event to the static
+RVPMU_CDELEG_PMU_FORMAT_ATTR ("config:0-55") string printed verbatim by
+rvpmu_format_show().  Userspace tools reading format/event on RV32
+without Sscofpmf will see 56 valid event bits even though
+perf_event_open() now rejects bits 32-55 with -EINVAL.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-riscv-pmu-=
+cdeleg-fixes-v1-0-180055bed085@meta.com?part=3D3
