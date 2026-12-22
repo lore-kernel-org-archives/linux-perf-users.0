@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797905799;
-	b=GT7powSFZGk91zEzOXuf66+2WjB4umrPYWz9ArSDyIiSNQ/5m9aSd127oXjL2KcPsxBX
-	 Q7t5jfohnVK8Gyc5sKsq4dvDT9WdcSXA4maqLTXWP62ABWzoIe1EKJbp2OCwIHhWKMF1v
-	 1sKx1CzaDJWjS9fdehlxxwSM24chyxml+XpEG6JiH58eFpNii3gO6jC9L40LVmf9jY2re
-	 RvGKQUCzjeCLuqAKE4PaMxVHrj9LBYrWVa4WrOEXJpzALay3zNqgy8RvBdNXlYUp8EgHq
-	 xmg5sEFFjsJWm8Qx4oIhPo38BvaaemXFJ0LvF9WYQCdFF+wwmNRO2RY9fjdyprrpqpg==
+	t=1797906287;
+	b=swX5fOV2xnt9wUOMLPh6+cwUerJZDvbB1druEFEtOb+F2grcsVfGKU/N2jWh5zY+ZUxK
+	 IPYj46ZkPKWV2bAND22HgyrIarJvsVKzWbf36lmiZiiNiOZpdPW2BCUUAWk0ocuhCnjRu
+	 wj6zowR0xnrRpQcy2Qx8RUXyOSF9eoYex0Lc+OWsX29g9mFZvmHA7gMov9DzG7Zc7XFam
+	 UZ9PTIhnUV5fMaR3cmWwC3DfIWi6bVwfeA3SJmCt4Mfdn4Q+c1GZFfR+Ey+ekuB3skjrh
+	 WrdO5BFLcZZVF3gycnbI5ZzBj78zSbeDI9xJpXwL9T1oaaGTy5KCLDfLWpbQZwxDU3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797905799;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797906287;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=4+R9mor/fa4tU81gZGU80L3HrzwIykn5PqAs2TCozkA=;
-	b=X1/LNH1y1xCXU8uRFRRZgfTnq4Tl/5l9YYoURnq3s/m1XIl4eG9BC/qaQEueala7Ng5v
-	 gbOyTpMlFYPX0DCfayHO9B4qcoC7GWJyCDdqJhFfKfoccxhPAI3VDM9hHLQVCmLTB5P1w
-	 R0zsax02WNMymlnm3Q4kkaQnWWjcfH5Rph6ZMEvMAmiFAHCMC9GcxpzXrCo1MLbxuFwWD
-	 2yIBt5yurJScsgCaE+8H/KBE/+gFBTNORFZ449LpI8NZDXXuIfEB2xTxl7F3FlV2AA52Q
-	 LeMBeseW5F1CAM6Qx7+n1weoB/3MwHqpJBAIzWn7a0luDGQha2zYbld6TA+4UIwBXGQ==
+	bh=CoJm87AEtB8q2vM3dNQhRQwDtO4BoeossNaT+BT72io=;
+	b=uZ7s414Xf0ecKbhvsU1MbYqJLnZ6LFk94ITuom6NrjApcHZWmetrgR5ihF7ERirKILzA
+	 Wc8eAgAHiRb1cZyDYiPhulkIY9Tl0sfByAWwSodxNHr8PxNeWrMMdOYXNYVdHCnNaoKmF
+	 P22IdryNPoS87L8i7R3RtqyVp8TkdeoIXXYavV0HEzr56n/zh6FT6+zsU3z47YCG5Ne6h
+	 2yQnbHx3b3zc0Z9HiCkXeXjvMJXQbpSMXMEwDzgrcS3N7qUoQ14z96CebnExUjdCmK3e4
+	 mM+1kETG8Z0FeFmPn4sNG1m5QvzvbyDEhW1Uz+XDE+HfYKBzfIApJSv3nVWYnRAl/ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDrOaNOu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCFiACIN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E442606A31A
-	for <linux-perf-users@vger.kernel.org>; Tue, 22 Dec 2026 02:16:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 511BF606A31A
+	for <linux-perf-users@vger.kernel.org>; Tue, 22 Dec 2026 02:24:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDrOaNOu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D84A1F000D9;
-	Tue, 22 Dec 2026 02:16:38 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCFiACIN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CEB71F000D9;
+	Tue, 22 Dec 2026 02:24:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797905798;
-	bh=4+R9mor/fa4tU81gZGU80L3HrzwIykn5PqAs2TCozkA=;
+	s=k20260515; t=1797906286;
+	bh=CoJm87AEtB8q2vM3dNQhRQwDtO4BoeossNaT+BT72io=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=JDrOaNOuDQeyAFtrDE90a3CJKWNv687n/BKYAve5hN6yNR05Yii6TxQsdd16AjHOV
-	 iRrNac7i8KW1U5BvzFsLwn0wXkkmSU5ETL/krtqE3AzsgTpeCO3F6dCciCULCypoEe
-	 aBL4eXIqIq9IQjVHIVvkU2l/fLmSNUASSfPr7g+KuzhMePL4Z1BF+9pNigUTh9Clf7
-	 r3+cMjjNUchn9+1x/Hw97aXbtoUy5DYVLItcihr5JytHfwuOCS0Mf49RvuOU9oNagR
-	 xDpFtlEo4i0JjJGUrUzakFpZuxgOCYaLMmsD+pW/c4Zx7MrVVnCrauGZsL1x2YiTJh
-	 vvTh6G1veXZWg==
-Message-ID: <sashiko-outbox-283619@kernel.org>
+	b=hCFiACINvJHEGQMQcEdl68To+jz0XS2dagM0kPQhI2NotEJLhqft2TAvQmPTqjGa7
+	 7lcBQfei1kGoCBloqpKJVXXxHlhlSzU+Wv1d2uTAIJBR1AfkokkMZ/tM7LFRrD8F8t
+	 L5dJxt6PVX1QIjwWDW7cgj8oSUw9OgrWNzxMPPNdHfChHbjrxUpENVhZPGVI1JYqlM
+	 uNvOlehExEBw3MAFF2avH8Y8Dnfky9uau9ZQf8/SjUdhexeh/GzCSZU9NHAsrF4G2z
+	 LFY4nKInBRHfFF6sdjMm4xzXMFJ8K5+VAjwYcPcGXV+2Gn7/he+xt6zzX3o9CTS9yZ
+	 52iUypEPV9KyA==
+Message-ID: <sashiko-outbox-283624@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v18 2/2] iommu/riscv: create a auxiliary device for HPM
+Subject: Re: [PATCH v18 1/2] drivers/perf: riscv-iommu: add risc-v iommu pmu
+ driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Zong Li" <zong.li@sifive.com>, linux-perf-users@vger.kernel.org
-In-Reply-To: <20261222020248.80240-3-zong.li@sifive.com>
+In-Reply-To: <20261222020248.80240-2-zong.li@sifive.com>
 References: <20261222020248.80240-1-zong.li@sifive.com>
- <20261222020248.80240-3-zong.li@sifive.com>
+ <20261222020248.80240-2-zong.li@sifive.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -59,116 +60,151 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 02:16:38 +0000
+Date: Tue, 22 Dec 2026 02:24:45 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] iommu/riscv: riscv_iommu_disable() races with active PMU
-  driver on shutdown
-- [Medium] iommu/riscv: riscv_iommu_init_check() skips HPM quiesce when
-  DDTP is OFF/BARE
+- [Medium] perf/riscv_iommu: stale on_cpu during CPU offline races with
+  event_init()
+- [Medium] perf: riscv-iommu: cross-CPU irq_work_queue_on() ABA breaks
+  irq_work_sync()
 --
 
-commit 5971d2d2a101705dc784110a7798fc520f6f2b9c
+commit 5e60b711218c2ba3af4b51b178e5c4992305c1d9
 Author: Zong Li <zong.li@sifive.com>
 
-iommu/riscv: create a auxiliary device for HPM
+drivers/perf: riscv-iommu: add risc-v iommu pmu driver
 
-This patch creates an auxiliary device for the RISC-V IOMMU hardware
-performance monitor when supported, and inhibits HPM counters and clears
-ipsr.pmip in riscv_iommu_disable().
+This commit adds a perf PMU auxiliary driver for the RISC-V IOMMU hardware
+performance monitor and moves the private PMU register definitions out of
+the shared IOMMU header into the new driver.
 
-> diff --git a/drivers/iommu/riscv/iommu.c b/drivers/iommu/riscv/iommu.c
-> index fbdca69c436e1..cab76364bdf30 100644
-> --- a/drivers/iommu/riscv/iommu.c
-> +++ b/drivers/iommu/riscv/iommu.c
+Link: https://lore.kernel.org/linux-riscv/20260618143634.7f3dd6c5@pumpkin/
+
+> diff --git a/drivers/perf/riscv_iommu_pmu.c b/drivers/perf/riscv_iommu_pm=
+u.c
+> new file mode 100644
+> index 0000000000000..4513f667c269f
+> --- /dev/null
+> +++ b/drivers/perf/riscv_iommu_pmu.c
 
 [ ... ]
 
-> @@ -689,6 +730,18 @@ void riscv_iommu_disable(struct riscv_iommu_device *=
-iommu)
->  	riscv_iommu_writel(iommu, RISCV_IOMMU_REG_CQCSR, 0);
->  	riscv_iommu_writel(iommu, RISCV_IOMMU_REG_FQCSR, 0);
->  	riscv_iommu_writel(iommu, RISCV_IOMMU_REG_PQCSR, 0);
+> +static int riscv_iommu_pmu_offline_cpu(unsigned int cpu, struct hlist_no=
+de *node)
+> +{
+> +	struct riscv_iommu_pmu *iommu_pmu;
+> +	unsigned int target_cpu;
 > +
+> +	iommu_pmu =3D hlist_entry_safe(node, struct riscv_iommu_pmu, node);
+> +
+> +	if (READ_ONCE(iommu_pmu->on_cpu) !=3D (int)cpu)
+> +		return 0;
+> +
+> +	target_cpu =3D riscv_iommu_pmu_bind_cpu(iommu_pmu, cpu);
+> +	if (WARN_ON_ONCE(target_cpu >=3D nr_cpu_ids)) {
+> +		WRITE_ONCE(iommu_pmu->on_cpu, -1);
+> +	} else {
+> +		perf_pmu_migrate_context(&iommu_pmu->pmu, cpu, target_cpu);
+> +		WRITE_ONCE(iommu_pmu->on_cpu, target_cpu);
+> +	}
+
+[Severity: Medium]
+Can updating iommu_pmu->on_cpu after perf_pmu_migrate_context() leave a
+concurrently opened event stranded on the outgoing CPU?
+
+This driver registers at CPUHP_AP_ONLINE_DYN, which tears down before
+CPUHP_AP_PERF_ONLINE clears cpuctx->online.  While perf_pmu_migrate_context=
+()
+holds src_ctx->mutex and dst_ctx->mutex across synchronize_rcu(),
+iommu_pmu->on_cpu still points to the outgoing CPU:
+
+CPU0 (offline)                      CPU1 (perf_event_open)
+riscv_iommu_pmu_offline_cpu()
+  perf_pmu_migrate_context()
+    mutex_lock(src_ctx, dst_ctx)
+    __perf_pmu_remove()
+    synchronize_rcu()
+                                    riscv_iommu_pmu_event_init()
+                                      on_cpu =3D READ_ONCE(pmu->on_cpu)
+                                      event->cpu =3D CPU0  <-- stale
+                                    mutex_lock(&src_ctx->mutex) (blocks)
+    __perf_pmu_install(dst_ctx)
+    mutex_unlock(dst_ctx, src_ctx)
+                                    cpuctx->online =3D=3D true
+                                    installs event on CPU0  <-- stranded
+  WRITE_ONCE(pmu->on_cpu, target)
+
+When CPUHP_AP_PERF_ONLINE then runs, perf_event_exit_cpu() detaches the
+newly installed event from CPU0 instead of running it on target_cpu.  A
+concurrent sibling open for a migrated group can also fail spuriously with
+-EINVAL because group_leader->cpu is already target_cpu while event->cpu is
+still CPU0.
+
+Updating iommu_pmu->on_cpu to target_cpu before calling
+perf_pmu_migrate_context() directs concurrent opens to target_cpu.
+
+[ ... ]
+
+> +static void riscv_iommu_pmu_process_pending(struct riscv_iommu_pmu *pmu)
+> +{
+
+[ ... ]
+
 > +	/*
-> +	 * Stop the performance monitor as well. Shutdown, kexec and kdump only
-> +	 * go through here, and counters left running, or ipsr.pmip left
-> +	 * latched, would raise performance monitoring interrupts in the next
-> +	 * kernel as soon as it enables the queue interrupts, which may share
-> +	 * the vector, before the PMU driver (if any) is there to handle them.
+> +	 * If counters are pending for several CPUs, which only happens while
+> +	 * events are being migrated, the one forwarded to here forwards again.
+> +	 *
+> +	 * Checking cpu_online() and queueing happen in the same interrupts
+> +	 * disabled section, which CPU offlining via stop_machine() cannot
+> +	 * interleave with. An event is never left on an offline CPU: they are
+> +	 * migrated away before it goes down.
 > +	 */
-> +	if (iommu->caps & RISCV_IOMMU_CAPABILITIES_HPM) {
-> +		riscv_iommu_writel(iommu, RISCV_IOMMU_REG_IOCOUNTINH, U32_MAX);
-> +		riscv_iommu_writel(iommu, RISCV_IOMMU_REG_IPSR, RISCV_IOMMU_IPSR_PMIP);
-> +	}
->  }
-
-[Severity: Medium]
-Can the active PMU driver undo these IOCOUNTINH and IPSR writes during
-shutdown and kexec?
-
-iommu_pmu_driver in drivers/perf/riscv_iommu_pmu.c has no .shutdown
-callback, and riscv_iommu_pci_shutdown() / riscv_iommu_platform_shutdown()
-call riscv_iommu_disable() while iommu->pmu_dev is still bound and active.
-A concurrent overflow IRQ can overwrite U32_MAX:
-
-CPU0                              CPU1
-riscv_iommu_pci_shutdown()        riscv_iommu_pmu_ack_overflow()
-  riscv_iommu_disable()             inhibit =3D riscv_iommu_pmu_stop_all()
-    writel(IOCOUNTINH, U32_MAX)
-    writel(IPSR, IPSR_PMIP)
-                                    riscv_iommu_pmu_start_all(inhibit)
-                                      <-- re-enables counters
-
-Even without a concurrent IRQ, on kexec machine_shutdown() runs
-smp_shutdown_nonboot_cpus() after device_shutdown(), so
-riscv_iommu_pmu_offline_cpu() migrates active events and clears IOCOUNTINH
-bits via riscv_iommu_pmu_enable_counter().
-
-If those re-enabled counters overflow before handoff, ipsr.pmip stays
-latched into the next kernel and can storm a shared wire-signaled queue
-vector (irqs_count < 4) until the IRQ core disables it.  Adding a
-.shutdown callback to iommu_pmu_driver would keep the PMU stopped.
-
-[ ... ]
-
-> @@ -1648,6 +1702,19 @@ int riscv_iommu_init(struct riscv_iommu_device *io=
-mmu)
->  		goto err_remove_sysfs;
->  	}
-> =20
-> +	if (iommu->caps & RISCV_IOMMU_CAPABILITIES_HPM) {
-> +		/*
-> +		 * The IOMMU is fully functional without the PMU, so keep it
-> +		 * operational if the HPM device cannot be created - but do not
-> +		 * leave the failure unreported either.
-> +		 */
-> +		rc =3D riscv_iommu_hpm_enable(iommu);
-> +		if (rc)
-> +			dev_warn(iommu->dev,
-> +				 "cannot create HPM device, PMU unavailable: %d\n",
-> +				 rc);
-> +	}
+> +	if (remote_cpu < nr_cpu_ids && cpu_online(remote_cpu))
+> +		irq_work_queue_on(&pmu->work, remote_cpu);
 > +
->  	return 0;
+> +	raw_spin_unlock_irqrestore(&pmu->lock, irqflags);
+> +}
 
 [Severity: Medium]
-Does riscv_iommu_init_check() also need to inhibit IOCOUNTINH and clear
-RISCV_IOMMU_IPSR_PMIP unconditionally when RISCV_IOMMU_CAPABILITIES_HPM is
-set?
+Can re-queueing the single shared pmu->work onto another CPU trigger an
+IRQ_WORK_BUSY ABA race that lets irq_work_sync() return early during
+teardown?
 
-riscv_iommu_init_check() only calls riscv_iommu_disable() when ddtp mode
-is above BARE on a kdump boot.  If the IOMMU enters riscv_iommu_init() in
-OFF or BARE mode with ipsr.pmip latched (for example, after kexec from an
-older kernel), PMIV is mapped onto CIV or FIV whenever irqs_count < 4.
+irq_work_single() clears IRQ_WORK_PENDING before calling work->func() and
+later clears IRQ_WORK_BUSY via atomic_cmpxchg() against the saved flags.
+When events exist on two CPUs during migration or removal and
+riscv_iommu_pmu_work() forwards pmu->work to CPU1, both CPUs can execute
+irq_work_single() on the same work item:
 
-riscv_iommu_init() then enables cmdq and fltq interrupts before
-riscv_iommu_hpm_enable() runs or any PMU driver binds.  On a wire-signaled
-IOMMU sharing that vector, riscv_iommu_queue_ipsr() returns IRQ_NONE for
-PMIP, causing an unhandled interrupt storm that disables the shared queue
-IRQ line.
+CPU0                      CPU1                      CPU2 (teardown)
+irq_work_single()
+  clear IRQ_WORK_PENDING
+  process_pending()
+    irq_work_queue_on(1)
+      set IRQ_WORK_PENDING
+                          irq_work_single()
+                            clear IRQ_WORK_PENDING
+                            riscv_iommu_pmu_work()
+  cmpxchg clears
+    IRQ_WORK_BUSY (ABA)
+                                                    irq_work_sync()
+                                                      !IRQ_WORK_BUSY
+                                                    devm_kfree(pmu)
+                            lock(&pmu->lock)
+                              <-- use-after-free
+
+Because pmu->work uses IRQ_WORK_HARD_IRQ and RISC-V SMP defines
+arch_irq_work_has_interrupt() as true, irq_work_sync() in
+riscv_iommu_pmu_flush_work() only spins on IRQ_WORK_BUSY without calling
+synchronize_rcu().  Once CPU0 clears IRQ_WORK_BUSY, devres frees iommu_pmu
+while CPU1 is still running riscv_iommu_pmu_work() and irq_work_single() on
+freed memory.
+
+Using per-CPU struct irq_work instances, or calling synchronize_rcu() after
+irq_work_sync() once the PMU is unregistered, quiesced, and its IRQ freed,
+avoids this use-after-free.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222020248.8024=
-0-1-zong.li@sifive.com?part=3D2
+0-1-zong.li@sifive.com?part=3D1
