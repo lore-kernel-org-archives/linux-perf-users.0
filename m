@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797906287;
-	b=swX5fOV2xnt9wUOMLPh6+cwUerJZDvbB1druEFEtOb+F2grcsVfGKU/N2jWh5zY+ZUxK
-	 IPYj46ZkPKWV2bAND22HgyrIarJvsVKzWbf36lmiZiiNiOZpdPW2BCUUAWk0ocuhCnjRu
-	 wj6zowR0xnrRpQcy2Qx8RUXyOSF9eoYex0Lc+OWsX29g9mFZvmHA7gMov9DzG7Zc7XFam
-	 UZ9PTIhnUV5fMaR3cmWwC3DfIWi6bVwfeA3SJmCt4Mfdn4Q+c1GZFfR+Ey+ekuB3skjrh
-	 WrdO5BFLcZZVF3gycnbI5ZzBj78zSbeDI9xJpXwL9T1oaaGTy5KCLDfLWpbQZwxDU3A==
+	t=1797927709;
+	b=XgaXKaN/8HXWVuGxRs8psqOHPMOLO1Lfp+gQ2yaptdRZNbhGBJfA8GOn2z1YKOSxSgcj
+	 nxJuStlnq2U8Hw9Ny/z6iE7B5ek80JFB3fkVA6Eq2rSUUOPMP9Q2EpdbuPtHf91RrD/7N
+	 iyQZtYBjgXImLkwpWgsXaWKb2XenJCjXG0aNKwZhv+tLu99iSM5yaG7qSPI73hJ5+eBZe
+	 50RdPLRUpTkge4OH/Iby7nBC+7wIiKeH8AIEi3SyQ2aCn7MZ1KdarzmGTO++jsu7lCg8y
+	 kzQoBKaZTaGD2o6Gf8NaT14HNigFWX2WTkc646vNZcvDiJTtrc76NqaziBvf7XDXmZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797906287;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=CoJm87AEtB8q2vM3dNQhRQwDtO4BoeossNaT+BT72io=;
-	b=uZ7s414Xf0ecKbhvsU1MbYqJLnZ6LFk94ITuom6NrjApcHZWmetrgR5ihF7ERirKILzA
-	 Wc8eAgAHiRb1cZyDYiPhulkIY9Tl0sfByAWwSodxNHr8PxNeWrMMdOYXNYVdHCnNaoKmF
-	 P22IdryNPoS87L8i7R3RtqyVp8TkdeoIXXYavV0HEzr56n/zh6FT6+zsU3z47YCG5Ne6h
-	 2yQnbHx3b3zc0Z9HiCkXeXjvMJXQbpSMXMEwDzgrcS3N7qUoQ14z96CebnExUjdCmK3e4
-	 mM+1kETG8Z0FeFmPn4sNG1m5QvzvbyDEhW1Uz+XDE+HfYKBzfIApJSv3nVWYnRAl/ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927709;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BAYi+csWS2syox6288cZnByx2SzWKSuIe90uqZgLFGo=;
+	b=JUPaUPqzx+z1/ZwMzFXgHmTMtoFjAA5aB6i/45LfpXKh6Yij3j+jUG1SdWiSvM3ZKJq7
+	 VEvehJ16zi4juMjoTN+X+sZTcjNcZLUt09TUqaJyiR2xEZBmwt/uCkisCZJoEJKF+xt80
+	 D0D0SygdJ75KBByln/SCy/nHihH9TF+Wqyd5V8XS6FCmWnq0T5us4OT3nOfgQkSIM4yqy
+	 t8UieqNdARoN2F108uYK04h/+PbfwVWpvE4N2fcTyUOGmnB2Bu38I2V9UpHUVgM2IjEEj
+	 GccqxrhlgIeTXYqgdCqPgkZJ/x9zGyzp5FB8OBWMTYyV94BYK7IcTFnBWAFxbBQ9VJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCFiACIN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eDNlbTuI;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 511BF606A31A
-	for <linux-perf-users@vger.kernel.org>; Tue, 22 Dec 2026 02:24:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DA25606A333
+	for <linux-perf-users@vger.kernel.org>; Tue, 22 Dec 2026 08:21:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DA25606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCFiACIN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CEB71F000D9;
-	Tue, 22 Dec 2026 02:24:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797906286;
-	bh=CoJm87AEtB8q2vM3dNQhRQwDtO4BoeossNaT+BT72io=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=hCFiACINvJHEGQMQcEdl68To+jz0XS2dagM0kPQhI2NotEJLhqft2TAvQmPTqjGa7
-	 7lcBQfei1kGoCBloqpKJVXXxHlhlSzU+Wv1d2uTAIJBR1AfkokkMZ/tM7LFRrD8F8t
-	 L5dJxt6PVX1QIjwWDW7cgj8oSUw9OgrWNzxMPPNdHfChHbjrxUpENVhZPGVI1JYqlM
-	 uNvOlehExEBw3MAFF2avH8Y8Dnfky9uau9ZQf8/SjUdhexeh/GzCSZU9NHAsrF4G2z
-	 LFY4nKInBRHfFF6sdjMm4xzXMFJ8K5+VAjwYcPcGXV+2Gn7/he+xt6zzX3o9CTS9yZ
-	 52iUypEPV9KyA==
-Message-ID: <sashiko-outbox-283624@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v18 1/2] drivers/perf: riscv-iommu: add risc-v iommu pmu
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zong Li" <zong.li@sifive.com>, linux-perf-users@vger.kernel.org
-In-Reply-To: <20261222020248.80240-2-zong.li@sifive.com>
-References: <20261222020248.80240-1-zong.li@sifive.com>
- <20261222020248.80240-2-zong.li@sifive.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eDNlbTuI
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8b271e573adso256276b3a.2
+        for <linux-perf-users@vger.kernel.org>; Tue, 22 Dec 2026 00:21:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797927708; x=1798532508; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BAYi+csWS2syox6288cZnByx2SzWKSuIe90uqZgLFGo=;
+        b=eDNlbTuIR/4qWKATKKiA5E2jx6B0+B5VKSgjdCy8e0+kgV+fr3nRWLml5l9JAYP85R
+         L7Xgqu+tfA2Pa+rH/XEB/RT6Stz/SSA+XecPAlANvc3+u+1viMio6nPPvjALUx0ZjB9e
+         1MsyHIb+tEJt5q+jg/zZMko89kHentWcFbg5MjwbOVX7gBNeFVq4HuuCNrsMaMZyYz2R
+         9rGNSjdZLkMgqO1eeunXGSOhl0jeZ6Kp/h/xGsN7s5S4kEIHpIGCEqEwprnWKdnL0nU/
+         D2i2yiq6cEz5EZcysLBjFlfcCvMp3u681LHwCXD5haaugLMYMeDhHND+V7bJyEVo7zhJ
+         pBKQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797927708; x=1798532508;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BAYi+csWS2syox6288cZnByx2SzWKSuIe90uqZgLFGo=;
+        b=RfLWjQwMEPle8u+T9EpY+txx6sMlG006SfF0duizClUg7QqzSmtZ2TKZTJmvZfkTM8
+         byDSSasMO635nMNIu9iWcON3n9QXav5o7cjLqpfS81l1GL90AliZIP6NtofZtH/Ti4v7
+         iy0uytLqKHXOTlbKSk8ppzsdjlYldyO2BcPMdbiNb5VoZiPANX13crSMUW4l7waLDNT4
+         rcoiafM/+GRsuKS5vQSWkxCU/+dq+8tfUFA1uNGPg/7gEJT2QgHxWSWQS7FfLiVUEqlj
+         LArz+X/P6D8AVz6XsWVAJ/xnd2aT4aJ7RHanjKQqEtKoyvfJ+YnUttkCqq+KeVpIAbHr
+         WdKw==
+X-Forwarded-Encrypted: i=1; AL+hErG4gZNKQ3gliUYGn74nmx/HOFsqXQgl+9XjSg7zHX/1xI2IxUgGyK2eeyqAFAx0Eukoo6pUMOFo55JwgpiO9wLg@vger.kernel.org
+X-Gm-Message-State: AB4q+uHX5fsh9KGhhEKbIaliniojj2nmT9MAZkZthQqISsFkDBhUG39m
+	GDdODoxa6RwzWWRZw9lJaHGLLaQ0jEGXmIZVMzmbrrsD0QMCq2ZrymGm
+X-Gm-Gg: AZFdTZeo5B7C+UtJb+RNbfHtQbfhREYAqpFv8VPp3ZT8xdP77ka0mXfQGkYdAwNl+d1
+	7EwVi31DOMpMH1GRwrNdoDVkpeFly8LfBVfEdXH0/oIBMmo1KTxgCxT+Fy84VwspEADQZlHn5bf
+	kwW3ni/nJcu2VKwzItc6DLT45w9Ji4MMzoGB5bUr/3QfdX4loOmBfL2y6mowB6s8rfm9RaeeF+P
+	x1CW9kyW7fXGSbLENyWqr7nP9VT83JIj8dDkxtK/aQvgvW7V6WRHxSX2tq/3WWgkQe7x7uQUAxm
+	Ar9H38GWtIBWbWuhyDD83NE+8o7UnWa3TnXnqzYuIdsL+DrkqjlDfqp9/F0C0ryROED7AYo/d8+
+	Y9YL1xygXBZjeDnXRi1IGe9LRfXGdxO8bxYZdQUHiph0qqlZTCaQqBLh7Ktk3xUTdLb3G9qUSKk
+	CWZpEZgeGF7I0at5NxmJZAQNqPIhZLxKRb3qaT9tWxh8gVjbJQM5dzYwD7rBnALO7Ea+Xrccy0l
+	oe3RXV7z/bi/9pTe2NhDK+AIGB1j9R8YXovKwfvtMdbDb5XRDjoU4cNvyUKGB/20EfhxWbyKwIE
+	Zaq2OgAwlS2WF4638NwzNeT4LS75NXw/jXlaeUEv/COdNNj7OO2wVYumJh/wF3sp2Gn75fLV9Eh
+	1QiKaM/kQpSQx84HWZpO/hp1dWl7fsR+QpXD3
+X-Received: by 2002:a05:6a00:181b:b0:8f2:50bc:d27c with SMTP id d2e1a72fcca58-8f274daf8e5mr1257183b3a.54.1797927708266;
+        Tue, 22 Dec 2026 00:21:48 -0800 (PST)
+Received: from localhost.localdomain ([2a09:bac1:76a0:450::57b:76])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246273c8dsm7584514b3a.41.2026.12.22.00.21.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 00:21:47 -0800 (PST)
+From: Zhiqi Zhang <zhiqizhangg@gmail.com>
+To: Frank Li <Frank.li@nxp.com>,
+	Xu Yang <xu.yang_2@nxp.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	imx@lists.linux.dev,
+	Zhiqi Zhang <zhiqizhangg@gmail.com>
+Subject: [PATCH] perf: imx9_perf: Check ida_alloc() result
+Date: Tue, 22 Dec 2026 08:21:38 +0000
+Message-ID: <20261222082138.2240-1-zhiqizhangg@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,151 +103,38 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 02:24:45 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] perf/riscv_iommu: stale on_cpu during CPU offline races with
-  event_init()
-- [Medium] perf: riscv-iommu: cross-CPU irq_work_queue_on() ABA breaks
-  irq_work_sync()
---
+ida_alloc() returns a negative errno on failure. ddr_perf_probe()
+stores the result directly in pmu->id and keeps initializing the PMU.
 
-commit 5e60b711218c2ba3af4b51b178e5c4992305c1d9
-Author: Zong Li <zong.li@sifive.com>
+If the allocation fails, the driver can create a name such as
+"imx9_ddr-12" and try to register a PMU without owning an ID. Check
+the allocation result before assigning pmu->id and return the error
+immediately, matching the pattern used by the i.MX8 DDR PMU driver.
 
-drivers/perf: riscv-iommu: add risc-v iommu pmu driver
+Fixes: 55691f99d417 ("drivers/perf: imx_ddr: Add support for NXP i.MX9 SoC DDRC PMU driver")
+Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+---
+AI assistance: I found this bug. Codex changed the code; I reviewed the patch.
 
-This commit adds a perf PMU auxiliary driver for the RISC-V IOMMU hardware
-performance monitor and moves the private PMU register definitions out of
-the shared IOMMU header into the new driver.
+ drivers/perf/fsl_imx9_ddr_perf.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Link: https://lore.kernel.org/linux-riscv/20260618143634.7f3dd6c5@pumpkin/
-
-> diff --git a/drivers/perf/riscv_iommu_pmu.c b/drivers/perf/riscv_iommu_pm=
-u.c
-> new file mode 100644
-> index 0000000000000..4513f667c269f
-> --- /dev/null
-> +++ b/drivers/perf/riscv_iommu_pmu.c
-
-[ ... ]
-
-> +static int riscv_iommu_pmu_offline_cpu(unsigned int cpu, struct hlist_no=
-de *node)
-> +{
-> +	struct riscv_iommu_pmu *iommu_pmu;
-> +	unsigned int target_cpu;
-> +
-> +	iommu_pmu =3D hlist_entry_safe(node, struct riscv_iommu_pmu, node);
-> +
-> +	if (READ_ONCE(iommu_pmu->on_cpu) !=3D (int)cpu)
-> +		return 0;
-> +
-> +	target_cpu =3D riscv_iommu_pmu_bind_cpu(iommu_pmu, cpu);
-> +	if (WARN_ON_ONCE(target_cpu >=3D nr_cpu_ids)) {
-> +		WRITE_ONCE(iommu_pmu->on_cpu, -1);
-> +	} else {
-> +		perf_pmu_migrate_context(&iommu_pmu->pmu, cpu, target_cpu);
-> +		WRITE_ONCE(iommu_pmu->on_cpu, target_cpu);
-> +	}
-
-[Severity: Medium]
-Can updating iommu_pmu->on_cpu after perf_pmu_migrate_context() leave a
-concurrently opened event stranded on the outgoing CPU?
-
-This driver registers at CPUHP_AP_ONLINE_DYN, which tears down before
-CPUHP_AP_PERF_ONLINE clears cpuctx->online.  While perf_pmu_migrate_context=
-()
-holds src_ctx->mutex and dst_ctx->mutex across synchronize_rcu(),
-iommu_pmu->on_cpu still points to the outgoing CPU:
-
-CPU0 (offline)                      CPU1 (perf_event_open)
-riscv_iommu_pmu_offline_cpu()
-  perf_pmu_migrate_context()
-    mutex_lock(src_ctx, dst_ctx)
-    __perf_pmu_remove()
-    synchronize_rcu()
-                                    riscv_iommu_pmu_event_init()
-                                      on_cpu =3D READ_ONCE(pmu->on_cpu)
-                                      event->cpu =3D CPU0  <-- stale
-                                    mutex_lock(&src_ctx->mutex) (blocks)
-    __perf_pmu_install(dst_ctx)
-    mutex_unlock(dst_ctx, src_ctx)
-                                    cpuctx->online =3D=3D true
-                                    installs event on CPU0  <-- stranded
-  WRITE_ONCE(pmu->on_cpu, target)
-
-When CPUHP_AP_PERF_ONLINE then runs, perf_event_exit_cpu() detaches the
-newly installed event from CPU0 instead of running it on target_cpu.  A
-concurrent sibling open for a migrated group can also fail spuriously with
--EINVAL because group_leader->cpu is already target_cpu while event->cpu is
-still CPU0.
-
-Updating iommu_pmu->on_cpu to target_cpu before calling
-perf_pmu_migrate_context() directs concurrent opens to target_cpu.
-
-[ ... ]
-
-> +static void riscv_iommu_pmu_process_pending(struct riscv_iommu_pmu *pmu)
-> +{
-
-[ ... ]
-
-> +	/*
-> +	 * If counters are pending for several CPUs, which only happens while
-> +	 * events are being migrated, the one forwarded to here forwards again.
-> +	 *
-> +	 * Checking cpu_online() and queueing happen in the same interrupts
-> +	 * disabled section, which CPU offlining via stop_machine() cannot
-> +	 * interleave with. An event is never left on an offline CPU: they are
-> +	 * migrated away before it goes down.
-> +	 */
-> +	if (remote_cpu < nr_cpu_ids && cpu_online(remote_cpu))
-> +		irq_work_queue_on(&pmu->work, remote_cpu);
-> +
-> +	raw_spin_unlock_irqrestore(&pmu->lock, irqflags);
-> +}
-
-[Severity: Medium]
-Can re-queueing the single shared pmu->work onto another CPU trigger an
-IRQ_WORK_BUSY ABA race that lets irq_work_sync() return early during
-teardown?
-
-irq_work_single() clears IRQ_WORK_PENDING before calling work->func() and
-later clears IRQ_WORK_BUSY via atomic_cmpxchg() against the saved flags.
-When events exist on two CPUs during migration or removal and
-riscv_iommu_pmu_work() forwards pmu->work to CPU1, both CPUs can execute
-irq_work_single() on the same work item:
-
-CPU0                      CPU1                      CPU2 (teardown)
-irq_work_single()
-  clear IRQ_WORK_PENDING
-  process_pending()
-    irq_work_queue_on(1)
-      set IRQ_WORK_PENDING
-                          irq_work_single()
-                            clear IRQ_WORK_PENDING
-                            riscv_iommu_pmu_work()
-  cmpxchg clears
-    IRQ_WORK_BUSY (ABA)
-                                                    irq_work_sync()
-                                                      !IRQ_WORK_BUSY
-                                                    devm_kfree(pmu)
-                            lock(&pmu->lock)
-                              <-- use-after-free
-
-Because pmu->work uses IRQ_WORK_HARD_IRQ and RISC-V SMP defines
-arch_irq_work_has_interrupt() as true, irq_work_sync() in
-riscv_iommu_pmu_flush_work() only spins on IRQ_WORK_BUSY without calling
-synchronize_rcu().  Once CPU0 clears IRQ_WORK_BUSY, devres frees iommu_pmu
-while CPU1 is still running riscv_iommu_pmu_work() and irq_work_single() on
-freed memory.
-
-Using per-CPU struct irq_work instances, or calling synchronize_rcu() after
-irq_work_sync() once the PMU is unregistered, quiesced, and its IRQ freed,
-avoids this use-after-free.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222020248.8024=
-0-1-zong.li@sifive.com?part=3D1
+diff --git a/drivers/perf/fsl_imx9_ddr_perf.c b/drivers/perf/fsl_imx9_ddr_perf.c
+index 739c6567cd..2fc4d35009 100644
+--- a/drivers/perf/fsl_imx9_ddr_perf.c
++++ b/drivers/perf/fsl_imx9_ddr_perf.c
+@@ -797,7 +797,11 @@ static int ddr_perf_probe(struct platform_device *pdev)
+ 
+ 	platform_set_drvdata(pdev, pmu);
+ 
+-	pmu->id = ida_alloc(&ddr_ida, GFP_KERNEL);
++	ret = ida_alloc(&ddr_ida, GFP_KERNEL);
++	if (ret < 0)
++		return ret;
++
++	pmu->id = ret;
+ 	name = devm_kasprintf(&pdev->dev, GFP_KERNEL, DDR_PERF_DEV_NAME "%d", pmu->id);
+ 	if (!name) {
+ 		ret = -ENOMEM;
