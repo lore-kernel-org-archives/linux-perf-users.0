@@ -1,55 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797952798;
-	b=u3sECqhKPawM1nlGLk4b9DW3TA2oC8GNEQNg5+0eByaRDselPMaSzl0PpdH6B5n7YGVa
-	 RS7XaUrVSQamfKHVIit879mOqiAsFFMVc6mOGegvIDT3GKWgVwNwjacO130Bj7ntJYrOm
-	 Rk0S6jmOZtE+moXTNKDU+zbkNVB4L91+dskwsSa+LMnWmnOxxIKvRxu6KH9gF+WgSvYpg
-	 EB/ykqsNPlgXFDy75a3fH+yBFtO1MVjeE7U+ARtJLbi/za2xL09Urd9bmNLtN+dYEJVw6
-	 B3V5FfT0M3cnF8RYJAAlmZJr1RL+qZt3+VFhX0/cptLzBsG6Stz7JKW/2sw5/TqZ1dg==
+	t=1797961895;
+	b=agXSkt7wVNiDK0k8xJ1JOo+jHYSqlUOd6YGmLIpC3OXFm19MwE0DXVXeWzzi9lkStonE
+	 SpokmA/4WmjxFGOK20Jt5l8f6jHe6H9qQSE5s0hpUhOWd11iEvRDyKkVwx1E/+IM25EGb
+	 jB3VBfCl4syY6v8q2JWR54+hO96+GUiUyGPX+O9Thn4ong6R9L1TFgsdOQLBRBXgQ+iUe
+	 ST3p3foHnNponzpNZdSQJ2ePicBWNId/p9GIKYqOUUeXm65OrwzmwWRwMQetqE9jsp+UT
+	 OuDBiFBQ7MwEjWBIHOxrTHcpHZrdT39dDRYX1Tc+SrHGdTu4clZwKbm6ECtxGKPPn2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797952798;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hvz45zutbBmJcJiDXS14wZOu7PCxQFKiT/dXMTvpNjw=;
-	b=H8VXgwhk+OrNRE2TbkdcnD3nZO0csTdFn7GdbkiuANuGhhVShrJHRVEM5QU80f/vj9W1
-	 LWoW+oId0tAN3tOWanfh53b9C9729Ug8lShqR9KPi2BfWJKGQmvDO3lqis+ZWmn4U1KBH
-	 tRZrtlwbedGWwh9Ty8YLB2vORkZ/tlnUrLUJGixTh7ec43DqZRRE1FDFJ1b+9E0MD0lkc
-	 8KUH0fAY4RU14p4GGYYrH6lHh/1ywm+9loUrD/tRUWtmosPSolozeoYitHfLCtMLiOljH
-	 awmdb8ckYxUmN9V11eM/I3OsaxIllVSP1lxV7NhpBY2hGYFBmu4Q0cKP/uxCqb4pQbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797961895;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=HuI5nY1Vf+WCT5glKBJsnYf4YLceD3gwHiLg+QjJ8ME=;
+	b=uvcP7cw7K0dbyIwdYo61gAUPhljifrtPwU7mGvVlqXInNXDmiA6HKAi4HtGKmUgJJaVR
+	 je2Nr1RVSkl9FMQScclVTkW3bKNE5pMVniouGPFHy6V5M0mgvWaUdRz5Qd1dd9bgeoU1Y
+	 Fry8dNfMBlCuAMYoUqtdwp2UpzU1vHaI/KATUVZ4ePP4RuYrkvJHeTJs8nrzUskVm//Fs
+	 d5u2v3Ji0Cl6AuTkYE2Tu9Ldx/KSZdq1reIV+gn/fnzOX+iOM3LD6ujRuk//qXq1wRKvu
+	 zKQ+5G/idEHNWI7p2+eyNlwbU+xvVqq0qeJA11hFT43YWD+GWXuIa1yFsOhy9F1ebEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1W19Z0R;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9088606A31A
-	for <linux-perf-users@vger.kernel.org>; Tue, 22 Dec 2026 15:19:58 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=laQ2XDi8;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2F104606A31A;
+	Tue, 22 Dec 2026 17:51:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F104606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1W19Z0R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91AF41F000D9;
-	Tue, 22 Dec 2026 15:19:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797952798;
-	bh=hvz45zutbBmJcJiDXS14wZOu7PCxQFKiT/dXMTvpNjw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n1W19Z0R4YX2E3AbR/dyKxgrGwQzdXGkSuM/co7xFNVacd5EVCDZ2vLFyYSkVI6M3
-	 iWzcv7+QikEQ7u8bAiZ9MMhCtMZGgHUwzoEcvwyHDzmLtekLX2E+UuDN4yW0iwnwS0
-	 uIk+LkP0Bgm5vrj1F5ahYi+sAlGb2drDXqTVgC7dFSYETNP5HtiIlRRlHaFeFfdoEB
-	 AsNfhnLDJfDar5yuFpIu7n5wqiuvG5A4V6SQz//vYzGBhLxeuPyY6ECCkhnBtj/5BE
-	 t+oAlLhvbANk6vr7N9YXgTmZ1WGs90ukyXA89T8KRAIygNQFHkeDIURGoBvkpTnPwq
-	 7VzPC3tHEFA8A==
-Message-ID: <sashiko-outbox-284514@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] perf build: Allow NO_LIBZSTD=1 with shared libelf
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitrii Chervov" <fary.ru@gmail.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261222150821.2074925-1-fary.ru@gmail.com>
-References: <20261222150821.2074925-1-fary.ru@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=laQ2XDi8
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 76D1F152B;
+	Tue, 22 Dec 2026 09:51:26 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 11F713F85F;
+	Tue, 22 Dec 2026 09:51:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797961889; bh=J9Yz/gwDq4fd6wMous16nn8xFA1NgUNuF/6iQ3IiVdA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=laQ2XDi8mYYDQdHZYmp96tdPc3BuJSvl/rQ6j60ueoO7yup63hiWy89zdob7h31iY
+	 BoP24fn0X3kB3IiPAlV/XiJ1B1kBOTJOyICntKTSvkmZyjCsl7hIqPcaQ9WHBFQ5AX
+	 o5ISZmoG79cb1Vhjf7MSS7gW9FqqEw4zcR5CUUG0=
+Date: Tue, 22 Dec 2026 17:51:14 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Marc Zyngier <maz@kernel.org>
+Cc: Tomohiro Misono <misono.tomohiro@fujitsu.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Vladimir Murzin <vladimir.murzin@arm.com>,
+	Kohei Enju <enju.kohei@fujitsu.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-perf-users@vger.kernel.org,
+	kvmarm@lists.linux.dev
+Subject: Re: [PATCH v4 5/5] arm64: Add workaround to replace WFE with NOP for
+ FUJITSU-MONAKA Erratum E#030004
+Message-ID: <ayq4khhR47Jw179l@arm.com>
+References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
+ <20261127-monaka-fix-for-upstream-v4-5-3395c415bbe4@fujitsu.com>
+ <ayLlXOXFdRqzCBUG@arm.com>
+ <8633rp4l0x.wl-maz@kernel.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -59,26 +77,57 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 15:19:58 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <8633rp4l0x.wl-maz@kernel.org>
 
-> When libelf.so depends on libzstd, disabling trace
-> compression in perf record causes the build to fail:
->=20
->   $ make -C tools/perf NO_LIBZSTD=3D1
->   Error: libzstd is required by libelf, please do not set NO_LIBZSTD
->=20
-> With shared libelf, the dynamic linker loads
-> libzstd as a dependency, so NO_LIBZSTD=3D1 is not
-> an obstacle for the perf build
->=20
-> Keep the check for static build, where the linker
-> needs libzstd to resolve references
->=20
-> Fixes: 44b44ffd5dce ("perf build: Minor improvement for linking libzstd")
-> Signed-off-by: Dmitrii Chervov <fary.ru@gmail.com>
+On Tue, Dec 22, 2026 at 11:22:54AM +0000, Marc Zyngier wrote:
+> On Wed, 16 Dec 2026 19:24:12 +0000,
+> Catalin Marinas <catalin.marinas@arm.com> wrote:
+> > On Fri, Nov 27, 2026 at 02:36:34PM +0900, Tomohiro Misono wrote:
+> > > This option adds a workaround for FUJITSU-MONAKA erratum E#030004.
+> > > 
+> > > On affected CPUs, if a wake-up event generated by clearing the
+> > > global exclusive monitor or by a SEV instruction arrives in the
+> > > same cycle as a WFE instruction commits, the CPU may fail to
+> > > advance the program counter and re-execute the same WFE
+> > > instruction. If no further wake-up event occurs, the CPU may
+> > > remain waiting indefinitely (for example, in spinlock code).
+> > > This may cause a system hang before the generic timer event stream
+> > > is enabled. WFI, WFIT, and WFET instructions are not affected.
+> > > 
+> > > After the event stream is enabled (shortly after the secondary CPU
+> > > bring-up), event stream could wake up affected cores.
+> > > However, in order to prevent the condition during secondary CPU
+> > > bring-up, the workaround replaces all WFE instructions in host kernel
+> > > code with NOP using the boot alternative framework before the secondary
+> > > CPU bring-up on the MONAKA CPU.
+> > 
+> > Are there power implications with this change or you don't care for such
+> > deployment? All waiters become busy polling.
+> > 
+> > The event stream is currently only enabled from a core_initcall(), after
+> > smp_init(), so it doesn't cover secondary CPU bring-up. An alternative
+> > may be to enable the event stream in .cpu_enable() for this erratum. At
+> > a quick look, we don't have any locks on this path before the
+> > secondaries reach it. For the primary CPU, we don't care anyway since
+> > there's no contention to trigger the WFE. We also need to avoid clearing
+> > the event stream in arch_counter_set_user_access().
+> > 
+> > Anyway, not saying it is simpler/better, just wondering whether it has
+> > been considered as an alternative to NOPs.
+> 
+> Honestly, I don't really understand why SCR_EL3.TWE is not considered
+> here. The EL3 firmware could perfectly handle the traps and emulate a
+> non-blocking WFE.
 
-Sashiko has reviewed this patch and found no issues.
+I agree. Even better, if MONAKA supports FEAT_TWED, so the firmware can
+avoid trapping all blocking WFEs immediately (just set the trap delay
+longer than the event stream period; well, unclear what the Arm ARM
+means by TWED "cycles", presumably CPU cycles).
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222150821.2074=
-925-1-fary.ru@gmail.com?part=3D1
+Tomohiro, could you confirm that a WFE stuck because of this erratum
+would still trap to EL3 (including with a TWED delay)?
+
+-- 
+Catalin
