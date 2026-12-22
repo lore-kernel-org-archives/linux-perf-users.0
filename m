@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972129;
-	b=G6lbAwiAy74megmDz1qeWGTXMld8nproPEGdIINMxGIawLMMh/eE/oHDrqOC/AkRRZAQ
-	 E7c5W+D7KHGQtuThLQbqr7FpbPo03fXlvs4Yb/+DS54Xulbtv8xyFmhkhW8JIzvdg0r4Q
-	 k9YmEP0q8W37QCZsO24jaXLxRiwVBhKXqxNwid1qeMBwclKpN0Xmodu/zPC5JQUxegrcM
-	 TFCh2yDsJNucDtURimu02S7rRWjlvnnMCvxtIlT9fG3J7RyEZRRf1cpwtQW8912fma+tb
-	 UVJsec5DMMpC9oO8sYLhhWCpbRqPPDlcEhrUt5i3KxMOsVeDEpXRmbd86p8WiJ0Hedg==
+	t=1797972132;
+	b=enWR4OSrGn5SoSQG12frtd5AKn0JyxMLGU0Hij1pBrk3r+oc2XNk+xtPEEBNXSp2RLTZ
+	 Z4GjlC7xZmFikplH+WMkax28F6HJiGA3NAADPSKlyT57Yx/RJ3D2ZdzTfpZZuY4ySRaiZ
+	 NoLsyUkR7BzHxkVFVxbf6SNoNPioJy/DrwyM2BtOsgOyAo2frydz9K7fx1U0WRXsF3JV2
+	 h2j6OgbErShxQYsv20i/A7jBTU1ieMPBICWcj+YDwmVK5lqH4HmJPGR00AbX//t4+8J7C
+	 uGdhO8YHfLMMOAbqWY4RydpBVq2X+KLYlwmw1VGZok3aR9MFKpgaQHppm7l/U/C0/sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972132;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=aDaQMRCKxP4WsAVprhp6W5MMwL6uXfNUciLrLv54hUw=;
-	b=a13zo9ZdYF7szX8T6ua9+bjPEvh4QkU46u82PmFoPuFS42Kzp6WChKCSrrjczrd0gO+1
-	 eVUVw5GPe6dYTdsaNy7+pjfUgz+tuUi9lrO5MIirFlmNWM5S9efCiOuYqQIaJPqPSlJbT
-	 3/GCtcUFfu5ubq1a4OzFlvbxj+ztzFIj9ogOunZCmWehLPXVqGPqi5KEgQ0ji1m1Puoui
-	 s0TugQOWg4EWusaLQkUk00pXGU+InY+wYWWMN+8qbdd8gv7WMmarSZKIeDL3ER70ff1MY
-	 LlDMbcxlzFZ+JIZ0+cZfMf4NjmzK/Ud6C9ZVd6Mcspk/zkABVuAG2yH4WhTDABNzTbw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=sz+sQQgo5yOpP/Ka/S7Yq0yayFVl1JlPcvhqxlph+Lo=;
+	b=gJCfowWewS5yAlE22gEx5YCDFqojSZ7QalPcn9ykh23kYdwAL1vvkqx7ZcNbqnlADNjt
+	 VbUqSsxhB6jJC89S7w9up+UvovQgrCQIOuMhizxjFszlzQzvUg9LnbE1LbNslOdms2YD0
+	 s0Eqt5L85Dedn/8yD5akjvzSMQBAWIJohDrDyBSahC7oOd6MKMdbSFEly8uuWkKPHg2by
+	 jVx0dmDYJi9Tf94/EWFacHmX42wbhW9gkHzNcmrJEWV/lAeMONy+8BMyCUYsnR8N6xQfF
+	 T1Md0XuXQgFH6E9LjwsNFOTrgm5df+URcogUHjxL0kJWc6/dCIZq3wWJTMfZDNJqRYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mRBMhMPT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iryXSsXZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5451606A31A;
-	Tue, 22 Dec 2026 20:42:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B517A606A33F;
+	Tue, 22 Dec 2026 20:42:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mRBMhMPT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61FF51F000D9;
-	Tue, 22 Dec 2026 20:42:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iryXSsXZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73B111F000E4;
+	Tue, 22 Dec 2026 20:42:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797972129;
-	bh=aDaQMRCKxP4WsAVprhp6W5MMwL6uXfNUciLrLv54hUw=;
-	h=From:To:Cc:Subject:Date;
-	b=mRBMhMPTJC0V/x704NcvFn5hdQLJxRPE0rlGOe343WWYSxgm41c5pjUdHYvkwkwyx
-	 7oi/8uSeM1xCqo/KrkBpb5oJ2e/6E/NtVFygwPMT1pY6gv+E3MSYFOglN4hfyGwp/o
-	 V0Z9nCjgV9Ggv73SbFOIADi2LEsjm2v+UHaWL249u9yWXuKSAP+UjqfMSsyB+6qyuW
-	 Yx4t92typBMG2upjxECOB1Nj8xCwQKIMltmNKPu7TkIivSV73Os3nl/Utf3ofz9VxB
-	 27cbKO1NHodg/tCiA3gkQjLuT6HLIJGSmNgpsG7j5FFXWuHeG5wle6TbiN4a+W4XcU
-	 BMZnsWWdEAGEw==
+	s=k20260515; t=1797972132;
+	bh=sz+sQQgo5yOpP/Ka/S7Yq0yayFVl1JlPcvhqxlph+Lo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=iryXSsXZuMkzQQCX9oWFcXSDT3R0VhY2yBtMcf47VEGREpaIDXQnSnNKPd9322J/U
+	 7UCIbZPvBOTThyWojahfu32Qq0eGme5bQK/S4ejJdTiaS3GZj8TqHGyMnmnhxkzt9j
+	 UO1ckV38lmhsd4w72tcafmNojJNme/JihYReONPC1KHimgIMbn7Tf/XV4bBlvvEQKV
+	 mkRST8V2/WZBapSr2Qim3e8tEkudqxzfw2jHE1lWFT1Me/QMwlaR99Jp3l/frvpsG3
+	 FbkUZVZMtlNYNPLCAqCrmOrRK0OBrbg0U/oGgwByG8D/WeRXDLaoCCG7tO1SZQyEw9
+	 AYNFxxuljFWEw==
 From: Andrii Nakryiko <andrii@kernel.org>
 To: bpf@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
@@ -55,10 +55,12 @@ Cc: catalin.marinas@arm.com,
 	linux-kernel@vger.kernel.org,
 	leo.yan@arm.com,
 	Andrii Nakryiko <andrii@kernel.org>
-Subject: [PATCH bpf-next v5 0/4] Fix duplicate caller frame in arm64 stack traces
-Date: Tue, 22 Dec 2026 12:42:02 -0800
-Message-ID: <20261222204206.847953-1-andrii@kernel.org>
+Subject: [PATCH bpf-next v5 1/4] perf: Make perf_fetch_caller_regs() __always_inline
+Date: Tue, 22 Dec 2026 12:42:03 -0800
+Message-ID: <20261222204206.847953-2-andrii@kernel.org>
 X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261222204206.847953-1-andrii@kernel.org>
+References: <20261222204206.847953-1-andrii@kernel.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -70,65 +72,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On arm64 the caller is reported twice when the kernel builds a callchain for
-the current task from regs filled by perf_fetch_caller_regs(), instead of regs
-saved by a real exception. There was a similar problem on x86-64, but it was
-since fixed. Now it's time for arm64.
+perf_fetch_caller_regs() passes CALLER_ADDR0 to
+perf_arch_fetch_caller_regs(), which architectures implement as macros
+that also take the frame or stack pointer in place, e.g., with
+__builtin_frame_address(0) or current_stack_pointer. All of these are
+meant to describe the function calling perf_fetch_caller_regs(), so
+they have to be evaluated in it. If the compiler outlined
+perf_fetch_caller_regs(), they would be taken one frame deeper, in
+perf_fetch_caller_regs() itself.
 
-Patch 1 makes perf_fetch_caller_regs() __always_inline, patch 2 has the fix,
-patches 3-4 add BPF selftests for this.
+Make perf_fetch_caller_regs() __always_inline, so this doesn't depend
+on the compiler's inlining decisions. GCC and clang already inline it,
+so this is not expected to change generated code.
 
-I'm targeting bpf-next because of BPF selftests and to have BPF CI test
-everything. Patches 1-2 don't have to go through bpf-next, but they are simple
-enough, so if perf and arm64 folks are ok with that, please ack and then we'll
-land everything in one go into bpf-next.
+Suggested-by: Mark Rutland <mark.rutland@arm.com>
+Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
+---
+ include/linux/perf_event.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-v4->v5:
-  - as suggested [0], drop the perf_callchain_kernel() dedupe and go back to
-    v1's __builtin_frame_address(1) in perf_arch_fetch_caller_regs();
-  - new patch 1 makes perf_fetch_caller_regs() __always_inline, as
-    suggested [1];
-
-  [0] https://lore.kernel.org/bpf/ayOyoVZ84G3a5rp-@J2N7QTR9R3.cambridge.arm.com/
-  [1] https://lore.kernel.org/bpf/ayO9Omtev599-DMo@J2N7QTR9R3.cambridge.arm.com/
-
-v3->v4:
-  - v3 marked these regs with PSR_MODE_EL1t and skipped regs->pc in
-    kunwind_stack_walk(), but PSR_MODE_EL1t has architectural significance
-    and can't be used as a marker; as suggested [0], filter out the
-    duplicate in perf_callchain_kernel() instead, by dropping the second
-    entry reported by the unwinder if it is the same as regs->pc;
-
-  [0] https://lore.kernel.org/bpf/ax7K9P47YsNEPQaO@willie-the-truck/
-
-v2->v3:
-  - skip the duplicate leaf for PSR_MODE_EL1t regs in kunwind_stack_walk()
-    by stepping to the frame record at x29, instead of dropping it in
-    perf_callchain_kernel(); perf_callchain.c is not changed anymore (Alexei);
-
-v1->v2:
-  - keep __builtin_frame_address(0) in perf_arch_fetch_caller_regs(), mark
-    these regs with PSR_MODE_EL1t instead, and have perf_callchain_kernel()
-    skip the duplicate leaf regs->pc for them, like x86 does with
-    perf_hw_regs() (Will);
-
-v4: https://lore.kernel.org/bpf/20261214202049.2647021-1-andrii@kernel.org/
-v3: https://lore.kernel.org/bpf/20261201230247.73877-1-andrii@kernel.org/
-v2: https://lore.kernel.org/bpf/20261119000112.2377949-1-andrii@kernel.org/
-v1: https://lore.kernel.org/bpf/20261114001846.873499-1-andrii@kernel.org/
-
-Andrii Nakryiko (4):
-  perf: Make perf_fetch_caller_regs() __always_inline
-  arm64: perf: Don't report the caller twice in caller-regs callchains
-  selftests/bpf: Add stacktrace_ips test for tracepoint
-  selftests/bpf: Run stacktrace_ips raw_tp, tp and fentry tests on arm64
-
- arch/arm64/include/asm/perf_event.h           |  2 +-
- include/linux/perf_event.h                    |  2 +-
- .../selftests/bpf/prog_tests/stacktrace_ips.c | 67 ++++++++++++++++++-
- .../selftests/bpf/progs/stacktrace_ips.c      | 18 ++++-
- 4 files changed, 82 insertions(+), 7 deletions(-)
-
+diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
+index e1e11500df09..ddd3ad5b265d 100644
+--- a/include/linux/perf_event.h
++++ b/include/linux/perf_event.h
+@@ -1598,7 +1598,7 @@ static inline void perf_arch_fetch_caller_regs(struct pt_regs *regs, unsigned lo
+  * NOTE: assumes @regs is otherwise already 0 filled; this is important for
+  * things like PERF_SAMPLE_REGS_INTR.
+  */
+-static inline void perf_fetch_caller_regs(struct pt_regs *regs)
++static __always_inline void perf_fetch_caller_regs(struct pt_regs *regs)
+ {
+ 	perf_arch_fetch_caller_regs(regs, CALLER_ADDR0);
+ }
 -- 
 2.53.1-Meta
 
