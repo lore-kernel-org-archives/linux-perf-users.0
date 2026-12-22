@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797962597;
-	b=U5ElmdtzFVKBt2paLFyIRXnWjGZ3VYcIaH51zq9qBA+p+8/AEdmbsoc0Ae2933vMLk+3
-	 TdwiRHV3O0YTd92sPATDnNYdjHq0ZV9zoxjTNYBeNNkiLAzTDAecW/E+f96+NsFk4/SAF
-	 0cdrbnl5jHiFcQ29Wx+QfEHzSP0HPFbUsmVYnV4SPqMrw2lXmMDSylZ92YAVRM54oKDOI
-	 D2M4JmLnGAxssXN2MSeYHYDcSQ3vt123+LT4FxWsYFBKEFR2Er/ibo9UmyZAadcd5W8C4
-	 32DMya/ILti+Kp77eA8RoSfSTg5EMKGwHEIdVQeMqfZln0h6u2xCV6MkWBVoGmykvpw==
+	t=1797962605;
+	b=f18WIWMg/sDDNP6kz/anyymOqr5WVtLTEHDu/7IRRBr2aMIXZky4iwYHVK2OCmBqVJS7
+	 mtDvjmhPx0a81gXJNemqD6VWA76RqQ5OvSz/UgF2Lri2Dl+va+fuv66GXjm9MpahCF5DF
+	 lSBHpfW/TcBHfkcjhdOZf5C+2p6A40sgsdBsLZeRfRr9+1FScJ7OGR7DfQAM8naF3ibyQ
+	 SnMwUw1vB2c4II+f5lG2n0xLhyms+PpNRiPg/Gf8srSO17P0nDYu5e4eMdCVst+Iht+nw
+	 rKHkJTvxG4uMtS0swVtID3RGCc9jN6BEweOxB707fkwEkiNCs/VaWs/D92OOe/JdGWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797962597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797962605;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 X-Mailer:Content-Transfer-Encoding;
-	bh=NfdtaF6su67my56wUK3AzHlyXbs8zSDFIeLs02+2eSw=;
-	b=EExIc2UOtbGfPNyOFoaZdbtatjfGqIHYitOJRqf3x+pmOQsu9+KQalGQAfKABJj5nDPU
-	 TRBGV6azrBREWd5FjTstcEEKKN7qvmSA9tBxmvSvbjXOBNy3Hq/OJ8YaqQS6vPd9Qj4ss
-	 3CUOf2F4kMGx+G47Npt3y5MgbtomMAvKUlG/KIgjXxRhD/77M/1bLMdsUjvUSSjYKQ7k5
-	 FbT2Y8z5H1Gqw60adbF97yUhdTZTX4MUsiFHqWEI6nBLl+drBDdIZrY345h9gli8gNaGz
-	 BhM6USgQOuEyeL7PWA9I4ERLWoLy4miVhGLixBGpYNgpiDsJzvbApjrbmYrO0SedoOA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:X-Mailer:Content-Transfer-Encoding;
+	bh=UUGYaNbRgp9dQ9YVzf/YzlYKcdABLmTb1mCjs7NXHss=;
+	b=jioEUz0aylwqodcbZmGSjIiEWsrSNkhqlhfiwXyOFjCl5khXFTt4t3al3ZqIIg2ztlAt
+	 9/MdKfY6JYgqIrMpWPrrnwq5mEhgTt1BU19DmZO50Ze9Lc26IG0rpJr9kWWmFzHb8MvFK
+	 /pWw79iMsSx8lET4uBTOmZUlFmUFlKuTSyDBTiBCUmtVJ+sqYo/KAjroRrmPXFF35NPem
+	 xiJyjmSClyilEu8qw7lfO0W5Waw6MMVUubiqLsND7OCI8rl2URGQGcA38JXDXE2WOG/sj
+	 mDt5oinhTp10gkvUwKbtZjowWlCN7iAQc1hAOHUn6cGICuGbHjV1fvo9Sxlq8R/aoWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cEg8KzJm;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lj15FMSS;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC724606A31A
-	for <linux-perf-users@vger.kernel.org>; Tue, 22 Dec 2026 18:03:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC724606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 620A8606A33F
+	for <linux-perf-users@vger.kernel.org>; Tue, 22 Dec 2026 18:03:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 620A8606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cEg8KzJm
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38431138772so1284950eec.1
-        for <linux-perf-users@vger.kernel.org>; Tue, 22 Dec 2026 10:03:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lj15FMSS
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38a456f1491so2586830eec.1
+        for <linux-perf-users@vger.kernel.org>; Tue, 22 Dec 2026 10:03:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797962596; x=1798567396; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NfdtaF6su67my56wUK3AzHlyXbs8zSDFIeLs02+2eSw=;
-        b=cEg8KzJmK4rn0S/j89ySaNb5LaX9di1AiD00EQ0NJQ/qhOb+v/3SB+yC2iHeEOUZBJ
-         VKLyg7VRemWKx4MeLfiM7QQqoFuxbrx/eO/dfoLvYpkicMlP/dadwTpFG/jxjDRclCIi
-         K3D6kWrHPPjmiXoNLAMH6UltuKF+xPKR6qvspzY0MVMRPrfLi6zlQFSV+WRb38FsFMl8
-         Sr70BbEhjFR2CTVIY70xnioQeoitZBr8M7NoUN21jVwSTasL/Txk6csf6eShgrIZQAby
-         yd2ZJVunEomWTwiteHvXx7MbkgJA7fzzCjLS2w5vpclIiD+PJLPX3Cnuv/TLPrtyzO7F
-         bt3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797962596; x=1798567396;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797962604; x=1798567404; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=NfdtaF6su67my56wUK3AzHlyXbs8zSDFIeLs02+2eSw=;
-        b=uTMP/AqBjQOmjSnapRfuIJ4G/HaP1q4hBzEwuUaZXS0wb/9REPiYymeMLDLCrzKE8J
-         kjeZTSf8ekrpQASDhuXZUaGlwMEKUMnaJrEBXFOYmXMFKbeSPulyyfdI2ISzXUQv/cWO
-         vLe6OOrRNRUDj/U7+bTbqOlNu7YvetYpE7mhdc7ka+PLeqzmMcDcAefX/OJv84Dv+xVt
-         804IOHptiClszUtw5R4a14/Gc5IhhAmAKgE8Y+35uuDMpOBFGGQzYSzO8Pei/RaxoIxY
-         ZhGx+aWsq0hzR9pzdME6s1XiN/SCxnKf0y5IzLcq4RqtlxJanuTBatyxn9LnIHI2BmF+
-         J7Hg==
-X-Forwarded-Encrypted: i=1; AL+hErHmJqeSKF3iRx63QpN4DgpdVi6F8hDNtnAgyqExtodKBxh+EQuFNYUa7qER2GW2lJBsfrHAyHQAyC2YUnR/OlRD@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6kUQj/d4Htx6euC8KxYvkC/Uvy3/qu1w7KQXzfNQyRy6oDVxh
-	eMxJRMdwMROEPOLfDA+Aqs2dF94WyW38hW7gkTucK474Ix/Tlny7RyVX
-X-Gm-Gg: AZFdTZdosJjQn+uh011g8Ppb0Q9Y4IiH4i2I64NZeBp52FihNElNzuaxVkjhrerFE8o
-	UwPeoJJUEuNIty25jyznlfzHJtLe5zLeT2XeK6briedLklfjBHWqDdeZdPQmQVMWr472n9LpT33
-	bvTw092HtcgVAxm97fTh0wm/T8uwefuELDIF37IJqd04uKkfh+DJwKDba9Kjil40ywYk2F8Wa1v
-	+j95T+7yx/xBHeximykOL8WlQu9/Shy+cIzc9JWKOPw/mpnAWE3VJ16kMl7Qd/OygfzUs/x5r3S
-	TMdmmm4Tek2wiIs03Ml7E1A4MxuSW0kNHz9/lpRozMX3Ev3yaKGIwbv3cWhpPSBulCZKYgK+np2
-	4Ep/MH0kWP8w72MBVSQk28NUIkNwsZ7RvfS8naLMklhVBFWx27J4JG7vreNkAgbNy/TKDTWhpka
-	BqDUzytqyDPZkPqtrrVrbaNQsERaLVUucyfQdTyA6y/b5ASaa9A3cRqdwMWqBtJYzA6HvvTBP1x
-	kKIyIjqzyuEPnrF+KUg+Sp7DwwtDRL73/su1qMa5pNRukRQLeF5pbDIZ7sArm0Hwll5O3eiw9pA
-	1mgukwDyz6DCdgXgA6buwxktT3eF+spSlbky82F7F8M0+niGOm9kaLKbw6QJFo/3AL2jiRE4ZQZ
-	kyOa+8sR+
-X-Received: by 2002:a05:7300:a986:b0:38a:7bcb:a896 with SMTP id 5a478bee46e88-38b278d16famr3570394eec.16.1797962595627;
-        Tue, 22 Dec 2026 10:03:15 -0800 (PST)
+        bh=UUGYaNbRgp9dQ9YVzf/YzlYKcdABLmTb1mCjs7NXHss=;
+        b=lj15FMSSXN5d8Csvy5Kn6pdh2z9LsBxe0IClhvoeY55HPTmomIRTGZWYGKW9xTxJz2
+         NoH77YEopj6BAaBjCyeQOIQOAANS2q2R/l7/hf+PzhoYCMV0+fI8ITaPAxKk9L5gMjM4
+         HoPxoCvwL7v76e+rB3MxKnpFcfuqpQoaviWFn8LSx8EDMaMwWqiPrccSsazTcVAB1+QE
+         gSuaGAN+od+1vYFto13qV4SDBvKMKfnsaMM+cWdEJKsldPiOFJ+TYmkqtZ9aYQZv12Yw
+         RSg0Dd0NLyfvkWW5NeKACQiksFrURKNB4wtfkt3uEehzf2/HE/6/pLVoLFd/9NwSKZ2n
+         iMLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797962604; x=1798567404;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UUGYaNbRgp9dQ9YVzf/YzlYKcdABLmTb1mCjs7NXHss=;
+        b=XdGhw3y4x7dNqCDDxrz4zldF6vSkeDmeGwwCbOP/BY6EfIg657jGgeOOr6+3sFY8np
+         jNaqixUjE4pXe0/jpefY+sA1uesiy4GVtPl2YYmgetcOIkgDuzXbv1mlSJuzOUNM2wjt
+         DLK/GhnAC8EP5PQ251lcUO4lBJpvhhX0ar8gdFRT4rzQWIylmyqhsPRQKw0VAyVObERa
+         LLbCiIcQm2gkp5MA7bup38pC2nPEkGWDrl0/FFH5FX65Q0hWaZR1LHNGWA08eFlPD5o5
+         2CUiSjaWM/iP0JoiHwBuneNW2Rd16y4dtbaEC7+S56/FS/uljKl9YoZ2BWAzAKPUnfC8
+         6n1Q==
+X-Forwarded-Encrypted: i=1; AL+hErFi1f7VC+9Ng1Z0NB9RRQcSBFJRf3azUpdY5PlekXj3fxtJRzBEsxlEmKyKyCP+gdFXsp/RPcmqzW4+RiN1/Net@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0qZqGsuCWvDhBB+9ayhLkHxL/Kvm82XXq9JsxbnnSKXjY7aNH
+	twfPIpuGjBT4K6COUO8cUHuqZ5sSJVCXX6YB3uApdWZvX8fJwjTfBdCt
+X-Gm-Gg: AZFdTZdR/HQMi0QGzkpA60Z7f88DqLnHIedG/wWYbBwu07V1LafbaC2S77FBHVR+W+l
+	q/8/mqmCc/ErkfV6JlYuv3OJ50EsSPhdPq/v/MmmIqNcLEYIQ++tSUG19GXUpP75jGxVDkT5srd
+	M7GpQXtvwY0Wn3Zhx+oT3aHZ/O/kyAXTaMaYdeeoY5FuJRjICXiuH4X8UW00gq/R2xdnc7qKZNs
+	JPspc55P3am+sf1CYVisbfovqNFgXWLsUpcL/bHDWdoij8AbnO6CZTXHEb9gh4enF3rdLpo+ayC
+	VHeCJHdPabztpq7gtVzDmabFBUIxB/1UNGJNtHPsGT83eO7QuxVmqz3i4goMIJR5WgVJmQEq2OP
+	Vi/cAXe3BpKhhxcEtNHv/25IM+1IsfaHc5nvExCjWFkhteiOvyj5/J80ypGCKkNnJw/jBj6g9+u
+	GpD4nr0tA5eLWmpS5EzazoGrohgL8h0imNTiy+NlfdY/f8s+kyRt/KS//OmTxezJYQfn5AwbFi0
+	YtizxZm84AxMpWaJLXVerx0ujtFQyBUR4XYk9xXCnPUcG/OpNK149G7s/o5ynQfutoUL26xgSgq
+	cV+vKogblzMrYujPavm4VZC/5toG/q90515NRpUmtFBhMQyGeEaR+c2YxFHG5jr7c8xpf1aumep
+	N/JYKaESb
+X-Received: by 2002:a05:693c:2202:20b0:38c:ff4f:45a7 with SMTP id 5a478bee46e88-38cff4f46f4mr2022980eec.1.1797962604294;
+        Tue, 22 Dec 2026 10:03:24 -0800 (PST)
 Received: from BeagleBone.. ([2405:201:26:d876:6e30:2aff:fe07:e443])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a300527sm37889315eec.6.2026.12.22.10.03.10
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a300527sm37890149eec.6.2026.12.22.10.03.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 10:03:15 -0800 (PST)
+        Tue, 22 Dec 2026 10:03:23 -0800 (PST)
 From: "Dhruva Gole" <goledhruva@gmail.com>
 To: peterz@infradead.org,
 	mingo@redhat.com,
@@ -94,10 +95,12 @@ Cc: thepacketgeek@gmail.com,
 	goledhruva@gmail.com,
 	linux-kernel@vger.kernel.org,
 	linux-perf-users@vger.kernel.org
-Subject: [PATCH v4 0/6] perf unwind: Skip symbol lookup for map-only callers
-Date: Tue, 22 Dec 2026 18:03:07 +0000
-Message-ID: <0c816fbe-c29a-4874-a097-a1bb242e4836@gmail.com>
+Subject: [PATCH v4 1/6] perf dso: Look for debug info in perf's build-id cache
+Date: Tue, 22 Dec 2026 18:03:16 +0000
+Message-ID: <3931478d-42a4-4bed-b576-f535893b0a22@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <0c816fbe-c29a-4874-a097-a1bb242e4836@gmail.com>
+References: <0c816fbe-c29a-4874-a097-a1bb242e4836@gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -111,98 +114,45 @@ Content-Type: text/plain; charset=UTF-8
 X-Mailer: Plainpost/1.0
 Content-Transfer-Encoding: 8bit
 
-Abstract
-********
+Loading symbols also searches perf's build-id cache. A separate debug
+file or a cached copy of the binary can be the only source of unwind
+information for a DSO.
 
-Skip symbol lookup when perf only needs to know which binaries are
-on the stack, without losing libdw's separate debug-file lookup.
+When a caller only needs to identify the DSOs in a callchain, libdw
+will unwind without loading symbols. Its debug info search needs to
+consider both cached files to preserve that coverage.
 
-Summary
-*******
+Signed-off-by: Dhruva Gole <goledhruva@gmail.com>
+---
+ tools/perf/util/dso.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Since v6.17, build-id marking at the end of perf record walks sampled
-callchains. On arm64, even frame-pointer callchains use a short DWARF
-unwind to recover the leaf function's caller. Matthew Wood reported
-that demangling a C++ symbol in this path left perf record unable to
-finish writing perf.data after the workload exited.
-
-V3 reused part of the symbol loader because skipping symbol lookup
-also meant losing two things the loader found: separate debug files
-and build-ids. Following Namhyung's review [0], v4 uses perf's existing
-debug-info search for libdw instead.
-
-That search was not yet a drop-in replacement. It missed perf's
-build-id cache, and adding the cache paths did not help if the
-one-time search ran before the build-id was known. Even when it found
-a file, it could pick a stale one or overlook a usable file with
-only .debug_frame. Patches 1–4 close those gaps without letting
-unwind-only files hide full debug info from annotate or probe.
-
-Patch 5 lets libdw find separate debug files without loading
-symbols and prevents that lookup from hanging on a named pipe.
-Patch 6 can then skip symbol lookup when only mappings are needed.
-
-Limitations
-***********
-
-The opt-in libunwind backend keeps its .gnu_debuglink fallback. With
-symbols disabled, it can miss callers when unwind tables are only in
-a separate file found by build-id.
-
-Changelog
-*********
-
-Changes since v3:
-- Following Namhyung's review [0], replace dso__load_symsrc() with
-  dso__find_dbginfo_type() for libdw.
-- Patches 1-5 let libdw find separate unwind tables when patch 6
-  skips symbols. Without those tables, unwinding can stop at a
-  library and build-id marking can miss binaries higher up the stack.
-- Keep Matthew's optional symbol lookup in patch 6.
-- Link:
-https://lore.kernel.org/r/20261030193237.1440673-1-thepacketgeek@gmail.com
-
-
-Changes since v2:
-- V3 reused the symbol loader's file search, kept the build-id reader
-  in perf inject and added a comparison of unwinds with and without
-  symbols.
-- Link:
-https://lore.kernel.org/r/20261017000158.1178269-1-thepacketgeek@gmail.com
-
-Changes since v1:
-- V2 reworked the approach based on review feedback.
-- Link:
-https://lore.kernel.org/r/20261014151326.4142140-1-thepacketgeek@gmail.com
-
-[0] https://lore.kernel.org/r/au18AJ94dUsE5PaQ@google.com
-
-Dhruva Gole (5):
-  perf dso: Look for debug info in perf's build-id cache
-  perf dso: Read a missing build-id before looking for debug info
-  perf dso: Check the build-id of debug info candidates
-  perf dso: Fall back to a debug file that only has .debug_frame
-  perf unwind: Find separate debug info without loading symbols
-
-Matthew Wood (1):
-  perf unwind: Don't look up symbols when the caller doesn't want them
-
- tools/perf/builtin-inject.c                   |  31 +----
- tools/perf/tests/dwarf-unwind.c               |  51 +++++++-
- .../util/arm64-frame-pointer-unwind-support.c |   4 +-
- tools/perf/util/debuginfo.c                   |  13 +-
- tools/perf/util/dso.c                         | 120 ++++++++++++++++--
- tools/perf/util/dso.h                         |  24 ++++
- tools/perf/util/machine.c                     |   7 +-
- tools/perf/util/unwind-libdw.c                |  44 +++++--
- tools/perf/util/unwind-libdw.h                |   1 +
- tools/perf/util/unwind-libunwind.c            |  15 ++-
- tools/perf/util/unwind.c                      |   7 +-
- tools/perf/util/unwind.h                      |   8 +-
- 12 files changed, 253 insertions(+), 72 deletions(-)
-
-
-base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+index ce98613868e7..6ee3d88f5894 100644
+--- a/tools/perf/util/dso.c
++++ b/tools/perf/util/dso.c
+@@ -2221,11 +2221,13 @@ void dso__set_symsrc_filename(struct dso *dso, char *val)
+ void dso__find_dbginfo_type(struct dso *dso)
+ {
+ 	static const enum dso_binary_type dbginfo_types[] = {
++		DSO_BINARY_TYPE__BUILD_ID_CACHE_DEBUGINFO,
+ 		DSO_BINARY_TYPE__FEDORA_DEBUGINFO,
+ 		DSO_BINARY_TYPE__UBUNTU_DEBUGINFO,
+ 		DSO_BINARY_TYPE__MIXEDUP_UBUNTU_DEBUGINFO,
+ 		DSO_BINARY_TYPE__OPENEMBEDDED_DEBUGINFO,
+ 		DSO_BINARY_TYPE__BUILDID_DEBUGINFO,
++		DSO_BINARY_TYPE__BUILD_ID_CACHE,
+ 		DSO_BINARY_TYPE__SYSTEM_PATH_DSO,
+ 		DSO_BINARY_TYPE__DEBUGLINK,
+ 		DSO_BINARY_TYPE__NOT_FOUND,
+@@ -2254,7 +2256,6 @@ void dso__find_dbginfo_type(struct dso *dso)
+ 		}
+ 	}
+ 
+-	/* Otherwise check distro debug locations */
+ 	for (type = dbginfo_types; *type != DSO_BINARY_TYPE__NOT_FOUND; type++) {
+ 		path = dso__get_filename(dso, "", &decomp, *type);
+ 		if (path == NULL)
 -- 
 2.53.1-Meta
 
