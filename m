@@ -1,66 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.245.243.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972141;
-	b=SyA7lSuKGb1HNHijPPP/lEn8r1KwvlPMAnNfQGAvuzCv/RZJRpKieoaAYG8hG8h6karl
-	 6zYLAmAgaa/y+4WwqxeAEU8kfqUYOmRBQPTPlFwY8NYnK4xjl+ovCwqEt60LvlpDhQkQS
-	 jKeFAGHG995P3SlfX3YF7beJGUUzGgih90MJ6Thp0t4eD4PF8inELdHmvQIsU/Yoe5SCo
-	 P3WVlYBFm+DePf2PKJ3x+x4vqcTBKghNO60csqQQQVfxzkavL+SacWmMgpQKmwhXPu+nE
-	 GwmXSIa/hgYwBVzKATWRKgg+PE5IB4UI7MTJp3Xev8mbwtf+J8ksHnX/CnilN6LQ+aA==
+	t=1797972517;
+	b=ZDpki6kyu/qG6H9I1QVoi4BFw9kGvP4tR11tUAAdtSAO0Y3qEBvgvEffhZJqvU4eIyeA
+	 QAvvp8h9EntVAZIR20Yuun9Otfspci8d3LltAWElK2TAWTDRdgUu2h8A5tGaPSA9UxtTJ
+	 fFhd3/IoXUWw2yOHuXZHnlfcaF8xjVtqsRDg0VcU8816OBm8HMZynhpkYaoMbGvbMJzvb
+	 uRcGzS7EkM4NxknyL7EqLQFA5bCcEfCAfq0xoz+rW7VHZqmJMMnNmckX6CctNd/GyUIWE
+	 xadb8uhG3tauc0DntGLnIwual1xUA1vgDt7jEaxJDUz61QrLASEM67ajMuGdUL2cvDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972141;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=gtd5TZcpo5FIUISwgDGduByFtcG3juUnPVgLFK4FwAA=;
-	b=ObTrliqqvxZSC4ettvhQg5heDKWdfKDdztq+NnYuvcuRsoHtEAMqSnwQLmYGiQMcqneV
-	 QDegke80alKJqq4rblfB+l+wtJMbOrwiVjc/UwbXzblrwiHADT9GuQ+lmel0L7lT9gBlC
-	 nl8IxfJhQ3NdWB0aquL1Bw/MwQbcANADQb//8oochZIEF9TIVo3WbxfkuvT5YzcwZZMOB
-	 QuGBt3ZFe5HSQ9o+5de79xNPODhxSMq6pR4HHrr8jVO2YL4sDQuSa95+uia79NmIuzMat
-	 W0PYyJICIgQcFa8nV0FqyELpoSQxw1o4bKJPPskH1zcBPVNbf2KCip0nWe8m06VQMRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972517;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=d7mpBOiHxUm4kb9vprXquClWDdZSbOYxuwFgjDXXJIA=;
+	b=EEKJpAQe9lsU+Tng6f3yoE+FOb7YZnGQfc1Np/51Ja4XMN52zminrhORQwkZZw7dVPUn
+	 YvEYiA82u19ZV0mkVIwjEqTtc61Z3NYjOBOSyei5OokGU9FoQgoz2VmkjmTPPYmi3y5/B
+	 jWOpLLZawuO1Crk1c7OyN6ppfOjFazxwRJYjw6tZcFmVnVhbqMEqgZT1T6lN7aqIRXf2Q
+	 Rmr/RyNggHvv7Mx/3c6OXU+1fLCB4uiplpSgFyRiE/8qKg7+9oijgWtdgphpHpR/J2jpJ
+	 AOxPuYIwom0AEx7AH6siOTreQWxBdq3d2ZhhL+0gfYY7zOdDKFbg39NIqY9KoxrYMUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jIymuXr+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Ak1UweND;
+	arc=none smtp.remote-ip=44.245.243.92
+Received: from pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.245.243.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA2C1606A333;
-	Tue, 22 Dec 2026 20:42:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5FF9606A31A;
+	Tue, 22 Dec 2026 20:48:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5FF9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jIymuXr+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 973611F000E4;
-	Tue, 22 Dec 2026 20:42:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797972141;
-	bh=gtd5TZcpo5FIUISwgDGduByFtcG3juUnPVgLFK4FwAA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jIymuXr+pW791cWRmU6hZxnivpRVktbhIcHCf1+4GntICRvJzePcm1Yrta99hy/gY
-	 nLjsDX/SeDiSq5kBYtNO6/8w3lnF6bOED33my9taGGQbJJhxv8qTgThWlCMAmBNiIi
-	 v31Cibft8pzpyRlQswgOpWVOW7SX+L5GA8x7wBgK7qPpUaumn9zrtMs/IP1BEhv7yL
-	 qM3p/n9CJSOG8h2jDRGBMMeMIHtzilSzMB0vOyf9m07r5sognmUxlbxzMVZj16fEGG
-	 Dlhua5Flv++joWtAp4sjyTB1+Mx1V4PbMd17GZpkUES3GIVWgD34ABBAek5In8yADd
-	 FskZIS2K/3x+w==
-From: Andrii Nakryiko <andrii@kernel.org>
-To: bpf@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Cc: catalin.marinas@arm.com,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	linux-perf-users@vger.kernel.org,
-	peterz@infradead.org,
-	jolsa@kernel.orrg,
-	rostedt@goodmis.org,
-	mingo@redhat.com,
-	acme@kernel.org,
-	namhyung@kernel.org,
-	linux-kernel@vger.kernel.org,
-	leo.yan@arm.com,
-	Andrii Nakryiko <andrii@kernel.org>
-Subject: [PATCH bpf-next v5 4/4] selftests/bpf: Run stacktrace_ips raw_tp, tp and fentry tests on arm64
-Date: Tue, 22 Dec 2026 12:42:06 -0800
-Message-ID: <20261222204206.847953-5-andrii@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261222204206.847953-1-andrii@kernel.org>
-References: <20261222204206.847953-1-andrii@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Ak1UweND
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797972516; x=1829508516;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=d7mpBOiHxUm4kb9vprXquClWDdZSbOYxuwFgjDXXJIA=;
+  b=Ak1UweNDAf1OTw0vbaD2Mb4U3nHjXCcHXfMeFTKwJS2HUxAnHdNU3UPW
+   AR1ID4nLC3d8oWUCWl6I4bqaLtlATWGAIYd53/tfJmPxcuaiw0kfYqeps
+   0JFkRAhYYAt/ABBDaCfEWeK1VKP49sFdW2OH7KVaXqKebQV6whXHopkR3
+   wIKcOODkRUfylh52ArVhVNgHnDB3Ml4pTxXipP2jjL4f7h3eOPe3LS7v6
+   4i9WRoMiAsYDhussnHWzQxxZCyh5z/VRydQwV+GCFwPQAvErW70QBSRW8
+   nIqtPywDH0LJOPS8gVHEpSYPx5H4ic5NH5xrjJlno/hVtBgeC1Xi7Pn4u
+   w==;
+X-CSE-ConnectionGUID: MBPiPvHFR+aIzFGWBfQ+lQ==
+X-CSE-MsgGUID: /djjgIeNR3m2x7j5QmIylg==
+X-IronPort-AV: E=Sophos;i="6.29,121,1794873600"; 
+   d="scan'208";a="37239691"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 20:48:36 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:18337]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.11.172:2525] with esmtp (Farcaster)
+ id ee10545a-bc09-4a6f-8f3a-b699d91ac654; Tue, 22 Dec 2026 20:48:35 +0000 (UTC)
+X-Farcaster-Flow-ID: ee10545a-bc09-4a6f-8f3a-b699d91ac654
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA001.ant.amazon.com (10.250.64.218) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 22 Dec 2026 20:48:35 +0000
+Received: from u34cccd802f2d52.amazon.com (10.106.178.20) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 22 Dec 2026 20:48:33 +0000
+From: Haris Okanovic <harisokn@amazon.com>
+To: Robin Murphy <robin.murphy@arm.com>, Will Deacon <will@kernel.org>, "Mark
+ Rutland" <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, "Ingo
+ Molnar" <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+CC: Haris Okanovic <harisokn@amazon.com>, Alexander Shishkin
+	<alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, "Ian
+ Rogers" <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, "James
+ Clark" <james.clark@linaro.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-perf-users@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v4 0/3] perf: Manage single-CPU PMU affinity in perf core
+Date: Tue, 22 Dec 2026 14:48:20 -0600
+Message-ID: <20261222204820.602207-1-harisokn@amazon.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261209204223.2830795-1-harisokn@amazon.com>
+References: <20261209204223.2830795-1-harisokn@amazon.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -70,101 +90,15 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-The raw_tp, tp and fentry subtests check stacks unwound from
-perf_fetch_caller_regs() regs. Now that arm64 no longer reports the
-caller twice for such regs, run these subtests on arm64 as well, where
-kernel stacks are always unwound through frame records.
+Gentle ping on this series.  Any comments or suggestions?
 
-Leave the kprobe, kretprobe, kprobe_multi, kretprobe_multi and fexit
-subtests x86-only: on arm64, kprobes at function entry miss the probed
-function's caller, and fexit stacks have an extra entry for the traced
-function. The kretprobe subtests pass on arm64, but don't use
-perf_fetch_caller_regs() regs.
+Thanks,
 
-Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
----
- .../selftests/bpf/prog_tests/stacktrace_ips.c     | 15 +++++++++++----
- .../testing/selftests/bpf/progs/stacktrace_ips.c  |  5 +++--
- 2 files changed, 14 insertions(+), 6 deletions(-)
-
-diff --git a/tools/testing/selftests/bpf/prog_tests/stacktrace_ips.c b/tools/testing/selftests/bpf/prog_tests/stacktrace_ips.c
-index a03d4c10c469..aee46543f390 100644
---- a/tools/testing/selftests/bpf/prog_tests/stacktrace_ips.c
-+++ b/tools/testing/selftests/bpf/prog_tests/stacktrace_ips.c
-@@ -2,7 +2,7 @@
- #include <test_progs.h>
- #include "stacktrace_ips.skel.h"
- 
--#ifdef __x86_64__
-+#if defined(__x86_64__) || defined(__aarch64__)
- static int check_stacktrace_ips(int fd, __u32 key, int cnt, ...)
- {
- 	__u64 ips[PERF_MAX_STACK_DEPTH];
-@@ -47,6 +47,12 @@ static int check_stacktrace_ips(int fd, __u32 key, int cnt, ...)
- 	return err;
- }
- 
-+/* arm64 always unwinds kernel stacks through frame records */
-+static bool unwinder_ok(struct stacktrace_ips *skel)
-+{
-+	return skel->kconfig->CONFIG_UNWINDER_ORC || skel->kconfig->CONFIG_ARM64;
-+}
-+
- static void test_stacktrace_ips_kprobe_multi(bool retprobe)
- {
- 	LIBBPF_OPTS(bpf_kprobe_multi_opts, opts,
-@@ -106,7 +112,7 @@ static void test_stacktrace_ips_raw_tp(void)
- 	if (!ASSERT_OK_PTR(skel, "stacktrace_ips__open_and_load"))
- 		return;
- 
--	if (!skel->kconfig->CONFIG_UNWINDER_ORC) {
-+	if (!unwinder_ok(skel)) {
- 		test__skip();
- 		goto cleanup;
- 	}
-@@ -149,7 +155,7 @@ static void test_stacktrace_ips_tp(void)
- 	if (!ASSERT_OK_PTR(skel, "stacktrace_ips__open_and_load"))
- 		return;
- 
--	if (!skel->kconfig->CONFIG_UNWINDER_ORC) {
-+	if (!unwinder_ok(skel)) {
- 		test__skip();
- 		goto cleanup;
- 	}
-@@ -244,7 +250,8 @@ static void test_stacktrace_ips_trampoline(bool retprobe)
- 	if (!ASSERT_OK_PTR(skel, "stacktrace_ips__open_and_load"))
- 		return;
- 
--	if (!skel->kconfig->CONFIG_UNWINDER_ORC) {
-+	/* on arm64, fexit stacks also have a frame for the traced function */
-+	if ((retprobe && !skel->kconfig->CONFIG_UNWINDER_ORC) || !unwinder_ok(skel)) {
- 		test__skip();
- 		goto cleanup;
- 	}
-diff --git a/tools/testing/selftests/bpf/progs/stacktrace_ips.c b/tools/testing/selftests/bpf/progs/stacktrace_ips.c
-index df10ef3cb14d..11dfebd4ddb2 100644
---- a/tools/testing/selftests/bpf/progs/stacktrace_ips.c
-+++ b/tools/testing/selftests/bpf/progs/stacktrace_ips.c
-@@ -19,14 +19,15 @@ struct {
- } stackmap SEC(".maps");
- 
- extern bool CONFIG_UNWINDER_ORC __kconfig __weak;
-+extern bool CONFIG_ARM64 __kconfig __weak;
- 
- /*
-- * This function is here to have CONFIG_UNWINDER_ORC
-+ * This function is here to have CONFIG_UNWINDER_ORC and CONFIG_ARM64
-  * used and added to object BTF.
-  */
- int unused(void)
- {
--	return CONFIG_UNWINDER_ORC ? 0 : 1;
-+	return CONFIG_UNWINDER_ORC || CONFIG_ARM64 ? 0 : 1;
- }
- 
- __u32 stack_key;
 -- 
-2.53.1-Meta
-
+Haris Okanovic
+AWS Graviton
