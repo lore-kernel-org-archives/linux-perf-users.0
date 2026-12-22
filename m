@@ -1,84 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797938585;
-	b=unb2cI3rIAPzW4/C365yPVvza3ekgbf4wn/X68AzdyCYta5uKsGb99kFuiSwl9t+XC+S
-	 ZT7rjZfWTIxsdCHm/WwSmfrkBPrlRELJ7vR2pvWrlrKIZprCGnVW0TIxoyr2Nr7wz1poD
-	 k5Hzg11WSVoPaYwzcCKDo2tUZUA10zJBX4zIlqShhvfQQxTYQbsgfQ/Mm6BkrHUTEUeko
-	 S+yPGDlNNFMknLJqPQvDN8BGxe0DlgKR3RieC2LJDgWshNQlVqmpFctnbi8p5FKJyGGsm
-	 Kbl/iuJpfkX3JjuLDmlbrG/l917FR9n5U2eIlA2K7j3Y5VgXZN2Zh5Lz4FKnTozAx/Q==
+	t=1797939545;
+	b=h2BEJc7QEJfmq7ibItalOoh0pQH5DKs+CQeGSYqP1tuTP5RTxx39AJeKKqHBC43OBw11
+	 M5RIsFU694bC33tbW77ZZle1DVZNRj9K1KVbyJnDSGLKjdjy1nedNfQuDoMyMilZg4rot
+	 V56Dv2Mcx/ezYgRdxC7o+aLkOF+1/pfKs1H5qSJV0tq8sMHlqKicpnu9zvC/0kmat2yLD
+	 EzH+ZjIYDXngo1eWcZyfz/MsaD1WCds+fGLEIHPoHuR/QjpzAXOKx0hqfJGIZP0DbsefL
+	 QsILtxl/2csyiMDCNu61MDmLGbEBqoquwdJhre0XIIno/FKYMQt8ASAkMIidD1YXBPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797938585;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=pVeOCzvGyXvhqdFvfcdkX0f1u9KK1UvxidjuzJu8kvI=;
-	b=gdiRa+BjXgAJmnw6+vQLh3E8Gc7X1j9XTe0uQHpNCNPqqGbh9y1K7bqFAH8DY2RmrX3R
-	 4u0Y/88bIUyqiJfUgK9FDIWz4gghPwh5yoYH4ztaDaYCICQsKEutnCljUapUyq8zPaDF3
-	 oXKB5gDHcwjhMoDQT1PDSVl/m9LSD4M4e9ATv0TXser9rMuXgTnfMZbHGmdgA6yyPXBBR
-	 T9ws42/lf2mrQOJZkOxgy/eY7SpIuv/idujiVO4DUqmlBCAJU4YxUSxChsdTDhgtLDJ2V
-	 Vh30HMd4nwWPlDU65dWN2MED82tDmG9p4Q+orIIPUsBRbOTbEs5YRD62T78KtIgBDhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797939545;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=KmoYnqcrRZAVhUWElibRG4vHpUO5zklVA/U+EUBE1B4=;
+	b=u9ZVZGlRoLoD9ZDF4QEI/eYid56ohqgijG4xxjWddA35MDOmT+VZ6cQFL1J+4NnIYXYm
+	 a2l0C92i9/c7ok52BBQigpbAKUHR0jtwyLR1iaPqpSKrkaKULWyIk35a26m34xxPCG7oY
+	 UxCUn4BKqGmsjokhwpVZzx75GOld0oYXPHzzJ8S7PlCZmmq9wO+YQw2GRRjy7LgZ7bx18
+	 Xaa3Fu6x6KCnbg3JJc8zGRGAKGNpnQCSAUcKb63frz5ks7dY5cN0odOmeMW9LBhlsqw4N
+	 NFUHFLyWMJT9StwqbsKJv6cyRAFQ/i7RgoQ958xD6W8qa2W7L6lGiE7Id4PtGV0anjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fHt4C4wB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D761A606A31A;
-	Tue, 22 Dec 2026 11:23:05 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oPlCj0OO;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 10E49606A69B;
+	Tue, 22 Dec 2026 11:39:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10E49606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fHt4C4wB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF5081F000D9;
-	Tue, 22 Dec 2026 11:23:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797938585;
-	bh=pVeOCzvGyXvhqdFvfcdkX0f1u9KK1UvxidjuzJu8kvI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=fHt4C4wB8Rk3ltUdVncQLTrdIZb2m/Bn5wAykoP/5jVEzLrrpvJHBFHXZVFcotrmZ
-	 EDyrF+TvxcqrE8DGkiaUG2YaPp/VLLp17IZ+1M8N6mupJ7Fz92xe7ZQ3HhFJ/4z+09
-	 62UWc4b83Pk5ieuhtVTADF+iFp/hnzF2hINzyUqHDhO/DmWyGtd4T/0epiODb7KkrZ
-	 DSi6z566aeBmxD7bYLO+R8RU+RBfGBdJx8Xta5801ruJfE6wnBAwkfz9trs7tjCFcz
-	 vS5NmGO6/WpWNxKle9xsq938dm4brNgl5QDI7F1u2L6XBNjpc5AIChQKQ8HdsRNVEL
-	 kQnuxZArj1wUA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xfxxP-0000000EUo9-16qM;
-	Tue, 22 Dec 2026 11:23:03 +0000
-Date: Tue, 22 Dec 2026 11:22:54 +0000
-Message-ID: <8633rp4l0x.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To:  Tomohiro Misono <misono.tomohiro@fujitsu.com>, Catalin Marinas <catalin.marinas@arm.com>
-Cc:	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Radu Rendec <radu@rendec.net>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Vladimir Murzin <vladimir.murzin@arm.com>,
-	Kohei Enju <enju.kohei@fujitsu.com>,
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oPlCj0OO
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6EDE9152B;
+	Tue, 22 Dec 2026 03:38:57 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B074B3F85F;
+	Tue, 22 Dec 2026 03:38:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797939540; bh=j+LoB+tvAvqpUkRdw9dxcBHtjlURn1wE2nvXvETdnEc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=oPlCj0OOfE372uVhE7xRM1FgehGnTCWbs43gWqXAp8nTGovucgHyemuE/rZW42qmV
+	 sWE92vJV3pNHGKd/Qi9WKNJfqXna0wq06n0jRBG2Y1l/OKzks3++GzqmS5Yn0ZdrJk
+	 +VsyokzLw6EQESaVVOmVzZsm7GV+0q/CdgeV77bg=
+Date: Tue, 22 Dec 2026 11:38:57 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Puranjay Mohan <puranjay@kernel.org>
+Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Rob Herring <robh@kernel.org>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	James Clark <james.clark@linaro.org>,
+	Kunal Pathak <kupathak@meta.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	kvmarm@lists.linux.dev
-Subject: Re: [PATCH v4 5/5] arm64: Add workaround to replace WFE with NOP for FUJITSU-MONAKA Erratum E#030004
-In-Reply-To: <ayLlXOXFdRqzCBUG@arm.com>
-References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
-	<20261127-monaka-fix-for-upstream-v4-5-3395c415bbe4@fujitsu.com>
-	<ayLlXOXFdRqzCBUG@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] perf: arm_brbe: Freeze on PMU overflow only when
+ kernel branches are recorded
+Message-ID: <20261222113857.GU7232@e132581.arm.com>
+References: <20261221120756.2634760-1-puranjay@kernel.org>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -87,61 +65,29 @@ List-Subscribe: <mailto:linux-perf-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: misono.tomohiro@fujitsu.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, tglx@kernel.org, radu@rendec.net, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, vladimir.murzin@arm.com, enju.kohei@fujitsu.com, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, linux-perf-users@vger.kernel.org, kvmarm@lists.linux.dev
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221120756.2634760-1-puranjay@kernel.org>
 
-On Wed, 16 Dec 2026 19:24:12 +0000,
-Catalin Marinas <catalin.marinas@arm.com> wrote:
+On Mon, Dec 21, 2026 at 04:07:55AM -0800, Puranjay Mohan wrote:
+
+...
+
+> Set FZP only when the merged BRBCR value, which is shared by all events
+> on the CPU, enables EL1/EL2 recording. The driver already leaves
+> PMCR_EL0.FZO clear, so the counters keep counting after an overflow, and
+> with FZP clear BRBE keeps recording too. With FZP clear, BRBE is no
+> longer already paused when the interrupt handler calls brbe_disable(),
+> but the ISB in the PMCR write that follows it still orders the pause
+> before the records are read, so only the comment needs updating.
 > 
-> On Fri, Nov 27, 2026 at 02:36:34PM +0900, Tomohiro Misono wrote:
-> > This option adds a workaround for FUJITSU-MONAKA erratum E#030004.
-> > 
-> > On affected CPUs, if a wake-up event generated by clearing the
-> > global exclusive monitor or by a SEV instruction arrives in the
-> > same cycle as a WFE instruction commits, the CPU may fail to
-> > advance the program counter and re-execute the same WFE
-> > instruction. If no further wake-up event occurs, the CPU may
-> > remain waiting indefinitely (for example, in spinlock code).
-> > This may cause a system hang before the generic timer event stream
-> > is enabled. WFI, WFIT, and WFET instructions are not affected.
-> > 
-> > After the event stream is enabled (shortly after the secondary CPU
-> > bring-up), event stream could wake up affected cores.
-> > However, in order to prevent the condition during secondary CPU
-> > bring-up, the workaround replaces all WFE instructions in host kernel
-> > code with NOP using the boot alternative framework before the secondary
-> > CPU bring-up on the MONAKA CPU.
+> On a Neoverse V3AE system, with system-wide perf record -e br_retired:u
+> -j any,u --call-graph fp, llvm-profgen rejects 76% of the samples as
+> bogus traces with the freeze, and none without it.
 > 
-> Are there power implications with this change or you don't care for such
-> deployment? All waiters become busy polling.
-> 
-> The event stream is currently only enabled from a core_initcall(), after
-> smp_init(), so it doesn't cover secondary CPU bring-up. An alternative
-> may be to enable the event stream in .cpu_enable() for this erratum. At
-> a quick look, we don't have any locks on this path before the
-> secondaries reach it. For the primary CPU, we don't care anyway since
-> there's no contention to trigger the WFE. We also need to avoid clearing
-> the event stream in arch_counter_set_user_access().
-> 
-> Anyway, not saying it is simpler/better, just wondering whether it has
-> been considered as an alternative to NOPs.
+> Fixes: 58074a0fce66 ("perf: arm_pmuv3: Add support for the Branch Record Buffer Extension (BRBE)")
+> Suggested-by: Kunal Pathak <kupathak@meta.com>
+> Signed-off-by: Puranjay Mohan <puranjay@kernel.org>
 
-Honestly, I don't really understand why SCR_EL3.TWE is not considered
-here. The EL3 firmware could perfectly handle the traps and emulate a
-non-blocking WFE. Alternatively, a chicken bit that NOPs WFE would be
-even better (I don't know if this implementation has something like
-it, but it would really surprise me if it didn't...).
-
-But this should be hidden from the operating system, as the list of
-restrictions is both pretty long and non-enforceable.
-
-Thanks,
-
-	M.
-
--- 
-Without deviation from the norm, progress is not possible.
+Reviewed-by: Leo Yan <leo.yan@arm.com>
