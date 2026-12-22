@@ -1,62 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797939545;
-	b=h2BEJc7QEJfmq7ibItalOoh0pQH5DKs+CQeGSYqP1tuTP5RTxx39AJeKKqHBC43OBw11
-	 M5RIsFU694bC33tbW77ZZle1DVZNRj9K1KVbyJnDSGLKjdjy1nedNfQuDoMyMilZg4rot
-	 V56Dv2Mcx/ezYgRdxC7o+aLkOF+1/pfKs1H5qSJV0tq8sMHlqKicpnu9zvC/0kmat2yLD
-	 EzH+ZjIYDXngo1eWcZyfz/MsaD1WCds+fGLEIHPoHuR/QjpzAXOKx0hqfJGIZP0DbsefL
-	 QsILtxl/2csyiMDCNu61MDmLGbEBqoquwdJhre0XIIno/FKYMQt8ASAkMIidD1YXBPQ==
+	t=1797952538;
+	b=K4U38RKGbvqhXbMyGG2G+Qx7sCzjOsgyGtj0OEo70FBS/St3r4AQXOwiJ41DBSWxe9ON
+	 g/m6M+uMRLYjheW8o5QSlK5yW9a7FZhSJ9H8aquDcgN7l5ERtH5brM/dwI3GzqwVzEwSI
+	 gmvzJ5NG7sCyLB8bX/xgGlP6iXlyMWaX6ouEaJC17GxUVYKwXNzr4mvN9rMgkAzczloei
+	 ltVZEj1AObIcRWXFGFnkgov22QKiNXEvf0DR+xgcuu9j9kcMB7dWrmfdQOHn9NCcFGvpn
+	 mW/DAu7gFyL4wmuj7o/R+ih4Dj5JQX1GLpFznQWVv47SU+t1UDEvJB9yXAUXXTaOUwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797939545;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=KmoYnqcrRZAVhUWElibRG4vHpUO5zklVA/U+EUBE1B4=;
-	b=u9ZVZGlRoLoD9ZDF4QEI/eYid56ohqgijG4xxjWddA35MDOmT+VZ6cQFL1J+4NnIYXYm
-	 a2l0C92i9/c7ok52BBQigpbAKUHR0jtwyLR1iaPqpSKrkaKULWyIk35a26m34xxPCG7oY
-	 UxCUn4BKqGmsjokhwpVZzx75GOld0oYXPHzzJ8S7PlCZmmq9wO+YQw2GRRjy7LgZ7bx18
-	 Xaa3Fu6x6KCnbg3JJc8zGRGAKGNpnQCSAUcKb63frz5ks7dY5cN0odOmeMW9LBhlsqw4N
-	 NFUHFLyWMJT9StwqbsKJv6cyRAFQ/i7RgoQ958xD6W8qa2W7L6lGiE7Id4PtGV0anjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797952538;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GoTr+6yZhelk+x/CCU50KQxYI5OkEZ8GAH4esO3EVfU=;
+	b=SteGBCF49kKedDlIePnN5ANL8oBLOjjI3GPa7VRADvhP/ZdMs9W8QU7HBrXhPoXvQQIB
+	 Iy0DXhfokkIY1/1dgsFthrECkjzEDZ4MycwAfC4wUiSfUWcqjP50NE7W/17ZfcYOkVhum
+	 oB1q0uv0PZnm1H0l7RaRZUYFnJ4XnfPKV8z7WZGxfZ5I1sHHGppeKnm8IEqKvDa4pdped
+	 ElK37SmMW2/Hq3TZf0m6eTLDC7aVk8PptLvBvwuVpKGSKxp7Mhb9hNePLUGQfC20QO5wH
+	 eRUc7IDJr2iU0qa0JFVxOvqYI9TwmKHnvvn8xRwTgDM1+clcWghTEoDXrLeoIGrpDFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oPlCj0OO;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 10E49606A69B;
-	Tue, 22 Dec 2026 11:39:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10E49606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V5Dw7tzb;
+	arc=none smtp.remote-ip=209.85.208.177
+Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05F14606A33C
+	for <linux-perf-users@vger.kernel.org>; Tue, 22 Dec 2026 15:15:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05F14606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oPlCj0OO
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6EDE9152B;
-	Tue, 22 Dec 2026 03:38:57 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B074B3F85F;
-	Tue, 22 Dec 2026 03:38:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797939540; bh=j+LoB+tvAvqpUkRdw9dxcBHtjlURn1wE2nvXvETdnEc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=oPlCj0OOfE372uVhE7xRM1FgehGnTCWbs43gWqXAp8nTGovucgHyemuE/rZW42qmV
-	 sWE92vJV3pNHGKd/Qi9WKNJfqXna0wq06n0jRBG2Y1l/OKzks3++GzqmS5Yn0ZdrJk
-	 +VsyokzLw6EQESaVVOmVzZsm7GV+0q/CdgeV77bg=
-Date: Tue, 22 Dec 2026 11:38:57 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: Puranjay Mohan <puranjay@kernel.org>
-Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Rob Herring <robh@kernel.org>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	James Clark <james.clark@linaro.org>,
-	Kunal Pathak <kupathak@meta.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] perf: arm_brbe: Freeze on PMU overflow only when
- kernel branches are recorded
-Message-ID: <20261222113857.GU7232@e132581.arm.com>
-References: <20261221120756.2634760-1-puranjay@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V5Dw7tzb
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b02ef6d489so7985421fa.0
+        for <linux-perf-users@vger.kernel.org>; Tue, 22 Dec 2026 07:15:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797952529; x=1798557329; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GoTr+6yZhelk+x/CCU50KQxYI5OkEZ8GAH4esO3EVfU=;
+        b=V5Dw7tzbDP8Vw/dk6M1ZpoweiNPomxvMMj48RQa74t6VRbbjQIPRqA1Lyd86YrpcWx
+         ZHKGQQO00lL/JCOI7+FaxT16AMlGLPLgvISeaDtR2vswHHqC0fhusLFpWaP+peeAR2XK
+         6izgWq9BFDEZwXmLPsSGbLBNaly9deGiyDolQtRvMAoQDf41SwsVLV8WAXti9DTIA2zZ
+         8FuzT3iNjtc12rGoxUp7OseiIh4EdX/x+GDqxEAdYSOCqJ2qen6KwOxTFmuMhTbZlYdA
+         VVcRUlynO2eBtWziyuBpuKa6Bon1NrlPbJBuuAfJy2tQhkp/NStIp8BVe8PxvK6UzGS7
+         HVsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797952529; x=1798557329;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GoTr+6yZhelk+x/CCU50KQxYI5OkEZ8GAH4esO3EVfU=;
+        b=JZyb2FoFYy6vNjps6fjvVqp1l8Ll84vA3D1Wg02kabBgRvo0D8w+WsjscrL+0i58V6
+         43s35KwkLMpZlVL5bIZm4GQoSGdsBYboF5oECn6xYw3JUBWUtIFoBmC6f9LkAnw9ABVv
+         kumIzI8Kr6YvD0luG4TwKxfpRc8jUWrH5fQEqyKmeFDtAwT43B5WQlhiR97Q/c/+NFaV
+         Q4YKIH3VaQYR2nPt1FM4UZA1hlOaEJn5jLCdolkYfSp6Awx383mtCXA4oUP5O33XiXik
+         nfDBvlJN6I/OFpYR+9p0yy9WoQuM9GJvyhuCB/ZMovpfzhOgJNFr4yCyoahGn2ifVDle
+         95eg==
+X-Forwarded-Encrypted: i=1; AL+hErExhf2XtPuwvPawy1ONZ1xHfFJEz/wNyiFjoWLMZVcv7dLL+l1gQfalyfeDIhOYIN7BEcSgqu4apOeSY9iOUGDd@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzHKo6/dwzZqUtF4uSmaN4VnAEYx6jKVpn8SldEiU/RKJjJlGo
+	Yn2trsg/sRL9JdDxQQqNi+JBaxw0txZTNPGb06ZjdqNssQw6RY8FDVtR
+X-Gm-Gg: AZFdTZe7ufZjxgfPkl/5KfmErgwTyIdU15awPVzDzP26MYvaTXQvOoTkWI9SypLznFA
+	k7qWlCSCINqnqLMTB0Pwv7GMyl0W3zooYhzufIMXam+tN16p7Sjszbth12A6kR+fC5eUEgsIta0
+	B6UJkmWsl+o9cyczCz+91eyKYDwHBe6/4JjVD9COJwf4uPlcEwSQxoWUoKay8DZlWCqLc1V/AdH
+	DunJsgKuSGHpUKDYgMCfDrFlYpzGJhezUBYqqyW1YiPI+NJA73DJp2Wdyp7K5H/XYmk7kSfLS24
+	odu0EyvkC8EVRGmAh5jnc0R15PADhXg4FNTQG+FJ5qhoQ7myqJe80JyzeBdh7TT9YqfjtyjAMDP
+	szZLsRAsSlQtqMdtv5ES++/6P2qPReL4f7ZXQdap5JJd+Qwnvxx7lwCsHITB6ZNzf3YdaYs42e6
+	+ZrWz3xVnds+4jV79r+KZA1S42MXY82As3hI+1BxCz8We49fOskudBA+YjkHufpWCVB0QYFLpPv
+	szacsu+LaCN8DcSjE2oJ/MbC6oeGRAqdwTCmBQD57v72L4BydJRpGYv7CBL9KqJIlF7ge6Z2TOt
+	qZwejYkTdwIYdyL8Jeehiym+/fJuXEXL9VTCi6D3w+timJbpdqbs
+X-Received: by 2002:a05:651c:a336:b0:3b0:478e:468a with SMTP id 38308e7fff4ca-3c2518f62ddmr6424651fa.1.1797952528687;
+        Tue, 22 Dec 2026 07:15:28 -0800 (PST)
+Received: from dschervov-lin.yandex-team.ru ([2a02:6bf:8080:91d::1:16])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4b27bae5sm25285711fa.17.2026.12.22.07.15.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 07:15:28 -0800 (PST)
+From: Dmitrii Chervov <fary.ru@gmail.com>
+To: acme@kernel.org,
+	namhyung@kernel.org
+Cc: peterz@infradead.org,
+	mingo@redhat.com,
+	mark.rutland@arm.com,
+	alexander.shishkin@linux.intel.com,
+	jolsa@kernel.org,
+	irogers@google.com,
+	adrian.hunter@intel.com,
+	james.clark@linaro.org,
+	leo.yan@arm.com,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] perf build: Allow NO_LIBZSTD=1 with shared libelf
+Date: Tue, 22 Dec 2026 18:08:21 +0300
+Message-ID: <20261222150821.2074925-1-fary.ru@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -66,28 +104,47 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221120756.2634760-1-puranjay@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 21, 2026 at 04:07:55AM -0800, Puranjay Mohan wrote:
+When libelf.so depends on libzstd, disabling trace
+compression in perf record causes the build to fail:
 
-...
+  $ make -C tools/perf NO_LIBZSTD=1
+  Error: libzstd is required by libelf, please do not set NO_LIBZSTD
 
-> Set FZP only when the merged BRBCR value, which is shared by all events
-> on the CPU, enables EL1/EL2 recording. The driver already leaves
-> PMCR_EL0.FZO clear, so the counters keep counting after an overflow, and
-> with FZP clear BRBE keeps recording too. With FZP clear, BRBE is no
-> longer already paused when the interrupt handler calls brbe_disable(),
-> but the ISB in the PMCR write that follows it still orders the pause
-> before the records are read, so only the comment needs updating.
-> 
-> On a Neoverse V3AE system, with system-wide perf record -e br_retired:u
-> -j any,u --call-graph fp, llvm-profgen rejects 76% of the samples as
-> bogus traces with the freeze, and none without it.
-> 
-> Fixes: 58074a0fce66 ("perf: arm_pmuv3: Add support for the Branch Record Buffer Extension (BRBE)")
-> Suggested-by: Kunal Pathak <kupathak@meta.com>
-> Signed-off-by: Puranjay Mohan <puranjay@kernel.org>
+With shared libelf, the dynamic linker loads
+libzstd as a dependency, so NO_LIBZSTD=1 is not
+an obstacle for the perf build
 
-Reviewed-by: Leo Yan <leo.yan@arm.com>
+Keep the check for static build, where the linker
+needs libzstd to resolve references
+
+Fixes: 44b44ffd5dce ("perf build: Minor improvement for linking libzstd")
+Signed-off-by: Dmitrii Chervov <fary.ru@gmail.com>
+---
+My greeting to you upstream maintainers! This is my third kernel patch,
+and i am grateful for the reviews!
+
+ tools/perf/Makefile.config | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
+index 78423b0dcc73..7eaee02f0f9c 100644
+--- a/tools/perf/Makefile.config
++++ b/tools/perf/Makefile.config
+@@ -563,7 +563,9 @@ ifndef NO_LIBELF
+ 
+   ifeq ($(feature-libelf-zstd), 1)
+     ifdef NO_LIBZSTD
+-      $(error Error: libzstd is required by libelf, please do not set NO_LIBZSTD)
++      ifneq ($(filter -static -static-pie --static --static-pie,$(LDFLAGS)),)
++        $(error Error: libzstd is required by libelf, please do not set NO_LIBZSTD)
++      endif
+     endif
+   endif
+ 
+
+base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
+-- 
+2.43.0
+
