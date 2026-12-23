@@ -1,57 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798034677;
-	b=1ebbUBrcFFlaGprJt9qZ8c5DAGMvvkBwofBouY6fOjAcWD2yjPWYbefTBj68JQvTJRtu
-	 1tV5Or4hLe3yAXVBYeoRriRsBaA8Vq0c/2lzgJJBRlzhg4lDJppxH6oYT6WUpQvwUQG6B
-	 gzRZvV+VAjvV1wfTeyIq+vwb+nLPUySZRnBCEfLQt/iUyuGr49RxuquLcezmZ/KoWdz57
-	 Z7IiDev2BJzGjT5goEWOjPC+CM5Owc4Cm4XH4+8rgC+OzYNNWl59h8wc88XcBQujjIMO+
-	 DktMLoo9cI+uTQBMox4NikYdBOC0y/IKZOLCrGAswY9Mjn3lsDDasJWiGcSoe4p/hnQ==
+	t=1798039999;
+	b=xQjEIvH2NKTTU6cU7WUS0QjXFa6pxLWxx3slaM5Iu0qCR08zC17ScGSwmHb8DSqFCk6C
+	 2by148H5urQR1oi8nUf8KocyYMvc1PnxGeiPEmFV9jh2xLxemA5nZi59JuM7Iv0fFRRdG
+	 xCq+pP6qj4cEeNenOSdsO2qnHPMq6k/Nyvq0sTvcA9PIYk4geLiJvVpF00xHupQDoLP5q
+	 zkojYGxPbYjILFW0hTiapvLj+o0WTAHOehtN7PLC7kUHx+fYANjLK9IGCS3NYOP+KQtNB
+	 XWLLeiEguufhFf2qPXLYGgyvoXQLl2igkHJlDt90lncYmh588OLu0W7CLGwB4b2p+xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798034677;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=fVc0vM9aFaVgs+r/kbud92G7TRwFr7U901XDN2hVIhI=;
-	b=Ce7BdMEgSsVnzneNbMHJ5RgMVFB1vtowwv86TuP2rqePOOGWOrUXLdeIs8bpj9y5WEBh
-	 K1U0zLO/AJ98fcKWEce6bzkUVpvKLJ12Z7KE+vBqQa9JIGp5TGS7b3tnG7uiHb/zCZ72Q
-	 pZMDLMycCk1w8NGQfLet7Soos+nGi4zMtmQBJVepP9dlL2BpMdBopJ6RRCh0nul1lImnz
-	 GeXH7m3k7tGkYOvE1mShtlWB86P+y1YyQY72SZpPdpnE7pp1odRAQiWIhqLZaw+cX+2e3
-	 jTMhE8IDZcUH8N3BxGDw/62xzAa0Gc0IlMU5XdVw78d67n2k5GiSpFx7sgRkQlC7j5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798039999;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=vwXqZsjKKYriX5kAWCNxXNDGXUQswZjTvw8VC3+Dgdo=;
+	b=CKx9C2mElu2lYRshxyS/Na1n/BfqVOND0lwxyJlAjibJSLJclo1LDOg75FpEcXPt1LZw
+	 xFKBCswsgNqtj7h4NnvYIlS1PFDUb/AlLAlM2bHjhNM7af2euV0os9uCIevuGaqgFgO1q
+	 ubXCFUvYKbqWuf7TRLrEyJ/VdOqdnwUgrX5bQ9cv3+weMRFUx2pKxLXi1EjjemKFjNibO
+	 Eqpkl0NflhrFlyAtaZ/XvXFFS75Z2npW6NEhZf3j8hDyPXEWM0SHOqAWoVuXvrjPre9D1
+	 K4dPqqNiMZsY8SA/XUFMye0Nh/k8nEzi3Iu8VUxfb71i3NJA1Ld3uDv9ym0mtCdxthQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0yCDlcC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHGXiC9X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 525A6606A31A
-	for <linux-perf-users@vger.kernel.org>; Wed, 23 Dec 2026 14:04:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC4F606A31F;
+	Wed, 23 Dec 2026 15:33:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0yCDlcC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B9121F000D9;
-	Wed, 23 Dec 2026 14:04:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHGXiC9X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92D821F000D9;
+	Wed, 23 Dec 2026 15:33:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798034677;
-	bh=fVc0vM9aFaVgs+r/kbud92G7TRwFr7U901XDN2hVIhI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=o0yCDlcCJES98O08acDLarZFpYXeF5WtdDrrLi/2aQ2x/mYFRmYJ5oZAixKGWU5au
-	 0cY7ieOmZ6Vwt3qdWNFyZ4VkUhrsdQPIbZIKH1XX2eYaJZ9UiMOzSFyujsL7T+FS34
-	 44EUBL6qkbdfDocGeAGeKJzrNfVR8dhqdkHz+DZC7Afz6XplnAQmKaMCBZxA3/nXKI
-	 s1IlvHSaGE6Ni9yBoJ0lznQAnMxT3mUZ6pBESule4i3/Rwqq1zfL2fz1+IFhEse3U6
-	 HboI348l3kItYu08iwXKz0TMquEW9YvkucFf2IgJgfoFbmkrZHcPmrQWtPML/Fj+9K
-	 PRtNsanJhr4Vw==
-Message-ID: <sashiko-outbox-286272@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] perf: nvidia: Fix sparse and unavailable C2C GPU
- filters
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiangtian Feng" <jiangtianfeng@linux.alibaba.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261223135204.3238104-1-jiangtianfeng@linux.alibaba.com>
-References: <20261223115752.2334645-1-jiangtianfeng@linux.alibaba.com>
- <20261223135204.3238104-1-jiangtianfeng@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798039999;
+	bh=vwXqZsjKKYriX5kAWCNxXNDGXUQswZjTvw8VC3+Dgdo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IHGXiC9XKpryM/7J2wYBtJjEilSvbFJdTPjpH6SPDSYysGYEsrvGICNRis8jEitTL
+	 M+QmMS4NXuhVyBHEnLxJTWCEtCvmp2dA+N/Rwtn3snGRmJUy0DGnKWK3Q8dCBrAFhJ
+	 T2SXQ/uVwlP00qkvA/v1gzhyCP1RYW5wV8o1qol+hOpdr029xI4YhicdTZAnua9yzT
+	 n+p2DlD46NMy5lX5AYE8xOrOuy/WkIbnG2i2FQC6YSDJ1Xm/CxKOc1YgdyaROuTQ2z
+	 yw7+AOYGvCpCYXfqyI1uYLnPlCdMv0RQ0jSVIInsM+kEwwT/Lx+ugF9VMojYDX35W8
+	 a9rVhTVugf+4w==
+Date: Wed, 23 Dec 2026 15:33:10 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org, 
+	daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com, peterz@infradead.org, 
+	jannh@google.com, eddyz87@gmail.com, memxor@gmail.com, mhiramat@kernel.org, 
+	jolsa@kernel.org, akpm@linux-foundation.org, liam@infradead.org, surenb@google.com, 
+	david@kernel.org, vbabka@kernel.org, hughd@google.com, kees@kernel.org, 
+	mingo@redhat.com, tglx@kernel.org, x86@kernel.org, gourry@gourry.net, 
+	martin.kelly@crowdstrike.com, andrey.grodzovsky@crowdstrike.com, 
+	linux-open-source@crowdstrike.com, linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH bpf-next v2 0/4] uprobes: Don't stall fork() when
+ mmap_lock is busy
+Message-ID: <ayvpoqhS0PES-hDM@gremlin>
+References: <20261216034126.786115-1-jp.kobryn@linux.dev>
+ <DNMI008AK7YW.1EILB8ME2WB5D@gmail.com>
+ <af0c8f42-5a02-4c19-9e78-ff5acd6b10af@linux.dev>
+ <ayVQdeotgdsx7ZI9@gremlin>
+ <1e514b3b-1661-4913-9cb9-d8d32ff5b534@linux.dev>
+ <ayV0ZGOfSrMpPRdE@gremlin>
+ <ayV13vZnYfP-M4NO@gremlin>
+ <8a28bfcb-8404-459b-8ccb-c145b13b754c@linux.dev>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -61,62 +71,40 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 14:04:36 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <8a28bfcb-8404-459b-8ccb-c145b13b754c@linux.dev>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] perf: nvidia: get_filter_mask() checks (u32)config1 instead of
-  gpu_mask
+On Fri, Dec 18, 2026 at 10:51:21AM -0800, JP Kobryn (CrowdStrike) wrote:
+> On 12/18/26 10:05 AM, Lorenzo Stoakes (ARM) wrote:
+> > On Fri, Dec 18, 2026 at 06:01:09PM +0000, Lorenzo Stoakes (ARM) wrote:
+> >> Hmm but we're talking about quite a big redesign in v3? It's last working day of
+> >> -rc7 and you're talking about a respin right?
+> >>
+> >> You're also putting a bunch of work in the fork path too potentially here in
+> >> dup_mmap().
+> >>
+> >> I don't want any of that merged until VMA maintainers have had a chance to
+> >> review it, and Linus said to send early and not later.
+> >>
+> >> So can this wait until 7.6?
+> >>
+>
+> v3 might not be the final revision anyway so I think that would be ok.
+>
+> >> I am also on holiday from, well now at least in theory :)
+>
+> Enjoy. I'm going to explore the SRCU approach in parallel and I'll just respond
+> to this thread letting you and others know how it goes. I'll wait though for
+> your input before a v3.
+>
+> >
+> > I have no issue with you sending patches 1 + 2 separately for 7.5 obviously.
+> >
+>
+> Let me go ahead and split those off.
+
+Thanks for all and happy holidays :)
+
 --
-
-commit 484fd7fbac1967846c994761d9266e6a6432ef54
-Author: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-
-perf: nvidia: Fix sparse and unavailable C2C GPU filters
-
-This commit builds filter_default from the enabled GPU peer slots,
-iterates over C2C_NR_PEER_MAX when reading counters, and avoids falling
-back to filter_default on GPU PMUs when a nonzero request has no enabled
-peers.
-
-> diff --git a/drivers/perf/nvidia_t410_c2c_pmu.c b/drivers/perf/nvidia_t41=
-0_c2c_pmu.c
-> index 8130dac67154a..5174b98156a25 100644
-> --- a/drivers/perf/nvidia_t410_c2c_pmu.c
-> +++ b/drivers/perf/nvidia_t410_c2c_pmu.c
-> @@ -169,11 +169,13 @@ static inline u32 get_event_type(struct perf_event =
-*event)
-> =20
->  static inline u32 get_filter_mask(struct perf_event *event)
->  {
-> -	u32 filter;
-> +	u32 filter, request;
->  	struct nv_c2c_pmu *c2c_pmu =3D to_c2c_pmu(event->pmu);
-> =20
-> -	filter =3D ((u32)event->attr.config1) & c2c_pmu->filter_default;
-> -	if (filter =3D=3D 0)
-> +	request =3D (u32)event->attr.config1;
-> +	filter =3D request & c2c_pmu->filter_default;
-> +	if (filter =3D=3D 0 &&
-> +	    (request =3D=3D 0 || c2c_pmu->peer_type !=3D C2C_PEER_TYPE_GPU))
->  		filter =3D c2c_pmu->filter_default;
-> =20
->  	return filter;
-
-[Severity: Low]
-Should request extract only the gpu_mask field instead of casting
-event->attr.config1 to u32?
-
-nv_c2c_pmu_gpu_formats defines gpu_mask as config1:0-1 and
-nv_c2c_pmu_event_init() does not validate config1.  Checking the low 32
-bits makes unexposed bits 2-31 suppress filter_default and return 0,
-while unexposed bits 32-63 still fall back to filter_default.
-
-Any future format attribute placed in config1:2-31 would also cause
-events that leave gpu_mask unset to silently return 0.  Masking request
-to GENMASK(C2C_NR_PEER_MAX - 1, 0), or rejecting reserved config1 bits in
-nv_c2c_pmu_event_init(), would match the declared format.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223135204.3238=
-104-1-jiangtianfeng@linux.alibaba.com?part=3D1
+Cheers, Lorenzo
