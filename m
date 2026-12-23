@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031419;
-	b=1rAOQf586TmE+gb54b3yKY48yb7dJU8moeO4d49obPKdJGbdTYBFfvZmfUaU2pV8AEWe
-	 Q5NatCS2iSEELF+4PvTxcp9GZXLiwopmfke5oZ6jCZ9KnKH52SimrXbDKgf7iIgOZitSR
-	 pZ2Rv3lnq3hPSu28qtKcKSEU0bTHPHjrqCi6+qslsIWl+X2Iv0FrlMms3u7l9oCWw6k2s
-	 rQucNF8Ca7xsAfD8y7+9JRiw+hOciK3iFeE1NeXQA9+DNHCX1G81eZjAbQ6lD4E8sDNiD
-	 IzR6RraOPxs6vUw4AhOB0UzyyKYdEDISThQb/ciOhInFwlg0CMgXaF0BZDIwgfBbr0Q==
+	t=1798033946;
+	b=YrveieOo/JIv1/T2JFqGfiHw8uftH1pJ033AmfYOnuL6AnNKSJivp7NTbDAUpynQGoRj
+	 HNCQzFoHFLn2gNoor5fZ+3m91eHwxZn+1yYkGkFFx1oXXHMvU6xnSoSAyr/qfmTtFAtkm
+	 Vr3Vjkx6IUBLx/pyUlfZt/vZ7NJg5V0O04oKUtaSbeR1tHj1IN4uCPlFm7V2G7sCdU5rr
+	 Ca7QIQ1bxP5lMshRDGKehrUKDtUiKwQ5Ai3ChjtHKSH61FL/bIn2QjaTxTqYzRu5nCz5+
+	 eMj2WqNMjl0dN1Cj4T5JRhmwceTP83tFiAuUQjIYlryI62icEN9IIZY2y1o4yvllypQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031419;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Hvlu4IdPwholkJRHy8QW30beV1eGNJQIGO4fnb4DNNs=;
-	b=SmNNAtaIn3ODpdAV8iqyI7p2nklc20Suqo6hb21+tIp1ve7cn1HS+V6+b7uMgjwH9arz
-	 Mwhk3bRItXX1V0lB4jhfRbmYlMrhOmkmgwBAEis7oesz4bkaaw2OV1wR8QcteB+TqIJuT
-	 ac83aXoNpIB1NHFm0N5bzNtxqnSXZeW5A6uo6cfBouCjADGbL+GGWeDuS14D5DbkQyyPb
-	 Vth1HZvW8pcKs16zNepUBxS4XgAH5qjl0pDm6zCxlDaqHO0rRh6PqkkNn2c+MpD7l0irK
-	 IB+qCqu9LX9a+v/eSrPR3POEQBVIi2LM7N7eRNJeMvjx8+C85BCuKkxBQL7sTS5JrGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798033946;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=osv3XhvdfXdERR0RmeG+y5ih3ORaNuAT8YyuH5P8s0Y=;
+	b=hKxfeEnpVA7QmR9JFSEThPZSX5x8y7himfvcmHU1rl6CzjVbo3JVsevTbdXvS6GI1gdc
+	 KupQW4g2qBm76bCpbpi9K1fblZ9pfPEIr5C+WOmhuP3tSkgYIvl4+sCt7sKWORMhP1tv3
+	 6kyFw5qPYM48Bnwi5rVuPpmvm3rxxZrVikjTgt19YVKto0QLxoTxOtdacBV+MA54ff58l
+	 3PNz/Pl5cQQN1EF7MpRoMbUD8FKuzA8O2o2BDA0Z5WYvltUe3tUAwOWAK0zWbZaqVTUcG
+	 LjN/f++GGIB2uaGubDeaAD29i/7nHLW5nCplCjxcmK2aj2E0AlHIq+p8nYNNcAyGVuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YpWWEQWT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="J+pEN/+W";
+	arc=none smtp.remote-ip=115.124.30.124
+Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD2BC606A31A
-	for <linux-perf-users@vger.kernel.org>; Wed, 23 Dec 2026 13:10:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 449D6606A31A
+	for <linux-perf-users@vger.kernel.org>; Wed, 23 Dec 2026 13:52:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 449D6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YpWWEQWT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95F511F000DA;
-	Wed, 23 Dec 2026 13:10:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798031419;
-	bh=Hvlu4IdPwholkJRHy8QW30beV1eGNJQIGO4fnb4DNNs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YpWWEQWT9sTp0hxeSTazqVYokWeDLzkWYP0vMUNr3LlUwYN7qnYOCGjhJaoWndr/L
-	 PO/+MRckOxsa20ttqZjn9hVtgWV/PQ4JiR8J9IdPnztfHpTQ9xEkRCCzPHeDwxfRUV
-	 qwNVYEfBUixOxPQGErgWTN092pq/v2XCAD2CJVPp1cAvmM5NKDjvPmxBj5S0ORHSAs
-	 cZaGCXAxJ2GjDs8MwlPpZXmZZg8A125b6NXHOcw6IGCv+10YyW9nKjncGGttZjeYrw
-	 rt7/sYpQHS99HtPi6EkWQHCtCRYmSiBWrbwxtxXUVSXA5pJ7WPdNcmPslBLEA9lhVM
-	 KzjE9sJO12Xkw==
-Message-ID: <sashiko-outbox-286216@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/1] arm64: errata: Add Cortex-A720AE 4679312
- workaround
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ping Li" <leeonion.muyu@gmail.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <342d7c7b32982c714a2f75507451c29a8626351a.1798027350.git.leeonion.muyu@gmail.com>
-References: <20261223021822.934843-1-leeonion.muyu@gmail.com>
- <cover.1798027350.git.leeonion.muyu@gmail.com>
- <342d7c7b32982c714a2f75507451c29a8626351a.1798027350.git.leeonion.muyu@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=J+pEN/+W
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798033936; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=osv3XhvdfXdERR0RmeG+y5ih3ORaNuAT8YyuH5P8s0Y=;
+	b=J+pEN/+WmHVIiWeHzPnSW2k+2DIbpwXcen4JjctWmBX1Sj+/wIXogyAoGtQrmXTR5f1GZn2pmm2EMbueEggC+MXIoaziAOm3pzUfQI93gxdrBtIAVj38jbVan4ETQ7ILMKwXTczN6R9F3huhr0dP0p8J4VzOb9hbHTHz97RBvgs=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068157011;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=5;SR=0;TI=SMTPD_---0XIHOZFi_1798033924;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIHOZFi_1798033924 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 23 Dec 2026 21:52:16 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: will@kernel.org,
+	mark.rutland@arm.com
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v2] perf: nvidia: Fix sparse and unavailable C2C GPU filters
+Date: Wed, 23 Dec 2026 21:52:04 +0800
+Message-ID: <20261223135204.3238104-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261223115752.2334645-1-jiangtianfeng@linux.alibaba.com>
+References: <20261223115752.2334645-1-jiangtianfeng@linux.alibaba.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -62,85 +63,119 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 13:10:18 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] perf: arm_spe: unconditional this_cpu_has_cap() in
-  arm_spe_pmu_start()
-- [Low] perf: arm_spe: arm_spe_pmu_start() sets FE/FnE before masking
-  filter regs
---
+The C2C driver stores GPU instance masks in peer_insts[] by physical GPU
+index, matching the documented gpu_mask ABI. However, filter_default and
+the read-side iteration use nr_peer as both a count and an index bound.
 
-commit 20198e6a35a0f2a464f4c09c3fb5c8cd7677759b
-Author: Ping Li <leeonion.muyu@gmail.com>
+If GPU0 is absent and GPU1 is enabled, peer_insts[1] is populated while
+nr_peer is 1. The default mask and iteration are therefore limited to
+peer 0, so default and explicit GPU1 reads return zero even though the
+hardware counters are enabled.
 
-arm64: errata: Add Cortex-A720AE 4679312 workaround
+The same fallback also applies whenever an explicit mask has no enabled
+intersection. A request for an absent GPU can consequently select the
+default peers and report their counts instead of returning no count.
 
-This commit adds an erratum workaround for Cortex-A720AE r0p0/r0p1 cores
-where PMSEVFR_EL1[15:13] and PMSNEVFR_EL1[15:13] are writable instead of
-RAZ/WI.  It folds those bits into the SPE PMU's probed RES0 mask and masks
-them off before writing either event filter register.
+Keep peer_insts indexed by physical GPU slot. Build filter_default from
+the enabled slots and iterate the full peer bitmap. Keep nr_peer as the
+actual peer count for sysfs reporting.
 
-> diff --git a/drivers/perf/arm_spe_pmu.c b/drivers/perf/arm_spe_pmu.c
-> index 707778c67dab5..0f91f5191bedc 100644
-> --- a/drivers/perf/arm_spe_pmu.c
-> +++ b/drivers/perf/arm_spe_pmu.c
+Use the low 32 bits of config1 when deciding whether to apply the
+default. Apply filter_default only when those bits are zero or the PMU is
+not connected to GPUs, preserving the existing CPU and CXLMEM behavior.
+For GPU PMUs, a nonzero low 32-bit request with no enabled intersection
+now selects no peers and returns zero. Bits 32-63 of config1 remain
+ignored, and partially valid requests continue to select their enabled
+subset.
 
-[ ... ]
+Direct production-function KUnit covers GPU0-only, GPU1-only, both GPUs,
+default and valid masks, absent and reserved bits, high 32 bits, partial
+masks, CPU and NVDLINK controls, with 19/19 tests passing. Real
+perf_event_open leader/sibling tests using a registered mock PMU show
+the index-only change returning {0x1234, 0x1234, 0x1234} for a default
+leader, an absent-GPU0 sibling and a valid-GPU1 sibling, while the fixed
+code returns {0x1234, 0, 0x1234}. A group with an absent-GPU0 leader
+and a valid sibling returns {0, 0x1234}. All events are released,
+used_ctrs is empty and no MMIO faults are observed.
 
-> @@ -895,11 +898,18 @@ static void arm_spe_pmu_start(struct perf_event *ev=
-ent, int flags)
->  	reg =3D arm_spe_event_to_pmsfcr(event);
->  	write_sysreg_s(reg, SYS_PMSFCR_EL1);
-> =20
-> +	/* Perf comes online before the dynamic SPE hotplug callback. */
-> +	pmsevfr_res0 =3D READ_ONCE(spe_pmu->pmsevfr_res0);
-> +	if (IS_ENABLED(CONFIG_ARM64_ERRATUM_4679312) &&
-> +	    this_cpu_has_cap(ARM64_WORKAROUND_4679312))
-> +		pmsevfr_res0 |=3D SPE_PMU_PMSEVFR_RESERVED;
+Qoder, an AI coding assistant, helped analyze the issues and ABI
+alternatives, develop the fix and direct and perf-core tests, and draft
+this description.
 
-[Severity: Medium]
-Can this skip the this_cpu_has_cap() call when pmsevfr_res0 already has
-SPE_PMU_PMSEVFR_RESERVED set?
+Fixes: 2f89b7f78c50 ("perf: add NVIDIA Tegra410 C2C PMU")
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+---
 
-arm_spe_pmu_start() runs via arm_spe_pmu_add() on every context switch into
-an SPE-profiled task with interrupts disabled.  Unlike
-cpus_have_final_cap(), this_cpu_has_cap() is an out-of-line call through
-cpucap_ptrs[] to is_affected_midr_range(), reading MIDR_EL1 and REVIDR_EL1.
+v1 -> v2:
+- Preserve physical GPU peer indices and return zero for unavailable GPU filters.
+- Preserve high-bit, partial-mask, CPU and NVDLINK behavior.
+- Add direct KUnit and real perf_event_open group validation.
+ drivers/perf/nvidia_t410_c2c_pmu.c | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-In the steady state, SPE_PMU_PMSEVFR_RESERVED is already set in
-spe_pmu->pmsevfr_res0 on both compliant and affected CPUs, making the OR a
-no-op.  Checking (pmsevfr_res0 & SPE_PMU_PMSEVFR_RESERVED) !=3D
-SPE_PMU_PMSEVFR_RESERVED first would avoid this overhead on the hot path.
+diff --git a/drivers/perf/nvidia_t410_c2c_pmu.c b/drivers/perf/nvidia_t410_c2c_pmu.c
+index 8130dac67154..5174b98156a2 100644
+--- a/drivers/perf/nvidia_t410_c2c_pmu.c
++++ b/drivers/perf/nvidia_t410_c2c_pmu.c
+@@ -169,11 +169,13 @@ static inline u32 get_event_type(struct perf_event *event)
+ 
+ static inline u32 get_filter_mask(struct perf_event *event)
+ {
+-	u32 filter;
++	u32 filter, request;
+ 	struct nv_c2c_pmu *c2c_pmu = to_c2c_pmu(event->pmu);
+ 
+-	filter = ((u32)event->attr.config1) & c2c_pmu->filter_default;
+-	if (filter == 0)
++	request = (u32)event->attr.config1;
++	filter = request & c2c_pmu->filter_default;
++	if (filter == 0 &&
++	    (request == 0 || c2c_pmu->peer_type != C2C_PEER_TYPE_GPU))
+ 		filter = c2c_pmu->filter_default;
+ 
+ 	return filter;
+@@ -342,12 +344,12 @@ static u64 nv_c2c_pmu_read_counter(struct perf_event *event)
+ 	u64 val = 0;
+ 
+ 	filter_mask = get_filter_mask(event);
+-	bitmap_from_arr32(filter_bitmap, &filter_mask, c2c_pmu->nr_peer);
++	bitmap_from_arr32(filter_bitmap, &filter_mask, C2C_NR_PEER_MAX);
+ 
+ 	ctr_id = event->hw.config;
+ 	ctr_offset = nv_c2c_ctr_offset[ctr_id];
+ 
+-	for_each_set_bit(filter_idx, filter_bitmap, c2c_pmu->nr_peer) {
++	for_each_set_bit(filter_idx, filter_bitmap, C2C_NR_PEER_MAX) {
+ 		inst_mask = c2c_pmu->peer_insts[filter_idx];
+ 		for_each_set_bit(inst_idx, inst_mask, c2c_pmu->data->nr_inst) {
+ 			nv_c2c_pmu_check_status(c2c_pmu, inst_idx);
+@@ -831,6 +833,7 @@ static int nv_c2c_pmu_init_filter(struct nv_c2c_pmu *c2c_pmu)
+ 		bitmap_from_arr32(c2c_pmu->peer_insts[0], &cpu_en, data->nr_inst);
+ 
+ 		c2c_pmu->nr_peer = 1;
++		c2c_pmu->filter_default = BIT(0);
+ 		c2c_pmu->attr_groups = nv_c2c_pmu_cpu_attr_groups;
+ 	} else {
+ 		u32 i;
+@@ -850,6 +853,7 @@ static int nv_c2c_pmu_init_filter(struct nv_c2c_pmu *c2c_pmu)
+ 						data->nr_inst);
+ 
+ 				c2c_pmu->nr_peer++;
++				c2c_pmu->filter_default |= BIT(i);
+ 			}
+ 		}
+ 
+@@ -862,8 +866,6 @@ static int nv_c2c_pmu_init_filter(struct nv_c2c_pmu *c2c_pmu)
+ 		c2c_pmu->attr_groups = nv_c2c_pmu_gpu_attr_groups;
+ 	}
+ 
+-	c2c_pmu->filter_default = (1 << c2c_pmu->nr_peer) - 1;
+-
+ 	return 0;
+ }
+ 
+-- 
+2.47.3
 
->  	reg =3D arm_spe_event_to_pmsevfr(event);
-> +	reg &=3D ~pmsevfr_res0;
->  	write_sysreg_s(reg, SYS_PMSEVFR_EL1);
-> =20
->  	if (spe_pmu->features & SPE_PMU_FEAT_INV_FILT_EVT) {
->  		reg =3D arm_spe_event_to_pmsnevfr(event);
-> +		reg &=3D ~pmsevfr_res0;
->  		write_sysreg_s(reg, SYS_PMSNEVFR_EL1);
->  	}
-
-[Severity: Low]
-Does the ARM SPE architecture treat programming PMSFCR_EL1.FE=3D1 with
-PMSEVFR_EL1=3D0 (or PMSFCR_EL1.FnE=3D1 with PMSNEVFR_EL1=3D0) as discarding=
- all
-samples or constrained unpredictable behavior?  This rests on an
-architecture detail that this review could not confirm.
-
-If so, an event created before a late-onlined Cortex-A720AE updates
-spe_pmu->pmsevfr_res0 using only bits [15:13] will have SYS_PMSEVFR_EL1 or
-SYS_PMSNEVFR_EL1 masked to zero here, while SYS_PMSFCR_EL1 keeps FE or FnE
-set from the unmasked attr in arm_spe_event_to_pmsfcr().
-
-Computing pmsevfr_res0 and the masked filter values before programming
-SYS_PMSFCR_EL1, and clearing FE or FnE when the corresponding masked filter
-register is zero, would keep SYS_PMSFCR_EL1 consistent with the hardware
-filter registers.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798027350.gi=
-t.leeonion.muyu@gmail.com?part=3D1
