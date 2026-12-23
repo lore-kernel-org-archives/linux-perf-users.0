@@ -1,68 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797987399;
-	b=maKZyptOn2G2v5SrUx+xZqvQyUJp2W0kBHngdGjvDHMWuDOXpnwfJuVDoJfkiloKVYdt
-	 piODL1tjIhljAKQ9dT2+XXUoUgP1kd3buAdQBsBQ7uZhwEVqDcLN7eOGIUpINtslY/ejN
-	 OHe2/V2M57oHi1tUlFGLixefhmxKtP2wH3eoqexccyF5GCThQg/vy02X3N4FCzXhlTBKo
-	 wV37GhJv9Q3MHCqRnFvn44BLPGuVQixDfyYzQi5pRBL/c1xpW9rYn6Gt7kiR6r77MLoQg
-	 BVjH0P8WCRwUBkAOeeF7H9R8U+VdJ7ngb+1tsKrJkX941zemRBw+OdPxqXvmBzlVxvA==
+	t=1797987821;
+	b=3mtv9mNgBJge8MqK3BDcug26mjbKEpRehZ7/6GyEHap17j8oc2DEWAyMF0a0HjDOEDG7
+	 lus/hFhyz40MpazJ761Jb+HQtB5MQ0++yS66G9OZRG5JkawV1wKasjd3XVJwGSRCztlRu
+	 bAACbaHTYu3TP9+KMyO9+eHaMNEzGSVWKDYKIetJhySljJpstfMjxoq+6bUmLQ3Flw503
+	 7M+bmvSVef81zm5J2HkzmmppiCtA0HF2yvDeLQ3oNksRW0PS+BDacG9wsW/aGRSzzHmmb
+	 NYY6y0kIQqU6BFqS+HkVDcvXaYp1XFV/vKcz87pp7guAcH14BJnI8Wmw1s/aQVVfb8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797987399;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=U/Jdkl7zypZniePmJ7lRjoSCjQOTuCdUygbnVvcK2Ts=;
-	b=zrszklhzhytGi0dX4rvwRipLXHGj2uI+KHlW355Hsz+9sOB343k0P1CHYaekgS/eRis8
-	 LfDXndgf+9N6KmY49QiP6NS5nCeOxUDuujT0PdH+ALp6NJ0tooKiv0Om8hWmfPLvWu+Gt
-	 CGb8fnvPheZUSveWqky05clh6Ys2BXPX6dV2H/Qmt9geadK+Wk5x1zblb+B53i0Kg19a4
-	 tddfpgZYJk4PL7eggmhspsHVw4Ijj+f5X5fXp0PA10uzzdOxprQYQG88MDeQpQUaJ0+5o
-	 jbv1ehYGmssPEbLFYCYsfGz60ZEPfttKxNzTECyT58c4SFPAOXyERW58WXTP4T3FfXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797987821;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=qL/xE5YnOZ9GYrB6C++Oa4VcpSj2fqXSbBclHKWj3Po=;
+	b=zgHrOpLcn27OqhTabb38vr0lXMrsZwT+UVQdjCLMGuDJkT7Ww0T1yXYp82PSLjzGT2Ak
+	 P3Gp1yZzthZ8X86DPP80/BfIYh0bzDR9Z9+tBIy6M6kX9elENRwNTj5UQrDyzJbL4bwPI
+	 760zOdCoxbKP5DPgo/vsBfNhRoMcOtzr4Ye+DWmL5HjjIOQ1alDBliPqGcM5PP6bVkLu7
+	 +PHBEP1M+fVe8j3QUIWIxOcEa6Twxiw3Chy1S1il/nP51ANgq0bpyNanRuYW8SnPcRBGK
+	 NhYG2tt0D8r+Jx+4xu6Am5CIQBrmCJ491gdt16VM9sB0ZPM1/Ms72CEPsc5fL7cqB8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="JnFdho/Q";
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=voO27zwS;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82956606A333;
-	Wed, 23 Dec 2026 00:56:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82956606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33EC7606A337
+	for <linux-perf-users@vger.kernel.org>; Wed, 23 Dec 2026 01:03:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33EC7606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JnFdho/Q
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=voO27zwS
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38ab58f2d41so3124001eec.0
+        for <linux-perf-users@vger.kernel.org>; Tue, 22 Dec 2026 17:03:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797987399; x=1829523399;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=U/Jdkl7zypZniePmJ7lRjoSCjQOTuCdUygbnVvcK2Ts=;
-  b=JnFdho/QP2+4mmUJ5nLY9p7K1ojIKuEJth2ALov/D+5V11ByiZZzTQOq
-   WbXlTmKO21jTDijs3ckRv7gcnBc0MLt6Dx7jolTCaAsU2vkR98DRdb7xF
-   zsZkOA2R+e9kjWEAdZ6m5gvMA42EJ/4lxjp4NJr25H9GXqEtCdduWbZB7
-   EC0cZiBwUUSMN9xSCUbmD+YIdC/t0J8TO3nBxa8R9Gec4o7TjrgZjpDC6
-   Seq8FkZI9RoF52SdxEOGjJF8TJ4VUM3LVL5qk9DPWBTjjtcuPqvhltnfl
-   84Lz+MKSeint+qUZZqEN7KA53R4Ya2AS8Hy834YqcGb8+1uPUsG5diqtw
-   g==;
-X-CSE-ConnectionGUID: lO/flioRT826xIPdfvKiBg==
-X-CSE-MsgGUID: l9UCtpI2Q1uckoHgQaH0aw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="6987015"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="6987015"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 16:56:27 -0800
-X-CSE-ConnectionGUID: C+bFgbI6TnK36hWKNq6uRw==
-X-CSE-MsgGUID: MGzTtesRTEuqgFuXmXKwcA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="19421614"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 16:56:22 -0800
-Message-ID: <def8137b-91c4-4734-8a10-0e432d1ed06a@linux.intel.com>
-Date: Wed, 23 Dec 2026 08:56:19 +0800
+        d=gmail.com; s=20260707; t=1797987820; x=1798592620; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qL/xE5YnOZ9GYrB6C++Oa4VcpSj2fqXSbBclHKWj3Po=;
+        b=voO27zwSCVvXhkBPg2pZi3uJJ+U5jBU7hcUaUrW+jqmyqHTB5cpOwFTj6QBd4ZvBfl
+         g/6GW2MpzD1UA1qmHciWV/kRFTbmf8doO6PuoZCzEHFhPML5+JT0aTR54j5Ebx82N24t
+         4GFc571YMTyp6heeNY9QlfqAt9VbLjsZ9YfB7kSzuFKXOltHHSNFenQnn09NsQUhv4QQ
+         Yw6Mi5ISCso+i/qxtZYjHvEvhTQrojCHbB5Vtb++nXTFpk29H4nLs01X5fumpcu0qkR0
+         5zkRgpV98Xv4wxL8qNRISX9BBr4wpPRW4K+VncPZyJPe1rOoDYUmtHnSaaAioIEAImq7
+         1J7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797987820; x=1798592620;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qL/xE5YnOZ9GYrB6C++Oa4VcpSj2fqXSbBclHKWj3Po=;
+        b=lDPwd3SAJ88bEAZmA8zgpwf0pd9oUKZXh8zOOXk4VKJJ77RUparL2YNB6FPTrnX6ao
+         yJfFhfv/AiHNP7JNdn8X7FhaZ4fkFBbSWKeXkSDY3vdBmrAIyh82p0pn5fr0/JkthIBy
+         YIxtN43caxBoEBa/u1Ra91wAF3ewZsrIfTGKJ7bSUcz/pdvoNy2G8jr8iVuOifE0MnsF
+         sBLpFM4GZW4/QV4bbB0t+SFmdfJcaDq1YSE5/eAYJ4BGebpBFFJ3DDOCBM0wtCCVLE/r
+         GQWM4IJpjij95IArRWDtHU+t6Ljs1ELK6aT3k8C3sxsjDi/qsueNTkNRe7CSw3KVGNOn
+         IRCg==
+X-Forwarded-Encrypted: i=1; AL+hErFl4pqxPMp97AnmN0c1YT/Y9QhonWTkPzze8oY+dtlVJKSaX28qpX22za45LEvbzlvuBSR8JmEbW/WDnqMmFTEf@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpkGW3BEpYQvBWPz8ujKgXbG9g1mc+E816neljMhWeEdX/p60R
+	wwUXXellchqwFxJCTew4ceaBWboEfxG0CWZ2cSJHuXKQeC33ZlsGBqc4
+X-Gm-Gg: AZFdTZfG7bMKydWpCTSFRSZDMUouQ9yhzcWoRAudxMovZr0wfDAgmooDg+HsDIMGHzq
+	AiQsR/sxIlGmQlVFIoA1T42KrL/vDySx1dp2KnpVU2LYOWNX+3N+UJTZleQsZOLfFdHFm1Adh4M
+	VtQyFOHaJwLXfUapE7mMZ2lULKgOoIjk/q0PaS2e/LDeor66+wUPzuFrwE/FGuyb9j9J4me+eNu
+	jAszliWF9QvppA71eMED3rCfihSzpdZpNYGk0z/VV6WYtK1706C/lGq96A6xrMcXw7eS1ORlM7l
+	/AUfNZ2cfwktVAWzZmN52ZEAf0gfjxTyDaSxrrJSdV0sqIUSGRoQVQUEzk9NAKoBAwV+RsXkc5W
+	PEhS52jC3Q8rRRirSoRzq6L3YvhwgBA4b0+3GfsNhuTT+n1iYrxuHh+b8QkJXANj+MSL/wMDx9b
+	tmwulLZIwuOxj6PuhKbz/wIh0+J4gKtvefDVkiLxr2bvSCSoJZiIpuXC4+Dnf/0+9+jx0OqQ158
+	pPKCEx5SYaRjD7LhhvK1PGH7eldCeWTFlC3SLkpnZE9GXLXFtZyg/0HRvREGU8rf/jRTRvVahBq
+	iQ6GpUVU887Z65u428xgKVOmaUbEaa030aEaEC+SbXvZLMhXgohqyGBB0TBQC87zQ+BS0xml40/
+	fPvg2MUd9DYgXHx/WEoigdz3h
+X-Received: by 2002:a05:7301:3f16:b0:387:cb1:2214 with SMTP id 5a478bee46e88-38b2790d954mr4979333eec.22.1797987820121;
+        Tue, 22 Dec 2026 17:03:40 -0800 (PST)
+Received: from [192.168.10.126] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a363e7csm37058729eec.17.2026.12.22.17.03.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 17:03:39 -0800 (PST)
+Message-ID: <9936c351-53f6-4b1a-a5e3-f4264c70a005@gmail.com>
+Date: Tue, 22 Dec 2026 17:03:38 -0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -73,58 +92,80 @@ List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 06/23] perf/x86/intel/uncore: Program SNR CHA FILTER0 only
- on tid_en
-To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
+From: Florian Fainelli <f.fainelli@gmail.com>
+Subject: Re: [PATCH 00/21] MIPS: add PREEMPT_RT support
+To: =?UTF-8?Q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Paul Burton <paulburton@kernel.org>, James Hogan <jhogan@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
  Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
-Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org
-References: <20261218025839.6536-1-zide.chen@intel.com>
- <20261218025839.6536-7-zide.chen@intel.com>
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark
+ <james.clark@linaro.org>, Dengcheng Zhu <dzhu@wavecomp.com>,
+ "Maciej W. Rozycki" <macro@orcam.me.uk>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Kevin Cernekee
+ <cernekee@gmail.com>, Jonas Gorski <jonas.gorski@gmail.com>,
+ John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>,
+ Jiaxun Yang <jiaxun.yang@flygoat.com>, Wu Zhangjin <wuzhangjin@gmail.com>,
+ David Daney <ddaney@caviumnetworks.com>, Atsushi Nemoto
+ <anemo@mba.ocn.ne.jp>, Huacai Chen <chenhuacai@kernel.org>,
+ Paolo Bonzini <pbonzini@redhat.com>, Sanjay Lal <sanjayl@kymasys.com>,
+ Kevin Brodsky <kevin.brodsky@arm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Qi Zheng <qi.zheng@linux.dev>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org,
+ kvm@vger.kernel.org, Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+ Gregory CLEMENT <gregory.clement@bootlin.com>,
+ =?UTF-8?Q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>,
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, stable+noautosel@kernel.org
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
 Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261218025839.6536-7-zide.chen@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+In-Reply-To: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Hi Théo,
 
-On 12/18/2026 10:58 AM, Zide Chen wrote:
-> In snr_cha_hw_config(), FILTER0 is programmed unconditionally even when
-> tid_en is 0. As a result, events that do not use thread filtering write
-> their config1 into FILTER0 on enable, issuing redundant WRMSRs and
-> clobbering the active TID filter of sibling events on the same box.
->
-> Only program FILTER0 when TID filtering is requested.
->
-> Fixes: 210cc5f9db7a ("perf/x86/intel/uncore: Add uncore support for Snow Ridge server")
-> Signed-off-by: Zide Chen <zide.chen@intel.com>
-> ---
->  arch/x86/events/intel/uncore_snbep.c | 10 ++++++----
->  1 file changed, 6 insertions(+), 4 deletions(-)
->
-> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
-> index 37933f94c278..1dd0707b6de5 100644
-> --- a/arch/x86/events/intel/uncore_snbep.c
-> +++ b/arch/x86/events/intel/uncore_snbep.c
-> @@ -4528,10 +4528,12 @@ static int snr_cha_hw_config(struct intel_uncore_box *box, struct perf_event *ev
->  {
->  	struct hw_perf_event_extra *reg1 = &event->hw.extra_reg;
->  
-> -	reg1->reg = SNR_C0_MSR_PMON_BOX_FILTER0 +
-> -		    box->pmu->type->msr_offset * box->pmu->pmu_idx;
-> -	reg1->config = event->attr.config1 & SKX_CHA_MSR_PMON_BOX_FILTER_TID;
-> -	reg1->idx = 0;
-> +	if (event->hw.config & SNBEP_CBO_PMON_CTL_TID_EN) {
-> +		reg1->reg = SNR_C0_MSR_PMON_BOX_FILTER0 +
-> +			    box->pmu->type->msr_offset * box->pmu->pmu_idx;
-> +		reg1->config = event->attr.config1 & SKX_CHA_MSR_PMON_BOX_FILTER_TID;
-> +		reg1->idx = 0;
-> +	}
->  
->  	return 0;
->  }
+On 12/18/26 12:42, Théo Lebrun wrote:
+> Hello all,
+> 
+> Working PREEMPT_RT support has been tested on Mobileye EyeQ5 and EyeQ6H.
+> They have clocked a few hours~days each, running part time with runtime
+> checks (to detect bugs) and part time without (to measure latency).
+> 
+> Cyclictest worst latency numbers are good, going from 12ms to 115µs
+> worst case on EyeQ5. EyeQ6H goes from 35ms to 190µs. System workload
+> was a mix of idle / hackbench / mbw / iperf3 both ways.
+> 
+>     # cyclictest -m -S -p90 -i200 -h400 -q -D600
+> 
+> Please note that a good chunk of this series is not strictly required
+> for *my usecase*. The goal was to make a read-through arch/mips/ and
+> fix glaring issues. Hopefully others can test and report back; I can
+> give pointers to anyone unfamiliar if needed.
+> 
+> Below is a list of patches. A star means it is code I can run on my
+> targets. The rest is all theoretical (because platform-specific code).
+
+I gave this series a spin on a MIPS creator CI20 (JZ47xx), Sibyte 
+(SB1250), Cobalt Qube2 (RM5250) and MTX-1 (Au1500) and there were a 
+number of fixes that had to be done to be able to enable PREEMPT_RT, I 
+could submit the platform specific ones. You probably need to take this 
+on your patch series since they are not platform specific:
+
+MIPS: cacheinfo: Use the CPU passed to the cacheinfo callbacks
+MIPS: mm: Read the CPU number with interrupts off in R4K TLB flushes
+
+https://github.com/ffainelli/linux/tree/mips-preempt-rt-fixes-upstream
+
+Thanks for doing this work!
+-- 
+Florian
