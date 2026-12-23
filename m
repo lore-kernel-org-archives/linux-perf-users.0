@@ -1,55 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797993198;
-	b=YQcPog5nD8fCnSntHNhePuwd26/qf9b5DV10xYbV2ivYvCnJyhtiC6PRBcUGWUZq7bnm
-	 sGQOTcbuCXWipco4AiqB+3eNl+E5lNQY6kT0mqF6uHdHOsEjm127hVa1xUiIQd1zk4vdu
-	 cXHU9xwdAVNx8IplTA1lk3piwNsN9aDBvIF/MD1/QKyrvH18JSdnIC62BVpNStPEcwYcx
-	 PgSWldX6bbau52aNu1enBOPkP6QNxnmwS72EldPpHzAYQUh4u8cvxtMx/oFMaeKKlBmCF
-	 sdLTl97KLHM9a6ivtBYQpv/mQTWQKGIzndvKplWtw+Cat4pXWhHhDpt/7MmBOS/vOUw==
+	t=1797993338;
+	b=GIr9R/A9jzTtFShed1nelZ8ENw6pIWe6fkmwL3nXnzDYBjxnmQlVu0mILub8OxnbtdrD
+	 vxzHnj5HW+4Nzt2jxMQZWLGHpQr3lKC6tooTpS+LnTjmmGfsG2O/rCyvCukGspy/aJOzI
+	 UOTVxzE/HcOUYIwk1/w/XRJpTZVrcXF1rjikUhweY5aj7kGO2Oc4vmUk/uhR7WE+cFjv/
+	 5o+g+dxoElDyDQooAxWtYiY+gr11YwaIgXBhs0pCBgXsrjWorXow9A3QRKPjFmJ6PE371
+	 SKE0suAJpvMadHWn79WBO/ANRDMZBYHEUAH4m64PRiKQ8qT+Dodo561IHWD+qdDOWzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797993198;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=yjnc4Q+PCV6CeiXslkPp6G19jxWZur4gMqKkupzE16s=;
-	b=m7N64KFYebJK1HdIR+xy4+ZtrwcNiQ2lp7Z/jFJv8RQgagtN8cevxCTkM3F2iq9UfV8z
-	 L6Xr/mzqc35w/2TD0rJJnonUMNKq9bQIvwwv6GnMaaqAHcCHYd8ucO4f6FVZpsDRFv7sV
-	 ZkFZyr5WuD1MLlVXfwSMLMFgMMjKntZqmVKMwiaKFjMdJ/yIg8784BZ+b9A9PWksckWtf
-	 EV6PsbNsTuS/Pspdwuf3Zpp57+eA0YFo2GA8DrwnOFiSWyvIvMClBLZUBvNE2ct1ZiXwE
-	 sRW4pL5w/NvCz2gWM03XyiYdRuEvjYE4+cYrmrWiYfknSgiCo6K/6/MYBxYvgqvgRDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993338;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Vh5v+jpO/+DXTVlY97cf0cJj651Z0AEprDvPovapyeE=;
+	b=Nh6EHeH2dhB8+MymHoYOMsEhKmKrit1NaVf4/DTGRcuiQ4hv2H5Pa5BjEj2tlK8b4V4w
+	 k/kusD6muHUudcmdfOotGKE3473SPz/OqEtM7n+5eygceEFw7qXicuuc5QRVcgl/wGS/3
+	 Z8TuoJBn+CCK6ELQK0iK6HZHoELGLiKEQzGQufrPjiM8+7kR+257PWXxA+xmrQ6jUZQPp
+	 JX7pjNDoeGOB+6n8hcM1tqxe+zv6d8Qs+dgqSLoHvTJOevTpbNwwDYnKg8kEIwVrFE9ci
+	 5/OE7vru08LJ5R4EEeRNjn52iJgjwRDJUSnsy88mFS0RkK+R7W12S5qQaP85QbywOAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xuqgfd5P;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xo6EuaCA;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECFB5606A31A
-	for <linux-perf-users@vger.kernel.org>; Wed, 23 Dec 2026 02:33:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1658606A31A;
+	Wed, 23 Dec 2026 02:35:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1658606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xuqgfd5P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B16BE1F000D9;
-	Wed, 23 Dec 2026 02:33:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797993197;
-	bh=yjnc4Q+PCV6CeiXslkPp6G19jxWZur4gMqKkupzE16s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Xuqgfd5PNzUiH4/1JIBCCX71pGw5qtbd5zovMJd8v+OV/w3C/uFasUumLqvcWpUV+
-	 Mm0rEMW9OAzIWtSZeOsNMifJoW/CMEaJrtgm8FnV9m3+gk5rBdyt/acz71BAnBcyEH
-	 WObFcH9Dekz8hsSu3rRpVYGo1hZoVR9c/B2ZhC57oz7eWBZR7flsmcztuFyxHXqXeO
-	 jO/9lIm39VVamlooaAdEOuGeSbAons2Ahusu+UhA5gXuhuKX4BdQKEY7WkU0+17Gyh
-	 3ufL7rRp5UA9KSJWSVxZ3ECElBDWgFt1qiXbc4GOs7Joix0hZxXjpRmS0xiB4CltEg
-	 mg9Q1m2+ftw/w==
-Message-ID: <sashiko-outbox-285272@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] arm64: errata: Add Cortex-A720AE 4679312 workaround
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ping Li" <leeonion.muyu@gmail.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261223021822.934843-1-leeonion.muyu@gmail.com>
-References: <20261223021822.934843-1-leeonion.muyu@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xo6EuaCA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797993338; x=1829529338;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=Vh5v+jpO/+DXTVlY97cf0cJj651Z0AEprDvPovapyeE=;
+  b=Xo6EuaCABKYapc+XW0hMkwJPOwnE/1DD59nyV9YdcOAUs7zXLn6K5sxf
+   TyuEki6jTRSisWlQ4tBRP3RU5ilFfOdb6bxJP1p3qg0dN5duPjZZrX8Lp
+   6EokWKcHjFeQchxncPwZHaWpBKfvhGMaGbW/4O4nxId7YY/+In1qssOF4
+   70OtVGqYG0X75TBsjyJRBZNK+8Qr11cDzAFgRpKAFoJZJNOzCdKS/yufn
+   z9jBLvxUbr2eKBIJQximTcpiqMCYYeHqbuqVl0FD4b3qn7r8m89LNrkxR
+   +h2i6mZ9ByJRVZ33kP2YBdlCREZtTYPqhwDXJWRI+8bMwJclyaKZx5mI/
+   Q==;
+X-CSE-ConnectionGUID: OPZ2di5FQmKGZUrxLlCThg==
+X-CSE-MsgGUID: MQ0W7/baQSinhGRyP8wUpQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="6713567"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="6713567"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:35:38 -0800
+X-CSE-ConnectionGUID: JqB5TSNMTQGv5/Ubwu6ctw==
+X-CSE-MsgGUID: Q7/V1z5MQW2B2sbbe86IEg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="21132342"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:35:34 -0800
+Message-ID: <d1910582-75f0-4da1-9f86-67a956c922d4@linux.intel.com>
+Date: Wed, 23 Dec 2026 10:35:31 +0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -59,64 +72,109 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 02:33:17 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 21/23] perf/x86/intel/uncore: Initialize global control
+ PMUs first
+To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
+Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org
+References: <20261218025839.6536-1-zide.chen@intel.com>
+ <20261218025839.6536-22-zide.chen@intel.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261218025839.6536-22-zide.chen@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: errata: ARM64_WORKAROUND_4679312 blocks late CPU
-  hotplug
---
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 
-commit dd62a84670bc9bbb64595c3e24d72e8390414f7c
-Author: Ping Li <leeonion.muyu@gmail.com>
-
-arm64: errata: Add Cortex-A720AE 4679312 workaround
-
-This commit adds a workaround for ARM Cortex-A720AE erratum 4679312, where
-PMSEVFR_EL1[15:13] and PMSNEVFR_EL1[15:13] are writable instead of RAZ/WI.
-It registers a local CPU erratum capability and masks those bits during SPE
-PMU probing and event filter writes.
-
-> diff --git a/arch/arm64/kernel/cpu_errata.c b/arch/arm64/kernel/cpu_errat=
-a.c
-> index 0ded97d7cbecd..a6ec68bd678b0 100644
-> --- a/arch/arm64/kernel/cpu_errata.c
-> +++ b/arch/arm64/kernel/cpu_errata.c
-> @@ -1071,6 +1071,14 @@ const struct arm64_cpu_capabilities arm64_errata[]=
- =3D {
->  		MIDR_FIXED(MIDR_CPU_VAR_REV(1, 2), BIT(0)),
->  	},
->  #endif
-> +#ifdef CONFIG_ARM64_ERRATUM_4679312
-> +	{
-> +		.desc =3D "ARM erratum 4679312",
-> +		.capability =3D ARM64_WORKAROUND_4679312,
-> +		/* Cortex-A720AE r0p0 - r0p1 */
-> +		ERRATA_MIDR_RANGE(MIDR_CORTEX_A720AE, 0, 0, 0, 1),
-> +	},
-> +#endif
->  #ifdef CONFIG_ARM64_WORKAROUND_SPECULATIVE_UNPRIV_LOAD
->  	{
->  		.desc =3D "ARM errata 2966298, 3117295",
-
-[Severity: Medium]
-Does ERRATA_MIDR_RANGE() block late CPU hotplug of affected Cortex-A720AE
-cores on heterogeneous systems?
-
-ERRATA_MIDR_RANGE() sets .type =3D ARM64_CPUCAP_LOCAL_CPU_ERRATUM, omitting
-ARM64_CPUCAP_PERMITTED_FOR_LATE_CPU.  If early boot CPUs are unaffected
-(for example with maxcpus=3D1 on another core), late-onlining an affected
-Cortex-A720AE core fails verify_local_cpu_caps() and calls cpu_die_early().
-
-Since arm_spe_pmu only checks ARM64_WORKAROUND_4679312 locally with
-this_cpu_has_cap(), using .type =3D ARM64_CPUCAP_WEAK_LOCAL_CPU_FEATURE with
-CAP_MIDR_RANGE() (like the TRBE and AMU driver-local workarounds) would
-allow late CPUs to come online.
-
-Also, config ARM64_ERRATUM_4679312 defaults to y without depending on
-ARM_SPE_PMU, so this capability is enabled even when the SPE driver is not
-built.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223021822.9348=
-43-1-leeonion.muyu@gmail.com?part=3D1
+On 12/18/2026 10:58 AM, Zide Chen wrote:
+> Some client platforms have a global enable bit, and no uncore PMU can
+> function until the uncore is globally enabled through the box_ctl of a
+> designated PMU (such as cNCU or sNCU).
+>
+> PMUs are registered in array order. If PMUs without box_ctl are placed
+> before the global control PMU, they are exposed to userspace while
+> global control is still disabled.
+>
+> Theoretically, there is a short window during registration where
+> perf_event_open() could start an event on an already-registered PMU
+> while the hardware counter is still frozen.
+>
+> Move the cNCU and sNCU global control PMUs to the front of the Meteor
+> Lake, Lunar Lake, Panther Lake, and Nova Lake uncore arrays so global
+> control is enabled before other PMUs in each array are registered.
+>
+> Unlike discovery tables where array indices map to hardware unit IDs,
+> the order of these static arrays does not otherwise matter because PMUs
+> register independently by name.
+>
+> Signed-off-by: Zide Chen <zide.chen@intel.com>
+> ---
+>  arch/x86/events/intel/uncore_snb.c | 16 ++++++++++------
+>  1 file changed, 10 insertions(+), 6 deletions(-)
+>
+> diff --git a/arch/x86/events/intel/uncore_snb.c b/arch/x86/events/intel/uncore_snb.c
+> index 055131c508ff..15e48b13b568 100644
+> --- a/arch/x86/events/intel/uncore_snb.c
+> +++ b/arch/x86/events/intel/uncore_snb.c
+> @@ -756,13 +756,17 @@ static struct intel_uncore_type mtl_uncore_sncu = {
+>  	.event_descs	= icl_uncore_events,
+>  };
+>  
+> +/*
+> + * Each uncore array must list its global control PMU (cNCU/sNCU) first
+> + * to enable the uncore before other PMUs in the array are registered.
+> + */
+>  static struct intel_uncore_type *mtl_msr_uncores[] = {
+> +	&mtl_uncore_cncu,
+> +	&mtl_uncore_sncu,
+>  	&mtl_uncore_cbox,
+>  	&mtl_uncore_hac_arb,
+>  	&mtl_uncore_arb,
+>  	&mtl_uncore_hac_cbox,
+> -	&mtl_uncore_cncu,
+> -	&mtl_uncore_sncu,
+>  	NULL
+>  };
+>  
+> @@ -1879,9 +1883,9 @@ static struct intel_uncore_type lnl_uncore_sncu = {
+>  };
+>  
+>  static struct intel_uncore_type *lnl_mmio_uncores[] = {
+> -	&adl_uncore_imc,
+> -	&lnl_uncore_hbo,
+>  	&lnl_uncore_sncu,
+> +	&adl_uncore_imc,
+> +	&lnl_uncore_hbo,
+>  	&adl_uncore_imc_free_running,
+>  	NULL
+>  };
+> @@ -1986,10 +1990,10 @@ static struct intel_uncore_type ptl_uncore_santa = {
+>  };
+>  
+>  static struct intel_uncore_type *ptl_msr_uncores[] = {
+> +	&mtl_uncore_cncu,
+>  	&mtl_uncore_cbox,
+>  	&ptl_uncore_ia_core_bridge,
+>  	&ptl_uncore_santa,
+> -	&mtl_uncore_cncu,
+>  	NULL
+>  };
+>  
+> @@ -2011,9 +2015,9 @@ void ptl_uncore_cpu_init(void)
+>  /* Nova Lake uncore support */
+>  
+>  static struct intel_uncore_type *nvl_msr_uncores[] = {
+> +	&mtl_uncore_cncu,
+>  	&mtl_uncore_cbox,
+>  	&ptl_uncore_santa,
+> -	&mtl_uncore_cncu,
+>  	NULL
+>  };
+>  
