@@ -1,59 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798025078;
-	b=SCpesGsKBYssBqvU8HwJiXwJ5ep0CKSWf799XwC+FMHlc1kbtipCpMW9DqO8F3nAIGxb
-	 r4xGTHvCaXBj2V/0HD1MkZsI2hjQkZflxqxr7p6TKKvJYx90oJDnARjsUvFrNIrXmkrKS
-	 o+N0qdurMuNXWrcYKQwbcWu3G7oBCcA9cbRmeHzmy3lh26qmcZ7w53q/RqUDI2XKXrUhh
-	 thnbVUeSX5emICZ34joPXlNwn+uxEuFMRgSiO8jThC0oW/lh1zu9g1IcG+GzvZPTJSnf4
-	 pG7SRnPZPgtPxymJ45bz6Dq6A+2bT4GFioxk8+W3G20WR8iBonEgnST/Mtgp1OTpqpg==
+	t=1798027093;
+	b=nGSuoZnroTW4lc5IJXEL+n7wy6T9VvsQ3/2DRqaCEq5G8iLSflIVn9add30WGA3kBQ+l
+	 ZdnVI+ggQ61DST96+NEjOrStlfaojcCLqTk9O8uLW7zf38uh08pWOsDBf6NqHyD+bq1mj
+	 0vEzk7TGzw1I8uK31yvb4H8xc9ZaZALa/NtX+3VjPot2GF6JNd2PQjy+NaM0xNIeeI3bU
+	 +BiDej7bDyoD0T+w1FQMGlPCK9s7pIqA3YHnpYEQl7qQk0a4VdhhPBpAYxwRrgIFG7Sc7
+	 ozXM2ea30V9Wfo5IdE6JJo+n8mvuE5a7XHXyNohXc7ytkAAVwbynmDI8ocN0PgQcv+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798025078;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=YCJda5ZaOJ9k4aWJQKgc64/JjtDXG9nzPV+PNvh34Qc=;
-	b=2QPLboExU+nXC7vpoPhdiDmu7mWwawAbNSjNhT5e7sTjMx3w1Jti7JUeLvgLjK4MURd4
-	 70d49lTI99VX1/HARHukGZV1gvpmHiROdZMGlw/spM08OnbJC8R3ZsEiEpBtLaf7VabSS
-	 7ywcJWIBiyWE0mNtUqefPfTKLTQwlKPsh/XOFkvHnv44tf6bnEXfehOjxDXbcmfu6R3Kv
-	 ROxx/yP74msmYZA/YOGgY+TP5N3z8/1Grye+6zG9L0MwnpWDF1fx9vy4rpUPccVGoOS2/
-	 EXDQY6pddBOHmGmsmdZWoj3bNUJKzR0B4yRaTWTqUcocQAaIqfnV6De3e2ToGhIJQmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798027093;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5mXTT4+NupgJHO3N+OlyWMxkh/1cV0EXX/nsm0ufsTY=;
+	b=equTRdcdeYTBHLF3t6Pi0tXKMzeidodZlsHBnrSqSLsln7S15rF4Mrm0DLuWIsseT9PR
+	 L7SIZU7LzIr0sdAXKb7cwW4ccaiD8ahAABPwz3TtrRtquJN0+BGO7RTl4oGYb2UBVQJx3
+	 te8lDwE+5af+N3sd2MT3/oIgkFywT0zfxxn3wwH5tFK2D41Raywn9SL0gtBOiTOBSeHdH
+	 hIOTKp3jSiafod3j/Wi5rzUro/L6h+4AOZN6fxVOgh/q61B3Fyi4ikt5VLQZG9qpoSY+S
+	 FzvD8KSFEPTmcJLz4WWmH58RVjX2FOKZ1P3xzohQI1RBTARYLkoDdxkYFRO1nNJpJvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Nucd8na7;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1D0A1606A31A;
-	Wed, 23 Dec 2026 11:24:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D0A1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=b0qRcWR+;
+	arc=none smtp.remote-ip=115.124.30.119
+Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64516606A68E
+	for <linux-perf-users@vger.kernel.org>; Wed, 23 Dec 2026 11:58:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64516606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Nucd8na7
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C1908152B;
-	Wed, 23 Dec 2026 03:24:34 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0A30B3F85F;
-	Wed, 23 Dec 2026 03:24:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798025077; bh=LsYX94aKuqSex2c62KHuWrICHt4o3sGeOeG1N8mHRZo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Nucd8na7KEsf7BggyIcnt+WCsBTHNQkmU9e0/vFvwpGwaCT72TaScZq1kby8cKUMC
-	 KcrzsCsnb5xbF2aD9EAGo5/+9mlR4Hky2Ddz0ADddiyeBB/RfC6rLCr+mFaB4Gi5uN
-	 TuqsSqmDRJGpKiiANUdF2XltvbcbuzUBz7LITDlA=
-Date: Wed, 23 Dec 2026 11:24:34 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: Liu Chao <liuc63@xiaopeng.com>
-Cc: Robin Murphy <robin.murphy@arm.com>, Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Lin Qiaojie <linqj@xiaopeng.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] perf: arm-cmn: bound the DTM offset of a watchpoint
-Message-ID: <20261223112434.GV7232@e132581.arm.com>
-References: <20261219084644.1667953-1-liuc63@xiaopeng.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=b0qRcWR+
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798027089; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=5mXTT4+NupgJHO3N+OlyWMxkh/1cV0EXX/nsm0ufsTY=;
+	b=b0qRcWR+sSZiUONakjARrdlgyAowKJgPcoGRskL+18M3H6vUUr/uVlftDDDn5CgQFo/yHK2B6Xps9o9eM6INE3rXGF4VyXuFFtA/yVLac/1/LZnbbE9/Qvoz7np7mZZW7UF7wAXU9x9Sn4/g0tgob/+56neUSQrhfx40OC134Og=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065140142;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=5;SR=0;TI=SMTPD_---0XIGSLbA_1798027072;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIGSLbA_1798027072 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 23 Dec 2026 19:58:08 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: will@kernel.org,
+	mark.rutland@arm.com
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH] perf: nvidia: Preserve C2C GPU peer indices
+Date: Wed, 23 Dec 2026 19:57:52 +0800
+Message-ID: <20261223115752.2334645-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -63,53 +61,81 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261219084644.1667953-1-liuc63@xiaopeng.com>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 04:46:44PM +0800, Liu Chao wrote:
+The C2C driver stores GPU instance masks in peer_insts[] by physical GPU
+index, matching the documented gpu_mask ABI. However, filter_default and
+the read-side iteration use nr_peer as both a count and an index bound.
 
-> @@ -2006,8 +2007,12 @@ static int arm_cmn_event_init(struct perf_event *event)
->  		if (eventid != CMN_WP_UP && eventid != CMN_WP_DOWN)
->  			return -EINVAL;
->  		/* ...but the DTM may depend on which port we're watching */
-> -		if (cmn->multi_dtm)
-> +		if (cmn->multi_dtm) {
->  			hw->dtm_offset = CMN_EVENT_WP_DEV_SEL(event) / 2;
-> +			/* An XP carries at most three DTMs */
-> +			if (hw->dtm_offset > 2)
-> +				return -EINVAL;
+If GPU0 is absent and GPU1 is enabled, peer_insts[1] is populated while
+nr_peer is 1. The default mask and iteration are therefore limited to
+peer 0, so default and explicit GPU1 reads return zero even though the
+hardware counters are enabled.
 
-Is this check necessary?
+Keep peer_insts indexed by physical GPU slot. Build filter_default from
+the enabled slots and iterate the full peer bitmap. Keep nr_peer as the
+actual peer count for sysfs reporting. CPU and NVDLINK retain their
+existing bit-0 defaults.
 
-I think the check against dn->dtm_count below should be sufficient.
-It would also avoid hardcoding the maximum number of DTMs per XP.
+Direct production-function KUnit tests with mocked properties and MMIO
+show the four GPU1-only cases failing before this change (5/9 tests
+passing) and all nine cases passing after it. The controls cover
+GPU0-only, GPU0+GPU1, no-GPU rejection, CPU and NVDLINK. ARM64 W=1 object,
+Image and module builds pass.
 
-> +		}
+Qoder, an AI coding assistant, helped analyze the index mismatch, develop
+the fix and production-function KUnit tests, and draft this description.
 
->  		hw->wp_idx = arm_cmn_alloc_wp_idx();
->  		if (!hw->wp_idx)
->  			return -ENOMEM;
-> @@ -2035,6 +2040,10 @@ static int arm_cmn_event_init(struct perf_event *event)
->  			hw->dn++;
->  			continue;
->  		}
-> +		if (CMN_EVENT_TYPE(event) == CMN_TYPE_WP &&
-> +		    hw->dtm_offset >= dn->dtm_count)
-> +			return -EINVAL;
-> +
->  		hw->num_dns++;
->  		if (dn->dtc < 0)
->  			memset(hw->dtc_idx, 0, cmn->num_dtcs);
-> @@ -2668,6 +2677,8 @@ static int arm_cmn_discover(struct arm_cmn *cmn, unsigned int rgn_offset)
->  		if (cmn->multi_dtm && (xp_ports > 0xf))
->  			arm_cmn_init_dtm(dtm++, xp, 2);
->  
-> +		xp->dtm_count = dtm - cmn->dtms - xp->dtm;
+Fixes: 2f89b7f78c50 ("perf: add NVIDIA Tegra410 C2C PMU")
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+---
+ drivers/perf/nvidia_t410_c2c_pmu.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-I find the following expression slightly clearer:
+diff --git a/drivers/perf/nvidia_t410_c2c_pmu.c b/drivers/perf/nvidia_t410_c2c_pmu.c
+index 8130dac67154..79f4b190136a 100644
+--- a/drivers/perf/nvidia_t410_c2c_pmu.c
++++ b/drivers/perf/nvidia_t410_c2c_pmu.c
+@@ -342,12 +342,12 @@ static u64 nv_c2c_pmu_read_counter(struct perf_event *event)
+ 	u64 val = 0;
+ 
+ 	filter_mask = get_filter_mask(event);
+-	bitmap_from_arr32(filter_bitmap, &filter_mask, c2c_pmu->nr_peer);
++	bitmap_from_arr32(filter_bitmap, &filter_mask, C2C_NR_PEER_MAX);
+ 
+ 	ctr_id = event->hw.config;
+ 	ctr_offset = nv_c2c_ctr_offset[ctr_id];
+ 
+-	for_each_set_bit(filter_idx, filter_bitmap, c2c_pmu->nr_peer) {
++	for_each_set_bit(filter_idx, filter_bitmap, C2C_NR_PEER_MAX) {
+ 		inst_mask = c2c_pmu->peer_insts[filter_idx];
+ 		for_each_set_bit(inst_idx, inst_mask, c2c_pmu->data->nr_inst) {
+ 			nv_c2c_pmu_check_status(c2c_pmu, inst_idx);
+@@ -831,6 +831,7 @@ static int nv_c2c_pmu_init_filter(struct nv_c2c_pmu *c2c_pmu)
+ 		bitmap_from_arr32(c2c_pmu->peer_insts[0], &cpu_en, data->nr_inst);
+ 
+ 		c2c_pmu->nr_peer = 1;
++		c2c_pmu->filter_default = BIT(0);
+ 		c2c_pmu->attr_groups = nv_c2c_pmu_cpu_attr_groups;
+ 	} else {
+ 		u32 i;
+@@ -850,6 +851,7 @@ static int nv_c2c_pmu_init_filter(struct nv_c2c_pmu *c2c_pmu)
+ 						data->nr_inst);
+ 
+ 				c2c_pmu->nr_peer++;
++				c2c_pmu->filter_default |= BIT(i);
+ 			}
+ 		}
+ 
+@@ -862,8 +864,6 @@ static int nv_c2c_pmu_init_filter(struct nv_c2c_pmu *c2c_pmu)
+ 		c2c_pmu->attr_groups = nv_c2c_pmu_gpu_attr_groups;
+ 	}
+ 
+-	c2c_pmu->filter_default = (1 << c2c_pmu->nr_peer) - 1;
+-
+ 	return 0;
+ }
+ 
+-- 
+2.47.3
 
-    xp->dtm_count = dtm - &cmn->dtms[xp->dtm];
-
-Thanks,
-Leo
