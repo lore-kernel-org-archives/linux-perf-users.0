@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797986908;
-	b=limlmpjobslFSXCYigLPEnfzopKyWZmZ9SpI8+3ymWU5utznkP+YXVit2nInpB7PbcKC
-	 d4cBJnyD9/jWzwVXfvEaDO51/tTXLZnMCFYLa+LK6KhIMMMnBIfj+ZD78kRgIHK3rlXNJ
-	 c3/8xliIbqndJLfvhNXTG4UzlfFbCGMakVrNBZRM3EDDOv+GUKio/iGVN0pSTLVpX9iTN
-	 IloovsR/jKexub04aqDjrE9EWWsTfo5+DhWduexd32WYp1CtNGohofQAJzs2GtoGVgTP1
-	 s1fni+1/A9A33XrXTjLkjejdYyCHyJAXD2+rti8rON+g2813lqjTZVwWYWRUlCj3HyA==
+	t=1797986951;
+	b=JCjkO41zw2KuTZWC4L2CGvTHVYeVbe/urfySdRmwsou/zKCHThO2LQRaZu6F7uxuDA/8
+	 7m5UBQEboRjWfXuPBBzaW4FpKLAU52kLmUhp0j9hUe1dQnLIAtCfmHZrJ2cEiBkbZ+REn
+	 QseWntpLUhbCIYl9ng5W7IUkBBLIi9GOTk3hMhJTtrGm5YliKQMOTHjgw1Xy3dlxXFTg6
+	 YadVMNuKcQDrMXu3aN0C0Yj+Scc8eIgef+gVBuPnFso+mHW3m6oQ4ghfXWLsiX2NwM16G
+	 Y+9QKmYbkRPg7DyeBDeaX6zUKs0abdLHwSAJv9N3rQch0gtht8V0VfhmQZ5j8yP6zeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797986908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797986951;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=J298uCrq0b4dJyPTQahrqhUkGaSQ19av/uD2JhuDOwA=;
-	b=nwB9rj39E4Dueh8fgSbQztTXzPXDgwtclW6TcZyjb1vYWuxOaHFaRK8gP/3wVLf4LbGF
-	 PPBxbzLA1Nwia0E8mXLGLa6KfxwQjNsSaulrwFimT5r6vmMX0j0X14KfFTo5cwHfKMhsN
-	 Kut34HXpJFq+SWfZ+pfAdWEQ7xEW6T2gVHYVQZGxIduxQmD0wfGLa54WmRFUJKNJWIKSG
-	 DcCjl1pvyS4soy+MLfJuF4c5N7E5RuRJOSNsI4fTur7xKVnr/2JSHWyjjV9yBozNEUjXk
-	 XRPBW0nBpzHhThlkSy7FotO0AQVsB41EJ/0E/3JS+V5D14uBsBrBt7FMWk35FG3MmjQ==
+	bh=VxPPX4EaQSLCqGUityAScchjxqqgt4l73NalNKmIbXw=;
+	b=pLfCIhxrBp0qgS6HSgx0wD2+HAD/6hKelzz6R3deLE2ITtII2FQaDUFLXlugKFbB7sZ1
+	 6ZaPOWyo1a8jCFJrmr8Tlewh1b1L2pxAZu6ziBZOEFmKfj8DZvKi3d0KtD8XIjf5/lAjx
+	 xzb8u3489oRj+STvzYWR1Duu1ayeTdiJ5+S8FBux9Zf/Fm+jn1ok9PRdAbKCac0nHfVlV
+	 OL7dGsgl4hhcPiJRh197Noo2wqEXW3dZBYSkg8W3D+17gz1EMCcF82O/ThGSySZXej7Io
+	 3XDvesOyI3lL2fWI0gB5kVHQAhU12pU+QhEqfwPjuNcxvBWg8ZjSdU0RVmxJlVJs9Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jgdo3zJw;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j1lQDJRB;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E335606A31A;
-	Wed, 23 Dec 2026 00:48:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E335606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53185606A681;
+	Wed, 23 Dec 2026 00:49:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53185606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jgdo3zJw
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j1lQDJRB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797986909; x=1829522909;
+  t=1797986951; x=1829522951;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=J298uCrq0b4dJyPTQahrqhUkGaSQ19av/uD2JhuDOwA=;
-  b=jgdo3zJwiuuAx0tLIPS4LgLFZU1+m0xh6oWtGQMUpQnbLe3vz6J5pqyw
-   CiSEainy+UIO/WF+TWQt9DN0K2pzZJ6iYuD/asMZOi+BEwbmIcMjO9Il8
-   6CJLkUrImJWyfhE9YT7dLjJIIQwVw3SLLB7rFHPofXWSBGllzpJt32bV2
-   toOA5zd6xMTXwaRwO8kIvO/Qc7ia6uEoLHkbCGLyqUwyiMV+/J4YLz/BY
-   TavndoQQAkdyEoCTU7lMFosFtcGFEKzlpZ3yTybZq4euw1GIMGR6Nnxq1
-   ueyVv2IrYCJxTmlUQAy9bfMP5IThcET5BSBsM3J1tFuw4Mmd7jz8A9iu8
-   g==;
-X-CSE-ConnectionGUID: siQrhU57QN6Y3znSWKE+YQ==
-X-CSE-MsgGUID: f1tqjLFzTievtvMHeaTSQA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7074046"
+  bh=VxPPX4EaQSLCqGUityAScchjxqqgt4l73NalNKmIbXw=;
+  b=j1lQDJRBvCIo3VTTYHSKr/8RL6kvmY4OS0u81S6dj/7uD1xXC7ehEBtO
+   Ag/fVEL6wzhlYrriJF1cLJvc9gL06NCJmJioboYA1Ir2yn7fAU9Ul2p2C
+   VOi/Tty++JoqNKNT5ohBmTypNJGkXZP5WE2hrGld8SfhZEqkDvdwrozSF
+   WLqN1km+08CFd7WnajL1EcQ7cvHRdP3EuDvymJKU4WrEzKnzOM7Q0t0aT
+   IxvMiqdPktUbCsVhtyKv+JJ5JTWV5M1aXz5c4MvAViJ6sdbSRlmxpGM6r
+   PhjaAduC+an2wY8QHtQm03SqLgsKRfIpUDkoPKJz3yOkei341tbitoYQW
+   w==;
+X-CSE-ConnectionGUID: m+XXexpqQCGpMCJt3lnNHQ==
+X-CSE-MsgGUID: wz78UbsIRQCwNAoWkg0hbA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="6961664"
 X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7074046"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 16:48:27 -0800
-X-CSE-ConnectionGUID: 1eCrSMqNTgaS8GcMAN99vA==
-X-CSE-MsgGUID: q7RcADjHSKK6tMDhwS3yYw==
+   d="scan'208";a="6961664"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 16:49:10 -0800
+X-CSE-ConnectionGUID: /8GvOeVaT2eYCZwNb46CNA==
+X-CSE-MsgGUID: p/cKW6/cSkCSfyAVSjZaGA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="16926483"
+   d="scan'208";a="10745366"
 Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 16:48:23 -0800
-Message-ID: <dca815ed-e03c-45d9-9ccb-fdd86ff2afcc@linux.intel.com>
-Date: Wed, 23 Dec 2026 08:48:21 +0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 16:49:07 -0800
+Message-ID: <7c6f767d-e81e-4302-b67d-fb7da7da1eb7@linux.intel.com>
+Date: Wed, 23 Dec 2026 08:49:05 +0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -73,8 +73,8 @@ List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 04/23] perf/x86/intel/uncore: Fix SKX CHA TID filter
- domain index
+Subject: Re: [PATCH 05/23] perf/x86/intel/uncore: Fix SNR and ICX CHA
+ filter_tid format
 To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
  Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
  Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
@@ -84,64 +84,41 @@ To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
 Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
  linux-perf-users@vger.kernel.org
 References: <20261218025839.6536-1-zide.chen@intel.com>
- <20261218025839.6536-5-zide.chen@intel.com>
+ <20261218025839.6536-6-zide.chen@intel.com>
 Content-Language: en-US
 From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261218025839.6536-5-zide.chen@intel.com>
+In-Reply-To: <20261218025839.6536-6-zide.chen@intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 
 On 12/18/2026 10:58 AM, Zide Chen wrote:
-> In skx_cha_hw_config(), the TID filter domain index was set to
-> SKX_CHA_MSR_PMON_BOX_FILTER_TID (0x1ff). However, the constraint
-> allocator __snbep_cbox_get_constraint() treats reg1->idx as a bitmask
-> of logical filter domains (bit 0 for TID, bit 1 for LINK, bit 2 for
-> STATE, etc.).
+> On SNR and ICX, the CHA filter_tid field in FILTER0 is 9 bits wide
+> (bits 0-8), matching SKX_CHA_MSR_PMON_BOX_FILTER_TID (0x1ff). However,
+> snr_uncore_cha_formats_attr defined it with filter_tid5 (config1:0-9),
+> which exposes an invalid tenth bit.
 >
-> Setting 0x1ff claims ownership of all filter domains, preventing
-> concurrent events on the same CHA box from using other filters and
-> forcing unnecessary event multiplexing. For example:
+> Update the format attribute to use filter_tid4 (config1:0-8) to match
+> the hardware specification.
 >
->   $ perf stat -a \
->     -e uncore_cha_0/event=0x35,umask=0x31,tid_en=1,filter_tid=0/ \
->     -e uncore_cha_0/event=0x34,umask=0x31,filter_state=1/ \
->     -- sleep 1
->
-> Without this fix, the two events time-multiplex (~50% time each)
-> instead of counting concurrently at 100% time.
->
-> Set bit 0 (idx = 0x1) for the TID filter domain so that a TID filter
-> event on SKX claims only the TID filter domain instead of all of them.
->
-> Fixes: e324234e0aa8 ("perf/x86/intel/uncore: Fix filter_tid mask for CHA events on Skylake Server")
+> Fixes: 210cc5f9db7a ("perf/x86/intel/uncore: Add uncore support for Snow Ridge server")
+> Fixes: 2b3b76b5ec67 ("perf/x86/intel/uncore: Add Ice Lake server uncore support")
 > Signed-off-by: Zide Chen <zide.chen@intel.com>
 > ---
->  arch/x86/events/intel/uncore_snbep.c | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
+>  arch/x86/events/intel/uncore_snbep.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 >
 > diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
-> index cd2676bb76ed..626cc4ed063d 100644
+> index 626cc4ed063d..37933f94c278 100644
 > --- a/arch/x86/events/intel/uncore_snbep.c
 > +++ b/arch/x86/events/intel/uncore_snbep.c
-> @@ -3573,9 +3573,13 @@ static int skx_cha_hw_config(struct intel_uncore_box *box, struct perf_event *ev
->  	struct hw_perf_event_extra *reg1 = &event->hw.extra_reg;
->  	struct extra_reg *er;
->  	int idx = 0;
-> -	/* Any of the CHA events may be filtered by Thread/Core-ID.*/
-> +
-> +	/*
-> +	 * Any of the CHA events may be filtered by Thread/Core-ID,
-> +	 * which corresponds to filter domain bit 0.
-> +	 */
->  	if (event->hw.config & SNBEP_CBO_PMON_CTL_TID_EN)
-> -		idx = SKX_CHA_MSR_PMON_BOX_FILTER_TID;
-> +		idx = BIT(0);
-
-Are there macros for these logic filters? It's not such intuitive to
-directly use BIT(0) here. Readers don't directly know what BIT(0) is.
-
-
->  
->  	for (er = skx_uncore_cha_extra_regs; er->msr; er++) {
->  		if (er->event != (event->hw.config & er->config_mask))
+> @@ -4516,7 +4516,7 @@ static struct attribute *snr_uncore_cha_formats_attr[] = {
+>  	&format_attr_tid_en.attr,
+>  	&format_attr_inv.attr,
+>  	&format_attr_thresh8.attr,
+> -	&format_attr_filter_tid5.attr,
+> +	&format_attr_filter_tid4.attr,
+>  	NULL,
+>  };
+>  static const struct attribute_group snr_uncore_chabox_format_group = {
