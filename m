@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798139733;
-	b=1soRXEzfho/bt6UcpYJf8d1gDLQeN9foR/rSMsUYBFGbmnIIZET9mExOH1I91ycdLFA3
-	 Qly7J7eck/tHtfKf8CAICMAxTL/LZeZODG69GIOPwdZ3SYi+6e3xyz1MI1WihCTf2GzB4
-	 UkDhA7EOZjGNVF6ooVa3NLym90cbZl277tLK6HysOs9k5T491Ms/Z9LAB9j0VW8CkDZ2u
-	 qqOV+DUGGwYydWzkYyiZNH4Q1Z7TJafkO2oqTI1RQLVfSSsJp2UiSoCR9WZXvmHmU5lYI
-	 JeA7q3rYVMScsBh2BX+V5D+tdC9tALjwndmAPY3nOBe//iqLRTam4ZA3yLxkrqI6J9g==
+	t=1798139822;
+	b=monc7/PAex/oHueRZf637vVIds+NOcayfbQaQvybwlGX2DpOIUQYUGt/zknlme523AzT
+	 f7qs96vtVlOFMBvi6r7CYlo97T7FNmqRbyDmeRtvG+1FwVXoGZqb9a2FLBWlMynaVmvBB
+	 RlhXA69//20JDmcAb/Rt7q4BG3rl71mQmf1fiG5deZxapX8143GsaoefsoHmUXuW43ByL
+	 1kkVHF6qY1Fa+HDIh+AknYmm8ErDJ/b+uLaWyLQFYFdIB+DrNNPVjDBRVRnCJIfWETXGz
+	 Kn9XV3mxlMHsop5oH9wvAGl3UkgqBoROLwXHgMkUOLXfHUn74qt83L9nMuzNdcJFAKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798139733;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798139822;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=gzy/Npya2kS5NvXFm/2il+Z78o00+lCCSfhIxwMDE6k=;
-	b=dCBpMBxWm5+5EgCddyIFOUyOgDVI7kHSMgJh4xEYsrQrTVF/Yf3mG2IUsXdBjAPgR2i0
-	 2UVMdLIY3dY5oGoYc6DEIYOkzWBeZH8Jgxgaolm+/nqQI5Pgq4XttlQgObbjtpzOvkTTE
-	 kBccK9jkQ+qU4ze2hRtJoWqARJ3soEekZIT7ANragGLbHBbeQxvpMWLPxsVPgLk4tk+1W
-	 X/mERP0hcyCyRK509mZn8cmB8K+YXAtRP0yOMZkyfItq8uaWqhK+9mKuT9LlpJQw9KhHF
-	 T7iHNGpryrZ+p79uv/OQdtLIcoKRrh8czd11PeBokpQIXtj6G9HKpq7CmPhJj6fOJWg==
+	bh=Eo0WeffQ9KDCE4byiXONgdC7SE3OU96X9mVFs1ynRPU=;
+	b=cw/PvintTZSI8CpJAVBzG/h2hjsky6z5Cypm45LjFYMfhYU5iPP6DlnSEuZd09oq2KSl
+	 KdmsQkuocabpk5tjdThVievhoq3kPMxkSDNi+UpQq2vWefF0UdCDab/PZq5xm+0/wepSs
+	 Ol/NrmcGbd2Fg1b92wVSGDUoSl/Kb6rbT7BUqGfxezoONAEJhSfA8zf7PxaikNjZDC/KR
+	 R+R9SYkfo/6zT0SHn9C4L1Nhw1FOKJIpokkxHAOtcEuJTuBNxJKxXaxJ0jSKxMYbr77KF
+	 aLzC5JYDrGKn7wyE1dIVeoTc8v6WofBMtrvbRCgRZFjKsE6UW/rm0/fQHfH+dH/+f+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9yfxZpn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cyq7tZCz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD8D6606A33B;
-	Thu, 24 Dec 2026 19:15:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 848EC606A31A;
+	Thu, 24 Dec 2026 19:17:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9yfxZpn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F2BC1F000DB;
-	Thu, 24 Dec 2026 19:15:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cyq7tZCz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC0E21F000D9;
+	Thu, 24 Dec 2026 19:17:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798139733;
-	bh=gzy/Npya2kS5NvXFm/2il+Z78o00+lCCSfhIxwMDE6k=;
+	s=k20260515; t=1798139822;
+	bh=Eo0WeffQ9KDCE4byiXONgdC7SE3OU96X9mVFs1ynRPU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=R9yfxZpn0kb+h39See+je6/pRWMWvOAkL5710n+fdZdmh6GJ9CQcFwZF7tB5V+HSi
-	 QpToPtq+T/v4LK2VjYHefYM3lJINhCO1CHYpTKRRCAyoGLGFDerKw8ALQjWhGDAOAv
-	 hF0bN3xIHiuKTvHlk3ZpZUAykS4/AXSRfQavHVYXp8smQFYqsA9Soh3D77SFFc7B+V
-	 wXGyvtFEyRrl1/NfMVaLvxSWx4APukdxzKhNn7Vc64TZ3ODdt2m3g97NGxQUT9zcQt
-	 bnWGQLNLb9O400gmmDjz43giAC6su6wxs2w776w5asjTj3NO5H6ZrGZUZzwlq/PZYU
-	 H/DexbCyVE53Q==
-Message-ID: <sashiko-outbox-287636@kernel.org>
+	b=cyq7tZCzGos6X+PqEt/Yad2cUEXatmJFw37TvT+SBtgNWaepUBr/aHbzm076EFe0q
+	 H6SLcWuAi75j76yt7i9QmoHk1QqIQEsMu/ZnN1j0TEWXOkqbM3h6JeF4SFouwyScfZ
+	 NsmhPuPIYqFFToBOlOJChHhFlkstCMyvEoe/lRLVGMl4WbBoDx4UR9h76h0Pf3Ewb8
+	 0C2C2ZCRxR0DZaBgGtI7wj208di/1VFwCQdApKXrmvVY/LiphcWOFKCREb6LBX66Al
+	 Rof87ZX03KrsDlCoysSUWj+K5BBtRsH+6kkPMq1MOiuQ7CRkz6zuvXH0RO0FbYz9yS
+	 EXnmqwBRmu1Pw==
+Message-ID: <sashiko-outbox-287642@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 17/33] MIPS: mm: tlb-r4k: do not allocate memory for
- TLB uniquification
+Subject: Re: [PATCH v2 25/33] MIPS: Loongson2EF: mark the bonito dma_timeout
+ interrupt IRQF_NO_THREAD
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
 Cc: linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, linux-gpio@vger.kernel.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261224-rt-mips-preempt-rt-v2-17-be8ce9341ef3@bootlin.com>
+In-Reply-To: <20261224-rt-mips-preempt-rt-v2-25-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
- <20261224-rt-mips-preempt-rt-v2-17-be8ce9341ef3@bootlin.com>
+ <20261224-rt-mips-preempt-rt-v2-25-be8ce9341ef3@bootlin.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,107 +61,50 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 19:15:33 +0000
+Date: Thu, 24 Dec 2026 19:17:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mips: mm: global lock in r4k_tlb_uniquify() serializes
-  CPU_PM_EXIT wakeups
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] MIPS: Fixes trailer cites 42d226c7248a instead of 0f462e3c1281
+- [Low] MIPS: stable+noautosel wrongly assumes PREEMPT_RT is needed for
+  threadirqs
 --
 
-commit 7184297831285919e08aa609863bc291592ef5e6
+commit 83d2ea70217c74e45ed8d418b87632696cd6fd1c
 Author: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
 
-MIPS: mm: tlb-r4k: do not allocate memory for TLB uniquification
+> MIPS: Loongson2EF: mark the bonito dma_timeout interrupt IRQF_NO_THREAD
+>
+> On Loongson 2E, the bonito dma_timeout interrupt is requested from
+> arch_init_irq(), before kthreadd exists. With forced irq threading,
+> creating its irq thread dereferences a NULL kthreadd_task.
+>
+> Request it with IRQF_NO_THREAD. No need to worry about this handler
+> adding latency: it is no_action().
+>
+> Fixes: 42d226c7248a ("[MIPS] New files for lemote fulong mini-PC support")
 
-This commit replaces the per-call temporary buffer allocation in
-r4k_tlb_uniquify() with a persistent global buffer allocated once via
-memblock_alloc_raw() and protected by a raw spinlock.
+[Severity: Low]
+Should this cite 0f462e3c1281 ("MIPS: Allow forced irq threading") instead?
 
-> diff --git a/arch/mips/mm/tlb-r4k.c b/arch/mips/mm/tlb-r4k.c
-> index 78bafa317fa6f..17c6c8790f948 100644
-> --- a/arch/mips/mm/tlb-r4k.c
-> +++ b/arch/mips/mm/tlb-r4k.c
-> @@ -751,6 +751,11 @@ static void __ref r4k_tlb_uniquify_write(struct tlbe=
-nt *tlb_vpns, int tlbsize)
->  	}
->  }
-> =20
-> +/* Uniquification buffer, shared by all CPUs and protected by tlb_vpns_l=
-ock. */
-> +static struct tlbent *tlb_vpns_buf;
-> +static int tlb_vpns_buf_entries;
-> +static DEFINE_RAW_SPINLOCK(tlb_vpns_lock);
-> +
->  /*
->   * Initialise all TLB entries with unique values that do not clash with
->   * what we have been handed over and what we'll be using ourselves.
-> @@ -758,17 +763,27 @@ static void __ref r4k_tlb_uniquify_write(struct tlb=
-ent *tlb_vpns, int tlbsize)
->  static void __ref r4k_tlb_uniquify(void)
->  {
->  	int tlbsize =3D current_cpu_data.tlbsize;
-> -	bool use_slab =3D slab_is_available();
-> -	phys_addr_t tlb_vpn_size;
->  	struct tlbent *tlb_vpns;
-> +	unsigned long flags;
-> =20
-> -	tlb_vpn_size =3D tlbsize * sizeof(*tlb_vpns);
-> -	tlb_vpns =3D (use_slab ?
-> -		    kmalloc(tlb_vpn_size, GFP_ATOMIC) :
-> -		    memblock_alloc_raw(tlb_vpn_size, sizeof(*tlb_vpns)));
-> -	if (WARN_ON(!tlb_vpns))
-> +	/*
-> +	 * The boot CPU gets here before the slab allocator is up, so the
-> +	 * buffer comes from memblock. It is kept for the secondary CPUs and
-> +	 * for CPU PM exit, which get here with interrupts disabled, where
-> +	 * memory cannot be allocated on PREEMPT_RT.
-> +	 */
-> +	if (!tlb_vpns_buf && !slab_is_available()) {
-> +		tlb_vpns_buf =3D memblock_alloc_raw(tlbsize * sizeof(*tlb_vpns),
-> +						  sizeof(*tlb_vpns));
-> +		if (tlb_vpns_buf)
-> +			tlb_vpns_buf_entries =3D tlbsize;
-> +	}
-> +	if (WARN_ON(tlbsize > tlb_vpns_buf_entries))
->  		return; /* Pray local_flush_tlb_all() is good enough. */
-> =20
-> +	raw_spin_lock_irqsave(&tlb_vpns_lock, flags);
-> +	tlb_vpns =3D tlb_vpns_buf;
-> +
->  	htw_stop();
-> =20
->  	r4k_tlb_uniquify_read(tlb_vpns, tlbsize);
-> @@ -782,10 +797,8 @@ static void __ref r4k_tlb_uniquify(void)
->  	tlbw_use_hazard();
->  	htw_start();
->  	flush_micro_tlb();
-> -	if (use_slab)
-> -		kfree(tlb_vpns);
-> -	else
-> -		memblock_free(tlb_vpns, tlb_vpn_size);
-> +
-> +	raw_spin_unlock_irqrestore(&tlb_vpns_lock, flags);
->  }
+Commit 42d226c7248a ("[MIPS] New files for lemote fulong mini-PC support")
+predates both IRQF_NO_THREAD and MIPS forced IRQ threading.  The boot crash
+was introduced when that commit selected IRQ_FORCED_THREADING for MIPS
+without marking dma_timeout IRQF_NO_THREAD.
 
-[Severity: Medium]
-Can tlb_vpns_lock regress idle wakeup and RT latency on SMP systems without
-EHINV?
+> Cc: <stable+noautosel@kernel.org> # MIPS doesn't support PREEMPT_RT yet
 
-On CPU_PM_EXIT from cps_nc_enter() (CPS_PM_POWER_GATED cpuidle),
-cpu_pm_notify() runs notifiers in parallel under RCU.  Holding a global raw
-spinlock with IRQs off across the full TLB read, sort(), and TLB write
-serializes concurrent wakeups and bounces the buffer cachelines across CPUs.
+[Severity: Low]
+Is stable+noautosel appropriate here?
 
-On coupled-VPE CPS systems such as MT7621, sibling VPEs wake together and
-cpuidle_enter_state_coupled() spins until all siblings finish cpu_pm_exit(),
-multiplying wakeup latency.  On PREEMPT_RT, a non-RT CPU exiting idle can
-also block an RT CPU with interrupts disabled.
+MIPS unconditionally selects IRQ_FORCED_THREADING, and on non-RT kernels
+booting with threadirqs enables force_irqthreads_key in parse_early_param()
+before init_IRQ() runs.  Existing stable Loongson 2E kernels booted with
+threadirqs already hit this NULL pointer dereference.
 
-Since setup_nr_cpu_ids() and setup_per_cpu_areas() run before trap_init(),
-allocating one buffer per possible CPU with memblock_alloc_raw() would avoid
-both the global lock and cacheline bouncing.
+Dropping stable+noautosel (or replacing it with stable@vger.kernel.org)
+would allow stable kernels to pick up the fix.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-rt-mips-pr=
-eempt-rt-v2-0-be8ce9341ef3@bootlin.com?part=3D17
+eempt-rt-v2-0-be8ce9341ef3@bootlin.com?part=3D25
