@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.230
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798089395;
-	b=HCFmcOftfLim1siWxuRulH8i1z42UnP3HSXB08M9mp8L19XiE/HNjk9lE2Vn0zO6p/va
-	 1FFAJHqSeUHmbGtq5GpWeBXe4lvX4B4ezNQT6E+Dlv4SSvsD0nYWNGjGLCmwCnmZTJGU1
-	 jLTu25bxq0F2tFKE3jnicObCrvvlT4nzOa/a7c19/KBSy8Vqbbjma1uqf4nkzXwbVodM9
-	 y4R5aFtUadM2EqTz34zeL9JKcspUf1YGEMZ2+dJVQIJvdgME5bfsZNLfzwnRcfMLciORK
-	 K4QyN9ZC//awGKOae47tOvCnI4QT0czzDZ0la0lXRNoVNve/4ewr8SKEoNeoUzNMqWw==
+	t=1798097700;
+	b=Jr/J21BthOboTR3SMyTM3ti4+3DpVfCgndCUzXyL88Jk9iKYnkXH5Clh8nXKh5MBnyIk
+	 uinoad+UA4xDTrG7T+CaPVzgCbMgNSkmJsTcWEGzdOiYM7d5gyEZcApaTYKLBDKOJObZj
+	 nhg7PkzUyfIjBimP9ZeRlPK+H2EolGKDLAoewRWLVEcT/U7CHHKa0u9sLraEaqVSX8X3a
+	 x4JwRxECc7FSrQHw7vPMh8zRbcCSOFKu829LyOXpNDEWlArG8KXry7zrDcO+NzUS+9dzk
+	 iM2oCINJY7LZSPRd8fOaFM/eAfMBvPLggSKyIkiScTPnEAI3THvSOX4Ciu17Jf7Z2YQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798089395;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=O5FvnjpR0K4lb6SNrokjSyxZJfOqhHXyywncURygI5Q=;
-	b=d7No0MqRgalZX46z3MeU1GBfJ1NQtphtIGTIOJFkLLDIh+6IQR7TjXwMAgvxWgZlj4uZ
-	 fzugR6OaylgO97rXUSz1va4j7VMPRWSS/rhqNSpreBCbdsg0cw6112CE+lpnC64SCi3ho
-	 0y9B47G3/eNEqSdTsIVzUHINPlOUTT5xpdgn/2DLSKBw/SN3OveyujNevl3Or7HROFApd
-	 cVxb+vpP58EN1vWCkM5DtgyN7VSlYppmFETjMbwTdJujoNjHlZdoteWMVGVj1izdW3Aoy
-	 tPPEnI7xJFDpoRNlISNRgnCOpTsIYk15DyNiIxqrqd9TcX8P7JFUpOHnQTZc8WFkgvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798097700;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qYQR8lzQ/JmyBPp1REFaCmzpF51x3vYwomTncupPu+g=;
+	b=yac0myrB1MmlBX8yyZCrKkyvgdKUUeoVudu3MtROBvSq42QvEMUqFzN+uqqI9DIu8jlR
+	 D612Eqoc17S3AVuPPhVi8SQhrmDU4Ye1lrn2YzosdJaodSFtL6odWITSA+3njIgWKilcr
+	 OpMBtaiuJa8865WSPCVCZiOHg4NKs6PmUcXpGFpHj+nSe78r7HIFXLUq5zbM24Vjc1RqO
+	 DDZIpVhyjFvKqvTK/Qs5EUOjXH6nTur8+zCOW2aPmb8iCBOo5NPmIk3wUFeSr+sinqv7m
+	 1v2/+yBEVysT6inhB7wfVS7cjfHEmAmRTRYaqaQ2PFbSN0c3Yyst1eHFNBandGR47tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DV+xsnDG;
-	arc=none smtp.remote-ip=91.218.175.230
-Received: from out-230.mta0.migadu.com (out-230.mta0.migadu.com [91.218.175.230])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="moq42mY/";
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C44606A334
-	for <linux-perf-users@vger.kernel.org>; Thu, 24 Dec 2026 05:16:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2C44606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E54606A31A;
+	Thu, 24 Dec 2026 07:34:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02E54606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DV+xsnDG
-X-Envelope-To: linux-perf-users@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=71b8X6hE+f7cUpyUs/kbWEgeUMbrT3vTqqagzeqDtfs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798089391; v=1; x=1798694191;
- b=DV+xsnDG8CggYe+Du0fG14wb/jJpLmfaw4W4TxCICBkeRivs6Yi6y/GU22HhFXCA8R9dnxHN
- JuCCrkYjbAvWgMnswjwApvh2OzbVZGxLxs00vcpthQp0KmcCcXjnhQLa925vULsmW29w+cr3W79
- 1DlxzIN7iHxMsED0YoPlLeG0=
-X-Envelope-To: linux-perf-users@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id cd4dac563a2aba2e;
-	Thu, 24 Dec 2026 05:16:30 +0000
-X-Mizu-Trace-ID: cd4dac563a2aba2e
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <a4f7b85e-8170-4c43-9a97-ac0d360f5f92@linux.dev>
-Date: Wed, 23 Dec 2026 21:16:24 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=moq42mY/
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798097689; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=qYQR8lzQ/JmyBPp1REFaCmzpF51x3vYwomTncupPu+g=;
+	b=moq42mY/0ZrnbvXy5cxfxmPc9E4xa3nrWaulJ7jCv8VNd08Q0bXYwKE2mShUhKvBgtg3zqjVIlrJlYsJgnJXEnr8F4nmF8BAmVhZ/zpdflPov5hQlPVCfnvsu8eHUaHLNjQzoWAkmm3i5KNUcL4vnFvnjqVBKlKGZNJIJObvcvM=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R491e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065140142;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XIPoVrD_1798097677;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIPoVrD_1798097677 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 24 Dec 2026 15:34:49 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>
+Cc: Besar Wicaksono <bwicaksono@nvidia.com>,
+	Ilkka Koskinen <ilkka@os.amperecomputing.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v3] perf/arm_cspmu: nvidia: Reserve TGT address filters at add
+Date: Thu, 24 Dec 2026 15:34:37 +0800
+Message-ID: <20261224073437.2881390-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261218060817.419180-1-jiangtianfeng@linux.alibaba.com>
+References: <20261218060817.419180-1-jiangtianfeng@linux.alibaba.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -58,64 +66,276 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 0/4] uprobes: Don't stall fork() when
- mmap_lock is busy
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com,
- peterz@infradead.org, jannh@google.com, eddyz87@gmail.com, memxor@gmail.com,
- mhiramat@kernel.org, jolsa@kernel.org, akpm@linux-foundation.org,
- liam@infradead.org, surenb@google.com, david@kernel.org, vbabka@kernel.org,
- hughd@google.com, kees@kernel.org, mingo@redhat.com, tglx@kernel.org,
- x86@kernel.org, gourry@gourry.net, martin.kelly@crowdstrike.com,
- andrey.grodzovsky@crowdstrike.com, linux-open-source@crowdstrike.com,
- linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261216034126.786115-1-jp.kobryn@linux.dev>
- <DNMI008AK7YW.1EILB8ME2WB5D@gmail.com>
- <af0c8f42-5a02-4c19-9e78-ff5acd6b10af@linux.dev> <ayVQdeotgdsx7ZI9@gremlin>
- <1e514b3b-1661-4913-9cb9-d8d32ff5b534@linux.dev> <ayV0ZGOfSrMpPRdE@gremlin>
- <ayV13vZnYfP-M4NO@gremlin> <8a28bfcb-8404-459b-8ccb-c145b13b754c@linux.dev>
- <ayvpoqhS0PES-hDM@gremlin>
-Content-Language: en-US
-From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
-In-Reply-To: <ayvpoqhS0PES-hDM@gremlin>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/23/26 7:33 AM, Lorenzo Stoakes (ARM) wrote:
-> On Fri, Dec 18, 2026 at 10:51:21AM -0800, JP Kobryn (CrowdStrike) wrote:
->> On 12/18/26 10:05 AM, Lorenzo Stoakes (ARM) wrote:
->>> On Fri, Dec 18, 2026 at 06:01:09PM +0000, Lorenzo Stoakes (ARM) wrote:
->>>> Hmm but we're talking about quite a big redesign in v3? It's last working day of
->>>> -rc7 and you're talking about a respin right?
->>>>
->>>> You're also putting a bunch of work in the fork path too potentially here in
->>>> dup_mmap().
->>>>
->>>> I don't want any of that merged until VMA maintainers have had a chance to
->>>> review it, and Linus said to send early and not later.
->>>>
->>>> So can this wait until 7.6?
->>>>
->>
->> v3 might not be the final revision anyway so I think that would be ok.
->>
->>>> I am also on holiday from, well now at least in theory :)
->>
->> Enjoy. I'm going to explore the SRCU approach in parallel and I'll just respond
->> to this thread letting you and others know how it goes. I'll wait though for
->> your input before a v3.
->>
->>>
->>> I have no issue with you sending patches 1 + 2 separately for 7.5 obviously.
->>>
->>
->> Let me go ahead and split those off.
-> 
-> Thanks for all and happy holidays :)
+TGT address-filter slots are allocated by set_ev_filter(), which runs in
+arm_cspmu_start(). The callback is void, so allocation failure only clears
+PMEVFILT2R and returns; arm_cspmu_start() then enables the counter without
+the requested address filter.
 
-Happy holidays! Just a note that I have made progress using SRCU to keep
-uprobes alive instead of allocating fixups. Initial perf numbers look good.
-Looking forward to discussing in the new year.
+The existing validation does not preserve an address-filter reservation
+across stop/start. Stopping an event releases its slot, allowing another
+event to consume it before a later restart. Since set_ev_filter() cannot
+return an error, that restart can enable the counter without the requested
+address filter.
+
+Add optional reserve/release filter callbacks to the arm_cspmu add/del
+path without changing the existing filter callback signatures. Reserve a
+TGT slot in the add path, where an error can still be returned, and keep it
+until del. Store the slot in event->pmu_private so every start programs
+the counter to use that reservation. Stop/start no longer change slot
+refcounts, while del releases exactly the slot owned by the event. Other
+backends leave the new callbacks NULL and retain their existing behavior.
+
+arm_cspmu_start() calls set_ev_filter() only for regular counters and
+dispatches dedicated cycle-counter events to set_cc_filter(). Gate the
+reserve/release callbacks on the same regular-counter condition in core
+(idx != cspmu->cycle_counter_logical_idx) so filter reservation matches
+counter dispatch and backends do not need to duplicate cycle checks.
+Without a dedicated cycle counter, cycle-type events use regular counters
+and therefore reserve address slots like other regular events.
+
+Qoder, an AI coding assistant, helped analyze the failure sequence, develop
+the fix and source-derived state model, and draft this description.
+
+Fixes: 3dd73022306b ("perf/arm_cspmu: nvidia: Add Tegra410 PCIE-TGT PMU")
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+---
+
+v3: Gate reserve_ev_filter()/release_ev_filter() in arm_cspmu_add()/del() on
+    idx != cspmu->cycle_counter_logical_idx per Sashiko review, and drop the
+    duplicated cycle check and forward declaration from TGT reserve.
+    Link: https://lore.kernel.org/linux-perf-users/sashiko-outbox-276819@kernel.org/
+v2: Add the missing Signed-off-by; no code changes.
+v1: https://lore.kernel.org/all/20261218054329.386807-1-jiangtianfeng@linux.alibaba.com/
+
+Validation (ARM64): W=1 arm_cspmu.o and nvidia_cspmu.o, full Image/modules
+and W=1 M=drivers/perf/arm_cspmu modules pass. Direct production-function
+KUnit in QEMU passes 6/6; the identical test on v2 fails only core
+dedicated-cycle reserve/release gating (5/6 pass). Real hardware NOT_RUN.
+
+
+ drivers/perf/arm_cspmu/arm_cspmu.c    | 15 ++++-
+ drivers/perf/arm_cspmu/arm_cspmu.h    |  5 ++
+ drivers/perf/arm_cspmu/nvidia_cspmu.c | 88 +++++++++++++--------------
+ 3 files changed, 63 insertions(+), 45 deletions(-)
+
+diff --git a/drivers/perf/arm_cspmu/arm_cspmu.c b/drivers/perf/arm_cspmu/arm_cspmu.c
+index d326f7f91912..b75524920b37 100644
+--- a/drivers/perf/arm_cspmu/arm_cspmu.c
++++ b/drivers/perf/arm_cspmu/arm_cspmu.c
+@@ -938,7 +938,7 @@ static int arm_cspmu_add(struct perf_event *event, int flags)
+ 	struct arm_cspmu *cspmu = to_arm_cspmu(event->pmu);
+ 	struct arm_cspmu_hw_events *hw_events = &cspmu->hw_events;
+ 	struct hw_perf_event *hwc = &event->hw;
+-	int idx;
++	int idx, ret;
+ 
+ 	if (WARN_ON_ONCE(!cpumask_test_cpu(smp_processor_id(),
+ 					   &cspmu->associated_cpus)))
+@@ -948,6 +948,15 @@ static int arm_cspmu_add(struct perf_event *event, int flags)
+ 	if (idx < 0)
+ 		return idx;
+ 
++	if (cspmu->impl.ops.reserve_ev_filter &&
++	    idx != cspmu->cycle_counter_logical_idx) {
++		ret = cspmu->impl.ops.reserve_ev_filter(cspmu, event);
++		if (ret) {
++			clear_bit(idx, hw_events->used_ctrs);
++			return ret;
++		}
++	}
++
+ 	hw_events->events[idx] = event;
+ 	hwc->idx = to_phys_idx(cspmu, idx);
+ 	hwc->extra_reg.idx = idx;
+@@ -971,6 +980,10 @@ static void arm_cspmu_del(struct perf_event *event, int flags)
+ 
+ 	arm_cspmu_stop(event, PERF_EF_UPDATE);
+ 
++	if (cspmu->impl.ops.release_ev_filter &&
++	    idx != cspmu->cycle_counter_logical_idx)
++		cspmu->impl.ops.release_ev_filter(cspmu, event);
++
+ 	hw_events->events[idx] = NULL;
+ 
+ 	clear_bit(idx, hw_events->used_ctrs);
+diff --git a/drivers/perf/arm_cspmu/arm_cspmu.h b/drivers/perf/arm_cspmu/arm_cspmu.h
+index 86b62c236a4b..70831ccbffac 100644
+--- a/drivers/perf/arm_cspmu/arm_cspmu.h
++++ b/drivers/perf/arm_cspmu/arm_cspmu.h
+@@ -186,6 +186,11 @@ struct arm_cspmu_impl_ops {
+ 	bool (*is_cycle_counter_event)(const struct perf_event *event);
+ 	/* Decode event type/id from configs */
+ 	u64 (*event_type)(const struct perf_event *event);
++	/* Reserve/release filter resources for regular counters at add/del */
++	int (*reserve_ev_filter)(struct arm_cspmu *cspmu,
++				 struct perf_event *event);
++	void (*release_ev_filter)(struct arm_cspmu *cspmu,
++				  struct perf_event *event);
+ 	/* Set/reset event filters */
+ 	void (*set_cc_filter)(struct arm_cspmu *cspmu,
+ 			      const struct perf_event *event);
+diff --git a/drivers/perf/arm_cspmu/nvidia_cspmu.c b/drivers/perf/arm_cspmu/nvidia_cspmu.c
+index 1e9e52cbec09..7c423f87f2b1 100644
+--- a/drivers/perf/arm_cspmu/nvidia_cspmu.c
++++ b/drivers/perf/arm_cspmu/nvidia_cspmu.c
+@@ -589,9 +589,8 @@ static struct pcie_tgt_data *pcie_tgt_get_data(struct arm_cspmu *cspmu)
+ 	return ctx->data;
+ }
+ 
+-/* Find an active matching filter or a free slot for allocation. */
+-static int pcie_tgt_find_addr_idx(struct arm_cspmu *cspmu, u64 base, u64 mask,
+-	bool is_reset)
++/* Find an allocated matching filter or a free slot for allocation. */
++static int pcie_tgt_find_addr_idx(struct arm_cspmu *cspmu, u64 base, u64 mask)
+ {
+ 	int i;
+ 	struct pcie_tgt_data *data = pcie_tgt_get_data(cspmu);
+@@ -603,9 +602,6 @@ static int pcie_tgt_find_addr_idx(struct arm_cspmu *cspmu, u64 base, u64 mask,
+ 			return i;
+ 	}
+ 
+-	if (is_reset)
+-		return -ENODEV;
+-
+ 	for (i = 0; i < NV_PCIE_TGT_ADDR_COUNT; i++) {
+ 		if (data->addr_filter[i].refcount == 0)
+ 			return i;
+@@ -660,7 +656,7 @@ static int pcie_tgt_pmu_validate_event(struct arm_cspmu *cspmu,
+ 	/* Make sure there is a slot available for the address filter. */
+ 	base = pcie_tgt_pmu_dst_addr_base(new_ev);
+ 	mask = pcie_tgt_pmu_dst_addr_mask(new_ev);
+-	idx = pcie_tgt_find_addr_idx(cspmu, base, mask, false);
++	idx = pcie_tgt_find_addr_idx(cspmu, base, mask);
+ 	if (idx < 0)
+ 		return -EINVAL;
+ 
+@@ -705,34 +701,47 @@ static void pcie_tgt_pmu_config_addr_filter(struct arm_cspmu *cspmu,
+ 	}
+ }
+ 
++static int pcie_tgt_pmu_reserve_ev_filter(struct arm_cspmu *cspmu,
++					  struct perf_event *event)
++{
++	struct pcie_tgt_data *data;
++	u64 base, mask;
++	int idx;
++
++	if (!pcie_tgt_pmu_addr_en(event))
++		return 0;
++
++	base = pcie_tgt_pmu_dst_addr_base(event);
++	mask = pcie_tgt_pmu_dst_addr_mask(event);
++	idx = pcie_tgt_find_addr_idx(cspmu, base, mask);
++	if (idx < 0)
++		return -EBUSY;
++
++	/* Keep the slot across stop/start until the event is deleted. */
++	pcie_tgt_pmu_config_addr_filter(cspmu, true, base, mask, idx);
++	data = pcie_tgt_get_data(cspmu);
++	event->pmu_private = &data->addr_filter[idx];
++
++	return 0;
++}
++
+ static void pcie_tgt_pmu_set_ev_filter(struct arm_cspmu *cspmu,
+ 				const struct perf_event *event)
+ {
++	struct pcie_tgt_addr_filter *filter;
+ 	bool addr_filter_en;
+ 	int idx;
+ 	u32 filter2_val, filter2_offset, port_filter;
+-	u64 base, mask;
+ 
+ 	filter2_val = 0;
+ 	filter2_offset = PMEVFILT2R + (4 * event->hw.idx);
+ 
+ 	addr_filter_en = pcie_tgt_pmu_addr_en(event);
+ 	if (addr_filter_en) {
+-		base = pcie_tgt_pmu_dst_addr_base(event);
+-		mask = pcie_tgt_pmu_dst_addr_mask(event);
+-		idx = pcie_tgt_find_addr_idx(cspmu, base, mask, false);
+-
+-		if (idx < 0) {
+-			dev_err(cspmu->dev,
+-				"Unable to find a slot for address filtering\n");
+-			writel(0, cspmu->base0 + filter2_offset);
+-			return;
+-		}
++		filter = event->pmu_private;
++		idx = filter - pcie_tgt_get_data(cspmu)->addr_filter;
+ 
+-		/* Configure address range filter registers.*/
+-		pcie_tgt_pmu_config_addr_filter(cspmu, true, base, mask, idx);
+-
+-		/* Config the counter to use the selected address filter slot. */
++		/* Config the counter to use the reserved address filter slot. */
+ 		filter2_val |= FIELD_PREP(NV_PCIE_TGT_FILTER2_ADDR, 1U << idx);
+ 	}
+ 
+@@ -747,32 +756,20 @@ static void pcie_tgt_pmu_set_ev_filter(struct arm_cspmu *cspmu,
+ 	writel(filter2_val, cspmu->base0 + filter2_offset);
+ }
+ 
+-static void pcie_tgt_pmu_reset_ev_filter(struct arm_cspmu *cspmu,
+-				     const struct perf_event *event)
++static void pcie_tgt_pmu_release_ev_filter(struct arm_cspmu *cspmu,
++					   struct perf_event *event)
+ {
+-	bool addr_filter_en;
+-	u64 base, mask;
++	struct pcie_tgt_addr_filter *filter = event->pmu_private;
+ 	int idx;
+ 
+-	/* Cycle events never allocate an address-filter slot. */
+-	if (event->hw.extra_reg.idx == cspmu->cycle_counter_logical_idx)
++	if (!filter)
+ 		return;
+ 
+-	addr_filter_en = pcie_tgt_pmu_addr_en(event);
+-	if (!addr_filter_en)
+-		return;
+-
+-	base = pcie_tgt_pmu_dst_addr_base(event);
+-	mask = pcie_tgt_pmu_dst_addr_mask(event);
+-	idx = pcie_tgt_find_addr_idx(cspmu, base, mask, true);
+-
+-	if (idx < 0) {
+-		dev_err(cspmu->dev,
+-			"Unable to find the address filter slot to reset\n");
+-		return;
+-	}
+-
+-	pcie_tgt_pmu_config_addr_filter(cspmu, false, base, mask, idx);
++	idx = filter - pcie_tgt_get_data(cspmu)->addr_filter;
++	pcie_tgt_pmu_config_addr_filter(cspmu, false,
++					pcie_tgt_pmu_dst_addr_base(event),
++					pcie_tgt_pmu_dst_addr_mask(event), idx);
++	event->pmu_private = NULL;
+ }
+ 
+ static u64 pcie_tgt_pmu_event_type(const struct perf_event *event)
+@@ -946,8 +943,9 @@ static const struct nv_cspmu_match nv_cspmu_match[] = {
+ 		.is_cycle_counter_event = pcie_tgt_pmu_is_cycle_counter_event,
+ 		.event_type = pcie_tgt_pmu_event_type,
+ 		.validate_event = pcie_tgt_pmu_validate_event,
++		.reserve_ev_filter = pcie_tgt_pmu_reserve_ev_filter,
++		.release_ev_filter = pcie_tgt_pmu_release_ev_filter,
+ 		.set_ev_filter = pcie_tgt_pmu_set_ev_filter,
+-		.reset_ev_filter = pcie_tgt_pmu_reset_ev_filter,
+ 	  }
+ 	},
+ 	{
+@@ -1042,6 +1040,8 @@ static int nv_cspmu_init_ops(struct arm_cspmu *cspmu)
+ 
+ 	/* NVIDIA specific callbacks. */
+ 	SET_OP(validate_event, impl_ops, match, NULL);
++	SET_OP(reserve_ev_filter, impl_ops, match, NULL);
++	SET_OP(release_ev_filter, impl_ops, match, NULL);
+ 	SET_OP(event_type, impl_ops, match, NULL);
+ 	SET_OP(is_cycle_counter_event, impl_ops, match, NULL);
+ 	SET_OP(set_cc_filter, impl_ops, match, nv_cspmu_set_cc_filter);
+-- 
+2.47.3
+
