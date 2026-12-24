@@ -1,100 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798080481;
-	b=yE+5GDn4dJ4fIRo/mACBqyIRM4XXkiX0BPnybzpk4eWYkayp4TfNtDGdN69empV1xr4C
-	 iFoOE1HnPoXI8EXe8uDM+fe4gHINPo/+tXhcTy0J24mYYJL2lxV3psAzi29Jmssrti4iM
-	 IOsHbEJCml7bwQfVIwE0riIUA45E0S4IkK083rUiGrMv5TkNBQ4lXT06Kknr70YI3UfL7
-	 /RWzQ7TwBWTqu+LogRH0eZ+f7Oaz9nu+w1MrczuIfeuW4f0fZedM4Yafn0R03nYo7wLqX
-	 1pM0f8ebp+e8tH/as4bq2hg3/sDmHPB/ue5aJVwqMi/V0ylK9ACo5qrq5jK7dWECEgw==
+	t=1798080523;
+	b=INK8LQxmAUPv/JDCzF2el36sDCM/JeO0Ny+0/NPwZHtyNIL+1Kj4bkQnKnCbKVjTIyTQ
+	 AINeuQIkl2b3dKO170FJHfTXSkZ7uke36e7tJDs1P9xReRsw/8RgkMA1nr0VuW32UbPlY
+	 UTmi+Xz6jMQN7pWsFi05PwhaFPUC6D95I+0p9sr8aKruHcy5SX3DJgPkEVX6of3PuBLQm
+	 tGU108uMrhwC/+cHoUwQZrqFg6NDQkDTM3iWOvOLCLEB+nwaMe8sx1gU1nHk3KUcE0rMr
+	 TJVQZdgXfO5pU8oJhFqnlZvyKAlqKLZMb0CDNq6nwo5ao1MXzpirTLamSS7KAbHU/mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798080481;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798080523;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=pd4HzXk1X2lI/hFejYvU9nPgiViM1mtFwVilRx6xwd8=;
-	b=WeEc9fRf1Z6By2NobWRr0jgCbwmtDLj24ACn4qaTDjsZBYinFVA9tCaR6nU5UDtVG/RB
-	 eZluNH0EuQJRqljzEjK2OmlVKOGUK9nJpnR6216P09e+O1L0tDtSfAKl0WIdtkiICVGwK
-	 aJUYg+lVb13hTDFKWMyRRCvE5CgFpb6Y5jOrGVIxzZtdyCqFOh/9Q1Q2Ys4yKU/x/4QlP
-	 Qp2hi1f89t6AHme9UWJmR0IdkrEBfW20vTZGZ5fhxJibdfszyxoP3SV1ypjKWt1eNNy1r
-	 eJmLWpaNHJmCZoa4ZuoaV3PkrlSes+ERntO3LaBoC9GWbtJFISjvraVSVYmBTodb9qw==
+	bh=SokKl33QzSqliOO91leOywnp0+v/BwyEpR3a+8s/T/E=;
+	b=QXZs42m2j9rQilV6kstOlXJH21jSsfaW0zl47iN8gz4TEM+e7s12Bundb9N3Il9/p6zK
+	 zQuORd6HktlWC3V/LS6FSq0oBQAbUgAT7afi7QKM8czpzNLssVjHUMfkel+jxC6qCPOEI
+	 7GpcTcBLxCEP6HENdn0lV7kh1h1LlMxE7B1h8lnIXTMv3xhLSovJRT9LxgMYCKy8/NPqg
+	 U989lHPXN1TAtZVfdMlURtmCTSvYvkBhykeQs512IszZ0HhjvGj0JHhCUVm+jv8HtRB5O
+	 RPVD1R3BV31t4GsS3MakvojNOfWYj3PlQDycG/vnOlqjx2CRG1ngENnMaCD3AspsoeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WkSzi9Pg;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=po98do3M;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5643D606A336
-	for <linux-perf-users@vger.kernel.org>; Thu, 24 Dec 2026 02:48:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5643D606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD085606A339
+	for <linux-perf-users@vger.kernel.org>; Thu, 24 Dec 2026 02:48:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD085606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WkSzi9Pg
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b931543721so1436066a91.3
-        for <linux-perf-users@vger.kernel.org>; Wed, 23 Dec 2026 18:48:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=po98do3M
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38ab58f2d41so5667764eec.0
+        for <linux-perf-users@vger.kernel.org>; Wed, 23 Dec 2026 18:48:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798080481; x=1798685281; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pd4HzXk1X2lI/hFejYvU9nPgiViM1mtFwVilRx6xwd8=;
-        b=WkSzi9PgCt6/BIUGXFFT89r5VetlzS+YWvzNgac+LpTKTREWsG8/B8M/r8XmZg49zN
-         AaqjFOmN2EikhH/aaRe6rff9F2euRLXoAZTBFYMd/7oeo58XNmFAizH1qxYYFN4rsCc0
-         6SUngcv0yFTCdk1jvvFPb4YMJfk6/EJTaO8mb8fMgFEAFqYGH+kBYPPzKL/K7cuITgks
-         eInE3/EyPKRz2tmXboRq9B5W7fGO/NOK56aG+QguStcJ27dqAwDP4ipUN22JbkMheP7+
-         wlMnGStMqVlktOzP82bAThv/SZ9wJv7YA8FicOMXTmTn7QPLTX5Bw8P6FtUbSiiOYbkQ
-         mLdA==
+        d=gmail.com; s=20260707; t=1798080522; x=1798685322; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SokKl33QzSqliOO91leOywnp0+v/BwyEpR3a+8s/T/E=;
+        b=po98do3MA8Wi8f1UsnVsyjFfXgnzAy6g9AZMcXuQBIFLJoY4Dmnxwni67H/CAVKr4k
+         54JlKYjVjuP4R8/mBP4TT/RLnW7GprSk28eqM+UAWZTEZHILRG3/yEAhlNDwX4R2/dCM
+         MYGb7wkAACjeb+nmNUC1UFqG7QtWa/lnPFWpiP88XyVJDWLULn63iN68JeDUgpwvhTHi
+         BcTdZCoWm79vwjYjAv73momxzPocmBnKrH5GIr1mhBVHYgoXOTcGguQRYEbKDgefQ3Y4
+         vUqHJGvsH2JPUr83czpBOboXAumKuyL7aYhrQBZ/tSxX367Lr4oXcnqlR4mJIqGeIY5v
+         F68w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798080481; x=1798685281;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pd4HzXk1X2lI/hFejYvU9nPgiViM1mtFwVilRx6xwd8=;
-        b=fPo8JQ9qiEMFYRx80PbNJN1ic05qxXPPP3d/FE7YWHnKWQ5vJr3iFBbEsmz0p7T22N
-         i2bqCxp3P3w/yKvzlvAba+omGpapR6G4mMRtpFXo3g/NtITDw8RoBcLR4+m+9VWdcHeU
-         GTPhkvakL++PD1oDLujfb3wviI+TiqnOifluN6kqrqA39qtnih9lUGbuXrMq/QkL+X4j
-         RSBYNW7HCLUy/nOQfMlm+rLIVbIb2BXJo+Xxw7SYgTBJqhZ2aXvkvH5+qK6UvxwYl/LV
-         WKKTeyPCx3W7d3hCj/KFT611Afucythooya5Qw2jzqKToalWNKi/uEJdjjVJ/ZQFOHb1
-         aDZA==
-X-Forwarded-Encrypted: i=1; AL+hErFYyw1zDcYC/HpqOcIFvRK349Dnref01rDecXwogCZoLykWRsUYf3FNH8FyaVafUVdyV6HPRNUiGJMIt7sCI8xA@vger.kernel.org
-X-Gm-Message-State: AB4q+uFSKsR0VpDgAGnZ9uJ1ZlS32bdnMnrGY9RIRkavxgIq8jEEISB8
-	H88iiYk3+xv4GQ3XTzuF+28VwIm1NN7lukzh0iU+6kgCwXwovLR7vDGg
-X-Gm-Gg: AZFdTZdZ/f1qxLNHEZ1GL+PISUAVF3wnnr5DJI7qC0eUEGu6YqGei/tCifeDMknUkk5
-	1CLs/9eENx/t4gTycKQOHNEAumiQBINNyG/EuPsxz/boCvzSFS1465RZG3diHVzQlrqKzb6X98v
-	e1lfdL1FLEh5DKVjS4hQYw03OYDfU9MDf/qlZ869v6ZbJrH90XD3ANJ7/EO1Ks7ImTnW4BmdXUu
-	GBrygIbm1m/xIMRJWn3aWhkiKSFA9nRIQ+mXnShYgr5wm1V/YNhomejUpq1EJ8VkLMw5bj0Qw8U
-	BGNoREKoWSjEe3NtNbz3WGj+ni8q/qUazLvzxtFj+OMGmVuq6wiI94vSTjJIxszhbjpA9Yemdij
-	ifCoNy2+EBmwwlYg4h0lNyCgbrwytVsL7McrLFhmNxSANj/ouvd/FMsm1bg87gwDClj/SPNWx6E
-	offWk8g+aP6nluFWiD5oNMeQVYs9XDTpbw4YVxP1A2wz/Zl+5hrXp8QFGcBiUzTrIGMQBY6gCxf
-	/8f3ODI4SydZTfp0UlQTeg2aUlSQAY5RmA4pduGFocYmC7MOPqh0XJSuaxJB1NHZJH0qxk4pUru
-	qAHzRxYQSyq39sSiJOiOcxJ1aEtfAI0fd7C7eNRzmp5c7c40e3hwzCVG+aWqX6CIXOO9tvTuPB+
-	PMt1Sc0z3RDtQHehvGlKHfUM=
-X-Received: by 2002:a17:90b:1c91:b0:3b7:e5d3:2f29 with SMTP id 98e67ed59e1d1-3bbbb8e30d5mr6392610a91.58.1798080480534;
-        Wed, 23 Dec 2026 18:48:00 -0800 (PST)
-Received: from [127.0.0.1] ([2a09:bac1:76a0:450::57b:76])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb75416c47sm20908486a91.13.2026.12.23.18.47.53
-        (version=TLS1_2 cipher=ECDHE-ECDSA-CHACHA20-POLY1305 bits=256/256);
-        Wed, 23 Dec 2026 18:48:00 -0800 (PST)
-From: Zhiqi Zhang <zhiqizhangg@gmail.com>
-To: Frank Li <Frank.li@nxp.com>,
-	Xu Yang <xu.yang_2@nxp.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>
-Cc: Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	imx@lists.linux.dev,
-	Zhiqi Zhang <zhiqizhangg@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] perf: imx9_perf: Check ida_alloc() result
-Date: Thu, 24 Dec 2026 10:47:50 +0800
-Message-ID: <20261224024750.33264-1-zhiqizhangg@gmail.com>
-X-Mailer: git-send-email 2.54.0
+        d=1e100.net; s=20260707; t=1798080522; x=1798685322;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=SokKl33QzSqliOO91leOywnp0+v/BwyEpR3a+8s/T/E=;
+        b=TlCdC+0W4HJTilcT3nARBYBh/RBizUkWDH367PKDAs45kIZJGxxKZ/2I27VqC8SLge
+         b+hCfcNW5T/euH0gsmHJ2+4NZBkWZ7AzKlgMzdp+RPTiH85F8mBUku9pKekxK+c8X1TO
+         1g/ZP0DrH1xrNO/zMxnl6KW5C11x5FpCftX2A5GEq9xGK+QPxfylCqMu1q0VNi2W0eMY
+         qf/jVf6cCjhrQ1X8sC361LynuEyGRTH4dF23sJT71MHqB2Glkb1firIud1ehpdwIkVxO
+         qqfIS8vppr1PyHt6jaI2VMQH6u0fJbl3F2m/3UoGAYlFWWcNzyysS90uupfu/niWTXMW
+         z9EA==
+X-Forwarded-Encrypted: i=1; AL+hErE/P/eFb40ZFVJrJQdx/CN72IgSEjmQ2iA9/wykSY90e4tgHAdKn0I6aZq2AMq7zZXBN8z5rkTkK6EMd2L5RUWG@vger.kernel.org
+X-Gm-Message-State: AB4q+uF2RpxlfceYPMLbZ2RoIwpmdXrs9SKc3Z5OsD0a4+/ySRSlLpoQ
+	iuQ6ZAhPfkiP9Mj8+jwJs1EoAjzxinQ1KfqaLSmRCUWxD4yDFC4O92jKqfQcPoXR5SQUmQ==
+X-Gm-Gg: AZFdTZeHuTZnT9BAOaVABLJiqoG0BVRGAk5ryKH+mNSak0lDevbuWBpqZMUEt+7zF9A
+	Du8d8VRQVW6jsAv0FmJm1UIC+cCXGDtoRzpOaNRzoOimrDIAI82jfjMFxgcmbWLCW7ttZRnymz8
+	lUXvZ/MHSPP2S4waxrC/0hD7IJY5JDNn1XTF8v3fkFbZLCpFOR79tYEa+Ktr+Ulx68lLJApB10/
+	eLYica6lQqZGMZEhmpfF1ghlmbq0rgohD7Kg3IYaQDeRRlt6KH7nB+sJmp9K9LlaFry0EWowZF3
+	pexlZZuP16RWosJXwEjSN75g7DfdG/oMvp6yQ2H6nkf9VcPitii6z0+EMqvgSO3DWRtrjQGJedK
+	OpCK1ZQOIxJ/e+hKCZZeqNMFlso4N62OtdNnI4XPVfbL5YASusgwhCzpvLVgIzLpgdD69/+7fGo
+	fUd9AGjWZecqllOz2R/UKfVtnLkf+YKQ64HXH9gWvREySs5ks67d39Mpe1KtzAY4Dig76PEH/XY
+	EX+vBPSDEWhCAL0feppQNcZ5+6FnL3OBPRlNwpS7UqQlXl46O0mxFWlas80ayW7ouU4eXzLuzsN
+	00IAXYIbVA7jKznWQteUXVuPzWh1BwugPnix9Sr/gbhAbtqwBIodeaMmCbI0fQMoCf1YYyYE30w
+	ske71GC/r/AJgWSGpsIVBoiU=
+X-Received: by 2002:a05:7300:6401:b0:386:cffd:bda6 with SMTP id 5a478bee46e88-38b27896f98mr10685947eec.5.1798080521790;
+        Wed, 23 Dec 2026 18:48:41 -0800 (PST)
+Received: from [169.254.88.66] (172-235-44-97.ip.linodeusercontent.com. [172.235.44.97])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366873sm47054348eec.18.2026.12.23.18.48.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 18:48:41 -0800 (PST)
+From: Taiqi Ding <yinshibai114@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, syzbot+ef889e7199356cfa917c@syzkaller.appspotmail.com, linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] perf/core: Cancel swevent hrtimer on throttled events outside
+ NMI
+Date: Thu, 24 Dec 2026 10:48:19 +0800
+Message-ID: <179808049948.2176.12837112947833025041@gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -104,48 +95,91 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-ida_alloc() returns a negative errno on failure. ddr_perf_probe()
-stores the result directly in pmu->id and keeps initializing the PMU.
+Commit bc4394e5e79c ("perf: Fix the throttle error of some clock events")
+skipped hrtimer cancellation in perf_swevent_cancel_hrtimer() whenever
+hwc->interrupts == MAX_INTERRUPTS to avoid deadlocking on hrtimer_cancel()
+from the hrtimer handler.
 
-If the allocation fails, the driver can create a name such as
-"imx9_ddr-12" and try to register a PMU without owning an ID. Check
-the allocation result before assigning pmu->id and return the error
-immediately, matching the pattern used by the i.MX8 DDR PMU driver.
+However, perf_event_throttle_group() sets hwc->interrupts = MAX_INTERRUPTS
+on every event in the group, including siblings whose hrtimers are still
+queued, and hwc->interrupts remains MAX_INTERRUPTS through
+event_sched_out(). Those sibling timers are never cancelled before the
+task migrates to another CPU. On the new CPU, event_sched_in() unthrottles
+the event, clears PERF_HES_STOPPED, and calls perf_swevent_start_hrtimer()
+while the stale hrtimer fires perf_swevent_hrtimer() on the old CPU.
+hrtimer_start() then re-enqueues the timer before perf_swevent_hrtimer()
+calls hrtimer_forward_now(), triggering WARN_ON(timer->is_queued) in
+hrtimer_forward().
 
-Fixes: 55691f99d417 ("drivers/perf: imx_ddr: Add support for NXP i.MX9 SoC DDRC PMU driver")
-Cc: stable@vger.kernel.org
-Reviewed-by: Xu Yang <xu.yang_2@nxp.com>
-Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+Commit eb3182ef0405 ("perf/core: Fix system hang caused by cpu-clock
+usage") already switched perf_swevent_cancel_hrtimer() to
+hrtimer_try_to_cancel(), which does not deadlock when invoked from inside
+the hrtimer callback.
+
+Replace the hwc->interrupts != MAX_INTERRUPTS check with !in_nmi(). This
+ensures throttled software clock events cancel their hrtimers in hardirq
+and scheduling paths before CPU migration, while avoiding taking
+hrtimer_cpu_base::lock if a hardware sibling throttles a mixed group from
+NMI context (in which case PERF_HES_STOPPED stops the callback and
+event_sched_out() cancels any remaining timer outside NMI). Also update
+hwc->period_left only when hrtimer_try_to_cancel() actually cancelled a
+queued timer so repeated stops or self-throttling do not overwrite it.
+
+Fixes: bc4394e5e79c ("perf: Fix the throttle error of some clock events")
+Reported-by: syzbot+ef889e7199356cfa917c@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/all/6b287650.17e21be8.380889.01f6.GAE@google.com/
+Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
 ---
-AI assistance: I found this bug. Codex changed the code; I reviewed the patch.
+Note: Antigravity/Gemini assisted with root-cause analysis, auditing
+mixed hardware/software group NMI paths, reproducing the warning in
+QEMU x86_64 SMP, writing the fix and changelog, and running the
+verification tests.
 
-Changes in v2:
-- Add Cc: stable@vger.kernel.org as requested by Xu Yang.
-- Add Xu Yang's Reviewed-by tag.
-- No code changes.
+ kernel/events/core.c | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-v1: https://lore.kernel.org/all/20261222082138.2240-1-zhiqizhangg@gmail.com/
-
- drivers/perf/fsl_imx9_ddr_perf.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/perf/fsl_imx9_ddr_perf.c b/drivers/perf/fsl_imx9_ddr_perf.c
-index 739c6567cd..2fc4d35009 100644
---- a/drivers/perf/fsl_imx9_ddr_perf.c
-+++ b/drivers/perf/fsl_imx9_ddr_perf.c
-@@ -797,7 +797,11 @@ static int ddr_perf_probe(struct platform_device *pdev)
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 466f76ba5..692e3d36e 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -12537,20 +12537,22 @@ static void perf_swevent_cancel_hrtimer(struct perf_event *event)
+ 	struct hw_perf_event *hwc = &event->hw;
  
- 	platform_set_drvdata(pdev, pmu);
+ 	/*
+-	 * Careful: this function can be triggered in the hrtimer handler,
+-	 * for cpu-clock events, so hrtimer_cancel() would cause a
+-	 * deadlock.
++	 * Careful: this function can be triggered in the hrtimer handler
++	 * itself (for cpu-clock/task-clock events), where hrtimer_cancel()
++	 * would deadlock, or from an NMI when a hardware sibling throttles
++	 * the group, where acquiring hrtimer_cpu_base::lock would deadlock.
+ 	 *
+-	 * So use hrtimer_try_to_cancel() to try to stop the hrtimer,
+-	 * and the cpu-clock handler also sets the PERF_HES_STOPPED flag,
+-	 * which guarantees that perf_swevent_hrtimer() will stop the
+-	 * hrtimer once it sees the PERF_HES_STOPPED flag.
++	 * Skip hrtimer cancellation in NMI context and use
++	 * hrtimer_try_to_cancel() otherwise. Callers set PERF_HES_STOPPED
++	 * beforehand so perf_swevent_hrtimer() stops on its own if it fires
++	 * or is already running, and event_sched_out() will cancel any
++	 * remaining timer outside NMI before the event can migrate CPUs.
+ 	 */
+-	if (is_sampling_event(event) && (hwc->interrupts != MAX_INTERRUPTS)) {
++	if (is_sampling_event(event) && !in_nmi()) {
+ 		ktime_t remaining = hrtimer_get_remaining(&hwc->hrtimer);
+-		local64_set(&hwc->period_left, ktime_to_ns(remaining));
  
--	pmu->id = ida_alloc(&ddr_ida, GFP_KERNEL);
-+	ret = ida_alloc(&ddr_ida, GFP_KERNEL);
-+	if (ret < 0)
-+		return ret;
-+
-+	pmu->id = ret;
- 	name = devm_kasprintf(&pdev->dev, GFP_KERNEL, DDR_PERF_DEV_NAME "%d", pmu->id);
- 	if (!name) {
- 		ret = -ENOMEM;
+-		hrtimer_try_to_cancel(&hwc->hrtimer);
++		if (hrtimer_try_to_cancel(&hwc->hrtimer) > 0)
++			local64_set(&hwc->period_left, ktime_to_ns(remaining));
+ 	}
+ }
+ 
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+2.47.3
 
