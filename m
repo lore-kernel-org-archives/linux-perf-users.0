@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798138037;
-	b=PUvP1YVnkiPClMIlmRdKZWjQrJyByQcESP3epZWpUlY0m97R3k68L8TW5sT5hkjVZFbN
-	 mYwX78e1gw0tyI6guSJyNwpiWIrca0Gk4w0hcGOX8H5FIkBJU6k3JTcJBWND4KO9dKhww
-	 MXZ0OPaQkcvUJ3tr53sLH6kHSWxsPk+Yvez5NGFX+yppIR4qj68hEIGqp+zkjqQaCbtU4
-	 i9Hf/TzZzZgOVeZeJJyMzIcmn1lq21T9ZS8vgJVpYFBZ/6tFVijyexsQJbDKhIL6QIIVP
-	 5ZnBt8RQb5cZLxbYw6gqu9IBfRCEuMK2r7XLS+GBsTGxWbKCKoywUx06DVqCWiWrsNA==
+	t=1798138042;
+	b=0Oad5jWWuV/DVvpvX9kU0etOmhwpstrWedZ5P67h5ZWBkSh2Lyn9g6R2kPzUfUp7hEbV
+	 v8IAH4pLhRf8+bX1LrV3XWg8pJdK1vbS4mEA2gxoFv/h4Zou3ScT6TrnthKs8gaGbdZ3T
+	 VxrCAoPB09HxLA6feff9XQPFFeSthpgzd09+17QBiKeHK0mH6NVw7/3b+eNkoUmo/Zioa
+	 QMfkj3soLAYCuVM+qg7KdGPBbIO+Kl3fAl2rVfmmRcycgguwBAAJUzdCryK2yfVnVfKnq
+	 NEbc5UupJjap4iZsG8yDqPiVpnocEZHLPAWf4ITx2qvwv762mI/2KCGc+K7tl4IDCIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798138037;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798138042;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=c7cNa+ies2Ov0DYafkaTNVJew0268bpf1SX2QuqwZq0=;
-	b=tLPTC4tefK6i3AMnWvGgCz+iRh/lXK3FtjTdChl2YwoE9P4rycsH5auhjJ12AaIFmLkX
-	 opQKJZMZ9mIdj0sDrPSx6nIQhiMyiTC3eNQiHREZsIDWOvBVCLVWRIGYN1e47agJsdbFY
-	 qum+HfjSVfjtSd+cqra56d2mMzNPO7HkTJDH5IqyUqjJMLLot/gfiyWR6G65I1G55P36r
-	 z/40ETSGg4jTJAxj58es1+4wOjlofYDE6aVAwjLRLKTmy4cBS9EOPCHetWFiaNQpZWM4i
-	 gWBrq6VlWVEqh2mcAe6umd6QMiDjeOzQSVKIq65jJX/brF0IzD04scOm9TJVyfHUVyA==
+	bh=5tTeYgHxRxz4IEfBUVuC0O4Cy6JM9S6EsPGZyC+yCko=;
+	b=M2zPckHzVKcNNuYJynT93HNEWqsrZ7TqpzGhe3mBKLJ8U3f+VIPTlusMu4wSJV84u4e3
+	 sxRbtAR6FVKYtx9wlckDeKJOWioeNPUdBbKFWfU65P7rde6gfuvddl0GCNxgNfjR079B1
+	 46IqOlkOi8FeF5EcO1UXhAAJmInwlhyuoCwz7XvO49AinNqRdQV7E5cyIG/1LRTRkkffT
+	 RJfTGFnWzWd3psOLfMy+tUmZqFxAXWAtj+045I2cKyqRUIEqiKOxHIBDXjhU3gbfsZnSe
+	 g3+gUr87zQrrDaSbCKiWVMH0xSAwGxjWbXu5llHfEH58IUO9VZRkQehr22N7C5KJKjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1zUvOXv4;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=v8XzMZ1X;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E405606A322;
-	Thu, 24 Dec 2026 18:47:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E405606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E5DC606A326;
+	Thu, 24 Dec 2026 18:47:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E5DC606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1zUvOXv4
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=v8XzMZ1X
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 2C4F81A1BEF;
-	Thu, 24 Dec 2026 18:47:15 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 5446E4E41A97;
+	Thu, 24 Dec 2026 18:47:20 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E8F1A608A0;
-	Thu, 24 Dec 2026 18:47:14 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 82F1811550169;
-	Thu, 24 Dec 2026 19:47:08 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 21991608A0;
+	Thu, 24 Dec 2026 18:47:20 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F371311550168;
+	Thu, 24 Dec 2026 19:47:12 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798138032; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1798138037; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=c7cNa+ies2Ov0DYafkaTNVJew0268bpf1SX2QuqwZq0=;
-	b=1zUvOXv4HIAl9tdWnZy8dDSrWVY8/Fd73VCGPUuG5pCwbvLBpb/xLyDx/YHP8hU7wuzHMJ
-	0Jwb/zS14kn46t/tvmVf6sbV6Ww64LRMDOaoswPo6GU31TEIp8Q6/i65ilzJSDoB6EhvuC
-	bH6ODkJkj7YpXdMkWBenWEkPMa+SlpwNbPoB64PQQrapP2JKLjQmVoRL5U4Fmxo59LG6ac
-	Q5hHoq4TIawuqIPmQpwbaUd3ML/ckK90pL4Y1vg+QTlfmxHEShMJ/uSQgypCCAvxorYRLa
-	oPC2BsvPupHYyOpuTMeqlrc/zrOdFafSpuyako9aqoJXCXMXKyAZ1kLl0RbUSw==
+	bh=5tTeYgHxRxz4IEfBUVuC0O4Cy6JM9S6EsPGZyC+yCko=;
+	b=v8XzMZ1X7Y5ZuHhOFER7C5nB105fW9byNCdiE4aOiGGMeX6hVItiPLSbR9Xw3wQ49qimdh
+	P5lcoNQ2gDqxCImCCtbjkCDgc9kCB+PJwUQp1lsN6ACBYTp+93DTsxxUpHmRv517ZKwcOz
+	Nkt6PyXrqZ+NBaeOEwy7WIAzl3LTyyyPjY6TrwuKI6g7xIxPsJRfqHtpaz7VfnZrE3ftlN
+	yr88F0U/qB0TPIAGtCfsMY753zVLQwXg500sn1/yyZ5CqCqAxYRxNZndAPlCp9eugL9uE/
+	VLVLYMkiPIB026VbYBsQ8dOHxLQod+ijVTjOiymGLOLMmtMPrn8auu+2D/sxMw==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Thu, 24 Dec 2026 19:45:42 +0100
-Subject: [PATCH v2 12/33] irqchip/ingenic-tcu: Use a raw spinlock for the
- shared TCU regmap
+Date: Thu, 24 Dec 2026 19:45:43 +0100
+Subject: [PATCH v2 13/33] pinctrl: ingenic: Use a raw spinlock for GPIO
+ interrupt registers
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-rt-mips-preempt-rt-v2-12-be8ce9341ef3@bootlin.com>
+Message-Id: <20261224-rt-mips-preempt-rt-v2-13-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
@@ -100,95 +100,37 @@ X-Last-TLS-Session-Version: TLSv1.3
 
 From: Florian Fainelli <f.fainelli@gmail.com>
 
-The TCU cascade reads the interrupt status and mask in hard IRQ
-context. The mask and acknowledge callbacks also access the same
-register map while holding the generic IRQ chip's raw spinlock.
-The default MMIO regmap spinlock can sleep on PREEMPT_RT.
+With PREEMPT_RT and lockdep on the CI20, setting the GPIO interrupt
+type reports an invalid wait context. __setup_irq() holds the raw
+IRQ descriptor lock when ingenic_gpio_irq_set_type() reads the pin
+state. The MMIO regmap then tries to acquire a sleeping spinlock.
 
-The TCU interrupt controller runs before the clock and timer drivers.
-Create the map here with use_raw_spinlock and register it with syscon.
-All TCU users then serialize register accesses through the same lock,
-including the clock event and clocksource callbacks.
+The GPIO mask, acknowledge and interrupt dispatch paths also access
+the register map in atomic context. Use a raw spinlock so these
+operations remain safe with forced interrupt threading.
 
-Sashiko flagged the TCU locking issue. On a CI20 keeping just the
-INTC cascade unthreaded still left the RT kernel unable to boot.
-With the TCU change it reached userspace and ran cyclictest on both
-CPUs. OpenAI Codex prepared and tested the change.
+OpenAI Codex identified the lock nesting from the CI20 boot trace,
+prepared the fix and tested it on the board.
 
-Link: https://lore.kernel.org/all/sashiko-outbox-281700@kernel.org/
-Fixes: 9536eba03ec7 ("irqchip: Add irq-ingenic-tcu driver")
+Fixes: e72394e2ea19 ("pinctrl: ingenic: Merge GPIO functionality")
 Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- drivers/irqchip/irq-ingenic-tcu.c | 41 ++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 40 insertions(+), 1 deletion(-)
+ drivers/pinctrl/pinctrl-ingenic.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/irqchip/irq-ingenic-tcu.c b/drivers/irqchip/irq-ingenic-tcu.c
-index eebfdf107bd9..1076a80d5832 100644
---- a/drivers/irqchip/irq-ingenic-tcu.c
-+++ b/drivers/irqchip/irq-ingenic-tcu.c
-@@ -10,6 +10,7 @@
- #include <linux/irqchip/chained_irq.h>
- #include <linux/mfd/ingenic-tcu.h>
- #include <linux/mfd/syscon.h>
-+#include <linux/of_address.h>
- #include <linux/of_irq.h>
- #include <linux/regmap.h>
+diff --git a/drivers/pinctrl/pinctrl-ingenic.c b/drivers/pinctrl/pinctrl-ingenic.c
+index e2c3ac8c1242..fbb9975db400 100644
+--- a/drivers/pinctrl/pinctrl-ingenic.c
++++ b/drivers/pinctrl/pinctrl-ingenic.c
+@@ -4389,6 +4389,7 @@ static const struct regmap_config ingenic_pinctrl_regmap_config = {
+ 	.reg_bits = 32,
+ 	.val_bits = 32,
+ 	.reg_stride = 4,
++	.use_raw_spinlock = true,
+ };
  
-@@ -82,6 +83,44 @@ static void ingenic_tcu_gc_mask_disable_reg_and_ack(struct irq_data *d)
- 	regmap_write(map, ct->regs.disable, mask);
- }
- 
-+/*
-+ * The irqchip is the first TCU user. Publish one regmap for the IRQ,
-+ * timer and clock drivers before they look it up through syscon.
-+ * The cascade and clock event paths must be able to use it in hard IRQs.
-+ */
-+static struct regmap *__init ingenic_tcu_init_regmap(struct device_node *np)
-+{
-+	static const struct regmap_config config = {
-+		.reg_bits = 32,
-+		.val_bits = 32,
-+		.reg_stride = 4,
-+		.max_register = TCU_REG_OST_CNTHBUF,
-+		.use_raw_spinlock = true,
-+	};
-+	void __iomem *base;
-+	struct regmap *map;
-+	int ret;
-+
-+	base = of_iomap(np, 0);
-+	if (!base)
-+		return ERR_PTR(-ENOMEM);
-+
-+	map = regmap_init_mmio(NULL, base, &config);
-+	if (IS_ERR(map)) {
-+		iounmap(base);
-+		return map;
-+	}
-+
-+	ret = of_syscon_register_regmap(np, map);
-+	if (ret) {
-+		regmap_exit(map);
-+		iounmap(base);
-+		return ERR_PTR(ret);
-+	}
-+
-+	return map;
-+}
-+
- static int __init ingenic_tcu_irq_init(struct device_node *np,
- 				       struct device_node *parent)
- {
-@@ -92,7 +131,7 @@ static int __init ingenic_tcu_irq_init(struct device_node *np,
- 	unsigned int i;
- 	int ret, irqs;
- 
--	map = device_node_to_regmap(np);
-+	map = ingenic_tcu_init_regmap(np);
- 	if (IS_ERR(map))
- 		return PTR_ERR(map);
- 
+ static const struct of_device_id ingenic_gpio_of_matches[] __initconst = {
 
 -- 
 2.56.1
