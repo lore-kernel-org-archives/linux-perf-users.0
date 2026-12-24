@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798138055;
-	b=oajVyAlAShMZX47I61RZaY7ijYYmjS7NItLdjEkbN9igpoLP7OV4ikiSg69pcP6UKlD3
-	 cvAtdyU90Ywypb5gYC5PwwNC9qEou0ypjlayQw8cdg1KV5wMpj1pw+3TcYRmeP3J4vdWe
-	 N0TbR9wdyGls/32A5A1D/r/y+1lnql8gHTOxXNKVD6o4QmcgM+SLOxOUNmbUmGghoE5+v
-	 FqSTGP4FK8ol9TGOywKdbLde6o046ij/xOnROJbpPhvy+Drialxdu1HXegvd27q5IZEv5
-	 YrUliMZuDUAkOsCdYcIfBMRXFVYlGAUlIQBpJjMz0FOgvjdwJzE+KoGyLSvb6PV77Xw==
+	t=1798138060;
+	b=tesYFG5OC3DotSz+O4dsaMzFf/HEdHUoizjAdE7peJijzAcAt4fProhKnh/9ejFEIZeo
+	 YQlECcxFtOCxm2xY92t1w2vDy49fZ1ymaH2yDTyZXd/VX/i/r9kgDdeT/h913gC6ULK2i
+	 tFlakTDrXobUKmvhR+aNtSn/PqOzP2Jda73joTD3YWPU2lj17aKUz983yRDsRZyBzVVsR
+	 dB4y5Dvjrvz0RYgsX6eqCoIJJaEVhzC737qMbt8u7eOIyF6fyMY38ZjHju6fIMQ2x/R1f
+	 O9T6nzCMru5UEuPHYQUy6K39tR/8MUbcXAunyFlHXmT/FeqYLpFGF/G9BrpzZyFsAvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798138055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798138060;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=FBRg/7pGjbjB3OyHsyCDA/sRNL56/ozuv4xBeuglx5c=;
-	b=l43JZMg0sThsym7B9B+RAJavDyewPQlRo9DKVrA9bmMn17ghGV0qFNYU1Gj06BFkttLI
-	 UhN/X1xAApUOFTL1StgyqzPCIZequ+ClVrEIiL+Cn6GPcPPV9QPvUbOSIx7KjvaDkdjeQ
-	 FhbxNpOa8RviPInaORerBjYBxdbpbK2kKyILjArdf8OvPV503Reb/ZbXphT6GupD3NvC3
-	 Y7EDOuv2E/RUjzRAJTaLjdlJoEIUChtlW5lC9q2Snno7QOEqBJFPtZ91Bj26UpIoa8dN4
-	 dM518+UCJXU4VMt2+tHTfUcij8H9vpVcYQjyWMJB8Oww3CvqplQ6vkK3IMNv1M/ClGQ==
+	bh=t0Npu4PyvAEs/yNRTshvLaL+RgQMeRM2gc/ihFMsOi4=;
+	b=PYyJM2boWKx0fKbRCJxNnHyfFCucKsbWRSmrfjB5yi01jOFFvc/DrftY77kbH0pdDS/s
+	 evmFoBwm220E8H/T62Ig+1hrR3L3b+KHpg8+5EfxuJy4mXNUu878CmK9695cn3qarJkGZ
+	 TXeAgj4I77KgINi1cVp2C3C8TXdWCryLg/ibAo9Q5XB9bFqthQYujii8ixmUTKP9e4V7S
+	 ApE4pouKEo0DKLeuKBP9VOSSw5kTPtPZucDdMc+UOK9kjUJG/k1w5Al6YN3PI83SihMR7
+	 Kj7CrOb/l01JKWTtyCYjh1Mimf+m5R5A6tcTXl5qQVpEpztXM3j4/EBhLG3MBKevaUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xrEX3Ahf;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="P/rPu0IB";
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D0C606A334
-	for <linux-perf-users@vger.kernel.org>; Thu, 24 Dec 2026 18:47:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42D0C606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B756606A324
+	for <linux-perf-users@vger.kernel.org>; Thu, 24 Dec 2026 18:47:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B756606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xrEX3Ahf
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=P/rPu0IB
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id E6C90C0D61E;
-	Thu, 24 Dec 2026 18:47:32 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 149E41A1BEF;
+	Thu, 24 Dec 2026 18:47:38 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C2B8C608A0;
-	Thu, 24 Dec 2026 18:47:33 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BA62B11550169;
-	Thu, 24 Dec 2026 19:47:27 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id DD285608A0;
+	Thu, 24 Dec 2026 18:47:37 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EA0CC1155015C;
+	Thu, 24 Dec 2026 19:47:31 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798138051; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1798138055; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=FBRg/7pGjbjB3OyHsyCDA/sRNL56/ozuv4xBeuglx5c=;
-	b=xrEX3AhfYUVJLQez7Ul6DdGsoiJOKZtyMgLS5NG6oSSbsRM9We5D0q0qwXR/eDVBoA36aA
-	wvX0V6OQdxQgLlGaG8DyuqvPRTULCpmgBW8Ayrrhtx86LY/LziSxeOEuyY5KwEFZXdGHCG
-	cPQfNbUOyB9CSGENBAz84mvkPx93zMi1ueL6siPoUnmSAVGxei5IhIzAHpdFfC1+QEcVWr
-	bMNY1NKhGbjh+MVDifbm7wdAx+iLlSaHw/a0f1qqGVqiFpovVWjRQJurRvd5DAIvIiplof
-	BWIzS5zP6gswp+fWnVfaBtfgK1kthecg4lTcHjK1Zp2giAzlOUw2MCRcsQfGrg==
+	bh=t0Npu4PyvAEs/yNRTshvLaL+RgQMeRM2gc/ihFMsOi4=;
+	b=P/rPu0IBIXGyCLZPH6zrcjqzuprs3f2aN4N4QQ42LYx5/5aU9UQJwNP2+bAKZlwY9iwuN9
+	2xJ/94jx7khXyQiJ/wNAvZbIEOxZONHljvoOnC5BrMHg1sIUC7L/gDmHuivvuOeMa/gJ7b
+	RxjVlybZvE5flxyv9rAB9+o+0O9OHKNwYx5KYmmBAJUwxQav5M5K3HmHFjIl9r9ds5Oue4
+	aY/nONYvrIGhZYYbcQZjIHSAaUz6uGyiHUA3e0nXvyP9GS8EwEflTKM/2jAPkQkQG3D7+r
+	XqWN7UdZ8U7SnlpNpNjZbWWglxF3tQXNd3vxQ3hc8eg5ZGOrvuNkR0uvzFP58Q==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Thu, 24 Dec 2026 19:45:46 +0100
-Subject: [PATCH v2 16/33] MIPS: enable interrupts after TRACE_IRQS_ON in
- syscall_exit_work
+Date: Thu, 24 Dec 2026 19:45:47 +0100
+Subject: [PATCH v2 17/33] MIPS: mm: tlb-r4k: do not allocate memory for TLB
+ uniquification
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-rt-mips-preempt-rt-v2-16-be8ce9341ef3@bootlin.com>
+Message-Id: <20261224-rt-mips-preempt-rt-v2-17-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
@@ -93,65 +93,102 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
  =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
  Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- Paul Burton <paulburton@kernel.org>
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-TRACE_IRQS_ON starts by disabling interrupts, as trace_hardirqs_on()
-must be called that way. syscall_exit_work uses it after
-local_irq_enable, so syscall_trace_leave() runs with interrupts
-disabled if CONFIG_TRACE_IRQFLAGS=y. On PREEMPT_RT, it takes the
-sighand->siglock sleeping lock through ptrace_notify().
+On CPUs without EHINV, r4k_tlb_uniquify() allocates a buffer with
+kmalloc(GFP_ATOMIC) once the slab allocator is up. It runs once for the
+boot CPU then in two contexts with irqs off:
+- on secondary CPUs, from start_secondary() -> per_cpu_trap_init() ->
+  tlb_init();
+- on CPU PM exit, from the cpu_pm notifier.
 
-Swap them, as is done on syscall entry.
+On PREEMPT_RT, the allocator uses sleeping locks meaning zero alloc is
+acceptable in this context. As the alloc is only a temporary buffer, it
+is pretty easy to fix: allocate with memblock_alloc_raw() on the first
+call and never free.
 
-Logs from QEMU emulating a Boston board:
+Use memblock_alloc_raw() rather than standard kmalloc() because SLAB
+isn't ready on the first call to r4k_tlb_uniquify().
 
-    BUG: sleeping function called from invalid context at kernel/locking/spinlock_rt.c:48
-    in_atomic(): 0, irqs_disabled(): 1, non_block: 0, pid: 145, name: fcsr64
-    preempt_count: 0, expected: 0
-    RCU nest depth: 0, expected: 0
-    locks held by fcsr64/145: 1, on CPU#1:
-     #0: a800000006d42358 (&sighand->siglock){+.+.}-{3:3}, at: ptrace_notify+0x44/0x90
-    irq event stamp: 455
-    hardirqs last  enabled at (455): [<ffffffff80d350dc>] _raw_spin_unlock_irqrestore+0x74/0x98
-    hardirqs last disabled at (454): [<ffffffff80d34acc>] _raw_spin_lock_irqsave+0x84/0x90
-    softirqs last  enabled at (0): [<ffffffff8014b938>] copy_process+0xa00/0x1fe8
-    softirqs last disabled at (0): [<0000000000000000>] 0x0
-    CPU: 1 UID: 0 PID: 145 Comm: fcsr64 Not tainted 7.4.0-rc3-00148-gf47fbdbad4fc #24 PREEMPT_RT
-    Hardware name: img,boston
-    Call Trace:
-    [<ffffffff8011b284>] show_stack+0x5c/0x150
-    [<ffffffff8010f84c>] dump_stack_lvl+0x90/0xf0
-    [<ffffffff801999e4>] __might_resched+0x1ec/0x238
-    [<ffffffff80d30968>] rt_spin_lock+0x68/0x298
-    [<ffffffff8016a354>] ptrace_notify+0x44/0x90
-    [<ffffffff80118e2c>] syscall_trace_leave+0x7c/0x270
-    [<ffffffff80112f94>] syscall_exit_work+0x5c/0x64
+Notice we introduce serialisation on secondary CPU boot or CPU PM exit.
+A different tradeoff could be to alloc one buffer per CPU to avoid the
+shared resource.
 
-Fixes: d8550860d910 ("MIPS: Fix IRQ tracing & lockdep when rescheduling")
-Cc: Paul Burton <paulburton@kernel.org>
+If a later CPU has more TLB entries than the boot CPU, skip the
+uniquification with a warning. Can that occur?!
+
+Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- arch/mips/kernel/entry.S | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/mips/mm/tlb-r4k.c | 35 ++++++++++++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
 
-diff --git a/arch/mips/kernel/entry.S b/arch/mips/kernel/entry.S
-index 891393626dc6..2864b650a156 100644
---- a/arch/mips/kernel/entry.S
-+++ b/arch/mips/kernel/entry.S
-@@ -161,9 +161,9 @@ syscall_exit_work:
- 	li	t0, _TIF_WORK_SYSCALL_EXIT
- 	and	t0, a2			# a2 is preloaded with TI_FLAGS
- 	beqz	t0, work_pending	# trace bit set?
-+	TRACE_IRQS_ON			# disables interrupts
- 	local_irq_enable		# could let syscall_trace_leave()
- 					# call schedule() instead
--	TRACE_IRQS_ON
- 	move	a0, sp
- 	jal	syscall_trace_leave
- 	b	resume_userspace
+diff --git a/arch/mips/mm/tlb-r4k.c b/arch/mips/mm/tlb-r4k.c
+index 288fcfb8990a..dd8d002aed78 100644
+--- a/arch/mips/mm/tlb-r4k.c
++++ b/arch/mips/mm/tlb-r4k.c
+@@ -751,6 +751,11 @@ static void __ref r4k_tlb_uniquify_write(struct tlbent *tlb_vpns, int tlbsize)
+ 	}
+ }
+ 
++/* Uniquification buffer, shared by all CPUs and protected by tlb_vpns_lock. */
++static struct tlbent *tlb_vpns_buf;
++static int tlb_vpns_buf_entries;
++static DEFINE_RAW_SPINLOCK(tlb_vpns_lock);
++
+ /*
+  * Initialise all TLB entries with unique values that do not clash with
+  * what we have been handed over and what we'll be using ourselves.
+@@ -758,17 +763,27 @@ static void __ref r4k_tlb_uniquify_write(struct tlbent *tlb_vpns, int tlbsize)
+ static void __ref r4k_tlb_uniquify(void)
+ {
+ 	int tlbsize = current_cpu_data.tlbsize;
+-	bool use_slab = slab_is_available();
+-	phys_addr_t tlb_vpn_size;
+ 	struct tlbent *tlb_vpns;
++	unsigned long flags;
+ 
+-	tlb_vpn_size = tlbsize * sizeof(*tlb_vpns);
+-	tlb_vpns = (use_slab ?
+-		    kmalloc(tlb_vpn_size, GFP_ATOMIC) :
+-		    memblock_alloc_raw(tlb_vpn_size, sizeof(*tlb_vpns)));
+-	if (WARN_ON(!tlb_vpns))
++	/*
++	 * The boot CPU gets here before the slab allocator is up, so the
++	 * buffer comes from memblock. It is kept for the secondary CPUs and
++	 * for CPU PM exit, which get here with interrupts disabled, where
++	 * memory cannot be allocated on PREEMPT_RT.
++	 */
++	if (!tlb_vpns_buf && !slab_is_available()) {
++		tlb_vpns_buf = memblock_alloc_raw(tlbsize * sizeof(*tlb_vpns),
++						  sizeof(*tlb_vpns));
++		if (tlb_vpns_buf)
++			tlb_vpns_buf_entries = tlbsize;
++	}
++	if (WARN_ON(tlbsize > tlb_vpns_buf_entries))
+ 		return; /* Pray local_flush_tlb_all() is good enough. */
+ 
++	raw_spin_lock_irqsave(&tlb_vpns_lock, flags);
++	tlb_vpns = tlb_vpns_buf;
++
+ 	htw_stop();
+ 
+ 	r4k_tlb_uniquify_read(tlb_vpns, tlbsize);
+@@ -782,10 +797,8 @@ static void __ref r4k_tlb_uniquify(void)
+ 	tlbw_use_hazard();
+ 	htw_start();
+ 	flush_micro_tlb();
+-	if (use_slab)
+-		kfree(tlb_vpns);
+-	else
+-		memblock_free(tlb_vpns, tlb_vpn_size);
++
++	raw_spin_unlock_irqrestore(&tlb_vpns_lock, flags);
+ }
+ 
+ /*
 
 -- 
 2.56.1
