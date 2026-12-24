@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798139950;
-	b=agmd8o4uYoFhiCpq111alHEjXsPUe8/IA4LY3hosNQcQCF+uAZqsPePfcI2rqb/aa7VT
-	 LHfrhzeQhzqQSzuYpg9063SPaT+n/HW0sTeaSxP++wCjQjc3tki91/hRGfXUynl5EBebx
-	 SUeodLK3IWtfJrOsoh9IMbdCzH/SlqSVA1U5RMFcSZdpg6uapJ46CvUaEmOSd1qNh9fLn
-	 6PrNJhdp63kVRq5xZr2upv4rm12LdHDOTHdMIkRXn78rV4zEUsZLeA07FemT+Ru3rqpO5
-	 jqewt13Gztn4X9Nw0cWbT1cZYKCEN82E8rvrijmpabnhyY5t2xFo4F9r4SfqV2WHNgw==
+	t=1798140138;
+	b=ddT1I+fCCOhodO5+euTIauRHa179sP3NhDqWNKQ85AoL7jbGQj685SEu0NYeC0o0LX7m
+	 wFZdshSlKKKtluhPzXFUBsB+e4z3EFm50ZBel/KB3W00jDwzNHYWrjr2XlI+qG3vV3e1k
+	 qpNDKX6XdcyXtgyOF4rI6LTlTYi0ntbUe/pnu4sopfHK+cRRGym+uuIPFpmt0vBjAGNxb
+	 A2bjU12hJxXtNeMiOU0XaXIsCnLKdtGGn0Y8LBx2zy3erjbvEDP8S2oFDG3WWCqWfg4Ur
+	 unSy13vZo4llPw8nuSBpO1MIlLpkHX0grkUlQAR4d6JQWpRExn2E2zBwRimgV2noJKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798139950;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798140138;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=nZZ6tbWK+o1wbmyepdlGtOrqg1PQKx2lUkqoyW+Ils8=;
-	b=0/gw8x9Dia/4ooAu5PmXhn95W6cnkk41VWN8lzNvi3IbLovnbQy2R4L82XupOYj9+WFD
-	 VU+UTpWXV0nopADbQ+8cXp9EVn1E4jfD7pzryGBxrB6mlQcra+oWwCFHC1wfAL4/3j/vE
-	 7Z3UkeLLcR2CGaW95k/WzOXdhngejRQdTdN8ymPrk0XT0m9lsDOqq9/vww6cr+OszVja4
-	 sCocthx4qbRHUoBsA5so7P/nkENKlZqeEw2lmCuRSAGh1pHrAAbikfBWRaumgzeki2c38
-	 O3WBWLjm4ybdeTbfSgd7UFkTIlnRoFDKIKr6a7oBLk/InvHitcYyfOEl+jGZWnFhCtA==
+	bh=3J7UqvjhlWwcM/kkIUneI6QcbY0iKUv+h1Hio5K9P7o=;
+	b=eZHjnzh3IwRl5d7w2CaAXy50+tFIFHZR0ZpsMUlN3IRJw3t71Tm9aTjsKBlhOX0pfTei
+	 /1DTUvm8vLjxoEHBvZXvsPsAQPEbm3N09sv6v/kUtBHUnI8FebNWdh1fXP/94vqYRo25+
+	 jBRp9AHB0Rqq085O3MSeJ0d8k5YqMFKBl1NlDRnloNL/oqPxZL4uYYKje/WOzzc6Uhcgl
+	 hGhpViR7pYQDQzQH948R5IyR56tEOONF3AQUoDOec4Q55DyuxG1JwG6yoaDPCwl3zkoey
+	 E+eFxXFwXMWhzgSj99qzcPPdoI5sWXqRU3V85XjES6tQdT5+33xLfQ7iONZM7tNB2nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtQ59Ctd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2pm1dWE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75540606A31A;
-	Thu, 24 Dec 2026 19:19:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9589D606A324;
+	Thu, 24 Dec 2026 19:22:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtQ59Ctd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5F201F000DA;
-	Thu, 24 Dec 2026 19:19:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2pm1dWE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3630F1F000D9;
+	Thu, 24 Dec 2026 19:22:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798139950;
-	bh=nZZ6tbWK+o1wbmyepdlGtOrqg1PQKx2lUkqoyW+Ils8=;
+	s=k20260515; t=1798140138;
+	bh=3J7UqvjhlWwcM/kkIUneI6QcbY0iKUv+h1Hio5K9P7o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XtQ59CtdGdtPeiYFQj4JyYlmMpVysWII2QhbHepqkKWJBpzXnaQLUGZlxHdnmlXNX
-	 2XFxmExqIFGLQTiY6+jS/Lp0aLc5g8lUJTH5LuUi0pSR0lIVbV63PnmvQFUysmYH2b
-	 yAZPEUZjMWo/INedcHyyKRRpfDPuf34bGNMfgRbO9Aj73s0AdfjiAkxQV3La8a6ZSj
-	 yvm9ieOPPvWiiKgUKv9rgy3BslKcTW16f0uq4ONR0GVOjrIsOsqczjXCJp9crNMTzK
-	 O5ETvsY4OGDEPj6b81V4AOUrQqyy1NPOp0cfxKOzZ263c0IEMiZ7XjWKkklECPdlS8
-	 N3U9fMxZRcERQ==
-Message-ID: <sashiko-outbox-287647@kernel.org>
+	b=G2pm1dWEM1K9VDGYUgCNWmbxv1uM9S8Qa+QaiNW8P97Al5lIKrxbXtwZgtw1KfKb7
+	 7HxW/6tyHVC9K8v6Ohd8Rr5bQL1hU5jIQlb2Y1xpUG7RqOoMBC5/fb+jxvo5UivuC6
+	 CVoNze5wxXxI3KC8umcR+jvMxWFzBhnCdZMbUK1EJiYk0zJS0Z/eLknMpGEjtpQoqa
+	 UnHwEhNVI4sU83c+2RJnKMHBboxk0vmX2VPn8ulHEsuqClZEbuSJ6kpeAIu00aOE2s
+	 +8CDf6ad8fupkP4JA3cFKMYHYPALKxOh0yRUKp2tSAvvojdo1fR/lYzNJquhTbURsv
+	 SoB5EXQ0I7PUQ==
+Message-ID: <sashiko-outbox-287651@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 15/33] MIPS: send the ptrace FCSR SIGFPE on return to
- user mode
+Subject: Re: [PATCH v2 31/33] MIPS: KVM: allocate the wired guest TLB array
+ at vCPU creation
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
 Cc: linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, linux-gpio@vger.kernel.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261224-rt-mips-preempt-rt-v2-15-be8ce9341ef3@bootlin.com>
+In-Reply-To: <20261224-rt-mips-preempt-rt-v2-31-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
- <20261224-rt-mips-preempt-rt-v2-15-be8ce9341ef3@bootlin.com>
+ <20261224-rt-mips-preempt-rt-v2-31-be8ce9341ef3@bootlin.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,136 +61,106 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 19:19:09 +0000
+Date: Thu, 24 Dec 2026 19:22:17 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] mips: deferred FCSR SIGFPE breaks syscall-entry ptrace stops
-- [Medium] mips: do_signal() FCSR loop breaks synchronous SIGFPE
-  priority
-- [Medium] mips: unconditional atomic clear in send_fcr31_sig() hot
-  paths
+- [Low] MIPS: KVM: Octeon III root TLB state not rolled back on VTLB
+  size mismatch
+- [Low] MIPS: KVM: kvm_vz_guest_vtlb_size lacks __read_mostly causing
+  false sharing
 --
 
-commit 1487fd3959e6b1755665dad3e154092be32938a9
+commit 91a8cb88a94f77dfe999c344e648bae0ff1505da
 Author: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
 
-MIPS: send the ptrace FCSR SIGFPE on return to user mode
+MIPS: KVM: allocate the wired guest TLB array at vCPU creation
 
-This commit moves the ptrace FCSR SIGFPE check out of switch_to() into
-do_notify_resume() and do_signal(), using a new TIF_FCSR_SIGFPE thread flag
-set by ptrace_setfcr31().
+This patch pre-allocates vcpu->arch.wired_tlb in kvm_vz_vcpu_init() sized
+to kvm_vz_guest_vtlb_size, frees it in kvm_vz_vcpu_uninit(), and moves the
+kvm_vz_guest_vtlb_size initialization outside the switch statement so
+Octeon III sets it too.
 
-> diff --git a/arch/mips/kernel/ptrace.c b/arch/mips/kernel/ptrace.c
-> index 17dc7249b8cac..384521e074f56 100644
-> --- a/arch/mips/kernel/ptrace.c
-> +++ b/arch/mips/kernel/ptrace.c
-
-[ ... ]
-
-> @@ -354,6 +354,9 @@ static void ptrace_setfcr31(struct task_struct *child=
-, u32 value)
->  	fcr31 =3D child->thread.fpu.fcr31;
->  	mask =3D boot_cpu_data.fpu_msk31;
->  	child->thread.fpu.fcr31 =3D (value & ~mask) | (fcr31 & mask);
-> +
-> +	if (mask_fcr31_x(child->thread.fpu.fcr31))
-> +		set_tsk_thread_flag(child, TIF_FCSR_SIGFPE);
->  }
-
-[Severity: Medium]
-Does deferring SIGFPE until return to user mode regress tracers that write
-FCSR during a syscall-entry stop?
-
-Previously, __sanitize_fcr31() ran in switch_to() as soon as the tracee woke
-from ptrace_stop(), queueing SIGFPE and setting TIF_SIGPENDING before the
-syscall executed.  Now syscall_trace_enter() proceeds into the syscall with
-TIF_SIGPENDING unset and the unmasked Cause bits still in thread.fpu.fcr31.
-
-Interruptible blocking syscalls like pause() then sleep instead of returning
-immediately to deliver SIGFPE.  In addition, sigreturn() (via
-copy_fp_from_sigcontext()) and execve() (via mips_set_personality_nan())
-overwrite thread.fpu.fcr31 before do_notify_resume() runs, causing
-send_fcr31_sig() to see no pending Cause bits and silently drop SIGFPE.
-
-[ ... ]
-
-> diff --git a/arch/mips/kernel/signal.c b/arch/mips/kernel/signal.c
-> index 4a10f18a88060..388cb226456c3 100644
-> --- a/arch/mips/kernel/signal.c
-> +++ b/arch/mips/kernel/signal.c
-
-[ ... ]
-
-> @@ -861,11 +862,37 @@ static void handle_signal(struct ksignal *ksig, str=
-uct pt_regs *regs)
->  	signal_setup_done(ret, ksig, 0);
->  }
-> =20
-> +static bool send_fcr31_sig(struct pt_regs *regs)
-> +{
-> +#ifdef CONFIG_MIPS_FP_SUPPORT
-> +	unsigned long fcr31;
-> +
-> +	if (!test_and_clear_thread_flag(TIF_FCSR_SIGFPE))
-> +		return false;
-> +
-> +	fcr31 =3D mask_fcr31_x(current->thread.fpu.fcr31);
-> +	if (!fcr31)
-> +		return false;
-> +
-> +	current->thread.fpu.fcr31 &=3D ~fcr31;
-> +	force_fcr31_sig(fcr31, (void __user *)regs->cp0_epc, current);
-> +	return true;
-> +#else
-> +	return false;
-> +#endif
-> +}
-
-[Severity: Medium]
-Can send_fcr31_sig() check TIF_FCSR_SIGFPE with a plain read before calling
-test_and_clear_thread_flag()?
-
-On MIPS, test_and_clear_bit() runs an unconditional LL/SC RMW with two memo=
-ry
-barriers (or IRQ save/restore without LL/SC) even when the bit is clear.
-Because do_notify_resume() and do_signal() both call send_fcr31_sig()
-unconditionally, every signal or notify-resume return pays this cost.
-
-Returning early on likely(!test_thread_flag(TIF_FCSR_SIGFPE)) and gating the
-do_notify_resume() call on thread_info_flags & _TIF_FCSR_SIGFPE avoids the
-atomic RMW on the common path.
-
->  static void do_signal(struct pt_regs *regs)
+> diff --git a/arch/mips/kvm/vz.c b/arch/mips/kvm/vz.c
+> index ccab4d76b1265..ba660bd8d7876 100644
+> --- a/arch/mips/kvm/vz.c
+> +++ b/arch/mips/kvm/vz.c
+> @@ -2461,22 +2461,10 @@ static int kvm_vz_check_requests(struct kvm_vcpu =
+*vcpu, int cpu)
+>  static void kvm_vz_vcpu_save_wired(struct kvm_vcpu *vcpu)
 >  {
->  	struct ksignal ksig;
-> +	bool signr;
+>  	unsigned int wired =3D read_gc0_wired();
+> -	struct kvm_mips_tlb *tlbs;
+>  	int i;
 > =20
-> -	if (get_signal(&ksig)) {
-> +	/* A tracer may write FCSR while get_signal() is stopped. */
-> +	do {
-> +		signr =3D get_signal(&ksig);
-> +	} while (send_fcr31_sig(regs) && !signr);
-> +
-> +	if (signr) {
->  		/* Whee!  Actually deliver the signal.	*/
->  		handle_signal(&ksig, regs);
->  		return;
+> -	/* Expand the wired TLB array if necessary */
+>  	wired &=3D MIPSR6_WIRED_WIRED;
+> -	if (wired > vcpu->arch.wired_tlb_limit) {
+> -		tlbs =3D krealloc(vcpu->arch.wired_tlb, wired *
+> -				sizeof(*vcpu->arch.wired_tlb), GFP_ATOMIC);
+> -		if (WARN_ON(!tlbs)) {
+> -			/* Save whatever we can */
+> -			wired =3D vcpu->arch.wired_tlb_limit;
+> -		} else {
+> -			vcpu->arch.wired_tlb =3D tlbs;
+> -			vcpu->arch.wired_tlb_limit =3D wired;
+> -		}
+> -	}
+> +	wired =3D min(wired, kvm_vz_guest_vtlb_size);
 
-[Severity: Medium]
-Will calling send_fcr31_sig() only after get_signal() returns break
-synchronous SIGFPE priority?
+[Severity: Low]
+Should kvm_vz_guest_vtlb_size be marked __read_mostly now that
+kvm_vz_vcpu_save_wired() reads it on every vCPU exit?
 
-Inside get_signal(), stops in do_jobctl_trap(), do_signal_stop(), or a
-suppressed ptrace_signal() loop internally without returning to do_signal().
-Previously, __sanitize_fcr31() in switch_to() queued SIGFPE on wakeup so
-dequeue_synchronous_signal() picked it ahead of other pending signals.
+It is currently placed in .bss immediately after last_vcpu[] and
+last_exec_vcpu[], which are written on every vCPU load and run in
+kvm_vz_vcpu_load() and kvm_vz_vcpu_load_tlb().  Sharing a cacheline with
+those arrays can cause cross-CPU false sharing on SMP systems.
 
-With this change, another pending signal is dequeued first: a handled signal
-runs ahead of SIGFPE (nesting SIGFPE on top of its handler or blocking it v=
-ia
-sa_mask), and a fatal signal exits the task before send_fcr31_sig() runs.
+[ ... ]
+
+> @@ -2926,20 +2914,20 @@ static int kvm_vz_enable_virtualization_cpu(void)
+>  		guest_mmu_size =3D mmu_size - num_wired_entries() - 2;
+>  		guest_mmu_size =3D kvm_vz_resize_guest_vtlb(guest_mmu_size);
+>  		current_cpu_data.guest.tlbsize =3D guest_mmu_size + ftlb_size;
+> -
+> -		/*
+> -		 * Write the VTLB size, but if another CPU has already written,
+> -		 * check it matches or we won't provide a consistent view to the
+> -		 * guest. If this ever happens it suggests an asymmetric number
+> -		 * of wired entries.
+> -		 */
+> -		if (cmpxchg(&kvm_vz_guest_vtlb_size, 0, guest_mmu_size) &&
+> -		    WARN(guest_mmu_size !=3D kvm_vz_guest_vtlb_size,
+> -			 "Available guest VTLB size mismatch"))
+> -			return -EINVAL;
+>  		break;
+>  	}
+> =20
+> +	/*
+> +	 * Write the VTLB size, but if another CPU has already written,
+> +	 * check it matches or we won't provide a consistent view to the
+> +	 * guest. If this ever happens it suggests an asymmetric number
+> +	 * of wired entries.
+> +	 */
+> +	if (cmpxchg(&kvm_vz_guest_vtlb_size, 0, guest_mmu_size) &&
+> +	    WARN(guest_mmu_size !=3D kvm_vz_guest_vtlb_size,
+> +		 "Available guest VTLB size mismatch"))
+> +		return -EINVAL;
+
+[Severity: Low]
+If this check fails on CPU_CAVIUM_OCTEON3, does returning -EINVAL here
+leave that CPU's root TLB halved?
+
+The CPU_CAVIUM_OCTEON3 branch above already writes c0_cvmvmconfig and
+updates current_cpu_data TLB sizes.  Because kvm_enable_virtualization_cpu()
+leaves virtualization_enabled false on error,
+kvm_vz_disable_virtualization_cpu() never runs to restore them.
+
+Checking kvm_vz_guest_vtlb_size before mutating c0_cvmvmconfig, or calling
+kvm_vz_disable_virtualization_cpu() before returning, would avoid leaving
+the host CPU with a halved root TLB.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-rt-mips-pr=
-eempt-rt-v2-0-be8ce9341ef3@bootlin.com?part=3D15
+eempt-rt-v2-0-be8ce9341ef3@bootlin.com?part=3D31
