@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798138051;
-	b=hOFfjUPhAo6ToOe8HgYkR5GvgENmQ8T0dkuNyZnGMxq00AQ87TnJE2WUlAXs69xqrFZr
-	 0caa4ahsRZ+QP7ZCydgm4qCV1V4M651yn9Hg6per5zuWFMkVupF8pUfgxTmxwfAP1MYnR
-	 Psd6dP39s8cf2eP/kxSIAmcLsU/5Fv1BDKUIQr3vJZNEYXt/Z3zIrfsW+jUL2HF1EpFCT
-	 iUYh4KtW6qyTKWAw7DDZyM/8WpScYrCKuDFono0UpyEtNwpbxs9Q/EZweH4nPjUrjkNZ7
-	 MHrwYnkeKc+PbmY0PVpVOBLHRL6E9+YZFjYy+7eXmUg7bM4i6QdTdpkD9myyfjbzGNw==
+	t=1798138055;
+	b=oajVyAlAShMZX47I61RZaY7ijYYmjS7NItLdjEkbN9igpoLP7OV4ikiSg69pcP6UKlD3
+	 cvAtdyU90Ywypb5gYC5PwwNC9qEou0ypjlayQw8cdg1KV5wMpj1pw+3TcYRmeP3J4vdWe
+	 N0TbR9wdyGls/32A5A1D/r/y+1lnql8gHTOxXNKVD6o4QmcgM+SLOxOUNmbUmGghoE5+v
+	 FqSTGP4FK8ol9TGOywKdbLde6o046ij/xOnROJbpPhvy+Drialxdu1HXegvd27q5IZEv5
+	 YrUliMZuDUAkOsCdYcIfBMRXFVYlGAUlIQBpJjMz0FOgvjdwJzE+KoGyLSvb6PV77Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798138051;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798138055;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=p7Yl/yjOMhXKwbo3smuaznUGh07k/RSsu14YEl1DtQM=;
-	b=wK/hx8GfBGoo8WqLV1gexN09KJ7LyO4Q0s3x4DTr9QqNLVHOoKXzDpFKyqFwagVcD+9a
-	 Us5qLrLZLvhDzV6GdU2JWe0XaeanHC7Rpjnuiuwl3Ov3cf4J2JUO8LCTlFmM5ROqFTmJa
-	 lfXoeJQAyu5kQT5JeKX6kgeTzvnhD4LnSeVgYjkzSVM4jmtqWQ5fcECjVuHpoME7PbkWW
-	 HZUrALWnMQaL+MRipJOVQbXkjm7mYLkeGhMC4k22IjkIni2ltlxLJykXYvrNwkeWCYKeZ
-	 eNCbxSO06CCFENo7LKdjGKmEpcyb79IjT3dAsUNb+nOBy4iA39LF9vN7ZkPMGc5xiXg==
+	bh=FBRg/7pGjbjB3OyHsyCDA/sRNL56/ozuv4xBeuglx5c=;
+	b=l43JZMg0sThsym7B9B+RAJavDyewPQlRo9DKVrA9bmMn17ghGV0qFNYU1Gj06BFkttLI
+	 UhN/X1xAApUOFTL1StgyqzPCIZequ+ClVrEIiL+Cn6GPcPPV9QPvUbOSIx7KjvaDkdjeQ
+	 FhbxNpOa8RviPInaORerBjYBxdbpbK2kKyILjArdf8OvPV503Reb/ZbXphT6GupD3NvC3
+	 Y7EDOuv2E/RUjzRAJTaLjdlJoEIUChtlW5lC9q2Snno7QOEqBJFPtZ91Bj26UpIoa8dN4
+	 dM518+UCJXU4VMt2+tHTfUcij8H9vpVcYQjyWMJB8Oww3CvqplQ6vkK3IMNv1M/ClGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="Z/wS+bUV";
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xrEX3Ahf;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D82606A33E;
-	Thu, 24 Dec 2026 18:47:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9D82606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D0C606A334
+	for <linux-perf-users@vger.kernel.org>; Thu, 24 Dec 2026 18:47:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42D0C606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Z/wS+bUV
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xrEX3Ahf
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id A54791A1BEF;
-	Thu, 24 Dec 2026 18:47:29 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id E6C90C0D61E;
+	Thu, 24 Dec 2026 18:47:32 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 71B74608A0;
-	Thu, 24 Dec 2026 18:47:29 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 32FC411550168;
-	Thu, 24 Dec 2026 19:47:23 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C2B8C608A0;
+	Thu, 24 Dec 2026 18:47:33 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BA62B11550169;
+	Thu, 24 Dec 2026 19:47:27 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798138047; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1798138051; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=p7Yl/yjOMhXKwbo3smuaznUGh07k/RSsu14YEl1DtQM=;
-	b=Z/wS+bUVSGcZ3zUpmwlja78o2CI2h1J8x2SYb68G2q7AzXPVm4RBLqUcHjefNsswx5cbLt
-	6P/fWBHOoE9KIJ4ULhvaUalLYYz4FDlSA3Bh1l4LGjesmUatNhKakjgyODvu6AQaQFLbOw
-	JZovAnH0hclg+q20FRnRMQ+u1+/rugtF3hjHMZfjsproaH2LlMKwJEqQRxMuW5Z9yX+Gpe
-	P5lt1mSVoL0dwUvowyGEC1ZguQIcMAFF8WM5prT+nH0bUHeSWTgfPtjWGDxeXctqBCkwwC
-	fZLxfvh5nUDOUQyvyrmCPrw87M3/8wzqbw2GoOBzueFSgBSkJjo/3oLC+cvEvA==
+	bh=FBRg/7pGjbjB3OyHsyCDA/sRNL56/ozuv4xBeuglx5c=;
+	b=xrEX3AhfYUVJLQez7Ul6DdGsoiJOKZtyMgLS5NG6oSSbsRM9We5D0q0qwXR/eDVBoA36aA
+	wvX0V6OQdxQgLlGaG8DyuqvPRTULCpmgBW8Ayrrhtx86LY/LziSxeOEuyY5KwEFZXdGHCG
+	cPQfNbUOyB9CSGENBAz84mvkPx93zMi1ueL6siPoUnmSAVGxei5IhIzAHpdFfC1+QEcVWr
+	bMNY1NKhGbjh+MVDifbm7wdAx+iLlSaHw/a0f1qqGVqiFpovVWjRQJurRvd5DAIvIiplof
+	BWIzS5zP6gswp+fWnVfaBtfgK1kthecg4lTcHjK1Zp2giAzlOUw2MCRcsQfGrg==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Thu, 24 Dec 2026 19:45:45 +0100
-Subject: [PATCH v2 15/33] MIPS: send the ptrace FCSR SIGFPE on return to
- user mode
+Date: Thu, 24 Dec 2026 19:45:46 +0100
+Subject: [PATCH v2 16/33] MIPS: enable interrupts after TRACE_IRQS_ON in
+ syscall_exit_work
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-rt-mips-preempt-rt-v2-15-be8ce9341ef3@bootlin.com>
+Message-Id: <20261224-rt-mips-preempt-rt-v2-16-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
@@ -94,261 +94,64 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
  Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- "Maciej W. Rozycki" <macro@orcam.me.uk>
+ Paul Burton <paulburton@kernel.org>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-When ptrace leaves an enabled Cause bit pending in a tracee's FCSR,
-switch_to() sends the SIGFPE from __schedule(), with the rq lock held
-and IRQs disabled. This takes a sleeping lock on PREEMPT_RT.
+TRACE_IRQS_ON starts by disabling interrupts, as trace_hardirqs_on()
+must be called that way. syscall_exit_work uses it after
+local_irq_enable, so syscall_trace_leave() runs with interrupts
+disabled if CONFIG_TRACE_IRQFLAGS=y. On PREEMPT_RT, it takes the
+sighand->siglock sleeping lock through ptrace_notify().
+
+Swap them, as is done on syscall entry.
+
+Logs from QEMU emulating a Boston board:
 
     BUG: sleeping function called from invalid context at kernel/locking/spinlock_rt.c:48
-    in_atomic(): 1, irqs_disabled(): 1, non_block: 0, pid: 0, name: swapper/2
-    preempt_count: 2, expected: 0
+    in_atomic(): 0, irqs_disabled(): 1, non_block: 0, pid: 145, name: fcsr64
+    preempt_count: 0, expected: 0
     RCU nest depth: 0, expected: 0
-    locks held by swapper/2/0: 1, on CPU#2:
-     #0: a80000082296f558 (&sighand->siglock){+.+.}-{3:3}, at: force_sig_info_to_task+0x30/0x190
-    irq event stamp: 138656
-    hardirqs last  enabled at (138655): [<a8000008081c45b0>] tick_nohz_idle_exit+0x128/0x4a0
-    hardirqs last disabled at (138656): [<a800000808f5aeb4>] __schedule+0xc8c/0x16a0
-    softirqs last  enabled at (0): [<a80000080805ea08>] copy_process+0xba8/0x2670
+    locks held by fcsr64/145: 1, on CPU#1:
+     #0: a800000006d42358 (&sighand->siglock){+.+.}-{3:3}, at: ptrace_notify+0x44/0x90
+    irq event stamp: 455
+    hardirqs last  enabled at (455): [<ffffffff80d350dc>] _raw_spin_unlock_irqrestore+0x74/0x98
+    hardirqs last disabled at (454): [<ffffffff80d34acc>] _raw_spin_lock_irqsave+0x84/0x90
+    softirqs last  enabled at (0): [<ffffffff8014b938>] copy_process+0xa00/0x1fe8
     softirqs last disabled at (0): [<0000000000000000>] 0x0
-    Preemption disabled at:
-    [<a800000808021c5c>] arch_dup_task_struct+0x24/0x178
-    CPU: 2 UID: 0 PID: 0 Comm: swapper/2 Not tainted 7.4.0-rc3-00136-g8d77f07ba554 #12 PREEMPT_RT
-    Hardware name: Mobile EyeQ5 MP5 Evaluation board
-    Stack : [snipped]
+    CPU: 1 UID: 0 PID: 145 Comm: fcsr64 Not tainted 7.4.0-rc3-00148-gf47fbdbad4fc #24 PREEMPT_RT
+    Hardware name: img,boston
     Call Trace:
-    [<a800000808027c64>] show_stack+0x6c/0x170
-    [<a800000808018030>] dump_stack_lvl+0x90/0xf0
-    [<a8000008080bdddc>] __might_resched+0x2bc/0x338
-    [<a800000808f6ae20>] rt_spin_lock+0x88/0x358
-    [<a800000808082a10>] force_sig_info_to_task+0x30/0x190
-    [<a800000808082d68>] force_sig_fault_to_task+0x98/0xc8
-    [<a800000808f5b444>] __schedule+0x121c/0x16a0
-    [<a800000808f5bbbc>] schedule_idle+0x1c/0x90
-    [<a8000008080f520c>] cpu_startup_entry+0x34/0x38
-    [<a800000808035eec>] start_secondary+0x10c/0x160
-    [<a8000008080384a4>] mips_cps_core_boot+0x84/0x98
+    [<ffffffff8011b284>] show_stack+0x5c/0x150
+    [<ffffffff8010f84c>] dump_stack_lvl+0x90/0xf0
+    [<ffffffff801999e4>] __might_resched+0x1ec/0x238
+    [<ffffffff80d30968>] rt_spin_lock+0x68/0x298
+    [<ffffffff8016a354>] ptrace_notify+0x44/0x90
+    [<ffffffff80118e2c>] syscall_trace_leave+0x7c/0x270
+    [<ffffffff80112f94>] syscall_exit_work+0x5c/0x64
 
-Switch to using a thread flag, set in ptrace_setfcr31() and sent on
-return to user mode, in do_notify_resume().
-
-Note the init_fp_ctx() which was missing in the compat codepath;
-this isn't worth a separate commit.
-
-Fixes: 5a1aca4469fd ("MIPS: Fix FCSR Cause bit handling for correct SIGFPE issue")
-Cc: "Maciej W. Rozycki" <macro@orcam.me.uk>
+Fixes: d8550860d910 ("MIPS: Fix IRQ tracing & lockdep when rescheduling")
+Cc: Paul Burton <paulburton@kernel.org>
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- arch/mips/include/asm/ptrace.h      |  1 +
- arch/mips/include/asm/switch_to.h   | 22 ----------------------
- arch/mips/include/asm/thread_info.h |  4 +++-
- arch/mips/kernel/process.c          |  5 +++++
- arch/mips/kernel/ptrace.c           |  9 ++++++---
- arch/mips/kernel/ptrace32.c         |  3 ++-
- arch/mips/kernel/signal.c           | 31 ++++++++++++++++++++++++++++++-
- 7 files changed, 47 insertions(+), 28 deletions(-)
+ arch/mips/kernel/entry.S | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/mips/include/asm/ptrace.h b/arch/mips/include/asm/ptrace.h
-index ef72c46b5568..fbfd08cff7fd 100644
---- a/arch/mips/include/asm/ptrace.h
-+++ b/arch/mips/include/asm/ptrace.h
-@@ -131,6 +131,7 @@ extern int ptrace_setregs(struct task_struct *child,
- 
- extern int ptrace_getfpregs(struct task_struct *child, __u32 __user *data);
- extern int ptrace_setfpregs(struct task_struct *child, __u32 __user *data);
-+extern void ptrace_setfcr31(struct task_struct *child, u32 value);
- 
- extern int ptrace_get_watch_regs(struct task_struct *child,
- 	struct pt_watch_regs __user *addr);
-diff --git a/arch/mips/include/asm/switch_to.h b/arch/mips/include/asm/switch_to.h
-index d6ccd5344021..746aa68108ee 100644
---- a/arch/mips/include/asm/switch_to.h
-+++ b/arch/mips/include/asm/switch_to.h
-@@ -80,26 +80,6 @@ do {									\
- 		ll_bit = 0;						\
- } while (0)
- 
--/*
-- * Check FCSR for any unmasked exceptions pending set with `ptrace',
-- * clear them and send a signal.
-- */
--#ifdef CONFIG_MIPS_FP_SUPPORT
--# define __sanitize_fcr31(next)						\
--do {									\
--	unsigned long fcr31 = mask_fcr31_x(next->thread.fpu.fcr31);	\
--	void __user *pc;						\
--									\
--	if (unlikely(fcr31)) {						\
--		pc = (void __user *)task_pt_regs(next)->cp0_epc;	\
--		next->thread.fpu.fcr31 &= ~fcr31;			\
--		force_fcr31_sig(fcr31, pc, next);			\
--	}								\
--} while (0)
--#else
--# define __sanitize_fcr31(next) do { (void) (next); } while (0)
--#endif
--
- /*
-  * For newly created kernel threads switch_to() will return to
-  * ret_from_kernel_thread, newly created user threads to ret_from_fork.
-@@ -110,8 +90,6 @@ do {									\
- do {									\
- 	__mips_mt_fpaff_switch_to(prev);				\
- 	lose_fpu_inatomic(1, prev);					\
--	if (tsk_used_math(next))					\
--		__sanitize_fcr31(next);					\
- 	if (cpu_has_dsp) {						\
- 		__save_dsp(prev);					\
- 		__restore_dsp(next);					\
-diff --git a/arch/mips/include/asm/thread_info.h b/arch/mips/include/asm/thread_info.h
-index 2707dad260dd..094d566e44b6 100644
---- a/arch/mips/include/asm/thread_info.h
-+++ b/arch/mips/include/asm/thread_info.h
-@@ -114,6 +114,7 @@ register unsigned long current_stack_pointer __asm__("sp");
- #define TIF_NOTIFY_RESUME	5	/* callback before returning to user */
- #define TIF_UPROBE		6	/* breakpointed or singlestepping */
- #define TIF_NOTIFY_SIGNAL	7	/* signal notifications exist */
-+#define TIF_FCSR_SIGFPE		8	/* ptrace left SIGFPE pending in FCSR */
- #define TIF_RESTORE_SIGMASK	9	/* restore signal mask in do_signal() */
- #define TIF_USEDFPU		16	/* FPU was used by this task this quantum (SMP) */
- #define TIF_MEMDIE		18	/* is terminating due to OOM killer */
-@@ -139,6 +140,7 @@ register unsigned long current_stack_pointer __asm__("sp");
- #define _TIF_NOTIFY_RESUME	(1<<TIF_NOTIFY_RESUME)
- #define _TIF_UPROBE		(1<<TIF_UPROBE)
- #define _TIF_NOTIFY_SIGNAL	(1<<TIF_NOTIFY_SIGNAL)
-+#define _TIF_FCSR_SIGFPE	(1<<TIF_FCSR_SIGFPE)
- #define _TIF_USEDFPU		(1<<TIF_USEDFPU)
- #define _TIF_NOHZ		(1<<TIF_NOHZ)
- #define _TIF_FIXADE		(1<<TIF_FIXADE)
-@@ -164,7 +166,7 @@ register unsigned long current_stack_pointer __asm__("sp");
- /* work to do on interrupt/exception return */
- #define _TIF_WORK_MASK		\
- 	(_TIF_SIGPENDING | _TIF_NEED_RESCHED | _TIF_NOTIFY_RESUME |	\
--	 _TIF_UPROBE | _TIF_NOTIFY_SIGNAL)
-+	 _TIF_UPROBE | _TIF_NOTIFY_SIGNAL | _TIF_FCSR_SIGFPE)
- /* work to do on any return to u-space */
- #define _TIF_ALLWORK_MASK	(_TIF_NOHZ | _TIF_WORK_MASK |		\
- 				 _TIF_WORK_SYSCALL_EXIT |		\
-diff --git a/arch/mips/kernel/process.c b/arch/mips/kernel/process.c
-index a3101f2268c6..4887dafffdc7 100644
---- a/arch/mips/kernel/process.c
-+++ b/arch/mips/kernel/process.c
-@@ -129,6 +129,11 @@ int copy_thread(struct task_struct *p, const struct kernel_clone_args *args)
- 	clear_tsk_thread_flag(p, TIF_USEDFPU);
- 	clear_tsk_thread_flag(p, TIF_USEDMSA);
- 	clear_tsk_thread_flag(p, TIF_MSA_CTX_LIVE);
-+#ifdef CONFIG_MIPS_FP_SUPPORT
-+	/* A SIGFPE left pending in FCSR by ptrace is for the parent only. */
-+	clear_tsk_thread_flag(p, TIF_FCSR_SIGFPE);
-+	p->thread.fpu.fcr31 &= ~mask_fcr31_x(p->thread.fpu.fcr31);
-+#endif
- 
- #ifdef CONFIG_MIPS_MT_FPAFF
- 	clear_tsk_thread_flag(p, TIF_FPUBOUND);
-diff --git a/arch/mips/kernel/ptrace.c b/arch/mips/kernel/ptrace.c
-index 17dc7249b8ca..384521e074f5 100644
---- a/arch/mips/kernel/ptrace.c
-+++ b/arch/mips/kernel/ptrace.c
-@@ -343,10 +343,10 @@ static int gpr64_set(struct task_struct *target,
- 
- /*
-  * Poke at FCSR according to its mask.  Set the Cause bits even
-- * if a corresponding Enable bit is set.  This will be noticed at
-- * the time the thread is switched to and SIGFPE thrown accordingly.
-+ * if a corresponding Enable bit is set.  This will be noticed on
-+ * return to user mode and SIGFPE thrown accordingly.
-  */
--static void ptrace_setfcr31(struct task_struct *child, u32 value)
-+void ptrace_setfcr31(struct task_struct *child, u32 value)
- {
- 	u32 fcr31;
- 	u32 mask;
-@@ -354,6 +354,9 @@ static void ptrace_setfcr31(struct task_struct *child, u32 value)
- 	fcr31 = child->thread.fpu.fcr31;
- 	mask = boot_cpu_data.fpu_msk31;
- 	child->thread.fpu.fcr31 = (value & ~mask) | (fcr31 & mask);
-+
-+	if (mask_fcr31_x(child->thread.fpu.fcr31))
-+		set_tsk_thread_flag(child, TIF_FCSR_SIGFPE);
- }
- 
- int ptrace_getfpregs(struct task_struct *child, __u32 __user *data)
-diff --git a/arch/mips/kernel/ptrace32.c b/arch/mips/kernel/ptrace32.c
-index afcf27a877cb..8b5b8134755c 100644
---- a/arch/mips/kernel/ptrace32.c
-+++ b/arch/mips/kernel/ptrace32.c
-@@ -230,7 +230,8 @@ long compat_arch_ptrace(struct task_struct *child, compat_long_t request,
- 			break;
- 		}
- 		case FPC_CSR:
--			child->thread.fpu.fcr31 = data;
-+			init_fp_ctx(child);
-+			ptrace_setfcr31(child, data);
- 			break;
- #endif /* CONFIG_MIPS_FP_SUPPORT */
- 		case PC:
-diff --git a/arch/mips/kernel/signal.c b/arch/mips/kernel/signal.c
-index 4a10f18a8806..388cb226456c 100644
---- a/arch/mips/kernel/signal.c
-+++ b/arch/mips/kernel/signal.c
-@@ -32,6 +32,7 @@
- #include <linux/bitops.h>
- #include <asm/cacheflush.h>
- #include <asm/fpu.h>
-+#include <asm/fpu_emulator.h>
- #include <asm/sim.h>
- #include <asm/ucontext.h>
- #include <asm/cpu-features.h>
-@@ -861,11 +862,37 @@ static void handle_signal(struct ksignal *ksig, struct pt_regs *regs)
- 	signal_setup_done(ret, ksig, 0);
- }
- 
-+static bool send_fcr31_sig(struct pt_regs *regs)
-+{
-+#ifdef CONFIG_MIPS_FP_SUPPORT
-+	unsigned long fcr31;
-+
-+	if (!test_and_clear_thread_flag(TIF_FCSR_SIGFPE))
-+		return false;
-+
-+	fcr31 = mask_fcr31_x(current->thread.fpu.fcr31);
-+	if (!fcr31)
-+		return false;
-+
-+	current->thread.fpu.fcr31 &= ~fcr31;
-+	force_fcr31_sig(fcr31, (void __user *)regs->cp0_epc, current);
-+	return true;
-+#else
-+	return false;
-+#endif
-+}
-+
- static void do_signal(struct pt_regs *regs)
- {
- 	struct ksignal ksig;
-+	bool signr;
- 
--	if (get_signal(&ksig)) {
-+	/* A tracer may write FCSR while get_signal() is stopped. */
-+	do {
-+		signr = get_signal(&ksig);
-+	} while (send_fcr31_sig(regs) && !signr);
-+
-+	if (signr) {
- 		/* Whee!  Actually deliver the signal.	*/
- 		handle_signal(&ksig, regs);
- 		return;
-@@ -908,6 +935,8 @@ asmlinkage void do_notify_resume(struct pt_regs *regs, void *unused,
- 
- 	user_exit();
- 
-+	send_fcr31_sig(regs);
-+
- 	if (thread_info_flags & _TIF_UPROBE)
- 		uprobe_notify_resume(regs);
- 
+diff --git a/arch/mips/kernel/entry.S b/arch/mips/kernel/entry.S
+index 891393626dc6..2864b650a156 100644
+--- a/arch/mips/kernel/entry.S
++++ b/arch/mips/kernel/entry.S
+@@ -161,9 +161,9 @@ syscall_exit_work:
+ 	li	t0, _TIF_WORK_SYSCALL_EXIT
+ 	and	t0, a2			# a2 is preloaded with TI_FLAGS
+ 	beqz	t0, work_pending	# trace bit set?
++	TRACE_IRQS_ON			# disables interrupts
+ 	local_irq_enable		# could let syscall_trace_leave()
+ 					# call schedule() instead
+-	TRACE_IRQS_ON
+ 	move	a0, sp
+ 	jal	syscall_trace_leave
+ 	b	resume_userspace
 
 -- 
 2.56.1
