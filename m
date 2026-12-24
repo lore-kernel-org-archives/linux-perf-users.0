@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798140661;
-	b=d+PHCb3Ff9WJkcwByZXEuVJxnaBJ7MgbIh1OoYBrAv5wvhv2ZDWuQxj+leQ13KaxK6Aa
-	 cuKvvpxIRzQ74avVXndwHmgsiNztbSZVTIZT6664I9XxJLrz+uZbURJer8Pe0D+He4WLR
-	 29Eg34ufubFTemYJwG2Z0nci0S6/a+0v4ywjM6AqeNaZiS+HieN4nnY2mjtILlHgQ1A3s
-	 o7KBQiwVDc/0yGhq2pI2s5thd6Z0qhMRCRrdrO9Z0ddE2yjjxXItvGrFX6mJaUvVqJFZ/
-	 09PAeLpqXRiIAgZqtS6kZd31x43EPy9Y19QLLX6Rc3H8bTdFABscyJb/HOCnzEQxelA==
+	t=1798140667;
+	b=wBxEoJm9tYNrM/mN0oWo1PkrSyEOM6Zi4rFFiniJjG330icpDjWF8oYXb1kK0yNtxRwh
+	 un6P0+I5vfwhQW4GpXeViNldS9JzlituDbJSZVy2LI0Vh+wvSfZQOQhR46Zu2rxs9oqcq
+	 CmGydbQMsBb4X9lk98vH9br+BHszuY5pA8YjRMNSUOcdpuPwOXRU1vdZi8bfbMzVPErx9
+	 xIOUsbjM7yBhAnuiGU6aHtnE7Fj8n1NSYFA+CIi8BsP9SmxOPV3FwrjTG9KfYjEJ2C+L7
+	 kFwyoamCD1Y3/aIi8K+ZYT+7Pp3sCJCLSjplfCB+5WwPPOZYBarWTHOlmkvbc91HYSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798140661;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798140667;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=CCpK29BwTu4TSd/TnHhlIxhi0TT1kV2Ed81Iqsk7FDo=;
-	b=1XDRTjeeAOAgr10hNlfRrNMr3/hVwJIvEOsrMcUhJjS9HcJcS5olR4D7DUw0oCYs4JdW
-	 bVTKOm/nKHcpx8skpcwOVSAtcEnATL7xUA319wcTwCajLtDEPGZdltODCifzrb4O5K5Rw
-	 wg8WaI9LWYo0Z0FqarhxT1xXL1kcK6SqJkkawqsOcmNqzzNF6Rq8TVABGRf0FK7zkIFgz
-	 7XPOo7jWqO4coqJINi1tWwbibOM1MaODdWd/q/mDpbnK2EsE2Hq4Ol9hVJnJcqS0BnYV+
-	 or5ZIgqxUyP8GRPymh0mrO3wRGL2FiwaPrkPCHIqouwxagm3cMk5o+HV/gWHwd1whew==
+	bh=bJZmuODnXa1/yfHmBDVoLPHI9aexkrNwLOWDHkPkQl8=;
+	b=MGCnQrBCWoDO5fg5qcIDZzb+S9b+palz1Sj+9pgNQwx7fsQ2q4U2O47op7trAhzTC/M6
+	 1op5+7zkNNM1JODGlJGqG3wJNa6/wWwZYzs2BZ/5W6OLVEHWeXelGG+l34bBANu++w7OY
+	 vjXpa9yXwwfZ8fwUezMR+XKPgLd91+A1tzDYB+rRSe3ZEDJqo0+YdQi+ovLi7exY3VHjL
+	 W+snZAvQa0SGgwEZ2jOqjrkZfF+PLArcp1uu0UNV0jqyYwI7g64OvuTN75P4i/IsSJkl0
+	 TGpwOoTGRwWwfaEiU44EZSg+x8F1RJxg2xav1WISZ6I81cEs3YgLPqQB9Reh5kpH8SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgluKewc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+fL77Nz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AE5A606A31A;
-	Thu, 24 Dec 2026 19:31:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32350606A321
+	for <linux-perf-users@vger.kernel.org>; Thu, 24 Dec 2026 19:31:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgluKewc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5FF51F000D9;
-	Thu, 24 Dec 2026 19:31:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+fL77Nz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A76021F000D9;
+	Thu, 24 Dec 2026 19:31:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798140661;
-	bh=CCpK29BwTu4TSd/TnHhlIxhi0TT1kV2Ed81Iqsk7FDo=;
+	s=k20260515; t=1798140666;
+	bh=bJZmuODnXa1/yfHmBDVoLPHI9aexkrNwLOWDHkPkQl8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KgluKewcuxptsdTV/9jJAJyprj6EbuACC77gA+vCwuw/feBtbMdOaQciCv71KxukM
-	 r0jNcb2Yqs6reZr3NurR/SK8xkOTKB92fp9U7pfhlg97ixZWw3EAORJLoprSsO2w1T
-	 Qgzizj06WM1U7YacJeZ75/zBo7Ah3PGWGnMSJn6gLDP1xYWnKIBUASw707VuqqI3fj
-	 sojtSgVCkjMxo1CMWfYq16F3ycwltawDLVwAmTrVwFYJKW4Pc+/zS2CNFhjOq7ttsn
-	 t1gJVxlXdpey+yq2WxAlDRBCylVW4CkWh+JCU+3rrabua99/Acz6TR77EC0XCfWgEx
-	 ZcVEz0kuoCt3g==
-Message-ID: <sashiko-outbox-287656@kernel.org>
+	b=e+fL77NzxOwIiox7Wt7ddfU3G2hHOGUzi2rDuosOl6c96bTL96xKt54huHCun8M8v
+	 4xZDc3gB5fgiKsecyfGRQp3p53YLilBzEB+yuylsolyl+3/jtiEGZKYHGW6ejemFhJ
+	 cRXPFhc0iPQg6iGwqcqvktkL1HTJlWzdJwB68KRb+WBZa83jpvmUWp30rx+IY4feWc
+	 BS2QMvUw+M1z8LjezdnCpTa2sJhJJsSeJCEr0HvMwMPP1SuAlbukb41mzbD4gSs85F
+	 8orcmULsipf1jet8l15zfCq6lGK6hEd6qA1hcXl8ns9rEkn31dPwOoa6bZ63AJr7ax
+	 BccRCy9tlVlqw==
+Message-ID: <sashiko-outbox-287657@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 33/33] MIPS: Allow to enable PREEMPT_RT
+Subject: Re: [PATCH v2 00/33] MIPS: add PREEMPT_RT support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
-Cc: linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, linux-gpio@vger.kernel.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261224-rt-mips-preempt-rt-v2-33-be8ce9341ef3@bootlin.com>
+Cc: linux-perf-users@vger.kernel.org
+In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
- <20261224-rt-mips-preempt-rt-v2-33-be8ce9341ef3@bootlin.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -60,92 +59,38 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 19:31:00 +0000
+Date: Thu, 24 Dec 2026 19:31:06 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] mips: preemptible smp_processor_id() in switch_mm() under
-  PREEMPT_RT
-- [Medium] mips: vpe_module_init() calls sleeping alloc_vpe() with IRQs
-  disabled
-- [Medium] mips: NULL get_irq_regs() deref in tx4927_pcierr_interrupt()
-  on RT
---
+Sashiko has finished reviewing this 33-patch series:
 
-commit f1e88b6b20f7c89013f17177b0d1ba3263dc7a7d
-Author: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+- Patches 1-7, 10-14, 16, 18, 20, 21, 23, 26, 27, 29, 30, and 32: no
+  issues found.
+- Patch 8 ("MIPS: lantiq: irq: make ltq_eiu_lock a raw spinlock"): 1
+  potential issue (1 Low)
+- Patch 9 ("MIPS: lantiq: irq: fix trigger type handling of exte..."): 1
+  potential issue (1 Medium)
+- Patch 15 ("MIPS: send the ptrace FCSR SIGFPE on return to user..."): 3
+  potential issues (3 Medium)
+- Patch 17 ("MIPS: mm: tlb-r4k: do not allocate memory for TLB un..."):
+  1 potential issue (1 Medium)
+- Patch 19 ("MIPS: cacheinfo: Use the CPU passed to the cacheinfo..."):
+  1 potential issue (1 Low)
+- Patch 22 ("MIPS: SNI: fix the ISA cascade interrupts with force..."):
+  3 potential issues (1 High, 2 Medium)
+- Patch 24 ("MIPS: SGI-IP32: mark the CRIME error interrupts IRQF..."):
+  1 potential issue (1 Low)
+- Patch 25 ("MIPS: Loongson2EF: mark the bonito dma_timeout inter..."):
+  2 potential issues (2 Low)
+- Patch 28 ("MIPS: KVM: free GPA page tables with free_page()"): 1
+  potential issue (1 Low)
+- Patch 31 ("MIPS: KVM: allocate the wired guest TLB array at vCP..."):
+  2 potential issues (2 Low)
+- Patch 33 ("MIPS: Allow to enable PREEMPT_RT"): 3 potential issues (1
+  High, 2 Medium)
 
-MIPS: Allow to enable PREEMPT_RT
-
-This commit selects ARCH_SUPPORTS_RT for MIPS, excluding MACH_DECSTATION,
-PCI_LANTIQ, SGI_IP22, and SGI_IP28.
-
-> diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
-> index 92d6c4f090c2b..a62b4d4f0e9d2 100644
-> --- a/arch/mips/Kconfig
-> +++ b/arch/mips/Kconfig
-> @@ -26,6 +26,7 @@ config MIPS
->  	select ARCH_USE_QUEUED_RWLOCKS
->  	select ARCH_USE_QUEUED_SPINLOCKS
->  	select ARCH_SUPPORTS_HUGETLBFS if CPU_SUPPORTS_HUGEPAGES
-> +	select ARCH_SUPPORTS_RT if !MACH_DECSTATION && !PCI_LANTIQ && !SGI_IP22=
- && !SGI_IP28
-
-[Severity: High]
-Can switch_mm() run preemptibly on PREEMPT_RT and corrupt mm_cpumask?
-
-In fs/exec.c:exec_mmap(), task_lock() is a sleeping lock on PREEMPT_RT
-and does not disable preemption.  Because MIPS does not select
-ARCH_WANT_IRQS_OFF_ACTIVATE_MM, exec_mmap() enables IRQs before calling
-activate_mm() -> switch_mm(), which reads smp_processor_id() too early:
-
-arch/mips/include/asm/mmu_context.h:switch_mm() {
-	unsigned int cpu =3D smp_processor_id();
-	unsigned long flags;
-	local_irq_save(flags);
-	...
-	check_switch_mmu_context(next);
-	...
-	cpumask_clear_cpu(cpu, mm_cpumask(prev));
-	cpumask_set_cpu(cpu, mm_cpumask(next));
-}
-
-With DEBUG_PREEMPT this triggers a preemptible smp_processor_id() bug on
-every execve().  On SMP, migrating between smp_processor_id() and
-local_irq_save() programs the new CPU's MMU context while updating
-mm_cpumask for the old CPU, so later TLB shootdown IPIs miss this CPU.
-
-Moving smp_processor_id() after local_irq_save(), as drop_mmu_context()
-already does, or selecting ARCH_WANT_IRQS_OFF_ACTIVATE_MM would close
-this race.
-
-[Severity: Medium]
-Does vpe_module_init() call sleeping locks in alloc_vpe() with IRQs
-disabled when MIPS_VPE_LOADER is enabled on PREEMPT_RT?
-
-In arch/mips/kernel/vpe-mt.c:vpe_module_init(), alloc_vpe() is called
-after local_irq_save(), dmt(), and dvpe().  alloc_vpe() in
-arch/mips/kernel/vpe.c calls kzalloc_obj(struct vpe) (GFP_KERNEL) and
-takes spin_lock(&vpecontrol.vpe_list_lock), which sleeps on PREEMPT_RT.
-
-This triggers sleeping-in-atomic-context warnings at boot/module load
-and can hang the system if allocation or lock acquisition blocks while
-other TCs and VPEs are halted.
-
-[Severity: Medium]
-Can tx4927_pcierr_interrupt() hit a NULL pointer dereference under
-PREEMPT_RT forced IRQ threading?
-
-Both tx4927_setup_pcierr_irq() (arch/mips/pci/pci-tx4927.c) and
-tx4938_setup_pcierr_irq() (arch/mips/pci/pci-tx4938.c) request
-tx4927_pcierr_interrupt without IRQF_NO_THREAD, so PREEMPT_RT forced
-threading runs it in thread context where get_irq_regs() returns NULL.
-
-In arch/mips/pci/ops-tx4927.c:tx4927_pcierr_interrupt(), regs->cp0_epc is
-dereferenced unconditionally under the default TXX9_PCI_ERR_REPORT action,
-crashing the kernel whenever a PCI error interrupt fires on TX4927 or
-TX4938.  Checking regs for NULL or adding IRQF_NO_THREAD would avoid this.
+Detailed reviews have been sent as separate replies to patches 8, 9, 15,
+17, 19, 22, 24, 25, 28, 31, and 33.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-rt-mips-pr=
-eempt-rt-v2-0-be8ce9341ef3@bootlin.com?part=3D33
+eempt-rt-v2-0-be8ce9341ef3@bootlin.com
