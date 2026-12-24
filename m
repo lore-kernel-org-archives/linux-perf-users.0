@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798137997;
-	b=n36BlcqVzL87zYEW6aOxAATYNhbQcA234028jUDAVuAs2EFUT/p8n6gO6yoqpKsytaXV
-	 VoIZne4EVfqCy9OKG48bcmhvRb1brb0dmtCVhuoofcxH7416uY4CN3OxRtqGsCgZF+Cus
-	 eBy8dz/oM2mHQK+TgehT++XL24egCdYttf8uphjgOvXB31O2Feei6zJgJCS2wg3/bUimA
-	 rgZUBcZrwW8kmmNlzljihNnOsiHTRg6Lc3Wxbdf8QjnrdMV35I8ETtZ+33cI8lz5YCFOZ
-	 7TjcWDhOTJhzbzzRjOUIm63e9V1tQeC/GBWiCCNHhc6HioLxN/dSovJQcYozR4SVfqw==
+	t=1798138005;
+	b=Uwuwc8MLfOvp0a/LjLBBt7qGij8PrQpMdC+d3AMDReWPBpLCpSfmbtfCwXv/IQPHpCT5
+	 aqKF7F2eujWW0iaFHSON144QeHe5joA8t2A9wIqImXR6iAVIdqPRHHIbB71NflYuV1IuY
+	 cIc0HFi5RNAaL+UzZKZFTPN7xN+TAwt9kMGyZU7o5xJpACLMzoHqYQ7uanJQhgaqKZYpq
+	 ptKKyE/SIhVz2ESkyyZNgHHgBAMFjxNJRC8+6iCnjcpcY842owoEzSCdBtpaTiUwoEoXp
+	 dClV/p2uPg6yM2cLoorhj+a4Ef8RKd7c0kGibF9t7dhsETnJwaBYz793ZouYXY+uwvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798137997;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798138005;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=KetSiDTbYw4WeS+wNiDBFm7Bhu0/mv+NYfHx38Cdf48=;
-	b=tgwSsu9DTBOfKZZ4Y5vqLc1A4E8mcoI1JAHB6ZrkPFuAp5XAv/HggWDkZmv8bf4/1xFj
-	 hbAJokYswFmVpVSVCnr3PR1XVO7jnei+N1vYqlSzbcV13Weoy/ojl+A4ycgzOx5Fee8Hh
-	 US+FVw3dhEKSxo6YWm/AMz0kKIAGENxWZQe/8x40v/Sm05k0d4eUrO0DQ4m4HA4bcyXn8
-	 w0UFhR0iNU5XMSDC0N0VrVw61tLS9ravgxLnyhzPhtQGcSr0IET8PSs3tlXwryXfkcxpm
-	 BhLerDTt51he1SQyD8yG9jcQeomydgLSSDNaIpbrBx6xie62gOrhzLqteY5eu3V/uBg==
+	bh=ToSzjBULqHn7zeVWenh1bpPgOL7LuxPRrH1zMWftkhQ=;
+	b=xQJ2Q4flTYA98GEbd+fbFAjuZ6f3RdD+f4SugxMi/aGx7GUoevdvdC5zLiW0nYZB82o/
+	 UbsHR7oUNBONI9QCTB69/KwTemJkZm+JfNZyTbYv9nDQadS5TGXBiuqjNhnDx8NwhJU/Y
+	 e7W2CEzw4gVIUZskjLeSoPjaYVh4h0AueG6sikwiIZHbVlogmQTiNmsAfjF01ng8M68Sc
+	 4eKroJYdtKg6mSCnwT4UlpMxakmZviuhDwwL0lUNsIqbY4kqIz7LdLSpujSpkJ4lwhOo/
+	 4aIA3BJLXJGLI71Lkb2Z+1kX5pNEdN6f9PmRiwrj8ZW3XiJgJap+OeE1FTFFDeONXzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=b97ki11q;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=REchrjTw;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED78606A320;
-	Thu, 24 Dec 2026 18:46:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ED78606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2628606A324;
+	Thu, 24 Dec 2026 18:46:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2628606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=b97ki11q
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=REchrjTw
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id A75184E41A98;
-	Thu, 24 Dec 2026 18:46:35 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 93D3DC0D61E;
+	Thu, 24 Dec 2026 18:46:42 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7B531608A0;
-	Thu, 24 Dec 2026 18:46:35 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B2ECA11550168;
-	Thu, 24 Dec 2026 19:46:25 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7298A608A0;
+	Thu, 24 Dec 2026 18:46:43 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F0ADC1155015C;
+	Thu, 24 Dec 2026 19:46:33 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798137989; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1798137997; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=KetSiDTbYw4WeS+wNiDBFm7Bhu0/mv+NYfHx38Cdf48=;
-	b=b97ki11q9Q71OvUUQUO6RqUKDnXtFTO39SlnypJRNTNdvQWtOI+WjGy5pWJjjKcLScRi0M
-	jZJjGaen0E0sFOhDVNKLH49KfsGAIh0ZwHG+NqFs5Yx1wQEcxsmD1glv6qK3IhrJ5DHKAi
-	tv168KSCk9as6QH8/cg18VDv1rc/VC1UBcmJM3Bw/GBL1s/Wh+FXz9/hmhR+qcw8qDz5Bn
-	UmPY9y2vuMJRxjI2DacfBbN72/P/Qcw8jZ+0V2sqk8eF02zduAXu3jfJ/cVnKByPLh3QcS
-	wxnWHovZKt4u59BjexwhIxKXwUYNLU21ggZVZ6TSnZIoT3c4lJ4uUuOpunxI4g==
+	bh=ToSzjBULqHn7zeVWenh1bpPgOL7LuxPRrH1zMWftkhQ=;
+	b=REchrjTwjM51Wl6lbO0bQzpsnURqGQItB7vkZ1Cx6Jzu5f8Ig+jLkfvo77xvpatzZ6bED+
+	7A1+HL2plnB9tM6VsFhm11FBRSAVEh4tonecP4sZNB7bLhTua1AFvVXJOBeY9iINQAvhxw
+	DmEDuboPAr9cqsEzL1nDiw56UP9PDgQ1iEu4aQzIuXYlkSNgTY3vmcTo/qRWOdBk5/arg+
+	Y2+OIbXb2/4dk1tIHOtjYnelhfAMHBPHzYoeTdwtGNYdeD0e6OdUktDiycfZ7nw/xga5Z5
+	QCA0Oz0/SrGSshgjGveRhRQKj0803HomGmsXes9nUB0bMFA04dlAO/Mwcu1Wsw==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Thu, 24 Dec 2026 19:45:35 +0100
-Subject: [PATCH v2 05/33] MIPS: BMIPS: make ipi_lock a raw spinlock
+Date: Thu, 24 Dec 2026 19:45:36 +0100
+Subject: [PATCH v2 06/33] MIPS: BCM63XX: make the interrupt controller
+ locks raw spinlocks
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -65,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-rt-mips-preempt-rt-v2-5-be8ce9341ef3@bootlin.com>
+Message-Id: <20261224-rt-mips-preempt-rt-v2-6-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
@@ -93,66 +94,167 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
  Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- Kevin Cernekee <cernekee@gmail.com>
+ Jonas Gorski <jonas.gorski@gmail.com>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-ipi_lock serialises IPI sending and acknowledgment on BMIPS43xx, shared
-between:
- - bmips43xx_send_ipi_single(), potentially called with irqs off,
- - bmips43xx_ipi_interrupt(), in hard interrupt context.
+ipic_lock and epic_lock protect the internal and external interrupt
+controller registers, shared between the low-level interrupt dispatch
+code, in hard interrupt context, and the irq_chip callbacks, called
+with irqs off.
 
 On PREEMPT_RT kernels, a sleeping spinlock_t is not the right lock:
-switch to using a raw spinlock. Critical sections are tiny, they touch
-a CP0 register and a per-CPU mask.
+switch to using raw spinlocks. Critical sections are tiny: they access
+a few registers.
 
-Cc: Kevin Cernekee <cernekee@gmail.com>
+Cc: Jonas Gorski <jonas.gorski@gmail.com>
 Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- arch/mips/kernel/smp-bmips.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ arch/mips/bcm63xx/irq.c | 32 ++++++++++++++++----------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
-diff --git a/arch/mips/kernel/smp-bmips.c b/arch/mips/kernel/smp-bmips.c
-index 35b8d810833c..ce247b14b5a1 100644
---- a/arch/mips/kernel/smp-bmips.c
-+++ b/arch/mips/kernel/smp-bmips.c
-@@ -324,18 +324,18 @@ static void bmips5000_send_ipi_mask(const struct cpumask *mask,
-  * same spinlock is used to protect the action masks.
-  */
+diff --git a/arch/mips/bcm63xx/irq.c b/arch/mips/bcm63xx/irq.c
+index 6240a8f88ea3..5fd20974dda7 100644
+--- a/arch/mips/bcm63xx/irq.c
++++ b/arch/mips/bcm63xx/irq.c
+@@ -20,8 +20,8 @@
+ #include <bcm63xx_irq.h>
  
--static DEFINE_SPINLOCK(ipi_lock);
-+static DEFINE_RAW_SPINLOCK(ipi_lock);
- static DEFINE_PER_CPU(int, ipi_action_mask);
  
- static void bmips43xx_send_ipi_single(int cpu, unsigned int action)
- {
- 	unsigned long flags;
+-static DEFINE_SPINLOCK(ipic_lock);
+-static DEFINE_SPINLOCK(epic_lock);
++static DEFINE_RAW_SPINLOCK(ipic_lock);
++static DEFINE_RAW_SPINLOCK(epic_lock);
  
--	spin_lock_irqsave(&ipi_lock, flags);
-+	raw_spin_lock_irqsave(&ipi_lock, flags);
- 	set_c0_cause(cpu ? C_SW1 : C_SW0);
- 	per_cpu(ipi_action_mask, cpu) |= action;
- 	irq_enable_hazard();
--	spin_unlock_irqrestore(&ipi_lock, flags);
-+	raw_spin_unlock_irqrestore(&ipi_lock, flags);
+ static u32 irq_stat_addr[2];
+ static u32 irq_mask_addr[2];
+@@ -82,7 +82,7 @@ static void __dispatch_internal_##width(int cpu)			\
+ 	unsigned long flags;						\
+ 									\
+ 	/* read registers in reverse order */				\
+-	spin_lock_irqsave(&ipic_lock, flags);				\
++	raw_spin_lock_irqsave(&ipic_lock, flags);			\
+ 	for (src = 0, tgt = (width / 32); src < (width / 32); src++) {	\
+ 		u32 val;						\
+ 									\
+@@ -93,7 +93,7 @@ static void __dispatch_internal_##width(int cpu)			\
+ 		if (val)						\
+ 			irqs_pending = true;				\
+ 	}								\
+-	spin_unlock_irqrestore(&ipic_lock, flags);			\
++	raw_spin_unlock_irqrestore(&ipic_lock, flags);			\
+ 									\
+ 	if (!irqs_pending)						\
+ 		return;							\
+@@ -118,7 +118,7 @@ static void __internal_irq_mask_##width(struct irq_data *d)		\
+ 	unsigned long flags;						\
+ 	int cpu;							\
+ 									\
+-	spin_lock_irqsave(&ipic_lock, flags);				\
++	raw_spin_lock_irqsave(&ipic_lock, flags);			\
+ 	for_each_present_cpu(cpu) {					\
+ 		if (!irq_mask_addr[cpu])				\
+ 			break;						\
+@@ -127,7 +127,7 @@ static void __internal_irq_mask_##width(struct irq_data *d)		\
+ 		val &= ~(1 << bit);					\
+ 		bcm_writel(val, irq_mask_addr[cpu] + reg * sizeof(u32));\
+ 	}								\
+-	spin_unlock_irqrestore(&ipic_lock, flags);			\
++	raw_spin_unlock_irqrestore(&ipic_lock, flags);			\
+ }									\
+ 									\
+ static void __internal_irq_unmask_##width(struct irq_data *d,		\
+@@ -140,7 +140,7 @@ static void __internal_irq_unmask_##width(struct irq_data *d,		\
+ 	unsigned long flags;						\
+ 	int cpu;							\
+ 									\
+-	spin_lock_irqsave(&ipic_lock, flags);				\
++	raw_spin_lock_irqsave(&ipic_lock, flags);			\
+ 	for_each_present_cpu(cpu) {					\
+ 		if (!irq_mask_addr[cpu])				\
+ 			break;						\
+@@ -152,7 +152,7 @@ static void __internal_irq_unmask_##width(struct irq_data *d,		\
+ 			val &= ~(1 << bit);				\
+ 		bcm_writel(val, irq_mask_addr[cpu] + reg * sizeof(u32));\
+ 	}								\
+-	spin_unlock_irqrestore(&ipic_lock, flags);			\
++	raw_spin_unlock_irqrestore(&ipic_lock, flags);			\
  }
  
- static irqreturn_t bmips43xx_ipi_interrupt(int irq, void *dev_id)
-@@ -343,11 +343,11 @@ static irqreturn_t bmips43xx_ipi_interrupt(int irq, void *dev_id)
+ BUILD_IPIC_INTERNAL(32);
+@@ -217,7 +217,7 @@ static void bcm63xx_external_irq_mask(struct irq_data *d)
  	unsigned long flags;
- 	int action, cpu = irq - IPI0_IRQ;
  
--	spin_lock_irqsave(&ipi_lock, flags);
-+	raw_spin_lock_irqsave(&ipi_lock, flags);
- 	action = __this_cpu_read(ipi_action_mask);
- 	per_cpu(ipi_action_mask, cpu) = 0;
- 	clear_c0_cause(cpu ? C_SW1 : C_SW0);
--	spin_unlock_irqrestore(&ipi_lock, flags);
-+	raw_spin_unlock_irqrestore(&ipi_lock, flags);
+ 	regaddr = get_ext_irq_perf_reg(irq);
+-	spin_lock_irqsave(&epic_lock, flags);
++	raw_spin_lock_irqsave(&epic_lock, flags);
+ 	reg = bcm_perf_readl(regaddr);
  
- 	if (action & SMP_RESCHEDULE_YOURSELF)
- 		scheduler_ipi();
+ 	if (BCMCPU_IS_6348())
+@@ -226,7 +226,7 @@ static void bcm63xx_external_irq_mask(struct irq_data *d)
+ 		reg &= ~EXTIRQ_CFG_MASK(irq % 4);
+ 
+ 	bcm_perf_writel(reg, regaddr);
+-	spin_unlock_irqrestore(&epic_lock, flags);
++	raw_spin_unlock_irqrestore(&epic_lock, flags);
+ 
+ 	if (is_ext_irq_cascaded)
+ 		internal_irq_mask(irq_get_irq_data(irq + ext_irq_start));
+@@ -239,7 +239,7 @@ static void bcm63xx_external_irq_unmask(struct irq_data *d)
+ 	unsigned long flags;
+ 
+ 	regaddr = get_ext_irq_perf_reg(irq);
+-	spin_lock_irqsave(&epic_lock, flags);
++	raw_spin_lock_irqsave(&epic_lock, flags);
+ 	reg = bcm_perf_readl(regaddr);
+ 
+ 	if (BCMCPU_IS_6348())
+@@ -248,7 +248,7 @@ static void bcm63xx_external_irq_unmask(struct irq_data *d)
+ 		reg |= EXTIRQ_CFG_MASK(irq % 4);
+ 
+ 	bcm_perf_writel(reg, regaddr);
+-	spin_unlock_irqrestore(&epic_lock, flags);
++	raw_spin_unlock_irqrestore(&epic_lock, flags);
+ 
+ 	if (is_ext_irq_cascaded)
+ 		internal_irq_unmask(irq_get_irq_data(irq + ext_irq_start),
+@@ -262,7 +262,7 @@ static void bcm63xx_external_irq_clear(struct irq_data *d)
+ 	unsigned long flags;
+ 
+ 	regaddr = get_ext_irq_perf_reg(irq);
+-	spin_lock_irqsave(&epic_lock, flags);
++	raw_spin_lock_irqsave(&epic_lock, flags);
+ 	reg = bcm_perf_readl(regaddr);
+ 
+ 	if (BCMCPU_IS_6348())
+@@ -271,7 +271,7 @@ static void bcm63xx_external_irq_clear(struct irq_data *d)
+ 		reg |= EXTIRQ_CFG_CLEAR(irq % 4);
+ 
+ 	bcm_perf_writel(reg, regaddr);
+-	spin_unlock_irqrestore(&epic_lock, flags);
++	raw_spin_unlock_irqrestore(&epic_lock, flags);
+ }
+ 
+ static int bcm63xx_external_irq_set_type(struct irq_data *d,
+@@ -315,7 +315,7 @@ static int bcm63xx_external_irq_set_type(struct irq_data *d,
+ 	}
+ 
+ 	regaddr = get_ext_irq_perf_reg(irq);
+-	spin_lock_irqsave(&epic_lock, flags);
++	raw_spin_lock_irqsave(&epic_lock, flags);
+ 	reg = bcm_perf_readl(regaddr);
+ 	irq %= 4;
+ 
+@@ -360,7 +360,7 @@ static int bcm63xx_external_irq_set_type(struct irq_data *d,
+ 	}
+ 
+ 	bcm_perf_writel(reg, regaddr);
+-	spin_unlock_irqrestore(&epic_lock, flags);
++	raw_spin_unlock_irqrestore(&epic_lock, flags);
+ 
+ 	irqd_set_trigger_type(d, flow_type);
+ 	if (flow_type & (IRQ_TYPE_LEVEL_LOW | IRQ_TYPE_LEVEL_HIGH))
 
 -- 
 2.56.1
