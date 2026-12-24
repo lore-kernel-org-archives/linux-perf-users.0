@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798138127;
-	b=qsphKXW6HGcNAY6U0wSbkVVTE9K61o3Q52BKmUySoXE4ahogKHnL8X/4hpiSKbmOSTc5
-	 9SfzavaR8Cwxz3w0/arYNSjvTbI+oXMr+SxfdqlqkwndREUnKMUD3P9uBAPBWjG904o/A
-	 kie0NsJJi30w7yrJBQHTPj/OzoXE18nVpEXaaOtMVLhGoOY3sbtfL7JboM+3slhg+9pLa
-	 jA5TpVKXSrx2gF8arGAS04myM5IQhtsiNoVzlj/wLkEwuVPDzeUtXgZHZYWwu7uLM/T0j
-	 r0nMMi7mBSv1n0e1H3rNFVd7Ky9axUJ2ZC+3EE18EpjgAPg4k1lFPKJQj1Z7fNyYDlg==
+	t=1798138133;
+	b=G/09tL+qeQ4/s4mNXffIb2WFLEOLUHBTuJCk0wE7l5P+JEKxH+RrJNtZiJBfStZBllbz
+	 MfxyfJ5p+XpTBsa4bOHrTit8UsKPjCPOjNzh6iK5GQGi4si6cmEzdeki7AgbKVVdQOyP0
+	 OHt6ash2OkXjjAC47J9gU5Aod678BTumov5FNeyXZo+sHEiJszn6e6XJNhC2QstF1huBV
+	 sd104mEl0DlB27PqSqYqidhAjBvUhEblBlKKFigfN1CuTyBuwO8QY3iN8U8QvjnOov8Jd
+	 jvrO6PVE9ZkoqMWt1vsl5R5T3LQ0J2QBCkG+047ujDRWMJubbMpL/Gyf2b9N1+XP2qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798138127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798138133;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=BdroRYSNxrXTwVC5E5x/DAzdtvDPVwGTJWeQgj8l4N0=;
-	b=uwHtR5tKekrip6A9NAyI/GDjNlqD3Qg0R2TO7lld0P5Gp/B1AjeXYGeof5NHJOqV3K3j
-	 VlGsAwQ5tRmpIUVAo5jZP5pgS3j72CNLDylG10UVAEKAlgZXGIWvNmy4FqMQ2voWvFcyr
-	 DQiCDuEs2dMle4GE1WHrwAq7Cs/RxjJNCUxWRe6RFRQzaPZGre+Y09EktPR1ju5H3Dh1X
-	 suhLpa4Si81K+ErzfwGcmw+3sXGaEqufx3Ceyt+BxK6BqELTbj4HGZNPhJYuDvTbtkn7J
-	 OXMrMslhTzJJuTwow3Fqqps39uBPz0Ii/GDrpD9eKmfADF8GcTvANtZkiFR1KYZPZQg==
+	bh=SOQUE66fbr/AeacZhwZHF+0nnnLO7YqeSTHJeEDQpaQ=;
+	b=O3ZCQd/uJ70TyCt2l5J0qLKX0n4iPvEJmBkz8QdYZ5mm2bxGdUAiQ0PCBVpkznOachas
+	 U9LDwb0USnwMfueTNyWsrc55PuR7t5OAOG4LlAWd3jAqv3FGZK9Ah74ddW0tFyhRNnypu
+	 f9cu3C3JPyvqFW743JeMXrJlAcArzLiQv81x767IIVWwJ+djnwisV8eGnBYI6mMMUUCbq
+	 mYvg2/T7nBURitoaxQgSHeRTnvJAdYo+aklzp8EkfHC539wGt749KV4O/c9mOYut/APit
+	 tgGczfaowdJzmIugU95YDzCA48OemnC4chU/3K2lL1yZNS5QKF4UeiPCIGtNHyrtfQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=IKz5Knui;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="WHs0B/8i";
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70E7D606A690;
-	Thu, 24 Dec 2026 18:48:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70E7D606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D790606A698
+	for <linux-perf-users@vger.kernel.org>; Thu, 24 Dec 2026 18:48:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D790606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=IKz5Knui
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=WHs0B/8i
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 2AEE84E41A97;
-	Thu, 24 Dec 2026 18:48:45 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 01F5F1A1BEF;
+	Thu, 24 Dec 2026 18:48:51 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E9CE9608A0;
-	Thu, 24 Dec 2026 18:48:44 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E47361155015C;
-	Thu, 24 Dec 2026 19:48:37 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C1BCA608A0;
+	Thu, 24 Dec 2026 18:48:50 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 076C011550169;
+	Thu, 24 Dec 2026 19:48:42 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798138122; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1798138128; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=BdroRYSNxrXTwVC5E5x/DAzdtvDPVwGTJWeQgj8l4N0=;
-	b=IKz5KnuiBLDLTXbBxroKY3EY3YJH/ljCVQFYrSck+ORGnBSAkiEQRkPKwEUxBq5XUNqojv
-	DiLg74hKmrTInNORg3+FUE0m/wCayTLxZDyK8jMRkejWux03vISZDqssnrEMJEO711Yx+3
-	Abrea2ldG6+WKiCf63Y2HuYa+fN0Xz6Z4iJDkUJxFPJeqljVlK0n7THz/OdG5kQNijC8P3
-	Iztz5G91e/7LbYCdh8IT2fPyVhTUb32WUlS4i/R16jsNZjhT7nxOo0lhQ97Uex0BpPo1yL
-	1vBTEnaN5H26ELSFzZdb4urD1auPmhaoIW5JyPpSjaJW10smXf85rTRNUsikbQ==
+	bh=SOQUE66fbr/AeacZhwZHF+0nnnLO7YqeSTHJeEDQpaQ=;
+	b=WHs0B/8ikA4G2K+3au5WSiNzmQMTmjLuaoPACr6M3FueUOcFVoCwpj912CZ2ZqpntT+Jcn
+	ucl/KkWoHcD/s7/1zGpLhRjmSBFoeWhddjVs5z5xpiLcHlrBQxhhQxkmkehIO8Rqtj4t0b
+	bj2wplh757JZaDXqGo2NakmNaIajZq3nLPYbhh1O2TRQv1L5H+SThWOspN/ffMW/rLZYOP
+	RqSyt1T89vkfIYrq/yw9J91apE+kDfnxO/+i9gzBg6Ahi5tcw3E3Sv4owQ+uQso1AIK/gR
+	2mHRewnjxOZQfEFdv95afsoEnFE/OSprgJN/buKJlmQcc7plwAFkHEFwSWTU9g==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Thu, 24 Dec 2026 19:45:57 +0100
-Subject: [PATCH v2 27/33] irqchip/ingenic: mark the INTC cascade interrupt
- IRQF_NO_THREAD
+Date: Thu, 24 Dec 2026 19:45:58 +0100
+Subject: [PATCH v2 28/33] MIPS: KVM: free GPA page tables with free_page()
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -66,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-rt-mips-preempt-rt-v2-27-be8ce9341ef3@bootlin.com>
+Message-Id: <20261224-rt-mips-preempt-rt-v2-28-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
@@ -94,43 +93,134 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
  Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- stable+noautosel@kernel.org, Lars-Peter Clausen <lars@metafoo.de>, 
- Sashiko <sashiko-bot@kernel.org>
+ stable+noautosel@kernel.org, Matthew Wilcox <willy@infradead.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Kevin Brodsky <kevin.brodsky@arm.com>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-The INTC cascade interrupt is requested from init_IRQ(), before kthreadd
-exists. With forced irq threading, creating its irq thread dereferences
-a NULL kthreadd_task. Also, intc_cascade() demultiplexes interrupts
-using generic_handle_domain_irq(), which must be done in hard irq
-context.
+KVM GPA page tables are allocated as plain pages with __get_free_page(s)
+but freed with the generic pte_free_kernel(), pmd_free(), pud_free() and
+pgd_free() helpers. Those call pagetable_dtor() and therefore decrement
+NR_PAGETABLE and call ptlock_free().
 
-Request it with IRQF_NO_THREAD.
+Free them in symmetry with how they were allocated, using the expected
+free_page() and free_pages() functions.
 
-Fixes: 9869848d1260 ("MIPS: JZ4740: Add IRQ handler code")
-Cc: <stable+noautosel@kernel.org> # MIPS doesn't support PREEMPT_RT yet
-Cc: Lars-Peter Clausen <lars@metafoo.de>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-281700@kernel.org/
+Fixes: b2b29d6d0119 ("mm: account PMD tables like PTE tables") # pmd_free()
+Fixes: 55d2a0bd5ead ("mm: add statistics for PUD level pagetable") # pud_free()
+Fixes: d95936a2267c ("mm: introduce ctor/dtor at PGD level") # pgd_free()
+Fixes: 49f599666420 ("mm: call ctor/dtor for kernel PTEs") # pte_free_kernel()
+Cc: <stable+noautosel@kernel.org> # no one noticed (?)
+Cc: Matthew Wilcox <willy@infradead.org>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Kevin Brodsky <kevin.brodsky@arm.com>
+Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- drivers/irqchip/irq-ingenic.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ arch/mips/include/asm/kvm_host.h |  1 +
+ arch/mips/kvm/mips.c             |  2 +-
+ arch/mips/kvm/mmu.c              | 34 +++++++++++++++++++++++++++++++---
+ 3 files changed, 33 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/irqchip/irq-ingenic.c b/drivers/irqchip/irq-ingenic.c
-index 27d8c7f87dad..4e63a50dcf79 100644
---- a/drivers/irqchip/irq-ingenic.c
-+++ b/drivers/irqchip/irq-ingenic.c
-@@ -124,7 +124,8 @@ static int __init ingenic_intc_of_init(struct device_node *node,
- 		irq_reg_writel(gc, IRQ_MSK(32), JZ_REG_INTC_SET_MASK);
- 	}
+diff --git a/arch/mips/include/asm/kvm_host.h b/arch/mips/include/asm/kvm_host.h
+index d481275f38eb..34cb513f18d4 100644
+--- a/arch/mips/include/asm/kvm_host.h
++++ b/arch/mips/include/asm/kvm_host.h
+@@ -808,6 +808,7 @@ void kvm_loongson_clear_guest_ftlb(void);
+ bool kvm_mips_flush_gpa_pt(struct kvm *kvm, gfn_t start_gfn, gfn_t end_gfn);
+ int kvm_mips_mkclean_gpa_pt(struct kvm *kvm, gfn_t start_gfn, gfn_t end_gfn);
+ pgd_t *kvm_pgd_alloc(void);
++void kvm_pgd_free(pgd_t *pgd);
+ void kvm_mmu_free_memory_caches(struct kvm_vcpu *vcpu);
  
--	if (request_irq(parent_irq, intc_cascade, IRQF_NO_SUSPEND,
-+	if (request_irq(parent_irq, intc_cascade,
-+			IRQF_NO_SUSPEND | IRQF_NO_THREAD,
- 			"SoC intc cascade interrupt", NULL))
- 		pr_err("Failed to register SoC intc cascade interrupt\n");
- 	return 0;
+ /* Emulation */
+diff --git a/arch/mips/kvm/mips.c b/arch/mips/kvm/mips.c
+index a53abbba43ea..7a183a51703f 100644
+--- a/arch/mips/kvm/mips.c
++++ b/arch/mips/kvm/mips.c
+@@ -163,7 +163,7 @@ static void kvm_mips_free_gpa_pt(struct kvm *kvm)
+ {
+ 	/* It should always be safe to remove after flushing the whole range */
+ 	WARN_ON(!kvm_mips_flush_gpa_pt(kvm, 0, ~0));
+-	pgd_free(NULL, kvm->arch.gpa_mm.pgd);
++	kvm_pgd_free(kvm->arch.gpa_mm.pgd);
+ }
+ 
+ void kvm_arch_destroy_vm(struct kvm *kvm)
+diff --git a/arch/mips/kvm/mmu.c b/arch/mips/kvm/mmu.c
+index d2c3b6b41f18..997b526b3452 100644
+--- a/arch/mips/kvm/mmu.c
++++ b/arch/mips/kvm/mmu.c
+@@ -87,6 +87,15 @@ pgd_t *kvm_pgd_alloc(void)
+ 	return ret;
+ }
+ 
++/**
++ * kvm_pgd_free() - Free a KVM GPA page directory.
++ * @pgd:	Page directory allocated by kvm_pgd_alloc().
++ */
++void kvm_pgd_free(pgd_t *pgd)
++{
++	free_pages((unsigned long)pgd, PGD_TABLE_ORDER);
++}
++
+ /**
+  * kvm_mips_walk_pgd() - Walk page table with optional allocation.
+  * @pgd:	Page directory pointer.
+@@ -146,6 +155,25 @@ static pte_t *kvm_mips_pte_for_gpa(struct kvm *kvm,
+ 	return kvm_mips_walk_pgd(kvm->arch.gpa_mm.pgd, cache, addr);
+ }
+ 
++/*
++ * GPA page tables are plain pages from the MMU memory cache, not constructed
++ * with pagetable_*_ctor(), so free them with free_page() rather than the
++ * generic {pte,pmd,pud}_free() helpers, which run pagetable_dtor().
++ */
++static void kvm_mips_free_pmd(pmd_t *pmd)
++{
++#ifndef __PAGETABLE_PMD_FOLDED
++	free_page((unsigned long)pmd);
++#endif
++}
++
++static void kvm_mips_free_pud(pud_t *pud)
++{
++#ifndef __PAGETABLE_PUD_FOLDED
++	free_page((unsigned long)pud);
++#endif
++}
++
+ /*
+  * kvm_mips_flush_gpa_{pte,pmd,pud,pgd,pt}.
+  * Flush a range of guest physical address space from the VM's GPA page tables.
+@@ -188,7 +216,7 @@ static bool kvm_mips_flush_gpa_pmd(pmd_t *pmd, unsigned long start_gpa,
+ 
+ 		if (kvm_mips_flush_gpa_pte(pte, start_gpa, end)) {
+ 			pmd_clear(pmd + i);
+-			pte_free_kernel(NULL, pte);
++			free_page((unsigned long)pte);
+ 		} else {
+ 			safe_to_remove = false;
+ 		}
+@@ -216,7 +244,7 @@ static bool kvm_mips_flush_gpa_pud(pud_t *pud, unsigned long start_gpa,
+ 
+ 		if (kvm_mips_flush_gpa_pmd(pmd, start_gpa, end)) {
+ 			pud_clear(pud + i);
+-			pmd_free(NULL, pmd);
++			kvm_mips_free_pmd(pmd);
+ 		} else {
+ 			safe_to_remove = false;
+ 		}
+@@ -246,7 +274,7 @@ static bool kvm_mips_flush_gpa_pgd(pgd_t *pgd, unsigned long start_gpa,
+ 
+ 		if (kvm_mips_flush_gpa_pud(pud, start_gpa, end)) {
+ 			pgd_clear(pgd + i);
+-			pud_free(NULL, pud);
++			kvm_mips_free_pud(pud);
+ 		} else {
+ 			safe_to_remove = false;
+ 		}
 
 -- 
 2.56.1
