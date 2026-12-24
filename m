@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798138108;
-	b=WKQSbXr7rX7LbZTvZ5TJhjJ7M2WzwUqePN4SfSnUkkgfB9Ln7vLnglpY0KA0Ks08t2Vc
-	 Ay+m1votw6X951Q+F6uj6WnSXU3fdgTz0B0iQMd8eeCUTKUpAVHsukql5QRf180ARBFZk
-	 zQ215LGcm3G8gTcr7SSKuNVCCNbE3oFEiqwxW1b3LRwilALAL2QD0aXVJojVlmKI4kr5q
-	 6AXBVNb5RFEeorAIbD2/PBQJ1IVh3QjQMJpBltlOJr/fUASTgLpUGOkblCWgD3gwLHMT+
-	 CqAwfQydEV9XGJAwiRcnaz0dKleYQYPDRr/FZwdtt9Rc71iS3l7ps10fkBgZ44Hqk2w==
+	t=1798138113;
+	b=ZJH8hq//K8+1C88vSZ/5aSKaU7IbDHgY2j6MMpX/sxInZK3q0+EarFdx3M2OljnyWoi7
+	 Rzf3XXJyT8kHZQnbcLYolX7KSq2t3WZz2FeYTR+rAzHwZ1h/eCam5RdcyDgNGhMsab3Zi
+	 yF/9q6QqpJkbdOAaBud9tOA+5YV396+TeX3Of5AHDqpNsIQUCMInq+rwqhBTMj99MOMxA
+	 qQErftQe1L+kgzHSVhHEQie/dPY3rYntyy2EKd2bAYTUtcILfmnvePVmPFB5MucvmPuEf
+	 A5QOjtTJobgw/a8UfIbYlhp/IAWP01Cj38y9OU60hhhSCQjISdpiW7qCUVyeGRV5KPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798138108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798138113;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=JcM3/czAuFVIurkqTD49FtbOAFkyLuUMX2tNFcJsjBE=;
-	b=5RafSVf1SlleMJtGGEAEjr304n8m7iPbq9pF4koM7rSlBDavhUT5uOLLNghhLAi8xTwF
-	 xB55vSweJb6+M7ktn/4znpeDMD5/KNS4EhF/5EGOWZrkv0YuD4yfUlpjFDeJoQZu374AZ
-	 GRlpK1uSJhGnW/2PQXTVHcnAa0x+fGA0yKstGMBdVZVGs4nwn6OJzWJ+dVHDdmbiVvv8x
-	 xYyc0o0GdSUdYY7aOHkZ29/eGRnssqF/ulGGDJ7kHEQqyaNocVrt0/QnsNYH38y28SaSj
-	 NHm9VCqU6OkpZefhXp5X/M6BOKZcu61gL+kl3vRL1IiNmYKJhWQBjyq10BKIsgQ9fkg==
+	bh=5BsFRt/naZpe+HEF2XhQCLoQgBJDc1dvzENXCJ5L+qM=;
+	b=4pXmfB6Kk5KlT7yx8IRNgZQmWYAwJJIO9BCVAkAvHzA4khFzT4kgbMmSq5zU2m64co+/
+	 JpKS/SmX3xQ1sk4QNnaH1qmYRRLUWnbuOPzsx/872r8Vzc4lshCDzXiiZ1vzGgRqEYHB6
+	 sJp1d9k/qR3p8w9XOomXRu7u6O6I98KDhsGBzxFs7cYDM/tpplt+WjNHezHPl1TtqR1Yg
+	 +N+Fbus4cpqWs41CznnNSR6pH3RmEw61gc6VgxRdb1xkPsrRazUGA0krhsjqgc0Qy4bfy
+	 +ytY+mDficf2fLAq5YNOQkYM+Bw/QQ/ac+Va0KaCQtFoyvphGCl9jlCmyg4nFGln+jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RQC12Rw+;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ijaGXQjA;
 	arc=none smtp.remote-ip=185.246.85.4
 Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A38606A695;
-	Thu, 24 Dec 2026 18:48:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42A38606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 162E3606A68E;
+	Thu, 24 Dec 2026 18:48:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 162E3606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RQC12Rw+
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ijaGXQjA
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 00ED14E41A97;
-	Thu, 24 Dec 2026 18:48:26 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id BA4EA4E41A97;
+	Thu, 24 Dec 2026 18:48:30 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C0C89608A0;
-	Thu, 24 Dec 2026 18:48:25 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3C8621155015C;
-	Thu, 24 Dec 2026 19:48:19 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7C5CD608A0;
+	Thu, 24 Dec 2026 18:48:30 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2906811550168;
+	Thu, 24 Dec 2026 19:48:24 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798138103; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1798138108; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=JcM3/czAuFVIurkqTD49FtbOAFkyLuUMX2tNFcJsjBE=;
-	b=RQC12Rw+0Zyy7XJcv67G4fVNpBEELCReuqVDXTc3Kt3JiDlS3UMCeW3uMwmv1sfIYwlOkX
-	qXUWkWyuAlPGu8EZaZB4nmfrMiamsnWj3N+n4vhSpntSpwfYqz7RIZW3o+lViJgPJqzJWp
-	IoZMNrAUoUCMY5DupYKd+h7SnbBMLwOF4B8QWSvadQAquegDEwP1QLMNpdqRqC8PZ2bObi
-	+/5/c9L4zkVHAD8rmb8Eye9Ehtbw+zOY9hD+g/d+vMF5+m1JU9y8OXmGNSs0z6/eo7CXdG
-	gNn3n3p9WSw08i8yS5i2ymEpzibYTHR3EivdQzqVCjww60W2jW2+makbZWFtWg==
+	bh=5BsFRt/naZpe+HEF2XhQCLoQgBJDc1dvzENXCJ5L+qM=;
+	b=ijaGXQjAEgUTnnMg9DtaOfKdIjPRQOchoPhqyUtrsbcLenHGHx/0Vs6VbLhS0n7E638Soi
+	5zunj7h/t731S3NYr56neQKYrPeeiByeAmEbMsHRGWqpCnlpNBYc/PanQFoxtvwcApLSlc
+	9o+XfotTjBkfqsc25zxw6kd1sth3id0NqJePStC3yMcW4voMP190PfYAAVkaTjfL7LUebm
+	6rhaaV1O45cv0RnbcmGmB5PJSfN1GMSj5KWMUMNM9V0fdMuPwZqFIzD+OF/OfoT+fV8Y7J
+	TlmhKaZZ4ofsumwCYoJUGD1PSEJ99GGE/XgT8+t4usxpV4vriL4/eNBhAKa53A==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Thu, 24 Dec 2026 19:45:53 +0100
-Subject: [PATCH v2 23/33] MIPS: TXx9: fix the i8259 cascade interrupt with
- forced threading
+Date: Thu, 24 Dec 2026 19:45:54 +0100
+Subject: [PATCH v2 24/33] MIPS: SGI-IP32: mark the CRIME error interrupts
+ IRQF_NO_THREAD
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-rt-mips-preempt-rt-v2-23-be8ce9341ef3@bootlin.com>
+Message-Id: <20261224-rt-mips-preempt-rt-v2-24-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
@@ -94,43 +94,43 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
  Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- stable+noautosel@kernel.org
+ stable+noautosel@kernel.org, Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-i8259_interrupt() demultiplexes the PCI-ISA bridge i8259 interrupts and
-calls generic_handle_irq() on the pending ISA interrupt. That type of
-irq demultiplexing was designed to be done in hard irq context, which
-needs to be explicitly requested using IRQF_NO_THREAD for PREEMPT_RT
-systems.
+The CRIME memory and CPU error interrupts are requested from
+arch_init_irq(), before kthreadd exists. With forced irq threading,
+creating their irq threads dereferences a NULL kthreadd_task.
 
-But IRQF_NO_THREAD is not an option: the interrupt is a shared PCI INTA
-line, and handlers of a shared line must agree on IRQF_ONESHOT, which
-forced threading sets on the other handlers. Disable irqs around both
-i8259_irq() and generic_handle_irq() instead: i8259_irq() takes
-i8259A_lock, which is also taken from hard irq context, and the
-interrupt it acknowledges must be handled before irqs get enabled again.
+Request them with IRQF_NO_THREAD. Handlers only access registers, print
+and panic.
 
-Fixes: 89d63fe17952 ("[MIPS] TXx9: Reorganize PCI code")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: <stable+noautosel@kernel.org> # MIPS doesn't support PREEMPT_RT yet
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-281700@kernel.org/
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- arch/mips/txx9/generic/pci.c | 2 ++
- 1 file changed, 2 insertions(+)
+ arch/mips/sgi-ip32/ip32-irq.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/arch/mips/txx9/generic/pci.c b/arch/mips/txx9/generic/pci.c
-index a52082878e8c..a6324ca8eddb 100644
---- a/arch/mips/txx9/generic/pci.c
-+++ b/arch/mips/txx9/generic/pci.c
-@@ -245,6 +245,8 @@ static irqreturn_t i8259_interrupt(int irq, void *dev_id)
- {
- 	int isairq;
+diff --git a/arch/mips/sgi-ip32/ip32-irq.c b/arch/mips/sgi-ip32/ip32-irq.c
+index b9c72af481ed..6789b4434bc9 100644
+--- a/arch/mips/sgi-ip32/ip32-irq.c
++++ b/arch/mips/sgi-ip32/ip32-irq.c
+@@ -446,10 +446,10 @@ void __init arch_init_irq(void)
+ 			break;
+ 		}
+ 	}
+-	if (request_irq(CRIME_MEMERR_IRQ, crime_memerr_intr, 0,
++	if (request_irq(CRIME_MEMERR_IRQ, crime_memerr_intr, IRQF_NO_THREAD,
+ 			"CRIME memory error", NULL))
+ 		pr_err("Failed to register CRIME memory error interrupt\n");
+-	if (request_irq(CRIME_CPUERR_IRQ, crime_cpuerr_intr, 0,
++	if (request_irq(CRIME_CPUERR_IRQ, crime_cpuerr_intr, IRQF_NO_THREAD,
+ 			"CRIME CPU error", NULL))
+ 		pr_err("Failed to register CRIME CPU error interrupt\n");
  
-+	guard(irqsave)();
-+
- 	isairq = i8259_irq();
- 	if (unlikely(isairq <= I8259A_IRQ_BASE))
- 		return IRQ_NONE;
 
 -- 
 2.56.1
