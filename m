@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798140235;
-	b=cpZR8u4FcnQhy5gvrp3rLg8Tx2sNof55LoDcHcSQUrjQPWBSAHU7G3iRkTpGGapR8z3g
-	 elPEZGUD8XpXSMQWFLXIy4UDB28n5hfvvp0Bc9B5iuaWJIXBit5/tRqpM+xQj5NqOeOzW
-	 cBNAGJvxUUHtPpGlwkxnEwhpxu3cZYP+Zn6NX1x3rhJEgBJZd8Mu65EreC2r8Yu9/d5KU
-	 g+Id215Ba8dPDkj+vtBdhJCk4/3q3g/07IC/HiQVvqgnAGxIpOOrVHXKOe09miZKzsVJ7
-	 2NHOJKINXzdCiJhjgp1fl8pqe9HL3ZHnP0HkvSV2nLmOvYSdPAkjGx99Wrq1e27w7Pg==
+	t=1798140661;
+	b=d+PHCb3Ff9WJkcwByZXEuVJxnaBJ7MgbIh1OoYBrAv5wvhv2ZDWuQxj+leQ13KaxK6Aa
+	 cuKvvpxIRzQ74avVXndwHmgsiNztbSZVTIZT6664I9XxJLrz+uZbURJer8Pe0D+He4WLR
+	 29Eg34ufubFTemYJwG2Z0nci0S6/a+0v4ywjM6AqeNaZiS+HieN4nnY2mjtILlHgQ1A3s
+	 o7KBQiwVDc/0yGhq2pI2s5thd6Z0qhMRCRrdrO9Z0ddE2yjjxXItvGrFX6mJaUvVqJFZ/
+	 09PAeLpqXRiIAgZqtS6kZd31x43EPy9Y19QLLX6Rc3H8bTdFABscyJb/HOCnzEQxelA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798140235;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798140661;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=NZ4scT9zu8fENdOTydNGtiqC1VO7AZZEYKeVkf1dLvI=;
-	b=r6/aDiIu5T72sDsMHZsnLfh6zOyiPDlJHSshc3RN8zf3uezKfEDhB0e2pV0ET9YbMFVn
-	 DnkskpAnku3VPFsEaCVgf5HYoH4Fc3mvHFtRyR3NOXBQBllnC4b9Yu1XmGD+2zQK+qV8D
-	 e/SF9fdao+CNXxdxi1YdRpTYmf016s5WvUNtcfHJLPCPkOiOboEke4hnPArET0pbpz4jG
-	 Fv+mDSlMKA2XxRb7Wb9i4dvAZm3r4GtHHBHUxAPb5DhxrnZy1elAzcF4rbJcMV3fVUgMP
-	 Wzzzry4X0qHNbh0slEuqK02Ke3vVvOWiwOT/RHAxOAT7eZWHpaD+j80cv08dywhyJdw==
+	bh=CCpK29BwTu4TSd/TnHhlIxhi0TT1kV2Ed81Iqsk7FDo=;
+	b=1XDRTjeeAOAgr10hNlfRrNMr3/hVwJIvEOsrMcUhJjS9HcJcS5olR4D7DUw0oCYs4JdW
+	 bVTKOm/nKHcpx8skpcwOVSAtcEnATL7xUA319wcTwCajLtDEPGZdltODCifzrb4O5K5Rw
+	 wg8WaI9LWYo0Z0FqarhxT1xXL1kcK6SqJkkawqsOcmNqzzNF6Rq8TVABGRf0FK7zkIFgz
+	 7XPOo7jWqO4coqJINi1tWwbibOM1MaODdWd/q/mDpbnK2EsE2Hq4Ol9hVJnJcqS0BnYV+
+	 or5ZIgqxUyP8GRPymh0mrO3wRGL2FiwaPrkPCHIqouwxagm3cMk5o+HV/gWHwd1whew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ya+Od9ql;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgluKewc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D95D2606A68B;
-	Thu, 24 Dec 2026 19:23:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AE5A606A31A;
+	Thu, 24 Dec 2026 19:31:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ya+Od9ql
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7394B1F000DA;
-	Thu, 24 Dec 2026 19:23:55 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgluKewc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5FF51F000D9;
+	Thu, 24 Dec 2026 19:31:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798140235;
-	bh=NZ4scT9zu8fENdOTydNGtiqC1VO7AZZEYKeVkf1dLvI=;
+	s=k20260515; t=1798140661;
+	bh=CCpK29BwTu4TSd/TnHhlIxhi0TT1kV2Ed81Iqsk7FDo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ya+Od9qlUpVBZxKlQdzSZAoWk87cWlCnQw9aK88PtriQkVu9CYEPJKr2Y2jp9k7SW
-	 +Q0Yz0JYLnvXXlqDt+Ym5tROtla3jE4x31s2tumsNoEsXEpbWc1bgcNfdti4draV16
-	 g3uhAT41EX8zr7hctkGpkfDxJHX7MgpynzI2dcAbcT91K++r8ztoRrmHP5wMjHEFdm
-	 m1d5699jqWQU1OEX8TvWQ0lexMfqgUhZyVcGQGto50E/+4XodUHfWB/tLiPQSCiMf/
-	 qcS8fcahwqg9SWNL/6c/5Al4fGO7QemwHBO9OoI4q4dpQiDE6CbJnwQaDEOI/zXwLB
-	 u2G/Mqnzd8o9w==
-Message-ID: <sashiko-outbox-287654@kernel.org>
+	b=KgluKewcuxptsdTV/9jJAJyprj6EbuACC77gA+vCwuw/feBtbMdOaQciCv71KxukM
+	 r0jNcb2Yqs6reZr3NurR/SK8xkOTKB92fp9U7pfhlg97ixZWw3EAORJLoprSsO2w1T
+	 Qgzizj06WM1U7YacJeZ75/zBo7Ah3PGWGnMSJn6gLDP1xYWnKIBUASw707VuqqI3fj
+	 sojtSgVCkjMxo1CMWfYq16F3ycwltawDLVwAmTrVwFYJKW4Pc+/zS2CNFhjOq7ttsn
+	 t1gJVxlXdpey+yq2WxAlDRBCylVW4CkWh+JCU+3rrabua99/Acz6TR77EC0XCfWgEx
+	 ZcVEz0kuoCt3g==
+Message-ID: <sashiko-outbox-287656@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 28/33] MIPS: KVM: free GPA page tables with
- free_page()
+Subject: Re: [PATCH v2 33/33] MIPS: Allow to enable PREEMPT_RT
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
 Cc: linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, linux-gpio@vger.kernel.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261224-rt-mips-preempt-rt-v2-28-be8ce9341ef3@bootlin.com>
+In-Reply-To: <20261224-rt-mips-preempt-rt-v2-33-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
- <20261224-rt-mips-preempt-rt-v2-28-be8ce9341ef3@bootlin.com>
+ <20261224-rt-mips-preempt-rt-v2-33-be8ce9341ef3@bootlin.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,50 +60,92 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 19:23:55 +0000
+Date: Thu, 24 Dec 2026 19:31:00 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] MIPS: KVM: non-canonical trailing comments on Fixes trailers
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] mips: preemptible smp_processor_id() in switch_mm() under
+  PREEMPT_RT
+- [Medium] mips: vpe_module_init() calls sleeping alloc_vpe() with IRQs
+  disabled
+- [Medium] mips: NULL get_irq_regs() deref in tx4927_pcierr_interrupt()
+  on RT
 --
 
-commit 89c653ebb043fdce12937e33c1e0f19301df76f8
+commit f1e88b6b20f7c89013f17177b0d1ba3263dc7a7d
 Author: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
 
-> MIPS: KVM: free GPA page tables with free_page()
->
-> KVM GPA page tables are allocated as plain pages with __get_free_page(s)
-> but freed with the generic pte_free_kernel(), pmd_free(), pud_free() and
-> pgd_free() helpers. Those call pagetable_dtor() and therefore decrement
-> NR_PAGETABLE and call ptlock_free().
->
-> Free them in symmetry with how they were allocated, using the expected
-> free_page() and free_pages() functions.
->
-> Fixes: b2b29d6d0119 ("mm: account PMD tables like PTE tables") # pmd_free=
-()
-> Fixes: 55d2a0bd5ead ("mm: add statistics for PUD level pagetable") # pud_=
-free()
-> Fixes: d95936a2267c ("mm: introduce ctor/dtor at PGD level") # pgd_free()
-> Fixes: 49f599666420 ("mm: call ctor/dtor for kernel PTEs") # pte_free_ker=
-nel()
-> Cc: <stable+noautosel@kernel.org> # no one noticed (?)
-> Cc: Matthew Wilcox <willy@infradead.org>
-> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-> Cc: Kevin Brodsky <kevin.brodsky@arm.com>
-> Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
-> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+MIPS: Allow to enable PREEMPT_RT
 
-[Severity: Low]
-The trailing "# <helper>()" comments on the Fixes: trailers break the
-canonical format and can confuse checkpatch and stable tree tooling.
-Should those comments be dropped so the trailers read:
+This commit selects ARCH_SUPPORTS_RT for MIPS, excluding MACH_DECSTATION,
+PCI_LANTIQ, SGI_IP22, and SGI_IP28.
 
-  Fixes: b2b29d6d0119 ("mm: account PMD tables like PTE tables")
-  Fixes: 55d2a0bd5ead ("mm: add statistics for PUD level pagetable")
-  Fixes: d95936a2267c ("mm: introduce ctor/dtor at PGD level")
-  Fixes: 49f599666420 ("mm: call ctor/dtor for kernel PTEs")
+> diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
+> index 92d6c4f090c2b..a62b4d4f0e9d2 100644
+> --- a/arch/mips/Kconfig
+> +++ b/arch/mips/Kconfig
+> @@ -26,6 +26,7 @@ config MIPS
+>  	select ARCH_USE_QUEUED_RWLOCKS
+>  	select ARCH_USE_QUEUED_SPINLOCKS
+>  	select ARCH_SUPPORTS_HUGETLBFS if CPU_SUPPORTS_HUGEPAGES
+> +	select ARCH_SUPPORTS_RT if !MACH_DECSTATION && !PCI_LANTIQ && !SGI_IP22=
+ && !SGI_IP28
+
+[Severity: High]
+Can switch_mm() run preemptibly on PREEMPT_RT and corrupt mm_cpumask?
+
+In fs/exec.c:exec_mmap(), task_lock() is a sleeping lock on PREEMPT_RT
+and does not disable preemption.  Because MIPS does not select
+ARCH_WANT_IRQS_OFF_ACTIVATE_MM, exec_mmap() enables IRQs before calling
+activate_mm() -> switch_mm(), which reads smp_processor_id() too early:
+
+arch/mips/include/asm/mmu_context.h:switch_mm() {
+	unsigned int cpu =3D smp_processor_id();
+	unsigned long flags;
+	local_irq_save(flags);
+	...
+	check_switch_mmu_context(next);
+	...
+	cpumask_clear_cpu(cpu, mm_cpumask(prev));
+	cpumask_set_cpu(cpu, mm_cpumask(next));
+}
+
+With DEBUG_PREEMPT this triggers a preemptible smp_processor_id() bug on
+every execve().  On SMP, migrating between smp_processor_id() and
+local_irq_save() programs the new CPU's MMU context while updating
+mm_cpumask for the old CPU, so later TLB shootdown IPIs miss this CPU.
+
+Moving smp_processor_id() after local_irq_save(), as drop_mmu_context()
+already does, or selecting ARCH_WANT_IRQS_OFF_ACTIVATE_MM would close
+this race.
+
+[Severity: Medium]
+Does vpe_module_init() call sleeping locks in alloc_vpe() with IRQs
+disabled when MIPS_VPE_LOADER is enabled on PREEMPT_RT?
+
+In arch/mips/kernel/vpe-mt.c:vpe_module_init(), alloc_vpe() is called
+after local_irq_save(), dmt(), and dvpe().  alloc_vpe() in
+arch/mips/kernel/vpe.c calls kzalloc_obj(struct vpe) (GFP_KERNEL) and
+takes spin_lock(&vpecontrol.vpe_list_lock), which sleeps on PREEMPT_RT.
+
+This triggers sleeping-in-atomic-context warnings at boot/module load
+and can hang the system if allocation or lock acquisition blocks while
+other TCs and VPEs are halted.
+
+[Severity: Medium]
+Can tx4927_pcierr_interrupt() hit a NULL pointer dereference under
+PREEMPT_RT forced IRQ threading?
+
+Both tx4927_setup_pcierr_irq() (arch/mips/pci/pci-tx4927.c) and
+tx4938_setup_pcierr_irq() (arch/mips/pci/pci-tx4938.c) request
+tx4927_pcierr_interrupt without IRQF_NO_THREAD, so PREEMPT_RT forced
+threading runs it in thread context where get_irq_regs() returns NULL.
+
+In arch/mips/pci/ops-tx4927.c:tx4927_pcierr_interrupt(), regs->cp0_epc is
+dereferenced unconditionally under the default TXX9_PCI_ERR_REPORT action,
+crashing the kernel whenever a PCI error interrupt fires on TX4927 or
+TX4938.  Checking regs for NULL or adding IRQF_NO_THREAD would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-rt-mips-pr=
-eempt-rt-v2-0-be8ce9341ef3@bootlin.com?part=3D28
+eempt-rt-v2-0-be8ce9341ef3@bootlin.com?part=3D33
