@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798137972;
-	b=TQBrMiRJbYSLu3i0E7aoipBa/4O/zUMGzrskQYHJuBxaGQ+nna5KnRmURWB/PzzTq8mX
-	 7yMI5FSECwK7xRJYkp7FxwmCfQxj3aK6wCoVEoebTzgnpfw5VoFFd5Rh5fD6ZDxJ/7Idm
-	 PZ6d5EvxPby+/AHCNuGWKzEMRlVJxCpNkj2Y9q1+gNW8nVajbjT+9xV8Ht/day5FomBc2
-	 lwP/fzaJgehCVFCrzOpi2rhK4rUv6eezT/wSTLK6W96dW5V/2Zbuq/zVV1GW6MOljgwR6
-	 zdpP5VwDA+WXcV2mBOAcAbiIQZmQjir073juvgdAC5Uc+4cMhZZ76OUCfvc/VLSWdLg==
+	t=1798137981;
+	b=rCiKh/AjAPIiUk2q0V3anyEC1swR8CdwobYR60J2JmaE6tZQkZfofH/7xd4msz+DENvo
+	 gNdy9vQ2FYu900JndC8BPIdFE0daw+wIk4H99kiBf/ZubCjQJyupLdxM1m7dlyCMCFuDI
+	 WL5uNCuiN9mGQoGBMe+WeoCL8tTAhTLbzTxZunSdYyVwiO4OOYFyYDsx6X63SX+pj+FuZ
+	 lMLaB6A7S5f4Vk8rPPCz3/y1l3taLG9XNXxFXrz6YGXtJeXdNsdUm31G1+0FSy05XP7/V
+	 ruMdqBZHtilFAXOFdhvYLEZMtt44Xw5fbDN1O30Ubt+vvolHLFMjRrCetsr8qN92ndQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798137972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798137981;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=rwMMkTTC/l1Wz9+TcKf/gjQNtntclWNZ4lvbeKRgMnA=;
-	b=BMW7nE1Dtj/ACetJM2O2vCKj6YqYsyKdXyUxDL7qzZaDJjKv4SHp/zjBIA6m/d1PjEtC
-	 ct+AEkmOg2WH4RDEd5DdjPnkIZwNxZodKUBQx3f1WjSYtt5nLkPh/ZCd1LiUYLDbXVdUk
-	 bOTnQoUBKeNkDedNV2ICFyL96k423LskUe/XKb3L81HqjmGeeU2fEY8ZdR8co25WpPtwQ
-	 hD+BGJUP+Ot0VsCDydBzP/Fj62FmFtIIaJC620IwK+lFxa9hs0ljuspHBB/MZVpsrMdKc
-	 hx+bCZZ7gFIvHtTy1Z7rDLgrt9A3CXbqn0tbfsdYSxJLj6SYP42sEM6IQ9BFSUPGmXA==
+	bh=IgknRn4mUwuirLcHSAIeEm0vAyBmmTBNxbN8jy3lunM=;
+	b=vXS20Qd2KtTHbq/JlI+sCddagSuvDClSu2W1BxIdLj7grZ+/k4lp0TszLt44aMM3H4x6
+	 Tu2xP0aYdKRk+C4T0OvTib0F2Toej4mFUvFmzq5jLcDV6OeeiL2WgWMBVvfh9qHgdXQvR
+	 hEpn+JbRRhDZCpwyMwuG2Dx8puL73i7LXuWnUKOc0+ZsTvVxrnhPwvN693SjzyIeMNHEB
+	 FU+OmA5jA61LT+txVqPxQHVeKINjO++S46J3+aG4rri6bSgz6CgtTQrKKFoNfEABFr1r7
+	 MqSk0O/QT/m28b9mTzeUNZ1MrnDGO0Gz7O4JHSJ6Lfuu9Go5U4JwTwMmTBljIjDbmaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="V/YKXh06";
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TCb5p65J;
 	arc=none smtp.remote-ip=185.246.84.56
 Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BCC7606A334;
-	Thu, 24 Dec 2026 18:46:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BCC7606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C6A606A31F;
+	Thu, 24 Dec 2026 18:46:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58C6A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=V/YKXh06
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TCb5p65J
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id EAEFC1A1BF0;
-	Thu, 24 Dec 2026 18:46:10 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 241BC1A1BF1;
+	Thu, 24 Dec 2026 18:46:19 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id BDC73608A0;
-	Thu, 24 Dec 2026 18:46:10 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E703411550169;
-	Thu, 24 Dec 2026 19:46:04 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id EBDCD608A0;
+	Thu, 24 Dec 2026 18:46:18 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2C7D31155015C;
+	Thu, 24 Dec 2026 19:46:09 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798137968; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1798137973; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=rwMMkTTC/l1Wz9+TcKf/gjQNtntclWNZ4lvbeKRgMnA=;
-	b=V/YKXh06hAInVzkY8rC409mduBPK1y1v6VfjSwYqd2gMV+xf049cxW9uXthQ7DFgH/KM8G
-	EU0wGoEOHfJgRVPqjUcxtoC2TD3umBuuDr/QalpV+NKY4oTNC+nc3YRllPRCoBUL80bsZz
-	vnMEOSoQiQFkRmIDqfx4rPb+sJ3tLr3V1Dvhk/o6cG5F3Ju7S/adMOeBBFMdgGL3BkcNJ6
-	qtHWcu6v7tLgseAN1rebX4MI0uw4lRVVWW37Bqlxp6Ol4VZOeg89ItwkX7Th2tnzZhiXlD
-	r01Bs06FzhIZicWbck2cglu+v8g5D8Xi2n/iGcmjHoJoBrwL32iY/00jzTHy5A==
+	bh=IgknRn4mUwuirLcHSAIeEm0vAyBmmTBNxbN8jy3lunM=;
+	b=TCb5p65JdsxuIjqYRyhmeyB4V8m4j1YkMXmALOJ4gEpcPcQj5+SLu9ZeLVW/CJl5vF2QNB
+	C2PdznpWeSbRqmGH6km9ySrWZAsbuXHRIGgz3ZVFLAM3+HnIPA1pQyOJXLGFnZiUMQaTz8
+	HBhIar4wuH8Rzbw9Obf3ER6OGCeiwVQzRa3SPhQqMB1QlHe1XWR9iADo3p8LEM2n7yR8n6
+	DxzweemIcXuzg83jcx0NomVkL4BTW+bHRsis5XNpTav5uxTQywogv+Ykpsj/PY+ZV9vXN3
+	Vwflin/zHBAsLqdRlEHEQIkd+wxRUhtu8WDT5CeZ4Z4e28zLppNIsMM6BUa4GA==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Thu, 24 Dec 2026 19:45:32 +0100
-Subject: [PATCH v2 02/33] MIPS: module: make dbe_lock a raw spinlock
+Date: Thu, 24 Dec 2026 19:45:33 +0100
+Subject: [PATCH v2 03/33] MIPS: sysrq: make show_lock a raw spinlock
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-rt-mips-preempt-rt-v2-2-be8ce9341ef3@bootlin.com>
+Message-Id: <20261224-rt-mips-preempt-rt-v2-3-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
@@ -96,70 +96,52 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-dbe_lock protects dbe_list, shared between module_finalize(),
-module_arch_cleanup() and do_be(), the bus error exception handler.
+show_lock serialises the TLB dumps of sysrq_tlbdump_single(), which
+runs on the other CPUs through smp_call_function(), in hard interrupt
+context.
 
 On PREEMPT_RT kernels, a sleeping spinlock_t is not the right lock:
-switch to using a raw spinlock. Critical sections are short loops over
-the dbe_list linked list.
+switch to using a raw spinlock.
+
+The critical section can be considered long. I don't see any easy
+solution avoiding the raw spinlock. Also note this is a debugging
+feature only used by kernel developers.
 
 Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- arch/mips/kernel/module.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ arch/mips/kernel/sysrq.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/arch/mips/kernel/module.c b/arch/mips/kernel/module.c
-index e47d0d530790..df927043b3ff 100644
---- a/arch/mips/kernel/module.c
-+++ b/arch/mips/kernel/module.c
-@@ -29,7 +29,7 @@ struct mips_hi16 {
- };
+diff --git a/arch/mips/kernel/sysrq.c b/arch/mips/kernel/sysrq.c
+index 2e98049fe783..fc6f1534f4f3 100644
+--- a/arch/mips/kernel/sysrq.c
++++ b/arch/mips/kernel/sysrq.c
+@@ -18,13 +18,13 @@
+  * Dump TLB entries on all CPUs.
+  */
  
- static LIST_HEAD(dbe_list);
--static DEFINE_SPINLOCK(dbe_lock);
-+static DEFINE_RAW_SPINLOCK(dbe_lock);
+-static DEFINE_SPINLOCK(show_lock);
++static DEFINE_RAW_SPINLOCK(show_lock);
  
- static void apply_r_mips_32(u32 *location, u32 base, Elf_Addr v)
+ static void sysrq_tlbdump_single(void *dummy)
  {
-@@ -397,14 +397,14 @@ const struct exception_table_entry *search_module_dbetables(unsigned long addr)
- 	const struct exception_table_entry *e = NULL;
- 	struct mod_arch_specific *dbe;
+ 	unsigned long flags;
  
--	spin_lock_irqsave(&dbe_lock, flags);
-+	raw_spin_lock_irqsave(&dbe_lock, flags);
- 	list_for_each_entry(dbe, &dbe_list, dbe_list) {
- 		e = search_extable(dbe->dbe_start,
- 				   dbe->dbe_end - dbe->dbe_start, addr);
- 		if (e)
- 			break;
- 	}
--	spin_unlock_irqrestore(&dbe_lock, flags);
-+	raw_spin_unlock_irqrestore(&dbe_lock, flags);
+-	spin_lock_irqsave(&show_lock, flags);
++	raw_spin_lock_irqsave(&show_lock, flags);
  
- 	/* Now, if we found one, we are running inside it now, hence
- 	   we cannot unload the module, hence no refcnt needed. */
-@@ -432,16 +432,16 @@ int module_finalize(const Elf_Ehdr *hdr,
- 			continue;
- 		me->arch.dbe_start = (void *)s->sh_addr;
- 		me->arch.dbe_end = (void *)s->sh_addr + s->sh_size;
--		spin_lock_irq(&dbe_lock);
-+		raw_spin_lock_irq(&dbe_lock);
- 		list_add(&me->arch.dbe_list, &dbe_list);
--		spin_unlock_irq(&dbe_lock);
-+		raw_spin_unlock_irq(&dbe_lock);
- 	}
- 	return 0;
+ 	pr_info("CPU%d:\n", smp_processor_id());
+ 	dump_tlb_regs();
+@@ -32,7 +32,7 @@ static void sysrq_tlbdump_single(void *dummy)
+ 	dump_tlb_all();
+ 	pr_info("\n");
+ 
+-	spin_unlock_irqrestore(&show_lock, flags);
++	raw_spin_unlock_irqrestore(&show_lock, flags);
  }
  
- void module_arch_cleanup(struct module *mod)
- {
--	spin_lock_irq(&dbe_lock);
-+	raw_spin_lock_irq(&dbe_lock);
- 	list_del(&mod->arch.dbe_list);
--	spin_unlock_irq(&dbe_lock);
-+	raw_spin_unlock_irq(&dbe_lock);
- }
+ #ifdef CONFIG_SMP
 
 -- 
 2.56.1
