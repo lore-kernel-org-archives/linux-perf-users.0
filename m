@@ -1,58 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798105402;
-	b=Pccw7PTbPkH6DATvfOPGOu9bn3TlesZvw3vGFsuFGNbuZoGHwF1OF4LDoxO7iUOsN2pQ
-	 vSRlclhf84gZq379yGfPlUS3KKhzZQ2J2xRqol/F1HXdwvP+09PkfyOyHIXWJrnlE5lZB
-	 L/3tn96jQl6NUeGKvKkHBHUuQkIFioHks7RgX6jRY4RrQkW+ScrVclGkxkLLfxI5GsU5W
-	 mivGx85R5euRHNyaMVhs0Gy0x5DOXui9Qeuq0NlGaze2WYcAGaAp4GeQnJ+7LX1aFWypL
-	 gxBqEYu+eBatywZb8aJp0EhcRyt/CfQq8EmRgHt33G0ZPwJd9Us70zmvXJtKe09zosQ==
+	t=1798107189;
+	b=2rVcz2JwtjuKKZ94PXb9Mux9m0jHtmu4K3g3hjYSPO90KMyA7hLeRcLbEPlrmG1neB1/
+	 g5vd6hQdQDSfEzFvEgI97reXXS5lEHpN68/Qo4q+VcessJSLO9R42RbHrA2Y0mp4bArd3
+	 Wg5qHwimseOSebnjVFFDjzo7c+MP49O3NHK8s3T8fi6Lou0RChDvw0NyEtQ5pYuZJgJxZ
+	 1qv4YfHU52khT9bByjZTwpcQWRW2Wxta6ZwYRjXugBalidHi0k6zOb1AfsfNnZSMSMCI8
+	 CNCrIzp0AVvvP9x4jvxNumb0DwrPxQ0BsS+I0dAQ4Ovx9hSwb2stIUUs8/uvGl23dZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798105402;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=RlWT/qB+uYaG/LP7Mrv5fQlG41QdE1sSiIlX/zs0WpM=;
-	b=Ntwdc5Cm9FD3Jx9DtA3MToyU39/ztNhQ448GuLA3tCkX7hsSXpjEN9Yt57Z/UxpQ+PFy
-	 u4iLYGvANXWfb1qSaYcStlyP9wrqwWXDlVfanSO1xv0EpN2cwSrjpfk8QBPSV9TPJLLyd
-	 Fax1r03LGrRPl0Hljv3ANeXRbt4YRp42dpH3m9ZQprKz80Q3zJSCZ/DcuUeh4jYYfCJF0
-	 5CRb3U7CikNJsB5DSeAJTJ3QV7v8mPi8by/rg8vTzwm7w7L3j8uwwi1PNPQeo5SGKLOgI
-	 mJWQANjzvyuuimEYc6JIqPKsR5x07tuBexmvO48vwzetDAqafJQdEZZUh4kcd+2SJLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798107189;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=bQMXWsB3DWzn4I61ZsVoCCil7T84VsHtu5R6UIR7T/0=;
+	b=OmwUG/Lo+S5N2giqYgg1w0IiAzzUzmOkQZnjfMWMQppEb4BBkkSNQHTbAanzwqudbXGX
+	 8XU8L3gd0nbFlytSg+jJffaUmUHTwElFkoWwyY8HmG6CzoCS6IMS4syOgWE+VMb3dQCu0
+	 nvbiJDDIqr7AV7X8qKjYCVsAMdkqbgyhOb30eo/1Dj0dXKv9h7ZXrEXT/nCciG+hjulY3
+	 HYL3zxKIUIdsiRALzFf0XC1LhhsAvJrPb9m0Gfn8ko1FpAezZvcPM8NuKpvE13IWaJkFh
+	 K4KbsT84nAe6wFWeTDV5oX3ZYaugcNXs9Ul9b3QDxitJFwvoBqU1We2QfzDnN8DdFSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSHwhtcB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="r5w8Okx/";
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0ED2606A31A
-	for <linux-perf-users@vger.kernel.org>; Thu, 24 Dec 2026 09:43:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B92606A334
+	for <linux-perf-users@vger.kernel.org>; Thu, 24 Dec 2026 10:13:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4B92606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSHwhtcB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27C851F000D9;
-	Thu, 24 Dec 2026 09:43:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798105402;
-	bh=RlWT/qB+uYaG/LP7Mrv5fQlG41QdE1sSiIlX/zs0WpM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QSHwhtcBRV7E2X3XXzWlNpqp+S8ufbQJjf0MTqcrVGrciru61cqEMMWASF1mfQRfX
-	 j4TcfFHsLb0AbH7+t+fdD1la/lntdPk/xW+4L9hxk9/T8wQimvqB8DAyBntBwTfwrc
-	 mC5HbCFECFhPneu/sPu1v+f/9jK7m3uZbFeEJFb8PJdPcUTgors7ujnYEzTvrqKND1
-	 fdo2G0p3jj1AZ1hdTTF6bGAUALDgQqdR2ViQ3pNhgktDc9yBD4G2ajLldv7thNwPDZ
-	 huiM9ZbyLFMZIvR3yor5dmYKzkP8V98xhK33OYlxMWOD17bNC2P2gS1EGArnH4kT1N
-	 leC3Oi0BmNcDg==
-Message-ID: <sashiko-outbox-287153@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/1] arm64: errata: Add Cortex-A720AE 4679312
- workaround
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ping Li" <leeonion.muyu@gmail.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <7c37993a4a46c087c86c2c041f8c078d1d6e583d.1798094271.git.leeonion.muyu@gmail.com>
-References: <20261223021822.934843-1-leeonion.muyu@gmail.com>
- <cover.1798094270.git.leeonion.muyu@gmail.com>
- <7c37993a4a46c087c86c2c041f8c078d1d6e583d.1798094271.git.leeonion.muyu@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=r5w8Okx/
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bdb779be7fso20262805e9.1
+        for <linux-perf-users@vger.kernel.org>; Thu, 24 Dec 2026 02:13:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1798107187; x=1798711987; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bQMXWsB3DWzn4I61ZsVoCCil7T84VsHtu5R6UIR7T/0=;
+        b=r5w8Okx/tSmUl9rh1O/fAAJlkbqQPSKFIhnTpDBC5FeEiJfsfCNq3mNzouSHO2R7wo
+         1lgVcU+o3l6Geg9kMWV1YL/UsVYWd25THhv6b6CjBvKdYPCKyEiEnKvAUtOnoqZGOOrM
+         zF7pvhxmDgaoL2tFL4FqofwS86LKsjyKGcWSCNOW43VR2tXFJd2d0Hq6bdFzzV4Z6rQc
+         Yznd+Qzy3qyMzJq1Bz7/rdqIz/mc/qR+K/s/Dz2vbAiU6ZVjrfCrmE9lHvXQ3SxFMfz9
+         X64ka5zNGSdAzuVpVPdtlkjNt/y0PBEDiPE+5i3zEMCP1sbp+MXm2WkBp66Gwd/yjKrT
+         bpUg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798107187; x=1798711987;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bQMXWsB3DWzn4I61ZsVoCCil7T84VsHtu5R6UIR7T/0=;
+        b=kY825Z4NHXnGmXXEd6KsC/PSqenXiw4AJJcCkCf3+X59jhtPiP2noEoSl+KWvaNloi
+         BC4Z20ZeKF9pXc79McgRE4Obs5cISfmz9e7S6h85AJQeqsmX/+TL1ABtKa7/aGUJ5ZYD
+         y13fxpePASgarWfmhwzTbU3sHUsAp1f8zBRZJDql4aYWa/pnGXR4TzJ6Vh8UPifCbdbb
+         JZ9f2x+oshnbnm5oZzT93z1I1/5CwODxIAYBQblaTpgowz+VjXOacMdqB8WLa5xf9oDa
+         CdECHWJRdvPaLrW7G7FU7kcQ5l5JD0n3jS7+K7soD9N6SO0KY00BdHy6uYl6QNYRONz3
+         w0cA==
+X-Forwarded-Encrypted: i=1; AL+hErHZROw63uqdZv+KL2a9ULDbyYtXbrf/xq+GVPLVFfFo/25jeOkNURSGl6MQ1EZwsRRWnUuQRBMGoRVEW49IMQm+@vger.kernel.org
+X-Gm-Message-State: AB4q+uEwxrqlSijE4YyfV0bIOXqsa5djObUN9F6V5nPQwNM9ad3qGG2n
+	qMmo1NrOOhR86EqkddVuvGtDvH2WGrordb1KkHeXinwhm7rkcCBXIdg+lIzEuDg1v1I=
+X-Gm-Gg: AZFdTZdxPdzo0u3NAz3f1NlgRB1A0FQ6wdN88D5ovtffVpnHoBtGbcCGZkJNM9Trteg
+	orF5j5/xynGiv1q+fmxoas2ex6SDUZ8xdeGuS9NnJjz0/F4xazIIcqfCivGFN7L8YnhDnhDUegO
+	Fc9/IeW/THMgOeDjgoAcniTzGLZKLwZvlAuDsop+fIwzVZFzxwB8Mn73NSizO4dRh4DFVW9tVai
+	dBQJBaw0QkFz0Odwzkolb2lMbZwQ6LoeWF1gbQhSAQ8ReUezUmZC+F+tQRvkxDzsnQgMfW5j1j1
+	ejfDRhf+++kIHfRlsnWUGeIhuyKBnUqSh5IJMg2Cm8UfGLkeDob5Eiz5I82x7wM82Qtkkh0FPbd
+	/Kz+XyEcdwaOcFfkHM0qULS3GQga/O4qoE3q95LCSfmvyJE59YDfJn+nVKewyyLTkKe9Q3a4rox
+	PDbWwfz48nXzHJf66e9E1ITKnfoY8ajmX44I4NGApLVhoNTbTd9+/eZ5R1BSgcL4F3RFwEEGR//
+	1MNvyB6aCH0pequD2lknfEoTO1sECPRDBiWPFKkmwjNmGz2iECfPksYcShWDST4OXpQnS4O42X7
+	LgN3685AJrhs+CCQWKpJCIzm68Yldvmawcd0GlCICcVzYkJm0rqxho8=
+X-Received: by 2002:a05:600c:1d22:b0:4bd:ccd3:7281 with SMTP id 5b1f17b1804b1-4bdcf8d9ddfmr147998855e9.28.1798107186805;
+        Thu, 24 Dec 2026 02:13:06 -0800 (PST)
+Received: from [192.168.1.3] ([37.18.141.193])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm393190005e9.15.2026.12.24.02.13.05
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 02:13:06 -0800 (PST)
+Message-ID: <f58d85a2-07a5-4ec6-b4c3-662c2e78fb60@linaro.org>
+Date: Thu, 24 Dec 2026 10:13:04 +0000
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -62,102 +92,70 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 09:43:20 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] perf build: Allow NO_LIBZSTD=1 with shared libelf
+To: Dmitrii Chervov <fary.ru@gmail.com>
+Cc: peterz@infradead.org, mingo@redhat.com, mark.rutland@arm.com,
+ alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com,
+ adrian.hunter@intel.com, leo.yan@arm.com, linux-perf-users@vger.kernel.org,
+ linux-kernel@vger.kernel.org, acme@kernel.org, namhyung@kernel.org
+References: <20261222150821.2074925-1-fary.ru@gmail.com>
+Content-Language: en-US
+From: James Clark <james.clark@linaro.org>
+In-Reply-To: <20261222150821.2074925-1-fary.ru@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] perf: arm_spe: arm_spe_pmu_start() silently weakens or
-  disables event filters
-- [Medium] perf: arm_spe: arm_spe_pmu_start() calls this_cpu_has_cap()
-  on context switch
---
 
-commit 1046e5dfb776a7cddc06cf273b8010f57a0b4eba
-Author: Ping Li <leeonion.muyu@gmail.com>
 
-arm64: errata: Add Cortex-A720AE 4679312 workaround
+On 22/12/2026 15:08, Dmitrii Chervov wrote:
+> When libelf.so depends on libzstd, disabling trace
+> compression in perf record causes the build to fail:
 
-This commit adds a workaround for Cortex-A720AE erratum 4679312, where
-PMSEVFR_EL1 and PMSNEVFR_EL1 bits [15:13] are writable instead of RAZ/WI.
-It introduces a weak-local CPU capability, excludes those bits during SPE
-probe and CPU startup, and masks them out when programming the filter
-registers in arm_spe_pmu_start().
+"perf.data compression" is probably clearer. "trace" implies CPU trace 
+or ftrace which isn't compressed apart from just being in the file.
 
-> diff --git a/drivers/perf/arm_spe_pmu.c b/drivers/perf/arm_spe_pmu.c
-> index 707778c67dab5..f698f6c208754 100644
-> --- a/drivers/perf/arm_spe_pmu.c
-> +++ b/drivers/perf/arm_spe_pmu.c
+> 
+>    $ make -C tools/perf NO_LIBZSTD=1
+>    Error: libzstd is required by libelf, please do not set NO_LIBZSTD
+> 
+> With shared libelf, the dynamic linker loads
+> libzstd as a dependency, so NO_LIBZSTD=1 is not
+> an obstacle for the perf build
+> 
 
-[ ... ]
+What's your use case for this? Isn't this only an issue on a system that 
+has a working libzstd, but then why not just build with it? It would 
+help to put it in the commit message, even if it's just to fix a 
+technicality.
 
-> @@ -893,13 +896,27 @@ static void arm_spe_pmu_start(struct perf_event *ev=
-ent, int flags)
->  	perf_event_itrace_started(event);
-> =20
->  	reg =3D arm_spe_event_to_pmsfcr(event);
-> -	write_sysreg_s(reg, SYS_PMSFCR_EL1);
-> =20
-> -	reg =3D arm_spe_event_to_pmsevfr(event);
-> -	write_sysreg_s(reg, SYS_PMSEVFR_EL1);
-> +	/* Perf comes online before the dynamic SPE hotplug callback. */
-> +	pmsevfr_res0 =3D READ_ONCE(spe_pmu->pmsevfr_res0);
-> +	if (IS_ENABLED(CONFIG_ARM64_ERRATUM_4679312) &&
-> +	    (pmsevfr_res0 & SPE_PMU_PMSEVFR_RESERVED) !=3D
-> +	    SPE_PMU_PMSEVFR_RESERVED &&
-> +	    this_cpu_has_cap(ARM64_WORKAROUND_4679312))
-> +		pmsevfr_res0 |=3D SPE_PMU_PMSEVFR_RESERVED;
+> Keep the check for static build, where the linker
+> needs libzstd to resolve references
+> 
+> Fixes: 44b44ffd5dce ("perf build: Minor improvement for linking libzstd")
+> Signed-off-by: Dmitrii Chervov <fary.ru@gmail.com>
+> ---
+> My greeting to you upstream maintainers! This is my third kernel patch,
+> and i am grateful for the reviews!
+> 
+>   tools/perf/Makefile.config | 4 +++-
+>   1 file changed, 3 insertions(+), 1 deletion(-)
+> 
+> diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
+> index 78423b0dcc73..7eaee02f0f9c 100644
+> --- a/tools/perf/Makefile.config
+> +++ b/tools/perf/Makefile.config
+> @@ -563,7 +563,9 @@ ifndef NO_LIBELF
+>   
+>     ifeq ($(feature-libelf-zstd), 1)
+>       ifdef NO_LIBZSTD
+> -      $(error Error: libzstd is required by libelf, please do not set NO_LIBZSTD)
+> +      ifneq ($(filter -static -static-pie --static --static-pie,$(LDFLAGS)),)
+> +        $(error Error: libzstd is required by libelf, please do not set NO_LIBZSTD)
+> +      endif
+>       endif
+>     endif
+>   
+> 
+> base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
 
-[Severity: Medium]
-Can this call this_cpu_has_cap() on every context switch on unaffected
-CPUs?
-
-PMSEVFR_EL1 bits [15:13] are implementation-defined event bits.  On any
-unaffected CPU implementing at least one of them, __arm_spe_pmu_dev_probe()
-leaves that bit clear in spe_pmu->pmsevfr_res0 permanently, so this guard
-stays true even when no Cortex-A720AE is present.
-
-During per-task SPE profiling, event_sched_in() -> arm_spe_pmu_start()
-runs on every context switch, paying an out-of-line this_cpu_has_cap()
-call and MIDR_EL1/REVIDR_EL1 reads even when the event does not request
-bits [15:13].
-
-Gating the check on the event's filter bits or caching per-CPU errata
-state (as coresight-trbe.c does) would avoid this hot-path overhead.
-
-> +	pmsevfr =3D arm_spe_event_to_pmsevfr(event) & ~pmsevfr_res0;
-> +
-> +	/* Empty filter registers require their enables to be clear. */
-> +	if (!pmsevfr)
-> +		reg &=3D ~PMSFCR_EL1_FE;
-> +	if (!(arm_spe_event_to_pmsnevfr(event) & ~pmsevfr_res0))
-> +		reg &=3D ~PMSFCR_EL1_FnE;
-> +	write_sysreg_s(reg, SYS_PMSFCR_EL1);
-> +	write_sysreg_s(pmsevfr, SYS_PMSEVFR_EL1);
-> =20
->  	if (spe_pmu->features & SPE_PMU_FEAT_INV_FILT_EVT) {
->  		reg =3D arm_spe_event_to_pmsnevfr(event);
-> +		reg &=3D ~pmsevfr_res0;
->  		write_sysreg_s(reg, SYS_PMSNEVFR_EL1);
->  	}
-
-[Severity: Medium]
-Does masking pmsevfr and clearing PMSFCR_EL1_FE silently disable or relax
-the user's event filter?
-
-If the PMU is initially probed on an unaffected CPU that implements any
-bit in [15:13], arm_spe_pmu_event_init() accepts an event requesting
-event_filter =3D BIT(13).  Once an affected Cortex-A720AE comes online,
-arm_spe_pmu_cpu_startup() sets SPE_PMU_PMSEVFR_RESERVED in pmsevfr_res0.
-
-arm_spe_pmu_start() then masks pmsevfr to zero and clears PMSFCR_EL1_FE,
-silently turning the filtered event into unfiltered capture (and likewise
-relaxing multi-bit filters or clearing PMSFCR_EL1_FnE).  Because
-pmsevfr_res0 is shared PMU-wide, events on unaffected CPUs are affected.
-
-Checking whether the requested filter intersects pmsevfr_res0 and refusing
-to schedule the event via the existing PERF_HES_STOPPED / -EINVAL path in
-arm_spe_pmu_add() would avoid silently altering profiling semantics.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798094270.gi=
-t.leeonion.muyu@gmail.com?part=3D1
