@@ -1,68 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798072945;
-	b=obEYStAVMSuH9HXBXx7p7HnLnKWtWllIolOqQdMdNfPdzrtEV85gOvBhMTmsgXaaTSdd
-	 fkZ+O2Ws3WHTU0d63rITuScEQ119JtiYjOlmV5OjYJzE53hGnU9Og/YrT6MPht8GeHzYN
-	 vsIpQLSph/mnNP0eUDC513Bnn0b1Jw25IYZx49DPwMNHW6KOvgFUTWg/jtkKucmnU8xCH
-	 JT55txeLERxh/vg9BvWvEEANhGMRFHsr6R902wrz9dRCSolZe5kK7VCyosyYUUi3yWAQh
-	 Kk4Abxp5OuwG4TcnOKsacVfz2+/DMxEsNBlj7PLaW4bRXE7fbVPlMZqdNvmlITRoOQQ==
+	t=1798074199;
+	b=aCLnoGPZrF1Dv+UZ7OTjLZ+t/eFXVJLZyQIzfco99jBV9RB3MOIJuMNTsHucmhJOTKp+
+	 o0Kylk48e36aoJfzd6C/PqXiuSStIbGN+3tjHu6sqwZJEfQa/Dwk7jbx8og7x6urnyhx5
+	 El3UogilTkbDXiOuVuMAen7tcG0gJfODHYvDahxL0ScWT1DY3XnN9XDn/fnMpNXyLvGaJ
+	 AbgY4oHUXOGnF4kNHC+0pTrrv2BkVuviZd+vRlQcAVWlzwApawVnVPx3glYPNcXZuuXYz
+	 sNb9xjchjo0mTmXPoLF3Le9yH2LuAzPHSjbJtMiRZjRTmpBvdgKaF9Aurkej145wpEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798072945;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=SglnUm1ZT8ZN8Ffti0WWOxD7MKFSFNKExzmyDEoBurs=;
-	b=PALi6SMafEyy4s1GgYPeG0wIeRBqH63zyb+u2f6M8Hrlyxr3C8G2jdsfr1a8K/sM78J8
-	 tD9bqXCo3DtM5XbwUrwGxfHuHVc8m+XnWcCyK5AoDulKW2eqnoUitIWsmoYCqU5nFr6It
-	 KTlfrRfyhf6q4aqtnEQxgeblD9b/5mNrCNHa6pwQZjE5cHZen25+8fNvKrhuMvbrKPAxg
-	 pcdTgpHJfPuj16srx9A10RLtTZSClZ0xGHEY5ZEti9S5ZmGATMU8k+o5YcYQsgcJMRKF6
-	 6fmcQ24uwTlwhz7o9K9JStBVUJCIJFFGrcP+joquSkakcCdH8GJqyo/FhMyp51iuW6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798074199;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=FVM/jZJ/+oHMVGSczHAW8mexJ4T4qKpbx87yhDCZ1a8=;
+	b=KG+vbqO7f+4WDUNmIzJcrRvEm0QiLxc+oV0sPbedH4993ib011u7STj5NCKWXr0oEeo1
+	 QjymzP/MgkAKcdXvpNEX+sRyA7lou2XgFUTi2bDgHkmfI2GMNsXVMVt+bye9MxHriMNv8
+	 OKdfJHGZZOZv1qHWJCaQLujgxK0V8i7SD6nXjckjgontGOFhcxnM7uAf3udCf1UxsuUyJ
+	 ltg8AE6BRhnhoOPB9D1SMUqKcSezTdi7Ol7gi8Y8n0Pv9KjAgzoWOpc2iJJxsZW4hthO1
+	 9+AiZcmJDEtBuKv9Z8L3ih1jpVvnHTID27eIyrn+JZnMgT1d+O/Jm3WijMP66xi8JRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HgRMN6HZ;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bpHpFBJt;
+	arc=none smtp.remote-ip=209.85.167.171
+Received: from mail-oi1-f171.google.com (mail-oi1-f171.google.com [209.85.167.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B05606A31A;
-	Thu, 24 Dec 2026 00:42:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65B05606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF63606A333
+	for <linux-perf-users@vger.kernel.org>; Thu, 24 Dec 2026 01:03:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CF63606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HgRMN6HZ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bpHpFBJt
+Received: by mail-oi1-f171.google.com with SMTP id 5614622812f47-586bb7835deso1053576b6e.3
+        for <linux-perf-users@vger.kernel.org>; Wed, 23 Dec 2026 17:03:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798072945; x=1829608945;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=SglnUm1ZT8ZN8Ffti0WWOxD7MKFSFNKExzmyDEoBurs=;
-  b=HgRMN6HZFtHufkQcHwlNH/vrX5T+fZs9qWoNa2zcWoZDENrUofqdqGN8
-   4wpOZ9DGYIB8GwzZXWW6tJRsms9kIV9ptYvHcB+Tqj5XnGOzNz/Fl1qn3
-   Y+MmYUGlrradWXpluZ+8sthtcNsdaqtw1zYNICMo6d/7tg+j+dEdXOdo7
-   rPNG1wyrPfNBQg+kfF9D6n6NAV+ZUtgtSIxzeyDZpovRJQC2nY/eXUL/a
-   TWAgkHH1jXLTfVL93zKQxMMcKbox9kVi/d9DxJAJpc5kGHCVBjfvP22uJ
-   By7OvVjDmKx0FgACy3VBPbn9ARzQ/I1sPzOseal7iVRb+jNLHePOPE1Hd
-   w==;
-X-CSE-ConnectionGUID: yX16H4BWS3C9iYNMSTBQpA==
-X-CSE-MsgGUID: BzojDdYRSWy8MpP7c6+Fwg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7192014"
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7192014"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 16:42:24 -0800
-X-CSE-ConnectionGUID: 3v+gBghKSUa2JxeUHbeQGg==
-X-CSE-MsgGUID: kOYKu8YNQ7uGspW7q4aj8Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="21338508"
-Received: from unknown (HELO [10.238.2.182]) ([10.238.2.182])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 16:42:22 -0800
-Message-ID: <7389cc22-ef73-4e14-bcd2-1414f3349b1f@linux.intel.com>
-Date: Thu, 24 Dec 2026 08:42:18 +0800
+        d=gmail.com; s=20260707; t=1798074198; x=1798678998; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FVM/jZJ/+oHMVGSczHAW8mexJ4T4qKpbx87yhDCZ1a8=;
+        b=bpHpFBJtFycmpEf6ZTWJsGG8ZUacHjTCS062LjT6zgP+NeIIHcARKfZulKrUbi9ZNs
+         vrjLRMF29l8sSszRhQufOY25aacrkEeqO+proBk8VodnRQRO0/mBmVpG7af5u74P8UJj
+         /O7JMjMH0P3mYHfQSrGMddxX4wxhAIidTSJS4ElAJDGrxdBgpNjtdRNozEfLwYFNp054
+         2tR69Lbh01aVIc4g6HZIIzwKs3nHQSAc8cJWkP65n0LDmdMan7Z7RLLjiPdEMCuzG87+
+         5i774YZ5b2QlNkjQTvFiYVpq36O+3j+HZrvoY7K4syGpxTmB/1827YCoythR1SsFYEZ2
+         cATQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798074198; x=1798678998;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FVM/jZJ/+oHMVGSczHAW8mexJ4T4qKpbx87yhDCZ1a8=;
+        b=nM1irSJt+MO+fPTGEoIirToW/Jg0bC5Sm+IL/dmtHi80UrtQ4pnohTik9+bjD++XfO
+         EF+BvHBvJWZn2JDn6VAad4IPdg/N0N69LB3zI+AcfDcNM2/qA4jG1L5ZlfC1mgYo6xIM
+         CXvk4Pni4ccB0Tn28fshwm5p4QAMvEYVMtIHx5GZEPlPhEiN5WlrAfs5KfKdfiZYHftY
+         sYdeQWBtU9RGUFcvHEX15s4VIpwnIlmhcI9q1Usi2HaBhAseC3KdOvlo9+M1QH0wd5aK
+         py3ISLZJYbFYUgDFu4o64Iqd92/UK9QNBDE7znP4FifbsqlRdgF737YMVb+EdPjWYP4+
+         f7pw==
+X-Forwarded-Encrypted: i=1; AL+hErEj7DaOslEJdtUGHd6o1cgRuIyNRnWoOZ675rMRVtseps9NzSTFXyoeOIk1Dx5JwPmZtPqmuCnJzwqIgJlCWCkO@vger.kernel.org
+X-Gm-Message-State: AB4q+uEsbwA6p+HhbJmwwgjT8u/RA5w9JFnIHE8NqxARnQE3DxTEYT4X
+	x6MORv1loScMZ+3WpUpB8ggxyz6cMNR8fdv3nXipRgl2NKiuuMxGOhlA
+X-Gm-Gg: AZFdTZe4eumbLffqPX97JdWAV5fBHUwa/tia1+llncR0fPU/zadka3K0LpCyeLgZXdw
+	T8Y+jcap64y7PpJBDSBtGB8mKeGOy7dNWEQo8L5RFaBddXej+rImCVzUQXlkpYFcPKg+Hps9MQY
+	+MzUvIKz6XaqtrEwWghOSfMM/e/aYe+zdBHxifBXQ1OjAIfFw+ewifqNH58Z1QtIYCZC8oJIYa0
+	xp0/dr44JeEbfU0hU48vqOqGDSu13xsd8lqGyJNTHzvNjHz02MkPPKzD3PHdwJvAjoFOsTUwojI
+	Uq+PGFwYPTiLL/39GmercqG7bsjun6MWsXjmiWbyaPgPlmVJLO76zb3GSwI0uv7M/MgT23imi71
+	rymZClmJBggoTShH4CcOz+wiqI4E6R4ljQcvdv27rbtizIn4c6jOInV6zXa97+PkYgUKTX03XDo
+	Iu7rYdezPhearTnCkQQq/4Wt4UXbgHzu1pDVTEKXyGShrycDnI+Mb6CXNw0n7Klo2oLW6oETDFI
+	bPqamp7A579aqR7ErEdcqoeoaRpIBKSlsgefBwHBRQT1b3955uIYbG9jKQXOc4NcS3EU7YCk7Jl
+	p183EZuv2n9TKweRI6sXlxlZHpANCbtZoilcni3X4Y5FJfWDwpaBiuChgLHIt30sYZgmLc1EI1p
+	c7Ogm2FdZQXZIQ8tsyqKsz3AfERSSf5o=
+X-Received: by 2002:a05:6808:c2cc:b0:588:9171:c765 with SMTP id 5614622812f47-5899eacb070mr6055093b6e.58.1798074197986;
+        Wed, 23 Dec 2026 17:03:17 -0800 (PST)
+Received: from rain.luddy.indiana.edu (rain.luddy.indiana.edu. [129.79.247.43])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-585664aad72sm10955150b6e.8.2026.12.23.17.03.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 17:03:17 -0800 (PST)
+From: Gengda She <sgd1818520@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Swapnil Sapkal <swapnil.sapkal@amd.com>,
+	Thomas Falcon <thomas.falcon@intel.com>,
+	Kan Liang <kan.liang@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>
+Cc: Luyao Bai <bailuyao1997@gmail.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] perf header: Free CPU topology on all write_cpu_topology() errors
+Date: Wed, 23 Dec 2026 20:03:00 -0500
+Message-Id: <20261224010300.3592671-1-sgd1818520@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -72,224 +108,66 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 04/23] perf/x86/intel/uncore: Fix SKX CHA TID filter
- domain index
-To: "Chen, Zide" <zide.chen@intel.com>, Peter Zijlstra
- <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
-Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org
-References: <20261218025839.6536-1-zide.chen@intel.com>
- <20261218025839.6536-5-zide.chen@intel.com>
- <dca815ed-e03c-45d9-9ccb-fdd86ff2afcc@linux.intel.com>
- <ab23beb9-9839-40e5-ae80-de4e1eb89c41@intel.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <ab23beb9-9839-40e5-ae80-de4e1eb89c41@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+write_cpu_topology() allocates the CPU topology with cpu_topology__new()
+and frees it at the "done" label. When do_write() fails for a core_id,
+socket_id or die_id, the function returns directly and the topology is
+leaked.
 
-On 12/24/2026 7:01 AM, Chen, Zide wrote:
->
-> On 12/22/2026 6:48 PM, Mi, Dapeng wrote:
->> On 12/18/2026 10:58 AM, Zide Chen wrote:
->>> In skx_cha_hw_config(), the TID filter domain index was set to
->>> SKX_CHA_MSR_PMON_BOX_FILTER_TID (0x1ff). However, the constraint
->>> allocator __snbep_cbox_get_constraint() treats reg1->idx as a bitmask
->>> of logical filter domains (bit 0 for TID, bit 1 for LINK, bit 2 for
->>> STATE, etc.).
->>>
->>> Setting 0x1ff claims ownership of all filter domains, preventing
->>> concurrent events on the same CHA box from using other filters and
->>> forcing unnecessary event multiplexing. For example:
->>>
->>>   $ perf stat -a \
->>>     -e uncore_cha_0/event=0x35,umask=0x31,tid_en=1,filter_tid=0/ \
->>>     -e uncore_cha_0/event=0x34,umask=0x31,filter_state=1/ \
->>>     -- sleep 1
->>>
->>> Without this fix, the two events time-multiplex (~50% time each)
->>> instead of counting concurrently at 100% time.
->>>
->>> Set bit 0 (idx = 0x1) for the TID filter domain so that a TID filter
->>> event on SKX claims only the TID filter domain instead of all of them.
->>>
->>> Fixes: e324234e0aa8 ("perf/x86/intel/uncore: Fix filter_tid mask for CHA events on Skylake Server")
->>> Signed-off-by: Zide Chen <zide.chen@intel.com>
->>> ---
->>>  arch/x86/events/intel/uncore_snbep.c | 8 ++++++--
->>>  1 file changed, 6 insertions(+), 2 deletions(-)
->>>
->>> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
->>> index cd2676bb76ed..626cc4ed063d 100644
->>> --- a/arch/x86/events/intel/uncore_snbep.c
->>> +++ b/arch/x86/events/intel/uncore_snbep.c
->>> @@ -3573,9 +3573,13 @@ static int skx_cha_hw_config(struct intel_uncore_box *box, struct perf_event *ev
->>>  	struct hw_perf_event_extra *reg1 = &event->hw.extra_reg;
->>>  	struct extra_reg *er;
->>>  	int idx = 0;
->>> -	/* Any of the CHA events may be filtered by Thread/Core-ID.*/
->>> +
->>> +	/*
->>> +	 * Any of the CHA events may be filtered by Thread/Core-ID,
->>> +	 * which corresponds to filter domain bit 0.
->>> +	 */
->>>  	if (event->hw.config & SNBEP_CBO_PMON_CTL_TID_EN)
->>> -		idx = SKX_CHA_MSR_PMON_BOX_FILTER_TID;
->>> +		idx = BIT(0);
->> Are there macros for these logic filters? It's not such intuitive to
->> directly use BIT(0) here. Readers don't directly know what BIT(0) is.
-> Currently, the uncore driver hardcodes numbers for these bits. If we
-> want to get rid of these magic numbers, the following is simply one
-> third of the changes.
->
-> Arguably this makes the code more readable, but the added indentation
-> issues from xxx_EVENT_EXTRA_REG() offset some of the benefits.
->
-> At least we could leave this for the code cleanup series.
+This can happen when perf hits a file size limit or fills the file
+system. The callers skip the feature and go on with the next one.
 
-The indentation would not be a big issue. Changing it in this series or a
-later series are both fine for me.
+Jump to "done" for these three errors too.
 
-Thanks.
+A static analysis script flagged the leak. An AI assistant helped
+review the finding and draft the fix, test program and commit message.
 
+With perf built with AddressSanitizer, limiting the output file size
+forced writes in the CPU_TOPOLOGY section to fail during "perf record".
+LeakSanitizer reported a leak from cpu_topology__new() at 40 of 77
+tested offsets before the fix and at none of them after it.
 
->
-> @@ -985,13 +1025,13 @@ static u64 snbep_cbox_filter_mask(int fields)
->  {
->         u64 mask = 0;
->
-> -       if (fields & 0x1)
-> +       if (fields & SNBEP_CBO_FILTER_TID)
->                 mask |= SNBEP_CB0_MSR_PMON_BOX_FILTER_TID;
-> -       if (fields & 0x2)
-> +       if (fields & SNBEP_CBO_FILTER_NID)
->                 mask |= SNBEP_CB0_MSR_PMON_BOX_FILTER_NID;
-> -       if (fields & 0x4)
-> +       if (fields & SNBEP_CBO_FILTER_STATE)
->                 mask |= SNBEP_CB0_MSR_PMON_BOX_FILTER_STATE;
-> -       if (fields & 0x8)
-> +       if (fields & SNBEP_CBO_FILTER_OPC)
->                 mask |= SNBEP_CB0_MSR_PMON_BOX_FILTER_OPC;
->
->         return mask;
->
-> @@ -1730,15 +1780,15 @@ static u64 ivbep_cbox_filter_mask(int fields)
->  {
->         u64 mask = 0;
->
-> -       if (fields & 0x1)
-> +       if (fields & IVBEP_CBO_FILTER_TID)
->                 mask |= IVBEP_CB0_MSR_PMON_BOX_FILTER_TID;
-> -       if (fields & 0x2)
-> +       if (fields & IVBEP_CBO_FILTER_LINK)
->                 mask |= IVBEP_CB0_MSR_PMON_BOX_FILTER_LINK;
-> -       if (fields & 0x4)
-> +       if (fields & IVBEP_CBO_FILTER_STATE)
->                 mask |= IVBEP_CB0_MSR_PMON_BOX_FILTER_STATE;
-> -       if (fields & 0x8)
-> +       if (fields & IVBEP_CBO_FILTER_NID)
->                 mask |= IVBEP_CB0_MSR_PMON_BOX_FILTER_NID;
-> -       if (fields & 0x10) {
-> +       if (fields & IVBEP_CBO_FILTER_OPC) {
->                 mask |= IVBEP_CB0_MSR_PMON_BOX_FILTER_OPC;
->                 mask |= IVBEP_CB0_MSR_PMON_BOX_FILTER_NC;
->                 mask |= IVBEP_CB0_MSR_PMON_BOX_FILTER_C6;
-> @@ -2671,58 +2722,65 @@ static struct event_constraint
-> hswep_uncore_cbox_constraints[] = {
->
->  static struct extra_reg hswep_uncore_cbox_extra_regs[] = {
->         SNBEP_CBO_EVENT_EXTRA_REG(SNBEP_CBO_PMON_CTL_TID_EN,
-> -                                 SNBEP_CBO_PMON_CTL_TID_EN, 0x1),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x0334, 0xffff, 0x4),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x0534, 0xffff, 0x4),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x0934, 0xffff, 0x4),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x1134, 0xffff, 0x4),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x2134, 0xffff, 0x4),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4134, 0xffff, 0x4),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4037, 0x40ff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4028, 0x40ff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4032, 0x40ff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4029, 0x40ff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4033, 0x40ff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x402A, 0x40ff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x0135, 0xffff, 0x12),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x0335, 0xffff, 0x10),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4135, 0xffff, 0x18),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4435, 0xffff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4835, 0xffff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x5035, 0xffff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4335, 0xffff, 0x18),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4a35, 0xffff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x2335, 0xffff, 0x10),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x8335, 0xffff, 0x10),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x2135, 0xffff, 0x10),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x8135, 0xffff, 0x10),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x0136, 0xffff, 0x10),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x0336, 0xffff, 0x10),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4136, 0xffff, 0x18),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4436, 0xffff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4836, 0xffff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4336, 0xffff, 0x18),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4a36, 0xffff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x2336, 0xffff, 0x10),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x8336, 0xffff, 0x10),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x2136, 0xffff, 0x10),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x8136, 0xffff, 0x10),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x5036, 0xffff, 0x8),
-> +                                 SNBEP_CBO_PMON_CTL_TID_EN,
-> +                                 HSWEP_CBO_FILTER_TID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x0334, 0xffff, HSWEP_CBO_FILTER_STATE),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x0534, 0xffff, HSWEP_CBO_FILTER_STATE),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x0934, 0xffff, HSWEP_CBO_FILTER_STATE),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x1134, 0xffff, HSWEP_CBO_FILTER_STATE),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x2134, 0xffff, HSWEP_CBO_FILTER_STATE),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4134, 0xffff, HSWEP_CBO_FILTER_STATE),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4037, 0x40ff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4028, 0x40ff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4032, 0x40ff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4029, 0x40ff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4033, 0x40ff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x402A, 0x40ff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x0135, 0xffff,
-> +                                 HSWEP_CBO_FILTER_OPC |
-> HSWEP_CBO_FILTER_LINK),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x0335, 0xffff, HSWEP_CBO_FILTER_OPC),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4135, 0xffff,
-> +                                 HSWEP_CBO_FILTER_OPC |
-> HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4435, 0xffff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4835, 0xffff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x5035, 0xffff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4335, 0xffff,
-> +                                 HSWEP_CBO_FILTER_OPC |
-> HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4a35, 0xffff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x2335, 0xffff, HSWEP_CBO_FILTER_OPC),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x8335, 0xffff, HSWEP_CBO_FILTER_OPC),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x2135, 0xffff, HSWEP_CBO_FILTER_OPC),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x8135, 0xffff, HSWEP_CBO_FILTER_OPC),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x0136, 0xffff, HSWEP_CBO_FILTER_OPC),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x0336, 0xffff, HSWEP_CBO_FILTER_OPC),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4136, 0xffff,
-> +                                 HSWEP_CBO_FILTER_OPC |
-> HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4436, 0xffff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4836, 0xffff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4336, 0xffff,
-> +                                 HSWEP_CBO_FILTER_OPC |
-> HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4a36, 0xffff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x2336, 0xffff, HSWEP_CBO_FILTER_OPC),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x8336, 0xffff, HSWEP_CBO_FILTER_OPC),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x2136, 0xffff, HSWEP_CBO_FILTER_OPC),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x8136, 0xffff, HSWEP_CBO_FILTER_OPC),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x5036, 0xffff, HSWEP_CBO_FILTER_NID),
->         EVENT_EXTRA_END
->  };
+Fixes: 2bb00d2f9519 ("perf tools: Store the cpu socket and core ids in the perf.data header")
+Fixes: acae8b36cded ("perf header: Add die information in CPU topology")
+Signed-off-by: Gengda She <sgd1818520@gmail.com>
+---
+ tools/perf/util/header.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+The file size limit test covered regular files only. A separate issue
+remains in the core_cpus_list loop, where perf_env__read_cpu_topology_map()
+overwrites the error after a failed string write.
+
+diff --git a/tools/perf/util/header.c b/tools/perf/util/header.c
+index 9eec6deee190..4574519148a0 100644
+--- a/tools/perf/util/header.c
++++ b/tools/perf/util/header.c
+@@ -732,11 +732,11 @@ static int write_cpu_topology(struct feat_fd *ff,
+ 		ret = do_write(ff, &env->cpu[j].core_id,
+ 			       sizeof(env->cpu[j].core_id));
+ 		if (ret < 0)
+-			return ret;
++			goto done;
+ 		ret = do_write(ff, &env->cpu[j].socket_id,
+ 			       sizeof(env->cpu[j].socket_id));
+ 		if (ret < 0)
+-			return ret;
++			goto done;
+ 	}
+ 
+ 	if (!tp->die_cpus_lists)
+@@ -756,7 +756,7 @@ static int write_cpu_topology(struct feat_fd *ff,
+ 		ret = do_write(ff, &env->cpu[j].die_id,
+ 			       sizeof(env->cpu[j].die_id));
+ 		if (ret < 0)
+-			return ret;
++			goto done;
+ 	}
+ 
+ done:
+
+base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
+-- 
+2.43.0
+
