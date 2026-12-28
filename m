@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798499433;
-	b=oeRGA4402a3GUkUbpSFtxQb+ynuxpw8kehEUuBBQq/EDoLbICm4a31ZSdkDzqJTrj6ef
-	 a8YeZFTbD3eoIlCX5gEjbxzRmUFGVSB/8XMruJOasxl+BCUQmM0OPdme4ztGVkp5+42D3
-	 24fRKE/+kyeZbtiCrS0eW0IHZw7TQbTJzUTy9ARFowS+QVuM9IY6nBgSv9DiZBizTe6oe
-	 TUYIiQrBAIpVu5xgP6Fl97hMMWx1JiATNOF8QCJ3WatISGbOcedjFZU8DjUtWd4lO4U9m
-	 6xLPm0rkZuExuXeQX8tKFplMLm+oCydmLB7zyk0fUw7VmxB+ugn4mM9T0rtiUD/d/Ew==
+	t=1798499570;
+	b=uw4vDl7FVebPYpKwdtbMYGtSO+IY9/7BtnDPTQZ6DI/K901XytRvlyaCzMhP2d6bqQVx
+	 8czHYBRagVKQBMxkJ/uSvr6/iQiccxIQ5auJw+CkvDIl0hg8vYmf/Lf6DJ8t6C1WVcJ2h
+	 9zDcZ8xOwvSW99/nMbXqpUtY7XwHOxf3mZt+V2cF2GwWJz1nzqOIGPsfHmUxq8spAPIgs
+	 AZ8X4bJ4xav44ug8HR3ooNsPbtO8Xr6Vh1GBGqbZOiKSPTm/CJGHsIYpEf7NAyfw/HsB7
+	 kNSzJpL4NBDb4HrzLpL1F21M1EuraVKti4gyQU3kotEA3nv7Wg8je+WQgwQSurWLucA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798499433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798499570;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=+osTK1svjYRmdKXR/yxiDmm2NRdZ94j003PkFuZ2Q6A=;
-	b=aZfnCvzYAQDFfV8qpAfVQGGEwZH5Je112NN92FCrNGUBb5o/Rkeq/T029f3vvFL1O63R
-	 TjkScQEu3KiDFFYPZO5OMKBdr4d40HSZrg+yGw2lHjImVYt0jYzD1G8Yh6BBJ8ipAJ92r
-	 YxX0QuAtzrC/68YaQFRmoMkDtz5c2kdaCuhTD5yvnk6ycbl1W7Qa70RtKYMjOPxvfieh8
-	 kQTq1ArwprL1N6vuAnk3UwPxsfZctoboQ0RSThIDLmcZSNkIslUzfMbtv1m0C3lYOF3aD
-	 7NNhzhv5wexmn/DRU5IlbhK4XCEwXWAka1FE6HQTs19YIeQgB/wc0z79r1SvhPu8u/g==
+	bh=rRdNeJ4wUzHKg3mBzoOpptZ/AI67agqtAJksNVXPmjI=;
+	b=UE1SpiHuvEwsoR/+h1e1iuBv+BW0RWOVM9EZmX5LeYJHQyqioHAfhwrxD7mKY2yVoKah
+	 6GKbMdqByEbPP4HY1ew1mSUlrTZonmonKpMfUzzKHMtZW440T2J1eH6+p1IkeZWNBsbDF
+	 2mEihINDA7aWWQmVpGNNOQdak8hArUyyNcfvRi6I4Qzwy4kk57RmgDbBwtqgAC/2rvzTy
+	 8aQZiipzj0zrtAB1je9aq461XxUB9l/33zTC9SP2qOvBmIE4oAyHCPjhHYaOXr5OjFy9X
+	 l+XbZGTPGmHNEtYrWwlWHXFDM3ubFaM76bIDgNVgaEcApFu6YMkXsJKKV/H/LOfAceA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2aECm57;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NY1gaZSv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B365606A31F;
-	Mon, 28 Dec 2026 23:10:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8768A606A68A;
+	Mon, 28 Dec 2026 23:12:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2aECm57
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F9AE1F000D9;
-	Mon, 28 Dec 2026 23:10:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NY1gaZSv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC7121F000D9;
+	Mon, 28 Dec 2026 23:12:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798499433;
-	bh=+osTK1svjYRmdKXR/yxiDmm2NRdZ94j003PkFuZ2Q6A=;
+	s=k20260515; t=1798499570;
+	bh=rRdNeJ4wUzHKg3mBzoOpptZ/AI67agqtAJksNVXPmjI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=W2aECm57aykLW5OgCt58WnIzxCBFz2FDucWHKZI8W5NS+Bp1mUSml6RBnvqkC6bMG
-	 rFsunRcCeeI47qQfwFDw88NC+7a56eNvLghjLwRjMZ3f2WPJOe1af3AZbW19Lk0Lqg
-	 9xjoTopaEykBxuvJAv3bqICjEYRY9ePookOBysoOnGQBDGiV0p7swFQkMz0gu+VlpJ
-	 5Ty4Bs5hLWUbkaPOWUaLxWZfBFPr4RKdpuf8WQ69a+CLJex4aIXLnZR3gl4CuVtGYG
-	 Eu6rUcZIAo8x7RhB7NA/I0X9TltiwSqTbwz8Q8mGeY35kDJMvLL1bP2IdkQe7QydYV
-	 2r0JzgprOp9MQ==
-Message-ID: <sashiko-outbox-290981@kernel.org>
+	b=NY1gaZSvdEm0tGF5qq9/s4SBvP65AyI9EwhjBFZEaDzYBdlg2Nvp1JIIKVDxWHw4j
+	 OJVph2unUZXK9vKtFWBpjNAfbDzWRiZPd3kZo8uEndY9Pa6JXVqDVAihotqDrFGS6k
+	 gCQjoEai26GenuYNQLsGy2aiCeXKbJdj0UnTWkUCUiwHJBh5SqTWNYpZYBu6hJsQSv
+	 4EVBPDEJWPKfOyVJCGCETqGAKQHNfO2su/Mn29ENMKrMiCptqRyR47Y0OmvwE2dqkd
+	 SbpZ418vpTI9ZRQxJEXCHzqc7nHOYSH60tJb7jMFOmjRo4amUxCykbFb4ZvEG6pUuP
+	 atIsvIPcihaxg==
+Message-ID: <sashiko-outbox-290983@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/7] watchdog: add WDOG_STOP_ON_PANIC support and
- wire up sbsa_gwdt
+Subject: Re: [PATCH v3 2/7] arm64: paravirt: implement
+ kvm_check_and_clear_guest_paused() via PV_TIME_ST
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hongyu Xie" <xiehongyu1@kylinos.cn>
 Cc: linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev, virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org, "Oliver
  Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>, "Michael S.
  Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261228225512.92926-4-xiehongyu1@kylinos.cn>
+In-Reply-To: <20261228225512.92926-3-xiehongyu1@kylinos.cn>
 References: <20261228225512.92926-1-xiehongyu1@kylinos.cn>
- <20261228225512.92926-4-xiehongyu1@kylinos.cn>
+ <20261228225512.92926-3-xiehongyu1@kylinos.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -63,82 +63,166 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 23:10:32 +0000
+Date: Mon, 28 Dec 2026 23:12:49 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] watchdog: watchdog_handle_panic_device() races with
-  watchdog_start()
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] arm64: paravirt: per-vCPU steal bursts reset global RCU stall
+  detection
+- [Medium] arm64: paravirt: stale baselines break pause detection on
+  unpolled CPUs
+- [Medium] arm64: paravirt: thresh_ns equals sample_period, missing
+  pauses on jitter
+- [Medium] arm64: paravirt: local PV_TIME_ST check misses remote starved
+  SMP vCPUs
+- [Low] arm64: paravirt: thresh_ns can exceed rcu_cpu_stall_timeout in
+  RCU check
 --
 
-commit 4a3761965e04472bc7e9a4f7e6b776b94e1f3acd
+commit d8c0afeb76a194cacb295a7588e7b643ef3a595a
 Author: Hongyu Xie <xiehongyu1@kylinos.cn>
 
-watchdog: add WDOG_STOP_ON_PANIC support and wire up sbsa_gwdt
+arm64: paravirt: implement kvm_check_and_clear_guest_paused() via PV_TIME_ST
 
-This commit adds WDOG_STOP_ON_PANIC and WDOG_ATOMIC_PANIC_STOP flags with a
-high-priority panic notifier in watchdog_core to stop opted-in atomic-safe
-watchdogs on panic, and wires up the sbsa_gwdt driver.
+This commit adds standalone arm64 kvm_para.h headers and implements
+kvm_check_and_clear_guest_paused() using SMCCC PV_TIME_ST stolen-time
+deltas and per-CPU baseline tracking.
 
-> diff --git a/drivers/watchdog/watchdog_core.c b/drivers/watchdog/watchdog=
-_core.c
-> index 2948fe52e0936..e9ead5922a449 100644
-> --- a/drivers/watchdog/watchdog_core.c
-> +++ b/drivers/watchdog/watchdog_core.c
+> diff --git a/arch/arm64/kernel/paravirt.c b/arch/arm64/kernel/paravirt.c
+> index ef77fcab7f61a..0548ec961ff93 100644
+> --- a/arch/arm64/kernel/paravirt.c
+> +++ b/arch/arm64/kernel/paravirt.c
 
 [ ... ]
 
-> +VISIBLE_IF_KUNIT int watchdog_handle_panic_device(struct watchdog_device=
- *wdd)
+> @@ -165,3 +198,122 @@ int __init pv_time_init(void)
+> =20
+>  	return 0;
+>  }
+> +
+> +VISIBLE_IF_KUNIT u64 arm64_pv_steal_thresh_ns(unsigned int thresh_sec)
 > +{
-> +	if ((watchdog_hw_running(wdd) || watchdog_active(wdd)) &&
-> +	    wdd->ops && wdd->ops->stop) {
-> +		int ret;
-> +
-> +		clear_bit(WDOG_HW_RUNNING, &wdd->status);
-> +		ret =3D wdd->ops->stop(wdd);
-> +		if (ret < 0)
-> +			set_bit(WDOG_HW_RUNNING, &wdd->status);
-> +		else
-> +			clear_bit(WDOG_ACTIVE, &wdd->status);
-> +		return ret;
-> +	}
-> +
-> +	return 0;
+> +	/*
+> +	 * Match one watchdog sample_period (2 * watchdog_thresh / 5, 4s at
+> +	 * default 10s) with a 1s floor so any host pause lasting at least
+> +	 * one watchdog hrtimer period is caught within a single interval.
+> +	 */
+> +	return max_t(u64, (u64)thresh_sec * NSEC_PER_SEC * 2 / 5, NSEC_PER_SEC);
 > +}
 
 [Severity: Medium]
-Can watchdog_handle_panic_device() miss a running watchdog that is being
-cold-started in watchdog_start()?
+Does setting thresh_ns identically equal to the watchdog sample_period miss
+host pauses when normal hrtimer jitter pushes dt_run past thresh_ns?
 
-In drivers/watchdog/watchdog_dev.c, watchdog_start() runs in preemptible,
-IRQ-enabled context and calls wdd->ops->start(wdd) and trace_watchdog_start=
+watchdog_timer_fn() rearms its hrtimer via hrtimer_forward_now() with
+sample_period =3D 2 * watchdog_thresh / 5 (4s at default watchdog_thresh=3D=
+10).
+Any normal timer delivery latency or brief IRQ-disabled window crossing the
+4s mark yields dt_run >=3D thresh_ns, which fails the dt_run < thresh_ns bu=
+rst
+check in arm64_pv_steal_check_pause().  Control then falls through to
+dt_steal > dt_mono - dt_mono / 4 (equivalent to dt_steal > 3 * dt_run), so
+continuous host pauses between 4s and 12s are discarded and can still trigg=
+er
+false-positive stall warnings.
+
+[ ... ]
+
+> +	if (dt_steal >=3D thresh_ns && dt_run < thresh_ns) {
+> +		*accum_ns =3D 0;
+> +		return true;
+> +	}
+> +
+> +	if (dt_steal > dt_mono - dt_mono / 4) {
+
+[Severity: Medium]
+Will stale baselines break pause detection on CPUs that watchdog_timer_fn()
+does not poll?
+
+pv_last_steal_ns and pv_last_mono_ns are initialized in
+stolen_time_cpu_online() and only updated inside
+kvm_check_and_clear_guest_paused().  On nohz_full CPUs (excluded from
+watchdog_cpumask by lockup_detector_init()) or when the softlockup detector
+is disabled, a CPU that runs normally for uptime U before a host pause P se=
+es
+dt_run =3D U and dt_steal =3D P.  Once U >=3D thresh_ns and U >=3D P / 3, b=
+oth checks
+return false, so check_cpu_stall() and wq_watchdog_timer_fn() still emit
+false-positive warnings.
+
+[ ... ]
+
+> +#ifdef CONFIG_LOCKUP_DETECTOR
+> +	{
+> +		int wthresh =3D READ_ONCE(watchdog_thresh);
+> +
+> +		if (wthresh > 0)
+> +			thresh_sec =3D wthresh;
+> +	}
+> +#endif
+> +	thresh_ns =3D arm64_pv_steal_thresh_ns(thresh_sec);
+
+[Severity: Low]
+Can thresh_ns exceed rcu_cpu_stall_timeout and cause check_cpu_stall() to
+miss a 100% host freeze?
+
+Because thresh_ns is computed solely from watchdog_thresh, setting
+watchdog_thresh to 60 via sysctl produces a 24s thresh_ns against the
+default 21s rcu_cpu_stall_timeout (and rcu_cpu_stall_timeout can also be
+lowered to 3s below the default 4s thresh_ns).  A host freeze lasting betwe=
+en
+rcu_cpu_stall_timeout and thresh_ns then returns false and triggers a
+false-positive RCU stall warning.
+
+[ ... ]
+
+> +	cpu =3D smp_processor_id();
+> +	now_mono =3D ktime_get_mono_fast_ns();
+> +	now_steal =3D paravirt_steal_clock(cpu);
+> +	paused =3D arm64_pv_steal_check_pause(now_steal, now_mono,
+> +					    this_cpu_ptr(&pv_last_steal_ns),
+> +					    this_cpu_ptr(&pv_last_mono_ns),
+> +					    this_cpu_ptr(&pv_pause_accum_ns),
+> +					    this_cpu_ptr(&pv_steal_inited),
+> +					    thresh_ns);
+
+[Severity: Medium]
+Does checking only the local CPU's steal clock miss remotely starved vCPUs
+on SMP guests?
+
+PV_TIME_ST tracks per-vCPU run_delay independently, so one vCPU can be
+starved while others keep running.  wq_watchdog_timer_fn() runs on a single
+timer CPU, iterates all bound per-CPU pools, and checks
+per_cpu(wq_watchdog_touched_cpu, pool->cpu), which a local
+wq_watchdog_touch(cpu) does not update for remote CPUs.  Similarly,
+check_cpu_stall() on the !self_detected path checks only the reporting CPU's
+own steal clock before calling print_other_cpu_stall(), leaving
+false-positive warnings for remotely starved vCPUs.
+
+[ ... ]
+
+> +	if (paused) {
+> +		touch_softlockup_watchdog_sync();
+> +		wq_watchdog_touch(cpu);
+> +		touch_nmi_watchdog();
+> +		rcu_cpu_stall_reset();
+> +	}
+
+[Severity: Medium]
+Can calling rcu_cpu_stall_reset() on a local per-vCPU steal burst suppress
+genuine RCU stall detection on other vCPUs?
+
+Every online CPU in watchdog_cpumask polls kvm_check_and_clear_guest_paused=
 ()
-before setting WDOG_ACTIVE and WDOG_HW_RUNNING.  Because
-watchdog_handle_panic_device() runs in atomic panic context without
-wd_data->lock, a panic in that window sees both status bits clear and skips
-wdd->ops->stop():
-
-CPU0                              CPU1
-watchdog_start()
-  wdd->ops->start(wdd)
-  /* hardware watchdog armed */
-  trace_watchdog_start(wdd, 0)
-                                  panic()
-                                    panic_other_cpus_shutdown()
-                                    /* halts CPU0 */
-                                    watchdog_handle_panic_device()
-                                      watchdog_hw_running() =3D=3D false
-                                      watchdog_active() =3D=3D false
-                                      return 0;  <-- still running
-
-This leaves the armed hardware watchdog running during panic, allowing it to
-reset the machine before console output, pstore flushing, or kdump complete=
-s.
-Setting WDOG_HW_RUNNING before wdd->ops->start() (and clearing it on error),
-or calling wdd->ops->stop() unconditionally on panic, would close the windo=
-w.
+every 4s, and PV_TIME_ST reflects only that vCPU's run_delay rather than a
+VM-wide stop.  rcu_cpu_stall_reset() sets rcu_state.nr_fqs_jiffies_stall =
+=3D 3
+and rcu_state.jiffies_stall =3D ULONG_MAX globally, after which rcu_gp_fqs()
+re-arms a fresh stall timeout across the entire VM.  A single noisy vCPU
+hitting a 4s steal burst at least once per rcu_cpu_stall_timeout (21s
+default) can delay or suppress a genuine RCU stall on an unstarved vCPU
+indefinitely.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228225512.9292=
-6-1-xiehongyu1@kylinos.cn?part=3D3
+6-1-xiehongyu1@kylinos.cn?part=3D2
