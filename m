@@ -1,56 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798430592;
-	b=yjlF9168mcAOlNxV3W5M9qMY9T0egvcfuIrcqTPc+J1FkB00bjSJfhe5zRfPs0RCzS85
-	 eh5eNWOvviFz2iOJ1nnoFSkhCoS7DyjPamwEHe7h+ymnFsqOdaxzXRFvEJRm4QHmakkpm
-	 NuinFiZylFK1n00wgzD4Kf0zMlmslrzo3krmw4MvNmUcv6r9YnKcPJ/dB0NxqZRcfvo1v
-	 lhfzF8jSDx/YElVDbteFJvVG4ihx34bzLpDefJM4POFcZAmSTc+KXA3lEZ8q1WLB/fYO9
-	 2oSsR+GNs5xAqRRls3NFUwsI+3Nkkn7Etauh/i0njDv+cbvxyfV1ESDiioccDlFHAjw==
+	t=1798437417;
+	b=NIUfX3iv7q6jDJvZ28Wc9wGvzS/YWha1ENfrROXduweUIW5XY1+TX1GGunbCyGI5SQGS
+	 zI6gRUetuMW38xsvcXYQA0vOPShGqkFSNyyq2QfaTKfWRjWA9CVsvxx4WdLFSC9ObTVk4
+	 StNqOY7KvmxeXGcElhBsa0r6kqewuql2GnFR68alEJbgfMNZF8VfRvWsrTnLhBjVbRX4s
+	 cop59REGxUE8QGUE1mrXL1DHXzjV4n2d1x6TxKWSoQxgqDQeub1Qu5Mb3ZcgHIRqPpVGf
+	 rosJLewAJk0qG8XFuy2j29aTHHLfmS3LJn6YXQJ5bQODUGrzZAQS/HiOfeH+U2xw92g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798430592;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=0GUdlqRDXTaSHDasfI1lELCzWiEZgsZYCXlMhAnrkM4=;
-	b=DFzb2foOU85fWxD8qqtoeZ4Ca7A6XriV+Fvj5Ga4U8LYFOmVTbSwLKDJDyZFObS4phEz
-	 EWlVMwFyqF2/di9jW4WW/lKY5j57uI8t9FQUBtAF3e9bIgFB04bW4dVcsjSkryFQometw
-	 pKVqKwgfBxp8YssFrxehBpGPxWYrDCoEgZqTnDiiuu4/guxYkxmat1cOeHTL609HTfWYs
-	 7mAfRYpaBXTGhY2gkxXcIdZ97FjNjV/w59S3MLUbeOOXbBXwNfKzaEesXc/7ON37TheIe
-	 mEhepOev4YR23/fHiepKBacT3j/cR2A9tvfQGw2tKR9KNjIZz6CnH1ey0DQ60zdeEHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798437417;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=2WCjlRwKBktbkuUpf4W4o/c5c2H0brmaiL76kQOcbl4=;
+	b=fGdFNaQi3vj2AyXEhPVWjPxCH2T/N2qeR1gEf4HRbCQih5VQ2ABfnbodHQ8aWCm7OTZr
+	 ygB3YNjHmg9TZY3zk8K6DmyeZheam7hq123W2Xa7RDl5H0FDaQxujLTKo+coIeZAuIWJB
+	 6MRQVfpzxMrWTaOvL5EQxIyOAVQlE943S/xUTMK+Z942HSitfFfT0xt6u7zONwHWbfliI
+	 AbF4lk87Ly3b5bmyucW0xMb8SlqtUguJtRhYV0iSp6dPRQCeneKJSju0nueM2+V9TkaKJ
+	 7C0v2F2mkAs8MSyIBPwUJCagbn5K8Xgd6hnTkJC1MhLuzFTJiptX0nSWQj5VMBi9MYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WmoYEONv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EF2F606A31F
-	for <linux-perf-users@vger.kernel.org>; Mon, 28 Dec 2026 04:03:11 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WmoYEONv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41DD71F000D9;
-	Mon, 28 Dec 2026 04:03:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798430591;
-	bh=0GUdlqRDXTaSHDasfI1lELCzWiEZgsZYCXlMhAnrkM4=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=WmoYEONv4xMuYnXLOAYfzUGihgtOwo9+l8oi6r3gICWXxolFBPs+4VyztHNG4bC3c
-	 P2boy7UYULLlyjHen0ehvs8TX4bPhN4ABrH/Cb7nJmoPgjtKxkYNzOH8uRi50QWaJ+
-	 6t1+3trEUXlthRmqK1ilR0IEkMU/FCd+Vbmi1km9/phe3agXJk0nbjCE7xk11F1iBc
-	 6Wbq4AD7PnnKj4Upk/ppINuRc1Iltxz0varBLH8ijoH/FGJ4KuPKLkdqmf0ICnV/6Z
-	 xyVwtOEZ3uH90SCaYdbxJ2OM5lNMS/zPnRbC+OP12u++2plfDkp3ILehIepEGLuFTK
-	 q0QRJCC5TT/8w==
-Message-ID: <sashiko-outbox-289964@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v19 1/2] drivers/perf: riscv-iommu: add risc-v iommu pmu
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zong Li" <zong.li@sifive.com>, linux-perf-users@vger.kernel.org
-In-Reply-To: <20261228034100.3734698-2-zong.li@sifive.com>
-References: <20261228034100.3734698-1-zong.li@sifive.com>
- <20261228034100.3734698-2-zong.li@sifive.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5D42606A683
+	for <linux-perf-users@vger.kernel.org>; Mon, 28 Dec 2026 05:56:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5D42606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f71743cfafso29008095ad.1
+        for <linux-perf-users@vger.kernel.org>; Sun, 27 Dec 2026 21:56:56 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798437416; x=1799042216;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2WCjlRwKBktbkuUpf4W4o/c5c2H0brmaiL76kQOcbl4=;
+        b=KvXKWqd7XDUg0uL/MaXLGbfwlTFFEUu5S+Q40KBSIRuYAbxX7pIFFJytXd8VRM5bBe
+         sgOywIZui+SPYsUrCxwmTAlOqw4XoIbsCKlPchA2diCBmAZ33967o5S4AL6AiXTiQMHc
+         I52kwVp5mgpDMCt8iQDFoy+YgHt887nWOd8bSYwiPyDW4aCvP9IOTRqaaA707sjcUg+l
+         JZ+4w22XA/tR3Ur2HL9qnNLDAtsUlO/dYBR5KERb0+dGAaYgNX0QL+Km/X7SA55OXy2o
+         rfD4DhtTwG+TSarcqN13aI6KsJ2BpujnxkvyccTxrDUXZtHo6Hi4O98g8+f3GKj/UITh
+         DwOw==
+X-Forwarded-Encrypted: i=1; AL+hErHMlvJqrJ1VqB3JahkFQPQRLugzCm5gBkQY5go2ZFkJQ7W5NSQPNWnpWtClrZ/4uLGccX/AvQOgMHR9VfKlfM/T@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9FgXgUXrCWWZVbTiY51zfpkvBTkyyoREJmMwgbGAtuuBDDeCt
+	CvZUdhT9/lrAdEZ1or3Uy7i9dZTfRk4NlEZBHh/+tsVyirdOtCYPz/Rl
+X-Gm-Gg: AZFdTZd2BStj/1S0Jh3FCwaE7u9s9SxTjYr5HhDIXUy1GlmmTOAfvcxzFnfPGgmc4px
+	2VEIxX+eFvsoHOtFEwB6W/OufI+dathpTr7CIww+HpBNd2B+oZEr2Mgm3B7KyFfkkrGpKZFyg1d
+	IFrx7lz4LFNPJCFewvEvO9AO29dylfJIPlbfNpyP98AWhKaHUhAnlajUbYROmk+yRyVAzOSGPhA
+	xxcMdmdT0NMmO5Cy+44l2m4O0Vr14rgqN+TsQNpftzeH7/VB0FlfKWKoes1M4BN7WKIqHrMef6m
+	xfhpwN/nI9M/6B95m80jQZcva3/+ukcNBtW+4RvO+u3MYol3AD8zwdozWwvp2x+e1I+qftrhz28
+	Q47/wbi6HaeW/orPUvm3WSde7to6krf5eLOJ2MzgOHDg914OzCDaN97KDZVk9fcGKjY5MM7ySE9
+	47hS91xiO6RTMd8UZQrp5KdTZg/NlawsK/FE2sCgT9d4E4MT8AwrVvhpZfNQx7VPzK6ZJVTHhc1
+	Wh3AApVXgGN/PUKo4tKTbtYjIflH0dFwCv8XH26TfoIBiuSbgpLfMNrYrF/8sfDaDoAC0eswV7L
+	bgqqRQuydSb04b3RXr6+D5uz9dInx8H0aPEQzaaVIC4v9wRwjmv7m88/+EBk7BgSG5TirNA5lto
+	O
+X-Received: by 2002:a17:90b:588d:b0:3bb:9176:cfbd with SMTP id 98e67ed59e1d1-3bbbb5bf91emr15341580a91.30.1798437415960;
+        Sun, 27 Dec 2026 21:56:55 -0800 (PST)
+Received: from localhost.localdomain ([134.195.101.30])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc0099250bsm22276555a91.2.2026.12.27.21.56.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 21:56:55 -0800 (PST)
+From: Hongyu Xie <xiehongyu1@kylinos.cn>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Kees Cook <kees@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Juergen Gross <jgross@suse.com>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-watchdog@vger.kernel.org,
+	kvmarm@lists.linux.dev,
+	virtualization@lists.linux.dev,
+	linux-perf-users@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hongyu Xie <xiehongyu1@kylinos.cn>
+Subject: [PATCH 0/7] arm64/watchdog: close hardlockup detection and debuggability blind spots
+Date: Mon, 28 Dec 2026 13:56:39 +0800
+Message-Id: <20261228055646.13626-1-xiehongyu1@kylinos.cn>
+X-Mailer: git-send-email 2.32.0
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,161 +108,117 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 04:03:10 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] perf/riscv-iommu: TOCTOU race between event_init() and
-  offline_cpu()
-- [Medium] perf/riscv-iommu: shutdown leaves events active without
-  HOTPLUG_CPU/KEXEC
-- [Low] perf/riscv-iommu: commit message contradicts devres unbind
-  cleanup
-- [Low] perf/riscv-iommu: missing PERF_SAMPLE_BRANCH_STACK check in
-  event_init()
---
+On arm64 servers running Linux mainline (v7.4-20045-ga79543c10b20, commit
+a79543c10b20) with the Buddy hardlockup detector, SDEI cross-CPU NMI
+service (drivers/firmware/arm/sdei_nmi.c), and SBSA GWDT resume WOR
+restoration (commit 2c79eb9cc6b6 ("watchdog: sbsa_gwdt: restore WOR on
+resume")), several structural blind spots and lifecycle gaps remain:
 
-commit 79a78c1f2764eb90374f0825891ecd5854036484
-Author: Zong Li <zong.li@sifive.com>
+  - Touch livelocks: IRQ-disabled loops calling touch_nmi_watchdog()
+    can blind the hardlockup detector indefinitely.
+  - Virtualized guests: arm64 lacks kvm_check_and_clear_guest_paused()
+    and can emit false-positive lockups after host pause/steal bursts.
+  - Panic/kdump window: hardware watchdogs such as sbsa_gwdt lack
+    WDOG_STOP_ON_PANIC to avoid resetting the machine mid-kdump after
+    a kernel panic.
+  - CPU hotplug stalls: wait_for_ap_thread() waits indefinitely without
+    reporting the stuck cpuhp step name or dumping the wedged AP stack.
+  - PMU counter contention: pinned userspace cycle events can steal
+    PMCCNTR_EL0 when CONFIG_HARDLOCKUP_DETECTOR_PERF is enabled.
+  - Idle / nohz_full blind spots: remote hardlockup reports omit target
+    idle/tick context to flag illegal WFI hangs, and isolated nohz_full
+    cores lack a zero-jitter external heartbeat watchdog.
 
-drivers/perf: riscv-iommu: add risc-v iommu pmu driver
+This 7-patch series closes each gap without touching steady-state hot
+paths, updates sysctl/kernel-parameter documentation, and adds 12
+per-patch KUnit unit/white-box tests plus deterministic LKDTM
+fault-injection triggers.
 
-This commit adds an auxiliary perf PMU driver for the RISC-V IOMMU hardware
-performance monitor and moves the private PMU register definitions out of
-iommu-bits.h into drivers/perf/riscv_iommu_pmu.c.
+Architecture compatibility:
+  - Baseline: complies with the arm64 single-image model and runs on
+    ARMv8.0-A and later without compile-time architecture version gates.
+  - FEAT_PMUv3p5 (ARMv8.5+): arm_pmuv3 probes 64-bit counter support at
+    runtime via armv8pmu_has_long_event(). On pre-ARMv8.5 PMUs, standard
+    CPU_CYCLES events fall back to 32-bit GP counters while 64-bit
+    direct user-access cycle events return -EOPNOTSUPP/-EAGAIN rather
+    than truncating; arm_pmuv3.reserve_cycle_for_watchdog=0 restores the
+    legacy PMCCNTR_EL0 allocation policy if needed.
+  - PV_TIME_ST / firmware / GIC: kvm_check_and_clear_guest_paused()
+    short-circuits via static_branch_unlikely(&paravirt_steal_enabled)
+    on bare metal or hypervisors without SMCCC PV_TIME_ST. GICv3
+    Pseudo-NMI, EL3 SDEI v1.0, and SBSA GWDT are probed/enabled on
+    demand and do not block platforms lacking them.
 
-Link: https://lore.kernel.org/linux-riscv/20260618143634.7f3dd6c5@pumpkin/
+Testing:
+  - Platform & configs: qemu-system-aarch64 8.2.2 (virt with EL3 SDEI
+    v1.0 / PV_TIME_ST and sbsa-ref with SBSA GWDT) across Buddy+SDEI,
+    Perf+GICv3 Pseudo-NMI, nmi_watchdog=0, and nohz_full=2-3.
+  - KUnit: watchdog-hardlockup-debug 12/12 passed.
+  - Fault injection (LKDTM + QMP):
+      * touch_nmi_watchdog() livelock caught at budget=2 (0 alerts at
+        budget=0 legacy control).
+      * PV_TIME_ST + QMP stop/cont VM pause suppressed false lockups.
+      * sbsa_gwdt WDOG_STOP_ON_PANIC prevented hardware reset during
+        panic (wdt=10s < panic=15s) and preserved ramoops across reboot.
+      * cpuhp AP stall reported the exact step name at 3s with an SDEI
+        backtrace and completed cleanly once unblocked.
+      * arm_pmuv3 PMCCNTR_EL0 reservation kept 4 concurrent userspace
+        pinned cycle events working via GP counter fallback.
+      * Illegal WFI, PSTATE.I=1, and nohz_full heartbeat stalls were
+        detected with accurate SDEI cross-CPU backtraces.
+  - Sanity performance check: 5 interleaved A/B QEMU TCG runs (base vs
+    patched) across getpid, clock_gettime, pipe context switch, 4-vCPU
+    compute, perf_event_open(CPU_CYCLES), and CPU hotplug completed
+    with 0 errors and no measurable regression; all added logic sits on
+    0.25-1 Hz slow paths or behind static branches. In-kernel
+    microbenchmark medians (debugfs watchdog_bench): touch_budget_allow
+    123.94 ns/call, kvm_guest_paused 3882.08 ns/call, nohz_hb_kick
+    183.64 ns/call, nohz_hb_check_one 111.41 ns/call.
+  - Static checks: scripts/checkpatch.pl --strict passed with 0 errors,
+    0 warnings, and 0 checks (except the 2 expected FILE_PATH_CHANGES
+    MAINTAINERS notices for newly added arch/arm64/include/asm/kvm_para.h
+    and kernel/watchdog_kunit.c); scripts/kernel-doc -none reported 0
+    warnings.
 
-> Leave out all the dead cleanup code (i.e. .remove() operation) if the
-> PMU driver is tied to the IOMMU driver and can never realistically be
-> removed.
+Hongyu Xie (7):
+  watchdog: add touch budget limit to detect touch_nmi_watchdog()
+    livelocks
+  arm64: paravirt: implement kvm_check_and_clear_guest_paused() via
+    PV_TIME_ST
+  watchdog: add WDOG_STOP_ON_PANIC support and wire up sbsa_gwdt
+  cpu/hotplug: add AP state transition stall timeout and backtrace
+    diagnostics
+  perf: arm_pmuv3: reserve cycle counter for kernel hardlockup watchdog
+  watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat
+    monitor
+  lkdtm/bugs & watchdog: add KUnit white-box and arm64 hardlockup
+    fault-injection tests
 
-[Severity: Low]
-Does this paragraph contradict the driver's devres teardown?  Although
-iommu_pmu_driver omits a .remove callback, riscv_iommu_pmu_probe() registers
-devres unbind actions (including riscv_iommu_pmu_do_unregister() and
-riscv_iommu_pmu_remove_cpuhp_instance() at the end of probe specifically for
-LIFO execution on unbind).
+ .../admin-guide/kernel-parameters.txt         |  46 ++
+ Documentation/admin-guide/sysctl/kernel.rst   |  28 +
+ .../watchdog/watchdog-parameters.rst          |  11 +
+ arch/arm64/include/asm/kvm_para.h             |  32 ++
+ arch/arm64/include/asm/paravirt.h             |   7 +
+ arch/arm64/kernel/paravirt.c                  | 110 ++++
+ drivers/misc/lkdtm/bugs.c                     | 103 +++++
+ drivers/perf/arm_pmuv3.c                      |  41 +-
+ drivers/watchdog/sbsa_gwdt.c                  |  10 +-
+ drivers/watchdog/watchdog_core.c              |  62 +++
+ include/linux/cpuhotplug.h                    |   7 +
+ include/linux/nmi.h                           |  18 +
+ include/linux/perf/arm_pmuv3.h                |   5 +
+ include/linux/watchdog.h                      |  15 +
+ kernel/Makefile                               |   1 +
+ kernel/cpu.c                                  | 102 +++-
+ kernel/watchdog.c                             | 326 +++++++++++-
+ kernel/watchdog_kunit.c                       | 485 ++++++++++++++++++
+ lib/Kconfig.debug                             |  14 +
+ 19 files changed, 1397 insertions(+), 26 deletions(-)
+ create mode 100644 arch/arm64/include/asm/kvm_para.h
+ create mode 100644 kernel/watchdog_kunit.c
 
-> diff --git a/drivers/perf/riscv_iommu_pmu.c b/drivers/perf/riscv_iommu_pm=
-u.c
-> new file mode 100644
-> index 0000000000000..d701831445778
-> --- /dev/null
-> +++ b/drivers/perf/riscv_iommu_pmu.c
+-- 
+2.32.0
 
-[ ... ]
-
-> +static int riscv_iommu_pmu_event_init(struct perf_event *event)
-> +{
-> +	struct riscv_iommu_pmu *pmu =3D to_riscv_iommu_pmu(event->pmu);
-> +	struct hw_perf_event *hwc =3D &event->hw;
-> +	struct perf_event *sibling;
-> +	unsigned int nr_cycles =3D 0;
-> +	unsigned int nr_events =3D 0;
-> +	int on_cpu;
-> +
-> +	if (event->attr.type !=3D event->pmu->type)
-> +		return -ENOENT;
-> +
-> +	if (is_sampling_event(event))
-> +		return -EOPNOTSUPP;
-
-[Severity: Low]
-Should this also reject events where has_branch_stack(event) is true?
-Userspace can pass PERF_SAMPLE_BRANCH_STACK on a counting event
-(sample_period =3D=3D 0), bypassing is_sampling_event() and causing
-account_event() in kernel/events/core.c to enable the global
-perf_sched_events static branch for an uncore PMU that does not support
-branch sampling.
-
-[ ... ]
-
-> +	on_cpu =3D READ_ONCE(pmu->on_cpu);
-> +	if (on_cpu < 0)
-> +		return -ENODEV;
-> +
-> +	event->cpu =3D on_cpu;
-
-[Severity: Medium]
-Can a standalone event still be installed on an outgoing CPU after
-riscv_iommu_pmu_offline_cpu() finishes migrating and draining irq_work?
-
-perf_event_alloc() calls riscv_iommu_pmu_event_init() without holding
-cpus_read_lock() or the target CPU's ctx->mutex.  Because
-riscv_iommu_pmu_offline_cpu() runs at CPUHP_AP_ONLINE_DYN, before
-CPUHP_AP_PERF_ONLINE clears cpuctx->online, a racing perf_event_open() that
-read the old pmu->on_cpu can still pass the cpuctx->online check after
-migration and irq_work_sync() have completed:
-
-CPU0 (going offline)              CPU1 (perf_event_open)
-----                              ----
-                                  perf_event_alloc()
-                                    riscv_iommu_pmu_event_init()
-                                      on_cpu =3D READ_ONCE(pmu->on_cpu)
-                                      event->cpu =3D 0
-CPUHP_AP_ONLINE_DYN:
-riscv_iommu_pmu_offline_cpu(0)
-  pmu->on_cpu =3D 1
-  perf_pmu_migrate_context(0, 1)
-  irq_work_sync(work[0])
-                                  mutex_lock(&ctx[0]->mutex)
-                                  cpuctx[0]->online =3D=3D 1
-                                  perf_install_in_context()
-                                    riscv_iommu_pmu_add()
-                                      pmu->event_cpu[idx] =3D 0
-                                      <-- added after migration
-
-An overflow interrupt on CPU1 can then queue pmu->work back onto CPU0 after
-irq_work_sync() already returned, and perf_event_exit_cpu_context() will
-later detach the event instead of migrating it (or if CPU offline aborts
-before CPUHP_AP_PERF_ONLINE, the event stays stranded on CPU0).
-
-[ ... ]
-
-> +/*
-> + * Runs before the shutdown of the parent iommu device. perf core has re=
-moved
-> + * every event from its reboot notifier by now, so nothing starts a coun=
-ter
-> + * again. Taking the lock keeps an interrupt handler which is still runn=
-ing from
-> + * restoring an older inhibit state afterwards.
-> + *
-> + * The counters are deliberately not zeroed, unlike in riscv_iommu_pmu_r=
-eset_hw():
-> + * that would be mistaken for a wraparound if an event was still read.
-> + */
-> +static void riscv_iommu_pmu_shutdown(struct auxiliary_device *auxdev)
-> +{
-> +	struct riscv_iommu_pmu *pmu =3D auxiliary_get_drvdata(auxdev);
-> +	unsigned long irqflags;
-> +
-> +	raw_spin_lock_irqsave(&pmu->lock, irqflags);
-> +	writel(pmu->inhibit_all, pmu->reg + RISCV_IOMMU_REG_IOCOUNTINH);
-> +	writel(RISCV_IOMMU_IPSR_PMIP, pmu->reg + RISCV_IOMMU_REG_IPSR);
-> +	raw_spin_unlock_irqrestore(&pmu->lock, irqflags);
-> +}
-
-[Severity: Medium]
-Can active perf events re-enable hardware counters and issue MMIO accesses =
-to
-pmu->reg after riscv_iommu_pmu_shutdown() when both CONFIG_HOTPLUG_CPU and
-CONFIG_KEXEC_CORE are disabled?
-
-In kernel/events/core.c, perf_event_exit_cpu_context() compiles to an empty
-stub unless CONFIG_HOTPLUG_CPU or CONFIG_KEXEC_CORE is enabled, so
-perf_reboot() leaves events attached and cpuctx->online set to 1.  During
-device_shutdown(), a multiplexing hrtimer (perf_mux_hrtimer_handler()) or
-pending overflow irq_work can still invoke riscv_iommu_pmu_start() or
-riscv_iommu_pmu_process_pending(), re-enabling counters in IOCOUNTINH and
-touching pmu->reg even after parent IOMMU and PCIe host controller shutdown
-(for example fu740_pcie_shutdown() asserting reset), which can trigger a bus
-fault or hang.
-
-Unregistering the PMU or gating counter callbacks on a shut-down flag under
-pmu->lock and flushing pmu->work here would prevent post-shutdown MMIO.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228034100.3734=
-698-1-zong.li@sifive.com?part=3D1
