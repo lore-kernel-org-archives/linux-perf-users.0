@@ -1,101 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798471532;
-	b=ouBgrx8jnQ2EUnYUX/c37IG0OUzHN9rRYCzBwJJ4d974X7qPaSwbiAUqJJWywrQAZAUc
-	 zuS5Lns+Mmbw1bA0weOD9Z+x+OWQtubOt1/mj6y1yffYl+eCsJUB3BbuYgL3zQFNYoEGN
-	 Zn5CGZYHZVMYOUJbE5bQU0pmAz71kj817MFa7bA8O7BeyWhjTVgi/UIu6tOhRK40RPG6d
-	 g1aqXP/AfMjPR3vHfRXdJjdpz/lRwYS66yyfMq2up4aNyE0KH2f2Ux06KncpSLKMQwN03
-	 PibGLCSpMrme8aB3ME0i6nEWO0L1GMH0RGYhWkjrwkqlz4k8azesnjxo+XTgnVxOuaQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798471532;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=cx3DAKyUTxST5iOeIXsUk7es7yDzx8Yo4bNJwDZIqe8=;
-	b=NOJVOx/jZRDwyurc0aM+Crw3HzsOy8DulNNHXD4vvj0OrknGqlDXmPC4uGeFBNzQGxgH
-	 XraoU4TYezjyg3QR5BikNpgpq86v3dN2KjnZJMd2jGnHISFydH2DbDkopJVUdipAE6fjN
-	 Yy1b4kec2aUezR613rx65N3S112Wk57SxD8dk7CCeePP1hYVTdaIpFzREiQqdyLpkBxYC
-	 PyX7vaMNcFJlVvcwXKlrQXETo0ypakMae2e/E6svbxV7Rf7hRgbUSBWQeBR+7Eu8UtkKI
-	 bKjvAEmsfES/HsTBJfylrnhcuRkVHd5oGT/0sMqqnlMl9RSbWqdqz5vo3t1T5XEaeJw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A9ZvadDY;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.58
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798482002;
+	b=puXk09aA1nlCSPnYjV1G/y63op5HS+V0a3xmUrvDemqceGhxsVNS+IqN9kJ3B5zv8KQN
+	 2VyOJWfK3omjPATp4oRhHcZ+F6s8kFgy/DnR4APxAAO/UbvVLazrb4t8DM0mHA0r+ptMd
+	 wuAjfr1CUgNcko2H4eY/luCVvuKnpvEDkiR99mfwz27z8JT7CaL8linORriibHTJe0yis
+	 Nbw6Rl/+Mqo9P1NolMj6AyYegKPKK/YsUwoZ733+hVUuFf2FFmNXWDTGJWg4bGHKg+w5H
+	 LUUrUTJ5WLO+KB5sQaaq4QwVQWx6UNcSQ57347F5Zt6kVrp6hL4qg7r7+qHQ5+mCe6Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798482002;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ExV4U5ncQeRiklwvthOL1o2i6IJMGBcrZHZHW6gekH8=;
+	b=ZOr5yuUEOtZAs2QlORLS2mpeC84szym8bM1TJTSv/Ul2Vpifb1XWIWjOithNKWt1bb65
+	 2ZRGNQrWvYdt0b3ofsbVQ/uHeO9qBpkGoe5P2uZkPF57Ik9HgJzQN8Yt0zP5HjXCUm+4U
+	 MaK3mWBvXeHvwrlubAtLzCoqlkuYbD5u6FW+7lJ2vvglIBuvDJXqwxcOvkd4VIdax64rJ
+	 ryVLlbbN9MC6SpFbhqhQ7L2Lq0DfQJLue7xOHUbx/sSWwBtcefhzfPTUfF8F+lPHTI6no
+	 xfp1hH9PYGRYfuZULuWDt1sPia1tJh2TUxQYmPUIW96CRGGwQi1YL9xPoT8BgeIOWjQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nEwH+sZL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.58
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012058.outbound.protection.outlook.com [40.107.209.58])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EB48606A31F;
-	Mon, 28 Dec 2026 15:25:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EB48606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB62606A31F;
+	Mon, 28 Dec 2026 18:20:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BB62606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A9ZvadDY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798471532; x=1830007532;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=cx3DAKyUTxST5iOeIXsUk7es7yDzx8Yo4bNJwDZIqe8=;
-  b=A9ZvadDY3Td8ALbl1rVRXqhV6eg/ab9ymEapjipNqkar82KvC1aKOISk
-   1EEfSYkHWby3VUP/a84g8gRUzNLA+UyF93mBI+6PM8tD6d+kQmq/7nvgY
-   2fgjxTPevR25HeKOyHsUwXGeRPkVfrgV6u3UaW5OYzC2gGue9tNACFxYK
-   5bNNITp9dSBmCfwd3fJ0hFWmXiGOHL9A3N5upDe2MiYqfbvKaLlIoWWLl
-   +q7Lph8Ii2OR41XS4PnrJ0s1SzhkbzcVQ3OvUQX5zM7ZLjiMzC3X6dPu+
-   f9RlbekN19FzkrK638z7arZNBm7Wl9HWDThxX8v45G0dYxJbIh/J1AqxZ
-   w==;
-X-CSE-ConnectionGUID: aRUpWn0ASoyzFxCyFHfmVA==
-X-CSE-MsgGUID: 4nLvkbA0Qq2m2rrVAneyfQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7546613"
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="7546613"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 07:25:31 -0800
-X-CSE-ConnectionGUID: uRpkOcHqT1yovAbVOquLfg==
-X-CSE-MsgGUID: AYHUdhCQR02HoJBoUcoVuA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="22206351"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 28 Dec 2026 07:25:25 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xiCbC-000000003l5-2yFD;
-	Mon, 28 Dec 2026 15:25:22 +0000
-Date: Mon, 28 Dec 2026 16:25:04 +0100
-From: kernel test robot <lkp@intel.com>
-To: Hongyu Xie <xiehongyu1@kylinos.cn>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>, Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>, Juergen Gross <jgross@suse.com>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev,
-	virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH 6/7] watchdog: add cross-CPU idle diagnostics and
- nohz_full heartbeat monitor
-Message-ID: <20261228162355.WOG1AQKF-lkp@intel.com>
-References: <20261228055646.13626-7-xiehongyu1@kylinos.cn>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nEwH+sZL
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xQVcWcxlPFH3elYWs/aEuKZ+NAeydNTTGB4CiA1E0sPzF7IRs8CNvgxG55kC2msvpHlQm0WuJS7qmedimWMSGn184bQbyb4vZNwUTSUz7TRP/NPlDbTG0hSafGUrVupuSeVsoNkJdda8YWgQ77J05Q9AY+gCF0PSUIGfZWx39ZHrODT8z6JrSY5lvhwZbfKTvWA9DfVw7XHEpSkxd7igHsPv0Nb+/UJgfDm/4W7PV5lz3PyYlyQqgghysC9ppvai1UW9ob1g5il5joxz7LRB0Q4BBG63W3CDZ66M/eawufkqz8LdD8VUIXUWE3WloDWB3c+rmWKCTYJInxqmf77PBQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ExV4U5ncQeRiklwvthOL1o2i6IJMGBcrZHZHW6gekH8=;
+ b=e9ohKEvN7DLTWKPh7v0IC+jF7eudI0VNdI2BR0V8LmZr6GxlVGzBR9qiJfVOKJUgUUMypnVDTLB1+1smL+GIYvlmbx2hk+KQz98DKcwJ2VtYZxzCCZ+4nWSdHm4B7EnxplU+2rwgIOKug6vneb0QKhQjvk5yEEW+2CUDhznlo3hARQUKdWE8pA1O2ZXyFFbHv8D0L4YUJoaD+fvOLAPxAlJSw+epKPxmgeeOwhTHK3k57lpI8pgC5IR7yuI6BLf2wFettlR9iBzW4kenY22bqOYaqVHyRKUEtZSS0aPpqw86EKfahio20RAVgw0ZYeMWKkej4oyrZdaCl9p5TNOEQw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ExV4U5ncQeRiklwvthOL1o2i6IJMGBcrZHZHW6gekH8=;
+ b=nEwH+sZLOA7I06edh3yMq84kieOihHq7z6j3j8X0vE11iEGnQ6kI99n60Q5qPA9xmwvPFFkTSqmZKCriNzXbgsGfD1WjZnXAuxwe6Dm4BDccpkjNVyTL5OA7IQtcdfmhQn60v+UDo/0xqvUMd8IQ25sF5Av7pcIhc8CAYKfKVnE=
+Received: from BLAPR03CA0180.namprd03.prod.outlook.com (2603:10b6:208:32f::10)
+ by CYYPR12MB8730.namprd12.prod.outlook.com (2603:10b6:930:c1::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 18:19:57 +0000
+Received: from IA0PEPF0000003F.namprd04.prod.outlook.com
+ (2603:10b6:208:32f:cafe::38) by BLAPR03CA0180.outlook.office365.com
+ (2603:10b6:208:32f::10) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.14 via Frontend Transport; Mon,
+ 28 Dec 2026 18:19:56 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ IA0PEPF0000003F.mail.protection.outlook.com (10.167.249.166) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.779.6 via Frontend Transport; Mon, 28 Dec 2026 18:19:56 +0000
+Received: from BLRJANAIR.amd.com (10.180.168.240) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 28 Dec
+ 2026 12:19:49 -0600
+From: Jayapal Ashwin Nair <jayapalashwin.nair@amd.com>
+To: <linux-perf-users@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+CC: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim
+	<namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, "Alexander
+ Shishkin" <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark
+	<james.clark@linaro.org>, Dapeng Mi <dapeng1.mi@linux.intel.com>, "Borislav
+ Petkov" <bp@alien8.de>, Ravi Bangoria <ravi.bangoria@amd.com>, Ananth Narayan
+	<ananth.narayan@amd.com>, Thomas Gleixner <tglx@kernel.org>, Dave Hansen
+	<dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, Sandipan Das
+	<sandipan.das@amd.com>, Jayapal Ashwin Nair <jayapalashwin.nair@amd.com>
+Subject: [PATCH RESEND] perf/x86/rapl: Fix use-after-free on rapl_pmus_core on AMD/Hygon
+Date: Mon, 28 Dec 2026 23:49:34 +0530
+Message-ID: <b672c7944b491eb70dce13d898367f299f83ac7f.1798480896.git.jayapalashwin.nair@amd.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -105,64 +112,85 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228055646.13626-7-xiehongyu1@kylinos.cn>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
+ (10.181.42.218)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PEPF0000003F:EE_|CYYPR12MB8730:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9243b812-9f56-4902-3758-08df650f2d15
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|376014|7416014|23010399003|82310400026|261223233116899003|1800799024|18002099003|10067099003|261021123027099003|261021121427099003|261026121527099003|261026140227099003|261022105027099003|261028144727099003|261102123227099003|6133799003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	pwEmnDaTnj/GzBfiR3mi9KQliXCdeK2F+MO8WcIK0TyDP/q7gikUtkjH1dN7ueV0HRzWTl6s2M0y2FgTcktnJ6h3JOjgmMKkuXdnqToYsWjUjBC5P+FYrIkSyBayHyKWo2lK4Uh2Lm59yGQVjp/9QNC938M5OEIajnOj60QxQKnPaRZYCi3lt2SEGuJAwQiLQKCFRUsS+ZnS4hSlwWxchLWlih6VOQY6FvedfvHdBnG+hWrsxjhUINKewe6b4NBd7uNGZvd3PqFYo5ZZ8mJhfCDJQJ+v8c9NOB6ZCukS4+DjDTW/Pfqx+1elUeIPJd3T+v41T1h008zHN6YLC0MP5BwfERPBjtvemDtkTR2+/gUoPLE2Z5SGZ7G1CSxe10CAOAaV9z1aMzrcxLi5PedqcxrMr2qsB1uCgwr1XIFGU9CbSQV8NcAQFf791FFeznXsiiDamrGRzcoKcXNpP+dp+l6yRDkh2Ny3vJGHK3dadDPBnToutA0fTn96u+CuZrDeQiN2O3vg3LoMickuw2Y6y0GJU7CAIPX5/pa9vBK/z4Y/ShoIvVnqfQqwLYC63PIT2tj538rveaQb5OXz5iD/4g1X/YhivGnsC0QZ0WOCtNsHGQ+ddocXmEZoh0Q2b2nEou3kgJXD007HBI7vO6A7vvr1HOeqbYllrqMh4Msk/YDZ7ZLQk3zm1F7oNhD15V80u53zfPE/rAMBbMrGKD1Okg==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(376014)(7416014)(23010399003)(82310400026)(261223233116899003)(1800799024)(18002099003)(10067099003)(261021123027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(261102123227099003)(6133799003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	LSrKj7NxwchviFAb0MZLHug0bYhfn9myBqR261OE1TaXCGqA8rqdF51mFKF8iFbmTgGHP3RhJ526+ZWKz2sE7q+iGiUQEAq2EMDhF0a5pUYz4tJ41zNkdZf4F9mJJBqZ5P2EJZm+r3WzszF++9Q5G3JB/ISczhcB9Gu0vT7zXswLDT24ogNWQoGs+vG1dCZvI1YKTqpm2dEmuwJIBevgkvlAmwmQDnwrDbcP3UWyXCL+tFEL9AOon14BfQbk8tWQoFxCnZpjh7drWgyt0D7XuqVDeAXi6iXsQpu9vq15eNBjj60QF37ICcUAoemSTqhH2hFZbtrCgi6tjBj1Fc7Bu2r/tHoZjuDnLg8GyWZVnDbise53w/oQWMAVsXH+nl0bQvKUhTeqEBFEbDv/5Ae6fF1Lt4BNqO1ShIYuhjU5nnJkYK0WqL1xnqK2df7VCxGS
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 18:19:56.4731
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9243b812-9f56-4902-3758-08df650f2d15
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	IA0PEPF0000003F.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB8730
 
-Hi Hongyu,
+The global rapl_pmus_core pointer can be used after it has been freed in
+two ways:
 
-kernel test robot noticed the following build warnings:
+1) init_rapl_pmus() stores the newly allocated rapl_pmus in
+   *rapl_pmus_ptr before calling init_rapl_pmu(). If init_rapl_pmu()
+   fails, rapl_pmus is freed but *rapl_pmus_ptr is not cleared, leaving
+   rapl_pmus_core pointing to freed memory. rapl_pmu_init() then jumps
+   to core_init_failed, where rapl_advertise() dereferences it.
 
-[auto build test WARNING on linus/master]
-[also build test WARNING on next-20261221]
-[cannot apply to groeck-staging/hwmon groeck-staging/hwmon-next groeck-staging/watchdog groeck-staging/watchdog-next arm64/for-next/core v7.4]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+2) If perf_pmu_register() fails for the power_core PMU,
+   cleanup_rapl_pmus() frees rapl_pmus_core, but the pointer is not
+   cleared. rapl_advertise() then dereferences the stale pointer in the
+   same way as in 1).
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Hongyu-Xie/watchdog-add-touch-budget-limit-to-detect-touch_nmi_watchdog-livelocks/20261228-135640
-base:   linus/master
-patch link:    https://lore.kernel.org/r/20261228055646.13626-7-xiehongyu1%40kylinos.cn
-patch subject: [PATCH 6/7] watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat monitor
-config: i386-randconfig-2002-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228162355.WOG1AQKF-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261228/20261228162355.WOG1AQKF-lkp@intel.com/reproduce)
+In both cases, rmmod can result in use-after-free and a double free.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261228162355.WOG1AQKF-lkp@intel.com/
+Fix this by setting rapl_pmus_core to NULL on both failure paths.
 
-All warnings (new ones prefixed by >>):
+Fixes: b4943b8bfc41 ("perf/x86/rapl: Add core energy counter support for AMD CPUs")
+Signed-off-by: Jayapal Ashwin Nair <jayapalashwin.nair@amd.com>
+---
+ arch/x86/events/rapl.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
->> kernel/watchdog.c:509:22: warning: 'watchdog_nohz_heartbeat_read_beats' defined but not used [-Wunused-function]
-     509 | VISIBLE_IF_KUNIT u64 watchdog_nohz_heartbeat_read_beats(unsigned int cpu)
-         |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
->> kernel/watchdog.c:501:23: warning: 'watchdog_nohz_heartbeat_is_registered' defined but not used [-Wunused-function]
-     501 | VISIBLE_IF_KUNIT bool watchdog_nohz_heartbeat_is_registered(unsigned int cpu)
-         |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-
-vim +/watchdog_nohz_heartbeat_read_beats +509 kernel/watchdog.c
-
-   500	
- > 501	VISIBLE_IF_KUNIT bool watchdog_nohz_heartbeat_is_registered(unsigned int cpu)
-   502	{
-   503		if (cpu >= nr_cpu_ids)
-   504			return false;
-   505		return READ_ONCE(per_cpu_ptr(&watchdog_nohz_hb_mons, cpu)->registered);
-   506	}
-   507	EXPORT_SYMBOL_IF_KUNIT(watchdog_nohz_heartbeat_is_registered);
-   508	
- > 509	VISIBLE_IF_KUNIT u64 watchdog_nohz_heartbeat_read_beats(unsigned int cpu)
-   510	{
-   511		if (cpu >= nr_cpu_ids)
-   512			return 0;
-   513		return atomic64_read(&per_cpu_ptr(&watchdog_nohz_hb_cnts, cpu)->beats);
-   514	}
-   515	EXPORT_SYMBOL_IF_KUNIT(watchdog_nohz_heartbeat_read_beats);
-   516	
-
+diff --git a/arch/x86/events/rapl.c b/arch/x86/events/rapl.c
+index 8ed03c32f560..b67986c58146 100644
+--- a/arch/x86/events/rapl.c
++++ b/arch/x86/events/rapl.c
+@@ -763,8 +763,10 @@ static int __init init_rapl_pmus(struct rapl_pmus **rapl_pmus_ptr, int rapl_pmu_
+ 	rapl_pmus->pmu.capabilities	= PERF_PMU_CAP_NO_EXCLUDE;
+ 
+ 	ret = init_rapl_pmu(rapl_pmus);
+-	if (ret)
++	if (ret) {
++		*rapl_pmus_ptr = NULL;
+ 		kfree(rapl_pmus);
++	}
+ 
+ 	return ret;
+ }
+@@ -939,6 +941,7 @@ static int __init rapl_pmu_init(void)
+ 		if (ret) {
+ 			pr_warn("power-core PMU registration failed (%d)\n", ret);
+ 			cleanup_rapl_pmus(rapl_pmus_core);
++			rapl_pmus_core = NULL;
+ 		}
+ 	}
+ 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.53.0
+
