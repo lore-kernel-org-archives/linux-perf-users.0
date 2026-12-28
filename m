@@ -1,102 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798450881;
-	b=pDpz68E52OH+STRMNlRH5zWfEa8y01JHSJNg0ei6XjH3UW2x+xX0La8VwRS/jdDB4+Lm
-	 nZojG3YoiwY9wm/9VQrSZR52Tn+dy8124CVjDxrR2kOnjUmXwAXm9gn1fEEqYeisB3EXi
-	 0I/aAE9EjADuMlHKAg0YwrHsEcJZSrcCK0KUC7GDKAgvPZhu7wAsf6qyZCHruyhn+LbSJ
-	 lRCTYa5r/sY3Rso4ea9j27SGLNQr7phWfS5fBaz7CFN4hvEitOi4Fzz0zqpads2ZkzUSa
-	 LSo9Aus4CXgIngqeS1z6NAzb2h5jV9F7PlEUwjJ6+XV9mY7XZDqHYS6VWpcRubQUn0A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798450881;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Wi8iVSxVqSnHeEZ+WSPVw/DdR2rPNDpNdp5qT0jbf50=;
-	b=Mz+TPvfup6tFgzp2yzKEYeSfpKNVyOrAUAvOSw/MCreweV39GYL8DugRpEKqh+HFt9Sf
-	 TWH8omSUK79NUoIBCOTFO6Uw+pXZ2yOajtClUQSyutRKpjJL3FXL3nrTwfipODIzR+T+e
-	 /aPiUGCc1zMDbo7JDcdqau0WhXzqc2eGlFyPXcbVX6e6F8EQYKuANDBaDrxllkjmB0XGX
-	 q0CbCLHz2wDoxXYt2swO5IO6Ico2QkCEoyaKEEb2VM3tMDuxwq2vK0wBBDfVscZNpPyVf
-	 RJPGXNB3bCsMWWRFXFSxfsOkuEzrwVnOvcNyQfv464Aub7ACYa5GO2P1kLjOUIZ/Ucw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798457024;
+	b=E2SxPOFQD9tNjcFWfrna78GE9aUnIDqo0kOfvlsx57xM9dXCn3F2FJ3y6D1MRh4bqdhu
+	 I3bdpA+dDhlw3v+C6AZFz+vSOzBCk6oMzzJkiWWloF5Rbh6MupMbzK+cfJztcLgpEUwnf
+	 VOgdyLvi2p4T2Oml1NoNrsLDXjXOn0Ze7HreIztzuOxlPOcmWR2EcXR8uVLj++pBAVafK
+	 tQ1ysa9opsi1a68QrhXCek64wYq2fhjWBhiJ7ZAnk37dnahtGkQwc2dzhXQjW9P6nqet5
+	 18dMEo0sw5BQom1Bhy1OJI3GTjo8WOmyx+w6rL67B84y7J9iqplQrLoiPacJp5qjl2A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457024;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ejNJdqYncCdBoVS9jUxaca0hmAccqAg8L2w2YsX0HP8=;
+	b=FJQHIWGuRZ+66VCj4sTPxK+3CRLP6khHGONIbYi+x9lyOXIKHObzTJDgq8DjKoeNDJ4Q
+	 SggcGsdy/u2LoG8DSeJAa/fhfGqfR5y7Mz/9a7BnOHq61Lke3VZj2JgUSzmFr2HkUdYsP
+	 qPkW8vLSJFd4hnfF0dWB12QzduR15WDWpIqIvkZzEmzlrZRWpPawk2uxQu4lWOlfPitIG
+	 8oH/lNb1zTZ4C7hUJKRDfd0lZ892T362OM+qF6dG6kndeLHUf0HqqN9tjO3R1v7Uf5j6+
+	 lGVvTusQ6PkH+tphABHfZc87wQlwyZtS3RIpYfty3WmbLHtBJeTRuE7G7t8yhXvE1zQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinos.cn;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LHxqNFCp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
-Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96CC4606A69A
-	for <linux-perf-users@vger.kernel.org>; Mon, 28 Dec 2026 09:41:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96CC4606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C15BA606A68B
+	for <linux-perf-users@vger.kernel.org>; Mon, 28 Dec 2026 11:23:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C15BA606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LHxqNFCp
-Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-682570df1feso954631d50.1
-        for <linux-perf-users@vger.kernel.org>; Mon, 28 Dec 2026 01:41:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798450880; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bTATNfxR/ljzJjEfpK0SMlP8yLsOoDkCGunZTMLksfxUSzxAJfHspffPHFuiSK+OCo
-         O0zXyBB9nuBss0IqNnW/LwQtBg49Uajd8ejbqucbqgP5bwgQdChdh1s9H4Gcjnokxa/Q
-         ZW1pcItH+EOVdZQNB+qEei1hPCUxtlYHBlUjqugnnWvntFxsYO9orH1erXoz1bNklpMV
-         m05z5mcdKnqoA8nBnuZ+NGG3XRpiMJFy1C52foGP3wzC/jIF4r/wsmyTon2Lzb21MbCR
-         o6YJhsGz3EH7BxyVR25pumB4YW5kHpcamRb7f6gza2IHDWCK+icmhCFKMeTA7KKhxR9v
-         PMuA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Wi8iVSxVqSnHeEZ+WSPVw/DdR2rPNDpNdp5qT0jbf50=;
-        fh=BiNCd20vIzlG1NbtQyTTiHnNom3ndoqCzx/iuAVWZWg=;
-        b=HrC300tn+PCJbQ+OHSSO/wxBbe+pIQd/9Ei1J7+vmyKOLiRtCadP55s46irzZDO6RU
-         etvUNzXJbAtw4gharNqDFh7WHCgkv0amCdVXu9xMAdQwA6i70eAyWiBpfbeG/D/r3wMi
-         n+H5k/4kDW3YgdHt3sNEyWXtQhz8d76zlCJ18tYl3TN/JlKnlZpYXG5jqF5dGZiwSwtF
-         VHuPAnBfb1m2g2/s3fKtATgQjlWB5+5i0hnRvEw4/WjaI4zeP0E4PoE33VDphZemA7Y+
-         lPdoFZHm5UMjxcjenN2Hk0lkScwbzlwB4yMi6Ki3H7wBzlD1QH0EBn38YcxMjdkL36oA
-         6utQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798450880; x=1799055680; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Wi8iVSxVqSnHeEZ+WSPVw/DdR2rPNDpNdp5qT0jbf50=;
-        b=LHxqNFCp9JcgCcpXwb31bsPjiOQt+B4KiREq09Lz3ggloz1OVTqWeevZ8tlBUYBZVm
-         gcg9OFgmzfKs74sJXHKW3Rf238VlFLHljZ8VkskaeFWM9s+GyWiz08cK6I3uBsXJaLmm
-         aQ7TLbTS5/nm7MaMfM2L5N8v7MDyX3cnBj2iO455ViLaZ9OOA/6v0OhsgERFHWBJgXv7
-         1jtFrY289BY3LQUox4s1YKBYvU2JxjB86oYQnbBKvOx+Mcj7iK5zpR3IvaxVucrE1XNC
-         SXvZko9hmXdwY2JqjIw6Lx08bL74hTVeSDSZ6QQUzfaxXz7eogRUPYhxFgbi09wdy/VJ
-         iBvw==
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1a8387e58so4641867a12.0
+        for <linux-perf-users@vger.kernel.org>; Mon, 28 Dec 2026 03:23:43 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798450880; x=1799055680;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Wi8iVSxVqSnHeEZ+WSPVw/DdR2rPNDpNdp5qT0jbf50=;
-        b=r5Cq0lwRORhxGReztisQvI/HLT/T5d8WUed3B+EamckHbZ+dfevY0Zq8fYwfu3Iml6
-         NV8Rl2sXcjo5tViQvPhMzyE/h5vw5xrGHpM5OFhI8QKI8X5b6cWplwlETXBHY0pjLJJR
-         wiUpSwPq64qN/vga/01uLISOIGXVjbN/mpYFARn4vY5FGX2fCXAbkC3JG84fC6poPDhK
-         u5X9Z8T2n8xe42XoAfyuhSGSGQK7kUB0cZ32XnmJ2AyETB52UZCvS01Ja0V0CzWDHmPL
-         QLterc4zZ0j5QBsAL4QNIaA8eTtM1D8MSGEODlsmJae0wAA1ykCRveKos/x2Aer5BmBx
-         CniQ==
-X-Forwarded-Encrypted: i=1; AL+hErFYCKVEQ5ABke2+Ma5K+cLb2LVOgYnzh1c3CffzH7YDANi6SeUoqB4gpM8AwVRukSAe17kGMVwr/87fHCKksT+H@vger.kernel.org
-X-Gm-Message-State: AB4q+uGeLrWBbcTqWQf3j2jPPz1je5FXSpem19rttdo6RqzCLeEWRiQY
-	l+PxMA4LkSvwXTEBGX+M/DGaVymQJlOUS2wIrws/O3OsV3tQGs+0Wo9vqNA12TMARGF7WeGDrK1
-	6SiphJ8FACwpffRIG6iseg71A8mIaJks=
-X-Gm-Gg: AZFdTZfcRSF1504RrJiX6O7Ou8DFkwAT3nK1bofU+c2idkyn2TyYxY3KVpdjpEPeLdy
-	c/LWs5ELFVqyMaY5pGDd+no+mfWVC2IVqrYojnL3ODIm24uHZXXwIkr2OCllcIHZDIUt0Gw8fIr
-	jiXK8rjMku0dePXtoDEA+qOnzIL3xyGC8OU5DFfjinDJjQINXQVXi3himAxSeY0lz16PaD4yunY
-	p1jFzXl5TFtmwGntMAVS62b1EfHy6eua2CSLKsSDvO24D3gGgDBz8xBfedXNN6rTQa8mjWrcaV5
-	YENAixeVkwlfTWkE12ECVKoZb5323ZBP6Gjzb6TKEFbxsscT7cfjvH/apb/y0M4R5nOlhALj/+E
-	ZshfVmeE/C+eqlpSXs6kVugnQqtTkgcXByD2KUMM5vZwfXwnmV652z+JiWl7hIg5TtDwFwJ2pui
-	2dfomQtK1M9S6YM0WkrDSJgkbZ1I3B6RFpHe1iGr3ZDLlp3d9toIUsnDx1m3HG3Nam/GAUOvkmZ
-	iNSnE9RPMznWGpKKYnwuP9ANUCuHKMzi3733NzWaD+jGhMrFCxJ6vCs+YZ38Q==
-X-Received: by 2002:a05:690e:1201:b0:682:5676:52be with SMTP id
- 956f58d0204a3-68256766245mr1598495d50.0.1798450879684; Mon, 28 Dec 2026
- 01:41:19 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798457023; x=1799061823;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ejNJdqYncCdBoVS9jUxaca0hmAccqAg8L2w2YsX0HP8=;
+        b=QWTKyCQGlRYPlHV1OU/3IRLgdR2MdY8UK3sww8QV+W+ZfZqL3wVLQZ9YIgWtTDnKU1
+         Zm2J/JHJc6INi3Ag/9/8OHv8ArdOuxsgBsC10y0moCjhhFVl1puBlQU/yyHWsjO8+L0Y
+         HSgXrb0rEZbTRi/jALOV6juiw4dcTjHLhfOz4/YijppS48x8AIrMrWiTwOB2KE6Xj5MU
+         RLTfJUEAuhUWsk2xfSoYMRrzTIOh7WHWmwQEgkAKhdvSp9PldyHqEBjFJWgSNaBvnw7w
+         7MJbKWGuOfSnbD3x1mnLrq9sXLUKAp9o8UadO/0e91Br9bHeB0ETdVyoteooFnMyzMv7
+         sYwA==
+X-Forwarded-Encrypted: i=1; AL+hErFTq2QVprFU4ggzgZtJrGSC7R9YCYLdErbkjNkzDN4OGJW6yyi/tV5zGC+OrIeuFk+zAcRrjO/jJGKyObeTDmOs@vger.kernel.org
+X-Gm-Message-State: AB4q+uFx2bDJ9Vy1dcls4XMRzYxMjJXOt30wJOl88yia7GywyEHoqNL5
+	Xn9QXSaTnjqLoXjKH9pFXip4jpOhSmEOSinY+o3lEvLyKUjnHUmtqaTx
+X-Gm-Gg: AZFdTZfa/ZUwOhAs2pujfOkApqHaMF0V2yRUaIajAaycg23FJiABMWrJ7PDRPQVWpqI
+	yVhcFgZN8M6tnTigmvm4oCmN3aATvzviZOFWIeuHgSHHmKlKxi7mhGvhVYzIEyo6Gj2UCg1OyP+
+	4d0aNPHv0kFVS1Zn683AZB2k5LOphj4j46uswTxvY5ULrulXWKkjRBbX4WtCnMg7tY5ZzzoG/fy
+	Qvbuv27aihT22K2HrdqsnNfzcFoukCEuGgzTsa6ZiQE5Bw6vOf9RlIul1Atca4LYDypUKX2ZLrc
+	Co0btMFOD6xoqHfacaqVRdr4dyDaAB0pQpHW3c6BFlX9nKSrtTInOYXPS2sW1XL1xUjdu6Z7GFp
+	6UUPara6mf9nXOgJsLkdduOKAbGoiWIHGM4MhES4emRU6aOqaBGhQONbAUXHO0xFnrxf48OySVs
+	Ism8+NMsxbE3eVxhh+c3OgxqMcAdiJGM3Ig2p2CdhOgLLMxyMO/uIJBzib/4lKejAoqD+tjj22c
+	m5eSL1iIxdFVMm9IWnhWjshQ+2g1OeBBQlSp9yHpqpQiQEeXdqdXa0o4Neijv5D/3YsFTwCV1J7
+	thc+ujJFcvl9XMjuw2c+PTbp0eBVICq7sqHIFH2LspnNHJuSGfH8oMDa7lzMHs9i4NqJ0w5trAN
+	+q0DFFzPWiPycNZk624Q60Q==
+X-Received: by 2002:a17:90b:2681:b0:3b9:5ce0:fe90 with SMTP id 98e67ed59e1d1-3bbbbbc887dmr14536624a91.64.1798457022639;
+        Mon, 28 Dec 2026 03:23:42 -0800 (PST)
+Received: from localhost.localdomain ([134.195.101.30])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc453f585dsm15611552a91.7.2026.12.28.03.23.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 03:23:42 -0800 (PST)
+From: Hongyu Xie <xiehongyu1@kylinos.cn>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Kees Cook <kees@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Juergen Gross <jgross@suse.com>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-watchdog@vger.kernel.org,
+	kvmarm@lists.linux.dev,
+	virtualization@lists.linux.dev,
+	linux-perf-users@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hongyu Xie <xiehongyu1@kylinos.cn>
+Subject: [PATCH v2 0/7] arm64/watchdog: close hardlockup detection and debuggability blind spots
+Date: Mon, 28 Dec 2026 19:23:02 +0800
+Message-Id: <20261228112309.71726-1-xiehongyu1@kylinos.cn>
+X-Mailer: git-send-email 2.32.0
+In-Reply-To: <20261228055646.13626-1-xiehongyu1@kylinos.cn>
+References: <20261228055646.13626-1-xiehongyu1@kylinos.cn>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -106,142 +111,152 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
-In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
-From: Jonas Gorski <jonas.gorski@gmail.com>
-Date: Mon, 28 Dec 2026 10:41:08 +0100
-X-Gm-Features: Aa3M54oP9eXWkfPrjM6pDlfEqyWbMYdC6mL6Y56Lc8VXCAy8v5idQqP1l4_ipb0
-Message-ID: <CAOiHx=nqp=z7capdjDJD38A5ZpA+XfOP6+0E+NpY2eFW2A4Kgg@mail.gmail.com>
-Subject: Re: [PATCH v2 00/33] MIPS: add PREEMPT_RT support
-To: =?UTF-8?B?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Florian Fainelli <florian.fainelli@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, John Crispin <john@phrozen.org>, 
-	Jiaxun Yang <jiaxun.yang@flygoat.com>, Huacai Chen <chenhuacai@kernel.org>, 
-	Paolo Bonzini <pbonzini@redhat.com>, Paul Cercueil <paul@crapouillou.net>, 
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Linus Walleij <linusw@kernel.org>, 
-	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, 
-	linux-gpio@vger.kernel.org, kvm@vger.kernel.org, 
-	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
-	Gregory CLEMENT <gregory.clement@bootlin.com>, =?UTF-8?Q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
-	Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Paul Burton <paulburton@kernel.org>, 
-	Kevin Cernekee <cernekee@gmail.com>, stable+noautosel@kernel.org, 
-	Petr Cvek <petrcvekcz@gmail.com>, Sashiko <sashiko-bot@kernel.org>, 
-	Florian Fainelli <f.fainelli@gmail.com>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
-	Justin Chen <justin.chen@broadcom.com>, Sergey Ryazanov <ryazanov.s.a@gmail.com>, 
-	Lars-Peter Clausen <lars@metafoo.de>, Matthew Wilcox <willy@infradead.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Kevin Brodsky <kevin.brodsky@arm.com>, 
-	James Hogan <jhogan@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi, nice work!
+On arm64 servers running Linux mainline (v7.4-20045-ga79543c10b20, commit
+a79543c10b20) with the Buddy hardlockup detector, SDEI cross-CPU NMI
+service (drivers/firmware/arm/sdei_nmi.c), and SBSA GWDT resume WOR
+restoration (commit 2c79eb9cc6b6 ("watchdog: sbsa_gwdt: restore WOR on
+resume")), several structural blind spots and lifecycle gaps remain:
 
-On Thu, Dec 24, 2026 at 7:45=E2=80=AFPM Th=C3=A9o Lebrun <theo.lebrun@bootl=
-in.com> wrote:
->
-> Hello all,
->
-> Working PREEMPT_RT support has been tested on Mobileye EyeQ5 and EyeQ6H.
-> They have clocked a few hours~days each, running part time with runtime
-> checks (to detect bugs) and part time without (to measure latency).
->
-> Cyclictest worst latency numbers are good, going from 12ms to 115=C2=B5s
-> worst case on EyeQ5. EyeQ6H goes from 35ms to 190=C2=B5s. System workload
-> was a mix of idle / hackbench / mbw / iperf3 both ways.
->
->    # cyclictest -m -S -p90 -i200 -h400 -q -D600
->
-> Please note that a good chunk of this series is not strictly required
-> for *my usecase*. The goal was to make a read-through arch/mips/ and
-> fix glaring issues. Hopefully others can test and report back; I can
-> give pointers to anyone unfamiliar if needed.
->
-> Below is a list of patches. A star means it is code I can run on my
-> targets. The rest is all theoretical (because platform-specific code).
->
->    # Raw spinlocks
->    mips: {cm,cpc}: Make cm_core_lock, cpc_core_lock raw spinlocks       *
->    MIPS: module: make dbe_lock a raw spinlock                           *
->    MIPS: sysrq: make show_lock a raw spinlock                           *
->    MIPS: perf: convert pmuint_rwlock to a raw spinlock
->    MIPS: BMIPS: make ipi_lock a raw spinlock
->    MIPS: BCM63XX: make the interrupt controller locks raw spinlocks
->    MIPS: lantiq: irq: fix irq_set_handler API misuse
->    MIPS: lantiq: irq: make ltq_eiu_lock a raw spinlock
->    MIPS: lantiq: irq: fix trigger type handling of external interrupts
->    MIPS: Loongson2EF: lemote-2f: make the EC locks raw spinlocks
->    MIPS: Alchemy: make the BCSR locks raw spinlocks
->    irqchip/ingenic-tcu: Use a raw spinlock for the shared TCU regmap
->    pinctrl: ingenic: Use a raw spinlock for GPIO interrupt registers
->
->    # Atomic context fixes
->    MIPS: traps: enable interrupts before sending SIGBUS on bus error    *
->    MIPS: send the ptrace FCSR SIGFPE on return to user mode             *
->    MIPS: enable interrupts after TRACE_IRQS_ON in syscall_exit_work     *
->    MIPS: mm: tlb-r4k: do not allocate memory for TLB uniquification
->    MIPS: mm: Read the CPU number with interrupts off in R4K TLB flushes *
->    MIPS: cacheinfo: Use the CPU passed to the cacheinfo callbacks       *
->    MIPS: SGI-IP28: drop the uninitialised spinlock in prom_cleanup()
->
->    # IRQ threading fixes
->    MIPS: Octeon: mark the PCI MSI demultiplexing interrupts IRQF_NO_THREA=
-D
->    MIPS: SNI: fix the ISA cascade interrupts with forced threading
->    MIPS: TXx9: fix the i8259 cascade interrupt with forced threading
->    MIPS: SGI-IP32: mark the CRIME error interrupts IRQF_NO_THREAD
->    MIPS: Loongson2EF: mark the bonito dma_timeout interrupt IRQF_NO_THREA=
-D
->    MIPS: ath25: mark the AHB error interrupts IRQF_NO_THREAD
->    irqchip/ingenic: mark the INTC cascade interrupt IRQF_NO_THREAD
->
->    # KVM
->    MIPS: KVM: free GPA page tables with free_page()
->    MIPS: KVM: make the CP0_Count hrtimer expire in hard interrupt context
->    MIPS: KVM: handle pending work before entering the guest
->    MIPS: KVM: allocate the wired guest TLB array at vCPU creation
->
->    # Config
->    MIPS: select HAVE_POSIX_CPU_TIMERS_TASK_WORK                         *
->    MIPS: Allow to enable PREEMPT_RT                                     *
->
-> Note about the first patch: it comes from Vladimir Kondratiev's
-> series [0]. It is here to make sure the series is standalone and we can
-> discuss patches needed for PREEMPT_RT easily, as this one is key.
->
-> My testing was done with more patches than that:
->  - some fixes on gpio-nomadik [1], the platform's GPIO controller.
->  - MIPS hotplug fixes, to be sent soon.
->  - MACB patches to improve IRQ management, to be sent soon.
->
-> [0]: https://lore.kernel.org/lkml/20261123-i6500-cm3-pmu-v4-1-5a9f5351688=
-f@mobileye.com/
-> [1]: https://lore.kernel.org/all/20261218-rt-gpio-nomadik-v1-0-20f2845369=
-c3@bootlin.com/
->
-> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+  - Touch livelocks: IRQ-disabled loops calling touch_nmi_watchdog()
+    can blind the hardlockup detector indefinitely.
+  - Virtualized guests: arm64 lacks kvm_check_and_clear_guest_paused()
+    and can emit false-positive lockups after host steal bursts.
+  - Panic/kdump window: hardware watchdogs such as sbsa_gwdt lack
+    WDOG_STOP_ON_PANIC to avoid resetting the machine mid-kdump after
+    a kernel panic.
+  - CPU hotplug stalls: wait_for_ap_thread() waits indefinitely without
+    reporting the stuck cpuhp step name or dumping the wedged AP stack.
+  - PMU counter contention: pinned userspace cycle events can steal
+    PMCCNTR_EL0 when CONFIG_HARDLOCKUP_DETECTOR_PERF is enabled.
+  - Idle / nohz_full blind spots: remote hardlockup reports omit target
+    idle/tick context, and isolated nohz_full cores lack a zero-jitter
+    external heartbeat watchdog.
 
-I have one fix for PREEMPT=3Dy I did while testing BMIPS, which I didn't
-submit because I never got it fully working:
-https://github.com/KanjiMonster/linux/commit/98098aabd43a3a05e192de4908ceb8=
-ebd6505389
-("MIPS: r4kcache: use raw_current_cpu_data instead of
-current_cpu_data").
+This v2 7-patch series closes each gap without touching steady-state hot
+paths, updates sysctl/kernel-parameter documentation, and adds 12
+per-patch KUnit unit/white-box tests plus deterministic LKDTM
+fault-injection triggers.
 
-Disclamer: I didn't check if this is the correct fix, just that it
-makes the errors go away from the kernel output.
+Changes since v1 (addressing Sashiko AI review feedback):
+  - Patch 1: Default watchdog_touch_budget to 0 (opt-in) to preserve
+    the legacy touch_nmi_watchdog() contract; scale the budget by
+    watchdog_hardlockup_miss_thresh so buddy and perf modes align;
+    avoid 3x hardlockup_count inflation after exhaustion; clear
+    watchdog_hardlockup_warned on touch recovery/grace handoff; remove
+    remote touch_consec write race; pass sampled hrint to update_reset;
+    use SYSCTL_ONE_HUNDRED.
+  - Patch 2: Provide arch/arm64/include/uapi/asm/kvm_para.h instead of
+    generic-y wrapper; guard with CONFIG_PARAVIRT; call
+    paravirt_steal_clock() for Xen compatibility; initialize/reset
+    per-CPU steal baseline at CPU online/down_prepare under
+    local_irq_save(); require >80% steal burst (overflow-safe) so
+    moderate overcommit does not mask real stalls; reset only local CPU
+    watchdogs to avoid O(N^2) resume storms; re-touch once after
+    jiffies advances past the pre-pause value so wq_watchdog_touch()
+    does not record stale jiffies.
+  - Patch 3: Separate WDOG_ATOMIC_PANIC_STOP from WDOG_STOP_ON_PANIC so
+    watchdog.stop_on_panic=1 never invokes sleeping/locking ops->stop()
+    callbacks; register panic_nb at priority INT_MAX; set
+    WDOG_HW_RUNNING before ops->start() and check
+    watchdog_hw_running() || watchdog_active() in panic stop to close
+    start/stop transition windows; clear WDOG_HW_RUNNING before
+    ops->stop() matching watchdog_stop(); log effective
+    WDOG_STOP_ON_PANIC status in sbsa_gwdt_probe().
+  - Patch 4: Re-read cpuhp_ap_timeout inside the loop with overflow-safe
+    clamping; guard trigger_single_cpu_backtrace() on cpu_online(cpu)
+    and cap retries to 3; also dump st->thread via sched_show_task();
+    annotate st->state read with data_race().
+  - Patch 5: Make reserve_cycle_for_watchdog read-only (0444); gate on
+    arm_pmu_irq_is_nmi() and presence of GP counters; use
+    !is_default_overflow_handler() and permit PERF_TYPE_RAW cycles
+    (nmi_watchdog=r11).
+  - Patch 6: Decouple nohz_full heartbeat monitoring from
+    watchdog_timer_fn() and CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER
+    into an on-demand 1 Hz delayed_work under CONFIG_LOCKUP_DETECTOR so
+    polling works independently of sample_period/watchdog_thresh and
+    runs in process context (avoiding hardirq backtrace stalls and
+    32-bit jiffies wraparound); track registered CPUs in a
+    hotplug-gated cpumask with unified lock ordering; use per-CPU
+    WRITE_ONCE() instead of atomic64_inc(); guard KUnit-only helpers
+    with #if IS_ENABLED(CONFIG_KUNIT) for CONFIG_KUNIT=n + -Werror
+    builds; add proc_watchdog_nohz_thresh() to rearm/cancel on writes.
+  - Patch 7: Update KUnit tests for v2 overcommit, atomic-stop, and
+    raw watchdog cycle event checks.
 
-I'll give the series a test later to check if BMIPS now works stable
-with PREEMPT (it used to start to log "scheduling while atomic"
-warnings, then eventually bug out and reset after a few minutes).
+Architecture compatibility:
+  - Baseline: complies with the arm64 single-image model and runs on
+    ARMv8.0-A and later without compile-time architecture version gates.
+  - FEAT_PMUv3p5 (ARMv8.5+): arm_pmuv3 probes 64-bit counter support at
+    runtime via armv8pmu_has_long_event(). On pre-ARMv8.5 PMUs, standard
+    CPU_CYCLES events fall back to 32-bit GP counters while 64-bit
+    direct user-access cycle events return -EOPNOTSUPP/-EAGAIN rather
+    than truncating; arm_pmuv3.reserve_cycle_for_watchdog=0 restores the
+    legacy PMCCNTR_EL0 allocation policy if needed.
+  - PV_TIME_ST / firmware / GIC: kvm_check_and_clear_guest_paused()
+    short-circuits via static_branch_unlikely(&paravirt_steal_enabled)
+    on bare metal or hypervisors without SMCCC PV_TIME_ST. GICv3
+    Pseudo-NMI, EL3 SDEI v1.0, and SBSA GWDT are probed/enabled on
+    demand and do not block platforms lacking them.
 
-Best regards,
-Jonas
+Testing:
+  - Build: arm64 cross-compile with KCFLAGS="-Werror" passed for all
+    modified translation units under both CONFIG_KUNIT=y (buddy and
+    perf detector configs) and CONFIG_KUNIT=n.
+  - KUnit: watchdog-hardlockup-debug suite passed 12/12 on QEMU arm64
+    (pass:12 fail:0 skip:0 total:12).
+  - Fault injection: QEMU arm64 EL3/SDEI/SBSA-GWDT fault-injection
+    scenarios verified touch-budget exhaustion & zero control,
+    no-pseudo-NMI buddy+SDEI, nmi_watchdog=0 sysrq/GWDT, nohz_full
+    heartbeat stall, PMU pinned-buddy & perf cycle-counter reservation,
+    early-boot GWDT handoff, cpuhp AP stall backtrace, suspend/resume
+    GWDT, panic stop_on_panic + ramoops, DAIF.I SDEI penetration, and
+    all-CPU freeze WS0/EL3 FIQ/BERT recovery.
+  - Static checks: scripts/checkpatch.pl --strict (ignoring
+    FILE_PATH_CHANGES) passed with 0 errors, 0 warnings, 0 checks;
+    scripts/kernel-doc -none reported 0 warnings.
+
+Hongyu Xie (7):
+  watchdog: add touch budget limit to detect touch_nmi_watchdog()
+    livelocks
+  arm64: paravirt: implement kvm_check_and_clear_guest_paused() via
+    PV_TIME_ST
+  watchdog: add WDOG_STOP_ON_PANIC support and wire up sbsa_gwdt
+  cpu/hotplug: add AP state transition stall timeout and backtrace
+    diagnostics
+  perf: arm_pmuv3: reserve cycle counter for kernel hardlockup watchdog
+  watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat
+    monitor
+  lkdtm/bugs & watchdog: add KUnit white-box and arm64 hardlockup
+    fault-injection tests
+
+ .../admin-guide/kernel-parameters.txt         |  48 ++
+ Documentation/admin-guide/sysctl/kernel.rst   |  32 ++
+ .../watchdog/watchdog-parameters.rst          |  11 +
+ arch/arm64/include/asm/kvm_para.h             |  33 ++
+ arch/arm64/include/asm/paravirt.h             |   9 +
+ arch/arm64/include/uapi/asm/Kbuild            |   2 -
+ arch/arm64/include/uapi/asm/kvm_para.h        |   2 +
+ arch/arm64/kernel/paravirt.c                  | 151 ++++++
+ drivers/misc/lkdtm/bugs.c                     | 103 +++++
+ drivers/perf/arm_pmuv3.c                      |  53 ++-
+ drivers/watchdog/sbsa_gwdt.c                  |  12 +-
+ drivers/watchdog/watchdog_core.c              |  75 ++++
+ drivers/watchdog/watchdog_dev.c               |   4 +-
+ include/linux/cpuhotplug.h                    |   7 +
+ include/linux/nmi.h                           |  23 +
+ include/linux/perf/arm_pmuv3.h                |   5 +
+ include/linux/watchdog.h                      |  30 ++
+ kernel/Makefile                               |   1 +
+ kernel/cpu.c                                  | 118 +++++-
+ kernel/watchdog.c                             | 416 +++++++++++++++++-
+ kernel/watchdog_kunit.c                       | 521 ++++++++++++++++++
+ lib/Kconfig.debug                             |  14 +
+ 22 files changed, 1639 insertions(+), 31 deletions(-)
+ create mode 100644 arch/arm64/include/asm/kvm_para.h
+ create mode 100644 arch/arm64/include/uapi/asm/kvm_para.h
+ create mode 100644 kernel/watchdog_kunit.c
+
+-- 
+2.32.0
