@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798499569;
-	b=WZljTi8bhif8SNcG42ZxvEbJodYjfwjoVEXC9HHQl9xEy+vemi//je0Dx4BpxIWmHyrk
-	 oTRcFZfCt0BTkr2FMUUxMjCKExc6mWwIHNSfksVl1xtccllzd2oHltv0NYjXn819OUfcU
-	 VGT7tLS7yact5Eu1Ghtl4uEimYIdoVqMHhnRyAp+qTD3cqtLypP1GAUphcilvvlkbMenq
-	 BIBBx8zxZ0cBP+/QuWdshXB2wJ5relBoVzJampmT5a5aaV9mnP57P6b1Ze2kTCgnuJzkR
-	 bUWCfE8AEi6KgLzXcxMRpK77Yt23QUpnal2xag6izvHXPAMaag+M65KilAPnCbzF7iw==
+	t=1798499743;
+	b=OmQW3pz/y1aNSUlt1I1SNtuemOFMduVhsw9AWpBXQZ3wj9rXHksY4TN1Af6d/2FXqUaP
+	 e/56rTV6K11b7Q17ucW6VzOvspz5dm4Iws/k04ATiErCd6EntyrGJd3HS9PiPgZ8/wa/w
+	 iyUUumIBXPqVg7REacCTBN5W7JXsXRA1azHK59dO5udJKu2OX7Quc/kiVjqCcMoEA6Mcf
+	 0iv1a3wFgB8fncko1lp6Y3/F9zZd4lIBppeSAEn+v1Mkq9gz380jkJUD7UC01GoBY0Cua
+	 xL+a6MqItLpm5v+NfaaTX1C1sHZp4w3bkf0dv+LzSy4NbpEHMJtrUEvoE5IcEOO/mdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798499569;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798499743;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=rlCwFmenzYa/e7vs+Ut7XEraByCnb0LGcEqEehi3WAU=;
-	b=utseAuq3GwPb5VqG7wDGG11RUs2cZRqz9MOvuTcNBNhx2lqpc1NG0w+oAn9K9zdtzvUS
-	 vSuqPlxryTgh6W/A4QehrDOgHRE8ETGln2SAaWCibUoxkDBqvGPPNGZdd8c70DwjhvjTo
-	 +G5Y0nzQ/gfY1N+X98MMuSQPOD6oIKQHTX33ES8prATHyLBAWAvjYts6eqcooPdld/wxP
-	 h6xp4N8Wb45RKpaLIypLzkg/lbfMX3ldzeUJf8PjRDdYuQQ2/eihbXE63wjhDPcO83zjH
-	 DpTNelFyai06NxmI19FAyF27tC/mpUdU2eX9aoPUv8/VMX+nkfrgt1jl3762Bgr40HQ==
+	bh=0a8sckcy8e3kH6e/gA04KM7qC1CHwUYvm8j+TkIeWOM=;
+	b=udRZFlRftl8GsYRlLfthDwWA2bTh5Oh6dnpvj28Xl7qcQI81fPd1gVRNgFC4BHxPWx4v
+	 /2UCrACI2AN/WKlkzuPeSvyZ+gJAM4mCzJj9sjLNClvj0XdM5unAUxts1wrblpizRi5Br
+	 hNO5mfVLWaYjI2AQCrVed2o8Kb5SiJkKRfnfCVodQaTMAKDT2+hxBDYH2WBqOK3vJkNWF
+	 r8vKuyh7bKyofkqzGakv5ac0H7zRPguov9h2xWHz3HX4iCGcSMcUmCayQKH7WJv4GNkHQ
+	 U44Git8d1D4eaY52cpuV3HtbY6CFexlai4aGPcQRoqLNN+Lt+eeuBfFPZsWQmXgNwzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FAZD/dxJ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFgJTf1o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69ECC606A31F;
-	Mon, 28 Dec 2026 23:12:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA9B606A31F;
+	Mon, 28 Dec 2026 23:15:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FAZD/dxJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D64C01F000DA;
-	Mon, 28 Dec 2026 23:12:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFgJTf1o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 627801F000DA;
+	Mon, 28 Dec 2026 23:15:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798499569;
-	bh=rlCwFmenzYa/e7vs+Ut7XEraByCnb0LGcEqEehi3WAU=;
+	s=k20260515; t=1798499742;
+	bh=0a8sckcy8e3kH6e/gA04KM7qC1CHwUYvm8j+TkIeWOM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FAZD/dxJSDQMzDKQGAQH4OOlO6+h406L9Pp3P+29bAmu6i2AE6lt2pjluyq0tubZq
-	 UgfF5+jcw+CTXnEMwRP4DaDttomasCouWQvoj2E85bYOdqfS0zHy5vL5fTvs4qPT8W
-	 W8kmHVM9VLdjj06NOiiQV/sVMyT+dRItA6HLRMU5ZRx+7GJOtNahU4WxgG53dAekMq
-	 DhTdBqcXikc2yNY466oJyJcTeB7HFFfvB9+fPDayQhjChwJ8XdQzkk1BpFmMIUAFsg
-	 Edb3oF686vR/apbTMGpF9ZfavCOJxf1DSGX/t1gz651GDyrmh52lVuo/nJ0EJF4UcO
-	 fyDvnC56wSXZg==
-Message-ID: <sashiko-outbox-290982@kernel.org>
+	b=NFgJTf1oYNWYa/PpOJlz8gbr0GxTqF6712yWpfkKSpS5bcaI2GPCpf7GLJijpePuW
+	 MlZb8wdX/GnQER1EQkGi8HoikkNPTmrptEmHlZufNc1+Mh2rAatdLgtsB0VbPF5To2
+	 7ABCBrZJIjxGyPh4Kfl/3D/oH43hIf5o7ZjwcsLRcAEiwIPNWDExFH7h2aZbdm4YU6
+	 O2z+4KhqDaWz4QQYcu6wPdWZkQcke7kR+3LYKDmdJv2IPzTj+h6y75kFzhtoRVyojT
+	 e5UPlQ5d39cp9bn6aXTWsoTdTjAtMgK2OSYVdvqUHe6N7HkFMbtrjySjQm44p6OZL5
+	 onCcpYbWfh44g==
+Message-ID: <sashiko-outbox-290986@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 5/7] perf: arm_pmuv3: reserve cycle counter for
- kernel hardlockup watchdog
+Subject: Re: [PATCH v3 6/7] watchdog: add cross-CPU idle diagnostics and
+ nohz_full heartbeat monitor
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hongyu Xie" <xiehongyu1@kylinos.cn>
 Cc: linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev, virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org, "Oliver
  Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>, "Michael S.
  Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261228225512.92926-6-xiehongyu1@kylinos.cn>
+In-Reply-To: <20261228225512.92926-7-xiehongyu1@kylinos.cn>
 References: <20261228225512.92926-1-xiehongyu1@kylinos.cn>
- <20261228225512.92926-6-xiehongyu1@kylinos.cn>
+ <20261228225512.92926-7-xiehongyu1@kylinos.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -63,308 +63,323 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 23:12:48 +0000
+Date: Mon, 28 Dec 2026 23:15:41 +0000
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] watchdog: signed-to-unsigned bug in
-  hardlockup_detector_perf_uses_cycles()
-- [Medium] perf: arm_pmu: strict all-CPU NMI check leaves watchdog
-  cycles unprotected
-- [Medium] perf: arm_pmuv3: stale hw.idx under-counts GP counters in
-  validate_group()
-- [Medium] watchdog: sticky wd_attr_using_fallback misclassifies
-  watchdog cycle usage
-- [Medium] watchdog: lockless reads race with
-  __lockup_detector_reconfigure()
-- [Medium] watchdog: lockless watchdog_cpumask reads race with sysctl
-  mutation
-- [Low] perf: arm_pmuv3: avoid watchdog checks when PMCCNTR_EL0 is
-  already used
-- [Low] watchdog: O(N_cpus) pmu_cpus scan ignores watchdog_cpus when
-  disabled
+- [Medium] watchdog: nohz monitor breaches HK_TYPE_DOMAIN and can starve
+  WQ_PERCPU work
+- [Medium] watchdog: nohz heartbeat register APIs clobber callers and
+  lack kernel-doc
+- [Medium] watchdog: pre-lock jiffies read in watchdog_nohz_mon_workfn()
+- [Medium] watchdog: add_timer_on()/add_timer_global() migrates running
+  monitor timer
+- [Low] watchdog: undocumented hotplug lock ordering in nohz heartbeat
+  API
+- [Low] watchdog: nohz heartbeat exports and sysctl have no production
+  callers
 --
 
-commit 74086a98eb63b12a5418de7a942150b034e0fa74
+commit 87b20e2d830eafbfb085fa157b2ea416d23c6718
 Author: Hongyu Xie <xiehongyu1@kylinos.cn>
 
-perf: arm_pmuv3: reserve cycle counter for kernel hardlockup watchdog
+watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat monitor
 
-This commit reserves PMCCNTR_EL0 for the perf hardlockup watchdog on
-NMI-capable ARMv8 PMUv3 PMUs by redirecting non-watchdog CPU_CYCLES
-events to general-purpose counters.
+This patch adds idle_cpu() and tick_nohz_tick_stopped_cpu() diagnostics to
+remote hardlockup reports and introduces a per-CPU lockless heartbeat
+monitor for isolated nohz_full CPUs controlled via the new
+/proc/sys/kernel/watchdog_nohz_thresh sysctl.
 
-> diff --git a/drivers/perf/arm_pmu.c b/drivers/perf/arm_pmu.c
-> index 1150695653892..d392461fa07f9 100644
-> --- a/drivers/perf/arm_pmu.c
-> +++ b/drivers/perf/arm_pmu.c
-> @@ -614,6 +614,35 @@ armpmu_find_irq_ops(const struct cpumask *affinity, =
-int irq)
->  	return ops;
->  }
-> =20
-> +static int armpmu_get_cpu_irq(struct arm_pmu *pmu, int cpu)
+> diff --git a/kernel/watchdog.c b/kernel/watchdog.c
+> index f9fb8223b7e49..d763e39c7645c 100644
+> --- a/kernel/watchdog.c
+> +++ b/kernel/watchdog.c
+
+[ ... ]
+
+> +static void watchdog_nohz_mon_timer_fn(struct timer_list *t)
 > +{
-> +	struct pmu_hw_events __percpu *hw_events =3D pmu->hw_events;
-> +
-> +	return per_cpu(hw_events->irq, cpu);
-> +}
-> +
-> +void armpmu_update_irq_nmi(struct arm_pmu *pmu)
-> +{
-> +	bool has_irq =3D false, all_nmi =3D true;
+> +	unsigned long flags;
 > +	int cpu;
 > +
-> +	for_each_cpu(cpu, &pmu->supported_cpus) {
-> +		const struct pmu_irq_ops *ops;
+> +	raw_spin_lock_irqsave(&watchdog_nohz_mask_lock, flags);
+> +	if (!READ_ONCE(sysctl_watchdog_nohz_thresh) ||
+> +	    cpumask_empty(&watchdog_nohz_hb_mask)) {
+> +		watchdog_nohz_mon_armed =3D false;
+> +	} else {
+> +		cpu =3D watchdog_nohz_mon_cpu;
+> +		if (cpu !=3D WORK_CPU_UNBOUND && cpu_online(cpu))
+> +			queue_work_on(cpu, system_long_wq,
+> +				      &watchdog_nohz_mon_work);
+> +		else
+> +			queue_work(system_long_wq, &watchdog_nohz_mon_work);
+> +	}
+> +	raw_spin_unlock_irqrestore(&watchdog_nohz_mask_lock, flags);
+> +}
 > +
-> +		if (!armpmu_get_cpu_irq(pmu, cpu)) {
-> +			all_nmi =3D false;
-> +			break;
-> +		}
-> +		has_irq =3D true;
-> +		ops =3D per_cpu(cpu_irq_ops, cpu);
-> +		if (ops !=3D &pmunmi_ops && ops !=3D &percpu_pmunmi_ops) {
-> +			all_nmi =3D false;
+> +static void watchdog_nohz_queue_mon_work_locked(int exclude_cpu)
+> +{
+> +	int hk_cpu =3D WORK_CPU_UNBOUND;
+> +	int c;
+> +
+> +	lockdep_assert_held(&watchdog_nohz_mask_lock);
+> +
+> +	/*
+> +	 * Pin both the 1 Hz timer and per-CPU system_long_wq work onto an
+> +	 * online housekeeping CPU outside watchdog_nohz_hb_mask without
+> +	 * calling smp_processor_id(), avoiding isolated-CPU timer jitter
+> +	 * and self-starvation if a monitored housekeeping CPU stalls.
+> +	 */
+> +	for_each_cpu_and(c, housekeeping_cpumask(HK_TYPE_TIMER),
+> +			 cpu_online_mask) {
+> +		if (c !=3D exclude_cpu &&
+> +		    !cpumask_test_cpu(c, &watchdog_nohz_hb_mask)) {
+> +			hk_cpu =3D c;
 > +			break;
 > +		}
 > +	}
-> +	WRITE_ONCE(pmu->irq_is_nmi, has_irq && all_nmi);
+
+[ ... ]
+
+> +	if (watchdog_nohz_mon_armed) {
+> +		bool timer_cpu_valid =3D
+> +			watchdog_nohz_mon_timer_cpu !=3D WORK_CPU_UNBOUND &&
+> +			watchdog_nohz_mon_timer_cpu !=3D exclude_cpu &&
+> +			cpu_online(watchdog_nohz_mon_timer_cpu) &&
+> +			!cpumask_test_cpu(watchdog_nohz_mon_timer_cpu,
+> +					  &watchdog_nohz_hb_mask);
+> +
+> +		if (timer_cpu_valid ||
+> +		    (hk_cpu =3D=3D WORK_CPU_UNBOUND &&
+> +		     watchdog_nohz_mon_timer_cpu =3D=3D WORK_CPU_UNBOUND))
+> +			return;
+> +		if (!timer_delete(&watchdog_nohz_mon_timer))
+> +			return;
+> +	} else {
+> +		watchdog_nohz_mon_timer.expires =3D jiffies + HZ;
+> +		watchdog_nohz_mon_armed =3D true;
+> +	}
+
+[Severity: Medium]
+Can this pin the 1 Hz monitor timer and work item onto a domain-isolated
+CPU, and can the WQ_PERCPU work item be stranded if the monitor CPU
+registers itself?
+
+watchdog_nohz_queue_mon_work_locked() only filters candidate CPUs against
+housekeeping_cpumask(HK_TYPE_TIMER), ignoring HK_TYPE_DOMAIN (isolcpus=3Ddo=
+main
+and dynamic cpuset isolated partitions).  Because add_timer_on() sets
+TIMER_PINNED and system_long_wq is WQ_PERCPU, any domain- or cpuset-isolated
+CPU chosen here receives 1 Hz timer interrupts and kworker wakeups
+indefinitely.
+
+Using WQ_PERCPU system_long_wq also creates a starvation race when the
+current monitor CPU registers itself right after the timer fires:
+
+CPU0 (timer softirq)              CPU1 (monitor CPU)
+watchdog_nohz_mon_timer_fn()
+  queue_work_on(1, system_long_wq,
+                &watchdog_nohz_mon_work)
+                                  watchdog_nohz_heartbeat_register(1)
+                                    watchdog_nohz_queue_mon_work_locked()
+                                      timer_delete() -> 0
+                                      return;
+                                  <enters RT/non-preemptible poll loop>
+                                  <events_long kworker never runs>
+                                    <-- monitor permanently blinded
+
+Because watchdog_nohz_mon_work remains pending on CPU1's per-CPU worker pool
+and watchdog_nohz_mon_armed stays true, stall detection is permanently
+blinded for CPU1 and every other registered CPU.  Filtering candidate CPUs
+against HK_TYPE_DOMAIN in addition to HK_TYPE_TIMER and queueing onto an
+unbound workqueue such as system_dfl_long_wq avoids both issues.
+
+> +	watchdog_nohz_mon_timer_cpu =3D hk_cpu;
+> +	if (hk_cpu !=3D WORK_CPU_UNBOUND)
+> +		add_timer_on(&watchdog_nohz_mon_timer, hk_cpu);
+> +	else
+> +		add_timer_global(&watchdog_nohz_mon_timer);
 > +}
 
 [Severity: Medium]
-Does requiring every CPU in pmu->supported_cpus to have an NMI leave
-active watchdog events unprotected on partially-NMI PMUs?
+Can add_timer_on() or add_timer_global() migrate watchdog_nohz_mon_timer
+while watchdog_nohz_mon_timer_fn() is still running on the old timer base?
 
-On arm64, arch_perf_nmi_is_available() checks the global has_nmi flag via
-arm_pmu_irq_is_nmi(), which becomes true as soon as any CPU gets an NMI.
-Once that probe succeeds, watchdog_hardlockup_enable() creates a pinned
-CPU_CYCLES watchdog event on every online CPU in watchdog_cpumask.  If a
-single CPU in pmu->supported_cpus has irq =3D=3D 0 or falls back to a normal
-IRQ, armpmu_update_irq_nmi() clears pmu->irq_is_nmi for the entire PMU,
-disabling PMCCNTR_EL0 reservation in
-armv8pmu_cycle_reserved_for_watchdog() even on sibling CPUs that do have
-NMI interrupts and active watchdogs.
+watchdog_nohz_mon_timer_fn() releases watchdog_nohz_mask_lock before
+returning to expire_timers(), leaving base_old->running_timer set:
 
-> diff --git a/drivers/perf/arm_pmuv3.c b/drivers/perf/arm_pmuv3.c
-> index 6dff978deca3b..e5aaaf6d7ec79 100644
-> --- a/drivers/perf/arm_pmuv3.c
-> +++ b/drivers/perf/arm_pmuv3.c
+CPU0 (base_old)                   CPU1
+expire_timers()
+  base_old->running_timer =3D timer
+  watchdog_nohz_mon_timer_fn()
+    watchdog_nohz_mon_armed =3D false
+    unlock(&watchdog_nohz_mask_lock)
+                                  watchdog_nohz_heartbeat_register()
+                                    watchdog_nohz_queue_mon_work_locked()
+                                      add_timer_on(timer, hk_cpu)
+                                        migrates timer->flags to new_base
+                                          <-- base_old->running_timer stale
+  base_old->running_timer =3D NULL
 
-[ ... ]
-
->  static bool armv8pmu_can_use_pmccntr(struct pmu_hw_events *cpuc,
->  				     struct perf_event *event)
->  {
->  	struct arm_pmu *cpu_pmu =3D to_arm_pmu(event->pmu);
->  	struct hw_perf_event *hwc =3D &event->hw;
->  	unsigned long evtype =3D hwc->config_base & ARMV8_PMU_EVTYPE_EVENT;
-> +	int cpu =3D event->cpu;
-> =20
->  	if (evtype !=3D ARMV8_PMUV3_PERFCTR_CPU_CYCLES)
->  		return false;
-> =20
-> +	if (cpu < 0 && cpuc =3D=3D raw_cpu_ptr(cpu_pmu->hw_events))
-> +		cpu =3D raw_smp_processor_id();
-> +
-> +	if (armv8pmu_cycle_reserved_for_watchdog(cpu_pmu, event, cpu))
-> +		return false;
-
-[Severity: Medium]
-Can declining PMCCNTR_EL0 dynamically here cause validate_group() to
-under-count general-purpose counters for an already-active 64-bit
-CPU_CYCLES group leader on pre-FEAT_PMUv3p5 CPUs?
-
-If a 64-bit non-rdpmc CPU_CYCLES leader with attr.exclusive =3D 1 is opened
-while nmi_watchdog is disabled, armpmu_add() places it on PMCCNTR_EL0
-(event->hw.idx =3D ARMV8_PMU_CYCLE_IDX).  Enabling nmi_watchdog then fails
-with -EBUSY on that CPU without rescheduling the leader, leaving its
-hw.idx at 31 while armv8pmu_cycle_reserved_for_watchdog() now returns
-true.  When perf_event_open() later adds siblings, validate_group() calls
-armv8pmu_get_event_idx() with leader->hw.idx still 31, so after declining
-PMCCNTR_EL0, armv8pmu_event_is_chained() checks
-idx < ARMV8_PMU_MAX_GENERAL_COUNTERS (31 < 31) and returns false.
-
-armv8pmu_get_event_idx() then reserves 1 GP counter instead of a chained
-pair, admitting an over-committed group that cannot be scheduled once the
-leader moves onto GP counters.  Checking chaining capability directly
-instead of relying on event->hw.idx after PMCCNTR_EL0 is declined avoids
-the mismatch.
+add_timer_on() sets TIMER_PINNED before lock_timer_base() and migrates
+timer->flags to new_base without checking base->running_timer !=3D timer.
+Switching between add_timer_on() and add_timer_global() similarly flips
+TIMER_PINNED before lock_timer_base(), switching between BASE_LOCAL and
+BASE_GLOBAL and bypassing __mod_timer()'s running_timer guard.  Once
+migrated, timer_delete_sync() in proc_watchdog_nohz_thresh() locks the new
+base and can return while watchdog_nohz_mon_timer_fn() is still executing on
+base_old.
 
 [ ... ]
 
-> @@ -1024,12 +1078,13 @@ static int armv8pmu_get_event_idx(struct pmu_hw_e=
-vents *cpuc,
->  	if (armv8pmu_can_use_pmccntr(cpuc, event)) {
->  		if (!test_and_set_bit(ARMV8_PMU_CYCLE_IDX, cpuc->used_mask))
->  			return ARMV8_PMU_CYCLE_IDX;
-> -		else if (armv8pmu_event_is_64bit(event) &&
-> -			   armv8pmu_event_want_user_access(event) &&
-> -			   !armv8pmu_has_long_event(cpu_pmu))
-> -				return -EAGAIN;
->  	}
-> =20
-> +	if (armv8pmu_event_is_64bit(event) &&
-> +	    armv8pmu_event_want_user_access(event) &&
-> +	    !armv8pmu_has_long_event(cpu_pmu))
-> +		return -EAGAIN;
-
-[Severity: Low]
-Can this check !test_bit(ARMV8_PMU_CYCLE_IDX, cpuc->used_mask) before
-calling armv8pmu_can_use_pmccntr()?
-
-Now that the 64-bit rdpmc -EAGAIN check is hoisted out, calling
-armv8pmu_can_use_pmccntr() first runs the cross-TU watchdog helpers and
-bitmap_weight() on every CPU_CYCLES armpmu_add() during context switches
-and multiplexing ticks, even though ARMV8_PMU_CYCLE_IDX is already set in
-cpuc->used_mask whenever the watchdog is active.
-
-> diff --git a/kernel/watchdog_perf.c b/kernel/watchdog_perf.c
-> index a4f677c16b206..443127850fec5 100644
-> --- a/kernel/watchdog_perf.c
-> +++ b/kernel/watchdog_perf.c
-
-[ ... ]
-
-> +bool hardlockup_detector_perf_uses_cycles(int cpu,
-> +					  const struct cpumask *pmu_cpus,
-> +					  u64 raw_mask, u64 raw_cycles)
-> +{
-> +	const struct perf_event_attr *attr =3D READ_ONCE(wd_attr_using_fallback=
-) ?
-> +					     &fallback_wd_hw_attr : &wd_hw_attr;
-> +	bool is_cycles;
+> +	for_each_cpu(cpu, &watchdog_nohz_scan_mask) {
+> +		struct watchdog_nohz_hb_cnt *cnt =3D
+> +			per_cpu_ptr(&watchdog_nohz_hb_cnts, cpu);
+> +		struct watchdog_nohz_hb_mon *mon =3D
+> +			per_cpu_ptr(&watchdog_nohz_hb_mons, cpu);
+> +		unsigned long cpu_now =3D jiffies;
+> +		unsigned long flags;
+> +		unsigned long beats =3D 0;
+> +		bool stalled =3D false;
 > +
-> +	if (attr->type =3D=3D PERF_TYPE_HARDWARE &&
-> +	    attr->config =3D=3D PERF_COUNT_HW_CPU_CYCLES)
-> +		is_cycles =3D true;
-> +	else if (raw_mask && attr->type =3D=3D PERF_TYPE_RAW &&
-> +		 (attr->config & raw_mask) =3D=3D raw_cycles)
-> +		is_cycles =3D true;
-> +	else
-> +		is_cycles =3D false;
+> +		if (!cpu_online(cpu) || !READ_ONCE(mon->registered))
+> +			continue;
 > +
-> +	if (!is_cycles || cpu >=3D nr_cpu_ids)
-> +		return false;
-
-[Severity: High]
-Does cpu >=3D nr_cpu_ids convert negative cpu values to unsigned int and
-make the entire cpu < 0 path unreachable dead code?
-
-nr_cpu_ids is unsigned int, so for per-task events where cpu is -1,
-(unsigned int)-1 is UINT_MAX >=3D nr_cpu_ids and this returns false
-immediately.  That breaks perf_event_open() validation for per-task
-CPU_CYCLES events: __armv8_pmuv3_map_event() fails to reject 64-bit rdpmc
-events with -EOPNOTSUPP on pre-FEAT_PMUv3p5 CPUs, and validate_group()
-admits unschedulable full counter groups that then fail with -EAGAIN in
-armpmu_add().
-
-Checking (cpu >=3D 0 && (unsigned int)cpu >=3D nr_cpu_ids) fixes the
-comparison.
-
-> +	if (cpu >=3D 0) {
-> +		if (READ_ONCE(per_cpu(watchdog_ev, cpu)))
-> +			return true;
-> +		return (READ_ONCE(watchdog_enabled) &
-> +			WATCHDOG_HARDLOCKUP_ENABLED) &&
-> +		       READ_ONCE(watchdog_thresh) > 0 &&
-
-[Severity: Medium]
-Can these lockless reads race with __lockup_detector_reconfigure() and
-briefly bypass PMCCNTR_EL0 reservation while the hardlockup detector
-stays enabled?
-
-CPU0                                CPU1
-__lockup_detector_reconfigure()
-  softlockup_stop_all()
-    watchdog_ev =3D NULL
-  lockup_detector_update_enable()
-    watchdog_enabled =3D 0
-                                    hardlockup_detector_perf_uses_cycles()
-                                      READ_ONCE(watchdog_ev) =3D=3D NULL
-                                      READ_ONCE(watchdog_enabled) =3D=3D 0
-                                        <-- returns false
-    watchdog_enabled |=3D HARDLOCKUP
-
-Because lockup_detector_update_enable() zeroes watchdog_enabled before
-re-setting WATCHDOG_HARDLOCKUP_ENABLED, a concurrent perf_event_open()
-during a sysctl update (such as changing watchdog_thresh) can admit
-64-bit rdpmc cycle events or over-committed groups.  The plain writes to
-watchdog_enabled, watchdog_thresh, and this_cpu_write(watchdog_ev, ...)
-also introduce data races against these READ_ONCE() loads.
-
-Computing the new watchdog_enabled value in a local variable and
-publishing it, watchdog_thresh, and watchdog_ev with WRITE_ONCE() closes
-the window and the data races.
-
-> +		       cpumask_test_cpu(cpu, &watchdog_cpumask);
-> +	}
-
-[Severity: Medium]
-Does reading watchdog_cpumask locklessly here (and via
-cpumask_intersects() and cpumask_empty() below) race with sysctl updates?
-
-CPU0                              CPU1
-proc_watchdog_cpumask()
-  proc_do_large_bitmap()
-    bitmap_copy(watchdog_cpumask)
-                                  hardlockup_detector_perf_uses_cycles()
-                                    cpumask_test_cpu(cpu, &watchdog_cpumask)
-                                      <-- data race / torn read
-  proc_watchdog_update()
-    cpumask_and(&watchdog_cpumask, ...)
-
-proc_watchdog_cpumask() mutates watchdog_cpumask in place under
-watchdog_mutex with non-atomic multi-word bitmap operations, while
-armpmu_add() calls this under ctx->lock without watchdog_mutex.  This
-causes data races, torn reads when NR_CPUS > BITS_PER_LONG, and transient
-observation of unmasked impossible CPU bits before cpumask_and() strips
-them.
-
-> +	if (pmu_cpus) {
-> +		unsigned int c;
-> +
-> +		for_each_cpu(c, pmu_cpus) {
-> +			if (READ_ONCE(per_cpu(watchdog_ev, c)))
-> +				return true;
+> +		raw_spin_lock_irqsave(&mon->lock, flags);
+> +		if (mon->registered) {
+> +			beats =3D READ_ONCE(cnt->beats);
+> +			stalled =3D watchdog_nohz_hb_check_one(beats,
+> +							     &mon->saved_beats,
+> +							     &mon->last_advance_jiffies,
+> +							     &mon->warned,
+> +							     cpu_now,
+> +							     secs_to_jiffies(thresh));
 > +		}
+> +		raw_spin_unlock_irqrestore(&mon->lock, flags);
 
-[Severity: Low]
-Once the cpu >=3D nr_cpu_ids bug above is fixed, will this loop scan every
-remote per-CPU watchdog_ev cacheline in pmu_cpus even when the watchdog
-is disabled?
+[Severity: Medium]
+Can reading jiffies outside mon->lock move mon->last_advance_jiffies
+backwards and trigger spurious stall alerts?
 
-watchdog_cpus is already maintained across watchdog_hardlockup_enable()
-and watchdog_hardlockup_disable(), so atomic_read(&watchdog_cpus) =3D=3D 0
-guarantees all per_cpu(watchdog_ev, c) entries are NULL.  Gating this
-loop on atomic_read(&watchdog_cpus) > 0 avoids an unnecessary O(N_cpus)
-scan on every per-task CPU_CYCLES perf_event_open() and validate_group()
-when nmi_watchdog is off.
+If the kworker is preempted between sampling cpu_now and locking mon->lock,
+a concurrent proc_watchdog_nohz_thresh() lowering the threshold can rearm
+mon->last_advance_jiffies =3D jiffies under mon->lock.  When the kworker
+resumes and observes a beat increment, watchdog_nohz_hb_check_one()
+overwrites mon->last_advance_jiffies with the older cpu_now, causing the
+next scan to fire a spurious stall alert and NMI backtrace on a healthy
+isolated CPU.  Sampling jiffies inside mon->lock alongside
+READ_ONCE(cnt->beats) closes this window.
 
 [ ... ]
 
-> @@ -134,6 +194,8 @@ static struct perf_event *hardlockup_detector_event_c=
-reate(unsigned int cpu)
->  		wd_attr->sample_period =3D hw_nmi_get_sample_period(watchdog_thresh);
->  		evt =3D perf_event_create_kernel_counter(wd_attr, cpu, NULL,
->  						       watchdog_overflow_callback, NULL);
-> +		if (!IS_ERR(evt))
-> +			WRITE_ONCE(wd_attr_using_fallback, true);
->  	}
+> +void watchdog_nohz_heartbeat_register(unsigned int cpu)
+> +{
+> +	struct watchdog_nohz_hb_cnt *cnt;
+> +	struct watchdog_nohz_hb_mon *mon;
+> +	unsigned long flags;
+> +	bool online;
+> +
+> +	if (cpu >=3D nr_cpu_ids)
+> +		return;
+> +	cnt =3D per_cpu_ptr(&watchdog_nohz_hb_cnts, cpu);
+> +	mon =3D per_cpu_ptr(&watchdog_nohz_hb_mons, cpu);
+> +
+> +	cpus_read_lock();
+> +	raw_spin_lock_irqsave(&mon->lock, flags);
+> +	mon->saved_beats =3D READ_ONCE(cnt->beats);
+> +	mon->last_advance_jiffies =3D jiffies;
+> +	mon->warned =3D false;
+> +	WRITE_ONCE(mon->registered, true);
 
 [Severity: Medium]
-Can latching a single global wd_attr_using_fallback flag here permanently
-misclassify non-cycle watchdogs on other CPUs or PMUs?
+Can concurrent callers of watchdog_nohz_heartbeat_register() on the same CPU
+clobber each other's monitoring state?
 
-Nothing ever clears wd_attr_using_fallback on primary success or watchdog
-disablement, and hardlockup_detector_perf_uses_cycles() applies it
-globally instead of checking per-CPU state.  When nmi_watchdog=3Dr<raw>
-selects a non-cycle event, a single fallback on one CPU (for example due
-to a heterogeneous cluster rejecting the raw event or a transient -EBUSY)
-permanently forces PMCCNTR_EL0 reservation on all CPUs and PMUs,
-stranding PMCCNTR_EL0 and rejecting pre-FEAT_PMUv3p5 64-bit rdpmc cycle
-events even where the watchdog is not using CPU_CYCLES.
+Because struct watchdog_nohz_hb_mon tracks only a single boolean registered
+flag and watchdog_nohz_heartbeat_register() returns void, a second caller on
+the same CPU (such as an LKDTM test racing with a polling thread or driver)
+silently overwrites saved_beats, last_advance_jiffies, and warned, and the
+first caller to invoke watchdog_nohz_heartbeat_unregister() unconditionally
+disarms stall monitoring for the other caller.  Invalid CPU numbers
+(cpu >=3D nr_cpu_ids) are also silently ignored rather than returning -EINV=
+AL.
+
+None of the five newly exported APIs (watchdog_nohz_heartbeat_register(),
+watchdog_nohz_heartbeat_unregister(), watchdog_nohz_heartbeat_kick(),
+watchdog_nohz_heartbeat_is_registered(), and
+watchdog_nohz_heartbeat_thresh()) have kernel-doc comments documenting their
+locking, sleepability, or single-writer pinned-CPU requirements.
+
+[ ... ]
+
+> +void watchdog_nohz_heartbeat_unregister(unsigned int cpu)
+> +{
+> +	struct watchdog_nohz_hb_mon *mon;
+> +	unsigned long flags;
+> +
+> +	if (cpu >=3D nr_cpu_ids)
+> +		return;
+> +	mon =3D per_cpu_ptr(&watchdog_nohz_hb_mons, cpu);
+> +	raw_spin_lock_irqsave(&mon->lock, flags);
+> +	WRITE_ONCE(mon->registered, false);
+> +	mon->warned =3D false;
+> +	raw_spin_lock(&watchdog_nohz_mask_lock);
+> +	cpumask_clear_cpu(cpu, &watchdog_nohz_hb_mask);
+> +	raw_spin_unlock(&watchdog_nohz_mask_lock);
+> +	raw_spin_unlock_irqrestore(&mon->lock, flags);
+> +
+> +	/* Ensure no in-flight monitor work still targets this CPU. */
+> +	flush_work(&watchdog_nohz_mon_work);
+> +}
+> +EXPORT_SYMBOL_GPL(watchdog_nohz_heartbeat_unregister);
+
+[Severity: Low]
+Does flush_work(&watchdog_nohz_mon_work) introduce an undocumented ABBA
+deadlock with cpu_hotplug_lock if watchdog_nohz_heartbeat_unregister() is
+called from CPU hotplug teardown or while holding cpus_read_lock()?
+
+CPU0 (hotplug teardown)           CPU1 (kworker)
+----                              ----
+lock(&cpu_hotplug_lock)
+flush_work(&watchdog_nohz_mon_work)
+                                  watchdog_nohz_mon_workfn()
+                                    lock(&cpu_hotplug_lock)
+
+ *** DEADLOCK ***
+
+CPU0: cpuhp teardown -> watchdog_nohz_heartbeat_unregister() -> flush_work()
+CPU1: watchdog_nohz_mon_workfn() -> cpus_read_lock()
+
+watchdog_nohz_heartbeat_register() also acquires cpus_read_lock() directly
+and would deadlock if called from a CPU hotplug online or smpboot unpark
+callback.  Neither exported function documents these sleepability and
+hotplug-context restrictions.
+
+[ ... ]
+
+> @@ -1402,6 +1816,15 @@ static const struct ctl_table watchdog_sysctls[] =
+=3D {
+>  		.mode		=3D 0644,
+>  		.proc_handler	=3D proc_watchdog_cpumask,
+>  	},
+> +	{
+> +		.procname	=3D "watchdog_nohz_thresh",
+> +		.data		=3D &sysctl_watchdog_nohz_thresh,
+> +		.maxlen		=3D sizeof(unsigned int),
+> +		.mode		=3D 0644,
+> +		.proc_handler	=3D proc_watchdog_nohz_thresh,
+> +		.extra1		=3D SYSCTL_ZERO,
+> +		.extra2		=3D (void *)&six_hundred,
+> +	},
+
+[Severity: Low]
+Are there any production in-tree callers for the five new EXPORT_SYMBOL_GPL
+heartbeat functions and the /proc/sys/kernel/watchdog_nohz_thresh sysctl?
+
+Across this series, the only in-tree callers are KUnit and LKDTM tests, and
+userspace nohz_full polling workloads cannot invoke kernel-only exports,
+leaving five unused exports and an inert permanent sysctl ABI.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228225512.9292=
-6-1-xiehongyu1@kylinos.cn?part=3D5
+6-1-xiehongyu1@kylinos.cn?part=3D6
