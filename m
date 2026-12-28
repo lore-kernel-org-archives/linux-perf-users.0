@@ -1,59 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798500104;
-	b=a1lGrFRk5WDW8tJ0OhSyIX/vG6QTOCtyxVNxBo8sKkBApFfFI237Ttlwo1/xqPdFBiPA
-	 Z83+8JsbRjt8wmhTTwFPJ6TY8WVmW2vwxY8lPw/CoyMuoBvTJMO3XRd57jU/1nRwX033w
-	 yDfr2iZNueuAWu3fKz7mamqcoCVhWUWPmOFfz6/gnQ+rixIgaiH6e45XNU/lw3kgTDWWY
-	 IF2sLnKd+cP+APooOw5ZHEwpoUUe2LYE0XMyBtVocJWHii5G9oCPf/k5DLtCX99dwVG5k
-	 O1/iK927H6meiTbZ3t5pRrx9R9g5FqD+SjuUxBPoXfFHYjZqx/dHJYjuLFlDlwAcHVw==
+	t=1798500123;
+	b=xK0pDAE7VtwFLIKV7DLwWoSFhuni2n4JGVfsd3oOSSzOLGHmt65fpAez9brhd5mF5E3k
+	 NhnWAYgw3jT2bNEQETowVXHMnoXNeLl7DTdq71Cfz+FVICly5/eWqIVb50MP/lkp2oeIZ
+	 YzkDeweGITrOf9HmPrYZ00BkPSX6E4ZknZUShuBidQB/ZkxkOcI9EvpZlgLtK/KNmkCxK
+	 CvQB/sEhsgqcd+AhQhn1uUy43WIYb0N+DdOowewN4TUI6r09uV0fTNtsohTwsc7C7wDvb
+	 jojzkEkiH4erQa7umR3dFjqhWeEn/KqPw7nAPE2WWccomE1HXspiTCgsFXXiOOYGlgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798500104;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9cyGRxcUNSFXevU4ipwnMgVD6khIepmQy4kHvDVU7OM=;
-	b=OMFcptVvltd0ujEgmTYbBEs5AZGBEj6YnHSl8SkekMFJ+OjbBgt2VwWYsVaX9mx1uuCC
-	 22iDcEf+XtyAahfWldifeTPBE+/aov9FI5Zzbe2sHgYDBS6aL+ybvkAvM65KMrdaYwTXi
-	 NsxFACIeDntYy37UzzUwsZWNK2NoBkDvNz8N9YZxN7nYE4GmZ8NDMTwWSugjM7jPCmA7R
-	 dzk6z2qI28hD6bCaF1irTQlniyVevMxSaQRumrwHQWYbwTUJtwASour393aE3V+JaXE3L
-	 OaFwChQItro6c0xBxHRrn9LKBU6l4RRFOWaDUoa+4OXqNnfLp6xZF8MBaiMFqn7dMjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798500123;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=2JnT3QTNBULTVcqdptuJKT3Gzm/yBQP5KAe0P6QFJ+o=;
+	b=Yh/lOYkwnFggeleV6Da7/59NGOO1vT9SCIXfKeMW+nOo0NJVm+tAHZKGudDZQQG8DdDl
+	 ZcF/iD51Ak6WVssUvEF/RVWPAzIOI5kduXA7VVkkE9yAZcW4p7yjIDNIy/5oUnpOv7zOj
+	 J+R3zElSBC+4UfVTlmFWSH5F0R9wXCsrucYRd5hXO48OmLXcRc8qA0/9gZtbymZJguYXe
+	 3B1vZZplaQQSbEIWPi4NkzdbFEkCcRuFrg+0iQIjec/ftFkETanPYuAoqfF26EcugoSst
+	 B/xv1fq3WdZ3KU/z3Tatyucw5ADvvyZXI4zCVf+NSq/MF+smjHN+HTD5FU5/ppTVDvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UMEbd4LO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VdKrztRG;
+	arc=none smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED3B606A31F;
-	Mon, 28 Dec 2026 23:21:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14CB6606A31F
+	for <linux-perf-users@vger.kernel.org>; Mon, 28 Dec 2026 23:22:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14CB6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UMEbd4LO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEDC11F000D9;
-	Mon, 28 Dec 2026 23:21:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798500104;
-	bh=9cyGRxcUNSFXevU4ipwnMgVD6khIepmQy4kHvDVU7OM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UMEbd4LO73EQg9udvLw7jh4ilyPiWPc2o1QMhHBJKI0LROQ/mALaUpUEwqqBTD8Mf
-	 VqLBAULcq9wX829gVQ4bHIcKTV50dwFMl7nvB1ia/kE/4ejVszCAUi/uvQoHZH90PZ
-	 Wa1+hj/tTsYOFzJvti7Sqbg7aIdTWFLgaOicEeZZyyNxLWV1EZ/sEkFOeqFOOc6pVV
-	 rtzovv9j+UMOdxSotfdVQ/+LgisspiIc0VHRB0OY87pSYnS8FJXtGfHhBKaGlPyJfE
-	 fzCgpBMabx2WW2Hgec8M3YoSRoaDK2/qQUa1wh9WG7W0zJharov5VKfNw/k0E1mGm1
-	 YR9sky4GgIpiQ==
-Message-ID: <sashiko-outbox-290991@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 7/7] lkdtm/bugs & watchdog: add KUnit white-box and
- arm64 hardlockup fault-injection tests
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hongyu Xie" <xiehongyu1@kylinos.cn>
-Cc: linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev, virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org, "Oliver
- Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>, "Michael S.
- Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261228225512.92926-8-xiehongyu1@kylinos.cn>
-References: <20261228225512.92926-1-xiehongyu1@kylinos.cn>
- <20261228225512.92926-8-xiehongyu1@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VdKrztRG
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b9217a01f6so44650847b3.0
+        for <linux-perf-users@vger.kernel.org>; Mon, 28 Dec 2026 15:22:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798500122; x=1799104922; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2JnT3QTNBULTVcqdptuJKT3Gzm/yBQP5KAe0P6QFJ+o=;
+        b=VdKrztRG3Y6hQiVAzjOB/d3lUUQj7Oct1pSlBZADMc7yEkdVi+Rg4A1gci56Nn5Q8J
+         ZPkLA/A780REzHSXmvKpQ4q8CJ/bofvKqShPpnIltuwQJaAN8+5u9wI0/9QAx7i0A9hF
+         TSCmvBVM1JTuUn37VuvAPkNJKjWcvJ+OZZamcXfm2bxFyh7Aehegozov9wVdm8NKkonW
+         UW5YpAJAO4Z2SU9qNQ23lvWg6xhWiSIaHDV78v8mMG3Kby4BHNrS2pdIJ1x4bJnNZ5Ux
+         D+b99Wr5DhQTYpOrXdF+MsgjT/RWO8qTm/q1vpz1+zbmtzunvSUJfFRie57m7jJO6+m7
+         huVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798500122; x=1799104922;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2JnT3QTNBULTVcqdptuJKT3Gzm/yBQP5KAe0P6QFJ+o=;
+        b=h/LHcmWQozJJTXzAaoBYtAuXzo1/M3ZE7BueKo3dwv7bwvW++8vkkG8irZbz5i80wb
+         7FcggPM56vYKwlhZVsR8wW76etq8lUgSPU8qdSfvjFAwT5eSVhLBHkNG44B1AKz2r8YD
+         cj8dv45rAQhI2vxO9dbgYvW61yCTxrdk2ZBUvd3H6xhIbFjiGqybUaE42SklQ5rz9dqi
+         JfRpZP+MDT+DNbkqLvGjVtyN7v0FK+12LtPn3VTJv0OxqutY7j7DkKzqPJMtz7tFzNLd
+         e038N/0K6U+aXvOqz/nvrYkA74WgzMgYt2/X3v/Wd9qoUBcRUa5rBqWJvBd4vHgb+deZ
+         Lh+A==
+X-Forwarded-Encrypted: i=1; AL+hErG6iXIpU2GhKSMTiGE42PmQr3qTAYOgnIz/LrHPsEVW7JPIjnQh8MT1j6HXQlvrBvScAImFpUM6cGtcWMVXKfwo@vger.kernel.org
+X-Gm-Message-State: AB4q+uGoJV6dOUFh6HVemUFidaK9jgQsWsGxycoaRhCpuBDpoTIovvta
+	s6GkChOb+T4YpULOjPQ6iVt7sQjuCZvXKYDtEujpzu0QUPHheBuA/Jf8
+X-Gm-Gg: AZFdTZfiEUHTwDkAxKeKm0RMRcIR+DzxYqhLQcJ6JFHnOa9YjEzy1HHm5z3p3nzVfRb
+	LY5wpIuf3TeNJpPoXrl2bLthEvTQO3g/zvoQnvwhk6YCiCJkAOyXElYggWeWfKaUtH76Z4+mNpt
+	6+FpHhwL7bVKLTvFkj5xkiT1q1e0MDzZvK9DvFRmkgrGN5h5p7SuVYehfeqQ+KhZE8jZm6jtrdY
+	2+cx7DfHD4v1imPLWxuVETIIqLaCJVNlEgm/cALGaf332AlzpLcmv532SfN/NEFrS7CZeJhrbd2
+	SjsbZDHrjwRCQefghT74SJ5fRbPq9Z3Vt2dX+a8dQ9972zQ8C+NHaCY6Clt4Z9mHgV9K2IzgQbA
+	A2EQ/jS/wkt1zDHM/gvjFlHi25Q0LEhq+s0HeNXCrtgBID3XvXi0+NL8rb/b8eIrtW9U2dAznNu
+	G2vXM2V+9XwMBNvppLW+Oam4ci02FIzOTIvnQAbeBWJgF9Usp9XZuZuCJD2UeP6t0RiZaQ0akPC
+	/LpmjC1Iv5tYgHaB8Xz9f7gtIJa3wFkXdPoK74SBbjne3qEqiVJDb9qQW9lwiUW2qN5ECXV+s4e
+	yDB75iNfbE19ssW6W4EvgGIsJV3SMyrEYBiDzyq/a1kbWWOHphi187gMP3p7fx4CRJPEjmmHJLd
+	sjXQO1n5UkLGSXQSBxpg0M9+gEq/Aud6PzhLx3uPhjS/qzwW7luHQ0hWzc4b3LJwt
+X-Received: by 2002:a05:690c:d91:b0:8b9:4207:c0b7 with SMTP id 00721157ae682-8b94207ceabmr34151757b3.62.1798500121956;
+        Mon, 28 Dec 2026 15:22:01 -0800 (PST)
+Received: from codey.elf-ladon.ts.net ([2600:1700:22f5:3930::a])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2ef25dbsm128689047b3.34.2026.12.28.15.22.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 15:22:01 -0800 (PST)
+From: Lalit Maganti <lalitmaganti@gmail.com>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+Cc: Arnaldo Melo <arnaldo.melo@gmail.com>,
+	Alireza Haghdoost <haghdoost@uber.com>,
+	Ian Rogers <irogers@google.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/5] perf data: Add --to-pprof conversion support
+Date: Mon, 28 Dec 2026 23:21:59 +0000
+Message-ID: <20261228232159.4725-1-lalitmaganti@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <98100168-9756-48F0-B5FD-3138FF852AE0@gmail.com>
+References: <98100168-9756-48F0-B5FD-3138FF852AE0@gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -63,223 +109,56 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 23:21:43 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] lkdtm: unpinned lkdtm_NOHZ_HB_STALL() kicks wrong CPU
-  heartbeat counter
-- [Medium] lkdtm: unpinned lkdtm_CPUHP_AP_STALL() can starve timeout or
-  miss target
-- [Medium] lkdtm: lkdtm_HARDLOCKUP_WFI() wakes immediately on pending
-  GIC IRQs
-- [Low] lkdtm: lkdtm_NOHZ_HB_STALL() msleep() can exceed hung-task
-  timeout
-- [Low] watchdog: unpinned p6_s4_nohz_heartbeat_stall_and_api_test()
-  kicks wrong CPU
-- [Low] lkdtm: missing mutex and TOCTOU registration race in
-  lkdtm_NOHZ_HB_STALL()
-- [Low] watchdog: unpinned kick/TOCTOU in
-  p6_s4_nohz_heartbeat_stall_and_api_test()
---
+On Mon, Dec 28, 2026 at 06:50:02PM -0300, Arnaldo Melo wrote:
+> I'll post a series for generating Firefox profiler from perf data as
+> well, planning to then move to perfetto output from perf data as well,
+> not using perf script.
 
-commit 3d0f22e620440a3724141a49781067f8779468a4
-Author: Hongyu Xie <xiehongyu1@kylinos.cn>
+Thanks Namhyung and Arnaldo for looping me in!
 
-lkdtm/bugs & watchdog: add KUnit white-box and arm64 hardlockup fault-injec=
-tion tests
+Sharing the protobuf encoder within perf sounds great. Perfetto only
+needs varints and length-delimited fields, so a small generic writer
+would work for both.
 
-This commit adds KUnit tests for the hardlockup watchdog extensions in
-kernel/watchdog_kunit.c and new hardlockup, cpuhp stall, and nohz_full
-heartbeat fault-injection crash types in drivers/misc/lkdtm/bugs.c.
+On moving the Perfetto exporter to perf data convert, I'm generally in
+favor, but I do have some reservations.
 
-> diff --git a/drivers/misc/lkdtm/bugs.c b/drivers/misc/lkdtm/bugs.c
-> index 7c799fef89a89..d6dfec937d9cc 100644
-> --- a/drivers/misc/lkdtm/bugs.c
-> +++ b/drivers/misc/lkdtm/bugs.c
+Mainly, this comes down to perf script having a lot of shared
+infrastructure for filtering samples, setting up callchains and so on,
+while perf data convert only has the bare essentials, with each
+converter setting up its own session.
 
-[ ... ]
+Specifically, I see the following missing from perf data convert:
 
-> +static void lkdtm_HARDLOCKUP_WFI(void)
-> +{
-> +#ifdef CONFIG_ARM64
-> +	asm volatile("msr daifset, #3" ::: "memory");
-> +	for (;;)
-> +		asm volatile("wfi" ::: "memory");
-> +#else
-> +	pr_info("XFAIL: this test is arm64-only\n");
-> +#endif
-> +}
+ - DWARF callchains: perf script sets up callchain unwinding for each
+   event, which each converter has to do itself today. The JSON
+   converter, for example, writes empty callchains for DWARF
+   recordings.
+ - Inlined frames: perf script shows inlined functions as their own
+   frames by default, while the JSON converter never shows them.
+ - Symbols: options to point perf at the right kernel image, kallsyms
+   and binaries, or to limit the callchain depth.
+ - Filtering: limiting the output to some cpus, processes, threads,
+   commands, DSOs or symbols.
 
-[Severity: Medium]
-Won't pending GIC interrupts keep waking WFI here instead of parking the
-core in clock-halted standby?
+The first two in particular are very important to me.
 
-Setting PSTATE.I and PSTATE.F with msr daifset, #3 leaves SYS_ICC_PMR_EL1
-unmasked.  The next timer tick wakes WFI without being acknowledged and
-remains pending, turning the loop into a busy spin where PMCCNTR_EL0 keeps
-advancing just like HARDLOCKUP_DAIF.
+Is the plan to port all of these over as well? Ideally they would live
+in perf data convert itself, so that every converter gets them and
+matches perf script.
 
-On CONFIG_ARM64_PSEUDO_NMI kernels, raw daifset #3 also blocks pseudo-NMIs
-directly instead of masking normal IRQs via PMR while leaving pseudo-NMIs
-unmasked.
+The other nice thing perf script perfetto does is open the trace in the
+Perfetto UI automatically: it serves the trace on 127.0.0.1:9001, where
+the UI fetches it from. This is really nice for quick iteration, and it
+would be a shame to lose it.
 
-[ ... ]
+Would we want to support this in perf data convert as well, or keep a
+thin perf script on top which does this?
 
-> +static void lkdtm_CPUHP_AP_STALL(void)
-> +{
-> +	unsigned int target;
-> +	int state;
-> +
-> +	mutex_lock(&lkdtm_cpuhp_stall_lock);
-> +	cpus_read_lock();
-> +	target =3D cpumask_any_but(cpu_online_mask, raw_smp_processor_id());
-> +	cpus_read_unlock();
-> +	if (target >=3D nr_cpu_ids) {
-> +		pr_info("XFAIL: requires at least 2 online CPUs\n");
-> +		mutex_unlock(&lkdtm_cpuhp_stall_lock);
-> +		return;
-> +	}
-> +
-> +	WRITE_ONCE(lkdtm_cpuhp_stall_target, target);
-> +	state =3D cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
-> +				  "lkdtm/cpuhp_ap_stall:online",
-> +				  lkdtm_cpuhp_stall_cb, NULL);
-> +	WRITE_ONCE(lkdtm_cpuhp_stall_target, UINT_MAX);
+I'd love for us to align on these points before considering this
+different approach.
 
-[Severity: Medium]
-Can the unpinned caller migrate onto target and starve the 15-second
-wait_for_ap_thread() timeout timer?
-
-Because migration is not disabled and cpus_read_lock() is dropped before
-cpuhp_setup_state(), waiting for earlier CPUs in
-__cpuhp_setup_state_cpuslocked() can wake the caller on target right before
-the target iteration:
-
-caller (migrated to target)       cpuhp/target
-__cpuhp_kick_ap(target, ...)
-  wake_up_process(st->thread)
-  wait_for_ap_thread()
-    add_timer() on target base
-                                  lkdtm_cpuhp_stall_cb(target)
-                                    local_irq_save()
-                                    mdelay(17000)  <-- starves 15s timer
-
-With target's IRQs disabled for 17 seconds, the 15-second timeout cannot
-fire before mdelay() finishes, silently defeating the AP stall diagnostic.
-Dropping cpus_read_lock() early also lets target go offline before
-cpuhp_setup_state() runs, skipping the stall altogether.
-
-Pinning the caller with migrate_disable() and holding cpus_read_lock()
-across cpuhp_setup_state_cpuslocked() would prevent both.
-
-[ ... ]
-
-> +	cpu =3D raw_smp_processor_id();
-> +	if (watchdog_nohz_heartbeat_is_registered(cpu)) {
-> +		pr_info("XFAIL: CPU%u already has a live nohz heartbeat monitor\n",
-> +			cpu);
-> +		return;
-> +	}
-> +
-> +	pr_info("registering nohz_full heartbeat on CPU%u (thresh=3D%us)\n",
-> +		cpu, thresh);
-> +	watchdog_nohz_heartbeat_register(cpu);
-
-[Severity: Low]
-Is there a TOCTOU race if two NOHZ_HB_STALL calls or a live registrant
-target the same CPU concurrently?
-
-Unlike lkdtm_CPUHP_AP_STALL(), lkdtm_NOHZ_HB_STALL() holds no mutex, and
-watchdog_nohz_heartbeat_register() unconditionally overwrites active
-per-CPU monitor state.  When the first caller finishes, its
-watchdog_nohz_heartbeat_unregister(cpu) tears down the other registration.
-
-> +	for (i =3D 0; i < 20; i++) {
-> +		get_cpu();
-> +		watchdog_nohz_heartbeat_kick();
-> +		put_cpu();
-> +		msleep(50);
-> +	}
-
-[Severity: Medium]
-Can task migration across watchdog_nohz_heartbeat_register() or msleep(50)
-cause watchdog_nohz_heartbeat_kick() to increment the wrong CPU's counter?
-
-watchdog_nohz_heartbeat_kick() updates the current CPU's per-CPU beats
-counter non-atomically under a single-writer contract.  If the task
-migrates off cpu, the registered CPU goes unkicked while an unchecked CPU
-receives spurious non-atomic beat increments.
-
-Holding migrate_disable()/migrate_enable() across the check, registration,
-and kick loop would keep the caller pinned to cpu.
-
-> +	pr_info("stopping nohz_full heartbeat kicks on CPU%u for %us\n",
-> +		cpu, thresh + 2);
-> +	msleep((thresh + 2) * 1000);
-> +	watchdog_nohz_heartbeat_unregister(cpu);
-
-[Severity: Low]
-Can this msleep() trip the hung-task detector when watchdog_nohz_thresh is
-set to 118 seconds or higher?
-
-kernel.watchdog_nohz_thresh allows up to 600 seconds, so msleep() can keep
-the task in TASK_UNINTERRUPTIBLE for 602 seconds, exceeding the default
-120s hung-task timeout and blocking signals.  Using msleep_interruptible()
-while still unregistering cpu on wakeup avoids false hung-task reports.
-
-[ ... ]
-
-> diff --git a/kernel/watchdog_kunit.c b/kernel/watchdog_kunit.c
-> new file mode 100644
-> index 0000000000000..13bef4a243eba
-> --- /dev/null
-> +++ b/kernel/watchdog_kunit.c
-
-[ ... ]
-
-> +	/* Do not clobber an active live nohz heartbeat monitor */
-> +	cpu =3D raw_smp_processor_id();
-> +	if (watchdog_nohz_heartbeat_is_registered(cpu))
-> +		kunit_skip(test, "CPU%u already has a live heartbeat monitor",
-> +			   cpu);
-> +
-> +	watchdog_nohz_heartbeat_register(cpu);
-> +	KUNIT_EXPECT_TRUE(test, watchdog_nohz_heartbeat_is_registered(cpu));
-> +
-> +	/* Capture beats inside get_cpu()/put_cpu(), assert outside atomic ctx =
-*/
-> +	kcpu =3D get_cpu();
-> +	b0 =3D watchdog_nohz_heartbeat_read_beats(kcpu);
-> +	watchdog_nohz_heartbeat_kick();
-> +	b1 =3D watchdog_nohz_heartbeat_read_beats(kcpu);
-> +	put_cpu();
-
-[Severity: Low]
-Could the KUnit thread migrate between raw_smp_processor_id() and
-get_cpu(), kicking an unchecked CPU?
-
-watchdog_nohz_heartbeat_register() sleeps on cpus_read_lock(), so kcpu can
-differ from cpu, letting watchdog_nohz_heartbeat_kick() issue a non-atomic
-increment on an unchecked CPU with a live monitor.  Wrapping this section
-in migrate_disable()/migrate_enable() ensures kcpu =3D=3D cpu.
-
-> +	KUNIT_EXPECT_EQ(test, b1, b0 + 1);
-> +
-> +	watchdog_nohz_heartbeat_unregister(cpu);
-
-[Severity: Low]
-Can the unlocked check-then-register sequence overwrite and silently tear
-down a concurrent nohz_full heartbeat monitor on cpu?
-
-Because watchdog_nohz_heartbeat_register() and
-watchdog_nohz_heartbeat_unregister() unconditionally set and clear
-mon->registered, a concurrent registrant entering after
-watchdog_nohz_heartbeat_is_registered(cpu) is overwritten and torn down.
-
-Without migrate_disable() across registration and kick, the thread can
-also migrate to a different CPU kcpu and perturb an unchecked monitor.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228225512.9292=
-6-1-xiehongyu1@kylinos.cn?part=3D7
+Thanks,
+Lalit
