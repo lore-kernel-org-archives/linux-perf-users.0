@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798544404;
-	b=IXfb/l9JeJp1B2GZrpPCtkSMVHQN/zjLtVT5rLR6/m0myhsNPztk0NfH+JG7bKQglUFH
-	 KmYWnB/yBzu0ZUe8md1DcY5anz5NFLoJh+HNZcPKhjzWHJyoCn9Ygw/EYk9TbSgVJz0GM
-	 2NCBeb1+GZ1Fnlz6Z0uHXOrOjltesll5S6HFVkwVvXbZbSX51oEo8NE4G7ebMAI9pbpXE
-	 uI2HWUhDII+XHWJQd7u8pXBUjoO6R9ofj8YZWaR9uqtVggCxzvFBxr/TzKzfM5RUs9MJg
-	 ldn3e+4cnkoPwPHSY/If5FvmTKF7RVoF0xdkr44znGma9jt0Fy91PL/mbSEvmMByytQ==
+	t=1798575581;
+	b=LYp8mCR8X2Okkwhoz1nE4l9Gp/ABkfozSEf6VMdN0/KyDIA7nyYQgXEg30ao6Vyw7EtB
+	 bWEiePcAna7d5bSa9tPK3Aa5CLlRoIYO2peLhBLXPozC6fcW93llW3RJ1HlhaWTDOTJQf
+	 wJ+kZif4Kifp9qxHx54pIh/yOkZXaKXU0giXw3ea9dULNrJW+CRKb65N/bUxHEiINDH5X
+	 ZiGUqYUlWQClhPdc1VZRvaGjTsaTm0TeCnoIHAFmpPgnTYhxR06qPzW9afHD0MSlxHje7
+	 6A4hNiCSS5Lg2CwvCEyf8l/dgYE3SpdlCmvcFyHzH4k/r/dUUCFB4uZSobGe8oO8KMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544404;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FDUaZTN3K8RpMNUOV11TDn05AMtyWyDZQvtl5w0kTU4=;
-	b=DuXGoG4Uxdg6d08M+HS6li1FvbSu/OwQTUSYp9147u2W+yBEvVjWDsbFEZ7x+YnWO9aG
-	 tmL9wTJ0WROtAboyjY7dk+RRjOjiBmXE3xceSNskSmJmPTO3Y1iO+E174QshPMQwkH8A6
-	 zXW2xh7SeEaG+FhTPfS9GXWSe+dGToB+vENCZ9R0O17bmG1DDonGTbiA95ZZN34cWK2Vr
-	 nOadmHpzUCjw1lqKfcr/sJHnCHx/UVnk//iPdSLTzucrg7N77Xnqirz0fWz1tPMA9zLKk
-	 9PlVpqBOt4bFAuOW+0HJTAcggAN97BLqcQ93UAxukwHRqJl2XLkPNMNpT8ZnSzMgKsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798575581;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=t+3BD7lzpbBntcZTthhCKswDEgMd6P6N7pyFhLfkiT4=;
+	b=3//2krWiRsXCUE0+1aJbTwzbi2nRMsfk+RffeC2ZUEgaPkIgkwEPKxyux2QEut6VzirR
+	 q9PWRhyE2/DnL7+k2xI8Ilgs/VmVOKOFnuTgSLUixjaHhnBv0p8Jb1nx63MPu1tJ8M6Nd
+	 9zDtRdMQxqiY8As1m2jdEGhIO4yIU/FIrJZDiExfMyxciqmKyS9/q7e4CanmLKw11Tncz
+	 TpbhsYGFZ9ZV5dRk6hDu78Rve7R07qnUJSPghw8bsW0ZITkhUUccBX4GOtZdFh3cnINBy
+	 Q9TWZztAWpku0xWMFSvoEqm/OVhPAn76FhZM0DUyN79p44AHzsip/w7sQvImOaInxag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JOIOpAxu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qkga+ihi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24B5F606A31F
-	for <linux-perf-users@vger.kernel.org>; Tue, 29 Dec 2026 11:40:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A361606A31F;
+	Tue, 29 Dec 2026 20:19:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JOIOpAxu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E27D51F000DA;
-	Tue, 29 Dec 2026 11:40:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qkga+ihi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 665E41F000D9;
+	Tue, 29 Dec 2026 20:19:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798544404;
-	bh=FDUaZTN3K8RpMNUOV11TDn05AMtyWyDZQvtl5w0kTU4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JOIOpAxuJ2wYoGHQonYjODKTJeaBy5lsFS8pJ6zNViaLNGZ15F59fMRj2tBvtl8cd
-	 oCjC4R41TZNSttMVi6HgE2mv7noSlgfkuL4F8Sh9M3rN4dkVhtOiVYRCygdyou68nG
-	 sa6LegIcU0kutNjsSf+PjJEMmJJDFjbJx9Xm4Ia1Vt9JGOAxZ/kCTWFxIILtTjmR9w
-	 waBSwB/qvIQLbMjvLDuD/k77SefHMraUxvRhFCUUdCs24rFn5L5/QIC62X+PWJdqnq
-	 GhPoWa4Y6X0rZTNEK3aEU262ovzuuGy/nJSDgR95qg/hJ4sFE22m7mL29pcXkdCxGF
-	 dg8GmWjuohPaw==
-Message-ID: <sashiko-outbox-291429@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/6] KVM: arm64: PMU: Reuse the perf event across guest
- counter writes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Evangelos Petrongonas" <epetron@amazon.de>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261229111841.1900768-1-epetron@amazon.de>
-References: <20261229111841.1900768-1-epetron@amazon.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798575581;
+	bh=t+3BD7lzpbBntcZTthhCKswDEgMd6P6N7pyFhLfkiT4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Qkga+ihiDxcFvwZ0PCv9QCEGhPMgDFZRfDaGr00ELI7MEcltRWSw93ZCeeqlC8TB+
+	 +++far62sygW7S4PPsQtJ1zV64QX/k5fwCdTWmdenUdpRcDIZEpDkQVre6jLiu4uk+
+	 2Hr+kgU9R5OxWpFPXosCtK5NohZj//RRKQQB+AIA0jxt1QWgV8LAcp3H8CKGSjPq+G
+	 iSUrU5b4yy1SGkGwjlhlo5qVfIL6EHY9gz23jZFqkcUFuJ/EWx5b/ArZ6cr+glsIj9
+	 DdxXTmEzEExJLlgs0i8nipMvOjKv4DT3PnVVkSMrDAOhP3wfoJcsnv4r6ypQJzOms2
+	 945F7N7NOfHvQ==
+Date: Tue, 29 Dec 2026 20:19:39 +0000
+From: Yosry Ahmed <yosry@kernel.org>
+To: Qing Wang <wangqing7171@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Sean Christopherson <seanjc@google.com>, Kan Liang <kan.liang@linux.intel.com>, 
+	Mingwei Zhang <mizhang@google.com>, linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] perf/core: Subtract accumulated guest time after guest
+ exit
+Message-ID: <azQV26hzaOS-VrK7@google.com>
+References: <20261204073206.3395313-1-wangqing7171@gmail.com>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,16 +62,23 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 11:40:03 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204073206.3395313-1-wangqing7171@gmail.com>
 
-Sashiko has finished reviewing this 6-patch series:
+On Fri, Dec 04, 2026 at 03:32:06PM +0800, Qing Wang wrote:
+> After perf_put_guest_context(), is_guest_mediated_pmu_loaded() returns
+> false. As a result, __perf_event_time_ctx_now() does not subtract
+> accumulated guest time even when exclude_guest is set.
+>
+> Fix this by subtracting accumulated guest time from the total context
+> time when exclude_guest is set.
 
-- Patches 1-5: no issues found.
-- Patch 6 ("KVM: arm64: selftests: Test PMU counter restarts in..."): 2
-  potential issues (2 Low)
+FWIW, I had posted a very similar fix (including WRITE_ONCE() on
+time->time in update_perf_time_ctx() to pair with the lockless
+READ_ONCE()) as part of a larger RFC series [1], along with a follow-up
+to avoid subtracting guest time for events that keep counting during the
+guest [2].
 
-A detailed review has been sent as a separate reply to patch 6.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229111841.1900=
-768-1-epetron@amazon.de
+[1] https://lore.kernel.org/r/20261124002303.1785363-2-yosry@kernel.org
+[2] https://lore.kernel.org/r/20261124002303.1785363-3-yosry@kernel.org
