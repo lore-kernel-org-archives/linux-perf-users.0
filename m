@@ -1,68 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798524612;
-	b=uqz+HKHGkNUhsbYoP2BsBwolvIXoYHOT3koosVcz9DAci43AbbqieDTCJ3DNqniZACcj
-	 JBs7N1xT0tVM88VFa/E2DbZUc1SxsrZsREHeYJSjuGDaCEu5XQDoDbedU+LH/jd/Ep3US
-	 2erXTKKaqXrdCJPF/GWEaLeA6vQC+kbIYjG6MNmrwJrALnJJMmg3wWVJGprXkVlMp+suN
-	 QzyBXwHzn6O31ckX+HeY4gXyxnt0Aztgut12iuvq/d5HRw8S4D7QDYLrWfgAI3AKfocqd
-	 lTXi3V1NC1qRnDMlrGXlSoGgVbpr3QT1qqYRxhV64qsauNgk4XOf8lJHJKNramqL6vw==
+	t=1798526180;
+	b=eRbRWMXDHXvvYUULgtttY5ofv5UDE+Xoy1z6rKpNAR2u2LjTMbt9UPpxYrbLg4uECqR8
+	 PzHzvaA+N4lNQU3I8TOrRmAf4TwChMsxujEDa8iJiS6B98oN6453nTaTlcpFxI8JUje9l
+	 yHiq788WjeeqaX3Wg33srqvGmqwNCLBfmGWVlmZ9huHXDw7fNGcXdyU7elfU7wwZpwLGS
+	 BtsMkK28mCAKLO5CHM/2P1N/PluHtG/WL5Utac/73WTfgksczuokQwlguDJvIR2B+F+Pm
+	 yseP0omZnOY7RLsht5WramvqST2vI9eE4w99cObvKFdNFmbEyoERRLGe9pNllq9KsUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798524612;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=nTxhiiDuUVr6kKC6WCkSi2phoiX2MTvoke2LAzLy+LQ=;
-	b=BFdZEhRydfG7e296btiME26FxcVq8O8Vx28wsALKthn8RvYRMZahF4Q5cwQZwvMwBJXi
-	 gF2YN879FgAAH9OUkNCjDNGThWIEs9RaRH6NVYwIwPHcg+xLrvhE50nV6f7VsOizbtxdS
-	 Bj7PW08/HL46kWgTW6/Dz98RVAp7q9wz1QftkXBXtl1mv1W4sZXUX87UOgLA/Eocb78Pi
-	 Fs3fEG4I1mbGIzZo5qSZ3uz/D2qYIa1bnQ/HaKmfqVlcL4IIZyuk3IJyk5z+wYqeoCcj9
-	 0TE2fx149Rl1GRPr4RTuhI0Dj09Iuy+GBhJoxDqudV0htMHZ8LF3D/lq3mAdmeugR/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798526180;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=eCBKC/BCW/VloBzvdI0iX7r6Gbu4jIzeA1N8YVOSBwM=;
+	b=DiYNDWGj/pO/fQZZEtKMUFdtIWjXZzqkcazco+2sG3VnM1LdXHbCxNr++PB1AlhV92+f
+	 jd+OhfAw7UoQXrW/6wDk6/Xvd9hFnQQna1SyBx2Zhvcf7AlnImqrppo9q7XNgbOz17xg1
+	 4EqbdLYVH+XPUIMeNjiKb2WcYURSxmQSvq6y6pE0MfhZgWTliU9rZ6HpLOUEMEFfwuI1l
+	 S64Lez03DRAA0UFzIapJ9+AsDNTPfPqFVqH6DoqKF4QbIOrURbZKM/oOX2Qas4QNUuOWe
+	 Rsj4tE3g+w1zJDqDAQVOIpmXb7JtDHQQ2d5xQrxCHCMxq9qTolqtkC39tsRlRPGJO4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Pof/bO0c";
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 433CB606A31F;
-	Tue, 29 Dec 2026 06:10:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 433CB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Pof/bO0c
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798524611; x=1830060611;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=nTxhiiDuUVr6kKC6WCkSi2phoiX2MTvoke2LAzLy+LQ=;
-  b=Pof/bO0czNguFyIhNyo6VDzbFrMCQAYQHegPdqlpMB4GIcavVaHjnkJg
-   BvmrLw3bXoQR6w72PMal3aGQ1mHfISwjR8SO2r3pbNjOk+OsrO8g5cPul
-   qT/yyDqCTCFrpfjPWCzo4qgFBrlMpiCQZvAcp5l+Wimtcegxch9gxv07e
-   AvERPF5ipt0k5I7g3GOKaDbQnyAdkocwhEU1is1x5ek4QytC6NvC+uvGm
-   z9e3avuA/n2DEKzHNgWc+S6Em0xAoY66eX6FhZFE3lR84gTKT/nAFPzts
-   aJWTceADXni0AwOmSgzeRl63vpkP8lfGBcCJOfJBEkOkbIdOVKsDEwRRA
-   A==;
-X-CSE-ConnectionGUID: YLiB0Oi4Sg6K5jryIS0MZw==
-X-CSE-MsgGUID: 5ALO954oTaS03wtD5IpR4g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7395773"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7395773"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 22:10:10 -0800
-X-CSE-ConnectionGUID: YrNivz55R6mYH8Zv2WoHhA==
-X-CSE-MsgGUID: eX0Xb96GSIaTFnyuUjiSNg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="22039053"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 22:10:06 -0800
-Message-ID: <19e508c9-af93-466e-98e2-7e94e7095c94@linux.intel.com>
-Date: Tue, 29 Dec 2026 14:10:03 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA024606A682
+	for <linux-perf-users@vger.kernel.org>; Tue, 29 Dec 2026 06:36:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA024606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8eeedbd7ae3so2688657b3a.2
+        for <linux-perf-users@vger.kernel.org>; Mon, 28 Dec 2026 22:36:19 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798526179; x=1799130979;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eCBKC/BCW/VloBzvdI0iX7r6Gbu4jIzeA1N8YVOSBwM=;
+        b=Bu5ePTGD8/ydgJu6T/pg25cE+T/sRKPsrS+pEs3Vq++EkD5oU9t0GsYHR3ZTzldmg8
+         CouEfXsH+Kkz0hEKGOc3Fe5GeqctTdDnvHPcR4GzXZ4LuRZpBq6IRr8OUrGtSg0Km1y9
+         cMuw9KlFHcuASFQ9z+Xn0E5JgvthocF/kGAEjvgIVtQYsJc36uD+tHneFli6vLX90eG+
+         q7DaLVa2YobelQLxYBwJnFkB85kEPpCFHKZFiLUbYw52DVtVV19+e62c8UY9hZfPSajA
+         T1kNw7UZ4Vep/vpuu7syn6BNzIJfdFq22RYv1VO4Y4so43iLUTacy3bngtdSDkxS/MNS
+         xJZA==
+X-Forwarded-Encrypted: i=1; AL+hErGkCx/G8TPq41DnfzVmzRfUsxE3BIbo19HT+1HELzIAj6a7TndsrbfEf7hVzCOCUGztKCU5hdjRpdm7a7j1qxEs@vger.kernel.org
+X-Gm-Message-State: AB4q+uHKZfTH4QDyAj/ZYBolvTo/gDnkZc9r6k7+cmjgo+krGMa/GIwx
+	cjfxWG7N5aRH341YihfZZzDEdI96FfjzrVNoeDMhyx4v5WWtICxSutU3
+X-Gm-Gg: AZFdTZdkB4LsZ6wRiNbt9XH6LSh8O/Ol5sEVn3SjfQFBLRGvon/PHzUi1o8cmEhhMkc
+	EDKPaGPpUuW+R81uhTQYJGc6pj2ENuPeJkPGQrIUZj+QJVJNsphOtNSnnmEzouTzakDmijpLSmg
+	Mt1I7Zfwp/aUjbBZBEDhVy60SYcZ4CdVBMC1ojxiz8hFmy10YVov47tQRa1fnYmFyrAOT5kykgJ
+	ZnpVPqA0ma0UyDlHWo6ofmUyk92EfSqDv6Pne9OGEpS24nIgR1VCAqyIw2LX/fCaczF+TQ/yx3O
+	g5/MjQPSPpXwKAVrPZm3wTrTRNvTE0zvP2cOAR0ZraOPZLOaUG0dZ6um+wpfhFjiz52rHKPlbxL
+	tsVLjE0Vzz2AD3XXUD6fMs5/brcqKnKRDRHzc5AhGmzGPXW7zneEFpuFfdi0L/Z5ChKufhaaX4j
+	pIZhmFJh2zIs7fj8RG/LMoFLWZwTqsGAB0VjNmOOEg41Ybh30ExI9I6/GErhJE0cKb1BJ3qQJA7
+	cqVKILRWwQRA02WFZFZ05tAFALeCZwt6OxT14r3YvZD5Oc4NhCmWSSFGBK1yfOQqmLid5XLLpcA
+	PC8h/LY9pqjEVac1BvbzFcADd/7xvR906tLMeGNI4Wa2QbFBMVJX7qg0ilRriRVSGy+QqOzU6uY
+	9
+X-Received: by 2002:a05:6a00:2d04:b0:8e0:8606:43d7 with SMTP id d2e1a72fcca58-8f274d89399mr16481569b3a.35.1798526178933;
+        Mon, 28 Dec 2026 22:36:18 -0800 (PST)
+Received: from localhost.localdomain ([134.195.101.30])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462525e9sm22178098b3a.21.2026.12.28.22.36.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 22:36:18 -0800 (PST)
+From: Hongyu Xie <xiehongyu1@kylinos.cn>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Kees Cook <kees@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Juergen Gross <jgross@suse.com>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-watchdog@vger.kernel.org,
+	kvmarm@lists.linux.dev,
+	virtualization@lists.linux.dev,
+	linux-perf-users@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hongyu Xie <xiehongyu1@kylinos.cn>
+Subject: [PATCH v4 0/7] arm64/watchdog: close hardlockup detection and debuggability blind spots
+Date: Tue, 29 Dec 2026 14:36:00 +0800
+Message-Id: <20261229063607.31193-1-xiehongyu1@kylinos.cn>
+X-Mailer: git-send-email 2.32.0
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -72,77 +108,94 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND] perf/x86/rapl: Fix use-after-free on
- rapl_pmus_core on AMD/Hygon
-To: Jayapal Ashwin Nair <jayapalashwin.nair@amd.com>,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
- James Clark <james.clark@linaro.org>, Borislav Petkov <bp@alien8.de>,
- Ravi Bangoria <ravi.bangoria@amd.com>,
- Ananth Narayan <ananth.narayan@amd.com>, Thomas Gleixner <tglx@kernel.org>,
- Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
- Sandipan Das <sandipan.das@amd.com>
-References: <b672c7944b491eb70dce13d898367f299f83ac7f.1798480896.git.jayapalashwin.nair@amd.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <b672c7944b491eb70dce13d898367f299f83ac7f.1798480896.git.jayapalashwin.nair@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+This v4 series addresses all 33 confirmed findings reported by sashiko-bot
+on v3 plus 7 additional issues caught by our upgraded per-patch blind
+multi-domain review pipeline:
 
+- Patch 1 (watchdog touch budget): reset hrtimer_interrupts_missed on
+  touch-state reset, avoid persisting missed-adjusted consec on rejection,
+  preserve buddy monotonicity without fast-forwarding, fix buddy_grace
+  progress tracking, and close buddy hotplug RMW races with per-CPU check
+  locking and buddy-check disable before hrtimer_cancel().
+- Patch 2 (arm64 paravirt PV_TIME_ST): widen burst run-time gate for
+  timer jitter, refresh baseline at 1Hz during normal execution without
+  latching on cumulative steal, cap thresh_ns against rcu_cpu_stall_timeout,
+  align with x86 per-vCPU guest-paused semantics, drop unused export, and
+  define arm64_pv_steal_thresh_ns() before use for CONFIG_KUNIT=n builds.
+- Patch 3 (WDOG_STOP_ON_PANIC / sbsa_gwdt): publish WDOG_HW_RUNNING
+  before wdd->ops->start() (clearing on error) to close the cold-start
+  panic race window.
+- Patch 4 (cpu/hotplug AP stall): pass explicit ap_thread selector into
+  wait_for_ap_thread() so parked st->thread is not dumped when AP is still
+  in idle.
+- Patch 5 (arm_pmuv3 cycle counter reservation): fix signed-to-unsigned
+  cpu >= nr_cpu_ids bug killing cpu < 0 path, fix partial-NMI PMU check,
+  avoid stale hw.idx in chained-counter validation, replace sticky global
+  fallback flag with per-CPU state, serialize reconfigure/cpumask readers
+  locklessly via release/acquire counters, and add O(1) fast paths.
+- Patch 6 (cross-CPU idle diagnostics & nohz_full heartbeat): switch
+  monitor to unbound system_dfl_long_wq and unpinned mod_timer(), sample
+  jiffies inside mon->lock, return int (-EINVAL/-EBUSY) with kernel-doc,
+  validate !cpu_possible(cpu) across all APIs, document hotplug lock
+  ordering, and tighten EXPORT_SYMBOL_GPL hygiene.
+- Patch 7 (KUnit & LKDTM tests): use local_irq_disable() in
+  lkdtm_HARDLOCKUP_WFI() to preserve pseudo-NMI, eliminate all
+  migrate_disable() + cpus_read_lock() ABBA deadlocks via
+  smp_call_function_single() kicks and proper lock ordering, add mutex +
+  msleep_interruptible() in lkdtm_NOHZ_HB_STALL(), and align commit
+  message count (11 KUnit cases).
 
-On 12/29/2026 2:19 AM, Jayapal Ashwin Nair wrote:
-> The global rapl_pmus_core pointer can be used after it has been freed in
-> two ways:
->
-> 1) init_rapl_pmus() stores the newly allocated rapl_pmus in
->    *rapl_pmus_ptr before calling init_rapl_pmu(). If init_rapl_pmu()
->    fails, rapl_pmus is freed but *rapl_pmus_ptr is not cleared, leaving
->    rapl_pmus_core pointing to freed memory. rapl_pmu_init() then jumps
->    to core_init_failed, where rapl_advertise() dereferences it.
->
-> 2) If perf_pmu_register() fails for the power_core PMU,
->    cleanup_rapl_pmus() frees rapl_pmus_core, but the pointer is not
->    cleared. rapl_advertise() then dereferences the stale pointer in the
->    same way as in 1).
->
-> In both cases, rmmod can result in use-after-free and a double free.
->
-> Fix this by setting rapl_pmus_core to NULL on both failure paths.
->
-> Fixes: b4943b8bfc41 ("perf/x86/rapl: Add core energy counter support for AMD CPUs")
-> Signed-off-by: Jayapal Ashwin Nair <jayapalashwin.nair@amd.com>
-> ---
->  arch/x86/events/rapl.c | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
->
-> diff --git a/arch/x86/events/rapl.c b/arch/x86/events/rapl.c
-> index 8ed03c32f560..b67986c58146 100644
-> --- a/arch/x86/events/rapl.c
-> +++ b/arch/x86/events/rapl.c
-> @@ -763,8 +763,10 @@ static int __init init_rapl_pmus(struct rapl_pmus **rapl_pmus_ptr, int rapl_pmu_
->  	rapl_pmus->pmu.capabilities	= PERF_PMU_CAP_NO_EXCLUDE;
->  
->  	ret = init_rapl_pmu(rapl_pmus);
-> -	if (ret)
-> +	if (ret) {
-> +		*rapl_pmus_ptr = NULL;
->  		kfree(rapl_pmus);
-> +	}
->  
->  	return ret;
->  }
-> @@ -939,6 +941,7 @@ static int __init rapl_pmu_init(void)
->  		if (ret) {
->  			pr_warn("power-core PMU registration failed (%d)\n", ret);
->  			cleanup_rapl_pmus(rapl_pmus_core);
-> +			rapl_pmus_core = NULL;
->  		}
->  	}
->  
+Verified on arm64 (CONFIG_KUNIT=y, CONFIG_KUNIT=n, and
+CONFIG_HARDLOCKUP_DETECTOR_PERF=y: 0 errors, 0 warnings), QEMU KUnit
+11/11 PASS, checkpatch 0 errors, and per-patch blind review 7/7 APPROVED.
+
+Hongyu Xie (7):
+  watchdog: add touch budget limit to detect touch_nmi_watchdog()
+    livelocks
+  arm64: paravirt: implement kvm_check_and_clear_guest_paused() via
+    PV_TIME_ST
+  watchdog: add WDOG_STOP_ON_PANIC support and wire up sbsa_gwdt
+  cpu/hotplug: add AP state transition stall timeout and backtrace
+    diagnostics
+  perf: arm_pmuv3: reserve cycle counter for kernel hardlockup watchdog
+  watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat
+    monitor
+  lkdtm/bugs & watchdog: add KUnit white-box and arm64 hardlockup
+    fault-injection tests
+
+ .../admin-guide/kernel-parameters.txt         |  48 ++
+ Documentation/admin-guide/sysctl/kernel.rst   |  33 +
+ .../watchdog/watchdog-parameters.rst          |  11 +
+ arch/arm64/include/asm/kvm_para.h             |  32 +
+ arch/arm64/include/asm/paravirt.h             |   9 +
+ arch/arm64/include/uapi/asm/Kbuild            |   2 -
+ arch/arm64/include/uapi/asm/kvm_para.h        |  11 +
+ arch/arm64/kernel/paravirt.c                  | 287 ++++++-
+ drivers/misc/lkdtm/bugs.c                     | 166 +++++
+ drivers/perf/arm_pmu.c                        |  36 +-
+ drivers/perf/arm_pmu_acpi.c                   |   1 +
+ drivers/perf/arm_pmuv3.c                      |  86 ++-
+ drivers/watchdog/sbsa_gwdt.c                  |  12 +-
+ drivers/watchdog/watchdog_core.c              |  76 ++
+ drivers/watchdog/watchdog_dev.c               |  10 +-
+ include/linux/cpuhotplug.h                    |   7 +
+ include/linux/nmi.h                           |  52 ++
+ include/linux/perf/arm_pmu.h                  |   2 +
+ include/linux/perf/arm_pmuv3.h                |   5 +
+ include/linux/watchdog.h                      |  30 +
+ kernel/Makefile                               |   1 +
+ kernel/cpu.c                                  | 132 +++-
+ kernel/watchdog.c                             | 698 +++++++++++++++++-
+ kernel/watchdog_kunit.c                       | 479 ++++++++++++
+ kernel/watchdog_perf.c                        | 119 ++-
+ lib/Kconfig.debug                             |  15 +
+ 26 files changed, 2282 insertions(+), 78 deletions(-)
+ create mode 100644 arch/arm64/include/asm/kvm_para.h
+ create mode 100644 arch/arm64/include/uapi/asm/kvm_para.h
+ create mode 100644 kernel/watchdog_kunit.c
+
+-- 
+2.32.0
+
