@@ -1,89 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798516410;
-	b=Y8iFj5j9rvXkTACPFfDwzoMzjJpPcXwlnki5RmUpUSHQupn/+CO1HLhKDjGmbXkZWRqJ
-	 IJnzQbJ7M9Hjj/+hxbhq0HteBX5PknKng7KIox7pVWnYA6Gw6GU38Q0xRh26YACR4FVG9
-	 47pWZYFBHRlCHyxKicwa7rG1yVsnnMw8XX4TLCyqudG2//KAmy+EXcalv+bqdl4sPU3JV
-	 JOcLyT4ZF9ASGhw8n3zAcCLv8H1kBXf1JEXaYNXMg226CKFUx+RRJDZ2JZGbK/PiwszsR
-	 c5xVCOZNiEo5LJw4cE67BZ4mdb1Q1owHQrz1my0pn0eC8I3Dgm+Sio8qih1Futz53vw==
+	t=1798524612;
+	b=uqz+HKHGkNUhsbYoP2BsBwolvIXoYHOT3koosVcz9DAci43AbbqieDTCJ3DNqniZACcj
+	 JBs7N1xT0tVM88VFa/E2DbZUc1SxsrZsREHeYJSjuGDaCEu5XQDoDbedU+LH/jd/Ep3US
+	 2erXTKKaqXrdCJPF/GWEaLeA6vQC+kbIYjG6MNmrwJrALnJJMmg3wWVJGprXkVlMp+suN
+	 QzyBXwHzn6O31ckX+HeY4gXyxnt0Aztgut12iuvq/d5HRw8S4D7QDYLrWfgAI3AKfocqd
+	 lTXi3V1NC1qRnDMlrGXlSoGgVbpr3QT1qqYRxhV64qsauNgk4XOf8lJHJKNramqL6vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798516410;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=O8rI3iYAjsdDt5DdkC1oYSY8l3K/m6rECXtVZfrWhJk=;
-	b=B6WrxYj9DXgyzQtTZ6PwjNmkJl9/wOUsFHr2naCBfM9qMPkH1hN9x6thlU3D1HsrkD8q
-	 +clsdr0xq7+Fyo/rKNPASyUcCBJnpLC6ICf5SBcWXXU0tmsKuOx0bF+twlJluegQOAdbF
-	 vmolXdZhFFfb4FfiKRDGhK6+4V2bTe5eFahNr13LKuQGrMEOFAdnBg7Sh/35SkAApwSN7
-	 dfRHIxpV28lmArYOvXB19Z64g2sHdJ/AycRiefC3sluC0o8rf90ZLkGxXTMLHwrLPTK2A
-	 4QeTd7yirGS9zhlGhw2GXL8eyZqVO4e2wBcxLPRMs1StnlOzNdCXaQpHbs998FptS+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798524612;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=nTxhiiDuUVr6kKC6WCkSi2phoiX2MTvoke2LAzLy+LQ=;
+	b=BFdZEhRydfG7e296btiME26FxcVq8O8Vx28wsALKthn8RvYRMZahF4Q5cwQZwvMwBJXi
+	 gF2YN879FgAAH9OUkNCjDNGThWIEs9RaRH6NVYwIwPHcg+xLrvhE50nV6f7VsOizbtxdS
+	 Bj7PW08/HL46kWgTW6/Dz98RVAp7q9wz1QftkXBXtl1mv1W4sZXUX87UOgLA/Eocb78Pi
+	 Fs3fEG4I1mbGIzZo5qSZ3uz/D2qYIa1bnQ/HaKmfqVlcL4IIZyuk3IJyk5z+wYqeoCcj9
+	 0TE2fx149Rl1GRPr4RTuhI0Dj09Iuy+GBhJoxDqudV0htMHZ8LF3D/lq3mAdmeugR/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mZ8A6UuV;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Pof/bO0c";
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D108606A330
-	for <linux-perf-users@vger.kernel.org>; Tue, 29 Dec 2026 03:53:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D108606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 433CB606A31F;
+	Tue, 29 Dec 2026 06:10:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 433CB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mZ8A6UuV
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so51836245e9.1
-        for <linux-perf-users@vger.kernel.org>; Mon, 28 Dec 2026 19:53:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Pof/bO0c
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798516408; x=1799121208; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=O8rI3iYAjsdDt5DdkC1oYSY8l3K/m6rECXtVZfrWhJk=;
-        b=mZ8A6UuV5w64lJW/fBqS5OSZNAB4GssOzweu2NxkE5n8PqcuqHCLB3DDKHDyZrGlJ5
-         OlwV7IrfqhBZQKX5u91vROeyD7H/eSa7oI8uiC3YMLh+/JODtJXgB14LMbXJ2xmnOH/G
-         PiORt+nKWWSPSZwT3CQTxpEh7umleBQV6HyMgQlZuWV3AXum7a//Ipx+kf6QVJLRwA83
-         /Cmda4mmTG2Dmgsx6eTujhjxeq5txWGDCooIzDbNZ1CHYUljl84JojkezyjGL+ZbeGSg
-         Fv2jhrB3c1ZHYaRBTzM5Y10e6g0MUKbe7DVZP0gqsZCQaOId0i4yZJ2cfvTpZ4RHcIIk
-         so7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798516408; x=1799121208;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O8rI3iYAjsdDt5DdkC1oYSY8l3K/m6rECXtVZfrWhJk=;
-        b=gtTpJkhq+hxyTfamigiIfTlGLLLEAhgRudM+V/t4Ey/bSyW8q3qVNsyz4ymPyMXvge
-         aO8rB6qc8uiWJDi6SFQJkFXyvzWDWomlmEcWuzoGFnW9lLelWymZ7gNfno3wYpI7B7Z7
-         h5OkA9X3tE/hCz4DG0PK8ZBgalYpo9jvVY/4aVu1kGK1cJG+4n7iZm69S2HCgo50WvUK
-         ZSsKLLLQLlF8C1aaun+Uy93GVx5AsCZ9tfJe4Xar/CXq5j68PqpdssRm4yclJX3lcDjR
-         K8OYi1XYntU9RU8sC9STQlANTlJ6Y5QTZ8BJ/GEPnA2qTtY9Zcfq42nvvIYzg52HAs9G
-         7N9w==
-X-Forwarded-Encrypted: i=1; AL+hErGZ/a8rRxaBmZPKI/dZ8r36/TUxZOisfVrryc5URqN/C5PyWGlqYZEKTfVxQ21LqnYY26N6a+bDu3uoJUssOtFQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uF0CEy2y91pNGTL5iFveVFrp0nnK8i4RIHbxwESuKw9B/F9jQQ+
-	9t0kdRwBiSkWwHmH7SiqQ3SI3AZqasT/7pu/gzZfXp2p4kNXZCfrAfQ8
-X-Gm-Gg: AZFdTZdjO6BAwR0DPu+HaFlr2p/Edvz59mB9eaFmRQeENRve8Ot2yQ29ncbXcpAvHu7
-	GPQzGEmlx8ZanWGwx4tJeMQ1hn2gg8SlRcj/qsFbyOUHDUlqGpP8/SShgHrPQoAWrRj33EoyluS
-	SO73DJvlfVoIEcuE1KmKXsh6rt82DO71FFJ1imyIgpcuBjYirAf3E9dxFm0bSksYNWrtuKWW6QJ
-	h9a6SfkGzlUuQi3IbJ821B9H26WBs6RHQIYhy/z5STV3lNGw4s309ys1zU8BSy8Ebsd674GpchB
-	YuJ/xmBJGZuD1xBCnezDQi3o8dnZ4dUStl8O8PYe0OF0zZo1gGAiGXpwXaU5Nc8fbAyNGIs24jK
-	gRco3ki+1NSDUEveUBH12Kg0f2e9UuoeihozVMqJVi8ImNJcmzWkyS0+tjb7hZkcgUotyswarrl
-	khLMbs1alvUoytnLrHrBIGNp3lXVGzan1fGsPRDR2vxHsoCcJIVk3TRQovr/pc8QxITOANrN+P4
-	Lh53BPNVkOqfoOKcjOu3LKIByXarWUBj9PrSFZyIDqrzU5Dsvx27BoHp8rCa95MagMsbNOPSM/0
-	t/Yc+SM7FzThARQ6e/3HcURtVR+CIJC6vHPajSJ9YsOiGZBbycHdnzzlEVs7QAepBrWgpAWKaAV
-	wQA==
-X-Received: by 2002:a05:600d:82e6:b0:4bd:c422:c8aa with SMTP id 5b1f17b1804b1-4bdcf8bea79mr313029255e9.31.1798516408311;
-        Mon, 28 Dec 2026 19:53:28 -0800 (PST)
-Received: from [192.168.0.2] ([212.50.121.5])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad3e6esm554655275e9.2.2026.12.28.19.53.24
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 19:53:27 -0800 (PST)
-Message-ID: <f5c5fee3-d3ce-4821-9394-8a2634a559e0@gmail.com>
-Date: Tue, 29 Dec 2026 05:53:44 +0200
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798524611; x=1830060611;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=nTxhiiDuUVr6kKC6WCkSi2phoiX2MTvoke2LAzLy+LQ=;
+  b=Pof/bO0czNguFyIhNyo6VDzbFrMCQAYQHegPdqlpMB4GIcavVaHjnkJg
+   BvmrLw3bXoQR6w72PMal3aGQ1mHfISwjR8SO2r3pbNjOk+OsrO8g5cPul
+   qT/yyDqCTCFrpfjPWCzo4qgFBrlMpiCQZvAcp5l+Wimtcegxch9gxv07e
+   AvERPF5ipt0k5I7g3GOKaDbQnyAdkocwhEU1is1x5ek4QytC6NvC+uvGm
+   z9e3avuA/n2DEKzHNgWc+S6Em0xAoY66eX6FhZFE3lR84gTKT/nAFPzts
+   aJWTceADXni0AwOmSgzeRl63vpkP8lfGBcCJOfJBEkOkbIdOVKsDEwRRA
+   A==;
+X-CSE-ConnectionGUID: YLiB0Oi4Sg6K5jryIS0MZw==
+X-CSE-MsgGUID: 5ALO954oTaS03wtD5IpR4g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7395773"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="7395773"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 22:10:10 -0800
+X-CSE-ConnectionGUID: YrNivz55R6mYH8Zv2WoHhA==
+X-CSE-MsgGUID: eX0Xb96GSIaTFnyuUjiSNg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="22039053"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 22:10:06 -0800
+Message-ID: <19e508c9-af93-466e-98e2-7e94e7095c94@linux.intel.com>
+Date: Tue, 29 Dec 2026 14:10:03 +0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -94,58 +73,76 @@ List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 26/33] MIPS: ath25: mark the AHB error interrupts
- IRQF_NO_THREAD
-To: =?UTF-8?Q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+Subject: Re: [PATCH RESEND] perf/x86/rapl: Fix use-after-free on
+ rapl_pmus_core on AMD/Hygon
+To: Jayapal Ashwin Nair <jayapalashwin.nair@amd.com>,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
  Arnaldo Carvalho de Melo <acme@kernel.org>,
  Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
  Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Florian Fainelli <florian.fainelli@broadcom.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, John Crispin <john@phrozen.org>,
- Jiaxun Yang <jiaxun.yang@flygoat.com>, Huacai Chen <chenhuacai@kernel.org>,
- Paolo Bonzini <pbonzini@redhat.com>, Paul Cercueil <paul@crapouillou.net>,
- Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
- Linus Walleij <linusw@kernel.org>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org,
- linux-gpio@vger.kernel.org, kvm@vger.kernel.org,
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
- Gregory CLEMENT <gregory.clement@bootlin.com>,
- =?UTF-8?Q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>,
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- stable+noautosel@kernel.org, Sashiko <sashiko-bot@kernel.org>
-References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
- <20261224-rt-mips-preempt-rt-v2-26-be8ce9341ef3@bootlin.com>
+ Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
+ James Clark <james.clark@linaro.org>, Borislav Petkov <bp@alien8.de>,
+ Ravi Bangoria <ravi.bangoria@amd.com>,
+ Ananth Narayan <ananth.narayan@amd.com>, Thomas Gleixner <tglx@kernel.org>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
+ Sandipan Das <sandipan.das@amd.com>
+References: <b672c7944b491eb70dce13d898367f299f83ac7f.1798480896.git.jayapalashwin.nair@amd.com>
 Content-Language: en-US
-From: Sergey Ryazanov <ryazanov.s.a@gmail.com>
-In-Reply-To: <20261224-rt-mips-preempt-rt-v2-26-be8ce9341ef3@bootlin.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <b672c7944b491eb70dce13d898367f299f83ac7f.1798480896.git.jayapalashwin.nair@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 12/24/26 20:45, Théo Lebrun wrote:
-> The AR2315 and AR5312 AHB error interrupts are requested from
-> arch_init_irq(), before kthreadd exists. With forced irq threading,
-> creating their irq threads dereferences a NULL kthreadd_task.
-> 
-> Request them with IRQF_NO_THREAD. Handlers only access registers, print
-> and restart the machine.
-> 
-> Fixes: 1753e74ed8fa ("MIPS: ath25: add interrupts handling routines")
-> Cc: <stable+noautosel@kernel.org> # MIPS doesn't support PREEMPT_RT yet
-> Cc: Sergey Ryazanov <ryazanov.s.a@gmail.com>
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/all/sashiko-outbox-281700@kernel.org/
-> Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 
-Yep. After receiving the AHB error a system is effectively dead and 
-there is no more scheduling delay problem.
 
-Reviewed-by: Sergey Ryazanov <ryazanov.s.a@gmail.com>
+On 12/29/2026 2:19 AM, Jayapal Ashwin Nair wrote:
+> The global rapl_pmus_core pointer can be used after it has been freed in
+> two ways:
+>
+> 1) init_rapl_pmus() stores the newly allocated rapl_pmus in
+>    *rapl_pmus_ptr before calling init_rapl_pmu(). If init_rapl_pmu()
+>    fails, rapl_pmus is freed but *rapl_pmus_ptr is not cleared, leaving
+>    rapl_pmus_core pointing to freed memory. rapl_pmu_init() then jumps
+>    to core_init_failed, where rapl_advertise() dereferences it.
+>
+> 2) If perf_pmu_register() fails for the power_core PMU,
+>    cleanup_rapl_pmus() frees rapl_pmus_core, but the pointer is not
+>    cleared. rapl_advertise() then dereferences the stale pointer in the
+>    same way as in 1).
+>
+> In both cases, rmmod can result in use-after-free and a double free.
+>
+> Fix this by setting rapl_pmus_core to NULL on both failure paths.
+>
+> Fixes: b4943b8bfc41 ("perf/x86/rapl: Add core energy counter support for AMD CPUs")
+> Signed-off-by: Jayapal Ashwin Nair <jayapalashwin.nair@amd.com>
+> ---
+>  arch/x86/events/rapl.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+>
+> diff --git a/arch/x86/events/rapl.c b/arch/x86/events/rapl.c
+> index 8ed03c32f560..b67986c58146 100644
+> --- a/arch/x86/events/rapl.c
+> +++ b/arch/x86/events/rapl.c
+> @@ -763,8 +763,10 @@ static int __init init_rapl_pmus(struct rapl_pmus **rapl_pmus_ptr, int rapl_pmu_
+>  	rapl_pmus->pmu.capabilities	= PERF_PMU_CAP_NO_EXCLUDE;
+>  
+>  	ret = init_rapl_pmu(rapl_pmus);
+> -	if (ret)
+> +	if (ret) {
+> +		*rapl_pmus_ptr = NULL;
+>  		kfree(rapl_pmus);
+> +	}
+>  
+>  	return ret;
+>  }
+> @@ -939,6 +941,7 @@ static int __init rapl_pmu_init(void)
+>  		if (ret) {
+>  			pr_warn("power-core PMU registration failed (%d)\n", ret);
+>  			cleanup_rapl_pmus(rapl_pmus_core);
+> +			rapl_pmus_core = NULL;
+>  		}
+>  	}
+>  
