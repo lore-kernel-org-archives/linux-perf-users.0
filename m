@@ -1,107 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798526244;
-	b=hgDwu8G7k4PybQp1F3TxXYvTJWj13gW0Nd76de4+Yty5+xC3JJCfqiTg0xAcpNLQhclU
-	 2jHd/I23WRwDQR0ReBogQFVim9I5S9XS/tWJJishy3MY61tKadPpNTYArP7/9fBj+z3Ma
-	 C7mh1/NHKHR1/8DwHkl6DHE9SD3Vo+m5T3lYtM/zzeL9rlzkNBgMyPMYJC5xUCU0K3NDd
-	 5qdFa7Fn6z7LDbTQLVXZOlzg/P/D7hUOYuh0fKkpYEN/WjMTGZT2gGW0hxVnLM9Sruj+9
-	 ca0ZKer3cXwtrJMvnfEPhPIrDUdeP9hiVeeZEHwV3wd0iawFKa5IfJEHpnwZ9UJeEow==
+	t=1798526254;
+	b=apJcKmhrEKdG3RtmJXJXr3kF2BTShRY7FnbWmfIQlUjrx4QqDT77TXXgZP11EHy07pJf
+	 iQB5F/4VsEbIbz6TqLGOuuoa4uJ4mX8iQCzPXEbraezYsTycPC5O55m5iUAXOCHJSs6GH
+	 /pgRQI3SUkkW204MoZaXrGJRdI8ovGtVpG7Q1LaHB9g40P3fU4Nsx803EV4Y5Q60LWfK1
+	 DdCJy3J99h3tL5VEJKoc1doWc2ozCt1sRf3NTK3Lt0HU4+yCewH9QcjYGI/+131WbkTxG
+	 49kOWbg0WiGEx97vCni7qtplJ4LQidAYEiapzX5o+bRN88ZlvkB0cSgl47GT0xT6siA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798526244;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=h8DP3pV8AMyHe8ti95LApqetE1xtnbi1A7tfwIwf14w=;
-	b=BLkDVyoY1N2lW5VlKhtSWFV+CbxL/LM8BM+wDMZDx+1PRyrLCvbPBbfi2nxQ2OEmpJWr
-	 6ZD0F4n/2dPyL2adOLufHKDkTu4kBltcBgrRQTeRvJWeoZoqwh1C9INIneIe9s5l7fx1K
-	 UUB/J0OsVbbEPMd4vSuzXDd+lVgMCmC1Szvbnmgm7ZvluGxCLSfI+/SH0DXEZ5CcDS6Rx
-	 f8UO3uiEjwL31q2YlmkwE+/nkq4ZilPeRnFAUmDTOEWsy/BoUPQnU/Uq7rkGc7Zwa9yJH
-	 cJPdXurVWl8SSMfEc/n0WfeV1YB/RIAWYYDJLYpaYbTOvb+qDLNrB2RuwYItU3ybv6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798526254;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=paI4bQW1IpX328100DMhzVj/191tH2xRdSx3SjIs/Uo=;
+	b=IviTx0fcn+yEO5oUCTB1Eoa6zfOxbJ9OVvqQC13HAF+C7QAD2uzsj3raMIiKpfSkWcfS
+	 boPXnARw0jd3z1lUqp39khwB+cb+Zbz1lQhW0CQh6flH52iRtquw+mjm6OTS2821tdM4X
+	 HOERDc60fTJI63OPqG+06647vs9oUai3Yy4q05/4ayyWcpvPeNHz59dKvrz/0fVDKLSwn
+	 7hW0b8moE2QjlUl6pQA8XRiezTtZs4UMPmNo261Kug/4YgPfaRgeNSUxBSezk4T2B0yBn
+	 vfbGG2QSSLRPxWkMHz6X9JtgtY711J11SDYybLq4hSzxyRpywT3jYs7JM7SurPfPRZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ict751gh;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0903A606A682
-	for <linux-perf-users@vger.kernel.org>; Tue, 29 Dec 2026 06:37:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0903A606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e0aee413c2so2077669b3a.2
-        for <linux-perf-users@vger.kernel.org>; Mon, 28 Dec 2026 22:37:23 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798526243; x=1799131043;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h8DP3pV8AMyHe8ti95LApqetE1xtnbi1A7tfwIwf14w=;
-        b=E37PaCS/RRC3rz5fmrdZ9NdKTA7CTnfRJQREH50djFEgSsQGIQKphfpexI2jrWzE0s
-         mZ6VsN9MyCYUaF1olQ1zav5ck70Zlk1fPkWXpqh47ViqdkLn/VuORZID00IuEHxk4WPk
-         5pneVN8OU/bttqN+MdAJBDZ4FI4CLQHLJ28pJQZF0KWr15qPrYebvYPce+LfDFWTYX0V
-         O67Xj5pHTuNife68HzLDqk2qWNm9m8EPkh8PF3EsJrL5h0hjE8DrM+PJ/0TLKEV4b4EB
-         41bPgSTGef5/d3z05roFiwOEOrSS+Btutnllwvmh6ixTqeB5/SpTVNub5mQUeYxFhEds
-         hNQQ==
-X-Forwarded-Encrypted: i=1; AL+hErHs5HUtMcdYl4zpmKwfsDN/AcHAZFO3koSd+N8nJBRHSDzlNvezjP5y31tcrR1kFowybC7AEqIYHSxsP6J10O7y@vger.kernel.org
-X-Gm-Message-State: AB4q+uHVoR+pvUBrhmuPk+4uiGDanEaZg1EFpldgudE3Z5WQVcVngDxn
-	r91olS1/1D5LdTa7RHbJct+/fRfbX+Hy8JMU56EZdoeAn8N0n5m9Rg0T
-X-Gm-Gg: AZFdTZefXoukc3bZj9pO8OF25S7j2YWLDkwI7jan1giGo7hwHb0JTyak8uFMw07Cef5
-	sAp66IFz22pPr9j2wjquV5M1lY/7xv9z26YjkHWZaEPe1j/bHFNietWmOoMq7blBPMdgCCyPm9L
-	4Sq0OliovWgd1K9PJ0IFvt17jbLaDIjjfSXdGHKgp1r8lBNzV43yCYhXP+p9Tm8vX2NI7GD4aNI
-	LuMQ+FXjH1ER7IrFZJ4DTfYTyKJEc+Hc6wC4pBt1wswznXhQ6247y8BxKDva5dJR+oPfHLbrHow
-	h8AGEqst60zNbE5BjaFthcSI+bjllUCKDsvTA5KzOpOVbOfot1rmHvYLZxWgBftFJwFVzE/tP9b
-	kLlHIZ1mKeZDj37lhYoSclXVuA9yZsWC5ZDTzvuT4xu0ZoxUPEaFltQFG6TXEv9IqiHpYleRDZE
-	B2HU8UXbdHXK2rO/7+oEwupeGrTYncnHtUOmFUEvroMbARgEbTnTxMOEP9uJQaxb5TqKeknjG3u
-	Ap6EhhSL4VaqbWzpqhKPKfVQjzECEaXRzBeDFqpYs7uNYDtI9qVxCYoZtygikAdxLmWT8aooseT
-	WvZ7VLvh0W9yhZnMrdAuPUbJEuD0o6Xt/wUr7cG40JTSJjZ+idTSTzibX9YNgLwiq9XNdWQ4I8A
-	c5VgMjv90OIQvH7B0XHP8LrI=
-X-Received: by 2002:a05:6a00:8085:b0:8ef:8ba:76c2 with SMTP id d2e1a72fcca58-8f274e28f62mr15886810b3a.50.1798526243121;
-        Mon, 28 Dec 2026 22:37:23 -0800 (PST)
-Received: from localhost.localdomain ([134.195.101.30])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462525e9sm22178098b3a.21.2026.12.28.22.37.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 22:37:22 -0800 (PST)
-From: Hongyu Xie <xiehongyu1@kylinos.cn>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Kees Cook <kees@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Juergen Gross <jgross@suse.com>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-watchdog@vger.kernel.org,
-	kvmarm@lists.linux.dev,
-	virtualization@lists.linux.dev,
-	linux-perf-users@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Hongyu Xie <xiehongyu1@kylinos.cn>
-Subject: [PATCH v4 7/7] lkdtm/bugs & watchdog: add KUnit white-box and arm64 hardlockup fault-injection tests
-Date: Tue, 29 Dec 2026 14:36:07 +0800
-Message-Id: <20261229063607.31193-8-xiehongyu1@kylinos.cn>
-X-Mailer: git-send-email 2.32.0
-In-Reply-To: <20261229063607.31193-1-xiehongyu1@kylinos.cn>
-References: <20261229063607.31193-1-xiehongyu1@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53EA8606A31F;
+	Tue, 29 Dec 2026 06:37:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53EA8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ict751gh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798526254; x=1830062254;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=paI4bQW1IpX328100DMhzVj/191tH2xRdSx3SjIs/Uo=;
+  b=Ict751ghsxdS58ELTeX/Vm4nT9fS0Je6pOBWNKjy6lf5RyzPueMAp7de
+   42HmLWu6PfohrFbgHKXMuC8QaK74J4LBRC4kq/n8VYnbgJzyX76b4I7g1
+   eWmDrKyPuml/TpWtIh9o/WWCxDC83y7bHA+Dyf6SQ8KR/BSKWBcPEVoWL
+   EkiyQmBxpzRD5vJvFgBxAS/kXvU258GiS0ASt55d17VyLsJ1lDoi0cSWf
+   Zi6qvBMTGMF3HnBsBjEvh+Ivmwc9f8x6PqTPV/9esgd5fIGgjcfvSrOwW
+   6tAIOfljgsUaGod7LM/3Q8bX/YE0Fr1JM/kO/TSnK7xE3WNe6gaAm+jLF
+   Q==;
+X-CSE-ConnectionGUID: NS0X7a+DQQ2RvblNP9RXDQ==
+X-CSE-MsgGUID: BckW0EHSQBGfKfoXGtwxyQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7312467"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="7312467"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 22:37:33 -0800
+X-CSE-ConnectionGUID: acRG0t1xQfGuZSo3E7robQ==
+X-CSE-MsgGUID: IAu0K1pKRnu+FcFNAaLllA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="20389871"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 22:37:28 -0800
+Message-ID: <512bf6b6-3bcf-4fbd-b87d-be7877f5f4eb@linux.intel.com>
+Date: Tue, 29 Dec 2026 14:37:25 +0800
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -111,749 +72,599 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 2/4] perf/core: Throttle a group from an irq_work
+To: Kunwu Chan <kunwu.chan@gmail.com>
+Cc: Oancea Catalin <john3@mailbox.org>, Peter Zijlstra
+ <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Kan Liang <kan.liang@linux.intel.com>,
+ Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark
+ <james.clark@linaro.org>, linux-perf-users@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Ravi Bangoria <ravi.bangoria@amd.com>
+References: <20261227111217.3340261-1-kunwu.chan@gmail.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261227111217.3340261-1-kunwu.chan@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add per-patch KUnit unit/white-box tests and deterministic LKDTM
-fault-injection triggers for the arm64 hardlockup blind-spot
-mitigations:
 
-- kernel/watchdog_kunit.c (CONFIG_WATCHDOG_KUNIT_TEST): 11 KUnit unit
-  and white-box tests covering Patch 1 (touch budget saturation and
-  runtime increase), Patch 2 (arm64 PV_TIME_ST threshold & pause
-  detection), Patch 3 (WDOG_STOP_ON_PANIC policy & atomic panic stop
-  handler), Patch 4 (cpuhp stall state & step name resolution),
-  Patch 5 (arm_pmuv3 watchdog cycle counter filter), and Patch 6
-  (nohz_full per-CPU heartbeat FSM & APIs).
-- drivers/misc/lkdtm/bugs.c: add HARDLOCKUP_TOUCH, HARDLOCKUP_DAIF,
-  HARDLOCKUP_WFI, HARDLOCKUP_ALLCPU, CPUHP_AP_STALL, and NOHZ_HB_STALL
-  crash types.
+On 12/27/2026 7:12 PM, Kunwu Chan wrote:
+> On Wed, 16 Dec 2026 15:07:12 +0800 "Mi, Dapeng" <dapeng1.mi@linux.intel.com> wrote:
+>
+>> On 12/15/2026 2:47 PM, Oancea Catalin wrote:
+>>> An event which reaches the sample rate limit stops its whole group
+>>> from the overflow path. For a hardware event that is the interrupt
+>>> handler of the PMU, and the x86 handlers skip a counter which is not
+>>> active any more, also when it has overflowed in the same interrupt:
+>>>
+>>>  - amd_pmu_v2_handle_irq() leaves the status bit set and warns (see
+>>>    below);
+>>>  - x86_pmu_handle_irq() notices the overflow in a later NMI, or never;
+>>>  - handle_pmi_common() acks the overflow and does not set the period
+>>>    up again, and the event delivers no samples until it is scheduled
+>>>    in again.
+>>>
+>>>   New overflows for inactive PMCs: 2
+>>>   WARNING: arch/x86/events/amd/core.c:1031 at amd_pmu_v2_handle_irq+0x86e/0x9a0
+>>>
+>>> An unprivileged task can trigger this with perf_event_paranoid at its
+>>> default of 2: a group of two sampling events with short periods on
+>>> the task itself, which spins in user space.
+>>>
+>>> Throttle a group from an irq_work, with ctx->lock held and the PMU
+>>> disabled. The event which reached the limit asks for the irq_work and
+>>> counts on until it runs, so the events of the group still stop
+>>> together. If it overflows again before the irq_work has run, it is
+>>> stopped in the overflow path and the irq_work stops the rest of its
+>>> group: with a short period, or with interrupts disabled, it would
+>>> keep the CPU in its handler.
+>>>
+>>> A software event throttles its group in the overflow path, as today.
+>>> It reaches the limit in its hrtimer or in a tracepoint of the
+>>> scheduler, not in the interrupt handler of a PMU. A group can hold
+>>> thousands of software events, and each of them can reach the limit
+>>> before an irq_work runs.
+>>>
+>>> So a group can be throttled in part. perf_event_unthrottle() starts
+>>> only events which a throttle has stopped. The leader has a flag which
+>>> says that an event of its group is throttled or waits for the
+>>> irq_work, and the tick and PERF_EVENT_IOC_PERIOD unthrottle the group
+>>> then. So far the tick looks at the mark of the leader only, and the
+>>> ioctl at that of its own event.
+>>>
+>>> A tick can come before the irq_work. It begins a new period of the
+>>> limit, so the irq_work does nothing unless its event is still at the
+>>> limit. A request is dropped when its event is scheduled out.
+>>>
+>>> The irq_work stops events while they run, not from their own handler,
+>>> which has set the next period up. So it stops a sampling hardware
+>>> event with PERF_EF_UPDATE, and the unthrottle starts it with
+>>> PERF_EF_RELOAD. The tick starts an event in frequency mode itself:
+>>> let it reload such an event also when its count has not grown.
+>>>
+>>> Where an architecture has no interrupt for irq_work, the irq_work
+>>> runs from the tick, which unthrottles right after it. Throttle the
+>>> group in the overflow path there, as today.
+>>>
+>>> The problem was found with syzkaller. An AI coding assistant (Claude
+>>> Code) was used in the analysis and in writing the reproducer and the
+>>> patch.
+>>>
+>>> Fixes: 9734e25fbf5a ("perf: Fix the throttle logic for a group")
+>>> Signed-off-by: Oancea Catalin <john3@mailbox.org>
+>>> Cc: stable@vger.kernel.org
+>>> ---
+>>> Changes since v6. The clock event, the ioctl and the tick are points
+>>> of the review of v6 2/5:
+>>> https://lore.kernel.org/all/sashiko-outbox-257684@kernel.org/
+>>>
+>>>  - A software event which reaches the limit throttles its group in
+>>>    the overflow path, as it does today. In v6 it asked for the
+>>>    irq_work like a hardware event and ran on. That was wrong in two
+>>>    ways:
+>>>
+>>>    A cpu-clock event armed its hrtimer again, and the stop from the
+>>>    irq_work did not cancel it. A group of two cpu-clock events, the
+>>>    leader with a period of 10 us, at 10 samples per tick for 3
+>>>    seconds: perf_swevent_hrtimer() ran 33014 times for 30025 samples
+>>>    with v6 1/5 to 4/5, and 30030 times for 30030 samples with this
+>>>    version (mainline: 30040 for 30040).
+>>>
+>>>    In a large group every event reached the limit by itself, took
+>>>    its samples and queued its irq_work, and every irq_work walked the
+>>>    group. A task with a group of 4097 sched:sched_stat_runtime events
+>>>    (period 1) which plays ping-pong with another task over two
+>>>    pipes, for 3 seconds: with v6 1/5 to 4/5 one round took
+>>>    27 seconds; 2180 rounds with this version, the longest of 3.1 ms
+>>>    (mainline: 2496, 2.8 ms). The same with 4097 cpu-clock events as
+>>>    uid 65534, at one sample per tick: the task was held up for up to
+>>>    376 ms with v6 1/5 to 4/5 and 10.2 ms with this version
+>>>    (mainline: 9.7 ms).
+>>>
+>>>  - The irq_work takes ctx->lock for the group throttle. A disabled
+>>>    sibling can be added to a group from another CPU without an IPI
+>>>    (perf_install_in_context()), so interrupts off do not keep the
+>>>    list still. The group throttle in the overflow path walks the
+>>>    list without the lock, as it does today: it can run in NMI. With
+>>>    a group of two cycles events throttled in every tick on one CPU
+>>>    and a thread on the other CPU which opens a disabled sibling in
+>>>    that group and closes it, 529997 times in 20 seconds, lockdep and
+>>>    KASAN reported nothing.
+>>>
+>>>  - PERF_EVENT_IOC_PERIOD unthrottles a group which waits for the
+>>>    irq_work, as it unthrottles a throttled one. In v6 the irq_work
+>>>    then throttled the group which the ioctl had just started: in 20
+>>>    runs the ioctl came before the irq_work 25 times with v6 1/5 to
+>>>    4/5, and the irq_work stopped the group each time. With this
+>>>    version it came first 17 times and the irq_work stopped nothing.
+>>>
+>>>  - The leader of a group has a flag, group_throttled, which says
+>>>    that an event of the group is throttled or waits for the
+>>>    irq_work. The tick and the ioctl read it. In v6 the tick walked
+>>>    the siblings of every group to find that out, in every tick which
+>>>    walks the active events. With a group of 8193 counting events
+>>>    and one event in frequency mode,
+>>>    perf_adjust_freq_unthr_context() took 11.3 us on average with
+>>>    v6 1/5 to 4/5 and 0.7 us with this version (mainline:
+>>>    0.8 us).
+>>>
+>>>  - The tick starts an event in frequency mode which the irq_work has
+>>>    stopped with PERF_EF_RELOAD in every case. In v6 it did so only if
+>>>    the count of the event had grown since the tick before, and after
+>>>    PERF_EVENT_IOC_RESET the count is below the tick's last value. That
+>>>    is from the code: no test showed a wrong count on x86. A user-only
+>>>    cycles leader in frequency mode, with a sibling which is throttled
+>>>    at every tick, took 519 samples in one second, none in a second
+>>>    which its task spent in read(), and 414 in the second after.
+>>>
+>>> The other points of that review changed nothing:
+>>>
+>>>  - A clock event which is throttled as the sibling of another event
+>>>    has its hrtimer fire once more. Mainline does the same: with a
+>>>    cycles leader and a cpu-clock sibling, the callback ran 5996 times
+>>>    for 2992 samples and 3004 throttles on mainline, and 5794 times
+>>>    for 2795 samples and 3000 throttles with the series (6001 for 3000
+>>>    and 6007 for 3005 in two more runs). Chris Mason
+>>>    has sent a patch for that timer:
+>>>    https://lore.kernel.org/all/20261210193553.31788-1-mason@kernel.org/
+>>>
+>>>  - event_sched_out() drops the request, and an irq_work which is
+>>>    still queued then finds nothing to do. If the event runs on
+>>>    another CPU by then, the irq_work sends itself there once, as it
+>>>    does on mainline after pending_disable was cleared. With the task
+>>>    moved between two CPUs every 200 us that did not happen in 3913
+>>>    requests.
+>>>
+>>> What did not change since v6 (the second overflow, a tick before the
+>>> irq_work, the order inside the irq_work, PERF_EF_UPDATE and
+>>> PERF_EF_RELOAD, architectures without an interrupt for irq_work) is
+>>> explained in the notes of v6 2/5, with the tests behind it:
+>>> https://lore.kernel.org/all/20261208231707.58243-3-john3@mailbox.org/
+>>> Those tests ran on 292ac9b693fa. The ones which force these windows
+>>> with a test-only patch were repeated with this version, in the guest
+>>> and on the i7: no group left stopped, no event counting while
+>>> throttled, no warning.
+>>>
+>>> The numbers above are from a KVM guest on a Ryzen 9 7945HX with KASAN
+>>> and lockdep (the syzkaller config), on 09a36f3815fa, one run each.
+>>> The warning of the changelog also comes with a non-debug config, in
+>>> the same guest on 6.18.67 and 7.3.8, as uid 65534.
+>>>
+>>> The series applies to tip perf/urgent (4ce5a917c2c0). On tip
+>>> perf/core the hunk of this patch in event_sched_out() needs its
+>>> context adjusted after 9798c6fa273e ("perf/core: Add
+>>> PERF_EVENT_STATE_ON to fix filtered event enabled time").
+>>>
+>>> The reproducer, reduced from a syzkaller program:
+>>>
+>>> ---- repro.c ----
+>>> // Reproducer for "WARNING in amd_pmu_v2_handle_irq" (New overflows for inactive PMCs).
+>>> // Reduced from a program found by syzkaller.
+>>> //
+>>> // Each worker opens a group of two hardware sampling events on its own task,
+>>> // both with a short fixed period, enables them and burns CPU in user space
+>>> // for a moment, then exits. NPROC workers do this in a loop.
+>>> //
+>>> // Build: gcc -O2 -static -o repro repro.c        Run: ./repro   (stop with ^C)
+>>> #define _GNU_SOURCE
+>>> #include <linux/perf_event.h>
+>>> #include <string.h>
+>>> #include <sys/prctl.h>
+>>> #include <sys/syscall.h>
+>>> #include <sys/wait.h>
+>>> #include <unistd.h>
+>>>
+>>> #define NPROC 6
+>>>
+>>> static int ev(unsigned long long config, unsigned long long period, int group)
+>>> {
+>>> 	struct perf_event_attr a;
+>>>
+>>> 	memset(&a, 0, sizeof(a));
+>>> 	a.type = PERF_TYPE_RAW;		/* CPU hardware counter */
+>>> 	a.size = sizeof(a);
+>>> 	a.config = config;
+>>> 	a.sample_period = period;	/* short fixed period: many interrupts per tick */
+>>> 	a.sample_type = PERF_SAMPLE_IP;
+>>> 	a.disabled = 1;
+>>> 	a.exclude_kernel = 1;		/* what an unprivileged user may ask for */
+>>> 	return syscall(SYS_perf_event_open, &a, 0 /* this task */, -1 /* any CPU */, group, 0);
+>>> }
+>>>
+>>> static void once(void)
+>>> {
+>>> 	volatile unsigned long n;
+>>> 	int leader = ev(0x76, 20000, -1);	/* 0x76: CPU cycles */
+>>>
+>>> 	ev(0x76, 20011, leader);
+>>> 	prctl(PR_TASK_PERF_EVENTS_ENABLE, 0, 0, 0, 0);
+>>> 	for (n = 0; n < 30000000; n++)
+>>> 		;
+>>> }
+>>>
+>>> int main(void)
+>>> {
+>>> 	int i;
+>>>
+>>> 	for (i = 0; i < NPROC; i++) {
+>>> 		if (fork())
+>>> 			continue;
+>>> 		for (;;) {
+>>> 			pid_t p = fork();
+>>>
+>>> 			if (p == 0) {
+>>> 				once();
+>>> 				_exit(0);
+>>> 			}
+>>> 			waitpid(p, NULL, 0);
+>>> 		}
+>>> 	}
+>>> 	pause();
+>>> 	return 0;
+>>> }
+>>> ---- end of repro.c ----
+>>>
+>>>  include/linux/perf_event.h |   9 ++-
+>>>  kernel/events/core.c       | 155 +++++++++++++++++++++++++++++++++----
+>>>  2 files changed, 146 insertions(+), 18 deletions(-)
+>>>
+>>> diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
+>>> index 32b4ebb7ee17..c331e2010fa3 100644
+>>> --- a/include/linux/perf_event.h
+>>> +++ b/include/linux/perf_event.h
+>>> @@ -231,9 +231,9 @@ struct hw_perf_event {
+>>>  	int				state;
+>>>  
+>>>  	/*
+>>> -	 * Set while the event is throttled. It is not kept in 'interrupts',
+>>> -	 * which an overflow handler updates even if an NMI has throttled the
+>>> -	 * event in the meantime.
+>>> +	 * Not zero while the event is throttled, see perf_event_throttle().
+>>> +	 * It is not kept in 'interrupts', which an overflow handler updates
+>>> +	 * even if an NMI has throttled the event in the meantime.
+>>>  	 */
+>>>  	unsigned int			throttled;
+>>>  
+>>> @@ -882,6 +882,9 @@ struct perf_event {
+>>>  	unsigned int			pending_wakeup;
+>>>  	unsigned int			pending_kill;
+>>>  	unsigned int			pending_disable;
+>>> +	unsigned int			pending_throttle;
+>>> +	/* leader: an event of the group is throttled or has asked for it */
+>>> +	unsigned int			group_throttled;
+>>>  	unsigned long			pending_addr;	/* SIGTRAP */
+>>>  	struct irq_work			pending_irq;
+>>>  	struct irq_work			pending_disable_irq;
+>>> diff --git a/kernel/events/core.c b/kernel/events/core.c
+>>> index 48ca4d9b9c76..ffb52184a65c 100644
+>>> --- a/kernel/events/core.c
+>>> +++ b/kernel/events/core.c
+>>> @@ -2528,6 +2528,9 @@ event_sched_out(struct perf_event *event, struct perf_event_context *ctx)
+>>>  	event->pmu->del(event, 0);
+>>>  	event->oncpu = -1;
+>>>  
+>>> +	/* A throttle request is for this run of the event only. */
+>>> +	WRITE_ONCE(event->pending_throttle, 0);
+>>> +
+>>>  	if (event->pending_disable) {
+>>>  		event->pending_disable = 0;
+>>>  		perf_cgroup_event_disable(event, ctx);
+>>> @@ -2813,32 +2816,73 @@ void perf_event_disable_inatomic(struct perf_event *event)
+>>>  static void perf_log_throttle(struct perf_event *event, int enable);
+>>>  static void perf_log_itrace_start(struct perf_event *event);
+>>>  
+>>> +/*
+>>> + * hw_perf_event::throttled says how the event was stopped, which is how
+>>> + * the unthrottle starts it, see perf_event_throttle().
+>>> + */
+>>> +#define PERF_THROTTLED_STOP	1	/* stop(0), start(0) */
+>>> +#define PERF_THROTTLED_UPDATE	2	/* PERF_EF_UPDATE, PERF_EF_RELOAD */
+>> I'm not sure if it's worthy to distinguish where the events are throttled
+>> from. This makes the whole throttling implementation becomes over
+>> complicated. Per my understanding, In most cases (maybe > 99%) the events
+>> should be throttled from the irq_work. So could we just carry the
+>> PERF_EF_UPDATE/PERF_EF_RELOAD flags for the stop()/start() helpers by
+>> default? Even in the worst case, the events are throttled from PMI handler,
+>> the PERF_EF_UPDATE/PERF_EF_RELOAD flags only trigger once redundant count
+>> update and set_period, the overhead should be negligible. Is it true?
+> I'd keep stop(0) in the overflow path.
+>
+> Consider a standalone s390 cpum_sf event in basic sampling mode
+> with max_samples_per_tick == 1.
+>
+> By the time perf_push_sample() calls perf_event_overflow() for
+> the first entry of a full block, hw_collect_samples() has already
+> counted it. sample->def is still set and the SDBT cursor hasn't
+> advanced yet.
+>
+> With PERF_EF_UPDATE, cpumsf_pmu_stop() can re-enter
+> hw_perf_event_update() and count that entry twice.
 
-Signed-off-by: Hongyu Xie <xiehongyu1@kylinos.cn>
----
- drivers/misc/lkdtm/bugs.c | 166 +++++++++++++
- kernel/Makefile           |   1 +
- kernel/watchdog_kunit.c   | 479 ++++++++++++++++++++++++++++++++++++++
- lib/Kconfig.debug         |  15 ++
- 4 files changed, 661 insertions(+)
- create mode 100644 kernel/watchdog_kunit.c
+Ok, I'm not familiar with the s390 perf code, but just checked the code, it
+is true. I'm not sure if it's default convention to stop event with 0 flag
+in overflow path. If we have to keep it, then the throttle becomes much
+complicated. 
 
-diff --git a/drivers/misc/lkdtm/bugs.c b/drivers/misc/lkdtm/bugs.c
-index 7c799fef89a8..7dc80ae8eee3 100644
---- a/drivers/misc/lkdtm/bugs.c
-+++ b/drivers/misc/lkdtm/bugs.c
-@@ -7,9 +7,13 @@
-  */
- #include "lkdtm.h"
- #include <linux/cpu.h>
-+#include <linux/cpuhotplug.h>
-+#include <linux/delay.h>
- #include <linux/efi.h>
-+#include <linux/limits.h>
- #include <linux/list.h>
- #include <linux/hrtimer.h>
-+#include <linux/nmi.h>
- #include <linux/sched.h>
- #include <linux/sched/signal.h>
- #include <linux/sched/task_stack.h>
-@@ -338,6 +342,162 @@ static void lkdtm_HARDLOCKUP(void)
- 		cpu_relax();
- }
- 
-+static void lkdtm_HARDLOCKUP_TOUCH(void)
-+{
-+	local_irq_disable();
-+	for (;;) {
-+		touch_nmi_watchdog();
-+		mdelay(100);
-+	}
-+}
-+
-+static void lkdtm_HARDLOCKUP_DAIF(void)
-+{
-+#ifdef CONFIG_ARM64
-+	/* Mask both PSTATE.I and PSTATE.F to preserve the arm64 DAIF invariant. */
-+	asm volatile("msr daifset, #3" ::: "memory");
-+	for (;;)
-+		cpu_relax();
-+#else
-+	pr_info("XFAIL: this test is arm64-only\n");
-+#endif
-+}
-+
-+static void lkdtm_HARDLOCKUP_WFI(void)
-+{
-+#ifdef CONFIG_ARM64
-+	/*
-+	 * Use local_irq_disable() rather than raw DAIF masking so that on
-+	 * CONFIG_ARM64_PSEUDO_NMI kernels normal IRQs are masked via
-+	 * ICC_PMR_EL1 (preventing pending timer ticks from waking WFI into a
-+	 * busy spin while leaving pseudo-NMIs unmasked).
-+	 */
-+	local_irq_disable();
-+	for (;;) {
-+		dsb(sy);
-+		wfi();
-+	}
-+#else
-+	pr_info("XFAIL: this test is arm64-only\n");
-+#endif
-+}
-+
-+static void lkdtm_allcpu_lockup_fn(void *unused)
-+{
-+	local_irq_disable();
-+	for (;;)
-+		cpu_relax();
-+}
-+
-+static void lkdtm_HARDLOCKUP_ALLCPU(void)
-+{
-+	on_each_cpu(lkdtm_allcpu_lockup_fn, NULL, 0);
-+}
-+
-+static DEFINE_MUTEX(lkdtm_cpuhp_stall_lock);
-+static unsigned int lkdtm_cpuhp_stall_target = UINT_MAX;
-+
-+static int lkdtm_cpuhp_stall_cb(unsigned int cpu)
-+{
-+	unsigned long flags;
-+
-+	if (cpu != READ_ONCE(lkdtm_cpuhp_stall_target))
-+		return 0;
-+
-+	local_irq_save(flags);
-+	pr_info("CPU%u stalling inside cpuhp AP callback for 17s\n", cpu);
-+	mdelay(17000);
-+	local_irq_restore(flags);
-+	return 0;
-+}
-+
-+static void lkdtm_CPUHP_AP_STALL(void)
-+{
-+	unsigned int target;
-+	int state;
-+
-+	mutex_lock(&lkdtm_cpuhp_stall_lock);
-+	cpus_read_lock();
-+	migrate_disable();
-+	target = cpumask_any_but(cpu_online_mask, smp_processor_id());
-+	if (target >= nr_cpu_ids) {
-+		migrate_enable();
-+		cpus_read_unlock();
-+		pr_info("XFAIL: requires at least 2 online CPUs\n");
-+		mutex_unlock(&lkdtm_cpuhp_stall_lock);
-+		return;
-+	}
-+
-+	WRITE_ONCE(lkdtm_cpuhp_stall_target, target);
-+	state = cpuhp_setup_state_cpuslocked(CPUHP_AP_ONLINE_DYN,
-+					     "lkdtm/cpuhp_ap_stall:online",
-+					     lkdtm_cpuhp_stall_cb, NULL);
-+	WRITE_ONCE(lkdtm_cpuhp_stall_target, UINT_MAX);
-+	migrate_enable();
-+	cpus_read_unlock();
-+	if (state < 0) {
-+		pr_err("failed to register cpuhp stall state (%d)\n", state);
-+		mutex_unlock(&lkdtm_cpuhp_stall_lock);
-+		return;
-+	}
-+	cpuhp_remove_state_nocalls(state);
-+	mutex_unlock(&lkdtm_cpuhp_stall_lock);
-+}
-+
-+static DEFINE_MUTEX(lkdtm_nohz_hb_stall_lock);
-+
-+static void lkdtm_nohz_hb_kick_fn(void *unused)
-+{
-+	watchdog_nohz_heartbeat_kick();
-+}
-+
-+static void lkdtm_NOHZ_HB_STALL(void)
-+{
-+	unsigned int thresh, cpu;
-+	int i, ret;
-+
-+	if (!IS_ENABLED(CONFIG_LOCKUP_DETECTOR)) {
-+		pr_info("XFAIL: CONFIG_LOCKUP_DETECTOR is disabled\n");
-+		return;
-+	}
-+
-+	mutex_lock(&lkdtm_nohz_hb_stall_lock);
-+
-+	thresh = watchdog_nohz_heartbeat_thresh();
-+	if (!thresh) {
-+		pr_info("XFAIL: watchdog_nohz_thresh is 0\n");
-+		mutex_unlock(&lkdtm_nohz_hb_stall_lock);
-+		return;
-+	}
-+
-+	cpu = task_cpu(current);
-+	ret = watchdog_nohz_heartbeat_register(cpu);
-+	if (ret) {
-+		if (ret == -EBUSY)
-+			pr_info("XFAIL: CPU%u already has a live nohz heartbeat monitor\n",
-+				cpu);
-+		else
-+			pr_err("failed to register nohz_full heartbeat on CPU%u (%d)\n",
-+			       cpu, ret);
-+		mutex_unlock(&lkdtm_nohz_hb_stall_lock);
-+		return;
-+	}
-+
-+	pr_info("registering nohz_full heartbeat on CPU%u (thresh=%us)\n",
-+		cpu, thresh);
-+	for (i = 0; i < 20; i++) {
-+		smp_call_function_single(cpu, lkdtm_nohz_hb_kick_fn, NULL, 1);
-+		msleep(50);
-+	}
-+
-+	pr_info("stopping nohz_full heartbeat kicks on CPU%u for %us\n",
-+		cpu, thresh + 2);
-+	msleep_interruptible((thresh + 2) * 1000);
-+	watchdog_nohz_heartbeat_unregister(cpu);
-+	pr_info("unregistered nohz_full heartbeat on CPU%u cleanly\n", cpu);
-+	mutex_unlock(&lkdtm_nohz_hb_stall_lock);
-+}
-+
- static void __lkdtm_SMP_CALL_LOCKUP(void *unused)
- {
- 	for (;;)
-@@ -894,6 +1054,12 @@ static struct crashtype crashtypes[] = {
- 	CRASHTYPE(UNALIGNED_LOAD_STORE_WRITE),
- 	CRASHTYPE(SOFTLOCKUP),
- 	CRASHTYPE(HARDLOCKUP),
-+	CRASHTYPE(HARDLOCKUP_TOUCH),
-+	CRASHTYPE(HARDLOCKUP_DAIF),
-+	CRASHTYPE(HARDLOCKUP_WFI),
-+	CRASHTYPE(HARDLOCKUP_ALLCPU),
-+	CRASHTYPE(CPUHP_AP_STALL),
-+	CRASHTYPE(NOHZ_HB_STALL),
- 	CRASHTYPE(SMP_CALL_LOCKUP),
- 	CRASHTYPE(SPINLOCKUP),
- 	CRASHTYPE(HUNG_TASK),
-diff --git a/kernel/Makefile b/kernel/Makefile
-index 68dd69072462..d74e368ac93e 100644
---- a/kernel/Makefile
-+++ b/kernel/Makefile
-@@ -143,6 +143,7 @@ obj-$(CONFIG_RESOURCE_KUNIT_TEST) += resource_kunit.o
- obj-$(CONFIG_CRED_KUNIT_TEST) += cred_kunit.o
- obj-$(CONFIG_SYSCTL_KUNIT_TEST) += sysctl-test.o
- obj-$(CONFIG_USER_NS_MAP_KUNIT_TEST) += tests/user_ns_map_kunit.o
-+obj-$(CONFIG_WATCHDOG_KUNIT_TEST) += watchdog_kunit.o
- 
- CFLAGS_kstack_erase.o += $(DISABLE_KSTACK_ERASE)
- CFLAGS_kstack_erase.o += $(call cc-option,-mgeneral-regs-only)
-diff --git a/kernel/watchdog_kunit.c b/kernel/watchdog_kunit.c
-new file mode 100644
-index 000000000000..df162418c1cb
---- /dev/null
-+++ b/kernel/watchdog_kunit.c
-@@ -0,0 +1,479 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Per-patch KUnit unit & white-box tests for arm64 hardlockup detection and
-+ * debuggability extensions (Patches 1..6).
-+ */
-+
-+#include <kunit/test.h>
-+#include <kunit/visibility.h>
-+#include <linux/cpuhotplug.h>
-+#include <linux/cpumask.h>
-+#include <linux/errno.h>
-+#include <linux/jiffies.h>
-+#include <linux/ktime.h>
-+#include <linux/module.h>
-+#include <linux/nmi.h>
-+#include <linux/perf_event.h>
-+#include <linux/smp.h>
-+#include <linux/types.h>
-+#include <linux/watchdog.h>
-+#ifdef CONFIG_ARM64
-+#include <asm/paravirt.h>
-+#endif
-+#if IS_ENABLED(CONFIG_ARM_PMUV3)
-+#include <linux/perf/arm_pmuv3.h>
-+#endif
-+
-+MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
-+
-+#ifdef CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER
-+/* Patch 1: Normal hrtimer progress resets consecutive touch counter */
-+static void p1_touch_budget_normal_advance_test(struct kunit *test)
-+{
-+	unsigned int consec = 2;
-+
-+	KUNIT_EXPECT_TRUE(test,
-+			  watchdog_touch_budget_allow(true, &consec, 3, false));
-+	KUNIT_EXPECT_EQ(test, consec, 0U);
-+}
-+
-+/* Patch 1: Consecutive touches saturate at budget and support runtime increase */
-+static void p1_touch_budget_exhaustion_test(struct kunit *test)
-+{
-+	unsigned int consec = 0;
-+
-+	KUNIT_EXPECT_TRUE(test,
-+			  watchdog_touch_budget_allow(false, &consec, 3, false));
-+	KUNIT_EXPECT_EQ(test, consec, 1U);
-+	KUNIT_EXPECT_TRUE(test,
-+			  watchdog_touch_budget_allow(false, &consec, 3, false));
-+	KUNIT_EXPECT_EQ(test, consec, 2U);
-+	KUNIT_EXPECT_TRUE(test,
-+			  watchdog_touch_budget_allow(false, &consec, 3, false));
-+	KUNIT_EXPECT_EQ(test, consec, 3U);
-+	KUNIT_EXPECT_FALSE(test,
-+			   watchdog_touch_budget_allow(false, &consec, 3, false));
-+	KUNIT_EXPECT_EQ(test, consec, 3U);
-+
-+	/* Raising budget at runtime from 3 to 4 grants one more exemption */
-+	KUNIT_EXPECT_TRUE(test,
-+			  watchdog_touch_budget_allow(false, &consec, 4, false));
-+	KUNIT_EXPECT_EQ(test, consec, 4U);
-+	KUNIT_EXPECT_FALSE(test,
-+			   watchdog_touch_budget_allow(false, &consec, 4, false));
-+}
-+
-+/* Patch 1: Budget == 0 preserves legacy unlimited touch exemptions */
-+static void p1_touch_budget_zero_unlimited_test(struct kunit *test)
-+{
-+	unsigned int consec = 0;
-+	int i;
-+
-+	for (i = 0; i < 10; i++)
-+		KUNIT_EXPECT_TRUE(test,
-+				  watchdog_touch_budget_allow(false, &consec,
-+							      0, false));
-+	KUNIT_EXPECT_EQ(test, consec, 0U);
-+}
-+
-+/* Patch 1: Active KGDB debugger session stays exempt past budget */
-+static void p1_touch_budget_debugger_exempt_test(struct kunit *test)
-+{
-+	unsigned int consec = 5;
-+
-+	KUNIT_EXPECT_TRUE(test,
-+			  watchdog_touch_budget_allow(false, &consec, 2, true));
-+	KUNIT_EXPECT_EQ(test, consec, 5U);
-+}
-+#endif /* CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER */
-+
-+#if defined(CONFIG_ARM64) && defined(CONFIG_PARAVIRT)
-+/* Patch 2: Steal-time pause threshold (2/5 * watchdog_thresh) & 1s floor */
-+static void p2_arm64_pv_steal_thresh_calc_test(struct kunit *test)
-+{
-+	KUNIT_EXPECT_EQ(test, arm64_pv_steal_thresh_ns(0), NSEC_PER_SEC);
-+	KUNIT_EXPECT_EQ(test, arm64_pv_steal_thresh_ns(1), NSEC_PER_SEC);
-+	KUNIT_EXPECT_EQ(test, arm64_pv_steal_thresh_ns(2), NSEC_PER_SEC);
-+	KUNIT_EXPECT_EQ(test, arm64_pv_steal_thresh_ns(10),
-+			4ULL * NSEC_PER_SEC);
-+	KUNIT_EXPECT_EQ(test, arm64_pv_steal_thresh_ns(20),
-+			8ULL * NSEC_PER_SEC);
-+}
-+
-+/* Patch 2: Split-burst steal accumulation, 1s+4s freeze, overcommit & rollback */
-+static void p2_arm64_pv_steal_pause_detection_test(struct kunit *test)
-+{
-+	u64 last_steal = 0, last_mono = 0, accum = 0;
-+	bool inited = false;
-+	u64 thresh = 4ULL * NSEC_PER_SEC;
-+	int i;
-+
-+	/* First sample initializes baseline without false positive */
-+	KUNIT_EXPECT_FALSE(test,
-+			   arm64_pv_steal_check_pause(20ULL * NSEC_PER_SEC,
-+						      100ULL * NSEC_PER_SEC,
-+						      &last_steal, &last_mono,
-+						      &accum, &inited, thresh));
-+	KUNIT_EXPECT_TRUE(test, inited);
-+	KUNIT_EXPECT_EQ(test, last_steal, 20ULL * NSEC_PER_SEC);
-+	KUNIT_EXPECT_EQ(test, accum, 0ULL);
-+
-+	/* Steady 5% trickle steal stays below burst gate */
-+	for (i = 1; i <= 30; i++) {
-+		u64 s = (20ULL * NSEC_PER_SEC) + (u64)i * 200000000ULL;
-+		u64 m = (100ULL * NSEC_PER_SEC) + (u64)i * 4ULL * NSEC_PER_SEC;
-+
-+		KUNIT_EXPECT_FALSE(test,
-+				   arm64_pv_steal_check_pause(s, m, &last_steal,
-+							      &last_mono,
-+							      &accum, &inited,
-+							      thresh));
-+	}
-+	KUNIT_EXPECT_EQ(test, accum, 0ULL);
-+
-+	/* Sustained 50% overcommit must not accumulate into a false pause */
-+	for (i = 1; i <= 5; i++) {
-+		u64 s = last_steal + 2ULL * NSEC_PER_SEC;
-+		u64 m = last_mono + 4ULL * NSEC_PER_SEC;
-+
-+		KUNIT_EXPECT_FALSE(test,
-+				   arm64_pv_steal_check_pause(s, m, &last_steal,
-+							      &last_mono,
-+							      &accum, &inited,
-+							      thresh));
-+	}
-+	KUNIT_EXPECT_EQ(test, accum, 0ULL);
-+
-+	/* 1s normal execution followed by a 4s host freeze triggers */
-+	KUNIT_EXPECT_TRUE(test,
-+			  arm64_pv_steal_check_pause(last_steal + 4ULL * NSEC_PER_SEC,
-+						     last_mono + 5ULL * NSEC_PER_SEC,
-+						     &last_steal, &last_mono,
-+						     &accum, &inited, thresh));
-+	KUNIT_EXPECT_EQ(test, accum, 0ULL);
-+
-+	/* Split host pause across two callers (2.2s + 2.2s >= 4.0s) triggers */
-+	KUNIT_EXPECT_FALSE(test,
-+			   arm64_pv_steal_check_pause(last_steal + 2200000000ULL,
-+						      last_mono + 2210000000ULL,
-+						      &last_steal, &last_mono,
-+						      &accum, &inited, thresh));
-+	KUNIT_EXPECT_TRUE(test,
-+			  arm64_pv_steal_check_pause(last_steal + 2200000000ULL,
-+						     last_mono + 2210000000ULL,
-+						     &last_steal, &last_mono,
-+						     &accum, &inited, thresh));
-+	KUNIT_EXPECT_EQ(test, accum, 0ULL);
-+
-+	/* Back-to-back caller in same tick observes zero remaining delta */
-+	KUNIT_EXPECT_FALSE(test,
-+			   arm64_pv_steal_check_pause(last_steal, last_mono + 1000ULL,
-+						      &last_steal, &last_mono,
-+						      &accum, &inited, thresh));
-+
-+	/* Live-migration steal counter rollback resets baseline cleanly */
-+	KUNIT_EXPECT_FALSE(test,
-+			   arm64_pv_steal_check_pause(1ULL * NSEC_PER_SEC,
-+						      last_mono + NSEC_PER_SEC,
-+						      &last_steal, &last_mono,
-+						      &accum, &inited, thresh));
-+	KUNIT_EXPECT_EQ(test, last_steal, 1ULL * NSEC_PER_SEC);
-+	KUNIT_EXPECT_EQ(test, accum, 0ULL);
-+}
-+#endif
-+
-+#if IS_REACHABLE(CONFIG_WATCHDOG_CORE)
-+struct mock_wdt_ctx {
-+	int stop_calls;
-+	int ret_code;
-+};
-+
-+static int mock_wdt_start(struct watchdog_device *wdd)
-+{
-+	return 0;
-+}
-+
-+static int mock_wdt_stop(struct watchdog_device *wdd)
-+{
-+	struct mock_wdt_ctx *ctx = watchdog_get_drvdata(wdd);
-+
-+	ctx->stop_calls++;
-+	return ctx->ret_code;
-+}
-+
-+static const struct watchdog_ops mock_wdt_ops = {
-+	.owner = THIS_MODULE,
-+	.start = mock_wdt_start,
-+	.stop = mock_wdt_stop,
-+};
-+
-+/* Patch 3: WDOG_STOP_ON_PANIC bit & module-parameter override policy */
-+static void p3_watchdog_stop_on_panic_policy_test(struct kunit *test)
-+{
-+	struct watchdog_device wdd = { };
-+
-+	KUNIT_EXPECT_FALSE(test, test_bit(WDOG_STOP_ON_PANIC, &wdd.status));
-+	watchdog_stop_on_panic(&wdd);
-+	KUNIT_EXPECT_TRUE(test, test_bit(WDOG_STOP_ON_PANIC, &wdd.status));
-+
-+	/* -1 preserves driver opt-in */
-+	watchdog_apply_stop_on_panic_policy(&wdd, -1);
-+	KUNIT_EXPECT_TRUE(test, test_bit(WDOG_STOP_ON_PANIC, &wdd.status));
-+
-+	/* 0 forces policy off */
-+	watchdog_apply_stop_on_panic_policy(&wdd, 0);
-+	KUNIT_EXPECT_FALSE(test, test_bit(WDOG_STOP_ON_PANIC, &wdd.status));
-+
-+	/* 1 forces policy on for atomic-safe drivers */
-+	watchdog_apply_stop_on_panic_policy(&wdd, 1);
-+	KUNIT_EXPECT_TRUE(test, test_bit(WDOG_STOP_ON_PANIC, &wdd.status));
-+
-+	/* 1 must not enable non-atomic drivers */
-+	clear_bit(WDOG_STOP_ON_PANIC, &wdd.status);
-+	clear_bit(WDOG_ATOMIC_PANIC_STOP, &wdd.status);
-+	watchdog_apply_stop_on_panic_policy(&wdd, 1);
-+	KUNIT_EXPECT_FALSE(test, test_bit(WDOG_STOP_ON_PANIC, &wdd.status));
-+}
-+
-+/* Patch 3: Atomic panic stop handler clears both RUNNING and ACTIVE on success */
-+static void p3_watchdog_panic_handler_mock_test(struct kunit *test)
-+{
-+	struct mock_wdt_ctx ctx = { .stop_calls = 0, .ret_code = 0 };
-+	struct watchdog_device wdd = { .ops = &mock_wdt_ops };
-+
-+	watchdog_set_drvdata(&wdd, &ctx);
-+
-+	/* Inactive hardware watchdog is not stopped */
-+	KUNIT_EXPECT_EQ(test, watchdog_handle_panic_device(&wdd), 0);
-+	KUNIT_EXPECT_EQ(test, ctx.stop_calls, 0);
-+
-+	/* Running hardware watchdog is stopped and bits cleared; nested panic is a no-op */
-+	set_bit(WDOG_HW_RUNNING, &wdd.status);
-+	set_bit(WDOG_ACTIVE, &wdd.status);
-+	KUNIT_EXPECT_EQ(test, watchdog_handle_panic_device(&wdd), 0);
-+	KUNIT_EXPECT_EQ(test, ctx.stop_calls, 1);
-+	KUNIT_EXPECT_FALSE(test, watchdog_hw_running(&wdd));
-+	KUNIT_EXPECT_FALSE(test, watchdog_active(&wdd));
-+	KUNIT_EXPECT_EQ(test, watchdog_handle_panic_device(&wdd), 0);
-+	KUNIT_EXPECT_EQ(test, ctx.stop_calls, 1);
-+
-+	/* Failed stop preserves WDOG_HW_RUNNING bit */
-+	ctx.ret_code = -EIO;
-+	set_bit(WDOG_HW_RUNNING, &wdd.status);
-+	KUNIT_EXPECT_EQ(test, watchdog_handle_panic_device(&wdd), -EIO);
-+	KUNIT_EXPECT_EQ(test, ctx.stop_calls, 2);
-+	KUNIT_EXPECT_TRUE(test, watchdog_hw_running(&wdd));
-+
-+	/* Active window during watchdog_stop() still triggers panic stop */
-+	ctx.ret_code = 0;
-+	clear_bit(WDOG_HW_RUNNING, &wdd.status);
-+	set_bit(WDOG_ACTIVE, &wdd.status);
-+	KUNIT_EXPECT_EQ(test, watchdog_handle_panic_device(&wdd), 0);
-+	KUNIT_EXPECT_EQ(test, ctx.stop_calls, 3);
-+	KUNIT_EXPECT_FALSE(test, watchdog_active(&wdd));
-+}
-+#endif /* CONFIG_WATCHDOG_CORE */
-+
-+#ifdef CONFIG_SMP
-+/* Patch 4: CPU hotplug AP stall state selector & step name lookup */
-+static void p4_cpuhp_ap_stall_state_and_name_test(struct kunit *test)
-+{
-+	const char *name;
-+
-+	/* Active callback overrides post-decremented teardown st->state */
-+	KUNIT_EXPECT_EQ(test,
-+			cpuhp_ap_stall_state(false, CPUHP_AP_ONLINE_DYN,
-+					     CPUHP_INVALID,
-+					     CPUHP_AP_ONLINE_DYN - 1),
-+			CPUHP_AP_ONLINE_DYN);
-+
-+	/* Idle multi-step fallback when no callback is currently active */
-+	KUNIT_EXPECT_EQ(test,
-+			cpuhp_ap_stall_state(false, CPUHP_INVALID,
-+					     CPUHP_AP_ONLINE_DYN,
-+					     CPUHP_TEARDOWN_CPU),
-+			CPUHP_TEARDOWN_CPU);
-+
-+	/* Single-callback mode fallback when no callback is currently active */
-+	KUNIT_EXPECT_EQ(test,
-+			cpuhp_ap_stall_state(true, CPUHP_INVALID,
-+					     CPUHP_AP_ONLINE_DYN,
-+					     CPUHP_TEARDOWN_CPU),
-+			CPUHP_AP_ONLINE_DYN);
-+
-+	name = cpuhp_ap_stall_step_name(CPUHP_TEARDOWN_CPU);
-+	KUNIT_ASSERT_NOT_NULL(test, name);
-+	KUNIT_EXPECT_NE(test, strcmp(name, "unnamed"), 0);
-+
-+	/* Out-of-bounds state safely falls back to "unnamed" */
-+	KUNIT_EXPECT_STREQ(test,
-+			   cpuhp_ap_stall_step_name((enum cpuhp_state)9999),
-+			   "unnamed");
-+}
-+#endif /* CONFIG_SMP */
-+
-+#if IS_ENABLED(CONFIG_ARM_PMUV3)
-+static void dummy_non_wdog_overflow(struct perf_event *event,
-+				    struct perf_sample_data *data,
-+				    struct pt_regs *regs)
-+{
-+}
-+
-+/* Patch 5: arm_pmuv3 watchdog cycle counter predicate rejects non-watchdog events */
-+static void p5_arm_pmuv3_watchdog_event_filter_test(struct kunit *test)
-+{
-+	struct perf_event *ev;
-+
-+	ev = kunit_kzalloc(test, sizeof(*ev), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, ev);
-+
-+	/* Arbitrary pinned kernel CPU_CYCLES event (e.g. rcutorture) -> false */
-+	ev->attach_state = 0;
-+	ev->attr.pinned = 1;
-+	ev->overflow_handler = dummy_non_wdog_overflow;
-+	ev->attr.type = PERF_TYPE_HARDWARE;
-+	ev->attr.config = PERF_COUNT_HW_CPU_CYCLES;
-+	KUNIT_EXPECT_FALSE(test, armv8pmu_is_watchdog_cycle_event(ev));
-+
-+	/* Task-attached userspace pinned cycle event -> false */
-+	ev->attach_state = PERF_ATTACH_TASK;
-+	KUNIT_EXPECT_FALSE(test, armv8pmu_is_watchdog_cycle_event(ev));
-+
-+	/* NULL overflow handler -> false */
-+	ev->attach_state = 0;
-+	ev->overflow_handler = NULL;
-+	KUNIT_EXPECT_FALSE(test, armv8pmu_is_watchdog_cycle_event(ev));
-+}
-+#endif /* CONFIG_ARM_PMUV3 */
-+
-+#ifdef CONFIG_LOCKUP_DETECTOR
-+struct nohz_hb_kick_ctx {
-+	unsigned int kcpu;
-+	unsigned long b0;
-+	unsigned long b1;
-+};
-+
-+static void p6_nohz_hb_kick_ipi(void *data)
-+{
-+	struct nohz_hb_kick_ctx *ctx = data;
-+
-+	ctx->kcpu = smp_processor_id();
-+	ctx->b0 = watchdog_nohz_heartbeat_read_beats(ctx->kcpu);
-+	watchdog_nohz_heartbeat_kick();
-+	ctx->b1 = watchdog_nohz_heartbeat_read_beats(ctx->kcpu);
-+}
-+
-+/* Patch 6: nohz_full heartbeat FSM & live per-CPU register/kick/unregister */
-+static void p6_s4_nohz_heartbeat_stall_and_api_test(struct kunit *test)
-+{
-+	unsigned long saved = 10;
-+	unsigned long last_j = 1000;
-+	unsigned long thresh = 5 * HZ;
-+	bool warned = false;
-+	struct nohz_hb_kick_ctx kick_ctx = { };
-+	unsigned int cpu;
-+	int ret;
-+
-+	KUNIT_EXPECT_FALSE(test,
-+			   watchdog_nohz_hb_check_one(11, &saved, &last_j,
-+						      &warned, 1000 + 2 * HZ,
-+						      thresh));
-+	KUNIT_EXPECT_EQ(test, saved, 11UL);
-+	KUNIT_EXPECT_EQ(test, last_j, 1000UL + 2 * HZ);
-+	KUNIT_EXPECT_FALSE(test, warned);
-+
-+	KUNIT_EXPECT_FALSE(test,
-+			   watchdog_nohz_hb_check_one(11, &saved, &last_j,
-+						      &warned, 1000 + 6 * HZ,
-+						      thresh));
-+	KUNIT_EXPECT_FALSE(test, warned);
-+
-+	KUNIT_EXPECT_TRUE(test,
-+			  watchdog_nohz_hb_check_one(11, &saved, &last_j,
-+						     &warned, 1000 + 7 * HZ,
-+						     thresh));
-+	KUNIT_EXPECT_TRUE(test, warned);
-+
-+	KUNIT_EXPECT_FALSE(test,
-+			   watchdog_nohz_hb_check_one(11, &saved, &last_j,
-+						      &warned, 1000 + 8 * HZ,
-+						      thresh));
-+
-+	KUNIT_EXPECT_FALSE(test,
-+			   watchdog_nohz_hb_check_one(12, &saved, &last_j,
-+						      &warned, 1000 + 9 * HZ,
-+						      thresh));
-+	KUNIT_EXPECT_FALSE(test, warned);
-+
-+	/* Out-of-range CPU safety check */
-+	KUNIT_EXPECT_EQ(test, watchdog_nohz_heartbeat_register(nr_cpu_ids + 4),
-+			-EINVAL);
-+	KUNIT_EXPECT_FALSE(test,
-+			   watchdog_nohz_heartbeat_is_registered(nr_cpu_ids));
-+
-+	/*
-+	 * Register with migration enabled (watchdog_nohz_heartbeat_register()
-+	 * takes cpus_read_lock()) and run the kick on the exact target CPU via
-+	 * smp_call_function_single() to avoid ABBA deadlock with CPU hotplug.
-+	 */
-+	cpu = raw_smp_processor_id();
-+	ret = watchdog_nohz_heartbeat_register(cpu);
-+	if (ret) {
-+		if (ret == -EBUSY)
-+			kunit_skip(test,
-+				   "CPU%u already has a live heartbeat monitor",
-+				   cpu);
-+		KUNIT_FAIL(test,
-+			   "watchdog_nohz_heartbeat_register(%u) failed: %d",
-+			   cpu, ret);
-+		return;
-+	}
-+	KUNIT_EXPECT_TRUE(test, watchdog_nohz_heartbeat_is_registered(cpu));
-+	KUNIT_EXPECT_EQ(test, watchdog_nohz_heartbeat_register(cpu), -EBUSY);
-+
-+	ret = smp_call_function_single(cpu, p6_nohz_hb_kick_ipi, &kick_ctx, 1);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, kick_ctx.kcpu, cpu);
-+	KUNIT_EXPECT_EQ(test, kick_ctx.b1, kick_ctx.b0 + 1);
-+
-+	watchdog_nohz_heartbeat_unregister(cpu);
-+	KUNIT_EXPECT_FALSE(test, watchdog_nohz_heartbeat_is_registered(cpu));
-+}
-+#endif /* CONFIG_LOCKUP_DETECTOR */
-+
-+static struct kunit_case watchdog_kunit_cases[] = {
-+#ifdef CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER
-+	KUNIT_CASE(p1_touch_budget_normal_advance_test),
-+	KUNIT_CASE(p1_touch_budget_exhaustion_test),
-+	KUNIT_CASE(p1_touch_budget_zero_unlimited_test),
-+	KUNIT_CASE(p1_touch_budget_debugger_exempt_test),
-+#endif
-+#if defined(CONFIG_ARM64) && defined(CONFIG_PARAVIRT)
-+	KUNIT_CASE(p2_arm64_pv_steal_thresh_calc_test),
-+	KUNIT_CASE(p2_arm64_pv_steal_pause_detection_test),
-+#endif
-+#if IS_REACHABLE(CONFIG_WATCHDOG_CORE)
-+	KUNIT_CASE(p3_watchdog_stop_on_panic_policy_test),
-+	KUNIT_CASE(p3_watchdog_panic_handler_mock_test),
-+#endif
-+#ifdef CONFIG_SMP
-+	KUNIT_CASE(p4_cpuhp_ap_stall_state_and_name_test),
-+#endif
-+#if IS_ENABLED(CONFIG_ARM_PMUV3)
-+	KUNIT_CASE(p5_arm_pmuv3_watchdog_event_filter_test),
-+#endif
-+#ifdef CONFIG_LOCKUP_DETECTOR
-+	KUNIT_CASE(p6_s4_nohz_heartbeat_stall_and_api_test),
-+#endif
-+	{}
-+};
-+
-+static struct kunit_suite watchdog_kunit_suite = {
-+	.name = "watchdog-hardlockup-debug",
-+	.test_cases = watchdog_kunit_cases,
-+};
-+
-+kunit_test_suite(watchdog_kunit_suite);
-+
-+MODULE_DESCRIPTION("KUnit tests for hardlockup debuggability extensions");
-+MODULE_LICENSE("GPL");
-diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index ad803ac4bd3a..ba7ac7b6e86f 100644
---- a/lib/Kconfig.debug
-+++ b/lib/Kconfig.debug
-@@ -2860,6 +2860,21 @@ config SYSCTL_KUNIT_TEST
- 
- 	  If unsure, say N.
- 
-+config WATCHDOG_KUNIT_TEST
-+	tristate "KUnit test for hardlockup watchdog debuggability extensions" if !KUNIT_ALL_TESTS
-+	depends on KUNIT
-+	depends on LOCKUP_DETECTOR || WATCHDOG_CORE || SMP || ARM_PMUV3 || (ARM64 && PARAVIRT)
-+	depends on WATCHDOG_CORE || !WATCHDOG_CORE
-+	default KUNIT_ALL_TESTS
-+	help
-+	  This builds the per-patch KUnit unit and white-box test suite
-+	  covering hardlockup touch budget limits, arm64 PV_TIME_ST guest
-+	  pause detection, WDOG_STOP_ON_PANIC policy, CPU hotplug AP stall
-+	  diagnostics, arm_pmuv3 cycle counter reservation, and cross-CPU
-+	  idle / nohz_full heartbeat monitoring.
-+
-+	  If unsure, say N.
-+
- config ERRSEQ_KUNIT_TEST
- 	tristate "KUnit test for errseq" if !KUNIT_ALL_TESTS
- 	depends on KUNIT
--- 
-2.32.0
 
+>
+>>
+>>> +
+>>>  static void perf_event_unthrottle(struct perf_event *event, bool start)
+>>>  {
+>>> +	unsigned int throttled;
+>>> +
+>>>  	if (event->state != PERF_EVENT_STATE_ACTIVE)
+>>>  		return;
+>>>  
+>>>  	event->hw.interrupts = 0;
+>>> +
+>>> +	/*
+>>> +	 * A group can be throttled in part: an event which overflows again
+>>> +	 * before the irq_work has stopped its group is stopped at once.
+>>> +	 * Start only what a throttle has stopped.
+>>> +	 */
+>>> +	throttled = READ_ONCE(event->hw.throttled);
+>>> +	if (!throttled)
+>>> +		return;
+>>> +
+>>>  	WRITE_ONCE(event->hw.throttled, 0);
+>>>  	if (start)
+>>> -		event->pmu->start(event, 0);
+>>> +		event->pmu->start(event, throttled == PERF_THROTTLED_UPDATE ?
+>>> +					 PERF_EF_RELOAD : 0);
+>>>  	if (event == event->group_leader)
+>>>  		perf_log_throttle(event, 1);
+>>>  }
+>>>  
+>>> -static void perf_event_throttle(struct perf_event *event)
+>>> +/*
+>>> + * The overflow handler of an event has set its next period up, and the
+>>> + * event is started again as it is.
+>>> + *
+>>> + * With @reload the event is stopped from outside its handler, while it runs,
+>>> + * and its counter can be past an overflow which no handler has seen: on
+>>> + * Intel the interrupt of an overflow can get lost when the period is short.
+>>> + * Started as it is, the event would count on without a period. So a
+>>> + * sampling event of a hardware PMU is stopped as the tick stops an event in
+>>> + * frequency mode, and the unthrottle has its period set up again.
+>>> + *
+>>> + * Software events have no period of that kind, nor have the AUX events,
+>>> + * which are in the software context too: they are stopped as before.
+>>> + */
+>>> +static void perf_event_throttle(struct perf_event *event, bool reload)
+>>>  {
+>>> +	int flags = 0;
+>>> +
+>>>  	if (event->state != PERF_EVENT_STATE_ACTIVE)
+>>>  		return;
+>>>  
+>>> +	if (reload && is_sampling_event(event) && !is_software_event(event))
+>>> +		flags = PERF_EF_UPDATE;
+>>> +
+>>>  	/*
+>>> -	 * An NMI can throttle the group while a throttle from another context
+>>> -	 * is half way through it. Each event is stopped by one of them only.
+>>> +	 * An event can reach the limit in an NMI while its group is being
+>>> +	 * throttled. Stop each event only once.
+>>>  	 */
+>>> -	if (xchg(&event->hw.throttled, 1))
+>>> +	if (cmpxchg(&event->hw.throttled, 0, flags ? PERF_THROTTLED_UPDATE :
+>>> +						     PERF_THROTTLED_STOP))
+>>>  		return;
+>>>  
+>>> -	event->pmu->stop(event, 0);
+>>> +	WRITE_ONCE(event->group_leader->group_throttled, 1);
+>>> +	event->pmu->stop(event, flags);
+>>>  	if (event == event->group_leader)
+>>>  		perf_log_throttle(event, 0);
+>>>  }
+>>> @@ -2847,18 +2891,32 @@ static void perf_event_unthrottle_group(struct perf_event *event, bool skip_star
+>>>  {
+>>>  	struct perf_event *sibling, *leader = event->group_leader;
+>>>  
+>>> +	WRITE_ONCE(leader->group_throttled, 0);
+>>>  	perf_event_unthrottle(leader, skip_start_event ? leader != event : true);
+>>>  	for_each_sibling_event(sibling, leader)
+>>>  		perf_event_unthrottle(sibling, skip_start_event ? sibling != event : true);
+>>>  }
+>>>  
+>>> -static void perf_event_throttle_group(struct perf_event *event)
+>>> +static void perf_event_throttle_group(struct perf_event *event, bool reload)
+>>>  {
+>>>  	struct perf_event *sibling, *leader = event->group_leader;
+>>>  
+>>> -	perf_event_throttle(leader);
+>>> +	perf_event_throttle(leader, reload);
+>>>  	for_each_sibling_event(sibling, leader)
+>>> -		perf_event_throttle(sibling);
+>>> +		perf_event_throttle(sibling, reload);
+>>> +}
+>>> +
+>>> +/*
+>>> + * A group can be throttled in part, with a leader which is not, and it can
+>>> + * have a throttle requested which the irq_work has not done yet. The leader
+>>> + * has a flag for both. An event which has lost its leader has its own mark
+>>> + * and its own request.
+>>> + */
+>>> +static bool perf_event_group_throttled(struct perf_event *event)
+>>> +{
+>>> +	return READ_ONCE(event->hw.throttled) ||
+>>> +	       READ_ONCE(event->pending_throttle) ||
+>>> +	       READ_ONCE(event->group_leader->group_throttled);
+>>>  }
+>>>  
+>>>  static int
+>>> @@ -2891,6 +2949,7 @@ event_sched_in(struct perf_event *event, struct perf_event_context *ctx)
+>>>  	 */
+>>>  	if (unlikely(READ_ONCE(event->hw.throttled)))
+>>>  		perf_event_unthrottle(event, false);
+>>> +	WRITE_ONCE(event->group_throttled, 0);
+>>>  
+>>>  	perf_pmu_disable(event->pmu);
+>>>  
+>>> @@ -4508,6 +4567,7 @@ static void perf_adjust_freq_unthr_events(struct list_head *event_list)
+>>>  	struct hw_perf_event *hwc;
+>>>  	u64 now, period = TICK_NSEC;
+>>>  	s64 delta;
+>>> +	bool reload;
+>>>  
+>>>  	list_for_each_entry(event, event_list, active_list) {
+>>>  		if (event->state != PERF_EVENT_STATE_ACTIVE)
+>>> @@ -4519,7 +4579,9 @@ static void perf_adjust_freq_unthr_events(struct list_head *event_list)
+>>>  
+>>>  		hwc = &event->hw;
+>>>  
+>>> -		if (READ_ONCE(hwc->throttled))
+>>> +		/* The irq_work has stopped it while it ran, see perf_event_throttle() */
+>>> +		reload = READ_ONCE(hwc->throttled) == PERF_THROTTLED_UPDATE;
+>>> +		if (perf_event_group_throttled(event))
+>>>  			perf_event_unthrottle_group(event, is_event_in_freq_mode(event));
+>>>  
+>>>  		if (!is_event_in_freq_mode(event))
+>>> @@ -4536,7 +4598,8 @@ static void perf_adjust_freq_unthr_events(struct list_head *event_list)
+>>>  
+>>>  		/*
+>>>  		 * restart the event
+>>> -		 * reload only if value has changed
+>>> +		 * reload only if value has changed, or if the event was
+>>> +		 * throttled while it ran
+>>>  		 * we have stopped the event so tell that
+>>>  		 * to perf_adjust_period() to avoid stopping it
+>>>  		 * twice.
+>>> @@ -4544,7 +4607,7 @@ static void perf_adjust_freq_unthr_events(struct list_head *event_list)
+>>>  		if (delta > 0)
+>>>  			perf_adjust_period(event, period, delta, false);
+>>>  
+>>> -		event->pmu->start(event, delta > 0 ? PERF_EF_RELOAD : 0);
+>>> +		event->pmu->start(event, delta > 0 || reload ? PERF_EF_RELOAD : 0);
+>>>  	}
+>>>  }
+>>>  
+>>> @@ -6618,7 +6681,7 @@ static void __perf_event_period(struct perf_event *event,
+>>>  		 * event/group now to avoid the next tick trying to unthrottle
+>>>  		 * while we already re-started the event/group.
+>>>  		 */
+>>> -		if (READ_ONCE(event->hw.throttled))
+>>> +		if (perf_event_group_throttled(event))
+>>>  			perf_event_unthrottle_group(event, true);
+>>>  		perf_pmu_enable(event->pmu);
+>>>  	}
+>>> @@ -7741,6 +7804,41 @@ static void __perf_pending_disable(struct perf_event *event)
+>>>  	 * Yay, we hit home and are in the context of the event.
+>>>  	 */
+>>>  	if (cpu == smp_processor_id()) {
+>>> +		if (READ_ONCE(event->pending_throttle)) {
+>>> +			struct pmu *pmu = event->group_leader->pmu_ctx->pmu;
+>>> +			struct perf_event_context *ctx = event->ctx;
+>>> +			struct hw_perf_event *hwc = &event->hw;
+>>> +
+>>> +			/*
+>>> +			 * ctx->lock keeps the group as it is: a sibling can
+>>> +			 * be added from another CPU.
+>>> +			 */
+>>> +			raw_spin_lock(&ctx->lock);
+>>> +			/*
+>>> +			 * Clear the request first: the event can reach the
+>>> +			 * limit again in an NMI right here.
+>>> +			 */
+>>> +			WRITE_ONCE(event->pending_throttle, 0);
+>>> +			perf_pmu_disable(pmu);
+>>> +			/*
+>>> +			 * Nothing to do if a tick has begun a new period or
+>>> +			 * the event was unthrottled since the request. The
+>>> +			 * tick may have used up the count which makes it
+>>> +			 * unthrottle, so count again.
+>>> +			 */
+>>> +			if (hwc->interrupts_seq == __this_cpu_read(perf_throttled_seq) &&
+>>> +			    hwc->interrupts >= max_samples_per_tick) {
+>>> +				__this_cpu_inc(perf_throttled_count);
+>>> +				tick_dep_set_cpu(smp_processor_id(), TICK_DEP_BIT_PERF_EVENTS);
+>>> +				perf_event_throttle_group(event, true);
+>>> +			}
+>>> +			perf_pmu_enable(pmu);
+>>> +			raw_spin_unlock(&ctx->lock);
+>>> +		}
+>>> +		/*
+>>> +		 * Throttle before the disable, as the overflow path did: the
+>>> +		 * disable schedules the event out, which drops the request.
+>>> +		 */
+>>>  		if (event->pending_disable) {
+>>>  			event->pending_disable = 0;
+>>>  			perf_event_disable_local(event);
+>>> @@ -10824,8 +10922,35 @@ __perf_event_account_interrupt(struct perf_event *event, int throttle,
+>>>  	if (unlikely(throttle && hwc->interrupts >= max_samples_per_tick)) {
+>>>  		__this_cpu_inc(perf_throttled_count);
+>> Should this be moved to the places where the event is really throttled?
+>> Otherwise it could be counted twice if the throttle is deferred into the
+>> irq_work.
+>>
+>>
+>>>  		tick_dep_set_cpu(smp_processor_id(), TICK_DEP_BIT_PERF_EVENTS);
+>>> -		perf_event_throttle_group(event);
+>>> -		ret = 1;
+>>> +		/*
+>>> +		 * The events of a group are stopped together, from an
+>>> +		 * irq_work: the interrupt handler of a PMU does not expect
+>>> +		 * other counters to be stopped under it. This event runs on
+>>> +		 * until then. If it overflows again before the irq_work has
+>>> +		 * run, it is stopped here: with a short period, or with
+>>> +		 * interrupts disabled, it would keep the CPU in its handler.
+>>> +		 *
+>>> +		 * A software event is not throttled from the interrupt
+>>> +		 * handler of a PMU and throttles its group here: a group can
+>>> +		 * hold thousands of them, and each can reach the limit before
+>>> +		 * an irq_work runs. So does every event where the irq_work
+>>> +		 * has no interrupt: it would run from the tick, which
+>>> +		 * unthrottles right after it.
+>>> +		 */
+>>> +		if (!event->group_leader->nr_siblings ||
+>>> +		    is_software_event(event) ||
+>>> +		    !arch_irq_work_has_interrupt()) {
+>>> +			perf_event_throttle_group(event, false);
+>>> +			ret = 1;
+>>> +		} else {
+>>> +			WRITE_ONCE(event->pending_throttle, 1);
+>>> +			WRITE_ONCE(event->group_leader->group_throttled, 1);
+>>> +			irq_work_queue(&event->pending_disable_irq);
+>>> +			if (hwc->interrupts > max_samples_per_tick) {
+>>> +				perf_event_throttle(event, false);
+>> Throttling event in PMI handler could still cause race condition on event
+>> stop() and start() if the PMI handler is in a NMI context. I'm not sure
+>> it's worthy to handle this race condition since it's really rare, but we
+>> definitely don't hope this happens. Could we add a WARN_ONCE() here to warn
+>> users to enlarge the sample period if it really happens?
+>>
+>> Thanks.
+>>
+>>
+>>> +				ret = 1;
+>>> +			}
+>>> +		}
+>>>  	}
+>>>  
+>>>  	if (event->attr.freq) {
