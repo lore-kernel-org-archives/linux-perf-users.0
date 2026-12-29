@@ -1,90 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.77.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798543396;
-	b=Nqr2/gYU7WX+bMmzpMcF/8US8ly/I4w6utYtUh4dRhSiEGDSBtbOxJYj0V03/QP3XYRR
-	 DBOpqZjb8fkRCuIO6dJA6AoD7BatP7Nik20P+SsOZq0e9DkzH2tJyl4RRNPgA4KU8t0R6
-	 FSAjFqv+UqWtVCGGlaHbjGk0eygOg4+1radyuS8dYq5h4Bom0eQXjZNcCOexq4yJ5Lx48
-	 JW3jSZocgWT5SoEzBRHB8fRD42Apfj6fjcFQuIQMcCI4gGOliGSnJw9m0nO5akUzXHgwU
-	 uwD0IXrwcP4y7RiXkXMoVtTWLR59NQ8qW5HnglN1n+KPFLDdKVUNyvuw3ZP5kQKBNfA==
+	t=1798544197;
+	b=Vzkhn6m4X01MM4YZpApoVoX5MNwnEjOFHUB54hfD89lRok4nTOEXRmwCbUQdRdaXQrdU
+	 0EFxtlVf48MWambFYgB7HmcXhwWJE85EvtZjT3EcU4LteOKaZXzUT10zAYCfjX5esKEDP
+	 5CuERqCrtiKN+M+AH1ElVo+JMGhKb28+kZl5hhdxhRX4dkzINuoDCTIqnBMFCJpp9htqW
+	 8Nl+Nzw1kyquYwoXpKSQ9qfCJC3zcRbX0oaG2hXwaOzAzT3goDc4tWQNiqap206q17PWj
+	 SCux1unxM/jFubOhRAhBDJL1Neznuq9hMj96KAfwwbCJDftl4qZghthTjk0VWz4b8KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798543396;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=umJ38f82QkTkz5XUWjXHMGws67EjIbbv9+6AZO6VBmE=;
-	b=hW+pJjZHa9WYq521smG6APdKxhFNmveRP2xpJzhJP78EoIxVgIyMFjjx3tgsrlEI4xfR
-	 08y0Dh9Ae1+oTu4tByt5E5W9D7/Cwx82fzw+NjzCEoOHcvlAhJjrovArqomRtpq11BlPM
-	 QL34sk32Usd3Z4Du+tjZOMZ8T0QUMCff1I702zX71dvhba16jTc8Q5q/1Kjg/EcZbd90Q
-	 AC3ckXzMoikzfXPhTwWcGkNkzUc4xHaRgz8tEbstkmy8fsp851TZE+uOmgLpgv1JiQkdO
-	 +wGdBRK+uo2nwGmIO6uQjBo6EoCIJ6dT4U5RAApIpmM2uDy5hWpYvXN/owfVr8THW9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798544197;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3GPFWGQrPsR94aK41ApbAXmgqKz3SiXspEgKdE7zrj8=;
+	b=1/mM2sFMBh49GlX/bqVQxzpDUqUIbQULcKA7qvRPqTdM93zIjtoF/qOYein24T7mgDVu
+	 nz5G3vVKemDhPnob0Mmkj6YKYdAtE8pvvq+xu/aEeUNrKEiVdQWFj4bc1YkqDFwo5pAVs
+	 LzOGOhV+ZOG2GKBEpfzqsRJ85CBy3TTGOWszY+HVzIAUbWOSOLrNNuiWlPHBBBlWzakhl
+	 cO4ZDMyXcC4f+vhyVQ8pgAGio3QnGKWr/vEPyCi1pNQzmw/Eeb32XOFkITiSBUmmxv5kH
+	 5MWu/7SRaRHcmzStolbzJTOx8oHZukZ7bX108i09oQxDQc9UiVOm5B9ZQnGFIKVQIFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.de;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=nrqmTkhV;
-	arc=none smtp.remote-ip=44.246.77.92
-Received: from pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.77.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mut+uGvM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5942C606A31F;
-	Tue, 29 Dec 2026 11:23:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5942C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B859606A31F;
+	Tue, 29 Dec 2026 11:36:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=nrqmTkhV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1798543396; x=1830079396;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=umJ38f82QkTkz5XUWjXHMGws67EjIbbv9+6AZO6VBmE=;
-  b=nrqmTkhV1Pj4/qK/hd353S+nXdogeenMYBZStzl4pbu3qZk46e2D/mk7
-   0WlbQKwo2YAPlGTLCNKRvIngcOPQChSLpIdoLkbG8cZJiIg80DBHtsM0M
-   hsx5NthdIF0u5PAGQFWJHmo+gPLsh/mRl4pkcHwmxhL+t/Aw1ayQPa2PA
-   RXYjxw7pD8DQ7Ct9uK5pfd9PbSD1+gttaGnkDotdZKIAnTeyS3TDlbRXA
-   GdrIrdrVYV6c1QkWZoWtU1DX0iMHLX/yg6admyZ8nL6RQJ3GsOjg1F38A
-   z4m69wl952Bdj71lci9n7efNg2LAh4SQb+JOVSCqX/Fn+UANKmrMDvs1M
-   w==;
-X-CSE-ConnectionGUID: EaXgPStRRli3MRloZIlfMg==
-X-CSE-MsgGUID: HX8uSxOlQq2OQ7sy24XeXg==
-X-IronPort-AV: E=Sophos;i="6.29,133,1794873600"; 
-   d="scan'208";a="38298045"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 11:23:15 +0000
-Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:12661]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.34.141:2525] with esmtp (Farcaster)
- id c9f2f92f-d4fc-4004-8696-aca1f142b1b4; Tue, 29 Dec 2026 11:23:15 +0000 (UTC)
-X-Farcaster-Flow-ID: c9f2f92f-d4fc-4004-8696-aca1f142b1b4
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA001.ant.amazon.com (10.250.64.204) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Tue, 29 Dec 2026 11:23:15 +0000
-Received: from dev-dsk-epetron-n-1c-c320696c.eu-west-1.amazon.com
- (172.19.87.150) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58; Tue, 29 Dec 2026
- 11:23:11 +0000
-From: Evangelos Petrongonas <epetron@amazon.de>
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
-CC: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose
-	<suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, Will Deacon
-	<will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Catalin Marinas
-	<catalin.marinas@arm.com>, Peter Zijlstra <peterz@infradead.org>, Kan Liang
-	<kan.liang@linux.intel.com>, Paolo Bonzini <pbonzini@redhat.com>, "Sean
- Christopherson" <seanjc@google.com>, Shuah Khan <shuah@kernel.org>,
-	<kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
-	<kvm@vger.kernel.org>, <linux-perf-users@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <nh-open-source@amazon.com>, "Evangelos
- Petrongonas" <epetron@amazon.de>
-Subject: [PATCH 6/6] KVM: arm64: selftests: Test PMU counter restarts in vpmu_counter_access
-Date: Tue, 29 Dec 2026 11:18:41 +0000
-Message-ID: <20261229111841.1900768-7-epetron@amazon.de>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261229111841.1900768-1-epetron@amazon.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mut+uGvM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 558531F000D9;
+	Tue, 29 Dec 2026 11:36:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798544196;
+	bh=3GPFWGQrPsR94aK41ApbAXmgqKz3SiXspEgKdE7zrj8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Mut+uGvMqVvStS241gbe9r7KoI9DShl7GSX3TIW06HcA27Q/lkjHKVqup59HzVur5
+	 ymD9J7eTQuGuhAIMFJb+e+esTEWZvvgyyqnGMh5OxhqxgiXOB7PPTbcmClNCQ7nTcS
+	 pYfCbQT1lKPfunM8thPeJBDr91LyrkD/Ty9T3PuABT381nJosX1G72w+A1c09lJcp2
+	 WxcfJ7QkEynbylWl4sPIUteNOSLxCmNe3ytddNpcDNQtTqyh1wi4L+HW2y9YXMqjub
+	 45vEsT6hOhd0kXlVP4UA0XQ6TPLeLfTWBrRM3bZbKhJ1z2ICbb6R8DbF4ADfBRUFfH
+	 2YGtraIx5UYkw==
+Message-ID: <sashiko-outbox-291424@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 6/6] KVM: arm64: selftests: Test PMU counter restarts in
+ vpmu_counter_access
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Evangelos Petrongonas" <epetron@amazon.de>
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-perf-users@vger.kernel.org, "Oliver
+ Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
+In-Reply-To: <20261229111841.1900768-7-epetron@amazon.de>
 References: <20261229111841.1900768-1-epetron@amazon.de>
+ <20261229111841.1900768-7-epetron@amazon.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -94,104 +62,88 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Date: Tue, 29 Dec 2026 11:36:35 +0000
 
-Linux restarts a counter by writing its value and then its event type.
-Do that with the cycle counter in the overflow test, and check that the
-written value reads back and that the interrupt arrives once the new
-value has overflowed. Check that a write to a running counter moves its
-overflow too, that writing the same type leaves a running counter alone,
-and that a filter which excludes the guest's exception level stops it.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] KVM: arm64: selftests: running-counter same-type write misses
+  event reuse
+- [Low] KVM: arm64: selftests: pmccntr_el0 > val check without delay
+  loop
+--
 
-Signed-off-by: Evangelos Petrongonas <epetron@amazon.de>
----
-The restart cases pass with and without the series, under QEMU (TCG with
-EL2) and on a 192-core Neoverse V2 machine, in VHE, nVHE and protected
-mode.
+commit 989610f01aef2d4b80f157c28c64db0508d44dbb
+Author: Evangelos Petrongonas <epetron@amazon.de>
 
-An LLM coding assistant was used for the investigation and to draft this
-patch, its tests and its changelog under my guidance. I have signed off
-the output.
+KVM: arm64: selftests: Test PMU counter restarts in vpmu_counter_access
 
- .../selftests/kvm/arm64/vpmu_counter_access.c | 55 +++++++++++++++++++
- 1 file changed, 55 insertions(+)
+This commit adds test_cycle_counter_restart() to the arm64 KVM
+vpmu_counter_access selftest to exercise cycle counter restarts, writes
+to a running counter, same-type filter writes, and exception-level
+filtering.
 
-diff --git a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c b/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
-index e898cf4f5c36..3b46dc45600f 100644
---- a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
-+++ b/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
-@@ -685,6 +685,59 @@ static void test_cycle_counter_overflow(enum overflow_wait wait)
- 	overflow_stop(CYCLE_COUNTER);
- }
- 
-+/*
-+ * Restart the cycle counter the way Linux does, by writing its value and then
-+ * its event type, and check that it counts and overflows from the new value.
-+ */
-+static void test_cycle_counter_restart(enum overflow_wait wait)
-+{
-+	const u64 start = -CYCLES_TO_OVERFLOW;
-+	u64 type = read_sysreg(pmccfiltr_el0);
-+	u64 val;
-+	int i;
-+
-+	for (i = 0; i < NR_OVERFLOWS; i++) {
-+		overflow_stop(CYCLE_COUNTER);
-+		write_sysreg(start, pmccntr_el0);
-+		write_sysreg(type, pmccfiltr_el0);
-+		isb();
-+		GUEST_ASSERT_EQ(read_sysreg(pmccntr_el0), start);
-+
-+		overflow_start(CYCLE_COUNTER, CYCLE_COUNTER);
-+		wait_for_overflow(wait, CYCLE_COUNTER);
-+		/* The counter has wrapped by the time of its interrupt. */
-+		GUEST_ASSERT(read_sysreg(pmccntr_el0) < start);
-+	}
-+
-+	/* Writing the same type leaves a running counter alone. */
-+	val = read_sysreg(pmccntr_el0);
-+	write_sysreg(type, pmccfiltr_el0);
-+	isb();
-+	GUEST_ASSERT(read_sysreg(pmccntr_el0) > val);
-+	GUEST_ASSERT(read_sysreg(pmccntr_el0) < start);
-+
-+	/* A write to a running counter moves its overflow as well. */
-+	WRITE_ONCE(irq_count, 0);
-+	WRITE_ONCE(irq_ovs, 0);
-+	write_sysreg(start, pmccntr_el0);
-+	isb();
-+	wait_for_overflow(wait, CYCLE_COUNTER);
-+	GUEST_ASSERT(read_sysreg(pmccntr_el0) < start);
-+
-+	/* The counter stops when its filter excludes the guest's exception level. */
-+	write_sysreg(ARMV8_PMU_EXCLUDE_EL1, pmccfiltr_el0);
-+	isb();
-+	val = read_sysreg(pmccntr_el0);
-+	for (i = 0; i < 10000; i++)
-+		cpu_relax();
-+	GUEST_ASSERT_EQ(read_sysreg(pmccntr_el0), val);
-+	write_sysreg(type, pmccfiltr_el0);
-+	isb();
-+	GUEST_ASSERT(read_sysreg(pmccntr_el0) > val);
-+
-+	overflow_stop(CYCLE_COUNTER);
-+}
-+
- static void test_overflow_irq_disabled(void)
- {
- 	u64 deadline, ovs;
-@@ -758,6 +811,8 @@ static void guest_overflow_code(void)
- 
- 	test_cycle_counter_overflow(WAIT_QUIET);
- 	test_cycle_counter_overflow(WAIT_TRAPPING);
-+	test_cycle_counter_restart(WAIT_QUIET);
-+	test_cycle_counter_restart(WAIT_TRAPPING);
- 	test_overflow_irq_disabled();
- 
- 	if (get_pmcr_n(read_sysreg(pmcr_el0)) >= 2 &&
--- 
-2.53.0
+> diff --git a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c b/to=
+ols/testing/selftests/kvm/arm64/vpmu_counter_access.c
+> index e898cf4f5c36c..3b46dc45600f0 100644
+> --- a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
+> +++ b/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
+> @@ -685,6 +685,59 @@ static void test_cycle_counter_overflow(enum overflo=
+w_wait wait)
 
+[ ... ]
+
+> +		overflow_start(CYCLE_COUNTER, CYCLE_COUNTER);
+> +		wait_for_overflow(wait, CYCLE_COUNTER);
+> +		/* The counter has wrapped by the time of its interrupt. */
+> +		GUEST_ASSERT(read_sysreg(pmccntr_el0) < start);
+> +	}
+> +
+> +	/* Writing the same type leaves a running counter alone. */
+> +	val =3D read_sysreg(pmccntr_el0);
+> +	write_sysreg(type, pmccfiltr_el0);
+> +	isb();
+> +	GUEST_ASSERT(read_sysreg(pmccntr_el0) > val);
+> +	GUEST_ASSERT(read_sysreg(pmccntr_el0) < start);
+
+[Severity: Low]
+Does this same-type write to pmccfiltr_el0 miss the perf-event reuse
+path added by commit "KVM: arm64: PMU: Reuse the perf event on counter
+and event type writes"?
+
+Right after the overflow loop, pmccntr_el0 is a small value (< 2^63).
+With PMCR_EL0.LC set, compute_period() yields a period with bit 63 set,
+which _perf_event_period() rejects with -EINVAL, so
+kvm_pmu_resume_perf_event() always falls back to recreating the event.
+
+Writing a value with bit 63 set (and headroom before overflow) to
+pmccntr_el0 before writing type to pmccfiltr_el0 would exercise the
+running-counter reuse path.
+
+[ ... ]
+
+> +	/* The counter stops when its filter excludes the guest's exception lev=
+el. */
+> +	write_sysreg(ARMV8_PMU_EXCLUDE_EL1, pmccfiltr_el0);
+> +	isb();
+> +	val =3D read_sysreg(pmccntr_el0);
+> +	for (i =3D 0; i < 10000; i++)
+> +		cpu_relax();
+> +	GUEST_ASSERT_EQ(read_sysreg(pmccntr_el0), val);
+> +	write_sysreg(type, pmccfiltr_el0);
+> +	isb();
+> +	GUEST_ASSERT(read_sysreg(pmccntr_el0) > val);
+
+[Severity: Low]
+Can a compliant PMUv3 implementation or virtualized PMU count zero
+guest cycles across just isb() and the trapping mrs of pmccntr_el0 when
+KVM traps PMU accesses via MDCR_EL2_TPM and excludes host/EL2 cycles on
+the backing perf event?
+
+This rests on an ARM64 PMUv3 architectural detail that could not be
+confirmed from the kernel source.  If so, both this assertion and the
+earlier GUEST_ASSERT(read_sysreg(pmccntr_el0) > val) can fail
+spuriously without a cpu_relax() spin loop first.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229111841.1900=
+768-1-epetron@amazon.de?part=3D6
