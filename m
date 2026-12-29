@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798537161;
-	b=kAr2HqoPHCIK/GyorI6PZXUkDY3VJGPrtqZCxGHb/wD8in1zOQAiFtsW26lLvEZrShvK
-	 7fQ/7LR8CGct+WwPpKaqFTvAmn/SAeHgTU+5TgEgSb6ujWrAJepHr0vFXWNUghOIhLfLX
-	 vIQEHzbyP2/REecgcpC/ms8RjEJszjij/SH16mmAmTYBbR0JYD8x+bDY0mp5h93AKHu60
-	 p0O+zm6z4O6EozQaVRce7wxcp0aQ1j7OTCpxpqhxk2LxcWuyoD9GT76pAq3cEzj0vsCei
-	 joZFsuAyMT0REEpby6ntuTtoYxTD/I9Xk2VCr+IKN8+6kC7dneZaERzGKyQe3wV1AYw==
+	t=1798543180;
+	b=u9QrtvcVMSS6+9iWD33LBrESs8QrBXr4e2Fvb/Biq5l26UVdTWrpvmmWJKYTJn56YPWR
+	 eNolfraz1DGj3Ey8QLhr/cWfJbA8lt4/2zFO0Zp/i+R8bOPMovY8JDIRbBitlejl9KTJb
+	 VVG4rzf2KxN9qZ67jh1TEOF+HMKR8rwwwjAado4IGwljbMm09UQml0bc9Eq8nptZ/e27i
+	 kJrMW5fiZ8HVSsXLyCJ2Kr8nP+rrcZnAXpz/RpH5krxLWN7u15BJA59es2RJ8QVwOFRcV
+	 LqyogNkVVhnpT2pLa1GgGv623QIAgQKuWuB41Nw43VpigwGJWzqsdGuh6E5YTwiC4Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798537161;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Q6iSMYrlIYcn4g4yqXZQztIRTleCwHd81F/oWHPsMNU=;
-	b=hM/qtjUjE/oeNY+3EngiACKYUWJnfRTdgmzqovPIc2wJzb2bfJHfyn7AJsBtlmiDYTUu
-	 VGgxMSXvoCiAg6sI8dAahIWY0TsdX+mtKQ/Ux4XwxdNa8EXkNEkD4Zdfy0fofMtM+NlfY
-	 KRJkjtYpLJ6pFkLbkg05Qigu2fk3IQHZeFg98R9XYozzU7PVBqEr+Ye31RnuIUsY8zvXw
-	 AdW/pdktLIMxoyA+flecRFUezX9ewL2YogOXX9l71UKEIH94/bPRz9F99KOMDFt0Aiy5C
-	 z0FiFBZEwwmCI5jAVeGZ/54PEagPcW+iHNyBoizGhsxJ2CWYcWzgq9NudxsW7+J4vBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798543180;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=3FjY5Pa3BW/M4faD8mCN2Ztrpnt852D7mktMvyKduaM=;
+	b=thymXuzmvIsvpnk7x6ZYcCbSiqh1/p8n3gibXw/4DleAxqEAP4etAcZBAzgFUXXIEe5b
+	 ra3iH0gEcIonpKeIgSiwGgNxe8psMHYdPXMOhv9CHPRbNbXzqX8JydlAJc4JPTP2gHZTm
+	 n/A7sg5qjTvRfroJjglOaw6QesbvIrkBYJmGc4ILOLxJlgWElpW/LzLzC6pL5hEKMkDLe
+	 NtVBaHctX9ZzS957o6V2n+QruUmA+8qUV25tqjIe6jcKgQTdtQbZ6sDyBcon1RLnDpzIE
+	 tlqHjDg8ZYsSN/ENfz1Edxla3md60dSLetAzPCyHUkFtmv1TzRv+uWy5Y/RsdYCNvmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cYK0G6Wl;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.de;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=NkyP+DyY;
+	arc=none smtp.remote-ip=52.26.1.71
+Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CA9C606A330
-	for <linux-perf-users@vger.kernel.org>; Tue, 29 Dec 2026 09:39:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CA9C606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A278606A31F;
+	Tue, 29 Dec 2026 11:19:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A278606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cYK0G6Wl
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso3916632f8f.3
-        for <linux-perf-users@vger.kernel.org>; Tue, 29 Dec 2026 01:39:21 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=NkyP+DyY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798537160; x=1799141960; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Q6iSMYrlIYcn4g4yqXZQztIRTleCwHd81F/oWHPsMNU=;
-        b=cYK0G6WlVMG5/Vl/9iNW+tnhtnXLr7ZwJ0xTb1ZbmNNEXpr9DwZ1Bbs/PCGAxuue1a
-         yj+OKiIFxIiP9NiZOjtPgpWXkjCFD7e5KdThgt0hq9JyQviqNUeI3K1W3/X/EuQmtncE
-         9YYaP1ZRU11yjmOtjaLY+1Q9vMFU3/Adha+6/8DqM6MzE02/hoxRPJ8SNE/2WiLbJ42R
-         KCtuUZmZRgH6WG+TcRy7pYap3ZgCluRFLqD76Ly53KkdPmtXmKBsHkyyns75nilcLpjI
-         iaf8DaSneTL4TXI2+1AHp9W+MSS4wxYiro7a8Xssz6NDZjqSh+8RZDA2veokFF4cW9un
-         Ycmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798537160; x=1799141960;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Q6iSMYrlIYcn4g4yqXZQztIRTleCwHd81F/oWHPsMNU=;
-        b=1X8sBC5SgJYuQVf/H8YHW5ZHDBiCrOarq+2My/bKvaHvIsBDqQvDbfAD6YFS2wRo7v
-         cwYwNxiqMAQvFSGUEDj1ym4bsJ7svBsHMtRNyU562QvTDc2U90WFJ646XN43J/tIM6VC
-         iT1apZCOK5KAKeBpvI7p84VnwvhpTV6sUERdinrnbUHk/SP1tziJjhpvjMbrQWYzj1qs
-         xCyHcS1OVI53BtKkcOmVBwdkkFgOGITl6zPRVkY1VkgOoRK5S9BBXG3M/QSgGx+fNNjU
-         rD5uu4In0T4PhJ5oFcvvfp7YpiD/2hvZEFShxgc1Vi5thciuooxmQzlranVGmeS2XTXr
-         SOqA==
-X-Forwarded-Encrypted: i=1; AL+hErF+j5uW8GFg8ps9E+BDIJ3HR0KlehJdhg3K8Kz4FtAV5Fmx9f5IuiUA0vIb6bEcIGeQEjgrKvXmG5eESYuzNBZz@vger.kernel.org
-X-Gm-Message-State: AB4q+uGkMk/lJVYInljHrGG4iKWRt5SVCJLUcC5pcOoT6LfhqxkwQbKm
-	uqLLRdOEOs3/4FfdR3QYNhCGv8dW/KFPcpPFIGQPrw5s1iCveilVpSswHnG1VZGvhYc=
-X-Gm-Gg: AZFdTZdDbmYcV4c73W0OOTxQJBcVjZbJyrtun9XwClp54cDrc47hnH40vFU9gnEbo3D
-	NXddVst4DJr7wEPJEB3VlXUa9E15dy0YzDT37tYQI9IcS94iu3pvqBP9N0Osr51auj45RO2n+rk
-	pG7QgMqzjJztp4zgBzESYxe1ctS0EUm/98NBJj6yEpbgncY5HcLvGlyNC5BZsc/syzkwN51eCv6
-	UB0GhxWWzQWQF9xglXGPQp0A1xaTi1haLyu6M3zn95/2qCoy+DbuEHxgyiMjamfbW1TOg0U2HHU
-	3rEPFJK4MjgEX1miW1jag3JGrKvroPXqZ7xPSnoaXXvJrB5CmvwvaBZom8yGO4ueo4CSpbHFL2e
-	zzUDFIXGwPGAFWA7vI6vbaSJblDl8Gd7Fdf13b2RK+TaUoUDzp9Ep3Wbt/+0t59/1gXktAs70l8
-	HU6/J9OiSe/bTXwnpC6Z47LtCUkzxIN0eIl2kJb6/dTlBoma4qnLwACBDu8Nac3GNvLGr60zKcU
-	H4BjD3BR/vOYvNUAYprVY7pXS+TlWawHcJApke6W5uYapM+m5xZPCOGxHb3K2DzWYg4Q4gxJ0aw
-	NKIzPcEcaNWZr/bgSPxKpXSRrxQaE3RbavQm2SWBGo8KqehyBVCz4OuDfUSCwZws7kOH0pxgv4d
-	k
-X-Received: by 2002:a5d:59c4:0:b0:4e4:b28e:f16e with SMTP id ffacd0b85a97d-4effbcca405mr36209036f8f.43.1798537159877;
-        Tue, 29 Dec 2026 01:39:19 -0800 (PST)
-Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13f133095sm31010089f8f.14.2026.12.29.01.39.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 01:39:19 -0800 (PST)
-Message-ID: <f010d46f-7ae1-471e-881c-defd89609f81@linaro.org>
-Date: Tue, 29 Dec 2026 09:39:18 +0000
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1798543179; x=1830079179;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=3FjY5Pa3BW/M4faD8mCN2Ztrpnt852D7mktMvyKduaM=;
+  b=NkyP+DyYWKp90E3nZKKTYv/Hn1ceGg6wx3+KPj9w2yL5AG6qf4eaZAhS
+   9rsokiaW0MxFa0ZI5ZSPGXh1wq3+O/gBMpO84UcuSNoKQTj3FzV7GZmZQ
+   lb99yG0eXkC08S6okmYea/bNrKEMQ4/kPP28JDfazJVeQdytbfjvVrLSU
+   q+QI2s1IsyYndiaktvXOw+RtAgT4cPJP6BlhUbQKeUkAOTVe4FpA8SxG8
+   WPddCtVzsIE5q8PeAgwoS6WjwfrxUsWlIGnT3Yqxbo6NnBSzuOwihS3c3
+   B23cy04N8ozS+rACHremhWbNhuj9OW+1bQYI1xtr3GTfgMb8XjvRbSBLb
+   g==;
+X-CSE-ConnectionGUID: 5kbMS+LvRTa9LAZdPv+Ucg==
+X-CSE-MsgGUID: j3NcsS3URj6jkEvO0Yt/zQ==
+X-IronPort-AV: E=Sophos;i="6.29,133,1794873600"; 
+   d="scan'208";a="38415403"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 11:19:36 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:13182]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.2.79:2525] with esmtp (Farcaster)
+ id 103828e5-f8df-42a9-9eec-54c9a3a0778f; Tue, 29 Dec 2026 11:19:36 +0000 (UTC)
+X-Farcaster-Flow-ID: 103828e5-f8df-42a9-9eec-54c9a3a0778f
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Tue, 29 Dec 2026 11:19:36 +0000
+Received: from dev-dsk-epetron-n-1c-c320696c.eu-west-1.amazon.com
+ (172.19.87.150) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58; Tue, 29 Dec 2026
+ 11:19:32 +0000
+From: Evangelos Petrongonas <epetron@amazon.de>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
+CC: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose
+	<suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, Will Deacon
+	<will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Catalin Marinas
+	<catalin.marinas@arm.com>, Peter Zijlstra <peterz@infradead.org>, Kan Liang
+	<kan.liang@linux.intel.com>, Paolo Bonzini <pbonzini@redhat.com>, "Sean
+ Christopherson" <seanjc@google.com>, Shuah Khan <shuah@kernel.org>,
+	<kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
+	<kvm@vger.kernel.org>, <linux-perf-users@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <nh-open-source@amazon.com>, "Evangelos
+ Petrongonas" <epetron@amazon.de>
+Subject: [PATCH 0/6] KVM: arm64: PMU: Reuse the perf event across guest counter writes
+Date: Tue, 29 Dec 2026 11:18:35 +0000
+Message-ID: <20261229111841.1900768-1-epetron@amazon.de>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -93,73 +92,76 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] perf build: Allow NO_LIBZSTD=1 with shared libelf
-To: Dmitrii Chervov <fary.ru@gmail.com>
-Cc: acme@kernel.org, adrian.hunter@intel.com,
- alexander.shishkin@linux.intel.com, irogers@google.com, jolsa@kernel.org,
- leo.yan@arm.com, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, mark.rutland@arm.com, mingo@redhat.com,
- namhyung@kernel.org, peterz@infradead.org
-References: <f58d85a2-07a5-4ec6-b4c3-662c2e78fb60@linaro.org>
- <20261225013548.2599790-1-fary.ru@gmail.com>
-Content-Language: en-US
-From: James Clark <james.clark@linaro.org>
-In-Reply-To: <20261225013548.2599790-1-fary.ru@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
+
+A Linux guest with a sampling perf event writes the counter in every PMU
+interrupt, and with a frequency-mode event it writes the counter and its
+unchanged event type on every tick. We release the perf event behind the
+counter and create a new one on each of these writes, which takes the
+PMU's events_lock twice. With 180 vCPUs doing this at the same moment on
+a 192-core machine in VHE mode, the PMU accesses of a tick take 110us to
+330us instead of 10us.
+
+Patch 4 keeps the event and only sets its period, as x86 and riscv do.
+The rest follows from that. A counter write used to move the event to
+the current vCPU thread, so patch 1 does that when the thread changes.
+Patch 2, in drivers/perf, fixes a loss of counts when perf throttles an
+event that KVM starts again, which a kept event runs into more easily.
+Patch 3 moves code, and patches 5 and 6 extend the vpmu_counter_access
+selftest.
+
+Tested with kvm-unit-tests arm/pmu and the vpmu_counter_access selftest,
+under QEMU and on a 192-core Neoverse V2 machine, in VHE, nVHE and
+protected mode. The results are below the --- of patches 1, 2, 4 and 6.
+
+This is based on mainline tree, as the selftest code
+that patches 5 and 6 build on is not in a tagged release yet. It applies
+on top of "KVM: arm64: Pile of fixes for the vPMU" [1], and patch 1 uses
+kvm_pmu_invalidate_event_mask() from it. The sample period fixes in [2]
+do not conflict: a counter is still its register plus the count of its
+event. The partitioned PMU [3] avoids these events for VMs that opt in,
+and other VMs stay on this path.
+
+The series, with [1] applied below it, is also at:
+
+https://git.infradead.org/users/vpetrog/linux.git/shortlog/refs/heads/kvm-arm64-pmu-reuse-v1
+
+[1] https://lore.kernel.org/all/20261218084411.1798759-1-oupton@kernel.org/
+[2] https://lore.kernel.org/all/20261211-pmu-overflow-period-v1-0-2e2438774a54@gmail.com/
+[3] https://lore.kernel.org/all/20261211182238.2460233-1-coltonlewis@google.com/
 
 
+Evangelos Petrongonas (6):
+  KVM: arm64: PMU: Invalidate perf events when the vCPU thread changes
+  perf: arm_pmu: Do not reprogram a running counter
+  KVM: arm64: PMU: Factor out perf event attribute setup
+  KVM: arm64: PMU: Reuse the perf event on counter and event type writes
+  KVM: arm64: selftests: Test PMU counters across a vCPU thread change
+  KVM: arm64: selftests: Test PMU counter restarts in
+    vpmu_counter_access
 
-On 25/12/2026 01:35, Dmitrii Chervov wrote:
-> When libelf.so depends on libzstd, disabling
-> perf.data compression causes the build to fail:
-> 
->    $ make -C tools/perf NO_LIBZSTD=1
->    Error: libzstd is required by libelf, please do not set NO_LIBZSTD
-> 
-> I discover this issue while investigating an
-> unrelated problem and testing different perf
-> build configurations.
-> 
-> With shared libelf, the dynamic linker loads
-> libzstd as a dependency, so NO_LIBZSTD=1 is not
-> an obstacle for the perf build.
-> 
-> Keep the check for static build, where the linker
-> needs libzstd to resolve references.
-> 
-> Fixes: 44b44ffd5dce ("perf build: Minor improvement for linking libzstd")
-> Signed-off-by: Dmitrii Chervov <fary.ru@gmail.com>
-> ---
-> Changes in v2:
-> - Improve kernel message with more precise details
-> - Explain how i find the bug, and the patch goal is to
->    fix a technicality
-> - Change the identification of a static build to
->    make it more elegant and align it implementation
->    with the file style
-> - Link to v1: https://lore.kernel.org/all/20261222150821.2074925-1-fary.ru@gmail.com/
->   tools/perf/Makefile.config | 4 +++-
->   1 file changed, 3 insertions(+), 1 deletion(-)
-> 
-> diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
-> index 78423b0dcc73..71bc44465c3c 100644
-> --- a/tools/perf/Makefile.config
-> +++ b/tools/perf/Makefile.config
-> @@ -563,7 +563,9 @@ ifndef NO_LIBELF
->   
->     ifeq ($(feature-libelf-zstd), 1)
->       ifdef NO_LIBZSTD
-> -      $(error Error: libzstd is required by libelf, please do not set NO_LIBZSTD)
-> +      ifeq ($(findstring -static,${LDFLAGS}),-static)
-> +        $(error Error: libzstd is required by libelf, please do not set NO_LIBZSTD)
-> +      endif
->       endif
->     endif
->   
-> 
-> base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
+ arch/arm64/kvm/arm.c                          |   4 +
+ arch/arm64/kvm/pmu-emul.c                     | 142 +++++++++++++-----
+ drivers/perf/arm_pmu.c                        |   4 +
+ .../selftests/kvm/arm64/vpmu_counter_access.c | 135 ++++++++++++++++-
+ 4 files changed, 243 insertions(+), 42 deletions(-)
 
-Reviewed-by: James Clark <james.clark@linaro.org>
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+prerequisite-patch-id: adef96d7e2411f190c4905363f92da7afc0f8cfc
+prerequisite-patch-id: 95606040b12619581d43a8c2b912ad08d8f2e285
+prerequisite-patch-id: 97c031b813b62f81cab03f533666adb9d080b4bf
+prerequisite-patch-id: 173577dfcd1b5fda60286fbd6b871889612705c4
+prerequisite-patch-id: a692ee28f039cc6d643347ff2c46e0980c8285ba
+prerequisite-patch-id: 7c951a9dcb805a4d45f74149bb2eeb53d0852ac0
+prerequisite-patch-id: a24973c7b17e28f0b4cd878a6a249e7388e1e33b
+prerequisite-patch-id: 6dc656bb390f523b3799ed9351084a3007ae8e11
+prerequisite-patch-id: 0d8daabf5dd76ae6d3a47190798b7b3a3dfef19b
+prerequisite-patch-id: c1025e9990861e59d5a0a3ba7f7d5756e4293b67
+prerequisite-patch-id: b13faf473da046ce1c9587cce812f846ba20e242
+-- 
+2.53.0
 
