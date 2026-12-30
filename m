@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798648390;
-	b=Gh3H2/e91bkFbhN5BNu+BJRSGXlCSVJrl1UTnDI2xY2xurWcZXxXXF4W6o58fjr9AmKb
-	 duXMF1Dt/Yh+eYgmhPgTeARaWFS+bfCyxkzPcZas2Bl/EtoN7s9i4pQw11ZTtrh2ARDPK
-	 iKf7zpTpsr4ZesEkOEpcbGnKOV3trblUjdKQbsUWTWNUpYq9AlY4aDkMBPplNeFLOnKnb
-	 iaI6UjJ4bgBzsJv4qT6NV0VO1+PiNVrZE14U4EbVnTXbm+AfvCKqqHXKaYlQq3DgNbs78
-	 DtTqf2fz2XgscHDuI1CoFP80FZG1sOV1dcse8ZoZTFrjis/rNTKyq6NrZGt3p/dZi5A==
+	b=10ozW9IrUBEroXFEn1hanxwrZY9j1KulZv3JX6pwgduLDe/Rf+pH95U2GRKsEijcHDur
+	 VS7FfRsp9anmIZpxvq5HzBTfYkJrImUMlzRzkBNXJU30iY0YloykXjo8JBrSXDlJo7Xcc
+	 w3g7ZUccJv0wrR5z952sx79NZNa9YdHzlVlLsYBWpeJXYgi2w7EK6s1Gb4jBLcXwFei27
+	 W4GPsa8IyLZYYBYckm4aSCfiSJeye5Bzeepj2dhP7jHyn5Orx9cBpzVBXHfYbvIYav4BG
+	 E+eGdlxpJHjTKxBOLTPdAcpVEmrHuK1QdV2o2Cu1ZKpr0o5iG/yjV0TZafmsjRhs07A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798648390;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,52 +13,52 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=B6jLRLE41CgOM1t9EYyldsdovgi/zQnUJB5Wkk7psRs=;
-	b=y5elQVLfHV9zEFcKd3QqpZeocLhJWn/ghVze5BfeTe2IVcykExP77ELGzyj1ck7Cb5qi
-	 UZWZVKOtv5qpFPp/z75OZgMTfohG5ZR58FNGR0qPV4YnSYWMPsgbWgpwCTTyoprCKoDDg
-	 H7SSpzffYUuJqbqyXdubagZQ6zxiS+iujROCwqo/Gg472EUAc+Xa+ilAmcVPG2udo3Gl9
-	 D1CtvP976B7u5ufVECluwGQxvkckjHM2YaDNA6dDBSFPddCF0pf8ajt4dAXXrYSfjZ5Wf
-	 sOsoswOlRvvN+Y0XuqVLP8SrTBvOMVXqYOUP+Vp3MKp+OXTdHCnTvPG8xoDC7XmnFRw==
+	bh=GJKdf/Jd9e95wBBxrqdr8QWeDX6D/xsc0zsJnc96BmQ=;
+	b=5jHfuhwh2TopC6OH/vBJPBwGziknXMsq5ngrK/qUNDXNEk6i87FpjgdbGrP1OCdWHtKL
+	 8U0YGkXfKfB65nF9hDfDGdycbvf4KpAbYAxVBqWPgb6cVo9Bqpkh5r5rQUUqHhcRxO/UV
+	 2UUuj3zmT7sKqD3aNjToRpirqChcv5XAbG9WpdKA6Rr9AGGB9HvlwPl6YLhUO4DJ9pr14
+	 RYS+H7+GeUGg9p1pVk8r8kXCR85eKED7WhdLiTCSNRWGxRSZKNlmAqwaqMQCwfXnLUJhJ
+	 FOqARI6FGthlwtC7LGsPIRjiTGy2rpaAPskbNebujibUli6lTPPu3Z9fP0bNk78hrEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eXmEiYVv;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zi39SJFz;
 	arc=none smtp.remote-ip=192.198.163.11
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D67360A382F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96469606A6A3;
 	Wed, 30 Dec 2026 16:33:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D67360A382F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96469606A6A3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eXmEiYVv
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zi39SJFz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1798648390; x=1830184390;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=B6jLRLE41CgOM1t9EYyldsdovgi/zQnUJB5Wkk7psRs=;
-  b=eXmEiYVvLBh0N0PQxfAm1cq++AWQb02T2uMbeWvC/3e0jI5Y2D4Dmdnw
-   Bl/19rm6Wcc90QLcMTiqsuh2wSWxx3wrYYmmnT5KqpnORKhn/P6JsVq3F
-   DYr0eznQTfIQVrDbc01VlZiITvJ/8iHqVbrmT7Cyd6vDWIED+Z2aRHuMF
-   B28Z1+dDp80Jp5Sy1hKfkjuplZ/zLSU59/6OFmxvNdTKBOjkLx8gt0Ql4
-   zbVr3c2+J6p/0pp8KMX4hvQvelzwMzRgxtPu5EmoQjCiOOfKOrQknoRCr
-   4BqRLizX5T27kgt8YzosyUDost+J4WLHwxhWwPos6OGh8ygUzIClaAiao
+  bh=GJKdf/Jd9e95wBBxrqdr8QWeDX6D/xsc0zsJnc96BmQ=;
+  b=Zi39SJFzGex04fNhs5zyLiBAoF+JDUXhYV9nkg6LW3e+Vjf98d2BRciY
+   TO94NUzpYEatdChVdCBw+CyrHpBuFbaha0in9G2Np9LGF5bItZkIZUjzL
+   eoOLZ2RTar4hDW7ayr+mTPjSkNB7yoRGJdqzifh9eZi293vpxnVg1Ttp7
+   /p+Rd4y0qP73XH0sezerLOoXdWPI2HwB6KAN1XSuCUg0lm33USd6F6uhF
+   JpFLCDOZLb2i7f2OLNQLsonOHzpdLOjp3p0yskRXuNpZitGu2ueotp1kW
+   m+lWDCSCsTZhN99M5+cKLIDI8QHnSj/c9dJkxGt1aLlWqp2i6+pC+shcB
    w==;
-X-CSE-ConnectionGUID: 4/7rkAZzRh+jfxDru1QXRw==
-X-CSE-MsgGUID: Oi1zGd4/RH2x9aJPwWI0SQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7492698"
+X-CSE-ConnectionGUID: n4ZPqkR2Q+CgTjGToxuL0w==
+X-CSE-MsgGUID: ZnVb1x45S7Ck9hATOTn4hA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7492694"
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7492698"
+   d="scan'208";a="7492694"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
   by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 08:32:07 -0800
-X-CSE-ConnectionGUID: e4X/BmeCQuKCwdvVcKcwmQ==
-X-CSE-MsgGUID: ClFXz/AeQRGk9ZQKJ3K8Xw==
+X-CSE-ConnectionGUID: 1l/JmWHbR7mZ7QoJCiCYvw==
+X-CSE-MsgGUID: 6h6Bzh+EQPikF8DR15NIUw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="20690448"
+   d="scan'208";a="20690442"
 Received: from 9cc2c43eec6b.jf.intel.com ([10.54.77.29])
   by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 08:32:06 -0800
 From: Zide Chen <zide.chen@intel.com>
@@ -76,9 +76,9 @@ Cc: Chun-Tse Shao <ctshao@google.com>,
 	linux-perf-users@vger.kernel.org,
 	Dapeng Mi <dapeng1.mi@linux.intel.com>,
 	Zide Chen <zide.chen@intel.com>
-Subject: [PATCH v2 18/23] perf/x86/intel/uncore: Fix pmu_alloc_topology() cleanup
-Date: Wed, 30 Dec 2026 09:20:12 -0700
-Message-ID: <20261230162017.511945-19-zide.chen@intel.com>
+Subject: [PATCH v2 16/23] perf/x86/intel/uncore: Hide unpopulated IIO topology attributes
+Date: Wed, 30 Dec 2026 09:20:10 -0700
+Message-ID: <20261230162017.511945-17-zide.chen@intel.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230162017.511945-1-zide.chen@intel.com>
 References: <20261230162017.511945-1-zide.chen@intel.com>
@@ -93,34 +93,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In pmu_alloc_topology(), an allocation failure of topology[die] jumps to
-the cleanup label with topology[die] still NULL, causing an immediate
-NULL pointer dereference when unwinding topology[die][idx].
+In pmu_iio_mapping_visible(), if an IIO stack or die is unpopulated,
+pmu_topology() should return NULL. However:
 
-Check topology[die] is non-NULL before freeing its entries to fix this
-theoretical bug.
+1. The visibility check evaluates to attr->mode when pmut is NULL,
+   exposing die* files for unpopulated stacks with bogus 0000:00 PCI
+   mappings.
+
+2. Zero-initialized topology entries leave pmu_idx == 0, falsely
+   matching uncore_iio_0 on unpopulated dies/stacks and exposing
+   die* files reporting 0000:00.
+
+Initialize pmu_idx to -1 in pmu_alloc_topology() so unpopulated entries
+return NULL from pmu_topology(), and hide the attribute when pmut is
+NULL or points to an invalid bus.
 
 Fixes: 4d13be8ab5d4 ("perf/x86/intel/uncore: Generalize IIO topology support")
 Signed-off-by: Zide Chen <zide.chen@intel.com>
 Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 ---
- arch/x86/events/intel/uncore_snbep.c | 3 +++
- 1 file changed, 3 insertions(+)
+v2:
+- Reordered ahead of "perf/x86/intel/uncore: Skip offline dies in
+  topology discovery" to prevent intermediate commits from exposing
+  bogus 0000:00 attributes for skipped dies (sashiko).
+---
+ arch/x86/events/intel/uncore_snbep.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
-index 37667b2c3642..8b493016659e 100644
+index 627c500673ea..789364031618 100644
 --- a/arch/x86/events/intel/uncore_snbep.c
 +++ b/arch/x86/events/intel/uncore_snbep.c
-@@ -3777,6 +3777,9 @@ static int pmu_alloc_topology(struct intel_uncore_type *type, int topology_type)
- 	return 0;
- clear:
- 	for (; die >= 0; die--) {
-+		if (!topology[die])
-+			continue;
+@@ -3696,7 +3696,10 @@ pmu_iio_mapping_visible(struct kobject *kobj, struct attribute *attr,
+ 	struct intel_uncore_pmu *pmu = dev_to_uncore_pmu(kobj_to_dev(kobj));
+ 	struct intel_uncore_topology *pmut = pmu_topology(pmu, die);
+ 
+-	return (pmut && !pmut->iio->pci_bus_no && pmu->pmu_idx != zero_bus_pmu) ? 0 : attr->mode;
++	if (!pmut || (!pmut->iio->pci_bus_no && pmu->pmu_idx != zero_bus_pmu))
++		return 0;
 +
- 		for (idx = 0; idx < type->num_boxes; idx++)
- 			kfree(topology[die][idx].untyped);
- 		kfree(topology[die]);
++	return attr->mode;
+ }
+ 
+ static umode_t
+@@ -3759,6 +3762,8 @@ static int pmu_alloc_topology(struct intel_uncore_type *type, int topology_type)
+ 		if (!topology[die])
+ 			goto clear;
+ 		for (idx = 0; idx < type->num_boxes; idx++) {
++			/* 0 is a valid pmu_idx, so mark the entry as unpopulated */
++			topology[die][idx].pmu_idx = -1;
+ 			topology[die][idx].untyped = kcalloc(type->num_boxes,
+ 							     topology_size[topology_type],
+ 							     GFP_KERNEL);
 -- 
 2.56.1
 
