@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798648383;
-	b=jKVli3H9DQBfbmE1KK6XtFSiv1aYvjCJ69jlVJrPO9lSOz4YCg1VOJKEoCj8bI4GJRsO
-	 v6DCsfnXLv4cwRBfcnulwarrM4RlPC3ods/IlcMF8pxJ0BCTUI2g54i6gxPFueIYBeYHD
-	 x7Xv1WKofWsReKCmZRVxgEK1I9G6h2vvnhUSmAXR0B1Kwsus1x5KxsRRTS15pHLYAXm1J
-	 r2oqg+nSpDdlvonoZKuDSarCRNOfOdw0dnqfSMmeVSv3kFnnMY3RAeSGeWsMy7+YhPWNk
-	 /6HV+RQbdGRJGSb4ACf7c12kI1Cv4SzwD5/2fQ3hrjMN9dZTcWaArnvkEO8REQ9uPgA==
+	t=1798648384;
+	b=h7Wi1X2ZM2RMNNfPPZSx7j5T5Q9ALW4/f6VjRWchUFa8PODw63zecF6pkxC+o+8MvtQu
+	 LHK8gL8hv34NCuHdNFonsV1dEb6akovnfVSQJBPM3z9GX8DcMT6d7BcfBkFNPT0kO81sd
+	 +D1X1TLg3LGa7bRyRDfMQzyVWbdGDCyNezuBody+QRT3HHZ/0lQjDBOirUJxgDa+h1JVP
+	 WHF6UKIGvnxdrSJsSZo5a1z3M1x1mjruJvCUxQJG58Jaag3fdAez2dpG0rw+DSRc/5WQy
+	 ucvjtCTttOGQUYniDrLM4KDVZiNTFGUNdp3BbpfT1i/6KzeEwE/PC6e8jb10LCVEpGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798648383;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798648384;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=HHK1/1EU5LeXyNqaEJpb79k9Mdbql8CJQMBv40a6y/8=;
-	b=SDFxgOHssGcfN4szSHHaKswGLzVBehPUxtylEaVddaJfVrIh/GWQcVZQS8FePvqsFgMt
-	 dgNu2P32r6TVoTCTKj4Batzkd/tIcKv2A5RMvZna/HiTJDdIyc4CTJ1Z5RiPWs0wP5r10
-	 2lcCVi0npQWksPd2/tLk42+K0pdeQB2vCj3AJbc9+4JgPhaiGIFOPIuXKxE7tQcezKuNS
-	 GAoEzANUc6TVWekoOcP6Zw3nOgabEGr78IKX0+Du9cT3YE8gUiXGeC/ZkEEbp3pqAxaBb
-	 l2OyGfDhv6Svkv5KIIXvk2djQbDi1JSiKsI36XNy3jlj1dK5zT8HGu5lSqx4lIFuMrA==
+	bh=vOLU5U8aFEfthfpmg25OyCkbYoQsKoXqBfN2o95QZOI=;
+	b=W21kq5oyDfg+VMR0IFH4N544D1kAN2alKspKzPOz+feFSEUcUjY2Wkyls2VD9VmIEVAU
+	 pAf48J7RrqWwUJtgCH68u4TUTpRBgS3UOKexjp5TpMh3W8bVSOOMJ+cP2dBqDQWyJAt2M
+	 r4qXl1EDX2lg0wQ8U8h73bbwK78AzSGaI3jNXF/ugAYOIwo7Re690VGPGr9dsOGkhaFwA
+	 l8K1pH1R9at7PZVlsBs6xLKsR/RiGf3whVFBM8VsT+P3t9hNVypqmH3sRjyDf3Isj3qOF
+	 IIhLzD56eOIBACTyAC6FLmov1iRF0KddGRVilZzc5maWdyToGuj+JK18RfDb7+rDMdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gDYjyXHu;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ce9sbLVj;
 	arc=none smtp.remote-ip=192.198.163.11
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 082AC606A689;
-	Wed, 30 Dec 2026 16:33:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 082AC606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BF21606A68C;
+	Wed, 30 Dec 2026 16:33:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BF21606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gDYjyXHu
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ce9sbLVj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798648383; x=1830184383;
+  t=1798648384; x=1830184384;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=HHK1/1EU5LeXyNqaEJpb79k9Mdbql8CJQMBv40a6y/8=;
-  b=gDYjyXHutwz7BKqElfBqJuOcjSFOFuWW81QeC2jor+ffk4jyvce7aA/7
-   MDXNirgYMojFE59Iy/E7girFl69WCJ0KH/PZVQbmb1ruWpfBIOs9A9KiO
-   PwThYe/E0rIgPZC68laX7wbLOiHb2DAmtNHYbPM+y4UD007Xk2K1m6S7+
-   YKWOn5vyhtRB+7iq/hhzqeVJK49hNmKcXUqjEFMd4Iv4F9NOGZcjgj686
-   3nYamRKkDr40OgjTtWZyvn8jbPkRqdKmrBZlS46x+LZq54N0WOJpXufwy
-   vZJm79OpRGAsUvq88dJ1yHRg2kRdgGZKhzkQiDi3X1s6X+VA9+l8s6ZXt
-   g==;
-X-CSE-ConnectionGUID: deOH8aJ3RZ22jJIS541xhQ==
-X-CSE-MsgGUID: 7nDO2xS8QqKc+PpfhfSQ8Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7492660"
+  bh=vOLU5U8aFEfthfpmg25OyCkbYoQsKoXqBfN2o95QZOI=;
+  b=Ce9sbLVjORhlf85Zvzn80PQPyUhhj4SsyyMwPXt8HYV87gUV1bZLWYXt
+   J32qyAIO3rBOHQ04jvB37Kec7pLhoYTXZA/DV9YehHlKN76Gt4EzfyZRX
+   jPDp+JNNlDmq/azYT8r7lu3XkGneTiXunrErS5a8mHm4OGdw7LD3nnt1B
+   e+NUoqJBnC6q8YIsnsxjdGd/v9yRP5zUOt1W3xFFRG/hzvsSJTkTrNHXv
+   zepOwq46tSoYiSXJUCDw4hxvqP0eSLWphBBFqXwhR2tMAi5BXI7zcdx3k
+   4mG/zbTdWNovLjY12HbNtQogimeufY8bk+gRcRT0MkcOODudYJ2pFbmDR
+   Q==;
+X-CSE-ConnectionGUID: A99O5ctyTemTf26//CgbDA==
+X-CSE-MsgGUID: R+hJXFzORUKv3OSznPosvQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7492668"
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7492660"
+   d="scan'208";a="7492668"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
   by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 08:32:03 -0800
-X-CSE-ConnectionGUID: poJFH9GLQEyPanewZxq/yg==
-X-CSE-MsgGUID: d8kAYETKQ6aFammUro+s2w==
+X-CSE-ConnectionGUID: 8/gPr4OrRKmLOgCOYrdb2g==
+X-CSE-MsgGUID: 58PAjDnQSoOTG0ovq7dQ4w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="20690392"
+   d="scan'208";a="20690404"
 Received: from 9cc2c43eec6b.jf.intel.com ([10.54.77.29])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 08:32:01 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 08:32:02 -0800
 From: Zide Chen <zide.chen@intel.com>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -76,9 +76,9 @@ Cc: Chun-Tse Shao <ctshao@google.com>,
 	linux-perf-users@vger.kernel.org,
 	Dapeng Mi <dapeng1.mi@linux.intel.com>,
 	Zide Chen <zide.chen@intel.com>
-Subject: [PATCH v2 02/23] perf/x86/intel/uncore: Fix SKX PCU threshold format and event mask
-Date: Wed, 30 Dec 2026 09:19:56 -0700
-Message-ID: <20261230162017.511945-3-zide.chen@intel.com>
+Subject: [PATCH v2 05/23] perf/x86/intel/uncore: Fix SNR and ICX CHA filter_tid format
+Date: Wed, 30 Dec 2026 09:19:59 -0700
+Message-ID: <20261230162017.511945-6-zide.chen@intel.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230162017.511945-1-zide.chen@intel.com>
 References: <20261230162017.511945-1-zide.chen@intel.com>
@@ -93,46 +93,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-skx_uncore_pcu mistakenly used thresh8 (config:24-31) instead of thresh6
-(config:24-29), overlapping occ_invert (bit 30) and occ_edge_det (bit 31).
-In addition, its event_mask was set to SNBEP_PCU_MSR_PMON_RAW_EVENT_MASK,
-which silently dropped umask bits 8-13 and threshold bit 29.
+On SNR and ICX, the CHA filter_tid field in FILTER0 is 9 bits wide
+(bits 0-8), matching SKX_CHA_MSR_PMON_BOX_FILTER_TID (0x1ff). However,
+snr_uncore_cha_formats_attr defined it with filter_tid5 (config1:0-9),
+which exposes an invalid tenth bit.
 
-Because snr_uncore_pcu shares skx_uncore_pcu_format_group (and ICX
-directly reuses skx_uncore_pcu), Snow Ridge and Ice Lake server are
-similarly affected by the invalid threshold format.
+Update the format attribute to use filter_tid4 (config1:0-8) to match
+the hardware specification.
 
-Use the correct 6-bit threshold format and the full raw event mask.
-
-Fixes: bab4e569e80c ("perf/x86/intel/uncore: Fix Skylake server PCU PMU event format")
+Fixes: 210cc5f9db7a ("perf/x86/intel/uncore: Add uncore support for Snow Ridge server")
+Fixes: 2b3b76b5ec67 ("perf/x86/intel/uncore: Add Ice Lake server uncore support")
 Signed-off-by: Zide Chen <zide.chen@intel.com>
 Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 ---
- arch/x86/events/intel/uncore_snbep.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ arch/x86/events/intel/uncore_snbep.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
-index f9d7a579373b..4d6f92a196ad 100644
+index 1c2ae3d58df0..a21c733133ac 100644
 --- a/arch/x86/events/intel/uncore_snbep.c
 +++ b/arch/x86/events/intel/uncore_snbep.c
-@@ -4069,7 +4069,7 @@ static struct attribute *skx_uncore_pcu_formats_attr[] = {
- 	&format_attr_umask.attr,
- 	&format_attr_edge.attr,
+@@ -4516,7 +4516,7 @@ static struct attribute *snr_uncore_cha_formats_attr[] = {
+ 	&format_attr_tid_en.attr,
  	&format_attr_inv.attr,
--	&format_attr_thresh8.attr,
-+	&format_attr_thresh6.attr,
- 	&format_attr_occ_invert.attr,
- 	&format_attr_occ_edge_det.attr,
- 	&format_attr_filter_band0.attr,
-@@ -4098,7 +4098,7 @@ static struct intel_uncore_type skx_uncore_pcu = {
- 	.perf_ctr_bits		= 48,
- 	.perf_ctr		= HSWEP_PCU_MSR_PMON_CTR0,
- 	.event_ctl		= HSWEP_PCU_MSR_PMON_CTL0,
--	.event_mask		= SNBEP_PCU_MSR_PMON_RAW_EVENT_MASK,
-+	.event_mask		= SNBEP_PMON_RAW_EVENT_MASK,
- 	.box_ctl		= HSWEP_PCU_MSR_PMON_BOX_CTL,
- 	.num_shared_regs	= 1,
- 	.ops			= &skx_uncore_pcu_ops,
+ 	&format_attr_thresh8.attr,
+-	&format_attr_filter_tid5.attr,
++	&format_attr_filter_tid4.attr,
+ 	NULL,
+ };
+ static const struct attribute_group snr_uncore_chabox_format_group = {
 -- 
 2.56.1
 
