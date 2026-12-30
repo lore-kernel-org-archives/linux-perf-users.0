@@ -1,44 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798640175;
-	b=ojBLPB7XHFNsUPc3O2dXN3fKwndAVEypFR3dP4rg/8NSVibx0kSoFnw4yyBmokgBLiCO
-	 QKAQVeYvN2m4E9mp2+1Qy8srEAoblM0ASOGTDPT5xptqqMnNfcHIZVFDyYhjvzLWV1ciD
-	 CnYjiH0FqEKaMGbEjzDv5bd6YatGU/TDU0mKpXRz0zGBO520hYRobEp0ulRXAyQotQF2r
-	 O6cDLJwaLXUmVwpV5cNZ1tiJxPDlmEF6MRiD9zf6pkVflrjLIxs6Av5qZ1kyCSf4Ktv2C
-	 8GRwh22lhO346bvK98F0+Ra4K3zALzmgQkt5dGN3CqVuxqMJQN4CyCEWq36DNwkVvVA==
+	t=1798640223;
+	b=3Ls6KHyc9hzYC1ncJeWNynLj69aMAaDR2xiOwNzVt9puvkxM5fa0pplcVMgszople2pl
+	 SfdRIqXllnuxxepPWD6X2duqeg9CXEFlQ8miA0uIA+x8U9pH4o1NtSA8eCdbnfH5/OxAJ
+	 GNvAqhhppXZRHHfirRDpPegdxuY1c3bvWCXCGsSUYq1brFpXpIBiBquYpwdeyrTfF0q7Z
+	 2fQuan6S8tU9yvCTbq/klVS8Wpfkcf/MOu6F9jcyU5DHpP1LpCu2nRXD5on2Iuefc3yLW
+	 RzrxH2dEm7upOPIYzc/C6ghF4jU/1kCyZDdQW0Nkrnlza85/kDdd0L6mt1VjUFHW+pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798640175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798640223;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:DKIM-Signature;
-	bh=2Ebak5PoP/emC2xg/2/X8lLq8uuE4gMgZxhYBbv3lFo=;
-	b=HRS737gl7JfeQASvyg7VgaGfxFgO+gtXia0OEbc2jx6Q8xMOzCUljfGjBxQCeeT49sPe
-	 10QHNh1znwhi/JZP94wl7+5g+o8Ux24DAKeZ5rA5YKXWFS+nxX6aZA93ZODkaYkwyekyk
-	 sxYKzdO1DPgjGt5lV0DU+wuEgZNv1ZxQem6eGWcOuQ0tYOhXiIL8oEDDb6FIQ6v8UL3CV
-	 9qYe4PccOITvwqGMB9moioB3Ohnm7Ml5ATt872xAkpFbpF13aM1/rvUhPtlKXQUlCfMZP
-	 ZNWPYkCFdZo9n/Uck4vYhzo+OfJh0kU0HxkSKd5iv8PvJAWl2xZFQOU7cj/HuVXtB4A==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:DKIM-Signature;
+	bh=0NFK7bUSPKlh33pW06yyQpbejH+WIHMHl+9lR4JiVjw=;
+	b=N1LsHwIoqtATXzyFIta4rx7bX8DHjugQXXFCbSaobEUVnSSAy86kBcXy2Blk2CrCx3yd
+	 EA8xTAcb/tM3Zr/vWg+nT/7QoIHs1U9TSLmqof2ZxXcgSn80caBSASFdQzvaZRe66SD6X
+	 UAvBkLPMMhL6OMOXNaiuwsmHVT9M6/+ZeJ52AUgHSJWcBjQl8qQ59IUrsEcbH4ao6JKy3
+	 lFWqAsvdqaOBrXRPjm09eLFiJsyjj03KlkU3f6ptJqRT7zT5qxuHB7mLXi50KyVt5d1g2
+	 Z0Yq0PpaavDaIcnCYfqgtvJGyPx4foemgY9T9j2WhkYl+L3n07GCt6W2kEyq0+LTLcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=molgen.mpg.de;
 	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=dbXcmGFs;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=HYg6O0PN;
 	arc=none smtp.remote-ip=141.14.17.11
 Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6847E606A31F;
-	Wed, 30 Dec 2026 14:16:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6847E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2EA860A3838;
+	Wed, 30 Dec 2026 14:17:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2EA860A3838
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=dbXcmGFs
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=HYg6O0PN
 Received: from abreu (ip-095-090-245-133.vkd79.pools.vodafone-ip.de [95.90.245.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id E2C2D4C5E4F55E;
-	Wed, 30 Dec 2026 15:15:21 +0100 (CET)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id EDC724C621167B;
+	Wed, 30 Dec 2026 15:15:24 +0100 (CET)
 From: Paul Menzel <pmenzel@molgen.mpg.de>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -60,10 +61,12 @@ Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
 	linux-kernel@vger.kernel.org,
 	linux-perf-users@vger.kernel.org,
 	bpf@vger.kernel.org
-Subject: [PATCH 1/4] perf/x86: Build branch stack snapshots only with BPF_SYSCALL
-Date: Wed, 30 Dec 2026 15:15:10 +0100
-Message-ID: <20261230141517.549384-1-pmenzel@molgen.mpg.de>
+Subject: [PATCH 2/4] perf/x86: Compile out eGPRs and SSP sampling in 32-bit kernels
+Date: Wed, 30 Dec 2026 15:15:11 +0100
+Message-ID: <20261230141517.549384-2-pmenzel@molgen.mpg.de>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261230141517.549384-1-pmenzel@molgen.mpg.de>
+References: <20261230141517.549384-1-pmenzel@molgen.mpg.de>
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -76,30 +79,27 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798640123; 
+	t=1798640125; 
 	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=2Ebak5PoP/emC2xg/2/X8lLq8uuE4gMgZxhYBbv3lFo=; 
-	b=dbXcmGFsVu0T/d1aCRkxUQTN/lVZUXuTAC7lQY6HtGAXlZ4iUG687G9YjkHjxQ0rMI5YFwPoi1PQ
-	toFkc0dZWrBdUc8h+piD/TQieotA0XaRbNJWTTa2sy813H0BKycow1WUs414h2zdMwk3+CT+/FUsUU
-	WyA+IVKPRMvIINPC4CXSiz4TB/dJFXPQFBt0nqfA+5X8zkvXd0jYrKYLwvg4rZurU2p2rnG5ZT0WM8
-	Z38zantZ4Fop5DAEf9QaFHSQEveV1LwBezR6YxmeKHbpqUfccAizzgeThg/RaolgJmc4pyhaAThnNP
-	OAsv9i88aj88G0h75sQ3EVLYf3IeNx/g==
+	bh=0NFK7bUSPKlh33pW06yyQpbejH+WIHMHl+9lR4JiVjw=; 
+	b=HYg6O0PNtevkIda+07ryv3sF50+2M42njZa0Of9Osp9JRZxLio5F0znIRzQcqkhoqslBcuERv0pE
+	0MjFIdoKwZedqtorab+RfBYuImPnbkxzXDh8LgkGFzQpdXpStZHao5f5LOGC3Cq3yvlE7kd2OUpRTE
+	szKPujZLGTEdmPPT8gi8ZZ+RbDlXc7/7jjHjc0iNgPHvfgSfn8IcobsVdD+Qeus7TZD1UtxO3NOgGr
+	o3sTNXBSxVFKaUIdiLnXkJPlz0QEy/A8MUpXq4LZzkvlbomBPw6FdgSuHw+RWGQZaHUpZe+HRZqM5M
+	PRYzpTdYJAFrgr52IH+vOZp27Xm16OLg==
 
-Fitting Linux into size-constrained environments, like flash ROM chips,
-gets harder with each release, and perf can’t be disabled on x86. So code
-that can’t be used in a configuration should not be built in.
+perf_reg_validate() rejects the extended general purpose registers and the
+shadow stack pointer in 32-bit kernels, so no event can request them there.
+The compiler can’t know this, and keeps the code sampling them, added in
+commit 578460d9af8d ("perf/x86: Support eGPRs sampling using sample_regs_*
+fields") and commit 098cdd582a9b ("perf/x86: Support SSP sampling using
+sample_regs_* fields").
 
-The static call perf_snapshot_branch_stack is only used by the BPF helper
-bpf_get_branch_snapshot(). Without BPF_SYSCALL, the Intel and AMD drivers
-still set it, which keeps the snapshot functions in the kernel, and since
-commit 430ab0c79a69 ("perf/x86/intel: Use a dedicated LBR stack for BPF
-snapshotting") also a per-CPU buffer of 1040 bytes.
+Return false early from the two helpers checking for these registers in
+32-bit kernels. 64-bit kernels are unchanged.
 
-Set the static call only with BPF_SYSCALL, so that the compiler can drop
-the functions and the buffer.
-
-With GCC 12.5.0, this shrinks the text of tinyconfig by 561 bytes on i386
-and by 545 bytes on x86_64.
+With GCC 12.5.0, this shrinks the text of the i386 tinyconfig by 704
+bytes.
 
 Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
 ---
@@ -107,43 +107,38 @@ Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
 Notes:
     Claude Code (claude-opus-5-6) wrote the patch and the commit message.
     
-    i386 and x86_64 tinyconfig build without warnings. Not tested with
-    bpf_get_branch_snapshot() on hardware.
+    i386 and x86_64 tinyconfig build without warnings, and an i386 kernel
+    boots in QEMU without a PMU. Not tested on Intel hardware.
 
- arch/x86/events/amd/core.c   | 3 ++-
- arch/x86/events/intel/core.c | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ arch/x86/events/perf_event.h | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/arch/x86/events/amd/core.c b/arch/x86/events/amd/core.c
-index fc00cd6d8ea64..03a7a405b31a0 100644
---- a/arch/x86/events/amd/core.c
-+++ b/arch/x86/events/amd/core.c
-@@ -1504,7 +1504,8 @@ static int __init amd_core_pmu_init(void)
- 		static_call_update(amd_pmu_branch_del, amd_pmu_lbr_del);
+diff --git a/arch/x86/events/perf_event.h b/arch/x86/events/perf_event.h
+index e6fd6e45b4bb2..58fc55fb8baa7 100644
+--- a/arch/x86/events/perf_event.h
++++ b/arch/x86/events/perf_event.h
+@@ -293,6 +293,10 @@ static inline bool event_needs_opmask(struct perf_event *event)
+ static inline bool __event_needs_egprs(struct perf_event *event,
+ 				       u64 sample_type)
+ {
++	/* perf_reg_validate() refuses eGPRs in 32-bit kernels. */
++	if (!IS_ENABLED(CONFIG_X86_64))
++		return false;
++
+ 	if (!event->attr.sample_simd_regs_enabled)
+ 		return false;
  
- 		/* Only support branch_stack snapshot on perfmon v2 */
--		if (x86_pmu.handle_irq == amd_pmu_v2_handle_irq)
-+		if (IS_ENABLED(CONFIG_BPF_SYSCALL) &&
-+		    x86_pmu.handle_irq == amd_pmu_v2_handle_irq)
- 			static_call_update(perf_snapshot_branch_stack, amd_pmu_v2_snapshot_branch_stack);
- 	} else if (!amd_brs_init()) {
- 		/*
-diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
-index 1b213d29990d5..d656b13126ff4 100644
---- a/arch/x86/events/intel/core.c
-+++ b/arch/x86/events/intel/core.c
-@@ -9193,7 +9193,8 @@ __init int intel_pmu_init(void)
- 		pr_cont("%d-deep LBR, ", x86_pmu.lbr_nr);
+@@ -318,6 +322,10 @@ static inline bool event_needs_egprs(struct perf_event *event)
+ static inline bool __event_needs_ssp(struct perf_event *event,
+ 				     u64 sample_type)
+ {
++	/* perf_reg_validate() refuses SSP in 32-bit kernels. */
++	if (!IS_ENABLED(CONFIG_X86_64))
++		return false;
++
+ 	if (!event->attr.sample_simd_regs_enabled)
+ 		return false;
  
- 		/* only support branch_stack snapshot for perfmon >= v2 */
--		if (x86_pmu.disable_all == intel_pmu_disable_all) {
-+		if (IS_ENABLED(CONFIG_BPF_SYSCALL) &&
-+		    x86_pmu.disable_all == intel_pmu_disable_all) {
- 			if (boot_cpu_has(X86_FEATURE_ARCH_LBR)) {
- 				static_call_update(perf_snapshot_branch_stack,
- 						   intel_pmu_snapshot_arch_branch_stack);
-
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
 2.56.1
 
