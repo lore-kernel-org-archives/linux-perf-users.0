@@ -1,100 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798606302;
-	b=1qWVglRhBM45OauWXmA2FvKdIxaPrDhfdQxabuXQxJ7yZiACPTaXv5hp4/pbS9XC/WC3
-	 hiCJZbM1vdVvIMQzjyQ4Mjohv7Xe/Cybmu07l3QrBMwnpKQDPbAFEHZaoSJpKlMfeChHi
-	 8H3HadDx2dkNQNc8Vt1GhXOeMs7eYvOt29fG/2JNs2ZRzyJj+HoWeR88V0cl0kUDeYaFc
-	 8dob3nmD/PVCAx5jO3hmkOVbPUJUqYGqU3JWaz685hJwM7vwNHQQGpdCRTv35y9RMQ4wr
-	 q/dL1L+7IA+1d37CFUV4ujhUiRT01C/+iute3VZVnkFHXF9tev5PPgCs0jQZNwPjxZw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798606302;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798607159;
+	b=tc7N5b6N1lU/IUqlFb4xLBGMdLn1diXoNjw7JG0A9hdbUDz2EqTxIOgLVEbg81LQ1qt+
+	 rC9VzEIkjKN3vJW5y/L4JhkD6CFiGvunP+6Zn0E11TQkNU2YhQEy9DoxszKBcdBOu6m7t
+	 IjvrTyNwLK+RuG73or8kbN26WnlZVI4ynLi5ZA0/o1eyPw6MV4qv1y2IpQaRMJsWn3c04
+	 4JyIRqL45gw/bqfMJK6t8bjWk2m3gcyZj5QRt8uu7jURW49crt/aSWm4UECo13erv53xi
+	 xtQQ7TX7OntXj2dW5tksQZZ1SSBxCAb+OBsMYCnwFUh9IkkZpNVGjini6QyIhbCrPVw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798607159;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=kOij2PNCwOnVLg7suVvHtLK9XnLc6AxpC8AkGx8cF3M=;
-	b=yNypzSOxU9P6iQXF6zi1IKhDHBzx8yo8Z0Pu++s6AkWQDbdKGCPpRR4vP2Z1YmEOXt+F
-	 soZvCUV0tWfAaaabvfepLYjGP4M9qNQvaSHjkF4gyDToGlsa7RLGNY9ZqLREB4L7KBDPD
-	 AoaBCsLTfxSQAPVPvHot9oukdxBrB9ni52G8brf18QIut9cmLFwmCOwXwWVBWvG5lStll
-	 2S39Ls7DK7M1CPbQjmCmBNbc/35Sp3Q/BhIpBbrMdeP1Ocx78G0sH61X3AcXER09PnE76
-	 /Lu4fJRIK/dJhX2VVqiD/r5MbHtGPqKbRZ/JwEw2NYx++1RrSAACRczbWVzFWBj3rNw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FgqmjQdb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=uciU3dnqWmASmhxEILJDXCOY52hv2yqD9/1rbOIDSWY=;
+	b=HTf6K6994tXF5dmW5oFROwP99+PClAQSsK5Bz9XZhtx/ezB/x1Ztdq29YyFNCY3Q+vFY
+	 fA/rCeuWlz/YoQwbIuYNrJ5+fYo65wrae7x/tVVof5h6YGwPBSf4Y58Q8ve3LTyWzNE1T
+	 0Fh/6/BtKFtGHO/b1zqcUdO+/ggOa5iwaJFwrwECKHd+Vz2k08dqWElzjAEsJe3dloeyC
+	 yJZ/eUMTEJL5C4mTE/7WDF05i+p+L49hMnCCNxiZNDDTBgDzOPUTfQphaL3Mc8w7f39hj
+	 zXUK/84I59YW9sw+e15S9lvodtM9vA9fauUrE7Nbj8b9jX+5hW1YzKsafme65tOpB7w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nLpp+V3C;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 357A0606A31F
-	for <linux-perf-users@vger.kernel.org>; Wed, 30 Dec 2026 04:51:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 357A0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2443E606A335
+	for <linux-perf-users@vger.kernel.org>; Wed, 30 Dec 2026 05:05:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2443E606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FgqmjQdb
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a2a394335so9029513eec.1
-        for <linux-perf-users@vger.kernel.org>; Tue, 29 Dec 2026 20:51:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798606301; cv=none;
-        d=google.com; s=arc-20260327;
-        b=syNFLT7vzROsttQvus1/tnAPh0VHIuyIU8huoqvF/MZ7b7zZeUR5wdBDQoQXzRKRn/
-         ZtBAH/VgvU4yd+olVHzh9M7ESxXbwTuhF61E8CCBeGQ8R0ljkGd1oMkfge/Pt1clS09r
-         1qp/0gyWi0qnlDaZxY4ykizR8wywQoCza+Dd598S0iT3WTKSubsoJBPEh0E0/Xa0VbzF
-         hreubw/ZZxRtibrKOkrH3sN806Ibrn2baEOgAJUeR/QHjXxy4tY5P5fe8qm4cKy5FY20
-         i9WnV5j4h6ujuYHr/YQ1aB1iiDmde+LAey95tLxymw5vH7PAf+V5w8qYinX2RQmWAYwb
-         PLJA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=kOij2PNCwOnVLg7suVvHtLK9XnLc6AxpC8AkGx8cF3M=;
-        fh=9PWMjjVQcFHRzeoSys1TjvZjptZQ6Mk8Vq4qCGMhPt4=;
-        b=fLvGLZ9arapYESu51X2R0dDAuSBzCLRZKZY+RPpcI1KYblBl3lJb323PCr1FsLFhlt
-         i4qdulGQ5ZKni6/3RpJPKRClsL7/uPVdtRiCQfGgpb0n8VGhjsLUErqYs8I9AMqNwMKf
-         Reesf5Wz6sYh/BVnVUw95TBWBWpt3v9S1p9zRmT3Ml9NU2p1llmbtS9ZfjaMJHkrc7oR
-         LVBWB6sslbUEvHvavepb4mjXDPw1NcD/xAVmNocR1Kmvl/WzDQAFEOjJ01qC0ue0cw3z
-         VQfI0a7eaQlIteZJs7ybsQ9TFAw5gL/T+H9LaTN/kRa2mVCeWWuOrXVIqBBuz9BPkjrE
-         Q/hg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nLpp+V3C
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b9b6a8629eso1043736a91.2
+        for <linux-perf-users@vger.kernel.org>; Tue, 29 Dec 2026 21:05:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798606301; x=1799211101; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kOij2PNCwOnVLg7suVvHtLK9XnLc6AxpC8AkGx8cF3M=;
-        b=FgqmjQdbiQ1lMerGRu1SPnYxZ86KWokiOQCHNYP6HS7K3IKgEDxbsipXBmNGSNEeWm
-         17cN+7NCfDc58bUt8i1SDzOm0zafg9IUkn28jbpT2rIbUovMeSmCl6QTptFd2BeYBsXm
-         TitsH96qinD9WfigTJo+Afe2uY26lM/RY7Kq6qWduCAtkHnPNjlE4/Q3k8OacxucP5zZ
-         r/1LqrpOd2LdCLK84JzYmyG8NC/kqZNkc+QJv4zGl0H9VkV7Z7UQ+Nb81mqfrKwKIMPt
-         SxGThhvKJeZTv7RcxC0HeNvhmJv0ZlrlI+P4Shi+DGdMK0j6lsfTRBt+vwQGJSDshcU/
-         9s/Q==
+        d=gmail.com; s=20260707; t=1798607158; x=1799211958; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uciU3dnqWmASmhxEILJDXCOY52hv2yqD9/1rbOIDSWY=;
+        b=nLpp+V3CVTSgU/lC73/5qDwzA/UvXpdmQwg5tRXMdr29EPdpp2eM0nUIYGAycrsj+w
+         T3Unrc9gqrr2dr/4j36VWV3hA1Ut6+spjz/BJdPe2mthWQK14s+ihroDFk2kSzMTANof
+         vID/5s4pcwo8OS7kVbfZogp3kwhZ2Pr1y3TVm9BnhCVGbCNGJiy0tXpMCCztrqoHR+nc
+         WTrpR9bXFT/C/ccBW852xc4IOcRbxbE6adFMJAKV8qnX6Bd76xpd7bWX007jVCss5J09
+         4oTmSTfs3seNE38xgdLDG+jFgC6HiilzZ/IKKT4uYnV9xdhydLZ+Xv3oEATdV0aMBDhP
+         waXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798606301; x=1799211101;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kOij2PNCwOnVLg7suVvHtLK9XnLc6AxpC8AkGx8cF3M=;
-        b=15pllhYmjMdGMBDfieIlXCIA9ykMEn/xKsd6BUA1noZaYzHoaquuk+prtMTYD0Afg/
-         nLNkLKtqsS3YwZICMmN56p3c2T02b9n4XBzvdUQpHn5+zsCLiz6/idM3Rd1BbyOt/zPp
-         dQ2aFJAa8Rme2qMKWYcc15jBxK9VtYXs5Y2KmhyoO+KclhuucCT9P/gHxvKAK73xdG8i
-         euLkGLPOukBWtTecclUkw/w+A+4jqGaCyTkveVPXx7/iVQ+QtXdwPLe1ceI0uF+6PU+5
-         yQeZldlE/8W4Xo4odLwoyWkYNCdJpHa8KLZrTbA09eeCLDaqYrHhBW7TyR7mI7iz4rAx
-         0elQ==
-X-Forwarded-Encrypted: i=1; AL+hErGIaAUqPRqX8eARPbWGjbYR2WW2fE7+XpuELn3mi+zO7LUdXEZDzotkttx4fuYa2FuBXE18dVuJr3Yr/5J8DS0z@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzVCkH/lDl8QAsyaW9qCBOdpgqb6rYEifzvJvJ49YUbzNUZ4gf
-	7agwFU2Elm/yh2+BXcn2h7/O6t2hbLpiLU6tmQlpUCnlE37jQP6Hwp7TxPdLnl/ixfjst+spohw
-	5kckyUhees9d7Mlj1mWq1vLa3iMJSAeDi61qHukdG
-X-Gm-Gg: AZFdTZc69nzdR9B9OGeDWDZgfntcCq6Hdq/qB0xEA+CQzxsini2f/5CTzL7ug2l93xm
-	k+tqLSWbtfG1kFaE5rb7/jmdCU7C6BPVPJhAGAmat6oluYrtn5yjAsCiyyXYwgF0QNbMhtFj9Eb
-	un+Je8L+jTllRjL2P7gn3Kqzx842Epr7MgVuK4IL8N5GbaCMgpEydmXFbEuPemRujNtDkZP6KJW
-	c90JgW9HSjKx1eVUakGc61Mti+daKoUgY3yY1ptaqB4s4Q+5zz8MHhPkmox65/KBtKYX7UFJSw0
-	P3+HXt7JOszbtwA8O2Q0kSKIgoZwB5+cVWJWtbsSZXHLfFxoSZL/BwSlymXxOi6eIZWmh88WwPD
-	9ZNifH9HbFY8H0b/APg/MGwjB+zoQI+DlCrwAs7JgFISmvH8BSmLjmadw
-X-Received: by 2002:a05:7300:434b:b0:383:1bfc:f1c0 with SMTP id
- 5a478bee46e88-38b277f529amr36236218eec.32.1798606300433; Tue, 29 Dec 2026
- 20:51:40 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798607158; x=1799211958;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uciU3dnqWmASmhxEILJDXCOY52hv2yqD9/1rbOIDSWY=;
+        b=m8/cddTgGMc+WFHWGFMbsX4TRqirbMxlrzcukQ9/P6SscBuhrHUjx82NwvrR0/bpeK
+         nuTO7oCbFjVQPKmilUfzk7PdI8U4LDRK7jxuEyuz1+gVStqy/Dj6fOEJwEYnWguKF3Yj
+         sauFFFUsAp9RXMKuU/k/sl/s7gtITM+wGjDsTygik+vd/BdU5gJr0XaFfoySbQ2YH0CT
+         bZoNjhQQ2BsvYkmg7sj1a7TDqCc6xFnxrh1dkmHHnLKfemJy7yn8F03AwRbS+2zWprNW
+         u0ArgZYJkZgibHKlPJRSogBMSbNGmJmuFhAGekjWA+F318J7jZRngtVPyb/j95hhtrqd
+         vq+g==
+X-Gm-Message-State: AB4q+uFLSZuCgznN6HDUBJsY1/D84ziZaTf6Mebu4neizbCIYWpEUyJZ
+	CuOmVoZD2cKuPxsuNkpqno2+iPiEuVmEOwvSIh0nhzfdtZDPQht1xhmK
+X-Gm-Gg: AZFdTZfQ/2Y93xjYUfCTuO9rR5iaHS3TDn+jZEJJe7aBZPRF+U2Yp44n3554Inj6UUb
+	os6LeqKRo8lLQUllj0lcQiVKL9HJ8+V6aNXJlJTe/Kyjz0M7BwUstGlHW11hZ53yzE5L9jSGJxl
+	nEtQxtWg8eOtnBFzRgIqwzYxP4VH4NDLk0+7fp+4DJgzOrpThAXMVjBzSN6BEUiq5vAZOOTZOem
+	kQzK+3mmZJyCNv5yJO0Dx/IPjpiRNgUMbRKwbwHKqaToQa1T0ay6YZUczjP8ogfMJgMUvq7TXLd
+	SI5P6rBxSQV4JUVpxq5bEoiUZS0WdKHm70/hWKb1XMzJYDoFIJWSpNLux8A+PylVnx2JNEf+HCB
+	m/06r/iEQwS0oSVj8Xe3HRsJO6xndx03Ewn+rHMN6p/Tzy5OplXlRnEgSUsXhDMg3cYwFZh06c5
+	xIc1SzvjxWv6+dyrSIoNS9Kpfh42vD36Rwduv7Ada/mc7fw7cNWEvV4Pr23TVUiK6i4ULNFivMJ
+	msCB9pUdN0phIeW5cYGPCquSS5wUzaCianWPjKGMg/no22Z2LRv39UOnaK25ngrKbhTL5NEaFUJ
+	e4nuARf6kMHTnUrwCjW/K2XctGBwzgt2W/0OaeJjKk9QgQcfiIsp2WYEsVz1ZpeZoCleXfg=
+X-Received: by 2002:a17:90b:3c0c:b0:3bb:97b9:981f with SMTP id 98e67ed59e1d1-3bbbbbd6535mr33968506a91.6.1798607158370;
+        Tue, 29 Dec 2026 21:05:58 -0800 (PST)
+Received: from security.datascience.hku.hk ([175.159.181.20])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4a09a5358sm2979925a12.6.2026.12.29.21.05.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 21:05:58 -0800 (PST)
+From: Junzhe Yu <junzheyu1@gmail.com>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: linux-perf-users@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-kernel@vger.kernel.org
+Subject: [BUG] perf trace-event: use-after-free on cached evsel->tp_format when trace_report() runs twice on one perf.data
+Date: Wed, 30 Dec 2026 05:05:53 +0000
+Message-ID: <20261230130553.215110049-1-junzheyu1@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -104,143 +101,110 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260716043223.388233-1-irogers@google.com> <20260716070303.507066-1-irogers@google.com>
- <allf2kCJcc72HTRo@google.com> <CAP-5=fXwNMcowMfoikd_m=njNkn2H9rmY-kVK5K5dnpORC0F5w@mail.gmail.com>
-In-Reply-To: <CAP-5=fXwNMcowMfoikd_m=njNkn2H9rmY-kVK5K5dnpORC0F5w@mail.gmail.com>
-From: Chun-Tse Shao <ctshao@google.com>
-Date: Tue, 29 Dec 2026 20:51:03 -0800
-X-Gm-Features: Aa3M54pTjqIxSf5iYmR0_kcWPBoD_s-g03vlAMMUXYC-kxMCjQcqPj_y_0Hmd04
-Message-ID: <CAJpZYjVFqkf6rpzsKK=m4eCq9xfAae+Luk=CZcnyu=Acd=Hd_w@mail.gmail.com>
-Subject: Re: [PATCH v4 00/14] perf stat: Decouple and modularize display formatting
-To: Ian Rogers <irogers@google.com>
-Cc: Namhyung Kim <namhyung@kernel.org>, acme@kernel.org, adrian.hunter@intel.com, 
-	james.clark@linaro.org, jolsa@kernel.org, linux-kernel@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, mingo@redhat.com, peterz@infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Ian,
+Hello,
 
-Checking in on the status of this patchset. Are you still planning to
-move forward with it? I have an idea to redesign `perf stat
---metric-only` for readability, and I think my change should sit on
-top of this series since it fundamentally decouples the formatting.
+perf script can hit a heap use-after-free while decoding samples of a
+perf.data file that carries its tracing data twice: once as the
+HEADER_TRACING_DATA feature section and once as an inline
+PERF_RECORD_HEADER_TRACING_DATA record (the file reader dispatches type
+66 in file mode too).
 
-If this is currently on your backlog, I'm happy to pick it up and help
-get it landed. Let me know what you think. Thanks!
+Since 6c07d49ef3be ("perf trace-event: Avoid double free and leak in
+trace_event__cleanup()/trace_event__init()"), trace_event__init()
+unconditionally calls trace_event__cleanup() first, which tep_free()s a
+handle that may still be referenced: after the feature section is
+parsed, perf_session__read_header() caches each tracepoint evsel's
+tp_format as a struct tep_event * owned by that handle
+(evlist__prepare_tracepoint_events). The inline record re-enters
+trace_report(), trace_event__init() frees the old handle, and the
+second evlist__prepare_tracepoint_events() call returns early per evsel
+("already prepared"), so the dangling pointers survive. Decoding the
+next sample then reads the freed tep_event in
+event_format__fprintf() -> tep_print_event(event->tep, ...).
 
--CT
+Reproducer
+==========
 
-On Thu, Jul 16, 2026 at 5:23=E2=80=AFPM Ian Rogers <irogers@google.com> wro=
-te:
->
-> On Thu, Jul 16, 2026 at 3:49=E2=80=AFPM Namhyung Kim <namhyung@kernel.org=
-> wrote:
-> >
-> > On Thu, Jul 16, 2026 at 12:02:49AM -0700, Ian Rogers wrote:
-> > > This patch set decouples and modularizes `perf stat` metric and event
-> > > counter display processing into a unified traversal engine supporting
-> > > pluggable, format-specific callbacks for standard (STD), CSV, and JSO=
-N
-> > > outputs via the new `--new` flag.
-> >
-> > Thanks for working on this!
-> >
-> > I'm not sure the goal is to produce the exactly same output or not.
-> > If so, we need to verify that by comparing outputs before and after.
-> > Probably you can use perf stat record and report.
-> >
-> > If not, please show the output here.
-> >
-> > Actually I cannot say I like the name of the flag, but it's ok if we
-> > want to keep it for a short period time and eventually get rid of it.
->
-> I don't like the flag name either :-) I wanted the output generated
-> with `--new` to pass all the existing perf stat tests, which requires
-> the output to be as close as possible. Only the json output changes
-> things as the order of results matters less with json. The csv and std
-> printing buffer events and metrics to make sure the output matches
-> without relying on a particular printing an event, then printing a
-> metric, etc. order from the caller. My hope in doing things this way
-> was that we could land `--new`, another patch can make it the default,
-> another patch series can delete the old code and another patch can
-> remove the flag. Once we are happy with the --new version of the code
-> we can change what CSV and std output looks like without worrying
-> about the existing stat output code, etc.
->
-> Thanks,
-> Ian
->
-> > Thanks,
-> > Namhyung
-> >
-> > >
-> > > Changes in v4:
-> > > - Squash all multi-metric column padding, zero-skip logic, and format=
-ting
-> > >   fixes directly into their introducing commits for a perfectly bisec=
-table,
-> > >   pristine Git history.
-> > > - Avoid newlines before signed-off-by, assisted-by, and acked-by tags=
-,
-> > >   organizing all contributor tags into a single, contiguous block for=
- strict
-> > >   checkpatch and LKML compliance.
-> > > - Introduce strict, grid-based column padding to perfectly align mult=
-i-metric
-> > >   events (e.g. TopdownL1) across both standard and metric-only CSV ro=
-ws, guaranteeing
-> > >   perfect 6-comma and 7-comma parsing compliance by external DataFram=
-e engines.
-> > > - Refactor the PMU and hybrid metric event printer to propagate ident=
-ical zero-counter
-> > >   skipping semantics in alignment with the legacy abs_printout path.
-> > > - Re-run all STD, JSON, and CSV linter test suites to achieve 100% pa=
-ssing status.
-> > >
-> > > Ian Rogers (14):
-> > >   perf stat: Introduce core generic print traversal engine and header
-> > >     stubs
-> > >   perf stat: Implement standard console (STD) formatting callbacks
-> > >   perf stat: Extend STD output linter to test basic New API checks
-> > >   perf stat: Extend STD output linter to test core aggregation checks
-> > >   perf stat: Extend STD output linter to test advanced PMU checks
-> > >   perf stat: Extend STD output linter to test metric-only checks
-> > >   perf stat: Implement CSV formatting callbacks
-> > >   perf stat: Extend CSV output linter to test core aggregation checks
-> > >   perf stat: Extend CSV output linter to test advanced PMU and
-> > >     metric-only checks
-> > >   perf stat: Implement streaming JSON formatting callbacks
-> > >   perf stat: Extend JSON output linter to test core aggregation check=
-s
-> > >   perf stat: Extend JSON output linter to test advanced PMU and
-> > >     metric-only checks
-> > >   perf stat: Add --new support to PMU metrics Python validator
-> > >   perf stat: Extend PMU metrics value linter to validate --new output=
-s
-> > >
-> > >  tools/perf/builtin-stat.c                     |  96 +-
-> > >  .../tests/shell/lib/perf_metric_validation.py |  12 +-
-> > >  tools/perf/tests/shell/stat+csv_output.sh     |  19 +
-> > >  tools/perf/tests/shell/stat+json_output.sh    |  74 +-
-> > >  tools/perf/tests/shell/stat+std_output.sh     |  18 +
-> > >  tools/perf/tests/shell/stat_metrics_values.sh |  22 +-
-> > >  tools/perf/util/Build                         |   4 +
-> > >  tools/perf/util/stat-display.c                |  12 +-
-> > >  tools/perf/util/stat-print-csv.c              | 677 ++++++++++++++
-> > >  tools/perf/util/stat-print-json.c             | 339 +++++++
-> > >  tools/perf/util/stat-print-std.c              | 854 ++++++++++++++++=
-++
-> > >  tools/perf/util/stat-print.c                  | 500 ++++++++++
-> > >  tools/perf/util/stat-print.h                  | 137 +++
-> > >  tools/perf/util/stat.h                        |   6 +
-> > >  14 files changed, 2688 insertions(+), 82 deletions(-)
-> > >  create mode 100644 tools/perf/util/stat-print-csv.c
-> > >  create mode 100644 tools/perf/util/stat-print-json.c
-> > >  create mode 100644 tools/perf/util/stat-print-std.c
-> > >  create mode 100644 tools/perf/util/stat-print.c
-> > >  create mode 100644 tools/perf/util/stat-print.h
-> > >
-> > > --
-> > > 2.55.0.141.g00534a21ce-goog
-> > >
+A small program writes a 4200-byte perf.data: one
+PERF_TYPE_TRACEPOINT evsel (config 49), a HEADER_TRACING_DATA feature
+section with a hand-written ftrace blob declaring sched:sched_switch
+with ID 49, a PERF_RECORD_HEADER_TRACING_DATA record carrying the same
+blob, and one PERF_RECORD_SAMPLE with raw data. perf script -i on an
+ASan build of tools/perf from c44104f3642d (v7.4-rc3-803) reports:
+
+  ERROR: AddressSanitizer: heap-use-after-free ... READ of size 8
+    #0 event_format__fprintf util/trace-event-parse.c:49
+    #1 process_event builtin-script.c:2695
+    #2 process_sample_event builtin-script.c:2912
+  freed by:
+    tep_free <- trace_event__cleanup util/trace-event.c:71
+            <- trace_event__init util/trace-event.c:28
+            <- trace_report util/trace-event-read.c:441
+            <- perf_event__process_tracing_data util/header.c:5999
+  previously allocated by:
+    tep_parse_event <- read_event_file <- trace_report
+                    <- process_tracing_data util/header.c:3049
+                    <- perf_session__read_header util/header.c:5499
+
+Two related details that shaped the reproducer, in case they deserve
+attention on their own: trace_data_size (trace-event-read.c) is a
+static accumulator that trace_report() never resets, so a second call
+in the same process reports double the bytes and fails the size check
+in perf_event__process_tracing_data(); and the file-mode reader adds
+the handler's return value to header.size when advancing, which
+double-counts a tracing-data record's payload in a file.
+
+
+trace_event__init() can simply reuse a live handle instead of tearing
+it down; the pre-6c07d49ef3be code did that implicitly (and leaked).
+
+With this guard the same file parses cleanly and the sample prints
+normally; the handle is still released exactly once by
+trace_event__exit() at the end of the command (that function comes from
+"perf trace-event: Free the global trace_event when a command ends",
+5a3d7afdfb6c, which does not guard trace_event__init() against a live
+handle and so does not cover this case). On master ec4bfec84a86
+(2026-12-29) tools/perf/util/trace-event.c is identical to the tested
+commit; perf script there reads the cached format through the
+evsel__tp_format() accessor instead of the evsel->tp_format field, with
+the same lifetime.
+
+I can send the reproducer (a generator for the perf.data and the ASan
+log) if you want it.
+
+Thanks,
+Junzhe Yu
+junzheyu1@gmail.com
+
+Fixes: 6c07d49ef3be ("perf trace-event: Avoid double free and leak in
+ trace_event__cleanup()/trace_event__init()")
+---
+ tools/perf/util/trace-event.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/tools/perf/util/trace-event.c b/tools/perf/util/trace-event.c
+index 819542a..44779c0 100644
+--- a/tools/perf/util/trace-event.c
++++ b/tools/perf/util/trace-event.c
+@@ -25,6 +25,19 @@ int trace_event__init(struct trace_event *t)
+ {
+ 	struct tep_handle *pevent;
+ 
++	/*
++	 * A handle may already be live here: a perf.data file can carry a
++	 * HEADER_TRACING_DATA feature section and an inline
++	 * PERF_RECORD_HEADER_TRACING_DATA record (or two such records), so
++	 * trace_report() can be entered more than once in a single run.
++	 * tep_event pointers from the existing handle are cached in
++	 * evsel->tp_format; tearing the handle down would turn them into
++	 * dangling pointers used later during sample decoding.  Reuse the
++	 * handle instead of freeing it and allocating a new one.
++	 */
++	if (t->pevent)
++		return 0;
++
+ 	trace_event__cleanup(t);
+ 
+ 	pevent = tep_alloc();
