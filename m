@@ -1,45 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798643588;
-	b=2DfuDf+rPgrVP2zvDJcHTwT2liTIECN4td8c93apgvlVOdCfXjHcTsDUOEt9HYGclKYF
-	 56EfT0lA+4Z651LPf5u6R5sGckuS4cvu2JnsEW9t+J/frTNT9dKaIocggZyHbwkKzmQdr
-	 fM+5IdzabTqZKWlwzPJ5NyJTrcAvG0uVkHUreno5x4XPzzWrADGPcmpfy2Se66zpHYd9s
-	 tUsbEzBfblRO1rah4eZD3ridIDbKLOvn29oMIGWjSH2kbNLdn5LngjMV5UaA8CNW78D7l
-	 fWrZPVRtjfsq6tsIliWoWRjqSkMcOO8hqgPMvTWGVQ/CmlkUlCUktxB6+Ol0ouT686w==
+	t=1798644565;
+	b=N5pqwMdq2mW9aRzV76NMclvJ48gleiqjSJbO0VIZSZjvrhvOC/2U9UBUo4CmqOmMYumz
+	 mmfqkevfS7mXkf03pRW2OXtfMgCEz2aqwt6brjaKBAO+NvZqaBqZ0Cj4nsI3dnH2ZkCf4
+	 Rdzjf+u215ZoA283vaAZyLpCIprxSqCdeudJ49Xbp/CMgcGq5NRbB5U/RRTo9l5LpbfRt
+	 qigmIAIRu5G/Z5lxZQ+4iVvTxfKjNmbm2g0dVVDS2neAmazN9/pIfm4TqRBQOcMGwjkgg
+	 DDBMe5xaGREQXMLOH7M9a4P+5VPpjbI2v4la9DScOw1e+x7aMuYluSKWP+LK1yO974A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798643588;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=UkPxrRAWfHmS/drypIE19a1igjT0AdN6z/nFnimdXI0=;
-	b=cjMnSkCpDnfBkA2yuCzof1IKEJLOpm3W6NJM+UHWYMCCU1QUoKkd99l6TvmsnpW9E9hm
-	 +iMFbzRbfJKW+ZouLT6pfWXghYTD8tCzCd5DogwZnlCNbZXIsVdVXIIYnKFSYd4S9oOKN
-	 OpbgLtzzVh/5I4p69mWg3e3gmYkTpwt4ha/f38OxSZ3UGd/t/eLT3e/Q5DqCTptnHrzN7
-	 arjymNb+Ho8zUXPEF4L0I3l/94sOSx+P51l03RDW0EQCbWVa1EyGUtumvYCtyrN+ouMKU
-	 4P0he9mz00Xa4ae4w+llh87pwNKbQ5oA9tU12MeXt0gdntUOu9QcrBErmgsj1jWpe5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798644565;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:DKIM-Signature;
+	bh=o6qqhL2L6VML6BgNeVjmR6a6znz2um7UaUooZpcWNdE=;
+	b=eWY77+QfnXgjP1mWU9SrgsZf/YrzKG/FDX/F8MJSTxOwGnw7uHNuEJZM+Jzd7vsJg39B
+	 jHEWmsk2RejnsqagB/Fg9B4L+HOxEoSKl0FiRElI5q9Hc46LTfRAcTIhuJCcRhYK4Ymw/
+	 /JnvNnZu2pMW8XAUdfrHX5zLwfON06ocmZXeDRsbjH+RJYR2QVeYwrZS/WoHIlTsLcR4g
+	 DTiFdePXLLqRNmCo1v2wY7ugYMf28WVAoOdY2ItjY7boWcOWZJUgwEYnMempIZ8en6WYp
+	 /30rQZxFrP6YOiaIbHokCzRMfOiYxF0tesUP6AeXjuWF6cGKQWAZNOJlGOUjlfKkFtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IUZTGTOd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=c5SmaDLd;
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18BA606A31F;
-	Wed, 30 Dec 2026 15:13:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB17606A31F;
+	Wed, 30 Dec 2026 15:29:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FB17606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IUZTGTOd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DFD61F000DB;
-	Wed, 30 Dec 2026 15:13:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798643587;
-	bh=UkPxrRAWfHmS/drypIE19a1igjT0AdN6z/nFnimdXI0=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=IUZTGTOd8otNdXnM3svtIFm8+mulOy/DdEYCh1edwAQElxY7D34uB0lSJztTb+Tpj
-	 WQkTmZ+p6mRv4I+zNzwIOsHPGrvgEAtaOtQHav4A1DVgQuB7/iYNIHpiQv5deFBR/B
-	 FpwySlhtuEHLRnuJDQtzwLtW+rayXZjssfeM9dlZyr5KVf51zDn/o2ln4EHpZPQ59m
-	 0qDGC1zjbcce6ywC+ChZe9uEKCgBhFFhbEUX/6ZlPJhKe8UkbjygF/pg1Y/zGUTNEl
-	 bcycIxEfo5B3prKCpKW4hVT1yb+J478Cv9my2oWulzV1BBeiD1JX161a2451F5NSO3
-	 q6Wj0iVs4hWVA==
-Content-Type: multipart/mixed; boundary="===============0046631564760971675=="
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=c5SmaDLd
+Received: from [192.168.0.21] (ip-095-090-243-043.vkd79.pools.vodafone-ip.de [95.90.243.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 6BCF64C2C90B58;
+	Wed, 30 Dec 2026 16:28:21 +0100 (CET)
+Message-ID: <97852c11-d8d6-4c57-a195-93ef0d308230@molgen.mpg.de>
+Date: Wed, 30 Dec 2026 16:28:16 +0100
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -49,72 +51,55 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <af008378fa066c7fa293a53695bb5740176d18d85c402a873c2836a202a0cb3a@mail.kernel.org>
-In-Reply-To: <20261230141802.549628-1-pmenzel@molgen.mpg.de>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/4] perf: Build SIMD register output only if a PMU driver
+ supports it
+To: bot+bpf-ci@kernel.org
+Cc: peterz@infradead.org, mingo@redhat.com, dapeng1.mi@linux.intel.com,
+ tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
+ hpa@zytor.com, acme@kernel.org, namhyung@kernel.org, mark.rutland@arm.com,
+ alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com,
+ adrian.hunter@intel.com, james.clark@linaro.org,
+ linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ bpf@vger.kernel.org, ast@kernel.org, andrii@kernel.org,
+ daniel@iogearbox.net, martin.lau@kernel.org, eddyz87@gmail.com,
+ yonghong.song@linux.dev, mason@kernel.org, ihor.solodrai@linux.dev
 References: <20261230141802.549628-1-pmenzel@molgen.mpg.de>
-Subject: Re: [PATCH 4/4] perf: Build SIMD register output only if a PMU driver supports it
-From: bot+bpf-ci@kernel.org
-To: pmenzel@molgen.mpg.de,peterz@infradead.org,mingo@redhat.com,dapeng1.mi@linux.intel.com,tglx@kernel.org,bp@alien8.de,dave.hansen@linux.intel.com,x86@kernel.org,hpa@zytor.com,acme@kernel.org,namhyung@kernel.org,mark.rutland@arm.com,alexander.shishkin@linux.intel.com,jolsa@kernel.org,irogers@google.com,adrian.hunter@intel.com,james.clark@linaro.org
-Cc: pmenzel@molgen.mpg.de,linux-kernel@vger.kernel.org,linux-perf-users@vger.kernel.org,bpf@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed, 30 Dec 2026 15:13:05 +0000 (UTC)
+ <af008378fa066c7fa293a53695bb5740176d18d85c402a873c2836a202a0cb3a@mail.kernel.org>
+Content-Language: en-US
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+In-Reply-To: <af008378fa066c7fa293a53695bb5740176d18d85c402a873c2836a202a0cb3a@mail.kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1798644502; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=o6qqhL2L6VML6BgNeVjmR6a6znz2um7UaUooZpcWNdE=; 
+	b=c5SmaDLdi7tXHR3pue/UUfm7spenlXk95sCWGgvkuROOkvjed7Iu8rlPuzos4+J5qqvx2/e//qYR
+	Zeo0UKJidsdwpeNC6HHgYiyKyIWE35N3PN649LTAbvagBy16YRgqpwE1AwX1HC0ua9Es3pjCq0uI79
+	GCweBzQJuI3BaPnN/pNlCZkNQbwjL3XwwM6l7Q2orixmLMhUsXcz/5CObWAFBejMkToKY6kAzfmsg2
+	tBz0TsQLzFvFgrUwFatDA16u003IO0ONqqF0YW76KBH2WMk1pAuAgn+6HASPE9jhxfUDQm9zMuOQ2D
+	Hi+8JS59gXUzu3ZogX82t+qWsCZMwytg==
 
---===============0046631564760971675==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-> perf: Build SIMD register output only if a PMU driver supports it
-
-TL;DR: Not a bug, but the weak perf_simd_reg_value() default in
-kernel/events/core.c may now be unneeded; dropping it or guarding both
-definitions could turn a silent all-zero SIMD register output into a link
-error.
-
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
-
-[ ... ]
-
-> @@ -8606,7 +8606,8 @@ void perf_output_sample(struct perf_output_handle *handle,
->  			perf_output_sample_regs(handle,
->  						data->regs_user.regs,
->  						mask);
-> -			if (abi & PERF_SAMPLE_REGS_ABI_SIMD) {
-> +			if (IS_ENABLED(CONFIG_HAVE_PERF_SIMD_REGS) &&
-> +			    (abi & PERF_SAMPLE_REGS_ABI_SIMD)) {
->  				perf_output_sample_simd_regs(handle, event,
->  							     data->regs_user.regs,
->  							     attr->sample_simd_vec_reg_user,
-
-This isn't a bug, but is the weak perf_simd_reg_value() default in
-kernel/events/core.c still needed after this change?
-
-Its only caller is perf_output_sample_simd_regs(), which is now reached
-only under IS_ENABLED(CONFIG_HAVE_PERF_SIMD_REGS).  Only x86 with
-CPU_SUP_INTEL selects that option, and there the strong definition in
-arch/x86/kernel/perf_regs.c always replaces the weak one:
-
-u64 __weak perf_simd_reg_value(struct pt_regs *regs, int idx,
-			       u16 qwords_idx, bool pred)
-{
-	return 0;
-}
-
-With HAVE_PERF_SIMD_REGS=n nothing references the symbol, yet the x86
-perf_simd_reg_value() is still built and linked for x86 kernels without
-CPU_SUP_INTEL, which is the i386 configuration the commit message measures.
-
-perf_simd_reg_validate() has to stay since perf_copy_attr() still calls it,
-but perf_simd_reg_value() has no such role.  Could both definitions be put
-under CONFIG_HAVE_PERF_SIMD_REGS, or the weak default dropped, so that an
-architecture selecting the option without providing the function fails at
-link time instead of silently emitting zeros for every SIMD register?
+Dear bot,
 
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+Am 30.12.26 um 16:13 schrieb bot+bpf-ci@kernel.org:
+>> perf: Build SIMD register output only if a PMU driver supports it
+> 
+> TL;DR: Not a bug, but the weak perf_simd_reg_value() default in
+> kernel/events/core.c may now be unneeded; dropping it or guarding both
+> definitions could turn a silent all-zero SIMD register output into a link
+> error.
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52775204389
---===============0046631564760971675==--
+[…]
+
+Thank you, good point. Nothing calls perf_simd_reg_value() without 
+HAVE_PERF_SIMD_REGS, so I will guard the x86 version and drop the weak 
+default in v2. This saves another 224 bytes in the i386 configuration 
+without CPU_SUP_INTEL.
+
+
+Kind regards,
+
+Paul
