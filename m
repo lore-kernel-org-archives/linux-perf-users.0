@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798607760;
-	b=PkayK51Rzz8GuWz7TPiwCZDU1ZYGAqrWOXLQgVYspgCandQX5u2Tf39wl7qQAOGV2eZT
-	 rwz5P8SVwKQAfkCTBvGa52KnJUlHmEEI6kvj0DMU71huGrAS1BiqwUGoxbkfjKndOQrOD
-	 4biGAW6XWhb8H3UFu9yXk4WKQmIr6W0+Vs0OOMBntB+tEmeatk07idfyWQLB8bLdugznr
-	 2Fh9k6gbw+YQbE9o+Iji8mbHhZZ446cdJdkSAGB64geUhT44OduR1stYcwR38yT+4SCYt
-	 NoxqQusDEgPkl+M/ODe6Y31BYSAq13h9vl+EmbwwjnGaKW9uS+P7CCW/oOVHxCtX3Ww==
+	t=1798608101;
+	b=oEW9+fN0MRtFfA2oDnSRpNLumS0scxB/kjW0QjZyMmc0MPeXp+ivLiFeJ3Vxl0UbBLxh
+	 wsh0zmQojhtww0qt62PCk+IqPVyrxuCIZ9dFbivN2wcYcMMbxw5QoA27gt+UKIf+oQVnP
+	 sYAUF3oX/VvmpG2wCxnGc+GK8Q4Z8leQMY4qYndijP+tkimxPO3FUlngWvqodAgC5dOdv
+	 TzPlw0WsLqcj6mFdjdw4ieE5b3ijnBSA+eqpytoVCquyQtPCwjEgrRGSy73lmuUW4dYzw
+	 uO0SZkUcgozVERZAgh9MTHMYg95PZ9XD3BOPUdeRE1G9rvkjj/ZoNVyKOlHuY2VdpKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798607760;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ZDcRPC7Xm3SKmYzyZOZVgznRz9EBd6L2K5XjuzO4xRc=;
-	b=Co6ChSdAsBJhZiWdkBthlLL/BBMPoXxcp2M5J8Tt4GNorMCwjg9rslwFt/Ng8CvQYKcr
-	 Wh91rJv9Cgdw59U/EerYDOe/Is1fFFjQo81HoFKpZbiML33FO2/E3rMLal+bgsPei8AiI
-	 G+qt+MlyIQzo2bqK5Sbb5kMQ2N/D/5RhboTh0+WEL+NTb6SM3oxC8SNjP1mBd/YK0hrR5
-	 3YMGp4MiUVwDNgG76uvqonwjiWEvTz70+SFgTtL4B/rIhDXHKFQF0GleX8+Fv0DcAf/pB
-	 uH/4+QZpc2dbyMZ1S+Ek8wfgrXSUhhyYCyXTPvzuF+9KPkyPtozuWt8Zk53SBS9loNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798608101;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Eaob/F/91E9mLcYbXoDDfCpLRP/MmrgtwYz530ryx1M=;
+	b=rDwJHXTyEEBQDylhCAQwhjwNjyJTH05/LTH//WKlO3pD/Icyqn/WQMjcRXq31T9X+PJr
+	 GUGCeEf7Bo2cwbHYWfT/0FqTbq/yHkarz5FW/HJqN5gib6gqth7LPnPcw+L7882WWMlrh
+	 vxKz4fXKnKNg0Am6UZwR1Egwo7wZx8MQlx7HCBdTFZQ2wQ7UzhqTVhgv4P2ctiU6J+2lh
+	 FAJDR4gqaMvYLcyebINGOdthjwvs/ie52l0uJ9Epr1kHaZlxW5yBHZH4T9zevmlrWy1B7
+	 xpscODCTTcGxpjuxIrRwdY+2jF1trzc/dkHEoDDVWYS18bpeRxCV7XZdU8pYGaupXdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZdZSxFC/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UJ6736ak;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15613606A31F
-	for <linux-perf-users@vger.kernel.org>; Wed, 30 Dec 2026 05:15:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 383AD606A31F
+	for <linux-perf-users@vger.kernel.org>; Wed, 30 Dec 2026 05:21:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 383AD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZdZSxFC/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4710A1F000D9;
-	Wed, 30 Dec 2026 05:15:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798607759;
-	bh=ZDcRPC7Xm3SKmYzyZOZVgznRz9EBd6L2K5XjuzO4xRc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZdZSxFC/c2hqEbhdGytPmOoHXER1KJoNgviTJAMdyrzAJvrFRZO6cReD4PB7TE4qj
-	 5GEPyi2jzsdYKO6EFzmBuuxCYxrpjH/rYk9FRaWTBekpUMvwdKZeTZrWc6HuSwtW/T
-	 bw0nnqTlF9QCy13dcdcJIWqhB+BVg5zeGvsy7TEg0du26Z2sUSIMFpAJrM3mmeersU
-	 8gKn6dmm5g/abvLWeIz9MCxx+YoP3c3lvEQK3EKOHgvB9uMk2/Dpzk6Rvvz55Pzkbz
-	 ICbK/C3w7nOnVIAHuYDmhCg647spqC7nRn4XmHeIFbOv73476ypbdXu32yuhZ6WPHR
-	 gUiO9qIYqIWoA==
-Message-ID: <sashiko-outbox-292308@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [BUG] perf trace-event: use-after-free on cached
- evsel->tp_format when trace_report() runs twice on one perf.data
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Junzhe Yu" <junzheyu1@gmail.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261230130553.215110049-1-junzheyu1@gmail.com>
-References: <20261230130553.215110049-1-junzheyu1@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UJ6736ak
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3bbaf7b53d5so928376a91.0
+        for <linux-perf-users@vger.kernel.org>; Tue, 29 Dec 2026 21:21:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798608100; x=1799212900; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Eaob/F/91E9mLcYbXoDDfCpLRP/MmrgtwYz530ryx1M=;
+        b=UJ6736ak4+lg8eY+D/c3zHLxPHD2DGYlN5VlKrSr0hMRjozlAYkQ5VBFca/m6Jq/mR
+         mhB0XhtTjce0tZQc6ocD6S/N0OyamPqRBFSCfzTV1BR4PD60PaQdXOt54h/p07y95qAC
+         ILsSDyammaCuEI061x/hMBmt58Lw9IvUHH+w+htpg9XQWddvxpQkStuLSh7iMthpK4x7
+         +dxMoocZUmfgSNfhGXBhE65EcHTE+P9RBMPSRJSqe6ppqtKUc2Eck6CHK6r/+vMnXiEn
+         dTX6nWMGc6yaDGbLUrax1JpesBPKhjRdgBsHTzkU2WGMfC4SSCSVb270snVAxJ/jqmIJ
+         paOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798608100; x=1799212900;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Eaob/F/91E9mLcYbXoDDfCpLRP/MmrgtwYz530ryx1M=;
+        b=psxNnP1slWUuGfydJMZhOBWRGUjYbMuZ4r/AHgVE1qqnuc2w7SzmFQY8Ljgz/Hertv
+         4aTmP3Lt8mkSaYxZ4wNoNw48jX9wii4suAiga+IzFL6cUPmZjOheVEoCCOfTeVzawqo6
+         w5bVDzqGiATXZ8N0LB2sJWv7LiI7rQEqnO06PajjsWcYTQoCRbtWTuVnUEM330QS5hqo
+         /cxZOa5nGst2ruHtFdYHSeilzqivxoNuqzTZ6LjSZeQk/3fI4PkmnC1cQjd+W9o4loAB
+         DBeeUVU+4B+q306PCfXx7aeydGP/TarJA5n1/z8+d6EiP45I9MhUdRLuyhIa3eREg5/P
+         4NGg==
+X-Gm-Message-State: AB4q+uHQWfXmJxQs9+tXj5xB648mB3sqv73S5g+JMFuSJ5ROlJq6pTpu
+	2iEpMT/V9p2QGd6pe4Z1lUnx7CnXvQRufvWkdeoO2gvWgo9HqX8Zk5nE
+X-Gm-Gg: AZFdTZcyl8XPa1+k6eONCgZasx4B5zqh7J0ibwO8dP5K2WRk1GPlwF52m6txP5Phk14
+	y1XgBTsyBz5YM+1aE+GTlfjZwhnxzS0IyAFxMiEbk29djhnA+o6Qj9LXfD4TFkgc//xxHFVRUqB
+	hd/ebz7lNemcChhbHebu+apdoFPAApF4vGYyWyivBQB9Afkq27noCSuArj4z+G7F1Dt1Akx0m2I
+	oObOdGxw+7okEFGlqI/zTVLnaupXS92SVsCoGcTYsV8/t0QCNqx8YJHE8KF6PEWlVxgD6t92tIP
+	aHs/vePQeAtKlbN0vTg1GZehTlUbKyT9mUfTldRM1YAaiPQRXRvs1fCzsVwt/DU/mgUXalM+Dea
+	z/7N32bqRihu/PWvijhBJIDyP3ixG6Mrv7AhxFOo7PubvISQBECvH+uL3QYol57kMzGgm6iJyS3
+	fRwg3D6qmWDfgWYpJKPHG1VP9NRQE7dKrLmhUBiI5BBoLcSPULBTqrvoGYNom02qBpDa94K4BGN
+	mXvEtIIi1FyuCG8b2oAP9w4GFXG5BnM9RHPBroouV0uHspFSZMLQL9OVc2rvBUt2/t0fin8Oysn
+	XHCn/S2VCyL+A3dCzuRoeBjpTdIY3uS0FiH4odni5TJc6fJgJvH6KnwoaxCVOfp/Pb6iPw4=
+X-Received: by 2002:a17:90b:39cf:b0:3bb:9fce:68f6 with SMTP id 98e67ed59e1d1-3bbbafad727mr36655188a91.2.1798608100407;
+        Tue, 29 Dec 2026 21:21:40 -0800 (PST)
+Received: from security.datascience.hku.hk ([175.159.181.20])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb190f8c1sm8798608a91.1.2026.12.29.21.21.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 21:21:40 -0800 (PST)
+From: Junzhe Yu <junzheyu1@gmail.com>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: linux-perf-users@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@arm.com>,
+	Leo Yan <leo.yan@linaro.org>,
+	linux-kernel@vger.kernel.org
+Subject: [BUG] perf arm-spe: out-of-bounds reads on unvalidated ARM SPE metadata in perf.data
+Date: Wed, 30 Dec 2026 05:21:32 +0000
+Message-ID: <20261230052132.1255-1-junzheyu1@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,201 +102,159 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 05:15:58 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] perf: missing Signed-off-by trailer in commit message
-- [Medium] perf trace-event: trace_report() error path still frees
-  reused tep_handle
-- [Medium] perf trace-event: reused tep_handle mutated and duplicated by
-  trace_report()
-- [Low] perf: Fixes trailer is line-wrapped across two lines
-- [Low] perf: commit message misattributes teardown to
-  trace_event__exit()
-- [Low] perf trace-event: dead trace_event__cleanup() call in
-  trace_event__init()
---
+Hello,
 
-commit 1ab0e6b48fbdaf197ae100b06e8f06da8c239a2a
-Author: Junzhe Yu <junzheyu1@gmail.com>
+perf report crashes on crafted perf.data files that carry an ARM SPE
+PERF_RECORD_AUXTRACE_INFO record with a malformed metadata blob. There
+are two distinct memory-safety issues in
+arm_spe__alloc_metadata() (tools/perf/util/arm-spe.c), and one more
+directly downstream of it; all need nothing but read access to the
+file.
 
-> perf trace-event: use-after-free on cached evsel->tp_format when trace_re=
-port() runs twice on one perf.data
->
-> Hello,
->
-> perf script can hit a heap use-after-free while decoding samples of a
-> perf.data file that carries its tracing data twice: once as the
-> HEADER_TRACING_DATA feature section and once as an inline
-> PERF_RECORD_HEADER_TRACING_DATA record (the file reader dispatches type
-> 66 in file mode too).
->
-> Since 6c07d49ef3be ("perf trace-event: Avoid double free and leak in
-> trace_event__cleanup()/trace_event__init()"), trace_event__init()
-> unconditionally calls trace_event__cleanup() first, which tep_free()s a
-> handle that may still be referenced: after the feature section is
-> parsed, perf_session__read_header() caches each tracepoint evsel's
-> tp_format as a struct tep_event * owned by that handle
-> (evlist__prepare_tracepoint_events). The inline record re-enters
-> trace_report(), trace_event__init() frees the old handle, and the
-> second evlist__prepare_tracepoint_events() call returns early per evsel
-> ("already prepared"), so the dangling pointers survive. Decoding the
-> next sample then reads the freed tep_event in
-> event_format__fprintf() -> tep_print_event(event->tep, ...).
->
-> Reproducer
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> A small program writes a 4200-byte perf.data: one
-> PERF_TYPE_TRACEPOINT evsel (config 49), a HEADER_TRACING_DATA feature
-> section with a hand-written ftrace blob declaring sched:sched_switch
-> with ID 49, a PERF_RECORD_HEADER_TRACING_DATA record carrying the same
-> blob, and one PERF_RECORD_SAMPLE with raw data. perf script -i on an
-> ASan build of tools/perf from c44104f3642d (v7.4-rc3-803) reports:
->
->   ERROR: AddressSanitizer: heap-use-after-free ... READ of size 8
->     #0 event_format__fprintf util/trace-event-parse.c:49
->     #1 process_event builtin-script.c:2695
->     #2 process_sample_event builtin-script.c:2912
->   freed by:
->     tep_free <- trace_event__cleanup util/trace-event.c:71
->             <- trace_event__init util/trace-event.c:28
->             <- trace_report util/trace-event-read.c:441
->             <- perf_event__process_tracing_data util/header.c:5999
->   previously allocated by:
->     tep_parse_event <- read_event_file <- trace_report
->                     <- process_tracing_data util/header.c:3049
->                     <- perf_session__read_header util/header.c:5499
->
-> Two related details that shaped the reproducer, in case they deserve
-> attention on their own: trace_data_size (trace-event-read.c) is a
-> static accumulator that trace_report() never resets, so a second call
-> in the same process reports double the bytes and fails the size check
-> in perf_event__process_tracing_data(); and the file-mode reader adds
-> the handler's return value to header.size when advancing, which
-> double-counts a tracing-data record's payload in a file.
->
-> trace_event__init() can simply reuse a live handle instead of tearing
-> it down; the pre-6c07d49ef3be code did that implicitly (and leaked).
->
-> With this guard the same file parses cleanly and the sample prints
-> normally; the handle is still released exactly once by
-> trace_event__exit() at the end of the command (that function comes from
-> "perf trace-event: Free the global trace_event when a command ends",
-> 5a3d7afdfb6c, which does not guard trace_event__init() against a live
-> handle and so does not cover this case). On master ec4bfec84a86
-> (2026-12-29) tools/perf/util/trace-event.c is identical to the tested
-> commit; perf script there reads the cached format through the
-> evsel__tp_format() accessor instead of the evsel->tp_format field, with
-> the same lifetime.
+1. Short metadata blob. The caller only enforces
 
-[Severity: Low]
-Does trace_event__exit() actually release the handle populated by
-trace_report()?  trace_event__exit() only cleans up the file-scope static
-tevent, whereas trace_report() initializes session->tevent, which is freed
-by perf_session__delete() via trace_event__cleanup(&session->tevent).
+     header.size >= sizeof(perf_record_auxtrace_info) +
+                    ARM_SPE_AUXTRACE_V1_PRIV_SIZE          /* 16 */
 
-> I can send the reproducer (a generator for the perf.data and the ASan
-> log) if you want it.
->
-> Thanks,
-> Junzhe Yu
-> junzheyu1@gmail.com
->
-> Fixes: 6c07d49ef3be ("perf trace-event: Avoid double free and leak in
->  trace_event__cleanup()/trace_event__init()")
+   but the v2 parse path then unconditionally reads the four header
+   words ptr[0..3] (32 bytes). A metadata blob of 24 bytes (the only
+   size in 17..31 that survives the 8-byte event alignment check in
+   perf_session__process_event()) makes the read of
+   ptr[ARM_SPE_CPUS_NUM] land 8 bytes past the blob. Placing that
+   event at the very end of the data section puts the load beyond the
+   end of the data-section mapping: SIGBUS in arm_spe__alloc_metadata
+   (arm-spe.c:1607).
 
-[Severity: High]
-This patch is missing a Signed-off-by: trailer, which is required for
-submission under Documentation/process/submitting-patches.rst.
 
-[Severity: Low]
-The Fixes: trailer is wrapped across two lines and should be on a single
-unwrapped line:
+  ERROR: AddressSanitizer: BUS on unknown address (pc 0x57e7a0474ae2 bp 0x7ffcd74fb060 sp 0x7ffcd74fae20 T0)
+  The signal is caused by a READ memory access.
+  Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.
+      #0 0x57e7a0474ae2 in arm_spe__alloc_metadata util/arm-spe.c:1607
+      #1 0x57e7a0474ae2 in arm_spe_process_auxtrace_info util/arm-spe.c:1965
+      #2 0x57e7a03aaa62 in perf_event__process_auxtrace_info util/auxtrace.c:1421
+      #3 0x57e7a016904a in perf_session__process_user_event util/session.c:2430
+      #4 0x57e7a0172618 in perf_session__process_event util/session.c:3063
 
-  Fixes: 6c07d49ef3be ("perf trace-event: Avoid double free and leak in tra=
-ce_event__cleanup()/trace_event__init()")
+2. Unvalidated hdr_sz. ptr[ARM_SPE_HEADER_SIZE] is used both as a
+   u64-word offset (ptr += hdr_sz) and in an unsigned subtraction
+   (metadata_size - hdr_sz * sizeof(u64)) whose result is truncated to
+   an int. With hdr_sz = 0x1fffffff and metadata_size = 48, the
+   subtraction underflows and truncates to +48 while the per-CPU
+   pointer sits about 4 GiB past the buffer; the following memcpy()
+   reads from a wild address: SIGSEGV in
+   arm_spe__alloc_per_cpu_metadata (arm-spe.c:1573). Negative
+   truncations fail cleanly in zalloc(), so only the wrap case
+   crashes, but neither case is checked against the real metadata
+   size.
 
-> diff --git a/tools/perf/util/trace-event.c b/tools/perf/util/trace-event.c
-> index 819542a73f555..44779c06913ce 100644
-> --- a/tools/perf/util/trace-event.c
-> +++ b/tools/perf/util/trace-event.c
-> @@ -25,6 +25,19 @@ int trace_event__init(struct trace_event *t)
->  {
->  	struct tep_handle *pevent;
-> =20
-> +	/*
-> +	 * A handle may already be live here: a perf.data file can carry a
-> +	 * HEADER_TRACING_DATA feature section and an inline
-> +	 * PERF_RECORD_HEADER_TRACING_DATA record (or two such records), so
-> +	 * trace_report() can be entered more than once in a single run.
-> +	 * tep_event pointers from the existing handle are cached in
-> +	 * evsel->tp_format; tearing the handle down would turn them into
-> +	 * dangling pointers used later during sample decoding.  Reuse the
-> +	 * handle instead of freeing it and allocating a new one.
-> +	 */
-> +	if (t->pevent)
-> +		return 0;
 
-[Severity: Medium]
-Can trace_report() still free the live tep_handle on a parse error and
-leave cached evsel->tp_format pointers dangling?
+  ERROR: AddressSanitizer: SEGV on unknown address 0x72bfc1d06008 (pc 0x72bec2509395 bp 0x7ffcf4063770 sp 0x7ffcf4063528 T0)
+  The signal is caused by a READ memory access.
+      #0 0x72bec2509395  (/lib/x86_64-linux-gnu/libc.so.6+0x1a1395) (BuildId: f4b9688e06e5cbd9a4d6ce8cb3c53d639fc8db42)
+      #1 0x63754e09dc0b in memcpy /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29
+      #2 0x63754e09dc0b in arm_spe__alloc_per_cpu_metadata util/arm-spe.c:1573
+      #3 0x63754e09dc0b in arm_spe__alloc_metadata util/arm-spe.c:1622
+      #4 0x63754e09dc0b in arm_spe_process_auxtrace_info util/arm-spe.c:1965
 
-Because trace_event__init() returns 0 without telling trace_report() that
-the handle was already live, trace_report() still arms its local cleanup
-pointer:
+3. Related, found during validation: per_cpu_sz is never checked
+   against the per-CPU entry size the format implies
+   (ARM_SPE_CPU_PRIV_MAX). With nr_cpu = 2 and 16-byte per-CPU
+   entries, allocation succeeds and arm_spe__is_homogeneous()
+   unconditionally reads the MIDR at word 3 of each entry -- an 8-byte
+   read past each 16-byte allocation (AddressSanitizer:
+   heap-buffer-overflow read in arm_spe__is_homogeneous,
+   arm-spe.c:1939).
 
-tools/perf/util/trace-event-read.c:trace_report() {
-    ...
-	if (trace_event__init(tevent)) {
-		pr_debug("trace_event__init failed");
-		goto out;
-	}
 
-	pevent =3D tevent->pevent;
-    ...
-out:
-	if (pevent)
-		trace_event__cleanup(tevent);
-    ...
-}
+  READ of size 8 at 0x502000000a28 thread T0
+      #0 0x57994bd27dc0 in arm_spe__is_homogeneous util/arm-spe.c:1939
+      #1 0x57994bd27dc0 in arm_spe_process_auxtrace_info util/arm-spe.c:1992
+      #2 0x57994bc59a62 in perf_event__process_auxtrace_info util/auxtrace.c:1421
+      #3 0x57994ba1804a in perf_session__process_user_event util/session.c:2430
+      #4 0x57994ba21618 in perf_session__process_event util/session.c:3063
 
-If a second, malformed PERF_RECORD_HEADER_TRACING_DATA record fails to
-parse, trace_report() calls trace_event__cleanup(tevent) and returns -1.
-perf_event__process_tracing_data() does not check for size_read < 0, so
-when tracing_data.size is 0, PERF_ALIGN(-1, sizeof(u64)) - (-1) yields
-padding 1 and size_read + padding =3D=3D 0, allowing processing to continue
-and hit the same heap use-after-free on the next sample.
+Reproducer (writes the files by hand, no SPE hardware involved; I can
+send the generator and the sanitizer logs): poc.c generates
+poc_short24.data, poc_hdrsz.data and poc_smallcpu.data; run
+`perf report --stdio -i poc_short24.data` etc. on an ASan build of
+tools/perf.
 
-trace_report() should avoid tearing down a pre-existing handle on error,
-and perf_event__process_tracing_data() should reject size_read < 0.
+The 2026-07 auxtrace hardening series
+(https://lore.kernel.org/all/20260727161705.64807-1-acme@kernel.org/)
+added the *nr_cpu <= 0 guard in this function but left these three paths as
+they were. On master ec4bfec84a86 (2026-12-29) tools/perf/util/arm-spe.c is
+identical to the tested commit, so all three still reproduce there.
 
-[Severity: Medium]
-Can reusing the live tep_handle let a second trace_report() corrupt
-already-cached events and accumulate duplicate state?
+Patch below (against tools/perf, no kernel Fixes: tag applies): reject
+blobs shorter than the v2 header (metadata_size < ARM_SPE_AUXTRACE_PRIV_MAX
+* sizeof(u64)), require hdr_sz > 0 and hdr_sz * sizeof(u64) <=
+metadata_size, and require per_cpu_sz >= ARM_SPE_CPU_PRIV_MAX *
+sizeof(u64). With it, every crafted file is rejected with the usual
+"Failed to parse Arm SPE metadata." (the hdr_sz file, which used to
+take a wild pointer, is stopped by the hdr_sz check); a well-formed v2
+file still parses under perf report and perf script.
 
-After trace_event__init() returns the existing handle, trace_report()
-still calls tep_set_file_bigendian(), tep_set_long_size(),
-tep_set_page_size(), and read_header_files() on it.  If a later
-tracing-data payload has different metadata, this corrupts decoding of
-previously cached evsel->tp_format events.
 
-It also re-runs read_ftrace_files(), read_event_files(),
-read_ftrace_printk(), and read_saved_cmdline(), appending duplicate
-entries that libtraceevent cannot free until the handle is destroyed.
+I can send the generator for the perf.data files and the sanitizer logs
+if you want them.
 
-Skipping or rejecting duplicate tracing-data payloads instead of
-reparsing into a live handle would avoid both issues.
+Thanks,
+Junzhe Yu
+junzheyu1@gmail.com
 
-> +
->  	trace_event__cleanup(t);
-
-[Severity: Low]
-Can this trace_event__cleanup(t) call be removed now?  With the early
-return above, t->pevent is guaranteed to be NULL here, and
-trace_event__cleanup() returns immediately when !t->pevent.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230130553.2151=
-10049-1-junzheyu1@gmail.com?part=3D1
+---
+ tools/perf/util/arm-spe.c | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+diff --git a/tools/perf/util/arm-spe.c b/tools/perf/util/arm-spe.c
+index 8d95df2..46c14b0 100644
+--- a/tools/perf/util/arm-spe.c
++++ b/tools/perf/util/arm-spe.c
+@@ -1602,6 +1602,15 @@ static u64 **arm_spe__alloc_metadata(struct perf_record_auxtrace_info *info,
+ 		return NULL;
+ 	}
+ 
++	/*
++	 * The v2 header is ARM_SPE_AUXTRACE_PRIV_MAX u64 words long;
++	 * refuse to read it out of a shorter blob.
++	 */
++	if (metadata_size < ARM_SPE_AUXTRACE_PRIV_MAX * sizeof(u64)) {
++		*ver = 0;
++		return NULL;
++	}
++
+ 	*ver = ptr[ARM_SPE_HEADER_VERSION];
+ 	hdr_sz = ptr[ARM_SPE_HEADER_SIZE];
+ 	*nr_cpu = ptr[ARM_SPE_CPUS_NUM];
+@@ -1610,6 +1619,14 @@ static u64 **arm_spe__alloc_metadata(struct perf_record_auxtrace_info *info,
+ 	if (*nr_cpu <= 0)
+ 		return NULL;
+ 
++	/*
++	 * hdr_sz is the v2 header size in u64 units.  It has to stay
++	 * inside the metadata blob, otherwise ptr lands outside of it
++	 * and the metadata_size subtraction below underflows.
++	 */
++	if (hdr_sz <= 0 || (u64)hdr_sz * sizeof(u64) > metadata_size)
++		return NULL;
++
+ 	metadata = calloc(*nr_cpu, sizeof(*metadata));
+ 	if (!metadata)
+ 		return NULL;
+@@ -1618,6 +1635,14 @@ static u64 **arm_spe__alloc_metadata(struct perf_record_auxtrace_info *info,
+ 	ptr += hdr_sz;
+ 	per_cpu_sz = (metadata_size - (hdr_sz * sizeof(u64))) / (*nr_cpu);
+ 
++	/*
++	 * Each per CPU entry has to at least hold the
++	 * ARM_SPE_CPU_PRIV_MAX parameters: consumers read the MIDR at
++	 * ARM_SPE_CPU_MIDR unconditionally (arm_spe__is_homogeneous()).
++	 */
++	if (per_cpu_sz < (int)(ARM_SPE_CPU_PRIV_MAX * sizeof(u64)))
++		goto err_per_cpu_metadata;
++
+ 	for (i = 0; i < *nr_cpu; i++) {
+ 		metadata[i] = arm_spe__alloc_per_cpu_metadata(ptr, per_cpu_sz);
+ 		if (!metadata[i])
+Message-ID: <20261230131557.594396400-1-junzheyu1@gmail.com>
