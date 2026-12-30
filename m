@@ -1,56 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798608796;
-	b=jHy9H/9KhYbmrTlbkRRdw4WOPRSjdD1uOmfFg09nbxWh2LDsTH1pcSpl7XSVUHtQjSKf
-	 dJAhCRQYpahTP+AHemUysxV5sFa4TDdUzb48lmriBzrdNkq4y51Jmn/ewi2nKgvOSP7SN
-	 pR+lxmGEXPjfz0/CjBCdIsSUPhEmlUwUDrxF6LTQVoZW+uE8QT1sUhOK+lfdTu3iZgJoi
-	 WzRU0KL33As3bWiTe4gfeBIcSdumtMDXIy6O3IE3hoZWcS7yEmSBF/cQzN59jghZf4aFr
-	 Mg9oZ93cUBVzkMQtScLsu1KERu5UFJJZMATrOldhcogYdez27d9v7X91Xqh3uy6CPpg==
+	t=1798609106;
+	b=Vwxt0CXtNSS+y/V77VTMIrxkfSR3+sDWoMuaOQBviH4fI/k2E6/11Fkdp01IcQKvO2Qs
+	 ItkvZ/VABCArUTTInNrgP4Etas3sGTrK+owgUGrFwV6izlhBImKFVqqzzjwLKONlqwAr3
+	 5EhkHd0o+M7YJRFwWkQgH7ACtXCqhgnK/1mzVo099Wcce3v3RAcKoM8Q1ngRPYvTe7+wW
+	 aiqZT5ZELVKpS6bZifKQ8k7Q4D10URPtc8cXwJdTeGHv56zgru+1yDnNgQfkQdmzaIPJj
+	 Mwqxk3z6D/5rzDWciv707rXcSzz3+Wpcj9jn+L3RSnrlCJScuKipwZubO5zeH8jcUYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798608796;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=xqGu+PWnCUG+XAlY4DVS8PrvrVlxi/GGleLmWie9GX0=;
-	b=uJgP+wdoOjvZi8amb16bQnAy/YVl4tm+nvU9vBAYD1xf6OG9yPJHqtcuHvp06ujXvqpX
-	 ro031zBNUXhp64U+mUlNay0xMreqtNQlwR/1MuBgJoBPd03Nv3l2rsy6w2AehNg0kjA0Z
-	 8VH4wXls11HwivlintAZPETm1qpryFNcrYzh8ZZf3mtSmTsuN+54AErUJ+rYFNikcr1ot
-	 F6P+u9XlRUk6jBQtERcLzbnZfMWaoIZY51HtPZohAGIhxz5KAHJyKIZZ32KFRML3uA5/c
-	 WBxcCogN/o/EpeyUYy+8bfalx0JEAYO44tZdQyWnb/56LnuEyeiqEDX3cKFa9aiWPUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798609106;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=fFMb8f1M/+dOrhjgITVZqWi0JRrx5kRG9llRsN5RoE8=;
+	b=HnRRHSO/PJ/2Y8Z3DBh8uRpY7QIH7bRmB1UUH3zVuT5oNyWEK/ihUrCa/OHIuVf1BrVD
+	 VIAHZQQX3ifUGJZ95cNkZIa9IoseouXIMlfr5rho0b8NqNZAEKBAVQJZgoRDitbIOI5QO
+	 3YCGKr2BvmMLbvENo1JlbFZvXbTVqEdw23jbRi0oT1s45xQoq9KxJNCDqwvZO+fKV4JjN
+	 w1BhRekoxIMdFAfvvMxIRbiCHGZKauzqSO8XWZEughuq6oxRLV+UQhTX2yLUEdoeFsatu
+	 rS46bIQBycn+S+ZOPeqveMGu3Cz+FJzCZA2c4aRv2FMkvcYjeNkKyPLpWW1olPZ/qsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIgZPLzj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hbkxtLtV;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 680D1606A31F
-	for <linux-perf-users@vger.kernel.org>; Wed, 30 Dec 2026 05:33:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADB08606A335
+	for <linux-perf-users@vger.kernel.org>; Wed, 30 Dec 2026 05:38:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADB08606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIgZPLzj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D86451F000D9;
-	Wed, 30 Dec 2026 05:33:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798608796;
-	bh=xqGu+PWnCUG+XAlY4DVS8PrvrVlxi/GGleLmWie9GX0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BIgZPLzjQcQw/eqDCBiuqeaixub97LPL+wBRw6d8HK/B7PyW2Oe9cU2TAUZs89qXC
-	 lXS2dX9Y9Z7sqqsgAJVM79Iq4N8o+QDsUapMIzrn9I0qzKvWJzACBIqAFCs0/kVx5w
-	 5JbrNcgeQunuV0KwWuuFp2mpsDp9Nfe2ChZ4NXaee7LeQzkzqPQJJxHH0Jz6Mo2Kjq
-	 C8zxzxWmmXm4cjA8sTz6bA1GaIh89+6ympMwyTV/48Btyu0cRkIb1nBalBcOFyXJew
-	 NjfQ32TIW15XEE0BCeSIFW6atwacCj+9bqfo4/V7uVTl4TjCCSaPZinfPgh0MRz/vH
-	 SFR4lXEUCZCqg==
-Message-ID: <sashiko-outbox-292317@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [BUG] perf arm-spe: out-of-bounds reads on unvalidated ARM SPE
- metadata in perf.data
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Junzhe Yu" <junzheyu1@gmail.com>
-Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261230052132.1255-1-junzheyu1@gmail.com>
-References: <20261230052132.1255-1-junzheyu1@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hbkxtLtV
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8f077d20b47so446586b3a.0
+        for <linux-perf-users@vger.kernel.org>; Tue, 29 Dec 2026 21:38:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798609105; x=1799213905; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fFMb8f1M/+dOrhjgITVZqWi0JRrx5kRG9llRsN5RoE8=;
+        b=hbkxtLtVRdrTaL7O2AFVT7vPBD6xIlkh3pCRebSa+QXIYlmRGqSPXuRbeCvGIlKRB/
+         he5N5N9F33/KirbWQGhNJsUzQbxgsMLIxIEAVyjTTYfSf0MMDeWrMgJMjYEYhI5FIZPj
+         ykDc+Z8QXmXSWhZJFryTNV745adCPiCG39vo3QJdBgYuOTxxeoBQFpkG7ffQv3skO2Y8
+         oGQu+vhjdRNcoBOWnZTo4BMwrGY3qV08TCe9Zt7TF/CLuAdoE9pq8NJJynw8zJmx/ZFL
+         Dd2ydALWC6PA4yM9aF0qvps/po4CpIeJiwcpxBfAU5P1z+PdeYNdZnWmgBc8oykCw4Ed
+         mxZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798609105; x=1799213905;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fFMb8f1M/+dOrhjgITVZqWi0JRrx5kRG9llRsN5RoE8=;
+        b=kMkJD3pRLr8z4LdW3864NK9sV1rGQ8yTc7YTKnk3OKmXm+0ydIG1wett54fzjYAigw
+         THY3hJwlzQe86M/RRoKpZEVPN8Kq8U5qqfzjbxfpj4zcojBiCbxMAFI4Ug4lsuWENX19
+         n3fxvZffcCa8w1C/zrTxZ9Pmqrq9c375V07zDOUT4H8Km+z+SM4NG+MSuhl7xP4dnBZN
+         gdVK4kXLcue9O6DqbWQfZJXlj4ijLWqD7WMBPovHBwBMyKpIywT0Xq0fvwtv8AsXs6ob
+         HvGVUIwpRxTizRdhuWm3DODToNBXttdscpNGMADMjJYaXA+PrpKCFgtAC70EekC/6Xwn
+         WgzQ==
+X-Gm-Message-State: AB4q+uFPRHc53CJR80MDEAxPCpfvX1e8BZv/gPSq6o7ghrMGeMhpHEIP
+	7hwmBwTyQtxW8dwWJ70qzGsmeHSxI+H/12MpzAW9SxnowS59MvQtMTFo
+X-Gm-Gg: AZFdTZctweELzBcLGq6U0gtoA0Z1dLG9eDKmHDSbM44D9S2ERd+yUTy1V4bLGzCL5eq
+	GnNk8JamWVU/0XGXh6nyOYON8+J3sd6YQ/xnGS9aWzTHZofsY6yVUCIB5bkNPjySufyhtxY6M4Y
+	gGy/kV6TTk3scEIkcqNmdQfqSf859POMAfRJX+/i3+3xGdMO7bPXB4DQCkHdhoMNp8uoW1nSlX+
+	yyPqUMeU7V/luuiZhiXmprodGYUMLqGmlvFqmOVQF+51GmJVzhA0y6EifiugTtUAdhIjYsIr/he
+	mhn5FXUz3YHtsoyiai6RHOyVpoBxD9m4xfy/RXUx5FawC4grPiSdgn31LWpKEoC3KsmZoCI0bDu
+	cCHt7g7c7MqQ5htDGZZAx3Dpr0foN2K5p1TWyuZF+wgiGpTXQQdlOgIEcMpnRSY9fsK3nAjZZ/b
+	RgwX61yv4jS8zavR+lT9UunwzjiDgnXL26SsjT5rC846hFYE3yTTqaeAWEzvCh3qrnNGmpOCdIk
+	u4jxwhON4jQ8JzTuJYlMKXp4hwlxaQVMWzYwxEml7x95ri1dbLHs5mqTv/Uz3qpv+jdWE/aAh4Q
+	yMPKkVUdk3pEuSjRnCPWKbIJbseOWGQqVrFzeWxO6QwgQT28KcJFuZffSuaO4/KwjBapsv4=
+X-Received: by 2002:a05:6a00:f09:b0:8f2:23ec:3cc9 with SMTP id d2e1a72fcca58-8f274c0746cmr33914198b3a.1.1798609104939;
+        Tue, 29 Dec 2026 21:38:24 -0800 (PST)
+Received: from security.datascience.hku.hk ([175.159.181.20])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246264551sm23692561b3a.30.2026.12.29.21.38.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 21:38:24 -0800 (PST)
+From: Junzhe Yu <junzheyu1@gmail.com>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: linux-perf-users@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [BUG] perf probe: heap overflow in the "$vars"/"$params" expansion when a scope holds more than MAX_PROBE_ARGS (128) variables
+Date: Wed, 30 Dec 2026 05:38:11 +0000
+Message-ID: <20261230053811.1289-1-junzheyu1@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -60,252 +100,107 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 05:33:15 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] perf arm-spe: missing mandatory Signed-off-by trailer in commit
-  message
-- [Medium] perf arm-spe: arm_spe__alloc_metadata() failure leaves ver=3D1,
-  NULL deref
-- [Medium] perf arm-spe: per_cpu_sz check rejects older 6-word v2
-  perf.data files
-- [Low] perf arm-spe: missing Fixes trailer and inaccurate commit
-  message claim
-- [Low] perf arm-spe: hdr_sz lower bound allows per-CPU metadata to
-  alias header
-- [Low] perf arm-spe: arm_spe__alloc_metadata() narrows u64 fields
-  before checks
---
+Hello,
 
-commit 8fcd753b672b4744369398b795f1a54395e522db
-Author: Junzhe Yu <junzheyu1@gmail.com>
+perf probe overflows a heap buffer while expanding the "$vars" and
+"$params" meta arguments: copy_variables_cb() appends one perf_probe_arg
+per locatable variable of the probed DWARF scope into the fixed array
+that add_probe_trace_event() allocated with
+calloc(MAX_PROBE_ARGS /* 128 */, sizeof(struct perf_probe_arg)),
+without ever comparing vf->nargs against vf->max_args
+(struct local_vars_finder carries max_args = MAX_PROBE_ARGS since
+7969ec7728ba, but nothing reads it). expand_probe_args() likewise
+copies normal arguments into args[n++] without a bound check, while n
+accumulates across all earlier $vars/$params expansions. Any probed
+scope with more than 128 locatable variables -- or a definition with
+enough repeated $params arguments, each re-expanding the same formal
+parameters -- writes past the end of the 5120-byte allocation. The
+command-line arity check in parse_perf_probe_command()
+(probe-event.c, "argc - 1 > MAX_PROBE_ARGS") does not bound the
+expansion.
 
-> perf arm-spe: out-of-bounds reads on unvalidated ARM SPE metadata in perf=
-.data
->
-> Hello,
->
-> perf report crashes on crafted perf.data files that carry an ARM SPE
-> PERF_RECORD_AUXTRACE_INFO record with a malformed metadata blob. There
-> are two distinct memory-safety issues in
-> arm_spe__alloc_metadata() (tools/perf/util/arm-spe.c), and one more
-> directly downstream of it; all need nothing but read access to the
-> file.
->
-> 1. Short metadata blob. The caller only enforces
->
->      header.size >=3D sizeof(perf_record_auxtrace_info) +
->                     ARM_SPE_AUXTRACE_V1_PRIV_SIZE          /* 16 */
->
->    but the v2 parse path then unconditionally reads the four header
->    words ptr[0..3] (32 bytes). A metadata blob of 24 bytes (the only
->    size in 17..31 that survives the 8-byte event alignment check in
->    perf_session__process_event()) makes the read of
->    ptr[ARM_SPE_CPUS_NUM] land 8 bytes past the blob. Placing that
->    event at the very end of the data section puts the load beyond the
->    end of the data-section mapping: SIGBUS in arm_spe__alloc_metadata
->    (arm-spe.c:1607).
->
->   ERROR: AddressSanitizer: BUS on unknown address (pc 0x57e7a0474ae2 bp 0=
-x7ffcd74fb060 sp 0x7ffcd74fae20 T0)
->   The signal is caused by a READ memory access.
->   Hint: this fault was caused by a dereference of a high value address (s=
-ee register values below).  Disassemble the provided pc to learn which regi=
-ster was used.
->       #0 0x57e7a0474ae2 in arm_spe__alloc_metadata util/arm-spe.c:1607
->       #1 0x57e7a0474ae2 in arm_spe_process_auxtrace_info util/arm-spe.c:1=
-965
->       #2 0x57e7a03aaa62 in perf_event__process_auxtrace_info util/auxtrac=
-e.c:1421
->       #3 0x57e7a016904a in perf_session__process_user_event util/session.=
-c:2430
->       #4 0x57e7a0172618 in perf_session__process_event util/session.c:3063
->
-> 2. Unvalidated hdr_sz. ptr[ARM_SPE_HEADER_SIZE] is used both as a
->    u64-word offset (ptr +=3D hdr_sz) and in an unsigned subtraction
->    (metadata_size - hdr_sz * sizeof(u64)) whose result is truncated to
->    an int. With hdr_sz =3D 0x1fffffff and metadata_size =3D 48, the
->    subtraction underflows and truncates to +48 while the per-CPU
->    pointer sits about 4 GiB past the buffer; the following memcpy()
->    reads from a wild address: SIGSEGV in
->    arm_spe__alloc_per_cpu_metadata (arm-spe.c:1573). Negative
->    truncations fail cleanly in zalloc(), so only the wrap case
->    crashes, but neither case is checked against the real metadata
->    size.
->
->   ERROR: AddressSanitizer: SEGV on unknown address 0x72bfc1d06008 (pc 0x7=
-2bec2509395 bp 0x7ffcf4063770 sp 0x7ffcf4063528 T0)
->   The signal is caused by a READ memory access.
->       #0 0x72bec2509395  (/lib/x86_64-linux-gnu/libc.so.6+0x1a1395) (Buil=
-dId: f4b9688e06e5cbd9a4d6ce8cb3c53d639fc8db42)
->       #1 0x63754e09dc0b in memcpy /usr/include/x86_64-linux-gnu/bits/stri=
-ng_fortified.h:29
->       #2 0x63754e09dc0b in arm_spe__alloc_per_cpu_metadata util/arm-spe.c=
-:1573
->       #3 0x63754e09dc0b in arm_spe__alloc_metadata util/arm-spe.c:1622
->       #4 0x63754e09dc0b in arm_spe_process_auxtrace_info util/arm-spe.c:1=
-965
->
-> 3. Related, found during validation: per_cpu_sz is never checked
->    against the per-CPU entry size the format implies
->    (ARM_SPE_CPU_PRIV_MAX). With nr_cpu =3D 2 and 16-byte per-CPU
->    entries, allocation succeeds and arm_spe__is_homogeneous()
->    unconditionally reads the MIDR at word 3 of each entry -- an 8-byte
->    read past each 16-byte allocation (AddressSanitizer:
->    heap-buffer-overflow read in arm_spe__is_homogeneous,
->    arm-spe.c:1939).
->
->   READ of size 8 at 0x502000000a28 thread T0
->       #0 0x57994bd27dc0 in arm_spe__is_homogeneous util/arm-spe.c:1939
->       #1 0x57994bd27dc0 in arm_spe_process_auxtrace_info util/arm-spe.c:1=
-992
->       #2 0x57994bc59a62 in perf_event__process_auxtrace_info util/auxtrac=
-e.c:1421
->       #3 0x57994ba1804a in perf_session__process_user_event util/session.=
-c:2430
->       #4 0x57994ba21618 in perf_session__process_event util/session.c:3063
->
-> Reproducer (writes the files by hand, no SPE hardware involved; I can
-> send the generator and the sanitizer logs): poc.c generates
-> poc_short24.data, poc_hdrsz.data and poc_smallcpu.data; run
-> `perf report --stdio -i poc_short24.data` etc. on an ASan build of
-> tools/perf.
->
-> The 2026-07 auxtrace hardening series
-> (https://lore.kernel.org/all/20260727161705.64807-1-acme@kernel.org/)
-> added the *nr_cpu <=3D 0 guard in this function but left these three path=
-s as
-> they were. On master ec4bfec84a86 (2026-12-29) tools/perf/util/arm-spe.c =
-is
-> identical to the tested commit, so all three still reproduce there.
->
-> Patch below (against tools/perf, no kernel Fixes: tag applies): reject
-> blobs shorter than the v2 header (metadata_size < ARM_SPE_AUXTRACE_PRIV_M=
-AX
-> * sizeof(u64)), require hdr_sz > 0 and hdr_sz * sizeof(u64) <=3D
-> metadata_size, and require per_cpu_sz >=3D ARM_SPE_CPU_PRIV_MAX *
-> sizeof(u64). With it, every crafted file is rejected with the usual
-> "Failed to parse Arm SPE metadata." (the hdr_sz file, which used to
-> take a wild pointer, is stopped by the hdr_sz check); a well-formed v2
-> file still parses under perf report and perf script.
+With a perf built with libdw (the analysis path is stubbed out
+otherwise), target any binary with debuginfo:
 
-[Severity: Low]
-tools/perf lives in the kernel tree and uses Fixes: tags like the rest of
-the tree.  Since arm_spe__alloc_metadata() and its v2 parsing were
-introduced in commit 7842a4b6ff69 ("perf arm-spe: Support metadata version
-2"), should that claim be dropped and this tag added?
+  # target: bigfunc() declares 300 locals at -O0 -g
+  gcc -O0 -g -o poc poc.c
+  perf probe -x ./poc -D 'bigfunc $vars'
 
-  Fixes: 7842a4b6ff69 ("perf arm-spe: Support metadata version 2")
+On an ASan build of tools/perf from c44104f3642d (v7.4-rc3-803) this
+reports:
 
-> I can send the generator for the perf.data files and the sanitizer logs
-> if you want them.
->
-> Thanks,
-> Junzhe Yu
-> junzheyu1@gmail.com
+  WRITE of size 8 at 0x522000002d08 thread T0
+      #0 0x630e62179fad in copy_variables_cb util/probe-finder.c:1215
+      #1 0x630e62192a25 in die_find_child util/dwarf-aux.c:596
+      #2 0x630e6217abe4 in expand_probe_args util/probe-finder.c:1266
+      #3 0x630e6217abe4 in add_probe_trace_event util/probe-finder.c:1340
+  
+    allocated by thread T0 here
+      #0 0x7b7231ba6340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+      #1 0x630e6217a914 in add_probe_trace_event util/probe-finder.c:1334
+  
+    0x522000002d08 is located 8 bytes after 5120-byte region [0x522000001900,0x522000002d00)
 
-[Severity: High]
-This patch is missing a Signed-off-by trailer.  Please include:
 
-  Signed-off-by: Junzhe Yu <junzheyu1@gmail.com>
+"-D" only analyses the definition and prints it, so no probe is ever
+registered and no tracing filesystem is involved. Repeated "$params"
+trip the same write (same first frame,
+`perf probe -x ./poc -D "pfunc $params $params ..."`, 128 times, on a
+three-parameter function: 384 entries for the 128-entry array).
 
-> diff --git a/tools/perf/util/arm-spe.c b/tools/perf/util/arm-spe.c
-> index 8d95df23be6f6..46c14b073b419 100644
-> --- a/tools/perf/util/arm-spe.c
-> +++ b/tools/perf/util/arm-spe.c
-> @@ -1602,6 +1602,15 @@ static u64 **arm_spe__alloc_metadata(struct perf_r=
-ecord_auxtrace_info *info,
->  		return NULL;
->  	}
-> =20
-> +	/*
-> +	 * The v2 header is ARM_SPE_AUXTRACE_PRIV_MAX u64 words long;
-> +	 * refuse to read it out of a shorter blob.
-> +	 */
-> +	if (metadata_size < ARM_SPE_AUXTRACE_PRIV_MAX * sizeof(u64)) {
-> +		*ver =3D 0;
-> +		return NULL;
-> +	}
-> +
->  	*ver =3D ptr[ARM_SPE_HEADER_VERSION];
->  	hdr_sz =3D ptr[ARM_SPE_HEADER_SIZE];
->  	*nr_cpu =3D ptr[ARM_SPE_CPUS_NUM];
 
-[Severity: Low]
-Should ptr[ARM_SPE_HEADER_SIZE] and ptr[ARM_SPE_CPUS_NUM] be validated as
-u64 before narrowing them to 32-bit int?
 
-With non-zero upper 32 bits (for example 0x100000004ULL for
-ARM_SPE_HEADER_SIZE), truncation yields a small positive int that passes
-the checks below, while perf report -D prints the raw bogus 64-bit header
-values in arm_spe_print_info().
+Patch below (against tools/perf); it bounds both write sites:
 
-> @@ -1610,6 +1619,14 @@ static u64 **arm_spe__alloc_metadata(struct perf_r=
-ecord_auxtrace_info *info,
->  	if (*nr_cpu <=3D 0)
->  		return NULL;
-> =20
-> +	/*
-> +	 * hdr_sz is the v2 header size in u64 units.  It has to stay
-> +	 * inside the metadata blob, otherwise ptr lands outside of it
-> +	 * and the metadata_size subtraction below underflows.
-> +	 */
-> +	if (hdr_sz <=3D 0 || (u64)hdr_sz * sizeof(u64) > metadata_size)
-> +		return NULL;
+The second check is not redundant: a scope with exactly 128 locatable
+variables fills the array without tripping the callback check, and a
+normal argument after "$vars" would still write args[128].
 
-[Severity: Medium]
-Can returning NULL here (or at err_per_cpu_metadata below) without clearing
-*ver and *nr_cpu still cause a NULL pointer dereference in the caller?
+With the patch, the same commands fail cleanly with
+"Too many variables (> 128) in this scope." and
+"Error: Failed to add events." (-E2BIG) instead of corrupting the heap.
 
-Because *ver and *nr_cpu are written before validation, a blob with
-ARM_SPE_HEADER_VERSION =3D=3D 1, positive ARM_SPE_CPUS_NUM, and an invalid
-hdr_sz returns NULL with *ver =3D=3D 1.
 
-arm_spe_process_auxtrace_info() then bypasses its
-"if (!metadata && metadata_ver !=3D 1)" check and dereferences NULL in
-arm_spe__is_homogeneous() and arm_spe__free_metadata().  With a negative
-ARM_SPE_CPUS_NUM, it also sign-extends *nr_cpu into spe->metadata_nr_cpu.
+Tested on c44104f3642d; master ec4bfec84a86 (checked 2026-12-30) has the
+identical probe-finder.c. I can send the target generator and the ASan
+log if you want them.
 
-Resetting *ver and *nr_cpu to 0 on error (or writing them only on success)
-and checking for NULL in arm_spe__free_metadata() would avoid this.
+Thanks,
+Junzhe Yu
+junzheyu1@gmail.com
 
-[Severity: Low]
-Should the lower bound on hdr_sz be ARM_SPE_AUXTRACE_PRIV_MAX instead of 0?
-
-With hdr_sz set to 1, 2, or 3, ptr +=3D hdr_sz places the first per-CPU ent=
-ry
-inside the 4-word v2 header, causing CPU 0 metadata to alias the header
-words and inflating per_cpu_sz.
-
-> @@ -1618,6 +1635,14 @@ static u64 **arm_spe__alloc_metadata(struct perf_r=
-ecord_auxtrace_info *info,
->  	ptr +=3D hdr_sz;
->  	per_cpu_sz =3D (metadata_size - (hdr_sz * sizeof(u64))) / (*nr_cpu);
-> =20
-> +	/*
-> +	 * Each per CPU entry has to at least hold the
-> +	 * ARM_SPE_CPU_PRIV_MAX parameters: consumers read the MIDR at
-> +	 * ARM_SPE_CPU_MIDR unconditionally (arm_spe__is_homogeneous()).
-> +	 */
-> +	if (per_cpu_sz < (int)(ARM_SPE_CPU_PRIV_MAX * sizeof(u64)))
-> +		goto err_per_cpu_metadata;
-
-[Severity: Medium]
-Does this check break backward compatibility with older v2 perf.data files
-that have 6-word (48-byte) per-CPU entries?
-
-Commit 0ca2c45404ee ("perf arm-spe: Define metadata header version 2")
-defined v2 with 6 u64 words per CPU, and commit 99940fd9e145 ("perf
-arm_spe: Add "event_filter" entry in meta data") appended
-ARM_SPE_CAP_EVENT_FILTER (growing ARM_SPE_CPU_PRIV_MAX to 7) without
-bumping the metadata version.
-
-Requiring 56 bytes per CPU rejects valid v2 recordings from before that
-commit with -EINVAL.  Allowing 6-word entries and zero-padding each
-allocation to ARM_SPE_CPU_PRIV_MAX words (for the unconditional
-ARM_SPE_CAP_EVENT_FILTER read in arm_spe__synth_memory_level()) avoids this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230052132.1255=
--1-junzheyu1@gmail.com?part=3D1
+Fixes: 7969ec7728ba ("perf probe: Support "$vars" meta argument syntax for local variables")
+---
+ tools/perf/util/probe-finder.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+diff --git a/tools/perf/util/probe-finder.c b/tools/perf/util/probe-finder.c
+index f3f9a15..dbd26e6 100644
+--- a/tools/perf/util/probe-finder.c
++++ b/tools/perf/util/probe-finder.c
+@@ -1209,6 +1209,12 @@ static int copy_variables_cb(Dwarf_Die *die_mem, void *data)
+ 	tag = dwarf_tag(die_mem);
+ 	if (tag == DW_TAG_formal_parameter ||
+ 	    (tag == DW_TAG_variable && vf->vars)) {
++		if (vf->nargs >= vf->max_args) {
++			pr_warning("Too many variables (> %d) in this scope."
++				   "\n", vf->max_args);
++			vf->ret = -E2BIG;
++			return DIE_FIND_CB_END;
++		}
+ 		if (convert_variable_location(die_mem, vf->pf->addr,
+ 					      vf->pf->fb_ops, &pf->sp_die,
+ 					      pf, /*tvar=*/NULL) == 0) {
+@@ -1256,6 +1262,11 @@ static int expand_probe_args(Dwarf_Die *sc_die, struct probe_finder *pf,
+ 			vf.vars = true;
+ 		else if (strcmp(pf->pev->args[i].var, PROBE_ARG_PARAMS) != 0) {
+ 			/* Copy normal argument */
++			if (n >= MAX_PROBE_ARGS) {
++				pr_warning("Too many probe arguments"
++					   " (> %d).\n", MAX_PROBE_ARGS);
++				return -E2BIG;
++			}
+ 			args[n] = pf->pev->args[i];
+ 			n++;
+ 			continue;
