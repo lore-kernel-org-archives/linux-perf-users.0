@@ -1,62 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798661320;
-	b=UHDCG2AB84VhrhS4MSmhP+8ZBLJswPSYHYKXW6AsIl8opA5Mzwg3gvsyYksnFM5kl9P/
-	 EOowhegI1aOsTM6x/DhvPJi8nHvTg2TvHEOHCx8ayvjhmZKoQcLZV19TlWJ4+VVncEnxw
-	 tBHVWXwdhLFyp1nD5ofiFL4G9XUWnINEfr3X7fQkhJAWiRh3nJB8qsjD8J36YXvsJzora
-	 Cd4pt4Hd/WQMQjRaJTkWDCAHh6spS+91ylVDW6gQ6i7jHtHXe1ZhdKu6YiYa3MGagl8VT
-	 WhT5V6q9mNB5zN/HW6azS0KK0Achx2/PGTeckQd0VAPO0LrOODWusg2ETmEXTUDo07g==
+	t=1798687699;
+	b=znEO+6vBpNfk0Dff/PQSL4ZWniTW7IZjMr4PgetoLdQT1TM6WuBwHvNAHeWBeLv6Y48H
+	 D/yVorXtRShr+HZwJn8qO5CjqC3Yfigpc4j9Z0EaDR+/6V6Dy5sLJ0KFpme4US7OUcnoD
+	 8hHxz/GkCKf0zkg/8DR/fLa8df11eezII0Yx4l8IVfrVeuRFS7Dxqk+jAEX6s7d2a73lH
+	 PU9ccWlGEvzSv85IxSgPDDZxSnbpbeje1FZNjBpSgIiG7eviAMQTKZl73Y8Y02jVu9fdI
+	 A9r0h58uwQ7AFTfCesDlscw/RidKUv0UxcnkrTb+xGqFylwC2+ZSTgVuFFNLNFKPSIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798661320;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=W+m7mkmYJE60Jd+phzR60gLrqwq9kuXX7KV3bNi5dS4=;
-	b=ZMJRK2DDyLxvH8ACRfgcqxPkjTRFiCziraXSVDj8SxXJWYeNaVmklN/4i60+bMpH+rF4
-	 D7GGMfRbLOb/W4wb2GMw10anjtUpqUHVnPxmL1AAe8kuJSlpq9l385EoWUR7imrgFj0VM
-	 cNNSFjeh9AP6XmfuLAboW5GL/7vgzkZv68Yxng8p/mVSYd98E+TG057+Hb3J3MXTsV6Gx
-	 Wg4tCejuIE0EGgKpoy7VUQBbkKaBCNi18dtZQVDQxUd8lAHTmx6unKO86UNFym3mhW8UO
-	 cc1dQmYLlIr0fgkEDS5BAY8a8DUAu/rIYu83pFZJUMvtOWTkqiwCI6Db5L5KhAF2Igg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798687699;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=su31tH/TsBSli99+TOPTHIhy9xXLsAlRgrK+LyuQJUg=;
+	b=t2xGT5EFdikZiH3zDskdmiOemjVvo4MkBLAqu3BvOFOJ5RU7oPkIq56s331AP6ne+DX0
+	 zhhsrHM6c/PiPoo2MrAE95J7fZiBVmWmSWq+WWGVBv9TQrLlUfd2cjgYyTLDbOpeRhXM6
+	 JD51bWzjAh9SAwadm3cG2NaT6TsEao2+2sKNlxmIjEDotHroqbli4TADwVSejSYcf+rxY
+	 jDDsGH7JSXzGfvT6ncv+WY4c/g2TESaHNHazwv+S98apNfzMKWBYUKiojGSk/HGgTy99E
+	 HJfRVfhYel2frMyejpHv4k55DJe7LdulzSzRnWmhGqz6ReWgVTVc4vAb7oQxIKtr6UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=WZ6gwcgX;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NcmX7H33;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09AB1606A683;
-	Wed, 30 Dec 2026 20:08:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09AB1606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC298606A31F;
+	Thu, 31 Dec 2026 03:28:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC298606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=WZ6gwcgX
-Received: from omf01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id BB062120196;
-	Wed, 30 Dec 2026 20:08:31 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf01.hostedemail.com (Postfix) with ESMTPA id 5342660011;
-	Wed, 30 Dec 2026 20:08:28 +0000 (UTC)
-Date: Wed, 30 Dec 2026 15:08:27 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: sashiko-bot@kernel.org
-Cc: sashiko-reviews@lists.linux.dev, "Ian Rogers" <irogers@google.com>,
- linux-trace-kernel@vger.kernel.org, linux-s390@vger.kernel.org,
- linux-perf-users@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>,
- "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev"
- <agordeev@linux.ibm.com>, "Christian Borntraeger"
- <borntraeger@linux.ibm.com>
-Subject: Re: [RFC PATCH v6 03/15] unwind_user: Support Minimal DWARF CFI
- user-space unwinding
-Message-ID: <20261230150827.142ceb25@gandalf.local.home>
-In-Reply-To: <sashiko-outbox-274587@kernel.org>
-References: <20261217054630.1711222-1-irogers@google.com>
-	<20261217054630.1711222-4-irogers@google.com>
-	<sashiko-outbox-274587@kernel.org>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NcmX7H33
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798687699; x=1830223699;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=su31tH/TsBSli99+TOPTHIhy9xXLsAlRgrK+LyuQJUg=;
+  b=NcmX7H33evRqjtQMWQpE7CYqOI+ILi9T7vxPsMLtUnFN94DknpCkywvB
+   sjzg73yvYERahIdu7XaEQLNw06XbYLVSAs2NNrhFHly6rHkgR9PuihbO9
+   EcTGOTmdqEKj5EJMpFgPQyZ21OXoif4uQqv70nkeXJRBWibl/wMBeMSvM
+   SVF9zxquvNqbxtHyzB6bg+3yd2vwdZCPDupuckIYacrLUyU+FvK4g9i2D
+   nzaKTpOZ6WWpxKQ6kQV+tDgcYzrFZIpKI8ukb3e2z6tZJK3MBvOcTv+B3
+   xlC/DfF7hjhcqzV1NmaV+tpfcCWo5hK9kWk/wR1wEHfzg32KhC/CNv8kc
+   g==;
+X-CSE-ConnectionGUID: TA9Jy+SjRru8UaUriV6euA==
+X-CSE-MsgGUID: njOv+KdIRmmAYgUuFJMPZg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7522488"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7522488"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 19:28:18 -0800
+X-CSE-ConnectionGUID: Cit+z2tvQ+qhoKyaP9xNow==
+X-CSE-MsgGUID: v59JBUOKSQitwBBDt1q2+Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="21153110"
+Received: from 9cc2c43eec6b.jf.intel.com ([10.54.77.29])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 19:28:17 -0800
+From: Zide Chen <zide.chen@intel.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Andi Kleen <ak@linux.intel.com>,
+	Eranian Stephane <eranian@google.com>
+Cc: Chun-Tse Shao <ctshao@google.com>,
+	linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>,
+	Zide Chen <zide.chen@intel.com>
+Subject: [PATCH 0/7] perf/x86/intel/uncore: Client and server MMIO fixes
+Date: Wed, 30 Dec 2026 20:16:26 -0700
+Message-ID: <20261231031634.538052-1-zide.chen@intel.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -66,134 +88,40 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: j98zpfi8mqa3rkk3osspefuu3iu8zh5q
-X-Rspamd-Server: rspamout02
-X-Rspamd-Queue-Id: 5342660011
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18W/3N7t+clg1XZSsvBBUoUBaLzdCQp9Q4=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=W+m7mkmYJE60Jd+phzR60gLrqwq9kuXX7KV3bNi5dS4=; b=WZ6gwcgXXrZTGL/F8JUXtHf+LSWunbAfRYiZD7gqc7OTj9zRnk5yCcugkSxBHtyI67Aq4QSljGylLQZfI6gDSHKWO2vf3bjDpFv1Go2uZkvqSMkOgTZ6PJ6ptcFFMQ8jZwRVIfmVZAhwkDbctVtdfEnSoDU50hvUNRE/3alBngw=
-X-HE-Tag: 1798661308-482091
-X-HE-Meta: U2FsdGVkX18ynYzwVZOu1ESM5pl5ZEotxz7drmDARbcJ2xoCoeF3dZLX+TpxZ7gasLz2kKuOYVzzX2x2PPzULR/PGeq5eg/6FDCmLqLLIeogJ/X1aAc5x3N0XgFYJ396qMyTtt+Zsuxcc0ds4W6Tut81pJ3ZMpMrS3/PO+CW1KEiE0j0RNXhrgcP2hSEN/mkfwNGHsgEpwbEmKyLU27tQDgbX/c/3cwpRhPcq2VDilHeCdT8bnJ23p9gYHQLaz7QyBMTRAVkh2IHvmamLnaCTy1u94upOqS0qyqnCVq/cAmcQmiFi4w1bNz6J30Y9pfPFLEaz83bMgtNC4BTmH1f7DG2ZGWRXXbc
+Content-Transfer-Encoding: 8bit
 
-On Thu, 17 Dec 2026 06:01:31 +0000
-sashiko-bot@kernel.org wrote:
+This series addresses several MMIO setup edge cases and adds sanity
+checks in the Intel Uncore PMU driver identified through code audit:
 
-> > diff --git a/kernel/unwind/user.c b/kernel/unwind/user.c
-> > index 90ab3c1a205ef..b77ba40589c46 100644
-> > --- a/kernel/unwind/user.c
-> > +++ b/kernel/unwind/user.c  
-> 
-> [ ... ]
-> 
-> > @@ -90,11 +292,35 @@ static int unwind_user_next(struct unwind_user_state *state)
-> >  	if (state->done)
-> >  		return -EINVAL;
-> >  
-> > +	if (state->nr_signals < UNWIND_USER_MAX_SIGNALS &&
-> > +	    unwind_user_sigreturn(state)) {
-> > +		state->sp_valid = true;
-> > +		state->nr_signals++;
-> > +		return 0;
-> > +	}
-> > +	if (state->done) {
-> > +		state->current_type = UNWIND_USER_TYPE_NONE;
-> > +		return -EINVAL;
-> > +	}
-> > +
-> >  	for_each_set_bit(bit, &iter_mask, NR_UNWIND_USER_TYPE_BITS) {
-> >  		enum unwind_user_type type = BIT(bit);
-> >  
-> >  		state->current_type = type;
-> >  		switch (type) {
-> > +		case UNWIND_USER_TYPE_CFI: {
-> > +			struct unwind_user_frame frame;
-> > +			bool signal = false;
-> > +
-> > +			if (!unwind_user_next_cfi(state, &frame, &signal) &&
-> > +			    !unwind_user_next_common(state, &frame, signal)) {
-> > +				state->sp_valid = true;
-> > +				return 0;
-> > +			}
-> > +			if (state->done)
-> > +				break;
-> > +			continue;
-> > +		}
-> >  		case UNWIND_USER_TYPE_FP:
-> >  			if (!unwind_user_next_fp(state))
-> >  				return 0;  
-> 
-> [Severity: Low]
-> Should -EINTR from unwind_user_next_cfi() abort the stack walk instead of
-> falling back to UNWIND_USER_TYPE_FP?
-> 
-> find_user_eh_frame_hdr() returns -EINTR when mmap_read_lock_killable() sees
-> a fatal signal, and unwind_user_next_cfi() propagates it without setting
-> state->done.  Falling through to FP unwinding can keep walking a dying task
-> and record bogus frames; setting state->done = true on -EINTR would stop it.
+- Drop a static specifier in MMIO init_box to ensure reentrancy.
+- Fix address calculation and alignment edge cases on client MMIO.
+- Unify client MMIO BAR reading and add sanity checks.
+- Add sanity checks to Snow Ridge IMC MMIO base.
 
-Would it be bogus frames?
+These fixes primarily target defensive sanity checks against unusual
+firmware configurations and address calculation edge cases. On normal
+production systems running 64-bit kernels, valid BARs are programmed,
+so these issues are not encountered during typical operation.
 
-The FP would likely fail anyway though. :-/
+Extensively tested across Lunar Lake, Alder Lake, Snow Ridge, Sapphire
+Rapids, and Granite Rapids on the affected PMU boxes to verify zero
+functional regressions.
 
-> 
-> > diff --git a/kernel/unwind/user_cfi.c b/kernel/unwind/user_cfi.c
-> > new file mode 100644
-> > index 0000000000000..7de53f0f53b78
-> > --- /dev/null
-> > +++ b/kernel/unwind/user_cfi.c  
-> 
-> [ ... ]
-> 
-> > +static int find_user_eh_frame_hdr(struct unwind_user_state *state,
-> > +				  unsigned long ip,
-> > +				  struct dwarf_cfi_user_hdr *out_hdr)
-> > +{  
-> 
-> [ ... ]
-> 
-> > +	seq_valid = mmap_lock_speculate_try_begin(mm, &seq);
-> > +	if (cache) {
-> > +		if (!seq_valid) {
-> > +			cfi_cache_reset(cache, /*mm=*/NULL, 0, 0, 0);
-> > +		} else if (cache->mm != mm || cache->exec_id != exec_id ||
-> > +			   cache->mm_seq != seq || cache->ws != state->ws) {
-> > +			cfi_cache_reset(cache, mm, exec_id, seq, state->ws);
-> > +		} else {
-> > +			for (i = 0; i < ARRAY_SIZE(cache->entries); i++) {
-> > +				const struct unwind_user_cfi_cache *c =
-> > +					&cache->entries[i];
-> > +
-> > +				if (!c->vma_end)
-> > +					break;
-> > +				if (ip >= c->vma_start && ip < c->vma_end) {
-> > +					cache->referenced |= BIT(i);
-> > +					if (!c->hdr.hdr_uaddr)
-> > +						return -ENOENT;
-> > +					*out_hdr = c->hdr;
-> > +					return 0;
-> > +				}
-> > +			}
-> > +		}
-> > +	}  
-> 
-> [Severity: Low]
-> Can 32-bit wraparound of mm->mm_lock_seq cause a stale cfi_cache hit here?
-> 
-> unwind_reset_info() keeps cfi_cache across kernel exits, and
-> vma_end_write_all() handles 32-bit mm->mm_lock_seq wraparound after 2^31
-> mmap write-lock cycles by resetting VMA seqcounts, without invalidating
-> per-task cfi_cache tables.
-> 
-> If a thread populates cfi_cache, stays idle across 2^31 mmap write-lock
-> cycles that remap a cached executable VMA, and then unwinds at the wrapped
-> sequence number, find_user_eh_frame_hdr() reuses the stale entry and
-> produces an incorrect or truncated stack trace.
-> 
+base-commit: d3d51ef346fbc48a34b08a2e551a1fcb0bff7a52
 
-Well, that's a 1 in 4 billion chance of happening and the worse that can
-happen is a truncated or incorrect stack. We could add some logic to handle
-this, but I'm not really sure it is necessary.
+Zide Chen (7):
+  perf/x86/intel/uncore: Drop static specifier in MMIO init_box
+  perf/x86/intel/uncore: Fix MMIO address wrap on negative step
+  perf/x86/intel/uncore: Fix IMC BAR truncation on 32-bit PAE
+  perf/x86/intel/uncore: Check MCHBAR enable bit in IMC init
+  perf/x86/intel/uncore: Factor out uncore_read_mmio_bar()
+  perf/x86/intel/uncore: Reject invalid client MMIO base
+  perf/x86/intel/uncore: Reject invalid SNR IMC MMIO base
 
--- Steve
+ arch/x86/events/intel/uncore_discovery.c |  2 +-
+ arch/x86/events/intel/uncore_snb.c       | 73 ++++++++++++++++++-----------
+ arch/x86/events/intel/uncore_snbep.c     | 14 ++++++
+ 3 files changed, 60 insertions(+), 29 deletions(-)
+
+-- 
+2.56.1
