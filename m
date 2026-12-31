@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798711207;
-	b=PjggJIauaegP7npPdbobT7rLNVpbbaWQUW4nFXrUFGzPLTW+c9/1k3jli+mzAR66ZLDU
-	 l7esyy5CQjatSVrLr+xxSBki09ROAG5WxPO7ACA6EYYAfjKA3Lj6grAf77XnajM5MTRgv
-	 2if2ju5h4zq8zqk/uP9Q/hF+fghjwWDcT8b5IqXDnjfzGgFAZ7kubrFIhnPr6hoJVD4mo
-	 e5etnsyuGNKFtKK7KHvyRNo6zyUZ7iA+oVvbZFEvVNC+wLAb8D+F2Li79GARTBsTxSbyA
-	 iZsBrhX2CMhl73KTqs91zpesCyeC7C4axLOJ1yc36D5MhdThWyc/wwIoeKDXNknHJIQ==
+	t=1798711288;
+	b=28qE9nskXMf/WiT2Ri3rVJqXnBenYWkAFbcDNOrgEEmGH5HcjjNJQ9lKWeQVnPemj7+S
+	 ca0XjLMY5n0BOz/7/Rer5hQKeuoEqhF4N+/3j168fp2a3KwLwKcNrRQ+gABDZGB3WHI1A
+	 PyTqz12AlbnnWkvHWIpobVNKiL2YNjCfwqYssc7TX3WhEgvo63GkfZU+MQsLXgyacPQdp
+	 Xq/l6hHJPzrmLXYoJvm5ZNIfuFK/9hTMNNcn3wl9G6BHmMm3X+BpJ/ad5qVUEQsu85v8J
+	 mhSCTWm773KnDTWZA9ThKN6VyotJbc1n55G2oaE5nKt/i/BAXZY2s/pY7xKbM3neJsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798711207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798711288;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=EE1k8gdGaAGjWovLY2IDSxwY8/lvdB1oSWEBIg/OUZ8=;
-	b=SXxv93Ivss6iE17JrrIzgnIFpFatN6yRch7yrJbW3barTLYdsTPaGQEAz91Fm8BZW80O
-	 Jcbn+g2D5tvVaLupRtGV+mN0q2uaEH0w9mAZvA0FETMSeiktmIxOtC7+YSRiBJBjUYqCE
-	 RBRwZJW/x0B4E1OHZd6cm0Lv61kouYaliApbEJ+Htv9TCzzafL3opuq+fi3fd3s2veAGu
-	 CUgWkrEnrYdQ3O27R+P+b8BlLw9LltwbNDFUDnNM5bOu3YI1Yb9AOeoOKg4FyxCOTka3y
-	 L2MXfgJ4FLfX/N3+8sSAu9VKawqyvPMg+jmw+iPfbzSWHLJwrozpRsWdPIZ7httctbQ==
+	bh=S8NaDfc/j01DXRNinhvCP89sphw7rkAHUpqWRHRVqgQ=;
+	b=zCDHFnen5XlEA8/S1+c5DBDp8K3nkgbEtojYAQGR3WEJtFJXYW043+hD+dQYoya9jZ6a
+	 4YxXVfImXmyt3qVqftYhfY4Yk/psCRKKZA/isCs/wPwANS23WB19gXDPVb4UPRT8mpIbx
+	 pp2oU0lakA3t2CWSviAhH+mieCWSCKfsj4ATZLUCMW+iCQ1o1BQiH0gIjJg//ZrUZp6rn
+	 l2fs/O4TaIimj+LiSBJ/0zKxlF+5Jq5wdwNaohpQSeMIvA1JlCEqs1iP0wtrv28w8mvVX
+	 xD92RGTdkwjQd1xkUvxb/Y2YZETuPrxS9U4PVNc/AqzZ6LG4k0wxNNvQYksnxJOlP9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="C/n6M7Oz";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JoXBgwlL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64FDD606A31F
-	for <linux-perf-users@vger.kernel.org>; Thu, 31 Dec 2026 10:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA1F606A683
+	for <linux-perf-users@vger.kernel.org>; Thu, 31 Dec 2026 10:01:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C/n6M7Oz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04EF41F000DA;
-	Thu, 31 Dec 2026 10:00:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JoXBgwlL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7BA71F000DA;
+	Thu, 31 Dec 2026 10:01:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798711207;
-	bh=EE1k8gdGaAGjWovLY2IDSxwY8/lvdB1oSWEBIg/OUZ8=;
+	s=k20260515; t=1798711288;
+	bh=S8NaDfc/j01DXRNinhvCP89sphw7rkAHUpqWRHRVqgQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=C/n6M7OzcvYh18+4Bcwx8QG9BRPtAitRNd46PXerreGnpyVIGuQwaiKbk16P+Y8Ey
-	 VoafTq+SPdKnDx+VQcwQC8lFym5nT+9W3L0AvrxCvZKaJhiYbXzHtUrSnviM6avy6l
-	 yMPHkHbTvh/+9ChFc4ND3ZRPZKUHmJyFqu8M830KlE0zICAa4UJvrCdGZCJyMYlgYD
-	 XvI31if6e5jGfCp7Ybswb8ccGnekmu88OTO4tVfnNxy8L0ikuF7L/6ylb99AhDtcWa
-	 Pvb1hlflBYW0x1vpseQs0wM9hsKw5YUn/Tz1KeFOr0ss7CKMaUKov/JnKy9dO/gkAN
-	 LagpoDP9dd2PQ==
-Message-ID: <sashiko-outbox-293837@kernel.org>
+	b=JoXBgwlL/CyEvempuRJQqMY1F+ZVIw3ItZTk7rixFo/622JP+tuWWbZl/mY+YrYeL
+	 TgZah/9yXAqxQqiVKlqiviauowskUXTXzvoduXtRFSdBdSld25t+FPx+W2AdmkxV7H
+	 Acyv2Gq/FbQi5QBM4Pgc80IfbZknsYSUhYhR8yCaz3DigDVcIcqTb84oQ3m2IS8p8z
+	 yhKGDgwXDYo52sWQRYEtABrXWxY2J4qmN7PjSxIVN3JiotZyb8XOyjRfLlef4rD3DD
+	 zqGFEuoWIY8DCjrvY/w/yZEKvMdXYn3Oc6JYKpzpyRgnlea9LzaLeq+HCfMCXCcSAo
+	 fcq0FzOSCMMxw==
+Message-ID: <sashiko-outbox-293841@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 5/7] drivers/perf: riscv: Resume counters on an empty
- overflow interrupt
+Subject: Re: [PATCH v2 4/7] drivers/perf: riscv: Track counters rearmed by
+ overflow callbacks
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Zhanpeng Zhang" <zhangzhanpeng.jasper@bytedance.com>
 Cc: linux-perf-users@vger.kernel.org
-In-Reply-To: <20261231094534.8784-14-zhangzhanpeng.jasper@bytedance.com>
+In-Reply-To: <20261231094534.8784-13-zhangzhanpeng.jasper@bytedance.com>
 References: <20261231094534.8784-9-zhangzhanpeng.jasper@bytedance.com>
- <20261231094534.8784-14-zhangzhanpeng.jasper@bytedance.com>
+ <20261231094534.8784-13-zhangzhanpeng.jasper@bytedance.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-perf-users@vger.kernel.org
@@ -61,108 +61,83 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 10:00:06 +0000
+Date: Thu, 31 Dec 2026 10:01:27 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] perf: riscv: rvpmu_sbi_stop_hw_ctrs() assumes counters
-  stopped on failure
-- [Medium] perf: riscv: rvpmu_sbi_stop_hw_ctrs() drops overflows on
-  non-FAILURE errors
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] perf/riscv: cross-CPU data race and TOCTOU on event->hw.state
 --
 
-commit f26b0a6bc00e5f360d4ea950d1fb64dde7a88f1b
+commit 3fbf2ce9f9a7651fe44c530454893b114fde2f4a
 Author: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
 
-drivers/perf: riscv: Resume counters on an empty overflow interrupt
+drivers/perf: riscv: Track counters rearmed by overflow callbacks
 
-This commit publishes the overflow mask from the current STOP requests,
-resumes running counters before returning IRQ_NONE on an empty overflow
-mask, and falls back to direct CSR reads when snapshot STOP returns
-SBI_ERR_FAILURE.
+This commit tracks counters that an overflow callback already restarted
+via ->start(), so rvpmu_ovf_handler() only clears PERF_HES_STOPPED for
+counters that still carry PERF_HES_ARCH and excludes callback-restarted
+counters from rvpmu_start_overflow_mask().
 
-Link: https://lore.kernel.org/r/sashiko-outbox-292529@kernel.org/
+Link: https://lore.kernel.org/r/sashiko-outbox-292538@kernel.org/
 
 > diff --git a/drivers/perf/riscv_pmu_sbi.c b/drivers/perf/riscv_pmu_sbi.c
-> index d572f81a4e701..18127dbc1f7a6 100644
+> index f377389b5a389..d572f81a4e701 100644
 > --- a/drivers/perf/riscv_pmu_sbi.c
 > +++ b/drivers/perf/riscv_pmu_sbi.c
 
 [ ... ]
 
-> @@ -1326,7 +1327,17 @@ static inline void rvpmu_sbi_stop_hw_ctrs(struct r=
-iscv_pmu *pmu)
->  				cpu_hw_evt->snapshot_cval_shcopy[i * BITS_PER_LONG + idx] =3D
->  							sdata->ctr_values[idx];
->  			/* Save the overflow mask to avoid clobbering */
-> -			temp_ctr_overflow_mask |=3D sdata->ctr_overflow_mask << (i * BITS_PER=
-_LONG);
-> +			temp_ctr_overflow_mask |=3D (sdata->ctr_overflow_mask & ctr_stop_mask)
-> +						  << (i * BITS_PER_LONG);
-> +		} else if (flag && ret.error =3D=3D SBI_ERR_FAILURE) {
-> +			/* KVM stops the counters before writing the snapshot. */
-> +			for_each_set_bit(idx, &ctr_stop_mask, BITS_PER_LONG) {
-> +				int lidx =3D i * BITS_PER_LONG + idx;
-> +
-> +				cpu_hw_evt->snapshot_cval_shcopy[lidx] =3D
-> +					rvpmu_ctr_read(cpu_hw_evt->events[lidx]);
-> +				fallback_ctrs |=3D BIT_ULL(lidx);
-> +			}
+> @@ -1602,15 +1604,22 @@ static irqreturn_t rvpmu_ovf_handler(int irq, voi=
+d *dev)
+>  			continue;
 >  		}
+> =20
+> +		/* KVM can call ->start() from its overflow callback. */
+> +		if (!(hw_evt->state & PERF_HES_STOPPED)) {
+> +			restarted_ctrs |=3D BIT_ULL(lidx);
+> +			continue;
+> +		}
+> +
+>  		/*
+>  		 * A sibling's overflow can trigger a group read or stop.
+>  		 * Keep UPTODATE set until we reload the counter from prev_count
+>  		 * so the old period is not counted twice.
+>  		 */
+> -		hw_evt->state &=3D ~(PERF_HES_STOPPED | PERF_HES_ARCH);
+> +		if (hw_evt->state & PERF_HES_ARCH)
+> +			hw_evt->state &=3D ~(PERF_HES_STOPPED | PERF_HES_ARCH);
 >  	}
 
 [Severity: Medium]
-Can this fallback leave the hardware counters running on SBI
-implementations other than KVM?
+Can this plain read-modify-write to hw_evt->state race with
+rvpmu_set_scounteren() on another CPU?
 
-The SBI PMU spec does not guarantee that sbi_pmu_counter_stop() stops
-counters before returning SBI_ERR_FAILURE.  If a provider fails snapshot
-validation first, rvpmu_ovf_handler() updates prev_count and calls
-rvpmu_sbi_ctr_start() on a still-running counter.
+perf_mmap() calls rvpmu_event_mapped() without holding event->ctx->lock,
+broadcasting rvpmu_set_scounteren() across mm_cpumask(mm).  While
+rvpmu_set_scounteren() uses READ_ONCE(event->hw.state), the writers in
+rvpmu_ovf_handler() and rvpmu_sbi_ctr_start() do not use WRITE_ONCE().
 
-SBI_EXT_PMU_COUNTER_START then returns SBI_ERR_ALREADY_STARTED without
-loading init_val, which rvpmu_sbi_ctr_start() ignores.  The counter keeps
-running from its wrapped value while prev_count holds the reload value,
-corrupting deltas and delaying the next sample by up to a full wrap.
+Without synchronization, a remote CPU can also enable CSR_SCOUNTEREN for a
+counter that is stopped or fails to start:
 
-On RV32, rvpmu_ctr_read() also reads the low and high CSRs without a
-rollover retry loop, so reading a still-running counter can return a torn
-64-bit value.
+CPU0 (hardirq)                  CPU1 (perf_mmap)
+rvpmu_ovf_handler()
+  hw_evt->state &=3D ~(...);
+                                rvpmu_event_mapped()
+                                  on_each_cpu_mask(mm_cpumask(mm), ...)
+                                    rvpmu_set_scounteren()
+                                      READ_ONCE(event->hw.state)  <-- race
+                                      csr_write(CSR_SCOUNTEREN, ...)
+  rvpmu_start_overflow_mask()
+    rvpmu_sbi_ctr_start()
+      /* SBI start fails */
+      hwc->state |=3D PERF_HES_STOPPED | PERF_HES_UPTODATE;
 
-Retrying SBI_EXT_PMU_COUNTER_STOP with flags =3D 0 before reading the CSRs
-would stop the counters across all SBI implementations while harmlessly
-returning SBI_ERR_ALREADY_STOPPED under KVM.
-
-> @@ -1334,9 +1345,10 @@ static inline void rvpmu_sbi_stop_hw_ctrs(struct r=
-iscv_pmu *pmu)
->  	if (sbi_pmu_snapshot_available()) {
->  		for_each_set_bit(idx, cpu_hw_evt->used_hw_ctrs, RISCV_MAX_COUNTERS)
->  			sdata->ctr_values[idx] =3D cpu_hw_evt->snapshot_cval_shcopy[idx];
-> -		if (temp_ctr_overflow_mask)
-> -			sdata->ctr_overflow_mask =3D temp_ctr_overflow_mask;
-> +		sdata->ctr_overflow_mask =3D temp_ctr_overflow_mask;
->  	}
-
-[Severity: Medium]
-Does unconditionally overwriting sdata->ctr_overflow_mask drop real
-overflows when SBI_EXT_PMU_COUNTER_STOP returns an error other than
-SBI_ERR_FAILURE?
-
-In KVM, if any counter in the batch is already stopped,
-kvm_riscv_vcpu_pmu_ctr_stop() still stops the remaining counters, skips
-snapshot updates for later ones, and returns SBI_ERR_ALREADY_STOPPED even
-if earlier counters wrote overflow bits to sdata.
-
-Because neither !ret.error nor the SBI_ERR_FAILURE fallback matches,
-temp_ctr_overflow_mask and fallback_ctrs stay zero and this assignment
-wipes sdata->ctr_overflow_mask.  rvpmu_ovf_handler() then sees an empty
-overflow mask and calls rvpmu_start_overflow_mask(pmu, 0, 0, false).
-
-That restarts the wrapped counters with flags =3D 0 (clearing KVM's
-pmc_overflown without reloading the period) and returns IRQ_NONE,
-silently dropping overflow samples and delaying the next sample by nearly
-a full counter wrap.
+The same window exists between setting PERF_HES_STOPPED | PERF_HES_ARCH and
+clearing PERF_HES_ARCH on throttle, because rvpmu_set_scounteren() treats a
+counter with PERF_HES_ARCH set as running.  Since rvpmu_ctr_stop() only
+clears CSR_SCOUNTEREN locally, the remote CPU keeps userspace access on.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231094534.8784=
--9-zhangzhanpeng.jasper@bytedance.com?part=3D5
+-9-zhangzhanpeng.jasper@bytedance.com?part=3D4
