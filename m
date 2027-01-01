@@ -1,91 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.119.170.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798740459;
-	b=L8My9WHgnx7od3S8a1yKYTY59obxpaGA3mQJR07CgdlEZ5VTvVzvpEWBY3c4asOQEEvM
-	 f72jFSces1oW1tStJVqDQQfZQ2rrZ/juG4jpED9tFg8iJiggsdnLat14P+ocZAksLvGkk
-	 jvikkjzT674fzYsh13NdUuxvU3fMsfjsCrA9WXyp8NXJfri0beOd5r5BJulW+9hzIJHUZ
-	 gGpxiRsgZ5A3XBwy6mOPMn5IAJ1LtxeZmhl9InDJgSv8gExN5mrB9ey8waBlpMryK8lOJ
-	 9TFeYm/vRa+MNBPbIaUxa/+nlUmLSslheKevDFLZ25zraN1YTgW23bcuQLRmAOpXI5g==
+	t=1798818171;
+	b=ZRi1lSQZreFd8/uf3KeD0W1helbOvvXlShhHUKfqMv27Xu2b5fsPXhBCYgFfF382CaGs
+	 elykns6iaoEqMU+6I1IRfxf49ypZHiFt56yoJQIYwbNIcmnN5Jx9Zhw/+N4AYhD5L37l+
+	 3A0zOUl2x59F6vojs49XOA+LwmoVcHsBrfv3AKMmAC1r0Cdmu42Pw2PALFFm5SSsgihsH
+	 xLeUD/95ntRsvRwhdtJyPTv0spmtEUmbG518q5wuuR8uVXatOutTlgS41T6qDmpjT8EkS
+	 yi1q7rsJyf13t+HV3lsVeTPY20RRBlp2CdqtI13q4GoVSH/KVC1KAT25RsF9LE+aCWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798740459;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=rJBvtKPfNliqbrQdjY0hoh+aGR/vn5rTBZZx1sZutos=;
-	b=yNPHPB4sxViVXluI35G4eYaLUFNuAls/x2SgH8dTrJ54zMrMN0RU1gpbNY5Nkf5GDAZJ
-	 Nn0SS1TI4KHKY4huC5zwOJ2XTh9354eKYScTnbbRzrBMvZuqrIO6xlDbOG3S0wnpy5aa3
-	 scPI677eQX4elvUWwOzxniVhV1DKmLj4wwVDp831IyzAaZsL9wpACdLMrxLaBahMOo7vl
-	 XHqzRHahbC2AhC4GUwzQj+rOkJobAeKwr2KI6EOQj3lIPOZ3XQmpHRbaXV2WyEZiqVFk5
-	 UZFyoAZD0CB7jwBaRflpbtyBEwWH/0KRz/GFqv3+Cr/KoHfAVcv2UVPDEJ4F3niD87w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798818171;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=k23TNumBM0vsLhbpXqpM+SsUfGxqqBzz0OJoJmLTsms=;
+	b=5k8NWHew8bLQD9l6hqIXTA1YeUtHJTUsRCzvzhOfRLyZ8P22bLS6UzLe0JK5OGxzFOe3
+	 zvoOhhStAHpzI4T05z7IVjVR0MQzrIXKxkUm5sagm3rZbAxkMUZcAyKsdDwCaF2ayQcNk
+	 S6LryJfNQXm7LU/0MTGC7ZCdYDC9Y/cjQ5W5Oh7iI6N98IxC8LFaPhRndPmZYWmd9lQdx
+	 jPLXVufIv7c/H8NnrJORBNd7w7YBuZKXtG6hRYtvlSxDpZzOSntnWqIUYlIqky6w07sCe
+	 wMC4rRSAeBdeduIE8wqRN8I6/ATMQA2/o+U/vSahxXnQYN61D3C+LUCLl27juthgvgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=crapouillou.net;
-	spf=pass smtp.mailfrom=crapouillou.net;
-	dkim=pass header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=xxuFU27u;
-	arc=none smtp.remote-ip=185.119.170.32
-Received: from aposti.net (aposti.net [185.119.170.32])
+	dmarc=none header.from=otcaix.iscas.ac.cn;
+	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.25
+Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F37606A683;
-	Thu, 31 Dec 2026 18:07:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1F37606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crapouillou.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crapouillou.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=xxuFU27u
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=crapouillou.net;
-	s=mail; t=1798740447;
-	bh=rJBvtKPfNliqbrQdjY0hoh+aGR/vn5rTBZZx1sZutos=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=xxuFU27ugeKHEgNI3PesTVH5ZucyQPaobHZqpxluEs4MmT4Y+BTP/Ra59X1TrkGQN
-	 HhM0ltCzQ6m6759DuCdGOwIIPP0Xwb37pr7PLMJFtZyRYpHmiAKqDfsKeZ1hFrdtmt
-	 +er5xwnkMJn/wpVQy9AjMTE1tjjOZkdJKRbKvxY8=
-Message-ID: <5ee553db5681163417aeaa7b93f5c0131a76f1e1.camel@crapouillou.net>
-Subject: Re: [PATCH v2 13/33] pinctrl: ingenic: Use a raw spinlock for GPIO
- interrupt registers
-From: Paul Cercueil <paul@crapouillou.net>
-To: =?ISO-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>, Thomas
- Bogendoerfer <tsbogend@alpha.franken.de>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams	 <clrkwllms@kernel.org>, Steven
- Rostedt <rostedt@goodmis.org>, Peter Zijlstra	 <peterz@infradead.org>, Ingo
- Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland	 <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,  Jiri Olsa
- <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter
- <adrian.hunter@intel.com>,  James Clark <james.clark@linaro.org>, Florian
- Fainelli <florian.fainelli@broadcom.com>, Broadcom internal kernel review
- list <bcm-kernel-feedback-list@broadcom.com>, John Crispin
- <john@phrozen.org>, Jiaxun Yang <jiaxun.yang@flygoat.com>,  Huacai Chen
- <chenhuacai@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, Thomas
- Gleixner <tglx@kernel.org>,  Radu Rendec <radu@rendec.net>, Linus Walleij
- <linusw@kernel.org>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, 
-	linux-gpio@vger.kernel.org, kvm@vger.kernel.org, Vladimir Kondratiev	
- <vladimir.kondratiev@mobileye.com>, Gregory CLEMENT	
- <gregory.clement@bootlin.com>, =?ISO-8859-1?Q?Beno=EEt?= Monin	
- <benoit.monin@bootlin.com>, Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Florian Fainelli
- <f.fainelli@gmail.com>
-Date: Thu, 31 Dec 2026 19:07:20 +0100
-In-Reply-To: <20261224-rt-mips-preempt-rt-v2-13-be8ce9341ef3@bootlin.com>
-References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
-	 <20261224-rt-mips-preempt-rt-v2-13-be8ce9341ef3@bootlin.com>
-Autocrypt: addr=paul@crapouillou.net; prefer-encrypt=mutual;
- keydata=mQENBF0KhcEBCADkfmrzdTOp/gFOMQX0QwKE2WgeCJiHPWkpEuPH81/HB2dpjPZNW03ZM
- LQfECbbaEkdbN4YnPfXgcc1uBe5mwOAPV1MBlaZcEt4M67iYQwSNrP7maPS3IaQJ18ES8JJ5Uf5Uz
- FZaUawgH+oipYGW+v31cX6L3k+dGsPRM0Pyo0sQt52fsopNPZ9iag0iY7dGNuKenaEqkYNjwEgTtN
- z8dt6s3hMpHIKZFL3OhAGi88wF/21isv0zkF4J0wlf9gYUTEEY3Eulx80PTVqGIcHZzfavlWIdzhe
- +rxHTDGVwseR2Y1WjgFGQ2F+vXetAB8NEeygXee+i9nY5qt9c07m8mzjABEBAAG0JFBhdWwgQ2VyY
- 3VlaWwgPHBhdWxAY3JhcG91aWxsb3UubmV0PokBTgQTAQoAOBYhBNdHYd8OeCBwpMuVxnPua9InSr
- 1BBQJdCoXBAhsDBQsJCAcCBhUKCQgLAgQWAgMBAh4BAheAAAoJEHPua9InSr1BgvIH/0kLyrI3V0f
- 33a6D3BJwc1grbygPVYGuC5l5eMnAI+rDmLR19E2yvibRpgUc87NmPEQPpbbtAZt8On/2WZoE5OIP
- dlId/AHNpdgAtGXo0ZX4LGeVPjxjdkbrKVHxbcdcnY+zzaFglpbVSvp76pxqgVg8PgxkAAeeJV+ET
- 4t0823Gz2HzCL/6JZhvKAEtHVulOWoBh368SYdolp1TSfORWmHzvQiCCCA+j0cMkYVGzIQzEQhX7U
- rf9N/nhU5/SGLFEi9DcBfXoGzhyQyLXflhJtKm3XGB1K/pPulbKaPcKAl6rIDWPuFpHkSbmZ9r4KF
- lBwgAhlGy6nqP7O3u7q23hRU=
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B865E606A6A4;
+	Fri,  1 Jan 2027 15:42:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B865E606A6A4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
+Received: from [127.0.1.1] (unknown [124.16.137.194])
+	by APP-05 (Coremail) with SMTP id zQCowAB32EFjyTdrgZOWAQ--.28048S9;
+	Fri, 01 Jan 2027 23:42:41 +0800 (CST)
+From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+To: peterz@infradead.org,mingo@redhat.com,acme@kernel.org,namhyung@kernel.org
+Cc: mark.rutland@arm.com,alexander.shishkin@linux.intel.com,linux-perf-users@vger.kernel.org,linux-kernel@vger.kernel.org
+Subject: [PATCH] perf/core: use SMP acquire/release ordering for cgroup time
+ and is_active
+Date: Fri, 01 Jan 2027 23:42:27 +0800
+Message-ID: <179881814719.715276.3868636369212545825@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -95,50 +51,114 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-CM-TRANSID:zQCowAB32EFjyTdrgZOWAQ--.28048S9
+X-Coremail-Antispam: 1UD129KBjvJXoWxGr1xXr4rCry3Cw18tr43Wrg_yoWrJr1xpF
+	4kCrW3t3yUJw1a9ayDtFy8ua48Wa10gFZ8Jw1kKw4SyF45Wwn3t3W7CF1akFs8trn5JF95
+	Ja1jqrnrtFy7tFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmIb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
+	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI
+	8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4j6F4UM28EF7xvwVC2z280
+	aVCY1x0267AKxVW8JVW8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcV
+	AaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0E
+	x4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262
+	kKe7AKxVWUAVWUtwCY02Avz4vE14v_XrWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Y
+	z7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zV
+	AF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1l
+	IxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCw
+	CI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnI
+	WIevJa73UjIFyTuYvjxUyOB_DUUUU
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-Hi Th=C3=A9o,
+kernel/events/core.c defines __store_release() and __load_acquire()
+using only compiler barrier() under the assumption that callers stay on
+one CPU. perf_event_update_userpage() reaches perf_event_time_now() and
+perf_cgroup_event_time_now() remotely without holding ctx->lock from
+both perf_mmap() (via perf_mmap_rb(), holding event->mmap_mutex) and
+PERF_EVENT_IOC_RESET (via _perf_event_reset(), holding ctx->mutex).
 
-Le jeudi 24 d=C3=A9cembre 2026 =C3=A0 19:45 +0100, Th=C3=A9o Lebrun a =C3=
-=A9crit=C2=A0:
-> From: Florian Fainelli <f.fainelli@gmail.com>
->=20
-> With PREEMPT_RT and lockdep on the CI20, setting the GPIO interrupt
-> type reports an invalid wait context. __setup_irq() holds the raw
-> IRQ descriptor lock when ingenic_gpio_irq_set_type() reads the pin
-> state. The MMIO regmap then tries to acquire a sleeping spinlock.
->=20
-> The GPIO mask, acknowledge and interrupt dispatch paths also access
-> the register map in atomic context. Use a raw spinlock so these
-> operations remain safe with forced interrupt threading.
->=20
-> OpenAI Codex identified the lock nesting from the CI20 boot trace,
-> prepared the fix and tested it on the board.
->=20
-> Fixes: e72394e2ea19 ("pinctrl: ingenic: Merge GPIO functionality")
-> Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
-> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+On SMP ARM64, RISC-V, and PowerPC with CONFIG_CGROUP_PERF=y, a remote
+reader can pair info->active == 1 with a stale info->time.offset (or
+active == 0 with a stale info->time.time), making time_enabled and
+time_running in struct perf_event_mmap_page jump by the inactive cgroup
+gap or go backward. The same UP-only __load_acquire() reads
+ctx->is_active in perf_event_time_now(), paired with barrier() in
+ctx_sched_out() and ctx_sched_in().
 
-Reviewed-by: Paul Cercueil <paul@crapouillou.net>
+Map __store_release() and __load_acquire() to smp_store_release() and
+smp_load_acquire(), and upgrade the paired barrier() calls before
+ctx->is_active updates to smp_wmb() with WRITE_ONCE().
 
-Cheers,
--Paul
+Fixes: 09f5e7dc7ad7 ("perf: Fix perf_event_read_local() time")
+Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+---
+Verified against torvalds/linux 4282ca8931bb and checked under an
+AArch64 message-passing model (before: active==1 with stale offset;
+after: prevented). Not run on SMP ARM64 hardware.
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 76b7f5c..4f99185 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -795,21 +795,12 @@ perf_event_set_state(struct perf_event *event, enum perf_event_state state)
+ }
+ 
+ /*
+- * UP store-release, load-acquire
++ * Cross-CPU store-release, load-acquire for remote perf_event_update_userpage().
+  */
+-
+-#define __store_release(ptr, val)					\
+-do {									\
+-	barrier();							\
+-	WRITE_ONCE(*(ptr), (val));					\
+-} while (0)
+-
+-#define __load_acquire(ptr)						\
+-({									\
+-	__unqual_scalar_typeof(*(ptr)) ___p = READ_ONCE(*(ptr));	\
+-	barrier();							\
+-	___p;								\
+-})
++/* Pairs with __load_acquire() on the same field. */
++#define __store_release(ptr, val)	smp_store_release((ptr), (val))
++/* Pairs with __store_release() on the same field. */
++#define __load_acquire(ptr)		smp_load_acquire((ptr))
+ 
+ static inline bool perf_skip_pmu_ctx(struct perf_event_context *ctx,
+ 				     struct perf_event_pmu_context *pmu_ctx,
+@@ -3682,12 +3673,9 @@ ctx_sched_out(struct perf_event_context *ctx, struct pmu *pmu, enum event_type_t
+ 	 */
+ 	__ctx_time_update(cpuctx, ctx, ctx == &cpuctx->ctx, event_type);
+ 
+-	/*
+-	 * CPU-release for the below ->is_active store,
+-	 * see __load_acquire() in perf_event_time_now()
+-	 */
+-	barrier();
+-	ctx->is_active &= ~active_type;
++	/* Release for ->is_active store; pairs with perf_event_time_now(). */
++	smp_wmb();
++	WRITE_ONCE(ctx->is_active, ctx->is_active & ~active_type);
+ 
+ 	if (!(ctx->is_active & EVENT_ALL)) {
+ 		/*
+@@ -4287,14 +4275,11 @@ ctx_sched_in(struct perf_event_context *ctx, struct pmu *pmu, enum event_type_t
+ 		/* start ctx time */
+ 		__update_context_time(ctx, false);
+ 		perf_cgroup_set_timestamp(cpuctx, false);
+-		/*
+-		 * CPU-release for the below ->is_active store,
+-		 * see __load_acquire() in perf_event_time_now()
+-		 */
+-		barrier();
++		/* Release for ->is_active store; pairs with perf_event_time_now(). */
++		smp_wmb();
+ 	}
+ 
+-	ctx->is_active |= active_type | EVENT_TIME;
++	WRITE_ONCE(ctx->is_active, ctx->is_active | active_type | EVENT_TIME);
+ 	if (ctx->task) {
+ 		if (!(is_active & EVENT_ALL))
+ 			cpuctx->task_ctx = ctx;
 
-> ---
-> =C2=A0drivers/pinctrl/pinctrl-ingenic.c | 1 +
-> =C2=A01 file changed, 1 insertion(+)
->=20
-> diff --git a/drivers/pinctrl/pinctrl-ingenic.c
-> b/drivers/pinctrl/pinctrl-ingenic.c
-> index e2c3ac8c1242..fbb9975db400 100644
-> --- a/drivers/pinctrl/pinctrl-ingenic.c
-> +++ b/drivers/pinctrl/pinctrl-ingenic.c
-> @@ -4389,6 +4389,7 @@ static const struct regmap_config
-> ingenic_pinctrl_regmap_config =3D {
-> =C2=A0=09.reg_bits =3D 32,
-> =C2=A0=09.val_bits =3D 32,
-> =C2=A0=09.reg_stride =3D 4,
-> +=09.use_raw_spinlock =3D true,
-> =C2=A0};
-> =C2=A0
-> =C2=A0static const struct of_device_id ingenic_gpio_of_matches[]
-> __initconst =3D {
