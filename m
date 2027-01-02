@@ -1,102 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798860189;
-	b=BUSWjiBMucRwpwOYs0lZzrcGf5UN7jMwvMNnx6T0aVOfZTORHk6imOeuPdt1j60AcoC2
-	 JcGSxKf20rCgrOCpTA+yydMfmDAure+f4E7uewM6A9Zzv0JYLsYVbEvhD58hv+j5PItwT
-	 nqiLFBd7WNhduRYXrfCxE8rsJEvW97jUic1vcw6XiOp6kmFSPbTYdSPr+hKcOfzAll7Mu
-	 4PQ1AMAf7E9RvVI+0g2wXb4gBnbMWk59a71mLhgRzb8hQ9p4em350nEgGFfYxburLhLqE
-	 yr6VjszPdjEZ/Pkd6grxnTShkSvyzFfVVezd1Wz8GZSKZJ+gUHiy7Y5xM3/sSmmLy5g==
+	t=1798866933;
+	b=PsXCSdoPEUy5+1QBdDWAUYV+MoRktSx139mOtTcCti9bLm34r1bvT+FW5jDuZCGDR2ey
+	 mGmgZtuv69Ged4Ttk7/eqHrkHBvLyWhRFiWVvhJt+BUH181N/bPQHKON6qLPfNJa+ZtAV
+	 HFARLo82zOA5GMYfCMBPil15JV0QmZdGDsKfn/c+Nj8mH8GO7LyZUHozl/FGiR4ARaohj
+	 IQ1SKIhcUjXEIL0W1Zq8tbrUyvzW3Cq2HDryW5GMHjzE3sAN9fSdAofRqrw3l3pkoujPr
+	 8zsWlPbSTYEJ8fOxItDRxGfI7/rdw8hVa28XNrSIy4eez4DWoUqiCIi/QYAG/YBYz9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798860189;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=IC09q0bmlbbwdT0eMPLTWXqkD3QQBNJZWn7bG76JqDM=;
-	b=ch5Q7o9XagaPnoXOqAFS5xFNYNRx+VO0AJDbc/8IanUG3+XOIRkqPxd2TpLMjrMRg7o3
-	 X/HcaFaS7sI1PqCX/XWrrhILoouAtYTgev50r3QstfHPrPaSgnQ8x8ijVcAnttZjsA9R8
-	 pWGnmDTRVEE8Zy92cn52kalThLXWhyIGAwovsSAYvvFawdE8vL/F4tmF4yl86XYUCJPvC
-	 PC1Zmtcy+eRnGriv5Sn6enCJO8qc9n/0tWuTmRcEbbPzWMCoLOH8hbXBnxcr1GmZTkokZ
-	 cAVW5MrP/zx6q4gQE5fbpQ7s5nk3oP93pwIAk2Q4ITsbHaWf/46I1H8FNWuXVfCl71g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798866933;
+	h=DMARC-Filter:Received:From:To:Cc:Date:Message-ID:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
+	 X-CM-SenderInfo;
+	bh=iBQTOgsoWUWDTjr1kz2D4XJJTG3ztHt1D+MZmhG2T2c=;
+	b=G4jwUmmn/8U5wBJsxREIGGfUkD3T4xLdzHlTpNExrC7VkZhNj+tep8K6va6PyBgEcAeK
+	 CQ5vxi03sjc79cw7pkXBWgsUkdHyyVIo5xGk12ip5qBwqnyd6vazhwkIeL70B58jmrgiL
+	 hEj8UOAnd6kGBwj+fY6U7QmniXFv1LBP22RUKX0TxOFuSEv0ZacO0m8ycrfihkawVqfV4
+	 VmdDmPP1ryfO3eA3AcmS7uR9poMjdAaPaYE6fhm6etuRR8/u2oQruBc9Vt2WjZD56JJlo
+	 E7OTTCHIRKM5TUYAgX2j0ZjcQnZtPcOSrpJ+XIzGckJ0Kr2TV8Kq7YP6xvSsEJrlFyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K0Tax+Uy;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=otcaix.iscas.ac.cn;
+	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.81
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82B91606A683;
-	Sat,  2 Jan 2027 03:23:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82B91606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K0Tax+Uy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798860189; x=1830396189;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=IC09q0bmlbbwdT0eMPLTWXqkD3QQBNJZWn7bG76JqDM=;
-  b=K0Tax+Uyd+URcmAqoHR+iqH1aUz442xjAGORpkkBUqUt6pUNS49VZgXk
-   Efgs4ha33L8fU6s2VPY+5iUuM01tso2z/UkIduqozxIRpuepiD9/ZpfYb
-   rMQV4EW2pC3UOL3/8ivP+i9QVuJPv5IR5uNj9kwbYHk+GjkNbsvbJjyRl
-   p4UD91riyuo48njAhxpnmsvCSRfR3BcpEPFc5JJiukL4iEeoazAJ6zKEb
-   IHvrtw4ACohsFKjNNVH55SyIntDvJqNQeHiIsUJyp9liUGQAUMn/RZl5R
-   dPAY5q3B+ayuYHkr3pA/XMq6PukIzl4iKmyDWC2HC9l2/JeRCjkcfIukc
-   g==;
-X-CSE-ConnectionGUID: UlsTtQfPRR2Mwa+QPQ3UPg==
-X-CSE-MsgGUID: YXisyoAWQHi0eezObnPinQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7738385"
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="7738385"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 19:23:08 -0800
-X-CSE-ConnectionGUID: /4UMTlLhSHqO9mh3MP6/6Q==
-X-CSE-MsgGUID: Q1d/j+SKTf+73hxohTK7Sg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="19028131"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa009.jf.intel.com with ESMTP; 01 Jan 2027 19:23:02 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjphr-00000000183-21E6;
-	Sat, 02 Jan 2027 03:22:59 +0000
-Date: Sat, 2 Jan 2027 04:22:43 +0100
-From: kernel test robot <lkp@intel.com>
-To: Hongyu Xie <xiehongyu1@kylinos.cn>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>, Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>, Juergen Gross <jgross@suse.com>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev,
-	virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH v4 6/7] watchdog: add cross-CPU idle diagnostics and
- nohz_full heartbeat monitor
-Message-ID: <20270102041214.5k9PbMXI-lkp@intel.com>
-References: <20261229063607.31193-7-xiehongyu1@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06829606A686;
+	Sat,  2 Jan 2027 05:15:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06829606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
+Received: from [127.0.1.1] (unknown [124.16.137.194])
+	by APP-03 (Coremail) with SMTP id rQCowABn8VzlhzhreE5nAQ--.11976S6;
+	Sat, 02 Jan 2027 13:15:17 +0800 (CST)
+From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+To:
+ peterz@infradead.org, mingo@redhat.com, acme@kernel.org, namhyung@kernel.org
+Cc: mark.rutland@arm.com, alexander.shishkin@linux.intel.com,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sat, 02 Jan 2027 13:15:17 +0800
+Message-ID: <179886691791.2755348.18093418153430528494@otcaix.iscas.ac.cn>
+In-Reply-To: <179881814719.715276.3868636369212545825@otcaix.iscas.ac.cn>
+References: <179881814719.715276.3868636369212545825@otcaix.iscas.ac.cn>
+ <sashiko-outbox-294846@kernel.org>
+Subject: Re: [PATCH] perf/core: use SMP acquire/release ordering for cgroup
+ time and is_active
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -106,58 +57,36 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261229063607.31193-7-xiehongyu1@kylinos.cn>
+X-CM-TRANSID:rQCowABn8VzlhzhreE5nAQ--.11976S6
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUOT7k0a2IF6w4kM7kC6x804xWl14x267AK
+	xVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
+	A2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYIkIc2x26xkF7I0E14v26r4j6ryUM28l
+	Y4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF
+	4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWx
+	JwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxV
+	AIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE
+	14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2
+	IY64vIr41lc2xSY4AK67AK6r4rMxAIw28IcxkI7VAKI48JMxAqzxv26xkF7I0En4kS14v2
+	6r126r1DMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxV
+	Cjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY
+	6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6x
+	AIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY
+	1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUYU-PUUUUUU==
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-Hi Hongyu,
+Please drop this patch.
 
-kernel test robot noticed the following build warnings:
+Sashiko's review is right: promoting these UP barriers to SMP fences
+adds unnecessary fence overhead to strictly CPU-local context/cgroup
+switch and NMI paths, and one-sided barriers still do not make remote
+calc_timer_values() safe against concurrent updates or per-CPU
+perf_clock() skew (and still miss plain EVENT_TIME clear sites).
 
-[auto build test WARNING on linus/master]
-[also build test WARNING on next-20261229]
-[cannot apply to groeck-staging/hwmon groeck-staging/hwmon-next groeck-staging/watchdog groeck-staging/watchdog-next arm64/for-next/core v7.4]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+If remote perf_mmap_rb() / _perf_event_reset() callers need fixing,
+serializing them onto the owning CPU looks like the cleaner direction.
+Withdrawing this patch so it does not waste review time.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Hongyu-Xie/watchdog-add-touch-budget-limit-to-detect-touch_nmi_watchdog-livelocks/20261229-143601
-base:   linus/master
-patch link:    https://lore.kernel.org/r/20261229063607.31193-7-xiehongyu1%40kylinos.cn
-patch subject: [PATCH v4 6/7] watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat monitor
-config: powerpc-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270102/20270102041214.5k9PbMXI-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
+Thanks,
+Yang Wang
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270102041214.5k9PbMXI-lkp@intel.com/
-
-cocci warnings: (new ones prefixed by >>)
->> kernel/watchdog.c:562:1-20: watchdog_nohz_arm_mon_locked() asserts &watchdog_nohz_mask_lock is held but lacks __must_hold(&watchdog_nohz_mask_lock) or __must_hold_shared(&watchdog_nohz_mask_lock)
-
-vim +562 kernel/watchdog.c
-
-   559	
-   560	static void watchdog_nohz_arm_mon_locked(void)
-   561	{
- > 562		lockdep_assert_held(&watchdog_nohz_mask_lock);
-   563	
-   564		if (watchdog_nohz_mon_armed)
-   565			return;
-   566	
-   567		/*
-   568		 * Queue onto the unbound system_dfl_long_wq so monitoring respects
-   569		 * HK_TYPE_DOMAIN (isolcpus=domain and dynamic cpuset isolation) and
-   570		 * cannot be starved if a monitored CPU stops preempting kworkers.
-   571		 * The work item re-arms the unpinned global timer via mod_timer()
-   572		 * from a housekeeping CPU.
-   573		 */
-   574		watchdog_nohz_mon_armed = true;
-   575		queue_work(system_dfl_long_wq, &watchdog_nohz_mon_work);
-   576	}
-   577	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
