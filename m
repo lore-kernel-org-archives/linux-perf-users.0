@@ -1,53 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798866933;
-	b=PsXCSdoPEUy5+1QBdDWAUYV+MoRktSx139mOtTcCti9bLm34r1bvT+FW5jDuZCGDR2ey
-	 mGmgZtuv69Ged4Ttk7/eqHrkHBvLyWhRFiWVvhJt+BUH181N/bPQHKON6qLPfNJa+ZtAV
-	 HFARLo82zOA5GMYfCMBPil15JV0QmZdGDsKfn/c+Nj8mH8GO7LyZUHozl/FGiR4ARaohj
-	 IQ1SKIhcUjXEIL0W1Zq8tbrUyvzW3Cq2HDryW5GMHjzE3sAN9fSdAofRqrw3l3pkoujPr
-	 8zsWlPbSTYEJ8fOxItDRxGfI7/rdw8hVa28XNrSIy4eez4DWoUqiCIi/QYAG/YBYz9g==
+	t=1798894594;
+	b=oG0T3K7N8o+vJB8QrMtKoZ94LWWnTrs/MEx+6s/DF92/NDs8vd+vJHo+gRqtN9AvWclg
+	 GyJoY+aMqwtx+WiLqp3wJMa7CMU05wRUaPZHEGrIs4NS3yoTPSGk4WW0BAESVsKcZeFeb
+	 Qqv8rkYi9y22XkR5nM3A96M/JEn2lyNdmgZLng9vZrWsovompnzcWEpA4FMBOl323Vvrm
+	 8fACMn1pwwMsDJwD9NRsjmc+AIoiiPxgYuKl9I01/Iyyn5lQo0/Ox/gzW60APC74FT3Xx
+	 z8xDWWHp+1YrH3/6IVT1chYsW2jw9qzznFkUpYdzkEY9haeZYED01wCUSmhFim8ur3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798866933;
-	h=DMARC-Filter:Received:From:To:Cc:Date:Message-ID:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
-	 X-CM-SenderInfo;
-	bh=iBQTOgsoWUWDTjr1kz2D4XJJTG3ztHt1D+MZmhG2T2c=;
-	b=G4jwUmmn/8U5wBJsxREIGGfUkD3T4xLdzHlTpNExrC7VkZhNj+tep8K6va6PyBgEcAeK
-	 CQ5vxi03sjc79cw7pkXBWgsUkdHyyVIo5xGk12ip5qBwqnyd6vazhwkIeL70B58jmrgiL
-	 hEj8UOAnd6kGBwj+fY6U7QmniXFv1LBP22RUKX0TxOFuSEv0ZacO0m8ycrfihkawVqfV4
-	 VmdDmPP1ryfO3eA3AcmS7uR9poMjdAaPaYE6fhm6etuRR8/u2oQruBc9Vt2WjZD56JJlo
-	 E7OTTCHIRKM5TUYAgX2j0ZjcQnZtPcOSrpJ+XIzGckJ0Kr2TV8Kq7YP6xvSsEJrlFyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798894594;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=KJAkfC8OMqtcR3Cc1O0DjZY7z+6SyxlqqKr2KuH+EHY=;
+	b=ZJ1c6zMAB1GtnZqc0WDdN3VsCgOb9sbs30gpzsqDZ+62b+LDF6zANBXK14c9hMYIGvHP
+	 d+ZZ4BitjeIlD0SbK44826YCRS8A28L03aOgOn4nzqcfejfb76aCxWGemo8fGQMlqBh8V
+	 UDappWFoNSuJVtL3uXr8qKA5uGp/fVY5WSKPqC/vaTatoysyJyVvRMLqoVV2F+uWQXMGs
+	 FzRigTAJRkgNS33I5SVuE91UKs6HHY9x6nXiwTpH/Gz6RtVNnhmEcPylTJN5LgEENBwOt
+	 zAqNM8LgZMCT7fZyTaNUdWVN8NmnZbDAaZmOGBuvvTaq/MRS53X+yKjGUuJhDjyoOnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=otcaix.iscas.ac.cn;
-	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.81
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=elp1+cRx;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06829606A686;
-	Sat,  2 Jan 2027 05:15:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06829606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
-Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-03 (Coremail) with SMTP id rQCowABn8VzlhzhreE5nAQ--.11976S6;
-	Sat, 02 Jan 2027 13:15:17 +0800 (CST)
-From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-To:
- peterz@infradead.org, mingo@redhat.com, acme@kernel.org, namhyung@kernel.org
-Cc: mark.rutland@arm.com, alexander.shishkin@linux.intel.com,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sat, 02 Jan 2027 13:15:17 +0800
-Message-ID: <179886691791.2755348.18093418153430528494@otcaix.iscas.ac.cn>
-In-Reply-To: <179881814719.715276.3868636369212545825@otcaix.iscas.ac.cn>
-References: <179881814719.715276.3868636369212545825@otcaix.iscas.ac.cn>
- <sashiko-outbox-294846@kernel.org>
-Subject: Re: [PATCH] perf/core: use SMP acquire/release ordering for cgroup
- time and is_active
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1F28606A688;
+	Sat,  2 Jan 2027 12:56:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1F28606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=elp1+cRx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=KJ
+	AkfC8OMqtcR3Cc1O0DjZY7z+6SyxlqqKr2KuH+EHY=; b=elp1+cRxLDB2IcngIL
+	Ut1fcRTy8jK9KfLDlBY5ZYZJmRhPA2aBb/8C6EZ19b+pv9d1zkeL4iv4frFYPw1p
+	M1wI+z5o1xIZufS8xukg7Qag717stMJkQEfAQwmbryvONVbem5EoD/IKWuHS/fD5
+	6Pyafh9ui69zWVEBS5TjTuiVY=
+Received: from rog (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3_5m98zhrdM7ITQ--.44517S2;
+	Sat, 02 Jan 2027 20:55:26 +0800 (CST)
+From: Wenpeng He <zeknes@163.com>
+To: Shuah Khan <shuah@kernel.org>,
+	Lorenzo Stoakes <lorenzo.stoakes@oracle.com>,
+	Thomas Gleixner <tglx@linutronix.de>
+Cc: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	linux-kselftest@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] selftests/perf_events: Avoid hardcoded 4KB page size in mmap test
+Date: Sat,  2 Jan 2027 20:55:18 +0800
+Message-ID: <20270102125518.2188668-1-zeknes@163.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-perf-users@vger.kernel.org
 List-Id: <linux-perf-users.vger.kernel.org>
 List-Post: <mailto:linux-perf-users@vger.kernel.org>
@@ -57,36 +67,268 @@ List-Unsubscribe: <mailto:linux-perf-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-perf-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:rQCowABn8VzlhzhreE5nAQ--.11976S6
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUOT7k0a2IF6w4kM7kC6x804xWl14x267AK
-	xVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
-	A2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYIkIc2x26xkF7I0E14v26r4j6ryUM28l
-	Y4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF
-	4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWx
-	JwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxV
-	AIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE
-	14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2
-	IY64vIr41lc2xSY4AK67AK6r4rMxAIw28IcxkI7VAKI48JMxAqzxv26xkF7I0En4kS14v2
-	6r126r1DMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxV
-	Cjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY
-	6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6x
-	AIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY
-	1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUYU-PUUUUUU==
-X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3_5m98zhrdM7ITQ--.44517S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxKw43JFW7GryxGw15ZryftFb_yoWfZr17pa
+	18Wws0kr4jgwn2qw1UXrn8Xa1DXws5ta1DK3sxW3y8C3Z7XFn7ZFs3KF98CFWrtr92qr15
+	JrZ8W3yfA3yDX3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j8BMtUUUUU=
+X-CM-SenderInfo: x2hn0vrv6rljoofrz/xtbC7R4VkGs4876dFAAA3h
 
-Please drop this patch.
+tools/testing/selftests/perf_events/mmap.c hardcodes RB_SIZE (0x3000),
+AUX_SIZE (0x10000), AUX_OFFS (0x4000), and HOLE_SIZE (0x1000) assuming
+a 4KB page size.
 
-Sashiko's review is right: promoting these UP barriers to SMP fences
-adds unnecessary fence overhead to strictly CPU-local context/cgroup
-switch and NMI paths, and one-sided barriers still do not make remote
-calc_timer_values() safe against concurrent updates or per-CPU
-perf_clock() skew (and still miss plain EVENT_TIME clear sites).
+On 16KB-page kernels, mmap() rounds RB_SIZE (12KB) up to a single 16KB
+page, which perf_mmap_rb() accepts as a metadata-only mapping with zero
+data pages. HOLE_SIZE (4KB) also rounds up to 16KB, so the mremap(),
+munmap(), and MAP_FIXED mmap() calls intended to split or shrink the VMA
+operate on the entire single-page mapping and unexpectedly succeed. In
+addition, REGION_AUX_OFFS (2 * 0x3000 = 0x6000) is not aligned to 16KB
+or 64KB pages, and AUX_OFFS (0x4000) is not aligned to 64KB pages.
 
-If remote perf_mmap_rb() / _perf_event_reset() callers need fixing,
-serializing them onto the owning CPU looks like the cleaner direction.
-Withdrawing this patch so it does not waste review time.
+Define the buffer, offset, hole, and reservation sizes in pages and
+scale them by sysconf(_SC_PAGESIZE) during fixture setup. This preserves
+the existing layout on 4KB kernels while maintaining (1 + 2^n) ring
+buffer sizing, power-of-two AUX sizing, and page-aligned MAP_FIXED
+offsets on larger page sizes such as 16KB and 64KB.
 
-Thanks,
-Yang Wang
+Tested on arm64 (16KB pages), where perf_mmap.rb.{remap,unmap,map}
+previously failed and now pass, and on x86_64 (4KB pages) with no
+regressions.
+
+Fixes: 084d2ac4030c ("selftests/perf_events: Add a mmap() correctness test")
+Signed-off-by: Wenpeng He <zeknes@163.com>
+---
+ tools/testing/selftests/perf_events/mmap.c | 93 +++++++++++++---------
+ 1 file changed, 55 insertions(+), 38 deletions(-)
+
+diff --git a/tools/testing/selftests/perf_events/mmap.c b/tools/testing/selftests/perf_events/mmap.c
+index d1fa8ec..ab4548f 100644
+--- a/tools/testing/selftests/perf_events/mmap.c
++++ b/tools/testing/selftests/perf_events/mmap.c
+@@ -16,15 +16,15 @@
+ 
+ #include "kselftest_harness.h"
+ 
+-#define RB_SIZE		0x3000
+-#define AUX_SIZE	0x10000
+-#define AUX_OFFS	0x4000
++#define RB_PAGES	3
++#define AUX_PAGES	16
++#define AUX_OFFS_PAGES	4
+ 
+-#define HOLE_SIZE	0x1000
++#define HOLE_PAGES	1
+ 
+ /* Reserve space for rb, aux with space for shrink-beyond-vma testing. */
+-#define REGION_SIZE	(2 * RB_SIZE + 2 * AUX_SIZE)
+-#define REGION_AUX_OFFS (2 * RB_SIZE)
++#define REGION_PAGES		(2 * RB_PAGES + 2 * AUX_PAGES)
++#define REGION_AUX_OFFS_PAGES	(2 * RB_PAGES)
+ 
+ #define MAP_BASE	1
+ #define MAP_AUX		2
+@@ -36,24 +36,25 @@ FIXTURE(perf_mmap)
+ 	int		fd;
+ 	void		*ptr;
+ 	void		*region;
++	unsigned long	page_size;
+ };
+ 
+ FIXTURE_VARIANT(perf_mmap)
+ {
+ 	bool		aux;
+-	unsigned long	ptr_size;
++	unsigned long	ptr_pages;
+ };
+ 
+ FIXTURE_VARIANT_ADD(perf_mmap, rb)
+ {
+ 	.aux = false,
+-	.ptr_size = RB_SIZE,
++	.ptr_pages = RB_PAGES,
+ };
+ 
+ FIXTURE_VARIANT_ADD(perf_mmap, aux)
+ {
+ 	.aux = true,
+-	.ptr_size = AUX_SIZE,
++	.ptr_pages = AUX_PAGES,
+ };
+ 
+ static bool read_event_type(struct dirent *dent, __u32 *type)
+@@ -80,20 +81,33 @@ FIXTURE_SETUP(perf_mmap)
+ 		.exclude_kernel	= 1,
+ 		.exclude_hv	= 1,
+ 	};
++	unsigned long region_size, region_aux_offs;
++	unsigned long rb_size, aux_size, aux_offs;
+ 	struct perf_event_attr attr_ok = {};
+ 	unsigned int eacces = 0, map = 0;
+ 	struct perf_event_mmap_page *rb;
+ 	struct dirent *dent;
+ 	void *aux, *region;
++	long page_size;
+ 	DIR *dir;
+ 
+ 	self->ptr = NULL;
+ 
++	page_size = sysconf(_SC_PAGESIZE);
++	ASSERT_GT(page_size, 0);
++
++	self->page_size = page_size;
++	rb_size = RB_PAGES * self->page_size;
++	aux_size = AUX_PAGES * self->page_size;
++	aux_offs = AUX_OFFS_PAGES * self->page_size;
++	region_size = REGION_PAGES * self->page_size;
++	region_aux_offs = REGION_AUX_OFFS_PAGES * self->page_size;
++
+ 	dir = opendir(EVENT_SRC_DIR);
+ 	if (!dir)
+ 		SKIP(return, "perf not available.");
+ 
+-	region = mmap(NULL, REGION_SIZE, PROT_NONE, MAP_ANON | MAP_PRIVATE, -1, 0);
++	region = mmap(NULL, region_size, PROT_NONE, MAP_ANON | MAP_PRIVATE, -1, 0);
+ 	ASSERT_NE(region, MAP_FAILED);
+ 	self->region = region;
+ 
+@@ -112,7 +126,7 @@ FIXTURE_SETUP(perf_mmap)
+ 		}
+ 
+ 		// Check whether the event supports mmap()
+-		rb = mmap(region, RB_SIZE, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_FIXED, fd, 0);
++		rb = mmap(region, rb_size, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_FIXED, fd, 0);
+ 		if (rb == MAP_FAILED) {
+ 			close(fd);
+ 			continue;
+@@ -127,22 +141,22 @@ FIXTURE_SETUP(perf_mmap)
+ 		if (!variant->aux)
+ 			continue;
+ 
+-		rb->aux_offset = AUX_OFFS;
+-		rb->aux_size = AUX_SIZE;
++		rb->aux_offset = aux_offs;
++		rb->aux_size = aux_size;
+ 
+ 		// Check whether it supports a AUX buffer
+-		aux = mmap(region + REGION_AUX_OFFS, AUX_SIZE, PROT_READ | PROT_WRITE,
+-			   MAP_SHARED | MAP_FIXED, fd, AUX_OFFS);
++		aux = mmap(region + region_aux_offs, aux_size, PROT_READ | PROT_WRITE,
++			   MAP_SHARED | MAP_FIXED, fd, aux_offs);
+ 		if (aux == MAP_FAILED) {
+-			munmap(rb, RB_SIZE);
++			munmap(rb, rb_size);
+ 			close(fd);
+ 			continue;
+ 		}
+ 
+ 		attr_ok = attr;
+ 		map = MAP_AUX;
+-		munmap(aux, AUX_SIZE);
+-		munmap(rb, RB_SIZE);
++		munmap(aux, aux_size);
++		munmap(rb, rb_size);
+ 		close(fd);
+ 		break;
+ 	}
+@@ -158,7 +172,7 @@ FIXTURE_SETUP(perf_mmap)
+ 	self->fd = syscall(SYS_perf_event_open, &attr_ok, 0, -1, -1, 0);
+ 	ASSERT_NE(self->fd, -1);
+ 
+-	rb = mmap(region, RB_SIZE, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_FIXED, self->fd, 0);
++	rb = mmap(region, rb_size, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_FIXED, self->fd, 0);
+ 	ASSERT_NE(rb, MAP_FAILED);
+ 
+ 	if (!variant->aux) {
+@@ -169,40 +183,41 @@ FIXTURE_SETUP(perf_mmap)
+ 	if (map != MAP_AUX)
+ 		SKIP(return, "No AUX event found.");
+ 
+-	rb->aux_offset = AUX_OFFS;
+-	rb->aux_size = AUX_SIZE;
+-	aux = mmap(region + REGION_AUX_OFFS, AUX_SIZE, PROT_READ | PROT_WRITE,
+-		   MAP_SHARED | MAP_FIXED, self->fd, AUX_OFFS);
++	rb->aux_offset = aux_offs;
++	rb->aux_size = aux_size;
++	aux = mmap(region + region_aux_offs, aux_size, PROT_READ | PROT_WRITE,
++		   MAP_SHARED | MAP_FIXED, self->fd, aux_offs);
+ 	ASSERT_NE(aux, MAP_FAILED);
+ 	self->ptr = aux;
+ }
+ 
+ FIXTURE_TEARDOWN(perf_mmap)
+ {
+-	ASSERT_EQ(munmap(self->region, REGION_SIZE), 0);
++	ASSERT_EQ(munmap(self->region, REGION_PAGES * self->page_size), 0);
+ 	if (self->fd != -1)
+ 		ASSERT_EQ(close(self->fd), 0);
+ }
+ 
+ TEST_F(perf_mmap, remap)
+ {
++	unsigned long size = variant->ptr_pages * self->page_size;
++	unsigned long hole_size = HOLE_PAGES * self->page_size;
+ 	void *tmp, *ptr = self->ptr;
+-	unsigned long size = variant->ptr_size;
+ 
+ 	// Test the invalid remaps
+-	ASSERT_EQ(mremap(ptr, size, HOLE_SIZE, MREMAP_MAYMOVE), MAP_FAILED);
+-	ASSERT_EQ(mremap(ptr + HOLE_SIZE, size, HOLE_SIZE, MREMAP_MAYMOVE), MAP_FAILED);
+-	ASSERT_EQ(mremap(ptr + size - HOLE_SIZE, HOLE_SIZE, size, MREMAP_MAYMOVE), MAP_FAILED);
++	ASSERT_EQ(mremap(ptr, size, hole_size, MREMAP_MAYMOVE), MAP_FAILED);
++	ASSERT_EQ(mremap(ptr + hole_size, size, hole_size, MREMAP_MAYMOVE), MAP_FAILED);
++	ASSERT_EQ(mremap(ptr + size - hole_size, hole_size, size, MREMAP_MAYMOVE), MAP_FAILED);
+ 	// Shrink the end of the mapping such that we only unmap past end of the VMA,
+ 	// which should succeed and poke a hole into the PROT_NONE region
+-	ASSERT_NE(mremap(ptr + size - HOLE_SIZE, size, HOLE_SIZE, MREMAP_MAYMOVE), MAP_FAILED);
++	ASSERT_NE(mremap(ptr + size - hole_size, size, hole_size, MREMAP_MAYMOVE), MAP_FAILED);
+ 
+ 	// Remap the whole buffer to a new address
+ 	tmp = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+ 	ASSERT_NE(tmp, MAP_FAILED);
+ 
+ 	// Try splitting offset 1 hole size into VMA, this should fail
+-	ASSERT_EQ(mremap(ptr + HOLE_SIZE, size - HOLE_SIZE, size - HOLE_SIZE,
++	ASSERT_EQ(mremap(ptr + hole_size, size - hole_size, size - hole_size,
+ 			 MREMAP_MAYMOVE | MREMAP_FIXED, tmp), MAP_FAILED);
+ 	// Remapping the whole thing should succeed fine
+ 	ptr = mremap(ptr, size, size, MREMAP_MAYMOVE | MREMAP_FIXED, tmp);
+@@ -212,24 +227,26 @@ TEST_F(perf_mmap, remap)
+ 
+ TEST_F(perf_mmap, unmap)
+ {
+-	unsigned long size = variant->ptr_size;
++	unsigned long size = variant->ptr_pages * self->page_size;
++	unsigned long hole_size = HOLE_PAGES * self->page_size;
+ 
+ 	// Try to poke holes into the mappings
+-	ASSERT_NE(munmap(self->ptr, HOLE_SIZE), 0);
+-	ASSERT_NE(munmap(self->ptr + HOLE_SIZE, HOLE_SIZE), 0);
+-	ASSERT_NE(munmap(self->ptr + size - HOLE_SIZE, HOLE_SIZE), 0);
++	ASSERT_NE(munmap(self->ptr, hole_size), 0);
++	ASSERT_NE(munmap(self->ptr + hole_size, hole_size), 0);
++	ASSERT_NE(munmap(self->ptr + size - hole_size, hole_size), 0);
+ }
+ 
+ TEST_F(perf_mmap, map)
+ {
+-	unsigned long size = variant->ptr_size;
++	unsigned long size = variant->ptr_pages * self->page_size;
++	unsigned long hole_size = HOLE_PAGES * self->page_size;
+ 
+ 	// Try to poke holes into the mappings by mapping anonymous memory over it
+-	ASSERT_EQ(mmap(self->ptr, HOLE_SIZE, PROT_READ | PROT_WRITE,
++	ASSERT_EQ(mmap(self->ptr, hole_size, PROT_READ | PROT_WRITE,
+ 		       MAP_PRIVATE | MAP_ANON | MAP_FIXED, -1, 0), MAP_FAILED);
+-	ASSERT_EQ(mmap(self->ptr + HOLE_SIZE, HOLE_SIZE, PROT_READ | PROT_WRITE,
++	ASSERT_EQ(mmap(self->ptr + hole_size, hole_size, PROT_READ | PROT_WRITE,
+ 		       MAP_PRIVATE | MAP_ANON | MAP_FIXED, -1, 0), MAP_FAILED);
+-	ASSERT_EQ(mmap(self->ptr + size - HOLE_SIZE, HOLE_SIZE, PROT_READ | PROT_WRITE,
++	ASSERT_EQ(mmap(self->ptr + size - hole_size, hole_size, PROT_READ | PROT_WRITE,
+ 		       MAP_PRIVATE | MAP_ANON | MAP_FIXED, -1, 0), MAP_FAILED);
+ }
+ 
+-- 
+2.98.0
 
